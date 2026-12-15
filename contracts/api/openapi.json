@@ -3867,6 +3867,184 @@
           }
         ]
       }
+    },
+    "/v1/trip-stop-replacements": {
+      "post": {
+        "operationId": "prepareTripStopReplacement",
+        "summary": "Prepare one saved structured.4 stop change (contract only)",
+        "description": "STOP-REPLACEMENT-V1. No query parameters. Recheck the authenticated owner, selected conversation, original Trip version and hash, editable item, unchanged schedule and held sources. Persist the immutable proposal, review and protected original associations without modifying the saved Trip. Same request_id and exact bytes recover that preparation without extending expiry. Different bytes conflict. Current offline consumers support explicit unconfirmed names only. A matched selection requires separately authorized original evidence, never a silent fallback. No HTTP handler or decision capability is enabled by this registration.",
+        "security": [
+          {
+            "CJBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "1 to 1000000 bytes of canonical packed UTF-8 JSON (StopV1Prepare). Reject duplicate keys, non-integer version tokens and any extra fields. Persist original bytes and business request_id before sending.",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "minLength": 1,
+                "maxLength": 1000000,
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "#/components/schemas/StopV1Prepare"
+                }
+              },
+              "examples": {
+                "manual": {
+                  "summary": "Synthetic name-only preparation, encoded as exact UTF-8 bytes",
+                  "value": "{\"conversation_id\":\"lio-dialogue-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"expected_version\":3,\"item_id\":\"item-2\",\"original_hash\":\"0ed945a7a8efeb7ce368e0a6051893091a504b16922c645af65ea673a6537e29\",\"replacement\":{\"state\":\"unconfirmed\",\"text\":\"演示地点2\"},\"request_id\":\"prep-9\",\"trip_id\":\"synthetic-s4-trip\",\"version\":\"TRIP-stop-replace.1\"}"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Canonical packed UTF-8 JSON, at most 2000000 bytes including the envelope. A review is required. The inner review.request.request_id identifies the original preparation. Hash only the exact pending review bytes, never the envelope. No acceptance or Trip write.",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "description": "Fresh server UUID per HTTP attempt. Must equal the outer request_id exactly. Never a business ID.",
+                "schema": {
+                  "$ref": "#/components/schemas/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "description": "Must include no-store.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "(?:^|,)\\s*[nN][oO]-[sS][tT][oO][rR][eE]\\s*(?:,|$)"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopV1PreparationResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "BASE error. 400 malformed input, 401 missing credentials, 403 known denial, 409 conflict, 503 uncertain access or outcome. Do not expose private data. Only a 409 with outcome failed and category conflict (TRIP_CONFLICT/do_not_retry or VERSION_CONFLICT/reconcile_original) is definitive. If commit is possible, including lost response or withheld result after commit, return 503 with unknown/reconcile_original when a response is possible. Reconcile only by the original preparation ID. Never resend or silently change IDs.",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "description": "Fresh server UUID per HTTP attempt. Must equal the outer request_id exactly. Never a business ID.",
+                "schema": {
+                  "$ref": "#/components/schemas/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "description": "Must include no-store.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "(?:^|,)\\s*[nN][oO]-[sS][tT][oO][rR][eE]\\s*(?:,|$)"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "queryTripStopReplacement",
+        "summary": "Look up the original stop preparation (contract only)",
+        "description": "STOP-REPLACEMENT-V1. Read only under current authorization for the original account and conversation. Exactly one request_id query parameter, no other parameters or body. Recheck the full original and its protected sources. Only review.status may change on readback. Never create, renew or decide a proposal.",
+        "security": [
+          {
+            "CJBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "request_id",
+            "required": true,
+            "description": "Stable original Prepare.request_id, independent of the per-attempt response UUID.",
+            "schema": {
+              "$ref": "#/components/schemas/StopV1Id"
+            },
+            "example": "prep-9"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical packed UTF-8 JSON, at most 2000000 bytes including the envelope. The review key is required. An explicit null means not observed, even after expiry. It never establishes failure or permits resending. The inner review.request.request_id identifies the original preparation. Hash only the exact pending review bytes, never the envelope. No acceptance or Trip write.",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "description": "Fresh server UUID per HTTP attempt. Must equal the outer request_id exactly. Never a business ID.",
+                "schema": {
+                  "$ref": "#/components/schemas/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "description": "Must include no-store.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "(?:^|,)\\s*[nN][oO]-[sS][tT][oO][rR][eE]\\s*(?:,|$)"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopV1PreparationQueryResponse"
+                },
+                "examples": {
+                  "notObserved": {
+                    "value": {
+                      "request_id": "00000000-0000-4000-8000-000000000002",
+                      "review": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "BASE error. 400 invalid input, 401 missing credentials, 403 known denial, 409 conflict, 503 uncertain access or outcome. Withhold private data. A GET failure cannot settle the POST or prove a conflict on the original. Keep the original pending. Only retry the original safe read when permitted.",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "description": "Fresh server UUID per HTTP attempt. Must equal the outer request_id exactly. Never a business ID.",
+                "schema": {
+                  "$ref": "#/components/schemas/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "description": "Must include no-store.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "(?:^|,)\\s*[nN][oO]-[sS][tT][oO][rR][eE]\\s*(?:,|$)"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -9481,6 +9659,1354 @@
             "maxItems": 100
           }
         }
+      },
+      "StopV1Id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "not": {
+          "pattern": "[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]"
+        }
+      },
+      "StopV1Hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "minLength": 64,
+        "maxLength": 64
+      },
+      "StopV1Version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9223372036854775806
+      },
+      "StopV1ConversationId": {
+        "type": "string",
+        "pattern": "^lio-dialogue-[0-9a-f]{32}$",
+        "minLength": 45,
+        "maxLength": 45
+      },
+      "StopV1Name": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "text"
+        ],
+        "properties": {
+          "state": {
+            "const": "unconfirmed"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "StopV1Selection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "amap_id",
+          "source"
+        ],
+        "properties": {
+          "state": {
+            "const": "matched"
+          },
+          "amap_id": {
+            "$ref": "#/components/schemas/StopV1ContentProviderId"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "const": "amap"
+              },
+              "kind": {
+                "const": "place"
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "provider",
+              "kind",
+              "reference",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "StopV1Prepare": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "request_id",
+          "conversation_id",
+          "trip_id",
+          "expected_version",
+          "original_hash",
+          "item_id",
+          "replacement"
+        ],
+        "properties": {
+          "version": {
+            "const": "TRIP-stop-replace.1"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/StopV1Id"
+          },
+          "conversation_id": {
+            "$ref": "#/components/schemas/StopV1ConversationId"
+          },
+          "trip_id": {
+            "$ref": "#/components/schemas/StopV1Id"
+          },
+          "expected_version": {
+            "$ref": "#/components/schemas/StopV1Version"
+          },
+          "original_hash": {
+            "$ref": "#/components/schemas/StopV1Hash"
+          },
+          "item_id": {
+            "$ref": "#/components/schemas/StopV1Id"
+          },
+          "replacement": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1Selection"
+              },
+              {
+                "$ref": "#/components/schemas/StopV1Name"
+              }
+            ]
+          }
+        }
+      },
+      "StopV1Review": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "request",
+          "proposal_id",
+          "candidate_hash",
+          "expires_at",
+          "status",
+          "marks",
+          "content",
+          "content_sha256"
+        ],
+        "properties": {
+          "version": {
+            "const": "TRIP-stop-review.1"
+          },
+          "request": {
+            "$ref": "#/components/schemas/StopV1Prepare"
+          },
+          "proposal_id": {
+            "$ref": "#/components/schemas/StopV1Id"
+          },
+          "candidate_hash": {
+            "$ref": "#/components/schemas/StopV1Hash"
+          },
+          "expires_at": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected",
+              "expired",
+              "superseded"
+            ]
+          },
+          "marks": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "user",
+                "tombstone"
+              ]
+            }
+          },
+          "content": {
+            "$ref": "#/components/schemas/StopV1Content"
+          },
+          "content_sha256": {
+            "$ref": "#/components/schemas/StopV1Hash"
+          }
+        }
+      },
+      "StopV1PreparationQueryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "review"
+        ],
+        "properties": {
+          "request_id": {
+            "$ref": "#/components/schemas/RequestId"
+          },
+          "review": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1Review"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StopV1PreparationResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "review"
+        ],
+        "properties": {
+          "request_id": {
+            "$ref": "#/components/schemas/RequestId"
+          },
+          "review": {
+            "$ref": "#/components/schemas/StopV1Review"
+          }
+        }
+      },
+      "StopV1Content": {
+        "title": "Additive rich day-ordinal itinerary; data is not publishing or factual authority",
+        "type": "object",
+        "properties": {
+          "content_version": {
+            "const": "structured.4"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "calendar": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "const": "undated"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "const": "dated"
+                  },
+                  "start_date": {
+                    "$ref": "#/components/schemas/StopV1ContentDate"
+                  }
+                },
+                "required": [
+                  "state",
+                  "start_date"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "days": {
+            "type": "array",
+            "minItems": 1
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentItem"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentSource"
+            }
+          },
+          "date_checks": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentCheck"
+            }
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentLeg"
+            },
+            "minItems": 0,
+            "maxItems": 60
+          },
+          "lodging": {
+            "$ref": "#/components/schemas/StopV1ContentLodging"
+          }
+        },
+        "required": [
+          "content_version",
+          "title",
+          "calendar",
+          "days",
+          "items",
+          "sources",
+          "date_checks",
+          "legs",
+          "lodging"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "calendar": {
+                  "properties": {
+                    "state": {
+                      "const": "undated"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "days": {
+                  "items": {
+                    "$ref": "#/components/schemas/StopV1ContentUndatedDay"
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "days": {
+                  "items": {
+                    "$ref": "#/components/schemas/StopV1ContentDatedDay"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StopV1ContentId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "StopV1ContentDayIndex": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9223372036854775807
+      },
+      "StopV1ContentDate": {
+        "type": "string",
+        "format": "date"
+      },
+      "StopV1ContentTime": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "known"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?$"
+              }
+            },
+            "required": [
+              "state",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "uncertain"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "state",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "StopV1ContentZone": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "known"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "not": {
+                  "enum": [
+                    "localtime",
+                    "Factory"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "state",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "uncertain"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "state",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "StopV1ContentOffset": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "known"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+              }
+            },
+            "required": [
+              "state",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "uncertain"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "state",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "StopV1ContentFixed": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "known"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "uncertain"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "state",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "StopV1ContentUndatedDay": {
+        "type": "object",
+        "properties": {
+          "day_index": {
+            "$ref": "#/components/schemas/StopV1ContentDayIndex"
+          },
+          "theme": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "day_index",
+          "theme",
+          "area"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentDatedDay": {
+        "type": "object",
+        "properties": {
+          "day_index": {
+            "$ref": "#/components/schemas/StopV1ContentDayIndex"
+          },
+          "date": {
+            "$ref": "#/components/schemas/StopV1ContentDate"
+          },
+          "theme": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "day_index",
+          "date",
+          "theme",
+          "area"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentEvent": {
+        "type": "object",
+        "properties": {
+          "day_index": {
+            "$ref": "#/components/schemas/StopV1ContentDayIndex"
+          },
+          "time": {
+            "$ref": "#/components/schemas/StopV1ContentTime"
+          },
+          "timezone": {
+            "$ref": "#/components/schemas/StopV1ContentZone"
+          },
+          "utc_offset": {
+            "$ref": "#/components/schemas/StopV1ContentOffset"
+          }
+        },
+        "required": [
+          "day_index",
+          "time",
+          "timezone",
+          "utc_offset"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/StopV1ContentId"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "verification": {
+            "enum": [
+              "pending",
+              "verified"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "$ref": "#/components/schemas/StopV1ContentEvent"
+              },
+              "end": {
+                "$ref": "#/components/schemas/StopV1ContentEvent"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "fixed": {
+            "$ref": "#/components/schemas/StopV1ContentFixed"
+          },
+          "source_category": {
+            "enum": [
+              "unknown",
+              "user_provided",
+              "queried",
+              "estimated"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentId"
+            }
+          },
+          "kind": {
+            "enum": [
+              "sight",
+              "meal",
+              "hotel",
+              "transport",
+              "free_time"
+            ]
+          },
+          "place": {
+            "$ref": "#/components/schemas/StopV1ContentPlace"
+          },
+          "note": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tip": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentTip"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason_refs": {
+            "$ref": "#/components/schemas/StopV1ContentReasonRefs"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "verification",
+          "evidence",
+          "schedule",
+          "fixed",
+          "source_category",
+          "source_refs",
+          "kind",
+          "place",
+          "note",
+          "tip",
+          "reason_refs"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentSource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/StopV1ContentId"
+          },
+          "kind": {
+            "enum": [
+              "message",
+              "place",
+              "route_estimate"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "snapshot_utf8_base64": {
+            "type": "string",
+            "minLength": 4
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "evidence_level": {
+            "enum": [
+              "user_statement",
+              "synthetic",
+              "unverified_bytes"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reference",
+          "text",
+          "snapshot_utf8_base64",
+          "snapshot_sha256",
+          "evidence_level"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentCheck": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "weather",
+              "day_opening"
+            ]
+          },
+          "state": {
+            "enum": [
+              "not_checked",
+              "unknown",
+              "clear",
+              "conflict"
+            ]
+          },
+          "day_indices": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentDayIndex"
+            }
+          },
+          "item_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentId"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "evidence_refs": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "state",
+          "day_indices",
+          "item_ids",
+          "reason",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentRichSourceRef": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "enum": [
+              "amap",
+              "wikidata",
+              "visitor",
+              "checks"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "place",
+              "route",
+              "name",
+              "tip",
+              "weather",
+              "day_opening"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "provider",
+          "kind",
+          "reference",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentCoordinate": {
+        "type": "object",
+        "properties": {
+          "raw": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,3}(?:\\.[0-9]{1,12})?,-?[0-9]{1,2}(?:\\.[0-9]{1,12})?$"
+          },
+          "longitude": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,3}(?:\\.[0-9]{1,12})?$"
+          },
+          "latitude": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,2}(?:\\.[0-9]{1,12})?$"
+          },
+          "crs": {
+            "const": "GCJ-02"
+          }
+        },
+        "required": [
+          "raw",
+          "longitude",
+          "latitude",
+          "crs"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentRole": {
+        "enum": [
+          "poi_center",
+          "entrance",
+          "exit"
+        ]
+      },
+      "StopV1ContentReasonRefs": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "city",
+            "duration_days",
+            "season",
+            "first_visit",
+            "party_type",
+            "interests",
+            "pace",
+            "lodging_tier",
+            "dietary",
+            "must_see",
+            "avoid",
+            "mobility",
+            "arrival",
+            "departure"
+          ]
+        },
+        "maxItems": 14,
+        "uniqueItems": true
+      },
+      "StopV1ContentPlace": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "enum": [
+              "matched",
+              "unconfirmed"
+            ]
+          },
+          "amap_id": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentProviderId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name_zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "name_en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Display label; not an official/provider translation claim unless name_en_source is attested."
+          },
+          "name_en_source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coordinate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentCoordinate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coordinate_role": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentRole"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "address": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "amap_id",
+          "name_zh",
+          "name_en",
+          "name_en_source",
+          "coordinate",
+          "coordinate_role",
+          "address",
+          "source"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "unconfirmed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "amap_id": {
+                  "type": "null"
+                },
+                "coordinate": {
+                  "type": "null"
+                },
+                "coordinate_role": {
+                  "type": "null"
+                },
+                "address": {
+                  "type": "null"
+                },
+                "source": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "amap_id": {
+                  "$ref": "#/components/schemas/StopV1ContentProviderId"
+                },
+                "coordinate": {
+                  "$ref": "#/components/schemas/StopV1ContentCoordinate"
+                },
+                "coordinate_role": {
+                  "$ref": "#/components/schemas/StopV1ContentRole"
+                },
+                "source": {
+                  "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StopV1ContentTip": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentLeg": {
+        "type": "object",
+        "properties": {
+          "day_index": {
+            "$ref": "#/components/schemas/StopV1ContentDayIndex"
+          },
+          "from_item_id": {
+            "$ref": "#/components/schemas/StopV1ContentId"
+          },
+          "to_item_id": {
+            "$ref": "#/components/schemas/StopV1ContentId"
+          },
+          "state": {
+            "enum": [
+              "estimated",
+              "unconfirmed"
+            ]
+          },
+          "mode": {
+            "oneOf": [
+              {
+                "enum": [
+                  "walking",
+                  "transit",
+                  "taxi"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_seconds": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distance_m": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time_semantics": {
+            "const": "provider_estimate_at_query_time"
+          },
+          "future_guaranteed": {
+            "const": false
+          }
+        },
+        "required": [
+          "day_index",
+          "from_item_id",
+          "to_item_id",
+          "state",
+          "mode",
+          "duration_seconds",
+          "distance_m",
+          "source",
+          "time_semantics",
+          "future_guaranteed"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "unconfirmed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "type": "null"
+                },
+                "duration_seconds": {
+                  "type": "null"
+                },
+                "distance_m": {
+                  "type": "null"
+                },
+                "source": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "walking",
+                    "transit",
+                    "taxi"
+                  ]
+                },
+                "duration_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "distance_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "source": {
+                  "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StopV1ContentHotel": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "$ref": "#/components/schemas/StopV1ContentPlace"
+          },
+          "note": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason_refs": {
+            "$ref": "#/components/schemas/StopV1ContentReasonRefs"
+          }
+        },
+        "required": [
+          "place",
+          "note",
+          "reason_refs"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentLodging": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StopV1ContentHotel"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "area",
+          "recommendations"
+        ],
+        "additionalProperties": false
+      },
+      "StopV1ContentProviderId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9_-]+$"
       }
     },
     "securitySchemes": {
