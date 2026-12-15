@@ -25,6 +25,9 @@ from cj_place.https_transport import _read_response,_WireFailure
 
 NOTICE_URL='https://en.nia.gov.cn/n147418/n147463/c183412/content.html'
 WEATHER_URL='https://restapi.amap.com/v3/weather/weatherInfo'
+ECB_HOST='www.ecb.europa.eu'
+ECB_PATH='/stats/eurofxref/eurofxref-daily.xml'
+ECB_URL='https://'+ECB_HOST+ECB_PATH
 PAGE_POLICY=SourcePolicy(('https://en.nia.gov.cn',),262144,1024,0,20,24,16384)
 PAGE_FAILURE_CODES=frozenset(('invalid_dns_answer','non_public_dns_answer',
     'original_page_authority_invalid','original_source_authority_invalid','timeout',
@@ -188,3 +191,36 @@ async def weather_response(query,key,*,guard,national,send_under_fence):
     adcode='110000' if city is None else city.adcode
     body=await _weather_exchange(key,guard,adcode=adcode,send_under_fence=send_under_fence)
     return _weather_result(query,key,body,adcode,city)
+
+
+async def ecb_reference(*,guard,after_send=None,send_under_fence=None):
+    """The ECB's daily euro reference rates, as the raw XML bytes the caller parses (#2735 F3-c).
+
+    Free, public, no credential: one fixed host and path, no redirect, cookie, proxy or retry. The request is written
+    under the caller's fence like the weather one. Every failure after the write may have reached the supplier, so it
+    is the same unknown outcome (FactFailure) and the caller never retries it.
+    """
+    loop=asyncio.get_running_loop()
+    deadline=loop.time()+20
+    writer=None
+    try:
+        async with asyncio.timeout_at(deadline):
+            reader,writer=await asyncio.open_connection(ECB_HOST,443,ssl=tls(),server_hostname=ECB_HOST,limit=16384)
+            payload=('GET '+ECB_PATH+' HTTP/1.1\r\nHost: '+ECB_HOST+'\r\nAccept: application/xml\r\n'
+                     'Accept-Encoding: identity\r\nConnection: close\r\n\r\n').encode('ascii')
+            def write():
+                if guard() is not True:raise FactFailure('original_ecb_authority_invalid')
+                if loop.time()>=deadline:raise FactFailure('ecb_transport_unknown')
+                writer.write(payload)
+            if send_under_fence is None:write()
+            else:await send_under_fence(write)
+            await writer.drain()
+            if after_send is not None:
+                await after_send()
+            status,raw=await _read_response(reader,65536)
+            if status!=200:raise FactFailure('ecb_http_response_unavailable')
+            return raw
+    except (TimeoutError,OSError,ssl.SSLError,_WireFailure):
+        raise FactFailure('ecb_transport_unknown') from None
+    finally:
+        if writer is not None:writer.transport.abort()

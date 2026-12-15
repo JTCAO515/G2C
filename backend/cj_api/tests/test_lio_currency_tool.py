@@ -1,0 +1,334 @@
+"""#2735 F3-c and #2905: the new chain's convert_currency tool (ECB reference rates, `tool.currency.1`, no cost, off by
+default) and a place request the transport refused before any connection (a definite failure, not an unknown outcome).
+
+Offline: the supplier read is a fake, no key, no network, no model.
+"""
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from cj_agent.provider import DashScopeConfig, M4_BASE, M4_MODEL, MeteredDashScopeProvider, ProviderFailed, ProviderUnknown
+from cj_api import currency_tools, lio_harness_host as host
+from cj_api.lio_city import CityReference
+from cj_api.lio_harness import intents, switch, tools
+from cj_api.lio_harness.data import ToolCall
+from cj_api.lio_harness_tools import ToolContext
+from cj_api.local_app import ISSUER, scope_for
+from cj_api.plugin_tools import PluginError
+from cj_api.real_services import RealServices, RealTools, canonical_tool
+from cj_fact.policy import FactFailure
+from cj_usage.authorization_budget import LIMITS, AuthorizationBudget, authorization_usage, canonical
+from cj_usage.metered_exit import BudgetUnknown, GuardedWireWrite
+
+from test_lio_harness_host import SHANGHAI, SUBJECT, Worker, call, run
+from test_m4_real_services import KEY, NOW
+
+ECB = (b"<?xml version='1.0' encoding='UTF-8'?><gesmes:Envelope xmlns:gesmes='http://www.gesmes.org/xml/2002-08-01' "
+       b"xmlns='http://www.ecb.int/vocabulary/2002-08-01/eurofxref'><gesmes:subject>Reference rates</gesmes:subject>"
+       b"<Cube><Cube time='2026-12-12'><Cube currency='USD' rate='1.0500'/><Cube currency='CNY' rate='7.5600'/>"
+       b"<Cube currency='JPY' rate='160.00'/></Cube></Cube></gesmes:Envelope>")
+SNAPSHOT = dict(version='CURRENCY.1', source='ECB', base='EUR', date='2026-12-12',
+                rates={'EUR': '1', 'USD': '1.0500', 'CNY': '7.5600', 'JPY': '160.00'})
+ASK = dict(amount='100', from_currency='USD', to_currency='CNY')
+ON = {switch.CURRENCY: '1'}
+
+
+@contextmanager
+def switched(value):
+    with patch.dict(os.environ, {switch.CURRENCY: value} if value is not None else {}):
+        if value is None:
+            os.environ.pop(switch.CURRENCY, None)
+        yield
+
+
+class Definitions(unittest.TestCase):
+    def test_the_tool_is_outside_the_fixed_list_and_the_switch_is_off_unless_exactly_one(self):
+        self.assertNotIn(tools.CURRENCY, tools.NAMES)
+        self.assertNotIn(tools.CURRENCY, [name for names in tools.GROUPS.values() for name in names])
+        self.assertEqual(tools.OPTIONAL_NAMES, (tools.CURRENCY,))
+        for value in (None, '0', 'on', 'true', ' 1', ''):
+            with self.subTest(value=value), switched(value):
+                self.assertEqual(host.WorkerTools(None, None, False).definitions(), tools.TOOLS)
+        with switched('1'):
+            self.assertEqual(host.WorkerTools(None, None, False).definitions(), tools.TOOLS + tools.OPTIONAL_TOOLS)
+
+    def test_the_general_intent_may_use_it_and_no_other_row_changes(self):
+        self.assertIn(tools.CURRENCY, intents.BY_KEY['general'].tools)
+        for intent in intents.INTENTS:
+            if intent.key != 'general':
+                self.assertNotIn(tools.CURRENCY, intent.tools, intent.key)
+
+    def test_arguments_are_checked_and_the_example_is_itself_a_correct_call(self):
+        parsed = tools.parse(ToolCall('c', tools.CURRENCY, json.dumps(tools.EXAMPLES[tools.CURRENCY])))
+        self.assertEqual(parsed, tools.EXAMPLES[tools.CURRENCY])
+        for problem, arguments in (
+                ('amount must look like', dict(ASK, amount='1,000')), ('amount must look like', dict(ASK, amount='-5')),
+                ('amount must look like', dict(ASK, amount='$100')), ('amount must look like', dict(ASK, amount='1.1234567')),
+                ('amount must look like', dict(ASK, amount='')), ('amount must be greater than zero', dict(ASK, amount='0.00')),
+                ('from_currency must look like', dict(ASK, from_currency='usd')),
+                ('to_currency must look like', dict(ASK, to_currency='RMB1')),
+                ('same currency', dict(ASK, to_currency='USD')), ('is missing', dict(amount='1', from_currency='USD')),
+                ('not part of this tool', dict(ASK, city='310000')), ('must be a string', dict(ASK, amount=100))):
+            with self.subTest(arguments=arguments):
+                result = tools.parse(ToolCall('c', tools.CURRENCY, json.dumps(arguments)))
+                self.assertFalse(result.ok)
+                self.assertIn(problem, result.content)
+                self.assertIn('convert_currency({"amount": "100"', result.content)
+
+    def test_the_tool_does_not_need_a_city(self):
+        self.assertNotIn(tools.CURRENCY, tools.CITY_TOOLS)
+
+    def test_the_unsupported_hint_says_not_to_guess_a_rate(self):
+        text = tools.no_results(tools.CURRENCY)
+        self.assertIn('do not estimate a rate', text)
+        self.assertIn('Do not repeat the same call', text)
+
+
+class Conversion(unittest.TestCase):
+    def test_decimal_arithmetic_and_rounding(self):
+        query = currency_tools.conversion_query(ASK)
+        got = currency_tools.convert(SNAPSHOT, query, retrieved_at='2026-12-15T00:00:00+00:00')
+        self.assertEqual((got['status'], got['converted'], got['rate'], got['rate_date']),
+                         ('ok', '720.00', '7.20000000', '2026-12-12'))
+        got = currency_tools.convert(SNAPSHOT, currency_tools.conversion_query(dict(amount='1000', from_currency='JPY',
+                                                                                    to_currency='CNY')), retrieved_at='x')
+        self.assertEqual((got['converted'], got['rate']), ('47.25', '0.04725000'))
+        got = currency_tools.convert(SNAPSHOT, currency_tools.conversion_query(dict(amount='0.01', from_currency='JPY',
+                                                                                    to_currency='EUR')), retrieved_at='x')
+        self.assertEqual(got['converted'], '0.00')
+        self.assertIn('not live', got['note'])
+
+    def test_a_code_the_ecb_does_not_publish_is_a_status_not_a_guess(self):
+        got = currency_tools.convert(SNAPSHOT, currency_tools.conversion_query(dict(ASK, to_currency='ZZZ')), retrieved_at='x')
+        self.assertEqual(got, dict(status='unsupported_currency', source=currency_tools.SOURCE_NAME, rate_date='2026-12-12'))
+
+    def test_the_strict_form_refuses_what_the_tool_definition_refuses(self):
+        for bad in (dict(ASK, amount='0'), dict(ASK, amount='1e3'), dict(ASK, amount='1.'), dict(ASK, to_currency='USD'),
+                    dict(ASK, extra=1), dict(amount='1', from_currency='USD'), ['USD'], dict(ASK, amount=1)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                currency_tools.conversion_query(bad)
+
+    def test_the_window_is_the_one_the_plugin_uses(self):
+        berlin = currency_tools.ECB_ZONE
+        self.assertEqual(currency_tools.rate_window(datetime(2026, 12, 15, 16, 59, tzinfo=berlin)), '2026-12-14')
+        self.assertEqual(currency_tools.rate_window(datetime(2026, 12, 15, 17, 0, tzinfo=berlin)), '2026-12-15')
+
+
+class ThroughTheHarness(unittest.TestCase):
+    QUESTION = 'How much is 100 US dollars in yuan?'
+
+    def ask(self, table, *, enabled='1', arguments=ASK):
+        worker = Worker([[call(tools.CURRENCY, arguments)], 'About 720 yuan.'], city=SHANGHAI, tools_table=table)
+        with switched(enabled):
+            outcome = run(self.QUESTION, worker)
+        return worker, outcome
+
+    def test_an_answer_with_the_rate_date_as_the_source(self):
+        data = currency_tools.convert(SNAPSHOT, currency_tools.conversion_query(ASK), retrieved_at='2026-12-15T00:00:00+00:00')
+        worker, outcome = self.ask({'tool.currency.1': data})
+        self.assertEqual([op for _, op, _ in worker.operations], ['model.tool_turn', 'tool.currency.1', 'model.tool_turn'])
+        _, _, argument = worker.operations[1]
+        self.assertEqual(json.loads(argument[0]), dict(ASK, version=currency_tools.CONVERSION))
+        self.assertEqual(len(argument), 2)   # no city goes with it
+        message = worker.operations[2][2].messages[-1]
+        body = json.loads(message['content'])
+        self.assertEqual(body['results'][0]['name'], tools.CURRENCY)
+        self.assertEqual(body['results'][0]['result']['converted'], '720.00')
+        self.assertNotIn('next_step', body)
+        self.assertTrue(any('"activity":"checking_travel_information"' in value for _, value in worker.events))
+
+    def test_an_unsupported_code_tells_the_model_what_to_do(self):
+        data = currency_tools.convert(SNAPSHOT, currency_tools.conversion_query(dict(ASK, to_currency='ZZZ')), retrieved_at='x')
+        worker, _ = self.ask({'tool.currency.1': data}, arguments=dict(ASK, to_currency='ZZZ'))
+        body = json.loads(worker.operations[2][2].messages[-1]['content'])
+        self.assertIn('do not estimate a rate', body['next_step'])
+        self.assertEqual(body['results'][0]['result']['status'], 'unsupported_currency')
+
+    def test_supplier_trouble_is_the_do_not_retry_message(self):
+        worker, _ = self.ask({'tool.currency.1': ProviderUnknown('synthetic')})
+        content = worker.operations[2][2].messages[-1]['content']
+        self.assertIn('Do not send the same call again', content)
+
+    def test_off_nothing_is_sent_and_the_model_is_told_to_answer_without_it(self):
+        for value in (None, '0'):
+            with self.subTest(value=value):
+                worker, _ = self.ask({}, enabled=value)
+                self.assertEqual([op for _, op, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
+                self.assertIn('is not available right now', worker.operations[1][2].messages[-1]['content'])
+
+    def test_a_bad_call_never_reaches_the_exit(self):
+        worker, _ = self.ask({}, arguments=dict(ASK, amount='1,000'))
+        self.assertEqual([op for _, op, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
+        self.assertIn('amount must look like', worker.operations[1][2].messages[-1]['content'])
+
+    def test_the_run_context_query_is_none_while_off(self):
+        ctx = ToolContext(SimpleNamespace(), city=None)
+        from cj_api import lio_harness_tools
+        with switched(None):
+            self.assertIsNone(lio_harness_tools.query(tools.CURRENCY, ASK, ctx))
+        with switched('1'):
+            registration, sent = lio_harness_tools.query(tools.CURRENCY, ASK, ctx)
+            # As for every tool, the same lookup written in another order is the same value.
+            self.assertEqual(lio_harness_tools.query(tools.CURRENCY, dict(reversed(list(ASK.items()))), ctx),
+                             (registration, sent))
+        self.assertEqual(registration, 'currency.1')
+        self.assertIn('USD', sent)
+
+
+class Exit(unittest.TestCase):
+    """The registered operation itself, on a real ledger and a fake supplier read."""
+
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.budget = AuthorizationBudget(Path(self.temp.name), clock=lambda: NOW)
+        provider = MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, KEY), self.budget)
+        subjects = frozenset({SUBJECT})
+        self.registry = RealTools(RealServices(provider, KEY, subjects, subjects, subjects)).registrations
+        self.reads = []
+        self.scope = scope_for(ISSUER, SUBJECT)
+
+    def fake(self, xml=ECB, error=None):
+        reads = self.reads
+
+        async def read(*, guard, send_under_fence=None, after_send=None):
+            def send():
+                assert guard() is True
+                reads.append('sent')
+            await send_under_fence(send)
+            if error is not None:
+                raise error
+            return xml
+        return patch('cj_api.real_services.ecb_reference', read)
+
+    def run_exit(self, ref, *, arguments=ASK, scope=None, guard=lambda: True):
+        name, raw = canonical_tool(tools.CURRENCY, json.dumps(arguments))
+        self.assertEqual(name, 'currency.1')
+        prepared = self.registry['tool.currency.1'].prepare_input((raw, ref))
+        operation = SimpleNamespace(binding=SimpleNamespace(scope=scope or self.scope),
+                                    command=SimpleNamespace(attempt_id=ref), operation_key='tool.0.0', registration_id='tool.currency.1')
+        pieces = []
+        for part in prepared.bind_operation(operation, guard)():
+            if isinstance(part, GuardedWireWrite):
+                part.write()
+            else:
+                pieces.append(part)
+        return json.loads(''.join(pieces))
+
+    def test_one_supplier_read_per_window_and_every_call_is_a_free_original_receipt(self):
+        with self.fake():
+            first = self.run_exit('op-1')
+            second = self.run_exit('op-2', arguments=dict(amount='5', from_currency='CNY', to_currency='JPY'))
+        self.assertEqual(self.reads, ['sent'])
+        self.assertEqual((first['status'], first['converted'], first['rate_date']), ('ok', '720.00', '2026-12-12'))
+        self.assertEqual(second['converted'], '105.82')
+        rows = self.budget.inspect()
+        self.assertEqual([(r['kind'], r['state']) for r in rows], [('currency', 'RECEIVED')] * 2)
+        receipt = rows[0]['receipt']
+        self.assertEqual((receipt['endpoint'], receipt['actual_cost_cny'], receipt['result_status']),
+                         ('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml', '0', 'ok'))
+        self.assertNotIn(KEY, json.dumps(rows))
+        with AuthorizationBudget(Path(self.temp.name), clock=lambda: NOW).connect() as db:
+            counts, estimates, holds = authorization_usage(db)
+        self.assertEqual((counts['currency'], estimates['currency'], holds['currency']), (2, 0, 0))
+        self.assertEqual(LIMITS['currency'][1], 0)
+
+    def test_an_unsupported_code_is_a_receipt_with_that_status(self):
+        with self.fake():
+            got = self.run_exit('op-1', arguments=dict(ASK, to_currency='ZZZ'))
+        self.assertEqual(got['status'], 'unsupported_currency')
+        self.assertEqual(self.budget.inspect()[0]['receipt']['result_status'], 'unsupported_currency')
+
+    def test_a_failed_read_is_unknown_and_the_intent_stays(self):
+        for error in (FactFailure('ecb_transport_unknown'), TimeoutError(), OSError()):
+            with self.subTest(error=type(error).__name__), self.fake(error=error):
+                with self.assertRaises(BudgetUnknown):
+                    self.run_exit('op-' + type(error).__name__)
+        self.assertEqual({r['state'] for r in self.budget.inspect()}, {'INTENT'})
+
+    def test_an_unreadable_document_is_unknown_and_is_not_kept_for_the_window(self):
+        with self.fake(xml=b'<not-ecb/>'):
+            with self.assertRaises(BudgetUnknown):
+                self.run_exit('op-bad')
+        with self.fake():
+            self.assertEqual(self.run_exit('op-good')['status'], 'ok')
+        self.assertEqual(self.reads, ['sent', 'sent'])
+
+    def test_a_scope_that_is_not_invited_or_a_lost_guard_sends_nothing(self):
+        with self.fake():
+            with self.assertRaises(BudgetUnknown):
+                self.run_exit('op-foreign', scope=scope_for(ISSUER, 'm4-synthetic-foreign'))
+            with self.assertRaises(BudgetUnknown):
+                self.run_exit('op-guard', guard=lambda: False)
+        self.assertEqual(self.reads, [])
+
+    def test_the_arguments_are_checked_again_at_the_exit(self):
+        for bad in (dict(ASK, amount='0'), dict(ASK, to_currency='USD'), dict(ASK, extra='x')):
+            with self.subTest(bad=bad), self.assertRaises(ProviderUnknown):
+                canonical_tool(tools.CURRENCY, json.dumps(bad))
+        with self.assertRaises(ProviderUnknown):
+            self.registry['tool.currency.1'].prepare_input((canonical(dict(ASK, amount='0')).decode(), 'op-1'))
+        with self.assertRaises(ProviderUnknown):   # not the canonical text of a valid query
+            self.registry['tool.currency.1'].prepare_input((json.dumps(dict(ASK, version=currency_tools.CONVERSION)), 'op-1'))
+
+
+class PlaceRejectedBeforeSend(unittest.TestCase):
+    """#2905: the transport refused the request before any connection; nothing was sent, so nothing is unknown."""
+
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        budget = AuthorizationBudget(Path(self.temp.name), clock=lambda: NOW)
+        provider = MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, KEY), budget)
+        subjects = frozenset({SUBJECT})
+        self.registry = RealTools(RealServices(provider, KEY, subjects, subjects, subjects)).registrations
+        self.budget = budget
+        self.city = CityReference('310000', '上海市', '上海市', '上海市', 'city', 'Asia/Shanghai')
+
+    def run_place(self, state, reason):
+        async def reply(config, request, credentials, *, before_send, send_under_fence, **options):
+            return SimpleNamespace(state=state, reason=reason, response=None)
+        name, raw = canonical_tool('place_search', json.dumps(dict(keyword='park', city='x', page=1, page_size=2)), city=self.city)
+        prepared = self.registry['tool.place'].prepare_input((raw, 'op-1', self.city))
+        operation = SimpleNamespace(binding=SimpleNamespace(scope=scope_for(ISSUER, SUBJECT)),
+                                    command=SimpleNamespace(attempt_id='op-1'), operation_key='tool.0.0', registration_id='tool.place')
+        with patch('cj_api.real_services.fetch_candidate', reply):
+            for part in prepared.bind_operation(operation, lambda: True)():
+                if isinstance(part, GuardedWireWrite):
+                    part.write()
+
+    def test_rejected_is_a_definite_failure_with_the_reason_logged(self):
+        for reason in ('credentials_expired', 'request_binding_invalid', 'request_deadline_expired',
+                       'transport_configuration_invalid', 'original_source_guard_required'):
+            with self.subTest(reason=reason):
+                self.budget = AuthorizationBudget(Path(self.temp.name) / reason, clock=lambda: NOW)
+                provider = MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, KEY), self.budget)
+                subjects = frozenset({SUBJECT})
+                self.registry = RealTools(RealServices(provider, KEY, subjects, subjects, subjects)).registrations
+                with self.assertLogs('cj_usage.audit', level='WARNING') as logs, self.assertRaises(ProviderFailed):
+                    self.run_place('rejected', reason)
+                self.assertEqual(logs.output, ['WARNING:cj_usage.audit:M4_PLACE_REQUEST_REJECTED reason=%s kind=place' % reason])
+                self.assertNotIn(KEY, '\n'.join(logs.output))
+                self.assertEqual([(r['kind'], r['state']) for r in self.budget.inspect()], [('place', 'INTENT')])
+
+    def test_a_sent_request_without_a_complete_answer_is_still_unknown(self):
+        with self.assertRaises(BudgetUnknown):
+            self.run_place('unknown', 'transport_unknown')
+
+    def test_the_new_chain_tells_the_model_not_to_retry_and_the_run_goes_on(self):
+        worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'I could not look that up.'], city=SHANGHAI,
+                        tools_table={'tool.place': ProviderFailed('original live PLACE request rejected before send')})
+        run('Find restaurants in Shanghai.', worker)
+        content = worker.operations[2][2].messages[-1]['content']
+        self.assertIn('Do not send the same call again', content)
+        self.assertEqual(worker.operations[-1][1], 'model.tool_turn')
+
+
+if __name__ == '__main__':
+    unittest.main()

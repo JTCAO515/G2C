@@ -57,7 +57,25 @@ TOOLS = (
                             'no city is confirmed. There is no default city.')), required=['topic']),
 )
 NAMES = tuple(tool['function']['name'] for tool in TOOLS)
-_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS}
+
+# Tools the model sees only while their own switch is on (F3-c, #2735). They are not in TOOLS, NAMES or GROUPS, so the
+# list above, the intent table and every request stay byte for byte what they were while the switch is off. The host
+# (`lio_harness_host.WorkerTools.definitions`) appends them after TOOLS, in this order, when the switch allows.
+CURRENCY = 'convert_currency'
+OPTIONAL_TOOLS = (
+    _function(CURRENCY, 'Convert an amount between two currencies at the European Central Bank euro reference rate of '
+              'the latest published working day. It is a daily reference rate, not a bank, card or cash rate, and not live; '
+              'the result says which day it is from. Only about thirty major currencies are covered.', dict(
+                  amount=dict(type='string', format='decimal', examples=['100', '25.50'],
+                              description='A positive decimal number written with digits and at most one point; no sign, '
+                                          'comma or currency symbol.'),
+                  from_currency=dict(type='string', format='currency', examples=['USD'],
+                                     description='ISO 4217 code of the amount, three capital letters.'),
+                  to_currency=dict(type='string', format='currency', examples=['CNY'],
+                                   description='ISO 4217 code to convert into, three capital letters.'))),
+)
+OPTIONAL_NAMES = tuple(tool['function']['name'] for tool in OPTIONAL_TOOLS)
+_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS + OPTIONAL_TOOLS}
 
 # Four groups of what a traveler needs (#2735). Every tool is in exactly one; a group may be empty until its tools come.
 GROUPS = {
@@ -82,6 +100,7 @@ EXAMPLES = {
     'weather': dict(start_date='2026-12-10', end_date='2026-12-11'),
     'fact': dict(start_date='2026-12-10', end_date='2026-12-10'),
     'visitor_fact': dict(topic='payment'),
+    CURRENCY: dict(amount='100', from_currency='USD', to_currency='CNY'),
 }
 # What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
 _EXAMPLE_NOTES = {
@@ -91,6 +110,7 @@ _EXAMPLE_NOTES = {
     'weather': 'dates are local dates, start not after end',
     'fact': 'dates are local dates, start not after end',
     'visitor_fact': 'topic is one of payment, passport_booking, transport, internet, emergency',
+    CURRENCY: 'amount is a plain decimal string; currencies are three-letter ISO codes, for example USD, EUR, JPY, CNY',
 }
 
 
@@ -142,12 +162,30 @@ def no_results(name):
         'weather': 'A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.',
         'fact': 'Answer without the official excerpt and point the traveler to the National Immigration Administration '
                 '(nia.gov.cn, 12367).',
+        CURRENCY: 'The European Central Bank publishes no reference rate for one of these currencies, or the two codes are '
+                  'the same. Say the rate could not be looked up and tell the traveler to check a bank or payment app; '
+                  'do not estimate a rate from memory. Do not repeat the same call.',
         'visitor_fact': 'No reviewed guidance matched. Do not cite this lookup. If local rules matter and the city '
                         'is unknown, ask "Which city are you in?" Otherwise say what to check where.',
     }[name]
     if name == 'place_detail':
         hint += ' For the argument format only, see ' + example(name) + '.'
     return 'Nothing matched this call of %s. %s' % (name, hint)
+
+
+def _shaped(kind, text):
+    """`decimal`: 1 to 12 digits, then optionally a point and 1 to 6 digits (ASCII only). `currency`: three capital letters."""
+    if kind == 'currency':
+        return len(text) == 3 and all('A' <= letter <= 'Z' for letter in text)
+    whole, point, fraction = text.partition('.')
+    return (1 <= len(whole) <= 12 and whole.isascii() and whole.isdigit()
+            and (not point or 1 <= len(fraction) <= 6 and fraction.isascii() and fraction.isdigit()))
+
+
+def unavailable(name):
+    return ('%s is not available right now, so it was not run. Answer without it: say you cannot look up the rate here and '
+            'suggest a bank or payment app for the current rate. Do not estimate a rate from memory and do not call it '
+            'again.' % name)
 
 
 def _problem(name, value):
@@ -173,6 +211,8 @@ def _problem(name, value):
                 return '%s must be a string' % field
             if 'enum' in rule and item not in rule['enum']:
                 return '%s must be one of %s' % (field, ', '.join(rule['enum']))
+            if rule.get('format') in ('decimal', 'currency') and not _shaped(rule['format'], item):
+                return '%s must look like %s' % (field, ' or '.join(json.dumps(x) for x in rule['examples']))
             if not rule.get('minLength', 0) <= len(item) <= rule.get('maxLength', len(item)):
                 return '%s must be %s to %s characters' % (field, rule.get('minLength', 0), rule.get('maxLength', len(item)))
             if rule.get('format') == 'date':
@@ -188,6 +228,10 @@ def _problem(name, value):
                 return '%s must be a whole number' % field
             if not rule.get('minimum', item) <= item <= rule.get('maximum', item):
                 return '%s must be from %s to %s' % (field, rule['minimum'], rule['maximum'])
+    if name == CURRENCY and value['from_currency'] == value['to_currency']:
+        return 'from_currency and to_currency are the same currency'
+    if name == CURRENCY and not any(c in '123456789' for c in value['amount']):
+        return 'amount must be greater than zero'
     if set(_DATES) <= set(value) and date.fromisoformat(value['start_date']) > date.fromisoformat(value['end_date']):
         return 'start_date is after end_date'
     return None

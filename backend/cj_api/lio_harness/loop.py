@@ -4,6 +4,7 @@ import json
 
 from .data import Draft, ModelRequest, ToolResult
 from .intents import TOOL_NAMES
+from .tools import OPTIONAL_NAMES
 from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -40,7 +41,7 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     in this turn asked (`query_of`: the name and the arguments in one order), `failed` those of them that failed, and
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
     has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
-    if call.name not in TOOL_NAMES:
+    if call.name not in TOOL_NAMES and call.name not in OPTIONAL_NAMES:
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS

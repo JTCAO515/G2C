@@ -26,7 +26,7 @@ from cj_agent.provider import (
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
 )
 from cj_fact.contract_v1 import decode_query as fact_query
-from cj_fact.live_source import NOTICE_URL,WEATHER_URL,public_page,weather_response
+from cj_fact.live_source import ECB_URL,NOTICE_URL,WEATHER_URL,ecb_reference,public_page,weather_response
 from cj_fact.policy import FactFailure
 from cj_place.contract_v1 import decode_query,encode_result
 from cj_place.gaode import Config,prepare,parse_response
@@ -187,6 +187,11 @@ def _taxi_destination(data):
 def canonical_tool(name,raw,*,city=None):
     """Native argument data → existing strict domain codec; no new wire version."""
     value=json.loads(raw)
+    if name=='convert_currency':
+        # F3-c (#2735): the new chain's currency tool; its own strict codec, no city, no AMap.
+        from .currency_tools import conversion_query
+        try:return 'currency.1',canonical(conversion_query(value))
+        except ValueError:raise ProviderUnknown('currency arguments unavailable')from None
     if name=='visitor_fact':
         from cj_fact.visitor import decode_query as visitor_query,decode_query_v3 as visitor_query_v3
         if type(value)is not dict or not {'topic'}<=value.keys()<={'topic','city'}:raise ProviderUnknown('visitor fact argument fields invalid')
@@ -457,6 +462,7 @@ class RealTools:
         if 'fact'in allowed_native:self.national_tools.append(VISITOR_TOOL)
         self.runtime_fragments=None
         self.runtime_profile=None
+        self._ecb_cache={}   # {window: (snapshot, raw sha256)}: one supplier read per ECB publication window
         self.registrations=self._registrations()
 
     def _registrations(self):
@@ -478,6 +484,7 @@ class RealTools:
             'model.lio_tasks.1':Registration('model',self._lio_tasks_input),
             'tool.lio_city.1':Registration('tool',self._city_input),
             'tool.lio_place_check.1':Registration('tool',self._place_check_input),
+            'tool.currency.1':Registration('tool',self._currency_input),
             **pipeline,
             'memory.lio_extract.1':Registration('memory',self._lio_memory_input),
             **{'tool.'+name:Registration('tool',lambda argument,name=name:self._tool_input(name,argument)) for name in {NATIVE_REGISTRATION[n] for n in self.names}},
@@ -972,6 +979,69 @@ class RealTools:
             return Receipt(attempt,'visitor-local:'+metadata['response_sha256'],unit,1,output)
         return InvocationInput(original,None,bind,complete)
 
+    def _currency_input(self,argument):
+        """#2735 F3-c: `tool.currency.1`, the ECB's free daily reference rates for the new chain's convert_currency.
+
+        No key, no AMap bucket, cost 0 (kind `currency`, a zero unit hold). One supplier read per ECB publication window:
+        the parsed snapshot is kept in this process, so a later call in the window is still an original attempt and
+        receipt but sends nothing. Any failure after the supplier may have been reached is the same unknown outcome as
+        the NIA page's: the RUN stops unknown and nothing is retried."""
+        from . import currency_tools
+        raw_query,request_ref=argument
+        try:
+            value=json.loads(raw_query)
+            if type(value) is not dict or value.pop('version',None)!=currency_tools.CONVERSION:raise ValueError('version')
+            query=currency_tools.conversion_query(value)
+        except ValueError:raise ProviderUnknown('live model tool arguments unavailable') from None
+        # Only the canonical text of a valid query is an original input.
+        if canonical(query)!=(raw_query.encode() if type(raw_query) is str else raw_query):
+            raise ProviderUnknown('live model tool arguments unavailable')
+        original=canonical(dict(name='currency',query=query,request_ref=request_ref,synthetic_only=True))
+        metadata={};budget=self.services.model.authorization
+        def bind(operation,guard):
+            self.services.require_scope(operation.binding.scope)
+            self._require_national(operation.binding.scope)
+            def admitted():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                return valid
+            def invoke():
+                self.services.require_scope(operation.binding.scope)
+                budget.begin(operation.command.attempt_id,'currency',original);budget.check_date()
+                try:
+                    with _external_timing('currency',operation,admitted) as checked:
+                        now=datetime.now(currency_tools.ECB_ZONE);window=currency_tools.rate_window(now)
+                        held=self._ecb_cache.get(window)
+                        if checked() is not True:raise BudgetUnknown('original live tool authority invalid')
+                        # Original accounting admission has committed. Connect outside the first RUN/MESSAGE fence.
+                        yield ''
+                        if held is None:
+                            def receive(send_under_fence):
+                                return ecb_reference(guard=checked,send_under_fence=send_under_fence)
+                            with closing(_response_stream(receive)) as exchange:
+                                result=next(exchange)
+                                if isinstance(result,GuardedWireWrite):
+                                    yield result
+                                    result=next(exchange)
+                            snapshot=currency_tools.ecb_snapshot(result,now.date())
+                            held=(snapshot,hashlib.sha256(result).hexdigest())
+                            self._ecb_cache.clear();self._ecb_cache[window]=held
+                        snapshot,source_sha=held
+                        data=currency_tools.convert(snapshot,query,retrieved_at=datetime.now(timezone.utc).isoformat())
+                        raw=canonical(data)
+                    metadata.update(endpoint=ECB_URL,region='EU',response_sha256=hashlib.sha256(raw).hexdigest(),
+                                    source_sha256=source_sha,result_status=data['status'],actual_cost_cny='0')
+                    budget.finish(operation.command.attempt_id,metadata)
+                    if self.tool_evidence is not None:
+                        if admitted() is not True:
+                            raise BudgetUnknown('original tool authority changed before evidence capture')
+                        self.tool_evidence.record(operation,'currency',raw,metadata)
+                    yield raw.decode('utf8')
+                except (FactFailure,TimeoutError,OSError,UnicodeError,ValueError,currency_tools.PluginError):
+                    raise BudgetUnknown('original external tool outcome unknown') from None
+            return invoke
+        return InvocationInput(original,None,bind,_receipt(metadata))
+
     def _tool_input(self,name,argument):
         from .lio_weather import decode_query as city_weather_query
         raw_query,request_ref,*destination=argument
@@ -1041,6 +1111,14 @@ class RealTools:
                             raise
                         if guarded:external_guard.record('amap',name!='place' or result.state=='received')
                         if name=='place':
+                            if result.state=='rejected':
+                                # Refused by the transport's own checks before any connection (credentials_expired,
+                                # request_binding_invalid, request_deadline_expired, transport_configuration_invalid,
+                                # original_source_guard_required): nothing was sent, so nothing was billed (#2905).
+                                # A definite failure, not an unknown outcome: the RUN reserve is released and the
+                                # reason code, never the request or the key, is logged for the operator.
+                                _timing_log.warning('M4_PLACE_REQUEST_REJECTED reason=%s kind=%s',result.reason,kind)
+                                raise ProviderFailed('original live PLACE request rejected before send')
                             if result.state!='received':raise BudgetUnknown('original live PLACE outcome unknown')
                             parsed=parse_response(config,request,result.response,now=datetime.now(timezone.utc),basic=True,coordinate_only=coordinate_route)
                             raw=encode_result(parsed,evidence_kind='live_provider')
