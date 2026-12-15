@@ -328,7 +328,7 @@ export async function observations(plan: Focus): Promise<Observation[]> {
     `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
        a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red,
        (select count(*)::int from jsonb_array_elements(a.turn_calls) step where step->>'injected'='true') injected,
-       case when r.status in ('done','focus_rewrite') and
+       case when r.status in ('done','focus_rewrite','focus_screen') and
          (select count(distinct j.judge_model) from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is null)=$7
          and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
          and (${validJudges})=$7 and btrim(a.final_text) <> '' then a.composite end score,
@@ -368,7 +368,10 @@ async function reconcile(plan: Focus, confirm = false) {
     await q(`update rounds set status='failed', error='专测中断，已核对并保留部分回执' where id=$1 and status='running'`, [plan.pendingRound]);
   } else if (receipt.status === 'done' && sample.rewritten) {
     await q("update rounds set status='focus_rewrite' where id=$1 and status='done'", [plan.pendingRound]);
-  } else if (!['done', 'failed', 'focus_rewrite'].includes(receipt.status)) return false;
+  } else if (receipt.status === 'done' && plan.jury === 'single') {
+    // One judge's score is not the bank's two-judge score: keep it out of question averages and the home page.
+    await q("update rounds set status='focus_screen' where id=$1 and status='done'", [plan.pendingRound]);
+  } else if (!['done', 'failed', 'focus_rewrite', 'focus_screen'].includes(receipt.status)) return false;
   plan.rounds.push(plan.pendingRound);
   plan.pending = null;
   delete plan.pendingRound;
@@ -435,8 +438,9 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
       const decided = rewrite
         ? { champion: active.arms.find(arm => armKey(arm) === active.champion) ?? null, arms: active.arms.slice(0, ARM_SLOTS),
           vacancies: Math.max(0, ARM_SLOTS - active.arms.length), verdicts: [], promoted: null, dropped: [] as string[],
-          jury: 'single' as Jury, confirming: null, unconfirmed: active.unconfirmed ?? [] }
-        : screen(entries(history), active.arms, active.champion ?? null, active.confirming ?? null, active.unconfirmed ?? []);
+          jury: 'single' as Jury, confirming: null, unconfirmed: active.unconfirmed ?? [], checked: null }
+        : screen(entries(history), active.arms, active.champion ?? null, active.confirming ?? null, active.unconfirmed ?? [],
+          active.generation);
       const tried = new Set(history.flatMap(generation => generation.arms.map(arm => arm.text.trim())));
       const learned = await learn(active, marks, async () => save(active), async () => {
         const latest = await getSettings();
@@ -447,8 +451,13 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
       const title = (key: string) => active.arms.find(arm => armKey(arm) === key)?.title ?? key;
       const verdict = [
         decided.promoted ? '晋级为冠军：' + title(decided.promoted) : '',
-        decided.confirming ? '「' + title(decided.confirming) + '」累计已达晋级条件，下一代改为双评委复核，复核通过才晋级' : '',
-        active.confirming && !decided.promoted ? '「' + title(active.confirming) + '」双评复核未通过，不晋级，回到单评' : '',
+        decided.confirming && decided.confirming !== active.confirming
+          ? '「' + title(decided.confirming) + '」累计已达晋级条件，下一代改为双评委复核，复核通过才晋级' : '',
+        active.confirming && decided.checked === 'failed' ? '「' + title(active.confirming) + '」双评复核不如冠军，不晋级' : '',
+        active.confirming && decided.checked === 'short' && decided.confirming === active.confirming
+          ? '「' + title(active.confirming) + '」双评复核有效对照不足，再复核一代' : '',
+        active.confirming && decided.checked === 'passed' && decided.promoted !== active.confirming
+          ? '「' + title(active.confirming) + '」双评复核通过，但并入复核数据后累计成绩不再领先，暂不晋级' : '',
         decided.dropped.length ? '淘汰：' + decided.dropped.map(title).join('、') : '',
       ].filter(Boolean).join('；');
       plan = await createGeneration(learned.samples, next, [...decided.arms, ...learned.arms],

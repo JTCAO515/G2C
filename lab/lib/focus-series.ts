@@ -135,34 +135,40 @@ export function lineup(all: Entry[], current: Arm[], championKey: string | null,
   return { champion: next, arms, vacancies: ARM_SLOTS - arms.length, verdicts, promoted, dropped };
 }
 
+/** Fewest paired rounds a double-judged confirmation needs; with fewer (judge errors) it runs one more generation. */
+export const CONFIRM_PAIRS = 30;
+
 /**
  * The next lineup when generations are screened by one judge (JT 12-15): a challenger that passes promotion on the
- * pooled results is not promoted at once. The next generation is scored by both judges with the same arms, and the
- * challenger is promoted only if, on the double-judged rounds of that generation, it is still no worse than the one it
- * would replace (mean gain and accuracy not below 0, no red line the other side did not break). A challenger that fails
- * this confirmation is never sent to confirmation again and stays until it is dropped by the usual rules.
- * confirming: the arm key the generation that just finished was confirming, if any.
+ * pooled results is promoted at once only if every pooled round behind it was double-judged. Otherwise the next
+ * generation is scored by both judges with the same arms, and the challenger is promoted only if, on the double-judged
+ * rounds of that generation, it is still no worse than the one it would replace (mean gain and accuracy not below 0,
+ * no red line the other side did not break). One that fails is not sent to confirmation again under that champion.
+ * confirming: the arm key the generation that just finished (number `finished`) was confirming, if any.
  */
-export type Screened = Lineup & { jury: Jury; confirming: string | null; unconfirmed: string[] };
-export function screen(all: Entry[], current: Arm[], championKey: string | null, confirming: string | null, unconfirmed: string[]): Screened {
+export type Screened = Lineup & { jury: Jury; confirming: string | null; unconfirmed: string[]; checked: 'passed' | 'failed' | 'short' | null };
+export function screen(all: Entry[], current: Arm[], championKey: string | null, confirming: string | null, unconfirmed: string[],
+  finished: number): Screened {
   const failed = new Set(unconfirmed);
-  let confirmed = false;
+  let checked: Screened['checked'] = null;
   if (confirming) {
-    const finished = Math.max(...all.map(entry => entry.generation));
     // Every double-judged round of that generation counts, whatever its wording.
-    const checked = compare(all.filter(entry => entry.double && entry.generation === finished).map(entry => ({ ...entry, rewrite: false })),
+    const result = compare(all.filter(entry => entry.double && entry.generation === finished).map(entry => ({ ...entry, rewrite: false })),
       confirming, championKey ?? LIVE);
-    confirmed = checked.pairs > 0 && checked.gain !== null && checked.gain >= 0 && checked.accuracy !== null && checked.accuracy >= 0
-      && checked.red === 0;
-    if (!confirmed) failed.add(confirming);
+    checked = result.pairs < CONFIRM_PAIRS ? 'short'
+      : result.gain !== null && result.gain >= 0 && result.accuracy !== null && result.accuracy >= 0 && result.red === 0 ? 'passed' : 'failed';
+    if (checked === 'failed') failed.add(confirming);
   }
   // Challengers that failed confirmation are judged as if they could not be promoted.
   const base = lineup(all, current, championKey, failed);
-  if (!base.promoted || (confirmed && base.promoted === confirming)) return { ...base, jury: 'single', confirming: null, unconfirmed: [...failed] };
+  const allDouble = !!base.promoted && all.every(entry => entry.rewrite || !entry.marks.has(base.promoted!) || entry.double);
+  if (!base.promoted) return { ...base, jury: 'single', confirming: null, unconfirmed: [...failed], checked };
+  // A new champion: earlier failed confirmations were against the old one.
+  if (allDouble || (checked === 'passed' && base.promoted === confirming)) return { ...base, jury: 'single', confirming: null, unconfirmed: [], checked };
   // Hold the promotion: same arms (the drops still apply), both judges next generation.
   const champion = championKey ? current.find(arm => armKey(arm) === championKey) ?? null : null;
   const stay = current.filter(arm => armKey(arm) !== championKey && !base.dropped.includes(armKey(arm)));
   const arms = [...(champion ? [champion] : []), ...stay].slice(0, ARM_SLOTS);
   return { champion, arms, vacancies: ARM_SLOTS - arms.length, verdicts: base.verdicts, promoted: null, dropped: base.dropped,
-    jury: 'double', confirming: base.promoted, unconfirmed: [...failed] };
+    jury: 'double', confirming: base.promoted, unconfirmed: [...failed], checked };
 }

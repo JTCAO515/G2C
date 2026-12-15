@@ -259,12 +259,15 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
           values ('rewritten', $1,'fake','done',now()+interval '1 second')`,[selected[0].id]);
         await q(`insert into answers (id,round_id,contestant_id,blind_label,transcript,final_text,composite)
           values ('rewrite','rewritten',$1,'A','[{"role":"user","content":"different wording"}]','text',100)`,[LIVE_ID]);
+        // A single-judged series round is kept out of the bank's scores (status focus_screen): the question's latest
+        // score is still its two-judge bank round, and its moving average has one run.
+        assert.equal((await one<{ status: string }>('select status from rounds where id=$1', report!.rounds))?.status, 'focus_screen');
         for (const today of [true, false]) {
           const selectedRows = await q(scoreRows(true, today), ['fake', '', selected[0].id, 1, 0]);
-          assert.equal(selectedRows[0].round_id, report!.rounds[0]);
-          assert.equal((await one(scoreSummary(today), ['fake']))?.replies, today ? 1 : 51);
+          assert.equal(selectedRows[0]?.round_id, today ? undefined : selected[0].id);
+          assert.equal((await one(scoreSummary(today), ['fake']))?.replies ?? 0, today ? 0 : 50);
         }
-        assert.equal((await one(`${QUESTION_EVIDENCE} select runs from mode_questions where id=$2`, ['fake', selected[0].id]))?.runs, 2);
+        assert.equal((await one(`${QUESTION_EVIDENCE} select runs from mode_questions where id=$2`, ['fake', selected[0].id]))?.runs, 1);
         await q("update rounds set created_at=now()-interval '1 day' where created_at>=now()");
         beforeQuery = async sql => {
           if (!sql.includes('insert into judgments')) return;

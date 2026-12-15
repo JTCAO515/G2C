@@ -228,7 +228,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         {topic.variants.map(variant => <td key={variant.title}>{delta(variant.gain)}</td>)}<td>{topic.lead}</td></tr>)}</tbody>
     </table>
     <h2>逐题回放</h2>
-    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看那一轮的原答、两位评委的理由、各回答的生成时间；点题目看历次回答。</p>
+    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看那一轮的原答、评委的理由、各回答的生成时间；点题目看历次回答。</p>
     <div className="small">每轮四个回答同题同时生成：<b>同轮现役</b> = 现役提示词，不加注入；{arms.map((arm, index) => <details key={index} style={{ display: 'inline-block', marginRight: 12 }}>
       <summary><b>{'ABC'[index]}</b> = {arm.title}</summary><p className="muted">注入内容：{arm.text}</p></details>)}</div>
     <table className="focus-list">
@@ -241,7 +241,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           <td><Link href={`/rounds/${item.round_id}?reveal=1`}><ScoreTag value={item.score} /></Link></td>
           {row ? <>{row.marks.map((mark, slot) => <td key={slot}>
             <Link href={`/rounds/${row.round}?reveal=1`}>{mark.failed ? <span className="tag bad">失败</span> : <ScoreTag value={mark.score} />}</Link>
-          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{row.interrupted ? '中断' : complete(row) ? '看双评' : '缺证据'}</Link></td></>
+          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{row.interrupted ? '中断' : complete(row) ? '看评分' : '缺证据'}</Link></td></>
             : <td colSpan={5} className="muted small">{plan?.pending === item.id ? '待回执' : '待复测'}</td>}
         </tr>;
       })}</tbody>
