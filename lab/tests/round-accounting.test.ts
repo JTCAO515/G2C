@@ -441,6 +441,13 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       assert.deepEqual(await readBank('fake'), [
         { id: 'fake-weak', runs: 1, avg_score: 1 }, { id: 'real-weak', runs: 1, avg_score: 100 },
       ]);
+      // Both already answered by the current model (unscored, so the averages above stay), so the refresh branch passes.
+      const { MODEL_EPOCH } = await import('../lib/config.ts');
+      await q(`insert into rounds (id, question_id, status, data_mode, created_at) values
+        ('epoch-a', 'fake-weak', 'done', 'real', $1::timestamptz + interval '1 hour'),
+        ('epoch-b', 'real-weak', 'done', 'real', $1::timestamptz + interval '1 hour')`, [MODEL_EPOCH]);
+      await q(`insert into answers (id, round_id, contestant_id, blind_label, transcript, final_text)
+        values ('a-epoch-a', 'epoch-a', $1, 'A', '[]', 'ok'), ('a-epoch-b', 'epoch-b', $1, 'A', '[]', 'ok')`, [LIVE_ID]);
       t.mock.method(Math, 'random', () => 0.6); // Exercise the actual weak-question scheduler branch.
       process.env.LAB_FAKE_MODELS = '0';
       assert.equal((await pickQuestion())?.id, 'real-weak');

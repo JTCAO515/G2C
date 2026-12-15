@@ -198,12 +198,6 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   // JT's own questions that have not been answered yet always go first.
   const mine = await one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`, [mode]);
   if (mine) return mine;
-  // JT 2026-12-15: after DeepSeek moved deepseek-flash to a new snapshot, most rounds re-answer the bank so every
-  // question gets a score from the new model; JT's own questions first. The rest keep the usual experiment mix.
-  if (Math.random() < REFRESH_SHARE) {
-    const stale = await one<Question>(STALE_QUESTION, [mode]);
-    if (stale) return stale;
-  }
   const roll = Math.random();
   if (roll < 0.4) {
     const comparison = await one<Question>(
@@ -220,6 +214,12 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
     // Open-ended injections only play on questions their trigger matches.
     const injected = await injectionQuestion();
     if (injected) return injected;
+  }
+  // JT 2026-12-15: after DeepSeek moved deepseek-flash to a new snapshot, the rounds that are not harness comparisons
+  // re-answer the bank first so every question gets a score from the new model. Afterwards the usual mix resumes.
+  if (mode === 'real' && roll >= 1 - REFRESH_SHARE) {
+    const stale = await one<Question>(STALE_QUESTION, [mode]);
+    if (stale) return stale;
   }
   if (roll < 0.3) {
     const targeted = await one<Question>(

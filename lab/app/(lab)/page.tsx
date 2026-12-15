@@ -5,7 +5,7 @@ import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
-import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
+import { REFRESH_PROGRESS, scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
 import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
 import { clockLabel, dailyWindow, focusBudget, roundPlan } from '@/lib/daily-rounds';
 import { focusOnly } from '@/lib/focus-gate';
@@ -31,7 +31,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const pageUrl = (value: number, newest = recent) => `/?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals, progress] = await Promise.all([
     focusOnly(),
     getSettings(),
     runtimeStatus(),
@@ -55,19 +55,19 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
       `select model, sum(calls)::int as calls, sum(input_tokens)::text as input_tokens, sum(output_tokens)::text as output_tokens
        from usage group by model`),
-    one<{ first: string | null; rounds: number; questions: number; active: number; refs: number; prompts: number; same_mode: boolean;
+    one<{ first: string | null; rounds: number; questions: number; refs: number; prompts: number; same_mode: boolean;
       reports: number; tests_done: number; tests_running: number; better: number }>(
       `select (select min(created_at) from rounds) as first,
          not exists (select 1 from rounds where data_mode <> $1) as same_mode,
          (select count(*)::int from rounds where status = 'done') as rounds,
          (select count(*)::int from questions) as questions,
-         (select count(*)::int from questions where status = 'active') as active,
          (select count(*)::int from questions where reference_answer is not null) as refs,
          (select count(*)::int from prompts) as prompts,
          (select count(*)::int from harness_reports where status = 'ready') as reports,
          (select count(*)::int from harness_items where test_status = 'done') as tests_done,
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
          (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
+    period === 'model' ? one<{ active: number; refreshed: number }>(REFRESH_PROGRESS, [mode]) : Promise.resolve(undefined),
   ]);
   const plan = exclusive ? focusBudget(window, settings.dailyRounds) : roundPlan(window, settings.dailyRounds);
   const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
@@ -133,7 +133,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div><span>已回答问题</span><strong>{stats.answered}</strong><small>现役回答 {stats.replies} 次</small></div>
         <div><span>已评分问题</span><strong>{stats.scored}</strong><small>未评分 {stats.answered - stats.scored} 题</small></div>
         {period === 'model' ? (
-          <div><span>题库重答进度</span><strong>{stats.answered} / {totals?.active ?? '—'}</strong><small>新模型下答过的在用题</small></div>
+          <div><span>题库重答进度</span><strong>{progress ? `${progress.refreshed} / ${progress.active}` : '—'}</strong><small>新模型已答出的在用题</small></div>
         ) : <div><span>{fakeMode() ? '模拟估算 · 非账单' : today ? '今日费用估算' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(amount, 2)}</strong><small>{unknownPrice ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(amount / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>}
       </section>
 

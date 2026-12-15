@@ -7,12 +7,23 @@ export const SINCE_MODEL = `r.created_at >= '${MODEL_EPOCH}'::timestamptz`;
 /** today: Beijing today; model: since the current DeepSeek snapshot (MODEL_EPOCH); all: every reply ever. */
 export type Period = 'today' | 'model' | 'all';
 
-/** One active question with no successful live reply from the current model yet; JT's own (priority) first. */
-export const STALE_QUESTION = `${QUESTION_EVIDENCE} select mq.* from mode_questions mq where mq.status = 'active' and not exists (
+/** Whether the current model has a successful live reply in the original wording for question mq. */
+const REFRESHED = `exists (
   select 1 from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
-  where r.question_id = mq.id and r.data_mode = $1 and r.status = 'done' and ${SINCE_MODEL}
-    and a.error is null and btrim(a.final_text) <> '')
-order by mq.priority desc, random() limit 1`;
+  where r.question_id = mq.id and r.data_mode = $1 and r.status = 'done' and ${SINCE_MODEL} and ${ORIGINAL_WORDING}
+    and a.error is null and btrim(a.final_text) <> '')`;
+const ATTEMPTS = `(select count(*) from rounds r where r.question_id = mq.id and r.data_mode = $1 and ${SINCE_MODEL})`;
+/** Most new-model rounds one question gets before the refresh leaves it to the normal mix (it may keep failing). */
+export const REFRESH_ATTEMPTS = 3;
+
+/** One active question the current model has not answered yet: fewest attempts first, then JT's (priority), then random. */
+export const STALE_QUESTION = `${QUESTION_EVIDENCE} select mq.* from mode_questions mq
+where mq.status = 'active' and not ${REFRESHED} and ${ATTEMPTS} < ${REFRESH_ATTEMPTS}
+order by ${ATTEMPTS}, mq.priority desc, random() limit 1`;
+
+/** Active questions, and how many of them the current model has answered. */
+export const REFRESH_PROGRESS = `select count(*)::int as active, count(*) filter (where ${REFRESHED})::int as refreshed
+from questions mq where mq.status = 'active'`;
 export const PERIODS: readonly Period[] = ['today', 'model', 'all'];
 const since = (period: Period | boolean) => {
   const value = period === true ? 'today' : period === false ? 'all' : period;
