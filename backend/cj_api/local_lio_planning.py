@@ -20,6 +20,7 @@ from cj_message.needs_binding import needs_scope_for
 from cj_needs.domain import InvalidInput, decode, exact
 from cj_needs.preview import encode, preview
 from . import lio_place_check
+from .lio_dialogue_history import traveler_message
 from .lio_plan_pace import PlanPace,saved_summary
 from cj_run.postgres import CommitUnknown
 
@@ -273,7 +274,7 @@ class InvalidDiscussionAnswer(ProviderUnknown):
 
 
 def discuss(worker, binding, state, locale, turns, references, *, day_count=None, planning_window=None, introduction=None, destination=None):
-    messages = [{'role': 'user', 'content': turn.text} for turn in turns]
+    messages = [traveler_message(turn.text) for turn in turns]
     remembered = False
     if worker.memory_run is not None:
         current = worker.memory_run.messages(turns[-1].text)
@@ -694,7 +695,7 @@ def extract(worker, binding, locale, turns, references):
     source = '\n'.join(texts)
     days = ', '.join(turn.question_day.isoformat() for turn in turns)
     system = SYSTEM + f' Local dates in China for the user messages, in order: {days}. Resolve explicitly stated relative days.'
-    messages = [{'role': 'user', 'content': text} for text in texts]
+    messages = [traveler_message(text) for text in texts]
     raw = ''.join(worker._registered_stream(
         binding, 'model.lio_intake.0', 'model.answer', (messages, system, worker.provider),
         message_refs=references))

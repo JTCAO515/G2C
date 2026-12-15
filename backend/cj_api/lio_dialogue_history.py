@@ -94,6 +94,16 @@ def read_answers(database, binding, message_ids, mask=None):
     return None, {row[0] for row in rows}
 
 
+def traveler_message(text):
+    """Mark a traveler quote of the reserved Memory prefix before masking can
+    change the bytes cleanup uses to distinguish that quote from a real slot."""
+    from cj_message.lio_plan_memory import MEMORY_PREFIX
+    from .lio_harness.switch import pii_mask_enabled
+    if text.startswith(MEMORY_PREFIX) and pii_mask_enabled():
+        text = 'Traveler: ' + text
+    return dict(role='user', content=text)
+
+
 def alternate(history, texts, refs, replies, answered, locale):
     """history, then each earlier original followed by one assistant message, then the current text.
 
@@ -107,7 +117,7 @@ def alternate(history, texts, refs, replies, answered, locale):
     language = 'zh' if locale == 'zh' else 'en'
     messages = list(history)
     for text, ref in zip(prior, refs):
-        messages.append(dict(role='user', content=text))
+        messages.append(traveler_message(text))
         mid = ref['message_id']
         if replies is None:
             reply = NOT_SHOWN[language] if mid in answered else NO_ANSWER[language]
@@ -115,7 +125,7 @@ def alternate(history, texts, refs, replies, answered, locale):
             reply = (cut(replies[mid], language) if mid in replies else NOT_SHOWN[language] if mid in answered
                      else NO_ANSWER[language])
         messages.append(dict(role='assistant', content=reply))
-    messages.append(dict(role='user', content=current))
+    messages.append(traveler_message(current))
     return messages
 
 
