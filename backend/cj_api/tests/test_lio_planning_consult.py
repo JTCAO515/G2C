@@ -453,6 +453,36 @@ class PlanningConsult(unittest.TestCase):
             self.skipTest('deploy tree not present')
         self.assertIn("'" + SWITCH + "'", path.read_text(encoding='utf-8'))
 
+    def test_ride_payment_and_ticket_channel_questions_answer_but_changes_stay_in_the_plan(self):
+        """#2807 review of #3222: pairs of the same wording, one a fact about the ride or the ticket, one a change."""
+        from cj_api.lio_planning_consult import plain_fact_question
+        answered = ('Can I take the bus then pay cash?', 'Can I take the bus then pay for my ticket on board?',
+                    'Can I take the bus and pay by card or cash?', 'Can I take the bus and pay in cash?',
+                    'Can I take the bus and pay by card?', 'Can I take a taxi and pay in cash?',
+                    'Can I take the bus and bring my luggage?',
+                    'Can I go to the ticket office in place of using the app?', '门票能改在开门后买吗？',
+                    'Can I visit free of charge before closing?', 'Can I visit without a reservation before closing?',
+                    '故宫门票能改在网上买吗？')
+        stays = ('故宫的参观时间能改在周一开门时吗？', '故宫，能改在闭馆前一小时吗？',
+                 'Can I visit the free museum in place of the temple?',
+                 'Should I do the free museum in place of the zoo tomorrow?',
+                 'Can I take the bus and pay by card then visit a free museum?',
+                 'Can I take the bus and then take a taxi?', 'Can I take the bus and pay in cash, and take a taxi?',
+                 '门票多少钱？晚饭换这家餐厅行吗？')
+        self.assertEqual([text for text in answered if not plain_fact_question(text)], [])
+        self.assertEqual([text for text in stays if plain_fact_question(text)], [])
+        for text in ('Can I take the bus and pay a visit to the zoo?', 'Can I take a taxi and pay a visit to the Summer Palace?',
+                     'Can I take the train then pay a visit to the Great Wall?', 'Can I take the bus then pay a taxi to the zoo?',
+                     'Can I take the bus and pay for the train to the Great Wall?', 'Can I take the bus then pay for the train?',
+                     'Should I visit the Lama Temple in place of booking the Forbidden City?',
+                     'Can I visit the Summer Palace in place of paying for the Forbidden City?',
+                     'Can I do the zoo in place of reserving the museum?',
+                     'Can I visit the Forbidden City in place of using the free afternoon?',
+                     'Can I go to the ticket office in place of the museum?',
+                     'Can I go to the ticket office in place of using the app and then visit the zoo?',
+                     'Can I visit the free Machine Museum in place of the zoo?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()
