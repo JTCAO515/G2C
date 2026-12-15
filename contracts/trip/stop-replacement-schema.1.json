@@ -63,6 +63,19 @@
         "content_sha256": {"$ref": "#/$defs/Hash"}
       }
     },
+    "PreparationQueryResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "review"],
+      "properties": {
+        "request_id": {"$ref": "../api/openapi.json#/components/schemas/RequestId"},
+        "review": {"oneOf": [{"$ref": "#/$defs/Review"}, {"type": "null"}]}
+      }
+    },
+    "PreparationResponse": {
+      "$ref": "#/$defs/PreparationQueryResponse",
+      "properties": {"review": {"type": "object"}}
+    },
     "Decision": {
       "type": "object",
       "additionalProperties": false,

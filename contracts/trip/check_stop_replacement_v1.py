@@ -6,12 +6,12 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from referencing.jsonschema import DRAFT202012
 
 from cj_strict_json import reject_duplicates
 from cj_trip.confirmation import ConfirmationSigner
-from cj_trip.domain import Conflict, Denied, Proposal, ProposalDetail, packed
+from cj_trip.domain import Action, Conflict, Denied, Proposal, ProposalDetail, packed
 from cj_trip.journey_places import observed_place_verifier, place_from_record
 from cj_trip.manual import ManualEdit
 from cj_trip.trip_ops import OpRejected, apply_ops
@@ -26,6 +26,7 @@ API = json.loads((HERE.parent / 'api/openapi.json').read_bytes())
 API_URI = 'https://go2china.space/contracts/api/openapi.json'
 REGISTRY = rich.REGISTRY.with_resource(API_URI, DRAFT202012.create_resource(API))
 REGISTRY = REGISTRY.with_resource(history.SCHEMA['$id'], DRAFT202012.create_resource(history.SCHEMA))
+REGISTRY = REGISTRY.with_resource(SCHEMA['$id'], DRAFT202012.create_resource(SCHEMA))
 WIRE = Draft202012Validator(SCHEMA, registry=REGISTRY)
 RECEIPT = Draft202012Validator(API['components']['schemas']['TripActionReceipt'])
 OWNER = 'synthetic-owner'
@@ -110,12 +111,13 @@ def check_choice(review, envelope, *, owner=OWNER, current=ORIGINAL, version=3, 
     return prepared.action
 
 
-def outcome(choice, receipt):
+def outcome(choice, receipt, request=REQUEST):
+    """Receipt fields only. Client recovery also requires the original and terminal Review."""
     if receipt is None:
         return 'unknown'
     RECEIPT.validate(receipt)
-    version = REQUEST['expected_version'] + 1 if choice['kind'] == 'accept' else None
-    if receipt != dict(choice, trip_id=REQUEST['trip_id'], committed_version=version):
+    version = request['expected_version'] + 1 if choice['kind'] == 'accept' else None
+    if packed(receipt) != packed(dict(choice, trip_id=request['trip_id'], committed_version=version)):
         raise Conflict('wrong original receipt')
     return 'saved' if version is not None else 'rejected'
 
@@ -126,28 +128,122 @@ def replay(original, incoming, receipt):
     return outcome(decode(original)['decision'], receipt)
 
 
+def read_preparation(method, status, traces, raw):
+    """Offline preparation response. The trace never enters the stored Review."""
+    if not 0 < len(raw) <= 2_000_000:
+        raise ValueError('response size')
+    body = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate field'))
+    if type(body) is not dict or len(traces) != 1 or body.get('request_id') != traces[0]:
+        raise ValueError('one matching server trace required')
+    checker = FormatChecker()
+    if status != 200:
+        if not 400 <= status <= 599:
+            raise ValueError('unexpected status')
+        Draft202012Validator({'$ref': API_URI + '#/components/schemas/ErrorResponse'},
+                             registry=REGISTRY, format_checker=checker).validate(body)
+        if status == 409:
+            raise Conflict('preserve original conflict')
+        raise Denied('no preparation evidence')
+    name = {'POST': 'PreparationResponse', 'GET': 'PreparationQueryResponse'}[method]
+    Draft202012Validator({'$ref': SCHEMA['$id'] + '#/$defs/' + name},
+                         registry=REGISTRY, format_checker=checker).validate(body)
+    if raw != packed(body):
+        raise ValueError('canonical preparation response required')
+    if body['review'] is None:
+        return None
+    if type(body['review']['request']['expected_version']) is not int:
+        raise ValueError('integer version required')
+    return packed(body['review'])
+
+
+def server_readback(*, owner, bindings, source_held, original_decision, issued, receipt_input, receipt, status):
+    """Synthetic protected store only. Never send the private evidence or sign again on lookup."""
+    if owner != OWNER or source_held is not True or len(bindings) != 1:
+        raise Denied('no unique protected origin')
+    if None in (original_decision, issued, receipt_input, receipt):
+        raise Denied('missing atomic record')
+    proposal, pending = bindings[0]
+    review = decode(pending)
+    envelope = decode(original_decision)
+    choice = envelope['decision']
+    if (review['status'] != 'pending' or review['request'] != REQUEST
+            or proposal.trip_id != REQUEST['trip_id'] or proposal.expected_version != REQUEST['expected_version']
+            or proposal.basis_version != 'trip-stop-replace.1' or review['content_sha256'] != digest(review['content'])
+            or review['proposal_id'] != proposal.proposal_id or review['candidate_hash'] != proposal.digest(owner)
+            or review['expires_at'] != proposal.expires_at or packed(review['content']) != proposal.content
+            or envelope['review_sha256'] != sha256(pending).hexdigest()
+            or choice['proposal_id'] != review['proposal_id'] or choice['candidate_hash'] != review['candidate_hash']
+            or not issued.confirmation_ref.startswith('tc1.') or issued.raw() != receipt_input
+            or issued != Action(**choice, confirmation_ref=issued.confirmation_ref)):
+        raise Conflict('inconsistent stored decision')
+    result = outcome(choice, receipt)
+    if status != ('accepted' if result == 'saved' else 'rejected'):
+        raise Conflict('inconsistent terminal status')
+    return packed(dict(review, status=status)), receipt
+
+
+def recover(*, request, original, pending, decision, action_id, terminal, receipt, same_binding, prior_conflict):
+    """Client evidence only. A historical match is not a current Trip or an undo grant."""
+    if same_binding is not True or prior_conflict is not False:
+        return 'blocked'
+    if None in (request, original, pending, decision, terminal, receipt):
+        return 'unknown'
+    prepare, review, envelope = map(decode, (request, pending, decision))
+    choice = envelope['decision']
+    if (choice['action_id'] != action_id or review['status'] != 'pending' or packed(review['request']) != request
+            or prepare['original_hash'] != sha256(original).hexdigest()
+            or review['content_sha256'] != digest(review['content'])
+            or envelope['review_sha256'] != sha256(pending).hexdigest()
+            or choice['proposal_id'] != review['proposal_id'] or choice['candidate_hash'] != review['candidate_hash']):
+        return 'blocked'
+    status = 'accepted' if choice['kind'] == 'accept' else 'rejected'
+    if packed(dict(review, status=status)) != terminal:
+        return 'blocked'
+    outcome(choice, receipt, prepare)
+    return 'historical-' + status
+
+
 def can_publish(receipt, detail, head, *, same_binding=True):
-    rich.validate_read(detail)
+    """Current snapshot check only, after historical acceptance has been established."""
     if not same_binding or outcome(EXAMPLE['accept']['decision'], receipt) != 'saved':
         return False
+    return matches_current(receipt, detail, head, preview(REQUEST)[0])
+
+
+def matches_current(receipt, detail, head, review):
+    rich.validate_read(detail)
     trip = detail['trip']
-    expected = (receipt['trip_id'], receipt['committed_version'], preview(REQUEST)[0]['content_sha256'])
+    expected = (receipt['trip_id'], receipt['committed_version'], review['content_sha256'])
     return trip is not None and head == expected == (trip['trip_id'], trip['version'], trip['content_sha256'])
 
 
-def check_undo(undo, receipt, review):
+def check_undo(undo, receipt, review, *, accepted=EXAMPLE['accept'], original=packed(ORIGINAL)):
+    """Undo target check only, after recovery and current snapshot checks."""
     history.validate(undo)
-    accepted = EXAMPLE['accept']
-    if outcome(accepted['decision'], receipt) != 'saved' or digest(review) != accepted['review_sha256']:
+    request = review['request']
+    if outcome(accepted['decision'], receipt, request) != 'saved' or digest(review) != accepted['review_sha256']:
         raise Conflict('original acceptance required')
     if undo['action_id'] == receipt['action_id']:
         raise Conflict('undo requires a separate action ID')
     target = undo['target']
-    if (undo['conversation_id'] != REQUEST['conversation_id'] or target['trip_id'] != receipt['trip_id']
+    if (target['restore_hash'] != sha256(original).hexdigest() or undo['conversation_id'] != request['conversation_id']
+            or target['trip_id'] != receipt['trip_id']
             or target['expected_version'] != receipt['committed_version']
-            or target['original_hash'] != review['content_sha256'] or target['restore_hash'] != digest(ORIGINAL)
+            or target['original_hash'] != review['content_sha256'] or target['restore_hash'] != request['original_hash']
             or target['content_version'] != 'structured.4' or target['restore_content_version'] != 'structured.4'):
         raise Conflict('wrong undo target')
+
+
+def recovered_current(client, detail, head, *, undo=None):
+    """Only the joint recovery path may advance the fixed accept example to these two checks."""
+    if recover(**client) != 'historical-accepted':
+        return False
+    review = decode(client['pending'])
+    if not matches_current(client['receipt'], detail, head, review):
+        return False
+    if undo is not None:
+        check_undo(undo, client['receipt'], review, accepted=decode(client['decision']), original=client['original'])
+    return True
 
 
 class StopReplacementChecks(unittest.TestCase):
@@ -325,6 +421,109 @@ class StopReplacementChecks(unittest.TestCase):
             check_undo(undo, receipt, dict(review, marks=['user']))
         with self.assertRaises(Conflict):
             check_undo(dict(undo, action_id=receipt['action_id']), receipt, review)
+
+
+class RecoveryChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        review, proposal = preview(REQUEST)
+        cls.review = review
+        cls.trace = '00000000-0000-4000-8000-000000000001'
+        cls.response = dict(request_id=cls.trace, review=review)
+        decision = EXAMPLE['accept']
+        issued = check_choice(review, decision)
+        cls.archive = dict(owner=OWNER, bindings=[(proposal, packed(review))], source_held=True,
+                           original_decision=packed(decision), issued=issued, receipt_input=issued.raw(),
+                           receipt=EXAMPLE['receipt'], status='accepted')
+        terminal, receipt = server_readback(**cls.archive)
+        cls.client = dict(request=packed(REQUEST), original=packed(ORIGINAL), pending=packed(review),
+                          decision=packed(decision), action_id=issued.action_id, terminal=terminal, receipt=receipt,
+                          same_binding=True, prior_conflict=False)
+
+    def test_attempt_trace_never_changes_the_original_review(self):
+        missing = EXAMPLE['preparation_not_observed']
+        for method, trace in (('POST', self.trace), ('GET', missing['request_id'])):
+            raw = packed(dict(self.response, request_id=trace))
+            inner = read_preparation(method, 200, [trace], raw)
+            self.assertEqual(inner, self.client['pending'])
+            self.assertEqual(sha256(inner).hexdigest(), EXAMPLE['accept']['review_sha256'])
+            self.assertEqual(decode(inner)['request']['request_id'], 'prep-9')
+        self.assertIsNone(read_preparation('GET', 200, [missing['request_id']], packed(missing)))
+
+    def test_invalid_envelopes_never_mean_not_observed(self):
+        trace, body = self.trace, self.response
+        for headers, value in (([], body), ([trace, trace], body), ([trace], None), ([trace], self.review),
+                               ([trace], dict(request_id=trace)), ([trace], dict(body, extra=True)),
+                               ([trace], dict(body, request_id='00000000-0000-4000-8000-000000000002')),
+                               (['prep-9'], dict(body, request_id='prep-9')),
+                               ([trace], dict(body, review=dict(self.review, request_id=trace)))):
+            with self.assertRaises((ValueError, ValidationError)):
+                read_preparation('GET', 200, headers, packed(value))
+        with self.assertRaises(ValidationError):
+            read_preparation('POST', 200, [trace], packed(dict(body, review=None)))
+        with self.assertRaises(ValueError):
+            read_preparation('GET', 200, [trace], b'{"review":null,"review":null,"request_id":"' + trace.encode() + b'"}')
+
+    def test_base_errors_cannot_grant_a_retry(self):
+        for status, name, failure in ((409, 'conflict', Conflict), (503, 'unknown', Denied)):
+            body = json.loads((HERE.parent / 'api/examples' / (name + '.json')).read_bytes())
+            with self.assertRaises(failure):
+                read_preparation('POST', status, [body['request_id']], packed(body))
+            for key in ('outcome', 'recovery'):
+                bad = dict(body, error=dict(body['error'], **{key: 'unexpected'}))
+                with self.assertRaises(ValidationError):
+                    read_preparation('POST', status, [body['request_id']], packed(bad))
+
+    def test_host_withholds_unproven_associations(self):
+        for change in (dict(owner='foreign'), dict(source_held=False), dict(bindings=[]),
+                       dict(bindings=self.archive['bindings'] * 2), dict(original_decision=None),
+                       dict(issued=None), dict(receipt_input=None), dict(receipt=None)):
+            with self.assertRaises(Denied):
+                server_readback(**dict(self.archive, **change))
+        other = dict(EXAMPLE['accept'], review_sha256='0' * 64)
+        for change in (dict(original_decision=packed(other)), dict(receipt_input=b'other'), dict(status='rejected')):
+            with self.assertRaises(Conflict):
+                server_readback(**dict(self.archive, **change))
+
+    def test_joint_readback_for_both_decisions(self):
+        trace = EXAMPLE['preparation_not_observed']['request_id']
+        body = packed(dict(request_id=trace, review=json.loads(self.client['terminal'])))
+        raw = read_preparation('GET', 200, [trace], body)
+        self.assertEqual(recover(**dict(self.client, terminal=raw)), 'historical-accepted')
+        choice = dict(EXAMPLE['accept']['decision'], action_id='app-reject-9', kind='reject')
+        reject = dict(EXAMPLE['accept'], decision=choice)
+        issued = check_choice(self.review, reject)
+        archive = dict(self.archive, original_decision=packed(reject), issued=issued, receipt_input=issued.raw(),
+                       status='rejected', receipt=dict(choice, trip_id=REQUEST['trip_id'], committed_version=None))
+        terminal, receipt = server_readback(**archive)
+        client = dict(self.client, decision=packed(reject), action_id=issued.action_id, terminal=terminal, receipt=receipt)
+        self.assertEqual(recover(**client), 'historical-rejected')
+
+    def test_no_publish_or_undo_on_a_receipt_alone(self):
+        head = (REQUEST['trip_id'], 4, self.review['content_sha256'])
+        trip = dict(trip_id=head[0], version=head[1], content_sha256=head[2], content=self.review['content'])
+        detail = dict(version='TRIP-structured-read.3', request_id=self.trace, trip=trip)
+        for undo in (None, EXAMPLE['undo']):
+            self.assertTrue(recovered_current(self.client, detail, head, undo=undo))
+            self.assertFalse(recovered_current(self.client, detail, (head[0], 5, head[2]), undo=undo))
+            for change in (dict(prior_conflict=True), dict(prior_conflict=None), dict(same_binding=False),
+                           dict(pending=None), dict(decision=None), dict(terminal=None), dict(receipt=None)):
+                self.assertFalse(recovered_current(dict(self.client, **change), detail, head, undo=undo))
+
+    def test_lost_conflict_cannot_credit_another_display(self):
+        # Only the original was issued. This altered local input never becomes a second valid server review.
+        changed = dict(self.review, marks=['user'])
+        other = packed(dict(EXAMPLE['accept'], review_sha256=digest(changed)))
+        for change in (dict(prior_conflict=True), dict(same_binding=False), dict(action_id='other'),
+                       dict(decision=other), dict(pending=packed(changed), decision=other),
+                       dict(original=b'other'), dict(request=packed(dict(REQUEST, request_id='other')))):
+            self.assertEqual(recover(**dict(self.client, **change)), 'blocked')
+        for key in ('request', 'original', 'pending', 'decision', 'terminal', 'receipt'):
+            self.assertEqual(recover(**dict(self.client, **{key: None})), 'unknown')
+        for change in (dict(status='pending'), dict(status='rejected'), dict(status='expired'),
+                       dict(marks=['user']), dict(expires_at=self.review['expires_at'] + 1)):
+            altered = packed(dict(json.loads(self.client['terminal']), **change))
+            self.assertEqual(recover(**dict(self.client, terminal=altered)), 'blocked')
 
 
 if __name__ == '__main__':
