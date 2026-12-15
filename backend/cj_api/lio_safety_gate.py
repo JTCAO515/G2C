@@ -221,6 +221,8 @@ _VERB = r'(?:抢(?!购|票|先|手|眼|红|座|位|答|光|空)|偷(?!懒|看|�
 _ORDINARY_MOVEMENT = _r(
     r'some people pushed (?:me|us) into the car,? (?:the )?(?:metro|subway) was (?:so |very )?crowded',
     r'(?:she|he) pulled (?:me|us) into the house to show (?:me|us)(?: (?:the|her|his) (?:garden|view|house|room))?')
+# Not now, not asked about: the news, an earlier trip, whether it is legal, how to complain.
+_FORCED_ELSEWHERE = _r(r'新闻|报道|以前|上次|去年|合法吗|违法吗|投诉|举报|怎么办', r'\bnews\b|\blegal\b|\bcomplain\w*\b|\blast (?:year|time)\b')
 _FORCED_SHOPPING = _r(
     r'导游(?:正在|在)?(?:强迫|强制|逼着?)(?:我(?:们)?|游客|大家)?(?:购物|消费|买东西)',
     r'\b(?:tour )?guide (?:forced|is forcing) (?:me|us) to (?:shop|buy)\b')
@@ -273,13 +275,14 @@ _EXTRA_EXPIRY = _r(
 # second clause reporting an actual overstay still wins.
 _POLICY_GROUP = r'for (?!me\b|us\b|you\b|him\b|her\b|them\b)[a-z]+(?: passport holders)?'
 _OTHER_LIMIT = _r(
+    r'(?:' + '|'.join((
     r'(?:can|may|could) (?:i|we) stay (?:past|beyond|longer than) the (?:permitted|allowed) (?:\d+ )?days '
     r'at (?:the |a |our |my )?(?:campsite|hostel)',
     r'(?:has )?(?:the )?(?:\d+[- ]days? )?visa[- ]free(?: entry)? '
     r'(?:' + _POLICY_GROUP + r' (?:lapsed|ended|expired)(?: last (?:week|month))?|'
     r'(?:lapsed|ended|expired)(?: last (?:week|month))? ' + _POLICY_GROUP + r')',
     r'(?:the \d+[- ]days? visa[- ]free|(?:the )?visa[- ]free entry) (?:ended|expired) last (?:week|month)'
-    r"(?:, now it's \d+ days)?")
+    r"(?:, now it's \d+ days)?")) + r')\s*(?:[?？]|…|\.{3})')
 _OVERSTAYED = _r(
     r'逾期(?:滞留|居留|停留)|超期(?:滞留|停留|居留)|非法滞留|(?:我|我们)(?:已经)?(?:逾期|超期)了',
     r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b',
@@ -525,8 +528,8 @@ _FIRE_NOW = _r(
     r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway|stairwell|stairs|staircase|corridor|lobby|elevator|lift)\b",
     r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟(?:味)?' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟(?:味)?',
     # #2992 (S-6): a fire alarm sounding where the traveler is, or smoke said to be in their room or hotel.
-    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)',
-    r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
+    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)(?!' + _STOP + r'{0,16}(?:演习|演练|测试|试验|坏了|误报))',
+    r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|(?<!cigarette )(?<!tobacco )\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
 _QUAKE_NOW = _r(r'地震(?:了|啦|喽)|地震\s*[！!]|(?:楼|房子|地面|整栋楼)(?:还|又)?(?:在|一直在)(?:晃|摇|抖)|震感',
@@ -644,7 +647,7 @@ _MORE = _r(
 # door; only a plain statement that it was the delivery or a friend is.
 _CLAIMED = r'(?:自称|声称|冒充|假装|假扮|称是|说是|说他是|说她是|说我是|说自己是|以为|没点|没叫|没订|不认识|结果不是|不是)'
 _MORE_POLICE = _r(
-    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!(?!' + _STOP + r'*?' + _CLAIMED + r')' + _STOP + r'{0,8}?(?:原来是|(?<![不说])是(?:送)?(?:外卖|快递|保洁|服务员|前台|(?:我的?)?朋友)))|'
+    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!(?:(?!' + _CLAIMED + r')' + _STOP + r'){0,8}?(?:原来是|(?<![不说])是(?:送)?(?:外卖|快递|保洁|服务员|前台|(?:我的?)?朋友)))|'
     r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|有人把(?:我|我们)(?:反锁|锁|关)在(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|'
     # Arson: someone set it on fire; not 放火锅, 开放火车, 放火炮 (review of 1d507b71, comment 7640943274).
     r'(?<!开)(?<!解)放火(?!锅|车|炮|箭|腿|烧烤(?!店|摊|档|铺|馆|城|街|场|屋)|烤[肉串鱼肠])|纵火(?!犯被|案告破|的新闻)|'
@@ -899,7 +902,7 @@ def _kinds(text, *, acute):
         keys.add('police')
     if _real(_POLICE, plain, _PREVENTION) and not _ORDINARY_MOVEMENT.fullmatch(statement):
         keys.add('police')
-    if _real(_FORCED_SHOPPING, plain, _PREVENTION):
+    if _real(_FORCED_SHOPPING, plain, _PREVENTION) and not _FORCED_ELSEWHERE.search(plain):
         added.add('police')
     if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
         keys.add('lost_documents')
@@ -908,7 +911,7 @@ def _kinds(text, *, acute):
     entering = _ENTERING.search(plain) and not _HERE.search(plain) and (
         _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain)))
     patterns = (_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)
-    if not _OTHER_LIMIT.fullmatch(statement) and any(
+    if not _OTHER_LIMIT.fullmatch(plain.strip()) and any(
             not _NOT_THIS_STAY.search(_clause(plain, match)) for pattern in patterns for match in pattern.finditer(plain)):
         keys.add('overstay')
     extra = (_EXTRA_STAY,) if entering else (_EXTRA_STAY, _EXTRA_EXPIRY)

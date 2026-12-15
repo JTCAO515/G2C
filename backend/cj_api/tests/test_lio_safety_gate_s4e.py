@@ -129,3 +129,17 @@ class S4e(unittest.TestCase):
                 worker = host.Worker(['OK'])
                 worker.lio_memory = SimpleNamespace(extract=lambda *_: self.fail('unexpected extraction'))
                 host.run(text, worker, locale='zh')
+
+    def test_review_round_one(self):
+        """Opus review of f0a2cc5ff: a bare statement of one's own overstay is no policy question; a claim before the identity
+        keeps a banging door alarming, an identity followed by relief does not; drills and cigarette smoke are no fire."""
+        for text in ('visa free entry expired last month', 'visa free entry expired last week.', 'The 30-day visa-free ended last week',
+                     'the 30-day visa free expired last month!', 'visa-free for americans expired last week'):
+            with self.subTest(text=text):
+                self.assertIn('overstay', g.recognise(text))
+        for text in ('有人砸门，原来是我朋友，不是坏人', '有人一直砸门，原来是外卖，我还以为是坏人', '有人砸门 吓死我了 原来是朋友 不是什么坏人',
+                     '有人砸门，原来是快递，我不认识他', '有人砸门 原来是外卖 不是我点的', '酒店火警警报响了，是演习', '酒店火警警报响了，说是测试',
+                     'cigarette smoke in my room from next door', '导游强迫购物合法吗', '云南导游强迫购物的新闻', '导游强迫购物怎么投诉'):
+            with self.subTest(text=text):
+                self.assertEqual(g.recognise(text), ())
+
