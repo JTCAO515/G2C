@@ -154,3 +154,28 @@ class TripSaveTests(unittest.TestCase):
         self.assertIn('固定', status.reason)
         self.assertEqual(self.journey.query.call_args_list,
                          [call('trip-ops-' + bad.key[:32]), call(self.key), call(self.key)])
+
+    def test_first_turn_creates_an_undated_journey_before_proposing_and_saves_no_trip(self):
+        """#2644: the container exists for the first travel turn; the Trip content stays a proposal."""
+        order = Mock()
+        order.attach_mock(self.journey.store.ensure, 'ensure')
+        order.attach_mock(self.journey.propose, 'propose')
+        self.journey.query.side_effect = [None, self.original]
+        self.journey.propose.return_value = WriteResult(self.key, 'proposed', proposal_ref=self.original.proposal_ref)
+        self.assertEqual(self.port.submit(self.action).state, 'proposed')
+        self.assertEqual([c[0] for c in order.mock_calls], ['ensure', 'propose'])
+        self.journey.store.ensure.assert_called_once_with(origin='auto', adopt_trip_id=None)
+
+    def test_a_default_conversation_trip_is_adopted_as_the_apps_own_ensure_does(self):
+        self.journey.query.side_effect = [None, self.original]
+        self.journey.propose.return_value = WriteResult(self.key, 'proposed', proposal_ref=self.original.proposal_ref)
+        with patch('cj_api.lio_trip_save.default_trip_id', return_value='trip-legacy'):
+            self.port.submit(self.action)
+        self.journey.store.ensure.assert_called_once_with(origin='auto', adopt_trip_id='trip-legacy')
+
+    def test_replays_and_malformed_arguments_create_no_journey(self):
+        self.port.submit(self.action)                       # an original record exists: a replay
+        bad = write_action(self.request, 'trip_save', '', 'trip', dict(ops=self.ops, confirmation='yes'))
+        self.journey.query.return_value = None
+        self.port.submit(bad)
+        self.journey.store.ensure.assert_not_called()

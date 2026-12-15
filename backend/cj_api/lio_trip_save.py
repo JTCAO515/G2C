@@ -17,6 +17,7 @@ from cj_trip.journey_ops import JourneyOps, WISH_OPS
 from cj_trip.journey_tool import parse_arguments, tool_result
 
 from .composition import CompositionUnavailable
+from .journey_routes import default_trip_id
 from .lio_harness.data import TurnRequest, WriteAction, WriteStatus, write_action
 
 _UNKNOWN = WriteStatus('trip_save', '行程修改建议', 'submitted_unknown')
@@ -61,6 +62,7 @@ class TripSavePort:
         except ValueError:
             return WriteStatus('trip_save', '行程修改建议', 'failed', '行程修改的格式不正确。')
         try:
+            self._ensure_journey()
             result = self.journey.propose(run_id=self.request.run_id, n=self.n, ops=ops,
                                           message_scope=self.request.account, handles_as_of=self.handles_as_of,
                                           action_id=action_id)
@@ -85,6 +87,13 @@ class TripSavePort:
         if result.state == 'proposed':
             return self._read(action_id, result.proposal_ref)
         return _UNKNOWN
+
+    def _ensure_journey(self):
+        """#2644: the first travel turn has a container (JOURNEY@1 origin ``auto``, ADR-0014 decision 1). A
+        traveler with no Trip yet gets an undated journey with none; the Trip's content still arrives only as a
+        proposal the traveler confirms in the App. As the App's own ensure does, a Trip the default conversation
+        already holds is adopted by copy (once), never rewritten."""
+        self.journey.store.ensure(origin='auto', adopt_trip_id=default_trip_id(self.journey, self.request.account))
 
     def query(self, action: WriteAction) -> WriteStatus:
         return self._read(self._action_id(action))
