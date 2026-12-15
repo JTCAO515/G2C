@@ -672,12 +672,36 @@ def _restore_duration_source(value,turns):
     return 1
 
 
-def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None,lenient_fixed=False):
+def _apply_clarified_days(value,turns,link):
+    """CJ_LIO_CLARIFICATION_LINK (#3222): the traveler's whole latest message is the answer to the days question Lio just
+    asked (`cj_api.lio_clarification_link`). Only a MISSING length is filled, from that message and nothing else; a value
+    the model gave, or any source for it, stays as it is. It creates no planning grant: the intent and the request index are
+    the model's own, and only a plan the traveler already asked for can use the length."""
+    if link is None or not turns or type(value)is not dict:return 0
+    refs=value.get('field_sources')
+    if (type(refs)is not list or value.get('duration_days')is not None or value.get('intent')!='plan'
+            or value.get('publication_hold')is not None or any(type(ref)is dict and ref.get('field')=='duration_days'for ref in refs)):
+        return 0
+    index=len(turns)-1
+    # The model already used this message for another field (a bare 5 given as the party): one answer, one field.
+    if any(type(ref)is dict and ref.get('source_index')==index for ref in refs):return 0
+    if (type(link.value)is not int or isinstance(link.value,bool)or not 1<=link.value<=366
+            or link.quote not in turns[index].text or turns[index].text.strip()!=link.quote):return 0
+    value['duration_days']=link.value
+    refs.append(dict(field='duration_days',source_index=index,quote=link.quote))
+    return 1
+
+
+def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None,lenient_fixed=False,
+               clarified_days=None):
     value=decode(raw.encode() if type(raw)is str else raw)
     emptied=_drop_empty_field_sources(value)
     rebound=rebind_sources(value,turns,memory_offset=memory_offset)
     missing=type(value)is dict and value.get('duration_days')is None
     restored=_restore_duration_source(value,turns)if emptied or missing else 0
+    if _apply_clarified_days(value,turns,clarified_days):
+        import logging
+        logging.getLogger('cj_usage.audit').info('LIO_CLARIFICATION_LINKED message_id=%s field=duration_days',message_id)
     if emptied or restored:
         import logging
         event='LIO_INTAKE_EMPTY_SOURCE_DROPPED'if emptied else'LIO_INTAKE_DURATION_RESTORED'

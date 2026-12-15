@@ -12,7 +12,12 @@ separate, reviewed step in `local_lio_national.py`. See docs/design/lio-clarific
 """
 from dataclasses import dataclass
 import calendar
+import logging
+import os
 import re
+
+SWITCH = 'CJ_LIO_CLARIFICATION_LINK'   # worker only; off unless exactly '1'; any other value is off with an audit code
+_audit = logging.getLogger('cj_usage.audit')
 
 # The order Lio asks in (`_clarify` prompts): one question may ask several, the reply may answer only the first.
 FIELDS = ('city', 'duration_days', 'start_date', 'party_size')
@@ -150,3 +155,38 @@ def link_reply(text, asked, locale=None):
         if len(numeric) == 1 and not date_asked and number and 1 <= number <= limits[numeric[0]]:
             reads.append(Link(numeric[0], number, reply))
     return reads[0] if len(reads) == 1 else None
+
+
+def enabled(*, environ=None):
+    """CJ_LIO_CLARIFICATION_LINK: off unless exactly '1'. A mistyped worker.env line never fails an answer."""
+    value = (os.environ if environ is None else environ).get(SWITCH, '0')
+    if value not in ('0', '1'):
+        _audit.warning('LIO_CLARIFICATION_LINK_INVALID value_length=%d', len(value))
+        return False
+    return value == '1'
+
+
+KEY = 'clarification_asked'
+
+
+def asked_marker(message_id, fields):
+    """What the host stores in the planning context when it asks (only) `fields`: {KEY: {message_id, fields}}."""
+    return {KEY: dict(message_id=message_id, fields=list(fields))}
+
+
+def linked_days(previous, text, last_message_id):
+    """The days a short reply gives to a "how many days?" question, as a `Link`, or None.
+
+    Only the question the host itself wrote down counts: `previous` must carry the marker `asked_marker` stored when the
+    host asked ONLY for the days, and it must name the traveler message right before this one (`last_message_id`). A marker
+    that was copied forward past another turn (a consultation in between, say) is not about this reply. Nothing is inferred
+    from which facts are missing."""
+    try:
+        marker = previous[KEY]
+        if (last_message_id is None or type(marker) is not dict or set(marker) != {'message_id', 'fields'}
+                or marker['message_id'] != last_message_id or marker['fields'] != ['duration_days']):
+            return None
+    except (KeyError, TypeError):
+        return None
+    link = link_reply(text, ('duration_days',))
+    return link if link is not None and link.field == 'duration_days' else None

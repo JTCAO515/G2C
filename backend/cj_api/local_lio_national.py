@@ -27,6 +27,13 @@ from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_out
 from .lio_dialogue_history import dialogue_history_enabled
 
 CONTEXT='lio_planning_context.1:'
+
+
+def _days_asked(binding):
+    """CJ_LIO_CLARIFICATION_LINK (#3222): a context stored right before the host asks ONLY "how many days?" names that
+    question and the traveler message that raised it. Off, nothing is added and the stored context is what it always was."""
+    from .lio_clarification_link import asked_marker,enabled
+    return asked_marker(binding.message_id,('duration_days',))if enabled()else {}
 CITY='lio_city_resolution.1:'
 MAX_TURNS=8
 CURRENT_SYSTEM=FACTS_SYSTEM.replace(
@@ -480,7 +487,7 @@ class NationalLioPlanning:
                        'start_date':dict(value=(turns[-1].question_day+timedelta(days=1)).isoformat(),
                                          sources=[dict(message_id=mid,quote=quote)])}
                 state=self._context(worker,binding,state,dict(authority='none',status='needs_details',
-                                                              facts=facts,nonplanning_message_ids=[]))
+                                                              facts=facts,nonplanning_message_ids=[],**_days_asked(binding)))
                 return self._clarify(worker,binding,state,original.locale,'',[],['duration_days'])
         literal=literal_duration_question(text)
         if (literal is not None and previous is None and binding.message_sequence==len(turns)
@@ -516,6 +523,9 @@ class NationalLioPlanning:
                              scene=self.scene_context(binding,datetime.now(timezone.utc)))
         booking_unclear=False;question_fields=[];facts={};rejected=False
         partial=partial_save_enabled(getattr(binding,'scope',None))
+        from .lio_clarification_link import enabled as clarification_link_enabled,linked_days
+        clarified=(linked_days(previous,text,refs[-1]['message_id']if refs else None)
+                   if previous is not None and clarification_link_enabled()else None)
         intake_aside=[];unnamed_aside=False   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items taken out of a refused intake
         read_only=ReadOnlyPlanningData()
         from .lio_intake_skip import consult_flow,generic_first_question,generic_later_question,skip_intake_enabled,skip_later_enabled
@@ -533,7 +543,7 @@ class NationalLioPlanning:
                  ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
                         (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
             def parse(output):
-                return parse_flow(output,turns,refs,binding.message_id,previous,schema=OptionalIntake,
+                return parse_flow(output,turns,refs,binding.message_id,previous,schema=OptionalIntake,clarified_days=clarified,
                                   memory_offset=memory_offset,read_only=read_only,lenient_fixed=partial)
 
             def without_fixed(error):
@@ -589,7 +599,7 @@ class NationalLioPlanning:
             # A control-only question grants no publication authority. A later
             # full intake must ground any grant in the original traveler text.
             state=self._context(worker,binding,state,dict(authority='none',
-                status='discussion'if held else'needs_details',facts=facts,nonplanning_message_ids=[],
+                status='discussion'if held else'needs_details',facts=facts,nonplanning_message_ids=[],**_days_asked(binding),
                 **({'authority_barrier_message_id':binding.message_id}if held else {})))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
         if isinstance(intake,Intake) and intake.city is not None:
@@ -677,7 +687,7 @@ class NationalLioPlanning:
                 sources=[dict(message_id=city_mid,quote=city['quote'])]))
             state=self._context(worker,binding,state,dict(authority='none',status='needs_details',
                 facts=question_facts,nonplanning_message_ids=list(dict.fromkeys([city_mid,binding.message_id])),
-                read_only_data_message_ids=[binding.message_id]))
+                read_only_data_message_ids=[binding.message_id],**_days_asked(binding)))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
         if (not planning and not booking_unclear
                 and not intake.publication_hold and not publication_held(text)
@@ -1009,7 +1019,7 @@ class NationalLioPlanning:
         state=self._context(worker,binding,state,dict(authority='none',status='needs_details',
             facts={'city':dict(value=dict(query=city,normalized_name=None,province=None,source_index=0,quote=city),
                 sources=[dict(message_id=mid,quote=city)])},
-            nonplanning_message_ids=[mid],read_only_data_message_ids=[mid]))
+            nonplanning_message_ids=[mid],read_only_data_message_ids=[mid],**_days_asked(binding)))
         return self._clarify(worker,binding,state,locale,'',[],['duration_days'])
 
     def _discuss(self,worker,binding,state,locale,turns,refs,*,context_rejected=False,**options):
