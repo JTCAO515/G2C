@@ -10,10 +10,10 @@ import OpenAPIRuntime
     @Test func explicitLiveCapabilityUsesActualHTTPAndKeepsMessageWritesClosed() async throws {
         let h = try Harness(); defer { h.clean() }
         let proposal = try fixture().proposal
-        let process = Process(), output = Pipe()
+        let process = Process(), output = Pipe(), lifetime = Pipe()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
         process.arguments = ["python3", "-u", "-c", #"""
-import os,json,base64
+import os,json,base64,select,sys
 from http.server import HTTPServer,BaseHTTPRequestHandler
 p=json.loads(os.environ['G2C_SYNTHETIC_PROPOSAL']); trace=os.environ['G2C_SYNTHETIC_TRACE']; calls=[]
 class Handler(BaseHTTPRequestHandler):
@@ -28,20 +28,25 @@ class Handler(BaseHTTPRequestHandler):
    a=json.loads(body)
    response={'request_id':trace,'receipt':{'action_id':a[0],'kind':a[1],'proposal_id':a[2],'candidate_hash':a[3],'trip_id':p['trip_id'],'committed_version':p['expected_version']+1}}
   raw=json.dumps(response).encode(); self.send_response(200); self.send_header('Content-Type','application/json'); self.send_header('X-Request-ID',trace); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
-s=HTTPServer(('127.0.0.1',0),Handler);s.timeout=5; print(s.server_port,flush=True)
-s.handle_request();s.handle_request();s.server_close();print(json.dumps(calls),flush=True)
+# MainActor may be busy between requests. Only accept a ready connection, never count idle time.
+with HTTPServer(('127.0.0.1',0),Handler) as s:
+ print(s.server_port,flush=True)
+ for _ in range(2):
+  ready,_,_=select.select([s,sys.stdin],[],[])
+  if sys.stdin in ready: break
+  s.handle_request()
+print(json.dumps(calls),flush=True)
 """#]
         process.environment = ProcessInfo.processInfo.environment.merging([
             "G2C_SYNTHETIC_PROPOSAL": try json(proposal), "G2C_SYNTHETIC_TRACE": trace
         ]) { _, new in new }
-        process.standardOutput = output; process.standardError = FileHandle.nullDevice
+        process.standardInput = lifetime
+        process.standardOutput = output
         try process.run()
         defer { if process.isRunning { process.terminate() }; process.waitUntilExit() }
-        var portBytes = Data()
-        while let byte = try output.fileHandleForReading.read(upToCount: 1), !byte.isEmpty {
-            if byte == Data([10]) { break }; portBytes.append(byte)
-        }
-        let port = try #require(Int(String(decoding: portBytes, as: UTF8.self)))
+        var lines = output.fileHandleForReading.bytes.lines.makeAsyncIterator()
+        let portLine = try #require(try await lines.next())
+        let port = try #require(Int(portLine))
         let endpoint = try TripEndpoint(url: URL(string: "http://127.0.0.1:\(port)")!,
             maximumRequestBytes: 100_000, maximumResponseBytes: 100_000, allowLoopbackHTTP: true)
         let session = SessionLifecycle(persistence: SyntheticSessionPersistence(), restorePolicy: .userInitiatedOnly)
@@ -62,7 +67,13 @@ s.handle_request();s.handle_request();s.server_close();print(json.dumps(calls),f
         guard case .confirmed(let receipt) = result else { Issue.record("HTTP confirmation failed"); return }
         #expect(receipt.action_id == prepared.pending.actionID)
         #expect(try store.pending().first?.originalUTF8 == prepared.pending.originalUTF8)
-        let callsData = try output.fileHandleForReading.readToEnd()
+        // End the fixture even if a client regression skipped an expected request.
+        try lifetime.fileHandleForWriting.close()
+        let callsData = try await lines.next().map { Data($0.utf8) }
+        let extra = try await lines.next()
+        #expect(extra == nil)
+        process.waitUntilExit()
+        #expect(process.terminationStatus == 0)
         let calls = try JSONDecoder().decode([String].self, from: try #require(callsData))
         #expect(calls == ["/v1/trip-confirmations", "/v1/trip-actions"])
         await #expect(throws: TripFailure.liveWriteUnavailable) {
