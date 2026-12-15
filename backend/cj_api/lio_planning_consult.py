@@ -141,7 +141,7 @@ _TRAVEL_ACTION = re.compile(
 # Paying and carrying describe the ride. "Use" and "take" can introduce
 # another ride, so require their object to identify payment or baggage.
 # Paying only names how, or for which fare. "Pay a visit", "pay for the train" start another journey.
-_PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card|visa|mastercard|master card|amex)'
+_PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card|visa|mastercard|master card|amex|rmb|yuan|renminbi|coins?|(?:a |an |my )?(?:\d+ )?(?:yuan|rmb) notes?|small change|(?:a )?transit card)'
 _PAY_PREP = r'(?:by|in|with|using)'
 # "cash or by card", "my phone or cash": each alternative may carry its own preposition.
 _PAY_HOWS = rf'{_PAY_HOW}(?: (?:/|or|and) (?:{_PAY_PREP} )?{_PAY_HOW})*'
@@ -151,12 +151,14 @@ _PAY_WHERE = (r'(?:on (?:the )?(?:bus|train|metro|subway|taxi|board)|at (?:the )
 _PAY_PHRASE = (rf'pay (?:(?:{_PAY_PREP} )?{_PAY_HOWS}|'
                rf'(?:for )?(?:(?:my|the|a) )?(?:ticket|fare|luggage|bags?)(?: {_PAY_PREP} {_PAY_HOWS})?(?: on board)?|'
                rf'(?:the )?(?:driver|conductor|cashier|attendant)(?: {_PAY_PREP} {_PAY_HOWS})?(?: {_PAY_WHERE})?|'
+               r'for (?:\d+|two|three|four|five|six|my|the|all|both) (?:people|persons|adults|kids|children|of us|friends)|'
+               r'for (?:my )?(?:kids|children|family|friends)|'
                rf'{_PAY_WHERE}(?: {_PAY_PREP} {_PAY_HOWS})?)'
                r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?'
                rf'(?: {_PAY_WHERE})?')
 _RIDE_CONDITION = re.compile(
     rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'
-    rf'use (?:my |a |the )?{_EN_PAYMENT}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'
+    rf'use (?:my |a |the )?{_PAY_HOW}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'
     r'(?:is|does|will|can|has) it [\w -]{1,64}', re.I)
 _DESTINATION = re.compile(
     r'(?:能不能|能|可否|可以|需要|要|是否)去([\u4e00-\u9fff]{1,16}?)[吗呢]?|'

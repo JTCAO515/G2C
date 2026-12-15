@@ -538,6 +538,18 @@ class PlanningConsult(unittest.TestCase):
                      'Can I take the bus or can I take a taxi?', 'Can I take the bus but still take a taxi?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_more_ways_to_pay_are_part_of_the_ride_question(self):
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        conditions = ('use Visa', 'use my Visa', 'use apple pay', 'use a transit card', 'use my bank card', 'use a foreign card',
+                      'use my foreign card', 'use a foreign credit card', 'pay in RMB', 'pay in yuan', 'pay with coins',
+                      'pay with a 100 yuan note', 'pay for two people', 'pay for my kids')
+        missed = [f'Can I {r}{j}{c}?' for r, j, c in itertools.product(('take the bus', 'take a taxi'), (' and ', ' and then ', ' or '), conditions)
+                  if not plain_fact_question(f'Can I {r}{j}{c}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and pay for my friend to visit the zoo?', 'Can I take the bus and pay for the train?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

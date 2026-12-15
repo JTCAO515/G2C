@@ -432,41 +432,63 @@ _COMPLETED = (
 _CONDITIONAL_TAIL = re.compile(r'\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s*(?:后|之后|以后|才会|才能)', _I)
 
 
-# Connectives and brackets that start a new clause without a punctuation mark. A hedge opens a clause, so it can reach
-# no further back than the last of these ("请确认你的偏好已保存（第二天行程我已更新）", "可能下雨所以我已把行程改了").
-_SOFT_BREAK = re.compile(r'所以|因此|因为|而且|并且|同时|但是|但|不过|另外|然后|接着|[（()）\s…～~／/]|\b(?:and|but|so|while|plus|then|also)\b', _I)
+# Where this claim's own lead-in begins: right after the previous completed-write word in the sentence. A condition, a
+# request or a denial only counts when it sits in that lead-in directly before the claim, so no list of connectives or
+# brackets ("所以", "于是", "【", "and then") can carry it over to a later claim.
+_ANY_DONE = re.compile(rf'{_ZH_SAVE}|{_ZH_DELETE}|{_ZH_EDIT}|记下|记住|记好|'
+                       r'\b(?:saved|stored|deleted|removed|erased|cleared|updated|changed|edited|noted|forgotten|remembered)\b', _I)
+_CJK = re.compile(r'[\u4e00-\u9fff]')
 
 
-def _clause_head(before):
-    return _SOFT_BREAK.split(before)[-1]
+def _lead_in(sentence, start):
+    cut = 0
+    for done in _ANY_DONE.finditer(sentence[:start]):
+        cut = done.end()
+    return _CLAUSE_BREAK.split(sentence[cut:start])[-1]
 
 
-def _completed_without_receipt(sentence, done, covered):
+def _tail(text):
+    """Chinese condition and denial words count only right before the claim; English ones anywhere in its lead-in."""
+    return text[-6:] if _CJK.search(text) else text
+
+
+def _hedges(lead_in, subject_start=''):
+    """The lead-in is nothing but connectives and a hedge that reaches the subject."""
+    hedge = _ZH_HEDGE.match(lead_in + subject_start)
+    return bool(hedge) and hedge.end() >= len(lead_in) - (0 if subject_start else 10)
+
+
+def _completed_without_receipt(sentence, done, covered, trip_labels):
     """Completed writes in clauses the patterns did not judge. covered: spans the patterns already judged."""
     for pattern, kinds in _COMPLETED:
         for match in pattern.finditer(sentence):
             if any(start <= match.start() < end for start, end in covered):
                 continue
-            before = _clause_head(_CLAUSE_BREAK.split(sentence[:match.start()])[-1])
-            rest = sentence[match.end():]
-            if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]) or \
-                    _NON_ASSERTION.search(before) or _ZH_HEDGE.match(before) or _CONDITIONAL_TAIL.match(rest):
+            before = _lead_in(sentence, match.start())
+            rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
+            if _NOT_A_CLAIM.search(_tail(before)) or _ASKING.search(rest) or _NON_ASSERTION.search(_tail(before)) or \
+                    _hedges(before) or _CONDITIONAL_TAIL.match(sentence[match.end():]):
                 continue
-            clause = before + _SOFT_BREAK.split(_CLAUSE_BREAK.split(rest, 1)[0])[0]
+            after = _ANY_DONE.search(rest)
+            tail = rest[:after.start()] if after else rest
+            # "已为你保存行程": the object follows the verb. "你的行程也保存好了": it leads. The lead-in may also hold the
+            # object of the previous write ("删除你的记忆同时保存了…"), so an object after the verb takes precedence.
+            clause = tail if _OBJECT.search(tail) or _DAY.search(tail) else before + tail
             objects = {m.lastgroup for m in _OBJECT.finditer(clause)}
-            if _DAY.search(clause):
+            days = {m[0].casefold() for m in _DAY.finditer(clause)}
+            if days:
                 objects.add('trip')
             # Only the traveler's own data: a memory noun, or a trip noun that is theirs. "春运期间列车运行计划已更新"
             # and "The metro schedule has been changed" are not writes of ours.
-            if not objects or ('memory' not in objects and not re.search(r'你的|您的|\byour\b|行程', clause, _I)
-                               and not _DAY.search(clause)):
+            if not objects or ('memory' not in objects and not days
+                               and not re.search(r'你的|您的|\byour\b|行程', clause, _I)):
                 continue
             if kinds == ('memory_delete',) or kinds == ('memory_write', 'trip_save'):
                 if not done.intersection(kinds):
                     return True
                 continue
             needed = {'trip_save' if name == 'trip' else 'memory_write' for name in objects}
-            if not needed.issubset(done):
+            if not needed.issubset(done) or (days and not days.issubset(trip_labels)):
                 return True
     return False
 
@@ -475,15 +497,15 @@ def _unbacked(sentence, done, trip_labels):
     covered = []
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
-            before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            before = _lead_in(sentence, match.start())
             rest = sentence[match.end():]
-            if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
+            if _NOT_A_CLAIM.search(_tail(before)) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
                 continue
             # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
             # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
             # The hedge must open the clause, so read the clause from its start up to the subject noun.
-            if noun and _ZH_HEDGE.match(_clause_head(before) + match[0][:noun.end() + 1]):
+            if noun and _hedges(before, match[0][:noun.end() + 1]):
                 continue
             covered.append((match.start(), match.end()))
             target = match[0]
@@ -504,7 +526,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return _completed_without_receipt(sentence, done, covered)
+    return _completed_without_receipt(sentence, done, covered, trip_labels)
 
 
 def write_claims(draft, request, state, route, cards):

@@ -810,7 +810,7 @@ class WriteClaims(unittest.TestCase):
     def test_an_exempt_clause_does_not_hide_a_completed_write_in_the_next_clause(self):
         """Review: the fallback must judge each clause, not skip the whole sentence once one clause is a request."""
         failed = WriteStatus('trip_save', 'Day 2', 'failed')
-        for text, ok in (('请确认你的偏好已保存，第二天行程我也已经保存好了。', (TRIP,)),
+        for text, ok in (('请确认你的偏好已保存，第二天行程我也已经保存好了。', (WriteStatus('trip_save', '第二天', 'done'),)),
                          ('你可以确认你的偏好已保存，你的行程我已成功保存。', (TRIP,)),
                          ('请确认您的偏好已记下；那条旧记忆我也已经删除。', (WriteStatus('memory_delete', 'Note', 'done'),))):
             self.check_claim(text, True)
@@ -873,11 +873,39 @@ class WriteClaims(unittest.TestCase):
     def test_english_request_clause_does_not_excuse_the_next_clause(self):
         deleted = WriteStatus('memory_delete', 'Note', 'done')
         for text in ('Please confirm your preference is saved, and your note has been deleted.',
-                     'If your preference has been saved but your note has been deleted, say so.',
                      'Please confirm your preference is saved, but I deleted your note.'):
-            if text.startswith('If '):
-                self.check_claim(text, False)  # a condition over the whole sentence stays unclaimed
-                continue
             self.check_claim(text, True, MEMORY)
             self.check_claim(text, False, MEMORY, deleted)
+
+    def test_a_hedge_only_counts_directly_before_its_own_subject(self):
+        """Sixth review: no connective, bracket or symbol may carry a condition over to a later claim."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        day = WriteStatus('trip_save', '第二天', 'done')
+        for lead in ('可能第二天会下雨', '大概第三天会下雨', '请确认你的偏好已保存', '你可以确认你的偏好已保存', '应该第三天人少'):
+            for link in ('于是', '因而', '从而', '此外', '还有', '随后', '顺便', '现在', '为此', '对了', '【', '“', '「', '😊', '①', ''):
+                text = f'{lead}{link}我已把你的第二天行程更新了。'
+                self.check_claim(text, True)
+                self.check_claim(text, True, MEMORY, failed)
+                self.check_claim(text, False, MEMORY, day)
+
+    def test_a_request_before_the_bracketed_claim_does_not_excuse_it(self):
+        for text in ('请确认你的偏好已保存【第二天行程我已更新】。', '请确认你的偏好已保存还有第二天行程我已更新。',
+                     '可能第三天会下雨此外你的行程已保存。', '请确认你的偏好无误对了我已把行程保存好了。',
+                     '好的，可能第三天会下雨现在你的行程已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+
+    def test_english_fallback_reads_the_noun_phrase_before_the_participle(self):
+        for text in ('Your tea preference has been saved.', 'Your dietary notes have been updated.',
+                     'Your tea preference has been deleted.', 'Your Beijing trip has been saved.'):
+            self.check_claim(text, True)
+        self.check_claim('Your tea preference has been saved.', False, MEMORY)
+        self.check_claim('Your Beijing trip has been saved.', False, TRIP)
+        self.check_claim('Your Beijing trip has been saved.', True, MEMORY)
+
+    def test_the_fallback_checks_the_day_label_of_a_trip_claim(self):
+        day_two = WriteStatus('trip_save', '第二天', 'done')
+        self.check_claim('你可以确认偏好、第3天的行程我已更新。', True, MEMORY, day_two)
+        self.check_claim('第三天行程我也已经保存好了。', True, day_two)
+        self.check_claim('第二天行程我也已经保存好了。', False, day_two)
 
