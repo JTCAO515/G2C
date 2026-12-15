@@ -1231,3 +1231,38 @@ class WriteClaims(unittest.TestCase):
         for text in ('春运期间列车运行计划已更新', '景区的开放安排已更新', '那个计划已被政府更新', '**计划已被政府更新**', '官方计划已更新。'):
             self.check_claim(text, False)
 
+    # --- #3309 round 2 review: comparison signs, emphasis inside words, passives with modals, "的" modifiers -----------
+    def test_comparison_signs_are_not_html_tags(self):
+        for text in ('预算<500元的酒店已加入你的行程，评分>4.5。', '价格 < 300 元，你的偏好已保存，评分 > 4.5 的酒店优先。',
+                     '温度<5度时注意保暖，你的行程已更新，风力>3级。', 'Price <300, I have saved your trip, rating >4.5.',
+                     '<你的偏好已保存>'):
+            self.check_claim(text, True)
+
+    def test_emphasis_and_symbols_next_to_chinese_text_leave_no_gap(self):
+        day_three = WriteStatus('trip_save', 'Day 3', 'done')
+        for text in ('你的行程已**保存**。', '你的偏好已<b>保存</b>。', '**计划**已**更新**', '计划已`更新`', '偏好已**记下**。',
+                     '你的行程已**删除**。', '我已**保存**你的行程。', '已为你**保存**行程。', '**行程**和**偏好**都已**保存**。'):
+            self.check_claim(text, True)
+        for text in ('第二天的😊行程已保存。', '你的第二天😊行程已更新好了。', '你的偏好和**你的**行程都已保存。',
+                     '你的偏好跟你的°行程都已保存。'):
+            self.check_claim(text, True, WriteStatus('trip_save', '旅客确认的行程改动', 'done'))
+        self.check_claim('Day 2和**你的**偏好都已保存。', True, MEMORY)
+        self.check_claim('偏好、你的`Day 3`行程都已保存。', True, WriteStatus('trip_save', 'Day 2', 'done'))
+        self.check_claim('偏好、你的`Day 3`行程都已保存。', False, MEMORY, day_three)
+        self.check_claim('✅ ①Your trip has been saved.', True)
+
+    def test_a_passive_with_a_modal_future_or_negation_is_not_a_completed_write(self):
+        for text in ('你的偏好会被保存。', '别担心，你的偏好不会被删除。', '确认后，你的行程会被更新。', '你的记忆可以被删除。',
+                     '你的行程需要被更新。', '你的计划可能被删除。', '你的行程正在被更新。', '你的偏好不被保存。', '你的偏好无法被删除。'):
+            self.check_claim(text, False)
+        self.check_claim('你的偏好被保存了。', True)
+
+    def test_a_modifier_with_de_is_the_travelers_own_when_it_is_a_time_a_person_or_a_revision(self):
+        for text in ('明天的安排已更新。', '今天的计划已更新。', '上午的安排已更新。', '周六的安排已更新。', '你们的计划已更新。',
+                     '调整后的安排已更新。', '刚才新的计划已保存。', '亲爱的安排已删除。', '因为天气原因计划已更新。',
+                     '考虑到酒店位置计划已更新。', '酒店和计划都已保存。', '酒店安排已更新。', '景点安排已更新。', '活动安排已更新。',
+                     '航班计划已保存。', '期间计划已保存。'):
+            self.check_claim(text, True)
+        for text in ('景区的开放安排已更新', '官方计划已更新。', '列车运行计划已更新', '那个计划已被政府更新'):
+            self.check_claim(text, False)
+
