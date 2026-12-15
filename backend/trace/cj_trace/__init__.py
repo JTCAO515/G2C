@@ -7,9 +7,9 @@ Token counts (input, output, cache hits, thinking): cj_trace.attach_usage(call, 
 exit (_PreparedCall.trace), or record(..., usage={...}).
 """
 from .recorder import (SWITCH, SUBJECTS, EVERYONE, USAGE_KEYS, Call, PgSink, attach_usage, begin, chain_of, declare_new_chain, erase_scope,
-                       install, installed_sink, observe, record, traced_scope, uninstall)
+                       floor_of, install, installed_sink, observe, record, run_floor, traced_scope, uninstall)
 from .redact import VERSION as REDACTION_VERSION, redact_bytes, redact_text, redact_value
 
 __all__ = ['SWITCH', 'SUBJECTS', 'EVERYONE', 'USAGE_KEYS', 'Call', 'PgSink', 'attach_usage', 'begin', 'chain_of', 'declare_new_chain',
-           'erase_scope', 'install', 'installed_sink', 'observe', 'record', 'traced_scope', 'uninstall',
+           'erase_scope', 'floor_of', 'install', 'installed_sink', 'observe', 'record', 'run_floor', 'traced_scope', 'uninstall',
            'REDACTION_VERSION', 'redact_bytes', 'redact_text', 'redact_value']

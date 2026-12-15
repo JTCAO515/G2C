@@ -62,6 +62,27 @@ def uninstall():
         _warned.clear()
 
 
+_FLOORS = {}      # run_id -> the newest erasure action epoch seen when the RUN began (#2731), bounded
+_FLOORS_MAX = 4096
+
+
+def run_floor(binding, epoch):
+    """The worker, before it reads any context for a RUN, says how new the account's newest erased memory action was. The
+    writer of the RUN's rows (PgSink._insert, a later change) drops rows of a RUN older than an erasure that happened
+    since. Unset (None from floor_of) = nothing is checked, as before."""
+    if type(epoch) is not int or epoch < 0:
+        return
+    with _lock:
+        _FLOORS.pop(binding.run_id, None)
+        _FLOORS[binding.run_id] = epoch
+        while len(_FLOORS) > _FLOORS_MAX:
+            _FLOORS.pop(next(iter(_FLOORS)))
+
+
+def floor_of(run_id):
+    return _FLOORS.get(run_id)
+
+
 def installed_sink():
     current = _installed
     return None if current is None else current[0]
