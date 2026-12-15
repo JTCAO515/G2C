@@ -7,7 +7,7 @@ the image's own hooks) run in process against real data made by the real produce
 The 12-09 shape: five accounts, one deletion each, made with the S21 registry text (rebuilt byte for byte from the
 current file: the #2643 lines removed, sha256 asserted) while memory_payload_plan.read_plan raises Denied, as S21's
 comparison did on Hong Kong inputs: the POST answers 503, business/message stays in_progress with no result row and no
-later step. Then the tool runs with the S22 (current) registry:
+later step. Then the tool runs with the S24 (the pinned image's) registry:
 
   refusals, each leaving every key table byte-identical: whitelist one short, one extra, one replaced, a duplicate;
   current registry with one difference more, one less, or another key of checkpoints/run; payload barrier held
@@ -212,16 +212,21 @@ def build(root, path):
             copies = sum(audit.execute(f'SELECT count(*) FROM {t} WHERE scope=%s AND {c} IS NOT NULL',
                                        (scope_for(ISSUER, who),)).fetchone()[0] for t, c in INPUTS)
             assert copies > 0, who
-    # Frozen copy of the S22 registry: later schema changes edit backend/storage-registry.json, the recovery tool stays on S22.
+    # Frozen copies of the registries: later schema changes edit backend/storage-registry.json, the recovery tool stays on
+    # the pinned image (S24, #3304). The image's registry is `current`; S21's text is S22's with the four #2643 lines out.
     s22 = (Path(__file__).parent / 'fixtures/s22-storage-registry.json').read_bytes()
     assert sha256(s22).hexdigest() == tool.S22_REGISTRY_SHA256, 'main changed the registry: review #3029 again'
-    w.s21_path, w.s22_path = root / 's21-registry.json', root / 's22-registry.json'
+    current = (Path(__file__).parent / 'fixtures/s24-storage-registry.json').read_bytes()
+    assert sha256(current).hexdigest() == tool.S24_REGISTRY_SHA256, 'main changed the registry: review #3029 again'
+    w.s21_path, w.s22_path, w.current_path = root / 's21-registry.json', root / 's22-registry.json', root / 's24-registry.json'
     w.s21_path.write_bytes(s21_registry(s22))
     w.s22_path.write_bytes(s22)
-    w.inventory = tuple(sorted(tool._leaves(tool._document(s22))))
+    w.current_path.write_bytes(current)
+    w.inventory = tuple(sorted(tool._leaves(tool._document(current))))
     assert w.inventory == tuple(sorted(tool._leaves(tool._document(w.s21_path.read_bytes()))))
     w.s21 = freeze_controls(w.s21_path.read_bytes(), w.inventory, versions=VERSIONS)
     w.s22 = freeze_controls(s22, w.inventory, versions=VERSIONS)
+    w.current = freeze_controls(current, w.inventory, versions=VERSIONS)
     return w
 
 
@@ -268,7 +273,7 @@ IMAGE = 'sha256:' + 'e' * 64   # the running api image id (API_IMAGE) in these r
 
 
 def recover(w, arguments, *, current=None, runtime_type=Runtime):
-    runtime = runtime_type(w.database, configuration(w, w.s22_path), scope_for)
+    runtime = runtime_type(w.database, configuration(w, w.current_path), scope_for)
     return tool.run(runtime, current or runtime.registry(), select(w), arguments, image=IMAGE)
 
 
@@ -430,7 +435,7 @@ def exercise(root, path):
 
     # The premise of plan section 1: under S22 the App's GET and POST change nothing and never block.
     snapshot = digest(w.config)
-    with TestClient(erasure_app(w, w.s22_path)) as client:
+    with TestClient(erasure_app(w, w.current_path)) as client:
         for who in ACTORS:
             response = client.post('/v1/memory-erasures', content=action(w, who, 'diet.spicy', 'delete-' + who),
                                    headers=w.headers[who])
@@ -459,6 +464,8 @@ def exercise(root, path):
     for entry in checked['operations']:
         assert entry['refusals'] == [] and entry['equals_s21'] and not entry['equals_current'], entry
         assert entry['allowed_difference'] and entry['difference'] == {
+            'business/message': ['objects', 'sensitive_fields'],
+            'business/trip-authoritative': ['objects', 'sensitive_fields'],
             'checkpoints/run': ['retention_details', 'sensitive_fields']}
         assert entry['message_results'] == 0 and entry['read_plan'] == 'ok' and entry['item'] == 'withdrawn'
         assert entry['counts']['business/memory-authoritative']['cj_memory_item'] == 1
@@ -486,15 +493,15 @@ def exercise(root, path):
     refused(w, dict(mode='dry-run', whitelist=whitelist, image='sha256:' + 'd' * 64), 'image_mismatch')
     print('PASS execute without --image, or with another image id (also a dry run): refused, every key table unchanged')
 
-    document = tool._document(w.s22_path.read_bytes())
+    document = tool._document(w.current_path.read_bytes())
     leaves = tool._leaves(document)
     leaves['business/usage']['retention'] = 'an unreviewed change'
     extra = freeze_controls(encode(document), w.inventory, versions=VERSIONS)
     s21_document = tool._document(w.s21_path.read_bytes())
     tool._leaves(s21_document)['checkpoints/run']['sensitive_fields'] = \
-        tool._leaves(tool._document(w.s22_path.read_bytes()))['checkpoints/run']['sensitive_fields']
+        tool._leaves(tool._document(w.current_path.read_bytes()))['checkpoints/run']['sensitive_fields']
     fewer = freeze_controls(encode(s21_document), w.inventory, versions=VERSIONS)
-    document = tool._document(w.s22_path.read_bytes())
+    document = tool._document(w.current_path.read_bytes())
     tool._leaves(document)['checkpoints/run']['cleanup_hook'] = 'changed'
     other_key = freeze_controls(encode(document), w.inventory, versions=VERSIONS)
     for current in (extra, fewer, other_key):
@@ -684,8 +691,8 @@ def exercise(root, path):
     print('PASS (h) another in_progress memory erasure outside the whitelist: counted outside, execute refused, untouched')
 
     # (f) blocked: the S22 audit (Coordinator.query) latches it. Whitelisted, it refuses the whole run.
-    Store(Runtime(w.database, configuration(w, w.s22_path), scope_for).connect, other[0],
-          lambda stage: None).audit(other[1], w.s22)
+    Store(Runtime(w.database, configuration(w, w.current_path), scope_for).connect, other[0],
+          lambda stage: None).audit(other[1], w.current)
     mixed = sorted(whitelist[:4] + [tool.digest_of(other[1])])
     refused(w, execute(mixed), 'operation_blocked')
     # unknown: an S21-style App retry reconciled the in_progress intent (no result -> unknown).

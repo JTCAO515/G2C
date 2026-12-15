@@ -6,7 +6,7 @@ text and the current inventory, so it could not see this.
 
 scripts/pg_suites.py memory_erasure_recover_s20, on its own fresh restricted PG. The same five accounts and stuck
 deletions as erasure_recover_pg.py (its helpers), made with S20's registry file and inventory; then the tool runs with
-S22's (the current image):
+S24's (the pinned image's):
 
   the stored rows: S20 registry sha256, S20 inventory, not blocked, business/message in_progress without a result
   refusal: an image inventory without business/signin-staff-audit (registry_gaps), every key table unchanged
@@ -61,7 +61,7 @@ def exercise(root, path):
     print('PASS five erasures stuck as on 12-09 with the S20 registry text and the S20 inventory (no signin-staff-audit)')
 
     # An image whose inventory still lacks the added leaf has a gap: refused, nothing changes.
-    gapped = freeze_controls(w.s22_path.read_bytes(), s20_inventory, versions=base.VERSIONS)
+    gapped = freeze_controls(w.current_path.read_bytes(), s20_inventory, versions=base.VERSIONS)
     assert gapped.gaps == (ADDED,)
     base.refused(w, base.execute(whitelist), 'registry_gaps', current=gapped)
     print('PASS an image inventory without signin-staff-audit: registry_gaps, every key table unchanged')
@@ -76,8 +76,10 @@ def exercise(root, path):
     for entry in dry['operations']:
         assert entry['refusals'] == [] and not entry['equals_s21'] and not entry['equals_current'], entry
         assert entry['allowed_difference'] and entry['difference'] == {
+            'business/message': ['objects', 'sensitive_fields'],
             'business/signin-identities': ['cleanup_hook', 'objects', 'principal_binding', 'restore_fence',
                                            'retention', 'sensitive_fields', 'source'],
+            'business/trip-authoritative': ['objects', 'sensitive_fields'],
             'checkpoints/run': ['retention_details', 'sensitive_fields']}, entry
         assert entry['added_targets'] == [ADDED] and entry['outside_keys'] == ['public_stores', 'staff_stores']
         assert entry['message_results'] == 0 and entry['read_plan'] == 'ok' and entry['item'] == 'withdrawn'
@@ -108,7 +110,7 @@ def exercise(root, path):
         assert sum(inputs.values()) > 0, label
     code, after = base.recover(w, dict(mode='dry-run', whitelist=whitelist))
     assert code == 0 and after['candidates'] == 0 and all(e['complete'] for e in after['operations'])
-    print('PASS execute on the S22 image: 5 S20 erasures finished, 8 steps confirmed each, item/manifest/sources and '
+    print('PASS execute on the S24 image: 5 S20 erasures finished, 8 steps confirmed each, item/manifest/sources and '
           'related inputs gone as the dry run counted, registry_bytes/blocked unchanged, no candidate left')
 
 

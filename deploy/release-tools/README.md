@@ -196,3 +196,13 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 本目录在 #1950 中从本机原样搬入：先做一次逐字节复制的提交，再在单独的提交里改路径和去掉代码哈希互钉，方便对照审查。下一次香港发布前，本机已审版本仍然有效；正式改用仓库版本跑完整条链，是 #1950 的 L1 验收。
 - 读回（#2345 审查）：冒烟脚本对 worker 允许 `starting` 或 `healthy`，**不保证**它最后变成 healthy。切换后稳定期内要再读一次 `docker inspect` 的健康状态，确认 api、worker 都是 `healthy`。
+
+## 换香港镜像时：记忆删除恢复工具的钉值（#3304）
+
+`deploy/hk/memory_erasure_recover_tool.py` 只在文件内容与 `PINNED_SOURCES` 完全一致的镜像上运行，否则在碰数据库之前拒绝（`image_sources_not_pinned`）。换新源之前，发布执行单里加一行：
+
+```
+python3 -B deploy/release-tools/check-erasure-recover-pins.py --commit <发布源提交>
+```
+
+退出 0 才放行；退出 1 会列出对不上的文件，先重钉（逐个审差异，红线审查）再发版。也可以对解出的镜像目录用 `--root <目录>`。
