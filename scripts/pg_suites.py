@@ -836,6 +836,14 @@ def group_trip_stop_replacement():
 GROUPS.update(trip_stop_replacement=group_trip_stop_replacement)
 
 
+def group_trip_stop_routes():
+    # Independent native4 cluster. The two preparation routes exist only on the test app.
+    return script('backend/cj_api/tests/stop_http_pg.py', env=_lio_exploration_env())
+
+
+GROUPS.update(trip_stop_routes=group_trip_stop_routes)
+
+
 # #2360: the C rich-publisher component harnesses run directly (each selects the old preview
 # host itself, as lio_rich_component_pg.py does for rich_selection*). Each builds its own
 # private cluster under a temporary directory.
