@@ -13,10 +13,14 @@ enum LioCatalogCard: Equatable, Sendable {
     case source(title: String, url: URL, observedAt: String, publisher: String, publishedOn: String)
     /// Numbered steps, 2–6, under the destination when there is one.
     case steps([String], destinationZH: String?)
+    /// Local help (#2991): the server's reviewed fixed sentences, word for word, and the numbers they hold. Drawn as
+    /// plain text, one sentence a line; no dial button and no other action (the server checked both lists).
+    case localHelp(channels: [String], numbers: [String])
 
     /// The catalogue's kinds, in the wire's own words.
     enum Kind: String, CaseIterable, Sendable {
         case ask, driver, source, steps
+        case localHelp = "local_help"
 
         /// The fields the catalogue has for this kind, `kind` included.
         var fields: Set<String> {
@@ -25,6 +29,7 @@ enum LioCatalogCard: Equatable, Sendable {
             case .driver: ["kind", "destination_zh", "address_zh", "landmark", "pickup_note"]
             case .source: ["kind", "title", "url", "observed_at", "publisher", "published_on"]
             case .steps: ["kind", "steps", "destination_zh"]
+            case .localHelp: ["kind", "channels", "numbers"]
             }
         }
     }
@@ -35,6 +40,7 @@ enum LioCatalogCard: Equatable, Sendable {
         case .driver: .driver
         case .source: .source
         case .steps: .steps
+        case .localHelp: .localHelp
         }
     }
 
@@ -83,6 +89,15 @@ enum LioCatalogCard: Equatable, Sendable {
             let steps = raw.compactMap { ($0 as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } }
             guard steps.count == raw.count, let destination = optional("destination_zh") else { return nil }
             self = .steps(steps, destinationZH: destination)
+        case .localHelp:
+            // 1–9 sentences and 1–8 numbers, every line text; the server has checked that they are the reviewed ones.
+            func lines(_ key: String, _ range: ClosedRange<Int>) -> [String]? {
+                guard let raw = object[key] as? [Any], range.contains(raw.count) else { return nil }
+                let lines = raw.compactMap { ($0 as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } }
+                return lines.count == raw.count ? lines : nil
+            }
+            guard let channels = lines("channels", 1...9), let numbers = lines("numbers", 1...8) else { return nil }
+            self = .localHelp(channels: channels, numbers: numbers)
         }
     }
 
@@ -117,7 +132,7 @@ enum LioCatalogCard: Equatable, Sendable {
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)
-        case .source, .steps: nil
+        case .source, .steps, .localHelp: nil
         }
     }
 
@@ -144,6 +159,7 @@ enum LioCatalogCardCopy {
     static func driverTitle(_ language: LioLanguage) -> String { language.text("Show the driver", "给司机看") }
     static func stepsTitle(_ language: LioLanguage) -> String { language.text("How to get there", "怎么去") }
     static func sourceKicker(_ language: LioLanguage) -> String { language.text("Official source", "官方来源") }
+    static func localHelpTitle(_ language: LioLanguage) -> String { language.text("Local help", "当地求助") }
 
     /// How long a check of an official source stays fresh: the entry rules' own review period (`review_every_days`,
     /// `arrival_rules.v1.json`). A card kept in the history is read again long after the answer was written, so the
@@ -310,6 +326,15 @@ struct LioCatalogCardView: View {
             .buttonStyle(.plain)
             .lioExternalLink()
             .accessibilityIdentifier("lio.catalog-card.source.open")
+        case let .localHelp(channels, _):
+            // Plain text, the reviewed sentences as the server wrote them: no button, no link, no other action.
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                kicker(LioCatalogCardCopy.localHelpTitle(language), symbol: "phone")
+                ForEach(Array(channels.enumerated()), id: \.offset) { _, line in
+                    Text(verbatim: line).font(.body).foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
         case let .steps(steps, destination):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.stepsTitle(language), symbol: "figure.walk")
