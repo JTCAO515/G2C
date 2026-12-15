@@ -228,3 +228,108 @@ extension LioSavedPlaceChangeTests {
         #expect(throws: (any Error).self) { try fresh.confirmPlaceChange(draft, in: plan) }
     }
 }
+
+extension LioSavedPlaceChangeTests {
+    @Test func delayedUseAsTripReadsTheConfirmedPlaceAndLeavesUndoIntact() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let delayed = LioSavedPlansModel(store: store)
+        let writer = LioSavedPlansModel(store: store)
+        let plan = try #require(writer.saveTemplate(book))
+        let stale = LioSavedPlansModel(store: store)
+        let change = try #require(writer.preparePlaceChange(in: plan, stopID: "bj-001", to: .templateStop("sh-001")))
+        let revised = try writer.confirmPlaceChange(change, in: plan)
+        let other = LioPlanSummaryTests.plan(version: 2, id: "other")
+        writer.save(other)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let before = try Data(contentsOf: file)
+        #expect(try store.load() == [other, revised])
+        #expect(revised.itinerary.days[0].stops[0].place.nameZH == "豫园")
+        #expect(revised.itinerary.days[0].stops[1] == plan.itinerary.days[0].stops[1])
+        for model in [delayed, stale] {
+            let result = model.saveTemplate(book)
+            #expect(result == revised)
+            #expect(model.plans == writer.plans)
+            #expect(try Data(contentsOf: file) == before)
+            #expect(LioSavedPlansModel(store: store).plans == [other, revised])
+        }
+        let inEnglish = try store.saveTemplate(LioRoadbookTemplates.beijing(.english))
+        #expect(inEnglish == revised)
+        #expect(try Data(contentsOf: file) == before)
+        #expect(try writer.undoPlaceChange(change, in: revised) == plan)
+        #expect(delayed.saveTemplate(book) == plan)
+        #expect(try store.load() == [other, plan])
+    }
+
+    @Test func useAsTripRecoversTheCommittedPlaceAfterReadBackWasUnavailable() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let disk = LioSavedPlans(directory: directory, isCurrent: { true })
+        let plan = try disk.saveTemplate(book)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let original = try Data(contentsOf: file)
+        let recovered = LioJourneyStoreTests.Box(false)
+        let store = LioSavedPlans(directory: directory, isCurrent: {
+            recovered.value || (try? Data(contentsOf: file)) == original
+        })
+        let model = LioSavedPlansModel(store: store)
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("新地点")))
+        do {
+            _ = try model.confirmPlaceChange(change, in: plan)
+            Issue.record("The write cannot be reported as read back")
+        } catch LioSavedPlansModel.PlaceChangeError.readBackRequired {}
+        #expect(model.saveTemplate(book) == nil)
+        recovered.value = true
+        let revised = try #require(try disk.load().first)
+        #expect(revised.itinerary.days[0].stops[0] == change.after)
+        let before = try Data(contentsOf: file)
+        let result = model.saveTemplate(book)
+        #expect(result == revised)
+        #expect(model.plans == [revised])
+        #expect(try Data(contentsOf: file) == before)
+        #expect(LioSavedPlansModel(store: disk).plans == [revised])
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    @Test func useAsTripDoesNotRecreateACachedTripAfterCleanupOrWriteAnotherSession() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let active = LioJourneyStoreTests.Box(true)
+        let store = LioSavedPlans(directory: directory, isCurrent: { active.value })
+        let plan = try store.saveTemplate(book)
+        let stale = LioSavedPlansModel(store: store)
+        let other = LioSavedPlans(directory: directory.appendingPathComponent("other"), isCurrent: { true })
+        let otherPlan = try other.saveTemplate(LioRoadbookTemplates.shanghai(.chinese))
+        try store.remove(plan.tripID)
+        #expect(stale.saveTemplate(book) == nil)
+        #expect(stale.plans.isEmpty)
+        #expect(try store.load().isEmpty)
+        active.value = false
+        #expect(stale.saveTemplate(book) == nil)
+        #expect(try other.load() == [otherPlan])
+        let reopened = LioSavedPlans(directory: directory, isCurrent: { true })
+        #expect(try reopened.load().isEmpty)
+    }
+
+    @Test func useAsTripRejectsSourceConflictAndPartlyUnreadableArchive() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let template = LioPlanSummary(template: book)
+        let collision = LioPlanSummary(tripID: template.tripID, tripVersion: 0, source: .chat,
+                                        startDate: nil, itinerary: template.itinerary)
+        try store.save(collision)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let before = try Data(contentsOf: file)
+        #expect(model.saveTemplate(book) == nil)
+        #expect(try Data(contentsOf: file) == before)
+        #expect(try store.load() == [collision])
+        #expect(!model.isSavedTemplate(book))
+        var object = try #require(JSONSerialization.jsonObject(with: before) as? [String: Any])
+        object["records"] = [["tripID": template.tripID, "version": 0]]
+        let damaged = try JSONSerialization.data(withJSONObject: object)
+        try damaged.write(to: file)
+        let delayed = LioSavedPlansModel(store: store)
+        #expect(delayed.saveTemplate(book) == nil)
+        #expect(try Data(contentsOf: file) == damaged)
+    }
+}

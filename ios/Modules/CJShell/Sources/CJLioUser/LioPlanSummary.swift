@@ -245,16 +245,54 @@ extension LioRichItinerary {
     func save(_ plan: LioPlanSummary, at date: Date = Date()) throws {
         let all = try records()
         if let kept = all.first(where: { $0.plan.tripID == plan.tripID }), kept.plan.tripVersion > plan.tripVersion { return }
+        try insert(plan, at: date, into: all)
+    }
+
+    private func insert(_ plan: LioPlanSummary, at date: Date,
+                        into all: [(savedAt: Date, plan: LioPlanSummary)]) throws {
         let others = all.filter { $0.plan.tripID != plan.tripID }
         try write(Array(([(savedAt: date, plan: plan)] + others).prefix(Self.maximumCount)))
+    }
+
+    fileprivate enum TemplateUse {
+        case read, createIfMissing
+        /// The original storage API can save another language of an unedited popular route.
+        case saveLanguage(Date)
+    }
+
+    /// Decide on the current account's file without suspending. A late "Use as my trip"
+    /// must neither reset a v0 edit nor recreate a cached trip after its removal.
+    fileprivate func usingTemplate(_ plan: LioPlanSummary, mode: TemplateUse) throws -> [LioPlanSummary] {
+        let all = try records(requireIntact: true)
+        let date: Date
+        switch mode {
+        case .read:
+            return all.map(\.plan)
+        case .createIfMissing:
+            if all.contains(where: { $0.plan.tripID == plan.tripID }) { return all.map(\.plan) }
+            date = Date()
+        case .saveLanguage(let savedAt):
+            if let existing = all.first(where: { $0.plan.tripID == plan.tripID }) {
+                let originals = [LioLanguage.chinese, .english].flatMap(LioRoadbookTemplates.all)
+                guard originals.contains(where: { LioPlanSummary(template: $0) == existing.plan }) else {
+                    return all.map(\.plan)
+                }
+            }
+            date = savedAt
+        }
+        try insert(plan, at: date, into: all)
+        return try load()
     }
 
     /// #1725: saves a popular route as the traveller's trip (`template:<route>`, version 0, checked places).
     @discardableResult
     func saveTemplate(_ roadbook: LioRoadbook, at date: Date = Date()) throws -> LioPlanSummary {
         let plan = LioPlanSummary(template: roadbook)
-        try save(plan, at: date)
-        return plan
+        let current = try usingTemplate(plan, mode: .saveLanguage(date))
+        guard let saved = current.first(where: { $0.tripID == plan.tripID && $0.source == .template }) else {
+            throw LioSavedPlansModel.PlaceChangeError.changed
+        }
+        return saved
     }
 
     func remove(_ tripID: String) throws {
@@ -357,14 +395,17 @@ final class LioSavedPlansModel {
     private func reload() {
         guard let store else { return }
         do {
-            let current = try store.load()
-            if let pendingChange, !current.contains(pendingChange.original) { self.pendingChange = nil }
-            if let undoableChange, !current.contains(undoableChange.revised) { self.undoableChange = nil }
-            cached = current
-            newerVersion = false
+            publish(try store.load())
         } catch is LioSavedPlans.UnsupportedVersion {
             newerVersion = true
         } catch {}
+    }
+
+    private func publish(_ current: [LioPlanSummary]) {
+        if let pendingChange, !current.contains(pendingChange.original) { self.pendingChange = nil }
+        if let undoableChange, !current.contains(undoableChange.revised) { self.undoableChange = nil }
+        cached = current
+        newerVersion = false
     }
 
     /// The same version of the same trip; a newer version of a saved trip can be saved again.
@@ -477,7 +518,7 @@ final class LioSavedPlansModel {
     /// #1725: the popular route is saved as a trip (in either language; the id is the route's).
     func isSavedTemplate(_ roadbook: LioRoadbook) -> Bool {
         let id = LioPlanSummary(template: roadbook).tripID
-        return plans.contains { $0.tripID == id }
+        return plans.contains { $0.tripID == id && $0.source == .template }
     }
 
     /// #1976: trips whose last save did not reach the phone (a full disk, a locked phone). Cleared by a save that does.
@@ -525,15 +566,18 @@ final class LioSavedPlansModel {
     /// #1725: saves a popular route as a trip with checked places; nil when nothing was saved.
     @discardableResult
     func saveTemplate(_ roadbook: LioRoadbook) -> LioPlanSummary? {
-        guard let store else { return nil }
-        // A delayed "Use as my trip" action must not restore the original over a confirmed edit.
-        let id = LioPlanSummary(template: roadbook).tripID
-        if let existing = plans.first(where: { $0.tripID == id }) {
-            return existing.source == .template ? existing : nil
+        guard let store, writable, roadbook.source == .template else { return nil }
+        let plan = LioPlanSummary(template: roadbook)
+        do {
+            let known = cached.contains { $0.tripID == plan.tripID }
+            publish(try store.usingTemplate(plan, mode: known ? .read : .createIfMissing))
+            return plans.first { $0.tripID == plan.tripID && $0.source == .template }
+        } catch is LioSavedPlans.UnsupportedVersion {
+            newerVersion = true
+            return nil
+        } catch {
+            return nil
         }
-        let saved = try? store.saveTemplate(roadbook)
-        reload()
-        return saved.flatMap { cached.contains($0) ? $0 : nil }
     }
 
     func remove(_ plan: LioPlanSummary) {
