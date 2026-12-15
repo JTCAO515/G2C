@@ -10,7 +10,17 @@ dedicated internal-test evaluation account at run time.
         --repeats 1 --real --max-calls N --max-cost-cny X --cost-per-turn-cny P --output RUN.json
 
 ``run`` refuses real calls unless ``--real``, ``--max-calls``, ``--max-cost-cny`` and
-``--cost-per-turn-cny`` are all given and the plan fits (``eval.release_eval.run``). Only case
+``--cost-per-turn-cny`` are all given and the plan fits (``eval.release_eval.run``). It also
+books the run's whole ``--max-cost-cny`` in the monthly ledger before the first call and refuses
+the run when that would pass ¥200 this month (``deploy.hk.eval_budget``, #1761); ``--spend-md``
+names the coordination spend table that gets one row per booking. After reading the actual cost
+back from Hong Kong:
+
+    python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence hk-LABEL \\
+        --spend-md ../coord/spend.md
+    python -B -m deploy.hk.eval_sender budget
+
+The ledger must exist first (``init --spend-md ../coord/spend.md``, once per operator Mac). Only case
 ids that ``eval.release_eval.bank.load_bank`` returns are accepted. Each send opens a new
 conversation and plays every turn in it; only the last turn's answer and timing are returned.
 Timing is what the client sees: ``first_token_ms`` is the first timeline poll that shows answer
@@ -33,6 +43,7 @@ import uuid
 
 from cj_strict_json import reject_duplicates
 
+from . import eval_budget
 from .server_smoke import ORIGIN, NoRedirect, SmokeResult, request
 
 MESSAGE_VERSION = 'LIO-message.4'
@@ -210,9 +221,31 @@ def main(argv=None):
     go.add_argument('--cost-per-turn-cny', type=float)
     go.add_argument('--output', required=True)
     go.add_argument('--source-sha')
+    go.add_argument('--spend-md')
+    pay = sub.add_parser('settle')
+    pay.add_argument('--run-id', required=True)
+    pay.add_argument('--actual-cny', required=True)
+    pay.add_argument('--evidence', required=True)
+    pay.add_argument('--spend-md', required=True)
+    sub.add_parser('budget')
+    start = sub.add_parser('init')
+    start.add_argument('--spend-md', required=True)
     args = parser.parse_args(argv)
     if args.command == 'login':
         print(json.dumps(dict(result='SESSION_WRITTEN', expires_at=login(args.invite_file, args.session_out))))
+        return 0
+    if args.command == 'settle':
+        done = eval_budget.settle(run_id=args.run_id, actual_cny=args.actual_cny, evidence=args.evidence,
+                                  spend_md=args.spend_md)
+        print(json.dumps(dict(result='OVER_RESERVATION' if done['over_reservation'] else 'SETTLED',
+                              run_id=args.run_id, month=done['month'],
+                              month_total_cny=done['month_total_cny'], cap_cny=done['cap_cny'])))
+        return 0
+    if args.command == 'init':
+        print(json.dumps(dict(result='LEDGER_CREATED', ledger=eval_budget.init(spend_md=args.spend_md))))
+        return 0
+    if args.command == 'budget':
+        print(json.dumps(dict(result='BUDGET', **eval_budget.status())))
         return 0
     bank = {case['id']: case for case in load_bank()}
     ids = [item for item in args.cases.split(',') if item]
@@ -224,11 +257,24 @@ def main(argv=None):
     refusal = runner.REAL_REQUIRED if not args.real else runner.real_refusal(planned, args.max_calls, args.max_cost_cny)
     if refusal:
         raise SystemExit(refusal)
+    ceiling = eval_budget.ceiling_for(planned['model_turns'], args.cost_per_turn_cny, args.max_cost_cny)
     token = load_session(args.session_file)
     output = _reserve(args.output)  # fails before any call if the output exists or cannot be created
     try:
+        # Last step before the first call: book the whole ceiling or refuse (#1761, ¥200 a month).
+        booked = eval_budget.reserve(ceiling_cny=ceiling, cases=len(cases), sends=planned['calls'],
+                                     source_sha=args.source_sha, spend_md=args.spend_md)
+    except BaseException:
+        os.close(output)
+        os.unlink(args.output)
+        raise
+    print(json.dumps(dict(result='BUDGET_RESERVED', run_id=booked['entry']['run_id'], reserved_cny=str(ceiling),
+                          month=booked['month'], month_total_cny=booked['month_total_cny'],
+                          cap_cny=booked['cap_cny'])), flush=True)
+    try:
         value = runner.execute(cases, HongKongSender(token, bank), args.repeats,
-                               meta=dict(source_sha=args.source_sha, plan=planned), max_calls=args.max_calls)
+                               meta=dict(source_sha=args.source_sha, plan=planned, budget_run_id=booked['entry']['run_id'],
+                                         budget_reserved_cny=str(ceiling)), max_calls=args.max_calls)
     except BaseException:
         os.close(output)
         os.unlink(args.output)
