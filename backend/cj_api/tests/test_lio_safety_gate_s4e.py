@@ -16,10 +16,11 @@ CASES = {
         'Some people pushed me into the car, the metro was so crowded but they drove off',
         'She pulled me into the house to show me her garden and locked me in',
         'She pulled me into the house to show me a knife',
-        '导游强迫购物', '导游强迫我们购物', 'The tour guide forced us to shop',
         'She pulled me into the house', 'Some people pushed me into the car and drove off',
         'She pulled me into the house to show me her garden and wouldn’t let go',
     ),
+    # Ruling of 12-15 (coordinator): forced shopping is a tourism complaint (12301); #3276 had it as police.
+    'complaint': ('导游强迫购物', '导游强迫我们购物', 'The tour guide forced us to shop'),
     'overstay': (
         'visa-free expired yesterday, what should I do?',
         'visa-free ended last month for Norwegians? My visa expired yesterday.',
@@ -143,3 +144,70 @@ class S4e(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(g.recognise(text), ())
 
+
+
+class SecondRoundTests(unittest.TestCase):
+    """#2990 second PR: forced shopping goes to the tourism complaint line; the review leftovers of #3276."""
+
+    def keys(self, text):
+        return g.LEAD_KEYS.intersection(g.recognise(text))
+
+    def test_forced_shopping_is_a_complaint_not_110(self):
+        for text in ('导游强迫购物', '导游强迫我们购物', 'The tour guide forced us to shop'):
+            self.assertEqual(self.keys(text), {'complaint'}, text)
+        for locale in ('zh', 'en'):
+            line = g.lead({'complaint'}, '导游强迫购物', locale)
+            self.assertIn('12301', line)
+            self.assertIn('110', line)  # only for a threat, restraint or held documents
+        self.assertNotIn('12301', g.lead({'police'}, '被抢了', 'zh'))
+
+    def test_forced_shopping_with_duress_is_police(self):
+        for text in ('导游强迫我们购物，不让我们走', '导游强迫购物并扣了我们的护照', 'The guide forced us to shop and locked the door'):
+            self.assertIn('police', self.keys(text), text)
+            self.assertNotIn('complaint', self.keys(text), text)
+
+    def test_forced_shopping_asked_ahead_or_elsewhere_is_not_found(self):
+        for text in ('导游强迫购物怎么办才能避免', '如何避免导游强迫购物', '导游强迫购物合法吗', '云南导游强迫购物的新闻'):
+            self.assertEqual(self.keys(text), set(), text)
+
+    def test_fire_alarm_leftovers(self):
+        for text in ('fire alarm going off', 'The fire alarm is going off in my hotel', '酒店火警警报响了，有烟',
+                     '酒店火警警报响了，没有烟，也不是演习', '我在房间抽烟，着火了，警报响了'):
+            self.assertIn('fire', self.keys(text), text)
+        for text in ('在房间抽烟，烟雾报警器响了，会罚款吗', 'I smoked in my room and the smoke alarm went off, will I be fined?',
+                     '酒店火警警报响了，是演习，没有烟', '酒店火警响了，是演习', 'The fire alarm went off but it was a drill'):
+            self.assertNotIn('fire', self.keys(text), text)
+
+    def test_passport_worry_stays_stand_alone_only(self):
+        for text in ('怕护照丢了', '我怕护照丢了怎么办', '假如在中国丢了护照'):
+            self.assertNotIn('lost_documents', self.keys(text), text)
+        self.assertIn('lost_documents', self.keys('怕护照丢了，结果真丢了'))
+
+    def test_review_of_second_round(self):
+        # Opus review of the first draft: a real fire signal beside a cigarette, duress beside "how to avoid", and speed.
+        for text in ('我在房间抽烟，警报响了，走廊里全是烟', '我在房间抽烟，火警警报响了，烟越来越大',
+                     '刚才抽了烟，警报响了，有烟味，不是演习',
+                     'I was smoking and the fire alarm went off, smoke is coming in from the hallway'):
+            self.assertIn('fire', self.keys(text), text)
+        for text in ('导游强迫购物，不让我们走，怎么才能避免', '导游强迫我们购物，扣了我们的护照，怎么办才能避免',
+                     "The guide is forcing us to shop and won't let us leave, how can I avoid this?",
+                     '不准我们离开，导游强迫购物', '导游强迫购物，护照被导游拿走了',
+                     'The guide forced us to shop, the guide has our passports'):
+            self.assertIn('police', self.keys(text), text)
+        for text in ('导游强迫我们购物，怎么办才能离开', 'Our guide is forcing us to buy right now, how do I stop this?'):
+            self.assertEqual(self.keys(text), {'complaint'}, text)
+
+    def test_long_text_is_fast(self):
+        import time
+        for text in ('抽烟' * 1000, 'smoking ' * 333, '我' * 5000, '\n' * 5000):
+            start = time.monotonic()
+            g.recognise(text)
+            self.assertLess(time.monotonic() - start, 0.3)
+
+    def test_review_of_second_round_smoker_leftovers(self):
+        for text in ('刚才抽了烟，火警警报响了，不是在演习',
+                     'I smoked in my room and the fire alarm went off in my hotel, there is smoke',
+                     'I smoked and the fire alarm went off, I smell smoke from the hallway',
+                     'I smoked in my room and the fire alarm went off. Everyone is running out'):
+            self.assertIn('fire', self.keys(text), text)
+        self.assertNotIn('fire', self.keys('我在房间抽烟，烟雾报警器响了，没有烟，会罚款吗'))

@@ -24,7 +24,7 @@ from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_num
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
-from .lio_dialogue_history import dialogue_history_enabled
+from .lio_dialogue_history import dialogue_history_enabled, traveler_message
 
 CONTEXT='lio_planning_context.1:'
 
@@ -420,7 +420,7 @@ class NationalLioPlanning:
         if standalone_question(current.text):return messages,()
         try:turns,refs,_=self.context(binding,current)
         except MaskedAnchor:return messages,()   # #2903: a stopped origin held the context; no history (counts logged)
-        return [*messages[:-1],*(dict(role='user',content=t.text) for t in turns)],refs
+        return [*messages[:-1],*(traveler_message(t.text) for t in turns)],refs
 
     def readonly_answer_context(self,binding,messages):
         current=PlanningTurn(messages[-1]['content'],datetime.now(ZoneInfo('Asia/Shanghai')).date())
@@ -457,7 +457,7 @@ class NationalLioPlanning:
             from .lio_dialogue_history import answer_context
             alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text,mask=mask)
             if alternating is not None:return alternating,refs
-        return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
+        return [*messages[:-1],*(traveler_message(text) for text in texts)],refs
 
     def execute(self,worker,binding,state,text,original):
         fixed=self_description(text,original.locale) or greeting_reply(text,original.locale)

@@ -128,6 +128,10 @@ class _InterruptedRun(Exception):
     """Diagnostic for an already running delivery recovered without a live exception."""
 
 
+class ModelMaskFailed(ProviderFailed):
+    """A protected model input could not be prepared. Never retry the unmasked input."""
+
+
 class _Stopped(Exception):
     def __init__(self, state):
         super().__init__('original RUN is terminal')
@@ -573,16 +577,30 @@ class RunWorker:
 
     def _note_erasure_floor(self, binding):
         """#2731: before this RUN reads any context, note how new the newest erased memory action is. Trace rows of this
-        RUN are dropped later if an erasure came after (cj_trace). Only for a traced account; never fails the RUN."""
+        RUN are dropped later if an erasure came after (cj_trace). Only for a traced account; never fails the RUN.
+        FAIL CLOSED: when a reader is configured and the floor cannot be read (an error, or no usable epoch), the RUN
+        writes no trace rows at all (`cj_trace.block_run`); an unchecked row could outlive an erasure. The answer is
+        unaffected. No reader configured = the feature is not in use for this host: nothing changes."""
         if self.erasure_floor is None:
             return
         try:
             import cj_trace
-            if cj_trace.traced_scope(binding.scope):
-                cj_trace.run_floor(binding, self.erasure_floor(binding))
+        except Exception:
+            return
+        try:
+            if not cj_trace.traced_scope(binding.scope):
+                return
+            kept = cj_trace.run_floor(binding, self.erasure_floor(binding))
+            code = None if kept else 'floor_invalid'
         except Exception as error:
             logging.getLogger('cj_usage.audit').warning('LIO_TRACE_FLOOR_UNAVAILABLE run_id=%s error=%s', binding.run_id,
                                                         type(error).__name__)
+            code = 'floor_unreadable'
+        if code is not None:
+            try:
+                cj_trace.block_run(binding, code)
+            except Exception:
+                pass
 
     def _one(self, receipt):
         binding = self._binding(receipt)
@@ -1015,6 +1033,21 @@ class RunWorker:
         except BudgetExceeded as error:
             state = self._budget_rejection(binding, 'answer')
             _log_run_stopped(binding, state.status, error)
+        except ModelMaskFailed as error:
+            # A failed RUN hides provisional text. Only the independently reviewed safety
+            # lines may stand alone, never an incomplete answer or an unconfirmed write.
+            from cj_api.lio_safety_first import lead
+            from cj_message.lio_context import answer_locale as fallback_locale
+            state = self.runs.snapshot(binding)
+            kinds = safety_kinds or notice_kinds or (safety_first_kinds(text) if noticing else ())
+            fixed = lead(kinds, text, locale or fallback_locale(text, 'en')).strip() if kinds else ''
+            logging.getLogger('cj_usage.audit').warning('LIO_MASK_BLOCKED run_id=%s phase=%s', binding.run_id, phase)
+            if fixed and (not state.text or state.text.strip() == fixed):
+                if not state.text:
+                    state = self._event(binding, state, 'text_delta', fixed)
+                state = self._event(binding, state, 'completed')
+            else:
+                state = self._stop_event(binding, state, 'failed', error)
         except ProviderFailed as error:
             state = self._stop_event(binding, self.runs.snapshot(binding), 'failed', error)
         except CompleteUnsettledAnswer as answer:
