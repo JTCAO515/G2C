@@ -27,7 +27,7 @@ def exercise(client,post,expected,host,repository,token,headers,scope,lose_commi
         return job,attempt,SourceQuery(**source),prepared,mid,head
 
     def output(mid,text,*,slot='diet.spicy',kind='preference',extent='long_term'):
-        return json.dumps(dict(version='MEMORY-EXTRACT@1',entries=[dict(subject='companion:one',slot=slot,kind=kind,
+        return json.dumps(dict(version='MEMORY-EXTRACT@1',entries=[dict(subject='companion:other',slot=slot,kind=kind,
             text=text,extent=extent,occurred_at='date unknown',evidence=[dict(message_id=mid,quote=text)])]),ensure_ascii=False).encode()
 
     def publish(data,raw,*,collection=service,selection=None,caught=False):

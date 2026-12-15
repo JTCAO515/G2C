@@ -562,6 +562,14 @@
       "sha256": "dfcd08e1d6ceafd4797cdee8c93b5d36ec153898a2a0636a0174b572489346a0",
       "down": "backend/migrations/down/0070_lio_chat_review_consent.down.sql",
       "down_sha256": "4e28449181ba1e53bc9d71d806905d12cc026ab71fe2ca9b02f4142f82e69b1b"
+    },
+    {
+      "version": 71,
+      "name": "memory_model",
+      "file": "backend/migrations/0071_memory_model.sql",
+      "sha256": "66c53abe92a306fb9daba1b3e685afeac9741246c00a58bb280a191b05727efc",
+      "down": "backend/migrations/down/0071_memory_model.down.sql",
+      "down_sha256": "8b98269908c8ae118139f359f7772183149e0f944515184b03b56fecf3cb4f65"
     }
   ]
 }
