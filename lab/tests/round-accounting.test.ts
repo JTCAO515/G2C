@@ -292,6 +292,23 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(await controlFocus('resume', plan.id), 'ok');
         assert.match((await focusTick())?.skipped ?? '', /额度/);
         assert.deepEqual(await q('select model,calls from usage order by model'),usage);
+        // JT 12-15: "only the series, as many rounds as possible" — share 1 lifts the day's pacing and round cap for it
+        // (model call limits still hold) and holds harness tests; each turn records when it was generated.
+        const { saveShare, readShare, exclusiveFocus } = await import('../lib/focus.ts');
+        assert.equal(await saveShare(0.7), false);
+        assert.equal(await saveShare(1), true);
+        assert.equal(await readShare(), 1);
+        assert.equal(await exclusiveFocus(), true);
+        assert.match(await harnessRun(await getSettings()) ?? '', /只跑 50 题复测/);
+        const burst = await focusTick(true);
+        assert.equal(burst?.rounds.length, 1, JSON.stringify(burst));
+        const timed = await q<{ turn_calls: { started_at: string; finished_at: string }[] }>(
+          'select turn_calls from answers where round_id = $1', [burst!.rounds[0]]);
+        assert.equal(timed.length, 4);
+        assert.ok(timed.every(row => row.turn_calls.every(call => Date.parse(call.started_at) <= Date.parse(call.finished_at))));
+        assert.equal(await saveShare(0.5), true);
+        assert.equal(await exclusiveFocus(), false);
+        usage.splice(0, usage.length, ...await q('select model,calls from usage order by model'));
         assert.equal(await controlFocus('pause', plan.id), 'ok');
         assert.match((await focusTick())?.skipped ?? '', /暂停/);
         assert.equal(await controlFocus('resume', plan.id), 'ok');
@@ -328,6 +345,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(focusDue(0, 0), true);
         assert.equal(focusDue(5, 10), true);
         assert.equal(focusDue(6, 10), false);
+        assert.equal(focusDue(9, 10, 1), true);
         assert.deepEqual(await one('select count(*) as n from questions'), before);
       } finally {
         await q('rollback');

@@ -13,9 +13,26 @@ type AnswerRow = {
   id: string; blind_label: string; contestant_id: string; label: string; model: string; thinking: boolean; grp: string;
   transcript: { role: string; content: string }[]; final_text: string | null; error: string | null; rule_checks: CheckResult[] | null;
   rule_rate: number | null; jury_score: number | null; composite: number | null; latency_ms: number | null; wins: number; losses: number;
-  turn_calls: { triggered?: boolean; injected?: boolean; depth: Depth | null }[] | null;
-  depth: Depth | null; format_stats: FormatStats | null; output_tokens: number | null;
+  turn_calls: { triggered?: boolean; injected?: boolean; depth: Depth | null; ms?: number; started_at?: string; finished_at?: string }[] | null;
+  depth: Depth | null; format_stats: FormatStats | null; output_tokens: number | null; created_at: string;
+  inject: { text?: string | null; depth?: string | null } | null; focus_title: string | null;
 };
+
+const clock = (value: string) => new Date(value).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+
+/** When an answer was generated: each turn's start and finish (recorded from 2026-12-15), else the time it was saved. */
+function generated(a: AnswerRow) {
+  const calls = (a.turn_calls ?? []).filter(call => call.started_at && call.finished_at);
+  if (!calls.length) return `保存于 ${clock(a.created_at)}`;
+  const turns = calls.length > 1 ? '（' + calls.map((call, index) => `第 ${index + 1} 轮 ${clock(call.started_at!)}–${clock(call.finished_at!)}`).join('，') + '）' : '';
+  return `生成于 ${clock(calls[0].started_at!)}–${clock(calls.at(-1)!.finished_at!)}${turns}`;
+}
+
+/** focus50-<mode>[-s<series>]-<generation> → "第 2 系列第 1 代"; null for any other contestant. */
+function focusOf(label: string) {
+  const match = label.match(/^focus50-[a-z]+(?:-s(\d+))?-(\d+) · /);
+  return match ? `50 题复测 · 第 ${match[1] ?? 1} 系列第 ${match[2]} 代` : null;
+}
 
 // Scores written before 2026-12-02 used a single "表达" dimension instead of 排版结构 + 阅读感受.
 const DIM_NAMES: Record<string, string> = { ...Object.fromEntries(DIMENSIONS.map((d) => [d.key, d.name])), expression: '表达' };
@@ -41,7 +58,9 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
     one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
       `select qn.* from questions qn join rounds r on r.question_id = qn.id where r.id = $1`, [roundId]),
     q<AnswerRow>(
-      `select a.*, c.label, c.model, c.thinking, c.grp, c.depth from answers a join contestants c on c.id = a.contestant_id
+      `select a.*, c.label, c.model, c.thinking, c.grp, c.depth, c.inject,
+         case when c.label like 'focus50-%' then substr(c.label, strpos(c.label, ' · ') + 3) end as focus_title
+       from answers a join contestants c on c.id = a.contestant_id
        where a.round_id = $1 order by a.blind_label`, [roundId]),
     q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]),
     q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]),
@@ -52,7 +71,10 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
   const actual = answers.find(answer => !answer.error && answer.transcript.length)?.transcript
     .filter(message => message.role === 'user').map(message => message.content);
   const changed = !!actual?.length && JSON.stringify(actual) !== JSON.stringify(question?.turns);
-  const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.depth ? ` · ${DEPTHS[a.depth]}` : a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
+  const series = answers.map(answer => focusOf(answer.label)).find(Boolean) ?? null;
+  // In a 50-question round each answer is named by its variant: the live prompt, or the injection it adds.
+  const variant = (a: AnswerRow) => a.focus_title ?? (series && !a.inject ? '现役（无注入）' : a.label);
+  const name = (a: AnswerRow) => (reveal ? `${variant(a)} · ${a.model}${a.depth ? ` · ${DEPTHS[a.depth]}` : a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
 
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -64,6 +86,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
           <span className="tag">{ROUND_SOURCES[round.data_mode]}</span>
           {round.review_reason && <span className="tag warn">{round.review_reason}</span>}
           {round.reviewed && <span className="tag good">已抽查</span>}
+          {series && <span className="tag accent">{series}</span>}
           <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 裁判分歧 {fmt(round.disagreement)} 分</span>
         </div>
         {changed ? <><b>本轮实际问法 · 与题库原文不同</b><Turns turns={actual} /></> : question && <Turns turns={question.turns} />}
@@ -83,6 +106,10 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                 <span>{name(a)}</span>
                 <span className="score"><ScoreTag value={a.composite} /></span>
               </div>
+              {reveal && series && <div className="small" style={{ marginBottom: 6 }}>
+                <b>{a.inject?.text ? '注入内容：' : '现役提示词，未加注入'}</b>{a.inject?.text && <span className="muted">{a.inject.text}</span>}
+              </div>}
+              <div className="small muted">{generated(a)}{a.latency_ms ? ` · 共 ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}</div>
               {a.error ? (
                 <div className="tag bad">出错：{a.error}</div>
               ) : (

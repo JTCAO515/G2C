@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings } from '@/lib/db';
-import { candidates, FOCUS_SHARE, readFocus, readPick, readSeries, selectionKey, seriesOf } from '@/lib/focus';
+import { candidates, readFocus, readPick, readSeries, readShare, selectionKey, seriesOf } from '@/lib/focus';
 import { armKey, compare, DROP_PAIRS, entries, LIVE, noise, PROMOTE_PAIRS, REWRITE_EVERY } from '@/lib/focus-series';
 import { complete, FOCUS_ARMS, HIGH_FROM, LOW_BELOW, PICK_DAYS, SIZE, scenarioResults, summarize, wording, wordingResults, type FocusPick, type Sample } from '@/lib/focus-design';
 import { roundMode } from '@/lib/models';
 import { dailyWindow, focusBudget } from '@/lib/daily-rounds';
-import { changeFocus, changeFocusPick } from '../../actions';
+import { changeFocus, changeFocusPick, changeFocusShare } from '../../actions';
 import { fmt, ScoreTag } from '../../ui';
 
 const errors: Record<string, string> = {
@@ -14,6 +14,7 @@ const errors: Record<string, string> = {
   changed: '选题或运行状态已变化，请核对后再操作。',
   pick_total: '低分、常用、高分三类题数加起来要等于 50。',
   pick_days: '题源范围无效，请重新选择。',
+  share: '调度方式无效。',
   settings: '请先关闭模型出题，并保留至少 3 个实验名额。',
 };
 
@@ -93,7 +94,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
   const at = (value: number) => `/focus?series=${seriesNo}&generation=${value}`;
   // A stopped series can be followed by a new one, picked by the stored pick (PickPanel) from double-judged answers.
   const restart = !!current && current.state === 'stopped' && current.id === plan?.id;
-  const pick = await readPick();
+  const [pick, share] = await Promise.all([readPick(), readShare()]);
   const fresh = !plan || restart ? await candidates(pick) : [];
   const samples = plan?.samples ?? fresh;
   const arms = plan?.arms ?? FOCUS_ARMS;
@@ -152,7 +153,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       {!plan ? <>
         <b>从昨天至今天已完成双评的原题中选取</b>
         <p>最低分 35 题（低于 65 分），另选 10 道常用场景题（按话题覆盖，不代表真实流量）和 5 道高分题（至少 85 分）。确认后锁定原题，不自动换题。</p>
-        <p>持续按日额度运行，直到暂停或结束，最多占每天 {Math.round(FOCUS_SHARE * 100)}% 的轮次，其余照常答题库和跑其他实验。每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 和 GPT 各盲评 50 次，换代时可能各 1 次提案与审核，会产生模型费用。</p>
+        <p>持续按日额度运行，直到暂停或结束，{share >= 1 ? '专测进行时只跑这 50 题，题库暂停。' : '最多占每天一半轮次，其余照常答题库和跑其他实验。'}每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 和 GPT 各盲评 50 次，换代时可能各 1 次提案与审核，会产生模型费用。</p>
         {samples.length === SIZE ? <Control intent="start" expected={selectionKey(samples)} label="启动长期专测 · 只跑这 50 题" />
           : <span className="tag warn">分层样本不足，不补造题目，暂不能启动</span>}
       </> : <>
@@ -166,6 +167,11 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         </details>}
         {!historical && plan.pending === 'learning' && <p>正在准备新一代。若提案回执未知，暂停付费重试。</p>}
         {!historical && plan.pending && plan.pending !== 'learning' && <p>第 {rows.length + 1} 题已提交。回执未知时停止重试，避免重复计费。</p>}
+        {!historical && plan.state !== 'stopped' && <form action={changeFocusShare} className="actions">
+          <span className="small">调度：<b>{share >= 1 ? '只跑复测，题库暂停' : '复测与题库各占一半'}</b></span>
+          <input type="hidden" name="share" value={share >= 1 ? '0.5' : '1'} />
+          <button type="submit">{share >= 1 ? '改为与题库各占一半' : '改为只跑复测'}</button>
+        </form>}
         {!historical && plan.state !== 'stopped' && <details><summary>结束本系列</summary>
           <p>保留全部结果。结束后本系列不再继续，可以按最新回答另开新系列。</p>
           <Control intent="stop" expected={plan.id} label="确认结束" /></details>}
@@ -214,7 +220,9 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         {topic.variants.map(variant => <td key={variant.title}>{delta(variant.gain)}</td>)}<td>{topic.lead}</td></tr>)}</tbody>
     </table>
     <h2>逐题回放</h2>
-    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看原答、两位评委的理由和改写；点题目看历次回答。</p>
+    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看那一轮的原答、两位评委的理由、各回答的生成时间；点题目看历次回答。</p>
+    <div className="small">每轮四个回答同题同时生成：<b>同轮现役</b> = 现役提示词，不加注入；{arms.map((arm, index) => <details key={index} style={{ display: 'inline-block', marginRight: 12 }}>
+      <summary><b>{'ABC'[index]}</b> = {arm.title}</summary><p className="muted">注入内容：{arm.text}</p></details>)}</div>
     <table className="focus-list">
       <thead><tr><th>原题 / 本代问法</th><th>选题分</th><th>同轮现役</th><th>A</th><th>B</th><th>C</th><th>回执</th></tr></thead>
       <tbody>{samples.map((item, position) => {

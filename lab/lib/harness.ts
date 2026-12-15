@@ -709,6 +709,8 @@ async function updateTests(settings: Settings): Promise<string[]> {
 export async function harnessRun(settings: Settings): Promise<string | null> {
   // Paused (by JT, or by itself when a provider ran out of money): no reports and no test bookkeeping either.
   if (settings.paused) return '已暂停';
+  // Only the 50-question series runs while /focus says so (focus.ts imports this file, hence the late import).
+  if (await (await import('./focus.ts')).exclusiveFocus()) return '只跑 50 题复测，harness 实测暂停';
   if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return '上一次 harness 运行还没结束';
   try {
     await runTests(settings);

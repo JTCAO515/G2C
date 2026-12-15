@@ -324,7 +324,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   // One entry per traveler turn: that turn's time (a max call plus its low retry, if any), depth, whether it ran under
   // the product's targeted-max cap, whether the cap cut it, and the retry. Lets a report count turns over G2C's limits.
   const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected: boolean; triggered: boolean;
-    retry?: TurnRetry; served?: string | null; fingerprint?: string | null }[] = [];
+    retry?: TurnRetry; served?: string | null; fingerprint?: string | null; started_at?: string; finished_at?: string }[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
@@ -373,7 +373,9 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
     const turnMs = retry ? Date.now() - started : reply.latencyMs;
     calls.push({ ms: turnMs, depth: depth ?? null, targeted, injected: !!injectedText, triggered: applies,
-      cut: !retry && reply.finishReason === 'length', ...(retry ? { retry } : {}), served: reply.servedModel ?? null, fingerprint: reply.fingerprint ?? null });
+      cut: !retry && reply.finishReason === 'length', ...(retry ? { retry } : {}), served: reply.servedModel ?? null, fingerprint: reply.fingerprint ?? null,
+      // When this turn's reply was asked for and when it was finished (JT 12-15: record each answer's generation time).
+      started_at: new Date(started).toISOString(), finished_at: new Date().toISOString() });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += turnMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;

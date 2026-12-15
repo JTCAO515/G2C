@@ -102,11 +102,13 @@ type Rating = { judge: string; overall: number; dims: Partial<Record<Dimension, 
 export type AnswerEvidence = {
   round_id: string; answer_id: string; contestant_id: string; model: string; prompt_id: string; score: number | null;
   transcript: { role: string; content: string }[]; turn_calls: unknown; rule_checks: { redLine?: boolean; passed: boolean }[];
+  latency_ms?: number | null; saved_at?: string; label?: string;
   ratings: Rating[];
 };
 
 export const ANSWER_EVIDENCE = `select a.round_id, a.id as answer_id, a.contestant_id, c.model, a.prompt_id,
   a.composite as score, a.transcript, a.turn_calls, a.rule_checks, a.latency_ms, a.format_stats, c.inject, c.harness_item,
+  a.created_at as saved_at, c.label,
   coalesce((select jsonb_agg(jsonb_build_object('judge', s.judge_model, 'overall', s.overall, 'dims', s.dims,
     'reason', s.reason, 'quote', s.quote, 'fact_issue', s.fact_issue) order by s.judge_model)
     from answer_scores s where s.answer_id = a.id and s.overall is not null), '[]') as ratings
