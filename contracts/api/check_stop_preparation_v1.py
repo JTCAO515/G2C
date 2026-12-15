@@ -17,6 +17,30 @@ PATH = '/v1/trip-stop-replacements'
 REF = '#/components/schemas/StopV1'
 
 
+def swift_shape(node):
+    """Express frozen constraints without losing typed fields in Swift OpenAPI Generator 1.14.2."""
+    if isinstance(node, list):
+        return [swift_shape(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    node = {key: swift_shape(value) for key, value in node.items()}
+    if 'not' in node:
+        # Equivalent JSON Schema assertion: if the forbidden case matches, fail.
+        node['if'] = node.pop('not')
+        node['then'] = False
+    if 'allOf' in node:
+        # A single conditional alongside object properties becomes an untyped container under allOf.
+        condition, = node.pop('allOf')
+        node.update(condition)
+    if isinstance(node.get('const'), str):
+        node['enum'] = [node.pop('const')]
+    if 'enum' in node and all(isinstance(item, str) for item in node['enum']):
+        node['type'] = 'string'
+    if node.get('const') is False:
+        node['type'] = 'boolean'
+    return node
+
+
 def preparation_schemas():
     """Rebase only reachable frozen definitions. The BASE checker has no external URI resolver."""
     source = stop.SCHEMA['$defs']
@@ -73,7 +97,13 @@ def preparation_schemas():
             raise ValueError('invalid selection source constraint')
         place['properties'][field] = constraint
     models['Selection']['properties']['source'] = place
-    return {'StopV1' + key: value for key, value in models.items()}
+    result = {'StopV1' + key: swift_shape(value) for key, value in models.items()}
+    # Keep the calendar conditional and give the generator the two disjoint day shapes.
+    content = result['StopV1Content']
+    content['properties']['days']['items'] = {
+        'oneOf': [content[branch]['properties']['days']['items'] for branch in ('then', 'else')]
+    }
+    return result
 
 
 def validator(schema):
@@ -147,6 +177,34 @@ class StopPreparationAPI(unittest.TestCase):
             with self.assertRaises(ValueError):
                 preparation(raw)
 
+    def test_id_and_zone_restrictions_survive_swift_projection(self):
+        # Generated Swift decoders enforce shape, not JSON Schema string predicates.
+        schemas = SPEC['components']['schemas']
+        for name, frozen, good, bad in (
+            ('StopV1Id', stop.history.SCHEMA['$defs']['Id'], ('prep-9', 'a.b:c_1', 'x' * 128),
+             ('', '1\n', 'x\x00', 'x\u2028', 'a b', '/invalid', 'x' * 129)),
+            ('StopV1ContentZone', stop.rich.SCHEMA['$defs']['Zone'],
+             (dict(state='known', value='Asia/Shanghai'), dict(state='unknown')),
+             (dict(state='known'), dict(state='known', value='localtime'), dict(state='known', value='Factory'))),
+        ):
+            projected = validator(schemas[name])
+            original = Draft202012Validator(frozen, registry=stop.REGISTRY)
+            for value in good + bad:
+                with self.subTest(component=name, value=value):
+                    self.assertEqual(original.is_valid(value), value in good)
+                    self.assertEqual(projected.is_valid(value), value in good)
+
+    def test_content_conditions_still_apply(self):
+        content = validator(SPEC['components']['schemas']['StopV1Content'])
+        for case in stop.rich.FIXTURES['cases'].values():
+            content.validate(case['content'])
+        original = stop.ORIGINAL
+        for key, patch in (('days', dict(date='2030-01-01')), ('legs', dict(state='unconfirmed')),
+                           ('items', dict(place=dict(original['items'][0]['place'], state='unconfirmed')))):
+            bad = deepcopy(original)
+            bad[key][0].update(patch)
+            self.assertFalse(content.is_valid(bad))
+
     def test_get_takes_one_business_id(self):
         self.assertNotIn('requestBody', self.get)
         parameter, = self.get['parameters']
@@ -192,5 +250,80 @@ class StopPreparationAPI(unittest.TestCase):
             self.assertFalse(check.is_valid(stop.EXAMPLE['preparation_not_observed']))
 
 
+def check_swift(products):
+    """Optional macOS check: --swift-products <SwiftBuild debug directory from ios/Package.resolved>."""
+    import subprocess
+    import tempfile
+    from ios.scripts.generate_api import concrete_null_constructors, generator_input
+
+    ios = HERE.parents[1] / 'ios'
+    with tempfile.TemporaryDirectory(prefix='stop-openapi-') as folder:
+        root = Path(folder)
+        source, generated = root / 'openapi.json', root / 'swift'
+        source.write_text(json.dumps(generator_input(SPEC)[0], indent=2) + '\n')
+        subprocess.run([products / 'swift-openapi-generator', 'generate', source, '--config',
+                        ios / 'scripts/swift-generator.yaml', '--output-directory', generated], check=True)
+        files = sorted(generated.glob('*.swift'))
+        for file in files:
+            text, count = concrete_null_constructors(file.read_text())
+            if count:
+                file.write_text(text)
+        StopPreparationAPI.setUpClass()
+        body = StopPreparationAPI.body
+        request = StopPreparationAPI.request
+        inputs = dict(request=request, prepared=body, empty=stop.EXAMPLE['preparation_not_observed'],
+                      missing=dict(request_id=body['request_id']), noItem={k: v for k, v in request.items() if k != 'item_id'},
+                      zone=dict(state='known', value='Asia/Shanghai'), noZoneValue=dict(state='known'))
+        inputs['contents'] = [case['content'] for case in stop.rich.FIXTURES['cases'].values()]
+        for name, obj in inputs.items():
+            (root / (name + '.json')).write_bytes(packed(obj))
+        main = root / 'main.swift'
+        main.write_text(r'''
+import Foundation
+import OpenAPIRuntime
+
+typealias S = Components.Schemas
+func bytes(_ name: String) throws -> Data {
+    try Data(contentsOf: URL(fileURLWithPath: name + ".json"))
+}
+func reject<T: Decodable>(_ type: T.Type, _ name: String) throws {
+    do {
+        _ = try JSONDecoder().decode(type, from: bytes(name))
+    } catch is DecodingError { return }
+    fatalError("Unexpectedly accepted \\(name)")
+}
+
+let decoder = JSONDecoder()
+_ = try decoder.decode([S.StopV1Content].self, from: bytes("contents"))
+let request = try decoder.decode(S.StopV1Prepare.self, from: bytes("request"))
+let get = Operations.queryTripStopReplacement.Input(query: .init(request_id: request.request_id))
+precondition(get.query.request_id == "prep-9")
+_ = try Operations.prepareTripStopReplacement.Input(body: .binary(HTTPBody(bytes("request"))))
+let post = try decoder.decode(S.StopV1PreparationResponse.self, from: bytes("prepared"))
+precondition(post.review.request == request && !post.review.proposal_id.isEmpty)
+precondition(!post.review.content.items.isEmpty && !post.review.content.legs.isEmpty)
+_ = try decoder.decode(S.StopV1PreparationQueryResponse.self, from: bytes("prepared"))
+_ = try decoder.decode(S.StopV1PreparationQueryResponse.self, from: bytes("empty"))
+_ = try decoder.decode(S.StopV1ContentZone.self, from: bytes("zone"))
+try reject(S.StopV1PreparationResponse.self, "empty")
+try reject(S.StopV1PreparationResponse.self, "missing")
+try reject(S.StopV1PreparationQueryResponse.self, "missing")
+try reject(S.StopV1Prepare.self, "noItem")
+try reject(S.StopV1ContentZone.self, "noZoneValue")
+print("PASS generated GET and POST inputs, review, zone, explicit null and missing fields")
+''')
+        subprocess.run(['swiftc', '-swift-version', '6', '-module-name', 'CJAPI', '-I', products,
+                        '-module-cache-path', root / 'modules', ios / 'Sources/CJAPI/ExplicitJSONNull.swift',
+                        *files, main, products / 'OpenAPIRuntime.o', products / 'HTTPTypes.o',
+                        '-o', root / 'check'], cwd=root, check=True)
+        subprocess.run([root / 'check'], cwd=root, check=True)
+
+
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    import sys
+    if sys.argv[1:2] == ['--swift-products']:
+        if len(sys.argv) != 3:
+            raise SystemExit('expected --swift-products <SwiftBuild debug directory>')
+        check_swift(Path(sys.argv[2]).resolve())
+    else:
+        unittest.main(verbosity=2)

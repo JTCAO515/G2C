@@ -9663,9 +9663,10 @@
       "StopV1Id": {
         "type": "string",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
-        "not": {
+        "if": {
           "pattern": "[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]"
-        }
+        },
+        "then": false
       },
       "StopV1Hash": {
         "type": "string",
@@ -9693,7 +9694,10 @@
         ],
         "properties": {
           "state": {
-            "const": "unconfirmed"
+            "enum": [
+              "unconfirmed"
+            ],
+            "type": "string"
           },
           "text": {
             "type": "string",
@@ -9713,7 +9717,10 @@
         ],
         "properties": {
           "state": {
-            "const": "matched"
+            "enum": [
+              "matched"
+            ],
+            "type": "string"
           },
           "amap_id": {
             "$ref": "#/components/schemas/StopV1ContentProviderId"
@@ -9722,10 +9729,16 @@
             "type": "object",
             "properties": {
               "provider": {
-                "const": "amap"
+                "enum": [
+                  "amap"
+                ],
+                "type": "string"
               },
               "kind": {
-                "const": "place"
+                "enum": [
+                  "place"
+                ],
+                "type": "string"
               },
               "reference": {
                 "type": "string",
@@ -9762,7 +9775,10 @@
         ],
         "properties": {
           "version": {
-            "const": "TRIP-stop-replace.1"
+            "enum": [
+              "TRIP-stop-replace.1"
+            ],
+            "type": "string"
           },
           "request_id": {
             "$ref": "#/components/schemas/StopV1Id"
@@ -9810,7 +9826,10 @@
         ],
         "properties": {
           "version": {
-            "const": "TRIP-stop-review.1"
+            "enum": [
+              "TRIP-stop-review.1"
+            ],
+            "type": "string"
           },
           "request": {
             "$ref": "#/components/schemas/StopV1Prepare"
@@ -9833,7 +9852,8 @@
               "rejected",
               "expired",
               "superseded"
-            ]
+            ],
+            "type": "string"
           },
           "marks": {
             "type": "array",
@@ -9842,7 +9862,8 @@
               "enum": [
                 "user",
                 "tombstone"
-              ]
+              ],
+              "type": "string"
             }
           },
           "content": {
@@ -9897,7 +9918,10 @@
         "type": "object",
         "properties": {
           "content_version": {
-            "const": "structured.4"
+            "enum": [
+              "structured.4"
+            ],
+            "type": "string"
           },
           "title": {
             "type": "string",
@@ -9910,7 +9934,10 @@
                 "type": "object",
                 "properties": {
                   "state": {
-                    "const": "undated"
+                    "enum": [
+                      "undated"
+                    ],
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -9922,7 +9949,10 @@
                 "type": "object",
                 "properties": {
                   "state": {
-                    "const": "dated"
+                    "enum": [
+                      "dated"
+                    ],
+                    "type": "string"
                   },
                   "start_date": {
                     "$ref": "#/components/schemas/StopV1ContentDate"
@@ -9938,7 +9968,17 @@
           },
           "days": {
             "type": "array",
-            "minItems": 1
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/StopV1ContentUndatedDay"
+                },
+                {
+                  "$ref": "#/components/schemas/StopV1ContentDatedDay"
+                }
+              ]
+            }
           },
           "items": {
             "type": "array",
@@ -9987,39 +10027,38 @@
           "lodging"
         ],
         "additionalProperties": false,
-        "allOf": [
-          {
-            "if": {
+        "if": {
+          "properties": {
+            "calendar": {
               "properties": {
-                "calendar": {
-                  "properties": {
-                    "state": {
-                      "const": "undated"
-                    }
-                  }
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "days": {
-                  "items": {
-                    "$ref": "#/components/schemas/StopV1ContentUndatedDay"
-                  }
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "days": {
-                  "items": {
-                    "$ref": "#/components/schemas/StopV1ContentDatedDay"
-                  }
+                "state": {
+                  "enum": [
+                    "undated"
+                  ],
+                  "type": "string"
                 }
               }
             }
           }
-        ]
+        },
+        "then": {
+          "properties": {
+            "days": {
+              "items": {
+                "$ref": "#/components/schemas/StopV1ContentUndatedDay"
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "days": {
+              "items": {
+                "$ref": "#/components/schemas/StopV1ContentDatedDay"
+              }
+            }
+          }
+        }
       },
       "StopV1ContentId": {
         "type": "string",
@@ -10040,7 +10079,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "known"
+                "enum": [
+                  "known"
+                ],
+                "type": "string"
               },
               "value": {
                 "type": "string",
@@ -10060,7 +10102,8 @@
                 "enum": [
                   "missing",
                   "unknown"
-                ]
+                ],
+                "type": "string"
               }
             },
             "required": [
@@ -10072,7 +10115,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "uncertain"
+                "enum": [
+                  "uncertain"
+                ],
+                "type": "string"
               },
               "note": {
                 "type": "string",
@@ -10094,18 +10140,23 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "known"
+                "enum": [
+                  "known"
+                ],
+                "type": "string"
               },
               "value": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "not": {
+                "if": {
                   "enum": [
                     "localtime",
                     "Factory"
-                  ]
-                }
+                  ],
+                  "type": "string"
+                },
+                "then": false
               }
             },
             "required": [
@@ -10121,7 +10172,8 @@
                 "enum": [
                   "missing",
                   "unknown"
-                ]
+                ],
+                "type": "string"
               }
             },
             "required": [
@@ -10133,7 +10185,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "uncertain"
+                "enum": [
+                  "uncertain"
+                ],
+                "type": "string"
               },
               "note": {
                 "type": "string",
@@ -10155,7 +10210,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "known"
+                "enum": [
+                  "known"
+                ],
+                "type": "string"
               },
               "value": {
                 "type": "string",
@@ -10175,7 +10233,8 @@
                 "enum": [
                   "missing",
                   "unknown"
-                ]
+                ],
+                "type": "string"
               }
             },
             "required": [
@@ -10187,7 +10246,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "uncertain"
+                "enum": [
+                  "uncertain"
+                ],
+                "type": "string"
               },
               "note": {
                 "type": "string",
@@ -10209,7 +10271,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "known"
+                "enum": [
+                  "known"
+                ],
+                "type": "string"
               },
               "value": {
                 "type": "boolean"
@@ -10228,7 +10293,8 @@
                 "enum": [
                   "missing",
                   "unknown"
-                ]
+                ],
+                "type": "string"
               }
             },
             "required": [
@@ -10240,7 +10306,10 @@
             "type": "object",
             "properties": {
               "state": {
-                "const": "uncertain"
+                "enum": [
+                  "uncertain"
+                ],
+                "type": "string"
               },
               "note": {
                 "type": "string",
@@ -10347,7 +10416,8 @@
             "enum": [
               "pending",
               "verified"
-            ]
+            ],
+            "type": "string"
           },
           "evidence": {
             "type": "array",
@@ -10383,7 +10453,8 @@
               "user_provided",
               "queried",
               "estimated"
-            ]
+            ],
+            "type": "string"
           },
           "source_refs": {
             "type": "array",
@@ -10399,7 +10470,8 @@
               "hotel",
               "transport",
               "free_time"
-            ]
+            ],
+            "type": "string"
           },
           "place": {
             "$ref": "#/components/schemas/StopV1ContentPlace"
@@ -10458,7 +10530,8 @@
               "message",
               "place",
               "route_estimate"
-            ]
+            ],
+            "type": "string"
           },
           "reference": {
             "type": "string",
@@ -10482,7 +10555,8 @@
               "user_statement",
               "synthetic",
               "unverified_bytes"
-            ]
+            ],
+            "type": "string"
           }
         },
         "required": [
@@ -10503,7 +10577,8 @@
             "enum": [
               "weather",
               "day_opening"
-            ]
+            ],
+            "type": "string"
           },
           "state": {
             "enum": [
@@ -10511,7 +10586,8 @@
               "unknown",
               "clear",
               "conflict"
-            ]
+            ],
+            "type": "string"
           },
           "day_indices": {
             "type": "array",
@@ -10562,7 +10638,8 @@
               "wikidata",
               "visitor",
               "checks"
-            ]
+            ],
+            "type": "string"
           },
           "kind": {
             "enum": [
@@ -10572,7 +10649,8 @@
               "tip",
               "weather",
               "day_opening"
-            ]
+            ],
+            "type": "string"
           },
           "reference": {
             "type": "string",
@@ -10608,7 +10686,10 @@
             "pattern": "^-?[0-9]{1,2}(?:\\.[0-9]{1,12})?$"
           },
           "crs": {
-            "const": "GCJ-02"
+            "enum": [
+              "GCJ-02"
+            ],
+            "type": "string"
           }
         },
         "required": [
@@ -10624,7 +10705,8 @@
           "poi_center",
           "entrance",
           "exit"
-        ]
+        ],
+        "type": "string"
       },
       "StopV1ContentReasonRefs": {
         "type": "array",
@@ -10644,7 +10726,8 @@
             "mobility",
             "arrival",
             "departure"
-          ]
+          ],
+          "type": "string"
         },
         "maxItems": 14,
         "uniqueItems": true
@@ -10656,7 +10739,8 @@
             "enum": [
               "matched",
               "unconfirmed"
-            ]
+            ],
+            "type": "string"
           },
           "amap_id": {
             "oneOf": [
@@ -10744,52 +10828,51 @@
           "source"
         ],
         "additionalProperties": false,
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "state": {
-                  "const": "unconfirmed"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "amap_id": {
-                  "type": "null"
-                },
-                "coordinate": {
-                  "type": "null"
-                },
-                "coordinate_role": {
-                  "type": "null"
-                },
-                "address": {
-                  "type": "null"
-                },
-                "source": {
-                  "type": "null"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "amap_id": {
-                  "$ref": "#/components/schemas/StopV1ContentProviderId"
-                },
-                "coordinate": {
-                  "$ref": "#/components/schemas/StopV1ContentCoordinate"
-                },
-                "coordinate_role": {
-                  "$ref": "#/components/schemas/StopV1ContentRole"
-                },
-                "source": {
-                  "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
-                }
-              }
+        "if": {
+          "properties": {
+            "state": {
+              "enum": [
+                "unconfirmed"
+              ],
+              "type": "string"
             }
           }
-        ]
+        },
+        "then": {
+          "properties": {
+            "amap_id": {
+              "type": "null"
+            },
+            "coordinate": {
+              "type": "null"
+            },
+            "coordinate_role": {
+              "type": "null"
+            },
+            "address": {
+              "type": "null"
+            },
+            "source": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "amap_id": {
+              "$ref": "#/components/schemas/StopV1ContentProviderId"
+            },
+            "coordinate": {
+              "$ref": "#/components/schemas/StopV1ContentCoordinate"
+            },
+            "coordinate_role": {
+              "$ref": "#/components/schemas/StopV1ContentRole"
+            },
+            "source": {
+              "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+            }
+          }
+        }
       },
       "StopV1ContentTip": {
         "type": "object",
@@ -10832,7 +10915,8 @@
             "enum": [
               "estimated",
               "unconfirmed"
-            ]
+            ],
+            "type": "string"
           },
           "mode": {
             "oneOf": [
@@ -10841,7 +10925,8 @@
                   "walking",
                   "transit",
                   "taxi"
-                ]
+                ],
+                "type": "string"
               },
               {
                 "type": "null"
@@ -10881,10 +10966,14 @@
             ]
           },
           "time_semantics": {
-            "const": "provider_estimate_at_query_time"
+            "enum": [
+              "provider_estimate_at_query_time"
+            ],
+            "type": "string"
           },
           "future_guaranteed": {
-            "const": false
+            "const": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -10900,55 +10989,55 @@
           "future_guaranteed"
         ],
         "additionalProperties": false,
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "state": {
-                  "const": "unconfirmed"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "mode": {
-                  "type": "null"
-                },
-                "duration_seconds": {
-                  "type": "null"
-                },
-                "distance_m": {
-                  "type": "null"
-                },
-                "source": {
-                  "type": "null"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "mode": {
-                  "enum": [
-                    "walking",
-                    "transit",
-                    "taxi"
-                  ]
-                },
-                "duration_seconds": {
-                  "type": "number",
-                  "minimum": 0
-                },
-                "distance_m": {
-                  "type": "number",
-                  "minimum": 0
-                },
-                "source": {
-                  "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
-                }
-              }
+        "if": {
+          "properties": {
+            "state": {
+              "enum": [
+                "unconfirmed"
+              ],
+              "type": "string"
             }
           }
-        ]
+        },
+        "then": {
+          "properties": {
+            "mode": {
+              "type": "null"
+            },
+            "duration_seconds": {
+              "type": "null"
+            },
+            "distance_m": {
+              "type": "null"
+            },
+            "source": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "mode": {
+              "enum": [
+                "walking",
+                "transit",
+                "taxi"
+              ],
+              "type": "string"
+            },
+            "duration_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "distance_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "source": {
+              "$ref": "#/components/schemas/StopV1ContentRichSourceRef"
+            }
+          }
+        }
       },
       "StopV1ContentHotel": {
         "type": "object",
