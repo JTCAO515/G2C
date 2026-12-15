@@ -99,17 +99,22 @@ class ErasureFloor(unittest.TestCase):
         self.worker(None)._note_erasure_floor(binding)
         self.assertFalse(cj_trace.run_blocked('run-quiet', 'scope-1'))
 
-    def test_a_run_seen_twice_keeps_the_earlier_floor(self):
+    def test_a_run_seen_again_keeps_the_larger_floor(self):
+        """总控 12-15 批 (停点 6): the same run id noted again keeps the larger epoch, never a smaller one."""
         import cj_trace
         binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
         self.assertTrue(cj_trace.run_floor(binding, 5))
         self.assertTrue(cj_trace.run_floor(binding, 9))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 5)
-        self.assertTrue(cj_trace.run_floor(binding, 2))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 2)
-        self.assertFalse(cj_trace.run_floor(binding, -1))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 2)
-
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        self.assertTrue(cj_trace.run_floor(binding, 5))
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        for bad in (-1, 'x', None, True):
+            self.assertFalse(cj_trace.run_floor(binding, bad))
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        # Another account's run id is not this run: its floor starts afresh.
+        other = Binding('scope-2', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
+        self.assertTrue(cj_trace.run_floor(other, 2))
+        self.assertEqual(cj_trace.floor_of('run-twice', 'scope-2'), 2)
 
 if __name__ == '__main__':
     unittest.main()

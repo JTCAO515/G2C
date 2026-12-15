@@ -70,15 +70,16 @@ _FLOORS_MAX = 4096
 def run_floor(binding, epoch):
     """The worker, before it reads any context for a RUN, says how new the account's newest erased memory action was. The
     writer of the RUN's rows (PgSink._insert) drops rows of a RUN older than an erasure that happened since. Returns True
-    when the floor is kept, False for an unusable epoch (the caller must then `block_run`). A RUN seen twice keeps the
-    EARLIER floor: an erasure between the two reads must still count against its older rows."""
+    when the floor is kept, False for an unusable epoch (the caller must then `block_run`). A RUN seen again keeps the
+    larger floor (epochs only grow; a later read is the newer attempt's, a smaller one is a stale read and is ignored).
+    Rows carry the floor noted when they were recorded, so older rows are not affected."""
     if type(epoch) is not int or epoch < 0:
         return False
     with _lock:
         earlier = _FLOORS.pop(binding.run_id, None)
         if _FLOOR_SCOPES.get(binding.run_id) != binding.scope:
             earlier = None      # a run id of another account is not this run
-        _FLOORS[binding.run_id] = epoch if earlier is None else min(earlier, epoch)
+        _FLOORS[binding.run_id] = epoch if earlier is None else max(earlier, epoch)
         _FLOOR_SCOPES[binding.run_id] = binding.scope
         while len(_FLOORS) > _FLOORS_MAX:
             _FLOOR_SCOPES.pop(next(iter(_FLOORS)), None)
