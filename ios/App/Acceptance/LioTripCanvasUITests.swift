@@ -84,6 +84,72 @@
         XCTAssertTrue(app.staticTexts[wish].waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertEqual(menuOrder(), afterWish)
         try exerciseDayTwoAdd(app, chinese: chinese, before: afterWish)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        reveal(edit); edit.tap()
+        XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8))
+        exerciseTime(app, chinese: chinese)
+    }
+
+    private func exerciseTime(_ app: XCUIApplication, chinese: Bool) {
+        let field = element(app, "lio.trip-canvas.time.field")
+        let save = app.buttons["lio.trip-canvas.time.save"]
+        let clear = app.buttons["lio.trip-canvas.time.clear"]
+        let undo = element(app, "lio.trip-canvas.undo")
+        let empty = app.staticTexts[chinese ? "添加时段" : "Add time"].firstMatch
+        let old = app.staticTexts["09:00"]
+        let updated = app.staticTexts["10:45"]
+        let before = identifiers(app, "lio.trip-canvas.menu.")
+        let label = chinese ? "修改慕田峪长城的时段" : "Edit time for Mutianyu Great Wall"
+        let edit = app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+
+        let place = app.staticTexts[chinese ? "慕田峪长城" : "Mutianyu Great Wall"].firstMatch
+        reveal(app, place)
+        XCTAssertTrue(old.isHittable, app.debugDescription)
+        XCTAssertTrue(edit.exists, app.debugDescription)
+        shot(app, "time-start", chinese: chinese)
+        old.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(field.value as? String, "09:00")
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5) + "10:45")
+        XCTAssertEqual(field.value as? String, "10:45")
+        if app.keyboards.firstMatch.exists {
+            XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
+        }
+        shot(app, "time-form", chinese: chinese)
+        save.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(updated.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(updated.isHittable)
+        XCTAssertEqual(identifiers(app, "lio.trip-canvas.menu."), before)
+        shot(app, "time-result", chinese: chinese)
+        undo.tap()
+        XCTAssertTrue(old.waitForExistence(timeout: 5))
+        XCTAssertFalse(undo.exists)
+
+        old.tap()
+        clear.tap()
+        save.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(empty.waitForExistence(timeout: 5))
+        shot(app, "time-cleared", chinese: chinese)
+        empty.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        let tooLong = String(repeating: "1", count: 41)
+        field.typeText(tooLong)
+        save.tap()
+        let problem = app.staticTexts["lio.trip-canvas.time.problem"]
+        XCTAssertTrue(problem.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        shot(app, "time-rejected", chinese: chinese)
+        XCTAssertTrue(problem.isHittable, app.debugDescription)
+        XCTAssertEqual(field.value as? String, tooLong)
+        app.buttons[chinese ? "取消" : "Cancel"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(empty.exists)
+        undo.tap()
+        XCTAssertTrue(old.waitForExistence(timeout: 5))
+        XCTAssertFalse(undo.exists)
+        XCTAssertEqual(identifiers(app, "lio.trip-canvas.menu."), before)
     }
 
     private func exerciseDayTwoAdd(_ app: XCUIApplication, chinese: Bool, before: [String]) throws {
@@ -127,6 +193,12 @@
             XCTAssertEqual(Array(after.prefix(4)), Array(before.prefix(4)))
             XCTAssertEqual(after.last, before.last)
             XCTAssertFalse(element(app, "lio.trip-canvas.save-failed").exists)
+            let slot = app.staticTexts[timed ? "18:30" : (chinese ? "添加时段" : "Add time")]
+            XCTAssertGreaterThanOrEqual(slot.frame.minY, app.navigationBars.firstMatch.frame.maxY,
+                                        "new time control must be visible below the navigation bar")
+            XCTAssertGreaterThanOrEqual(app.staticTexts[dinner].frame.minY, app.navigationBars.firstMatch.frame.maxY,
+                                        "new place must be visible below the navigation bar")
+            XCTAssertTrue(app.staticTexts[dinner].isHittable)
             XCTAssertLessThan(app.staticTexts[dinner].frame.maxY, undo.frame.minY, "new place must be visible above Undo")
             shot(app, timed ? "day-two-saved-time" : "day-two-saved", chinese: chinese)
             undo.tap()

@@ -218,7 +218,11 @@ final class LioTripCanvasModel {
     /// The write on its way; one at a time (a change made meanwhile is not taken).
     @ObservationIgnored private(set) var writing: Task<Void, Never>?
     private let makeID: @MainActor () -> String
-    private(set) var canvas: LioTripCanvas
+    // Undo can restore identical values. A form opened before the change must not become current again.
+    @ObservationIgnored private var activeTimeEdit: UUID?
+    private(set) var canvas: LioTripCanvas {
+        didSet { activeTimeEdit = nil }
+    }
     private var before: LioTripCanvas?
     /// Another screen may save a wish, dismiss undo, or switch to the same plan from a different edit.
     @ObservationIgnored private var lastStored: LioTripCanvasStore.Entry = (nil, nil)
@@ -326,6 +330,7 @@ final class LioTripCanvasModel {
     }
 
     func receive(_ plan: LioPlanSummary?, missingDetails: Set<String> = []) {
+        if plan != latestPlan || missingDetails.contains(canvas.tripID) { activeTimeEdit = nil }
         guard journey == nil, sessionIsCurrent else { return }
         // Keep the last plan for undo and version comparisons. The selection can move to
         // another trip while this canvas stays open, so check this canvas's own ID.
@@ -422,7 +427,8 @@ final class LioTripCanvasModel {
 
     enum AddStopResult { case added, unavailable, changed, invalid, notSaved }
 
-    var canAddStop: Bool { persists && !sourceUnavailable && newerPlan == nil }
+    var canEditStops: Bool { persists && !sourceUnavailable && newerPlan == nil }
+    var canAddStop: Bool { canEditStops }
 
     func stopDraft(for day: LioTripCanvas.Day) -> StopDraft? {
         guard canAddStop, let store, let number = canvas.dayNumber(day.id) else { return nil }
@@ -435,11 +441,48 @@ final class LioTripCanvasModel {
         guard draft.original == canvas, newerPlan == nil else { return .changed }
         var next = canvas
         guard let point = next.addStop(id: draft.id, toDay: draft.dayID, name: name, time: time) else { return .invalid }
-        guard write(next) else { return .notSaved }
+        return commitLocal(next, point: point, kind: .added) ? .added : .notSaved
+    }
+
+    struct TimeDraft: Identifiable {
+        let point: LioTripCanvas.Point
+        let id = UUID()
+        fileprivate let storeID: UUID
+    }
+
+    enum TimeResult { case saved, unchanged, tooLong, unavailable, changed, notSaved }
+
+    func timeDraft(for id: String) -> TimeDraft? {
+        guard canEditStops, let store, case .day = canvas.locate(id), let point = canvas.point(id) else { return nil }
+        let draft = TimeDraft(point: point, storeID: store.id)
+        activeTimeEdit = draft.id
+        return draft
+    }
+
+    func endTimeEdit(_ draft: TimeDraft) {
+        if activeTimeEdit == draft.id { activeTimeEdit = nil }
+    }
+
+    /// A slot may be a phrase. Keep the same name, verified place and row ID, including when clearing its time.
+    func saveTime(_ time: String, for draft: TimeDraft) -> TimeResult {
+        guard persists, storeID == draft.storeID, !sourceUnavailable else { return .unavailable }
+        guard activeTimeEdit == draft.id, newerPlan == nil else { return .changed }
+        let slot = time.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard slot.count <= LioTripCanvas.maximumTimeLength else { return .tooLong }
+        var next = canvas
+        guard next.edit(draft.point.id, time: .some(slot.isEmpty ? nil : slot)) else {
+            endTimeEdit(draft)
+            return .unchanged
+        }
+        return commitLocal(next, point: draft.point, kind: .edited) ? .saved : .notSaved
+    }
+
+    private func commitLocal(_ next: LioTripCanvas, point: LioTripCanvas.Point, kind: Notice.Kind) -> Bool {
+        guard write(next) else { return false }
         before = canvas
         canvas = next
-        notice = Notice(kind: .added, nameZH: point.nameZH, nameEN: point.nameEN)
-        return .added
+        notice = Notice(kind: kind, nameZH: point.nameZH, nameEN: point.nameEN)
+        return true
     }
 
     func move(_ id: String, toDay dayID: String, at index: Int) {
