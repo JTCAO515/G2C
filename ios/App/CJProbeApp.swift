@@ -36,13 +36,64 @@ struct CJProbeRootEntry: View {
     var body: some View { CJProbeRoot() }
 }
 
+#if G2C_DEMO_BETA
+private struct BetaSignOutRecovery: View {
+    let language: ShellLanguage
+    let issue: DevelopmentAccountHost.SignOutIssue
+    let retry: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: LioTheme.Spacing.lg) {
+                if issue == .unconfirmed {
+                    Text(language.text("Sign-out incomplete. Try again.", "退出未完成，请重试"))
+                        .font(.title2.bold())
+                    Text(language.text("If you reopen the app before sign-out finishes, your previous account may be restored.",
+                                       "退出成功前，重新打开 App 仍可能恢复之前的账号"))
+                } else {
+                    Text(language.text("Device cleanup incomplete", "本机清理未完成"))
+                        .font(.title2.bold())
+                    Text(language.text("Your previous sign-in is blocked. Try again to finish clearing this device.",
+                                       "已阻止恢复之前的账号，请重试以完成本机清理。"))
+                }
+                Button(language.text("Try again", "重试"), action: retry)
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("lio.signout.retry")
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: 420)
+            .padding(.horizontal, 24)
+            .padding(.top, 96)
+            .padding(.bottom, 32)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .lioEmergencySupportFallback(language: language.lio, enabled: true)
+        .lioScenePrivacy()
+    }
+}
+#endif
+
 struct CJProbeRoot: View {
     @State private var shell: ShellState
     #if G2C_LIO_APP
     @AppStorage(LioAppearance.preferenceKey) private var appearance = LioAppearance.system
     #endif
     #if G2C_DEMO_BETA
+    @Environment(\.scenePhase) private var betaPhase
     @State private var demo: DevelopmentAccountRoot?
+    @State private var launchFailed = false
+
+    private func openBeta() {
+        guard demo == nil, betaPhase == .active, UIApplication.shared.isProtectedDataAvailable else { return }
+        do {
+            let root = try DevelopmentAccountRoot(demo: shell)
+            try root.restoreAtLaunch()
+            demo = root
+        } catch {
+            launchFailed = true
+        }
+    }
     #endif
     #if DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
     @State private var development: DevelopmentTripHost?
@@ -60,11 +111,14 @@ struct CJProbeRoot: View {
         #if G2C_LIO_APP
         LioRedesignFont.register()
         #endif
-        let shell = ShellState()
-        _shell = State(initialValue: shell)
         #if G2C_DEMO_BETA
-        _demo = State(initialValue: try? DevelopmentAccountRoot(demo: shell))
+        let interrupted = DevelopmentAccountRoot.interruptedSignOut
+        let shell = interrupted?.interruptedShell ?? ShellState()
+        _demo = State(initialValue: interrupted)
+        #else
+        let shell = ShellState()
         #endif
+        _shell = State(initialValue: shell)
         #if DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
         do {
             let environment = ProcessInfo.processInfo.environment
@@ -95,11 +149,28 @@ struct CJProbeRoot: View {
         Group {
             Group {
                 #if G2C_DEMO_BETA
-                if let demo { DemoBetaRootView(shell: shell, root: demo) }
-                else {
-                    Text(shell.language.text("Lio is temporarily unavailable.", "暂时打不开 Lio。"))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .lioEmergencySupportFallback(language: shell.language.lio, enabled: true)
+                if let demo {
+                    if let issue = demo.signOutIssue {
+                        BetaSignOutRecovery(language: shell.language, issue: issue, retry: demo.retrySignOut)
+                    } else {
+                        DemoBetaRootView(shell: shell, root: demo)
+                    }
+                } else {
+                    VStack {
+                        if launchFailed {
+                            Text(shell.language.text("Lio is temporarily unavailable.", "暂时打不开 Lio。"))
+                            Button(shell.language.text("Try again", "重试"), action: openBeta)
+                                .accessibilityIdentifier("lio.launch.retry")
+                        } else {
+                            ProgressView()
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .lioEmergencySupportFallback(language: shell.language.lio, enabled: true)
+                    .onChange(of: betaPhase, initial: true) { _, _ in openBeta() }
+                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
+                        openBeta()
+                    }
                 }
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)

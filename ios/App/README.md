@@ -97,10 +97,21 @@ CJ_PG_BINDIR='<PG17>/bin' uv run --locked python -B \
 
 `check_formal_signin.py` runs Apple, Google and email sign-in once each, then signs
 out from the Me tab, on a simulator. Each case checks the Lio home, a saved
-session and a pool-account subject. After sign-out it checks the sign-in screen
+session and a pool-account subject. Before sign-out the Apple and Google cases
+terminate the process and relaunch through CJProbeApp. They require the same
+verified account without another sign-in. The fixture observes the host and does
+not call restore. Beta only records eligibility after a fresh Apple or Google
+confirmation. Older sessions without provider evidence still require user action.
+See [the session policy](../Modules/CJAuth/SESSION-STORE.md).
+After sign-out the suite checks the sign-in screen
 again and the Keychain session slot. The slot must hold only the non-secret
 block marker that `KeychainSessionStore.clearAndBlock` writes, with no session
-bytes and no subject. It also checks that a cold start restores nothing. The three
+bytes and no subject. A cold start after logout must restore nothing.
+The Apple case also checks the English and Chinese interrupted sign-out screens.
+The generated simulator fixture makes both file changes fail and rejects the
+Keychain clear twice. It then restores write access and checks that retry clears
+the session, including after a process restart. This does not prove that force
+quitting before any durable write can block a still-valid grant. The three
 subjects must differ.
 
 Server side, everything runs in one local process. It starts a private PG 17 with

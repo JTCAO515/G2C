@@ -73,39 +73,60 @@ nonisolated final class FormalSignInFixtureHTTP: URLProtocol, @unchecked Sendabl
     override func stopLoading() { forwardedTask?.cancel(); session?.invalidateAndCancel() }
 }
 
-@main struct FormalSignInFixture: App {
-    @State private var shell = ShellState()
-    @State private var root: DevelopmentAccountRoot?
-    @State private var setupFailed = false
+/// Only in the generated simulator copy. Fail two actual sign-out attempts on the
+/// same app instance, then make the original stores writable for the next retry.
+@MainActor final class FormalExitFixtureStore: SessionPersistence {
+    private let original: KeychainSessionStore
+    private let receipt: URL?
+    private var remaining = 0
+
+    init(_ original: KeychainSessionStore, receipt: URL?) {
+        self.original = original
+        self.receipt = receipt
+        if ProcessInfo.processInfo.environment["FORMAL_EXIT_FAILURE"] == "1" {
+            remaining = 2
+            // A bad fixture setup must fail this test, never substitute a successful exit.
+            try! setWritable(false)
+        }
+    }
+
+    private func setWritable(_ enabled: Bool) throws {
+        guard let receipt else { throw SessionFailure.invalidConfiguration }
+        let files = FileManager.default
+        try files.setAttributes([.posixPermissions: enabled ? 0o600 : 0o400],
+                                ofItemAtPath: receipt.appendingPathExtension("permit").path)
+        try files.setAttributes([.posixPermissions: enabled ? 0o700 : 0o500],
+                                ofItemAtPath: receipt.deletingLastPathComponent().path)
+    }
+
+    func load() throws -> SessionMaterial? { try original.load() }
+    func save(_ material: SessionMaterial) throws { try original.save(material) }
+    func clearAndBlock() throws {
+        guard remaining > 0 else { return try original.clearAndBlock() }
+        remaining -= 1
+        if remaining == 0 { try setWritable(true) }
+        throw SessionFailure.storageUnavailable
+    }
+}
+
+/// Observe the real launch root. Never create a second host or initiate restoration in the fixture.
+struct FormalSignInFixture: View {
+    let shell: ShellState
+    let root: DevelopmentAccountRoot
     @State private var material = "unknown"
     @State private var subject = "none"
 
-    var body: some Scene {
-        WindowGroup {
-            VStack(spacing: 0) {
-                if let root {
-                    DemoBetaRootView(shell: shell, root: root)
-                    HStack {
-                        Text(state(root.accounts.state)).accessibilityIdentifier("fixture.signin.state")
-                        Text(material).accessibilityIdentifier("fixture.signin.material")
-                        Text(subject).accessibilityIdentifier("fixture.signin.subject")
-                        Button("Inspect") { inspect(root) }.accessibilityIdentifier("fixture.signin.inspect")
-                    }
-                    .font(.caption2)
-                    .onChange(of: root.accounts.state, initial: true) { _, _ in inspect(root) }
-                } else {
-                    Text(setupFailed ? "Fixture setup failed" : "Fixture starting")
-                }
+    var body: some View {
+        VStack(spacing: 0) {
+            DemoBetaRootView(shell: shell, root: root)
+            HStack {
+                Text(state(root.accounts.state)).accessibilityIdentifier("fixture.signin.state")
+                Text(material).accessibilityIdentifier("fixture.signin.material")
+                Text(subject).accessibilityIdentifier("fixture.signin.subject")
+                Button("Inspect") { inspect(root) }.accessibilityIdentifier("fixture.signin.inspect")
             }
-            .task {
-                guard root == nil && !setupFailed else { return }
-                do {
-                    try NoRedirectTransport.installB691LocalFixture(FormalSignInFixtureHTTP.self)
-                    let ready = try DevelopmentAccountRoot(demo: shell)
-                    root = ready
-                    if try !ready.fixtureHasNoSavedMaterial() { ready.accounts.restore() }
-                } catch { setupFailed = true }
-            }
+            .font(.caption2)
+            .onChange(of: root.accounts.state, initial: true) { _, _ in inspect(root) }
         }
     }
 

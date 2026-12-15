@@ -1122,6 +1122,7 @@ private var developmentHostEnvironment: [String: String] {
     private let proposalID: String?
     private let tokens: [String: String]
     private let persistence: KeychainSessionStore
+    private let providerReceipt: URL?
     private let demoMode: Bool
     #if G2C_DEMO_BETA
     private let localSupportVault: LocalSupportKeychainDraft
@@ -1138,7 +1139,17 @@ private var developmentHostEnvironment: [String: String] {
     @ObservationIgnored private var verificationRequest = UUID()
     @ObservationIgnored lazy var accounts: DevelopmentAccountHost = {
         DevelopmentAccountHost(shell: shell,
-            choices: tokens.keys.sorted().map { .init(id: $0, label: $0) }, persistence: persistence, demoMode: demoMode,
+            choices: tokens.keys.sorted().map { .init(id: $0, label: $0) }, persistence: persistence, demoMode: demoMode, providerReceipt: providerReceipt,
+            mayUseSavedOffline: { material in
+                #if G2C_DEMO_BETA
+                // Old formal grants do not identify their provider. Only legacy invite
+                // sessions retain the pre-verification offline flow on a manual restore.
+                let saved = try material.withBytes { try DemoInviteSession.decode($0) }
+                return saved.grant.version != AccountSignIn.sessionVersion
+                #else
+                return true
+                #endif
+            },
             material: { [weak self] choice in
                 guard let token = self?.tokens[choice] else { throw SessionFailure.invalidConfiguration }
                 return try SessionMaterial(trustedSDKBytes: Data(token.utf8))
@@ -1239,6 +1250,20 @@ private var developmentHostEnvironment: [String: String] {
         try self.init(shell: shell, endpoint: DemoBetaConfiguration.endpoint, tokens: [:],
                       approvedLocalHost: nil, approvedBetaAPI: false, composition: nil, proposalID: nil,
                       offlineProfile: .init(wallOffset: 0, uptimeOffset: 0, trusted: true), cleanup: .v4, demoMode: true)
+    }
+
+    func restoreAtLaunch() throws {
+        guard providerReceipt != nil, !finishingDemoCleanup else { return }
+        // A pending finalizer never opens a normal sign-in screen. A terminal cleanup
+        // with no material has no account to resume.
+        if cleanup?.presentation.controlsPending == true { throw CleanupFailure.unavailable }
+        if cleanup?.presentation.controlsFinalized == true { return }
+        try accounts.restoreConfirmedProvider { material in
+            // No automatic verification over a damaged or unreadable original journal.
+            guard cleanup == nil || cleanupWorkflow != nil else { throw CleanupFailure.unavailable }
+            let session = try material.withBytes { try DemoInviteSession.decode($0) }
+            return session.version == DemoInviteSession.lioVersion && session.grant.version == AccountSignIn.sessionVersion
+        }
     }
 
     /// Retain no account display across explicit identity change or cleanup.
@@ -1347,9 +1372,63 @@ private var developmentHostEnvironment: [String: String] {
         return scope
     }
 
+    // Keep the failed owner if SwiftUI recreates the launch view in this process.
+    // This is not a durable logout marker and cannot survive a force quit.
+    private(set) static var interruptedSignOut: DevelopmentAccountRoot?
+    var interruptedShell: ShellState { shell }
+    private enum PendingSupportCleanup {
+        case resolve
+        case clear(LocalSupportKeychainDraft.Scope)
+    }
+    private var pendingSupportCleanup: PendingSupportCleanup?
+
+    var signOutIssue: DevelopmentAccountHost.SignOutIssue? {
+        accounts.signOutIssue ?? (pendingSupportCleanup == nil ? nil : .cleanupPending)
+    }
+
     func signOutWithLocalSupportCleanup() throws {
-        defer { accounts.signOut() }
-        let scope = try supportScopeForSignOut()
+        let captured = Result { try supportScopeForSignOut() }
+        accounts.signOut()
+        if accounts.signOutIssue != nil {
+            Self.interruptedSignOut = self
+            // Only retain the cleanup scope, never a private draft or credential.
+            switch captured {
+            case .success(let scope): pendingSupportCleanup = .clear(scope)
+            case .failure: pendingSupportCleanup = .resolve
+            }
+            retrySupportCleanup()
+            return
+        }
+        // Preserve the existing, distinct help-draft and medical-card alerts.
+        try clearLocalSupport(try captured.get())
+    }
+
+    func retrySignOut() {
+        guard Self.interruptedSignOut === self, signOutIssue != nil else { return }
+        retrySupportCleanup()
+        if accounts.signOutIssue != nil { accounts.signOut() }
+        if signOutIssue == nil { Self.interruptedSignOut = nil }
+    }
+
+    private func retrySupportCleanup() {
+        guard let pendingSupportCleanup else { return }
+        do {
+            let scope: LocalSupportKeychainDraft.Scope
+            switch pendingSupportCleanup {
+            case .resolve:
+                scope = try supportScopeForSignOut()
+                self.pendingSupportCleanup = .clear(scope)
+            case .clear(let original): scope = original
+            }
+            try clearLocalSupport(scope)
+            self.pendingSupportCleanup = nil
+        } catch {
+            // Keep the original cleanup pending and the retry surface visible.
+            return
+        }
+    }
+
+    private func clearLocalSupport(_ scope: LocalSupportKeychainDraft.Scope) throws {
         var medicalCardFailed = false
         if case .account(_, let account) = scope {
             // A-8 (#2852, #1790): this account's reminders on this phone, waiting and shown. Read asynchronously
@@ -1373,7 +1452,7 @@ private var developmentHostEnvironment: [String: String] {
 
     func finishDemoCleanup() {
         guard cleanup?.presentation.controlsFinalized == true else { return }
-        accounts.signOut()
+        accounts.finishConfirmedDeletion()
     }
     #endif
 
@@ -1398,6 +1477,20 @@ private var developmentHostEnvironment: [String: String] {
             applicationIdentifier: applicationID)
         let sdkStore = KeychainSessionStore(scope: scope, protection: .whenUnlockedThisDeviceOnly)
         persistence = sdkStore
+        #if G2C_DEMO_BETA
+        if demoMode && LioFormalSignInFeature.enabledInBuild {
+            let files = FileManager.default
+            var directory = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                           appropriateFor: nil, create: true).appendingPathComponent("G2CSessionResume", isDirectory: true)
+            try files.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try directory.setResourceValues(values)
+            providerReceipt = directory.appendingPathComponent(DevelopmentSessionConfiguration.environmentNamespace(endpoint).uuidString)
+        } else { providerReceipt = nil }
+        #else
+        providerReceipt = nil
+        #endif
         if let profile = offlineProfile {
             let files = FileManager.default
             let support = try files.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
@@ -1505,7 +1598,8 @@ private var developmentHostEnvironment: [String: String] {
                 guard configuration(saved)?.accountID == scope.account else { return }
                 #endif
             }
-            let workflow = try DevelopmentCleanupWorkflow(scope: scope, endpoint: endpoint, sdkStore: persistence, offline: offline, ordinary: nil, preferredVersion: cleanupVersion,
+            let workflow = try DevelopmentCleanupWorkflow(scope: scope, endpoint: endpoint, sdkStore: persistence, offline: offline,
+                ordinary: nil, preferredVersion: cleanupVersion, providerLaunch: providerReceipt != nil && saved != nil,
                 quiesce: { [weak self] in guard let self else { throw CleanupFailure.stale }; try self.fenceCleanupBusiness() },
                 clearSDK: { [weak self] in guard let self else { throw CleanupFailure.stale }; try self.clearCleanupSDK() })
             cleanupWorkflow = workflow; cleanup = workflow.host
@@ -2245,6 +2339,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
     }
     init(scope: AccountCleanupScope, endpoint: URL, sdkStore: KeychainSessionStore, offline: OfflineTripController,
          ordinary: (DevelopmentSessionConfiguration, DevelopmentSessionLease, String)?, preferredVersion: CleanupDeviceVersion = .v3,
+         providerLaunch: Bool = false,
          quiesce: @escaping @MainActor () throws -> Void, clearSDK: @escaping @MainActor () throws -> Void) throws {
         self.preferredVersion = preferredVersion
         self.endpoint = try MessageEndpoint(url: endpoint, maximumRequestBytes: 16384, maximumResponseBytes: 65536, allowLoopbackHTTP: true)
@@ -2262,7 +2357,20 @@ private func developmentCleanupHash(_ value: Data) -> String {
             manifest = original
         }
         lifetime = AccountCleanupLifetime(scope: manifest?.scope ?? scope)
-        if manifest != nil { try configureClients() }
+        if let manifest {
+            // A pending registration has no enrolled-device credential yet. Require the original
+            // scope, grant and registration, with neither account nor erasure work, before allowing
+            // the launch host to check that grant online. Activation still reopens both journals.
+            if providerLaunch, ordinary == nil, preferredVersion == .v4, manifest.deviceVersion == .v4,
+               manifest.scope == scope, try executionStore.load() == nil, try accountStore.load() == nil,
+               try sdkStore.load()?.withBytes(developmentCleanupHash) == manifest.currentSDKHash,
+               try DeviceCleanupClient.hasOnlyPendingRegistration(in: deviceStore, scope: scope,
+                   stateRef: manifest.stateRef, version: .v4) {
+                refresh()
+                return
+            }
+            try configureClients()
+        }
         #if G2C_DEMO_BETA
         try pinRenewedDemoCredential()
         #endif

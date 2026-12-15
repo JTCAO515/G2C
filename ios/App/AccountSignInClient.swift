@@ -108,7 +108,7 @@ final class AccountSignInClient: NSObject {
             try accounts.checkFormalSignIn(attempt)
             linkingApple = false
             return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token),
-                                    attempt: attempt, apple: method == .apple)
+                                    attempt: attempt, providerLogin: true, apple: method == .apple)
         } catch {
             do { try accounts.checkFormalSignIn(attempt) } catch { return .cancelled }
             if case AccountSignIn.Failure.linkRequired = error { linkingApple = method == .apple }
@@ -135,7 +135,7 @@ final class AccountSignInClient: NSObject {
         do {
             let session = try AccountSignIn.codeSessionRequest(link: request.link,
                 challenge: .init(id: request.challenge, expiresAt: ""), code: digits)
-            return try await finish(session, attempt: accounts.beginFormalSignInAttempt(), apple: request.link && linkingApple)
+            return try await finish(session, attempt: accounts.beginFormalSignInAttempt(), providerLogin: request.link, apple: request.link && linkingApple)
         } catch AccountSignIn.Failure.invalidInput {
             return .failed(.invalidCode)
         } catch {
@@ -185,8 +185,8 @@ final class AccountSignInClient: NSObject {
     /// The session request; a grant goes to the account host, a 409 becomes a link-code page.
     /// `apple`: this grant came from Sign in with Apple (directly or through its link code). The account is then
     /// remembered so that deleting it asks Apple for a fresh authorization (#2408); nothing about Apple is kept.
-    private func finish(_ request: URLRequest, attempt: DevelopmentAccountHost.FormalSignInAttempt, apple: Bool = false) async throws -> LioFormalOutcome {
-        try await accounts.finishFormalSignIn(attempt, exchange: { try await read(request) }) { response in
+    private func finish(_ request: URLRequest, attempt: DevelopmentAccountHost.FormalSignInAttempt, providerLogin: Bool = false, apple: Bool = false) async throws -> LioFormalOutcome {
+        try await accounts.finishFormalSignIn(attempt, providerLogin: providerLogin, exchange: { try await read(request) }) { response in
             let (body, http) = response
             let grant = try AccountSignIn.verifySession(body, status: http.statusCode, contentType: contentType(http), now: Date())
             let invite = DemoInviteSession.lio(grant: grant)

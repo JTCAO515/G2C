@@ -140,6 +140,21 @@ fileprivate enum DeviceCleanupWorkKind: Equatable { case registration, registrat
             return record.registration == nil ? .ready : .registrationUnknown
         } catch { return .unavailable }
     }
+    /// Cold launch can reverify the original sign-in while device registration still lacks an ACK.
+    /// This read-only check never issues a device capability or retries the registration.
+    public static func hasOnlyPendingRegistration(in persistence: any SessionPersistence,
+                                                  scope: AccountCleanupScope, stateRef: String,
+                                                  version: CleanupDeviceVersion) throws -> Bool {
+        let journal = try DeviceCleanupJournal(persistence: persistence, scope: scope)
+        let record = journal.record
+        guard record.scope == scope, record.wire == version, let registration = record.registration,
+              record.enrollmentReply == nil, !record.enrollmentFromQuery, !record.invocationFromActionQuery,
+              record.expectedAccountOperationID == nil else { return false }
+        // Journal validation excludes refusal, action, execution and receipt data before enrollment.
+        let fields = try accountCleanupObject(accountCleanupDocument(registration))
+        return try accountCleanupDigest(fields["state_ref"]) == stateRef
+    }
+
     public func acceptedEnrollment() throws -> DeviceCleanupEnrollment {
         try check(journal.bytes, ordinary: false); return try journal.record.enrollment()
     }
