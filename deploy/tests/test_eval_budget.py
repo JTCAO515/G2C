@@ -22,6 +22,15 @@ def env(tmp_path, monkeypatch):
     return ledger, spend
 
 
+def fill(spend, total, now=DEC):
+    """Book `total` in runs of at most the per-run cap."""
+    left = eval_budget.Decimal(str(total))
+    while left > 0:
+        part = min(left, eval_budget.PER_RUN_CAP_CNY)
+        book(spend, part, now=now)
+        left -= part
+
+
 def book(spend, cny, now=DEC, sha=None):
     if not os.path.lexists(eval_budget.LEDGER) and spend is not None and os.path.exists(spend):
         eval_budget.init(spend_md=spend)
@@ -31,37 +40,37 @@ def book(spend, cny, now=DEC, sha=None):
 def test_cap_is_200_and_refuses_the_booking_that_would_pass_it(env):
     ledger, spend = env
     assert eval_budget.MONTHLY_CAP_CNY == 200
-    book(spend, 150);book(spend, 50)
+    fill(spend, 200)
     with pytest.raises(BudgetRefused, match='每月上限 ¥200'):book(spend, '0.01')
     value = json.loads(ledger.read_text())
-    assert [e['reserved_cny'] for e in value['entries']] == ['150.0000', '50.0000']
-    assert len(spend.read_text().splitlines()) == 3  # header + two bookings, nothing for the refusal
+    assert [e['reserved_cny'] for e in value['entries']] == ['20.0000'] * 10
+    assert len(spend.read_text().splitlines()) == 11  # header + ten bookings, nothing for the refusal
 
 
 def test_month_is_shanghai_and_a_new_month_starts_from_zero(env):
     _, spend = env
-    book(spend, 200, now=datetime(2026, 12, 31, 15, 59, tzinfo=eval_budget.timezone.utc))  # 23:59 +08
+    fill(spend, 200, now=datetime(2026, 12, 31, 15, 59, tzinfo=eval_budget.timezone.utc))  # 23:59 +08
     with pytest.raises(BudgetRefused):book(spend, 1, now=DEC)
     assert book(spend, 1, now=datetime(2026, 12, 31, 16, 0, tzinfo=eval_budget.timezone.utc))['month'] == '2027-01'
 
 
 def test_settlement_replaces_the_reservation_once_and_unsettled_runs_count_at_reservation(env):
     ledger, spend = env
-    first = book(spend, 100)['entry']['run_id'];book(spend, 100)
+    first = book(spend, 20)['entry']['run_id'];fill(spend, 180)
     with pytest.raises(BudgetRefused):book(spend, 1)
     done = eval_budget.settle(run_id=first, actual_cny='4.3', evidence='hk-cj_usage:2026-12-16T03:00Z',
                               spend_md=spend, now=DEC)
-    assert done['month_total_cny'] == '104.3000'
+    assert done['month_total_cny'] == '184.3000'
     with pytest.raises(BudgetRefused, match='已实结'):
         eval_budget.settle(run_id=first, actual_cny='0', evidence='x', spend_md=spend, now=DEC)
     with pytest.raises(BudgetRefused, match='没有'):
         eval_budget.settle(run_id='rev-20261216-000000000000', actual_cny='0', evidence='x', spend_md=spend, now=DEC)
-    book(spend, '95.7')
+    book(spend, '15.7')
     with pytest.raises(BudgetRefused):book(spend, '0.0001')
     rows = spend.read_text().splitlines()
     assert rows[-2].endswith('| ¥4.3000 |') and '实结' in rows[-2] and first in rows[-2]
     assert eval_budget.status(now=DEC) == dict(month='2026-12', month_total_cny='200.0000', cap_cny='200',
-                                               remaining_cny='0.0000', runs=3, unsettled=2)
+                                               remaining_cny='0.0000', runs=11, unsettled=10)
 
 
 @pytest.mark.parametrize('bad', ['-1', 'nan', 'inf', '1001', 'abc'])
@@ -96,7 +105,7 @@ def test_spend_table_is_required_and_must_exist(env, tmp_path):
 
 
 def test_floor_price_and_ceiling(env):
-    assert eval_budget.ceiling_for(10, 0.001, 1) == 1  # floor 0.02 × 10 = 0.2 ≤ 1
+    assert eval_budget.ceiling_for(10, 0.001, 1) == 1  # floor 0.05 × 10 = 0.5 ≤ 1
     with pytest.raises(BudgetRefused, match='至少'):eval_budget.ceiling_for(100, 0.001, 1)
     with pytest.raises(BudgetRefused, match='大于 0'):eval_budget.ceiling_for(0, 0.02, 0)
 
@@ -122,14 +131,14 @@ def test_cli_books_before_the_first_call_and_refuses_over_the_cap(env, tmp_path,
     assert lines[0]['result'] == 'BUDGET_RESERVED' and lines[0]['reserved_cny'] == '1.0000'
     run = json.loads((tmp_path / 'b.json').read_text())['run']
     assert run['budget_run_id'] == lines[0]['run_id'] and sent == [load_bank()[0]['id']]
-    full = _cli(tmp_path, monkeypatch, sent, max_cost='199.5')
+    fill(spend, '199', now=datetime.now(SHANGHAI))
     with pytest.raises(BudgetRefused, match='每月上限'):
-        eval_sender.main(full + ['--output', str(tmp_path / 'c.json'), '--spend-md', str(spend)])
+        eval_sender.main(args + ['--output', str(tmp_path / 'c.json'), '--spend-md', str(spend)])
     assert len(sent) == 1 and not (tmp_path / 'c.json').exists()
     assert eval_sender.main(['settle', '--run-id', lines[0]['run_id'], '--actual-cny', '0.05',
                              '--evidence', 'hk-readback', '--spend-md', str(spend)]) == 0
     assert eval_sender.main(['budget']) == 0
-    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])['unsettled'] == 0
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])['unsettled'] == 10  # the 199 filler bookings stay unsettled
 
 
 def test_cap_cannot_be_raised_from_the_command_line(env, tmp_path, monkeypatch):
@@ -143,7 +152,7 @@ def test_deleted_ledger_stops_runs_and_init_refuses_after_bookings(env, tmp_path
     ledger, spend = env
     with pytest.raises(BudgetRefused, match='不存在'):
         eval_budget.reserve(ceiling_cny=1, cases=1, sends=1, source_sha=None, spend_md=spend, now=DEC)
-    book(spend, 200)
+    fill(spend, 200)
     ledger.unlink()
     with pytest.raises(BudgetRefused, match='不存在'):
         eval_budget.reserve(ceiling_cny=1, cases=1, sends=1, source_sha=None, spend_md=spend, now=DEC)
@@ -183,7 +192,7 @@ def test_evidence_must_be_a_short_hk_label(env):
 
 def test_runaway_settlement_is_recorded_and_stops_the_month(env):
     ledger, spend = env
-    rid = book(spend, 50)['entry']['run_id']
+    rid = book(spend, 20)['entry']['run_id']
     with pytest.raises(BudgetRefused, match='花费失控|超过工具上限'):
         eval_budget.settle(run_id=rid, actual_cny='1500', evidence='hk-usage', spend_md=spend, now=DEC)
     entry = json.loads(ledger.read_text())['entries'][0]
@@ -206,3 +215,15 @@ def test_symlinked_state_folder_and_secret_like_evidence_are_refused(env, tmp_pa
     other = tmp_path / 'other';other.mkdir(mode=0o700)
     moved = tmp_path / 'moved';ledger.parent.rename(moved);ledger.parent.symlink_to(other)
     with pytest.raises(BudgetRefused, match='符号链接'):book(spend, 1)
+
+
+def test_one_run_books_at_most_20(env, tmp_path, monkeypatch):
+    _, spend = env
+    assert eval_budget.PER_RUN_CAP_CNY == 20
+    with pytest.raises(BudgetRefused, match='单次上限 ¥20'):book(spend, '20.0001')
+    assert book(spend, 20)['entry']['reserved_cny'] == '20.0000'
+    with pytest.raises(BudgetRefused, match='单次上限 ¥20'):eval_budget.ceiling_for(10, 0.05, 21)
+    sent = [];args = _cli(tmp_path, monkeypatch, sent, max_cost='20.5')
+    with pytest.raises(BudgetRefused, match='单次上限'):
+        eval_sender.main(args + ['--output', str(tmp_path / 'big.json'), '--spend-md', str(spend)])
+    assert sent == [] and not (tmp_path / 'big.json').exists()

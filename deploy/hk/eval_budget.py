@@ -6,6 +6,7 @@ balance the live Lio answers use (12-09 an evaluation drained it), so the cap is
 any question is sent, not only accounted afterwards.
 
 - The month is the calendar month in +08 (Asia/Shanghai).
+- One run books at most ¥20 (``PER_RUN_CAP_CNY``).
 - Before a real run, ``reserve`` books the run's whole ceiling (``--max-cost-cny``). The run is
   refused when this month's booked total plus that ceiling would pass the cap. A reservation is
   never released by the tool: an aborted or crashed run still counts at its reservation.
@@ -40,6 +41,9 @@ import stat
 import uuid
 
 MONTHLY_CAP_CNY = Decimal('200')
+# One run may book at most this much (101 coordination 12-15, from the review): an underestimated
+# price then overshoots by a bounded amount before the over-reservation stop takes effect.
+PER_RUN_CAP_CNY = Decimal('20')
 # Floor for the operator's per-turn estimate. The evaluation line measured about ¥0.016 per turn
 # locally and the 12-15 receipted run came to about ¥0.020; the spend table books calls without a
 # receipt at ¥0.05. The floor uses that conservative price, so a reservation covers the full Lio
@@ -86,6 +90,8 @@ def ceiling_for(model_turns, cost_per_turn_cny, max_cost_cny):
                             f'超过 --max-cost-cny {ceiling}')
     if ceiling == 0:
         raise BudgetRefused('拒绝真调用：--max-cost-cny 必须大于 0')
+    if ceiling > PER_RUN_CAP_CNY:
+        raise BudgetRefused(f'拒绝真调用：--max-cost-cny {ceiling} 超过单次上限 ¥{PER_RUN_CAP_CNY}；拆成几次跑')
     return ceiling
 
 
@@ -258,6 +264,8 @@ def reserve(*, ceiling_cny, cases, sends, source_sha, spend_md, now=None, ledger
     """Book a run's ceiling under the monthly cap, or refuse. Returns the new entry and totals."""
     now = now or datetime.now(SHANGHAI)
     ceiling = _money(ceiling_cny, name='预占')
+    if ceiling > PER_RUN_CAP_CNY:
+        raise BudgetRefused(f'拒绝真调用：预占 ¥{ceiling} 超过单次上限 ¥{PER_RUN_CAP_CNY}；拆成几次跑')
     if source_sha is not None and not SHA.fullmatch(source_sha):
         raise BudgetRefused('拒绝：--source-sha 必须是 40 位小写十六进制')
     spend_path = _spend_target(spend_md)

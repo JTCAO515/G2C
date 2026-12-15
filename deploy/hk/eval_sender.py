@@ -17,10 +17,10 @@ names the coordination spend table that gets one row per booking. After reading 
 back from Hong Kong:
 
     python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence hk-LABEL \\
-        --spend-md coord/spend.md
+        --spend-md ../coord/spend.md
     python -B -m deploy.hk.eval_sender budget
 
-The ledger must exist first (``init --spend-md coord/spend.md``, once per operator Mac). Only case
+The ledger must exist first (``init --spend-md ../coord/spend.md``, once per operator Mac). Only case
 ids that ``eval.release_eval.bank.load_bank`` returns are accepted. Each send opens a new
 conversation and plays every turn in it; only the last turn's answer and timing are returned.
 Timing is what the client sees: ``first_token_ms`` is the first timeline poll that shows answer
