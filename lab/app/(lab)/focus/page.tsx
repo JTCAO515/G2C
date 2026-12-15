@@ -114,9 +114,9 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
     </section>
     {restart && <section className="card">
       <b>开始第 {seriesNo + 1} 系列</b>
-      <p>从昨天至今天已完成双评的原题里重新选 50 题（35 低分、10 常用、5 高分），现役是要超过的对象，三个挑战方案跨代累计。</p>
+      <p>从已完成双评的原题里重新选 50 题：35 道低分（65 分以下，最低的优先）、10 道常用场景（多轮优先，场景分散）、5 道高分题防退步。先看近 2 天，不够再看近 7 天、近 30 天，每题按最近一次回答计分。现役是要超过的对象，三个挑战方案跨代累计。</p>
       {fresh.length === SIZE ? <Control intent="start" expected={selectionKey(fresh)} label={`开始第 ${seriesNo + 1} 系列`} />
-        : <span className="tag warn">近两天双评过的题不足 50 道（{fresh.length}），暂不能开始</span>}
+        : <span className="tag warn">近 30 天双评过的题凑不满 50 道（{fresh.length}），暂不能开始</span>}
     </section>}
     {plan && <>
       <h2>累计对比 <span className="small muted">第 {seriesNo} 系列至第 {plan.generation} 代 · 只计原题</span></h2>

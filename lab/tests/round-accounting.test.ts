@@ -188,6 +188,14 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
           select id,judge,'{"accuracy":3,"format":3,"reading":3,"concrete":3,"task":3,"followup":3}',70
           from answers cross join unnest($1::text[]) judge`, [settings.judges]);
         const before = await one('select count(*) as n from questions');
+        // Two days hold too few questions: the pool widens to seven days, then thirty, and never further.
+        await q("update rounds set created_at=now()-interval '5 days' where id in ('case-1','case-40','case-49')");
+        assert.equal((await candidates()).length, 50);
+        await q("update rounds set created_at=now()-interval '20 days' where id like 'case-%'");
+        assert.equal((await candidates()).length, 50);
+        await q("update rounds set created_at=now()-interval '40 days' where id in ('case-1','case-40','case-49')");
+        assert.ok((await candidates()).length < 50);
+        await q("update rounds set created_at=now()-interval '1 day' where id like 'case-%'");
         const selected = await candidates();
         assert.equal(selected.length, 50);
         assert.equal(await controlFocus('start', 'stale'), 'changed');
