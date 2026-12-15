@@ -992,6 +992,7 @@ class WriteClaims(unittest.TestCase):
             self.check_claim(text, False)
 
 
+
     def test_english_lead_ins_outside_the_list_leave_a_claim(self):
         """Eighth review: yet / see / know / modal-led assertions / symbols between a request and the claim."""
         day = WriteStatus('trip_save', 'Day 2', 'done')
@@ -1105,7 +1106,6 @@ class WriteClaims(unittest.TestCase):
             self.check_claim(text, True, day_two)
         self.check_claim('你的 Day 3 行程已保存。', False, day_three)
         self.check_claim('你的Day 3行程已保存。', False, day_three)
-
 
     # --- #3308b: the same-root variants the second post-hoc review of #3187 listed -------------------------------------
     def test_a_trip_or_plan_that_is_the_whole_subject_needs_a_receipt_after_any_prefix(self):
