@@ -679,7 +679,8 @@ struct LioRoadbookView: View {
             }
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
             if !readingArchive {
-                LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned)
+                LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned,
+                                  roadbook: book, savedPlans: savedPlans)
             }
         }
         .fixedSize(horizontal: false, vertical: true)

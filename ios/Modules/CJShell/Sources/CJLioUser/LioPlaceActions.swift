@@ -31,10 +31,15 @@ struct LioPlaceActions: Equatable, Sendable {
     /// Request line on the driver card.
     static let driverRequestZH = "请送我到这里"
 
-    let taxi: LioRoute?
+    private(set) var taxi: LioRoute?
     let driver: LioShowCardContent?
     let navigation: Navigation?
     let booking: LioRoute?
+
+    @MainActor mutating func bindTaxi(in book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
+                                      candidates: [LioTaxiPlace]) {
+        taxi = taxi?.fromRoadbook(book, stopID: stopID, saved: saved, candidates: candidates)
+    }
 
     /// The buttons to show, in order.
     var actions: [Action] {
@@ -119,6 +124,7 @@ extension LioTaxiPlace {
         else { return nil }
         self.init(nameZH: name, nameEN: route["destinationEN"] ?? name, addressZH: route["address"],
                   coordinate: Coordinate(latitude: latitude, longitude: longitude, referenceSystem: .gcj02))
+        tripReference = route.taxiReference
     }
 }
 

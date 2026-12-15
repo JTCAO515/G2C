@@ -14,6 +14,8 @@ struct LioPlaceActionRow: View {
     var openedTool: (@MainActor () -> Void)?
     /// #2697: at most two buttons in the row, the rest under "More". Off (the default), every action is a button.
     var compact = false
+    var roadbook: LioRoadbook?
+    var savedPlans: LioSavedPlansModel?
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @State private var showingDriver = false
@@ -25,7 +27,11 @@ struct LioPlaceActionRow: View {
         context.taxiEntry = taxiEntry
         let visible = Set(LioToolCatalog.visible(context.availability()))
         let routable = router?.toolsShown == true
-        return LioPlaceActions(stop: stop) { routable && visible.contains($0) }
+        var actions = LioPlaceActions(stop: stop) { routable && visible.contains($0) }
+        if let roadbook {
+            actions.bindTaxi(in: roadbook, stopID: stop.id, saved: savedPlans, candidates: taxiEntry?.tripPlaces ?? [])
+        }
+        return actions
     }
 
     var body: some View {
@@ -134,6 +140,9 @@ struct LioPlaceActionRow: View {
     }
 
     private func open(_ route: LioRoute) {
+        if route.taxiReference != nil {
+            guard let place = LioTaxiPlace(route: route), place.usable(in: taxiEntry?.tripPlaces ?? []) else { return }
+        }
         if router?.open(route) == true { openedTool?() }
     }
 

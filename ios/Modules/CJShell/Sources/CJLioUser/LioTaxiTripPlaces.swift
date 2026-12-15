@@ -18,7 +18,14 @@ enum LioTaxiTripPlaces {
             let item: Item
         }
         let key: Key
+        // One picker row can represent several stops. Each keeps its own value and live check.
+        fileprivate var otherPlaces: [LioTaxiPlace] = []
         let isCurrent: @MainActor @Sendable (LioTaxiPlace) -> Bool
+
+        init(key: Key, isCurrent: @escaping @MainActor @Sendable (LioTaxiPlace) -> Bool) {
+            self.key = key
+            self.isCurrent = isCurrent
+        }
 
         static func == (lhs: Self, rhs: Self) -> Bool { lhs.key == rhs.key }
     }
@@ -141,6 +148,22 @@ enum LioTaxiTripPlaces {
         LioRoadbookTemplates.all(language).map(LioPlanSummary.init(template:))
     }
 
+    /// Match the exact stop and its complete value, including when a different stop owns the row.
+    static func reference(for place: LioTaxiPlace, in candidates: [LioTaxiPlace],
+                          matching matches: (Reference.Key) -> Bool) -> Reference? {
+        for row in candidates where row.id == place.id {
+            guard let primary = row.tripReference else { continue }
+            if row == place, matches(primary.key) {
+                // A route carries only its chosen stop, never the rest of the picker row.
+                return Reference(key: primary.key, isCurrent: primary.isCurrent)
+            }
+            for other in primary.otherPlaces where other == place {
+                if let reference = other.tripReference, matches(reference.key) { return reference }
+            }
+        }
+        return nil
+    }
+
     /// Stops in day order, then the stays, for each saved plan newest first; each place once.
     static func confirmed(in plans: [LioPlanSummary]) -> [LioTaxiPlace] {
         confirmed(in: plans) { _, _ in nil }
@@ -148,13 +171,18 @@ enum LioTaxiTripPlaces {
 
     private static func confirmed(in plans: [LioPlanSummary],
                                   reference: (LioPlanSummary, Reference.Item) -> Reference?) -> [LioTaxiPlace] {
-        var seen = Set<LioTaxiPlace.ID>()
+        var indices: [LioTaxiPlace.ID: Int] = [:]
         var result: [LioTaxiPlace] = []
         for plan in plans {
             func append(_ value: LioRichItinerary.Place, _ item: Reference.Item) {
-                guard var place = LioTaxiPlace(itineraryPlace: value), seen.insert(place.id).inserted else { return }
+                guard var place = LioTaxiPlace(itineraryPlace: value) else { return }
                 place.tripReference = reference(plan, item)
-                result.append(place)
+                if let index = indices[place.id] {
+                    result[index].tripReference?.otherPlaces.append(place)
+                } else {
+                    indices[place.id] = result.count
+                    result.append(place)
+                }
             }
             for day in plan.itinerary.days {
                 for stop in day.stops { append(stop.place, .stop(stop.id)) }
