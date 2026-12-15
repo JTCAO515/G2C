@@ -51,3 +51,29 @@ test('compare all four or none; preserve accuracy, high scores and red lines', (
   assert.equal(partial.pairs, 49);
   assert.equal(partial.best, null);
 });
+
+test('the stored pick sets the mix, swaps questions out and pins questions in, always 50 in total', async () => {
+  const { normalizePick, DEFAULT_PICK } = await import('../lib/focus-design.ts');
+  const mix = (picked: ReturnType<typeof selectSamples>) => ['低分', '常用', '高分'].map(band => picked.filter(item => item.band === band).length);
+  assert.deepEqual(mix(selectSamples(candidates, { ...DEFAULT_PICK, low: 40, common: 10, high: 0 })), [40, 10, 0]);
+  const swapped = selectSamples(candidates, { ...DEFAULT_PICK, exclude: ['q0'] });
+  assert.equal(swapped.length, 50);
+  assert.ok(!swapped.some(item => item.id === 'q0'));
+  assert.ok(swapped.some(item => item.id === 'q35'));
+  // q39 is low but would be cut at 35; pinning it keeps 35 low by dropping the weakest-priority automatic pick.
+  const pinned = selectSamples(candidates, { ...DEFAULT_PICK, include: ['q39', 'q75'] });
+  assert.equal(pinned.length, 50);
+  assert.deepEqual(mix(pinned), [35, 10, 5]);
+  assert.ok(pinned.some(item => item.id === 'q39') && pinned.some(item => item.id === 'q75'));
+  // More pinned than a band holds: the band grows, others give up automatic picks, the total stays 50.
+  const many = selectSamples(candidates, { ...DEFAULT_PICK, high: 5, include: candidates.slice(70).map(item => item.id) });
+  assert.equal(many.length, 50);
+  assert.equal(mix(many)[2], 10);
+  assert.deepEqual(normalizePick({ low: 30, common: 30, high: 30, days: 5, include: ['a', 'bad id', 'b'], exclude: ['b'] }),
+    { ...DEFAULT_PICK, include: ['a'], exclude: ['b'] });
+  assert.deepEqual(normalizePick({ low: 50, common: 0, high: 0, days: 30 }), { ...DEFAULT_PICK, low: 50, common: 0, high: 0, days: 30 });
+  assert.deepEqual(normalizePick('nonsense'), DEFAULT_PICK);
+  const flood = Array.from({ length: 60 }, (_, index) => 'p' + index);
+  assert.deepEqual(normalizePick({ include: flood }).include, flood.slice(10));
+  assert.equal(selectSamples(candidates, { ...DEFAULT_PICK, include: candidates.slice(0, 60).map(item => item.id) }).length, 50);
+});

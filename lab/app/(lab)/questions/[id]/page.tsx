@@ -5,13 +5,14 @@ import { QUESTION_EVIDENCE } from '@/lib/question-evidence';
 import { ROUND_SOURCES, type RoundSource } from '@/lib/config';
 import { roundMode } from '@/lib/models';
 import { one, q } from '@/lib/db';
-import { runQuestion, setQuestionStatus, setReference } from '../../../actions';
+import { changeFocusPick, runQuestion, setQuestionStatus, setReference } from '../../../actions';
+import { readPick } from '@/lib/focus';
 import { ScoreTag, Scenario, SOURCE, Turns, when } from '../../../ui';
 
 export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const mode = roundMode();
-  const [question, rounds, scores] = await Promise.all([
+  const [question, rounds, scores, pick] = await Promise.all([
   one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
     `${QUESTION_EVIDENCE} select * from mode_questions where id = $2`, [mode, id]),
   q<{ id: string; created_at: string; status: string; data_mode: RoundSource; review_reason: string | null }>(
@@ -19,6 +20,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
   q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
     `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
      join rounds r on r.id = a.round_id where r.question_id = $1 and r.data_mode = $2 order by c.grp desc, c.created_at`, [id, mode]),
+    readPick(),
   ]);
   if (!question) notFound();
   const checks = question.checks ?? {};
@@ -57,6 +59,12 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
             <input type="hidden" name="status" value={question.status === 'active' ? 'retired' : 'active'} />
             <button type="submit">{question.status === 'active' ? '停用这道题' : '重新启用'}</button>
           </form>
+          {question.status === 'active' && <form action={changeFocusPick}>
+            <input type="hidden" name="intent" value={pick.include.includes(id) ? 'unpin' : 'pin'} />
+            <input type="hidden" name="id" value={id} /><input type="hidden" name="ids" value={id} />
+            <input type="hidden" name="back" value={`/questions/${encodeURIComponent(id)}`} />
+            <button type="submit">{pick.include.includes(id) ? '移出下个 50 题系列' : '加入下个 50 题系列'}</button>
+          </form>}
         </div>
       </div>
 

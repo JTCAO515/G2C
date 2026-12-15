@@ -40,9 +40,43 @@ export type Candidate = {
 };
 export type Sample = Candidate & { topic: string; band: '低分' | '常用' | '高分'; rewritten?: string[] };
 
-export function selectSamples(candidates: Candidate[]): Sample[] {
+export type Band = Sample['band'];
+/**
+ * How the next series picks its 50 questions, kept in settings and changed on /focus without a code change.
+ * days: look-back window including today; null tries 2, 7, then 30 days. The three counts add up to SIZE.
+ * include: question ids that must be in (placed in the band their score falls in); exclude: never picked.
+ */
+export type FocusPick = { days: number | null; low: number; common: number; high: number; include: string[]; exclude: string[] };
+export const DEFAULT_PICK: FocusPick = { days: null, low: 35, common: 10, high: 5, include: [], exclude: [] };
+export const PICK_DAYS = [2, 7, 30, 90, 3650] as const;
+export const LOW_BELOW = 65;
+export const HIGH_FROM = 85;
+const MAX_LISTED = 200;
+
+/** Any stored or submitted value made safe: unknown fields dropped, counts whole and adding up to SIZE. */
+export function normalizePick(value: unknown): FocusPick {
+  const raw = (value && typeof value === 'object' ? value : {}) as Partial<Record<keyof FocusPick, unknown>>;
+  const count = (input: unknown, fallback: number) => Number.isInteger(input) && (input as number) >= 0 && (input as number) <= SIZE ? input as number : fallback;
+  // Newest kept: at most SIZE pinned (more could never fit) and MAX_LISTED swapped out.
+  const ids = (input: unknown, limit: number) => Array.isArray(input)
+    ? [...new Set(input.filter((id): id is string => typeof id === 'string' && /^[\w.:-]{1,120}$/.test(id)))].slice(-limit) : [];
+  let low = count(raw.low, DEFAULT_PICK.low), common = count(raw.common, DEFAULT_PICK.common), high = count(raw.high, DEFAULT_PICK.high);
+  if (low + common + high !== SIZE) ({ low, common, high } = DEFAULT_PICK);
+  const days = PICK_DAYS.includes(raw.days as typeof PICK_DAYS[number]) ? raw.days as number : null;
+  const exclude = ids(raw.exclude, MAX_LISTED);
+  return { days, low, common, high, include: ids(raw.include, SIZE).filter(id => !exclude.includes(id)), exclude };
+}
+
+export const bandOf = (score: number): Band => score < LOW_BELOW ? '低分' : score >= HIGH_FROM ? '高分' : '常用';
+
+export function selectSamples(candidates: Candidate[], pick: FocusPick = DEFAULT_PICK): Sample[] {
   const seen = new Set<string>();
-  const tagged = candidates.flatMap(row => {
+  const pinned = new Set(pick.include);
+  const banned = new Set(pick.exclude);
+  // Pinned questions first, so a duplicate wording keeps the one that was asked for.
+  const ordered = [...candidates].sort((left, right) => Number(pinned.has(right.id)) - Number(pinned.has(left.id)));
+  const tagged = ordered.flatMap(row => {
+    if (banned.has(row.id)) return [];
     const key = JSON.stringify(row.turns.map(turn => turn.trim().toLowerCase().replace(/\s+/g, ' ')));
     if (seen.has(key)) return [];
     seen.add(key);
@@ -50,23 +84,44 @@ export function selectSamples(candidates: Candidate[]): Sample[] {
     return [{ ...row, topic }];
   });
   const ascending = (left: Candidate, right: Candidate) => left.score - right.score || left.id.localeCompare(right.id);
-  const low = tagged.filter(row => row.score < 65).sort(ascending).slice(0, 35);
-  const high = tagged.filter(row => row.score >= 85).sort((left, right) => ascending(right, left)).slice(0, 5);
-  const common = tagged.filter(row => row.topic !== '其他' && row.score >= 65 && row.score < 85)
+  const free = tagged.filter(row => !pinned.has(row.id));
+  const forced = (band: Band) => tagged.filter(row => pinned.has(row.id) && bandOf(row.score) === band).sort(ascending);
+  const room = (band: Band, target: number) => Math.max(0, target - forced(band).length);
+  const low = free.filter(row => row.score < LOW_BELOW).sort(ascending).slice(0, room('低分', pick.low));
+  const high = free.filter(row => row.score >= HIGH_FROM).sort((left, right) => ascending(right, left)).slice(0, room('高分', pick.high));
+  const common = free.filter(row => row.topic !== '其他' && row.score >= LOW_BELOW && row.score < HIGH_FROM)
     .sort((left, right) => right.turns.length - left.turns.length || ascending(left, right));
   const routine: typeof common = [];
   const counts = new Map<string, number>();
-  while (common.length && routine.length < 10) {
+  while (common.length && routine.length < room('常用', pick.common)) {
     common.sort((left, right) => (counts.get(left.topic) ?? 0) - (counts.get(right.topic) ?? 0));
     const row = common.shift()!;
     counts.set(row.topic, (counts.get(row.topic) ?? 0) + 1);
     routine.push(row);
   }
+  const bands: [Band, typeof tagged, typeof tagged][] = [['低分', forced('低分'), low], ['常用', forced('常用'), routine], ['高分', forced('高分'), high]];
+  // More pinned questions than a band holds: drop the band's lowest-priority automatic picks, the largest band first.
+  let extra = bands.reduce((sum, [, must, auto]) => sum + must.length + auto.length, 0) - SIZE;
+  while (extra > 0) {
+    const [, , auto] = bands.filter(([, , auto]) => auto.length).sort((left, right) => right[2].length - left[2].length)[0] ?? [];
+    if (!auto) break;
+    auto.pop();
+    extra--;
+  }
+  // Pinned alone over SIZE (normalizePick prevents it): keep the lowest-scoring, as for any weak-first pick.
+  while (extra > 0) {
+    const [, must] = bands.filter(([, must]) => must.length).sort((left, right) => right[1].length - left[1].length)[0];
+    must.pop();
+    extra--;
+  }
+  // Five groups, each a slice of every band, so a part-run generation still covers the mix.
   const samples: Sample[] = [];
+  const lists = bands.map(([band, must, auto]) => ({ band, rows: [...must, ...auto] }));
   for (let group = 0; group < 5; group++) {
-    for (const row of low.slice(group * 7, group * 7 + 7)) samples.push({ ...row, band: '低分' });
-    for (const row of routine.slice(group * 2, group * 2 + 2)) samples.push({ ...row, band: '常用' });
-    if (high[group]) samples.push({ ...high[group], band: '高分' });
+    for (const { band, rows } of lists) {
+      const from = Math.round(group * rows.length / 5), to = Math.round((group + 1) * rows.length / 5);
+      for (const row of rows.slice(from, to)) samples.push({ ...row, band });
+    }
   }
   return samples;
 }

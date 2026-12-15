@@ -1,17 +1,19 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings } from '@/lib/db';
-import { candidates, FOCUS_SHARE, readFocus, readSeries, selectionKey, seriesOf } from '@/lib/focus';
+import { candidates, FOCUS_SHARE, readFocus, readPick, readSeries, selectionKey, seriesOf } from '@/lib/focus';
 import { armKey, compare, DROP_PAIRS, entries, LIVE, noise, PROMOTE_PAIRS, REWRITE_EVERY } from '@/lib/focus-series';
-import { complete, FOCUS_ARMS, SIZE, scenarioResults, summarize, wording, wordingResults } from '@/lib/focus-design';
+import { complete, FOCUS_ARMS, HIGH_FROM, LOW_BELOW, PICK_DAYS, SIZE, scenarioResults, summarize, wording, wordingResults, type FocusPick, type Sample } from '@/lib/focus-design';
 import { roundMode } from '@/lib/models';
 import { dailyWindow, focusBudget } from '@/lib/daily-rounds';
-import { changeFocus } from '../../actions';
+import { changeFocus, changeFocusPick } from '../../actions';
 import { fmt, ScoreTag } from '../../ui';
 
 const errors: Record<string, string> = {
   busy: '有一轮尚未结束，未修改状态。请等本轮完成后再试。',
   changed: '选题或运行状态已变化，请核对后再操作。',
+  pick_total: '低分、常用、高分三类题数加起来要等于 50。',
+  pick_days: '题源范围无效，请重新选择。',
   settings: '请先关闭模型出题，并保留至少 3 个实验名额。',
 };
 
@@ -25,6 +27,62 @@ function Control({ intent, expected, label }: { intent: string; expected: string
   </form>;
 }
 
+const dayLabel = (days: number | null) => days === null ? '自动（近 2 天，不够再 7 天、30 天）' : days >= 3650 ? '全部历史' : `近 ${days} 天`;
+
+function Pick({ intent, id, label }: { intent: string; id: string; label: string }) {
+  return <form action={changeFocusPick} style={{ display: 'inline' }}>
+    <input type="hidden" name="intent" value={intent} /><input type="hidden" name="id" value={id} />
+    <button type="submit" className="small">{label}</button>
+  </form>;
+}
+
+/** How the next series picks its questions, a preview of the 50, and the start button: no code change to swap questions. */
+function PickPanel({ pick, fresh, start }: { pick: FocusPick; fresh: Sample[]; start: number | null }) {
+  const picked = new Set(fresh.map(item => item.id));
+  const missing = pick.include.filter(id => !picked.has(id));
+  return <section className="card" id="pick">
+    <b>{start ? `开始第 ${start} 系列 · 选题` : '选题'}</b>
+    <p className="small">按设置从已完成双评的原题里选 50 题，每题按现役最近一次回答计分：低分是 {LOW_BELOW} 分以下、最低的优先；常用是 {LOW_BELOW}–{HIGH_FROM} 分的常见场景题，多轮优先、场景分散；高分是 {HIGH_FROM} 分以上，用来防退步。改设置、换题、加题都即时生效，只影响下一个系列。</p>
+    <form action={changeFocusPick} className="actions" style={{ alignItems: 'end', flexWrap: 'wrap' }}>
+      <input type="hidden" name="intent" value="counts" />
+      <label className="small">题源范围<br /><select name="days" defaultValue={pick.days === null ? 'auto' : String(pick.days)}>
+        <option value="auto">{dayLabel(null)}</option>
+        {PICK_DAYS.map(days => <option key={days} value={days}>{dayLabel(days)}</option>)}
+      </select></label>
+      <label className="small">低分<br /><input name="low" type="number" min={0} max={SIZE} defaultValue={pick.low} style={{ width: 70 }} /></label>
+      <label className="small">常用<br /><input name="common" type="number" min={0} max={SIZE} defaultValue={pick.common} style={{ width: 70 }} /></label>
+      <label className="small">高分<br /><input name="high" type="number" min={0} max={SIZE} defaultValue={pick.high} style={{ width: 70 }} /></label>
+      <button type="submit">保存选题设置</button>
+    </form>
+    <form action={changeFocusPick} className="actions" style={{ alignItems: 'end' }}>
+      <input type="hidden" name="intent" value="pin" />
+      <label className="small" style={{ flex: 1 }}>指定加入的题（题号或题目链接，空格或换行分隔，最多 {SIZE} 道）<br />
+        <textarea name="ids" rows={2} style={{ width: '100%' }} placeholder="例如 q-1a2b3c 或 https://…/questions/q-1a2b3c" /></label>
+      <button type="submit">加入</button>
+    </form>
+    {pick.include.length > 0 && <div className="small">已指定 {pick.include.length} 题：{pick.include.map(id => <span key={id}>
+      <Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link>{picked.has(id) ? '' : '（没有可用的双评原题回答，未选入）'} <Pick intent="unpin" id={id} label="移除" /> </span>)}</div>}
+    {pick.exclude.length > 0 && <details><summary className="small">已换掉 {pick.exclude.length} 题，不再选入</summary>
+      <div className="small">{pick.exclude.map(id => <span key={id}><Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link> <Pick intent="restore" id={id} label="恢复" /> </span>)}</div>
+      <Pick intent="restore_all" id="" label="全部恢复" />
+    </details>}
+    <div className="actions">
+      {start && (fresh.length === SIZE ? <Control intent="start" expected={selectionKey(fresh)} label={`用下面 50 题开始第 ${start} 系列`} />
+        : <span className="tag warn">{dayLabel(pick.days)}只凑到 {fresh.length} 道，放宽题源范围或调整数量后再开始</span>)}
+      <Pick intent="reset" id="" label="恢复默认选题" />
+    </div>
+    {missing.length > 0 && <p className="small muted">指定的题未选入时，多半是还没有双评完成的原题回答，可在题目页「现在再答一次」。</p>}
+    {fresh.length > 0 && <details open><summary className="small">预览这 {fresh.length} 题（低分 {fresh.filter(item => item.band === '低分').length} · 常用 {fresh.filter(item => item.band === '常用').length} · 高分 {fresh.filter(item => item.band === '高分').length}）</summary>
+      <table className="focus-list"><tbody>{fresh.map((item, position) => <tr key={item.id}>
+        <td><div className="small muted">{position + 1} · {item.band} · {item.topic} · {item.turns.length} 轮{pick.include.includes(item.id) ? ' · 指定' : ''}</div>
+          <Link href={`/questions/${encodeURIComponent(item.id)}`}>{item.turns.join(' → ')}</Link></td>
+        <td><Link href={`/rounds/${item.round_id}?reveal=1`}><ScoreTag value={item.score} /></Link></td>
+        <td><Pick intent="swap" id={item.id} label="换掉" /></td>
+      </tr>)}</tbody></table>
+    </details>}
+  </section>;
+}
+
 export default async function FocusPage({ searchParams }: { searchParams: Promise<{ generation?: string; series?: string; error?: string }> }) {
   const { generation, series: seriesParam, error } = await searchParams;
   const [current, settings, window] = await Promise.all([readFocus(), getSettings(), dailyWindow()]);
@@ -33,9 +91,10 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
   if ((generation || seriesParam) && !plan) notFound();
   const seriesNo = plan ? seriesOf(plan) : 1;
   const at = (value: number) => `/focus?series=${seriesNo}&generation=${value}`;
-  // A stopped series can be followed by a new one, picked from the latest two days of double-judged answers.
+  // A stopped series can be followed by a new one, picked by the stored pick (PickPanel) from double-judged answers.
   const restart = !!current && current.state === 'stopped' && current.id === plan?.id;
-  const fresh = !plan || restart ? await candidates() : [];
+  const pick = await readPick();
+  const fresh = !plan || restart ? await candidates(pick) : [];
   const samples = plan?.samples ?? fresh;
   const arms = plan?.arms ?? FOCUS_ARMS;
   const series = plan ? await readSeries(seriesNo) : [];
@@ -112,12 +171,8 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           <Control intent="stop" expected={plan.id} label="确认结束" /></details>}
       </>}
     </section>
-    {restart && <section className="card">
-      <b>开始第 {seriesNo + 1} 系列</b>
-      <p>从昨天至今天已完成双评的原题里重新选 50 题（35 低分、10 常用、5 高分），现役是要超过的对象，三个挑战方案跨代累计。</p>
-      {fresh.length === SIZE ? <Control intent="start" expected={selectionKey(fresh)} label={`开始第 ${seriesNo + 1} 系列`} />
-        : <span className="tag warn">近两天双评过的题不足 50 道（{fresh.length}），暂不能开始</span>}
-    </section>}
+    {(!plan || restart) && <PickPanel pick={pick} fresh={fresh} start={restart ? seriesNo + 1 : null} />}
+    {plan && !restart && !historical && <p className="small muted">要换题：先结束本系列，再在这里调整选题并开新系列，不需要改代码。也可以在题目页点「加入下个 50 题系列」。</p>}
     {plan && <>
       <h2>累计对比 <span className="small muted">第 {seriesNo} 系列至第 {plan.generation} 代 · 只计原题</span></h2>
       <p className="small muted">冠军：{reigns.at(-1)?.title ?? '现役（无注入）'}{reigns.length > 1 && ' · 历任：' + reigns.map(item => `第 ${item.generation} 代 ${item.title}`).join(' → ')}

@@ -3,7 +3,7 @@ import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, S
 import { acquire, getSettings, json, logEvent, newId, one, q, release } from './db';
 import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './daily-rounds';
 import { tick, runRound, type Question, type TickReport } from './engine';
-import { FOCUS_ARMS, SIZE, selectSamples, wording, type Arm, type Candidate, type Mark, type Observation, type Sample } from './focus-design';
+import { FOCUS_ARMS, normalizePick, SIZE, selectSamples, wording, type Arm, type Candidate, type FocusPick, type Mark, type Observation, type Sample } from './focus-design';
 import { learn, type LearningReceipts } from './focus-learn';
 import { ARM_SLOTS, armKey, entries, isRewriteGeneration, lineup, type Generation } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
@@ -29,19 +29,51 @@ const fingerprint = `md5(jsonb_build_array(qn.turns, qn.locale, qn.scenario, qn.
 const validJudges = `select count(*) from answer_scores s where s.answer_id = a.id and s.overall is not null
   and s.judge_model = any($2::text[]) and s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]`;
 
-export async function candidates() {
-  const rows = await q<Candidate>(
-    `select distinct on (qn.id) qn.id, qn.turns, qn.locale, qn.scenario, ${fingerprint} as fingerprint,
-       a.id answer_id, a.composite score, r.id round_id, r.created_at
-     from rounds r join questions qn on qn.id = r.question_id
-     join answers a on a.round_id = r.id and a.contestant_id = $3
-     where r.status = 'done' and r.data_mode = $1 and qn.status = 'active' and ${ORIGINAL_WORDING}
-       and not exists (select 1 from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is not null)
-       and r.created_at >= (((now() at time zone 'Asia/Shanghai')::date - 1)::timestamp at time zone 'Asia/Shanghai')
-       and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
-       and a.format_stats->>'rubric' = $4 and (${validJudges}) = 2
-     order by qn.id, r.created_at desc, r.id desc`, [roundMode(), JUDGE_MODELS, LIVE_ID, CONVERSATION_RUBRIC]);
-  return selectSamples(rows);
+/** Look-back windows tried in order when the pick names none, in days including today. */
+export const LOOKBACK_DAYS = [2, 7, 30] as const;
+const PICK_KEY = 'focus:pick';
+
+export async function readPick(): Promise<FocusPick> {
+  const row = await one<{ value: unknown }>('select value from settings where key = $1', [PICK_KEY]);
+  return normalizePick(row?.value);
+}
+
+export async function savePick(change: (pick: FocusPick) => Partial<FocusPick>) {
+  const current = await readPick();
+  const next = normalizePick({ ...current, ...change(current) });
+  await q(`insert into settings (key, value) values ($1, $2::jsonb) on conflict (key) do update set value = excluded.value`,
+    [PICK_KEY, json(next)]);
+  return next;
+}
+
+/**
+ * The questions a new series starts from (selectSamples with the stored pick), each scored by the latest double-judged
+ * answer of the live model to its original wording. Without a set window two days come first, so a new model's own
+ * answers are used when there are enough; older days only fill a pool that is too small. Pinned questions are looked
+ * up whatever their age.
+ */
+export async function candidates(given?: FocusPick) {
+  const pick = given ?? await readPick();
+  let samples: Sample[] = [];
+  for (const days of pick.days ? [pick.days] : LOOKBACK_DAYS) {
+    const rows = await q<Candidate>(
+      `select distinct on (qn.id) qn.id, qn.turns, qn.locale, qn.scenario, ${fingerprint} as fingerprint,
+         a.id answer_id, a.composite score, r.id round_id, r.created_at
+       from rounds r join questions qn on qn.id = r.question_id
+       join answers a on a.round_id = r.id and a.contestant_id = $3
+       where r.status = 'done' and r.data_mode = $1 and qn.status = 'active' and ${ORIGINAL_WORDING}
+         and not exists (select 1 from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is not null)
+         and (qn.id = any($6::text[])
+           or r.created_at >= (((now() at time zone 'Asia/Shanghai')::date - $5::int)::timestamp at time zone 'Asia/Shanghai'))
+         and not (qn.id = any($7::text[]))
+         and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
+         and a.format_stats->>'rubric' = $4 and (${validJudges}) = 2
+       order by qn.id, r.created_at desc, r.id desc`,
+      [roundMode(), JUDGE_MODELS, LIVE_ID, CONVERSATION_RUBRIC, days - 1, pick.include, pick.exclude]);
+    samples = selectSamples(rows, pick);
+    if (samples.length === SIZE) break;
+  }
+  return samples;
 }
 
 export function selectionKey(samples: Sample[]) {
