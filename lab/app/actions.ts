@@ -9,7 +9,7 @@ import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { refreshToday } from '@/lib/daily-rounds';
 import { controlFocus, dispatchRound, savePick } from '@/lib/focus';
-import { DEFAULT_PICK, SIZE } from '@/lib/focus-design';
+import { DEFAULT_PICK, PICK_DAYS, SIZE } from '@/lib/focus-design';
 import { evolve, generateQuestions, pickJudges } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
@@ -59,7 +59,7 @@ export async function changeFocus(form: FormData) {
 
 /** Question ids from pasted text: bare ids or Lab links such as /questions/<id>, separated by spaces, commas or lines. */
 const questionIds = (value: string) => value.split(/[\s,，、]+/).map(token => {
-  const link = token.match(/\/(?:questions|focus)\/([^/?#]+)/);
+  const link = token.match(/\/questions\/([^/?#]+)/);
   try { return decodeURIComponent(link ? link[1] : token); } catch { return ''; }
 }).filter(id => /^[\w.:-]{1,120}$/.test(id) && !/^https?:/.test(id));
 
@@ -77,6 +77,10 @@ export async function changeFocusPick(form: FormData) {
         return {};
       }
       const days = text(form, 'days');
+      if (days !== 'auto' && !(PICK_DAYS as readonly number[]).includes(Number(days))) {
+        error = 'pick_days';
+        return {};
+      }
       return { low, common, high, days: days === 'auto' ? null : Number(days) };
     }
     if (intent === 'swap' && id) return { exclude: [...pick.exclude, id], include: pick.include.filter(item => item !== id) };

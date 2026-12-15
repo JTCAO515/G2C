@@ -73,4 +73,7 @@ test('the stored pick sets the mix, swaps questions out and pins questions in, a
     { ...DEFAULT_PICK, include: ['a'], exclude: ['b'] });
   assert.deepEqual(normalizePick({ low: 50, common: 0, high: 0, days: 30 }), { ...DEFAULT_PICK, low: 50, common: 0, high: 0, days: 30 });
   assert.deepEqual(normalizePick('nonsense'), DEFAULT_PICK);
+  const flood = Array.from({ length: 60 }, (_, index) => 'p' + index);
+  assert.deepEqual(normalizePick({ include: flood }).include, flood.slice(10));
+  assert.equal(selectSamples(candidates, { ...DEFAULT_PICK, include: candidates.slice(0, 60).map(item => item.id) }).length, 50);
 });

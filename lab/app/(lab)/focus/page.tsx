@@ -13,6 +13,7 @@ const errors: Record<string, string> = {
   busy: '有一轮尚未结束，未修改状态。请等本轮完成后再试。',
   changed: '选题或运行状态已变化，请核对后再操作。',
   pick_total: '低分、常用、高分三类题数加起来要等于 50。',
+  pick_days: '题源范围无效，请重新选择。',
   settings: '请先关闭模型出题，并保留至少 3 个实验名额。',
 };
 
@@ -55,14 +56,14 @@ function PickPanel({ pick, fresh, start }: { pick: FocusPick; fresh: Sample[]; s
     </form>
     <form action={changeFocusPick} className="actions" style={{ alignItems: 'end' }}>
       <input type="hidden" name="intent" value="pin" />
-      <label className="small" style={{ flex: 1 }}>指定加入的题（题号或题目链接，空格或换行分隔）<br />
+      <label className="small" style={{ flex: 1 }}>指定加入的题（题号或题目链接，空格或换行分隔，最多 {SIZE} 道）<br />
         <textarea name="ids" rows={2} style={{ width: '100%' }} placeholder="例如 q-1a2b3c 或 https://…/questions/q-1a2b3c" /></label>
       <button type="submit">加入</button>
     </form>
-    {pick.include.length > 0 && <p className="small">已指定 {pick.include.length} 题：{pick.include.map(id => <span key={id}>
-      <Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link>{picked.has(id) ? '' : '（没有可用的双评原题回答，未选入）'} <Pick intent="unpin" id={id} label="移除" /> </span>)}</p>}
+    {pick.include.length > 0 && <div className="small">已指定 {pick.include.length} 题：{pick.include.map(id => <span key={id}>
+      <Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link>{picked.has(id) ? '' : '（没有可用的双评原题回答，未选入）'} <Pick intent="unpin" id={id} label="移除" /> </span>)}</div>}
     {pick.exclude.length > 0 && <details><summary className="small">已换掉 {pick.exclude.length} 题，不再选入</summary>
-      <p className="small">{pick.exclude.map(id => <span key={id}><Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link> <Pick intent="restore" id={id} label="恢复" /> </span>)}</p>
+      <div className="small">{pick.exclude.map(id => <span key={id}><Link href={`/questions/${encodeURIComponent(id)}`}>{id}</Link> <Pick intent="restore" id={id} label="恢复" /> </span>)}</div>
       <Pick intent="restore_all" id="" label="全部恢复" />
     </details>}
     <div className="actions">

@@ -57,13 +57,14 @@ const MAX_LISTED = 200;
 export function normalizePick(value: unknown): FocusPick {
   const raw = (value && typeof value === 'object' ? value : {}) as Partial<Record<keyof FocusPick, unknown>>;
   const count = (input: unknown, fallback: number) => Number.isInteger(input) && (input as number) >= 0 && (input as number) <= SIZE ? input as number : fallback;
-  const ids = (input: unknown) => Array.isArray(input)
-    ? [...new Set(input.filter((id): id is string => typeof id === 'string' && /^[\w.:-]{1,120}$/.test(id)))].slice(0, MAX_LISTED) : [];
+  // Newest kept: at most SIZE pinned (more could never fit) and MAX_LISTED swapped out.
+  const ids = (input: unknown, limit: number) => Array.isArray(input)
+    ? [...new Set(input.filter((id): id is string => typeof id === 'string' && /^[\w.:-]{1,120}$/.test(id)))].slice(-limit) : [];
   let low = count(raw.low, DEFAULT_PICK.low), common = count(raw.common, DEFAULT_PICK.common), high = count(raw.high, DEFAULT_PICK.high);
   if (low + common + high !== SIZE) ({ low, common, high } = DEFAULT_PICK);
   const days = PICK_DAYS.includes(raw.days as typeof PICK_DAYS[number]) ? raw.days as number : null;
-  const exclude = ids(raw.exclude);
-  return { days, low, common, high, include: ids(raw.include).filter(id => !exclude.includes(id)), exclude };
+  const exclude = ids(raw.exclude, MAX_LISTED);
+  return { days, low, common, high, include: ids(raw.include, SIZE).filter(id => !exclude.includes(id)), exclude };
 }
 
 export const bandOf = (score: number): Band => score < LOW_BELOW ? '低分' : score >= HIGH_FROM ? '高分' : '常用';
@@ -105,6 +106,12 @@ export function selectSamples(candidates: Candidate[], pick: FocusPick = DEFAULT
     const [, , auto] = bands.filter(([, , auto]) => auto.length).sort((left, right) => right[2].length - left[2].length)[0] ?? [];
     if (!auto) break;
     auto.pop();
+    extra--;
+  }
+  // Pinned alone over SIZE (normalizePick prevents it): keep the lowest-scoring, as for any weak-first pick.
+  while (extra > 0) {
+    const [, must] = bands.filter(([, must]) => must.length).sort((left, right) => right[1].length - left[1].length)[0];
+    must.pop();
     extra--;
   }
   // Five groups, each a slice of every band, so a part-run generation still covers the mix.
