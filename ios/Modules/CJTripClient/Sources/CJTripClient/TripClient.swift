@@ -96,15 +96,20 @@ import OpenAPIRuntime
     func capture(_ binding: TripBinding) throws -> UUID {
         let token = generation; try check(binding, token); return token
     }
-    func api(_ binding: TripBinding, _ token: UUID,
-             original: TripPending? = nil, detailCapture: TripDetailResponseCapture? = nil,
-             detailSource: UUID? = nil) async throws -> Client {
+    func validatedBearer(_ binding: TripBinding, _ token: UUID) async throws -> String {
         try check(binding, token)
         let bearer: String?
         do { bearer = try await credentials(binding) }
         catch { try check(binding, token); throw TripFailure.unconfigured }
         try check(binding, token)
         guard let bearer, !bearer.isEmpty, bearer.utf8.allSatisfy({ $0 > 32 && $0 < 127 }) else { throw TripFailure.unconfigured }
+        return bearer
+    }
+
+    func api(_ binding: TripBinding, _ token: UUID,
+             original: TripPending? = nil, detailCapture: TripDetailResponseCapture? = nil,
+             detailSource: UUID? = nil) async throws -> Client {
+        let bearer = try await validatedBearer(binding, token)
         return Client(serverURL: endpoint.url, configuration: .memory,
                       transport: TripTransport(underlying: transport, endpoint: endpoint, bearer: bearer, writes: writesEnabled, detailCapture: detailCapture,
                         validate: { [self] isWrite in
