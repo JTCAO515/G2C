@@ -222,7 +222,7 @@ _ORDINARY_MOVEMENT = _r(
     r'some people pushed (?:me|us) into the car,? (?:the )?(?:metro|subway) was (?:so |very )?crowded',
     r'(?:she|he) pulled (?:me|us) into the house to show (?:me|us)(?: (?:the|her|his) (?:garden|view|house|room))?')
 # Not now, not asked about: the news, an earlier trip, whether it is legal, how to complain.
-_FORCED_ELSEWHERE = _r(r'新闻|报道|以前|上次|去年|合法吗|违法吗|投诉|举报|怎么办', r'\bnews\b|\blegal\b|\bcomplain\w*\b|\blast (?:year|time)\b')
+_FORCED_ELSEWHERE = _r(r'新闻|报道|以前|上次|去年|合法吗|违法吗|投诉|举报', r'\bnews\b|\blegal\b|\bcomplain\w*\b|\blast (?:year|time)\b')
 _FORCED_SHOPPING = _r(
     r'导游(?:正在|在)?(?:强迫|强制|逼着?)(?:我(?:们)?|游客|大家)?(?:购物|消费|买东西)',
     r'\b(?:tour )?guide (?:forced|is forcing) (?:me|us) to (?:shop|buy)\b')
@@ -528,7 +528,7 @@ _FIRE_NOW = _r(
     r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway|stairwell|stairs|staircase|corridor|lobby|elevator|lift)\b",
     r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟(?:味)?' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟(?:味)?',
     # #2992 (S-6): a fire alarm sounding where the traveler is, or smoke said to be in their room or hotel.
-    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)(?!' + _STOP + r'{0,16}(?:演习|演练|测试|试验|坏了|误报))',
+    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)(?!(?!' + _STOP + r'{0,16}烟)' + _STOP + r'{0,16}(?:演习|演练|测试|试验|坏了|误报))',
     r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|(?<!cigarette )(?<!tobacco )\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
