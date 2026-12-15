@@ -110,7 +110,11 @@ struct LioTripCanvasView: View {
     @State private var arrivalCard: LioArrivalStampCardData?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var mode: Mode = .timeline
+    @Environment(\.lioSavedPlans) private var savedPlans
+    @State private var replacing: LioTripCanvasModel.PlaceForm?
+    @State private var replacementProblem: String?
     @State private var editing: LioTripCanvas.Point?
+    @State private var editGeneration: UUID?
     @State private var adding: LioTripCanvasModel.StopDraft?
     @State private var editingTime: LioTripCanvasModel.TimeDraft?
     @State private var scrollTarget: String?
@@ -122,6 +126,14 @@ struct LioTripCanvasView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var canvas: LioTripCanvas { model.canvas }
+    // #2136 B: keep the entry closed until the combined driver-card checks pass.
+    private var replacementSource: LioSavedPlansModel? {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--lio-template-replacement-acceptance") { return savedPlans }
+        #endif
+        return nil
+    }
+
     private var hasRedesignRows: Bool { LioRedesignFlags.current[.placeImages] }
     private var activePassport: LioPassportStamps? {
         guard LioRedesignFlags.current[.passport], let passportStore, passportStore.current else { return nil }
@@ -204,8 +216,23 @@ struct LioTripCanvasView: View {
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .safeAreaInset(edge: .bottom) { undoBar }
+        .sheet(item: $replacing) { form in
+            LioTemplatePlaceSheet(language: language, model: model, form: form)
+        }
+        .alert(language.text("Place change", "更换地点"), isPresented: Binding(
+            get: { replacementProblem != nil }, set: { if !$0 { replacementProblem = nil } }
+        )) {
+            Button(language.text("OK", "好")) {}
+        } message: {
+            if let replacementProblem { Text(replacementProblem) }
+        }
         .sheet(item: $editing) { point in
-            LioTripCanvasEditSheet(language: language, point: point) { name, time in
+            let generation = editGeneration
+            LioTripCanvasEditSheet(language: language, point: point, template: canvas.source == .template) { name, time in
+                guard generation == model.templateGeneration else {
+                    replacementProblem = language.text("The trip changed. Check the place before editing.", "行程有变化，请核对地点后重新修改。")
+                    return
+                }
                 model.edit(point.id, name: name, in: language, time: time)
             }
         }
@@ -646,8 +673,18 @@ struct LioTripCanvasView: View {
                     Label(language.text("Move to Want to go", "移到想去"), systemImage: "heart")
                 }
             }
-            Button { editing = point } label: {
-                Label(language.text("Edit", "修改"), systemImage: "pencil")
+            if case .day = position, let source = replacementSource, model.canReplace(point, using: source) {
+                Button { replacing = model.placeForm(for: point, using: source) } label: {
+                    Label(language.text("Replace place", "更换地点"), systemImage: "arrow.triangle.2.circlepath")
+                }
+                .accessibilityIdentifier("lio.trip-canvas.replace")
+            }
+            Button {
+                editGeneration = model.templateGeneration
+                editing = point
+            } label: {
+                Label(canvas.source == .template ? language.text("Edit display name or time", "改显示名或时段")
+                      : language.text("Edit", "修改"), systemImage: "pencil")
             }
             Button(role: .destructive) { model.remove(point.id) } label: {
                 Label(language.text("Delete", "删除"), systemImage: "trash")
@@ -675,7 +712,28 @@ struct LioTripCanvasView: View {
     // MARK: - Undo
 
     @ViewBuilder private var undoBar: some View {
-        if let notice = model.notice, model.canUndo {
+        if let review = model.placeUndo, let source = replacementSource {
+            VStack(alignment: .leading) {
+                Text(language.text("Replaced with ", "已更换为") + review.change.after.place.displayName(language))
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    Button(language.text("Undo replacement", "撤销换地点")) {
+                        do { try model.undoReplacement(using: source) }
+                        catch { replacementProblem = replacementFailure(error, language) }
+                    }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.replace.undo")
+                    Spacer()
+                    Button(language.text("Dismiss", "关闭")) { model.dismissReplacement() }
+                }
+                .frame(minHeight: 44)
+            }
+            .padding(LioTheme.Spacing.sm)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.replace.undo-bar")
+        } else if let notice = model.notice, model.canUndo {
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
                 : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
@@ -721,6 +779,143 @@ private extension View {
         }
     }
 }
+
+/// Only an explicit selection carries a checked place. Typed text never grants navigation.
+private struct LioTemplatePlaceSheet: View {
+    let language: LioLanguage
+    let model: LioTripCanvasModel
+    let form: LioTripCanvasModel.PlaceForm
+    @Environment(\.lioSavedPlans) private var source
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var review: LioTripCanvasModel.PlaceReview?
+    @State private var problem: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let problem {
+                    Text(problem).accessibilityIdentifier("lio.replace.problem")
+                }
+                if let review {
+                    comparison(review)
+                } else {
+                    choices
+                }
+            }
+            .navigationTitle(language.text("Replace place", "更换地点"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Cancel", "取消")) { dismiss() }
+                        .accessibilityIdentifier("lio.replace.cancel")
+                }
+            }
+        }
+        .onDisappear {
+            review?.cancel()
+            model.closePlaceForm(form)
+        }
+    }
+
+    @ViewBuilder private var choices: some View {
+        Section(language.text("Replace", "当前地点")) {
+            Text(form.point.name(language))
+            TextField(language.text("Search or type a place", "搜索或输入地点"), text: $query)
+                .accessibilityIdentifier("lio.replace.search")
+            if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Button(language.text("Use text only · no navigation", "仅使用文字 · 不可导航")) {
+                    prepare(.name(query))
+                }
+                .accessibilityIdentifier("lio.replace.typed")
+            }
+        }
+        ForEach(LioRoadbookTemplates.all(language), id: \.id) { route in
+            Section(route.coverTitle(language)) {
+                ForEach(route.itinerary.days.flatMap(\.stops).filter(matches), id: \.id) { stop in
+                    Button { prepare(.templateStop(stop.id)) } label: {
+                        VStack(alignment: .leading) {
+                            Text(stop.place.displayName(language))
+                            if let address = stop.place.driverAddress {
+                                Text(address).font(.footnote).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .accessibilityIdentifier("lio.replace.choice.\(stop.id)")
+                }
+            }
+        }
+    }
+
+    private func matches(_ stop: LioRichItinerary.Stop) -> Bool {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return stop.place.mapPoint != nil && (text.isEmpty || stop.place.nameZH.localizedCaseInsensitiveContains(text)
+            || stop.place.nameEN.localizedCaseInsensitiveContains(text))
+    }
+
+    private func prepare(_ destination: LioSavedPlansModel.Destination) {
+        guard let source, let proposal = model.preview(form, destination: destination, using: source) else {
+            problem = language.text("Check the saved trip or choose a different place.", "请核对已保存行程，或选择其他地点。")
+            return
+        }
+        problem = nil
+        review = proposal
+    }
+
+    @ViewBuilder private func comparison(_ proposal: LioTripCanvasModel.PlaceReview) -> some View {
+        place(proposal.change.before.place, title: language.text("Before", "更换前"), id: "before")
+        place(proposal.change.after.place, title: language.text("After", "更换后"), id: "after")
+        Section {
+            if let time = form.point.time {
+                Text(language.text("Time on your timeline: \(time)", "画布时段：\(time)"))
+            }
+            Text(language.text("Your saved trip, map, roadbook and taxi choices will use this place. Old directions and tips for this stop will be removed. No rides or bookings will change.",
+                               "本机行程、地图、路书和打车列表将改用新地点。旧地点的相邻路线和提示会移除。不会叫车或改订单。"))
+            Button(language.text("Confirm replacement", "确认更换")) {
+                guard let source else { return }
+                do {
+                    try model.confirm(proposal, using: source)
+                    review = nil
+                    dismiss()
+                } catch {
+                    review = nil
+                    problem = replacementFailure(error, language)
+                }
+            }
+            .disabled(source?.writable != true)
+            .accessibilityIdentifier("lio.replace.confirm")
+            Button(language.text("Choose again", "重新选择")) {
+                proposal.cancel()
+                review = nil
+            }
+        }
+    }
+
+    private func place(_ place: LioRichItinerary.Place, title: String, id: String) -> some View {
+        Section(title) {
+            Text(place.displayName(language)).accessibilityIdentifier("lio.replace.\(id)")
+            if let address = place.driverAddress, place.mapPoint != nil {
+                Text(address)
+            } else {
+                Text(language.text("Unverified · no navigation or taxi destination", "位置未经确认 · 不可导航或用作打车目的地"))
+                    .accessibilityIdentifier("lio.replace.unverified")
+            }
+        }
+    }
+}
+
+private func replacementFailure(_ error: Error, _ language: LioLanguage) -> String {
+    switch error {
+    case LioSavedPlansModel.PlaceChangeError.readBackRequired:
+        language.text("Save unconfirmed. Reopen the saved trip to check before editing again.",
+                      "保存结果未确认。请重新打开已保存行程核对后再操作。")
+    case LioSavedPlansModel.PlaceChangeError.changed, is CancellationError:
+        language.text("Trip changed. Reopen the saved trip to review it.", "行程已变化，请重新打开已保存行程核对。")
+    default:
+        language.text("Could not update this trip. Check the saved trip.", "未能更新，请核对已保存行程。")
+    }
+}
+
 
 private struct LioTripCanvasTimeSheet: View {
     let language: LioLanguage
@@ -888,15 +1083,17 @@ private struct LioTripCanvasAddStopSheet: View {
 private struct LioTripCanvasEditSheet: View {
     let language: LioLanguage
     let point: LioTripCanvas.Point
+    let template: Bool
     /// What the traveller changed: the name, and the time (a time cleared is `.some(nil)`); nil for what they left alone.
     let save: (String?, String??) -> Void
     @State private var name: String
     @State private var time: String
     @Environment(\.dismiss) private var dismiss
 
-    init(language: LioLanguage, point: LioTripCanvas.Point, save: @escaping (String?, String??) -> Void) {
+    init(language: LioLanguage, point: LioTripCanvas.Point, template: Bool, save: @escaping (String?, String??) -> Void) {
         self.language = language
         self.point = point
+        self.template = template
         self.save = save
         _name = State(initialValue: point.name(language))
         _time = State(initialValue: point.time ?? "")
@@ -917,7 +1114,7 @@ private struct LioTripCanvasEditSheet: View {
                 .lioRow()
             }
             .lioPage()
-            .navigationTitle(language.text("Edit place", "修改地点"))
+            .navigationTitle(template ? language.text("Display name and time", "显示名和时段") : language.text("Edit place", "修改地点"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
