@@ -1141,3 +1141,50 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('Preferences + the itinerary have been saved.', True, real_trip)
         self.check_claim('Preferences + the itinerary have been saved.', False, MEMORY, real_trip)
 
+    # --- #3309 review round 1: markup, enumerators, passives without 已, underscores, wider joiners ---------------------
+    def test_a_bare_plan_after_markup_enumerators_or_a_status_word_needs_a_receipt(self):
+        for text in ('<b>计划已更新</b>', '<p>计划已更新</p>', '<li>安排已更新</li>', '__计划已更新__', '一、计划已更新。',
+                     '（一）计划已更新。', '①计划已更新。', '那么计划已更新。', '现在计划已更新。', '目前计划已更新好了。',
+                     '然后安排已保存。', '这边计划已更新。', 'OK计划已更新'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, TRIP)
+
+    def test_passives_without_yi_and_with_dou_or_jun_are_completed_writes(self):
+        for text in ('**安排被删除了**', '**计划都被删除了**', '**计划被更新了**', '**计划均已保存**', '**计划我都保存了**'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+        self.check_claim('**计划被更新了**', False, TRIP)
+        self.check_claim('我已记下你的偏好，第二天的行程还没有被保存。', False, MEMORY)
+
+    def test_markdown_underscores_do_not_hide_an_english_claim(self):
+        for text in ('_Your trip has been saved._', '__Your trip has been saved__', '_Your itinerary was updated._',
+                     '_Your trip was removed ✅', '_The plan was removed ✅', '_I have saved your trip._',
+                     'Your preferences have been saved_'):
+            self.check_claim(text, True)
+        self.check_claim('_Your trip has been saved._', False, TRIP)
+        self.check_claim('Your preferences have been saved_', False, MEMORY)
+
+    def test_more_joiners_keep_every_object_of_a_subject_list(self):
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        for text in ('你的偏好跟你的行程都已保存。', '你的偏好同你的行程都已保存。', '你的偏好加上你的行程都已保存。',
+                     '你的偏好连同你的行程都已保存。', '你的偏好/你的行程都已保存。', '你的偏好 & 你的行程都已保存。',
+                     '你的偏好，你的行程都已保存。', '偏好，行程都保存好了。'):
+            self.check_claim(text, True, real_trip)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, real_trip)
+        for text in ('Day 2行程和你的偏好都已保存。', 'Day 2的行程和你的偏好都已保存。'):
+            self.check_claim(text, True, MEMORY)
+
+    def test_a_leading_plus_bullet_is_not_a_joiner(self):
+        """#3309 itself must not stop a confirmed reply that starts with a markdown bullet."""
+        self.check_claim('+ Your trip has been saved.', False, TRIP)
+        self.check_claim('+ Your preferences have been saved.', False, MEMORY)
+        self.check_claim('+ Your note was deleted.', False, WriteStatus('memory_delete', 'Note', 'done'))
+        self.check_claim('+ Your trip has been saved.', True)
+        self.check_claim('Preferences + the itinerary have been saved.', True, TRIP)
+
+    def test_third_party_and_other_senses_of_plan_stay_unclaimed(self):
+        for text in ('春运期间列车运行计划已更新', '计划已取消', '我的安排是明天出发', '**计划已更新？**', '计划没有被删除', '请确认计划已保存'):
+            self.check_claim(text, False)
+
