@@ -485,6 +485,10 @@ _ZH_BARE_SUBJECT = re.compile(
     rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*)')
 
 
+# A guess in front of the first person ("可能我已经保存了你的行程") still reports a write Lio says it made; the traveler would
+# take it at its word. Only a guess about a thing ("可能偏好已保存") is excused.
+_ZH_GUESS_WORDS = ('也许', '或许', '大概', '说不定', '可能', '应该', '我猜', '好像', '未必')
+_GUESS_THEN_ME = re.compile(rf'(?:{_alt(_ZH_GUESS_WORDS)})\s*(?:我们?|Lio)\s*$')
 _EMPHATIC_END = re.compile(r'[嘛么啦呀][!！。.\s]*$')
 
 
@@ -513,7 +517,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             before = _lead_in(sentence, match.start())
             rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
             active = re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0])
-            if (_exempt(before, subject_inside=not active) and not _EMPHATIC_END.search(rest)) or _ASKING.search(rest) or \
+            if (_exempt(before, subject_inside=not active) and not _EMPHATIC_END.search(rest)
+                    and not _GUESS_THEN_ME.search(before)) or _ASKING.search(rest) or \
                     _CONDITIONAL_TAIL.match(sentence[match.end():]):
                 continue
             after = _ANY_DONE.search(rest)
@@ -560,7 +565,8 @@ def _unbacked(sentence, done, trip_labels):
             done_at = re.search(r'已', subject)
             subject = subject[:done_at.start()] if done_at else subject
             bare = not noun or not _CJK.search(before + prefix) or bool(_ZH_BARE_SUBJECT.fullmatch(subject)) or subject == ''
-            if _exempt(before, prefix) and bare and not _EMPHATIC_END.search(_CLAUSE_BREAK.split(rest, 1)[0]) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
+            if _exempt(before, prefix) and bare and not _EMPHATIC_END.search(_CLAUSE_BREAK.split(rest, 1)[0]) and \
+                    not (re.match(r'(?:我们?|Lio)', match[0]) and _GUESS_THEN_ME.search(before + match[0][:1])) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
                     not (noun and re.search(r'我', match[0][noun.end():])):
                 first = _ANY_DONE.search(match[0])
                 covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))

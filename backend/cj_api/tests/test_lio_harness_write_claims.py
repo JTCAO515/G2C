@@ -1023,3 +1023,21 @@ class WriteClaims(unittest.TestCase):
         for text in ('并不是偏好已保存。', '你的行程不是已保存吗？', '你的行程已保存了吗？'):
             self.check_claim(text, False)
 
+    def test_a_guess_before_the_first_person_is_still_a_claim(self):
+        """Stop point 6 (approved): "可能我已经保存了你的行程" has Lio say it made a write; main stopped it and so does this."""
+        from cj_api.lio_harness import checks
+        self.assertEqual(checks._ZH_GUESS_WORDS, ('也许', '或许', '大概', '说不定', '可能', '应该', '我猜', '好像', '未必'))
+        day = WriteStatus('trip_save', '第二天', 'done')
+        for text in ('可能我已经保存了你的行程。', '应该我已经保存了你的第二天行程。', '大概我们已经保存了行程。',
+                     '好像Lio已经保存了你的行程。', '也许我已经更新了你的行程。', '说不定我已经删除了你的备注。',
+                     '那可能我已经保存了你的行程。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day one', 'failed'))
+        self.check_claim('可能我已经保存了你的行程。', False, TRIP)
+        self.check_claim('应该我已经保存了你的第二天行程。', False, day)
+        self.check_claim('我猜我已记下了你的偏好。', True)
+        self.check_claim('我猜我已记下了你的偏好。', False, MEMORY)
+        # A guess about a thing, not about what Lio did, stays excused (main's own assertion).
+        for text in ('可能偏好已保存。', '可能你的行程已保存。', '应该偏好和行程都已保存。', '我猜你的行程已保存。', '也许偏好已保存。'):
+            self.check_claim(text, False)
+
