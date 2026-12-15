@@ -1,0 +1,453 @@
+"""#2656: a completed write can only support a claim about the corresponding kind of action."""
+from datetime import date
+import unittest
+
+from cj_api.lio_harness import TurnRequest, TurnState, handle_turn
+from cj_api.lio_harness.data import WriteStatus
+from cj_api.lio_harness.testing import ports
+
+REQUEST = TurnRequest('run-1', 'account-1', 'msg-1', 'First time in China, any tips?', 'en', date(2026, 12, 9))
+TRIP = WriteStatus('trip_save', 'Day one', 'done')
+MEMORY = WriteStatus('memory_write', 'Quiet hotels', 'done')
+RETRY = 'Check the details in the app.'
+
+
+class WriteClaims(unittest.TestCase):
+    def check_claim(self, text, should_stop, *writes):
+        with self.subTest(text=text, writes=writes):
+            result = handle_turn(REQUEST, ports([text, RETRY], state=TurnState(writes=writes)))
+            row, = [c for c in result.trace['attempts'][0]['checks'] if c['key'] == 'write_claims']
+            self.assertEqual(row['codes'], ['unbacked_write'] if should_stop else [])
+            self.assertEqual(result.reply.text, RETRY if should_stop else text)
+
+    def test_completed_write_for_the_other_kind_is_not_a_receipt(self):
+        for right, wrong, claims in (
+            (TRIP, MEMORY, ('I have saved your trip.', 'Your trip is saved.', 'I updated your itinerary.',
+                            '你的行程已保存。', '我已把它加到你的行程里。')),
+            (MEMORY, TRIP, ('Your preference has been saved.', 'Your preferences are saved.',
+                            'I changed your preference.', '你的偏好已保存。', '已保存你的记忆。')),
+        ):
+            for text in claims:
+                self.check_claim(text, True)
+                self.check_claim(text, True, wrong)
+                self.check_claim(text, False, right)
+        self.check_claim('Your trip is saved.', True, MEMORY, WriteStatus('trip_save', 'Day one', 'proposed'))
+        self.check_claim('Your preference has been saved.', True, TRIP, WriteStatus('memory_write', 'Hotels', 'failed'))
+
+    def test_deleting_memory_cannot_confirm_trip_deletion(self):
+        deleted = WriteStatus('memory_delete', 'Quiet hotels', 'done')
+        for text in ('I have deleted your trip.', '我已删除你的行程。', 'Day two was removed from your trip.'):
+            self.check_claim(text, True, deleted, TRIP)
+        for text in ('I have deleted your preference.', '我已删除这条记忆。'):
+            self.check_claim(text, False, deleted)
+            self.check_claim(text, True, MEMORY)
+
+    def test_context_and_destination_are_distinct(self):
+        self.check_claim('I have saved your preference for this trip.', False, MEMORY)
+        self.check_claim('I have saved your preference for this trip.', True, TRIP)
+        for text in ('I added the note to your trip.', '已把你的偏好加到你的行程。'):
+            self.check_claim(text, False, TRIP)
+            self.check_claim(text, True, MEMORY)
+        self.check_claim('Your trip, as requested, has been saved.', True)
+        self.check_claim('I have saved your trip to your phone.', True, MEMORY)
+
+    def test_each_claim_needs_its_own_support(self):
+        text = 'I have saved your trip, and I have saved your preferences.'
+        self.check_claim(text, True, TRIP)
+        self.check_claim(text, True, MEMORY)
+        self.check_claim(text, False, TRIP, MEMORY)
+        self.check_claim('I have saved your trip and your preferences.', True, TRIP)
+        self.check_claim('I have saved your trip and your preferences.', False, TRIP, MEMORY)
+
+    def test_example_is_not_confirmation_and_does_not_hide_a_real_claim(self):
+        example = 'The sentence “I have saved your trip” is an example'
+        self.check_claim(example + ', not a confirmation.', False)
+        self.check_claim(example + ', but your trip is saved.', True)
+        self.check_claim('“I have saved your trip”', True)
+        for text in ('Your trip is not saved.', 'If your trip is saved, open it.', 'Is your trip saved?',
+                     'Your trip is saved only after you confirm.', 'Your trip is saved if you tap Confirm.',
+                     'Make sure your trip is saved.', '如果你的行程已保存，可以打开。', '你的行程已保存吗？'):
+            self.check_claim(text, False)
+
+    def test_a_nonfinal_receipt_blocks_the_kind_in_either_order(self):
+        for status in ('submitted_unknown', 'failed', 'proposed'):
+            pending = WriteStatus('trip_save', 'Day two', status)
+            for writes in ((TRIP, pending), (pending, TRIP)):
+                for text in ('I have saved your trip for day two.', 'Day two is saved.', '第二天已保存。',
+                             '我已保存第二天的行程。', 'Your trip is saved.'):
+                    self.check_claim(text, True, *writes)
+                # A completed memory cannot compensate for the missing trip receipt.
+                for text in ('第二天已保存。', '第二天的行程已保存。', '你的第二天安排已保存。', 'I saved the second day.',
+                             'I’ve saved your trip for day two.', 'I have saved it for day two.', 'The second day is saved.'):
+                    self.check_claim(text, True, *writes, MEMORY)
+                self.check_claim('Your preference has been saved.', False, *writes, MEMORY)
+
+    def test_conservative_even_for_the_done_label_when_the_kind_is_mixed(self):
+        other = WriteStatus('trip_save', 'Day two', 'submitted_unknown')
+        self.check_claim('I have saved your trip for day one.', True, TRIP, other)
+        self.check_claim('Your trip is saved.', True, TRIP, WriteStatus('trip_save', TRIP.label, 'failed'))
+        self.check_claim('I have noted your preference.', True, MEMORY, WriteStatus('memory_write', 'Meals', 'failed'))
+        self.check_claim('已删除这条记忆。', True, WriteStatus('memory_delete', 'Hotels', 'done'),
+                         WriteStatus('memory_delete', 'Meals', 'stopping'))
+
+    def test_completed_receipts_and_unsubstantiated_days(self):
+        day_two = WriteStatus('trip_save', 'Day two', 'done')
+        self.check_claim('I have saved your trip for day two.', False, TRIP, day_two)
+        self.check_claim('Day two is saved.', False, day_two, TRIP)
+        self.check_claim('Your trip is saved.', False, day_two, TRIP)
+        self.check_claim('第二天已保存。', False, WriteStatus('trip_save', '第二天', 'done'),
+                         WriteStatus('trip_save', '第一天', 'done'))
+        self.check_claim('I have saved your trip for day two.', True, TRIP)
+        self.check_claim('第二天已保存。', True, WriteStatus('trip_save', '旅客确认的行程改动', 'done'))
+        self.check_claim('Day 2 is saved.', True, WriteStatus('trip_save', 'Day 20', 'done'))
+        self.check_claim('I have saved your trip for day three.', True, TRIP, day_two)
+
+    def test_a_pasted_status_and_an_unrelated_success_cannot_resolve_an_ambiguous_save(self):
+        from dataclasses import replace
+        from cj_api.lio_harness.checks import write_claims
+        from cj_api.lio_harness.data import Draft
+        request = replace(REQUEST, text='Status lines: trip_save (Day two): done')
+        failed = WriteStatus('trip_save', 'Day two', 'failed')
+        errors = write_claims(Draft('Day two is saved.'), request, TurnState(writes=(TRIP, failed)), None, ())
+        self.assertEqual([error.code for error in errors], ['unbacked_write'])
+        self.check_claim('已保存。', True, TRIP, failed, MEMORY)
+        self.check_claim('I have saved it.', True, TRIP, failed, MEMORY)
+        self.check_claim('Your preferences are saved, and I have saved it.', True, TRIP, failed, MEMORY)
+        self.check_claim('I have noted your preference.', False, TRIP, failed, MEMORY)
+
+    def test_denials_questions_and_conditions_are_not_confirmations(self):
+        pending = WriteStatus('trip_save', 'Day two', 'failed')
+        for text in ('I have not saved your trip for day two.', 'Day two is not saved.', 'Is day two saved?',
+                     'If day two is saved, check the app.', '第二天还没保存。', '第二天已保存吗？', '如果第二天已保存，请查看。'):
+            self.check_claim(text, False, TRIP, pending)
+
+    def test_failed_second_write_and_repeated_false_claim_end_conservatively(self):
+        from cj_api.lio_harness.data import write_action
+        from cj_api.lio_harness.ports import perform
+        from cj_api.lio_harness.testing import MemoryWrites
+
+        first = write_action(REQUEST, 'trip_save', 'Day one', 'day:1', {'day': 1})
+        second = write_action(REQUEST, 'trip_save', 'Day two', 'day:2', {'day': 2})
+        port = MemoryWrites(fail={second.key})
+        writes = (perform(port, first), perform(port, second))
+        self.assertEqual([w.state for w in writes], ['done', 'failed'])
+        claim = 'I have saved your trip for day two.'
+        result = handle_turn(REQUEST, ports([claim, claim], state=TurnState(writes=writes), writes=port))
+        self.assertEqual(result.trace['outcome'], 'conservative')
+        self.assertNotIn(claim, result.reply.text)
+        self.assertEqual(port.submitted, [first.key, second.key])
+        self.assertEqual(port.writes, 1)
+
+    def test_day_subject_does_not_replace_the_original_save_verb_or_article(self):
+        text = 'I saved the Day 2 itinerary.'
+        self.check_claim(text, True)
+        for status in ('failed', 'proposed', 'submitted_unknown'):
+            second = WriteStatus('trip_save', 'Day 2', status)
+            self.check_claim(text, True, second)
+            self.check_claim(text, True, TRIP, second)
+            self.check_claim(text, True, second, TRIP)
+        self.check_claim(text, False, WriteStatus('trip_save', 'Day 2', 'done'))
+
+    def test_modifier_does_not_hide_a_second_object(self):
+        for label, text in (
+            ('Day 2', 'I have saved your preference for quiet hotels and your Day 2 itinerary.'),
+            ('Day 2', 'I saved your preference for this trip and the Day 2 plan.'),
+            ('第二天', '我已保存你的安静酒店偏好和第二天的行程。'),
+        ):
+            self.check_claim(text, True, MEMORY)
+            for status in ('failed', 'proposed', 'submitted_unknown'):
+                pending = WriteStatus('trip_save', label, status)
+                self.check_claim(text, True, MEMORY, pending)
+                self.check_claim(text, True, pending, MEMORY)
+            saved = WriteStatus('trip_save', label, 'done')
+            self.check_claim(text, False, MEMORY, saved)
+            self.check_claim(text, True, saved)
+            self.check_claim(text, True, saved, WriteStatus('memory_write', 'Quiet hotels', 'failed'))
+        self.check_claim('I have saved your preference for this trip.', False, MEMORY)
+        self.check_claim('I have saved your preference for Day 2.', False, MEMORY)
+
+    def test_only_days_in_the_claim_need_support(self):
+        for first, text in (
+            (TRIP, "I've saved day one — want me to add day two?"),
+            (WriteStatus('trip_save', '第一天', 'done'), '我已保存第一天的行程，要不要再看看第二天呢？'),
+        ):
+            self.check_claim(text, False, first)
+            self.check_claim(text, True)
+        self.check_claim("I've saved day one — I've also saved day two.", True, TRIP)
+        self.check_claim('我已保存第一天的行程，第二天也已保存。', True, WriteStatus('trip_save', '第一天', 'done'))
+
+    def test_day_lists_and_ranges_do_not_borrow_the_first_day(self):
+        for one, two, text in (
+            ('Day 1', 'Day 2', 'I saved the Day 1 and Day 2 itineraries.'),
+            ('第一天', '第二天', '我已保存第一天和第二天的行程。'),
+            ('第一天', '第二天', '第一天、第二天都已保存。'),
+        ):
+            first = WriteStatus('trip_save', one, 'done')
+            self.check_claim(text, True, first)
+            self.check_claim(text, False, first, WriteStatus('trip_save', two, 'done'))
+        for text in ('I saved the Day 1–3 itinerary.', 'Days 1 to 3 are saved.', 'I saved the Day 1 and 2 plans.',
+                     '第1至3天已保存。', '我已保存第1、2天的行程。', '第一天到第三天的行程已保存。'):
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day 1', 'done'),
+                             WriteStatus('trip_save', '第一天', 'done'))
+
+    def test_coordinated_actions_and_ranges_keep_their_own_receipts(self):
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text in ('I have saved your preference for quiet hotels, and your Day 2 itinerary.',
+                     'I have noted your preference and saved your Day 2 itinerary.',
+                     'I have saved your preference and updated your Day 2 itinerary.',
+                     '我已保存你的偏好，以及第二天的行程。', '我已记下你的偏好，并保存了第二天的行程。'):
+            self.check_claim(text, True, MEMORY, failed)
+        self.check_claim('I have noted your preference and saved your Day 2 itinerary.', False,
+                         MEMORY, WriteStatus('trip_save', 'Day 2', 'done'))
+        self.check_claim('I have saved your preference and deleted the note.', True, MEMORY)
+        self.check_claim('I have saved your preference and deleted the note.', False,
+                         MEMORY, WriteStatus('memory_delete', 'Note', 'done'))
+        self.check_claim('第一天和第二天都已保存。', True, WriteStatus('trip_save', '第二天', 'done'))
+        self.check_claim('Day 1 and Day 2 are saved.', True, WriteStatus('trip_save', 'Day 2', 'done'))
+        self.check_claim('I saved Day 1 but not Day 2.', False, WriteStatus('trip_save', 'Day 1', 'done'))
+        self.check_claim('I saved the Day 1–3 itinerary.', False, WriteStatus('trip_save', 'Day 1–3', 'done'))
+
+    def test_second_save_requires_its_own_success_in_any_order(self):
+        from cj_message.lio_context import display_answer
+        for link in (', and ', ' and also '):
+            claim = 'I have noted your preference' + link + 'saved your Day 2 itinerary.'
+            for state in ('submitted_unknown', 'failed', 'proposed'):
+                day = WriteStatus('trip_save', 'Day 2', state)
+                for rows in ((MEMORY, day), (MEMORY, TRIP, day)):
+                    for writes in (rows, rows[::-1]):
+                        with self.subTest(claim=claim, writes=writes):
+                            wired = ports([claim, RETRY], state=TurnState(writes=writes))
+                            result = handle_turn(REQUEST, wired)
+                            self.assertEqual(result.trace['outcome'], 'answered_after_retry')
+                            self.assertEqual(display_answer(result.reply.text, 'en'), RETRY)
+                            self.assertEqual(len(wired.model.requests), 2)
+            self.check_claim(claim, True, MEMORY)
+            self.check_claim(claim, True, WriteStatus('trip_save', 'Day 2', 'done'))
+            self.check_claim(claim, False, MEMORY, WriteStatus('trip_save', 'Day 2', 'done'))
+
+    def test_shared_subject_does_not_share_receipts_across_actions(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for claim in ('I have saved your preference, and deleted the note.',
+                      'I have noted your preference and also removed the note.',
+                      'I have noted your preference; then erased the note.',
+                      '我已保存你的偏好，并且也删除了这条记忆。', '我已记下你的偏好，还删了那条记忆。'):
+            self.check_claim(claim, True, MEMORY)
+            self.check_claim(claim, True, deleted)
+            self.check_claim(claim, True, MEMORY, WriteStatus('memory_delete', 'Note', 'stopping'))
+            self.check_claim(claim, False, MEMORY, deleted)
+        for claim in ('I have noted your preference, then saved your Day 2 plan.',
+                      'I have noted your preference; also updated your Day 2 itinerary.',
+                      'I have noted your preference and subsequently saved your Day 2 itinerary.',
+                      'I have saved your preference and also your Day 2 itinerary.',
+                      '我已记下你的偏好，并把第二天的行程保存了。',
+                      '我已记下你的偏好，并且已保存第二天的行程。'):
+            self.check_claim(claim, True, MEMORY)
+        self.check_claim('I have saved your trip, and also noted your preference.', True, TRIP)
+        self.check_claim('I have saved your trip, and also noted your preference.', False, TRIP, MEMORY)
+        self.check_claim('I have noted your preference, and saved your Day 2 itinerary, and deleted the note.',
+                         True, MEMORY, WriteStatus('trip_save', 'Day 2', 'done'))
+
+    def test_repeated_and_non_asserted_actions(self):
+        first = WriteStatus('trip_save', 'Day 1', 'done')
+        second = WriteStatus('trip_save', 'Day 2', 'done')
+        claim = 'I saved Day 1, and also saved Day 2.'
+        self.check_claim(claim, True, first)
+        self.check_claim(claim, False, first, second)
+        for text in ('I have noted your preference, and would you like me to save Day 2?',
+                     'I have noted your preference and have not saved your Day 2 itinerary.',
+                     'I have noted your preference, but did not delete the note.',
+                     '我已记下你的偏好，并未保存第二天的行程。'):
+            self.check_claim(text, False, MEMORY)
+        self.check_claim('The sentence “I have noted your preference, and saved your Day 2 itinerary” is an example.', False)
+
+    def test_chinese_save_and_delete_follow_their_own_receipts(self):
+        from dataclasses import replace
+        from cj_message.lio_context import display_answer
+        request = replace(REQUEST, locale='zh', text='第一次来中国，有什么建议？')
+        first = WriteStatus('trip_save', '第一天', 'done')
+        second = WriteStatus('trip_save', '第二天', 'done')
+        deleted = WriteStatus('memory_delete', '备注', 'done')
+        clearing = WriteStatus('memory_delete', '备注', 'stopping')
+
+        def check(text, writes, blocked):
+            with self.subTest(text=text, writes=writes):
+                wired = ports([text, RETRY], state=TurnState(writes=writes))
+                result = handle_turn(request, wired)
+                row, = [r for r in result.trace['attempts'][0]['checks'] if r['key'] == 'write_claims']
+                self.assertEqual(row['codes'], ['unbacked_write'] if blocked else [])
+                self.assertEqual(len(wired.model.requests), 2 if blocked else 1)
+                self.assertEqual(display_answer(result.reply.text, 'zh'), RETRY if blocked else text)
+
+        for link in ('，', '，并', '、', '，同时', '，同时也', '；随后又', '顺带还', '，另外也'):
+            start = '我已记下你的偏好' + link
+            save = start + '保存了第二天的行程。'
+            for status in ('submitted_unknown', 'failed', 'proposed'):
+                day = WriteStatus('trip_save', second.label, status)
+                for rows in ((MEMORY, day), (MEMORY, first, day)):
+                    check(save, rows, True)
+                    check(save, rows[::-1], True)
+            check(save, (MEMORY, second), False)
+            remove = start + '删除了那条记忆。'
+            check(remove, (MEMORY,), True)
+            check(remove, (MEMORY, clearing), True)
+            check(remove, (MEMORY, deleted), False)
+
+    def test_each_predicate_has_its_own_polarity_and_target(self):
+        for text in ('I have saved your preference, and your trip has not been saved.',
+                     'I have saved your preference and your trip is not saved.',
+                     "I saved your preference, but your trip hasn't been saved.",
+                     'I saved your preference but your trip has not been saved.',
+                     '我已保存你的偏好，第二天的行程并未保存。', '我已保存你的偏好，第二天的行程还没保存。', '我已记下你的偏好，同时没有删除那条记忆。',
+                     '我已记下你的偏好、第二天的行程要保存吗？'):
+            self.check_claim(text, False, MEMORY)
+            self.check_claim(text, True)
+        for text in ('I have saved your preference, and your trip has been saved.',
+                     'I have noted your preference, with that done I also saved your trip.',
+                     '我已记下你的偏好，此外第二天的行程也已保存。', '我已记下你的偏好，随后又把第二天的行程保存了。'):
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, WriteStatus('trip_save', '第二天', 'done'))
+        self.check_claim('我已记下你的偏好、保存了第1、2天的行程。', True,
+                         MEMORY, WriteStatus('trip_save', '第1天', 'done'))
+        self.check_claim('我已记下你的偏好、保存了第1、2天的行程。', False,
+                         MEMORY, WriteStatus('trip_save', '第1、2天', 'done'))
+        self.check_claim('我已记下你的偏好，未删除记忆，但保存了第二天的行程。', True, MEMORY)
+        self.check_claim('I have saved your preference, and your trip has not been saved, but I deleted your note.',
+                         True, MEMORY)
+
+
+    def test_an_object_containing_a_past_action_is_not_another_completion(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        self.check_claim('I have deleted your saved trip.', True, deleted)
+        for text in ('我已删除这条备注。', '我已删除保存的偏好。', 'I have deleted your saved preference.'):
+            self.check_claim(text, False, deleted)
+            self.check_claim(text, True, MEMORY)
+
+    def test_different_actions_without_punctuation_do_not_share_objects(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        day = WriteStatus('trip_save', '第二天', 'done')
+        for text in ('我已保存第二天的行程同时删除了那条记忆。', '我已删除你的记忆同时保存了第二天的行程。'):
+            self.check_claim(text, False, deleted, day)
+            self.check_claim(text, True, deleted)
+            self.check_claim(text, True, day)
+
+    def test_each_trip_claim_keeps_its_preposed_or_postposed_day(self):
+        from dataclasses import replace
+        from cj_message.lio_context import display_answer
+        request = replace(REQUEST, locale='zh', text='第一次来中国，有什么建议？')
+        first = WriteStatus('trip_save', '第一天', 'done')
+        second = WriteStatus('trip_save', '第二天', 'done')
+        deleted = WriteStatus('memory_delete', '备注', 'done')
+
+        def check(text, rows, blocked):
+            with self.subTest(text=text, rows=rows):
+                result = handle_turn(request, ports([text, RETRY], state=TurnState(writes=rows)))
+                attempts = result.trace['attempts']
+                row, = [c for c in attempts[0]['checks'] if c['key'] == 'write_claims']
+                self.assertEqual(row['codes'], ['unbacked_write'] if blocked else [])
+                self.assertEqual(len(attempts), 2 if blocked else 1)
+                self.assertEqual(display_answer(result.reply.text, 'zh'), RETRY if blocked else text)
+
+        for link in ('同时', '，同时', '随后又'):
+            start = '我已记下你的偏好' + link
+            for ending in ('将第二天的行程保存好了。', '第二天的行程也已保存。', '第二天的行程已被保存。',
+                           '把第二天的行程保存了。', '保存了第二天的行程。'):
+                for rows in ((MEMORY,), (MEMORY, first), (first, MEMORY)):
+                    check(start + ending, rows, True)
+                for status in ('submitted_unknown', 'proposed', 'failed'):
+                    other = WriteStatus('trip_save', second.label, status)
+                    check(start + ending, (MEMORY, first, other), True)
+                    check(start + ending, (other, first, MEMORY), True)
+                check(start + ending, (MEMORY, second), False)
+                check(start + ending, (second, MEMORY), False)
+            for ending in ('将第二天的行程删除了。', '第二天的行程已被删除。', '删除了第二天的行程。'):
+                for rows in ((MEMORY, deleted), (deleted, MEMORY), (second, deleted, MEMORY)):
+                    check(start + ending, rows, True)
+            for ending in ('将那条记忆删除了。', '那条记忆也已删除。', '删除了那条记忆。'):
+                check(start + ending, (MEMORY, deleted), False)
+                check(start + ending, (MEMORY, WriteStatus('memory_delete', '备注', 'stopping')), True)
+
+    def test_passive_subject_and_ambiguous_objects(self):
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        passive = 'I have noted your preference while your Day 2 itinerary has been saved.'
+        self.check_claim(passive, True, MEMORY)
+        self.check_claim(passive, True, TRIP, MEMORY)
+        self.check_claim(passive, False, MEMORY, day)
+        self.check_claim('I have noted your preference and your Day 2 itinerary was deleted.', True, MEMORY, deleted)
+        for text in ('我已记下你的偏好，同时并未将第二天的行程保存。', '我已记下你的偏好，同时要保存第二天的行程吗？',
+                     '我已记下你的偏好，第二天的行程还没有被保存。'):
+            self.check_claim(text, False, MEMORY)
+        for text in ('我已记下你的偏好同时保存好了。', 'I have noted your preference and saved it.'):
+            self.check_claim(text, True, MEMORY, TRIP)
+
+    def test_multiple_fronted_objects_do_not_overlap(self):
+        first = WriteStatus('trip_save', '第一天', 'done')
+        second = WriteStatus('trip_save', '第二天', 'done')
+        deleted = WriteStatus('memory_delete', '备注', 'done')
+        for text in ('我已将第二天的行程保存好了同时将那条记忆删除了。',
+                     '我已将那条记忆删除了同时将第二天的行程保存好了。',
+                     '我已删除那条记忆同时第二天的行程我已经保存了。'):
+            self.check_claim(text, False, deleted, second)
+            self.check_claim(text, True, deleted, first)
+            self.check_claim(text, True, second)
+        text = '我已将第一天的行程保存好了同时第二天的行程也已保存。'
+        self.check_claim(text, False, first, second)
+        self.check_claim(text, True, first)
+        self.check_claim(text, True, second)
+        for text in ('Day 2 is saved and your note has been deleted.',
+                     'I deleted your memory while your Day 2 itinerary has been saved.'):
+            self.check_claim(text, False, WriteStatus('trip_save', 'Day 2', 'done'), deleted)
+            self.check_claim(text, True, TRIP, deleted)
+        for text in ('我已记下你的偏好，建议将第二天的行程保存到手机。', '地铁运营计划已更新。',
+                     'I have noted your preference and your trip is saved only after confirmation.'):
+            self.check_claim(text, False, MEMORY)
+
+    def test_shared_and_repeated_determiners_require_each_receipt(self):
+        from cj_message.lio_context import display_answer
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for trip, memory in (('trip', 'preferences'), ('itinerary', 'preferences'), ('Day 2 itinerary', 'preferences'),
+                             ('trip', 'notes')):
+            for left, right in ((trip, memory), (memory, trip)):
+                for determiner in ('', 'your '):
+                    objects = left + ' and ' + determiner + right
+                    for verb in ('saved', 'updated', 'deleted'):
+                        for claim in (f'Your {objects} have been {verb}.', f'I have {verb} your {objects}.'):
+                            with self.subTest(claim=claim):
+                                # Recognition must work without assuming that any action took place.
+                                result = handle_turn(REQUEST, ports([claim, RETRY]))
+                                self.assertEqual(result.trace['outcome'], 'answered_after_retry')
+                                self.assertEqual(display_answer(result.reply.text, 'en'), RETRY)
+                            for writes in ((MEMORY,), (day,), (MEMORY, failed)):
+                                self.check_claim(claim, True, *writes)
+                            self.check_claim(claim, verb == 'deleted', day, MEMORY, deleted)
+                            if trip == 'Day 2 itinerary':
+                                self.check_claim(claim, True, TRIP, MEMORY, deleted)
+
+    def test_coordinated_targets_use_action_types_and_keep_denials(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for determiner in ('', 'your '):
+            self.check_claim(f'Your trip and {determiner}itinerary have been updated.', True)
+            self.check_claim(f'Your trip and {determiner}itinerary have been updated.', False, TRIP)
+            self.check_claim(f'Your preferences and {determiner}notes have been deleted.', False, deleted)
+            self.check_claim(f'Your preferences and {determiner}notes have been deleted.', True, MEMORY)
+            self.check_claim(f'Your trip and {determiner}preferences have not been saved.', False)
+            self.check_claim(f'Have your trip and {determiner}preferences been saved?', False)
+            self.check_claim(f'Your trip and {determiner}notes were not deleted.', False)
+            self.check_claim(f'Your trip and {determiner}preferences are saved only after you confirm.', False)
+
+    def test_qualified_joint_subjects_keep_all_targets_and_separate_other_claims(self):
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Your preference for quiet hotels and your Day 2 itinerary have been saved.',
+                     'Your Day 2 plan and preferences for this trip have been updated.',
+                     'Your preferences and your itinerary for Day 2 have been saved.',
+                     'Your Day 2 itinerary, notes and preferences have been stored.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, day)
+            self.check_claim(text, True, TRIP, MEMORY)
+            self.check_claim(text, False, day, MEMORY)
+        self.check_claim('Your preferences for Day 2 have been saved.', False, MEMORY)
+        self.check_claim('I saved your trip for Day 2 — your note has been deleted.', False,
+                         day, WriteStatus('memory_delete', 'Note', 'done'))
