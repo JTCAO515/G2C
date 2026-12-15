@@ -20,6 +20,9 @@ EFFORT = 'CJ_LIO_HARNESS_EFFORT'
 # F3-c (#2735): the model may call convert_currency (ECB reference rates; tool.currency.1, no cost). Off by default; the
 # tool is neither listed to the model nor run while this is not exactly 1.
 CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
+# #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
+# off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
+LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -44,6 +47,10 @@ def decline_enabled(*, environ=None):
 
 def pii_mask_enabled(*, environ=None):
     return _on(PII_MASK, environ)
+
+
+def local_help_card_enabled(*, environ=None):
+    return _on(LOCAL_HELP_CARD, environ)
 
 
 def safety_profile_enabled(*, environ=None):

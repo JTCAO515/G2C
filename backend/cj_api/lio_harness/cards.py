@@ -49,6 +49,8 @@ class Field:
     required: bool
     max_chars: int
     rule: str = 'line'  # 'line' | 'masked' | 'https' | 'date' | 'lines'
+    min_items: int = 2  # 'lines' only
+    max_items: int = 6
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,11 @@ KINDS = {kind.key: kind for kind in (
                     Field('publisher', True, 60), Field('published_on', True, 10, 'date')),
          ''),
     Kind('steps', (Field('steps', True, 80, 'lines'), Field('destination_zh', False, 40)), ''),
+    # #2991: the reviewed sentences of a fixed lead, and the numbers they hold. A new kind needs no new version (the App
+    # skips a kind it does not know, #2961 and #3034); changing a field of an old kind does. Made only while
+    # CJ_LIO_HARNESS_LOCAL_HELP_CARD is 1, and only on a fixed-lead turn, which carries no other card: the limit stays 4.
+    Kind('local_help', (Field('channels', True, 420, 'lines', 1, 9), Field('numbers', True, 16, 'lines', 1, 8)),
+         'local_help.show_card'),
 )}
 MIN_STEPS, MAX_STEPS = 2, 6
 
@@ -134,7 +141,7 @@ def _field_problem(value, field):
     if field.rule == 'lines':
         if not isinstance(value, (list, tuple)):
             return 'type'
-        if not MIN_STEPS <= len(value) <= MAX_STEPS:
+        if not field.min_items <= len(value) <= field.max_items:
             return 'count'
         return next((problem for problem in (_line_problem(item, field) for item in value) if problem), None)
     problem = _line_problem(value, field)
@@ -204,7 +211,27 @@ def check(kind, values):
         problem = _field_problem(value, field)
         if problem:
             problems.append(f'card:{problem}:{field.name}')
+    if kind == 'local_help' and not problems:
+        problems.extend(_help_problems(values))
     return tuple(problems)
+
+
+def _help_problems(values):
+    """Only a reviewed sentence goes on a local_help card (word for word), and every number on it is in one of them."""
+    from .local_help import numbers_in, reviewed_lines  # at call time: the kinds of help come from the gate
+    channels, numbers = list(values['channels']), list(values['numbers'])
+    reviewed = reviewed_lines()
+    problems = ['card:not_reviewed:channels' for line in channels if line not in reviewed][:1]
+    if len(set(channels)) != len(channels):
+        problems.append('card:duplicate:channels')
+    if len(set(numbers)) != len(numbers):
+        problems.append('card:duplicate:numbers')
+    if not problems:
+        # The numbers are exactly those the reviewed sentences hold, as whole numbers, in the order of the sentences.
+        expected = list(dict.fromkeys(number for line in channels for number in numbers_in(line)))
+        if numbers != expected:
+            problems.append('card:number_not_in_text:numbers')
+    return problems
 
 
 def values_of(card):

@@ -24,13 +24,14 @@
 | 给司机看 `driver` | `Reply.cards` | 还没有生成方 | `cards.py` | 字段已定。App 现有的 `LioDriverSign` 从工具结果自己生成 |
 | 来源卡 `source` | `Reply.cards` | `policy_source.entry_fact`、`with_source`（#2838） | `cards.py` | 仅覆盖入境卡填报渠道与防骗提示，见第 3 节 |
 | 步骤卡 `steps` | `Reply.cards` | 还没有生成方（how_to_get_there） | `cards.py` | 字段已定 |
+| 当地求助卡 `local_help` | `Reply.cards` | `lio_harness.local_help.show_card`（#2991），只在固定开头那一轮 | `cards.py` | 服务端已生成；App 样式另派，旧 App 跳过 |
 | 打车、地铁、大交通、汇率 | `rich.cards`（LIO-answer-rich.1） | `cj_message.lio_cards` | 写入时和每次读出时都查（同一模块） | 已上线，开关控制 |
 | 地点（正文里可点的地名） | `rich.entities`（LIO-answer-rich.1） | `cj_message.lio_entities` | 同上 | 已上线，开关控制 |
 | 出示卡 `LioShowCard` | App 本地 | App 根据旅客档案生成 | App | 已上线 |
 | 行程卡 | 行程接口 | 行程服务 | 行程契约 | 已上线 |
 | 行程修改卡 | App 本地 | App 根据出行数据生成（`LioTripChange`，P4 #2865） | App | U-4（#2839） |
 
-## 3. 走 `Reply.cards` 的四种卡片
+## 3. 走 `Reply.cards` 的五种卡片
 
 字数按 Unicode 字符计。下表「单行」的意思是：
 - 首尾不能有空白，不能为空；可选字段可以不给，但给了就不能是空串；
@@ -95,9 +96,22 @@
 | `steps` | 是 | 2–6 条，每条单行、≤80 | 编号列表 |
 | `destination_zh` | 否 | 单行，≤40 | 卡片标题 |
 
+### 当地求助卡 `local_help`
+
+固定开头那一轮（急症、报警、证件、停留期、危机、火警、强迫购物）把开头用的已审句子和句子里的号码放进一张卡。卡里不写任何新句子。
+
+| 字段 | 必填 | 规则 | 显示 |
+|---|---|---|---|
+| `channels` | 是 | 1–9 行（固定开头最多 9 句），每行单行 ≤420，必须是已审固定句原文（`local_help.reviewed_lines()`，中英文都算） | 每行一个渠道 |
+| `numbers` | 是 | 1–8 行，每行单行 ≤16，只含数字、`+`、`-`；必须恰好是 `channels` 各句里该类别的号码（整号匹配：110 不算在 12110 里），按句子顺序，不重复 | 可点拨打 |
+
+非固定开头的轮次不放这张卡；非急症题不出卡。只在开关 `CJ_LIO_HARNESS_LOCAL_HELP_CARD=1` 且宿主能显示卡片时才放，开关关着时固定轮和以前逐字节一致。检查不过报 `card:not_reviewed:channels`、`card:number_not_in_text:numbers`、`card:duplicate:channels`、`card:duplicate:numbers`。固定开头只剩使领馆那一句、没有号码可拨时不放卡。固定开头里用火警句的轮次（火警目前只是提示，见 #3089）按提示种类一起取句。
+
+**版本规则：新增卡种不升版；改已有卡种的字段才升 `cards.2`。** 依据：App 已能跳过不认识的卡种、其他卡照常显示（#2961、#3034，`LioShowCardsWireTests`）。所以 `local_help` 仍是 `cards.1`，旧 App 看不到这张卡，其余不受影响。
+
 ### 一条回答里的数量
 
-一条回答每种卡最多 1 张，按出现顺序处理，同类的第二张报 `card:duplicate_kind` 被丢掉。总数上限 `MAX_CARDS` 等于种类数（4），所以每种一张总能放下，不会因为先后顺序丢掉哪一张；以后加了新种类，要同时定优先级再调上限，超出的报 `card:too_many`。
+一条回答每种卡最多 1 张，按出现顺序处理，同类的第二张报 `card:duplicate_kind` 被丢掉。总数上限 `MAX_CARDS` 是 4，没有改：`local_help` 只在固定开头那一轮出现，那一轮不出别的卡，所以第五种不会和另外四种同时出现，所以每种一张总能放下，不会因为先后顺序丢掉哪一张；以后加了新种类，要同时定优先级再调上限，超出的报 `card:too_many`。
 
 ### 问题代码
 
@@ -110,11 +124,14 @@
 | `too_long` | 超过字数上限 |
 | `character` | 有不允许的字符 |
 | `type` | 类型不对 |
-| `count` | 步骤条数不在 2–6 之间 |
+| `count` | 步骤卡的步骤条数不在 2–6 之间；`local_help` 的 `channels` 不在 1–9、`numbers` 不在 1–8 之间 |
 | `url` | 链接不合格 |
 | `date` | 日期不合格 |
 | `unmasked` | 原话里还有没遮掉的敏感信息 |
 | `unknown_field` | 有目录里没有的字段 |
+| `not_reviewed` | `local_help` 的某一句不是已审固定句原文 |
+| `number_not_in_text` | `local_help` 的号码不等于各句里该类别的号码（整号匹配、按句子顺序） |
+| `duplicate` | `local_help` 的句子或号码重复（`channels`、`numbers`） |
 
 另有几个不带字段的代码：`card:unknown_kind`（不认识的卡片类型）、`card:unreadable`（卡片读不出来）、`card:duplicate_kind`、`card:too_many`。
 
