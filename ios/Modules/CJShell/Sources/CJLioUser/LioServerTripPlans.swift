@@ -1,5 +1,6 @@
 import CJMessageHTTP
 import CJTripClient
+import CryptoKit
 import Foundation
 import Observation
 
@@ -45,7 +46,42 @@ final class LioServerTripPlans {
     private struct Revision {
         let version: Int64
         let request: Int
+        var verifiedPlaces: VerifiedPlaces?
     }
+
+    // The local archive does not carry the server's canonical document hash. After
+    // the exact v4/v7 check, keep only a session-local comparison of the locations
+    // that both representations carry. This can veto a stale copy, never authorize it.
+    private struct VerifiedPlaces {
+        private enum Destination: Encodable {
+            case stop(day: Int, id: String, kind: String, place: LioRoadbookArchive.Place)
+            case hotel(id: String, place: LioRoadbookArchive.Place)
+        }
+
+        let stops: SHA256.Digest
+        let hotels: SHA256.Digest?
+
+        init(_ plan: LioPlanSummary) throws {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            let visits = plan.itinerary.days.flatMap { day in
+                day.stops.map {
+                    Destination.stop(day: day.number, id: $0.id, kind: $0.kind.rawValue,
+                                     place: LioRoadbookArchive.place($0.place))
+                }
+            }
+            stops = SHA256.hash(data: try encoder.encode(visits))
+            let stays = plan.itinerary.hotels.map { Destination.hotel(id: $0.id, place: LioRoadbookArchive.place($0.place)) }
+            hotels = stays.isEmpty ? nil : SHA256.hash(data: try encoder.encode(stays))
+        }
+
+        // A saved chat summary carries stops only. If a copy offers hotel destinations
+        // too, those must independently match the verified recommendations.
+        func matches(_ copy: VerifiedPlaces) -> Bool {
+            stops == copy.stops && (copy.hotels == nil || hotels == copy.hotels)
+        }
+    }
+
     @ObservationIgnored private var sequence = 0
     private var revisions: [String: Revision] = [:]
     private var withdrawn: Set<String> = []
@@ -57,6 +93,7 @@ final class LioServerTripPlans {
 
     private func withdraw(_ id: String, version: Int64, request: Int) {
         guard accepts(id, version: version, request: request) else { return }
+        if revisions[id]?.verifiedPlaces != nil { unverified.insert(id) }
         revisions[id] = Revision(version: version, request: request)
         withdrawn.insert(id)
         bindings.removeValue(forKey: id)
@@ -92,8 +129,16 @@ final class LioServerTripPlans {
 
     private func excluded(_ plan: LioPlanSummary) -> Bool {
         guard plan.source == .chat else { return false }
-        return withdrawn.contains(plan.tripID) || unverified.contains(plan.tripID)
-            || (revisions[plan.tripID]?.version ?? 0) > plan.tripVersion
+        if withdrawn.contains(plan.tripID) || unverified.contains(plan.tripID) { return true }
+        guard let seen = revisions[plan.tripID] else { return false }
+        guard plan.tripVersion == seen.version else { return plan.tripVersion < seen.version }
+        guard let verified = seen.verifiedPlaces else { return false }
+        if case .current(let current) = selection?.read, current == plan { return false }
+        do {
+            return try !verified.matches(VerifiedPlaces(plan))
+        } catch {
+            return true
+        }
     }
 
     private func discardList() {
@@ -184,9 +229,10 @@ final class LioServerTripPlans {
                 withdraw(id, version: version, request: mine)
                 return
             }
+            revisions[id] = Revision(version: version, request: mine, verifiedPlaces: try VerifiedPlaces(plan))
+            selection?.read = .current(plan)
             withdrawn.remove(id)
             unverified.remove(id)
-            selection?.read = .current(plan)
         } catch {
             if active(), selection?.read == .reading { selection?.read = .failed }
         }
@@ -329,11 +375,12 @@ final class LioServerTripPlans {
                 nextBindings.removeValue(forKey: id)
                 continue
             }
+            // A verified legacy detail cannot attest to a previous rich document,
+            // even after the traveller switched conversations.
+            if revisions[id]?.verifiedPlaces != nil { unverified.insert(id) }
             revisions[id] = Revision(version: version, request: request)
             withdrawn.remove(id)
-            // A verified legacy detail cannot attest to a previous rich document.
             if case .current(let plan) = selection?.read, plan.tripID == id {
-                unverified.insert(id)
                 selection?.read = .unavailable
             }
         }
