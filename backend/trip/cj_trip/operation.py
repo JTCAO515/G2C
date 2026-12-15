@@ -76,6 +76,7 @@ class OperationContext(FencedOperation):
     def discover_demo_needs(self,query,encode):return self._call('discover_demo_needs',query,encode)
     def act_needs(self,request):return self._call('act_needs',request)
     def act(self, action): return self._call('act', action)
+    def preview_stop(self, raw, expires_at): return self._call('preview_stop', raw, expires_at)
     def prepare_manual(self, edit): return self._call('prepare_manual', edit)
     def save_manual(self, save): return self._call('save_manual', save)
     def manual_preparation(self, request_id): return self._call('manual_preparation', request_id)
