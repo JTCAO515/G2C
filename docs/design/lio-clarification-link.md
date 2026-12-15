@@ -15,10 +15,16 @@ Lio 问「玩几天？」，旅客回「5」「北京」「两个人」。下一
 - 绑不上就是 `None`，由现有路径（模型 + 宿主复核）决定。规则是保守的，不是证明：已由专测和独立审查（255 条回复）核对，没试过的说法仍可能错绑，接线前要再审。
 - 接线时必须传**真正被问的字段**，而不是 `missing_fields` 的上界：宿主在 `_clarify` 时知道问了哪些，应把它存进上下文。
 
-## 接线（下一步，不在本 PR）
-1. 宿主 `local_lio_national.py` 在读 intake 之前，用 `link_reply(text, 存下来的被问字段)` 和本轮 `turns[-1].text` ；绑上就把 `Link.quote` 作为该字段的来源（message_id + quote），按已有「事实必须有来源引文」的规则写入 facts。
-2. 接线要新开关（默认关，登记 `app_flags`/ADR），改 `local_lio_national.py`（c0 清单内文件，需重生 c0）。红线审查。
-3. 评估：用 #2647 里「短回复」类回归题比较开关开关两种结果；真实模型对比要花钱，需 JT 批。
+## 接线（构建 101，开关 `CJ_LIO_CLARIFICATION_LINK`，默认关）
+只接**天数**一个字段，并且只认宿主自己写下的「刚问了什么」，不从缺什么字段去推断（评审发现：问开始日期、固定安排、日期冲突时同样可能是「有城市、没天数」，「8日」会被错当成 8 天）。
+
+- 宿主在问「玩几天？」且只问这一件事的四处（`local_lio_national.py` 里 `_clarify(..., ['duration_days'])` 之前存上下文的地方）把 `clarification_asked={message_id: 触发这次提问的旅客消息, fields: ['duration_days']}` 一起存进规划上下文。**只在开关开时写**，关时上下文与以前逐字相同。
+- 下一轮读 intake 之前，`linked_days(previous, text, 上一条旅客消息 id)`：标记必须存在、键完全是 `message_id` 和 `fields`、`fields` 恰好是 `['duration_days']`、`message_id` 必须等于紧挨着的上一条旅客消息。中间隔了咨询或别的消息、上下文被原样转存，标记的 `message_id` 对不上，就不绑定。然后才用 `link_reply(text, ('duration_days',))`，整条回复必须恰好是天数。
+- `lio_flow_intake._apply_clarified_days`：只在模型把天数留空时补。条件全部满足才补：意图是 `plan`、没有 `publication_hold`、模型没给天数也没给来源、模型没把最新这条消息当作别的字段的来源（一条回复一个字段）、旅客整条消息就是这个答案。补上的来源是这条消息本身。不产生规划授权，意图和请求序号仍是模型的。审计行 `LIO_CLARIFICATION_LINKED`（只有 message_id 和字段名）。
+- 开关只在 worker.env，只认 `1`，其他值关并记 `LIO_CLARIFICATION_LINK_INVALID`；登记在 `deploy/hk/configuration.py` 的 `LIO_SWITCHES`。**只登记**：`s-worker-flag.sh` 目前不认这个键，香港要开之前要先在该脚本加支持（另一个 PR，香港工具，红线）。
+- 城市、日期、人数的绑定本版不接线：城市要走城市解析，日期要补年份，人数是可选事实，都要各自的来源规则。其余四处问天数以外的提问（`missing[:1]`、固定安排、城市、日期冲突）不写标记，所以不绑定。
+
+评估：接线前后用 #2647 里「短回复」类回归题比较开关开关两种结果；真实模型对比要花钱，需 JT 批。
 
 ## 不做
 不扩城市表、不解析自由句、不做多轮回溯（只认「上一轮」的问题）、不存新数据。

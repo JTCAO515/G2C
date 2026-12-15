@@ -114,6 +114,9 @@ LIO_SWITCHES=frozenset({
     # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off.
     'CJ_LIO_ENTRY_RULES',
+    # #3222: a short reply to the "how many days?" question is bound to that question (cj_api.lio_clarification_link; worker
+    # reads it; only '0' or '1', anything else is off with an audit code). Registered only: absent stays off.
+    'CJ_LIO_CLARIFICATION_LINK',
     # #2650: no optional closing question on flat answers (lio_prompt; worker reads it; only '0' or '1', anything else
     # is off with an audit code). Registered only: absent stays off.
     'CJ_LIO_NO_TRAILING_QUESTION',
