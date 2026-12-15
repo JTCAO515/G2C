@@ -35,7 +35,7 @@ test('compare all four or none; preserve accuracy, high scores and red lines', (
   assert.equal(fresh.length, 2);
   assert.ok(fresh.every(arm => !FOCUS_ARMS.some(old => old.text === arm.text)));
   // Accuracy, concrete and followup all sit at 2 of 4; accuracy is weighted up, so both its texts come first.
-  assert.deepEqual(fresh.map(arm => arm.title), ['事实边界', '事实边界']);
+  assert.deepEqual(fresh.map(arm => arm.title), ['事实边界', '事实边界 · 二']);
   // Once tried, they are not offered again: the next largest loss (concrete) follows.
   assert.equal(fallbackArms(samples, rows, FOCUS_ARMS, 2, new Set(fresh.map(arm => arm.text)))[0].title, '现场可用');
   assert.notEqual(fallbackArms(samples, rows, FOCUS_ARMS, 1, new Set(fresh.map(arm => arm.text)))[0].text, fresh[0].text);

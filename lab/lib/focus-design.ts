@@ -137,7 +137,7 @@ export function fallbackArms(samples: Sample[], rows: Observation[], arms: Arm[]
     for (const addition of [first, second]) {
       const text = seed + ' ' + addition;
       if (picked.length < count && !taken.has(text)) {
-        picked.push({ title: label, text, reason: '预设指引：弱题和常用题在「' + label + '」失分最多' });
+        picked.push({ title: label + (addition === second ? ' · 二' : ''), text, reason: '预设指引：弱题和常用题在「' + label + '」失分最多' });
         taken.add(text);
       }
     }

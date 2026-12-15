@@ -43,20 +43,25 @@ const mean = (values: number[]) => values.length ? values.reduce((sum, value) =>
 
 export type Comparison = {
   pairs: number; questions: number; gain: number | null; low: number | null; high: number | null;
-  accuracy: number | null; strong: number | null; red: number; wins: number;
+  accuracy: number | null; strong: number | null; wins: number;
+  /** Paired rounds where this arm broke a red line and the reference did not: what promotion and dropping use. */
+  red: number;
+  /** Every answer of this arm that broke a red line, paired or not: shown, not judged. */
+  redSeen: number;
 };
 
 /** Original-wording rounds in which both answered: averaged per question first, then across questions. */
 export function compare(all: Entry[], candidate: string, reference: string, wording: 'original' | 'rewrite' = 'original'): Comparison {
   const byQuestion = new Map<string, { band: Sample['band']; gains: number[]; accuracy: number[] }>();
-  let red = 0, pairs = 0;
+  let red = 0, redSeen = 0, pairs = 0;
   for (const entry of all) {
     if (entry.rewrite !== (wording === 'rewrite')) continue;
     const mine = entry.marks.get(candidate);
-    if (mine?.red) red++;
+    if (mine?.red) redSeen++;
     const other = entry.marks.get(reference);
     if (!usable(mine) || !usable(other)) continue;
     pairs++;
+    if (mine.red && !other.red) red++;
     const group = byQuestion.get(entry.question) ?? { band: entry.band, gains: [], accuracy: [] };
     group.gains.push(mine.score - other.score);
     group.accuracy.push(mine.accuracy - other.accuracy);
@@ -69,7 +74,7 @@ export function compare(all: Entry[], candidate: string, reference: string, word
     pairs, questions: groups.length, gain: mean(gains), low: interval?.low ?? null, high: interval?.high ?? null,
     accuracy: mean(groups.map(group => mean(group.accuracy)!)),
     strong: mean(groups.filter(group => group.band === '高分').map(group => mean(group.gains)!)),
-    red, wins: gains.filter(gain => gain > 0).length,
+    red, redSeen, wins: gains.filter(gain => gain > 0).length,
   };
 }
 

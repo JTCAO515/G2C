@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings } from '@/lib/db';
-import { candidates, FOCUS_SHARE, observations, readFocus, readSeries, selectionKey, seriesOf } from '@/lib/focus';
+import { candidates, FOCUS_SHARE, readFocus, readSeries, selectionKey, seriesOf } from '@/lib/focus';
 import { armKey, compare, DROP_PAIRS, entries, LIVE, noise, PROMOTE_PAIRS, REWRITE_EVERY } from '@/lib/focus-series';
 import { complete, FOCUS_ARMS, SIZE, scenarioResults, summarize, wording, wordingResults } from '@/lib/focus-design';
 import { roundMode } from '@/lib/models';
@@ -38,12 +38,14 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
   const fresh = !plan || restart ? await candidates() : [];
   const samples = plan?.samples ?? fresh;
   const arms = plan?.arms ?? FOCUS_ARMS;
-  const rows = plan ? await observations(plan) : [];
+  const series = plan ? await readSeries(seriesNo) : [];
+  const latest = series.at(-1)?.generation ?? 0;
+  const history = series.filter(item => item.generation <= plan!.generation);
+  const rows = history.find(item => item.generation === plan?.generation)?.rows ?? [];
   const summary = summarize(samples, rows, arms);
   const topics = scenarioResults(samples, rows, arms);
   const index = plan?.generation ?? 1;
   const historical = current && current.id !== plan?.id;
-  const history = plan ? (await readSeries(seriesNo)).filter(item => item.generation <= plan.generation) : [];
   const pooled = entries(history);
   const champion = plan?.champion ?? null;
   const shake = noise(pooled);
@@ -71,7 +73,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       </div>
       <div className="actions">
         {index > 1 && <Link className="button" href={at(index - 1)}>上一代</Link>}
-        {historical && plan?.generation !== history.at(-1)?.generation && <Link className="button" href={at(index + 1)}>下一代</Link>}
+        {plan && plan.generation < latest && <Link className="button" href={at(index + 1)}>下一代</Link>}
         {seriesNo > 1 && <Link className="button" href={`/focus?series=${seriesNo - 1}`}>上一系列</Link>}
         {historical && <Link href="/focus">回到当前</Link>}
         {!historical && plan?.state === 'active' && <Control intent="pause" expected={plan.id} label="暂停专测" />}
@@ -96,7 +98,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           : <span className="tag warn">分层样本不足，不补造题目，暂不能启动</span>}
       </> : <>
         <b>{summary.best ? '本代优胜：' + summary.best : rows.length < SIZE ? '本代进行中，暂不选优' : '本代没有通过全部条件的变体'}</b>
-        <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。同一段方案跨代保留，同题对照逐代累计。{plan.series ? `每 ${REWRITE_EVERY} 代换一种问法、方案不变，改述只看稳健性，不计入晋级。` : '本系列奇数代原文、偶数代改述（旧规则）。'}挑战方案累计 {PROMOTE_PAIRS} 组原题对照后，若比冠军（起初是现役）提分区间下界大于 0、准确性不降、高分题不退步、无底线失败，就晋级为冠军；累计 {DROP_PAIRS} 组仍未晋级或明显更差的退场，空位由提案模型补新方案。不会自动发布到产品。</p>
+        <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。同一段方案跨代保留，同题对照逐代累计。{plan.champion !== undefined ? `每 ${REWRITE_EVERY} 代换一种问法、方案不变，改述只看稳健性，不计入晋级。` : '这一代按 12-15 之前的旧规则：奇数代原文、偶数代改述，每代换掉两个方案。'}挑战方案累计 {PROMOTE_PAIRS} 组原题对照后，若比冠军（起初是现役）提分区间下界大于 0、准确性不降、高分题不退步、无底线失败，就晋级为冠军；累计 {DROP_PAIRS} 组仍未晋级或明显更差的退场，空位由提案模型补新方案。不会自动发布到产品。</p>
         <p className="small">{plan.note}</p>
         {!historical && plan.pending && <details>
           <summary>回执异常处理</summary>
@@ -121,14 +123,14 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       <p className="small muted">冠军：{reigns.at(-1)?.title ?? '现役（无注入）'}{reigns.length > 1 && ' · 历任：' + reigns.map(item => `第 ${item.generation} 代 ${item.title}`).join(' → ')}
         {shake && ` · 噪声：现役同一题重答一次的标准差约 ${fmt(shake.single, 1)} 分（${shake.questions} 题），所以一代 50 题的配对均差单凭运气就会有 ±${fmt(shake.paired50 * 2, 1)} 分左右的波动。`}</p>
       <table>
-        <thead><tr><th>方案</th><th>状态</th><th>代数</th><th>较现役（组 · 题）</th><th>较冠军</th><th>准确性差</th><th>高分题</th><th>底线失败</th></tr></thead>
+        <thead><tr><th>方案</th><th>状态</th><th>代数</th><th>较现役（组 · 题）</th><th>较冠军</th><th>准确性差</th><th>高分题</th><th>底线失败（现役未犯）</th></tr></thead>
         <tbody>{standings.map(row => <tr key={row.key}>
           <td><details><summary>{row.title}</summary><p className="small">{row.text}</p></details></td>
           <td><span className={`tag ${row.role === '冠军' ? 'accent' : row.role === '已退场' ? '' : 'warn'}`}>{row.role}</span></td>
           <td>{row.first === row.last ? `第 ${row.first} 代` : `第 ${row.first}–${row.last} 代`}</td>
           <td><b>{delta(row.live.gain)}</b>{row.live.low !== null && <div className="small muted">[{delta(row.live.low)}, {delta(row.live.high)}]</div>}<div className="small muted">{row.live.pairs} 组 · {row.live.questions} 题</div></td>
           <td>{row.versus ? <><b>{delta(row.versus.gain)}</b>{row.versus.low !== null && <div className="small muted">[{delta(row.versus.low)}, {delta(row.versus.high)}]</div>}<div className="small muted">{row.versus.pairs} 组</div></> : '—'}</td>
-          <td>{fmt(row.live.accuracy, 2)}</td><td>{delta(row.live.strong)}</td><td>{row.live.red}</td>
+          <td>{fmt(row.live.accuracy, 2)}</td><td>{delta(row.live.strong)}</td><td>{row.live.red}{row.live.redSeen > row.live.red && <div className="small muted">另 {row.live.redSeen - row.live.red} 次现役同轮也未过或未配对</div>}</td>
         </tr>)}</tbody>
       </table>
     </>}

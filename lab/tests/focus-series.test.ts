@@ -43,6 +43,14 @@ test('promotion waits for enough pooled pairs; worse or unsafe challengers leave
   const unsafe = generation(3);
   unsafe.rows[0].marks[2].red = true;
   assert.equal(decide(entries([generation(1), generation(2), unsafe]), null, keys).verdicts[1].outcome, 'drop');
+  // The same red line on the reference's answer to that round is the question, not the arm: it neither counts nor drops.
+  const shared = generation(3);
+  shared.rows[0].marks[0].red = true;
+  shared.rows[0].marks[2].red = true;
+  const sharedResult = compare(entries([shared]), keys[1], LIVE);
+  assert.equal(sharedResult.red, 0);
+  assert.equal(sharedResult.redSeen, 1);
+  assert.equal(decide(entries([generation(1), shared]), null, keys).verdicts[1].outcome, 'keep');
   const strong = generation(3, FOCUS_ARMS, [6, 0, -5]);
   for (const [index, sample] of samples.entries()) if (sample.band === '高分') strong.rows[index].marks[1].score! -= 40;
   assert.equal(decide(entries([generation(1, FOCUS_ARMS, [6, 0, -5]), strong]), null, keys).promoted, null);

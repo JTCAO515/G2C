@@ -37,7 +37,7 @@ export function readReview(receipt: Receipt, count: number, armCount = 2) {
   const flags = (value: unknown, length: number): value is boolean[] =>
     Array.isArray(value) && value.length === length && value.every(flag => typeof flag === 'boolean');
   if (!data || Object.keys(data).sort().join(',') !== 'arms,note,rewrites' ||
-      !flags(data.arms, armCount) || !flags(data.rewrites, count) || typeof data.note !== 'string' || !data.note.trim()) return null;
+      !(armCount === 0 ? Array.isArray(data.arms) : flags(data.arms, armCount)) || !flags(data.rewrites, count) || typeof data.note !== 'string' || !data.note.trim()) return null;
   return { arms: data.arms as boolean[], rewrites: data.rewrites as boolean[], note: data.note as string };
 }
 
@@ -102,7 +102,7 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
   }
   const draft = readObject(receipts.draft, 'end_turn');
   if (!draft || Object.keys(draft).sort().join(',') !== 'arms,rewrites' || !Array.isArray(draft.arms) ||
-      draft.arms.length !== vacancies || !Array.isArray(draft.rewrites) || draft.rewrites.length !== originals.length) {
+      (vacancies > 0 && draft.arms.length !== vacancies) || !Array.isArray(draft.rewrites) || draft.rewrites.length !== originals.length) {
     return unapproved('提案截断或格式不完整');
   }
   if (!receipts.review) {
@@ -120,6 +120,7 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
     await checkpoint();
   }
   const approval = readReview(receipts.review, originals.length, vacancies);
+  if (!vacancies) draft.arms = [];
   if (!approval) return unapproved('复核截断或裁决不完整');
   const arms: Arm[] = [];
   const changes: string[] = [];
@@ -128,13 +129,14 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
         && ![...arms, ...kept].some(arm => arm.text.trim() === candidate.text.trim()) && !tried.has(candidate.text.trim())
         && Array.isArray(candidate.keywords) && candidate.keywords.length <= 12
         && candidate.keywords.every((key: unknown) => typeof key === 'string' && key.trim() && key.length <= 40)) {
-      arms.push({ title: '第 ' + generation + ' 代提案 · ' + (candidate.keywords.length ? '按需注入' : '全局'),
+      arms.push({ title: '第 ' + generation + ' 代提案 ' + (index + 1) + ' · ' + (candidate.keywords.length ? '按需注入' : '全局'),
         text: candidate.text.trim(), reason: candidate.reason.slice(0, 500), keywords: candidate.keywords });
     } else if (seeds[index]) {
       arms.push(seeds[index]);
       changes.push('第 ' + (index + 1) + ' 个新方案未通过双重校验，改用预设指引「' + seeds[index].title + '」');
     }
   }
+  if (arms.length < vacancies) changes.push('预设指引已用完，本代少补 ' + (vacancies - arms.length) + ' 个方案');
   if (rewrite) {
     for (const [index, sample] of samples.entries()) {
       const turns = draft.rewrites[index];

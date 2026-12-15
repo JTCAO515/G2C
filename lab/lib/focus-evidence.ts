@@ -6,9 +6,13 @@ import { complete, scenarioResults, summarize, wording, wordingResults } from '.
 import { roundMode } from './models';
 import { ANSWER_EVIDENCE, type AnswerEvidence } from './score-review';
 
-export async function focusEvidence(plan: Focus) {
+export async function focusEvidence(plan: Focus, withSeries = true) {
+  // The whole series up to this generation: pooled results below, and this generation's rows without a second query.
+  // One question's history (caseHistory) skips it: it would read the whole series once per generation shown.
+  const history = withSeries ? (await readSeries(seriesOf(plan))).filter(item => item.generation <= plan.generation) : [];
+  const current = history.find(item => item.plan.id === plan.id);
   const [rows, answers, verdicts] = await Promise.all([
-    observations(plan),
+    current && current.plan.rounds.length === plan.rounds.length ? current.rows : observations(plan),
     q<AnswerEvidence>(`${ANSWER_EVIDENCE}
       and exists (select 1 from rounds r where r.id = a.round_id and r.data_mode = $2)`,
       [plan.rounds, roundMode()]),
@@ -33,11 +37,10 @@ export async function focusEvidence(plan: Focus) {
       complete: complete(row), interrupted: row.interrupted, variants, suggestions: verdicts.filter(entry => entry.round_id === row.round) };
   });
   // Pooled across the series up to this generation: the numbers promotion uses, not one generation's 50 answers.
-  const history = (await readSeries(seriesOf(plan))).filter(item => item.generation <= plan.generation);
   const all = entries(history);
   const keys = [...new Map(history.flatMap(item => item.arms.map(arm => [armKey(arm), arm] as const))).entries()];
   const champion = plan.champion ?? null;
-  const pooled = {
+  const pooled = !withSeries ? null : {
     champion, noise: noise(all),
     arms: keys.map(([key, arm]) => ({ key, title: arm.title, text: arm.text, keywords: arm.keywords ?? [],
       generations: history.filter(item => item.arms.some(entry => armKey(entry) === key)).map(item => item.generation),
@@ -67,7 +70,7 @@ export async function caseHistory(id: string, end: number, series?: number) {
   return Promise.all(plans.map(async ({ evidence, position }) => {
     const sample = evidence.samples[position];
     const round = evidence.rounds[position];
-    const packet = round ? await focusEvidence({ ...evidence, samples: [sample], rounds: [round] }) : null;
+    const packet = round ? await focusEvidence({ ...evidence, samples: [sample], rounds: [round] }, false) : null;
     const result = packet?.cases[0];
     const best = result?.complete ? result.variants.filter(item => !item.red && item.accuracy! >= result.variants[0].accuracy!)
       .sort((left, right) => right.score! - left.score!)[0] : null;

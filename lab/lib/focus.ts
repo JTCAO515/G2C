@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
-import { acquire, getSettings, json, newId, one, q, release } from './db';
+import { acquire, getSettings, json, logEvent, newId, one, q, release } from './db';
 import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './daily-rounds';
 import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, SIZE, selectSamples, wording, type Arm, type Candidate, type Mark, type Observation, type Sample } from './focus-design';
@@ -80,7 +80,10 @@ async function createGeneration(samples: Sample[], generation: number, designs: 
   if (!base) throw new Error('无法核实现役配置');
   const mode = roundMode();
   const id = 'focus50-' + mode + (series > 1 ? '-s' + series : '') + '-' + generation;
-  const arms = designs.map(({ title, text, keywords, reason }) => ({ title, text, keywords, reason, id: newId('v50'), item: newId('i50') }));
+  // Titles name the arms on the pages and in summaries, so within one generation they must differ.
+  const arms = designs.map(({ title, text, keywords, reason }, index) => ({
+    title: designs.findIndex(other => other.title === title) < index ? title + ' · ' + armKey({ text, keywords }).slice(0, 4) : title,
+    text, keywords, reason, id: newId('v50'), item: newId('i50') }));
   const plan: Focus = { id, generation, mode, samples, arms, note, baseline: base.prompt_id, rounds: [], state: 'active', pending: null,
     ...(series > 1 ? { series } : {}), champion };
   const variants = arms.map((arm, index) => {
@@ -121,11 +124,16 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
   try {
     // JT 2026-12-15: the 50-question series no longer holds the whole day. Scheduled ticks alternate, so it gets at
     // most FOCUS_SHARE of today's rounds and the question bank (new-model refresh, harness tests) the rest.
-    if (!options?.questionId && !options?.matrixId && !options?.force && await focusTurn()) {
-      const report = await focusTick();
-      if (report && (report.rounds.length || report.evolved)) return report;
+    // Whichever side is not due, or did nothing, or failed, leaves the slot to the other, so neither can hold it.
+    const scheduled = !options?.questionId && !options?.matrixId && !options?.force;
+    const focusFirst = scheduled && await focusTurn();
+    if (focusFirst) {
+      const report = await focusAttempt();
+      if (report) return report;
     }
-    return await tick(options);
+    const report = await tick(options);
+    if (scheduled && !focusFirst && !report.rounds.length) return (await focusAttempt()) ?? report;
+    return report;
   } finally {
     await release('focus-router');
   }
@@ -135,13 +143,25 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
 export const FOCUS_SHARE = 0.5;
 export const focusDue = (focusRounds: number, allRounds: number) => focusRounds <= allRounds * FOCUS_SHARE;
 
+/** One 50-question step if it actually played a round or evolved; its failure is logged, never passed on. */
+async function focusAttempt(): Promise<TickReport | null> {
+  try {
+    const report = await focusTick();
+    return report && (report.rounds.length || report.evolved) ? report : null;
+  } catch (error) {
+    await logEvent('error', '50 题复测本轮出错，改跑题库：' + String((error as Error).message ?? error).slice(0, 300));
+    return null;
+  }
+}
+
 async function focusTurn() {
   const plan = await readFocus();
   if (!plan || plan.state !== 'active') return false;
   const today = await one<{ focus: number; total: number }>(
     `select count(*) filter (where r.id in (select jsonb_array_elements_text(h.evidence->'rounds') from harness_reports h
          where h.status = 'focus50' and h.evidence->>'mode' = $1))::int as focus, count(*)::int as total
-     from rounds r where r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
+     from rounds r where r.data_mode = $1
+       and r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
     [plan.mode]);
   return focusDue(today?.focus ?? 0, today?.total ?? 0);
 }
