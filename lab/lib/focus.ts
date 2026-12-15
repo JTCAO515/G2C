@@ -170,7 +170,8 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
       for (let first = true; ; first = false) {
         // Start the next step only if it can finish before the function is cut off: at least the slowest step so far
         // with room to spare, and a full proposal-and-review budget when the step is a generation change.
-        const evolving = (await readFocus())?.rounds.length === SIZE;
+        // A generation change, and the report on the finished generation that follows it, each get the long budget.
+        const evolving = (await readFocus())?.rounds.length === SIZE || !!total.evolved && !total.digest;
         const need = evolving ? FOCUS_EVOLVE_MS : Math.max(FOCUS_STEP_MS, longest * 1.5);
         if (!first && end - Date.now() < need) break;
         const began = Date.now();
@@ -185,7 +186,7 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
           break;
         }
         if (!step || (!step.rounds.length && !step.evolved && !step.digest)) {
-          if (!total.rounds.length && !total.evolved) {
+          if (!total.rounds.length && !total.evolved && !total.digest) {
             const why = step?.skipped ?? '专测已结束';
             // A series that cannot run (question changed, call limit, a receipt to settle) leaves the slot to the
             // bank instead of holding the whole Lab idle; a run still in progress is not such a case.
@@ -197,6 +198,7 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
         }
         total.rounds.push(...step.rounds);
         if (step.evolved) total.evolved = step.evolved;
+        if (step.digest) total.digest = step.digest;
       }
       return total;
     }
@@ -491,19 +493,21 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
  * most DIGEST_TRIES times, so a slow or failing report never blocks the series. Returns the report id when written.
  */
 async function digestStep(series: number): Promise<string | null> {
-  const due = await one<{ id: string; generation: number }>(
-    `select h.id, (h.evidence->>'generation')::int generation from harness_reports h
-     where h.status = 'focus50' and h.evidence->>'mode' = $1 and ${SERIES.replaceAll('evidence', 'h.evidence')} = $2
-       and jsonb_array_length(h.evidence->'rounds') = $3 and h.evidence->'digest' is null
-       and coalesce((h.evidence->'digestTry'->>'tries')::int, 0) < $4
-       and (h.evidence->'digestTry' is null or (h.evidence->'digestTry'->>'started_at')::timestamptz < now() - make_interval(mins => $5))
-       and exists (select 1 from harness_reports n where n.status = 'focus50' and n.evidence->>'mode' = $1
-         and ${SERIES.replaceAll('evidence', 'n.evidence')} = $2 and (n.evidence->>'generation')::int = (h.evidence->>'generation')::int + 1)
-     order by (h.evidence->>'generation')::int limit 1`, [roundMode(), series, SIZE, DIGEST_TRIES, DIGEST_RETRY_MIN]);
-  if (!due) return null;
-  await q(`update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object('started_at', now(),
-      'tries', coalesce((evidence->'digestTry'->>'tries')::int, 0) + 1)) where id = $1`, [due.id]);
+  let generation: number | null = null;
   try {
+    const due = await one<{ id: string; generation: number }>(
+      `select h.id, (h.evidence->>'generation')::int generation from harness_reports h
+       where h.status = 'focus50' and h.evidence->>'mode' = $1 and ${SERIES.replaceAll('evidence', 'h.evidence')} = $2
+         and jsonb_array_length(h.evidence->'rounds') = $3 and h.evidence->'digest' is null
+         and coalesce((h.evidence->'digestTry'->>'tries')::int, 0) < $4
+         and (h.evidence->'digestTry' is null or (h.evidence->'digestTry'->>'started_at')::timestamptz < now() - make_interval(mins => $5))
+         and exists (select 1 from harness_reports n where n.status = 'focus50' and n.evidence->>'mode' = $1
+           and ${SERIES.replaceAll('evidence', 'n.evidence')} = $2 and (n.evidence->>'generation')::int = (h.evidence->>'generation')::int + 1)
+       order by (h.evidence->>'generation')::int limit 1`, [roundMode(), series, SIZE, DIGEST_TRIES, DIGEST_RETRY_MIN]);
+    if (!due) return null;
+    generation = due.generation;
+    await q(`update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object('started_at', now(),
+        'tries', coalesce((evidence->'digestTry'->>'tries')::int, 0) + 1)) where id = $1`, [due.id]);
     const history = await readSeries(series);
     const target = history.find(step => step.generation === due.generation)!;
     const reasons = (await q<{ round_id: string; contestant_id: string; judge_model: string; reason: string }>(
@@ -516,7 +520,9 @@ async function digestStep(series: number): Promise<string | null> {
     await q(`update harness_reports set evidence = jsonb_set(evidence - 'digestTry', '{digest}', $2::jsonb) where id = $1`, [due.id, json(digest)]);
     return due.id;
   } catch (error) {
-    await logEvent('warn', '第 ' + due.generation + ' 代汇报没写成，稍后重试：' + String((error as Error).message ?? error).slice(0, 300));
+    // Never let the report hold the series: log, and the caller plays a round as usual.
+    await logEvent('warn', (generation ? '第 ' + generation + ' 代' : '复测') + '汇报没写成，稍后重试：'
+      + String((error as Error).message ?? error).slice(0, 300)).catch(() => undefined);
     return null;
   }
 }

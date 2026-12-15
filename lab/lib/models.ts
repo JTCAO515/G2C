@@ -21,6 +21,8 @@ export type CallInput = {
   maxOutputTokens?: number;
   maxTotalTokens?: number; // the whole max_tokens, thinking included, with no reasoning headroom added (product parity)
   timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
+  /** Claude only: SDK retries on 429/5xx (client default 2); 0 where one attempt must fit a fixed time budget. */
+  maxRetries?: number;
   allowEmpty?: boolean; // return an empty reply instead of throwing, so the caller can apply G2C's max-turn retry
   purpose: Purpose;
   context?: unknown; // only read by the fake models
@@ -250,7 +252,7 @@ async function callClaude(input: CallInput, started: number): Promise<CallResult
     })),
     thinking: { type: 'adaptive' },
     output_config: { effort: CLAUDE_EFFORT[input.purpose] ?? 'medium' },
-  }, { timeout: input.timeoutMs ?? 150_000 });
+  }, { timeout: input.timeoutMs ?? 150_000, ...(input.maxRetries !== undefined ? { maxRetries: input.maxRetries } : {}) });
   const message = await stream.finalMessage();
   if (message.stop_reason === 'refusal') throw new Error('Claude 拒绝回答（refusal），兜底模型也没有接手');
   const text = message.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('');

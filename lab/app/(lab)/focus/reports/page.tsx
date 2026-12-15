@@ -26,7 +26,7 @@ export default async function FocusReports({ searchParams }: { searchParams: Pro
     {waiting.length > 0 && <p className="small muted">等待写汇报：{waiting.map(step => {
       const tries = step.plan.digestTry?.tries ?? 0;
       return `第 ${step.generation} 代${tries >= DIGEST_TRIES ? `（已试 ${tries} 次未成，不再自动重试）` : tries ? `（第 ${tries} 次未成，稍后重试）` : ''}`;
-    }).join('、')}。复测在跑时，每一步会先补写最早缺的那份。</p>}
+    }).join('、')}。复测在跑时，会先补写最早缺的那份再接着跑题。</p>}
     {!written.length && <p className="muted">这个系列还没有汇报。第 1 代跑完 50 题并排好第 2 代后会写第一份。</p>}
     {written.map(step => <DigestCard key={step.generation} digest={step.plan.digest!} generation={step.generation} series={number} />)}
   </>;

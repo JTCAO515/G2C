@@ -12,6 +12,7 @@ export type Digest = { text: string; model: string; written_at: string; truncate
 export type DigestTry = { started_at: string; tries: number };
 export const DIGEST_TRIES = 3;
 export const DIGEST_RETRY_MIN = 15;
+export const DIGEST_TIMEOUT_MS = 180_000;
 
 type Step = Generation & { plan: Focus };
 /** The judges' reasons for one answer: round id, contestant id ('live' for the live prompt), reason text. */
@@ -125,9 +126,10 @@ export async function writeDigest(history: Step[], generation: number, reasons: 
     return { text: '## 一句话结论\n模拟流程，第 ' + generation + ' 代没有真实模型汇报。', model: 'fake', written_at: new Date().toISOString() };
   }
   const reply = await callModel({ model: CLAUDE_OPUS, purpose: 'synthesize', system: DIGEST_SYSTEM,
-    messages: [{ role: 'user', content: JSON.stringify(input) }], maxOutputTokens: 4000, timeoutMs: 240_000 });
+    // One attempt of at most 3 minutes, so a report step fits the time a scheduled run keeps for it; failures retry later.
+    messages: [{ role: 'user', content: JSON.stringify(input) }], maxOutputTokens: 4000, timeoutMs: DIGEST_TIMEOUT_MS, maxRetries: 0 });
   const text = reply.text.trim();
   if (text.length < 200) throw new Error('汇报过短或为空（' + (reply.finishReason ?? '未知') + '）');
   return { text, model: CLAUDE_OPUS, written_at: new Date().toISOString(),
-    ...(reply.finishReason && reply.finishReason !== 'end_turn' ? { truncated: true } : {}) };
+    ...(reply.finishReason === 'length' ? { truncated: true } : {}) };
 }
