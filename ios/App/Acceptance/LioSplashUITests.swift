@@ -101,8 +101,6 @@ import XCTest
         XCTAssertTrue(code.waitForExistence(timeout: 10))
         code.tap(); code.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
         app.buttons["demo.invite.continue"].tap()
-        let agree = app.buttons["demo.invite.signin"]
-        XCTAssertTrue(agree.waitForExistence(timeout: 10)); agree.tap()
         let answer = app.staticTexts.matching(identifier: "lio.answer")
             .matching(NSPredicate(format: "label == %@", "Existing Lio answer")).firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 20))

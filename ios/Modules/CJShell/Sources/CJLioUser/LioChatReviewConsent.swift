@@ -8,8 +8,8 @@ import SwiftUI
 /// `G2CChatReviewConsentEnabled`, off unless the build says YES; with it off nothing is asked, kept or sent.
 ///
 /// The question is asked once per account, for every account. Saying no changes nothing else in the App: no feature
-/// reads this choice. It can be changed at any time under Me → Privacy. It does not depend on the first-launch consent
-/// (`G2CConsentEnabled`): the choice has its own file.
+/// reads this choice. It can be changed at any time under Me → Privacy. It does not depend on the account's consent
+/// record (`LioConsent`): the choice has its own file.
 enum LioChatReviewConsentFeature {
     static let infoKey = "G2CChatReviewConsentEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
@@ -395,7 +395,7 @@ struct LioChatReviewSection: View {
     }
 }
 
-/// Me → Privacy in a build without the first-launch consent page: only this choice.
+/// Me → Privacy where no consent record is kept (previews): only this choice.
 struct LioChatReviewPrivacyView: View {
     let language: LioLanguage
     let consent: LioChatReviewConsent

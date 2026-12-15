@@ -67,7 +67,7 @@ struct LioFormalSignInTests {
     }
 
     /// While a sign-in runs the channels are disabled. SwiftUI's .disabled does not reach Apple's UIKit button, so the
-    /// wrapper passes it on and also ignores taps and the VoiceOver action; the consent page refuses a second start.
+    /// wrapper passes it on and also ignores taps and the VoiceOver action; the sign-in start refuses a second one (no consent page stands in front of it, JT 12-15).
     @Test func appleSystemButtonHonoursDisabled() throws {
         let sources = Self.ios.appendingPathComponent("Modules/CJShell/Sources/CJLioUser")
         let apple = try String(contentsOf: sources.appendingPathComponent("LioAppleIDButton.swift"), encoding: .utf8)
@@ -76,7 +76,7 @@ struct LioFormalSignInTests {
         let screen = try String(contentsOf: sources.appendingPathComponent("LioSignInScreen.swift"), encoding: .utf8)
         #expect(screen.contains(".accessibilityAction { if isEnabled { action() } }"))
         let invitation = try String(contentsOf: sources.appendingPathComponent("LioInvitationView.swift"), encoding: .utf8)
-        #expect(invitation.contains("guard consent == action, !isBusy, !formalBusy else { return }"))
+        #expect(invitation.contains("guard !isBusy, !formalBusy else { pendingPassword = nil; return }"))
     }
 
     /// Tokens, nonces and network calls belong to the App target; this module only shows pages and calls back.

@@ -3,23 +3,6 @@ import Foundation
 import Observation
 import SwiftUI
 
-/// #1747 (W4-3): the first-launch consent page and the AI processing choice, behind `G2CConsentEnabled`, off unless
-/// the build says YES. Without it the app behaves as before: nothing is asked and nothing is withheld. The wording and
-/// the rules are `docs/privacy/consent-screens.md`.
-enum LioConsentFeature {
-    static let infoKey = "G2CConsentEnabled"
-    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
-
-    static var enabledInBuild: Bool {
-        if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) { return true }
-        #if DEBUG
-        return ProcessInfo.processInfo.arguments.contains("--lio-consent-preview")
-        #else
-        return false
-        #endif
-    }
-}
-
 /// The traveller's choices for one account, on this device only: one file in the account's message folder, removed
 /// with the account's other files on account deletion. Nothing is uploaded (a server record is a separate ticket).
 @MainActor public struct LioConsentStore {
@@ -61,7 +44,7 @@ enum LioConsentFeature {
         }
     }
 
-    /// The saved choices, or nil. A damaged or newer file reads as no choice: the page is shown again.
+    /// The saved choices, or nil. A damaged or newer file reads as no choice (`hasFile` tells it from no file).
     func load() throws -> Record? {
         let data: Data
         do {
@@ -72,6 +55,9 @@ enum LioConsentFeature {
         guard let record = try? JSONDecoder().decode(Record.self, from: data), record.version == 1 else { return nil }
         return record
     }
+
+    /// Whether a file is there, readable or not.
+    var hasFile: Bool { FileManager.default.fileExists(atPath: file.path) }
 
     func save(_ record: Record) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
@@ -108,6 +94,8 @@ final class LioConsent {
     @ObservationIgnored private let store: LioConsentStore?
     private var record: LioConsentStore.Record?
     private(set) var revision = 0
+    /// The record was made at sign-in and is not on disk yet.
+    private var implied = false
 
     /// `store` nil keeps the choices in memory for this session only (previews).
     init(store: LioConsentStore?) {
@@ -115,12 +103,40 @@ final class LioConsent {
         record = (try? store?.load()) ?? nil
     }
 
-    /// The traveller has agreed to the data storage, so the app may be used.
+    /// The home screen's consent for a signed-in account. JT 12-15: no consent page stands in front of the app; signing
+    /// in is the agreement to the terms and the privacy policy. An account with no file yet starts with a record
+    /// (storage agreed, AI processing on) that lives in memory at once and is written by `persistImpliedAgreement`
+    /// (the home screen's task, for the session that is current), and keeps the choices under Me → Privacy; memory,
+    /// location and chat review are still asked for when they are used. A file that exists but can't be read is never
+    /// replaced here: the account stays unagreed (AI processing off) until it chooses under Me → Privacy.
+    static func forSignedIn(store: LioConsentStore?, at date: Date = .now) -> LioConsent {
+        let consent = LioConsent(store: store)
+        guard !consent.storageAgreed, store?.hasFile != true else { return consent }
+        #if DEBUG
+        // Debug only (`--lio-ai-off-preview`): a new account starts with AI processing off, for screenshots and UI tests.
+        let aiOn = !ProcessInfo.processInfo.arguments.contains("--lio-ai-off-preview")
+        #else
+        let aiOn = true
+        #endif
+        consent.record = LioConsentStore.Record(version: 1, storageAgreedAt: date, aiProcessing: aiOn, aiChangedAt: date)
+        consent.implied = true
+        return consent
+    }
+
+    /// Writes the record made by `forSignedIn`, once, for a session that is still current. Until it is written (or if it
+    /// can't be) the choice holds for this run only and the next start makes it again.
+    func persistImpliedAgreement(isCurrent: @MainActor () -> Bool = { true }) {
+        guard implied, isCurrent(), let record else { return }
+        do { try store?.save(record) } catch { return }
+        implied = false
+    }
+
+    /// The account has agreed to the data storage (by signing in), so the app may be used.
     var storageAgreed: Bool { record != nil }
-    /// Content may be sent to Alibaba Cloud Model Studio. False until the first page was answered.
+    /// Content may be sent to Alibaba Cloud Model Studio. False while the account is unagreed (its file couldn't be read).
     var aiProcessing: Bool { record?.aiProcessing == true }
 
-    /// The first page: agree to the storage, and choose AI processing. False (nothing changes) when the session is no
+    /// Records the account's agreement and its AI processing choice. False (nothing changes) when the session is no
     /// longer current or it can't be saved.
     @discardableResult
     func agree(aiProcessing: Bool, at date: Date = .now, isCurrent: @MainActor () -> Bool = { true }) -> Bool {
@@ -128,18 +144,22 @@ final class LioConsent {
         let new = LioConsentStore.Record(version: 1, storageAgreedAt: date, aiProcessing: aiProcessing, aiChangedAt: date)
         do { try store?.save(new) } catch { return false }
         record = new
+        implied = false
         revision += 1
         return true
     }
 
-    /// Turns AI processing on or off (Me → Privacy). False when the first page has not been answered or it can't be saved.
+    /// Turns AI processing on or off (Me → Privacy). An account with no record yet (its file couldn't be read) is
+    /// agreed by this explicit choice. False when it can't be saved.
     @discardableResult
     func setAIProcessing(_ on: Bool, at date: Date = .now, isCurrent: @MainActor () -> Bool = { true }) -> Bool {
-        guard isCurrent(), let record else { return false }
+        guard isCurrent() else { return false }
+        guard let record else { return agree(aiProcessing: on, at: date, isCurrent: isCurrent) }
         let new = LioConsentStore.Record(version: 1, storageAgreedAt: record.storageAgreedAt, aiProcessing: on, aiChangedAt: date,
                                          memory: record.memory)
         do { try store?.save(new) } catch { return false }
         self.record = new
+        implied = false
         revision += 1
         return true
     }
@@ -200,6 +220,7 @@ final class LioConsent {
                                          aiChangedAt: record.aiChangedAt, memory: memory)
         do { try store?.save(new) } catch { return false }
         self.record = new
+        implied = false
         revision += 1
         return true
     }
@@ -226,7 +247,7 @@ private struct LioConsentSessionKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// The account's consent (#1747); nil when the build does not ask for it, which means nothing is withheld.
+    /// The account's consent record (#1747); nil only where no home screen made one (previews, tests).
     var lioConsent: LioConsent? {
         get { self[LioConsentKey.self] }
         set { self[LioConsentKey.self] = newValue }

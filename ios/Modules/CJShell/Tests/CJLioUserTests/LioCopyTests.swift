@@ -159,7 +159,6 @@ struct LioCopyTests {
         let userFiles = enumerator.compactMap { $0 as? URL }.filter { ["swift", "json"].contains($0.pathExtension) }
         #expect(!userFiles.isEmpty)
         let files = userFiles + [
-            shell.appendingPathComponent("Sources/CJShell/DemoV2ConsentView.swift"),
             shell.appendingPathComponent("Sources/CJShell/LioRecordedTripMap.swift"),
             shell.appendingPathComponent("Sources/CJShell/LioSavedMemoryView.swift"),
             shell.appendingPathComponent("Sources/CJShell/LioMemoryCategory.swift"),
