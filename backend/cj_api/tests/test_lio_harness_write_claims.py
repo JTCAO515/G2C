@@ -744,3 +744,24 @@ class WriteClaims(unittest.TestCase):
         for text in ('Your preference for tea and a plan B has been saved.', 'Your preference for tea with milk has been saved.'):
             self.check_claim(text, False, tea)
 
+    def test_you_as_the_object_of_help_is_not_the_subject_of_an_instruction(self):
+        """"帮你再确认你的偏好已保存" reports a result; "你可以确认" tells the traveler to look."""
+        for text in ('我已帮你再确认你的偏好已保存。', '已帮你先确认你的记忆已删除。', '向您再确认您的偏好已保存。',
+                     '跟你再确认你的第二天行程已保存。', '替你再确认你的偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'))
+        self.check_claim('我已帮你再确认你的偏好已保存。', False, MEMORY)
+        for text in ('你可以确认你的偏好已保存。', '你可以再确认偏好和行程都已保存。', '请你再确认你的偏好已保存。'):
+            self.check_claim(text, False)
+
+    def test_more_plan_shaped_second_objects_after_for_need_a_trip_receipt(self):
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for tea and a plan for tomorrow have been saved.',
+                     "Your preference for tea and next day's plan have been saved.",
+                     'Your preference for tea and a second-day plan have been saved.',
+                     'Your preference for tea and a day-two plan have been saved.',
+                     'Your preference for tea and a brand new plan have been saved.',
+                     'Your preference for tea and the schedule have been saved.'):
+            self.check_claim(text, True, tea)
+            self.check_claim(text, False, tea, TRIP)
+

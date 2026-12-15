@@ -264,11 +264,13 @@ _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 # "Monday's plan"), or a new/revised plan. "a trip to the market" and "a plan B" stay context.
 _PLAN_NOUN = r'(?:plans?|itinerar(?:y|ies)|trips?|schedules?|routes?)\b'
 _ATTACHED_PLAN = re.compile(
-    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's|(?:mon|tues|wednes|thurs|fri|satur|sun)day's)\s+"
+    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's|(?:the )?next day's|(?:mon|tues|wednes|thurs|fri|satur|sun)day's)\s+"
     rf"(?:[\w'-]+\s+){{0,3}}?(?:{_EN_DAY}\s+)?{_PLAN_NOUN}|"
     rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,3}}?{_EN_DAY}\s+{_PLAN_NOUN}|"
-    rf'(?:an?\s+)?{_PLAN_NOUN}\s+for\s+{_EN_DAY}|'
-    rf"an?\s+(?:(?:new|revised|updated|modified|changed|different|fresh|latest|full|complete|detailed|whole|reworked)\s+)+{_PLAN_NOUN}|"
+    rf'(?:an?\s+)?{_PLAN_NOUN}\s+for\s+(?:{_EN_DAY}|tomorrow|today|the (?:next|following) day)|'
+    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,2}}?(?:(?:first|second|third|fourth|next|following)[- ]day|day[- ](?:one|two|three|four|five|\d+))\s+{_PLAN_NOUN}|"
+    rf"the\s+(?:[\w'-]+\s+){{0,2}}?(?:schedules?|itinerar(?:y|ies))\b|"
+    rf"an?\s+(?:(?:brand\s+)?(?:new|revised|updated|modified|changed|different|fresh|latest|full|complete|detailed|whole|reworked)\s+)+{_PLAN_NOUN}|"
     r'an?\s+(?:[\w-]+\s+){0,2}?(?:itinerar(?:y|ies)|schedules?)\b)', _I)
 _ATTRIBUTIVE = re.compile(r'\b(?:your|the|my|a|an)\s+(?:(?:previously|newly|new|latest|recently)\s+)*$', _I)
 
@@ -284,10 +286,10 @@ def _split_context(target):
     # plainly a plan or itinerary of its own ("a new Day 2 plan", "this itinerary", "tomorrow's plan") is never context.
     later = []
     for part in parts[1:]:
-        if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I):
-            later.append(part)
-        elif _ATTACHED_PLAN.match(part.strip()):
-            later.append(part if _OBJECT.search(part) else f'{part} plan')  # "this schedule": name what it is
+        attached = _ATTACHED_PLAN.match(part.strip())
+        if attached or re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I):
+            # "this schedule" / "the schedule": name what it is, so the receipt check sees a trip.
+            later.append(part if _OBJECT.search(part) or not attached else f'{part} plan')
     return target[:context.start()], ' '.join(later)
 
 
@@ -407,7 +409,7 @@ _ZH_HEDGE = re.compile(
     # opens with it ("确认您的偏好已记下") reports a result and is a claim like any other.
     r'(?:^|(?<=[那就再先请要得但而且并还只才]))等|'
     r'(?:请|麻烦|劳烦|需要|必须|应当?|记得|务必|自行|要|得)(?:你|您)?(?:再|先|务必|自行)?确认|'
-    r'(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'
+    r'(?<![帮替给为向跟和对让由])(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'  # 你 as the subject, not "帮你"
     r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
 
 
