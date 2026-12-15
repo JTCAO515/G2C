@@ -12,7 +12,14 @@ any question is sent, not only accounted afterwards.
 - After the run the operator reads the actual cost back from Hong Kong and calls ``settle``. The
   settled amount then replaces the reservation. A run that is never settled keeps counting at
   its reservation.
-- The cap is a constant. No argument or environment variable raises it or moves the ledger.
+- The cap is a constant. No argument or environment variable raises it or moves the ledger: the
+  ledger path comes from the password database, not ``$HOME``. The ledger is per operator Mac
+  and user; run the evaluation only from the one operator account on the one operator Mac.
+- A missing ledger stops every real run. ``init`` creates an empty one only when the spend table
+  has no evaluation booking at all; otherwise the ledger was lost and the coordination thread
+  rebuilds it by hand. Deleting the ledger never gives the month back.
+- A settled amount above its reservation is reported as ``OVER_RESERVATION`` and blocks further
+  bookings for the rest of that month.
 - The ledger lives outside the session and the repository, at ``LEDGER``, 0600 in a 0700 folder.
   It holds run ids, months, amounts, case and send counts, source SHAs and short evidence
   labels: no answers, tokens or account data. A ledger that cannot be read stops every real run;
@@ -27,6 +34,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import pwd
 import re
 import stat
 import uuid
@@ -36,12 +44,13 @@ MONTHLY_CAP_CNY = Decimal('200')
 # ¥0.016 per turn, and Hong Kong is not cheaper. A lower --cost-per-turn-cny is raised to this.
 MIN_COST_PER_TURN_CNY = Decimal('0.02')
 SHANGHAI = timezone(timedelta(hours=8))
-LEDGER = Path.home() / '.local/state/g2c-eval/release-eval/monthly-ledger.json'
+LEDGER = Path(pwd.getpwuid(os.getuid()).pw_dir) / '.local/state/g2c-eval/release-eval/monthly-ledger.json'
 LEDGER_VERSION = 'G2C-release-eval-ledger.1'
 TICKET = '#1761'
 APPROVAL = 'JT 12-15 经 101 总控（月 ≤ ¥200）'
 RUN_ID = re.compile(r'rev-\d{8}-[0-9a-f]{12}')
-EVIDENCE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,119}')
+EVIDENCE = re.compile(r'hk-[A-Za-z0-9._:/@+-]{1,61}')
+BOOKING_MARK = '发版后评测预占 rev-'
 SHA = re.compile(r'[0-9a-f]{40}')
 MAX_CNY = Decimal('1000')
 
@@ -90,7 +99,8 @@ def _read(path):
     try:
         descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
     except FileNotFoundError:
-        return _empty()
+        raise BudgetRefused(f'评测月度账本不存在：{path}。第一次用先跑 `eval_sender init --spend-md coord/spend.md`；'
+                            '如果以前跑过，账本是丢了，找总控核对花费表后手工重建，不从 0 重计') from None
     except OSError:
         raise BudgetRefused(f'评测月度账本打不开：{path}；核对后再跑') from None
     with os.fdopen(descriptor, 'rb') as handle:
@@ -175,6 +185,29 @@ class _Locked:
         return False
 
 
+def init(*, spend_md, ledger=None):
+    """Create the empty ledger once; refused when it exists or the spend table shows past bookings."""
+    spend_path = _spend_target(spend_md)
+    path = Path(ledger or LEDGER)
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    _check_private(os.stat(path.parent), '目录')
+    lock = os.open(path.with_name(path.name + '.lock'), os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if os.path.lexists(path):
+            raise BudgetRefused(f'拒绝：账本已存在：{path}')
+        if BOOKING_MARK in spend_path.read_text(encoding='utf-8'):
+            raise BudgetRefused('拒绝：花费表里已有发版后评测的预占记录，说明账本丢了；找总控核对后手工重建，不从 0 重计')
+        _write(path, _empty())
+    finally:
+        os.close(lock)
+    return str(path)
+
+
+def _over(entry):
+    return entry['actual_cny'] is not None and Decimal(entry['actual_cny']) > Decimal(entry['reserved_cny'])
+
+
 def _effective(entry):
     return Decimal(entry['actual_cny'] if entry['actual_cny'] is not None else entry['reserved_cny'])
 
@@ -221,6 +254,9 @@ def reserve(*, ceiling_cny, cases, sends, source_sha, spend_md, now=None, ledger
     month = month_of(now)
     with _Locked(ledger or LEDGER) as value:
         before = month_total(value, month)
+        over = [e['run_id'] for e in value['entries'] if e['month'] == month and _over(e)]
+        if over:
+            raise BudgetRefused(f'拒绝真调用：{month} 有实结超过预占的运行（{", ".join(over)}），本月停跑，找总控')
         if before + ceiling > MONTHLY_CAP_CNY:
             raise BudgetRefused(f'拒绝真调用：{month} 已记 ¥{before}，本次预占 ¥{ceiling}，'
                                 f'会超过每月上限 ¥{MONTHLY_CAP_CNY}（{APPROVAL}）；下月再跑或找总控')
@@ -245,9 +281,7 @@ def settle(*, run_id, actual_cny, evidence, spend_md, now=None, ledger=None):
     now = now or datetime.now(SHANGHAI)
     if type(run_id) is not str or not RUN_ID.fullmatch(run_id):
         raise BudgetRefused('拒绝：run id 格式不对')
-    if type(evidence) is not str or not EVIDENCE.fullmatch(evidence):
-        raise BudgetRefused('拒绝：--evidence 要写香港读回的短标签（字母数字和 ._:/@+-，≤120 字）')
-    actual = _money(actual_cny, name='--actual-cny')
+    actual = _money(actual_cny, name='--actual-cny（超过上限说明花费失控：停下，人工核对后报总控）')
     spend_path = _spend_target(spend_md)
     with _Locked(ledger or LEDGER) as value:
         matches = [e for e in value['entries'] if e['run_id'] == run_id]
@@ -256,15 +290,19 @@ def settle(*, run_id, actual_cny, evidence, spend_md, now=None, ledger=None):
         entry = matches[0]
         if entry['actual_cny'] is not None:
             raise BudgetRefused(f'拒绝：{run_id} 已实结 ¥{entry["actual_cny"]}，不能改')
+        if type(evidence) is not str or not EVIDENCE.fullmatch(evidence):
+            raise BudgetRefused('拒绝：--evidence 要写香港读回的短标签：hk- 开头，字母数字和 ._:/@+-，≤64 字；不要贴令牌')
         entry.update(actual_cny=str(actual), settled_at=now.astimezone(SHANGHAI).isoformat(timespec='seconds'),
                      evidence=evidence)
         _write(Path(ledger or LEDGER), value)
         total = month_total(value, entry['month'])
+    over = _over(entry)
     _append_row(spend_path, [now.astimezone(SHANGHAI).date().isoformat(), TICKET,
-                             f'发版后评测实结 {run_id}（预占 ¥{entry["reserved_cny"]}，读回 {evidence}）；'
+                             ('【超预占，本月停跑】' if over else '') + f'发版后评测实结 {run_id}（预占 ¥{entry["reserved_cny"]}，读回 {evidence}）；'
                              f'{entry["month"]} 累计 ¥{total}/¥{MONTHLY_CAP_CNY}',
                              f'≤ ¥{entry["reserved_cny"]}', APPROVAL, f'¥{actual}'])
-    return dict(entry=entry, month=entry['month'], month_total_cny=str(total), cap_cny=str(MONTHLY_CAP_CNY))
+    return dict(entry=entry, month=entry['month'], month_total_cny=str(total), cap_cny=str(MONTHLY_CAP_CNY),
+                over_reservation=over)
 
 
 def status(*, now=None, ledger=None):

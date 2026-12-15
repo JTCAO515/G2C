@@ -58,6 +58,8 @@ uv run --locked python -B -m eval.release_eval.report compare OLD_RUN.json NEW_R
   - `eval_sender run --real` 在第一次发题前把本次 `--max-cost-cny` 整额预占进本机账本（`~/.local/state/g2c-eval/release-eval/monthly-ledger.json`，0600），本月合计会超过 ¥200 就拒绝；上限是常量，不能用参数或环境变量调高；每轮单价按不低于 ¥0.02 估。
   - 每笔预占都在 `--spend-md`（`coord/spend.md`）追加一行；中断或崩溃的运行仍按预占计。
   - 跑完从香港读回实际花费后：`python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence 标签 --spend-md coord/spend.md`，实结只能写一次；没实结的按预占计。`python -B -m deploy.hk.eval_sender budget` 看本月余额。
-  - 账本读不懂或权限不对就停，不从 0 重计。
+  - 账本读不懂、权限不对或不存在就停，不从 0 重计。第一次用先 `python -B -m deploy.hk.eval_sender init --spend-md coord/spend.md`；花费表里已有评测预占行时 init 拒绝（账本丢了，找总控手工重建）。账本路径取自系统用户表，不随 `$HOME` 变；只在一台操作员 Mac、一个操作员账号上跑，换机器或换用户等于另起一本账。
+  - 实结超过预占会打印 `OVER_RESERVATION`，花费表那一行标「超预占，本月停跑」，本月不再接受预占，找总控。
+  - 单次预占没有另设上限（JT 12-15 只批了月上限）；花费表「单项超过 ¥100 要 JT 批」是否覆盖单次运行，由总控定。
 
-仍待做：香港发题适配层（真实 Sender，见上）、挂点接上跑批与对比报告、第一次真跑。真跑属于花钱停点，每次 `--real` 先问统筹。
+仍待做：挂点接上跑批与对比报告。真跑已按 JT 12-15「常开、月 ≤ ¥200」批准，不再每次先问统筹；月上限由账本硬性执行。

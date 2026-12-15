@@ -23,6 +23,8 @@ def env(tmp_path, monkeypatch):
 
 
 def book(spend, cny, now=DEC, sha=None):
+    if not os.path.lexists(eval_budget.LEDGER) and spend is not None and os.path.exists(spend):
+        eval_budget.init(spend_md=spend)
     return eval_budget.reserve(ceiling_cny=cny, cases=2, sends=6, source_sha=sha, spend_md=spend, now=now)
 
 
@@ -111,6 +113,7 @@ def _cli(tmp_path, monkeypatch, sent, max_cost='1'):
 
 def test_cli_books_before_the_first_call_and_refuses_over_the_cap(env, tmp_path, monkeypatch, capsys):
     ledger, spend = env
+    eval_budget.init(spend_md=spend)
     sent = [];args = _cli(tmp_path, monkeypatch, sent)
     with pytest.raises(BudgetRefused, match='--spend-md'):eval_sender.main(args + ['--output', str(tmp_path / 'a.json')])
     assert sent == [] and not (tmp_path / 'a.json').exists()
@@ -134,3 +137,45 @@ def test_cap_cannot_be_raised_from_the_command_line(env, tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         eval_sender.main(args + ['--output', str(tmp_path / 'x.json'), '--monthly-cap-cny', '1000'])
     assert sent == []
+
+
+def test_deleted_ledger_stops_runs_and_init_refuses_after_bookings(env, tmp_path):
+    ledger, spend = env
+    with pytest.raises(BudgetRefused, match='不存在'):
+        eval_budget.reserve(ceiling_cny=1, cases=1, sends=1, source_sha=None, spend_md=spend, now=DEC)
+    book(spend, 200)
+    ledger.unlink()
+    with pytest.raises(BudgetRefused, match='不存在'):
+        eval_budget.reserve(ceiling_cny=1, cases=1, sends=1, source_sha=None, spend_md=spend, now=DEC)
+    with pytest.raises(BudgetRefused, match='账本丢了'):eval_budget.init(spend_md=spend)
+    assert not ledger.exists()
+    fresh = tmp_path / 'fresh.md';fresh.write_text(HEADER)
+    eval_budget.init(spend_md=fresh)
+    with pytest.raises(BudgetRefused, match='已存在'):eval_budget.init(spend_md=fresh)
+
+
+def test_ledger_path_ignores_home(tmp_path):
+    import pwd
+    import subprocess
+    import sys
+    code = 'from deploy.hk import eval_budget; print(eval_budget.LEDGER)'
+    out = subprocess.run([sys.executable, '-B', '-c', code], env=dict(os.environ, HOME=str(tmp_path)),
+                         capture_output=True, text=True, check=True).stdout.strip()
+    assert out.startswith(pwd.getpwuid(os.getuid()).pw_dir + '/') and not out.startswith(str(tmp_path))
+
+
+def test_over_reservation_is_reported_and_stops_the_month(env):
+    _, spend = env
+    rid = book(spend, 5)['entry']['run_id']
+    done = eval_budget.settle(run_id=rid, actual_cny='7', evidence='hk-usage', spend_md=spend, now=DEC)
+    assert done['over_reservation'] is True and '超预占' in spend.read_text().splitlines()[-1]
+    with pytest.raises(BudgetRefused, match='本月停跑'):book(spend, 1)
+    assert book(spend, 1, now=JAN)['month'] == '2027-01'
+
+
+def test_evidence_must_be_a_short_hk_label(env):
+    _, spend = env
+    rid = book(spend, 1)['entry']['run_id']
+    for bad in ['usage', 'hk-' + 'a' * 62, 'eyJhbGciOi.x.y', 'hk-a b']:
+        with pytest.raises(BudgetRefused, match='hk-'):
+            eval_budget.settle(run_id=rid, actual_cny='0.5', evidence=bad, spend_md=spend, now=DEC)

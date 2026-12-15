@@ -14,7 +14,10 @@ CASE = dict(id='case-a', locale='zh', turns=['第一句', '第二句'])
 
 @pytest.fixture(autouse=True)
 def _private_ledger(tmp_path, monkeypatch):
-    monkeypatch.setattr(eval_budget, 'LEDGER', tmp_path / 'state' / 'ledger.json')
+    ledger = tmp_path / 'state' / 'ledger.json'
+    monkeypatch.setattr(eval_budget, 'LEDGER', ledger)
+    ledger.parent.mkdir(mode=0o700)
+    eval_budget._write(ledger, eval_budget._empty())
 
 
 class Clock:

@@ -16,9 +16,11 @@ the run when that would pass ¥200 this month (``deploy.hk.eval_budget``, #1761)
 names the coordination spend table that gets one row per booking. After reading the actual cost
 back from Hong Kong:
 
-    python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence LABEL \
+    python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence hk-LABEL \\
         --spend-md coord/spend.md
-    python -B -m deploy.hk.eval_sender budget Only case
+    python -B -m deploy.hk.eval_sender budget
+
+The ledger must exist first (``init --spend-md coord/spend.md``, once per operator Mac). Only case
 ids that ``eval.release_eval.bank.load_bank`` returns are accepted. Each send opens a new
 conversation and plays every turn in it; only the last turn's answer and timing are returned.
 Timing is what the client sees: ``first_token_ms`` is the first timeline poll that shows answer
@@ -226,6 +228,8 @@ def main(argv=None):
     pay.add_argument('--evidence', required=True)
     pay.add_argument('--spend-md', required=True)
     sub.add_parser('budget')
+    start = sub.add_parser('init')
+    start.add_argument('--spend-md', required=True)
     args = parser.parse_args(argv)
     if args.command == 'login':
         print(json.dumps(dict(result='SESSION_WRITTEN', expires_at=login(args.invite_file, args.session_out))))
@@ -233,8 +237,12 @@ def main(argv=None):
     if args.command == 'settle':
         done = eval_budget.settle(run_id=args.run_id, actual_cny=args.actual_cny, evidence=args.evidence,
                                   spend_md=args.spend_md)
-        print(json.dumps(dict(result='SETTLED', run_id=args.run_id, month=done['month'],
+        print(json.dumps(dict(result='OVER_RESERVATION' if done['over_reservation'] else 'SETTLED',
+                              run_id=args.run_id, month=done['month'],
                               month_total_cny=done['month_total_cny'], cap_cny=done['cap_cny'])))
+        return 0
+    if args.command == 'init':
+        print(json.dumps(dict(result='LEDGER_CREATED', ledger=eval_budget.init(spend_md=args.spend_md))))
         return 0
     if args.command == 'budget':
         print(json.dumps(dict(result='BUDGET', **eval_budget.status())))
