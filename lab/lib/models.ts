@@ -33,6 +33,9 @@ export type CallResult = {
   cachedTokens: number;
   finishReason: string | null; // part of inputTokens
   servedModel?: string | null; // the model id the provider says answered, e.g. after deepseek-flash moved to a new snapshot
+  // DeepSeek answers with the alias it was asked for ("deepseek-flash"); its system_fingerprint is what changes with a new
+  // deployment, so it is the only sign in the reply of which snapshot answered.
+  fingerprint?: string | null;
 };
 
 export class ModelUnavailable extends Error {}
@@ -166,15 +169,19 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         ...(chosen.providerOptions ? { providerOptions: chosen.providerOptions } : {}),
         abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
       };
-      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null, servedModel: string | null = null;
+      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null, servedModel: string | null = null,
+        fingerprint: string | null = null;
       if (input.purpose === 'answer') {
         // Answers stream, as the App's do, so the time to the first character is measured, not only the total.
-        const stream = streamText({ ...request, onError: () => {} });
+        const stream = streamText({ ...request, includeRawChunks: true, onError: () => {} });
         text = '';
         for await (const part of stream.fullStream) {
           if (part.type === 'text-delta') {
             if (firstTokenMs === null && part.text.trim()) firstTokenMs = Date.now() - started;
             text += part.text;
+          } else if (part.type === 'raw') {
+            const value = (part.rawValue as { system_fingerprint?: unknown } | null)?.system_fingerprint;
+            if (fingerprint === null && typeof value === 'string' && value) fingerprint = value.slice(0, 120);
           } else if (part.type === 'error') {
             throw part.error;
           }
@@ -185,6 +192,8 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         const response = await generateText(request);
         text = response.text; usage = response.usage; finish = response.finishReason;
         servedModel = response.response?.modelId ?? null;
+        const body = response.response?.body as { system_fingerprint?: unknown } | undefined;
+        if (typeof body?.system_fingerprint === 'string' && body.system_fingerprint) fingerprint = body.system_fingerprint.slice(0, 120);
       }
       if (!text.trim() && !input.allowEmpty) {
         throw new Error(`empty reply (finish: ${finish}, ${usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
@@ -199,6 +208,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
         cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
         servedModel,
+        fingerprint,
       };
     }
     if (!result.text.trim() && !input.allowEmpty) throw new Error('empty reply');
