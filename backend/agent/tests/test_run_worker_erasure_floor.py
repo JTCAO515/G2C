@@ -21,7 +21,7 @@ class ErasureFloor(unittest.TestCase):
         binding = self.binding()
         with patch.object(cj_trace, 'traced_scope', return_value=True):
             self.worker(lambda b: 7)._note_erasure_floor(binding)
-        self.assertEqual(cj_trace.floor_of('run-1'), 7)
+        self.assertEqual(cj_trace.floor_of('run-1', 'scope-1'), 7)
 
     def test_an_untraced_account_reads_nothing(self):
         import cj_trace
@@ -29,7 +29,7 @@ class ErasureFloor(unittest.TestCase):
         with patch.object(cj_trace, 'traced_scope', return_value=False):
             self.worker(lambda b: calls.append(b) or 1)._note_erasure_floor(Binding('s', 'c', 'g', 'm', 'run-untraced', 1))
         self.assertEqual(calls, [])
-        self.assertIsNone(cj_trace.floor_of('run-untraced'))
+        self.assertIsNone(cj_trace.floor_of('run-untraced', 's'))
 
     def test_without_a_reader_or_with_a_failing_one_the_run_goes_on(self):
         import cj_trace
@@ -39,17 +39,17 @@ class ErasureFloor(unittest.TestCase):
         with patch.object(cj_trace, 'traced_scope', return_value=True), self.assertLogs('cj_usage.audit', 'WARNING') as logs:
             self.worker(broken)._note_erasure_floor(Binding('s', 'c', 'g', 'm', 'run-broken', 1))
         self.assertIn('LIO_TRACE_FLOOR_UNAVAILABLE', logs.output[0])
-        self.assertIsNone(cj_trace.floor_of('run-broken'))
+        self.assertIsNone(cj_trace.floor_of('run-broken', 's'))
 
     def test_a_bad_epoch_is_ignored_and_the_table_is_bounded(self):
         import cj_trace
         for bad in (-1, "3", None, True):
             cj_trace.run_floor(Binding('s', 'c', 'g', 'm', 'run-bad', 1), bad)
-        self.assertIsNone(cj_trace.floor_of('run-bad'))
+        self.assertIsNone(cj_trace.floor_of('run-bad', 's'))
         for index in range(4200):
             cj_trace.run_floor(Binding('s', 'c', 'g', 'm', f'run-{index}-b', 1), index)
-        self.assertIsNone(cj_trace.floor_of('run-0-b'))
-        self.assertEqual(cj_trace.floor_of('run-4199-b'), 4199)
+        self.assertIsNone(cj_trace.floor_of('run-0-b', 's'))
+        self.assertEqual(cj_trace.floor_of('run-4199-b', 's'), 4199)
 
     def test_an_unreadable_or_unusable_floor_blocks_every_trace_row_of_the_run(self):
         """FAIL CLOSED (#2731 review of #3288): no floor, no trace row for that RUN."""
@@ -85,7 +85,7 @@ class ErasureFloor(unittest.TestCase):
                 good = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-open', 1)
                 self.worker(lambda b: 3)._note_erasure_floor(good)
                 self.assertFalse(cj_trace.run_blocked('run-open', 'scope-1'))
-                self.assertEqual(cj_trace.floor_of('run-open'), 3)
+                self.assertEqual(cj_trace.floor_of('run-open', 'scope-1'), 3)
                 cj_trace.record(good, 'check', 'harness.facts', input={'a': 1})
                 self.assertEqual(len(sink.items), 1)
         finally:
@@ -105,12 +105,12 @@ class ErasureFloor(unittest.TestCase):
         binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
         self.assertTrue(cj_trace.run_floor(binding, 5))
         self.assertTrue(cj_trace.run_floor(binding, 9))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        self.assertEqual(cj_trace.floor_of('run-twice', 'scope-1'), 9)
         self.assertTrue(cj_trace.run_floor(binding, 5))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        self.assertEqual(cj_trace.floor_of('run-twice', 'scope-1'), 9)
         for bad in (-1, 'x', None, True):
             self.assertFalse(cj_trace.run_floor(binding, bad))
-        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        self.assertEqual(cj_trace.floor_of('run-twice', 'scope-1'), 9)
         # Another account's run id is not this run: its floor starts afresh.
         other = Binding('scope-2', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
         self.assertTrue(cj_trace.run_floor(other, 2))

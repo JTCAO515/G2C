@@ -62,8 +62,7 @@ def uninstall():
         _warned.clear()
 
 
-_FLOORS = {}      # run_id -> the newest erasure action epoch seen when the RUN began (#2731), bounded
-_FLOOR_SCOPES = {}  # run_id -> the account that floor belongs to (a run id is only unique within an account)
+_FLOORS = {}      # (account, run_id) -> the newest erasure action epoch seen when the RUN began (#2731), bounded
 _FLOORS_MAX = 4096
 
 
@@ -76,13 +75,10 @@ def run_floor(binding, epoch):
     if type(epoch) is not int or epoch < 0:
         return False
     with _lock:
-        earlier = _FLOORS.pop(binding.run_id, None)
-        if _FLOOR_SCOPES.get(binding.run_id) != binding.scope:
-            earlier = None      # a run id of another account is not this run
-        _FLOORS[binding.run_id] = epoch if earlier is None else max(earlier, epoch)
-        _FLOOR_SCOPES[binding.run_id] = binding.scope
+        key = (binding.scope, binding.run_id)       # a run id is only unique within an account
+        earlier = _FLOORS.pop(key, None)
+        _FLOORS[key] = epoch if earlier is None else max(earlier, epoch)
         while len(_FLOORS) > _FLOORS_MAX:
-            _FLOOR_SCOPES.pop(next(iter(_FLOORS)), None)
             _FLOORS.pop(next(iter(_FLOORS)))
     return True
 
@@ -105,11 +101,9 @@ def run_blocked(run_id, scope):
     return (scope, run_id) in _BLOCKED
 
 
-def floor_of(run_id, scope=None):
-    """The floor noted for this RUN; with `scope`, only if it was noted for that account."""
-    if scope is not None and _FLOOR_SCOPES.get(run_id) != scope:
-        return None
-    return _FLOORS.get(run_id)
+def floor_of(run_id, scope):
+    """The floor noted for this RUN of this account, or None."""
+    return _FLOORS.get((scope, run_id))
 
 
 def installed_sink():
@@ -175,6 +169,7 @@ class Call:
     chunks: list = field(default_factory=list, repr=False)
     first_chunk_ms: int | None = None
     usage: dict = field(default_factory=dict)
+    floor: int | None = None                  # the RUN's floor when this call began, not when it ends (#2731)
 
 
 def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
@@ -189,7 +184,7 @@ def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
         if attempt_id is None and step is not None:
             attempt_id = step.command.attempt_id
         return Call(binding.scope, binding.run_id, binding.conversation_id, binding.message_id, kind, name,
-                    attempt_id, bytes(raw))
+                    attempt_id, bytes(raw), floor=floor_of(binding.run_id, binding.scope))
     except Exception as error:
         _warn_once('LIO_TRACE_BEGIN_FAILED', reason=type(error).__name__)
         return None
@@ -251,7 +246,7 @@ def _finish(call, status):
             scope=call.scope, run_id=call.run_id, conversation_id=call.conversation_id, message_id=call.message_id,
             chain=chain_of(call.name), kind=call.kind, name=call.name, attempt_id=call.attempt_id, status=status,
             started_at=call.started_at, duration_ms=min(int((time.monotonic() - call.started) * 1000), 3600000),
-            floor=floor_of(call.run_id, call.scope),
+            floor=call.floor,
             input=call.raw, output=output if output else None, usage=dict(call.usage),
             meta=dict(input_bytes=len(call.raw), input_sha256=hashlib.sha256(call.raw).hexdigest(),
                       output_chars=len(output), chunks=len(call.chunks), first_chunk_ms=call.first_chunk_ms)))

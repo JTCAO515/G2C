@@ -74,7 +74,7 @@ def check_erasure_floor(owner, runtime, sink):
 
     def note(name, floor):
         if floor is None:
-            cj_trace.recorder._FLOORS.pop(turn.run_id, None)
+            cj_trace.recorder._FLOORS.pop((turn.scope, turn.run_id), None)
         else:
             cj_trace.run_floor(turn, floor)
         cj_trace.record(turn, 'note', name, input={})

@@ -377,7 +377,7 @@ def written(db):
 def test_a_floor_is_kept_per_account_and_travels_with_every_queued_row(sink, monkeypatch):
     on(monkeypatch)
     cj_trace.run_floor(BINDING, 4)
-    assert cj_trace.floor_of('run-1') == 4 and cj_trace.floor_of('run-1', SCOPE) == 4
+    assert cj_trace.floor_of('run-1', SCOPE) == 4
     assert cj_trace.floor_of('run-1', OTHER) is None                   # a run id is only unique within an account
     call = cj_trace.begin(BINDING, kind='model', name='model.answer', raw=b'{}')
     list(cj_trace.observe(call, iter(['ok'])))
@@ -436,3 +436,32 @@ def test_a_failing_guard_writes_nothing_and_counts_a_failure(caplog):
         sink.write([item(floor=1)])
     assert written(db) == [] and (sink.written, sink.failed) == (0, 1)
     assert any('LIO_TRACE_WRITE_FAILED reason=OSError' in r.getMessage() for r in caplog.records)
+
+
+# --- #2731 follow-up: the floor table is keyed by (account, run id); a call keeps the floor it began with --------------
+
+def test_two_accounts_with_the_same_run_id_keep_their_own_floors(sink, monkeypatch):
+    monkeypatch.setenv(cj_trace.SWITCH, '1')
+    monkeypatch.setenv(cj_trace.SUBJECTS, json.dumps(['alice', 'bob']))
+    mine = SimpleNamespace(scope=SCOPE, run_id='run-shared', conversation_id='c', message_id='m')
+    theirs = SimpleNamespace(scope=OTHER, run_id='run-shared', conversation_id='c', message_id='m')
+    cj_trace.run_floor(mine, 7)
+    cj_trace.run_floor(theirs, 2)                  # used to overwrite the first account's floor
+    assert cj_trace.floor_of('run-shared', SCOPE) == 7 and cj_trace.floor_of('run-shared', OTHER) == 2
+    cj_trace.record(mine, 'note', 'harness.context', input={})
+    cj_trace.record(theirs, 'note', 'harness.context', input={})
+    assert [(item['scope'], item['floor']) for item in sink.items] == [(SCOPE, 7), (OTHER, 2)]
+    cj_trace.run_floor(theirs, 1)                  # a smaller read of the other account changes nothing of ours
+    assert cj_trace.floor_of('run-shared', SCOPE) == 7 and cj_trace.floor_of('run-shared', OTHER) == 2
+
+
+def test_a_call_keeps_the_floor_it_began_with_when_a_later_round_raises_it(sink, monkeypatch):
+    on(monkeypatch)
+    turn = SimpleNamespace(scope=SCOPE, run_id='run-overlap', conversation_id='c', message_id='m')
+    cj_trace.run_floor(turn, 3)
+    first = cj_trace.begin(turn, kind='model', name='model.answer', raw=b'{}')
+    cj_trace.run_floor(turn, 9)                    # the same RUN again (a later round), while the first call is open
+    second = cj_trace.begin(turn, kind='model', name='model.answer', raw=b'{}')
+    list(cj_trace.observe(first, iter(['ok'])))   # ends after the floor went up: must not pick up 9
+    list(cj_trace.observe(second, iter(['ok'])))
+    assert [item['floor'] for item in sink.items] == [3, 9]
