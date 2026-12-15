@@ -57,9 +57,10 @@ public struct LioOfflineAccount {
 
     /// Translation on the phone follows the AI processing choice, as the privacy policy says (E1, #2854).
     @MainActor var allowsTranslation: Bool {
-        guard LioConsentFeature.enabledInBuild else { return true }
-        return LioConsent(store: LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: messageDirectory)))
-            .aiProcessing
+        // Read only: an account with no file yet is on the default, AI processing on (see `LioConsent.forSignedIn`); a file
+        // that can't be read leaves the account unagreed, as on the home screen.
+        let store = LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: messageDirectory))
+        return !store.hasFile || LioConsent(store: store).aiProcessing
     }
 }
 

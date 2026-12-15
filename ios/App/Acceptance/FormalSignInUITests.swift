@@ -15,7 +15,6 @@ import XCTest
     func testAppleSignInThenSignOut() throws {
         let app = try launchSignedOut()
         app.buttons["lio.signin.apple"].tap()
-        agreeToDemoNotice(app)
         let subject = try assertSignedIn(app, method: "apple")
         try assertColdReturn(app, subject: subject)
         try signOut(app, subject: subject)
@@ -23,7 +22,6 @@ import XCTest
         for language in ["en", "zh-Hans"] {
             let retry = try launchSignedOut()
             retry.buttons["lio.signin.apple"].tap()
-            agreeToDemoNotice(retry)
             XCTAssertEqual(try assertSignedIn(retry, method: "repeat"), subject)
             retry.launchEnvironment["FORMAL_EXIT_FAILURE"] = "1"
             retry.launchArguments = ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", "light"]
@@ -37,7 +35,6 @@ import XCTest
         try XCTSkipIf(designA, "design A signs in with a password; the email code serves register and reset")
         let app = try launchSignedOut()
         app.buttons["lio.signin.email"].tap()
-        agreeToDemoNotice(app)
         let field = app.textFields["lio.formal.email"]
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()
@@ -57,7 +54,6 @@ import XCTest
     func testGoogleSignInThenSignOut() throws {
         let app = try launchSignedOut()
         app.buttons["lio.signin.google"].tap()
-        agreeToDemoNotice(app)
         // ASWebAuthenticationSession opens the local authorization page, which redirects straight back to the
         // callback scheme. An ephemeral session normally asks nothing; if the system still asks, continue.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -77,7 +73,6 @@ import XCTest
         var app = try launchSignedOut()
         typeEmail(app, address)
         app.buttons["lio.signin.a.register"].tap()
-        agreeToDemoNotice(app)
         XCTAssertTrue(app.staticTexts["lio.signin.a.register.heading"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.textFields["lio.signin.a.register.email"].value as? String, address)
         try await setPassword(app, flow: "register", password: "lantern-river-42", address: address)
@@ -94,7 +89,6 @@ import XCTest
         app = try launchSignedOut()
         typeEmail(app, address)
         app.buttons["lio.signin.a.forgot"].tap()
-        agreeToDemoNotice(app)
         XCTAssertTrue(app.staticTexts["lio.signin.a.reset.heading"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.textFields["lio.signin.a.reset.email"].value as? String, address)
         try await setPassword(app, flow: "reset", password: "harbour-lights-7", address: address)
@@ -112,7 +106,6 @@ import XCTest
         password.tap()
         password.typeText("harbour-lights-7")
         app.buttons["lio.signin.a.submit"].tap()
-        agreeToDemoNotice(app)
         XCTAssertEqual(try assertSignedIn(app, method: "password-after-reset"), subject)
         try signOut(app, subject: subject)
     }
@@ -236,7 +229,6 @@ import XCTest
                        "email field gave up the keyboard")
         field.typeText(password)
         app.buttons["lio.signin.a.submit"].tap()
-        agreeToDemoNotice(app)
     }
 
     /// The register or reset page: the new password is typed shown (the simulator's Strong Password suggestion would
@@ -261,14 +253,6 @@ import XCTest
     }
 
     // MARK: Helpers
-
-    /// Every channel first shows the internal demo notice (LioInvitationView.consentPage); the method runs on agree.
-    private func agreeToDemoNotice(_ app: XCUIApplication) {
-        let agree = app.buttons["demo.invite.signin"]
-        XCTAssertTrue(agree.waitForExistence(timeout: 10))
-        XCTAssertTrue(agree.isHittable)
-        agree.tap()
-    }
 
     private func emailCode(_ address: String) async throws -> String {
         var components = URLComponents(string: endpoint + "/__fixture/email-code")!

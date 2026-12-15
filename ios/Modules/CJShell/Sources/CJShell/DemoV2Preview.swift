@@ -21,7 +21,7 @@ public struct DemoV2Preview: View {
     @State private var editingNeeds = false
     @State private var editingPlan = false
 
-    private enum Page { case invite, consent, conversation }
+    private enum Page { case invite, conversation }
     private enum Edit: String, Identifiable {
         case afternoon, memory
         var id: Self { self }
@@ -36,14 +36,6 @@ public struct DemoV2Preview: View {
             switch page {
             case .invite:
                 NavigationStack { onboarding }
-            case .consent:
-                NavigationStack {
-                    VStack(spacing: 0) {
-                        previewBanner
-                        DemoV2ConsentView(language: language, canAgree: true,
-                                          onAgree: { page = .conversation }, onBack: { page = .invite })
-                    }
-                }
             case .conversation:
                 TabView(selection: $shell.selectedTab) {
                     NavigationStack {
@@ -130,7 +122,7 @@ public struct DemoV2Preview: View {
                     .autocorrectionDisabled()
                 button(language.text("Sign in", "登录"), symbol: "arrow.right", prominent: true) {
                     invite = ""
-                    page = .consent
+                    page = .conversation
                 }
                 .disabled(invite != "DEMO")
             }

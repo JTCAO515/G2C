@@ -1616,26 +1616,17 @@ import CryptoKit
 
         let field = app.secureTextFields["demo.invite.code"]
         let proceed = app.buttons["demo.invite.continue"]
-        let consent = app.descendants(matching: .any).matching(identifier: "demo.invite.consent").firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 12))
         XCTAssertFalse(proceed.isEnabled)
-        app.buttons["demo.invite.restore"].tap()
-        XCTAssertTrue(consent.waitForExistence(timeout: 8))
-        app.buttons["lio.invite.back"].tap()
-        XCTAssertTrue(field.waitForExistence(timeout: 8))
+        // JT 12-15: no consent page; the terms and privacy line is on the page, and a tap signs in at once.
+        XCTAssertTrue(app.descendants(matching: .any)["lio.signin.legal"].exists)
+        try app.auditOnceSettled(for: .all)
         XCTAssertFalse(app.buttons["lio.menu"].exists)
 
         field.tap()
         field.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
-        proceed.tap()
-        XCTAssertTrue(consent.waitForExistence(timeout: 8))
-        try app.auditOnceSettled(for: .all)
-        app.buttons["lio.invite.back"].tap()
-        XCTAssertTrue(proceed.waitForExistence(timeout: 8))
         XCTAssertTrue(proceed.isEnabled)
-        XCTAssertFalse(app.buttons["lio.menu"].exists)
         proceed.tap()
-        app.buttons["demo.invite.signin"].tap()
         XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["lio.example.0"].exists)
     }
@@ -2490,15 +2481,11 @@ import CryptoKit
                 app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", "en",
                                        "-lio.ui.appearance.v1", appearance, "-UIPreferredContentSizeCategoryName",
                                        "UICTContentSizeCategoryAccessibilityXXXL"]
-                if !enabled { app.launchArguments.append("--lio-consent-preview") }
+                if !enabled { app.launchArguments.append("--lio-ai-off-preview") }
                 app.launch()
                 defer { app.terminate() }
                 if !enabled {
-                    let agree = app.buttons["lio.consent.agree"]
-                    XCTAssertTrue(app.staticTexts["lio.consent.title"].waitForExistence(timeout: 12))
-                    for _ in 0..<8 where !agree.isHittable { app.swipeUp() }
-                    agree.tap()
-                    XCTAssertTrue(app.descendants(matching: .any)["lio.consent.ai-off"].waitForExistence(timeout: 8))
+                    XCTAssertTrue(app.descendants(matching: .any)["lio.consent.ai-off"].waitForExistence(timeout: 12))
                 }
                 let keyboard = app.buttons["lio.voice"]
                 XCTAssertTrue(keyboard.waitForExistence(timeout: 12))
@@ -3019,55 +3006,32 @@ import CryptoKit
         }
     }
 
-    /// #1747: with `G2CConsentEnabled` (Debug: `--lio-consent-preview`) the first page comes before anything else: three
-    /// answers, none preselected; declining stays on the page and offers the policy and Leave; "keep AI processing off"
-    /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on; turning
-    /// it off again (confirmed) stops the AI features once more and Privacy reads "off" back before it is turned on again.
-    /// Without the flag no page appears.
-    func testFirstLaunchConsentAndTheAIProcessingChoiceInBothLanguages() throws {
+    /// #1747, changed by JT 12-15: there is no first-launch consent page. A signed-in account goes straight to the home
+    /// screen with AI processing on (signing in is the agreement). With AI processing off (Debug:
+    /// `--lio-ai-off-preview`) the AI features are stopped (the notice shows, Send is disabled); Me → Privacy turns it
+    /// back on; turning it off again (confirmed) stops the AI features once more and Privacy reads "off" back before it
+    /// is turned on again.
+    func testAIProcessingChoiceInBothLanguages() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {
             let en = language == "en"
-            let launch = { (flag: Bool) -> XCUIApplication in
+            let launch = { (aiOff: Bool) -> XCUIApplication in
                 let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-                app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language] + (flag ? ["--lio-consent-preview"] : [])
+                app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language] + (aiOff ? ["--lio-ai-off-preview"] : [])
                 app.launch()
                 return app
             }
-            // Flag off: the home screen as before, no page, nothing withheld.
+            // Default: straight in, no page, nothing withheld.
             let plain = launch(false)
             XCTAssertTrue(plain.buttons["lio.menu"].waitForExistence(timeout: 12))
             XCTAssertFalse(plain.staticTexts["lio.consent.title"].exists)
-            XCTAssertFalse(plain.staticTexts["lio.consent.ai-off"].exists)
+            XCTAssertFalse(plain.descendants(matching: .any)["lio.consent.ai-off"].exists)
             plain.terminate()
 
             let app = launch(true)
             defer { app.terminate() }
-            let title = app.staticTexts["lio.consent.title"]
-            XCTAssertTrue(title.waitForExistence(timeout: 12), app.debugDescription)
-            XCTAssertEqual(title.label, en ? "How your data is handled" : "先看看你的数据怎么处理")
-            for index in 0..<6 { XCTAssertTrue(app.descendants(matching: .any)["lio.consent.item.\(index)"].exists) }
-            let agreeAI = app.buttons["lio.consent.agree-ai"], agree = app.buttons["lio.consent.agree"], decline = app.buttons["lio.consent.decline"]
-            for _ in 0..<6 where !decline.isHittable { app.swipeUp() }
-            XCTAssertTrue(agreeAI.exists && agree.exists && decline.exists)
-            XCTAssertEqual(agreeAI.label, en ? "Agree and turn on AI processing" : "同意，并开启 AI 处理")
-            XCTAssertEqual(agree.label, en ? "Agree, but keep AI processing off" : "同意，暂不开启 AI 处理")
-            let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "consent-\(language)"; shot.lifetime = .keepAlways; add(shot)
-
-            // Declining stays on the page.
-            decline.tap()
-            let declined = app.staticTexts["lio.consent.declined"]
-            XCTAssertTrue(declined.waitForExistence(timeout: 4))
-            for _ in 0..<6 where !app.buttons["lio.consent.leave"].isHittable { app.swipeUp() }
-            XCTAssertTrue(app.buttons["lio.consent.policy"].exists && app.buttons["lio.consent.leave"].exists)
-            XCTAssertTrue(title.exists, "still on the consent page")
-            app.buttons["lio.consent.back"].tap()
-            for _ in 0..<6 where !agree.isHittable { app.swipeUp() }
-
-            // Agree with AI processing off: in, with the AI features stopped.
-            agree.tap()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8))
-            XCTAssertFalse(title.exists)
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12), app.debugDescription)
+            XCTAssertFalse(app.staticTexts["lio.consent.title"].exists)
             let off = app.descendants(matching: .any)["lio.consent.ai-off"]
             XCTAssertTrue(off.waitForExistence(timeout: 4), "the notice where chat stopped")
             XCTAssertEqual(off.label, en ? "AI processing is off. You can turn it back on under Me → Privacy."

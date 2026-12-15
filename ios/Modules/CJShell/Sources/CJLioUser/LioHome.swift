@@ -106,9 +106,10 @@ public struct LioHome<MenuContent: View>: View {
     @State private var feedbackDetails: FeedbackDetails?
     /// #1748: the account's in-app location choice, when the build asks for it (`G2CLocationConsentEnabled`).
     @State private var locationConsent: LioLocationConsent?
-    /// #1747: the first-launch consent and the AI processing choice, when the build asks for it (`G2CConsentEnabled`).
+    /// #1747: the account's AI processing choice (Me → Privacy) and its memory choice. Signing in is the agreement to the
+    /// terms and the privacy policy; no consent page stands in front of the app (JT 12-15).
     @State private var consent: LioConsent?
-    /// Leaves for the sign-in page; the consent page's "Leave".
+    /// Leaves for the sign-in page.
     private let leaveToSignIn: (@MainActor () -> Void)?
     private var tab: LioTab {
         get { router.tab }
@@ -258,8 +259,8 @@ public struct LioHome<MenuContent: View>: View {
             store: messageDirectory.map {
                 LioChatReviewConsentStore(directory: LioChatReviewConsentStore.storageDirectory(inMessageDirectory: $0))
             }, hasServer: chatReviewConsent != nil) : nil)
-        _consent = State(initialValue: LioConsentFeature.enabledInBuild ? LioConsent(
-            store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }) : nil)
+        _consent = State(initialValue: LioConsent.forSignedIn(
+            store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }))
         let savedPlansModel = LioSavedPlansModel(store: plans)
         _savedPlans = State(initialValue: savedPlansModel)
         let initialTab = LioLandingTab.initial(trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans))
@@ -300,7 +301,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     /// #1999: shown as buttons, asked about first, or not shown (withdrawn). Always `.show` with the flag off.
-    /// #2790: the question is up while the account still has to answer it, after the first-launch page.
+    /// #2790: the question is up while the account still has to answer it.
     private var chatReviewAsking: Bool {
         guard let chatReview, chatReview.needsAsking, scenePhase == .active, !chatReviewFailed else { return false }
         return consent.map(\.storageAgreed) ?? true
@@ -496,6 +497,8 @@ public struct LioHome<MenuContent: View>: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             if restoringChat && warmRestoration { sessionRecoveryBanner }
         }
+        // JT 12-15: signing in is the agreement; the record made for this account is written once, if this session is current.
+        .task { consent?.persistImpliedAgreement(isCurrent: toolsSessionIsCurrent) }
         .task(id: Restoration(request: restoreChatRequest, revision: session?.revision, available: session?.available != false)) {
             if session?.available == false {
                 warmRestoration = true
@@ -941,12 +944,7 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
-        .fullScreenCover(isPresented: Binding(get: { consent.map { !$0.storageAgreed } ?? false }, set: { _ in })) {
-            if let consent {
-                LioConsentView(language: language, consent: consent) { leaveToSignIn?() }
-            }
-        }
-        // #2790: asked once, after the first-launch page (when the build has one) and only once the server has said
+        // #2790: asked once, only once the server has said
         // whether this account already chose.
         .sheet(isPresented: Binding(get: { chatReviewAsking }, set: { _ in })) {
             LioChatReviewConsentSheet(language: language) { granted in

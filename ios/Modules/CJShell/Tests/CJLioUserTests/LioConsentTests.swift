@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// #1747 (W4-3): nothing is allowed before the first page is answered; AI processing is a separate choice that can be
+/// #1747 (W4-3): nothing is allowed until the account has a record (made at sign-in, JT 12-15); AI processing is a separate choice that can be
 /// changed any time; choices stay per account on this device; and the wording is the approved text.
 @MainActor
 struct LioConsentTests {
@@ -18,27 +18,64 @@ struct LioConsentTests {
         return root
     }
 
-    @Test func flagIsOffUnlessTheBuildSaysYesAndIsRegistered() throws {
-        #expect(LioConsentFeature.infoKey == "G2CConsentEnabled")
-        #expect(!LioConsentFeature.enabled(infoValue: nil))
-        #expect(!LioConsentFeature.enabled(infoValue: "NO"))
-        #expect(!LioConsentFeature.enabled(infoValue: true))
-        #expect(LioConsentFeature.enabled(infoValue: "YES"))
-        #expect(!LioConsentFeature.enabledInBuild, "the test bundle sets no flag")
+    /// Stop point 6 (JT 12-15, general control approved): the first-launch consent page and its switch are gone.
+    @Test func noConsentSwitchRemains() throws {
         let ios = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let plist = try String(contentsOf: ios.appendingPathComponent("App/Info.plist"), encoding: .utf8)
         let project = try String(contentsOf: ios.appendingPathComponent("CJProbeApp.xcodeproj/project.pbxproj"), encoding: .utf8)
-        #expect(plist.contains("<key>G2CConsentEnabled</key><string>$(G2C_CONSENT_ENABLED)</string>"))
-        #expect(!project.contains("G2C_CONSENT_ENABLED"), "off unless the release script passes it")
+        #expect(!plist.contains("G2CConsentEnabled") && !plist.contains("G2C_CONSENT_ENABLED"))
+        #expect(!project.contains("G2C_CONSENT_ENABLED"))
+    }
+
+    /// JT 12-15: signing in is the agreement; the account starts with a record (AI processing on), kept per account, and
+    /// an existing choice is never overwritten.
+    @Test func aSignedInAccountStartsAgreedAndKeepsItsChoice() throws {
+        let root = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = Session()
+        let first = LioConsent.forSignedIn(store: store(root, session))
+        #expect(first.storageAgreed && first.aiProcessing)
+        #expect(first.setAIProcessing(false))
+        let again = LioConsent.forSignedIn(store: store(root, session))
+        #expect(again.storageAgreed && !again.aiProcessing, "a later start does not turn AI processing back on")
+    }
+
+    /// The default record lives in memory at once, is written once for a current session, and a file that exists but
+    /// can't be read is never replaced by the default (review: the unsynced memory withdrawal would be lost).
+    @Test func theImpliedRecordIsWrittenOnceForACurrentSessionAndNeverOverUnreadableFiles() throws {
+        let root = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = Session()
+        let made = LioConsent.forSignedIn(store: store(root, session))
+        #expect(made.storageAgreed && made.aiProcessing)
+        let file = LioConsentStore.storageDirectory(inMessageDirectory: root).appendingPathComponent(LioConsentStore.fileName)
+        #expect(!FileManager.default.fileExists(atPath: file.path), "nothing is written while the home screen is only made")
+        made.persistImpliedAgreement(isCurrent: { false })
+        #expect(!FileManager.default.fileExists(atPath: file.path), "not for a session that has ended")
+        made.persistImpliedAgreement(isCurrent: { true })
+        #expect(FileManager.default.fileExists(atPath: file.path))
+        #expect(LioConsent(store: store(root, session)).aiProcessing)
+
+        // An unreadable file stays as it is: unagreed, AI off, until an explicit choice under Me → Privacy.
+        let other = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: other) }
+        let directory = LioConsentStore.storageDirectory(inMessageDirectory: other)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let damaged = directory.appendingPathComponent(LioConsentStore.fileName)
+        try Data(#"{"version":2,"storageAgreedAt":0,"aiProcessing":false,"aiChangedAt":0}"#.utf8).write(to: damaged)
+        let held = LioConsent.forSignedIn(store: store(other, session))
+        #expect(!held.storageAgreed && !held.aiProcessing)
+        held.persistImpliedAgreement()
+        #expect(try Data(contentsOf: damaged) == Data(#"{"version":2,"storageAgreedAt":0,"aiProcessing":false,"aiChangedAt":0}"#.utf8))
+        #expect(held.setAIProcessing(true), "an explicit choice agrees the account")
+        #expect(held.storageAgreed && held.aiProcessing)
     }
 
     @Test func nothingIsAllowedUntilTheFirstPageIsAnswered() throws {
         let consent = LioConsent(store: nil)
         #expect(!consent.storageAgreed && !consent.aiProcessing)
-        #expect(!consent.setAIProcessing(true), "no switch before the page")
-        #expect(!consent.aiProcessing)
         let none: LioConsent? = nil
         #expect(none.allowsAIProcessing, "a build that does not ask withholds nothing")
         #expect(!Optional(consent).allowsAIProcessing)
@@ -151,10 +188,7 @@ struct LioConsentTests {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let approved = try String(contentsOf: repo.appendingPathComponent("docs/privacy/consent-screens.md"), encoding: .utf8)
         for language in [LioLanguage.english, .chinese] {
-            var strings = LioConsentCopy.items(language).map(\.body)
-            strings += [LioConsentCopy.title(language), LioConsentCopy.agreeWithAI(language), LioConsentCopy.agreeWithoutAI(language),
-                        LioConsentCopy.decline(language), LioConsentCopy.declined(language), LioConsentCopy.readPolicy(language),
-                        LioConsentCopy.leave(language), LioConsentCopy.aiTitle(language), LioConsentCopy.aiOnDetail(language),
+            let strings = [LioConsentCopy.aiTitle(language), LioConsentCopy.aiOnDetail(language),
                         LioConsentCopy.aiOffDetail(language), LioConsentCopy.turnOffConfirm(language), LioConsentCopy.turnOff(language),
                         LioConsentCopy.cancel(language), LioConsentCopy.turnOnConfirm(language), LioConsentCopy.turnOn(language),
                         LioConsentCopy.aiOff(language)]
@@ -163,14 +197,5 @@ struct LioConsentTests {
                 #expect(approved.contains(string), "not in consent-screens.md: \(string)")
             }
         }
-    }
-
-    @Test func onlyThePageHeadingsAndTwoSmallControlsAreNotQuotedFromTheApprovedFile() {
-        // The six item headings are the approved file's section headings (Chinese) with an English rendering written here;
-        // "Privacy", "Back" and the save-failure alert are plain controls with no sentence in the file.
-        #expect(LioConsentCopy.items(.chinese).map(\.heading) == [
-            "谁在运营", "存在哪里（需要你同意才能使用账号相关功能）", "AI 处理（你来选，不开启也能使用 App）",
-            "我们不做什么", "另行询问", "你的选择"])
-        #expect(LioConsentCopy.items(.english).count == 6)
     }
 }
