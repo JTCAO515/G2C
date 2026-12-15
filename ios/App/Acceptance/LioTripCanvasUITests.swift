@@ -431,5 +431,19 @@
         checkMap("豫园")
         tap("重开")
         expectPlace("豫园")
+
+        // A fresh local drag still reorders the replaced stop. Undo restores the exact row and time.
+        let first = app.staticTexts["天安门广场"]
+        let second = app.staticTexts["豫园"]
+        XCTAssertLessThan(first.frame.midY, second.frame.midY)
+        second.press(forDuration: 0.8, thenDragTo: first, withVelocity: .slow, thenHoldForDuration: 0.4)
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertLessThan(second.frame.midY, first.frame.midY)
+        shot("fresh-drag")
+        tap("lio.trip-canvas.undo")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForNonExistence(timeout: 5))
+        XCTAssertLessThan(first.frame.midY, second.frame.midY)
+        XCTAssertTrue(app.staticTexts["09:45"].exists)
+        shot("fresh-drag-undo")
     }
 }

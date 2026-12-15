@@ -437,4 +437,155 @@ import Testing
             #expect(try disk.load() == [changed])
         }
     }
+
+    private enum DragMove: CaseIterable { case wish, day, reorder, changedTarget }
+
+    @Test(arguments: DragMove.allCases, Delivery.allCases)
+    private func delayedDrop(_ move: DragMove, _ delivery: Delivery) throws {
+        try fixture { disk, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            let page = LioTripCanvasModel(plan: original, store: store)
+            let id = move == .changedTarget ? "bj-003" : slot
+            let pageID = page.openDragPage()
+            let point = try #require(page.canvas.point(id))
+            let item = page.beginDrag(point, generation: page.templateGeneration, page: pageID)
+            try editor.confirm(review(editor, source), using: source)
+            let changed = try #require(source.plans.first)
+            switch delivery {
+            case .beforeRefresh: break
+            case .afterRefresh: page.receive(changed)
+            case .skippedUndo: try editor.undoReplacement(using: source)
+            case .refreshedUndo:
+                page.receive(changed)
+                try editor.undoReplacement(using: source)
+                page.receive(original)
+            }
+            let before = page.canvas
+            let entry = try store.entry(for: original.tripID)
+            let destination: LioTripCanvasModel.DropTarget
+            switch move {
+            case .wish: destination = .wishlist
+            case .day: destination = .day(page.canvas.days[1])
+            case .reorder, .changedTarget:
+                let target = move == .changedTarget ? slot : "bj-003"
+                destination = .point(try #require(page.canvas.point(target)))
+            }
+            #expect(!page.acceptDrop([item], on: destination, generation: page.templateGeneration, page: pageID))
+            if delivery == .afterRefresh {
+                let map = LioTripMapInput(canvas: page.mapCanvas, language: .chinese)
+                let pins = map.days.flatMap { $0.points }.filter { $0.id == slot }.map { $0.name }
+                let saved = try #require(try disk.load().first)
+                let road = saved.itinerary.days.flatMap { $0.stops }.filter { $0.id == slot }.map { $0.place.nameZH }
+                #expect(pins == ["豫园"])
+                #expect(road == ["豫园"])
+            }
+            #expect(page.canvas == before && !page.saveFailed && page.notice == nil)
+            let after = try store.entry(for: original.tripID)
+            #expect(after == entry)
+            #expect(try disk.load() == source.plans)
+            if delivery == .afterRefresh || delivery == .beforeRefresh {
+                try editor.undoReplacement(using: source)
+            }
+            #expect(try disk.load() == [original])
+        }
+    }
+
+    @Test func dropRequiresLocalOneUseHandleAndCurrentPage() throws {
+        try fixture { _, source, store, original in
+            let page = LioTripCanvasModel(plan: original, store: store)
+            let other = LioTripCanvasModel(plan: original, store: store)
+            let opening = page.openDragPage()
+            let old = page.templateGeneration
+            let point = try #require(page.canvas.point(slot))
+            let item = page.beginDrag(point, generation: old, page: opening)
+            let encoded = try JSONEncoder().encode(item)
+            let fields = try JSONDecoder().decode([String: UUID].self, from: encoded)
+            #expect(Set(fields.keys) == ["token"])
+            #expect(!other.acceptDrop([item], on: .wishlist, generation: other.templateGeneration, page: other.openDragPage()))
+            page.closeDragPage(opening)
+            #expect(!page.acceptDrop([item], on: .wishlist, generation: old, page: opening))
+            let current = page.openDragPage()
+            #expect(!page.acceptDrop([item], on: .wishlist, generation: old, page: current))
+            let previous = page.beginDrag(point, generation: old, page: current)
+            let fresh = page.beginDrag(point, generation: old, page: current)
+            let decoded = try JSONDecoder().decode(LioCanvasDragItem.self, from: JSONEncoder().encode(fresh))
+            #expect(!page.acceptDrop([previous], on: .wishlist, generation: old, page: current))
+            #expect(!page.acceptDrop([LioCanvasDragItem()], on: .wishlist, generation: old, page: current))
+            #expect(!page.acceptDrop([fresh, fresh], on: .wishlist, generation: old, page: current))
+            #expect(!page.acceptDrop([fresh], on: .wishlist, generation: old, page: opening))
+            #expect(page.canvas == other.canvas)
+            #expect(page.acceptDrop([decoded], on: .wishlist, generation: old, page: current))
+            #expect(page.canvas.wishlist.last?.id == slot)
+            page.undo()
+            #expect(page.canvas == other.canvas)
+            #expect(!page.acceptDrop([decoded], on: .wishlist, generation: page.templateGeneration, page: current))
+            #expect(source.isSaved(original))
+        }
+    }
+
+    @Test func freshDragRejectsOldTargetsAndCanReorderMoveAndUndo() throws {
+        try fixture { _, source, store, original in
+            let page = LioTripCanvasModel(plan: original, store: store)
+            let pageID = page.openDragPage()
+            let old = page.templateGeneration
+            let oldDay = page.canvas.days[0]
+            let oldTarget = try #require(page.canvas.point(slot))
+            try page.confirm(review(page, source), using: source)
+            let changed = try #require(source.plans.first)
+            let before = page.canvas
+            let point = try #require(before.point("bj-003"))
+            let target = try #require(before.point(slot))
+            let stale = page.beginDrag(oldTarget, generation: old, page: pageID)
+            #expect(!page.acceptDrop([stale], on: .wishlist, generation: page.templateGeneration, page: pageID))
+            @MainActor func move(_ to: LioTripCanvasModel.DropTarget, generation: UUID? = nil) -> Bool {
+                let current = page.templateGeneration
+                let drag = page.beginDrag(point, generation: current, page: pageID)
+                return page.acceptDrop([drag], on: to, generation: generation ?? current, page: pageID)
+            }
+            #expect(!move(.point(oldTarget)))
+            #expect(!move(.day(oldDay)))
+            #expect(!move(.point(target), generation: old))
+            #expect(page.canvas == before && page.placeUndo != nil)
+            #expect(move(.point(target)))
+            #expect(page.canvas.days[0].points[1].id == point.id)
+            #expect(page.canvas.days[0].points[2] == target)
+            page.undo()
+            #expect(page.canvas == before)
+            #expect(move(.day(before.days[1])))
+            #expect(page.canvas.days[1].points.last?.id == point.id)
+            page.undo()
+            #expect(page.canvas == before)
+            #expect(move(.wishlist))
+            #expect(page.canvas.wishlist.last?.id == point.id)
+            let wish = try #require(page.canvas.wishlist.last)
+            let drag = page.beginDrag(wish, generation: page.templateGeneration, page: pageID)
+            #expect(page.acceptDrop([drag], on: .point(target), generation: page.templateGeneration, page: pageID))
+            #expect(page.canvas.days[0].points[1].id == point.id && page.canvas.wishlist.isEmpty)
+            #expect(LioTripCanvasModel(plan: changed, store: store).canvas == page.canvas)
+        }
+    }
+
+    @Test func retiringSessionRejectsDropWithoutTouchingStorageOrUndo() throws {
+        try fixture { disk, source, store, original in
+            let root = store.directory.deletingLastPathComponent()
+            let home = LioTripHomeStore(directory: store.directory, isCurrent: { true })
+            let current = LioJourneyStoreTests.Box(true)
+            let binding = LioCanvasSession(root: root, home: home, plans: disk, isCurrent: { current.value })
+            let session = try #require(binding)
+            let bound = try #require(LioTripCanvasStore(tripHome: home)).binding(session, source: source)
+            let page = LioTripCanvasModel(plan: original, store: bound)
+            let pageID = page.openDragPage()
+            try page.confirm(review(page, source), using: source)
+            let before = page.canvas
+            let point = try #require(before.point(slot))
+            let item = page.beginDrag(point, generation: page.templateGeneration, page: pageID)
+            let entry = try store.entry(for: original.tripID)
+            current.value = false
+            #expect(!page.acceptDrop([item], on: .wishlist, generation: page.templateGeneration, page: pageID))
+            #expect(page.canvas == before && page.placeUndo != nil && !page.saveFailed)
+            let after = try store.entry(for: original.tripID)
+            #expect(after == entry)
+            #expect(try disk.load() == source.plans)
+        }
+    }
 }

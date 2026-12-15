@@ -1,12 +1,9 @@
 #if os(iOS)
 import SwiftUI
 
-/// What is carried when a point is dragged: its id on this canvas, nothing else.
-struct LioCanvasDragItem: Codable, Transferable {
-    let pointID: String
-
+extension LioCanvasDragItem: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        CodableRepresentation(contentType: .data)
+        CodableRepresentation(contentType: .data).visibility(.ownProcess)
     }
 }
 
@@ -137,6 +134,7 @@ struct LioTripCanvasView: View {
     @State private var wish = ""
     /// The id of the row or card a drag is over, for its outline.
     @State private var targeted: String?
+    @State private var dragPage: UUID?
     @ScaledMetric(relativeTo: .body) private var thumbnailSize: CGFloat = 56
     @Environment(\.colorScheme) private var colorScheme
 
@@ -177,6 +175,16 @@ struct LioTripCanvasView: View {
                     .onDisappear { model.endTimeEdit(draft) }
                 }
         }
+    }
+
+    private var acceptsDrags: Bool {
+        mode == .timeline && scenePhase == .active && (router == nil || router?.tab == .trips)
+    }
+
+    private func updateDragPage(_ active: Bool) {
+        if let dragPage { model.closeDragPage(dragPage) }
+        dragPage = active ? model.openDragPage() : nil
+        targeted = nil
     }
 
     private func revealChange(_ proxy: ScrollViewProxy) {
@@ -244,15 +252,19 @@ struct LioTripCanvasView: View {
         .sheet(item: $editing) { point in
             let generation = editGeneration
             LioTripCanvasEditSheet(language: language, point: point, template: canvas.source == .template) { name, time in
-                guard generation == model.templateGeneration else {
+                guard let generation, model.performPresented(point, generation: generation, { id in
+                    model.edit(id, name: name, in: language, time: time)
+                }) else {
                     replacementProblem = language.text("The trip changed. Check the place before editing.", "行程有变化，请核对地点后重新修改。")
                     return
                 }
-                model.edit(point.id, name: name, in: language, time: time)
             }
         }
         .sheet(item: $arrivalCard) { LioArrivalStampCardSheet(data: $0, language: language) }
         .task(id: stampStoreID) { passport.load(stampStoreID == nil ? nil : activePassport) }
+        .onAppear { updateDragPage(acceptsDrags) }
+        .onChange(of: acceptsDrags) { updateDragPage(acceptsDrags) }
+        .onDisappear { updateDragPage(false) }
         .accessibilityIdentifier("lio.trip-canvas")
     }
 
@@ -393,6 +405,8 @@ struct LioTripCanvasView: View {
     }
 
     private func dayCard(_ day: LioTripCanvas.Day) -> some View {
+        let generation = model.templateGeneration
+        let page = dragPage
         let number = canvas.dayNumber(day.id) ?? 0
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             dayHeader(day, number: number)
@@ -420,15 +434,15 @@ struct LioTripCanvasView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .outlined(targeted == day.id)
         .dropDestination(for: LioCanvasDragItem.self) { items, _ in
-            guard let id = items.first?.pointID else { return false }
-            model.moveToEnd(id, ofDay: day.id)
-            return true
+            model.acceptDrop(items, on: .day(day), generation: generation, page: page)
         } isTargeted: { over in setTargeted(day.id, over) }
         .accessibilityIdentifier("lio.trip-canvas.day.\(day.id)")
     }
 
     private var wishlistCard: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let generation = model.templateGeneration
+        let page = dragPage
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 Label(language.text("Want to go", "想去"), systemImage: "heart")
                     .font(.headline).foregroundStyle(LioTheme.ink)
@@ -461,9 +475,7 @@ struct LioTripCanvasView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .outlined(targeted == "wishlist")
         .dropDestination(for: LioCanvasDragItem.self) { items, _ in
-            guard let id = items.first?.pointID else { return false }
-            model.moveToWishlist(id)
-            return true
+            model.acceptDrop(items, on: .wishlist, generation: generation, page: page)
         } isTargeted: { over in setTargeted("wishlist", over) }
         .accessibilityIdentifier("lio.trip-canvas.wishlist")
     }
@@ -522,6 +534,8 @@ struct LioTripCanvasView: View {
     }
 
     private func pointRow(_ point: LioTripCanvas.Point, position: Position) -> some View {
+        let generation = model.templateGeneration
+        let page = dragPage
         let stamp = activePassport.flatMap { _ -> LioTripCanvasStamp? in
             guard case .day(let day, _) = position else { return nil }
             return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
@@ -576,16 +590,14 @@ struct LioTripCanvasView: View {
             }
         }
         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-        .draggable(LioCanvasDragItem(pointID: point.id)) {
+        .draggable(model.beginDrag(point, generation: generation, page: page)) {
             Text(point.name(language))
                 .font(.headline).foregroundStyle(LioTheme.ink)
                 .padding(LioTheme.Spacing.xs)
                 .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
         }
         .dropDestination(for: LioCanvasDragItem.self) { items, _ in
-            guard let id = items.first?.pointID else { return false }
-            model.drop(id, onto: point.id)
-            return true
+            model.acceptDrop(items, on: .point(point), generation: generation, page: page)
         } isTargeted: { over in setTargeted(point.id, over) }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-canvas.point.\(point.id)")
@@ -659,8 +671,10 @@ struct LioTripCanvasView: View {
         return Menu {
             if LioRedesignFlags.current[.tripHome], let prefillChat {
                 Button {
-                    let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
-                    prefillChat(prefix)
+                    perform { _ in
+                        let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
+                        prefillChat(prefix)
+                    }
                 } label: {
                     Label(LioTripCanvasCopy.askLio(language), systemImage: "bubble.left")
                 }
@@ -668,8 +682,10 @@ struct LioTripCanvasView: View {
             }
             if let stamp, !hasArrived {
                 Button {
-                    guard let activePassport, passport.mark(stamp, in: activePassport) else { return }
-                    if LioShareLion.enabled { showArrivalCard(stamp, point: point, store: activePassport) }
+                    perform { _ in
+                        guard let activePassport, passport.mark(stamp, in: activePassport) else { return }
+                        if LioShareLion.enabled { showArrivalCard(stamp, point: point, store: activePassport) }
+                    }
                 } label: {
                     Label(LioTripCanvasCopy.markArrival(language), systemImage: "checkmark.seal")
                 }
@@ -677,7 +693,9 @@ struct LioTripCanvasView: View {
             }
             if let stamp, hasArrived, LioShareLion.enabled, let activePassport {
                 Button {
-                    showArrivalCard(stamp, point: point, store: activePassport)
+                    perform { _ in
+                        showArrivalCard(stamp, point: point, store: activePassport)
+                    }
                 } label: {
                     Label(LioArrivalCardCopy.share.text(language), systemImage: "square.and.arrow.up")
                 }
@@ -753,19 +771,23 @@ struct LioTripCanvasView: View {
     // MARK: - Undo
 
     @ViewBuilder private var undoBar: some View {
+        let generation = model.templateGeneration
         if let review = model.placeUndo, let source = replacementSource {
             VStack(alignment: .leading) {
                 Text(language.text("Replaced with ", "已更换为") + review.change.after.place.displayName(language))
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Button(language.text("Undo replacement", "撤销换地点")) {
+                        guard model.isCurrentPresentation(generation), model.placeUndo != nil else { return }
                         do { try model.undoReplacement(using: source) }
                         catch { replacementProblem = replacementFailure(error, language) }
                     }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.replace.undo")
                     Spacer()
-                    Button(language.text("Dismiss", "关闭")) { model.dismissReplacement() }
+                    Button(language.text("Dismiss", "关闭")) {
+                        if model.isCurrentPresentation(generation) { model.dismissReplacement() }
+                    }
                 }
                 .frame(minHeight: 44)
             }
@@ -784,13 +806,19 @@ struct LioTripCanvasView: View {
                     .lineLimit(2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: LioTheme.Spacing.sm) {
-                    Button { model.undo() } label: {
+                    Button {
+                        guard model.isCurrentPresentation(generation), model.notice == notice else { return }
+                        model.undo()
+                    } label: {
                         Text(language.text("Undo", "撤销"))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .accessibilityIdentifier("lio.trip-canvas.undo")
-                    Button { model.dismissNotice() } label: {
+                    Button {
+                        guard model.isCurrentPresentation(generation), model.notice == notice else { return }
+                        model.dismissNotice()
+                    } label: {
                         Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
                             .frame(minWidth: 44, minHeight: 44)
                     }

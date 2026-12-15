@@ -2,6 +2,13 @@ import CJTripClient
 import Foundation
 import Observation
 
+/// Only a one-use random handle crosses the drag boundary. Its meaning stays on the originating page.
+struct LioCanvasDragItem: Codable, Equatable, Sendable {
+    private let token: UUID
+
+    init() { token = UUID() }
+}
+
 /// #1995: `G2CTripCanvasEnabled` in the build's Info.plist; off unless it says YES. Off, the Trips tab is exactly what
 /// it was. JT decides which build turns it on.
 enum LioTripCanvasFeature {
@@ -286,7 +293,7 @@ final class LioTripCanvasModel {
     @ObservationIgnored private var activeTimeEdit: UUID?
     private(set) var canvas: LioTripCanvas {
         didSet {
-            if canvas.source == .template { templateGeneration = UUID() }
+            templateGeneration = UUID()
             activeTimeEdit = nil
             activePlaceForm = nil
             placeUndo = nil
@@ -309,7 +316,9 @@ final class LioTripCanvasModel {
     /// #2332: the newest copy of the plan this screen has seen.
     private var latestPlan: LioPlanSummary?
     private(set) var sourceUnavailable = false
-    private(set) var templateGeneration = UUID()
+    private(set) var templateGeneration = UUID() {
+        didSet { activeDrag = nil }
+    }
 
     init(plan: LioPlanSummary?, store: LioTripCanvasStore?, lookup: any LioPlaceLookup = LioPlaceLookups.standard,
          makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
@@ -453,7 +462,7 @@ final class LioTripCanvasModel {
             activeTimeEdit = nil
             activePlaceForm = nil
             placeUndo = nil
-            if canvas.source == .template { templateGeneration = UUID() }
+            templateGeneration = UUID()
         }
         guard journey == nil, sessionIsCurrent else { return }
         // Keep the last plan for undo and version comparisons. The selection can move to
@@ -736,14 +745,68 @@ final class LioTripCanvasModel {
         apply(.moved, point: id) { $0.shift(id, by: step) }
     }
 
-    /// Validate the action captured when the menu was presented. A slot ID survives a
-    /// replacement, and even comparing the entire point cannot detect a replacement followed by undo.
+    // Validate delayed callbacks against the presentation that created them. Neither a slot ID
+    // nor even an equal point distinguishes the original place from a replacement followed by undo.
+    func isCurrentPresentation(_ generation: UUID) -> Bool {
+        guard sessionIsCurrent, !sourceUnavailable, templateGeneration == generation else { return false }
+        if let journey { return journey.visibleSnapshot != nil && displayed == journey.displayIdentity }
+        return canvas.source != .template || store?.matchesPublishedTemplate(latestPlan) != false
+    }
+
     func performPresented(_ point: LioTripCanvas.Point, generation: UUID, _ action: (String) -> Void) -> Bool {
-        guard sessionIsCurrent, !sourceUnavailable, templateGeneration == generation,
-              canvas.point(point.id) == point else { return false }
-        if canvas.source == .template, store?.matchesPublishedTemplate(latestPlan) == false { return false }
+        guard isCurrentPresentation(generation), canvas.point(point.id) == point else { return false }
         action(point.id)
         return true
+    }
+
+    enum DropTarget {
+        case wishlist
+        case day(LioTripCanvas.Day)
+        case point(LioTripCanvas.Point)
+    }
+
+    @ObservationIgnored private var dragPage: UUID?
+    @ObservationIgnored private var activeDrag: (item: LioCanvasDragItem, point: LioTripCanvas.Point, generation: UUID)?
+
+    func openDragPage() -> UUID {
+        let page = UUID()
+        activeDrag = nil
+        dragPage = page
+        return page
+    }
+
+    func closeDragPage(_ page: UUID) {
+        guard dragPage == page else { return }
+        activeDrag = nil
+        dragPage = nil
+    }
+
+    // SwiftUI asks for the payload lazily. Never rebind an old row to the current slot.
+    func beginDrag(_ point: LioTripCanvas.Point, generation: UUID, page: UUID?) -> LioCanvasDragItem {
+        let item = LioCanvasDragItem()
+        guard let page, page == dragPage, isCurrentPresentation(generation),
+              canvas.point(point.id) == point else { return item }
+        activeDrag = (item, point, generation)
+        return item
+    }
+
+    func acceptDrop(_ items: [LioCanvasDragItem], on target: DropTarget, generation: UUID, page: UUID?) -> Bool {
+        guard let page, page == dragPage, let drag = activeDrag, items == [drag.item] else { return false }
+        activeDrag = nil
+        guard generation == drag.generation else { return false }
+        let previous = canvas
+        let accepted = performPresented(drag.point, generation: generation) { id in
+            switch target {
+            case .wishlist: moveToWishlist(id)
+            case .day(let day):
+                guard canvas.days.contains(day) else { return }
+                moveToEnd(id, ofDay: day.id)
+            case .point(let point):
+                guard canvas.point(point.id) == point else { return }
+                drop(id, onto: point.id)
+            }
+        }
+        return accepted && canvas != previous
     }
 
     @discardableResult
