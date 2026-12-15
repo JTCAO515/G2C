@@ -164,9 +164,9 @@ enum StopPreviewResult {
             guard let observed = try StopReview.decode(response, data, query: query, request: request,
                                                       original: original, slot: index) else { return .notObserved }
             review = observed
-        } catch TripFailure.rejected(409, let code) {
+        } catch TripFailure.rejected(409, "TRIP_CONFLICT") {
             try journal.append(.conflict, validateBinding: current)
-            throw TripFailure.rejected(409, code)
+            throw TripFailure.rejected(409, "TRIP_CONFLICT")
         }
         if let previous = rows.first(where: { $0.storageID == "review" }), case .review(let held) = previous {
             guard try review.matchesPending(held) else { throw TripFailure.invalidResponse }

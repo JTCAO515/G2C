@@ -38,9 +38,20 @@ struct StopReview {
         let code = response.status.code
         if code != 200 {
             guard (400...599).contains(code) else { throw TripFailure.invalidResponse }
-            // Require BASE including its closed outcome and recovery enums. Never surface private server text.
-            _ = try JSONDecoder().decode(Components.Schemas.ErrorResponse.self, from: data)
-            throw TripFailure.rejected(code, code == 409 ? "TRIP_CONFLICT" : "TRIP_UNAVAILABLE")
+            // BASE describes this attempt. A failed GET says nothing about the original POST.
+            let error = try JSONDecoder().decode(Components.Schemas.ErrorResponse.self, from: data).error
+            if query { throw TripFailure.rejected(code, "TRIP_UNAVAILABLE") }
+            guard error.outcome == .failed else { throw TripFailure.exchangeUnknown }
+            if code == 409 {
+                // Only the Trip producer and BASE conflict fixture establish a definitive conflict.
+                guard error.category == "conflict",
+                      (error.code == "TRIP_CONFLICT" && error.recovery == .do_not_retry) ||
+                      (error.code == "VERSION_CONFLICT" && error.recovery == .reconcile_original)
+                else { throw TripFailure.exchangeUnknown }
+                throw TripFailure.rejected(409, "TRIP_CONFLICT")
+            }
+            guard error.recovery == .do_not_retry else { throw TripFailure.exchangeUnknown }
+            throw TripFailure.rejected(code, "TRIP_UNAVAILABLE")
         }
         let fields = try envelope.fields("request_id review")
         guard tripCanonicalJSON(envelope) == data, let range = reader.rootMemberRanges["review"] else {

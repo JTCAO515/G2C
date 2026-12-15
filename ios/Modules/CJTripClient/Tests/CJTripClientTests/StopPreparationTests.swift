@@ -58,6 +58,96 @@ import CJSession
         #expect(throws: TripFailure.self) { try StopRequest(matched) }
     }
 
+    @Test(arguments: [
+        (503, "TRIP_OUTCOME_UNKNOWN", "dependency", "unknown", "reconcile_original"),
+        (409, "TRIP_OUTCOME_UNKNOWN", "dependency", "unknown", "reconcile_original"),
+        (409, "TRIP_OUTCOME_UNKNOWN", "dependency", "partial", "reconcile_original"),
+        (409, "TRIP_OUTCOME_UNKNOWN", "dependency", "failed", "reconcile_original"),
+        (409, "TRIP_CONFLICT", "dependency", "failed", "do_not_retry"),
+        (409, "TRIP_CONFLICT", "conflict", "failed", "retry_safe_read"),
+        (409, "TRIP_CONFLICT", "conflict", "unknown", "do_not_retry"),
+        (409, "NEW_CODE", "conflict", "failed", "do_not_retry"),
+        (503, "TRIP_UNAVAILABLE", "dependency", "failed", "reconcile_original")
+    ])
+    func uncertainPrepareCanOnlyReadItsOriginalAfterReopen(_ status: Int, _ code: String, _ category: String,
+                                                          _ outcome: String, _ recovery: String) async throws {
+        let h = try Harness(); defer { h.clean() }
+        let held = try fixture().required("review")
+        let server = Server(held)
+        await server.respond(.failure(status, code, category, outcome, recovery))
+        let first = try make(h, server)
+        await #expect(throws: TripFailure.exchangeUnknown) {
+            try await first.prepare(requestID: "prep-9", itemID: "item-2", manualName: "演示地点2")
+        }
+        let reopened = try make(h, server)
+        await #expect(throws: TripFailure.pendingRequiresQuery) {
+            try await reopened.prepare(requestID: "new-id", itemID: "item-2", manualName: "改名")
+        }
+        await server.respond(.review(held))
+        guard case .pending(let review) = try await reopened.readOriginal() else {
+            Issue.record("Expected the original pending review"); return
+        }
+        #expect(review.bytes == tripCanonicalJSON(held))
+        let calls = await server.calls
+        #expect(calls.map(\.method) == [.post, .get])
+        #expect(calls.last?.path == "/v1/trip-stop-replacements?request_id=prep-9")
+    }
+
+    @Test func explicitInputRejectionIsNotAnUnknownWrite() async throws {
+        let h = try Harness(); defer { h.clean() }
+        let server = Server(.null)
+        await server.respond(.failure(400, "INVALID_INPUT", "input", "failed", "do_not_retry"))
+        let first = try make(h, server)
+        await #expect(throws: TripFailure.rejected(400, "TRIP_UNAVAILABLE")) {
+            try await first.prepare(requestID: "prep-9", itemID: "item-2", manualName: "演示地点2")
+        }
+        #expect(await server.calls.map(\.method) == [.post])
+    }
+
+    @Test(arguments: [("unexpected", "do_not_retry"), ("failed", "unexpected")])
+    func invalidBaseEnumsCannotProveConflict(_ outcome: String, _ recovery: String) async throws {
+        let h = try Harness(); defer { h.clean() }
+        let held = try fixture().required("review")
+        let server = Server(held)
+        await server.respond(.failure(409, "TRIP_CONFLICT", "conflict", outcome, recovery))
+        let first = try make(h, server)
+        await #expect(throws: DecodingError.self) {
+            try await first.prepare(requestID: "prep-9", itemID: "item-2", manualName: "演示地点2")
+        }
+        await server.respond(.review(held))
+        guard case .pending = try await make(h, server).readOriginal() else { Issue.record("Original blocked"); return }
+        #expect(await server.calls.map(\.method) == [.post, .get])
+    }
+
+    @Test func explicitTripConflictStaysBlockedAfterReopen() async throws {
+        let h = try Harness(); defer { h.clean() }
+        let held = try fixture().required("review")
+        let server = Server(held)
+        await server.respond(.failure(409, "TRIP_CONFLICT", "conflict", "failed", "do_not_retry"))
+        let first = try make(h, server)
+        await #expect(throws: TripFailure.rejected(409, "TRIP_CONFLICT")) {
+            try await first.prepare(requestID: "prep-9", itemID: "item-2", manualName: "演示地点2")
+        }
+        await server.respond(.review(held))
+        await #expect(throws: TripFailure.rejected(409, "TRIP_CONFLICT")) { try await make(h, server).readOriginal() }
+        #expect(await server.calls.map(\.method) == [.post])
+    }
+
+    @Test func uncertainLookupNeverDecidesThePreparation() async throws {
+        let h = try Harness(); defer { h.clean() }
+        let held = try fixture().required("review")
+        let server = Server(held)
+        let first = try make(h, server)
+        _ = try await first.prepare(requestID: "prep-9", itemID: "item-2", manualName: "演示地点2")
+        await server.respond(.failure(409, "TRIP_OUTCOME_UNKNOWN", "dependency", "unknown", "reconcile_original"))
+        await #expect(throws: TripFailure.rejected(409, "TRIP_UNAVAILABLE")) { try await first.readOriginal() }
+        await server.respond(.review(held))
+        guard case .pending = try await make(h, server).readOriginal() else {
+            Issue.record("The query cannot invalidate the original"); return
+        }
+        #expect(await server.calls.map(\.method) == [.post, .get, .get])
+    }
+
     @Test func aConflictRemainsBlockedAcrossReopen() async throws {
         let h = try Harness(); defer { h.clean() }
         let held = try fixture().required("review")
@@ -217,7 +307,10 @@ import CJSession
 }
 
 private actor Server: ClientTransport {
-    enum Reply: Sendable { case review(TripJSONValue), lost, error, conflict }
+    enum Reply: Sendable {
+        case review(TripJSONValue), lost, error, conflict
+        case failure(Int, String, String, String, String)
+    }
     struct Call: Sendable { let path: String; let method: HTTPRequest.Method; let bytes: Data? }
     private(set) var calls = [Call]()
     private var reply: Reply
@@ -240,6 +333,10 @@ private actor Server: ClientTransport {
         if !noCacheGuard { response.headerFields[.cacheControl] = "private, no-store" }
         response.headerFields[HTTPField.Name("X-Request-ID")!] = badTrace ? trace : id
         switch reply {
+        case .failure(let status, let code, let category, let outcome, let recovery):
+            response.status = .init(code: status)
+            let error = #"{"request_id":"\#(id)","error":{"code":"\#(code)","category":"\#(category)","message_en":"failure","message_zh":"失败","outcome":"\#(outcome)","recovery":"\#(recovery)"}}"#
+            return (response, HTTPBody(error.utf8))
         case .lost: throw URLError(.networkConnectionLost)
         case .review(let value):
             return (response, HTTPBody(tripCanonicalJSON(.object(["request_id": .string(id), "review": value]))))
