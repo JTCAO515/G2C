@@ -1,13 +1,15 @@
 """First native4 saved-trip fixture only. No external network or shared DB."""
 
-from contextlib import ExitStack
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
+from threading import Barrier
 from copy import copy
 from unittest.mock import patch
 from cj_trip import stop_store
 import json, socket, time
 from hashlib import sha256
 from cj_trip.stop_store import selected_review
-from cj_trip.domain import packed, Denied, Conflict
+from cj_trip.domain import Action, packed, Denied, Conflict
 from cj_trip.operation import OperationWithheld
 from fastapi.testclient import TestClient
 import lio_pipeline_models_pg as pipeline
@@ -176,6 +178,116 @@ def check(api, headers, cid, kw):
     for endpoint in ('/v1/trip-stop-replacements', '/v1/trip-stop-decisions'):
         assert api.post(endpoint, headers=headers, content=packed(req)).status_code == 404
     print('PASS reopen, pointer, history and row counts unchanged, no registered write routes')
+
+    def lookup(request_id, client=reopened, bearer=token):
+        # No HTTP here. Empty bytes are a test-only sentinel for the internal None.
+        def project(context):
+            review = context.stop_preparation(request_id)
+            return b'' if review is None else review
+
+        return client.with_operation(bearer, project)
+
+    def prepare(value, client=boundary):
+        return client.with_operation(token, lambda context: context.prepare_stop(packed(value)))
+
+    rid = req['request_id']
+    assert lookup(rid) == b'' and count() == baseline
+    # Both callers observe absence before either acquires the publication locks.
+    barrier = Barrier(2, timeout=15)
+    original = stop_store._original
+
+    def race(repository, request_id):
+        assert original(repository, request_id) is None
+        barrier.wait()
+        return None
+
+    with patch.object(stop_store, '_original', race), ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(prepare, req)
+        second = pool.submit(prepare, req, reopened)
+        saved = first.result()
+        assert second.result() == saved
+    reviewed = json.loads(saved)
+    pid = reviewed['proposal_id']
+    assert reviewed['request'] == req and reviewed['status'] == 'pending'
+    assert reviewed['content'] == candidate
+    with patch.object(stop_store, '_candidate', side_effect=AssertionError('must read original only')):
+        assert lookup(rid) == saved == prepare(req, reopened)
+    try:
+        prepare(dict(req, replacement=dict(state='unconfirmed', text='另一个站点')))
+    except Conflict:
+        pass
+    else:
+        raise AssertionError('same request ID with different bytes must conflict')
+    refused(lambda: lookup(rid, bearer=other))
+    refused(lambda: repo.proposal_detail(pid))
+    refused(lambda: repo.needs_preparation(rid))
+    for kind in ('accept', 'reject'):
+        refused(lambda: repo.act(Action('no-decision', kind, pid, reviewed['candidate_hash'], 'invalid')))
+    assert lookup(rid) == saved
+    after = count()
+    delta = (1, 0, 0, 0, 1, 1)
+    assert after == tuple(a + b for a, b in zip(baseline, delta, strict=True))
+    with repo.transaction() as cur:
+        assert current_in_tx(cur, repo, ns, nid) == ctx and current_origin(cur, repo, ctx.trip) == origin
+        cur.execute(
+            'SELECT original_input,original_content,diff FROM cj_trip_needs_edit WHERE scope=%s AND request_id=%s',
+            (repo.scope, rid),
+        )
+        assert tuple(map(bytes, cur.fetchone())) == (packed(req), ctx.trip.content, saved)
+    with database.connect(scope_for(ISSUER, native.OUTSIDE)) as db:
+        assert db.execute('SELECT current_user').fetchone() == ('cj_m1_runtime',)
+        assert (
+            db.execute(
+                'SELECT 1 FROM cj_trip_needs_edit WHERE scope=%s AND request_id=%s', (repo.scope, rid)
+            ).fetchone()
+            is None
+        )
+    print(
+        'PASS absent, concurrent preparation, exact originals, reopen/replay, RLS, cancel without decision or Trip change'
+    )
+
+    publish = stop_store._publish
+    original_holder = extra.memory_holder
+
+    def lose_binding(*args):
+        publish(*args)
+        extra.memory_holder = None
+
+    rollback = dict(req, request_id='stop-rollback')
+    try:
+        with patch.object(stop_store, '_publish', lose_binding):
+            refused(lambda: prepare(rollback))
+            assert extra.memory_holder is None
+    finally:
+        extra.memory_holder = original_holder
+    assert lookup(rollback['request_id']) == b'' and count() == after
+    print('PASS losing the holder after all three inserts rolls back proposal, basis and review')
+
+    held = stop_store._held
+
+    @contextmanager
+    def lost_ack(*args):
+        with held(*args) as leases:
+            yield leases
+        raise Denied('synthetic postcommit lease loss')
+
+    unknown = dict(req, request_id='stop-lost-ack')
+    with patch.object(stop_store, '_held', lost_ack):
+        try:
+            prepare(unknown)
+        except OperationWithheld as error:
+            assert error.commit_possible and error.action_id == unknown['request_id']
+            assert error.recovery == 'reconcile_original'
+        else:
+            raise AssertionError('late authorization loss must withhold the response')
+    with patch.object(stop_store, '_publish', side_effect=AssertionError('query must not publish')):
+        recovered = lookup(unknown['request_id'])
+        assert json.loads(recovered)['request'] == unknown
+        assert lookup(unknown['request_id']) == recovered
+    assert count() == tuple(a + b for a, b in zip(after, delta, strict=True))
+    with repo.transaction() as cur:
+        assert current_in_tx(cur, repo, ns, nid) == ctx and current_origin(cur, repo, ctx.trip) == origin
+    print('PASS lost preparation ACK reconciled by original ID without any write or selection change')
 
 
 class Captured(Exception):

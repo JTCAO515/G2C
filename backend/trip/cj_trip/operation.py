@@ -24,10 +24,11 @@ class OperationWithheld(Exception):
         self.recovery = 'reconcile_original' if action_id is not None else 'withhold'
 
 
-_PREPARING = ('prepare_manual', 'prepare_initialization', 'prepare_needs', 'prepare_source_initialization')
+_PREPARING = ('prepare_stop', 'prepare_manual', 'prepare_initialization', 'prepare_needs', 'prepare_source_initialization')
 
 
 def _write_types():
+    from .stop_replacement import StopPreparation
     from .manual import ManualSave, ManualEdit
     from .needs_action import NeedsAction
     from .scoped_actions import ScopedAction
@@ -38,7 +39,7 @@ def _write_types():
     from .calendar_history import CalendarUndo
     from .rich_undo import RichUndo
     from .withdrawal import Withdraw
-    return {'act': Action, 'undo_calendar': CalendarUndo, 'undo_rich': RichUndo, 'withdraw_created': Withdraw, 'save_manual': ManualSave, 'prepare_manual': ManualEdit,
+    return {'prepare_stop': StopPreparation, 'act': Action, 'undo_calendar': CalendarUndo, 'undo_rich': RichUndo, 'withdraw_created': Withdraw, 'save_manual': ManualSave, 'prepare_manual': ManualEdit,
             'prepare_initialization': Initialization, 'save_initialization': InitializationSave,
             'act_needs': NeedsAction, 'act_scoped': ScopedAction, 'prepare_needs': NeedsEdit,
             'save_needs': NeedsSave, 'prepare_source_initialization': SourceInitialization,
@@ -49,12 +50,12 @@ class OperationContext(FencedOperation):
     active, withheld, commit_unknown = _active, OperationWithheld, CommitUnknown
 
     def _admit(self, s, name, args):
-        if name == 'preview_stop':
+        if name in ('preview_stop', 'prepare_stop', 'stop_preparation'):
             s['previewing'] = True
             if s['check_preview'] is None:
                 raise Denied('protected preview binding unavailable')
             s['check_preview']()
-            return False
+            if name != 'prepare_stop': return False
         expected = _write_types().get(name)
         if expected is None: return False
         if s['action_id'] is not None: raise ValueError('one action per operation')
@@ -82,6 +83,11 @@ class OperationContext(FencedOperation):
     def discover_demo_needs(self,query,encode):return self._call('discover_demo_needs',query,encode)
     def act_needs(self,request):return self._call('act_needs',request)
     def act(self, action): return self._call('act', action)
+    def prepare_stop(self, raw):
+        from .stop_replacement import StopPreparation
+        return self._call('prepare_stop', StopPreparation(raw))
+
+    def stop_preparation(self, request_id): return self._call('stop_preparation', request_id)
     def preview_stop(self, raw, expires_at): return self._call('preview_stop', raw, expires_at)
     def prepare_manual(self, edit): return self._call('prepare_manual', edit)
     def save_manual(self, save): return self._call('save_manual', save)

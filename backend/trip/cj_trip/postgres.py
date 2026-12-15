@@ -194,6 +194,14 @@ class Repository:
         if p.digest(self.scope) != row[6]: raise Conflict('candidate integrity')
         return p, row[6], row[7]
 
+    def prepare_stop(self, request):
+        from .stop_store import prepare_stop
+        return prepare_stop(self, request)
+
+    def stop_preparation(self, request_id):
+        from .stop_store import stop_preparation
+        return stop_preparation(self, request_id)
+
     def preview_stop(self, raw, expires_at):
         from .stop_store import selected_review
         return selected_review(self, raw, expires_at).review
@@ -222,9 +230,12 @@ class Repository:
         if old:
             if old[0] != digest: raise Conflict('immutable candidate')
             return digest
+        self._insert_pending(cur, proposal, digest)
+        return digest
+
+    def _insert_pending(self, cur, proposal, digest):
         cur.execute('INSERT INTO cj_trip_proposal VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)',
                     (self.scope,proposal.proposal_id,proposal.trip_id,proposal.expected_version,proposal.basis_version,proposal.expires_at,proposal.content,digest,'pending'))
-        return digest
 
     def _receipt(self, cur, aid):
         cur.execute('SELECT action_id,kind,proposal_id,candidate_hash,trip_id,committed_version,original_input FROM cj_trip_receipt WHERE scope=%s AND action_id=%s', (self.scope,aid))
@@ -390,6 +401,8 @@ class Repository:
         """Read-only display snapshot, never review/confirmation authorization."""
         with self.transaction() as cur:
             proposal, digest, status = self._proposal(cur, identifier(proposal_id))
+            if proposal.basis_version == 'trip-stop-replace.1':
+                raise Denied('use the protected original stop preparation')
             return ProposalDetail(proposal, digest, status)
 
     def query_action(self, action_id):
