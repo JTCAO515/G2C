@@ -1,8 +1,43 @@
+/// Tools supplies the phone archive as its default. Once the host has selected a conversation,
+/// use the same checked projection as Taxi. Only a deliberately kept copy can survive as an archive.
+@MainActor struct LioRoadbookShelf {
+    let books: [LioRoadbook]
+    let archives: [LioRoadbook]
+
+    init(kept: [LioRoadbook], candidates: [LioRoadbook], language: LioLanguage,
+         fromTrips: Bool, preview: Bool, scope: LioTaxiTripPlaces.SelectedScope?,
+         hadSelection: Bool, saved: LioSavedPlansModel?, missing: Set<String>, refused: Bool) {
+        let scoped = !preview && (scope != nil || hadSelection)
+        let active: [LioRoadbook]
+        if !scoped {
+            active = candidates
+        } else if let scope, let saved {
+            let projected = scope.plans(saved).map { LioRoadbook(savedPlan: $0) }
+            // Trips already supplies its displayed order. A stale projection must not become actionable.
+            active = fromTrips ? candidates.filter { item in
+                item.source != .saved || projected.contains { $0.route == item.route }
+            } : projected
+        } else {
+            active = []
+        }
+        let liveIDs = Set(active.map(\.id))
+        archives = kept.filter {
+            $0.isWithdrawn(missing, journeyAccessRefused: refused)
+                || (scoped && $0.source == .saved && !$0.isSavedTemplate && !liveIDs.contains($0.id))
+        }
+        let restricted = Set(archives.map(\.id))
+        books = LioRoadbook.library(kept: kept.filter { !restricted.contains($0.id) },
+                                    candidates: active, language: language, missingDetails: missing,
+                                    journeyAccessRefused: refused)
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
 
 extension EnvironmentValues {
+    @Entry var lioTaxiSelectedScope: LioTaxiTripPlaces.SelectedScope? = nil
     @Entry var lioMissingTripDetails: Set<String> = []
     @Entry var lioJourneyAccessRefused: Bool = false
 }
@@ -18,6 +53,7 @@ struct LioRoadbookLibraryView: View {
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
     var fromOfflineAndExport = false
+    @Environment(\.lioTaxiSelectedScope) private var liveScope
     @Environment(\.lioMissingTripDetails) private var missingDetails
     @Environment(\.lioJourneyAccessRefused) private var journeyAccessRefused
     @State private var kept: [LioRoadbook] = []
@@ -40,27 +76,42 @@ struct LioRoadbookLibraryView: View {
               count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
-    private var books: [LioRoadbook] {
-        LioRoadbook.library(kept: kept, candidates: candidates, language: language,
-                            missingDetails: missingDetails, journeyAccessRefused: journeyAccessRefused)
+    @State private var hadSelection = false
+
+    private var preview: Bool {
+        #if DEBUG
+        !fromOfflineAndExport && LioRoadbookPreview.requested
+        #else
+        false
+        #endif
     }
 
     var body: some View {
-        if store?.isCurrent() == false {
-            Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
-        } else {
-            content
+        Group {
+            if store?.isCurrent() == false {
+                Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+            } else {
+                content
+            }
+        }
+        .onChange(of: liveScope != nil, initial: true) {
+            if liveScope != nil { hadSelection = true }
         }
     }
 
     private var content: some View {
-        ScrollView {
+        let shelf = LioRoadbookShelf(kept: kept, candidates: candidates, language: language,
+                                     fromTrips: fromOfflineAndExport, preview: preview,
+                                     scope: liveScope, hadSelection: hadSelection, saved: savedPlans,
+                                     missing: missingDetails, refused: journeyAccessRefused)
+        let books = shelf.books
+        return ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                 Text(language.text("Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
                                    "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                ForEach(kept.filter { $0.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused) }) { copy in
+                ForEach(shelf.archives) { copy in
                     NavigationLink {
                         LioRoadbookView(roadbook: copy, language: language, store: store, archiveOnly: true)
                     } label: {
@@ -121,9 +172,11 @@ struct LioRoadbookLibraryView: View {
     private func link<Label: View>(_ book: LioRoadbook, @ViewBuilder label: () -> Label) -> some View {
         NavigationLink {
             LioRoadbookView(roadbook: book, language: language, store: store, savedPlans: savedPlans,
-                            canvasUse: canvasUse, onChange: reload, earlierCopy: book.earlierCopy(in: kept))
+                            canvasUse: canvasUse, onChange: reload, earlierCopy: book.earlierCopy(in: kept),
+                            selectedScope: preview ? nil : liveScope)
                 // A same-version route change must discard old detail, driver and taxi presentation state.
                 .id(book.route)
+                .environment(\.lioTaxiSelectedScope, preview ? nil : liveScope)
                 .environment(\.lioRoadbookEnricher, enricher)
         } label: {
             label()
@@ -210,10 +263,18 @@ struct LioRoadbookView: View {
     var onChange: () -> Void = {}
     var earlierCopy: LioRoadbook? = nil
     var archiveOnly = false
+    // Keep the scope that opened this page even if a new conversation shows an identical route.
+    @State var selectedScope: LioTaxiTripPlaces.SelectedScope? = nil
+    @Environment(\.lioTaxiSelectedScope) private var liveScope
     @Environment(\.lioMissingTripDetails) private var missingDetails
     @Environment(\.lioJourneyAccessRefused) private var journeyAccessRefused
+    private var selectionAccess: LioRoadbook.SelectionAccess {
+        roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans)
+    }
+
     private var readingArchive: Bool {
-        archiveOnly || roadbook.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused)
+        archiveOnly || selectionAccess != .current
+            || roadbook.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused)
     }
     @State private var checkedArchive: LioRoadbookOffline.ArchiveCheck?
     private var archiveCheck: LioRoadbookOffline.ArchiveCheck? {
@@ -276,10 +337,18 @@ struct LioRoadbookView: View {
 
     var body: some View {
         Group {
-            if store?.isCurrent() == false {
+            if (!archiveOnly && selectionAccess == .expired) || store?.isCurrent() == false {
                 Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
             } else {
                 content
+            }
+        }
+        .onChange(of: readingArchive) {
+            if readingArchive {
+                filler?.task?.cancel()
+                taxiPlace = nil
+                driverPlace = nil
+                replacement = nil
             }
         }
         .onChange(of: shareSource, initial: true) { sharing.update(shareSource) }
@@ -349,13 +418,6 @@ struct LioRoadbookView: View {
         )) {
             if sharing.showsPoster(for: shareSource) {
                 LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
-            }
-        }
-        .onChange(of: readingArchive) {
-            if readingArchive {
-                taxiPlace = nil
-                driverPlace = nil
-                replacement = nil
             }
         }
         .onAppear(perform: refreshOffline)
@@ -680,7 +742,7 @@ struct LioRoadbookView: View {
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
             if !readingArchive {
                 LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned,
-                                  roadbook: book, savedPlans: savedPlans)
+                                  roadbook: book, savedPlans: savedPlans, selectedScope: selectedScope)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -890,7 +952,7 @@ struct LioRoadbookView: View {
     #if os(iOS)
     /// Asks the relay for every place not filled in yet, at most eight per request, and keeps the answers.
     private func fill() {
-        guard let enricher, !filling else { return }
+        guard !readingArchive, let enricher, !filling else { return }
         filling = true
         notice = nil
         let batches = LioRoadbookWire.batches(book.placesToFillIn())
@@ -915,6 +977,7 @@ struct LioRoadbookView: View {
             guard !Task.isCancelled else { break }
             do {
                 let result = try await enricher.enrich(batch)
+                guard !Task.isCancelled else { return }
                 for (id, status) in result {
                     switch status {
                     case .ready(let detail): state.filled.wrappedValue[id] = detail
@@ -933,6 +996,7 @@ struct LioRoadbookView: View {
             }
             if limited { break }
         }
+        guard !Task.isCancelled else { return }
         if notice == nil, limited { notice = LioRoadbookFailure.limited.message(language) }
         else if notice == nil, missing {
             notice = language.text("Some places couldn’t be filled in.", "部分地点暂时无法补充。")

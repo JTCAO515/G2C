@@ -116,6 +116,7 @@ final class LioServerTripPlans {
 
     private struct Selection {
         let conversationID: String
+        let generation: UUID?
         var read: SelectedRead
     }
 
@@ -161,6 +162,8 @@ final class LioServerTripPlans {
         owner = session
     }
 
+    func isBound(to revision: UUID) -> Bool { owner == revision && canDisplay }
+
     func selectedRead(session: UUID?, conversationID: String?) -> SelectedRead {
         guard let session, session == owner, canDisplay, let selection,
               selection.conversationID == conversationID else { return .none }
@@ -171,8 +174,10 @@ final class LioServerTripPlans {
     /// The host binds history and places to the same lease and refreshes on CID changes.
     func refreshSelected(session: LioSessionAvailability?, conversationID: String?,
                          places: LioChatTripPlaces, isCurrent: @escaping @MainActor () -> Bool,
+                         generation: UUID? = nil,
+                         whileSelected: @escaping @MainActor @Sendable () -> Bool = { true },
                          history: @MainActor (String) async throws -> LioTripHistoryWire.SnapshotPage) async {
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, whileSelected() else { return }
         // A retired caller may close its own session, never replace a newer binding.
         guard isCurrent() else {
             if session?.revision == owner {
@@ -184,6 +189,9 @@ final class LioServerTripPlans {
         }
         bind(session?.revision)
         if !canDisplay || session?.available != true { discardList() }
+        else if let generation, selection?.generation == generation, selection?.conversationID == conversationID {
+            return // The root, not each tab, owns this refresh.
+        }
         sequence += 1
         let mine = sequence
         selectedRequest = mine
@@ -195,10 +203,13 @@ final class LioServerTripPlans {
             return
         }
         if let previous = tripByConversation[conversationID] { unverified.insert(previous) }
-        selection = Selection(conversationID: conversationID, read: .reading)
-        func active() -> Bool { !Task.isCancelled && canDisplay && selectedRequest == mine }
+        selection = Selection(conversationID: conversationID, generation: generation, read: .reading)
+        let active: @MainActor @Sendable () -> Bool = { [weak self] in
+            guard let self else { return false }
+            return !Task.isCancelled && self.selectedRequest == mine && self.canDisplay && whileSelected()
+        }
         defer {
-            if selectedRequest == mine, selection?.read == .reading { selection?.read = .none }
+            if selectedRequest == mine, selection?.read == .reading { selection = nil }
         }
         do {
             let page = try await history(conversationID)
@@ -222,7 +233,7 @@ final class LioServerTripPlans {
                 selection?.read = .unavailable
                 return
             }
-            let plan = try await places.selectedPlan(ref)
+            let plan = try await places.selectedPlan(ref, whileSelected: active)
             guard active() else { return }
             guard accepts(id, version: version, request: mine) else { throw LioChatTripPlaces.Failure.invalid }
             guard let plan else {
@@ -241,10 +252,11 @@ final class LioServerTripPlans {
     /// Project over the normal list without saving, moving a local row, or changing a
     /// picked trip. An excluded chat copy remains on disk for explicit offline use.
     func displayPlans(local: [LioPlanSummary], recent: [String], session: UUID?,
-                      conversationID: String?) -> [LioPlanSummary] {
+                      conversationID: String?, generation: UUID? = nil) -> [LioPlanSummary] {
         guard let session, session == owner, canDisplay else { return [] }
         var result = Self.merged(local: local, server: listed, recent: recent)
-        if selection?.conversationID == conversationID, case .current(let current) = selection?.read {
+        if selection?.conversationID == conversationID, selection?.generation == generation,
+           case .current(let current) = selection?.read {
             if let i = result.firstIndex(where: { $0.tripID == current.tripID }) {
                 if result[i].source == .chat, result[i].tripVersion <= current.tripVersion { result[i] = current }
             } else {

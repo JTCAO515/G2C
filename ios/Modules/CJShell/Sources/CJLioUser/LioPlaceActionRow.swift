@@ -16,8 +16,16 @@ struct LioPlaceActionRow: View {
     var compact = false
     var roadbook: LioRoadbook?
     var savedPlans: LioSavedPlansModel?
+    var selectedScope: LioTaxiTripPlaces.SelectedScope?
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
+    @Environment(\.lioTaxiSelectedScope) private var liveScope
+
+    private var canUseStop: Bool {
+        guard let roadbook else { return true }
+        return roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans) == .current
+    }
+
     @State private var showingDriver = false
     @State private var mapsUnavailable = false
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -29,7 +37,8 @@ struct LioPlaceActionRow: View {
         let routable = router?.toolsShown == true
         var actions = LioPlaceActions(stop: stop) { routable && visible.contains($0) }
         if let roadbook {
-            actions.bindTaxi(in: roadbook, stopID: stop.id, saved: savedPlans, candidates: taxiEntry?.tripPlaces ?? [])
+            actions.bindTaxi(in: roadbook, stopID: stop.id, saved: savedPlans, candidates: taxiEntry?.tripPlaces ?? [],
+                             selectedScope: selectedScope)
         }
         return actions
     }
@@ -54,7 +63,7 @@ struct LioPlaceActionRow: View {
             }
             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
             .fullScreenCover(isPresented: $showingDriver) {
-                if let card = actions.driver {
+                if canUseStop, let card = actions.driver {
                     LioShowCardSheet(language: language, content: card, title: language.text("Show the driver", "给司机看"),
                                      identifierPrefix: "\(identifierPrefix).driver.card")
                 }
@@ -116,7 +125,7 @@ struct LioPlaceActionRow: View {
 
     @ViewBuilder private func driverButton(_ actions: LioPlaceActions) -> some View {
         if actions.driver != nil {
-            Button { showingDriver = true } label: {
+            Button { if canUseStop { showingDriver = true } } label: {
                 Label(language.text("Show driver", "给司机看"), systemImage: "person.text.rectangle")
             }
             .accessibilityIdentifier("\(identifierPrefix).driver.\(stop.id)")
@@ -140,6 +149,7 @@ struct LioPlaceActionRow: View {
     }
 
     private func open(_ route: LioRoute) {
+        guard canUseStop else { return }
         if route.taxiReference != nil {
             guard let place = LioTaxiPlace(route: route), place.usable(in: taxiEntry?.tripPlaces ?? []) else { return }
         }
@@ -147,6 +157,7 @@ struct LioPlaceActionRow: View {
     }
 
     private func navigate(_ navigation: LioPlaceActions.Navigation) {
+        guard canUseStop else { return }
         let urls = navigation.urls
         Task { @MainActor in
             for url in urls { if await UIApplication.shared.open(url) { return } }

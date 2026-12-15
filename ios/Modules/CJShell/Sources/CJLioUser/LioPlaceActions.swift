@@ -37,8 +37,10 @@ struct LioPlaceActions: Equatable, Sendable {
     let booking: LioRoute?
 
     @MainActor mutating func bindTaxi(in book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
-                                      candidates: [LioTaxiPlace]) {
-        taxi = taxi?.fromRoadbook(book, stopID: stopID, saved: saved, candidates: candidates)
+                                      candidates: [LioTaxiPlace],
+                                      selectedScope: LioTaxiTripPlaces.SelectedScope? = nil) {
+        taxi = taxi?.fromRoadbook(book, stopID: stopID, saved: saved, candidates: candidates,
+                                 selectedScope: selectedScope)
     }
 
     /// The buttons to show, in order.
