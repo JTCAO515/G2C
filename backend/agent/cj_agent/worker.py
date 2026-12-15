@@ -128,6 +128,10 @@ class _InterruptedRun(Exception):
     """Diagnostic for an already running delivery recovered without a live exception."""
 
 
+class ModelMaskFailed(ProviderFailed):
+    """A protected model input could not be prepared. Never retry the unmasked input."""
+
+
 class _Stopped(Exception):
     def __init__(self, state):
         super().__init__('original RUN is terminal')
@@ -1015,6 +1019,21 @@ class RunWorker:
         except BudgetExceeded as error:
             state = self._budget_rejection(binding, 'answer')
             _log_run_stopped(binding, state.status, error)
+        except ModelMaskFailed as error:
+            # A failed RUN hides provisional text. Only the independently reviewed safety
+            # lines may stand alone, never an incomplete answer or an unconfirmed write.
+            from cj_api.lio_safety_first import lead
+            from cj_message.lio_context import answer_locale as fallback_locale
+            state = self.runs.snapshot(binding)
+            kinds = safety_kinds or notice_kinds or (safety_first_kinds(text) if noticing else ())
+            fixed = lead(kinds, text, locale or fallback_locale(text, 'en')).strip() if kinds else ''
+            logging.getLogger('cj_usage.audit').warning('LIO_MASK_BLOCKED run_id=%s phase=%s', binding.run_id, phase)
+            if fixed and (not state.text or state.text.strip() == fixed):
+                if not state.text:
+                    state = self._event(binding, state, 'text_delta', fixed)
+                state = self._event(binding, state, 'completed')
+            else:
+                state = self._stop_event(binding, state, 'failed', error)
         except ProviderFailed as error:
             state = self._stop_event(binding, self.runs.snapshot(binding), 'failed', error)
         except CompleteUnsettledAnswer as answer:

@@ -153,9 +153,10 @@ def assemble(request, state, route, tools, cards=(), safety_lead=False):
     if any(text for _, text in file_parts):
         messages.append(dict(role='user', content=f'[Traveler file — {DATA_NOTE}]\n' + '\n\n'.join(
             f'{title}\n{text}' for title, text in file_parts if text)))
+    from ..lio_dialogue_history import traveler_message
     for turn in state.history:
-        messages.append(dict(role='user' if turn.role == 'traveler' else 'assistant', content=turn.text))
-    messages.append(dict(role='user', content=request.text))
+        messages.append(traveler_message(turn.text) if turn.role == 'traveler' else dict(role='assistant', content=turn.text))
+    messages.append(traveler_message(request.text))
     stable = len(messages)
     messages.append(dict(role='user', content=f'[This turn — {DATA_NOTE}]\n{dynamic}\n\n{task}'))
     return Context(sections, tuple(tools), tuple(messages), stable)

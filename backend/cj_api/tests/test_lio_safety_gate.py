@@ -472,6 +472,14 @@ class Lead(unittest.TestCase):
                 'zh': '需要警察请立即拨打 110；被抢、被偷或被骗，也可以到附近派出所报案。',
                 'en': 'If you need the police, call 110 now. For a robbery, theft or scam you can also report it at the nearest '
                       'police station.'},
+            # #2990 (12-15): new text for forced shopping; its own independent review is in the PR. Stop point 6 approved by
+            # the coordinator 12-15 (the only change to this assertion is this added entry).
+            'complaint': {
+                'zh': '被强迫购物，请保留好消费凭证、聊天记录、照片和视频等证据，向当地文化和旅游部门投诉，可拨打文化和旅游部全国旅游服务热线 12301；'
+                      '如果人身安全受到威胁、被限制离开或证件被扣押，请立即拨打 110。',
+                'en': 'If you are being forced to shop, keep your receipts, messages, photos and videos as evidence and complain to the '
+                      'local culture and tourism authority through the national tourism service hotline of the Ministry of Culture and '
+                      'Tourism, 12301. If you are threatened, not allowed to leave or your documents are being held, call 110 now.'},
             'overstay': {
                 'zh': '签证或免签停留期快到或已经过了，请尽快到当地公安局出入境管理部门说明情况，办理延期或其他手续；也可以拨打国家移民管理局服务热线'
                       ' 12367（24 小时，有英文服务；在境外拨 +86-12367）。对你个人有什么后果，以出入境管理部门的答复为准。',
