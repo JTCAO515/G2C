@@ -1298,3 +1298,26 @@ class WriteClaims(unittest.TestCase):
                      '你的行程允许被修改。'):
             self.check_claim(text, False)
 
+    # --- #3309 review round 4 --------------------------------------------------------------------------------------------
+    def test_a_symbol_with_spaces_around_it_keeps_the_clause_boundary(self):
+        """"好的✅ 已为你保存计划" reads like "好的 已为你保存计划": the space still opens the next clause."""
+        for text in ('搞定 😊 已为你保存计划。', '好的✅ 已为你更新计划。', '好的 ✅ 已更新安排。', '好的😊 已删除计划。',
+                     '现在✅ 已删除安排', '是的✅ 已经更新了计划', '好的已删除计划。', '好的😊已删除计划。', '好的👍已为你保存计划。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+        self.check_claim('已为你保存计划。', False, TRIP)
+        self.check_claim('好的✅ 已为你保存计划。', False, TRIP)
+
+    def test_a_tag_needs_ascii_attributes_with_values(self):
+        for text in ('<b 你的行程已保存>', '<span 你的偏好已删除>', '<p 你的偏好已删除 />',
+                     'Rated <a 4 and your trip has been saved >3 nights', 'Tickets <b and your preferences have been saved > here'):
+            self.check_claim(text, True)
+        self.check_claim('<a href="x">你的偏好已保存</a>', False, MEMORY)
+        self.check_claim('<span class="x">你的偏好已保存</span>', False, MEMORY)
+
+    def test_a_subject_list_may_end_in_a_day_label_that_a_symbol_separates(self):
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        self.check_claim('偏好和Day 2✅行程都已保存。', True, real_trip)
+        self.check_claim('偏好和Day 2 ✅ 行程都已保存。', True, real_trip)
+        self.check_claim('你的Day 2😊行程已保存。', True, real_trip)
+

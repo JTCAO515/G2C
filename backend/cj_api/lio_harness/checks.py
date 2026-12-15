@@ -540,7 +540,7 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             # and "The metro schedule has been changed" are not writes of ours.
             if not objects or ('memory' not in objects and not days
                                and not re.search(r'你的|您的|\byour\b|行程', clause, _I)
-                               and not _bare_plan(subjects)):
+                               and not _bare_plan(subjects) and not _bare_plan(tail)):
                 continue
             if kinds == ('memory_delete',):
                 # No receipt kind confirms the deletion of a trip; a memory deletion cannot stand in for it.
@@ -555,7 +555,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
 
 _SUBJECT_JOIN = r'\s*(?:和|及|与|、|以及|还有|并且|跟|同|加上|连同|/|&|，|,)\s*'
 _HEAD_ITEM = rf'(?:{_ZH_ONE}|(?:你的|您的)?\s*{_EN_DAY}[\s·]*(?:的[\s·]*)?(?:行程|计划|安排)?)'
-_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}[\s·]*(?:的[\s·]*)?|(?:{_HEAD_ITEM}{_SUBJECT_JOIN})+)$', _I)
+_DAY_TAIL = rf'(?:你的|您的)?\s*{_EN_DAY}[\s·]*(?:的[\s·]*)?'
+_SUBJECTS_BEFORE = re.compile(rf'(?:(?:{_HEAD_ITEM}{_SUBJECT_JOIN})+(?:{_DAY_TAIL})?|{_DAY_TAIL})$', _I)
 
 
 def _with_subjects_before(sentence, lead_in, start):
@@ -658,7 +659,7 @@ def normalise_markup(text):
     symbols and zero-width characters go. Only formatting is removed, never a word, so nothing becomes excused.
     Next to Chinese text the dressing leaves no gap ("已**保存**" is "已保存"); between Latin words an emoji or symbol stays a
     separator ("·"), so "Please check 👍 your trip is saved." is still not "Please check your trip is saved."."""
-    text = re.sub(rf'</?(?:{_HTML_TAGS})(?:\s+[\w:-]+(?:=(?:"[^"<>]*"|\'[^\'<>]*\'|[\w.#%-]+))?)*\s*/?>', '\x01', text, flags=re.I)
+    text = re.sub(rf'</?(?:{_HTML_TAGS})(?:\s+[A-Za-z_:][-A-Za-z0-9_:.]*=(?:"[^"<>]*"|\'[^\'<>]*\'|[\w.#%-]+))*\s*/?>', '\x01', text, flags=re.I)
     text = ''.join('\x01' if char == '`' else '\x00' if unicodedata.category(char) in ('So', 'Sk')
                    else '\x01' if unicodedata.category(char) in ('Cf', 'Cc') and char not in '\t\n'
                    else char for char in text)
@@ -670,7 +671,7 @@ def normalise_markup(text):
     text = re.sub(r'^\s*[#>]+\s*', '', text)
     text = text.strip(' \x00')
     text = _LIST_MARKER.sub('', text).strip(' \x00')
-    text = re.sub(rf'(?<={_CJK_CHAR})\s*\x00[\x00\s]*(?={_CJK_CHAR})', '·', text)
+    text = re.sub(rf'(?<={_CJK_CHAR})\x00+(?={_CJK_CHAR})', '·', text)
     text = re.sub(r'\s*\x00[\x00\s]*', ' · ', text)
     return ' '.join(text.split())
 
