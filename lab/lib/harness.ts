@@ -2,7 +2,6 @@
 // let analysts from different vendors propose harness changes, let a synthesizer merge them into ranked items,
 // and try every prompt-block item in the lab against the live prompt. JT decides each item; the export is a
 // Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
-import { focusOnly } from './focus-gate';
 import { harnessMap } from './harness-map';
 import { CHECK_CATALOG } from './checks';
 import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, ROUND_SOURCES, type RoundSource, type Settings } from './config';
@@ -712,7 +711,6 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
   if (settings.paused) return '已暂停';
   if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return '上一次 harness 运行还没结束';
   try {
-    if (await focusOnly()) return '50 题专测期间不运行其他自动实验';
     await runTests(settings);
     // A report stuck in 'analyzing' past the function limit was cut off; mark it failed so a new one can start.
     await q(`update harness_reports set status = 'failed', error = '分析阶段被中断（超过函数时限）', finished_at = now()

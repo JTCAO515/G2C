@@ -4,7 +4,6 @@
 // no judges, no pairing, no harness seat. G2C computes the appended text per turn with its own code and sends it.
 // The "on" arm may also replace sentences of the prompt (prompt_edits, #2627), so a rewording is measured in place.
 import type { ModelMessage } from 'ai';
-import { focusOnly } from '@/lib/focus-gate';
 import { isSignedIn } from '@/lib/auth';
 import { PRODUCTION_DEPTH, PRODUCTION_MODEL, TARGETED_MAX_TOKENS } from '@/lib/config';
 import { json, newId, q } from '@/lib/db';
@@ -38,7 +37,6 @@ function valid(body: Body): string | null {
 
 export async function POST(request: Request) {
   if (!(await isSignedIn())) return new Response('unauthorized', { status: 401 });
-  if (await focusOnly()) return new Response('50 题专测中，暂停其他重放', { status: 409 });
   const body = (await request.json().catch(() => null)) as Body;
   const problem = valid(body);
   if (problem) return new Response(problem, { status: 400 });

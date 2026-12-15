@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings } from '@/lib/db';
-import { candidates, observations, readFocus, selectionKey } from '@/lib/focus';
+import { candidates, FOCUS_SHARE, observations, readFocus, readSeries, selectionKey, seriesOf } from '@/lib/focus';
+import { armKey, compare, DROP_PAIRS, entries, LIVE, noise, PROMOTE_PAIRS, REWRITE_EVERY } from '@/lib/focus-series';
 import { complete, FOCUS_ARMS, SIZE, scenarioResults, summarize, wording, wordingResults } from '@/lib/focus-design';
 import { roundMode } from '@/lib/models';
 import { dailyWindow, focusBudget } from '@/lib/daily-rounds';
@@ -12,7 +13,6 @@ const errors: Record<string, string> = {
   busy: '有一轮尚未结束，未修改状态。请等本轮完成后再试。',
   changed: '选题或运行状态已变化，请核对后再操作。',
   settings: '请先关闭模型出题，并保留至少 3 个实验名额。',
-  exclusive: '当前仅运行 50 题复测。若要运行其他任务，请先结束专测。',
 };
 
 const delta = (value: number | null) => value === null ? '—' : (value > 0 ? '+' : '') + fmt(value, 1);
@@ -25,19 +25,39 @@ function Control({ intent, expected, label }: { intent: string; expected: string
   </form>;
 }
 
-export default async function FocusPage({ searchParams }: { searchParams: Promise<{ generation?: string; error?: string }> }) {
-  const { generation, error } = await searchParams;
+export default async function FocusPage({ searchParams }: { searchParams: Promise<{ generation?: string; series?: string; error?: string }> }) {
+  const { generation, series: seriesParam, error } = await searchParams;
   const [current, settings, window] = await Promise.all([readFocus(), getSettings(), dailyWindow()]);
-  if (generation && !/^[1-9]\d{0,6}$/.test(generation)) notFound();
-  const plan = generation ? await readFocus(Number(generation)) : current;
-  if (generation && !plan) notFound();
-  const samples = plan?.samples ?? await candidates();
+  if ((generation && !/^[1-9]\d{0,6}$/.test(generation)) || (seriesParam && !/^[1-9]\d{0,4}$/.test(seriesParam))) notFound();
+  const plan = generation || seriesParam ? await readFocus(generation ? Number(generation) : undefined, seriesParam ? Number(seriesParam) : undefined) : current;
+  if ((generation || seriesParam) && !plan) notFound();
+  const seriesNo = plan ? seriesOf(plan) : 1;
+  const at = (value: number) => `/focus?series=${seriesNo}&generation=${value}`;
+  // A stopped series can be followed by a new one, picked from the latest two days of double-judged answers.
+  const restart = !!current && current.state === 'stopped' && current.id === plan?.id;
+  const fresh = !plan || restart ? await candidates() : [];
+  const samples = plan?.samples ?? fresh;
   const arms = plan?.arms ?? FOCUS_ARMS;
   const rows = plan ? await observations(plan) : [];
   const summary = summarize(samples, rows, arms);
   const topics = scenarioResults(samples, rows, arms);
   const index = plan?.generation ?? 1;
   const historical = current && current.id !== plan?.id;
+  const history = plan ? (await readSeries(seriesNo)).filter(item => item.generation <= plan.generation) : [];
+  const pooled = entries(history);
+  const champion = plan?.champion ?? null;
+  const shake = noise(pooled);
+  const seen = new Map<string, { title: string; text: string; first: number; last: number }>();
+  for (const item of history) for (const arm of item.arms) {
+    const key = armKey(arm);
+    seen.set(key, { title: arm.title, text: arm.text, first: seen.get(key)?.first ?? item.generation, last: item.generation });
+  }
+  const standings = [...seen.entries()].map(([key, arm]) => ({
+    key, ...arm, live: compare(pooled, key, LIVE), versus: champion && key !== champion ? compare(pooled, key, champion) : null,
+    role: key === champion ? '冠军' : plan?.arms.some(item => armKey(item) === key) ? '挑战中' : '已退场',
+  })).sort((left, right) => ['冠军', '挑战中', '已退场'].indexOf(left.role) - ['冠军', '挑战中', '已退场'].indexOf(right.role) || right.last - left.last);
+  const reigns = history.filter((item, position) => position === 0 || item.plan.champion !== history[position - 1].plan.champion)
+    .map(item => ({ generation: item.generation, title: item.arms.find(arm => armKey(arm) === item.plan.champion)?.title ?? '现役（无注入）' }));
   const quota = focusBudget(window, settings.dailyRounds);
   const multi = samples.filter(item => item.turns.length > 1).length;
   const counts = ['低分','常用','高分'].map(band => band + ' ' + samples.filter(item => item.band === band).length).join(' · ');
@@ -50,17 +70,19 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         <h1>50 题复测 <span className="tag accent">{state}</span></h1>
       </div>
       <div className="actions">
-        {index > 1 && <Link className="button" href={`/focus?generation=${index - 1}`}>上一代</Link>}
-        {historical && <><Link className="button" href={`/focus?generation=${index + 1}`}>下一代</Link><Link href="/focus">回到当前</Link></>}
+        {index > 1 && <Link className="button" href={at(index - 1)}>上一代</Link>}
+        {historical && plan?.generation !== history.at(-1)?.generation && <Link className="button" href={at(index + 1)}>下一代</Link>}
+        {seriesNo > 1 && <Link className="button" href={`/focus?series=${seriesNo - 1}`}>上一系列</Link>}
+        {historical && <Link href="/focus">回到当前</Link>}
         {!historical && plan?.state === 'active' && <Control intent="pause" expected={plan.id} label="暂停专测" />}
         {!historical && plan?.state === 'paused' && !plan.pending && <Control intent="resume" expected={plan.id} label="继续专测" />}
-        {plan && <a className="button" href={`/api/export/focus?generation=${index}`} download={`lab-focus-${index}.json`}>Agent 证据包</a>}
-        <Link className="button" href={historical ? `/focus?generation=${index}` : '/focus'}>刷新结果</Link>
+        {plan && <a className="button" href={`/api/export/focus?series=${seriesNo}&generation=${index}`} download={`lab-focus-s${seriesNo}-${index}.json`}>Agent 证据包</a>}
+        <Link className="button" href={historical ? at(index) : '/focus'}>刷新结果</Link>
       </div>
     </header>
     {error && errors[error] && <p role="alert" className="notice bad">{errors[error]}</p>}
     <section className="score-strip">
-      <div><span>第 {index} 代 · {index % 2 ? '原题' : '改述 ' + samples.filter(sample => sample.rewritten).length + ' 题'}</span><strong>{rows.length} / {SIZE}</strong><small>{counts}</small></div>
+      <div><span>第 {seriesNo} 系列 · 第 {index} 代 · {samples.some(sample => sample.rewritten) ? '改述 ' + samples.filter(sample => sample.rewritten).length + ' 题' : '原题'}</span><strong>{rows.length} / {SIZE}</strong><small>{counts}</small></div>
       <div><span>完整同题对照</span><strong>{summary.pairs} 组</strong><small>中断 {summary.interrupted} · 失败 {summary.failed} · 缺评等 {summary.incomplete} 组</small></div>
       <div><span>多轮对话题</span><strong>{multi} 道</strong><small>保留原有对话顺序</small></div>
       <div><span>今日全站剩余</span><strong>{quota.remaining} 轮</strong><small>{quota.message}</small></div>
@@ -69,12 +91,12 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       {!plan ? <>
         <b>从昨天至今天已完成双评的原题中选取</b>
         <p>最低分 35 题（低于 65 分），另选 10 道常用场景题（按话题覆盖，不代表真实流量）和 5 道高分题（至少 85 分）。确认后锁定原题，不自动换题。</p>
-        <p>持续按日额度运行，直到暂停或结束。每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 和 GPT 各盲评 50 次，另各 1 次提案与审核，会产生模型费用。其余自动实验和出题暂停。</p>
+        <p>持续按日额度运行，直到暂停或结束，最多占每天 {Math.round(FOCUS_SHARE * 100)}% 的轮次，其余照常答题库和跑其他实验。每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 和 GPT 各盲评 50 次，换代时可能各 1 次提案与审核，会产生模型费用。</p>
         {samples.length === SIZE ? <Control intent="start" expected={selectionKey(samples)} label="启动长期专测 · 只跑这 50 题" />
           : <span className="tag warn">分层样本不足，不补造题目，暂不能启动</span>}
       </> : <>
         <b>{summary.best ? '本代优胜：' + summary.best : rows.length < SIZE ? '本代进行中，暂不选优' : '本代没有通过全部条件的变体'}</b>
-        <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。奇数代用原文，偶数代只改变提问表达，不写入题库。先在同一道题、同一轮里减去现役分，再按题平均。下一代针对低分和常用题失分最大的两项替换注入指引，高分题只检验退步。不会自动发布到产品。</p>
+        <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。同一段方案跨代保留，同题对照逐代累计。{plan.series ? `每 ${REWRITE_EVERY} 代换一种问法、方案不变，改述只看稳健性，不计入晋级。` : '本系列奇数代原文、偶数代改述（旧规则）。'}挑战方案累计 {PROMOTE_PAIRS} 组原题对照后，若比冠军（起初是现役）提分区间下界大于 0、准确性不降、高分题不退步、无底线失败，就晋级为冠军；累计 {DROP_PAIRS} 组仍未晋级或明显更差的退场，空位由提案模型补新方案。不会自动发布到产品。</p>
         <p className="small">{plan.note}</p>
         {!historical && plan.pending && <details>
           <summary>回执异常处理</summary>
@@ -83,12 +105,34 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         </details>}
         {!historical && plan.pending === 'learning' && <p>正在准备新一代。若提案回执未知，暂停付费重试。</p>}
         {!historical && plan.pending && plan.pending !== 'learning' && <p>第 {rows.length + 1} 题已提交。回执未知时停止重试，避免重复计费。</p>}
-        {!historical && plan.state !== 'stopped' && <details><summary>结束专测并恢复普通调度</summary>
-          <p>保留全部结果。暂停不会恢复普通调度，结束后本系列不再继续。</p>
+        {!historical && plan.state !== 'stopped' && <details><summary>结束本系列</summary>
+          <p>保留全部结果。结束后本系列不再继续，可以按最新回答另开新系列。</p>
           <Control intent="stop" expected={plan.id} label="确认结束" /></details>}
       </>}
     </section>
-    <h2>变体对比 <span className="small muted">与同轮现役的分差</span></h2>
+    {restart && <section className="card">
+      <b>开始第 {seriesNo + 1} 系列</b>
+      <p>从昨天至今天已完成双评的原题里重新选 50 题（35 低分、10 常用、5 高分），现役是要超过的对象，三个挑战方案跨代累计。</p>
+      {fresh.length === SIZE ? <Control intent="start" expected={selectionKey(fresh)} label={`开始第 ${seriesNo + 1} 系列`} />
+        : <span className="tag warn">近两天双评过的题不足 50 道（{fresh.length}），暂不能开始</span>}
+    </section>}
+    {plan && <>
+      <h2>累计对比 <span className="small muted">第 {seriesNo} 系列至第 {plan.generation} 代 · 只计原题</span></h2>
+      <p className="small muted">冠军：{reigns.at(-1)?.title ?? '现役（无注入）'}{reigns.length > 1 && ' · 历任：' + reigns.map(item => `第 ${item.generation} 代 ${item.title}`).join(' → ')}
+        {shake && ` · 噪声：现役同一题重答一次的标准差约 ${fmt(shake.single, 1)} 分（${shake.questions} 题），所以一代 50 题的配对均差单凭运气就会有 ±${fmt(shake.paired50 * 2, 1)} 分左右的波动。`}</p>
+      <table>
+        <thead><tr><th>方案</th><th>状态</th><th>代数</th><th>较现役（组 · 题）</th><th>较冠军</th><th>准确性差</th><th>高分题</th><th>底线失败</th></tr></thead>
+        <tbody>{standings.map(row => <tr key={row.key}>
+          <td><details><summary>{row.title}</summary><p className="small">{row.text}</p></details></td>
+          <td><span className={`tag ${row.role === '冠军' ? 'accent' : row.role === '已退场' ? '' : 'warn'}`}>{row.role}</span></td>
+          <td>{row.first === row.last ? `第 ${row.first} 代` : `第 ${row.first}–${row.last} 代`}</td>
+          <td><b>{delta(row.live.gain)}</b>{row.live.low !== null && <div className="small muted">[{delta(row.live.low)}, {delta(row.live.high)}]</div>}<div className="small muted">{row.live.pairs} 组 · {row.live.questions} 题</div></td>
+          <td>{row.versus ? <><b>{delta(row.versus.gain)}</b>{row.versus.low !== null && <div className="small muted">[{delta(row.versus.low)}, {delta(row.versus.high)}]</div>}<div className="small muted">{row.versus.pairs} 组</div></> : '—'}</td>
+          <td>{fmt(row.live.accuracy, 2)}</td><td>{delta(row.live.strong)}</td><td>{row.live.red}</td>
+        </tr>)}</tbody>
+      </table>
+    </>}
+    <h2>本代对比 <span className="small muted">与同轮现役的分差 · 单代仅作参考</span></h2>
     <table>
       <thead><tr><th>注入方案</th><th>整体</th><th>低分</th><th>常用</th><th>高分</th><th>准确性差 / 4</th><th>底线失败</th><th>胜题</th></tr></thead>
       <tbody>{summary.results.map((result, slot) => <tr key={result.title}>
@@ -98,7 +142,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         <td>{fmt(result.accuracy, 2)}<div className="small muted">降 ≥1 分 {result.accuracyDrops} 题</div></td><td>{result.red}</td><td>{result.wins} / {summary.distinct}</td>
       </tr>)}</tbody>
     </table>
-    <p className="small muted">优胜要求：50 组完整双评、提分区间下界大于 0、准确性均值不降且无单题下降 1 分或以上、高分题逐题不退步、变体无底线失败。区间为按题重采样的探索性 95% 区间，仅反映这批题。</p>
+    <p className="small muted">单代「优胜」沿用旧的严格条件，只作参考；晋级以上方累计对比为准。区间为按题重采样的探索性 95% 区间，仅反映这批题。</p>
     <h2>按问法与场景看分差</h2>
     <table>
       <thead><tr><th>实际问法</th><th>有效组</th><th>现役均分</th><th>A</th><th>B</th><th>C</th></tr></thead>
@@ -120,7 +164,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         const row = rows[position];
         return <tr key={item.id}>
           <td><div className="small muted">{position + 1} · {item.band} · {item.topic} · {item.turns.length} 轮 · {item.rewritten ? '改述' : '原题'}</div>
-            <Link href={plan ? `/focus/${encodeURIComponent(item.id)}` : `/questions/${item.id}`}>{wording(item).join(' → ')}</Link></td>
+            <Link href={plan ? `/focus/${encodeURIComponent(item.id)}?series=${seriesNo}` : `/questions/${item.id}`}>{wording(item).join(' → ')}</Link></td>
           <td><Link href={`/rounds/${item.round_id}?reveal=1`}><ScoreTag value={item.score} /></Link></td>
           {row ? <>{row.marks.map((mark, slot) => <td key={slot}>
             <Link href={`/rounds/${row.round}?reveal=1`}>{mark.failed ? <span className="tag bad">失败</span> : <ScoreTag value={mark.score} />}</Link>

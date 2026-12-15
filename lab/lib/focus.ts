@@ -5,6 +5,7 @@ import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './d
 import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, SIZE, selectSamples, wording, type Arm, type Candidate, type Mark, type Observation, type Sample } from './focus-design';
 import { learn, type LearningReceipts } from './focus-learn';
+import { ARM_SLOTS, armKey, entries, isRewriteGeneration, lineup, type Generation } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
 import { JUDGE_MODELS } from './model-policy';
@@ -17,6 +18,10 @@ import { finishWork, publishWork } from './runtime-status';
 type Slot = Arm & { id: string; item: string };
 export type Focus = {
   id: string; generation: number; mode: 'real' | 'fake'; baseline: string; note: string; samples: Sample[];
+  /** Series 1 is the run JT started on 2026-12-13 (no field); each restart after a stop is the next series. */
+  series?: number;
+  /** armKey of the reigning champion; absent or null while the live prompt is the one to beat. */
+  champion?: string | null;
   receipts?: LearningReceipts; pendingRound?: string; attempt?: string;
   arms: Slot[]; rounds: string[]; state: 'active' | 'paused' | 'stopped'; pending: string | null;
 };
@@ -43,27 +48,41 @@ export function selectionKey(samples: Sample[]) {
   return createHash('sha256').update(json(samples.map(sample => [sample.answer_id, sample.fingerprint]))).digest('hex');
 }
 
-export async function readFocus(generation?: number) {
+const SERIES = `coalesce((evidence->>'series')::int, 1)`;
+export const seriesOf = (plan: Pick<Focus, 'series'>) => plan.series ?? 1;
+
+/** The latest generation, of the given series (default: the latest series) and generation if given. */
+export async function readFocus(generation?: number, series?: number) {
   const row = await one<{ evidence: Focus }>(
     `select evidence from harness_reports where status = 'focus50' and evidence->>'mode' = $1
-       and ($2::int is null or (evidence->>'generation')::int = $2)
-     order by (evidence->>'generation')::int desc limit 1`, [roundMode(), generation ?? null]);
+       and ($2::int is null or (evidence->>'generation')::int = $2) and ($3::int is null or ${SERIES} = $3)
+     order by ${SERIES} desc, (evidence->>'generation')::int desc limit 1`, [roundMode(), generation ?? null, series ?? null]);
   return row?.evidence;
+}
+
+/** Every generation of a series with its answers, oldest first: the input for pooled results and promotion. */
+export async function readSeries(series: number): Promise<(Generation & { plan: Focus })[]> {
+  const plans = (await q<{ evidence: Focus }>(
+    `select evidence from harness_reports where status = 'focus50' and evidence->>'mode' = $1 and ${SERIES} = $2
+     order by (evidence->>'generation')::int`, [roundMode(), series])).map(row => row.evidence);
+  return Promise.all(plans.map(async plan => ({ plan, generation: plan.generation, samples: plan.samples, arms: plan.arms, rows: await observations(plan) })));
 }
 
 async function save(plan: Focus) {
   await q("update harness_reports set evidence = $2::jsonb where id = $1 and status = 'focus50'", [plan.id, json(plan)]);
 }
 
-async function createGeneration(samples: Sample[], generation: number, designs: Arm[], note = '首代：同一现役底稿，分别测试事实校准、行动版式和组合。') {
+async function createGeneration(samples: Sample[], generation: number, designs: Arm[], note = '首代：同一现役底稿，分别测试事实校准、行动版式和组合。',
+  series = 1, champion: string | null = null) {
   const base = await one<{ prompt_id: string; text_zh: string; text_en: string }>(
     `select c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id
      where c.id = $1 and c.model = $2 and c.depth = $3 and c.enabled`, [LIVE_ID, PRODUCTION_MODEL, PRODUCTION_DEPTH]);
   if (!base) throw new Error('无法核实现役配置');
   const mode = roundMode();
-  const id = 'focus50-' + mode + '-' + generation;
-  const arms = designs.map(design => ({ ...design, id: newId('v50'), item: newId('i50') }));
-  const plan: Focus = { id, generation, mode, samples, arms, note, baseline: base.prompt_id, rounds: [], state: 'active', pending: null };
+  const id = 'focus50-' + mode + (series > 1 ? '-s' + series : '') + '-' + generation;
+  const arms = designs.map(({ title, text, keywords, reason }) => ({ title, text, keywords, reason, id: newId('v50'), item: newId('i50') }));
+  const plan: Focus = { id, generation, mode, samples, arms, note, baseline: base.prompt_id, rounds: [], state: 'active', pending: null,
+    ...(series > 1 ? { series } : {}), champion };
   const variants = arms.map((arm, index) => {
     const change = { kind: 'inject', when: arm.keywords?.length ? { keywords: arm.keywords } : { scenarios: Object.keys(SCENARIOS) }, new_text: arm.text };
     const applied = prepareChange(change, base);
@@ -100,24 +119,47 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
     return { rounds: [], generated: 0, evolved: null, skipped: '上一轮尚未结束', errors: [] };
   }
   try {
-    return (await focusTick()) ?? await tick(options);
+    // JT 2026-12-15: the 50-question series no longer holds the whole day. Scheduled ticks alternate, so it gets at
+    // most FOCUS_SHARE of today's rounds and the question bank (new-model refresh, harness tests) the rest.
+    if (!options?.questionId && !options?.matrixId && !options?.force && await focusTurn()) {
+      const report = await focusTick();
+      if (report && (report.rounds.length || report.evolved)) return report;
+    }
+    return await tick(options);
   } finally {
     await release('focus-router');
   }
+}
+
+/** The share of a day's rounds the 50-question series may take. */
+export const FOCUS_SHARE = 0.5;
+export const focusDue = (focusRounds: number, allRounds: number) => focusRounds <= allRounds * FOCUS_SHARE;
+
+async function focusTurn() {
+  const plan = await readFocus();
+  if (!plan || plan.state !== 'active') return false;
+  const today = await one<{ focus: number; total: number }>(
+    `select count(*) filter (where r.id in (select jsonb_array_elements_text(h.evidence->'rounds') from harness_reports h
+         where h.status = 'focus50' and h.evidence->>'mode' = $1))::int as focus, count(*)::int as total
+     from rounds r where r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
+    [plan.mode]);
+  return focusDue(today?.focus ?? 0, today?.total ?? 0);
 }
 
 async function changeFocusState(intent: string, expected: string) {
   if (!(await acquire(RUN_LIMIT_MS + 30_000))) return 'busy';
   try {
     const plan = await readFocus();
-    if (intent === 'start' && !plan) {
+    if (intent === 'start' && (!plan || plan.state === 'stopped')) {
       if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return 'busy';
       try {
         const samples = await candidates();
         if (samples.length !== SIZE || selectionKey(samples) !== expected) return 'changed';
         const settings = await getSettings();
         if (settings.generatedPoolTarget !== 0 || settings.maxHarnessTests < FOCUS_ARMS.length) return 'settings';
-        await createGeneration(samples, 1, FOCUS_ARMS);
+        const series = plan ? seriesOf(plan) + 1 : 1;
+        await createGeneration(samples, 1, FOCUS_ARMS,
+          series > 1 ? '第 ' + series + ' 轮系列首代：现役是要超过的对象，三个挑战方案跨代累计同题对照。' : undefined, series);
       } finally {
         await release('harness-lease');
       }
@@ -248,13 +290,29 @@ export async function focusTick(): Promise<TickReport | null> {
       plan.attempt = newId('attempt');
       await save(plan);
       const active = plan;
-      const next = await learn(active, marks, async () => save(active), async () => {
+      const series = seriesOf(active);
+      const history = await readSeries(series);
+      const next = active.generation + 1;
+      const rewrite = isRewriteGeneration(next);
+      // A rewrite generation keeps every arm; otherwise the pooled verdicts promote, drop or keep each challenger.
+      const decided = rewrite
+        ? { champion: active.arms.find(arm => armKey(arm) === active.champion) ?? null, arms: active.arms.slice(0, ARM_SLOTS),
+          vacancies: Math.max(0, ARM_SLOTS - active.arms.length), verdicts: [], promoted: null, dropped: [] }
+        : lineup(entries(history), active.arms, active.champion ?? null);
+      const tried = new Set(history.flatMap(generation => generation.arms.map(arm => arm.text.trim())));
+      const learned = await learn(active, marks, async () => save(active), async () => {
         const latest = await getSettings();
         const clock = await dailyWindow();
         if (latest.paused || latest.maxHarnessTests < active.arms.length || clock.day !== window.day ||
             !focusBudget(clock, latest.dailyRounds).due) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
-      });
-      plan = await createGeneration(next.samples, plan.generation + 1, next.arms, next.note);
+      }, { rewrite, vacancies: decided.vacancies, kept: decided.arms, tried });
+      const title = (key: string) => active.arms.find(arm => armKey(arm) === key)?.title ?? key;
+      const verdict = [
+        decided.promoted ? '晋级为冠军：' + title(decided.promoted) : '',
+        decided.dropped.length ? '淘汰：' + decided.dropped.map(title).join('、') : '',
+      ].filter(Boolean).join('；');
+      plan = await createGeneration(learned.samples, next, [...decided.arms, ...learned.arms],
+        [verdict, learned.note].filter(Boolean).join('；'), series, decided.champion ? armKey(decided.champion) : null);
       report.evolved = plan.id;
       return report;
     }
