@@ -171,7 +171,10 @@ _QINHAN_BEFORE = re.compile(r'(?<![a-z])' + _QINHAN + r'(?:\s+|\s*[（(,，:：�
 _MAIN_BUILDING = r'(?:本馆|小寨本?馆|main (?:building|museum)(?![a-z])|xiaozhai)'
 _JOIN = r'(?:[和与及跟、]|(?:and|with|versus|vs\.?)\s+)'
 _ALSO_MAIN = re.compile(r'\s*(?:[）)]\s*)?' + _JOIN + r'\s*(?:its\s+)?' + _MAIN_BUILDING)
-_MAIN_FIRST = re.compile(r'(?:^|[，,。？！?!：:]|\b(?:compare|both)\s+)\s*' + _MAIN_BUILDING + r'\s*' + _JOIN + r'\s*$')
+# The main building may follow a lead-in verb in the same clause ("参观本馆和陕历博秦汉馆", "book the main building and the
+# Qinhan Gallery of ..."): it still is coordinated with the gallery's whole name, so the main building's card is kept (#2740 P2).
+_MAIN_LEAD = r'(?:参观|游览|逛|去|到|看|比较|对比|想|要|预约|预订|订|买|\b(?:compare|both|book|visit|see|tour)\s+)'
+_MAIN_FIRST = re.compile(r'(?:^|[，,。？！?!：:]|' + _MAIN_LEAD + r')\s*' + _MAIN_BUILDING + r'\s*' + _JOIN + r'\s*$')
 _MAIN_AFTER = re.compile(r'\s*[（(]?\s*' + _MAIN_BUILDING)
 
 
