@@ -828,6 +828,14 @@ def group_lio_pipeline_replan():
 GROUPS.update(lio_pipeline_replan=group_lio_pipeline_replan)
 
 
+def group_trip_stop_replacement():
+    # #1723 / #2136: the native4 saved-trip fixture starts its own private cluster.
+    return script('backend/cj_api/tests/stop_replacement_pg.py', env=_lio_exploration_env())
+
+
+GROUPS.update(trip_stop_replacement=group_trip_stop_replacement)
+
+
 # #2360: the C rich-publisher component harnesses run directly (each selects the old preview
 # host itself, as lio_rich_component_pg.py does for rich_selection*). Each builds its own
 # private cluster under a temporary directory.
