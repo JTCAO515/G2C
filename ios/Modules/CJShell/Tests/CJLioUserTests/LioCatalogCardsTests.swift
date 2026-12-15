@@ -122,6 +122,33 @@ struct LioCatalogCardsTests {
         #expect(!String(describing: face).contains("Show this card.") && !String(describing: face).contains("my words"))
     }
 
+    /// #2838 box 2: a source card read from the history says when its check has run out (30 days, the entry rules'
+    /// review period), counted on the Beijing calendar, and says nothing before.
+    @Test func aSourceCardPastItsReviewPeriodSaysSo() throws {
+        func at(_ text: String, hour: Int = 12) throws -> Date {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+            let day = try #require(LioCatalogCard.day(text))
+            return try #require(calendar.date(from: DateComponents(year: day.year, month: day.month, day: day.day, hour: hour)))
+        }
+        #expect(LioCatalogCardCopy.reviewDays == 30)
+        #expect(try !LioCatalogCardCopy.isPastReview("2026-12-01", now: at("2026-12-01")))
+        #expect(try !LioCatalogCardCopy.isPastReview("2026-12-01", now: at("2026-12-30", hour: 23)))
+        #expect(try LioCatalogCardCopy.isPastReview("2026-12-01", now: at("2026-12-31", hour: 0)))
+        #expect(try LioCatalogCardCopy.isPastReview("2026-12-01", now: at("2027-03-01")))
+        // The year turns, and a leap day counts.
+        #expect(try !LioCatalogCardCopy.isPastReview("2027-12-20", now: at("2028-01-18")))
+        #expect(try LioCatalogCardCopy.isPastReview("2027-12-20", now: at("2028-01-19")))
+        #expect(try !LioCatalogCardCopy.isPastReview("2028-02-01", now: at("2028-03-01")))
+        #expect(try LioCatalogCardCopy.isPastReview("2028-02-01", now: at("2028-03-02")))
+        // A date the card cannot read is not "past review": such a card is not drawn at all.
+        #expect(LioCatalogCardCopy.isPastReview("soon") == false)
+        #expect(LioCatalogCardCopy.isPastReview("2026-02-30") == false)
+        let note = LioCatalogCardCopy.pastReview(.english) + LioCatalogCardCopy.pastReview(.chinese)
+        #expect(note.contains("30") && note.contains("official") && note.contains("官方"))
+        #expect(!note.contains("expired"), "the notice never claims the policy changed")
+    }
+
     @Test func theCheckedDayIsWrittenForTheTraveler() {
         let now = LioAttractionBookingRule.day("2026-12-10")!
         #expect(LioCatalogCardCopy.checked("2026-12-01", language: .chinese, now: now) == "核对于 12月1日")

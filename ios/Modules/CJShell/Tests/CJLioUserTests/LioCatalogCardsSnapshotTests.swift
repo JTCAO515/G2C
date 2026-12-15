@@ -19,6 +19,9 @@ import UIKit
         try #require(image.pngData()).write(to: URL(fileURLWithPath: folder).appendingPathComponent(name + ".png"))
     }
 
+    /// The day every card is drawn on, so a later run draws the same pictures.
+    private static let shotDay = Date(timeIntervalSince1970: 1_797_200_000)  // 2026-12-14 06:13 Beijing
+
     private func cards(_ language: LioLanguage) -> [LioCatalogCard] {
         let chinese = language == .chinese
         return [
@@ -34,15 +37,30 @@ import UIKit
         ]
     }
 
+    /// #2838 box 2: a source card checked long ago carries the past-review notice, in both languages and at the largest size.
+    @Test func rendersASourceCardPastItsReview() throws {
+        for language in [LioLanguage.chinese, .english] {
+            let card = LioCatalogCard.source(
+                title: language == .chinese ? "国家移民管理局：过境免签政策" : "National Immigration Administration: visa-free transit",
+                url: URL(string: "https://www.nia.gov.cn/")!, observedAt: "2026-01-05",
+                publisher: language == .chinese ? "国家移民管理局" : "National Immigration Administration", publishedOn: "2025-12-31")
+            let name = "source-past-review-\(language == .chinese ? "zh" : "en")"
+            for dark in [false, true] {
+                try shot("\(name)-\(dark ? "dark" : "light")", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: dark, size: .large)
+            }
+            try shot("\(name)-largest", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: false, size: .accessibility5)
+        }
+    }
+
     @Test func rendersEveryKind() throws {
         for language in [LioLanguage.chinese, .english] {
             for card in cards(language) {
                 let name = "\(card.kind.rawValue)-\(language == .chinese ? "zh" : "en")"
                 for dark in [false, true] {
-                    try shot("\(name)-\(dark ? "dark" : "light")", LioCatalogCardView(card: card, language: language),
+                    try shot("\(name)-\(dark ? "dark" : "light")", LioCatalogCardView(card: card, language: language, now: Self.shotDay),
                              dark: dark, size: .large)
                 }
-                try shot("\(name)-largest", LioCatalogCardView(card: card, language: language), dark: false,
+                try shot("\(name)-largest", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: false,
                          size: .accessibility5)
             }
         }

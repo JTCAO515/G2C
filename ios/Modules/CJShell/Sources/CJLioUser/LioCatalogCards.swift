@@ -145,6 +145,27 @@ enum LioCatalogCardCopy {
     static func stepsTitle(_ language: LioLanguage) -> String { language.text("How to get there", "怎么去") }
     static func sourceKicker(_ language: LioLanguage) -> String { language.text("Official source", "官方来源") }
 
+    /// How long a check of an official source stays fresh: the entry rules' own review period (`review_every_days`,
+    /// `arrival_rules.v1.json`). A card kept in the history is read again long after the answer was written, so the
+    /// card itself says when its check has run out (#2838, box 2).
+    static let reviewDays = 30
+
+    /// True once `reviewDays` days have passed since the check, counted on the Beijing calendar (the day the
+    /// server wrote). A date the card cannot read is never "past review": the card is not drawn at all then.
+    static func isPastReview(_ observedAt: String, now: Date = .now) -> Bool {
+        guard let day = LioCatalogCard.day(observedAt) else { return false }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? .current
+        guard let checked = calendar.date(from: day),
+              let due = calendar.date(byAdding: .day, value: reviewDays, to: checked) else { return false }
+        return calendar.startOfDay(for: now) >= due
+    }
+
+    static func pastReview(_ language: LioLanguage) -> String {
+        language.text("This check is \(reviewDays) days old or more. Please confirm on the official page.",
+                      "核对已满 \(reviewDays) 天，请以官方页面为准再确认。")
+    }
+
     /// "Checked on 1 Dec" / "核对于 12月1日"; the year only when it is not this one.
     static func checked(_ observedAt: String, language: LioLanguage, now: Date = .now) -> String {
         let day = dayText(observedAt, language: language, now: now)
@@ -191,6 +212,8 @@ struct LioCatalogCards: View {
 struct LioCatalogCardView: View {
     let card: LioCatalogCard
     let language: LioLanguage
+    /// The day the card is read on; a test or snapshot fixes it, the app leaves it at now.
+    var now: Date = .now
     @State private var showsFull = false
 
     var body: some View {
@@ -265,10 +288,15 @@ struct LioCatalogCardView: View {
                         Text(LioCatalogCardCopy.sourceKicker(language)).font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(title).font(.headline).foregroundStyle(LioTheme.porcelain)
-                        Text(LioCatalogCardCopy.published(by: publisher, on: publishedOn, language: language))
+                        Text(LioCatalogCardCopy.published(by: publisher, on: publishedOn, language: language, now: now))
                             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                        Text(LioCatalogCardCopy.checked(observedAt, language: language)).font(.footnote)
+                        Text(LioCatalogCardCopy.checked(observedAt, language: language, now: now)).font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
+                        if LioCatalogCardCopy.isPastReview(observedAt, now: now) {
+                            Text(LioCatalogCardCopy.pastReview(language)).font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .accessibilityIdentifier("lio.catalog-card.source.past-review")
+                        }
                     }
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
