@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from jsonschema import Draft202012Validator, ValidationError
 from referencing.jsonschema import DRAFT202012
@@ -55,6 +56,12 @@ def preview(request, *, protected=()):
     if (request['conversation_id'], request['trip_id'], request['expected_version'], request['original_hash']) != (
             'lio-dialogue-' + 'a' * 32, 'synthetic-s4-trip', 3, digest(ORIGINAL)):
         raise Conflict('wrong original')
+    slot = next((i for i, item in enumerate(ORIGINAL['items']) if item['id'] == request['item_id']), None)
+    if slot is None:
+        raise OpRejected('unknown_item', 0)
+    before = ORIGINAL['items'][slot]
+    if before['fixed'] != dict(state='known', value=False):
+        raise OpRejected('fixed', 0)
     selection = request['replacement']
     op = dict(op='replace_item', item=request['item_id'])
     case = deepcopy(rich.FIXTURES['cases']['matched'])
@@ -70,6 +77,9 @@ def preview(request, *, protected=()):
     applied = apply_ops(ORIGINAL, [op], protected_ids=protected, seed=request['request_id'],
                         verify_place=observed_place_verifier([RECORD]))
     content = applied.document
+    # The general engine can clear conflicting times. This contract only changes the place.
+    if content['items'][slot]['schedule'] != before['schedule']:
+        raise Conflict('replacement changed the original schedule')
     rich.validate(content, case['source'], case['host_expected'])
     proposal = Proposal('proposal-9', request['trip_id'], 3, 'trip-stop-replace.1', 1800000000, packed(content))
     review = dict(version='TRIP-stop-review.1', request=request, proposal_id=proposal.proposal_id,
@@ -127,6 +137,11 @@ def can_publish(receipt, detail, head, *, same_binding=True):
 
 def check_undo(undo, receipt, review):
     history.validate(undo)
+    accepted = EXAMPLE['accept']
+    if outcome(accepted['decision'], receipt) != 'saved' or digest(review) != accepted['review_sha256']:
+        raise Conflict('original acceptance required')
+    if undo['action_id'] == receipt['action_id']:
+        raise Conflict('undo requires a separate action ID')
     target = undo['target']
     if (undo['conversation_id'] != REQUEST['conversation_id'] or target['trip_id'] != receipt['trip_id']
             or target['expected_version'] != receipt['committed_version']
@@ -191,6 +206,29 @@ class StopReplacementChecks(unittest.TestCase):
             self.assertIsNone(new['place'][key])
         self.assertIsNone(new['tip'])
         self.assertEqual(new['reason_refs'], [])
+
+    def test_only_explicitly_unlocked_stop_can_be_previewed(self):
+        case = rich.FIXTURES['cases']['matched']
+        for fixed in (dict(state='unknown'), dict(state='missing'), dict(state='uncertain', note='pending')):
+            original = deepcopy(ORIGINAL)
+            original['items'][1]['fixed'] = fixed
+            with self.subTest(fixed=fixed), patch(__name__ + '.ORIGINAL', original):
+                rich.validate(original, case['source'], case['host_expected'])
+                with self.assertRaises(OpRejected) as refusal:
+                    preview(dict(REQUEST, original_hash=digest(original)))
+                self.assertEqual(refusal.exception.code, 'fixed')
+        locked = rich.FIXTURES['cases']['protected_fixed']['content']
+        with patch(__name__ + '.ORIGINAL', locked), self.assertRaises(OpRejected) as refusal:
+            preview(dict(REQUEST, item_id='item-1', original_hash=digest(locked)))
+        self.assertEqual(refusal.exception.code, 'fixed')
+
+    def test_overlap_must_not_clear_the_original_slot(self):
+        original = deepcopy(ORIGINAL)
+        original['items'][1]['schedule']['start']['time']['value'] = '10:30'
+        case = rich.FIXTURES['cases']['matched']
+        rich.validate(original, case['source'], case['host_expected'])
+        with patch(__name__ + '.ORIGINAL', original), self.assertRaises(Conflict):
+            preview(dict(REQUEST, original_hash=digest(original)))
 
     def test_wrong_selection_no_implicit_downgrade(self):
         selection = REQUEST['replacement']
@@ -273,6 +311,20 @@ class StopReplacementChecks(unittest.TestCase):
                 check_undo(dict(undo, target=dict(target, **patch)), EXAMPLE['receipt'], review)
         with self.assertRaises(ValueError):
             history.validate(dict(undo, target=dict(target, restore_version=1)))
+
+    def test_undo_requires_the_original_acceptance_and_its_own_action_id(self):
+        review, _ = preview(REQUEST)
+        undo, receipt = EXAMPLE['undo'], EXAMPLE['receipt']
+        for change in (dict(action_id='other'), dict(proposal_id='other'), dict(candidate_hash='0' * 64),
+                       dict(kind='reject', committed_version=None)):
+            with self.subTest(change=change), self.assertRaises(Conflict):
+                check_undo(undo, dict(receipt, **change), review)
+        with self.assertRaises(Conflict):
+            check_undo(undo, None, review)
+        with self.assertRaises(Conflict):
+            check_undo(undo, receipt, dict(review, marks=['user']))
+        with self.assertRaises(Conflict):
+            check_undo(dict(undo, action_id=receipt['action_id']), receipt, review)
 
 
 if __name__ == '__main__':
