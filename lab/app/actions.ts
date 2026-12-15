@@ -8,7 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { refreshToday } from '@/lib/daily-rounds';
-import { controlFocus, dispatchRound, savePick, saveShare } from '@/lib/focus';
+import { clearDigest, controlFocus, dispatchRound, savePick, saveShare } from '@/lib/focus';
 import { DEFAULT_PICK, PICK_DAYS, SIZE } from '@/lib/focus-design';
 import { evolve, generateQuestions, pickJudges } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
@@ -70,6 +70,17 @@ export async function changeFocusShare(form: FormData) {
   revalidatePath('/');
   revalidatePath('/focus');
   redirect(ok ? '/focus' : '/focus?error=share');
+}
+
+/** Clears one generation's plain-language report; the series' next step writes it again with one Opus call. */
+export async function rewriteFocusDigest(form: FormData) {
+  await requireAuth();
+  const id = text(form, 'id');
+  const series = Number(text(form, 'series')) || 1;
+  const ok = /^focus50-[a-z]+(?:-s\d+)?-\d+$/.test(id) && await clearDigest(id);
+  revalidatePath('/focus');
+  revalidatePath('/focus/reports');
+  redirect(`/focus/reports?series=${series}${ok ? '&queued=' + encodeURIComponent(id) : '&error=rewrite'}`);
 }
 
 /** Changes how the next 50-question series is picked; nothing already running changes. */
