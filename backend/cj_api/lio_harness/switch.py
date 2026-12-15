@@ -17,6 +17,9 @@ PII_MASK = 'CJ_LIO_HARNESS_PII_MASK'  # document and card numbers are masked bef
 SAFETY_PROFILE = 'CJ_LIO_HARNESS_SAFETY_PROFILE'
 # The thinking effort each intent names is sent to the model only while this is 1; off, the provider decides as before.
 EFFORT = 'CJ_LIO_HARNESS_EFFORT'
+# F3-c (#2735): the model may call convert_currency (ECB reference rates; tool.currency.1, no cost). Off by default; the
+# tool is neither listed to the model nor run while this is not exactly 1.
+CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -49,6 +52,10 @@ def safety_profile_enabled(*, environ=None):
 
 def effort_enabled(*, environ=None):
     return _on(EFFORT, environ)
+
+
+def currency_enabled(*, environ=None):
+    return _on(CURRENCY, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

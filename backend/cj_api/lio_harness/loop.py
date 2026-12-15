@@ -4,6 +4,8 @@ import json
 
 from .data import Draft, ModelRequest, ToolResult
 from .intents import TOOL_NAMES
+from .switch import currency_enabled
+from .tools import OPTIONAL_NAMES
 from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -40,8 +42,10 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     in this turn asked (`query_of`: the name and the arguments in one order), `failed` those of them that failed, and
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
     has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
-    if call.name not in TOOL_NAMES:
-        return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
+    # An optional tool is a tool of the list only while its switch is on; off, the answers are what they always were.
+    listed = tuple(name for name in route.intent.tools if name not in OPTIONAL_NAMES or currency_enabled())
+    if call.name not in TOOL_NAMES and not (call.name in OPTIONAL_NAMES and currency_enabled()):
+        return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(listed) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:

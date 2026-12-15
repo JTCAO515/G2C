@@ -42,7 +42,7 @@ from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import effort_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
@@ -374,6 +374,10 @@ class WorkerTools:
         self.city_tools = city_tools
 
     def definitions(self):
+        # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
+        # the list is exactly TOOLS, as before.
+        if currency_enabled():
+            return tools.TOOLS + tools.OPTIONAL_TOOLS
         return tools.TOOLS
 
     def _context(self, name, request=None, state=None):
