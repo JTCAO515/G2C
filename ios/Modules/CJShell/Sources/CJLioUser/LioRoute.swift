@@ -17,6 +17,32 @@ struct LioRoute: Hashable, Sendable, Identifiable {
     let tool: LioTool
     let parameters: [String: String]
 
+    // A saved stop is an in-memory navigation choice. Links and server parameters cannot create one.
+    private struct TaxiOrigin: Hashable, Sendable {
+        let id = UUID()
+        let reference: LioTaxiTripPlaces.Reference
+        static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
+        func hash(into hasher: inout Hasher) { hasher.combine(id) }
+    }
+
+    private var taxiOrigin: TaxiOrigin?
+    var taxiReference: LioTaxiTripPlaces.Reference? { taxiOrigin?.reference }
+
+    @MainActor func fromRoadbook(_ book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
+                                 candidates: [LioTaxiPlace]) -> Self? {
+        guard tool == .taxi, book.source == .saved,
+              book.id.hasPrefix("saved." + LioPlanSummary.templatePrefix) else { return self }
+        guard let saved, let storeID = saved.storeID, let target = LioTaxiPlace(route: self),
+              let plan = saved.plans.first(where: { $0.source == .template && LioRoadbook(savedPlan: $0).route == book.route }),
+              let reference = LioTaxiTripPlaces.reference(for: target, in: candidates, matching: { key in
+                  key.localStore == storeID && key.tripID == plan.tripID && key.version == plan.tripVersion
+                      && key.item == .stop(stopID)
+              }) else { return nil }
+        var route = self
+        route.taxiOrigin = TaxiOrigin(reference: reference)
+        return route
+    }
+
     var id: Self { self }
 
     subscript(key: String) -> String? { parameters[key] }

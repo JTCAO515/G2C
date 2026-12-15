@@ -50,7 +50,8 @@ struct LioTaxiPlace: Codable, Equatable, Identifiable, Sendable {
 
     @MainActor func usable(in candidates: [Self]) -> Bool {
         guard let tripReference else { return true }
-        return candidates.contains { self == $0 && tripReference == $0.tripReference } && tripReference.isCurrent(self)
+        let present = LioTaxiTripPlaces.reference(for: self, in: candidates) { $0 == tripReference.key }
+        return present != nil && tripReference.isCurrent(self)
     }
 
     func name(in language: LioLanguage) -> String {
