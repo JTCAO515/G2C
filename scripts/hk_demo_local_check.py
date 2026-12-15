@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager,redirect_stdout
 from datetime import datetime,timedelta,timezone
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -17,6 +18,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
 import psycopg
+import psycopg.sql
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding,NoEncryption,PrivateFormat,PublicFormat
 from fastapi.testclient import TestClient
@@ -415,7 +417,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
     real_up=migrate.up
     def partial_chain(db,migrations,version):
         # A chain fails after its first migrations committed inside the upgrade transaction (64, 65 of 64..67;
-        # 68, 69 of 68..70).
+        # 68, 69 of 68..71).
         real_up(db,migrations,schema_chain.CHAIN_FROM[version]+2)
         assert migrate.applied(db)==list(range(1,schema_chain.CHAIN_FROM[version]+3))
         raise OSError('synthetic schema53 rollback')
@@ -571,9 +573,67 @@ QUALIFY_DRIFTS+=(
      "SELECT relname,relowner=(SELECT o.relowner FROM pg_class o WHERE o.oid='public.cj_signin_pool'::regclass) "),
 )
 
+# S24 0071 (#3278): one drift per 0071 readback (and both rows of its function readback).
+QUALIFY_DRIFTS+=(
+    ('ALTER TABLE public.cj_memory_item_span NO FORCE ROW LEVEL SECURITY',
+     'ALTER TABLE public.cj_memory_item_span FORCE ROW LEVEL SECURITY',
+     "SELECT m.relname,m.relrowsecurity"),
+    ('ALTER POLICY memory_legacy_insert ON public.cj_memory_item TO cj_m1_runtime,cj_local_cleanup',
+     'ALTER POLICY memory_legacy_insert ON public.cj_memory_item TO cj_m1_runtime',
+     "SELECT m.tablename,m.policyname"),
+    ('ALTER TABLE public.cj_memory_deletion_record DISABLE TRIGGER cj_memory_complete_deletion',
+     'ALTER TABLE public.cj_memory_deletion_record ENABLE TRIGGER cj_memory_complete_deletion',
+     "SELECT r.relname,m.tgname"),
+    ('GRANT DELETE ON public.cj_memory_consent_event TO cj_m1_runtime',
+     'REVOKE DELETE ON public.cj_memory_consent_event FROM cj_m1_runtime',
+     "FROM information_schema.role_table_grants m "),
+    ('GRANT UPDATE(provenance) ON public.cj_memory_item TO cj_m1_runtime',
+     'REVOKE UPDATE(provenance) ON public.cj_memory_item FROM cj_m1_runtime',
+     "FROM information_schema.column_privileges m "),
+    ('CREATE ROLE cj_drift_owner NOLOGIN; ALTER TABLE public.cj_memory_erasure_pre0071 OWNER TO cj_drift_owner',
+     'ALTER TABLE public.cj_memory_erasure_pre0071 OWNER TO CURRENT_USER; DROP ROLE cj_drift_owner',
+     "SELECT m.relname,m.relowner="),
+    ('ALTER FUNCTION public.cj_memory_consent_order() SET search_path=public',
+     'ALTER FUNCTION public.cj_memory_consent_order() SET search_path=pg_catalog,public,pg_temp',
+     "SELECT m.proname,m.pronargs"),
+    ('GRANT EXECUTE ON FUNCTION public.cj_memory_complete_deletion() TO PUBLIC',
+     'REVOKE EXECUTE ON FUNCTION public.cj_memory_complete_deletion() FROM PUBLIC',
+     "SELECT m.proname,m.pronargs"),
+    ('ALTER TABLE public.cj_memory_item DROP CONSTRAINT cj_memory_subject',
+     "ALTER TABLE public.cj_memory_item ADD CONSTRAINT cj_memory_subject CHECK(subject IN ('self','party') OR "
+     "subject ~ '^companion:(spouse|partner|child|parent|grandparent|sibling|friend|colleague|other)$')",
+     "SELECT m.conrelid::regclass::text"),
+)
+
+
+def seed_legacy_memory(operator,step,control):
+    """S24 (Opus P3 on #3291): the direct 67 -> 71 upgrade runs on legacy memory rows, so the snapshot without 0071's
+    columns, the per-row fill predicates and the fill counts all compare real rows. The rows are #3278's own legacy
+    fixture (backend/memory/tests/model_0071_pg.py: six items over the four kinds, one job origin); its erasure manifest
+    is removed because Hong Kong has none (EXPECT). A subject 0071 refuses is refused at MEMORY_FROM before anything runs."""
+    spec=importlib.util.spec_from_file_location('model_0071_pg',Path(__file__).resolve().parents[1]/'backend/memory/tests/model_0071_pg.py')
+    fixture=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixture)
+    with operator() as (db,_):
+        # The HK server's TimeZone is Etc/UTC (configuration file; read 12-15). checkpoint.export compares row_to_json
+        # of the source session with a UTC staging copy, so timestamptz rows only match under UTC: give this local
+        # cluster the HK default for every later session, as the fixture is the first to write timestamped rows here.
+        db.execute(psycopg.sql.SQL("ALTER DATABASE {} SET timezone TO 'UTC'").format(psycopg.sql.Identifier(db.info.dbname)))
+        with db.transaction():
+            db.execute("INSERT INTO public.cj_message_scope(scope) VALUES ('a') ON CONFLICT DO NOTHING")
+            db.execute("INSERT INTO public.cj_memory_scope(scope) VALUES ('a') ON CONFLICT DO NOTHING")
+            fixture.legacy(db)
+            db.execute("DELETE FROM public.cj_memory_erasure_manifest WHERE scope='a'")
+        # committed, since MEMORY_FROM reads in its own session; restored before EXPECT runs
+        db.execute("UPDATE public.cj_memory_item SET subject='companion:alice' WHERE scope='a' AND item_id='one'")
+        try:step['memory_fill'](json.loads(run_step_program(step['MEMORY_FROM'],control)))
+        except ValueError as exc:assert 'memory subject 0071 refuses' in str(exc)
+        else:raise AssertionError('MEMORY_FROM missed a subject 0071 refuses')
+        finally:db.execute("UPDATE public.cj_memory_item SET subject='self' WHERE scope='a' AND item_id='one'")
+    print('PASS 0071 legacy memory rows seeded at 67; a subject 0071 refuses is caught before the stop')
+
 
 def check_step_qualify(operator,control,step):
-    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 70 for S24) and prints only its
+    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 71 for S24) and prints only its
     marker; each drift in QUALIFY_DRIFTS fails it at the READBACK query meant to catch it, and undone it passes
     again."""
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
@@ -591,7 +651,7 @@ def check_step_qualify(operator,control,step):
 
 
 def check_chain_start(control,backups,operator,schema_root,target):
-    """A chain image (1..67, 1..70) refuses a database that is not exactly at the chain start (63, 67): one at the
+    """A chain image (1..67, 1..71) refuses a database that is not exactly at the chain start (63, 67): one at the
     start + 1 (a partial chain left by hand: 64, 68) or at the start - 1 (62, 66). Nothing is written and no anchor
     appears."""
     start=schema_chain.CHAIN_FROM[target];marker=control/f'demo-schema{target}.json'
@@ -664,7 +724,7 @@ CHAIN_ROWS={  # one row per table a 64..67 down drops, and the down that refuses
 }
 WRITE_AUDIT=("INSERT INTO public.cj_signin_staff_audit(staff_ref,action) VALUES ('jt','suspend')",
              'signin_admin_actions down refused')
-# S24: one row per table set a 68..70 down drops (each on its own parents: a Trip scope, a message scope, chat and
+# S24: one row per table set a 68..71 down drops (each on its own parents: a Trip scope, a message scope, chat and
 # RUN receipt, outside the synthetic Demo prefix), and the down that refuses it.
 S24_SCOPE='rehearsal-s24-chain'
 S24_TRIP_SCOPE=f"INSERT INTO public.cj_trip_scope(scope) VALUES ('{S24_SCOPE}')"
@@ -682,13 +742,18 @@ CHAIN70_ROWS={
     70:(S24_MESSAGE+f";INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) "
         f"VALUES ('{S24_SCOPE}',1,'granted','v1','req-s24')",'lio_chat_review_consent down refused: retained private data'),
 }
-CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],70:sorted(CHAIN70_ROWS.items())}
+# 0071 (#3278): a consent event, one of the four tables its down drops (the S24 message scope is its parent).
+CHAIN71_ROWS={**CHAIN70_ROWS,
+    71:(S24_MESSAGE+";INSERT INTO public.cj_memory_consent_event(scope,seq,journey_id,trip_class,decision,"
+        f"consent_text_version,request_id) VALUES ('{S24_SCOPE}',1,'j-'||repeat('a',32),'diet','keep_journey','v1','req-s24')",
+        '0071 down refused: retained memory data')}
+CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items())}
 # sign-in roles left after the chain's downs: 63 has only 0063's worker; 67 keeps 0066's two roles
-CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],70:[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]}
+CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]}
 
 
 def check_chain_rollback(operator,target):
-    """Runbook rollback of a chain (63 -> 67, 67 -> 70): `--check-rollback N` lists N..start+1 newest first, refuses
+    """Runbook rollback of a chain (63 -> 67, 67 -> 71): `--check-rollback N` lists N..start+1 newest first, refuses
     while any table a down drops holds a row; each down still refuses on its own guard (0067: staff write audit rows,
     which drop no table; 0069: unerased trace rows); empty, the downs return the database to the chain start."""
     start=schema_chain.CHAIN_FROM[target]
@@ -696,7 +761,10 @@ def check_chain_rollback(operator,target):
     with operator() as (db,_):
         counts=demo_schema.rollback_step_rows(db,target)
         assert list(counts)==list(range(target,start,-1))
-        assert counts=={v:dict.fromkeys(demo_schema.rollback_tables(v),0) for v in range(start+1,target+1)}
+        # each down's dropped tables, plus the rows 0071's down refuses elsewhere (demo_schema.ROLLBACK_RETAINED)
+        assert counts=={v:dict(dict.fromkeys(demo_schema.rollback_tables(v),0),
+                               **{name:0 for name,_ in demo_schema.ROLLBACK_RETAINED.get(v,())})
+                        for v in range(start+1,target+1)}
         for version,(insert,refusal) in CHAIN_ROLLBACK_ROWS[target]:
             with db.transaction():
                 db.execute(insert)
@@ -709,7 +777,7 @@ def check_chain_rollback(operator,target):
                 else:raise AssertionError(f'down through {version} accepted a stored row')
                 raise psycopg.Rollback()
             assert migrate.applied(db)==list(range(1,target+1))
-        if target==70:
+        if target==71:
             # an erased trace row (content blanked, erased_at stamped): 0069's down accepts it, the read-only check
             # still refuses (it counts every row a down would drop)
             with db.transaction():
@@ -859,8 +927,16 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
             else:
                 if direct:
                     step=step_program()
+                    if step['TARGET']==71:seed_legacy_memory(operator,step,control)
                     assert json.loads(run_step_program(step['EXPECT'],control))==step['EXPECTED']
+                    # 0071's fill as counts (S24): the in-image programs run verbatim before and after the upgrade
+                    fill=step['memory_fill'](json.loads(run_step_program(step['MEMORY_FROM'],control)))
+                    if step['TARGET']==71:
+                        assert fill['provenance']=={'stated':3,'confirmed_inference':1,'unconfirmed_inference':2},fill
+                        assert fill['origin_kind']=={'job':1},fill
                 demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
+                if direct:
+                    assert json.loads(run_step_program(step['MEMORY_AT_TARGET'],control))==fill
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
             result=checkpoint.verified(base/'manifest.json')
@@ -2771,8 +2847,8 @@ if __name__=='__main__':
             with psycopg.connect(**conninfo,autocommit=True) as connection:
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
             # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, the 67
-            # chain from 63 and the 70 chain from 67 (deploy/hk/schema_chain.py); 64..66 and 68..69 are never a HK
-            # schema. The step program's TARGET (70, S24) is also rehearsed as one direct upgrade.
+            # chain from 63 and the 71 chain from 67 (deploy/hk/schema_chain.py); 64..66 and 68..70 are never a HK
+            # schema. The step program's TARGET (71, S24) is also rehearsed as one direct upgrade.
             for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
                                                    if not schema_chain.inside_chain(v))):
                 chain=after59_migrations(root,migrations) if version==60 else migrations[:version]
