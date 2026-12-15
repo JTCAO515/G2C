@@ -424,3 +424,205 @@ extension LioBeijingChatTripTests {
         #expect(server.missingDetails(for: first.revision).isEmpty)
     }
 }
+
+extension LioBeijingChatTripTests {
+    private var otherCID: String { "lio-dialogue-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }
+
+    private func localCopy() async throws -> LioPlanSummary {
+        let (page, data) = try current()
+        let ref = try #require(page.current.flatMap(LioChatTripReference.init))
+        let plan = try await reader(data).selectedPlan(ref)
+        return try #require(plan)
+    }
+
+    @Test func legacyHeadBlocksOldPlacesAndLowerVersions() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        let local = try await localCopy()
+        let examples = try example("message/lio-exploration-examples.4.json")
+        let messages = try #require((examples["legacy_card2"] as? JSON)?["messages"] as? [JSON])
+        var card = try #require(messages[0]["trip"] as? JSON)
+        card["trip_id"] = local.tripID
+        card["trip_version"] = 7
+        let legacy = try history(card, in: cid)
+        let unused = LioChatTripPlaces(enabled: true) { _ in
+            Issue.record("A legacy card cannot request rich places")
+            throw CancellationError()
+        }
+        await server.refreshSelected(session: session, conversationID: cid, places: unused, isCurrent: { true }) { _ in legacy }
+        let rows = server.displayPlans(local: [local], recent: [], session: session.revision, conversationID: cid)
+        #expect(server.selectedRead(session: session.revision, conversationID: cid) == .unavailable)
+        #expect(LioTaxiTripPlaces.confirmed(in: rows).isEmpty)
+        #expect(server.missingDetails(for: session.revision).isEmpty)
+        let (prior, data) = try current()
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(data),
+                                     isCurrent: { true }) { _ in prior }
+        #expect(server.selectedRead(session: session.revision, conversationID: cid) == .failed)
+    }
+
+    @Test func changingConversationsCannotRestoreARefusedLocalDestination() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        let local = try await localCopy(), (page, data) = try current(version: 2, twin: true)
+        let denied = LioChatTripPlaces(enabled: true) { _ in .init(status: 403, requestID: nil, bytes: Data()) }
+        let empty = try history(nil, in: otherCID)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let store = LioSavedPlans(directory: url, isCurrent: { true })
+        let template = try store.saveTemplate(LioRoadbookTemplates.shanghai(.english))
+        try store.save(local)
+        let file = url.appendingPathComponent(LioSavedPlans.fileName)
+        let bytesBefore = try Data(contentsOf: file)
+        let saved = LioSavedPlansModel(store: store)
+        let manual = try #require(LioTaxiTripPlaces.confirmed(in: [local]).first).independent
+        func list() -> [LioPlanSummary] {
+            server.displayPlans(local: saved.plans, recent: [], session: session.revision, conversationID: cid)
+        }
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(data),
+                                     isCurrent: { true }) { _ in page }
+        #expect(list().first?.itinerary.days[0].stops[0].place.address == "另一处入口")
+        await server.refreshSelected(session: session, conversationID: cid, places: denied, isCurrent: { true }) { _ in page }
+        #expect(list() == [template])
+        await server.refreshSelected(session: session, conversationID: otherCID, places: denied, isCurrent: { true }) { _ in empty }
+        let emptyChat = server.displayPlans(local: saved.plans, recent: [], session: session.revision, conversationID: otherCID)
+        let rows = LioTaxiTripPlaces.confirmed(in: emptyChat)
+        #expect(!rows.contains { $0.addressZH == "合成地址 d1a" })
+        #expect(emptyChat == [template] && manual.usable(in: rows))
+        await server.refreshSelected(session: session, conversationID: cid, places: denied, isCurrent: { true }) { _ in
+            throw URLError(.notConnectedToInternet)
+        }
+        #expect(server.selectedRead(session: session.revision, conversationID: cid) == .failed)
+        #expect(server.missingDetails(for: session.revision).isEmpty)
+        #expect(list() == [template])
+        #expect(try Data(contentsOf: file) == bytesBefore)
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(data),
+                                     isCurrent: { true }) { _ in page }
+        #expect(list().first?.itinerary.days[0].stops[0].place.address == "另一处入口")
+        // Leaving A again must not offer the confirmed older version from disk.
+        await server.refreshSelected(session: session, conversationID: otherCID, places: denied, isCurrent: { true }) { _ in empty }
+        #expect(server.displayPlans(local: saved.plans, recent: [], session: session.revision, conversationID: otherCID) == [template])
+        let next = live
+        await server.refreshSelected(session: next, conversationID: otherCID, places: denied, isCurrent: { true }) { _ in empty }
+        #expect(server.displayPlans(local: saved.plans, recent: [], session: next.revision, conversationID: otherCID) == saved.plans)
+    }
+
+    private func preload(_ server: LioServerTripPlans, _ session: LioSessionAvailability) async throws {
+        let file = try example("trip/structured-read-examples.2.json")
+        let samples = try #require(file["positive"] as? [JSON])
+        let sample = try #require(samples.first { $0["name"] as? String == "base detail" }?["value"] as? JSON)
+        let data = try bytes(sample)
+        let record = try #require(try CalendarStructuredTripReadV2.detail(data, requestID: trace))
+        let library = LioTripLibrary(entries: {
+            [.init(tripID: record.tripID, title: "Legacy", calendar: nil, dayCount: nil, version: record.version)]
+        }, record: { _ in .calendar(record) })
+        await server.refresh(library: library, localIDs: [], owner: session.revision)
+        try #require(server.plans.count == 1)
+    }
+
+    @Test func retiredSessionCannotChangeCIDToReadTheOldList() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        let active = LioJourneyStoreTests.Box(true)
+        try await preload(server, session)
+        let (page, data) = try current()
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(data),
+                                     isCurrent: { active.value }) { _ in page }
+        active.value = false
+        #expect(server.plans.isEmpty)
+        for id in [cid, otherCID, nil] {
+            #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: id).isEmpty)
+        }
+        #expect(server.displayPlans(local: [], recent: [], session: UUID(), conversationID: cid).isEmpty)
+        let empty = try history(nil, in: otherCID)
+        await server.refreshSelected(session: session, conversationID: otherCID, places: reader(data),
+                                     isCurrent: { true }) { _ in empty }
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: otherCID).isEmpty)
+    }
+
+    @Test func suspendedSessionCannotReadTheOldList() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        try await preload(server, session)
+        let paused = LioSessionAvailability(revision: session.revision, available: false)
+        let (page, data) = try current()
+        await server.refreshSelected(session: paused, conversationID: cid, places: reader(data), isCurrent: { true }) { _ in
+            Issue.record("A paused session cannot read")
+            return page
+        }
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid).isEmpty)
+        #expect(server.plans.isEmpty)
+    }
+
+    private func missing(_ id: String, version: Int, during: @escaping @MainActor () async -> Void = {}) -> LioTripLibrary {
+        LioTripLibrary(entries: {
+            [.init(tripID: id, title: "Legacy", calendar: nil, dayCount: nil, version: version)]
+        }, record: { _ in await during(); return nil })
+    }
+
+    @Test func lowerMissingThenCurrentReconciliation() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        let (page, data) = try current(version: 2)
+        let id = try #require(page.current.flatMap(LioChatTripReference.init)?.tripID)
+        await server.refresh(library: missing(id, version: 1), localIDs: [], owner: session.revision)
+        #expect(server.missingDetails(for: session.revision) == [id])
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(data),
+                                     isCurrent: { true }) { _ in page }
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid).first?.tripVersion == 2)
+    }
+
+    @Test func lateLowerMissingCannotHideTheVerifiedPlan() async throws {
+        let server = LioServerTripPlans(placesEnabled: true), session = live
+        let (page, data) = try current(version: 2)
+        let id = try #require(page.current.flatMap(LioChatTripReference.init)?.tripID)
+        let places = reader(data)
+        let old = missing(id, version: 1) { [cid] in
+            await server.refreshSelected(session: session, conversationID: cid, places: places,
+                                         isCurrent: { true }) { _ in page }
+        }
+        await server.refresh(library: old, localIDs: [], owner: session.revision)
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid).first?.tripVersion == 2)
+        await server.refreshSelected(session: session, conversationID: cid, places: places, isCurrent: { true }) { _ in page }
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid).first?.tripVersion == 2)
+    }
+}
+
+extension LioBeijingChatTripTests {
+    @Test(arguments: [2, 3])
+    func laterWithdrawalOutranksInFlightRichDetail(version: Int) async throws {
+        let session = live, server = LioServerTripPlans(placesEnabled: true)
+        let (page, detail) = try current(version: 2)
+        let id = try #require(page.current.flatMap(LioChatTripReference.init)?.tripID)
+        let library = missing(id, version: version)
+        let delayed = LioChatTripPlaces(enabled: true) { [trace] _ in
+            await server.refresh(library: library, localIDs: [], owner: session.revision)
+            return .init(status: 200, requestID: trace, bytes: detail)
+        }
+        await server.refreshSelected(session: session, conversationID: cid, places: delayed,
+                                     isCurrent: { true }) { _ in page }
+        #expect(server.selectedRead(session: session.revision, conversationID: cid) == .withdrawn)
+        #expect(server.missingDetails(for: session.revision) == [id])
+        let (fresh, bytes) = try current(version: version, twin: true)
+        // A different digest or an older version cannot remove the exclusion.
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(detail),
+                                     isCurrent: { true }) { _ in fresh }
+        #expect(server.missingDetails(for: session.revision) == [id])
+        await server.refreshSelected(session: session, conversationID: cid, places: reader(bytes),
+                                     isCurrent: { true }) { _ in fresh }
+        #expect(server.missingDetails(for: session.revision).isEmpty)
+        let visible = server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid)
+        #expect(visible.first?.tripVersion == Int64(version))
+    }
+
+    @Test func equalRevisionUsesDispatchOrderAcrossReaders() async throws {
+        let session = live, server = LioServerTripPlans(placesEnabled: true)
+        let (page, data) = try current()
+        let id = try #require(page.current.flatMap(LioChatTripReference.init)?.tripID)
+        let places = reader(data)
+        let earlier = missing(id, version: 1) { [cid] in
+            await server.refreshSelected(session: session, conversationID: cid, places: places,
+                                         isCurrent: { true }) { _ in page }
+        }
+        await server.refresh(library: earlier, localIDs: [], owner: session.revision)
+        #expect(server.missingDetails(for: session.revision).isEmpty)
+        #expect(server.displayPlans(local: [], recent: [], session: session.revision, conversationID: cid).count == 1)
+        await server.refresh(library: missing(id, version: 1), localIDs: [], revision: 1, owner: session.revision)
+        #expect(server.missingDetails(for: session.revision) == [id])
+        #expect(server.selectedRead(session: session.revision, conversationID: cid) == .withdrawn)
+    }
+}

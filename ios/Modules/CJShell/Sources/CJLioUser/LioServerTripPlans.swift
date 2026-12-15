@@ -37,127 +37,175 @@ final class LioServerTripPlans {
         self.placesEnabled = placesEnabled
     }
 
-    private(set) var plans: [LioPlanSummary] = []
-    /// Only a completed detail read with an explicit null withdraws a trip's destinations.
-    /// An absent candidate, a failed list or a network error is not such a read.
-    private var missingVersions: [String: Int64] = [:]
+    private var listed: [LioPlanSummary] = []
+    var plans: [LioPlanSummary] { canDisplay ? listed.filter { !excluded($0) } : [] }
 
-    func missingDetails(for session: UUID?) -> Set<String> {
-        guard let session, session == owner else { return [] }
-        return Set(missingVersions.keys).union(withdrawn)
+    // The two readers use different endpoints, but a revision belongs to one Trip.
+    // Across readers compare versions first, then dispatch order, never arrival order.
+    private struct Revision {
+        let version: Int64
+        let request: Int
+    }
+    @ObservationIgnored private var sequence = 0
+    private var revisions: [String: Revision] = [:]
+    private var withdrawn: Set<String> = []
+
+    private func accepts(_ id: String, version: Int64, request: Int) -> Bool {
+        guard let seen = revisions[id] else { return true }
+        return (version, request) >= (seen.version, seen.request)
     }
 
-    /// #1723 / #2136: one verified conversation, not a replacement for the account's library.
-    /// The host supplies a first-page read bound to the same lease as the detail reader.
+    private func withdraw(_ id: String, version: Int64, request: Int) {
+        guard accepts(id, version: version, request: request) else { return }
+        revisions[id] = Revision(version: version, request: request)
+        withdrawn.insert(id)
+        bindings.removeValue(forKey: id)
+        listed.removeAll { $0.tripID == id }
+        lastRead = nil
+        if let selection, tripByConversation[selection.conversationID] == id {
+            self.selection?.read = .withdrawn
+        }
+    }
+
+    func missingDetails(for session: UUID?) -> Set<String> {
+        guard let session, session == owner, canDisplay else { return [] }
+        return withdrawn
+    }
+
     enum SelectedRead: Equatable {
-        case none, reading, failed, withdrawn
+        case none, reading, unavailable, failed, withdrawn
         case current(LioPlanSummary)
     }
 
     private struct Selection {
         let conversationID: String
-        let isCurrent: @MainActor () -> Bool
-        var tripID: String?
         var read: SelectedRead
     }
 
     private var selection: Selection?
-    @ObservationIgnored private var selectedRequest = UUID()
-    @ObservationIgnored private var selectedVersions: [String: Int64] = [:]
-    private var withdrawn: Set<String> = []
+    @ObservationIgnored private var selectedRequest = 0
+    // Keep only associations and exclusions across conversation changes, not a second archive.
+    @ObservationIgnored private var tripByConversation: [String: String] = [:]
+    private var unverified: Set<String> = []
+    private var sessionCheck: (@MainActor () -> Bool)?
+    private var canDisplay: Bool { sessionCheck?() ?? true }
+
+    private func excluded(_ plan: LioPlanSummary) -> Bool {
+        guard plan.source == .chat else { return false }
+        return withdrawn.contains(plan.tripID) || unverified.contains(plan.tripID)
+            || (revisions[plan.tripID]?.version ?? 0) > plan.tripVersion
+    }
+
+    private func discardList() {
+        attempt += 1
+        listed = []
+        bindings = [:]
+        lastRead = nil
+    }
 
     private func bind(_ session: UUID?) {
         guard owner != session else { return }
-        attempt += 1
-        selectedRequest = UUID()
+        discardList()
+        selectedRequest = 0
         selection = nil
-        selectedVersions = [:]
+        sessionCheck = nil
+        tripByConversation = [:]
+        unverified = []
+        revisions = [:]
         withdrawn = []
-        missingVersions = [:]
-        plans = []
-        bindings = [:]
-        lastRead = nil
         owner = session
     }
 
-    /// Check ownership on use too: the view can switch conversations before its new task starts.
     func selectedRead(session: UUID?, conversationID: String?) -> SelectedRead {
-        guard let session, session == owner, let selection, selection.conversationID == conversationID,
-              selection.isCurrent() else { return .none }
+        guard let session, session == owner, canDisplay, let selection,
+              selection.conversationID == conversationID else { return .none }
         return selection.read
     }
 
-    /// isCurrent must capture the original session and selected conversation, not
-    /// merely whether somebody is signed in. No history client is retained.
+    /// isCurrent checks the original account session independently of the selected CID.
+    /// The host binds history and places to the same lease and refreshes on CID changes.
     func refreshSelected(session: LioSessionAvailability?, conversationID: String?,
                          places: LioChatTripPlaces, isCurrent: @escaping @MainActor () -> Bool,
                          history: @MainActor (String) async throws -> LioTripHistoryWire.SnapshotPage) async {
-        guard !Task.isCancelled, isCurrent() else { return }
+        guard !Task.isCancelled else { return }
+        // A retired caller may close its own session, never replace a newer binding.
+        guard isCurrent() else {
+            if session?.revision == owner {
+                sessionCheck = { false }
+                selectedRequest = 0
+                selection = nil
+            }
+            return
+        }
         bind(session?.revision)
-        let mine = UUID()
+        if !canDisplay || session?.available != true { discardList() }
+        sequence += 1
+        let mine = sequence
         selectedRequest = mine
-        guard session?.available == true, placesEnabled, places.enabled,
+        let available = session?.available == true
+        sessionCheck = { available && isCurrent() }
+        guard canDisplay, placesEnabled, places.enabled,
               let conversationID, !conversationID.isEmpty else {
             selection = nil
             return
         }
-        let previous = selection?.conversationID == conversationID ? selection?.tripID : nil
-        selection = Selection(conversationID: conversationID, isCurrent: isCurrent, tripID: previous, read: .reading)
-        func active() -> Bool { !Task.isCancelled && isCurrent() && selectedRequest == mine }
+        if let previous = tripByConversation[conversationID] { unverified.insert(previous) }
+        selection = Selection(conversationID: conversationID, read: .reading)
+        func active() -> Bool { !Task.isCancelled && canDisplay && selectedRequest == mine }
         defer {
-            // A cancelled read has no result. It cannot clear its successor.
             if selectedRequest == mine, selection?.read == .reading { selection?.read = .none }
         }
         do {
             let page = try await history(conversationID)
             guard active() else { return }
             guard page.conversationID == conversationID else { throw LioChatTripPlaces.Failure.invalid }
-            guard let card = page.current, let ref = LioChatTripReference(card) else {
+            guard let card = page.current else {
                 selection?.read = .none
                 return
             }
-            selection?.tripID = ref.tripID
-            guard ref.tripVersion >= selectedVersions[ref.tripID, default: 0] else {
-                throw LioChatTripPlaces.Failure.invalid
+            // Card2 also proves identity and version, but cannot attest to rich places.
+            let id: String, version: Int64
+            switch card {
+            case .calendar(let value): (id, version) = (value.id, value.tripVersion)
+            case .rich(let value): (id, version) = (value.id, value.tripVersion)
             }
-            selectedVersions[ref.tripID] = ref.tripVersion
-            let plan = try await places.selectedPlan(ref)
-            guard active() else { return }
-            guard let plan else {
-                withdrawn.insert(ref.tripID)
-                selection?.read = .withdrawn
+            tripByConversation[conversationID] = id
+            unverified.insert(id)
+            guard accepts(id, version: version, request: mine) else { throw LioChatTripPlaces.Failure.invalid }
+            revisions[id] = Revision(version: version, request: mine)
+            guard let ref = LioChatTripReference(card) else {
+                selection?.read = .unavailable
                 return
             }
-            withdrawn.remove(ref.tripID)
+            let plan = try await places.selectedPlan(ref)
+            guard active() else { return }
+            guard accepts(id, version: version, request: mine) else { throw LioChatTripPlaces.Failure.invalid }
+            guard let plan else {
+                withdraw(id, version: version, request: mine)
+                return
+            }
+            withdrawn.remove(id)
+            unverified.remove(id)
             selection?.read = .current(plan)
         } catch {
-            if active() { selection?.read = .failed }
+            if active(), selection?.read == .reading { selection?.read = .failed }
         }
     }
 
     /// Project over the normal list without saving, moving a local row, or changing a
-    /// picked trip. Never use an old matching chat copy for an unverified destination.
+    /// picked trip. An excluded chat copy remains on disk for explicit offline use.
     func displayPlans(local: [LioPlanSummary], recent: [String], session: UUID?,
                       conversationID: String?) -> [LioPlanSummary] {
-        guard let session, session == owner else { return [] }
-        if let selection, selection.conversationID == conversationID, !selection.isCurrent() { return [] }
-        let read = selectedRead(session: session, conversationID: conversationID)
-        var result = Self.merged(local: local, server: plans, recent: recent)
-        let unavailable = missingDetails(for: session)
-        result.removeAll { $0.source == .chat && unavailable.contains($0.tripID) }
-        guard case .current(let current) = read else {
-            if let selection, selection.conversationID == conversationID {
-                result.removeAll { $0.source == .chat && $0.tripID == selection.tripID }
+        guard let session, session == owner, canDisplay else { return [] }
+        var result = Self.merged(local: local, server: listed, recent: recent)
+        if selection?.conversationID == conversationID, case .current(let current) = selection?.read {
+            if let i = result.firstIndex(where: { $0.tripID == current.tripID }) {
+                if result[i].source == .chat, result[i].tripVersion <= current.tripVersion { result[i] = current }
+            } else {
+                result.insert(current, at: 0)
             }
-            return result
         }
-        guard !unavailable.contains(current.tripID) else { return result }
-        if let i = result.firstIndex(where: { $0.tripID == current.tripID }) {
-            guard result[i].source == .chat else { return result }
-            if result[i].tripVersion <= current.tripVersion { result[i] = current }
-        } else {
-            result.insert(current, at: 0)
-        }
+        result.removeAll { excluded($0) }
         return result
     }
 
@@ -189,12 +237,15 @@ final class LioServerTripPlans {
         guard !Task.isCancelled else { return }
         // Even a visit served from cache supersedes an older request with different inputs.
         bind(owner)
+        guard canDisplay else { return }
         attempt += 1
         let mine = attempt
+        sequence += 1
+        let request = sequence
         let key = ReadKey(localIDs: localIDs, recent: recent, revision: revision)
         if let lastRead, lastRead.key == key, now - lastRead.at < Self.minimumInterval { return }
         guard let library else {
-            plans = []
+            listed = []
             bindings = [:]
             return
         }
@@ -204,16 +255,16 @@ final class LioServerTripPlans {
         } catch {
             return
         }
-        guard mine == attempt, !Task.isCancelled else { return }
+        guard mine == attempt, !Task.isCancelled, canDisplay else { return }
         let wanted = entries.filter { !localIDs.contains($0.tripID) }
         let rank = Dictionary(recent.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: { _, last in last })
         let chatFirst = wanted.filter { rank[$0.tripID] != nil }.sorted { rank[$0.tripID, default: 0] > rank[$1.tripID, default: 0] }
         var read: [String: LioPlanSummary] = [:]
         var nextBindings: [String: Binding] = [:]
-        var recovered: [String] = []
+        var verified: [String: Int64] = [:]
         var reads = 0
         for entry in (chatFirst + wanted.filter { rank[$0.tripID] == nil }).prefix(Self.maximumCount) {
-            let known = plans.first { $0.tripID == entry.tripID }
+            let known = listed.first { $0.tripID == entry.tripID }
             let binding = entry.contentSHA256.map(Binding.digest) ?? .summary
             if let known, let version = entry.version, known.tripVersion == Int64(version),
                bindings[entry.tripID] == binding {
@@ -235,16 +286,13 @@ final class LioServerTripPlans {
             do {
                 let record = try await library.detail(entry.tripID)
                 // A read finished after the tab went away: stop here rather than read the rest.
-                guard mine == attempt, !Task.isCancelled else { return }
+                guard mine == attempt, !Task.isCancelled, canDisplay else { return }
                 guard let record else {
                     // A confirmed absence must survive cancellation while reading the next trip.
                     // Withdraw just this ID now. New and recovered destinations wait for the whole list.
                     let id = entry.tripID
-                    let version = entry.version.map(Int64.init) ?? 0
-                    missingVersions[id] = max(version, known?.tripVersion ?? 0, missingVersions[id] ?? 0)
-                    bindings.removeValue(forKey: id)
-                    plans.removeAll { $0.tripID == id }
-                    lastRead = nil
+                    let version = entry.version.map(Int64.init) ?? known?.tripVersion ?? 0
+                    withdraw(id, version: version, request: request)
                     continue
                 }
                 let matches = entry.contentSHA256 == record.contentSHA256
@@ -259,9 +307,10 @@ final class LioServerTripPlans {
                     read[entry.tripID] = earlier
                     continue
                 }
-                if let withdrawnVersion = missingVersions[entry.tripID] {
-                    guard matches, entry.version != nil, plan.tripVersion >= withdrawnVersion else { continue }
-                    recovered.append(entry.tripID)
+                if matches, entry.version != nil {
+                    verified[entry.tripID] = plan.tripVersion
+                } else if withdrawn.contains(entry.tripID) {
+                    continue
                 }
                 if entry.contentSHA256 == nil || matches {
                     nextBindings[entry.tripID] = binding
@@ -269,13 +318,26 @@ final class LioServerTripPlans {
                 read[entry.tripID] = plan
             } catch {
                 // A read cut short (the tab went away) must not publish half a list.
-                guard mine == attempt, !Task.isCancelled else { return }
+                guard mine == attempt, !Task.isCancelled, canDisplay else { return }
                 read[entry.tripID] = earlier
             }
         }
-        guard mine == attempt, !Task.isCancelled else { return }
-        plans = wanted.compactMap { read[$0.tripID] }
-        for id in recovered { missingVersions.removeValue(forKey: id) }
+        guard mine == attempt, !Task.isCancelled, canDisplay else { return }
+        for (id, version) in verified {
+            guard accepts(id, version: version, request: request) else {
+                read.removeValue(forKey: id)
+                nextBindings.removeValue(forKey: id)
+                continue
+            }
+            revisions[id] = Revision(version: version, request: request)
+            withdrawn.remove(id)
+            // A verified legacy detail cannot attest to a previous rich document.
+            if case .current(let plan) = selection?.read, plan.tripID == id {
+                unverified.insert(id)
+                selection?.read = .unavailable
+            }
+        }
+        listed = wanted.compactMap { withdrawn.contains($0.tripID) ? nil : read[$0.tripID] }
         bindings = nextBindings
         lastRead = (key, now)
     }
