@@ -92,13 +92,28 @@ struct LioChatTripReference: Equatable, Sendable {
     func plan(for reference: LioChatTripReference, summary: LioPlanSummary) async -> (plan: LioPlanSummary, outcome: Outcome) {
         guard enabled, summary.source == .chat, summary.tripID == reference.tripID,
               summary.tripVersion == reference.tripVersion else { return (summary, .notRead) }
-        let tripID = reference.tripID
-        let fetched = await LioDeadline.run(timeout: timeout, wait: waitForDeadline) { [self] in await fetch(tripID) }
-        switch fetched {
-        case nil: return (summary, .failed(.timeout))
-        case .failure(let failure)?: return (summary, .failed(failure))
-        case .success(let record)?: return Self.reconcile(reference, summary: summary, record: record)
+        switch await detail(reference.tripID) {
+        case .failure(let failure): return (summary, .failed(failure))
+        case .success(let record): return Self.reconcile(reference, summary: summary, record: record)
         }
+    }
+
+    /// A history card identifies an exact revision. Unlike a chat save, even a newer
+    /// detail needs a fresh history read. Only a successful null detail means absent.
+    func selectedPlan(_ reference: LioChatTripReference) async throws -> LioPlanSummary? {
+        guard enabled else { throw Failure.invalid }
+        guard let record = try await detail(reference.tripID).get() else { return nil }
+        guard Int64(record.version) == reference.tripVersion,
+              record.content.contentSHA256 == reference.contentSHA256,
+              case .rich(let document) = record.content else { throw Failure.invalid }
+        return try LioPlanSummary(chatTripID: record.tripID, version: reference.tripVersion, document: document)
+    }
+
+    private func detail(_ tripID: String) async -> Result<RichStructuredTripRecord?, Failure> {
+        guard let result = await LioDeadline.run(timeout: timeout, wait: waitForDeadline, { [self] in
+            await fetch(tripID)
+        }) else { return .failure(.timeout) }
+        return result
     }
 
     private func fetch(_ tripID: String) async -> Result<RichStructuredTripRecord?, Failure> {
