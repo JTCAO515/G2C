@@ -341,6 +341,20 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(next.generation, 2);
         assert.deepEqual(next.arms.map(arm => arm.text), full.arms.map(arm => arm.text));
         assert.ok(next.arms.every((arm, index) => arm.id !== full.arms[index].id));
+        // The next step writes the plain-language report on generation 1 (once), before playing generation 2.
+        const reported = await focusTick();
+        assert.equal(reported?.digest, full.id, JSON.stringify(reported));
+        assert.equal(reported?.rounds.length, 0);
+        const { readSeries } = await import('../lib/focus.ts');
+        const written = (await readSeries(2)).find(step => step.generation === 1)!.plan;
+        assert.match(written.digest!.text, /一句话结论/);
+        assert.equal(written.digestTry, undefined);
+        assert.equal((await readFocus())!.digest, undefined);
+        const { digestInput } = await import('../lib/focus-digest.ts');
+        const input = digestInput(await readSeries(2), 1);
+        assert.equal(input.variants.length, 3);
+        assert.equal(input.next_generation?.variants.every(arm => !arm.new), true);
+        assert.ok('first' in input.changes);
         const { focusDue } = await import('../lib/focus.ts');
         assert.equal(focusDue(0, 0), true);
         assert.equal(focusDue(5, 10), true);

@@ -5,6 +5,7 @@ import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './d
 import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, normalizePick, SIZE, selectSamples, wording, type Arm, type Candidate, type FocusPick, type Mark, type Observation, type Sample } from './focus-design';
 import { learn, type LearningReceipts } from './focus-learn';
+import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTry, type Reason } from './focus-digest';
 import { ARM_SLOTS, armKey, entries, isRewriteGeneration, lineup, type Generation } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
@@ -23,6 +24,8 @@ export type Focus = {
   /** armKey of the reigning champion; absent or null while the live prompt is the one to beat. */
   champion?: string | null;
   receipts?: LearningReceipts; pendingRound?: string; attempt?: string;
+  /** Opus's plain-language report on this generation, written once the next generation exists. */
+  digest?: Digest; digestTry?: DigestTry;
   arms: Slot[]; rounds: string[]; state: 'active' | 'paused' | 'stopped'; pending: string | null;
 };
 const fingerprint = `md5(jsonb_build_array(qn.turns, qn.locale, qn.scenario, qn.checks, qn.reference_answer)::text)`;
@@ -181,7 +184,7 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
           total.errors.push(message);
           break;
         }
-        if (!step || (!step.rounds.length && !step.evolved)) {
+        if (!step || (!step.rounds.length && !step.evolved && !step.digest)) {
           if (!total.rounds.length && !total.evolved) {
             const why = step?.skipped ?? '专测已结束';
             // A series that cannot run (question changed, call limit, a receipt to settle) leaves the slot to the
@@ -245,7 +248,7 @@ export async function saveShare(share: number) {
 async function focusAttempt(): Promise<TickReport | null> {
   try {
     const report = await focusTick();
-    return report && (report.rounds.length || report.evolved) ? report : null;
+    return report && (report.rounds.length || report.evolved || report.digest) ? report : null;
   } catch (error) {
     await logEvent('error', '50 题复测本轮出错，改跑题库：' + String((error as Error).message ?? error).slice(0, 300));
     return null;
@@ -435,6 +438,11 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
       report.evolved = plan.id;
       return report;
     }
+    const written = await digestStep(seriesOf(plan));
+    if (written) {
+      report.digest = written;
+      return report;
+    }
     const sample = plan.samples[plan.rounds.length];
     const question = await one<Question>(
       `select qn.*, 1 as runs from questions qn join contestants base on base.id = $2 and base.prompt_id = $3
@@ -474,5 +482,41 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
     } finally {
       await release();
     }
+  }
+}
+
+/**
+ * The oldest finished generation of the series still without a report, once the generation after it exists (so the
+ * report can say what comes next). Each attempt is marked first and retried only after DIGEST_RETRY_MIN minutes, at
+ * most DIGEST_TRIES times, so a slow or failing report never blocks the series. Returns the report id when written.
+ */
+async function digestStep(series: number): Promise<string | null> {
+  const due = await one<{ id: string; generation: number }>(
+    `select h.id, (h.evidence->>'generation')::int generation from harness_reports h
+     where h.status = 'focus50' and h.evidence->>'mode' = $1 and ${SERIES.replaceAll('evidence', 'h.evidence')} = $2
+       and jsonb_array_length(h.evidence->'rounds') = $3 and h.evidence->'digest' is null
+       and coalesce((h.evidence->'digestTry'->>'tries')::int, 0) < $4
+       and (h.evidence->'digestTry' is null or (h.evidence->'digestTry'->>'started_at')::timestamptz < now() - make_interval(mins => $5))
+       and exists (select 1 from harness_reports n where n.status = 'focus50' and n.evidence->>'mode' = $1
+         and ${SERIES.replaceAll('evidence', 'n.evidence')} = $2 and (n.evidence->>'generation')::int = (h.evidence->>'generation')::int + 1)
+     order by (h.evidence->>'generation')::int limit 1`, [roundMode(), series, SIZE, DIGEST_TRIES, DIGEST_RETRY_MIN]);
+  if (!due) return null;
+  await q(`update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object('started_at', now(),
+      'tries', coalesce((evidence->'digestTry'->>'tries')::int, 0) + 1)) where id = $1`, [due.id]);
+  try {
+    const history = await readSeries(series);
+    const target = history.find(step => step.generation === due.generation)!;
+    const reasons = (await q<{ round_id: string; contestant_id: string; judge_model: string; reason: string }>(
+      `select a.round_id, a.contestant_id, s.judge_model, s.reason from answers a join answer_scores s on s.answer_id = a.id
+       where a.round_id = any($1::text[]) and a.contestant_id = any($2::text[]) and s.reason is not null`,
+      [target.plan.rounds, [LIVE_ID, ...target.plan.arms.map(arm => arm.id)]]))
+      .map((row): Reason => ({ round: row.round_id, contestant: row.contestant_id === LIVE_ID ? 'live' : row.contestant_id,
+        judge: row.judge_model, reason: row.reason }));
+    const digest = await writeDigest(history, due.generation, reasons);
+    await q(`update harness_reports set evidence = jsonb_set(evidence - 'digestTry', '{digest}', $2::jsonb) where id = $1`, [due.id, json(digest)]);
+    return due.id;
+  } catch (error) {
+    await logEvent('warn', '第 ' + due.generation + ' 代汇报没写成，稍后重试：' + String((error as Error).message ?? error).slice(0, 300));
+    return null;
   }
 }

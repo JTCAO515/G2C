@@ -80,7 +80,9 @@ async function rotate(key: string, all: string[]): Promise<string> {
   return list[(n - 1) % list.length];
 }
 
-export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
+export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[];
+  /** The 50-question generation whose plain-language report this step wrote. */
+  digest?: string };
 
 export async function tick(opts: { questionId?: string; matrixId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };

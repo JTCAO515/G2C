@@ -7,6 +7,7 @@ import { complete, FOCUS_ARMS, HIGH_FROM, LOW_BELOW, PICK_DAYS, SIZE, scenarioRe
 import { roundMode } from '@/lib/models';
 import { dailyWindow, focusBudget } from '@/lib/daily-rounds';
 import { changeFocus, changeFocusPick, changeFocusShare } from '../../actions';
+import { DigestCard } from '../../digest-view';
 import { fmt, ScoreTag } from '../../ui';
 
 const errors: Record<string, string> = {
@@ -177,6 +178,12 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           <Control intent="stop" expected={plan.id} label="确认结束" /></details>}
       </>}
     </section>
+    {plan && (() => {
+      // The newest report up to the generation on screen; while a generation runs, that is the previous one's.
+      const report = [...history].reverse().find(step => step.plan.digest);
+      return report ? <DigestCard digest={report.plan.digest!} generation={report.generation} series={seriesNo} all />
+        : <p className="small muted">每代跑完、下一代排好后，Claude Opus 会写一份大白话汇报，显示在这里（<Link href={`/focus/reports?series=${seriesNo}`}>全部汇报</Link>）。</p>;
+    })()}
     {(!plan || restart) && <PickPanel pick={pick} fresh={fresh} start={restart ? seriesNo + 1 : null} />}
     {plan && !restart && !historical && <p className="small muted">要换题：先结束本系列，再在这里调整选题并开新系列，不需要改代码。也可以在题目页点「加入下个 50 题系列」。</p>}
     {plan && <>
