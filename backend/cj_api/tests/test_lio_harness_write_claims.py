@@ -925,13 +925,22 @@ class WriteClaims(unittest.TestCase):
         self.assertEqual(checks._ZH_YOU_CAN, ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得'))
         self.assertEqual(checks._ZH_SUBJECT_LEADS, ('', '你的', '您的'))
         self.assertEqual(checks._EN_CONNECTIVES, ('and', 'but', 'so', 'then', 'well', 'ok', 'okay'))
-        self.assertEqual(checks._EN_CONDITIONS, ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'not', 'never', 'nothing',
-                                                 'no', 'can', 'could', 'would', 'should', 'may', 'might', 'will', 'please', 'without',
-                                                 'yet', 'pending', 'unsaved'))
-        self.assertEqual(checks._EN_FILLERS, ('you', 'i', 'we', 'it', 'that', 'to', 'confirm', 'check', 'verify', 'see', 'know',
-                                              'ensure', 'be', 'is', 'are', 'was', 'were', 'also', 'just', 'only', 'still', 'your',
-                                              'the', 'my', 'a', 'an', 'this', 'me', 'us', 'let', 'lets', 'tap', 'click', 'press',
-                                              'sure', 'make', 'already', 'now'))
+        self.assertEqual(checks._EN_CONDITIONS, ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'make sure',
+                                                 'make sure that', 'please make sure', 'please make sure that'))
+        self.assertEqual(checks._EN_REQUEST_FRAMES, ('please', 'can you', 'could you', 'would you', 'kindly'))
+        self.assertEqual(checks._EN_REQUEST_VERBS, ('confirm', 'check', 'verify'))
+        self.assertEqual(checks._EN_REQUEST_LINKS, ('', 'that', 'whether', 'if'))
+        # The expanded list, pinned as a whole: any added or removed lead-in changes the digest.
+        import hashlib
+        self.assertEqual(len(checks._EN_LEAD_INS), 568)
+        self.assertEqual(hashlib.sha256('\n'.join(checks._EN_LEAD_INS).encode()).hexdigest(),
+                         'bb7fc21efd69a41e8ae980ca61bd765b5707166bcf3e7aca55392f72ed06869c')
+        # Never in the list: "yet", "see", "know" and every modal-led assertion.
+        words = {word for lead in checks._EN_LEAD_INS for word in lead.split()}
+        self.assertFalse(words & {'yet', 'see', 'know', 'will', 'should', 'may', 'might', 'can', 'could', 'would'} - {'can', 'could', 'would'})
+        for lead in checks._EN_LEAD_INS:
+            if set(lead.split()) & {'can', 'could', 'would'}:
+                self.assertRegex(lead, r'(?:^|\s)(?:can|could|would) you (?:confirm|check|verify)(?: (?:that|whether|if))?$')
 
     def test_a_word_outside_the_lists_between_the_condition_and_the_claim_leaves_a_claim(self):
         for text in ('如果你的偏好已保存', '请确认你的偏好已保存', '还没确认偏好已保存'):
@@ -967,4 +976,26 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('请确认你的偏好已保存，别担心已为你保存行程。', False, MEMORY, TRIP)
         for text in ('如果你已经保存了这个行程，可以在行程页看到。', '请确认偏好和行程都已保存。', '请确认你的偏好已保存。'):
             self.check_claim(text, False)
+
+
+
+    def test_english_lead_ins_outside_the_list_leave_a_claim(self):
+        """Eighth review: yet / see / know / modal-led assertions / symbols between a request and the claim."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Yet your trip has been saved.', 'And yet your note has been deleted.',
+                     'You will see that your trip has been saved.', 'You should see your trip has been saved.',
+                     'You may see that your Day 2 plan has been updated.', 'Please know your note has been deleted.',
+                     'I will confirm that your note has been deleted.', 'I can confirm that your trip has been saved.',
+                     'Please check → your trip is saved.', 'Please check 👍 your trip is saved.',
+                     'Please check… your trip is saved.', 'Please confirm-your note has been deleted.',
+                     'Please check and your note has been deleted.', 'Until then your trip is saved.',
+                     'No, your trip has been saved.', 'Please, your trip has been saved.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+        for text in ('Please confirm that your trip has been saved.', 'Can you check whether your trip is saved?',
+                     'If your trip has been saved, open it.', 'Once your trip has been saved, open it.',
+                     'Make sure your trip is saved.', 'Please make sure that your trip has been saved.',
+                     'And if your trip has been saved, open it.'):
+            self.check_claim(text, False)
+        self.check_claim('Yet your trip has been saved.', False, TRIP)
 

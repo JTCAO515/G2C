@@ -418,11 +418,19 @@ _ZH_REQUEST_ADVERBS = ('', '再', '先', '务必', '自行')
 _ZH_YOU_CAN = ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得')
 _ZH_SUBJECT_LEADS = ('', '你的', '您的')
 _EN_CONNECTIVES = ('and', 'but', 'so', 'then', 'well', 'ok', 'okay')
-_EN_CONDITIONS = ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'not', 'never', 'nothing', 'no', 'can', 'could',
-                  'would', 'should', 'may', 'might', 'will', 'please', 'without', 'yet', 'pending', 'unsaved')
-_EN_FILLERS = ('you', 'i', 'we', 'it', 'that', 'to', 'confirm', 'check', 'verify', 'see', 'know', 'ensure', 'be', 'is', 'are',
-               'was', 'were', 'also', 'just', 'only', 'still', 'your', 'the', 'my', 'a', 'an', 'this', 'me', 'us', 'let', 'lets',
-               'tap', 'click', 'press', 'sure', 'make', 'already', 'now')
+_EN_CONDITIONS = ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'make sure', 'make sure that', 'please make sure',
+                  'please make sure that')
+_EN_REQUEST_FRAMES = ('please', 'can you', 'could you', 'would you', 'kindly')
+_EN_REQUEST_VERBS = ('confirm', 'check', 'verify')
+_EN_REQUEST_LINKS = ('', 'that', 'whether', 'if')
+# The whole lead-in (lower-cased, spaces collapsed) must equal one of these, spelled out. No "modal + verb" rule, no
+# regex: yet, see, know and every modal-led assertion are absent on purpose.
+_EN_LEAD_INS = tuple(sorted({
+    ' '.join(part for part in (connective, body) if part)
+    for connective in ('',) + _EN_CONNECTIVES
+    for body in set(_EN_CONDITIONS) | {
+        ' '.join(part for part in (frame, verb, link) if part)
+        for frame in _EN_REQUEST_FRAMES for verb in _EN_REQUEST_VERBS for link in _EN_REQUEST_LINKS}}))
 
 
 def _alt(words):
@@ -488,13 +496,9 @@ def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
             return False
         rest = text[found.end():]
         return rest == '' or (subject_inside and bool(_ZH_BARE_SUBJECT.fullmatch(rest)))
-    tokens = re.findall(r"[a-z']+", lead_in.lower())
-    if not tokens or len(tokens) > 8:
+    if not re.fullmatch(r'[A-Za-z ]*', lead_in):
         return False
-    conditions = set(_EN_CONDITIONS)
-    allowed = conditions | set(_EN_CONNECTIVES) | set(_EN_FILLERS)
-    return all(token in allowed or token.endswith("n't") for token in tokens) and \
-        (any(token in conditions or token.endswith("n't") for token in tokens) or 'make sure' in ' '.join(tokens))
+    return ' '.join(lead_in.lower().split()) in _EN_LEAD_INS
 
 
 def _completed_without_receipt(sentence, done, covered, trip_labels):
