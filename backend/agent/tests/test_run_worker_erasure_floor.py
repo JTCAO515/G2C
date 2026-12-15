@@ -75,7 +75,7 @@ class ErasureFloor(unittest.TestCase):
                     binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', run_id, 1)
                     with self.assertLogs('cj_usage.audit', 'WARNING') as logs:
                         self.worker(reader)._note_erasure_floor(binding)
-                    self.assertTrue(cj_trace.run_blocked(run_id), index)
+                    self.assertTrue(cj_trace.run_blocked(run_id, 'scope-1'), index)
                     self.assertIn('LIO_TRACE_RUN_BLOCKED', ' '.join(logs.output))
                     self.assertNotIn('unavailable', ' '.join(logs.output) if index else '')   # codes only, no content
                     self.assertIsNone(cj_trace.begin(binding, kind='model', name='model.answer', raw=b'x'))
@@ -84,7 +84,7 @@ class ErasureFloor(unittest.TestCase):
                 # A readable floor, and another RUN, still record.
                 good = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-open', 1)
                 self.worker(lambda b: 3)._note_erasure_floor(good)
-                self.assertFalse(cj_trace.run_blocked('run-open'))
+                self.assertFalse(cj_trace.run_blocked('run-open', 'scope-1'))
                 self.assertEqual(cj_trace.floor_of('run-open'), 3)
                 cj_trace.record(good, 'check', 'harness.facts', input={'a': 1})
                 self.assertEqual(len(sink.items), 1)
@@ -97,7 +97,7 @@ class ErasureFloor(unittest.TestCase):
         with patch.object(cj_trace, 'traced_scope', return_value=False):
             self.worker(lambda b: 1 / 0)._note_erasure_floor(binding)
         self.worker(None)._note_erasure_floor(binding)
-        self.assertFalse(cj_trace.run_blocked('run-quiet'))
+        self.assertFalse(cj_trace.run_blocked('run-quiet', 'scope-1'))
 
     def test_a_run_seen_twice_keeps_the_earlier_floor(self):
         import cj_trace

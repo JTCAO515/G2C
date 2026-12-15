@@ -63,43 +63,51 @@ def uninstall():
 
 
 _FLOORS = {}      # run_id -> the newest erasure action epoch seen when the RUN began (#2731), bounded
+_FLOOR_SCOPES = {}  # run_id -> the account that floor belongs to (a run id is only unique within an account)
 _FLOORS_MAX = 4096
 
 
 def run_floor(binding, epoch):
     """The worker, before it reads any context for a RUN, says how new the account's newest erased memory action was. The
-    writer of the RUN's rows (PgSink._insert, a later change) drops rows of a RUN older than an erasure that happened
-    since. Returns True when the floor is kept, False for an unusable epoch (the caller must then `block_run`). A RUN seen
-    twice keeps the EARLIER floor: an erasure between the two reads must still count against its older rows."""
+    writer of the RUN's rows (PgSink._insert) drops rows of a RUN older than an erasure that happened since. Returns True
+    when the floor is kept, False for an unusable epoch (the caller must then `block_run`). A RUN seen twice keeps the
+    EARLIER floor: an erasure between the two reads must still count against its older rows."""
     if type(epoch) is not int or epoch < 0:
         return False
     with _lock:
         earlier = _FLOORS.pop(binding.run_id, None)
+        if _FLOOR_SCOPES.get(binding.run_id) != binding.scope:
+            earlier = None      # a run id of another account is not this run
         _FLOORS[binding.run_id] = epoch if earlier is None else min(earlier, epoch)
+        _FLOOR_SCOPES[binding.run_id] = binding.scope
         while len(_FLOORS) > _FLOORS_MAX:
+            _FLOOR_SCOPES.pop(next(iter(_FLOORS)), None)
             _FLOORS.pop(next(iter(_FLOORS)))
     return True
 
 
-_BLOCKED = {}     # run_id -> reason code: the RUN writes no trace rows at all (#2731, fail closed), bounded
+_BLOCKED = {}     # (account, run_id) -> reason code: the RUN writes no trace rows at all (#2731, fail closed), bounded
 
 
 def block_run(binding, code):
     """The floor of this RUN could not be read. Without it an old trace row could outlive an erasure, so this RUN records
     nothing: `begin` and `record` return as if the account were not traced. Only the reason code is logged, never content."""
     with _lock:
-        _BLOCKED.pop(binding.run_id, None)
-        _BLOCKED[binding.run_id] = code
+        _BLOCKED.pop((binding.scope, binding.run_id), None)
+        _BLOCKED[(binding.scope, binding.run_id)] = code
         while len(_BLOCKED) > _FLOORS_MAX:
             _BLOCKED.pop(next(iter(_BLOCKED)))
     _audit.warning('LIO_TRACE_RUN_BLOCKED run_id=%s code=%s', binding.run_id, code)
 
 
-def run_blocked(run_id):
-    return run_id in _BLOCKED
+def run_blocked(run_id, scope):
+    return (scope, run_id) in _BLOCKED
 
 
-def floor_of(run_id):
+def floor_of(run_id, scope=None):
+    """The floor noted for this RUN; with `scope`, only if it was noted for that account."""
+    if scope is not None and _FLOOR_SCOPES.get(run_id) != scope:
+        return None
     return _FLOORS.get(run_id)
 
 
@@ -175,7 +183,7 @@ def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
     the usage journal.
     """
     try:
-        if _installed is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id):
+        if _installed is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id, binding.scope):
             return None
         if attempt_id is None and step is not None:
             attempt_id = step.command.attempt_id
@@ -242,6 +250,7 @@ def _finish(call, status):
             scope=call.scope, run_id=call.run_id, conversation_id=call.conversation_id, message_id=call.message_id,
             chain=chain_of(call.name), kind=call.kind, name=call.name, attempt_id=call.attempt_id, status=status,
             started_at=call.started_at, duration_ms=min(int((time.monotonic() - call.started) * 1000), 3600000),
+            floor=floor_of(call.run_id, call.scope),
             input=call.raw, output=output if output else None, usage=dict(call.usage),
             meta=dict(input_bytes=len(call.raw), input_sha256=hashlib.sha256(call.raw).hexdigest(),
                       output_chars=len(output), chunks=len(call.chunks), first_chunk_ms=call.first_chunk_ms)))
@@ -259,12 +268,13 @@ def record(binding, kind, name, *, input=None, output=None, status='ok', meta=No
     """
     try:
         current = _installed
-        if current is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id):
+        if current is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id, binding.scope):
             return
         current[0].submit(dict(
             scope=binding.scope, run_id=binding.run_id, conversation_id=binding.conversation_id,
             message_id=binding.message_id, chain=chain_of(name), kind=kind, name=name, attempt_id=None,
             status=status, started_at=time.time(), duration_ms=None, input=input, output=output,
+            floor=floor_of(binding.run_id, binding.scope),
             meta=dict(meta or {}), usage=dict(usage or {})))
     except Exception as error:
         _warn_once('LIO_TRACE_RECORD_FAILED', reason=type(error).__name__)
@@ -299,6 +309,9 @@ def _prepare(item):
 INSERT = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,'
           'started_at,duration_ms,input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) '
           'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
+LOCK_WAIT = "SET LOCAL lock_timeout='5s'"
+LOCK_MEMORY_SCOPE = 'SELECT 1 FROM cj_memory_scope WHERE scope=%s FOR SHARE'
+NEWEST_ERASURE = "SELECT COALESCE(MAX(scope_epoch),0) FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='action'"
 # The runtime role holds no DELETE: purge and erasure blank the content; the database stamps erased_at.
 BLANK = "UPDATE cj_lio_turn_trace SET input='{}',output=NULL,meta='{}' WHERE erased_at IS NULL AND "
 PURGE = (BLANK + 'id IN (SELECT id FROM cj_lio_turn_trace WHERE erased_at IS NULL AND expires_at<clock_timestamp() '
@@ -320,7 +333,7 @@ class PgSink:
         self.database, self.batch, self.clock = database, batch, clock
         self.purge_scope, self.max_bytes = purge_scope, max_bytes
         self.queue = queue.Queue(maxsize=capacity)
-        self.dropped = self.written = self.failed = 0
+        self.dropped = self.written = self.failed = self.stale = 0
         self.queued_bytes = 0
         self._bytes_lock = threading.Lock()
         self._thread = None
@@ -406,27 +419,45 @@ class PgSink:
         for item in items:
             by_scope.setdefault(item['scope'], []).append(item)
         for scope, group in by_scope.items():
-            rows = []
+            rows, floors = [], []
             for item in group:
                 try:
                     rows.append(_prepare(item))
+                    floors.append(item.get('floor'))
                 except Exception as error:
                     self._failed(error, 1)
-            if not self._insert(scope, rows) and len(rows) > 1:
-                for row in rows:            # one bad row must not take the rest of the batch with it
-                    self._insert(scope, [row])
+            if not self._insert(scope, rows, floors) and len(rows) > 1:
+                for row, floor in zip(rows, floors):    # one bad row must not take the rest of the batch with it
+                    self._insert(scope, [row], [floor])
 
-    def _insert(self, scope, rows):
+    def _insert(self, scope, rows, floors=None):
+        """Write rows of one account. A row whose RUN began (floor) before a memory erasure action of this account
+        is dropped (#2731): its content may carry the erased item. The check takes the memory-scope row FOR SHARE
+        first, so an erasure either committed before it (seen, row dropped) or waits for this write (and the row
+        then goes through the erasure's own blanking). A row without a floor is written as before."""
         if not rows:
             return True
+        floors = floors if floors is not None else [None] * len(rows)
         try:
             with self.database.connect(scope) as connection, connection.cursor() as cursor:
-                cursor.executemany(INSERT, rows)
+                keep = rows
+                if any(floor is not None for floor in floors):
+                    cursor.execute(LOCK_WAIT)        # a stuck erasure fails this write (closed), not the queue forever
+                    cursor.execute(LOCK_MEMORY_SCOPE, (scope,))
+                    cursor.fetchone()                # no scope row: nothing was ever erased; the read below still runs
+                    cursor.execute(NEWEST_ERASURE, (hashlib.sha256(scope.encode()).hexdigest(),))
+                    newest = cursor.fetchone()[0]
+                    keep = [row for row, floor in zip(rows, floors) if floor is None or floor >= newest]
+                if keep:
+                    cursor.executemany(INSERT, keep)
         except Exception as error:
             if len(rows) == 1:
                 self._failed(error, 1)
             return False
-        self.written += len(rows)
+        self.written += len(keep)
+        if len(keep) != len(rows):
+            self.stale += len(rows) - len(keep)
+            _audit.warning('LIO_TRACE_STALE_DROPPED rows=%d', len(rows) - len(keep))
         return True
 
     def _failed(self, error, count):

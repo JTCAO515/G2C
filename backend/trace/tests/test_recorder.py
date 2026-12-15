@@ -337,3 +337,102 @@ def test_token_counts_go_to_their_columns_and_bad_values_are_dropped(sink, monke
                                'reasoning_tokens': 40}
     assert recorder._prepare(traced)[11:15] == (1200, 80, 1024, 40)
     assert recorder._prepare(note)[11:15] == (None, None, None, None)
+
+
+# --- #2731: rows of a RUN that began before a memory erasure are dropped ---------------------------------------------
+
+class GuardedConnection(Connection):
+    """Answers the two guard queries: `has_scope` (the memory-scope row exists) and `newest` (newest erasure epoch)."""
+    def __init__(self, log, *, has_scope=True, newest=0, fail_guard=False):
+        super().__init__(log)
+        self.has_scope, self.newest, self.fail_guard, self.last = has_scope, newest, fail_guard, None
+
+    def execute(self, sql, parameters=None):
+        if sql == recorder.LOCK_WAIT:
+            return self
+        self.log.append(('guard', sql, parameters))
+        if self.fail_guard:
+            raise OSError('guard unavailable')
+        self.last = sql
+        return self
+
+    def fetchone(self):
+        if self.last == recorder.LOCK_MEMORY_SCOPE:
+            return (1,) if self.has_scope else None
+        return (self.newest,)
+
+
+class GuardedDatabase:
+    def __init__(self, **kwargs):
+        self.log, self.kwargs = [], kwargs
+
+    def connect(self, scope):
+        return GuardedConnection(self.log, **self.kwargs)
+
+
+def written(db):
+    return [row for entry in db.log if entry[0] == 'rows' for row in entry[1]]
+
+
+def test_a_floor_is_kept_per_account_and_travels_with_every_queued_row(sink, monkeypatch):
+    on(monkeypatch)
+    cj_trace.run_floor(BINDING, 4)
+    assert cj_trace.floor_of('run-1') == 4 and cj_trace.floor_of('run-1', SCOPE) == 4
+    assert cj_trace.floor_of('run-1', OTHER) is None                   # a run id is only unique within an account
+    call = cj_trace.begin(BINDING, kind='model', name='model.answer', raw=b'{}')
+    list(cj_trace.observe(call, iter(['ok'])))
+    cj_trace.record(BINDING, 'note', 'harness.context', input={})
+    assert [item['floor'] for item in sink.items] == [4, 4]
+    cj_trace.record(SimpleNamespace(**dict(vars(BINDING), run_id='run-no-floor')), 'note', 'harness.context', input={})
+    assert sink.items[-1]['floor'] is None
+
+
+def test_rows_older_than_an_erasure_are_dropped_and_counted(caplog):
+    db = GuardedDatabase(newest=3)
+    sink = cj_trace.PgSink(db)
+    with caplog.at_level(logging.WARNING, logger='cj_usage.audit'):
+        sink.write([item(name='old', floor=2), item(name='same', floor=3), item(name='newer', floor=5),
+                    item(name='plain')])
+    assert [row[6] for row in written(db)] == ['same', 'newer', 'plain']
+    assert (sink.written, sink.stale, sink.failed) == (3, 1, 0)
+    assert any('LIO_TRACE_STALE_DROPPED rows=1' in r.getMessage() for r in caplog.records)
+    shared = [entry for entry in db.log if entry[0] == 'guard']
+    assert shared[0][1] == recorder.LOCK_MEMORY_SCOPE and shared[0][2] == (SCOPE,)   # the lock comes first
+    assert shared[1][1] == recorder.NEWEST_ERASURE and len(shared[1][2][0]) == 64
+    assert 'FOR SHARE' in recorder.LOCK_MEMORY_SCOPE
+
+
+def test_a_batch_without_any_floor_asks_nothing_and_a_missing_scope_row_checks_nothing():
+    db = GuardedDatabase()
+    sink = cj_trace.PgSink(db)
+    sink.write([item(), item(name='b')])
+    assert not [entry for entry in db.log if entry[0] == 'guard'] and sink.stale == 0
+    db = GuardedDatabase(has_scope=False, newest=9)
+    sink = cj_trace.PgSink(db)
+    sink.write([item(floor=1)])
+    assert written(db) == [] and sink.stale == 1          # the newest epoch is read whether or not a scope row exists
+
+
+def test_a_retried_row_keeps_its_floor():
+    class FailsOnce(GuardedDatabase):
+        calls = 0
+
+        def connect(self, scope):
+            connection = super().connect(scope)
+            FailsOnce.calls += 1
+            if FailsOnce.calls == 1:
+                connection.executemany = lambda sql, rows: (_ for _ in ()).throw(OSError('batch refused'))
+            return connection
+    db = FailsOnce(newest=3)
+    sink = cj_trace.PgSink(db)
+    sink.write([item(name='old', floor=1), item(name='new', floor=3)])
+    assert [row[6] for row in written(db)] == ['new'] and sink.stale == 1
+
+
+def test_a_failing_guard_writes_nothing_and_counts_a_failure(caplog):
+    db = GuardedDatabase(fail_guard=True)
+    sink = cj_trace.PgSink(db)
+    with caplog.at_level(logging.WARNING, logger='cj_usage.audit'):
+        sink.write([item(floor=1)])
+    assert written(db) == [] and (sink.written, sink.failed) == (0, 1)
+    assert any('LIO_TRACE_WRITE_FAILED reason=OSError' in r.getMessage() for r in caplog.records)
