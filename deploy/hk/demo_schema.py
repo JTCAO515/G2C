@@ -569,7 +569,10 @@ if __name__=='__main__':
                 db.execute('SET TRANSACTION READ ONLY')
                 counts=rollback_step_rows(db,single[1])
             for version,tables in counts.items():
-                print(f'PASS {len(tables)} table(s) dropped by migration {version} hold no rows (columns are its down guard)')
+                retained=[name for name,_ in ROLLBACK_RETAINED.get(version,())]
+                dropped=len(tables)-len(retained)
+                print(f'PASS {dropped} table(s) dropped by migration {version} hold no rows (columns are its down guard)'
+                      +(f'; no row its down refuses in {", ".join(retained)}' if retained else ''))
         elif single is not None and single[0]=='resume-schema':
             resume_schema(control,Path('/backups'),target=single[1])
             print(f'PASS original HK schema{single[1]} backup resumed')

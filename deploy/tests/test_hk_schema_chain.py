@@ -273,6 +273,24 @@ def test_0071_fill_is_checked_row_by_row_and_as_counts():
         compile(module[name], name, 'exec')
 
 
+def test_0071_subject_check_runs_before_the_stop():
+    """New (Opus P2 on #3291): 0071 validates cj_memory_subject on every existing row. MEMORY_FROM counts the rows it
+    would refuse with the migration's own condition; memory_fill refuses any, at preflight and after the worker stops."""
+    module = program_module()
+    migration = re.sub(r'\s+', ' ', (ROOT / 'backend/migrations/0071_memory_model.sql').read_text())
+    assert f"ADD CONSTRAINT cj_memory_subject CHECK({module['MEMORY_SUBJECT']})" in migration
+    assert repr('SELECT count(*) FROM public.cj_memory_item WHERE (' + module['MEMORY_SUBJECT'] + ') IS NOT TRUE') \
+        in module['MEMORY_FROM']
+    fill = module['memory_fill']
+    for bad in (1, 45):
+        with pytest.raises(ValueError, match='memory subject 0071 refuses'):
+            fill({'kinds': {'preference|active': 45}, 'origins': 54, 'bad_subjects': bad})
+    assert fill({'kinds': {'preference|active': 45}, 'origins': 54, 'bad_subjects': 0}) == {
+        'provenance': {'stated': 45}, 'origin_kind': {'job': 54}}
+    preflight = PROGRAM[PROGRAM.index('expected=json.loads(run(gate'):PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
+    assert "memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));memory_fill(memory)" in preflight
+
+
 def test_release_program_is_the_67_to_71_chain():
     module = program_module()
     assert (module['FROM'], module['TARGET']) == (67, 71)

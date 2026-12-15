@@ -449,8 +449,14 @@ MIGRATION_SHA256={
 # the same mapping as ADDED_COLUMNS); every history origin must have become a 'job' origin. On HK 12-15: 45 items, all
 # preference -> {'stated': 45}; 54 origins -> {'job': 54}. Any other distribution refuses before the selectors move.
 MEMORY_PROVENANCE={'preference':'stated','fact':'stated','experience':'stated'}
+# 0071 also validates its new cj_memory_subject CHECK against every existing row; 67 only requires a non-empty subject
+# (the contract allows e.g. companion:alice). Read before anything stops and again after the worker stops: an item
+# 0071 would refuse fails the upgrade inside the stop (Opus P2 on #3291). HK 12-15: 45 rows, all 'self'.
+MEMORY_SUBJECT=("subject IN ('self','party') OR "
+                "subject ~ '^companion:(spouse|partner|child|parent|grandparent|sibling|friend|colleague|other)$'")
 def memory_fill(before):
-    """The provenance and origin_kind counts 0071 must leave, from the FROM counts."""
+    """The provenance and origin_kind counts 0071 must leave, from the FROM counts. Refuses a subject 0071 rejects."""
+    if before.get('bad_subjects',0)!=0:raise ValueError('memory subject 0071 refuses')
     provenance={}
     for key,count in before['kinds'].items():
         kind,status=key.split('|')
@@ -463,7 +469,8 @@ MEMORY_FROM=PREFIX+(
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  print(json.dumps(dict(kinds={k+'|'+s:n for k,s,n in db.execute(\"SELECT coalesce(convert_from(original_input,'UTF8')::jsonb->>'kind',''),status,count(*) FROM public.cj_memory_item GROUP BY 1,2\").fetchall()},"
-    "origins=db.execute('SELECT count(*) FROM public.cj_memory_history_origin').fetchone()[0]),sort_keys=True))")
+    "origins=db.execute('SELECT count(*) FROM public.cj_memory_history_origin').fetchone()[0],"
+    "bad_subjects=db.execute("+repr('SELECT count(*) FROM public.cj_memory_item WHERE ('+MEMORY_SUBJECT+') IS NOT TRUE')+").fetchone()[0]),sort_keys=True))")
 MEMORY_AT_TARGET=PREFIX+(
     "import migrate\n"
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
