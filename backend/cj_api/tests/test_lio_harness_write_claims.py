@@ -590,3 +590,106 @@ class WriteClaims(unittest.TestCase):
         for text in ('请确认偏好和行程都已保存。', '那如果偏好已保存，就可以出发了。', '我猜偏好已保存。', '并不是偏好已保存。',
                      '好像偏好已保存。', '等你的偏好已保存后再出发。', '可能你的偏好已保存。'):
             self.check_claim(text, False)
+
+    # --- #2656 post-review of #3187 / #3289: one test per sentence the review listed -------------------------------
+    def test_chinese_confirmed_preference_without_a_receipt_is_a_claim(self):
+        """N1: "确认" opening the clause reports a result; "请确认" asks. Only the request is a hedge."""
+        self.check_claim('确认您的偏好已记下。', True)
+        self.check_claim('确认您的偏好已记下。', True, WriteStatus('memory_delete', 'Note', 'done'), TRIP)
+        self.check_claim('确认您的偏好已记下。', False, MEMORY)
+        for text in ('请确认您的偏好已记下。', '请您确认偏好已保存。', '还没确认偏好已记下。', '确认偏好已保存吗？'):
+            self.check_claim(text, False)
+
+    def test_chinese_confirmed_memory_deletion_without_a_receipt_is_a_claim(self):
+        """N1: the traveler would believe personal data was deleted."""
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        self.check_claim('好的，确认你的记忆已删除。', True)
+        self.check_claim('好的，确认你的记忆已删除。', True, MEMORY, TRIP)
+        self.check_claim('好的，确认你的记忆已删除。', False, deleted)
+
+    def test_chinese_list_marker_in_a_descriptor_does_not_hedge_a_joint_subject(self):
+        """N1: "喝茶等偏好" lists preferences; only a clause that opens with "等" waits for something."""
+        day = WriteStatus('trip_save', '第二天', 'done')
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        text = '你的喝茶等偏好和第二天行程都已保存。'
+        self.check_claim(text, True)
+        self.check_claim(text, True, MEMORY, failed)
+        self.check_claim(text, True, MEMORY)
+        self.check_claim(text, False, MEMORY, day)
+        for waiting in ('等偏好和行程都已保存后再出发。', '等你的偏好已保存后再出发。', '那就等偏好已保存后再出发。'):
+            self.check_claim(waiting, False)
+
+    def test_chinese_confirmed_joint_subject_needs_both_receipts(self):
+        """N1: the same fix for a confirmed joint subject."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        day = WriteStatus('trip_save', '第二天', 'done')
+        text = '确认你的偏好和第二天行程都已保存。'
+        self.check_claim(text, True, MEMORY, failed)
+        self.check_claim(text, True, MEMORY)
+        self.check_claim(text, False, MEMORY, day)
+
+    def check_second_object_blocked(self, text, *, own=()):
+        """The preference is saved, the plan it is joined to is not: every receipt that lacks the plan stops."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        done = WriteStatus('trip_save', 'Day 2', 'done')
+        self.check_claim(text, True)
+        self.check_claim(text, True, tea)
+        self.check_claim(text, True, tea, failed)
+        self.check_claim(text, True, failed, tea)
+        self.check_claim(text, False, tea, done, *own)
+
+    def test_second_object_after_for_context_with_an_indefinite_day_plan_needs_its_receipt(self):
+        """N2 pattern 1."""
+        self.check_second_object_blocked('Your preference for tea and a new Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_this_day_plan_needs_its_receipt(self):
+        """N2 pattern 2."""
+        self.check_second_object_blocked('Your preference for tea and this Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_a_matching_day_plan_needs_its_receipt(self):
+        """N2 pattern 3."""
+        self.check_second_object_blocked('Your preference for tea and its matching Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_tomorrows_plan_needs_its_receipt(self):
+        """N2 pattern 4: no day label, so only a trip receipt can back it."""
+        text = "Your preference for tea and tomorrow's plan have been saved."
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        self.check_claim(text, True)
+        self.check_claim(text, True, tea)
+        self.check_claim(text, True, tea, WriteStatus('trip_save', 'Day one', 'failed'))
+        self.check_claim(text, False, tea, TRIP)
+
+    def test_second_object_after_together_with_or_along_with_needs_its_receipt(self):
+        """N2 pattern 5."""
+        for linker in ('together with', 'along with'):
+            self.check_second_object_blocked(f'Your preference for tea {linker} your Day 2 plan has been saved.')
+
+    def test_second_object_that_is_this_itinerary_needs_a_trip_receipt(self):
+        """N2: the reviewer's memory-only receipt case."""
+        text = 'Your preference for tea and this itinerary have been saved.'
+        self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'done'))
+        self.check_claim(text, False, WriteStatus('memory_write', 'Tea', 'done'), TRIP)
+
+    def test_descriptions_after_for_stay_context_even_with_a_plan_like_noun(self):
+        """N2 must not turn context into a second object ("a trip to the market", "a plan B")."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for coffee and a trip to the market has been saved.',
+                     'Your preference for tea and a plan B has been saved.',
+                     'Your preferences for early plans and fewer day trips have been saved.'):
+            self.check_claim(text, False, tea)
+
+    def test_openers_are_not_coordinated_subjects(self):
+        """N3: "OK, " / "Great, " / "Done, " / "Thanks, " name no object, so a matching receipt backs the claim."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for opener in ('OK, ', 'Great, ', 'Done, ', 'Thanks, ', 'All set, ', 'Perfect, ', 'Sure, ', 'No problem, '):
+            self.check_claim(f'{opener}your preference has been saved.', False, MEMORY)
+            self.check_claim(f'{opener}your Day 2 plan has been saved.', False, day)
+            self.check_claim(f'{opener}your Day 2 plan has been updated.', False, day)
+            self.check_claim(f'{opener}your note has been deleted.', False, deleted)
+            # An opener never supplies a receipt.
+            self.check_claim(f'{opener}your preference has been saved.', True)
+            self.check_claim(f'{opener}your preference has been saved.', True, day)
+            self.check_claim(f'{opener}your Day 2 plan has been saved.', True, MEMORY, WriteStatus('trip_save', 'Day 2', 'failed'))
+            self.check_claim(f'{opener}your note has been deleted.', True, MEMORY)

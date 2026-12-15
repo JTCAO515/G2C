@@ -483,6 +483,35 @@ class PlanningConsult(unittest.TestCase):
                      'Can I visit the free Machine Museum in place of the zoo?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_and_then_is_one_connective_and_payment_forms_keep_their_alternatives(self):
+        """#2807 post-review of #3222: "and then" left an empty clause, and "or by card" / "on board" lost their parts.
+        Every ride joined by any connective to a payment or baggage condition answers, as it did before #3222; the
+        same connectives with another journey or a visit stay in the plan."""
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        rides = ('take the bus', 'take the metro', 'take the subway', 'take the train', 'take a taxi')
+        joins = (' and ', ' and then ', ' then ', ' or ')
+        conditions = ('pay cash', 'pay by card', 'pay with cash', 'pay with my phone', 'pay in cash', 'pay by cash',
+                      'pay with alipay', 'pay with wechat', 'use alipay', 'use cash', 'use my card', 'bring luggage',
+                      'bring my luggage', 'take my luggage', 'take luggage',
+                      'pay the fare in cash', 'pay on board', 'pay with my phone or cash', 'pay in cash or by card',
+                      'pay for the ticket with cash', 'pay by card or cash', 'pay with a foreign card',
+                      'pay for my ticket on board', 'pay the fare with my phone')
+        missed = [f'Can I {ride}{join}{condition}?' for ride, join, condition in itertools.product(rides, joins, conditions)
+                  if not plain_fact_question(f'Can I {ride}{join}{condition}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and then take a taxi?', 'Can I take the bus and then take the metro?',
+                     'Can I take the bus and then go to the zoo?', 'Can I take the bus and then visit the zoo?',
+                     'Can I take the bus then pay a visit to the zoo?', 'Can I take the bus and then pay a visit?',
+                     'Can I take the bus and then pay for the train?', 'Can I take a taxi and then pay for the metro?',
+                     'Can I take the bus but then pay the guide?', 'Can I take the bus and then pay the hotel?',
+                     'Can I take the bus and then move the zoo to Day 2?',
+                     'Can I take the bus and then skip the Great Wall?',
+                     'Can I take the bus and then pay with cash and skip the zoo?',
+                     'Can I take the bus and then pay with my phone or visit the zoo?',
+                     'Can I take the bus or pay in cash or visit a museum in place of the zoo?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

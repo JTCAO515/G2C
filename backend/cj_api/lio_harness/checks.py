@@ -259,6 +259,13 @@ _NON_ASSERTION = re.compile(r'没有|没能|尚未|未曾|不曾|无需|准备|�
 _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 
 
+# After "for", a coordinated phrase that names a plan of its own is a second object even without "your"/"the": a plan
+# with a day label ("a new Day 2 plan") or one pointed at ("this itinerary", "tomorrow's plan"). "a trip to the market"
+# and "a plan B" stay context.
+_ATTACHED_PLAN = re.compile(
+    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's)\s+(?:[\w'-]+\s+){{0,3}}?(?:{_EN_DAY}\s+)?"
+    rf'(?:plans?|itinerar(?:y|ies)|trips?|schedules?)\b|'
+    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,3}}?{_EN_DAY}\s+(?:plan|itinerary)\b)", _I)
 _ATTRIBUTIVE = re.compile(r'\b(?:your|the|my|a|an)\s+(?:(?:previously|newly|new|latest|recently)\s+)*$', _I)
 
 
@@ -268,9 +275,11 @@ def _split_context(target):
     context = _CONTEXT.search(target)
     if not context:
         return target, ''
-    parts = re.split(_EN_JOIN, target[context.end():], flags=_I)
-    # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject.
-    later = [part for part in parts[1:] if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I)]
+    parts = re.split(rf'{_EN_JOIN}|\s+(?:together|along)\s+with\s+', target[context.end():], flags=_I)
+    # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject. A part that is
+    # plainly a plan or itinerary of its own ("a new Day 2 plan", "this itinerary", "tomorrow's plan") is never context.
+    later = [part for part in parts[1:]
+             if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I) or _ATTACHED_PLAN.match(part.strip())]
     return target[:context.start()], ' '.join(later)
 
 
@@ -364,6 +373,9 @@ def _joined_prefix(sentence, start):
     if finite and (not relative or re.fullmatch(r'looks?|sounds?|seems?', finite[0], _I)):
         return ''
     if len(prefix) <= 160 and re.search(rf'{_EN_JOIN}(?:[\w-]+\s+){{0,6}}$', prefix, _I):
+        # An opener joined by a comma alone ("OK, ", "Great, ", "No problem, ") names no object and joins nothing.
+        if not (_OBJECT.search(prefix) or _DAY.search(prefix) or re.search(r'\b(?:and|plus|as well as)\b|&', prefix, _I)):
+            return ''
         return prefix
     return ''
 
@@ -374,8 +386,14 @@ def _joined_prefix(sentence, start):
 # "我猜偏好"). Words that merely sit inside a descriptor or an object ("不是很辣的偏好", "好像很辣的偏好", "只要清淡的偏好",
 # "把你不是很辣的偏好") are not followed by the subject, so they never hide a claim.
 _ZH_HEDGE = re.compile(
-    r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|等|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
-    r'不要以为|别以为|以为|我猜|好像|未必|确认|还没|没有?|未|能否|是否)'
+    r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
+    r'不要以为|别以为|以为|我猜|好像|未必|还没|没有?|未|能否|是否|'
+    # "等" waits for something only when it opens the clause ("等偏好已保存后再出发"); inside a descriptor it is a list
+    # marker ("喝茶等偏好"). "确认" is an instruction only after a request word ("请确认偏好已保存"); a clause that
+    # opens with it ("确认您的偏好已记下") reports a result and is a claim like any other.
+    r'(?:^|(?<=[那就再先请要得但而且并还只才]))等|'
+    r'(?:请|麻烦|劳烦)(?:你|您)?(?:再|先|务必|自行)?确认|'
+    r'(?:可以|能够?|可|想|来|要|得|需要|必须|应当?|记得|务必|先|再|自行|去)(?:你|您)?(?:再|先|务必|自行)?确认)'
     r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
 
 
@@ -389,7 +407,9 @@ def _unbacked(sentence, done, trip_labels):
             # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
             # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
-            if noun and _ZH_HEDGE.search(match[0][:noun.end() + 1]):
+            # The match may open after the request word ("请" before "确认您的偏好"), so read the clause tail with it.
+            lead = before[-4:]
+            if noun and _ZH_HEDGE.search((lead + match[0])[:len(lead) + noun.end() + 1]):
                 continue
             target = match[0]
             if match['qualified']:

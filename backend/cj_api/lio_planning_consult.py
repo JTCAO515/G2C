@@ -125,7 +125,8 @@ _VISIT_EDIT = re.compile(
 _VISIT_TIME_EDIT = re.compile(r'(?:参观|游览|到访|入园|游玩)时间[^？?。！!，,]{0,6}(?:改在|改到|调到|调整到|推后|提前|换到)')
 # Replacing where to eat or stay is a change to the plan, even next to a price question.
 _SWAP_PLACE = re.compile(r'(?:换|改)(?:成|到|去)?(?:这家|那家|另一家|别的|其他|个)?(?:餐厅|饭店|酒店|宾馆|景点|地方)')
-_JOIN = re.compile(r'\b(?:and|or|but|then)\b|另外|并且|以及', re.I)
+# "and then" is one connective: split on "and" and "then" apart and an empty clause is left between them.
+_JOIN = re.compile(r'\b(?:and then|and|or|but|then)\b|另外|并且|以及', re.I)
 
 # Parse complete service questions, not isolated words such as "direct",
 # "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
@@ -141,8 +142,12 @@ _TRAVEL_ACTION = re.compile(
 # another ride, so require their object to identify payment or baggage.
 # Paying only names how, or for which fare. "Pay a visit", "pay for the train" start another journey.
 _PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card)'
-_PAY_PHRASE = (rf'pay (?:(?:(?:by|in|with|using) )?{_PAY_HOW}(?: (?:/|or|and) {_PAY_HOW})*|'
-               r'for (?:my |the |a )?(?:ticket|fare|luggage|bags?)(?: on board)?)'
+_PAY_PREP = r'(?:by|in|with|using)'
+# "cash or by card", "my phone or cash": each alternative may carry its own preposition.
+_PAY_HOWS = rf'{_PAY_HOW}(?: (?:/|or|and) (?:{_PAY_PREP} )?{_PAY_HOW})*'
+_PAY_PHRASE = (rf'pay (?:(?:{_PAY_PREP} )?{_PAY_HOWS}|'
+               rf'(?:for )?(?:(?:my|the|a) )?(?:ticket|fare|luggage|bags?)(?: {_PAY_PREP} {_PAY_HOWS})?(?: on board)?|'
+               r'on board)'
                r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?')
 _RIDE_CONDITION = re.compile(
     rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'
@@ -159,7 +164,7 @@ _CHANNEL_ACT = re.compile(
     r'(?:the )?(?:app|website|phone)|(?:using|buying|booking|ordering|getting|reserving|paying)'
     r'(?: (?:it|them|tickets?|the tickets?|the app|the website|my phone))?'
     r'(?: (?:online|by phone|on the app|in the app|on the website|at the (?:window|counter|machine|office)))?', re.I)
-_PAY_OR = re.compile(rf'\b({_EN_PAYMENT})\s+(?:or|and)\s+(?={_EN_PAYMENT}\b)', re.I)
+_PAY_OR = re.compile(rf'\b({_PAY_HOW})\s+(?:or|and)\s+(?=(?:{_PAY_PREP} )?{_PAY_HOW}\b)', re.I)
 _VENUE = re.compile(r'(?:景点|景区|公园|博物馆|餐厅|\b(?:museum|park|zoo|restaurant|attraction))$', re.I)
 
 
@@ -167,7 +172,7 @@ def _changes_visit(part):
     if _VISIT_TIME_EDIT.search(part) or _SWAP_PLACE.search(part):
         return True
     part = _PAY_OR.sub(r'\1 / ', part)  # "pay by card or cash" is one question about paying
-    actions = [action.strip() for action in _JOIN.split(part)]
+    actions = [action.strip() for action in _JOIN.split(part) if action.strip()]
     for index, action in enumerate(actions):
         if _VISIT_EDIT.search(action):
             return True
