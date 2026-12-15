@@ -453,12 +453,12 @@ _ZH_EXEMPT = re.compile(
 # A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
 # Fail closed: it needs a receipt of the kind the verb names, unless its clause is a request, question or denial.
 _COMPLETED = (
-    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?:都|均)?被我?(?:{_ZH_SAVE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?<!够)(?<!可)(?<!才)(?<!当)(?<!许)(?:都|均)?被我?(?:{_ZH_SAVE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
                 rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?:都|均)?被我?(?:{_ZH_EDIT})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?<!够)(?<!可)(?<!才)(?<!当)(?<!许)(?:都|均)?被我?(?:{_ZH_EDIT})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
                 rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?:都|均)?被我?(?:{_ZH_NOTE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?:都|均)?被我?(?:{_ZH_DELETE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?<!够)(?<!可)(?<!才)(?<!当)(?<!许)(?:都|均)?被我?(?:{_ZH_NOTE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|(?<!没有)(?<!没)(?<!未)(?<!未曾)(?<!不曾)(?<!并未)(?<!尚未)(?<!会)(?<!将)(?<!能)(?<!可以)(?<!需要)(?<!可能)(?<!应该)(?<!正在)(?<!即将)(?<!不)(?<!无法)(?<!要)(?<!须)(?<!得)(?<!想)(?<!再)(?<!够)(?<!可)(?<!才)(?<!当)(?<!许)(?:都|均)?被我?(?:{_ZH_DELETE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
                 rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:deleted|removed|erased)\b', _I), ('memory_delete',)),
 )
 
@@ -554,14 +554,14 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
 
 
 _SUBJECT_JOIN = r'\s*(?:和|及|与|、|以及|还有|并且|跟|同|加上|连同|/|&|，|,)\s*'
-_HEAD_ITEM = rf'(?:{_ZH_ONE}|(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?(?:行程|计划|安排)?)'
-_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?|(?:{_HEAD_ITEM}{_SUBJECT_JOIN})+)$', _I)
+_HEAD_ITEM = rf'(?:{_ZH_ONE}|(?:你的|您的)?\s*{_EN_DAY}[\s·]*(?:的[\s·]*)?(?:行程|计划|安排)?)'
+_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}[\s·]*(?:的[\s·]*)?|(?:{_HEAD_ITEM}{_SUBJECT_JOIN})+)$', _I)
 
 
 def _with_subjects_before(sentence, lead_in, start):
     """The lead-in of a marker, with the subject list that stands in front of it ("偏好、你的Day 3行程都已保存")."""
     head = _SUBJECTS_BEFORE.search(sentence[:start - len(lead_in)])
-    return (head[0] if head else '') + lead_in
+    return (head[0] if head and not _ANY_DONE.search(head[0]) else '') + lead_in
 
 
 # A bare "计划/安排/行程" that is the whole subject of the clause is the traveler's own ("**计划已更新**"); one inside a
@@ -596,6 +596,8 @@ def _unbacked(sentence, done, trip_labels):
             # The pattern may start at the second subject ("你的偏好" in "行程和你的偏好都已保存") when the first one
             # follows a character the clause start does not know ("**", "1、", "（", an emoji). Take them in.
             head = _SUBJECTS_BEFORE.search(sentence[:match.start()])
+            if head and _ANY_DONE.search(head[0]):
+                head = None  # "已删除你的偏好，行程也已更新": the first clause is a write of its own, not a subject
             start = match.start() - (len(head[0]) if head else 0)
             text = sentence[start:match.end()]
             before = _lead_in(sentence, start)
@@ -646,6 +648,9 @@ _LIST_MARKER = re.compile(r'^\s*(?:[-+*•·]\s+|\d+[.)、）]\s*|[一二三四�
 
 
 _CJK_CHAR = r'[\u4e00-\u9fff]'
+# Only these are tags; "<RMB 300", "<a few minutes" and "x<y 你的行程已保存 z>w" are comparisons and prose.
+_HTML_TAGS = ('b|i|u|s|em|strong|p|br|hr|li|ul|ol|span|div|a|h[1-6]|code|pre|blockquote|del|ins|mark|small|sub|sup|table|tr|td|th|'
+              'thead|tbody|font|center|img|sup')
 
 
 def normalise_markup(text):
@@ -653,19 +658,19 @@ def normalise_markup(text):
     symbols and zero-width characters go. Only formatting is removed, never a word, so nothing becomes excused.
     Next to Chinese text the dressing leaves no gap ("已**保存**" is "已保存"); between Latin words an emoji or symbol stays a
     separator ("·"), so "Please check 👍 your trip is saved." is still not "Please check your trip is saved."."""
-    text = re.sub(r'</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>', '\x01', text)
+    text = re.sub(rf'</?(?:{_HTML_TAGS})(?:\s+[\w:-]+(?:=(?:"[^"<>]*"|\'[^\'<>]*\'|[\w.#%-]+))?)*\s*/?>', '\x01', text, flags=re.I)
     text = ''.join('\x01' if char == '`' else '\x00' if unicodedata.category(char) in ('So', 'Sk')
                    else '\x01' if unicodedata.category(char) in ('Cf', 'Cc') and char not in '\t\n'
                    else char for char in text)
     text = re.sub(r'[*_]+', '\x01', text)
     # Dressing between two Chinese characters, or touching one, vanishes; elsewhere it is a space or a separator.
-    text = re.sub(rf'(?<={_CJK_CHAR})[\x00\x01]+(?={_CJK_CHAR})', '', text)
     text = re.sub(rf'(?<={_CJK_CHAR})\x01+|\x01+(?={_CJK_CHAR})', '', text)
     text = text.replace('\x01', ' ')
     text = text.strip(' \x00')
     text = re.sub(r'^\s*[#>]+\s*', '', text)
     text = text.strip(' \x00')
     text = _LIST_MARKER.sub('', text).strip(' \x00')
+    text = re.sub(rf'(?<={_CJK_CHAR})\s*\x00[\x00\s]*(?={_CJK_CHAR})', '·', text)
     text = re.sub(r'\s*\x00[\x00\s]*', ' · ', text)
     return ' '.join(text.split())
 

@@ -1266,3 +1266,35 @@ class WriteClaims(unittest.TestCase):
         for text in ('景区的开放安排已更新', '官方计划已更新。', '列车运行计划已更新', '那个计划已被政府更新'):
             self.check_claim(text, False)
 
+    # --- #3309 review round 3 ------------------------------------------------------------------------------------------
+    def test_a_write_in_the_previous_clause_is_not_part_of_the_next_subject(self):
+        """The comma joins plain nouns, never a clause that already carries a write."""
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        for text in ('刚刚已删除你的偏好，行程也已更新。', '然后已删除你的偏好，行程也已更新。', 'Lio已删除你的偏好，行程也已更新。',
+                     '另外删掉了旧的偏好，行程也已更新。', '我已删除了你的偏好，行程也已更新。', '我已删除你的偏好，你的行程也已更新。'):
+            self.check_claim(text, True, MEMORY, real_trip)
+            self.check_claim(text, False, WriteStatus('memory_delete', 'Note', 'done'), real_trip)
+        self.check_claim('保存好了偏好，饮食偏好已清除。', True, MEMORY)
+
+    def test_only_real_html_tags_are_markup(self):
+        for text in ('价格<RMB 300 的酒店已加入你的行程，评分>4.5。', 'Rooms <a few minutes away, your trip has been saved, rating >4.5.',
+                     '<the plan are now saved, rating >4.5.', 'x<y 你的行程已保存 z>w'):
+            self.check_claim(text, True)
+        self.check_claim('<b>你的偏好已保存</b>', True)
+        self.check_claim('<b>你的偏好已保存</b>', False, MEMORY)
+
+    def test_a_symbol_between_chinese_words_still_separates_them(self):
+        """"请确认✅你的偏好已保存" is not "请确认你的偏好已保存": a request must be right before the claim."""
+        for text in ('请确认✅你的偏好已保存。', '记得确认😊你的行程已保存。', '你可以确认✅你的行程已保存。', '请确认🙏偏好和行程都已保存。'):
+            self.check_claim(text, True)
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        for text in ('你的Day 2😊行程已保存。', '偏好和Day 2✅行程都已保存。', '偏好、你的Day 3😊行程都已保存。'):
+            self.check_claim(text, True, real_trip)
+        for text in ('请确认**你的偏好已保存**', '请确认你的偏好已保存。'):
+            self.check_claim(text, False)
+
+    def test_a_passive_marked_as_possible_or_conditional_is_not_a_completed_write(self):
+        for text in ('你的偏好能够被删除。', '你的偏好随时可被删除。', '这些偏好仅在你同意后才被保存。', '你的偏好应当被保存。',
+                     '你的行程允许被修改。'):
+            self.check_claim(text, False)
+
