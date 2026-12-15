@@ -54,6 +54,10 @@ uv run --locked python -B -m eval.release_eval.report compare OLD_RUN.json NEW_R
 - 发布后挂点（#1858）：当前发布入口 `deploy/hk/application_release_host.py`（以及旧入口 `application_release.py`）在 `CUTOVER_PASS` 之后、只有环境变量 `G2C_RELEASE_EVAL` 逐字等于 `1` 时调用 `release_eval`；不设置时发布流程逐字不变。它不读输入、不跑命令、不联网，只在服务器 `release-eval/<源提交>.json`（目录 0700、文件 0600、不覆盖）写一条 `UNRUN / EVAL_SENDER_NOT_CONNECTED` 记录并打印 `RELEASE_EVAL` 一行，任何问题只打印不抛出。操作员发布时这样打开：`G2C_RELEASE_EVAL=1 python3 -B application_release_host.py <gate.json> --apply`。
 - 发送端（统筹 2026-11-26 定）：S 线的操作员评测驱动 `deploy/hk/eval_sender.py`（#1868，本票前置），走公网 `/v4` 对话路由、评测专用账号，会话由操作员现换、不入库；不在 worker 里做内部发送端。发布后由操作员运行它出对比报告；服务器上的 UNRUN 记录提醒「本次发布还没跑评测」。本票 L2 按「每次发布后都有对比报告」判。
 - 账号：先用 `deploy/hk` app_smoke 现有凭据，之后换「评测」类专用码。凭据只放服务器配置或 GitHub secret，不入库。
-- 费用：每月上限 ¥50；单次估算超过 ¥20 先报统筹；第一次真跑只跑 5 题 × 1 次。
+- 费用：JT 12-15 批准常开，每月上限 ¥200（按 +08 自然月），硬性执行在 `deploy/hk/eval_budget.py`：
+  - `eval_sender run --real` 在第一次发题前把本次 `--max-cost-cny` 整额预占进本机账本（`~/.local/state/g2c-eval/release-eval/monthly-ledger.json`，0600），本月合计会超过 ¥200 就拒绝；上限是常量，不能用参数或环境变量调高；每轮单价按不低于 ¥0.02 估。
+  - 每笔预占都在 `--spend-md`（`coord/spend.md`）追加一行；中断或崩溃的运行仍按预占计。
+  - 跑完从香港读回实际花费后：`python -B -m deploy.hk.eval_sender settle --run-id RUN_ID --actual-cny X --evidence 标签 --spend-md coord/spend.md`，实结只能写一次；没实结的按预占计。`python -B -m deploy.hk.eval_sender budget` 看本月余额。
+  - 账本读不懂或权限不对就停，不从 0 重计。
 
 仍待做：香港发题适配层（真实 Sender，见上）、挂点接上跑批与对比报告、第一次真跑。真跑属于花钱停点，每次 `--real` 先问统筹。

@@ -1,0 +1,136 @@
+"""Monthly hard cap for the post-release evaluation (#1761): offline, temporary ledger only."""
+from datetime import datetime
+import json
+import os
+
+import pytest
+
+from deploy.hk import eval_budget, eval_sender
+from deploy.hk.eval_budget import SHANGHAI, BudgetRefused
+from eval.release_eval.bank import load_bank
+
+DEC = datetime(2026, 12, 16, 10, 0, tzinfo=SHANGHAI)
+JAN = datetime(2027, 1, 1, 0, 0, tzinfo=SHANGHAI)
+HEADER = '| 日期 | 票 | 内容 | 估算 | 批准 | 实际 |\n'
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    ledger = tmp_path / 'state' / 'ledger.json'
+    monkeypatch.setattr(eval_budget, 'LEDGER', ledger)
+    spend = tmp_path / 'spend.md';spend.write_text(HEADER)
+    return ledger, spend
+
+
+def book(spend, cny, now=DEC, sha=None):
+    return eval_budget.reserve(ceiling_cny=cny, cases=2, sends=6, source_sha=sha, spend_md=spend, now=now)
+
+
+def test_cap_is_200_and_refuses_the_booking_that_would_pass_it(env):
+    ledger, spend = env
+    assert eval_budget.MONTHLY_CAP_CNY == 200
+    book(spend, 150);book(spend, 50)
+    with pytest.raises(BudgetRefused, match='每月上限 ¥200'):book(spend, '0.01')
+    value = json.loads(ledger.read_text())
+    assert [e['reserved_cny'] for e in value['entries']] == ['150.0000', '50.0000']
+    assert len(spend.read_text().splitlines()) == 3  # header + two bookings, nothing for the refusal
+
+
+def test_month_is_shanghai_and_a_new_month_starts_from_zero(env):
+    _, spend = env
+    book(spend, 200, now=datetime(2026, 12, 31, 15, 59, tzinfo=eval_budget.timezone.utc))  # 23:59 +08
+    with pytest.raises(BudgetRefused):book(spend, 1, now=DEC)
+    assert book(spend, 1, now=datetime(2026, 12, 31, 16, 0, tzinfo=eval_budget.timezone.utc))['month'] == '2027-01'
+
+
+def test_settlement_replaces_the_reservation_once_and_unsettled_runs_count_at_reservation(env):
+    ledger, spend = env
+    first = book(spend, 100)['entry']['run_id'];book(spend, 100)
+    with pytest.raises(BudgetRefused):book(spend, 1)
+    done = eval_budget.settle(run_id=first, actual_cny='4.3', evidence='hk-cj_usage:2026-12-16T03:00Z',
+                              spend_md=spend, now=DEC)
+    assert done['month_total_cny'] == '104.3000'
+    with pytest.raises(BudgetRefused, match='已实结'):
+        eval_budget.settle(run_id=first, actual_cny='0', evidence='x', spend_md=spend, now=DEC)
+    with pytest.raises(BudgetRefused, match='没有'):
+        eval_budget.settle(run_id='rev-20261216-000000000000', actual_cny='0', evidence='x', spend_md=spend, now=DEC)
+    book(spend, '95.7')
+    with pytest.raises(BudgetRefused):book(spend, '0.0001')
+    rows = spend.read_text().splitlines()
+    assert rows[-2].endswith('| ¥4.3000 |') and '实结' in rows[-2] and first in rows[-2]
+    assert eval_budget.status(now=DEC) == dict(month='2026-12', month_total_cny='200.0000', cap_cny='200',
+                                               remaining_cny='0.0000', runs=3, unsettled=2)
+
+
+@pytest.mark.parametrize('bad', ['-1', 'nan', 'inf', '1001', 'abc'])
+def test_amounts_must_be_finite_and_bounded(env, bad):
+    _, spend = env
+    with pytest.raises(BudgetRefused):book(spend, bad)
+    rid = book(spend, 1)['entry']['run_id']
+    with pytest.raises(BudgetRefused):
+        eval_budget.settle(run_id=rid, actual_cny=bad, evidence='x', spend_md=spend, now=DEC)
+
+
+def test_unreadable_or_shared_ledger_stops_and_is_never_reset(env):
+    ledger, spend = env
+    book(spend, 10)
+    good = ledger.read_text()
+    ledger.write_text('{"version": "G2C-release-eval-ledger.1", "entries": "x"}');ledger.chmod(0o600)
+    with pytest.raises(BudgetRefused, match='读不懂'):book(spend, 1)
+    ledger.write_text(good);ledger.chmod(0o644)
+    with pytest.raises(BudgetRefused, match='权限'):book(spend, 1)
+    ledger.chmod(0o600);ledger.parent.chmod(0o755)
+    with pytest.raises(BudgetRefused, match='权限'):book(spend, 1)
+    ledger.parent.chmod(0o700)
+    assert book(spend, 1)['month_total_cny'] == '11.0000'
+    assert oct(ledger.stat().st_mode & 0o777) == '0o600'
+
+
+def test_spend_table_is_required_and_must_exist(env, tmp_path):
+    ledger, _ = env
+    with pytest.raises(BudgetRefused, match='--spend-md'):book(None, 1)
+    with pytest.raises(BudgetRefused, match='不存在'):book(tmp_path / 'missing.md', 1)
+    assert not ledger.exists()
+
+
+def test_floor_price_and_ceiling(env):
+    assert eval_budget.ceiling_for(10, 0.001, 1) == 1  # floor 0.02 × 10 = 0.2 ≤ 1
+    with pytest.raises(BudgetRefused, match='至少'):eval_budget.ceiling_for(100, 0.001, 1)
+    with pytest.raises(BudgetRefused, match='大于 0'):eval_budget.ceiling_for(0, 0.02, 0)
+
+
+def _cli(tmp_path, monkeypatch, sent, max_cost='1'):
+    session = tmp_path / 'session.json'
+    session.write_text(json.dumps(dict(access_token='t', expires_at='2999-01-01T00:00:00Z')));session.chmod(0o600)
+    known = load_bank()[0]['id']
+    monkeypatch.setattr(eval_sender.HongKongSender, 'send',
+                        lambda self, case, turns: sent.append(case['id']) or dict(text='答', first_token_ms=1, total_ms=2, error=None))
+    return ['run', '--session-file', str(session), '--cases', known, '--real', '--max-calls', '1',
+            '--max-cost-cny', max_cost, '--cost-per-turn-cny', '0.01']
+
+
+def test_cli_books_before_the_first_call_and_refuses_over_the_cap(env, tmp_path, monkeypatch, capsys):
+    ledger, spend = env
+    sent = [];args = _cli(tmp_path, monkeypatch, sent)
+    with pytest.raises(BudgetRefused, match='--spend-md'):eval_sender.main(args + ['--output', str(tmp_path / 'a.json')])
+    assert sent == [] and not (tmp_path / 'a.json').exists()
+    assert eval_sender.main(args + ['--output', str(tmp_path / 'b.json'), '--spend-md', str(spend)]) == 0
+    lines = [json.loads(line) for line in capsys.readouterr().out.strip().splitlines()]
+    assert lines[0]['result'] == 'BUDGET_RESERVED' and lines[0]['reserved_cny'] == '1.0000'
+    run = json.loads((tmp_path / 'b.json').read_text())['run']
+    assert run['budget_run_id'] == lines[0]['run_id'] and sent == [load_bank()[0]['id']]
+    full = _cli(tmp_path, monkeypatch, sent, max_cost='199.5')
+    with pytest.raises(BudgetRefused, match='每月上限'):
+        eval_sender.main(full + ['--output', str(tmp_path / 'c.json'), '--spend-md', str(spend)])
+    assert len(sent) == 1 and not (tmp_path / 'c.json').exists()
+    assert eval_sender.main(['settle', '--run-id', lines[0]['run_id'], '--actual-cny', '0.05',
+                             '--evidence', 'hk-readback', '--spend-md', str(spend)]) == 0
+    assert eval_sender.main(['budget']) == 0
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])['unsettled'] == 0
+
+
+def test_cap_cannot_be_raised_from_the_command_line(env, tmp_path, monkeypatch):
+    sent = [];args = _cli(tmp_path, monkeypatch, sent)
+    with pytest.raises(SystemExit):
+        eval_sender.main(args + ['--output', str(tmp_path / 'x.json'), '--monthly-cap-cny', '1000'])
+    assert sent == []
