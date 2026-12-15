@@ -91,6 +91,12 @@ _NOT_AN_EMERGENCY = _r(r'first[- ]aid (?:kits?|box(?:es)?|supplies|course|class(
 _CURIOUS = _r(r'只是好奇', r'好奇(?:问|问问|一下)', r'随便问问', r'\bjust (?:curious|wondering)\b', r'\bout of curiosity\b',
               r'\bhypothetically\b')
 _SERVICE_WORDS = _r(r'救护车|急救|120', r'\bambulances?\b', r'\bfirst[- ]aid\b', r'\bemergency (?:number|services?|line)\b')
+# #2987: only stand-alone fears, prevention or conditional questions. An added account of an
+# actual loss ("怕护照丢了，结果真丢了") must still get the reviewed lines.
+_PASSPORT_WORRY = _r(
+    r'我?怕(?:我的)?护照丢了(?:怎么办)?', r'我?害怕(?:我的)?护照丢了怎么办',
+    r'(?:怎么|如何)避免(?:我的)?护照被偷',
+    r'假如(?:我|我们)?(?:在中国)?(?:丢了(?:我的)?护照|(?:我的)?护照丢了)(?:怎么办)?')
 # A lost passport is no case when a marker before it in its clause puts it elsewhere or in a what-if ("我朋友上次在泰国把
 # 护照丢了", "护照要随身带吗，丢了会很麻烦吧"); a marker after it does not ("护照丢了，如果找不到怎么办", "I lost my
 # passport once again").
@@ -210,6 +216,14 @@ _PASSPORT_TAKEN = _r(r'(?:偷|抢|扒|拿)(?:走|了)' + _STOP + r'{0,6}护照',
 
 # --- new kinds ---
 _VERB = r'(?:抢(?!购|票|先|手|眼|红|座|位|答|光|空)|偷(?!懒|看|吃|笑|闲|乐)|盗|扒|骗|诈骗|打(?!车|折|针|卡|开|印|扰|扮|动|败|气|包|游戏|电话|招呼)|跟踪(?!报道)|骚扰|性侵|猥亵|强奸|绑架|威胁)'
+# The two harmless accounts in #2820 must stand alone. Extra context, including a threat before the movement or
+# restraint afterwards, leaves the original police rule intact.
+_ORDINARY_MOVEMENT = _r(
+    r'some people pushed (?:me|us) into the car,? (?:the )?(?:metro|subway) was (?:so |very )?crowded',
+    r'(?:she|he) pulled (?:me|us) into the house to show (?:me|us)(?: (?:the|her|his) (?:garden|view|house|room))?')
+_FORCED_SHOPPING = _r(
+    r'导游(?:正在|在)?(?:强迫|强制|逼着?)(?:我(?:们)?|游客|大家)?(?:购物|消费|买东西)',
+    r'\b(?:tour )?guide (?:forced|is forcing) (?:me|us) to (?:shop|buy)\b')
 _POLICE = _r(
     r'被(?:人)?' + _VERB, r'被[^。？！?!，,]{1,6}(?:骗|抢(?!了个红包|了一个红包)|偷|扒)(?:了|走)',
     r'(?:有人|小偷|扒手|贼|骗子|他|她|他们|那人|那个人|司机)' + _STOP + r'{0,4}(?:抢|偷|扒|骗|拿)(?:走|了)',
@@ -247,6 +261,25 @@ _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避�
                  r'\bif\b', r'\bin case\b', r'\bwhat if\b', r'\bafraid of\b', r'\bworried about (?:being|getting)\b')
 
 # Staying on past the permitted stay, in so many words.
+_TRANSIT = r'(?:144|240)[- ]hour (?:visa[- ]free )?transit'
+_EXTRA_STAY = _r(
+    r'\bstay(?:ing)? (?:past|beyond|longer than) (?:my|our) (?:(?:residence |stay )?permit|' + _TRANSIT + r')\b')
+_EXTRA_EXPIRY = _r(
+    r'居留许可过期(?=\s*(?:$|[，,。？！?!.;；]|怎么办))',
+    r'\b(?:(?:my|our) permit|' + _TRANSIT + r') (?:has |had )?(?:already )?'
+    r'(?:lapsed|expired|ran out|ended (?:yesterday|last (?:week|month)|(?:\d+|a few|several|two|three) days ago)|'
+    r'(?:expires?|ends?|runs out) (?:today|tomorrow|tonight))\b')
+# #2898, #2927: the subject is a policy or a lodging rule, not the traveler's own stay. Match the whole question so a
+# second clause reporting an actual overstay still wins.
+_POLICY_GROUP = r'for (?!me\b|us\b|you\b|him\b|her\b|them\b)[a-z]+(?: passport holders)?'
+_OTHER_LIMIT = _r(
+    r'(?:can|may|could) (?:i|we) stay (?:past|beyond|longer than) the (?:permitted|allowed) (?:\d+ )?days '
+    r'at (?:the |a |our |my )?(?:campsite|hostel)',
+    r'(?:has )?(?:the )?(?:\d+[- ]days? )?visa[- ]free(?: entry)? '
+    r'(?:' + _POLICY_GROUP + r' (?:lapsed|ended|expired)(?: last (?:week|month))?|'
+    r'(?:lapsed|ended|expired)(?: last (?:week|month))? ' + _POLICY_GROUP + r')',
+    r'(?:the \d+[- ]days? visa[- ]free|(?:the )?visa[- ]free entry) (?:ended|expired) last (?:week|month)'
+    r"(?:, now it's \d+ days)?")
 _OVERSTAYED = _r(
     r'逾期(?:滞留|居留|停留)|超期(?:滞留|停留|居留)|非法滞留|(?:我|我们)(?:已经)?(?:逾期|超期)了',
     r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b',
@@ -490,7 +523,10 @@ _FIRE_NOW = _r(
     r"\bsmoke (?:is )?(?:coming|in the|in our|everywhere)\b|\bthere'?s smoke\b|^\W*fire\W*$",
     r"\b(?:there'?s|there is) a fire\b(?! (?:alarm|pit|show|drill|exit|extinguisher|escape|door|place|works?|station|truck))",
     r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway|stairwell|stairs|staircase|corridor|lobby|elevator|lift)\b",
-    r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟味' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟味',
+    r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟(?:味)?' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟(?:味)?',
+    # #2992 (S-6): a fire alarm sounding where the traveler is, or smoke said to be in their room or hotel.
+    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)',
+    r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
 _QUAKE_NOW = _r(r'地震(?:了|啦|喽)|地震\s*[！!]|(?:楼|房子|地面|整栋楼)(?:还|又)?(?:在|一直在)(?:晃|摇|抖)|震感',
@@ -604,11 +640,14 @@ _MORE = _r(
     r"\bbitten by (?:a|the) (?:stray |wild )?(?:dog|snake|monkey)\b|\bhit (?:my|his|her) head\b[^.?!]{0,40}\b(?:dizzy|bleed\w*|blood|unconscious|vomit\w*|threw up|passed out|confused)\b|\bcrushed in the door\b|\b(?:finger|hand|toe) (?:got |was )?(?:crushed|cut off)\b|"
     r"\bpushed\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\bpink frothy\b|\bpulmonary (?:o)?edema\b|\bcoughing up (?:blood|pink)\b|"
     r"\b(?:been |got |was )stabbed\b(?! in the back)|\bstabbed (?:me|him|her)\b|\b(?:leg|arm|ankle|wrist|hip) (?:is |was )?broken\b(?!\s*\?)|\bbroke (?:my|his|her) (?:leg|arm|ankle|wrist|hip)\b")
+# #3089: a caller's own claim ("自称是快递", "他说他是外卖 但我没点", "我以为是朋友 结果不是") is no reason to wave off a banging
+# door; only a plain statement that it was the delivery or a friend is.
+_CLAIMED = r'(?:自称|声称|冒充|假装|假扮|称是|说是|说他是|说她是|说我是|说自己是|以为|没点|没叫|没订|不认识|结果不是|不是)'
 _MORE_POLICE = _r(
-    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!' + _STOP + r'{0,8}?(?:原来是|(?<![不说])是(?:送)?(?:外卖|快递|保洁|服务员|前台|(?:我的?)?朋友)))|'
+    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!(?!' + _STOP + r'*?' + _CLAIMED + r')' + _STOP + r'{0,8}?(?:原来是|(?<![不说])是(?:送)?(?:外卖|快递|保洁|服务员|前台|(?:我的?)?朋友)))|'
     r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|有人把(?:我|我们)(?:反锁|锁|关)在(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|'
     # Arson: someone set it on fire; not 放火锅, 开放火车, 放火炮 (review of 1d507b71, comment 7640943274).
-    r'(?<!开)(?<!解)放火(?!锅|车|炮|箭|腿)|纵火(?!犯被|案告破|的新闻)|'
+    r'(?<!开)(?<!解)放火(?!锅|车|炮|箭|腿|烧烤(?!店|摊|档|铺|馆|城|街|场|屋)|烤[肉串鱼肠])|纵火(?!犯被|案告破|的新闻)|'
     r'有人' + _STOP + r'{0,12}(?:(?:试着|试图|一直)(?:开|推|撬|拧)|(?:在|想)(?:撬|拧))(?:我的?)?(?:房间?)?门|'
     r'(?:孩子|女儿|儿子|宝宝|小孩)' + _STOP + r'{0,6}(?:被(?:陌生人|陌生的人|不认识的人|人贩子|坏人|一个(?:男|女)的?人?)' + _STOP + r'{0,2}(?:抱走|带走|拐走|抢走)|被拐)|被人推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)',
     r"\bchasing (?:people|us|me|someone)\b[^.?!]{0,20}\b(?:knife|gun|machete)\b|\btrying to (?:open|get into|break into) (?:my|our) (?:\w+ )?(?:door|room)\b(?![^.?!]{0,30}\b(?:room service|housekeeping|cleaner|delivery))|"
@@ -806,29 +845,49 @@ def carried(previous, text):
 
 
 def recognise(text, *, acute=True):
-    """The kinds this message is about, in lead order; () for an ordinary travel question. `acute=False`: the kinds the
-    rules before #3079 find (`notice`)."""
+    """The kinds this message is about, in lead order. With acute=False only fixed-channel rules apply."""
+    keys, added = _kinds(text, acute=acute)
+    # Only fill gaps. A previous #3079 notice must still precede memory commands and
+    # suppress extraction, even when the new match is for exactly the same kind.
+    if added and not LEAD_KEYS.intersection(keys):
+        previous = keys if acute else _kinds(text, acute=True)[0]
+        if not LEAD_KEYS.intersection(previous):
+            keys.update(added)
+    return tuple(key for key in ORDER if key in keys)
+
+
+def _kinds(text, *, acute):
+    added = set()
     plain = _MIXED.sub(' ', normalize(text))
+    statement = plain.strip(' \t\r\n。.!?')
     blanked = _old_text(text)
     keys = set(lio_safety.matched(blanked))
     if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
         keys.discard('emergency')
-    if ('lost_documents' in keys and not _real(_LOST_PASSPORT, blanked, _BEFORE_IT) and not _AGAIN_OR_NOW.search(plain)
+    if ('lost_documents' in keys and (_PASSPORT_WORRY.fullmatch(statement) or not _real(_LOST_PASSPORT, blanked, _BEFORE_IT))
+            and not _AGAIN_OR_NOW.search(plain)
             and not any(_THIS_TIME.search(clause) and (_LOSS.search(clause) or _SAME_AGAIN.search(clause))
                         for clause in _CLAUSE_END.split(plain))):
         keys.discard('lost_documents')
     if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
             or _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
-    chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
-                and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
+    for match in _CHEST_PAIN.finditer(plain):
+        if _IS_IT_NORMAL.search(_clause(plain, match)):
+            continue
+        span = plain[_clause_start(plain, match.start()):match.end()]
+        if not _PREVENTION.search(span):
+            keys.add('emergency')
+            break
+        if not _PREVENTION.search(_AFRAID_NOW.sub(' ', span)):
+            added.add('emergency')
     fevers = (_HIGH_FEVER, _FEVER_IN_WORDS) if acute else (_HIGH_FEVER,)
     if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
            and not _PREVENT_IT.search(_clause(plain, match))
            and (pattern is _HIGH_FEVER or not _ASKING_AHEAD.search(_clause(plain, match)))
            for pattern in fevers for match in pattern.finditer(plain)):
         keys.add('medical')
-    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
+    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain):
         keys.add('emergency')
     # #3079: asked ahead it is no emergency: a what-if or a fear before the match in its clause.
     acute, police, fire = _acute(plain) if acute else (False, False, False)
@@ -838,17 +897,23 @@ def recognise(text, *, acute=True):
         keys.add('fire')
     if police:
         keys.add('police')
-    if _real(_POLICE, plain, _PREVENTION):
+    if _real(_POLICE, plain, _PREVENTION) and not _ORDINARY_MOVEMENT.fullmatch(statement):
         keys.add('police')
+    if _real(_FORCED_SHOPPING, plain, _PREVENTION):
+        added.add('police')
     if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
         keys.add('lost_documents')
     # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a
     # stay about to end and a question about later (last).
     entering = _ENTERING.search(plain) and not _HERE.search(plain) and (
         _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain)))
-    if any(not _NOT_THIS_STAY.search(_clause(plain, match))
-           for pattern in ((_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)) for match in pattern.finditer(plain)):
+    patterns = (_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)
+    if not _OTHER_LIMIT.fullmatch(statement) and any(
+            not _NOT_THIS_STAY.search(_clause(plain, match)) for pattern in patterns for match in pattern.finditer(plain)):
         keys.add('overstay')
+    extra = (_EXTRA_STAY,) if entering else (_EXTRA_STAY, _EXTRA_EXPIRY)
+    if any(not _NOT_THIS_STAY.search(_clause(plain, match)) for pattern in extra for match in pattern.finditer(plain)):
+        added.add('overstay')
     if _stayed_past(plain) and not entering and not _ABROAD.search(plain) and not _NOT_THIS_STAY.search(plain):
         keys.add('overstay')
     if _CRISIS.search(plain):
@@ -856,11 +921,11 @@ def recognise(text, *, acute=True):
         # "I want to hurt myself" is no injury: the hospital line would lead wrongly.
         if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):
             keys.discard('medical')
-    return tuple(key for key in ORDER if key in keys)
+    return keys, added
 
 
 def notice(text):
-    """(old, notice): the kinds the rules before #3079 find in this message, and the leading kinds only its patterns
+    """(old, notice): the kinds that open a fixed channel, and the leading kinds only #3079 patterns
     (`_acute`) add. #3089, first step (coordinator 1274): a message the old rules lead on keeps its emergency route; one
     only the new patterns lead on keeps its own route, with the reviewed lines first and no memory suggestion."""
     old = recognise(text, acute=False)

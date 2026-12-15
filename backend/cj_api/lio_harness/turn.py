@@ -89,7 +89,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else noticed
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
-    context = assemble(request, state, route, ports.tools.definitions(), cards)
+    context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead))
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
