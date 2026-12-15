@@ -38,7 +38,8 @@ export async function dailyWindow() {
 export const focusReservation = new AsyncLocalStorage<{ id: string; unlimited: boolean }>();
 
 export function focusBudget(window: DailyWindow, configured: number) {
-  return roundPlan({ ...window, used: window.started, start: 0, confirmed: null }, Math.min(configured, 200));
+  // JT 12-15: no fixed ceiling on the series' rounds; the configured daily number and the model call limits decide.
+  return roundPlan({ ...window, used: window.started, start: 0, confirmed: null }, configured);
 }
 
 export function automaticSeats(callsLeft: number, roundsLeft: number, turns: number) {
@@ -51,7 +52,8 @@ export function clockLabel(minute: number) {
 }
 
 export function roundPlan(window: Pick<DailyWindow, 'elapsed' | 'start' | 'used'> & { confirmed?: number | null }, configured: number) {
-  const limit = Math.min(configured, window.confirmed ?? configured);
+  // A refresh restarts the count; the current setting is the limit even if it was raised after the refresh (JT 12-15).
+  const limit = configured;
   const { elapsed, start, used } = window;
   if (!limit) return { limit, due: 0, remaining: 0, message: '每日轮数为 0，自动答题已关闭' };
   if (used >= limit) return { limit, due: 0, remaining: 0, message: '今日轮数已用完，明日 00:00 重新起算' };
@@ -81,9 +83,9 @@ export async function startScheduledRound(roundId: string, questionId: string, m
      where ${DAY}::text = $4 and value->'paused' = 'false'::jsonb
        and (value->>'dailyRounds')::int = $5::int
        and (($7::boolean and $6::text is not null) or (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}))
-         < least($5::int, ${REFRESH_LIMIT}))
+         < $5::int)
        and ($6::text is null or (exists (select 1 from permit)
-         and ($7::boolean or (select count(*) from rounds where created_at >= ${MIDNIGHT}) < least(200, $5::int))))
+         and ($7::boolean or (select count(*) from rounds where created_at >= ${MIDNIGHT}) < $5::int)))
      returning id
      ), receipt as (
        update harness_reports set evidence=jsonb_set(evidence, '{pendingRound}', to_jsonb(started.id))
