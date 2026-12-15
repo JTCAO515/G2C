@@ -451,3 +451,142 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('Your preferences for Day 2 have been saved.', False, MEMORY)
         self.check_claim('I saved your trip for Day 2 — your note has been deleted.', False,
                          day, WriteStatus('memory_delete', 'Note', 'done'))
+
+    def test_modifiers_and_order_do_not_hide_a_coordinated_object(self):
+        """A preference receipt must not stand in for a failed, unknown or wrong-day trip save, in either order."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        day_one = WriteStatus('trip_save', 'Day one', 'done')
+        day_two = WriteStatus('trip_save', 'Day 2', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        unknown = WriteStatus('trip_save', 'Day 2', 'submitted_unknown')
+        proposed = WriteStatus('trip_save', 'Day 2', 'proposed')
+        for text in ('Your preference for tea and your new Day 2 plan have been saved.',
+                     'Your preference for tea and new Day 2 plan have been saved.',
+                     'Your new Day 2 plan and preference for tea have been saved.',
+                     'Your preference for tea and your Day 2 plan have been saved.',
+                     'Your preference for tea and your updated Day 2 plan have been saved.',
+                     'Your preference for tea and the revised Day 2 plan have been saved.',
+                     'Your updated Day 2 plan and your preference for tea have been saved.'):
+            for writes in ((), (tea,), (tea, day_one), (tea, failed), (failed, tea), (tea, unknown), (tea, proposed),
+                           (day_two,), (day_two, day_one)):
+                self.check_claim(text, True, *writes)
+            self.check_claim(text, False, tea, day_two)
+            self.check_claim(text, False, day_two, tea)
+        # Independent actions and denials keep their reading.
+        self.check_claim('I deleted your note and your updated Day 2 plan has been saved.', False,
+                         WriteStatus('memory_delete', 'Note', 'done'), day_two)
+        self.check_claim('Your preference for tea has not been saved, and your updated Day 2 plan has been saved.',
+                         False, day_two)
+        self.check_claim('Your preference for tea and your new Day 2 plan are not saved yet.', False)
+
+    def test_unlisted_modifiers_inserts_adverbs_and_chinese_pairs_keep_every_receipt_duty(self):
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        day_two = WriteStatus('trip_save', 'Day 2', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text, writes in (
+                ('Your preference for tea and your old Day 2 plan are saved.', (day_two,)),
+                ('Your preference for tea and your old Day 2 plan were saved.', (day_two,)),
+                ('Your saved note and your Day 2 plan have been updated.', (day_two,)),
+                ('Your note and your old Day 2 plan were saved.', (day_two,)),
+                ('Your Day 2 plan, as requested, and your preference for tea have been saved.', (tea, failed)),
+                ('Your Day 2 plan, revised for rain, and your preference for tea have been saved.', (tea, failed)),
+                ('Your Day 2 plan updated for rain and your preference for tea have been saved.', (tea, failed)),
+                ('Your trip has also been saved.', ()),
+                ('Your trip has now been saved.', ()),
+                ('Your trip and preferences have both been saved.', ()),
+                ('Your preference for tea and your Day 2 plan have all been saved.', (tea, failed)),
+                ('Your Day 2 plan and your saved note are saved.', ()),
+                ('你的偏好和第二天的新行程都已保存。', (tea,)),
+                ('你的偏好和行程都已保存。', (WriteStatus('trip_save', '第二天', 'done'),)),
+                ('你的喝茶偏好和第二天的行程都已保存。', (tea,))):
+            self.check_claim(text, True, *writes)
+        # Ordinary descriptions after "for" are context, not a second object.
+        for text in ('Your preference for tea and a relaxed day has been saved.',
+                     'Your preference for quiet mornings and slow days has been saved.',
+                     'Your preference for tea, coffee and lazy days has been saved.',
+                     'Your preference for short walks and fewer day trips has been saved.',
+                     'Your preferences for spicy food and early plans have been saved.',
+                     'Your preference for tea and coffee on Day 2 has been saved.'):
+            self.check_claim(text, False, tea)
+        self.check_claim('Your trip has also been saved.', False, day_two)
+        self.check_claim('你的偏好和第二天的新行程都已保存。', False, tea, WriteStatus('trip_save', '第二天', 'done'))
+        self.check_claim('I deleted your old note and your new itinerary has been saved.', False,
+                         WriteStatus('memory_delete', 'Note', 'done'), day_two)
+
+    def test_conditions_denials_and_separate_clauses_stay_unclaimed_next_to_a_coordinated_subject(self):
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        day_two = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('如果你的偏好和第二天行程已保存，可以打开。', '如果偏好已保存，你会在设置里看到。',
+                     '要是偏好和行程都已保存，就可以出发了。', '假如偏好已保存，你会在设置里看到。',
+                     '一旦偏好和行程都已保存，我会告诉你。', '不要以为偏好已保存。', '还没确认偏好已保存。'):
+            self.check_claim(text, False)
+        self.check_claim('Your preference for tea looks good, and your brand new Day 2 plan is saved.', False, day_two)
+        self.check_claim('Your preferences sound lovely, and your Day 2 plan is saved.', False, day_two)
+        self.check_claim('Your trip looks great and your preference for tea has been saved.', False, tea)
+        self.check_claim('Your preference for tea and your carefully reworked rainy Day 2 plan have been saved.', True, day_two)
+
+    def test_chinese_conditions_and_relative_clauses(self):
+        day_two = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('万一偏好已保存，你可以再改。', '只要偏好已保存，就会生效。', '若偏好已保存，请刷新。',
+                     '除非偏好已保存，否则不会生效。', '假设偏好已保存，接下来怎么办？', '等偏好和行程都已保存后再出发。',
+                     '并非偏好已保存。', '不确定偏好已保存。'):
+            self.check_claim(text, False)
+        for text in ('Your preference for tea which is green and your Day 2 plan have been saved.',
+                     'Your preference for tea, which was your favorite, and your brand new Day 2 plan are saved.',
+                     'Your note that has the hotel name and your brand new Day 2 plan are saved.'):
+            self.check_claim(text, True, day_two)
+        self.check_claim('Your preference for tea and a day off has been saved.', False,
+                         WriteStatus('memory_write', 'Tea', 'done'))
+
+    def test_hedges_and_descriptor_words_in_chinese_and_clause_scope_in_english(self):
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('即使偏好已保存，也要再确认。', '哪怕偏好和行程都已保存，也请再看一眼。', '也许偏好和行程都已保存。',
+                     '应该偏好已保存了。'):
+            self.check_claim(text, False)
+        for text in ('定制偏好和第二天行程都已保存。', '可乐偏好和第二天行程都已保存。',
+                     '不吃辣偏好和第二天行程都已保存。', '要求偏好和第二天行程都已保存。'):
+            self.check_claim(text, True, WriteStatus('trip_save', '第二天', 'done'))
+        for text in ('I think that your trip looks great and your preference for tea has been saved.',
+                     'Your trip that I mentioned looks great and your preference for tea has been saved.',
+                     'Your plan that looks great and your preference for tea has been saved.'):
+            self.check_claim(text, False, tea)
+
+    def test_hedge_words_inside_a_descriptor_do_not_hide_a_receipt_duty(self):
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('我已把特别偏好和第二天行程都保存了。', '我已经把等级偏好和第二天行程都保存了。',
+                     '等级偏好和第二天行程都已保存。', '未来偏好和第二天行程都已保存。', '没辣偏好和第二天行程都已保存。'):
+            self.check_claim(text, True, failed)
+        for text in ('你的特别偏好已保存。', '等级偏好已删除。'):
+            self.check_claim(text, True)
+        for text in ('若偏好已保存，请刷新。', '等偏好和行程都已保存后再出发。', '还没确认偏好已保存。', '没有确认偏好已保存。',
+                     '未确认偏好已保存。', '别以为偏好已保存。', '确认偏好已保存吗？', '可能偏好已保存。'):
+            self.check_claim(text, False)
+
+    def test_a_connective_before_a_chinese_condition_or_guess_does_not_make_it_a_claim(self):
+        for text in ('请确认偏好和行程都已保存。', '那如果偏好已保存，就可以出发了。', '不过要是偏好和行程都已保存，就出发吧。',
+                     '所以假如偏好已保存，就不用再说。', '那万一偏好已保存，也能改。', '可是即使偏好已保存，也要再确认。',
+                     '而且也许偏好和行程都已保存。', '我想可能偏好已保存。', '其实未必偏好已保存。', '还不确定偏好已保存。',
+                     '我猜偏好已保存。', '并不是偏好已保存。', '好像偏好已保存。'):
+            self.check_claim(text, False)
+        for text in ('确认函偏好和第二天行程都已保存。', '假日偏好和第二天行程都已保存。', '别致偏好和第二天行程都已保存。',
+                     '若干偏好和第二天行程都已保存。', '早餐偏好和第二天行程都已保存。'):
+            self.check_claim(text, True, WriteStatus('trip_save', '第二天', 'done'))
+
+    def test_an_active_chinese_claim_is_not_hedged_by_words_in_the_object(self):
+        for text in ('我已把你不是很辣的偏好和第二天行程都保存了。', '我已经把你说的不是很辣的偏好和第二天行程都保存了。',
+                     '我已把你只要清淡的偏好和第二天行程都保存了。', '我已把以为常的偏好和第二天行程都保存了。',
+                     '我已把好像很辣的偏好和第二天行程都保存了。'):
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'done'))
+
+    def test_hedge_must_stand_directly_before_the_subject(self):
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for head in ('我已把', '已把', '已经把', '我帮你把', '我也把', '我们又把', '好的，已经把'):
+            for described in ('你不是很辣的', '你只要清淡的', '以为常的', '好像很辣的', '还没吃过的', '大概能吃的'):
+                self.check_claim(f'{head}{described}偏好和第二天行程都保存了。', True, tea, failed)
+                self.check_claim(f'{head}{described}偏好和第二天行程都保存了。', True, tea)
+        for text in ('你的不是很辣偏好和第二天行程都已保存。', '不是很辣偏好和第二天行程都已保存。'):
+            self.check_claim(text, True, tea, failed)
+        for text in ('请确认偏好和行程都已保存。', '那如果偏好已保存，就可以出发了。', '我猜偏好已保存。', '并不是偏好已保存。',
+                     '好像偏好已保存。', '等你的偏好已保存后再出发。', '可能你的偏好已保存。'):
+            self.check_claim(text, False)
