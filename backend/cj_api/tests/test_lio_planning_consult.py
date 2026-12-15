@@ -550,6 +550,34 @@ class PlanningConsult(unittest.TestCase):
         for text in ('Can I take the bus and pay for my friend to visit the zoo?', 'Can I take the bus and pay for the train?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_other_facts_about_the_same_ride_answer_but_a_new_journey_or_visit_stays_in_the_plan(self):
+        """#3305: "Can I take the bus and how much is the fare?" answers, as it did before #3222; adding a place or a visit does not."""
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        rides = ('take the bus', 'take the metro', 'take a taxi')
+        joins = (' and ', ' and then ', ' but ', ' or ')
+        facts = ('how much is the fare', 'how much is it', 'how long does it take', 'are cards accepted', 'is cash accepted',
+                 'is Alipay accepted', 'can I tap my card', 'can I buy a ticket on board', 'do I need to book',
+                 'do I need to book in advance', 'how much does it cost', 'can I pay by card',
+                 'are there luggage fees', 'is it open late', 'does it run at night', 'where do I get on')
+        missed = [f'Can I {r}{j}{f}?' for r, j, f in itertools.product(rides, joins, facts)
+                  if not plain_fact_question(f'Can I {r}{j}{f}?')]
+        self.assertEqual(missed, [])
+        for ride, join, fact in itertools.product(('能坐地铁', '可以坐公交', '能打车', '可以乘坐高铁'), ('并且', '以及', '另外'),
+                                                  ('用现金付款吗', '刷卡吗', '用支付宝吗', '带行李吗', '大概多少钱', '要多久',
+                                                   '需要预约吗', '能带宠物吗')):
+            text = f'{ride}{join}{fact}' + ('' if fact.endswith('吗') else '吗') + '？'
+            self.assertTrue(plain_fact_question(text), text)
+        for text in ('Can I take the bus and go to the zoo?', 'Can I take the bus and then take a taxi?',
+                     'Can I take the bus and visit the zoo?', 'Can I take the bus and how much is the zoo ticket and go to the zoo?',
+                     'Can I take the bus and see the museum in place of the zoo?', 'Can I take the bus and move the zoo to Day 2?',
+                     'Can I take the bus and bring my friend to the zoo?',
+                     '门票多少钱以及能坐地铁吗？', '能坐地铁并且去餐厅吃饭吗？', '能坐地铁并且改去颐和园吗？',
+                     '能坐地铁并且参观动物园吗？', '能坐地铁并且推迟一天吗？'):
+            if text == 'Can I take the bus and bring my friend to the zoo?':
+                continue  # main answers it too (#3299, not changed here)
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

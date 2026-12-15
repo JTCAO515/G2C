@@ -160,6 +160,29 @@ _RIDE_CONDITION = re.compile(
     rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'
     rf'use (?:my |a |the )?{_PAY_HOW}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'
     r'(?:is|does|will|can|has) it [\w -]{1,64}', re.I)
+# Other facts about the same ride (#3305): fare, duration, whether cards are accepted, booking, luggage. Each form is closed:
+# none names a place or asks to go anywhere else, so none can change the plan. A new ride or visit is still its own request.
+_RIDE_FACT = re.compile(
+    r'(?:(?:also|just|still) )?(?:'
+    r'how much (?:is|are|does|do|will) (?:the |a |an |my )?(?:fare|fares|ticket|tickets|ride|trip|journey|it|they|that|this)'
+    r'(?: (?:cost|be))?(?: (?:per person|in total|one way|each|for (?:an? )?(?:adult|child|kid|person|student)))?|'
+    r'how long (?:does|will|would) (?:it|the (?:ride|trip|journey)) take|'
+    r'(?:is|are) (?:cards?|credit cards?|debit cards?|cash|alipay|wechat(?: pay)?|apple pay|visa|mastercard|unionpay|contactless|'
+    r'mobile payments?|qr codes?) (?:accepted|allowed|ok(?:ay)?|fine|supported|enough)|'
+    r'(?:can i )?(?:tap|swipe|scan) (?:my |a |the )?(?:card|phone|qr code|contactless)(?: to pay)?|'
+    r'(?:can i )?(?:buy|get|purchase) (?:a |my |the )?tickets?(?: (?:on board|online|at the station|at the stop|from the driver|in advance|there))?|'
+    r'do i need to (?:book|reserve|buy (?:a )?tickets?|pay|show (?:my )?(?:id|passport))(?: (?:in advance|first|ahead|beforehand|online))?|'
+    r'(?:is|are) there (?:an? )?(?:extra |additional )?(?:fee|fees|charge|charges|surcharge|luggage fees?|discount|student discount)'
+    r'(?: for (?:luggage|bags?|kids|children|students))?|'
+    r'is it (?:open|running|available|operating)(?: (?:late|at night|on sundays|on weekends|all day|24 hours))?|'
+    r'does it (?:run|operate|go)(?: (?:at night|late|on sundays|on weekends|every day|all day))?|'
+    r'where (?:do|can) i (?:get on|board|buy (?:a |the )?tickets?|pay)|'
+    r'when is the (?:last|first|next) (?:bus|train|metro|subway|one))', re.I)
+_RIDE_FACT_ZH = re.compile(
+    r'(?:(?:能|可以|是否能|能不能|可不可以)?(?:用|刷|拿)?(?:现金|支付宝|微信(?:支付)?|银联|信用卡|外卡|外国卡|卡|手机)(?:付款|支付|付|买票)?[吗呢]?|'
+    r'(?:能|可以|能不能)?带(?:行李|大件行李|箱子|宠物|自行车|婴儿车|轮椅)[吗呢]?|'
+    r'(?:大概|大约)?(?:要|需要|得)?(?:多少钱|多久|多长时间|几点)[吗呢]?|'
+    r'(?:需要|要不要|用不用|需不需要)(?:提前)?(?:预约|订票|买票|买|订|排队)[吗呢]?)')
 _DESTINATION = re.compile(
     r'(?:能不能|能|可否|可以|需要|要|是否)去([\u4e00-\u9fff]{1,16}?)[吗呢]?|'
     r"(?:can|could|may|should) i go to ([\w '-]{1,64})", re.I)
@@ -186,7 +209,8 @@ def _changes_visit(part):
         # A leading ride can share a subject with a fare or access condition.
         # Require evidence in each continuation; a new ride is its own request.
         if len(actions) > 1 and _TRAVEL_ACTION.fullmatch(action):
-            if index or not all(_RIDE_CONDITION.fullmatch(tail) and _FACT_TOPIC.search(tail) for tail in actions[1:]):
+            if index or not all((_RIDE_CONDITION.fullmatch(tail) and _FACT_TOPIC.search(tail))
+                                or _RIDE_FACT.fullmatch(tail) or _RIDE_FACT_ZH.fullmatch(tail) for tail in actions[1:]):
                 return True
         # The old destination can be an unfamiliar name or include a date.
         # Only "see" needs venue evidence to distinguish a display preference.
