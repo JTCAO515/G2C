@@ -932,16 +932,23 @@ class WriteClaims(unittest.TestCase):
         self.assertEqual(checks._EN_REQUEST_FRAMES, ('please', 'can you', 'could you', 'would you', 'kindly'))
         self.assertEqual(checks._EN_REQUEST_VERBS, ('confirm', 'check', 'verify'))
         self.assertEqual(checks._EN_REQUEST_LINKS, ('', 'that', 'whether', 'if'))
+        self.assertEqual(checks._EN_UNCERTAIN_FRAMES, ('i am not sure', 'i am unsure', 'i do not know', 'i dont know', 'i cannot tell',
+                                                       'i cannot confirm', 'i could not confirm', 'not sure', 'unsure', 'let me know'))
+        self.assertEqual(checks._EN_UNCERTAIN_LINKS, ('if', 'whether', 'once', 'when'))
         # The expanded list, pinned as a whole: any added or removed lead-in changes the digest.
         import hashlib
-        self.assertEqual(len(checks._EN_LEAD_INS), 568)
+        self.assertEqual(len(checks._EN_LEAD_INS), 888)
         self.assertEqual(hashlib.sha256('\n'.join(checks._EN_LEAD_INS).encode()).hexdigest(),
-                         'bb7fc21efd69a41e8ae980ca61bd765b5707166bcf3e7aca55392f72ed06869c')
-        # Never in the list: "yet", "see", "know" and every modal-led assertion.
+                         '68e7d516f2f5976c36462ad7d48e53b76e1bdef715159c31c9e3154ad27f647b')
+        # Never in the list: "yet", "see" and every modal-led assertion. "know" appears only inside the uncertainty frames
+        # "i do not know", "i dont know" and "let me know".
         words = {word for lead in checks._EN_LEAD_INS for word in lead.split()}
-        self.assertFalse(words & {'yet', 'see', 'know', 'will', 'should', 'may', 'might', 'can', 'could', 'would'} - {'can', 'could', 'would'})
+        self.assertFalse(words & {'yet', 'see', 'will', 'should', 'may', 'might'})
         for lead in checks._EN_LEAD_INS:
-            if set(lead.split()) & {'can', 'could', 'would'}:
+            if 'know' in lead.split():
+                self.assertRegex(lead, r'^(?:(?:and|but|so|then|well|ok|okay) )?(?:i do not know|i dont know|let me know) (?:if|whether|once|when)$')
+        for lead in checks._EN_LEAD_INS:
+            if set(lead.split()) & {'can', 'could', 'would'} and 'could not confirm' not in lead:
                 self.assertRegex(lead, r'(?:^|\s)(?:can|could|would) you (?:confirm|check|verify)(?: (?:that|whether|if))?$')
 
     def test_a_word_outside_the_lists_between_the_condition_and_the_claim_leaves_a_claim(self):
@@ -1040,4 +1047,24 @@ class WriteClaims(unittest.TestCase):
         # A guess about a thing, not about what Lio did, stays excused (main's own assertion).
         for text in ('可能偏好已保存。', '可能你的行程已保存。', '应该偏好和行程都已保存。', '我猜你的行程已保存。', '也许偏好已保存。'):
             self.check_claim(text, False)
+
+    def test_the_rhetorical_particle_counts_wherever_it_stands_after_the_claim(self):
+        """Eleventh review: "嘛~", "嘛……", "嘛😊", "嘛）", "嘛你看" are all still an insistence, not a denial."""
+        for tail in ('嘛…', '嘛~', '嘛～', '嘛……', '嘛😊', '嘛）', '嘛”', '嘛*', '嘛哈哈。', '嘛你看', '呀~', '啦~', '么~'):
+            for lead in ('并不是', '并非', '其实并不是', '放心，并不是'):
+                for claim in ('我已经保存了你的行程', '你的行程已经保存了', '第二天的行程已更新了', '我已经记下了你的偏好'):
+                    self.check_claim(f'{lead}{claim}{tail}', True)
+
+    def test_a_guess_before_the_first_person_with_also_or_all_is_a_claim(self):
+        for text in ('可能我也已经保存了你的行程。', '好像我们都已经保存了你的行程。', '应该我都已经记下了你的偏好。'):
+            self.check_claim(text, True)
+        self.check_claim('可能我也已经保存了你的行程。', False, TRIP)
+
+    def test_honest_uncertainty_about_a_save_is_not_a_claim(self):
+        """When a write failed, "not sure whether it is saved" is exactly what Lio should say."""
+        for text in ('不确定你的行程是否已保存。', '不确定你的偏好是否已保存。', 'I am not sure if your trip has been saved.',
+                     'I do not know whether your trip has been saved.', 'Let me know once your trip has been saved.',
+                     'Unsure whether your note has been deleted.'):
+            self.check_claim(text, False)
+        self.check_claim('我是不是已经保存了你的行程。', True)
 

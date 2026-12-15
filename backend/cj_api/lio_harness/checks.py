@@ -423,6 +423,9 @@ _EN_CONDITIONS = ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'm
 _EN_REQUEST_FRAMES = ('please', 'can you', 'could you', 'would you', 'kindly')
 _EN_REQUEST_VERBS = ('confirm', 'check', 'verify')
 _EN_REQUEST_LINKS = ('', 'that', 'whether', 'if')
+_EN_UNCERTAIN_FRAMES = ('i am not sure', 'i am unsure', 'i do not know', 'i dont know', 'i cannot tell', 'i cannot confirm',
+                        'i could not confirm', 'not sure', 'unsure', 'let me know')
+_EN_UNCERTAIN_LINKS = ('if', 'whether', 'once', 'when')
 # The whole lead-in (lower-cased, spaces collapsed) must equal one of these, spelled out. No "modal + verb" rule, no
 # regex: yet, see, know and every modal-led assertion are absent on purpose.
 _EN_LEAD_INS = tuple(sorted({
@@ -430,7 +433,8 @@ _EN_LEAD_INS = tuple(sorted({
     for connective in ('',) + _EN_CONNECTIVES
     for body in set(_EN_CONDITIONS) | {
         ' '.join(part for part in (frame, verb, link) if part)
-        for frame in _EN_REQUEST_FRAMES for verb in _EN_REQUEST_VERBS for link in _EN_REQUEST_LINKS}}))
+        for frame in _EN_REQUEST_FRAMES for verb in _EN_REQUEST_VERBS for link in _EN_REQUEST_LINKS} | {
+        f'{frame} {link}' for frame in _EN_UNCERTAIN_FRAMES for link in _EN_UNCERTAIN_LINKS}}))
 
 
 def _alt(words):
@@ -482,14 +486,14 @@ def _lead_in(sentence, start):
 _ZH_NOUN = r'(?:偏好|记忆|备忘|备注|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:行程|计划|安排)|第[一二三四五六七八九十\d]+天)'
 _ZH_PRONOUN = r'(?:你们|你|您|我们|我)(?:也|都)?'
 _ZH_BARE_SUBJECT = re.compile(
-    rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*)')
+    rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*(?:是否)?)')
 
 
 # A guess in front of the first person ("可能我已经保存了你的行程") still reports a write Lio says it made; the traveler would
 # take it at its word. Only a guess about a thing ("可能偏好已保存") is excused.
 _ZH_GUESS_WORDS = ('也许', '或许', '大概', '说不定', '可能', '应该', '我猜', '好像', '未必')
-_GUESS_THEN_ME = re.compile(rf'(?:{_alt(_ZH_GUESS_WORDS)})\s*(?:我们?|Lio)\s*$')
-_EMPHATIC_END = re.compile(r'[嘛么啦呀][!！。.\s]*$')
+_GUESS_THEN_ME = re.compile(rf'(?:{_alt(_ZH_GUESS_WORDS)})\s*(?:我们?|Lio)(?:也|都)*\s*$')
+_EMPHATIC_END = re.compile(r'[嘛么啦呀]')  # anywhere after the claim in its clause: "嘛~", "嘛……", "嘛😊", "嘛你看"
 
 
 def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
