@@ -53,6 +53,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// sign-in, sign-out or cleanup.
     private var unreachable: SessionMaterial?
     @ObservationIgnored private var providerSession = false
+    @ObservationIgnored private let mayUseSavedOffline: (SessionMaterial) throws -> Bool
     @ObservationIgnored private var awaitingFirstVerification = false
     @ObservationIgnored private var attemptedLaunch = false
 
@@ -68,6 +69,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
 
     public init(shell: ShellState, choices: [DevelopmentAccountChoice], persistence: any SessionPersistence, demoMode: Bool = false,
                 providerReceipt: URL? = nil,
+                mayUseSavedOffline: ((SessionMaterial) throws -> Bool)? = nil,
                 material: @escaping (String) throws -> SessionMaterial,
                 verify: @escaping (SessionMaterial) async -> DevelopmentSessionCheck,
                 refresh: ((SessionMaterial) async throws -> SessionMaterial?)? = nil,
@@ -78,6 +80,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
                 identityWillChange: (() -> Void)? = nil,
                 rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)? = nil) {
         self.shell = shell; self.choices = choices; self.demoMode = demoMode
+        self.mayUseSavedOffline = mayUseSavedOffline ?? { _ in providerReceipt == nil }
         let policy: SessionRestorePolicy
         if demoMode, let providerReceipt { policy = .confirmedProvider(receipt: providerReceipt) }
         else { policy = .userInitiatedOnly }
@@ -280,7 +283,6 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
         providerSession = false
-        awaitingFirstVerification = false
         do {
             let operation = try session.beginUserRestore()
             guard let candidate = try session.load(for: operation) else {
@@ -288,7 +290,10 @@ public enum DevelopmentAccountState: Equatable, Sendable {
                 return
             }
             guard current(id, generation, operation) else { return }
-            if demoMode { resuming = (candidate, operation, generation, false) }
+            if demoMode {
+                awaitingFirstVerification = try !mayUseSavedOffline(candidate)
+                resuming = (candidate, operation, generation, false)
+            }
             start(candidate, operation: operation, id: id, generation: generation, save: false)
         } catch {
             guard request == id, shell.generation == generation else { return }

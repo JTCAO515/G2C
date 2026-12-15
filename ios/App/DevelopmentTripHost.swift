@@ -1140,6 +1140,16 @@ private var developmentHostEnvironment: [String: String] {
     @ObservationIgnored lazy var accounts: DevelopmentAccountHost = {
         DevelopmentAccountHost(shell: shell,
             choices: tokens.keys.sorted().map { .init(id: $0, label: $0) }, persistence: persistence, demoMode: demoMode, providerReceipt: providerReceipt,
+            mayUseSavedOffline: { material in
+                #if G2C_DEMO_BETA
+                // Old formal grants do not identify their provider. Only legacy invite
+                // sessions retain the pre-verification offline flow on a manual restore.
+                let saved = try material.withBytes { try DemoInviteSession.decode($0) }
+                return saved.grant.version != AccountSignIn.sessionVersion
+                #else
+                return true
+                #endif
+            },
             material: { [weak self] choice in
                 guard let token = self?.tokens[choice] else { throw SessionFailure.invalidConfiguration }
                 return try SessionMaterial(trustedSDKBytes: Data(token.utf8))

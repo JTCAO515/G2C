@@ -76,9 +76,17 @@ import Testing
         }
         #expect(storage.loads == 0)
     }
+    private func removeReceipt(_ file: URL) {
+        for url in [file, file.appendingPathExtension("permit")] {
+            do { try FileManager.default.removeItem(at: url) }
+            catch CocoaError.fileNoSuchFile { continue }
+            catch { Issue.record("Could not clean up test receipt") }
+        }
+    }
+
     @Test func onlyTheConfirmedGrantSurvivesRecreationAsACandidate() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = MemoryPersistence()
         func launch() -> SessionLifecycle {
             SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
@@ -107,7 +115,7 @@ import Testing
 
     @Test func interruptedLogoutAndFailedKeychainClearBlockBothRoutesAfterRestart() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = MemoryPersistence()
         func launch() -> SessionLifecycle {
             SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
@@ -129,9 +137,105 @@ import Testing
         #expect(try launch().beginConfirmedRestore() != nil)
     }
 
+    @Test(arguments: [false, true])
+    func readOnlyDirectoryAndKeychainFailureCannotReviveGrant(legacy: Bool) throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer {
+            do {
+                try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+                try FileManager.default.removeItem(at: directory)
+            } catch { Issue.record("Could not clean up test receipt directory") }
+        }
+        let file = directory.appendingPathComponent("receipt")
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        let login = launch()
+        if legacy {
+            store.material = try material()
+            #expect(try login.load(for: login.beginUserRestore()) != nil)
+        } else {
+            try login.save(material(), for: login.beginTrustedSDKSave(), confirmedProvider: true)
+        }
+        let original = try Data(contentsOf: file)
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        store.failure = .keychain(errSecInteractionNotAllowed)
+        #expect(throws: (any Error).self) { try login.recordDeparture() }
+        #expect(login.clearWithSettlement() == .failed(.keychain(errSecInteractionNotAllowed)))
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        store.failure = nil
+        #expect(store.material != nil && !store.tombstone)
+        #expect(try Data(contentsOf: file) == original)
+        #expect(try Data(contentsOf: file.appendingPathExtension("permit")).isEmpty)
+        #expect(try launch().beginConfirmedRestore() == nil)
+        let next = launch()
+        #expect(throws: SessionFailure.restorationBlocked) { try next.load(for: next.beginUserRestore()) }
+        try next.clear()
+        try next.save(material(), for: next.beginTrustedSDKSave(), confirmedProvider: true)
+        #expect(try launch().beginConfirmedRestore() != nil)
+    }
+
+    @Test func missingPermitNeverUpgradesAnOldDigestOrRevivesAfterAnInterruptedLogin() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { removeReceipt(file) }
+        let permit = file.appendingPathExtension("permit")
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        let old = launch()
+        try old.save(material(), for: old.beginTrustedSDKSave(), confirmedProvider: true)
+        try FileManager.default.removeItem(at: permit)
+        #expect(try launch().beginConfirmedRestore() == nil)
+        let manual = launch()
+        #expect(throws: SessionFailure.restorationBlocked) { try manual.load(for: manual.beginUserRestore()) }
+        #expect(store.loads == 0)
+        try manual.clear()
+        store.failure = .keychain(errSecInteractionNotAllowed)
+        let operation = try manual.beginTrustedSDKSave()
+        #expect(throws: SessionFailure.keychain(errSecInteractionNotAllowed)) {
+            try manual.save(material(), for: operation, confirmedProvider: true)
+        }
+        store.failure = nil
+        #expect(try launch().beginConfirmedRestore() == nil)
+        let after = launch()
+        #expect(throws: SessionFailure.restorationBlocked) { try after.load(for: after.beginUserRestore()) }
+        try after.clear()
+        try after.save(material(), for: after.beginTrustedSDKSave(), confirmedProvider: true)
+        #expect(try launch().beginConfirmedRestore() != nil)
+    }
+
+    @Test func failedRearmAfterNewGrantWriteKeepsThePreviousDenial() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { removeReceipt(file) }
+        let permit = file.appendingPathExtension("permit")
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        let login = launch()
+        try login.save(material(), for: login.beginTrustedSDKSave(), confirmedProvider: true)
+        try login.clear()
+        // Refuse the last atomic rename after Keychain and the new binding have been written.
+        try FileManager.default.removeItem(at: permit)
+        try FileManager.default.createDirectory(at: permit, withIntermediateDirectories: false)
+        let candidate = try SessionMaterial(trustedSDKBytes: Data([2]))
+        let operation = try login.beginTrustedSDKSave()
+        #expect(throws: SessionFailure.storageUnavailable) {
+            try login.save(candidate, for: operation, confirmedProvider: true)
+        }
+        #expect(store.material?.withBytes { $0 == Data([2]) } == true)
+        try FileManager.default.removeItem(at: permit)
+        #expect(try launch().beginConfirmedRestore() == nil)
+        let manual = launch()
+        #expect(throws: SessionFailure.restorationBlocked) { try manual.load(for: manual.beginUserRestore()) }
+    }
+
     @Test func lockedReadAndDamagedReceiptNeverAuthorizeOrDestroyAGrant() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = MemoryPersistence()
         func launch() -> SessionLifecycle {
             SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))

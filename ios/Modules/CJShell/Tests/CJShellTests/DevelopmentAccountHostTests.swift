@@ -220,6 +220,14 @@ import CJSession
         #expect(host.state == .signedOut && activations == 1 && store.value == nil)
     }
 
+    private func removeReceipt(_ file: URL) {
+        for url in [file, file.appendingPathExtension("permit")] {
+            do { try FileManager.default.removeItem(at: url) }
+            catch CocoaError.fileNoSuchFile { continue }
+            catch { Issue.record("Could not clean up test receipt") }
+        }
+    }
+
     private func providerStore(_ file: URL) throws -> DevelopmentStore {
         let store = DevelopmentStore()
         let original = SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
@@ -230,7 +238,7 @@ import CJSession
 
     @Test func coldStartWaitsForVerificationEvenOfflineAndAcrossSceneReentry() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = try providerStore(file), checks = DevelopmentChecks(), shell = try makeShell()
         var activations = 0
         let host = DevelopmentAccountHost(shell: shell, choices: [], persistence: store, demoMode: true,
@@ -259,10 +267,76 @@ import CJSession
         #expect(activations == 1 && store.clears == 0)
     }
 
+    @Test(arguments: [DevelopmentSessionCheck.serverRejected, .expired, .accepted(account: "A")])
+    func oldFormalSessionStaysPrivateUntilManualVerification(_ answer: DevelopmentSessionCheck) async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { removeReceipt(file) }
+        let store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("old-formal".utf8))
+        var activations = 0
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, mayUseSavedOffline: { _ in false },
+            material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { await checks.check($0) }, activate: { _, _, _ in activations += 1 }, invalidate: {})
+        try host.restoreConfirmedProvider { _ in true }
+        #expect(store.loads == 0 && checks.replies.isEmpty && host.state == .signedOut)
+        host.restore()
+        await wait { checks.replies.count == 1 }
+        try #require(checks.replies.count == 1)
+        #expect(unreachable(host) == nil && host.isResuming)
+        checks.replies[0].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == nil && activations == 0 && store.value != nil)
+        host.resume()
+        await wait { checks.replies.count == 2 }
+        try #require(checks.replies.count == 2)
+        #expect(unreachable(host) == nil)
+        host.sceneChanged(.inactive)
+        host.sceneChanged(.background)
+        checks.replies[1].resume(returning: .accepted(account: "A"))
+        host.sceneChanged(.active)
+        await wait { checks.replies.count == 3 }
+        try #require(checks.replies.count == 3)
+        checks.replies[2].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == nil && activations == 0 && store.value != nil)
+        host.resume()
+        await wait { checks.replies.count == 4 }
+        try #require(checks.replies.count == 4)
+        checks.replies[3].resume(returning: answer)
+        await wait { host.state != .checking }
+        if case .accepted = answer {
+            #expect(activations == 1 && host.state == .signedIn("A"))
+            host.suspend()
+            host.resume()
+            await wait { checks.replies.count == 5 }
+            try #require(checks.replies.count == 5)
+            checks.replies[4].resume(returning: .networkUnknown)
+            await wait { host.state == .networkUnknown }
+            #expect(unreachable(host) == "old-formal")
+        } else {
+            #expect(store.blocked && activations == 0 && unreachable(host) == nil)
+        }
+    }
+
+    @Test func inviteRetainsItsExplicitOfflineFlowInBeta() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { removeReceipt(file) }
+        let store = DevelopmentStore()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("invitation".utf8))
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, mayUseSavedOffline: { _ in true },
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { _ in .networkUnknown },
+            activate: { _, _, _ in Issue.record("offline activation") }, invalidate: {})
+        host.restore()
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == "invitation")
+    }
+
     @Test(arguments: [DevelopmentSessionCheck.serverRejected, .expired])
     func coldStartDenialBlocksRelaunch(_ denial: DevelopmentSessionCheck) async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = try providerStore(file)
         let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
             providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
@@ -278,7 +352,7 @@ import CJSession
     @Test(arguments: ["switch", "logout", "cleanup"])
     func lateColdStartCannotUndoDeparture(_ action: String) async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = try providerStore(file), checks = DevelopmentChecks()
         var activated: [String] = []
         let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
@@ -310,7 +384,7 @@ import CJSession
 
     @Test func verifiedRenewalReplacesTheColdStartBindingOnlyForTheSameSession() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = try providerStore(file)
         let old = store.value
         var activations = 0
@@ -333,7 +407,7 @@ import CJSession
 
     @Test func launchExcludesDevelopmentAndNonProviderMaterial() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: file) }
+        defer { removeReceipt(file) }
         let store = try providerStore(file)
         for demo in [false, true] {
             let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: demo,

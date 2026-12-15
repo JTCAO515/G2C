@@ -146,9 +146,15 @@ public struct SessionOperation: Equatable, Sendable {
     private func readMaterial(for operation: SessionOperation, automatic: Bool) throws -> SessionMaterial? {
         try consume(operation, purpose: .load)
         do {
-            if !automatic, try receipt?.read() == .denied { throw SessionFailure.restorationBlocked }
+            let decision = automatic ? nil : try receipt?.read()
+            guard decision != .denied else { throw SessionFailure.restorationBlocked }
             let material = try persistence.load()
             guard isCurrent(operation) else { throw SessionFailure.staleOperation }
+            if decision == .legacy, let material {
+                // A manual upgrade must also have a revocable permit before any use.
+                // This creates no provider approval and copies no credential.
+                try receipt?.record(material, confirmed: false)
+            }
             state = material == nil ? .missing : .loadedNeedsVerification
             return material
         } catch {
