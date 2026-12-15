@@ -444,7 +444,7 @@ _COMPLETED = (
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
     (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), ('memory_write', 'trip_save')),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
     (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:deleted|erased)\b', _I), ('memory_delete',)),
 )
@@ -468,6 +468,15 @@ def _lead_in(sentence, start):
     return _CLAUSE_BREAK.split(sentence[cut:start])[-1]
 
 
+# What may stand between a condition and the completed-write word when the subject is part of the lead-in: the bare
+# subject itself, nothing else ("请确认你的偏好" / "请确认偏好和行程都"). "别担心" + claim, or a second noun after other words,
+# is not a subject.
+_ZH_NOUN = r'(?:偏好|记忆|备忘|备注|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:行程|计划|安排)|第[一二三四五六七八九十\d]+天)'
+_ZH_PRONOUN = r'(?:你们|你|您|我们|我)(?:也|都)?'
+_ZH_BARE_SUBJECT = re.compile(
+    rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*)')
+
+
 def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
     """True when the lead-in is a closed-list condition, request or denial and nothing else.
     subject_prefix: the characters of the claim's own match before its subject noun ("请确认" in "请确认偏好已保存").
@@ -477,7 +486,8 @@ def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
         found = _ZH_EXEMPT.match(text)
         if not found:
             return False
-        return len(text) - found.end() <= (10 if subject_inside else 0)
+        rest = text[found.end():]
+        return rest == '' or (subject_inside and bool(_ZH_BARE_SUBJECT.fullmatch(rest)))
     tokens = re.findall(r"[a-z']+", lead_in.lower())
     if not tokens or len(tokens) > 8:
         return False
@@ -495,7 +505,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
                 continue
             before = _lead_in(sentence, match.start())
             rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
-            if _exempt(before, subject_inside=True) or _ASKING.search(rest) or \
+            active = re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0])
+            if _exempt(before, subject_inside=not active) or _ASKING.search(rest) or \
                     _CONDITIONAL_TAIL.match(sentence[match.end():]):
                 continue
             after = _ANY_DONE.search(rest)
@@ -512,7 +523,7 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             if not objects or ('memory' not in objects and not days
                                and not re.search(r'你的|您的|\byour\b|行程', clause, _I)):
                 continue
-            if kinds == ('memory_delete',) or kinds == ('memory_write', 'trip_save'):
+            if kinds == ('memory_delete',):
                 if not done.intersection(kinds):
                     return True
                 continue
@@ -536,7 +547,14 @@ def _unbacked(sentence, done, trip_labels):
             prefix = match[0][:noun.start()] if noun else ''
             # An excuse covers one subject. A broad match may run on into a second clause ("…已保存, and your note has
             # been deleted", "…偏好、第3天的行程我已更新"): only the first completed-write word is excused.
-            if _exempt(before, prefix) and not (noun and re.search(r'我', match[0][noun.end():])):
+            # The subject between the condition and the completed-write word must be a bare subject: not "我已…", not
+            # "偏好与此同时你的偏好", and not an active "已为你保存" whose subject is only a topic.
+            subject = match[0][len(prefix):]
+            done_at = re.search(r'已', subject)
+            subject = subject[:done_at.start()] if done_at else subject
+            bare = not noun or not _CJK.search(before + prefix) or bool(_ZH_BARE_SUBJECT.fullmatch(subject)) or subject == ''
+            if _exempt(before, prefix) and bare and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
+                    not (noun and re.search(r'我', match[0][noun.end():])):
                 first = _ANY_DONE.search(match[0])
                 covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))
                 continue

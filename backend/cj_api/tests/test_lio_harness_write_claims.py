@@ -941,3 +941,30 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('If you tap Confirm, your trip is saved only then.', True)
         self.check_claim('If your trip is saved, open it.', False)
 
+    def test_if_one_write_is_saved_but_another_is_deleted_a_zero_receipt_reply_is_stopped(self):
+        """Fail-closed trade-off (stop point 6, approved): a condition that covers two completed writes is not excused.
+        It costs one extra retry for a sentence that is really a condition, and never lets a zero-receipt claim through."""
+        text = 'If your preference has been saved but your note has been deleted, say so.'
+        self.check_claim(text, True)
+        self.check_claim(text, False, MEMORY, WriteStatus('memory_delete', 'Note', 'done'))
+
+    def test_a_note_or_save_fallback_needs_the_receipt_of_the_object_it_names(self):
+        """Seventh review: "记下/记住" no longer accepts a trip receipt for a preference, or the wrong day."""
+        day_two = WriteStatus('trip_save', '第二天', 'done')
+        self.check_claim('请确认你的偏好已保存，所以已帮你记住了不吃辣的偏好。', True, day_two)
+        self.check_claim('请确认你的偏好已保存，所以已帮你记住了不吃辣的偏好。', False, MEMORY)
+        self.check_claim('请确认你的偏好已保存，然后已帮你记下了第三天行程。', True, day_two)
+        self.check_claim('请确认你的偏好已保存，然后已帮你记下了第三天行程。', True, MEMORY)
+
+    def test_a_word_after_the_condition_that_is_not_the_subject_leaves_a_claim(self):
+        """"别担心", "与此同时", "所以", a helper-word verb: only a bare subject may follow a condition."""
+        for text in ('请确认你的偏好已保存，别担心已为你保存行程。', '请确认你的偏好已保存，别担心我已删除你的备注。',
+                     '请确认你的偏好已保存，不要担心我已删除你的备注。', '请再确认第二天行程已经帮你更新了第三天行程。',
+                     '请再确认第二天行程也已为你保存行程。', '还没确认偏好与此同时你的偏好已保存。',
+                     '可能第二天会下雨所以已为你保存行程。', '麻烦你确认第二天行程我已删除你的备注。',
+                     '请确认第二天行程我已删除那条旧记忆。', '请再确认第二天行程我已记下你的偏好。'):
+            self.check_claim(text, True)
+        self.check_claim('请确认你的偏好已保存，别担心已为你保存行程。', False, MEMORY, TRIP)
+        for text in ('如果你已经保存了这个行程，可以在行程页看到。', '请确认偏好和行程都已保存。', '请确认你的偏好已保存。'):
+            self.check_claim(text, False)
+
