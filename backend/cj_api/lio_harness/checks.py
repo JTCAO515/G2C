@@ -154,8 +154,12 @@ _ZH_VERB = rf'(?:{_ZH_SAVE}|{_ZH_DELETE}|{_ZH_EDIT}|{_ZH_NOTE})(?!的)'
 _ZH_HELP = rf'(?:帮你|为你|给你)?(?:[把将](?:(?!{_ZH_VERB})[^，,。！？!?；;]){{1,24}}?)?'
 _ZH_TRIP = r'(?:行程|计划|安排)'
 _ZH_MEMORY = r'(?:偏好|记忆|备忘|备注)'
-_ZH_SUBJECT = (rf'(?:你的|您的)?(?:{_ZH_TRIP}|{_ZH_MEMORY}|'
-               rf'{_ZH_DAY}(?:[和及、]{_ZH_DAY})*(?:的?{_ZH_TRIP})?)')
+_ZH_ADJ = r'(?:(?:最新|新增|更新后|修改后|新)的?)?'
+# A noun may carry a short descriptor ("喝茶偏好"). Several subjects may share one verb ("偏好和行程都已保存").
+_ZH_ONE = (rf'(?:你的|您的)?(?:{_ZH_ADJ}(?:{_ZH_TRIP}|{_ZH_MEMORY})|'
+           rf'{_ZH_DAY}(?:[和及、]{_ZH_DAY})*(?:的?{_ZH_ADJ}{_ZH_TRIP})?|'
+           rf'[\u4e00-\u9fff]{{1,4}}{_ZH_MEMORY})')
+_ZH_SUBJECT = rf'{_ZH_ONE}(?:[和及与、]{_ZH_ONE})*'
 _ZH_PASSIVE = rf'{_ZH_SUBJECT}[也都]?(?:我?已经?(?:被我?)?|被我?(?:已经?)?)'
 
 
@@ -179,20 +183,25 @@ _EN_MEMORY = r'(?:memory|memories|notes?|preferences?)\b'
 _EN_NOUN = rf'(?:{_EN_TRIP}|{_EN_MEMORY})'
 _EN_DATED = rf'{_EN_DAY}(?: (?:itinerary|plan))?'
 _EN_DET = r'(?:your|the)\s+'
-_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_DATED}|{_EN_DET}{_EN_NOUN})'
+# Words that describe the object ("your new Day 2 plan", "the updated itinerary") never end the subject, even when
+# they look like a write verb. At most two, so a real predicate is not swallowed.
+_EN_ADJ = r'(?:(?:new|newly|updated|revised|changed|edited|latest|current|whole|full|final|existing|old|previous|saved|stored)\s+){0,2}'
+_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN})'
 _EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
-_EN_MEMBER = rf'(?:{_EN_DET})?(?:{_EN_DATED}|{_EN_NOUN})'
+_EN_MEMBER = rf'(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})'
 _NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
 _EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
                 r'[^,.!?;:&—]){1,40}(?<!\s))?')
-_EN_PASSIVE = (rf'{_EN_SUBJECT}{_EN_MODIFIER}(?:{_EN_JOIN}{_EN_MEMBER}{_EN_MODIFIER})*\s+(?:have been|are|were)\s+|'
-               rf'{_EN_SUBJECT}{_EN_MODIFIER}\s+(?:has been|is|was)\s+')
+_EN_ADV = r'(?:(?:now|also|both|all|each|just|safely|already)\s+)*'
+_EN_PASSIVE = (rf'{_EN_SUBJECT}{_EN_MODIFIER}(?:{_EN_JOIN}{_EN_MEMBER}{_EN_MODIFIER})*\s+'
+               rf'(?:have\s+{_EN_ADV}been|are|were)\s+{_EN_ADV}|'
+               rf'{_EN_SUBJECT}{_EN_MODIFIER}\s+(?:has\s+{_EN_ADV}been|is|was)\s+{_EN_ADV}')
 # Retain the original bounded recognition of "has/have been" even when a
 # qualifier does not fit the exact subject grammar. Never skip a claim just
 # because its targets are harder to parse.
 _EN_YOURS = (rf'(?:(?:{_EN_PASSIVE})(?:(?:now|already|also|successfully)\s+)?'
              r'(?!\w+\s+(?:only\s+)?(?:if|once|when|after)\b)|'
-             rf'(?P<qualified>{_EN_SUBJECT}[^.!?]{{0,40}}?\b(?:has|have) been\s+))')
+             rf'(?P<qualified>{_EN_SUBJECT}[^.!?]{{0,40}}?\b(?:has|have)\s+{_EN_ADV}been\s+))')
 _LOCAL_PASSIVE = re.compile(rf'(?:{_EN_PASSIVE})\Z', _I)
 # Plain "I saved" only with what was saved after it: "I saved the best for last" is an idiom.
 _EN_SAVED = (rf"\bI(?:'ve| have|'ve just| have just)\s+(?:also\s+)?{_EN_SAVE}|"
@@ -250,6 +259,21 @@ _NON_ASSERTION = re.compile(r'没有|没能|尚未|未曾|不曾|无需|准备|�
 _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 
 
+_ATTRIBUTIVE = re.compile(r'\b(?:your|the|my|a|an)\s+(?:(?:previously|newly|new|latest|recently)\s+)*$', _I)
+
+
+def _split_context(target):
+    """'preference for tea and your new Day 2 plan' -> ('preference ', 'your new Day 2 plan').
+    The words after 'for' are context, but a coordinated subject that follows them is a second object."""
+    context = _CONTEXT.search(target)
+    if not context:
+        return target, ''
+    parts = re.split(_EN_JOIN, target[context.end():], flags=_I)
+    # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject.
+    later = [part for part in parts[1:] if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I)]
+    return target[:context.start()], ' '.join(later)
+
+
 def _unsupported_target(target, kinds, done, trip_labels):
     # "Preference for this trip" only needs a memory receipt. The next joint object
     # starts afresh, even when it follows a modifier like "for quiet hotels".
@@ -257,12 +281,13 @@ def _unsupported_target(target, kinds, done, trip_labels):
         return True
     if kinds == ('memory_write',):
         return False  # "noted" already requires a memory write
-    primary = _CONTEXT.split(target, 1)[0]
+    primary, later = _split_context(target)
     objects = {m.lastgroup for m in _OBJECT.finditer(primary)}
     if objects == {'memory'}:
-        target = primary
+        target = f'{primary} {later}'
     elif not objects:
         objects = {m.lastgroup for m in _OBJECT.finditer(target)}
+    objects |= {m.lastgroup for m in _OBJECT.finditer(later)}
     days = {m[0].casefold() for m in _DAY.finditer(target)}
     if days:
         objects.add('trip')
@@ -283,7 +308,7 @@ def _predicates(part):
         before = part[start:verb.start()]
         if verb[0] == '备注' and not part.startswith('了', verb.end()):
             continue
-        if re.search(r'\b(?:your|the|my|a|an)\s+(?:previously )?$', before, _I):
+        if _ATTRIBUTIVE.search(before):
             continue
         yield verb
         start = verb.end()
@@ -314,6 +339,46 @@ def _write_targets(first, rest, action):
             yield part[verb.start():end], action
 
 
+def _joined_prefix(sentence, start):
+    """The subject words before a passive claim that the pattern did not reach: 'Your preference for tea and your
+    old Day 2 plan are saved' may match only from 'Day 2 plan'. Reach back over a coordination ('and', ',') up to the
+    previous predicate or clause end, so a word list can never decide which object goes unchecked."""
+    head = sentence[:start]
+    cut = 0
+    for verb in _predicates(head):
+        if (re.search(r"\b(?:I|we)(?:'ve| have| just|'ve just| have just)?\s+(?:also\s+)?$", head[:verb.start()], _I)
+                or re.search(r'\b(?:been|is|are|was|were)\s+(?:(?:not|now|also|both|all|each|just|safely|already)\s+)*$',
+                           head[:verb.start()], _I)):
+            cut = verb.end()  # a finished clause ("I deleted", "has not been saved"): what follows is a new one
+    if cut:
+        return ''  # what follows an earlier verb is that verb's own object
+    for end in re.finditer(_END, head, _I):
+        cut = max(cut, end.end())
+    prefix = head[cut:]
+    # A finite verb of its own ("looks good, and ...") makes the earlier words another clause.
+    finite = re.search(r'\b(?:looks?|sounds?|seems?|is|are|was|were|has|have|had|will|would|can|could|should|may|might|'
+                       r'do|does|did|go|goes|went)\b', prefix, _I)
+    # "tea which is green and ...": a relative clause belongs to the first object, so the object stays in scope.
+    relative = re.search(rf'{_EN_NOUN}(?:\s+for\s+\w+)?\s*,?\s*(?:which|that|who)\b(?:\s+\w+){{0,3}}\s*$',
+                         prefix[:finite.start()], _I) if finite else None
+    if finite and (not relative or re.fullmatch(r'looks?|sounds?|seems?', finite[0], _I)):
+        return ''
+    if len(prefix) <= 160 and re.search(rf'{_EN_JOIN}(?:[\w-]+\s+){{0,6}}$', prefix, _I):
+        return prefix
+    return ''
+
+
+# A Chinese match that opens with a condition, a concession, a guess or a denial is not a claim. The words are looked
+# for in the whole match, so the descriptor words in front of the noun need no exclusion list of their own.
+# A hedge is a condition, concession, guess or denial word standing DIRECTLY before the subject ("如果你的偏好", "请确认偏好",
+# "我猜偏好"). Words that merely sit inside a descriptor or an object ("不是很辣的偏好", "好像很辣的偏好", "只要清淡的偏好",
+# "把你不是很辣的偏好") are not followed by the subject, so they never hide a claim.
+_ZH_HEDGE = re.compile(
+    r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|等|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
+    r'不要以为|别以为|以为|我猜|好像|未必|确认|还没|没有?|未|能否|是否)'
+    r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
+
+
 def _unbacked(sentence, done, trip_labels):
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
@@ -321,13 +386,20 @@ def _unbacked(sentence, done, trip_labels):
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
                 continue
+            # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
+            # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
+            noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
+            if noun and _ZH_HEDGE.search(match[0][:noun.end() + 1]):
+                continue
             target = match[0]
             if match['qualified']:
                 # A broad match can begin at the previous action's object
                 # ("I deleted your note while your trip has been saved").
                 local = _LOCAL_PASSIVE.search(match['qualified'])
-                if local and _SHARED_ACTION.search(sentence[:match.start() + local.start()]):
+                if local and any(_predicates(sentence[:match.start() + local.start()])):
                     target = target[local.start():]
+            if re.match(_EN_SUBJECT, target, _I):
+                target = _joined_prefix(sentence, match.start()) + target
             destination = _DESTINATION.search(target)
             if destination:
                 target = target[destination.start():]
