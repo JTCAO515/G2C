@@ -61,7 +61,7 @@ def _require_original_schema54(control,lineage):
 
 
 # Reviewed multi-step upgrades (schema_chain.CHAIN_FROM): the 58.1 release carries 0056-0059 (#1769 #1770 #1771
-# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, and S24 carries 0068-0070 on a host at 67. Every
+# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, and S24 carries 0068-0071 on a host at 67. Every
 # original image accepts exactly its own chain, so each chain is applied together under one signed anchor instead of
 # one image per migration.
 
@@ -74,14 +74,14 @@ def _require_original_schema55(control,lineage):
 
 
 # After the 55 -> 59 chain, every later migration is appended one at a time (0060 #1973, 0061 #1994, ...): one
-# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 70).
+# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 71).
 # 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
 EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
     """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then each later anchor below
-    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..69 for the 70 chain)."""
+    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..70 for the 71 chain)."""
     _require_original_schema55(control,lineage)
     for prior_target in prior_anchors(target):
         prior=checkpoint.verified(control/(schema_anchor(prior_target)+'.json'))
@@ -240,19 +240,34 @@ def rollback_tables(target):
     return tables
 
 
+# Rows a down keeps refusing that live in tables it does not drop: the same conditions as the down's own guard, read
+# first so the runbook stops before anything runs. 0071 (#3278) refuses new-format memory rows and card origins; its
+# dropped tables (including cj_memory_erasure_pre0071, the copy of the manifests at up time) are counted as usual.
+ROLLBACK_RETAINED={
+    71:(('cj_memory_item[new format]',
+         "SELECT count(*) FROM public.cj_memory_item WHERE command_schema IS NOT NULL"
+         " OR status NOT IN ('active','candidate','disabled','withdrawn') OR context_kind NOT IN ('legacy','travel')"
+         " OR reviewed_at IS NOT NULL OR state_changed_at IS NOT NULL OR superseded_by_sha256 IS NOT NULL"),
+        ('cj_memory_history_origin[card]',
+         "SELECT count(*) FROM public.cj_memory_history_origin WHERE origin_kind<>'job'")),
+}
+
+
 def rollback_rows(db,target):
-    """Read-only row counts of the tables migration `target` created; nonzero forbids its down."""
+    """Read-only row counts of the tables migration `target` created, plus the rows its down refuses elsewhere
+    (ROLLBACK_RETAINED); nonzero forbids its down."""
     counts={name:db.execute(sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))).fetchone()[0]
             for name in rollback_tables(target)}
+    counts.update((name,db.execute(query).fetchone()[0]) for name,query in ROLLBACK_RETAINED.get(target,()))
     if any(counts.values()):raise ValueError(f'rollback{target}_tables_hold_rows: stop and ask JT')
     return counts
 
 
 def rollback_step_rows(db,target):
     """Read-only check for undoing one Hong Kong step (`--check-rollback N`): every migration the step applied,
-    newest first (67 -> 63: 0067, 0066, 0065, 0064; 70 -> 67: 0070, 0069, 0068), each through rollback_rows. A
+    newest first (67 -> 63: 0067, 0066, 0065, 0064; 71 -> 67: 0071, 0070, 0069, 0068), each through rollback_rows. A
     step's downs then run in that order; each down still refuses on its own guard (0067: staff write audit rows;
-    0065: password hashes; 0069: unerased trace rows)."""
+    0065: password hashes; 0069: unerased trace rows; 0071: rows it reads first, ROLLBACK_RETAINED)."""
     return {version:rollback_rows(db,version) for version in reversed(chain_versions(target))}
 
 
