@@ -263,7 +263,18 @@ extension LioRichItinerary {
         try write(all.filter { $0.plan.tripID != tripID })
     }
 
-    private func records() throws -> [(savedAt: Date, plan: LioPlanSummary)] {
+    /// Compare the exact saved trip before changing it. Keep its position in the list:
+    /// a place edit must not silently select a different trip for the traveller.
+    fileprivate func replaceTemplate(_ expected: LioPlanSummary, with updated: LioPlanSummary) throws {
+        var all = try records(requireIntact: true)
+        guard let index = all.firstIndex(where: { $0.plan == expected }) else {
+            throw LioSavedPlansModel.PlaceChangeError.changed
+        }
+        all[index].plan = updated
+        try write(all)
+    }
+
+    private func records(requireIntact: Bool = false) throws -> [(savedAt: Date, plan: LioPlanSummary)] {
         guard isCurrent() else { throw CancellationError() }
         let data: Data
         do {
@@ -281,10 +292,13 @@ extension LioRichItinerary {
                                                        startDate: plan.startDate, undated: plan.undated, days: plan.days))
             }
         case Self.currentVersion:
-            found = try decoder.decode(ArchiveV2Read.self, from: data).records.compactMap { entry in
+            let entries = try decoder.decode(ArchiveV2Read.self, from: data).records
+            found = entries.compactMap { entry in
                 guard let record = entry.value, let plan = try? record.plan() else { return nil }
                 return (record.savedAt, plan)
             }
+            // A place edit must not drop an unrelated record that the list skipped.
+            if requireIntact && found.count != entries.count { throw LioRoadbookArchive.Failure.invalidValue }
         case let unknown:
             throw UnsupportedVersion(version: unknown)
         }
@@ -295,6 +309,7 @@ extension LioRichItinerary {
                (kept.plan.tripVersion, kept.savedAt) >= (entry.plan.tripVersion, entry.savedAt) { continue }
             best[entry.plan.tripID] = entry
         }
+        if requireIntact && best.count != found.count { throw LioRoadbookArchive.Failure.invalidValue }
         return best.values.sorted { $0.savedAt != $1.savedAt ? $0.savedAt > $1.savedAt : $0.plan.tripID < $1.plan.tripID }
     }
 
@@ -342,7 +357,10 @@ final class LioSavedPlansModel {
     private func reload() {
         guard let store else { return }
         do {
-            cached = try store.load()
+            let current = try store.load()
+            if let pendingChange, !current.contains(pendingChange.original) { self.pendingChange = nil }
+            if let undoableChange, !current.contains(undoableChange.revised) { self.undoableChange = nil }
+            cached = current
             newerVersion = false
         } catch is LioSavedPlans.UnsupportedVersion {
             newerVersion = true
@@ -351,6 +369,110 @@ final class LioSavedPlansModel {
 
     /// The same version of the same trip; a newer version of a saved trip can be saved again.
     func isSaved(_ plan: LioPlanSummary) -> Bool { plans.contains(plan) }
+
+    // #2136 B. Only trips made from a popular route belong to this writer. A saved chat
+    // summary, including a Journey projection, is never an editable server document.
+    enum Destination {
+        case name(String)
+        case templateStop(String)
+    }
+
+    struct PlaceChange {
+        fileprivate let id = UUID()
+        fileprivate let original: LioPlanSummary
+        fileprivate let revised: LioPlanSummary
+        let before: LioRichItinerary.Stop
+        let after: LioRichItinerary.Stop
+    }
+
+    enum PlaceChangeError: Error { case changed, readBackRequired }
+    @ObservationIgnored private var pendingChange: PlaceChange?
+    @ObservationIgnored private var undoableChange: PlaceChange?
+
+    /// A preview grants no write. Only an explicit choice of a checked template stop
+    /// supplies a location. Text, even an exact match in the library, stays unlocated.
+    func preparePlaceChange(in plan: LioPlanSummary, stopID: String, to destination: Destination) -> PlaceChange? {
+        pendingChange = nil
+        let routes = LioRoadbookTemplates.all(.chinese)
+        guard writable, plan.source == .template, plan.tripVersion == 0, isSaved(plan),
+              LioRoadbookTemplates.checked[stopID] != nil,
+              let route = routes.first(where: { LioPlanSummary(template: $0).tripID == plan.tripID }),
+              route.itinerary.days.contains(where: { $0.stops.contains { $0.id == stopID } }) else { return nil }
+        let trip = plan.itinerary
+        let matches = trip.days.flatMap(\.stops).filter { $0.id == stopID }
+        guard matches.count == 1, let old = matches.first, old.fixed != true else { return nil }
+        let place: LioRichItinerary.Place
+        let kind: LioRichItinerary.Kind
+        switch destination {
+        case .name(let raw):
+            let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, name.count <= LioTripCanvas.maximumNameLength,
+                  !name.contains(where: \.isNewline), LioPublicDisplay.permitsText(name) else { return nil }
+            place = .init(nameZH: name, nameEN: name, address: nil, matched: false, point: nil)
+            kind = .unspecified
+        case .templateStop(let id):
+            let choices = routes.flatMap { $0.itinerary.days }.flatMap(\.stops)
+                .filter { $0.id == id }
+            guard choices.count == 1, let chosen = choices.first, chosen.place.mapPoint != nil else { return nil }
+            place = chosen.place
+            kind = chosen.kind
+        }
+        guard place != old.place else { return nil }
+        let next = LioRichItinerary.Stop(id: stopID, kind: kind, text: "", time: old.time, place: place,
+                                         note: nil, tip: nil, fixed: old.fixed)
+        let days = trip.days.map { day in
+            LioRichItinerary.Day(number: day.number, date: day.date, theme: day.theme, area: day.area,
+                                 stops: day.stops.map { $0.id == stopID ? next : $0 },
+                                 legs: day.legs.filter { $0.fromID != stopID && $0.toID != stopID })
+        }
+        let itinerary = LioRichItinerary(title: trip.title, undated: trip.undated, days: days,
+                                         lodgingArea: trip.lodgingArea, hotels: trip.hotels)
+        var revised = LioPlanSummary(tripID: plan.tripID, tripVersion: plan.tripVersion, source: plan.source,
+                                     startDate: plan.startDate, itinerary: itinerary)
+        revised.memoryUsed = plan.memoryUsed
+        let change = PlaceChange(original: plan, revised: revised, before: old, after: next)
+        pendingChange = change
+        return change
+    }
+
+    func cancelPlaceChange(_ change: PlaceChange) {
+        if pendingChange?.id == change.id { pendingChange = nil }
+    }
+
+    func confirmPlaceChange(_ change: PlaceChange, in current: LioPlanSummary) throws -> LioPlanSummary {
+        guard pendingChange?.id == change.id else { throw PlaceChangeError.changed }
+        pendingChange = nil
+        let result = try replace(change.original, with: change.revised, in: current)
+        undoableChange = change
+        return result
+    }
+
+    func undoPlaceChange(_ change: PlaceChange, in current: LioPlanSummary) throws -> LioPlanSummary {
+        guard undoableChange?.id == change.id else { throw PlaceChangeError.changed }
+        undoableChange = nil
+        pendingChange = nil
+        return try replace(change.revised, with: change.original, in: current)
+    }
+
+    private func replace(_ expected: LioPlanSummary, with updated: LioPlanSummary,
+                         in current: LioPlanSummary) throws -> LioPlanSummary {
+        guard let store, writable, current == expected, isSaved(expected) else { throw PlaceChangeError.changed }
+        do {
+            try store.replaceTemplate(expected, with: updated)
+        } catch PlaceChangeError.changed {
+            reload()
+            throw PlaceChangeError.changed
+        }
+        do {
+            cached = try store.load()
+        } catch {
+            cached.removeAll { $0.tripID == expected.tripID }
+            throw PlaceChangeError.readBackRequired
+        }
+        guard let saved = plans.first(where: { $0 == updated }) else { throw PlaceChangeError.readBackRequired }
+        failedTripIDs.remove(saved.tripID)
+        return saved
+    }
 
     /// #1725: the popular route is saved as a trip (in either language; the id is the route's).
     func isSavedTemplate(_ roadbook: LioRoadbook) -> Bool {
@@ -404,6 +526,11 @@ final class LioSavedPlansModel {
     @discardableResult
     func saveTemplate(_ roadbook: LioRoadbook) -> LioPlanSummary? {
         guard let store else { return nil }
+        // A delayed "Use as my trip" action must not restore the original over a confirmed edit.
+        let id = LioPlanSummary(template: roadbook).tripID
+        if let existing = plans.first(where: { $0.tripID == id }) {
+            return existing.source == .template ? existing : nil
+        }
         let saved = try? store.saveTemplate(roadbook)
         reload()
         return saved.flatMap { cached.contains($0) ? $0 : nil }

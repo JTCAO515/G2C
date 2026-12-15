@@ -1,0 +1,230 @@
+import Foundation
+import Testing
+import Observation
+@testable import CJLioUser
+
+/// #2136 B / #1723. A local template has one saved itinerary even when the canvas already exists.
+@MainActor struct LioSavedPlaceChangeTests {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    let book = LioRoadbookTemplates.beijing(.chinese)
+
+    @Test func aTypedNameEvenTheOriginalNameIsNotAConfirmedPlace() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let plan = try #require(model.saveTemplate(book))
+        let canvas = LioTripCanvasStore(directory: directory, isCurrent: { true })
+        let lookup = LioTripCanvasTemplateTests.FakeLookup([
+            "天安门广场": .init(id: "old", city: "beijing", coordinate: .init(latitude: 39, longitude: 116))
+        ])
+        var previous = try canvas.useTemplate(book, lookup: lookup)
+        #expect(previous.point("bj-001")?.placeID == "old")
+        let edited = previous.edit("bj-002", time: .some("11:23"))
+        let added = previous.addWish(id: "mine", name: "天安门广场")
+        #expect(edited && added)
+        try canvas.save(previous)
+        let source = LioJourneySource()
+        func places() -> [LioTaxiPlace] {
+            LioTaxiTripPlaces.forTools(saved: model, store: store, source: source, client: nil,
+                                       session: nil, isCurrent: { true })
+        }
+        let old = places()
+        let chosen = try #require(old.first)
+        let manual = chosen.independent
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name(" 天安门广场 ")))
+        #expect(model.plans == [plan] && places() == old)
+        let updated = try model.confirmPlaceChange(change, in: plan)
+        #expect(model.plans == [updated] && updated != plan)
+        #expect(LioSavedPlansModel(store: store).plans == [updated])
+        let today = LioTripChecklist(.init(now: Date(), plans: model.plans))
+        #expect(today.plan == updated)
+        let route = LioRoadbook(savedPlan: updated)
+        let first = try #require(route.itinerary.days.first?.stops.first)
+        #expect(first.place.nameZH == "天安门广场" && first.place.nameEN == "天安门广场")
+        #expect(first.kind == .unspecified && first.text.isEmpty && first.note == nil && first.tip == nil)
+        #expect(first.place.mapPoint == nil && first.place.driverAddress == nil && !first.place.matched)
+        #expect(first.unconfirmedNote(.chinese, placesRead: true) != nil)
+        let actions = LioPlaceActions(stop: first, available: { _ in true })
+        #expect(actions.taxi == nil && actions.navigation?.point == nil)
+        #expect(actions.driver?.noteZH == "地址未确认" && actions.driver?.detailsZH.isEmpty == true)
+        #expect(places() == Array(old.dropFirst()))
+        let expired = LioTaxiEndpoints(pickup: nil, destination: chosen, candidates: old)
+        #expect(expired.expired && expired.driver(chosen) == nil)
+        #expect(!LioTaxiEndpoints(pickup: nil, destination: manual, candidates: places()).expired)
+        for existing in [canvas, nil] {
+            let map = LioTripCanvasModel(plan: updated, store: existing, lookup: lookup).mapCanvas
+            let point = try #require(map.point("bj-001"))
+            #expect(point.coordinate == nil && point.address == nil && point.placeID == nil)
+            if existing != nil {
+                #expect(map.point("bj-002")?.time == "11:23" && map.wishlist == previous.wishlist)
+            }
+        }
+        #expect(try canvas.canvas(for: plan.tripID) == previous)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(change, in: updated) }
+        #expect(try model.undoPlaceChange(change, in: updated) == plan)
+        #expect(places() == old)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(change, in: plan) }
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: updated) }
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    private func expectationForPublication(_ model: LioSavedPlansModel) -> () -> Bool {
+        let observed = LioJourneyStoreTests.Box(false)
+        _ = withObservationTracking { model.plans } onChange: {
+            MainActor.assumeIsolated { observed.value = true }
+        }
+        return { observed.value }
+    }
+
+    @Test func onlyExplicitCheckedSelectionReplacesTheTwoLegsAndPublishesToTheSameModel() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let source = book.itinerary
+        let first = source.days[0]
+        let legs = zip(first.stops, first.stops.dropFirst()).map { a, b in
+            LioRichItinerary.Leg(fromID: a.id, toID: b.id, estimate: .init(mode: .walking, seconds: 60, metres: 80))
+        }
+        var days = source.days
+        days[0] = .init(number: first.number, date: first.date, theme: first.theme, area: first.area,
+                        stops: first.stops, legs: legs)
+        let plan = LioPlanSummary(tripID: LioPlanSummary(template: book).tripID, tripVersion: 0, source: .template,
+                                  startDate: nil, itinerary: .init(title: source.title, undated: true, days: days,
+                                                                  lodgingArea: source.lodgingArea, hotels: source.hotels))
+        try store.save(plan)
+        let other = LioPlanSummaryTests.plan(version: 2, id: "other")
+        try store.save(other)
+        let model = LioSavedPlansModel(store: store)
+        let previous = LioTripCanvas(plan: plan)
+        let selected = try #require(LioRoadbookTemplates.shanghai(.english).itinerary.days.first?.stops.first)
+        let draft = try #require(model.preparePlaceChange(in: plan, stopID: "bj-002", to: .templateStop(selected.id)))
+        #expect(draft.before == first.stops[1] && draft.after.place == selected.place)
+        let published = expectationForPublication(model)
+        let result = try model.confirmPlaceChange(draft, in: plan)
+        #expect(published())
+        #expect(model.plans == [other, result])
+        #expect(try store.load() == model.plans)
+        #expect(model.saveTemplate(book) == result)
+        let day = result.itinerary.days[0]
+        #expect(day.stops[1] == draft.after && day.stops[1].time == draft.before.time)
+        #expect(day.stops[1].kind == selected.kind && day.stops[1].id == "bj-002")
+        #expect(day.stops[1].text.isEmpty && day.stops[1].note == nil && day.stops[1].tip == nil)
+        #expect(day.legs == Array(legs.dropFirst(2)) && day.legs.count == 1)
+        #expect(day.stops[0] == first.stops[0] && day.stops.dropFirst(2) == first.stops.dropFirst(2))
+        #expect(result.itinerary.days.dropFirst() == source.days.dropFirst())
+        let read = try #require(model.plans.last)
+        let route = LioRoadbook(savedPlan: read)
+        let driver = LioPlaceActions(stop: route.itinerary.days[0].stops[1], available: { $0 == .taxi })
+        let destination = try #require(driver.taxi.flatMap(LioTaxiPlace.init(route:)))
+        #expect(LioTaxiTripPlaces.confirmed(in: model.plans).contains(destination))
+        #expect(destination.addressZH == selected.place.address)
+        let new = LioTripCanvas.resolved(stored: previous, plan: read)
+        let point = try #require(new.point("bj-002"))
+        #expect(point.placeID == nil && point.nameZH == selected.place.nameZH && point.nameEN == selected.place.nameEN)
+        #expect(point.coordinate?.latitude == selected.place.point?.latitude && point.address == selected.place.address)
+        #expect(new.legs == Array(previous.legs.dropFirst(2)))
+        let colliding = LioTripCanvasTemplateTests.FakeLookup([
+            selected.place.nameZH: .init(id: "wrong", city: "beijing", coordinate: .init(latitude: 39, longitude: 116))
+        ])
+        let fresh = LioTripCanvasModel(plan: read, store: nil, lookup: colliding)
+        #expect(fresh.mapCanvas.point("bj-002") == point)
+        let map = try #require(LioTripMapPlaces.from(canvas: fresh.mapCanvas).first { $0.id == "bj-002" })
+        #expect(map.address == destination.addressZH && map.longitude == destination.coordinate.longitude)
+        let undone = expectationForPublication(model)
+        #expect(try model.undoPlaceChange(draft, in: read) == plan)
+        #expect(undone())
+        let restored = LioTripCanvas.resolved(stored: new, plan: plan)
+        #expect(restored.point("bj-002") == previous.point("bj-002"))
+        for leg in previous.legs { #expect(restored.leg(from: leg.fromID, to: leg.toID) == leg) }
+        #expect(try store.load() == [other, plan])
+    }
+
+    @Test func cancellationDuplicateCallbacksSessionAndChangedPlanAreNotWrites() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let active = LioJourneyStoreTests.Box(true)
+        let store = LioSavedPlans(directory: directory, isCurrent: { active.value })
+        let plan = try store.saveTemplate(book)
+        let model = LioSavedPlansModel(store: store)
+        let next = LioSavedPlansModel(store: store)
+        func review() throws -> LioSavedPlansModel.PlaceChange {
+            try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("另一站")))
+        }
+        let cancelled = try review()
+        model.cancelPlaceChange(cancelled)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(cancelled, in: plan) }
+        let stale = try review()
+        let current = try review()
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(stale, in: plan) }
+        #expect(throws: (any Error).self) { try next.confirmPlaceChange(current, in: plan) }
+        let different = LioPlanSummary(template: LioRoadbookTemplates.shanghai(.chinese))
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(current, in: different) }
+        let retiring = try review()
+        active.value = false
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(retiring, in: plan) }
+        #expect(model.plans.isEmpty)
+        active.value = true
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(retiring, in: plan) }
+        #expect(try store.load() == [plan])
+        let delayed = try review()
+        let other = try #require(next.preparePlaceChange(in: plan, stopID: "bj-002", to: .name("先保存")))
+        let newer = try next.confirmPlaceChange(other, in: plan)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(delayed, in: plan) }
+        #expect(model.plans == [newer])
+        let latest = try #require(model.preparePlaceChange(in: newer, stopID: "bj-002", to: .name("再换")))
+        let final = try model.confirmPlaceChange(latest, in: newer)
+        #expect(throws: (any Error).self) { try next.undoPlaceChange(other, in: newer) }
+        #expect(try store.load() == [final])
+    }
+
+    @Test func noAuthorityFromChatVersionOrNameAndNoLossOfUnreadableData() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let plan = try store.saveTemplate(book)
+        let chat = LioPlanSummaryTests.plan(version: 1)
+        try store.save(chat)
+        let model = LioSavedPlansModel(store: store)
+        #expect(model.preparePlaceChange(in: chat, stopID: "a", to: .name("乙")) == nil)
+        #expect(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .templateStop("故宫博物院")) == nil)
+        #expect(model.preparePlaceChange(in: plan, stopID: "absent", to: .name("乙")) == nil)
+        for invalid in [" ", "甲\n乙", String(repeating: "甲", count: 121)] {
+            #expect(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name(invalid)) == nil)
+        }
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("甲")))
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        var object = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        var records = try #require(object["records"] as? [Any])
+        records.append(["broken": true])
+        object["records"] = records
+        let damaged = try JSONSerialization.data(withJSONObject: object)
+        try damaged.write(to: file)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(change, in: plan) }
+        #expect(try Data(contentsOf: file) == damaged)
+        #expect(model.plans == [chat, plan])
+        let late = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("乙")))
+        let v1 = LioPlanSummary(tripID: plan.tripID, tripVersion: 1, source: .template,
+                                startDate: nil, itinerary: plan.itinerary)
+        try store.save(v1)
+        #expect(throws: (any Error).self) { try model.confirmPlaceChange(late, in: plan) }
+        #expect(model.preparePlaceChange(in: v1, stopID: "bj-001", to: .name("乙")) == nil)
+        #expect(try store.load() == [v1, chat])
+    }
+
+    @Test func lossOfSessionAfterAtomicWriteCannotReportSuccessOrReplay() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let plan = try store.saveTemplate(book)
+        let url = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let original = try Data(contentsOf: url)
+        let active = LioSavedPlans(directory: directory, isCurrent: { (try? Data(contentsOf: url)) == original })
+        let model = LioSavedPlansModel(store: active)
+        let draft = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("新地点")))
+        do {
+            _ = try model.confirmPlaceChange(draft, in: plan)
+            Issue.record("A lost session cannot confirm readback")
+        } catch LioSavedPlansModel.PlaceChangeError.readBackRequired {}
+        #expect(model.plans.isEmpty)
+        let fresh = LioSavedPlansModel(store: store)
+        #expect(fresh.plans.first?.itinerary.days[0].stops[0] == draft.after)
+        #expect(throws: (any Error).self) { try fresh.confirmPlaceChange(draft, in: plan) }
+    }
+}

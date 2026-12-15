@@ -28,6 +28,11 @@ extension LioTripCanvas {
         var canvas = self
         func resolved(_ point: Point) -> Point {
             guard point.placeID == nil else { return point }
+            // A replaced slot is not the original catalog place. Never attach another
+            // library identity by name, even when the traveller entered the old name.
+            if source == .template, let original = LioRoadbookTemplates.checked[point.id],
+               point.coordinate != Coordinate(latitude: original.latitude, longitude: original.longitude)
+                || point.address != original.address { return point }
             let names = point.nameEN == point.nameZH ? [point.nameZH] : [point.nameZH, point.nameEN]
             for name in names where !name.isEmpty {
                 guard let match = lookup.match(name: name, city: city), !match.placeID.isEmpty,
@@ -46,6 +51,35 @@ extension LioTripCanvas {
         }
         canvas.wishlist = canvas.wishlist.map(resolved)
         return canvas
+    }
+
+    /// #2136 B: the saved template owns the place at a slot. The canvas keeps local
+    /// times, order, additions and wishes. A display-only rename keeps the same location.
+    /// No canvas save, version switch or name-based match is involved.
+    func readingTemplatePlaces(from plan: LioPlanSummary) -> Self {
+        let saved = Self(plan: plan)
+        var result = self
+        var changed = Set<String>()
+        for var next in saved.days.flatMap(\.points) {
+            guard LioRoadbookTemplates.checked[next.id] != nil,
+                  let location = locate(next.id), let old = point(next.id) else { continue }
+            let typed = next.kind == .unspecified && next.coordinate == nil
+            guard old.address != next.address || old.coordinate != next.coordinate
+                    || (typed && (old.nameZH != next.nameZH || old.nameEN != next.nameEN || old.placeID != nil))
+            else { continue }
+            next.time = old.time
+            switch location {
+            case .day(let s, let d, let p): result.segments[s].days[d].points[p] = next
+            case .wishlist(let i): result.wishlist[i] = next
+            }
+            changed.insert(next.id)
+        }
+        // Undo can restore a previously checked route. Only take legs from the
+        // currently saved itinerary, and never reintroduce a removed neighbour.
+        func affected(_ leg: Leg) -> Bool { changed.contains(leg.fromID) || changed.contains(leg.toID) }
+        result.legs.removeAll(where: affected)
+        result.legs += saved.legs.filter { affected($0) && point($0.fromID) != nil && point($0.toID) != nil }
+        return result
     }
 
     static let maximumPlaceIDBytes = 128
