@@ -1,7 +1,9 @@
 -- local runtime only: #2665, ADR-0015 and ADR-0016. One transaction with the ledger.
 -- Preflight counts and configuration review are separate prerequisites. Never backfill
 -- from the partial view of a runtime or cleanup login.
-LOCK TABLE public.cj_memory_item, public.cj_memory_history_origin,
+-- Lock the two scope tables first, in the order runtime transactions take them (scope, then item): the new tables'
+-- foreign keys would otherwise upgrade a weaker lock after the item locks and could deadlock with a running write.
+LOCK TABLE public.cj_message_scope, public.cj_memory_scope, public.cj_memory_item, public.cj_memory_history_origin,
  public.cj_memory_erasure_manifest IN ACCESS EXCLUSIVE MODE;
 DO $$ BEGIN
  IF row_security_active('public.cj_memory_item') OR row_security_active('public.cj_memory_erasure_manifest') THEN
@@ -89,7 +91,7 @@ CREATE TABLE public.cj_memory_item_span (
  message_id text NOT NULL, input_sha256 text NOT NULL CHECK(input_sha256 ~ '^[0-9a-f]{64}$'),
  "start" integer NOT NULL CHECK("start">=0), "end" integer NOT NULL CHECK("end">"start"),
  PRIMARY KEY(scope,item_id,ordinal),
- FOREIGN KEY(scope,item_id) REFERENCES public.cj_memory_item(scope,item_id)
+ FOREIGN KEY(scope,item_id) REFERENCES public.cj_memory_item(scope,item_id) ON DELETE CASCADE
 );
 
 CREATE TABLE public.cj_memory_consent_event (

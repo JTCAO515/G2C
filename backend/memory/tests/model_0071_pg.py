@@ -416,6 +416,70 @@ class Model(unittest.TestCase):
             with self.assertRaises(errors.InsufficientPrivilege), db.transaction():
                 consent(db, 2)
 
+    def test_account_cleanup_removes_every_new_table(self):
+        # The five Hong Kong deletions made before 0071 sit in pre0071: an account closing later must still take them
+        # (and the consent events, deletion records and spans) away with its scopes.
+        db = self.db
+        self.up()
+        db.execute("INSERT INTO cj_memory_erasure_pre0071 VALUES('b','x')")
+        consent(db, 1, 'b')
+        db.execute("""INSERT INTO cj_memory_deletion_record(scope,item_sha256,operation_id,tier,reason)
+                   VALUES('b',repeat('a',64),'op','general','traveler')""")
+        db.execute("""INSERT INTO cj_cleanup_operation VALUES(%s,'acct',%s,'account',%s,%s,'{}','[]','[]','[]',false)""",
+                   (digest(b'b'), digest(b'confirm'), digest(b'{}'), b'{}'))
+
+        db.execute("""INSERT INTO cj_cleanup_operation VALUES(%s,'item',%s,'memory',%s,%s,'{}','[]','[]','[]',false)""",
+                   (digest(b'b'), digest(b'confirm'), digest(b'{}'), b'{}'))
+
+        def as_cleanup(purpose):
+            db.execute('SET LOCAL ROLE cj_local_cleanup')
+            db.execute("""SELECT set_config('cj.cleanup_scope','b',true),set_config('cj.cleanup_purpose',%s,true),
+                       set_config('cj.cleanup_operation',%s,true),set_config('cj.cleanup_subject',%s,true)""",
+                       (purpose, 'acct' if purpose == 'account' else 'item', digest(b'b')))
+
+        with self.assertRaises((errors.InsufficientPrivilege, errors.RaiseException)), db.transaction():
+            as_cleanup('memory')        # a single-item operation must never take the account-level records
+            db.execute("DELETE FROM cj_memory_scope WHERE scope='b'")
+        for table in ('erasure_pre0071', 'deletion_record', 'consent_event'):
+            self.assertEqual(db.execute(f'SELECT count(*) FROM cj_memory_{table} WHERE scope=%s', ('b',)).fetchone(), (1,))
+        with db.transaction():
+            as_cleanup('account')
+            self.assertEqual(db.execute("DELETE FROM cj_memory_scope WHERE scope='b'").rowcount, 1)
+            self.assertEqual(db.execute("DELETE FROM cj_message_scope WHERE scope='b'").rowcount, 1)
+            db.execute('RESET ROLE')
+        for table in ('erasure_pre0071', 'deletion_record', 'consent_event', 'item_span'):
+            self.assertEqual(db.execute(f'SELECT count(*) FROM cj_memory_{table} WHERE scope=%s', ('b',)).fetchone(), (0,), table)
+
+    def test_deletion_record_is_bound_to_the_frozen_item(self):
+        db = self.db
+        legacy(db)
+        self.up()
+        insert = """INSERT INTO cj_memory_deletion_record(scope,item_sha256,operation_id,tier,reason)
+                    VALUES('a',%s,%s,'general','traveler')"""
+        with role(db, 'cj_m1_runtime'):
+            for item, op in (('four', 'nope'), ('one', 'old'), ('five', 'old'), ('x', 'old')):
+                with self.subTest(item=item, op=op), self.assertRaises(errors.InsufficientPrivilege), db.transaction():
+                    db.execute(insert, (digest(item.encode()), op))
+            with self.assertRaises(errors.InsufficientPrivilege), db.transaction():     # the frozen item, wrong tier
+                db.execute("""INSERT INTO cj_memory_deletion_record(scope,item_sha256,operation_id,tier,trip_class,consented_at,reason)
+                           VALUES('a',%s,'old','trip_info','diet',now(),'traveler')""", (digest(b'four'),))
+            db.execute(insert, (digest(b'four'), 'old'))             # the one frozen item, in the right shape
+
+    def test_runtime_cannot_rewrite_the_new_format_and_consent_is_ordered(self):
+        db = self.db
+        legacy(db)
+        self.up()
+        with role(db, 'cj_m1_runtime'):
+            for column in ('command_schema=2', "context_kind='journey'", "trip_class='diet'", 'duration=NULL'):
+                with self.subTest(column=column), self.assertRaises((errors.InsufficientPrivilege, errors.GeneratedAlways)), db.transaction():
+                    db.execute(f"UPDATE cj_memory_item SET {column} WHERE item_id='one'")
+            consent(db, 1)
+            with self.assertRaises(errors.InsufficientPrivilege), db.transaction():     # the same seq twice
+                consent(db, 1)
+            with self.assertRaises(errors.UniqueViolation), db.transaction():           # next seq, repeated request id
+                db.execute("""INSERT INTO cj_memory_consent_event(scope,seq,journey_id,trip_class,decision,consent_text_version,request_id)
+                           VALUES('a',2,%s,'diet','none','v1','request-1')""", (JOURNEY,))
+
 
 if __name__ == '__main__':
     unittest.main()

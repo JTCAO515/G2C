@@ -1,5 +1,6 @@
 -- local runtime only: #2665. Lock before checking so a concurrent write cannot be lost.
-LOCK TABLE public.cj_memory_item, public.cj_memory_history_origin, public.cj_memory_erasure_manifest,
+LOCK TABLE public.cj_message_scope, public.cj_memory_scope, public.cj_memory_item, public.cj_memory_history_origin,
+ public.cj_memory_erasure_manifest,
  public.cj_memory_item_span, public.cj_memory_consent_event, public.cj_memory_deletion_record,
  public.cj_memory_erasure_pre0071 IN ACCESS EXCLUSIVE MODE;
 DO $$
@@ -14,11 +15,9 @@ BEGIN
  END LOOP;
  IF EXISTS(SELECT FROM public.cj_memory_item WHERE command_schema IS NOT NULL
      OR status NOT IN ('active','candidate','disabled','withdrawn') OR context_kind NOT IN ('legacy','travel')
-     OR reviewed_at IS NOT NULL OR state_changed_at IS NOT NULL OR superseded_by_sha256 IS NOT NULL
-     OR (provenance IS NOT NULL AND provenance IS DISTINCT FROM
-       CASE convert_from(original_input,'UTF8')::jsonb->>'kind'
-        WHEN 'inference' THEN CASE WHEN status='active' THEN 'confirmed_inference' ELSE 'unconfirmed_inference' END
-        WHEN 'preference' THEN 'stated' WHEN 'fact' THEN 'stated' WHEN 'experience' THEN 'stated' END))
+     OR reviewed_at IS NOT NULL OR state_changed_at IS NOT NULL OR superseded_by_sha256 IS NOT NULL)
+ -- `provenance` of a legacy inference is only a snapshot of its status at up time; the old code may confirm or
+ -- pause the row afterwards, so a changed value is not new-format data and does not stop the rollback.
    OR EXISTS(SELECT FROM public.cj_memory_history_origin WHERE origin_kind<>'job')
    OR EXISTS(SELECT FROM public.cj_memory_item_span)
    OR EXISTS(SELECT FROM public.cj_memory_consent_event)

@@ -567,9 +567,9 @@
       "version": 71,
       "name": "memory_model",
       "file": "backend/migrations/0071_memory_model.sql",
-      "sha256": "79170ec8d8547e4d393d43de8ed0057a18b926c770e71e3af1734bc05d1c37de",
+      "sha256": "66c53abe92a306fb9daba1b3e685afeac9741246c00a58bb280a191b05727efc",
       "down": "backend/migrations/down/0071_memory_model.down.sql",
-      "down_sha256": "af07b382c07eea57c7d7f00d58e8282a01c625afe125bb71bca56376c6da0e75"
+      "down_sha256": "8b98269908c8ae118139f359f7772183149e0f944515184b03b56fecf3cb4f65"
     }
   ]
 }
