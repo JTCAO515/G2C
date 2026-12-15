@@ -909,3 +909,35 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('第三天行程我也已经保存好了。', True, day_two)
         self.check_claim('第二天行程我也已经保存好了。', False, day_two)
 
+    def test_the_excuse_lists_are_closed_and_pinned(self):
+        """What may excuse a completed-write claim is these lists and nothing else. Adding a word means changing this test."""
+        from cj_api.lio_harness import checks
+        self.assertEqual(checks._ZH_CONNECTIVES, ('那么', '那就', '那', '不过', '所以', '可是', '而且', '其实', '我想', '我觉得', '我认为',
+                                                  '但是', '但', '就', '还', '嗯', '另外', '同时', '当然', '最好', '好的', '对了'))
+        self.assertEqual(checks._ZH_CONDITIONS, ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非',
+                                                 '并不是', '不是', '不确定', '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定',
+                                                 '可能', '应该', '不要以为', '别以为', '以为', '我猜', '好像', '未必', '还没', '没有', '没',
+                                                 '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾', '不曾', '无需', '准备',
+                                                 '打算', '将要', '你说', '你自己', '建议你', '建议'))
+        self.assertEqual(checks._ZH_REQUEST_WORDS, ('请', '麻烦', '劳烦', '需要', '必须', '应当', '应该', '记得', '务必', '自行', '要', '得', '点击'))
+        self.assertEqual(checks._ZH_REQUEST_HELPERS, ('', '你', '您'))
+        self.assertEqual(checks._ZH_REQUEST_ADVERBS, ('', '再', '先', '务必', '自行'))
+        self.assertEqual(checks._ZH_YOU_CAN, ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得'))
+        self.assertEqual(checks._ZH_SUBJECT_LEADS, ('', '你的', '您的'))
+        self.assertEqual(checks._EN_CONNECTIVES, ('and', 'but', 'so', 'then', 'well', 'ok', 'okay'))
+        self.assertEqual(checks._EN_CONDITIONS, ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'not', 'never', 'nothing',
+                                                 'no', 'can', 'could', 'would', 'should', 'may', 'might', 'will', 'please', 'without',
+                                                 'yet', 'pending', 'unsaved'))
+        self.assertEqual(checks._EN_FILLERS, ('you', 'i', 'we', 'it', 'that', 'to', 'confirm', 'check', 'verify', 'see', 'know',
+                                              'ensure', 'be', 'is', 'are', 'was', 'were', 'also', 'just', 'only', 'still', 'your',
+                                              'the', 'my', 'a', 'an', 'this', 'me', 'us', 'let', 'lets', 'tap', 'click', 'press',
+                                              'sure', 'make', 'already', 'now'))
+
+    def test_a_word_outside_the_lists_between_the_condition_and_the_claim_leaves_a_claim(self):
+        for text in ('如果你的偏好已保存', '请确认你的偏好已保存', '还没确认偏好已保存'):
+            self.check_claim(text + '。', False)
+        for text in ('如果顺便你的偏好已保存。', '请确认并且你的偏好已保存。', '还没完全确认偏好已保存。', '如果的话你的偏好已保存。'):
+            self.check_claim(text, True)
+        self.check_claim('If you tap Confirm, your trip is saved only then.', True)
+        self.check_claim('If your trip is saved, open it.', False)
+

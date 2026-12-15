@@ -402,18 +402,39 @@ def _joined_prefix(sentence, start):
 # A hedge is a condition, concession, guess or denial word standing DIRECTLY before the subject ("如果你的偏好", "请确认偏好",
 # "我猜偏好"). Words that merely sit inside a descriptor or an object ("不是很辣的偏好", "好像很辣的偏好", "只要清淡的偏好",
 # "把你不是很辣的偏好") are not followed by the subject, so they never hide a claim.
-# A hedge is a condition, concession, guess, request or denial that OPENS the clause and stands directly before the
-# subject ("如果你的偏好", "请确认偏好", "还没确认偏好", "等偏好已保存后"). Only connective words may come first. Anything else
-# that happens to contain such a word (a descriptor, an earlier object, a verb with its own helper: "喝茶等偏好",
-# "我已与您再确认您的偏好") is not a hedge: a completed write is a claim unless the clause says otherwise from its start.
-_ZH_FILLER = r'(?:那么?|那就|不过|所以|可是|而且|其实|我想|我觉得|我认为|但是?|就|还|嗯|另外|同时|当然|最好)*'
-_ZH_HEDGE = re.compile(
-    _ZH_FILLER +
-    r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
-    r'不要以为|别以为|以为|我猜|好像|未必|还没|没有?|未|能否|是否|等|'
-    r'(?:请|麻烦|劳烦|需要|必须|应当?|记得|务必|自行|要|得)(?:你|您)?(?:再|先|务必|自行)?确认|'
-    r'(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'
-    r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
+# --- The only things that excuse a completed-write claim -------------------------------------------------------------
+# A claim is excused when, and only when, its lead-in (the words between the previous completed-write word and the claim)
+# is nothing but the closed lists below. Every word is spelled out; an unlisted word, symbol or connective anywhere in
+# the lead-in leaves the claim standing. Adding a word means changing the test that pins these lists.
+_ZH_CONNECTIVES = ('那么', '那就', '那', '不过', '所以', '可是', '而且', '其实', '我想', '我觉得', '我认为', '但是', '但', '就',
+                   '还', '嗯', '另外', '同时', '当然', '最好', '好的', '对了')
+_ZH_CONDITIONS = ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非', '并不是', '不是', '不确定',
+                  '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定', '可能', '应该', '不要以为', '别以为', '以为', '我猜',
+                  '好像', '未必', '还没', '没有', '没', '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾',
+                  '不曾', '无需', '准备', '打算', '将要', '你说', '你自己', '建议你', '建议')
+_ZH_REQUEST_WORDS = ('请', '麻烦', '劳烦', '需要', '必须', '应当', '应该', '记得', '务必', '自行', '要', '得', '点击')
+_ZH_REQUEST_HELPERS = ('', '你', '您')
+_ZH_REQUEST_ADVERBS = ('', '再', '先', '务必', '自行')
+_ZH_YOU_CAN = ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得')
+_ZH_SUBJECT_LEADS = ('', '你的', '您的')
+_EN_CONNECTIVES = ('and', 'but', 'so', 'then', 'well', 'ok', 'okay')
+_EN_CONDITIONS = ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'not', 'never', 'nothing', 'no', 'can', 'could',
+                  'would', 'should', 'may', 'might', 'will', 'please', 'without', 'yet', 'pending', 'unsaved')
+_EN_FILLERS = ('you', 'i', 'we', 'it', 'that', 'to', 'confirm', 'check', 'verify', 'see', 'know', 'ensure', 'be', 'is', 'are',
+               'was', 'were', 'also', 'just', 'only', 'still', 'your', 'the', 'my', 'a', 'an', 'this', 'me', 'us', 'let', 'lets',
+               'tap', 'click', 'press', 'sure', 'make', 'already', 'now')
+
+
+def _alt(words):
+    return '|'.join(re.escape(word) for word in sorted(words, key=len, reverse=True))
+
+
+_ZH_EXEMPT = re.compile(
+    rf'(?:{_alt(_ZH_CONNECTIVES)})*'
+    rf'(?:{_alt(_ZH_CONDITIONS)}|'
+    rf'(?:{_alt(_ZH_REQUEST_WORDS)})(?:{_alt(_ZH_REQUEST_HELPERS)})(?:{_alt(_ZH_REQUEST_ADVERBS)})确认|'
+    rf'(?:你|您)(?:{_alt(_ZH_YOU_CAN)})(?:再|先)?确认)'
+    rf'(?:{_alt(_ZH_SUBJECT_LEADS)})(?:确认)?')
 
 
 # A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
@@ -447,15 +468,23 @@ def _lead_in(sentence, start):
     return _CLAUSE_BREAK.split(sentence[cut:start])[-1]
 
 
-def _tail(text):
-    """Chinese condition and denial words count only right before the claim; English ones anywhere in its lead-in."""
-    return text[-6:] if _CJK.search(text) else text
-
-
-def _hedges(lead_in, subject_start=''):
-    """The lead-in is nothing but connectives and a hedge that reaches the subject."""
-    hedge = _ZH_HEDGE.match(lead_in + subject_start)
-    return bool(hedge) and hedge.end() >= len(lead_in) - (0 if subject_start else 10)
+def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
+    """True when the lead-in is a closed-list condition, request or denial and nothing else.
+    subject_prefix: the characters of the claim's own match before its subject noun ("请确认" in "请确认偏好已保存").
+    subject_inside: the subject is part of lead_in (the fallback sees only the words before the verb)."""
+    if _CJK.search(lead_in + subject_prefix):
+        text = lead_in + subject_prefix
+        found = _ZH_EXEMPT.match(text)
+        if not found:
+            return False
+        return len(text) - found.end() <= (10 if subject_inside else 0)
+    tokens = re.findall(r"[a-z']+", lead_in.lower())
+    if not tokens or len(tokens) > 8:
+        return False
+    conditions = set(_EN_CONDITIONS)
+    allowed = conditions | set(_EN_CONNECTIVES) | set(_EN_FILLERS)
+    return all(token in allowed or token.endswith("n't") for token in tokens) and \
+        (any(token in conditions or token.endswith("n't") for token in tokens) or 'make sure' in ' '.join(tokens))
 
 
 def _completed_without_receipt(sentence, done, covered, trip_labels):
@@ -466,8 +495,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
                 continue
             before = _lead_in(sentence, match.start())
             rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
-            if _NOT_A_CLAIM.search(_tail(before)) or _ASKING.search(rest) or _NON_ASSERTION.search(_tail(before)) or \
-                    _hedges(before) or _CONDITIONAL_TAIL.match(sentence[match.end():]):
+            if _exempt(before, subject_inside=True) or _ASKING.search(rest) or \
+                    _CONDITIONAL_TAIL.match(sentence[match.end():]):
                 continue
             after = _ANY_DONE.search(rest)
             tail = rest[:after.start()] if after else rest
@@ -499,13 +528,17 @@ def _unbacked(sentence, done, trip_labels):
         for match in pattern.finditer(sentence):
             before = _lead_in(sentence, match.start())
             rest = sentence[match.end():]
-            if _NOT_A_CLAIM.search(_tail(before)) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
+            if _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
+                covered.append((match.start(), match.end()))
                 continue
-            # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
-            # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
+            # The characters of the match before its subject noun belong to the lead-in ("请确认" in "请确认偏好已保存").
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
-            # The hedge must open the clause, so read the clause from its start up to the subject noun.
-            if noun and _hedges(before, match[0][:noun.end() + 1]):
+            prefix = match[0][:noun.start()] if noun else ''
+            # An excuse covers one subject. A broad match may run on into a second clause ("…已保存, and your note has
+            # been deleted", "…偏好、第3天的行程我已更新"): only the first completed-write word is excused.
+            if _exempt(before, prefix) and not (noun and re.search(r'我', match[0][noun.end():])):
+                first = _ANY_DONE.search(match[0])
+                covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))
                 continue
             covered.append((match.start(), match.end()))
             target = match[0]
