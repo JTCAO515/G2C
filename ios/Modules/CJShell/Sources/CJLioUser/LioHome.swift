@@ -1,3 +1,73 @@
+import Foundation
+
+/// One selection feeds the trip home, canvas, roadbooks and Tools. The account lease
+/// outlives a chat selection, but a captured page must never follow a later selection.
+@MainActor
+struct LioSelectedTripRead {
+    struct Key: Equatable {
+        let session: UUID
+        let store: UUID
+        let generation: UUID
+        let conversationID: String
+    }
+
+    let key: Key?
+    let scope: LioTaxiTripPlaces.SelectedScope
+    private let server: LioServerTripPlans
+    private let session: LioSessionAvailability
+    private let places: LioChatTripPlaces
+    private let reader: LioChatTripPlaces.Selection
+    private let accountCurrent: @MainActor () -> Bool
+    private let selected: @MainActor @Sendable () -> Bool
+
+    init?(server: LioServerTripPlans, places: LioChatTripPlaces?, session: LioSessionAvailability?,
+          store: LioSavedPlans?, saved: LioSavedPlansModel, conversation: LioConversation,
+          boundRuntime: UUID?, restoring: Bool, journey: Bool, serverEnabled: Bool,
+          isCurrent: @escaping @MainActor () -> Bool) {
+        guard !journey, serverEnabled, let places, places.enabled, let reader = places.selection,
+              let session, let store else { return nil }
+        self.server = server
+        self.session = session
+        self.places = places
+        self.reader = reader
+        let revision = session.revision, generation = conversation.tripSelection
+        let account: @MainActor () -> Bool = {
+            session.available && isCurrent() && reader.isCurrent() && store.current
+        }
+        accountCurrent = account
+        let cid = conversation.conversationID
+        let ready = !restoring && boundRuntime == revision && saved.storeID == store.id
+        let matches: @MainActor @Sendable () -> Bool = { [weak conversation, weak saved] in
+            guard ready, let conversation, let saved, saved.available, !saved.unreadable else { return false }
+            return conversation.tripSelection == generation && !conversation.sessionSuspended
+                && conversation.conversationID == cid && !conversation.timelineUnavailable
+        }
+        selected = matches
+        if let cid, matches(), account() {
+            key = Key(session: revision, store: store.id, generation: generation, conversationID: cid)
+        } else {
+            key = nil
+        }
+        scope = .init(generation: generation, session: revision, storeID: store.id) { [weak saved, weak conversation, weak server] model in
+            guard account(), let saved, saved === model, let conversation, let server else { return nil }
+            guard conversation.tripSelection == generation else { return nil }
+            // A trusted CID can arrive one render before the root task binds the model.
+            guard matches(), let cid, server.isBound(to: revision) else {
+                return saved.plans.filter { $0.source == .template }
+            }
+            return server.displayPlans(local: saved.plans, recent: conversation.itineraries.map(\.id),
+                                       session: revision, conversationID: cid, generation: generation)
+        }
+    }
+
+    func refresh() async {
+        guard let key, selected(), accountCurrent() else { return }
+        await server.refreshSelected(session: session, conversationID: key.conversationID, places: places,
+                                     isCurrent: accountCurrent, generation: key.generation,
+                                     whileSelected: selected, history: reader.history)
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -351,12 +421,19 @@ public struct LioHome<MenuContent: View>: View {
         #endif
     }
 
+    private var selectedTrip: LioSelectedTripRead? {
+        LioSelectedTripRead(server: serverTripPlans, places: chatTripPlaces, session: session,
+                            store: savedPlansStore, saved: savedPlans, conversation: conversation,
+                            boundRuntime: boundRuntime, restoring: restoringChat, journey: journeyClient != nil,
+                            serverEnabled: LioTripHomeServerTripsFeature.enabledInBuild, isCurrent: toolsSessionIsCurrent)
+    }
+
     private var taxiEntry: LioTaxiEntry? {
         if let taxiRelay, let taxiRecentDirectory {
             // #1741: the formal saved trip's confirmed places, not the chat's draft itineraries.
             let places = LioTaxiTripPlaces.forTools(saved: savedPlans, store: savedPlansStore,
                                                    source: journeySource, client: journeyClient,
-                                                   session: session, isCurrent: toolsSessionIsCurrent)
+                                                   session: session, selectedScope: selectedTrip?.scope, isCurrent: toolsSessionIsCurrent)
             return LioTaxiEntry.internalBeta(relay: taxiRelay, recentDirectory: taxiRecentDirectory,
                                              tripPlaces: places).requiringLocationConsent(locationConsent)
         }
@@ -376,6 +453,7 @@ public struct LioHome<MenuContent: View>: View {
         let tripCard = latestTripCard
         let tripPlan = tripPlan
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
+        let selected = selectedTrip
         let profilePlans = travelProfilePlans
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
@@ -414,6 +492,7 @@ public struct LioHome<MenuContent: View>: View {
         }
         .environment(\.lioMissingTripDetails, missingTripDetails)
         .environment(\.lioJourneyAccessRefused, journeySource.accessRefused(for: journeyClient))
+        .environment(\.lioTaxiSelectedScope, selected?.scope)
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -561,6 +640,15 @@ public struct LioHome<MenuContent: View>: View {
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
         }
+        .task(id: selected?.key) {
+            await selected?.refresh()
+        }
+        .task(id: journeyRead) {
+            // #2644: the journey is read (and earlier writes settled) when Trips or Tools shows or the session
+            // changes; the phone's own list or the chat's trips changing reads nothing.
+            guard let journeyClient, journeyRead.shown else { return }
+            await journeySource.refresh(client: journeyClient, session: journeyRead.session)
+        }
         .task(id: TripObservation(active: canObserve, card: tripCard, plan: tripPlan.map(ObjectIdentifier.init))) {
             if canObserve { await tripPlan?.reload(for: tripCard) }
         }
@@ -653,12 +741,6 @@ public struct LioHome<MenuContent: View>: View {
                                                   recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
                                                   owner: serverTripsRead.session)
                 }
-                .task(id: journeyRead) {
-                    // #2644: the journey is read (and earlier writes settled) when the Trips tab shows or the session
-                    // changes; the phone's own list or the chat's trips changing reads nothing.
-                    guard let journeyClient, journeyRead.shown else { return }
-                    await journeySource.refresh(client: journeyClient, session: journeyRead.session)
-                }
                 .environment(\.lioJourneyStore, currentJourneyStore)
                 .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
         } else {
@@ -693,6 +775,7 @@ public struct LioHome<MenuContent: View>: View {
             return store.displayPlans(savedPlans.plans)
         }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
+        if let selectedTrip { return selectedTrip.scope.plans(savedPlans) }
         return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
                                          recent: conversation.itineraries.map(\.id))
     }
@@ -706,6 +789,10 @@ public struct LioHome<MenuContent: View>: View {
             return { local in store.displayPlans(local) }
         }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
+        if let scope = selectedTrip?.scope {
+            let saved = savedPlans
+            return { _ in scope.plans(saved) }
+        }
         let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
         return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
     }
@@ -725,7 +812,8 @@ public struct LioHome<MenuContent: View>: View {
         let session: UUID?
     }
 
-    private var journeyRead: JourneyRead { JourneyRead(shown: tab == .trips, session: session?.revision) }
+    /// #1723: Tools can open first, and its candidates come from the same read, so the root owns it.
+    private var journeyRead: JourneyRead { JourneyRead(shown: tab.readsJourney, session: session?.revision) }
 
     private var serverTripsRead: ServerTripsRead {
         ServerTripsRead(shown: tab == .trips, session: session?.revision, revision: tripListRevision,
@@ -835,7 +923,7 @@ public struct LioHome<MenuContent: View>: View {
         if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
                 if showsRedesignedChatHome {
-                    LioChatHomeView(language: language, tripStore: tripHomeStore, plans: savedPlans.plans,
+                    LioChatHomeView(language: language, tripStore: tripHomeStore, plans: selectedTrip?.scope.plans(savedPlans) ?? savedPlans.plans,
                                     messageDirectory: messageDirectory, sessionIsCurrent: toolsSessionIsCurrent,
                                     openTrip: {
                                         showsAllTrips = false
@@ -1079,6 +1167,7 @@ public struct LioHome<MenuContent: View>: View {
                 if let chatID { chatDrafts[chatID] = draft }
                 nextDraft = chatDrafts.removeValue(forKey: chat.id) ?? ""
             }
+            conversation.retireTripSelection()
             selectedChat = chat
             conversation = LioConversation(service: chat.service)
             questionDrafts = [:]

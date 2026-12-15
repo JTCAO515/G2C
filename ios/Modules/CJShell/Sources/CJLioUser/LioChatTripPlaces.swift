@@ -68,6 +68,11 @@ struct LioChatTripReference: Equatable, Sendable {
     let enabled: Bool
     let maximumRetries: Int
     let timeout: Duration
+    struct Selection: Sendable {
+        let history: @MainActor @Sendable (String) async throws -> LioTripHistoryWire.SnapshotPage
+        let isCurrent: @MainActor @Sendable () -> Bool
+    }
+    private(set) var selection: Selection?
     private let read: Read
     private let pause: @Sendable (Duration) async throws -> Void
     private let waitForDeadline: @Sendable (Duration) async throws -> Void
@@ -77,10 +82,20 @@ struct LioChatTripReference: Equatable, Sendable {
         Self(enabled: LioChatTripPlacesFeature.enabledInBuild, read: { try await client.readTripStructured(tripID: $0) })
     }
 
-    init(enabled: Bool, read: @escaping Read, maximumRetries: Int = 2, timeout: Duration = .seconds(8),
+    /// The host owns the original lease. A chat save never uses the selected-history reader.
+    public static func signed(_ client: LioTimelineHTTP,
+                              selectedHistory: @escaping @MainActor @Sendable (String) async throws -> LioTripHistoryWire.SnapshotPage,
+                              isCurrent: @escaping @MainActor @Sendable () -> Bool) -> Self {
+        var reader = signed(client)
+        reader.selection = Selection(history: selectedHistory, isCurrent: isCurrent)
+        return reader
+    }
+
+    init(enabled: Bool, selection: Selection? = nil, read: @escaping Read, maximumRetries: Int = 2, timeout: Duration = .seconds(8),
          pause: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
          waitForDeadline: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.enabled = enabled
+        self.selection = selection
         self.read = read
         self.maximumRetries = maximumRetries
         self.timeout = timeout
@@ -100,25 +115,28 @@ struct LioChatTripReference: Equatable, Sendable {
 
     /// A history card identifies an exact revision. Unlike a chat save, even a newer
     /// detail needs a fresh history read. Only a successful null detail means absent.
-    func selectedPlan(_ reference: LioChatTripReference) async throws -> LioPlanSummary? {
+    func selectedPlan(_ reference: LioChatTripReference,
+                      whileSelected: @escaping @MainActor @Sendable () -> Bool = { true }) async throws -> LioPlanSummary? {
         guard enabled else { throw Failure.invalid }
-        guard let record = try await detail(reference.tripID).get() else { return nil }
+        guard let record = try await detail(reference.tripID, whileSelected: whileSelected).get() else { return nil }
         guard Int64(record.version) == reference.tripVersion,
               record.content.contentSHA256 == reference.contentSHA256,
               case .rich(let document) = record.content else { throw Failure.invalid }
         return try LioPlanSummary(chatTripID: record.tripID, version: reference.tripVersion, document: document)
     }
 
-    private func detail(_ tripID: String) async -> Result<RichStructuredTripRecord?, Failure> {
+    private func detail(_ tripID: String, whileSelected: @escaping @MainActor @Sendable () -> Bool = { true }) async -> Result<RichStructuredTripRecord?, Failure> {
         guard let result = await LioDeadline.run(timeout: timeout, wait: waitForDeadline, { [self] in
-            await fetch(tripID)
+            await fetch(tripID, whileSelected: whileSelected)
         }) else { return .failure(.timeout) }
         return result
     }
 
-    private func fetch(_ tripID: String) async -> Result<RichStructuredTripRecord?, Failure> {
+    private func fetch(_ tripID: String, whileSelected: @MainActor () -> Bool) async -> Result<RichStructuredTripRecord?, Failure> {
         var retries = 0
         while true {
+            // Deadline work can outlive the caller. Check before every attempt, including after backoff.
+            guard whileSelected() else { return .failure(.unavailable) }
             let response: LioTimelineHTTP.TripStructuredResponse
             do {
                 response = try await read(tripID)
@@ -126,6 +144,7 @@ struct LioChatTripReference: Equatable, Sendable {
                 return .failure(Task.isCancelled ? .timeout : .network)
             }
             if Task.isCancelled { return .failure(.timeout) }
+            guard whileSelected() else { return .failure(.unavailable) }
             switch response.status {
             case 200:
                 guard response.bytes.count <= Self.maximumBytes, let trace = response.requestID else { return .failure(.invalid) }

@@ -139,6 +139,14 @@ final class LioConversation {
     /// refresh. Cleared for an answer once a read shows it is no longer in progress.
     private(set) var pausedIDs: Set<Data> = []
     private(set) var conversationID: String?
+    private(set) var tripSelection = UUID()
+
+    /// Visible turns survive reauthentication. Their old CID is not evidence for the new reader.
+    func retireTripSelection() {
+        conversationID = nil
+        tripSelection = UUID()
+    }
+
     var itineraries: [LioItinerary] {
         var seen: Set<String> = []
         return Array(turns.reversed().compactMap { turn -> LioItinerary? in
@@ -181,6 +189,7 @@ final class LioConversation {
     func suspendForSessionRefresh() {
         guard !sessionSuspended else { return }
         sessionSuspended = true
+        retireTripSelection()
         sendGeneration += 1
         serviceGeneration += 1
         if let pending, let index = turns.firstIndex(where: { $0.id == pending.id }) {
@@ -326,6 +335,7 @@ final class LioConversation {
             guard !Task.isCancelled, generation == sendGeneration, pending == nil else { return }
             switch update {
             case .failed(let problem):
+                retireTripSelection()
                 timelineFailure = problem
                 timelineUnavailable = true
             case .paused(let ids):
@@ -389,6 +399,8 @@ final class LioConversation {
     }
 
     private func display(_ page: LioTimelinePage) {
+        let previousTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
+        let changedConversation = conversationID != page.conversationID
         conversationID = page.conversationID
         hasLoadedTimeline = true
         timelineUnavailable = false
@@ -402,6 +414,11 @@ final class LioConversation {
             nextBefore = page.nextBefore
         }
         turns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
+        let latestTrip = turns.last { $0.itinerary != nil || $0.exploration?.trip != nil }
+        if changedConversation || previousTrip?.id != latestTrip?.id || previousTrip?.itinerary != latestTrip?.itinerary
+            || previousTrip?.exploration?.trip != latestTrip?.exploration?.trip {
+            tripSelection = UUID()
+        }
         if !pausedIDs.isEmpty {
             let settled = Set(page.turns.filter { !$0.isActive }.map(\.id))
             pausedIDs.subtract(settled)

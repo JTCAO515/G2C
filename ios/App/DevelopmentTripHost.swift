@@ -1030,7 +1030,16 @@ private var developmentHostEnvironment: [String: String] {
         lioMemoryActions = LioMemoryActionsClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryConsent = LioMemoryConsentClient(timeline: lioClient)
         lioChatReviewConsent = LioChatReviewConsentClient(timeline: lioClient)
-        lioChatTripPlaces = .signed(lioClient)
+        lioChatTripPlaces = .signed(lioClient, selectedHistory: { conversationID in
+            try lifetime.validate()
+            let page = try await lioClient.readTripHistoryV4(conversationID: conversationID, recovery: recovery)
+            try lifetime.validate()
+            return page
+        }, isCurrent: {
+            guard lifetime.current else { return false }
+            do { try recovery.validateScope(scope, lease: lease); return true }
+            catch { return false }
+        })
         #endif
         let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
         let runReads = try NoRedirectTransport(requestTimeout: betaRead ? 30 : 15, resourceTimeout: 150)

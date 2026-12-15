@@ -6,6 +6,20 @@ import Observation
 /// place with a checked coordinate (`LioTaxiPlace(itineraryPlace:)` reads `mapPoint`, which is nil unless matched);
 /// unmatched names are never offered, since the driver would be sent to a guess.
 enum LioTaxiTripPlaces {
+    /// Host supplies the live projection for one session and conversation generation.
+    /// A retired scope stays retired. Never capture a copied array as the current list.
+    @MainActor struct SelectedScope {
+        let generation: UUID
+        let session: UUID
+        let storeID: UUID
+        let project: @MainActor (LioSavedPlansModel) -> [LioPlanSummary]?
+
+        func plans(_ saved: LioSavedPlansModel) -> [LioPlanSummary] {
+            guard saved.storeID == storeID, saved.available, !saved.unreadable else { return [] }
+            return project(saved) ?? []
+        }
+    }
+
     struct Reference: Sendable, Equatable {
         enum Item: Equatable, Sendable { case stop(String), hotel(String) }
         struct Key: Equatable, Sendable {
@@ -16,6 +30,7 @@ enum LioTaxiTripPlaces {
             let tripID: String
             let version: Int64
             let item: Item
+            var selection: UUID? = nil
         }
         let key: Key
         // One picker row can represent several stops. Each keeps its own value and live check.
@@ -72,10 +87,11 @@ enum LioTaxiTripPlaces {
     /// #1723: Tools can open before Trips has bound the Journey for this session.
     @MainActor static func forTools(saved: LioSavedPlansModel, store: LioSavedPlans?,
                                     source: LioJourneySource, client: LioJourneyClient?,
-                                    session: LioSessionAvailability?, isCurrent: @escaping @MainActor () -> Bool) -> [LioTaxiPlace] {
+                                    session: LioSessionAvailability?, selectedScope: SelectedScope? = nil,
+                                    isCurrent: @escaping @MainActor () -> Bool) -> [LioTaxiPlace] {
         let journey = source.displayStore(client: client, session: session?.revision)
         let plans = plansForTools(saved: saved, store: store, source: source, client: client,
-                                  journey: journey, session: session, isCurrent: isCurrent())
+                                  journey: journey, session: session, selectedScope: selectedScope, isCurrent: isCurrent())
         let binding = journey.map(ObjectIdentifier.init)
         let identity = journey?.displayIdentity
         let continuity = journey.map { store in
@@ -87,10 +103,13 @@ enum LioTaxiTripPlaces {
         }
         return confirmed(in: plans) { plan, item in
             let fromJourney = identity?.trip?.tripID == plan.tripID
+            // A conversation switch must not retire an unrelated local template.
+            let chatScope = client == nil && plan.source == .chat ? selectedScope : nil
+            let selectedPlan = chatScope == nil ? nil : plan
             let key = Reference.Key(session: session?.revision, owner: client?.owner,
                                     journeyID: fromJourney ? identity?.journeyID : nil,
                                     localStore: fromJourney ? nil : saved.storeID, tripID: plan.tripID,
-                                    version: plan.tripVersion, item: item)
+                                    version: plan.tripVersion, item: item, selection: chatScope?.generation)
             let needsJourney = client != nil && (fromJourney || plan.source != .template)
             let matches: @MainActor @Sendable (LioTaxiPlace) -> Bool = { [weak source, weak saved] selected in
                 let active = isCurrent()
@@ -101,9 +120,10 @@ enum LioTaxiTripPlaces {
                 // An already bound session must not fall back to first-open rules after rebinding.
                 if let binding, bound.map(ObjectIdentifier.init) != binding { return false }
                 let visible = plansForTools(saved: saved, store: store, source: source, client: client,
-                                            journey: bound, session: session, isCurrent: active)
+                                            journey: bound, session: session, selectedScope: chatScope, isCurrent: active)
                 guard let live = visible.first(where: { $0.tripID == key.tripID }), live.tripVersion == key.version,
                       (bound?.visibleSnapshot?.trip?.tripID == key.tripID) == fromJourney else { return false }
+                if let selectedPlan, live != selectedPlan { return false }
                 let value: LioRichItinerary.Place?
                 switch item {
                 case .stop(let id):
@@ -121,8 +141,13 @@ enum LioTaxiTripPlaces {
     @MainActor private static func plansForTools(saved: LioSavedPlansModel, store: LioSavedPlans?,
                                                  source: LioJourneySource, client: LioJourneyClient?,
                                                  journey: LioJourneyStore?, session: LioSessionAvailability?,
-                                                 isCurrent: Bool) -> [LioPlanSummary] {
-        guard let client else { return saved.plans }
+                                                 selectedScope: SelectedScope?, isCurrent: Bool) -> [LioPlanSummary] {
+        guard let client else {
+            guard let selectedScope else { return saved.plans }
+            guard isCurrent, session?.available == true, session?.revision == selectedScope.session,
+                  store?.id == selectedScope.storeID, store?.current == true else { return [] }
+            return selectedScope.plans(saved)
+        }
         guard isCurrent, session?.available == true, let owner = client.owner else { return [] }
         // The host scopes the store to <environment>/<account>/saved-plans. SwiftUI may still
         // hold the previous model while the host is replacing the session, even for the same folder.

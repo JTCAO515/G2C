@@ -2,6 +2,27 @@ import CJMessageHTTP
 import Foundation
 import Observation
 
+extension LioRoadbook {
+    var isSavedTemplate: Bool {
+        source == .saved && id.hasPrefix("saved." + LioPlanSummary.templatePrefix)
+    }
+
+    enum SelectionAccess { case current, archive, expired }
+
+    /// Session or page loss hides the page. A withdrawn route may only be read
+    /// through the existing offline archive check, never used for a taxi.
+    @MainActor func selectionAccess(opened: LioTaxiTripPlaces.SelectedScope?,
+                                    current: LioTaxiTripPlaces.SelectedScope?,
+                                    saved: LioSavedPlansModel?) -> SelectionAccess {
+        guard source == .saved, !isSavedTemplate else { return .current }
+        guard let opened else { return current == nil ? .current : .expired }
+        guard opened.generation == current?.generation, opened.session == current?.session,
+              opened.storeID == current?.storeID, let saved, saved.storeID == opened.storeID,
+              saved.available, !saved.unreadable, let plans = opened.project(saved) else { return .expired }
+        return plans.contains { $0.source == .chat && LioRoadbook(savedPlan: $0).route == route } ? .current : .archive
+    }
+}
+
 /// Where to go in the app, with parameters (#1724): a registered tool and the values its page starts from, such
 /// as `transport` with `from` and `to`. Routes come from chat answers, the trip home and links, so they are checked
 /// here once: the tool must be registered, and only the parameters its entry declares are kept.
@@ -29,14 +50,21 @@ struct LioRoute: Hashable, Sendable, Identifiable {
     var taxiReference: LioTaxiTripPlaces.Reference? { taxiOrigin?.reference }
 
     @MainActor func fromRoadbook(_ book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
-                                 candidates: [LioTaxiPlace]) -> Self? {
-        guard tool == .taxi, book.source == .saved,
-              book.id.hasPrefix("saved." + LioPlanSummary.templatePrefix) else { return self }
-        guard let saved, let storeID = saved.storeID, let target = LioTaxiPlace(route: self),
-              let plan = saved.plans.first(where: { $0.source == .template && LioRoadbook(savedPlan: $0).route == book.route }),
+                                 candidates: [LioTaxiPlace],
+                                 selectedScope: LioTaxiTripPlaces.SelectedScope? = nil) -> Self? {
+        guard tool == .taxi, book.source == .saved else { return self }
+        let template = book.isSavedTemplate
+        // An old page must keep the scope captured when that page was created.
+        let chatScope = template ? nil : selectedScope
+        if !template && chatScope == nil { return self }
+        guard let saved, let storeID = saved.storeID, let target = LioTaxiPlace(route: self) else { return nil }
+        let plans = chatScope?.plans(saved) ?? saved.plans
+        guard let plan = plans.first(where: { $0.source == (template ? .template : .chat)
+              && LioRoadbook(savedPlan: $0).route == book.route }),
               let reference = LioTaxiTripPlaces.reference(for: target, in: candidates, matching: { key in
                   key.localStore == storeID && key.tripID == plan.tripID && key.version == plan.tripVersion
-                      && key.item == .stop(stopID)
+                      && key.item == .stop(stopID) && key.selection == chatScope?.generation
+                      && (template || key.session == chatScope?.session)
               }) else { return nil }
         var route = self
         route.taxiOrigin = TaxiOrigin(reference: reference)
@@ -94,6 +122,10 @@ struct LioRoute: Hashable, Sendable, Identifiable {
 /// The four tabs (#1724). The tab container shows them; `LioRouter` says which one is selected.
 public enum LioTab: Hashable, Sendable {
     case chat, trips, tools, me
+
+    /// #1723: the journey snapshot feeds the trip list and the tools' place candidates alike, so either tab
+    /// opening first must read it; chat and Me read nothing.
+    var readsJourney: Bool { self == .trips || self == .tools }
 
     /// Debug builds accept an explicit initial tab for local screenshots.
     static func initial(arguments: [String] = ProcessInfo.processInfo.arguments,
