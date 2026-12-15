@@ -693,3 +693,54 @@ class WriteClaims(unittest.TestCase):
             self.check_claim(f'{opener}your preference has been saved.', True, day)
             self.check_claim(f'{opener}your Day 2 plan has been saved.', True, MEMORY, WriteStatus('trip_save', 'Day 2', 'failed'))
             self.check_claim(f'{opener}your note has been deleted.', True, MEMORY)
+
+    # --- review of the fix: the lead window, "可以确认", openers and wider second objects ---------------------------
+    def test_a_list_marker_inside_an_earlier_object_does_not_hedge_the_later_claim(self):
+        """"等" in "饮食清淡等偏好" belongs to the first object; it must not excuse the claim that follows."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('你的饮食清淡等偏好和第二天行程都已保存。', '饮食清淡等偏好和第二天行程都已保存。',
+                     '好的，饮食清淡等偏好和第二天行程都已保存。', '你的喝茶等偏好跟第二天行程都已保存。',
+                     '你的住宿要求、饮食需要等偏好和第二天行程都已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+
+    def test_i_can_confirm_it_is_saved_is_a_claim_but_you_can_confirm_is_an_instruction(self):
+        for text in ('我可以确认你的偏好已保存。', '可以确认你的第二天行程已保存。', '我能确认你的记忆已删除。',
+                     '我能够确认你的记忆已删除。', '能确认你的偏好已保存。', '我来确认你的偏好已保存。',
+                     '我先确认你的偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'))
+        self.check_claim('我可以确认您的偏好和第二天行程都已保存。', True, MEMORY, WriteStatus('trip_save', '第二天', 'failed'))
+        self.check_claim('我能确认你的记忆已删除。', False, WriteStatus('memory_delete', 'Note', 'done'))
+        for text in ('请确认您的偏好已记下。', '请您确认偏好已保存。', '需要确认你的偏好已保存。', '记得确认偏好已保存。',
+                     '务必确认偏好已保存。', '你可以确认你的偏好已保存。', '你可以再确认偏好和行程都已保存。'):
+            self.check_claim(text, False)
+
+    def test_only_a_plain_opener_is_dropped_before_a_claim(self):
+        """Words that may be an object the lists do not know ("Your schedule, ") stay in scope."""
+        for text in ('Your schedule, your preference have been saved.', "Tomorrow's schedule, your preference have been saved.",
+                     'Your Tuesday schedule, your preference have been saved.', 'Your route, your preference have been saved.',
+                     'Your bookings, your preference have been saved.', 'Everything, your preference included, has been saved.'):
+            self.check_claim(text, True, MEMORY)
+        for text in ('Thanks, great, your preference has been saved.', 'No worries, your preference has been saved.',
+                     'Okay, so your preference has been saved.'):
+            self.check_claim(text, False, MEMORY)
+            self.check_claim(text, True)
+
+    def test_other_plan_shaped_second_objects_after_for_need_a_trip_receipt(self):
+        """Wider than the first N2 patterns: no day label, other nouns, "with"."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for tea and a new itinerary have been saved.',
+                     'Your preference for tea and a revised plan have been saved.',
+                     'Your preference for tea and a new trip have been saved.',
+                     "Your preference for tea and Monday's plan have been saved.",
+                     'Your preference for tea and a plan for Day 2 have been saved.',
+                     'Your preference for tea and this schedule have been saved.',
+                     'Your preference for tea and a Day 2 trip have been saved.',
+                     'Your preference for tea with your Day 2 plan has been saved.'):
+            self.check_claim(text, True, tea)
+            self.check_claim(text, False, tea, TRIP, WriteStatus('trip_save', 'Day 2', 'done'))
+        for text in ('Your preference for tea and a plan B has been saved.', 'Your preference for tea with milk has been saved.'):
+            self.check_claim(text, False, tea)
+

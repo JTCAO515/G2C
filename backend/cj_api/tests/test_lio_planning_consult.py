@@ -512,6 +512,22 @@ class PlanningConsult(unittest.TestCase):
                      'Can I take the bus or pay in cash or visit a museum in place of the zoo?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_paying_the_driver_or_at_a_place_and_still_are_part_of_the_ride_question(self):
+        """Review of the fix: who or where the fare is paid, and "and still" as a connective."""
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        rides = ('take the bus', 'take the metro', 'take a taxi')
+        joins = (' and ', ' and then ', ' and still ', ' but ', ' or ')
+        conditions = ('pay the driver in cash', 'pay the driver by card', 'pay when I get off', 'pay on the bus',
+                      'pay at the gate', 'pay upon arrival', 'pay the driver on board', 'pay at the station by card')
+        missed = [f'Can I {r}{j}{c}?' for r, j, c in itertools.product(rides, joins, conditions)
+                  if not plain_fact_question(f'Can I {r}{j}{c}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and still pay a visit to the zoo?', 'Can I take the bus and also visit the zoo?',
+                     'Can I take the bus and still take a taxi?', 'Can I take the bus and pay the driver then visit the zoo?',
+                     'Can I take the bus and pay the guide at the gate?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

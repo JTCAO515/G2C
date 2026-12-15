@@ -126,7 +126,7 @@ _VISIT_TIME_EDIT = re.compile(r'(?:参观|游览|到访|入园|游玩)时间[^�
 # Replacing where to eat or stay is a change to the plan, even next to a price question.
 _SWAP_PLACE = re.compile(r'(?:换|改)(?:成|到|去)?(?:这家|那家|另一家|别的|其他|个)?(?:餐厅|饭店|酒店|宾馆|景点|地方)')
 # "and then" is one connective: split on "and" and "then" apart and an empty clause is left between them.
-_JOIN = re.compile(r'\b(?:and then|and|or|but|then)\b|另外|并且|以及', re.I)
+_JOIN = re.compile(r'\b(?:and (?:then|still)|and|or|but|then)\b|另外|并且|以及', re.I)
 
 # Parse complete service questions, not isolated words such as "direct",
 # "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
@@ -145,9 +145,13 @@ _PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|
 _PAY_PREP = r'(?:by|in|with|using)'
 # "cash or by card", "my phone or cash": each alternative may carry its own preposition.
 _PAY_HOWS = rf'{_PAY_HOW}(?: (?:/|or|and) (?:{_PAY_PREP} )?{_PAY_HOW})*'
+# Where or to whom the fare is paid: "on the bus", "at the gate", "when I get off", "the driver".
+_PAY_WHERE = (r'(?:on (?:the )?(?:bus|train|metro|subway|taxi|board)|at (?:the )?(?:gate|station|door|counter|exit|entrance)|'
+              r'when i (?:get (?:on|off)|board|arrive)|upon arrival)')
 _PAY_PHRASE = (rf'pay (?:(?:{_PAY_PREP} )?{_PAY_HOWS}|'
                rf'(?:for )?(?:(?:my|the|a) )?(?:ticket|fare|luggage|bags?)(?: {_PAY_PREP} {_PAY_HOWS})?(?: on board)?|'
-               r'on board)'
+               rf'(?:the )?(?:driver|conductor|cashier|attendant)(?: {_PAY_PREP} {_PAY_HOWS})?(?: {_PAY_WHERE})?|'
+               rf'{_PAY_WHERE}(?: {_PAY_PREP} {_PAY_HOWS})?)'
                r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?')
 _RIDE_CONDITION = re.compile(
     rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'

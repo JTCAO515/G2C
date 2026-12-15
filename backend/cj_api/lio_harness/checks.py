@@ -260,12 +260,16 @@ _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 
 
 # After "for", a coordinated phrase that names a plan of its own is a second object even without "your"/"the": a plan
-# with a day label ("a new Day 2 plan") or one pointed at ("this itinerary", "tomorrow's plan"). "a trip to the market"
-# and "a plan B" stay context.
+# with a day label ("a new Day 2 plan", "a plan for Day 2"), one pointed at ("this itinerary", "tomorrow's plan",
+# "Monday's plan"), or a new/revised plan. "a trip to the market" and "a plan B" stay context.
+_PLAN_NOUN = r'(?:plans?|itinerar(?:y|ies)|trips?|schedules?|routes?)\b'
 _ATTACHED_PLAN = re.compile(
-    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's)\s+(?:[\w'-]+\s+){{0,3}}?(?:{_EN_DAY}\s+)?"
-    rf'(?:plans?|itinerar(?:y|ies)|trips?|schedules?)\b|'
-    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,3}}?{_EN_DAY}\s+(?:plan|itinerary)\b)", _I)
+    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's|(?:mon|tues|wednes|thurs|fri|satur|sun)day's)\s+"
+    rf"(?:[\w'-]+\s+){{0,3}}?(?:{_EN_DAY}\s+)?{_PLAN_NOUN}|"
+    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,3}}?{_EN_DAY}\s+{_PLAN_NOUN}|"
+    rf'(?:an?\s+)?{_PLAN_NOUN}\s+for\s+{_EN_DAY}|'
+    rf"an?\s+(?:(?:new|revised|updated|modified|changed|different|fresh|latest|full|complete|detailed|whole|reworked)\s+)+{_PLAN_NOUN}|"
+    r'an?\s+(?:[\w-]+\s+){0,2}?(?:itinerar(?:y|ies)|schedules?)\b)', _I)
 _ATTRIBUTIVE = re.compile(r'\b(?:your|the|my|a|an)\s+(?:(?:previously|newly|new|latest|recently)\s+)*$', _I)
 
 
@@ -275,11 +279,15 @@ def _split_context(target):
     context = _CONTEXT.search(target)
     if not context:
         return target, ''
-    parts = re.split(rf'{_EN_JOIN}|\s+(?:together|along)\s+with\s+', target[context.end():], flags=_I)
+    parts = re.split(rf'{_EN_JOIN}|\s+(?:together\s+with|along\s+with|with)\s+', target[context.end():], flags=_I)
     # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject. A part that is
     # plainly a plan or itinerary of its own ("a new Day 2 plan", "this itinerary", "tomorrow's plan") is never context.
-    later = [part for part in parts[1:]
-             if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I) or _ATTACHED_PLAN.match(part.strip())]
+    later = []
+    for part in parts[1:]:
+        if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I):
+            later.append(part)
+        elif _ATTACHED_PLAN.match(part.strip()):
+            later.append(part if _OBJECT.search(part) else f'{part} plan')  # "this schedule": name what it is
     return target[:context.start()], ' '.join(later)
 
 
@@ -348,6 +356,11 @@ def _write_targets(first, rest, action):
             yield part[verb.start():end], action
 
 
+_OPENER = re.compile(r"\s*(?:(?:ok(?:ay)?|alright|great|done|thanks|thank you|all set|perfect|sure|yes|yeah|good|got it|cool|"
+                     r"awesome|nice|will do|absolutely|certainly|of course|sounds good|no problem|no worries|understood|"
+                     r"here you go|there you go|hi|hello|hey|well|so)[!.]?\s*,\s*)+", _I)
+
+
 def _joined_prefix(sentence, start):
     """The subject words before a passive claim that the pattern did not reach: 'Your preference for tea and your
     old Day 2 plan are saved' may match only from 'Day 2 plan'. Reach back over a coordination ('and', ',') up to the
@@ -373,8 +386,9 @@ def _joined_prefix(sentence, start):
     if finite and (not relative or re.fullmatch(r'looks?|sounds?|seems?', finite[0], _I)):
         return ''
     if len(prefix) <= 160 and re.search(rf'{_EN_JOIN}(?:[\w-]+\s+){{0,6}}$', prefix, _I):
-        # An opener joined by a comma alone ("OK, ", "Great, ", "No problem, ") names no object and joins nothing.
-        if not (_OBJECT.search(prefix) or _DAY.search(prefix) or re.search(r'\b(?:and|plus|as well as)\b|&', prefix, _I)):
+        # A plain opener ("OK, ", "Great, ", "No problem, ") names no object and joins nothing. Any other words
+        # ("Your schedule, ", "Everything, ") may be an object the word lists do not know, so they stay in scope.
+        if _OPENER.fullmatch(prefix):
             return ''
         return prefix
     return ''
@@ -392,8 +406,8 @@ _ZH_HEDGE = re.compile(
     # marker ("喝茶等偏好"). "确认" is an instruction only after a request word ("请确认偏好已保存"); a clause that
     # opens with it ("确认您的偏好已记下") reports a result and is a claim like any other.
     r'(?:^|(?<=[那就再先请要得但而且并还只才]))等|'
-    r'(?:请|麻烦|劳烦)(?:你|您)?(?:再|先|务必|自行)?确认|'
-    r'(?:可以|能够?|可|想|来|要|得|需要|必须|应当?|记得|务必|先|再|自行|去)(?:你|您)?(?:再|先|务必|自行)?确认)'
+    r'(?:请|麻烦|劳烦|需要|必须|应当?|记得|务必|自行|要|得)(?:你|您)?(?:再|先|务必|自行)?确认|'
+    r'(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'
     r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
 
 
@@ -408,8 +422,9 @@ def _unbacked(sentence, done, trip_labels):
             # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
             # The match may open after the request word ("请" before "确认您的偏好"), so read the clause tail with it.
-            lead = before[-4:]
-            if noun and _ZH_HEDGE.search((lead + match[0])[:len(lead) + noun.end() + 1]):
+            lead = before[-6:]
+            if noun and any(hedge.end() >= len(lead) for hedge in
+                            _ZH_HEDGE.finditer((lead + match[0])[:len(lead) + noun.end() + 1])):
                 continue
             target = match[0]
             if match['qualified']:
