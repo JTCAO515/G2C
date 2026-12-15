@@ -11,13 +11,15 @@ Hong Kong upgrade target or a Hong Kong schema.
 - 67 from 63: S21 carries 0064 (#2534), 0065 (#2545), 0066 (#2551) and 0067 (#2573) on a host at 63; every image
   accepts exactly its own chain, so 64..67 are applied together instead of four images and four downtimes
   (coordinator 12-08, option b).
+- 70 from 67: S24 carries 0068 (#2723), 0069 (#2722) and 0070 (#2802) on a host at 67; each only creates new tables
+  (no column on an existing table, no backfill), so 68..70 go in under the one anchor demo-schema70.
 """
-CHAIN_FROM={59:55,67:63}
+CHAIN_FROM={59:55,67:63,70:67}
 FIRST_SINGLE=60
 
 
 def inside_chain(version):
-    """True for a version strictly between a chain's start and its target (56..58, 64..66)."""
+    """True for a version strictly between a chain's start and its target (56..58, 64..66, 68..69)."""
     return any(start<version<target for target,start in CHAIN_FROM.items())
 
 

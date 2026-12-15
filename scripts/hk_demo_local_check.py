@@ -343,7 +343,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
     original_quota=checkpoint.verified(control/'demo-schema52.json')
     step=step_program();stepped=target==step['TARGET']
     if stepped:
-        # the step-21 preflight program, verbatim, at FROM
+        # the step program's preflight (EXPECT), verbatim, at FROM
         assert json.loads(run_step_program(step['EXPECT'],control))==step['EXPECTED']
     context_path=control.parent/f'schema{target}-runtime.json'
     context_path.write_text(os.environ['CJ_BETA_RUN_CONTEXT_JSON'])
@@ -414,7 +414,8 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
         checkpoint.atomic(prior_marker,original_prior)
     real_up=migrate.up
     def partial_chain(db,migrations,version):
-        # A chain fails after its first migrations committed inside the upgrade transaction (64, 65 of 64..67).
+        # A chain fails after its first migrations committed inside the upgrade transaction (64, 65 of 64..67;
+        # 68, 69 of 68..70).
         real_up(db,migrations,schema_chain.CHAIN_FROM[version]+2)
         assert migrate.applied(db)==list(range(1,schema_chain.CHAIN_FROM[version]+3))
         raise OSError('synthetic schema53 rollback')
@@ -538,11 +539,36 @@ QUALIFY_DRIFTS=(
      "ALTER FUNCTION public.cj_roadbook_place_cache_stamp() SET search_path=pg_catalog,public,pg_temp",
      "SELECT DISTINCT p.oid::regprocedure::text,p.prosecdef"),
 )
+# S24 (67 -> 70): one drift per new readback of the 0068-0070 tables; the S21 ones above still apply at 70.
+QUALIFY_DRIFTS+=(
+    ('GRANT DELETE ON public.cj_journey TO cj_m1_runtime',
+     'REVOKE DELETE ON public.cj_journey FROM cj_m1_runtime',
+     "SELECT x.table_name,x.grantee,string_agg(x.privilege_type"),
+    ('GRANT SELECT(input) ON public.cj_lio_turn_trace TO cj_m1_runtime',
+     'REVOKE SELECT(input) ON public.cj_lio_turn_trace FROM cj_m1_runtime',
+     "FROM information_schema.column_privileges x "),
+    ('ALTER TABLE public.cj_lio_chat_review_consent NO FORCE ROW LEVEL SECURITY',
+     'ALTER TABLE public.cj_lio_chat_review_consent FORCE ROW LEVEL SECURITY',
+     "relforcerowsecurity FROM pg_class WHERE oid IN ('public.cj_journey'::regclass"),
+    ('ALTER TABLE public.cj_trip_ops_basis DISABLE TRIGGER cj_trip_ops_basis_no_update',
+     'ALTER TABLE public.cj_trip_ops_basis ENABLE TRIGGER cj_trip_ops_basis_no_update',
+     "SELECT r.relname,t.tgname,t.tgenabled::text,f.proname"),
+    ('ALTER POLICY lio_trace_runtime_select ON public.cj_lio_turn_trace TO cj_m1_runtime,cj_local_cleanup',
+     'ALTER POLICY lio_trace_runtime_select ON public.cj_lio_turn_trace TO cj_m1_runtime',
+     "SELECT tablename,policyname,cmd,permissive"),
+    ('ALTER FUNCTION public.cj_journey_order() SET search_path=public',
+     'ALTER FUNCTION public.cj_journey_order() SET search_path=pg_catalog,public,pg_temp',
+     "SELECT DISTINCT f.proname,f.pronargs"),
+    ('GRANT EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() TO PUBLIC',
+     'REVOKE EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() FROM PUBLIC',
+     "(f.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(f.proacl)"),
+)
 
 
 def check_step_qualify(operator,control,step):
-    """The step-21 QUALIFY program, verbatim, passes at 67 and prints only its marker; each drift in QUALIFY_DRIFTS
-    (an old and the new READBACK queries) fails it at the query meant to catch it, and undone it passes again."""
+    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 70 for S24) and prints only its
+    marker; each drift in QUALIFY_DRIFTS fails it at the READBACK query meant to catch it, and undone it passes
+    again."""
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
     assert run_step_program(step['QUALIFY'],control)==marker
     for drift,undo,query in QUALIFY_DRIFTS:
@@ -558,8 +584,9 @@ def check_step_qualify(operator,control,step):
 
 
 def check_chain_start(control,backups,operator,schema_root,target):
-    """A chain image (1..67) refuses a database that is not exactly at the chain start (63): one at 64 (a partial
-    chain left by hand) or at 62. Nothing is written and no anchor appears."""
+    """A chain image (1..67, 1..70) refuses a database that is not exactly at the chain start (63, 67): one at the
+    start + 1 (a partial chain left by hand: 64, 68) or at the start - 1 (62, 66). Nothing is written and no anchor
+    appears."""
     start=schema_chain.CHAIN_FROM[target];marker=control/f'demo-schema{target}.json'
     for version in (start+1,start-1):
         with operator() as (db,_),db.transaction():
@@ -630,21 +657,43 @@ CHAIN_ROWS={  # one row per table a 64..67 down drops, and the down that refuses
 }
 WRITE_AUDIT=("INSERT INTO public.cj_signin_staff_audit(staff_ref,action) VALUES ('jt','suspend')",
              'signin_admin_actions down refused')
+# S24: one row per table set a 68..70 down drops (each on its own parents: a Trip scope, a message scope, chat and
+# RUN receipt, outside the synthetic Demo prefix), and the down that refuses it.
+S24_SCOPE='rehearsal-s24-chain'
+S24_TRIP_SCOPE=f"INSERT INTO public.cj_trip_scope(scope) VALUES ('{S24_SCOPE}')"
+S24_MESSAGE=(f"INSERT INTO public.cj_message_scope(scope) VALUES ('{S24_SCOPE}');"
+             f"INSERT INTO public.cj_message_chat(scope,conversation_id,generation,epoch,active) VALUES ('{S24_SCOPE}','chat-s24','g',0,true);"
+             "INSERT INTO public.cj_message_receipt(scope,message_id,conversation_id,generation,sequence,run_id,input_sha256,raw_input) "
+             f"VALUES ('{S24_SCOPE}','msg-s24','chat-s24','g',1,'run-s24',repeat('0',64),decode('7b7d','hex'))")
+S24_TRACE=(f"INSERT INTO public.cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,status,started_at,"
+           f"input,meta,redaction) VALUES ('{S24_SCOPE}','run-s24','chat-s24','msg-s24','old','note','x','ok',now(),'{{}}','{{}}',"
+           "'lio-trace-redact.1')")
+CHAIN70_ROWS={
+    68:(S24_TRIP_SCOPE+f";INSERT INTO public.cj_journey(scope,journey_id,state,origin) VALUES ('{S24_SCOPE}','j-'||repeat('a',32),'active','auto')",
+        'journey down refused: retained private data'),
+    69:(S24_MESSAGE+';'+S24_TRACE,'lio_turn_trace down refused: retained trace rows'),
+    70:(S24_MESSAGE+f";INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) "
+        f"VALUES ('{S24_SCOPE}',1,'granted','v1','req-s24')",'lio_chat_review_consent down refused: retained private data'),
+}
+CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],70:sorted(CHAIN70_ROWS.items())}
+# sign-in roles left after the chain's downs: 63 has only 0063's worker; 67 keeps 0066's two roles
+CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],70:[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]}
 
 
 def check_chain_rollback(operator,target):
-    """Runbook rollback of the 63 -> 67 chain: `--check-rollback 67` lists 0067..0064, refuses while any table a down
-    drops holds a row; each down still refuses on its own guard; empty, the downs return the database to 63."""
+    """Runbook rollback of a chain (63 -> 67, 67 -> 70): `--check-rollback N` lists N..start+1 newest first, refuses
+    while any table a down drops holds a row; each down still refuses on its own guard (0067: staff write audit rows,
+    which drop no table; 0069: unerased trace rows); empty, the downs return the database to the chain start."""
     start=schema_chain.CHAIN_FROM[target]
     assert demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
     with operator() as (db,_):
         counts=demo_schema.rollback_step_rows(db,target)
         assert list(counts)==list(range(target,start,-1))
         assert counts=={v:dict.fromkeys(demo_schema.rollback_tables(v),0) for v in range(start+1,target+1)}
-        for version,(insert,refusal) in sorted(CHAIN_ROWS.items())+[(target,WRITE_AUDIT)]:
+        for version,(insert,refusal) in CHAIN_ROLLBACK_ROWS[target]:
             with db.transaction():
                 db.execute(insert)
-                if version!=target:
+                if demo_schema.rollback_tables(version):
                     try:demo_schema.rollback_step_rows(db,target)
                     except ValueError as exc:assert f'rollback{version}_tables_hold_rows' in str(exc)
                     else:raise AssertionError(f'chain rollback check missed a {version} row')
@@ -653,12 +702,26 @@ def check_chain_rollback(operator,target):
                 else:raise AssertionError(f'down through {version} accepted a stored row')
                 raise psycopg.Rollback()
             assert migrate.applied(db)==list(range(1,target+1))
+        if target==70:
+            # an erased trace row (content blanked, erased_at stamped): 0069's down accepts it, the read-only check
+            # still refuses (it counts every row a down would drop)
+            with db.transaction():
+                db.execute(S24_MESSAGE+';'+S24_TRACE)
+                db.execute("UPDATE public.cj_lio_turn_trace SET input='{}'::jsonb,output=NULL,meta='{}'::jsonb")
+                assert db.execute('SELECT count(*) FROM public.cj_lio_turn_trace WHERE erased_at IS NOT NULL').fetchone()==(1,)
+                try:demo_schema.rollback_step_rows(db,target)
+                except ValueError as exc:assert 'rollback69_tables_hold_rows' in str(exc)
+                else:raise AssertionError('chain rollback check missed an erased 69 row')
+                migrate.down(db,migrate.load(),start)
+                assert migrate.applied(db)==demo_schema._previous(target)
+                raise psycopg.Rollback()
+            assert migrate.applied(db)==list(range(1,target+1))
         demo_schema.rollback_step_rows(db,target)
         migrate.down(db,migrate.load(),start)
         assert migrate.applied(db)==demo_schema._previous(target)
         assert all(db.execute('SELECT to_regclass(%s)',('public.'+name,)).fetchone()==(None,)
                    for v in range(start+1,target+1) for name in demo_schema.rollback_tables(v))
-        assert db.execute("SELECT rolname FROM pg_roles WHERE rolname LIKE 'cj_signin%' ORDER BY 1").fetchall()==[('cj_signin_worker',)]
+        assert db.execute("SELECT rolname FROM pg_roles WHERE rolname LIKE 'cj_signin%' ORDER BY 1").fetchall()==CHAIN_START_SIGNIN_ROLES[target]
     print(f'PASS schema{target} chain rollback check lists {target}..{start+1}; each down refuses its rows; empty chain reverted to {start}')
 
 
@@ -684,7 +747,7 @@ def check_single_rollback(operator,target):
 
 
 def verify_upgrade(root, blueprint, target, *, direct=False):
-    """direct: one plain upgrade, no interruptions (the step-21 path on HK), then QUALIFY."""
+    """direct: one plain upgrade, no interruptions (the step program's path on HK), then QUALIFY."""
     root.mkdir(mode=0o700)
     schema_root=root/'schema'
     schema.generate(blueprint,schema_root)
@@ -2700,8 +2763,9 @@ if __name__=='__main__':
         with pg_suites.cluster('demo',port=55649,role='cj_demo_init',root=root/'pg',socket=root/'s') as conninfo:
             with psycopg.connect(**conninfo,autocommit=True) as connection:
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
-            # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, and the 67
-            # chain from 63 (deploy/hk/schema_chain.py); 64..66 are never a HK schema.
+            # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, the 67
+            # chain from 63 and the 70 chain from 67 (deploy/hk/schema_chain.py); 64..66 and 68..69 are never a HK
+            # schema. The step program's TARGET (70, S24) is also rehearsed as one direct upgrade.
             for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
                                                    if not schema_chain.inside_chain(v))):
                 chain=after59_migrations(root,migrations) if version==60 else migrations[:version]

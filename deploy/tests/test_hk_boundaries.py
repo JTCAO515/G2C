@@ -67,7 +67,7 @@ from scripts.m4_budget_transfer import seal,adopt
 from scripts import m4_budget_transfer as transfer
 
 
-@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67])
+@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,70])
 def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota_gate(tmp_path,monkeypatch,schema):
     from deploy.hk import demo_quota,entrypoint
     from contextlib import nullcontext
@@ -118,8 +118,9 @@ def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota
                 entrypoint._runtime_gate(database,runtime)
         checkpoint.atomic(tmp_path/'demo-schema59.json',dict(state='COMPLETE',lineage='original-lineage',from_version=55))
     from deploy.hk.schema_chain import signed_anchors
-    # the 67 chain from 63 has one anchor (67), none for 64..66 (#S21 chain)
-    assert signed_anchors(schema)==[n for n in range(60,schema+1) if not 64<=n<=66]
+    # the 67 chain from 63 has one anchor (67), none for 64..66 (#S21 chain); the 70 chain from 67 one (70), none
+    # for 68..69 (S24; coordinator 1363 approved this update)
+    assert signed_anchors(schema)==[n for n in range(60,schema+1) if not 64<=n<=66 and not 68<=n<=69]
     for step in signed_anchors(schema):
         for marker in (None,{'state':'INTENT','lineage':'original-lineage'},
                        {'state':'COMPLETE','lineage':'foreign-lineage'}):

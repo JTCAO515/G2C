@@ -61,8 +61,9 @@ def _require_original_schema54(control,lineage):
 
 
 # Reviewed multi-step upgrades (schema_chain.CHAIN_FROM): the 58.1 release carries 0056-0059 (#1769 #1770 #1771
-# #1727) on a host at 55, and S21 carries 0064-0067 on a host at 63. Every original image accepts exactly its own
-# chain, so each chain is applied together under one signed anchor instead of one image per migration.
+# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, and S24 carries 0068-0070 on a host at 67. Every
+# original image accepts exactly its own chain, so each chain is applied together under one signed anchor instead of
+# one image per migration.
 
 
 def _require_original_schema55(control,lineage):
@@ -73,14 +74,14 @@ def _require_original_schema55(control,lineage):
 
 
 # After the 55 -> 59 chain, every later migration is appended one at a time (0060 #1973, 0061 #1994, ...): one
-# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67).
+# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 70).
 # 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
 EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
     """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then each later anchor below
-    `target` (a version inside a chain has none: 64..66 for the 67 chain)."""
+    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..69 for the 70 chain)."""
     _require_original_schema55(control,lineage)
     for prior_target in prior_anchors(target):
         prior=checkpoint.verified(control/(schema_anchor(prior_target)+'.json'))
@@ -249,8 +250,9 @@ def rollback_rows(db,target):
 
 def rollback_step_rows(db,target):
     """Read-only check for undoing one Hong Kong step (`--check-rollback N`): every migration the step applied,
-    newest first (67 -> 63: 0067, 0066, 0065, 0064), each through rollback_rows. A step's downs then run in that
-    order; each down still refuses on its own guard (0067: staff write audit rows; 0065: password hashes)."""
+    newest first (67 -> 63: 0067, 0066, 0065, 0064; 70 -> 67: 0070, 0069, 0068), each through rollback_rows. A
+    step's downs then run in that order; each down still refuses on its own guard (0067: staff write audit rows;
+    0065: password hashes; 0069: unerased trace rows)."""
     return {version:rollback_rows(db,version) for version in reversed(chain_versions(target))}
 
 
