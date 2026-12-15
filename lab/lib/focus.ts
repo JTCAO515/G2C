@@ -5,7 +5,7 @@ import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './d
 import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, normalizePick, SIZE, selectSamples, wording, type Arm, type Candidate, type FocusPick, type Mark, type Observation, type Sample } from './focus-design';
 import { learn, type LearningReceipts } from './focus-learn';
-import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTry, type Reason } from './focus-digest';
+import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTry, type Reason, type Reply } from './focus-digest';
 import { ARM_SLOTS, armKey, entries, isRewriteGeneration, lineup, type Generation } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
@@ -516,7 +516,12 @@ async function digestStep(series: number): Promise<string | null> {
       [target.plan.rounds, [LIVE_ID, ...target.plan.arms.map(arm => arm.id)]]))
       .map((row): Reason => ({ round: row.round_id, contestant: row.contestant_id === LIVE_ID ? 'live' : row.contestant_id,
         judge: row.judge_model, reason: row.reason }));
-    const digest = await writeDigest(history, due.generation, reasons);
+    const replies = (await q<{ round_id: string; contestant_id: string; final_text: string }>(
+      `select round_id, contestant_id, final_text from answers where round_id = any($1::text[]) and contestant_id = any($2::text[])
+       and error is null and btrim(final_text) <> ''`,
+      [target.plan.rounds, [LIVE_ID, ...target.plan.arms.map(arm => arm.id)]]))
+      .map((row): Reply => ({ round: row.round_id, contestant: row.contestant_id === LIVE_ID ? 'live' : row.contestant_id, text: row.final_text }));
+    const digest = await writeDigest(history, due.generation, reasons, replies);
     await q(`update harness_reports set evidence = jsonb_set(evidence - 'digestTry', '{digest}', $2::jsonb) where id = $1`, [due.id, json(digest)]);
     return due.id;
   } catch (error) {
