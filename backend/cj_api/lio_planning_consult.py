@@ -117,11 +117,14 @@ _GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:�
 _EN_OBJECT = r'(?:(?!(?:in|for|with(?:out)?|at|on|by|before|after)\b)[\w-]+ ){1,4}'
 _HOURS_ANCHOR = r'(?:开门|关门|开馆|闭馆|开放)[之以]?[前后]'
 _VISIT_EDIT = re.compile(
-    rf'改\s*去|改在{_HOURS_ANCHOR}|(?:改在|调到|推后).{{0,24}}(?:去|参观|到达|入园)|'
+    rf'改\s*去|改在{_HOURS_ANCHOR}(?![^？?。！!，,]{{0,8}}(?:买|订|购|预约|取|换票))|(?:改在|调到|推后).{{0,24}}(?:去|参观|到达|入园)|'
     rf'{_HOURS_ANCHOR}(?:[半一二两三四五六七八九十\d]+(?:个?小时|分钟))?'
     r'(?:再|就|才)?(?:过去|去|到达?|参观|入园)(?:可以|行不行|行|好)?[吗呢吧]?$|'
-    rf'\b(?:can|could|should|may) i (?:visit (?:{_EN_OBJECT})?|(?:arrive|depart|go|come|leave) )'
+    rf'\b(?:can|could|should|may) i (?:visit (?!(?:free of charge|for free)\b)(?:{_EN_OBJECT})?|(?:arrive|depart|go|come|leave) )'
     r'(?:just |(?:an?|one|two|\d+) (?:hours?|minutes?) )?(?:before|after) (?:opening|closing)(?: time)?$', re.I)
+_VISIT_TIME_EDIT = re.compile(r'(?:参观|游览|到访|入园|游玩)时间[^？?。！!，,]{0,6}(?:改在|改到|调到|调整到|推后|提前|换到)')
+# Replacing where to eat or stay is a change to the plan, even next to a price question.
+_SWAP_PLACE = re.compile(r'(?:换|改)(?:成|到|去)?(?:这家|那家|另一家|别的|其他|个)?(?:餐厅|饭店|酒店|宾馆|景点|地方)')
 _JOIN = re.compile(r'\b(?:and|or|but|then)\b|另外|并且|以及', re.I)
 
 # Parse complete service questions, not isolated words such as "direct",
@@ -136,19 +139,34 @@ _TRAVEL_ACTION = re.compile(
     rf'(?:can|could|may|should) i (?:take|ride|travel by|go by) (?:a |the )?(?:{_EN_MODE}|taxi|plane)', re.I)
 # Paying and carrying describe the ride. "Use" and "take" can introduce
 # another ride, so require their object to identify payment or baggage.
+# Paying only names how, or for which fare. "Pay a visit", "pay for the train" start another journey.
+_PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card)'
+_PAY_PHRASE = (rf'pay (?:(?:(?:by|in|with|using) )?{_PAY_HOW}(?: (?:/|or|and) {_PAY_HOW})*|'
+               r'for (?:my |the |a )?(?:ticket|fare|luggage|bags?)(?: on board)?)'
+               r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?')
 _RIDE_CONDITION = re.compile(
-    r'(?:(?:can|could|may) i )?(?:(?:pay (?:by|in|with|using)|bring|carry) [\w -]{1,64}|'
+    rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'
     rf'use (?:my |a |the )?{_EN_PAYMENT}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'
     r'(?:is|does|will|can|has) it [\w -]{1,64}', re.I)
 _DESTINATION = re.compile(
     r'(?:能不能|能|可否|可以|需要|要|是否)去([\u4e00-\u9fff]{1,16}?)[吗呢]?|'
     r"(?:can|could|may|should) i go to ([\w '-]{1,64})", re.I)
 _SUBSTITUTION = re.compile(
-    r"(?:should|can|could|may) i (do|visit|go to|see) ([\w '-]{1,64}) in place of [\w '-]{1,64}", re.I)
+    r"(?:should|can|could|may) i (do|visit|go to|see) ([\w '-]{1,64}) in place of ([\w '-]{1,64})", re.I)
+# Asking which channel to use is not swapping one sight for another: both sides must be a channel.
+_CHANNEL = re.compile(r'(?:the )?(?:ticket (?:office|window|counter|booth)|counter|desk|kiosk|(?:ticket )?machine|booth)', re.I)
+_CHANNEL_ACT = re.compile(
+    r'(?:the )?(?:app|website|phone)|(?:using|buying|booking|ordering|getting|reserving|paying)'
+    r'(?: (?:it|them|tickets?|the tickets?|the app|the website|my phone))?'
+    r'(?: (?:online|by phone|on the app|in the app|on the website|at the (?:window|counter|machine|office)))?', re.I)
+_PAY_OR = re.compile(rf'\b({_EN_PAYMENT})\s+(?:or|and)\s+(?={_EN_PAYMENT}\b)', re.I)
 _VENUE = re.compile(r'(?:景点|景区|公园|博物馆|餐厅|\b(?:museum|park|zoo|restaurant|attraction))$', re.I)
 
 
 def _changes_visit(part):
+    if _VISIT_TIME_EDIT.search(part) or _SWAP_PLACE.search(part):
+        return True
+    part = _PAY_OR.sub(r'\1 / ', part)  # "pay by card or cash" is one question about paying
     actions = [action.strip() for action in _JOIN.split(part)]
     for index, action in enumerate(actions):
         if _VISIT_EDIT.search(action):
@@ -162,8 +180,10 @@ def _changes_visit(part):
         # Only "see" needs venue evidence to distinguish a display preference.
         replacement = _SUBSTITUTION.fullmatch(action)
         if replacement:
-            verb, chosen = replacement.groups()
-            if verb.casefold() != 'see' or _named(chosen) or _VENUE.search(chosen):
+            verb, chosen, replaced = replacement.groups()
+            if len(actions) == 1 and _CHANNEL.fullmatch(chosen.strip()) and _CHANNEL_ACT.fullmatch(replaced.strip()):
+                pass
+            elif verb.casefold() != 'see' or _named(chosen) or _VENUE.search(chosen):
                 return True
         target = _DESTINATION.fullmatch(action) if len(actions) > 1 else None
         if target and all(_named(name) or _VENUE.search(name) for name in target.groups() if name):
