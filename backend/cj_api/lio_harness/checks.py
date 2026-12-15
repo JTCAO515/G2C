@@ -408,7 +408,7 @@ def _joined_prefix(sentence, start):
 # the lead-in leaves the claim standing. Adding a word means changing the test that pins these lists.
 _ZH_CONNECTIVES = ('那么', '那就', '那', '不过', '所以', '可是', '而且', '其实', '我想', '我觉得', '我认为', '但是', '但', '就',
                    '还', '嗯', '另外', '同时', '当然', '最好', '好的', '对了')
-_ZH_CONDITIONS = ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非', '并不是', '不是', '不确定',
+_ZH_CONDITIONS = ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非', '并不是', '不确定',
                   '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定', '可能', '应该', '不要以为', '别以为', '以为', '我猜',
                   '好像', '未必', '还没', '没有', '没', '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾',
                   '不曾')
@@ -485,6 +485,9 @@ _ZH_BARE_SUBJECT = re.compile(
     rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*)')
 
 
+_EMPHATIC_END = re.compile(r'[嘛么啦呀][!！。.\s]*$')
+
+
 def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
     """True when the lead-in is a closed-list condition, request or denial and nothing else.
     subject_prefix: the characters of the claim's own match before its subject noun ("请确认" in "请确认偏好已保存").
@@ -510,7 +513,7 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             before = _lead_in(sentence, match.start())
             rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
             active = re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0])
-            if _exempt(before, subject_inside=not active) or _ASKING.search(rest) or \
+            if (_exempt(before, subject_inside=not active) and not _EMPHATIC_END.search(rest)) or _ASKING.search(rest) or \
                     _CONDITIONAL_TAIL.match(sentence[match.end():]):
                 continue
             after = _ANY_DONE.search(rest)
@@ -557,7 +560,7 @@ def _unbacked(sentence, done, trip_labels):
             done_at = re.search(r'已', subject)
             subject = subject[:done_at.start()] if done_at else subject
             bare = not noun or not _CJK.search(before + prefix) or bool(_ZH_BARE_SUBJECT.fullmatch(subject)) or subject == ''
-            if _exempt(before, prefix) and bare and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
+            if _exempt(before, prefix) and bare and not _EMPHATIC_END.search(_CLAUSE_BREAK.split(rest, 1)[0]) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
                     not (noun and re.search(r'我', match[0][noun.end():])):
                 first = _ANY_DONE.search(match[0])
                 covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))
