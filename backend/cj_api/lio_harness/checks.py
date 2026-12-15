@@ -158,7 +158,7 @@ _ZH_ADJ = r'(?:(?:最新|新增|更新后|修改后|新)的?)?'
 # A noun may carry a short descriptor ("喝茶偏好"). Several subjects may share one verb ("偏好和行程都已保存").
 _ZH_ONE = (rf'(?:你的|您的)?(?:{_ZH_ADJ}(?:{_ZH_TRIP}|{_ZH_MEMORY})|'
            rf'{_ZH_DAY}(?:[和及、]{_ZH_DAY})*(?:的?{_ZH_ADJ}{_ZH_TRIP})?|'
-           rf'[\u4e00-\u9fff]{{1,4}}{_ZH_MEMORY})')
+           rf'[\u4e00-\u9fff]{{1,6}}{_ZH_MEMORY})')
 _ZH_SUBJECT = rf'{_ZH_ONE}(?:[和及与、]{_ZH_ONE})*'
 _ZH_PASSIVE = rf'{_ZH_SUBJECT}[也都]?(?:我?已经?(?:被我?)?|被我?(?:已经?)?)'
 
@@ -178,7 +178,7 @@ _EN_EDIT = r'(?:updated|changed|edited)\b'
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+(?:also\s+)?"
 # Only the first ordinary noun needs a determiner. Keep the whole coordinated
 # subject, including day labels, for the independent receipt check.
-_EN_TRIP = r'(?:trips?|plans?|itinerar(?:y|ies)|days?)\b'
+_EN_TRIP = r'(?:trips?|plans?|itinerar(?:y|ies)|schedules?|routes?|days?)\b'
 _EN_MEMORY = r'(?:memory|memories|notes?|preferences?)\b'
 _EN_NOUN = rf'(?:{_EN_TRIP}|{_EN_MEMORY})'
 _EN_DATED = rf'{_EN_DAY}(?: (?:itinerary|plan))?'
@@ -359,7 +359,7 @@ def _write_targets(first, rest, action):
 
 
 _OPENER = re.compile(r"\s*(?:(?:ok(?:ay)?|alright|great|done|thanks|thank you|all set|perfect|sure|yes|yeah|good|got it|cool|"
-                     r"awesome|nice|will do|absolutely|certainly|of course|sounds good|no problem|no worries|understood|"
+                     r"awesome|nice|excellent|right|sure thing|will do|absolutely|certainly|of course|sounds good|no problem|no worries|understood|"
                      r"here you go|there you go|hi|hello|hey|well|so)[!.]?\s*,\s*)+", _I)
 
 
@@ -401,21 +401,57 @@ def _joined_prefix(sentence, start):
 # A hedge is a condition, concession, guess or denial word standing DIRECTLY before the subject ("如果你的偏好", "请确认偏好",
 # "我猜偏好"). Words that merely sit inside a descriptor or an object ("不是很辣的偏好", "好像很辣的偏好", "只要清淡的偏好",
 # "把你不是很辣的偏好") are not followed by the subject, so they never hide a claim.
+# A hedge is a condition, concession, guess, request or denial that OPENS the clause and stands directly before the
+# subject ("如果你的偏好", "请确认偏好", "还没确认偏好", "等偏好已保存后"). Only connective words may come first. Anything else
+# that happens to contain such a word (a descriptor, an earlier object, a verb with its own helper: "喝茶等偏好",
+# "我已与您再确认您的偏好") is not a hedge: a completed write is a claim unless the clause says otherwise from its start.
+_ZH_FILLER = r'(?:那么?|那就|不过|所以|可是|而且|其实|我想|我觉得|我认为|但是?|就|还|嗯|另外|同时|当然|最好)*'
 _ZH_HEDGE = re.compile(
+    _ZH_FILLER +
     r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
-    r'不要以为|别以为|以为|我猜|好像|未必|还没|没有?|未|能否|是否|'
-    # "等" waits for something only when it opens the clause ("等偏好已保存后再出发"); inside a descriptor it is a list
-    # marker ("喝茶等偏好"). "确认" is an instruction only after a request word ("请确认偏好已保存"); a clause that
-    # opens with it ("确认您的偏好已记下") reports a result and is a claim like any other.
-    r'(?:^|(?<=[那就再先请要得但而且并还只才]))等|'
+    r'不要以为|别以为|以为|我猜|好像|未必|还没|没有?|未|能否|是否|等|'
     r'(?:请|麻烦|劳烦|需要|必须|应当?|记得|务必|自行|要|得)(?:你|您)?(?:再|先|务必|自行)?确认|'
-    r'(?<![帮替给为向跟和对让由])(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'  # 你 as the subject, not "帮你"
+    r'(?:你|您)(?:可以|能够?|可|想|来|先|再|去|要|得)(?:再|先)?确认)'
     r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
 
 
+# A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
+# Fail closed: it needs a receipt of the kind the verb names, unless its clause is a request, question or denial.
+_COMPLETED = (
+    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_SAVE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_EDIT})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_NOTE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), ('memory_write', 'trip_save')),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_DELETE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:deleted|erased)\b', _I), ('memory_delete',)),
+)
+
+
+_CONDITIONAL_TAIL = re.compile(r'\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s*(?:后|之后|以后|才会|才能)', _I)
+
+
+def _completed_without_receipt(sentence, done):
+    for pattern, kinds in _COMPLETED:
+        for match in pattern.finditer(sentence):
+            before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            rest = sentence[match.end():]
+            if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]) or \
+                    _NON_ASSERTION.search(before) or _ZH_HEDGE.match(before) or _CONDITIONAL_TAIL.match(rest):
+                continue
+            # Only the traveler's own data: "过境免签政策已经更新" is not a write of ours.
+            if not (_OBJECT.search(before) or _DAY.search(before) or re.search(r'你的|您的|\byour\b', before, _I)):
+                continue
+            if not done.intersection(kinds):
+                return True
+    return False
+
+
 def _unbacked(sentence, done, trip_labels):
+    recognised = False
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
+            recognised = True
             before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
@@ -423,10 +459,8 @@ def _unbacked(sentence, done, trip_labels):
             # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
             # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
-            # The match may open after the request word ("请" before "确认您的偏好"), so read the clause tail with it.
-            lead = before[-6:]
-            if noun and any(hedge.end() >= len(lead) for hedge in
-                            _ZH_HEDGE.finditer((lead + match[0])[:len(lead) + noun.end() + 1])):
+            # The hedge must open the clause, so read the clause from its start up to the subject noun.
+            if noun and _ZH_HEDGE.match(before + match[0][:noun.end() + 1]):
                 continue
             target = match[0]
             if match['qualified']:
@@ -446,7 +480,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return False
+    return not recognised and _completed_without_receipt(sentence, done)
 
 
 def write_claims(draft, request, state, route, cards):

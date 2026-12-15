@@ -126,7 +126,7 @@ _VISIT_TIME_EDIT = re.compile(r'(?:参观|游览|到访|入园|游玩)时间[^�
 # Replacing where to eat or stay is a change to the plan, even next to a price question.
 _SWAP_PLACE = re.compile(r'(?:换|改)(?:成|到|去)?(?:这家|那家|另一家|别的|其他|个)?(?:餐厅|饭店|酒店|宾馆|景点|地方)')
 # "and then" is one connective: split on "and" and "then" apart and an empty clause is left between them.
-_JOIN = re.compile(r'\b(?:and (?:then|still)|and|or|but|then)\b|另外|并且|以及', re.I)
+_JOIN = re.compile(r'\b(?:and (?:then|still)|but still|or (?:should|can|could|may) i|and|or|but|then)\b|另外|并且|以及', re.I)
 
 # Parse complete service questions, not isolated words such as "direct",
 # "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
@@ -141,7 +141,7 @@ _TRAVEL_ACTION = re.compile(
 # Paying and carrying describe the ride. "Use" and "take" can introduce
 # another ride, so require their object to identify payment or baggage.
 # Paying only names how, or for which fare. "Pay a visit", "pay for the train" start another journey.
-_PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card)'
+_PAY_HOW = rf'(?:{_EN_PAYMENT}|(?:(?:a|an|my|the) )?(?:(?:foreign|international|credit|debit|visa|bank|mastercard) )*cards?|(?:my )?phone|(?:the )?app|(?:a )?qr code|contactless|apple pay|google pay|unionpay|debit card|visa|mastercard|master card|amex)'
 _PAY_PREP = r'(?:by|in|with|using)'
 # "cash or by card", "my phone or cash": each alternative may carry its own preposition.
 _PAY_HOWS = rf'{_PAY_HOW}(?: (?:/|or|and) (?:{_PAY_PREP} )?{_PAY_HOW})*'
@@ -152,7 +152,8 @@ _PAY_PHRASE = (rf'pay (?:(?:{_PAY_PREP} )?{_PAY_HOWS}|'
                rf'(?:for )?(?:(?:my|the|a) )?(?:ticket|fare|luggage|bags?)(?: {_PAY_PREP} {_PAY_HOWS})?(?: on board)?|'
                rf'(?:the )?(?:driver|conductor|cashier|attendant)(?: {_PAY_PREP} {_PAY_HOWS})?(?: {_PAY_WHERE})?|'
                rf'{_PAY_WHERE}(?: {_PAY_PREP} {_PAY_HOWS})?)'
-               r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?')
+               r'(?: (?:at|on|when|upon) (?:the |my |a )?\w+(?: \w+)?)?'
+               rf'(?: {_PAY_WHERE})?')
 _RIDE_CONDITION = re.compile(
     rf'(?:(?:can|could|may) i )?(?:(?:{_PAY_PHRASE}|(?:bring|carry) [\w -]{{1,64}})|'
     rf'use (?:my |a |the )?{_EN_PAYMENT}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'

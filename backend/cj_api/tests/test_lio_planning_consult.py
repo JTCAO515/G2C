@@ -528,6 +528,16 @@ class PlanningConsult(unittest.TestCase):
                      'Can I take the bus and pay the guide at the gate?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_visa_when_i_get_off_and_but_still_are_part_of_the_ride_question(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for text in ('Can I take a taxi and pay with Visa?', 'Can I take a taxi and pay in cash when I get off?',
+                     'Can I take the bus but still pay cash?', 'Can I take the bus or should I pay cash?',
+                     'Can I take the metro but still bring my luggage?'):
+            self.assertTrue(plain_fact_question(text), text)
+        for text in ('Can I take the bus but still visit the zoo?', 'Can I take the bus or should I visit the zoo?',
+                     'Can I take the bus or can I take a taxi?', 'Can I take the bus but still take a taxi?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

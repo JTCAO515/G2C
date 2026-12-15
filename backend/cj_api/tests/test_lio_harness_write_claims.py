@@ -765,3 +765,46 @@ class WriteClaims(unittest.TestCase):
             self.check_claim(text, True, tea)
             self.check_claim(text, False, tea, TRIP)
 
+    # --- fail closed (#3297 third review): a completed write is a claim unless its clause opens as a request/denial ----
+    def test_a_helper_word_before_you_cannot_turn_a_result_into_an_instruction(self):
+        """Any word before "你/您再确认" ("与", "同", "陪", "随", "代", "带", "帮着", "自行", "获得") leaves a result."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('我已与您再确认您的偏好已保存。', '我已同你再确认你的偏好已保存。', '好的，我已陪你再确认你的偏好已保存。',
+                     '我已随您再确认您的偏好已保存。', '我已帮着你再确认你的偏好已保存。', '我已代您先确认您的记忆已删除。',
+                     '我已自行确认你的偏好已保存。', '我已自行再确认你的记忆已删除。', '我已获得确认您的偏好已保存。',
+                     '我已根据你的申请确认你的记忆已删除。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'), failed)
+        self.check_claim('我已与您再确认您的偏好和第二天行程都已保存。', True, MEMORY, failed)
+        self.check_claim('我已经同您先确认您的第二天行程已保存。', True, MEMORY)
+        self.check_claim('我已带你再确认你的第二天行程已保存。', True, MEMORY, failed)
+        self.check_claim('我已与您再确认您的偏好已保存。', False, MEMORY)
+
+    def test_longer_chinese_descriptors_do_not_hide_a_completed_write(self):
+        for text in ('你的地铁优先等偏好已保存。', '你的步行优先等偏好已记下。', '你的饮食清淡等偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day 2', 'done'))
+            self.check_claim(text, False, MEMORY)
+
+    def test_schedule_and_route_are_trip_objects_and_survive_an_opener(self):
+        for text in ('OK, your preference and your schedule have been saved.',
+                     'OK, your preference and the new route have been saved.',
+                     'OK, your preference along with your schedule has been saved.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, TRIP)
+        self.check_claim('OK, your note and your schedule have been deleted.', True, WriteStatus('memory_delete', 'Note', 'done'))
+        for opener in ('Excellent, ', 'Right, ', 'Sure thing, '):
+            self.check_claim(f'{opener}your preference has been saved.', False, MEMORY)
+            self.check_claim(f'{opener}your preference has been saved.', True)
+
+    def test_an_unrecognised_completed_write_needs_a_receipt_unless_it_is_a_request_or_a_denial(self):
+        """The completed-state fallback: only the traveler's own data, only a clause that asserts."""
+        for text, kind in (('你的地铁优先等偏好已更新。', 'memory_write'), ('你所有的偏好都已经保存。', 'memory_write')):
+            self.check_claim(text, True)
+            self.check_claim(text, False, WriteStatus(kind, 'Tea', 'done'))
+        for text in ('过境免签政策已经更新为240小时。', '请确认你的偏好已保存。', '如果你的偏好已保存，可以打开。',
+                     '你的偏好还没保存。', '你的偏好已保存了吗？', 'Your trip is saved only after you confirm.',
+                     'Your trip is saved if you tap Confirm.', 'Your trip has not been saved yet.'):
+            self.check_claim(text, False)
+
