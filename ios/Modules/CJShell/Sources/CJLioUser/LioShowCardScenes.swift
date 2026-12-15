@@ -119,16 +119,29 @@ enum LioShowCardScene: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// #2853 step 2: the cards to lift to the top of the page from the trip's travel info (halal, vegetarian, allergies,
-/// getting around), each only for a kind of info the traveller agreed to share. Waits for R-2a #2669's consent
-/// layer; until then nothing is lifted and the page keeps its fixed order.
+/// #2853 step 2: the cards lifted to the top of the page from the trip's travel info, each only for a kind of info the
+/// traveller agreed to share (R-2a #2669). Diet consent covers halal, vegetarian and food allergies; a card for
+/// getting around does not exist in the catalogue yet, so `mobility` lifts nothing today. Without consent nothing is
+/// lifted and the page keeps its fixed order; withdrawing consent, or un-ticking the detail, takes the card away on
+/// the next read. Private categories (659): the answer is computed on this phone and never leaves it.
 enum LioShowCardPins {
     struct Consent: Equatable, Sendable {
         var diet = false
         var mobility = false
+        /// Nothing agreed to: the page's default until R-2a #2669 supplies the real answer.
+        static let none = Consent()
     }
 
-    static func pinned(details: LioShowCardDetails, consent: Consent) -> [LioShowCardKind] { [] }
+    static func pinned(details: LioShowCardDetails, consent: Consent) -> [LioShowCardKind] {
+        var cards: [LioShowCardKind] = []
+        if consent.diet {
+            let diets = Set(details.diet ?? [])
+            if diets.contains(LioDietaryNeed.halal.rawValue) { cards.append(.halal) }
+            if diets.contains(LioDietaryNeed.vegetarian.rawValue) { cards.append(.vegetarian) }
+            if !details.foodAllergies.isEmpty { cards.append(.foodAllergy) }
+        }
+        return cards
+    }
 }
 
 /// One card. Declaration order is the order shown in each scene.
