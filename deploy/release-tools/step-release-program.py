@@ -444,6 +444,32 @@ MIGRATION_SHA256={
     'backend/migrations/0071_memory_model.sql':'66c53abe92a306fb9daba1b3e685afeac9741246c00a58bb280a191b05727efc',
     'backend/migrations/down/0071_memory_model.down.sql':'8b98269908c8ae118139f359f7772183149e0f944515184b03b56fecf3cb4f65',
 }
+# 0071's fill, as counts (coordinator 12-15): read at FROM after the worker stops (old operator) and at TARGET after the
+# upgrade (new operator). Each stored kind|status at FROM gives the provenance 0071 must have written (MEMORY_PROVENANCE,
+# the same mapping as ADDED_COLUMNS); every history origin must have become a 'job' origin. On HK 12-15: 45 items, all
+# preference -> {'stated': 45}; 54 origins -> {'job': 54}. Any other distribution refuses before the selectors move.
+MEMORY_PROVENANCE={'preference':'stated','fact':'stated','experience':'stated'}
+def memory_fill(before):
+    """The provenance and origin_kind counts 0071 must leave, from the FROM counts."""
+    provenance={}
+    for key,count in before['kinds'].items():
+        kind,status=key.split('|')
+        value=MEMORY_PROVENANCE.get(kind) or (kind=='inference' and ('confirmed_inference' if status=='active' else 'unconfirmed_inference'))
+        if not value:raise ValueError('memory kind 0071 does not map')
+        provenance[value]=provenance.get(value,0)+count
+    return dict(provenance=provenance,origin_kind={'job':before['origins']} if before['origins'] else {})
+MEMORY_FROM=PREFIX+(
+    "import migrate\n"
+    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
+    "  db.execute('SET TRANSACTION READ ONLY')\n"
+    "  print(json.dumps(dict(kinds={k+'|'+s:n for k,s,n in db.execute(\"SELECT coalesce(convert_from(original_input,'UTF8')::jsonb->>'kind',''),status,count(*) FROM public.cj_memory_item GROUP BY 1,2\").fetchall()},"
+    "origins=db.execute('SELECT count(*) FROM public.cj_memory_history_origin').fetchone()[0]),sort_keys=True))")
+MEMORY_AT_TARGET=PREFIX+(
+    "import migrate\n"
+    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
+    "  db.execute('SET TRANSACTION READ ONLY')\n"
+    "  print(json.dumps(dict(provenance=dict(db.execute('SELECT coalesce(provenance,\\'\\'),count(*) FROM public.cj_memory_item GROUP BY 1').fetchall()),"
+    "origin_kind=dict(db.execute('SELECT coalesce(origin_kind,\\'\\'),count(*) FROM public.cj_memory_history_origin GROUP BY 1').fetchall())),sort_keys=True))")
 # The new operator must apply 68..71 as one chain from 67 (deploy/hk/schema_chain.py).
 CHAIN_PROGRAM="from deploy.hk import schema_chain;print(schema_chain.CHAIN_FROM.get("+str(TARGET)+"))"
 # QUALIFY is written here but runs in the new operator after the database is at TARGET: every demo_schema and
@@ -558,8 +584,10 @@ def main(arguments=None):
     window();unchanged()
     expected=json.loads(run(gate['previous_operator_image_id'],EXPECT))
     if expected!=EXPECTED:raise ValueError('schema%d with no pool account, nothing of 0068-0071 and memory rows 0071 maps required'%FROM)
+    memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));memory_fill(memory)
     print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,
-        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected)),flush=True)
+        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected,memory=memory,
+        memory_fill=memory_fill(memory))),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
         original_selector_sha256=hashlib.sha256(selector).hexdigest(),configuration_sha256=static))
@@ -571,6 +599,8 @@ def main(arguments=None):
         unchanged();window();command(base+['stop','-t','20','worker']);window();unchanged()
         original=json.loads(run(gate['previous_operator_image_id'],snapshot_program()))
         save('original-data.json',original)
+        memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));fill=memory_fill(memory)
+        save('memory-before.json',dict(memory,fill=fill))
         pre=PREFIX+"m=checkpoint.export(Path('/backups/step"+str(TARGET)+"-before-'+"+repr(SOURCE[:8])+"),Path('/control'));print(json.dumps({'schema':m['schema'],'dump_sha256':m['dump_sha256'],'lineage':m['lineage']}))"
         backup=json.loads(run(gate['previous_operator_image_id'],pre,write=True));save('before-backup.json',backup)
         if backup['schema']!=list(range(1,FROM+1)):raise ValueError('original schema'+str(FROM)+' safety checkpoint required')
@@ -585,6 +615,8 @@ def main(arguments=None):
         if after!=original:raise ValueError('original data or sequence changed during additive'+str(TARGET))
         if run(gate['operator_image_id'],QUALIFY).decode().splitlines()!=['SCHEMA%d_QUALIFIED'%TARGET]:
             raise ValueError('schema%d qualification required'%TARGET)
+        filled=json.loads(run(gate['operator_image_id'],MEMORY_AT_TARGET));save('memory-after.json',filled)
+        if filled!=fill:raise ValueError('0071 memory fill differs from the original rows')
         upgraded=proof(new_image);save('schema%d-proof.json'%TARGET,upgraded)
         if not idle(upgraded)or upgraded['ledger']!=before['ledger']:raise ValueError('original ledger or drain changed')
         window();unchanged()

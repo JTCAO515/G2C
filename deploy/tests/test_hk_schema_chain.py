@@ -33,9 +33,9 @@ def program_module():
 
 
 def test_chain_table():
-    # 70: 67 added by S24 (coordinator 1363 approved this update)
-    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 70: 67} and schema_chain.FIRST_SINGLE == 60
-    assert [v for v in range(50, 72) if schema_chain.inside_chain(v)] == [56, 57, 58, 64, 65, 66, 68, 69]
+    # 70: 67 added by S24 (coordinator 1363), widened to 71: 67 when 0071 joined S24 (coordinator 12-15, stop 6)
+    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 71: 67} and schema_chain.FIRST_SINGLE == 60
+    assert [v for v in range(50, 73) if schema_chain.inside_chain(v)] == [56, 57, 58, 64, 65, 66, 68, 69, 70]
     assert schema_chain.signed_anchors(63) == [60, 61, 62, 63]
     assert schema_chain.signed_anchors(67) == [60, 61, 62, 63, 67]
     for inner in (64, 65, 66, 68, 69):
@@ -43,15 +43,15 @@ def test_chain_table():
             schema_chain.signed_anchors(inner)
     assert schema_chain.prior_anchors(63) == [59, 60, 61, 62]
     assert schema_chain.prior_anchors(67) == [59, 60, 61, 62, 63]
-    assert schema_chain.prior_anchors(70) == [59, 60, 61, 62, 63, 67]
+    assert schema_chain.prior_anchors(71) == [59, 60, 61, 62, 63, 67]
     assert schema_chain.chain_versions(63) == [63]
     assert schema_chain.chain_versions(67) == [64, 65, 66, 67]
-    assert schema_chain.chain_versions(70) == [68, 69, 70]
+    assert schema_chain.chain_versions(71) == [68, 69, 70, 71]
 
 
 def test_demo_schema_entry_points_follow_the_chain():
     assert demo_schema.CHAIN_FROM is schema_chain.CHAIN_FROM
-    assert [t for t in range(60, 71) if demo_schema._supported(t)] == [60, 61, 62, 63, 67, 70]
+    assert [t for t in range(60, 72) if demo_schema._supported(t)] == [60, 61, 62, 63, 67, 71]
     assert demo_schema._previous(67) == list(range(1, 64)) and demo_schema._previous(63) == list(range(1, 63))
     for inner in (64, 65, 66):
         for command in (['--target', str(inner)], ['--check-rollback', str(inner)], [f'--resume-schema{inner}']):
@@ -82,7 +82,7 @@ def test_the_67_chain_forces_cj_signin_admin_nologin(monkeypatch):
 
 def test_release_program_keeps_the_step_invariants():
     """Was test_release_program_is_the_63_to_67_chain (S21); its chain-specific half moved to
-    test_release_program_is_the_67_to_70_chain (coordinator 1363). What any step program must keep stays here."""
+    test_release_program_is_the_67_to_70_chain (coordinator 1363), now test_release_program_is_the_67_to_71_chain. What any step program must keep stays here."""
     module = program_module()
     qualify = module['QUALIFY']
     assert 'demo_schema.rollback_step_rows(db,%d)' % module['TARGET'] in qualify
@@ -135,61 +135,89 @@ def test_preflight_finds_every_name_qualify_calls_in_the_new_operator(monkeypatc
     assert printed == [[('demo_schema', 'require_signin_email_match')]]
 
 
-# --- S24: the 67 -> 70 chain (0068 #2723, 0069 #2722, 0070 #2802 on a host at 67) ---------------------------------
+# --- S24: the 67 -> 71 chain (0068 #2723, 0069 #2722, 0070 #2802, 0071 #3278 on a host at 67) ---------------------
+# Was the 67 -> 70 chain; every 70 assertion below became its 71 counterpart when 0071 joined the S24 source
+# (coordinator 12-15: replace, never drop; stop 6 approved).
 
 S24_TABLES = ('cj_journey', 'cj_journey_wish', 'cj_trip_ops_proposal', 'cj_trip_ops_basis', 'cj_lio_turn_trace',
               'cj_lio_chat_review_consent')
 
 
-def test_the_70_chain_from_67():
-    assert schema_chain.CHAIN_FROM[70] == 67 and schema_chain.CHAIN_FROM[67] == 63 and 68 not in schema_chain.CHAIN_FROM
-    assert schema_chain.inside_chain(68) and schema_chain.inside_chain(69)
-    assert not any(schema_chain.inside_chain(v) for v in (63, 67, 70, 71))
-    assert schema_chain.signed_anchors(70) == [60, 61, 62, 63, 67, 70]
-    assert schema_chain.signed_anchors(71) == [60, 61, 62, 63, 67, 70, 71]
-    for inner in (68, 69):
+def test_the_71_chain_from_67():
+    assert schema_chain.CHAIN_FROM[71] == 67 and schema_chain.CHAIN_FROM[67] == 63 and 68 not in schema_chain.CHAIN_FROM
+    assert 70 not in schema_chain.CHAIN_FROM
+    assert schema_chain.inside_chain(68) and schema_chain.inside_chain(69) and schema_chain.inside_chain(70)
+    assert not any(schema_chain.inside_chain(v) for v in (63, 67, 71, 72))
+    assert schema_chain.signed_anchors(71) == [60, 61, 62, 63, 67, 71]
+    assert schema_chain.signed_anchors(72) == [60, 61, 62, 63, 67, 71, 72]
+    for inner in (68, 69, 70):
         with pytest.raises(ValueError, match=f'HK schema{inner} cutover incomplete'):
             schema_chain.signed_anchors(inner)
-    assert schema_chain.prior_anchors(70) == [59, 60, 61, 62, 63, 67]
-    assert schema_chain.prior_anchors(71) == [59, 60, 61, 62, 63, 67, 70]
-    assert schema_chain.chain_versions(70) == [68, 69, 70]
+    assert schema_chain.prior_anchors(71) == [59, 60, 61, 62, 63, 67]
+    assert schema_chain.prior_anchors(72) == [59, 60, 61, 62, 63, 67, 71]
+    assert schema_chain.chain_versions(71) == [68, 69, 70, 71]
     assert schema_chain.chain_versions(67) == [64, 65, 66, 67]
-    assert schema_chain.chain_versions(71) == [71]
+    assert schema_chain.chain_versions(72) == [72]
 
 
-def test_demo_schema_entry_points_follow_the_70_chain():
-    assert demo_schema._supported(70) and not demo_schema._supported(68) and not demo_schema._supported(69)
-    assert demo_schema._previous(70) == list(range(1, 68))
-    for inner in (68, 69):
+def test_demo_schema_entry_points_follow_the_71_chain():
+    assert demo_schema._supported(71) and not any(demo_schema._supported(v) for v in (68, 69, 70))
+    assert demo_schema._previous(71) == list(range(1, 68))
+    for inner in (68, 69, 70):
         for command in (['--target', str(inner)], ['--check-rollback', str(inner)], [f'--resume-schema{inner}']):
             assert demo_schema.single_command(command) is None, command
-    assert demo_schema.single_command(['--target', '70']) == ('target', 70)
-    assert demo_schema.single_command(['--check-rollback', '70']) == ('check-rollback', 70)
-    assert demo_schema.single_command(['--resume-schema70']) == ('resume-schema', 70)
+    assert demo_schema.single_command(['--target', '71']) == ('target', 71)
+    assert demo_schema.single_command(['--check-rollback', '71']) == ('check-rollback', 71)
+    assert demo_schema.single_command(['--resume-schema71']) == ('resume-schema', 71)
 
 
-def test_check_rollback_70_lists_0070_0069_0068(monkeypatch):
-    # each down drops only its own new tables (0068: four, FK order)
-    assert [demo_schema.rollback_tables(v) for v in (68, 69, 70)] == [
+def test_check_rollback_71_lists_0071_0070_0069_0068(monkeypatch):
+    # each down drops only its own new tables (0068: four, FK order; 0071: its four)
+    assert [demo_schema.rollback_tables(v) for v in (68, 69, 70, 71)] == [
         ('cj_trip_ops_basis', 'cj_trip_ops_proposal', 'cj_journey_wish', 'cj_journey'), ('cj_lio_turn_trace',),
-        ('cj_lio_chat_review_consent',)]
+        ('cj_lio_chat_review_consent',),
+        ('cj_memory_item_span', 'cj_memory_consent_event', 'cj_memory_deletion_record', 'cj_memory_erasure_pre0071')]
     seen = []
     monkeypatch.setattr(demo_schema, 'rollback_rows', lambda db, version: seen.append(version) or {})
-    assert list(demo_schema.rollback_step_rows(None, 70)) == [70, 69, 68] and seen == [70, 69, 68]
+    assert list(demo_schema.rollback_step_rows(None, 71)) == [71, 70, 69, 68] and seen == [71, 70, 69, 68]
 
 
-def test_the_70_chain_forces_no_gated_role(monkeypatch):
+def test_check_rollback_71_reads_the_rows_0071_down_refuses():
+    """New: 0071's down refuses new-format memory rows and card origins outside the tables it drops; the read-only
+    check counts the same conditions first (the 0071 down text is the reference)."""
+    retained = dict(demo_schema.ROLLBACK_RETAINED[71])
+    assert set(retained) == {'cj_memory_item[new format]', 'cj_memory_history_origin[card]'}
+    down = (ROOT / 'backend/migrations/down/0071_memory_model.down.sql').read_text()
+    for condition in ('command_schema IS NOT NULL', "status NOT IN ('active','candidate','disabled','withdrawn')",
+                      "context_kind NOT IN ('legacy','travel')", 'reviewed_at IS NOT NULL', 'state_changed_at IS NOT NULL',
+                      'superseded_by_sha256 IS NOT NULL'):
+        assert condition in down and condition in retained['cj_memory_item[new format]'], condition
+    assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71}
+
+
+def test_the_71_chain_forces_no_gated_role(monkeypatch):
     seen = []
     monkeypatch.setattr(demo_schema, '_gated_role_nologin', lambda db, role, **kw: seen.append((role, kw['apply'])))
-    demo_schema._login_gated_roles_nologin(None, 70, applying=True, control=None, lineage='L')
-    # 0068-0070 create no role: 0063's and 0066's roles are only checked (NOLOGIN, or LOGIN with JT's marker)
+    demo_schema._login_gated_roles_nologin(None, 71, applying=True, control=None, lineage='L')
+    # 0068-0071 create no role: 0063's and 0066's roles are only checked (NOLOGIN, or LOGIN with JT's marker)
     assert seen == [('cj_signin_admin', False), ('cj_signin_worker', False)]
 
 
-def test_0068_0070_only_create_new_tables():
-    """ADDED_COLUMNS={} and the byte-identical row comparison rely on this: no ALTER of an existing table, no write."""
+S24_MEMORY_TABLES = ('cj_memory_item_span', 'cj_memory_consent_event', 'cj_memory_deletion_record',
+                     'cj_memory_erasure_pre0071')
+S24_MEMORY_ADDED = {
+    'public.cj_memory_item': ('command_schema', 'provenance', 'tier', 'trip_class', 'superseded_by_sha256',
+                              'state_changed_at', 'expires_at', 'reviewed_at', 'duration'),
+    'public.cj_memory_history_origin': ('origin_kind',)}
+
+
+def test_0068_0071_tables_and_the_columns_0071_adds():
+    """Was test_0068_0070_only_create_new_tables: 0068-0070 still only create new tables and write nothing; 0071 alters
+    exactly the two original tables ADDED_COLUMNS lists, adding exactly those columns, and writes only its fill."""
     module = program_module()
-    assert module['ADDED_COLUMNS'] == {} and tuple(module['NEW_TABLES']) == S24_TABLES
+    assert {t: c for t, (c, _) in module['ADDED_COLUMNS'].items()} == S24_MEMORY_ADDED
+    assert tuple(module['NEW_TABLES']) == S24_TABLES and tuple(module['MEMORY_TABLES']) == S24_MEMORY_TABLES
     created = []
     for name in ('0068_journey', '0069_lio_turn_trace', '0070_lio_chat_review_consent'):
         text = re.sub(r'--[^\n]*', '', (ROOT / f'backend/migrations/{name}.sql').read_text())
@@ -199,44 +227,107 @@ def test_0068_0070_only_create_new_tables():
                              text), name
     assert sorted(created) == sorted(S24_TABLES)
     assert sorted(t for v in (68, 69, 70) for t in demo_schema.rollback_tables(v)) == sorted(S24_TABLES)
+    text = re.sub(r'--[^\n]*', '', (ROOT / 'backend/migrations/0071_memory_model.sql').read_text())
+    assert sorted(re.findall(r'CREATE TABLE public\.(\w+)', text)) == sorted(S24_MEMORY_TABLES)
+    altered = set(re.findall(r'ALTER TABLE public\.(\w+)\s', text)) - {'%I'}
+    assert altered == {'cj_memory_item', 'cj_memory_history_origin'}
+    added = {}
+    for table, body in re.findall(r'ALTER TABLE public\.(cj_memory_\w+)\n(.*?);', text, re.S):
+        added.setdefault(table, set()).update(re.findall(r'ADD COLUMN (\w+)', body))
+    assert added == {'cj_memory_item': set(S24_MEMORY_ADDED['public.cj_memory_item']),
+                     'cj_memory_history_origin': {'origin_kind'}}
+    # its only writes: the provenance fill and the manifest copy (EXPECT requires no manifest on HK)
+    assert re.findall(r'\b(?:UPDATE public\.\w+ SET|INSERT INTO public\.\w+)', text) == [
+        'UPDATE public.cj_memory_item SET', 'INSERT INTO public.cj_memory_erasure_pre0071']
+    assert not re.search(r'\b(?:DELETE FROM|ALTER ROLE|CREATE ROLE|SECURITY DEFINER)\b', text)
+    assert sorted(demo_schema.rollback_tables(71)) == sorted(S24_MEMORY_TABLES)
 
 
-def test_release_program_is_the_67_to_70_chain():
+def test_0071_fill_is_checked_row_by_row_and_as_counts():
+    """New (coordinator 12-15, condition 2): the fill is checked by a concrete predicate per row (QUALIFY) and by
+    counts before and after (MEMORY_FROM -> memory_fill == MEMORY_AT_TARGET): on HK 12-15, 45 preference items must
+    all become 'stated' and 54 origins 'job'."""
     module = program_module()
-    assert (module['FROM'], module['TARGET']) == (67, 70)
+    item = module['ADDED_COLUMNS']['public.cj_memory_item'][1]
+    for clause in ("tier='general'", 'command_schema IS NULL', 'trip_class IS NULL', 'expires_at IS NULL',
+                   "WHEN 'preference' THEN 'stated'", "WHEN 'fact' THEN 'stated'", "WHEN 'experience' THEN 'stated'",
+                   "WHEN 'inference' THEN CASE WHEN status='active' THEN 'confirmed_inference' ELSE 'unconfirmed_inference'"):
+        assert clause in item, clause
+    assert module['ADDED_COLUMNS']['public.cj_memory_history_origin'][1] == "origin_kind='job'"
+    for table in S24_MEMORY_ADDED:
+        assert f'SELECT count(*) FROM {table} WHERE (' in module['QUALIFY'] and ') IS NOT TRUE' in module['QUALIFY']
+    fill = module['memory_fill']
+    hk = {'kinds': {'preference|active': 23, 'preference|candidate': 12, 'preference|disabled': 5,
+                    'preference|withdrawn': 5}, 'origins': 54}
+    assert fill(hk) == {'provenance': {'stated': 45}, 'origin_kind': {'job': 54}}
+    assert fill({'kinds': {'inference|active': 1, 'inference|candidate': 2, 'fact|withdrawn': 1}, 'origins': 0}) == {
+        'provenance': {'confirmed_inference': 1, 'unconfirmed_inference': 2, 'stated': 1}, 'origin_kind': {}}
+    for bad in ('|active', 'opinion|active'):
+        with pytest.raises(ValueError, match='does not map'):
+            fill({'kinds': {bad: 1}, 'origins': 0})
+    apply = PROGRAM[PROGRAM.index("if '--apply'not in args:return"):]
+    assert apply.index("MEMORY_FROM") < apply.index('upgrade=PREFIX') < apply.index('MEMORY_AT_TARGET') \
+        < apply.index("if filled!=fill:raise ValueError('0071 memory fill differs") < apply.index('temporary.replace(p)')
+    for name in ('MEMORY_FROM', 'MEMORY_AT_TARGET'):
+        assert module[name].startswith(module['PREFIX']) and "SET TRANSACTION READ ONLY" in module[name]
+        compile(module[name], name, 'exec')
+
+
+def test_release_program_is_the_67_to_71_chain():
+    module = program_module()
+    assert (module['FROM'], module['TARGET']) == (67, 71)
     migrations = {f'backend/migrations/{m}' for m in (
-        '0068_journey.sql', '0069_lio_turn_trace.sql', '0070_lio_chat_review_consent.sql',
-        'down/0068_journey.down.sql', 'down/0069_lio_turn_trace.down.sql', 'down/0070_lio_chat_review_consent.down.sql')}
+        '0068_journey.sql', '0069_lio_turn_trace.sql', '0070_lio_chat_review_consent.sql', '0071_memory_model.sql',
+        'down/0068_journey.down.sql', 'down/0069_lio_turn_trace.down.sql', 'down/0070_lio_chat_review_consent.down.sql',
+        'down/0071_memory_model.down.sql')}
     assert set(module['MIGRATION_SHA256']) == migrations
     ledger = json.loads((ROOT / 'backend/migrations/manifest.json').read_text())['migrations']
     manifest = {m['file']: m['sha256'] for m in ledger} | {m['down']: m['down_sha256'] for m in ledger}
     for name, sha in module['MIGRATION_SHA256'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha == manifest[name], name
     assert module['EXPECTED'] == dict(pool_rows=0, signin_role=1, admin_role=1, email_match_role=1, new_tables=[],
+                                      memory_manifests=0, memory_unmapped_kinds=0, memory_origins_without_job=0,
                                       default_acl=0)
     for name in ('QUALIFY', 'EXPECT', 'MIGRATION_PROGRAM', 'CHAIN_PROGRAM', 'QUALIFY_NAMES_PROGRAM'):
         compile(module[name], name, 'exec')
-    assert repr(S24_TABLES) in module['EXPECT']
+    assert repr(S24_TABLES + S24_MEMORY_TABLES) in module['EXPECT']
+    # new (coordinator 12-15, condition 1): no erasure manifest at 67, so 0071's copy starts empty
+    assert "memory_manifests=db.execute('SELECT count(*) FROM public.cj_memory_erasure_manifest')" in module['EXPECT']
+    assert repr(module['UNMAPPED_KINDS']) in module['EXPECT']
     qualify = module['QUALIFY']
-    assert 'migrate.applied(db)==list(range(1,71))' in qualify
-    assert 'demo_schema.rollback_step_rows(db,70)' in qualify and 'demo_schema.require_signin_email_match(db)' in qualify
-    assert 'schema_chain.signed_anchors(70)' in qualify and 'range(68,70)' in qualify
-    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 21
+    assert 'migrate.applied(db)==list(range(1,72))' in qualify
+    assert 'demo_schema.rollback_step_rows(db,71)' in qualify and 'demo_schema.require_signin_email_match(db)' in qualify
+    assert 'schema_chain.signed_anchors(71)' in qualify and 'range(68,71)' in qualify
+    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 29
     assert module['POOL_ROWS'] not in qualify
-    assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(70))')
+    assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(71))')
     preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
     assert 'CHAIN_PROGRAM' in preflight and 'MIGRATION_PROGRAM' in preflight and 'QUALIFY_NAMES_PROGRAM' in preflight
-    assert 'nothing of 0068-0070' in PROGRAM and '0070..0068' in PROGRAM and '0064-0067 required' not in PROGRAM
+    assert 'nothing of 0068-0071' in PROGRAM and '0071..0068' in PROGRAM and '0064-0067 required' not in PROGRAM
 
 
-def test_readback_70_covers_every_new_table_and_keeps_the_s21_queries():
-    readback = program_module()['READBACK']
+def test_readback_71_covers_every_new_table_and_keeps_the_s21_queries():
+    module = program_module()
+    readback = module['READBACK']
     s21 = [q for q in readback if 'cj_signin_admin' in q or 'cj_roadbook_place_cache' in q or 'cj_message_scope' in q
            or 'prosecdef ORDER BY 1' in q]
     assert len(s21) == 13
-    new = [q for q in readback if q not in s21]
+    memory = [q for q in readback if 'cj_memory_' in q or 'MEMORY' in q]
+    new = [q for q in readback if q not in s21 and q not in memory]
     assert len(new) == 8 and all("'cj_lio_chat_review_consent'" in q or "public.cj_lio_chat_review_consent'" in q
                                  for q in new)
+    # new (coordinator 12-15, condition 1): eight readbacks of 0071, each table in RLS, owner and grants; the
+    # restrictive legacy insert policy, the four runtime UPDATE columns and cj_memory_subject validated
+    assert len(memory) == 8
+    for query in memory:
+        rows = readback[query]
+        if 'relrowsecurity' in query or 'relowner=' in query.split('FROM pg_class m')[0]:
+            assert {r[0] for r in rows} == set(S24_MEMORY_TABLES), query
+    rows = [r for q in memory for r in readback[q]]
+    assert ['cj_memory_item', 'memory_legacy_insert', 'INSERT', 'RESTRICTIVE', 'cj_m1_runtime'] in rows
+    assert ['cj_memory_item', 'cj_m1_runtime', 'UPDATE', 4] in rows
+    assert ['cj_memory_item', 'cj_memory_subject', True] in rows and ['cj_memory_history_origin', 'cj_memory_origin_shape', True] in rows
+    assert all(r[-1] is False for q in memory if 'aclexplode(m.proacl)' in q for r in readback[q])
     # each table appears in the RLS, policy, trigger, owner rows
     for query in new:
         rows = readback[query]
@@ -266,12 +357,13 @@ def test_readback_70_column_counts_match_the_migration_text():
 
 def test_s24_source_list_matches_the_gate_script():
     contains = ast.literal_eval(constant('SOURCE_CONTAINS'))
-    assert len(contains) == 9 and len(set(contains.values())) == 9
+    assert len(contains) == 10 and len(set(contains.values())) == 10
     assert all(re.fullmatch('#[0-9]{4} .+', k) and re.fullmatch('[0-9a-f]{40}', v) for k, v in contains.items())
     assert {k.split()[0] for k in contains} == {'#2723', '#2722', '#2802', '#3077', '#3078', '#3080', '#3092', '#3098',
-                                                '#2844'}
-    assert f'-eq {len(contains)} ]]' in GATE and 'S24 list must have 9 merges' in GATE
-    assert 'DIR=/srv/g2c-beta/probes/step70-release-2026MMDD' in GATE and 'step70-release-20261[12][0-9]{2}$' in GATE
+                                                '#2844', '#3278'}
+    assert contains['#3278 0071_memory_model'] == '5fbc8b6ccd93017fcf2455849da330389362f734'
+    assert f'-eq {len(contains)} ]]' in GATE and 'S24 list must have 10 merges' in GATE
+    assert 'DIR=/srv/g2c-beta/probes/step71-release-2026MMDD' in GATE and 'step71-release-20261[12][0-9]{2}$' in GATE
     # T1 cannot list itself: the gate checks SOURCE carries this chain table instead
     line = next(l for l in (ROOT / 'deploy/hk/schema_chain.py').read_text().splitlines() if l.startswith('CHAIN_FROM='))
     assert f"grep -qx '{line}'" in GATE
