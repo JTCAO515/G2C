@@ -27,7 +27,7 @@ public enum LioTripHistoryWire {
 
     public static func decodePage(_ data: Data, before: String? = nil, conversationID: String? = nil,
                                   version requestedVersion: LioTimelineWire.Version? = nil) throws -> Page {
-        guard data.count <= 4_500_000 else { throw MessageHTTPFailure.invalidResponse }
+        guard requestedVersion != .v4, data.count <= 4_500_000 else { throw MessageHTTPFailure.invalidResponse }
         let version = requestedVersion?.rawValue ?? (conversationID == nil ? 1 : 2)
         if version == 3, conversationID == nil { throw MessageHTTPFailure.invalidConfiguration }
         let calendarCards: (current: LioCalendarTripCard?, history: [LioCalendarTripCard])?

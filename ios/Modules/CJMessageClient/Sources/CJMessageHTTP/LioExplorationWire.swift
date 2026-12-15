@@ -178,17 +178,22 @@ public enum LioExplorationWire {
         if case .null? = row["trip"] { trip = nil }
         else {
             guard state == .completed else { throw MessageHTTPFailure.invalidResponse }
-            let value = try CardJSON.object(row["trip"])
-            switch try text(value["version"]) {
-            case "LIO-trip-card.2": trip = .calendar(try LioCalendarTripCard.read(row["trip"]!, inputUTF8: input))
-            case "LIO-trip-card.3": trip = .rich(try richCard(row["trip"]!))
-            default: throw MessageHTTPFailure.invalidResponse
-            }
+            trip = try readTrip(row["trip"]!, input: input)
         }
         let tags = try memory(row["memory"])
         return try Message(id: id, question: question, answer: answer, state: state, activity: activity,
             sources: CardJSON.array(row["sources"]).map(citation), trip: trip, memoryTags: state == .completed ? tags : [],
             segments: segments, questions: questions, profile: profile, notices: notices, exits: exits, progress: progress)
+    }
+
+    /// The exploration timeline and explicit v4 history carry the same Card2 / Card3 union.
+    static func readTrip(_ raw: StrictJSONValue, input: Data) throws -> Trip {
+        let value = try CardJSON.object(raw)
+        switch try text(value["version"]) {
+        case "LIO-trip-card.2": return .calendar(try LioCalendarTripCard.read(raw, inputUTF8: input))
+        case "LIO-trip-card.3": return .rich(try richCard(raw))
+        default: throw MessageHTTPFailure.invalidResponse
+        }
     }
 
     private static func richCard(_ raw: StrictJSONValue) throws -> RichCard {

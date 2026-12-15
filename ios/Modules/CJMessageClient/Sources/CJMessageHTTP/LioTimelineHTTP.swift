@@ -416,14 +416,29 @@ public final class LioTimelineHTTP {
 
     func tripHistory(before: String?, conversationID: String? = nil,
                       version: LioTimelineWire.Version? = nil) async throws -> LioTripHistoryWire.Page {
+        guard version != .v4 else { throw MessageHTTPFailure.invalidConfiguration }
+        let bytes = try await historyBytes(before: before, conversationID: conversationID, version: version)
+        return try LioTripHistoryWire.decodePage(bytes, before: before, conversationID: conversationID, version: version)
+    }
+
+    /// Explicit v4 read. The original account lease must still own the response after all awaits
+    /// and observation callbacks. No default conversation or legacy undo capability is inferred.
+    public func readTripHistoryV4(conversationID: String, before: String? = nil,
+                                  recovery: MessageRecovery) async throws -> LioTripHistoryWire.SnapshotPage {
+        try recovery.validateScope(scope, lease: lease)
+        let bytes = try await historyBytes(before: before, conversationID: conversationID, version: .v4)
+        try recovery.validateScope(scope, lease: lease)
+        return try LioTripHistoryWire.decodeV4(bytes, before: before, conversationID: conversationID)
+    }
+
+    private func historyBytes(before: String?, conversationID: String?, version: LioTimelineWire.Version?) async throws -> Data {
         observe(.tripHistory)
         let token = try await bearer()
         let (response, body) = try await transport.readLioTrip(before: before, bearer: token,
                                                             conversationID: conversationID, version: version)
         observe(.tripHistory, response)
         guard response.status.code == 200 else { throw MessageHTTPFailure.invalidResponse }
-        let bytes = try await json(response, body, limit: 4_500_000)
-        return try LioTripHistoryWire.decodePage(bytes, before: before, conversationID: conversationID, version: version)
+        return try await json(response, body, limit: 4_500_000)
     }
 
     /// #1723 PR-2: one structured trip read, returned as received for the caller to check against its card.
