@@ -407,5 +407,15 @@
         expectPlace("豫园")
         XCTAssertFalse(app.buttons["lio.replace.undo"].exists)
         shot("reopened")
+
+        // A newly presented menu can delete this exact stop and undo the deletion.
+        tap("lio.trip-canvas.menu.bj-002")
+        tap("删除")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.menu.bj-002"].waitForNonExistence(timeout: 5))
+        tap("lio.trip-canvas.undo")
+        expectPlace("豫园")
+        tap("重开")
+        expectPlace("豫园")
+        shot("fresh-menu-undo")
     }
 }

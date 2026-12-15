@@ -278,14 +278,15 @@ final class LioTripCanvasModel {
     @ObservationIgnored private var activeTimeEdit: UUID?
     private(set) var canvas: LioTripCanvas {
         didSet {
+            if canvas.source == .template { templateGeneration = UUID() }
             activeTimeEdit = nil
             activePlaceForm = nil
             placeUndo = nil
         }
     }
-    // A saved-place refresh changes the projection only. Undo must also restore aliases, IDs and legs
-    // in a second open canvas that never owned the replacement receipt.
-    @ObservationIgnored private var localTemplate: (plan: LioPlanSummary, canvas: LioTripCanvas)?
+    // Keep the local source, not a projection of a particular saved plan. A second window can
+    // open after a replacement, while the archive still owns the complete pre-change points.
+    @ObservationIgnored private var templateBasis: LioTripCanvas?
     private var beforePlan: LioPlanSummary?
     private var before: LioTripCanvas? {
         didSet { beforePlan = before == nil ? nil : latestPlan }
@@ -322,15 +323,7 @@ final class LioTripCanvasModel {
         unread = unreadable
         lastStored = (stored, storedUndo)
         if let plan {
-            canvas = LioTripCanvas.resolved(stored: stored, plan: plan)
-            if plan.source == .template, let names = store?.displayNames.byTrip[tripID] {
-                for (id, alias) in names {
-                    guard let point = canvas.point(id), point.kind == .unspecified,
-                          point.coordinate == nil, point.address == nil, point.placeID == nil,
-                          point.nameZH == alias.destination && point.nameEN == alias.destination else { continue }
-                    canvas.edit(id, name: alias.label)
-                }
-            }
+            canvas = Self.project(stored, onto: plan, store: store)
             // #1997: a popular route's canvas not made yet (the route was saved before the canvas switch was on) gets
             // its places looked up here, so it matches the one "Use as my trip" makes.
             if stored == nil, plan.source == .template {
@@ -347,10 +340,24 @@ final class LioTripCanvasModel {
         if let stored, let plan, plan.source == .chat, stored.sourceVersion == plan.tripVersion {
             canvas = Self.currentCanvas(canvas, for: plan)
         }
-        if let plan, plan.source == .template { localTemplate = (plan, canvas) }
+        if plan?.source == .template { templateBasis = stored ?? canvas }
         if let store, let source = store.source, store.authorizes(source), canvas.source == .template {
             observeTemplate(source)
         }
+    }
+
+    private static func project(_ stored: LioTripCanvas?, onto plan: LioPlanSummary,
+                                store: LioTripCanvasStore?) -> LioTripCanvas {
+        var canvas = LioTripCanvas.resolved(stored: stored, plan: plan)
+        if plan.source == .template, let names = store?.displayNames.byTrip[plan.tripID] {
+            for (id, alias) in names {
+                guard let point = canvas.point(id), point.kind == .unspecified,
+                      point.coordinate == nil, point.address == nil, point.placeID == nil,
+                      point.nameZH == alias.destination && point.nameEN == alias.destination else { continue }
+                canvas.edit(id, name: alias.label)
+            }
+        }
+        return canvas
     }
 
     // Observation fires before publication. Re-arm synchronously so A → B → A retires drafts
@@ -456,8 +463,9 @@ final class LioTripCanvasModel {
         if plan == latestPlan { return }
         latestPlan = plan
         if plan.tripVersion == canvas.sourceVersion {
-            if let localTemplate, localTemplate.plan == plan {
-                canvas = localTemplate.canvas
+            if plan.source == .template, let templateBasis, templateBasis.tripID == plan.tripID,
+               templateBasis.source == .template, templateBasis.sourceVersion == plan.tripVersion {
+                canvas = Self.project(templateBasis, onto: plan, store: store)
             } else {
                 canvas = Self.currentCanvas(canvas, for: plan)
             }
@@ -720,6 +728,16 @@ final class LioTripCanvasModel {
         apply(.moved, point: id) { $0.shift(id, by: step) }
     }
 
+    /// Validate the action captured when the menu was presented. A slot ID survives a
+    /// replacement, and even comparing the entire point cannot detect a replacement followed by undo.
+    @discardableResult
+    func removePresented(_ point: LioTripCanvas.Point, generation: UUID) -> Bool {
+        guard sessionIsCurrent, !sourceUnavailable, templateGeneration == generation,
+              canvas.point(point.id) == point else { return false }
+        remove(point.id)
+        return true
+    }
+
     func remove(_ id: String) {
         apply(.removed, point: id) { $0.remove(id) != nil }
     }
@@ -880,7 +898,7 @@ final class LioTripCanvasModel {
             }
             try store.save(disk, undo: undo, replacing: lastStored, basedOn: latestPlan)
             store.displayNames.byTrip[next.tripID] = aliases.isEmpty ? nil : aliases
-            if let plan = latestPlan, plan.source == .template { localTemplate = (plan, next) }
+            if latestPlan?.source == .template { templateBasis = disk }
             lastStored = (disk, undo)
             saveFailed = false
             return true

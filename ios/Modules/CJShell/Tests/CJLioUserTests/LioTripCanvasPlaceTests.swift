@@ -290,4 +290,62 @@ import Testing
             #expect(try disk.load() == changed)
         }
     }
+
+    @Test(arguments: [false, true])
+    func replacementUndoKeepsSlotOwnership(lateReader: Bool) throws {
+        try fixture { _, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            editor.edit(slot, name: "我的故宫")
+            let museum = try #require(editor.canvas.point(slot))
+            #expect(museum.placeID == "pl_bj_gugong")
+            if !lateReader {
+                let first = try #require(editor.canvas.point("bj-001"))
+                let form = try #require(editor.placeForm(for: first, using: source))
+                let change = try #require(editor.preview(form, destination: .templateStop("sh-002"), using: source))
+                try editor.confirm(change, using: source)
+            }
+            let before = editor.canvas
+            let prior = try #require(source.plans.first)
+            try editor.confirm(review(editor, source), using: source)
+            let writer = lateReader ? LioTripCanvasModel(plan: source.plans.first, store: store) : editor
+            #expect(writer.canvas.point(slot)?.nameZH == "豫园")
+            try editor.undoReplacement(using: source)
+            if lateReader { writer.receive(prior) }
+            #expect(writer.canvas.point(slot) == museum)
+            #expect(writer.canvas == before)
+            let draft = try #require(writer.timeDraft(for: slot))
+            #expect(writer.saveTime("15:20", for: draft) == .saved)
+            var expected = museum
+            expected.time = "15:20"
+            let reopened = LioTripCanvasModel(plan: prior, store: store)
+            #expect(reopened.canvas.point(slot) == expected)
+            #expect(reopened.canvas.point("bj-001") == before.point("bj-001"))
+        }
+    }
+
+    @Test func oldMenuCannotDeleteReplacement() throws {
+        try fixture { _, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            let watching = LioTripCanvasModel(plan: original, store: store)
+            let shown = try #require(watching.canvas.point(slot))
+            let generation = watching.templateGeneration
+            let delayedDelete = { watching.removePresented(shown, generation: generation) }
+            try editor.confirm(review(editor, source), using: source)
+            let plan = try #require(source.plans.first)
+            watching.receive(plan)
+            #expect(watching.canvas.point(slot)?.nameZH == "豫园")
+            #expect(!delayedDelete())
+            #expect(!watching.removePresented(shown, generation: watching.templateGeneration))
+            #expect(watching.canvas.point(slot)?.nameZH == "豫园")
+            #expect(LioTripCanvasModel(plan: plan, store: store).canvas.point(slot)?.nameZH == "豫园")
+            try editor.undoReplacement(using: source)
+            watching.receive(original)
+            #expect(watching.canvas.point(slot) == shown)
+            #expect(!delayedDelete())
+            #expect(watching.removePresented(shown, generation: watching.templateGeneration))
+            #expect(watching.canvas.point(slot) == nil)
+            watching.undo()
+            #expect(watching.canvas.point(slot) == shown)
+        }
+    }
 }

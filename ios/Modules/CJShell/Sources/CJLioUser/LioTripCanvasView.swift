@@ -639,7 +639,8 @@ struct LioTripCanvasView: View {
     /// The same moves as dragging, for those who cannot drag, plus edit and delete.
     private func actionsMenu(_ point: LioTripCanvas.Point, position: Position, stamp: LioTripCanvasStamp?,
                              hasArrived: Bool) -> some View {
-        Menu {
+        let generation = model.templateGeneration
+        return Menu {
             if LioRedesignFlags.current[.tripHome], let prefillChat {
                 Button {
                     let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
@@ -695,13 +696,17 @@ struct LioTripCanvasView: View {
                 .accessibilityIdentifier("lio.trip-canvas.replace")
             }
             Button {
-                editGeneration = model.templateGeneration
+                editGeneration = generation
                 editing = point
             } label: {
                 Label(canvas.source == .template ? language.text("Edit display name or time", "改显示名或时段")
                       : language.text("Edit", "修改"), systemImage: "pencil")
             }
-            Button(role: .destructive) { model.remove(point.id) } label: {
+            Button(role: .destructive) {
+                if !model.removePresented(point, generation: generation) {
+                    replacementProblem = language.text("This stop changed. Open its menu again.", "地点已变化，请重新打开菜单。")
+                }
+            } label: {
                 Label(language.text("Delete", "删除"), systemImage: "trash")
             }
         } label: {
@@ -711,6 +716,7 @@ struct LioTripCanvasView: View {
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }
+        .id("\(point.id)-\(generation)")
         .accessibilityLabel(language.text("Actions for \(point.name(language))", "\(point.name(language)) 的操作"))
         .accessibilityIdentifier("lio.trip-canvas.menu.\(point.id)")
     }
