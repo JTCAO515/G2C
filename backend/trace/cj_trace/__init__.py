@@ -6,10 +6,10 @@ names the account. Everything else is one line: cj_trace.record(binding, 'check'
 Token counts (input, output, cache hits, thinking): cj_trace.attach_usage(call, ...) on the Call of a registered
 exit (_PreparedCall.trace), or record(..., usage={...}).
 """
-from .recorder import (SWITCH, SUBJECTS, EVERYONE, USAGE_KEYS, Call, PgSink, attach_usage, begin, chain_of, declare_new_chain, erase_scope,
-                       floor_of, install, installed_sink, observe, record, run_floor, traced_scope, uninstall)
+from .recorder import (SWITCH, SUBJECTS, EVERYONE, USAGE_KEYS, Call, PgSink, attach_usage, begin, block_run, chain_of, declare_new_chain, erase_scope,
+                       floor_of, install, installed_sink, observe, record, run_blocked, run_floor, traced_scope, uninstall)
 from .redact import VERSION as REDACTION_VERSION, redact_bytes, redact_text, redact_value
 
 __all__ = ['SWITCH', 'SUBJECTS', 'EVERYONE', 'USAGE_KEYS', 'Call', 'PgSink', 'attach_usage', 'begin', 'chain_of', 'declare_new_chain',
-           'erase_scope', 'floor_of', 'install', 'installed_sink', 'observe', 'record', 'run_floor', 'traced_scope', 'uninstall',
+           'block_run', 'erase_scope', 'floor_of', 'run_blocked', 'install', 'installed_sink', 'observe', 'record', 'run_floor', 'traced_scope', 'uninstall',
            'REDACTION_VERSION', 'redact_bytes', 'redact_text', 'redact_value']
