@@ -577,16 +577,30 @@ class RunWorker:
 
     def _note_erasure_floor(self, binding):
         """#2731: before this RUN reads any context, note how new the newest erased memory action is. Trace rows of this
-        RUN are dropped later if an erasure came after (cj_trace). Only for a traced account; never fails the RUN."""
+        RUN are dropped later if an erasure came after (cj_trace). Only for a traced account; never fails the RUN.
+        FAIL CLOSED: when a reader is configured and the floor cannot be read (an error, or no usable epoch), the RUN
+        writes no trace rows at all (`cj_trace.block_run`); an unchecked row could outlive an erasure. The answer is
+        unaffected. No reader configured = the feature is not in use for this host: nothing changes."""
         if self.erasure_floor is None:
             return
         try:
             import cj_trace
-            if cj_trace.traced_scope(binding.scope):
-                cj_trace.run_floor(binding, self.erasure_floor(binding))
+        except Exception:
+            return
+        try:
+            if not cj_trace.traced_scope(binding.scope):
+                return
+            kept = cj_trace.run_floor(binding, self.erasure_floor(binding))
+            code = None if kept else 'floor_invalid'
         except Exception as error:
             logging.getLogger('cj_usage.audit').warning('LIO_TRACE_FLOOR_UNAVAILABLE run_id=%s error=%s', binding.run_id,
                                                         type(error).__name__)
+            code = 'floor_unreadable'
+        if code is not None:
+            try:
+                cj_trace.block_run(binding, code)
+            except Exception:
+                pass
 
     def _one(self, receipt):
         binding = self._binding(receipt)

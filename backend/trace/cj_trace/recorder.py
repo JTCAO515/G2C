@@ -69,17 +69,40 @@ _FLOORS_MAX = 4096
 
 def run_floor(binding, epoch):
     """The worker, before it reads any context for a RUN, says how new the account's newest erased memory action was. The
-    writer of the RUN's rows (PgSink._insert) drops rows of a RUN older than an erasure that happened since. Unset
-    (None from floor_of) = nothing is checked, as before."""
+    writer of the RUN's rows (PgSink._insert) drops rows of a RUN older than an erasure that happened since. Returns True
+    when the floor is kept, False for an unusable epoch (the caller must then `block_run`). A RUN seen again keeps the
+    larger floor (epochs only grow; a later read is the newer attempt's, a smaller one is a stale read and is ignored).
+    Rows carry the floor noted when they were recorded, so older rows are not affected."""
     if type(epoch) is not int or epoch < 0:
-        return
+        return False
     with _lock:
-        _FLOORS.pop(binding.run_id, None)
-        _FLOORS[binding.run_id] = epoch
+        earlier = _FLOORS.pop(binding.run_id, None)
+        if _FLOOR_SCOPES.get(binding.run_id) != binding.scope:
+            earlier = None      # a run id of another account is not this run
+        _FLOORS[binding.run_id] = epoch if earlier is None else max(earlier, epoch)
         _FLOOR_SCOPES[binding.run_id] = binding.scope
         while len(_FLOORS) > _FLOORS_MAX:
             _FLOOR_SCOPES.pop(next(iter(_FLOORS)), None)
             _FLOORS.pop(next(iter(_FLOORS)))
+    return True
+
+
+_BLOCKED = {}     # (account, run_id) -> reason code: the RUN writes no trace rows at all (#2731, fail closed), bounded
+
+
+def block_run(binding, code):
+    """The floor of this RUN could not be read. Without it an old trace row could outlive an erasure, so this RUN records
+    nothing: `begin` and `record` return as if the account were not traced. Only the reason code is logged, never content."""
+    with _lock:
+        _BLOCKED.pop((binding.scope, binding.run_id), None)
+        _BLOCKED[(binding.scope, binding.run_id)] = code
+        while len(_BLOCKED) > _FLOORS_MAX:
+            _BLOCKED.pop(next(iter(_BLOCKED)))
+    _audit.warning('LIO_TRACE_RUN_BLOCKED run_id=%s code=%s', binding.run_id, code)
+
+
+def run_blocked(run_id, scope):
+    return (scope, run_id) in _BLOCKED
 
 
 def floor_of(run_id, scope=None):
@@ -161,7 +184,7 @@ def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
     the usage journal.
     """
     try:
-        if _installed is None or kind not in KINDS or not traced_scope(binding.scope):
+        if _installed is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id, binding.scope):
             return None
         if attempt_id is None and step is not None:
             attempt_id = step.command.attempt_id
@@ -246,7 +269,7 @@ def record(binding, kind, name, *, input=None, output=None, status='ok', meta=No
     """
     try:
         current = _installed
-        if current is None or kind not in KINDS or not traced_scope(binding.scope):
+        if current is None or kind not in KINDS or not traced_scope(binding.scope) or run_blocked(binding.run_id, binding.scope):
             return
         current[0].submit(dict(
             scope=binding.scope, run_id=binding.run_id, conversation_id=binding.conversation_id,

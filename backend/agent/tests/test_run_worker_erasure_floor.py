@@ -51,6 +51,70 @@ class ErasureFloor(unittest.TestCase):
         self.assertIsNone(cj_trace.floor_of('run-0-b'))
         self.assertEqual(cj_trace.floor_of('run-4199-b'), 4199)
 
+    def test_an_unreadable_or_unusable_floor_blocks_every_trace_row_of_the_run(self):
+        """FAIL CLOSED (#2731 review of #3288): no floor, no trace row for that RUN."""
+        import cj_trace
+
+        class Sink:
+            def __init__(self):
+                self.items = []
+
+            def submit(self, item):
+                self.items.append(item)
+
+        def failing(binding):
+            raise RuntimeError('database unavailable')
+
+        sink = Sink()
+        cj_trace.install(sink, lambda subject: subject)
+        try:
+            with patch.object(cj_trace, 'traced_scope', return_value=True), \
+                    patch.object(cj_trace.recorder, 'traced_scope', return_value=True):
+                for index, reader in enumerate((failing, lambda b: None, lambda b: -1, lambda b: 'x', lambda b: True)):
+                    run_id = f'run-closed-{index}'
+                    binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', run_id, 1)
+                    with self.assertLogs('cj_usage.audit', 'WARNING') as logs:
+                        self.worker(reader)._note_erasure_floor(binding)
+                    self.assertTrue(cj_trace.run_blocked(run_id, 'scope-1'), index)
+                    self.assertIn('LIO_TRACE_RUN_BLOCKED', ' '.join(logs.output))
+                    self.assertNotIn('unavailable', ' '.join(logs.output) if index else '')   # codes only, no content
+                    self.assertIsNone(cj_trace.begin(binding, kind='model', name='model.answer', raw=b'x'))
+                    cj_trace.record(binding, 'check', 'harness.facts', input={'a': 1})
+                self.assertEqual(sink.items, [])
+                # A readable floor, and another RUN, still record.
+                good = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-open', 1)
+                self.worker(lambda b: 3)._note_erasure_floor(good)
+                self.assertFalse(cj_trace.run_blocked('run-open', 'scope-1'))
+                self.assertEqual(cj_trace.floor_of('run-open'), 3)
+                cj_trace.record(good, 'check', 'harness.facts', input={'a': 1})
+                self.assertEqual(len(sink.items), 1)
+        finally:
+            cj_trace.uninstall()
+
+    def test_untraced_accounts_and_hosts_without_a_reader_are_never_blocked(self):
+        import cj_trace
+        binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-quiet', 1)
+        with patch.object(cj_trace, 'traced_scope', return_value=False):
+            self.worker(lambda b: 1 / 0)._note_erasure_floor(binding)
+        self.worker(None)._note_erasure_floor(binding)
+        self.assertFalse(cj_trace.run_blocked('run-quiet', 'scope-1'))
+
+    def test_a_run_seen_again_keeps_the_larger_floor(self):
+        """总控 12-15 批 (停点 6): the same run id noted again keeps the larger epoch, never a smaller one."""
+        import cj_trace
+        binding = Binding('scope-1', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
+        self.assertTrue(cj_trace.run_floor(binding, 5))
+        self.assertTrue(cj_trace.run_floor(binding, 9))
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        self.assertTrue(cj_trace.run_floor(binding, 5))
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        for bad in (-1, 'x', None, True):
+            self.assertFalse(cj_trace.run_floor(binding, bad))
+        self.assertEqual(cj_trace.floor_of('run-twice'), 9)
+        # Another account's run id is not this run: its floor starts afresh.
+        other = Binding('scope-2', 'conv-1', 'gen-1', 'msg-1', 'run-twice', 1)
+        self.assertTrue(cj_trace.run_floor(other, 2))
+        self.assertEqual(cj_trace.floor_of('run-twice', 'scope-2'), 2)
 
 if __name__ == '__main__':
     unittest.main()
