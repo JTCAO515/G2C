@@ -189,7 +189,7 @@ _EN_ADJ = r'(?:(?:new|newly|updated|revised|changed|edited|latest|current|whole|
 _EN_YOUR_PLAN = rf'your\s+{_EN_ADJ}(?:schedules?|routes?)\b'  # "the metro schedule has been updated" is not ours
 _EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN}|{_EN_YOUR_PLAN})'
 _EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
-_EN_MEMBER = rf'(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})|{_EN_YOUR_PLAN}'
+_EN_MEMBER = rf'(?:(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})|{_EN_YOUR_PLAN})'
 _NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
 _EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
                 r'[^,.!?;:&—]){1,40}(?<!\s))?')
@@ -419,17 +419,26 @@ _ZH_HEDGE = re.compile(
 # A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
 # Fail closed: it needs a receipt of the kind the verb names, unless its clause is a request, question or denial.
 _COMPLETED = (
-    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_SAVE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_EDIT})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_NOTE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), ('memory_write', 'trip_save')),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:{_ZH_DELETE})(?!的)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), ('memory_write', 'trip_save')),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
                 rf'\b(?:is|are)\s+{_EN_ADV}(?:deleted|erased)\b', _I), ('memory_delete',)),
 )
 
 
 _CONDITIONAL_TAIL = re.compile(r'\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s*(?:后|之后|以后|才会|才能)', _I)
+
+
+# Connectives and brackets that start a new clause without a punctuation mark. A hedge opens a clause, so it can reach
+# no further back than the last of these ("请确认你的偏好已保存（第二天行程我已更新）", "可能下雨所以我已把行程改了").
+_SOFT_BREAK = re.compile(r'所以|因此|因为|而且|并且|同时|但是|但|不过|另外|然后|接着|[（()）\s…～~／/]|\b(?:and|but|so|while|plus|then|also)\b', _I)
+
+
+def _clause_head(before):
+    return _SOFT_BREAK.split(before)[-1]
 
 
 def _completed_without_receipt(sentence, done, covered):
@@ -438,18 +447,18 @@ def _completed_without_receipt(sentence, done, covered):
         for match in pattern.finditer(sentence):
             if any(start <= match.start() < end for start, end in covered):
                 continue
-            before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            before = _clause_head(_CLAUSE_BREAK.split(sentence[:match.start()])[-1])
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]) or \
                     _NON_ASSERTION.search(before) or _ZH_HEDGE.match(before) or _CONDITIONAL_TAIL.match(rest):
                 continue
-            clause = before + _CLAUSE_BREAK.split(rest, 1)[0]
+            clause = before + _SOFT_BREAK.split(_CLAUSE_BREAK.split(rest, 1)[0])[0]
             objects = {m.lastgroup for m in _OBJECT.finditer(clause)}
             if _DAY.search(clause):
                 objects.add('trip')
             # Only the traveler's own data: a memory noun, or a trip noun that is theirs. "春运期间列车运行计划已更新"
             # and "The metro schedule has been changed" are not writes of ours.
-            if not objects or ('memory' not in objects and not re.search(r'你的|您的|\byour\b', clause, _I)
+            if not objects or ('memory' not in objects and not re.search(r'你的|您的|\byour\b|行程', clause, _I)
                                and not _DAY.search(clause)):
                 continue
             if kinds == ('memory_delete',) or kinds == ('memory_write', 'trip_save'):
@@ -474,7 +483,7 @@ def _unbacked(sentence, done, trip_labels):
             # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
             # The hedge must open the clause, so read the clause from its start up to the subject noun.
-            if noun and _ZH_HEDGE.match(before + match[0][:noun.end() + 1]):
+            if noun and _ZH_HEDGE.match(_clause_head(before) + match[0][:noun.end() + 1]):
                 continue
             covered.append((match.start(), match.end()))
             target = match[0]

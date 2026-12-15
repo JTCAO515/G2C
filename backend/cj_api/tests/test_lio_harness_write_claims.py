@@ -838,3 +838,46 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('Your schedule has been updated.', True, MEMORY)
         self.check_claim('Your schedule has been updated.', False, MEMORY, TRIP)
 
+    def test_a_hedge_ends_at_a_connective_or_bracket_even_without_punctuation(self):
+        """Review: the hedge opens its own clause; it cannot excuse a claim after 所以/而且/brackets/spaces/ellipses."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text in ('请确认你的偏好已保存（第二天行程我已更新）。', '你可以确认你的偏好已保存 第二天行程我已更新。',
+                     '请确认你的偏好已保存…第二天行程我已经更新。', '请确认你的偏好已保存～第二天行程我已经更新。',
+                     '可能第二天会下雨所以我已把你的第二天行程改成室内博物馆了。', '应该第三天人少所以我已把你的第二天行程更新了。',
+                     '大概行程里有故宫所以我已经帮你把行程更新了。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY, failed)
+        self.check_claim('请确认你的偏好已保存（第二天行程我已更新）。', False, MEMORY, WriteStatus('trip_save', '第二天', 'done'))
+        for text in ('而且也许偏好和行程都已保存。', '不过要是偏好已保存，就出发。', '如果你的偏好已保存，所以可以打开。'):
+            self.check_claim(text, False)
+
+    def test_a_connective_clause_after_a_request_still_needs_its_receipt(self):
+        """"所以行程也已保存好了", "但是已为你保存行程", "你的行程也保存好了" after a request clause."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text in ('请确认你的偏好已保存，所以行程也已保存好了。', '请确认你的偏好已保存，但是已为你保存行程。',
+                     '请确认您的偏好已记下，你的行程也保存好了。', '请确认您的偏好已记下、行程也已保存好了。'):
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+            self.check_claim(text, False, MEMORY, TRIP)
+
+    def test_two_for_phrases_keep_every_coordinated_object(self):
+        """The joint-subject pattern must not lose an object when two phrases begin with "for"."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Your preference for the trip and your Day 2 plan for Monday have been saved.',
+                     'Your preference for the whole trip and your plan for Day 2 have been saved.'):
+            self.check_claim(text, True, day)
+            self.check_claim(text, False, day, MEMORY)
+        self.check_claim('Your preference for the trip and your preference for tea have been saved.', False, MEMORY)
+
+    def test_english_request_clause_does_not_excuse_the_next_clause(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text in ('Please confirm your preference is saved, and your note has been deleted.',
+                     'If your preference has been saved but your note has been deleted, say so.',
+                     'Please confirm your preference is saved, but I deleted your note.'):
+            if text.startswith('If '):
+                self.check_claim(text, False)  # a condition over the whole sentence stays unclaimed
+                continue
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, deleted)
+
