@@ -180,6 +180,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 2. `install-reviewed-abi-*.py`：模板。填入新旧策略的哈希、现役源和现役镜像，审查后在发布锁下装到香港，然后读回核对哈希。
 3. 把 `s54-release-verify.py` 里的策略文件名和哈希改指新策略，随 PR 送审。
 
+策略里只有四个 ABI 文件的哈希，不记提交号。第二十四步（S23 4d5cebfe → S24）的策略 `policy-4d5cebfe-55fa95e5-20261215.json`（30b8292d）在定源之前用当时的 main 55fa95e5 生成：accepted[1] 和 S23 只差 `backend/migrations/manifest.json`（0068–0070）和 `backend/usage/cj_usage/registered_exit.py`（#2646）。只要 S24 源这四个文件的哈希等于 accepted[1]，就不用重做；执行单在第 2 步前核对，对不上（例如源里多了 0071）就停下重做这一步。
+
 ## 已知怪癖
 
 - 新 worktree 第一次 merge 会报 stash failed，重试即可。`c0.source.json` 冲突时取 theirs，再按 source_c0 重新生成。
