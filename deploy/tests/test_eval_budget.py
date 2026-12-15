@@ -179,3 +179,30 @@ def test_evidence_must_be_a_short_hk_label(env):
     for bad in ['usage', 'hk-' + 'a' * 62, 'eyJhbGciOi.x.y', 'hk-a b']:
         with pytest.raises(BudgetRefused, match='hk-'):
             eval_budget.settle(run_id=rid, actual_cny='0.5', evidence=bad, spend_md=spend, now=DEC)
+
+
+def test_runaway_settlement_is_recorded_and_stops_the_month(env):
+    ledger, spend = env
+    rid = book(spend, 50)['entry']['run_id']
+    with pytest.raises(BudgetRefused, match='花费失控|超过工具上限'):
+        eval_budget.settle(run_id=rid, actual_cny='1500', evidence='hk-usage', spend_md=spend, now=DEC)
+    entry = json.loads(ledger.read_text())['entries'][0]
+    assert entry['actual_cny'] == '1500.0000' and '花费失控' in spend.read_text().splitlines()[-1]
+    with pytest.raises(BudgetRefused, match='本月停跑'):book(spend, 1)
+
+
+def test_clock_behind_the_last_booking_is_refused(env):
+    _, spend = env
+    book(spend, 1, now=JAN)
+    with pytest.raises(BudgetRefused, match='时钟'):book(spend, 1, now=DEC)
+
+
+def test_symlinked_state_folder_and_secret_like_evidence_are_refused(env, tmp_path):
+    ledger, spend = env
+    rid = book(spend, 1)['entry']['run_id']
+    for bad in ['hk-sk-' + 'a1' * 16, 'hk-' + 'f' * 32, 'hk-eyJabc']:
+        with pytest.raises(BudgetRefused, match='hk-'):
+            eval_budget.settle(run_id=rid, actual_cny='0.5', evidence=bad, spend_md=spend, now=DEC)
+    other = tmp_path / 'other';other.mkdir(mode=0o700)
+    moved = tmp_path / 'moved';ledger.parent.rename(moved);ledger.parent.symlink_to(other)
+    with pytest.raises(BudgetRefused, match='符号链接'):book(spend, 1)

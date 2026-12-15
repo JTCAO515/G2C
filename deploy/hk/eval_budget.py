@@ -40,9 +40,11 @@ import stat
 import uuid
 
 MONTHLY_CAP_CNY = Decimal('200')
-# Floor for the operator's per-turn estimate: the evaluation line's local measurement is about
-# ¥0.016 per turn, and Hong Kong is not cheaper. A lower --cost-per-turn-cny is raised to this.
-MIN_COST_PER_TURN_CNY = Decimal('0.02')
+# Floor for the operator's per-turn estimate. The evaluation line measured about ¥0.016 per turn
+# locally and the 12-15 receipted run came to about ¥0.020; the spend table books calls without a
+# receipt at ¥0.05. The floor uses that conservative price, so a reservation covers the full Lio
+# chain in Hong Kong. A lower --cost-per-turn-cny is raised to this.
+MIN_COST_PER_TURN_CNY = Decimal('0.05')
 SHANGHAI = timezone(timedelta(hours=8))
 LEDGER = Path(pwd.getpwuid(os.getuid()).pw_dir) / '.local/state/g2c-eval/release-eval/monthly-ledger.json'
 LEDGER_VERSION = 'G2C-release-eval-ledger.1'
@@ -50,6 +52,7 @@ TICKET = '#1761'
 APPROVAL = 'JT 12-15 经 101 总控（月 ≤ ¥200）'
 RUN_ID = re.compile(r'rev-\d{8}-[0-9a-f]{12}')
 EVIDENCE = re.compile(r'hk-[A-Za-z0-9._:/@+-]{1,61}')
+SECRET_LIKE = re.compile(r'hk-sk-|[0-9a-fA-F]{32}|eyJ')
 BOOKING_MARK = '发版后评测预占 rev-'
 SHA = re.compile(r'[0-9a-f]{40}')
 MAX_CNY = Decimal('1000')
@@ -93,6 +96,13 @@ def _empty():
 def _check_private(info, what):
     if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
         raise BudgetRefused(f'评测月度账本{what}权限不对（要求本人所有、不对他人开放）：{LEDGER}；核对后再跑')
+
+
+def _check_folder(folder):
+    info = os.lstat(folder)
+    if not stat.S_ISDIR(info.st_mode):
+        raise BudgetRefused(f'评测月度账本目录不能是符号链接或文件：{folder}')
+    _check_private(info, '目录')
 
 
 def _read(path):
@@ -174,7 +184,7 @@ class _Locked:
 
     def __enter__(self):
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        _check_private(os.stat(self.path.parent), '目录')
+        _check_folder(self.path.parent)
         lock = self.path.with_name(self.path.name + '.lock')
         self.lock = os.fdopen(os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), 'w')
         fcntl.flock(self.lock, fcntl.LOCK_EX)
@@ -190,7 +200,7 @@ def init(*, spend_md, ledger=None):
     spend_path = _spend_target(spend_md)
     path = Path(ledger or LEDGER)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    _check_private(os.stat(path.parent), '目录')
+    _check_folder(path.parent)
     lock = os.open(path.with_name(path.name + '.lock'), os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -254,6 +264,9 @@ def reserve(*, ceiling_cny, cases, sends, source_sha, spend_md, now=None, ledger
     month = month_of(now)
     with _Locked(ledger or LEDGER) as value:
         before = month_total(value, month)
+        latest = max((datetime.fromisoformat(e['reserved_at']) for e in value['entries']), default=None)
+        if latest is not None and now < latest:
+            raise BudgetRefused(f'拒绝真调用：系统时间早于账本里最后一笔预占（{latest.isoformat()}），时钟可能被拨过；核对后再跑')
         over = [e['run_id'] for e in value['entries'] if e['month'] == month and _over(e)]
         if over:
             raise BudgetRefused(f'拒绝真调用：{month} 有实结超过预占的运行（{", ".join(over)}），本月停跑，找总控')
@@ -281,7 +294,19 @@ def settle(*, run_id, actual_cny, evidence, spend_md, now=None, ledger=None):
     now = now or datetime.now(SHANGHAI)
     if type(run_id) is not str or not RUN_ID.fullmatch(run_id):
         raise BudgetRefused('拒绝：run id 格式不对')
-    actual = _money(actual_cny, name='--actual-cny（超过上限说明花费失控：停下，人工核对后报总控）')
+    runaway = None
+    try:
+        actual = _money(actual_cny, name='--actual-cny')
+    except BudgetRefused:
+        # A finite, non-negative amount above MAX_CNY is a runaway spend: record it (it stops the
+        # month as an over-reservation) and then refuse, so the tool stops by itself.
+        try:
+            runaway = Decimal(str(actual_cny))
+        except (InvalidOperation, ValueError, TypeError):
+            raise BudgetRefused('拒绝：--actual-cny 不是金额') from None
+        if not runaway.is_finite() or runaway < 0 or runaway > Decimal('10000000'):
+            raise BudgetRefused('拒绝：--actual-cny 必须是有限的非负金额') from None
+        actual = runaway.quantize(Decimal('0.0001'), rounding=ROUND_CEILING)
     spend_path = _spend_target(spend_md)
     with _Locked(ledger or LEDGER) as value:
         matches = [e for e in value['entries'] if e['run_id'] == run_id]
@@ -290,7 +315,7 @@ def settle(*, run_id, actual_cny, evidence, spend_md, now=None, ledger=None):
         entry = matches[0]
         if entry['actual_cny'] is not None:
             raise BudgetRefused(f'拒绝：{run_id} 已实结 ¥{entry["actual_cny"]}，不能改')
-        if type(evidence) is not str or not EVIDENCE.fullmatch(evidence):
+        if type(evidence) is not str or not EVIDENCE.fullmatch(evidence) or SECRET_LIKE.search(evidence):
             raise BudgetRefused('拒绝：--evidence 要写香港读回的短标签：hk- 开头，字母数字和 ._:/@+-，≤64 字；不要贴令牌')
         entry.update(actual_cny=str(actual), settled_at=now.astimezone(SHANGHAI).isoformat(timespec='seconds'),
                      evidence=evidence)
@@ -298,9 +323,12 @@ def settle(*, run_id, actual_cny, evidence, spend_md, now=None, ledger=None):
         total = month_total(value, entry['month'])
     over = _over(entry)
     _append_row(spend_path, [now.astimezone(SHANGHAI).date().isoformat(), TICKET,
-                             ('【超预占，本月停跑】' if over else '') + f'发版后评测实结 {run_id}（预占 ¥{entry["reserved_cny"]}，读回 {evidence}）；'
+                             ('【花费失控，超出工具上限】' if runaway is not None else '')
+                             + ('【超预占，本月停跑】' if over else '') + f'发版后评测实结 {run_id}（预占 ¥{entry["reserved_cny"]}，读回 {evidence}）；'
                              f'{entry["month"]} 累计 ¥{total}/¥{MONTHLY_CAP_CNY}',
                              f'≤ ¥{entry["reserved_cny"]}', APPROVAL, f'¥{actual}'])
+    if runaway is not None:
+        raise BudgetRefused(f'实结 ¥{actual} 超过工具上限 ¥{MAX_CNY}：已记账，本月停跑；立即报总控和 JT')
     return dict(entry=entry, month=entry['month'], month_total_cny=str(total), cap_cny=str(MONTHLY_CAP_CNY),
                 over_reservation=over)
 
