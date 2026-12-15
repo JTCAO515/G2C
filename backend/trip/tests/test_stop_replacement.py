@@ -205,3 +205,135 @@ def test_restore_requires_the_original_acceptance_and_both_adjacent_snapshots():
     other, refused = record('reject')
     with pytest.raises(Conflict):
         check_restore_target(OWNER, other, CID, refused, selected, current, target, 'undo-1')
+
+
+@pytest.mark.parametrize('version', [0, 1, 2**63 - 2, 2**63 - 1, 2**63])
+def test_expected_version_matches_history_v4(version):
+    history = json.loads((CONTRACT.parent / 'message/lio-trip-history-schema.4.json').read_bytes())
+    limits = history['$defs']['Version']
+    raw = packed(dict(REQUEST, expected_version=version))
+    if limits['minimum'] <= version <= limits['maximum']:
+        assert preparation(raw)['expected_version'] == version
+    else:
+        with pytest.raises(ValueError):
+            preparation(raw)
+
+
+@pytest.mark.parametrize(
+    'when',
+    [
+        Decimal(1),
+        Decimal(NOW - 300) - Decimal('0.000001'),
+        Decimal(NOW + 300),
+        Decimal('NaN'),
+        Decimal('Infinity'),
+        None,
+    ],
+)
+def test_impossible_commit_time_blocks_recovery_and_restore(when):
+    signer, row = record()
+    row = replace(row, committed_at=when)
+    current = Trip(TRIP.trip_id, 4, row.pending.detail.proposal.content)
+    target = dict(EXAMPLE['undo']['target'], original_hash=sha256(current.content).hexdigest())
+    with pytest.raises(Denied):
+        verify_terminal(OWNER, signer, CID, row, row.decision)
+    with pytest.raises(Denied):
+        check_restore_target(OWNER, signer, CID, row, TripHead.from_trip(current), current, target, 'undo-1')
+
+
+def test_historical_window_uses_signed_expiry_and_original_maximum_not_today():
+    # Different permitted issuance times can produce the very same signed expiry.
+    signer, row = record()
+    signed = json.loads(row.issued)
+    issuer = ConfirmationSigner(signer.key, lifetime_seconds=600, clock=lambda: NOW - 300)
+    proof = issuer.issue(
+        OWNER, row.pending.detail, action_id=signed[0], kind=signed[1], candidate_hash=signed[3]
+    ).action
+    assert proof.raw() == row.issued
+    later = ConfirmationSigner(signer.key, lifetime_seconds=1, clock=lambda: NOW + 1000)
+    for stamp in (Decimal(NOW - 300), Decimal(NOW + 300) - Decimal('0.000001')):
+        original = replace(row, committed_at=stamp)
+        assert json.loads(verify_terminal(OWNER, later, CID, original, row.decision))['status'] == 'accepted'
+
+
+def test_original_signature_can_expire_before_the_review():
+    signer, row = record()
+    issue = ConfirmationSigner(signer.key, lifetime_seconds=30, clock=lambda: NOW)
+    choice = json.loads(row.decision)['decision']
+    signed = issue.issue(
+        OWNER,
+        row.pending.detail,
+        action_id=choice['action_id'],
+        kind='accept',
+        candidate_hash=choice['candidate_hash'],
+    )
+    assert signed.expires_at == NOW + 30 < row.pending.detail.proposal.expires_at
+    action = signed.action.raw()
+    original = replace(row, issued=action, receipt_input=action)
+    assert json.loads(verify_terminal(OWNER, signer, CID, original, row.decision))['status'] == 'accepted'
+    current = Trip(TRIP.trip_id, 4, row.pending.detail.proposal.content)
+    target = dict(EXAMPLE['undo']['target'], original_hash=sha256(current.content).hexdigest())
+    for verifier, record_row in (
+        (None, original),
+        (ConfirmationSigner(secrets.token_bytes(32)), original),
+        (signer, replace(original, committed_at=Decimal(signed.expires_at))),
+        (signer, replace(original, committed_at=Decimal(signed.expires_at + 1))),
+    ):
+        with pytest.raises(Denied):
+            verify_terminal(OWNER, verifier, CID, record_row, row.decision)
+        with pytest.raises(Denied):
+            check_restore_target(OWNER, verifier, CID, record_row, TripHead.from_trip(current), current, target, 'undo-1')
+
+
+@pytest.mark.parametrize('target', ['database', 'memory_holder', 'holder_database', 'configuration'])
+@pytest.mark.parametrize('remove', [False, True])
+def test_stop_binding_stays_pinned_through_serialization(target, remove):
+    """Exercise the real response fence in the CI Trip suite, with no PG lease double."""
+    from contextlib import ExitStack
+    from copy import copy
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+
+    from cj_auth.admission import AdmissionChecker
+    from cj_auth.interfaces import CJAccessFacts, Fact, TrustedPrincipal, VerificationResult, VerificationStatus
+    from cj_api.lio_trip_routes import LioTripBoundary
+    from cj_memory.api_scope_hold import ApiMemoryScopeHolder
+    from cj_trip.postgres import Repository
+    from cj_trip.rich_undo_sources import ApiRichUndoSources
+
+    user = TrustedPrincipal('issuer', 'traveler', 'audience', 1, 1, 9999999999)
+
+    checker = AdmissionChecker(
+        SimpleNamespace(verify=lambda token: VerificationResult(VerificationStatus.VALID, user)),
+        SimpleNamespace(evaluate=lambda principal: CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)),
+    )
+
+    database = SimpleNamespace()
+    profile = SimpleNamespace(expires_at=datetime.now(timezone.utc) + timedelta(hours=1))
+    config = SimpleNamespace(collection=SimpleNamespace(profiles={user.subject: profile}))
+    holder = ApiMemoryScopeHolder(database, config)
+    extra = ApiRichUndoSources(database, holder)
+    boundary = LioTripBoundary(database, checker, None, calendar=True, rich_undo_sources=extra)
+    obj, name, bound = {
+        'database': (extra, 'database', database),
+        'memory_holder': (extra, 'memory_holder', holder),
+        'holder_database': (holder, 'database', database),
+        'configuration': (holder, 'configuration', config),
+    }[target]
+
+    def project(context):
+        return context.preview_stop(b'input', NOW)
+
+    with patch.object(Repository, 'preview_stop', return_value=b'private'):
+        assert boundary.with_operation('synthetic', project) == b'private'
+        with ExitStack() as stack:
+
+            def swap(context):
+                data = project(context)
+                assert data == b'private'
+                stack.enter_context(patch.object(obj, name, None if remove else copy(bound)))
+                return data
+
+            with pytest.raises(Denied, match='preview source binding changed'):
+                boundary.with_operation('synthetic', swap)
+        assert boundary.with_operation('synthetic', project) == b'private'

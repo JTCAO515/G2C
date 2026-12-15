@@ -1,6 +1,9 @@
 """First native4 saved-trip fixture only. No external network or shared DB."""
 
+from contextlib import ExitStack
+from copy import copy
 from unittest.mock import patch
+from cj_trip import stop_store
 import json, socket, time
 from hashlib import sha256
 from cj_trip.stop_store import selected_review
@@ -128,6 +131,36 @@ def check(api, headers, cid, kw):
     finally:
         boundary.rich_undo_sources = kw['lio_rich_undo_sources']
     print("PASS preview withheld on final authority change, generic publication denied")
+    # Interleave drift of the *inner* binding with the genuine calculation.
+    extra = boundary.rich_undo_sources
+    real_candidate = stop_store._candidate
+    for attr, binding in (('database', database), ('memory_holder', extra.memory_holder)):
+        for replacement in (None, copy(binding)):
+            hits = []
+            with ExitStack() as stack:
+
+                def lose_during_candidate(*args):
+                    result = real_candidate(*args)
+                    hits.append('candidate')
+                    stack.enter_context(patch.object(extra, attr, replacement))
+                    return result
+
+                stack.enter_context(patch.object(stop_store, '_candidate', lose_during_candidate))
+                refused(lambda: read(token, req, expiry))
+
+            with ExitStack() as stack:
+
+                def lose_after_projection(context):
+                    result = context.preview_stop(packed(req), expiry)
+                    assert result == pending.review
+                    hits.append('projection')
+                    stack.enter_context(patch.object(extra, attr, replacement))
+                    return result
+
+                refused(lambda: boundary.with_operation(token, lose_after_projection))
+            assert hits == ['candidate', 'projection']
+    print('PASS no private output after inner database/holder replacement or removal during hold or return')
+
     print('PASS wrong conversation, original hash, unauthorized selection, stale and foreign identity refused')
     reopened = LioTripBoundary(
         database,

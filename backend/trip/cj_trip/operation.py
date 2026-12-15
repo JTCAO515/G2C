@@ -1,7 +1,7 @@
 """TRIP synchronous response lifetime; no new AUTH policy or wire contract."""
 from contextvars import ContextVar
 from dataclasses import dataclass
-from .domain import Action, CommitUnknown
+from .domain import Action, CommitUnknown, Denied
 from cj_auth.interfaces import TrustedPrincipal
 from cj_auth.operation_fence import FencedOperation, new_state, run_fenced
 
@@ -49,6 +49,12 @@ class OperationContext(FencedOperation):
     active, withheld, commit_unknown = _active, OperationWithheld, CommitUnknown
 
     def _admit(self, s, name, args):
+        if name == 'preview_stop':
+            s['previewing'] = True
+            if s['check_preview'] is None:
+                raise Denied('protected preview binding unavailable')
+            s['check_preview']()
+            return False
         expected = _write_types().get(name)
         if expected is None: return False
         if s['action_id'] is not None: raise ValueError('one action per operation')
@@ -105,15 +111,22 @@ class OperationContext(FencedOperation):
 
 
 def with_operation(boundary, token, operation):
-    state = new_state()
+    state = new_state(previewing=False, check_preview=None)
 
     def bind():
         repository, principal, check_binding = boundary._bind(token)
+
+        # Keep the operation's original dependencies pinned even after the
+        # preview leases exit. Other Trip operations do not acquire these leases.
+        if repository.rich_undo_sources is not None:
+            from .stop_store import preview_guard
+            state['check_preview'] = preview_guard(repository, boundary, principal)
 
         def guard(stage):
             try:
                 if state['blocked']: raise OperationWithheld(state['action_id'], state['commit_possible'])
                 check_binding(stage)
+                if state['previewing']: state['check_preview']()
             except BaseException:
                 state['blocked'] = True
                 raise

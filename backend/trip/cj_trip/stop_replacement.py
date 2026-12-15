@@ -56,7 +56,7 @@ def preparation(raw):
     if (
         not LIO_CHAT_PATTERN.fullmatch(value['conversation_id'])
         or type(version) is not int
-        or not 0 < version < 2**63
+        or not 1 <= version <= 2**63 - 2
     ):
         raise ValueError('original conversation and version required')
     change = value['replacement']

@@ -6,6 +6,7 @@ a candidate from this module never grants permission to save or undo it.
 """
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -105,6 +106,48 @@ def _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at):
     return pending_review(repo.scope, request, content, marks, evidence, projected.content, expires_at)
 
 
+def preview_guard(repo, boundary, principal):
+    """Pin the original database and Memory authorities through serialization.
+
+    The live checks still run under lease. After release only the bound
+    dependencies and policy can be checked, never the expired lease itself.
+    """
+    from cj_memory.api_scope_hold import ApiMemoryScopeHolder
+    from .rich_undo_sources import ApiRichUndoSources
+
+    extra = repo.rich_undo_sources
+    if not isinstance(extra, ApiRichUndoSources):
+        return None
+    database, holder = extra.database, extra.memory_holder
+    if not isinstance(holder, ApiMemoryScopeHolder):
+        return None
+    configuration = holder.configuration
+    if database is None or configuration is None or repo.needs_edits is None:
+        return None
+    edits = repo.needs_edits
+    source = edits.source
+    profile = configuration.collection.profiles.get(principal.subject)
+
+    def check():
+        if (
+            repo.needs_edits is not edits
+            or edits.source is not source
+            or repo.rich_undo_sources is not extra
+            or extra.database is not database
+            or boundary.database is not database
+            or source.database is not database
+            or extra.memory_holder is not holder
+            or holder.database is not database
+            or holder.configuration is not configuration
+            or profile is None
+            or configuration.collection.profiles.get(principal.subject) is not profile
+            or profile.expires_at <= datetime.now(timezone.utc)
+        ):
+            raise Denied('preview source binding changed')
+
+    return check
+
+
 def selected_review(repo, raw, expires_at):
     """Recompute under the original RUN, MESSAGE, Memory, NEEDS and Trip fences.
 
@@ -126,6 +169,11 @@ def selected_review(repo, raw, expires_at):
     source = repo.needs_edits.source
     extra = repo.rich_undo_sources
     principal = source.admit()
+    check_binding = preview_guard(repo, source, principal)
+    if check_binding is None:
+        raise Denied('protected preview binding unavailable')
+    check_binding()
+    database, holder = extra.database, extra.memory_holder
     owner = scope_for(principal.issuer, principal.subject)
     cid = request['conversation_id']
     with repo.transaction() as cur:
@@ -145,11 +193,12 @@ def selected_review(repo, raw, expires_at):
             raise Denied('original conversation changed')
     snapshot = source.capture(origin['needs_id'], origin['needs_version'])
     with (
-        source.database.run_repository(owner).transaction(),
+        database.run_repository(owner).transaction(),
         history_sources(source, origin) as message,
-        extra.memory_holder.hold(message) as memory,
+        holder.hold(message) as memory,
         source.hold(snapshot) as check_needs,
     ):
+        check_binding()
         profile = extra._profile(message, origin)
         profile_raw = profile[-1].removeprefix(CONTEXT)
         saved = decode_context(profile_raw)
@@ -166,8 +215,10 @@ def selected_review(repo, raw, expires_at):
             message.check()
             memory.check()
             check_needs()
-            if repo.rich_undo_sources is not extra or extra._profile(message, origin) != profile:
+            check_binding()
+            if extra._profile(message, origin) != profile:
                 raise Denied('current profile changed')
+            check_binding()
 
         with repo.transaction(before_commit=check) as cur:
             refuse_withdrawn(repo, cur, trip.trip_id)
@@ -180,7 +231,9 @@ def selected_review(repo, raw, expires_at):
             cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
             if type(expires_at) is not int or cur.fetchone()[0] >= expires_at:
                 raise Conflict('expired preparation')
-            return _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at)
+            result = _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at)
+    check_binding()
+    return result
 
 
 @dataclass(frozen=True, repr=False)
@@ -257,7 +310,7 @@ def verify_terminal(scope, signer, conversation_id, original, incoming):
             or original.committed_at <= 0
         ):
             raise Denied('original acceptance time missing')
-        signer.check_before_commit(scope, action, proposal, original.committed_at)
+        signer.check_recorded_acceptance(scope, action, proposal, original.committed_at)
     else:
         if original.committed_at is not None:
             raise Denied('a rejection cannot have a Trip commit')

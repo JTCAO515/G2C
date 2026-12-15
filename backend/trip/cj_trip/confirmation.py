@@ -14,6 +14,9 @@ import time
 from .domain import Action, Conflict, Denied, ProposalDetail, identifier, packed
 
 
+_MAX_LIFETIME_SECONDS = 600
+
+
 @dataclass(frozen=True, repr=False)
 class PreparedConfirmation:
     action: Action
@@ -28,7 +31,7 @@ class ConfirmationSigner:
 
     def __post_init__(self):
         if (type(self.key) is not bytes or len(self.key) < 32
-                or type(self.lifetime_seconds) is not int or not 1 <= self.lifetime_seconds <= 600
+                or type(self.lifetime_seconds) is not int or not 1 <= self.lifetime_seconds <= _MAX_LIFETIME_SECONDS
                 or self.clock is None):
             raise ValueError('dedicated key, bounded lifetime and clock required')
 
@@ -78,6 +81,18 @@ class ConfirmationSigner:
     def _valid_at(self, scope, action, proposal, now):
         expires_at = self._verified_expiry(scope, action, proposal)
         return expires_at is not None and now < expires_at
+
+    def check_recorded_acceptance(self, scope, action, proposal, committed_at):
+        """The original tc1 signs its expiry, not its issue time or configured lifetime.
+
+        expiry = min(proposal deadline, floor(issue time) + lifetime). The
+        longest permitted lifetime gives a necessary lower bound even when
+        the deadline capped the expiry. Never use the current issuer clock.
+        """
+        expiry = self._verified_expiry(scope, action, proposal)
+        if (action.kind != 'accept' or expiry is None
+                or not expiry - _MAX_LIFETIME_SECONDS <= committed_at < expiry):
+            raise Denied('original acceptance outside the signed window')
 
     def check_recorded_rejection(self, scope, action, proposal):
         """MAC only. Rejections have no Trip commit clock and grant no write or undo."""
