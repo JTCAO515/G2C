@@ -13,6 +13,11 @@ RETRY = 'Check the details in the app.'
 
 
 class WriteClaims(unittest.TestCase):
+    def stops(self, text, *writes):
+        result = handle_turn(REQUEST, ports([text, RETRY], state=TurnState(writes=writes)))
+        row, = [c for c in result.trace['attempts'][0]['checks'] if c['key'] == 'write_claims']
+        return bool(row['codes'])
+
     def check_claim(self, text, should_stop, *writes):
         with self.subTest(text=text, writes=writes):
             result = handle_turn(REQUEST, ports([text, RETRY], state=TurnState(writes=writes)))
@@ -1186,5 +1191,43 @@ class WriteClaims(unittest.TestCase):
 
     def test_third_party_and_other_senses_of_plan_stay_unclaimed(self):
         for text in ('春运期间列车运行计划已更新', '计划已取消', '我的安排是明天出发', '**计划已更新？**', '计划没有被删除', '请确认计划已保存'):
+            self.check_claim(text, False)
+
+    # --- #3309 round 2: judge the words, not their dressing ------------------------------------------------------------
+    def test_normalise_markup_removes_only_formatting_so_a_formatted_claim_reads_like_a_plain_one(self):
+        from cj_api.lio_harness.checks import normalise_markup
+        pairs = (('**行程已删除**', '行程已删除'), ('1、行程已删除。', '行程已删除。'), ('<b>计划已更新</b>', '计划已更新'),
+                 ('__计划已更新__', '计划已更新'), ('① 计划已更新', '计划已更新'), ('（一）计划已更新。', '计划已更新。'),
+                 ('一、计划已更新。', '计划已更新。'), ('- Your trip has been saved.', 'Your trip has been saved.'),
+                 ('+ Your trip has been saved.', 'Your trip has been saved.'), ('* Your trip has been saved.', 'Your trip has been saved.'),
+                 ('• Your trip has been saved.', 'Your trip has been saved.'), ('1. Your trip has been saved.', 'Your trip has been saved.'),
+                 ('1) Your trip has been saved.', 'Your trip has been saved.'), ('_Your trip has been saved._', 'Your trip has been saved.'),
+                 ('`Your trip has been saved`', 'Your trip has been saved'), ('# Your trip has been saved.', 'Your trip has been saved.'),
+                 ('> Your trip has been saved.', 'Your trip has been saved.'), ('✅ Your trip has been saved.', 'Your trip has been saved.'),
+                 ('Your trip has been saved. 😊', 'Your trip has been saved.'), ('Your\u200b trip has been saved.', 'Your trip has been saved.'))
+        for formatted, plain in pairs:
+            with self.subTest(formatted=formatted):
+                self.assertEqual(normalise_markup(formatted), plain)
+        # No word is removed, so nothing becomes excused; a symbol between words stays a separator.
+        self.assertEqual(normalise_markup('Please check 👍 your trip is saved.'), 'Please check · your trip is saved.')
+        self.assertEqual(normalise_markup('请确认偏好已保存'), '请确认偏好已保存')
+
+    def test_a_formatted_claim_is_judged_exactly_like_the_plain_one(self):
+        day = WriteStatus('trip_save', 'Day 3', 'done')
+        for plain, writes in (('行程已删除。', ()), ('Your trip has been saved.', ()), ('Your trip has been saved.', (TRIP,)),
+                              ('你的 Day 3 行程已保存。', (day,)), ('计划已更新。', (TRIP,)), ('请确认你的偏好已保存。', ())):
+            expected = False
+            from cj_api.lio_harness.checks import normalise_markup
+            for dressing in ('**{}**', '1、{}', '<b>{}</b>', '__{}__', '✅{}', '- {}', '+ {}', '> {}', '（一）{}'):
+                text = dressing.format(plain)
+                if normalise_markup(text) != plain:
+                    continue
+                self.check_claim(text, self.stops(plain, *writes), *writes)
+
+    def test_a_bare_plan_is_the_travelers_own_unless_it_carries_a_third_party_word(self):
+        """Default to stopping: any other prefix or lead-in word still leaves a claim."""
+        for text in ('施工计划已更新。', '这个计划已更新。', '那个安排已保存。', '好的计划已更新。', 'XYZ 计划已更新。'):
+            self.check_claim(text, True)
+        for text in ('春运期间列车运行计划已更新', '景区的开放安排已更新', '那个计划已被政府更新', '**计划已被政府更新**', '官方计划已更新。'):
             self.check_claim(text, False)
 

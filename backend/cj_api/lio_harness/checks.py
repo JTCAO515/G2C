@@ -566,15 +566,19 @@ def _with_subjects_before(sentence, lead_in, start):
 
 # A bare "计划/安排/行程" that is the whole subject of the clause is the traveler's own ("**计划已更新**"); one inside a
 # longer phrase ("春运期间列车运行计划") is not.
-_BARE_LEADERS = ('已完成', '完成', '好的', '搞定', '已处理', '好了', '全部', '那么', '现在', '目前', '然后', '这边', '好', 'ok', 'done',
-                 'okay', '另外', '同时', '所以', '因此', '并且', '而且', '首先', '其次', '最后', '总之', '对了')
-_BARE_ENUM = r'(?:[一二三四五六七八九十]+[、.．]|[（(][一二三四五六七八九十\d]+[）)]|[①-⑩]|\d+[、.．)）])'
-_BARE_PLAN = re.compile(rf'\W*(?:(?:{_alt(_BARE_LEADERS)})\W*)*(?:{_BARE_ENUM}\s*)?\W*(?:(?:你的|您的)?(?:计划|安排|行程|偏好|记忆|备忘|备注)\s*(?:和|及|与|、|以及|还有|并且)?\s*)+(?:我们?)?(?:也|都|全部|均)*\W*', _I)
+# Words that make a bare "计划/安排" somebody else's ("春运期间列车运行计划", "景区的开放安排", "已被政府更新"). Any other bare plan
+# that is the subject of a completed write is the traveler's own and needs a receipt: the default is to stop.
+_THIRD_PARTY_WORDS = ('期间', '景区', '景点', '政府', '官方', '列车', '火车', '地铁', '航班', '运行', '开放', '公司', '酒店', '航空', '铁路',
+                      '平台', '系统', '活动', '节日', '春运', '国家', '当地', '学校', '博物馆', '机场', '政策', '课程', '项目', '比赛',
+                      '会议', '门票', '天气', '商家', '客服')
 
 
-def _bare_plan(text):
-    """text is a clause's whole subject once markup, underscores and list numbers are set aside."""
-    return bool(_BARE_PLAN.fullmatch(re.sub(r'<[^>]+>|_', '', text)))
+def _bare_plan(subjects):
+    nouns = list(re.finditer(r'计划|安排|行程|偏好|记忆|备忘|备注', subjects))
+    if not nouns:
+        return False
+    prefix = re.sub(r'你的|您的|好的|是的|当然的', '', subjects[:nouns[0].start()])
+    return '的' not in prefix and not any(word in subjects for word in _THIRD_PARTY_WORDS)
 
 
 def _unbacked(sentence, done, trip_labels):
@@ -630,6 +634,25 @@ def _unbacked(sentence, done, trip_labels):
     return _completed_without_receipt(sentence, done, covered, trip_labels)
 
 
+_LIST_MARKER = re.compile(r'^\s*(?:[-+*•·]\s+|\d+[.)、）]\s*|[一二三四五六七八九十]+[、.．]\s*|[（(][一二三四五六七八九十\d]+[）)]\s*|[①-⑩]\s*)+')
+
+
+def normalise_markup(text):
+    """Judge the words, not their dressing: HTML tags, markdown emphasis, list numbers and bullets, emoji, decorative
+    symbols and zero-width characters become spaces. Only formatting is removed; no word is, so nothing becomes excused."""
+    text = re.sub(r'<[^>]+>', ' ', text)
+    text = ''.join('\x00' if unicodedata.category(char) in ('So', 'Sk') else ' ' if unicodedata.category(char) in ('Cf', 'Cc')
+                   else char for char in text)
+    text = re.sub(r'[*_`]+', ' ', text)
+    text = re.sub(r'^\s*[#>]+\s*', '', text)
+    text = _LIST_MARKER.sub('', text)
+    # An emoji or symbol at either end is decoration. Between words it stays a separator ("·"), so it can still keep a
+    # request from reaching across it: "Please check 👍 your trip is saved." is not "Please check your trip is saved."
+    text = text.strip(' \x00')
+    text = re.sub(r'\s*\x00[\x00\s]*', ' · ', text)
+    return ' '.join(text.split())
+
+
 def write_claims(draft, request, state, route, cards):
     """Only completed system writes can support completion claims. The traveler's text never can."""
     # Status lines have no action id or target. Neither order nor labels resolve a mixed outcome.
@@ -638,7 +661,7 @@ def write_claims(draft, request, state, route, cards):
     trip_labels = {w.label.casefold() for w in state.writes if w.kind == 'trip_save' and w.state == 'done'}
     problems = []
     for sentence in sentences(draft.text):
-        claim = _EXAMPLE.sub('', sentence.replace('’', "'")).replace('_', ' ')
+        claim = normalise_markup(_EXAMPLE.sub('', sentence.replace('’', "'")))
         # Detect actions on the original wording. Only the claimed objects can narrow the evidence.
         if _unbacked(claim, done, trip_labels):
             problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
