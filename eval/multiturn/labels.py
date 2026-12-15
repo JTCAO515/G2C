@@ -479,6 +479,15 @@ def receipts(rows, models):
 def recommendation(pair_result, calibration):
     """文件入口在统计门槛之外核实证据完整性。旧报告仍可阅读，不能据此推荐。"""
     _, reasons = gate(pair_result, calibration)
+    bind = pair_result.get('binding') or {}
+    for side, name in (('a', '现役'), ('b', '候选')):
+        b = bind.get(side) or {}
+        if not re.fullmatch(r'[0-9a-f]{40}', b.get('source_commit') or ''):
+            reasons.append(f'{name}没有绑定作答时的完整代码提交')
+        if not re.fullmatch(r'[0-9a-f]{64}', b.get('profile_digest') or ''):
+            reasons.append(f'{name}没有绑定开关组内容摘要（自定义链路或旧结果不能推荐）')
+        if 'validate' not in (b.get('splits') or ()):
+            reasons.append(f'{name}没有跑验证集：产品链路回归集（验证用）未覆盖')
     if not pair_result.get('coverage') or pair_result.get('fixture') is not False:
         reasons.append('缺少真实产品链路配对证明')
     vendor, _, model = pair_result['judge'].partition(':')

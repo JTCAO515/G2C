@@ -8,6 +8,12 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# CJShell's ~2,500 tests mostly share one main actor and some use real-time deadlines or a one-minute
+# time limit. Run together on the 3-core hosted runner they queue for longer than those bounds, and which
+# tests miss them changes from run to run (main CI went red on commits that touched no Swift). One at a
+# time, each test only counts its own work: no assertion or limit changes.
+SERIAL_PACKAGES = frozenset({"ios/Modules/CJShell"})
+
 
 def package_inventory():
     packages = json.loads((ROOT / ".github/swift-packages.json").read_text(encoding="utf-8"))
@@ -42,7 +48,7 @@ def main():
             start = time.monotonic()
             subprocess.run(
                 ["swift", "test", "--force-resolved-versions", "--package-path", package, "--scratch-path", str(scratch),
-                 "-c", configuration], cwd=ROOT, check=True
+                 "-c", configuration, *(["--no-parallel"] if package in SERIAL_PACKAGES else [])], cwd=ROOT, check=True
             )
             print(f"PASS {package} ({configuration}) {time.monotonic() - start:.1f}s", flush=True)
             print("::endgroup::", flush=True)

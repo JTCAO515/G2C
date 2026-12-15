@@ -296,8 +296,11 @@ def write_outputs(out, rows, args, started):
     # 两边 ledger 都含续跑时整段重跑掉的半截行；按行的 cost 和通过率只算整段跑完的
     if getattr(args, 'amap_ledger', None) is not None:
         summary['ledger']['amap'] = args.amap_ledger  # 高德按接口分开记，便于和现网分开统计
-    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
+    commit = getattr(args, 'source_commit', None) or subprocess.run(
+        ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    meta = dict(chain=args.chain, profile_digest=(args.profile_digest if hasattr(args, 'profile_digest')
+                                    else _profile_digest(args.profile)),
+                planned_splits=_planned_splits(getattr(args, 'planned_dialogues', None)), profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 planned_dialogues=args.planned_dialogues, pending_judgments=args.pending_judgments,
@@ -343,12 +346,16 @@ def command_merge(args):
                                    for p in row.get('model_inputs', [])]
             rows.append(row)
     keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit', 'splits', 'sources',
-            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference', 'judge_wire_model')
+            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference', 'judge_wire_model',
+            'profile_digest')
     for key in keys:
         if len({json.dumps(m.get(key)) for m in metas}) != 1:
             raise SystemExit(f'分片的 {key} 不一致，不能合并')
     if len({str(Path(d).resolve()) for d in args.shards}) != len(args.shards):
         raise SystemExit('同一个分片目录传了不止一次')
+    answer_commits = {(m.get('rejudged_from') or {}).get('source_commit') or m.get('source_commit') for m in metas}
+    if len(answer_commits) > 1:
+        raise SystemExit('分片的作答提交不一致，不能合并')
     shards = [m.get('shard') for m in metas]
     if None in shards:
         raise SystemExit('只能合并带 --shard 跑出来的分片')
@@ -369,7 +376,9 @@ def command_merge(args):
                             max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger, amap_ledger=amap,
                             same_vendor_reference=any(m.get('same_vendor_reference') for m in metas),
                             answer_vendor=first.get('answer_vendor'), judge_wire=first.get('judge_wire_model'),
-                            judge_skipped=first.get('judge_skipped'),
+                            judge_skipped=first.get('judge_skipped'), profile_digest=first.get('profile_digest'),
+                            rejudged_from=dict(source_commit=answer_commits.pop()),
+                            source_commit=first.get('source_commit'),
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
     ns.planned_dialogues = None
@@ -418,12 +427,15 @@ def command_judge(args):
     ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
                             judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
                             sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
-                            rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
+                            rejudged_from=dict(path=str(source.resolve()),
+                                               source_commit=((meta.get('rejudged_from') or {}).get('source_commit')
+                                                              or meta.get('source_commit')),
                                                judge=meta.get('judge')),
                             same_vendor_reference=args.same_vendor_reference, answer_vendor=args.answer_vendor,
                             judge_wire=getattr(args, 'judge_wire', None), inputs_missing_turns=missing or None,
                             judge_skipped=getattr(args, 'judge_skipped', None),
-                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
+                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None,
+                            profile_digest=meta.get('profile_digest'))
     ns.planned_dialogues = meta.get('planned_dialogues')
     # 重判中断时，剩下的轮已有作答，不能算作链路未跑。
     ns.pending_judgments = [*meta.get('pending_judgments', []),
@@ -432,6 +444,24 @@ def command_judge(args):
     write_outputs(out, rows, ns, started)
     if stopped:
         print(stopped, flush=True)
+
+
+def _profile_digest(name):
+    """开关组解析后的内容摘要：推荐门槛用它把“候选”绑到具体的开关取值，而不是只认名字。自定义链路没有开关组则为 None。"""
+    from eval.multiturn.local_chain import load_profile
+    try:
+        profile = load_profile(name, fixture=True)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return hashlib.sha256(json.dumps(profile, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def _planned_splits(ids):
+    """计划对话实际属于哪几个分组。推荐门槛用它核对“验证份跑过”，不信 --splits（只给 --ids 时它是全部三份）。"""
+    if not ids:
+        return None
+    wanted = set(ids)
+    return sorted({d['split'] for d in case_lib.load() if d['id'] in wanted})
 
 
 def _judged_dir(path):
@@ -469,6 +499,11 @@ def command_pair(args):
     labels = (args.label_a or meta_a.get('profile') or 'A', args.label_b or meta_b.get('profile') or 'B')
     result.update(a=str(Path(args.a).resolve()), b=str(Path(args.b).resolve()), labels=list(labels),
                   cases_digest=meta_a.get('cases_digest'), judge=meta_a.get('judge'), same_vendor_reference=same_a,
+                  binding={side: {**{k: meta.get(k) for k in ('profile', 'profile_digest')},
+                                  'splits': meta.get('planned_splits'),
+                                  'source_commit': (meta['rejudged_from'].get('source_commit') if meta.get('rejudged_from')
+                                    else meta.get('source_commit'))}
+                           for side, meta in (('a', meta_a), ('b', meta_b))},
                   judge_wire_model=meta_a.get('judge_wire_model'), judge_served_models=meta_a.get('judge_served_models'),
                   receipts_a=receipts(rows_a, meta_a.get('judge_served_models') or []),
                   receipts_b=receipts(rows_b, meta_b.get('judge_served_models') or []),

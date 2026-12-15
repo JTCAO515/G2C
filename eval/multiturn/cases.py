@@ -7,7 +7,15 @@ from eval.multiturn.categories import CATEGORIES, TRIGGERS
 
 CASES = Path(__file__).resolve().parent / 'cases'
 SPLITS = ('optimize', 'validate', 'sealed')
-CODE_FNS = ('non_empty', 'no_internal_ids', 'forbid', 'require_all', 'require_any')
+CODE_FNS = ('non_empty', 'no_internal_ids', 'forbid', 'require_all', 'require_any', 'length', 'max_questions')
+# 格式与长度的通用代码判据（#2648 E-3 第 2 框）：每个判定轮自动带上，不用逐题手写。
+# 阈值是只拦失控输出的宽护栏（没有真实回答的分布数据时的保守值），拿到真跑数据后按分位数收紧；
+# 题里自己写了同 id 的判据就以题里的为准。改阈值或版本号会改题集摘要，旧结果不能与新结果配对。
+DEFAULT_CHECKS_VERSION = 'format-v1'
+DEFAULT_CHECKS = (
+    {'id': 'length', 'type': 'code', 'fn': 'length', 'min_chars': 4, 'max_chars': 2500},
+    {'id': 'max_questions', 'type': 'code', 'fn': 'max_questions', 'limit': 3},
+)
 OPS = ('accept_memory_candidate', 'memory_card', 'memory_page_action', 'delete_memory')
 CAPABILITIES = ('fixture_context', 'second_account', 'memory_management', 'seed_memory')
 
@@ -40,6 +48,11 @@ def validate_turn(where, turn):
                 _fail(where, f"未知代码判据 {check['fn']}")
             if check['fn'] in ('forbid', 'require_all', 'require_any') and not check.get('patterns'):
                 _fail(where, f"{check['fn']} 缺 patterns")
+            if check['fn'] == 'length' and not (
+                    type(check.get('max_chars')) is int and check['max_chars'] > check.get('min_chars', 0) >= 0):
+                _fail(where, 'length 要有整数 max_chars，且大于 min_chars')
+            if check['fn'] == 'max_questions' and not (type(check.get('limit')) is int and check['limit'] >= 0):
+                _fail(where, 'max_questions 要有非负整数 limit')
         elif check['type'] == 'judge':
             if not check.get('question'):
                 _fail(where, '评委判据缺 question')
@@ -76,6 +89,15 @@ def validate(payload):
     return payload
 
 
+def add_default_checks(dialogue):
+    for _, turn in judged_turns(dialogue):
+        have = {c['id'] for c in turn['checks'] if c['type'] == 'code'}
+        # 评委判据占了默认代码判据的 id，会悄悄挡掉默认判据：直接报错
+        if any(c['id'] in {d['id'] for d in DEFAULT_CHECKS} and c['type'] != 'code' for c in turn['checks']):
+            raise CaseError(f"{dialogue.get('id')}: 评委判据不能占用默认代码判据的 id")
+        turn['checks'].extend(dict(c) for c in DEFAULT_CHECKS if c['id'] not in have)
+
+
 def load(names=None):
     files = sorted(CASES.glob('*.json'))
     out = []
@@ -85,6 +107,7 @@ def load(names=None):
         payload = validate(json.loads(path.read_text()))
         for dialogue in payload['dialogues']:
             dialogue['_file'] = path.name
+            add_default_checks(dialogue)
             out.append(dialogue)
     return out
 
@@ -105,6 +128,8 @@ def judged_turns(dialogue):
 
 def digest():
     h = hashlib.sha256()
+    h.update(DEFAULT_CHECKS_VERSION.encode())
+    h.update(json.dumps(DEFAULT_CHECKS, sort_keys=True).encode())
     for path in sorted(CASES.glob('*.json')):
         h.update(path.name.encode())
         h.update(path.read_bytes())

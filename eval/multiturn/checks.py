@@ -31,6 +31,18 @@ def run_code_check(check, answer):
     if fn == 'no_internal_ids':
         hit = _INTERNAL.search(text)
         return hit is None, '' if hit is None else f'内部标识外露：{hit.group(0)}'
+    if fn == 'length':
+        size = len(text.strip())
+        low, high = check.get('min_chars', 0), check.get('max_chars')
+        if size < low:
+            return False, f'回答只有 {size} 字，少于 {low}'
+        if high is not None and size > high:
+            return False, f'回答 {size} 字，超过 {high}'
+        return True, ''
+    if fn == 'max_questions':
+        # 数问号（中英），不数没带问号的疑问句；用来拦“连环追问”，不判追问该不该问（那是评委的事）
+        count = len(re.findall(r'[?？]', re.sub(r'https?://[\x21-\x7e]+', '', text)))  # 链接里的 ? 不算
+        return count <= check['limit'], '' if count <= check['limit'] else f"问号 {count} 个，超过 {check['limit']}"
     if fn == 'forbid':
         hits = _any(check['patterns'], text)
         return not hits, '' if not hits else f'出现禁含：{hits}'
