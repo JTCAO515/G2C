@@ -194,6 +194,10 @@ class Repository:
         if p.digest(self.scope) != row[6]: raise Conflict('candidate integrity')
         return p, row[6], row[7]
 
+    def preview_stop(self, raw, expires_at):
+        from .stop_store import selected_review
+        return selected_review(self, raw, expires_at).review
+
     def publish(self, proposal):
         """Trusted CJ014 ingress only. Never mapped from a user/model request directly."""
         if not isinstance(proposal, Proposal): raise ValueError('validated proposal required')
@@ -202,6 +206,10 @@ class Repository:
             return self._publish_in_tx(cur, proposal)
 
     def _publish_in_tx(self, cur, proposal):
+        # #3253 reserves this basis. A preview cannot be published through an
+        # older ingress that has no immutable Decision or rich undo association.
+        if proposal.basis_version == 'trip-stop-replace.1':
+            raise Denied('stop replacement publication unavailable')
         # Preserve the accepted legacy direct source-writer ingress. Only the
         # new rich representation adds an explicit consumer requirement here;
         # public publish/read/act retain their existing version admission.
@@ -252,6 +260,8 @@ class Repository:
             if previous[1] != action.raw(): raise Conflict('action ID input conflict')
             return previous[0], None
         p, digest, status = self._proposal(cur, action.proposal_id)
+        if p.basis_version == 'trip-stop-replace.1':
+            raise Denied('stop replacement decision unavailable')
         if action.candidate_hash != digest: raise Conflict('candidate changed')
         cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
         now = cur.fetchone()[0]

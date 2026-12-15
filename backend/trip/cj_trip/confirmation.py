@@ -14,6 +14,9 @@ import time
 from .domain import Action, Conflict, Denied, ProposalDetail, identifier, packed
 
 
+_MAX_LIFETIME_SECONDS = 600
+
+
 @dataclass(frozen=True, repr=False)
 class PreparedConfirmation:
     action: Action
@@ -28,7 +31,7 @@ class ConfirmationSigner:
 
     def __post_init__(self):
         if (type(self.key) is not bytes or len(self.key) < 32
-                or type(self.lifetime_seconds) is not int or not 1 <= self.lifetime_seconds <= 600
+                or type(self.lifetime_seconds) is not int or not 1 <= self.lifetime_seconds <= _MAX_LIFETIME_SECONDS
                 or self.clock is None):
             raise ValueError('dedicated key, bounded lifetime and clock required')
 
@@ -63,17 +66,38 @@ class ConfirmationSigner:
     def __call__(self, scope, action, proposal):
         return self._valid_at(scope, action, proposal, self._now())
 
-    def _valid_at(self, scope, action, proposal, now):
+    def _verified_expiry(self, scope, action, proposal):
         identifier(scope)
         match = re.fullmatch(r'tc1\.([1-9][0-9]{0,11})\.([0-9a-f]{64})', action.confirmation_ref)
         if match is None:
-            return False
+            return None
         expires_at = int(match[1])
-        if (not now < expires_at <= proposal.expires_at
-                or action.proposal_id != proposal.proposal_id
-                or action.candidate_hash != proposal.digest(scope)):
-            return False
-        return hmac.compare_digest(match[2], self._mac(scope, action, proposal, expires_at))
+        if (expires_at > proposal.expires_at or action.proposal_id != proposal.proposal_id
+                or action.candidate_hash != proposal.digest(scope)
+                or not hmac.compare_digest(match[2], self._mac(scope, action, proposal, expires_at))):
+            return None
+        return expires_at
+
+    def _valid_at(self, scope, action, proposal, now):
+        expires_at = self._verified_expiry(scope, action, proposal)
+        return expires_at is not None and now < expires_at
+
+    def check_recorded_acceptance(self, scope, action, proposal, committed_at):
+        """The original tc1 signs its expiry, not its issue time or configured lifetime.
+
+        expiry = min(proposal deadline, floor(issue time) + lifetime). The
+        longest permitted lifetime gives a necessary lower bound even when
+        the deadline capped the expiry. Never use the current issuer clock.
+        """
+        expiry = self._verified_expiry(scope, action, proposal)
+        if (action.kind != 'accept' or expiry is None
+                or not expiry - _MAX_LIFETIME_SECONDS <= committed_at < expiry):
+            raise Denied('original acceptance outside the signed window')
+
+    def check_recorded_rejection(self, scope, action, proposal):
+        """MAC only. Rejections have no Trip commit clock and grant no write or undo."""
+        if action.kind != 'reject' or self._verified_expiry(scope, action, proposal) is None:
+            raise Denied('rejected action signature unavailable')
 
     def check_before_commit(self, scope, action, proposal, database_now):
         """Recheck after the final AUTH guard, while the existing scope lock is held."""
