@@ -76,6 +76,14 @@ enum LioTripCanvasFeature {
         return session.isCurrent() && source.writable
     }
 
+    // A session-bound source can already have published a new stop before the view receives it.
+    // Offline canvases without that binding still use the archive checks in save.
+    fileprivate func matchesPublishedTemplate(_ plan: LioPlanSummary?) -> Bool {
+        guard session != nil else { return true }
+        guard let source, authorizes(source), let plan else { return false }
+        return source.isSaved(plan)
+    }
+
     var current: Bool { isCurrent() }
 
     /// The file was written by a newer app: it is never rewritten, so its canvases stay on the phone.
@@ -730,12 +738,17 @@ final class LioTripCanvasModel {
 
     /// Validate the action captured when the menu was presented. A slot ID survives a
     /// replacement, and even comparing the entire point cannot detect a replacement followed by undo.
-    @discardableResult
-    func removePresented(_ point: LioTripCanvas.Point, generation: UUID) -> Bool {
+    func performPresented(_ point: LioTripCanvas.Point, generation: UUID, _ action: (String) -> Void) -> Bool {
         guard sessionIsCurrent, !sourceUnavailable, templateGeneration == generation,
               canvas.point(point.id) == point else { return false }
-        remove(point.id)
+        if canvas.source == .template, store?.matchesPublishedTemplate(latestPlan) == false { return false }
+        action(point.id)
         return true
+    }
+
+    @discardableResult
+    func removePresented(_ point: LioTripCanvas.Point, generation: UUID) -> Bool {
+        performPresented(point, generation: generation) { remove($0) }
     }
 
     func remove(_ id: String) {

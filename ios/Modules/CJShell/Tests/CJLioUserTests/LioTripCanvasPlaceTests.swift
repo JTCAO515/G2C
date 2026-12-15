@@ -348,4 +348,93 @@ import Testing
             #expect(watching.canvas.point(slot) == shown)
         }
     }
+
+    private enum MenuMove: CaseIterable {
+        case wish, up, down, day
+
+        @MainActor func perform(on page: LioTripCanvasModel, point: LioTripCanvas.Point,
+                                generation: UUID, target: String) -> Bool {
+            page.performPresented(point, generation: generation) { id in
+                switch self {
+                case .wish: page.moveToWishlist(id)
+                case .up: page.shift(id, by: -1)
+                case .down: page.shift(id, by: 1)
+                case .day: page.moveToEnd(id, ofDay: target)
+                }
+            }
+        }
+    }
+
+    private enum Delivery: CaseIterable { case beforeRefresh, afterRefresh, skippedUndo, refreshedUndo }
+
+    @Test(arguments: MenuMove.allCases, Delivery.allCases)
+    private func delayedMenuMove(_ move: MenuMove, _ delivery: Delivery) throws {
+        try fixture { disk, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            let page = LioTripCanvasModel(plan: original, store: store)
+            let shown = try #require(page.canvas.point(slot))
+            let generation = page.templateGeneration
+            let target = page.canvas.days[1].id
+            try editor.confirm(review(editor, source), using: source)
+            let changed = try #require(source.plans.first)
+            switch delivery {
+            case .beforeRefresh: break
+            case .afterRefresh: page.receive(changed)
+            case .skippedUndo: try editor.undoReplacement(using: source)
+            case .refreshedUndo:
+                page.receive(changed)
+                try editor.undoReplacement(using: source)
+                page.receive(original)
+            }
+            let before = page.canvas
+            let entry = try store.entry(for: original.tripID)
+            #expect(!move.perform(on: page, point: shown, generation: generation, target: target))
+            if delivery == .afterRefresh {
+                let current = try #require(page.canvas.point(slot))
+                #expect(current.nameZH == "豫园")
+                let map = LioTripMapInput(canvas: page.mapCanvas, language: .chinese)
+                #expect(map.days[0].points.first { $0.id == slot }?.name == "豫园")
+                #expect(changed.itinerary.days[0].stops.first { $0.id == slot }?.place.nameZH == "豫园")
+                #expect(!move.perform(on: page, point: current, generation: generation, target: target))
+                #expect(!move.perform(on: page, point: shown, generation: page.templateGeneration, target: target))
+            }
+            #expect(page.canvas == before && !page.saveFailed && page.notice == nil)
+            let after = try store.entry(for: original.tripID)
+            #expect(after == entry)
+            #expect(try disk.load() == source.plans)
+            if delivery == .afterRefresh || delivery == .beforeRefresh {
+                try editor.undoReplacement(using: source)
+            }
+            page.receive(original)
+            #expect(page.canvas.point(slot) == shown)
+            #expect(try disk.load() == [original])
+        }
+    }
+
+    @Test(arguments: MenuMove.allCases)
+    private func freshMenuMoveAndUndo(_ move: MenuMove) throws {
+        try fixture { disk, source, store, original in
+            let page = LioTripCanvasModel(plan: original, store: store)
+            try page.confirm(review(page, source), using: source)
+            let changed = try #require(source.plans.first)
+            let before = page.canvas
+            let point = try #require(before.point(slot))
+            let generation = page.templateGeneration
+            let target = before.days[1].id
+            #expect(point.nameZH == "豫园" && point.time == "09:45")
+            #expect(move.perform(on: page, point: point, generation: generation, target: target))
+            switch move {
+            case .wish: #expect(page.canvas.wishlist.last == point)
+            case .up: #expect(page.canvas.days[0].points.first == point)
+            case .down: #expect(page.canvas.days[0].points[2] == point)
+            case .day: #expect(page.canvas.days[1].points.last == point)
+            }
+            #expect(LioTripCanvasModel(plan: changed, store: store).canvas == page.canvas)
+            page.undo()
+            #expect(page.canvas == before)
+            #expect(!move.perform(on: page, point: point, generation: generation, target: target))
+            #expect(LioTripCanvasModel(plan: changed, store: store).canvas == before)
+            #expect(try disk.load() == [changed])
+        }
+    }
 }

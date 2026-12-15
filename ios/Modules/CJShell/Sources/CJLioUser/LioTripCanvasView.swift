@@ -489,7 +489,10 @@ struct LioTripCanvasView: View {
     private func timeControl(_ point: LioTripCanvas.Point) -> some View {
         let title = point.time ?? language.text("Add time", "添加时段")
         let name = point.name(language)
-        func open() { editingTime = model.timeDraft(for: point.id) }
+        let generation = model.templateGeneration
+        func open() {
+            performPresented(point, generation: generation) { editingTime = model.timeDraft(for: $0) }
+        }
         return HStack(spacing: 0) {
             Text(title)
                 .font(.subheadline.weight(.medium).monospacedDigit())
@@ -636,10 +639,23 @@ struct LioTripCanvasView: View {
         arrivalCard = passport.card(for: stamp, nameZH: point.nameZH, nameEN: point.nameEN, in: store)
     }
 
+    private var changedStopMessage: String {
+        language.text("This stop changed. Open its menu again.", "地点已变化，请重新打开菜单。")
+    }
+
+    private func performPresented(_ point: LioTripCanvas.Point, generation: UUID, _ action: (String) -> Void) {
+        if !model.performPresented(point, generation: generation, action) {
+            replacementProblem = changedStopMessage
+        }
+    }
+
     /// The same moves as dragging, for those who cannot drag, plus edit and delete.
     private func actionsMenu(_ point: LioTripCanvas.Point, position: Position, stamp: LioTripCanvasStamp?,
                              hasArrived: Bool) -> some View {
         let generation = model.templateGeneration
+        func perform(_ action: (String) -> Void) {
+            performPresented(point, generation: generation, action)
+        }
         return Menu {
             if LioRedesignFlags.current[.tripHome], let prefillChat {
                 Button {
@@ -667,17 +683,17 @@ struct LioTripCanvasView: View {
                 }
                 .accessibilityIdentifier("lio.trip-canvas.share-arrival")
             }
-            Button { model.shift(point.id, by: -1) } label: {
+            Button { perform { model.shift($0, by: -1) } } label: {
                 Label(language.text("Move up", "上移"), systemImage: "arrow.up")
             }
-            Button { model.shift(point.id, by: 1) } label: {
+            Button { perform { model.shift($0, by: 1) } } label: {
                 Label(language.text("Move down", "下移"), systemImage: "arrow.down")
             }
             Menu {
                 ForEach(canvas.days) { day in
                     if !isOn(day, point) {
                         Button(language.text("Day \(canvas.dayNumber(day.id) ?? 0)", "第 \(canvas.dayNumber(day.id) ?? 0) 天")) {
-                            model.moveToEnd(point.id, ofDay: day.id)
+                            perform { model.moveToEnd($0, ofDay: day.id) }
                         }
                     }
                 }
@@ -685,26 +701,30 @@ struct LioTripCanvasView: View {
                 Label(language.text("Move to day", "移到某一天"), systemImage: "calendar")
             }
             if case .day = position {
-                Button { model.moveToWishlist(point.id) } label: {
+                Button { perform { model.moveToWishlist($0) } } label: {
                     Label(language.text("Move to Want to go", "移到想去"), systemImage: "heart")
                 }
             }
             if case .day = position, let source = replacementSource, model.canReplace(point, using: source) {
-                Button { replacing = model.placeForm(for: point, using: source) } label: {
+                Button {
+                    perform { _ in replacing = model.placeForm(for: point, using: source) }
+                } label: {
                     Label(language.text("Replace place", "更换地点"), systemImage: "arrow.triangle.2.circlepath")
                 }
                 .accessibilityIdentifier("lio.trip-canvas.replace")
             }
             Button {
-                editGeneration = generation
-                editing = point
+                perform { _ in
+                    editGeneration = generation
+                    editing = point
+                }
             } label: {
                 Label(canvas.source == .template ? language.text("Edit display name or time", "改显示名或时段")
                       : language.text("Edit", "修改"), systemImage: "pencil")
             }
             Button(role: .destructive) {
                 if !model.removePresented(point, generation: generation) {
-                    replacementProblem = language.text("This stop changed. Open its menu again.", "地点已变化，请重新打开菜单。")
+                    replacementProblem = changedStopMessage
                 }
             } label: {
                 Label(language.text("Delete", "删除"), systemImage: "trash")

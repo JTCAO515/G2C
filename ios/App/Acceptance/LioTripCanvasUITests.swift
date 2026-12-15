@@ -417,5 +417,19 @@
         tap("重开")
         expectPlace("豫园")
         shot("fresh-menu-undo")
+
+        tap("lio.trip-canvas.menu.bj-002")
+        tap("移到想去")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForExistence(timeout: 5))
+        app.segmentedControls["lio.trip-canvas.mode"].buttons["地图"].tap()
+        let pins = app.buttons.matching(identifier: "lio.tripmap.map")
+        XCTAssertTrue(pins.matching(NSPredicate(format: "value == %@", "bj-001")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(pins.matching(NSPredicate(format: "value == %@", "bj-002")).firstMatch.exists)
+        app.segmentedControls["lio.trip-canvas.mode"].buttons["时间线"].tap()
+        tap("lio.trip-canvas.undo")
+        expectPlace("豫园")
+        checkMap("豫园")
+        tap("重开")
+        expectPlace("豫园")
     }
 }
