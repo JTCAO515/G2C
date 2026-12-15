@@ -201,7 +201,7 @@ class Outcome:
 
 
 class RunWorker:
-    def __init__(self, *, scope, messages, runs, provider, drafts=None, needs_lease=None, budget_exit=None, execution_guard=None, memory=None, message_context=None, tools=None, edit_publisher=None,edit_results=False,place_sources=None,memory_history=False,history_adapter=None,execution_lease=nullcontext,owned_transaction_lease=None,lio_original=None,lio_planning=None,lio_edit=None,lio_memory=None,runtime_reflection=None):
+    def __init__(self, *, scope, messages, runs, provider, drafts=None, needs_lease=None, budget_exit=None, execution_guard=None, memory=None, message_context=None, tools=None, edit_publisher=None,edit_results=False,place_sources=None,memory_history=False,history_adapter=None,execution_lease=nullcontext,owned_transaction_lease=None,lio_original=None,lio_planning=None,lio_edit=None,lio_memory=None,runtime_reflection=None,erasure_floor=None):
         """`messages`: cj_message.domain.Service and `runs`: cj_run.core.Service, both bound to `scope`.
 
         `drafts`: optional cj_agent.draft.DraftPublisher for this user's TRIP scope; messages
@@ -211,6 +211,7 @@ class RunWorker:
         self.needs_lease = needs_lease
         self.budget_exit = budget_exit
         self.execution_guard = execution_guard
+        self.erasure_floor = erasure_floor   # #2731: binding -> newest erasure action epoch of the account, or None
         self.execution_lease = execution_lease
         self.owned_transaction_lease = owned_transaction_lease
         self.memory = memory
@@ -570,10 +571,24 @@ class RunWorker:
             return state, None
         return state, draft.proposal_id
 
+    def _note_erasure_floor(self, binding):
+        """#2731: before this RUN reads any context, note how new the newest erased memory action is. Trace rows of this
+        RUN are dropped later if an erasure came after (cj_trace). Only for a traced account; never fails the RUN."""
+        if self.erasure_floor is None:
+            return
+        try:
+            import cj_trace
+            if cj_trace.traced_scope(binding.scope):
+                cj_trace.run_floor(binding, self.erasure_floor(binding))
+        except Exception as error:
+            logging.getLogger('cj_usage.audit').warning('LIO_TRACE_FLOOR_UNAVAILABLE run_id=%s error=%s', binding.run_id,
+                                                        type(error).__name__)
+
     def _one(self, receipt):
         binding = self._binding(receipt)
         if self.execution_guard is not None:
             self.execution_guard(binding)
+        self._note_erasure_floor(binding)
         messages, runs, provider, drafts = self.messages, self.runs, self.provider, self.drafts
         with runs.repository.worker_lease(binding) as check, ExitStack() as leases:
             if check is None:

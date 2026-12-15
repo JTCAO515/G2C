@@ -202,6 +202,16 @@ def _require_memory_configuration(cursor, scope, configuration, travel):
         raise RuntimeDenied('existing memory requires explicit runtime configuration')
 
 
+def erasure_floor_of(database, binding):
+    """#2731: the newest `scope_epoch` of this account's memory erasure actions (0 when none), read before the RUN reads
+    any context. Read only; `cj_trace` uses it to drop trace rows of a RUN that began before an erasure."""
+    from hashlib import sha256
+    with database.execution_transaction(binding.scope, binding) as tx:
+        tx.cur.execute("SELECT COALESCE(MAX(scope_epoch),0) FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='action'",
+                       (sha256(binding.scope.encode()).hexdigest(),))
+        return int(tx.cur.fetchone()[0])
+
+
 def _lio_generation():
     from cj_api.local_lio_pipeline_generation import PipelineGeneration
     return PipelineGeneration()
@@ -475,6 +485,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
         lio_memory=lio_memory,
         runtime_reflection=runtime_reflection,
         execution_guard=lambda binding: database.require_execution(binding.scope, binding, connection=execution_connection),
+        erasure_floor=lambda binding: erasure_floor_of(database, binding),
         needs_lease=needs_lease_for(database,checker,memory_credential if run_credential else token),
         budget_exit=(LocalBudgetRouter(database,exit_observer_for_run=runtime_exit_observer_for_run) if tools_configuration is None else
                      LocalBudgetRouter(database,registrations=tools_configuration.registrations,
