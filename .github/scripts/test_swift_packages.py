@@ -64,6 +64,17 @@ sys.exit(17 if os.environ.get("FAIL_SWIFT") else 0)
         observed = [(c[c.index("--package-path") + 1], c[c.index("-c") + 1]) for c in calls]
         self.assertCountEqual(observed, [(p, "debug") for p in self.packages] + [("ios/App", "release")])
 
+    def test_only_cjshell_runs_its_tests_one_at_a_time(self):
+        shell = "ios/Modules/CJShell"
+        (self.root / shell).mkdir(parents=True)
+        (self.root / shell / "Package.swift").touch()
+        subprocess.run(["git", "add", "ios"], cwd=self.root, check=True)
+        self.inventory(self.packages + [shell])
+        self.assertEqual(self.run_gate("--run").returncode, 0)
+        calls = [json.loads(line) for line in self.calls.read_text().splitlines()]
+        serial = {c[c.index("--package-path") + 1] for c in calls if "--no-parallel" in c}
+        self.assertEqual(serial, {shell})
+
     def test_swift_failure_blocks_without_running_later_packages(self):
         result = self.run_gate("--run", FAIL_SWIFT="1")
         self.assertNotEqual(result.returncode, 0)
