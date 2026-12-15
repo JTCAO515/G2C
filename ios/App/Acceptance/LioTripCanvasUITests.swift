@@ -311,3 +311,139 @@
         attachment.name = "\(name)-\(chinese ? "zh" : "en")"; attachment.lifetime = .keepAlways; add(attachment)
     }
 }
+
+/// #2136 B · simulator-only single-account fixture; no trip relay or live map layer.
+@MainActor final class LioTripCanvasPlaceUITests: XCTestCase {
+    func testTemplatePlaceChange() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-template-replacement-acceptance", "-lio.taxi.seen-guide.v1", "YES"]
+        app.launch()
+        defer { app.terminate() }
+
+        func shot(_ label: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = label
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        func tap(_ key: String) {
+            let button = app.buttons[key]
+            XCTAssertTrue(button.waitForExistence(timeout: 5), app.debugDescription)
+            button.tap()
+        }
+        func expectPlace(_ name: String) {
+            XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5), app.debugDescription)
+        }
+        func start() {
+            tap("lio.trip-canvas.menu.bj-002")
+            XCTAssertTrue(app.buttons["改显示名或时段"].exists, app.debugDescription)
+            tap("更换地点")
+            let field = app.textFields["lio.replace.search"]
+            XCTAssertTrue(field.waitForExistence(timeout: 5), app.debugDescription)
+            field.tap()
+            field.typeText("豫园")
+        }
+        func preview() {
+            start()
+            tap("lio.replace.choice.sh-001")
+            XCTAssertEqual(app.staticTexts["lio.replace.before"].label, "故宫博物院")
+            XCTAssertEqual(app.staticTexts["lio.replace.after"].label, "豫园")
+        }
+        func confirm() {
+            preview()
+            tap("lio.replace.confirm")
+            XCTAssertTrue(app.buttons["lio.replace.undo"].waitForExistence(timeout: 5), app.debugDescription)
+            expectPlace("豫园")
+        }
+        func checkMap(_ name: String) {
+            app.segmentedControls["lio.trip-canvas.mode"].buttons["地图"].tap()
+            let pin = app.buttons.matching(identifier: "lio.tripmap.map").element(boundBy: 1)
+            XCTAssertTrue(pin.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(pin.value as? String, "bj-002")
+            XCTAssertEqual(pin.label, name)
+            shot("map-" + name)
+            app.segmentedControls["lio.trip-canvas.mode"].buttons["时间线"].tap()
+        }
+        expectPlace("故宫博物院")
+        start()
+        tap("lio.replace.typed")
+        XCTAssertTrue(app.staticTexts["lio.replace.unverified"].firstMatch.waitForExistence(timeout: 5))
+        shot("unverified")
+        tap("lio.replace.cancel")
+        preview()
+        shot("comparison")
+        tap("lio.replace.cancel")
+        expectPlace("故宫博物院")
+        XCTAssertFalse(app.buttons["lio.replace.undo"].exists)
+        confirm()
+        shot("confirmed")
+        checkMap("豫园")
+        tap("路书")
+        expectPlace("豫园")
+        let stop = app.staticTexts["豫园"].firstMatch
+        for _ in 0..<4 where !stop.isHittable || stop.frame.maxY > app.frame.height * 0.70 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.78))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.5))
+            start.press(forDuration: 0.08, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertTrue(stop.isHittable, app.debugDescription)
+        XCTAssertTrue(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "福佑路168号")).firstMatch.exists, app.debugDescription)
+        shot("roadbook")
+        tap("打车")
+        let row = app.buttons.matching(identifier: "lio.taxi.trip-row")
+            .matching(NSPredicate(format: "label CONTAINS %@", "豫园")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(row.label.contains("福佑路168号"))
+        shot("taxi")
+        tap("取消")
+        tap("画布")
+        tap("lio.replace.undo")
+        expectPlace("故宫博物院")
+        checkMap("故宫博物院")
+        confirm()
+        tap("重开")
+        expectPlace("豫园")
+        XCTAssertFalse(app.buttons["lio.replace.undo"].exists)
+        shot("reopened")
+
+        // A newly presented menu can delete this exact stop and undo the deletion.
+        tap("lio.trip-canvas.menu.bj-002")
+        tap("删除")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.menu.bj-002"].waitForNonExistence(timeout: 5))
+        tap("lio.trip-canvas.undo")
+        expectPlace("豫园")
+        tap("重开")
+        expectPlace("豫园")
+        shot("fresh-menu-undo")
+
+        tap("lio.trip-canvas.menu.bj-002")
+        tap("移到想去")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForExistence(timeout: 5))
+        app.segmentedControls["lio.trip-canvas.mode"].buttons["地图"].tap()
+        let pins = app.buttons.matching(identifier: "lio.tripmap.map")
+        XCTAssertTrue(pins.matching(NSPredicate(format: "value == %@", "bj-001")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(pins.matching(NSPredicate(format: "value == %@", "bj-002")).firstMatch.exists)
+        app.segmentedControls["lio.trip-canvas.mode"].buttons["时间线"].tap()
+        tap("lio.trip-canvas.undo")
+        expectPlace("豫园")
+        checkMap("豫园")
+        tap("重开")
+        expectPlace("豫园")
+
+        // A fresh local drag still reorders the replaced stop. Undo restores the exact row and time.
+        let first = app.staticTexts["天安门广场"]
+        let second = app.staticTexts["豫园"]
+        XCTAssertLessThan(first.frame.midY, second.frame.midY)
+        second.press(forDuration: 0.8, thenDragTo: first, withVelocity: .slow, thenHoldForDuration: 0.4)
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertLessThan(second.frame.midY, first.frame.midY)
+        shot("fresh-drag")
+        tap("lio.trip-canvas.undo")
+        XCTAssertTrue(app.buttons["lio.trip-canvas.undo"].waitForNonExistence(timeout: 5))
+        XCTAssertLessThan(first.frame.midY, second.frame.midY)
+        XCTAssertTrue(app.staticTexts["09:45"].exists)
+        shot("fresh-drag-undo")
+    }
+}
