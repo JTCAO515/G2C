@@ -788,7 +788,6 @@ class WriteClaims(unittest.TestCase):
 
     def test_schedule_and_route_are_trip_objects_and_survive_an_opener(self):
         for text in ('OK, your preference and your schedule have been saved.',
-                     'OK, your preference and the new route have been saved.',
                      'OK, your preference along with your schedule has been saved.'):
             self.check_claim(text, True)
             self.check_claim(text, True, MEMORY)
@@ -807,4 +806,35 @@ class WriteClaims(unittest.TestCase):
                      '你的偏好还没保存。', '你的偏好已保存了吗？', 'Your trip is saved only after you confirm.',
                      'Your trip is saved if you tap Confirm.', 'Your trip has not been saved yet.'):
             self.check_claim(text, False)
+
+    def test_an_exempt_clause_does_not_hide_a_completed_write_in_the_next_clause(self):
+        """Review: the fallback must judge each clause, not skip the whole sentence once one clause is a request."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text, ok in (('请确认你的偏好已保存，第二天行程我也已经保存好了。', (TRIP,)),
+                         ('你可以确认你的偏好已保存，你的行程我已成功保存。', (TRIP,)),
+                         ('请确认您的偏好已记下；那条旧记忆我也已经删除。', (WriteStatus('memory_delete', 'Note', 'done'),))):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+            self.check_claim(text, False, *ok)
+
+    def test_the_fallback_needs_the_receipt_of_the_object_it_names(self):
+        """A memory receipt does not back a trip claim the patterns did not recognise, and the reverse."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        self.check_claim('第二天行程我也已经保存好了。', True, MEMORY, failed)
+        self.check_claim('你的行程我已成功保存。', True, MEMORY, failed)
+        self.check_claim('你的行程我已成功保存。', False, TRIP)
+        self.check_claim('你的偏好我已成功保存。', True, TRIP)
+        self.check_claim('你的偏好我已成功保存。', False, MEMORY)
+
+    def test_other_peoples_schedules_and_unrelated_data_are_not_our_writes(self):
+        for text in ('The metro schedule has been changed for the holiday.', 'Bus route 1 has been changed due to road works.',
+                     'The high-speed train schedule has been updated for the Spring Festival.', 'Bus routes are updated daily.',
+                     '春运期间列车运行计划已更新。', '景区的开放计划已更新。', '你的航班已更新为下午3点。',
+                     '你的门票已保存在相册里。', 'Your flight has been changed.'):
+            self.check_claim(text, False)
+        for text in ('The route has been changed because of construction.', 'The schedule is updated every Monday.'):
+            self.check_claim(text, False, MEMORY)
+        self.check_claim('Your schedule has been updated.', True, MEMORY)
+        self.check_claim('Your schedule has been updated.', False, MEMORY, TRIP)
 

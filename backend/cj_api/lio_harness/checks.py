@@ -178,7 +178,7 @@ _EN_EDIT = r'(?:updated|changed|edited)\b'
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+(?:also\s+)?"
 # Only the first ordinary noun needs a determiner. Keep the whole coordinated
 # subject, including day labels, for the independent receipt check.
-_EN_TRIP = r'(?:trips?|plans?|itinerar(?:y|ies)|schedules?|routes?|days?)\b'
+_EN_TRIP = r'(?:trips?|plans?|itinerar(?:y|ies)|days?)\b'
 _EN_MEMORY = r'(?:memory|memories|notes?|preferences?)\b'
 _EN_NOUN = rf'(?:{_EN_TRIP}|{_EN_MEMORY})'
 _EN_DATED = rf'{_EN_DAY}(?: (?:itinerary|plan))?'
@@ -186,9 +186,10 @@ _EN_DET = r'(?:your|the)\s+'
 # Words that describe the object ("your new Day 2 plan", "the updated itinerary") never end the subject, even when
 # they look like a write verb. At most two, so a real predicate is not swallowed.
 _EN_ADJ = r'(?:(?:new|newly|updated|revised|changed|edited|latest|current|whole|full|final|existing|old|previous|saved|stored)\s+){0,2}'
-_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN})'
+_EN_YOUR_PLAN = rf'your\s+{_EN_ADJ}(?:schedules?|routes?)\b'  # "the metro schedule has been updated" is not ours
+_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN}|{_EN_YOUR_PLAN})'
 _EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
-_EN_MEMBER = rf'(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})'
+_EN_MEMBER = rf'(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})|{_EN_YOUR_PLAN}'
 _NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
 _EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
                 r'[^,.!?;:&—]){1,40}(?<!\s))?')
@@ -238,7 +239,7 @@ _EXAMPLE = re.compile(r'\b(?:sentence|phrase)\s+(?:“[^”]+”|"[^"]+")\s+is (
 # the trip is context. Joint objects ("trip and preferences") need both receipts.
 _DESTINATION = re.compile(_EN_INTO + r'|(?:加到|加进|加入|保存到)', _I)
 _CONTEXT = re.compile(r'\bfor\b', _I)
-_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b{_EN_TRIP})|'
+_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b{_EN_TRIP}|\b(?:schedules?|routes?)\b)|'
                      rf'(?P<memory>{_ZH_MEMORY}|\b{_EN_MEMORY})', _I)
 
 # Separators limit the scope of a question, denial or bare object. Finding a
@@ -431,27 +432,40 @@ _COMPLETED = (
 _CONDITIONAL_TAIL = re.compile(r'\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s*(?:后|之后|以后|才会|才能)', _I)
 
 
-def _completed_without_receipt(sentence, done):
+def _completed_without_receipt(sentence, done, covered):
+    """Completed writes in clauses the patterns did not judge. covered: spans the patterns already judged."""
     for pattern, kinds in _COMPLETED:
         for match in pattern.finditer(sentence):
+            if any(start <= match.start() < end for start, end in covered):
+                continue
             before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]) or \
                     _NON_ASSERTION.search(before) or _ZH_HEDGE.match(before) or _CONDITIONAL_TAIL.match(rest):
                 continue
-            # Only the traveler's own data: "过境免签政策已经更新" is not a write of ours.
-            if not (_OBJECT.search(before) or _DAY.search(before) or re.search(r'你的|您的|\byour\b', before, _I)):
+            clause = before + _CLAUSE_BREAK.split(rest, 1)[0]
+            objects = {m.lastgroup for m in _OBJECT.finditer(clause)}
+            if _DAY.search(clause):
+                objects.add('trip')
+            # Only the traveler's own data: a memory noun, or a trip noun that is theirs. "春运期间列车运行计划已更新"
+            # and "The metro schedule has been changed" are not writes of ours.
+            if not objects or ('memory' not in objects and not re.search(r'你的|您的|\byour\b', clause, _I)
+                               and not _DAY.search(clause)):
                 continue
-            if not done.intersection(kinds):
+            if kinds == ('memory_delete',) or kinds == ('memory_write', 'trip_save'):
+                if not done.intersection(kinds):
+                    return True
+                continue
+            needed = {'trip_save' if name == 'trip' else 'memory_write' for name in objects}
+            if not needed.issubset(done):
                 return True
     return False
 
 
 def _unbacked(sentence, done, trip_labels):
-    recognised = False
+    covered = []
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
-            recognised = True
             before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
@@ -462,6 +476,7 @@ def _unbacked(sentence, done, trip_labels):
             # The hedge must open the clause, so read the clause from its start up to the subject noun.
             if noun and _ZH_HEDGE.match(before + match[0][:noun.end() + 1]):
                 continue
+            covered.append((match.start(), match.end()))
             target = match[0]
             if match['qualified']:
                 # A broad match can begin at the previous action's object
@@ -480,7 +495,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return not recognised and _completed_without_receipt(sentence, done)
+    return _completed_without_receipt(sentence, done, covered)
 
 
 def write_claims(draft, request, state, route, cards):
