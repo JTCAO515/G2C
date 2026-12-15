@@ -140,8 +140,9 @@ _ZH_DIGIT = r'[零〇一二三四五六七八九十百两\d]'
 _ZH_NUMBER = _ZH_DIGIT + '+'
 _ZH_DAY = rf'第{_ZH_NUMBER}(?:(?:天?(?:至|到|[-~–—])|、)第?{_ZH_NUMBER})?天'
 _EN_NUMBER = r'(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)'
-_EN_DAY = (rf'\b(?:days?\s*{_EN_NUMBER}(?:\s*(?:(?:to|through|[-–—])\s*(?:day\s*)?|(?:and|&)\s*){_EN_NUMBER})?|'
-           r'(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th)) day)\b')
+# Lookarounds instead of \b: "你的Day 3行程" and "day-3 plan" are day labels too.
+_EN_DAY = (rf'(?<![A-Za-z0-9])(?:days?(?:\s*{_EN_NUMBER}|-\d+)(?:\s*(?:(?:to|through|[-–—])\s*(?:day\s*)?|(?:and|&)\s*){_EN_NUMBER})?|'
+           r'(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th)) day)(?![A-Za-z0-9])')
 _DAY = re.compile(rf'{_ZH_DAY}|{_EN_DAY}', _I)
 
 
@@ -540,7 +541,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
                                and not re.search(r'你的|您的|\byour\b|行程', clause, _I)):
                 continue
             if kinds == ('memory_delete',):
-                if not done.intersection(kinds):
+                # No receipt kind confirms the deletion of a trip; a memory deletion cannot stand in for it.
+                if 'trip' in objects or not done.intersection(kinds):
                     return True
                 continue
             needed = {'trip_save' if name == 'trip' else 'memory_write' for name in objects}
@@ -549,34 +551,42 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
     return False
 
 
+_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?|(?:{_ZH_ONE}[和及与、])+)$', _I)
+
+
 def _unbacked(sentence, done, trip_labels):
     covered = []
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
-            before = _lead_in(sentence, match.start())
+            # The pattern may start at the second subject ("你的偏好" in "行程和你的偏好都已保存") when the first one
+            # follows a character the clause start does not know ("**", "1、", "（", an emoji). Take them in.
+            head = _SUBJECTS_BEFORE.search(sentence[:match.start()])
+            start = match.start() - (len(head[0]) if head else 0)
+            text = sentence[start:match.end()]
+            before = _lead_in(sentence, start)
             rest = sentence[match.end():]
             if _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
-                covered.append((match.start(), match.end()))
+                covered.append((start, match.end()))
                 continue
             # The characters of the match before its subject noun belong to the lead-in ("请确认" in "请确认偏好已保存").
-            noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
-            prefix = match[0][:noun.start()] if noun else ''
+            noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', text)
+            prefix = text[:noun.start()] if noun else ''
             # An excuse covers one subject. A broad match may run on into a second clause ("…已保存, and your note has
             # been deleted", "…偏好、第3天的行程我已更新"): only the first completed-write word is excused.
             # The subject between the condition and the completed-write word must be a bare subject: not "我已…", not
             # "偏好与此同时你的偏好", and not an active "已为你保存" whose subject is only a topic.
-            subject = match[0][len(prefix):]
+            subject = text[len(prefix):]
             done_at = re.search(r'已', subject)
             subject = subject[:done_at.start()] if done_at else subject
             bare = not noun or not _CJK.search(before + prefix) or bool(_ZH_BARE_SUBJECT.fullmatch(subject)) or subject == ''
             if _exempt(before, prefix) and bare and not _EMPHATIC_END.search(_CLAUSE_BREAK.split(rest, 1)[0]) and \
-                    not (re.match(r'(?:我们?|Lio)', match[0]) and _GUESS_THEN_ME.search(before + match[0][:1])) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
-                    not (noun and re.search(r'我', match[0][noun.end():])):
-                first = _ANY_DONE.search(match[0])
-                covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))
+                    not (re.match(r'(?:我们?|Lio)', text) and _GUESS_THEN_ME.search(before + text[:1])) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', text) and \
+                    not (noun and re.search(r'我', text[noun.end():])):
+                first = _ANY_DONE.search(text)
+                covered.append((start, start + (first.end() if first else len(text))))
                 continue
-            covered.append((match.start(), match.end()))
-            target = match[0]
+            covered.append((start, match.end()))
+            target = text
             if match['qualified']:
                 # A broad match can begin at the previous action's object
                 # ("I deleted your note while your trip has been saved").
@@ -584,7 +594,7 @@ def _unbacked(sentence, done, trip_labels):
                 if local and any(_predicates(sentence[:match.start() + local.start()])):
                     target = target[local.start():]
             if re.match(_EN_SUBJECT, target, _I):
-                target = _joined_prefix(sentence, match.start()) + target
+                target = _joined_prefix(sentence, start) + target
             destination = _DESTINATION.search(target)
             if destination:
                 target = target[destination.start():]
