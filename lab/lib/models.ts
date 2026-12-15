@@ -32,6 +32,7 @@ export type CallResult = {
   reasoningTokens: number; // part of outputTokens
   cachedTokens: number;
   finishReason: string | null; // part of inputTokens
+  servedModel?: string | null; // the model id the provider says answered, e.g. after deepseek-flash moved to a new snapshot
 };
 
 export class ModelUnavailable extends Error {}
@@ -165,7 +166,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         ...(chosen.providerOptions ? { providerOptions: chosen.providerOptions } : {}),
         abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
       };
-      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null;
+      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null, servedModel: string | null = null;
       if (input.purpose === 'answer') {
         // Answers stream, as the App's do, so the time to the first character is measured, not only the total.
         const stream = streamText({ ...request, onError: () => {} });
@@ -179,9 +180,11 @@ export async function callModel(input: CallInput): Promise<CallResult> {
           }
         }
         [usage, finish] = await Promise.all([stream.usage, stream.finishReason]);
+        servedModel = (await stream.finalStep).response?.modelId ?? null;
       } else {
         const response = await generateText(request);
         text = response.text; usage = response.usage; finish = response.finishReason;
+        servedModel = response.response?.modelId ?? null;
       }
       if (!text.trim() && !input.allowEmpty) {
         throw new Error(`empty reply (finish: ${finish}, ${usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
@@ -195,6 +198,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         firstTokenMs,
         reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
         cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
+        servedModel,
       };
     }
     if (!result.text.trim() && !input.allowEmpty) throw new Error('empty reply');

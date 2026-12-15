@@ -1,8 +1,34 @@
-import { LIVE_ID } from './config.ts';
-import { ORIGINAL_WORDING } from './question-evidence.ts';
+import { LIVE_ID, MODEL_EPOCH } from './config.ts';
+import { ORIGINAL_WORDING, QUESTION_EVIDENCE } from './question-evidence.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
 
 const TODAY = "r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')";
+export const SINCE_MODEL = `r.created_at >= '${MODEL_EPOCH}'::timestamptz`;
+/** today: Beijing today; model: since the current DeepSeek snapshot (MODEL_EPOCH); all: every reply ever. */
+export type Period = 'today' | 'model' | 'all';
+
+/** Whether the current model has a successful live reply in the original wording for question mq. */
+const REFRESHED = `exists (
+  select 1 from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
+  where r.question_id = mq.id and r.data_mode = $1 and r.status = 'done' and ${SINCE_MODEL} and ${ORIGINAL_WORDING}
+    and a.error is null and btrim(a.final_text) <> '')`;
+const ATTEMPTS = `(select count(*) from rounds r where r.question_id = mq.id and r.data_mode = $1 and ${SINCE_MODEL})`;
+/** Most new-model rounds one question gets before the refresh leaves it to the normal mix (it may keep failing). */
+export const REFRESH_ATTEMPTS = 3;
+
+/** One active question the current model has not answered yet: fewest attempts first, then JT's (priority), then random. */
+export const STALE_QUESTION = `${QUESTION_EVIDENCE} select mq.* from mode_questions mq
+where mq.status = 'active' and not ${REFRESHED} and ${ATTEMPTS} < ${REFRESH_ATTEMPTS}
+order by ${ATTEMPTS}, mq.priority desc, random() limit 1`;
+
+/** Active questions, and how many of them the current model has answered. */
+export const REFRESH_PROGRESS = `select count(*)::int as active, count(*) filter (where ${REFRESHED})::int as refreshed
+from questions mq where mq.status = 'active'`;
+export const PERIODS: readonly Period[] = ['today', 'model', 'all'];
+const since = (period: Period | boolean) => {
+  const value = period === true ? 'today' : period === false ? 'all' : period;
+  return value === 'today' ? 'and ' + TODAY : value === 'model' ? 'and ' + SINCE_MODEL : '';
+};
 
 export const TODAY_JURY = `with scored as (
   select a.id, a.composite, array_agg(s.judge_model order by s.judge_model) as judges
@@ -17,13 +43,13 @@ export const TODAY_JURY = `with scored as (
 select judges, count(*)::int as rounds, avg(composite) as mean from scored
 group by judges order by rounds desc`;
 
-function latestAnswers(today: boolean) {
+function latestAnswers(period: Period | boolean) {
   return `with latest as (
   select distinct on (r.question_id) r.question_id, r.id as round_id, r.created_at, a.id as answer_id,
     a.composite as score, count(*) over (partition by r.question_id)::int as replies
   from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
   where r.data_mode = $1 and r.status = 'done' and ${ORIGINAL_WORDING} and a.error is null and btrim(a.final_text) <> ''
-    ${today ? 'and ' + TODAY : ''}
+    ${since(period)}
   order by r.question_id, r.created_at desc, r.id desc
 )`;
 }
@@ -35,8 +61,8 @@ export type ScoreSummary = {
   under60: number; under75: number; under90: number; top: number;
 };
 
-export function scoreSummary(today: boolean) {
-  return `${latestAnswers(today)}
+export function scoreSummary(period: Period | boolean) {
+  return `${latestAnswers(period)}
   select count(*)::int answered, coalesce(sum(replies), 0)::int replies, count(score)::int scored,
     avg(score) as mean, percentile_cont(0.5) within group (order by score) as median,
     count(*) filter (where score < 60)::int under60,
@@ -53,8 +79,8 @@ export type ScoreRow = {
   variants: { label: string; score: number | null }[]; judges: number; judge_models: string[]; better: number; has_reference: boolean;
 };
 
-export function scoreRows(recent: boolean, today = false) {
-  return `${latestAnswers(today)}, page as (
+export function scoreRows(recent: boolean, period: Period | boolean = false) {
+  return `${latestAnswers(period)}, page as (
     select latest.*, q.turns, q.scenario, q.locale, q.source, q.batch, q.origin, q.why, q.checks, q.reference_answer is not null as has_reference
     from latest join questions q on q.id = question_id
     where ($2 = '' or q.source = $2) and ($3 = '' or q.id = $3)

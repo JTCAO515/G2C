@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { RSI_COMPARISONS, type RunComparison } from '@/lib/rsi';
-import { callLimit, LIVE_ID, ROUND_SOURCES, SCENARIOS } from '@/lib/config';
+import { callLimit, LIVE_ID, MODEL_EPOCH_LABEL, ROUND_SOURCES, SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
-import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
+import { REFRESH_PROGRESS, scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
 import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
 import { clockLabel, dailyWindow, focusBudget, roundPlan } from '@/lib/daily-rounds';
 import { focusOnly } from '@/lib/focus-gate';
@@ -24,13 +24,14 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   const mode = roundMode();
   const page = /^[1-9]\d{0,5}$/.test(params.page ?? '') ? Number(params.page) : 1;
-  const today = params.period !== 'all';
-  const period = today ? 'today' : 'all';
+  const period = params.period === 'all' ? 'all' : params.period === 'model' ? 'model' : 'today';
+  const today = period === 'today';
+  const scope = { today: '今日', model: '新模型', all: '全部' }[period];
   const recent = params.sort ? params.sort === 'recent' : today;
   const pageUrl = (value: number, newest = recent) => `/?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals, progress] = await Promise.all([
     focusOnly(),
     getSettings(),
     runtimeStatus(),
@@ -41,8 +42,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     pausedModels(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, failures, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
-    q<ScoreSummary>(scoreSummary(today), [mode]),
-    q<ScoreRow>(scoreRows(recent, today), [mode, '', '', size, (page - 1) * size]),
+    q<ScoreSummary>(scoreSummary(period), [mode]),
+    q<ScoreRow>(scoreRows(recent, period), [mode, '', '', size, (page - 1) * size]),
     q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 12`),
     q<{ id: string; report_id: string; area: string; title: string; problem: string | null; test_status: string; delta: number | null; pairs: number | null }>(
       `select i.id, i.report_id, i.area, i.title, i.problem, i.test_status,
@@ -66,6 +67,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
          (select count(*)::int from harness_items where test_status = 'done') as tests_done,
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
          (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
+    period === 'model' ? one<{ active: number; refreshed: number }>(REFRESH_PROGRESS, [mode]) : Promise.resolve(undefined),
   ]);
   const plan = exclusive ? focusBudget(window, settings.dailyRounds) : roundPlan(window, settings.dailyRounds);
   const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
@@ -112,11 +114,13 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <header className="review-heading">
         <div>
           <div className="small muted">DeepSeek Flash · {ROUND_SOURCES[mode]} · 当前评委 Opus 5.5 / Astra 6.3</div>
-          <h1>{today ? '今日评分' : '累计评分'}</h1>
+          <h1>{{ today: '今日评分', model: '新模型评分', all: '累计评分' }[period]}</h1>
+          {period === 'model' && <div className="small muted">{MODEL_EPOCH_LABEL} · 只统计 DeepSeek 换到新模型之后的现役回答</div>}
         </div>
         <div className="actions">
           <Link href="/" className="button" aria-current={today ? 'page' : undefined}>今天</Link>
-          <Link href="/?period=all" className="button" aria-current={!today ? 'page' : undefined}>全部历史</Link>
+          <Link href="/?period=model" className="button" aria-current={period === 'model' ? 'page' : undefined}>新模型</Link>
+          <Link href="/?period=all" className="button" aria-current={period === 'all' ? 'page' : undefined}>全部历史</Link>
           {exclusive ? <Link className="button" href="/focus">50 题专测 →</Link> : <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>}
           {!settings.paused && (
             <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
@@ -128,7 +132,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div><span>平均分</span><strong>{fmt(stats.mean, 1)}</strong><small>中位数 {fmt(stats.median, 1)}</small></div>
         <div><span>已回答问题</span><strong>{stats.answered}</strong><small>现役回答 {stats.replies} 次</small></div>
         <div><span>已评分问题</span><strong>{stats.scored}</strong><small>未评分 {stats.answered - stats.scored} 题</small></div>
-        <div><span>{fakeMode() ? '模拟估算 · 非账单' : today ? '今日费用估算' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(amount, 2)}</strong><small>{unknownPrice ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(amount / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>
+        {period === 'model' ? (
+          <div><span>题库重答进度</span><strong>{progress ? `${progress.refreshed} / ${progress.active}` : '—'}</strong><small>新模型已答出的在用题</small></div>
+        ) : <div><span>{fakeMode() ? '模拟估算 · 非账单' : today ? '今日费用估算' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(amount, 2)}</strong><small>{unknownPrice ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(amount / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>}
       </section>
 
       <section className="card daily-board" aria-label="今日运行">
@@ -172,7 +178,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       </section>
 
       <div className="workbench-section-heading">
-        <h2>{today ? '今日' : '全部'}逐题评分</h2>
+        <h2>{scope}逐题评分</h2>
         <div className="actions">
           <Link href={pageUrl(1, false)} className="button" aria-current={!recent ? 'page' : undefined}>低分优先</Link>
           <Link href={pageUrl(1, true)} className="button" aria-current={recent ? 'page' : undefined}>最近回答</Link>
@@ -218,7 +224,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <div className="small muted">Codex / Claude Code 可读取低分原答、逐轮注入、评委建议与配对结果。仅限授权使用。</div>
         </div>
         <div className="actions">
-          <a className="button" href={`/api/export/score-review?period=${period}`} download="lio-score-review.json">下载{today ? '今日' : '历史'}复盘包 · 最多 10 题</a>
+          <a className="button" href={`/api/export/score-review?period=${period}`} download="lio-score-review.json">下载{{ today: '今日', model: '新模型', all: '历史' }[period]}复盘包 · 最多 10 题</a>
           <Link href="/harness#inject" className="button">做注入实验</Link>
           <form action={harnessNow}><button type="submit">生成改进报告</button></form>
         </div>
