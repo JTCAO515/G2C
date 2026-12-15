@@ -484,7 +484,13 @@ def _lead_in(sentence, start):
 # What may stand between a condition and the completed-write word when the subject is part of the lead-in: the bare
 # subject itself, nothing else ("请确认你的偏好" / "请确认偏好和行程都"). "别担心" + claim, or a second noun after other words,
 # is not a subject.
-_ZH_NOUN = r'(?:偏好|记忆|备忘|备注|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:行程|计划|安排)|第[一二三四五六七八九十\d]+天)'
+# The nouns a subject may be made of when a condition or request is excused ("请确认你的偏好已保存"): an explicit list, pinned
+# by a test, plus a day label.
+_ZH_MEMORY_NOUNS = ('偏好', '记忆', '备忘', '备注')
+_ZH_TRIP_NOUNS = ('行程', '计划', '安排')
+_ZH_NOUNS = _ZH_MEMORY_NOUNS + _ZH_TRIP_NOUNS
+_ZH_NOUN = (rf'(?:{_alt(_ZH_MEMORY_NOUNS)}|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:{_alt(_ZH_TRIP_NOUNS)})|'
+            r'第[一二三四五六七八九十\d]+天)')
 _ZH_PRONOUN = r'(?:你们|你|您|我们|我)(?:也|都)?'
 _ZH_BARE_SUBJECT = re.compile(
     rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*(?:是否)?)')

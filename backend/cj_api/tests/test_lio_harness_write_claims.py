@@ -1321,3 +1321,13 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('偏好和Day 2 ✅ 行程都已保存。', True, real_trip)
         self.check_claim('你的Day 2😊行程已保存。', True, real_trip)
 
+
+    def test_the_chinese_subject_nouns_are_an_explicit_pinned_list(self):
+        """The bare subject that may follow a condition is built from these nouns and a day label, nothing else."""
+        from cj_api.lio_harness import checks
+        self.assertEqual(checks._ZH_MEMORY_NOUNS, ('偏好', '记忆', '备忘', '备注'))
+        self.assertEqual(checks._ZH_TRIP_NOUNS, ('行程', '计划', '安排'))
+        self.assertEqual(checks._ZH_NOUNS, ('偏好', '记忆', '备忘', '备注', '行程', '计划', '安排'))
+        self.assertEqual(checks._ZH_NOUN, r'(?:偏好|记忆|备忘|备注|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:行程|计划|安排)|'
+                                          r'第[一二三四五六七八九十\d]+天)')
+        self.assertEqual(checks._ZH_PRONOUN, r'(?:你们|你|您|我们|我)(?:也|都)?')
