@@ -526,3 +526,10 @@ async function digestStep(series: number): Promise<string | null> {
     return null;
   }
 }
+
+/** Drops a generation's report so the next series step writes it again (JT 12-15: rewrite with corrected wording). */
+export async function clearDigest(id: string) {
+  const rows = await q(`update harness_reports set evidence = evidence - 'digest' - 'digestTry'
+    where id = $1 and status = 'focus50' and evidence ? 'digest' returning id`, [id]);
+  return rows.length === 1;
+}

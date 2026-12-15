@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { readFocus, readSeries, seriesOf } from '@/lib/focus';
-import { DIGEST_TRIES } from '@/lib/focus-digest';
+import { DIGEST_TIMEOUT_MS, DIGEST_TRIES } from '@/lib/focus-digest';
 import { SIZE } from '@/lib/focus-design';
 import { DigestCard } from '../../../digest-view';
 
-export default async function FocusReports({ searchParams }: { searchParams: Promise<{ series?: string }> }) {
-  const { series } = await searchParams;
+export default async function FocusReports({ searchParams }: { searchParams: Promise<{ series?: string; queued?: string; error?: string }> }) {
+  const { series, queued, error } = await searchParams;
   const current = await readFocus();
   const number = Number(series) > 0 ? Math.floor(Number(series)) : current ? seriesOf(current) : 1;
   const history = await readSeries(number);
@@ -25,9 +25,13 @@ export default async function FocusReports({ searchParams }: { searchParams: Pro
     </header>
     {waiting.length > 0 && <p className="small muted">等待写汇报：{waiting.map(step => {
       const tries = step.plan.digestTry?.tries ?? 0;
-      return `第 ${step.generation} 代${tries >= DIGEST_TRIES ? `（已试 ${tries} 次未成，不再自动重试）` : tries ? `（第 ${tries} 次未成，稍后重试）` : ''}`;
+      // An attempt younger than one model call (plus a minute) is still being written, not a failure.
+      const writing = !!step.plan.digestTry && Date.now() - Date.parse(step.plan.digestTry.started_at) < DIGEST_TIMEOUT_MS + 60_000;
+      return `第 ${step.generation} 代${writing ? '（正在写）' : tries >= DIGEST_TRIES ? `（已试 ${tries} 次未成，不再自动重试）` : tries ? `（第 ${tries} 次未成，稍后重试）` : ''}`;
     }).join('、')}。复测在跑时，会先补写最早缺的那份再接着跑题。</p>}
-    {!written.length && <p className="muted">这个系列还没有汇报。第 1 代跑完 50 题并排好第 2 代后会写第一份。</p>}
-    {written.map(step => <DigestCard key={step.generation} digest={step.plan.digest!} generation={step.generation} series={number} />)}
+    {queued && <p className="notice">已清掉这份汇报，复测的下一步会重新写，通常几分钟内出现。</p>}
+    {error === 'rewrite' && <p role="alert" className="notice bad">没找到这份汇报，可能已经在重写了。</p>}
+    {!written.length && !waiting.length && <p className="muted">这个系列还没有汇报。第 1 代跑完 50 题并排好第 2 代后会写第一份。</p>}
+    {written.map(step => <DigestCard key={step.generation} digest={step.plan.digest!} generation={step.generation} series={number} rewrite={step.plan.id} />)}
   </>;
 }

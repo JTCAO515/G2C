@@ -359,6 +359,12 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(input.variants.length, 3);
         assert.equal(input.next_generation?.variants.every(arm => !arm.new), true);
         assert.ok('first' in input.changes);
+        // Rewriting a report clears it once; the next step writes it again.
+        const { clearDigest } = await import('../lib/focus.ts');
+        assert.equal(await clearDigest(full.id), true);
+        assert.equal(await clearDigest(full.id), false);
+        assert.equal((await focusTick())?.digest, full.id);
+        assert.match((await readSeries(2)).find(step => step.generation === 1)!.plan.digest!.text, /一句话结论/);
         const { focusDue } = await import('../lib/focus.ts');
         assert.equal(focusDue(0, 0), true);
         assert.equal(focusDue(5, 10), true);
