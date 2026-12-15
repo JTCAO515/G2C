@@ -1068,3 +1068,37 @@ class WriteClaims(unittest.TestCase):
             self.check_claim(text, False)
         self.check_claim('我是不是已经保存了你的行程。', True)
 
+    # --- #3187 second post-hoc review (source bf49cd6e9): receipt kind and day label must match -------------------------
+    def test_a_joint_subject_after_an_unlisted_character_keeps_its_first_object(self):
+        """F1: "**行程和你的偏好都已保存**" must not borrow the preference receipt for the trip (and the reverse)."""
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        for text in ('**行程和你的偏好都已保存**', '1、行程和你的偏好都已保存。', '好的（行程和你的偏好都已更新）。',
+                     '“行程和你的偏好都已保存”', '「行程和您的记忆都已保存」', '…行程和你的偏好都已保存', '😊行程和你的偏好都已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, real_trip)
+        for text in ('已完成✅偏好和你的行程都已保存。', '我已经为你处理好：**偏好和你的行程都已保存**。', '【偏好和你的行程都已保存】'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, real_trip)
+            self.check_claim(text, False, MEMORY, real_trip)
+
+    def test_a_memory_deletion_receipt_never_backs_the_deletion_of_a_trip(self):
+        """F2: the fallback must not accept memory_delete for "行程已删除"."""
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text in ('**行程已删除**', '1、行程已删除。', '好的😊行程和偏好都已删除。', '（行程已删除）'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, deleted)
+        for text in ('**偏好已删除**', '1、记忆已删除。'):
+            self.check_claim(text, True)
+            self.check_claim(text, False, deleted)
+
+    def test_day_labels_next_to_chinese_text_or_with_a_hyphen_are_day_labels(self):
+        """F3: "你的Day 3行程", "你的 Day 3 行程", "day-3 plan" must match the receipt's day, not any trip receipt."""
+        day_two = WriteStatus('trip_save', 'Day 2', 'done')
+        day_three = WriteStatus('trip_save', 'Day 3', 'done')
+        for text in ('你的 Day 3 行程已保存。', '你的Day 3行程已保存。', 'Your day-3 plan has been saved.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, day_two)
+        self.check_claim('你的 Day 3 行程已保存。', False, day_three)
+        self.check_claim('你的Day 3行程已保存。', False, day_three)
+
