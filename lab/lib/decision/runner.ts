@@ -7,7 +7,6 @@
 //    the answer model gets that route's instruction, the Lab's stand-in for Lio's intake → answer/planning split).
 //    The same blind jury as the main loop scores all of them, so a decision model is judged by what it does to
 //    the answer, not only by its labels.
-import { focusOnly } from '../focus-gate';
 import type { ModelMessage } from 'ai';
 import cases from '../../data/decision-cases.json';
 import { runChecks, ruleRate, type QuestionChecks } from '../checks';
@@ -263,7 +262,6 @@ export type DecisionTick = { classified: number; rounds: string[]; skipped?: str
 
 export async function decisionTick(opts: { force?: boolean; classify?: number; rounds?: number } = {}): Promise<DecisionTick> {
   const report: DecisionTick = { classified: 0, rounds: [], errors: [] };
-  if (await focusOnly()) return { ...report, skipped: '50 题专测中' };
   if (fakeMode()) return { ...report, skipped: '假模型模式不跑意图决策实验：它只看真模型' };
   const settings = await decisionSettings();
   if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };

@@ -194,7 +194,8 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(await controlFocus('start', selectionKey(selected)), 'ok');
         const plan = (await readFocus())!;
         assert.equal(await controlFocus('start', selectionKey(selected)), 'changed');
-        assert.match(await harnessRun(await getSettings()) ?? '', /专测/);
+        // The series no longer holds the day: other experiments are not skipped for it.
+        assert.doesNotMatch(await harnessRun(await getSettings()) ?? '', /专测/);
         const report = await focusTick();
         assert.equal(report?.rounds.length, 1, JSON.stringify(report));
         const results = await observations((await readFocus())!);
@@ -279,6 +280,35 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.match((await focusTick())?.skipped ?? '', /暂停/);
         assert.equal(await controlFocus('stop', plan.id), 'ok');
         assert.equal(await focusTick(), null);
+        // A stopped series can be followed by the next one, with its own ids and a fresh first generation.
+        const again = await candidates();
+        assert.equal(again.length, 50);
+        assert.equal(await controlFocus('start', selectionKey(again)), 'ok');
+        const second = (await readFocus())!;
+        assert.equal(second.series, 2);
+        assert.equal(second.generation, 1);
+        assert.equal(second.id, 'focus50-fake-s2-1');
+        assert.equal(second.champion, null);
+        assert.equal((await readFocus(undefined, 1))?.id, plan.id);
+        assert.equal(await controlFocus('start', selectionKey(again)), 'changed');
+        // A full generation with no pooled verdict yet keeps all three arms, in their order, for generation 2.
+        await saveSettings({ paused: false });
+        await q("delete from rounds where id like 'extra-%'");
+        await q("delete from settings where key like 'rounds:refresh:%'");
+        const full = (await readFocus())!;
+        full.rounds = Array.from({ length: 50 }, (_, index) => 'missing-' + index);
+        await q('update harness_reports set evidence=$2::jsonb where id=$1', [full.id, JSON.stringify(full)]);
+        const evolved = await focusTick();
+        assert.equal(evolved?.evolved, 'focus50-fake-s2-2', JSON.stringify(evolved));
+        const next = (await readFocus())!;
+        assert.equal(next.series, 2);
+        assert.equal(next.generation, 2);
+        assert.deepEqual(next.arms.map(arm => arm.text), full.arms.map(arm => arm.text));
+        assert.ok(next.arms.every((arm, index) => arm.id !== full.arms[index].id));
+        const { focusDue } = await import('../lib/focus.ts');
+        assert.equal(focusDue(0, 0), true);
+        assert.equal(focusDue(5, 10), true);
+        assert.equal(focusDue(6, 10), false);
         assert.deepEqual(await one('select count(*) as n from questions'), before);
       } finally {
         await q('rollback');

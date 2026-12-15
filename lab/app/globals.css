@@ -285,6 +285,10 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .focus-history summary { font-size: 14px; cursor: pointer; }
 .focus-copy { white-space: pre-wrap; }
 .focus-history .card + .card { margin-top: 8px; }
+.focus-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; align-items: start; }
+.focus-compare > article { border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
+.focus-compare > article.lead { border-color: var(--accent); }
+.focus-compare .judge { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
 @media (max-width: 760px) {
   .focus-list, .focus-list tbody, .focus-list tr { display: block; }
   .focus-list thead { display: none; }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectSamples, summarize, nextArms, scenarioResults, FOCUS_ARMS, sameConstraints, type Observation } from '../lib/focus-design.ts';
+import { selectSamples, summarize, fallbackArms, scenarioResults, FOCUS_ARMS, sameConstraints, type Observation } from '../lib/focus-design.ts';
 
 const candidates = Array.from({ length: 80 }, (_, index) => ({
   id: 'q' + index, score: index < 40 ? 40 + index / 2 : index < 70 ? 70 : 90,
@@ -31,7 +31,15 @@ test('compare all four or none; preserve accuracy, high scores and red lines', (
   const results = summarize(samples, rows, FOCUS_ARMS);
   assert.equal(results.best, FOCUS_ARMS[0].title);
   assert.equal(results.results[0].gain, 6);
-  assert.equal(nextArms(samples, rows, FOCUS_ARMS, 1)[0].text, FOCUS_ARMS[0].text);
+  const fresh = fallbackArms(samples, rows, FOCUS_ARMS, 2, new Set());
+  assert.equal(fresh.length, 2);
+  assert.ok(fresh.every(arm => !FOCUS_ARMS.some(old => old.text === arm.text)));
+  // Accuracy, concrete and followup all sit at 2 of 4; accuracy is weighted up, so both its texts come first.
+  assert.deepEqual(fresh.map(arm => arm.title), ['事实边界', '事实边界 · 二']);
+  // Once tried, they are not offered again: the next largest loss (concrete) follows.
+  assert.equal(fallbackArms(samples, rows, FOCUS_ARMS, 2, new Set(fresh.map(arm => arm.text)))[0].title, '现场可用');
+  assert.notEqual(fallbackArms(samples, rows, FOCUS_ARMS, 1, new Set(fresh.map(arm => arm.text)))[0].text, fresh[0].text);
+  assert.deepEqual(fallbackArms(samples, rows, FOCUS_ARMS, 0, new Set()), []);
   assert.ok(scenarioResults(samples, rows, FOCUS_ARMS).every(topic => topic.lead === FOCUS_ARMS[0].title));
   const worse = structuredClone(rows);
   worse[1].marks[1].red = true;

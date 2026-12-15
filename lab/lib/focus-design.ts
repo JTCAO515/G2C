@@ -74,7 +74,7 @@ export function selectSamples(candidates: Candidate[]): Sample[] {
 export type Mark = { failed?: boolean; score: number | null; accuracy: number | null; red: boolean; injected: number; latency: number | null; dims: Record<string, number> };
 export type Observation = { interrupted?: boolean; question: string; round: string; marks: Mark[] };
 export function complete(row: Observation) {
-  return !row.interrupted && row.marks.length === FOCUS_ARMS.length + 1 && row.marks.every(mark => mark.score !== null && mark.accuracy !== null);
+  return !row.interrupted && row.marks.length > 1 && row.marks.every(mark => mark.score !== null && mark.accuracy !== null);
 }
 
 export function mean(values: number[]) {
@@ -120,25 +120,30 @@ const refinements: Record<string, [string, string, string]> = {
   followup: ['多轮衔接', 'If a single missing variable changes the advice, ask for just that variable after giving useful guidance now.', 'Carry forward destination, time, party and budget. Do not pivot to an unrelated activity.'],
 };
 
-export function nextArms(samples: Sample[], rows: Observation[], arms: Arm[], generation: number): Arm[] {
-  const summary = summarize(samples, rows, arms);
-  const champion = arms.find(arm => arm.title === summary.best);
-  const source = champion ? arms.indexOf(champion) + 1 : 0;
+/** Preset instructions for empty challenger slots, aimed at the dimensions the weak and routine questions lose most on;
+ * never one the series has already tried. */
+export function fallbackArms(samples: Sample[], rows: Observation[], arms: Arm[], count: number, used: Set<string>): Arm[] {
+  if (count <= 0) return [];
   const weak = new Set(samples.filter(sample => sample.band !== '高分').map(sample => sample.id));
-  const marks = rows.filter(row => weak.has(row.question) && complete(row)).map(row => row.marks[source]);
-  const deficits = Object.keys(refinements).map(metric => {
-    const values = marks.map(mark => mark.dims[metric]);
-    return { metric, gap: (4 - (mean(values) ?? 4)) * (metric === 'accuracy' ? 1.35 : 1) };
-  }).sort((left, right) => right.gap - left.gap);
-  const anchor = champion ?? (arms[0].title === 'A · 上代优胜' ? arms[0] : FOCUS_ARMS[2]);
-  const selected = deficits.slice(0, 2).map(({ metric }, index) => {
+  const marks = rows.filter(row => weak.has(row.question) && complete(row)).flatMap(row => row.marks);
+  const order = Object.keys(refinements).map(metric => ({
+    metric, gap: (4 - (mean(marks.map(mark => mark.dims[metric]).filter(value => value !== undefined)) ?? 4)) * (metric === 'accuracy' ? 1.35 : 1),
+  })).sort((left, right) => right.gap - left.gap);
+  const taken = new Set([...used, ...arms.map(arm => arm.text.trim())]);
+  const picked: Arm[] = [];
+  for (const { metric } of order) {
     const [label, first, second] = refinements[metric];
-    const addition = (generation + index) % 2 ? first : second;
-    const instruction = anchor.text.includes(addition) ? (addition === first ? second : first) : addition;
     const seed = ['accuracy', 'task'].includes(metric) ? calibration : structure;
-    return { title: (index ? 'C' : 'B') + ' · ' + label, text: seed + ' ' + instruction };
-  });
-  return [{ title: champion || anchor === arms[0] ? 'A · 上代优胜' : 'A · 组合对照', text: anchor.text, keywords: anchor.keywords }, ...selected];
+    for (const addition of [first, second]) {
+      const text = seed + ' ' + addition;
+      if (picked.length < count && !taken.has(text)) {
+        picked.push({ title: label + (addition === second ? ' · 二' : ''), text, reason: '预设指引：弱题和常用题在「' + label + '」失分最多' });
+        taken.add(text);
+      }
+    }
+  }
+  for (const arm of FOCUS_ARMS) if (picked.length < count && !taken.has(arm.text.trim())) picked.push({ ...arm }) && taken.add(arm.text.trim());
+  return picked;
 }
 
 export function wording(sample: Sample) {

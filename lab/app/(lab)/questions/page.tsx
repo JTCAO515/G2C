@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ROUND_SOURCES, SCENARIOS } from '@/lib/config';
 import { LATEST_ANSWERS } from '@/lib/score-review';
 import { QUESTION_EVIDENCE } from '@/lib/question-evidence';
-import { focusOnly } from '@/lib/focus-gate';
 import { roundMode } from '@/lib/models';
 import { q } from '@/lib/db';
 import { BUILTIN_BATCHES } from '@/lib/question-import';
@@ -18,8 +17,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
   const mode = roundMode();
   const showAll = show === 'all' || imported !== undefined;
   const order = sort === 'weak' ? 'latest.score asc nulls last' : 'latest.created_at desc nulls last';
-  const [exclusive, rows, batches] = await Promise.all([
-    focusOnly(),
+  const [rows, batches] = await Promise.all([
     q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null; tags: string[] | null; batch: string | null }>(
       `${LATEST_ANSWERS} select q.id, q.source, q.author, q.locale, q.scenario, q.turns, q.status, q.created_at, q.why, q.reference_answer, q.tags, q.batch,
          latest.score as avg_score, coalesce(latest.replies, 0) as runs
@@ -54,7 +52,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         <div><button type="submit">筛选题库</button></div>
       </form>
 
-      {exclusive ? <p><Link href="/focus">50 题专测中，暂停出题与导入 →</Link></p> : <details open={!!error || !!import_error || imported !== undefined}>
+      <details open={!!error || !!import_error || imported !== undefined}>
       <summary>人工出题与批量导入</summary>
       <form action={addQuestion} className="card grid" style={{ gap: 10 }}>
         <b>人工出题</b>
@@ -132,7 +130,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         </details>
       </div>
 
-      </details>}
+      </details>
 
       <div className="actions" style={{ marginTop: 20 }}>
         {batch && <Link href="/questions" className="button" style={{ borderColor: 'var(--text)' }}>题集：{batch} ✕</Link>}
@@ -140,7 +138,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           <Link key={k} href={`/questions?${showAll ? 'show=all&' : ''}source=${k}${sort ? `&sort=${sort}` : ''}`} className="button" style={source === k ? { borderColor: 'var(--text)' } : undefined}>{v}</Link>
         ))}
         <Link href={`/questions?${showAll ? 'show=all&' : ''}source=${source}&sort=${sort === 'weak' ? '' : 'weak'}`} className="button">{sort === 'weak' ? '按时间排' : '现役得分最低的在前'}</Link>
-        {!exclusive && <form action={generateNow}><button type="submit">让模型现在出 5 道题</button></form>}
+        <form action={generateNow}><button type="submit">让模型现在出 5 道题</button></form>
       </div>
 
       {!rows.length && <p>没有匹配的题目。<Link href="/questions?show=all">查看全部题库（含未回答）</Link></p>}
