@@ -170,7 +170,10 @@ LIO_SWITCHES=frozenset({
     # #2735 F3-c: the new chain's model may call convert_currency (ECB euro reference rates, registered exit
     # tool.currency.1, no cost; cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays
     # off. The worker must be able to reach www.ecb.europa.eu before it is turned on (read back first).
-    'CJ_LIO_HARNESS_CURRENCY'})
+    'CJ_LIO_HARNESS_CURRENCY',
+    # #2991: a fixed-lead turn also carries a `local_help` card (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
+    # Registered only: absent stays off. C9 reads the three Hong Kong env files for the key before it is turned on.
+    'CJ_LIO_HARNESS_LOCAL_HELP_CARD'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.

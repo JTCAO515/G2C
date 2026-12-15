@@ -256,6 +256,12 @@ class WireTest(unittest.TestCase):
     def test_a_long_original_is_left_out_so_the_effect_fits(self):
         longest = []
         for kind in cards.KINDS.values():
+            # #2991 (stop 6, coordinator 12-15): `local_help` is left out here. It only appears alone on a fixed-lead turn
+            # (the limit stays 4, no other card travels with it; test_lio_harness_local_help checks that, and that its
+            # longest card is written and read back whole), so it is never one of five cards. The other four are
+            # compared exactly as before.
+            if kind.key == 'local_help':
+                continue
             values = {}
             for field in kind.fields:
                 if field.rule == 'lines':
@@ -272,7 +278,7 @@ class WireTest(unittest.TestCase):
         value = cards.effect(longest)
         self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
         shown = cards.wire(value)
-        self.assertEqual([card['kind'] for card in shown['cards']], list(cards.KINDS))
+        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key != 'local_help'])
         self.assertNotIn('original', shown['cards'][0])
         short = cards.wire(cards.effect((ShowCard('ask', '您好', 'g', '好' * 200),)))
         self.assertEqual(short['cards'][0]['original'], '好' * 200)  # kept while it fits

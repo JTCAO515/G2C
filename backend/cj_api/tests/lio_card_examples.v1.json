@@ -107,6 +107,35 @@
      "往东走 5 分钟"
     ]
    }
+  },
+  {
+   "id": "local-help-fire",
+   "card": {
+    "kind": "local_help",
+    "channels": [
+     "着火、燃气泄漏、地震、被困等需要救援的情况，请立即拨打 119（消防救援）；有人受伤，同时拨打 120 叫救护车。"
+    ],
+    "numbers": [
+     "119",
+     "120"
+    ]
+   }
+  },
+  {
+   "id": "local-help-english-two",
+   "card": {
+    "kind": "local_help",
+    "channels": [
+     "For a fire, a gas leak, an earthquake, being trapped or any other situation needing rescue, call 119 (fire and rescue) now. If anyone is hurt, also call 120 for an ambulance.",
+     "If you are being forced to shop, keep your receipts, messages, photos and videos as evidence and complain to the local culture and tourism authority through the national tourism service hotline of the Ministry of Culture and Tourism, 12301. If you are threatened, not allowed to leave or your documents are being held, call 110 now."
+    ],
+    "numbers": [
+     "119",
+     "120",
+     "12301",
+     "110"
+    ]
+   }
   }
  ],
  "invalid": [
@@ -496,6 +525,56 @@
     "published_on": "2026/11/25"
    },
    "code": "card:date:published_on"
+  },
+  {
+   "id": "local-help-missing-numbers",
+   "card": {
+    "kind": "local_help",
+    "channels": [
+     "着火、燃气泄漏、地震、被困等需要救援的情况，请立即拨打 119（消防救援）；有人受伤，同时拨打 120 叫救护车。"
+    ]
+   },
+   "code": "card:missing:numbers"
+  },
+  {
+   "id": "local-help-empty-channels",
+   "card": {
+    "kind": "local_help",
+    "channels": [],
+    "numbers": [
+     "119"
+    ]
+   },
+   "code": "card:count:channels"
+  },
+  {
+   "id": "local-help-not-reviewed",
+   "card": {
+    "kind": "local_help",
+    "channels": [
+     "请拨打 119"
+    ],
+    "numbers": [
+     "119"
+    ]
+   },
+   "code": "card:not_reviewed:channels",
+   "code_only": true
+  },
+  {
+   "id": "local-help-number-not-in-text",
+   "card": {
+    "kind": "local_help",
+    "channels": [
+     "着火、燃气泄漏、地震、被困等需要救援的情况，请立即拨打 119（消防救援）；有人受伤，同时拨打 120 叫救护车。"
+    ],
+    "numbers": [
+     "119",
+     "999"
+    ]
+   },
+   "code": "card:number_not_in_text:numbers",
+   "code_only": true
   }
  ]
 }

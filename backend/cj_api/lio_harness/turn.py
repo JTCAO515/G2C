@@ -88,6 +88,13 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else noticed
+    # #2991: the turn that leads with reviewed sentences also carries them, and the numbers in them, as one local_help card.
+    # Only a fixed lead (not a notice), only on a host that draws cards; the other turns carry none.
+    from .local_help import local_help, show_card
+    from .switch import local_help_card_enabled
+    help_show = tuple(card for card in (show_card(local_help(channel, gate, lead, request.locale))
+                                        if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
+                      if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
     context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead))
     trace.update(
@@ -110,7 +117,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
                                       checks=[trace_entry(result) for result in results]))
         if not problems:
-            text, show = draft.text, ()
+            text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
@@ -121,7 +128,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             trace['outcome'] = 'conservative'
             if lead and channel == 'fixed':
                 # A fixed lead already is the reviewed answer; nothing is added to it.
-                reply = compose('', lead=lead, cards=cards, conservative=True)
+                reply = compose('', lead=lead, cards=cards, conservative=True, show=help_show, trace=trace)
                 trace['conservative_tier'] = 'fixed'
                 break
 

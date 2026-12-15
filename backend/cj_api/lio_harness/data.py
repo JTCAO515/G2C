@@ -257,6 +257,15 @@ class ShowCard:
 
 
 @dataclass(frozen=True)
+class HelpShow:
+    """The local_help card (#2991): the reviewed sentences of a fixed lead word for word, and the numbers they hold.
+    Made only by `local_help.show_card`, only for a fixed-lead turn; cards.py checks both against the reviewed lines."""
+    kind: str  # 'local_help'
+    channels: tuple
+    numbers: tuple
+
+
+@dataclass(frozen=True)
 class Reply:
     text: str
     sources: tuple = ()  # Source
