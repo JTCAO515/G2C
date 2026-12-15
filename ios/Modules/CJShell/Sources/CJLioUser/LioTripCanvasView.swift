@@ -112,7 +112,8 @@ struct LioTripCanvasView: View {
     @State private var mode: Mode = .timeline
     @State private var editing: LioTripCanvas.Point?
     @State private var adding: LioTripCanvasModel.StopDraft?
-    @State private var addedID: String?
+    @State private var editingTime: LioTripCanvasModel.TimeDraft?
+    @State private var scrollTarget: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var wish = ""
     /// The id of the row or card a drag is over, for its outline.
@@ -132,18 +133,29 @@ struct LioTripCanvasView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            content.sheet(item: $adding, onDismiss: {
-                if let addedID {
-                    proxy.scrollTo(addedID, anchor: .center)
-                    self.addedID = nil
+            content
+                .sheet(item: $adding, onDismiss: { revealChange(proxy) }) { draft in
+                    LioTripCanvasAddStopSheet(language: language, draft: draft) { name, time in
+                        let result = model.addStop(draft, name: name, time: time)
+                        if result == .added { scrollTarget = draft.id }
+                        return result
+                    }
                 }
-            }) { draft in
-                LioTripCanvasAddStopSheet(language: language, draft: draft) { name, time in
-                    let result = model.addStop(draft, name: name, time: time)
-                    if result == .added { addedID = draft.id }
-                    return result
+                .sheet(item: $editingTime, onDismiss: { revealChange(proxy) }) { draft in
+                    LioTripCanvasTimeSheet(language: language, draft: draft) { time in
+                        let result = model.saveTime(time, for: draft)
+                        if result == .saved { scrollTarget = draft.point.id }
+                        return result
+                    }
+                    .onDisappear { model.endTimeEdit(draft) }
                 }
-            }
+        }
+    }
+
+    private func revealChange(_ proxy: ScrollViewProxy) {
+        if let scrollTarget {
+            proxy.scrollTo(scrollTarget, anchor: .center)
+            self.scrollTarget = nil
         }
     }
 
@@ -431,21 +443,59 @@ struct LioTripCanvasView: View {
         case wishlist(Int)
     }
 
+    /// The existing time stays readable on its own. The adjacent pencil also gives VoiceOver a named action.
+    private func timeControl(_ point: LioTripCanvas.Point) -> some View {
+        let title = point.time ?? language.text("Add time", "添加时段")
+        let name = point.name(language)
+        func open() { editingTime = model.timeDraft(for: point.id) }
+        return HStack(spacing: 0) {
+            Text(title)
+                .font(.subheadline.weight(.medium).monospacedDigit())
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
+            Button(action: open) {
+                Image(systemName: point.time == nil ? "plus.circle" : "pencil")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(language.text("Edit time for \(name)", "修改\(name)的时段"))
+            .accessibilityValue(title)
+            .accessibilityIdentifier("lio.trip-canvas.time.\(point.id)")
+        }
+        .foregroundStyle(LioTheme.vermilion)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: open)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func redesignedPoint(_ point: LioTripCanvas.Point, editable: Bool, arrived: Bool) -> some View {
+        // The shared presentation draws its own clock. Omit that copy only while this row has a time control.
+        var display = point
+        if editable { display.time = nil }
+        return LioTripCanvasPointPresentation(point: display, language: language,
+                                              thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: arrived)
+    }
+
     private func pointRow(_ point: LioTripCanvas.Point, position: Position) -> some View {
         let stamp = activePassport.flatMap { _ -> LioTripCanvasStamp? in
             guard case .day(let day, _) = position else { return nil }
             return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
         }
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
+        let editable = if case .day = position { model.canEditStops } else { false }
         // #2694: the redesigned row centres against its menu button, so a one-line row leaves no gap under the name.
         return HStack(alignment: hasRedesignRows ? .center : .top, spacing: LioTheme.Spacing.sm) {
             if hasRedesignRows {
-                LioTripCanvasPointPresentation(point: point, language: language,
-                                               thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
+                VStack(alignment: .leading, spacing: 0) {
+                    if editable { timeControl(point) }
+                    redesignedPoint(point, editable: editable, arrived: hasArrived)
+                }
             } else {
                 if !typeSize.isAccessibilitySize { thumbnail(point) }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    if let time = point.time {
+                    if editable {
+                        timeControl(point)
+                    } else if let time = point.time {
                         Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
                     }
                     if hasArrived {
@@ -669,6 +719,97 @@ private extension View {
                     .accessibilityHidden(true)
             }
         }
+    }
+}
+
+private struct LioTripCanvasTimeSheet: View {
+    let language: LioLanguage
+    let draft: LioTripCanvasModel.TimeDraft
+    let save: (String) -> LioTripCanvasModel.TimeResult
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var enteringTime: Bool
+    @AccessibilityFocusState private var readingProblem: Bool
+    @State private var time: String
+    @State private var problem: String?
+    @State private var saved = false
+
+    init(language: LioLanguage, draft: LioTripCanvasModel.TimeDraft,
+         save: @escaping (String) -> LioTripCanvasModel.TimeResult) {
+        self.language = language
+        self.draft = draft
+        self.save = save
+        _time = State(initialValue: draft.point.time ?? "")
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField(language.text("Time or part of day", "时间或时段"), text: $time, axis: .vertical)
+                        .focused($enteringTime)
+                        .lineLimit(1...3)
+                        .accessibilityIdentifier("lio.trip-canvas.time.field")
+                    if let problem {
+                        HStack(alignment: .firstTextBaseline) {
+                            Image(systemName: "exclamationmark.triangle").accessibilityHidden(true)
+                            Text(problem)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("lio.trip-canvas.time.problem")
+                                .accessibilityFocused($readingProblem)
+                        }
+                    }
+                    Button(language.text("Clear time", "清空时段")) {
+                        time = ""
+                        problem = nil
+                        enteringTime = true
+                    }
+                    .disabled(time.isEmpty)
+                    .accessibilityIdentifier("lio.trip-canvas.time.clear")
+                } header: {
+                    Text(draft.point.name(language)).textCase(nil)
+                } footer: {
+                    Text(language.text("For example, 09:30 or afternoon.", "例如 09:30 或下午。"))
+                }
+                .lioRow()
+            }
+            .lioPage()
+            .navigationTitle(language.text("Edit time", "修改时段"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Cancel", "取消")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(language.text("Save", "保存"), action: submit)
+                        .disabled(saved)
+                        .accessibilityIdentifier("lio.trip-canvas.time.save")
+                }
+            }
+            .onAppear { enteringTime = true }
+            .onChange(of: time) { problem = nil }
+        }
+        .interactiveDismissDisabled(time != (draft.point.time ?? ""))
+    }
+
+    private func submit() {
+        guard !saved else { return }
+        switch save(time) {
+        case .saved, .unchanged:
+            saved = true
+            dismiss()
+            return
+        case .tooLong:
+            let limit = LioTripCanvas.maximumTimeLength
+            problem = language.text("Use up to \(limit) characters.", "时段最多 \(limit) 个字符。")
+        case .unavailable:
+            problem = language.text("This trip is no longer available.", "这趟行程暂时无法使用。")
+        case .changed:
+            problem = language.text("The trip changed. Check the stop before editing again.", "行程有变化，请核对地点后重新修改。")
+        case .notSaved:
+            problem = language.text("Could not save on this phone. Your text is still here.", "未能保存到本机，已保留输入内容。")
+        }
+        enteringTime = false
+        readingProblem = true
     }
 }
 
