@@ -20,7 +20,7 @@ question about something else qualifies; anything that could touch the plan stay
 import os
 import re
 
-from .lio_practical_question import _LANDMARKS
+from .lio_practical_question import _LANDMARKS, _named
 
 SWITCH = 'CJ_LIO_PLANNING_CONSULT_ANSWER'
 
@@ -112,12 +112,105 @@ _PAYMENT_CHOICE = re.compile(
 _CLAUSE_END = re.compile(r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))')
 _GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:：]', re.I)
 
+# Bind the proposed change to the traveller's action within one clause.
+# A timetable change or a time condition on admission is not a visit edit.
+_EN_OBJECT = r'(?:(?!(?:in|for|with(?:out)?|at|on|by|before|after)\b)[\w-]+ ){1,4}'
+_HOURS_ANCHOR = r'(?:开门|关门|开馆|闭馆|开放)[之以]?[前后]'
+_VISIT_EDIT = re.compile(
+    rf'改\s*去|改在{_HOURS_ANCHOR}|(?:改在|调到|推后).{{0,24}}(?:去|参观|到达|入园)|'
+    rf'{_HOURS_ANCHOR}(?:[半一二两三四五六七八九十\d]+(?:个?小时|分钟))?'
+    r'(?:再|就|才)?(?:过去|去|到达?|参观|入园)(?:可以|行不行|行|好)?[吗呢吧]?$|'
+    rf'\b(?:can|could|should|may) i (?:visit (?:{_EN_OBJECT})?|(?:arrive|depart|go|come|leave) )'
+    r'(?:just |(?:an?|one|two|\d+) (?:hours?|minutes?) )?(?:before|after) (?:opening|closing)(?: time)?$', re.I)
+_JOIN = re.compile(r'\b(?:and|or|but|then)\b|另外|并且|以及', re.I)
+
+# Parse complete service questions, not isolated words such as "direct",
+# "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
+_ZH_MODE = r'(?:地铁|公交车?|高铁|火车|大巴|缆车|索道)'
+_EN_MODE = r'(?:metro|subway|bus|train|flight|cable car)'
+_LINE = rf'(?:坐|乘坐?)?{_ZH_MODE}'
+# A conjunction by itself does not split a factual question. Only a complete
+# request to go somewhere or take a mode of transport needs its own veto.
+_TRAVEL_ACTION = re.compile(
+    rf'(?:能不能|能|可否|可以|需要|要|是否)(?:改|换)?(?:(?:乘坐?|坐|搭){_ZH_MODE}|打车)[吗呢]?|'
+    rf'(?:can|could|may|should) i (?:take|ride|travel by|go by) (?:a |the )?(?:{_EN_MODE}|taxi|plane)', re.I)
+# Paying and carrying describe the ride. "Use" and "take" can introduce
+# another ride, so require their object to identify payment or baggage.
+_RIDE_CONDITION = re.compile(
+    r'(?:(?:can|could|may) i )?(?:(?:pay (?:by|in|with|using)|bring|carry) [\w -]{1,64}|'
+    rf'use (?:my |a |the )?{_EN_PAYMENT}|take (?:my |a |the )?(?:luggage|bags?|baggage|suitcases?))|'
+    r'(?:is|does|will|can|has) it [\w -]{1,64}', re.I)
+_DESTINATION = re.compile(
+    r'(?:能不能|能|可否|可以|需要|要|是否)去([\u4e00-\u9fff]{1,16}?)[吗呢]?|'
+    r"(?:can|could|may|should) i go to ([\w '-]{1,64})", re.I)
+_SUBSTITUTION = re.compile(
+    r"(?:should|can|could|may) i (do|visit|go to|see) ([\w '-]{1,64}) in place of [\w '-]{1,64}", re.I)
+_VENUE = re.compile(r'(?:景点|景区|公园|博物馆|餐厅|\b(?:museum|park|zoo|restaurant|attraction))$', re.I)
+
+
+def _changes_visit(part):
+    actions = [action.strip() for action in _JOIN.split(part)]
+    for index, action in enumerate(actions):
+        if _VISIT_EDIT.search(action):
+            return True
+        # A leading ride can share a subject with a fare or access condition.
+        # Require evidence in each continuation; a new ride is its own request.
+        if len(actions) > 1 and _TRAVEL_ACTION.fullmatch(action):
+            if index or not all(_RIDE_CONDITION.fullmatch(tail) and _FACT_TOPIC.search(tail) for tail in actions[1:]):
+                return True
+        # The old destination can be an unfamiliar name or include a date.
+        # Only "see" needs venue evidence to distinguish a display preference.
+        replacement = _SUBSTITUTION.fullmatch(action)
+        if replacement:
+            verb, chosen = replacement.groups()
+            if verb.casefold() != 'see' or _named(chosen) or _VENUE.search(chosen):
+                return True
+        target = _DESTINATION.fullmatch(action) if len(actions) > 1 else None
+        if target and all(_named(name) or _VENUE.search(name) for name in target.groups() if name):
+            return True
+    return False
+
+
+_SERVICE_QUERY = re.compile(
+    rf'(?:{_LINE}(?:(?:到|去)(?P<stop>[\u4e00-\u9fff]{{1,16}}?))?|'
+    rf'(?:去|到)(?P<target>[\u4e00-\u9fff]{{1,16}}?)(?:{_LINE})?)'
+    r'(?:(?:需不需要|要不要|用不用|是否需要)(?:换乘|转车|转乘)|'
+    r'(?:需要|要|得)?(?:换乘|转车|转乘)[吗呢]|'
+    r'(?:是否|可以|能|能不能)?直达(?P<end>[\u4e00-\u9fff]{0,16})[吗呢])|'
+    rf'(?:(?:does|can) (?:the )?{_EN_MODE} (?:go|run) (?:direct(?:ly)?|straight|nonstop)|'
+    rf'is (?:the )?{_EN_MODE} (?:direct|nonstop)|'
+    rf'is there (?:a )?(?:direct )?{_EN_MODE}(?: route)?|'
+    rf"(?:what is|what's) the {_EN_MODE} (?:schedule|route))"
+    r"(?: to (?P<destination>[\w '-]{1,64}))?|"
+    rf'(?:do i need to (?:transfer|change (?:trains|buses))|is a transfer required)(?: on the {_EN_MODE})?|'
+    r'(?P<place>[\u4e00-\u9fff]{2,16}?)的?路线怎么走|'
+    r'(?P<venue>[\u4e00-\u9fff]{2,16})?几点(?:开门|关门|开馆|闭馆)', re.I)
+
+# Price and payment nouns can make otherwise ambiguous modifiers factual
+# ("extra" modifies a charge; "change" acts on money, not the itinerary).
+_COST_QUERY = re.compile(
+    rf'(?:门票|车票|{_ZH_MODE}票)(?:可以|能)(?:改)?在(?:线|网|手机)上(?:买|订|购买)吗|'
+    rf'(?:门票|票价|车票|打车|{_ZH_MODE})(?:具体|到底|大概)?(?:要)?多少钱|'
+    rf'(?:(?:is there|do i pay) (?:an? )?)?extra (?:charge|fee|cost)(?: for (?:the )?(?:luggage|tickets?|{_EN_MODE}))?|'
+    rf'do i need {_EN_PAYMENT} (?:instead of|or) {_EN_PAYMENT}|'
+    r'(?:where can i|can i|how do i) (?:change|exchange) (?:money|cash|currency)(?: at the (?:airport|station|bank))?',
+    re.I)
+
+
+def _service_question(part):
+    for clause in re.split(r'\band\b', part, flags=re.I):
+        match = _SERVICE_QUERY.fullmatch(clause.strip())
+        if not match:
+            return False
+        for place in match.groups():
+            if place and not _named(place) and place.casefold().removeprefix('the ') not in ('机场', 'airport'):
+                return False
+    return True
+
 
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
-        return False
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):
         return False
     # A fact question cannot qualify a neighbouring edit, even if intake missed its source.
@@ -127,6 +220,14 @@ def plain_fact_question(text):
     if named_topic:
         question = question[prefix.end():]
     clauses = [part.strip() for part in _CLAUSE_END.split(question) if part.strip()]
+    if any(_changes_visit(part) for part in clauses):
+        return False
+    # Only a whole turn of complete service/price questions qualifies for the
+    # exception. A recognised connection cannot vouch for a neighbouring clause.
+    if clauses and all(_service_question(part) or _COST_QUERY.fullmatch(part) for part in clauses):
+        return True
+    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
+        return False
     if len(clauses) == 2 and _PAYMENT_QUESTION.fullmatch(clauses[0]) and _PAYMENT_CHOICE.fullmatch(clauses[1]):
         return True
     # Only a complete question may follow a detached landmark. Otherwise the

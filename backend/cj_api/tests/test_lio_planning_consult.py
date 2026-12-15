@@ -258,6 +258,102 @@ class PlanningConsult(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertTrue(plain_fact_question(text))
 
+    def test_a_proposed_visit_time_is_not_an_opening_hours_question(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for place in ('故宫', '外滩', '当地美术馆'):
+            for separator in ('', '，', ', ', '：', '。', '？', '\n'):
+                for when in ('闭馆前一小时', '开门后半小时', '明天上午十点'):
+                    edit = place + separator + '能改在' + when + '去吗？'
+                    with self.subTest(edit=edit):
+                        self.assertFalse(plain_fact_question(edit))
+                        self.assertFalse(plain_fact_question('门票多少钱？' + edit))
+                        self.assertFalse(plain_fact_question(edit + '地铁要换乘吗？'))
+        for text in ('门票多少钱能改在周二去故宫吗？', '地铁要换乘吗，能改坐地铁吗？',
+                     '故宫，闭馆前半小时去可以吗？', '地铁改在明早直达机场吗？',
+                     'Does the metro go directly to the airport and can I take the bus?',
+                     'Can I visit before closing? Is there a train to Beijing?',
+                     'Is there a bus route to the Great Wall then dinner?',
+                     'Can I change money at the airport, four days?', 'Extra time at the zoo, is it open?'):
+            with self.subTest(text=text):
+                self.assertFalse(plain_fact_question(text))
+
+    def test_connection_and_visit_questions_in_both_intakes(self):
+        for first, city, locale, edits, facts in (
+                ('去北京玩三天', '北京', 'zh',
+                 ('故宫，能改在闭馆前一小时去吗？', '故宫，能改在闭馆前一小时吗？', '地铁要换乘吗？能改在开门后去吗？',
+                  '故宫几点开门？能改乘公交吗？',
+                  '地铁要换乘吗？晚饭改去这家餐厅行吗？', '晚饭改去这家餐厅行吗？地铁要换乘吗？',
+                  '地铁要换乘吗，能改去免费景点吗？', '晚饭改去这家餐厅行吗？', '门票多少钱？晚饭改去这家餐厅行吗？',
+                  '地铁要换乘吗？明天免费景点行吗？', '门票多少钱以及能坐地铁吗？',
+                  '高铁票多少钱以及能去免费景点吗？', '故宫闭馆前一小时去行吗？'),
+                 ('故宫，周一开门吗？', '地铁要换乘吗？', '坐地铁去机场需要换乘吗？', '高铁能直达北京吗？',
+                  '故宫门票能改在网上买吗？', '车票可以改在手机上买吗？',
+                  '地铁要换乘吗？门票具体多少钱？', '长城的路线怎么走？', '明天去机场要多久？',
+                  '故宫几点开门，怎么去？', '下午去需要预约吗？', '熊猫基地还有多少门票？',
+                  '故宫的开放时间改了吗？', '故宫的开放时间改在几点？', '明天的高铁票改签要多少钱？',
+                  '故宫几点开门以及需要带学生证吗？', '故宫几点开门以及需要带护照吗？',
+                  '故宫的开门时间调到几点了？', '地铁末班车时间推后了吗？',
+                  '故宫几点开门以及需要换纸质票吗？', '地铁要换乘吗？故宫几点开门？')),
+                ('Beijing for three days', 'Beijing', 'en',
+                 ('The Forbidden City: can I visit an hour before closing?',
+                  'Does the metro run directly to the airport, can I come after opening?',
+                  'Can I change money at the airport and can I switch to the bus?',
+                  'Does the metro go directly to the airport? Should I do the free museum in place of the zoo?',
+                  'Should I do the free museum in place of the zoo? Does the metro go directly to the airport?',
+                  'Does the metro go directly to the airport? Should I do the free museum?',
+                  'How much are tickets and can I take the bus?',
+                  'Can I see the free museum in place of the zoo?',
+                  'Can I visit the Forbidden City before closing?', 'Can I arrive just before closing?',
+                  'Is the museum open and can I go to the free zoo?',
+                  'Can I visit the free museum in place of the temple?',
+                  'Should I do the free museum in place of the zoo tomorrow?',
+                  'Can I take the bus and visit the free museum?',
+                  'Can I take the bus and take the free tram?',
+                  'Can I take the bus and pay by card then visit a free museum?',
+                  'Can I take the bus and pay by card and can I take a taxi?'),
+                 ('Does the metro go directly to the airport?', 'Do I need to change trains?',
+                  'Does the train go straight to Beijing and do I need to transfer?',
+                  'Is there a bus route to the Great Wall?', "What's the train schedule to Xi'an?",
+                  'Can I change money at the airport?', 'Is there an extra fee for the cable car?',
+                  'Do I need cash instead of Alipay?', 'Is it open and how late?',
+                  'How much is the ticket and can I get it online?',
+                  'Can I leave luggage at the station before check-in?',
+                  'Is the museum open and can I go inside with a stroller?',
+                  'Is the museum open and can I take photos?', 'Is it open and can I take my stroller inside?',
+                  'Can I use Alipay in place of cash?', 'Do I need cash in place of Alipay?',
+                  'Where can I see the menu? Can I use cash in place of Alipay?',
+                  'Can I see the menu in English in place of Chinese?',
+                  'Can I visit the museum for free on Sunday morning?',
+                  'Is the museum open and can I ride my wheelchair inside?',
+                  'Can I visit the museum for free before closing?',
+                  'Can I leave luggage before opening?',
+                  'Can I visit the museum and use cash in place of Alipay?',
+                  'Can I see prices in RMB in place of dollars?',
+                  'Is the station open and can I travel by train with a bike?',
+                  'Can I take the bus and pay by card?', 'Can I take a taxi and pay in cash?',
+                  'Can I take the bus and bring my luggage?', 'Can I take the metro or is it closed for repairs?',
+                  'Can I visit without a reservation before closing?', 'Can I pay by card on the bus?',
+                  'Can I take the metro and pay with a foreign card?',
+                  'Can I take the bus and bring a folded stroller?', 'Can I take the train and pay by card on board?',
+                  'Is the metro closed for repairs?'))):
+            stored = preview(first, city, locale)
+            # The Worker fixture relabels the first turn prior-0 when the second arrives.
+            stored['resolved_city_source_message_id'] = 'prior-0'
+            stored['authority_source_message_ids'] = ['prior-0']
+            for intent in ('consult', 'plan'):
+                for text in edits + facts:
+                    with self.subTest(intent=intent, text=text), \
+                            patch('cj_api.lio_planning_consult.planning_consult_enabled', return_value=True), \
+                            self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                        saved, events, _, result, _ = followup(first, stored, text, locale, intent=intent)
+                        direct = text in facts
+                        self.assertEqual(saved, [])
+                        self.assertEqual(result is None, direct)
+                        state = context(events)
+                        self.assertEqual('national-message' in state.get('nonplanning_message_ids', []), direct)
+                        self.assertEqual(dict(state, nonplanning_message_ids=None), dict(stored, nonplanning_message_ids=None))
+                        self.assertEqual(any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output), direct)
+
     def test_on_a_plane_is_no_plan(self):
         os.environ[SWITCH] = '1'
         first, city = 'Chengdu for three days', 'Chengdu'
