@@ -122,6 +122,8 @@ def check(api, headers, cid, kw):
             )
         else:
             assert (error['outcome'], error['recovery']) == ('failed', 'do_not_retry')
+        if expected == 403:
+            assert error['code'] == 'ACCESS_DENIED' and error['category'] == 'access'
         if expected == 409:
             assert error['code'] == 'TRIP_CONFLICT' and error['category'] == 'conflict'
 
@@ -161,6 +163,51 @@ def check(api, headers, cid, kw):
     first = send('POST', 200, body=raw)
     assert json.loads(first)['request'] == req and json.loads(first)['status'] == 'pending'
     after_prepare = count()
+    # Cross-type reuse must conflict only for an authorized original, never by global ID.
+    choice = stop.REQUEST['replacement']
+    matched = packed(dict(req, replacement=choice))
+    fresh = packed(dict(req, request_id='prep-unused', replacement=choice))
+    stop.decode(matched)
+    with patch.object(
+        stop_store, 'prepare_stop', side_effect=AssertionError('no matched publication')
+    ) as publish:
+        send('POST', 409, body=matched)
+        send('POST', 403, body=fresh)
+        with patch.object(
+            stop_store, '_original', side_effect=AssertionError('no foreign lookup')
+        ) as lookup:
+            send('POST', 403, body=matched, auth=outside)
+            send('POST', 403, body=fresh, auth=outside)
+            send('POST', 401, body=matched, auth={})
+            send('POST', 400, body=packed(dict(req, replacement=dict(choice, text='invalid'))))
+            with patch.object(
+                checker,
+                'check',
+                return_value=AdmissionDecision(AdmissionStatus.UNKNOWN, AdmissionReason.FACTS_UNKNOWN),
+            ):
+                send('POST', 503, body=matched)
+            lookup.assert_not_called()
+        with patch.object(stop_store, '_stored', side_effect=Conflict('unverified lookup')):
+            send('POST', 503, body=matched)
+        # Lose the holder after reading the owner's pending review but before
+        # the serialized-return guard. Even the presence of a conflict is private.
+        read_original = stop_store.stop_preparation
+        extra = kw['lio_rich_undo_sources']
+
+        def revoke_after_read(*args):
+            review = read_original(*args)
+            assert review == first
+            extra.memory_holder = None
+            return review
+
+        with patch.object(extra, 'memory_holder', extra.memory_holder):
+            with patch.object(stop_store, 'stop_preparation', revoke_after_read):
+                send('POST', 503, body=matched)
+                assert extra.memory_holder is None
+        publish.assert_not_called()
+    assert send('GET', 200, '?request_id=prep-unused') is None
+    assert send('GET', 200, original) == first and count() == after_prepare
+    print('PASS protected matched conflict only for own original, new selection refused, no publication')
     client = reopen()
     with patch.object(stop_store, '_publish', side_effect=AssertionError('no republish')):
         assert first == send('GET', 200, original) == send('POST', 200, body=raw)
