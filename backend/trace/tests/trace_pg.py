@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import threading
+import time
 from types import SimpleNamespace
 
 import psycopg
@@ -52,6 +54,62 @@ class Sink(cj_trace.PgSink):
 
 def binding(scope, run):
     return SimpleNamespace(scope=scope, run_id=run, conversation_id=CHAT[scope], message_id='msg-' + run)
+
+
+def check_erasure_floor(owner, runtime, sink):
+    """#2731: a row of a RUN that began before a memory erasure action is dropped, also when the erasure is racing."""
+    turn = binding(ALICE, 'run-a2')
+    digest = sha256(ALICE.encode()).hexdigest()
+
+    def stored(name):
+        with owner() as conn:
+            return conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND name=%s',
+                                (ALICE, name)).fetchone()[0]
+
+    def fence(conn, epoch):
+        reference = sha256(f'trace-2731-{epoch}'.encode()).hexdigest()
+        conn.execute("INSERT INTO cj_memory_erasure_fence(scope_digest,kind,reference_sha256,original_input_sha256,"
+                     "operation_id,item_version,scope_epoch) VALUES(%s,'action',%s,%s,%s,2,%s)",
+                     (digest, reference, reference, f'trace-2731-op-{epoch}', epoch))
+
+    def note(name, floor):
+        if floor is None:
+            cj_trace.recorder._FLOORS.pop(turn.run_id, None)
+        else:
+            cj_trace.run_floor(turn, floor)
+        cj_trace.record(turn, 'note', name, input={})
+
+    with owner() as conn:
+        conn.execute('INSERT INTO cj_memory_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (ALICE,))
+    sink.drain()
+    before = sink.stale
+    note('ef.none', 0)
+    sink.drain()
+    assert stored('ef.none') == 1 and sink.stale == before                      # nothing erased yet
+    with owner() as conn:
+        fence(conn, 2)
+    note('ef.old', 1)
+    note('ef.same', 2)
+    note('ef.plain', None)                                                       # no floor noted: as before
+    sink.drain()
+    assert (stored('ef.old'), stored('ef.same'), stored('ef.plain')) == (0, 1, 1) and sink.stale == before + 1
+    # The erasure is still running when the late row is written: the writer waits for it, then sees the new epoch.
+    with owner() as holder:
+        holder.autocommit = False
+        holder.execute('SELECT 1 FROM cj_memory_scope WHERE scope=%s FOR UPDATE', (ALICE,))
+        note('ef.race', 2)
+        writer = threading.Thread(target=sink.drain)
+        writer.start()
+        time.sleep(1.0)
+        assert writer.is_alive(), 'the guarded write did not wait for the erasure'
+        fence(holder, 3)
+        holder.commit()
+    writer.join(15)
+    assert not writer.is_alive() and stored('ef.race') == 0 and sink.stale == before + 2
+    note('ef.new', 3)                                                            # a RUN that began after it
+    sink.drain()
+    assert stored('ef.new') == 1 and sink.stale == before + 2
+    print('PASS rows of a RUN older than a memory erasure are dropped, also while the erasure runs; newer RUNs write')
 
 
 def check_turn_usage(owner, runtime, sink):
@@ -334,6 +392,7 @@ def main(config, conninfo):
     assert sink.failed == 1
     cj_trace.record(binding(ALICE, 'run-a2'), 'note', 'harness.context', input={})
     sink.drain()
+    check_erasure_floor(owner, runtime, sink)
     check_turn_usage(owner, runtime, sink)
     check_attempt_ids(owner, runtime, sink)
     migrations = migrate.load()
