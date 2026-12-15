@@ -31,7 +31,7 @@ import migrate
 import pg_suites
 
 
-def turn(database, subject, host_scope):
+def turn(database, subject, host_scope, ensure=True):
     if host_scope:
         owner = scope_for(ISSUER, subject)
         database.provision(owner)
@@ -48,10 +48,10 @@ def turn(database, subject, host_scope):
     repo = Repository(connect, trip_scope_for(owner), confirm=JourneyConfirm(local_confirmation),
                       structured=True, calendar=True, rich=True)
     store = JourneyStore(repo)
-    journey = store.ensure()
+    journey = store.ensure() if ensure else None
     engine = JourneyOps(store, key=b'synthetic-trip-save-pg-test-key-00001')
     request = TurnRequest('run-1', owner, 'message-1', '保存', 'zh', date(2026, 12, 12))
-    return TripSavePort(request, engine, n=1, handles_as_of=journey.created_at)
+    return TripSavePort(request, engine, n=1, handles_as_of=journey.created_at if journey else None)
 
 
 def wish(port, text):
@@ -239,6 +239,32 @@ def replay(database, host_scope):
     print('PASS partial acceptance and explicit undo: replay reads the receipt without restoring undone edits')
 
 
+def first_turn(database, host_scope):
+    """#2644: a traveler with no journey. The first travel turn gets an undated one (origin auto) with no
+    Trip; the Trip itself exists only after the traveler accepts the proposal."""
+    port = turn(database, 'm4-synthetic-demo-w0204', host_scope, ensure=False)
+    engine = port.journey
+    assert engine.store.read_snapshot() is None
+    create = dict(op='create_trip', title='北京一日', days=[dict(theme='故宫', area='东城')], items=[dict(day=1, text='故宫')],
+                  lodging=dict(area='东城', recommendations=[
+                      dict(place=dict(state='unconfirmed', amap_id=None, name_zh=n, name_en=n, name_en_source=None,
+                                      coordinate=None, coordinate_role=None, address=None, source=None))
+                      for n in ('酒店甲', '酒店乙')]))
+    plan = write_action(port.request, 'trip_save', '', 'trip:plan', dict(ops=[create]))
+    assert perform(port, plan).state == 'proposed'
+    snapshot = engine.store.read_snapshot()
+    assert snapshot.journey.origin == 'auto' and snapshot.trip is None, snapshot
+    assert len(snapshot.proposals) == 1
+    assert perform(port, plan).state == 'proposed'   # the same turn again: no second journey or proposal
+    assert len(engine.store.read_snapshot().proposals) == 1
+    with engine.repository.transaction() as cur:
+        cur.execute('SELECT count(*) FROM cj_journey')
+        assert cur.fetchone() == (1,)
+    app_accept(port, plan)
+    assert engine.store.read_snapshot().trip.version == 1
+    print('PASS first travel turn: auto journey without a Trip, saved only after the App accepts')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--host-scope', action='store_true')
@@ -254,6 +280,7 @@ def main():
             database = LocalDatabase(conninfo)
             exercise(database, args.host_scope)
             replay(database, args.host_scope)
+            first_turn(database, args.host_scope)
 
 
 if __name__ == '__main__':
