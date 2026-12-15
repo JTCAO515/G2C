@@ -81,6 +81,19 @@ class Definitions(unittest.TestCase):
                 self.assertIn(problem, result.content)
                 self.assertIn('convert_currency({"amount": "100"', result.content)
 
+    def test_off_the_unknown_tool_answer_never_names_the_optional_tool(self):
+        from types import SimpleNamespace
+        from cj_api.lio_harness import loop
+        route, state = SimpleNamespace(intent=intents.GENERAL), SimpleNamespace(city=None)
+        for name in ('bogus', tools.CURRENCY):
+            with switched(None):
+                text = loop.gated(ToolCall('c', name, '{}'), route, state)
+                self.assertEqual(text, loop.NO_SUCH_TOOL.format(name=name, tools=', '.join(tools.NAMES)))
+                self.assertNotIn(tools.CURRENCY, text.split('tools for this question are:')[1])
+        with switched('1'):
+            self.assertIsNone(loop.gated(ToolCall('c', tools.CURRENCY, '{}'), route, state))
+            self.assertIn(tools.CURRENCY, loop.gated(ToolCall('c', 'bogus', '{}'), route, state))
+
     def test_the_tool_does_not_need_a_city(self):
         self.assertNotIn(tools.CURRENCY, tools.CITY_TOOLS)
 
@@ -160,7 +173,12 @@ class ThroughTheHarness(unittest.TestCase):
             with self.subTest(value=value):
                 worker, _ = self.ask({}, enabled=value)
                 self.assertEqual([op for _, op, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
-                self.assertIn('is not available right now', worker.operations[1][2].messages[-1]['content'])
+                self.assertIn('There is no tool called "convert_currency"', worker.operations[1][2].messages[-1]['content'])
+                from cj_api import lio_harness_tools
+                with switched(value):   # the host refuses it too, should a call ever get past the loop
+                    refused = lio_harness_tools.call(tools.CURRENCY, ASK, ToolContext(SimpleNamespace(), city=None))
+                self.assertFalse(refused.ok)
+                self.assertIn('is not available right now', refused.content)
 
     def test_a_bad_call_never_reaches_the_exit(self):
         worker, _ = self.ask({}, arguments=dict(ASK, amount='1,000'))
@@ -226,6 +244,7 @@ class Exit(unittest.TestCase):
             first = self.run_exit('op-1')
             second = self.run_exit('op-2', arguments=dict(amount='5', from_currency='CNY', to_currency='JPY'))
         self.assertEqual(self.reads, ['sent'])
+        self.assertEqual([r['receipt']['supplier_read'] for r in self.budget.inspect()], [True, False])
         self.assertEqual((first['status'], first['converted'], first['rate_date']), ('ok', '720.00', '2026-12-12'))
         self.assertEqual(second['converted'], '105.82')
         rows = self.budget.inspect()

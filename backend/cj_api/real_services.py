@@ -1011,7 +1011,7 @@ class RealTools:
                 try:
                     with _external_timing('currency',operation,admitted) as checked:
                         now=datetime.now(currency_tools.ECB_ZONE);window=currency_tools.rate_window(now)
-                        held=self._ecb_cache.get(window)
+                        held=held_before=self._ecb_cache.get(window)
                         if checked() is not True:raise BudgetUnknown('original live tool authority invalid')
                         # Original accounting admission has committed. Connect outside the first RUN/MESSAGE fence.
                         yield ''
@@ -1027,17 +1027,18 @@ class RealTools:
                             held=(snapshot,hashlib.sha256(result).hexdigest())
                             self._ecb_cache.clear();self._ecb_cache[window]=held
                         snapshot,source_sha=held
+                        cached=held_before is not None
                         data=currency_tools.convert(snapshot,query,retrieved_at=datetime.now(timezone.utc).isoformat())
                         raw=canonical(data)
                     metadata.update(endpoint=ECB_URL,region='EU',response_sha256=hashlib.sha256(raw).hexdigest(),
-                                    source_sha256=source_sha,result_status=data['status'],actual_cost_cny='0')
+                                    source_sha256=source_sha,supplier_read=not cached,result_status=data['status'],actual_cost_cny='0')
                     budget.finish(operation.command.attempt_id,metadata)
                     if self.tool_evidence is not None:
                         if admitted() is not True:
                             raise BudgetUnknown('original tool authority changed before evidence capture')
                         self.tool_evidence.record(operation,'currency',raw,metadata)
                     yield raw.decode('utf8')
-                except (FactFailure,TimeoutError,OSError,UnicodeError,ValueError,currency_tools.PluginError):
+                except (FactFailure,TimeoutError,OSError,UnicodeError,ValueError,ArithmeticError,currency_tools.PluginError):
                     raise BudgetUnknown('original external tool outcome unknown') from None
             return invoke
         return InvocationInput(original,None,bind,_receipt(metadata))
@@ -1113,7 +1114,8 @@ class RealTools:
                         if name=='place':
                             if result.state=='rejected':
                                 # Refused by the transport's own checks before any connection (credentials_expired,
-                                # request_binding_invalid, request_deadline_expired, transport_configuration_invalid,
+                                # request_binding_invalid, request_time_invalid, request_deadline_expired,
+                                # credentialed_request_bytes_limit, transport_configuration_invalid,
                                 # original_source_guard_required): nothing was sent, so nothing was billed (#2905).
                                 # A definite failure, not an unknown outcome: the RUN reserve is released and the
                                 # reason code, never the request or the key, is logged for the operator.
