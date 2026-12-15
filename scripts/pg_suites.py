@@ -538,6 +538,16 @@ def group_memory_decision():
 GROUPS.update(memory_decision=group_memory_decision)
 
 
+def group_lio_trip_save():
+    # #2690: the Lio TripSavePort on real runtime PG (default scope: first travel turn creates the journey, nothing is
+    # saved before the App accepts, replay and a malformed call create no journey). The script builds its own cluster.
+    # `--host-scope` is a deliberate must-fail probe and is not registered.
+    return script('backend/cj_api/tests/lio_trip_save_pg.py')
+
+
+GROUPS.update(lio_trip_save=group_lio_trip_save)
+
+
 def group_background_v3():
     return script('backend/run/tests/probe_background_v3.py')
 

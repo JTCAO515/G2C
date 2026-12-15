@@ -179,3 +179,18 @@ class TripSaveTests(unittest.TestCase):
         self.journey.query.return_value = None
         self.port.submit(bad)
         self.journey.store.ensure.assert_not_called()
+
+
+class PgSuiteRegistration(unittest.TestCase):
+    def test_the_real_pg_checks_of_trip_save_are_a_registered_suite(self):
+        """lio_trip_save_pg.py was only reachable by hand; CI runs the groups of scripts/pg_suites.py."""
+        import sys
+        from pathlib import Path
+        scripts = str(Path(__file__).resolve().parents[3] / 'scripts')
+        sys.path.insert(0, scripts)
+        try:
+            import pg_suites
+        finally:
+            sys.path.remove(scripts)
+        self.assertIn('lio_trip_save', pg_suites.GROUPS)
+        self.assertTrue((Path(pg_suites.ROOT) / 'backend/cj_api/tests/lio_trip_save_pg.py').exists())
