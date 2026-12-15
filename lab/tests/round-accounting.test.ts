@@ -123,8 +123,10 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.deepEqual(result.errors, []);
         assert.equal(result.rounds.length, 1);
         assert.equal((await dailyWindow()).used, 1);
-        await saveSettings({ dailyRounds: 200 });
         assert.match((await tick()).skipped ?? '', /用完/);
+        // JT 12-15: raising the setting after a refresh takes effect at once; the refresh no longer pins today's number.
+        await saveSettings({ dailyRounds: 200 });
+        assert.doesNotMatch((await tick()).skipped ?? '', /用完/);
       } finally {
         beforeQuery = undefined;
         await q('rollback');
@@ -287,8 +289,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         await q(`insert into rounds (id,question_id,status,data_mode) select 'extra-'||seq,'old','done','fake' from generate_series(1,200) seq`);
         await saveSettings({ dailyRounds: 200 });
         assert.equal(await refreshToday(day, 200),'done');
-        assert.equal(focusBudget(await dailyWindow(),2000).remaining,0);
-        await saveSettings({ dailyRounds: 2000 });
+        assert.equal(focusBudget(await dailyWindow(),200).remaining,0);
         assert.equal(await controlFocus('resume', plan.id), 'ok');
         assert.match((await focusTick())?.skipped ?? '', /额度/);
         assert.deepEqual(await q('select model,calls from usage order by model'),usage);
@@ -306,6 +307,9 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
           'select turn_calls from answers where round_id = $1', [burst!.rounds[0]]);
         assert.equal(timed.length, 4);
         assert.ok(timed.every(row => row.turn_calls.every(call => Date.parse(call.started_at) <= Date.parse(call.finished_at))));
+        // JT 12-15: no hidden cap above the configured daily rounds, and a refresh does not pin today's old number.
+        await saveSettings({ dailyRounds: 2000 });
+        assert.ok(focusBudget(await dailyWindow(), 2000).remaining > 1000);
         assert.equal(await saveShare(0.5), true);
         assert.equal(await exclusiveFocus(), false);
         usage.splice(0, usage.length, ...await q('select model,calls from usage order by model'));
@@ -341,6 +345,20 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(next.generation, 2);
         assert.deepEqual(next.arms.map(arm => arm.text), full.arms.map(arm => arm.text));
         assert.ok(next.arms.every((arm, index) => arm.id !== full.arms[index].id));
+        // The next step writes the plain-language report on generation 1 (once), before playing generation 2.
+        const reported = await focusTick();
+        assert.equal(reported?.digest, full.id, JSON.stringify(reported));
+        assert.equal(reported?.rounds.length, 0);
+        const { readSeries } = await import('../lib/focus.ts');
+        const written = (await readSeries(2)).find(step => step.generation === 1)!.plan;
+        assert.match(written.digest!.text, /一句话结论/);
+        assert.equal(written.digestTry, undefined);
+        assert.equal((await readFocus())!.digest, undefined);
+        const { digestInput } = await import('../lib/focus-digest.ts');
+        const input = digestInput(await readSeries(2), 1);
+        assert.equal(input.variants.length, 3);
+        assert.equal(input.next_generation?.variants.every(arm => !arm.new), true);
+        assert.ok('first' in input.changes);
         const { focusDue } = await import('../lib/focus.ts');
         assert.equal(focusDue(0, 0), true);
         assert.equal(focusDue(5, 10), true);

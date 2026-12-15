@@ -302,3 +302,7 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
   .focus-list td:nth-child(5)::before { content: 'B'; }
   .focus-list td:nth-child(6)::before { content: 'C'; }
 }
+.digest { line-height: 1.7; max-width: 52rem; }
+.digest h3 { font-size: 1.02rem; margin: 14px 0 4px; }
+.digest p, .digest ul, .digest ol { margin: 4px 0; }
+.digest ul, .digest ol { padding-left: 1.3rem; }

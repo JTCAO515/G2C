@@ -296,7 +296,7 @@ export async function updateSettings(form: FormData) {
   };
   const current = await getSettings();
   await saveSettings({
-    dailyRounds: num('dailyRounds', 0, 2000, current.dailyRounds),
+    dailyRounds: num('dailyRounds', 0, 20000, current.dailyRounds),
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
     liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
