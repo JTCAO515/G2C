@@ -483,6 +483,73 @@ class PlanningConsult(unittest.TestCase):
                      'Can I visit the free Machine Museum in place of the zoo?'):
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_and_then_is_one_connective_and_payment_forms_keep_their_alternatives(self):
+        """#2807 post-review of #3222: "and then" left an empty clause, and "or by card" / "on board" lost their parts.
+        Every ride joined by any connective to a payment or baggage condition answers, as it did before #3222; the
+        same connectives with another journey or a visit stay in the plan."""
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        rides = ('take the bus', 'take the metro', 'take the subway', 'take the train', 'take a taxi')
+        joins = (' and ', ' and then ', ' then ', ' or ')
+        conditions = ('pay cash', 'pay by card', 'pay with cash', 'pay with my phone', 'pay in cash', 'pay by cash',
+                      'pay with alipay', 'pay with wechat', 'use alipay', 'use cash', 'use my card', 'bring luggage',
+                      'bring my luggage', 'take my luggage', 'take luggage',
+                      'pay the fare in cash', 'pay on board', 'pay with my phone or cash', 'pay in cash or by card',
+                      'pay for the ticket with cash', 'pay by card or cash', 'pay with a foreign card',
+                      'pay for my ticket on board', 'pay the fare with my phone')
+        missed = [f'Can I {ride}{join}{condition}?' for ride, join, condition in itertools.product(rides, joins, conditions)
+                  if not plain_fact_question(f'Can I {ride}{join}{condition}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and then take a taxi?', 'Can I take the bus and then take the metro?',
+                     'Can I take the bus and then go to the zoo?', 'Can I take the bus and then visit the zoo?',
+                     'Can I take the bus then pay a visit to the zoo?', 'Can I take the bus and then pay a visit?',
+                     'Can I take the bus and then pay for the train?', 'Can I take a taxi and then pay for the metro?',
+                     'Can I take the bus but then pay the guide?', 'Can I take the bus and then pay the hotel?',
+                     'Can I take the bus and then move the zoo to Day 2?',
+                     'Can I take the bus and then skip the Great Wall?',
+                     'Can I take the bus and then pay with cash and skip the zoo?',
+                     'Can I take the bus and then pay with my phone or visit the zoo?',
+                     'Can I take the bus or pay in cash or visit a museum in place of the zoo?'):
+            self.assertFalse(plain_fact_question(text), text)
+
+    def test_paying_the_driver_or_at_a_place_and_still_are_part_of_the_ride_question(self):
+        """Review of the fix: who or where the fare is paid, and "and still" as a connective."""
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        rides = ('take the bus', 'take the metro', 'take a taxi')
+        joins = (' and ', ' and then ', ' and still ', ' but ', ' or ')
+        conditions = ('pay the driver in cash', 'pay the driver by card', 'pay when I get off', 'pay on the bus',
+                      'pay at the gate', 'pay upon arrival', 'pay the driver on board', 'pay at the station by card')
+        missed = [f'Can I {r}{j}{c}?' for r, j, c in itertools.product(rides, joins, conditions)
+                  if not plain_fact_question(f'Can I {r}{j}{c}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and still pay a visit to the zoo?', 'Can I take the bus and also visit the zoo?',
+                     'Can I take the bus and still take a taxi?', 'Can I take the bus and pay the driver then visit the zoo?',
+                     'Can I take the bus and pay the guide at the gate?'):
+            self.assertFalse(plain_fact_question(text), text)
+
+    def test_visa_when_i_get_off_and_but_still_are_part_of_the_ride_question(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for text in ('Can I take a taxi and pay with Visa?', 'Can I take a taxi and pay in cash when I get off?',
+                     'Can I take the bus but still pay cash?', 'Can I take the bus or should I pay cash?',
+                     'Can I take the metro but still bring my luggage?'):
+            self.assertTrue(plain_fact_question(text), text)
+        for text in ('Can I take the bus but still visit the zoo?', 'Can I take the bus or should I visit the zoo?',
+                     'Can I take the bus or can I take a taxi?', 'Can I take the bus but still take a taxi?'):
+            self.assertFalse(plain_fact_question(text), text)
+
+    def test_more_ways_to_pay_are_part_of_the_ride_question(self):
+        import itertools
+        from cj_api.lio_planning_consult import plain_fact_question
+        conditions = ('use Visa', 'use my Visa', 'use apple pay', 'use a transit card', 'use my bank card', 'use a foreign card',
+                      'use my foreign card', 'use a foreign credit card', 'pay in RMB', 'pay in yuan', 'pay with coins',
+                      'pay with a 100 yuan note', 'pay for two people', 'pay for my kids')
+        missed = [f'Can I {r}{j}{c}?' for r, j, c in itertools.product(('take the bus', 'take a taxi'), (' and ', ' and then ', ' or '), conditions)
+                  if not plain_fact_question(f'Can I {r}{j}{c}?')]
+        self.assertEqual(missed, [])
+        for text in ('Can I take the bus and pay for my friend to visit the zoo?', 'Can I take the bus and pay for the train?'):
+            self.assertFalse(plain_fact_question(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()

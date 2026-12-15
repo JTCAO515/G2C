@@ -158,7 +158,7 @@ _ZH_ADJ = r'(?:(?:最新|新增|更新后|修改后|新)的?)?'
 # A noun may carry a short descriptor ("喝茶偏好"). Several subjects may share one verb ("偏好和行程都已保存").
 _ZH_ONE = (rf'(?:你的|您的)?(?:{_ZH_ADJ}(?:{_ZH_TRIP}|{_ZH_MEMORY})|'
            rf'{_ZH_DAY}(?:[和及、]{_ZH_DAY})*(?:的?{_ZH_ADJ}{_ZH_TRIP})?|'
-           rf'[\u4e00-\u9fff]{{1,4}}{_ZH_MEMORY})')
+           rf'[\u4e00-\u9fff]{{1,6}}{_ZH_MEMORY})')
 _ZH_SUBJECT = rf'{_ZH_ONE}(?:[和及与、]{_ZH_ONE})*'
 _ZH_PASSIVE = rf'{_ZH_SUBJECT}[也都]?(?:我?已经?(?:被我?)?|被我?(?:已经?)?)'
 
@@ -186,9 +186,10 @@ _EN_DET = r'(?:your|the)\s+'
 # Words that describe the object ("your new Day 2 plan", "the updated itinerary") never end the subject, even when
 # they look like a write verb. At most two, so a real predicate is not swallowed.
 _EN_ADJ = r'(?:(?:new|newly|updated|revised|changed|edited|latest|current|whole|full|final|existing|old|previous|saved|stored)\s+){0,2}'
-_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN})'
+_EN_YOUR_PLAN = rf'your\s+{_EN_ADJ}(?:schedules?|routes?)\b'  # "the metro schedule has been updated" is not ours
+_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN}|{_EN_YOUR_PLAN})'
 _EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
-_EN_MEMBER = rf'(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})'
+_EN_MEMBER = rf'(?:(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})|{_EN_YOUR_PLAN})'
 _NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
 _EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
                 r'[^,.!?;:&—]){1,40}(?<!\s))?')
@@ -238,7 +239,7 @@ _EXAMPLE = re.compile(r'\b(?:sentence|phrase)\s+(?:“[^”]+”|"[^"]+")\s+is (
 # the trip is context. Joint objects ("trip and preferences") need both receipts.
 _DESTINATION = re.compile(_EN_INTO + r'|(?:加到|加进|加入|保存到)', _I)
 _CONTEXT = re.compile(r'\bfor\b', _I)
-_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b{_EN_TRIP})|'
+_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b{_EN_TRIP}|\b(?:schedules?|routes?)\b)|'
                      rf'(?P<memory>{_ZH_MEMORY}|\b{_EN_MEMORY})', _I)
 
 # Separators limit the scope of a question, denial or bare object. Finding a
@@ -259,6 +260,19 @@ _NON_ASSERTION = re.compile(r'没有|没能|尚未|未曾|不曾|无需|准备|�
 _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 
 
+# After "for", a coordinated phrase that names a plan of its own is a second object even without "your"/"the": a plan
+# with a day label ("a new Day 2 plan", "a plan for Day 2"), one pointed at ("this itinerary", "tomorrow's plan",
+# "Monday's plan"), or a new/revised plan. "a trip to the market" and "a plan B" stay context.
+_PLAN_NOUN = r'(?:plans?|itinerar(?:y|ies)|trips?|schedules?|routes?)\b'
+_ATTACHED_PLAN = re.compile(
+    rf"(?:(?:this|that|these|those|its|their|his|her|our|my|tomorrow's|today's|(?:the )?next day's|(?:mon|tues|wednes|thurs|fri|satur|sun)day's)\s+"
+    rf"(?:[\w'-]+\s+){{0,3}}?(?:{_EN_DAY}\s+)?{_PLAN_NOUN}|"
+    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,3}}?{_EN_DAY}\s+{_PLAN_NOUN}|"
+    rf'(?:an?\s+)?{_PLAN_NOUN}\s+for\s+(?:{_EN_DAY}|tomorrow|today|the (?:next|following) day)|'
+    rf"(?:an?\s+)?(?:[\w'-]+\s+){{0,2}}?(?:(?:first|second|third|fourth|next|following)[- ]day|day[- ](?:one|two|three|four|five|\d+))\s+{_PLAN_NOUN}|"
+    rf"the\s+(?:[\w'-]+\s+){{0,2}}?(?:schedules?|itinerar(?:y|ies))\b|"
+    rf"an?\s+(?:(?:brand\s+)?(?:new|revised|updated|modified|changed|different|fresh|latest|full|complete|detailed|whole|reworked)\s+)+{_PLAN_NOUN}|"
+    r'an?\s+(?:[\w-]+\s+){0,2}?(?:itinerar(?:y|ies)|schedules?)\b)', _I)
 _ATTRIBUTIVE = re.compile(r'\b(?:your|the|my|a|an)\s+(?:(?:previously|newly|new|latest|recently)\s+)*$', _I)
 
 
@@ -268,9 +282,15 @@ def _split_context(target):
     context = _CONTEXT.search(target)
     if not context:
         return target, ''
-    parts = re.split(_EN_JOIN, target[context.end():], flags=_I)
-    # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject.
-    later = [part for part in parts[1:] if re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I)]
+    parts = re.split(rf'{_EN_JOIN}|\s+(?:together\s+with|along\s+with|with)\s+', target[context.end():], flags=_I)
+    # Only a part that opens like a subject is one; "preference for tea and lazy days" is one subject. A part that is
+    # plainly a plan or itinerary of its own ("a new Day 2 plan", "this itinerary", "tomorrow's plan") is never context.
+    later = []
+    for part in parts[1:]:
+        attached = _ATTACHED_PLAN.match(part.strip())
+        if attached or re.match(rf'\s*(?:{_EN_DET}|{_EN_MEMBER})', part, _I):
+            # "this schedule" / "the schedule": name what it is, so the receipt check sees a trip.
+            later.append(part if _OBJECT.search(part) or not attached else f'{part} plan')
     return target[:context.start()], ' '.join(later)
 
 
@@ -339,6 +359,11 @@ def _write_targets(first, rest, action):
             yield part[verb.start():end], action
 
 
+_OPENER = re.compile(r"\s*(?:(?:ok(?:ay)?|alright|great|done|thanks|thank you|all set|perfect|sure|yes|yeah|good|got it|cool|"
+                     r"awesome|nice|excellent|right|sure thing|will do|absolutely|certainly|of course|sounds good|no problem|no worries|understood|"
+                     r"here you go|there you go|hi|hello|hey|well|so)[!.]?\s*,\s*)+", _I)
+
+
 def _joined_prefix(sentence, start):
     """The subject words before a passive claim that the pattern did not reach: 'Your preference for tea and your
     old Day 2 plan are saved' may match only from 'Day 2 plan'. Reach back over a coordination ('and', ',') up to the
@@ -364,6 +389,10 @@ def _joined_prefix(sentence, start):
     if finite and (not relative or re.fullmatch(r'looks?|sounds?|seems?', finite[0], _I)):
         return ''
     if len(prefix) <= 160 and re.search(rf'{_EN_JOIN}(?:[\w-]+\s+){{0,6}}$', prefix, _I):
+        # A plain opener ("OK, ", "Great, ", "No problem, ") names no object and joins nothing. Any other words
+        # ("Your schedule, ", "Everything, ") may be an object the word lists do not know, so they stay in scope.
+        if _OPENER.fullmatch(prefix):
+            return ''
         return prefix
     return ''
 
@@ -373,24 +402,180 @@ def _joined_prefix(sentence, start):
 # A hedge is a condition, concession, guess or denial word standing DIRECTLY before the subject ("如果你的偏好", "请确认偏好",
 # "我猜偏好"). Words that merely sit inside a descriptor or an object ("不是很辣的偏好", "好像很辣的偏好", "只要清淡的偏好",
 # "把你不是很辣的偏好") are not followed by the subject, so they never hide a claim.
-_ZH_HEDGE = re.compile(
-    r'(?:如果|要是|假如|假设|倘若|万一|只要|若|除非|一旦|等|并非|并不是|不是|不确定|即使|哪怕|就算|也许|或许|大概|说不定|可能|应该|'
-    r'不要以为|别以为|以为|我猜|好像|未必|确认|还没|没有?|未|能否|是否)'
-    r'(?:你的|您的)?(?:确认)?(?=偏好|行程|记忆|备忘|计划|安排|第)')
+# --- The only things that excuse a completed-write claim -------------------------------------------------------------
+# A claim is excused when, and only when, its lead-in (the words between the previous completed-write word and the claim)
+# is nothing but the closed lists below. Every word is spelled out; an unlisted word, symbol or connective anywhere in
+# the lead-in leaves the claim standing. Adding a word means changing the test that pins these lists.
+_ZH_CONNECTIVES = ('那么', '那就', '那', '不过', '所以', '可是', '而且', '其实', '我想', '我觉得', '我认为', '但是', '但', '就',
+                   '还', '嗯', '另外', '同时', '当然', '最好', '好的', '对了')
+_ZH_CONDITIONS = ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非', '并不是', '不确定',
+                  '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定', '可能', '应该', '不要以为', '别以为', '以为', '我猜',
+                  '好像', '未必', '还没', '没有', '没', '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾',
+                  '不曾')
+_ZH_REQUEST_WORDS = ('请', '麻烦', '劳烦', '需要', '必须', '应当', '应该', '记得', '务必', '自行', '要', '得', '点击')
+_ZH_REQUEST_HELPERS = ('', '你', '您')
+_ZH_REQUEST_ADVERBS = ('', '再', '先', '务必', '自行')
+_ZH_YOU_CAN = ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得')
+_ZH_SUBJECT_LEADS = ('', '你的', '您的')
+_EN_CONNECTIVES = ('and', 'but', 'so', 'then', 'well', 'ok', 'okay')
+_EN_CONDITIONS = ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'make sure', 'make sure that', 'please make sure',
+                  'please make sure that')
+_EN_REQUEST_FRAMES = ('please', 'can you', 'could you', 'would you', 'kindly')
+_EN_REQUEST_VERBS = ('confirm', 'check', 'verify')
+_EN_REQUEST_LINKS = ('', 'that', 'whether', 'if')
+_EN_UNCERTAIN_FRAMES = ('i am not sure', 'i am unsure', 'i do not know', 'i dont know', 'i cannot tell', 'i cannot confirm',
+                        'i could not confirm', 'not sure', 'unsure', 'let me know')
+_EN_UNCERTAIN_LINKS = ('if', 'whether', 'once', 'when')
+# The whole lead-in (lower-cased, spaces collapsed) must equal one of these, spelled out. No "modal + verb" rule, no
+# regex: yet, see, know and every modal-led assertion are absent on purpose.
+_EN_LEAD_INS = tuple(sorted({
+    ' '.join(part for part in (connective, body) if part)
+    for connective in ('',) + _EN_CONNECTIVES
+    for body in set(_EN_CONDITIONS) | {
+        ' '.join(part for part in (frame, verb, link) if part)
+        for frame in _EN_REQUEST_FRAMES for verb in _EN_REQUEST_VERBS for link in _EN_REQUEST_LINKS} | {
+        f'{frame} {link}' for frame in _EN_UNCERTAIN_FRAMES for link in _EN_UNCERTAIN_LINKS}}))
+
+
+def _alt(words):
+    return '|'.join(re.escape(word) for word in sorted(words, key=len, reverse=True))
+
+
+_ZH_EXEMPT = re.compile(
+    rf'(?:{_alt(_ZH_CONNECTIVES)})*'
+    rf'(?:{_alt(_ZH_CONDITIONS)}|'
+    rf'(?:{_alt(_ZH_REQUEST_WORDS)})(?:{_alt(_ZH_REQUEST_HELPERS)})(?:{_alt(_ZH_REQUEST_ADVERBS)})确认|'
+    rf'(?:你|您)(?:{_alt(_ZH_YOU_CAN)})(?:再|先)?确认)'
+    rf'(?:{_alt(_ZH_SUBJECT_LEADS)})(?:确认)?')
+
+
+# A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
+# Fail closed: it needs a receipt of the kind the verb names, unless its clause is a request, question or denial.
+_COMPLETED = (
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
+                rf'\b(?:is|are)\s+{_EN_ADV}(?:deleted|erased)\b', _I), ('memory_delete',)),
+)
+
+
+_CONDITIONAL_TAIL = re.compile(r'\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s*(?:后|之后|以后|才会|才能)', _I)
+
+
+# Where this claim's own lead-in begins: right after the previous completed-write word in the sentence. A condition, a
+# request or a denial only counts when it sits in that lead-in directly before the claim, so no list of connectives or
+# brackets ("所以", "于是", "【", "and then") can carry it over to a later claim.
+_ANY_DONE = re.compile(rf'{_ZH_SAVE}|{_ZH_DELETE}|{_ZH_EDIT}|记下|记住|记好|'
+                       r'\b(?:saved|stored|deleted|removed|erased|cleared|updated|changed|edited|noted|forgotten|remembered)\b', _I)
+_CJK = re.compile(r'[\u4e00-\u9fff]')
+
+
+def _lead_in(sentence, start):
+    cut = 0
+    for done in _ANY_DONE.finditer(sentence[:start]):
+        cut = done.end()
+    return _CLAUSE_BREAK.split(sentence[cut:start])[-1]
+
+
+# What may stand between a condition and the completed-write word when the subject is part of the lead-in: the bare
+# subject itself, nothing else ("请确认你的偏好" / "请确认偏好和行程都"). "别担心" + claim, or a second noun after other words,
+# is not a subject.
+_ZH_NOUN = r'(?:偏好|记忆|备忘|备注|(?:第[一二三四五六七八九十\d]+天(?:的)?)?(?:行程|计划|安排)|第[一二三四五六七八九十\d]+天)'
+_ZH_PRONOUN = r'(?:你们|你|您|我们|我)(?:也|都)?'
+_ZH_BARE_SUBJECT = re.compile(
+    rf'(?:{_ZH_PRONOUN}|(?:{_ZH_PRONOUN})?(?:你的|您的)?{_ZH_NOUN}(?:(?:和|及|与|、)(?:你的|您的)?{_ZH_NOUN})*(?:也|都|全部)*(?:是否)?)')
+
+
+# A guess in front of the first person ("可能我已经保存了你的行程") still reports a write Lio says it made; the traveler would
+# take it at its word. Only a guess about a thing ("可能偏好已保存") is excused.
+_ZH_GUESS_WORDS = ('也许', '或许', '大概', '说不定', '可能', '应该', '我猜', '好像', '未必')
+_GUESS_THEN_ME = re.compile(rf'(?:{_alt(_ZH_GUESS_WORDS)})\s*(?:我们?|Lio)(?:也|都)*\s*$')
+_EMPHATIC_END = re.compile(r'[嘛么啦呀]')  # anywhere after the claim in its clause: "嘛~", "嘛……", "嘛😊", "嘛你看"
+
+
+def _exempt(lead_in, subject_prefix='', *, subject_inside=False):
+    """True when the lead-in is a closed-list condition, request or denial and nothing else.
+    subject_prefix: the characters of the claim's own match before its subject noun ("请确认" in "请确认偏好已保存").
+    subject_inside: the subject is part of lead_in (the fallback sees only the words before the verb)."""
+    if _CJK.search(lead_in + subject_prefix):
+        text = lead_in + subject_prefix
+        found = _ZH_EXEMPT.match(text)
+        if not found:
+            return False
+        rest = text[found.end():]
+        return rest == '' or (subject_inside and bool(_ZH_BARE_SUBJECT.fullmatch(rest)))
+    if not re.fullmatch(r'[A-Za-z ]*', lead_in):
+        return False
+    return ' '.join(lead_in.lower().split()) in _EN_LEAD_INS
+
+
+def _completed_without_receipt(sentence, done, covered, trip_labels):
+    """Completed writes in clauses the patterns did not judge. covered: spans the patterns already judged."""
+    for pattern, kinds in _COMPLETED:
+        for match in pattern.finditer(sentence):
+            if any(start <= match.start() < end for start, end in covered):
+                continue
+            before = _lead_in(sentence, match.start())
+            rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
+            active = re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0])
+            if (_exempt(before, subject_inside=not active) and not _EMPHATIC_END.search(rest)
+                    and not _GUESS_THEN_ME.search(before)) or _ASKING.search(rest) or \
+                    _CONDITIONAL_TAIL.match(sentence[match.end():]):
+                continue
+            after = _ANY_DONE.search(rest)
+            tail = rest[:after.start()] if after else rest
+            # "已为你保存行程": the object follows the verb. "你的行程也保存好了": it leads. The lead-in may also hold the
+            # object of the previous write ("删除你的记忆同时保存了…"), so an object after the verb takes precedence.
+            clause = tail if _OBJECT.search(tail) or _DAY.search(tail) else before + tail
+            objects = {m.lastgroup for m in _OBJECT.finditer(clause)}
+            days = {m[0].casefold() for m in _DAY.finditer(clause)}
+            if days:
+                objects.add('trip')
+            # Only the traveler's own data: a memory noun, or a trip noun that is theirs. "春运期间列车运行计划已更新"
+            # and "The metro schedule has been changed" are not writes of ours.
+            if not objects or ('memory' not in objects and not days
+                               and not re.search(r'你的|您的|\byour\b|行程', clause, _I)):
+                continue
+            if kinds == ('memory_delete',):
+                if not done.intersection(kinds):
+                    return True
+                continue
+            needed = {'trip_save' if name == 'trip' else 'memory_write' for name in objects}
+            if not needed.issubset(done) or (days and not days.issubset(trip_labels)):
+                return True
+    return False
 
 
 def _unbacked(sentence, done, trip_labels):
+    covered = []
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
-            before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            before = _lead_in(sentence, match.start())
             rest = sentence[match.end():]
-            if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
+            if _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
+                covered.append((match.start(), match.end()))
                 continue
-            # Look only before the first subject noun, where a condition or guess stands. A single word counts only when
-            # a subject word follows it, so a descriptor ("等级", "未来", "特别偏好") is not a hedge.
+            # The characters of the match before its subject noun belong to the lead-in ("请确认" in "请确认偏好已保存").
             noun = re.search(rf'{_ZH_MEMORY}|{_ZH_TRIP}|第', match[0])
-            if noun and _ZH_HEDGE.search(match[0][:noun.end() + 1]):
+            prefix = match[0][:noun.start()] if noun else ''
+            # An excuse covers one subject. A broad match may run on into a second clause ("…已保存, and your note has
+            # been deleted", "…偏好、第3天的行程我已更新"): only the first completed-write word is excused.
+            # The subject between the condition and the completed-write word must be a bare subject: not "我已…", not
+            # "偏好与此同时你的偏好", and not an active "已为你保存" whose subject is only a topic.
+            subject = match[0][len(prefix):]
+            done_at = re.search(r'已', subject)
+            subject = subject[:done_at.start()] if done_at else subject
+            bare = not noun or not _CJK.search(before + prefix) or bool(_ZH_BARE_SUBJECT.fullmatch(subject)) or subject == ''
+            if _exempt(before, prefix) and bare and not _EMPHATIC_END.search(_CLAUSE_BREAK.split(rest, 1)[0]) and \
+                    not (re.match(r'(?:我们?|Lio)', match[0]) and _GUESS_THEN_ME.search(before + match[0][:1])) and not re.search(r'为你|帮你|替你|给你|为您|帮您|替您|给您', match[0]) and \
+                    not (noun and re.search(r'我', match[0][noun.end():])):
+                first = _ANY_DONE.search(match[0])
+                covered.append((match.start(), match.start() + (first.end() if first else len(match[0]))))
                 continue
+            covered.append((match.start(), match.end()))
             target = match[0]
             if match['qualified']:
                 # A broad match can begin at the previous action's object
@@ -409,7 +594,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return False
+    return _completed_without_receipt(sentence, done, covered, trip_labels)
 
 
 def write_claims(draft, request, state, route, cards):

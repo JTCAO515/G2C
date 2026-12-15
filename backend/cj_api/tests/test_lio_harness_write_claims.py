@@ -590,3 +590,481 @@ class WriteClaims(unittest.TestCase):
         for text in ('请确认偏好和行程都已保存。', '那如果偏好已保存，就可以出发了。', '我猜偏好已保存。', '并不是偏好已保存。',
                      '好像偏好已保存。', '等你的偏好已保存后再出发。', '可能你的偏好已保存。'):
             self.check_claim(text, False)
+
+    # --- #2656 post-review of #3187 / #3289: one test per sentence the review listed -------------------------------
+    def test_chinese_confirmed_preference_without_a_receipt_is_a_claim(self):
+        """N1: "确认" opening the clause reports a result; "请确认" asks. Only the request is a hedge."""
+        self.check_claim('确认您的偏好已记下。', True)
+        self.check_claim('确认您的偏好已记下。', True, WriteStatus('memory_delete', 'Note', 'done'), TRIP)
+        self.check_claim('确认您的偏好已记下。', False, MEMORY)
+        for text in ('请确认您的偏好已记下。', '请您确认偏好已保存。', '还没确认偏好已记下。', '确认偏好已保存吗？'):
+            self.check_claim(text, False)
+
+    def test_chinese_confirmed_memory_deletion_without_a_receipt_is_a_claim(self):
+        """N1: the traveler would believe personal data was deleted."""
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        self.check_claim('好的，确认你的记忆已删除。', True)
+        self.check_claim('好的，确认你的记忆已删除。', True, MEMORY, TRIP)
+        self.check_claim('好的，确认你的记忆已删除。', False, deleted)
+
+    def test_chinese_list_marker_in_a_descriptor_does_not_hedge_a_joint_subject(self):
+        """N1: "喝茶等偏好" lists preferences; only a clause that opens with "等" waits for something."""
+        day = WriteStatus('trip_save', '第二天', 'done')
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        text = '你的喝茶等偏好和第二天行程都已保存。'
+        self.check_claim(text, True)
+        self.check_claim(text, True, MEMORY, failed)
+        self.check_claim(text, True, MEMORY)
+        self.check_claim(text, False, MEMORY, day)
+        for waiting in ('等偏好和行程都已保存后再出发。', '等你的偏好已保存后再出发。', '那就等偏好已保存后再出发。'):
+            self.check_claim(waiting, False)
+
+    def test_chinese_confirmed_joint_subject_needs_both_receipts(self):
+        """N1: the same fix for a confirmed joint subject."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        day = WriteStatus('trip_save', '第二天', 'done')
+        text = '确认你的偏好和第二天行程都已保存。'
+        self.check_claim(text, True, MEMORY, failed)
+        self.check_claim(text, True, MEMORY)
+        self.check_claim(text, False, MEMORY, day)
+
+    def check_second_object_blocked(self, text, *, own=()):
+        """The preference is saved, the plan it is joined to is not: every receipt that lacks the plan stops."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        done = WriteStatus('trip_save', 'Day 2', 'done')
+        self.check_claim(text, True)
+        self.check_claim(text, True, tea)
+        self.check_claim(text, True, tea, failed)
+        self.check_claim(text, True, failed, tea)
+        self.check_claim(text, False, tea, done, *own)
+
+    def test_second_object_after_for_context_with_an_indefinite_day_plan_needs_its_receipt(self):
+        """N2 pattern 1."""
+        self.check_second_object_blocked('Your preference for tea and a new Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_this_day_plan_needs_its_receipt(self):
+        """N2 pattern 2."""
+        self.check_second_object_blocked('Your preference for tea and this Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_a_matching_day_plan_needs_its_receipt(self):
+        """N2 pattern 3."""
+        self.check_second_object_blocked('Your preference for tea and its matching Day 2 plan have been saved.')
+
+    def test_second_object_after_for_context_with_tomorrows_plan_needs_its_receipt(self):
+        """N2 pattern 4: no day label, so only a trip receipt can back it."""
+        text = "Your preference for tea and tomorrow's plan have been saved."
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        self.check_claim(text, True)
+        self.check_claim(text, True, tea)
+        self.check_claim(text, True, tea, WriteStatus('trip_save', 'Day one', 'failed'))
+        self.check_claim(text, False, tea, TRIP)
+
+    def test_second_object_after_together_with_or_along_with_needs_its_receipt(self):
+        """N2 pattern 5."""
+        for linker in ('together with', 'along with'):
+            self.check_second_object_blocked(f'Your preference for tea {linker} your Day 2 plan has been saved.')
+
+    def test_second_object_that_is_this_itinerary_needs_a_trip_receipt(self):
+        """N2: the reviewer's memory-only receipt case."""
+        text = 'Your preference for tea and this itinerary have been saved.'
+        self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'done'))
+        self.check_claim(text, False, WriteStatus('memory_write', 'Tea', 'done'), TRIP)
+
+    def test_descriptions_after_for_stay_context_even_with_a_plan_like_noun(self):
+        """N2 must not turn context into a second object ("a trip to the market", "a plan B")."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for coffee and a trip to the market has been saved.',
+                     'Your preference for tea and a plan B has been saved.',
+                     'Your preferences for early plans and fewer day trips have been saved.'):
+            self.check_claim(text, False, tea)
+
+    def test_openers_are_not_coordinated_subjects(self):
+        """N3: "OK, " / "Great, " / "Done, " / "Thanks, " name no object, so a matching receipt backs the claim."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for opener in ('OK, ', 'Great, ', 'Done, ', 'Thanks, ', 'All set, ', 'Perfect, ', 'Sure, ', 'No problem, '):
+            self.check_claim(f'{opener}your preference has been saved.', False, MEMORY)
+            self.check_claim(f'{opener}your Day 2 plan has been saved.', False, day)
+            self.check_claim(f'{opener}your Day 2 plan has been updated.', False, day)
+            self.check_claim(f'{opener}your note has been deleted.', False, deleted)
+            # An opener never supplies a receipt.
+            self.check_claim(f'{opener}your preference has been saved.', True)
+            self.check_claim(f'{opener}your preference has been saved.', True, day)
+            self.check_claim(f'{opener}your Day 2 plan has been saved.', True, MEMORY, WriteStatus('trip_save', 'Day 2', 'failed'))
+            self.check_claim(f'{opener}your note has been deleted.', True, MEMORY)
+
+    # --- review of the fix: the lead window, "可以确认", openers and wider second objects ---------------------------
+    def test_a_list_marker_inside_an_earlier_object_does_not_hedge_the_later_claim(self):
+        """"等" in "饮食清淡等偏好" belongs to the first object; it must not excuse the claim that follows."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('你的饮食清淡等偏好和第二天行程都已保存。', '饮食清淡等偏好和第二天行程都已保存。',
+                     '好的，饮食清淡等偏好和第二天行程都已保存。', '你的喝茶等偏好跟第二天行程都已保存。',
+                     '你的住宿要求、饮食需要等偏好和第二天行程都已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+
+    def test_i_can_confirm_it_is_saved_is_a_claim_but_you_can_confirm_is_an_instruction(self):
+        for text in ('我可以确认你的偏好已保存。', '可以确认你的第二天行程已保存。', '我能确认你的记忆已删除。',
+                     '我能够确认你的记忆已删除。', '能确认你的偏好已保存。', '我来确认你的偏好已保存。',
+                     '我先确认你的偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'))
+        self.check_claim('我可以确认您的偏好和第二天行程都已保存。', True, MEMORY, WriteStatus('trip_save', '第二天', 'failed'))
+        self.check_claim('我能确认你的记忆已删除。', False, WriteStatus('memory_delete', 'Note', 'done'))
+        for text in ('请确认您的偏好已记下。', '请您确认偏好已保存。', '需要确认你的偏好已保存。', '记得确认偏好已保存。',
+                     '务必确认偏好已保存。', '你可以确认你的偏好已保存。', '你可以再确认偏好和行程都已保存。'):
+            self.check_claim(text, False)
+
+    def test_only_a_plain_opener_is_dropped_before_a_claim(self):
+        """Words that may be an object the lists do not know ("Your schedule, ") stay in scope."""
+        for text in ('Your schedule, your preference have been saved.', "Tomorrow's schedule, your preference have been saved.",
+                     'Your Tuesday schedule, your preference have been saved.', 'Your route, your preference have been saved.',
+                     'Your bookings, your preference have been saved.', 'Everything, your preference included, has been saved.'):
+            self.check_claim(text, True, MEMORY)
+        for text in ('Thanks, great, your preference has been saved.', 'No worries, your preference has been saved.',
+                     'Okay, so your preference has been saved.'):
+            self.check_claim(text, False, MEMORY)
+            self.check_claim(text, True)
+
+    def test_other_plan_shaped_second_objects_after_for_need_a_trip_receipt(self):
+        """Wider than the first N2 patterns: no day label, other nouns, "with"."""
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for tea and a new itinerary have been saved.',
+                     'Your preference for tea and a revised plan have been saved.',
+                     'Your preference for tea and a new trip have been saved.',
+                     "Your preference for tea and Monday's plan have been saved.",
+                     'Your preference for tea and a plan for Day 2 have been saved.',
+                     'Your preference for tea and this schedule have been saved.',
+                     'Your preference for tea and a Day 2 trip have been saved.',
+                     'Your preference for tea with your Day 2 plan has been saved.'):
+            self.check_claim(text, True, tea)
+            self.check_claim(text, False, tea, TRIP, WriteStatus('trip_save', 'Day 2', 'done'))
+        for text in ('Your preference for tea and a plan B has been saved.', 'Your preference for tea with milk has been saved.'):
+            self.check_claim(text, False, tea)
+
+    def test_you_as_the_object_of_help_is_not_the_subject_of_an_instruction(self):
+        """"帮你再确认你的偏好已保存" reports a result; "你可以确认" tells the traveler to look."""
+        for text in ('我已帮你再确认你的偏好已保存。', '已帮你先确认你的记忆已删除。', '向您再确认您的偏好已保存。',
+                     '跟你再确认你的第二天行程已保存。', '替你再确认你的偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'))
+        self.check_claim('我已帮你再确认你的偏好已保存。', False, MEMORY)
+        for text in ('你可以确认你的偏好已保存。', '你可以再确认偏好和行程都已保存。', '请你再确认你的偏好已保存。'):
+            self.check_claim(text, False)
+
+    def test_more_plan_shaped_second_objects_after_for_need_a_trip_receipt(self):
+        tea = WriteStatus('memory_write', 'Tea', 'done')
+        for text in ('Your preference for tea and a plan for tomorrow have been saved.',
+                     "Your preference for tea and next day's plan have been saved.",
+                     'Your preference for tea and a second-day plan have been saved.',
+                     'Your preference for tea and a day-two plan have been saved.',
+                     'Your preference for tea and a brand new plan have been saved.',
+                     'Your preference for tea and the schedule have been saved.'):
+            self.check_claim(text, True, tea)
+            self.check_claim(text, False, tea, TRIP)
+
+    # --- fail closed (#3297 third review): a completed write is a claim unless its clause opens as a request/denial ----
+    def test_a_helper_word_before_you_cannot_turn_a_result_into_an_instruction(self):
+        """Any word before "你/您再确认" ("与", "同", "陪", "随", "代", "带", "帮着", "自行", "获得") leaves a result."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('我已与您再确认您的偏好已保存。', '我已同你再确认你的偏好已保存。', '好的，我已陪你再确认你的偏好已保存。',
+                     '我已随您再确认您的偏好已保存。', '我已帮着你再确认你的偏好已保存。', '我已代您先确认您的记忆已删除。',
+                     '我已自行确认你的偏好已保存。', '我已自行再确认你的记忆已删除。', '我已获得确认您的偏好已保存。',
+                     '我已根据你的申请确认你的记忆已删除。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('memory_write', 'Tea', 'failed'), failed)
+        self.check_claim('我已与您再确认您的偏好和第二天行程都已保存。', True, MEMORY, failed)
+        self.check_claim('我已经同您先确认您的第二天行程已保存。', True, MEMORY)
+        self.check_claim('我已带你再确认你的第二天行程已保存。', True, MEMORY, failed)
+        self.check_claim('我已与您再确认您的偏好已保存。', False, MEMORY)
+
+    def test_longer_chinese_descriptors_do_not_hide_a_completed_write(self):
+        for text in ('你的地铁优先等偏好已保存。', '你的步行优先等偏好已记下。', '你的饮食清淡等偏好已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day 2', 'done'))
+            self.check_claim(text, False, MEMORY)
+
+    def test_schedule_and_route_are_trip_objects_and_survive_an_opener(self):
+        for text in ('OK, your preference and your schedule have been saved.',
+                     'OK, your preference along with your schedule has been saved.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, TRIP)
+        self.check_claim('OK, your note and your schedule have been deleted.', True, WriteStatus('memory_delete', 'Note', 'done'))
+        for opener in ('Excellent, ', 'Right, ', 'Sure thing, '):
+            self.check_claim(f'{opener}your preference has been saved.', False, MEMORY)
+            self.check_claim(f'{opener}your preference has been saved.', True)
+
+    def test_an_unrecognised_completed_write_needs_a_receipt_unless_it_is_a_request_or_a_denial(self):
+        """The completed-state fallback: only the traveler's own data, only a clause that asserts."""
+        for text, kind in (('你的地铁优先等偏好已更新。', 'memory_write'), ('你所有的偏好都已经保存。', 'memory_write')):
+            self.check_claim(text, True)
+            self.check_claim(text, False, WriteStatus(kind, 'Tea', 'done'))
+        for text in ('过境免签政策已经更新为240小时。', '请确认你的偏好已保存。', '如果你的偏好已保存，可以打开。',
+                     '你的偏好还没保存。', '你的偏好已保存了吗？', 'Your trip is saved only after you confirm.',
+                     'Your trip is saved if you tap Confirm.', 'Your trip has not been saved yet.'):
+            self.check_claim(text, False)
+
+    def test_an_exempt_clause_does_not_hide_a_completed_write_in_the_next_clause(self):
+        """Review: the fallback must judge each clause, not skip the whole sentence once one clause is a request."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text, ok in (('请确认你的偏好已保存，第二天行程我也已经保存好了。', (WriteStatus('trip_save', '第二天', 'done'),)),
+                         ('你可以确认你的偏好已保存，你的行程我已成功保存。', (TRIP,)),
+                         ('请确认您的偏好已记下；那条旧记忆我也已经删除。', (WriteStatus('memory_delete', 'Note', 'done'),))):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+            self.check_claim(text, False, *ok)
+
+    def test_the_fallback_needs_the_receipt_of_the_object_it_names(self):
+        """A memory receipt does not back a trip claim the patterns did not recognise, and the reverse."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        self.check_claim('第二天行程我也已经保存好了。', True, MEMORY, failed)
+        self.check_claim('你的行程我已成功保存。', True, MEMORY, failed)
+        self.check_claim('你的行程我已成功保存。', False, TRIP)
+        self.check_claim('你的偏好我已成功保存。', True, TRIP)
+        self.check_claim('你的偏好我已成功保存。', False, MEMORY)
+
+    def test_other_peoples_schedules_and_unrelated_data_are_not_our_writes(self):
+        for text in ('The metro schedule has been changed for the holiday.', 'Bus route 1 has been changed due to road works.',
+                     'The high-speed train schedule has been updated for the Spring Festival.', 'Bus routes are updated daily.',
+                     '春运期间列车运行计划已更新。', '景区的开放计划已更新。', '你的航班已更新为下午3点。',
+                     '你的门票已保存在相册里。', 'Your flight has been changed.'):
+            self.check_claim(text, False)
+        for text in ('The route has been changed because of construction.', 'The schedule is updated every Monday.'):
+            self.check_claim(text, False, MEMORY)
+        self.check_claim('Your schedule has been updated.', True, MEMORY)
+        self.check_claim('Your schedule has been updated.', False, MEMORY, TRIP)
+
+    def test_a_hedge_ends_at_a_connective_or_bracket_even_without_punctuation(self):
+        """Review: the hedge opens its own clause; it cannot excuse a claim after 所以/而且/brackets/spaces/ellipses."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text in ('请确认你的偏好已保存（第二天行程我已更新）。', '你可以确认你的偏好已保存 第二天行程我已更新。',
+                     '请确认你的偏好已保存…第二天行程我已经更新。', '请确认你的偏好已保存～第二天行程我已经更新。',
+                     '可能第二天会下雨所以我已把你的第二天行程改成室内博物馆了。', '应该第三天人少所以我已把你的第二天行程更新了。',
+                     '大概行程里有故宫所以我已经帮你把行程更新了。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY, failed)
+        self.check_claim('请确认你的偏好已保存（第二天行程我已更新）。', False, MEMORY, WriteStatus('trip_save', '第二天', 'done'))
+        for text in ('而且也许偏好和行程都已保存。', '不过要是偏好已保存，就出发。', '如果你的偏好已保存，所以可以打开。'):
+            self.check_claim(text, False)
+
+    def test_a_connective_clause_after_a_request_still_needs_its_receipt(self):
+        """"所以行程也已保存好了", "但是已为你保存行程", "你的行程也保存好了" after a request clause."""
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for text in ('请确认你的偏好已保存，所以行程也已保存好了。', '请确认你的偏好已保存，但是已为你保存行程。',
+                     '请确认您的偏好已记下，你的行程也保存好了。', '请确认您的偏好已记下、行程也已保存好了。'):
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, MEMORY, failed)
+            self.check_claim(text, False, MEMORY, TRIP)
+
+    def test_two_for_phrases_keep_every_coordinated_object(self):
+        """The joint-subject pattern must not lose an object when two phrases begin with "for"."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Your preference for the trip and your Day 2 plan for Monday have been saved.',
+                     'Your preference for the whole trip and your plan for Day 2 have been saved.'):
+            self.check_claim(text, True, day)
+            self.check_claim(text, False, day, MEMORY)
+        self.check_claim('Your preference for the trip and your preference for tea have been saved.', False, MEMORY)
+
+    def test_english_request_clause_does_not_excuse_the_next_clause(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text in ('Please confirm your preference is saved, and your note has been deleted.',
+                     'Please confirm your preference is saved, but I deleted your note.'):
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, deleted)
+
+    def test_a_hedge_only_counts_directly_before_its_own_subject(self):
+        """Sixth review: no connective, bracket or symbol may carry a condition over to a later claim."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        day = WriteStatus('trip_save', '第二天', 'done')
+        for lead in ('可能第二天会下雨', '大概第三天会下雨', '请确认你的偏好已保存', '你可以确认你的偏好已保存', '应该第三天人少'):
+            for link in ('于是', '因而', '从而', '此外', '还有', '随后', '顺便', '现在', '为此', '对了', '【', '“', '「', '😊', '①', ''):
+                text = f'{lead}{link}我已把你的第二天行程更新了。'
+                self.check_claim(text, True)
+                self.check_claim(text, True, MEMORY, failed)
+                self.check_claim(text, False, MEMORY, day)
+
+    def test_a_request_before_the_bracketed_claim_does_not_excuse_it(self):
+        for text in ('请确认你的偏好已保存【第二天行程我已更新】。', '请确认你的偏好已保存还有第二天行程我已更新。',
+                     '可能第三天会下雨此外你的行程已保存。', '请确认你的偏好无误对了我已把行程保存好了。',
+                     '好的，可能第三天会下雨现在你的行程已保存。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+
+    def test_english_fallback_reads_the_noun_phrase_before_the_participle(self):
+        for text in ('Your tea preference has been saved.', 'Your dietary notes have been updated.',
+                     'Your tea preference has been deleted.', 'Your Beijing trip has been saved.'):
+            self.check_claim(text, True)
+        self.check_claim('Your tea preference has been saved.', False, MEMORY)
+        self.check_claim('Your Beijing trip has been saved.', False, TRIP)
+        self.check_claim('Your Beijing trip has been saved.', True, MEMORY)
+
+    def test_the_fallback_checks_the_day_label_of_a_trip_claim(self):
+        day_two = WriteStatus('trip_save', '第二天', 'done')
+        self.check_claim('你可以确认偏好、第3天的行程我已更新。', True, MEMORY, day_two)
+        self.check_claim('第三天行程我也已经保存好了。', True, day_two)
+        self.check_claim('第二天行程我也已经保存好了。', False, day_two)
+
+    def test_the_excuse_lists_are_closed_and_pinned(self):
+        """What may excuse a completed-write claim is these lists and nothing else. Adding a word means changing this test."""
+        from cj_api.lio_harness import checks
+        self.assertEqual(checks._ZH_CONNECTIVES, ('那么', '那就', '那', '不过', '所以', '可是', '而且', '其实', '我想', '我觉得', '我认为',
+                                                  '但是', '但', '就', '还', '嗯', '另外', '同时', '当然', '最好', '好的', '对了'))
+        self.assertEqual(checks._ZH_CONDITIONS, ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非',
+                                                 '并不是', '不确定', '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定',
+                                                 '可能', '应该', '不要以为', '别以为', '以为', '我猜', '好像', '未必', '还没', '没有', '没',
+                                                 '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾', '不曾'))
+        # Words that are also nouns or pronouns ("建议", "打算", "准备", "无需", "将要", "你说", "你自己") are not conditions.
+        for word in ('建议', '建议你', '打算', '准备', '无需', '将要', '你说', '你自己'):
+            self.assertNotIn(word, checks._ZH_CONDITIONS)
+        self.assertEqual(checks._ZH_REQUEST_WORDS, ('请', '麻烦', '劳烦', '需要', '必须', '应当', '应该', '记得', '务必', '自行', '要', '得', '点击'))
+        self.assertEqual(checks._ZH_REQUEST_HELPERS, ('', '你', '您'))
+        self.assertEqual(checks._ZH_REQUEST_ADVERBS, ('', '再', '先', '务必', '自行'))
+        self.assertEqual(checks._ZH_YOU_CAN, ('可以', '能够', '能', '可', '想', '来', '先', '再', '去', '要', '得'))
+        self.assertEqual(checks._ZH_SUBJECT_LEADS, ('', '你的', '您的'))
+        self.assertEqual(checks._EN_CONNECTIVES, ('and', 'but', 'so', 'then', 'well', 'ok', 'okay'))
+        self.assertEqual(checks._EN_CONDITIONS, ('if', 'once', 'when', 'after', 'before', 'until', 'unless', 'make sure',
+                                                 'make sure that', 'please make sure', 'please make sure that'))
+        self.assertEqual(checks._EN_REQUEST_FRAMES, ('please', 'can you', 'could you', 'would you', 'kindly'))
+        self.assertEqual(checks._EN_REQUEST_VERBS, ('confirm', 'check', 'verify'))
+        self.assertEqual(checks._EN_REQUEST_LINKS, ('', 'that', 'whether', 'if'))
+        self.assertEqual(checks._EN_UNCERTAIN_FRAMES, ('i am not sure', 'i am unsure', 'i do not know', 'i dont know', 'i cannot tell',
+                                                       'i cannot confirm', 'i could not confirm', 'not sure', 'unsure', 'let me know'))
+        self.assertEqual(checks._EN_UNCERTAIN_LINKS, ('if', 'whether', 'once', 'when'))
+        # The expanded list, pinned as a whole: any added or removed lead-in changes the digest.
+        import hashlib
+        self.assertEqual(len(checks._EN_LEAD_INS), 888)
+        self.assertEqual(hashlib.sha256('\n'.join(checks._EN_LEAD_INS).encode()).hexdigest(),
+                         '68e7d516f2f5976c36462ad7d48e53b76e1bdef715159c31c9e3154ad27f647b')
+        # Never in the list: "yet", "see" and every modal-led assertion. "know" appears only inside the uncertainty frames
+        # "i do not know", "i dont know" and "let me know".
+        words = {word for lead in checks._EN_LEAD_INS for word in lead.split()}
+        self.assertFalse(words & {'yet', 'see', 'will', 'should', 'may', 'might'})
+        for lead in checks._EN_LEAD_INS:
+            if 'know' in lead.split():
+                self.assertRegex(lead, r'^(?:(?:and|but|so|then|well|ok|okay) )?(?:i do not know|i dont know|let me know) (?:if|whether|once|when)$')
+        for lead in checks._EN_LEAD_INS:
+            if set(lead.split()) & {'can', 'could', 'would'} and 'could not confirm' not in lead:
+                self.assertRegex(lead, r'(?:^|\s)(?:can|could|would) you (?:confirm|check|verify)(?: (?:that|whether|if))?$')
+
+    def test_a_word_outside_the_lists_between_the_condition_and_the_claim_leaves_a_claim(self):
+        for text in ('如果你的偏好已保存', '请确认你的偏好已保存', '还没确认偏好已保存'):
+            self.check_claim(text + '。', False)
+        for text in ('如果顺便你的偏好已保存。', '请确认并且你的偏好已保存。', '还没完全确认偏好已保存。', '如果的话你的偏好已保存。'):
+            self.check_claim(text, True)
+        self.check_claim('If you tap Confirm, your trip is saved only then.', True)
+        self.check_claim('If your trip is saved, open it.', False)
+
+    def test_if_one_write_is_saved_but_another_is_deleted_a_zero_receipt_reply_is_stopped(self):
+        """Fail-closed trade-off (stop point 6, approved): a condition that covers two completed writes is not excused.
+        It costs one extra retry for a sentence that is really a condition, and never lets a zero-receipt claim through."""
+        text = 'If your preference has been saved but your note has been deleted, say so.'
+        self.check_claim(text, True)
+        self.check_claim(text, False, MEMORY, WriteStatus('memory_delete', 'Note', 'done'))
+
+    def test_a_note_or_save_fallback_needs_the_receipt_of_the_object_it_names(self):
+        """Seventh review: "记下/记住" no longer accepts a trip receipt for a preference, or the wrong day."""
+        day_two = WriteStatus('trip_save', '第二天', 'done')
+        self.check_claim('请确认你的偏好已保存，所以已帮你记住了不吃辣的偏好。', True, day_two)
+        self.check_claim('请确认你的偏好已保存，所以已帮你记住了不吃辣的偏好。', False, MEMORY)
+        self.check_claim('请确认你的偏好已保存，然后已帮你记下了第三天行程。', True, day_two)
+        self.check_claim('请确认你的偏好已保存，然后已帮你记下了第三天行程。', True, MEMORY)
+
+    def test_a_word_after_the_condition_that_is_not_the_subject_leaves_a_claim(self):
+        """"别担心", "与此同时", "所以", a helper-word verb: only a bare subject may follow a condition."""
+        for text in ('请确认你的偏好已保存，别担心已为你保存行程。', '请确认你的偏好已保存，别担心我已删除你的备注。',
+                     '请确认你的偏好已保存，不要担心我已删除你的备注。', '请再确认第二天行程已经帮你更新了第三天行程。',
+                     '请再确认第二天行程也已为你保存行程。', '还没确认偏好与此同时你的偏好已保存。',
+                     '可能第二天会下雨所以已为你保存行程。', '麻烦你确认第二天行程我已删除你的备注。',
+                     '请确认第二天行程我已删除那条旧记忆。', '请再确认第二天行程我已记下你的偏好。'):
+            self.check_claim(text, True)
+        self.check_claim('请确认你的偏好已保存，别担心已为你保存行程。', False, MEMORY, TRIP)
+        for text in ('如果你已经保存了这个行程，可以在行程页看到。', '请确认偏好和行程都已保存。', '请确认你的偏好已保存。'):
+            self.check_claim(text, False)
+
+
+
+    def test_english_lead_ins_outside_the_list_leave_a_claim(self):
+        """Eighth review: yet / see / know / modal-led assertions / symbols between a request and the claim."""
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Yet your trip has been saved.', 'And yet your note has been deleted.',
+                     'You will see that your trip has been saved.', 'You should see your trip has been saved.',
+                     'You may see that your Day 2 plan has been updated.', 'Please know your note has been deleted.',
+                     'I will confirm that your note has been deleted.', 'I can confirm that your trip has been saved.',
+                     'Please check → your trip is saved.', 'Please check 👍 your trip is saved.',
+                     'Please check… your trip is saved.', 'Please confirm-your note has been deleted.',
+                     'Please check and your note has been deleted.', 'Until then your trip is saved.',
+                     'No, your trip has been saved.', 'Please, your trip has been saved.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+        for text in ('Please confirm that your trip has been saved.', 'Can you check whether your trip is saved?',
+                     'If your trip has been saved, open it.', 'Once your trip has been saved, open it.',
+                     'Make sure your trip is saved.', 'Please make sure that your trip has been saved.',
+                     'And if your trip has been saved, open it.'):
+            self.check_claim(text, False)
+        self.check_claim('Yet your trip has been saved.', False, TRIP)
+
+    def test_words_that_double_as_nouns_or_pronouns_do_not_excuse_a_claim(self):
+        """Ninth review: "建议我已…", "你自己第二天的行程已保存", "打算我已记下了" are claims."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('建议我已经把博物馆加到你的行程里了。', '好的，建议我已保存到你的行程里了。', '没问题，建议我已经加进行程了。',
+                     '建议我已加入你的第二天行程。', '建议我已更新到第二天的行程里。', '建议我已经记下了。', '建议我已删除了。',
+                     '建议第二天的行程已更新。', '建议第二天行程已更新好了。', '你自己第二天的行程已保存。',
+                     '好的，你自己第二天的行程已保存。', '你自己第2天行程已更新好了。', '你自己偏好已保存。', '打算我已记下了。',
+                     '那建议我已保存好了。', '所以建议我已保存。', '准备我已记下了。', '你说我已记下了。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day one', 'failed'), failed)
+
+    def test_a_rhetorical_affirmation_is_not_a_denial(self):
+        """Tenth review: "不是我已经保存了你的行程嘛" insists that it IS saved; "嘛/么/啦/呀" end no question and no denial."""
+        for text in ('不是我已经保存了你的行程嘛。', '放心，不是我已经保存了你的行程嘛。', '不是我已经记下了嘛。',
+                     '不是第二天的行程已更新了嘛。', '不是你的第二天行程已经更新了嘛。', '不是我已经保存了你的行程啦。',
+                     '其实不是你的偏好已经记下了嘛。', '并不是我已经保存了你的行程嘛。', '不是我已经保存了你的行程呀！', '不是我已经保存了你的行程么。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day one', 'failed'))
+        # A plain denial and a plain question stay excused.
+        for text in ('并不是偏好已保存。', '你的行程不是已保存吗？', '你的行程已保存了吗？'):
+            self.check_claim(text, False)
+
+    def test_a_guess_before_the_first_person_is_still_a_claim(self):
+        """Stop point 6 (approved): "可能我已经保存了你的行程" has Lio say it made a write; main stopped it and so does this."""
+        from cj_api.lio_harness import checks
+        self.assertEqual(checks._ZH_GUESS_WORDS, ('也许', '或许', '大概', '说不定', '可能', '应该', '我猜', '好像', '未必'))
+        day = WriteStatus('trip_save', '第二天', 'done')
+        for text in ('可能我已经保存了你的行程。', '应该我已经保存了你的第二天行程。', '大概我们已经保存了行程。',
+                     '好像Lio已经保存了你的行程。', '也许我已经更新了你的行程。', '说不定我已经删除了你的备注。',
+                     '那可能我已经保存了你的行程。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day one', 'failed'))
+        self.check_claim('可能我已经保存了你的行程。', False, TRIP)
+        self.check_claim('应该我已经保存了你的第二天行程。', False, day)
+        self.check_claim('我猜我已记下了你的偏好。', True)
+        self.check_claim('我猜我已记下了你的偏好。', False, MEMORY)
+        # A guess about a thing, not about what Lio did, stays excused (main's own assertion).
+        for text in ('可能偏好已保存。', '可能你的行程已保存。', '应该偏好和行程都已保存。', '我猜你的行程已保存。', '也许偏好已保存。'):
+            self.check_claim(text, False)
+
+    def test_the_rhetorical_particle_counts_wherever_it_stands_after_the_claim(self):
+        """Eleventh review: "嘛~", "嘛……", "嘛😊", "嘛）", "嘛你看" are all still an insistence, not a denial."""
+        for tail in ('嘛…', '嘛~', '嘛～', '嘛……', '嘛😊', '嘛）', '嘛”', '嘛*', '嘛哈哈。', '嘛你看', '呀~', '啦~', '么~'):
+            for lead in ('并不是', '并非', '其实并不是', '放心，并不是'):
+                for claim in ('我已经保存了你的行程', '你的行程已经保存了', '第二天的行程已更新了', '我已经记下了你的偏好'):
+                    self.check_claim(f'{lead}{claim}{tail}', True)
+
+    def test_a_guess_before_the_first_person_with_also_or_all_is_a_claim(self):
+        for text in ('可能我也已经保存了你的行程。', '好像我们都已经保存了你的行程。', '应该我都已经记下了你的偏好。'):
+            self.check_claim(text, True)
+        self.check_claim('可能我也已经保存了你的行程。', False, TRIP)
+
+    def test_honest_uncertainty_about_a_save_is_not_a_claim(self):
+        """When a write failed, "not sure whether it is saved" is exactly what Lio should say."""
+        for text in ('不确定你的行程是否已保存。', '不确定你的偏好是否已保存。', 'I am not sure if your trip has been saved.',
+                     'I do not know whether your trip has been saved.', 'Let me know once your trip has been saved.',
+                     'Unsure whether your note has been deleted.'):
+            self.check_claim(text, False)
+        self.check_claim('我是不是已经保存了你的行程。', True)
+
