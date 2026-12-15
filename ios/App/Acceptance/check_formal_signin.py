@@ -666,7 +666,12 @@ def generate(output, endpoint, report, signin_a=False):
          invite.replace(needle, 'configuration.protocolClasses = [FormalSignInFixtureHTTP.self]\n        ' + needle))
 
     host = ROOT / 'ios/App/DevelopmentTripHost.swift'
-    swap(host, output / 'DevelopmentTripHost.swift', host.read_text() + '''
+    store = 'persistence: persistence, demoMode: demoMode, providerReceipt: providerReceipt'
+    source = host.read_text()
+    assert source.count(store) == 1
+    source = source.replace(store, 'persistence: FormalExitFixtureStore(persistence, receipt: providerReceipt), '
+                            'demoMode: demoMode, providerReceipt: providerReceipt')
+    swap(host, output / 'DevelopmentTripHost.swift', source + '''
 #if DEBUG && G2C_DEMO_BETA && targetEnvironment(simulator)
 extension DevelopmentAccountRoot {
     /// "empty" (no item), "blocked" (sign-out replaced the session with the non-secret block marker,
@@ -792,7 +797,7 @@ def main():
                                'the 409 link-code page in the UI (L0 covers the 409 answer over HTTP)',
                                'POST /v4/cleanup-devices: the local API is composed without the cleanup host, so it '
                                'answers 503 after sign-in; the App stays signed in and this run does not judge it',
-                               'Chinese UI (English only)'],
+                               'Chinese UI outside the interrupted sign-out case'],
                   source_pin=before, simulator=args.owned_simulator, requests=[], fixture=[])
     save = lambda: (output / 'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
     started = time.monotonic()

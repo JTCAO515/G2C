@@ -19,6 +19,18 @@ import XCTest
         let subject = try assertSignedIn(app, method: "apple")
         try assertColdReturn(app, subject: subject)
         try signOut(app, subject: subject)
+
+        for language in ["en", "zh-Hans"] {
+            let retry = try launchSignedOut()
+            retry.buttons["lio.signin.apple"].tap()
+            agreeToDemoNotice(retry)
+            XCTAssertEqual(try assertSignedIn(retry, method: "repeat"), subject)
+            retry.launchEnvironment["FORMAL_EXIT_FAILURE"] = "1"
+            retry.launchArguments = ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", "light"]
+            try assertColdReturn(retry, subject: subject)
+            retry.launchEnvironment.removeValue(forKey: "FORMAL_EXIT_FAILURE")
+            try signOut(retry, subject: subject, failureLanguage: language)
+        }
     }
 
     func testEmailSignInThenSignOut() async throws {
@@ -155,19 +167,35 @@ import XCTest
         return subject
     }
 
-    private func signOut(_ app: XCUIApplication, subject: String) throws {
+    private func signOut(_ app: XCUIApplication, subject: String, failureLanguage: String? = nil) throws {
         // The account menu (LioHome's `menu` content: settings, Delete account, Sign out) lives on the Me tab.
         // iOS 27 tab bars fill the symbol (the image reads person.crop.circle.fill) and the button carries only its
-        // title, so find the tab by the English title the launch arguments pin.
-        let me = app.tabBars.buttons["Me"]
+        // title, so use the language pinned by the launch arguments.
+        let chinese = failureLanguage == "zh-Hans"
+        let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
         XCTAssertTrue(me.waitForExistence(timeout: 10))
         me.tap()
-        let out = app.buttons["Sign out"]
+        let out = app.buttons[chinese ? "退出登录" : "Sign out"]
         // The Me page builds its rows lazily on iOS 27: scroll until the row exists and can be tapped.
         for _ in 0..<10 where !(out.exists && out.isHittable) { app.swipeUp() }
         XCTAssertTrue(out.exists && out.isHittable)
         keep(app, "me-sign-out")
         out.tap()
+        if failureLanguage != nil {
+            let retry = app.buttons["lio.signout.retry"]
+            for _ in 0..<2 {
+                XCTAssertTrue(retry.waitForExistence(timeout: 10))
+                XCTAssertTrue(app.staticTexts[chinese ? "退出未完成，请重试" : "Sign-out incomplete. Try again."].exists)
+                XCTAssertTrue(app.staticTexts[chinese ? "退出成功前，重新打开 App 仍可能恢复之前的账号" :
+                    "If you reopen the app before sign-out finishes, your previous account may be restored."].exists)
+                XCTAssertTrue(app.buttons["lio.support.sos"].isHittable)
+                XCTAssertFalse(app.alerts.firstMatch.exists)
+                XCTAssertFalse(app.staticTexts["lio.signin.heading"].exists)
+                XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch.exists)
+                XCTAssertFalse(me.exists)
+                retry.tap()
+            }
+        }
         XCTAssertTrue(app.staticTexts["lio.signin.heading"].waitForExistence(timeout: 20))
         try expectLabel(app, "fixture.signin.state", "not-signed-in")
         app.buttons["fixture.signin.inspect"].tap()

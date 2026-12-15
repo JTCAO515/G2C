@@ -25,6 +25,8 @@ public enum DevelopmentAccountState: Equatable, Sendable {
 /// Local development identities only. This does not replace the production SDK host.
 /// Verification and activation are supplied by the trusted DEBUG simulator root.
 @MainActor @Observable public final class DevelopmentAccountHost {
+    public enum SignOutIssue: Equatable, Sendable { case unconfirmed, cleanupPending }
+    public private(set) var signOutIssue: SignOutIssue?
     public let choices: [DevelopmentAccountChoice]
     public let demoMode: Bool
     public private(set) var state: DevelopmentAccountState = .signedOut
@@ -114,7 +116,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     }
 
     public func signIn(_ choiceID: String) {
-        guard choices.contains(where: { $0.id == choiceID }) else { return }
+        guard signOutIssue == nil, choices.contains(where: { $0.id == choiceID }) else { return }
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
         do {
@@ -162,7 +164,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
 
     public func checkFormalSignIn(_ attempt: FormalSignInAttempt) throws {
         try Task.checkCancellation()
-        guard formalSignInID == attempt.id, shell.generation == attempt.generation else { throw CancellationError() }
+        guard signOutIssue == nil, formalSignInID == attempt.id, shell.generation == attempt.generation else { throw CancellationError() }
     }
 
     /// Check again on the main actor before accepting the response or handing a grant to the session host.
@@ -207,7 +209,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// A signed Beta obtains candidate bytes from the fixed-origin invite
     /// exchange. A late exchange cannot save or activate after identity changes.
     public func signIn(exchanging exchange: @escaping @MainActor () async throws -> SessionMaterial) {
-        guard demoMode else { return }
+        guard demoMode, signOutIssue == nil else { return }
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
         let operation: SessionOperation
@@ -257,7 +259,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         case .rejected, .serverRejected: denial = .rejected
         case .accepted, .networkUnknown: return false
         }
-        signOut()
+        endSession(userRequested: false)
         if state == .signedOut { state = denial }
         return true
     }
@@ -265,7 +267,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// Called once by the unlocked Beta launch root, after cleanup recovery. The App checks
     /// the grant format independently of the device receipt. No business client before verify.
     public func restoreConfirmedProvider(eligible: (SessionMaterial) throws -> Bool) throws {
-        guard demoMode, !attemptedLaunch, state == .signedOut, formalSignInID == nil else { return }
+        guard demoMode, signOutIssue == nil, !attemptedLaunch, state == .signedOut, formalSignInID == nil else { return }
         attemptedLaunch = true
         guard let (candidate, operation) = try session.beginConfirmedRestore(),
               try eligible(candidate), let (id, generation) = begin(),
@@ -280,6 +282,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
 
     /// Called only by an explicit Restore button.
     public func restore() {
+        guard signOutIssue == nil else { return }
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
         providerSession = false
@@ -301,17 +304,30 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         }
     }
 
-    public func signOut() {
+    public func signOut() { endSession(userRequested: true) }
+
+    /// The server has already retired the account. Do not report a recoverable login.
+    public func finishConfirmedDeletion() { endSession(userRequested: false) }
+
+    private func endSession(userRequested: Bool) {
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
+        // The shell and all pending callbacks are fenced. Persist departure before
+        // fallible auxiliary cleanup. A cache error must not prevent the Keychain attempt.
+        let result = session.clearWithSettlement()
+        guard request == id, shell.generation == generation else { return }
         var cacheFailed = false
         if let clearOffline { do { try clearOffline() } catch { cacheFailed = true } }
         guard request == id, shell.generation == generation else { return }
-        let result = session.clearWithSettlement()
-        guard request == id, shell.generation == generation else { return }
         switch result {
-        case .cleared: state = cacheFailed ? .storageUnavailable : .signedOut
-        case .failed: state = .storageUnavailable
+        case .cleared:
+            state = cacheFailed ? .storageUnavailable : .signedOut
+            signOutIssue = userRequested && demoMode && cacheFailed ? .cleanupPending : nil
+        case .failed:
+            state = .storageUnavailable
+            if userRequested && demoMode {
+                signOutIssue = session.departureRecorded ? .cleanupPending : .unconfirmed
+            }
         case .replaced: break
         }
     }

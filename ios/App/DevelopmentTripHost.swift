@@ -1372,10 +1372,63 @@ private var developmentHostEnvironment: [String: String] {
         return scope
     }
 
+    // Keep the failed owner if SwiftUI recreates the launch view in this process.
+    // This is not a durable logout marker and cannot survive a force quit.
+    private(set) static var interruptedSignOut: DevelopmentAccountRoot?
+    var interruptedShell: ShellState { shell }
+    private enum PendingSupportCleanup {
+        case resolve
+        case clear(LocalSupportKeychainDraft.Scope)
+    }
+    private var pendingSupportCleanup: PendingSupportCleanup?
+
+    var signOutIssue: DevelopmentAccountHost.SignOutIssue? {
+        accounts.signOutIssue ?? (pendingSupportCleanup == nil ? nil : .cleanupPending)
+    }
+
     func signOutWithLocalSupportCleanup() throws {
-        defer { accounts.signOut() }
-        let departure = Result { try accounts.recordDeparture() }
-        let scope = try supportScopeForSignOut()
+        let captured = Result { try supportScopeForSignOut() }
+        accounts.signOut()
+        if accounts.signOutIssue != nil {
+            Self.interruptedSignOut = self
+            // Only retain the cleanup scope, never a private draft or credential.
+            switch captured {
+            case .success(let scope): pendingSupportCleanup = .clear(scope)
+            case .failure: pendingSupportCleanup = .resolve
+            }
+            retrySupportCleanup()
+            return
+        }
+        // Preserve the existing, distinct help-draft and medical-card alerts.
+        try clearLocalSupport(try captured.get())
+    }
+
+    func retrySignOut() {
+        guard Self.interruptedSignOut === self, signOutIssue != nil else { return }
+        retrySupportCleanup()
+        if accounts.signOutIssue != nil { accounts.signOut() }
+        if signOutIssue == nil { Self.interruptedSignOut = nil }
+    }
+
+    private func retrySupportCleanup() {
+        guard let pendingSupportCleanup else { return }
+        do {
+            let scope: LocalSupportKeychainDraft.Scope
+            switch pendingSupportCleanup {
+            case .resolve:
+                scope = try supportScopeForSignOut()
+                self.pendingSupportCleanup = .clear(scope)
+            case .clear(let original): scope = original
+            }
+            try clearLocalSupport(scope)
+            self.pendingSupportCleanup = nil
+        } catch {
+            // Keep the original cleanup pending and the retry surface visible.
+            return
+        }
+    }
+
+    private func clearLocalSupport(_ scope: LocalSupportKeychainDraft.Scope) throws {
         var medicalCardFailed = false
         if case .account(_, let account) = scope {
             // A-8 (#2852, #1790): this account's reminders on this phone, waiting and shown. Read asynchronously
@@ -1395,12 +1448,11 @@ private var developmentHostEnvironment: [String: String] {
             throw error
         }
         if medicalCardFailed { throw LocalSupportSignOutFailure.medicalCard }
-        try departure.get()
     }
 
     func finishDemoCleanup() {
         guard cleanup?.presentation.controlsFinalized == true else { return }
-        accounts.signOut()
+        accounts.finishConfirmedDeletion()
     }
     #endif
 

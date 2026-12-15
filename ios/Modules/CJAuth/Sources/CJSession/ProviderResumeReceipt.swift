@@ -41,18 +41,20 @@ struct ProviderResumeReceipt {
         material.withBytes { Data(SHA256.hash(data: $0)) }
     }
 
-    func deny() throws {
+    func deny(recorded: inout Bool) throws {
         // An atomic file replacement needs a writable directory. Revoking this already
         // allocated byte only needs write access to the file. Empty always means denied.
         let revocation = Result { try revokePermit() }
+        if case .success(true) = revocation { recorded = true }
         try write(Self.denied, to: url)
-        try revocation.get()
+        recorded = true
+        _ = try revocation.get()
     }
 
-    private func revokePermit() throws {
+    private func revokePermit() throws -> Bool {
         let fd = open(permit.path, O_WRONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard fd >= 0 else {
-            if errno == ENOENT { return } // legacy: the denial receipt still blocks manual restore
+            if errno == ENOENT { return false } // legacy: the denial receipt still blocks manual restore
             throw SessionFailure.storageUnavailable
         }
         defer { close(fd) }
@@ -62,6 +64,7 @@ struct ProviderResumeReceipt {
               fstat(fd, &attributes) == 0, attributes.st_size == 0 else {
             throw SessionFailure.storageUnavailable
         }
+        return true
     }
 
     func record(_ material: SessionMaterial, confirmed: Bool) throws {

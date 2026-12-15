@@ -73,6 +73,42 @@ nonisolated final class FormalSignInFixtureHTTP: URLProtocol, @unchecked Sendabl
     override func stopLoading() { forwardedTask?.cancel(); session?.invalidateAndCancel() }
 }
 
+/// Only in the generated simulator copy. Fail two actual sign-out attempts on the
+/// same app instance, then make the original stores writable for the next retry.
+@MainActor final class FormalExitFixtureStore: SessionPersistence {
+    private let original: KeychainSessionStore
+    private let receipt: URL?
+    private var remaining = 0
+
+    init(_ original: KeychainSessionStore, receipt: URL?) {
+        self.original = original
+        self.receipt = receipt
+        if ProcessInfo.processInfo.environment["FORMAL_EXIT_FAILURE"] == "1" {
+            remaining = 2
+            // A bad fixture setup must fail this test, never substitute a successful exit.
+            try! setWritable(false)
+        }
+    }
+
+    private func setWritable(_ enabled: Bool) throws {
+        guard let receipt else { throw SessionFailure.invalidConfiguration }
+        let files = FileManager.default
+        try files.setAttributes([.posixPermissions: enabled ? 0o600 : 0o400],
+                                ofItemAtPath: receipt.appendingPathExtension("permit").path)
+        try files.setAttributes([.posixPermissions: enabled ? 0o700 : 0o500],
+                                ofItemAtPath: receipt.deletingLastPathComponent().path)
+    }
+
+    func load() throws -> SessionMaterial? { try original.load() }
+    func save(_ material: SessionMaterial) throws { try original.save(material) }
+    func clearAndBlock() throws {
+        guard remaining > 0 else { return try original.clearAndBlock() }
+        remaining -= 1
+        if remaining == 0 { try setWritable(true) }
+        throw SessionFailure.storageUnavailable
+    }
+}
+
 /// Observe the real launch root. Never create a second host or initiate restoration in the fixture.
 struct FormalSignInFixture: View {
     let shell: ShellState

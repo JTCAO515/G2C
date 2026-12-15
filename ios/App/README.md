@@ -106,7 +106,12 @@ See [the session policy](../Modules/CJAuth/SESSION-STORE.md).
 After sign-out the suite checks the sign-in screen
 again and the Keychain session slot. The slot must hold only the non-secret
 block marker that `KeychainSessionStore.clearAndBlock` writes, with no session
-bytes and no subject. A cold start after logout must restore nothing. The three
+bytes and no subject. A cold start after logout must restore nothing.
+The Apple case also checks the English and Chinese interrupted sign-out screens.
+The generated simulator fixture makes both file changes fail and rejects the
+Keychain clear twice. It then restores write access and checks that retry clears
+the session, including after a process restart. This does not prove that force
+quitting before any durable write can block a still-valid grant. The three
 subjects must differ.
 
 Server side, everything runs in one local process. It starts a private PG 17 with

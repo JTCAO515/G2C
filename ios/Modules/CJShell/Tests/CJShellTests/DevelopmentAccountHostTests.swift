@@ -11,6 +11,7 @@ import CJSession
     var loads = 0
     var blocked = false
     var saveFailure = false
+    var clearFailure = false
     func load() throws -> SessionMaterial? {
         loads += 1
         if blocked { throw SessionFailure.restorationBlocked }
@@ -20,7 +21,10 @@ import CJSession
         if saveFailure { throw SessionFailure.storageUnavailable }
         value = material; blocked = false
     }
-    func clearAndBlock() throws { value = nil; blocked = true; clears += 1 }
+    func clearAndBlock() throws {
+        if clearFailure { throw SessionFailure.keychain(-25308) }
+        value = nil; blocked = true; clears += 1
+    }
 }
 
 @MainActor private final class DevelopmentChecks {
@@ -234,6 +238,71 @@ import CJSession
         try original.save(SessionMaterial(trustedSDKBytes: Data("A".utf8)),
                           for: original.beginTrustedSDKSave(), confirmedProvider: true)
         return store
+    }
+
+    @Test(arguments: ["none", "permit", "receipt", "keychain", "keychainOnlyFailure"])
+    func failedExitCannotBecomeSignedOutThroughRestoreOrSceneChanges(surviving: String) async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let file = directory.appendingPathComponent("receipt")
+        let permit = file.appendingPathExtension("permit")
+        let manager = FileManager.default
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer {
+            do {
+                try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+                try manager.removeItem(at: directory)
+            } catch { Issue.record("test directory cleanup failed") }
+        }
+        let store = try providerStore(file), checks = DevelopmentChecks()
+        let host = demoHostWithReceipt(try makeShell(), store, checks, file)
+        try host.restoreConfirmedProvider { _ in true }
+        await wait { checks.replies.count == 1 }
+        try #require(checks.replies.count == 1)
+        if surviving != "permit" && surviving != "keychainOnlyFailure" {
+            try manager.setAttributes([.posixPermissions: 0o400], ofItemAtPath: permit.path)
+        }
+        if surviving != "receipt" && surviving != "keychainOnlyFailure" {
+            try manager.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        }
+        store.clearFailure = surviving != "keychain"
+        let expected: DevelopmentAccountHost.SignOutIssue = surviving == "none" ? .unconfirmed : .cleanupPending
+        host.signOut()
+        #expect(host.signOutIssue == expected && !host.isResuming)
+        checks.replies[0].resume(returning: .accepted(account: "A"))
+        host.restore()
+        try host.restoreConfirmedProvider { _ in Issue.record("blocked relaunch"); return true }
+        await #expect(throws: CancellationError.self) {
+            try await host.finishFormalSignIn(host.beginFormalSignInAttempt(), exchange: {
+                Issue.record("blocked exchange")
+                return Data([1])
+            }, material: { try SessionMaterial(trustedSDKBytes: $0) })
+        }
+        host.sceneChanged(.background)
+        host.sceneChanged(.active)
+        await Task.yield()
+        #expect(host.state == .storageUnavailable)
+        #expect(!host.isResuming && unreachable(host) == nil && checks.replies.count == 1)
+        host.signOut()
+        #expect(host.state == .storageUnavailable)
+        #expect(host.signOutIssue == expected)
+        try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: permit.path)
+        store.clearFailure = false
+        host.signOut()
+        #expect(host.state == .signedOut && store.blocked)
+        #expect(host.signOutIssue == nil)
+        let next = demoHostWithReceipt(try makeShell(), store, checks, file)
+        try next.restoreConfirmedProvider { _ in true }
+        next.restore()
+        #expect(next.state == .signedOut && checks.replies.count == 1)
+    }
+
+    private func demoHostWithReceipt(_ shell: ShellState, _ store: DevelopmentStore,
+                                     _ checks: DevelopmentChecks, _ file: URL) -> DevelopmentAccountHost {
+        DevelopmentAccountHost(shell: shell, choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { await checks.check($0) },
+            activate: { _, _, _ in Issue.record("activation after exit") }, invalidate: {}, clearOffline: {})
     }
 
     @Test func coldStartWaitsForVerificationEvenOfflineAndAcrossSceneReentry() async throws {

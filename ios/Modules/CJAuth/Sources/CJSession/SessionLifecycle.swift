@@ -117,7 +117,10 @@ public struct SessionOperation: Equatable, Sendable {
     }
 
     /// Record logout before unrelated cleanup can fail or the process can exit.
-    public func recordDeparture() throws { try receipt?.deny() }
+    public func recordDeparture() throws { try receipt?.deny(recorded: &departureRecorded) }
+
+    /// At least one durable barrier for the current grant, not proof that every cleanup succeeded.
+    public private(set) var departureRecorded = false
 
     public func beginUserRestore() throws -> SessionOperation { try begin(.load) }
     public func beginTrustedSDKSave() throws -> SessionOperation { try begin(.save) }
@@ -168,6 +171,7 @@ public struct SessionOperation: Equatable, Sendable {
     public func save(_ material: SessionMaterial, for operation: SessionOperation, confirmedProvider: Bool) throws {
         try consume(operation, purpose: .save)
         do {
+            departureRecorded = false
             try persistence.save(material)
             guard isCurrent(operation) else { throw SessionFailure.staleOperation }
             // Only verified provider logins and same-owner renewals can replace this binding.
@@ -199,6 +203,7 @@ public struct SessionOperation: Equatable, Sendable {
         do {
             try persistence.clearAndBlock()
             guard generation == clearingGeneration, current == nil else { return .replaced }
+            departureRecorded = true
             if receiptFailure { return .failed(block(SessionFailure.storageUnavailable)) }
             blocked = false; state = .cleared
             return .cleared
