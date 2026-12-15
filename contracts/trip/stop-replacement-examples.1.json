@@ -1,0 +1,71 @@
+{
+  "synthetic_observation": {
+    "provider": "amap",
+    "kind": "place",
+    "reference": "synthetic:poi:synthetic-poi-9",
+    "sha256": "08b5e43dc2b983525bafc2d1bb9d9f9c45ec0b0c321935dbe263372f16375c7a",
+    "payload": {
+      "amap_id": "synthetic-poi-9",
+      "name_zh": "演示地点2",
+      "address": "合成地址九号",
+      "coordinate": {
+        "crs": "GCJ-02",
+        "longitude": "116.405000",
+        "latitude": "39.934000",
+        "raw": "116.405000,39.934000"
+      },
+      "coordinate_role": "entrance"
+    }
+  },
+  "prepare": {
+    "version": "TRIP-stop-replace.1",
+    "request_id": "prep-9",
+    "conversation_id": "lio-dialogue-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "trip_id": "synthetic-s4-trip",
+    "expected_version": 3,
+    "original_hash": "0ed945a7a8efeb7ce368e0a6051893091a504b16922c645af65ea673a6537e29",
+    "item_id": "item-2",
+    "replacement": {
+      "state": "matched",
+      "amap_id": "synthetic-poi-9",
+      "source": {
+        "provider": "amap",
+        "kind": "place",
+        "reference": "synthetic:poi:synthetic-poi-9",
+        "sha256": "08b5e43dc2b983525bafc2d1bb9d9f9c45ec0b0c321935dbe263372f16375c7a"
+      }
+    }
+  },
+  "accept": {
+    "version": "TRIP-stop-decision.1",
+    "review_sha256": "0377ccc5e7b6774106f88c1783aa6f352ac7f65e56feaf4064696e071dd465b3",
+    "decision": {
+      "action_id": "app-accept-9",
+      "kind": "accept",
+      "proposal_id": "proposal-9",
+      "candidate_hash": "b2f15b9df4e65cc141739116cf6b1a78867ffc709f21a3b0236470a597898f2f"
+    }
+  },
+  "receipt": {
+    "action_id": "app-accept-9",
+    "kind": "accept",
+    "proposal_id": "proposal-9",
+    "candidate_hash": "b2f15b9df4e65cc141739116cf6b1a78867ffc709f21a3b0236470a597898f2f",
+    "trip_id": "synthetic-s4-trip",
+    "committed_version": 4
+  },
+  "undo": {
+    "version": "LIO-trip-undo.4",
+    "action_id": "app-undo-9",
+    "conversation_id": "lio-dialogue-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "target": {
+      "trip_id": "synthetic-s4-trip",
+      "expected_version": 4,
+      "original_hash": "5b7e907ece8e6fa95c342da7fba0c1179abd7dc6005f19a00c749333e16d1186",
+      "content_version": "structured.4",
+      "restore_version": 3,
+      "restore_hash": "0ed945a7a8efeb7ce368e0a6051893091a504b16922c645af65ea673a6537e29",
+      "restore_content_version": "structured.4"
+    }
+  }
+}

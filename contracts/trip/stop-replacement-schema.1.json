@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://go2china.space/contracts/trip/stop-replacement-schema.1.json",
+  "title": "One stop on a saved structured.4 Trip, outside JOURNEY",
+  "oneOf": [
+    {"$ref": "#/$defs/Prepare"},
+    {"$ref": "#/$defs/Review"},
+    {"$ref": "#/$defs/Decision"}
+  ],
+  "$defs": {
+    "Id": {"$ref": "../message/lio-trip-history-schema.4.json#/$defs/Id"},
+    "Hash": {"$ref": "../message/lio-trip-history-schema.4.json#/$defs/Hash"},
+    "Selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "amap_id", "source"],
+      "properties": {
+        "state": {"const": "matched"},
+        "amap_id": {"$ref": "structured-schema.4.json#/$defs/ProviderId"},
+        "source": {
+          "$ref": "structured-schema.4.json#/$defs/RichSourceRef",
+          "properties": {"provider": {"const": "amap"}, "kind": {"const": "place"}}
+        }
+      }
+    },
+    "Name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "text"],
+      "properties": {
+        "state": {"const": "unconfirmed"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"}
+      }
+    },
+    "Prepare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "request_id", "conversation_id", "trip_id", "expected_version", "original_hash", "item_id", "replacement"],
+      "properties": {
+        "version": {"const": "TRIP-stop-replace.1"},
+        "request_id": {"$ref": "#/$defs/Id"},
+        "conversation_id": {"$ref": "../message/lio-trip-history-schema.4.json#/$defs/Undo4/properties/conversation_id"},
+        "trip_id": {"$ref": "#/$defs/Id"},
+        "expected_version": {"$ref": "../message/lio-trip-history-schema.4.json#/$defs/Version"},
+        "original_hash": {"$ref": "#/$defs/Hash"},
+        "item_id": {"$ref": "#/$defs/Id"},
+        "replacement": {"oneOf": [{"$ref": "#/$defs/Selection"}, {"$ref": "#/$defs/Name"}]}
+      }
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "request", "proposal_id", "candidate_hash", "expires_at", "status", "marks", "content", "content_sha256"],
+      "properties": {
+        "version": {"const": "TRIP-stop-review.1"},
+        "request": {"$ref": "#/$defs/Prepare"},
+        "proposal_id": {"$ref": "#/$defs/Id"},
+        "candidate_hash": {"$ref": "#/$defs/Hash"},
+        "expires_at": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "status": {"enum": ["pending", "accepted", "rejected", "expired", "superseded"]},
+        "marks": {"type": "array", "uniqueItems": true, "items": {"enum": ["user", "tombstone"]}},
+        "content": {"$ref": "structured-schema.4.json"},
+        "content_sha256": {"$ref": "#/$defs/Hash"}
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "review_sha256", "decision"],
+      "properties": {
+        "version": {"const": "TRIP-stop-decision.1"},
+        "review_sha256": {"$ref": "#/$defs/Hash"},
+        "decision": {"$ref": "../api/openapi.json#/components/schemas/TripConfirmationRequest"}
+      }
+    }
+  }
+}
