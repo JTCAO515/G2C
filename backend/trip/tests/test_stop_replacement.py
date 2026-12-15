@@ -337,3 +337,90 @@ def test_stop_binding_stays_pinned_through_serialization(target, remove):
             with pytest.raises(Denied, match='preview source binding changed'):
                 boundary.with_operation('synthetic', swap)
         assert boundary.with_operation('synthetic', project) == b'private'
+
+
+def test_prepare_uses_original_business_id_before_selection_and_never_promotes_matched():
+    from cj_trip.stop_replacement import StopPreparation
+    from cj_trip.stop_store import prepare_stop
+
+    original = packed(REQUEST)
+    matched = StopPreparation(packed(EXAMPLE['prepare']))
+    assert matched.request_id == REQUEST['request_id']
+    with patch('cj_trip.stop_store._original', return_value=original), pytest.raises(Conflict):
+        prepare_stop(None, matched)
+    with patch('cj_trip.stop_store._original', return_value=None), pytest.raises(Denied):
+        prepare_stop(None, matched)
+    with pytest.raises(ValueError):
+        StopPreparation(original + b' ')
+
+
+def test_stop_lookup_rechecks_the_stored_display_and_authority_without_renewing():
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from cj_trip import stop_store
+
+    raw = packed(REQUEST)
+    origin = dict(
+        message_scope='owner',
+        run_id='run',
+        needs_scope='needs',
+        needs_id='id',
+        needs_version=3,
+        source=b'original-source',
+        proposed=b'original-needs',
+    )
+    snapshot = SimpleNamespace(raw=b'snapshot')
+    profile = ('current',)
+    cur = Mock()
+    repo = Mock(scope=OWNER)
+    cur.fetchall.return_value = []
+    content = candidate().detail.proposal.content
+    checks = stop_store._date_records(content, json.loads(content))
+    # The stored pending display may outlive its confirmation window.
+    pending = stop_store._review(
+        repo, cur, REQUEST, TRIP, origin, snapshot, profile, content, checks, b'{}', 1
+    )
+    p = pending.detail.proposal
+    row = (
+        raw,
+        TRIP.content,
+        pending.review,
+        TRIP.trip_id,
+        p.proposal_id,
+        'owner',
+        'run',
+        'needs',
+        'id',
+        3,
+        snapshot.raw,
+        sha256(snapshot.raw).hexdigest(),
+        pending.proposed,
+    )
+
+    def read(values=row, status='pending', current=profile):
+        cur.fetchone.return_value = values
+        repo._proposal.return_value = p, pending.detail.candidate_hash, status
+        return stop_store._stored(repo, REQUEST, raw, cur, TRIP, origin, snapshot, current)
+
+    assert read() == pending.review
+    for status in ('expired', 'superseded'):
+        assert read(status=status) == packed(dict(json.loads(pending.review), status=status))
+    for status in ('accepted', 'rejected'):
+        with pytest.raises(Denied):
+            read(status=status)
+    with pytest.raises(Denied):
+        read(current=('changed',))
+    with pytest.raises(Denied):
+        read(values=None)
+    for col, value in (
+        (1, b'changed'),
+        (2, pending.review + b' '),
+        (3, 'other'),
+        (6, 'new-run'),
+        (9, 4),
+        (10, b'new source'),
+        (11, '0' * 64),
+        (12, b'other projection'),
+    ):
+        with pytest.raises(Denied):
+            read(row[:col] + (value,) + row[col + 1 :])

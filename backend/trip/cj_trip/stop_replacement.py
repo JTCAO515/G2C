@@ -4,7 +4,7 @@ No endpoint, writer, signer or persistence. The caller owns the authenticated so
 leases. An old plan's observations cannot authorize a new matched selection.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 
@@ -31,7 +31,7 @@ def _object(raw, size, version, fields):
     return data
 
 
-def preparation(raw):
+def _envelope(raw):
     from cj_message.demo_dialogue import LIO_CHAT_PATTERN
 
     value = _object(
@@ -59,6 +59,10 @@ def preparation(raw):
         or not 1 <= version <= 2**63 - 2
     ):
         raise ValueError('original conversation and version required')
+    return value
+
+
+def _manual(value):
     change = value['replacement']
     if type(change) is not dict:
         raise ValueError('explicit replacement required')
@@ -68,6 +72,25 @@ def preparation(raw):
         raise ValueError('explicit manual replacement required')
     _text(change['text'], 500)
     return value
+
+
+def preparation(raw):
+    return _manual(_envelope(raw))
+
+
+@dataclass(frozen=True, repr=False)
+class StopPreparation:
+    """Capture the business ID from the same immutable bytes used for recovery."""
+
+    raw: bytes
+    request_id: str = field(init=False)
+
+    def __post_init__(self):
+        object.__setattr__(self, 'request_id', _envelope(self.raw)['request_id'])
+
+    def manual_request(self):
+        # Reject same-ID changes before assessing the new selection's eligibility.
+        return _manual(json.loads(self.raw))
 
 
 def decision(raw):

@@ -1,10 +1,11 @@
-"""Read-side prerequisites for STOP-REPLACEMENT-V1. No registration, signing, or writes.
+"""Protected preparation for STOP-REPLACEMENT-V1. No registration, signing or Trip changes.
 
 Only original native4 plans whose history can be held are supported. A caller
 cannot substitute a snapshot from the client for the selected source. Returning
 a candidate from this module never grants permission to save or undo it.
 """
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -18,7 +19,7 @@ from cj_message.needs_binding import needs_scope_for
 from .autosave import _origins_at, refuse_withdrawn
 from .calendar_conversion import fixed_date_conflicts, source_window_conflicts
 from .confirmation import ConfirmationSigner
-from .domain import Action, Conflict, Denied, Receipt, Trip, identifier, packed
+from .domain import Action, CommitUnknown, Conflict, Denied, Receipt, Trip, identifier, packed
 from .lio_history import TripHead, _revision
 from .needs_edit_store import NeedsEdits
 from .needs_lineage import current_origin
@@ -26,7 +27,7 @@ from .place_selection import PLAN_SOURCE
 from .planning_context import TripContext
 from .rich_history import history_sources, protect_fixed
 from .rich_source import capture
-from .stop_replacement import Pending, check_choice, manual_change, pending_review, preparation
+from .stop_replacement import BASIS, Pending, check_choice, manual_change, pending_review, preparation
 from .structured_v4 import calendar_validation_view, parse, validate_candidate
 
 
@@ -71,18 +72,7 @@ def _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at):
         raise Denied('original dated evidence requires its qualified reader')
     doc, new_id = manual_change(request, trip, protected)
     content = packed(doc)
-    # Only the engine's invalidation is new evidence. Never assert weather or
-    # opening hours from a prior check after a place has changed.
-    checks = [
-        dict(
-            provider='checks',
-            kind=c['kind'],
-            reference='stop-reset:' + _hash(content) + ':' + c['kind'],
-            sha256=_hash(packed(c)),
-            payload=c,
-        )
-        for c in doc['date_checks']
-    ]
+    checks = _date_records(content, doc)
     validate_candidate(doc, bound([r for r in records if r['provider'] != 'checks'] + checks))
     calendar = calendar_validation_view(doc)
     dates = tuple(d['date'] for d in calendar['days']) if calendar['calendar']['state'] == 'dated' else ()
@@ -98,12 +88,34 @@ def _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at):
     wanted = [expected if row['item_id'] == item else row for row in previous['fixed_items']]
     if packed(dict(previous, fixed_items=wanted)) != projected.content:
         raise Conflict('other NEEDS changes')
+    return _review(
+        repo, cur, request, trip, origin, snapshot, profile, content, checks, projected.content, expires_at
+    )
+
+
+def _date_records(content, doc):
+    # Only the engine's invalidation is new evidence. Never assert weather or
+    # opening hours from a prior check after a place has changed.
+    return [
+        dict(
+            provider='checks',
+            kind=c['kind'],
+            reference='stop-reset:' + _hash(content) + ':' + c['kind'],
+            sha256=_hash(packed(c)),
+            payload=c,
+        )
+        for c in doc['date_checks']
+    ]
+
+
+def _review(repo, cur, request, trip, origin, snapshot, profile, content, checks, proposed, expires_at):
+    item = request['item_id']
     origins = _origins_at(repo, cur, trip.trip_id, trip.version)
     marks = ['user'] if origins.get(item, 'user') == 'user' else []
     evidence = _hash(
         packed([_hash(origin['source']), _hash(origin['proposed']), _hash(snapshot.raw), profile, checks])
     )
-    return pending_review(repo.scope, request, content, marks, evidence, projected.content, expires_at)
+    return pending_review(repo.scope, request, content, marks, evidence, proposed, expires_at)
 
 
 def preview_guard(repo, boundary, principal):
@@ -148,12 +160,9 @@ def preview_guard(repo, boundary, principal):
     return check
 
 
-def selected_review(repo, raw, expires_at):
-    """Recompute under the original RUN, MESSAGE, Memory, NEEDS and Trip fences.
-
-    Only for internal checks inside a protected operation. A future writer must
-    hold the same inputs through its final CAS, never trust this return as a lease.
-    """
+@contextmanager
+def _held(repo, request):
+    """Original RUN → MESSAGE → Memory → NEEDS. Acquire Trip only inside these leases."""
     from cj_api.local_app import scope_for
     from cj_api.lio_exploration_profile import CONTEXT, decode_context
     from cj_api.local_lio_rich_source import policy_descriptor
@@ -165,7 +174,6 @@ def selected_review(repo, raw, expires_at):
         or type(repo.confirm) is not ConfirmationSigner
     ):
         raise Denied('protected rich sources unavailable')
-    request = preparation(raw)
     source = repo.needs_edits.source
     extra = repo.rich_undo_sources
     principal = source.admit()
@@ -220,20 +228,173 @@ def selected_review(repo, raw, expires_at):
                 raise Denied('current profile changed')
             check_binding()
 
-        with repo.transaction(before_commit=check) as cur:
-            refuse_withdrawn(repo, cur, trip.trip_id)
-            cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND trip_id=%s', (repo.scope, trip.trip_id))
-            if cur.fetchone():
-                raise Denied('Journey copies are excluded')
-            NeedsEdits._selected(cur, repo, trip, origin)
-            if NeedsEdits._trip(cur, repo, trip.trip_id) != trip or current_origin(cur, repo, trip) != origin:
-                raise Conflict('selected Trip or source changed')
-            cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
-            if type(expires_at) is not int or cur.fetchone()[0] >= expires_at:
-                raise Conflict('expired preparation')
-            result = _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at)
+        yield trip, origin, snapshot, profile, check
     check_binding()
-    return result
+
+
+@contextmanager
+def _selected(repo, request, *, preparing=False):
+    committed = False
+    try:
+        with _held(repo, request) as (trip, origin, snapshot, profile, check):
+            with repo.transaction(before_commit=check) as cur:
+                refuse_withdrawn(repo, cur, trip.trip_id)
+                cur.execute(
+                    'SELECT 1 FROM cj_journey WHERE scope=%s AND trip_id=%s', (repo.scope, trip.trip_id)
+                )
+                if cur.fetchone():
+                    raise Denied('Journey copies are excluded')
+                NeedsEdits._selected(cur, repo, trip, origin)
+                if (
+                    NeedsEdits._trip(cur, repo, trip.trip_id) != trip
+                    or current_origin(cur, repo, trip) != origin
+                ):
+                    raise Conflict('selected Trip or source changed')
+                yield cur, trip, origin, snapshot, profile
+            committed = preparing
+    except BaseException as error:
+        # The Trip transaction can finish before an enclosing lease fails on exit.
+        if committed:
+            raise CommitUnknown('query the original stop preparation') from error
+        raise
+
+
+def selected_review(repo, raw, expires_at):
+    """Original non-persistent preview. Never accept it as a preparation or lease."""
+    request = preparation(raw)
+    with _selected(repo, request) as (cur, trip, origin, snapshot, profile):
+        cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
+        if type(expires_at) is not int or cur.fetchone()[0] >= expires_at:
+            raise Conflict('expired preparation')
+        return _candidate(repo, cur, request, trip, origin, snapshot, profile, expires_at)
+
+
+def _original(repo, request_id):
+    with repo.transaction() as cur:
+        cur.execute(
+            'SELECT original_input FROM cj_trip_needs_edit WHERE scope=%s AND request_id=%s',
+            (repo.scope, request_id),
+        )
+        row = cur.fetchone()
+        return None if row is None else bytes(row[0])
+
+
+def stop_preparation(repo, request_id):
+    raw = _original(repo, identifier(request_id))
+    if raw is None:
+        return None
+    request = preparation(raw)
+    if request['request_id'] != request_id:
+        raise Denied('original stop request ID changed')
+    with _selected(repo, request) as held:
+        return _stored(repo, request, raw, *held)
+
+
+def prepare_stop(repo, request):
+    previous = _original(repo, request.request_id)
+    if previous is not None and previous != request.raw:
+        raise Conflict('stop preparation ID input conflict')
+    value = request.manual_request()
+    with _selected(repo, value, preparing=True) as held:
+        cur, trip, origin, snapshot, profile = held
+        # A concurrent writer may have finished while the source locks were acquired.
+        prior = _stored(repo, value, request.raw, *held, required=previous is not None)
+        if prior is not None:
+            return prior
+        cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
+        expires = int(cur.fetchone()[0]) + 300
+        pending = _candidate(repo, cur, value, trip, origin, snapshot, profile, expires)
+        _publish(repo, cur, request, trip, origin, snapshot, pending)
+        return pending.review
+
+
+def _publish(repo, cur, request, trip, origin, snapshot, pending):
+    """One scope lock and transaction for the proposal, source and original display."""
+    p = pending.detail.proposal
+    if len(snapshot.raw) > 4_000_000 or len(pending.proposed) > 131072:
+        raise Denied('stop preparation exceeds the source storage bound')
+    repo._insert_pending(cur, p, pending.detail.candidate_hash)
+    cur.execute(
+        'INSERT INTO cj_trip_needs_basis(scope,proposal_id,message_scope,run_id,needs_scope,needs_id,'
+        'needs_version,source_input,source_sha256,proposed_input) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+        (
+            repo.scope,
+            p.proposal_id,
+            origin['message_scope'],
+            origin['run_id'],
+            origin['needs_scope'],
+            origin['needs_id'],
+            origin['needs_version'],
+            snapshot.raw,
+            _hash(snapshot.raw),
+            pending.proposed,
+        ),
+    )
+    cur.execute(
+        'INSERT INTO cj_trip_needs_edit(scope,request_id,proposal_id,trip_id,original_input,original_content,diff) '
+        'VALUES(%s,%s,%s,%s,%s,%s,%s)',
+        (
+            repo.scope,
+            request.request_id,
+            p.proposal_id,
+            trip.trip_id,
+            request.raw,
+            trip.content,
+            pending.review,
+        ),
+    )
+
+
+def _stored(repo, request, raw, cur, trip, origin, snapshot, profile, *, required=True):
+    """Verify the stored bytes against their original authority. Never rerun the edit engine."""
+    cur.execute(
+        'SELECT e.original_input,e.original_content,e.diff,e.trip_id,e.proposal_id,b.message_scope,b.run_id,'
+        'b.needs_scope,b.needs_id,b.needs_version,b.source_input,b.source_sha256,b.proposed_input '
+        'FROM cj_trip_needs_edit e LEFT JOIN cj_trip_needs_basis b USING(scope,proposal_id) '
+        'WHERE e.scope=%s AND e.request_id=%s',
+        (repo.scope, request['request_id']),
+    )
+    row = cur.fetchone()
+    if row is None:
+        if required:
+            raise Denied('original stop preparation disappeared')
+        return None
+    saved_input, saved_trip, review, trip_id, proposal_id = row[:5]
+    source, source_hash, proposed = row[10:]
+    if bytes(saved_input) != raw:
+        raise Conflict('stop preparation ID input conflict')
+    if (
+        bytes(saved_trip) != trip.content
+        or trip_id != trip.trip_id
+        or request['original_hash'] != _hash(trip.content)
+        or row[5:10]
+        != (
+            origin['message_scope'],
+            origin['run_id'],
+            origin['needs_scope'],
+            origin['needs_id'],
+            origin['needs_version'],
+        )
+        or bytes(source) != snapshot.raw
+        or source_hash != _hash(snapshot.raw)
+    ):
+        raise Denied('stop preparation source changed')
+    p, digest, status = repo._proposal(cur, proposal_id)
+    if p.basis_version != BASIS or status not in ('pending', 'expired', 'superseded'):
+        raise Denied('original stop preparation unavailable or requires decision evidence')
+    doc = json.loads(p.content)
+    if doc.get('content_version') != 'structured.4':
+        raise Denied('original structured.4 candidate required')
+    checks = _date_records(p.content, doc)
+    original = _review(
+        repo, cur, request, trip, origin, snapshot, profile, p.content, checks, bytes(proposed), p.expires_at
+    )
+    stored = bytes(review)
+    if original.detail.proposal != p or original.detail.candidate_hash != digest or original.review != stored:
+        raise Denied('stored stop review differs from its protected original')
+    if status == 'pending':
+        return stored
+    return packed(dict(json.loads(stored), status=status))
 
 
 @dataclass(frozen=True, repr=False)
