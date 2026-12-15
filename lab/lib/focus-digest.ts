@@ -80,6 +80,8 @@ export function digestInput(history: Step[], generation: number, reasons: Reason
       why: target.plan.note,
     } : { first: true, why: target.plan.note },
     this_generation: {
+      judged_by: target.plan.jury === 'single' ? 'one judge (Claude Opus) screening' : 'both judges'
+        + (target.plan.confirming ? ', confirming a promotion' : ''),
       complete_pairs: paired.length, live_average: round1(mean(paired.map(row => row.marks[0].score!))),
       failed: summary.failed, interrupted: summary.interrupted,
       variants: summary.results.map(result => ({

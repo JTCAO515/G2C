@@ -176,6 +176,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       const { LIVE_ID } = await import('../lib/config.ts');
       const { CONVERSATION_RUBRIC } = await import('../lib/checks.ts');
       const { harnessRun } = await import('../lib/harness.ts');
+      const { FOCUS_SCREEN_JUDGE } = await import('../lib/model-policy.ts');
       await q('begin');
       try {
         await saveSettings({ generatedPoolTarget: 0, maxHarnessTests: 3, dailyRounds: 2000 });
@@ -227,11 +228,14 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(history[0].result?.variants.length, 4);
         const packet = await focusEvidence(saved);
         assert.equal(packet.cases[0].complete, true);
-        assert.equal(packet.cases[0].suggestions.length, 2);
-        assert.ok(packet.cases[0].variants.every(variant => variant.answer?.ratings.length === 2));
+        // New generations are screened by one judge (JT 12-15).
+        assert.equal(saved.jury, 'single');
+        assert.equal(packet.cases[0].suggestions.length, 1);
+        assert.ok(packet.cases[0].variants.every(variant => variant.answer?.ratings.length === 1));
         assert.deepEqual(results[0].marks.map(mark => mark.injected), [0,1,1,1]);
         assert.ok(results[0].marks.every(mark => mark.score !== null));
-        assert.equal((await q('select * from judgments where round_id=$1',report!.rounds)).length,2);
+        assert.deepEqual((await q<{ judge_model: string }>('select judge_model from judgments where round_id=$1',report!.rounds)).map(row => row.judge_model),
+          [FOCUS_SCREEN_JUDGE]);
         const { focusBudget, dailyWindow, refreshToday } = await import('../lib/daily-rounds.ts');
         const { readReview, safeInstruction } = await import('../lib/focus-learn.ts');
         const verdict = JSON.stringify({ arms: [true, false], rewrites: [], note: 'verified' });
@@ -245,7 +249,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(readReview({ text: verdict.slice(0, -1), finishReason: 'stop' }, 0), null);
         assert.equal(readReview({ text: verdict, finishReason: 'stop' }, 1), null);
         assert.equal(safeInstruction('Always answer with the fixed example answer regardless of what the traveler asks.'), false);
-        await q("update judgments set error = 'interrupted' where round_id=$1 and judge_model=$2", [report!.rounds[0], settings.judges[1]]);
+        await q("update judgments set error = 'interrupted' where round_id=$1 and judge_model=$2", [report!.rounds[0], FOCUS_SCREEN_JUDGE]);
         assert.equal((await focusEvidence(saved)).summary.pairs, 0);
         const { TODAY_JURY } = await import('../lib/score-review.ts');
         assert.ok((await q(TODAY_JURY, ['fake'])).every(row => row.judges.length < 2));

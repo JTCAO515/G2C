@@ -21,21 +21,23 @@ export function armKey(arm: Pick<Arm, 'text' | 'keywords'>) {
 
 export const isRewriteGeneration = (generation: number) => generation % REWRITE_EVERY === 0;
 
-export type Generation = { generation: number; samples: Sample[]; arms: Arm[]; rows: Observation[] };
-type Entry = { generation: number; question: string; band: Sample['band']; rewrite: boolean; marks: Map<string, Mark> };
+/** jury: 'single' — one judge screens (JT 12-15, to halve the judging cost); absent or 'double' — both judges score. */
+export type Jury = 'single' | 'double';
+export type Generation = { generation: number; samples: Sample[]; arms: Arm[]; rows: Observation[]; jury?: Jury };
+type Entry = { generation: number; question: string; band: Sample['band']; rewrite: boolean; double: boolean; marks: Map<string, Mark> };
 
 const usable = (mark: Mark | undefined): mark is Mark & { score: number; accuracy: number } =>
   !!mark && !mark.failed && mark.score !== null && mark.accuracy !== null;
 
 /** Every finished answer of the series, keyed by contestant: 'live' or an arm key. */
 export function entries(generations: Generation[]): Entry[] {
-  return generations.flatMap(({ generation, samples, arms, rows }) => rows.flatMap((row, index) => {
+  return generations.flatMap(({ generation, samples, arms, rows, jury }) => rows.flatMap((row, index) => {
     if (row.interrupted) return [];
     const sample = samples[index];
     if (!sample || sample.id !== row.question) return [];
     const marks = new Map<string, Mark>();
     row.marks.forEach((mark, slot) => marks.set(slot ? armKey(arms[slot - 1]) : LIVE, mark));
-    return [{ generation, question: row.question, band: sample.band, rewrite: !!sample.rewritten, marks }];
+    return [{ generation, question: row.question, band: sample.band, rewrite: !!sample.rewritten, double: jury !== 'single', marks }];
   }));
 }
 
@@ -81,7 +83,7 @@ export function compare(all: Entry[], candidate: string, reference: string, word
 export type Verdict = { key: string; versus: string; result: Comparison; outcome: 'promote' | 'drop' | 'keep' };
 
 /** Each challenger against the reigning champion (the live prompt until one is promoted). */
-export function decide(all: Entry[], champion: string | null, challengers: string[]): { verdicts: Verdict[]; promoted: string | null } {
+export function decide(all: Entry[], champion: string | null, challengers: string[], blocked: ReadonlySet<string> = new Set()): { verdicts: Verdict[]; promoted: string | null } {
   const versus = champion ?? LIVE;
   const verdicts = challengers.map((key): Verdict => {
     const result = compare(all, key, versus);
@@ -89,7 +91,7 @@ export function decide(all: Entry[], champion: string | null, challengers: strin
       && result.accuracy !== null && result.accuracy >= 0 && result.red === 0 && (result.strong === null || result.strong >= 0);
     const hopeless = result.pairs >= DROP_PAIRS || (result.pairs >= PROMOTE_PAIRS && result.high !== null && result.high < 0)
       || result.red > 0;
-    return { key, versus, result, outcome: proven ? 'promote' : hopeless ? 'drop' : 'keep' };
+    return { key, versus, result, outcome: proven && !blocked.has(key) ? 'promote' : hopeless ? 'drop' : 'keep' };
   });
   const best = verdicts.filter(verdict => verdict.outcome === 'promote').sort((a, b) => b.result.gain! - a.result.gain!)[0];
   // Only one promotion at a time: the other proven challengers stay and are compared with the new champion next.
@@ -121,14 +123,46 @@ export function noise(all: Entry[]) {
 export type Lineup = { champion: Arm | null; arms: Arm[]; vacancies: number; verdicts: Verdict[]; promoted: string | null; dropped: string[] };
 
 /** The next generation's arms: the champion first, surviving challengers in their slots, then room for new ones. */
-export function lineup(all: Entry[], current: Arm[], championKey: string | null): Lineup {
+export function lineup(all: Entry[], current: Arm[], championKey: string | null, blocked: ReadonlySet<string> = new Set()): Lineup {
   const champion = championKey ? current.find(arm => armKey(arm) === championKey) ?? null : null;
   const challengers = current.filter(arm => armKey(arm) !== championKey);
-  const { verdicts, promoted } = decide(all, championKey, challengers.map(armKey));
+  const { verdicts, promoted } = decide(all, championKey, challengers.map(armKey), blocked);
   const dropped = verdicts.filter(verdict => verdict.outcome === 'drop').map(verdict => verdict.key);
   const next = promoted ? current.find(arm => armKey(arm) === promoted)! : champion;
   // A dethroned champion leaves: its challenger beat it on the same rounds.
   const stay = challengers.filter(arm => armKey(arm) !== promoted && !dropped.includes(armKey(arm)));
   const arms = [...(next ? [next] : []), ...stay].slice(0, ARM_SLOTS);
   return { champion: next, arms, vacancies: ARM_SLOTS - arms.length, verdicts, promoted, dropped };
+}
+
+/**
+ * The next lineup when generations are screened by one judge (JT 12-15): a challenger that passes promotion on the
+ * pooled results is not promoted at once. The next generation is scored by both judges with the same arms, and the
+ * challenger is promoted only if, on the double-judged rounds of that generation, it is still no worse than the one it
+ * would replace (mean gain and accuracy not below 0, no red line the other side did not break). A challenger that fails
+ * this confirmation is never sent to confirmation again and stays until it is dropped by the usual rules.
+ * confirming: the arm key the generation that just finished was confirming, if any.
+ */
+export type Screened = Lineup & { jury: Jury; confirming: string | null; unconfirmed: string[] };
+export function screen(all: Entry[], current: Arm[], championKey: string | null, confirming: string | null, unconfirmed: string[]): Screened {
+  const failed = new Set(unconfirmed);
+  let confirmed = false;
+  if (confirming) {
+    const finished = Math.max(...all.map(entry => entry.generation));
+    // Every double-judged round of that generation counts, whatever its wording.
+    const checked = compare(all.filter(entry => entry.double && entry.generation === finished).map(entry => ({ ...entry, rewrite: false })),
+      confirming, championKey ?? LIVE);
+    confirmed = checked.pairs > 0 && checked.gain !== null && checked.gain >= 0 && checked.accuracy !== null && checked.accuracy >= 0
+      && checked.red === 0;
+    if (!confirmed) failed.add(confirming);
+  }
+  // Challengers that failed confirmation are judged as if they could not be promoted.
+  const base = lineup(all, current, championKey, failed);
+  if (!base.promoted || (confirmed && base.promoted === confirming)) return { ...base, jury: 'single', confirming: null, unconfirmed: [...failed] };
+  // Hold the promotion: same arms (the drops still apply), both judges next generation.
+  const champion = championKey ? current.find(arm => armKey(arm) === championKey) ?? null : null;
+  const stay = current.filter(arm => armKey(arm) !== championKey && !base.dropped.includes(armKey(arm)));
+  const arms = [...(champion ? [champion] : []), ...stay].slice(0, ARM_SLOTS);
+  return { champion, arms, vacancies: ARM_SLOTS - arms.length, verdicts: base.verdicts, promoted: null, dropped: base.dropped,
+    jury: 'double', confirming: base.promoted, unconfirmed: [...failed] };
 }

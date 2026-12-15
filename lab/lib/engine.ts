@@ -27,6 +27,8 @@ import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUse
 export type Question = {
   id: string; source: string; locale: string; scenario: string; turns: string[]; checks: QuestionChecks;
   reference_answer: string | null; priority: number; runs: number; comparison_report?: string;
+  /** A 50-question series generation screened by fewer judges than the full comparison panel (JT 12-15). */
+  focus_jury?: string[];
 };
 type Contestant = {
   id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean;
@@ -402,7 +404,10 @@ export async function runRound(question: Question, settings: Settings, day?: str
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
   const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
   // Controlled rounds are isolated: one baseline, the chosen variants, the comparison jury and every other judge free.
-  const fullPanel = comparisonJudges(eligibleJudges);
+  // A screened 50-question generation (JT 12-15) is judged by its own smaller panel, the full one not needed.
+  const screened = question.comparison_report && question.focus_jury ? question.focus_jury : null;
+  if (screened && !screened.every(model => eligibleJudges.includes(model))) throw new Error('复测初筛评委不可用（检查密钥、余额和每日上限）');
+  const fullPanel = screened ? [...screened] : comparisonJudges(eligibleJudges);
   const comparisonJury = question.comparison_report ? fullPanel : null;
   const comparison = comparisonJury ? question.comparison_report : null;
   let contestants = (await q<Contestant>(
