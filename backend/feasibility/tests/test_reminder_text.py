@@ -789,3 +789,25 @@ def test_negation_belongs_to_the_action_not_the_whole_clause(negative, commitmen
         bad = Text(fixed.title, fixed.body + ' ' + commitment, actions)
         assert check(bad, c['record'], 'en', **args(c)) == ['done_for_you']
         assert render(c['record'], 'en', written=bad, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+# --- #3003 review P3s, the preconditions of step 2 -------------------------------------------------------------------
+@pytest.mark.parametrize('digits', ['٢٠:٣٠', '٧', '۲۰', '२०'])
+@pytest.mark.parametrize('language,rest', [('zh', '那班车{}到。'), ('en', ' The train leaves at {}.')])
+def test_digits_of_other_scripts_count_as_numbers(digits, language, rest):
+    now, records = a3_records()
+    record, name = records['night_unverified' if language == 'en' else 'line_zh'], '后海' if language == 'zh' else 'Houhai'
+    fixed = template(record, language, name=name, now=now)
+    body = rt._last_service_parts(record, language, name)[1] + rest.format(digits)
+    assert 'number' in check(Text(fixed.title, body, fixed.actions), record, language, name=name, known_names=KNOWN)
+
+
+@pytest.mark.parametrize('language,rest', [
+    ('zh', '今晚早点走或者打车。'), ('zh', '明天一早再确认。'), ('en', ' Take a taxi tonight.'),
+    ('en', ' Check again tomorrow morning.')])
+def test_a_relative_time_after_the_first_sentence_of_a_last_service_card_is_refused(language, rest):
+    now, records = a3_records()
+    record, name = records['night_unverified' if language == 'en' else 'line_zh'], '后海' if language == 'zh' else 'Houhai'
+    fixed = template(record, language, name=name, now=now)
+    body = rt._last_service_parts(record, language, name)[1] + rest
+    assert 'number' in check(Text(fixed.title, body, fixed.actions), record, language, name=name, known_names=KNOWN)

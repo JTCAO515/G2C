@@ -174,6 +174,37 @@ class RouteChecks(unittest.TestCase):
             self.assertEqual(reminder_text.check(fixed, c['record'], c['language'], name=c['name'],
                                                  known_names=known), [], c['id'])
 
+    def test_the_place_library_is_in_the_known_names_before_a_model_writes_any_text(self):
+        """A-7 step 2 precondition (contracts/reminders/TRIP-REMINDERS.2.md): library names, aliases and pinyin."""
+        known = route.known_names()
+        for name in ('北京奥林匹克公园', 'Olympic Green', 'beijingaolinpikegongyuan', 'bei jing ao lin pi ke gong yuan'):
+            self.assertIn(name, known)
+        c = next(c for c in json.loads((ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_bytes())['cases']
+                 if c['id'] == 'closed-1-zh')
+        fixed = reminder_text.template(c['record'], c['language'], name=c['name'], now=datetime.fromisoformat(c['now']))
+        for claim in ('改去北京奥林匹克公园逛逛。', '不如去奥林匹克公园 (北京)。', 'beijingaolinpikegongyuan 也不错。'):
+            written = reminder_text.Text(fixed.title, fixed.body + claim, fixed.actions)
+            self.assertEqual(reminder_text.check(written, c['record'], 'zh', name=c['name'], known_names=known),
+                             ['place'], claim)
+        english = next(c for c in json.loads((ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_bytes())['cases']
+                       if c['id'] == 'closed-1-en')
+        fixed = reminder_text.template(english['record'], 'en', name=english['name'], now=datetime.fromisoformat(english['now']))
+        written = reminder_text.Text(fixed.title, fixed.body + ' Try Olympic Green instead.', fixed.actions)
+        self.assertEqual(reminder_text.check(written, english['record'], 'en', name=english['name'], known_names=known),
+                         ['place'])
+
+    def test_a_place_library_that_does_not_load_does_not_blank_the_template_words(self):
+        cases = json.loads((ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_bytes())['cases']
+        c = next(c for c in cases if c['id'] == 'closed-1-zh')
+        route.known_names.cache_clear()
+        try:
+            with patch('cj_fact.places.load_city', side_effect=OSError('gone')):
+                self.assertIsNotNone(route.words(c['record'], rich(), 'zh', NOW))
+                with self.assertRaises(OSError):
+                    route.known_names()  # the model writer cannot be given a weaker list
+        finally:
+            route.known_names.cache_clear()
+
     def test_words_for_a_weather_record_and_a_failure_that_keeps_the_record(self):
         cases = json.loads((ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_bytes())['cases']
         weather = next(c for c in cases if c['id'] == 'weather-1-en')['record']

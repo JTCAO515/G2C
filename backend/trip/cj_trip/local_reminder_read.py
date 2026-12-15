@@ -84,7 +84,10 @@ def text_enabled(environ=None):
 @lru_cache(maxsize=1)
 def known_names():
     """Place and city names a card's words may not bring in on their own (reminder_text.check `place`): the booking
-    rules' names and aliases and the metro cities' names, two characters or longer."""
+    rules' names and aliases, the metro cities' names, and the place library's Chinese and English names, aliases and
+    toneless pinyin (step 2 of A-7 needs the library in the list before a model writes any text). Two characters or
+    longer; a pinyin spelling is kept only from four letters. A copy of the library that does not load fails the
+    whole list, so no card is worded with a weaker one."""
     names = set()
     for rule in attraction.load_rules()['rules']:
         names.update((rule['name']['zh'], rule['name']['en'], *rule['aliases']))
@@ -92,15 +95,33 @@ def known_names():
     cities = json.loads(TABLE.read_text('utf-8'))
     for city in cities.values():
         names.update((city['name_zh'], city['name_en']))
+    names.update(_library_names())
     return tuple(sorted(n for n in names if type(n) is str and len(n.strip()) >= 2))
+
+
+def _library_names():
+    from pypinyin import lazy_pinyin
+    from cj_fact import places
+    for city in places.CITIES:
+        for place in places.load_city(city)['places']:
+            zh = [n for n in (place.get('name_zh'), *(place.get('aliases_zh') or ())) if type(n) is str and n.strip()]
+            yield from zh
+            yield from (n for n in (place.get('name_en'), *(place.get('aliases_en') or ())) if type(n) is str)
+            for name in zh:
+                letters = lazy_pinyin(name)
+                for spelled in (''.join(letters), ' '.join(letters)):
+                    if len(spelled) >= 4 and spelled.isascii():
+                        yield spelled
 
 
 def words(record, content, language, now):
     """The `text` of one record in a TRIP-REMINDERS.2 reply. A record the words cannot be made for keeps its place with
     `text` null: the reminders themselves still go out, as in .1. Only the kind is logged, never the trip."""
     try:
+        # Step 1 words every card from the template, which needs no place list: a library copy that fails to load must
+        # not blank the cards. The step that lets a model write passes `known_names()` to `reminder_text_writer.write`.
         worded = reminder_text.render(record, language, name=item_name(content, record['subject']['item_id'], language),
-                                      now=now, known_names=known_names())
+                                      now=now)
     except Exception as error:
         LOGGER.warning('trip_reminder_text_failed kind=%s error=%s', record.get('kind'), type(error).__name__)
         return None

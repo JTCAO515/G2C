@@ -21,6 +21,7 @@ from eval.dashscope_budget import DashScopeDay
 from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize,
                    worst_cost_cny)
 from .memory_extract import MemoryExtract
+from .reminder_text import ReminderText
 from .tool_choice import ToolChoice
 
 # --real 用的密钥必须是评测那两把（指纹登记在 eval.multiturn.judge）：现网密钥不许拿来跑评测。
@@ -37,7 +38,7 @@ def check_keys(candidates, environ):
             raise SystemExit(f'{variable} 不是评测密钥 {item}（指纹不一致或没设置），停止评测（不打印密钥）')
 
 
-ADAPTERS = {'memory_extract': MemoryExtract, 'tool_choice': ToolChoice}
+ADAPTERS = {'memory_extract': MemoryExtract, 'reminder_text': ReminderText, 'tool_choice': ToolChoice}
 ROOT = Path(__file__).resolve().parents[2]
 
 
