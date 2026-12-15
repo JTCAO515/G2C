@@ -348,6 +348,8 @@ class GuardedConnection(Connection):
         self.has_scope, self.newest, self.fail_guard, self.last = has_scope, newest, fail_guard, None
 
     def execute(self, sql, parameters=None):
+        if sql == recorder.LOCK_WAIT:
+            return self
         self.log.append(('guard', sql, parameters))
         if self.fail_guard:
             raise OSError('guard unavailable')
@@ -408,7 +410,23 @@ def test_a_batch_without_any_floor_asks_nothing_and_a_missing_scope_row_checks_n
     db = GuardedDatabase(has_scope=False, newest=9)
     sink = cj_trace.PgSink(db)
     sink.write([item(floor=1)])
-    assert len(written(db)) == 1 and sink.stale == 0
+    assert written(db) == [] and sink.stale == 1          # the newest epoch is read whether or not a scope row exists
+
+
+def test_a_retried_row_keeps_its_floor():
+    class FailsOnce(GuardedDatabase):
+        calls = 0
+
+        def connect(self, scope):
+            connection = super().connect(scope)
+            FailsOnce.calls += 1
+            if FailsOnce.calls == 1:
+                connection.executemany = lambda sql, rows: (_ for _ in ()).throw(OSError('batch refused'))
+            return connection
+    db = FailsOnce(newest=3)
+    sink = cj_trace.PgSink(db)
+    sink.write([item(name='old', floor=1), item(name='new', floor=3)])
+    assert [row[6] for row in written(db)] == ['new'] and sink.stale == 1
 
 
 def test_a_failing_guard_writes_nothing_and_counts_a_failure(caplog):

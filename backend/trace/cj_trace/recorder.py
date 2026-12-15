@@ -287,6 +287,7 @@ def _prepare(item):
 INSERT = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,'
           'started_at,duration_ms,input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) '
           'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
+LOCK_WAIT = "SET LOCAL lock_timeout='5s'"
 LOCK_MEMORY_SCOPE = 'SELECT 1 FROM cj_memory_scope WHERE scope=%s FOR SHARE'
 NEWEST_ERASURE = "SELECT COALESCE(MAX(scope_epoch),0) FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='action'"
 # The runtime role holds no DELETE: purge and erasure blank the content; the database stamps erased_at.
@@ -419,11 +420,12 @@ class PgSink:
             with self.database.connect(scope) as connection, connection.cursor() as cursor:
                 keep = rows
                 if any(floor is not None for floor in floors):
+                    cursor.execute(LOCK_WAIT)        # a stuck erasure fails this write (closed), not the queue forever
                     cursor.execute(LOCK_MEMORY_SCOPE, (scope,))
-                    if cursor.fetchone() is not None:
-                        cursor.execute(NEWEST_ERASURE, (hashlib.sha256(scope.encode()).hexdigest(),))
-                        newest = cursor.fetchone()[0]
-                        keep = [row for row, floor in zip(rows, floors) if floor is None or floor >= newest]
+                    cursor.fetchone()                # no scope row: nothing was ever erased; the read below still runs
+                    cursor.execute(NEWEST_ERASURE, (hashlib.sha256(scope.encode()).hexdigest(),))
+                    newest = cursor.fetchone()[0]
+                    keep = [row for row, floor in zip(rows, floors) if floor is None or floor >= newest]
                 if keep:
                     cursor.executemany(INSERT, keep)
         except Exception as error:
