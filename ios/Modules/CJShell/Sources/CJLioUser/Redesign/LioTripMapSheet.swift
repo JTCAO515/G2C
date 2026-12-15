@@ -1,5 +1,18 @@
 import SwiftUI
 
+/// Keep the session predicate from the tap, not just the current host’s predicate.
+@MainActor struct LioTripMapDriver: Identifiable {
+    let id = UUID()
+    let opened: LioTripMapPlace
+    let sessionIsCurrent: @MainActor () -> Bool
+
+    /// A driver sign must be explicitly opened for this exact destination.
+    func visible(in places: [LioTripMapPlace], selected: String?) -> LioTripMapPlace? {
+        guard sessionIsCurrent(), opened.id == selected else { return nil }
+        return places.first { $0 == opened }
+    }
+}
+
 #if os(iOS)
 import MapKit
 
@@ -17,7 +30,8 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
     @State private var selected: String?
     @State private var expanded = false
     @State private var started = false
-    @State private var driver: LioTripMapPlace?
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @State private var driver: LioTripMapDriver?
     @State private var cardHeight: CGFloat = 440
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -61,10 +75,24 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
                 day = places.first { $0.id == initialSelection }.flatMap { LioTripMapDays.shown($0.day, in: days) } ?? day
             }
         }
-        .sheet(item: $driver) { place in
-            LioDriverSign(language: language, nameZH: place.nameZH, nameEN: place.secondName, addressZH: place.address,
-                          identifierPrefix: "lio.tripmap.driver")
+        .onChange(of: driverIsStale) { _, stale in
+            guard stale else { return }
+            // A sliding dismissal would still expose the previous destination during the transition.
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { driver = nil }
         }
+        .sheet(item: $driver) { item in
+            if let place = item.visible(in: places, selected: selected) {
+                LioDriverSign(language: language, nameZH: place.nameZH, nameEN: place.secondName, addressZH: place.address,
+                              identifierPrefix: "lio.tripmap.driver")
+            }
+        }
+    }
+
+    private var driverIsStale: Bool {
+        guard let driver else { return false }
+        return driver.visible(in: places, selected: selected) == nil
     }
 
     /// Animates `update` unless Reduce Motion is on.
@@ -97,8 +125,9 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
     }
 
     private func placeCard(_ place: LioTripMapPlace) -> some View {
-        LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
-                            close: { change { selected = nil } })
+        LioTripMapPlaceCard(place: place, language: language, showDriver: {
+            driver = LioTripMapDriver(opened: place, sessionIsCurrent: sessionIsCurrent)
+        }, close: { change { selected = nil } })
     }
 
     @ViewBuilder private func sheet(day: Int?) -> some View {
