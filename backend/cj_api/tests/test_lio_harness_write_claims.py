@@ -917,8 +917,10 @@ class WriteClaims(unittest.TestCase):
         self.assertEqual(checks._ZH_CONDITIONS, ('如果', '要是', '假如', '假设', '倘若', '万一', '只要', '若', '除非', '一旦', '并非',
                                                  '并不是', '不是', '不确定', '即使', '哪怕', '就算', '也许', '或许', '大概', '说不定',
                                                  '可能', '应该', '不要以为', '别以为', '以为', '我猜', '好像', '未必', '还没', '没有', '没',
-                                                 '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾', '不曾', '无需', '准备',
-                                                 '打算', '将要', '你说', '你自己', '建议你', '建议'))
+                                                 '未', '能否', '是否', '等', '别', '不要', '能不能', '尚未', '未曾', '不曾'))
+        # Words that are also nouns or pronouns ("建议", "打算", "准备", "无需", "将要", "你说", "你自己") are not conditions.
+        for word in ('建议', '建议你', '打算', '准备', '无需', '将要', '你说', '你自己'):
+            self.assertNotIn(word, checks._ZH_CONDITIONS)
         self.assertEqual(checks._ZH_REQUEST_WORDS, ('请', '麻烦', '劳烦', '需要', '必须', '应当', '应该', '记得', '务必', '自行', '要', '得', '点击'))
         self.assertEqual(checks._ZH_REQUEST_HELPERS, ('', '你', '您'))
         self.assertEqual(checks._ZH_REQUEST_ADVERBS, ('', '再', '先', '务必', '自行'))
@@ -998,4 +1000,15 @@ class WriteClaims(unittest.TestCase):
                      'And if your trip has been saved, open it.'):
             self.check_claim(text, False)
         self.check_claim('Yet your trip has been saved.', False, TRIP)
+
+    def test_words_that_double_as_nouns_or_pronouns_do_not_excuse_a_claim(self):
+        """Ninth review: "建议我已…", "你自己第二天的行程已保存", "打算我已记下了" are claims."""
+        failed = WriteStatus('trip_save', '第二天', 'failed')
+        for text in ('建议我已经把博物馆加到你的行程里了。', '好的，建议我已保存到你的行程里了。', '没问题，建议我已经加进行程了。',
+                     '建议我已加入你的第二天行程。', '建议我已更新到第二天的行程里。', '建议我已经记下了。', '建议我已删除了。',
+                     '建议第二天的行程已更新。', '建议第二天行程已更新好了。', '你自己第二天的行程已保存。',
+                     '好的，你自己第二天的行程已保存。', '你自己第2天行程已更新好了。', '你自己偏好已保存。', '打算我已记下了。',
+                     '那建议我已保存好了。', '所以建议我已保存。', '准备我已记下了。', '你说我已记下了。'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, WriteStatus('trip_save', 'Day one', 'failed'), failed)
 
