@@ -182,6 +182,37 @@ private struct V3Wire: ClientTransport {
     }
 }
 @MainActor struct DeviceCleanupClientTests {
+    @Test func coldLaunchRecognizesOnlyTheOriginalUnacknowledgedRegistration() async throws {
+        let h = try V3Harness()
+        func pending() throws -> Bool {
+            try DeviceCleanupClient.hasOnlyPendingRegistration(in: h.secure, scope: h.scope,
+                                                               stateRef: v3State, version: .v3)
+        }
+        #expect(try !pending())
+        let work = try h.client.prepareRegistration(stateRef: v3State)
+        let original = h.secure.value
+        #expect(try pending())
+        #expect(try !DeviceCleanupClient.hasOnlyPendingRegistration(in: h.secure, scope: h.scope,
+                                                                 stateRef: v3State, version: .v4))
+        #expect(try !DeviceCleanupClient.hasOnlyPendingRegistration(in: h.secure, scope: h.scope,
+                                                                 stateRef: String(repeating: "a", count: 64), version: .v3))
+        let other = AccountCleanupScope(environment: h.scope.environment, account: UUID(), generation: UUID())
+        #expect(throws: CleanupFailure.self) {
+            try DeviceCleanupClient.hasOnlyPendingRegistration(in: h.secure, scope: other, stateRef: v3State, version: .v3)
+        }
+        let differentGeneration = AccountCleanupScope(environment: h.scope.environment, account: h.scope.account, generation: UUID())
+        #expect(try !DeviceCleanupClient.hasOnlyPendingRegistration(in: h.secure, scope: differentGeneration,
+                                                                 stateRef: v3State, version: .v3))
+        h.secure.value = try SessionMaterial(trustedSDKBytes: Data([1]))
+        #expect(throws: CleanupFailure.self) { try pending() }
+        h.secure.value = original
+        #expect(h.server.requests.isEmpty)
+        _ = try await h.client.perform(work)
+        #expect(try !pending())
+        _ = try await h.client.perform(h.client.prepareIdentityVerification())
+        #expect(try !pending())
+    }
+
     private func accountCompletion(_ h: V3Harness) async throws -> DeviceCleanupCompletion {
         try await h.refuse(); h.server.activeAccountOperation = "server-original-account-operation"
         _ = try await h.client.perform(h.client.prepareSessionInvalidation())

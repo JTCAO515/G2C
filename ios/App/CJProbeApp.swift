@@ -42,7 +42,20 @@ struct CJProbeRoot: View {
     @AppStorage(LioAppearance.preferenceKey) private var appearance = LioAppearance.system
     #endif
     #if G2C_DEMO_BETA
+    @Environment(\.scenePhase) private var betaPhase
     @State private var demo: DevelopmentAccountRoot?
+    @State private var launchFailed = false
+
+    private func openBeta() {
+        guard demo == nil, betaPhase == .active, UIApplication.shared.isProtectedDataAvailable else { return }
+        do {
+            let root = try DevelopmentAccountRoot(demo: shell)
+            try root.restoreAtLaunch()
+            demo = root
+        } catch {
+            launchFailed = true
+        }
+    }
     #endif
     #if DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
     @State private var development: DevelopmentTripHost?
@@ -62,9 +75,6 @@ struct CJProbeRoot: View {
         #endif
         let shell = ShellState()
         _shell = State(initialValue: shell)
-        #if G2C_DEMO_BETA
-        _demo = State(initialValue: try? DevelopmentAccountRoot(demo: shell))
-        #endif
         #if DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
         do {
             let environment = ProcessInfo.processInfo.environment
@@ -97,9 +107,21 @@ struct CJProbeRoot: View {
                 #if G2C_DEMO_BETA
                 if let demo { DemoBetaRootView(shell: shell, root: demo) }
                 else {
-                    Text(shell.language.text("Lio is temporarily unavailable.", "暂时打不开 Lio。"))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .lioEmergencySupportFallback(language: shell.language.lio, enabled: true)
+                    VStack {
+                        if launchFailed {
+                            Text(shell.language.text("Lio is temporarily unavailable.", "暂时打不开 Lio。"))
+                            Button(shell.language.text("Try again", "重试"), action: openBeta)
+                                .accessibilityIdentifier("lio.launch.retry")
+                        } else {
+                            ProgressView()
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .lioEmergencySupportFallback(language: shell.language.lio, enabled: true)
+                    .onChange(of: betaPhase, initial: true) { _, _ in openBeta() }
+                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
+                        openBeta()
+                    }
                 }
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)

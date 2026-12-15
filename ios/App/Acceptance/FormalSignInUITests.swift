@@ -17,6 +17,7 @@ import XCTest
         app.buttons["lio.signin.apple"].tap()
         agreeToDemoNotice(app)
         let subject = try assertSignedIn(app, method: "apple")
+        try assertColdReturn(app, subject: subject)
         try signOut(app, subject: subject)
     }
 
@@ -51,6 +52,7 @@ import XCTest
         let proceed = springboard.buttons["Continue"]
         if proceed.waitForExistence(timeout: 4) { proceed.tap() }
         let subject = try assertSignedIn(app, method: "google")
+        try assertColdReturn(app, subject: subject)
         try signOut(app, subject: subject)
     }
 
@@ -101,6 +103,13 @@ import XCTest
         agreeToDemoNotice(app)
         XCTAssertEqual(try assertSignedIn(app, method: "password-after-reset"), subject)
         try signOut(app, subject: subject)
+    }
+
+    private func assertColdReturn(_ app: XCUIApplication, subject: String) throws {
+        app.terminate()
+        app.launch()
+        let restored = try assertSignedIn(app, method: "restored")
+        XCTAssertTrue(restored == subject)
     }
 
     // MARK: Steps

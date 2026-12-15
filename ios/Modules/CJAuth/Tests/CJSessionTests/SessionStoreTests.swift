@@ -76,6 +76,77 @@ import Testing
         }
         #expect(storage.loads == 0)
     }
+    @Test func onlyTheConfirmedGrantSurvivesRecreationAsACandidate() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        store.material = try material()
+        let legacy = launch()
+        #expect(try legacy.beginConfirmedRestore() == nil)
+        #expect(store.loads == 0)
+        #expect(try legacy.load(for: legacy.beginUserRestore()) != nil)
+        let login = launch()
+        try login.save(material(), for: login.beginTrustedSDKSave(), confirmedProvider: true)
+        let restored = launch()
+        let (_, operation) = try #require(try restored.beginConfirmedRestore())
+        #expect(restored.isCurrent(operation) && restored.state == .loadedNeedsVerification)
+        #expect(!restored.canUseRestrictedBusiness)
+        store.tombstone = true
+        #expect(try launch().beginConfirmedRestore() == nil)
+        store.tombstone = false
+        store.material = try SessionMaterial(trustedSDKBytes: Data([9]))
+        #expect(try launch().beginConfirmedRestore() == nil)
+        let other = launch()
+        try other.save(material(), for: other.beginTrustedSDKSave())
+        #expect(try launch().beginConfirmedRestore() == nil)
+        #expect(try other.load(for: other.beginUserRestore()) != nil)
+    }
+
+    @Test func interruptedLogoutAndFailedKeychainClearBlockBothRoutesAfterRestart() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        let login = launch()
+        try login.save(material(), for: login.beginTrustedSDKSave(), confirmedProvider: true)
+        try login.recordDeparture()
+        #expect(try launch().beginConfirmedRestore() == nil)
+        store.failure = .keychain(errSecInteractionNotAllowed)
+        #expect(login.clearWithSettlement() == .failed(.keychain(errSecInteractionNotAllowed)))
+        store.failure = nil
+        #expect(store.material != nil)
+        let next = launch()
+        #expect(try next.beginConfirmedRestore() == nil)
+        #expect(throws: SessionFailure.restorationBlocked) { try next.load(for: next.beginUserRestore()) }
+        #expect(store.loads == 0)
+        try next.clear()
+        try next.save(material(), for: next.beginTrustedSDKSave(), confirmedProvider: true)
+        #expect(try launch().beginConfirmedRestore() != nil)
+    }
+
+    @Test func lockedReadAndDamagedReceiptNeverAuthorizeOrDestroyAGrant() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = MemoryPersistence()
+        func launch() -> SessionLifecycle {
+            SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        }
+        let login = launch()
+        try login.save(material(), for: login.beginTrustedSDKSave(), confirmedProvider: true)
+        store.failure = .keychain(errSecInteractionNotAllowed)
+        #expect(throws: SessionFailure.keychain(errSecInteractionNotAllowed)) { try launch().beginConfirmedRestore() }
+        store.failure = nil
+        #expect(try launch().beginConfirmedRestore() != nil)
+        try Data([7, 8]).write(to: file)
+        #expect(throws: SessionFailure.malformedRecord) { try launch().beginConfirmedRestore() }
+        #expect(store.material != nil && !store.tombstone)
+    }
+
     @Test func lateDuplicateWrongPurposeAndOtherInstanceRejected() throws {
         let storage = MemoryPersistence(); let a = SessionLifecycle(persistence: storage, restorePolicy: .userInitiatedOnly)
         let b = SessionLifecycle(persistence: MemoryPersistence(), restorePolicy: .userInitiatedOnly)

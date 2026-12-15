@@ -72,7 +72,11 @@ UI_GOOGLE = dict(sub='l1-google-ui-0001', email='l1-google-ui@gmail.com')
 UI_EMAIL = 'l1-email-ui@example.invalid'
 UI_PASSWORD_EMAIL = 'l1-password-ui@example.invalid'
 PG_PORT = 55893  # not 55649/55651 (hk_demo_local_check) nor 55890 (formal_signin group)
-PRODUCT_SOURCES = ('ios/App/AccountSignInClient.swift', 'ios/App/AccountSignInConfiguration.swift',
+PRODUCT_SOURCES = ('ios/Modules/CJAuth/Sources/CJSession/SessionLifecycle.swift',
+                   'ios/Modules/CJAuth/Sources/CJSession/ProviderResumeReceipt.swift',
+                   'ios/Modules/CJShell/Sources/CJShell/DevelopmentAccountHost.swift',
+                   'ios/Modules/CJCleanupClient/Sources/CJCleanupClient/DeviceCleanupClient.swift',
+                   'ios/App/AccountSignInClient.swift', 'ios/App/AccountSignInConfiguration.swift',
                    'ios/App/DemoInviteClient.swift', 'ios/App/DevelopmentTripHost.swift', 'ios/App/CJProbeApp.swift',
                    'ios/App/DemoBetaApp.swift', 'ios/App/DemoBetaConfiguration.swift', 'ios/App/Info.plist',
                    'deploy/hk/formal_signin.py', 'deploy/hk/demo_login.py', 'backend/auth/cj_auth/formal_signin.py')
@@ -606,9 +610,13 @@ def generate(output, endpoint, report, signin_a=False):
     entry = ROOT / 'ios/App/CJProbeApp.swift'
     probe = entry.read_text()
     assert probe.count('@main\nstruct CJProbeApp: App') == 1
-    swap(entry, output / 'FormalSignInApp.swift',
-         probe.replace('@main\nstruct CJProbeApp: App', 'struct CJProbeApp: App') + '\n'
-         + (HERE / 'FormalSignInFixture.swift').read_text())
+    startup = 'init() { LioReminderPresentation.install() }'
+    root = 'DemoBetaRootView(shell: shell, root: demo)'
+    assert probe.count(startup) == probe.count(root) == 1
+    # Installation failure must abort before any network-capable view is constructed.
+    probe = probe.replace(startup, 'init() { try! NoRedirectTransport.installB691LocalFixture(FormalSignInFixtureHTTP.self); LioReminderPresentation.install() }')
+    probe = probe.replace(root, 'FormalSignInFixture(shell: shell, root: demo)')
+    swap(entry, output / 'FormalSignInApp.swift', probe + '\n' + (HERE / 'FormalSignInFixture.swift').read_text())
     assert text.count('DEBUG G2C_LIO_APP') >= 1
     text = text.replace('DEBUG G2C_LIO_APP', 'DEBUG G2C_LIO_APP G2C_DEMO_BETA')
 
@@ -661,7 +669,6 @@ def generate(output, endpoint, report, signin_a=False):
     swap(host, output / 'DevelopmentTripHost.swift', host.read_text() + '''
 #if DEBUG && G2C_DEMO_BETA && targetEnvironment(simulator)
 extension DevelopmentAccountRoot {
-    func fixtureHasNoSavedMaterial() throws -> Bool { try persistence.load() == nil }
     /// "empty" (no item), "blocked" (sign-out replaced the session with the non-secret block marker,
     /// KeychainSessionStore.clearAndBlock), "present" (session bytes saved) or "unreadable".
     func fixtureSavedMaterialState() -> String {

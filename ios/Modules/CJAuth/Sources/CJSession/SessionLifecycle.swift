@@ -49,7 +49,10 @@ public struct SessionMaterial: Sendable, CustomStringConvertible, CustomDebugStr
     func clearAndBlock() throws
 }
 
-public enum SessionRestorePolicy: Sendable { case userInitiatedOnly }
+public enum SessionRestorePolicy: Sendable {
+    case userInitiatedOnly
+    case confirmedProvider(receipt: URL)
+}
 public enum SessionState: Equatable, Sendable {
     case idle, missing, loadedNeedsVerification, saved, cleared, networkUnknown
     case blocked(SessionFailure)
@@ -78,6 +81,7 @@ public struct SessionOperation: Equatable, Sendable {
 @MainActor public final class SessionLifecycle {
     public static let interfaceVersion = "CJ-SESSION-STORE@0.1.0-rc.1"
     private let persistence: any SessionPersistence
+    private let receipt: ProviderResumeReceipt?
     private let instance = UUID()
     private var generation = UUID()
     private var current: SessionOperation?
@@ -88,11 +92,33 @@ public struct SessionOperation: Equatable, Sendable {
 
     public init(persistence: any SessionPersistence, restorePolicy: SessionRestorePolicy) {
         self.persistence = persistence
-        // The only currently implemented policy is explicitly requested restoration.
+        switch restorePolicy {
+        case .userInitiatedOnly: receipt = nil
+        case .confirmedProvider(let url): receipt = ProviderResumeReceipt(url: url)
+        }
     }
     public func restoreAutomatically() throws -> SessionMaterial? {
         throw SessionFailure.automaticRestoreUnavailable
     }
+    /// Only the Beta host opts in. The candidate still requires the original operation and server verification.
+    public func beginConfirmedRestore() throws -> (SessionMaterial, SessionOperation)? {
+        guard let receipt else { throw SessionFailure.automaticRestoreUnavailable }
+        guard !blocked else { throw SessionFailure.restorationBlocked }
+        guard case .confirmed(let digest) = try receipt.read() else { return nil }
+        let operation = try begin(.load)
+        do {
+            guard let candidate = try readMaterial(for: operation, automatic: true),
+                  receipt.binding(candidate) == digest else { return nil }
+            return (candidate, operation)
+        } catch SessionFailure.restorationBlocked {
+            // A Keychain logout marker wins even if the file still holds an older approval.
+            return nil
+        }
+    }
+
+    /// Record logout before unrelated cleanup can fail or the process can exit.
+    public func recordDeparture() throws { try receipt?.deny() }
+
     public func beginUserRestore() throws -> SessionOperation { try begin(.load) }
     public func beginTrustedSDKSave() throws -> SessionOperation { try begin(.save) }
     private func begin(_ purpose: SessionOperation.Purpose) throws -> SessionOperation {
@@ -115,8 +141,12 @@ public struct SessionOperation: Equatable, Sendable {
         consumed = true
     }
     public func load(for operation: SessionOperation) throws -> SessionMaterial? {
+        try readMaterial(for: operation, automatic: false)
+    }
+    private func readMaterial(for operation: SessionOperation, automatic: Bool) throws -> SessionMaterial? {
         try consume(operation, purpose: .load)
         do {
+            if !automatic, try receipt?.read() == .denied { throw SessionFailure.restorationBlocked }
             let material = try persistence.load()
             guard isCurrent(operation) else { throw SessionFailure.staleOperation }
             state = material == nil ? .missing : .loadedNeedsVerification
@@ -127,10 +157,15 @@ public struct SessionOperation: Equatable, Sendable {
         }
     }
     public func save(_ material: SessionMaterial, for operation: SessionOperation) throws {
+        try save(material, for: operation, confirmedProvider: false)
+    }
+    public func save(_ material: SessionMaterial, for operation: SessionOperation, confirmedProvider: Bool) throws {
         try consume(operation, purpose: .save)
         do {
             try persistence.save(material)
             guard isCurrent(operation) else { throw SessionFailure.staleOperation }
+            // Only verified provider logins and same-owner renewals can replace this binding.
+            try receipt?.record(material, confirmed: confirmedProvider)
             state = .saved
         } catch {
             guard ownsOperation(operation) else { throw SessionFailure.staleOperation }
@@ -152,9 +187,13 @@ public struct SessionOperation: Equatable, Sendable {
     public func clearWithSettlement() -> SessionClearSettlement {
         generation = UUID(); current = nil; consumed = true; blocked = true
         let clearingGeneration = generation
+        // Still attempt the Keychain tombstone if the independent file is unavailable.
+        var receiptFailure = false
+        do { try recordDeparture() } catch { receiptFailure = true }
         do {
             try persistence.clearAndBlock()
             guard generation == clearingGeneration, current == nil else { return .replaced }
+            if receiptFailure { return .failed(block(SessionFailure.storageUnavailable)) }
             blocked = false; state = .cleared
             return .cleared
         } catch {

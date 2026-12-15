@@ -220,6 +220,132 @@ import CJSession
         #expect(host.state == .signedOut && activations == 1 && store.value == nil)
     }
 
+    private func providerStore(_ file: URL) throws -> DevelopmentStore {
+        let store = DevelopmentStore()
+        let original = SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        try original.save(SessionMaterial(trustedSDKBytes: Data("A".utf8)),
+                          for: original.beginTrustedSDKSave(), confirmedProvider: true)
+        return store
+    }
+
+    @Test func coldStartWaitsForVerificationEvenOfflineAndAcrossSceneReentry() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = try providerStore(file), checks = DevelopmentChecks(), shell = try makeShell()
+        var activations = 0
+        let host = DevelopmentAccountHost(shell: shell, choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { await checks.check($0) }, refresh: { _ in Issue.record("renewal before verification"); return nil },
+            activate: { _, _, _ in activations += 1 }, invalidate: {})
+        try host.restoreConfirmedProvider { _ in true }
+        try host.restoreConfirmedProvider { _ in Issue.record("duplicate launch"); return true }
+        await wait { checks.replies.count == 1 }
+        try #require(checks.replies.count == 1)
+        #expect(host.isResuming && host.state == .checking && shell.messageBindingBlocked)
+        #expect(activations == 0 && store.loads == 1)
+        host.sceneChanged(.inactive)
+        checks.replies[0].resume(returning: .accepted(account: "A"))
+        host.sceneChanged(.active)
+        await wait { checks.replies.count == 2 }
+        try #require(checks.replies.count == 2)
+        checks.replies[1].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(store.value != nil && unreachable(host) == nil && activations == 0 && host.isResuming)
+        host.resume()
+        await wait { checks.replies.count == 3 }
+        try #require(checks.replies.count == 3)
+        checks.replies[2].resume(returning: .accepted(account: "A"))
+        await wait { host.state == .signedIn("A") }
+        #expect(activations == 1 && store.clears == 0)
+    }
+
+    @Test(arguments: [DevelopmentSessionCheck.serverRejected, .expired])
+    func coldStartDenialBlocksRelaunch(_ denial: DevelopmentSessionCheck) async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = try providerStore(file)
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { _ in denial }, activate: { _, _, _ in Issue.record("denied") }, invalidate: {})
+        try host.restoreConfirmedProvider { _ in true }
+        await wait { host.state != .checking }
+        #expect(host.state == (denial == .expired ? .expired : .rejected))
+        #expect(store.blocked && store.value == nil)
+        let next = SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        #expect(try next.beginConfirmedRestore() == nil)
+    }
+
+    @Test(arguments: ["switch", "logout", "cleanup"])
+    func lateColdStartCannotUndoDeparture(_ action: String) async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = try providerStore(file), checks = DevelopmentChecks()
+        var activated: [String] = []
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { value in
+                if value.withBytes({ $0 == Data("A".utf8) }) { return await checks.check(value) }
+                return .accepted(account: "B")
+            }, activate: { value, _, _ in activated.append(value.withBytes { String(decoding: $0, as: UTF8.self) }) },
+            invalidate: {}, clearOffline: {})
+        try host.restoreConfirmedProvider { _ in true }
+        await wait { checks.replies.count == 1 }
+        try #require(checks.replies.count == 1)
+        if action == "switch" {
+            // Password sign-in must not inherit A's provider receipt.
+            try await host.finishFormalSignIn(host.beginFormalSignInAttempt(), exchange: { "B" },
+                material: { try SessionMaterial(trustedSDKBytes: Data($0.utf8)) })
+        } else if action == "cleanup" {
+            try host.clearForAccountCleanup()
+        } else {
+            host.signOut()
+        }
+        checks.replies[0].resume(returning: .accepted(account: "A"))
+        await Task.yield()
+        #expect(activated == (action == "switch" ? ["B"] : []))
+        #expect(host.state == (action == "switch" ? .signedIn("B") : .signedOut))
+        let next = SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        #expect(try next.beginConfirmedRestore() == nil)
+    }
+
+    @Test func verifiedRenewalReplacesTheColdStartBindingOnlyForTheSameSession() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = try providerStore(file)
+        let old = store.value
+        var activations = 0
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { _ in .accepted(account: "A") },
+            refresh: { _ in try SessionMaterial(trustedSDKBytes: Data("renewed-A".utf8)) },
+            activate: { _, _, _ in activations += 1 }, invalidate: {})
+        try host.restoreConfirmedProvider { _ in true }
+        await wait { activations == 1 }
+        host.suspend()
+        host.resume()
+        await wait { activations == 2 }
+        let next = SessionLifecycle(persistence: store, restorePolicy: .confirmedProvider(receipt: file))
+        let (renewed, _) = try #require(try next.beginConfirmedRestore())
+        #expect(renewed.withBytes { $0 == Data("renewed-A".utf8) })
+        store.value = old
+        #expect(try next.beginConfirmedRestore() == nil)
+    }
+
+    @Test func launchExcludesDevelopmentAndNonProviderMaterial() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = try providerStore(file)
+        for demo in [false, true] {
+            let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: demo,
+                providerReceipt: file, material: { _ in throw SessionFailure.invalidConfiguration },
+                verify: { _ in Issue.record("unexpected verification"); return .rejected },
+                activate: { _, _, _ in Issue.record("unexpected activation") }, invalidate: {})
+            try host.restoreConfirmedProvider { _ in false }
+            #expect(host.state == .signedOut && !host.isResuming)
+            #expect(store.loads == (demo ? 1 : 0))
+        }
+    }
+
     @Test func sceneActivationNeverRestoresKeychainWithoutTheUser() throws {
         let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
         store.value = try SessionMaterial(trustedSDKBytes: Data("synthetic-saved-account".utf8))

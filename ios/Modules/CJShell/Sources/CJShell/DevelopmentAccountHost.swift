@@ -52,18 +52,22 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// again on returning to the App (a phone call, the dial prompt); cleared by any answer from the server, a new
     /// sign-in, sign-out or cleanup.
     private var unreachable: SessionMaterial?
+    @ObservationIgnored private var providerSession = false
+    @ObservationIgnored private var awaitingFirstVerification = false
+    @ObservationIgnored private var attemptedLaunch = false
 
     /// #2854: reads the saved sign-in that could not be checked because the server could not be reached, for the
     /// offline view only. Nil after the server refused it, after it expired, after sign-out, or once the server
     /// answered: only "could not connect" opens the offline view. Never activates; the credential is lent to `read`
     /// and never handed out.
     public func unreachableSignIn<Value>(_ read: (SessionMaterial) throws -> Value?) -> Value? {
-        guard let unreachable, [.networkUnknown, .checking, .paused].contains(state),
+        guard !awaitingFirstVerification, let unreachable, [.networkUnknown, .checking, .paused].contains(state),
               let resuming, resuming.generation == shell.generation else { return nil }
         return try? read(unreachable)
     }
 
     public init(shell: ShellState, choices: [DevelopmentAccountChoice], persistence: any SessionPersistence, demoMode: Bool = false,
+                providerReceipt: URL? = nil,
                 material: @escaping (String) throws -> SessionMaterial,
                 verify: @escaping (SessionMaterial) async -> DevelopmentSessionCheck,
                 refresh: ((SessionMaterial) async throws -> SessionMaterial?)? = nil,
@@ -74,7 +78,10 @@ public enum DevelopmentAccountState: Equatable, Sendable {
                 identityWillChange: (() -> Void)? = nil,
                 rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)? = nil) {
         self.shell = shell; self.choices = choices; self.demoMode = demoMode
-        self.session = SessionLifecycle(persistence: persistence, restorePolicy: .userInitiatedOnly)
+        let policy: SessionRestorePolicy
+        if demoMode, let providerReceipt { policy = .confirmedProvider(receipt: providerReceipt) }
+        else { policy = .userInitiatedOnly }
+        self.session = SessionLifecycle(persistence: persistence, restorePolicy: policy)
         self.material = material; self.verify = verify; self.activate = activate; self.invalidate = invalidate
         self.refresh = refresh
         self.clearOffline = clearOffline; self.serverRejected = serverRejected; self.identityWillChange = identityWillChange; self.rejectedContext = rejectedContext
@@ -119,6 +126,8 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     }
 
     private func prepareExplicitSignIn(_ id: UUID, _ generation: ShellGeneration) throws -> SessionOperation? {
+        providerSession = false
+        awaitingFirstVerification = false
         if let clearOffline {
             var cacheFailure: (any Error)?
             do { try clearOffline() } catch { cacheFailure = error }
@@ -155,6 +164,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
 
     /// Check again on the main actor before accepting the response or handing a grant to the session host.
     public func finishFormalSignIn<Response>(_ attempt: FormalSignInAttempt,
+                                             providerLogin: Bool = false,
                                              exchange: @MainActor () async throws -> Response,
                                              material: @MainActor (Response) throws -> SessionMaterial) async throws {
         try checkFormalSignIn(attempt)
@@ -176,6 +186,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
             if request == id, shell.generation == generation { state = .storageUnavailable }
             throw error
         }
+        providerSession = providerLogin
         await settleVerification(result, candidate: candidate, operation: operation, id: id,
                                  generation: generation, save: true, formalAttemptID: attempt.id)
         try Task.checkCancellation()
@@ -248,10 +259,28 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         return true
     }
 
-    /// Called only by an explicit Restore button; no background/automatic Keychain restore.
+    /// Called once by the unlocked Beta launch root, after cleanup recovery. The App checks
+    /// the grant format independently of the device receipt. No business client before verify.
+    public func restoreConfirmedProvider(eligible: (SessionMaterial) throws -> Bool) throws {
+        guard demoMode, !attemptedLaunch, state == .signedOut, formalSignInID == nil else { return }
+        attemptedLaunch = true
+        guard let (candidate, operation) = try session.beginConfirmedRestore(),
+              try eligible(candidate), let (id, generation) = begin(),
+              current(id, generation, operation) else { return }
+        providerSession = true
+        awaitingFirstVerification = true
+        resuming = (candidate, operation, generation, false)
+        start(candidate, operation: operation, id: id, generation: generation, save: false)
+    }
+
+    public func recordDeparture() throws { try session.recordDeparture() }
+
+    /// Called only by an explicit Restore button.
     public func restore() {
         identityWillChange?()
         guard let (id, generation) = begin() else { return }
+        providerSession = false
+        awaitingFirstVerification = false
         do {
             let operation = try session.beginUserRestore()
             guard let candidate = try session.load(for: operation) else {
@@ -297,7 +326,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     public func sceneChanged(_ phase: ScenePhase) {
         switch phase {
         case .active: resume()
-        case .inactive: break
+        case .inactive: if awaitingFirstVerification { suspend() }
         case .background: suspend()
         @unknown default: suspend()
         }
@@ -323,7 +352,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         let previous = active.map { ($0.0, $0.1, false) } ?? resuming.map { ($0.material, $0.operation, $0.save) }
         guard let previous, session.isCurrent(previous.1), let (id, generation) = begin(keepUnreachable: true) else { return }
         resuming = (previous.0, previous.1, generation, previous.2)
-        guard demoMode, enteringForeground, !previous.2, let refresh else {
+        guard demoMode, !awaitingFirstVerification, enteringForeground, !previous.2, let refresh else {
             start(previous.0, operation: previous.1, id: id, generation: generation, save: previous.2)
             return
         }
@@ -376,13 +405,14 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         switch result {
         case .accepted(let account):
             do {
-                if save { try session.save(candidate, for: operation) }
+                if save { try session.save(candidate, for: operation, confirmedProvider: providerSession) }
                 guard current(id, generation, operation) else { return }
                 // Retire only this verified identity's local cleanup fence.
                 // Each domain still requires its own current session/binding.
                 shell.messageBindingBlocked = false
                 try activate(candidate, session, operation)
                 guard current(id, generation, operation) else { return }
+                awaitingFirstVerification = false
                 active = (candidate, operation)
                 state = .signedIn(account)
             } catch {

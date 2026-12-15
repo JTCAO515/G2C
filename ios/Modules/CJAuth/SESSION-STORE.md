@@ -1,7 +1,7 @@
 # CJ-SESSION-STORE@0.1.0-rc.1 — host 生命周期接口候选
 
 base f3c8e5074eb27de0de6fef6dd7558763cbcf4291，独立 product CJSession。
-本轮只改 CJAuth 包；后端/JWT 固定成果不动。接口尚待 CJ006/CJ009 消费确认。
+本文件原有条款说明手动恢复模式。#1883 另有 iOS Beta 专用策略，见下文。
 
 SessionNamespace(environment: UUID, slot: String) 必须由 host 为新 G2C 环境分配，
 没有旧 VP/service/access-group fallback。SessionMaterial 只接可信 SDK host 给出的
@@ -15,12 +15,31 @@ SessionLifecycle(persistence:, restorePolicy: .userInitiatedOnly) 提供：
   继续恢复/保存。clear 重试成功才解除本地阻断，旧代次永不恢复。
 - noteNetworkUnknown 不碰存储或身份代次。读取成功只是 loadedNeedsVerification，
   不是已登录/已受邀；canUseRestrictedBusiness 恒 false。
-- 自动恢复接口始终不可用；这是本候选的显式有限能力，不是已接受的最终 UX。
-  重启后也不会自动读取凭据。真正自动恢复策略及 SDK/host 接线仍需后续确认。
+- 手动模式不允许自动恢复，重启后也不会自动读取凭据。
 
 一个 namespace 只允许一个 host 生命周期 writer；本包不声称多进程/多 coordinator
 原子性。首次进入新账号流程前 host 必须 clear，并同步清 CJShell 私有内容。真实 SDK
 会话刷新/账号识别、安全输入、服务端验证和邀请资格均独立，不能由本地 store 授权。
+
+## #1883 · iOS Beta 正式登录的冷启动
+
+JT 2026-12-15 09:19 批准。仅 Beta 正式登录启用时，App 可选择
+`confirmedProvider`。工程模式仍用 `userInitiatedOnly`，原无条件的
+`restoreAutomatically()` 仍不可用。邀请码、邮箱和密码登录不创建自动恢复资格。
+
+- Apple、Google 登录（含提供方要求的邮箱关联确认）经服务端核验后，原会话只存
+  Keychain。App 私有且排除备份的 Application Support 目录按环境原子写入该会话
+  的 SHA-256 摘要。摘要只用于精确比对，不含账号字段，不能作为访问凭据。
+  经原有检查的同账号续期同步更新摘要。旧版会话无来源证明，不根据账号、邮箱
+  或历史 Apple 标志猜测。用户仍可手动继续，首次用 Apple 或 Google 确认登录
+  后才登记自动恢复资格。
+- 解锁且处于前台才初始化。先恢复注销控制状态，再检查退出阻断及摘要。
+  `beginConfirmedRestore()` 返回候选和原操作。未通过当前服务端核验前不开放
+  私人内容，包括离线入口。暂不可读或网络未知可重试，不当作退出。明确拒绝、
+  过期和主动退出沿用清理与身份隔离。退出先写独立的禁止恢复标志，再做本地
+  清理及钥匙串覆盖。钥匙串覆盖失败时，重启仍拒绝手动及自动恢复旧材料。
+  若两种持久化介质同时不可写，应用只能报告失败并阻断当前进程，无法保证
+  未落盘意图跨进程生效。回退到旧版前须先确认退出成功，旧版不识别该标志。
 
 ## Keychain adapter 与显式平台配置
 
@@ -47,7 +66,7 @@ malformedRecord，只有 errSecItemNotFound 才是 missing。所有 OSStatus 错
 update 仅在明确 notFound 时 add；失败/duplicate 不换 key、不 blind retry。
 
 clear 写入失败时旧字节可能仍存在，不能宣称已删。当前生命周期进入 blocked；
-新进程也没有自动恢复入口。若阻断标记尚未成功持久化，则**不承诺失败意图跨进程
+手动模式的新进程也没有自动恢复入口。若阻断标记尚未成功持久化，则**不承诺失败意图跨进程
 持久化**；未来 host 必须在允许新的显式恢复前处理已知清理失败，不能擅自启用自动
 恢复。成功标记的跨 adapter 持续阻断已注入验证，真实跨进程层见下方未验状态。
 不增加另一份凭据或全局状态库来掩盖该限制。

@@ -73,39 +73,24 @@ nonisolated final class FormalSignInFixtureHTTP: URLProtocol, @unchecked Sendabl
     override func stopLoading() { forwardedTask?.cancel(); session?.invalidateAndCancel() }
 }
 
-@main struct FormalSignInFixture: App {
-    @State private var shell = ShellState()
-    @State private var root: DevelopmentAccountRoot?
-    @State private var setupFailed = false
+/// Observe the real launch root. Never create a second host or initiate restoration in the fixture.
+struct FormalSignInFixture: View {
+    let shell: ShellState
+    let root: DevelopmentAccountRoot
     @State private var material = "unknown"
     @State private var subject = "none"
 
-    var body: some Scene {
-        WindowGroup {
-            VStack(spacing: 0) {
-                if let root {
-                    DemoBetaRootView(shell: shell, root: root)
-                    HStack {
-                        Text(state(root.accounts.state)).accessibilityIdentifier("fixture.signin.state")
-                        Text(material).accessibilityIdentifier("fixture.signin.material")
-                        Text(subject).accessibilityIdentifier("fixture.signin.subject")
-                        Button("Inspect") { inspect(root) }.accessibilityIdentifier("fixture.signin.inspect")
-                    }
-                    .font(.caption2)
-                    .onChange(of: root.accounts.state, initial: true) { _, _ in inspect(root) }
-                } else {
-                    Text(setupFailed ? "Fixture setup failed" : "Fixture starting")
-                }
+    var body: some View {
+        VStack(spacing: 0) {
+            DemoBetaRootView(shell: shell, root: root)
+            HStack {
+                Text(state(root.accounts.state)).accessibilityIdentifier("fixture.signin.state")
+                Text(material).accessibilityIdentifier("fixture.signin.material")
+                Text(subject).accessibilityIdentifier("fixture.signin.subject")
+                Button("Inspect") { inspect(root) }.accessibilityIdentifier("fixture.signin.inspect")
             }
-            .task {
-                guard root == nil && !setupFailed else { return }
-                do {
-                    try NoRedirectTransport.installB691LocalFixture(FormalSignInFixtureHTTP.self)
-                    let ready = try DevelopmentAccountRoot(demo: shell)
-                    root = ready
-                    if try !ready.fixtureHasNoSavedMaterial() { ready.accounts.restore() }
-                } catch { setupFailed = true }
-            }
+            .font(.caption2)
+            .onChange(of: root.accounts.state, initial: true) { _, _ in inspect(root) }
         }
     }
 
