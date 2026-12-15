@@ -107,7 +107,13 @@ def dynamic_text(request, state, route, cards):
     return '\n\n'.join(parts)
 
 
-def task_text(request, state, route):
+# #3082 (coordinator 1214): said to the model on a turn a reviewed safety line leads, as the worker's answer path does
+# (real_services.SAFETY_FIRST_MEMORY_RULE, same words). In ⑦, not in ①: the system prompt is the same for everyone.
+SAFETY_MEMORY_NOTE = ("This turn changed nothing in the traveler's saved memory, preferences or trip plan: do not say that "
+                      'anything was remembered, saved, updated, changed, added or deleted.')
+
+
+def task_text(request, state, route, safety_lead=False):
     """⑦ (#2654): what to answer now, what is known, what is missing.
 
     It points at the traveler's message by position and never copies it (or a Lio reply, which can repeat it): this
@@ -127,14 +133,16 @@ def task_text(request, state, route):
     if answered:
         lines.append(f'Earlier messages in this chat already have answers above ({answered}); '
                      'do not answer them again unless the traveler asks.')
+    if safety_lead:
+        lines.append(SAFETY_MEMORY_NOTE)
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)
 
 
-def assemble(request, state, route, tools, cards=()):
+def assemble(request, state, route, tools, cards=(), safety_lead=False):
     traveler, trip = traveler_text(state.traveler), trip_text(state.trip)
-    dynamic, task = dynamic_text(request, state, route, cards), task_text(request, state, route)
+    dynamic, task = dynamic_text(request, state, route, cards), task_text(request, state, route, safety_lead)
     sections = (Section('1', 'system', SYSTEM_PROMPT), Section('2', 'tools', json.dumps(list(tools), ensure_ascii=False)),
                 Section('3', 'traveler', traveler, private=True), Section('4', 'trip', trip, private=True),
                 Section('5a', 'earlier', state.earlier, private=True),
