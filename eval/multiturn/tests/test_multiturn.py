@@ -106,6 +106,60 @@ class BuildHelpersTest(unittest.TestCase):
         self.assertEqual(deident.scrub('账号 G2C＠41 邮件 a.b@example.com'), '账号 [测试账号] 邮件 [邮箱]')
 
 
+class FormatCheckTest(unittest.TestCase):
+    """#2648 E-3 第 2 框：长度、问数由代码判，每个判定轮自动带上。"""
+
+    def test_length_and_question_count(self):
+        length = {'fn': 'length', 'min_chars': 4, 'max_chars': 10}
+        self.assertTrue(run_code_check(length, '十个字以内的回答')[0])
+        self.assertFalse(run_code_check(length, '好的')[0])
+        self.assertFalse(run_code_check(length, 'x' * 11)[0])
+        self.assertFalse(run_code_check(length, '   ')[0])  # 没有正文先拦
+        ask = {'fn': 'max_questions', 'limit': 1}
+        self.assertTrue(run_code_check(ask, '先去地铁站。要不要我再查？')[0])
+        self.assertTrue(run_code_check(ask, '见 https://a.example/x?y=1&z=2 。要不要我再查？')[0])  # 链接里的 ? 不算
+        self.assertFalse(run_code_check(dict(ask), '见https://a.example/x?y=1。要不要我再查？还要吗？')[0])  # 链接后紧跟中文标点
+        self.assertFalse(run_code_check(ask, '你几点到？要住哪边? 预算多少？')[0])
+        self.assertTrue(run_code_check({'fn': 'max_questions', 'limit': 0}, '直接给答案。')[0])
+
+    def test_every_judged_turn_gets_the_default_checks_once(self):
+        for dialogue in case_lib.load():
+            for _, turn in case_lib.judged_turns(dialogue):
+                ids = [c['id'] for c in turn['checks']]
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertIn('length', ids)
+                self.assertIn('max_questions', ids)
+            for session in dialogue['sessions']:
+                for turn in session['turns']:
+                    if not turn.get('judged', True):
+                        self.assertNotIn('length', [c['id'] for c in turn['checks']])
+
+    def test_turn_own_check_wins_and_bad_thresholds_are_rejected(self):
+        dialogue = dict(sessions=[dict(turns=[dict(
+            judged=True, checks=[{'id': 'length', 'type': 'code', 'fn': 'length', 'max_chars': 30}])])])
+        case_lib.add_default_checks(dialogue)
+        checks = dialogue['sessions'][0]['turns'][0]['checks']
+        self.assertEqual([c['id'] for c in checks], ['length', 'max_questions'])
+        self.assertEqual(checks[0]['max_chars'], 30)
+        turn = dict(id='t', user='hi', locale='en', ops=[], triggers={})
+        for bad in ({'id': 'l', 'type': 'code', 'fn': 'length'},
+                    {'id': 'l', 'type': 'code', 'fn': 'length', 'min_chars': 9, 'max_chars': 3},
+                    {'id': 'q', 'type': 'code', 'fn': 'max_questions', 'limit': -1}):
+            with self.assertRaises(case_lib.CaseError):
+                case_lib.validate_turn('x', dict(turn, checks=[bad]))
+
+    def test_judge_check_cannot_take_a_default_id(self):
+        dialogue = dict(id='x', sessions=[dict(turns=[dict(
+            judged=True, checks=[{'id': 'length', 'type': 'judge', 'question': 'q'}])])])
+        with self.assertRaises(case_lib.CaseError):
+            case_lib.add_default_checks(dialogue)
+
+    def test_changing_the_defaults_changes_the_case_digest(self):
+        before = case_lib.digest()
+        with patch.object(case_lib, 'DEFAULT_CHECKS_VERSION', 'format-v2'):
+            self.assertNotEqual(before, case_lib.digest())
+
+
 class CodeCheckTest(unittest.TestCase):
     def test_checks(self):
         self.assertEqual(run_code_check({'fn': 'non_empty'}, '  '), (False, '没有正文'))
@@ -1953,7 +2007,9 @@ class ProductPairTest(unittest.TestCase):
                    by_criterion={'turn_expectation': cell})
         result = dict(judge, fixture=False, coverage={'expected': 10}, n=10, interval=[0, 0],
                       receipts_a=dict(required=10, received=10), receipts_b=dict(required=10, received=10),
-                      by_category={'turn_expectation': {}})
+                      by_category={'turn_expectation': {}},
+                      binding={side: dict(profile='hk-live', profile_digest='b' * 64, source_commit='c' * 40,
+                                          splits=['validate']) for side in 'ab'})
         self.assertTrue(recommendation(result, cal)[0])
         for change in (dict(sample_turns=99), dict(jt_reviewed=False), dict(pending_reviews=1),
                        dict(judge_wire_model='other'), dict(judge_served_models=['other']),
@@ -2147,6 +2203,64 @@ class RecommendationEvidenceTest(unittest.TestCase):
             cal['jt_packet_sha256'] = digest
             self.assertFalse(recommendation(pair, cal)[0])
         self.assertEqual(agreed['for_jt']['packet_sha256'], cal['packet_sha256'])
+
+    def test_pair_binds_both_sides_and_gate_needs_the_binding(self):
+        self.agree()
+        other = self.root / 'rejudged'
+        self.save_run(other)
+        self.report(other)
+        main(['pair', str(other), str(other), '--out', str(self.root / 'pair')])
+        pair = json.loads((self.root / 'pair/pair.json').read_text())
+        for side in 'ab':
+            self.assertRegex(pair['binding'][side]['source_commit'], '^[0-9a-f]{40}$')
+            self.assertRegex(pair['binding'][side]['profile_digest'], '^[0-9a-f]{64}$')
+            self.assertEqual(pair['binding'][side]['splits'], ['validate'])
+        cal = json.loads((self.root / 'cal/calibration.json').read_text())
+        from eval.multiturn.labels import recommendation
+        self.assertTrue(recommendation(pair, cal)[0])
+        for mutate in (lambda b: b['b'].update(source_commit='abc'),
+                       lambda b: b['a'].update(profile_digest=None),
+                       lambda b: b['b'].update(splits=['optimize']),
+                       lambda b: b.pop('a')):
+            bound = json.loads(json.dumps(pair['binding']))
+            mutate(bound)
+            self.assertFalse(recommendation(dict(pair, binding=bound), cal)[0])
+        legacy = {k: v for k, v in pair.items() if k != 'binding'}
+        self.assertFalse(recommendation(legacy, cal)[0])
+
+    def test_binding_survives_rejudge_and_merge_without_recomputing(self):
+        def meta(path):
+            return json.loads((path / 'summary.json').read_text())['meta']
+        gp04 = next(d for d in case_lib.load() if d['id'] == 'gp-04')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'none', '--out', str(root / 'answers')])
+            self.assertEqual(meta(root / 'answers')['planned_splits'], [gp04['split']])  # 由对话推出，不信 --splits
+            data = json.loads((root / 'answers/summary.json').read_text())
+            data['meta'].update(source_commit='a' * 40, profile_digest=None)  # 旧结果没有摘要
+            (root / 'answers/summary.json').write_text(json.dumps(data))
+            main(['judge', str(root / 'answers'), '--judge', 'fake', '--out', str(root / 'j1')])
+            main(['judge', str(root / 'j1'), '--judge', 'fake', '--out', str(root / 'j2')])
+            for name in ('j1', 'j2'):
+                self.assertIsNone(meta(root / name)['profile_digest'])  # 不按当前开关组文件现算
+                self.assertEqual(meta(root / name)['rejudged_from']['source_commit'], 'a' * 40)
+            main(['pair', str(root / 'j2'), str(root / 'j2'), '--out', str(root / 'pair')])
+            pair = json.loads((root / 'pair/pair.json').read_text())
+            self.assertEqual(pair['binding']['a']['source_commit'], 'a' * 40)
+            self.assertIsNone(pair['binding']['a']['profile_digest'])
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '2', '--judge', 'fake']
+            main(base + ['--shard', '1/2', '--out', str(root / 's1')])
+            main(base + ['--shard', '2/2', '--out', str(root / 's2')])
+            main(['merge', str(root / 's1'), str(root / 's2'), '--out', str(root / 'm')])
+            self.assertEqual(meta(root / 'm')['profile_digest'], meta(root / 's1')['profile_digest'])
+            self.assertEqual(meta(root / 'm')['source_commit'], meta(root / 's1')['source_commit'])
+            # 分片作答提交不一致（一份是重判来的）要拒绝
+            for name, commit in (('s1', 'a' * 40),):
+                data = json.loads((root / name / 'summary.json').read_text())
+                data['meta']['rejudged_from'] = dict(source_commit=commit)
+                (root / name / 'summary.json').write_text(json.dumps(data))
+            with self.assertRaisesRegex(SystemExit, '作答提交不一致'):
+                main(['merge', str(root / 's1'), str(root / 's2'), '--out', str(root / 'm2')])
 
     def test_partial_pair_receipts_block_recommendation(self):
         self.agree()
