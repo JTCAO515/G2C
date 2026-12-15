@@ -110,6 +110,8 @@ Authorization: Bearer <token>
 - 调用点登记进 E-5（#2650）的调用点 × 模型表；
 - 同题对比和回归题用 `eval/callsites/reminder_text_cases.v1.json`（每类服务端提醒 5 条记录，中英各一份）。
 
+模型只写一段收尾建议 `advice`（模块 `reminder_text_writer`，未接线）：标题和事实句子一律是模板的（last_service 的第一句、天气的预警原文和发布方、放票和闭馆卡除最后一句外的各句）；`advice` 里有数字、数字词或「今天、明天」这类相对日子就不用；模板只有一句、没有单独收尾句的卡（放票马上开放、已开放）不让模型改写。地点库的中英名、别名和拼音已并入 `known_names`。
+
 应答格式不变，只是 `by` 会出现 `model`。
 
 ## 版本
