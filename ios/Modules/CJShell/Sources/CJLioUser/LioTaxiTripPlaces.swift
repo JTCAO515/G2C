@@ -27,7 +27,7 @@ enum LioTaxiTripPlaces {
     /// so a selection cannot become current again without another explicit choice.
     @MainActor private final class Continuity {
         private let matches: @MainActor () -> Bool
-        private var ended = false
+        private(set) var ended = false
 
         init(matches: @escaping @MainActor () -> Bool) {
             self.matches = matches
@@ -44,6 +44,21 @@ enum LioTaxiTripPlaces {
                 MainActor.assumeIsolated { self?.observe() }
             }
             if !valid { ended = true }
+        }
+    }
+
+    /// Start watching a local row when the picker first validates it. Rebuilding the list should
+    /// not subscribe every stop. Keep only the value here: the bound place owns this closure.
+    @MainActor private static func localReference(
+        key: Reference.Key, matches: @escaping @MainActor @Sendable (LioTaxiPlace) -> Bool
+    ) -> Reference {
+        var selection: (place: LioTaxiPlace, continuity: Continuity)?
+        return Reference(key: key) { selected in
+            if let selection { return selected == selection.place && selection.continuity.current }
+            let point = selected.independent
+            let continuity = Continuity { matches(point) }
+            selection = (point, continuity)
+            return !continuity.ended // Initial observation already checked this value.
         }
     }
 
@@ -70,7 +85,7 @@ enum LioTaxiTripPlaces {
                                     localStore: fromJourney ? nil : saved.storeID, tripID: plan.tripID,
                                     version: plan.tripVersion, item: item)
             let needsJourney = client != nil && (fromJourney || plan.source != .template)
-            return Reference(key: key) { [weak source, weak saved] selected in
+            let matches: @MainActor @Sendable (LioTaxiPlace) -> Bool = { [weak source, weak saved] selected in
                 let active = isCurrent()
                 guard active, let source, let saved, !needsJourney || continuity?.current == true else { return false }
                 // The callback can still hold the old candidates. Resolve the actual plan again,
@@ -91,6 +106,8 @@ enum LioTaxiTripPlaces {
                 }
                 return value.flatMap(LioTaxiPlace.init(itineraryPlace:)) == selected
             }
+            if fromJourney { return Reference(key: key, isCurrent: matches) }
+            return localReference(key: key, matches: matches)
         }
     }
 
