@@ -303,13 +303,14 @@ extension LioRichItinerary {
 
     /// Compare the exact saved trip before changing it. Keep its position in the list:
     /// a place edit must not silently select a different trip for the traveller.
-    fileprivate func replaceTemplate(_ expected: LioPlanSummary, with updated: LioPlanSummary) throws {
+    fileprivate func replaceTemplate(_ expected: LioPlanSummary, with updated: LioPlanSummary,
+                                     willWrite: () -> Void) throws {
         var all = try records(requireIntact: true)
         guard let index = all.firstIndex(where: { $0.plan == expected }) else {
             throw LioSavedPlansModel.PlaceChangeError.changed
         }
         all[index].plan = updated
-        try write(all)
+        try write(all, willWrite: willWrite)
     }
 
     private func records(requireIntact: Bool = false) throws -> [(savedAt: Date, plan: LioPlanSummary)] {
@@ -351,7 +352,7 @@ extension LioRichItinerary {
         return best.values.sorted { $0.savedAt != $1.savedAt ? $0.savedAt > $1.savedAt : $0.plan.tripID < $1.plan.tripID }
     }
 
-    private func write(_ records: [(savedAt: Date, plan: LioPlanSummary)]) throws {
+    private func write(_ records: [(savedAt: Date, plan: LioPlanSummary)], willWrite: () -> Void = {}) throws {
         guard isCurrent() else { throw CancellationError() }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
@@ -361,6 +362,7 @@ extension LioRichItinerary {
         try storedDirectory.setResourceValues(attributes)
         let data = try JSONEncoder().encode(Archive(version: Self.currentVersion,
                                                                 records: records.map { Record(savedAt: $0.savedAt, plan: $0.plan) }))
+        willWrite()
         #if os(iOS)
         try data.write(to: file, options: [.atomic, .completeFileProtection])
         #else
@@ -490,19 +492,37 @@ final class LioSavedPlansModel {
 
     func undoPlaceChange(_ change: PlaceChange, in current: LioPlanSummary) throws -> LioPlanSummary {
         guard undoableChange?.id == change.id else { throw PlaceChangeError.changed }
-        undoableChange = nil
         pendingChange = nil
-        return try replace(change.revised, with: change.original, in: current)
+        do {
+            return try replace(change.revised, with: change.original, in: current)
+        } catch {
+            // A temporary failure before writing leaves the original undo available.
+            // Never restore a consumed token, even if the same trip later returns.
+            if error is PlaceChangeError || error is CancellationError || error is LioSavedPlans.UnsupportedVersion
+                || !writable {
+                undoableChange = nil
+            }
+            throw error
+        }
     }
 
     private func replace(_ expected: LioPlanSummary, with updated: LioPlanSummary,
                          in current: LioPlanSummary) throws -> LioPlanSummary {
         guard let store, writable, current == expected, isSaved(expected) else { throw PlaceChangeError.changed }
+        var attempted = false
         do {
-            try store.replaceTemplate(expected, with: updated)
+            try store.replaceTemplate(expected, with: updated) {
+                // The atomic write may commit even if we cannot observe its outcome.
+                attempted = true
+                undoableChange = nil
+            }
         } catch PlaceChangeError.changed {
             reload()
             throw PlaceChangeError.changed
+        } catch where attempted {
+            cached.removeAll { $0.tripID == expected.tripID }
+            reload()
+            throw PlaceChangeError.readBackRequired
         }
         do {
             cached = try store.load()

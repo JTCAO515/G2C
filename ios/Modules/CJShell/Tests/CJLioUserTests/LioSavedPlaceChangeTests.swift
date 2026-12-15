@@ -333,3 +333,118 @@ extension LioSavedPlaceChangeTests {
         #expect(try Data(contentsOf: file) == damaged)
     }
 }
+
+extension LioSavedPlaceChangeTests {
+    @Test func aFailedReadBeforeUndoCanBeRetriedOnlyAgainstTheSameSavedTrip() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let plan = try #require(model.saveTemplate(book))
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .templateStop("sh-001")))
+        let revised = try model.confirmPlaceChange(change, in: plan)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let committed = try Data(contentsOf: file)
+        let damaged = Data("{".utf8)
+        try damaged.write(to: file)
+        #expect(throws: DecodingError.self) { try model.undoPlaceChange(change, in: revised) }
+        #expect(try Data(contentsOf: file) == damaged)
+        #expect(model.plans == [revised])
+        try committed.write(to: file)
+        let result = try model.undoPlaceChange(change, in: revised)
+        #expect(result == plan && model.plans == [plan])
+        #expect(try store.load() == [plan])
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: revised) }
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    enum Interruption: CaseIterable { case session, selectedPlan, content, version, archiveVersion, deleted }
+
+    @Test(arguments: Interruption.allCases)
+    func rejectedUndoCannotBecomeValidWhenTheSameBytesReturn(_ interruption: Interruption) throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let active = LioJourneyStoreTests.Box(true)
+        let store = LioSavedPlans(directory: directory, isCurrent: { active.value })
+        let model = LioSavedPlansModel(store: store)
+        let plan = try #require(model.saveTemplate(book))
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("新地点")))
+        let revised = try model.confirmPlaceChange(change, in: plan)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let committed = try Data(contentsOf: file)
+        try Data("{".utf8).write(to: file)
+        #expect(throws: DecodingError.self) { try model.undoPlaceChange(change, in: revised) }
+        try committed.write(to: file)
+        var selected = revised
+        switch interruption {
+        case .session: active.value = false
+        case .selectedPlan: selected = LioPlanSummary(template: LioRoadbookTemplates.shanghai(.english))
+        case .content: try store.save(plan)
+        case .version:
+            try store.save(LioPlanSummary(tripID: plan.tripID, tripVersion: 1, source: .template,
+                                          startDate: nil, itinerary: revised.itinerary))
+        case .archiveVersion: try Data(#"{"version":3,"records":[]}"#.utf8).write(to: file)
+        case .deleted: try store.remove(plan.tripID)
+        }
+        let before = try Data(contentsOf: file)
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: selected) }
+        #expect(try Data(contentsOf: file) == before)
+        active.value = true
+        try committed.write(to: file)
+        #expect(model.saveTemplate(book) == revised)
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: revised) }
+        #expect(try Data(contentsOf: file) == committed)
+    }
+
+    @Test func undoWithLostReadbackIsReconciledWithoutReplayingTheWrite() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let required = LioJourneyStoreTests.Box<Data?>(nil)
+        let store = LioSavedPlans(directory: directory, isCurrent: {
+            guard let data = required.value else { return true }
+            return (try? Data(contentsOf: file)) == data
+        })
+        let model = LioSavedPlansModel(store: store)
+        let plan = try #require(model.saveTemplate(book))
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-002", to: .name("另一站")))
+        let revised = try model.confirmPlaceChange(change, in: plan)
+        let committed = try Data(contentsOf: file)
+        required.value = committed
+        do {
+            _ = try model.undoPlaceChange(change, in: revised)
+            Issue.record("Readback was unavailable")
+        } catch LioSavedPlansModel.PlaceChangeError.readBackRequired {}
+        required.value = nil
+        let after = try Data(contentsOf: file)
+        #expect(model.saveTemplate(book) == plan)
+        #expect(try Data(contentsOf: file) == after)
+        try committed.write(to: file)
+        #expect(model.saveTemplate(book) == revised)
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: revised) }
+        #expect(try Data(contentsOf: file) == committed)
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    @Test func anAttemptedWriteThatThrowsIsReadBackAndCannotReplay() throws {
+        defer {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let plan = try #require(model.saveTemplate(book))
+        let change = try #require(model.preparePlaceChange(in: plan, stopID: "bj-001", to: .name("手动地点")))
+        let revised = try model.confirmPlaceChange(change, in: plan)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let committed = try Data(contentsOf: file)
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        do {
+            _ = try model.undoPlaceChange(change, in: revised)
+            Issue.record("The atomic write should have failed")
+        } catch LioSavedPlansModel.PlaceChangeError.readBackRequired {}
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        #expect(model.plans == [revised])
+        #expect(throws: (any Error).self) { try model.undoPlaceChange(change, in: revised) }
+        #expect(try Data(contentsOf: file) == committed)
+    }
+}
