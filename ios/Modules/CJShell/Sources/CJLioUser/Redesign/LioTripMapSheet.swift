@@ -1,14 +1,63 @@
+import Observation
 import SwiftUI
 
-/// Keep the session predicate from the tap, not just the current host’s predicate.
-@MainActor struct LioTripMapDriver: Identifiable {
+extension EnvironmentValues {
+    @Entry var lioMapTemplateID: String? = nil
+}
+
+/// A single tap is valid only while its destination remains continuously current.
+@MainActor @Observable final class LioTripMapDriver: Identifiable {
     let id = UUID()
     let opened: LioTripMapPlace
-    let sessionIsCurrent: @MainActor () -> Bool
+    private let templateID: String?
+    private weak var source: LioSavedPlansModel?
+    private let matches: @MainActor () -> Bool
+    private var ended = false
 
-    /// A driver sign must be explicitly opened for this exact destination.
+    init(opened: LioTripMapPlace, sessionIsCurrent: @escaping @MainActor () -> Bool,
+         saved: LioSavedPlansModel? = nil, templateID: String? = nil) {
+        self.opened = opened
+        self.templateID = templateID
+        self.source = saved
+        if let templateID, LioRoadbookTemplates.checked[opened.id] != nil {
+            let read = { @MainActor [weak saved] () -> LioRichItinerary.Place? in
+                guard sessionIsCurrent(), let saved,
+                      let plan = saved.plans.first(where: { $0.tripID == templateID && $0.source == .template })
+                else { return nil }
+                return plan.itinerary.days.lazy.flatMap(\.stops).first { $0.id == opened.id }?.place
+            }
+            let original = read()
+            matches = {
+                guard let original, read() == original else { return false }
+                // Local canvas aliases and ordering are independent of the saved destination.
+                if let point = original.mapPoint {
+                    return original.driverAddress == opened.address
+                        && point.latitude == opened.latitude && point.longitude == opened.longitude
+                }
+                return opened.coordinate == nil && original.driverAddress == opened.address
+                    && original.nameZH == opened.nameZH && original.nameEN == opened.nameEN
+            }
+        } else {
+            matches = sessionIsCurrent
+        }
+        observe()
+    }
+
+    // Main-actor observation fires before mutation. Re-arm synchronously: an immediate
+    // undo must inspect the outgoing B even when SwiftUI renders only the restored A.
+    private func observe() {
+        let valid = withObservationTracking { matches() } onChange: { [weak self] in
+            MainActor.assumeIsolated { self?.observe() }
+        }
+        if !valid { ended = true }
+    }
+
+    func belongs(to saved: LioSavedPlansModel?, templateID: String?) -> Bool {
+        self.templateID == templateID && (templateID == nil || source === saved)
+    }
+
     func visible(in places: [LioTripMapPlace], selected: String?) -> LioTripMapPlace? {
-        guard sessionIsCurrent(), opened.id == selected else { return nil }
+        guard !ended, matches(), opened.id == selected else { return nil }
         return places.first { $0 == opened }
     }
 }
@@ -31,6 +80,8 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
     @State private var expanded = false
     @State private var started = false
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.lioSavedPlans) private var savedPlans
+    @Environment(\.lioMapTemplateID) private var templateID
     @State private var driver: LioTripMapDriver?
     @State private var cardHeight: CGFloat = 440
     @Environment(\.dismiss) private var dismiss
@@ -83,7 +134,8 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
             withTransaction(transaction) { driver = nil }
         }
         .sheet(item: $driver) { item in
-            if let place = item.visible(in: places, selected: selected) {
+            if item.belongs(to: savedPlans, templateID: templateID),
+               let place = item.visible(in: places, selected: selected) {
                 LioDriverSign(language: language, nameZH: place.nameZH, nameEN: place.secondName, addressZH: place.address,
                               identifierPrefix: "lio.tripmap.driver")
             }
@@ -92,7 +144,8 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
 
     private var driverIsStale: Bool {
         guard let driver else { return false }
-        return driver.visible(in: places, selected: selected) == nil
+        return !driver.belongs(to: savedPlans, templateID: templateID)
+            || driver.visible(in: places, selected: selected) == nil
     }
 
     /// Animates `update` unless Reduce Motion is on.
@@ -126,7 +179,8 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
 
     private func placeCard(_ place: LioTripMapPlace) -> some View {
         LioTripMapPlaceCard(place: place, language: language, showDriver: {
-            driver = LioTripMapDriver(opened: place, sessionIsCurrent: sessionIsCurrent)
+            driver = LioTripMapDriver(opened: place, sessionIsCurrent: sessionIsCurrent,
+                                      saved: savedPlans, templateID: templateID)
         }, close: { change { selected = nil } })
     }
 

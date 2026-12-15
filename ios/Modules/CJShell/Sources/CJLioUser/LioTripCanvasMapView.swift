@@ -65,6 +65,7 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
         .fullScreenCover(item: $fullScreen) { item in
             LioTripMapFullScreen(input: input, places: places, language: language,
                                  layer: layer, initialDay: initialDay, initialSelection: item.selection)
+                .environment(\.lioMapTemplateID, canvas.source == .template ? canvas.tripID : nil)
         }
         #endif
     }

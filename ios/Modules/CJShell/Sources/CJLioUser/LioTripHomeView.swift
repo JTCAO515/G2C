@@ -130,6 +130,8 @@ struct LioTripHome: View {
                         // #2691: today's stops on a map, right under "Now".
                         if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
                             LioTodayMapCard(map: map, language: language, fullScreen: $todayMapFullScreen) { path.append(.todayMap) }
+                                .environment(\.lioSavedPlans, savedPlans)
+                                .environment(\.lioMapTemplateID, list.plan.flatMap { $0.source == .template ? $0.tripID : nil })
                         }
                         #endif
                         if LioRedesignFlags.current[.share] {
@@ -1026,6 +1028,7 @@ struct LioTripHome: View {
     /// page is the trip map (#1996): MapKit as a background only, the day colours and numbers from the canvas.
     private func canvasScreen(_ plan: LioPlanSummary?) -> some View {
         LioTripCanvasScreen(language: language, plan: plan, store: canvasStore, openChat: openChat, map: canvasMap)
+            .environment(\.lioSavedPlans, savedPlans)
     }
 
     /// The map layer is MapKit, which only the iOS build has; the host (macOS) test build keeps the placeholder.
