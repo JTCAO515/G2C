@@ -432,14 +432,16 @@ final class LioSavedPlansModel {
     @ObservationIgnored private var pendingChange: PlaceChange?
     @ObservationIgnored private var undoableChange: PlaceChange?
 
+    private static let editableTemplates = LioRoadbookTemplates.all(.chinese).map(LioPlanSummary.init(template:))
+
     /// A preview grants no write. Only an explicit choice of a checked template stop
     /// supplies a location. Text, even an exact match in the library, stays unlocated.
     func preparePlaceChange(in plan: LioPlanSummary, stopID: String, to destination: Destination) -> PlaceChange? {
         pendingChange = nil
-        let routes = LioRoadbookTemplates.all(.chinese)
+        let routes = Self.editableTemplates
         guard writable, plan.source == .template, plan.tripVersion == 0, isSaved(plan),
               LioRoadbookTemplates.checked[stopID] != nil,
-              let route = routes.first(where: { LioPlanSummary(template: $0).tripID == plan.tripID }),
+              let route = routes.first(where: { $0.tripID == plan.tripID }),
               route.itinerary.days.contains(where: { $0.stops.contains { $0.id == stopID } }) else { return nil }
         let trip = plan.itinerary
         let matches = trip.days.flatMap(\.stops).filter { $0.id == stopID }
@@ -548,6 +550,19 @@ final class LioSavedPlansModel {
     func save(_ plan: LioPlanSummary) {
         guard let store else { return }
         do {
+            // An open sheet may predate a replacement, its undo or removal. Only
+            // “Use as my trip” can create a built-in template. A chat ID can coincide
+            // with a template ID, so check both sources against the current file.
+            if Self.editableTemplates.contains(where: { $0.tripID == plan.tripID }) {
+                let current = try store.usingTemplate(plan, mode: .read)
+                let saved = current.first { $0.tripID == plan.tripID }
+                if plan.source == .template || saved?.source == .template {
+                    publish(current)
+                    if saved == plan { failedTripIDs.remove(plan.tripID) }
+                    else { failedTripIDs.insert(plan.tripID) }
+                    return
+                }
+            }
             try store.save(plan)
             failedTripIDs.remove(plan.tripID)
         } catch is CancellationError {
@@ -591,7 +606,9 @@ final class LioSavedPlansModel {
         do {
             let known = cached.contains { $0.tripID == plan.tripID }
             publish(try store.usingTemplate(plan, mode: known ? .read : .createIfMissing))
-            return plans.first { $0.tripID == plan.tripID && $0.source == .template }
+            guard let saved = plans.first(where: { $0.tripID == plan.tripID && $0.source == .template }) else { return nil }
+            failedTripIDs.remove(plan.tripID)
+            return saved
         } catch is LioSavedPlans.UnsupportedVersion {
             newerVersion = true
             return nil

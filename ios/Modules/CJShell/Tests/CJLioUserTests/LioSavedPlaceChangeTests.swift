@@ -448,3 +448,132 @@ extension LioSavedPlaceChangeTests {
         #expect(try Data(contentsOf: file) == committed)
     }
 }
+
+extension LioSavedPlaceChangeTests {
+    @Test(arguments: [false, true], [false, true])
+    func ordinarySaveCannotReverseAConfirmedPlaceOrItsUndo(afterUndo: Bool, emptyCache: Bool) throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let writer = LioSavedPlansModel(store: store)
+        let delayed = emptyCache ? LioSavedPlansModel(store: store) : writer
+        let a = try #require(writer.saveTemplate(book))
+        let other = try #require(writer.saveTemplate(LioRoadbookTemplates.shanghai(.english)))
+        let change = try #require(writer.preparePlaceChange(in: a, stopID: "bj-002", to: .templateStop("sh-001")))
+        let b = try writer.confirmPlaceChange(change, in: a)
+        let latest = afterUndo ? try writer.undoPlaceChange(change, in: b) : b
+        let stale = afterUndo ? b : a
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let currentBytes = try Data(contentsOf: file)
+        #expect(!delayed.isSaved(stale))
+        delayed.save(stale)
+        #expect(delayed.saveFailed(stale))
+        #expect(delayed.plans == [other, latest])
+        #expect(try Data(contentsOf: file) == currentBytes)
+        let reopened = LioSavedPlansModel(store: store)
+        let place = try #require(reopened.plans.first { $0.tripID == a.tripID }?.itinerary.days[0].stops[1].place)
+        #expect(place == (afterUndo ? change.before.place : change.after.place))
+        #expect(reopened.plans == [other, latest])
+        #expect(writer.plans == reopened.plans)
+        if !afterUndo {
+            #expect(try writer.undoPlaceChange(change, in: latest) == a)
+        }
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    @Test func anOldSheetCannotRecreateAnEditedTemplateOrCopyItToAnotherAccount() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let active = LioJourneyStoreTests.Box(true)
+        let store = LioSavedPlans(directory: directory, isCurrent: { active.value })
+        let model = LioSavedPlansModel(store: store)
+        let a = try #require(model.saveTemplate(book))
+        let change = try #require(model.preparePlaceChange(in: a, stopID: "bj-002", to: .name("新地点")))
+        let b = try model.confirmPlaceChange(change, in: a)
+        let stale = LioSavedPlansModel(store: store)
+        model.remove(b)
+        stale.save(b)
+        #expect(stale.plans.isEmpty && stale.saveFailed(b))
+        #expect(try store.load().isEmpty)
+        let fresh = try #require(stale.saveTemplate(LioRoadbookTemplates.beijing(.english)))
+        #expect(fresh == LioPlanSummary(template: LioRoadbookTemplates.beijing(.english)))
+        #expect(!stale.saveFailed(fresh))
+        stale.save(b)
+        #expect(try store.load() == [fresh])
+        active.value = false
+        stale.save(a)
+        #expect(stale.plans.isEmpty)
+        let separate = LioSavedPlans(directory: directory.appendingPathComponent("second"), isCurrent: { true })
+        let second = LioSavedPlansModel(store: separate)
+        second.save(b)
+        #expect(second.plans.isEmpty && second.saveFailed(b))
+        #expect(try separate.load().isEmpty)
+        active.value = true
+        #expect(try store.load() == [fresh])
+    }
+
+    @Test func ordinarySaveChecksTheFileEvenWhenTheSheetStillMatchesItsCache() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let writer = LioSavedPlansModel(store: store)
+        let a = try #require(writer.saveTemplate(book))
+        let stale = LioSavedPlansModel(store: store)
+        let change = try #require(writer.preparePlaceChange(in: a, stopID: "bj-001", to: .templateStop("sh-001")))
+        let b = try writer.confirmPlaceChange(change, in: a)
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let committed = try Data(contentsOf: file)
+        #expect(stale.isSaved(a))
+        stale.save(a)
+        #expect(stale.plans == [b] && stale.saveFailed(a))
+        let collision = LioPlanSummaryTests.plan(version: 3, id: a.tripID)
+        stale.save(collision)
+        #expect(stale.plans == [b] && stale.saveFailed(collision))
+        stale.save(b)
+        #expect(stale.isSaved(b) && !stale.saveFailed(b))
+        #expect(try Data(contentsOf: file) == committed)
+        let chat = LioPlanSummaryTests.plan(version: 1)
+        let newer = LioPlanSummaryTests.plan(version: 2)
+        stale.save(chat)
+        stale.save(newer)
+        stale.save(chat)
+        #expect(try store.load() == [newer, b])
+        #expect(try writer.undoPlaceChange(change, in: b) == a)
+        #expect(try store.load() == [newer, a])
+    }
+
+    @Test func ordinaryTemplateSaveCannotReplaceUnreadableOrPartlyDamagedData() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let a = try #require(model.saveTemplate(book))
+        let file = directory.appendingPathComponent(LioSavedPlans.fileName)
+        var object = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        var records = try #require(object["records"] as? [Any])
+        records.append(["tripID": "unreadable"])
+        object["records"] = records
+        for data in [try JSONSerialization.data(withJSONObject: object), Data("{".utf8),
+                     Data(#"{"version":3,"records":[]}"#.utf8)] {
+            try data.write(to: file)
+            model.save(a)
+            #expect(model.saveFailed(a))
+            #expect(try Data(contentsOf: file) == data)
+        }
+    }
+}
+
+extension LioSavedPlaceChangeTests {
+    @Test func aChatMayHaveTheSameIDAsACatalogRouteWithoutBeingThatRoute() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let model = LioSavedPlansModel(store: store)
+        let route = LioPlanSummary(template: book)
+        let first = LioPlanSummaryTests.plan(version: 1, id: route.tripID)
+        let next = LioPlanSummaryTests.plan(version: 2, id: route.tripID)
+        model.save(first)
+        #expect(model.isSaved(first) && !model.isSavedTemplate(book))
+        model.save(route)
+        #expect(model.saveFailed(route) && model.plans == [first])
+        model.save(next)
+        #expect(!model.saveFailed(next) && model.isSaved(next))
+        #expect(try store.load() == [next])
+    }
+}
