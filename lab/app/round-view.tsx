@@ -109,7 +109,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
               {reveal && series && <div className="small" style={{ marginBottom: 6 }}>
                 <b>{a.inject?.text ? '注入内容：' : '现役提示词，未加注入'}</b>{a.inject?.text && <span className="muted">{a.inject.text}</span>}
               </div>}
-              <div className="small muted">{generated(a)}{a.latency_ms ? ` · 共 ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}</div>
+              <div className="small muted">{generated(a)}</div>
               {a.error ? (
                 <div className="tag bad">出错：{a.error}</div>
               ) : (

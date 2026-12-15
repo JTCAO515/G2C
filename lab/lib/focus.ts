@@ -162,11 +162,19 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
     // As many series rounds as fit in this run, one after another; the next cron finds the lock held and waits.
     if (scheduled && await exclusiveFocus()) {
       const total: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
-      const deadline = Date.now() + FOCUS_BURST_MS;
-      while (Date.now() < deadline) {
+      const end = Date.now() + FOCUS_BURST_MS;
+      let longest = 0;
+      for (let first = true; ; first = false) {
+        // Start the next step only if it can finish before the function is cut off: at least the slowest step so far
+        // with room to spare, and a full proposal-and-review budget when the step is a generation change.
+        const evolving = (await readFocus())?.rounds.length === SIZE;
+        const need = evolving ? FOCUS_EVOLVE_MS : Math.max(FOCUS_STEP_MS, longest * 1.5);
+        if (!first && end - Date.now() < need) break;
+        const began = Date.now();
         let step: TickReport | null;
         try {
           step = await focusTick(true);
+          longest = Math.max(longest, Date.now() - began);
         } catch (error) {
           const message = String((error as Error).message ?? error).slice(0, 300);
           await logEvent('error', '50 题复测本轮出错（只跑复测，本时段不改跑题库）：' + message);
@@ -174,7 +182,14 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
           break;
         }
         if (!step || (!step.rounds.length && !step.evolved)) {
-          if (!total.rounds.length && !total.evolved) total.skipped = step?.skipped ?? '专测已结束';
+          if (!total.rounds.length && !total.evolved) {
+            const why = step?.skipped ?? '专测已结束';
+            // A series that cannot run (question changed, call limit, a receipt to settle) leaves the slot to the
+            // bank instead of holding the whole Lab idle; a run still in progress is not such a case.
+            if (why === '上一轮尚未结束') return { ...total, skipped: why };
+            await logEvent('warn', '只跑复测但本时段复测跑不了（' + why + '），改跑题库');
+            return await tick(options);
+          }
           break;
         }
         total.rounds.push(...step.rounds);
@@ -203,7 +218,10 @@ const SHARE_KEY = 'focus:share';
 export const focusDue = (focusRounds: number, allRounds: number, share: number = FOCUS_SHARE) => focusRounds <= allRounds * share;
 
 /** Time one scheduled run keeps starting series rounds when only the series runs; a round started late still finishes. */
-export const FOCUS_BURST_MS = RUN_LIMIT_MS - 440_000;
+export const FOCUS_BURST_MS = RUN_LIMIT_MS - 60_000;
+/** Time kept free before starting one more series round, and before a generation change (proposal plus review). */
+export const FOCUS_STEP_MS = 300_000;
+export const FOCUS_EVOLVE_MS = 420_000;
 
 /** Share 1 and an active series: only the series runs (scheduled bank rounds and harness tests wait). */
 export async function exclusiveFocus() {
