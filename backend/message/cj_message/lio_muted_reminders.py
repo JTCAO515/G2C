@@ -76,5 +76,6 @@ def prompt(kinds):
     if not named:
         return ''
     return ('The traveler has these reminders turned off: ' + '; '.join(named) + '. Do not bring them up or offer them '
-            'on your own. If the traveler asks about one, or it matters for their safety or their legal right to stay, '
-            'answer as usual.')
+            'on your own. If the traveler asks about one, if it matters for their safety or their legal right to stay, or '
+            'if leaving it out would make a plan you give not work (for example a place that is closed on the day you '
+            'put it on), answer as usual and say so.')

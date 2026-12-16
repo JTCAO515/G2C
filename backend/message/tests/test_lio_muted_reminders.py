@@ -157,3 +157,15 @@ def test_the_migration_the_contract_and_the_code_name_the_same_kinds():
     assert all(f'`{kind}`' in contract for kind in muted.KINDS)
     swift = (ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioReminderSettings.swift').read_text()
     assert re.findall(r'case \.\w+: "([a-z_]+)"', swift)[:8] == list(muted.KINDS)
+
+
+def test_with_closed_days_off_a_plan_for_a_closed_day_is_still_told_to_say_so():
+    """Both chains hand the model this one text, so the exception has to be in it (coordinator 12-16)."""
+    exception = ('if leaving it out would make a plan you give not work (for example a place that is closed on the day '
+                 'you put it on), answer as usual and say so.')
+    assert exception in muted.prompt(('closed_day',))
+    state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=())
+    request = TurnRequest('r', 'a', 'm', 'Plan tomorrow for me: the Palace Museum, then Jingshan.', 'en',
+                          date(2026, 12, 13), muted=('closed_day',))
+    note = context.task_text(request, state, SimpleNamespace(missing=()))
+    assert muted.KINDS['closed_day'] in note and exception in note
