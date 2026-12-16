@@ -95,6 +95,32 @@ def main(config, conninfo):
     assert counts() == held
     print('PASS another account sees none of it, and reading wrote nothing')
 
+    def propose(n, text, engine):
+        made = engine.propose(run_id='read', n=n, message_scope='m-read', ops=[dict(op='wish_add', text=text)])
+        assert made.state == 'proposed', made
+        return made.proposal_ref
+
+    start = now()
+    declined = propose(1, '景山', ops)
+    assert ops.decline(dict(client_action_id='app-read-3', journey_id=journey.journey_id,
+                            proposal_ref=declined)).state == 'saved'
+    lapsing = propose(2, '北海', ops)
+    waiting = changes(alice, start, 'zh')
+    assert not any('已过期' in line for line in waiting), waiting
+    assert any('没有采用' in line and '景山' in line for line in waiting), waiting
+    with psycopg.connect(**config, autocommit=True) as conn:
+        # The 30 minutes are the database's own (0068): end them here instead of waiting.
+        with conn.transaction():
+            conn.execute('ALTER TABLE cj_trip_ops_proposal DISABLE TRIGGER USER')
+            assert conn.execute('UPDATE cj_trip_ops_proposal SET expires_at=clock_timestamp() WHERE proposal_id=%s',
+                                (lapsing,)).rowcount == 1
+            conn.execute('ALTER TABLE cj_trip_ops_proposal ENABLE TRIGGER USER')
+    after = changes(alice, start, 'zh')
+    assert [line for line in after if '已过期' in line] == [line for line in after if '已过期' in line and '北海' in line], after
+    assert sum('已过期' in line for line in after) == 1, after
+    assert not any('已过期' in line for line in changes(alice, now(), 'zh'))
+    print('PASS a declined proposal and one that ran out of time each get a line; a waiting one gets none')
+
     def journeys(owner):
         with psycopg.connect(**config, autocommit=True) as conn:
             return conn.execute('SELECT journey_id,origin,state,trip_id IS NULL FROM cj_journey WHERE scope=%s',

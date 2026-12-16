@@ -43,7 +43,9 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
     """(trip_snapshot, trip_changes). `mask` is the id mask the earlier turns get (#2661 S-5): a trip line carries the
     traveler's own words too. A mask that raises is not caught: the text is then not sent at all."""
     def masked(lines):
-        return tuple(lines) if mask is None else tuple(mask(line) for line in lines)
+        # One line stays one line: a description, a wish or a title may hold newlines, and the traveler's words must not
+        # be able to start a line of App material (#2661 §2.5, as lio_state._noted does). split() takes U+2028 and U+0085 too.
+        return tuple(' '.join((line if mask is None else mask(line)).split()) for line in lines)
 
     def snapshot(scope, as_of):
         if not enabled():
