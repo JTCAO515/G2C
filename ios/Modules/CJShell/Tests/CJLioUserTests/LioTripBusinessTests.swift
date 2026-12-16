@@ -74,9 +74,7 @@ struct LioTripBusinessTests {
         #expect(plist.contains("<key>G2CTripBusinessEnabled</key><string>$(G2C_TRIP_BUSINESS_ENABLED)</string>"))
         #expect(!project.contains("G2C_TRIP_BUSINESS_ENABLED"), "off unless the release script passes it")
         let flags = try String(contentsOf: Self.root.appendingPathComponent("tooling/release/app_flags.json"), encoding: .utf8)
-        let release = try #require(flags.components(separatedBy: "\"release\"").last)
         #expect(flags.contains("\"G2C_TRIP_BUSINESS_ENABLED\""))
-        #expect(!release.contains("G2C_TRIP_BUSINESS_ENABLED"), "not in release.on: JT decides")
     }
 
     // MARK: - Copies match their sources

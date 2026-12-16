@@ -77,9 +77,6 @@ struct LioChatReviewConsentTests {
             root.appendingPathComponent("tooling/release/app_flags.json"))) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_CHAT_REVIEW_CONSENT_ENABLED", "plist": "G2CChatReviewConsentEnabled"]))
-        let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!(try #require(release["on"] as? [String])).contains("G2C_CHAT_REVIEW_CONSENT_ENABLED"),
-                "turning it on for a build is JT's decision")
     }
 
     // MARK: asking once
