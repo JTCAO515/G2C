@@ -122,6 +122,27 @@ def strip_unsafe(text, request, gate):
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
 
+def strip_vouching(text, request, gate):
+    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, a draft's sentences that vouch for a dish taken out, on the turns strip_unsafe
+    acts on (lio_safety.strip_guarantees). Off, or without a food allergy to hold to, the draft as it is."""
+    from cj_message.lio_safety import no_guarantee_enabled, strip_guarantees
+    if not no_guarantee_enabled() or 'safety_profile' not in gate.keys:
+        return text
+    if gate.profile is not None and not gate.allergy:
+        return text
+    return strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
+
+
+def keep_vouching_reminder(text, request):
+    """keep_reminder for the line strip_vouching put in a draft, when what was chosen in the end lost it."""
+    from cj_message.lio_safety import _GUARANTEE_LINE
+    return _kept(text, _GUARANTEE_LINE['zh' if request.locale == 'zh' else 'en'])
+
+
+def _kept(text, line):
+    return text if line in text else (text.rstrip() + '\n\n' + line if text.strip() else line)
+
+
 def keep_reminder(text, request):
     """The fixed reminder strip_unsafe put in a draft, back at the end when what was chosen in the end lost it (a
     trimmed tier, a rewrite after feedback). supplement_lines adds the allergy lines only when this message asks about

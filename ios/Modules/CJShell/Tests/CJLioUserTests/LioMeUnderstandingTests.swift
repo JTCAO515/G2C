@@ -36,7 +36,7 @@ struct LioMeUnderstandingTests {
 
     @Test func oneProfileFieldAloneStillMakesThreeSentences() {
         let sentences = LioMeUnderstanding.narrative(profile: LioMeProfile(preferredName: "Emma"), memories: [], language: .english)
-        #expect(sentences == ["Lio calls you Emma.", "Lio uses this to make its suggestions fit you.",
+        #expect(sentences == ["You asked to be called Emma.", "These are only saved in your account. Lio doesn’t use them when answering.",
                               "You can change or delete any of it below."])
     }
 
@@ -90,7 +90,7 @@ struct LioMeUnderstandingTests {
         expected.needs = ["halal", "reduced_mobility"]
         expected.needsOther = nil
         #expect(LioMeUnderstanding.removing(.needsOther, from: profile) == expected)
-        #expect(LioMeUnderstanding.removing(.name, from: profile) == profile)
+        #expect(LioMeUnderstanding.removing(.name, from: profile).preferredName == nil)
     }
 
     @Test func updatedAtIsTheNewestOfProfileAndMemories() {

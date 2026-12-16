@@ -154,13 +154,14 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       {!plan ? <>
         <b>从昨天至今天已完成双评的原题中选取</b>
         <p>最低分 35 题（低于 65 分），另选 10 道常用场景题（按话题覆盖，不代表真实流量）和 5 道高分题（至少 85 分）。确认后锁定原题，不自动换题。</p>
-        <p>持续按日额度运行，直到暂停或结束，{share >= 1 ? '专测进行时只跑这 50 题，题库暂停。' : '最多占每天一半轮次，其余照常答题库和跑其他实验。'}每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 和 GPT 各盲评 50 次，换代时可能各 1 次提案与审核，会产生模型费用。</p>
+        <p>持续按日额度运行，直到暂停或结束，{share >= 1 ? '专测进行时只跑这 50 题，题库暂停。' : '最多占每天一半轮次，其余照常答题库和跑其他实验。'}每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 单独初筛盲评 50 次（方案接近晋级时下一代改为 Claude 和 GPT 双评复核），换代时 Claude 提案、GPT 审核，被否决时各多 1 次重写与复审，会产生模型费用。</p>
         {samples.length === SIZE ? <Control intent="start" expected={selectionKey(samples)} label="启动长期专测 · 只跑这 50 题" />
           : <span className="tag warn">分层样本不足，不补造题目，暂不能启动</span>}
       </> : <>
         <b>{summary.best ? '本代优胜：' + summary.best : rows.length < SIZE ? '本代进行中，暂不选优' : '本代没有通过全部条件的变体'}</b>
         <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。同一段方案跨代保留，同题对照逐代累计。{plan.champion !== undefined ? `每 ${REWRITE_EVERY} 代换一种问法、方案不变，改述只看稳健性，不计入晋级。` : '这一代按 12-15 之前的旧规则：奇数代原文、偶数代改述，每代换掉两个方案。'}挑战方案累计 {PROMOTE_PAIRS} 组原题对照后，若比冠军（起初是现役）提分区间下界大于 0、准确性不降、高分题不退步、无底线失败，就晋级为冠军；累计 {DROP_PAIRS} 组仍未晋级或明显更差的退场，空位由提案模型补新方案。不会自动发布到产品。</p>
-        <p className="small">{plan.note}</p>
+        <p className="small">{plan.jury === 'single' ? '本代由 Claude Opus 单独评分（初筛），评委费用约减半；方案累计达到晋级条件后，下一代改为 Claude 与 GPT 双评复核，复核不比冠军差才晋级。'
+          : plan.confirming ? '本代是双评复核：Claude 与 GPT 都评分，确认上一代达到晋级条件的方案。' : ''}{plan.note}</p>
         {!historical && plan.pending && <details>
           <summary>回执异常处理</summary>
           <p>进行中请等待。若已核对中断记录和费用，确认后将保留部分回答并把未完成的轮次记为失败，不重复计费。换代时保留已有提案，仅重新申请缺少回执的步骤，可能产生费用。</p>
@@ -227,7 +228,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         {topic.variants.map(variant => <td key={variant.title}>{delta(variant.gain)}</td>)}<td>{topic.lead}</td></tr>)}</tbody>
     </table>
     <h2>逐题回放</h2>
-    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看那一轮的原答、两位评委的理由、各回答的生成时间；点题目看历次回答。</p>
+    <p className="small muted">选题分是锁定时的原答分，不参与提分计算。点分数看那一轮的原答、评委的理由、各回答的生成时间；点题目看历次回答。</p>
     <div className="small">每轮四个回答同题同时生成：<b>同轮现役</b> = 现役提示词，不加注入；{arms.map((arm, index) => <details key={index} style={{ display: 'inline-block', marginRight: 12 }}>
       <summary><b>{'ABC'[index]}</b> = {arm.title}</summary><p className="muted">注入内容：{arm.text}</p></details>)}</div>
     <table className="focus-list">
@@ -240,7 +241,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           <td><Link href={`/rounds/${item.round_id}?reveal=1`}><ScoreTag value={item.score} /></Link></td>
           {row ? <>{row.marks.map((mark, slot) => <td key={slot}>
             <Link href={`/rounds/${row.round}?reveal=1`}>{mark.failed ? <span className="tag bad">失败</span> : <ScoreTag value={mark.score} />}</Link>
-          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{row.interrupted ? '中断' : complete(row) ? '看双评' : '缺证据'}</Link></td></>
+          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{row.interrupted ? '中断' : complete(row) ? '看评分' : '缺证据'}</Link></td></>
             : <td colSpan={5} className="muted small">{plan?.pending === item.id ? '待回执' : '待复测'}</td>}
         </tr>;
       })}</tbody>

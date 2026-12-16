@@ -25,6 +25,8 @@ export function comparisonJudges(eligible: readonly string[]): string[] | null {
   return COMPARISON_JURY.every((model) => judges.includes(model)) && judges.length >= COMPARISON_MIN_JUDGES ? judges : null;
 }
 export const AUTHOR_MODELS: readonly string[] = [CLAUDE_OPUS];
+/** The one judge that screens 50-question series generations (JT 12-15); half the list price of Astra per token. */
+export const FOCUS_SCREEN_JUDGE = CLAUDE_OPUS;
 export const REPORT_REVIEWERS: readonly string[] = [GPT_ASTRA_63];
 // A new value resets the judge and author lists saved in the settings to the ones above.
 export const EVALUATOR_POLICY = 'opus-astra63-v1';

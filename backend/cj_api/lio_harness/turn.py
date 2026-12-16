@@ -13,7 +13,8 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import card_domains_to_leave_out, fixed_lines, keep_reminder, notice_lines, safety_gate, strip_unsafe, supplement_lines
+from .gate import (card_domains_to_leave_out, fixed_lines, keep_reminder, keep_vouching_reminder, notice_lines, safety_gate,
+                   strip_unsafe, strip_vouching, supplement_lines)
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .policy_source import with_source
@@ -111,6 +112,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if stripped != draft.text:
             trace['tasting_stripped'] = True
             draft = replace(draft, text=stripped)
+        unvouched = strip_vouching(draft.text, request, gate)
+        if unvouched != draft.text:
+            trace['guarantee_stripped'] = True
+            draft = replace(draft, text=unvouched)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -152,5 +157,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     text = supplement_lines(reply.text, request, gate)
     if trace.get('tasting_stripped'):
         text = keep_reminder(text, request)
+    if trace.get('guarantee_stripped'):
+        text = keep_vouching_reminder(text, request)
     reply = replace(reply, text=text)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))

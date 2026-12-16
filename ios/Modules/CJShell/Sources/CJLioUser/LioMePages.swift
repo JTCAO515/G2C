@@ -191,8 +191,7 @@ struct LioMeHomePage: View {
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
         } message: { row in
-            Text(language.text("“\(row.text)” will be deleted from your profile. Your memories, chats and trips stay.",
-                               "「\(row.text)」会从你的个人信息里删除。记忆、聊天和行程不受影响。"))
+            Text(removalMessage(row))
         }
         .alert(language.text("Delete all saved memories?", "删除全部已保存的记忆？"), isPresented: $confirmingClear) {
             Button(language.text("Delete all", "全部删除"), role: .destructive) { clearAll() }
@@ -259,10 +258,11 @@ struct LioMeHomePage: View {
     @ViewBuilder private var understanding: some View {
         let state = memoryState
         let memories = state.items
-        let groups = LioMeUnderstanding.groups(profile: profile.profile, memories: memories, language: language)
+        // Lio reads the saved memories and not the profile, so the two are shown apart.
+        let groups = LioMeUnderstanding.groups(profile: nil, memories: memories, language: language)
         Section {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                titleRow(LioMeUnderstanding.updatedAt(profile: profile.profile, memories: memories))
+                titleRow(LioMeUnderstanding.updatedAt(profile: nil, memories: memories))
                 switch state {
                 case .loading:
                     if groups.isEmpty { ProgressView().frame(maxWidth: .infinity) } else { narrative(memories) }
@@ -288,6 +288,41 @@ struct LioMeHomePage: View {
             .padding(.vertical, 4)
         }
         .lioRow()
+        groupSections(groups)
+        if let stored = profile.profile {
+            profileCard(stored)
+        }
+    }
+
+    @ViewBuilder private func profileCard(_ stored: LioMeProfile) -> some View {
+        let groups = LioMeUnderstanding.groups(profile: stored, memories: [], language: language)
+        Section {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                LioMeBilingual(language, "Your profile", "你的资料", font: LioTheme.display(.headline).weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("lio.me.profile.title")
+                if let updated = stored.updatedAt { updatedLine(updated) }
+                let sentences = LioMeUnderstanding.profileNarrative(stored, language: language)
+                if !sentences.isEmpty {
+                    Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(verbatim: LioMeUnderstanding.notUsedInAnswers(language))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.me.profile.not-used")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 4)
+        }
+        .lioRow()
+        groupSections(groups)
+    }
+
+    private func groupSections(_ groups: [LioUnderstandingGroup]) -> some View {
         ForEach(groups) { group in
             Section {
                 ForEach(group.rows) { row in
@@ -327,18 +362,22 @@ struct LioMeHomePage: View {
                 }
             }
             if let updated {
-                let stamp = LioMeUnderstanding.timestamp(updated)
-                Text(language.text("Updated \(stamp)", "更新于 \(stamp)"))
-                    .font(.caption).monospacedDigit()
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
+                updatedLine(updated)
                     .accessibilityIdentifier("lio.me.understanding.updated")
             }
         }
     }
 
+    private func updatedLine(_ updated: Date) -> some View {
+        let stamp = LioMeUnderstanding.timestamp(updated)
+        return Text(language.text("Updated \(stamp)", "更新于 \(stamp)"))
+            .font(.caption).monospacedDigit()
+            .foregroundStyle(LioTheme.inkSecondary)
+            .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
+    }
+
     private func narrative(_ memories: [LioUnderstandingMemoryItem]) -> some View {
-        let sentences = LioMeUnderstanding.narrative(profile: profile.profile, memories: memories, language: language)
+        let sentences = LioMeUnderstanding.memoryNarrative(memories, language: language)
         return Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
             .font(.subheadline)
             .foregroundStyle(LioTheme.ink)
@@ -355,7 +394,7 @@ struct LioMeHomePage: View {
                     .foregroundStyle(LioTheme.ink)
                     .multilineTextAlignment(.leading)
                 Group {
-                    Text(verbatim: row.source ?? language.text("You told me", "你告诉我的"))
+                    Text(verbatim: row.source ?? language.text("You filled this in", "你填的"))
                     if row.deactivated { Text(language.text("Deactivated", "已停用")) }
                 }
                 .font(.caption)
@@ -381,7 +420,7 @@ struct LioMeHomePage: View {
     private func deletable(_ row: LioUnderstandingRow) -> Bool {
         guard !clearing else { return false }
         if row.memoryID != nil { return pages.memoryDeletion != nil }
-        guard let field = row.field, field != .name else { return false }
+        guard row.field != nil else { return false }
         return profile.editable
     }
 
@@ -470,6 +509,14 @@ struct LioMeHomePage: View {
             }
             .lioRow()
         }
+    }
+
+    private func removalMessage(_ row: LioUnderstandingRow) -> String {
+        let deleted = language.text("“\(row.text)” will be deleted from your profile. Your memories, chats and trips stay.",
+                                    "「\(row.text)」会从你的个人信息里删除。记忆、聊天和行程不受影响。")
+        // Both are required by the setup steps, which come back while one is missing.
+        guard row.field == .name || row.field == .birth else { return deleted }
+        return deleted + language.text(" We’ll ask you again the next time you open the app.", "下次打开 App 时会再问你。")
     }
 
     private var clearScope: String {
@@ -635,7 +682,12 @@ private struct LioMeBirthEditor: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("Only the month and year are kept. They are not shown to anyone else.",
                                            "只保存年和月，不对外展示。"))
-                        if failed { Text(language.text("Couldn’t save. Check the date and try again.", "暂时无法保存，请检查后再试一次。")) }
+                        if let age = model.refusedUnderAge, failed {
+                            Text(language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
+                                               "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。"))
+                        } else if failed {
+                            Text(language.text("Couldn’t save. Check the date and try again.", "暂时无法保存，请检查后再试一次。"))
+                        }
                     }
                 }
                 .lioRow()

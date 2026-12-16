@@ -170,6 +170,7 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         var needs_other: String?
         var consent_text_version: String?
         /// Sent as an explicit `null`, which is what deletes a field.
+        var clearsName = false
         var clearsBirth = false
         var clearsOther = false
 
@@ -180,7 +181,8 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         func encode(to encoder: Encoder) throws {
             var out = encoder.container(keyedBy: CodingKeys.self)
             try out.encode(version, forKey: .version)
-            try out.encodeIfPresent(preferred_name, forKey: .preferred_name)
+            if clearsName { try out.encodeNil(forKey: .preferred_name) }
+            else { try out.encodeIfPresent(preferred_name, forKey: .preferred_name) }
             if clearsBirth { try out.encodeNil(forKey: .birth_year_month) }
             else { try out.encodeIfPresent(birth_year_month, forKey: .birth_year_month) }
             try out.encodeIfPresent(help_with, forKey: .help_with)
@@ -195,6 +197,19 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
 
     func saveRequired(name: String, birthYearMonth: String) async throws -> LioProfileRequired {
         try await send(Change(preferred_name: name, birth_year_month: birthYearMonth))
+    }
+
+    /// Changing one of the two on the Me page: the other stays as it is, stored or not.
+    func saveName(_ name: String) async throws -> LioProfileRequired {
+        try await send(Change(preferred_name: name))
+    }
+
+    func saveBirthYearMonth(_ value: String) async throws -> LioProfileRequired {
+        try await send(Change(birth_year_month: value))
+    }
+
+    func deleteName() async throws -> LioProfileRequired {
+        try await send(Change(clearsName: true))
     }
 
     func deleteBirthYearMonth() async throws -> LioProfileRequired {

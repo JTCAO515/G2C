@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FOCUS_ARMS, type Mark, type Observation, type Sample } from '../lib/focus-design.ts';
-import { armKey, compare, decide, entries, isRewriteGeneration, LIVE, lineup, noise, type Generation } from '../lib/focus-series.ts';
+import { armKey, compare, decide, entries, isRewriteGeneration, LIVE, lineup, noise, screen, type Generation } from '../lib/focus-series.ts';
 
 const dims = { accuracy: 3, task: 3, concrete: 3, reading: 3, format: 3, followup: 3 };
 const mark = (score: number, extra: Partial<Mark> = {}): Mark => ({ score, accuracy: 3, red: false, injected: 1, latency: 1, dims, ...extra });
@@ -86,4 +86,46 @@ test('noise is the spread of the same live question between generations', () => 
   assert.equal(spread.questions, 50);
   assert.ok(Math.abs(spread.single - Math.sqrt(8)) < 1e-9);
   assert.ok(Math.abs(spread.paired50 - Math.sqrt(8) * Math.SQRT2 / Math.sqrt(50)) < 1e-9);
+});
+
+test('a single-judged promotion waits for one double-judged generation and is held back if it fails there', () => {
+  const keys = FOCUS_ARMS.map(armKey);
+  const single = (number: number, offsets = [6, 0, -5]) => ({ ...generation(number, FOCUS_ARMS, offsets), jury: 'single' as const });
+  // Two screened generations prove arm A: it is not promoted yet, the same arms (minus the dropped one) go to both judges.
+  const held = screen(entries([single(1), single(2)]), FOCUS_ARMS, null, null, [], 2);
+  assert.equal(held.promoted, null);
+  assert.equal(held.jury, 'double');
+  assert.equal(held.confirming, keys[0]);
+  assert.deepEqual(held.arms.map(armKey), [keys[0], keys[1]]);
+  assert.deepEqual(held.dropped, [keys[2]]);
+  const arms = held.arms;
+  // The double-judged generation agrees: promoted, back to one judge.
+  const confirmed = screen(entries([single(1), single(2), generation(3, arms, [6, 0])]), arms, null, keys[0], [], 3);
+  assert.equal(confirmed.promoted, keys[0]);
+  assert.equal(confirmed.checked, 'passed');
+  assert.equal(confirmed.jury, 'single');
+  assert.equal(confirmed.confirming, null);
+  // Too few double-judged pairs (the second judge failing): the same confirmation runs again instead of failing it.
+  const thin = generation(3, arms, [6, 0]);
+  thin.rows = thin.rows.slice(0, 10);
+  const again = screen(entries([single(1), single(2), thin]), arms, null, keys[0], [], 3);
+  assert.equal(again.checked, 'short');
+  assert.equal(again.confirming, keys[0]);
+  assert.equal(again.jury, 'double');
+  // The second judge disagrees (the arm is worse there): not promoted, not sent to confirmation again.
+  const failed = screen(entries([single(1), single(2), generation(3, arms, [-2, 0])]), arms, null, keys[0], [], 3);
+  assert.equal(failed.checked, 'failed');
+  assert.equal(failed.promoted, null);
+  assert.equal(failed.jury, 'single');
+  assert.deepEqual(failed.unconfirmed, [keys[0]]);
+  // With 150 pooled pairs and no promotion it leaves by the usual rule.
+  assert.ok(failed.dropped.includes(keys[0]));
+  const later = screen(entries([single(1), single(2), generation(3, arms, [-2, 0]), single(4, [6, 0])]), arms, null, null, failed.unconfirmed, 4);
+  assert.equal(later.promoted, null);
+  assert.equal(later.confirming, null);
+  // Evidence judged entirely by both judges (generations before 12-15) promotes at once, as before.
+  const old = screen(entries([generation(1), generation(2)]), FOCUS_ARMS, null, null, [], 2);
+  assert.equal(old.promoted, keys[0]);
+  assert.equal(old.confirming, null);
+  assert.equal(old.jury, 'single');
 });
