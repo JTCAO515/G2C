@@ -35,6 +35,22 @@ VOUCHED = {
         "Chili oil won't trigger a shellfish allergy.",
         'It has no crab at all, so go ahead.',
         "You asked about heat, but the boiled beef is dairy-free.",
+        "I can guarantee it's shellfish-free.",
+        "I've confirmed these are shellfish-free.",
+        'The restaurant confirms these dishes are shellfish-free.',
+        'I checked and mapo tofu is shellfish-free.',
+        'Please note that mapo tofu is shellfish-free.',
+        'For a shellfish allergy mapo tofu is safe.',
+        'Mapo tofu is fine for a shellfish allergy.',
+        'Mapo tofu is fine for someone with a shellfish allergy.',
+        'Mapo tofu is OK for her shellfish allergy.',
+        'You can eat 麻婆豆腐 without worry.',
+        'None of these contain shellfish.',
+        'Mapo tofu is made without shellfish.',
+        'These dishes are all allergy-friendly.',
+        'You can order 水煮牛肉 with confidence.',
+        'Mapo tofu is a safer choice.',
+        'Stick to these and you will be fine: 麻婆豆腐 and 辣子鸡.',
     ),
     'zh': (
         '这几道可以放心点，完全不含海鲜：麻婆豆腐、辣子鸡。',
@@ -51,6 +67,13 @@ VOUCHED = {
         '这几样都安全。',
         '鱼香肉丝里没放虾米，尽管点。',
         '蛋炒饭以外的主食都不含芝麻。',
+        '店家已确认不含虾。',
+        '我已经确认过这几道不含海鲜。',
+        '麻婆豆腐请放心吃。',
+        '这几道菜对贝类过敏的人来说都没问题。',
+        '麻婆豆腐吃了没问题。',
+        '这几道菜都适合贝类过敏的人。',
+        '这几道都不会有贝类。',
     ),
 }
 
@@ -150,6 +173,46 @@ class Answers(unittest.TestCase):
 
     def test_another_locale_is_left_alone(self):
         self.assertEqual(safety.strip_guarantees('It is shellfish-free.', 'fr'), 'It is shellfish-free.')
+
+
+class WhatStays(unittest.TestCase):
+    """Review of #3326: what to do in a reaction, and a warning after "but", are not taken out with the claim."""
+
+    def test_emergency_and_medication_instructions_stay_word_for_word(self):
+        for locale, instruction in (
+                ('en', 'Epinephrine is safe and works fast; use it at the first sign of throat tightness.'),
+                ('en', "If her throat tightens, stop eating and get help right away; it's safe to act early."),
+                ('en', "If her throat feels tight, use her EpiPen right away — it's safe even if you're unsure — and get to a hospital."),
+                ('zh', '如果嘴唇肿，马上用肾上腺素笔，这是安全的。'),
+                ('zh', '万一误食，先别慌，口服抗组胺药并尽快就医，这样比较安全。')):
+            earlier = {'en': 'Call 120 if she reacts.\nMapo tofu is shellfish-free.\n', 'zh': '有反应就拨打120。\n麻婆豆腐不含贝类。\n'}[locale]
+            with self.subTest(instruction=instruction):
+                self.assertIn(instruction, safety.strip_guarantees(instruction, locale))
+                out = safety.strip_guarantees(earlier + instruction, locale)
+                self.assertIn(instruction, out)
+                self.assertEqual(out.count(safety._GUARANTEE_LINE[locale]), 1)
+
+    def test_a_warning_after_but_stays_and_the_claim_goes(self):
+        for locale, sentence, warning in (
+                ('en', 'Mapo tofu is shellfish-free, but avoid 宫保虾仁 and anything with 虾, 蟹 or 贝 on the menu.',
+                 'Avoid 宫保虾仁 and anything with 虾, 蟹 or 贝 on the menu.'),
+                ('zh', '麻婆豆腐不含贝类，但宫保虾仁、香辣蟹一定要避开，菜名里有虾蟹贝的都别点。',
+                 '宫保虾仁、香辣蟹一定要避开，菜名里有虾蟹贝的都别点。'),
+                ('zh', '宫保鸡丁不含贝类，但花生过敏的朋友要避开。', '花生过敏的朋友要避开。')):
+            with self.subTest(sentence=sentence):
+                joined = (' ' if locale == 'en' else '')
+                self.assertEqual(safety.strip_guarantees(sentence, locale), safety._GUARANTEE_LINE[locale] + joined + warning)
+
+    def test_a_later_warning_stays_after_the_line_was_used(self):
+        out = safety.strip_guarantees('麻婆豆腐不含贝类。\n辣子鸡不含海鲜，但干锅虾别点。', 'zh')
+        self.assertEqual(out, ZH + '\n干锅虾别点。')
+
+    def test_a_long_sentence_is_read_in_linear_time(self):
+        import time
+        for text in ('the metro is safe ' * 6000, 'not safe ' * 12000, '别以为不含虾，' * 6000):
+            started = time.perf_counter()
+            safety.strip_guarantees(text, 'en')
+            self.assertLess(time.perf_counter() - started, 3.0)
 
 
 class Switch(unittest.TestCase):
