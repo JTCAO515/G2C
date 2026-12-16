@@ -89,6 +89,9 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 # know a key before Hong Kong writes it (deploy roster rule), so these ship before any switch is set.
 LIO_SWITCHES=frozenset({
     'CJ_LIO_INTAKE_DEDUPE',  # #3317: worker.env only, off unless '1'
+    # With a food allergy in the conversation, sentences that call a dish safe or free of the allergen are replaced by
+    # one fixed line (lio_safety, both chains; worker reads it; only '1' is on). Registered only: absent stays off.
+    'CJ_LIO_ALLERGY_NO_GUARANTEE',
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_GUARD',
