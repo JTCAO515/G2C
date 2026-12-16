@@ -20,7 +20,7 @@ from deploy.hk import memory_erasure_recover_tool as tool
 
 ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
-S20, S21, S22 = 'd3258b21', '64d6a23a0', 'a9451bcd0'
+S20, S21, S22, S24 = 'd3258b21', '64d6a23a0', 'a9451bcd0', 'bf49cd6e9'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -30,7 +30,7 @@ def git_show(commit, path):
 
 @pytest.fixture(scope='module')
 def texts():
-    return git_show(S21, 'backend/storage-registry.json'), git_show(S22, 'backend/storage-registry.json')
+    return git_show(S21, 'backend/storage-registry.json'), git_show(S24, 'backend/storage-registry.json')
 
 
 @pytest.fixture(scope='module')
@@ -52,23 +52,89 @@ def edited(raw, change):
 def test_registry_constants_are_git_full_sha256(texts):
     assert sha256(texts[0]).hexdigest() == tool.S21_REGISTRY_SHA256
     assert tool.S21_REGISTRY_SHA256.startswith('899ad4a22258fd21')
-    assert sha256(texts[1]).hexdigest() == tool.S22_REGISTRY_SHA256
     assert tool.S22_REGISTRY_SHA256.startswith('4e3f868625a24084')
-    assert set(tool.REGISTRY_DIFFERENCES) == {tool.S21_REGISTRY_SHA256, tool.S20_REGISTRY_SHA256}
+    assert sha256(git_show(S22, 'backend/storage-registry.json')).hexdigest() == tool.S22_REGISTRY_SHA256
+    assert sha256(git_show('4d5cebfeb', 'backend/storage-registry.json')).hexdigest() == tool.S22_REGISTRY_SHA256   # S23
+    assert sha256(texts[1]).hexdigest() == tool.S24_REGISTRY_SHA256
+    assert tool.S24_REGISTRY_SHA256.startswith('565e556b857f1e64')
+    assert set(tool.REGISTRY_DIFFERENCES) == {tool.S22_REGISTRY_SHA256, tool.S21_REGISTRY_SHA256,
+                                              tool.S20_REGISTRY_SHA256}
+    assert tool.REGISTRY_DIFFERENCES[tool.S22_REGISTRY_SHA256] == {
+        'business/message': frozenset({'objects', 'sensitive_fields'}),
+        'business/trip-authoritative': frozenset({'objects', 'sensitive_fields'})}
     assert tool.REGISTRY_DIFFERENCES[tool.S21_REGISTRY_SHA256] == {
-        'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'})}
+        'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'}),
+        'business/message': frozenset({'objects', 'sensitive_fields'}),
+        'business/trip-authoritative': frozenset({'objects', 'sensitive_fields'})}
 
 
-def test_pinned_sources_are_s22():
-    for path, expected in tool.S22_SOURCES.items():
-        assert sha256(git_show(S22, path)).hexdigest() == expected, path
+def test_pinned_sources_are_s24():
+    assert tool.PINNED_SOURCES is tool.S24_SOURCES
+    for path, expected in tool.PINNED_SOURCES.items():
+        assert sha256(git_show(S24, path)).hexdigest() == expected, path
 
 
-def test_s21_to_s22_is_exactly_the_reviewed_difference(texts, inventory):
+def test_s22_to_s24_changes_nine_of_the_s22_files_and_adds_three():
+    # #3304: what the S22 pin had (a9451bcd0) against the S24 pin. The nine are the files reviewed in the PR.
+    s22_paths = [path for path in tool.PINNED_SOURCES if subprocess.run(
+        ['git', 'cat-file', '-e', S22 + ':' + path], cwd=ROOT).returncode == 0]
+    changed = {path for path in s22_paths if git_show(S22, path) != git_show(S24, path)}
+    assert changed == {
+        'backend/storage-registry.json', 'backend/cleanup/cj_cleanup/store.py',
+        'backend/cleanup/cj_cleanup/coordinator.py',
+        'backend/memory_withdrawal/cj_memory_withdrawal/erasure_service.py',
+        'backend/memory_withdrawal/cj_memory_withdrawal/account_cleanup.py', 'backend/cj_api/local_cleanup.py',
+        'backend/cj_api/local_app.py', 'deploy/hk/configuration.py', 'backend/memory/cj_memory/runtime.py'}
+    assert len(s22_paths) == 43 and set(tool.PINNED_SOURCES) - set(s22_paths) == {
+        'backend/trace/cj_trace/__init__.py', 'backend/trace/cj_trace/recorder.py', 'backend/trace/cj_trace/redact.py'}
+
+
+def test_s21_to_s24_is_exactly_the_reviewed_difference(texts, inventory):
     info = tool.registry_difference(frozen(texts[0], inventory), frozen(texts[1], inventory))
     assert info == dict(registry_sha16='899ad4a22258fd21', equals_s21=True, equals_current=False,
-                        current_sha16='4e3f868625a24084', allowed_difference=True,
-                        difference={'checkpoints/run': ['retention_details', 'sensitive_fields']})
+                        current_sha16='565e556b857f1e64', allowed_difference=True,
+                        difference={'business/message': ['objects', 'sensitive_fields'],
+                                    'business/trip-authoritative': ['objects', 'sensitive_fields'],
+                                    'checkpoints/run': ['retention_details', 'sensitive_fields']})
+
+
+def test_s22_and_s23_stored_to_s24_is_exactly_the_reviewed_difference(texts, inventory):
+    s22 = git_show(S22, 'backend/storage-registry.json')
+    info = tool.registry_difference(frozen(s22, inventory), frozen(texts[1], inventory))
+    assert info == dict(registry_sha16='4e3f868625a24084', equals_s21=False, equals_current=False,
+                        current_sha16='565e556b857f1e64', allowed_difference=True,
+                        difference={'business/message': ['objects', 'sensitive_fields'],
+                                    'business/trip-authoritative': ['objects', 'sensitive_fields']})
+
+
+def test_s24_stored_on_s24_is_no_difference(texts, inventory):
+    info = tool.registry_difference(frozen(texts[1], inventory), frozen(texts[1], inventory))
+    assert info['equals_current'] is True and info['allowed_difference'] is False and info['difference'] == {}
+
+
+def test_a_step_target_may_differ_only_in_its_reviewed_keys(texts, inventory):
+    # business/message and business/trip-authoritative are steps of a memory erasure: one more key there is refused,
+    # and so is a reviewed key on a step target that has none reviewed (business/usage).
+    s22 = git_show(S22, 'backend/storage-registry.json')
+    for target in ('business/message', 'business/trip-authoritative'):
+        for key in ('cleanup_hook', 'retention', 'source', 'cleanup_protocol'):
+            current = edited(texts[1], lambda d, leaves: leaves[target].__setitem__(key, 'changed'))
+            _refused(s22, current, 'registry_difference_not_reviewed' if key != 'cleanup_protocol'
+                     else 'registry_protocol_or_hook_differs', inventory)
+    current = edited(texts[1], lambda d, leaves: leaves['business/usage'].__setitem__('objects', ['x']))
+    _refused(s22, current, 'registry_difference_not_reviewed', inventory)
+    # S22 stored, the S24 text with the reviewed keys of business/message as they were: one difference less.
+    s22_message = tool._leaves(tool._document(s22))['business/message']
+    current = edited(texts[1], lambda d, leaves: leaves['business/message'].__setitem__('objects', s22_message['objects']))
+    _refused(s22, current, 'registry_difference_not_reviewed', inventory)
+
+
+def test_the_keys_allowed_on_a_step_target_are_the_reviewed_ones():
+    assert tool.STEP_TARGET_KEYS == {
+        'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'}),
+        'business/message': frozenset({'objects', 'sensitive_fields'}),
+        'business/trip-authoritative': frozenset({'objects', 'sensitive_fields'})}
+    assert tool.STEP_TARGETS_WITH_DIFFERENCE == frozenset(tool.STEP_TARGET_KEYS)
 
 
 def test_no_difference_is_accepted_and_flagged(texts, inventory):
@@ -164,18 +230,21 @@ def test_s20_tables_are_exact(s20):
     assert sha256(git_show('d44d21f2', 'backend/storage-registry.json')).hexdigest() == tool.S20_REGISTRY_SHA256
     assert tool.REGISTRY_DIFFERENCES[tool.S20_REGISTRY_SHA256] == {
         'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'}),
+        'business/message': frozenset({'objects', 'sensitive_fields'}),
+        'business/trip-authoritative': frozenset({'objects', 'sensitive_fields'}),
         'business/signin-identities': frozenset(SIGNIN_KEYS)}
-    assert tool.REGISTRY_ADDED_TARGETS == {tool.S21_REGISTRY_SHA256: frozenset(),
+    assert tool.REGISTRY_ADDED_TARGETS == {tool.S22_REGISTRY_SHA256: frozenset(), tool.S21_REGISTRY_SHA256: frozenset(),
                                            tool.S20_REGISTRY_SHA256: frozenset({ADDED})}
-    assert tool.REGISTRY_OUTSIDE_KEYS == {tool.S21_REGISTRY_SHA256: frozenset(),
+    assert tool.REGISTRY_OUTSIDE_KEYS == {tool.S22_REGISTRY_SHA256: frozenset(), tool.S21_REGISTRY_SHA256: frozenset(),
                                           tool.S20_REGISTRY_SHA256: frozenset({'staff_stores', 'public_stores'})}
-    assert tool.STEP_TARGETS_WITH_DIFFERENCE == frozenset({'checkpoints/run'})
     # Stop point 6, coordinator 1182: what the S20 row lets differ beyond the S21 keys is exactly these three things.
     assert (tool.REGISTRY_ADDED_TARGETS[tool.S20_REGISTRY_SHA256] | tool.REGISTRY_OUTSIDE_KEYS[tool.S20_REGISTRY_SHA256]
             ) == {ADDED, 'staff_stores', 'public_stores'}
     from cj_memory_withdrawal.erasure_service import ORDER
     for sha, pairs in tool.REGISTRY_DIFFERENCES.items():
-        assert (set(pairs) | tool.REGISTRY_ADDED_TARGETS[sha]) & set(ORDER) <= {'checkpoints/run'}
+        assert (set(pairs) | tool.REGISTRY_ADDED_TARGETS[sha]) & set(ORDER) <= set(tool.STEP_TARGET_KEYS)
+        assert not tool.REGISTRY_ADDED_TARGETS[sha] & set(ORDER)
+        assert all(keys <= tool.STEP_TARGET_KEYS[t] for t, keys in pairs.items() if t in ORDER)
         assert not tool.REGISTRY_OUTSIDE_KEYS[sha] & {'version', 'stores'}
 
 
@@ -191,11 +260,13 @@ def test_s20_inventory_is_the_hong_kong_one(s20, inventory):
     assert set(inventory) - set(s20[1]) == {ADDED} and set(s20[1]) < set(inventory)
 
 
-def test_s20_to_s22_is_exactly_the_reviewed_difference(s20, texts, inventory):
+def test_s20_to_s24_is_exactly_the_reviewed_difference(s20, texts, inventory):
     info = tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], inventory))
     assert info == dict(registry_sha16='ba8f35b11628f0b4', equals_s21=False, equals_current=False,
-                        current_sha16='4e3f868625a24084', allowed_difference=True,
-                        difference={'business/signin-identities': SIGNIN_KEYS,
+                        current_sha16='565e556b857f1e64', allowed_difference=True,
+                        difference={'business/message': ['objects', 'sensitive_fields'],
+                                    'business/signin-identities': SIGNIN_KEYS,
+                                    'business/trip-authoritative': ['objects', 'sensitive_fields'],
                                     'checkpoints/run': ['retention_details', 'sensitive_fields']},
                         added_targets=[ADDED], outside_keys=['public_stores', 'staff_stores'])
 
@@ -282,7 +353,7 @@ def test_a_refusal_still_reports_the_stored_registry(s20, texts):
     with pytest.raises(tool.Refused):
         tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], s20[1]), None, info)
     assert info == dict(registry_sha16='ba8f35b11628f0b4', equals_s21=False, equals_current=False,
-                        current_sha16='4e3f868625a24084')
+                        current_sha16='565e556b857f1e64')
 
 
 # ---------------------------------------------------------------------------------------------------- whitelist
@@ -458,8 +529,8 @@ def test_safe_text_keeps_fixed_literals_only():
     assert tool._safe(ValueError('a' * 200)) == 'ValueError'
 
 
-def test_safe_messages_are_literals_of_the_pinned_s22_sources():
-    sources = ''.join(git_show(S22, path).decode('utf-8') for path in tool.S22_SOURCES if path.endswith('.py'))
+def test_safe_messages_are_literals_of_the_pinned_s24_sources():
+    sources = ''.join(git_show(S24, path).decode('utf-8') for path in tool.PINNED_SOURCES if path.endswith('.py'))
     for message in tool.SAFE_MESSAGES:
         assert ("'" + message + "'") in sources, message
         assert re.fullmatch(r"[A-Za-z][A-Za-z ./-]*", message), message
@@ -501,7 +572,7 @@ def test_pinned_sources_cover_the_runtime_and_the_deletion_path():
                  'backend/cleanup/cj_cleanup/memory_payloads.py', 'backend/cleanup/cj_cleanup/store.py',
                  'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py',
                  'backend/cleanup/cj_cleanup/metadata_hook.py', 'backend/agent/cj_agent/draft.py'):
-        assert path in tool.S22_SOURCES, path
+        assert path in tool.PINNED_SOURCES, path
 
 
 @pytest.mark.parametrize('states, results, plan, request_bytes, reason', [
@@ -690,3 +761,72 @@ def test_wrapper_never_echoes_remote_stderr(monkeypatch, capsys):
     assert 'SECRET' not in err and 'Traceback' not in err
     assert err.strip().splitlines() == ['FAILED exit 1',
                                         '{"result": "MEMORY_ERASURE_RECOVER_SELECT_FAILED", "detail": "OperationalError"}']
+
+
+# ------------------------------------------------------------------------------------ the pin check (#3304)
+PIN_CHECK = ROOT / 'deploy' / 'release-tools' / 'check-erasure-recover-pins.py'
+
+
+@pytest.fixture(scope='module')
+def pin_check():
+    spec = importlib.util.spec_from_file_location('check_erasure_recover_pins', PIN_CHECK)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_pin_mismatches_lists_what_differs_or_is_absent():
+    files = {path: git_show(S24, path) for path in tool.PINNED_SOURCES}
+    assert tool.pin_mismatches(files.get) == []
+    files['backend/cleanup/cj_cleanup/store.py'] += b'\n'
+    del files['deploy/hk/checkpoint.py']
+    assert tool.pin_mismatches(files.get) == ['backend/cleanup/cj_cleanup/store.py', 'deploy/hk/checkpoint.py']
+
+
+def test_verify_sources_reads_the_pinned_files_under_the_root(tmp_path):
+    for path in tool.PINNED_SOURCES:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_bytes(git_show(S24, path))
+    tool.verify_sources(tmp_path)
+    (tmp_path / 'backend/cleanup/cj_cleanup/coordinator.py').write_bytes(git_show(S22, 'backend/cleanup/cj_cleanup/coordinator.py'))
+    with pytest.raises(tool.Refused) as caught:
+        tool.verify_sources(tmp_path)
+    assert caught.value.reason == 'image_sources_not_pinned'
+
+
+def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old_one(pin_check, capsys):
+    assert pin_check.main(['--commit', S24]) == 0
+    assert json.loads(capsys.readouterr().out) == dict(
+        result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[], registry_sha16='565e556b857f1e64',
+        pinned_registry_sha16='565e556b857f1e64')
+    # S22 (a9451bcd0): the nine files that changed, and the three cj_trace files that did not exist yet.
+    assert pin_check.main(['--commit', S22]) == 1
+    value = json.loads(capsys.readouterr().out)
+    assert value['result'] == pin_check.MISMATCH and value['registry_sha16'] == '4e3f868625a24084'
+    assert len(value['mismatched']) == 12 and value['mismatched'] == sorted(value['mismatched'])
+    assert 'backend/trace/cj_trace/recorder.py' in value['mismatched']
+
+
+def test_the_pin_check_on_an_extracted_tree(pin_check, tmp_path, capsys):
+    for path in tool.PINNED_SOURCES:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_bytes(git_show(S24, path))
+    assert pin_check.main(['--root', str(tmp_path)]) == 0
+    assert json.loads(capsys.readouterr().out)['mismatched'] == []
+    (tmp_path / 'backend/memory/cj_memory/runtime.py').write_bytes(b'x')
+    (tmp_path / 'deploy/hk/checkpoint.py').unlink()
+    (tmp_path / 'backend/run/cj_run/domain.py').parent.mkdir(parents=True, exist_ok=True)
+    assert pin_check.main(['--root', str(tmp_path)]) == 1
+    assert json.loads(capsys.readouterr().out)['mismatched'] == [
+        'backend/memory/cj_memory/runtime.py', 'deploy/hk/checkpoint.py']
+
+
+@pytest.mark.parametrize('argv', [[], ['--commit'], ['--root'], ['--commit', 'nonexistent-rev-zz'], ['--root', '/nonexistent-dir-zz'],
+                                  ['--other', 'x'], ['--commit', S24, 'extra'], ['--commit', '--root']])
+def test_the_pin_check_usage_errors(pin_check, argv, capsys):
+    assert pin_check.main(argv) == 2
+    assert capsys.readouterr().out == ''
+
+
+def test_the_pinned_registry_constant_is_what_the_pin_check_reports_against(pin_check):
+    assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S24_REGISTRY_SHA256

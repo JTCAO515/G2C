@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the S22 image: deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S24, bf49cd6e9; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -42,8 +42,9 @@ The three B targets run inside memory_barrier.hold_payloads exactly as erasure_d
 ready (a worker holds the account) nothing is written for that operation and the exit code is 3.
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
-running container, before any file or database access; else REFUSED image_mismatch. The pinned S22 sources are
-checked next (S22_SOURCES).
+running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
+checked next (PINNED_SOURCES = S24_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
 locks are not allowed there, so require_plan/require_intent are mirrored by unlocked reads of the same predicates
@@ -68,22 +69,36 @@ RESULT_BUSY = 'MEMORY_ERASURE_RECOVER_BARRIER_BUSY'
 # backend/storage-registry.json, full sha256 of the file bytes (git show <commit>:backend/storage-registry.json).
 S20_REGISTRY_SHA256 = 'ba8f35b11628f0b493ca64626fbf992267afb37f7433b215445a8016606501f0'   # d3258b21 (and S19 d44d21f2)
 S21_REGISTRY_SHA256 = '899ad4a22258fd2132e3713dc797915eb5bba9dc866358fa9728e7e76e2854cc'   # 64d6a23a
-S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f00f0363'   # a9451bcd0
-# THE REVIEWED EXPECTED DIFFERENCE (coordinator 1024, requirement 2). Stored registry sha256 -> {target: keys that
-# differ from the image's registry}. Exactly these (target, key) pairs must differ and nothing else in the whole
-# document; a stored registry equal to the image's (no difference) is accepted and flagged. S21 -> S22: #2643 P-3
-# (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details memory_given and
-# context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
+S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f00f0363'   # a9451bcd0 (S22; S23 4d5cebfe is the same text)
+S24_REGISTRY_SHA256 = '565e556b857f1e64dac214ea20e53bc2604d70607840afeaf48fd23f80a203c1'   # bf49cd6e9 (S24, the pinned image)
+# THE REVIEWED EXPECTED DIFFERENCE (coordinator 1024, requirement 2; re-reviewed for S24 in #3304). Stored registry sha256 ->
+# {target: keys that differ from the PINNED IMAGE's registry (S24)}. Exactly these (target, key) pairs must differ and
+# nothing else in the whole document; a stored registry equal to the image's (no difference) is accepted and flagged.
+# S21 -> S22: #2643 P-3 (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details
+# memory_given and context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
+# S22 -> S24 (a9451bcd0 -> bf49cd6e9; S23 is S22's text): two step targets of a memory erasure, business/message and
+# business/trip-authoritative, differ in `objects` (table names) and `sensitive_fields` (description lines):
+#   business/message          + cj_lio_turn_trace (#2646, 0069), cj_lio_chat_review_consent (#2790, 0070), + their lines
+#   business/trip-authoritative + cj_journey, cj_journey_wish, cj_trip_ops_proposal, cj_trip_ops_basis (#2644, 0068) + a line
+# Reviewed: no memory-purpose hook reads either key. memory_payloads.py, item_cleanup.py, hooks.py, hooks_v1_1.py (all
+# unchanged S22 -> S24) carry registry_digest and entry_digest as opaque values; Store.require_plan/intent compare them with
+# the operation's OWN stored (pinned) registry, which Coordinator.request also rebuilds from. The new tables are not touched
+# by the memory purpose (the trace is blanked by cj_trace.erase_scope when a deletion is frozen, which is not this path).
+# Protocols, hook availability, inventory, versions and retained controls stay equal (checked below).
 #
 # S20 -> S22 (the 5 Hong Kong operations were made on S20, before S21's 12-09 19:51Z cutover; the dry run of 12-11
 # refused them on the inventory): the same checkpoints/run keys, plus #1883 (d26f2a7e3) which changed seven keys of
 # business/signin-identities and added the whole leaf business/signin-staff-audit (REGISTRY_ADDED_TARGETS, also added to
 # the Hong Kong cleanup inventory, deploy/hk/configuration.py assembly_cleanup). A memory erasure has no step on either
-# (ORDER); STEP_TARGETS_WITH_DIFFERENCE is checked per operation against its own targets.
+# (ORDER); STEP_TARGET_KEYS is checked per operation against its own targets.
 _RUN_KEYS = frozenset({'sensitive_fields', 'retention_details'})
+_DESCRIBED_KEYS = frozenset({'objects', 'sensitive_fields'})
 REGISTRY_DIFFERENCES = {
-    S21_REGISTRY_SHA256: {'checkpoints/run': _RUN_KEYS},
+    S22_REGISTRY_SHA256: {'business/message': _DESCRIBED_KEYS, 'business/trip-authoritative': _DESCRIBED_KEYS},
+    S21_REGISTRY_SHA256: {'checkpoints/run': _RUN_KEYS,
+                          'business/message': _DESCRIBED_KEYS, 'business/trip-authoritative': _DESCRIBED_KEYS},
     S20_REGISTRY_SHA256: {'checkpoints/run': _RUN_KEYS,
+                          'business/message': _DESCRIBED_KEYS, 'business/trip-authoritative': _DESCRIBED_KEYS,
                           'business/signin-identities': frozenset({
                               'cleanup_hook', 'objects', 'principal_binding', 'restore_fence', 'retention',
                               'sensitive_fields', 'source'})},
@@ -91,24 +106,32 @@ REGISTRY_DIFFERENCES = {
 # Stored registry sha256 -> leaf targets the image's registry AND the image's cleanup inventory have in addition, whole.
 # Nothing else may differ in the inventory, the target set, the protocol versions or the retained controls.
 REGISTRY_ADDED_TARGETS = {
+    S22_REGISTRY_SHA256: frozenset(),
     S21_REGISTRY_SHA256: frozenset(),
     S20_REGISTRY_SHA256: frozenset({'business/signin-staff-audit'}),
 }
 # Stored registry sha256 -> top-level keys outside the cleanup tree that differ, whole. cj_cleanup.registry._freeze
 # reads only 'version' and 'stores' (no backend code reads these keys): S20 -> S22 changed one principal_binding of
 # staff_stores (jt-workbench-staff, #1883) and added public_stores (roadbook-place-cache, #2534, "not a CJ account
-# cleanup target"). Each listed key must differ; 'version' and 'stores' never may be listed.
+# cleanup target"); S22 -> S24 changed none. Each listed key must differ; 'version' and 'stores' never may be listed.
 REGISTRY_OUTSIDE_KEYS = {
+    S22_REGISTRY_SHA256: frozenset(),
     S21_REGISTRY_SHA256: frozenset(),
     S20_REGISTRY_SHA256: frozenset({'staff_stores', 'public_stores'}),
 }
-# Of the targets that differ (above), the only one a memory erasure has a step on (reviewed with S21, coordinator 1024).
-STEP_TARGETS_WITH_DIFFERENCE = frozenset({'checkpoints/run'})
+# Of the targets that differ (above), the only ones a memory erasure has a step on, and the only keys that may differ on
+# each (reviewed with S21, coordinator 1024; business/message and business/trip-authoritative with S24, #3304).
+STEP_TARGET_KEYS = {
+    'checkpoints/run': _RUN_KEYS,
+    'business/message': _DESCRIBED_KEYS,
+    'business/trip-authoritative': _DESCRIBED_KEYS,
+}
+STEP_TARGETS_WITH_DIFFERENCE = frozenset(STEP_TARGET_KEYS)
 WHITELIST_SIZE = 5
 HEX64 = re.compile(r'[0-9a-f]{64}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
-# The only exception messages ever printed: fixed literals of the S22 cleanup code (a test finds each one, quoted, in
-# the pinned a9451bcd0 sources). Any other message, a KeyError's key say, prints as the class name alone.
+# The only exception messages ever printed: fixed literals of the pinned cleanup code (a test finds each one, quoted, in
+# the pinned bf49cd6e9 sources). Any other message, a KeyError's key say, prints as the class name alone.
 SAFE_MESSAGES = frozenset({
     'cleanup hook unavailable', 'cleanup request binding mismatch', 'cleanup protocol mismatch',
     'confirmed cleanup selection mismatch', 'original cleanup invocation required', 'original cleanup intent unavailable',
@@ -128,15 +151,18 @@ SAFE_MESSAGES = frozenset({
     'original complete history capture unavailable', 'original stopped item unavailable',
 })
 STATES = ('in_progress', 'unknown', 'failed', 'confirmed')
-# S22 (a9451bcd0) sha256 of the image files this tool runs. A different image refuses before any database access.
-S22_SOURCES = {
-    'backend/storage-registry.json': S22_REGISTRY_SHA256,
+# S24 (bf49cd6e9) sha256 of the image files this tool runs. A different image refuses before any database access.
+# S22 -> S24 (#3304): nine of the 43 S22 files changed (storage-registry.json, store.py, coordinator.py, erasure_service.py,
+# account_cleanup.py, local_cleanup.py, local_app.py, configuration.py, memory/runtime.py), reviewed one by one in the PR; the
+# three cj_trace files are new on the path (erasure_service now imports cj_trace, which loads recorder and redact).
+S24_SOURCES = {
+    'backend/storage-registry.json': S24_REGISTRY_SHA256,
     'backend/cleanup/cj_cleanup/core.py': '17b1b043aa80ad99299092e5f0f91a208ef8ad7c98dce019d0f814d56595a834',
     'backend/cleanup/cj_cleanup/hooks.py': '0fc4a4c1d55f274b07772664dd0c92aa0d7ea2f4262b525cf556aa64ca4ac4dd',
     'backend/cleanup/cj_cleanup/hooks_v1_1.py': '7b563e0ce0832d8b3ddda7486685ae19a54c5c8e2da1dde1e6167a9195ea8fd0',
     'backend/cleanup/cj_cleanup/registry.py': '5b67a422d521db140d793e6b592e1509739d773e03c36f926e96118e38747fc0',
-    'backend/cleanup/cj_cleanup/store.py': '46191bc2070e2c43a94b14e663181a2fdd61d41d42366a7df991583a6da80004',
-    'backend/cleanup/cj_cleanup/coordinator.py': 'cef58b8623e8b1003d9d09c6fd9f0022544104b76018ab96b168ba6ee9d8886b',
+    'backend/cleanup/cj_cleanup/store.py': 'b05cf978d6b6d01ebd2095595066758ec0199e1d87b9c1691d43937649bc5717',
+    'backend/cleanup/cj_cleanup/coordinator.py': '1119122394c5e450deb40f70b858fd86c0c7a5bc1cd48aa9f8d948c92d36c51a',
     'backend/cleanup/cj_cleanup/postgres.py': '0d8d12087c0b316a1d3bbf06cd7955530a9e1863d96fe208a2bf11cca6770452',
     'backend/cleanup/cj_cleanup/memory_payloads.py': '3f93fbcb2e1adfca4f80aa6d1bedbed1835f3f4217cecd1524098d6d17039768',
     'backend/cleanup/cj_cleanup/memory_barrier.py': '3cf0528c5da393c4f8f309aa29e29505d1acf6cca807c790aea42f26a275ea86',
@@ -146,7 +172,7 @@ S22_SOURCES = {
     'backend/cleanup/cj_cleanup/metadata_hook.py': '29b4eb32532b77916b16c74ddf9bd3a812ab0bd1ed3acb1770acae80aaed2ab3',
     'backend/cleanup/cj_cleanup/control_records.py': 'b9151fe08fd93a32c0b839979da40c918cfd8d5abecd299933c12d50d367d290',
     'backend/memory_withdrawal/cj_memory_withdrawal/erasure_service.py':
-        'b3fc5484144662d1a9647c116dbd53b6ac8ceff0f10035330b130dfd6575130b',
+        'fc26223153767d8fbb1d28a5d4433f63b802b7a581c8c8b9f045db82378b79e6',
     'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py':
         '59f2424840f22938c17ff8e1334749ca2a6a8b8e7a863a69b2b79e7a6fa28a89',
     'backend/memory_withdrawal/cj_memory_withdrawal/association_reader.py':
@@ -156,22 +182,22 @@ S22_SOURCES = {
     'backend/memory_withdrawal/cj_memory_withdrawal/erasure_evidence.py':
         '3f3f31ae73b96eccdabae3d1a7f18b9ae8a4f0c4d1bc2cd6d85dce230a515f58',
     'backend/memory_withdrawal/cj_memory_withdrawal/account_cleanup.py':
-        '8150cd73c36926a3a147e6cef9169872ac2e7fec23188c677da2e7a0792dcc2f',
+        '0e23052fff9b241a89193e0040fd0a0de0fb1919a5a9fa326577afdf1706882f',
     'backend/memory/cj_memory/erasure_fence.py': 'c2fe294fbd229f89ae08569f710773225971387ba9f80d931027c653ffac807c',
-    'backend/cj_api/local_cleanup.py': '1255e8315b1b14bdc6e14dd2b3c624a9aa9d573e67ebbde0aa07612cb37aa9ef',
+    'backend/cj_api/local_cleanup.py': '7aa79c361ccb55d38b9d05002de9a23bf7d9aae3143de9746a9f3a7b561cb698',
     'backend/cj_api/supabase_cleanup.py': 'bf7828a3babbd0856d4dbf50fbaebd4b3d4f38cbe940d71ecf1ae01e0bc2cb7b',
-    'backend/cj_api/local_app.py': '462a19b577b1e53bb375785a276f9dfa39c1de6bb9ce41eb4ee2fa68dc469f64',
+    'backend/cj_api/local_app.py': 'dfacca7cb2b59e6e585602df5947f428c8afc1959579a6e3b1d1d5f16813a073',
     'deploy/hk/checkpoint.py': '836519acdbb0405e2d66a0d8019f39a2edd40da016b0661f33d71aeef22f804b',
-    # red-line review #3042: main() builds the runtime from these two
-    'deploy/hk/configuration.py': '6a6cbaf2603e2003c5774596b39f33af8ba79027ead5c4a4641321db413fab61',
+    'deploy/hk/configuration.py': 'c60225822ecba235fca123b158245c5d5e0453297f45531d69074b87b550e473',
     'backend/cj_api/supabase_test_database.py': 'b47c4aa1f2a337dd31ba2c951149a53d17094673e10bf92e300f0647433675fb',
-    # what this file and the hooks above import on the deletion and eligibility path
-    'backend/strict_json/cj_strict_json/__init__.py': '8ca1c48a5558136e392326e8ccdb7314260c27035b3119af5791eb152751ed06',
+    'backend/strict_json/cj_strict_json/__init__.py':
+        '8ca1c48a5558136e392326e8ccdb7314260c27035b3119af5791eb152751ed06',
     'backend/cj_api/local_account_admission_v2.py': '475134bacb2a893523e24c151af2da741003ef2fb326e98affab206ae6106c3d',
     'backend/auth/cj_auth/interfaces.py': '39711c9511c942274162fc4d32986a554147f8f32067ffd1e49e5aa94c9a0b9c',
     'backend/agent/cj_agent/draft.py': '9e1602d9b3a87deb1973db003d763500e2210da15ed3ffcee0a1a1fffcd6b3ca',
-    'backend/memory/cj_memory/runtime.py': '46e1485820b85d3f5ee6997b9166b02c9394cbbd591abb546f2a0264e6c2c89b',
-    'backend/memory_jobs/cj_memory_jobs/postgres.py': '785426eb6f555d3188e47cb94f959ac5c9281d2e392686bf8cf878aeba39c12a',
+    'backend/memory/cj_memory/runtime.py': '7799fa23df5cf8701778ee29889312d8a1cfd77a4e03f1df143f218b6608e8bb',
+    'backend/memory_jobs/cj_memory_jobs/postgres.py':
+        '785426eb6f555d3188e47cb94f959ac5c9281d2e392686bf8cf878aeba39c12a',
     'backend/memory_jobs/cj_memory_jobs/consent.py': '14d9adc96849635a4459dea3f517ab3409c2a648e4892514a352acec37954a07',
     'backend/memory_jobs/cj_memory_jobs/ending.py': '94313dfa137c2290b42695f609f3ff393055333b6b6e88a800797f9203ef7a53',
     'backend/memory_jobs/cj_memory_jobs/decision_command.py':
@@ -183,7 +209,11 @@ S22_SOURCES = {
     'backend/run/cj_run/account_stop.py': 'da61ad34091715c9926f66ce0b284e379d0c193682b3918eb447ae55f66f9871',
     'backend/run/cj_run/usage_binding.py': '1b6adf41420d5c81ab4867bbe407391e965d3901f64c36b52648266b01b0ff32',
     'backend/message/cj_message/domain.py': '2410f4f6e1bdb45efd1998eccbf152d33045e8a7ec8abc930ccd05592fc52dc6',
+    'backend/trace/cj_trace/__init__.py': 'd5e2e3fc0c463755f21fb62f1e5f1444101b36de32387a81ea95e99521cecfed',
+    'backend/trace/cj_trace/recorder.py': 'a66d8b873e1e0bb9abf1ef886c4cdb3e3b3a6f04b872ef547bbc559d597c16f0',
+    'backend/trace/cj_trace/redact.py': '6290a2e5c50a206044501b8532afb1573a0f7f22da591ddbe48ae229bacef9f3',
 }
+PINNED_SOURCES = S24_SOURCES
 
 
 class Refused(Exception):
@@ -292,7 +322,7 @@ def _drop(document, targets):
 def registry_difference(stored, current, targets=None, info=None):
     """Compare one operation's stored (pinned) FrozenRegistry with the image's. Refused unless the difference is
     exactly the reviewed one for that stored sha256, or none at all. `targets`: the operation's own targets (default
-    the memory erasure ORDER); none of them may differ but STEP_TARGETS_WITH_DIFFERENCE. `info` (a dict) is filled
+    the memory erasure ORDER); none of them may differ but in the STEP_TARGET_KEYS. `info` (a dict) is filled
     with the sha prefixes first, so a refusal still reports which stored registry it was."""
     stored_sha, current_sha = sha256(stored.raw).hexdigest(), sha256(current.raw).hexdigest()
     info = {} if info is None else info
@@ -312,7 +342,8 @@ def registry_difference(stored, current, targets=None, info=None):
     if targets is None:
         from cj_memory_withdrawal.erasure_service import ORDER
         targets = ORDER
-    if (set(allowed) | added) & set(targets) - STEP_TARGETS_WITH_DIFFERENCE:
+    on_steps = (set(allowed) | added) & set(targets)
+    if on_steps & added or any(t not in STEP_TARGET_KEYS or not allowed[t] <= STEP_TARGET_KEYS[t] for t in on_steps):
         raise Refused('registry_difference_on_erasure_target')
     if (stored.versions, stored.retained_controls) != (current.versions, current.retained_controls):
         raise Refused('registry_inventory_or_versions_differ')
@@ -937,11 +968,23 @@ def run(runtime, current, selection, arguments, *, image=None):
 
 
 # --------------------------------------------------------------------------------------------------- HK entry
+def pin_mismatches(read):
+    """The PINNED_SOURCES paths whose bytes do not hash to their pin, sorted. `read(path)` returns the bytes of that file
+    in the image (or release source) being judged, or None when it is absent (a mismatch); #3304: this is what
+    deploy/release-tools/check-erasure-recover-pins.py runs against a commit or an extracted image, and the same check
+    main() makes against /app."""
+    bad = []
+    for path, expected in PINNED_SOURCES.items():
+        data = read(path)
+        if data is None or sha256(data).hexdigest() != expected:
+            bad.append(path)
+    return sorted(bad)
+
+
 def verify_sources(root):
     from pathlib import Path
-    for path, expected in S22_SOURCES.items():
-        if sha256((Path(root) / path).read_bytes()).hexdigest() != expected:
-            raise Refused('image_sources_not_s22')
+    if pin_mismatches(lambda path: (Path(root) / path).read_bytes()):
+        raise Refused('image_sources_not_pinned')
 
 
 def main():
