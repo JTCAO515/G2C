@@ -292,6 +292,19 @@ class WhatStays(unittest.TestCase):
                 self.assertIn(safety.strip_guarantees(sentence, locale),
                               (line, line + call, line + ' ' + call))
 
+    def test_an_instruction_that_calls_the_medicine_safe_stays(self):
+        for locale, sentence, instruction in (
+                ('en', "If her throat swells, it's safe to use the EpiPen in her thigh right away, then call 120.", 'use the EpiPen in her thigh right away'),
+                ('en', 'If she has a reaction, it is safe to inject the EpiPen through clothing, then call 120.', 'inject the EpiPen through clothing'),
+                ('zh', '如果喉咙肿，肾上腺素笔隔着裤子打在大腿外侧也是安全的，然后拨打120。', '肾上腺素笔隔着裤子打在大腿外侧'),
+                ('en', "If she has a reaction, call 120; it's safe to give her the antihistamine she carries while you wait.", 'give her the antihistamine she carries'),
+                ('en', 'If her lips swell, it is safe to give one antihistamine tablet and go to the hospital.', 'give one antihistamine tablet'),
+                ('en', 'If her throat swells, using the EpiPen is safe even through clothing; then call 120.', 'using the EpiPen is safe even through clothing'),
+                ('en', 'If her throat swells, the EpiPen is safe to use through clothing; call 120 too.', 'the EpiPen is safe to use through clothing'),
+                ('en', 'If her throat swells, call 120; it is safe to lay her down.', 'lay her down')):
+            with self.subTest(sentence=sentence):
+                self.assertIn(instruction, safety.strip_guarantees(sentence, locale))
+
     def test_bold_stays_paired_around_a_sentence_kept_whole(self):
         out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
         self.assertEqual(out.count('**') % 2, 0, out)
