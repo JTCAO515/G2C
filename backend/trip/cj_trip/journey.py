@@ -407,6 +407,16 @@ class JourneyStore:
                         "AND status='declined' AND decided_at>%s", (self.scope, journey.journey_id, since))
             for at, diff in cur.fetchall():
                 events.append((at, _change_line('你没有采用 Lio 的提议', json.loads(bytes(diff)))))
+            cur.execute("SELECT decided_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+                        "AND status='superseded' AND decided_at>%s", (self.scope, journey.journey_id, since))
+            for at, diff in cur.fetchall():
+                events.append((at, _change_line('Lio 的这份提议已被替换，没有保存', json.loads(bytes(diff)))))
+            # A proposal stops waiting when its time runs out, whether or not anything has marked the row yet.
+            cur.execute("SELECT expires_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+                        "AND status IN ('pending','expired') AND expires_at>%s AND expires_at<=clock_timestamp()",
+                        (self.scope, journey.journey_id, since))
+            for at, diff in cur.fetchall():
+                events.append((at, _change_line('Lio 的提议已过期，没有保存', json.loads(bytes(diff)))))
             if journey.trip_id is not None:
                 cur.execute("SELECT t.committed_at FROM cj_trip_receipt r "
                             "JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(r.scope,r.action_id) "
