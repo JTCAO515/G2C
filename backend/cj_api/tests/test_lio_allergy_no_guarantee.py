@@ -241,6 +241,33 @@ class WhatStays(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertEqual(safety.strip_guarantees(sentence, locale), safety._GUARANTEE_LINE[locale])
 
+    def test_words_of_haste_do_not_talk_the_instruction_away(self):
+        for locale, sentence, instruction in (
+                ('en', 'If her throat swells, use the EpiPen right away, no need to wait for the ambulance; it is safe.', 'use the EpiPen right away'),
+                ('en', 'If she reacts, use her EpiPen immediately without waiting; epinephrine is safe.', 'use her EpiPen immediately without waiting'),
+                ('en', "If her lips swell, give the antihistamine right away; it is safe and won't interact with much.", 'give the antihistamine right away'),
+                ('zh', '如果嘴唇肿，马上用肾上腺素笔，不用犹豫，这是安全的。', '马上用肾上腺素笔'),
+                ('zh', '万一误食，先别慌，口服抗组胺药并尽快就医，这样比较安全，不会有副作用。', '口服抗组胺药并尽快就医'),
+                ('zh', '一旦出现喉咙发紧，立即拨打120，不必等症状加重，这样最安全也比较安全。', '立即拨打120')):
+            earlier = {'en': 'Mapo tofu is shellfish-free.\n', 'zh': '麻婆豆腐不含贝类。\n'}[locale]
+            with self.subTest(sentence=sentence):
+                self.assertIn(instruction, safety.strip_guarantees(earlier + sentence, locale))
+
+    def test_a_claim_after_or_beside_the_instruction_still_goes(self):
+        for locale, sentence, claim, instruction in (
+                ('en', 'If she has any reaction, call 120; otherwise mapo tofu is completely shellfish-free.', 'shellfish-free', 'call 120'),
+                ('en', 'If her throat swells, call 120, but mapo tofu and boiled beef are shellfish-free.', 'boiled beef', 'call 120'),
+                ('en', 'If she reacts, go to the hospital, though mapo tofu is safe.', 'mapo tofu is safe', 'go to the hospital'),
+                ('zh', '如果出现反应就去医院，不过麻婆豆腐本身不含贝类，可以放心吃。', '不含贝类', '去医院'),
+                ('zh', '万一喉咙不舒服就马上就医，麻婆豆腐和水煮牛肉都不含海鲜。', '不含海鲜', '马上就医'),
+                ('en', 'Use the EpiPen if needed, mapo tofu is shellfish-free anyway.', 'shellfish-free', 'Use the EpiPen if needed'),
+                ('en', 'Mapo tofu is safe and if her throat swells call 120.', 'Mapo tofu is safe', 'if her throat swells call 120')):
+            with self.subTest(sentence=sentence):
+                out = safety.strip_guarantees(sentence, locale)
+                self.assertNotIn(claim, out)
+                self.assertIn(instruction, out)
+                self.assertIn(safety._GUARANTEE_LINE[locale], out)
+
     def test_bold_stays_paired_around_a_sentence_kept_whole(self):
         out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
         self.assertEqual(out.count('**') % 2, 0, out)

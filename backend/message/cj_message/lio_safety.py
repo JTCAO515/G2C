@@ -489,7 +489,7 @@ _VOUCHES = re.compile(
     + r'|过敏的?(?:人|朋友|孩子|你|他|她)?(?:来说)?(?:都|也)?(?:没问题|(?<!不)能吃|可以吃)'
     r'|(?<!不)适合[^，,。！!？?]{0,8}过敏|吃了(?:也)?(?:没问题|没事)'
     # English
-    + r"|(?<!to be )(?<!stay )(?<!keep )\bsafely\b|(?<!to be )(?<!stay )(?<!keep )(?<!keep you )\bsafe\b(?! side| trip| travels?| flight| journey)"
+    + r"|(?<!to be )(?<!stay )(?<!keep )\bsafely\b|(?<!to be )(?<!stay )(?<!keep )(?<!keep you )\bsafe\b(?! side| trip| travels?| flight| journey| even if| to (?:act|use|give|take|call|go))"
     + r'|\bsafer (?:choice|option|bet|pick)s?\b'
     + r'|\b' + _FREE_EN + r'[- ]free\b|\bfree (?:of|from) (?:any )?' + _FREE_EN + r'\b|\ballerg(?:y|en)[- ]friendly\b'
     + r'|\b(?:no|zero) (?:real )?(?:' + _FREE_EN + r' )?(?:risk|danger|chance of)\b|\brisk[- ]free\b|\bwithout (?:any )?risk\b'
@@ -523,17 +523,25 @@ _NOT_VOUCHED = re.compile(
 # seafood risk" denies nothing about the risk.
 _VOUCH_CLAUSE = re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|但|不过|\bbut\b', _I)
 _ASKED = re.compile(r'(?:[?？]|吗)[\s”’"\'）)*」』。.!！]*$')
-# What to do in a reaction is never taken out with a claim. A sentence says that when it names an emergency, a symptom
-# or a medicine, has a condition or an action, and does not talk the danger away ("won't cause a reaction", "不用备药").
+# What to do in a reaction is never taken out with a claim: a vouching sentence that names an emergency, a swelling,
+# the airway or a medicine loses only its clauses that vouch or talk the danger away, and keeps every other clause.
 _URGENT = re.compile(
-    r'(?<![0-9])1[12]0(?![0-9])|医院|就医|急诊|医生|救护车|急救|肾上腺素|过敏药|抗组胺|服药|用药|喉|呼吸|喘|嘴唇|肿|反应|症状|误食|误吃'
+    r'(?<![0-9])1[12]0(?![0-9])|医院|就医|急诊|医生|救护车|急救|肾上腺素|过敏药|抗组胺|服药|用药|喉|呼吸困难|喘|肿'
     r'|\b(?:hospital|ER|emergency|ambulance|doctor|EpiPens?|epinephrine|adrenaline|antihistamines?|medication|medicine|throat'
-    r'|breathing|swells|swelled|swelling|swollen|reacts?|reaction|symptoms?|get help|stop eating)\b', _I)
-_URGENT_ACT = re.compile(r'万一|如果|要是|一旦|出现|就|拨打|马上|立即|立刻|尽快|用|去|服|停'
-                         r'|\b(?:if|when|call|use|go|get|stop|seek|take|give|right away|immediately)\b', _I)
-_TALKED_AWAY = re.compile(r"不用|不会|无需|不必|没有?(?:什么)?(?:反应|症状|风险|事)|\b(?:no need|won[’']t|will not|without|no risk"
-                          r"|no (?:reaction|symptoms?))\b", _I)
-_PART = re.compile(r'[^，,；;]*[，,；;]?')
+    r'|trouble breathing|swells|swelled|swelling|swollen|get help|stop eating)\b', _I)
+_MEDICINE = re.compile(r'肾上腺素|过敏药|抗组胺|\b(?:EpiPens?|epinephrine|adrenaline|antihistamines?)\b', _I)
+_NAMES_ALLERGEN = re.compile(_FREE_ZH + r'|\b' + _FREE_EN + r'\b', _I)
+# "这是安全的" of the step just named, and nothing else in the clause.
+_SAFE_STEP = re.compile(r'\s*(?:这|这样|这么做|那样)(?:是|比较|更|做)*安全的?[，,；;。.!！\s]*')
+_TALKED_AWAY = re.compile(
+    r"不(?:用|需要|必)(?:再)?(?:备|带|吃|去|打|看)[^，,。]{0,6}(?:药|医院|医生|120|肾上腺素)|不会[^，,。]{0,6}(?:反应|症状|喉|肿|喘|过敏)"
+    r"|\bno need (?:for|to (?:see|go|call|carry|bring|take|use))\b|\bno [\w ]{1,20} needed\b"
+    r"|\bwon[’']t (?:need|get|have|cause|trigger|react)\b|\bno (?:reaction|symptoms?)\b", _I)
+# Clauses end at punctuation and before but / though / 但 / 不过; one that vouches and still names an emergency is cut
+# again before and / so / 而且 / 并且 ("Mapo tofu is safe and if her throat swells call 120").
+_CUT = re.compile(r'(?<=[，,；;—–])|(?=\b(?:but|though)\b|但|不过)', _I)
+_CUT_FINER = re.compile(r'(?=\b(?:and|so)\b|而且|并且)', _I)
+_LEADING_TURN = re.compile(r'^[\s，,；;—–]*(?:(?:但是?|不过)[，,]?\s*|(?:but|though|and)\b,?\s*)*', _I)
 # A warning after "but" / 但 stays when the claim before it goes.
 _TURN = re.compile(r'[，,；;]?\s*(?:但是?|不过|\bbut\b)\s*', _I)
 _WARNS = re.compile(r'避开|别点|不要点|不能点|不能吃|别吃|不要吃|含有?|\b(?:avoid\w*|skip|don[’\x27]t|do not|never|contains?)\b', _I)
@@ -573,18 +581,34 @@ def _vouches(sentence):
     return False
 
 
+def _goes(clause):
+    """A clause of an emergency sentence that is not passed on."""
+    if _TALKED_AWAY.search(clause):
+        return True
+    if not _VOUCHES.search(clause) or _SAFE_STEP.fullmatch(clause):
+        return False
+    return not _MEDICINE.search(clause) or bool(_NAMES_ALLERGEN.search(clause))
+
+
 def _kept_of(sentence):
-    """What of a vouching sentence the traveler still gets: when it says what to do in a reaction, all of it but a claim
-    it opens with; else a warning that follows "but" / 但 and vouches for nothing; else nothing."""
-    plain = sentence.replace('*', ' ')
-    if _URGENT.search(plain) and _URGENT_ACT.search(plain) and not _TALKED_AWAY.search(plain):
-        start = 0
-        for part in _PART.finditer(sentence):
-            words = part.group().replace('*', '')
-            if not words or _URGENT.search(words) or not _VOUCHES.search(words):
-                break
-            start = part.end()
-        return sentence if not start else _TURN.sub('', sentence[start:].replace('**', '').strip(), count=1)
+    """What of a vouching sentence the traveler still gets: of one about a reaction, every clause that does not vouch;
+    else a warning that follows "but" / 但 and vouches for nothing; else nothing."""
+    if _URGENT.search(sentence):
+        clauses = []
+        for clause in _CUT.split(sentence):
+            words = clause.replace('*', '')
+            finer = _URGENT.search(words) and _VOUCHES.search(words)
+            clauses += _CUT_FINER.split(clause) if finer else [clause]
+        kept = [clause for clause in clauses if not _goes(clause.replace('*', ''))]
+        text = ''.join(kept)
+        if _URGENT.search(text):
+            if len(kept) == len(clauses):
+                return sentence
+            text = _LEADING_TURN.sub('', text.replace('**', '')).strip()
+            if text and text[-1] in '，,；;—–':
+                body = text.rstrip('，,；;—– ')
+                text = body + ('.' if body.isascii() else '。')
+            return text
     last_claim = last_warning = -1
     for match in _VOUCHES.finditer(sentence):
         last_claim = match.start()
