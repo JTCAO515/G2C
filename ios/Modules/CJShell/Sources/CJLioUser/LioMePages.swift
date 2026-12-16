@@ -438,7 +438,7 @@ struct LioMeHomePage: View {
                         } label: {
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                                 LioMeRowLabel(language: language, symbol: "play.circle", en: "Turn on memory", zh: "开启记忆")
-                                if consent.memoryChoice != nil {
+                                if consent.memoryChoice == .withdrawn {
                                     Text(LioMemoryConsentCopy.settingOffDetail(language))
                                         .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                                         .fixedSize(horizontal: false, vertical: true)

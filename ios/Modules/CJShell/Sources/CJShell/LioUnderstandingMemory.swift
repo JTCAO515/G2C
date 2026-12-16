@@ -128,8 +128,8 @@ import Observation
         await model.perform(work)
         guard host.erasurePresentation === model, model.knownStopped else { return false }
         let complete = await Self.waitForOnlineCleanup(model, host: host)
-        // Cancelled: the card is gone and another page may hold the host now. The memory page finishes this
-        // device's cleanup when it next shows the stopped deletion.
+        // Cancelled: the card is gone and another page may hold the host now. This device's records for the
+        // stopped deletion stay until the traveller opens it under the memory page's deletion records.
         guard !Task.isCancelled, host.erasurePresentation === model else { return false }
         host.clearErasedLocalContent()
         return complete
