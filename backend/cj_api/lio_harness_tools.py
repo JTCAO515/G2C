@@ -117,6 +117,8 @@ def call(name, arguments, ctx):
         # Never listed to the model while off; a call made anyway sends nothing and is not metered.
         return ToolResult(tools.unavailable(name), ok=False)
     run = ctx.run
+    if name == 'fact' and run.page_unreadable:
+        return ToolResult(tools.PAGE_UNREADABLE, ok=False)
     try:
         registration, arguments_text = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
@@ -152,6 +154,10 @@ def call(name, arguments, ctx):
         # the key, the request or the traveler's words.
         _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, name)
         raise ProviderFailed('place service permission denied; operator action required')
+    if registration == 'fact' and data.get('reason') == 'official_page_unavailable':
+        # #3317: a failed read, so a failed call: no evidence, no source, and no second request with other dates.
+        run.page_unreadable = True
+        return ToolResult(tools.PAGE_UNREADABLE, ok=False)
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     if registration == 'place':
         if (name in ('place_detail', 'place_route') and data['outcome'] == 'binding_mismatch'
