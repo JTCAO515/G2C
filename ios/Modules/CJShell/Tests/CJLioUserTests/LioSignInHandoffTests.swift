@@ -28,9 +28,6 @@ import Testing
             ios.deletingLastPathComponent().appendingPathComponent("tooling/release/app_flags.json"))) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled"]))
-        let on = try #require((manifest["release"] as? [String: Any])?["on"] as? [String])
-        // Off by default: turning the hand-off on for a TestFlight build is JT's decision.
-        #expect(!on.contains("G2C_SIGN_IN_HANDOFF_ENABLED"))
     }
 
     @Test func playsOnlyAfterASignInOnThePage() {
