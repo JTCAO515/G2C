@@ -158,8 +158,8 @@
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
-    "build": 100,
-    "previous": 61,
+    "build": 101,
+    "previous": 100,
     "marketing_version": "0.1.0",
     "on": [
       "G2C_TAXI_ENABLED",
@@ -209,7 +209,22 @@
       "G2C_SIGN_IN_A_ENABLED",
       "G2C_OFFLINE_MODE_ENABLED",
       "G2C_ME_UNDERSTANDING_ENABLED",
-      "G2C_ONBOARDING_PROFILE_ENABLED"
+      "G2C_ONBOARDING_PROFILE_ENABLED",
+      "G2C_PLACE_TOOLS_ENABLED",
+      "G2C_LOCATION_CONSENT_ENABLED",
+      "G2C_TRIP_BUSINESS_ENABLED",
+      "G2C_MEMORY_CONSENT_ENABLED",
+      "G2C_CHAT_REVIEW_CONSENT_ENABLED",
+      "G2C_MEMORY_NOTE_ENABLED",
+      "G2C_TRIP_MEMORY_LABEL_ENABLED",
+      "G2C_RD_SEAL_ENABLED",
+      "G2C_RD_LION_STATES_ENABLED",
+      "G2C_RD_SHARE_LION_ENABLED",
+      "G2C_SHARED_PLACE_ENABLED",
+      "G2C_FACE_TO_FACE_ENABLED",
+      "G2C_REMINDERS_ENABLED",
+      "G2C_SPLASH_E_ENABLED",
+      "G2C_SIGN_IN_HANDOFF_ENABLED"
     ]
   }
 }
