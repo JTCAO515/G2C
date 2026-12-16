@@ -28,7 +28,14 @@ REPLIES = {
                      'or edit it directly in the Trip tab.'),
 }
 
-# A question that also reports something is not only a question. Any one of these and code's sentence is shown instead.
+# A closed list of how such a question starts. Anything else, however it ends, gets code's sentence: a list of the words
+# a report may use cannot be complete ("I put it on day 3, anything else?").
+_STARTS_ZH = ('你想', '你要', '你希望', '请问', '哪', '是哪')
+_ASKS_ZH = ('哪', '几', '什么')
+_STARTS_EN = ('which ', 'what ', 'when ', 'where ', 'do you want ', 'would you like ')
+_CLAUSE_MARKS = ',，、:：—–'
+_SELF_EN = frozenset({'i', 'we', 'me', 'us'})
+# And inside one that starts so, none of these.
 _REPORTS_ZH = ('了', '已', '好', '完成', '搞定', '现在是', '✅', '✓')
 _REPORTS_EN = frozenset({'done', 've', 'has', 'have', 'had', 'been', 'now', 'moved', 'changed', 'updated', 'swapped',
                          'replaced', 'added', 'removed', 'saved', 'set', 'all'})
@@ -38,8 +45,15 @@ _SENTENCE_ENDS = '.!?。！？\n;；'
 def _only_a_question(words):
     if not 1 < len(words) <= 160 or words[-1] not in '?？' or any(mark in words[:-1] for mark in _SENTENCE_ENDS):
         return False
-    latin = ''.join(letter if letter.isascii() and letter.isalpha() else ' ' for letter in words.casefold())
-    return not any(mark in words for mark in _REPORTS_ZH) and not _REPORTS_EN.intersection(latin.split())
+    if any(mark in words for mark in _CLAUSE_MARKS):
+        return False
+    folded = words.casefold()
+    latin = ''.join(letter if letter.isascii() and letter.isalpha() else ' ' for letter in folded).split()
+    if _REPORTS_EN.intersection(latin) or _SELF_EN.intersection(latin) or any(mark in words for mark in (*_REPORTS_ZH, '我')):
+        return False
+    if words.startswith(_STARTS_ZH):
+        return any(mark in words for mark in _ASKS_ZH)
+    return folded.startswith(_STARTS_EN)
 
 
 def outcome(calls):

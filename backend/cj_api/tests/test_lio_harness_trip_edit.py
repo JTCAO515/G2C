@@ -336,6 +336,13 @@ class WhatTheTravelerReads(unittest.TestCase):
         for question, locale in (('你想把长城挪到第几天？', 'zh'), ('Which day do you want the Great Wall on?', 'en')):
             self.assertEqual(self.turn(question, locale=locale), question)
 
+    def test_a_report_that_ends_in_a_question_is_not_shown(self):
+        from cj_api.lio_harness.trip_edit import REPLIES
+        for claim in ('I put the Great Wall on day 3, anything else?', 'I switched day 1 and day 2, anything else?',
+                      'I shifted it to day 3 for you, want more?', 'Great Wall is on day 3 — anything else?',
+                      '我把长城放到第三天，还要别的吗？', 'Which other day after I put it on day 3?', '你想看看长城在第三天的样子吗？'):
+            self.assertEqual(self.turn(claim), REPLIES['not_proposed'][0], claim)
+
     def test_each_outcome_has_its_sentence(self):
         from cj_api.lio_harness.trip_edit import REPLIES
         for result, key in ((trip.ACCEPTED, 'accepted'), (trip.UNKNOWN, 'unknown'),
