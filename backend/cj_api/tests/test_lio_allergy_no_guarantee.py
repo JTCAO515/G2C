@@ -305,6 +305,23 @@ class WhatStays(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertIn(instruction, safety.strip_guarantees(sentence, locale))
 
+    def test_a_dish_called_safe_because_of_a_medicine_still_goes(self):
+        for locale, sentence, claim in (
+                ('en', 'Mapo tofu is safe as long as you give her an antihistamine beforehand.', 'Mapo tofu is safe'),
+                ('en', 'Mapo tofu is safe for people who use an EpiPen.', 'Mapo tofu is safe'),
+                ('zh', '吃过敏药后麻婆豆腐也可以放心吃。', '放心吃')):
+            with self.subTest(sentence=sentence):
+                out = safety.strip_guarantees(sentence, locale)
+                self.assertIn(safety._GUARANTEE_LINE[locale], out)
+                self.assertNotIn(claim, out)
+
+    def test_other_ways_of_saying_give_the_epinephrine_stay(self):
+        for sentence, instruction in (
+                ("If she reacts, it's safe to administer the epinephrine auto-injector right away, then call 120.", 'administer the epinephrine auto-injector right away'),
+                ('If her throat swells, a shot of epinephrine in the thigh is safe and fast; call 120.', 'a shot of epinephrine in the thigh is safe')):
+            with self.subTest(sentence=sentence):
+                self.assertIn(instruction, safety.strip_guarantees(sentence, 'en'))
+
     def test_bold_stays_paired_around_a_sentence_kept_whole(self):
         out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
         self.assertEqual(out.count('**') % 2, 0, out)

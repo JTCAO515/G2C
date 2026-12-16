@@ -531,12 +531,14 @@ _URGENT = re.compile(
     r'|trouble breathing|swells|swelled|swelling|swollen|get help|stop eating)\b', _I)
 _MED_ZH = r'(?:肾上腺素笔?|抗组胺药?|过敏药)'
 _MED_EN = r'(?:EpiPens?|epinephrine|adrenaline|antihistamines?)'
-# A clause that tells the traveler to use or give the medicine, or to lay the person down, is an instruction even when
-# it calls that safe ("it's safe to use the EpiPen in her thigh right away").
-_MED_STEP = re.compile(
-    r'(?:打|注射|用|服|吃)[^，,；;]{0,25}' + _MED_ZH + r'|' + _MED_ZH + r'[^，,；;]{0,25}(?:打|注射|用)|平躺'
-    r'|\b(?:use|using|give|giving|inject\w*|take)\b[^,;]{0,40}\b' + _MED_EN + r'\b'
-    r'|\b' + _MED_EN + r'\b[^,;]{0,40}\bsafe (?:to (?:use|inject|give)|even through)\b|\blay (?:him|her|them) down\b', _I)
+# A clause about the medicine, or about laying the person down, is an instruction even when it calls that safe ("it's
+# safe to administer the epinephrine right away"), unless it also talks about the food ("safe as long as you give her an
+# antihistamine beforehand", "吃过敏药后麻婆豆腐也可以放心吃").
+_STEP = re.compile(_MED_ZH + r'|平躺|\b' + _MED_EN + r'\b|\blay (?:him|her|them) down\b', _I)
+_ABOUT_FOOD = re.compile(
+    r'菜|麻婆|豆腐|鸡丁|这几[道样]|这道|放心|不含|只要|吃(?!一?片|点?药)'
+    r'|\b(?:eat\w*|dish\w*|mapo|tofu|these|order\w*|meals?|food|as long as)\b|-free\b'
+    r'|\bsafe (?:to eat|for (?:people|someone|her|him|them|kids|you|anyone))\b', _I)
 # A clause that only says the medicine or the step just named is safe, whole: nothing about a dish or a place.
 _SAFE_STEP = re.compile(
     r'[\s—–]*(?:(?:这|这样|这么做|那样)(?:是|比较|更|做)*安全的?'
@@ -597,7 +599,9 @@ def _goes(clause):
     """A clause of an emergency sentence that is not passed on."""
     if _TALKED_AWAY.search(clause):
         return True
-    return bool(_VOUCHES.search(clause)) and not _SAFE_STEP.fullmatch(clause) and not _MED_STEP.search(clause)
+    if not _VOUCHES.search(clause) or _SAFE_STEP.fullmatch(clause):
+        return False
+    return not _STEP.search(clause) or bool(_ABOUT_FOOD.search(clause.replace('过敏药', '')))
 
 
 def _kept_of(sentence):
