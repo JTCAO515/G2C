@@ -268,6 +268,30 @@ class WhatStays(unittest.TestCase):
                 self.assertIn(instruction, out)
                 self.assertIn(safety._GUARANTEE_LINE[locale], out)
 
+    def test_safe_said_of_a_dish_or_beside_a_medicine_still_goes(self):
+        for locale, sentence in (
+                ('en', "Mapo tofu is safe even if she's very allergic."),
+                ('en', 'Mapo tofu is safe even if she is allergic to shellfish.'),
+                ('en', 'Mapo tofu is safe to give to your son.'),
+                ('en', 'These dishes are safe to give her.'),
+                ('en', 'The boiled beef is safe to take for a shellfish allergy.'),
+                ('en', 'This hotpot place is safe to go to with a shellfish allergy.'),
+                ('en', 'Mapo tofu is safe even for someone who carries an EpiPen.'),
+                ('en', 'Mapo tofu is perfectly safe even without an EpiPen.'),
+                ('en', 'With these dishes the antihistamines are safe to skip.'),
+                ('en', "Mapo tofu is completely safe, you won't even need the EpiPen."),
+                ('en', 'Mapo tofu is shellfish-free, so she can leave the EpiPen at the hotel.'),
+                ('en', 'Mapo tofu is completely safe so the epinephrine can stay in the bag.'),
+                ('zh', '麻婆豆腐很安全，抗组胺药也不用备。'),
+                ('zh', '麻婆豆腐不含贝类，肾上腺素笔可以留在酒店。'),
+                ('zh', '麻婆豆腐对过敏的人很安全，连抗组胺药都不用吃。'),
+                ('zh', '麻婆豆腐很安全，喉咙不会有事。')):
+            with self.subTest(sentence=sentence):
+                # Nothing of the sentence is left; a removed one that named a medicine is followed by the fixed 120 line.
+                line, call = safety._GUARANTEE_LINE[locale], safety._AMBULANCE_LINE[0][1][locale]
+                self.assertIn(safety.strip_guarantees(sentence, locale),
+                              (line, line + call, line + ' ' + call))
+
     def test_bold_stays_paired_around_a_sentence_kept_whole(self):
         out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
         self.assertEqual(out.count('**') % 2, 0, out)
