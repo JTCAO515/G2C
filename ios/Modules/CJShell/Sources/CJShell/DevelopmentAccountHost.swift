@@ -30,6 +30,9 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     public let choices: [DevelopmentAccountChoice]
     public let demoMode: Bool
     public private(set) var state: DevelopmentAccountState = .signedOut
+    /// #1883: Restore found this phone's storage failing, on this tap or an earlier one in this process.
+    /// The lifecycle stays blocked, so only a new sign-in helps; it is not "no saved sign-in".
+    public private(set) var savedSignInUnreadable = false
     @ObservationIgnored private let shell: ShellState
     @ObservationIgnored private let session: SessionLifecycle
     @ObservationIgnored private let material: (String) throws -> SessionMaterial
@@ -99,6 +102,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         let id = UUID(); request = id
         active = nil
         resuming = nil
+        savedSignInUnreadable = false
         if !keepUnreachable { unreachable = nil }
         let old = task; task = nil; if cancelTask { old?.cancel() }
         guard request == id else { return nil }
@@ -300,7 +304,14 @@ public enum DevelopmentAccountState: Equatable, Sendable {
             start(candidate, operation: operation, id: id, generation: generation, save: false)
         } catch {
             guard request == id, shell.generation == generation else { return }
-            state = error as? SessionFailure == .restorationBlocked ? .signedOut : .storageUnavailable
+            // After a storage failure the lifecycle refuses the next tap with restorationBlocked. Only a block
+            // that the logout marker itself caused means there is nothing to restore.
+            var nothingToRestore = error as? SessionFailure == .restorationBlocked
+            if nothingToRestore, case .blocked(let cause) = session.state, cause != .restorationBlocked {
+                nothingToRestore = false
+            }
+            state = nothingToRestore ? .signedOut : .storageUnavailable
+            savedSignInUnreadable = !nothingToRestore
         }
     }
 

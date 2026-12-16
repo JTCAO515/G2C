@@ -1689,6 +1689,45 @@ class Boundaries(unittest.TestCase):
         self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system('synthetic-safety-first'))
         self.assertEqual(self.sent,[])
 
+    def test_safety_first_tells_the_answer_to_a_message_that_is_not_a_lio_one(self):
+        # #3082: a point-and-edit (MESSAGE-send.4) under a safety lead is answered without a locale or a layout; it is
+        # the trip edit that was skipped, so it is told the same as the Lio answer. Another RUN is told nothing.
+        from cj_api.local_app import ISSUER,scope_for
+        from cj_api.real_services import SAFETY_FIRST_MEMORY_RULE
+
+        provider = self.provider(sse())
+        subject = 'm4-synthetic-one'
+        tools = RealTools(RealServices(provider,KEY,frozenset({subject})))
+        binding = SimpleNamespace(scope=scope_for(ISSUER,subject), run_id='synthetic-safety-first')
+
+        def system(run, text):
+            seen = []
+            class Worker:
+                lio_planning=None
+                lio_memory_status=None
+                lio_safety_first_run=run
+                def _model_history(self, *args):
+                    pass
+
+                def _registered_stream(self, binding, key, registration, argument, *, progress=None):
+                    seen.append(argument.system)
+                    yield json.dumps(dict(version='MODEL-tool-turn.1',kind='answer',
+                        answer=dict(zh='好的。',en='Okay.'),calls=[]))
+
+            worker = Worker()
+            worker.provider = provider
+            list(tools.answer(worker,binding,[dict(role='user',content=text)]))
+            return seen[0]
+
+        for text in ("Move this to Friday. I can't breathe", '把这项改到周五，我喘不上气'):
+            with self.subTest(text=text):
+                self.assertIn(SAFETY_FIRST_MEMORY_RULE,system('synthetic-safety-first',text))
+                self.assertEqual(system('synthetic-safety-first',text).count(SAFETY_FIRST_MEMORY_RULE),1)
+                self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system('another-run',text))
+                self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system(None,text))
+                self.assertEqual(system(None,text),system('another-run',text))
+        self.assertEqual(self.sent,[])
+
     def test_lio_observed_route_links_the_registered_endpoints(self):
         from cj_api.local_app import ISSUER, scope_for
         from cj_message.lio_context import LioCitation
