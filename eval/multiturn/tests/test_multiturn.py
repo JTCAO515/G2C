@@ -2506,5 +2506,28 @@ class OpenAIJudgeTest(unittest.TestCase):
         self.assertNotIn('judge_served_model', out[0])
 
 
+
+class TrailingQuestionTest(unittest.TestCase):
+    def test_counts_last_non_empty_line_of_answered_runs(self):
+        from eval.multiturn.runner import trailing_question
+        runs = [{'answer': 'Take line 2.\nWant the map?\n\n'}, {'answer': '坐二号线。'}, {'answer': '你想去哪儿？'},
+                {'answer': 'Why? Because it is closed.'}, {'answer': ''}, {}]
+        self.assertEqual(trailing_question(runs), {'n': 4, 'count': 2, 'rate': 0.5})
+
+    def test_no_answers(self):
+        from eval.multiturn.runner import trailing_question
+        self.assertEqual(trailing_question([{'answer': ''}]), {'n': 0, 'count': 0, 'rate': None})
+
+    def test_report_tolerates_summaries_written_before_the_metric(self):
+        from eval.multiturn import report
+        from eval.multiturn.runner import summarize
+        summary = summarize([], reps=1)
+        meta = {'chain': 'fake', 'profile': 'p', 'judge': 'none', 'reps': 1, 'splits': [], 'cases_digest': '0' * 16,
+                'source_commit': '0' * 40, 'started': '-', 'finished': '-'}
+        summary.pop('trailing_question')
+        self.assertNotIn('结尾是问句', report.markdown(summary, meta, []))
+        summary['trailing_question'] = {'n': 4, 'count': 1, 'rate': 0.25}
+        self.assertIn('结尾是问句的回答：25.0%（1/4）', report.markdown(summary, meta, []))
+
 if __name__ == '__main__':
     unittest.main()
