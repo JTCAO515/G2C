@@ -708,6 +708,8 @@ def group_lio_projection():
             or script('backend/cj_api/tests/hk_multiuser_pg.py')
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
             or script('backend/cj_api/tests/lio_harness_pg.py')
+            # #3317: a cut-off intake and an unreadable official page still get an answer.
+            or script('backend/cj_api/tests/lio_no_answer_pg.py')
             or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
             or script('backend/cj_api/tests/lio_harness_state_pg.py')
             # #3019: pool accounts keep no Memory (CJ_SIGNIN_POOL_MEMORY_OFF), real worker and API.

@@ -1,6 +1,7 @@
 """Explicit flat data5 boundary, compiled into the existing checked data4 path."""
 import json
 import logging
+import os
 from pydantic import ValidationError
 from cj_agent.lio_intake_flat_schema import FlatIntake,FIXED_VALUES
 from cj_needs.domain import InvalidInput
@@ -11,6 +12,14 @@ EXTRA_OBSERVATIONS=frozenset({'pace','budget_currency','budget_total','budget_pe
 EXTRA_EVENTS=frozenset({'arrival','departure','overseas_departure'})
 EXTRA_COLLECTIONS=frozenset({'companions','temporary_conditions'})
 PARTS=('date','time','timezone','place')
+
+
+DEDUPE_SWITCH='CJ_LIO_INTAKE_DEDUPE'
+
+
+def dedupe_enabled():
+    """#3317, off by default; only '1' turns it on."""
+    return os.environ.get(DEDUPE_SWITCH)=='1'
 
 
 def _paths_detail(scope,allowed,unknown,uncertain):
@@ -33,6 +42,13 @@ def _paths_detail(scope,allowed,unknown,uncertain):
 
 def _observations(values,unknown,uncertain,scope='core'):
     allowed=set(values)
+    if scope=='core' and len(set(unknown))!=len(unknown) and dedupe_enabled():
+        # #3317 (CJ_LIO_INTAKE_DEDUPE): the model often writes start_date or party_size twice in unknown_fields. The list
+        # is a set of names, so the second mention says nothing new; with the switch on it is dropped and the rest is
+        # validated as usual. Fixed items and extra fields are still refused.
+        once=list(dict.fromkeys(unknown))
+        logging.getLogger('cj_usage.audit').info('LIO_INTAKE_PATH_DUPLICATE scope=%s count=%d',scope,len(unknown)-len(once))
+        unknown=once
     if len(set(unknown))!=len(unknown) or not set(unknown)<=allowed or not set(uncertain)<=allowed:
         error=InvalidInput('flat unknown/uncertain paths must be explicit and disjoint')
         error.detail=_paths_detail(scope,allowed,unknown,uncertain)
