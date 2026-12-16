@@ -13,6 +13,8 @@ struct DemoBetaRootView: View {
     @State private var handoff = LioSignInHandoff()
     /// #2854 (A-10): the offline view, opened only while the saved sign-in can't be reached (never after a refusal).
     @State private var showsOffline = false
+    /// #1883: the setup steps cover Chat, so the emergency-help button shows over them.
+    @State private var showsProfileSetup = false
     var body: some View {
         ZStack {
             Group {
@@ -83,6 +85,9 @@ struct DemoBetaRootView: View {
                         return root.trip === trip
                     })))
                 .id(root.lioPresentationID)
+                .lioProfileSetup(client: trip.lioProfileSetup, ready: sessionReady,
+                                 presenting: $showsProfileSetup, signOut: signOut,
+                                 accountDeletion: { AnyView(LioAccountDeletion(shell: shell, root: root)) })
                 .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,
                                  scope: root.lioWakeScope, isCurrent: {
                     root.lioWakeScope == $0 && !root.finishingDemoCleanup
@@ -111,7 +116,8 @@ struct DemoBetaRootView: View {
         }
         .lioSignInHandoff(handoff, signedIn: root.lioRetainedTrip != nil, ceremony: wakeCeremonyShows)
         .lioEmergencySupportFallback(language: shell.language.lio,
-                                     enabled: root.lioRetainedTrip == nil || handoff.holdsSignIn || root.finishingDemoCleanup,
+                                     enabled: root.lioRetainedTrip == nil || handoff.holdsSignIn || root.finishingDemoCleanup
+                                        || showsProfileSetup,
                                      draftStorage: root.localSupportDraftStorage())
         .alert(shell.language.text("Couldn’t clear the help draft.", "暂时无法清空求助草稿。"),
                isPresented: $draftClearFailed) {

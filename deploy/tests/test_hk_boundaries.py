@@ -227,6 +227,24 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
             configuration.load_secret_environment(role,root=tmp_path)
 
 
+def test_the_setup_profile_keys_are_registered_and_the_minimum_age_is_a_number(tmp_path):
+    """#1883: both keys enter through the owned secret file unchanged (the loader does not restrict values to 0/1), and
+    with neither written the routes stay off and the minimum age is the policy's 18."""
+    from cj_api import me_profile
+    keys={'CJ_ME_PROFILE','CJ_ME_PROFILE_MIN_AGE'}
+    assert configuration.LIO_SWITCHES>=keys
+    path=tmp_path/'api.env'
+    base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES['api']['api']))
+    path.write_text(base+'CJ_ME_PROFILE=on\nCJ_ME_PROFILE_MIN_AGE=16\n');path.chmod(0o600)
+    with patch.dict(os.environ,{},clear=True):
+        configuration.load_secret_environment('api',root=tmp_path)
+        assert me_profile.profile_enabled() and me_profile.min_age()==16
+    path.write_text(base);path.chmod(0o600)
+    with patch.dict(os.environ,{},clear=True):
+        configuration.load_secret_environment('api',root=tmp_path)
+        assert not me_profile.profile_enabled() and me_profile.min_age()==18
+
+
 def test_model_supplier_keys_are_optional_worker_only_secret_fields(tmp_path):
     """#2299 option A: the DeepSeek switch and key enter only through the worker's owned secret file; absent
     stays DashScope; api.env refuses them; and neither may arrive through the container environment."""

@@ -1,0 +1,143 @@
+{
+ "valid_request": [
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": "Anna",
+   "birth_year_month": "1994-07"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "help_with": [
+    "plan_trip",
+    "food"
+   ],
+   "needs": [
+    "halal",
+    "other"
+   ],
+   "needs_other": "Ground floor rooms",
+   "consent_text_version": "me-profile-text.1"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "needs": []
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "birth_year_month": null
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": null
+  }
+ ],
+ "invalid_request": [
+  {
+   "version": "ME-PROFILE.1"
+  },
+  {
+   "preferred_name": "Anna"
+  },
+  {
+   "version": "ME-PROFILE.2",
+   "preferred_name": "Anna"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": "Anna",
+   "scope": "someone-else"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "birth_year_month": "1994-13"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "birth_year_month": "1994-07-02"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "help_with": [
+    "cook"
+   ]
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "needs": [
+    "diabetes"
+   ],
+   "consent_text_version": "me-profile-text.1"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "needs": [
+    "halal",
+    "halal"
+   ],
+   "consent_text_version": "me-profile-text.1"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "needs_other": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "valid_response": [
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": null,
+   "birth_year_month": null,
+   "help_with": [],
+   "needs": [],
+   "needs_other": null,
+   "updated_at": null,
+   "min_age": 18
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": "Anna",
+   "birth_year_month": "1994-07",
+   "help_with": [
+    "plan_trip",
+    "food"
+   ],
+   "needs": [
+    {
+     "code": "halal",
+     "consented_at": "2026-12-16T08:30:12.345+00:00",
+     "consent_text_version": "me-profile-text.1"
+    },
+    {
+     "code": "other",
+     "consented_at": "2026-12-16T08:30:12.345+00:00",
+     "consent_text_version": "me-profile-text.1"
+    }
+   ],
+   "needs_other": "Ground floor rooms",
+   "updated_at": "2026-12-16T08:30:12.345+00:00",
+   "min_age": 18
+  }
+ ],
+ "invalid_response": [
+  {
+   "version": "ME-PROFILE.1"
+  },
+  {
+   "version": "ME-PROFILE.1",
+   "preferred_name": null,
+   "birth_year_month": null,
+   "help_with": [],
+   "needs": [
+    {
+     "code": "halal"
+    }
+   ],
+   "needs_other": null,
+   "updated_at": null,
+   "min_age": 18
+  }
+ ]
+}
