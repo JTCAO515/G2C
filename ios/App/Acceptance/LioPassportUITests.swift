@@ -10,14 +10,15 @@ import XCTest
         capture(app, "me-off-en-light")
     }
 
+    /// #2672: the passport header and its stamps are gone, whatever `G2CRDPassportEnabled` says.
     func testPassportOnInFourAppearanceCombinations() {
         for language in ["en", "zh-Hans"] {
             for appearance in ["light", "dark"] {
                 let app = openMe(language: language, appearance: appearance)
                 defer { app.terminate() }
                 let chinese = language == "zh-Hans"
-                XCTAssertTrue(app.staticTexts["lio.me.passport"].waitForExistence(timeout: 8))
-                XCTAssertFalse(app.staticTexts[chinese ? "内部测试账号" : "Internal tester"].exists)
+                XCTAssertTrue(app.staticTexts[chinese ? "内部测试账号" : "Internal tester"].waitForExistence(timeout: 8))
+                XCTAssertFalse(app.staticTexts["lio.me.passport"].exists)
                 capture(app, "passport-on-\(language)-\(appearance)")
                 assertExistingEntries(in: app, chinese: chinese)
             }

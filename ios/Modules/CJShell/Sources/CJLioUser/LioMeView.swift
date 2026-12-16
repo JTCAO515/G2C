@@ -28,15 +28,33 @@ struct LioMeView<Menu: View>: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
+    @Environment(\.lioMePages) private var hostPages
+
+    /// #2672: the rebuilt page, when the build turns it on and the host gave it its rows.
+    private var rebuiltPages: LioMePages? {
+        guard LioMeUnderstandingFeature.enabledInBuild else { return nil }
+        #if DEBUG
+        if hostPages == nil, LioMePreview.enabled {
+            return LioMePreview.pages(language: language, general: AnyView(LioAppearancePicker(language: language)))
+        }
+        #endif
+        return hostPages
+    }
 
     var body: some View {
+        if let pages = rebuiltPages {
+            LioMeHomePage(language: language, pages: pages, memoryPage: memory)
+        } else {
+            current
+        }
+    }
+
+    private var current: some View {
         NavigationStack {
             List {
-                if !LioRedesignFlags.current[.passport] {
-                    Section { header }
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
-                }
+                Section { header }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 Section {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
@@ -93,11 +111,6 @@ struct LioMeView<Menu: View>: View {
                     LioSectionHeader(language.text("Account and security", "账号与安全"))
                 }
                 .lioRow()
-                if LioRedesignFlags.current[.passport] {
-                    Section { LioPassportHeader(language: language) }
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
-                }
                 if LioRedesignFlags.current[.share] {
                     inviteSection
                 }

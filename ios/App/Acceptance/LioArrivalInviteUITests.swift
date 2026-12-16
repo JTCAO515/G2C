@@ -16,7 +16,7 @@ import XCTest
                 me.tap()
                 let invite = app.descendants(matching: .any)["lio.me.invite"]
                 let passport = app.staticTexts["lio.me.passport"]
-                XCTAssertEqual(passport.exists, variant == "passport")
+                XCTAssertFalse(passport.exists)
                 if variant == "off" {
                     for _ in 0..<4 { app.swipeUp() }
                     XCTAssertFalse(invite.exists)

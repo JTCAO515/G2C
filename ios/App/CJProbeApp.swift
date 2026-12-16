@@ -527,12 +527,25 @@ struct LioLanguagePicker: View {
 }
 
 struct LioMenuSettings: View {
+    /// #2672: the rebuilt Me page shows the two halves in different groups; Me as it was shows both.
+    enum Part { case all, general, about }
+    let shell: ShellState
+    var part: Part = .all
+
+    var body: some View {
+        if part != .about {
+            LioLanguagePicker(shell: shell, showsIcon: true)
+            LioAppearancePicker(language: shell.language.lio)
+        }
+        if part != .general { LioMenuAboutRows(shell: shell) }
+    }
+}
+
+private struct LioMenuAboutRows: View {
     let shell: ShellState
     @Environment(LioInformationPresentation.self) private var information
 
     var body: some View {
-        LioLanguagePicker(shell: shell, showsIcon: true)
-        LioAppearancePicker(language: shell.language.lio)
         // #2683: an ink row with the Me icon well, not a vermilion text button (§2).
         Button { information.isPresented = true } label: {
             HStack(spacing: 12) {
