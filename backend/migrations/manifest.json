@@ -570,6 +570,14 @@
       "sha256": "66c53abe92a306fb9daba1b3e685afeac9741246c00a58bb280a191b05727efc",
       "down": "backend/migrations/down/0071_memory_model.down.sql",
       "down_sha256": "8b98269908c8ae118139f359f7772183149e0f944515184b03b56fecf3cb4f65"
+    },
+    {
+      "version": 72,
+      "name": "traveler_profile",
+      "file": "backend/migrations/0072_traveler_profile.sql",
+      "sha256": "cb1c762a86a33c1494fa4af08682cc18e0b46a5e5899f835adac8e4db4dfc717",
+      "down": "backend/migrations/down/0072_traveler_profile.down.sql",
+      "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
     }
   ]
 }

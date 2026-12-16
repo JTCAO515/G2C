@@ -1,0 +1,199 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ME-PROFILE.1",
+ "$defs": {
+  "request": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version"
+   ],
+   "minProperties": 2,
+   "anyOf": [
+    {
+     "required": [
+      "preferred_name"
+     ]
+    },
+    {
+     "required": [
+      "birth_year_month"
+     ]
+    },
+    {
+     "required": [
+      "help_with"
+     ]
+    },
+    {
+     "required": [
+      "needs"
+     ]
+    },
+    {
+     "required": [
+      "needs_other"
+     ]
+    }
+   ],
+   "properties": {
+    "version": {
+     "const": "ME-PROFILE.1"
+    },
+    "preferred_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 30
+    },
+    "birth_year_month": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^(19|20)[0-9]{2}-(0[1-9]|1[0-2])$"
+    },
+    "help_with": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "plan_trip",
+       "translate",
+       "pay_transport",
+       "food",
+       "emergency"
+      ]
+     }
+    },
+    "needs": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "vegetarian",
+       "halal",
+       "allergy",
+       "reduced_mobility",
+       "with_children",
+       "with_seniors",
+       "other"
+      ]
+     }
+    },
+    "needs_other": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "consent_text_version": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    }
+   }
+  },
+  "response": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version",
+    "preferred_name",
+    "birth_year_month",
+    "help_with",
+    "needs",
+    "needs_other",
+    "updated_at",
+    "min_age"
+   ],
+   "properties": {
+    "version": {
+     "const": "ME-PROFILE.1"
+    },
+    "preferred_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 30
+    },
+    "birth_year_month": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^(19|20)[0-9]{2}-(0[1-9]|1[0-2])$"
+    },
+    "help_with": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "plan_trip",
+       "translate",
+       "pay_transport",
+       "food",
+       "emergency"
+      ]
+     }
+    },
+    "needs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "code",
+       "consented_at",
+       "consent_text_version"
+      ],
+      "properties": {
+       "code": {
+        "enum": [
+         "vegetarian",
+         "halal",
+         "allergy",
+         "reduced_mobility",
+         "with_children",
+         "with_seniors",
+         "other"
+        ]
+       },
+       "consented_at": {
+        "type": "string"
+       },
+       "consent_text_version": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+       }
+      }
+     }
+    },
+    "needs_other": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "updated_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "min_age": {
+     "type": "integer",
+     "minimum": 13,
+     "maximum": 120
+    }
+   }
+  }
+ }
+}

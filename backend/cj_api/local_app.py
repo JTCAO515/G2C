@@ -724,6 +724,9 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             from .lio_chat_review_consent import ConsentStore as ChatReviewConsentStore
             from .lio_chat_review_consent import register_lio_chat_review_consent_routes
             register_lio_chat_review_consent_routes(app, lio_boundary, ChatReviewConsentStore(database))
+            # Build 101: the account's setup profile, registered only while CJ_ME_PROFILE is on.
+            from .me_profile import register_me_profile_routes
+            register_me_profile_routes(app, lio_boundary, database)
             if memory_cards is not None:
                 from .lio_memory_consent import register_lio_memory_consent_routes
                 from .lio_memory_routes import register_lio_memory_routes
