@@ -31,6 +31,25 @@ enum LioReminderChatCards {
     }
 }
 
+/// #2852: what a Lio message says about the reminder kinds the traveler turned off, so Lio does not bring them up.
+/// Behind `G2CReminderMutedHeaderEnabled` (off unless the build says YES): off, nothing about them leaves the phone.
+public enum LioReminderMutedKinds {
+    static let infoKey = "G2CReminderMutedHeaderEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+
+    /// Read at each send, from this account's Reminders settings as they are then.
+    @MainActor public static func provider(account: String) -> (@MainActor () -> [String])? {
+        provider(account: account, enabled: enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)),
+                 defaults: .standard)
+    }
+
+    @MainActor static func provider(account: String, enabled: Bool, defaults: UserDefaults) -> (@MainActor () -> [String])? {
+        guard enabled else { return nil }
+        let store = LioReminderSettingsStore(defaults: defaults, scope: .init(account: account))
+        return { store.load().mutedKinds.map(\.key) }
+    }
+}
+
 /// A-8 (#2852): a reminder notification the traveler opened, waiting for the trip home to show its card. Set by the
 /// notification centre's delegate, which may run before any screen exists (a cold start from the notification), so it
 /// waits here until the home takes it. Only Go2China's own identifiers are kept.

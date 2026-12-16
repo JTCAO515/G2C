@@ -40,6 +40,27 @@ import Testing
         return board
     }
 
+    @Test func withTheHeaderSwitchOffNothingIsReadForASend() {
+        #expect(!LioReminderMutedKinds.enabled(infoValue: nil))
+        #expect(!LioReminderMutedKinds.enabled(infoValue: "NO"))
+        #expect(LioReminderMutedKinds.enabled(infoValue: "YES"))
+        #expect(LioReminderMutedKinds.provider(account: "a", enabled: false, defaults: defaults()) == nil)
+    }
+
+    @Test func aSendReadsTheKindsThatAreOffAtThatMoment() throws {
+        let store = defaults()
+        let provider = try #require(LioReminderMutedKinds.provider(account: "6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01",
+                                                                   enabled: true, defaults: store))
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        #expect(provider() == settings.load().mutedKinds.map(\.key))
+        #expect(!provider().contains("closed_day"))
+        settings.edit { $0.set(.closedDay, .off) }
+        #expect(provider().contains("closed_day"))
+        let other = try #require(LioReminderMutedKinds.provider(account: "0B8E4D77-91A3-4E0C-8D62-3A5F7C19E2B4",
+                                                                enabled: true, defaults: store))
+        #expect(!other().contains("closed_day"))
+    }
+
     @Test func theSwitchIsOffUnlessTheBuildSaysYes() {
         #expect(!LioReminderChatCards.enabled(infoValue: nil))
         #expect(!LioReminderChatCards.enabled(infoValue: ""))

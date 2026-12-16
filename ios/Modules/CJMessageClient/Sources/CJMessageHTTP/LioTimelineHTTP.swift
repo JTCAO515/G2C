@@ -30,6 +30,8 @@ public final class LioTimelineHTTP {
     /// First messages the server turned away as busy in this process: the only ones that may be sent again without a lookup.
     private var busyTurnedAway: Set<Data> = []
     private var defaultCalendarConversationID: String?
+    /// The reminder kinds the traveler has turned off, read at each send (#2852). Unset, a send carries no header.
+    public var mutedReminderKinds: (@MainActor () -> [String])?
     private var richDeclaration = LioAnswerRichDeclaration()
     private var showDeclaration = LioAnswerRichDeclaration()
 
@@ -296,7 +298,7 @@ public final class LioTimelineHTTP {
     }
 
     private func exchange(_ original: LioTimelineWire.Send, bearer token: String) async throws -> SendOutcome {
-        let (response, body) = try await transport.sendLio(original, bearer: token, observedResponse: { [self] response in
+        let (response, body) = try await transport.sendLio(original, bearer: token, mutedReminderKinds: mutedReminderKinds?() ?? [], observedResponse: { [self] response in
             if !Task.isCancelled { observe(.send, response) }
         })
         observe(.send, response)
