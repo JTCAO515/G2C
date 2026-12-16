@@ -744,7 +744,7 @@ class Boundaries(unittest.TestCase):
                 if registration=='tool.visitor_fact':
                     raw,ref,actual_city=argument
                     assert actual_city==city
-                    yield lookup(directory,visitor_query(raw),evaluated_at=datetime.now(timezone.utc),request_ref=ref).decode()
+                    yield lookup(directory,visitor_query(raw),evaluated_at=datetime.fromisoformat(max(value['checked_on']for path in directory.glob('*.json')for value in json.loads(path.read_text()))+'T12:00:00+08:00'),request_ref=ref).decode()
                 elif key=='model.tool_turn.0':
                     argument.native_reply['assistant']=dict(tool_calls=[dict(id='visitor-no-match-tool')])
                     yield json.dumps(dict(version='MODEL-tool-turn.1',kind='tool',answer=None,
@@ -815,7 +815,7 @@ class Boundaries(unittest.TestCase):
                 if registration=='tool.visitor_fact':
                     arguments.append(argument)
                     raw,ref=argument
-                    yield lookup(directory,decode_query_v3(raw),evaluated_at=datetime.now(timezone.utc),request_ref=ref).decode()
+                    yield lookup(directory,decode_query_v3(raw),evaluated_at=datetime.fromisoformat(max(value['checked_on']for path in directory.glob('*.json')for value in json.loads(path.read_text()))+'T12:00:00+08:00'),request_ref=ref).decode()
                 elif key=='model.tool_turn.0':
                     argument.native_reply['assistant']=dict(tool_calls=[dict(id='visitor-no-city-tool')])
                     yield json.dumps(dict(version='MODEL-tool-turn.1',kind='tool',answer=None,
@@ -850,7 +850,7 @@ class Boundaries(unittest.TestCase):
                 if registration=='tool.visitor_fact':
                     raw,ref=argument
                     record.lookups.append(key)
-                    yield lookup(directory,decode_query_v3(raw),evaluated_at=datetime.now(timezone.utc),request_ref=ref).decode()
+                    yield lookup(directory,decode_query_v3(raw),evaluated_at=datetime.fromisoformat(max(value['checked_on']for path in directory.glob('*.json')for value in json.loads(path.read_text()))+'T12:00:00+08:00'),request_ref=ref).decode()
                 else:
                     turn=script[len(record.turns)]
                     record.turns.append((key,argument.final_answer,json.loads(json.dumps(argument.messages,ensure_ascii=False))))

@@ -83,18 +83,25 @@ class ReviewDueTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(json.loads(result.stdout)["expired_count"], 1)
 
-    def test_real_batch_cli_reports_sixteen_due_entries(self):
+    def test_real_batch_cli_reports_due_entries(self):
         paths = sorted((ROOT / "entries").glob("*.json"))
+        # Expected values come from the raw files, not from review_due's own functions (#3318).
+        raw = [entry for path in paths for entry in json.loads(path.read_text())]
+        latest = max(date.fromisoformat(entry["checked_on"]) for entry in raw)
+        dated = [(date.fromisoformat(entry["expires_on"]), entry["id"]) for entry in raw]
+        due = [identifier for expires, identifier in sorted(dated)
+               if latest < expires <= latest + timedelta(days=30)]
+        expired = [identifier for expires, identifier in dated if expires <= latest]
         result = subprocess.run([sys.executable, "-B", str(ROOT / "review_due.py"),
-                                 "--as-of", "2026-12-16", *map(str, paths)],
+                                 "--as-of", latest.isoformat(), *map(str, paths)],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
-        self.assertEqual(report["count"], 18)
+        self.assertEqual(report["count"], len(due))
         self.assertEqual(report["window_days"], 30)
-        self.assertEqual(report["as_of"], "2026-12-16")
-        self.assertEqual(report["entries"][0]["expires_on"], "2026-12-21")
-        self.assertEqual(report["entries"][-1]["expires_on"], "2027-01-15")
+        self.assertEqual(report["as_of"], latest.isoformat())
+        self.assertEqual([entry["id"] for entry in report["entries"]], due)
+        self.assertEqual(report["expired_count"], len(expired))
 
 
 if __name__ == "__main__":
