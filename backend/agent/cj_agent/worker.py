@@ -224,6 +224,7 @@ class RunWorker:
         self.memory_run = None
         self.memory_given = None
         self.lio_memory_status = None
+        self.lio_memory_saved_texts = None
         self.message_context=message_context
         self._publication_check=None
         self.edit_publisher=edit_publisher
@@ -511,6 +512,8 @@ class RunWorker:
         from cj_message.lio_plan_memory import answer_guarded, guarded
         if answer:
             messages, self.memory_given, self.lio_memory_status = answer_guarded(self, binding, self.memory_run.messages(text))
+            from cj_message.lio_memory_save_proof import saved_texts
+            self.lio_memory_saved_texts = saved_texts(messages)
             return messages
         messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
         return messages
@@ -777,6 +780,7 @@ class RunWorker:
                                else self.memory.capture(binding))
             self.memory_given = None
             self.lio_memory_status = None
+            self.lio_memory_saved_texts = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:
@@ -971,6 +975,19 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip() and locale is not None and self.memory_run is not None:
+                # #2626 Part 2: which "X is saved" sentences no saved item of this RUN supports; positions only. Off unless
+                # CJ_LIO_MEMORY_SAVE_PROOF=on; a failure never touches the answer.
+                try:
+                    from cj_message.lio_memory_save_proof import unproved_effect
+                    record = unproved_effect(state.text, getattr(self, 'lio_memory_status', None),
+                                             getattr(self, 'lio_memory_saved_texts', None))
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_MEMORY_SAVE_PROOF_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if state.text.strip() and self.memory_run is not None:
                 # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
                 # later answer context withholds only replies that may repeat a stopped item. Off unless
