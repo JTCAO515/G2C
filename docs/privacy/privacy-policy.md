@@ -53,7 +53,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 功能 | 信息 | 目的 |
 |---|---|---|
 | 账号 | 邀请码或所选登录方式给出的账号编号和邮箱（只保存加密摘要，见下文「登录方式」）、账号标识、最近一次登录时间；登录凭据保存在你设备的钥匙串里 | 登录、区分账号 |
-| 设置资料 | 登录后请你填的称呼、出生年月（只有年和月，没有日）；选填：希望 Lio 帮你的方面，以及你勾选的需要（素食、清真、过敏、行动不便、带小孩、带老人，和你自己写的一句话，见下文「设置资料」） | 称呼你、确认你年满 18 周岁、让建议更合适；随账号保存在服务器上，你可以查看、修改和删除 |
+| 设置资料 | 登录后请你填的称呼、出生年月（只有年和月，没有日）；选填：希望 Lio 帮你的方面，以及你勾选的需要（素食、清真、过敏、行动不便、带小孩、带老人，和你自己写的一句话，见下文「设置资料」） | 称呼你、确认你年满 18 周岁、留在你的账号里，供你查看、修改和删除；随账号保存在服务器上，你可以查看、修改和删除 |
 | 和 Lio 对话、规划行程 | 你发送的文字；Lio 的回答；你保存的行程（Lio 在对话中给出的行程建议不会自动保存到你的行程，要你确认后才保存） | 生成回答、规划和保存行程 |
 | 记忆 | Lio 会根据对话提出可以记住的偏好与事实（为此对话内容会发给 AI 模型）。这些候选随你的账号保存在服务器上；你点「记住」后才成为记忆、用于以后的对话 | 跨对话记住你，你可以查看、修改和删除记忆；Lio 不会把健康、宗教方面的信息建议为记忆，已记住的这类内容也不会交给 AI 模型 |
 | 翻译 | 你输入的文字、录下的语音、拍摄或选择的图片（上传前去掉照片里的位置等元数据） | 翻译、朗读 |
@@ -72,7 +72,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Feature | Information | Purpose |
 |---|---|---|
 | Account | Invite code, or the account ID and email given by the sign-in method you choose (we keep only a keyed digest, see "Signing in" below), account identifier, time of your latest sign-in; sign-in credentials stay in your device keychain | Sign-in, keeping accounts apart |
-| Your profile | The name you ask Lio to call you and your birth month and year (no day), asked after you sign in; optionally, what you want Lio to help with and the needs you tick (vegetarian, halal, allergies, limited mobility, travelling with children or older people, and one line in your own words; see "Your profile" below) | Addressing you, checking that you are 18 or over, making suggestions fit you better; stored on our servers with your account, and you can view, change and delete it |
+| Your profile | The name you ask Lio to call you and your birth month and year (no day), asked after you sign in; optionally, what you want Lio to help with and the needs you tick (vegetarian, halal, allergies, limited mobility, travelling with children or older people, and one line in your own words; see "Your profile" below) | Addressing you, checking that you are 18 or over, keeping it with your account, where you can view, change and delete it; stored on our servers with your account, and you can view, change and delete it |
 | Chatting with Lio, planning trips | Text you send; Lio's replies; trips you save (trip suggestions Lio makes in chat are not saved to your trip automatically; they are saved only after you confirm) | Replies, planning and saving trips |
 | Memory | Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember | Remembering you across chats; you can view, edit and delete memories. Lio does not suggest health or religious information as memories, and any such memory is not given to the AI model |
 | Translation | Text you type, voice you record, photos you take or choose (location and other metadata removed before upload) | Translating and reading aloud |
