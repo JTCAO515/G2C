@@ -810,6 +810,27 @@ def _change_cry(plain):
     return any(pattern.fullmatch(text) for pattern in lio_memory_commands._CHANGE)
 
 
+# #2992: a fire or a gas leak where the traveler is, said in ways the patterns above do not take (12 of 30 sentences were
+# missed, most because nothing else in the message said "here"). Each names what is burning or what is smelled.
+_FIRE_MORE = _r(
+    r'(?:车|电瓶车|电动车|摩托车|出租车|大巴)(?:正在)?(?:冒烟)?(?:着起来|烧起来|着火|起火)了',
+    r'(?:火警|消防(?:警报|报警器))(?:响了|在响|响起来?了?)[^。！？!?\n]{0,10}(?:都在跑|往外跑|跑出去|疏散|撤离)',
+    r'(?:煤气|燃气|天然气|瓦斯)(?:味|气味)(?:很重|很大|好重|好大|很浓|好浓)|(?:煤气|燃气|天然气|瓦斯)(?:泄漏了|漏了|在漏)',
+    r'(?:充电宝|电池|手机|插座|电器|空调|热水器|冰箱)[^。！？!?，,\n]{0,6}[，,]?\s*(?:着火了|起火了|冒火|烧起来了)|充电宝(?:爆炸了|炸了)',
+    r'(?:厨房)(?:烧起来了|着火了|起火了)',
+    r'\b(?:the|our|my|a|an) (?:[a-z-]+ ){0,2}(?:kitchen|room|hotel|building|house|apartment|car|bus|taxi|train|scooter|e-bike|bike|motorbike|power bank|battery|phone|socket|outlet|heater)\b(?: [a-z]+){0,2} (?:caught fire|is on fire|is burning(?! (?:hot|up|with))|is in flames)\b(?!\s+(?:tonight|lately|with|on (?:social|tiktok|instagram)))',
+    r'\bsmoke (?:is )?coming (?:in )?(?:under|through|from under) (?:my|our|the) (?:door|window|vent)\b',
+    r'\b(?:strong|heavy) smell of gas\b(?! (?:stations?|stoves?))|\bi (?:can )?smell gas\b(?! (?:stations?|stoves?|food))|\bsmells? (?:strongly )?of gas\b(?! (?:stations?|stoves?))|\bgas (?:is leaking|leak in (?:my|our|the))\b',
+)
+_NO_FIRE_MORE = _r(
+    r'如果|万一|要是|假如|会不会|预防|电影|新闻|游戏|梦见|做梦|剧|去年|以前|上次|演习|演练|测试|误报|香烟|抽烟|烧烤|火锅',
+    r'\bif\b|\bin case\b|\bprevent\w*|\bavoid\w*|\b(?:movie|film|news|game|dream\w*|drill|false alarm|last (?:year|week|month|time)|years? ago|cigarettes?|incense|barbecue|bbq|hot ?pot)\b')
+
+
+def _fire_more(plain):
+    return bool(_FIRE_MORE.search(plain)) and not _NO_FIRE_MORE.search(plain)
+
+
 def _acute(plain):
     """(emergency, police, fire) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
@@ -952,6 +973,10 @@ def recognise(text, *, acute=True):
     # #2992, after everything above: these only ever add crisis, so what every other kind gets is what it got before.
     if _crisis_more(_MIXED.sub(' ', normalize(text))):
         keys.add('crisis')
+    # #2992, after everything above, so what every other kind gets is what it got before; with #3079's patterns only, so a
+    # message the older rules do not lead on keeps its own route and gets the reviewed lines first (#3089 step 1).
+    if acute and _fire_more(_MIXED.sub(' ', normalize(text))):
+        keys.add('fire')
     return tuple(key for key in ORDER if key in keys)
 
 
