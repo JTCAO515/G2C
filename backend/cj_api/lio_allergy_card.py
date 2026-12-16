@@ -28,7 +28,9 @@ _EATING = re.compile(r'吃|餐|饭|菜|火锅|厨|小吃|夜宵|店员|服务员
 # there is no card: no card is always safer than a card with one allergen missing.
 _ITEM_KEYS = (
     (r'花生|peanuts?', ('allergy:peanut',)),
-    (r'坚果|核桃|腰果|杏仁|(?:tree )?nuts?|walnuts?|cashews?|almonds?', ('allergy:tree_nut',)),
+    # Bare "nuts" / 坚果 names both: kitchen staff in China often do not count a peanut as a nut.
+    (r'坚果|nuts?', ('allergy:peanut', 'allergy:tree_nut')),
+    (r'核桃|腰果|杏仁|tree nuts?|walnuts?|cashews?|almonds?', ('allergy:tree_nut',)),
     (r'虾蟹贝类|虾蟹|螃蟹|贝类|虾|蟹|shellfish|shrimps?|prawns?|crabs?', ('allergy:shellfish',)),
     (r'海鲜|seafood', ('allergy:shellfish', 'allergy:fish')),
     (r'鱼类|鱼|fish', ('allergy:fish',)),
@@ -43,38 +45,44 @@ _EACH = tuple((re.compile('(?:' + words + ')', re.I), keys) for words, keys in _
 _WORD = re.compile(_ITEM, re.I)
 _EN_LIST = _ITEM + r'(?:(?:\s*,\s*(?:and\s+)?|\s+(?:and|&)\s+)' + _ITEM + r')*'
 _ZH_LIST = _ITEM + r'(?:(?:、|和|跟|与|及)' + _ITEM + r')*'
-_EN_AFTER = r'(?:\s*$|\s*,\s*(?:so|keep|please|where|what|which|can|could|how|any)\b)'
-_ZH_AFTER = r'(?:\s*$|\s*[，,]\s*(?:晚饭|午饭|早饭|今晚|中午|想|请|去|在|怎么|哪|能|可以|有什么|推荐|帮))'
+_EN_AFTER = (r"(?:\s*$|\s*,\s*(?:(?:please )?keep that in mind(?: for tonight)?"
+             r"|(?:where|what) (?:can|should|do) we (?:eat|order|have)(?: (?:for )?(?:dinner|lunch|breakfast|tonight))?)\s*$)")
+_ZH_AFTER = r'(?:\s*$|\s*[，,]\s*(?:晚饭|午饭|早饭|今晚|中午)?(?:吃什么|去哪吃|去哪里吃)(?:好|呢)?\s*$)'
+_EN_WHO = r"(?:i am|i[’']m|we are|we[’']re|he is|she is|he[’']s|she[’']s|(?:my )?[a-z]+ is)\s+(?:also\s+)?(?:severely\s+)?"
+_ZH_WHO = r'(?:我|我们|我朋友|朋友|孩子|我孩子|我儿子|我女儿|我老婆|我老公|他|她)?'
 _STRICT = tuple(re.compile(form, re.I) for form in (
-    r"^[^,，、:：]*?(?:对了\s*[,，]\s*)?[^,，、:：]*?\ballergic to (?P<list>" + _EN_LIST + r')' + _EN_AFTER,
-    r"^(?:[\w’' ]*\b(?:has|have|got|with)\s+)?(?:an?\s+)?(?:severe\s+|bad\s+)?(?P<list>" + _EN_LIST + r')\s+allerg(?:y|ies)' + _EN_AFTER,
-    r'^(?:对了[，,]|另外[，,])?[^，,、:：对]{0,8}对(?P<list>' + _ZH_LIST + r')(?:都)?(?:严重)?过敏' + _ZH_AFTER,
-    r'^(?:我|我们|我朋友|朋友|孩子|我孩子|我儿子|我女儿|他|她)?(?P<list>' + _ZH_LIST + r')(?:严重)?过敏' + _ZH_AFTER,
+    r'^(?:also,?\s+)?' + _EN_WHO + r'allergic to (?P<list>' + _EN_LIST + r')' + _EN_AFTER,
+    r'^(?:(?:i|we|he|she|my [a-z]+)\s+(?:also\s+)?(?:has|have)\s+)?(?:an?\s+)?(?:severe\s+|bad\s+)?(?P<list>' + _EN_LIST
+    + r')\s+allerg(?:y|ies)' + _EN_AFTER,
+    r'^(?:对了\s*[，,]\s*|另外\s*[，,]\s*)?' + _ZH_WHO + r'(?:也)?对(?P<list>' + _ZH_LIST + r')(?:都)?(?:严重)?过敏' + _ZH_AFTER,
+    r'^' + _ZH_WHO + r'(?P<list>' + _ZH_LIST + r')(?:严重)?过敏' + _ZH_AFTER,
 ))
-_ALLERGY_WORD = re.compile(r'过敏|\ballerg|\banaphyla', re.I)
-# Something added to what was said before, or one more thing that cannot be eaten, without the word "allergy".
-_AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|不能吃|不能碰"
-                       r"|\b(?:too|as well|also|either|plus|can[’']?t (?:eat|have)|cannot (?:eat|have))\b", re.I)
+# Words that say something is not to be eaten, the word "allergy" or not. A sentence with one must be a closed form.
+_ALLERGY_WORD = re.compile(r'过敏|乳糖不耐|不耐受|\ballerg|\banaphyla|\bcoeliac|\bceliac|\bintoleran|\breact\w*|\bswell\w*|肿', re.I)
+_AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|不能吃|不能碰|别放|不要|以及"
+                       r"|\b(?:too|as well|also|either|plus|without|avoid\w*|can[’']?t (?:eat|have)|cannot (?:eat|have))\b", re.I)
+# Once an allergy has come up, every other sentence must plainly be about something else: a question or a thank-you.
+# "Mango." or "Yes, eggs." after "anything else?" is one more allergen.
+_ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|could we|any|do you|does|thanks?|thank you)\b"
+                        r"|^(?:那)?(?:晚饭|午饭|早饭|今晚|中午|去哪|哪|怎么|什么|有什么|有没有|推荐|谢谢)", re.I)
 _SENTENCE = re.compile(r'[.!?。！？;；\n]+')
 
 
-def _named_in(text):
-    """The keys this message names as allergies, or None when it says something about allergies that is not one of the
-    closed forms. An empty set: it says nothing about them."""
+def _named_in(text, after):
+    """The keys this message names as allergies, or None when it says something that is not one of the closed forms and
+    could bear on them. An empty set: it says nothing about them. `after`: an allergy came up in an earlier message."""
     found = set()
-    for sentence in _SENTENCE.split(text):
-        sentence = sentence.strip()
-        if not sentence:
-            continue
+    sentences = [part.strip() for part in _SENTENCE.split(text) if part.strip()]
+    after = after or bool(_ALLERGY_WORD.search(text))
+    for sentence in sentences:
         if not _ALLERGY_WORD.search(sentence):
             if _AND_MORE.search(sentence):
                 return None
+            if after and (_WORD.search(sentence) or not _ELSEWHERE.match(sentence)):
+                return None
             continue
         match = next((m for m in (form.match(sentence) for form in _STRICT) if m), None)
-        if match is None:
-            return None
-        outside = sentence[:match.start('list')] + sentence[match.end('list'):]
-        if _WORD.search(outside) or len(_ALLERGY_WORD.findall(sentence)) != 1:
+        if match is None or len(_ALLERGY_WORD.findall(sentence)) != 1:
             return None
         for word in _WORD.finditer(match.group('list')):
             for pattern, keys in _EACH:
@@ -91,12 +99,15 @@ def _about_eating(texts):
 def card(request, state):
     """The card for this turn, or None: no allergen it can name, anything about allergies it cannot read in full, not
     about eating, or an earlier message of the conversation already brought up the same allergens over food."""
+    # An allergy on the traveler file is not read here, so a card could leave it out.
+    if any(entry.safety for entry in state.traveler.entries):
+        return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     if not any(_ALLERGY_WORD.search(text) for text in said):
         return None
     told, so_far = set(), []
     for text in said:
-        found = _named_in(text)
+        found = _named_in(text, bool(told))
         if found is None:
             return None
         told |= found

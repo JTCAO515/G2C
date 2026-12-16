@@ -120,6 +120,45 @@ class OnlyAWholeList(unittest.TestCase):
                 for word in zh.split('、'):
                     self.assertIn(word, card.zh)
 
+    def test_no_card_when_something_is_added_after_the_list(self):
+        for said in (
+                ("I am allergic to peanuts, can't eat squid either. dinner?",),
+                ("I'm allergic to peanuts, can you also keep mango out?",),
+                ('I am allergic to peanuts, so no mango please.',),
+                ('I am allergic to peanuts, which restaurants avoid squid too?',),
+                ('我对花生过敏，请也别放芒果。晚饭吃什么',),
+                ('我对花生过敏，想吃饭但芒果也不能碰',),
+                ('I am allergic to peanuts. And shellfish. Where can we eat dinner?',),
+                ('I am allergic to peanuts.', 'Yes, eggs. Where for dinner?'),
+                ('I am allergic to peanuts.', 'Just shellfish. Where can we eat dinner?'),
+                ('I am allergic to peanuts.', 'Mango. Where can we eat dinner?'),
+                ('我对花生过敏', '鸡蛋。晚饭吃什么'), ('我对花生过敏', '以及芒果。晚饭吃什么'), ('我对花生过敏', '和虾。晚饭吃什么'),
+                ('My son is allergic to peanuts; my daughter to squid. dinner?',)):
+            with self.subTest(said=said):
+                self.assertIsNone(allergy.card(ask(said[-1]), state(*said[:-1])))
+
+    def test_no_card_when_another_person_s_problem_food_is_said_without_the_word(self):
+        for text in ('I am allergic to peanuts. My daughter is coeliac. Where can we eat?',
+                     '我对花生过敏。我老婆乳糖不耐。晚饭吃什么',
+                     'I am allergic to peanuts. I react badly to shrimp. Where can we eat?',
+                     'I am allergic to peanuts. Shellfish makes my throat swell. Where can we eat?',
+                     'I am allergic to peanuts. My wife is intolerant to dairy. Where can we eat?'):
+            with self.subTest(text=text):
+                self.assertIsNone(allergy.card(ask(text), state()))
+
+    def test_an_entry_on_the_traveler_file_no_card(self):
+        from cj_api.lio_harness.data import FileEntry, TravelerFile
+        held = TurnState(traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))
+        self.assertIsNone(allergy.card(ask('I am allergic to peanuts. Where can we eat dinner?'), held))
+
+    def test_bare_nuts_name_peanuts_too_and_tree_nuts_do_not(self):
+        for text in ('I am allergic to nuts. Where can we eat dinner?', 'I have a nut allergy. Where can we eat dinner?',
+                     '我对坚果过敏，晚饭吃什么'):
+            with self.subTest(text=text):
+                self.assertIn('花生、坚果', allergy.card(ask(text), state()).zh)
+        only = allergy.card(ask('I am allergic to tree nuts. Where can we eat dinner?'), state())
+        self.assertIn('对坚果过敏', only.zh)
+
     def test_a_long_conversation_is_read_in_linear_time(self):
         import time
         said = ['I am allergic to shellfish.'] + ['How do I get to the station number seven by metro?'] * 400
