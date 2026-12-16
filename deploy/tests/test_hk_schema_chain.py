@@ -303,9 +303,37 @@ def test_release_program_is_the_67_to_71_chain():
     manifest = {m['file']: m['sha256'] for m in ledger} | {m['down']: m['down_sha256'] for m in ledger}
     for name, sha in module['MIGRATION_SHA256'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha == manifest[name], name
-    assert module['EXPECTED'] == dict(pool_rows=0, signin_role=1, admin_role=1, email_match_role=1, new_tables=[],
+    assert module['EXPECTED'] == dict(signin_role=1, admin_role=1, email_match_role=1, new_tables=[],
                                       memory_manifests=0, memory_unmapped_kinds=0, memory_origins_without_job=0,
                                       default_acl=0)
+    # S24 12-16 (coordinator): pool accounts are no fixed 0 any more (HK holds 20 since 12-12); one read-only count
+    # is the baseline before anything stops and must be read again, equal, before and after the upgrade.
+    assert 'pool_rows' not in module['EXPECT'] and module['POOL_ROWS'] not in module['EXPECT']
+    pool_count = module['POOL_COUNT']
+    compile(pool_count, 'POOL_COUNT', 'exec')
+    assert "SET TRANSACTION READ ONLY" in pool_count and repr(module['POOL_ROWS']) in pool_count
+    assert PROGRAM.count("pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))") == 1
+    assert PROGRAM.count("if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool:raise") == 1
+    assert PROGRAM.count("if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool:raise") == 1
+    assert PROGRAM.count('POOL_COUNT') == 4
+    preflight_part = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
+    assert "pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))" in preflight_part
+    apply_part = PROGRAM[PROGRAM.index("if '--apply'not in args:return"):]
+    stop = apply_part.index("command(base+['stop','-t','20','worker'])")
+    before_upgrade = apply_part.index("if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool")
+    upgrade = apply_part.index("printed=run(gate['operator_image_id'],upgrade,write=True)")
+    after_upgrade = apply_part.index("if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool")
+    selectors = apply_part.index("updated=selector.decode()")
+    assert stop < before_upgrade < upgrade < after_upgrade < selectors
+    pool_rows = module['pool_rows']
+    assert pool_rows('{"pool_rows": 20}') == 20 and pool_rows('{"pool_rows": 0}') == 0
+    for bad in ('{"pool_rows": -1}', '{"pool_rows": "20"}', '{"pool_rows": 2.0}', '{"pool_rows": true}', '{}',
+                '{"pool_rows": 1, "x": 1}'):
+        try:
+            pool_rows(bad)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
     for name in ('QUALIFY', 'EXPECT', 'MIGRATION_PROGRAM', 'CHAIN_PROGRAM', 'QUALIFY_NAMES_PROGRAM'):
         compile(module[name], name, 'exec')
     assert repr(S24_TABLES + S24_MEMORY_TABLES) in module['EXPECT']
