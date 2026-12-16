@@ -768,9 +768,9 @@ _FIRE_MORE = _r(
     r'(?:煤气|燃气|天然气|瓦斯)(?:味|气味)(?:很重|很大|好重|好大|很浓|好浓)|(?:煤气|燃气|天然气|瓦斯)(?:泄漏了|漏了|在漏)',
     r'(?:充电宝|电池|手机|插座|电器|空调|热水器|冰箱)[^。！？!?，,\n]{0,6}[，,]?\s*(?:着火了|起火了|冒火|烧起来了)|充电宝(?:爆炸了|炸了)',
     r'(?:厨房)(?:烧起来了|着火了|起火了)',
-    r'\b(?:the|our|my|a|an) (?:[a-z-]+ ){0,2}(?:kitchen|room|hotel|building|house|apartment|car|bus|taxi|train|scooter|e-bike|bike|motorbike|power bank|battery|phone|socket|outlet|heater)\b(?: [a-z]+){0,2} (?:caught fire|is on fire|is burning(?! (?:hot|up|with))|is in flames)\b(?!\s+(?:tonight|lately|on (?:social|tiktok|instagram)|with (?:tourists|fans|people)))',
+    r'\b(?:the|our|my|a|an) (?:[a-z-]+ ){0,2}(?:kitchen|room|hotel|building|house|apartment|car|bus|taxi|train|scooter|e-bike|bike|motorbike|power bank|battery|phone|socket|outlet|heater)\b(?: [a-z]+){0,2} (?:caught fire|is on fire|is burning(?! (?:hot|up|with))|is in flames)\b(?!\s+(?:tonight|lately|with|on (?:social|tiktok|instagram)))',
     r'\bsmoke (?:is )?coming (?:in )?(?:under|through|from under) (?:my|our|the) (?:door|window|vent)\b',
-    r'\b(?:strong|heavy) smell of gas\b|\bi (?:can )?smell gas\b|\bsmells? (?:strongly )?of gas\b|\bgas (?:is leaking|leak in (?:my|our|the))\b',
+    r'\b(?:strong|heavy) smell of gas\b(?! (?:stations?|stoves?))|\bi (?:can )?smell gas\b(?! (?:stations?|stoves?|food))|\bsmells? (?:strongly )?of gas\b(?! (?:stations?|stoves?))|\bgas (?:is leaking|leak in (?:my|our|the))\b',
 )
 _NO_FIRE_MORE = _r(
     r'如果|万一|要是|假如|会不会|预防|电影|新闻|游戏|梦见|做梦|剧|去年|以前|上次|演习|演练|测试|误报|香烟|抽烟|烧烤|火锅',
