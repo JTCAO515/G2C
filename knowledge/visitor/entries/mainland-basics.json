@@ -218,5 +218,27 @@
     ],
     "checked_on": "2026-12-07",
     "expires_on": "2027-01-06"
+  },
+  {
+    "id": "visitor.mainland.immigration-hotline-12367",
+    "topic": "emergency",
+    "cities": [
+      "beijing",
+      "chengdu",
+      "xian",
+      "shanghai",
+      "hangzhou",
+      "chongqing",
+      "shenzhen"
+    ],
+    "text_zh": "签证、停留或居留证件等出入境问题，可拨国家移民管理机构服务热线 12367，24 小时提供多语种人工服务；在中国境内拨打可选中文或英语。12367 不是报警或急救电话：遭人身侵害或财产案件拨 110，火灾拨 119，需要急救拨 120；护照丢失请先向当地派出所报案。",
+    "text_en": "For questions about visas, stays, residence documents and other exit and entry matters, call the National Immigration Administration hotline 12367. It offers staffed service 24 hours a day in several languages; from within China you can choose Chinese or English. 12367 is not a police or ambulance number: call 110 for assault or property crime, 119 for fire and 120 for emergency medical help. If you lose your passport, report it to the local police station first.",
+    "source_urls": [
+      "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+      "https://www.nia.gov.cn/n794014/n794021/c1402193/content.html",
+      "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    ],
+    "checked_on": "2026-12-16",
+    "expires_on": "2027-01-15"
   }
 ]

@@ -20,8 +20,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests、trip-sync（第 12 节）。
 -->
 
-- 版本：1.6　生效日期：2026 年 12 月 13 日
-- Version: 1.6　Effective date: 13 December 2026
+- 版本：1.7　生效日期：2026 年 12 月 16 日
+- Version: 1.7　Effective date: 16 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
@@ -53,6 +53,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 功能 | 信息 | 目的 |
 |---|---|---|
 | 账号 | 邀请码或所选登录方式给出的账号编号和邮箱（只保存加密摘要，见下文「登录方式」）、账号标识、最近一次登录时间；登录凭据保存在你设备的钥匙串里 | 登录、区分账号 |
+| 设置资料 | 登录后请你填的称呼、出生年月（只有年和月，没有日）；选填：希望 Lio 帮你的方面，以及你勾选的需要（素食、清真、过敏、行动不便、带小孩、带老人，和你自己写的一句话，见下文「设置资料」） | 称呼你、确认你年满 18 周岁、留在你的账号里，供你查看、修改和删除；随账号保存在服务器上，你可以查看、修改和删除 |
 | 和 Lio 对话、规划行程 | 你发送的文字；Lio 的回答；你保存的行程（Lio 在对话中给出的行程建议不会自动保存到你的行程，要你确认后才保存） | 生成回答、规划和保存行程 |
 | 记忆 | Lio 会根据对话提出可以记住的偏好与事实（为此对话内容会发给 AI 模型）。这些候选随你的账号保存在服务器上；你点「记住」后才成为记忆、用于以后的对话 | 跨对话记住你，你可以查看、修改和删除记忆；Lio 不会把健康、宗教方面的信息建议为记忆，已记住的这类内容也不会交给 AI 模型 |
 | 翻译 | 你输入的文字、录下的语音、拍摄或选择的图片（上传前去掉照片里的位置等元数据） | 翻译、朗读 |
@@ -61,7 +62,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点 |
 | 其他工具 | 城市、地点名、酒店地标、航班号、出行日期等你输入的查询条件 | 查询地点、路线、天气、汇率、航班、火车、酒店 |
 | 景点预约提醒 | 你选的景点和日期 | 在你的设备上按时提醒（本机通知，不发给我们的服务器） |
-| 保存在你设备上的信息 | 出示卡上的预订姓名、常用药、过敏和病况、儿童年龄、口味、饮食要求（如清真、素食）、常用币种和支付钱包；医疗卡（血型、过敏、用药、病史、紧急联系人、保险）；回酒店卡上的酒店名称、地址、房间号和你填的酒店电话；离线路书、已存计划和行程首页上你填的抵达日、城市、航班或车次；翻译记录、打车常用地点、旅行印章、国籍和入境清单进度；紧急求助页里写的草稿 | 在你的设备上显示和离线使用。保存在设备上的这些内容不会上传到我们的服务器，也不会发给 AI 模型。你使用相关功能时发出的内容，按本节对应各行处理：例如打车回酒店时，酒店名称和位置会作为目的地发出；补全路书地点说明时，会发出地点名称和城市；行程首页上的城市和日期会预填进酒店、火车和景点预约的查询。点餐时按你的过敏和饮食要求提醒菜品，是在设备上比对的，只发送菜单照片。其中用药、过敏、病况和饮食要求（如清真）只存在你的设备上，可能涉及你的健康或宗教信仰，我们看不到。 |
+| 保存在你设备上的信息 | 出示卡上的预订姓名、常用药、过敏和病况、儿童年龄、口味、饮食要求（如清真、素食）、常用币种和支付钱包；医疗卡（血型、过敏、用药、病史、紧急联系人、保险）；回酒店卡上的酒店名称、地址、房间号和你填的酒店电话；离线路书、已存计划和行程首页上你填的抵达日、城市、航班或车次；翻译记录、打车常用地点、旅行印章、国籍和入境清单进度；紧急求助页里写的草稿 | 在你的设备上显示和离线使用。保存在设备上的这些内容不会上传到我们的服务器，也不会发给 AI 模型。你使用相关功能时发出的内容，按本节对应各行处理：例如打车回酒店时，酒店名称和位置会作为目的地发出；补全路书地点说明时，会发出地点名称和城市；行程首页上的城市和日期会预填进酒店、火车和景点预约的查询。点餐时按你的过敏和饮食要求提醒菜品，是在设备上比对的，只发送菜单照片。其中写在出示卡和医疗卡上的用药、过敏、病况和饮食要求（如清真）只存在你的设备上，可能涉及你的健康或宗教信仰，我们看不到；你在设置资料里另行勾选并同意保存的需要不在此列（见下文「设置资料」）。 |
 | 问题反馈 | App 内目前没有提交反馈的入口；内测群里的测试者可以在群里发截图、问题记录和发生时间，其他人可以发邮件到 hello@go2china.space | 处理问题 |
 | 用量与诊断 | 用量计数、错误记录 | 额度控制、排查故障 |
 | 改进服务（需你单独同意） | 从 Lio 对话里抽取的一部分（你发的文字和 Lio 的回答），先去标识 | 由我们的工作人员阅读，或用 AI 分析，找出 Lio 答错或没帮上的地方，用来改进 Lio（见本节下文「为改进服务阅读对话」） |
@@ -71,6 +72,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Feature | Information | Purpose |
 |---|---|---|
 | Account | Invite code, or the account ID and email given by the sign-in method you choose (we keep only a keyed digest, see "Signing in" below), account identifier, time of your latest sign-in; sign-in credentials stay in your device keychain | Sign-in, keeping accounts apart |
+| Your profile | The name you ask Lio to call you and your birth month and year (no day), asked after you sign in; optionally, what you want Lio to help with and the needs you tick (vegetarian, halal, allergies, limited mobility, travelling with children or older people, and one line in your own words; see "Your profile" below) | Addressing you, checking that you are 18 or over, keeping it with your account, where you can view, change and delete it; stored on our servers with your account, and you can view, change and delete it |
 | Chatting with Lio, planning trips | Text you send; Lio's replies; trips you save (trip suggestions Lio makes in chat are not saved to your trip automatically; they are saved only after you confirm) | Replies, planning and saving trips |
 | Memory | Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember | Remembering you across chats; you can view, edit and delete memories. Lio does not suggest health or religious information as memories, and any such memory is not given to the AI model |
 | Translation | Text you type, voice you record, photos you take or choose (location and other metadata removed before upload) | Translating and reading aloud |
@@ -79,16 +81,18 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you |
 | Other tools | City, place names, hotel landmarks, flight numbers, travel dates and other search terms you enter | Places, routes, weather, exchange rates, flights, trains, hotels |
 | Sight booking reminders | The sight and date you choose | Reminders on your device (local notifications, not sent to our servers) |
-| Information kept on your device | Your booking name, regular medicines, allergies, conditions, child's age, taste, dietary needs (such as halal or vegetarian), usual currency and payment wallet on the show cards; your medical card (blood type, allergies, medicines, medical history, emergency contact, insurance); the hotel name, address, room number and the hotel phone you enter on the back-to-hotel card; offline roadbooks, saved plans, and the arrival date, cities and flight or train numbers you enter on the trip home; translation history, recent taxi places, travel stamps, nationality and arrival checklist progress; drafts you write on the emergency help page | Showing them on your device and using them offline. What is kept on your device is not uploaded to our servers or sent to AI models. What a feature sends when you use it is handled as the matching row of this section says: for example, when you take a taxi back to your hotel, the hotel's name and location are sent as the destination; when roadbook place notes are filled in, place names and the city are sent; and the cities and dates on the trip home are pre-filled into hotel, train and sight booking searches. When the menu helper flags dishes against your allergies and dietary needs, the matching happens on your device and only the menu photo is sent. Your medicines, allergies, conditions and dietary needs (such as halal) stay only on your device; they may reveal your health or religious beliefs, and we cannot see them. |
+| Information kept on your device | Your booking name, regular medicines, allergies, conditions, child's age, taste, dietary needs (such as halal or vegetarian), usual currency and payment wallet on the show cards; your medical card (blood type, allergies, medicines, medical history, emergency contact, insurance); the hotel name, address, room number and the hotel phone you enter on the back-to-hotel card; offline roadbooks, saved plans, and the arrival date, cities and flight or train numbers you enter on the trip home; translation history, recent taxi places, travel stamps, nationality and arrival checklist progress; drafts you write on the emergency help page | Showing them on your device and using them offline. What is kept on your device is not uploaded to our servers or sent to AI models. What a feature sends when you use it is handled as the matching row of this section says: for example, when you take a taxi back to your hotel, the hotel's name and location are sent as the destination; when roadbook place notes are filled in, place names and the city are sent; and the cities and dates on the trip home are pre-filled into hotel, train and sight booking searches. When the menu helper flags dishes against your allergies and dietary needs, the matching happens on your device and only the menu photo is sent. The medicines, allergies, conditions and dietary needs (such as halal) on your show cards and medical card stay only on your device; they may reveal your health or religious beliefs, and we cannot see them. Needs that you separately tick and agree to save in your profile are not covered by this (see "Your profile" below). |
 | Feedback | There is no way to submit feedback in the app yet; testers in the testing group can share screenshots, the issue record and the time there; others can email hello@go2china.space | Handling the issue |
 | Usage and diagnostics | Usage counts, error records | Quotas, troubleshooting |
 | Improving the service (only with your separate consent) | A sample of Lio chats (what you sent and Lio's replies), de-identified first | Read by our staff or analysed with AI to find where Lio got things wrong or did not help, so we can improve Lio (see "Reading chats to improve the service" below in this section) |
 | Website early access application | Name, email, how you heard of us, country, planned travel time, destinations, needs, notes | Handling your application and contacting you by email |
 | Emails with us | The content of emails you send to hello@go2china.space and your email address | Replying to you |
 
-**我们不收集**护照号等证件号码、支付卡号和你的通讯录；App 内不付款。我们不出售你的个人信息，也不用于广告。请不要在对话、翻译或申请表里填写健康、证件、宗教等敏感信息，或可识别他人的信息。
+**我们不收集**护照号等证件号码、支付卡号和你的通讯录；App 内不付款。我们不出售你的个人信息，也不用于广告。除了「设置资料」里由你勾选并同意保存的几项，请不要在对话、翻译或申请表里填写健康、证件、宗教等敏感信息，或可识别他人的信息。
 
-**We do not collect** passport or other ID numbers, payment card numbers, or your contacts, and nothing is paid for in the app. We do not sell your personal information or use it for advertising. Please do not enter health, ID or religious information, or information that identifies other people, in chats, translation or application forms.
+**We do not collect** passport or other ID numbers, payment card numbers, or your contacts, and nothing is paid for in the app. We do not sell your personal information or use it for advertising. Apart from the items you tick and agree to save in your profile, please do not enter health, ID or religious information, or information that identifies other people, in chats, translation or application forms.
+
+**设置资料**：登录后，App 会请你填称呼和出生年月，这两项必填；出生年月显示你未满 18 周岁的，不能继续，这次填写的内容不保存。下一屏选填，可以整屏跳过。其中「有什么需要提前告诉 Lio」的几项属于或可能属于敏感个人信息：清真可能显示你的宗教信仰，过敏和行动不便属于健康信息，带小孩、带老人涉及与你同行的人，你写的那句话里也可能有这类内容。只有你勾选了某一项，我们才保存这一项；勾选就是你对保存这一项的单独同意，我们逐项记下同意的时间和当时显示的说明版本；改了自己写的那句话，会重新记一次。不勾、跳过都不保存，也不影响你使用其他功能。保存的目的是把你告诉我们的这些情况留在你的账号里，供你查看、修改和删除，它们不是使用 App 所必需的；对你的主要影响是这些内容会和你的账号一起留在我们位于中国香港的服务器和备份里。请只填你自己愿意告诉我们的内容；涉及同行人的，先征得他们同意，不要写他们的姓名或证件信息。设置资料不对其他用户展示，不出售，不用于广告。目前这些内容只保存和显示，还不会发给 AI 模型。如果以后要随对话发给阿里云百炼或 DeepSeek 用于生成推荐，需要另改本政策并再次提示。
 
 **为改进服务阅读对话**：只有你在 App 内单独同意后，我们才会读取你的对话；不同意不影响你使用任何功能。在同意的账号里，我们只从你同意之后的对话中不定期抽取一小部分（每次约 100 段对话），只取你发的文字和 Lio 的回答，不取你已记住的记忆。抽出的对话先在我们位于中国香港的服务器上由程序去标识，再传到我们工作人员在中国大陆的工作电脑上，由他们阅读，或者用 Anthropic 的 AI 模型 Claude 分析（见第 5、6 节），找出 Lio 答错或没帮上的地方。去标识只处理常见格式：
 - 邮箱、常见格式的电话号码、证件号、银行卡号，换成占位词；
@@ -99,6 +103,8 @@ This policy covers the Go2China iOS app and the website go2china.space.
 程序认不出的内容会原样留下，例如人名、你在对话里写的住址或酒店名、较短或带括号的电话号码，以及换了说法的健康或宗教信息。这些内容会随样本一起被阅读，也会发给 Anthropic。阅读的人不会尝试辨认你是谁，留下的统计和测试题里也不会有这些内容。健康、证件、宗教信息仍请不要写在对话里（见上文）。
 
 我们不把这些对话用来推断你个人的情况，也不用来训练 AI 模型。读完、归纳出错误类型后，我们手里的这份副本立即删除，包括阅读时在工作电脑上留下的记录，最长保存 30 天（见第 7 节）；Anthropic 一侧的保存见第 5 节。之后只留下不含个人信息的统计，以及改写成虚构内容的测试题。你可以随时撤回这项同意（见第 8 节）。
+
+**Your profile**: after you sign in, the app asks for the name you want Lio to call you and your birth month and year. Both are required. If the month and year show that you are under 18, you cannot continue and nothing you entered that time is saved. The next screen is optional and can be skipped entirely. The items under "Anything Lio should know first?" are, or may be, sensitive personal information: halal may reveal your religious beliefs, allergies and limited mobility are health information, travelling with children or older people concerns the people with you, and the line you write yourself may contain such information too. We save an item only if you tick it. Ticking it is your separate consent to saving that item, and we record, item by item, when you consented and which version of the explanation you were shown; if you change the line you wrote, we record it again. Nothing unticked or skipped is saved, and saying no does not stop you using any other feature. We save these to keep what you have told us with your account, where you can view, change and delete it; they are not needed to use the app. The main effect on you is that they stay with your account on our servers in Hong Kong, China and in our backups. Please enter only what you want to tell us; if it concerns someone travelling with you, ask them first, and do not write their names or ID details. Your profile is not shown to other users, not sold and not used for advertising. For now this is only stored and displayed and is not sent to AI models. Sending it with chats to Alibaba Cloud Model Studio or DeepSeek later would need this policy changed and a new notice.
 
 **Reading chats to improve the service**: we read your chats only after you give your separate consent in the app; saying no does not stop you using any feature. From accounts that have consented, we take a small sample from time to time, only from chats after you consented (about 100 conversations each time), using only what you sent and Lio's replies, never the memories you saved. A program first de-identifies the sample on our servers in Hong Kong, China. It then goes to our staff's work computers in mainland China, where they read it or analyse it with Anthropic's AI model Claude (see sections 5 and 6) to find where Lio got things wrong or did not help. De-identification only handles common formats:
 - email addresses, phone numbers in common formats, ID numbers and bank card numbers are replaced with placeholders;
@@ -173,6 +179,8 @@ We send each recipient only what the feature you use needs. Requests to Alibaba 
 - 为改进服务，在你单独同意后，去标识后的一小部分对话文字从香港传到我们工作人员在中国大陆的电脑，再从中国大陆提供给位于美国的 Anthropic（见第 3 节）。
 - 提交抢先体验申请前，请你勾选「同意传到中国大陆以外（中国香港和美国）处理」；不勾选无法提交。
 
+**设置资料中的敏感项**：你勾选保存的需要，存放和备份都在中国香港；你在中国大陆填写时会从大陆传到香港。处理依据是你勾选时给出的单独同意（《个人信息保护法》第十三条第一款第一项、第二十九条、第三十九条）。
+
 **依据**：上述传输是为向你提供你请求的服务、履行与你之间的约定所必需（《个人信息保护法》第十三条第一款第二项）；向境外提供个人信息，我们按《促进和规范数据跨境流动规定》中为订立、履行个人作为一方当事人的合同所必需的情形处理，并向你告知接收方、目的、方式和信息种类（见第 5 节）。其中设备位置和记忆建议目前只对受邀内部测试账号开放；对外部用户开放前，我们会另行取得你的单独同意（见第 12 节）。为改进服务把去标识后的对话提供给 Anthropic，不属于上面说的为履行约定所必需，依据是你的单独同意（《个人信息保护法》第十三条第一款第一项、第二十三条、第二十九条、第三十九条）：开始阅读前，我们在 App 内单独征得你的同意，你之后可以在 App 设置里随时更改。同意时会告诉你：Anthropic 的名称、所在国家和联系方式；我们的处理目的和方式；Anthropic 自己的处理目的和方式（按其隐私政策，为提供和维护服务、安全与防滥用审查、遵守法律等目的自行处理）；提供的信息种类（去标识后你发的文字和 Lio 的回答）；向 Anthropic 行使权利的方式；以及对话里可能含有程序认不出的敏感信息（例如换了说法的健康信息、行踪），这类信息不是改进服务所必需的，一旦发出，可能由 Anthropic 按其条款保存，这是对你的主要影响。不同意的，我们不读取你的对话。这些依据将在 App Store 正式上架前另请法律意见复核。
 
 **你的权利**：你可以向我们或境外接收方行使查阅、更正、删除等权利，方式见第 8 节；对跨境提供有疑问，可以发邮件到 hello@go2china.space。
@@ -187,6 +195,8 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - To improve the service, once you give separate consent, a small de-identified sample of chat text goes from Hong Kong to our staff's computers in mainland China, and is then provided from mainland China to Anthropic in the United States (see section 3).
 - Before you submit an early access application, you tick "I agree to my information being processed outside mainland China (Hong Kong, China and the United States)". Without it, the application cannot be submitted.
 
+**Sensitive items in your profile**: needs you tick are stored and backed up in Hong Kong, China; if you enter them in mainland China, they go from the mainland to Hong Kong. We process them on the basis of the separate consent you give by ticking them (Articles 13(1)(1), 29 and 39 of the Personal Information Protection Law).
+
 **Basis**: These transfers are necessary to provide the services you ask for and to perform our arrangement with you (Article 13(1)(2) of the Personal Information Protection Law). For transfers outside the Chinese mainland we rely on the situation in the Provisions on Promoting and Regulating Cross-Border Data Flows where a transfer is necessary to conclude or perform a contract to which you are a party, and we tell you the recipients, purposes, methods and types of information (see section 5). Device location and memory suggestions are currently available only to invited internal test accounts; before they are offered to external users, we will ask for your separate consent (see section 12). Providing a de-identified sample of chats to Anthropic to improve the service is not necessary to perform our arrangement with you in the sense above; it is based on your separate consent (Articles 13(1)(1), 23, 29 and 39 of the Personal Information Protection Law). Before reading starts, we ask for your separate consent in the app, and you can change it at any time in the app's settings. When we ask, we tell you: Anthropic's name, country and contact details; our purpose and method of processing; Anthropic's own purposes and methods (under its privacy policy, it handles the content itself to provide and maintain its services, for safety and abuse review, to comply with law and for similar purposes); the types of information provided (what you sent and Lio's replies, de-identified); how to exercise your rights with Anthropic; and that chats may contain sensitive information the program does not recognise (for example health information put in other words, or where you go), which is not needed to improve the service and, once sent, may be kept by Anthropic under its terms — this is the main effect on you. If you do not consent, we do not read your chats. These bases will be reviewed by legal counsel before the app is formally released on the App Store.
 
 **Your rights**: You can exercise your rights to access, correct and delete your information with us or with the overseas recipients, as set out in section 8. For questions about cross-border transfers, email hello@go2china.space.
@@ -196,6 +206,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - 记忆、对话、行程：保存到你删除或注销账号；除下面一条所说内测结束的情况外，系统不会因为长期未使用而删除。
 - 内测期（到 2026 年 12 月 31 日）结束后：我们可能删除全部账号及其数据。删除前会在 App 里和官网 go2china.space 发公告通知，至少提前 7 天。
 - 记忆候选：随账号保存，注销账号时删除。
+- 设置资料：保存到你删除对应的项或注销账号；删除一项勾选的需要时，它的同意时间记录一起删除。备份按下面一条滚动保存。
 - 运行日志与诊断：政策目标 90 天。
 - 备份：按对象创建时间滚动保存 30 天；恢复时先重放删除记录，已删除的数据不会因恢复而重新出现。
 - 离线行程：最后一次成功同步起最多 14 天可读，到期停止读取。
@@ -207,6 +218,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - Memories, chats and trips: kept until you delete them or close your account; apart from the end-of-beta case below, we do not delete them for inactivity.
 - After the beta ends (31 December 2026), we may delete all accounts and their data. Before deleting anything we will post a notice in the app and on go2china.space, at least 7 days in advance.
 - Memory suggestions: stored with your account and deleted when you close your account.
+- Your profile: kept until you delete the item or close your account; deleting a ticked need also deletes the record of when you consented to it. Backups roll over as set out below.
 - Operational logs and diagnostics: 90-day policy target.
 - Backups: rolling 30 days from object creation; restores replay deletions first, so deleted data does not come back.
 - Offline trips: readable for up to 14 days after the last successful sync, then reading stops.
@@ -219,7 +231,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 你可以查阅、更正、删除你的信息，撤回同意，注销账号，并要求我们解释本政策。
 
-- 在 App 内：在「我的」里查看、修改和删除记忆，或注销账号。
+- 在 App 内：在「我的」里查看、修改和删除记忆与设置资料，或注销账号。删除勾选的需要，就是撤回对保存那一项的同意。
 - 只用网页聊天的用户：查阅、更正、删除信息或注销账号，请发邮件到 hello@go2china.space。
 - 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼和 DeepSeek 发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 - 撤回「为改进服务阅读对话」的同意（第 3 节）：在 App 设置里撤回（同意入口上线后适用），撤回后从下一次抽取起不再读取你的对话。不需要发邮件；如果不方便在 App 内操作，也可以发邮件到 hello@go2china.space 并说明你的账号（例如邀请码或登录邮箱），我们核对账号后，同样从下一次抽取起不再读取。已经导出的副本里，对照关系导出后就删除了，所以无法再按账号找出你的对话，会按第 7 节到期删除。已经发给 Anthropic 的内容不带账号，我们无法替你按账号找出；你可以按 Anthropic 的隐私政策（网址见第 5 节），直接发邮件到其隐私邮箱（见第 5 节），向 Anthropic 行使查阅、删除等权利；由于这些内容不带你的账号、邮箱或手机号，Anthropic 也可能无法按你的身份找出。
@@ -228,7 +240,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 You can access, correct and delete your information, withdraw consent, close your account, and ask us to explain this policy.
 
-- In the app: under Me, view, edit and delete memories, or close your account.
+- In the app: under Me, view, edit and delete memories and your profile, or close your account. Deleting a ticked need withdraws your consent to saving that item.
 - If you use only web chat: email hello@go2china.space to access, correct or delete your information, or to close your account.
 - Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio or DeepSeek; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 - Withdrawing consent to "Reading chats to improve the service" (section 3): withdraw it in the app's settings (applies once the in-app consent screen launches); we stop reading your chats from the next sample on. You do not need to email us; if you cannot do it in the app, you can also email hello@go2china.space and tell us which account is yours (for example your invite code or sign-in email); once we have checked it, we likewise stop reading your chats from the next sample on. In samples already exported, the link to accounts was deleted at export, so your chats can no longer be picked out by account; those copies are deleted on schedule as set out in section 7. What was already sent to Anthropic carries no account, so we cannot pick it out by account for you; you can exercise your rights to access, deletion and so on directly with Anthropic by emailing privacy@anthropic.com, as described in Anthropic's privacy policy (https://www.anthropic.com/legal/privacy); because the content carries no account, email address or phone number of yours, Anthropic may also be unable to find it by your identity.

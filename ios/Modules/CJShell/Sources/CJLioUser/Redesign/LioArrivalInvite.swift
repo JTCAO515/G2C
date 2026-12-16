@@ -25,6 +25,8 @@ extension LioTheme.Share {
 
 struct LioArrivalInviteEntry: View {
     let language: LioLanguage
+    /// The rebuilt Me's invite page labels the row itself, English over Chinese.
+    var title: (en: String, zh: String)?
 
     var body: some View {
         NavigationLink {
@@ -33,11 +35,15 @@ struct LioArrivalInviteEntry: View {
             // #2683: the same icon well as the other Me rows.
             HStack(spacing: 12) {
                 LioMeRowIcon("envelope")
-                Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)
+                if let title {
+                    LioMeBilingual(language, title.en, title.zh)
+                } else {
+                    Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)
+                }
             }
             .frame(minHeight: 52)
         }
-        .accessibilityIdentifier("lio.me.invite")
+        .accessibilityIdentifier(title == nil ? "lio.me.invite" : "lio.me.invite.card")
     }
 }
 

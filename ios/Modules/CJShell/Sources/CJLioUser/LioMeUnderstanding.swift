@@ -1,0 +1,373 @@
+import Foundation
+import Observation
+
+/// The rebuilt "Me" page with "What Lio knows about you" (#2672), behind `G2CMeUnderstandingEnabled` (off unless the
+/// build says YES). With the flag off, or where the host gives the page nothing to show, Me stays as it was.
+enum LioMeUnderstandingFeature {
+    static let infoKey = "G2CMeUnderstandingEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+
+    static var enabledInBuild: Bool {
+        if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) { return true }
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("--lio-me-understanding-preview")
+        #else
+        return false
+        #endif
+    }
+}
+
+/// The traveller's profile as `b101-me-onboarding-plan.md` §2.2 names its fields. Only what Me shows.
+public struct LioMeProfile: Equatable, Sendable {
+    public var preferredName: String?
+    /// `YYYY-MM`.
+    public var birthYearMonth: String?
+    public var helpWith: [String]
+    public var needs: [String]
+    public var needsOther: String?
+    public var updatedAt: Date?
+
+    public init(preferredName: String? = nil, birthYearMonth: String? = nil, helpWith: [String] = [],
+                needs: [String] = [], needsOther: String? = nil, updatedAt: Date? = nil) {
+        self.preferredName = preferredName
+        self.birthYearMonth = birthYearMonth
+        self.helpWith = helpWith
+        self.needs = needs
+        self.needsOther = needsOther
+        self.updatedAt = updatedAt
+    }
+}
+
+/// Where Me reads and changes the profile. A seam: the host supplies it once `/v4/me/profile` exists; without one
+/// the page shows no profile rows and offers no name editing. Both closures throw when the service did not answer.
+public struct LioMeProfileSource: Sendable {
+    public let load: @MainActor @Sendable () async throws -> LioMeProfile
+    /// Saves the whole profile and returns it as the service kept it.
+    public let save: @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile
+
+    public init(load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
+                save: @escaping @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile) {
+        self.load = load
+        self.save = save
+    }
+}
+
+/// One saved memory as the card shows it. The text is the service's, unchanged.
+public struct LioUnderstandingMemoryItem: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let text: String
+    public let category: String
+    public let recordedAt: Date
+    /// Saved but not used by Lio right now.
+    public let deactivated: Bool
+    /// When it was saved and where it came from, in the memory page's words.
+    public let source: String
+
+    public init(id: String, text: String, category: String, recordedAt: Date, deactivated: Bool, source: String = "") {
+        self.id = id
+        self.source = source
+        self.text = text
+        self.category = category
+        self.recordedAt = recordedAt
+        self.deactivated = deactivated
+    }
+}
+
+public enum LioUnderstandingMemoryState: Equatable, Sendable {
+    case loading
+    case failed
+    /// `complete` is false while the service has more memories than were read.
+    case loaded([LioUnderstandingMemoryItem], complete: Bool)
+
+    public var items: [LioUnderstandingMemoryItem] {
+        if case .loaded(let items, _) = self { return items }
+        return []
+    }
+}
+
+public enum LioUnderstandingClearResult: Equatable, Sendable {
+    case cleared
+    /// Deleting stopped before the end; `remaining` memories were not confirmed as deleted (nil: the count is unknown).
+    case stopped(remaining: Int?)
+}
+
+/// What the card asks of the account's saved memories. The host implements it on the existing memory host, so
+/// reading and deleting go through the same checks as the memory page.
+@MainActor public protocol LioUnderstandingMemoryControlling: AnyObject {
+    var state: LioUnderstandingMemoryState { get }
+    /// Reads the saved memories. Called when the card comes on screen.
+    func appear() async
+    /// Gives up the read. Called when the card leaves the screen or another memory page takes over.
+    func disappear()
+    /// Prepares deleting one memory through the existing confirmation page; false when it cannot be opened now.
+    func prepareDeletion(of id: String) async -> Bool
+    /// Deletes every saved memory, one by one through the existing deletion, stopping at the first unconfirmed one.
+    func clearAll() async -> LioUnderstandingClearResult
+}
+
+/// The words for the fixed profile codes. A code this build does not know is not shown.
+enum LioMeProfileCodes {
+    static func helpWith(_ code: String, _ l: LioLanguage) -> String? {
+        switch code {
+        case "plan_trip": l.text("planning trips", "规划行程")
+        case "translate": l.text("translation", "翻译沟通")
+        case "pay_transport": l.text("payments and transport", "支付与交通")
+        case "food": l.text("food recommendations", "吃喝推荐")
+        case "emergency": l.text("emergency help", "应急求助")
+        default: nil
+        }
+    }
+
+    static func need(_ code: String, _ l: LioLanguage) -> String? {
+        switch code {
+        case "vegetarian": l.text("Vegetarian", "素食")
+        case "halal": l.text("Halal", "清真")
+        case "allergy": l.text("Allergies", "过敏")
+        case "reduced_mobility": l.text("Limited mobility", "行动不便")
+        case "with_children": l.text("Travelling with children", "带小孩")
+        case "with_seniors": l.text("Travelling with older people", "带老人")
+        default: nil
+        }
+    }
+
+    /// Needs about who travels and how; the rest (and the free text) sit under food and health.
+    static let travelNeeds: Set<String> = ["reduced_mobility", "with_children", "with_seniors"]
+}
+
+/// One row of the card. `memoryID` is set for saved memories, `field` for profile rows.
+struct LioUnderstandingRow: Identifiable, Equatable {
+    enum Field: Equatable {
+        case name, birth
+        case helpWith(String)
+        case need(String)
+        case needsOther
+    }
+
+    let id: String
+    let text: String
+    var field: Field?
+    var memoryID: String?
+    var deactivated = false
+    var source: String?
+}
+
+struct LioUnderstandingGroup: Identifiable, Equatable {
+    enum Kind: String {
+        case basics, help, health, travel, preferences
+
+        func titles() -> (en: String, zh: String) {
+            switch self {
+            case .basics: ("Basics", "基本信息")
+            case .help: ("How Lio helps you", "Lio 怎么帮你")
+            case .health: ("Food and health", "饮食与健康需求")
+            case .travel: ("Travel and companions", "出行与同行人")
+            case .preferences: ("Preferences and habits", "偏好与习惯")
+            }
+        }
+    }
+
+    let kind: Kind
+    let rows: [LioUnderstandingRow]
+    var id: String { kind.rawValue }
+}
+
+/// Builds the card from the profile and the saved memories. Pure: nothing is fetched, stored or sent to a model.
+enum LioMeUnderstanding {
+    static func groups(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
+                       language l: LioLanguage) -> [LioUnderstandingGroup] {
+        var basics: [LioUnderstandingRow] = [], help: [LioUnderstandingRow] = []
+        var health: [LioUnderstandingRow] = [], travel: [LioUnderstandingRow] = []
+        if let profile {
+            if let name = nonBlank(profile.preferredName) {
+                basics.append(.init(id: "profile.name", text: l.text("Name: \(name)", "称呼：\(name)"), field: .name))
+            }
+            if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
+                basics.append(.init(id: "profile.birth", text: l.text("Born: \(month)", "出生年月：\(month)"), field: .birth))
+            }
+            for code in profile.helpWith {
+                guard let text = LioMeProfileCodes.helpWith(code, l) else { continue }
+                help.append(.init(id: "profile.help.\(code)", text: capitalizedFirst(text), field: .helpWith(code)))
+            }
+            for code in profile.needs {
+                guard let text = LioMeProfileCodes.need(code, l) else { continue }
+                let row = LioUnderstandingRow(id: "profile.need.\(code)", text: text, field: .need(code))
+                if LioMeProfileCodes.travelNeeds.contains(code) { travel.append(row) } else { health.append(row) }
+            }
+            if let other = nonBlank(profile.needsOther) {
+                health.append(.init(id: "profile.need.other", text: other, field: .needsOther))
+            }
+        }
+        let preferences = memories.map {
+            LioUnderstandingRow(id: "memory.\($0.id)", text: $0.text, memoryID: $0.id, deactivated: $0.deactivated,
+                                source: $0.source.isEmpty ? nil : $0.source)
+        }
+        let all: [(LioUnderstandingGroup.Kind, [LioUnderstandingRow])] = [
+            (.basics, basics), (.help, help), (.health, health), (.travel, travel), (.preferences, preferences),
+        ]
+        return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
+    }
+
+    /// Removes what one profile row stands for. The name is not removable here: it is changed, not deleted.
+    static func removing(_ field: LioUnderstandingRow.Field, from profile: LioMeProfile) -> LioMeProfile {
+        var next = profile
+        switch field {
+        case .name: break
+        case .birth: next.birthYearMonth = nil
+        case .helpWith(let code): next.helpWith.removeAll { $0 == code }
+        case .need(let code): next.needs.removeAll { $0 == code }
+        case .needsOther:
+            next.needs.removeAll { $0 == "other" }
+            next.needsOther = nil
+        }
+        return next
+    }
+
+    /// Three to six sentences from fixed templates, in the order of the groups below them. Deactivated memories are
+    /// left out: Lio is not using them. With nothing known it is a single line that says so.
+    static func narrative(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
+                          language l: LioLanguage) -> [String] {
+        var sentences: [String] = []
+        if let profile {
+            if let name = nonBlank(profile.preferredName) {
+                sentences.append(l.text("Lio calls you \(name).", "Lio 称呼你为 \(name)。"))
+            }
+            if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
+                sentences.append(l.text("You were born in \(month).", "你出生于 \(month)。"))
+            }
+            let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
+            if !help.isEmpty {
+                sentences.append(l.text("You’d like Lio’s help with \(joined(help, l)).", "你希望 Lio 帮你\(joined(help, l))。"))
+            }
+            var wishes = profile.needs.compactMap { LioMeProfileCodes.need($0, l) }
+            if let other = nonBlank(profile.needsOther) { wishes.append(other) }
+            if !wishes.isEmpty {
+                sentences.append(l.text("You asked Lio to keep in mind: \(joined(wishes, l)).", "你请 Lio 留意：\(joined(wishes, l))。"))
+            }
+        }
+        let used = memories.filter { !$0.deactivated }
+        var categories: [String] = []
+        for item in used where !categories.contains(item.category) { categories.append(item.category) }
+        guard !(sentences.isEmpty && used.isEmpty) else {
+            return [l.text("Lio doesn’t know anything about you yet. Tell Lio what you like when you chat.",
+                           "Lio 还不了解你。聊天时告诉 Lio 你喜欢什么。")]
+        }
+        if !used.isEmpty {
+            sentences.append(used.count == 1
+                ? l.text("You’ve asked Lio to remember one thing.", "你让 Lio 记住了 1 件事。")
+                : l.text("You’ve asked Lio to remember \(used.count) things.", "你让 Lio 记住了 \(used.count) 件事。"))
+        }
+        let closing = l.text("You can change or delete any of it below.", "下面每一条你都可以修改或删除。")
+        for category in categories where sentences.count < 5 {
+            guard let first = used.first(where: { $0.category == category }) else { continue }
+            let text = trimmedSentence(first.text)
+            sentences.append(l.text("\(category): “\(text)”.", "\(category)：「\(text)」。"))
+        }
+        if sentences.count < 2 {
+            sentences.append(l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
+        }
+        sentences.append(closing)
+        return Array(sentences.prefix(6))
+    }
+
+    /// The newest change among the profile and the memories, or nil when neither has a time.
+    static func updatedAt(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem]) -> Date? {
+        (memories.map(\.recordedAt) + [profile?.updatedAt].compactMap { $0 }).max()
+    }
+
+    /// `2026-12-15 14:32`, in the device's time zone.
+    static func timestamp(_ date: Date, timeZone: TimeZone = .current) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = timeZone
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        return formatter.string(from: date)
+    }
+
+    static func birthComponents(_ value: String) -> (year: Int, month: Int)? {
+        let parts = value.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 2, parts[0].count == 4, parts[1].count == 2,
+              let year = Int(parts[0]), let month = Int(parts[1]), (1...12).contains(month) else { return nil }
+        return (year, month)
+    }
+
+    static func birthText(_ value: String, _ l: LioLanguage) -> String? {
+        guard let (year, month) = birthComponents(value) else { return nil }
+        if l == .chinese { return "\(year) 年 \(month) 月" }
+        let names = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                     "October", "November", "December"]
+        return "\(names[month - 1]) \(year)"
+    }
+
+    static let nameLimit = 30
+
+    /// A name the profile accepts: 1–30 characters after trimming, on one line.
+    static func validName(_ text: String) -> String? {
+        let name = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (1...nameLimit).contains(name.unicodeScalars.count),
+              name.rangeOfCharacter(from: .newlines) == nil else { return nil }
+        return name
+    }
+
+    private static func nonBlank(_ text: String?) -> String? {
+        guard let value = text?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
+        return value
+    }
+
+    private static func capitalizedFirst(_ text: String) -> String {
+        text.prefix(1).uppercased() + text.dropFirst()
+    }
+
+    private static func trimmedSentence(_ text: String) -> String {
+        var value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        while let last = value.last, ".。!！".contains(last) { value.removeLast() }
+        return value.replacingOccurrences(of: "\n", with: " ")
+    }
+
+    private static func joined(_ words: [String], _ l: LioLanguage) -> String {
+        guard l == .english else { return words.joined(separator: "、") }
+        guard words.count > 1, let last = words.last else { return words.first ?? "" }
+        return words.dropLast().joined(separator: ", ") + " and " + last
+    }
+}
+
+/// What the profile rows show and change. Reads once per appearance; a failed read leaves what was last shown.
+@MainActor @Observable final class LioMeProfileModel {
+    private(set) var profile: LioMeProfile?
+    private(set) var saving = false
+    private(set) var failed = false
+    @ObservationIgnored private var source: LioMeProfileSource?
+    @ObservationIgnored private var revision = 0
+
+    var editable: Bool { source != nil && profile != nil }
+
+    func load(_ source: LioMeProfileSource?) async {
+        self.source = source
+        guard let source else { profile = nil; return }
+        revision += 1
+        let started = revision
+        do {
+            let value = try await source.load()
+            guard started == revision, !Task.isCancelled else { return }
+            profile = value
+        } catch {}
+    }
+
+    /// Applies one change. Nothing changes on screen until the service has answered.
+    @discardableResult func change(_ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
+        guard let source, let current = profile, !saving else { return false }
+        saving = true
+        failed = false
+        revision += 1
+        defer { saving = false }
+        do {
+            profile = try await source.save(edit(current))
+            return true
+        } catch {
+            failed = true
+            return false
+        }
+    }
+
+    func clearFailure() { failed = false }
+}

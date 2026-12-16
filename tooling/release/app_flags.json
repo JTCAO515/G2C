@@ -153,6 +153,7 @@
     { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" },
     { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" },
     { "setting": "G2C_OFFLINE_MODE_ENABLED", "plist": "G2COfflineModeEnabled" },
+    { "setting": "G2C_ME_UNDERSTANDING_ENABLED", "plist": "G2CMeUnderstandingEnabled" },
     { "setting": "G2C_ONBOARDING_PROFILE_ENABLED", "plist": "G2COnboardingProfileEnabled" }
   ],
   "release": {
@@ -207,6 +208,7 @@
       "G2C_FORMAL_SIGNIN_ENABLED",
       "G2C_SIGN_IN_A_ENABLED",
       "G2C_OFFLINE_MODE_ENABLED",
+      "G2C_ME_UNDERSTANDING_ENABLED",
       "G2C_ONBOARDING_PROFILE_ENABLED"
     ]
   }

@@ -61,6 +61,11 @@ struct DemoBetaRootView: View {
                     }
                     Button(shell.language.text("Sign out", "退出登录"), action: signOut)
                 }
+                // #2672: the rebuilt Me page arranges these same rows; it shows behind G2CMeUnderstandingEnabled.
+                .lioMePages(memory: trip.typedMemory?.host, language: shell.language,
+                            deletion: AnyView(LioAccountDeletion(shell: shell, root: root)), signOut: signOut,
+                            general: { LioMenuSettings(shell: shell, part: .general) },
+                            about: { LioMenuSettings(shell: shell, part: .about) })
                 .lioCanvasSession(root: trip.messages.lioMessageDirectory, home: trip.messages.lioTripHomeStore,
                                   plans: trip.messages.lioSavedPlans, isCurrent: {
                     guard case .signedIn = root.accounts.state else { return false }

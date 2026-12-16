@@ -88,6 +88,7 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 # default (off). Each module validates its own value when it reads it. A rollback target must already
 # know a key before Hong Kong writes it (deploy roster rule), so these ship before any switch is set.
 LIO_SWITCHES=frozenset({
+    'CJ_LIO_INTAKE_DEDUPE',  # #3317: worker.env only, off unless '1'
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_GUARD',
