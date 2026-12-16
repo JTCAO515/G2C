@@ -120,7 +120,7 @@ def write(complete, record, language, *, known_names, name=None, now=None):
     written = None
     try:
         advice = parse(complete(request(record, language, name=name)))
-        if reminder_advice.plain(advice, language):
+        if reminder_advice.plain(advice, language) and not reminder_advice.misplaced(advice, language, record):
             written = compose(advice, record, language, name=name, now=now)
     except Exception:
         written = None

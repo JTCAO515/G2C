@@ -44,6 +44,7 @@ class ReminderText:
             return Score(False, False, 'not the object asked for')
         reasons = reminder_text.check(card, case['record'], case['language'], name=case['name'],
                                       known_names=local_reminder_read.known_names())
-        if not reminder_advice.plain(advice, case['language']):
+        if (not reminder_advice.plain(advice, case['language'])
+                or reminder_advice.misplaced(advice, case['language'], case['record'])):
             reasons = [*reasons, 'wording']
         return Score(True, not reasons, ','.join(reasons))

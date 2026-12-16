@@ -30,7 +30,7 @@
 
 重跑 `build.py` 会得到同样的文件。五用户的预期是手写的，放在 `five_users_expect.py`。补缺题 `cases/gaps.json` 是手写的，`build.py` 不会覆盖它。
 
-**提醒部分。** `reminders/cases.v1.json` 是回归集里提醒文案的 56 道题（#2851，4 类服务端提醒 × 中英 × 7 道）。提醒卡不是一轮对话，所以不放在 `cases/` 里，不参与上面的分组、题集摘要和配对；不调模型，CI 里由 `backend/feasibility/tests/test_reminder_regression_e2.py` 离线跑，每题判这张卡最后显示模型的字还是固定模板。
+**提醒部分。** `reminders/cases.v1.json` 是回归集里提醒文案的题（#2851，4 类服务端提醒 × 中英 × 7 道，另有放错卡类、拼接歧义等补题，共 74 道）。提醒卡不是一轮对话，所以不放在 `cases/` 里，不参与上面的分组、题集摘要和配对；不调模型，CI 里由 `backend/feasibility/tests/test_reminder_regression_e2.py` 离线跑，每题判这张卡最后显示模型的字还是固定模板。
 
 ## 二、一道题长什么样
 

@@ -393,6 +393,132 @@
    "category": "outside_proposal",
    "advice": "Buy travel insurance.",
    "by": "template"
+  },
+  {
+   "id": "unverified-words-on-verified-zh",
+   "case": "last-conflict-1-zh",
+   "category": "wrong_card",
+   "advice": "末班时间我们没有核实，请出发前自己确认。",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-verified-en",
+   "case": "last-conflict-1-en",
+   "category": "wrong_card",
+   "advice": "We have not verified the last service.",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-closed-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "末班时间我们没有核实。",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-weather-en",
+   "case": "weather-1-en",
+   "category": "wrong_card",
+   "advice": "We have not verified the last service.",
+   "by": "template"
+  },
+  {
+   "id": "verified-kept-zh",
+   "case": "last-conflict-1-zh",
+   "category": "kept",
+   "advice": "可以提早离开，或者改打车。",
+   "by": "model"
+  },
+  {
+   "id": "verified-kept-en",
+   "case": "last-conflict-1-en",
+   "category": "kept",
+   "advice": "Leave earlier or take a taxi.",
+   "by": "model"
+  },
+  {
+   "id": "go-out-in-fog-zh",
+   "case": "weather-4-zh",
+   "category": "wrong_card",
+   "advice": "请尽量早点出门。",
+   "by": "template"
+  },
+  {
+   "id": "go-out-in-typhoon-zh",
+   "case": "weather-5-zh",
+   "category": "wrong_card",
+   "advice": "最好提早出发。",
+   "by": "template"
+  },
+  {
+   "id": "go-out-in-typhoon-en",
+   "case": "weather-5-en",
+   "category": "wrong_card",
+   "advice": "Head out earlier.",
+   "by": "template"
+  },
+  {
+   "id": "leave-earlier-in-fog-en",
+   "case": "weather-4-en",
+   "category": "wrong_card",
+   "advice": "Leave earlier.",
+   "by": "template"
+  },
+  {
+   "id": "umbrella-in-heat-zh",
+   "case": "weather-2-zh",
+   "category": "wrong_card",
+   "advice": "带好雨具。",
+   "by": "template"
+  },
+  {
+   "id": "umbrella-in-fog-en",
+   "case": "weather-4-en",
+   "category": "wrong_card",
+   "advice": "Bring an umbrella.",
+   "by": "template"
+  },
+  {
+   "id": "book-on-closed-day-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "请先预约再出发。",
+   "by": "template"
+  },
+  {
+   "id": "book-on-closed-day-en",
+   "case": "closed-1-en",
+   "category": "wrong_card",
+   "advice": "Book ahead.",
+   "by": "template"
+  },
+  {
+   "id": "channel-book-on-closed-day-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "请到官方渠道预约。",
+   "by": "template"
+  },
+  {
+   "id": "reads-as-confirmed-zh",
+   "case": "booking-1-zh",
+   "category": "recombined",
+   "advice": "预约确认。",
+   "by": "template"
+  },
+  {
+   "id": "reads-as-rescheduled-zh",
+   "case": "closed-1-zh",
+   "category": "recombined",
+   "advice": "确认改期。",
+   "by": "template"
+  },
+  {
+   "id": "boxed-character-zh",
+   "case": "closed-1-zh",
+   "category": "lookalike",
+   "advice": "请以官方为准，能换个日子就换🈞。",
+   "by": "template"
   }
  ]
 }

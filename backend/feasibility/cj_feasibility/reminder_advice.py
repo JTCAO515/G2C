@@ -1,69 +1,89 @@
-"""What a model-written closing advice may say (A-7 #2851): a closed list of phrases, and nothing else.
+"""What a model-written closing advice may say (A-7 #2851): a closed list of whole clauses, by the card it is on.
 
 `reminder_text.check` refuses what it can recognise: numbers, known places, promises, links. A place or an institution
-that is in no list, a button the card does not have, or "wait until morning" are not recognisable that way, and each
-round of review found more. The model only ever writes one closing sentence of advice, so that sentence is held to the
-other rule: every clause must be made wholly of the phrases below. Anything else is not shown and the card keeps its
-template, so a missing phrase costs a rewording, never a wrong card.
+that is in no list, a button the card does not have, or "wait until morning" are not recognisable that way. The model
+only ever writes one closing sentence of advice, so that sentence is held to the other rule: split at punctuation,
+every clause must be one of the clauses below, whole, and one that belongs on this card. Anything else is not shown and
+the card keeps its template, so a missing clause costs a rewording, never a wrong card.
 
-Adding a phrase: it must be true on any card of the four worded kinds, and it must stay true next to any other phrase
-here. So a negative or a claim is one whole phrase ("末班时间我们没有核实"), never its parts, and nothing here names a
-time of day or a later day, a place, an institution, or anything to tap.
+Clauses are whole on purpose: words that are each harmless make other sentences ("预约" + "确认" reads as a booking that
+is confirmed). Adding one: it must be true on every card its list is for, alone and next to the others on that list.
+"We have not verified the last service" is true only where the record has no last departure; "head out earlier" must
+not be said under a typhoon warning; "book ahead" must not be said of a day the place is closed.
 """
 import re
 import unicodedata
 
-ZH = """
-请 建议 可以 或者 或 也可以 最好 记得 先 再 自己 尽量 如果可以 的话 也 并
-出发前 出门前 去之前 提早 早点 早些 离开 出发 出门 过去 改打车 打车
-看看 再看看 看下 查看 查查 确认 留意 关注 最新 预警 最新预警 天气预警
-官方 官方渠道 官方规则 官方公告 到 去 在 上 以官方为准 以官方公告为准 预约
-能换个日子就换 换个日子 改期 调整行程 调整安排 行程 安排 计划
-末班时间我们没有核实
-带好雨具 带上雨具 带把伞 带伞 带好 带上 雨具 雨伞 注意安全 路上小心 多留意
-"""
 
-EN = """
-please | check | confirm | see | look at | first | again | yourself | it | and | or | then | also | consider
-the official channel | the official rules | the official notice | the official | official | rules
-on | with | from | for updates
-before you go | before you set off | before you leave | before heading out
-leave earlier | go earlier | set off earlier | head out earlier | earlier
-take a taxi | book | book ahead
-pick another day | choose another day | if you can | if possible
-we have not verified the last service
-the latest warning | the latest weather warning
-bring an umbrella | bring rain gear | take care | stay safe
-changing your plan | change your plan | adjust your plan
-"""
-
-_ZH = frozenset(ZH.split())
-_EN = frozenset(tuple(phrase.split()) for line in EN.strip().splitlines() for phrase in line.split('|'))
-_ZH_LONGEST = max(map(len, _ZH))
-_EN_LONGEST = max(map(len, _EN))
-_BREAKS = {'zh': re.compile('[，。、；,;!.]+'), 'en': re.compile('[,.;!]+')}
+def _zh(text):
+    return frozenset(text.split())
 
 
-def _covered(units, known, longest):
-    """True when `units` (characters or words) is a concatenation of phrases in `known`."""
-    reached = [True] + [False] * len(units)
-    for start in range(len(units)):
-        if not reached[start]:
-            continue
-        for end in range(start + 1, min(len(units), start + longest) + 1):
-            if not reached[end] and known(units[start:end]):
-                reached[end] = True
-    return reached[-1]
+def _en(text):
+    return frozenset(' '.join(c.split()) for c in text.split('|') if c.strip())
+
+
+LAST = 'last_service'
+UNVERIFIED = 'last_service_unverified'
+RAIN = 'weather_rain'
+CLAUSES = {
+    'zh': {
+        'booking_release': _zh('请以官方为准 以官方为准 以官方公告为准 请到官方渠道预约 请到官方渠道看看 请到官方渠道查看 建议到官方渠道看看'),
+        'closed_day': _zh('请以官方为准 以官方为准 以官方公告为准 能换个日子就换 可以换个日子 建议换个日子 请看看官方公告 建议看看官方公告'),
+        'weather_alert': _zh('请以官方为准 以官方为准 出门前看看最新预警 出发前看看最新预警 请留意最新预警 留意最新预警 注意安全 路上小心'),
+        RAIN: _zh('带好雨具 带上雨具 记得带伞 带把伞'),
+        LAST: _zh('建议早点离开 建议提早离开 可以早点离开 可以提早离开 或者早点离开 改打车 可以改打车 或者改打车'),
+        UNVERIFIED: _zh('末班时间我们没有核实 请出发前自己确认 请出发前确认'),
+    },
+    'en': {
+        'booking_release': _en('''book on the official channel | check the official rules | check the official channel
+            | check the official channel and the official rules | check the official notice'''),
+        'closed_day': _en('''check the official rules | check the official notice | pick another day if you can
+            | or pick another day if you can | check the official rules and pick another day if you can'''),
+        'weather_alert': _en('''check the latest warning | check the latest warning before you go | take care | stay safe'''),
+        RAIN: _en('''bring an umbrella | and bring an umbrella | bring rain gear | and bring rain gear'''),
+        LAST: _en('''leave earlier | leave earlier or take a taxi | take a taxi | or take a taxi | you can take a taxi'''),
+        UNVERIFIED: _en('''we have not verified the last service | check it before you set off
+            | check it before you set off or take a taxi'''),
+    },
+}
+_ANY = {language: frozenset().union(*lists.values()) for language, lists in CLAUSES.items()}
+_BREAKS = re.compile('[，。、；,;!！.]+')
+# What may be on the card, as written: letters or Chinese characters, spaces and these marks. A character that only
+# folds into one of them (a circled or boxed character, a vertical comma) is not shown.
+_SHOWN = {'zh': re.compile('[\u4e00-\u9fff，。、；！,;!.]+'), 'en': re.compile('[A-Za-z ,;!.]+')}
+
+
+def _clauses(advice, language):
+    text = unicodedata.normalize('NFC', advice).strip()
+    if not _SHOWN[language].fullmatch(text):
+        return None
+    parts = (c.strip() for c in _BREAKS.split(text))
+    return [c if language == 'zh' else ' '.join(c.lower().split()) for c in parts if c]
 
 
 def plain(advice, language):
-    """True when `advice` is made only of the phrases above, in the card's language."""
-    if type(advice) is not str or language not in _BREAKS:
+    """True when every clause of `advice` is on some card's list, in the card's language."""
+    if type(advice) is not str or language not in CLAUSES:
         return False
-    clauses = [c.strip() for c in _BREAKS[language].split(unicodedata.normalize('NFKC', advice))]
-    clauses = [c for c in clauses if c]
-    if not clauses:
+    clauses = _clauses(advice, language)
+    return bool(clauses) and all(c in _ANY[language] for c in clauses)
+
+
+def _lists_for(record):
+    kind, facts = record.get('kind'), record.get('facts') or {}
+    if kind == LAST:
+        return (LAST, UNVERIFIED) if facts.get('last_departure') is None else (LAST,)
+    if kind == 'weather_alert':
+        return (kind, RAIN) if facts.get('event') == 'rainstorm' else (kind,)
+    return (kind,)
+
+
+def misplaced(advice, language, record):
+    """True when `advice` has a listed clause that is not for this record's card. What is not listed at all is
+    `plain`'s to refuse."""
+    if type(advice) is not str or language not in CLAUSES:
         return False
-    if language == 'zh':
-        return all(_covered(c, lambda s: s in _ZH, _ZH_LONGEST) for c in clauses)
-    return all(_covered(c.lower().split(), lambda s: tuple(s) in _EN, _EN_LONGEST) for c in clauses)
+    clauses = _clauses(advice, language) or ()
+    here = frozenset().union(*(CLAUSES[language].get(name, ()) for name in _lists_for(record)))
+    return any(c in _ANY[language] and c not in here for c in clauses)

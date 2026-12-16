@@ -59,3 +59,20 @@ def test_the_closed_phrase_list_is_what_stops_what_the_older_check_lets_through(
 ])
 def test_part_of_a_phrase_a_dropped_negative_or_one_bad_clause_is_not_plain(advice, language):
     assert not reminder_advice.plain(advice, language)
+
+
+def test_the_eval_call_point_refuses_what_production_would_not_show():
+    from eval.callsites.reminder_text import ReminderText
+    for q in QUESTIONS:
+        score = ReminderText().score(CARDS[q['case']], json.dumps({'advice': q['advice']}, ensure_ascii=False))
+        assert (score.format_ok and score.correct) == (q['by'] == rt.MODEL), q['id']
+
+
+@pytest.mark.parametrize('case_id', sorted(CARDS))
+def test_no_listed_clause_is_shown_on_a_card_it_is_not_for(case_id):
+    card = CARDS[case_id]
+    language = card['language']
+    here = frozenset().union(*(reminder_advice.CLAUSES[language].get(n, ()) for n in reminder_advice._lists_for(card['record'])))
+    for clause in sorted(frozenset().union(*reminder_advice.CLAUSES[language].values()) - here):
+        _, fixed, got = _run({'case': case_id}, clause)
+        assert got == (fixed, rt.TEMPLATE), clause
