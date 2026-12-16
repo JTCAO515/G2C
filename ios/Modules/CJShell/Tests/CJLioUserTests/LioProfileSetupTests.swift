@@ -163,6 +163,14 @@ final class LioProfileSetupTests: XCTestCase {
                        "Ticking one means you agree to Lio saving it. You can view, change and delete these in Me. They can reveal your health, your beliefs or who you travel with. Nothing unticked is saved.")
     }
 
+    /// Lio does not read the profile, so the screen says so and sends urgent things to the chat.
+    func testTheScreenSaysLioDoesNotUseTheseInItsAnswers() {
+        XCTAssertEqual(LioProfileSetupCopy.notUsedInAnswersChinese,
+                       "这些只保存在你的账号里，Lio 回答时不会用到。过敏、饮食禁忌等要紧的事，请在对话里直接告诉 Lio。")
+        XCTAssertEqual(LioProfileSetupCopy.notUsedInAnswersEnglish,
+                       "These are only saved in your account. Lio doesn’t use them when answering. For anything important, like allergies or foods you can’t eat, tell Lio directly in the chat.")
+    }
+
     /// Privacy policy 1.7: the answers are stored and shown, so no step says they shape suggestions.
     func testNoStepSaysTheAnswersAreUsedForRecommendations() {
         for text in [LioProfileSetupCopy.birthReasonEnglish, LioProfileSetupCopy.birthReasonChinese,
