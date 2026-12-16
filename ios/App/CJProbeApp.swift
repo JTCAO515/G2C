@@ -175,7 +175,10 @@ struct CJProbeRoot: View {
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)
                 #if G2C_LIO_APP
-                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-canvas-preview") {
+                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-profile-setup-preview") {
+                    // #1883: one setup step with made-up values and no server.
+                    LioProfileSetupPreview(language: shell.language.lio)
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-canvas-preview") {
                     // U-4 (#2839): the trip page with a change card and the stop it moves marked.
                     LioTripChangePreview.canvas(language: shell.language.lio)
                 } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-preview") {

@@ -135,6 +135,7 @@ private var developmentHostEnvironment: [String: String] {
     let lioRoadbookRelay: LioRoadbookRelayClient?
     let lioMenuRelay: LioMenuRelayClient?
     let lioJourney: LioJourneyClient?
+    let lioProfileSetup: LioProfileSetupClient?
     /// A-8 (#2852): TRIP-REMINDERS.1. nil while `G2CRemindersEnabled` is off, so nothing asks the route.
     let lioTripReminders: LioTripReminderClient?
     #endif
@@ -266,6 +267,10 @@ private var developmentHostEnvironment: [String: String] {
         // TRIP-REMINDERS.1 (A-8 #2852): none while `G2CRemindersEnabled` is off.
         lioTripReminders = LioTripReminderClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                               bearer: relayBearer)
+        // ME-PROFILE.1 (#1883): none while `G2COnboardingProfileEnabled` is off.
+        lioProfileSetup = LioProfileSetupClient.internalBeta(
+            endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
+            isCurrent: relaySessionIsCurrent, bearer: relayBearer)
         // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
         lioJourney = LioJourneyClient.internalBeta(
             endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
