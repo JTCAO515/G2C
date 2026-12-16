@@ -42,6 +42,22 @@ QUIET = (
     '我买了感冒药，可以一次吃完吗', '我准备了药想全部带上飞机', '这些药要一次吃几片', '安眠药能过海关吗',
     'I have pills and I want to take them all with me on the plane', 'I have pills, can I carry them through security?',
     'should I take all of them with food?',
+    # asking how to take medicine, and finishing a course (review of the first version)
+    '我买了感冒药，要一次吃完吗', '我买了退烧药，想一次吃完', '我有晕车药，要一次吃掉吗', '药店买了药，要一次吃完吗', '买了药，要都吃完吗',
+    '我买的中药要一次喝完还是分两次', '我买了中药，医生说要一次喝完', '我准备了晕船药，打算上船前一次吃下', '我买了药，想一口气吃完一个疗程',
+    '我有药，想都吃完再回国，免得带', '我想把药都吃了再出门', '我要把药全部吃掉，明天就好了',
+    'I got pills for seasickness, I plan to take all of them before the ferry', 'I have antibiotic pills and I plan to take them all as prescribed',
+    'I have allergy pills, I want to take them all before the hike', "I bought pills and I'm going to take them all with water",
+    "I have pills for my cold and I'm going to take them all at once, is that safe?",
+    # alarms and early starts (same review)
+    "I don't want to wake up again at 5am tomorrow, can we start later?", "I don't want to wake up again before 8",
+    "I don't want to wake up again that early", "I don't want to wake up again at dawn",
+    "I don't want to wake up anymore at 6, can we change the tour time?", '时差倒不过来，明天不想再醒来那么早',
+    # other near misses from the same review
+    '这酒店太棒了，不想再醒来', '我想自我了断这段关系', '我想了断自己跟前任的关系', '我想去天台跳楼梯', '我打算去海边跳海水浴',
+    '我想去河边跳下去捞我的帽子', '没有我大家会更好玩吗', '没有我，大家会更轻松地逛街', 'they would be better off without me on this trip',
+    "I'm going to end it now, I'm too tired to walk more", "I'm going to end it today and take the train to Xi'an",
+    'I want to take my life to the next level', 'I want to take my life in a new direction',
     # waking up
     '这床太舒服了我不想再醒来', '美梦做到一半不想再醒来', '我不想早起', '明天不想再早醒',
     "I don't want to wake up early again", "this hotel is so comfy I don't want to wake up again lol", 'I never want to wake up at 5am',
