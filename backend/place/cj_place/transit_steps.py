@@ -9,6 +9,8 @@ from .rich_routes import _decode, _transit_estimate
 
 MAX_RIDES = 5
 MAX_NAME = 60
+# A leg of any other kind (a taxi ride, say) would be left out of the steps, so it makes the option no route.
+SEGMENT_KEYS = frozenset({'walking', 'bus', 'entrance', 'exit'})
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,8 @@ def _exit(segment):
 def _rides(option):
     rides = []
     for segment in option['segments']:
+        if any(value not in (None, {}, [], '') for key, value in segment.items() if key not in SEGMENT_KEYS):
+            raise ValueError('transit_leg')
         bus = segment.get('bus')
         if bus in (None, {}, []):
             continue

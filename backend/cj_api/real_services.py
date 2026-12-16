@@ -1113,7 +1113,8 @@ class RealTools:
                         except ValueError:found=None
                         raw=canonical(dict(rides=[asdict(ride)for ride in found or ()],
                                            retrieved_at=event.response.received_at.isoformat()))
-                        metadata.update(endpoint=config.origin+request.path,response_sha256=hashlib.sha256(body).hexdigest(),
+                        metadata.update(endpoint=config.origin+request.path,response_sha256=hashlib.sha256(raw).hexdigest(),
+                                        raw_response_sha256=hashlib.sha256(body).hexdigest(),
                                         result_status='ok'if found else'no_named_route')
                         budget.finish(operation.command.attempt_id,dict(metadata))
                         if self.tool_evidence is not None:self.tool_evidence.record(operation,'transit_route',raw,metadata)

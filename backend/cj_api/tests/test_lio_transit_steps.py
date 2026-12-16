@@ -1,5 +1,6 @@
 """#2836 box 4: transit_route behind CJ_LIO_HARNESS_TRANSIT_STEPS and the `steps` card built from its result. Offline."""
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from types import SimpleNamespace
@@ -60,6 +61,14 @@ class Parse(unittest.TestCase):
     def test_the_next_complete_option_is_taken(self):
         found = transit_steps.rides(request(), body([ride_segment(line='')], [ride_segment(line='地铁1号线')]))
         self.assertEqual(found[0].line, '地铁1号线')
+
+    def test_a_leg_of_another_kind_is_no_route(self):
+        for leg in (dict(taxi=dict(distance='3000')), dict(ferry=['x'])):
+            self.assertIsNone(transit_steps.rides(request(), body([dict(ride_segment(), **leg)])), leg)
+
+    def test_empty_legs_of_another_kind_are_ignored(self):
+        segment = dict(ride_segment(), taxi=[], railway={})
+        self.assertIsNotNone(transit_steps.rides(request(), body([segment])))
 
     def test_no_options_is_no_route(self):
         self.assertIsNone(transit_steps.rides(request(), body()))
@@ -175,7 +184,8 @@ class Registered(unittest.TestCase):
         tool.services = SimpleNamespace(require_scope=lambda scope: None, amap_key='unused',
                                         model=SimpleNamespace(authorization=budget))
         tool._require_national = lambda scope: None
-        tool.tool_evidence = None
+        tool.tool_evidence = SimpleNamespace(record=lambda operation, name, raw, metadata: self.recorded.append((raw, dict(metadata))))
+        self.recorded = []
 
         def events(config, prepared, credentials, *, before_send, defer_write):
             yield SimpleNamespace(state='received', response=SimpleNamespace(
@@ -201,6 +211,13 @@ class Registered(unittest.TestCase):
         output, ledger = self.invoke(b'{"status":"0"}')
         self.assertEqual(output['rides'], [])
         self.assertEqual(ledger[-1][1]['result_status'], 'no_named_route')
+
+    def test_the_evidence_hash_is_of_what_is_stored(self):
+        payload = body([ride_segment()])
+        self.invoke(payload)
+        (raw, metadata), = self.recorded
+        self.assertEqual(metadata['response_sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(metadata['raw_response_sha256'], hashlib.sha256(payload).hexdigest())
 
     def test_no_city_or_another_city_is_refused(self):
         with self.assertRaises(ProviderUnknown):
