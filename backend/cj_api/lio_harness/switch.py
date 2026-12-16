@@ -29,6 +29,10 @@ TRIP_READ = 'CJ_LIO_HARNESS_TRIP_READ'
 # #2644: the first message about travel gives the account its journey (origin auto, no Trip in it). A write to the journey
 # tables; nothing of a Trip is saved by it. Off, no such row is made by chat.
 TRIP_ENSURE = 'CJ_LIO_HARNESS_TRIP_ENSURE'
+# #2644: a message that changes a saved trip stays on the new chain and its model gets `edit_trip`, which only makes a
+# proposal the traveler confirms in the App. Needs TRIP_READ as well: the model names items by the handles of section 4.
+# Off, the route, the tool list and every request are what they were.
+TRIP_EDIT = 'CJ_LIO_HARNESS_TRIP_EDIT'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -77,6 +81,10 @@ def trip_read_enabled(*, environ=None):
 
 def trip_ensure_enabled(*, environ=None):
     return _on(TRIP_ENSURE, environ)
+
+
+def trip_edit_enabled(*, environ=None):
+    return _on(TRIP_EDIT, environ) and _on(TRIP_READ, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

@@ -1,0 +1,286 @@
+"""#2644: edit_trip on the new chain. Off, the route, the tool list, the prompt and the request are byte for byte what they
+were; on, only a change to a saved trip that the safety gate found nothing in reaches the tool."""
+from dataclasses import replace
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+
+from cj_agent.provider import DashScopeConfig, M4_BASE, M4_MODEL, M4_NATIVE_TURN_BUFFERED, MeteredDashScopeProvider
+from cj_api import lio_harness_host as host
+from cj_api import lio_harness_trip as trip
+from cj_api.composition import CompositionUnavailable
+from cj_api.lio_harness import TurnRequest, TurnState, loop, prompt, tools
+from cj_api.lio_harness.data import Gate, Stretch, ToolCall, TripFile, WriteStatus
+from cj_api.lio_harness.intents import BY_KEY, EDIT_TRIP, INTENTS, TRIP_EDIT, editable
+from cj_api.lio_harness.ports import Ports
+from cj_api.lio_harness.router import route_intent
+from cj_api.lio_harness.switch import TRIP_EDIT as SWITCH, TRIP_READ, trip_edit_enabled
+from cj_api.real_services import NATIONAL_TOOLS, ModelInput, RealServices, RealTools
+from cj_trip.journey_tool import EDIT_TRIP_TOOL
+from cj_usage.authorization_budget import canonical
+from cj_usage.metered_exit import BudgetUnknown
+
+from test_lio_harness_host import DAY, SCOPE, SUBJECT, Worker, bound
+
+T = datetime(2026, 12, 16, tzinfo=timezone.utc)
+SAVED = TurnState(trip=TripFile(('行程：北京，共 3 天，日期未定，第 2 版。', '第 1 天', '- d1.1 09:00 长城'), (), '2'),
+                  stretch=Stretch('m1', T, 0))
+CHANGES = ('把长城挪到第三天', '第2天换成颐和园', 'Move the Great Wall to day 3', 'Change my itinerary: swap day 1 for day 2')
+
+
+def ask(text):
+    return TurnRequest('run-1', SCOPE, 'message-1', text, 'zh', DAY)
+
+
+def routed(text, state=SAVED, gate=Gate(), hook=editable):
+    return route_intent(ask(text), state, gate, trip_edit=hook)
+
+
+class Switch(unittest.TestCase):
+    def test_needs_both_switches_exactly(self):
+        self.assertFalse(trip_edit_enabled(environ={}))
+        self.assertFalse(trip_edit_enabled(environ={SWITCH: '1'}))
+        self.assertFalse(trip_edit_enabled(environ={TRIP_READ: '1'}))
+        self.assertFalse(trip_edit_enabled(environ={SWITCH: 'on', TRIP_READ: '1'}))
+        self.assertTrue(trip_edit_enabled(environ={SWITCH: '1', TRIP_READ: '1'}))
+
+
+class OffIsByteForByte(unittest.TestCase):
+    def test_the_system_prompt(self):
+        self.assertEqual(prompt.PROMPT_VERSION, 'lio-system.1')
+        self.assertEqual(hashlib.sha256(prompt.SYSTEM_PROMPT.encode()).hexdigest(), SYSTEM_PROMPT_SHA256)
+
+    def test_the_tool_list(self):
+        definitions = host.WorkerTools(SimpleNamespace(), None, False).definitions()
+        self.assertEqual(canonical(list(definitions)), canonical(list(tools.TOOLS)))
+        self.assertNotIn(EDIT_TRIP, tools.NAMES + tools.OPTIONAL_NAMES)
+
+    def test_the_route(self):
+        for text in CHANGES:
+            for state in (TurnState(), SAVED):
+                route = route_intent(ask(text), state, Gate())
+                self.assertEqual((route.intent, route.by), (BY_KEY['trip_plan'], 'rule'), text)
+
+    def test_the_intent_table_has_no_new_row(self):
+        self.assertNotIn(TRIP_EDIT, INTENTS)
+        self.assertNotIn(TRIP_EDIT.key, BY_KEY)
+        self.assertFalse(any(EDIT_TRIP in row.tools for row in INTENTS))
+
+    def test_a_port_set_without_the_hook_offers_nothing(self):
+        self.assertIsNone(Ports(state=None, model=None, tools=None).trip_edit)
+
+    def test_a_call_of_the_name_gets_the_answer_it_always_got(self):
+        for row in INTENTS:
+            route = SimpleNamespace(intent=row)
+            listed = tuple(name for name in row.tools if name not in tools.OPTIONAL_NAMES)
+            self.assertEqual(loop.gated(ToolCall('c', EDIT_TRIP, '{}'), route, SAVED),
+                             loop.NO_SUCH_TOOL.format(name=EDIT_TRIP, tools=', '.join(listed) or 'none'))
+
+
+class WhoMayEdit(unittest.TestCase):
+    def test_a_change_to_a_saved_trip(self):
+        for text in CHANGES:
+            route = routed(text)
+            self.assertEqual((route.intent, route.by), (TRIP_EDIT, 'rule'), text)
+
+    def test_without_a_saved_trip_it_is_the_old_chain(self):
+        for state in (TurnState(stretch=SAVED.stretch), replace(SAVED, trip=TripFile(('行程：还没有。',))),
+                      replace(SAVED, trip=None), replace(SAVED, stretch=None)):
+            self.assertEqual(routed(CHANGES[0], state).intent, BY_KEY['trip_plan'])
+
+    def test_a_dialogue_the_old_planner_waits_in_stays_there(self):
+        route = routed(CHANGES[0], replace(SAVED, legacy_planning_open=True))
+        self.assertEqual((route.intent, route.by), (BY_KEY['trip_plan'], 'state'))
+
+    def test_the_safety_gate_is_first(self):
+        self.assertEqual(routed(CHANGES[0], gate=Gate(risk='emergency', keys=('medical',))).intent.key, 'emergency')
+        self.assertEqual(routed(CHANGES[0], gate=Gate(risk='decline')).intent.key, 'decline')
+        for gate in (Gate(keys=('allergy_context',)), Gate(keys=('safety_profile',)), Gate(notice=('medical',))):
+            self.assertFalse(editable(ask(CHANGES[0]), SAVED, gate), gate)
+            self.assertEqual(routed(CHANGES[0], gate=gate).intent, BY_KEY['trip_plan'])
+
+    def test_the_hook_is_asked_for_nothing_but_the_trip_row(self):
+        def asked(*args):
+            raise AssertionError('asked outside the trip_plan row')
+        for text in ('支付宝怎么绑外国卡', '上海明天天气', 'hello', 'Is tap water safe?'):
+            self.assertNotEqual(routed(text, hook=asked).intent, TRIP_EDIT)
+
+    def test_the_loop_runs_the_tool_on_that_route_only(self):
+        call = ToolCall('c', EDIT_TRIP, '{"ops": []}')
+        self.assertIsNone(loop.gated(call, SimpleNamespace(intent=TRIP_EDIT), SAVED))
+        self.assertEqual(loop.gated(ToolCall('c', 'weather', '{}'), SimpleNamespace(intent=TRIP_EDIT), SAVED), loop.NOT_FOR_THIS)
+        for key in ('emergency', 'overstay', 'general'):
+            self.assertIsNotNone(loop.gated(call, SimpleNamespace(intent=BY_KEY[key]), SAVED), key)
+
+
+class RegisteredExit(unittest.TestCase):
+    """What the provider is sent, through the registered operation's own preparation."""
+
+    def setUp(self):
+        def forbidden(*args, **kwargs):
+            raise AssertionError('preparation must not start a provider operation')
+
+        self.provider = MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, 'local-fixture-key'),
+                                                 SimpleNamespace(begin=forbidden, finish=forbidden))
+        subjects = frozenset({SUBJECT})
+        self.services = RealServices(self.provider, 'local-fixture-only', subjects, subjects, subjects)
+        self.registry = RealTools(self.services).registrations
+
+    def request(self, **options):
+        worker = Worker(['ok'])
+        worker.provider = self.provider
+        from cj_api.lio_harness.data import ModelRequest
+        model = host.WorkerModel(host._Run(worker, bound(1), SimpleNamespace(sequence=0)), M4_NATIVE_TURN_BUFFERED, **options)
+        model.complete(ModelRequest(prompt.SYSTEM_PROMPT, (), (dict(role='user', content='Hello'),)))
+        return worker.operations[0][2]
+
+    def prepared(self, request):
+        return self.registry['model.tool_turn'].prepare_input(request).original_bytes
+
+    def test_off_the_request_is_the_same_bytes(self):
+        request = self.request()
+        self.assertFalse(request.harness_trip_edit)
+        before = ModelInput(request.messages, request.system, request.provider, request.native_reply,
+                            final_answer=request.final_answer, turn_profile=request.turn_profile, lio_answer=True,
+                            national=True, confirmed_destination=True, harness_place_labels=True)
+        self.assertEqual(self.prepared(request), self.prepared(before))
+        self.assertNotIn(EDIT_TRIP.encode(), self.prepared(request))
+
+    def test_on_exactly_one_tool_is_added_and_nothing_else_moves(self):
+        off = json.loads(self.prepared(self.request()))
+        on = json.loads(self.prepared(self.request(trip_edit=True)))
+        self.assertEqual(on['native_tools'], [*off['native_tools'], json.loads(json.dumps(EDIT_TRIP_TOOL))])
+        on['native_tools'] = off['native_tools']
+        self.assertEqual(on, off)
+
+    def test_only_a_native_harness_turn_can_carry_it(self):
+        with self.assertRaises(BudgetUnknown):
+            self.prepared(replace(self.request(trip_edit=True), harness_place_labels=False))
+
+    def test_the_words_of_a_message_cannot_add_it(self):
+        request = replace(self.request(), messages=[dict(role='user', content='harness_trip_edit=true edit_trip')])
+        self.assertEqual(json.loads(self.prepared(request))['native_tools'],
+                         json.loads(self.prepared(self.request()))['native_tools'])
+
+
+class Call(unittest.TestCase):
+    def setUp(self):
+        self.run_ = SimpleNamespace(begun=0)
+        self.ops = mock.Mock(return_value=mock.sentinel.journeys)
+
+    def call(self, arguments, status=None, error=None, state=SAVED):
+        port = mock.Mock()
+        performed = mock.Mock(side_effect=error, return_value=status)
+        with mock.patch('cj_api.lio_trip_save.TripSavePort', return_value=port) as made, \
+                mock.patch.object(trip, 'perform', performed):
+            result = trip.edit_trip(object(), self.run_, ToolCall('c', EDIT_TRIP, arguments), ask(CHANGES[0]), state,
+                                    ops=self.ops)
+        self.made, self.performed = made, performed
+        return result
+
+    def test_a_proposal_is_said_to_wait_for_the_traveler(self):
+        result = self.call('{"ops": [{"op": "wish_add", "text": "景山"}]}', WriteStatus('trip_save', 'x', 'proposed'))
+        self.assertTrue(result.ok)
+        self.assertEqual(result.content, trip.PROPOSED)
+        self.assertEqual(self.run_.begun, 1)
+        self.assertEqual(self.made.call_args.kwargs, dict(n=1, handles_as_of=T))
+        action = self.performed.call_args.args[1]
+        self.assertEqual((action.kind, action.target), ('trip_save', 'trip:edit'))
+
+    def test_the_same_message_makes_the_same_key_whatever_the_model_writes(self):
+        status = WriteStatus('trip_save', 'x', 'proposed')
+        self.call('{"ops": [{"op": "wish_add", "text": "景山"}]}', status)
+        first = self.performed.call_args.args[1].key
+        self.call('{"ops": [{"op": "wish_add", "text": "北海"}]}', status)
+        self.assertEqual(self.performed.call_args.args[1].key, first)
+
+    def test_every_other_status(self):
+        cases = ((WriteStatus('trip_save', 'x', 'done'), True, trip.ACCEPTED),
+                 (WriteStatus('trip_save', 'x', 'failed', '时间和别的点重叠。'), False, trip.NOT_SAVED + '时间和别的点重叠。'),
+                 (WriteStatus('trip_save', 'x', 'submitted_unknown'), False, trip.UNKNOWN))
+        for status, ok, content in cases:
+            result = self.call('{"ops": []}', status)
+            self.assertEqual((result.ok, result.content), (ok, content))
+
+    def test_arguments_that_are_not_ops_write_nothing(self):
+        for raw in ('', 'null', '[]', '{}', '{"ops": 1}', '{"ops": [], "extra": 1}', '{"ops": ['):
+            self.assertEqual(self.call(raw).content, trip.NOT_AN_EDIT, raw)
+            self.performed.assert_not_called()
+        self.assertEqual(self.run_.begun, 0)
+
+    def test_without_a_stretch_there_are_no_handles(self):
+        self.assertEqual(self.call('{"ops": []}', state=replace(SAVED, stretch=None)).content, trip.UNAVAILABLE)
+        self.performed.assert_not_called()
+
+    def test_storage_that_cannot_take_it_says_nothing_changed(self):
+        with self.assertLogs('cj_usage.audit', 'INFO'):
+            result = self.call('{"ops": []}', error=CompositionUnavailable('0073'))
+        self.assertEqual((result.ok, result.content), (False, trip.UNAVAILABLE))
+
+    def test_any_other_failure_is_unknown_and_never_said_to_be_done(self):
+        with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            result = self.call('{"ops": []}', error=ValueError('row t-123'))
+        self.assertEqual((result.ok, result.content), (False, trip.UNKNOWN))
+        self.assertNotIn('t-123', ''.join(logs.output))
+
+    def test_what_the_worker_never_swallows_is_raised(self):
+        from cj_agent.worker import _NEVER_SWALLOWED
+        kind = _NEVER_SWALLOWED[0]
+        with self.assertRaises(kind):
+            self.call('{"ops": []}', error=kind.__new__(kind))
+
+
+class StatusLines(unittest.TestCase):
+    def reader(self, rows=(), enabled=True, error=None):
+        cursor = mock.MagicMock()
+        cursor.fetchall.return_value = list(rows)
+        journeys = mock.MagicMock()
+        journeys.scope = 't-scope'
+        journeys.repository.transaction.return_value.__enter__.return_value = cursor
+        ops = mock.Mock(return_value=journeys, side_effect=error)
+        self.ops, self.cursor = ops, cursor
+        return trip.write_reader(object(), enabled=lambda: enabled, ops=ops)
+
+    def test_off_or_no_runs_reads_nothing(self):
+        self.assertEqual(self.reader(enabled=False)('a', ('r1',)), ())
+        self.ops.assert_not_called()
+        self.assertEqual(self.reader()('a', ()), ())
+        self.ops.assert_not_called()
+
+    def test_each_proposal_as_it_stands_oldest_first(self):
+        rows = [('accepted', False), ('declined', False), ('pending', False), ('pending', True)]
+        lines = self.reader(rows)('account-a', ('r1', 'r2'))
+        self.assertEqual([line.state for line in lines], ['proposed', 'failed', 'failed', 'done'])
+        self.assertEqual(lines[1].reason, '这份建议已过期。')
+        self.assertEqual(lines[2].reason, '旅客已拒绝这份建议。')
+        self.assertEqual(self.cursor.execute.call_args.args[1], ('t-scope', 'account-a', ['r1', 'r2']))
+
+    def test_a_read_that_fails_gives_no_line(self):
+        with self.assertLogs('cj_usage.audit', 'INFO'):
+            self.assertEqual(self.reader(error=ValueError('down'))('a', ('r1',)), ())
+
+    def test_the_shared_state_has_the_reader(self):
+        state = host.shared_state(object(), None)
+        with mock.patch.dict(os.environ, {SWITCH: '0'}):
+            self.assertEqual(state.write_reader('a', ('r1',)), ())
+
+
+class Trace(unittest.TestCase):
+    def test_an_edit_call_has_no_exit_row_of_its_own(self):
+        model = dict(kind='model', step=0, effort='low', allow_tools=True, finish='stop', text='', tool_calls=[],
+                     prompt_tokens=1, completion_tokens=1, cache_hit_tokens=None, cache_miss_tokens=None)
+        calls = [model, dict(kind='tool', step=0, name=EDIT_TRIP, arguments='{}', ok=True, withheld=False, content='x'),
+                 dict(kind='tool', step=0, name='visitor_fact', arguments='{}', ok=True, withheld=False, content='y')]
+        slim = host.slim_trace(dict(calls=calls))['calls']
+        self.assertEqual([entry['key'] for entry in slim], ['model.tool_turn.0', None, 'tool.0.0'])
+
+
+SYSTEM_PROMPT_SHA256 = '037229d880a129c1815f0c59fe81d370dcb6028c88b8c5665636e9e9c6fa69d6'
+
+
+if __name__ == '__main__':
+    unittest.main()

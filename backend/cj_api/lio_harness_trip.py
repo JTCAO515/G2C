@@ -9,8 +9,9 @@ costs the turn its trip section, never its answer.
 """
 import logging
 
-from .lio_harness.data import TripFile
-from .lio_harness.switch import trip_ensure_enabled, trip_read_enabled
+from .lio_harness.data import ToolResult, TripFile, WriteStatus, write_action
+from .lio_harness.ports import perform
+from .lio_harness.switch import trip_edit_enabled, trip_ensure_enabled, trip_read_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
 # The rows of the intent table that are talk about the trip to China. Not a greeting or "who are you", not a memory
@@ -85,3 +86,87 @@ def first_journey(database, scope, intent, *, enabled=trip_ensure_enabled, ops=_
         journeys.store.ensure(origin='auto', adopt_trip_id=default_trip_id(journeys, scope))
     except Exception as error:
         _failed('ensure', error)
+
+
+# ---------------------------------------------------------------- edit_trip (CJ_LIO_HARNESS_TRIP_EDIT)
+
+# One proposal per traveler message: the write key is account, message, kind and this target.
+EDIT_TARGET = 'trip:edit'
+_LABEL = '行程修改建议'
+PROPOSED = '已生成修改建议，等旅客在 App 里确认；还没有改行程，不能说已经改好。'
+ACCEPTED = '这次的修改建议旅客已经在 App 里确认过。不要再提交一次。'
+UNKNOWN = '提交结果未知，不要重发，也不要说已经改好。'
+NOT_SAVED = '没有生成修改建议，行程没有变。'
+UNAVAILABLE = '现在不能生成修改建议，行程没有变。告诉旅客可以在 App 的行程页里自己改。'
+NOT_AN_EDIT = ('The arguments of this call were not {"ops": [...]}, so nothing was proposed. Send the call again with one '
+               'JSON object holding only ops.')
+
+
+def edit_tool():
+    from cj_trip.journey_tool import EDIT_TRIP_TOOL
+    return EDIT_TRIP_TOOL
+
+
+def edit_trip(database, run, call, request, state, *, ops=_ops):
+    """One edit_trip call of the model: a pending proposal through TripSavePort (#2690), never a change to the Trip. The
+    handles are read on the snapshot section 4 showed. What the model gets back is fixed text and P4's reasons in words:
+    no proposal reference, action id or item id."""
+    import json
+    from cj_trip.journey_tool import parse_arguments
+    from .composition import CompositionUnavailable
+    from .lio_trip_save import TripSavePort
+    try:
+        arguments = json.loads(call.arguments)
+        parse_arguments(arguments)
+    except (TypeError, ValueError):
+        return ToolResult(NOT_AN_EDIT, ok=False)
+    if state.stretch is None:
+        return ToolResult(UNAVAILABLE, ok=False)
+    # From here a row may exist whatever happens next, so the turn can no longer be handed to the old chain.
+    run.begun += 1
+    try:
+        port = TripSavePort(request, ops(database, request.account), n=1, handles_as_of=state.stretch.started_at)
+        status = perform(port, write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments))
+    except CompositionUnavailable as error:
+        _failed('edit', error)   # raised before anything is stored (0073 not applied)
+        return ToolResult(UNAVAILABLE, ok=False)
+    except Exception as error:
+        _failed('edit', error)
+        return ToolResult(UNKNOWN, ok=False)
+    if status.state == 'proposed':
+        return ToolResult(PROPOSED)
+    if status.state == 'done':
+        return ToolResult(ACCEPTED)
+    if status.state == 'failed':
+        return ToolResult(NOT_SAVED + (status.reason or ''), ok=False)
+    return ToolResult(UNKNOWN, ok=False)
+
+
+def write_reader(database, *, enabled=trip_edit_enabled, ops=_ops):
+    """HarnessState's `write_reader`: the status lines of the proposals this stretch's RUNs made, as they stand now. A read
+    that fails gives none, and with no status line nothing may be called saved (checks.write_claims)."""
+    def read(scope, run_ids):
+        if not run_ids or not enabled():
+            return ()
+        try:
+            journeys = ops(database, scope)
+            with journeys.repository.transaction() as cur:
+                cur.execute("SELECT status,status='pending' AND expires_at>clock_timestamp() FROM cj_trip_ops_proposal "
+                            'WHERE scope=%s AND message_scope=%s AND run_id=ANY(%s) ORDER BY created_at DESC,proposal_id LIMIT 8',
+                            (journeys.scope, scope, list(run_ids)))
+                rows = cur.fetchall()
+        except Exception as error:
+            _failed('writes', error)
+            return ()
+        return tuple(_status(status, live) for status, live in reversed(rows))
+
+    return read
+
+
+def _status(status, live):
+    from .lio_trip_save import _FAILED
+    if status == 'accepted':
+        return WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+    if live:
+        return WriteStatus('trip_save', _LABEL, 'proposed')
+    return WriteStatus('trip_save', _LABEL, 'failed', _FAILED.get(status, _FAILED['expired']))

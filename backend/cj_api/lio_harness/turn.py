@@ -62,7 +62,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         # The checks of step 6 get it with the state they already take.
         state = replace(state, safety_profile=profile)
     gate = safety_gate(request, state, profile)
-    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
+    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent,
+                         trip_edit=ports.trip_edit)
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     if profile is not None:
         # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
