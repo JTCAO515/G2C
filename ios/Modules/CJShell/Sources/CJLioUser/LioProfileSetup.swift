@@ -58,6 +58,9 @@ enum LioProfileSetupCopy {
     /// What a tick agrees to. Changing it needs a new `LioProfileSetupClient.needsConsentTextVersion`.
     static let needsConsentEnglish = "Ticking one means you agree to Lio saving it. You can view, change and delete these in Me. They can reveal your health, your beliefs or who you travel with. Nothing unticked is saved."
     static let needsConsentChinese = "勾选即同意 Lio 保存这些，你可以在「我的」里查看、修改和删除。这些内容可能涉及你的健康、信仰或同行人。不勾就不存。"
+    /// Shown under the consent text. It is not part of what a tick agrees to.
+    static let notUsedInAnswersEnglish = "These are only saved in your account. Lio doesn’t use them when answering. For anything important, like allergies or foods you can’t eat, tell Lio directly in the chat."
+    static let notUsedInAnswersChinese = "这些只保存在你的账号里，Lio 回答时不会用到。过敏、饮食禁忌等要紧的事，请在对话里直接告诉 Lio。"
 }
 
 enum LioProfileFailure: Error, Equatable {

@@ -115,7 +115,7 @@ struct LioProfileSetupView: View {
             switch step {
             case .name: title("What should Lio call you?", "Lio 该怎么称呼你？")
             case .birth: title("Your birth month and year", "你的出生年月")
-            case .help: title("How can Lio help you?", "想让 Lio 怎么帮你？")
+            case .help: title("What do you most often need help with?", "你最常需要哪些帮助？")
             }
         }
     }
@@ -196,13 +196,17 @@ struct LioProfileSetupView: View {
                     }
                 }
             }
-            LioBilingual(english: "Anything Lio should know first?", chinese: "有什么需要提前告诉 Lio？",
+            LioBilingual(english: "Anything to note in your profile?", chinese: "有什么需要记在你的资料里？",
                          font: .headline, color: LioTheme.ink)
                 .padding(.top, LioTheme.Spacing.xs)
                 .accessibilityAddTraits(.isHeader)
             LioBilingual(english: LioProfileSetupCopy.needsConsentEnglish, chinese: LioProfileSetupCopy.needsConsentChinese,
                          font: .footnote, secondaryFont: .footnote, color: LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.profileSetup.consent")
+            LioBilingual(english: LioProfileSetupCopy.notUsedInAnswersEnglish,
+                         chinese: LioProfileSetupCopy.notUsedInAnswersChinese,
+                         font: .footnote, secondaryFont: .footnote, color: LioTheme.inkSecondary)
+                .accessibilityIdentifier("lio.profileSetup.notUsedInAnswers")
             LioChipFlow(spacing: LioTheme.Spacing.xs) {
                 ForEach(LioProfileNeed.allCases, id: \.self) { item in
                     chip(item.english, item.chinese, id: item.rawValue, on: model.needs.contains(item)) {
