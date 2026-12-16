@@ -23,6 +23,9 @@ CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
 # #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
 # off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
 LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
+# #2655: a model call of the new chain that ended with no usable output (cut off, empty, tool arguments that are not
+# JSON) is asked again once instead of ending the RUN unknown. Only '0' or '1'; off, the RUN ends unknown as before.
+EMPTY_REASK = 'CJ_LIO_EMPTY_REASK'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -63,6 +66,10 @@ def effort_enabled(*, environ=None):
 
 def currency_enabled(*, environ=None):
     return _on(CURRENCY, environ)
+
+
+def empty_reask_enabled(*, environ=None):
+    return _on(EMPTY_REASK, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

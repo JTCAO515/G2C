@@ -42,12 +42,13 @@ from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import currency_enabled, effort_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
 
+_UNUSABLE_FINISH = {'length': 'length', 'empty': 'stop', 'arguments': 'bad_arguments'}
 _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
 
@@ -348,7 +349,13 @@ class WorkerModel:
                         text.append(chunk)
         except provider.ProviderUnknown as error:
             if filtered is None or filtered(error) is not True:
-                raise
+                kind = provider.output_unusable(error) if empty_reask_enabled() else None
+                if kind is None:
+                    raise
+                # #2655: the call ended with nothing to use. Its attempt stays unknown in the usage journal and nothing
+                # of it (text or calls) goes on; verify sees an attempt without an answer and asks once more.
+                _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
+                return ModelTurn(finish=_UNUSABLE_FINISH[kind])
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)

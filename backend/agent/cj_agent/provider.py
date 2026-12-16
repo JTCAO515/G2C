@@ -335,6 +335,22 @@ def output_truncated(error):
     return getattr(error,'output_truncated',None) is True
 
 
+def _unusable(kind,error):
+    """Mark a ProviderUnknown as a model output that ended but cannot be used (#2655): `empty`, a stop with no text
+    and no tool call after a complete receipt, or `arguments`, a tool call whose arguments are not JSON after a
+    complete receipt. Same class, message and reason as before; only output_unusable() tells them apart. The attempt
+    stays unknown in the journal and nothing of it is dispatched."""
+    error.output_unusable=kind
+    return error
+
+
+def output_unusable(error):
+    """'length', 'empty' or 'arguments' for a marked error, else None. Only a caller that can ask again reads it."""
+    if output_truncated(error):return 'length'
+    kind=getattr(error,'output_unusable',None)
+    return kind if kind in ('empty','arguments') else None
+
+
 # Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
 THINKING_EFFORTS=('low','high','max')
 # Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
@@ -1067,7 +1083,9 @@ class MeteredDashScopeProvider:
                             _trial['empty']='length'
                         if choices and type(choices[0]) is dict and choices[0].get('finish_reason')=='content_filter':
                             raise _filtered(ProviderUnknown('M4 usage before terminal choice'))
-                        raise ProviderUnknown('M4 usage before terminal choice')
+                        cut=ProviderUnknown('M4 usage before terminal choice')
+                        if choices and type(choices[0]) is dict:_unfinished(choices[0].get('finish_reason'),cut)
+                        raise cut
                     if finished and choices:
                         choices_after_stop=True
                     for choice in choices:
@@ -1173,9 +1191,10 @@ class MeteredDashScopeProvider:
                     raise ProviderUnknown('M4 complete usage receipt unavailable')
                 if incremental and (observed_finish!=('tool_calls' if calls else 'stop')
                         or calls and set(calls)!=set(range(len(calls))) or not calls and not ''.join(texts).strip()):
-                    if _trial is not None and observed_finish=='stop' and not calls and not ''.join(texts).strip():
-                        _trial['empty']='empty_stop'
-                    raise ProviderUnknown('M4 streaming turn incomplete')
+                    empty=observed_finish=='stop' and not calls and not ''.join(texts).strip()
+                    if _trial is not None and empty:_trial['empty']='empty_stop'
+                    incomplete=ProviderUnknown('M4 streaming turn incomplete')
+                    raise _unusable('empty',incomplete) if empty else incomplete
                 def settled():
                     tokens=usage if reasoning_tokens is None else dict(usage,reasoning_tokens=reasoning_tokens)
                     return dict(model_id=self.supplier.model_id,endpoint=self.supplier.base_url,region=self.supplier.region,
@@ -1204,8 +1223,14 @@ class MeteredDashScopeProvider:
                             reason=('native_json_duplicate' if error.args==('duplicate_native_turn_field',) else 'native_json_invalid')
                             raise _M4Rejection(reason,'native turn JSON unavailable') from None
                     elif calls:
-                        result=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,calls=[
-                            dict(name=c['name'],arguments=json.loads(c['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))) for _,c in sorted(calls.items())])
+                        read=[]
+                        for _,c in sorted(calls.items()):
+                            try:
+                                read.append(dict(name=c['name'],arguments=json.loads(c['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))))
+                            except json.JSONDecodeError as error:
+                                if incremental and not incomplete_receipt:_unusable('arguments',error)
+                                raise
+                        result=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,calls=read)
                     else:
                         phase='native_answer_json'
                         answer=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_answer_field'))
@@ -1286,9 +1311,11 @@ class MeteredDashScopeProvider:
         except (httpx.HTTPError,httpx.StreamError):
             failure_reason='httpx_error'
             raise ProviderUnknown('M4 original model outcome unknown') from None
-        except (ValueError,TypeError,KeyError,UnicodeError):
+        except (ValueError,TypeError,KeyError,UnicodeError) as error:
             failure_reason='parse_error'
-            raise ProviderUnknown('M4 original model outcome unknown') from None
+            unknown=ProviderUnknown('M4 original model outcome unknown')
+            if getattr(error,'output_unusable',None)=='arguments':_unusable('arguments',unknown)
+            raise unknown from None
         finally:
             # #2799: the configured key is never a code, whatever its form.
             if type(observation.get('provider_code')) is str and _carries_key(observation['provider_code'],self.config.api_key):

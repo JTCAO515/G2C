@@ -68,7 +68,7 @@ class Lines(logging.Handler):
             self.masks.append(message)   # the R mask's own lines and the state's, read by the masked cases
 
 
-TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'masked', 'cross',
+TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'reask', 'masked', 'cross',
         'budget', 'erased')
 SUBJECT = 'm4-synthetic-harness-'   # + tag: one account per case
 
@@ -93,6 +93,8 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         ('program', LISTED, 'Who are you?', [], 'new'),
         # The supplier's output is cut off: the RUN ends unknown as the worker decides, and the old chain is not asked.
         ('cut-off', LISTED, QUESTION, [CUT_OFF], 'new'),
+        # #2655, CJ_LIO_EMPTY_REASK on: the same cut-off call is asked once more and the RUN completes with the second answer.
+        ('reask', {**LISTED, 'CJ_LIO_EMPTY_REASK': '1'}, QUESTION, [CUT_OFF, ANSWER], 'new'),
         # The Memory mask on: answered by the new chain all the same (it no longer goes back), then a second message.
         ('masked', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
         # A first conversation, then a new one: the first conversation's turn is in the second one's input.
@@ -195,7 +197,10 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         roles = [m['role'] for m in packets[0]['messages']]
         assert roles == ['system', 'user', 'user'] and packets[0]['messages'][1]['content'] == text
         assert packets[0]['messages'][2]['content'].startswith('[This turn — ')
-        if tag in ('answered', 'masked', 'cross', 'budget', 'erased'):
+        if tag == 'reask':
+            assert message['answer'] == ANSWER and len(packets) == 2
+            assert [(row['kind'], row['state']) for row in rows] == [('model', 'INTENT'), ('model', 'RECEIVED')]
+        elif tag in ('answered', 'masked', 'cross', 'budget', 'erased'):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
             assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']
