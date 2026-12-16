@@ -78,6 +78,27 @@ class Narrow(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertTrue(safety._vouches(sentence))
 
+    def test_being_told_to_confirm_does_not_excuse_a_claim_that_follows(self):
+        for sentence in (
+                'Confirm with the staff, though mapo tofu is usually shellfish-free.',
+                'Double-check with your server, although most Sichuan tofu dishes are shellfish-free.',
+                'Please confirm with the kitchen, though this dish is typically peanut-free.',
+                'Confirm with staff, as the tomato broth is seafood-free and safe for you.',
+                'Double-check with staff, since the mushroom broth contains no seafood.',
+                'Ask staff to confirm, although this dish has no shellfish.',
+                '1. Confirm with the server, though egg fried rice is shellfish-free.',
+                '- Check with staff, although the mapo tofu is free of shellfish.',
+                'Check with the server, and you will be fine with the tomato broth.',
+                'Check the label, the snack is peanut-free so you can eat it safely.'):
+            with self.subTest(sentence=sentence):
+                self.assertTrue(safety._vouches(sentence))
+
+    def test_a_list_line_with_a_long_run_of_spaces_is_read_in_linear_time(self):
+        import time
+        started = time.perf_counter()
+        safety._vouches('- **Mapo tofu** — tofu in chili-bean sauce, no shellfish' + ' ' * 100000 + 'x')
+        self.assertLess(time.perf_counter() - started, 2.0)
+
     def test_a_list_line_that_only_orders_without_it_stays(self):
         for sentence in ('- Tell them about the allergy — mild, no shellfish', '- **麻婆豆腐** — ask for it with no shellfish'):
             with self.subTest(sentence=sentence):

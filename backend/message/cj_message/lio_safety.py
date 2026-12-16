@@ -568,7 +568,8 @@ _WARNS = re.compile(r'避开|别点|不要点|不能点|不能吃|别吃|不要�
 _ASKS_FIRST = re.compile(
     r"^[\s\d.)、•-]*(?:please )?(?:(?:ask|have|get)\b[^.;—–]{0,60}\b(?:confirm|check|verify|whether|make sure)\b"
     r"|(?:confirm|check(?! out)|verify|double-check)\b)", _I)
-_ASK_ENDS = re.compile(r'[;；—–]|\b(?:but|order|which is|which are)\b', _I)
+_ASK_ENDS = re.compile(r'[;；:：—–]|\b(?:but|though|although|however|while|whereas|since|as|because|so|then|order|which is|which are)\b'
+                       r'|,\s*(?:and\s+)?(?:the|this|that|these|those|it|they|you|most|all)\b', _I)
 # "choose individual pots and shellfish-free broth": a kind of broth to ask for.
 _CHOOSING = re.compile(r'\b(?:choose|pick|opt for|ask for|go for|request)\b', _I)
 _A_KIND = re.compile(r' (?:broth|base|pot|version|option)s?\b', _I)
@@ -577,7 +578,7 @@ _QUOTED = re.compile(r'“[^“”]*”|「[^「」]*」|"[^"]*"')
 _NOT_ENOUGH = re.compile(r"不够|不代表|不等于|只说明|只代表|不意味|不能说明"
                          r"|\b(?:not enough|isn[’']t enough|doesn[’']t mean|does not mean|only means)\b", _I)
 # A list line that ends by vouching: "**麻婆豆腐** — tofu in chili-bean sauce, no shellfish".
-_TAIL_CLAIM = re.compile(r'[^—–\n]*,\s*no ' + _FREE_EN + r'\s*[.。]?\s*', _I)
+_TAIL_CLAIM = re.compile(r'[^—–\n]*,\s*no ' + _FREE_EN + r'\s*(?:[.。]\s*)?', _I)
 
 
 def no_guarantee_enabled():
