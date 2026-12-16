@@ -42,7 +42,7 @@ from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import currency_enabled, effort_enabled, f3_tools_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled, f3_tools_enabled, transit_steps_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
@@ -378,7 +378,8 @@ class WorkerTools:
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
         # the list is exactly TOOLS, as before.
         return (tools.TOOLS + (tools.OPTIONAL_TOOLS if currency_enabled() else ())
-                + (tools.F3_TOOLS if f3_tools_enabled() else ()))
+                + (tools.F3_TOOLS if f3_tools_enabled() else ())
+                + (tools.TRANSIT_TOOLS if transit_steps_enabled() else ()))
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
@@ -700,7 +701,7 @@ class HarnessDispatch:
             else:
                 term, for_map = _place_destination(run, request.text, state, route.intent.key)
                 if for_map:
-                    city_tools = ('place_search', 'place_detail', 'place_route', 'visitor_fact')
+                    city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'visitor_fact')
                 elif route.intent.key == 'payment':
                     city_tools = ('visitor_fact',)
             city = self._city(run, term)

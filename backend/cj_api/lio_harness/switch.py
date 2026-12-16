@@ -23,6 +23,10 @@ CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
 # F3 (#2735): the model may call lookup_fact (local fact cards), ask_user (no request at all) and make_show_card (a driver
 # card filled by code from this turn's place results). Off by default; off, none is listed to the model or run.
 F3_TOOLS = 'CJ_LIO_HARNESS_F3_TOOLS'
+# #2836 box 4: the model may call transit_route (AMap city transit, metered as a route lookup), and a complete result
+# puts a `steps` card under the answer. Off by default; turning it on waits for AMap's written answer on showing transit
+# line details (#2739).
+TRANSIT_STEPS = 'CJ_LIO_HARNESS_TRANSIT_STEPS'
 # #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
 # off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
 LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
@@ -74,8 +78,14 @@ def f3_tools_enabled(*, environ=None):
 
 def tool_enabled(name, *, environ=None):
     """Whether the optional tool `name` may be listed and run now; each set of optional tools has its own switch."""
-    from .tools import F3_NAMES
+    from .tools import F3_NAMES, TRANSIT_NAMES
+    if name in TRANSIT_NAMES:
+        return transit_steps_enabled(environ=environ)
     return f3_tools_enabled(environ=environ) if name in F3_NAMES else currency_enabled(environ=environ)
+
+
+def transit_steps_enabled(*, environ=None):
+    return _on(TRANSIT_STEPS, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

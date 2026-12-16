@@ -102,7 +102,21 @@ F3_TOOLS = (
                                                'place_detail result in this turn.'))),
 )
 F3_NAMES = tuple(tool['function']['name'] for tool in F3_TOOLS)
-_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS + OPTIONAL_TOOLS + F3_TOOLS}
+
+# #2836 box 4, behind its own switch; after the tools above.
+TRANSIT = 'transit_route'
+TRANSIT_TOOLS = (
+    _function(TRANSIT, 'Look up metro and bus rides between two places found in this turn, within the confirmed city. It '
+              'returns the line and the stops to board and leave at, and puts the steps as a card under your answer. Search '
+              'both places first. A route as of the query time; no promise about service hours.', dict(
+                  origin_provider_id=dict(type='string', minLength=1, maxLength=200, description='The label of the starting '
+                                          'place, copied exactly from a place result in this turn.'),
+                  destination_provider_id=dict(type='string', minLength=1, maxLength=200, description='The label of the '
+                                               'destination, copied exactly from a place result in this turn.'))),
+)
+TRANSIT_NAMES = tuple(tool['function']['name'] for tool in TRANSIT_TOOLS)
+_SCHEMA = {tool['function']['name']: tool['function']['parameters']
+           for tool in TOOLS + OPTIONAL_TOOLS + F3_TOOLS + TRANSIT_TOOLS}
 
 # Four groups of what a traveler needs (#2735). Every tool is in exactly one; a group may be empty until its tools come.
 GROUPS = {
@@ -114,6 +128,9 @@ GROUPS = {
 
 # The tools that need the server-confirmed city before they can run.
 CITY_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather')
+TRANSIT_NO_ROUTE = ('No metro or bus route with named lines and stops came back, so there is no steps card. Say you could '
+                    'not get the line details, suggest a map app or a taxi, and do not name any line, station or exit from '
+                    'memory. Do not repeat the same call.')
 
 # One correct call of each tool. Every message below that asks the model to send a call again shows the tool's example;
 # a test parses each example with `parse`, so an example can never be a call that would be refused.
@@ -131,6 +148,7 @@ EXAMPLES = {
     LOOKUP_FACT: dict(topic='attraction.booking', city='Beijing', place_name='Palace Museum'),
     ASK_USER: dict(missing='city'),
     SHOW_CARD: dict(provider_id='Yu Garden (1)'),
+    TRANSIT: dict(origin_provider_id='Yu Garden (1)', destination_provider_id='The Bund (2)'),
 }
 # What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
 _EXAMPLE_NOTES = {
@@ -144,6 +162,7 @@ _EXAMPLE_NOTES = {
     LOOKUP_FACT: 'topic is required; passport_country, city and place_name only where the topic needs them',
     ASK_USER: 'missing is one of city, dates, passport_country, place, starting_point',
     SHOW_CARD: 'copy the provider_id label from this turn’s place_search result',
+    TRANSIT: 'copy both provider_id labels from this turn’s place results',
 }
 
 
@@ -258,7 +277,7 @@ FACT_NO_CARD = ('No reviewed card covers this. Say so, point the traveler to the
 
 
 def unavailable(name):
-    if name in F3_NAMES:
+    if name in F3_NAMES + TRANSIT_NAMES:
         return ('%s is not available right now, so it was not run. Answer from what you have and say what you could not '
                 'confirm. Do not call it again.' % name)
     return ('%s is not available right now, so it was not run. Answer without it: say you cannot look up the rate here and '
@@ -320,10 +339,10 @@ def parse(call):
     reads instead, which names the problem and shows a correct call. A name not in NAMES is the loop's to answer."""
     if call.name not in _SCHEMA:
         raise KeyError(call.name)
-    if call.name in F3_NAMES:
-        # While their switch is off these three are names outside the list, exactly as they were before they existed.
-        from .switch import f3_tools_enabled
-        if not f3_tools_enabled():
+    if call.name in F3_NAMES + TRANSIT_NAMES:
+        # While its switch is off such a tool is a name outside the list, exactly as before it existed.
+        from .switch import tool_enabled
+        if not tool_enabled(call.name):
             raise KeyError(call.name)
     try:
         value = json.loads(call.arguments or '{}')

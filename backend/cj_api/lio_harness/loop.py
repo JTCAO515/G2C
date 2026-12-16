@@ -5,7 +5,7 @@ import json
 from .data import Draft, ModelRequest, ToolResult
 from .intents import TOOL_NAMES
 from .switch import tool_enabled
-from .tools import F3_NAMES, OPTIONAL_NAMES
+from .tools import F3_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
 from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -43,11 +43,13 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
     has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
     # An optional tool is a tool of the list only while its switch is on; off, the answers are what they always were.
-    optional = OPTIONAL_NAMES + F3_NAMES
-    listed = tuple(name for name in route.intent.tools if name not in optional or tool_enabled(name))
+    optional = OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES
+    # transit_route is also allowed on the city_transport row, which keeps its own tool tuple: the switch alone adds it.
+    allowed = route.intent.tools + (TRANSIT_NAMES if route.intent.key == 'city_transport' else ())
+    listed = tuple(name for name in allowed if name not in optional or tool_enabled(name))
     if call.name not in TOOL_NAMES and not (call.name in optional and tool_enabled(call.name)):
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(listed) or 'none')
-    if call.name not in route.intent.tools:
+    if call.name not in allowed:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
         return NEEDS_CITY
