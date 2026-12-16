@@ -81,7 +81,8 @@ struct DemoBetaRootView: View {
                     })))
                 .id(root.lioPresentationID)
                 .lioProfileSetup(client: trip.lioProfileSetup, ready: sessionReady,
-                                 presenting: $showsProfileSetup, signOut: signOut)
+                                 presenting: $showsProfileSetup, signOut: signOut,
+                                 accountDeletion: { AnyView(LioAccountDeletion(shell: shell, root: root)) })
                 .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,
                                  scope: root.lioWakeScope, isCurrent: {
                     root.lioWakeScope == $0 && !root.finishingDemoCleanup

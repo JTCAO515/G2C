@@ -12,17 +12,24 @@ enum LioProfileSetupFeature {
     static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
 }
 
-/// What `GET /v4/me/profile` says about the two required fields (contracts/me/ME-PROFILE-V1.md). The setup steps need
-/// nothing else, so nothing else is decoded or kept.
+/// What `GET /v4/me/profile` answers (contracts/me/ME-PROFILE-V1.md). The setup steps use the two required fields; the
+/// rest is for the Me page. Needs are their codes only.
 struct LioProfileRequired: Equatable, Sendable, Decodable {
     let preferredName: String?
     let birthYearMonth: String?
+    var helpWith: [String] = []
+    var needCodes: [String] = []
+    var needsOther: String?
+    var updatedAt: String?
 
     var isComplete: Bool { preferredName != nil && birthYearMonth != nil }
 
     enum CodingKeys: String, CodingKey {
         case version, preferredName = "preferred_name", birthYearMonth = "birth_year_month"
+        case helpWith = "help_with", needs, needs_other, updatedAt = "updated_at"
     }
+
+    private struct Ticked: Decodable { let code: String }
 
     init(preferredName: String?, birthYearMonth: String?) {
         self.preferredName = preferredName
@@ -36,6 +43,10 @@ struct LioProfileRequired: Equatable, Sendable, Decodable {
         }
         preferredName = try values.decode(String?.self, forKey: .preferredName)
         birthYearMonth = try values.decode(String?.self, forKey: .birthYearMonth)
+        helpWith = try values.decode([String].self, forKey: .helpWith)
+        needCodes = try values.decode([Ticked].self, forKey: .needs).map(\.code)
+        needsOther = try values.decode(String?.self, forKey: .needs_other)
+        updatedAt = try values.decode(String?.self, forKey: .updatedAt)
     }
 }
 
@@ -145,12 +156,44 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         var needs: [String]?
         var needs_other: String?
         var consent_text_version: String?
+        /// Sent as an explicit `null`, which is what deletes a field.
+        var clearsBirth = false
+        var clearsOther = false
+
+        enum CodingKeys: String, CodingKey {
+            case version, preferred_name, birth_year_month, help_with, needs, needs_other, consent_text_version
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var out = encoder.container(keyedBy: CodingKeys.self)
+            try out.encode(version, forKey: .version)
+            try out.encodeIfPresent(preferred_name, forKey: .preferred_name)
+            if clearsBirth { try out.encodeNil(forKey: .birth_year_month) }
+            else { try out.encodeIfPresent(birth_year_month, forKey: .birth_year_month) }
+            try out.encodeIfPresent(help_with, forKey: .help_with)
+            try out.encodeIfPresent(needs, forKey: .needs)
+            if clearsOther { try out.encodeNil(forKey: .needs_other) }
+            else { try out.encodeIfPresent(needs_other, forKey: .needs_other) }
+            try out.encodeIfPresent(consent_text_version, forKey: .consent_text_version)
+        }
     }
 
     func read() async throws -> LioProfileRequired { try await send(nil) }
 
     func saveRequired(name: String, birthYearMonth: String) async throws -> LioProfileRequired {
         try await send(Change(preferred_name: name, birth_year_month: birthYearMonth))
+    }
+
+    func deleteBirthYearMonth() async throws -> LioProfileRequired {
+        try await send(Change(clearsBirth: true))
+    }
+
+    /// Deleting on the Me page: each list given replaces the stored one with what remains. No consent text version goes
+    /// with it, so the server refuses the request if it would add a need.
+    func remove(keepingHelp: [String]? = nil, keepingNeeds: [String]? = nil,
+                clearingOther: Bool = false) async throws -> LioProfileRequired {
+        guard keepingHelp != nil || keepingNeeds != nil || clearingOther else { throw LioProfileFailure.invalid }
+        return try await send(Change(help_with: keepingHelp, needs: keepingNeeds, clearsOther: clearingOther))
     }
 
     /// Only what the traveler ticked is sent; a need always goes with the consent text version they saw.
@@ -291,6 +334,10 @@ final class LioProfileSetupModel {
             settled = true
             guard !profile.isComplete else { return }
             name = profile.preferredName ?? ""
+            // The third step replaces each list it sends, so what is already stored starts ticked.
+            help = Set(profile.helpWith.compactMap(LioProfileHelp.init(rawValue:)))
+            needs = Set(profile.needCodes.compactMap(LioProfileNeed.init(rawValue:)))
+            other = profile.needsOther ?? ""
             if let parts = profile.birthYearMonth?.split(separator: "-"), parts.count == 2 {
                 year = Int(parts[0])
                 month = Int(parts[1])

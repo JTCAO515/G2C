@@ -5,9 +5,12 @@ extension View {
     /// Shows the setup steps over this view while the signed-in account's profile lacks a name or a birth month
     /// (build 101, #1883). `client` is nil while the build switch is off. `presenting` follows whether they are up, for
     /// the host's emergency-help button.
+    /// `accountDeletion` is the host's own "Delete account" page: the steps cover the menu it is otherwise reached from.
     public func lioProfileSetup(client: LioProfileSetupClient?, ready: Bool, presenting: Binding<Bool>,
-                                signOut: @escaping @MainActor () -> Void) -> some View {
-        modifier(LioProfileSetupHost(client: client, ready: ready, presenting: presenting, signOut: signOut))
+                                signOut: @escaping @MainActor () -> Void,
+                                accountDeletion: @escaping @MainActor () -> AnyView) -> some View {
+        modifier(LioProfileSetupHost(client: client, ready: ready, presenting: presenting, signOut: signOut,
+                                     accountDeletion: accountDeletion))
     }
 }
 
@@ -16,6 +19,7 @@ private struct LioProfileSetupHost: ViewModifier {
     let ready: Bool
     @Binding var presenting: Bool
     let signOut: @MainActor () -> Void
+    let accountDeletion: @MainActor () -> AnyView
     @State private var model = LioProfileSetupModel()
 
     func body(content: Content) -> some View {
@@ -23,7 +27,7 @@ private struct LioProfileSetupHost: ViewModifier {
             .accessibilityHidden(model.isPresenting)
             .overlay {
                 if let step = model.step {
-                    LioProfileSetupView(model: model, step: step, signOut: signOut)
+                    LioProfileSetupView(model: model, step: step, signOut: signOut, accountDeletion: accountDeletion)
                         .transition(.opacity)
                 }
             }
@@ -62,6 +66,8 @@ struct LioProfileSetupView: View {
     @Bindable var model: LioProfileSetupModel
     let step: LioProfileSetupModel.Step
     let signOut: @MainActor () -> Void
+    let accountDeletion: @MainActor () -> AnyView
+    @State private var showsAccountDeletion = false
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -87,6 +93,16 @@ struct LioProfileSetupView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(LioTheme.paper.ignoresSafeArea())
+        .sheet(isPresented: $showsAccountDeletion) {
+            NavigationStack {
+                accountDeletion()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button { showsAccountDeletion = false } label: { Text(verbatim: "Close · 关闭") }
+                        }
+                    }
+            }
+        }
         .accessibilityAddTraits(.isModal)
         .accessibilityIdentifier("lio.profileSetup.\(step.rawValue)")
     }
@@ -274,19 +290,33 @@ struct LioProfileSetupView: View {
             .accessibilityIdentifier("lio.profileSetup.continue")
             switch step {
             case .name:
-                quiet("Sign out", "退出登录", id: "signOut") { signOut() }
+                HStack {
+                    quiet("Sign out", "退出登录", id: "signOut") { signOut() }
+                    deleteAccount
+                }
             case .birth:
                 HStack {
                     quiet("Back", "上一步", id: "back") { model.back() }
                     if model.problem == .unavailable {
                         quiet("Maybe later", "以后再说", id: "later") { model.later() }
-                    } else if case .underMinAge = model.problem {
+                    }
+                }
+                if model.problem != nil {
+                    HStack {
                         quiet("Sign out", "退出登录", id: "signOut") { signOut() }
+                        deleteAccount
                     }
                 }
             case .help:
                 quiet("Maybe later", "以后再说", id: "later") { model.later() }
             }
+        }
+    }
+
+    private var deleteAccount: some View {
+        quiet("Delete account", "注销账号", id: "deleteAccount") {
+            typing = false
+            showsAccountDeletion = true
         }
     }
 
@@ -329,7 +359,8 @@ public struct LioProfileSetupPreview: View {
     }
 
     public var body: some View {
-        LioProfileSetupView(model: model, step: model.step ?? .name, signOut: {})
+        LioProfileSetupView(model: model, step: model.step ?? .name, signOut: {},
+                            accountDeletion: { AnyView(EmptyView()) })
             .lioEmergencySupportFallback(language: language, enabled: true)
     }
 }

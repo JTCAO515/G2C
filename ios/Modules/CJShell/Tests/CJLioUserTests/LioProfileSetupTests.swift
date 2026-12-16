@@ -68,6 +68,39 @@ final class LioProfileSetupTests: XCTestCase {
         XCTAssertEqual(model.month, 7)
     }
 
+    /// A reopened app is a new model. A signed-in traveler is asked again only while a required field is missing.
+    func testReopeningTheAppAsksASignedInTravelerOnlyWhileARequiredFieldIsMissing() async {
+        for (reply, asked) in [(profile(name: "Anna", born: "1994-07"), false), (profile(name: "Anna"), true),
+                               (profile(born: "1994-07"), true), (profile(), true)] {
+            replies = [reply]
+            let reopened = LioProfileSetupModel()
+            await reopened.check(with: client())
+            XCTAssertEqual(reopened.isPresenting, asked, reply.1)
+        }
+    }
+
+    /// With the server's switch off the route is 404 for everyone, whatever their profile would have said.
+    func testWithTheServersSwitchOffNobodyIsAsked() async {
+        for owner in [owner, .init(environment: UUID(), account: UUID())] {
+            replies = [(404, "")]
+            let reopened = LioProfileSetupModel()
+            await reopened.check(with: client(owner: owner))
+            XCTAssertFalse(reopened.isPresenting)
+        }
+    }
+
+    func testWhatIsAlreadyStoredStartsTicked() async {
+        replies = [(200, """
+        {"version":"ME-PROFILE.1","preferred_name":"Anna","birth_year_month":null,"help_with":["food"],\
+        "needs":[{"code":"allergy"},{"code":"other"}],"needs_other":"Peanuts","updated_at":null,"min_age":18}
+        """)]
+        let model = LioProfileSetupModel()
+        await model.check(with: client())
+        XCTAssertEqual(model.help, [.food])
+        XCTAssertEqual(model.needs, [.allergy, .other])
+        XCTAssertEqual(model.other, "Peanuts")
+    }
+
     func testAServerWithTheFeatureOffShowsNothing() async {
         replies = [(404, "{}")]
         let model = LioProfileSetupModel()
@@ -237,6 +270,59 @@ final class LioProfileSetupTests: XCTestCase {
         XCTAssertEqual(model.step, .name)
         XCTAssertEqual(model.name, "")
         XCTAssertTrue(model.needs.isEmpty)
+    }
+
+    func testAServerTurnedOffHalfwayStoresNothingAndEndsTheSteps() async {
+        let model = await atHelp()
+        replies = [(404, "{}")]
+        model.needs = [.halal, .allergy]
+        await model.advance()
+        XCTAssertNil(model.step)
+        XCTAssertEqual(sent.count, 3)
+        await model.check(with: client())
+        await model.advance()
+        XCTAssertEqual(sent.count, 3)
+    }
+
+    func testWithTheServerOffTickedNeedsAreNeverSent() async {
+        replies = [(404, "{}")]
+        let model = LioProfileSetupModel()
+        await model.check(with: client())
+        model.needs = [.halal]
+        await model.advance()
+        XCTAssertEqual(sent.map(\.httpMethod), ["GET"])
+        XCTAssertNil(sent[0].httpBody)
+    }
+
+    func testWithTheBuildSwitchOffTickedNeedsAreNeverSent() async {
+        let model = LioProfileSetupModel()
+        await model.check(with: nil)
+        model.needs = [.halal]
+        await model.advance()
+        model.later()
+        XCTAssertTrue(sent.isEmpty)
+    }
+
+    func testDeletingSendsAnExplicitNullOrTheRemainingCodes() async throws {
+        replies = [profile(name: "Anna"), profile(name: "Anna")]
+        _ = try await client().deleteBirthYearMonth()
+        XCTAssertEqual(try body(0) as NSDictionary, ["version": "ME-PROFILE.1", "birth_year_month": NSNull()])
+        _ = try await client().remove(keepingHelp: ["food"], keepingNeeds: [], clearingOther: true)
+        XCTAssertEqual(try body(1) as NSDictionary,
+                       ["version": "ME-PROFILE.1", "help_with": ["food"], "needs": [String](), "needs_other": NSNull()])
+    }
+
+    func testAReadCarriesWhatTheMePageShows() async throws {
+        replies = [(200, """
+        {"version":"ME-PROFILE.1","preferred_name":"Anna","birth_year_month":"1994-07","help_with":["food"],\
+        "needs":[{"code":"halal","consented_at":"t","consent_text_version":"v"}],"needs_other":null,\
+        "updated_at":"2026-12-16T08:30:12.345+00:00","min_age":18}
+        """)]
+        let read = try await client().read()
+        XCTAssertEqual(read.helpWith, ["food"])
+        XCTAssertEqual(read.needCodes, ["halal"])
+        XCTAssertNil(read.needsOther)
+        XCTAssertEqual(read.updatedAt, "2026-12-16T08:30:12.345+00:00")
     }
 
     func testAnAnswerAfterTheSessionEndedIsDropped() async {

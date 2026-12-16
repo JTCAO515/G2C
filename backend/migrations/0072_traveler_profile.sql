@@ -13,7 +13,9 @@ CREATE TABLE public.cj_traveler_profile (
  needs jsonb NOT NULL DEFAULT '{}'::jsonb CHECK(
   jsonb_typeof(needs)='object'
   AND needs - ARRAY['vegetarian','halal','allergy','reduced_mobility','with_children','with_seniors','other'] = '{}'::jsonb
-  AND NOT jsonb_path_exists(needs,'$.* ? (@.type() != "object" || !exists(@.consented_at) || !exists(@.consent_text_version))')),
+  -- strict for the value itself (lax would unwrap an array), lax for its keys (a missing key must match the filter).
+  AND NOT jsonb_path_exists(needs,'strict $.* ? (@.type() != "object")')
+  AND NOT jsonb_path_exists(needs,'$.* ? (!exists(@.consented_at) || !exists(@.consent_text_version) || @.consented_at.type() != "string" || @.consent_text_version.type() != "string")')),
  needs_other text CHECK(needs_other IS NULL OR (char_length(needs_other) BETWEEN 1 AND 60 AND needs ? 'other')),
  updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );

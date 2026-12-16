@@ -169,7 +169,8 @@ LIO_SWITCHES=frozenset({
     'CJ_JOURNEY',
     # Build 101 (#1883): GET/PUT /v4/me/profile, the setup profile (cj_api.me_profile; api only; only 'off'/'on', anything
     # else is off) and its minimum age (absent = 18, the privacy policy's). Registered only: absent stays off. Hong Kong
-    # needs migration 0072 and the privacy policy that names these fields before it is turned on.
+    # turns it on only after all three: migration 0072, the privacy policy that names these fields, and a shipped App
+    # build whose Me page can show and delete them (the consent text on the setup steps promises that).
     'CJ_ME_PROFILE','CJ_ME_PROFILE_MIN_AGE',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.

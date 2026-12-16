@@ -575,7 +575,7 @@
       "version": 72,
       "name": "traveler_profile",
       "file": "backend/migrations/0072_traveler_profile.sql",
-      "sha256": "cb1c762a86a33c1494fa4af08682cc18e0b46a5e5899f835adac8e4db4dfc717",
+      "sha256": "31f7f67dbcc468480eef3d17c8e31a42201ff62e357be401291408e3e69cb99a",
       "down": "backend/migrations/down/0072_traveler_profile.down.sql",
       "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
     }

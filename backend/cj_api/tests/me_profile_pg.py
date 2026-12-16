@@ -166,7 +166,11 @@ def main(config, conninfo):
         expect(lambda: conn.execute('UPDATE cj_traveler_profile SET scope=%s WHERE scope=%s', (bob, alice)), '42501')
         bind()
         expect(lambda: conn.execute('TRUNCATE cj_traveler_profile'), '42501')
-        for bad in ('{"halal":{}}', '{"halal":true}', '{"halal":{"consented_at":"t"}}',
+        for bad in ('{"halal":{}}', '{"halal":true}', '{"halal":{"consented_at":"t"}}', '{"halal":[]}',
+                    '{"halal":[{"consented_at":"t","consent_text_version":"v"}]}', '{"halal":null}',
+                    '{"halal":{"consented_at":null,"consent_text_version":null}}',
+                    '{"halal":{"consented_at":"t","consent_text_version":null}}',
+                    '{"halal":{"consent_text_version":"v"}}',
                     '{"diabetes":{"consented_at":"t","consent_text_version":"v"}}', '[]'):
             bind()
             expect(lambda: conn.execute('UPDATE cj_traveler_profile SET needs=%s::jsonb WHERE scope=%s', (bad, alice)), '23514')
