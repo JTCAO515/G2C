@@ -279,6 +279,75 @@ class Trace(unittest.TestCase):
         self.assertEqual([entry['key'] for entry in slim], ['model.tool_turn.0', None, 'tool.0.0'])
 
 
+class WhatTheTravelerReads(unittest.TestCase):
+    """#3353 review P1: whole turns through handle_turn. Whatever the model writes, a trip_edit turn never says the trip changed."""
+
+    CLAIMS = ('已经把长城换成颐和园了。', '第二天已经换成颐和园。', '改好了，第二天现在是颐和园。', "I've moved the Great Wall to day 3.",
+              '已经帮你把行程改好了。', '你的行程已更新。', 'Your itinerary has been updated.',
+              '已经把长城换成颐和园了，还要改别的吗？', 'Done, anything else?', '长城挪到第三天了？')
+    DONE = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+
+    def turn(self, final, result=None, *, state=SAVED, locale='zh'):
+        from cj_api.lio_harness import handle_turn
+        from cj_api.lio_harness.data import ModelTurn, ToolResult
+        turns = []
+        if result is not None:
+            call = ToolCall('c1', EDIT_TRIP, '{"ops": [{"op": "rename_trip", "title": "x"}]}')
+            turns.append(ModelTurn(message=dict(role='assistant', content=None), tool_calls=(call,)))
+        turns += [ModelTurn(final)] * 4
+
+        class Model:
+            def complete(self, request):
+                return turns.pop(0)
+
+        class Tools:
+            def definitions(self):
+                return ()
+
+            def call(self, call, request, state):
+                return ToolResult(result, ok=result == trip.PROPOSED)
+
+        class Store:
+            def load(self, request):
+                return state
+
+            def commit(self, request, result):
+                pass
+
+        request = TurnRequest('run-1', SCOPE, 'message-1', CHANGES[0], locale, DAY)
+        done = handle_turn(request, Ports(state=Store(), model=Model(), tools=Tools(), trip_edit=editable))
+        self.assertTrue(done.handled)
+        self.assertEqual(done.trace['route']['intent'], 'trip_edit')
+        return done.reply.text
+
+    def test_after_a_proposal_the_answer_is_the_fixed_one(self):
+        from cj_api.lio_harness.trip_edit import REPLIES
+        for state in (SAVED, replace(SAVED, writes=(self.DONE,))):
+            for claim in self.CLAIMS:
+                self.assertEqual(self.turn(claim, trip.PROPOSED, state=state), REPLIES['proposed'][0], claim)
+
+    def test_without_any_call_a_claim_is_not_shown(self):
+        from cj_api.lio_harness.trip_edit import REPLIES
+        for state in (SAVED, replace(SAVED, writes=(self.DONE,))):
+            for claim in self.CLAIMS:
+                self.assertEqual(self.turn(claim, state=state), REPLIES['not_proposed'][0], claim)
+
+    def test_one_clarifying_question_is_the_models_own(self):
+        for question, locale in (('你想把长城挪到第几天？', 'zh'), ('Which day do you want the Great Wall on?', 'en')):
+            self.assertEqual(self.turn(question, locale=locale), question)
+
+    def test_each_outcome_has_its_sentence(self):
+        from cj_api.lio_harness.trip_edit import REPLIES
+        for result, key in ((trip.ACCEPTED, 'accepted'), (trip.UNKNOWN, 'unknown'),
+                            (trip.NOT_SAVED + '时间和别的点重叠。', 'not_proposed'), (trip.UNAVAILABLE, 'not_proposed')):
+            self.assertEqual(self.turn('改好了。', result), REPLIES[key][0], key)
+            self.assertEqual(self.turn('All done.', result, locale='en'), REPLIES[key][1], key)
+
+    def test_a_question_after_a_proposal_is_still_the_fixed_answer(self):
+        from cj_api.lio_harness.trip_edit import REPLIES
+        self.assertEqual(self.turn('你想把长城挪到第几天？', trip.PROPOSED), REPLIES['proposed'][0])
+
+
 SYSTEM_PROMPT_SHA256 = '037229d880a129c1815f0c59fe81d370dcb6028c88b8c5665636e9e9c6fa69d6'
 
 

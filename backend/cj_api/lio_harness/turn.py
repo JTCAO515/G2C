@@ -24,6 +24,7 @@ from .router import route_intent
 from .switch import safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
+from . import trip_edit
 
 
 def _about_lio(request, state):
@@ -117,6 +118,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if unvouched != draft.text:
             trace['guarantee_stripped'] = True
             draft = replace(draft, text=unvouched)
+        if trip_edit.applies(route) and draft.finish != 'content_filter':
+            # #2644: before the checks, so what they weigh is what the traveler would read.
+            settled = trip_edit.settle(draft.text, trace['calls'], request)
+            trace['trip_edit'] = trip_edit.outcome(trace['calls'])
+            draft = replace(draft, text=settled, finish='stop')
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)

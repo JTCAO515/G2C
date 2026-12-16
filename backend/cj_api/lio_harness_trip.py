@@ -12,6 +12,7 @@ import logging
 from .lio_harness.data import ToolResult, TripFile, WriteStatus, write_action
 from .lio_harness.ports import perform
 from .lio_harness.switch import trip_edit_enabled, trip_ensure_enabled, trip_read_enabled
+from .lio_harness.trip_edit import ACCEPTED, NOT_SAVED, PROPOSED, UNAVAILABLE, UNKNOWN
 
 _audit = logging.getLogger('cj_usage.audit')
 # The rows of the intent table that are talk about the trip to China. Not a greeting or "who are you", not a memory
@@ -93,11 +94,6 @@ def first_journey(database, scope, intent, *, enabled=trip_ensure_enabled, ops=_
 # One proposal per traveler message: the write key is account, message, kind and this target.
 EDIT_TARGET = 'trip:edit'
 _LABEL = '行程修改建议'
-PROPOSED = '已生成修改建议，等旅客在 App 里确认；还没有改行程，不能说已经改好。'
-ACCEPTED = '这次的修改建议旅客已经在 App 里确认过。不要再提交一次。'
-UNKNOWN = '提交结果未知，不要重发，也不要说已经改好。'
-NOT_SAVED = '没有生成修改建议，行程没有变。'
-UNAVAILABLE = '现在不能生成修改建议，行程没有变。告诉旅客可以在 App 的行程页里自己改。'
 NOT_AN_EDIT = ('The arguments of this call were not {"ops": [...]}, so nothing was proposed. Send the call again with one '
                'JSON object holding only ops.')
 
