@@ -1,7 +1,7 @@
 import Foundation
 
-/// Me's profile rows on `/v4/me/profile` (#2672, contracts/me/ME-PROFILE-V1.md). The page changes the name and the birth
-/// month and deletes the rest; it never ticks a need, so nothing here sends a consent text version.
+/// Me's profile rows on `/v4/me/profile` (#2672, contracts/me/ME-PROFILE-V1.md). The page changes or deletes the name and
+/// the birth month and deletes the rest; it never ticks a need, so nothing here sends a consent text version.
 public extension LioProfileSetupClient {
     var meProfileSource: LioMeProfileSource {
         LioMeProfileSource(owner: owner, load: { LioMeProfile(try await read()) }) { shown, wanted in
@@ -12,8 +12,9 @@ public extension LioProfileSetupClient {
 
 extension LioProfileSetupClient {
     func saveMe(from shown: LioMeProfile, to wanted: LioMeProfile) async throws -> LioProfileRequired {
-        if wanted.preferredName != shown.preferredName, let name = wanted.preferredName {
-            return try await saveName(name)
+        if wanted.preferredName != shown.preferredName {
+            if let name = wanted.preferredName { return try await saveName(name) }
+            return try await deleteName()
         }
         if wanted.birthYearMonth != shown.birthYearMonth {
             if let value = wanted.birthYearMonth { return try await saveBirthYearMonth(value) }

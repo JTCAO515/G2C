@@ -89,6 +89,40 @@ import Testing
         #expect(server.ticks == ticks)
     }
 
+    @Test func deletingTheNameSendsNullAndLeavesEverythingElseAsItWas() async throws {
+        let server = StoredProfile()
+        let before = server.row, ticks = server.ticks
+        let source = server.client.meProfileSource
+        let shown = try await source.load()
+        let kept = try await source.save(shown, LioMeUnderstanding.removing(.name, from: shown))
+        #expect(kept.preferredName == nil)
+        #expect(server.row["preferred_name"] is NSNull)
+        #expect(server.row["birth_year_month"] as? String == before["birth_year_month"] as? String)
+        #expect(server.row["help_with"] as? [String] == before["help_with"] as? [String])
+        #expect(server.row["needs_other"] as? String == before["needs_other"] as? String)
+        #expect(server.ticks == ticks)
+    }
+
+    @Test func theNameRequestNamesOnlyTheName() async throws {
+        let sent = try #require(try await perform(Server()) { LioMeUnderstanding.removing(.name, from: $0) })
+        #expect(Set(sent.keys) == ["version", "preferred_name"])
+        #expect(sent["preferred_name"] is NSNull)
+    }
+
+    @Test func afterTheNameIsDeletedTheNextOpenAsksAgain() async throws {
+        let server = StoredProfile()
+        let complete = LioProfileSetupModel()
+        await complete.check(with: server.client)
+        #expect(complete.step == nil)
+        let source = server.client.meProfileSource
+        let shown = try await source.load()
+        _ = try await source.save(shown, LioMeUnderstanding.removing(.name, from: shown))
+        // A new model is what the next launch of the app has.
+        let nextLaunch = LioProfileSetupModel()
+        await nextLaunch.check(with: server.client)
+        #expect(nextLaunch.step == .name)
+    }
+
     @Test func deletingANeedRemovesItFromTheServerAndKeepsTheOthersConsent() async throws {
         let server = StoredProfile()
         let ticks = server.ticks

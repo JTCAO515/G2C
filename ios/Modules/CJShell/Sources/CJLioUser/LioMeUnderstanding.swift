@@ -166,7 +166,7 @@ struct LioUnderstandingGroup: Identifiable, Equatable {
         func titles() -> (en: String, zh: String) {
             switch self {
             case .basics: ("Basics", "基本信息")
-            case .help: ("How Lio helps you", "Lio 怎么帮你")
+            case .help: ("What you most often need help with", "你最常需要的帮助")
             case .health: ("Food and health", "饮食与健康需求")
             case .travel: ("Travel and companions", "出行与同行人")
             case .preferences: ("Preferences and habits", "偏好与习惯")
@@ -218,11 +218,11 @@ enum LioMeUnderstanding {
         return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
     }
 
-    /// Removes what one profile row stands for. The name is not removable here: it is changed, not deleted.
+    /// Removes what one profile row stands for.
     static func removing(_ field: LioUnderstandingRow.Field, from profile: LioMeProfile) -> LioMeProfile {
         var next = profile
         switch field {
-        case .name: break
+        case .name: next.preferredName = nil
         case .birth: next.birthYearMonth = nil
         case .helpWith(let code): next.helpWith.removeAll { $0 == code }
         case .need(let code): next.needs.removeAll { $0 == code }
@@ -240,19 +240,19 @@ enum LioMeUnderstanding {
         var sentences: [String] = []
         if let profile {
             if let name = nonBlank(profile.preferredName) {
-                sentences.append(l.text("Lio calls you \(name).", "Lio 称呼你为 \(name)。"))
+                sentences.append(l.text("You asked to be called \(name).", "你填的称呼是 \(name)。"))
             }
             if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
                 sentences.append(l.text("You were born in \(month).", "你出生于 \(month)。"))
             }
             let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
             if !help.isEmpty {
-                sentences.append(l.text("You’d like Lio’s help with \(joined(help, l)).", "你希望 Lio 帮你\(joined(help, l))。"))
+                sentences.append(l.text("You most often need help with \(joined(help, l)).", "你最常需要的帮助：\(joined(help, l))。"))
             }
             var wishes = profile.needs.compactMap { LioMeProfileCodes.need($0, l) }
             if let other = nonBlank(profile.needsOther) { wishes.append(other) }
             if !wishes.isEmpty {
-                sentences.append(l.text("You asked Lio to keep in mind: \(joined(wishes, l)).", "你请 Lio 留意：\(joined(wishes, l))。"))
+                sentences.append(l.text("Noted in your profile: \(joined(wishes, l)).", "你的资料里记着：\(joined(wishes, l))。"))
             }
         }
         let used = memories.filter { !$0.deactivated }
@@ -274,10 +274,16 @@ enum LioMeUnderstanding {
             sentences.append(l.text("\(category): “\(text)”.", "\(category)：「\(text)」。"))
         }
         if sentences.count < 2 {
-            sentences.append(l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
+            // Lio reads saved memories and not the profile, so only memories may be said to shape its suggestions.
+            sentences.append(used.isEmpty ? notUsedInAnswers(l)
+                : l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
         }
         sentences.append(closing)
         return Array(sentences.prefix(6))
+    }
+
+    static func notUsedInAnswers(_ l: LioLanguage) -> String {
+        l.text("These are only saved in your account. Lio doesn’t use them when answering.", "这些只保存在你的账号里，Lio 回答时不会用到。")
     }
 
     /// The newest change among the profile and the memories, or nil when neither has a time.
@@ -388,6 +394,7 @@ enum LioMeUnderstanding {
             return true
         } catch {
             if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
+            if case LioProfileFailure.off = error { profile = nil }
             failed = true
             return false
         }
