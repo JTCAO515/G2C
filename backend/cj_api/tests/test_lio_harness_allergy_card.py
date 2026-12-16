@@ -146,6 +146,21 @@ class OnlyAWholeList(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIsNone(allergy.card(ask(text), state()))
 
+    def test_no_card_when_someone_s_reaction_was_told_before_or_behind_a_polite_opening(self):
+        later = 'I am allergic to peanuts. Where can we eat dinner?'
+        for said in (
+                ('我儿子吃鸡蛋会起疹子。', '我对花生过敏，晚饭吃什么'),
+                ('Eggs make my son sick.', later),
+                ('Soy alérgico a los mariscos.', later),
+                ('海鲜アレルギーです', later),
+                ('I am allergic to peanuts.', 'Thanks, my wife gets a rash from mango. Where can we eat dinner?'),
+                ('I am allergic to peanuts.', 'What about my wife, she gets hives from mango. Where can we eat dinner?'),
+                ('我对花生过敏', '谢谢，我老婆吃芒果会起疹子。晚饭吃什么'),
+                ('I am allergic to peanuts.', 'Any place with no mango for my wife?'),
+                ('我对花生过敏', '哪里有不放芒果的店？')):
+            with self.subTest(said=said):
+                self.assertIsNone(allergy.card(ask(said[-1]), state(*said[:-1])))
+
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile
         held = TurnState(traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))

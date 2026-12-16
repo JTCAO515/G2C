@@ -58,27 +58,29 @@ _STRICT = tuple(re.compile(form, re.I) for form in (
     r'^' + _ZH_WHO + r'(?P<list>' + _ZH_LIST + r')(?:严重)?过敏' + _ZH_AFTER,
 ))
 # Words that say something is not to be eaten, the word "allergy" or not. A sentence with one must be a closed form.
-_ALLERGY_WORD = re.compile(r'过敏|乳糖不耐|不耐受|\ballerg|\banaphyla|\bcoeliac|\bceliac|\bintoleran|\breact\w*|\bswell\w*|肿', re.I)
-_AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|不能吃|不能碰|别放|不要|以及"
-                       r"|\b(?:too|as well|also|either|plus|without|avoid\w*|can[’']?t (?:eat|have)|cannot (?:eat|have))\b", re.I)
-# Once an allergy has come up, every other sentence must plainly be about something else: a question or a thank-you.
+_ALLERGY_WORD = re.compile(r'过敏|乳糖不耐|不耐受|\ballerg|\banaphyla|\bcoeliac|\bceliac|\bintoleran|\breact\w*|\bswell\w*|肿|疹|痒|吐|拉肚子|不舒服|呼吸'
+                           r'|\bhives|\brash|\bitch\w*|\bsick|\bvomit\w*|\bthrow(?:s|ing)? up', re.I)
+_AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|不能吃|不能碰|别放|不放|不要|以及"
+                       r"|\b(?:no|too|as well|also|either|plus|without|avoid\w*|can[’']?t (?:eat|have)|cannot (?:eat|have))\b", re.I)
+# In a conversation that brings up an allergy, before or after, every other sentence must plainly be about something
+# else: a question, or a thank-you with nothing after it.
 # "Mango." or "Yes, eggs." after "anything else?" is one more allergen.
-_ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|could we|any|do you|does|thanks?|thank you)\b"
-                        r"|^(?:那)?(?:晚饭|午饭|早饭|今晚|中午|去哪|哪|怎么|什么|有什么|有没有|推荐|谢谢)", re.I)
+_ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|could we|any|do you|does)\b|^(?:thanks?|thank you)$"
+                        r"|^(?:那)?(?:晚饭|午饭|早饭|今晚|中午|去哪|哪|怎么|什么|有什么|有没有|推荐)|^谢谢你?$", re.I)
 _SENTENCE = re.compile(r'[.!?。！？;；\n]+')
 
 
-def _named_in(text, after):
-    """The keys this message names as allergies, or None when it says something that is not one of the closed forms and
-    could bear on them. An empty set: it says nothing about them. `after`: an allergy came up in an earlier message."""
+def _named_in(text):
+    """The keys this message of a conversation about an allergy names, or None when it says something that is not one
+    of the closed forms and could bear on them. An empty set: it is plainly about something else."""
     found = set()
-    sentences = [part.strip() for part in _SENTENCE.split(text) if part.strip()]
-    after = after or bool(_ALLERGY_WORD.search(text))
-    for sentence in sentences:
+    for sentence in (part.strip() for part in _SENTENCE.split(text)):
+        if not sentence:
+            continue
         if not _ALLERGY_WORD.search(sentence):
             if _AND_MORE.search(sentence):
                 return None
-            if after and (_WORD.search(sentence) or not _ELSEWHERE.match(sentence)):
+            if _WORD.search(sentence) or not _ELSEWHERE.match(sentence):
                 return None
             continue
         match = next((m for m in (form.match(sentence) for form in _STRICT) if m), None)
@@ -107,7 +109,7 @@ def card(request, state):
         return None
     told, so_far = set(), []
     for text in said:
-        found = _named_in(text, bool(told))
+        found = _named_in(text)
         if found is None:
             return None
         told |= found
