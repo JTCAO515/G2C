@@ -26,6 +26,10 @@ from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
 from .lio_dialogue_history import dialogue_history_enabled, traveler_message
 
+class _IntakeCutOff(Exception):
+    """The intake output was cut off at its token cap; handled like a rejected intake (#3317)."""
+
+
 CONTEXT='lio_planning_context.1:'
 
 
@@ -459,6 +463,19 @@ class NationalLioPlanning:
             if alternating is not None:return alternating,refs
         return [*messages[:-1],*(traveler_message(text) for text in texts)],refs
 
+    def _intake_output(self,worker,binding,messages,system,source_index,refs):
+        """The intake model's whole output, or None when it ran out of its token cap (#3317). A cut-off intake is
+        unusable like a rejected one, so the RUN goes on as after a rejection (no write; the answer model replies). Its
+        attempt stays unknown in the journal and is not retried. Every other failure is raised as before."""
+        from cj_agent.provider import ProviderUnknown,output_truncated
+        try:
+            return ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
+                (messages,system,worker.provider,source_index),message_refs=refs))
+        except ProviderUnknown as error:
+            if not output_truncated(error):raise
+            logging.getLogger('cj_usage.audit').warning('LIO_INTAKE_TRUNCATED run_id=%s',binding.run_id)
+            return None
+
     def execute(self,worker,binding,state,text,original):
         fixed=self_description(text,original.locale) or greeting_reply(text,original.locale)
         if fixed is not None:return self._reply(worker,binding,state,fixed)
@@ -540,8 +557,7 @@ class NationalLioPlanning:
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SKIPPED run_id=%s',binding.run_id)
         with capture_rejected_intake(binding,check_running=lambda:worker._running(binding))as capture:
             raw=(json.dumps(consult_flow(len(turns)-1)) if skipped else
-                 ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
-                        (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
+                 self._intake_output(worker,binding,messages,system,len(turns)-1,refs))
             def parse(output):
                 return parse_flow(output,turns,refs,binding.message_id,previous,schema=OptionalIntake,clarified_days=clarified,
                                   memory_offset=memory_offset,read_only=read_only,lenient_fixed=partial)
@@ -564,7 +580,10 @@ class NationalLioPlanning:
                 logging.getLogger('cj_usage.audit').info('LIO_FIXED_INTAKE_SET_ASIDE run_id=%s code=%s count=%s named=%s',
                     binding.run_id,diagnostic_code(error),len(items),len(intake_aside))
                 return parsed
-            try:intake,question_fields,facts=parse(raw)
+            try:
+                if raw is None:raise _IntakeCutOff
+                intake,question_fields,facts=parse(raw)
+            except _IntakeCutOff:rejected=True
             except DateSourceUnclear:
                 return self._answer(worker,binding,state,original.locale,
                     '这个日期表达我还拿不准，可以给出具体的年月日吗？',

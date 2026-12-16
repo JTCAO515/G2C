@@ -370,6 +370,33 @@ class WhenItCannot(unittest.TestCase):
             self.assertEqual(logs.output, [f'WARNING:cj_usage.audit:LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool={name}'])
 
 
+class UnreadablePage(unittest.TestCase):
+    """#3317: the official page could not be read."""
+
+    def test_the_model_is_told_it_was_not_read_and_the_page_is_not_asked_for_again(self):
+        unread = dict(source_url=None, retrieved_at='2026-12-16T08:00:00+00:00', request_ref='op-x', excerpts=[],
+                      status='unknown', reason='official_page_unavailable')
+        worker = Worker(tools_table=dict(TABLE, **{'tool.fact': unread}))
+        ctx = context(worker)
+        first = host_tools.call('fact', dict(start_date='2026-12-16', end_date='2026-12-16'), ctx)
+        self.assertEqual(first, ToolResult(tools.PAGE_UNREADABLE, ok=False))
+        self.assertEqual(first.sources, ())
+        self.assertIn('could not be opened', first.content)
+        self.assertIn('Do not say or imply that you checked it', first.content)
+        self.assertNotIn('Nothing matched', first.content)
+        self.assertNotIn('nia.gov.cn', first.content)
+        again = host_tools.call('fact', dict(start_date='2026-12-20', end_date='2026-12-21'), ctx)
+        self.assertEqual(again, first)
+        self.assertEqual([op[1] for op in worker.operations], ['tool.fact'])
+        # Another tool of the same RUN is not affected.
+        self.assertTrue(host_tools.call('visitor_fact', dict(topic='payment'), ctx).ok)
+
+    def test_a_page_that_was_read_and_held_nothing_is_still_no_results(self):
+        result, _ = one('fact', tools.EXAMPLES['fact'], table=dict(TABLE, **{'tool.fact': dict(FACT, excerpts=[])}))
+        self.assertTrue(result.ok)
+        self.assertIn('Nothing matched this call of fact', result.content)
+
+
 class HostWiring(unittest.TestCase):
     """lio_harness_host.WorkerTools is parse, then lio_harness_tools (F-3 host wiring)."""
 

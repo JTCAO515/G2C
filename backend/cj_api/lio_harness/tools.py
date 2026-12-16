@@ -140,6 +140,13 @@ def upstream_failed(name):
             'what you have and say what you could not confirm.' % name)
 
 
+# The official page could not be read at all (#3317). Not `no_results`: nothing was looked at, so nothing was "not found".
+PAGE_UNREADABLE = ('The official immigration page could not be opened this time, and nothing was read from it. Answer without '
+                   'it, say once that you could not check the official page just now, and tell the traveler to confirm entry '
+                   'or visa rules with the National Immigration Administration or their airline. Do not say or imply that you '
+                   'checked it, or that it does or does not say anything. Do not call fact again in this answer.')
+
+
 # The response could not be matched to the request. Preserve the original outcome and evidence.
 BINDING_MISMATCH = MappingProxyType({
     'place_detail': 'The result does not match the requested place. Say you could not verify the place details. '
