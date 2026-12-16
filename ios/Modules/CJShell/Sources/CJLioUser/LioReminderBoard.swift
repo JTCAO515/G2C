@@ -11,6 +11,26 @@ extension LioReminderFeature {
     public static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
 }
 
+/// A-8 (#2852): the same proposal cards at the end of the chat, behind `G2CReminderChatCardsEnabled` (off unless the
+/// build says YES). They read the board the trip home reads, so a kind turned off in either place or in Reminders is
+/// gone from both. Lio's own replies do not know about them.
+enum LioReminderChatCards {
+    static let infoKey = "G2CReminderChatCardsEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+    static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
+    /// The chat shows the first few; the trip home has them all.
+    static let limit = 2
+
+    /// Under a conversation that has been read and is not waiting for a reply.
+    static func shows(enabled: Bool, hasClient: Bool, timelineLoaded: Bool, waitingForReply: Bool) -> Bool {
+        enabled && hasClient && timelineLoaded && !waitingForReply
+    }
+
+    static func shown(_ cards: [LioReminderTrigger], limit: Int?) -> [LioReminderTrigger] {
+        limit.map { Array(cards.prefix(max(0, $0))) } ?? cards
+    }
+}
+
 /// A-8 (#2852): a reminder notification the traveler opened, waiting for the trip home to show its card. Set by the
 /// notification centre's delegate, which may run before any screen exists (a cold start from the notification), so it
 /// waits here until the home takes it. Only Go2China's own identifiers are kept.
@@ -670,6 +690,8 @@ struct LioReminderCards: View {
     let language: LioLanguage
     /// The card a notification opened, drawn out.
     var highlighted: String?
+    /// How many cards at most; nil draws them all.
+    var limit: Int?
     @Environment(\.lioReminderBoard) private var board
     @Environment(\.lioReminderScope) private var scope
     @Environment(\.lioToolServices) private var services
@@ -688,7 +710,7 @@ struct LioReminderCards: View {
             Group {
                 if !cards.isEmpty {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                        ForEach(cards, id: \.dedupeKey) { trigger in card(trigger, board: board, scope: scope) }
+                        ForEach(LioReminderChatCards.shown(cards, limit: limit), id: \.dedupeKey) { trigger in card(trigger, board: board, scope: scope) }
                     }
                     .accessibilityIdentifier("lio.reminder-cards")
                 }
