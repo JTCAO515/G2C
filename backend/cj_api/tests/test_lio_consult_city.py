@@ -49,9 +49,8 @@ class ConsultNamesCity(unittest.TestCase):
     def test_the_resolved_city_reaches_the_city_level_visitor_entry(self):
         # What lio_city carries into RealTools.answer: FACT-query.2 with the city, which matches the Badaling entry.
         _,raw=canonical_tool('visitor_fact',json.dumps(dict(topic='passport_booking')),city=BEIJING)
-        entry=next(e for path in CATALOGUE.glob('*.json') for e in json.loads(path.read_text(encoding='utf-8'))
-                   if e['id']=='visitor.beijing.badaling-passport')
-        checked=datetime.fromisoformat('2026-12-16').replace(hour=12,tzinfo=timezone.utc)
+        latest=max(e['checked_on'] for path in CATALOGUE.glob('*.json') for e in json.loads(path.read_text(encoding='utf-8')))
+        checked=datetime.fromisoformat(latest+'T12:00:00+08:00')
         found=lookup(CATALOGUE,decode_query(raw),evaluated_at=checked,request_ref='t')
         self.assertIn('visitor.beijing.badaling-passport',[entry['id'] for entry in json.loads(found)['entries']])
         _,national=canonical_tool('visitor_fact',json.dumps(dict(topic='passport_booking')),city=None)
