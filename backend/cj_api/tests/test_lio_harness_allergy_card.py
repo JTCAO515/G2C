@@ -76,6 +76,58 @@ class Card(unittest.TestCase):
         self.assertIsNotNone(self.card('Where can we have dinner?', *said))
 
 
+class OnlyAWholeList(unittest.TestCase):
+    """Review of #3326: a card with one allergen missing reads as the whole list, so anything not read in full is no card."""
+
+    def test_no_card_when_part_of_what_was_said_cannot_be_read(self):
+        for said in (
+                ('My kid has peanut, egg and sesame allergies and mango ones. Lunch?',),
+                ('我对花生过敏，还有鸡蛋，晚饭吃什么',),
+                ('我对花生过敏，鸡蛋也不能吃。晚饭吃什么',),
+                ('我对花生过敏，芒果，晚饭吃什么',),
+                ('I am allergic to: peanuts, shrimp. Also eggs. dinner?',),
+                ('I am allergic to peanuts, penicillin and eggs. dinner?',),
+                ('I am allergic to peanuts, squid. dinner?',),
+                ("I am allergic to peanuts. My wife can't eat shellfish either. dinner?",),
+                ('我对花生过敏', '鸡蛋也是。晚饭吃什么'),
+                ('我对花生过敏', '还有芒果。晚饭吃什么'),
+                ('I am allergic to peanuts.', 'Eggs too. Where can we eat dinner?'),
+                ('I am allergic to peanuts.', 'Mango too. Where can we eat dinner?'),
+                ('I am allergic to peanuts.', 'Shellfish as well. dinner?')):
+            with self.subTest(said=said):
+                self.assertIsNone(allergy.card(ask(said[-1]), state(*said[:-1])))
+
+    def test_no_card_for_an_allergen_outside_the_nine_alone_or_beside_one(self):
+        for food in ('squid', 'octopus', 'crayfish', 'salmon', 'chestnuts', 'cheese', 'tofu', 'lychee', 'barley', 'banana'):
+            with self.subTest(food=food):
+                self.assertIsNone(allergy.card(ask(f'I am allergic to peanuts and {food}. Where can we eat?'), state()))
+        for food in ('豆腐', '花椒', '辣椒', '荔枝', '海参', '栗子', '面粉', '榴莲'):
+            with self.subTest(food=food):
+                self.assertIsNone(allergy.card(ask(f'我对花生和{food}过敏，晚饭吃什么', locale='zh'), state()))
+
+    def test_squid_and_its_kind_are_not_fish(self):
+        for food in ('鱿鱼', '鲍鱼', '墨鱼', '章鱼', '甲鱼'):
+            with self.subTest(food=food):
+                self.assertIsNone(allergy.card(ask(f'我对{food}过敏，晚饭吃什么', locale='zh'), state()))
+
+    def test_whole_lists_are_read(self):
+        for text, zh in (('My kid has peanut, egg and sesame allergies. Where can we have lunch?', '花生、鸡蛋、芝麻'),
+                         ('I am allergic to eggs, soy and sesame. What can we order?', '鸡蛋、大豆、芝麻'),
+                         ('我对花生、鸡蛋和芝麻过敏，晚饭吃什么', '花生、鸡蛋、芝麻')):
+            with self.subTest(text=text):
+                card = allergy.card(ask(text), state())
+                self.assertIsNotNone(card)
+                for word in zh.split('、'):
+                    self.assertIn(word, card.zh)
+
+    def test_a_long_conversation_is_read_in_linear_time(self):
+        import time
+        said = ['I am allergic to shellfish.'] + ['How do I get to the station number seven by metro?'] * 400
+        started = time.perf_counter()
+        allergy.card(ask('Is the Bund far?'), state(*said))
+        self.assertLess(time.perf_counter() - started, 1.0)
+
+
 class Catalogue(unittest.TestCase):
     def test_all_nine_allergens_fit_in_both_fields(self):
         zh = allergy.ZH.format('、'.join(row[1] for row in allergy.ALLERGENS))
