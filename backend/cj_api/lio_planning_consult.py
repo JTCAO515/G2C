@@ -264,9 +264,26 @@ def _service_question(part):
     return True
 
 
+# Thanks or emoji after the question mark say nothing about the plan; the question is judged without them. Only at the
+# very end and only these words: anything else after the question is judged as before.
+_PLEASANTRY = re.compile(
+    r'(?<=[？?])(?:\s*(?:谢谢(?:你|您|啦)?|多谢|thanks(?: (?:so much|a lot))?|thank you(?: (?:so|very) much)?)(?![a-z])[\s!！。.~～]*|'
+    r'[\s\u2600-\u27bf\ufe0f\u200d\U0001f300-\U0001faff]+)+\Z', re.I)
+# Fact questions that the request words would stop ("we", "next", "best", 出发). Each is the whole turn, so none can
+# carry an edit beside it.
+_WHOLE_FACT = re.compile(
+    r"(?:高铁|动车|火车|大巴)几点(?:出发|发车)[吗呢]?[？?]?|"
+    r"what(?:'s| is) the weather(?: like)? (?:next week|next month|this weekend)\??|"
+    r"do (?:we|i) need (?:(?:our|my) )?(?:passports?|id) for the (?:high-speed train|train|flight)\??|"
+    r"what(?:'s| is) the best way to get to (?-i:[A-Z])[a-z'-]*\??", re.I)
+
+
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
+    text = _PLEASANTRY.sub('', text)
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
+    if _WHOLE_FACT.fullmatch(straight.strip()):
+        return True
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):
         return False
     # A fact question cannot qualify a neighbouring edit, even if intake missed its source.
