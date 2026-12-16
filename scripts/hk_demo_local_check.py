@@ -505,7 +505,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
 
 
 def step_program():
-    """deploy/release-tools/step-release-program.py, a host program: its constants, main() not run."""
+    """deploy/release-tools/step-release-program.py (S25: 71 -> 72), a host program: its constants, main() not run."""
     path=Path(__file__).resolve().parents[1]/'deploy/release-tools/step-release-program.py'
     namespace={'__name__':'step_release_program','__file__':str(path)}
     exec(compile(path.read_text(),str(path),'exec'),namespace)
@@ -604,6 +604,37 @@ QUALIFY_DRIFTS+=(
      "subject ~ '^companion:(spouse|partner|child|parent|grandparent|sibling|friend|colleague|other)$')",
      "SELECT m.conrelid::regclass::text"),
 )
+# S25 0072 (#3315): one drift per cj_traveler_profile readback (alias p).
+QUALIFY_DRIFTS+=(
+    ('ALTER TABLE public.cj_traveler_profile NO FORCE ROW LEVEL SECURITY',
+     'ALTER TABLE public.cj_traveler_profile FORCE ROW LEVEL SECURITY',
+     "SELECT p.relname,p.relrowsecurity"),
+    ('ALTER POLICY traveler_profile_runtime ON public.cj_traveler_profile TO cj_m1_runtime,cj_local_cleanup',
+     'ALTER POLICY traveler_profile_runtime ON public.cj_traveler_profile TO cj_m1_runtime',
+     "SELECT p.policyname,p.cmd"),
+    ('CREATE TRIGGER cj_drift BEFORE TRUNCATE ON public.cj_traveler_profile EXECUTE FUNCTION public.cj_journey_append_only()',
+     'DROP TRIGGER cj_drift ON public.cj_traveler_profile',
+     "FROM pg_trigger p WHERE p.tgrelid='public.cj_traveler_profile'"),
+    ('GRANT DELETE ON public.cj_traveler_profile TO cj_m1_runtime',
+     'REVOKE DELETE ON public.cj_traveler_profile FROM cj_m1_runtime',
+     "FROM information_schema.role_table_grants p "),
+    ('GRANT UPDATE(scope) ON public.cj_traveler_profile TO cj_m1_runtime',
+     'REVOKE UPDATE(scope) ON public.cj_traveler_profile FROM cj_m1_runtime',
+     "FROM information_schema.column_privileges p "),
+    ('CREATE ROLE cj_drift_owner NOLOGIN; ALTER TABLE public.cj_traveler_profile OWNER TO cj_drift_owner',
+     'ALTER TABLE public.cj_traveler_profile OWNER TO CURRENT_USER; DROP ROLE cj_drift_owner',
+     "SELECT p.relname,p.relowner="),
+    ('ALTER TABLE public.cj_traveler_profile DROP CONSTRAINT cj_traveler_profile_scope_fkey;'
+     'ALTER TABLE public.cj_traveler_profile ADD CONSTRAINT cj_traveler_profile_scope_fkey FOREIGN KEY(scope) '
+     'REFERENCES public.cj_message_scope(scope) ON DELETE NO ACTION',
+     'ALTER TABLE public.cj_traveler_profile DROP CONSTRAINT cj_traveler_profile_scope_fkey;'
+     'ALTER TABLE public.cj_traveler_profile ADD CONSTRAINT cj_traveler_profile_scope_fkey FOREIGN KEY(scope) '
+     'REFERENCES public.cj_message_scope(scope) ON DELETE CASCADE',
+     "SELECT p.confrelid::regclass::text"),
+    ('ALTER TABLE public.cj_traveler_profile ADD CONSTRAINT cj_drift CHECK(preferred_name IS NULL) NOT VALID',
+     'ALTER TABLE public.cj_traveler_profile DROP CONSTRAINT cj_drift',
+     "AND p.contype='c'"),
+)
 
 
 def seed_legacy_memory(operator,step,control):
@@ -633,7 +664,7 @@ def seed_legacy_memory(operator,step,control):
 
 
 def check_step_qualify(operator,control,step):
-    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 71 for S24) and prints only its
+    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 71 for S24, 72 for S25) and prints only its
     marker; each drift in QUALIFY_DRIFTS fails it at the READBACK query meant to catch it, and undone it passes
     again."""
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
@@ -929,14 +960,18 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
                     step=step_program()
                     if step['TARGET']==71:seed_legacy_memory(operator,step,control)
                     assert json.loads(run_step_program(step['EXPECT'],control))==step['EXPECTED']
-                    # 0071's fill as counts (S24): the in-image programs run verbatim before and after the upgrade
-                    fill=step['memory_fill'](json.loads(run_step_program(step['MEMORY_FROM'],control)))
+                    # S25: the pool-account count (POOL_COUNT), verbatim, before and after the upgrade
+                    if 'POOL_COUNT' in step:pool=step['pool_rows'](run_step_program(step['POOL_COUNT'],control))
+                    # 0071's fill as counts (S24 program only): the in-image programs run verbatim before and after
+                    fill=step['memory_fill'](json.loads(run_step_program(step['MEMORY_FROM'],control))) if 'MEMORY_FROM' in step else None
                     if step['TARGET']==71:
                         assert fill['provenance']=={'stated':3,'confirmed_inference':1,'unconfirmed_inference':2},fill
                         assert fill['origin_kind']=={'job':1},fill
                 demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
-                if direct:
+                if direct and 'MEMORY_AT_TARGET' in step:
                     assert json.loads(run_step_program(step['MEMORY_AT_TARGET'],control))==fill
+                if direct and 'POOL_COUNT' in step:
+                    assert step['pool_rows'](run_step_program(step['POOL_COUNT'],control))==pool
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
             result=checkpoint.verified(base/'manifest.json')
@@ -2848,7 +2883,7 @@ if __name__=='__main__':
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
             # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, the 67
             # chain from 63 and the 71 chain from 67 (deploy/hk/schema_chain.py); 64..66 and 68..70 are never a HK
-            # schema. The step program's TARGET (71, S24) is also rehearsed as one direct upgrade.
+            # schema. The step program's TARGET (72, S25) is also rehearsed as one direct upgrade.
             for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
                                                    if not schema_chain.inside_chain(v))):
                 chain=after59_migrations(root,migrations) if version==60 else migrations[:version]

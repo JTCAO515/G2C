@@ -26,11 +26,11 @@ import sys
 CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
-# The installed policy (step 21 rotation; accepted[1] = 64d6a23a, the step-21 source with migrations 0064-0067; the live
-# S23 4d5cebfe carries the same set). The step-24 draft 30b8292d (accepted[1] = 55fa95e5, 0068-0070 only) was never
-# installed: 0071 (#3278) joined the S24 source, so step 24 rotates from this installed copy instead (HK readback 12-15).
-PREVIOUS = STATE / 'policy-d3258b21-64d6a23a-20261208.json'
-PREVIOUS_SHA = '6ed2bd420255a9ff3ab89ddef2c2aa11b765967bfbceb98c88e022e7dcf877ee'
+# The installed policy (step 24 rotation, installed 2026-12-15T20:27Z by install-reviewed-abi-20261215-step24.py;
+# accepted[1] = ffa67190's set with migrations 0068-0071, which the live S24 59fef782 carries). Step 25 rotates from it:
+# 0072 (#3315) changes backend/migrations/manifest.json.
+PREVIOUS = STATE / 'policy-4d5cebfe-ffa67190-20261215.json'
+PREVIOUS_SHA = '7d9e3028f65d7f16b5c27ba3b8deb2552b16ec0dd61c9cc073cdc06f96febb3d'
 
 
 def source_set(source, names):

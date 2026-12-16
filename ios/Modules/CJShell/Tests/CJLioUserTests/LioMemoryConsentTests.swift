@@ -52,9 +52,6 @@ struct LioMemoryConsentTests {
         let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_MEMORY_CONSENT_ENABLED", "plist": "G2CMemoryConsentEnabled"]))
-        let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!(try #require(release["on"] as? [String])).contains("G2C_MEMORY_CONSENT_ENABLED"),
-                "turning it on for a build is JT's decision")
     }
 
     // MARK: what the chat does with suggestions

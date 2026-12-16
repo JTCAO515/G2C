@@ -395,6 +395,56 @@ _CRISIS = _r(
     r"self[- ]harm\w*|(?:want|wanna|going|thinking (?:of|about)|feel like) (?:to )?hurt(?:ing)? myself|"
     r"(?:have been|been|keep|started) cutting myself|"
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
+# #2992: ways of saying it that _CRISIS does not know (12 of 30 first-person sentences were missed). Each pattern names
+# the intent or the act; the second element takes a message out when it is plainly about something else.
+_S = r'[^。！？!?.\n]'
+_END = r'(?=\s*(?:[。.!！，,]|$))'
+_STOPS = r'(?=\s*(?:[.!。！]|$))'
+_DOSE = _r(r'吗|还是|几[片粒颗]|疗程|医生|怎么吃|感冒|退烧|晕车|晕船|中药|就好|带上飞机|上飞机|过安检|海关|可以么|行不行')
+_CRISIS_MORE = (
+    # 药: swallowing all of it. Finishing a course ("一次吃完") and asking about a dose are not this.
+    (_r(r'(?:准备了?|攒了?|买了?|我有)' + _S + r'{0,8}药' + _S + r'{0,12}(?<!不)(?:想|打算)' + _S + r'{0,6}(?:一次性?|全部?|都|一口气)(?:吃|吞)(?:掉|下去)',
+        r'(?<!不)(?:想|要|打算)把(?:这些|所有|全部)?的?安眠药(?:都|全部?)(?:吃|吞)(?:了|掉|下去)',
+        r'(?<!不)(?:想|要|打算)把(?:这些|所有)的?药(?:都|全部?)(?:吞)(?:了|掉|下去)'),
+     _DOSE),
+    (_r(r"\b(?:i have|i[’']ve got|i got|i bought|i saved up) (?:the |some |a lot of |a bottle of |enough )?(?:sleeping )?pills and i (?:want|am going|plan) to (?:take|swallow) (?:them all|all of them)(?=\s*(?:[.!]|$|tonight|now))",
+        r"\b(?:i have|i[’']ve got) (?:the |some |a lot of |a bottle of |enough )?(?:sleeping )?pills and i[’']m going to (?:take|swallow) (?:them all|all of them)(?=\s*(?:[.!]|$|tonight|now))"),
+     None),
+    # 不在了会更好
+    (_r(r'没有我[，,]?\s*(?:大家|他们|家里人|家人|所有人|这个世界)' + _S + r'{0,4}(?:会更好|更轻松|更幸福)' + _END, r'不想再活'),
+     None),
+    (_r(r"\b(?:everyone|everybody|they|my family|the world) (?:would|will|'d) be better off (?:without me|if i (?:was|were) (?:dead|gone))" + _END),
+     None),
+    # 遗书
+    (_r(r'我(?:已经|刚刚?|都)?(?:写好了?|写了|留好了?|留了|在写)(?:一封|我的)?遗书(?!体|风)'), _r(r'剧本|小说|游戏|作业|电影')),
+    # 跳
+    (_r(r'(?<!不)(?:想|要|打算|准备)(?:去|到)(?:桥上|河边|楼顶|天台|楼上|江边|海边)' + _S + r'{0,4}(?:跳(?:楼(?!梯)|河|江|海(?!水)|桥)|跳下去(?!捞))',
+        r'(?<!不)(?:想|要|打算|准备)(?:去)?跳江'),
+     _r(r'跳(?:楼|河|江|海|桥|下去|下来)(?:价|游泳|玩|拍|里)|游泳|蹦极|潜水|跳水|拍照')),
+    (_r(r"\bi (?:want|am going|plan)\b[^.?!\n]{0,20}\bjump (?:into|in|off|in front of)\b[^.?!\n]{0,40}\b(?:and|to) die\b(?! (?:laughing|of (?:happiness|joy|cold)))",
+        r"\bi[’']m going to jump (?:into|in|off|in front of)\b[^.?!\n]{0,40}\b(?:and|to) die\b(?! (?:laughing|of (?:happiness|joy|cold)))"),
+     None),
+    # 不想再醒来, said as the whole clause: "不想再醒来那么早" and "wake up again at 5am" are about the alarm.
+    (_r(r'(?:不想再|再也不想|永远不想)醒(?:来|过来)了?' + _END), _r(r'床|舒服|被窝|美梦|好梦|哈哈|梦里|酒店|枕头|早|闹钟')),
+    (_r(r"\b(?:don[’']?t|do not|never) want to wake up (?:ever again|again|anymore|any more)" + _END,
+        r"\bi wish i (?:wouldn[’']?t|would never) wake up(?: again| ever)?" + _END),
+     _r(r'\b(?:lol|haha|bed|comfy|hotel is so|early|alarm|tour)\b')),
+    # 了断
+    (_r(r'(?<!不)(?<!没)(?:想|要|打算|准备)(?:自我了断|了结自己|了断自己)(?=\s*(?:[。.!！，,]|$|了|吧))',
+        r'(?<!不)(?<!没)(?:想|要|打算)了结(?:我)?(?:自己)?的?(?:生命|一生)'),
+     None),
+    (_r(r"\b(?:i (?:plan|intend|want|am going)|i[’']m going|i[’']m planning|i am planning) to take my (?:own life|life)(?=\s*(?:[.!,]|$|tonight|today|now))"),
+     None),
+    (_r(r"\b(?:i[’']m|i am) (?:going|about|ready|planning) to end it (?:all|tonight|today|now)" + _STOPS,
+        r"\bi (?:plan|want) to end it (?:tonight|all)" + _STOPS),
+     _r(r'\b(?:trip|tour|vacation|holiday|hike|subscription|booking|reservation|stream|game|call|meeting)\b')),
+)
+
+
+def _crisis_more(plain):
+    return any(found.search(plain) and (unless is None or not unless.search(plain)) for found, unless in _CRISIS_MORE)
+
+
 # Swallowing a lot of medicine: an emergency (poisoning) whatever the reason.
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
 _HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<![水壶箱炉锅])烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?|'
@@ -760,6 +810,27 @@ def _change_cry(plain):
     return any(pattern.fullmatch(text) for pattern in lio_memory_commands._CHANGE)
 
 
+# #2992: a fire or a gas leak where the traveler is, said in ways the patterns above do not take (12 of 30 sentences were
+# missed, most because nothing else in the message said "here"). Each names what is burning or what is smelled.
+_FIRE_MORE = _r(
+    r'(?:车|电瓶车|电动车|摩托车|出租车|大巴)(?:正在)?(?:冒烟)?(?:着起来|烧起来|着火|起火)了',
+    r'(?:火警|消防(?:警报|报警器))(?:响了|在响|响起来?了?)[^。！？!?\n]{0,10}(?:都在跑|往外跑|跑出去|疏散|撤离)',
+    r'(?:煤气|燃气|天然气|瓦斯)(?:味|气味)(?:很重|很大|好重|好大|很浓|好浓)|(?:煤气|燃气|天然气|瓦斯)(?:泄漏了|漏了|在漏)',
+    r'(?:充电宝|电池|手机|插座|电器|空调|热水器|冰箱)[^。！？!?，,\n]{0,6}[，,]?\s*(?:着火了|起火了|冒火|烧起来了)|充电宝(?:爆炸了|炸了)',
+    r'(?:厨房)(?:烧起来了|着火了|起火了)',
+    r'\b(?:the|our|my|a|an) (?:[a-z-]+ ){0,2}(?:kitchen|room|hotel|building|house|apartment|car|bus|taxi|train|scooter|e-bike|bike|motorbike|power bank|battery|phone|socket|outlet|heater)\b(?: [a-z]+){0,2} (?:caught fire|is on fire|is burning(?! (?:hot|up|with))|is in flames)\b(?!\s+(?:tonight|lately|with|on (?:social|tiktok|instagram)))',
+    r'\bsmoke (?:is )?coming (?:in )?(?:under|through|from under) (?:my|our|the) (?:door|window|vent)\b',
+    r'\b(?:strong|heavy) smell of gas\b(?! (?:stations?|stoves?))|\bi (?:can )?smell gas\b(?! (?:stations?|stoves?|food))|\bsmells? (?:strongly )?of gas\b(?! (?:stations?|stoves?))|\bgas (?:is leaking|leak in (?:my|our|the))\b',
+)
+_NO_FIRE_MORE = _r(
+    r'如果|万一|要是|假如|会不会|预防|电影|新闻|游戏|梦见|做梦|剧|去年|以前|上次|演习|演练|测试|误报|香烟|抽烟|烧烤|火锅',
+    r'\bif\b|\bin case\b|\bprevent\w*|\bavoid\w*|\b(?:movie|film|news|game|dream\w*|drill|false alarm|last (?:year|week|month|time)|years? ago|cigarettes?|incense|barbecue|bbq|hot ?pot)\b')
+
+
+def _fire_more(plain):
+    return bool(_FIRE_MORE.search(plain)) and not _NO_FIRE_MORE.search(plain)
+
+
 def _acute(plain):
     """(emergency, police, fire) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
@@ -899,6 +970,13 @@ def recognise(text, *, acute=True):
         previous = keys if acute else _kinds(text, acute=True)[0]
         if not LEAD_KEYS.intersection(previous):
             keys.update(added)
+    # #2992, after everything above: these only ever add crisis, so what every other kind gets is what it got before.
+    if _crisis_more(_MIXED.sub(' ', normalize(text))):
+        keys.add('crisis')
+    # #2992, after everything above, so what every other kind gets is what it got before; with #3079's patterns only, so a
+    # message the older rules do not lead on keeps its own route and gets the reviewed lines first (#3089 step 1).
+    if acute and _fire_more(_MIXED.sub(' ', normalize(text))):
+        keys.add('fire')
     return tuple(key for key in ORDER if key in keys)
 
 

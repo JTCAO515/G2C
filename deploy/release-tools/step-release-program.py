@@ -1,7 +1,7 @@
-# Step 24 (schema 67 -> 71 in one reviewed chain: 0068 #2723, 0069 #2722, 0070 #2802, 0071 #3278). Every image accepts
-# exactly its own migration chain, so the four migrations go in under the one anchor demo-schema71 (from_version 67,
-# deploy/hk/schema_chain.py) instead of four images and four downtimes. 0068-0070 only create new tables; 0071 also adds
-# columns to cj_memory_item and cj_memory_history_origin and fills them (ADDED_COLUMNS).
+# Step 25 (schema 71 -> 72, one single step: 0072 #3315, the account's setup profile cj_traveler_profile, build 101
+# #1883). 72 is not in deploy/hk/schema_chain.CHAIN_FROM, so the new operator applies 0072 alone under its own anchor
+# demo-schema72 (FIRST_SINGLE). 0072 only creates one new table (no column added to an existing table, no function, no
+# role, no row written). The step-24 program (67 -> 71 chain) is kept in git history (main at 59fef782).
 # Plain L releases do not use this file. The three release identities come from the gate.
 """B-only schema cutover after the 59 chain (S line, generalized from first59-release-program): one step, or one
 reviewed chain under a single anchor (deploy/hk/schema_chain.py).
@@ -14,8 +14,8 @@ Preflight is read-only; apply is one-shot. Runs on the Hong Kong host as root fr
 
 Order: close API (drain proof) -> stop worker -> original data snapshot and safety export
 with the old operator image (schema 1..FROM) -> `demo_schema.upgrade(target=TARGET)` with the
-new operator image (the 67 -> 71 chain: 0068-0071 under one signed anchor) -> the original rows
-and sequences are unchanged (0071's added columns checked apart), the tables the four downs would drop are empty, cj_ops_console and the
+new operator image (the single step 71 -> 72: 0072 under its own signed anchor) -> the original rows
+and sequences are unchanged and the pool-account count with them, the table the 0072 down would drop is empty, cj_ops_console and the
 gated roles stay NOLOGIN, the 59 and every later anchor are COMPLETE -> both selectors switch atomically ->
 API/worker start on the new image -> readiness and a final idle proof. Any failure after
 ingress closes leaves API/worker stopped for reconciliation: it never starts the FROM binary
@@ -27,52 +27,32 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 ROOT=Path('/srv/g2c-beta')
-# Release identities, set from the gate by main() (40 hex each): SOURCE is the step-24 main head; OLD is the running app (the previous step's source); OLD_OPERATOR is the operator that compose.env selects
+# Release identities, set from the gate by main() (40 hex each): SOURCE is the step-25 main head; OLD is the running app (the previous step's source); OLD_OPERATOR is the operator that compose.env selects
 # (CJ_BETA_OPERATOR_IMAGE, checked below), NOT backup.image: the backup pin may name another operator (on 12-07 HK
 # the selector named 9c2deba0 while backup.image held 86effffb), and it is only saved and then moved, never compared.
 # Every image is still checked by id and by its revision label against them below; the new operator must know exactly TARGET.
 SOURCE=OLD=OLD_OPERATOR=None
-# The S24 gate list: the step-24 source must contain each of these merges (the three migrations and the image changes
-# that ship with them). HK has no git: step-gate.sh checks every one with `git merge-base --is-ancestor` before it
-# writes the gate and records the list there; this program refuses a gate whose list is not exactly this one.
-# This program's own merge (T1) cannot name itself here; step-gate.sh checks separately that SOURCE carries its 71 chain (CHAIN_FROM),
-# and the preflight reads CHAIN_FROM[71] from the new operator image (CHAIN_PROGRAM).
+# The S25 gate list (coordinator 12-16): the step-25 source must contain each of these merges (0072 and the three
+# merges the coordinator named to ship with it). HK has no git: step-gate.sh checks every one
+# with `git merge-base --is-ancestor` before it writes the gate and records the list there; this program refuses a gate
+# whose list is not exactly this one. This program's own merge cannot name itself here; step-gate.sh checks separately
+# that SOURCE carries the reviewed schema_chain.py (72 not in CHAIN_FROM), and the preflight reads CHAIN_FROM and
+# chain_versions(72) from the new operator image (CHAIN_PROGRAM).
 SOURCE_CONTAINS={
-    '#2723 0068_journey':'fd219977e3ae6179c002543d84800240c23087f3',
-    '#2722 0069_lio_turn_trace':'5ac358d9ded79563b162f368f177e33dadce0cb8',
-    '#2802 0070_lio_chat_review_consent':'796aa2987ae51c98f1b85e170ce51f08ea5d61f4',
-    '#3077 memory command safety':'1ec6e82546ddf8fdd8856326ee80b2534ae986eb',
-    '#3078 worker safety first':'9773f466e50db25d93278dc9bc29765abdad093c',
-    '#3080 safety recogniser gaps':'834b370cdf25438c1057bbfb218866bdcaba3a2f',
-    '#3092 safety 119 lead':'e098384bcfcd14e6effc11f8c46d9f27cd67059b',
-    '#3098 release relay run attempts':'e6c18eded97be50cc875874ae28ad26c4241caaf',
-    '#2844 journey adopted_from':'c3bd6be1741c27e6b4ecaf0330d4038d3d09dd48',
-    '#3278 0071_memory_model':'5fbc8b6ccd93017fcf2455849da330389362f734',
+    '#3315 0072_traveler_profile':'d91f543f3c61638ad0d8abd6736d839f9a0510ea',
+    '#3320 visitor recheck':'28ced05dc70afb57ee671505b200f3872fee6b7c',
+    '#3327 me profile wire':'647a635df5d3335936e10a3588072821c0612c2f',
+    '#3328 safety allergy claims':'acd58594a00621592ef3a099ce4a453f57c1f28e',
 }
-FROM,TARGET=67,71
+FROM,TARGET=71,72
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
-# 0068-0070 add no column to an existing table, change no existing table, function or policy, and write no row:
-# 0068 creates cj_journey, cj_journey_wish, cj_trip_ops_proposal and cj_trip_ops_basis, 0069 cj_lio_turn_trace, 0070
-# cj_lio_chat_review_consent (their foreign keys only add internal triggers to the referenced tables). 0071 (#3278)
-# adds nine columns to cj_memory_item (one generated) and origin_kind to cj_memory_history_origin, fills them for every
-# existing row, and copies the erasure manifests into its new cj_memory_erasure_pre0071 (none on HK: EXPECT). Every
-# original row and sequence must stay byte-identical once the added columns are left out; each added column's value on
-# an original row must match the predicate (the legacy mapping 0071 applies; backend/memory/tests/model_0071_pg.py
-# proves the same on synthetic rows). A predicate that is not TRUE (false or NULL) refuses.
-ADDED_COLUMNS={
-    'public.cj_memory_item':(('command_schema','provenance','tier','trip_class','superseded_by_sha256',
-        'state_changed_at','expires_at','reviewed_at','duration'),
-        "command_schema IS NULL AND tier='general' AND trip_class IS NULL AND superseded_by_sha256 IS NULL "
-        "AND state_changed_at IS NULL AND expires_at IS NULL AND reviewed_at IS NULL AND duration=CASE WHEN "
-        "extent='long_term' THEN 'long_term' ELSE 'legacy_current' END AND provenance=CASE "
-        "convert_from(original_input,'UTF8')::jsonb->>'kind' WHEN 'inference' THEN CASE WHEN status='active' THEN "
-        "'confirmed_inference' ELSE 'unconfirmed_inference' END WHEN 'preference' THEN 'stated' WHEN 'fact' THEN "
-        "'stated' WHEN 'experience' THEN 'stated' END"),
-    'public.cj_memory_history_origin':(('origin_kind',),"origin_kind='job'"),
-}
+# 0072 adds no column to an existing table, changes no existing table, function or policy, and writes no row: it creates
+# cj_traveler_profile (its foreign key to cj_message_scope only adds internal triggers there). Every original row and
+# sequence must stay byte-identical. ADDED_COLUMNS stays empty (the 0071 fill check of step 24 has nothing to check).
+ADDED_COLUMNS={}
 # Pool accounts (0063: a Demo scope row with no invitation digest). Step 16 (62 -> 63) required none; since 12-12 HK
-# holds the 20 R5 pool accounts, so S24 no longer expects 0. 0068-0071 write none of them (0071 only locks
-# cj_message_scope and references it): the count read before anything stops is the baseline, and the same count must
+# holds the 20 R5 pool accounts, so S24 no longer expects 0. 0072 writes none of them (it only references
+# cj_message_scope): the count read before anything stops is the baseline, and the same count must
 # be read after the worker stops (old operator) and after the upgrade (new operator); the byte-identical comparison
 # of every business table covers the rows themselves.
 POOL_ROWS="SELECT count(*) FROM public.cj_message_scope WHERE demo_invite_digest IS NULL AND demo_invite_expires_at IS NOT NULL"
@@ -124,23 +104,25 @@ def snapshot_program(tables=None,sequences=None):
         "   data[t]=dict(count=len(rows),sha256=hashlib.sha256(''.join(x[0] for x in rows).encode('ascii')).hexdigest())\n"
         "  print(json.dumps({'tables':tables,'data':data,'sequences':staging.sequence_state(db,names)},sort_keys=True))")
 
-# The six tables 0068-0070 create; none may exist at 67 (EXPECT), and READBACK reads them back at 71.
-NEW_TABLES=('cj_journey','cj_journey_wish','cj_trip_ops_proposal','cj_trip_ops_basis','cj_lio_turn_trace',
+# The one table 0072 creates; it may not exist at 71 (EXPECT), and READBACK reads it back at 72 (alias p).
+NEW_TABLES=('cj_traveler_profile',)
+# The six tables 0068-0070 created in step 24; their step-24 readbacks still hold at 72 and stay as reviewed.
+S24_TABLES=('cj_journey','cj_journey_wish','cj_trip_ops_proposal','cj_trip_ops_basis','cj_lio_turn_trace',
             'cj_lio_chat_review_consent')
-NEW_IN="("+",".join("'"+t+"'" for t in NEW_TABLES)+")"
-NEW_OIDS="("+",".join("'public."+t+"'::regclass" for t in NEW_TABLES)+")"
+NEW_IN="("+",".join("'"+t+"'" for t in S24_TABLES)+")"
+NEW_OIDS="("+",".join("'public."+t+"'::regclass" for t in S24_TABLES)+")"
 # The four tables 0071 (#3278) creates, read back by their own queries (alias m) so the 0068-0070 ones stay as reviewed.
 MEMORY_TABLES=('cj_memory_item_span','cj_memory_consent_event','cj_memory_deletion_record','cj_memory_erasure_pre0071')
 MEMORY_IN="("+",".join("'"+t+"'" for t in MEMORY_TABLES)+")"
 MEMORY_OIDS="("+",".join("'public."+t+"'::regclass" for t in MEMORY_TABLES)+")"
 # 0071's own trigger functions (its truncate guard reuses the existing cj_lio_memory_consent_reject_truncate).
 MEMORY_FUNCTIONS="('cj_memory_consent_order','cj_memory_complete_deletion','cj_memory_account_delete_only')"
-# Read-only at 71, as the HK operator (initdb superuser) sees the catalog; each query's rows must be exactly these.
-# The S21 readbacks of 0064-0067 (L1 0065 and L3 0066/0067 expectations 12-08) still hold at 71: 0068-0071 grant
-# nothing to the sign-in roles, add no SECURITY DEFINER function and no non-internal trigger on cj_message_scope.
-# The S24 readbacks of the six new tables follow them; they order by name columns only (C collation on any host
-# locale) and use their own aliases so each query text stays distinct. scripts/hk_demo_local_check.py runs the same
-# table in the rehearsal.
+# Read-only at 72, as the HK operator (initdb superuser) sees the catalog; each query's rows must be exactly these.
+# The S21 readbacks of 0064-0067 and the S24 readbacks of 0068-0071 still hold at 72: 0072 grants nothing to the
+# sign-in roles, adds no SECURITY DEFINER function, no function at all and no non-internal trigger on cj_message_scope,
+# and touches no 0068-0071 table. The S25 readbacks of cj_traveler_profile follow them (alias p); they order by name
+# columns only (C collation on any host locale) so each query text stays distinct. scripts/hk_demo_local_check.py runs
+# the same table in the rehearsal.
 READBACK={
     # cj_signin_admin: 18 column privileges, no table-level grant (so no DELETE anywhere)
     "SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'":[[18]],
@@ -381,6 +363,38 @@ READBACK={
         ['cj_memory_item', 'cj_memory_item_version_check', True],
         ['cj_memory_item', 'cj_memory_private_shape', True], ['cj_memory_item', 'cj_memory_state_shape', True],
         ['cj_memory_item', 'cj_memory_subject', True]],
+    # S25 0072 (#3315): cj_traveler_profile, RLS on and forced
+    "SELECT p.relname,p.relrowsecurity,p.relforcerowsecurity FROM pg_class p WHERE p.oid='public.cj_traveler_profile'::regclass":[
+        ['cj_traveler_profile',True,True]],
+    # its two policies: the runtime's own row (permissive) and the retired-account guard (restrictive), runtime only
+    "SELECT p.policyname,p.cmd,p.permissive,array_to_string(p.roles,',') FROM pg_policies p "
+    "WHERE p.schemaname='public' AND p.tablename='cj_traveler_profile' ORDER BY p.policyname":[
+        ['account_retired','ALL','RESTRICTIVE','cj_m1_runtime'],
+        ['traveler_profile_runtime','ALL','PERMISSIVE','cj_m1_runtime']],
+    # no trigger of its own
+    "SELECT count(*) FROM pg_trigger p WHERE p.tgrelid='public.cj_traveler_profile'::regclass AND NOT p.tgisinternal":[[0]],
+    # table-level grants to anyone but the owner: SELECT and INSERT for the runtime, no DELETE, no PUBLIC
+    "SELECT p.grantee,string_agg(p.privilege_type,',' ORDER BY p.privilege_type) FROM information_schema.role_table_grants p "
+    "JOIN pg_class r ON r.oid=('public.'||p.table_name)::regclass WHERE p.table_schema='public' "
+    "AND p.table_name='cj_traveler_profile' AND p.grantee<>pg_get_userbyid(r.relowner) GROUP BY p.grantee ORDER BY p.grantee":[
+        ['cj_m1_runtime','INSERT,SELECT']],
+    # column privileges: all seven columns readable and insertable, UPDATE on the six it may change (never scope)
+    "SELECT p.grantee,p.privilege_type,string_agg(p.column_name,',' ORDER BY p.column_name) FROM information_schema.column_privileges p "
+    "JOIN pg_class r ON r.oid=('public.'||p.table_name)::regclass WHERE p.table_schema='public' "
+    "AND p.table_name='cj_traveler_profile' AND p.grantee<>pg_get_userbyid(r.relowner) GROUP BY 1,2 ORDER BY 1,2":[
+        ['cj_m1_runtime','INSERT','birth_year_month,help_with,needs,needs_other,preferred_name,scope,updated_at'],
+        ['cj_m1_runtime','SELECT','birth_year_month,help_with,needs,needs_other,preferred_name,scope,updated_at'],
+        ['cj_m1_runtime','UPDATE','birth_year_month,help_with,needs,needs_other,preferred_name,updated_at']],
+    # owned by the operator (compared with 0063's cj_signin_pool, never named)
+    "SELECT p.relname,p.relowner=(SELECT o.relowner FROM pg_class o WHERE o.oid='public.cj_signin_pool'::regclass) "
+    "FROM pg_class p WHERE p.oid='public.cj_traveler_profile'::regclass":[['cj_traveler_profile',True]],
+    # the erasure path: its one foreign key cascades from cj_message_scope (the existing account hook), and every
+    # CHECK is validated
+    "SELECT p.confrelid::regclass::text,p.confdeltype::text,p.convalidated FROM pg_constraint p "
+    "WHERE p.conrelid='public.cj_traveler_profile'::regclass AND p.contype='f'":[
+        ['cj_message_scope','c',True]],
+    "SELECT count(*),bool_and(p.convalidated) FROM pg_constraint p WHERE p.conrelid='public.cj_traveler_profile'::regclass "
+    "AND p.contype='c'":[[5,True]],
 }
 
 QUALIFY=PREFIX+(
@@ -388,8 +402,7 @@ QUALIFY=PREFIX+(
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  assert migrate.applied(db)==list(range(1,"+str(TARGET+1)+"))\n"
-    # Every table a down of the chain would drop is empty, and 0071's down would refuse no row (newest first: 0071,
-    # 0070, 0069, 0068; demo_schema.ROLLBACK_RETAINED).
+    # The table the 0072 down would drop is empty (one step: chain_versions(72) == [72]).
     "  demo_schema.rollback_step_rows(db,"+str(TARGET)+")\n"
     "  assert db.execute(\"SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'\").fetchall()==[(False,)]\n"
     # Login-gated roles (cj_signin_worker, later ones too): NOLOGIN, or LOGIN with JT's signed marker for this lineage.
@@ -405,20 +418,16 @@ QUALIFY=PREFIX+(
              for table,(_,predicate) in ADDED_COLUMNS.items())+
     "  prior=checkpoint.verified(Path('/control/demo-schema59.json'))\n"
     "  assert prior['state']=='COMPLETE' and prior['from_version']==55\n"
-    # 60..63, 67 and 71: one anchor each, 67 and 71 recording their chain start; 64..66 and 68..70 have none.
+    # 60..63, 67, 71 and 72: one anchor each, 67 and 71 recording their chain start, 72 none; 64..66 and 68..70 have none.
     "  for n in schema_chain.signed_anchors("+str(TARGET)+"):\n"
     "   marker=checkpoint.verified(Path('/control/demo-schema%d.json'%n))\n"
     "   assert marker['state']=='COMPLETE' and marker.get('from_version')==schema_chain.CHAIN_FROM.get(n) and marker['lineage']==prior['lineage']\n"
     "  assert not any(Path('/control/demo-schema%d.json'%n).exists() for n in range("+str(FROM+1)+","+str(TARGET)+"))\n"
     "  print('SCHEMA"+str(TARGET)+"_QUALIFIED')")
 
-# Read-only, at FROM (67): 0063's cj_signin_worker and 0066's cj_signin_admin and
-# cj_signin_email_match exist; none of the ten 0068-0071 tables exists yet. For 0071: no erasure manifest (so its copy
-# cj_memory_erasure_pre0071 starts empty and the 71 -> 67 rollback check can pass; HK 12-15: 0), every memory item's
-# stored kind is one 0071 maps (an unknown or unreadable kind would fail 0071 inside the stop; HK 12-15: 45 preference),
-# and no history origin without its job (0071's origin shape; HK 12-15: 54 rows, 0).
-UNMAPPED_KINDS=("SELECT count(*) FROM public.cj_memory_item WHERE (convert_from(original_input,'UTF8')::jsonb->>'kind') "
-                "IN ('inference','preference','fact','experience') IS NOT TRUE")
+# Read-only, at FROM (71): 0063's cj_signin_worker and 0066's cj_signin_admin and cj_signin_email_match exist; the
+# table 0072 creates does not exist yet; the function its restrictive policy calls (0035's cj_account_scope_current)
+# exists; no default privileges (they would add grants READBACK refuses at 72: find them here, before the stop).
 EXPECT=PREFIX+(
     "import migrate\n"
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
@@ -426,14 +435,10 @@ EXPECT=PREFIX+(
     "  assert migrate.applied(db)==list(range(1,"+str(FROM+1)+"))\n"
     "  role=lambda name:db.execute('SELECT count(*) FROM pg_roles WHERE rolname=%s',(name,)).fetchone()[0]\n"
     "  print(json.dumps(dict(signin_role=role('cj_signin_worker'),admin_role=role('cj_signin_admin'),email_match_role=role('cj_signin_email_match'),"
-    "new_tables=[t for t in "+repr(NEW_TABLES+MEMORY_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None],"
-    "memory_manifests=db.execute('SELECT count(*) FROM public.cj_memory_erasure_manifest').fetchone()[0],"
-    "memory_unmapped_kinds=db.execute("+repr(UNMAPPED_KINDS)+").fetchone()[0],"
-    "memory_origins_without_job=db.execute('SELECT count(*) FROM public.cj_memory_history_origin WHERE job_id IS NULL OR attempt_id IS NULL').fetchone()[0],"
-    # default privileges would add grants READBACK refuses at 71: find them here, before the stop
+    "new_tables=[t for t in "+repr(NEW_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None],"
+    "scope_current=db.execute(\"SELECT count(*) FROM pg_proc f JOIN pg_namespace n ON n.oid=f.pronamespace WHERE n.nspname='public' AND f.proname='cj_account_scope_current'\").fetchone()[0],"
     "default_acl=db.execute('SELECT count(*) FROM pg_default_acl').fetchone()[0])))")
-EXPECTED=dict(signin_role=1,admin_role=1,email_match_role=1,new_tables=[],memory_manifests=0,
-    memory_unmapped_kinds=0,memory_origins_without_job=0,default_acl=0)
+EXPECTED=dict(signin_role=1,admin_role=1,email_match_role=1,new_tables=[],scope_current=1,default_acl=0)
 # Read-only pool-account count (POOL_ROWS), at FROM with the old operator and at TARGET with the new one: one baseline
 # per run, never a fixed number (12-16: the fixed 0 from step 16 refused the S24 preflight on HK's 20 pool accounts).
 POOL_COUNT=PREFIX+(
@@ -446,53 +451,17 @@ def pool_rows(output):
     if set(value)!={'pool_rows'} or type(value['pool_rows']) is not int or value['pool_rows']<0:
         raise ValueError('pool-account count required')
     return value['pool_rows']
-# The reviewed 0068-0071 texts and downs (0068-0070 main at c3bd6be1, 0071 at 5fbc8b6c; equal to backend/migrations/manifest.json). SOURCE comes
-# from the gate, so the new operator must also carry exactly these; read from inside the image before anything stops.
+# The reviewed 0072 text and down (main at d91f543f, equal to backend/migrations/manifest.json). SOURCE comes from the
+# gate, so the new operator must also carry exactly these; read from inside the image before anything stops.
 MIGRATION_SHA256={
-    'backend/migrations/0068_journey.sql':'47b4fd3ec0396e38afdba1bb54530d93ba470f2c6f5595133f81d8b5aa250841',
-    'backend/migrations/0069_lio_turn_trace.sql':'3d59c1bb14561c6fce3022787aa7566e7addc199e8e7ad76ba6e5f8fb8ecfb7e',
-    'backend/migrations/0070_lio_chat_review_consent.sql':'dfcd08e1d6ceafd4797cdee8c93b5d36ec153898a2a0636a0174b572489346a0',
-    'backend/migrations/down/0068_journey.down.sql':'09570eb5310c438ea359b23da1aa2f7ca3351d44c1f6775e0518940e7065b5cb',
-    'backend/migrations/down/0069_lio_turn_trace.down.sql':'5b2cbe608f8c6abf9a16b6eca3e9b363404360a14aa6035d07d54ea3b644d1f0',
-    'backend/migrations/down/0070_lio_chat_review_consent.down.sql':'4e28449181ba1e53bc9d71d806905d12cc026ab71fe2ca9b02f4142f82e69b1b',
-    'backend/migrations/0071_memory_model.sql':'66c53abe92a306fb9daba1b3e685afeac9741246c00a58bb280a191b05727efc',
-    'backend/migrations/down/0071_memory_model.down.sql':'8b98269908c8ae118139f359f7772183149e0f944515184b03b56fecf3cb4f65',
+    'backend/migrations/0072_traveler_profile.sql':'31f7f67dbcc468480eef3d17c8e31a42201ff62e357be401291408e3e69cb99a',
+    'backend/migrations/down/0072_traveler_profile.down.sql':'b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1',
 }
-# 0071's fill, as counts (coordinator 12-15): read at FROM after the worker stops (old operator) and at TARGET after the
-# upgrade (new operator). Each stored kind|status at FROM gives the provenance 0071 must have written (MEMORY_PROVENANCE,
-# the same mapping as ADDED_COLUMNS); every history origin must have become a 'job' origin. On HK 12-15: 45 items, all
-# preference -> {'stated': 45}; 54 origins -> {'job': 54}. Any other distribution refuses before the selectors move.
-MEMORY_PROVENANCE={'preference':'stated','fact':'stated','experience':'stated'}
-# 0071 also validates its new cj_memory_subject CHECK against every existing row; 67 only requires a non-empty subject
-# (the contract allows e.g. companion:alice). Read before anything stops and again after the worker stops: an item
-# 0071 would refuse fails the upgrade inside the stop (Opus P2 on #3291). HK 12-15: 45 rows, all 'self'.
-MEMORY_SUBJECT=("subject IN ('self','party') OR "
-                "subject ~ '^companion:(spouse|partner|child|parent|grandparent|sibling|friend|colleague|other)$'")
-def memory_fill(before):
-    """The provenance and origin_kind counts 0071 must leave, from the FROM counts. Refuses a subject 0071 rejects."""
-    if before.get('bad_subjects',0)!=0:raise ValueError('memory subject 0071 refuses')
-    provenance={}
-    for key,count in before['kinds'].items():
-        kind,status=key.split('|')
-        value=MEMORY_PROVENANCE.get(kind) or (kind=='inference' and ('confirmed_inference' if status=='active' else 'unconfirmed_inference'))
-        if not value:raise ValueError('memory kind 0071 does not map')
-        provenance[value]=provenance.get(value,0)+count
-    return dict(provenance=provenance,origin_kind={'job':before['origins']} if before['origins'] else {})
-MEMORY_FROM=PREFIX+(
-    "import migrate\n"
-    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
-    "  db.execute('SET TRANSACTION READ ONLY')\n"
-    "  print(json.dumps(dict(kinds={k+'|'+s:n for k,s,n in db.execute(\"SELECT coalesce(convert_from(original_input,'UTF8')::jsonb->>'kind',''),status,count(*) FROM public.cj_memory_item GROUP BY 1,2\").fetchall()},"
-    "origins=db.execute('SELECT count(*) FROM public.cj_memory_history_origin').fetchone()[0],"
-    "bad_subjects=db.execute("+repr('SELECT count(*) FROM public.cj_memory_item WHERE ('+MEMORY_SUBJECT+') IS NOT TRUE')+").fetchone()[0]),sort_keys=True))")
-MEMORY_AT_TARGET=PREFIX+(
-    "import migrate\n"
-    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
-    "  db.execute('SET TRANSACTION READ ONLY')\n"
-    "  print(json.dumps(dict(provenance=dict(db.execute('SELECT coalesce(provenance,\\'\\'),count(*) FROM public.cj_memory_item GROUP BY 1').fetchall()),"
-    "origin_kind=dict(db.execute('SELECT coalesce(origin_kind,\\'\\'),count(*) FROM public.cj_memory_history_origin GROUP BY 1').fetchall())),sort_keys=True))")
-# The new operator must apply 68..71 as one chain from 67 (deploy/hk/schema_chain.py).
-CHAIN_PROGRAM="from deploy.hk import schema_chain;print(schema_chain.CHAIN_FROM.get("+str(TARGET)+"))"
+# The new operator must apply 72 alone (a single step, deploy/hk/schema_chain.py): no chain start for 72, and the one
+# version it applies is 72.
+CHAIN_PROGRAM=("import json;from deploy.hk import schema_chain;"
+               "print(json.dumps([schema_chain.CHAIN_FROM.get("+str(TARGET)+"),schema_chain.chain_versions("+str(TARGET)+")]))")
+CHAIN_EXPECTED=[None,[TARGET]]
 # QUALIFY is written here but runs in the new operator after the database is at TARGET: every demo_schema and
 # schema_chain name it uses must exist in that image (e.g. require_signin_email_match, #2592), checked before the stop.
 QUALIFY_NAMES=sorted(set(re.findall(r'\b(demo_schema|schema_chain)\.([A-Za-z_]+)',QUALIFY)))
@@ -512,7 +481,7 @@ def main(arguments=None):
         raise ValueError('three exact release identities required, the new source differing from both')
     SOURCE,OLD,OLD_OPERATOR=identities
     contains=gate.get('source_contains')
-    if contains!=SOURCE_CONTAINS:raise ValueError('gate must record the exact S24 source list (step-gate.sh)')
+    if contains!=SOURCE_CONTAINS:raise ValueError('gate must record the exact S25 source list (step-gate.sh)')
     directory=gate_path.parent
     if re.fullmatch(r'step'+str(TARGET)+r'-release-20261[12][0-9]{2}',directory.name)is None or directory.parent!=ROOT/'probes':
         raise ValueError('fixed private release directory required')
@@ -590,9 +559,9 @@ def main(arguments=None):
         "from deploy.hk import checkpoint;print(len(checkpoint.versions()))").decode().strip())
     if pinned_versions!=TARGET:raise ValueError('new operator image must know exactly schema %d'%TARGET)
     if json.loads(run(gate['operator_image_id'],MIGRATION_PROGRAM))!=MIGRATION_SHA256:
-        raise ValueError('new operator image must carry the reviewed 0068-0071 migrations')
-    if run(gate['operator_image_id'],CHAIN_PROGRAM).decode().strip()!=str(FROM):
-        raise ValueError('new operator image must apply %d..%d as one chain from %d'%(FROM+1,TARGET,FROM))
+        raise ValueError('new operator image must carry the reviewed 0072 migration')
+    if json.loads(run(gate['operator_image_id'],CHAIN_PROGRAM))!=CHAIN_EXPECTED:
+        raise ValueError('new operator image must apply %d alone from %d'%(TARGET,FROM))
     if run(gate['operator_image_id'],QUALIFY_NAMES_PROGRAM).decode().strip()!='[]':
         raise ValueError('new operator image must provide every check QUALIFY calls')
     def backup_idle():
@@ -604,12 +573,10 @@ def main(arguments=None):
     backup_idle()
     window();unchanged()
     expected=json.loads(run(gate['previous_operator_image_id'],EXPECT))
-    if expected!=EXPECTED:raise ValueError('schema%d with nothing of 0068-0071 and memory rows 0071 maps required'%FROM)
+    if expected!=EXPECTED:raise ValueError('schema%d with nothing of 0072 required'%FROM)
     pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))
-    memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));memory_fill(memory)
     print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,
-        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected,pool_rows=pool,memory=memory,
-        memory_fill=memory_fill(memory))),flush=True)
+        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected,pool_rows=pool)),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
         original_selector_sha256=hashlib.sha256(selector).hexdigest(),configuration_sha256=static))
@@ -621,8 +588,6 @@ def main(arguments=None):
         unchanged();window();command(base+['stop','-t','20','worker']);window();unchanged()
         original=json.loads(run(gate['previous_operator_image_id'],snapshot_program()))
         save('original-data.json',original)
-        memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));fill=memory_fill(memory)
-        save('memory-before.json',dict(memory,fill=fill))
         pre=PREFIX+"m=checkpoint.export(Path('/backups/step"+str(TARGET)+"-before-'+"+repr(SOURCE[:8])+"),Path('/control'));print(json.dumps({'schema':m['schema'],'dump_sha256':m['dump_sha256'],'lineage':m['lineage']}))"
         backup=json.loads(run(gate['previous_operator_image_id'],pre,write=True));save('before-backup.json',backup)
         if backup['schema']!=list(range(1,FROM+1)):raise ValueError('original schema'+str(FROM)+' safety checkpoint required')
@@ -639,8 +604,6 @@ def main(arguments=None):
         if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool:raise ValueError('pool accounts changed during additive'+str(TARGET))
         if run(gate['operator_image_id'],QUALIFY).decode().splitlines()!=['SCHEMA%d_QUALIFIED'%TARGET]:
             raise ValueError('schema%d qualification required'%TARGET)
-        filled=json.loads(run(gate['operator_image_id'],MEMORY_AT_TARGET));save('memory-after.json',filled)
-        if filled!=fill:raise ValueError('0071 memory fill differs from the original rows')
         upgraded=proof(new_image);save('schema%d-proof.json'%TARGET,upgraded)
         if not idle(upgraded)or upgraded['ledger']!=before['ledger']:raise ValueError('original ledger or drain changed')
         window();unchanged()
@@ -693,7 +656,7 @@ def main(arguments=None):
         if not idle(post)or post['ledger']!=before['ledger']:raise ValueError('post-cutover original work requires reconciliation')
         window();save('result.json',dict(stage='STEP%d_CUTOVER_PASS'%TARGET,source=SOURCE,ledger=post['ledger'],
             image_id=new_image,operator_image_id=gate['operator_image_id'],schema=TARGET,
-            rollback='check-rollback %d (0071..0068 empty, no new-format memory row) then downs 0071..0068 to %d and the %s image; no schema%d restart on %d'%(TARGET,FROM,OLD[:8],FROM,TARGET),
+            rollback='check-rollback %d (cj_traveler_profile empty) then down 0072 to %d and the %s image (unset CJ_ME_PROFILE and CJ_LIO_INTAKE_DEDUPE first); no schema%d restart on %d'%(TARGET,FROM,OLD[:8],FROM,TARGET),
             provider_calls=0))
         print('STEP%d_CUTOVER_PASS'%TARGET,flush=True)
     except BaseException:

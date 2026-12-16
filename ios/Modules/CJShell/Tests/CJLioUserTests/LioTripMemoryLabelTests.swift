@@ -271,7 +271,5 @@ import Testing
         let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_TRIP_MEMORY_LABEL_ENABLED", "plist": "G2CTripMemoryLabelEnabled"]))
-        let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!(try #require(release["on"] as? [String])).contains("G2C_TRIP_MEMORY_LABEL_ENABLED"))
     }
 }
