@@ -27,6 +27,7 @@ class TurnRequest:
     locale: str  # answer language chosen by the host ('zh', 'en', later more)
     today: date  # China calendar day of the question
     entry: str | None = None  # an intent key named by the entry point (a tool page or card action)
+    muted: tuple = ()  # reminder kinds the traveler has turned off (cj_message.lio_muted_reminders, #2852)
 
 
 @dataclass(frozen=True)

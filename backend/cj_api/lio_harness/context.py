@@ -135,6 +135,9 @@ def task_text(request, state, route, safety_lead=False):
                      'do not answer them again unless the traveler asks.')
     if safety_lead:
         lines.append(SAFETY_MEMORY_NOTE)
+    if request.muted:
+        from cj_message.lio_muted_reminders import prompt as muted_prompt
+        lines.append(muted_prompt(request.muted))
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)

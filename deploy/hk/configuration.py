@@ -89,6 +89,9 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 # know a key before Hong Kong writes it (deploy roster rule), so these ship before any switch is set.
 LIO_SWITCHES=frozenset({
     'CJ_LIO_INTAKE_DEDUPE',  # #3317: worker.env only, off unless '1'
+    # #2852: api and worker read it, only '1' is on. Registered only: absent stays off. It is turned on only after
+    # migration 0074 and after the privacy policy says the turned-off reminder kinds are kept with the message.
+    'CJ_LIO_MUTED_REMINDERS',
     # With a food allergy in the conversation, sentences that call a dish safe or free of the allergen are replaced by
     # one fixed line (lio_safety, both chains; worker reads it; only '1' is on). Registered only: absent stays off.
     'CJ_LIO_ALLERGY_NO_GUARANTEE',

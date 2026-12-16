@@ -669,7 +669,7 @@ class HarnessDispatch:
         today = original.question_day or datetime.now(CHINA).date()
         # The same masking the history gets (#2661 S-5), so this message is byte-identical when it becomes history.
         request = TurnRequest(binding.run_id, binding.scope, binding.message_id, text if self._mask is None else self._mask(text),
-                              original.locale, today)
+                              original.locale, today, muted=getattr(original, 'muted_reminder_kinds', ()))
         # The state is read once, here: under the Memory mask when CJ_LIO_MEMORY_MASK is on (memory_masker), and
         # noted for this RUN's lio_context_given record as it is read (#2643; the worker began the record and this
         # runs in its call, inside running(run_id)). A turn that then goes back to the old chain keeps those notes:

@@ -578,6 +578,14 @@
       "sha256": "31f7f67dbcc468480eef3d17c8e31a42201ff62e357be401291408e3e69cb99a",
       "down": "backend/migrations/down/0072_traveler_profile.down.sql",
       "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
+    },
+    {
+      "version": 74,
+      "name": "lio_muted_reminder_kinds",
+      "file": "backend/migrations/0074_lio_muted_reminder_kinds.sql",
+      "sha256": "90c4152f6d9aaff7a5fdea5a093e1893b02418b63a4f771a5c97cf5e7120aa1b",
+      "down": "backend/migrations/down/0074_lio_muted_reminder_kinds.down.sql",
+      "down_sha256": "afb03c4670aea504eb05c206b7beab25f5ad525bf9adcd7eaa818d93bfbf2d79"
     }
   ]
 }

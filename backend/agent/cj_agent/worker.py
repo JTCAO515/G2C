@@ -777,6 +777,7 @@ class RunWorker:
                                else self.memory.capture(binding))
             self.memory_given = None
             self.lio_memory_status = None
+            self.lio_muted_reminders = getattr(original, 'muted_reminder_kinds', ())
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:

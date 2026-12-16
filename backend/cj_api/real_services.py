@@ -1272,6 +1272,12 @@ class RealTools:
             # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
             from cj_message.lio_plan_memory import status_prompt
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
+        if lio_locale is not None and lio_layout:
+            # #2852 (CJ_LIO_MUTED_REMINDERS): reminder kinds this message said are off; none adds nothing.
+            muted=getattr(worker,'lio_muted_reminders',())
+            if muted:
+                from cj_message.lio_muted_reminders import prompt as muted_prompt
+                system+=' '+muted_prompt(muted)
         if lio_layout and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
             # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
             # the model must not claim anything was remembered, saved or changed.
