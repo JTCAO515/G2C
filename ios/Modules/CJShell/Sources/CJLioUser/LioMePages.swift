@@ -302,9 +302,8 @@ struct LioMeHomePage: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("lio.me.profile.title")
                 if let updated = stored.updatedAt { updatedLine(updated) }
-                if !groups.isEmpty {
-                    let sentences = LioMeUnderstanding.narrative(profile: stored, memories: [], language: language)
-                        .filter { $0 != LioMeUnderstanding.notUsedInAnswers(language) }
+                let sentences = LioMeUnderstanding.profileNarrative(stored, language: language)
+                if !sentences.isEmpty {
                     Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.ink)
@@ -378,7 +377,7 @@ struct LioMeHomePage: View {
     }
 
     private func narrative(_ memories: [LioUnderstandingMemoryItem]) -> some View {
-        let sentences = LioMeUnderstanding.narrative(profile: profile.profile, memories: memories, language: language)
+        let sentences = LioMeUnderstanding.memoryNarrative(memories, language: language)
         return Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
             .font(.subheadline)
             .foregroundStyle(LioTheme.ink)

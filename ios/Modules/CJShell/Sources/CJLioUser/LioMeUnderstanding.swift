@@ -282,6 +282,19 @@ enum LioMeUnderstanding {
         return Array(sentences.prefix(6))
     }
 
+    /// The sentences under "What Lio knows about you": saved memories only.
+    static func memoryNarrative(_ memories: [LioUnderstandingMemoryItem], language l: LioLanguage) -> [String] {
+        narrative(profile: nil, memories: memories, language: l)
+    }
+
+    /// The sentences under "Your profile", without the line about Lio, which that card always shows. Empty when no
+    /// stored field has a sentence.
+    static func profileNarrative(_ profile: LioMeProfile, language l: LioLanguage) -> [String] {
+        let sentences = narrative(profile: profile, memories: [], language: l)
+        guard sentences != narrative(profile: nil, memories: [], language: l) else { return [] }
+        return sentences.filter { $0 != notUsedInAnswers(l) }
+    }
+
     static func notUsedInAnswers(_ l: LioLanguage) -> String {
         l.text("These are only saved in your account. Lio doesn’t use them when answering.", "这些只保存在你的账号里，Lio 回答时不会用到。")
     }

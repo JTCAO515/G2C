@@ -123,6 +123,17 @@ import Testing
         #expect(nextLaunch.step == .name)
     }
 
+    @Test func theMemoryCardSaysNothingFromTheProfile() async throws {
+        let profile = try await StoredProfile().client.meProfileSource.load()
+        #expect(LioMeUnderstanding.memoryNarrative([], language: .chinese) == ["Lio 还不了解你。聊天时告诉 Lio 你喜欢什么。"])
+        let memory = LioUnderstandingMemoryItem(id: "a", text: "I avoid spicy food", category: "Food", recordedAt: .now, deactivated: false)
+        let card = LioMeUnderstanding.memoryNarrative([memory], language: .english).joined()
+        for word in ["Emma", "1994", "Halal", "ground floor", "profile"] { #expect(!card.contains(word), "\(word)") }
+        let own = LioMeUnderstanding.profileNarrative(profile, language: .english).joined()
+        #expect(own.contains("Emma") && own.contains("Halal"))
+        #expect(LioMeUnderstanding.profileNarrative(LioMeProfile(needs: ["other"]), language: .english).isEmpty)
+    }
+
     @Test func deletingANeedRemovesItFromTheServerAndKeepsTheOthersConsent() async throws {
         let server = StoredProfile()
         let ticks = server.ticks
