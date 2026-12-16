@@ -536,7 +536,8 @@ _MED_EN = r'(?:EpiPens?|epinephrine|adrenaline|antihistamines?)'
 # antihistamine beforehand", "吃过敏药后麻婆豆腐也可以放心吃").
 _STEP = re.compile(_MED_ZH + r'|平躺|\b' + _MED_EN + r'\b|\blay (?:him|her|them) down\b', _I)
 _ABOUT_FOOD = re.compile(
-    r'菜|麻婆|豆腐|鸡丁|这几[道样]|这道|放心|不含|只要|吃(?!一?片|点?药)'
+    r'菜|麻婆|豆腐|鸡丁|这几[道样]|这道|不含|只要|放心(?:地)?(?:吃|点|食用|选|尝|下单)(?![^，,。；;]{0,4}药)'
+    r'|吃(?![^，,。；;]{0,4}(?:药|片|肾上腺素|抗组胺))'
     r'|\b(?:eat\w*|dish\w*|mapo|tofu|these|order\w*|meals?|food|as long as)\b|-free\b'
     r'|\bsafe (?:to eat|for (?:people|someone|her|him|them|kids|you|anyone))\b', _I)
 # A clause that only says the medicine or the step just named is safe, whole: nothing about a dish or a place.
@@ -601,7 +602,7 @@ def _goes(clause):
         return True
     if not _VOUCHES.search(clause) or _SAFE_STEP.fullmatch(clause):
         return False
-    return not _STEP.search(clause) or bool(_ABOUT_FOOD.search(clause.replace('过敏药', '')))
+    return not _STEP.search(clause) or bool(_ABOUT_FOOD.search(clause))
 
 
 def _kept_of(sentence):

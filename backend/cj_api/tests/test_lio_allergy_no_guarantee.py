@@ -322,6 +322,15 @@ class WhatStays(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertIn(instruction, safety.strip_guarantees(sentence, 'en'))
 
+    def test_chinese_medicine_instructions_with_fangxin_or_chi_stay(self):
+        for sentence, instruction in (
+                ('如果喉咙发紧，可以放心地给她打肾上腺素笔，然后拨打120。', '可以放心地给她打肾上腺素笔'),
+                ('如果喉咙发紧，肾上腺素笔可以放心使用，然后拨打120。', '肾上腺素笔可以放心使用'),
+                ('如果嘴唇肿，马上吃抗组胺药是安全的，然后去医院。', '马上吃抗组胺药'),
+                ('如果嘴唇肿，马上吃过敏药是安全的，然后去医院。', '马上吃过敏药')):
+            with self.subTest(sentence=sentence):
+                self.assertIn(instruction, safety.strip_guarantees(sentence, 'zh'))
+
     def test_bold_stays_paired_around_a_sentence_kept_whole(self):
         out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
         self.assertEqual(out.count('**') % 2, 0, out)
