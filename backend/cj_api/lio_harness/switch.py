@@ -23,6 +23,9 @@ CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
 # #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
 # off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
 LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
+# #3326: a reply about eating also carries an `ask` card with the fixed sentence that tells restaurant staff about the
+# allergy. Only '0' or '1'; off, no card is added.
+ALLERGY_CARD = 'CJ_LIO_HARNESS_ALLERGY_CARD'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -51,6 +54,10 @@ def pii_mask_enabled(*, environ=None):
 
 def local_help_card_enabled(*, environ=None):
     return _on(LOCAL_HELP_CARD, environ)
+
+
+def allergy_card_enabled(*, environ=None):
+    return _on(ALLERGY_CARD, environ)
 
 
 def safety_profile_enabled(*, environ=None):

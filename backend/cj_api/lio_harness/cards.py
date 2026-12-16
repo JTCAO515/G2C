@@ -61,7 +61,7 @@ class Kind:
 
 
 KINDS = {kind.key: kind for kind in (
-    Kind('ask', (Field('zh', True, 160), Field('gloss', True, 200), Field('original', False, 0, 'masked')),
+    Kind('ask', (Field('zh', True, 160), Field('gloss', True, 320), Field('original', False, 0, 'masked')),
          'failure.ask_card'),
     Kind('driver', (Field('destination_zh', True, 40), Field('address_zh', False, 80), Field('landmark', False, 40),
                     Field('pickup_note', False, 60)), ''),
