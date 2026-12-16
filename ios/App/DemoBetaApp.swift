@@ -64,6 +64,7 @@ struct DemoBetaRootView: View {
                 // #2672: the rebuilt Me page arranges these same rows; it shows behind G2CMeUnderstandingEnabled.
                 .lioMePages(memory: trip.typedMemory?.host, language: shell.language,
                             deletion: AnyView(LioAccountDeletion(shell: shell, root: root)), signOut: signOut,
+                            profile: trip.lioProfileSetup?.meProfileSource,
                             general: { LioMenuSettings(shell: shell, part: .general) },
                             about: { LioMenuSettings(shell: shell, part: .about) })
                 .lioCanvasSession(root: trip.messages.lioMessageDirectory, home: trip.messages.lioTripHomeStore,

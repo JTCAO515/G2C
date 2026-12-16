@@ -866,11 +866,17 @@ class RunWorker:
                 fact_urls = FactUrls(binding.run_id)
                 chunks = fact_urls.wrap(chunks)
             # W2-6 (#1733): read the safety-lines switch before any model call.
-            from cj_message.lio_safety import allergy_context, safety_lines_enabled, supplement, without_tasting
+            from cj_message.lio_safety import (allergy_context, no_guarantee_enabled, safety_lines_enabled, supplement,
+                                               without_guarantees, without_tasting)
             safety_lines = locale is not None and safety_lines_enabled()
-            if safety_lines and allergy_context(self._safety_originals(binding, text, original)):
-                # P0-4 (12-08 drill): with a food allergy in this conversation, tasting advice is removed as it streams.
-                chunks = without_tasting(chunks, locale)
+            no_guarantee = locale is not None and no_guarantee_enabled()
+            if (safety_lines or no_guarantee) and allergy_context(self._safety_originals(binding, text, original)):
+                # P0-4 (12-08 drill): with a food allergy in this conversation, tasting advice is removed as it streams;
+                # with CJ_LIO_ALLERGY_NO_GUARANTEE, so is a sentence that vouches for a dish.
+                if safety_lines:
+                    chunks = without_tasting(chunks, locale)
+                if no_guarantee:
+                    chunks = without_guarantees(chunks, locale)
             phase='answer_stream'
             answered = ''
             perf = perf_stream_enabled(binding.scope)
