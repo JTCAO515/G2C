@@ -28,6 +28,91 @@ import Testing
         }
     }
 
+    /// A server that keeps state the way `backend/cj_api/me_profile.py` does: a PUT changes only the keys it names, a
+    /// need that stays keeps its consent record, and words go with `other`.
+    @MainActor final class StoredProfile {
+        var row: [String: Any] = [
+            "version": "ME-PROFILE.1", "preferred_name": "Emma", "birth_year_month": "1994-03", "help_with": ["food", "translate"],
+            "needs": [["code": "halal", "consented_at": "2026-12-10T01:00:00.000+00:00", "consent_text_version": "t.1"],
+                      ["code": "allergy", "consented_at": "2026-12-11T02:00:00.000+00:00", "consent_text_version": "t.2"],
+                      ["code": "other", "consented_at": "2026-12-12T03:00:00.000+00:00", "consent_text_version": "t.2"]],
+            "needs_other": "ground floor", "updated_at": "2026-12-12T03:00:00.000+00:00",
+        ]
+        var ticks: [[String: String]] { row["needs"] as? [[String: String]] ?? [] }
+
+        var client: LioProfileSetupClient {
+            LioProfileSetupClient(baseURL: URL(string: "https://example.test")!, owner: .init(environment: UUID(), account: UUID()),
+                                  isCurrent: { true }, bearer: { "token" }) { [self] request in
+                if let body = request.httpBody, let sent = try JSONSerialization.jsonObject(with: body) as? [String: Any] {
+                    #expect(sent["consent_text_version"] == nil)
+                    for key in ["preferred_name", "birth_year_month", "help_with", "needs_other"] where sent[key] != nil {
+                        row[key] = sent[key]
+                    }
+                    if let codes = sent["needs"] as? [String] {
+                        let held = ticks
+                        #expect(Set(codes).isSubset(of: held.compactMap { $0["code"] }), "Me never adds a need")
+                        row["needs"] = held.filter { codes.contains($0["code"] ?? "") }
+                        if !codes.contains("other") { row["needs_other"] = NSNull() }
+                    }
+                }
+                return (try JSONSerialization.data(withJSONObject: row),
+                        HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+            }
+        }
+    }
+
+    @Test func renamingLeavesEveryOtherFieldAndEveryConsentTimeAsItWas() async throws {
+        let server = StoredProfile()
+        let before = server.row, ticks = server.ticks
+        let source = server.client.meProfileSource
+        let shown = try await source.load()
+        var wanted = shown
+        wanted.preferredName = "Em"
+        _ = try await source.save(shown, wanted)
+        #expect(server.row["preferred_name"] as? String == "Em")
+        #expect(server.row["birth_year_month"] as? String == before["birth_year_month"] as? String)
+        #expect(server.row["help_with"] as? [String] == before["help_with"] as? [String])
+        #expect(server.row["needs_other"] as? String == before["needs_other"] as? String)
+        #expect(server.ticks == ticks)
+    }
+
+    @Test func changingTheBirthMonthLeavesEveryConsentTimeAsItWas() async throws {
+        let server = StoredProfile()
+        let ticks = server.ticks
+        let source = server.client.meProfileSource
+        let shown = try await source.load()
+        var wanted = shown
+        wanted.birthYearMonth = "1995-04"
+        let kept = try await source.save(shown, wanted)
+        #expect(kept.birthYearMonth == "1995-04")
+        #expect(kept.preferredName == "Emma")
+        #expect(server.ticks == ticks)
+    }
+
+    @Test func deletingANeedRemovesItFromTheServerAndKeepsTheOthersConsent() async throws {
+        let server = StoredProfile()
+        let ticks = server.ticks
+        let source = server.client.meProfileSource
+        let shown = try await source.load()
+        let kept = try await source.save(shown, LioMeUnderstanding.removing(.need("allergy"), from: shown))
+        #expect(server.ticks == ticks.filter { $0["code"] != "allergy" })
+        #expect(kept.needs == ["halal", "other"])
+        let reread = try await source.load()
+        #expect(!reread.needs.contains("allergy"))
+    }
+
+    @Test func deletingTheLastNeedAndItsWordsLeavesNoneStored() async throws {
+        let server = StoredProfile()
+        let source = server.client.meProfileSource
+        var shown = try await source.load()
+        for field in [LioUnderstandingRow.Field.need("halal"), .need("allergy"), .needsOther] {
+            shown = try await source.save(shown, LioMeUnderstanding.removing(field, from: shown))
+        }
+        #expect(server.ticks.isEmpty)
+        #expect(server.row["needs_other"] is NSNull)
+        #expect(shown.helpWith == ["food", "translate"])
+    }
+
     private func perform(_ server: Server, _ edit: (LioMeProfile) -> LioMeProfile) async throws -> [String: Any]? {
         let source = server.client.meProfileSource
         let shown = try await source.load()
