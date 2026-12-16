@@ -113,7 +113,10 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             if result.ok:
                 names.append(call.name)
                 sources += result.sources
-                show += result.show
+                # One card of a kind per answer, the latest: a model that corrects itself must not leave the first
+                # destination under the answer (compose keeps the first card of a kind).
+                kinds = {card.kind for card in result.show}
+                show = [card for card in show if card.kind not in kinds] + list(result.show)
                 found.append(result.content)
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,

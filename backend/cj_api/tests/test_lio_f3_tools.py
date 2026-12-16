@@ -179,6 +179,80 @@ class ShowCardTool(unittest.TestCase):
 
 
 @patch.dict(os.environ, ON)
+class ShowCardInTheReply(unittest.TestCase):
+    """Review of #3347: what the text says about a driver card and what the reply carries must agree."""
+    A, B = DriverCard('豫园', '福佑路168号'), DriverCard('外滩', '中山东一路')
+
+    def test_two_cards_in_one_answer_leave_the_latest(self):
+        usage = SimpleNamespace(prompt_tokens=0, completion_tokens=0, cache_hit_tokens=None, cache_miss_tokens=None)
+        def calling(label):
+            return SimpleNamespace(tool_calls=(call_of('make_show_card', dict(provider_id=label)),), text='', finish='tool_calls',
+                                   usage=usage, assistant_message=lambda: dict(role='assistant', content=None))
+        turns = iter((calling('a'), calling('b'),
+                      SimpleNamespace(tool_calls=(), text='Show the card for the Bund.', finish='stop', usage=usage)))
+        cards = {'a': self.A, 'b': self.B}
+        ports = SimpleNamespace(model=SimpleNamespace(complete=lambda request: next(turns)),
+                                tools=SimpleNamespace(call=lambda call, *a: ToolResult('ok', show=(cards[json.loads(call.arguments)['provider_id']],))))
+        draft = loop.run_loop(SimpleNamespace(messages=(), system='', tools=()), SimpleNamespace(intent=intents.GENERAL),
+                              ports, None, SimpleNamespace(city=None))
+        self.assertEqual(draft.show, (self.B,))
+        from cj_api.lio_harness.compose import compose
+        self.assertEqual(compose(draft.text, show=draft.show).cards, (self.B,))
+
+    def reply(self, drafts, *, shows=True, lead='', locale='en', problems=()):
+        from datetime import date
+        from cj_api.lio_harness import TurnRequest, handle_turn, turn
+        from cj_api.lio_harness.testing import ports
+        queue, verdicts = list(drafts), list(problems)
+        def fake_loop(*args, **kwargs):
+            return queue.pop(0) if len(queue) > 1 else queue[0]
+        def fake_enforced(results):
+            return verdicts.pop(0) if verdicts else ()
+        request = TurnRequest('run', 'scope', 'message', 'what is a good souvenir from here', locale, date(2026, 12, 16))
+        with patch.object(turn, 'run_loop', fake_loop), patch.object(turn, 'enforced', fake_enforced), \
+                patch.object(turn, 'notice_lines', lambda *a: lead), \
+                patch.object(turn, 'supplement_lines', lambda text, *a: text):
+            return handle_turn(request, ports(['unused'] * 4, shows_cards=shows)).reply
+
+    def draft(self, text, show=()):
+        from cj_api.lio_harness.data import Draft
+        return Draft(text, (), 1, 'stop', (), (), (), show)
+
+    def test_the_card_goes_with_the_answer(self):
+        reply = self.reply([self.draft('Show this to the driver.', (self.A,))])
+        self.assertEqual((reply.text, reply.cards), ('Show this to the driver.', (self.A,)))
+
+    def test_a_retry_keeps_the_card_the_first_attempt_made(self):
+        from cj_api.lio_harness.data import Problem
+        reply = self.reply([self.draft('first', (self.A,)), self.draft('Show this to the driver.')],
+                           problems=[(Problem('again', 'write it again', 'retry'),)])
+        self.assertEqual(reply.cards, (self.A,))
+
+    def test_a_lead_takes_the_card_off_and_the_text_says_so(self):
+        for locale in ('zh', 'en'):
+            reply = self.reply([self.draft('Show this to the driver.', (self.A,))], lead='Reviewed line.', locale=locale)
+            self.assertEqual(reply.cards, ())
+            from cj_api.lio_harness.turn import NO_DRIVER_CARD
+            self.assertTrue(reply.text.endswith(NO_DRIVER_CARD[locale]), reply.text)
+
+    def test_a_host_that_draws_no_cards_says_so(self):
+        reply = self.reply([self.draft('Show this to the driver.', (self.A,))], shows=False)
+        self.assertEqual(reply.cards, ())
+        self.assertIn('could not attach the driver card', reply.text)
+
+    def test_without_a_made_card_nothing_is_appended(self):
+        reply = self.reply([self.draft('Plain answer.')], shows=False)
+        self.assertEqual((reply.text, reply.cards), ('Plain answer.', ()))
+
+    def test_a_conservative_answer_carries_no_driver_card(self):
+        from cj_api.lio_harness.data import Problem
+        block = (Problem('again', 'write it again', 'block'),)
+        reply = self.reply([self.draft('Show this to the driver.', (self.A,))], problems=[block] * 6)
+        self.assertTrue(reply.conservative)
+        self.assertFalse(any(getattr(card, 'kind', None) == 'driver' for card in reply.cards))
+
+
+@patch.dict(os.environ, ON)
 class LookupFact(unittest.TestCase):
     def found(self, arguments, locale='en'):
         """The real registered read, without the worker around it."""
@@ -204,6 +278,10 @@ class LookupFact(unittest.TestCase):
     def test_a_passport_outside_the_list_is_not_covered(self):
         data = self.found(dict(topic='entry.visa_free', passport_country='Atlantis'))
         self.assertTrue(data['content'].get('status') == 'not_covered' or not data['ok'], data)
+
+    def test_a_passport_outside_the_list_is_exactly_not_covered(self):
+        data = self.found(dict(topic='entry.visa_free', passport_country='Atlantis'))
+        self.assertEqual((data['ok'], data['content'].get('status')), (True, 'not_covered'))
 
     def test_unknown_topic_and_each_missing_detail_are_not_ok(self):
         for arguments in (dict(topic='nope'), dict(topic='attraction.booking'), dict(topic='attraction.booking', city='Beijing')):
