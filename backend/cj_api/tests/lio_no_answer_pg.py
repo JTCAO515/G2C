@@ -24,6 +24,7 @@ from cj_api.local_worker_context import checker_for
 from cj_api.real_services import _UNREAD_PAGE_RULE, _lio_transit_answer, RealServices, RealTools
 from cj_fact.live_source import NOTICE_URL
 from cj_fact.policy import FactFailure
+from cj_message.lio_context import LioCitation
 from cj_usage.authorization_budget import AuthorizationBudget
 from runtime_adapter.contract import encode
 import run_worker
@@ -65,6 +66,25 @@ class Lines(logging.Handler):
         message = record.getMessage()
         if message.startswith('LIO_INTAKE_TRUNCATED'):
             self.lines.append(message)
+
+
+def check_unread_page_is_not_cited(tag, message, effects, packets, expected):
+    """The published turn cites nothing from the page that was not read: no source, no link. A model that answers is
+    handed no excerpt and no address to quote, and is told not to say or imply that it checked the page."""
+    source_effect = LioCitation('', '', None, None).effect().split('{', 1)[0]
+    assert not any(value.startswith(source_effect) for value in effects), (tag, 'a source was published')
+    published = json.dumps([message, effects], ensure_ascii=False)
+    for claim in ('nia.gov.cn', 'National Immigration Administration"', '国家移民管理局"'):
+        assert claim not in published, (tag, claim)
+    if expected != 'answered':
+        return
+    final = packets[-1]['messages']
+    handed, = [m['content'] for m in final if m['role'] == 'tool']
+    result, = json.loads(handed)['results']
+    assert result['result'].get('excerpts') == [], (tag, handed)
+    assert 'nia.gov.cn' not in handed and 'http' not in handed, (tag, handed)
+    system = final[0]['content']
+    assert 'could not be opened this time' in system and 'Do not say or imply that you checked it.' in system, tag
 
 
 @patch('asyncio.open_connection', new=lio_dispatch_concurrency_pg.reject_unmocked_connection)
@@ -146,6 +166,7 @@ def check_no_answer(api, _headers, database, auth, _subject, _scope, memory, roo
             assert rows == [('model', 'INTENT'), ('model', 'RECEIVED')], (tag, rows)
             assert audit.lines == [f'LIO_INTAKE_TRUNCATED run_id={binding.run_id}'], (tag, audit.lines)
             continue
+        check_unread_page_is_not_cited(tag, message, effects, packets, expected)
         assert not audit.lines, (tag, audit.lines)
         assert [row for row in rows if row[0] == 'fact'] == [('fact', 'INTENT')], (tag, rows)
         if expected == 'answered':
