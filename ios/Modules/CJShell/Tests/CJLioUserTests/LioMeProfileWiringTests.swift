@@ -268,6 +268,32 @@ import Testing
         #expect(model.profile == nil)
     }
 
+    @Test func aSaveThatFindsTheProfileOffFailsAndShowsNothing() async {
+        let server = Server()
+        let model = LioMeProfileModel()
+        await model.load(server.client.meProfileSource)
+        #expect(model.editable)
+        server.status = 404
+        let saved = await model.change { var next = $0; next.preferredName = "Em"; return next }
+        #expect(!saved)
+        #expect(model.failed)
+        #expect(!model.saving)
+        #expect(model.profile == nil)
+        #expect(!model.editable)
+    }
+
+    @Test(arguments: [LioUnderstandingRow.Field.name, .birth, .helpWith("food"), .need("halal"), .needsOther])
+    func aDeletionThatFindsTheProfileOffFailsAndShowsNothing(field: LioUnderstandingRow.Field) async {
+        let server = Server()
+        let model = LioMeProfileModel()
+        await model.load(server.client.meProfileSource)
+        server.status = 404
+        let deleted = await model.change { LioMeUnderstanding.removing(field, from: $0) }
+        #expect(!deleted)
+        #expect(model.failed)
+        #expect(model.profile == nil)
+    }
+
     @Test func anUnderAgeRefusalIsToldApart() async {
         let server = Server()
         let source = server.client.meProfileSource
