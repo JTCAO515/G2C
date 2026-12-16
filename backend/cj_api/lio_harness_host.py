@@ -420,14 +420,20 @@ def shared_state(database, mask):
     """The process's one HarnessState for this database and id mask. The worker builds its host again for every scope
     on every loop, and the state must outlive that: it remembers each stretch's snapshot key between turns
     (prefix_break). Its tables are keyed by scope and locked, so the scopes' threads may share it."""
+    from .lio_harness_trip import hooks
     from .lio_state import HarnessState
     with _STATES_LOCK:
         held = _STATES.get((id(database), id(mask)))
         if held is None or held[0] is not database or held[1] is not mask:
-            held = _STATES[id(database), id(mask)] = (database, mask, HarnessState(database, masker=memory_masker, id_mask=mask))
+            held = _STATES[id(database), id(mask)] = (database, mask, _new_state(database, mask, HarnessState, hooks))
             while len(_STATES) > _STATES_KEPT:
                 _STATES.popitem(last=False)
         return held[2]
+
+
+def _new_state(database, mask, state, hooks):
+    snapshot, changes = hooks(database, mask)
+    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes)
 
 
 def memory_masker(database, scope, turns):
