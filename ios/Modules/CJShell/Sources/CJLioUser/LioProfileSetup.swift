@@ -196,17 +196,28 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         return try await send(Change(help_with: keepingHelp, needs: keepingNeeds, clearsOther: clearingOther))
     }
 
-    /// Only what the traveler ticked is sent; a need always goes with the consent text version they saw.
-    func saveOptional(help: Set<LioProfileHelp>, needs: Set<LioProfileNeed>, other: String) async throws {
-        guard !help.isEmpty || !needs.isEmpty else { return }
-        var body = Change()
-        if !help.isEmpty { body.help_with = LioProfileHelp.allCases.filter(help.contains).map(\.rawValue) }
-        if !needs.isEmpty {
-            body.needs = LioProfileNeed.allCases.filter(needs.contains).map(\.rawValue)
-            body.consent_text_version = Self.needsConsentTextVersion
-            let words = other.trimmingCharacters(in: .whitespacesAndNewlines)
-            if needs.contains(.other), !words.isEmpty { body.needs_other = words }
+    /// What the third step leaves ticked, against what `stored` already holds: a list that differs is sent whole, so an
+    /// unticked item is deleted, and codes this build does not know are kept. Needs go with the consent text version
+    /// the traveler saw.
+    func saveOptional(help: Set<LioProfileHelp>, needs: Set<LioProfileNeed>, other: String,
+                      stored: LioProfileRequired) async throws {
+        func codes<Code: RawRepresentable & CaseIterable & Hashable>(_ ticked: Set<Code>, _ held: [String]) -> [String]
+            where Code.RawValue == String {
+            Code.allCases.filter(ticked.contains).map(\.rawValue) + held.filter { Code(rawValue: $0) == nil }
         }
+        var body = Change()
+        let helpCodes = codes(help, stored.helpWith)
+        if Set(helpCodes) != Set(stored.helpWith) { body.help_with = helpCodes }
+        let needCodes = codes(needs, stored.needCodes)
+        let words = other.trimmingCharacters(in: .whitespacesAndNewlines)
+        let newWords = needs.contains(.other) && !words.isEmpty && words != stored.needsOther
+        body.clearsOther = needs.contains(.other) && words.isEmpty && stored.needsOther != nil
+        if Set(needCodes) != Set(stored.needCodes) || newWords {
+            body.needs = needCodes
+            if !needCodes.isEmpty { body.consent_text_version = Self.needsConsentTextVersion }
+            if newWords { body.needs_other = words }
+        }
+        guard body.help_with != nil || body.needs != nil || body.clearsOther else { return }
         _ = try await send(body)
     }
 
@@ -313,6 +324,8 @@ final class LioProfileSetupModel {
         }
     }
 
+    /// The profile as it was read when the steps came up.
+    private var stored = LioProfileRequired(preferredName: nil, birthYearMonth: nil)
     @ObservationIgnored private var client: LioProfileSetupClient?
     @ObservationIgnored private var owner: LioProfileSetupClient.Owner?
     @ObservationIgnored private var settled = false
@@ -333,6 +346,7 @@ final class LioProfileSetupModel {
             guard generation == asked, step == nil else { return }
             settled = true
             guard !profile.isComplete else { return }
+            stored = profile
             name = profile.preferredName ?? ""
             // The third step replaces each list it sends, so what is already stored starts ticked.
             help = Set(profile.helpWith.compactMap(LioProfileHelp.init(rawValue:)))
@@ -356,6 +370,7 @@ final class LioProfileSetupModel {
         step = nil
         busy = false
         problem = nil
+        stored = LioProfileRequired(preferredName: nil, birthYearMonth: nil)
         name = ""; year = nil; month = nil; help = []; needs = []; other = ""
     }
 
@@ -366,7 +381,8 @@ final class LioProfileSetupModel {
         switch step {
         case .name: return (1...30).contains(trimmedName.unicodeScalars.count)
         case .birth: return year != nil && month != nil
-        case .help: return !help.isEmpty || !needs.isEmpty
+        // With something already stored, finishing with nothing ticked is how it is deleted here.
+        case .help: return !help.isEmpty || !needs.isEmpty || !stored.helpWith.isEmpty || !stored.needCodes.isEmpty
         case nil: return false
         }
     }
@@ -393,7 +409,7 @@ final class LioProfileSetupModel {
                 guard generation == asked else { return }
                 step = .help
             } else if current == .help {
-                try await client.saveOptional(help: help, needs: needs, other: other)
+                try await client.saveOptional(help: help, needs: needs, other: other, stored: stored)
                 guard generation == asked else { return }
                 finish()
             }
@@ -421,6 +437,7 @@ final class LioProfileSetupModel {
         problem = nil
         settled = true
         // Nothing the traveler typed or ticked stays in memory once the steps are over.
+        stored = LioProfileRequired(preferredName: nil, birthYearMonth: nil)
         name = ""; year = nil; month = nil; help = []; needs = []; other = ""
     }
 

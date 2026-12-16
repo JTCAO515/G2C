@@ -101,6 +101,59 @@ final class LioProfileSetupTests: XCTestCase {
         XCTAssertEqual(model.other, "Peanuts")
     }
 
+    private func atHelp(stored: String) async -> LioProfileSetupModel {
+        replies = [(200, """
+        {"version":"ME-PROFILE.1","preferred_name":"Anna","birth_year_month":null,\(stored),"updated_at":null,"min_age":18}
+        """), profile(name: "Anna", born: "1994-07"), profile(name: "Anna", born: "1994-07")]
+        let model = LioProfileSetupModel()
+        await model.check(with: client())
+        await model.advance()
+        model.year = 1994
+        model.month = 7
+        await model.advance()
+        XCTAssertEqual(model.step, .help)
+        return model
+    }
+
+    func testUntickingTheLastStoredNeedDeletesIt() async throws {
+        let model = await atHelp(stored: #""help_with":[],"needs":[{"code":"halal"}],"needs_other":null"#)
+        model.needs = []
+        XCTAssertTrue(model.canContinue)
+        await model.advance()
+        XCTAssertNil(model.step)
+        XCTAssertEqual(try body(2) as NSDictionary, ["version": "ME-PROFILE.1", "needs": [String]()])
+    }
+
+    func testUntickingOneStoredNeedSendsWhatRemains() async throws {
+        let model = await atHelp(stored: #""help_with":["food"],"needs":[{"code":"halal"},{"code":"allergy"}],"needs_other":null"#)
+        model.needs = [.allergy]
+        await model.advance()
+        XCTAssertEqual(try body(2) as NSDictionary,
+                       ["version": "ME-PROFILE.1", "needs": ["allergy"], "consent_text_version": "me-profile-text.1"])
+    }
+
+    func testEmptyingTheStoredLineDeletesIt() async throws {
+        let model = await atHelp(stored: #""help_with":[],"needs":[{"code":"other"}],"needs_other":"Peanuts""#)
+        model.other = ""
+        await model.advance()
+        XCTAssertEqual(try body(2) as NSDictionary, ["version": "ME-PROFILE.1", "needs_other": NSNull()])
+    }
+
+    func testFinishingWithNothingChangedSendsNothing() async {
+        let model = await atHelp(stored: #""help_with":["food"],"needs":[{"code":"other"}],"needs_other":"Peanuts""#)
+        await model.advance()
+        XCTAssertNil(model.step)
+        XCTAssertEqual(sent.count, 2)
+    }
+
+    func testAStoredCodeThisBuildDoesNotKnowIsKept() async throws {
+        let model = await atHelp(stored: #""help_with":[],"needs":[{"code":"halal"},{"code":"later_code"}],"needs_other":null"#)
+        model.needs = []
+        await model.advance()
+        XCTAssertEqual(try body(2) as NSDictionary,
+                       ["version": "ME-PROFILE.1", "needs": ["later_code"], "consent_text_version": "me-profile-text.1"])
+    }
+
     func testAServerWithTheFeatureOffShowsNothing() async {
         replies = [(404, "{}")]
         let model = LioProfileSetupModel()
