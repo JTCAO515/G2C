@@ -56,7 +56,7 @@ _SHOWN = {'zh': re.compile('[\u4e00-\u9fff，。、；！,;!.]+'), 'en': re.comp
 
 def _clauses(advice, language):
     text = unicodedata.normalize('NFC', advice).strip()
-    if not _SHOWN[language].fullmatch(text):
+    if text != advice.strip() or not _SHOWN[language].fullmatch(text):
         return None
     parts = (c.strip() for c in _BREAKS.split(text))
     return [c if language == 'zh' else ' '.join(c.lower().split()) for c in parts if c]

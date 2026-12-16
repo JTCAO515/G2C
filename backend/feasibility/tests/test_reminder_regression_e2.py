@@ -62,6 +62,8 @@ def test_part_of_a_phrase_a_dropped_negative_or_one_bad_clause_is_not_plain(advi
 
 
 def test_the_eval_call_point_refuses_what_production_would_not_show():
+    import sys
+    sys.path.insert(0, str(ROOT.parent))  # CI runs this directory on its own; eval/ is found from the repository root
     from eval.callsites.reminder_text import ReminderText
     for q in QUESTIONS:
         score = ReminderText().score(CARDS[q['case']], json.dumps({'advice': q['advice']}, ensure_ascii=False))
