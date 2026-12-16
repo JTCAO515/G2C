@@ -6,7 +6,7 @@ from unittest import mock
 
 from cj_api import lio_harness_host, lio_harness_trip
 from cj_api.lio_harness.data import TripFile
-from cj_api.lio_harness.switch import TRIP_READ, trip_read_enabled
+from cj_api.lio_harness.switch import TRIP_ENSURE, TRIP_READ, trip_ensure_enabled, trip_read_enabled
 
 T = datetime(2026, 12, 16, tzinfo=timezone.utc)
 
@@ -114,6 +114,58 @@ class Hooks(unittest.TestCase):
             snapshot('a', T)
         with self.assertRaises(kind):
             changes('a', T, 'zh')
+
+
+class FirstJourney(unittest.TestCase):
+    def setUp(self):
+        self.database = mock.MagicMock()
+        self.journeys = mock.MagicMock()
+        self.ops = mock.Mock(return_value=self.journeys)
+
+    def run_for(self, intent, enabled=on):
+        with mock.patch('cj_api.journey_routes.default_trip_id', return_value='trip-old'):
+            lio_harness_trip.first_journey(self.database, 'account-a', intent, enabled=enabled, ops=self.ops)
+
+    def test_off_unless_exactly_one(self):
+        self.assertFalse(trip_ensure_enabled(environ={}))
+        self.assertFalse(trip_ensure_enabled(environ={TRIP_ENSURE: 'on'}))
+        self.assertFalse(trip_ensure_enabled(environ={TRIP_READ: '1'}))
+        self.assertTrue(trip_ensure_enabled(environ={TRIP_ENSURE: '1'}))
+
+    def test_off_nothing_is_opened(self):
+        self.run_for('general', enabled=lambda: False)
+        self.database.connect.assert_not_called()
+        self.ops.assert_not_called()
+
+    def test_every_travel_row_ensures_an_auto_journey(self):
+        for intent in sorted(lio_harness_trip.TRAVEL_ROWS):
+            self.journeys.reset_mock()
+            self.run_for(intent)
+            self.journeys.store.ensure.assert_called_once_with(origin='auto', adopt_trip_id='trip-old')
+
+    def test_other_rows_create_nothing(self):
+        for intent in ('emergency', 'overstay', 'decline', 'memory_command', 'memory_query', 'about_lio'):
+            self.run_for(intent)
+        self.database.connect.assert_not_called()
+        self.ops.assert_not_called()
+
+    def test_every_row_of_the_intent_table_was_decided(self):
+        from cj_api.lio_harness.intents import BY_KEY
+        no_journey = {'emergency', 'overstay', 'decline', 'memory_command', 'memory_query', 'about_lio'}
+        self.assertEqual(set(BY_KEY), lio_harness_trip.TRAVEL_ROWS | no_journey)
+
+    def test_a_failure_leaves_the_turn_alone(self):
+        self.journeys.store.ensure.side_effect = ValueError('row')
+        with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            self.run_for('general')
+        self.assertIn('LIO_HARNESS_TRIP_UNAVAILABLE read=ensure error=ValueError', logs.output[0])
+
+    def test_what_the_worker_never_swallows_is_raised(self):
+        from cj_agent.worker import _NEVER_SWALLOWED
+        kind = _NEVER_SWALLOWED[0]
+        self.journeys.store.ensure.side_effect = kind.__new__(kind)
+        with self.assertRaises(kind):
+            self.run_for('general')
 
 
 class Wiring(unittest.TestCase):

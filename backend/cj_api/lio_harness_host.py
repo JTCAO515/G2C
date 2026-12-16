@@ -40,6 +40,7 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
+from .lio_harness_trip import first_journey
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled
@@ -696,6 +697,8 @@ class HarnessDispatch:
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
         route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
         channel = route.intent.channel
+        # #2644: before the answer and whichever chain gives it, as planning still goes back to the old one.
+        first_journey(self.database, binding.scope, route.intent.key)
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None

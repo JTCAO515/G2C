@@ -13,7 +13,7 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from cj_agent.draft import trip_scope_for  # noqa: E402
-from cj_api.lio_harness_trip import hooks  # noqa: E402
+from cj_api.lio_harness_trip import first_journey, hooks  # noqa: E402
 from cj_api.local_app import ISSUER, LocalDatabase, local_confirmation, scope_for  # noqa: E402
 from cj_message.needs_binding import needs_scope_for  # noqa: E402
 from cj_trip.journey import JourneyConfirm, JourneyStore  # noqa: E402
@@ -94,6 +94,33 @@ def main(config, conninfo):
     snapshot(alice, now()), changes(alice, before, 'zh')
     assert counts() == held
     print('PASS another account sees none of it, and reading wrote nothing')
+
+    def journeys(owner):
+        with psycopg.connect(**config, autocommit=True) as conn:
+            return conn.execute('SELECT journey_id,origin,state,trip_id IS NULL FROM cj_journey WHERE scope=%s',
+                                (trip_scope_for(owner),)).fetchall()
+
+    mine = journeys(alice)
+    first_journey(database, bob, 'emergency', enabled=lambda: True)
+    first_journey(database, bob, 'general', enabled=lambda: False)
+    assert journeys(bob) == []
+    first_journey(database, bob, 'general', enabled=lambda: True)
+    made = journeys(bob)
+    assert len(made) == 1 and made[0][1:3] == ('auto', 'active'), made
+    first_journey(database, bob, 'food', enabled=lambda: True)
+    first_journey(database, alice, 'general', enabled=lambda: True)
+    assert journeys(bob) == made and journeys(alice) == mine
+    with psycopg.connect(**config, autocommit=True) as conn:
+        assert conn.execute('SELECT count(*) FROM cj_trip_record WHERE scope=%s', (trip_scope_for(bob),)).fetchone() == (0,)
+    print('PASS first message about travel: one auto journey without a Trip; again, other rows and an existing journey change nothing')
+
+    # An account that never had a Trip scope row (no Trip, no journey page opened) still gets its journey.
+    carol = scope_for(ISSUER, 'm4-synthetic-demo-' + 'c' * 12)
+    with psycopg.connect(**config, autocommit=True) as conn:
+        assert conn.execute('SELECT count(*) FROM cj_trip_scope WHERE scope=%s', (trip_scope_for(carol),)).fetchone() == (0,)
+    first_journey(database, carol, 'payment', enabled=lambda: True)
+    assert [row[1:3] for row in journeys(carol)] == [('auto', 'active')]
+    print('PASS an account without a Trip scope row gets its journey too')
 
 
 if __name__ == '__main__':

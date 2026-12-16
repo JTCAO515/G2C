@@ -1,6 +1,8 @@
 """#2644: what the new Lio chain reads of the traveler's journey (HarnessState's `trip_snapshot` and `trip_changes`).
 
-Read only, on the account's own runtime connection, and only while CJ_LIO_HARNESS_TRIP_READ is 1: off, nothing is opened
+`first_journey` is the one write: the container a first message about travel gets (CJ_LIO_HARNESS_TRIP_ENSURE).
+
+The hooks read only, on the account's own runtime connection, and only while CJ_LIO_HARNESS_TRIP_READ is 1: off, nothing is opened
 and both hooks answer as if there were none. The lines are cj_trip's own (`JourneyOps.prompt_file`,
 `JourneyStore.changes_since`): missing trip facts are written as unknown and no internal id appears. A read that fails
 costs the turn its trip section, never its answer.
@@ -8,9 +10,12 @@ costs the turn its trip section, never its answer.
 import logging
 
 from .lio_harness.data import TripFile
-from .lio_harness.switch import trip_read_enabled
+from .lio_harness.switch import trip_ensure_enabled, trip_read_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
+# The rows of the intent table that are talk about the trip to China. Not a greeting or "who are you", not a memory
+# instruction, and not a turn the safety gate took: nobody gets a journey for asking for help in an emergency.
+TRAVEL_ROWS = frozenset({'entry_policy', 'trip_plan', 'city_transport', 'payment', 'food', 'weather', 'general'})
 
 
 def _ops(database, scope):
@@ -61,3 +66,20 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
         return masked(lines)
 
     return snapshot, changes
+
+
+def first_journey(database, scope, intent, *, enabled=trip_ensure_enabled, ops=_ops):
+    """#2644: the account has one journey from its first message about travel. An active one is left as it is; none is
+    created as the App's own ensure creates it (the default conversation's Trip adopted by copy, once), with origin
+    `auto`. A failure is logged and the turn goes on."""
+    if intent not in TRAVEL_ROWS or not enabled():
+        return
+    try:
+        from cj_agent.draft import trip_scope_for
+        from .journey_routes import default_trip_id
+        with database.connect(scope) as conn:
+            conn.execute('INSERT INTO cj_trip_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (trip_scope_for(scope),))
+        journeys = ops(database, scope)
+        journeys.store.ensure(origin='auto', adopt_trip_id=default_trip_id(journeys, scope))
+    except Exception as error:
+        _failed('ensure', error)
