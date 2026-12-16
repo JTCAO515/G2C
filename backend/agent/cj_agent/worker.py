@@ -512,8 +512,8 @@ class RunWorker:
         from cj_message.lio_plan_memory import answer_guarded, guarded
         if answer:
             messages, self.memory_given, self.lio_memory_status = answer_guarded(self, binding, self.memory_run.messages(text))
-            from cj_message.lio_memory_save_proof import saved_texts
-            self.lio_memory_saved_texts = saved_texts(messages)
+            from cj_message.lio_memory_save_proof import enabled as save_proof_enabled, saved_texts
+            self.lio_memory_saved_texts = saved_texts(messages) if save_proof_enabled() else None
             return messages
         messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
         return messages

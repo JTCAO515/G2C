@@ -17,9 +17,10 @@ import re
 
 EFFECT = 'lio_memory_save_unproved.1:'
 _MAX = 32
+_MAX_SENTENCE = 400   # a longer sentence is not judged; with whitespace runs folded, every pattern stays linear
 
 _DONE_EN = r"(?:saved|added|stored|recorded)"
-_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences|memory|memories|profile)\b"
+_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences|memory|memories)\b"
 _BE_EN = r"\b(?:is|are|has\s+been|have\s+been|was|were)\s+(?:now\s+|already\s+|just\s+)*"
 _EN = (
     re.compile(r"\byour\s+(?P<what>[^.,;:!?\n]{0,48}?)\s*\bpreferences?\s*" + _BE_EN + _DONE_EN + r"\b", re.I),
@@ -54,7 +55,9 @@ def enabled():
 
 def _claimed(sentence):
     """What an affirmative saved claim in `sentence` names, or None when the sentence is no such claim."""
-    text = sentence.strip().replace('’', "'")
+    text = ' '.join(sentence.split()).replace('’', "'")
+    if len(text) > _MAX_SENTENCE:
+        return None
     if _HAN.search(text):
         patterns, open_words = _ZH, _OPEN_ZH
     else:

@@ -1,6 +1,7 @@
 """#2626 Part 2: a passive "X is saved" sentence is judged against the saved items the same RUN was given."""
 import json
 import os
+import time
 from unittest.mock import patch
 
 import pytest
@@ -37,6 +38,7 @@ def test_the_same_sentence_is_unproved_before_the_save_and_kept_after_it(text, b
     'I saved you a seat at the museum.',
     'The museum has been added to day two.',
     'Your booking is saved on the airline site.',
+    'Your Beijing itinerary has been saved to your profile.',
     '博物馆偏好还没保存。',
     '博物馆偏好已经保存了吗？',
     '如果博物馆偏好已保存，我会照着排。',
@@ -94,6 +96,16 @@ def test_the_effect_needs_the_switch_and_a_status_that_says_what_is_saved():
         for status in ('unavailable', 'not_granted', None):
             assert proof.unproved_effect(text, status, ()) is None
         assert proof.unproved_effect(text, 'saved', None) is None
+
+
+@pytest.mark.parametrize('text', [
+    'your' + ' ' * 10000 + 'x', 'your' + ' \u3000\t' * 3500 + 'x', 'is' + ' ' * 10000 + 'x',
+    'your ' + 'preference ' * 1000, '已将' * 4000, '偏好' * 5000,
+])
+def test_long_runs_of_blanks_or_repeats_are_judged_quickly(text):
+    began = time.perf_counter()
+    proof.unproved(text, HOTEL)
+    assert time.perf_counter() - began < 0.5
 
 
 def test_the_effect_holds_positions_only():
