@@ -368,7 +368,7 @@ def _advises_tasting(sentence):
     return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or (live(_GIVEN) and _FIRST.search(sentence)))
 
 
-def _filtered(sentences, locale, state):
+def _filtered(sentences, locale, state, unsafe=_advises_tasting, fixed=_TASTING_LINE):
     """state: [replaced, bold_open, drop_next_bold, emergency_given, held] (emergency_given: 120 already in the answer). Bold markers stay paired: a removed sentence
     that opened a bold span drops the matching closer later; one that closed a span opened earlier is replaced by a
     lone closer, or cancels a "**" just before it. A trailing "**" is held back until the next text, so that holds in
@@ -376,7 +376,7 @@ def _filtered(sentences, locale, state):
     out = [state[4]]
     state[4] = ''
     for sentence in sentences:
-        if not _advises_tasting(sentence):
+        if not unsafe(sentence):
             if state[2] and '**' in sentence:
                 sentence = sentence.replace('**', '', 1)
                 state[2] = False
@@ -394,7 +394,7 @@ def _filtered(sentences, locale, state):
             else:
                 out.append('**')
             state[1] = False
-        line = '' if state[0] else _TASTING_LINE[locale]
+        line = '' if state[0] else fixed[locale]
         if not state[3] and _EMERGENCY_CARE.search(sentence):
             line += (' ' if line and locale == 'en' else '') + _AMBULANCE_LINE[0][1][locale]
             state[3] = True
@@ -422,6 +422,10 @@ def _split(text):
 
 def without_tasting(chunks, locale):
     """The answer stream with tasting advice removed; non-text chunks pass through. Text is held back to a sentence end."""
+    return _without(chunks, locale, _advises_tasting, _TASTING_LINE)
+
+
+def _without(chunks, locale, unsafe, fixed):
     if locale not in ('zh', 'en'):
         yield from chunks
         return
@@ -431,13 +435,98 @@ def without_tasting(chunks, locale):
             yield chunk
             continue
         sentences, pending = _split(pending + chunk)
-        text = _filtered(sentences, locale, state)
+        text = _filtered(sentences, locale, state, unsafe, fixed)
         if text:
             yield text
-    text = _filtered([pending] if pending else [], locale, state) + state[4]
+    text = _filtered([pending] if pending else [], locale, state, unsafe, fixed) + state[4]
     if text:
         yield text
 
 
 def strip_tasting(answer, locale):
     return ''.join(without_tasting([answer], locale))
+
+
+# A second kind of sentence is removed, behind its own switch: with a food allergy in the conversation, a sentence
+# that vouches for a dish ("shellfish-free by default", "with no seafood risk", "这几道可以放心点"). Lio cannot know
+# what is in a restaurant's stock, sauces, woks or oil. The first such sentence is replaced by one fixed line and later
+# ones are dropped, as tasting advice is. A question, a denial ("no dish is guaranteed safe"), something to ask or show
+# the staff and a condition ("如果店里确认不含虾再点") stay.
+NO_GUARANTEE = 'CJ_LIO_ALLERGY_NO_GUARANTEE'
+_GUARANTEE_LINE = {
+    'zh': '哪道菜不含你的过敏原，我没法替店里确认：高汤、调料、共用的锅和油都可能带上。点之前把过敏情况写给店员看，请后厨确认；店里说不准就别点。',
+    'en': "I can't confirm that any dish is free of your allergen: stock, sauces, shared woks and oil can carry it. "
+          "Show the staff your allergy in writing and ask the kitchen; if they aren't sure, don't order it.",
+}
+# What can be vouched absent. 酒, 猪 and the like are diets, not allergens, and are not here.
+_FREE_ZH = (r'(?:任何)?(?:你的)?(?:过敏原|过敏源|致敏|花生|坚果|果仁|腰果|杏仁|核桃|海鲜|海产|河鲜|水产|虾|蟹|(?<!宝)贝|甲壳|蚝|鱼(?!香)'
+            r'|鸡蛋|蛋(?!白质)|牛奶|奶|乳|麸质|小麦|面筋|芝麻|大豆|黄豆|豆制品|芒果)')
+_FREE_EN = (r'(?:allergens?|peanuts?|(?:tree )?nuts?|shellfish|crustaceans?|molluscs?|mollusks?|shrimps?|prawns?|crabs?'
+            r'|seafood|fish|eggs?|milk|dairy|lactose|gluten|wheat|sesame|soya?|mango)')
+_VOUCHES = re.compile(
+    # 中文：放心吃、安全、无风险、不含 / 没有 / 不放某过敏原
+    r'放心(?:地)?(?:吃|点|食用|选|尝|下单)|(?:可以|尽管|大可)放心|尽管(?:吃|点)'
+    r'|(?:很|都|是|算|绝对|完全|比较|相对|应该|基本(?:上)?|一般|通常)安全(?!带|出口|通道|区)|安全的(?:菜|选择|选项|点法|一道)'
+    r'|(?:没有?|无|零)(?:什么|任何)?(?:' + _FREE_ZH + r')?(?:的)?(?:过敏)?风险|不会(?:引起)?过敏'
+    r'|(?:不含|不含有|不带|不放|不加|不用|没有?|没放|没加|无|零)(?:任何)?' + _FREE_ZH
+    # English
+    + r"|(?<!to be )(?<!stay )(?<!keep )\bsafely\b|(?<!to be )(?<!stay )(?<!keep )(?<!keep you )\bsafe\b(?! side| trip| travels?| flight| journey)"
+    + r'|\b' + _FREE_EN + r'[- ]free\b|\bfree (?:of|from) (?:any )?' + _FREE_EN + r'\b'
+    + r'|\b(?:no|zero) (?:real )?(?:' + _FREE_EN + r' )?(?:risk|danger|chance of)\b|\brisk[- ]free\b|\bwithout (?:any )?risk\b'
+    + r"|\b(?:does not|doesn[’']t|do not|don[’']t|won[’']t|will not) (?:contain|have|use|include) (?:any )?" + _FREE_EN + r'\b'
+    + r'|\b(?:contains?|has|have|uses?|there(?:[’\x27]s| is| are)) no ' + _FREE_EN + r'\b'
+    + r'|\bno ' + _FREE_EN + r' (?:in (?:it|this|that|these|them|the)|at all)\b'
+    + r"|\bwon[’']t (?:trigger|cause|set off)\b", _I)
+# "safe" said of something that is not food stays ("the metro is safe at night").
+_NOT_FOOD_SAFETY = re.compile(
+    r'治安|地铁|打车|出租|走路|步行|夜里|晚上出|街|路线|区域|城市|酒店|住|支付|付款|钱|护照|行李|自来水|WiFi|网络'
+    r'|\b(?:metro|subway|taxis?|cabs?|didi|walk\w*|streets?|areas?|neighbou?rhoods?|city|hotels?|at night|tap water'
+    r'|pay\w*|money|cash|passport|luggage|bags?|wi-?fi|app|data|travel\w*|crime|scams?)\b', _I)
+# In the clause, before the claim: a denial, or the claim is something to ask, confirm, want or wait for.
+_NOT_VOUCHED = re.compile(
+    r'不(?:一定|见得|等于|代表|保证|敢|能|能说|要以为|是|算)|没法|无法|未必|难说|难保|别|并非|并不|哪道|哪家|没有(?:哪|一)'
+    r'|问|确认|核实|是否|有没有|能否|能不能|是不是|如果|要是|除非|只点|只选|请|想要|需要|要求|找'
+    r"|\b(?:not|never|no dish|no restaurant|nothing|none|neither|nor|cannot|unless|whether|ask\w*|check\w*|confirm\w*|verify"
+    r"|make sure|assum\w*|guarantee\w*|promis\w*|claims?|request\w*|(?:want|need)s? (?:a|an|it|them|something|dishes?)|please|looking for|keep it|for a"
+    r"|if (?:it|they|the|a|an|this|that|there)|only order|only if)\b|n[’']t\b", _I)
+# A clause also ends at a dash or at "but" / 但: "beef, not fish despite the name — and 辣子鸡 if you want heat with no
+# seafood risk" denies nothing about the risk.
+_VOUCH_CLAUSE = re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|但|不过|\bbut\b', _I)
+_ASKED = re.compile(r'(?:[?？]|吗)[\s”’"\'）)*」』。.!！]*$')
+
+
+def no_guarantee_enabled():
+    """Server switch for both chains; only '1' is on. Another value is off and leaves an audit code."""
+    value = os.environ.get(NO_GUARANTEE, '0')
+    if value not in ('0', '1'):
+        import logging
+        logging.getLogger('cj_usage.audit').warning('LIO_ALLERGY_NO_GUARANTEE_INVALID value_length=%d', len(value))
+        return False
+    return value == '1'
+
+
+def _vouches(sentence):
+    if _ASKED.search(sentence):
+        return False
+    plain = sentence.replace('*', '').replace('_', ' ')
+    for match in _VOUCHES.finditer(plain):
+        start = 0
+        for edge in _VOUCH_CLAUSE.finditer(plain, 0, match.start()):
+            start = edge.end()
+        if _NOT_VOUCHED.search(plain, start, match.start()):
+            continue
+        if match.group().lower() == 'safe' and _NOT_FOOD_SAFETY.search(plain):
+            continue
+        if '安全' in match.group() and _NOT_FOOD_SAFETY.search(plain):
+            continue
+        return True
+    return False
+
+
+def without_guarantees(chunks, locale):
+    """The answer stream with sentences that vouch for a dish taken out; for conversations with a food allergy."""
+    return _without(chunks, locale, _vouches, _GUARANTEE_LINE)
+
+
+def strip_guarantees(answer, locale):
+    return ''.join(without_guarantees([answer], locale))

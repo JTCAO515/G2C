@@ -251,8 +251,10 @@ class ExplorationPlanning:
         messages.insert(0,dict(role='system',content=system))
         # The current traveler text remains last for the old fact/tool router.
         messages=[*messages[:-1],dict(role='user',content=text)]
-        from cj_message.lio_safety import allergy_context,safety_lines_enabled,strip_tasting,supplement
+        from cj_message.lio_safety import (allergy_context,no_guarantee_enabled,safety_lines_enabled,strip_guarantees,
+            strip_tasting,supplement)
         safety_lines=safety_lines_enabled()  # read before the model call (#1733 review)
+        no_guarantee=no_guarantee_enabled()
         body=[]
         for chunk in worker.tools.answer(worker,binding,messages,lio_locale=original.locale,
                 lio_question_day=original.question_day,message_refs=view.references):
@@ -262,9 +264,11 @@ class ExplorationPlanning:
             else:body.append(chunk)
         state=worker.runs.snapshot(binding)
         answer=''.join(body)
+        allergic=(safety_lines or no_guarantee) and allergy_context((*(item.text for item in view.originals[-9:]),text))
+        if no_guarantee and allergic:answer=strip_guarantees(answer,original.locale)
         if safety_lines:
             # P0-4 (12-08 drill): tasting advice removed when this conversation names a food allergy.
-            if allergy_context((*(item.text for item in view.originals[-9:]),text)):answer=strip_tasting(answer,original.locale)
+            if allergic:answer=strip_tasting(answer,original.locale)
             answer+=supplement(text,answer,original.locale)  # W2-6 (#1733)
         return self._finish(worker,binding,state,answer,scene,original.locale)
 
