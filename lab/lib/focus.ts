@@ -6,10 +6,10 @@ import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, normalizePick, SIZE, selectSamples, wording, type Arm, type Candidate, type FocusPick, type Mark, type Observation, type Sample } from './focus-design';
 import { learn, type LearningReceipts } from './focus-learn';
 import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTry, type Reason, type Reply } from './focus-digest';
-import { ARM_SLOTS, armKey, entries, isRewriteGeneration, lineup, type Generation } from './focus-series';
+import { ARM_SLOTS, armKey, entries, isRewriteGeneration, screen, type Generation, type Jury } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
-import { JUDGE_MODELS } from './model-policy';
+import { FOCUS_SCREEN_JUDGE, JUDGE_MODELS } from './model-policy';
 import { ORIGINAL_WORDING } from './question-evidence';
 import { JURY_WEIGHTS } from './model-scorecard';
 import { available, callsToday, pausedModels, roundMode } from './models';
@@ -26,6 +26,10 @@ export type Focus = {
   receipts?: LearningReceipts; pendingRound?: string; attempt?: string;
   /** Opus's plain-language report on this generation, written once the next generation exists. */
   digest?: Digest; digestTry?: DigestTry;
+  /** Who scores this generation: 'single' — FOCUS_SCREEN_JUDGE alone; absent (before 12-15 evening) or 'double' — both. */
+  jury?: Jury;
+  /** Arm key this double-judged generation confirms before its promotion; arm keys that failed confirmation. */
+  confirming?: string | null; unconfirmed?: string[];
   arms: Slot[]; rounds: string[]; state: 'active' | 'paused' | 'stopped'; pending: string | null;
 };
 const fingerprint = `md5(jsonb_build_array(qn.turns, qn.locale, qn.scenario, qn.checks, qn.reference_answer)::text)`;
@@ -100,15 +104,19 @@ export async function readSeries(series: number): Promise<(Generation & { plan: 
   const plans = (await q<{ evidence: Focus }>(
     `select evidence from harness_reports where status = 'focus50' and evidence->>'mode' = $1 and ${SERIES} = $2
      order by (evidence->>'generation')::int`, [roundMode(), series])).map(row => row.evidence);
-  return Promise.all(plans.map(async plan => ({ plan, generation: plan.generation, samples: plan.samples, arms: plan.arms, rows: await observations(plan) })));
+  return Promise.all(plans.map(async plan => ({ plan, generation: plan.generation, samples: plan.samples, arms: plan.arms, jury: plan.jury,
+    rows: await observations(plan) })));
 }
 
 async function save(plan: Focus) {
   await q("update harness_reports set evidence = $2::jsonb where id = $1 and status = 'focus50'", [plan.id, json(plan)]);
 }
 
+/** The judges of a generation: one screening judge, or the whole panel for double-judged (and older) generations. */
+export const juryOf = (plan: Pick<Focus, 'jury'>) => plan.jury === 'single' ? [FOCUS_SCREEN_JUDGE] : [...JUDGE_MODELS];
+
 async function createGeneration(samples: Sample[], generation: number, designs: Arm[], note = '首代：同一现役底稿，分别测试事实校准、行动版式和组合。',
-  series = 1, champion: string | null = null) {
+  series = 1, champion: string | null = null, screening: Pick<Focus, 'jury' | 'confirming' | 'unconfirmed'> = { jury: 'single' }) {
   const base = await one<{ prompt_id: string; text_zh: string; text_en: string }>(
     `select c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id
      where c.id = $1 and c.model = $2 and c.depth = $3 and c.enabled`, [LIVE_ID, PRODUCTION_MODEL, PRODUCTION_DEPTH]);
@@ -120,7 +128,9 @@ async function createGeneration(samples: Sample[], generation: number, designs: 
     title: designs.findIndex(other => other.title === title) < index ? title + ' · ' + armKey({ text, keywords }).slice(0, 4) : title,
     text, keywords, reason, id: newId('v50'), item: newId('i50') }));
   const plan: Focus = { id, generation, mode, samples, arms, note, baseline: base.prompt_id, rounds: [], state: 'active', pending: null,
-    ...(series > 1 ? { series } : {}), champion };
+    ...(series > 1 ? { series } : {}), champion, jury: screening.jury ?? 'single',
+    ...(screening.confirming ? { confirming: screening.confirming } : {}),
+    ...(screening.unconfirmed?.length ? { unconfirmed: screening.unconfirmed } : {}) };
   const variants = arms.map((arm, index) => {
     const change = { kind: 'inject', when: arm.keywords?.length ? { keywords: arm.keywords } : { scenarios: Object.keys(SCENARIOS) }, new_text: arm.text };
     const applied = prepareChange(change, base);
@@ -318,9 +328,10 @@ export async function observations(plan: Focus): Promise<Observation[]> {
     `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
        a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red,
        (select count(*)::int from jsonb_array_elements(a.turn_calls) step where step->>'injected'='true') injected,
-       case when r.status in ('done','focus_rewrite') and
-         (select count(distinct j.judge_model) from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is null)=2 and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
-         and (${validJudges})=2 and btrim(a.final_text) <> '' then a.composite end score,
+       case when r.status in ('done','focus_rewrite','focus_screen') and
+         (select count(distinct j.judge_model) from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is null)=$7
+         and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
+         and (${validJudges})=$7 and btrim(a.final_text) <> '' then a.composite end score,
        (select jsonb_object_agg(metric, value) from (
          select dim.key as metric, avg(dim.value::float) as value from answer_scores s
          cross join lateral jsonb_each_text(s.dims) dim
@@ -328,7 +339,7 @@ export async function observations(plan: Focus): Promise<Observation[]> {
        ) scores) dims
      from answers a join rounds r on r.id = a.round_id
      where r.id = any($1::text[]) and r.data_mode=$3 and a.contestant_id=any($4::text[])`,
-    [plan.rounds, JUDGE_MODELS, plan.mode, ids, plan.baseline, CONVERSATION_RUBRIC]);
+    [plan.rounds, juryOf(plan), plan.mode, ids, plan.baseline, CONVERSATION_RUBRIC, juryOf(plan).length]);
   return plan.rounds.map((round, index) => {
     const question = plan.samples[index].id;
     const marks = ids.map((id, slot): Mark => {
@@ -357,7 +368,10 @@ async function reconcile(plan: Focus, confirm = false) {
     await q(`update rounds set status='failed', error='专测中断，已核对并保留部分回执' where id=$1 and status='running'`, [plan.pendingRound]);
   } else if (receipt.status === 'done' && sample.rewritten) {
     await q("update rounds set status='focus_rewrite' where id=$1 and status='done'", [plan.pendingRound]);
-  } else if (!['done', 'failed', 'focus_rewrite'].includes(receipt.status)) return false;
+  } else if (receipt.status === 'done' && plan.jury === 'single') {
+    // One judge's score is not the bank's two-judge score: keep it out of question averages and the home page.
+    await q("update rounds set status='focus_screen' where id=$1 and status='done'", [plan.pendingRound]);
+  } else if (!['done', 'failed', 'focus_rewrite', 'focus_screen'].includes(receipt.status)) return false;
   plan.rounds.push(plan.pendingRound);
   plan.pending = null;
   delete plan.pendingRound;
@@ -375,9 +389,9 @@ async function seats(plan: Focus, active: boolean) {
   if (updated.length !== plan.arms.length) throw new Error('对照组不完整');
 }
 
-async function ready(settings: Settings, turns: number) {
+async function ready(settings: Settings, turns: number, judges: readonly string[] = JUDGE_MODELS) {
   const [calls, paused] = await Promise.all([callsToday(), pausedModels()]);
-  for (const model of [PRODUCTION_MODEL, ...JUDGE_MODELS]) {
+  for (const model of [PRODUCTION_MODEL, ...judges]) {
     if (!available(model, model === PRODUCTION_MODEL ? 'answer' : 'judge') || paused.has(model)) return model + ' 不可用';
     const required = model === PRODUCTION_MODEL ? turns * (FOCUS_ARMS.length + 1) : 1;
     if ((calls.get(model) ?? 0) + required > callLimit(model, settings)) return model + ' 今日调用余量不足';
@@ -417,12 +431,16 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
       const series = seriesOf(active);
       const history = await readSeries(series);
       const next = active.generation + 1;
-      const rewrite = isRewriteGeneration(next);
-      // A rewrite generation keeps every arm; otherwise the pooled verdicts promote, drop or keep each challenger.
+      // A confirmation generation is judged at the next change, so that change is never a rewrite generation.
+      const rewrite = isRewriteGeneration(next) && !active.confirming;
+      // A rewrite generation keeps every arm; otherwise the pooled verdicts promote, drop or keep each challenger, a
+      // promotion first passing one double-judged generation (screen).
       const decided = rewrite
         ? { champion: active.arms.find(arm => armKey(arm) === active.champion) ?? null, arms: active.arms.slice(0, ARM_SLOTS),
-          vacancies: Math.max(0, ARM_SLOTS - active.arms.length), verdicts: [], promoted: null, dropped: [] }
-        : lineup(entries(history), active.arms, active.champion ?? null);
+          vacancies: Math.max(0, ARM_SLOTS - active.arms.length), verdicts: [], promoted: null, dropped: [] as string[],
+          jury: 'single' as Jury, confirming: null, unconfirmed: active.unconfirmed ?? [], checked: null }
+        : screen(entries(history), active.arms, active.champion ?? null, active.confirming ?? null, active.unconfirmed ?? [],
+          active.generation);
       const tried = new Set(history.flatMap(generation => generation.arms.map(arm => arm.text.trim())));
       const learned = await learn(active, marks, async () => save(active), async () => {
         const latest = await getSettings();
@@ -433,10 +451,18 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
       const title = (key: string) => active.arms.find(arm => armKey(arm) === key)?.title ?? key;
       const verdict = [
         decided.promoted ? '晋级为冠军：' + title(decided.promoted) : '',
+        decided.confirming && decided.confirming !== active.confirming
+          ? '「' + title(decided.confirming) + '」累计已达晋级条件，下一代改为双评委复核，复核通过才晋级' : '',
+        active.confirming && decided.checked === 'failed' ? '「' + title(active.confirming) + '」双评复核不如冠军，不晋级' : '',
+        active.confirming && decided.checked === 'short' && decided.confirming === active.confirming
+          ? '「' + title(active.confirming) + '」双评复核有效对照不足，再复核一代' : '',
+        active.confirming && decided.checked === 'passed' && decided.promoted !== active.confirming
+          ? '「' + title(active.confirming) + '」双评复核通过，但并入复核数据后累计成绩不再领先，暂不晋级' : '',
         decided.dropped.length ? '淘汰：' + decided.dropped.map(title).join('、') : '',
       ].filter(Boolean).join('；');
       plan = await createGeneration(learned.samples, next, [...decided.arms, ...learned.arms],
-        [verdict, learned.note].filter(Boolean).join('；'), series, decided.champion ? armKey(decided.champion) : null);
+        [verdict, learned.note].filter(Boolean).join('；'), series, decided.champion ? armKey(decided.champion) : null,
+        { jury: decided.jury, confirming: decided.confirming, unconfirmed: decided.unconfirmed });
       report.evolved = plan.id;
       return report;
     }
@@ -452,7 +478,7 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
        where qn.id = $1 and qn.status = 'active' and ${fingerprint} = $6`,
       [sample.id, LIVE_ID, plan.baseline, PRODUCTION_MODEL, PRODUCTION_DEPTH, sample.fingerprint]);
     if (!question) return skip('原题或现役基准已变化，停止复测');
-    const blocked = await ready(settings, question.turns.length);
+    const blocked = await ready(settings, question.turns.length, juryOf(plan));
     if (blocked) return skip(blocked);
     started = Date.now();
     plan.pending = sample.id;
@@ -461,8 +487,9 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
     try {
       await seats(plan, true);
       const reportId = plan.id;
+      const screening = plan.jury === 'single' ? juryOf(plan) : null;
       const round = await focusReservation.run({ id: reportId, unlimited }, () => runRound({
-        ...question, turns: wording(sample), comparison_report: reportId,
+        ...question, turns: wording(sample), comparison_report: reportId, ...(screening ? { focus_jury: screening } : {}),
       }, settings, window.day));
       plan.pendingRound = round;
       if (!(await reconcile(plan))) throw new Error('无法确认专测轮次回执');

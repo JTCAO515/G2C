@@ -28,7 +28,7 @@ export async function dailyWindow() {
        floor(extract(epoch from since - midnight) / 60)::int as start, refreshed_at is not null as refreshed, confirmed,
        counts.*
      from limits cross join lateral (
-       select count(*)::int as started, count(*) filter (where status in ('done','focus_rewrite'))::int as completed,
+       select count(*)::int as started, count(*) filter (where status in ('done','focus_rewrite','focus_screen'))::int as completed,
          count(*) filter (where created_at >= since)::int as used from rounds where created_at >= midnight
      ) counts`);
   return window;
