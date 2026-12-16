@@ -68,6 +68,19 @@ struct PrivacySummaryTests {
         }
     }
 
+    /// #2672: policy 1.7 section 3, the setup profile.
+    @Test func saysWhatTheSetupProfileIsInBothLanguages() {
+        let english = PrivacySummary.paragraphs(.english).first { $0.id == "process" }?.text ?? ""
+        let chinese = PrivacySummary.paragraphs(.chinese).first { $0.id == "process" }?.text ?? ""
+        for word in ["what to call you", "birth year and month", "only if you tick it", "view, change and delete",
+                     "not sent to AI models"] {
+            #expect(english.contains(word), "\(word)")
+        }
+        for word in ["称呼和出生年月", "只有你勾选了才保存", "查看、修改和删除", "还不会发给 AI 模型"] {
+            #expect(chinese.contains(word), "\(word)")
+        }
+    }
+
     @Test func dropsTheBetaNoticeClaimsFoundUntrue() throws {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Sources/CJShell/PublicInformation.swift")

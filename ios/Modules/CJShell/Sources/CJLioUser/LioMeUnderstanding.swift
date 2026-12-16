@@ -41,12 +41,20 @@ public struct LioMeProfile: Equatable, Sendable {
 /// Where Me reads and changes the profile. A seam: the host supplies it once `/v4/me/profile` exists; without one
 /// the page shows no profile rows and offers no name editing. Both closures throw when the service did not answer.
 public struct LioMeProfileSource: Sendable {
-    public let load: @MainActor @Sendable () async throws -> LioMeProfile
-    /// Saves the whole profile and returns it as the service kept it.
-    public let save: @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile
+    /// The account this source reads for. What was read for another one is not shown.
+    let owner: LioProfileSetupClient.Owner?
+    let load: @MainActor @Sendable () async throws -> LioMeProfile
+    /// Saves the change from what the page showed to what it should show, and returns the profile as the service kept it.
+    let save: @MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile
 
     public init(load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
                 save: @escaping @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile) {
+        self.init(owner: nil, load: load) { try await save($1) }
+    }
+
+    init(owner: LioProfileSetupClient.Owner?, load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
+         save: @escaping @MainActor @Sendable (LioMeProfile, LioMeProfile) async throws -> LioMeProfile) {
+        self.owner = owner
         self.load = load
         self.save = save
     }
@@ -158,7 +166,7 @@ struct LioUnderstandingGroup: Identifiable, Equatable {
         func titles() -> (en: String, zh: String) {
             switch self {
             case .basics: ("Basics", "基本信息")
-            case .help: ("How Lio helps you", "Lio 怎么帮你")
+            case .help: ("What you most often need help with", "你最常需要的帮助")
             case .health: ("Food and health", "饮食与健康需求")
             case .travel: ("Travel and companions", "出行与同行人")
             case .preferences: ("Preferences and habits", "偏好与习惯")
@@ -195,6 +203,9 @@ enum LioMeUnderstanding {
             }
             if let other = nonBlank(profile.needsOther) {
                 health.append(.init(id: "profile.need.other", text: other, field: .needsOther))
+            } else if profile.needs.contains("other") {
+                // Ticked without any words: it is stored with a consent record, so it must be here to delete.
+                health.append(.init(id: "profile.need.other", text: l.text("Something else", "其他"), field: .needsOther))
             }
         }
         let preferences = memories.map {
@@ -207,11 +218,11 @@ enum LioMeUnderstanding {
         return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
     }
 
-    /// Removes what one profile row stands for. The name is not removable here: it is changed, not deleted.
+    /// Removes what one profile row stands for.
     static func removing(_ field: LioUnderstandingRow.Field, from profile: LioMeProfile) -> LioMeProfile {
         var next = profile
         switch field {
-        case .name: break
+        case .name: next.preferredName = nil
         case .birth: next.birthYearMonth = nil
         case .helpWith(let code): next.helpWith.removeAll { $0 == code }
         case .need(let code): next.needs.removeAll { $0 == code }
@@ -229,19 +240,19 @@ enum LioMeUnderstanding {
         var sentences: [String] = []
         if let profile {
             if let name = nonBlank(profile.preferredName) {
-                sentences.append(l.text("Lio calls you \(name).", "Lio 称呼你为 \(name)。"))
+                sentences.append(l.text("You asked to be called \(name).", "你填的称呼是 \(name)。"))
             }
             if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
                 sentences.append(l.text("You were born in \(month).", "你出生于 \(month)。"))
             }
             let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
             if !help.isEmpty {
-                sentences.append(l.text("You’d like Lio’s help with \(joined(help, l)).", "你希望 Lio 帮你\(joined(help, l))。"))
+                sentences.append(l.text("You most often need help with \(joined(help, l)).", "你最常需要的帮助：\(joined(help, l))。"))
             }
             var wishes = profile.needs.compactMap { LioMeProfileCodes.need($0, l) }
             if let other = nonBlank(profile.needsOther) { wishes.append(other) }
             if !wishes.isEmpty {
-                sentences.append(l.text("You asked Lio to keep in mind: \(joined(wishes, l)).", "你请 Lio 留意：\(joined(wishes, l))。"))
+                sentences.append(l.text("Noted in your profile: \(joined(wishes, l)).", "你的资料里记着：\(joined(wishes, l))。"))
             }
         }
         let used = memories.filter { !$0.deactivated }
@@ -263,10 +274,29 @@ enum LioMeUnderstanding {
             sentences.append(l.text("\(category): “\(text)”.", "\(category)：「\(text)」。"))
         }
         if sentences.count < 2 {
-            sentences.append(l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
+            // Lio reads saved memories and not the profile, so only memories may be said to shape its suggestions.
+            sentences.append(used.isEmpty ? notUsedInAnswers(l)
+                : l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
         }
         sentences.append(closing)
         return Array(sentences.prefix(6))
+    }
+
+    /// The sentences under "What Lio knows about you": saved memories only.
+    static func memoryNarrative(_ memories: [LioUnderstandingMemoryItem], language l: LioLanguage) -> [String] {
+        narrative(profile: nil, memories: memories, language: l)
+    }
+
+    /// The sentences under "Your profile", without the line about Lio, which that card always shows. Empty when no
+    /// stored field has a sentence.
+    static func profileNarrative(_ profile: LioMeProfile, language l: LioLanguage) -> [String] {
+        let sentences = narrative(profile: profile, memories: [], language: l)
+        guard sentences != narrative(profile: nil, memories: [], language: l) else { return [] }
+        return sentences.filter { $0 != notUsedInAnswers(l) }
+    }
+
+    static func notUsedInAnswers(_ l: LioLanguage) -> String {
+        l.text("These are only saved in your account. Lio doesn’t use them when answering.", "这些只保存在你的账号里，Lio 回答时不会用到。")
     }
 
     /// The newest change among the profile and the memories, or nil when neither has a time.
@@ -336,20 +366,26 @@ enum LioMeUnderstanding {
     private(set) var profile: LioMeProfile?
     private(set) var saving = false
     private(set) var failed = false
+    /// Set when the service refused the last change because of the birth month.
+    private(set) var refusedUnderAge: Int?
     @ObservationIgnored private var source: LioMeProfileSource?
     @ObservationIgnored private var revision = 0
 
     var editable: Bool { source != nil && profile != nil }
 
     func load(_ source: LioMeProfileSource?) async {
+        if source?.owner != self.source?.owner { profile = nil }
         self.source = source
-        guard let source else { profile = nil; return }
         revision += 1
+        guard let source else { profile = nil; return }
         let started = revision
         do {
             let value = try await source.load()
             guard started == revision, !Task.isCancelled else { return }
             profile = value
+        } catch LioProfileFailure.off {
+            // The service has the profile switched off: nothing to show or edit.
+            if started == revision { profile = nil }
         } catch {}
     }
 
@@ -358,12 +394,20 @@ enum LioMeUnderstanding {
         guard let source, let current = profile, !saving else { return false }
         saving = true
         failed = false
+        refusedUnderAge = nil
         revision += 1
+        let started = revision
         defer { saving = false }
         do {
-            profile = try await source.save(edit(current))
+            let kept = try await source.save(current, edit(current))
+            guard source.owner == self.source?.owner else { return false }
+            // A read that began while this was on its way may hold what was just changed.
+            if started != revision { revision += 1 }
+            profile = kept
             return true
         } catch {
+            if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
+            if case LioProfileFailure.off = error { profile = nil }
             failed = true
             return false
         }
