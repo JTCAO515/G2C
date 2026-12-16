@@ -194,6 +194,15 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         try await send(Change(preferred_name: name, birth_year_month: birthYearMonth))
     }
 
+    /// Changing one of the two on the Me page: the other stays as it is, stored or not.
+    func saveName(_ name: String) async throws -> LioProfileRequired {
+        try await send(Change(preferred_name: name))
+    }
+
+    func saveBirthYearMonth(_ value: String) async throws -> LioProfileRequired {
+        try await send(Change(birth_year_month: value))
+    }
+
     func deleteBirthYearMonth() async throws -> LioProfileRequired {
         try await send(Change(clearsBirth: true))
     }

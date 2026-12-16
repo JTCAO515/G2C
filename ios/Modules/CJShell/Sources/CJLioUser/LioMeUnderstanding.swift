@@ -41,12 +41,20 @@ public struct LioMeProfile: Equatable, Sendable {
 /// Where Me reads and changes the profile. A seam: the host supplies it once `/v4/me/profile` exists; without one
 /// the page shows no profile rows and offers no name editing. Both closures throw when the service did not answer.
 public struct LioMeProfileSource: Sendable {
-    public let load: @MainActor @Sendable () async throws -> LioMeProfile
-    /// Saves the whole profile and returns it as the service kept it.
-    public let save: @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile
+    /// The account this source reads for. What was read for another one is not shown.
+    let owner: LioProfileSetupClient.Owner?
+    let load: @MainActor @Sendable () async throws -> LioMeProfile
+    /// Saves the change from what the page showed to what it should show, and returns the profile as the service kept it.
+    let save: @MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile
 
     public init(load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
                 save: @escaping @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile) {
+        self.init(owner: nil, load: load) { try await save($1) }
+    }
+
+    init(owner: LioProfileSetupClient.Owner?, load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
+         save: @escaping @MainActor @Sendable (LioMeProfile, LioMeProfile) async throws -> LioMeProfile) {
+        self.owner = owner
         self.load = load
         self.save = save
     }
@@ -195,6 +203,9 @@ enum LioMeUnderstanding {
             }
             if let other = nonBlank(profile.needsOther) {
                 health.append(.init(id: "profile.need.other", text: other, field: .needsOther))
+            } else if profile.needs.contains("other") {
+                // Ticked without any words: it is stored with a consent record, so it must be here to delete.
+                health.append(.init(id: "profile.need.other", text: l.text("Something else", "其他"), field: .needsOther))
             }
         }
         let preferences = memories.map {
@@ -336,20 +347,26 @@ enum LioMeUnderstanding {
     private(set) var profile: LioMeProfile?
     private(set) var saving = false
     private(set) var failed = false
+    /// Set when the service refused the last change because of the birth month.
+    private(set) var refusedUnderAge: Int?
     @ObservationIgnored private var source: LioMeProfileSource?
     @ObservationIgnored private var revision = 0
 
     var editable: Bool { source != nil && profile != nil }
 
     func load(_ source: LioMeProfileSource?) async {
+        if source?.owner != self.source?.owner { profile = nil }
         self.source = source
-        guard let source else { profile = nil; return }
         revision += 1
+        guard let source else { profile = nil; return }
         let started = revision
         do {
             let value = try await source.load()
             guard started == revision, !Task.isCancelled else { return }
             profile = value
+        } catch LioProfileFailure.off {
+            // The service has the profile switched off: nothing to show or edit.
+            if started == revision { profile = nil }
         } catch {}
     }
 
@@ -358,12 +375,19 @@ enum LioMeUnderstanding {
         guard let source, let current = profile, !saving else { return false }
         saving = true
         failed = false
+        refusedUnderAge = nil
         revision += 1
+        let started = revision
         defer { saving = false }
         do {
-            profile = try await source.save(edit(current))
+            let kept = try await source.save(current, edit(current))
+            guard source.owner == self.source?.owner else { return false }
+            // A read that began while this was on its way may hold what was just changed.
+            if started != revision { revision += 1 }
+            profile = kept
             return true
         } catch {
+            if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
             failed = true
             return false
         }

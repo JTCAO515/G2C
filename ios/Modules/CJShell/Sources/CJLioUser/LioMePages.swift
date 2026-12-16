@@ -191,8 +191,7 @@ struct LioMeHomePage: View {
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
         } message: { row in
-            Text(language.text("“\(row.text)” will be deleted from your profile. Your memories, chats and trips stay.",
-                               "「\(row.text)」会从你的个人信息里删除。记忆、聊天和行程不受影响。"))
+            Text(removalMessage(row))
         }
         .alert(language.text("Delete all saved memories?", "删除全部已保存的记忆？"), isPresented: $confirmingClear) {
             Button(language.text("Delete all", "全部删除"), role: .destructive) { clearAll() }
@@ -472,6 +471,14 @@ struct LioMeHomePage: View {
         }
     }
 
+    private func removalMessage(_ row: LioUnderstandingRow) -> String {
+        let deleted = language.text("“\(row.text)” will be deleted from your profile. Your memories, chats and trips stay.",
+                                    "「\(row.text)」会从你的个人信息里删除。记忆、聊天和行程不受影响。")
+        guard row.field == .birth else { return deleted }
+        return deleted + language.text(" Go2China will ask for it again the next time you open the app.",
+                                       "下次打开 App 时会再请你填一次。")
+    }
+
     private var clearScope: String {
         language.text(
             "Every memory saved to this account is deleted one by one, including deactivated ones. Deleting a memory also clears trip suggestions and unsaved drafts for this account. Your account, profile, chats and saved trips stay. Backups roll off after 30 days, and other services may still have their own copies. This can’t be undone.",
@@ -635,7 +642,12 @@ private struct LioMeBirthEditor: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("Only the month and year are kept. They are not shown to anyone else.",
                                            "只保存年和月，不对外展示。"))
-                        if failed { Text(language.text("Couldn’t save. Check the date and try again.", "暂时无法保存，请检查后再试一次。")) }
+                        if let age = model.refusedUnderAge, failed {
+                            Text(language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
+                                               "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。"))
+                        } else if failed {
+                            Text(language.text("Couldn’t save. Check the date and try again.", "暂时无法保存，请检查后再试一次。"))
+                        }
                     }
                 }
                 .lioRow()
