@@ -49,7 +49,9 @@ import Observation
                 return LioUnderstandingMemoryItem(
                     id: value.command.item_id, text: value.command.text,
                     category: LioMemoryCategory(slot: value.command.slot).title(language),
-                    recordedAt: value.recorded_at, deactivated: value.status == .disabled)
+                    recordedAt: value.recorded_at, deactivated: value.status == .disabled,
+                    source: LioMemoryCopy.summary(recordedAt: value.recorded_at, longTerm: read.item.scope == .longTerm,
+                                                  language: language))
             }
             return .loaded(items, complete: !host.hasMore)
         }
@@ -96,29 +98,57 @@ import Observation
         }
     }
 
-    /// The first ids that are still saved, reading past pages that hold none.
+    /// Every id that is still saved, deactivated ones included, read to the last page. Nil when a page could not be
+    /// read or the list did not end, so "none left" is never said about a list that was only partly read.
     private func savedIDs() async -> [String]? {
-        guard let entered = host.enterSurface() else { return nil }
+        guard !Task.isCancelled, let entered = host.enterSurface() else { return nil }
         surface = entered
         await host.loadItems(surface: entered)
-        for _ in 0..<Self.maximumPages {
+        for _ in 0..<500 {
+            guard !Task.isCancelled else { return nil }
             guard case .loaded(let reads) = host.items else { return nil }
-            let ids = reads.filter { Self.saved($0) }.map { $0.item.value.command.item_id }
-            if !ids.isEmpty || !host.hasMore { return ids }
+            if !host.hasMore {
+                return reads.filter { Self.saved($0) }.map { $0.item.value.command.item_id }
+            }
             await host.loadItems(surface: entered, more: true)
         }
         return nil
     }
 
+    /// One existing deletion, to the end: the next memory is not started until the service says this one's online
+    /// cleanup is complete. A record that already exists for it, a refusal or an unknown answer stops here.
     private func deleteOne(_ id: String) async -> Bool {
-        guard let surface, await prepare(id, surface: surface), let model = host.erasurePresentation,
+        guard !Task.isCancelled, let surface, await prepare(id, surface: surface), !Task.isCancelled,
+              let model = host.erasurePresentation,
               let inventory = model.prepareOriginals() else { return false }
         await model.perform(inventory)
-        guard host.erasurePresentation === model, let work = model.prepareSubmission(acknowledged: true) else { return false }
+        guard host.erasurePresentation === model,
+              !model.originals.contains(where: { Data($0.itemID.utf8) == Data(id.utf8) }),
+              let work = model.prepareSubmission(acknowledged: true) else { return false }
         await model.perform(work)
         guard host.erasurePresentation === model, model.knownStopped else { return false }
+        let complete = await Self.waitForOnlineCleanup(model, host: host)
+        // Cancelled: the card is gone and another page may hold the host now. The memory page finishes this
+        // device's cleanup when it next shows the stopped deletion.
+        guard !Task.isCancelled, host.erasurePresentation === model else { return false }
         host.clearErasedLocalContent()
-        return true
+        return complete
+    }
+
+    private static func waitForOnlineCleanup(_ model: MemoryErasurePresentation,
+                                             host: TypedMemoryContainerHost) async -> Bool {
+        for _ in 0..<15 {
+            guard host.erasurePresentation === model else { return false }
+            if model.progressIsCurrent, let progress = model.progress {
+                if progress.onlineComplete { return true }
+                if progress.phase == .blocked || progress.phase == .failed { return false }
+            }
+            do { try await Task.sleep(for: .seconds(3)) } catch { return false }
+            guard let query = model.prepareQuery() else { return false }
+            await model.perform(query)
+            guard case .known = model.state else { return false }
+        }
+        return model.progressIsCurrent && model.progress?.onlineComplete == true
     }
 
     private static func saved(_ read: TypedMemoryRead) -> Bool {

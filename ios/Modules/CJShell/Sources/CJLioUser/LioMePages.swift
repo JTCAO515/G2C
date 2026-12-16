@@ -120,9 +120,9 @@ struct LioMeHomePage: View {
     @State private var removing: LioUnderstandingRow?
     @State private var confirmingClear = false
     @State private var clearing = false
+    @State private var clearTask: Task<Void, Never>?
     @State private var notice: String?
     @State private var visible = false
-    @State private var confirmingPause = false
     @State private var couldNotSavePause = false
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioConsent) private var consent
@@ -163,7 +163,10 @@ struct LioMeHomePage: View {
             await memory.appear()
         }
         .onChange(of: visible) { _, shown in
-            if !shown, !showingMemory, deletingMemory == nil, !clearing { pages.memory?.disappear() }
+            guard !shown else { return }
+            // Deleting stops when the traveller leaves Me: another memory page may need the same host.
+            clearTask?.cancel()
+            if !showingMemory, deletingMemory == nil { pages.memory?.disappear() }
         }
         .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
         .sheet(item: $deletingMemory) { $0.view }
@@ -210,12 +213,8 @@ struct LioMeHomePage: View {
     private var header: some View {
         let name = profile.profile?.preferredName.flatMap(LioMeUnderstanding.validName)
         let shown = name ?? language.text("Traveller", "旅行者")
-        return Section {
-            Button {
-                if profile.editable { renaming = true }
-            } label: {
-                HStack(spacing: LioTheme.Spacing.sm) {
-                    if !typeSize.isAccessibilitySize {
+        let label = HStack(spacing: LioTheme.Spacing.sm) {
+            if !typeSize.isAccessibilitySize {
                         Text(verbatim: String(shown.prefix(1)).uppercased())
                             .font(LioTheme.display(.title).weight(.bold))
                             .foregroundStyle(LioTheme.onVermilion)
@@ -236,13 +235,20 @@ struct LioMeHomePage: View {
                     }
                     Spacer(minLength: 0)
                 }
-                .frame(minHeight: 60)
-                .padding(.vertical, LioTheme.Spacing.xs)
-                .contentShape(Rectangle())
+        .frame(minHeight: 60)
+        .padding(.vertical, LioTheme.Spacing.xs)
+        .contentShape(Rectangle())
+        return Section {
+            if profile.editable {
+                Button { renaming = true } label: { label }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
+                    .accessibilityIdentifier("lio.me.name")
+            } else {
+                label
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("lio.me.name")
             }
-            .buttonStyle(.plain)
-            .accessibilityHint(profile.editable ? language.text("Change what Lio calls you", "修改 Lio 对你的称呼") : "")
-            .accessibilityIdentifier("lio.me.name")
         }
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets())
@@ -274,6 +280,7 @@ struct LioMeHomePage: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .disabled(clearing)
                 case .loaded:
                     narrative(memories)
                 }
@@ -315,6 +322,7 @@ struct LioMeHomePage: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.borderless)
+                    .disabled(clearing)
                     .accessibilityIdentifier("lio.me.understanding.edit")
                 }
             }
@@ -346,8 +354,8 @@ struct LioMeHomePage: View {
                     .font(.body)
                     .foregroundStyle(LioTheme.ink)
                     .multilineTextAlignment(.leading)
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("You told me", "你告诉我的"))
+                Group {
+                    Text(verbatim: row.source ?? language.text("You told me", "你告诉我的"))
                     if row.deactivated { Text(language.text("Deactivated", "已停用")) }
                 }
                 .font(.caption)
@@ -397,6 +405,8 @@ struct LioMeHomePage: View {
         Task {
             guard await memory.prepareDeletion(of: id), let view = pages.memoryDeletion?() else {
                 notice = language.text("Couldn’t open memory deletion. Try again.", "暂时无法删除这条记忆，请再试一次。")
+                // Preparing took over the host's list; read it again so the card does not stay loading.
+                if reading { await memory.appear() }
                 return
             }
             deletingMemory = DeletionSheet(view: view)
@@ -408,26 +418,34 @@ struct LioMeHomePage: View {
     @ViewBuilder private var memoryControls: some View {
         let pausable = LioMemoryConsentFeature.enabledInBuild && consent != nil
         let memories = memoryState.items
-        let clearable = pages.memoryDeletion != nil && !memories.isEmpty
+        let clearable = pages.memoryDeletion != nil && (!memories.isEmpty || clearing)
         if pausable || clearable {
             Section {
                 if pausable, let consent {
-                    let on = consent.memoryChoice == .granted
-                    Button {
-                        if on { confirmingPause = true } else { setMemory(consent, true) }
-                    } label: {
-                        LioMeRowLabel(language: language, symbol: on ? "pause.circle" : "play.circle",
-                                      en: on ? "Pause memory" : "Turn on memory", zh: on ? "暂停记忆" : "开启记忆")
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("lio.me.understanding.pause")
-                    .alert(language.text("Pause memory?", "暂停记忆？"), isPresented: $confirmingPause) {
-                        Button(language.text("Pause", "暂停")) { setMemory(consent, false) }
-                        Button(language.text("Cancel", "取消"), role: .cancel) {}
-                    } message: {
-                        Text(language.text(
-                            "Lio will stop suggesting new memories. What you already saved stays; change or delete it here.",
-                            "Lio 不再提出新的记忆建议。已记住的内容不受影响，可以在这里修改或删除。"))
+                    if consent.memoryChoice == .granted {
+                        // Withdrawing is never harder than agreeing: one tap, no question.
+                        Button {
+                            if !consent.setMemory(false, isCurrent: sessionIsCurrent) { couldNotSavePause = true }
+                        } label: {
+                            LioMeRowLabel(language: language, symbol: "pause.circle", en: "Pause memory", zh: "暂停记忆")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.understanding.pause")
+                    } else {
+                        // Turning memory on is agreeing, so it happens on the page that says what that means.
+                        NavigationLink {
+                            LioPrivacyView(language: language, consent: consent)
+                        } label: {
+                            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                                LioMeRowLabel(language: language, symbol: "play.circle", en: "Turn on memory", zh: "开启记忆")
+                                if consent.memoryChoice != nil {
+                                    Text(LioMemoryConsentCopy.settingOffDetail(language))
+                                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("lio.me.understanding.resume")
                     }
                     if consent.memoryUnsynced != nil {
                         Text(LioMemoryConsentCopy.syncing(language))
@@ -454,10 +472,6 @@ struct LioMeHomePage: View {
         }
     }
 
-    private func setMemory(_ consent: LioConsent, _ on: Bool) {
-        if !consent.setMemory(on, isCurrent: sessionIsCurrent) { couldNotSavePause = true }
-    }
-
     private var clearScope: String {
         language.text(
             "Every memory saved to this account is deleted one by one, including deactivated ones. Deleting a memory also clears trip suggestions and unsaved drafts for this account. Your account, profile, chats and saved trips stay. Backups roll off after 30 days, and other services may still have their own copies. This can’t be undone.",
@@ -467,16 +481,17 @@ struct LioMeHomePage: View {
     private func clearAll() {
         guard let memory = pages.memory, !clearing else { return }
         clearing = true
-        Task {
+        clearTask = Task {
             let result = await memory.clearAll()
             clearing = false
+            clearTask = nil
             switch result {
             case .cleared:
                 notice = language.text("Your saved memories were deleted.", "已保存的记忆已删除。")
             case .stopped(let remaining?):
                 notice = remaining == 1
-                    ? language.text("Deleting stopped. 1 memory may not be deleted yet.", "删除中断了，还有 1 条可能未删除。")
-                    : language.text("Deleting stopped. \(remaining) memories may not be deleted yet.", "删除中断了，还有 \(remaining) 条可能未删除。")
+                    ? language.text("Deleting stopped. 1 memory may not be deleted yet. Tap Edit to check it, then try again.", "删除中断了，还有 1 条可能未删除。可以点「编辑」查看后再试。")
+                    : language.text("Deleting stopped. \(remaining) memories may not be deleted yet. Tap Edit to check them, then try again.", "删除中断了，还有 \(remaining) 条可能未删除。可以点「编辑」查看后再试。")
             case .stopped(nil):
                 notice = language.text("Deleting stopped. Some memories may not be deleted yet.", "删除中断了，可能还有记忆未删除。")
             }
@@ -515,6 +530,20 @@ struct LioMeHomePage: View {
         if let memoryPage {
             memoryPage.environment(\.lioCloseMemory) { showingMemory = false }
                 .environment(\.lioOpenMemoryItem, memoryItem)
+        } else {
+            NavigationStack {
+                Text(language.text("Nothing saved yet.", "还没有记住的内容。"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .lioPageCanvas()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(language.text("Done", "完成")) { showingMemory = false }
+                                .accessibilityIdentifier("lio.me.memory.done")
+                        }
+                    }
+            }
+            .tint(LioTheme.vermilion)
         }
     }
 }
@@ -645,34 +674,26 @@ private struct LioMeBirthEditor: View {
 private enum LioMeLinks {
     static let privacyPolicy = URL(string: "https://go2china.space/privacy")!
     static let website = URL(string: "https://go2china.space")!
-
-    static func export(_ language: LioLanguage) -> URL {
-        var mail = URLComponents()
-        mail.scheme = "mailto"
-        mail.path = "hello@go2china.space"
-        mail.queryItems = [URLQueryItem(name: "subject", value: language.text("Export my Go2China data", "导出我的 Go2China 数据"))]
-        return mail.url!
-    }
 }
 
-private struct LioMeExportRow: View {
+/// There is no in-app export yet, so this is text and not a button: the way to ask, in the words of the privacy
+/// policy (section 8).
+private struct LioMeExportNote: View {
     let language: LioLanguage
-    @Environment(\.openURL) private var openURL
-    @State private var asking = false
 
     var body: some View {
-        Button { asking = true } label: {
-            LioMeRowLabel(language: language, symbol: "square.and.arrow.up", en: "Export my data", zh: "导出我的数据")
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            LioMeBilingual(language, "Export my data", "导出我的数据")
+            Text(verbatim: language.text(
+                "Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest.",
+                "其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。"))
+                .font(.subheadline)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
         }
-        .buttonStyle(.plain)
+        .padding(.vertical, 4)
         .accessibilityIdentifier("lio.me.export")
-        .alert(language.text("Export my data", "导出我的数据"), isPresented: $asking) {
-            Button(language.text("Write email", "写邮件")) { openURL(LioMeLinks.export(language)) }
-            Button(language.text("Cancel", "取消"), role: .cancel) {}
-        } message: {
-            Text(language.text("Exporting isn’t in the app yet. Email hello@go2china.space and we’ll help you get a copy of your data.",
-                               "App 里暂时不能直接导出。请发邮件到 hello@go2china.space，我们帮你取得你的数据副本。"))
-        }
     }
 }
 
@@ -727,11 +748,18 @@ struct LioMeSettingsPage: View {
                     NavigationLink {
                         LioLocationSettingsView(language: language, consent: locationConsent)
                     } label: {
-                        LioMeRowLabel(language: language, symbol: "location", en: "Location", zh: "位置")
+                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                            LioMeRowLabel(language: language, symbol: "location", en: "Location", zh: "位置")
+                            if locationConsent.withdrawalIssue != nil {
+                                Text(language.text("Review location settings", "请检查位置设置"))
+                                    .font(.footnote).foregroundStyle(LioTheme.vermilion)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
                     }
                     .accessibilityIdentifier("lio.me.location")
                 }
-                LioMeExportRow(language: language)
+                LioMeExportNote(language: language)
             } header: {
                 LioMeSectionTitle(language: language, en: "Privacy and data", zh: "隐私与数据")
             }
@@ -828,7 +856,7 @@ struct LioMeAccountPage: View {
                 .lioRow()
             }
             Section {
-                LioMeExportRow(language: language)
+                LioMeExportNote(language: language)
             } header: {
                 LioMeSectionTitle(language: language, en: "Your data", zh: "你的数据")
             }
@@ -1001,11 +1029,14 @@ enum LioMePreview {
             let day = Date(timeIntervalSince1970: 1_797_316_320)
             state = .loaded([
                 .init(id: "preview-1", text: language.text("I avoid spicy food", "我不吃辣"),
-                      category: language.text("Food preferences", "饮食"), recordedAt: day, deactivated: false),
+                      category: language.text("Food preferences", "饮食"), recordedAt: day, deactivated: false,
+                      source: language.text("Saved on Dec 15, 2026 · Source: you asked Lio to remember it", "记于2026年12月15日 · 来源：你让 Lio 记住的")),
                 .init(id: "preview-2", text: language.text("I prefer slow-paced trips", "我喜欢慢节奏的旅行"),
-                      category: language.text("Travel pace", "节奏"), recordedAt: day.addingTimeInterval(-86_400), deactivated: false),
+                      category: language.text("Travel pace", "节奏"), recordedAt: day.addingTimeInterval(-86_400), deactivated: false,
+                      source: language.text("Saved on Dec 14, 2026 · Source: this trip’s chat", "记于2026年12月14日 · 来源：这次行程的对话")),
                 .init(id: "preview-3", text: language.text("I like museums", "我喜欢博物馆"),
-                      category: language.text("Interests", "兴趣"), recordedAt: day.addingTimeInterval(-172_800), deactivated: true),
+                      category: language.text("Interests", "兴趣"), recordedAt: day.addingTimeInterval(-172_800), deactivated: true,
+                      source: language.text("Saved on Dec 13, 2026 · Source: you asked Lio to remember it", "记于2026年12月13日 · 来源：你让 Lio 记住的")),
             ], complete: true)
         }
 
@@ -1016,7 +1047,7 @@ enum LioMePreview {
     }
 
     @MainActor static func pages(language: LioLanguage, general: AnyView) -> LioMePages {
-        let profile = LioMeProfile(preferredName: "Emma", birthYearMonth: "1994-03", helpWith: ["trip_planning", "food"],
+        let profile = LioMeProfile(preferredName: "Emma", birthYearMonth: "1994-03", helpWith: ["plan_trip", "food"],
                                    needs: ["vegetarian", "with_seniors"], updatedAt: Date(timeIntervalSince1970: 1_797_300_000))
         return LioMePages(
             deletion: AnyView(Text(verbatim: "Preview")), signOut: {},

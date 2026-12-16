@@ -60,8 +60,8 @@ struct LioMeUnderstandingTests {
     }
 
     @Test func groupsFollowThePlanOrder() {
-        let profile = LioMeProfile(preferredName: "小安", birthYearMonth: "1994-03", helpWith: ["translation"],
-                                   needs: ["with_seniors", "halal", "mobility"], needsOther: "晕车")
+        let profile = LioMeProfile(preferredName: "小安", birthYearMonth: "1994-03", helpWith: ["translate"],
+                                   needs: ["with_seniors", "halal", "reduced_mobility"], needsOther: "晕车")
         let groups = LioMeUnderstanding.groups(profile: profile, memories: [memory("a", "不吃辣", "饮食")], language: .chinese)
         #expect(groups.map(\.kind) == [.basics, .help, .health, .travel, .preferences])
         #expect(groups[0].rows.map(\.text) == ["称呼：小安", "出生年月：1994 年 3 月"])
@@ -75,18 +75,19 @@ struct LioMeUnderstandingTests {
     }
 
     @Test func removingARowChangesOnlyThatField() {
-        let profile = LioMeProfile(preferredName: "Emma", birthYearMonth: "1994-03", helpWith: ["food", "translation"],
-                                   needs: ["halal", "mobility"], needsOther: "car sick")
+        let profile = LioMeProfile(preferredName: "Emma", birthYearMonth: "1994-03", helpWith: ["food", "translate"],
+                                   needs: ["halal", "reduced_mobility", "other"], needsOther: "car sick")
         var expected = profile
         expected.birthYearMonth = nil
         #expect(LioMeUnderstanding.removing(.birth, from: profile) == expected)
         expected = profile
-        expected.helpWith = ["translation"]
+        expected.helpWith = ["translate"]
         #expect(LioMeUnderstanding.removing(.helpWith("food"), from: profile) == expected)
         expected = profile
-        expected.needs = ["halal"]
-        #expect(LioMeUnderstanding.removing(.need("mobility"), from: profile) == expected)
+        expected.needs = ["halal", "other"]
+        #expect(LioMeUnderstanding.removing(.need("reduced_mobility"), from: profile) == expected)
         expected = profile
+        expected.needs = ["halal", "reduced_mobility"]
         expected.needsOther = nil
         #expect(LioMeUnderstanding.removing(.needsOther, from: profile) == expected)
         #expect(LioMeUnderstanding.removing(.name, from: profile) == profile)

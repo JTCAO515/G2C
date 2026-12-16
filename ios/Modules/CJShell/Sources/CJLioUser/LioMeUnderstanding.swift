@@ -60,9 +60,12 @@ public struct LioUnderstandingMemoryItem: Identifiable, Equatable, Sendable {
     public let recordedAt: Date
     /// Saved but not used by Lio right now.
     public let deactivated: Bool
+    /// When it was saved and where it came from, in the memory page's words.
+    public let source: String
 
-    public init(id: String, text: String, category: String, recordedAt: Date, deactivated: Bool) {
+    public init(id: String, text: String, category: String, recordedAt: Date, deactivated: Bool, source: String = "") {
         self.id = id
+        self.source = source
         self.text = text
         self.category = category
         self.recordedAt = recordedAt
@@ -106,9 +109,9 @@ public enum LioUnderstandingClearResult: Equatable, Sendable {
 enum LioMeProfileCodes {
     static func helpWith(_ code: String, _ l: LioLanguage) -> String? {
         switch code {
-        case "trip_planning": l.text("planning trips", "规划行程")
-        case "translation": l.text("translation", "翻译沟通")
-        case "payment_transport": l.text("payments and transport", "支付与交通")
+        case "plan_trip": l.text("planning trips", "规划行程")
+        case "translate": l.text("translation", "翻译沟通")
+        case "pay_transport": l.text("payments and transport", "支付与交通")
         case "food": l.text("food recommendations", "吃喝推荐")
         case "emergency": l.text("emergency help", "应急求助")
         default: nil
@@ -120,7 +123,7 @@ enum LioMeProfileCodes {
         case "vegetarian": l.text("Vegetarian", "素食")
         case "halal": l.text("Halal", "清真")
         case "allergy": l.text("Allergies", "过敏")
-        case "mobility": l.text("Limited mobility", "行动不便")
+        case "reduced_mobility": l.text("Limited mobility", "行动不便")
         case "with_children": l.text("Travelling with children", "带小孩")
         case "with_seniors": l.text("Travelling with older people", "带老人")
         default: nil
@@ -128,7 +131,7 @@ enum LioMeProfileCodes {
     }
 
     /// Needs about who travels and how; the rest (and the free text) sit under food and health.
-    static let travelNeeds: Set<String> = ["mobility", "with_children", "with_seniors"]
+    static let travelNeeds: Set<String> = ["reduced_mobility", "with_children", "with_seniors"]
 }
 
 /// One row of the card. `memoryID` is set for saved memories, `field` for profile rows.
@@ -145,6 +148,7 @@ struct LioUnderstandingRow: Identifiable, Equatable {
     var field: Field?
     var memoryID: String?
     var deactivated = false
+    var source: String?
 }
 
 struct LioUnderstandingGroup: Identifiable, Equatable {
@@ -194,7 +198,8 @@ enum LioMeUnderstanding {
             }
         }
         let preferences = memories.map {
-            LioUnderstandingRow(id: "memory.\($0.id)", text: $0.text, memoryID: $0.id, deactivated: $0.deactivated)
+            LioUnderstandingRow(id: "memory.\($0.id)", text: $0.text, memoryID: $0.id, deactivated: $0.deactivated,
+                                source: $0.source.isEmpty ? nil : $0.source)
         }
         let all: [(LioUnderstandingGroup.Kind, [LioUnderstandingRow])] = [
             (.basics, basics), (.help, help), (.health, health), (.travel, travel), (.preferences, preferences),
@@ -210,7 +215,9 @@ enum LioMeUnderstanding {
         case .birth: next.birthYearMonth = nil
         case .helpWith(let code): next.helpWith.removeAll { $0 == code }
         case .need(let code): next.needs.removeAll { $0 == code }
-        case .needsOther: next.needsOther = nil
+        case .needsOther:
+            next.needs.removeAll { $0 == "other" }
+            next.needsOther = nil
         }
         return next
     }
