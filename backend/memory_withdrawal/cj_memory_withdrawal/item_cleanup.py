@@ -1,4 +1,5 @@
 """Candidate C item hooks; explicit immutable-intent binding, no account wipe."""
+from hashlib import sha256
 import json
 from cj_cleanup.core import Denied
 from cj_cleanup.postgres import CommitUnknown
@@ -8,6 +9,20 @@ from cj_memory.erasure_fence import require_coverage
 from cj_memory.runtime import RuntimeDenied
 from cj_memory_jobs.postgres import encode
 from .association_reader import AssociationReader
+
+
+def finish_deletion(cursor,scope,item_id,operation):
+    """ADR-0015 6 and 4.3: drop the item's quote positions and close its deletion record. Call before the manifest goes:
+    both cleanup policies are bound to it. Schemas before 0071 have neither table, and a deletion frozen before the
+    record was written has no row to close."""
+    cursor.execute("SELECT to_regclass('cj_memory_item_span') IS NOT NULL")
+    if not cursor.fetchone()[0]:return
+    cursor.execute('DELETE FROM cj_memory_item_span WHERE scope=%s AND item_id=%s',(scope,item_id))
+    cursor.execute('SELECT 1 FROM cj_memory_item_span WHERE scope=%s AND item_id=%s LIMIT 1',(scope,item_id))
+    if cursor.fetchone() is not None:raise Denied('selected quote positions retained')
+    # NULL asks the trigger to stamp the database's own clock; the role cannot read or choose the value.
+    cursor.execute('UPDATE cj_memory_deletion_record SET completed_at=NULL WHERE scope=%s AND operation_id=%s AND item_sha256=%s',
+                   (scope,operation,sha256(item_id.encode('utf-8')).hexdigest()))
 
 
 class _ItemHook:
@@ -89,6 +104,7 @@ class AuthorityItemHook(_ItemHook):
         cursor.execute('SELECT status,version FROM cj_memory_item WHERE scope=%s AND item_id=%s',(scope,iid))
         if cursor.fetchone()!=('withdrawn',selection['item_version']):raise Denied('original stopped item unavailable')
         sources=[r['source_id'] for r in association['source_refs']]
+        finish_deletion(cursor,scope,iid,request.operation_id)
         cursor.execute('DELETE FROM cj_memory_operation WHERE scope=%s AND item_id=%s',(scope,iid))
         cursor.execute('DELETE FROM cj_memory_item WHERE scope=%s AND item_id=%s',(scope,iid))
         cursor.execute('DELETE FROM cj_memory_source WHERE scope=%s AND source_id=ANY(%s)',(scope,sources))

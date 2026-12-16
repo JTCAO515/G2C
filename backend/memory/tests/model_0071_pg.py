@@ -480,6 +480,79 @@ class Model(unittest.TestCase):
                 db.execute("""INSERT INTO cj_memory_consent_event(scope,seq,journey_id,trip_class,decision,consent_text_version,request_id)
                            VALUES('a',2,%s,'diet','none','v1','request-1')""", (JOURNEY,))
 
+    def test_item_deletion_code_writes_and_closes_the_record(self):
+        # The real freeze and authority-step helpers, under the real runtime and cleanup roles.
+        from cj_memory_withdrawal.erasure_store import record_deletion
+        from cj_memory_withdrawal.item_cleanup import finish_deletion
+        db = self.db
+        legacy(db)
+        self.up()
+        with role(db, 'cj_m1_runtime'):
+            span(db, 'one')
+            span(db, 'five')
+        db.execute("UPDATE cj_memory_item SET status='withdrawn',version=2 WHERE item_id='one'")
+        manifest(db, 'one', 'new', 2)
+        with role(db, 'cj_m1_runtime'):
+            record_deletion(db.cursor(), 'a', 'one', 'new')
+        rows = 'SELECT item_sha256,operation_id,tier,slot,reason,completed_at IS NOT NULL FROM cj_memory_deletion_record'
+        self.assertEqual(db.execute(rows).fetchall(),
+                         [(digest(b'one'), 'new', 'general', 'travel.one', 'traveler', False)])
+        step(db, 'one', 'new', 2)
+        with role(db, 'cj_local_cleanup', op='new'):
+            finish_deletion(db.cursor(), 'a', 'one', 'new')
+        self.assertEqual(db.execute(rows).fetchall(),
+                         [(digest(b'one'), 'new', 'general', 'travel.one', 'traveler', True)])
+        self.assertEqual(db.execute('SELECT item_id FROM cj_memory_item_span').fetchall(), [('five',)])
+        # Frozen before the record was written (pre0071, or between 0071 and this code): the step still completes.
+        step(db, 'four', 'old')
+        with role(db, 'cj_local_cleanup', op='old'):
+            finish_deletion(db.cursor(), 'a', 'four', 'old')
+        self.assertEqual(db.execute('SELECT count(*) FROM cj_memory_deletion_record').fetchone(), (1,))
+
+    def test_item_deletion_code_is_inert_before_0071(self):
+        from cj_memory_withdrawal.erasure_store import record_deletion
+        from cj_memory_withdrawal.item_cleanup import finish_deletion
+        record_deletion(self.db.cursor(), 'a', 'one', 'op')
+        finish_deletion(self.db.cursor(), 'a', 'one', 'op')
+
+    def test_deletion_record_refuses_an_item_that_is_not_frozen(self):
+        from cj_memory.domain import Unavailable
+        from cj_memory_withdrawal.erasure_store import record_deletion
+        db = self.db
+        legacy(db)
+        self.up()
+        for item in ('one', 'missing'):
+            with self.subTest(item=item), self.assertRaises(Unavailable), role(db, 'cj_m1_runtime'):
+                record_deletion(db.cursor(), 'a', item, 'none')
+
+    def test_old_interfaces_do_not_see_new_formats_or_states(self):
+        from cj_memory.postgres import Transaction
+        db = self.db
+        legacy(db)
+        db.execute("UPDATE cj_memory_source SET expires_at=now()+interval '1 day'")  # effective() reads live sources
+
+        def seen():
+            tx = Transaction(db.cursor(), 'a', typed_context=True)
+            return ([i.command.item_id for i in tx.list_items(None, 100)],
+                    sum(row[2] for row in tx.groups()),
+                    tx.legacy_detail('one') is not None,
+                    [i.command.item_id for i in tx.effective('self', None)])
+
+        before = seen()
+        self.assertEqual(before, (['five', 'four', 'one', 'six', 'three', 'two'], 6, True, ['five', 'one']))
+        self.up()
+        self.assertEqual(seen(), before)
+        for change in ("status='expired'", "status='superseded',superseded_by_sha256=repeat('a',64)"):
+            with self.subTest(change=change), db.transaction(force_rollback=True):
+                db.execute(f"UPDATE cj_memory_item SET {change} WHERE item_id='one'")
+                self.assertEqual(seen(), (['five', 'four', 'six', 'three', 'two'], 5, False, ['five']))
+        with db.transaction(force_rollback=True):
+            db.execute(f"""UPDATE cj_memory_item SET command_schema=2,extent='current',context_kind='journey',
+                       context_id='{JOURNEY}' WHERE item_id='one'""")
+            self.assertEqual(seen(), (['five', 'four', 'six', 'three', 'two'], 5, False, ['five']))
+            tx = Transaction(db.cursor(), 'a')
+            self.assertNotIn('one', [i.command.item_id for i in tx.effective('self', JOURNEY)])
+
 
 if __name__ == '__main__':
     unittest.main()

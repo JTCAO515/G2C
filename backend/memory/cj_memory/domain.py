@@ -158,7 +158,7 @@ class Service:
     def detail(self, item_id):
         with self.repository.transaction() as tx:
             tx.lock_scope()
-            item = tx.detail(item_id)
+            item = tx.legacy_detail(item_id)
         return item
 
     def groups(self):

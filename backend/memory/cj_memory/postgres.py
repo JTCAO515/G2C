@@ -4,6 +4,16 @@ import hashlib
 from .domain import (Command, Receipt, Item, Conflict, Unavailable, CommitUnknown, InvalidInput, StoredItemUnreadable,
                      StoredProjectionMismatch, current_context)
 
+# ADR-0015: what the old interfaces may see. Read through to_jsonb so the same SQL runs on schemas before 0071 (and
+# before 0021), where the columns do not exist. The shared by-id reader `detail` stays unfiltered: erasure,
+# management and stop-use must still reach every row.
+def _legacy_format(alias):
+    return "to_jsonb("+alias+")->>'command_schema' IS NULL"
+
+def _legacy_visible(alias):
+    return (_legacy_format(alias)+" AND "+alias+".status IN ('candidate','active','disabled','withdrawn')"
+            " AND coalesce(to_jsonb("+alias+")->>'context_kind','legacy') IN ('legacy','travel')")
+
 class Repository:
     def __init__(self, connect, scope, *, transaction_binder=None, typed_context=False):
         if type(scope) is not str or not scope.strip(): raise ValueError('trusted scope required')
@@ -117,11 +127,15 @@ class Transaction:
         self.cur.execute('SELECT '+self._columns()+' FROM cj_memory_item WHERE scope=%s AND item_id=%s', (self.scope,iid))
         row = self.cur.fetchone()
         return self._item(row) if row else None
+    def legacy_detail(self, iid):
+        self.cur.execute('SELECT '+self._columns('i.')+' FROM cj_memory_item i WHERE i.scope=%s AND i.item_id=%s AND '+_legacy_visible('i'), (self.scope,iid))
+        row = self.cur.fetchone()
+        return self._item(row) if row else None
     def groups(self):
-        self.cur.execute('SELECT subject,status,count(*) FROM cj_memory_item WHERE scope=%s GROUP BY subject,status ORDER BY subject,status', (self.scope,))
+        self.cur.execute('SELECT subject,status,count(*) FROM cj_memory_item i WHERE scope=%s AND '+_legacy_visible('i')+' GROUP BY subject,status ORDER BY subject,status', (self.scope,))
         return self.cur.fetchall()
     def list_items(self, after, limit):
-        self.cur.execute('SELECT '+self._columns()+' FROM cj_memory_item WHERE scope=%s AND (%s::text IS NULL OR item_id COLLATE "C">%s COLLATE "C") ORDER BY item_id COLLATE "C" ASC LIMIT %s', (self.scope,after,after,limit))
+        self.cur.execute('SELECT '+self._columns()+' FROM cj_memory_item i WHERE scope=%s AND '+_legacy_visible('i')+' AND (%s::text IS NULL OR item_id COLLATE "C">%s COLLATE "C") ORDER BY item_id COLLATE "C" ASC LIMIT %s', (self.scope,after,after,limit))
         return [self._item(row) for row in self.cur.fetchall()]
 
     def require_current(self, context, subject, context_id=None):
@@ -138,6 +152,6 @@ class Transaction:
             args += (kind,)
         self.cur.execute('SELECT '+self._columns('i.')+'''
         FROM cj_memory_item i JOIN cj_memory_source s ON (s.scope,s.source_id,s.version)=(i.scope,i.source_id,i.source_version)
-        WHERE i.scope=%s AND i.subject=%s AND i.status='active' AND s.authorized AND s.confirmed AND s.semantic_resolved AND s.active
+        WHERE i.scope=%s AND i.subject=%s AND i.status='active' AND '''+_legacy_format('i')+''' AND s.authorized AND s.confirmed AND s.semantic_resolved AND s.active
         AND s.expires_at>clock_timestamp() AND (i.extent='long_term' OR (i.extent='current' AND i.context_id=%s'''+context_filter+')) ORDER BY i.item_id',args)
         return [self._item(row) for row in self.cur.fetchall()]

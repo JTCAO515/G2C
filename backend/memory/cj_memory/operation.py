@@ -106,7 +106,7 @@ class OperationContext:
         with self._service.repository.transaction() as tx:
             epoch = tx.lock_scope()
             if kind == 'detail':
-                value = tx.detail(argument)
+                value = tx.legacy_detail(argument)
                 items = [] if value is None else [value]
             elif kind == 'list':
                 value = items = tx.list_items(*argument)
