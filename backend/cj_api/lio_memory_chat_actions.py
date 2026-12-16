@@ -9,8 +9,9 @@ message that is already a `forget` or `change` command and is not about a crisis
   exactly one statement of that slot.
 
 One transaction, under the request's own guarded Memory binding: the scope row is locked, the active long-term items of
-the named slot are counted, and the existing management action (pause or typed edit) is applied only when there is
-exactly one and the guard may show it. None or several: nothing is written. The action id is derived from the RUN, so
+the named slot that the guard may show are counted (a guarded item is as if it were not there, #2626 C3), and the
+existing management action (pause or typed edit) is applied only when there is exactly one. None or several: nothing is
+written, and several are listed by their text only while Memory consent is on. The action id is derived from the RUN, so
 the same RUN asking again gets the stored receipt. After a write the RUN's Memory snapshot is taken again, so the answer
 completes against what is stored now. What the traveller is told comes from the result; nothing here logs their words.
 """
@@ -69,10 +70,10 @@ def parse(kind, text):
         for pattern in _CHANGE:
             match = pattern.fullmatch(text)
             if match:
-                from .lio_memory_preferences import sensitive, stated_slots
+                from .lio_memory_preferences import _REMEMBER, sensitive, stated_slots
                 word = match['slot'].casefold()
                 slots = _SLOTS_ZH.get(word) or _SLOTS_EN[word]
-                new = match['new'].strip().strip('“”"「」').rstrip('。.!！～~ ')
+                new = _REMEMBER.sub('', match['new'].strip().strip('“”"「」')).rstrip('。.!！～~ ')
                 stated = stated_slots(new) if new and not sensitive(new) else ()
                 if len(stated) == 1 and stated[0] in slots:
                     return 'edit', (stated[0],), new
@@ -111,6 +112,8 @@ def _apply(worker, binding, operation, slots, new):
 
     def work(context):
         repository, principal, guard = candidates.collection._binding(context, token)
+        if repository.scope != binding.scope:
+            raise Unavailable('memory binding differs from the RUN')
         with repository.transaction() as memory:
             memory.lock_scope()
             if query_in_transaction(memory, action_id) is not None:
@@ -120,9 +123,9 @@ def _apply(worker, binding, operation, slots, new):
             visible = [item for item in items if kept_item(item.command)]
             if not visible:
                 return 'none', ()
-            if len(items) > 1:
+            if len(visible) > 1:
                 return 'several', tuple(' '.join(item.command.text.split()) for item in visible)
-            item, = items
+            item, = visible
             value = dict(version=VERSION, action_id=action_id, operation=operation, item_id=item.command.item_id,
                          expected_version=item.version, expected_source_version=item.command.source_version)
             policy = None
@@ -144,6 +147,9 @@ def _apply(worker, binding, operation, slots, new):
         _AUDIT.info('LIO_MEMORY_CHAT_ACTION_REFUSED run_id=%s error=%s', binding.run_id, type(error).__name__)
         return ('unknown' if reached else 'failed'), ()
     except Exception as error:
+        from cj_agent.worker import _NEVER_SWALLOWED
+        if isinstance(error, _NEVER_SWALLOWED):
+            raise
         _AUDIT.info('LIO_MEMORY_CHAT_ACTION_FAILED run_id=%s error=%s', binding.run_id, type(error).__name__)
         return ('unknown' if reached else 'failed'), ()
 
@@ -161,6 +167,10 @@ def handle(worker, binding, command, text):
         if _consent_state(worker, binding) is not True:
             return None  # nothing new is stored without consent; stopping stays possible
     outcome, titles = _apply(worker, binding, operation, slots, new)
+    if titles:
+        from cj_message.lio_plan_memory import _consent_state
+        if _consent_state(worker, binding) is not True:
+            titles = ()  # Memory is off or unreadable: say there are several, show none of their words
     _AUDIT.info('LIO_MEMORY_CHAT_ACTION run_id=%s operation=%s outcome=%s', binding.run_id, operation, outcome)
     if outcome in ('stopped', 'changed', 'unknown'):
         worker.memory_run = (worker.history_adapter.capture(binding) if worker.memory_history
