@@ -34,8 +34,6 @@ struct LioMemoryNoteTests {
         let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_MEMORY_NOTE_ENABLED", "plist": "G2CMemoryNoteEnabled"]))
-        let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!(try #require(release["on"] as? [String])).contains("G2C_MEMORY_NOTE_ENABLED"))
     }
 
     // MARK: what reaches a turn

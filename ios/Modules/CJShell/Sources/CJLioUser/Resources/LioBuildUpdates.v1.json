@@ -24,7 +24,7 @@
               "景点预约规则更新：陕西历史博物馆本馆和秦汉馆的预约、节假日闭馆说明分开写清。",
               "「我的」页重做：去掉旅行护照和印章，新增「Lio 对你的了解」，列出已保存的记忆，可暂停记忆、逐条删除或全部清空；设置、账号、邀请三页换了新界面。",
               "问外国人出入境、居留等问题该找谁时，Lio 的资料里新增国家移民管理机构 12367 热线。",
-              "本版把之前关着的大部分功能打开，供内部测试：记忆、读对话同意、位置同意、「我在哪」、共享地点、面对面、醒狮状态和分享、答案反馈、地点工具、行程商务。其中要服务器配合的部分，服务器没打开时不会出现或用不了。"
+              "本版把之前关着的大部分功能打开，供内部测试：记忆、读对话同意、位置同意、共享地点、面对面、醒狮状态和分享、地点工具、行程商务。其中要服务器配合的部分，服务器没打开时不会出现或用不了。"
             ],
             "en": [
               "101 (internal testing group): after you force-quit the app and open it again, it checks with the server and restores your Apple or Google sign-in, so you do not have to sign in again.",
@@ -37,7 +37,7 @@
               "Sight booking rules updated: the booking and holiday-closure notes for the Shaanxi History Museum main hall and the Qin-Han Hall are now written separately.",
               "Me is rebuilt: the travel passport and stamps are gone, and a new “What Lio knows about you” lists your saved memories, where you can pause memory, delete them one by one or clear them all; Settings, Account and Invite have a new look.",
               "For questions about whom to call on entry, exit or residence matters as a foreigner, Lio now has the 12367 immigration hotline in its information.",
-              "This build switches on most of the features that were off, for internal testing: memory, chat review consent, location consent, “Where am I”, shared places, face-to-face, lion states and sharing, answer feedback, place tools and trip business items. Parts that need the server do not appear or do not work until the server opens them."
+              "This build switches on most of the features that were off, for internal testing: memory, chat review consent, location consent, shared places, face-to-face, lion states and sharing, place tools and trip business items. Parts that need the server do not appear or do not work until the server opens them."
             ]
           }
         },
