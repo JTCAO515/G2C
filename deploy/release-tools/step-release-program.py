@@ -70,8 +70,11 @@ ADDED_COLUMNS={
         "'stated' WHEN 'experience' THEN 'stated' END"),
     'public.cj_memory_history_origin':(('origin_kind',),"origin_kind='job'"),
 }
-# Pool accounts (0063: a Demo scope row with no invitation digest). None exists at 67 on HK (formal sign-in is not
-# open; JT, later) and 0068-0070 write none: checked at 67 below, and the byte-identical comparison covers the rest.
+# Pool accounts (0063: a Demo scope row with no invitation digest). Step 16 (62 -> 63) required none; since 12-12 HK
+# holds the 20 R5 pool accounts, so S24 no longer expects 0. 0068-0071 write none of them (0071 only locks
+# cj_message_scope and references it): the count read before anything stops is the baseline, and the same count must
+# be read after the worker stops (old operator) and after the upgrade (new operator); the byte-identical comparison
+# of every business table covers the rows themselves.
 POOL_ROWS="SELECT count(*) FROM public.cj_message_scope WHERE demo_invite_digest IS NULL AND demo_invite_expires_at IS NOT NULL"
 
 def command(arguments):
@@ -409,7 +412,7 @@ QUALIFY=PREFIX+(
     "  assert not any(Path('/control/demo-schema%d.json'%n).exists() for n in range("+str(FROM+1)+","+str(TARGET)+"))\n"
     "  print('SCHEMA"+str(TARGET)+"_QUALIFIED')")
 
-# Read-only, at FROM (67): no pool account; 0063's cj_signin_worker and 0066's cj_signin_admin and
+# Read-only, at FROM (67): 0063's cj_signin_worker and 0066's cj_signin_admin and
 # cj_signin_email_match exist; none of the ten 0068-0071 tables exists yet. For 0071: no erasure manifest (so its copy
 # cj_memory_erasure_pre0071 starts empty and the 71 -> 67 rollback check can pass; HK 12-15: 0), every memory item's
 # stored kind is one 0071 maps (an unknown or unreadable kind would fail 0071 inside the stop; HK 12-15: 45 preference),
@@ -422,16 +425,27 @@ EXPECT=PREFIX+(
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  assert migrate.applied(db)==list(range(1,"+str(FROM+1)+"))\n"
     "  role=lambda name:db.execute('SELECT count(*) FROM pg_roles WHERE rolname=%s',(name,)).fetchone()[0]\n"
-    "  print(json.dumps(dict(pool_rows=db.execute("+repr(POOL_ROWS)+").fetchone()[0],"
-    "signin_role=role('cj_signin_worker'),admin_role=role('cj_signin_admin'),email_match_role=role('cj_signin_email_match'),"
+    "  print(json.dumps(dict(signin_role=role('cj_signin_worker'),admin_role=role('cj_signin_admin'),email_match_role=role('cj_signin_email_match'),"
     "new_tables=[t for t in "+repr(NEW_TABLES+MEMORY_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None],"
     "memory_manifests=db.execute('SELECT count(*) FROM public.cj_memory_erasure_manifest').fetchone()[0],"
     "memory_unmapped_kinds=db.execute("+repr(UNMAPPED_KINDS)+").fetchone()[0],"
     "memory_origins_without_job=db.execute('SELECT count(*) FROM public.cj_memory_history_origin WHERE job_id IS NULL OR attempt_id IS NULL').fetchone()[0],"
     # default privileges would add grants READBACK refuses at 71: find them here, before the stop
     "default_acl=db.execute('SELECT count(*) FROM pg_default_acl').fetchone()[0])))")
-EXPECTED=dict(pool_rows=0,signin_role=1,admin_role=1,email_match_role=1,new_tables=[],memory_manifests=0,
+EXPECTED=dict(signin_role=1,admin_role=1,email_match_role=1,new_tables=[],memory_manifests=0,
     memory_unmapped_kinds=0,memory_origins_without_job=0,default_acl=0)
+# Read-only pool-account count (POOL_ROWS), at FROM with the old operator and at TARGET with the new one: one baseline
+# per run, never a fixed number (12-16: the fixed 0 from step 16 refused the S24 preflight on HK's 20 pool accounts).
+POOL_COUNT=PREFIX+(
+    "import migrate\n"
+    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
+    "  db.execute('SET TRANSACTION READ ONLY')\n"
+    "  print(json.dumps(dict(pool_rows=db.execute("+repr(POOL_ROWS)+").fetchone()[0])))")
+def pool_rows(output):
+    value=json.loads(output)
+    if set(value)!={'pool_rows'} or type(value['pool_rows']) is not int or value['pool_rows']<0:
+        raise ValueError('pool-account count required')
+    return value['pool_rows']
 # The reviewed 0068-0071 texts and downs (0068-0070 main at c3bd6be1, 0071 at 5fbc8b6c; equal to backend/migrations/manifest.json). SOURCE comes
 # from the gate, so the new operator must also carry exactly these; read from inside the image before anything stops.
 MIGRATION_SHA256={
@@ -590,10 +604,11 @@ def main(arguments=None):
     backup_idle()
     window();unchanged()
     expected=json.loads(run(gate['previous_operator_image_id'],EXPECT))
-    if expected!=EXPECTED:raise ValueError('schema%d with no pool account, nothing of 0068-0071 and memory rows 0071 maps required'%FROM)
+    if expected!=EXPECTED:raise ValueError('schema%d with nothing of 0068-0071 and memory rows 0071 maps required'%FROM)
+    pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))
     memory=json.loads(run(gate['previous_operator_image_id'],MEMORY_FROM));memory_fill(memory)
     print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,
-        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected,memory=memory,
+        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected,pool_rows=pool,memory=memory,
         memory_fill=memory_fill(memory))),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
@@ -614,12 +629,14 @@ def main(arguments=None):
         window();unchanged()
         upgrade=PREFIX+"from deploy.hk import demo_schema;demo_schema.upgrade(Path('/control'),Path('/backups'),target="+str(TARGET)+")"
         if json.loads(run(gate['previous_operator_image_id'],EXPECT))!=EXPECTED:raise ValueError('schema%d expectation changed'%FROM)
+        if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool:raise ValueError('pool accounts changed before the upgrade')
         printed=run(gate['operator_image_id'],upgrade,write=True).decode()
         if len(re.findall(r'(?m)^PASS exact additive '+str(TARGET)+r' with original deletion fences and new signed local backup base$',printed))!=1:
             raise ValueError('one exact additive%d upgrade required'%TARGET)
         after=json.loads(run(gate['operator_image_id'],snapshot_program(original['tables'],list(original['sequences']))))
         save('schema%d-data.json'%TARGET,after)
         if after!=original:raise ValueError('original data or sequence changed during additive'+str(TARGET))
+        if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool:raise ValueError('pool accounts changed during additive'+str(TARGET))
         if run(gate['operator_image_id'],QUALIFY).decode().splitlines()!=['SCHEMA%d_QUALIFIED'%TARGET]:
             raise ValueError('schema%d qualification required'%TARGET)
         filled=json.loads(run(gate['operator_image_id'],MEMORY_AT_TARGET));save('memory-after.json',filled)
