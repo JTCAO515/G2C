@@ -125,6 +125,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
+                show = (*show, *draft.show)
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break

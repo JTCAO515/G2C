@@ -4,8 +4,8 @@ import json
 
 from .data import Draft, ModelRequest, ToolResult
 from .intents import TOOL_NAMES
-from .switch import currency_enabled
-from .tools import OPTIONAL_NAMES
+from .switch import tool_enabled
+from .tools import F3_NAMES, OPTIONAL_NAMES
 from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -43,8 +43,9 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
     has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
     # An optional tool is a tool of the list only while its switch is on; off, the answers are what they always were.
-    listed = tuple(name for name in route.intent.tools if name not in OPTIONAL_NAMES or currency_enabled())
-    if call.name not in TOOL_NAMES and not (call.name in OPTIONAL_NAMES and currency_enabled()):
+    optional = OPTIONAL_NAMES + F3_NAMES
+    listed = tuple(name for name in route.intent.tools if name not in optional or tool_enabled(name))
+    if call.name not in TOOL_NAMES and not (call.name in optional and tool_enabled(call.name)):
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(listed) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
@@ -75,7 +76,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
     `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence)."""
     messages = list(context.messages)
     effort = effort or route.intent.effort
-    sources, names = [], []
+    sources, names, show = [], [], []
     ran = [] if ran is None else ran
     failed = [] if failed is None else failed  # the lookups of `ran` that failed, kept across a retry the same way
     found = [] if found is None else found
@@ -93,7 +94,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         if not turn.tool_calls or last:
             return Draft(turn.text if not turn.tool_calls else '', tuple(sources), step + 1,
                          turn.finish if not turn.tool_calls else 'step_limit', tuple(names),
-                         tuple(messages[len(context.messages):]), tuple(found))
+                         tuple(messages[len(context.messages):]), tuple(found), tuple(show))
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
             withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed, query=query)
@@ -112,6 +113,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             if result.ok:
                 names.append(call.name)
                 sources += result.sources
+                show += result.show
                 found.append(result.content)
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,
