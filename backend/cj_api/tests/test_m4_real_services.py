@@ -2753,8 +2753,9 @@ class Boundaries(unittest.TestCase):
         with (patch('asyncio.BaseEventLoop.getaddrinfo',dns),
               patch('cj_fact.live_source.PinnedHTTPSTransport.__call__',
                   AsyncMock(side_effect=FactFailure('unsupported_content_type'))) as send):
-            for _ in range(2):
-                with self.assertRaises(BudgetUnknown):list(prepared.bind_operation(operation,lambda:True)())
+            unread=json.loads(''.join(part for part in prepared.bind_operation(operation,lambda:True)() if type(part) is str))
+            self.assertEqual((unread['source_url'],unread['excerpts'],unread['reason']),(None,[],'official_page_unavailable'))
+            with self.assertRaises(BudgetUnknown):list(prepared.bind_operation(operation,lambda:True)())
             send.assert_awaited_once()
         self.assertEqual([(r['attempt_id'],r['state'],r['receipt']) for r in self.budget.inspect()],
                          [('fact-unknown-audit','INTENT',None)])

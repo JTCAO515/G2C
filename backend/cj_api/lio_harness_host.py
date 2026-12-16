@@ -299,6 +299,7 @@ class _Run:
         self.worker, self.binding, self.state, self.first = worker, binding, state, state
         self.model_calls = self.step_tools = self.begun = self.lookups = 0
         self.mismatched_place_sources = []  # Keep the evidence through verification and trace for this RUN.
+        self.page_unreadable = False  # #3317: the official page failed once; this RUN does not ask for it again.
         self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
 

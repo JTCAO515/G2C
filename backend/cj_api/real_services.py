@@ -361,6 +361,27 @@ def _lio_transit_answer(chinese, evidence):
             'passport, entry port and onward itinerary to confirm eligibility.')
 
 
+_UNREAD_PAGE_REASON='official_page_unavailable'
+_UNREAD_PAGE_RULE=(' The official immigration page could not be opened this time. Answer the original request with what '
+                   'you can support, say once that you could not check the official page just now, and tell the traveler '
+                   'to confirm entry or visa rules with the National Immigration Administration or their airline. Do not '
+                   'say or imply that you checked it.')
+
+
+def _page_unavailable(error):
+    """A failure of the read-only official page exchange itself. Authority failures are not that."""
+    if isinstance(error,FactFailure):
+        return error.args not in (('original_page_authority_invalid',),('original_source_authority_invalid',))
+    return isinstance(error,(TimeoutError,OSError,UnicodeError,ValueError))
+
+
+def _unread_page(request_ref):
+    """The tool result of a page that could not be read: no source, no excerpt. The time and the request make its
+    receipt identity unique."""
+    return dict(source_url=None,retrieved_at=datetime.now(timezone.utc).isoformat(),request_ref=request_ref,
+                excerpts=[],status='unknown',reason=_UNREAD_PAGE_REASON)
+
+
 def _receipt(metadata):
     def complete(attempt,unit,output):
         if not metadata:raise BudgetUnknown('live producer completion unavailable')
@@ -1143,17 +1164,24 @@ class RealTools:
                         # Original accounting admission has committed. Resolve
                         # and connect outside the first RUN/MESSAGE fence.
                         yield ''
+                        unavailable=False
                         try:
                             with closing(_response_stream(receive)) as exchange:
                                 result=next(exchange)
                                 if isinstance(result,GuardedWireWrite):
                                     yield result
                                     result=next(exchange)
-                        except BaseException:
+                        except BaseException as error:
                             if guarded:external_guard.record('amap',False)
-                            raise
+                            # #3317: the official page could not be read. That is no reason to leave the traveler
+                            # without an answer. A lost authority still stops the RUN.
+                            if name!='fact' or not _page_unavailable(error) or checked() is not True:raise
+                            unavailable=True
                         if guarded:external_guard.record('amap',name!='place' or result.state=='received')
-                        if name=='place':
+                        if unavailable:
+                            result=_unread_page(request_ref)
+                            raw=canonical(result);endpoint=NOTICE_URL;status=result['status']
+                        elif name=='place':
                             if result.state=='rejected':
                                 # Refused by the transport's own checks before any connection (credentials_expired,
                                 # request_binding_invalid, request_time_invalid, request_deadline_expired,
@@ -1174,8 +1202,9 @@ class RealTools:
                             status=result['status']
                     metadata.update(endpoint=endpoint,region='China',response_sha256=hashlib.sha256(raw).hexdigest(),
                                     result_status=status,actual_cost_cny='UNKNOWN' if name!='fact' else '0')
-                    budget.finish(operation.command.attempt_id,metadata)
-                    if self.tool_evidence is not None:
+                    # An unread page keeps its INTENT: no receipt and no evidence claim a supplier response.
+                    if not unavailable:budget.finish(operation.command.attempt_id,metadata)
+                    if not unavailable and self.tool_evidence is not None:
                         if admitted() is not True:
                             raise BudgetUnknown('original tool authority changed before evidence capture')
                         self.tool_evidence.record(operation,name,raw,metadata)
@@ -1457,7 +1486,8 @@ class RealTools:
                         transit_evidence = True
                     elif not model_result['excerpts']:
                         answer_after_empty_fact = True
-                        system += (' The fact lookup returned no verifiable excerpts. Answer the original request '
+                        system += (_UNREAD_PAGE_RULE if data.get('reason') == _UNREAD_PAGE_REASON else
+                                   ' The fact lookup returned no verifiable excerpts. Answer the original request '
                                    'with what you can support, without making claims based on the empty result.')
                 results.append(dict(index=index,name=call.name,tool=name,result=model_result))
             if incremental:

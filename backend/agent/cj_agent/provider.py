@@ -323,6 +323,18 @@ def content_filtered(error):
     return getattr(error,'content_filtered',None) is True
 
 
+def _unfinished(finish,error):
+    """Mark a ProviderUnknown as the output running out of its token cap (finish_reason `length`, #3317). Same class,
+    message and reason as before; only output_truncated() tells it apart, and only a caller that can answer without
+    this call's output reads it. Any other finish reason is returned unmarked."""
+    if finish=='length':error.output_truncated=True
+    return error
+
+
+def output_truncated(error):
+    return getattr(error,'output_truncated',None) is True
+
+
 # Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
 THINKING_EFFORTS=('low','high','max')
 # Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
@@ -1070,7 +1082,7 @@ class MeteredDashScopeProvider:
                                 if _trial is not None and finish=='length':_trial['empty']='length'
                                 choice_rejection='incomplete_finish'
                                 if finish=='content_filter':raise _filtered(_M4Rejection('choice_rejected','M4 model output incomplete'))
-                                raise _M4Rejection('choice_rejected','M4 model output incomplete')
+                                raise _unfinished(finish,_M4Rejection('choice_rejected','M4 model output incomplete'))
                             # A forced named function can end with stop. Its
                             # complete call, identity, envelope, usage and DONE
                             # are checked below before settling or dispatching.
