@@ -19,7 +19,8 @@ class FirstBatchTests(unittest.TestCase):
     def test_first_batch_format_and_all_35_city_topic_cells(self):
         entries = load_entries(sorted((ROOT / "entries").glob("*.json")),
                                as_of=latest_review_day())
-        self.assertEqual(len(entries), 18)
+        self.assertEqual(len(entries), 19)
+        self.assertIn("visitor.mainland.immigration-hotline-12367", {entry["id"] for entry in entries})
         actual = {(city, entry["topic"]) for entry in entries for city in entry["cities"]}
         self.assertEqual(actual, {(city, topic) for city in CITIES for topic in TOPICS})
         self.assertTrue(all(not entry["id"].startswith("visitor.example.") for entry in entries))

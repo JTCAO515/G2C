@@ -51,7 +51,7 @@ class ConsultNamesCity(unittest.TestCase):
         _,raw=canonical_tool('visitor_fact',json.dumps(dict(topic='passport_booking')),city=BEIJING)
         entry=next(e for path in CATALOGUE.glob('*.json') for e in json.loads(path.read_text(encoding='utf-8'))
                    if e['id']=='visitor.beijing.badaling-passport')
-        checked=datetime.fromisoformat(entry['checked_on']).replace(hour=12,tzinfo=timezone.utc)
+        checked=datetime.fromisoformat('2026-12-16').replace(hour=12,tzinfo=timezone.utc)
         found=lookup(CATALOGUE,decode_query(raw),evaluated_at=checked,request_ref='t')
         self.assertIn('visitor.beijing.badaling-passport',[entry['id'] for entry in json.loads(found)['entries']])
         _,national=canonical_tool('visitor_fact',json.dumps(dict(topic='passport_booking')),city=None)

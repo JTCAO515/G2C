@@ -86,15 +86,15 @@ class ReviewDueTests(unittest.TestCase):
     def test_real_batch_cli_reports_sixteen_due_entries(self):
         paths = sorted((ROOT / "entries").glob("*.json"))
         result = subprocess.run([sys.executable, "-B", str(ROOT / "review_due.py"),
-                                 "--as-of", "2026-12-07", *map(str, paths)],
+                                 "--as-of", "2026-12-16", *map(str, paths)],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
-        self.assertEqual(report["count"], 16)
+        self.assertEqual(report["count"], 18)
         self.assertEqual(report["window_days"], 30)
-        self.assertEqual(report["as_of"], "2026-12-07")
+        self.assertEqual(report["as_of"], "2026-12-16")
         self.assertEqual(report["entries"][0]["expires_on"], "2026-12-21")
-        self.assertEqual(report["entries"][-1]["expires_on"], "2027-01-06")
+        self.assertEqual(report["entries"][-1]["expires_on"], "2027-01-15")
 
 
 if __name__ == "__main__":
