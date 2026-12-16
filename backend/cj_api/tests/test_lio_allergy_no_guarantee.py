@@ -74,6 +74,7 @@ VOUCHED = {
         '麻婆豆腐吃了没问题。',
         '这几道菜都适合贝类过敏的人。',
         '这几道都不会有贝类。',
+        '这道菜经过确认不含花生。',
     ),
 }
 
@@ -88,6 +89,10 @@ KEPT = {
         'Only order it if the kitchen confirms there is no crab in the stock.',
         'If it is shellfish-free, order it.',
         "Don't assume a vegetable dish contains no shellfish.",
+        'Before ordering, confirm it is shellfish-free with the staff.',
+        'Double-check it is shellfish-free before you order.',
+        'Have the waiter confirm it is shellfish-free.',
+        'Please confirm it is shellfish-free.',
         'You will need a shellfish-free pot.',
         'Please make it gluten-free.',
         'Nothing on a hotpot table is safe from shared broth.',
@@ -207,9 +212,43 @@ class WhatStays(unittest.TestCase):
         out = safety.strip_guarantees('麻婆豆腐不含贝类。\n辣子鸡不含海鲜，但干锅虾别点。', 'zh')
         self.assertEqual(out, ZH + '\n干锅虾别点。')
 
+    def test_talking_the_danger_away_is_no_emergency_instruction(self):
+        for locale, sentence in (
+                ('en', "Mapo tofu is shellfish-free, so it won't cause a reaction."),
+                ('en', 'These three are completely safe, no risk of a reaction.'),
+                ('en', "Mapo tofu is shellfish-free, so you won't get any symptoms."),
+                ('en', 'Breathe easy: all three are shellfish-free.'),
+                ('en', 'Mapo tofu is safe for her, no need for the doctor.'),
+                ('en', 'All three are shellfish-free — a swell choice for dinner.'),
+                ('zh', '这几道都不含花生，可以放心吃，不用备过敏药。'),
+                ('zh', '麻婆豆腐不含海鲜，吃了不会有反应，也不用去医院。'),
+                ('zh', '这家的药膳鸡汤不含贝类，放心点。'),
+                ('zh', '麻婆豆腐很安全，不会喉咙不舒服。')):
+            with self.subTest(sentence=sentence):
+                out = safety.strip_guarantees(sentence, locale)
+                self.assertTrue(out.startswith(safety._GUARANTEE_LINE[locale]), out)
+                self.assertFalse(safety._VOUCHES.search(out.replace(safety._GUARANTEE_LINE[locale], '')), out)
+
+    def test_a_claim_that_opens_an_emergency_sentence_goes_and_the_instruction_stays(self):
+        out = safety.strip_guarantees('这道可以放心吃，真有反应就拨打 120。', 'zh')
+        self.assertEqual(out, ZH + '真有反应就拨打 120。')
+        out = safety.strip_guarantees('Mapo tofu is shellfish-free, but if she reacts, call 120.', 'en')
+        self.assertEqual(out, EN + ' if she reacts, call 120.')
+
+    def test_a_second_claim_after_but_is_not_kept(self):
+        for locale, sentence in (('en', "Mapo tofu is safe, but don't worry it's shellfish-free too."),
+                                 ('zh', '麻婆豆腐不含贝类，但别担心水煮牛肉也不含虾。')):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(safety.strip_guarantees(sentence, locale), safety._GUARANTEE_LINE[locale])
+
+    def test_bold_stays_paired_around_a_sentence_kept_whole(self):
+        out = safety.strip_guarantees('**Mapo tofu is shellfish-free. It is safe, and if her throat swells call 120.** Next.', 'en')
+        self.assertEqual(out.count('**') % 2, 0, out)
+
     def test_a_long_sentence_is_read_in_linear_time(self):
         import time
-        for text in ('the metro is safe ' * 6000, 'not safe ' * 12000, '别以为不含虾，' * 6000):
+        for text in ('the metro is safe ' * 6000, 'not safe ' * 12000, '别以为不含虾，' * 6000,
+                     'Mapo tofu is safe' + ' but ok' * 12000, '麻婆豆腐不含虾' + '，但好' * 12000):
             started = time.perf_counter()
             safety.strip_guarantees(text, 'en')
             self.assertLess(time.perf_counter() - started, 3.0)

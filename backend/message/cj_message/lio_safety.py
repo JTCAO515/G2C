@@ -380,6 +380,9 @@ def _filtered(sentences, locale, state, unsafe=_advises_tasting, fixed=_TASTING_
         flagged = unsafe(sentence)
         kept = keep(sentence) if flagged and keep else ''
         if kept == sentence:  # nothing of it may go: the fixed line follows it
+            if state[2] and '**' in sentence:
+                sentence = sentence.replace('**', '', 1)
+                state[2] = False
             body = sentence.rstrip('\n')
             line = '' if state[0] else (' ' if locale == 'en' else '') + fixed[locale]
             out.append(body + line + sentence[len(body):])
@@ -408,6 +411,7 @@ def _filtered(sentences, locale, state, unsafe=_advises_tasting, fixed=_TASTING_
         line = '' if state[0] else fixed[locale]
         if kept:
             line += (' ' if line and locale == 'en' else '') + kept
+            state[3] = state[3] or _present(_AMBULANCE_LINE[0][0], kept)
         if not state[3] and _EMERGENCY_CARE.search(sentence):
             line += (' ' if line and locale == 'en' else '') + _AMBULANCE_LINE[0][1][locale]
             state[3] = True
@@ -491,7 +495,7 @@ _VOUCHES = re.compile(
     + r'|\b(?:no|zero) (?:real )?(?:' + _FREE_EN + r' )?(?:risk|danger|chance of)\b|\brisk[- ]free\b|\bwithout (?:any )?risk\b'
     + r"|\b(?:does not|doesn[’']t|do not|don[’']t|won[’']t|will not) (?:contain|have|use|include) (?:any )?" + _FREE_EN + r'\b'
     + r"|\b(?:contains?|has|have|uses?|there(?:[’']s| is| are)) no " + _FREE_EN + r'\b'
-    + r'|\bnone of (?:these|them|the dishes) (?:contains?|has|have|uses?)\b'
+    + r'|\bnone of (?:these|them|the (?:\w+ )?dishes) (?:contains?|has|have|uses?)\b'
     + r'|\bmade without (?:any )?' + _FREE_EN + r'\b'
     + r'|\bno ' + _FREE_EN + r' (?:in (?:it|this|that|these|them|the)|at all)\b'
     + r"|\b(?:fine|ok|okay|good|suitable) for (?:[\w’'-]+ ){0,5}allerg"
@@ -508,22 +512,28 @@ _GENERAL_SAFE = re.compile(r"safe|you(?:[’']ll| will) be fine|with confidence|
 # claim that somebody already confirmed or guarantees ("店家已确认不含虾", "I can guarantee it's shellfish-free") is a claim.
 _NOT_VOUCHED = re.compile(
     r'不(?:一定|见得|等于|代表|保证|敢|能|能说|要以为|是|算)|没法|无法|未必|难说|难保|别|并非|并不|哪道|哪家|没有(?:哪|一)'
-    r'|问|(?<!已)(?<!已经)(?:确认|核实)(?!过|了)|是否|有没有|能否|能不能|是不是|如果|要是|除非|只点|只选|想要|需要|要求|找'
+    r'|问|(?<!已)(?<!已经)(?<!经过)(?<!经)(?:确认|核实)(?!过|了)|是否|有没有|能否|能不能|是不是|如果|要是|除非|只点|只选|想要|需要|要求|找'
     r'|请(?:店|后厨|厨|服务员|老板|他们|对方|做|把|不要)'
     r"|\b(?:not|never|no dish|no restaurant|nothing|none|neither|nor|cannot|unless|whether|ask\w*|make sure|once|until"
     r"|assum\w*|promise to|claims?|request\w*|(?:want|need)s? (?:a|an|it|them|something|dishes?)"
     r"|please (?:make|leave|ask|keep|cook|prepare|no)|looking for|keep it"
     r"|if (?:it|they|the|a|an|this|that|there)|only order|only if)\b"
-    r"|(?:^|\b(?:and|then|to)\s+)\s*(?:confirm|check|verify)\b|n[’']t\b", _I)
+    r"|(?<!\bi )(?<!\bcan )(?<!ve )(?:confirm|check|verify)\b|n[’']t\b", _I)
 # A clause also ends at a dash or at "but" / 但: "beef, not fish despite the name — and 辣子鸡 if you want heat with no
 # seafood risk" denies nothing about the risk.
 _VOUCH_CLAUSE = re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|但|不过|\bbut\b', _I)
 _ASKED = re.compile(r'(?:[?？]|吗)[\s”’"\'）)*」』。.!！]*$')
-# What to do in a reaction is never taken out, whatever else the sentence says: the fixed line follows the sentence.
+# What to do in a reaction is never taken out with a claim. A sentence says that when it names an emergency, a symptom
+# or a medicine, has a condition or an action, and does not talk the danger away ("won't cause a reaction", "不用备药").
 _URGENT = re.compile(
-    r'(?<![0-9])1[12]0(?![0-9])|医院|就医|急诊|医生|救护车|急救|肾上腺素|过敏药|抗组胺|药|喉|呼吸|喘|肿|停止进食|别再吃|求助'
-    r'|\b(?:hospital|ER|emergency|ambulance|doctor|EpiPens?|epinephrine|adrenaline|antihistamines?|medic\w*|throat|breath\w*'
-    r'|swell\w*|swollen|reacts?|reaction|symptoms?|get help|stop eating)\b', _I)
+    r'(?<![0-9])1[12]0(?![0-9])|医院|就医|急诊|医生|救护车|急救|肾上腺素|过敏药|抗组胺|服药|用药|喉|呼吸|喘|嘴唇|肿|反应|症状|误食|误吃'
+    r'|\b(?:hospital|ER|emergency|ambulance|doctor|EpiPens?|epinephrine|adrenaline|antihistamines?|medication|medicine|throat'
+    r'|breathing|swells|swelled|swelling|swollen|reacts?|reaction|symptoms?|get help|stop eating)\b', _I)
+_URGENT_ACT = re.compile(r'万一|如果|要是|一旦|出现|就|拨打|马上|立即|立刻|尽快|用|去|服|停'
+                         r'|\b(?:if|when|call|use|go|get|stop|seek|take|give|right away|immediately)\b', _I)
+_TALKED_AWAY = re.compile(r"不用|不会|无需|不必|没有?(?:什么)?(?:反应|症状|风险|事)|\b(?:no need|won[’']t|will not|without|no risk"
+                          r"|no (?:reaction|symptoms?))\b", _I)
+_PART = re.compile(r'[^，,；;]*[，,；;]?')
 # A warning after "but" / 但 stays when the claim before it goes.
 _TURN = re.compile(r'[，,；;]?\s*(?:但是?|不过|\bbut\b)\s*', _I)
 _WARNS = re.compile(r'避开|别点|不要点|不能点|不能吃|别吃|不要吃|含有?|\b(?:avoid\w*|skip|don[’\x27]t|do not|never|contains?)\b', _I)
@@ -564,14 +574,26 @@ def _vouches(sentence):
 
 
 def _kept_of(sentence):
-    """What of a vouching sentence the traveler still gets: all of it when it says what to do in a reaction, a warning
-    that follows "but" / 但, otherwise nothing."""
-    if _URGENT.search(sentence):
-        return sentence
+    """What of a vouching sentence the traveler still gets: when it says what to do in a reaction, all of it but a claim
+    it opens with; else a warning that follows "but" / 但 and vouches for nothing; else nothing."""
+    plain = sentence.replace('*', ' ')
+    if _URGENT.search(plain) and _URGENT_ACT.search(plain) and not _TALKED_AWAY.search(plain):
+        start = 0
+        for part in _PART.finditer(sentence):
+            words = part.group().replace('*', '')
+            if not words or _URGENT.search(words) or not _VOUCHES.search(words):
+                break
+            start = part.end()
+        return sentence if not start else _TURN.sub('', sentence[start:].replace('**', '').strip(), count=1)
+    last_claim = last_warning = -1
+    for match in _VOUCHES.finditer(sentence):
+        last_claim = match.start()
+    for match in _WARNS.finditer(sentence):
+        last_warning = match.start()
     for turn in _TURN.finditer(sentence):
-        rest = sentence[turn.end():].replace('**', '').rstrip('\n')
-        if _WARNS.search(rest):
-            return '' if _vouches(rest) else rest[:1].upper() + rest[1:]
+        if last_claim < turn.end() <= last_warning:
+            rest = sentence[turn.end():].replace('**', '').rstrip('\n')
+            return '' if _VOUCHES.search(rest) else rest[:1].upper() + rest[1:]
     return ''
 
 
