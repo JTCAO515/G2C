@@ -178,8 +178,7 @@ struct LioProfileSetupView: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 LioBilingual(english: "Why we ask", chinese: "为什么问", font: .subheadline.weight(.semibold),
                              secondaryFont: .subheadline.weight(.semibold))
-                LioBilingual(english: "To check your age and make suggestions fit you better. We keep only the year and month, never show them to others, and you can change or delete them in Me.",
-                             chinese: "用于确认年龄、让建议更合适。只存年月，不对外展示，可在「我的」里修改或删除。",
+                LioBilingual(english: LioProfileSetupCopy.birthReasonEnglish, chinese: LioProfileSetupCopy.birthReasonChinese,
                              font: .footnote, secondaryFont: .footnote, color: LioTheme.inkSecondary)
             }
             problem
@@ -201,8 +200,7 @@ struct LioProfileSetupView: View {
                          font: .headline, color: LioTheme.ink)
                 .padding(.top, LioTheme.Spacing.xs)
                 .accessibilityAddTraits(.isHeader)
-            LioBilingual(english: "Ticking one means you agree to Lio remembering it for recommendations. These can reveal your health, your beliefs or who you travel with. You can delete them at any time in “What Lio knows about you”. Nothing unticked is saved.",
-                         chinese: "勾选即同意 Lio 记住这些，用于推荐；这些内容可能涉及你的健康、信仰或同行人。可随时在「Lio 对你的了解」删除。不勾就不存。",
+            LioBilingual(english: LioProfileSetupCopy.needsConsentEnglish, chinese: LioProfileSetupCopy.needsConsentChinese,
                          font: .footnote, secondaryFont: .footnote, color: LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.profileSetup.consent")
             LioChipFlow(spacing: LioTheme.Spacing.xs) {

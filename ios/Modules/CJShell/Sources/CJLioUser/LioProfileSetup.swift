@@ -50,6 +50,16 @@ struct LioProfileRequired: Equatable, Sendable, Decodable {
     }
 }
 
+/// The words on the steps that say what the answers are for. They follow privacy policy 1.7: stored and shown, not
+/// used for recommendations and not sent to AI models.
+enum LioProfileSetupCopy {
+    static let birthReasonEnglish = "To check your age. We keep only the year and month, never show them to others, and you can change or delete them in Me."
+    static let birthReasonChinese = "用于确认年龄。只存年月，不对外展示，可在「我的」里修改或删除。"
+    /// What a tick agrees to. Changing it needs a new `LioProfileSetupClient.needsConsentTextVersion`.
+    static let needsConsentEnglish = "Ticking one means you agree to Lio saving it. You can view, change and delete these in Me. They can reveal your health, your beliefs or who you travel with. Nothing unticked is saved."
+    static let needsConsentChinese = "勾选即同意 Lio 保存这些，你可以在「我的」里查看、修改和删除。这些内容可能涉及你的健康、信仰或同行人。不勾就不存。"
+}
+
 enum LioProfileFailure: Error, Equatable {
     /// 404: the server has the feature off.
     case off
@@ -128,7 +138,7 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
 
     nonisolated static let version = "ME-PROFILE.1"
     /// The text shown under the needs on the third step. Change it with the text.
-    nonisolated static let needsConsentTextVersion = "me-profile-text.1"
+    nonisolated static let needsConsentTextVersion = "me-profile-text.2"
     static let maximumResponseBytes = 16_384
 
     let owner: Owner

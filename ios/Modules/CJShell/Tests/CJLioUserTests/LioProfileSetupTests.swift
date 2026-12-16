@@ -129,7 +129,7 @@ final class LioProfileSetupTests: XCTestCase {
         model.needs = [.allergy]
         await model.advance()
         XCTAssertEqual(try body(2) as NSDictionary,
-                       ["version": "ME-PROFILE.1", "needs": ["allergy"], "consent_text_version": "me-profile-text.1"])
+                       ["version": "ME-PROFILE.1", "needs": ["allergy"], "consent_text_version": "me-profile-text.2"])
     }
 
     func testEmptyingTheStoredLineDeletesIt() async throws {
@@ -151,7 +151,26 @@ final class LioProfileSetupTests: XCTestCase {
         model.needs = []
         await model.advance()
         XCTAssertEqual(try body(2) as NSDictionary,
-                       ["version": "ME-PROFILE.1", "needs": ["later_code"], "consent_text_version": "me-profile-text.1"])
+                       ["version": "ME-PROFILE.1", "needs": ["later_code"], "consent_text_version": "me-profile-text.2"])
+    }
+
+    /// The text a tick agrees to and its version move together; the server stores the version with each tick.
+    func testTheConsentTextIsPinnedToItsVersion() {
+        XCTAssertEqual(LioProfileSetupClient.needsConsentTextVersion, "me-profile-text.2")
+        XCTAssertEqual(LioProfileSetupCopy.needsConsentChinese,
+                       "勾选即同意 Lio 保存这些，你可以在「我的」里查看、修改和删除。这些内容可能涉及你的健康、信仰或同行人。不勾就不存。")
+        XCTAssertEqual(LioProfileSetupCopy.needsConsentEnglish,
+                       "Ticking one means you agree to Lio saving it. You can view, change and delete these in Me. They can reveal your health, your beliefs or who you travel with. Nothing unticked is saved.")
+    }
+
+    /// Privacy policy 1.7: the answers are stored and shown, so no step says they shape suggestions.
+    func testNoStepSaysTheAnswersAreUsedForRecommendations() {
+        for text in [LioProfileSetupCopy.birthReasonEnglish, LioProfileSetupCopy.birthReasonChinese,
+                     LioProfileSetupCopy.needsConsentEnglish, LioProfileSetupCopy.needsConsentChinese] {
+            for claim in ["suggestion", "recommend", "推荐", "建议更合适"] {
+                XCTAssertFalse(text.localizedCaseInsensitiveContains(claim), text)
+            }
+        }
     }
 
     func testAServerWithTheFeatureOffShowsNothing() async {
@@ -289,7 +308,7 @@ final class LioProfileSetupTests: XCTestCase {
         XCTAssertNil(model.step)
         XCTAssertEqual(try body(2) as NSDictionary,
                        ["version": "ME-PROFILE.1", "help_with": ["plan_trip", "food"], "needs": ["halal", "other"],
-                        "needs_other": "Ground floor", "consent_text_version": "me-profile-text.1"])
+                        "needs_other": "Ground floor", "consent_text_version": "me-profile-text.2"])
     }
 
     func testHelpTopicsAloneSendNoNeedsAndNoConsent() async throws {
