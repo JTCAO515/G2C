@@ -221,7 +221,7 @@ class Store:
             return self.read_progress(cur,operation_id)
 
     def read_progress(self,cur,operation_id):
-        _,manifest,blocked,_,targets=self._load(cur,operation_id)
+        purpose,manifest,blocked,plan,targets=self._load(cur,operation_id)
         states=self._steps(cur,operation_id)
         if any(k not in targets or v not in ('in_progress','unknown','failed','confirmed') for k,v in states.items()):
             raise Unavailable('cleanup state unavailable')
@@ -229,18 +229,28 @@ class Store:
         # #3031: complete first. A latch written after (or racing) the last
         # confirmation changes nothing for a finished operation; stored blocked
         # stays as is (no unlatch, no write).
-        status=('complete' if all_confirmed(states,targets) else 'blocked' if blocked else 'unknown' if 'unknown' in states.values()
+        complete=all_confirmed(states,targets)
+        # Compare with the operation's own registry, never today's. A blocked
+        # creation may legitimately lack coverage but cannot prove completion.
+        if purpose=='account' and (complete or not blocked):
+            if manifest.gaps or (plan is not None and set(plan)!=set(targets)):
+                raise Unavailable('original account coverage unavailable')
+        status=('complete' if complete else 'blocked' if blocked else 'unknown' if 'unknown' in states.values()
                 else 'failed' if 'failed' in states.values() else 'in_progress')
         value=dict(operation_id=operation_id,status=status,steps=steps)
         return value
 
     def _original_invocation(self,cur,request,*,allow_new=False):
-        cur.execute('SELECT invocation_id,request_digest FROM cj_cleanup_step '
+        cur.execute('SELECT invocation_id,request_digest,request_bytes FROM cj_cleanup_step '
                     'WHERE subject_digest=%s AND operation_id=%s AND target=%s',
                     (self.subject_digest,request.operation_id,request.target))
         row=cur.fetchone()
         if row is None and allow_new:return False
-        if row!=(request.invocation_id,request.digest):raise Conflict('original cleanup invocation required')
+        # The metadata hook may already have cleared the body. If retained it
+        # must match the exact request before any owner reconciliation runs.
+        if (row is None or row[:2]!=(request.invocation_id,request.digest)
+                or (row[2] is not None and bytes(row[2])!=request.original_utf8)):
+            raise Conflict('original cleanup invocation required')
         return True
 
     def intent(self,request:HookRequest):
