@@ -88,6 +88,7 @@
 <key>G2CLocalHelpDialEnabled</key><string>$(G2C_LOCAL_HELP_DIAL_ENABLED)</string>
 <key>G2CReminderChatCardsEnabled</key><string>$(G2C_REMINDER_CHAT_CARDS_ENABLED)</string>
 <key>G2CReminderMutedHeaderEnabled</key><string>$(G2C_REMINDER_MUTED_HEADER_ENABLED)</string>
+<key>G2CMeLioViewEnabled</key><string>$(G2C_ME_LIO_VIEW_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>
