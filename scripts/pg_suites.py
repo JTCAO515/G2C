@@ -541,11 +541,21 @@ GROUPS.update(memory_decision=group_memory_decision)
 def group_lio_trip_save():
     # #2690: the Lio TripSavePort on real runtime PG (default scope: first travel turn creates the journey, nothing is
     # saved before the App accepts, replay and a malformed call create no journey). The script builds its own cluster.
-    # `--host-scope` is a deliberate must-fail probe and is not registered.
+    # `--host-scope` needs migration 0073 and runs in lio_trip_save_host.
     return script('backend/cj_api/tests/lio_trip_save_pg.py')
 
 
 GROUPS.update(lio_trip_save=group_lio_trip_save)
+
+
+def group_lio_trip_save_host():
+    # #2644/#2690, migration 0073: the same TripSavePort run with a standard account's MESSAGE scope (it contains '/'),
+    # then the migration itself: refused at 72, stored at 73, down refused while such a proposal exists.
+    return (script('backend/cj_api/tests/lio_trip_save_pg.py', '--host-scope')
+            or script('backend/cj_api/tests/lio_trip_scope_0073_pg.py'))
+
+
+GROUPS.update(lio_trip_save_host=group_lio_trip_save_host)
 
 
 def group_lio_trip_read():
@@ -1185,7 +1195,8 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_read': 0.3,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_save_host': 0.3,
+    'lio_trip_read': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
