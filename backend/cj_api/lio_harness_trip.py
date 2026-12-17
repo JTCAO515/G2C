@@ -34,38 +34,81 @@ _DATA_EN = r'(?:changes|records?|history|activity|timestamps?|last[_ ](?:active(
 # Refusing permission is sufficient even when the action is implicit ("I don't consent
 # to a new trip"). Do not require the traveler to name a storage operation as well.
 _NO_PERMISSION = re.compile(
-    r'(?:未|没有|没|不|拒绝|撤销|撤回)(?:曾|再|予以|给予|给你)?(?:授权|许可|批准|同意)|'
+    r'(?:未经?|没有|没|不|拒绝|撤销|撤回)(?:曾|再|予以|给予|给你|我们的|我的)?(?:授权|许可|批准|同意)|'
     r'(?:未|没有|没|不)(?:给|赋予|授予)[^，,。！？.!?；;]{0,24}(?:权限|许可|授权)|'
-    r"\b(?:not|don't|didn't|haven't|won't|never|without|refuse(?: to)?|decline|withdraw|revoke|no) "
+    r"\b(?:not|don't|didn't|haven't|won't|never|without|refuse(?: to)?|decline|withdraw|revoke|yet to|no) "
     r'(?:(?:give|given|grant|granted|giving|granting) (?:(?:you|the app|lio) )?)?(?:(?:my|our|your|any) )?'
-    r'(?:consent(?:ed|ing)?|authori[sz](?:e|ed|ing|ation)|permission|approval|approve|'
-    rf'(?:permit|allow|agree to)\b[^.!?;]{{0,48}}\b(?:{_TRIP_NOUN}|one|creating|opening|saving|recording|updating|refreshing))\b')
+    r'(?:yet )?(?:consent(?:ed|ing)?|authori[sz](?:e|ed|ing|ation)|permission|approval|approved?|agreed?|'
+    rf'(?:permit|allow)\b[^.!?;]{{0,48}}\b(?:{_TRIP_NOUN}|one|creating|opening|saving|recording|updating|refreshing))\b')
 
 # Keep the broad refusal boundary. Possessives, dates,
 # destinations and other modifiers do not grant permission to touch a trip.
 _TRIP_ZH = r'(?:出行|行程|旅程|旅行|旅游计划)'
 _DATA_ZH = rf'(?:时间|记录|信息|资料|数据|内容|偏好|{_TRIP_ZH}|对话|消息|历史)'
+_PERSIST_ZH = r'创[建立]|新建|建立|新增|新开|生成|添加|更新|修改|更改|写入|刷新|留存|存储|储存|存下|持久化|记住|记录|记下|删除'
+_JOURNEY_ACTION_ZH = r'建|动|改|碰|调整|重写|覆盖|替换|放进|加入|增加|开|规划|安排'
 _NO_WRITE_ZH = re.compile(
     rf'{_TRIP_ZH}(?:保持不变|不要动|别动)|'
     r'(?:(?:别|勿|无需|拒绝|禁止|不(?:要|必|用|许|想|做|作|再|准|得|允许|同意|需要|希望|进行))[^，,。！？.!?；;]{0,20}|不)'
-    r'(?:创[建立]|新建|建立|新增|新开|生成|添加|更新|修改|更改|写入|刷新|留存|存储|储存|存下|持久化|记住|记录|记下|'
+    rf'(?:{_PERSIST_ZH}|'
     r'(?:存|记)(?:任何|这些?|我的)|'
     rf'(?:存|记|改动|变更)(?:$|[，,。！？.!?；;]|[^，,。！？.!?；;]{{0,24}}{_DATA_ZH})|'
-    rf'(?:建|动|改|碰|调整|重写|覆盖|替换|放进|加入|增加|开|规划|安排)[^，,。！？.!?；;]{{0,24}}{_TRIP_ZH})')
+    rf'(?:{_JOURNEY_ACTION_ZH})[^，,。！？.!?；;]{{0,24}}{_TRIP_ZH})')
 
+_PERSIST_EN = r'(?:creat|delet|writ)(?:e|ing)|(?:record|track|remember|register)(?:ing)?|log(?:ging)?'
 _JOURNEY_ACTION = (
     r'(?:open|start|build|add|refresh|touch|edit|mark|keep|bump|alter|adjust|affect|append)(?:ing)?|'
     r'(?:initiat|updat|chang|mak|revis|overwrit|rewrit|replac|arrang)(?:e|ing)|'
-    r'modify(?:ing)?|put(?:ting)?|plan(?:ning)?|want')
+    r'modify(?:ing)?|put(?:ting)?|plan(?:ning)?')
+_NEGATIVE_EN = r"\b(?:do not|don't|never|without|avoid|refrain from|no need to|not asking you to|not to|not|no)\b"
 _NO_WRITE_EN = re.compile(
     rf'\bno (?:new )?(?:{_TRIP_NOUN}|changes|updates|records?|edits?|writes?)\b(?! of\b)|'
     rf'\b(?:leave|keep)\b[^.!?;]{{0,48}}\b{_TRIP_NOUN} (?:alone|untouched|unchanged|as is|as it is)\b|'
-    r"\b(?:do not|don't|never|without|avoid|refrain from|no need to|not asking you to|not to|not|no)\s+"
+    rf'{_NEGATIVE_EN}\s+'
     r'(?:(?:automatically|ever|please|consent to|(?:want|allow) (?:(?:you|the app|lio) )?to)\s+)*'
-    r'(?:creat(?:e|ing)|record(?:ing)?|track(?:ing)?|remember(?:ing)?|writ(?:e|ing)|log(?:ging)?|register(?:ing)?|'
+    rf'(?:{_PERSIST_EN}|'
     r'(?:add|put|adding|putting) (?:this|it|that|anything|these)\b|'
     r'(?:update|refresh|change|modify|touch|edit)(?=$|[.,!?;]| (?:it|this)\b)|'
-    rf'(?:{_JOURNEY_ACTION})\b[^.!?;]{{0,64}}\b(?:{_TRIP_NOUN}|{_DATA_EN}|plans?|this|one))\b')
+    rf'(?:{_JOURNEY_ACTION}|want)\b[^.!?;]{{0,64}}\b(?:{_TRIP_NOUN}|{_DATA_EN}|plans?|this|one))\b')
+
+# Conditions can come before or after the proposed action. Distinguish a
+# traveler retaining the decision from a question about a third party.
+_CONDITION = re.compile(
+    r'\b(?:before|after|first|only|once|if|unless|until|when|prior to|subject to|requires?|required|pending|'
+    r'ask for|wait for|need|obtain|get)\b|先|前(?!已)|之后|以后|再|才|如果|除非|必须|需要|经过|征得|征求')
+_APPROVAL = r'(?:confirmation|agreement|permission|consent|approval|authori[sz]ation)'
+_OWNER_DECISION = re.compile(
+    rf'\b(?:(?:ask|check with) (?:me|us)|ask first|(?:my|our|ask for|wait for|get|obtain) {_APPROVAL}|'
+    r'(?:(?:i|we) (?:need to |must )?|(?:me|us) to )(?:confirm|agree|approve|consent|say yes))\b|'
+    r'问过?我|(?:征得|征求|我们?的?)(?:确认|同意|批准|许可|授权)')
+_DECISION = re.compile(rf'\b(?:ask(?= before| for)|confirm|agree|approve|{_APPROVAL})\b|先问|询问|确认|同意|批准|许可|授权')
+_UNCONFIRMED = re.compile(r"\b(?:(?:haven't|not|never) (?:yet )?confirmed|yet to confirm)(?: yet)?\b|(?:没有|没|未)确认")
+_WRITE_ACTION = re.compile(
+    rf'\b(?:{_JOURNEY_ACTION}|{_PERSIST_EN}|treat|count|consider)\b|{_PERSIST_ZH}|{_JOURNEY_ACTION_ZH}|'
+    r'变更|改动|(?:算|当|视)(?:成|作|为)')
+_WRITE_OBJECT = re.compile(rf'\b(?:{_TRIP_NOUN}|{_DATA_EN}|this|it|one)\b|{_DATA_ZH}')
+_NEGATIVE = re.compile(rf'{_NEGATIVE_EN}|不要|别|勿|不许|禁止|无需|不用')
+
+
+def _holds_write(sentence):
+    action = _WRITE_ACTION.search(sentence)
+    target = _WRITE_OBJECT.search(sentence)
+    if _CONDITION.search(sentence):
+        if _OWNER_DECISION.search(sentence) or (action and _DECISION.search(sentence)):
+            return True
+    pending = _UNCONFIRMED.search(sentence)
+    if pending and (target or pending.end() == len(sentence)):
+        return True
+    # A comma may introduce a separate preference ("no early starts"), or
+    # interrupt a refusal ("do not, under any circumstances, create ...").
+    if not (action and target):
+        return False
+    for clause in re.split(r'\s*[,，]\s*', sentence):
+        refusal = _NEGATIVE.search(clause)
+        if refusal and (refusal.end() == len(clause) or _WRITE_ACTION.search(clause) or _WRITE_OBJECT.search(clause)):
+            return True
+    return False
+
 
 # Exclude only whole clauses with a known non-write reading. Present perfect
 # describes past saves; "don't save", "I don't want" and withheld permission
@@ -85,26 +128,59 @@ _EMPTY_STATE = re.compile(
     rf'(?:我们?)?(?:目前|现在|之前|暂时|从来|一直)?(?:{_ZH_EMPTY}(?:任何)?(?:已)?保?存(?:过|好|的|任何|一[个份趟次])*{_ZH_PLAN}|'
     rf'{_ZH_PLAN}{_ZH_EMPTY}保?存)(?:呢)?')
 
-# Only content constraints fit these complete forms. In particular "don't
-# change my shopping trip" still vetoes the write, regardless of its modifier.
+# Separate the action's direct object from a trip used as context. Changing
+# hotels on a trip is a preference; changing a trip that includes hotels is a write.
 _PACE = r'(?:rushed|tight|packed|busy|hectic|expensive|tiring|long)'
-_TOPIC_ZH = r'(?:(?:太多|很多)?购物类?|商业|夜间|早上|(?:需要)?早起|一大早|赶时间|赶路|(?:太|很|过|非常)?(?:早|晚|累|紧凑|紧|赶|远|多))'
-_CONTENT_ONLY = re.compile(
+_LOAD_ZH = r'(?:走路|步行|爬楼|赶路)'
+_PACE_ZH = r'(?:太|很|过|非常)?(?:早|晚|累|紧凑|紧|满|赶|远|多)'
+_TOPIC_ZH = (rf'(?:(?:太多|很多)?(?:购物类?|{_LOAD_ZH})|{_LOAD_ZH}太多|(?:需要)?走(?:太|很)多路|商业|夜间|早上|(?:需要)?早起|'
+             rf'一大早|赶时间|{_PACE_ZH})')
+_CONTENT_ZH = re.compile(
     r'(?:请)?(?:我们?)?(?:别|不要|不想|不用)(?:(?:给|帮)我|在行程里)?'
-    rf'(?:(?:规划|安排)(?:任何)?{_TOPIC_ZH}的?(?:出行|行程|旅行|点)?|更改酒店|添加购物点|把购物添加到行程里)|'
-    r'no trips? to (?:the )?shopping mall(?: please)?|'
-    r"(?:please )?(?:i |we )?(?:don't|do not) (?:want to )?"
-    rf'(?:(?:plan|want) (?:a |any )?(?:shopping|early morning|{_PACE}) {_TRIP_NOUN}|'
-    rf'add (?:any )?shopping(?: stops)? (?:to|during) (?:my|this|the) {_TRIP_NOUN}|'
-    rf'make (?:my|this|the) {_TRIP_NOUN} too {_PACE}|change (?:hotels|trains)(?: during (?:my|the) trip)?)')
+    rf'(?:(?:规划|安排)(?:任何)?{_TOPIC_ZH}的?(?:出行|行程|旅行|点)?|'
+    rf'(?:把|将){_TRIP_ZH}(?:规划|安排|排)得?{_PACE_ZH}|'
+    r'(?:修改|更改|调整|改变)(?:我的|我们的|原来的)?(?:酒店|预算|节奏)|添加购物点|把购物添加到行程里)')
+_PREFERENCE = re.compile(r"(?:please )?(?:i |we )?(?:don't|do not) (?:want to )?(?P<verb>\w+) (?P<object>.+)")
+_TRIP_CONTEXT = re.compile(rf' (?:on|during|for) (?:my|our|this|the) {_TRIP_NOUN}$')
+_TRAVEL_PARTY = r'(?: for (?:me|us|(?:my|our|the) (?:parents|kids|children|family|group)))?'
+_CONTENT_OBJECT = {
+    'plan': rf'(?:a |any )?(?:shopping|early morning|{_PACE}) {_TRIP_NOUN}|(?:too much|excessive) walking',
+    'add': rf'(?:any )?shopping(?: stops)?(?: to (?:my|this|the) {_TRIP_NOUN})?',
+    'make': rf'(?:it|(?:my|our|this|the) {_TRIP_NOUN}) too {_PACE}{_TRAVEL_PARTY}',
+    'change': r'(?:my |our |the )?(?:hotels?|trains?|budget|pace)',
+    'start': r'(?:too )?(?:early|late)',
+}
+
+
+def _content_constraint(clause):
+    if _CONTENT_ZH.fullmatch(clause) or re.fullmatch(r'no trips? to (?:the )?shopping mall(?: please)?', clause):
+        return True
+    preference = _PREFERENCE.fullmatch(clause)
+    if not preference:
+        return False
+    verb, target = preference.groups()
+    direct = _TRIP_CONTEXT.sub('', target)
+    # "want to" introduces the actual verb. A budget or pace verb may still
+    # introduce a second action, as in "don't rush updating my itinerary".
+    if verb in ('spend', 'exceed', 'walk', 'rush'):
+        if verb == 'rush' and re.fullmatch(rf'(?:through )?(?:my|our|this|the) {_TRIP_NOUN}', direct):
+            return True
+        return not (_WRITE_OBJECT.search(direct) or _WRITE_ACTION.search(target) or _DECISION.search(target)
+                    or _NEGATIVE.search(target) or planning_withdrawn(target))
+    action = {'want': 'plan', 'adjust': 'change', 'modify': 'change'}.get(verb, verb)
+    pattern = _CONTENT_OBJECT.get(action)
+    return pattern is not None and re.fullmatch(pattern, direct) is not None
 
 
 def _exclude_fact_or_preference(match):
-    clause = match[0].strip()
+    clause = re.sub(r'^(?:but |and |但是?|而且)', '', match[0].strip())
     fact = _EMPTY_STATE.fullmatch(clause)
     if fact and (not fact['place'] or fact['place'] == 'china' or known_city_term(fact['place'])):
         return ''
-    return '' if _CONTENT_ONLY.fullmatch(clause) else match[0]
+    # Keep a shared negation attached to both verbs unless the next action
+    # has its own subject. Every part must be a preference to exclude it.
+    parts = re.split(r' (?:and|but) (?=(?:i|we) )', clause)
+    return '' if all(_content_constraint(part) for part in parts) else match[0]
 
 
 def journey_read_only(text):
@@ -113,7 +189,9 @@ def journey_read_only(text):
         return True
     remaining = re.sub(r'[^.,!?;。！？；，\n]+', _exclude_fact_or_preference, text)
     remaining = ' '.join(remaining.split())
-    return bool(_NO_WRITE_ZH.search(remaining) or _NO_WRITE_EN.search(remaining) or planning_withdrawn(remaining))
+    if _NO_WRITE_ZH.search(remaining) or _NO_WRITE_EN.search(remaining) or planning_withdrawn(remaining):
+        return True
+    return any(_holds_write(part.strip()) for part in re.split(r'[.!?。！？;；]', remaining))
 
 
 # The router sends even "plan my homework" to the old chain. Here the request must target a trip,

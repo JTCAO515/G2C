@@ -361,6 +361,20 @@ def main(config, conninfo):
                          '我想去北京旅游。别动我现在的行程。',
                          '我想去北京旅游。请不要动我已有的出行。',
                          '我想去北京旅游。不要帮我建一个去北京的行程。',
+                         '我想去北京旅游。请不要对我目前的行程作任何调整。',
+                         'Plan 3 days in Shanghai. Ask me before creating a trip.',
+                         'I want to visit China. Please ask before creating a journey.',
+                         'Do I need a visa to enter China? Get my permission before creating a trip.',
+                         'I want to visit China. Only create a trip if I confirm.',
+                         '我想去北京旅游。创建出行前请先征得我的同意。',
+                         '请先问我再创建行程。我想去北京旅游。',
+                         '我想去北京旅游。先征求我的同意再更新行程。',
+                         "Plan 3 days in Shanghai. I haven't agreed to creating a new trip.",
+                         'I want to visit China. I have not agreed to a new journey.',
+                         "I want to visit China. Don't treat this as a new trip.",
+                         'Do not, under any circumstances, create a new trip. I want to visit China.',
+                         'Please ask before updating my current trip. What should I see in Beijing?',
+                         '我想去北京旅游。建行程之前要经过我的确认。',
                          'Do I need a visa for China? Read-only please.', '只读。入境中国需要签证吗？',
                          '我要去上海旅游局上班。', '我去北京旅游学院读书。'):
                 chat(text, pending)
@@ -407,6 +421,15 @@ def main(config, conninfo):
         ("I don't have any saved trips. Plan 3 days in Shanghai.",
          "I don't have any saved trips. Plan 3 days in Shanghai. Don't save this one either."),
         ('我还没保存过任何旅行计划。帮我规划上海三日游。', '我还没保存过任何旅行计划。这次也不要保存。帮我规划上海三日游。'),
+        ("I want to visit China. I don't want to spend too much on this trip.",
+         "I want to visit China. I don't want you to change my current trip."),
+        ("Plan a trip to Shanghai. I don't want to change hotels on this trip.",
+         "Plan a trip to Shanghai. I don't want to change my existing trip."),
+        ("Plan a trip to Shanghai. I don't want to rush this trip.",
+         "Plan a trip to Shanghai. I don't want you to update this trip."),
+        ("Plan 3 days in Shanghai. Please don't make the trip too tiring for my parents.",
+         "Plan 3 days in Shanghai. Please don't make a new trip for my parents."),
+        ('帮我规划上海三日游。不要安排太多走路的行程。', '帮我规划上海三日游。不要调整我原来走路太多的行程。'),
     )
     initial = counts()
     with patch.dict(os.environ, {TRIP_ENSURE: '1'}):
