@@ -135,9 +135,9 @@ def main(config, conninfo):
         route = route_intent(request, state, safety_gate(request, state))
         return '\n'.join(m['content'] for m in assemble(request, state, route, ()).messages)
 
-    def edit(n, operations, **versions):
+    def edit(n, operations, *, version=0, **versions):
         result = ops.apply(dict(client_action_id=f'app-clear-{n}', journey_id=journey.journey_id,
-                                trip_id=journey.trip_id, expected_version=0, ops=operations, **versions))
+                                trip_id=journey.trip_id, expected_version=version, ops=operations, **versions))
         assert result.state == 'saved', result
         return result.diff
 
@@ -173,6 +173,48 @@ def main(config, conninfo):
     assert store.read_snapshot().wishes[0].wish_id == kept['item']
     print('PASS removed wishes, cleared event place and removed hotel stay out of the assembled prompt, '
           'including proposals, changes and a failed change read; visible handles keep their numbers')
+
+    hotels = [dict(place=dict(state='unconfirmed', amap_id=None, name_zh=name, name_en=name, name_en_source=None,
+                              coordinate=None, coordinate_role=None, address=None, source=None))
+              for name in ('甲酒店', '乙酒店')]
+    edit(5, [dict(op='create_trip', title='两日游', days=[dict(theme='古城', area='东区'), dict(theme='郊游', area='北区')],
+                  items=[dict(day=1, text='古城门')], lodging=dict(area='东区', recommendations=hotels))])
+    journey = store.ensure()
+    pending = ops.propose(run_id='place', n=1, message_scope='m-read', ops=[dict(op='wish_to_day', wish='w1', day=1)])
+    assert pending.state == 'proposed', pending
+    placement = now()
+    added, moved = edit(6, [dict(op='wish_to_day', wish=kept['item'], day=2)], version=1)
+    assert added['kind'] == 'add_item' and moved['kind'] == 'wish_to_day'
+    updates = changes(alice, placement, 'zh')
+    assert len(updates) == 1 and '新增 第 2 天「乙地遗迹' in updates[0], updates
+    for at in (placement, segment):
+        sent = messages(at)
+        assert '新增 第 2 天「乙地遗迹' in sent and '新增 第 1 天「乙地遗迹' not in sent, sent
+        assert '想去「乙地遗迹' not in sent and 'w1 乙地遗迹' not in sent and 'w2 乙地遗迹' not in sent, sent
+        assert not any(value in sent for value in removed), sent
+    placed_at = now()
+    assert '乙地遗迹' in messages(placed_at)
+    edit(7, [dict(op='remove_item', item=added['item'])], version=2)
+    for at in (placement, placed_at):
+        sent = messages(at)
+        assert '乙地遗迹' not in sent and '古城门' in sent, sent
+    print('PASS only the saved day item survives wish removal; old previews and later deleted items stay hidden')
+
+    start = now()
+    edit(8, [dict(op='wish_add', text='丁地公园')], version=3)
+    proposed = ops.propose(run_id='accept', n=1, message_scope='m-read', ops=[dict(op='wish_to_day', wish='w1', day=2)])
+    assert proposed.state == 'proposed', proposed
+    ref = proposed.proposal_ref
+    confirmation = ops.confirmation(journey.journey_id, ref)
+    saved = ops.accept(dict(client_action_id='app-place-accept', journey_id=journey.journey_id,
+                            proposal_ref=ref, op_ids=None, confirmation=confirmation.confirmation))
+    assert saved.state == 'saved', saved
+    sent = messages(start)
+    assert '你确认了 Lio 的修改：新增 第 2 天「丁地公园' in sent and sent.count('新增 第 2 天「丁地公园') == 1, sent
+    edit(9, [dict(op='replace_item', item=saved.diff[0]['item'], text='新展馆')], version=4)
+    sent = messages(start)
+    assert '丁地公园' not in sent and '新展馆' in sent, sent
+    print('PASS accepted placement appears once; replacement keeps the new name only')
 
 
 if __name__ == '__main__':

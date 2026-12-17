@@ -305,6 +305,8 @@ class _PromptVisibility:
     removed: set
     current: dict
     current_proposals: set
+    visible_placements: set
+    removed_placements: set
 
     @staticmethod
     def fields(then, current):
@@ -321,13 +323,18 @@ class _PromptVisibility:
         return visible
 
     def diff(self, entries, *, proposal_id):
-        # A wish_to_day also generates an add_item with the same op index. Hide both together.
+        # The wish and its paired add_item share an op. Only a saved, still-visible Trip item can survive.
         hidden = {e['op'] for e in entries if e['kind'] in WISH_OPS and e['item'] in self.removed}
         shown = []
         for entry in entries:
-            if entry['op'] in hidden:
-                continue
             kind = entry['kind']
+            if entry['op'] in hidden:
+                if proposal_id is not None or kind != 'add_item' or entry['item'] not in self.visible_placements:
+                    continue
+            if entry.get('item') in self.removed_placements:
+                continue
+            if entry.get('replaced') in self.removed_placements:
+                entry = dict(entry, before=None)
             if kind == 'set_fact':
                 current = self.current.get(entry['item'])
                 if proposal_id is not None:
@@ -694,13 +701,26 @@ class JourneyOps:
         return saved, preview, snapshot.trip.version if snapshot.trip is not None else None
 
     def _visibility(self, cur, journey):
-        cur.execute('SELECT wish_id FROM cj_journey_wish WHERE scope=%s AND journey_id=%s AND removed_at IS NOT NULL',
-                    (self.scope, journey.journey_id))
-        removed = {row[0] for row in cur.fetchall()}
+        cur.execute('SELECT wish_id,removed_action_id FROM cj_journey_wish '
+                    'WHERE scope=%s AND journey_id=%s AND removed_at IS NOT NULL', (self.scope, journey.journey_id))
+        removed = dict(cur.fetchall())
+        # Follow only the actions that removed wishes. The same action can also add unrelated items.
+        placements = set()
+        if removed and journey.trip_id is not None:
+            actions = list(set(removed.values()))
+            cur.execute('SELECT diff FROM cj_trip_ops_basis WHERE scope=%s AND journey_id=%s AND trip_id=%s '
+                        'AND action_id=ANY(%s)', (self.scope, journey.journey_id, journey.trip_id, actions))
+            for raw, in cur:
+                entries = json.loads(bytes(raw))
+                placed = {e['op'] for e in entries if e['kind'] == 'wish_to_day'}
+                placements.update(e['item'] for e in entries if e['kind'] == 'add_item' and e['op'] in placed)
+        trip = self.store.trip_at(cur, journey, None) if placements else None
+        items = {item['id'] for item in json.loads(trip.content)['items']} if trip is not None else set()
         version, fields = self._needs(cur, journey)
         cur.execute('SELECT proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
                     'AND base_needs_version=%s', (self.scope, journey.journey_id, version))
-        return _PromptVisibility(removed, fields, {row[0] for row in cur.fetchall()})
+        return _PromptVisibility(set(removed), fields, {row[0] for row in cur.fetchall()},
+                                 placements & items, placements - items)
 
     def changes_since(self, since):
         return self.store.changes_since(since, visibility=self._visibility)

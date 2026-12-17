@@ -597,7 +597,8 @@ def prompt_lines(snapshot, facts_lines=(), *, visible=None):
             if 'theme' in day:
                 head += f"：{day['theme']}"
             saved.append(head)
-            items = [i for i in document['items'] if i['schedule']['start']['day_index'] == n]
+            items = [i for i in document['items'] if i['schedule']['start']['day_index'] == n
+                     and (visible is None or i['id'] not in visible.removed_placements)]
             if not items:
                 saved.append('- 这天还没有安排')
             for item in items:
