@@ -26,6 +26,8 @@ public struct LioMeProfile: Equatable, Sendable {
     public var needs: [String]
     public var needsOther: String?
     public var updatedAt: Date?
+    /// Local only. An open editor or confirmation cannot submit to a replacement account.
+    fileprivate var editingSession: UUID?
 
     public init(preferredName: String? = nil, birthYearMonth: String? = nil, helpWith: [String] = [],
                 needs: [String] = [], needsOther: String? = nil, updatedAt: Date? = nil) {
@@ -46,6 +48,8 @@ public struct LioMeProfileSource: Sendable {
     let load: @MainActor @Sendable () async throws -> LioMeProfile
     /// Saves the change from what the page showed to what it should show, and returns the profile as the service kept it.
     let save: @MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile
+    /// Saves several changes made together on the edit page; nil where the source cannot, and then `save` is used.
+    var edit: (@MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile)?
 
     public init(load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
                 save: @escaping @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile) {
@@ -86,6 +90,11 @@ public enum LioUnderstandingMemoryState: Equatable, Sendable {
     case failed
     /// `complete` is false while the service has more memories than were read.
     case loaded([LioUnderstandingMemoryItem], complete: Bool)
+
+    /// Without a controller no read confirmed that the account has no memories.
+    @MainActor static func forCard(_ controller: (any LioUnderstandingMemoryControlling)?) -> Self {
+        controller?.state ?? .failed
+    }
 
     public var items: [LioUnderstandingMemoryItem] {
         if case .loaded(let items, _) = self { return items }
@@ -179,6 +188,55 @@ struct LioUnderstandingGroup: Identifiable, Equatable {
     var id: String { kind.rawValue }
 }
 
+/// Whether Lio's answers use what the traveller filled in. One state today; the words come from the state, so #3376
+/// can add others.
+enum LioProfileAnswerUse: Equatable, Sendable {
+    case notUsed
+
+    func note(_ l: LioLanguage) -> String {
+        switch self {
+        case .notUsed:
+            l.text("What you filled in above is only saved in your account. Lio doesn’t use it when answering.",
+                   "上面「你填的」这些只保存在你的账号里，Lio 回答时不会用到。")
+        }
+    }
+}
+
+/// One line of the card (#3375), top to bottom.
+enum LioMeCardItem: Identifiable, Equatable {
+    enum Part: String {
+        case filledIn, remembers
+
+        func titles() -> (en: String, zh: String) {
+            switch self {
+            case .filledIn: ("What you filled in", "你填的")
+            case .remembers: ("What Lio remembers", "Lio 记住的")
+            }
+        }
+    }
+
+    case part(Part)
+    case group(LioUnderstandingGroup.Kind)
+    case row(LioUnderstandingRow)
+    case answerUse(LioProfileAnswerUse)
+    case loading, failed, empty
+
+    /// The service distinguishes canonically equivalent memory IDs by their exact UTF-8 bytes.
+    var id: Data { Data(key.utf8) }
+
+    private var key: String {
+        switch self {
+        case .part(let part): "part.\(part.rawValue)"
+        case .group(let kind): "group.\(kind.rawValue)"
+        case .row(let row): row.id
+        case .answerUse: "answer-use"
+        case .loading: "loading"
+        case .failed: "failed"
+        case .empty: "empty"
+        }
+    }
+}
+
 /// Builds the card from the profile and the saved memories. Pure: nothing is fetched, stored or sent to a model.
 enum LioMeUnderstanding {
     static func groups(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
@@ -216,6 +274,40 @@ enum LioMeUnderstanding {
             (.basics, basics), (.help, help), (.health, health), (.travel, travel), (.preferences, preferences),
         ]
         return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
+    }
+
+    /// What the card shows under its title: the profile's groups with the line that is about them only, then the saved
+    /// memories or why there are none to show.
+    static func card(profile: LioMeProfile?, memory: LioUnderstandingMemoryState,
+                     language: LioLanguage) -> [LioMeCardItem] {
+        var items: [LioMeCardItem] = []
+        let filledIn = groups(profile: profile, memories: [], language: language)
+        if !filledIn.isEmpty {
+            items.append(.part(.filledIn))
+            for group in filledIn {
+                items.append(.group(group.kind))
+                items += group.rows.map(LioMeCardItem.row)
+            }
+            items.append(.answerUse(.notUsed))
+        }
+        items.append(.part(.remembers))
+        let remembered = groups(profile: nil, memories: memory.items, language: language).flatMap(\.rows)
+        items += remembered.map(LioMeCardItem.row)
+        switch memory {
+        case .loading:
+            if remembered.isEmpty { items.append(.loading) }
+        case .failed:
+            items.append(.failed)
+        case .loaded(_, let complete):
+            if remembered.isEmpty { items.append(complete ? .empty : .loading) }
+        }
+        return items
+    }
+
+    /// Whether a profile row draws its delete button: every one, while the profile can be changed. It says nothing
+    /// about saved memories, whose button depends on whether the host can open their deletion.
+    static func showsDeleteButton(_ row: LioUnderstandingRow, editable: Bool) -> Bool {
+        editable && row.field != nil && row.memoryID == nil
     }
 
     /// Removes what one profile row stands for.
@@ -366,6 +458,8 @@ enum LioMeUnderstanding {
     private(set) var profile: LioMeProfile?
     private(set) var saving = false
     private(set) var failed = false
+    private(set) var conflicted = false
+    private var editingSession: UUID?
     /// Set when the service refused the last change because of the birth month.
     private(set) var refusedUnderAge: Int?
     @ObservationIgnored private var source: LioMeProfileSource?
@@ -374,38 +468,70 @@ enum LioMeUnderstanding {
     var editable: Bool { source != nil && profile != nil }
 
     func load(_ source: LioMeProfileSource?) async {
-        if source?.owner != self.source?.owner { profile = nil }
+        if source?.owner != self.source?.owner || source == nil {
+            editingSession = UUID()
+            profile = nil
+            saving = false
+            failed = false
+            conflicted = false
+            refusedUnderAge = nil
+        }
         self.source = source
         revision += 1
-        guard let source else { profile = nil; return }
+        guard let source else { return }
         let started = revision
         do {
             let value = try await source.load()
             guard started == revision, !Task.isCancelled else { return }
-            profile = value
+            publish(value)
         } catch LioProfileFailure.off {
             // The service has the profile switched off: nothing to show or edit.
             if started == revision { profile = nil }
         } catch {}
     }
 
-    /// Applies one change. Nothing changes on screen until the service has answered.
-    @discardableResult func change(_ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
-        guard let source, let current = profile, !saving else { return false }
+    private func publish(_ value: LioMeProfile) {
+        var current = value
+        current.editingSession = editingSession
+        profile = current
+    }
+
+    /// A change of owner invalidates the snapshot even when the first account signs back in.
+    func isCurrent(_ shown: LioMeProfile) -> Bool { shown.editingSession == editingSession }
+
+    /// A confirmation uses the row as it was shown, even if a later refresh finished in the meantime.
+    @discardableResult func change(from shown: LioMeProfile? = nil, _ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
+        guard let source, let original = shown ?? profile else { return false }
+        return await save(from: original, to: edit(original), using: source.save)
+    }
+
+    @discardableResult func saveEdits(from shown: LioMeProfile, to wanted: LioMeProfile) async -> Bool {
+        guard let source else { return false }
+        return await save(from: shown, to: wanted, using: source.edit ?? source.save)
+    }
+
+    private func save(from shown: LioMeProfile, to wanted: LioMeProfile,
+                      using write: @MainActor (LioMeProfile, LioMeProfile) async throws -> LioMeProfile) async -> Bool {
+        guard isCurrent(shown), profile != nil, !saving else { return false }
         saving = true
         failed = false
+        conflicted = false
         refusedUnderAge = nil
         revision += 1
-        let started = revision
-        defer { saving = false }
+        defer { if isCurrent(shown) { saving = false } }
         do {
-            let kept = try await source.save(current, edit(current))
-            guard source.owner == self.source?.owner else { return false }
-            // A read that began while this was on its way may hold what was just changed.
-            if started != revision { revision += 1 }
-            profile = kept
+            let kept = try await write(shown, wanted)
+            guard isCurrent(shown) else { return false }
+            revision += 1
+            publish(kept)
             return true
         } catch {
+            guard isCurrent(shown) else { return false }
+            if let conflict = error as? LioMeProfileConflict {
+                revision += 1
+                publish(conflict.current)
+                conflicted = true
+            }
             if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
             if case LioProfileFailure.off = error { profile = nil }
             failed = true

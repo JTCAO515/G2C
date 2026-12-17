@@ -121,3 +121,58 @@ def test_saved_texts_come_from_the_messages_the_answer_is_given():
     assert proof.saved_texts(messages(json.dumps(dict(items=[dict(text='I like museums')])))) == ('I like museums',)
     assert proof.saved_texts([dict(role='user', content='hi')]) == ()
     assert proof.saved_texts(messages('{broken')) is None
+
+
+@pytest.mark.parametrize('status', ['not_granted', 'unavailable', None])
+def test_missing_evidence_never_reads_denied_items_or_asserts_a_save(monkeypatch, status):
+    class Denied:
+        def __bool__(self):
+            pytest.fail('denied items consulted')
+
+    for key in ('CJ_LIO_MEMORY_GUARD', 'CJ_LIO_MEMORY_STATUS', 'CJ_LIO_MEMORY_SAVE_PROOF'):
+        monkeypatch.setenv(key, 'on')
+    for text in ('Your museum preference is recorded.', '博物馆偏好已记录。', 'I can see your saved preferences.',
+                 '我已读取你的偏好。', 'Your preference for museums has been saved.'):
+        effect = proof.unproved_effect(text, status, Denied())
+        assert effect == proof.EFFECT + '0'
+        assert text not in proof.without_unproved(text, effect, not text.isascii())
+    for text in ('I cannot read your preferences.', 'Memory is not turned on.', '你还未开启记忆。',
+                 'Your trip is saved.', 'Your booking is saved on the airline site.', '我读不到你的偏好。',
+                 'Your museum preference is not saved.', 'Have you saved my preference?'):
+        assert proof.unproved_effect(text, status, Denied()) is None
+    monkeypatch.setenv('CJ_LIO_MEMORY_GUARD', 'off')
+    assert proof.unproved_effect('博物馆偏好已记录。', status, Denied()) is None
+
+
+def test_readback_uses_the_answer_evidence_only(monkeypatch):
+    for key in ('CJ_LIO_MEMORY_GUARD', 'CJ_LIO_MEMORY_STATUS', 'CJ_LIO_MEMORY_SAVE_PROOF'):
+        monkeypatch.setenv(key, 'on')
+    for text in ('Your museum preference is recorded.', 'I can see your saved museum preference.'):
+        assert proof.unproved_effect(text, 'saved', BOTH) is None
+        assert proof.unproved_effect(text, 'saved', HOTEL) == proof.EFFECT + '0'
+        assert proof.unproved_effect(text, 'saved', None) == proof.EFFECT + '0'
+    for text in ('They wrote “Your museum preference is recorded.”', '原话是「博物馆偏好已记录。」'):
+        effect = proof.unproved_effect(text, 'not_granted', None)
+        assert proof.without_unproved(text, effect, False) == text
+    reply = '博物馆偏好已记录。'
+    effect = proof.unproved_effect(reply, 'not_granted', None)
+    assert proof.without_unproved(reply, effect, True, question='Translate: Your museum preference is recorded.') == reply
+
+
+def test_only_one_genuine_item_can_support_the_named_preference():
+    assert proof.unproved('Your quiet museum preference is saved.', ('I prefer quiet hotels', 'I like museums')) == [0]
+    assert proof.unproved('Your quiet museum preference is saved.', ('I like quiet museums',)) == []
+    assert proof.unproved('已将喜欢安静的博物馆添加到你的偏好中。', ('我喜欢安静的酒店', '我喜欢博物馆')) == [0]
+
+
+def test_an_explicit_negative_preference_is_not_a_denial_of_saving():
+    assert proof.unproved('不吃辣的偏好已保存。', ()) == [0]
+    assert proof.unproved('不吃辣的偏好还没有保存。', ()) == []
+    assert proof.unproved('不吃辣的偏好已保存。', ('我不吃辣',)) == []
+
+
+def test_readback_checks_the_target_after_preference_and_not_only_a_prefix():
+    read = 'I can see your saved preference for museums.'
+    assert proof.unproved(read, HOTEL) == [0]
+    assert proof.unproved(read, BOTH) == []
+    assert proof.unproved('Your train preference is saved.', ('I enjoy training',)) == [0]

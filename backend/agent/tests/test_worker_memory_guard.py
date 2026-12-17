@@ -109,6 +109,86 @@ def test_on_the_answer_loses_health_items_and_the_label_follows():
     assert used == [dict(item_ids=['mem-0', 'mem-2'], total=2)]
 
 
+def test_on_reaction_descriptions_do_not_reach_the_answer_or_the_used_label():
+    ordinary = ('I like museums and archives', '我喜欢花生酱')
+    run = Run((*ordinary, 'Peanuts cause anaphylaxis.', '吃花生会起疹子。',
+               'I get hives from shrimp', 'Anaphylactic shock from nuts', '吃虾会起荨麻疹'))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == list(ordinary)
+    assert used == [dict(item_ids=['mem-0', 'mem-1'], total=2)]
+
+
+def test_mixed_script_and_plural_reactions_are_filtered_before_the_model_and_extraction():
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    reactions = ('吃花生需要EpiPen', '吃虾会起hives', 'I carry two EpiPens for peanuts',
+                 'I get a rash from peanuts', '花生会让我休克', '牛奶会引起RASHES')
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=Run(reactions))
+    assert memory_texts(inputs) == [] and used == []
+    assert not any(turn_may_be_stored(text) for text in reactions)
+    assert turn_may_be_stored('Our hotel is near the archives and trash bins')
+
+
+@pytest.mark.parametrize('reaction', (
+    '吃花生后我的嘴唇会肿起来', 'My throat swells when I eat shrimp',
+    '吃虾后喉咙有点肿', 'My lips are swelling after peanuts', 'Shrimp gives me a swollen tongue',
+))
+def test_swelling_is_private_but_ordinary_food_and_ocean_swells_are_kept(reaction):
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    ordinary = ('我喜欢花生酱', 'I like watching ocean swells')
+    run = Run((ordinary[0], reaction, ordinary[1]))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == list(ordinary)
+    assert used == [dict(item_ids=['mem-0', 'mem-2'], total=2)]
+    assert 'health' in private_categories(reaction)
+    assert not turn_may_be_stored(reaction)
+    assert all(turn_may_be_stored(text) for text in ordinary)
+
+
+@pytest.mark.parametrize('reaction', (
+    'My throat starts to swell after shrimp', 'I get swelling of the lips after peanuts',
+    'My lips got swollen after eating peanuts', 'My throat is very swollen after shrimp',
+    '吃虾后我的喉嚨會腫起來', '吃虾后喉咙会很快开始肿',
+    '吃蝦後嘴脣會慢慢腫起來', 'My tongue suddenly swelled up', 'Swelling around my mouth after nuts',
+    'After eating shrimp I had throat-swelling', 'I get rashes even with rash guards',
+    'My lips begin to swell', 'I get hives near bee hives', 'I get a rash under my rash guard',
+))
+def test_reaction_word_order_and_travel_phrases_in_both_chains(reaction):
+    from cj_api.lio_harness_host import answer_memory
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    run = Run(('I like museums', reaction))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == ['I like museums']
+    assert used == [dict(item_ids=['mem-0'], total=1)]
+    worker = RunWorker(scope='scope', messages=Messages('推荐酒店', TICKETS), runs=Service(MemoryRepository(), lambda _: True),
+                       provider=None, tools=Recording(), drafts=Drafts(), memory=Memory(run))
+    worker.memory_run = run
+    messages, status = answer_memory(worker, Binding('scope', 'chat', 'g', 'm', 'r', 1), '推荐酒店')
+    assert status == 'given' and memory_texts(messages) == ['I like museums']
+    assert 'health' in private_categories(reaction)
+    assert not turn_may_be_stored(reaction)
+
+
+@pytest.mark.parametrize('ordinary', (
+    'I like rash guards for surfing', 'I love seeing bee hives', 'I travel with a rash guard',
+    'I enjoy visiting bee hives', 'I prefer a rash-guard', 'I love watching ocean swells',
+    'I collect photos of bee-hives', 'I like surfing in a RASH GUARD',
+))
+def test_travel_terms_are_not_skin_reactions(ordinary):
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=Run((ordinary,)))
+    assert memory_texts(inputs) == [ordinary]
+    assert used == [dict(item_ids=['mem-0'], total=1)]
+    assert 'health' not in private_categories(ordinary)
+    assert turn_may_be_stored(ordinary)
+
+
 def test_on_a_withdrawn_account_gets_no_memory_and_no_label():
     env = {'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}
     for lio_memory in (Consent(False), Consent(None), None):

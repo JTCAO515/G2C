@@ -23,6 +23,9 @@ CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
 # #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
 # off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
 LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
+# #2644: the turn reads the traveler's journey (trip, trip facts, what changed since the stretch began) into section 4 and
+# the updates (cj_api.lio_harness_trip). Read only. Off, no journey table is read and the turn is what it was.
+TRIP_READ = 'CJ_LIO_HARNESS_TRIP_READ'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -63,6 +66,10 @@ def effort_enabled(*, environ=None):
 
 def currency_enabled(*, environ=None):
     return _on(CURRENCY, environ)
+
+
+def trip_read_enabled(*, environ=None):
+    return _on(TRIP_READ, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

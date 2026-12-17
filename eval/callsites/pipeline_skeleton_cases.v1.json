@@ -1,0 +1,406 @@
+{
+ "version": 1,
+ "about": "#2650 row 9 (skeleton). Synthetic: 10 cities x 4 shapes, zh and en, 1-5 days, three paces, light first/last day.",
+ "cases": [
+  {
+   "id": "sk-01-1",
+   "locale": "zh",
+   "city": "上海",
+   "days": 1,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排上海1天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-01-2",
+   "locale": "en",
+   "city": "Shanghai",
+   "days": 4,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": true,
+   "text": "Plan 4 days in Shanghai for me, a packed pace."
+  },
+  {
+   "id": "sk-01-3",
+   "locale": "zh",
+   "city": "上海",
+   "days": 5,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": true,
+   "text": "帮我排上海5天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-01-4",
+   "locale": "en",
+   "city": "Shanghai",
+   "days": 4,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 4 days in Shanghai for me, a moderate pace."
+  },
+  {
+   "id": "sk-02-1",
+   "locale": "zh",
+   "city": "北京",
+   "days": 2,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": false,
+   "text": "帮我排北京2天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-02-2",
+   "locale": "en",
+   "city": "Beijing",
+   "days": 2,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 2 days in Beijing for me, a packed pace."
+  },
+  {
+   "id": "sk-02-3",
+   "locale": "zh",
+   "city": "北京",
+   "days": 2,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": true,
+   "text": "帮我排北京2天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-02-4",
+   "locale": "en",
+   "city": "Beijing",
+   "days": 1,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 1 day in Beijing for me, a moderate pace."
+  },
+  {
+   "id": "sk-03-1",
+   "locale": "zh",
+   "city": "成都",
+   "days": 3,
+   "pace": "moderate",
+   "light_first": true,
+   "light_last": true,
+   "text": "帮我排成都3天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-03-2",
+   "locale": "en",
+   "city": "Chengdu",
+   "days": 3,
+   "pace": "relaxed",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 3 days in Chengdu for me, a relaxed pace."
+  },
+  {
+   "id": "sk-03-3",
+   "locale": "zh",
+   "city": "成都",
+   "days": 3,
+   "pace": "packed",
+   "light_first": true,
+   "light_last": false,
+   "text": "帮我排成都3天的行程，排满一点。"
+  },
+  {
+   "id": "sk-03-4",
+   "locale": "en",
+   "city": "Chengdu",
+   "days": 2,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": false,
+   "text": "Plan 2 days in Chengdu for me, a relaxed pace."
+  },
+  {
+   "id": "sk-04-1",
+   "locale": "zh",
+   "city": "西安",
+   "days": 4,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": true,
+   "text": "帮我排西安4天的行程，排满一点。"
+  },
+  {
+   "id": "sk-04-2",
+   "locale": "en",
+   "city": "Xi’an",
+   "days": 5,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": true,
+   "text": "Plan 5 days in Xi’an for me, a relaxed pace."
+  },
+  {
+   "id": "sk-04-3",
+   "locale": "zh",
+   "city": "西安",
+   "days": 4,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排西安4天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-04-4",
+   "locale": "en",
+   "city": "Xi’an",
+   "days": 3,
+   "pace": "moderate",
+   "light_first": true,
+   "light_last": true,
+   "text": "Plan 3 days in Xi’an for me, a moderate pace."
+  },
+  {
+   "id": "sk-05-1",
+   "locale": "zh",
+   "city": "杭州",
+   "days": 2,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排杭州2天的行程，排满一点。"
+  },
+  {
+   "id": "sk-05-2",
+   "locale": "en",
+   "city": "Hangzhou",
+   "days": 2,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": true,
+   "text": "Plan 2 days in Hangzhou for me, a moderate pace."
+  },
+  {
+   "id": "sk-05-3",
+   "locale": "zh",
+   "city": "杭州",
+   "days": 1,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排杭州1天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-05-4",
+   "locale": "en",
+   "city": "Hangzhou",
+   "days": 4,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": true,
+   "text": "Plan 4 days in Hangzhou for me, a packed pace."
+  },
+  {
+   "id": "sk-06-1",
+   "locale": "zh",
+   "city": "广州",
+   "days": 3,
+   "pace": "relaxed",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排广州3天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-06-2",
+   "locale": "en",
+   "city": "Guangzhou",
+   "days": 3,
+   "pace": "packed",
+   "light_first": true,
+   "light_last": false,
+   "text": "Plan 3 days in Guangzhou for me, a packed pace."
+  },
+  {
+   "id": "sk-06-3",
+   "locale": "zh",
+   "city": "广州",
+   "days": 2,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": false,
+   "text": "帮我排广州2天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-06-4",
+   "locale": "en",
+   "city": "Guangzhou",
+   "days": 2,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 2 days in Guangzhou for me, a packed pace."
+  },
+  {
+   "id": "sk-07-1",
+   "locale": "zh",
+   "city": "重庆",
+   "days": 5,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": true,
+   "text": "帮我排重庆5天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-07-2",
+   "locale": "en",
+   "city": "Chongqing",
+   "days": 4,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 4 days in Chongqing for me, a moderate pace."
+  },
+  {
+   "id": "sk-07-3",
+   "locale": "zh",
+   "city": "重庆",
+   "days": 3,
+   "pace": "moderate",
+   "light_first": true,
+   "light_last": true,
+   "text": "帮我排重庆3天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-07-4",
+   "locale": "en",
+   "city": "Chongqing",
+   "days": 3,
+   "pace": "relaxed",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 3 days in Chongqing for me, a relaxed pace."
+  },
+  {
+   "id": "sk-08-1",
+   "locale": "zh",
+   "city": "苏州",
+   "days": 2,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": true,
+   "text": "帮我排苏州2天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-08-2",
+   "locale": "en",
+   "city": "Suzhou",
+   "days": 1,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "Plan 1 day in Suzhou for me, a moderate pace."
+  },
+  {
+   "id": "sk-08-3",
+   "locale": "zh",
+   "city": "苏州",
+   "days": 4,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": true,
+   "text": "帮我排苏州4天的行程，排满一点。"
+  },
+  {
+   "id": "sk-08-4",
+   "locale": "en",
+   "city": "Suzhou",
+   "days": 5,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": true,
+   "text": "Plan 5 days in Suzhou for me, a relaxed pace."
+  },
+  {
+   "id": "sk-09-1",
+   "locale": "zh",
+   "city": "南京",
+   "days": 3,
+   "pace": "packed",
+   "light_first": true,
+   "light_last": false,
+   "text": "帮我排南京3天的行程，排满一点。"
+  },
+  {
+   "id": "sk-09-2",
+   "locale": "en",
+   "city": "Nanjing",
+   "days": 2,
+   "pace": "relaxed",
+   "light_first": true,
+   "light_last": false,
+   "text": "Plan 2 days in Nanjing for me, a relaxed pace."
+  },
+  {
+   "id": "sk-09-3",
+   "locale": "zh",
+   "city": "南京",
+   "days": 2,
+   "pace": "packed",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排南京2天的行程，排满一点。"
+  },
+  {
+   "id": "sk-09-4",
+   "locale": "en",
+   "city": "Nanjing",
+   "days": 2,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": true,
+   "text": "Plan 2 days in Nanjing for me, a moderate pace."
+  },
+  {
+   "id": "sk-10-1",
+   "locale": "zh",
+   "city": "武汉",
+   "days": 4,
+   "pace": "moderate",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排武汉4天的行程，节奏适中。"
+  },
+  {
+   "id": "sk-10-2",
+   "locale": "en",
+   "city": "Wuhan",
+   "days": 3,
+   "pace": "moderate",
+   "light_first": true,
+   "light_last": true,
+   "text": "Plan 3 days in Wuhan for me, a moderate pace."
+  },
+  {
+   "id": "sk-10-3",
+   "locale": "zh",
+   "city": "武汉",
+   "days": 3,
+   "pace": "relaxed",
+   "light_first": false,
+   "light_last": false,
+   "text": "帮我排武汉3天的行程，轻松一点。"
+  },
+  {
+   "id": "sk-10-4",
+   "locale": "en",
+   "city": "Wuhan",
+   "days": 3,
+   "pace": "packed",
+   "light_first": true,
+   "light_last": false,
+   "text": "Plan 3 days in Wuhan for me, a packed pace."
+  }
+ ]
+}

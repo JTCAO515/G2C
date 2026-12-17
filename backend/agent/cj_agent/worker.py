@@ -224,7 +224,6 @@ class RunWorker:
         self.memory_run = None
         self.memory_given = None
         self.lio_memory_status = None
-        self.lio_memory_saved_texts = None
         self.message_context=message_context
         self._publication_check=None
         self.edit_publisher=edit_publisher
@@ -512,11 +511,25 @@ class RunWorker:
         from cj_message.lio_plan_memory import answer_guarded, guarded
         if answer:
             messages, self.memory_given, self.lio_memory_status = answer_guarded(self, binding, self.memory_run.messages(text))
-            from cj_message.lio_memory_save_proof import enabled as save_proof_enabled, saved_texts
-            self.lio_memory_saved_texts = saved_texts(messages) if save_proof_enabled() else None
             return messages
         messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
         return messages
+
+    def _record_save_proof(self, binding, state, evidence):
+        # Only the ordinary answer path sets evidence. The visible but unsettled answer uses the same snapshot.
+        if evidence is None or not state.text.strip():
+            return state
+        from cj_message.lio_memory_save_proof import unproved_effect
+        try:
+            record = unproved_effect(state.text, *evidence)
+            if record is not None:
+                state = self._event(binding, state, 'effect_committed', record)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_SAVE_PROOF_UNAVAILABLE run_id=%s error=%s',
+                                                    binding.run_id, type(error).__name__)
+        return state
 
     def _draft(self, binding, state, text, original):
         """Provider draft failures preserve the answer; accounting uncertainty stops RUN as unknown."""
@@ -775,12 +788,13 @@ class RunWorker:
                 if command['creation_intent']!='none':
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
+        # #2852: what the answer is told about reminders this message said are off; it does not depend on memory.
+        self.lio_muted_reminders = getattr(original, 'muted_reminder_kinds', ())
         if self.memory is not None:
             self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
                                else self.memory.capture(binding))
             self.memory_given = None
             self.lio_memory_status = None
-            self.lio_memory_saved_texts = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:
@@ -802,6 +816,7 @@ class RunWorker:
         buffer = ''
         fact_urls = None
         safety_lead = ''
+        save_evidence = None
         phase='answer_preparation'
         try:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
@@ -847,11 +862,22 @@ class RunWorker:
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
                       else self._memory_messages(binding, text, answer=True))
+            # RuntimeRun supplies the guarded data first and the traveler turn last.
+            guarded_slot = inputs[0] if self.lio_memory_status == 'saved' and len(inputs) > 1 else None
             if self.message_context is not None:
                 inputs=self.message_context.answer_messages(binding,inputs)
             message_refs=()
             if locale is not None and self.lio_planning is not None:
                 inputs,message_refs=self.lio_planning.readonly_answer_context(binding,inputs)
+            if locale is not None:
+                from cj_message.lio_memory_save_proof import enabled as proof_enabled, saved_texts
+                if proof_enabled():
+                    # Only the guard's memory slot can be evidence. Never parse a user turn or history
+                    # as saved data, even when it starts with the memory prefix.
+                    texts = None
+                    if guarded_slot is not None and any(message is guarded_slot for message in inputs):
+                        texts = saved_texts([guarded_slot])
+                    save_evidence = self.lio_memory_status, texts
             if locale is None:
                 chunks = self._stream(binding, inputs) if self.tools is None else self.tools.answer(self, binding, inputs)
             elif self.tools is None:
@@ -975,19 +1001,7 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if state.text.strip() and locale is not None and self.memory_run is not None:
-                # #2626 Part 2: which "X is saved" sentences no saved item of this RUN supports; positions only. Off unless
-                # CJ_LIO_MEMORY_SAVE_PROOF=on; a failure never touches the answer.
-                try:
-                    from cj_message.lio_memory_save_proof import unproved_effect
-                    record = unproved_effect(state.text, getattr(self, 'lio_memory_status', None),
-                                             getattr(self, 'lio_memory_saved_texts', None))
-                    if record is not None:
-                        state = self._event(binding, state, 'effect_committed', record)
-                except _NEVER_SWALLOWED:
-                    raise
-                except Exception as error:
-                    logging.getLogger('cj_usage.audit').info('LIO_MEMORY_SAVE_PROOF_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            state = self._record_save_proof(binding, state, save_evidence)
             if state.text.strip() and self.memory_run is not None:
                 # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
                 # later answer context withholds only replies that may repeat a stopped item. Off unless
@@ -1090,6 +1104,7 @@ class RunWorker:
                 suffix = complete_answer[len(state.text):]
                 if suffix:
                     state = self._event(binding, state, 'text_delta', suffix)
+                state = self._record_save_proof(binding, state, save_evidence)
                 state = self._event(binding, state, 'effect_committed', UNSETTLED_VISIBLE_ANSWER)
             # The visible reply grants no prior-plan authority to future RUNs.
             state = self._stop_event(binding, state, 'unknown', answer)
