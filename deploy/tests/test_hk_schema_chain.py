@@ -193,7 +193,45 @@ def test_check_rollback_71_reads_the_rows_0071_down_refuses():
                       'superseded_by_sha256 IS NOT NULL'):
         assert condition in down and condition in retained['cj_memory_item[new format]'], condition
     assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
-    assert set(demo_schema.ROLLBACK_RETAINED) == {71}
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 74, 75, 76}
+
+
+@pytest.mark.parametrize('version,columns', [
+    (74, [('cj_message_receipt', 'lio_muted_reminder_kinds')]),
+    (75, [('cj_traveler_profile', 'avatar_id'), ('cj_traveler_profile', 'updated_at')]),
+    (76, [('cj_memory_scope', 'memory_updated_at'), ('cj_memory_item', 'me_changed_at')]),
+])
+def test_check_rollback_reads_each_retained_column(version, columns):
+    from unittest.mock import Mock
+
+    retained = dict(demo_schema.ROLLBACK_RETAINED[version])
+    assert list(retained) == [f'{table}[{column}]' for table, column in columns]
+    assert demo_schema.rollback_tables(version) == ()
+    assert schema_chain.chain_versions(version) == [version]
+    [migration] = [m for m in demo_schema.migrate.load() if m['version'] == version]
+    down = (ROOT / migration['down']).read_text()
+    for table, column in columns:
+        query = retained[f'{table}[{column}]']
+        if (table, column) == ('cj_traveler_profile', 'updated_at'):
+            assert 'WHERE avatar_id IS NOT NULL OR updated_at IS NULL' in down
+            assert 'ALTER COLUMN updated_at SET NOT NULL' in down
+            predicate = 'FROM public.cj_traveler_profile WHERE updated_at IS NULL'
+        else:
+            predicate = f'FROM public.{table} WHERE {column} IS NOT NULL'
+            assert predicate in down
+        assert query.startswith(f'SELECT count(*) {predicate} HAVING ')
+        assert f"row_security_active('public.{table}')" in query
+        assert "current_setting('transaction_isolation')" in query
+        db = Mock()
+        db.execute.side_effect = lambda sql: Mock(fetchone=lambda: (int(sql == query),))
+        with pytest.raises(ValueError, match=f'rollback{version}_tables_hold_rows'):
+            demo_schema.rollback_step_rows(db, version)
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,)
+    assert demo_schema.rollback_step_rows(db, version) == {version: dict.fromkeys(retained, 0)}
+    db.execute.return_value.fetchone.return_value = None
+    with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+        demo_schema.rollback_step_rows(db, version)
 
 
 def test_the_71_chain_forces_no_gated_role(monkeypatch):

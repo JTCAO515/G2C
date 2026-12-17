@@ -240,6 +240,15 @@ def rollback_tables(target):
     return tables
 
 
+def _retained_column(table, column, *, missing=False):
+    """Fixed migration predicates only. A filtered or stale view cannot prove a safe rollback."""
+    predicate = 'IS NULL' if missing else 'IS NOT NULL'
+    return (f'{table}[{column}]',
+            f"SELECT count(*) FROM public.{table} WHERE {column} {predicate}"
+            f" HAVING NOT row_security_active('public.{table}')"
+            " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
+
+
 # Rows a down keeps refusing that live in tables it does not drop: the same conditions as the down's own guard, read
 # first so the runbook stops before anything runs. 0071 (#3278) refuses new-format memory rows and card origins; its
 # dropped tables (including cj_memory_erasure_pre0071, the copy of the manifests at up time) are counted as usual.
@@ -250,6 +259,11 @@ ROLLBACK_RETAINED={
          " OR reviewed_at IS NOT NULL OR state_changed_at IS NOT NULL OR superseded_by_sha256 IS NOT NULL"),
         ('cj_memory_history_origin[card]',
          "SELECT count(*) FROM public.cj_memory_history_origin WHERE origin_kind<>'job'")),
+    74:(_retained_column('cj_message_receipt', 'lio_muted_reminder_kinds'),),
+    75:(_retained_column('cj_traveler_profile', 'avatar_id'),
+        _retained_column('cj_traveler_profile', 'updated_at', missing=True)),
+    76:(_retained_column('cj_memory_scope', 'memory_updated_at'),
+        _retained_column('cj_memory_item', 'me_changed_at')),
 }
 
 
@@ -258,7 +272,11 @@ def rollback_rows(db,target):
     (ROLLBACK_RETAINED); nonzero forbids its down."""
     counts={name:db.execute(sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))).fetchone()[0]
             for name in rollback_tables(target)}
-    counts.update((name,db.execute(query).fetchone()[0]) for name,query in ROLLBACK_RETAINED.get(target,()))
+    for name,query in ROLLBACK_RETAINED.get(target,()):
+        row=db.execute(query).fetchone()
+        if row is None:
+            raise ValueError(f'rollback{target}_requires_full_visibility_and_fresh_snapshot')
+        counts[name]=row[0]
     if any(counts.values()):raise ValueError(f'rollback{target}_tables_hold_rows: stop and ask JT')
     return counts
 
