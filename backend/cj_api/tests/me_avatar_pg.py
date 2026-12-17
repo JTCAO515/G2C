@@ -95,7 +95,7 @@ def main(config, conninfo):
     assert count('cj_message_scope', alice) == 0 and count('cj_traveler_profile', alice) == 0
     print('PASS never picked: null; a read or a removal creates no row')
 
-    for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'dragon',
+    for value in ('panda', 'monkey', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'dragon',
                   'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow', 'teapot'):
         assert (put(ALICE, value).json(), get(ALICE).json()) == (wire(value), wire(value))
     assert count('cj_traveler_profile', alice) == 1
@@ -114,8 +114,8 @@ def main(config, conninfo):
 
     assert put(ALICE, 'koi').status_code == 200
     assert get(BOB).json() == wire(None)
-    assert put(BOB, 'lion').status_code == 200
-    assert (get(ALICE).json(), get(BOB).json()) == (wire('koi'), wire('lion'))
+    assert put(BOB, 'monkey').status_code == 200
+    assert (get(ALICE).json(), get(BOB).json()) == (wire('koi'), wire('monkey'))
     assert http.get(PATH).status_code == 401
     assert http.put(PATH, content=body('panda'), headers=octets).status_code == 401
     assert http.get(PATH, headers={'Authorization': 'Bearer nobody'}).status_code == 403

@@ -17,7 +17,7 @@
 
 两条成功时都返回 200 与 `{"version":"ME-AVATAR.1","avatar_id":<值>}`，响应一律 `Cache-Control: no-store`。读取不创建任何行。
 
-`avatar_id` 只能是 `panda`、`lion`、`koi`、`crane`、`lantern`、`xiaolongbao`、`train`、`teapot`、`dragon`、`rabbit`、`cat`、`yak`、`tiger`、`deer`、`camel`、`swallow` 之一，或 `null`（没有头像）。`PUT` 带 `null` 即去掉。客户端遇到自己不认识的值按没有头像显示。
+`avatar_id` 只能是 `panda`、`monkey`、`koi`、`crane`、`lantern`、`xiaolongbao`、`train`、`teapot`、`dragon`、`rabbit`、`cat`、`yak`、`tiger`、`deer`、`camel`、`swallow` 之一，或 `null`（没有头像）。`PUT` 带 `null` 即去掉。客户端遇到自己不认识的值按没有头像显示。
 
 鉴权与 `/v4/me/profile` 相同：账号只从令牌取。不接受 query string。
 

@@ -15,7 +15,7 @@ def body(value='koi', **extra):
 
 class Request(unittest.TestCase):
     def test_each_preset_and_null_are_accepted(self):
-        for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot',
+        for value in ('panda', 'monkey', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot',
                       'dragon', 'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow', None):
             with self.subTest(value=value):
                 self.assertEqual(profile.parse_avatar_request(body(value)), value)
@@ -24,7 +24,7 @@ class Request(unittest.TestCase):
         for raw in (b'', b'null', b'[]', b'{}', b'not json', b'\xff', body(''), body('Panda'), body(' koi'), body('phoenix'),
                     body('https://example.invalid/me.png'), body(3), body(['koi']), body(scope='local:someone'),
                     b'{"version":"ME-AVATAR.1"}', b'{"avatar_id":"koi"}',
-                    b'{"version":"ME-AVATAR.1","avatar_id":"koi","avatar_id":"lion"}',
+                    b'{"version":"ME-AVATAR.1","avatar_id":"koi","avatar_id":"monkey"}',
                     body().replace(b'ME-AVATAR.1', b'ME-AVATAR.2')):
             with self.subTest(raw=raw[:80]), self.assertRaises(profile.Invalid):
                 profile.parse_avatar_request(raw)
