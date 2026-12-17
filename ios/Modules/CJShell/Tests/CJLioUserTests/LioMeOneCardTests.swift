@@ -92,4 +92,48 @@ import Testing
         let all = ids(profile, .loaded([memory("a"), memory("b")], complete: true))
         #expect(Set(all).count == all.count)
     }
+
+    @Test func failedReadsAndEmptyResultsKeepTheSectionsIndependent() async {
+        let model = LioMeProfileModel()
+        await model.load(.init(load: { throw LioProfileFailure.unavailable }, save: { $0 }))
+        #expect(!model.editable)
+        #expect(ids(model.profile, .loaded([memory("a")], complete: true)) == ["part.remembers", "memory.a"])
+        #expect(ids(model.profile, .failed) == ["part.remembers", "failed"])
+        await model.load(.init(load: { LioMeProfile() }, save: { $0 }))
+        #expect(model.editable)
+        #expect(ids(model.profile, .loaded([], complete: true)) == ["part.remembers", "empty"])
+        #expect(ids(profile, .failed).suffix(3) == ["answer-use", "part.remembers", "failed"])
+    }
+
+    @Test func cardEditorsStayReadOnlyDuringSave() async {
+        let model = LioMeProfileModel()
+        await model.load(.init(load: { .init(preferredName: "A") }, save: { wanted in
+            #expect(LioMeCardActions.editingDisabled(profile: model, clearing: false))
+            return wanted
+        }))
+        #expect(await model.change { _ in .init(preferredName: "B") })
+        #expect(!LioMeCardActions.editingDisabled(profile: model, clearing: false))
+        #expect(LioMeCardActions.editingDisabled(profile: model, clearing: true))
+    }
+
+    @Test(arguments: ["edit", "rename", "delete", "memory"])
+    func memoryRequestWaitsForDismissalAndOpensTheLatestTargetOnce(_ sheet: String) throws {
+        let router = LioRouter(tab: .me, toolsShown: true)
+        func take(_ active: String?, afterEditing: Bool = false) -> LioRouter.MemoryRequest? {
+            LioMeCardActions.takeMemoryRequest(from: router, afterEditing: afterEditing,
+                                                editingProfile: active == "edit", renaming: active == "rename",
+                                                deleting: active == "delete", showingMemory: active == "memory")
+        }
+        router.openMemory(itemID: "mem-1")
+        #expect(take(sheet) == nil)
+        #expect(router.memoryRequest?.itemID == "mem-1")
+        router.openMemory(itemID: "mem-2")
+        let latest = try #require(router.memoryRequest)
+        #expect(take(sheet) == nil)
+        #expect(take(nil, afterEditing: sheet == "edit") == latest)
+        #expect(router.memoryRequest == nil)
+        #expect(take(nil) == nil)
+        let list = try #require(take(nil, afterEditing: true))
+        #expect(list.itemID == nil)
+    }
 }
