@@ -87,6 +87,11 @@ public enum LioUnderstandingMemoryState: Equatable, Sendable {
     /// `complete` is false while the service has more memories than were read.
     case loaded([LioUnderstandingMemoryItem], complete: Bool)
 
+    /// Without a controller no read confirmed that the account has no memories.
+    @MainActor static func forCard(_ controller: (any LioUnderstandingMemoryControlling)?) -> Self {
+        controller?.state ?? .failed
+    }
+
     public var items: [LioUnderstandingMemoryItem] {
         if case .loaded(let items, _) = self { return items }
         return []
@@ -179,6 +184,55 @@ struct LioUnderstandingGroup: Identifiable, Equatable {
     var id: String { kind.rawValue }
 }
 
+/// Whether Lio's answers use what the traveller filled in. One state today; the words come from the state, so #3376
+/// can add others.
+enum LioProfileAnswerUse: Equatable, Sendable {
+    case notUsed
+
+    func note(_ l: LioLanguage) -> String {
+        switch self {
+        case .notUsed:
+            l.text("What you filled in above is only saved in your account. Lio doesn’t use it when answering.",
+                   "上面「你填的」这些只保存在你的账号里，Lio 回答时不会用到。")
+        }
+    }
+}
+
+/// One line of the card (#3375), top to bottom.
+enum LioMeCardItem: Identifiable, Equatable {
+    enum Part: String {
+        case filledIn, remembers
+
+        func titles() -> (en: String, zh: String) {
+            switch self {
+            case .filledIn: ("What you filled in", "你填的")
+            case .remembers: ("What Lio remembers", "Lio 记住的")
+            }
+        }
+    }
+
+    case part(Part)
+    case group(LioUnderstandingGroup.Kind)
+    case row(LioUnderstandingRow)
+    case answerUse(LioProfileAnswerUse)
+    case loading, failed, empty
+
+    /// The service distinguishes canonically equivalent memory IDs by their exact UTF-8 bytes.
+    var id: Data { Data(key.utf8) }
+
+    private var key: String {
+        switch self {
+        case .part(let part): "part.\(part.rawValue)"
+        case .group(let kind): "group.\(kind.rawValue)"
+        case .row(let row): row.id
+        case .answerUse: "answer-use"
+        case .loading: "loading"
+        case .failed: "failed"
+        case .empty: "empty"
+        }
+    }
+}
+
 /// Builds the card from the profile and the saved memories. Pure: nothing is fetched, stored or sent to a model.
 enum LioMeUnderstanding {
     static func groups(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
@@ -218,8 +272,36 @@ enum LioMeUnderstanding {
         return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
     }
 
-    /// Whether a row draws its own delete button: every profile row, while the profile can be changed. Saved memories
-    /// are deleted on their own page's terms and draw none here.
+    /// What the card shows under its title: the profile's groups with the line that is about them only, then the saved
+    /// memories or why there are none to show.
+    static func card(profile: LioMeProfile?, memory: LioUnderstandingMemoryState,
+                     language: LioLanguage) -> [LioMeCardItem] {
+        var items: [LioMeCardItem] = []
+        let filledIn = groups(profile: profile, memories: [], language: language)
+        if !filledIn.isEmpty {
+            items.append(.part(.filledIn))
+            for group in filledIn {
+                items.append(.group(group.kind))
+                items += group.rows.map(LioMeCardItem.row)
+            }
+            items.append(.answerUse(.notUsed))
+        }
+        items.append(.part(.remembers))
+        let remembered = groups(profile: nil, memories: memory.items, language: language).flatMap(\.rows)
+        items += remembered.map(LioMeCardItem.row)
+        switch memory {
+        case .loading:
+            if remembered.isEmpty { items.append(.loading) }
+        case .failed:
+            items.append(.failed)
+        case .loaded(_, let complete):
+            if remembered.isEmpty { items.append(complete ? .empty : .loading) }
+        }
+        return items
+    }
+
+    /// Whether a profile row draws its delete button: every one, while the profile can be changed. It says nothing
+    /// about saved memories, whose button depends on whether the host can open their deletion.
     static func showsDeleteButton(_ row: LioUnderstandingRow, editable: Bool) -> Bool {
         editable && row.field != nil && row.memoryID == nil
     }
