@@ -37,6 +37,15 @@ import Testing
         #expect(calls == 0)
     }
 
+    @Test func confirmedDeletionFollowedByUnreadableListNeedsOnlyARead() async {
+        var attempted: [String] = []
+        let result = await LioUnderstandingClearLoop.run(remaining: {
+            attempted.isEmpty ? ["last"] : nil
+        }, delete: { id in attempted.append(id); return true })
+        #expect(attempted == ["last"])
+        #expect(result == .awaitingList)
+    }
+
     @Test func aDeletedMemoryThatIsListedAgainIsNotSentTwice() async {
         var attempted: [String] = []
         let result = await LioUnderstandingClearLoop.run(remaining: { ["a"] }, delete: { id in attempted.append(id); return true })

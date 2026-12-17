@@ -26,7 +26,8 @@ enum LioConsentCopy {
     static func turnOn(_ l: LioLanguage) -> String { l.text("Turn on", "开启") }
 
     /// Shown where an AI feature is stopped.
-    static func aiOff(_ l: LioLanguage) -> String {
-        l.text("AI processing is off. You can turn it back on under Me → Privacy.", "已关闭 AI 处理，可在「我的」→「隐私」里重新开启。")
+    static func aiOff(_ l: LioLanguage, paths: LioPrivacyPaths? = nil) -> String {
+        let path = paths?.privacy(l) ?? l.text("Me → Privacy", "「我的」→「隐私」")
+        return l.text("AI processing is off. You can turn it back on under \(path).", "已关闭 AI 处理，可在\(path)里重新开启。")
     }
 }
