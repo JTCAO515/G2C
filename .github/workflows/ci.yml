@@ -112,7 +112,7 @@ jobs:
           for source in /etc/apt/sources.list.d/*.{list,sources}; do
             [[ -f "$source" ]] || continue
             if grep -Eq '^[[:space:]]*(deb[[:space:]]+.*|URIs:[[:space:]]+)https://packages[.]microsoft[.]com/ubuntu/[0-9.]+/prod/?([[:space:]]|$)' "$source" &&
-               [[ $(grep -Eo 'https?://' "$source" | wc -l) -eq 1 ]]; then
+               [[ $(grep -Eo '[[:alpha:]][[:alnum:]+.-]*:/' "$source" | wc -l) -eq 1 ]]; then
               sudo mv -- "$source" "$source.disabled"
             fi
           done
