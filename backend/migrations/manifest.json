@@ -602,6 +602,14 @@
       "sha256": "7d8a7aff6491e7dd5ad6b1b55cad0cb3ccf716225117d5689637dd2cc184f9c3",
       "down": "backend/migrations/down/0075_traveler_avatar.down.sql",
       "down_sha256": "1461ad8a00e61903711c197c56f84a5c883ea7a74efe29f65b9821e848b1aaab"
+    },
+    {
+      "version": 76,
+      "name": "me_memory_updates",
+      "file": "backend/migrations/0076_me_memory_updates.sql",
+      "sha256": "4b3c278e10930c1702ea58155136ae27aacfa18c33ec04bbc888a5dc3214ed43",
+      "down": "backend/migrations/down/0076_me_memory_updates.down.sql",
+      "down_sha256": "1bbe4ef2222fe0f70db0b9b38386143b214e751949ac97d40bbd0328022a5d25"
     }
   ]
 }
