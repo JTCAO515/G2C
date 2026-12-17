@@ -84,7 +84,17 @@ class QuotedDay(unittest.TestCase):
                 ('帮我规划上海行程，包括苏州一日游、杭州一日游及无锡一日游。', '一日游'),
                 ('帮我规划上海行程，预算一天五百元，一天吃两顿饭。', '一天'),
                 ('帮我规划上海行程，明天去天津，预算一天五百元。', '一天'),
-                ('帮我规划上海行程，去日月光广场，预算一天五百元。', '一天')):
+                ('帮我规划上海行程，去日月光广场，预算一天五百元。', '一天'),
+                ('帮我规划上海行程，哪一天去外滩好？预算一天五百元。', '一天'),
+                ('帮我规划上海行程，哪一天去外滩好？', '哪一天'),
+                ('Plan a trip to Shanghai. Which day is best for museums?', 'Which day'),
+                ('帮我规划上海行程，一天吃两顿饭。哪一天去博物馆好？', '一天'),
+                ('Plan a trip to Shanghai on USD 100 a day. Which day is best for museums?', 'a day'),
+                ('Plan a trip to Shanghai with two meals a day. What day is best for museums?', 'day'),
+                ('Plan a trip to Shanghai with a day trip to Suzhou.', 'a day'),
+                ('Plan Shanghai with a one-day trip to Suzhou.', 'one-day'),
+                ('Plan a trip to Shanghai with a day trip to Suzhou and a day trip to Hangzhou.', 'a day'),
+                ('Plan a trip to Shanghai with two meals a day and a day trip to Suzhou.', 'a day')):
             for source in (quote, text):
                 for root in (0, None):
                     with self.subTest(text=text, source=source, root=root):
@@ -108,7 +118,12 @@ class QuotedDay(unittest.TestCase):
                 ('帮我规划上海一日游，预算五百元/天。', '一日'),
                 ('Plan a trip to Shanghai on 500 RMB/day. A day is all I have.', 'A day'),
                 ('Plan a day in Shanghai on USD 100 a day with two meals a day.', 'a day'),
-                ('Plan a one-day trip to Shanghai including a day trip to Suzhou.', 'day')):
+                ('Plan a one-day trip to Shanghai including a day trip to Suzhou.', 'day'),
+                ('Help me plan a day trip to Shanghai.', 'a day'),
+                ('Plan a day in Shanghai with two meals a day. Which day is best?', 'a day'),
+                ('Plan a one-day itinerary for Shanghai. Which day is best?', 'day'),
+                ('帮我规划上海一天，哪一天去外滩好？', '一天'),
+                ('帮我规划上海行程，只玩一天就好，哪一天去外滩好？预算一天五百元。', '一天')):
             for source in (quote, text):
                 for root in (0, None):
                     with self.subTest(text=text, source=source, root=root):
@@ -119,6 +134,37 @@ class QuotedDay(unittest.TestCase):
                         self.assertIn('外滩' if '上海' in text else 'The Bund', reply)
                         if root is None:
                             self.assertEqual(state['authority'], 'none')
+
+    def test_with_can_introduce_the_requested_day_trip_without_creating_a_new_root(self):
+        for text, quote in (
+                ('Help me with a day trip to Shanghai.', 'a day'),
+                ('Can you help me with a day trip to Shanghai?', 'a day'),
+                ('Help me with a one-day trip to Shanghai.', 'one-day'),
+                ('Please help me with a full day trip to Shanghai.', 'a full day'),
+                ('For this trip can you help me with a day trip to Shanghai?', 'a day'),
+                ('Help me with a day trip to Shanghai on USD 100 a day.', 'a day'),
+                ('Help me with a day trip to Shanghai with two meals a day. Which day is best?', 'a day')):
+            for source in (quote, text):
+                with self.subTest(text=text, source=source):
+                    planned, reply, lookups = self.ask(text, source)
+                    self.assertEqual((planned['status'], planned['authority'], len(lookups)), ('plan_preview', 'plan', 1))
+                    self.assertEqual(planned['authority_source_message_ids'], ['national-message'])
+                    self.assertEqual(planned['facts']['duration_days'],
+                                     dict(value=1, sources=[dict(message_id='national-message', quote=source)]))
+                    self.assertIn('The Bund', reply)
+                    consult, _, lookups = self.ask(text, source, root=None)
+                    self.assertEqual((consult['status'], consult['authority'], lookups), ('consult', 'none', []))
+                    self.assertNotIn('authority_source_message_ids', consult)
+
+    def test_a_separate_trip_before_with_keeps_the_outing_out_of_the_total(self):
+        for text in ('Help me with a trip to Shanghai with a day trip to Suzhou.',
+                     'Help me with my Shanghai itinerary with a day trip to Suzhou.'):
+            for source in ('a day', text):
+                for root in (0, None):
+                    with self.subTest(text=text, source=source, root=root):
+                        state, _, lookups = self.ask(text, source, root=root)
+                        self.assertEqual((state['status'], state['authority'], lookups), ('consult', 'none', []))
+                        self.assertNotIn('duration_days', state['facts'])
 
     def test_a_duration_does_not_promote_a_consultation_to_a_planning_request(self):
         text = 'A day is all I have. Plan Shanghai on 500 RMB/day.'

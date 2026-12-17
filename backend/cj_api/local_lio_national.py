@@ -183,9 +183,10 @@ _NON_DURATION_DAY=re.compile(
     r'(?:\b(?:yuan|rmb|cny|usd|eur|gbp|dollars?|meals?|times?|stops?|visits?|once|twice)'
     rf'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*){_PER_DAY}'
     r'|(?:元|块|顿|餐|次)\s*[/／]\s*[天日]'
-    rf'|\b(?:including|include|with)\s+{_EN_OUTING}'
+    rf'|\b(?:including|include|(?P<link>with|and))\s+{_EN_OUTING}'
     rf'(?:(?:\s+to\s+[\w -]{{1,40}}?)?(?:,\s*|\s+and\s+){_EN_OUTING})*'
     r'|其中(?:的)?\s*(?:一|1)天'
+    r'|哪(?:一|1)?[天日]|\b(?:which|what)\s+day\b'
     rf'|(?:包含|包括|加上){_ZH_OUTING}(?:(?:和|及|以及|、|还有){_ZH_OUTING})*'
     r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*(?:吃|用餐|花|预算|[¥￥$])?\s*'
     r'[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
@@ -199,13 +200,23 @@ _CALENDAR_DAY=re.compile(
     r'|\ba day in (?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
 
 
-def _unit_or_outing(text,quote):
-    # Filter only known non-length spans. A locator has no offsets: if the same
-    # words also name a separate day, keep the already validated quote.
-    def blank(match):return ' '*len(match[0])
-    remaining,count=_NON_DURATION_DAY.subn(blank,text)
-    if not count:return False
-    remaining=_CALENDAR_DAY.sub(blank,remaining)
+def _non_duration_quote(text,quote,city):
+    # "Help me with a day trip" names the requested trip itself. A neutral
+    # connector needs an independent trip on its left in the same clause.
+    def mask(match):
+        if match['link']:
+            before=text[:match.start()].rstrip(' ,，')
+            clause=re.split(r'[.!?,;。！？；，\n]',before)[-1].strip()
+            trip=re.search(r'\b(?:trip|itinerary|tour|visit|stay|vacation|journey)'
+                           r'(?:\s+(?:to|in|around)\s+([^,;.!?]+))?$',clause,re.I)
+            named_trip=trip and (not trip[1] or city is not None and trip[1].casefold()==city['query'].casefold())
+            if not named_trip and not (city is not None and readonly_plan_requested(clause,city)):
+                return match[0]
+        return ' '*len(match[0])
+    remaining=_NON_DURATION_DAY.sub(mask,text)
+    if remaining==text:return False
+    remaining=_CALENDAR_DAY.sub(lambda match:' '*len(match[0]),remaining)
+    # No offsets: preserve a repeated quote if it also names a separate length.
     affected=False
     for source in re.finditer(re.escape(quote),text):
         start,end=source.span()
@@ -670,7 +681,7 @@ class NationalLioPlanning:
         # Withhold only after parse_flow validated and rebound the original sources.
         # Neither the execution nor the read-only projection may use a daily unit.
         non_duration=read_only.duration_days==1 and all(
-            _unit_or_outing(turns[ref['source_index']].text,ref['quote'])
+            _non_duration_quote(turns[ref['source_index']].text,ref['quote'],read_only.city)
             for ref in read_only.sources['duration_days'])
         if non_duration:
             read_only.duration_days=None
