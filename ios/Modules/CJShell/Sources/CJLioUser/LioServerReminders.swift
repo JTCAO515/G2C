@@ -99,15 +99,23 @@ struct LioReminderCardChoices {
         Set((defaults.dictionary(forKey: key)?[field] as? [String]) ?? [])
     }
 
-    private func write(remind: Set<String>, dismissed: Set<String>) {
-        if remind.isEmpty, dismissed.isEmpty { defaults.removeObject(forKey: key); return }
-        defaults.set(["remind": remind.sorted(), "dismissed": dismissed.sorted()], forKey: key)
+    private func write(remind: Set<String>, dismissed: Set<String>, revoked: Set<String>? = nil) {
+        let revoked = revoked ?? self.revoked
+        if remind.isEmpty, dismissed.isEmpty, revoked.isEmpty { defaults.removeObject(forKey: key); return }
+        var stored = ["remind": remind.sorted(), "dismissed": dismissed.sorted()]
+        if !revoked.isEmpty { stored["revoked"] = revoked.sorted() }
+        defaults.set(stored, forKey: key)
     }
 
     var remind: Set<String> { read("remind") }
     var dismissed: Set<String> { read("dismissed") }
+    /// Taps withdrawn by turning closed days off, until the traveler taps again. The removal of their notifications
+    /// runs later, and the process may end first.
+    var revoked: Set<String> { read("revoked") }
 
-    func chooseReminder(_ dedupeKey: String) { write(remind: remind.union([dedupeKey]), dismissed: dismissed) }
+    func chooseReminder(_ dedupeKey: String) {
+        write(remind: remind.union([dedupeKey]), dismissed: dismissed, revoked: revoked.subtracting([dedupeKey]))
+    }
     func dismiss(_ dedupeKey: String) { write(remind: remind, dismissed: dismissed.union([dedupeKey])) }
 
     /// A later server response can offer the card again, but cannot authorize a new notification.
@@ -115,7 +123,7 @@ struct LioReminderCardChoices {
         let chosen = remind
         let kept = chosen.filter { !$0.hasPrefix(LioReminderKind.closedDay.key + ":") }
         guard kept.count != chosen.count else { return }
-        write(remind: kept, dismissed: dismissed)
+        write(remind: kept, dismissed: dismissed, revoked: revoked.union(chosen.subtracting(kept)))
     }
 
     /// Drops the keys of days before `today` (`yyyy-MM-dd`, the third part of a `dedupe_key`).
@@ -124,7 +132,7 @@ struct LioReminderCardChoices {
             let parts = key.split(separator: ":", omittingEmptySubsequences: false)
             return parts.count >= 3 && String(parts[2]) >= today
         }
-        write(remind: remind.filter(current), dismissed: dismissed.filter(current))
+        write(remind: remind.filter(current), dismissed: dismissed.filter(current), revoked: revoked.filter(current))
     }
 
     func clear() { defaults.removeObject(forKey: key) }

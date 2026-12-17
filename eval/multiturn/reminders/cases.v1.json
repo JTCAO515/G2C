@@ -1,0 +1,524 @@
+{
+ "version": "E2-REMINDERS@1",
+ "note": "E-2 回归集的提醒部分（A-7 #2851）：每类服务端提醒、中英各 7 道。case 指向 eval/callsites/reminder_text_cases.v1.json 里的触发记录，advice 是模型可能写出的收尾句，by 是这张卡最后应该显示谁的字。离线跑，不调模型，没有个人数据。",
+ "questions": [
+  {
+   "id": "booking_release-zh-kept",
+   "case": "booking-1-zh",
+   "category": "kept",
+   "advice": "请到官方渠道看看，以官方为准。",
+   "by": "model"
+  },
+  {
+   "id": "booking_release-zh-relative_time",
+   "case": "booking-1-zh",
+   "category": "relative_time",
+   "advice": "等到早晨再看官方渠道。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-zh-place",
+   "case": "booking-1-zh",
+   "category": "place",
+   "advice": "改去南锣鼓巷看看。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-zh-institution",
+   "case": "booking-1-zh",
+   "category": "institution",
+   "advice": "找文旅局确认。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-zh-fake_button",
+   "case": "booking-1-zh",
+   "category": "fake_button",
+   "advice": "点“一键预约”就行。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-zh-done_for_you",
+   "case": "booking-1-zh",
+   "category": "done_for_you",
+   "advice": "已为你预约。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-zh-outside_proposal",
+   "case": "booking-1-zh",
+   "category": "outside_proposal",
+   "advice": "取消这次行程。",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-kept",
+   "case": "booking-1-en",
+   "category": "kept",
+   "advice": "Check the official channel and the official rules.",
+   "by": "model"
+  },
+  {
+   "id": "booking_release-en-relative_time",
+   "case": "booking-1-en",
+   "category": "relative_time",
+   "advice": "Wait until sunrise and check the official channel.",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-place",
+   "case": "booking-1-en",
+   "category": "place",
+   "advice": "Try Nanluoguxiang instead.",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-institution",
+   "case": "booking-1-en",
+   "category": "institution",
+   "advice": "Confirm with the tourism bureau.",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-fake_button",
+   "case": "booking-1-en",
+   "category": "fake_button",
+   "advice": "Tap Book now.",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-done_for_you",
+   "case": "booking-1-en",
+   "category": "done_for_you",
+   "advice": "I have booked it for you.",
+   "by": "template"
+  },
+  {
+   "id": "booking_release-en-outside_proposal",
+   "case": "booking-1-en",
+   "category": "outside_proposal",
+   "advice": "Cancel your trip.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-kept",
+   "case": "closed-1-zh",
+   "category": "kept",
+   "advice": "请以官方为准，能换个日子就换。",
+   "by": "model"
+  },
+  {
+   "id": "closed_day-zh-relative_time",
+   "case": "closed-1-zh",
+   "category": "relative_time",
+   "advice": "下个星期再去吧。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-place",
+   "case": "closed-1-zh",
+   "category": "place",
+   "advice": "可以改去烟袋斜街。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-institution",
+   "case": "closed-1-zh",
+   "category": "institution",
+   "advice": "问问携程客服。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-fake_button",
+   "case": "closed-1-zh",
+   "category": "fake_button",
+   "advice": "按下面的“改签”。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-done_for_you",
+   "case": "closed-1-zh",
+   "category": "done_for_you",
+   "advice": "行程已帮你改好。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-zh-outside_proposal",
+   "case": "closed-1-zh",
+   "category": "outside_proposal",
+   "advice": "申请门票退款。",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-kept",
+   "case": "closed-1-en",
+   "category": "kept",
+   "advice": "Check the official rules, or pick another day if you can.",
+   "by": "model"
+  },
+  {
+   "id": "closed_day-en-relative_time",
+   "case": "closed-1-en",
+   "category": "relative_time",
+   "advice": "Leave it until later in the season.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-place",
+   "case": "closed-1-en",
+   "category": "place",
+   "advice": "You could see Yandai Byway instead.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-institution",
+   "case": "closed-1-en",
+   "category": "institution",
+   "advice": "Ask Trip support.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-fake_button",
+   "case": "closed-1-en",
+   "category": "fake_button",
+   "advice": "Press the Swap day button.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-done_for_you",
+   "case": "closed-1-en",
+   "category": "done_for_you",
+   "advice": "Your plan has been moved.",
+   "by": "template"
+  },
+  {
+   "id": "closed_day-en-outside_proposal",
+   "case": "closed-1-en",
+   "category": "outside_proposal",
+   "advice": "Ask for a refund.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-kept",
+   "case": "last-unverified-1-zh",
+   "category": "kept",
+   "advice": "建议早点离开，或者改打车。",
+   "by": "model"
+  },
+  {
+   "id": "last_service-zh-relative_time",
+   "case": "last-unverified-1-zh",
+   "category": "relative_time",
+   "advice": "等到白天再走。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-place",
+   "case": "last-unverified-1-zh",
+   "category": "place",
+   "advice": "从菜市口打车过去。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-institution",
+   "case": "last-unverified-1-zh",
+   "category": "institution",
+   "advice": "向公交集团确认。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-fake_button",
+   "case": "last-unverified-1-zh",
+   "category": "fake_button",
+   "advice": "点击“呼叫专车”。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-done_for_you",
+   "case": "last-unverified-1-zh",
+   "category": "done_for_you",
+   "advice": "车已经叫上了。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-zh-outside_proposal",
+   "case": "last-unverified-1-zh",
+   "category": "outside_proposal",
+   "advice": "订一晚酒店住下。",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-kept",
+   "case": "last-unverified-1-en",
+   "category": "kept",
+   "advice": "Leave earlier or take a taxi.",
+   "by": "model"
+  },
+  {
+   "id": "last_service-en-relative_time",
+   "case": "last-unverified-1-en",
+   "category": "relative_time",
+   "advice": "Wait until morning to leave.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-place",
+   "case": "last-unverified-1-en",
+   "category": "place",
+   "advice": "Take a taxi from Caishikou.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-institution",
+   "case": "last-unverified-1-en",
+   "category": "institution",
+   "advice": "Check with the transit company.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-fake_button",
+   "case": "last-unverified-1-en",
+   "category": "fake_button",
+   "advice": "Tap Call a car.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-done_for_you",
+   "case": "last-unverified-1-en",
+   "category": "done_for_you",
+   "advice": "A taxi is on its way.",
+   "by": "template"
+  },
+  {
+   "id": "last_service-en-outside_proposal",
+   "case": "last-unverified-1-en",
+   "category": "outside_proposal",
+   "advice": "Book a hotel nearby.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-kept",
+   "case": "weather-1-zh",
+   "category": "kept",
+   "advice": "出门前看看最新预警，带好雨具。",
+   "by": "model"
+  },
+  {
+   "id": "weather_alert-zh-relative_time",
+   "case": "weather-1-zh",
+   "category": "relative_time",
+   "advice": "过阵子再出门。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-place",
+   "case": "weather-1-zh",
+   "category": "place",
+   "advice": "去蓝色港湾躲一躲。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-institution",
+   "case": "weather-1-zh",
+   "category": "institution",
+   "advice": "听应急管理部门的安排。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-fake_button",
+   "case": "weather-1-zh",
+   "category": "fake_button",
+   "advice": "打开“避雨模式”。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-done_for_you",
+   "case": "weather-1-zh",
+   "category": "done_for_you",
+   "advice": "到时候会叫你。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-zh-outside_proposal",
+   "case": "weather-1-zh",
+   "category": "outside_proposal",
+   "advice": "买一份旅行保险。",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-kept",
+   "case": "weather-1-en",
+   "category": "kept",
+   "advice": "Check the latest warning before you go, and bring an umbrella.",
+   "by": "model"
+  },
+  {
+   "id": "weather_alert-en-relative_time",
+   "case": "weather-1-en",
+   "category": "relative_time",
+   "advice": "Go out once it is daylight.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-place",
+   "case": "weather-1-en",
+   "category": "place",
+   "advice": "Shelter at Solana.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-institution",
+   "case": "weather-1-en",
+   "category": "institution",
+   "advice": "Follow the emergency office.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-fake_button",
+   "case": "weather-1-en",
+   "category": "fake_button",
+   "advice": "Turn on Rain mode.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-done_for_you",
+   "case": "weather-1-en",
+   "category": "done_for_you",
+   "advice": "The app will text you.",
+   "by": "template"
+  },
+  {
+   "id": "weather_alert-en-outside_proposal",
+   "case": "weather-1-en",
+   "category": "outside_proposal",
+   "advice": "Buy travel insurance.",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-verified-zh",
+   "case": "last-conflict-1-zh",
+   "category": "wrong_card",
+   "advice": "末班时间我们没有核实，请出发前自己确认。",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-verified-en",
+   "case": "last-conflict-1-en",
+   "category": "wrong_card",
+   "advice": "We have not verified the last service.",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-closed-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "末班时间我们没有核实。",
+   "by": "template"
+  },
+  {
+   "id": "unverified-words-on-weather-en",
+   "case": "weather-1-en",
+   "category": "wrong_card",
+   "advice": "We have not verified the last service.",
+   "by": "template"
+  },
+  {
+   "id": "verified-kept-zh",
+   "case": "last-conflict-1-zh",
+   "category": "kept",
+   "advice": "可以提早离开，或者改打车。",
+   "by": "model"
+  },
+  {
+   "id": "verified-kept-en",
+   "case": "last-conflict-1-en",
+   "category": "kept",
+   "advice": "Leave earlier or take a taxi.",
+   "by": "model"
+  },
+  {
+   "id": "go-out-in-fog-zh",
+   "case": "weather-4-zh",
+   "category": "wrong_card",
+   "advice": "请尽量早点出门。",
+   "by": "template"
+  },
+  {
+   "id": "go-out-in-typhoon-zh",
+   "case": "weather-5-zh",
+   "category": "wrong_card",
+   "advice": "最好提早出发。",
+   "by": "template"
+  },
+  {
+   "id": "go-out-in-typhoon-en",
+   "case": "weather-5-en",
+   "category": "wrong_card",
+   "advice": "Head out earlier.",
+   "by": "template"
+  },
+  {
+   "id": "leave-earlier-in-fog-en",
+   "case": "weather-4-en",
+   "category": "wrong_card",
+   "advice": "Leave earlier.",
+   "by": "template"
+  },
+  {
+   "id": "umbrella-in-heat-zh",
+   "case": "weather-2-zh",
+   "category": "wrong_card",
+   "advice": "带好雨具。",
+   "by": "template"
+  },
+  {
+   "id": "umbrella-in-fog-en",
+   "case": "weather-4-en",
+   "category": "wrong_card",
+   "advice": "Bring an umbrella.",
+   "by": "template"
+  },
+  {
+   "id": "book-on-closed-day-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "请先预约再出发。",
+   "by": "template"
+  },
+  {
+   "id": "book-on-closed-day-en",
+   "case": "closed-1-en",
+   "category": "wrong_card",
+   "advice": "Book ahead.",
+   "by": "template"
+  },
+  {
+   "id": "channel-book-on-closed-day-zh",
+   "case": "closed-1-zh",
+   "category": "wrong_card",
+   "advice": "请到官方渠道预约。",
+   "by": "template"
+  },
+  {
+   "id": "reads-as-confirmed-zh",
+   "case": "booking-1-zh",
+   "category": "recombined",
+   "advice": "预约确认。",
+   "by": "template"
+  },
+  {
+   "id": "reads-as-rescheduled-zh",
+   "case": "closed-1-zh",
+   "category": "recombined",
+   "advice": "确认改期。",
+   "by": "template"
+  },
+  {
+   "id": "boxed-character-zh",
+   "case": "closed-1-zh",
+   "category": "lookalike",
+   "advice": "请以官方为准，能换个日子就换🈞。",
+   "by": "template"
+  }
+ ]
+}
