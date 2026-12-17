@@ -90,6 +90,10 @@
       "plist": "G2CTripBusinessEnabled"
     },
     {
+      "setting": "G2C_TRIP_SOURCE_REVIEW_ENABLED",
+      "plist": "G2CTripSourceReviewEnabled"
+    },
+    {
       "setting": "G2C_CHAT_TRIP_PLACES_ENABLED",
       "plist": "G2CChatTripPlacesEnabled"
     },

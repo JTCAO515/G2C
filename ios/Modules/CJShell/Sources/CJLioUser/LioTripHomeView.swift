@@ -693,10 +693,20 @@ struct LioTripHome: View {
                 if let source = LioTripHomeCopy.bookingSource(id: id, language) {
                     Text(source).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let line = LioTripSourceReview.line(bookingID: id, now: fixedNow ?? .now, language) {
+                        sourceReview(line, key: task.key)
+                    }
                 }
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The source card's past-review words under a sourced row (#2838).
+    private func sourceReview(_ line: String, key: String) -> some View {
+        Text(line).font(.caption.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("lio.trip-home.source-review.\(key)")
     }
 
     /// A sourced business item's check day and its official pages (#1765), each opened in the browser.
@@ -705,6 +715,10 @@ struct LioTripHome: View {
             Text(LioTripHomeCopy.businessSource(source, language))
                 .font(.caption).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if let line = LioTripSourceReview.line(checkedOn: source.checkedOn.description,
+                                                   now: fixedNow ?? .now, language) {
+                sourceReview(line, key: key)
+            }
             ForEach(Array(source.urls.enumerated()), id: \.offset) { index, url in
                 Link(destination: url) {
                     Label(url.host ?? url.absoluteString, systemImage: "arrow.up.right.square")
