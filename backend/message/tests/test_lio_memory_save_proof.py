@@ -176,3 +176,92 @@ def test_readback_checks_the_target_after_preference_and_not_only_a_prefix():
     assert proof.unproved(read, HOTEL) == [0]
     assert proof.unproved(read, BOTH) == []
     assert proof.unproved('Your train preference is saved.', ('I enjoy training',)) == [0]
+
+
+@pytest.mark.parametrize('text', [
+    'Your park preference is now saved, and I will suggest a park.',
+    'Your park preference is now saved and I will suggest a park.',
+    'Your park preference is saved and will guide recommendations.',
+    'Your park preference is saved — I will plan around it.',
+    'Your hotel preference is saved and your park preference is also saved.',
+    '酒店偏好已保存，公园偏好也已保存。',
+    'If you tap Remember your hotel preference is saved; your park preference is saved.',
+    '博物馆偏好已保存，我以后会按这个推荐。',
+    'Your hotel preference is now saved, and your park preference is now saved.',
+    'Your hotel preference is saved and your park preference is recorded.',
+    'Your hotel preference is saved; your park preference is saved.',
+    '酒店偏好已保存，博物馆偏好已保存。',
+    '酒店偏好已保存，而且博物馆偏好已保存。',
+    'Your hotel preference is saved, but your park preference is saved too.',
+    'Your hotel preference is not saved, but your park preference is saved.',
+    'Your hotel preference is saved, 博物馆偏好已保存。',
+])
+def test_check_each_clause_but_record_the_original_sentence_once(text):
+    assert proof.unproved('OK. ' + text + ' Next.', (*HOTEL, *ZH_HOTEL)) == [1]
+
+
+@pytest.mark.parametrize('text', [
+    'Your hotel preference is saved, and your museum preference is saved.',
+    'Your hotel preference is saved, and your park preference is not saved.',
+    'Your hotel preference is saved, and I will suggest a hotel.',
+    '酒店偏好已保存，我以后会按这个推荐。',
+    'If you tap Remember, your park preference is saved.',
+    'Once you confirm, your park preference is saved.',
+    'Your park preference is saved, if you tap Remember.',
+    '如果你点击记住，公园偏好就会保存。',
+    '如果点击记住，公园偏好已保存。',
+])
+def test_supported_and_qualified_clauses_are_not_claims_about_another_item(text):
+    assert proof.unproved(text, (*BOTH, *ZH_HOTEL)) == []
+
+
+@pytest.mark.parametrize('positive,negative,yes,no', [
+    ('已将喜欢博物馆添加到你的偏好中。', '已将不喜欢博物馆添加到你的偏好中。', '我喜欢博物馆', '我不喜欢博物馆'),
+    ('吃辣的偏好已保存。', '不吃辣的偏好已保存。', '我吃辣', '我不吃辣'),
+    ('Your preference for museums is saved.', 'Your preference for avoiding museums is saved.',
+     'I like museums', 'I avoid museums'),
+    ('Your museum preference is saved.', "Your preference for not visiting museums is saved.",
+     'I enjoy museums', 'I do not visit museums'),
+])
+def test_negative_and_positive_preferences_do_not_prove_each_other(positive, negative, yes, no):
+    for text, same, opposite in ((positive, yes, no), (negative, no, yes)):
+        assert proof.unproved(text, (same,)) == []
+        assert proof.unproved(text, (opposite,)) == [0]
+        assert proof.unproved(text, ()) == [0]
+
+
+@pytest.mark.parametrize('text', [
+    'I can see your preferences list is empty.',
+    'I can see your saved preference list is empty.',
+    '我看到你的偏好列表是空的。',
+    '我看到你的已保存的偏好列表为空。',
+])
+def test_only_confirmed_empty_can_support_an_empty_list(monkeypatch, text):
+    for key in ('CJ_LIO_MEMORY_SAVE_PROOF', 'CJ_LIO_MEMORY_STATUS', 'CJ_LIO_MEMORY_GUARD'):
+        monkeypatch.setenv(key, 'on')
+    assert proof.unproved_effect(text, 'empty', None) is None
+    for status in ('saved', 'unavailable', 'not_granted', None):
+        assert proof.unproved_effect(text, status, HOTEL) == proof.EFFECT + '0'
+    assert proof.unproved_effect('I can see your preferences list is empty, but your park preference is saved.',
+                                 'empty', ()) == proof.EFFECT + '0'
+    monkeypatch.setenv('CJ_LIO_MEMORY_SAVE_PROOF', 'off')
+    assert proof.unproved_effect(text, 'saved', HOTEL) is None
+
+
+def test_a_negative_about_another_topic_does_not_reverse_the_matching_preference():
+    stored = ('I like museums, but I avoid crowded parks.', '我喜欢酒店，但不喜欢博物馆。')
+    assert proof.unproved('Your museum preference is saved.', stored) == []
+    assert proof.unproved('已将喜欢酒店添加到你的偏好中。', stored) == []
+    assert proof.unproved('Your preference for parks is saved.', stored) == [0]
+    assert proof.unproved('已将喜欢博物馆添加到你的偏好中。', stored) == [0]
+
+
+def test_multiple_claims_keep_original_effect_position_and_internal_data_guard(monkeypatch):
+    for key in ('CJ_LIO_MEMORY_SAVE_PROOF', 'CJ_LIO_MEMORY_STATUS', 'CJ_LIO_MEMORY_GUARD'):
+        monkeypatch.setenv(key, 'on')
+    text = 'Start. Your hotel preference is saved, and your park preference is saved. End.'
+    effect = proof.unproved_effect(text, 'saved', HOTEL)
+    assert effect == proof.EFFECT + '1'
+    assert proof.without_unproved(text, effect, False) == "Start. I'll go with that in this chat. End."
+    internal = text.replace('park', 'run_id park')
+    assert proof.without_unproved(internal, effect, False) == internal
