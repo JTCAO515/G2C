@@ -54,6 +54,10 @@
       "plist": "G2CShowCardEnabled"
     },
     {
+      "setting": "G2C_SHOW_CARD_PINS_ENABLED",
+      "plist": "G2CShowCardPinsEnabled"
+    },
+    {
       "setting": "G2C_MENU_ORDER_ENABLED",
       "plist": "G2CMenuOrderEnabled"
     },
@@ -88,6 +92,10 @@
     {
       "setting": "G2C_TRIP_BUSINESS_ENABLED",
       "plist": "G2CTripBusinessEnabled"
+    },
+    {
+      "setting": "G2C_TRIP_SOURCE_REVIEW_ENABLED",
+      "plist": "G2CTripSourceReviewEnabled"
     },
     {
       "setting": "G2C_CHAT_TRIP_PLACES_ENABLED",
@@ -158,6 +166,7 @@
     { "setting": "G2C_LOCAL_HELP_DIAL_ENABLED", "plist": "G2CLocalHelpDialEnabled" },
     { "setting": "G2C_REMINDER_CHAT_CARDS_ENABLED", "plist": "G2CReminderChatCardsEnabled" },
     { "setting": "G2C_REMINDER_MUTED_HEADER_ENABLED", "plist": "G2CReminderMutedHeaderEnabled" },
+    { "setting": "G2C_REMINDER_MODEL_TEXT_ENABLED", "plist": "G2CReminderModelTextEnabled" },
     { "setting": "G2C_ME_LIO_VIEW_ENABLED", "plist": "G2CMeLioViewEnabled" }
   ],
   "release": {

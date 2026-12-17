@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import unittest
 
 from cj_cleanup.coordinator import Coordinator
-from cj_cleanup.core import Denied
+from cj_cleanup.core import Conflict, Denied
 from cj_cleanup.postgres import Unavailable
 from cj_cleanup.store import Store, all_confirmed
 
@@ -40,6 +40,8 @@ class AllConfirmed(unittest.TestCase):
 
 class FakeStore:
     """Records the order of Store calls made by Coordinator."""
+    subject_digest = 'a' * 64
+
     def __init__(self, statuses):
         self.statuses, self.calls = list(statuses), []
 
@@ -82,7 +84,7 @@ class CoordinatorQuery(unittest.TestCase):
 
     def test_advance_on_unfinished_blocked_still_denied(self):
         store = FakeStore(['in_progress', 'blocked'])
-        request = SimpleNamespace(operation_id='op', target=A)
+        request = SimpleNamespace(operation_id='op', target=A, subject_digest=store.subject_digest)
         with self.assertRaises(Denied):
             Coordinator(store, self.registry, {A: object()}).advance(request)
 
@@ -104,19 +106,19 @@ class Cursor:
         return self._rows
 
 
-def manifest(raw):
-    return SimpleNamespace(raw=raw, inventory=(A, B), versions=('CLEANUP@1.0',))
+def manifest(raw, gaps=()):
+    return SimpleNamespace(raw=raw, inventory=(A, B), versions=('CLEANUP@1.0',), gaps=gaps)
 
 
 class StoreUnit(unittest.TestCase):
-    def store(self, steps, *, blocked=False, raw=b'stored', targets=(A, B)):
+    def store(self, steps, *, blocked=False, raw=b'stored', targets=(A, B), gaps=(), plan=None):
         store = Store(lambda: None, '0' * 64, lambda stage: None)
         cursor = Cursor(steps)
         loads = []
 
         def load(cur, operation_id, *, lock=False):
             loads.append(lock)
-            return 'account', manifest(raw), blocked, None, targets
+            return 'account', manifest(raw, gaps), blocked, plan, targets
 
         @contextmanager
         def transaction(operation_id, *, writing=True):
@@ -152,6 +154,29 @@ class StoreUnit(unittest.TestCase):
         self.assertEqual(store.read_progress(cursor, 'op')['status'], 'complete')
         self.assertEqual(self.updates(cursor), [])
         self.assertEqual(loads, [False])
+
+    def test_only_the_complete_original_scope_can_be_final(self):
+        for blocked in (False, True):
+            for evidence in ({'gaps': (C,)}, {'plan': {A: {}, B: {}, C: {}}}):
+                store, cursor, _ = self.store({A: 'confirmed', B: 'confirmed'}, blocked=blocked, **evidence)
+                with self.subTest(blocked=blocked, evidence=evidence), self.assertRaises(Unavailable):
+                    store.read_progress(cursor, 'op')
+                self.assertEqual(self.updates(cursor), [])
+        store, cursor, _ = self.store({}, blocked=True, gaps=(C,))
+        self.assertEqual(store.read_progress(cursor, 'op')['status'], 'blocked')
+
+    def test_retained_request_body_must_match_before_reconciliation(self):
+        from unittest.mock import Mock
+        store, _, _ = self.store({})
+        request = SimpleNamespace(operation_id='op', target=A, invocation_id='call',
+                                  digest='digest', original_utf8=b'original')
+        cursor = Mock()
+        for body in (None, b'original'):
+            cursor.fetchone.return_value = ('call', 'digest', body)
+            self.assertTrue(store._original_invocation(cursor, request))
+        cursor.fetchone.return_value = ('call', 'digest', b'inconsistent')
+        with self.assertRaises(Conflict):
+            store._original_invocation(cursor, request)
 
     def test_progress_unfinished_blocked_unchanged(self):
         for steps in ({}, {A: 'confirmed'}, {A: 'confirmed', B: 'unknown'}, {A: 'confirmed', B: 'failed'},

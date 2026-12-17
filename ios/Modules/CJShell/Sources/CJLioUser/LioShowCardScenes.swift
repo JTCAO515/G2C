@@ -128,8 +128,27 @@ enum LioShowCardPins {
     struct Consent: Equatable, Sendable {
         var diet = false
         var mobility = false
-        /// Nothing agreed to: the page's default until R-2a #2669 supplies the real answer.
+        /// Nothing agreed to.
         static let none = Consent()
+
+        /// The page's answer until R-2a #2669 brings per-trip consent. With `G2CShowCardPinsEnabled` on, the diet
+        /// kind is agreed to by what the traveller chose to keep on this phone: the "Remember" switch on the halal
+        /// and vegetarian cards and the allergies kept with the cards; un-ticking or clearing withdraws it. The
+        /// profile needs kept in the account are not read: their consent is for saving them only.
+        static func onThisPhone(infoValue: Any?) -> Consent {
+            Consent(diet: (infoValue as? String) == "YES")
+        }
+
+        static var current: Consent {
+            onThisPhone(infoValue: Bundle.main.object(forInfoDictionaryKey: "G2CShowCardPinsEnabled"))
+        }
+    }
+
+    /// The rows after a refresh. While an editor covers the list they stay as they are, also when the app comes back
+    /// to the foreground: removing the row that pushed the editor would pop it.
+    static func shown(_ current: [LioShowCardKind], listVisible: Bool, details: LioShowCardDetails,
+                      consent: Consent) -> [LioShowCardKind] {
+        listVisible ? pinned(details: details, consent: consent) : current
     }
 
     static func pinned(details: LioShowCardDetails, consent: Consent) -> [LioShowCardKind] {
