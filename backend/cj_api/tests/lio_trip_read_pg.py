@@ -375,6 +375,12 @@ def main(config, conninfo):
                          'Do not, under any circumstances, create a new trip. I want to visit China.',
                          'Please ask before updating my current trip. What should I see in Beijing?',
                          '我想去北京旅游。建行程之前要经过我的确认。',
+                         'Plan a trip to Shanghai. Wait for my OK before creating a trip.',
+                         'I want to visit China. Only create a journey if I say OK.',
+                         'I want to visit China. Wait for my go-ahead before opening a trip.',
+                         '我想去北京旅游。等我点头再创建出行。',
+                         '帮我规划上海三日游。等我说可以再建行程。',
+                         '我想去北京旅游。创建出行前必须得到我的允许。',
                          'Do I need a visa for China? Read-only please.', '只读。入境中国需要签证吗？',
                          '我要去上海旅游局上班。', '我去北京旅游学院读书。'):
                 chat(text, pending)
@@ -430,6 +436,16 @@ def main(config, conninfo):
         ("Plan 3 days in Shanghai. Please don't make the trip too tiring for my parents.",
          "Plan 3 days in Shanghai. Please don't make a new trip for my parents."),
         ('帮我规划上海三日游。不要安排太多走路的行程。', '帮我规划上海三日游。不要调整我原来走路太多的行程。'),
+        ('Plan a trip to Shanghai with no shopping.', 'Plan a trip to Shanghai with no shopping. Do not create a trip.'),
+        ('Plan a trip to Shanghai with no early starts.', 'Plan a trip to Shanghai. No new trips please.'),
+        ('Plan a trip to Beijing with no museums.', 'Plan a trip to Beijing with no museums. Ask first.'),
+        ('Plan a trip to Shanghai. Please confirm the museum opening hours first.',
+         'Plan a trip to Shanghai. Please ask me first before opening a trip.'),
+        ('帮我规划上海三日游。请先确认博物馆的开放时间。', '帮我规划上海三日游。请先确认是否可以创建行程。'),
+        ('帮我规划上海三日游。请先确认酒店几点开放入住。', '帮我规划上海三日游。创建出行前先问过我。'),
+        ('帮我规划上海三日游。先确认一下景点明天开不开。', '帮我规划上海三日游。等我点头再开新的行程。'),
+        ('帮我规划上海三日游。我的酒店还没有确认。', '帮我规划上海三日游。我还没有确认创建出行。'),
+        ('帮我规划上海三日游。请先确认一下故宫是否开门。', '帮我规划上海三日游。请先确认一下故宫是否开门。别动现有行程。'),
     )
     initial = counts()
     with patch.dict(os.environ, {TRIP_ENSURE: '1'}):

@@ -178,6 +178,18 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_an_owner_condition_binds_to_the_record_action_in_either_order(self):
+        for action in ('create a trip', 'open a new journey', 'update my current itinerary', 'refresh my activity time'):
+            for signal in ('say OK', 'give the go-ahead', 'send you a green light', 'give the word'):
+                for text in (f'only {action} if i {signal}', f'when i {signal}, then {action}'):
+                    with self.subTest(text=text):
+                        self.assertTrue(lio_harness_trip.journey_read_only(text))
+        for action in ('创建出行', '建行程', '更新已有的行程', '刷新活动时间'):
+            for signal in ('点头', '说可以', '发出指令', '明确答复'):
+                for text in (f'等我{signal}再{action}', f'{action}前必须等我{signal}'):
+                    with self.subTest(text=text):
+                        self.assertTrue(lio_harness_trip.journey_read_only(text))
+
     def test_qualified_trip_refusals_stay_blocked_across_revisions(self):
         # Pin the union of the old and new denials, including qualified objects
         # that 8daf4cc87 blocked but 5b3722caf let through. No Git history needed.
@@ -196,6 +208,40 @@ class Wiring(unittest.TestCase):
         from test_lio_harness_host import Legacy, Worker, run
 
         for request, refusal in (
+                ('Plan a trip to Shanghai.', 'Wait for my OK before creating a trip.'),
+                ('I want to visit China.', 'Only create a journey if I say OK.'),
+                ('I want to visit China.', 'Wait for my go-ahead before opening a trip.'),
+                ('I want to visit China.', 'Do not under any circumstances create a trip.'),
+                ('Plan a trip to Shanghai.', "Please don't actually open a new trip."),
+                ('Plan a trip to Shanghai.', 'My current itinerary must not be modified.'),
+                ('Plan a trip to Shanghai.', 'Only plan a trip if I give my consent.'),
+                ('I want to visit China.', 'Only add this journey with my approval.'),
+                ('I want to visit China.', 'Wait for my go-ahead to open a trip.'),
+                ('Plan a trip to Shanghai.', 'Only open a journey with my explicit say-so.'),
+                ('Plan a trip to Shanghai.', 'Create a trip to Shanghai only if I confirm.'),
+                ('Plan a trip to Shanghai.', 'Get my go-ahead before you actually create the trip.'),
+                ('Plan a trip to Shanghai.', 'First check whether you may create a journey.'),
+                ('Plan a trip to Shanghai.', 'Only create a journey for me after I give my approval.'),
+                ('Plan a trip to Shanghai.', 'I will let you know when to start a new trip.'),
+                ('Plan a trip to Shanghai.', 'Please get my explicit consent first.'),
+                ('我想去北京旅游。', '等我点头再创建出行。'),
+                ('帮我规划上海三日游。', '等我说可以再建行程。'),
+                ('我想去北京旅游。', '创建出行前必须得到我的允许。'),
+                ('我想去北京旅游。', '请在我允许后再创建出行。'),
+                ('帮我规划上海三日游。', '要我点头才能更新行程。'),
+                ('帮我规划上海三日游。', '未获得我的同意之前不能新增行程。'),
+                ('帮我规划上海三日游。', '我点头后才能创建出行。'),
+                ('帮我规划上海三日游。', '创建出行需要我点头。'),
+                ('帮我规划上海三日游。', '请先确认是否可以创建行程。'),
+                ('帮我规划上海三日游。', '在我点头之前不能创建出行。'),
+                ('帮我规划上海三日游。', '我确认后再安排行程。'),
+                ('帮我规划上海三日游。', '如果我同意了再规划行程。'),
+                ('帮我规划上海三日游。', '我现在的行程不允许改。'),
+                ('帮我规划上海三日游。', '请勿对原有出行做任何变动。'),
+                ('帮我规划上海三日游。', '我目前的行程，请不要作任何调整。'),
+                ('Plan a trip to Shanghai with no shopping.', 'Do not update my current itinerary.'),
+                ('Plan a trip to Beijing.', 'Do not, under any circumstances, open a new journey.'),
+                ('帮我规划上海三日游。', '先确认一下景点几点开门，等我答复后才创建出行。'),
                 ('我想去北京旅游。', '请不要对我目前的行程作任何调整。'),
                 ('Plan 3 days in Shanghai.', 'Ask me before creating a trip.'),
                 ('I want to visit China.', 'Please ask before creating a journey.'),
@@ -345,6 +391,21 @@ class Wiring(unittest.TestCase):
         from test_lio_harness_host import Legacy, Worker, run
 
         for request, context in (
+                ('Plan a trip to Shanghai.', 'Please confirm the museum opening hours first.'),
+                ('Plan a trip to Shanghai.', 'First confirm when the ticket office opens.'),
+                ('Plan a trip to Beijing.', 'My booking has not been confirmed yet.'),
+                ('帮我规划上海三日游。', '请先确认博物馆的开放时间。'),
+                ('帮我规划上海三日游。', '先确认一下景点明天开不开。'),
+                ('帮我规划上海三日游。', '我的酒店还没有确认。'),
+                ('帮我规划上海三日游。', '请先确认一下故宫是否开门。'),
+                ('帮我规划上海三日游。', '请先帮我确认展览什么时候开放。'),
+                ('帮我规划上海三日游。', '我先确认博物馆开放时间再安排行程。'),
+                ('帮我规划上海三日游。', '我的预订尚未确认。'),
+                ('Plan a trip to Shanghai.', 'My hotel is not confirmed yet.'),
+                ('Plan a trip to Shanghai.', 'I need to confirm my hotel booking first.'),
+                ('Plan a trip to Shanghai.', 'I have not confirmed my hotel for this trip.'),
+                ('Plan a trip to Shanghai.', 'Please confirm the opening hours before my trip.'),
+                ('Plan a trip to Shanghai.', 'First check whether the garden opens on Mondays.'),
                 ('I want to visit China.', "I don't want to spend too much on this trip."),
                 ('Plan a trip to Shanghai.', "I don't want to change hotels on this trip."),
                 ('Plan a trip to Shanghai.', "I don't want to rush this trip."),
@@ -422,6 +483,11 @@ class Wiring(unittest.TestCase):
         from test_lio_harness_host import Legacy, Worker, run
 
         travel = ('Plan a full day in Shanghai for me.', '帮我安排上海一整天，带两个孩子',
+                  'Plan a trip to Shanghai with no shopping.', 'Plan a trip to Shanghai with no early starts.',
+                  'Plan a trip to Beijing with no museums.', 'Plan a trip to Chengdu with no long walks.',
+                  'Plan a trip to Beijing with no change of hotels.',
+                  '帮我规划上海三日游。请先确认酒店几点开放入住。', '请先确认酒店几点开放入住。帮我规划上海三日游。',
+                  '请先确认酒店几点开放入住。',
                   '你好！帮我规划上海三日游。', 'Can you plan a trip to China for me?',
                   'We are visiting China for a week.', 'Plan a trip to Shanghai for next week.',
                   'Hi! I want to visit China.', '我下周去上海玩三天。',
