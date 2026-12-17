@@ -114,6 +114,8 @@ struct LioMeHomePage: View {
     @State private var profile = LioMeProfileModel()
     @State private var renaming = false
     @State private var editingBirth = false
+    @State private var editingProfile = false
+    @State private var memoryAfterEditing = false
     @State private var showingMemory = false
     @State private var memoryItem: String?
     @State private var deletingMemory: DeletionSheet?
@@ -139,7 +141,7 @@ struct LioMeHomePage: View {
 
     /// The card reads memories only while it is on screen and no other memory page is over it: they share one host.
     private var reading: Bool {
-        visible && !showingMemory && deletingMemory == nil && !clearing && phase == .active
+        visible && !showingMemory && !editingProfile && deletingMemory == nil && !clearing && phase == .active
     }
 
     var body: some View {
@@ -172,6 +174,14 @@ struct LioMeHomePage: View {
         .sheet(item: $deletingMemory) { $0.view }
         .sheet(isPresented: $renaming) { LioMeNameEditor(language: language, model: profile) }
         .sheet(isPresented: $editingBirth) { LioMeBirthEditor(language: language, model: profile) }
+        .sheet(isPresented: $editingProfile, onDismiss: {
+            guard memoryAfterEditing else { return }
+            memoryAfterEditing = false
+            showingMemory = true
+        }) {
+            LioMeEditPage(language: language, model: profile,
+                          openMemories: memoryPage == nil ? nil : { memoryAfterEditing = true })
+        }
         .onChange(of: router?.memoryRequest, initial: true) { _, request in
             guard let request, let router else { return }
             memoryItem = request.itemID
@@ -342,7 +352,30 @@ struct LioMeHomePage: View {
         .listRowSeparator(.hidden, edges: .bottom)
     }
 
-    private func titleRow(_ updated: Date?) -> some View {
+    /// The card opens its edit page from here, where there is anything to edit.
+    @ViewBuilder private func titleRow(_ updated: Date?) -> some View {
+        if profile.editable || memoryPage != nil {
+            Button { editingProfile = true } label: {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    titleText(updated)
+                    Image(systemName: "chevron.right")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(clearing || profile.saving)
+            .accessibilityHint(language.text("Opens the edit page", "打开编辑页"))
+            .accessibilityIdentifier("lio.me.understanding.open")
+        } else {
+            titleText(updated)
+        }
+    }
+
+    private func titleText(_ updated: Date?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
                            font: LioTheme.display(.headline).weight(.semibold))
@@ -434,11 +467,8 @@ struct LioMeHomePage: View {
             memoryItem = id
             showingMemory = true
         } else if profile.editable {
-            switch row.field {
-            case .name: renaming = true
-            case .birth: editingBirth = true
-            default: break
-            }
+            // Every filled-in row opens the edit page: the ones that only took a tap and did nothing included.
+            editingProfile = true
         }
     }
 

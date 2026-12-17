@@ -1,0 +1,285 @@
+import Foundation
+
+/// What the edit page (#3375) holds while the traveller changes it, and what that asks to be saved.
+struct LioMeProfileDraft: Equatable {
+    var name: String
+    var year: Int?
+    var month: Int?
+    var help: Set<String>
+    var ticked: Set<String>
+    var other: String
+
+    static let otherLimit = 60
+
+    init(_ profile: LioMeProfile) {
+        name = profile.preferredName ?? ""
+        let birth = profile.birthYearMonth.flatMap(LioMeUnderstanding.birthComponents)
+        year = birth?.year
+        month = birth?.month
+        help = Set(profile.helpWith)
+        ticked = Set(profile.needs)
+        other = profile.needsOther ?? ""
+    }
+
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var trimmedOther: String { other.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    /// An empty name deletes it; otherwise it must be one the profile accepts. A birth month needs both halves.
+    var valid: Bool {
+        (trimmedName.isEmpty || LioMeUnderstanding.validName(name) != nil)
+            && (year == nil) == (month == nil)
+            && (!ticked.contains("other") || trimmedOther.unicodeScalars.count <= Self.otherLimit)
+    }
+
+    /// The profile as the traveller wants it, starting from what the page opened with. Codes this build does not know
+    /// stay where they were.
+    func wanted(from shown: LioMeProfile) -> LioMeProfile {
+        let opened = LioMeProfileDraft(shown)
+        var next = shown
+        if name != opened.name { next.preferredName = trimmedName.isEmpty ? nil : trimmedName }
+        if year != opened.year || month != opened.month {
+            next.birthYearMonth = if let year, let month { String(format: "%04d-%02d", year, month) } else { nil }
+        }
+        func list(_ before: [String], _ now: Set<String>, order: [String]) -> [String] {
+            before.filter(now.contains) + order.filter { now.contains($0) && !before.contains($0) }
+        }
+        next.helpWith = list(shown.helpWith, help, order: LioProfileHelp.allCases.map(\.rawValue))
+        next.needs = list(shown.needs, ticked, order: LioProfileNeed.allCases.map(\.rawValue))
+        if !ticked.contains("other") {
+            next.needsOther = nil
+        } else if other != opened.other {
+            next.needsOther = trimmedOther.isEmpty ? nil : trimmedOther
+        }
+        return next
+    }
+
+    /// What saving would delete, in the words the page uses, for the question asked before it does.
+    static func deletions(from shown: LioMeProfile, to wanted: LioMeProfile, language l: LioLanguage) -> [String] {
+        var gone: [String] = []
+        if shown.preferredName != nil, wanted.preferredName == nil { gone.append(l.text("Name", "称呼")) }
+        if shown.birthYearMonth != nil, wanted.birthYearMonth == nil { gone.append(l.text("Birth month and year", "出生年月")) }
+        for code in shown.helpWith where !wanted.helpWith.contains(code) {
+            if let word = LioProfileHelp(rawValue: code) { gone.append(l.text(word.english, word.chinese)) }
+        }
+        for code in shown.needs where !wanted.needs.contains(code) && code != "other" {
+            if let word = LioProfileNeed(rawValue: code) { gone.append(l.text(word.english, word.chinese)) }
+        }
+        if let words = shown.needsOther, wanted.needsOther == nil {
+            gone.append(words)
+        } else if shown.needs.contains("other"), !wanted.needs.contains("other"), shown.needsOther == nil {
+            gone.append(l.text("Something else", "其他"))
+        }
+        return gone
+    }
+}
+
+#if os(iOS)
+import SwiftUI
+
+/// Edit what the traveller filled in (#3375), opened from the "What Lio knows about you" card. Saved memories are
+/// changed on their own page.
+struct LioMeEditPage: View {
+    let language: LioLanguage
+    let model: LioMeProfileModel
+    /// Opens the memory page after this one closes; nil where the host has none.
+    let openMemories: (@MainActor () -> Void)?
+    @State private var shown = LioMeProfile()
+    @State private var draft = LioMeProfileDraft(LioMeProfile())
+    @State private var deleting: [String]?
+    @State private var problem: String?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if model.editable {
+                    nameSection
+                    birthSection
+                    helpSection
+                    tickSection
+                }
+                if let openMemories {
+                    Section {
+                        Button(language.text("Change, pause or delete memories", "修改、停用或删除记忆")) {
+                            dismiss()
+                            openMemories()
+                        }
+                        .frame(minHeight: 44)
+                        .disabled(model.saving)
+                        .accessibilityIdentifier("lio.me.edit.memories")
+                    } header: {
+                        header(language.text("What Lio remembers", "Lio 记住的"))
+                    }
+                    .lioRow()
+                }
+            }
+            .lioPage()
+            .scrollDismissesKeyboard(.interactively)
+            .disabled(model.saving)
+            .navigationTitle(language.text("Edit", "编辑"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Cancel", "取消")) { dismiss() }.disabled(model.saving)
+                }
+                if model.editable {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(language.text("Save", "保存")) { askOrSave() }
+                            .disabled(model.saving || !draft.valid)
+                            .accessibilityIdentifier("lio.me.edit.save")
+                    }
+                }
+            }
+            .alert(problem ?? "", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
+                Button(language.text("OK", "好"), role: .cancel) {}
+            }
+            .alert(language.text("Save and delete these?", "保存并删除这些？"),
+                   isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                   presenting: deleting) { _ in
+                Button(language.text("Save and delete", "保存并删除"), role: .destructive) { save() }
+                Button(language.text("Cancel", "取消"), role: .cancel) {}
+            } message: { gone in
+                Text(verbatim: gone.joined(separator: language == .chinese ? "、" : ", "))
+            }
+        }
+        .tint(LioTheme.vermilion)
+        .interactiveDismissDisabled(model.saving || draft != LioMeProfileDraft(shown))
+        .onAppear {
+            shown = model.profile ?? LioMeProfile()
+            draft = LioMeProfileDraft(shown)
+        }
+    }
+
+    private var nameSection: some View {
+        Section {
+            TextField(language.text("Name or nickname", "名字或昵称"), text: $draft.name)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.me.edit.name")
+        } header: {
+            header(language.text("What should Lio call you?", "Lio 该怎么称呼你？"))
+        } footer: {
+            Text(language.text("1 to 30 characters. Leave it empty to delete it; we’ll ask you again the next time you open the app.",
+                               "1–30 字。清空就是删除，下次打开 App 时会再问你。"))
+        }
+        .lioRow()
+    }
+
+    private var years: [Int] {
+        Array((1900...Calendar(identifier: .gregorian).component(.year, from: .now)).reversed())
+    }
+
+    private var birthSection: some View {
+        Section {
+            Picker(language.text("Year", "年"), selection: $draft.year) {
+                Text(language.text("Not set", "未填")).tag(Int?.none)
+                ForEach(years, id: \.self) { Text(verbatim: String($0)).tag(Int?.some($0)) }
+            }
+            .accessibilityIdentifier("lio.me.edit.year")
+            Picker(language.text("Month", "月"), selection: $draft.month) {
+                Text(language.text("Not set", "未填")).tag(Int?.none)
+                ForEach(1...12, id: \.self) { Text(verbatim: String($0)).tag(Int?.some($0)) }
+            }
+            .accessibilityIdentifier("lio.me.edit.month")
+        } header: {
+            header(language.text("Your birth month and year", "你的出生年月"))
+        } footer: {
+            Text(language.text("Only the month and year are kept. Set both to “Not set” to delete it.",
+                               "只保存年和月。两项都选「未填」就是删除。"))
+        }
+        .lioRow()
+    }
+
+    private var helpSection: some View {
+        Section {
+            LioChipFlow(spacing: LioTheme.Spacing.xs) {
+                ForEach(LioProfileHelp.allCases, id: \.self) { item in
+                    chip(language.text(item.english, item.chinese), id: item.rawValue,
+                         on: draft.help.contains(item.rawValue)) { draft.help.formSymmetricDifference([item.rawValue]) }
+                }
+            }
+            .padding(.vertical, 4)
+        } header: {
+            header(language.text("What do you most often need help with?", "你最常需要哪些帮助？"))
+        }
+        .lioRow()
+    }
+
+    private var tickSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                // The setup step's own words: what a tick agrees to, under the consent text version that is sent.
+                Text(verbatim: language.text(LioProfileSetupCopy.needsConsentEnglish, LioProfileSetupCopy.needsConsentChinese))
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.me.edit.consent")
+                Text(verbatim: language.text(LioProfileSetupCopy.notUsedInAnswersEnglish, LioProfileSetupCopy.notUsedInAnswersChinese))
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                LioChipFlow(spacing: LioTheme.Spacing.xs) {
+                    ForEach(LioProfileNeed.allCases, id: \.self) { item in
+                        chip(language.text(item.english, item.chinese), id: item.rawValue,
+                             on: draft.ticked.contains(item.rawValue)) { draft.ticked.formSymmetricDifference([item.rawValue]) }
+                    }
+                }
+                if draft.ticked.contains("other") {
+                    TextField(language.text("One line, optional", "一句话，选填"), text: $draft.other)
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, LioTheme.Spacing.sm)
+                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                        .accessibilityIdentifier("lio.me.edit.other")
+                    if draft.other.unicodeScalars.count > LioMeProfileDraft.otherLimit {
+                        Text(language.text("Up to 60 characters.", "最多 60 个字。"))
+                            .font(.footnote).foregroundStyle(LioTheme.vermilion)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
+        } header: {
+            header(language.text("Anything to note in your profile?", "有什么需要记在你的资料里？"))
+        }
+        .lioRow()
+    }
+
+    private func chip(_ title: String, id: String, on: Bool, toggle: @escaping () -> Void) -> some View {
+        Button(action: toggle) {
+            Text(verbatim: title)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(on ? LioTheme.onVermilion : LioTheme.ink)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, LioTheme.Spacing.xs)
+                .frame(minHeight: 44)
+                .background(on ? LioTheme.vermilion : LioTheme.surfaceSunken,
+                            in: RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+        .buttonStyle(.borderless)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("lio.me.edit.choice.\(id)")
+    }
+
+    private func header(_ text: String) -> some View {
+        Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink).textCase(nil)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func askOrSave() {
+        let gone = LioMeProfileDraft.deletions(from: shown, to: draft.wanted(from: shown), language: language)
+        if gone.isEmpty { save() } else { deleting = gone }
+    }
+
+    private func save() {
+        let wanted = draft.wanted(from: shown)
+        guard wanted != shown else { dismiss(); return }
+        Task {
+            if await model.saveEdits(from: shown, to: wanted) {
+                dismiss()
+            } else if let age = model.refusedUnderAge {
+                problem = language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
+                                        "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。")
+            } else {
+                problem = language.text("Couldn’t confirm that your changes were saved. Try again.", "暂时无法确认是否已保存，请再试一次。")
+            }
+        }
+    }
+}
+#endif

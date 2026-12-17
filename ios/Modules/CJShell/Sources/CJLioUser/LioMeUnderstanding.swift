@@ -46,6 +46,8 @@ public struct LioMeProfileSource: Sendable {
     let load: @MainActor @Sendable () async throws -> LioMeProfile
     /// Saves the change from what the page showed to what it should show, and returns the profile as the service kept it.
     let save: @MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile
+    /// Saves several changes made together on the edit page; nil where the source cannot, and then `save` is used.
+    var edit: (@MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile)?
 
     public init(load: @escaping @MainActor @Sendable () async throws -> LioMeProfile,
                 save: @escaping @MainActor @Sendable (LioMeProfile) async throws -> LioMeProfile) {
@@ -292,8 +294,8 @@ enum LioMeUnderstanding {
         return items
     }
 
-    /// Whether a row draws its own delete button: every profile row, while the profile can be changed. Saved memories
-    /// are deleted on their own page's terms and draw none here.
+    /// Whether a profile row draws its delete button: every one, while the profile can be changed. It says nothing
+    /// about saved memories, whose button depends on whether the host can open their deletion.
     static func showsDeleteButton(_ row: LioUnderstandingRow, editable: Bool) -> Bool {
         editable && row.field != nil && row.memoryID == nil
     }
@@ -482,6 +484,29 @@ enum LioMeUnderstanding {
             let kept = try await source.save(current, edit(current))
             guard source.owner == self.source?.owner else { return false }
             // A read that began while this was on its way may hold what was just changed.
+            if started != revision { revision += 1 }
+            profile = kept
+            return true
+        } catch {
+            if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
+            if case LioProfileFailure.off = error { profile = nil }
+            failed = true
+            return false
+        }
+    }
+
+    /// Saves the edit page: what differs between `shown`, as the page opened, and `wanted`.
+    @discardableResult func saveEdits(from shown: LioMeProfile, to wanted: LioMeProfile) async -> Bool {
+        guard let source, profile != nil, !saving else { return false }
+        saving = true
+        failed = false
+        refusedUnderAge = nil
+        revision += 1
+        let started = revision
+        defer { saving = false }
+        do {
+            let kept = try await (source.edit ?? source.save)(shown, wanted)
+            guard source.owner == self.source?.owner else { return false }
             if started != revision { revision += 1 }
             profile = kept
             return true

@@ -4,9 +4,11 @@ import Foundation
 /// the birth month and deletes the rest; it never ticks a need, so nothing here sends a consent text version.
 public extension LioProfileSetupClient {
     var meProfileSource: LioMeProfileSource {
-        LioMeProfileSource(owner: owner, load: { LioMeProfile(try await read()) }) { shown, wanted in
+        var source = LioMeProfileSource(owner: owner, load: { LioMeProfile(try await read()) }) { shown, wanted in
             LioMeProfile(try await saveMe(from: shown, to: wanted))
         }
+        source.edit = { shown, wanted in LioMeProfile(try await saveEdit(shown: shown, wanted: wanted)) }
+        return source
     }
 }
 

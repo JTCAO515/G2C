@@ -224,6 +224,45 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         return try await send(Change(help_with: keepingHelp, needs: keepingNeeds, clearsOther: clearingOther))
     }
 
+    /// Saving the Me page's edit page (#3375): one request with only what differs between `shown` and `wanted`. Lists
+    /// are replaced whole, so they are worked out from what is stored now: what the traveller took out goes, what they
+    /// put in is added, and anything changed elsewhere since the page opened is left as it is. A newly ticked need or
+    /// new words go with the consent text version the page showed; a request that adds neither carries none.
+    func saveEdit(shown: LioMeProfile, wanted: LioMeProfile) async throws -> LioProfileRequired {
+        let stored = try await read()
+        var body = Change()
+        if wanted.preferredName != shown.preferredName {
+            if let name = wanted.preferredName { body.preferred_name = name } else { body.clearsName = true }
+        }
+        if wanted.birthYearMonth != shown.birthYearMonth {
+            if let value = wanted.birthYearMonth { body.birth_year_month = value } else { body.clearsBirth = true }
+        }
+        func merged(_ held: [String], _ before: [String], _ after: [String]) -> [String] {
+            let removed = Set(before).subtracting(after)
+            let kept = held.filter { !removed.contains($0) }
+            return kept + after.filter { !before.contains($0) && !kept.contains($0) }
+        }
+        let help = merged(stored.helpWith, shown.helpWith, wanted.helpWith)
+        if help != stored.helpWith { body.help_with = help }
+        let ticks = merged(stored.needCodes, shown.needs, wanted.needs)
+        let hasOther = ticks.contains("other")
+        var newWords: String?
+        if wanted.needsOther != shown.needsOther, hasOther {
+            if let words = wanted.needsOther { if words != stored.needsOther { newWords = words } }
+            else if stored.needsOther != nil { body.clearsOther = true }
+        }
+        let adds = !Set(ticks).subtracting(stored.needCodes).isEmpty || newWords != nil
+        if ticks != stored.needCodes || newWords != nil {
+            body.needs = ticks
+            body.needs_other = newWords
+            if adds { body.consent_text_version = Self.needsConsentTextVersion }
+        }
+        let touches = body.preferred_name != nil || body.clearsName || body.birth_year_month != nil || body.clearsBirth
+            || body.help_with != nil || body.needs != nil || body.clearsOther
+        guard touches else { return stored }
+        return try await send(body)
+    }
+
     /// What the third step leaves ticked, against what `stored` already holds: a list that differs is sent whole, so an
     /// unticked item is deleted, and codes this build does not know are kept. Needs go with the consent text version
     /// the traveler saw.
