@@ -78,6 +78,23 @@ public final class LioReminderRoute {
 @MainActor @Observable
 final class LioReminderBoard {
     private(set) var records: [LioReminderTrigger] = []
+    /// A-7 (#2851): the server's words for `records`, when the last read asked for them.
+    private var serverTexts: [String: LioReminderServerText] = [:]
+
+    /// The server's words for this card, only while its record is held, only in the language on screen and only while
+    /// they still say what the App's own words would: ticket words are written for before the release, and a time the
+    /// server writes is Beijing time alone, while the App adds the phone's own where that differs.
+    func serverText(for trigger: LioReminderTrigger, language: LioLanguage, now: Date = .now,
+                    local: TimeZone = .current) -> LioReminderServerText? {
+        guard records.contains(trigger), let text = serverTexts[trigger.dedupeKey],
+              text.language == LioReminderServerText.code(language) else { return nil }
+        if let opens = trigger.opensAt, opens <= now { return nil }
+        if let time = trigger.opensAt ?? trigger.lastServiceTime,
+           local.secondsFromGMT(for: time) != LioAttractionBookingRule.calendar.timeZone.secondsFromGMT(for: time) {
+            return nil
+        }
+        return text
+    }
     /// A-6 (#2850): the records the phone computes itself (the train check), kept apart from the server's.
     private(set) var localRecords: [LioReminderTrigger] = []
     /// The first read for this account has answered or failed: a notification opened before it can now be matched.
@@ -183,6 +200,7 @@ final class LioReminderBoard {
         decisions = Dictionary(uniqueKeysWithValues: Self.cardKinds.map { ($0, UUID()) })
         recordsTrip = nil
         records = []
+        serverTexts = [:]
         localRecords = []
         settled = false
         gate.reset()
@@ -217,12 +235,12 @@ final class LioReminderBoard {
         var input = LioServerReminderInput.keep
         if let trip = profile.serverTrip {
             if gate.due(now: now, trip: trip.id, version: trip.version) {
-                var outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                var outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds, language: language)
                 guard isCurrent() else { return }
                 // TRIP-REMINDERS.1: retry a version mismatch once. A null version means no accessible trip.
                 if case .read(let reply) = outcome, let version = reply.tripVersion, version != trip.version {
                     recordsTrip = nil
-                    outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                    outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds, language: language)
                     guard isCurrent() else { return }
                 }
                 guard outcome != .signInRequired else { return }
@@ -231,6 +249,7 @@ final class LioReminderBoard {
                     if let version = reply.tripVersion, version != trip.version { break }
                     recordsTrip = profile.currentTrip
                     records = reply.triggers
+                    serverTexts = reply.texts
                     input = .records(reply.triggers)
                     gate.read(at: now, trip: trip.id, version: trip.version)
                 case .off, .nothingEnabled:
@@ -754,6 +773,7 @@ struct LioReminderCards: View {
     @ViewBuilder
     private func card(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
         let words = LioReminderCardWords(trigger: trigger, language: language)
+        let served = board.serverText(for: trigger, language: language)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if let warning = trigger.weather {
                 // The level is written, the colour only repeats it.
@@ -765,8 +785,8 @@ struct LioReminderCards: View {
                 .font(.caption.weight(.semibold))
                     .accessibilityIdentifier("lio.reminder-card.level")
             }
-            Text(words.title).font(.headline).foregroundStyle(LioTheme.ink)
-            Text(words.detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            Text(served?.title ?? words.title).font(.headline).foregroundStyle(LioTheme.ink)
+            Text(served?.body ?? words.detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let line = outcomeLine(board.outcome(for: trigger, scope: scope)) {
                 Text(line).font(.footnote).foregroundStyle(LioTheme.inkSecondary)

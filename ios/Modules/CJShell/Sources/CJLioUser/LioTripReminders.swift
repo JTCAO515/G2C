@@ -90,18 +90,54 @@ extension LioReminderTrigger {
     var offersReminder: Bool { proposal.contains("set_reminder") }
 }
 
-/// The reply of `GET /v1/trip-reminders` (TRIP-REMINDERS.1).
+/// A-7 (#2851): a card's words as the server wrote them (TRIP-REMINDERS.2 `text`): the template's, or the template's
+/// with a model-written closing sentence that passed the server's check. Buttons are always the App's own.
+struct LioReminderServerText: Equatable, Sendable {
+    let language: String
+    let title: String
+    let body: String
+
+    init?(record object: Any) {
+        guard let record = object as? [String: Any], let text = record["text"] as? [String: Any],
+              let language = text["language"] as? String, ["zh", "en"].contains(language),
+              let title = text["title"] as? String, let body = text["body"] as? String,
+              !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, title.count <= 80, !title.contains(where: \.isNewline),
+              !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, body.count <= 320,
+              let by = text["by"] as? String, ["template", "model"].contains(by) else { return nil }
+        self.language = language
+        self.title = title
+        self.body = body
+    }
+
+    static func code(_ language: LioLanguage) -> String { language.text("en", "zh") }
+}
+
+/// Behind `G2CReminderModelTextEnabled` (off unless the build says YES): off, the App asks for TRIP-REMINDERS.1 only
+/// and every card keeps the App's own words.
+enum LioReminderModelText {
+    static let infoKey = "G2CReminderModelTextEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+    static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
+}
+
+/// The reply of `GET /v1/trip-reminders` (TRIP-REMINDERS.1, or .2 when the request asked for it).
 struct LioTripRemindersReply: Equatable, Sendable {
+    /// .2 only: the server's words by the record's `dedupeKey`. Empty for a .1 reply.
+    var texts: [String: LioReminderServerText] = [:]
     let tripID: String
     /// nil: not this account's trip, or no such trip; then there are no triggers.
     let tripVersion: Int64?
     let triggers: [LioReminderTrigger]
 
     static let version = "TRIP-REMINDERS.1"
+    static let wordedVersion = "TRIP-REMINDERS.2"
 
-    init?(_ data: Data, tripID: String) {
+    /// `worded`: the request asked for .2. A server whose words switch is off still answers it in .1.
+    init?(_ data: Data, tripID: String, worded: Bool = false) {
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              object["version"] as? String == Self.version, object["trip_id"] as? String == tripID,
+              let answered = object["version"] as? String,
+              answered == Self.version || (worded && answered == Self.wordedVersion),
+              object["trip_id"] as? String == tripID,
               let triggers = object["triggers"] as? [Any] else { return nil }
         let version: Int64?
         switch object["trip_version"] {
@@ -113,6 +149,12 @@ struct LioTripRemindersReply: Equatable, Sendable {
         tripVersion = version
         // Records for another trip are not this trip's (the route never sends them; a reply that did is not trusted).
         self.triggers = version == nil ? [] : triggers.compactMap { LioReminderTrigger(record: $0) }.filter { $0.tripID == tripID }
+        guard version != nil, answered == Self.wordedVersion else { return }
+        for record in triggers {
+            guard let trigger = LioReminderTrigger(record: record), trigger.tripID == tripID,
+                  let text = LioReminderServerText(record: record) else { continue }
+            texts[trigger.dedupeKey] = text
+        }
     }
 }
 
@@ -139,6 +181,8 @@ struct LioTripRemindersReply: Equatable, Sendable {
     private let isCurrent: @MainActor () -> Bool
     private let bearer: @MainActor () -> String?
     private let exchange: Exchange
+    /// A-7 (#2851): ask for the cards' words too. Off, the request is exactly the .1 one.
+    var asksForWords = false
 
     /// Whether the session this client was made for is still the signed-in one.
     @MainActor var isCurrentSession: Bool { isCurrent() }
@@ -156,12 +200,17 @@ struct LioTripRemindersReply: Equatable, Sendable {
         LioReminderKind.allCases.filter(kinds.contains).map(\.key).joined(separator: ",")
     }
 
-    func read(tripID: String, kinds: [LioReminderKind]) async -> Outcome {
+    func read(tripID: String, kinds: [LioReminderKind], language: LioLanguage? = nil) async -> Outcome {
         guard !kinds.isEmpty else { return .nothingEnabled }
         guard !tripID.isEmpty, isCurrent(), let token = bearer(), !token.isEmpty else { return .signInRequired }
         var url = baseURL.appending(path: "v1/trip-reminders")
         url.append(queryItems: [URLQueryItem(name: "trip_id", value: tripID),
                                 URLQueryItem(name: "kinds", value: Self.kindsParameter(kinds))])
+        let worded = asksForWords && language != nil
+        if worded, let language {
+            url.append(queryItems: [URLQueryItem(name: "version", value: LioTripRemindersReply.wordedVersion),
+                                    URLQueryItem(name: "language", value: LioReminderServerText.code(language))])
+        }
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.httpMethod = "GET"
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
@@ -171,7 +220,7 @@ struct LioTripRemindersReply: Equatable, Sendable {
               let http = response as? HTTPURLResponse, http.url == url, data.count <= Self.maximumResponseBytes
         else { return .keep }
         switch http.statusCode {
-        case 200: return LioTripRemindersReply(data, tripID: tripID).map(Outcome.read) ?? .keep
+        case 200: return LioTripRemindersReply(data, tripID: tripID, worded: worded).map(Outcome.read) ?? .keep
         case 404: return .off
         case 401: return .signInRequired
         case 400: return .invalid
@@ -194,7 +243,7 @@ extension LioTripReminderClient {
                                     isCurrent: @escaping @MainActor () -> Bool,
                                     bearer: @escaping @MainActor () -> String?) -> LioTripReminderClient? {
         gated(enabled: enabled, allowsBeta: endpoint.allowsDemoBetaActivation) {
-            LioTripReminderClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
+            var client = LioTripReminderClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
                 let policy = URLSessionConfiguration.ephemeral
                 policy.timeoutIntervalForResource = 30
                 policy.urlCache = nil
@@ -213,6 +262,8 @@ extension LioTripReminderClient {
                 }
                 return (body, response)
             }
+            client.asksForWords = LioReminderModelText.enabledInBuild
+            return client
         }
     }
 }
