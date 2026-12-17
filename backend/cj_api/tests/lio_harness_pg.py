@@ -6,7 +6,7 @@ by the real metered exit, a RUN it answers completes like any other and its jour
 that is not listed — or any account while the switch is off, or a RUN whose exits were bound for it (runtime
 candidate text) — is answered by the old chain. With the Memory mask on (CJ_LIO_MEMORY_MASK), the new chain reads the
 earlier turn under the R line's mask over the real tables, and its RUN records what its models were handed
-(lio_context_given) and never which Memory items (lio_memory_given). An original erased after its turn (a row in the
+(lio_context_given) and which Memory items (lio_memory_given: none on these accounts, an empty list). An original erased after its turn (a row in the
 erasure fence) is no longer handed over, nor its reply, and the RUN's record no longer names it.
 
 A listed account whose first metered call is refused by its RUN budget (BudgetExceeded: the account's allowance of
@@ -225,14 +225,14 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         if tag not in ('masked', 'cross', 'erased'):
             assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
             continue
-        # With the mask on: the record of what the models were handed sits between the answer and the completion,
-        # and no record of Memory items (R's condition: it would let this RUN past the rule before records).
+        # With the mask on: the record of what the models were handed, then the record of the Memory items they were
+        # given (#2647; none here, so an empty list), between the answer and the completion.
         first = given_records(database, scope, binding.run_id)
-        assert kinds[0] == 'started' and kinds[-3:] == ['text_delta', 'effect_committed', 'completed'], kinds
-        assert [value.split(':', 1)[0] + ':' for value in first] == [CONTEXT_EFFECT], first
+        assert kinds[0] == 'started' and kinds[-4:] == ['text_delta', 'effect_committed', 'effect_committed', 'completed'], kinds
+        assert [value.split(':', 1)[0] + ':' for value in first] == [CONTEXT_EFFECT, GIVEN_EFFECT], first
         record = parse_context(first[0])
         assert record is not None and (record.memory, record.originals, record.replies, record.derived) == (
-            False, frozenset(), frozenset(), False), first
+            True, frozenset(), frozenset(), False), first
         if tag == 'erased':
             erased_original(api, headers, worker, database, scope, audit, process, packets, pending, mid, cid)
             continue
@@ -262,9 +262,9 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         assert any(line.startswith(f'LIO_HARNESS_STATE run_id={again.run_id} turns=1 ') and line.endswith(' masked=0 withheld=False')
                    for line in audit.masks), audit.masks
         records = given_records(database, scope, again.run_id)
-        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
+        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT, GIVEN_EFFECT], records
         raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
-        assert (raw['memory'], raw['derived']) == (False, False), records
+        assert (raw['memory'], raw['derived']) == (True, False), records
         assert raw['originals'] == raw['replies'] == [message_digest(mid)], records
         # #3016 停点 6 总控 1004 批准: a complete record in both cases (was: incomplete for another conversation's
         # turn): read_mask now weighs the whole account and HarnessState.load no longer calls `fail` across them.
@@ -296,7 +296,7 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         assert masks.count(f'LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id={late.run_id} reason=scan_limit') == 2, masks
         assert not any('UNAVAILABLE' in line or 'STALE' in line for line in masks), masks
         records = given_records(database, scope, late.run_id)
-        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
+        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT, GIVEN_EFFECT], records
         raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
         assert raw['complete'] is False and parse_context(records[0]) is None, records
         assert raw['originals'] == sorted([message_digest(mid), message_digest(second)]), records
@@ -436,11 +436,11 @@ def erased_original(api, headers, worker, database, scope, audit, process, packe
                and line.endswith(' masked=1 withheld=False') for line in audit.masks), audit.masks
     # What the models were handed is recorded without the erased original and without any reply.
     records = given_records(database, scope, late.run_id)
-    assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
+    assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT, GIVEN_EFFECT], records
     raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
     assert raw['originals'] == [message_digest(second)] and raw['replies'] == [], records
     assert message_digest(mid) not in raw['originals'] + raw['replies'], records
-    assert (raw['memory'], raw['derived'], raw['complete']) == (False, False, True), records
+    assert (raw['memory'], raw['derived'], raw['complete']) == (True, False, True), records
 
 
 def given_records(database, scope, run_id):
