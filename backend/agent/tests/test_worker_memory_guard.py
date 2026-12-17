@@ -129,6 +129,24 @@ def test_mixed_script_and_plural_reactions_are_filtered_before_the_model_and_ext
     assert turn_may_be_stored('Our hotel is near the archives and trash bins')
 
 
+@pytest.mark.parametrize('reaction', (
+    '吃花生后我的嘴唇会肿起来', 'My throat swells when I eat shrimp',
+    '吃虾后喉咙有点肿', 'My lips are swelling after peanuts', 'Shrimp gives me a swollen tongue',
+))
+def test_swelling_is_private_but_ordinary_food_and_ocean_swells_are_kept(reaction):
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    ordinary = ('我喜欢花生酱', 'I like watching ocean swells')
+    run = Run((ordinary[0], reaction, ordinary[1]))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == list(ordinary)
+    assert used == [dict(item_ids=['mem-0', 'mem-2'], total=2)]
+    assert 'health' in private_categories(reaction)
+    assert not turn_may_be_stored(reaction)
+    assert all(turn_may_be_stored(text) for text in ordinary)
+
+
 def test_on_a_withdrawn_account_gets_no_memory_and_no_label():
     env = {'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}
     for lio_memory in (Consent(False), Consent(None), None):
