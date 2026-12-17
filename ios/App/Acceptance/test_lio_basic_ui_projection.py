@@ -58,6 +58,21 @@ class ActualAXProjectionTests(unittest.TestCase):
             self.assertFalse(result['body_complete'])
             self.assertIn(label, result['errors'])
 
+    def test_settings_does_not_prove_that_a_draft_is_sendable(self):
+        base = [node('lio.chat.settings'), node('lio.composer', value='Draft'), node('lio.opening', 'Hello')]
+        self.assertFalse(project(base)['body_complete'])
+        self.assertFalse(project(base + [node('lio.send', enabled=False)])['body_complete'])
+        self.assertTrue(project(base + [node('lio.send')])['body_complete'])
+
+    def test_empty_settings_home_requires_usable_input_and_no_recovery(self):
+        base = [node('lio.chat.settings'), node('lio.composer', value='Ask Lio…'),
+                node('lio.voice'), node('lio.opening', 'Hello')]
+        self.assertTrue(project(base)['body_complete'])
+        for blocker in ['lio.chat.recovery', 'lio.chat.unconfirmed-draft', 'lio.progress',
+                        'lio.session.progress', 'lio.consent.ai-off']:
+            self.assertFalse(project(base + [node(blocker)])['body_complete'])
+        self.assertFalse(project(base[:1] + [node('lio.composer', enabled=False)] + base[2:])['body_complete'])
+
     def test_a_loaded_empty_chat_needs_its_actual_first_screen_content(self):
         base = [node('lio.menu'), node('lio.composer')]
         self.assertFalse(project(base)['body_complete'])

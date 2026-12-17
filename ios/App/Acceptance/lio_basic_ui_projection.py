@@ -11,7 +11,8 @@ class EvidenceUnknown(ValueError):
 
 ERROR_IDENTIFIERS = frozenset({
     'lio.failure', 'lio.read.failure', 'lio.chat.recovery', 'lio.reply.unavailable',
-    'lio.position.notice', 'lio.session.notice', 'lio.read.retry',
+    'lio.position.notice', 'lio.session.notice', 'lio.read.retry', 'lio.chat.unconfirmed-draft',
+    'lio.unsent.message', 'lio.consent.ai-off',
 })
 HISTORY_ERRORS = frozenset({'Couldn’t show your conversations.', '暂时看不到对话。'})
 
@@ -31,9 +32,36 @@ def semantic_nodes(nodes):
             yield node
 
 
+def chat_controls_ready(nodes):
+    """Observe enabled chat input separately from the Settings entry."""
+    if any(node['progress_indicator'] or node['identifier'] in {'lio.progress', 'lio.session.progress'}
+           for node in nodes):
+        return False
+    if any(node['identifier'] in ERROR_IDENTIFIERS for node in nodes):
+        return False
+    controls = {}
+    for node in semantic_nodes(nodes):
+        controls.setdefault(node['identifier'], []).append(node)
+    composers = controls.get('lio.composer', [])
+    if len(composers) != 1:
+        return False
+    if 'lio.chat.settings' not in controls:
+        menu = controls.get('lio.menu', [])
+        return bool(menu) and all(node['enabled'] and not node['value'] for node in menu)
+    if not composers[0]['enabled']:
+        return False
+    send = controls.get('lio.send', [])
+    if send:
+        return len(send) == 1 and send[0]['enabled']
+    # Empty input has a keyboard control instead of a Send button. A draft
+    # still needs the real enabled Send button before it can be submitted.
+    return (composers[0]['value'].strip() in {'', 'Ask Lio…', '问 Lio…'}
+            and any(node['enabled'] for node in controls.get('lio.voice', [])))
+
+
 def project(nodes):
     transcript, errors = [], []
-    draft, composer_seen, ready, progress, greetings = '', False, False, False, 0
+    draft, composer_seen, progress, greetings = '', False, False, 0
     progress = any(node['progress_indicator'] for node in nodes)
     answers_complete = True
     loaded_empty_content = False
@@ -53,9 +81,6 @@ def project(nodes):
             if composer_seen:
                 raise EvidenceUnknown('Actual composer is ambiguous')
             composer_seen, draft = True, node['value']
-        elif identifier == 'lio.menu':
-            # The menu stays enabled; while the chat cannot switch it reads "busy" as its value.
-            ready = node['enabled'] and not node['value']
         elif identifier == 'lio.progress':
             progress = True
         elif identifier == 'lio.opening':
@@ -66,6 +91,6 @@ def project(nodes):
         if identifier in ERROR_IDENTIFIERS or node['label'] in HISTORY_ERRORS:
             errors.append(text)
     return dict(transcript=transcript, draft=draft, errors=errors, greeting_count=greetings,
-                body_complete=composer_seen and ready and not progress and not errors
+                body_complete=composer_seen and chat_controls_ready(nodes) and not progress and not errors
                     and answers_complete and (bool(transcript) or loaded_empty_content)
                     and all(turn['answer'] for turn in transcript))

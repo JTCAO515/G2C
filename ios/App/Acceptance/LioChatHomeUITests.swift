@@ -72,10 +72,10 @@ import XCTest
         XCTAssertFalse(app.staticTexts["A synthetic reply."].exists)
         // Filling the draft focuses the composer, so dismiss its keyboard before tapping the tab bar.
         if app.keyboards.firstMatch.exists {
-            app.buttons["lio.menu"].tap()
-            let done = app.navigationBars.buttons[chinese ? "完成" : "Done"]
-            XCTAssertTrue(done.waitForExistence(timeout: 5), app.debugDescription)
-            done.tap()
+            app.buttons["lio.chat.settings"].tap()
+            let settings = app.navigationBars[chinese ? "设置" : "Settings"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 5), app.debugDescription)
+            settings.buttons.firstMatch.tap()
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         }
         let me = app.tabBars.buttons[chinese ? "我的" : "Me"]

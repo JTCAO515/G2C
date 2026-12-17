@@ -61,9 +61,15 @@ private struct LioChatArchiveIndex: View {
                                     .lineLimit(3)
                             }
                         }
-                    } footer: {
+                    }
+                    Section {
                         Text(language.text("Only chats available to this account on this device are listed. Opening one won’t change your current chat.",
                                            "这里只列出当前账号在本机可查的旧对话。查看时不会切换当前对话。"))
+                            .font(.footnote)
+                            .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("lio.archive.scope")
+                            .lioRow()
                     }
                 }
             } else { ProgressView() }
@@ -98,7 +104,8 @@ private struct LioChatArchiveDetail: View {
                 Text(language.text("Session unavailable. Reopen Settings.", "会话不可用，请重新打开设置。"))
             } else {
                 Text(language.text("Read only · Text messages only", "只读 · 仅显示文字消息"))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LioTheme.ink)
+                    .lioRow()
                 if loading {
                     ProgressView()
                 } else if failed {
