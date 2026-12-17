@@ -515,6 +515,22 @@ private actor ChatContinuityTransport: ClientTransport {
     private(set) var posts = 0
     private(set) var lookups = 0
     private(set) var timelineReads = 0
+    private(set) var lastPost: Data?
+    private var hasOriginal = false
+    func includeOriginal() { hasOriginal = true }
+    private var arrival: AsyncStream<Void>.Continuation?
+    private var held: CheckedContinuation<Void, Never>?
+
+    func pauseNextRead() -> AsyncStream<Void> {
+        let pair = AsyncStream<Void>.makeStream()
+        arrival = pair.continuation
+        return pair.stream
+    }
+
+    func releaseRead() {
+        held?.resume()
+        held = nil
+    }
     func loseNextReceipt() { loseReceipt = true }
     func holdLookup(_ held: Bool) { lookupHeld = held }
     func failLookups(_ value: Bool) { lookupFailure = value ? .serviceUnavailable : nil }
@@ -529,6 +545,7 @@ private actor ChatContinuityTransport: ClientTransport {
             posts += 1
             let body = try #require(body)
             let bytes = try await Data(collecting: body, upTo: 16_384)
+            lastPost = bytes
             originalDigest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
             let fields = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
             original = try LioTimelineWire.Send(messageID: #require(fields["message_id"] as? String),
@@ -545,8 +562,24 @@ private actor ChatContinuityTransport: ClientTransport {
             #expect(route.queryItems?.contains(.init(name: "input_sha256", value: digest)) == true)
             if lookupHeld { return try reply(["version": "LIO-message-lookup.2", "receipt": NSNull()]) }
             return try reply(["version": "LIO-message-lookup.2", "receipt": ["version": "LIO-message-receipt.2", "message_id": original.messageID, "conversation_id": id]])
+        case (.get, "/v1/lio/timeline"):
+            if hasOriginal {
+                return try reply(["version": "LIO-timeline.1", "conversation_id": id, "next_before": NSNull(),
+                                  "messages": [["message_id": "old", "text": "Original question", "answer": "Answer",
+                                                "status": "completed", "sources": []]]])
+            }
+            return try reply(["version": "LIO-timeline.1", "conversation_id": NSNull(),
+                              "messages": [], "next_before": NSNull()])
         case (.get, "/v2/lio/timeline"):
             timelineReads += 1
+            if let arrival {
+                self.arrival = nil
+                await withCheckedContinuation { continuation in
+                    held = continuation
+                    arrival.yield()
+                    arrival.finish()
+                }
+            }
             if let timelineFailure { return try reply(["failure": "unavailable"], status: timelineFailure) }
             let original = try #require(original)
             return try reply(["version": "LIO-timeline.2", "conversation_id": id, "next_before": NSNull(),
@@ -663,6 +696,233 @@ private actor ChatContinuityTransport: ClientTransport {
         #expect(older.rows.map(\.question) == ["earlier", "later"])
         #expect(position.draft == "keep this" && position.selectedID == chat?.id)
         #expect(await transport.reads == 2)
+    }
+
+    private func blank(_ fixture: ChatContinuityFixture) throws -> LioChatLibrary {
+        let position = LioChatContinuity()
+        let blank = Data("legacy-blank".utf8)
+        position.blankIDs.insert(blank)
+        position.selectedID = blank
+        position.updateDraft("  Never send this draft\n", for: blank)
+        let cold = LioChatContinuity()
+        try cold.restorePosition(position.encodedPosition())
+        return try fixture.library(continuity: cold)
+    }
+
+    private func recovery(_ library: LioChatLibrary) throws -> LioBlankRecovery {
+        let prompt = library.blankRecovery(session: session, bound: session.revision,
+                                           active: library.continuity?.selectedID, isCurrent: { true })
+        return try #require(prompt)
+    }
+
+    @Test func coldBlankRequiresConfirmationAndANewExplicitSend() async throws {
+        let fixture = try ChatContinuityFixture()
+        try await seed(fixture)
+        let initial = try blank(fixture)
+        let original = try #require(initial.continuity)
+        let blankID = try #require(original.selectedID)
+        let local = Data("local-existing".utf8)
+        original.localIDs[Data(savedID.utf8)] = "local-existing"
+        original.drafts[local] = "Own draft"
+        let cold = LioChatContinuity()
+        try cold.restorePosition(original.encodedPosition())
+        var writes = [Data]()
+        cold.bindPositionWriter { writes.append($0) }
+        let library = try fixture.library(continuity: cold)
+        let restored = try await library.restoreForHome()
+        #expect(restored?.id == blankID)
+        let before = writes.count
+        let prompt = try recovery(library)
+        let choice = try #require(try prompt.choices().first { !$0.original })
+        let review = try #require(try await prompt.review(choice))
+        #expect(cold.selectedID == blankID && cold.draft == original.draft && writes.count == before)
+        #expect(await fixture.transport.posts == 1)
+        let resumed = try prompt.confirm(review, session: session, currentDraft: cold.draft)
+        #expect(resumed.id == local && cold.selectedID == local && cold.draft == "Own draft")
+        #expect(cold.blankIDs == [blankID] && cold.drafts[blankID] == original.draft)
+        #expect(writes.count == before + 1)
+        #expect(throws: (any Error).self) { try prompt.confirm(review, session: session, currentDraft: cold.draft) }
+        #expect(library.blankRecovery(session: session, bound: session.revision, active: local, isCurrent: { true }) == nil)
+        let reopened = LioChatContinuity()
+        try reopened.restorePosition(try #require(writes.last))
+        let next = try fixture.library(continuity: reopened)
+        let nextChat = try await next.restoreForHome()
+        #expect(nextChat?.id == local && reopened.draft == "Own draft")
+        let drafts = try archive(next).unsentDrafts()
+        #expect(drafts.count == 1 && drafts.first?.id == blankID && drafts.first?.text == original.draft)
+        #expect(await fixture.transport.posts == 1)
+        #expect(await fixture.transport.lookups == 0)
+
+        let model = LioConversation(service: resumed.service)
+        await model.refreshTimeline()
+        #expect(model.turns.last?.answer == "A synthetic answer")
+        #expect(model.send("My new question", language: .english))
+        await model.receive(try #require(model.pending))
+        #expect(await fixture.transport.posts == 2)
+        let sent = try #require(await fixture.transport.lastPost)
+        let fields = try #require(JSONSerialization.jsonObject(with: sent) as? [String: Any])
+        #expect(fields["conversation_id"] as? String == savedID)
+        #expect(fields["new_conversation"] == nil)
+        #expect(fields["text"] as? String == "My new question")
+        #expect(cold.drafts[blankID] == original.draft)
+    }
+
+    @Test func cancellationAndLateReadCannotChangeTheBlankOrReuseAReview() async throws {
+        let fixture = try ChatContinuityFixture()
+        try await seed(fixture)
+        let library = try blank(fixture)
+        let position = try #require(library.continuity)
+        let prompt = try recovery(library)
+        let choice = try #require(try prompt.choices().first { !$0.original })
+        let started = await fixture.transport.pauseNextRead()
+        let late = Task { try await prompt.review(choice) }
+        for await _ in started { break }
+        prompt.cancel()
+        await fixture.transport.releaseRead()
+        await #expect(throws: CancellationError.self) { _ = try await late.value }
+        let again = try recovery(library)
+        let entry = try #require(try again.choices().first { !$0.original })
+        let review = try #require(try await again.review(entry))
+        again.cancel()
+        #expect(throws: (any Error).self) { try again.confirm(review, session: session, currentDraft: position.draft) }
+        #expect(library.selectedBlank && position.draft == "  Never send this draft\n")
+        #expect(await fixture.transport.posts == 1)
+    }
+
+    @Test func anotherAccountOrLostSessionCannotUseAConfirmedTarget() async throws {
+        let a = try ChatContinuityFixture(), b = try ChatContinuityFixture(account: "another")
+        try await seed(a)
+        try await seed(b)
+        let old = try blank(a), other = try blank(b)
+        let prompt = try recovery(old), foreign = try recovery(other)
+        let entry = try #require(try prompt.choices().first { !$0.original })
+        let review = try #require(try await prompt.review(entry))
+        let draft = try #require(old.continuity?.draft)
+        await #expect(throws: (any Error).self) { _ = try await foreign.review(entry) }
+        #expect(throws: (any Error).self) { try foreign.confirm(review, session: session, currentDraft: draft) }
+        #expect(throws: (any Error).self) {
+            try prompt.confirm(review, session: .init(revision: UUID(), available: true), currentDraft: draft)
+        }
+        a.recovery.invalidate()
+        #expect(throws: (any Error).self) { try prompt.confirm(review, session: session, currentDraft: draft) }
+        #expect(old.selectedBlank && other.selectedBlank)
+        #expect(await b.transport.timelineReads == 0)
+    }
+
+    @Test func failedPositionSaveNeverAttachesTheSenderOrMovesTheDraft() async throws {
+        let fixture = try ChatContinuityFixture()
+        try await seed(fixture)
+        let library = try blank(fixture)
+        let position = try #require(library.continuity)
+        let source = position.selectedID
+        let draft = position.draft
+        let prompt = try recovery(library)
+        let entry = try #require(try prompt.choices().first { !$0.original })
+        let review = try #require(try await prompt.review(entry))
+        position.bindPositionWriter { _ in throw RecoveryError.inactive }
+        #expect(throws: RecoveryError.inactive) {
+            try prompt.confirm(review, session: session, currentDraft: draft)
+        }
+        #expect(position.positionIssue != nil && library.selectedBlank)
+        #expect(position.selectedID == source && position.draft == draft)
+        #expect(position.drafts[entry.id] == nil)
+        #expect(await fixture.transport.posts == 1)
+    }
+
+    @Test func emptyOriginalCannotBeUsedToCreateAChat() async throws {
+        let fixture = try ChatContinuityFixture()
+        let library = try blank(fixture)
+        let prompt = try recovery(library)
+        let entries = try prompt.choices()
+        #expect(entries.count == 1)
+        let original = try #require(entries.first)
+        #expect(original.original)
+        let review = try await prompt.review(original)
+        #expect(review == nil)
+        #expect(library.selectedBlank && library.continuity?.draft == "  Never send this draft\n")
+        #expect(await fixture.transport.posts == 0)
+    }
+
+    @Test func originalRequiresANonemptyReadAndKeepsItsOwnDraft() async throws {
+        let fixture = try ChatContinuityFixture()
+        let library = try blank(fixture)
+        let position = try #require(library.continuity)
+        let old = try #require(position.selectedID)
+        position.drafts[library.currentID] = "Original draft"
+        let prompt = try recovery(library)
+        let choice = try #require(try prompt.choices().first)
+        await fixture.transport.includeOriginal()
+        let review = try #require(try await prompt.review(choice))
+        #expect(review.question == "Original question")
+        let chat = try prompt.confirm(review, session: session, currentDraft: position.draft)
+        #expect(chat.id == library.currentID && position.draft == "Original draft")
+        #expect(position.drafts[old] == "  Never send this draft\n")
+        #expect(await fixture.transport.posts == 0)
+        let model = LioConversation(service: chat.service)
+        #expect(model.send("Continue", language: .english))
+        await model.receive(try #require(model.pending))
+        let sent = try #require(await fixture.transport.lastPost)
+        let fields = try #require(JSONSerialization.jsonObject(with: sent) as? [String: Any])
+        #expect(fields["conversation_id"] as? String == savedID && fields["new_conversation"] == nil)
+    }
+
+    @Test func changingSelectionInvalidatesBothTheReviewAndTheEarlierRead() async throws {
+        let fixture = try ChatContinuityFixture()
+        try await seed(fixture)
+        let library = try blank(fixture)
+        let prompt = try recovery(library)
+        let choices = try prompt.choices()
+        let saved = try #require(choices.first { !$0.original })
+        let original = try #require(choices.first { $0.original })
+        let arrival = await fixture.transport.pauseNextRead()
+        let first = Task { try await prompt.review(saved) }
+        for await _ in arrival { break }
+        let empty = try await prompt.review(original)
+        #expect(empty == nil)
+        await fixture.transport.releaseRead()
+        await #expect(throws: CancellationError.self) { _ = try await first.value }
+        let confirmed = try #require(try await prompt.review(saved))
+        prompt.revokeReview()
+        let draft = try #require(library.continuity?.draft)
+        #expect(throws: (any Error).self) { try prompt.confirm(confirmed, session: session, currentDraft: draft) }
+        #expect(library.selectedBlank && library.continuity?.draft == draft)
+        #expect(await fixture.transport.posts == 1)
+    }
+
+    @Test func cleanFirstLaunchDoesNotEnterBlankRecovery() throws {
+        let fixture = try ChatContinuityFixture()
+        let library = try fixture.library()
+        #expect(!library.selectedBlank)
+        #expect(library.blankRecovery(session: session, bound: session.revision, active: library.currentID,
+                                      isCurrent: { true }) == nil)
+        #expect(library.continuity?.selectedID == nil)
+    }
+
+    @Test func unresolvedFirstSendBlocksDepartureEvenWhenLocalPositionIsOlder() async throws {
+        let fixture = try ChatContinuityFixture()
+        try await seed(fixture)
+        let library = try blank(fixture)
+        let position = try #require(library.continuity)
+        let selected = try #require(position.selectedID)
+        let prompt = try recovery(library)
+        let entry = try #require(try prompt.choices().first { !$0.original })
+        let review = try #require(try await prompt.review(entry))
+        let send = try LioTimelineWire.Send(messageID: UUID().uuidString, text: "Unknown first",
+                                             locale: .english, destination: .newChat)
+        try fixture.recovery.stage(messageID: send.messageID, originalUTF8: send.originalUTF8, lease: fixture.lease)
+        #expect(throws: RecoveryError.queryOnly) { try prompt.choices() }
+        let op = try fixture.recovery.beginSubmission(messageID: send.messageID, lease: fixture.lease)
+        #expect(throws: RecoveryError.queryOnly) { try prompt.choices() }
+        try fixture.recovery.observeUnknown(op.operation)
+        #expect(throws: RecoveryError.queryOnly) {
+            try prompt.confirm(review, session: session, currentDraft: position.draft)
+        }
+        position.firstQuestions[selected] = LioQuestion(messageID: send.messageID, text: "Unknown first", language: .english)
+        #expect(library.blankRecovery(session: session, bound: session.revision, active: selected, isCurrent: { true }) == nil)
+        #expect(try fixture.recovery.action(messageID: send.messageID, lease: fixture.lease)?.phase == .queryRequired)
+        #expect(await fixture.transport.lookups == 0)
+        #expect(await fixture.transport.posts == 1)
+        #expect(position.selectedID == selected)
     }
 
     @Test func blankDraftNeverCreatesAConversation() async throws {

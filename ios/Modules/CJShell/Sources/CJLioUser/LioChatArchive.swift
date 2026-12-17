@@ -1,7 +1,7 @@
 import CJMessageHTTP
 import Foundation
 
-/// Bound to one verified home and its selected chat. No chat service or draft escapes into the reader.
+/// Bound to one verified home and its selected chat. Local drafts stay separate from server history.
 @MainActor struct LioChatArchive {
     struct Entry: Identifiable {
         fileprivate let reader: UUID
@@ -52,6 +52,21 @@ import Foundation
         self.active = active
         self.revision = revision
         self.currentSession = isCurrent
+    }
+
+    struct LocalDraft: Identifiable {
+        let id: Data
+        let text: String
+    }
+
+    func unsentDrafts() throws -> [LocalDraft] {
+        guard isCurrent() else { throw MessageHTTPFailure.credentialsUnavailable }
+        _ = try client.savedChats()
+        return position.blankIDs.sorted { $0.lexicographicallyPrecedes($1) }.compactMap { key in
+            guard key != active, position.firstQuestions[key] == nil,
+                  let text = position.drafts[key], !text.isEmpty else { return nil }
+            return LocalDraft(id: key, text: text)
+        }
     }
 
     func entries() throws -> [Entry] {

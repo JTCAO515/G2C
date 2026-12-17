@@ -132,6 +132,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var conversation: LioConversation
     @State private var defaultTripPlan: LioTripPlan?
     @State private var selectedChat: LioChatSession?
+    @State private var blankRecovery: LioBlankRecovery?
     @State private var restoringChat: Bool
     @State private var restoreChatFailure: LioFailureDiagnosis?
     @State private var restoreChatRequest = 0
@@ -651,11 +652,15 @@ public struct LioHome<MenuContent: View>: View {
             if selection != .chat {
                 focusesAskedDraft = false
                 settingsOpen = false
+                cancelBlankRecovery()
             }
             if !focusesAskedDraft { typing = false }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { typing = false }
+            if phase != .active {
+                typing = false
+                cancelBlankRecovery()
+            }
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -704,6 +709,15 @@ public struct LioHome<MenuContent: View>: View {
         }
         .task(id: pending?.id) {
             if let pending { await conversation.receive(pending) }
+        }
+        .sheet(item: $blankRecovery) { recovery in
+            LioBlankRecoverySheet(recovery: recovery, language: language) { review in
+                try continueChat(recovery, review: review)
+            }
+        }
+        .onChange(of: session?.revision) { _, _ in cancelBlankRecovery() }
+        .onChange(of: chatControlsSuspended) { _, suspended in
+            if suspended { cancelBlankRecovery() }
         }
         .sheet(item: $profileEdit) { edit in
             LioProfileChangeSheet(entry: edit.entry, language: language,
@@ -945,6 +959,15 @@ public struct LioHome<MenuContent: View>: View {
             Text(language.text("This draft has no confirmed conversation. Sending is paused. You can read past chats in Settings.",
                                "这份草稿没有已确认的对话，暂时无法发送。可在设置里只读查看旧对话。"))
                 .accessibilityIdentifier("lio.chat.unconfirmed-draft")
+            if canRecoverBlank {
+                Button(language.text("Continue an existing chat", "继续已有对话")) {
+                    typing = false
+                    blankRecovery = chatLibrary?.blankRecovery(session: session, bound: boundRuntime, active: chatID,
+                                                              isCurrent: toolsSessionIsCurrent)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("lio.chat.resume")
+            }
         } else if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
                 if showsRedesignedChatHome {
@@ -1077,6 +1100,39 @@ public struct LioHome<MenuContent: View>: View {
         return chatLibrary?.archive(session: session, bound: boundRuntime, active: chatID) { [router, toolsSessionIsCurrent] in
             router.tab == .chat && toolsSessionIsCurrent()
         }
+    }
+
+    private var canRecoverBlank: Bool {
+        guard let chatID, let session, session.available, boundRuntime == session.revision,
+              chatLibrary?.continuity?.isUnsentBlank(chatID) == true else { return false }
+        return canRespondToChat && conversation.turns.isEmpty && tab == .chat
+            && chatLibrary?.continuity?.positionIssue == nil && toolsSessionIsCurrent()
+    }
+
+    private func cancelBlankRecovery() {
+        blankRecovery?.cancel()
+        blankRecovery = nil
+    }
+
+    private func continueChat(_ recovery: LioBlankRecovery, review: LioBlankRecovery.Review) throws {
+        guard blankRecovery === recovery, canRecoverBlank, let position = chatLibrary?.continuity else {
+            throw SessionRefreshFailure.changedConversation
+        }
+        let chat = try recovery.confirm(review, session: session, currentDraft: draft)
+        conversation.suspendForSessionRefresh()
+        selectedChat = chat
+        conversation = LioConversation(service: chat.service)
+        draft = position.draft
+        questionDrafts = [:]
+        profileEdit = nil
+        opening = .hidden
+        tripPath = []
+        memoryNotice = nil
+        followsAnswer = true
+        entering = []
+        completedBodies = []
+        seenMemoryTags = []
+        refreshRequest += 1
     }
 
     private var selectedBlank: Bool { chatLibrary?.selectedBlank == true }
@@ -1370,13 +1426,16 @@ public struct LioHome<MenuContent: View>: View {
 
     /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
     private var composer: some View {
+        let owner = conversation
         let placeholder = language.text("Ask Lio…", "问 Lio…")
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let canSend = !selectedBlank && !empty && conversation.pending == nil && !settingsOpen && consent.allowsAIProcessing
         let arrowColor: Color = colorScheme == .dark ? .black : .white
         let showsJump = !followsAnswer && !conversation.turns.isEmpty
         return HStack(alignment: .bottom, spacing: 0) {
-            TextField(placeholder, text: Binding(get: { draft }, set: { setDraft($0) }),
+            TextField(placeholder, text: Binding(get: { draft }, set: {
+                if conversation === owner { setDraft($0) }
+            }),
                       prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
                 .font(.body)
                 .foregroundStyle(LioTheme.ink)

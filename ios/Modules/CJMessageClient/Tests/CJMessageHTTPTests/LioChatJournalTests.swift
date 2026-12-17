@@ -7,6 +7,29 @@ import Testing
 
 @MainActor
 struct LioChatJournalTests {
+    @Test func credentialWaitBlocksBlankRecoveryBeforeThereIsAJournalEntry() async throws {
+        let scope = try StorageScope(environment: "synthetic", account: UUID().uuidString)
+        let recovery = MessageRecovery(storage: ChatJournalStore())
+        let lease = try recovery.activate(scope)
+        let exit = ChatJournalExit()
+        let credentials = ChatJournalCredentials()
+        let client = try makeClient(scope, lease, recovery: recovery, exit: exit, credentials: credentials)
+        let first = try LioTimelineWire.Send(messageID: "starting", text: "Beijing trip",
+                                             locale: .english, destination: .newChat)
+        var checked = false
+        credentials.beforeToken = { () throws -> Void in
+            #expect(try recovery.action(messageID: first.messageID, lease: lease) == nil)
+            #expect(try client.savedChats().isEmpty)
+            #expect(throws: RecoveryError.queryOnly) { try client.savedChats(requiringSettledFirstSends: true) }
+            checked = true
+        }
+        _ = try await client.submit(first)
+        credentials.beforeToken = nil
+        #expect(checked)
+        #expect(try client.savedChats(requiringSettledFirstSends: true).count == 1)
+        #expect(await exit.originals == [first.originalUTF8])
+    }
+
     @Test func verifiedFirstReceiptReopensOnlyForTheSameAccount() async throws {
         let store = ChatJournalStore()
         let scope = try StorageScope(environment: "synthetic", account: UUID().uuidString)
@@ -132,19 +155,23 @@ struct LioChatJournalTests {
     }
 
     private func makeClient(_ scope: StorageScope, _ lease: Lease, recovery: MessageRecovery,
-                            exit: ChatJournalExit) throws -> LioTimelineHTTP {
+                            exit: ChatJournalExit, credentials: ChatJournalCredentials = .init()) throws -> LioTimelineHTTP {
         let endpoint = try MessageEndpoint(url: #require(URL(string: "https://synthetic.invalid")),
                                            maximumRequestBytes: 16_384, maximumResponseBytes: 65_536)
         let transport = try NoRedirectTransport(interceptedTransport: exit, messageEndpoint: endpoint,
                                                 validateMessage: {}, lio: true)
-        return LioTimelineHTTP(scope: scope, lease: lease, credentials: ChatJournalCredentials(),
+        return LioTimelineHTTP(scope: scope, lease: lease, credentials: credentials,
                                transport: transport, firstChatRecovery: recovery)
     }
 }
 
 @MainActor
 private final class ChatJournalCredentials: MessageCredentialsProvider {
-    func bearer(for scope: StorageScope, lease: Lease) async throws -> String? { "fixture" }
+    var beforeToken: (@MainActor () throws -> Void)?
+    func bearer(for scope: StorageScope, lease: Lease) async throws -> String? {
+        try beforeToken?()
+        return "fixture"
+    }
 }
 
 @MainActor

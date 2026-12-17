@@ -26,6 +26,7 @@ private struct LioChatArchiveIndex: View {
     let language: LioLanguage
     @Environment(\.scenePhase) private var phase
     @State private var entries: [LioChatArchive.Entry]?
+    @State private var drafts: [LioChatArchive.LocalDraft] = []
     @State private var failed = false
     @State private var attempt = 0
 
@@ -37,7 +38,14 @@ private struct LioChatArchiveIndex: View {
                 Text(language.text("Couldn’t read the chat list.", "暂时打不开旧对话列表。"))
                 Button(language.text("Try again", "重试")) { attempt += 1 }
             } else if let entries {
-                if entries.isEmpty {
+                if !drafts.isEmpty {
+                    Section(language.text("Unsent drafts on this device", "本机未发送的草稿")) {
+                        ForEach(drafts) { draft in
+                            Text(verbatim: draft.text).textSelection(.enabled)
+                        }
+                    }
+                }
+                if entries.isEmpty && drafts.isEmpty {
                     Text(language.text("No past chats found on this device.", "本机没有找到其他对话。"))
                         .accessibilityIdentifier("lio.archive.empty")
                 } else {
@@ -65,7 +73,10 @@ private struct LioChatArchiveIndex: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: attempt) {
             failed = false
-            do { entries = try archive.entries() }
+            do {
+                entries = try archive.entries()
+                drafts = try archive.unsentDrafts()
+            }
             catch { failed = true }
         }
     }
