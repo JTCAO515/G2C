@@ -137,7 +137,7 @@ struct LioMeHomePage: View {
         let view: AnyView
     }
 
-    private var memoryState: LioUnderstandingMemoryState { pages.memory?.state ?? .loaded([], complete: true) }
+    private var memoryState: LioUnderstandingMemoryState { .forCard(pages.memory) }
 
     /// The card reads memories only while it is on screen and no other memory page is over it: they share one host.
     private var reading: Bool {
@@ -257,117 +257,107 @@ struct LioMeHomePage: View {
 
     // MARK: - What Lio knows about you
 
-    @ViewBuilder private var understanding: some View {
+    /// One card (#3375): what the traveller filled in, then what Lio remembers.
+    private var understanding: some View {
         let state = memoryState
-        let memories = state.items
-        // Lio reads the saved memories and not the profile, so the two are shown apart.
-        let groups = LioMeUnderstanding.groups(profile: nil, memories: memories, language: language)
-        Section {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                titleRow(LioMeUnderstanding.updatedAt(profile: nil, memories: memories))
-                switch state {
-                case .loading:
-                    if groups.isEmpty { ProgressView().frame(maxWidth: .infinity) } else { narrative(memories) }
-                case .failed:
-                    Text(language.text("Couldn’t show your memories right now.", "暂时看不到你的记忆。"))
-                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("lio.me.understanding.failed")
+        let stored = profile.profile
+        let items = LioMeUnderstanding.card(profile: stored, memory: state, language: language)
+        return Section {
+            titleRow(LioMeUnderstanding.updatedAt(profile: stored, memories: state.items))
+            ForEach(items) { item in cardItem(item) }
+        }
+        .lioRow()
+    }
+
+    @ViewBuilder private func cardItem(_ item: LioMeCardItem) -> some View {
+        switch item {
+        case .part(let part):
+            partTitle(part)
+        case .group(let kind):
+            let titles = kind.titles()
+            LioMeBilingual(language, titles.en, titles.zh, font: .footnote.weight(.semibold), color: LioTheme.inkSecondary)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.me.understanding.group.\(kind.rawValue)")
+                .listRowSeparator(.hidden, edges: .bottom)
+        case .row(let row):
+            rowView(row)
+        case .answerUse(let use):
+            Text(verbatim: use.note(language))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 4)
+                .accessibilityIdentifier("lio.me.profile.not-used")
+        case .loading:
+            ProgressView().frame(maxWidth: .infinity, minHeight: 44)
+        case .failed:
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                Text(language.text("Couldn’t show your memories right now.", "暂时看不到你的记忆。"))
+                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.me.understanding.failed")
+                if let memory = pages.memory {
                     Button {
-                        Task { await pages.memory?.appear() }
+                        Task { await memory.appear() }
                     } label: {
                         Text(language.text("Try again", "重试"))
                             .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
                             .frame(minHeight: 44, alignment: .leading)
                             .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.borderless)
                     .disabled(clearing)
-                case .loaded:
-                    narrative(memories)
                 }
             }
-            .padding(.vertical, 4)
-        }
-        .lioRow()
-        groupSections(groups)
-        if let stored = profile.profile {
-            profileCard(stored)
+        case .empty:
+            Text(language.text("Nothing remembered yet. Tell Lio what you like when you chat.",
+                               "还没有记住的内容。聊天时告诉 Lio 你喜欢什么。"))
+                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 4)
+                .accessibilityIdentifier("lio.me.understanding.empty")
         }
     }
 
-    @ViewBuilder private func profileCard(_ stored: LioMeProfile) -> some View {
-        let groups = LioMeUnderstanding.groups(profile: stored, memories: [], language: language)
-        Section {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                LioMeBilingual(language, "Your profile", "你的资料", font: LioTheme.display(.headline).weight(.semibold))
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("lio.me.profile.title")
-                if let updated = stored.updatedAt { updatedLine(updated) }
-                let sentences = LioMeUnderstanding.profileNarrative(stored, language: language)
-                if !sentences.isEmpty {
-                    Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
-                        .font(.subheadline)
-                        .foregroundStyle(LioTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+    private func partTitle(_ part: LioMeCardItem.Part) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: LioTheme.Spacing.xs))
+        let titles = part.titles()
+        return layout {
+            LioMeBilingual(language, titles.en, titles.zh, font: .headline)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.me.understanding.part.\(part.rawValue)")
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+            if part == .remembers, memoryPage != nil {
+                Button { showingMemory = true } label: {
+                    Text(language.text("Edit", "编辑"))
+                        .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                        .fixedSize()
+                        .frame(minWidth: 44, minHeight: 44, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
+                        .contentShape(Rectangle())
                 }
-                Text(verbatim: LioMeUnderstanding.notUsedInAnswers(language))
-                    .font(.footnote)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("lio.me.profile.not-used")
+                .buttonStyle(.borderless)
+                .disabled(clearing)
+                .accessibilityIdentifier("lio.me.understanding.edit")
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 4)
         }
-        .lioRow()
-        groupSections(groups)
-    }
-
-    private func groupSections(_ groups: [LioUnderstandingGroup]) -> some View {
-        ForEach(groups) { group in
-            Section {
-                ForEach(group.rows) { row in
-                    rowView(row)
-                }
-            } header: {
-                let titles = group.kind.titles()
-                LioMeSectionTitle(language: language, en: titles.en, zh: titles.zh)
-                    .accessibilityIdentifier("lio.me.understanding.group.\(group.id)")
-            }
-            .lioRow()
-        }
+        .frame(minHeight: 44)
+        .listRowSeparator(.hidden, edges: .bottom)
     }
 
     private func titleRow(_ updated: Date?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: LioTheme.Spacing.xs))
-            layout {
-                LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
-                               font: LioTheme.display(.headline).weight(.semibold))
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("lio.me.understanding.title")
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                if memoryPage != nil {
-                    Button { showingMemory = true } label: {
-                        Text(language.text("Edit", "编辑"))
-                            .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
-                            .fixedSize()
-                            .frame(minWidth: 44, minHeight: 44, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(clearing)
-                    .accessibilityIdentifier("lio.me.understanding.edit")
-                }
-            }
+            LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
+                           font: LioTheme.display(.headline).weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.me.understanding.title")
             if let updated {
                 updatedLine(updated)
                     .accessibilityIdentifier("lio.me.understanding.updated")
             }
         }
+        .padding(.vertical, 4)
     }
 
     private func updatedLine(_ updated: Date) -> some View {
@@ -378,17 +368,41 @@ struct LioMeHomePage: View {
             .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
     }
 
-    private func narrative(_ memories: [LioUnderstandingMemoryItem]) -> some View {
-        let sentences = LioMeUnderstanding.memoryNarrative(memories, language: language)
-        return Text(verbatim: sentences.joined(separator: language == .chinese ? "" : " "))
-            .font(.subheadline)
-            .foregroundStyle(LioTheme.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityIdentifier("lio.me.understanding.narrative")
+    private func rowView(_ row: LioUnderstandingRow) -> some View {
+        HStack(spacing: LioTheme.Spacing.xs) {
+            rowButton(row)
+            if LioMeUnderstanding.showsDeleteButton(row, editable: profile.editable)
+                || (row.memoryID != nil && pages.memoryDeletion != nil) {
+                deleteButton(row)
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if deletable(row), !profile.saving {
+                Button(role: nil) { delete(row) } label: {
+                    Label(language.text("Delete", "删除"), systemImage: "trash")
+                }
+                .tint(.red)
+            }
+        }
     }
 
-    private func rowView(_ row: LioUnderstandingRow) -> some View {
+    /// Swiping is not something a traveller finds: a row also carries its delete button. Both ask first.
+    private func deleteButton(_ row: LioUnderstandingRow) -> some View {
+        Button { delete(row) } label: {
+            Image(systemName: "trash")
+                .font(.body)
+                .foregroundStyle(LioTheme.vermilion)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .disabled(!deletable(row) || profile.saving)
+        .opacity(!deletable(row) || profile.saving ? 0.35 : 1)
+        .accessibilityLabel(language.text("Delete \(row.text)", "删除\(row.text)"))
+        .accessibilityIdentifier("lio.me.understanding.delete.\(row.id)")
+    }
+
+    private func rowButton(_ row: LioUnderstandingRow) -> some View {
         Button { open(row) } label: {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 Text(verbatim: row.text)
@@ -408,14 +422,6 @@ struct LioMeHomePage: View {
         }
         .buttonStyle(.plain)
         .disabled(clearing || profile.saving)
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            if deletable(row) {
-                Button(role: nil) { delete(row) } label: {
-                    Label(language.text("Delete", "删除"), systemImage: "trash")
-                }
-                .tint(.red)
-            }
-        }
         .accessibilityIdentifier("lio.me.understanding.row.\(row.id)")
     }
 
@@ -590,7 +596,7 @@ struct LioMeHomePage: View {
                 .environment(\.lioOpenMemoryItem, memoryItem)
         } else {
             NavigationStack {
-                Text(language.text("Nothing saved yet.", "还没有记住的内容。"))
+                Text(language.text("Couldn’t show your memories right now.", "暂时看不到你的记忆。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .lioPageCanvas()
