@@ -178,17 +178,57 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_qualified_trip_refusals_stay_blocked_across_revisions(self):
+        # Pin the union of the old and new denials, including qualified objects
+        # that 8daf4cc87 blocked but 5b3722caf let through. No Git history needed.
+        for action in ('update', 'modify', 'change', 'touch', 'edit', 'start', 'make', 'build', 'add', 'put',
+                       'plan', 'open', 'refresh'):
+            for target in ('my current trip', 'the itinerary for next week', 'my Shanghai itinerary',
+                           'our upcoming trip', 'a separate journey for Beijing'):
+                with self.subTest(action=action, target=target):
+                    self.assertTrue(lio_harness_trip.journey_read_only(f"please don't {action} {target}."))
+        for action in ('动', '建', '添加', '加入', '更新', '更改', '修改', '规划', '安排'):
+            for target in ('我现在的行程', '我已有的出行', '一个去北京的行程', '我们下周的上海行程', '之前保存的旅行'):
+                with self.subTest(action=action, target=target):
+                    self.assertTrue(lio_harness_trip.journey_read_only(f'请不要帮我{action}{target}。'))
+
     def test_refusal_anywhere_vetoes_every_journey_path(self):
         from test_lio_harness_host import Legacy, Worker, run
 
         for request, refusal in (
                 ('I want to visit China.', 'Please do not create a journey.'),
+                ('I want to visit China.', "Please don't update my current trip."),
+                ('I want to visit China.', 'Do not modify my current itinerary.'),
+                ('Do I need a visa to enter China?', "Please don't update my current trip."),
+                ('I want to visit China.', "I don't want you creating a new trip."),
+                ('I want to visit China.', "I don't want you changing my Beijing itinerary."),
+                ('Plan a trip to Shanghai.', 'Do not touch the trip I already have.'),
+                ('Plan a trip to Shanghai.', 'Please avoid touching my original trip.'),
+                ('Plan a trip to China.', 'Do not rewrite my Beijing itinerary.'),
+                ('I want to visit China.', "Don't adjust my Shanghai trip."),
+                ('I want to visit China.', 'Please leave my existing itinerary as it is.'),
+                ('Plan a trip to Shanghai.', "Please don't change my shopping trip."),
+                ('Plan a trip to Beijing.', 'I would rather not overwrite my travel plans.'),
+                ('Plan a trip to Shanghai.', 'I have not saved a trip yet. Do not add this to my upcoming trip.'),
+                ('我想去北京旅游。', '别动我现在的行程。'),
+                ('我想去北京旅游。', '请不要动我已有的出行。'),
+                ('我想去北京旅游。', '不要帮我建一个去北京的行程。'),
+                ('我想去北京旅游。', '请不要碰当前行程。'),
+                ('我想去北京旅游。', '不要调整我的购物行程。'),
+                ('我想去北京旅游。', '请勿覆盖我原有的出行。'),
+                ('我想去北京旅游。', '不要添加购物行程。'),
+                ('我想去北京旅游。', '不要修改我原来太早的行程。'),
+                ('帮我规划上海三日游。', '别动我下周去上海的行程。'),
+                ('帮我规划上海三日游。', '不要安排购物行程，也别改我现有的行程。'),
                 ('Plan a trip to Beijing.', 'Read only.'),
                 ('What should I see in Shanghai?', 'Just advice, please.'),
                 ('Can you plan a trip to China for two?', 'Don’t save anything.'),
                 ('Do I need a visa to enter China?', 'Please don’t update my trip.'),
                 ('I want to visit China.', 'Without creating a trip.'),
                 ('I want to visit China.', 'No new journeys please.'),
+                ('Plan 3 days in Shanghai.', "I don't want any trips saved."),
+                ('Plan 3 days in Shanghai.', 'I have not agreed to save any trips yet.'),
+                ('帮我规划上海三日游。', '我还没有同意保存任何旅行计划。'),
                 ('I want to visit China.', 'Please do not plan a trip.'),
                 ('Plan a trip to China.', 'Keep my journey unchanged.'),
                 ('We are visiting China for a week.', 'No writes please.'),
@@ -251,6 +291,23 @@ class Wiring(unittest.TestCase):
         for request, context in (
                 ('Can you plan a trip to Shanghai?', 'I have no trips booked yet.'),
                 ('Plan 3 days in Shanghai.', 'I have no trip planned.'),
+                ('Plan 3 days in Shanghai.', "I haven't saved any trips yet."),
+                ('Can you plan a trip to Shanghai?', "I haven't saved a trip yet."),
+                ('Plan 3 days in Shanghai.', "I don't have any saved trips."),
+                ('Plan a trip to China.', 'We have not saved an itinerary yet.'),
+                ('Plan a trip to Shanghai.', "We don't have any trips saved yet."),
+                ('Plan a trip to China.', 'I have never saved a travel plan before.'),
+                ('Plan a trip to China.', 'We have not yet saved an itinerary.'),
+                ('Plan a trip to Shanghai.', 'I have not saved any trips so far.'),
+                ('Plan a trip to Beijing.', 'I have no trips booked for next week.'),
+                ('Plan a trip to Shanghai.', 'I have no trips to Shanghai yet.'),
+                ('Plan 3 days in Shanghai.', 'There are no saved journeys yet.'),
+                ('Plan a trip to Shanghai.', "I haven't saved any trips yet, please don't plan shopping trips."),
+                ('帮我规划上海三日游。', '我还没保存过任何旅行计划。'),
+                ('帮我规划上海三日游。', '我们目前没有保存过出行。'),
+                ('帮我规划上海三日游。', '我从来没有保存过旅行计划。'),
+                ('帮我规划上海三日游。', '我目前还没有已保存的行程。'),
+                ('帮我规划上海三日游。', '我之前还没有保存过出行计划。'),
                 ('Plan a trip to China.', 'We currently have no journey scheduled.'),
                 ('Plan a trip to Beijing.', 'There are no trips on my calendar.'),
                 ('Plan a trip to Shanghai.', 'No trips booked yet.'),
@@ -259,6 +316,10 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip to Shanghai.', 'Please do not plan shopping trips.'),
                 ('Plan a trip to Shanghai.', 'Do not add shopping to my itinerary.'),
                 ('Plan a trip to Shanghai.', 'Please do not make my trip too tight.'),
+                ('Plan a trip to Shanghai.', 'Please do not change hotels.'),
+                ('Plan a trip to Shanghai.', 'I do not want to change trains during my trip.'),
+                ('Plan a trip to Shanghai.', 'Do not make my itinerary too busy.'),
+                ('Plan a trip to Shanghai.', "Don't add shopping stops to the trip."),
                 ('帮我规划上海三日游。', '我还没有保存的行程。'),
                 ('帮我规划上海三日游。', '不要安排购物行程。'),
                 ('帮我规划上海三日游。', '不要安排太早的行程。'),

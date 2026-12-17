@@ -14,7 +14,7 @@ from .lio_clarification_link import FIELDS, link_reply
 from .lio_harness.data import TripFile
 from .lio_harness.switch import safety_profile_enabled, trip_ensure_enabled, trip_read_enabled
 from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST, planning_withdrawn
-from .lio_positive_trip import known_destination, supports
+from .lio_positive_trip import known_city_term, known_destination, supports
 
 _audit = logging.getLogger('cj_usage.audit')
 # Eligible rows only. The host also needs evidence in this turn before it can call first_journey.
@@ -28,8 +28,7 @@ _READ_ONLY = re.compile(
     r'\bread[\s\u2010-\u2014-]+only\b|\b(?:advice|information|suggestions?|preview|discussion) only\b|'
     r'\b(?:only|just) (?:want (?:to )?|need |give me |for )?(?:advice|information|suggestions?|discuss|chat|talk|browsing|asking|ask|answer)\b')
 
-_TRIP_NOUN = r'(?:journeys?|trips?|itinerar(?:y|ies)|travel plans?)'
-_TRIP_OBJECT_EN = rf'(?:(?:a|an|the|my|our|this|any|another|new|existing) )*(?:{_TRIP_NOUN}|one)\b'
+_TRIP_NOUN = r'(?:journeys?|trips?|itinerar(?:y|ies)|(?:travel|trip) plans?)'
 _DATA_EN = r'(?:changes|records?|history|activity|timestamps?|last[_ ](?:active(?:_at)?|seen)|anything|information|data)'
 
 # Refusing permission is sufficient even when the action is implicit ("I don't consent
@@ -40,56 +39,81 @@ _NO_PERMISSION = re.compile(
     r"\b(?:not|don't|didn't|haven't|won't|never|without|refuse(?: to)?|decline|withdraw|revoke|no) "
     r'(?:(?:give|given|grant|granted|giving|granting) (?:(?:you|the app|lio) )?)?(?:(?:my|our|your|any) )?'
     r'(?:consent(?:ed|ing)?|authori[sz](?:e|ed|ing|ation)|permission|approval|approve|'
-    rf'(?:permit|allow|agree to) (?:{_TRIP_OBJECT_EN}|(?:creating|opening|saving|recording|updating|refreshing)))\b')
+    rf'(?:permit|allow|agree to)\b[^.!?;]{{0,48}}\b(?:{_TRIP_NOUN}|one|creating|opening|saving|recording|updating|refreshing))\b')
 
-# Only a generic trip object makes "plan/arrange" itself a refusal. A request to
-# omit a particular activity or time of day constrains the contents of a plan.
-_TRIP_OBJECT_ZH = r'(?:我的|我们的|任何|新的?|现有的?|这[次份个趟]|一[份趟个])*(?:出行|行程|旅行)'
-_DATA_ZH = r'(?:时间|记录|信息|资料|数据|内容|偏好|行程|出行|对话|消息|历史)'
+# Keep the broad refusal boundary. Possessives, dates,
+# destinations and other modifiers do not grant permission to touch a trip.
+_TRIP_ZH = r'(?:出行|行程|旅程|旅行|旅游计划)'
+_DATA_ZH = rf'(?:时间|记录|信息|资料|数据|内容|偏好|{_TRIP_ZH}|对话|消息|历史)'
 _NO_WRITE_ZH = re.compile(
-    r'(?:出行|行程)(?:保持不变|不要动|别动)|'
-    r'(?:(?:别|勿|无需|拒绝|禁止|不(?:要|必|用|许|想|做|作|再|准|得|允许|需要|希望|进行))[^，,。！？.!?；;]{0,20}|不)'
-    r'(?:创[建立]|新建|建立|新增|新开|生成|更新|写入|刷新|留存|存储|储存|存下|持久化|记住|记录|记下|'
+    rf'{_TRIP_ZH}(?:保持不变|不要动|别动)|'
+    r'(?:(?:别|勿|无需|拒绝|禁止|不(?:要|必|用|许|想|做|作|再|准|得|允许|同意|需要|希望|进行))[^，,。！？.!?；;]{0,20}|不)'
+    r'(?:创[建立]|新建|建立|新增|新开|生成|添加|更新|修改|更改|写入|刷新|留存|存储|储存|存下|持久化|记住|记录|记下|'
     r'(?:存|记)(?:任何|这些?|我的)|'
-    rf'(?:存|记|修改|更改|改动|变更)(?:$|[，,。！？.!?；;]|[^，,。！？.!?；;]{{0,16}}{_DATA_ZH})|'
-    rf'(?:建|动|加入|添加|增加|开|规划|安排)(?:到|进)?{_TRIP_OBJECT_ZH})')
+    rf'(?:存|记|改动|变更)(?:$|[，,。！？.!?；;]|[^，,。！？.!?；;]{{0,24}}{_DATA_ZH})|'
+    rf'(?:建|动|改|碰|调整|重写|覆盖|替换|放进|加入|增加|开|规划|安排)[^，,。！？.!?；;]{{0,24}}{_TRIP_ZH})')
 
-_DIRECTIVE_END = r'(?=$|[.,!?;。！？；，]| (?:please|for me|for now|at all|should|must|now|right now|in the app|is to be|are to be)\b)'
-# A bare "no trips" instruction has neither a subject asserting a fact nor a
-# qualifier like "booked yet". Other refusals must govern an action or permission.
-_NO_RECORD = re.compile(
-    r'\bno (?:new )?(?:changes|updates|records?|edits?|writes?)\b(?! of\b)|'
-    rf'(?:^|[,.!?;。！？；，:：—–\n]\s*|\b(?:please|want|need|with|and|but) )no (?:new )?{_TRIP_NOUN}{_DIRECTIVE_END}|'
-    rf'\bno {_TRIP_NOUN} (?:creation|updates?|tracking)\b|'
-    r'\b(?:leave|keep) (?:my |the |this )?(?:journey|trip|itinerary) (?:untouched|unchanged|as is)\b')
-_JOURNEY_ACTION = r'(?:open|start|build|initiate|add|update|refresh|change|modify|touch|edit|mark)'
+_JOURNEY_ACTION = (
+    r'(?:open|start|build|add|refresh|touch|edit|mark|keep|bump|alter|adjust|affect|append)(?:ing)?|'
+    r'(?:initiat|updat|chang|mak|revis|overwrit|rewrit|replac|arrang)(?:e|ing)|'
+    r'modify(?:ing)?|put(?:ting)?|plan(?:ning)?|want')
 _NO_WRITE_EN = re.compile(
-    r"\b(?:do not|don't|never|without|avoid|refrain from|no need to|not to|no)\s+"
-    r'(?:(?:automatically|ever|please|(?:want|allow) (?:(?:you|the app|lio) )?to)\s+)*'
+    rf'\bno (?:new )?(?:{_TRIP_NOUN}|changes|updates|records?|edits?|writes?)\b(?! of\b)|'
+    rf'\b(?:leave|keep)\b[^.!?;]{{0,48}}\b{_TRIP_NOUN} (?:alone|untouched|unchanged|as is|as it is)\b|'
+    r"\b(?:do not|don't|never|without|avoid|refrain from|no need to|not asking you to|not to|not|no)\s+"
+    r'(?:(?:automatically|ever|please|consent to|(?:want|allow) (?:(?:you|the app|lio) )?to)\s+)*'
     r'(?:creat(?:e|ing)|record(?:ing)?|track(?:ing)?|remember(?:ing)?|writ(?:e|ing)|log(?:ging)?|register(?:ing)?|'
-    rf'(?:make|making) {_TRIP_OBJECT_EN}{_DIRECTIVE_END}|'
-    rf'(?:{_JOURNEY_ACTION} (?:and|or) )?{_JOURNEY_ACTION} {_TRIP_OBJECT_EN}|'
-    rf'(?:plan|planning|want|opening|starting|adding|updating|refreshing|changing|modifying|editing) {_TRIP_OBJECT_EN}|'
     r'(?:add|put|adding|putting) (?:this|it|that|anything|these)\b|'
     r'(?:update|refresh|change|modify|touch|edit)(?=$|[.,!?;]| (?:it|this)\b)|'
-    rf'(?:{_JOURNEY_ACTION}|make|keep|bump|want|making|updating|refreshing)\b[^.!?;]{{0,48}}\b{_DATA_EN})\b')
+    rf'(?:{_JOURNEY_ACTION})\b[^.!?;]{{0,64}}\b(?:{_TRIP_NOUN}|{_DATA_EN}|plans?|this|one))\b')
 
-# A complete statement about an empty account can contain "saved". Only remove
-# that statement from the planner's save-language check, never from the refusal checks.
+# Exclude only whole clauses with a known non-write reading. Present perfect
+# describes past saves; "don't save", "I don't want" and withheld permission
+# never qualify. Facts and preferences alone cannot supply travel evidence.
+_STATE = r'(?:saved|booked|reserved|planned|scheduled)'
+_EMPTY_SUBJECT = (r"(?:(?:i|we) (?:still |currently )?(?:have no |(?:don't|do not) have (?:any |an? )?)|"
+                  r"there (?:is|are) no )")
+_PAST_SAVE = (r"(?:i|we)(?:(?: still)? (?:have not|haven't|have never)|'ve never|'ve not) (?:yet )?saved "
+              rf"(?:(?:any |an? |my |our )?{_TRIP_NOUN}|anything)")
+_ZH_EMPTY = r'(?:还)?(?:没有|没|未)'
+_ZH_PLAN = rf'{_TRIP_ZH}(?:计划)?'
 _EMPTY_STATE = re.compile(
-    r'(?:^|(?<=[.,!?;。！？；，]))\s*(?:'
-    rf'(?:(?:i|we) (?:currently )?have|there (?:is|are)) no (?:saved {_TRIP_NOUN}|{_TRIP_NOUN} saved|plans? to cancel)(?: yet)?|'
-    r'(?:我们?)?(?:还|目前|暂时)?(?:没有|没|未)保存(?:过|的|任何)*(?:行程|旅行|出行))\s*(?=$|[.,!?;。！？；，])')
+    rf'(?:{_EMPTY_SUBJECT}(?:(?:(?:{_STATE}|existing|upcoming) )?{_TRIP_NOUN}(?: {_STATE}| reservations)?|plans? to cancel)|'
+    rf'{_PAST_SAVE}|no {_TRIP_NOUN} (?:{_STATE}|yet))'
+    r"(?: on (?:my|our) calendar| in the app| for (?:this|next) (?:week|month|year)| (?:to|for|in) (?P<place>[\w']+))?"
+    r'(?: yet| before| so far)?|'
+    rf'(?:我们?)?(?:目前|现在|之前|暂时|从来|一直)?(?:{_ZH_EMPTY}(?:任何)?(?:已)?保?存(?:过|好|的|任何|一[个份趟次])*{_ZH_PLAN}|'
+    rf'{_ZH_PLAN}{_ZH_EMPTY}保?存)(?:呢)?')
+
+# Only content constraints fit these complete forms. In particular "don't
+# change my shopping trip" still vetoes the write, regardless of its modifier.
+_PACE = r'(?:rushed|tight|packed|busy|hectic|expensive|tiring|long)'
+_TOPIC_ZH = r'(?:(?:太多|很多)?购物类?|商业|夜间|早上|(?:需要)?早起|一大早|赶时间|赶路|(?:太|很|过|非常)?(?:早|晚|累|紧凑|紧|赶|远|多))'
+_CONTENT_ONLY = re.compile(
+    r'(?:请)?(?:我们?)?(?:别|不要|不想|不用)(?:(?:给|帮)我|在行程里)?'
+    rf'(?:(?:规划|安排)(?:任何)?{_TOPIC_ZH}的?(?:出行|行程|旅行|点)?|更改酒店|添加购物点|把购物添加到行程里)|'
+    r'no trips? to (?:the )?shopping mall(?: please)?|'
+    r"(?:please )?(?:i |we )?(?:don't|do not) (?:want to )?"
+    rf'(?:(?:plan|want) (?:a |any )?(?:shopping|early morning|{_PACE}) {_TRIP_NOUN}|'
+    rf'add (?:any )?shopping(?: stops)? (?:to|during) (?:my|this|the) {_TRIP_NOUN}|'
+    rf'make (?:my|this|the) {_TRIP_NOUN} too {_PACE}|change (?:hotels|trains)(?: during (?:my|the) trip)?)')
+
+
+def _exclude_fact_or_preference(match):
+    clause = match[0].strip()
+    fact = _EMPTY_STATE.fullmatch(clause)
+    if fact and (not fact['place'] or fact['place'] == 'china' or known_city_term(fact['place'])):
+        return ''
+    return '' if _CONTENT_ONLY.fullmatch(clause) else match[0]
 
 
 def journey_read_only(text):
-    # Retain line breaks for standalone instructions, but allow a verb and its
-    # object to wrap across lines. A separate refusal always wins over a fact.
-    lines = '\n'.join(' '.join(line.split()) for line in text.splitlines())
-    words = ' '.join(lines.split())
-    return bool(_READ_ONLY.search(words) or _NO_PERMISSION.search(words) or _NO_RECORD.search(lines)
-                or _NO_WRITE_ZH.search(words) or _NO_WRITE_EN.search(words)
-                or planning_withdrawn(_EMPTY_STATE.sub('', words)))
+    words = ' '.join(text.split())
+    if _READ_ONLY.search(words) or _NO_PERMISSION.search(words):
+        return True
+    remaining = re.sub(r'[^.,!?;。！？；，\n]+', _exclude_fact_or_preference, text)
+    remaining = ' '.join(remaining.split())
+    return bool(_NO_WRITE_ZH.search(remaining) or _NO_WRITE_EN.search(remaining) or planning_withdrawn(remaining))
 
 
 # The router sends even "plan my homework" to the old chain. Here the request must target a trip,
