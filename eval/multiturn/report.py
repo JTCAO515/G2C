@@ -92,6 +92,10 @@ def markdown(summary, meta, failures):
     for key, item in sorted(summary['by_category'].items(), key=lambda kv: -kv[1]['fail']):
         rate = '—（评委跳过）' if meta.get('judge_skipped') else pct(item['fail'] / item['n'] if item['n'] else None)
         lines.append(f"| {category_name(key)} | {item['n']} | {item['fail']} | {rate} | {item['judge_error']} |")
+    tail = summary.get('trailing_question') or {}  # 旧的 summary.json 没有这一项
+    if tail.get('n'):
+        lines += ['', f"结尾是问句的回答：{pct(tail['rate'])}（{tail['count']}/{tail['n']}）。代码统计，只报比例，"
+                  '不进通过率；答完后的可选追问不算“多余追问”不通过。']
     if failures:
         lines += ['', '## 不通过的轮（每轮取第一次不通过的那次）', '',
                   '完整回答、评委理由和送给模型的完整内容见 `results.jsonl` 对应行的 `model_inputs`。', '']

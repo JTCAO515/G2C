@@ -85,6 +85,8 @@
 <key>G2COfflineModeEnabled</key><string>$(G2C_OFFLINE_MODE_ENABLED)</string>
 <key>G2CMeUnderstandingEnabled</key><string>$(G2C_ME_UNDERSTANDING_ENABLED)</string>
 <key>G2COnboardingProfileEnabled</key><string>$(G2C_ONBOARDING_PROFILE_ENABLED)</string>
+<key>G2CReminderChatCardsEnabled</key><string>$(G2C_REMINDER_CHAT_CARDS_ENABLED)</string>
+<key>G2CReminderMutedHeaderEnabled</key><string>$(G2C_REMINDER_MUTED_HEADER_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>

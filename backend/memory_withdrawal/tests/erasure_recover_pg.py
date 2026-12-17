@@ -416,6 +416,29 @@ def parity(w, op_row):
                  (operation_id,))) == ['refuse', 'refuse']
 
 
+def assert_counted(entries, planned):
+    """#3084: an operation whose 8 targets ran in one execution prints per table what the dry run counted, and any one
+    table's count changed makes counts_match_dry_run false."""
+    assert entries
+    for label, entry in entries.items():
+        assert entry['counts_match_dry_run'] is True, (label, entry, planned[label])
+        tables = 0
+        for target in ORDER:
+            expected = tool.comparable(target, planned[label].get(target))
+            assert tool.comparable(target, entry['counts'].get(target)) == expected, (label, target)
+            for path in expected:
+                changed = json.loads(json.dumps(planned[label]))
+                node = changed[target]
+                for part in path[:-1]:
+                    node = node[part]
+                node[path[-1]] += 1
+                assert tool.counts_match(changed, entry['counts'], entry['actions']) is False, (label, target, path)
+                tables += 1
+        assert tables >= 5, (label, tables)
+        assert entry['counts']['business/memory-authoritative']['cj_memory_item'] == 1
+        assert entry['counts']['business/cleanup-metadata']['step_request_bytes'] == len(ORDER)
+
+
 def exercise(root, path):
     w = build(root, path)
     with TestClient(erasure_app(w, w.s21_path)) as client:
@@ -637,6 +660,9 @@ def exercise(root, path):
         if label not in (first, second, third):
             assert done[label]['actions']['business/message'] == 'reexecute'
             assert all(done[label]['actions'][t] == 'advance' for t in ORDER[1:]), done[label]
+    assert_counted({label: done[label] for label in done if label not in (first, second, third)}, planned)
+    assert done[first]['counts'] == {} and done[first]['counts_match_dry_run'] is None
+    assert done[third]['counts'] == {} and done[third]['counts_match_dry_run'] is None
 
     # (a) everything finished as the traveller confirmed; nothing else changed.
     rows_after = operations(w)

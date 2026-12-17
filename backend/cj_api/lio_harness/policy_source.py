@@ -5,6 +5,7 @@ from hashlib import sha256
 
 from cj_strict_json import compact
 
+from .cards import KINDS
 from .data import FactCard
 
 
@@ -35,9 +36,48 @@ _CHECKED = date(2026, 12, 12)
 _REVIEW = date(2027, 1, 8)
 
 
+_TITLE_MAX = next(field.max_chars for field in KINDS['source'].fields if field.name == 'title')
+
+
+def _day(value, today):
+    """`value` as an ISO day that is not in the future, or None."""
+    try:
+        day = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return value if day.isoformat() == value and day <= today else None
+
+
+def _policy_page(sources, rules, locale, today):
+    """The source card of a country's policy answer: the first cited policy's first reviewed source.
+
+    The card says four things, and each comes from the reviewed row or there is no card: who published it and under
+    what title (the row's label is "publisher: title"), the day it was published, and the day the policy was checked.
+    """
+    if not sources:
+        return None
+    first = sources[0]
+    policy = next((row for row in rules['policies'] if first.key == 'entry-' + row['id'] + ':0'), None)
+    if policy is None or not policy['sources']:
+        return None
+    row = policy['sources'][0]
+    publisher, separator, title = (row.get('publisher') or {}).get(locale, '').partition('：' if locale == 'zh' else ': ')
+    published, checked = _day(row.get('published'), today), _day(policy.get('checked_at'), today)
+    if not (separator and publisher.strip() and title.strip() and published and checked) or first.url != row.get('url'):
+        return None
+    title = title.strip()
+    if len(title) > _TITLE_MAX and title.endswith(')') and ' (' in title:
+        title = title.rsplit(' (', 1)[0]  # the reviewer's note in brackets goes before the title does
+    return SourceCard(title, publisher.strip(), first.url, published, checked)
+
+
 def entry_fact(text, sources, rules, locale, today):
     if len(sources) != 1 or sources[0].key != 'entry-card:0':
-        return FactCard('entry-rules', 'entry', text, sources)
+        page = _policy_page(sources, rules, locale, today)
+        if page is None:
+            return FactCard('entry-rules', 'entry', text, sources)
+        # No summary: only the complete code-written answer qualifies for the card (with_source).
+        return ArrivalCardFact('entry-rules', 'entry', text, sources, summary='', page=page)
     # entry_turn already withholds entry-card citations from review_due(rules) onwards.
     fact = rules['arrival_card']
     row = fact['sources'][0]
