@@ -591,3 +591,89 @@ def test_streamed_tool_fragments_must_keep_one_answer_choice(monkeypatch, index)
         for group, count in [('e', 4), ('b', 2)]:
             assert groups[group]['cases'] == count and groups[group]['grounded'] == int(valid)
             assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('timeout', 'TimeoutError'), ('timeout_after_done', 'TimeoutError'),
+    ('reset', 'ConnectionResetError'), ('close', 'OSError'),
+    ('utf8', 'UnicodeDecodeError'), ('json', 'JSONDecodeError'),
+    ('extra', 'data after DONE'), ('duplicate', 'duplicate or premature usage'),
+    ('before_usage', 'ConnectionResetError'),
+])
+def test_stream_failure_preserves_already_validated_usage(monkeypatch, tmp_path, fault, reason):
+    from contextlib import contextmanager
+    from decimal import Decimal
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    assert reserved < 0.02 < 0.0229435
+    sent = []
+
+    def events():
+        meta = dict(id='mt-1', model=candidate.model)
+        answer = dict(index=0, delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+        yield from _sse([dict(meta, choices=[answer])], done=False)
+        if fault == 'before_usage':
+            raise ConnectionResetError
+        receipt = dict(meta, choices=[], usage=dict(prompt_tokens=32768, completion_tokens=3, total_tokens=32771))
+        yield from _sse([receipt], done=False)
+        if fault == 'timeout':
+            raise TimeoutError
+        if fault == 'reset':
+            raise ConnectionResetError
+        if fault == 'utf8':
+            yield b'data: \xff'
+        if fault == 'json':
+            yield b'data: {'
+        if fault == 'duplicate':
+            yield from _sse([dict(meta, choices=[], usage=dict(prompt_tokens=1, completion_tokens=1))], done=False)
+        yield b'data: [DONE]'
+        if fault == 'timeout_after_done':
+            raise TimeoutError
+        if fault == 'extra':
+            yield b'data: {}'
+
+    @contextmanager
+    def stream(request, timeout):
+        sent.append(candidate.name)
+        yield events()
+        if fault == 'close':
+            raise OSError
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    ledger_path, day_path = tmp_path / 'ledger.json', tmp_path / 'daily.json'
+    ledger = Ledger(0.02, path=str(ledger_path), total_cap=0.02)
+    daily = DashScopeDay(path=day_path)
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    path = tmp_path / 'calls.jsonl'
+    with path.open('w') as output:
+        stopped = run.go(on_row=lambda row: print(json.dumps(row), file=output, flush=True))
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert rows == run.rows
+    known = fault != 'before_usage'
+    assert len(rows) == len(sent) == (1 if known else 2)
+    for row in rows:
+        assert reason in row['error'] and not row['correct'] and not row['format_ok'] and not row['empty']
+        assert row['reserved_cny'] == reserved
+        assert row['cost_cny'] == (0.0229435 if known else reserved)
+        assert (row['input_tokens'], row['output_tokens']) == ((32768, 3) if known else (0, 0))
+    if known:
+        assert stopped == rows[0]['error'] and 'exceeds reservation' in stopped
+    else:
+        assert stopped is None
+    expected = 0.0229435 if known else round(2 * reserved, 7)
+    assert ledger.spent == ledger.total() == expected
+    ledger._lock.close()
+    reopened = Ledger(0.02, path=str(ledger_path), total_cap=0.02)
+    assert reopened.book[candidate.supplier][adapter.name] == reopened.total() == expected
+    today = DashScopeDay(path=day_path)
+    assert today.spent() == Decimal(str(expected))
+    if known:
+        retry = Run(adapter, [case], [candidate], HttpClient(), repeats=1, ledger=reopened, daily=today)
+        assert 'approved' in retry.go() and not retry.rows and len(sent) == 1
+    reopened._lock.close()

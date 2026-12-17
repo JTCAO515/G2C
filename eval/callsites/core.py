@@ -249,13 +249,17 @@ class HttpClient:
         request = urllib.request.Request(base + '/chat/completions', data=json.dumps(payload).encode(), method='POST',
                                          headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         started = time.monotonic()
+        # Keep verified usage outside the response context: even closing the connection can fail.
+        tokens = {}
         try:
             with self.opener.open(request, timeout=TIMEOUT_SECONDS) as response:
-                return _read_stream(response, candidate, payload, started)
+                return _read_stream(response, candidate, payload, started, tokens)
         except _InvalidReceipt as error:
-            return Reply(error=str(error), total_ms=int((time.monotonic() - started) * 1000))
-        except Exception as error:  # No partial text, tokens or exception payload on failed transport/decoding.
-            return Reply(error=type(error).__name__, total_ms=int((time.monotonic() - started) * 1000))
+            reason = str(error)
+        except Exception as error:  # Never expose partial output or the transport exception payload.
+            reason = type(error).__name__
+        return Reply(error=reason, **tokens, model=candidate.model if tokens else None,
+                     total_ms=int((time.monotonic() - started) * 1000))
 
 
 class _InvalidReceipt(ValueError):
@@ -281,8 +285,8 @@ def _usage(usage, candidate):
     return dict(input_tokens=source, output_tokens=output, cached_tokens=cached, reasoning_tokens=reasoning)
 
 
-def _read_stream(response, candidate, payload, started):
-    first = receipt = usage = finish = fingerprint = None
+def _read_stream(response, candidate, payload, started, tokens):
+    first = receipt = finish = fingerprint = None
     parts, calls = [], {}
     done = False
     indexed = None
@@ -347,10 +351,11 @@ def _read_stream(response, candidate, payload, started):
                 slot[2] += function.get('arguments', '')
             finish = choice.get('finish_reason')
         if chunk.get('usage') is not None:
-            if usage is not None or finish is None:
+            if tokens or finish is None:
                 raise _InvalidReceipt('duplicate or premature usage')
-            usage = chunk['usage']
-    tokens = _usage(usage, candidate)
+            tokens.update(_usage(chunk['usage'], candidate))
+    if not tokens:
+        raise _InvalidReceipt('missing usage')
     # A failed answer can still have a priceable, even over-budget, usage receipt.
     ids = {slot[0] for slot in calls.values()}
     if choice_error:
