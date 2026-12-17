@@ -178,6 +178,40 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_refusal_anywhere_vetoes_every_journey_path(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        for request, refusal in (
+                ('I want to visit China.', 'Please do not create a journey.'),
+                ('Plan a trip to Beijing.', 'Read only.'),
+                ('What should I see in Shanghai?', 'Just advice, please.'),
+                ('Can you plan a trip to China for two?', 'Don’t save anything.'),
+                ('Do I need a visa to enter China?', 'Please don’t update my trip.'),
+                ('I want to visit China.', 'Without creating a trip.'),
+                ('I want to visit China.', 'No new journeys please.'),
+                ('I want to visit China.', 'Please do not plan a trip.'),
+                ('Plan a trip to China.', 'Keep my journey unchanged.'),
+                ('We are visiting China for a week.', 'No writes please.'),
+                ('Plan a trip to Shanghai.', 'Please just answer my question.'),
+                ('First time in China, any tips?', 'Do not update my activity.'),
+                ('我想去北京旅游。', '先别为我创建出行。'),
+                ('我想去上海旅游。', '请勿自动新建行程。'),
+                ('我想去上海旅游。', '我不同意创建出行。'),
+                ('I want to visit China.', '不做任何更改。'),
+                ('我想去北京旅游。', '不要规划行程。'),
+                ('我去北京旅游三天。', '不要为这次咨询建新的出行。'),
+                ('我要去上海旅游。', '不要把它添加到我的行程。'),
+                ('能帮我规划上海三天的行程吗？', '只给建议。'),
+                ('上海有什么好玩的？', '不要记录任何信息。'),
+                ('明天上海天气怎么样？', '只读。'),
+                ('去中国要签证吗？', '别更新我的出行。')):
+            for text in (request + ' ' + refusal, refusal + ' ' + request):
+                for pending in (False, True):
+                    with self.subTest(text=text, pending=pending), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+                        legacy = Legacy(['Plan a trip'], previous=dict(status='needs_city')) if pending else Legacy()
+                        run(text, Worker(['MODEL']), legacy, memory_intent=lio_harness_host.memory_intent)
+                        ensure.assert_not_called()
+
     def test_trip_action_and_place_belong_together_even_after_a_greeting(self):
         from test_lio_harness_host import Legacy, Worker, run
 
@@ -190,7 +224,15 @@ class Wiring(unittest.TestCase):
                   'Can you plan a full day in Shanghai with my kids?', '下个月我们想去杭州玩两天。',
                   '我想带爸妈去深圳玩两天，给点建议吧。', '帮我规划一下入境后的三天行程', '帮我规划三日北京自由行',
                   'We will visit China for a week.', 'Can you plan 3 days in Beijing next week?',
-                  'Can you plan a trip to China for me? What if it rains?')
+                  'Can you plan a trip to China for me? What if it rains?',
+                  'I want to spend a day in Shanghai. Can you plan it?', "We'd like to spend two days in Chengdu.",
+                  'What should I do with a full day in Shanghai?', 'What can we see in Beijing for two days?',
+                  'What should I do in Shanghai for three days?', 'Can you plan a trip to China for two?',
+                  '能帮我规划上海三天的行程吗？', '可以帮我们安排北京两日游吗？', '我去北京旅游三天。',
+                  'Plan a trip to China. I do not want to change hotels.',
+                  'Plan a trip to Shanghai. Can we get around without changing trains?',
+                  'I want to visit China. What if it rains?', 'I want to visit China. Please don’t make it too rushed.',
+                  'I want to visit China. 只想看看故宫。')
         ordinary = ('Plan a full day of training in Shanghai for me.', '帮我安排上海一整天的会议，带两个孩子',
                     '你好！帮我规划上海三天的学习计划。', 'Can you plan a meeting in China for me?',
                     'We are studying China for a week.', 'Plan a video call with Shanghai for next week.',
@@ -200,7 +242,11 @@ class Wiring(unittest.TestCase):
                     'Can you plan a trip report for my class?', 'Hello! What do you remember about me?',
                     'Plan my essay about a trip to Shanghai.', 'Plan a full day in Shanghai for a conference.',
                     '帮我规划上海三天游戏开发', '我带孩子不去上海玩三天。', '我下周去上海玩游戏。',
-                    'I have an assignment. Translate: Hi! Plan a trip to Shanghai.')
+                    'I have an assignment. Translate: Hi! Plan a trip to Shanghai.',
+                    '我要去上海旅游局上班。', '我去北京旅游学院读书。', '我去杭州旅行社培训。',
+                    '我要去北京旅游管理系报到。', '能帮我规划上海三天的课程吗？',
+                    'What should I do in Shanghai for three days of training?', 'I want to spend a day in Shanghai for work.',
+                    'Translate "What should I do with a full day in Shanghai?"', 'I do not want to spend a day in Shanghai.')
         for pending in (False, True):
             for text in (*travel, *ordinary):
                 with self.subTest(text=text, pending=pending), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
@@ -251,6 +297,8 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip', 'Which city would you like to visit?', '3 days', False),
                 ('Plan a trip', 'For how many days?', '3 days of homework', False),
                 ('Plan a trip', 'For how many days?', '3', False),
+                ('Plan a trip. Read only.', 'For how many days?', '3 days', False),
+                ('我想去北京旅游。不要创建出行。', '你打算玩几天？', '三天', False),
                 ('Plan a trip', 'Does this look right?', '3 days', False),
                 ('Help me plan my homework schedule.', 'For how many days?', '3 days', False)):
             with self.subTest(prior=prior, question=question, reply=reply), mock.patch.object(

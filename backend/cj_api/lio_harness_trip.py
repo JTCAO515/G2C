@@ -13,12 +13,39 @@ import re
 from .lio_clarification_link import FIELDS, link_reply
 from .lio_harness.data import TripFile
 from .lio_harness.switch import safety_profile_enabled, trip_ensure_enabled, trip_read_enabled
-from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST
+from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST, planning_withdrawn
 from .lio_positive_trip import known_destination, supports
 
 _audit = logging.getLogger('cj_usage.audit')
 # Eligible rows only. The host also needs evidence in this turn before it can call first_journey.
 TRAVEL_ROWS = frozenset({'entry_policy', 'trip_plan', 'city_transport', 'payment', 'food', 'weather', 'general'})
+
+# The planner already recognises save refusals and withdrawals. A journey also has a write
+# before any plan exists: creating the container or touching the active one.
+_READ_ONLY = re.compile(
+    r'只读|仅供参考|(?:只|仅)(?:是)?(?:想|要|做|给|提供)?(?:咨询|询问|了解|回答|问问|问一下|聊聊|讨论|建议|参考|预览|查看|看看(?=$|[。！？，, ]))|'
+    r'\bread[\s\u2010-\u2014-]+only\b|\b(?:advice|information|suggestions?|preview|discussion) only\b|'
+    r'\b(?:only|just) (?:want (?:to )?|need |give me |for )?(?:advice|information|suggestions?|discuss|chat|talk|browsing|asking|ask|answer)\b')
+_NO_WRITE_ZH = re.compile(
+    r'(?:出行|行程)(?:保持不变|不要动|别动)|'
+    r'(?:(?:别|勿|无需|拒绝|禁止|不(?:要|必|用|许|想|做|作|再|准|得|同意|允许|需要|希望|进行))[^，,。！？.!?；;]{0,20}|不)'
+    r'(?:创[建立]|新建|建立|生成|添加|更新|修改|更改|写入|留存|存储|持久化|记住|记录|记下|'
+    r'(?:建|动|加入|规划|安排)[^，,。！？.!?；;]{0,8}(?:出行|行程|旅行))')
+_NO_WRITE_EN = re.compile(
+    r'\bno (?:new )?(?:journeys?|trips?|changes|updates|records?|edits?|writes?)\b(?! of\b)|'
+    r'\b(?:leave|keep) (?:my |the |this )?(?:journey|trip|itinerary) (?:untouched|unchanged|as is)\b|'
+    r"\b(?:do not|don't|never|without|avoid|refrain from|no need to|not to|no)\s+"
+    r'(?:(?:automatically|ever|please|want (?:you )?to|consent to)\s+)*'
+    r'(?:creat(?:e|ing)|record(?:ing)?|track(?:ing)?|remember(?:ing)?|writ(?:e|ing)|log(?:ging)?|'
+    r'(?:update|change|modify|touch|edit)(?=$|[.,!?;]| (?:it|this)\b)|'
+    r'(?:plan|start|make|build|add|put|update|change|modify|touch|edit|want|starting|making|adding|putting|updating|changing|modifying|editing)'
+    r'\b[^.!?;]{0,48}\b(?:journeys?|trips?|itinerar(?:y|ies)|changes|records?|activity|anything|data|this))\b')
+
+
+def journey_read_only(text):
+    return bool(_READ_ONLY.search(text) or _NO_WRITE_ZH.search(text) or _NO_WRITE_EN.search(text)
+                or planning_withdrawn(text))
+
 
 # The router sends even "plan my homework" to the old chain. Here the request must target a trip,
 # or bind a travel action to a recognised destination (@). A time or companion may follow it,
@@ -26,7 +53,7 @@ TRAVEL_ROWS = frozenset({'entry_policy', 'trip_plan', 'city_transport', 'payment
 _AFTER_PLACE = (
     r'(?=$| (?:with|next|this|from|starting|during|in|on|tomorrow|soon|please)\b|'
     r' for (?:me|us|next|this|(?:my|our) (?:family|parents|kids|children|friends)|'
-    rf'(?:a|{NUMBER}) (?:weeks?|days?|months?|family|adults?|people|kids))\b)')
+    rf'(?:a|{NUMBER}) (?:weeks?|days?|months?|family|adults?|people|kids)|(?:{NUMBER})(?: of us)?$)\b)')
 _DAYS = rf'(?:(?:{NUMBER}|a)[- ])?(?:(?:full|whole|relaxed|easy) )?days?'
 _PLAN_GOAL = re.compile(
     rf'(?:{_DAYS} )?(?:@ )?(?:trip|itinerary|visit)(?:$| (?:in|to|for) @{_AFTER_PLACE})|'
@@ -40,15 +67,17 @@ _ZH_PLAN_GOAL = re.compile(
     rf'(?:游|的?行程|怎么安排|怎么玩|推荐去哪)?(?:{_TOGETHER}|$)')
 _VISIT = re.compile(
     rf'{_WHEN}?(?:我们?|帮我)?{_WHEN}?(?:想|要|打算|计划|准备)?{_WHEN}?(?:{_TOGETHER})?'
-    rf'去@(?:旅行|旅游|游玩|(?:玩|逛)(?:(?:{NUMBER}|几)天|$)|$)|'
+    rf'去@(?:(?:旅行|旅游|游玩|玩|逛)(?:(?:{NUMBER}|几)(?:天|日|周))?)?$|'
+    rf"(?:(?:i|we) (?:want|plan|would like) to|(?:i|we)'d like to|let's) spend {_DAYS} in @{_AFTER_PLACE}|"
     rf'(?:i would like |we have ){_DAYS} in @{_AFTER_PLACE}|'
     r"(?:(?:i|we) (?:will|(?:plan|want|would like) to) (?:visit|travel to|go to)|(?:i am|i'm|we are|we're) "
     r'(?:visiting|travelling to|traveling to|going to|planning a trip to)) @' + _AFTER_PLACE)
 _ADVICE = re.compile(
     r"(?:(?:it is |it's |for )?my )?first (?:time in|trip to|visit to) @|(?:这是我|我)?第一次[去来]@|"
     r'(?:去|来)@(?:旅行|旅游)(?:需要注意什么|有什么建议)|'
-    r'(?:what (?:should|can) (?:i|we) (?:see|visit|do)|(?:what are (?:some |the )?)?'
-    r'(?:things to do|places to visit|must-see sights|tourist attractions)) in @|'
+    rf'(?:what (?:should|can|could) (?:i|we) (?:see|visit|do)(?: with {_DAYS})?|'
+    rf'how (?:should|can|could) (?:i|we) spend {_DAYS}|(?:what are (?:some |the )?)?'
+    rf'(?:things to do|places to visit|must-see sights|tourist attractions)) in @(?: for {_DAYS})?|'
     r'(?:(?:any )?travel tips|what should i pack) for @|@(?:有什么好玩的|怎么玩|有哪些景点)')
 
 
@@ -57,6 +86,9 @@ def travel_request(text, cities):
     from .lio_flow_intake import _META_REQUEST
     from .lio_plan_understanding import _original_clauses, _quoted_source, _source_sentence
 
+    # _source_sentence expects a capital after a period. Host input is already case-folded.
+    # Keep the offsets used for quoted spans and the whole-turn refusal check above this layer.
+    text = re.sub(r'\.(?=\s+[a-z一-鿿])', '。', text)
     # A greeting can precede a request, but never join a place in one clause to a verb in another.
     for start, end, clause in _original_clauses(text):
         if _META_REQUEST.match(clause):
@@ -73,6 +105,7 @@ def _travel_clause(clause, cities):
     if '@' in clause or NEGATED.search(clause):
         return False
     clause = re.sub(r'^(?:can|could|would) you please ', 'please ', clause)
+    clause = re.sub(r'^(?:请问)?(?:能不能|能否|能|可不可以|可以)(?=帮|给|为|规划|安排)', '', clause).removesuffix('吗')
     if known_destination(clause) or OPEN_PLAN.fullmatch(clause):
         return True
     city = cities.search(clause)

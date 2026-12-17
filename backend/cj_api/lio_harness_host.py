@@ -40,7 +40,7 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
-from .lio_harness_trip import TRAVEL_ROWS, first_journey, safety_turn, travel_reply, travel_request
+from .lio_harness_trip import TRAVEL_ROWS, first_journey, journey_read_only, safety_turn, travel_reply, travel_request
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled
@@ -537,7 +537,8 @@ def _journey_turn(run, request, state, route, recognise_memory):
     if route.intent.key in ('trip_plan', 'entry_policy') and recognise_memory(request, state) is not None:
         return False
     text = _fold(request.text)
-    if _META_REQUEST.match(text):
+    # A refusal anywhere in the turn also vetoes entry and factual questions, before any early return.
+    if journey_read_only(text) or _META_REQUEST.match(text):
         return False
     if route.intent.key == 'entry_policy' or (route.by == 'state' and entry_question(request.text) is not None):
         return True
@@ -546,8 +547,8 @@ def _journey_turn(run, request, state, route, recognise_memory):
     if route.by != 'state' or len(state.history) < 2 or state.history[-1].role != 'lio':
         return False
     previous = next(_prior_turns(run, state), None)
-    return bool(previous and previous == _fold(state.history[-2].text) and travel_request(previous, _CITY)
-                and travel_reply(state.history[-1].text, text))
+    return bool(previous and previous == _fold(state.history[-2].text) and not journey_read_only(previous)
+                and travel_request(previous, _CITY) and travel_reply(state.history[-1].text, text))
 
 
 def answer_memory(worker, binding, text):

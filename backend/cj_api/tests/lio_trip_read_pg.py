@@ -343,7 +343,13 @@ def main(config, conninfo):
     def unrelated(expected):
         for pending in (False, True):
             for text in ('What is 2 + 2?', '讲个笑话。', 'Help me plan my homework schedule.', 'Hello',
-                         'What do you remember about me?', 'Remember that I like museums.'):
+                         'What do you remember about me?', 'Remember that I like museums.',
+                         '我想去北京旅游。不要创建出行，也不要保存任何信息。',
+                         '不要创建出行，也不要保存任何信息。我想去上海旅游。',
+                         'I want to visit China. Please do not create a journey or save anything.',
+                         'Read only. Please do not create a journey. I want to visit China.',
+                         'Do I need a visa for China? Read-only please.', '只读。入境中国需要签证吗？',
+                         '我要去上海旅游局上班。', '我去北京旅游学院读书。'):
                 chat(text, pending)
                 assert activity() == expected, (text, pending)
 
@@ -370,6 +376,11 @@ def main(config, conninfo):
         ('Plan a trip to Shanghai for next week.', 'Plan a video call with Shanghai for next week.'),
         ('Hi! I want to visit China.', 'Hi! Translate "I want to visit China."'),
         ('我下周去上海玩三天。', '我下周去上海开三天会。'),
+        ('I want to spend a day in Shanghai. Can you plan it?', 'I want to spend a day studying in Shanghai.'),
+        ('What should I do with a full day in Shanghai?', 'What should I do with a full day of work in Shanghai?'),
+        ('What should I do in Shanghai for three days?', 'What should I do in Shanghai for three days of training?'),
+        ('能帮我规划上海三天的行程吗？', '能帮我规划上海三天的课程吗？'),
+        ('Can you plan a trip to China for two?', 'Can you plan a meeting in China for two?'),
     )
     initial = counts()
     with patch.dict(os.environ, {TRIP_ENSURE: '1'}):
@@ -389,7 +400,7 @@ def main(config, conninfo):
             assert same == jid and touched > created, travel
             assert journeys(owner) == [(jid, 'auto', 'active', True)]
         assert counts() == (initial[0] + len(pairs), *initial[1:])
-    print('PASS travel clauses create and touch eight separate journeys; same-place controls do neither')
+    print(f'PASS travel clauses create and touch {len(pairs)} separate journeys; same-place controls do neither')
 
 
 if __name__ == '__main__':
