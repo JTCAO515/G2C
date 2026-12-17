@@ -61,7 +61,7 @@ _FORMS = {
 # Allergies stay only in the phone-local show card. The match is deliberately broad: a missed preference costs one
 # tap; a remembered diagnosis or faith costs trust. Travel-only words (a "temple" to visit) are not on the list.
 _SENSITIVE = re.compile(
-    r'起疹|疹子|皮疹|荨麻疹|蕁麻疹|anaphyla|\bhives\b|\bepi-?pen\b|'
+    r'起疹|疹子|皮疹|荨麻疹|蕁麻疹|休克|anaphyla|(?<![a-z])(?:hives|epi-?pens?|rash(?:es)?)(?![a-z])|'
     r'过敏|敏感体质|哮喘|糖尿病|高血压|心脏病|癌|病史|疾病|生病|患有|患者|胃病|肠胃|肠炎|癫痫|抑郁|焦虑症|精神疾病|精神类|失眠|药|'
     r'怀孕|孕妇|孕期|哺乳|残疾|残障|行动不便|行动困难|腿脚不便|轮椅|拐杖|助行|视障|盲人|听障|耳聋|乳糖不耐|麸质|乳糜|'
     r'透析|手术|康复|医疗|医生|就医|诊断|低糖|无糖|忌口|'

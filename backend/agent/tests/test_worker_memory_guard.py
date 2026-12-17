@@ -118,6 +118,17 @@ def test_on_reaction_descriptions_do_not_reach_the_answer_or_the_used_label():
     assert used == [dict(item_ids=['mem-0', 'mem-1'], total=2)]
 
 
+def test_mixed_script_and_plural_reactions_are_filtered_before_the_model_and_extraction():
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    reactions = ('吃花生需要EpiPen', '吃虾会起hives', 'I carry two EpiPens for peanuts',
+                 'I get a rash from peanuts', '花生会让我休克', '牛奶会引起RASHES')
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=Run(reactions))
+    assert memory_texts(inputs) == [] and used == []
+    assert not any(turn_may_be_stored(text) for text in reactions)
+    assert turn_may_be_stored('Our hotel is near the archives and trash bins')
+
+
 def test_on_a_withdrawn_account_gets_no_memory_and_no_label():
     env = {'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}
     for lio_memory in (Consent(False), Consent(None), None):
