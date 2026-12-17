@@ -6,6 +6,7 @@ from typing import Literal
 from fastapi import Request
 from starlette.concurrency import run_in_threadpool
 from cj_message.demo_dialogue import LIO_VERSION_V4,LIO_CHAT_PATTERN,message_id
+from cj_message import lio_muted_reminders
 from cj_message.domain import InvalidInput,Unavailable
 from cj_run.core import Binding
 from cj_agent.run_timing import accepted
@@ -178,7 +179,8 @@ def register_lio_exploration_routes(app,boundary,resolve_runs,trip_cards,profile
         if token is None:return _failure(401)
         try:
             raw=await _read_body(request,16384)
-            receipt=await run_in_threadpool(boundary.receive_lio,token,raw,prepare_scope=prepare_scope,version=LIO_VERSION_V4)
+            muted=lio_muted_reminders.from_request(request)
+            receipt=await run_in_threadpool(boundary.receive_lio,token,raw,prepare_scope=prepare_scope,version=LIO_VERSION_V4,**({'muted':muted} if muted else {}))
         except BodyError as error:return _failure(error.status)
         except Exception as error:return _failure(message_failure(request,error,True).status_code)
         accepted(receipt.message_id)
