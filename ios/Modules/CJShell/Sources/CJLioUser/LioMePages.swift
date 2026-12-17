@@ -387,6 +387,38 @@ struct LioMeHomePage: View {
     }
 
     private func rowView(_ row: LioUnderstandingRow) -> some View {
+        HStack(spacing: LioTheme.Spacing.xs) {
+            rowButton(row)
+            if LioMeUnderstanding.showsDeleteButton(row, editable: profile.editable) {
+                deleteButton(row)
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if deletable(row) {
+                Button(role: nil) { delete(row) } label: {
+                    Label(language.text("Delete", "删除"), systemImage: "trash")
+                }
+                .tint(.red)
+            }
+        }
+    }
+
+    /// Swiping is not something a traveller finds: a profile row also carries its delete button. Both ask first.
+    private func deleteButton(_ row: LioUnderstandingRow) -> some View {
+        Button { delete(row) } label: {
+            Image(systemName: "trash")
+                .font(.body)
+                .foregroundStyle(LioTheme.vermilion)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .disabled(!deletable(row) || profile.saving)
+        .accessibilityLabel(language.text("Delete \(row.text)", "删除\(row.text)"))
+        .accessibilityIdentifier("lio.me.understanding.delete.\(row.id)")
+    }
+
+    private func rowButton(_ row: LioUnderstandingRow) -> some View {
         Button { open(row) } label: {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 Text(verbatim: row.text)
@@ -406,14 +438,6 @@ struct LioMeHomePage: View {
         }
         .buttonStyle(.plain)
         .disabled(clearing || profile.saving)
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            if deletable(row) {
-                Button(role: nil) { delete(row) } label: {
-                    Label(language.text("Delete", "删除"), systemImage: "trash")
-                }
-                .tint(.red)
-            }
-        }
         .accessibilityIdentifier("lio.me.understanding.row.\(row.id)")
     }
 
