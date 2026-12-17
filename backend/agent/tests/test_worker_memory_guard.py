@@ -109,6 +109,15 @@ def test_on_the_answer_loses_health_items_and_the_label_follows():
     assert used == [dict(item_ids=['mem-0', 'mem-2'], total=2)]
 
 
+def test_on_reaction_descriptions_do_not_reach_the_answer_or_the_used_label():
+    ordinary = ('I like museums and archives', '我喜欢花生酱')
+    run = Run((*ordinary, 'Peanuts cause anaphylaxis.', '吃花生会起疹子。',
+               'I get hives from shrimp', 'Anaphylactic shock from nuts', '吃虾会起荨麻疹'))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == list(ordinary)
+    assert used == [dict(item_ids=['mem-0', 'mem-1'], total=2)]
+
+
 def test_on_a_withdrawn_account_gets_no_memory_and_no_label():
     env = {'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}
     for lio_memory in (Consent(False), Consent(None), None):
