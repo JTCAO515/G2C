@@ -209,6 +209,7 @@ class Wiring(unittest.TestCase):
 
         for request, refusal in (
                 ('Plan a trip to Shanghai.', 'Wait until I confirm.'),
+                ('Plan a trip to Shanghai.', 'Wait until I can confirm.'),
                 ('I want to visit China.', 'Please wait until I approve the new trip.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm trip creation.'),
                 ('I want to visit China.', 'Wait until I approve the creation of a new journey.'),
@@ -425,6 +426,7 @@ class Wiring(unittest.TestCase):
 
         for request, context in (
                 ('Plan a trip to Shanghai.', 'I need to confirm the opening hours before my visit.'),
+                ('Plan a trip to Shanghai.', 'I need to confirm first whether the museum is open on Monday.'),
                 ('Plan a trip to Shanghai.', 'We need to confirm our hotel booking first.'),
                 ('Plan a trip to Shanghai.', 'Please wait until the hotel confirms my room.'),
                 ('帮我规划上海三日游。', '我需要先确认我的酒店预订。'),
