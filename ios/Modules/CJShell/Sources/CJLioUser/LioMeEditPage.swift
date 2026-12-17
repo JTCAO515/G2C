@@ -86,6 +86,31 @@ struct LioMeEditSession: Equatable {
     }
 
     var changed: Bool { opened.map { draft != LioMeProfileDraft($0) } ?? false }
+
+    /// The profile service compares months in UTC and returns a generic 400 for future dates.
+    func birthProblem(at now: Date, language: LioLanguage) -> String? {
+        guard let year = draft.year, let month = draft.month else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let current = (calendar.component(.year, from: now), calendar.component(.month, from: now))
+        guard (year, month) > current else { return nil }
+        return language.text("Your birth month can’t be in the future.", "出生年月不能晚于本月。")
+    }
+}
+
+extension LioMeProfileModel {
+    fileprivate func unavailableMessage(_ language: LioLanguage) -> String {
+        language.text("What you filled in isn’t available right now.", "暂时看不到你填的资料。")
+    }
+
+    func editFailureMessage(_ language: LioLanguage) -> String {
+        guard editable else { return unavailableMessage(language) }
+        if let age = refusedUnderAge {
+            return language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
+                                 "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。")
+        }
+        return language.text("Couldn’t confirm that your changes were saved. Try again.", "暂时无法确认是否已保存，请再试一次。")
+    }
 }
 
 #if os(iOS)
@@ -113,7 +138,7 @@ struct LioMeEditPage: View {
                     tickSection
                 } else {
                     Section {
-                        Text(language.text("What you filled in isn’t available right now.", "暂时看不到你填的资料。"))
+                        Text(model.unavailableMessage(language))
                             .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("lio.me.edit.unavailable")
@@ -283,7 +308,12 @@ struct LioMeEditPage: View {
 
     private func askOrSave() {
         guard let shown = session.opened else { return }
-        let gone = LioMeProfileDraft.deletions(from: shown, to: session.draft.wanted(from: shown), language: language)
+        let wanted = session.draft.wanted(from: shown)
+        if wanted.birthYearMonth != shown.birthYearMonth, let message = session.birthProblem(at: .now, language: language) {
+            problem = message
+            return
+        }
+        let gone = LioMeProfileDraft.deletions(from: shown, to: wanted, language: language)
         if gone.isEmpty { save() } else { deleting = gone }
     }
 
@@ -294,11 +324,8 @@ struct LioMeEditPage: View {
         Task {
             if await model.saveEdits(from: shown, to: wanted) {
                 dismiss()
-            } else if let age = model.refusedUnderAge {
-                problem = language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
-                                        "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。")
             } else {
-                problem = language.text("Couldn’t confirm that your changes were saved. Try again.", "暂时无法确认是否已保存，请再试一次。")
+                problem = model.editFailureMessage(language)
             }
         }
     }

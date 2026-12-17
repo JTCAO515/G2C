@@ -201,4 +201,43 @@ import Testing
         #expect(!(await model.saveEdits(from: shown, to: draft.wanted(from: shown))))
         #expect(model.profile == nil)
     }
+
+    @Test(arguments: [LioLanguage.english, .chinese], [404, 422, 503])
+    func saveFailureMatchesWhatTheTravellerCanDo(_ language: LioLanguage, _ status: Int) async throws {
+        let service = Service()
+        let model = LioMeProfileModel()
+        await model.load(service.client.meProfileSource)
+        let shown = try #require(model.profile)
+        var draft = LioMeProfileDraft(shown)
+        draft.year = 2020
+        service.status = status
+        #expect(!(await model.saveEdits(from: shown, to: draft.wanted(from: shown))))
+        #expect(service.puts.count == 1)
+        #expect(model.editable == (status != 404))
+        let message = model.editFailureMessage(language)
+        #expect(message.contains(language.text("Try again", "再试")) == (status == 503))
+        #expect(message.contains("18") == (status == 422))
+        if status == 404 {
+            #expect(message == language.text("What you filled in isn’t available right now.", "暂时看不到你填的资料。"))
+        }
+    }
+
+    @Test(arguments: [LioLanguage.english, .chinese])
+    func futureBirthMonthUsesTheServiceMonthBoundary(_ language: LioLanguage) throws {
+        var session = LioMeEditSession()
+        session.take(LioMeProfile())
+        let boundary = try Date("2027-01-01T00:00:00Z", strategy: .iso8601)
+        let warning = language.text("Your birth month can’t be in the future.", "出生年月不能晚于本月。")
+        session.draft.year = 2027
+        session.draft.month = 1
+        #expect(session.birthProblem(at: boundary.addingTimeInterval(-1), language: language) == warning)
+        #expect(session.birthProblem(at: boundary, language: language) == nil)
+        session.draft.month = 2
+        #expect(session.birthProblem(at: boundary, language: language) == warning)
+        session.draft.year = 2026
+        #expect(session.birthProblem(at: boundary, language: language) == nil)
+        session.draft.year = nil
+        session.draft.month = nil
+        #expect(session.birthProblem(at: boundary, language: language) == nil)
+    }
 }
