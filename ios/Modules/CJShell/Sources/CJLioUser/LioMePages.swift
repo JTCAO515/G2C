@@ -138,7 +138,7 @@ struct LioMeHomePage: View {
         let view: AnyView
     }
 
-    private var memoryState: LioUnderstandingMemoryState { pages.memory?.state ?? .loaded([], complete: true) }
+    private var memoryState: LioUnderstandingMemoryState { .forCard(pages.memory) }
 
     /// The card reads memories only while it is on screen and no other memory page is over it: they share one host.
     private var reading: Bool {
@@ -308,16 +308,18 @@ struct LioMeHomePage: View {
                     .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.me.understanding.failed")
-                Button {
-                    Task { await pages.memory?.appear() }
-                } label: {
-                    Text(language.text("Try again", "重试"))
-                        .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
-                        .frame(minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
+                if let memory = pages.memory {
+                    Button {
+                        Task { await memory.appear() }
+                    } label: {
+                        Text(language.text("Try again", "重试"))
+                            .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(clearing)
                 }
-                .buttonStyle(.borderless)
-                .disabled(clearing)
             }
         case .empty:
             Text(language.text("Nothing remembered yet. Tell Lio what you like when you chat.",
@@ -626,7 +628,7 @@ struct LioMeHomePage: View {
                 .environment(\.lioOpenMemoryItem, memoryItem)
         } else {
             NavigationStack {
-                Text(language.text("Nothing saved yet.", "还没有记住的内容。"))
+                Text(language.text("Couldn’t show your memories right now.", "暂时看不到你的记忆。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .lioPageCanvas()

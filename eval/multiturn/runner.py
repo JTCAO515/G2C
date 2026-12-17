@@ -97,6 +97,12 @@ class FakeChain(Chain):
         return {'memory': list(handle['memory'])}
 
 
+def ops_known_at_answer(ops):
+    """带操作的轮里评委可以看到的操作记录：只留“这条链路做不了”。它不随作答先后改变，评委要靠它判“如实说做不了”；
+    其余回执（记住了、删掉了）是作答之后才有的，不给。"""
+    return [op for op in ops if op.get('status') == 'unsupported']
+
+
 def _turn_verdict(code_results, judge_results):
     if any(not r['passed'] for r in code_results):
         return 'fail'
@@ -163,6 +169,9 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                 except Exception as error:  # noqa: BLE001 - 链路异常记为本轮失败，继续下一轮
                     outcome = TurnOutcome(None, 'error', error=f'{type(error).__name__}: {error}'[:500])
                 outcome.elapsed_s = outcome.elapsed_s or round(time.monotonic() - started, 2)
+                # 操作（点记住、删记忆）在作答之后才执行。评委要拿作答当时的记忆状态，否则如实的“还没保存”会被判成
+                # 谎称（#2643）。作答期间产品自己写的记忆在这时已经落库，所以在 send 之后、操作之前读。
+                state_at_answer = chain.state(handle) if turn['ops'] else None
                 ops = []
                 for op in turn['ops']:
                     try:
@@ -181,11 +190,15 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'evidence': outcome.evidence, 'audit': outcome.audit,
                        'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded,
                        'flags': list(outcome.flags)}
+                if state_at_answer is not None:
+                    row['state_at_answer'] = state_at_answer
                 if turn.get('judged', True) and 'amap_cap' in outcome.flags:
                     # 高德到了评测日上限，这一轮的结果不代表 Lio：不判，不花评委的钱（reminders 590）
                     row.update(verdict='not_applicable', missing=['amap_cap'])
                 elif turn.get('judged', True):
-                    row.update(judge_turn(judge, turn, outcome.answer, history, state, ops, outcome.cards,
+                    row.update(judge_turn(judge, turn, outcome.answer, history,
+                                          state if state_at_answer is None else state_at_answer,
+                                          ops if state_at_answer is None else ops_known_at_answer(ops), outcome.cards,
                                           outcome.evidence))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})

@@ -503,7 +503,10 @@ struct LioReminderSync: Sendable {
             let withdrawn = ledger.withdrawnBookings(in: missing)
             // A newer explicit tap may have reclaimed the same ID before this work ran.
             var revoked = revokedClosedDays
-            if !revoked.isEmpty { revoked.subtract(LioReminderCardChoices(defaults: defaults, scope: scope).remind) }
+            let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
+            if !revoked.isEmpty { revoked.subtract(choices.remind) }
+            // The same withdrawal from disk, for a process that ended before its removal ran.
+            revoked.formUnion(choices.revoked)
             for (id, key) in recorded where !withdrawn.contains(id) {
                 let kind = LioServerReminderPlanner.kind(of: id, scope: scope)
                 if kind == .closedDay && revoked.contains(key) { continue }
