@@ -294,6 +294,23 @@ import Testing
         #expect(model.profile == nil)
     }
 
+    /// JT on a phone (12-17): deleting was swipe only and was not found.
+    @Test func everyProfileRowHasAVisibleDelete() async throws {
+        let profile = try await StoredProfile().client.meProfileSource.load()
+        let rows = LioMeUnderstanding.groups(profile: profile, memories: [], language: .chinese).flatMap(\.rows)
+        #expect(rows.compactMap(\.field) == [.name, .birth, .helpWith("food"), .helpWith("translate"), .need("halal"),
+                                             .need("allergy"), .needsOther])
+        #expect(rows.allSatisfy { LioMeUnderstanding.showsDeleteButton($0, editable: true) })
+        #expect(!rows.contains { LioMeUnderstanding.showsDeleteButton($0, editable: false) })
+    }
+
+    @Test func aSavedMemoryRowDrawsNoProfileDelete() {
+        let memory = LioUnderstandingMemoryItem(id: "a", text: "不吃辣", category: "饮食", recordedAt: .now, deactivated: false)
+        let rows = LioMeUnderstanding.groups(profile: nil, memories: [memory], language: .chinese).flatMap(\.rows)
+        #expect(rows.count == 1)
+        #expect(!rows.contains { LioMeUnderstanding.showsDeleteButton($0, editable: true) })
+    }
+
     @Test func anUnderAgeRefusalIsToldApart() async {
         let server = Server()
         let source = server.client.meProfileSource

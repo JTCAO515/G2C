@@ -558,6 +558,15 @@ def group_lio_trip_save_host():
 GROUPS.update(lio_trip_save_host=group_lio_trip_save_host)
 
 
+def group_lio_trip_read():
+    # #2644: the new chain's journey read (trip, trip facts, changes) on restricted PG with a standard account scope.
+    return _fresh_runtime_check('lio_trip_read',55899,'cj2644_trip_read',
+        f'/tmp/cj2644-read-{os.getpid()}','backend/cj_api/tests/lio_trip_read_pg.py')
+
+
+GROUPS.update(lio_trip_read=group_lio_trip_read)
+
+
 def group_background_v3():
     return script('backend/run/tests/probe_background_v3.py')
 
@@ -1187,6 +1196,7 @@ MINUTES = {
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
     'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_save_host': 0.3,
+    'lio_trip_read': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
