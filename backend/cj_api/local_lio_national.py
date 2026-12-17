@@ -176,35 +176,43 @@ def readonly_plan_requested(text,city):
 
 # #3325: a verbatim day quote can still be a unit or just one outing.
 # Require a local cue. In particular, a day trip can itself be the requested plan.
+_EN_OUTING=r'(?:a|(?:a\s+)?(?:one|1))[ -](?:(?:full|whole)[ -])?day[ -]trip\b'
+_PER_DAY=r'(?:\s+(?:a|per|each)\s+|\s*[/／]\s*)day\b'
+_ZH_OUTING=r'[^，。！？、,;；!?\n]{0,12}?(?:一|1)[日天]游'
 _NON_DURATION_DAY=re.compile(
-    r'\b(?:yuan|rmb|cny|usd|dollars?|meals?|times?|stops?|visits?|once|twice)\s+(?:a|per|each)\s+day\b'
-    r'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*\s+(?:a|per|each)\s+day\b'
-    r'|\b(?:including|include|with)\s+(?:a|one|1)[ -](?:(?:full|whole)[ -])?day[ -]trip\b'
+    r'(?:\b(?:yuan|rmb|cny|usd|eur|gbp|dollars?|meals?|times?|stops?|visits?|once|twice)'
+    rf'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*){_PER_DAY}'
+    r'|(?:元|块|顿|餐|次)\s*[/／]\s*[天日]'
+    rf'|\b(?:including|include|with)\s+{_EN_OUTING}'
+    rf'(?:(?:\s+to\s+[\w -]{{1,40}}?)?(?:,\s*|\s+and\s+){_EN_OUTING})*'
     r'|其中(?:的)?\s*(?:一|1)天'
-    r'|(?:包含|包括|加上)[^，。！？,!?\n]{0,12}?(?:一|1)[日天]游'
+    rf'|(?:包含|包括|加上){_ZH_OUTING}(?:(?:和|及|以及|、|还有){_ZH_OUTING})*'
     r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*(?:吃|用餐|花|预算|[¥￥$])?\s*'
     r'[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
     r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
-_DAY_WORD=re.compile(r'\bday\b|[天日]',re.I)
-# This is only evidence for retaining an existing one-day quote alongside a
-# rate or excursion. A date, weekday or ordinal cannot stand in for a length.
-_ONE_DAY_LENGTH=re.compile(
-    r'\b(?:plan|organize|create|spend|stay|have|for|with)\s+(?:(?:me|us|just|only)\s+)?'
-    r'(?P<en>(?:a|one|1)[ -](?:(?:full|whole|single)[ -])?day)\b'
-    r'(?=[ -](?:trip|tour|itinerary|visit|in|to|on|with|for)\b|\s*(?:[,.!?;]|$))'
-    r'|(?<![第每前后哪周零一二两三四五六七八九十百千万\d])(?P<zh>(?:一|1)(?:整?天|日))'
-    r'(?=游|时间|的?(?:行程|旅行|路线)|(?<=天)\s*(?:[，。！？,.;!?；]|$))',re.I)
+# Match day words in the original context so that a repeated "day" inside
+# Sunday or the 天 in 天津 cannot rescue a rate. No surrounding verb is required.
+_DAY_WORD=re.compile(r'\bday\b|(?<=[一1整全])[天日]',re.I)
+_CALENDAR_DAY=re.compile(
+    r'(?:[明今昨后前每半]|星期|礼拜|周|第[一二两三四五六七八九十\d]+|月\d{1,2})[天日]'
+    r'|有一天(?=想|要去)|\b(?:half a|first|last|next|each|every) day\b'
+    r'|\ba day in (?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
 
 
 def _unit_or_outing(text,quote):
-    # Locators have no character offsets. Keep a repeated quote if it can also
-    # refer to a real length ("plan a day in Shanghai on 500 yuan a day").
-    if not _DAY_WORD.search(quote):return False
-    remaining,count=_NON_DURATION_DAY.subn(lambda match:' '*len(match[0]),text)
+    # Filter only known non-length spans. A locator has no offsets: if the same
+    # words also name a separate day, keep the already validated quote.
+    def blank(match):return ' '*len(match[0])
+    remaining,count=_NON_DURATION_DAY.subn(blank,text)
     if not count:return False
-    lengths=[match.span(match.lastgroup)for match in _ONE_DAY_LENGTH.finditer(remaining)]
-    return not any(start<source.end() and source.start()<end
-                   for source in re.finditer(re.escape(quote),text) for start,end in lengths)
+    remaining=_CALENDAR_DAY.sub(blank,remaining)
+    affected=False
+    for source in re.finditer(re.escape(quote),text):
+        start,end=source.span()
+        if remaining[start:end]!=quote:affected=True
+        day=_DAY_WORD.search(remaining,start,end+1)  # include the character at the word boundary
+        if day and day.end()<=end:return False
+    return affected
 
 
 def intake_prompt(locale,turns,*,discussion_only=False,scene=None):

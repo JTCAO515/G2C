@@ -72,7 +72,19 @@ class QuotedDay(unittest.TestCase):
                 ('帮我规划上海行程，有一天想去苏州，预算一天五百元。', '一天'),
                 ('Plan a trip to Shanghai on USD 100 a day.', 'a day'),
                 ('Plan a trip to Shanghai on a day in March, USD 100 a day.', 'a day'),
-                ('Plan a trip to Shanghai including a full day trip to Suzhou.', 'a full day')):
+                ('Plan a trip to Shanghai including a full day trip to Suzhou.', 'a full day'),
+                ('Plan a trip to Shanghai with a budget of 500 RMB/day.', 'day'),
+                ('Plan a trip to Shanghai starting Sunday on 500 RMB/day.', 'day'),
+                ('Plan a trip to Shanghai with a budget of 500 RMB/day.', 'RMB/day'),
+                ('Plan a trip to Shanghai including a day trip to Suzhou and a day trip to Hangzhou.', 'a day'),
+                ('Plan a trip to Shanghai on USD 100 a day with two meals a day.', 'a day'),
+                ('帮我规划上海行程，预算五百元/天。', '元/天'),
+                ('帮我规划上海行程，包括苏州一日游和杭州一日游。', '一日'),
+                ('帮我规划上海行程，包括苏州一日游和杭州一日游。', '杭州一日游'),
+                ('帮我规划上海行程，包括苏州一日游、杭州一日游及无锡一日游。', '一日游'),
+                ('帮我规划上海行程，预算一天五百元，一天吃两顿饭。', '一天'),
+                ('帮我规划上海行程，明天去天津，预算一天五百元。', '一天'),
+                ('帮我规划上海行程，去日月光广场，预算一天五百元。', '一天')):
             for source in (quote, text):
                 for root in (0, None):
                     with self.subTest(text=text, source=source, root=root):
@@ -88,7 +100,15 @@ class QuotedDay(unittest.TestCase):
                 ('Plan a trip to Shanghai for a day on USD 100 a day.', 'a day'),
                 ('Plan a full day trip to Shanghai on USD 100 a day.', 'a full day'),
                 ('帮我安排上海一日游，一天吃两顿饭。', '一日'),
-                ('帮我规划上海一天，明天出发，预算一天五百元。', '一天')):
+                ('帮我规划上海一天，明天出发，预算一天五百元。', '一天'),
+                ('Plan a one-day trip to Shanghai on USD 100 a day.', 'one-day'),
+                ('Plan a one-day itinerary for Shanghai with two meals a day.', 'one-day'),
+                ('帮我规划上海行程，只玩一天就好，预算一天五百元。', '一天'),
+                ('帮我规划上海行程，预算一天五百元，只玩一天就好。', '一天'),
+                ('帮我规划上海一日游，预算五百元/天。', '一日'),
+                ('Plan a trip to Shanghai on 500 RMB/day. A day is all I have.', 'A day'),
+                ('Plan a day in Shanghai on USD 100 a day with two meals a day.', 'a day'),
+                ('Plan a one-day trip to Shanghai including a day trip to Suzhou.', 'day')):
             for source in (quote, text):
                 for root in (0, None):
                     with self.subTest(text=text, source=source, root=root):
@@ -99,6 +119,25 @@ class QuotedDay(unittest.TestCase):
                         self.assertIn('外滩' if '上海' in text else 'The Bund', reply)
                         if root is None:
                             self.assertEqual(state['authority'], 'none')
+
+    def test_a_duration_does_not_promote_a_consultation_to_a_planning_request(self):
+        text = 'A day is all I have. Plan Shanghai on 500 RMB/day.'
+        for source in ('A day', text):
+            planned, _, _ = self.ask(text, source)
+            self.assertEqual(planned['status'], 'plan_preview')
+            self.assertEqual(planned['facts']['duration_days']['value'], 1)
+            consult, _, lookups = self.ask(text, source, root=None)
+            self.assertEqual((consult['authority'], consult['status'], lookups), ('none', 'consult', []))
+
+    def test_a_specific_rate_quote_cannot_borrow_a_length_from_outside_it(self):
+        for text, rate in (
+                ('Plan a one-day itinerary for Shanghai with two meals a day.', 'two meals a day'),
+                ('帮我规划上海行程，只玩一天就好，预算一天五百元。', '一天五百元')):
+            for root in (0, None):
+                with self.subTest(rate=rate, root=root):
+                    state, _, lookups = self.ask(text, rate, root=root)
+                    self.assertEqual((state['status'], lookups), ('needs_details', []))
+                    self.assertNotIn('duration_days', state['facts'])
 
     def test_a_day_from_a_prior_budget_is_still_a_rate_on_continue(self):
         earlier = 'Plan a trip to Shanghai on 500 yuan a day.'
