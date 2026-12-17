@@ -12,6 +12,8 @@ import Testing
         var name: String?
         var puts: [String] = []
         var current = true
+        /// Runs once, after the answer to the next avatar read was made and before it is delivered.
+        var beforeReadReturns: (@MainActor () async -> Void)?
 
         func respond(_ request: URLRequest) throws -> (Data, URLResponse) {
             let url = request.url!
@@ -42,7 +44,14 @@ import Testing
 
         @MainActor var avatars: LioAvatarClient {
             LioAvatarClient(baseURL: URL(string: "https://example.invalid")!, owner: owner,
-                            isCurrent: { [self] in current }, bearer: { "t" }) { [self] in try respond($0) }
+                            isCurrent: { [self] in current }, bearer: { "t" }) { [self] request in
+                let answer = try respond(request)
+                if request.httpMethod == "GET", let hook = beforeReadReturns {
+                    beforeReadReturns = nil
+                    await hook()
+                }
+                return answer
+            }
         }
 
         @MainActor var profiles: LioProfileSetupClient {
@@ -61,7 +70,8 @@ import Testing
 
     @Test func theCodesAreTheContractsCodes() {
         #expect(LioAvatarPreset.allCases.map(\.rawValue)
-                == ["panda", "lion", "koi", "crane", "lantern", "xiaolongbao", "train", "teapot"])
+                == ["panda", "lion", "koi", "crane", "lantern", "xiaolongbao", "train", "teapot",
+                    "dragon", "rabbit", "cat", "yak", "tiger", "deer", "camel", "swallow"])
     }
 
     @Test func clientReadsSavesAndRemoves() async throws {
@@ -75,7 +85,7 @@ import Testing
 
     @Test func aCodeThisBuildDoesNotKnowReadsAsNone() async throws {
         let service = Service()
-        service.avatar = "dragon"
+        service.avatar = "phoenix"
         #expect(try await service.avatars.read() == nil)
     }
 
@@ -139,6 +149,38 @@ import Testing
         second.avatarStatus = 503
         await model.load(second.avatars)
         #expect(!model.available && model.selected == nil)
+    }
+
+    @Test func aReadThatStartedBeforeASaveDoesNotOverwriteIt() async {
+        let service = Service()
+        service.avatar = "crane"
+        let model = LioMeAvatarModel()
+        await model.load(service.avatars)
+        service.beforeReadReturns = { _ = await model.choose(.yak) }
+        await model.load(service.avatars)
+        #expect(model.selected == .yak)
+    }
+
+    @Test func unpickingTheStoredAvatarOnTheFirstStepRemovesIt() async {
+        let service = Service()
+        service.avatar = "cat"
+        let model = LioProfileSetupModel()
+        await model.check(with: service.profiles, avatars: service.avatars)
+        #expect(model.avatarOffered && model.avatar == .cat)
+        model.avatar = nil
+        await throughBirth(model)
+        #expect(service.puts == ["null"] && service.avatar == nil)
+    }
+
+    @Test func anAnswerThatComesAfterTheFirstStepAddsNoRow() async {
+        let service = Service()
+        let model = LioProfileSetupModel()
+        service.beforeReadReturns = {
+            model.name = "Anna"
+            await model.advance()
+        }
+        await model.check(with: service.profiles, avatars: service.avatars)
+        #expect(model.step == .birth && !model.avatarOffered)
     }
 
     private func throughBirth(_ model: LioProfileSetupModel) async {

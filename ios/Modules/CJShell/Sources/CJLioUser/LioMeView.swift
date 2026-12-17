@@ -148,6 +148,9 @@ struct LioMeView<Menu: View>: View {
             }
             .lioPage()
             .task(id: avatarClient?.owner) { await avatar.load(avatarClient) }
+            .onReceive(NotificationCenter.default.publisher(for: LioAvatarClient.didSave).receive(on: RunLoop.main)) { _ in
+                Task { await avatar.load(avatarClient) }
+            }
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
         }

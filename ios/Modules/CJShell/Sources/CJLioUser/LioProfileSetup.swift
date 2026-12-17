@@ -406,14 +406,16 @@ final class LioProfileSetupModel {
         guard let avatars else { return }
         let kept: LioAvatarPreset?
         do { kept = try await avatars.read() } catch { return }
-        guard generation == asked, step != nil else { return }
+        guard generation == asked, step == .name else { return }
         storedAvatar = kept
         if avatar == nil { avatar = kept }
         avatarOffered = true
     }
 
     private func saveAvatar() {
-        guard avatarOffered, let avatars, let chosen = avatar, chosen != storedAvatar else { return }
+        // Un-picking the one that was stored is a removal.
+        let chosen = avatar
+        guard avatarOffered, let avatars, chosen != storedAvatar else { return }
         storedAvatar = chosen
         avatarSave = Task { _ = try? await avatars.save(chosen) }
     }

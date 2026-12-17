@@ -161,6 +161,9 @@ struct LioMeHomePage: View {
         .onDisappear { visible = false }
         .task(id: visible) { if visible { await profile.load(pages.profile) } }
         .task(id: visible ? avatarClient?.owner : nil) { if visible { await avatar.load(avatarClient) } }
+        .onReceive(NotificationCenter.default.publisher(for: LioAvatarClient.didSave).receive(on: RunLoop.main)) { _ in
+            Task { await avatar.load(avatarClient) }
+        }
         .task(id: reading) {
             guard reading, let memory = pages.memory else { return }
             await memory.appear()
@@ -242,7 +245,10 @@ struct LioMeHomePage: View {
         .contentShape(Rectangle())
         return Section {
             // The avatar is its own button beside the name's, so it is outside `label`.
-            HStack(spacing: LioTheme.Spacing.sm) {
+            let row = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+            row {
                 LioMeAvatarSlot(language: language, model: avatar) { EmptyView() }
                 if profile.editable {
                     Button { renaming = true } label: { label }

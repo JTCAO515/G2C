@@ -12,9 +12,10 @@ enum LioAvatarFeature {
     static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
 }
 
-/// The eight pictures a traveler can pick from. The raw values are the codes of contracts/me/ME-AVATAR-V1.md.
+/// The sixteen pictures a traveler can pick from. The raw values are the codes of contracts/me/ME-AVATAR-V1.md.
 enum LioAvatarPreset: String, CaseIterable, Sendable {
     case panda, lion, koi, crane, lantern, xiaolongbao, train, teapot
+    case dragon, rabbit, cat, yak, tiger, deer, camel, swallow
 
     var assetName: String { "LioAvatarPreset-" + rawValue }
 
@@ -28,6 +29,14 @@ enum LioAvatarPreset: String, CaseIterable, Sendable {
         case .xiaolongbao: "Soup dumplings"
         case .train: "High-speed train"
         case .teapot: "Teapot"
+        case .dragon: "Dragon"
+        case .rabbit: "Rabbit"
+        case .cat: "Cat"
+        case .yak: "Yak"
+        case .tiger: "Tiger"
+        case .deer: "Deer"
+        case .camel: "Camel"
+        case .swallow: "Swallow"
         }
     }
 
@@ -41,6 +50,14 @@ enum LioAvatarPreset: String, CaseIterable, Sendable {
         case .xiaolongbao: "小笼包"
         case .train: "高铁"
         case .teapot: "茶壶"
+        case .dragon: "龙"
+        case .rabbit: "兔子"
+        case .cat: "猫"
+        case .yak: "牦牛"
+        case .tiger: "老虎"
+        case .deer: "鹿"
+        case .camel: "骆驼"
+        case .swallow: "燕子"
         }
     }
 }
@@ -58,6 +75,8 @@ enum LioAvatarFailure: Error, Equatable {
     typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
 
     nonisolated static let version = "ME-AVATAR.1"
+    /// Posted after the service kept a pick or a removal. It carries nothing: a listener reads for its own account.
+    nonisolated static let didSave = Notification.Name("LioAvatarClient.didSave")
     static let maximumResponseBytes = 1_024
 
     let owner: LioProfileSetupClient.Owner
@@ -102,7 +121,9 @@ enum LioAvatarFailure: Error, Equatable {
 
     @discardableResult
     func save(_ preset: LioAvatarPreset?) async throws -> LioAvatarPreset? {
-        try await send(Body(avatarID: preset?.rawValue))
+        let kept = try await send(Body(avatarID: preset?.rawValue))
+        NotificationCenter.default.post(name: Self.didSave, object: nil)
+        return kept
     }
 
     private func send(_ body: Body?) async throws -> LioAvatarPreset? {
@@ -190,6 +211,8 @@ final class LioMeAvatarModel {
     @ObservationIgnored private var client: LioAvatarClient?
     /// Bumped on every account change, so an answer for the previous account changes nothing.
     @ObservationIgnored private var generation = 0
+    /// Bumped when a save starts, so a read that was already on its way is dropped.
+    @ObservationIgnored private var saves = 0
 
     func load(_ client: LioAvatarClient?) async {
         if client?.owner != self.client?.owner {
@@ -201,10 +224,10 @@ final class LioMeAvatarModel {
         }
         self.client = client
         guard let client, !busy else { return }
-        let asked = generation
+        let asked = generation, savesBefore = saves
         do {
             let stored = try await client.read()
-            guard generation == asked, !busy else { return }
+            guard generation == asked, saves == savesBefore, !busy else { return }
             selected = stored
             available = true
         } catch LioAvatarFailure.off {
@@ -220,6 +243,7 @@ final class LioMeAvatarModel {
         guard let client, available, !busy else { return false }
         let asked = generation
         busy = true
+        saves += 1
         failed = false
         do {
             let kept = try await client.save(preset)
@@ -270,7 +294,7 @@ struct LioAvatarImage: View {
     }
 }
 
-/// The eight presets to pick from. Tapping the picked one again is handled by the caller.
+/// The presets to pick from, four to a row. Tapping the picked one again is handled by the caller.
 struct LioAvatarGrid: View {
     let selected: LioAvatarPreset?
     let label: (LioAvatarPreset) -> String
