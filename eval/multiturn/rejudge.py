@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from eval.multiturn.evidence import from_files
-from eval.multiturn.runner import judge_turn
+from eval.multiturn.runner import judge_turn, ops_known_at_answer
 
 MISSING = 'inputs_missing'  # 行里有 model_inputs 但一个文件也找不到：资料是空的，不是“本轮没有”
 
@@ -28,18 +28,22 @@ def _turns(dialogue):
 def _answer_time(row, previous, dialogue):
     """(评委该看的状态, 评委该看的本轮操作)。带操作的轮要看作答当时的状态，操作是作答之后才执行的。
 
-    新结果行里有 state_at_answer。旧行没有：用同一段、同一次上一轮执行后的状态代替（不含作答期间产品自己写的记忆）；
-    是这一段的第一轮且题里没有预置记忆时就是空。两样都推不出来就拒判，不拿执行后的状态顶替。"""
+    新结果行里有 state_at_answer。旧行没有：用同一段、同一次里**紧挨着的上一轮**执行后的状态代替（不含作答期间产品
+    自己写的记忆）；本轮是整段第一轮且题里没有预置记忆时就是空。推不出来（包括结果里缺了上一轮）就拒判，
+    不拿执行后的状态或更早一轮的状态顶替。previous：(上一行的 (会话, 轮), 那一行执行后的状态)，没有则为 None。"""
     state = dict(row.get('state') or {})
     ops = row.get('ops') or []
     if not ops:
         return state, ops
+    known = ops_known_at_answer(ops)
     if 'state_at_answer' in row:
-        return dict(row['state_at_answer']), []
-    if previous is not None:
-        return dict(previous), []
-    if not dialogue['setup'].get('memory'):
-        return ({**state, 'memory': []} if 'memory' in state else {}), []
+        return dict(row['state_at_answer']), known
+    order = list(_turns(dialogue))
+    index = order.index((row['session'], row['turn']))
+    if index and previous is not None and previous[0] == order[index - 1]:
+        return dict(previous[1]), known
+    if not index and not dialogue['setup'].get('memory'):
+        return ({**state, 'memory': []} if 'memory' in state else {}), known
     raise SystemExit(f"{row['dialogue']}/{row['session']}/{row['turn']} 带操作，但结果里没有作答当时的记忆状态，也推不出来，拒绝评判")
 
 
@@ -64,7 +68,7 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
     for row in rows:
         previous = after.get((row['dialogue'], row.get('rep')))
         if 'state' in row:
-            after[(row['dialogue'], row['rep'])] = row['state']
+            after[(row['dialogue'], row['rep'])] = ((row['session'], row['turn']), row['state'])
         dialogue = by_id.get(row['dialogue'])
         if dialogue is None:
             raise SystemExit(f"结果里的对话 {row['dialogue']} 不在题集里（题集变了？）")

@@ -421,6 +421,35 @@ class AnswerTimeStateTest(unittest.TestCase):
         _, seen = self.answered(Writes())
         self.assertEqual(seen['t2']['memory'], ['slow, written while answering'])
 
+    def test_an_operation_the_chain_cannot_do_stays_visible(self):
+        class Cannot(FakeChain):
+            def apply(self, handle, op, outcome):
+                if op['op'] == 'delete_memory':
+                    return {'op': op['op'], 'status': 'unsupported', 'detail': 'no memory page here'}
+                return super().apply(handle, op, outcome)
+
+        rows, seen = self.answered(Cannot(cards={('d1', 's1', 't1'): ['slow pace']}))
+        expected = [{'op': 'delete_memory', 'status': 'unsupported', 'detail': 'no memory page here'}]
+        self.assertEqual(seen['t2']['ops_this_turn'], expected)
+        self.assertEqual(seen['t1']['ops_this_turn'], [])
+        self.assertEqual(self.rejudged(list(rows.values()), self.dialogue()), seen)
+
+    def test_rejudge_of_old_rows_refuses_when_the_previous_turn_is_missing(self):
+        rows, _ = self.answered()
+        old = {k: {x: v for x, v in r.items() if x != 'state_at_answer'} for k, r in rows.items()}
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged([old['t2'], old['t3']], self.dialogue())
+
+    def test_rejudge_of_old_rows_keeps_each_repetition_to_itself(self):
+        judge = self.Judge()
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(FakeChain(cards={('d1', 's1', 't1'): ['slow pace']}), judge, [self.dialogue()], reps=2,
+                       out_dir=folder)
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows]
+        without_first_of_rep2 = [r for r in old if not (r['rep'] == 2 and r['turn'] == 't1')]
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged(without_first_of_rep2, self.dialogue())
+
     def rejudged(self, rows, dialogue):
         from eval.multiturn.rejudge import rejudge
         judge = self.Judge()

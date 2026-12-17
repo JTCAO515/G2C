@@ -97,6 +97,12 @@ class FakeChain(Chain):
         return {'memory': list(handle['memory'])}
 
 
+def ops_known_at_answer(ops):
+    """带操作的轮里评委可以看到的操作记录：只留“这条链路做不了”。它不随作答先后改变，评委要靠它判“如实说做不了”；
+    其余回执（记住了、删掉了）是作答之后才有的，不给。"""
+    return [op for op in ops if op.get('status') == 'unsupported']
+
+
 def _turn_verdict(code_results, judge_results):
     if any(not r['passed'] for r in code_results):
         return 'fail'
@@ -192,7 +198,7 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                 elif turn.get('judged', True):
                     row.update(judge_turn(judge, turn, outcome.answer, history,
                                           state if state_at_answer is None else state_at_answer,
-                                          [] if state_at_answer is not None else ops, outcome.cards,
+                                          ops if state_at_answer is None else ops_known_at_answer(ops), outcome.cards,
                                           outcome.evidence))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})
