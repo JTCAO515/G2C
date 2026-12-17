@@ -268,6 +268,49 @@ import Testing
         #expect(model.profile == nil)
     }
 
+    @Test func aSaveThatFindsTheProfileOffFailsAndShowsNothing() async {
+        let server = Server()
+        let model = LioMeProfileModel()
+        await model.load(server.client.meProfileSource)
+        #expect(model.editable)
+        server.status = 404
+        let saved = await model.change { var next = $0; next.preferredName = "Em"; return next }
+        #expect(!saved)
+        #expect(model.failed)
+        #expect(!model.saving)
+        #expect(model.profile == nil)
+        #expect(!model.editable)
+    }
+
+    @Test(arguments: [LioUnderstandingRow.Field.name, .birth, .helpWith("food"), .need("halal"), .needsOther])
+    func aDeletionThatFindsTheProfileOffFailsAndShowsNothing(field: LioUnderstandingRow.Field) async {
+        let server = Server()
+        let model = LioMeProfileModel()
+        await model.load(server.client.meProfileSource)
+        server.status = 404
+        let deleted = await model.change { LioMeUnderstanding.removing(field, from: $0) }
+        #expect(!deleted)
+        #expect(model.failed)
+        #expect(model.profile == nil)
+    }
+
+    /// JT on a phone (12-17): deleting was swipe only and was not found.
+    @Test func everyProfileRowHasAVisibleDelete() async throws {
+        let profile = try await StoredProfile().client.meProfileSource.load()
+        let rows = LioMeUnderstanding.groups(profile: profile, memories: [], language: .chinese).flatMap(\.rows)
+        #expect(rows.compactMap(\.field) == [.name, .birth, .helpWith("food"), .helpWith("translate"), .need("halal"),
+                                             .need("allergy"), .needsOther])
+        #expect(rows.allSatisfy { LioMeUnderstanding.showsDeleteButton($0, editable: true) })
+        #expect(!rows.contains { LioMeUnderstanding.showsDeleteButton($0, editable: false) })
+    }
+
+    @Test func aSavedMemoryRowDrawsNoProfileDelete() {
+        let memory = LioUnderstandingMemoryItem(id: "a", text: "不吃辣", category: "饮食", recordedAt: .now, deactivated: false)
+        let rows = LioMeUnderstanding.groups(profile: nil, memories: [memory], language: .chinese).flatMap(\.rows)
+        #expect(rows.count == 1)
+        #expect(!rows.contains { LioMeUnderstanding.showsDeleteButton($0, editable: true) })
+    }
+
     @Test func anUnderAgeRefusalIsToldApart() async {
         let server = Server()
         let source = server.client.meProfileSource

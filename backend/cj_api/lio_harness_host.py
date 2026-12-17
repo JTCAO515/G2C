@@ -40,7 +40,7 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
-from .lio_harness_trip import first_journey
+from .lio_harness_trip import first_journey, safety_turn
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled
@@ -303,6 +303,7 @@ class _Run:
         self.page_unreadable = False  # #3317: the official page failed once; this RUN does not ask for it again.
         self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
+        self.memory = ()  # the Memory messages every answer model call of this RUN starts with (answer_memory)
 
     def event(self, kind, value=''):
         self.state = self.worker._event(self.binding, self.state, kind, value)
@@ -322,7 +323,9 @@ class WorkerModel:
         # Only with the provider part of #2687 on main does ModelInput take an effort; only with the switch on is it sent.
         named = ({'effort': request.effort} if effort_enabled() and any(f.name == 'effort' for f in fields(ModelInput)) else {})
         filtered = getattr(provider, 'content_filtered', None)
-        messages = [dict(message) for message in request.messages]
+        # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
+        # every call of the turn has them and the turn's own trace never holds them.
+        messages = [dict(message) for message in (*run.memory, *request.messages)]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
         if run.refs:
             run.worker._model_history(run.binding, messages, request.system, message_refs=run.refs)
@@ -500,6 +503,43 @@ def memory_intent(request, state):
     return 'memory_query' if command.kind == 'list' else 'memory_command'
 
 
+def answer_memory(worker, binding, text):
+    """`(messages, key)`: the Memory messages this RUN's answer models are given, and what they are told about them
+    (#2647). The messages are the old chain's own (`Worker._memory_messages`: the same capture, consent and
+    health/religion guard), byte for byte, because erasure cleanup recognises a registered model input that used an
+    item only by that message (cj_cleanup.memory_inputs.consumes_sources). The key is one of context.MEMORY_LINES, or ''
+    for a worker with no Memory. 'empty' only when nothing is left for the model and nothing says items may exist."""
+    captured = getattr(worker, 'memory_run', None)
+    if captured is None:
+        return (), ''
+    from cj_agent.worker import _NEVER_SWALLOWED
+    from cj_message.lio_plan_memory import _count, _is_memory
+    try:
+        given = tuple(message for message in worker._memory_messages(binding, text, answer=True) if _is_memory(message))
+    except _NEVER_SWALLOWED:
+        raise
+    except Exception as error:
+        # The turn stays here: it may carry reviewed safety lines, which the old chain gives only under another switch.
+        _audit.info('LIO_HARNESS_MEMORY_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+        return (), 'withheld'
+    if _count(given):
+        return given, 'given'
+    given = ()  # a message with no item in it says nothing the task note does not, so none is sent
+    status = getattr(worker, 'lio_memory_status', None)
+    if status == 'not_granted':
+        return given, 'not_granted'
+    if status == 'empty':
+        return given, 'empty'
+    if status is None and getattr(captured, 'memory_unavailable', False) is False:
+        try:
+            items = json.loads(captured.payload.decode('utf-8'))['items']
+        except Exception:
+            items = None
+        if items == []:
+            return given, 'empty'
+    return given, 'withheld'
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 
@@ -589,7 +629,7 @@ class HarnessDispatch:
             from cj_agent.worker import ModelMaskFailed, _NEVER_SWALLOWED
             if isinstance(error, (*_NEVER_SWALLOWED, ModelMaskFailed)) or run.begun or run.state is not run.first:
                 raise
-            # Nothing metered was begun and nothing was written: the old chain answers, as if the switch were off.
+            # No metered call or RUN event yet. An idempotent journey ensure may already have completed.
             self._log(binding, 'error:' + type(error).__name__, None)
             result = None
         return run, result
@@ -695,13 +735,18 @@ class HarnessDispatch:
         run.refs = tuple(refs)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
-        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
+        gate = safety_gate(request, state)
+        route = route_intent(request, state, gate, memory_intent=self._memory_intent)
         channel = route.intent.channel
-        # #2644: before the answer and whichever chain gives it, as planning still goes back to the old one.
-        first_journey(self.database, binding.scope, route.intent.key)
+        if not safety_turn(request, state, gate):
+            first_journey(self.database, binding.scope, route.intent.key)
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
+        if channel in ('model', 'fixed'):
+            # Read once for the turn; every model call of it starts with these messages (WorkerModel.complete).
+            run.memory, held = answer_memory(worker, binding, text)
+            state = replace(state, memory=held)
         city, city_tools = None, ()
         if channel in ('model', 'fixed'):
             term = _weather_destination(run, request.text, state)
@@ -747,6 +792,7 @@ class HarnessDispatch:
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
         self._record_given(run)
+        self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
         # and published after. A fixed program reply (who are you) carries none, as in the old chain. Nor does a turn
         # whose answer the supplier withheld for its content: the old chain's RUN ends unknown there and extracts
@@ -774,19 +820,54 @@ class HarnessDispatch:
         self._log(binding, result.trace.get('outcome', 'answered'), route.intent.key)
         return result
 
+    def _record_memory(self, run):
+        """The two records the old answer path writes for the Memory it handed its model (worker.py): the ids shown as
+        used (#2001) and the ids given, an empty list when none (#2643). A turn that handed none records none given."""
+        from cj_agent.worker import _NEVER_SWALLOWED
+        worker = run.worker
+        captured = getattr(worker, 'memory_run', None)
+        if captured is None:
+            return
+        guard = getattr(worker, 'memory_given', None)
+        handed = bool(run.memory) and guard is not False
+        try:
+            from cj_memory.titles import used_effect
+            from cj_message.lio_plan_memory import kept_item
+            used = None
+            if handed:
+                used = used_effect(captured) if guard is None else used_effect(captured, keep=kept_item)
+            if used is not None:
+                run.event('effect_committed', used)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            _audit.info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
+        try:
+            from cj_memory.given import given_effect
+            from cj_message.lio_plan_memory import kept_item
+            if not handed:
+                record = given_effect(captured, given=False)
+            else:
+                record = given_effect(captured) if guard is None else given_effect(captured, keep=kept_item)
+            if record is not None:
+                run.event('effect_committed', record)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            _audit.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
+
     def _record_given(self, run):
         """P-3 follow-up (#2643): which earlier originals and replies this answer's models were handed, written with
         the answer as the worker writes it for the old answer path (this chain completes the RUN itself, so the
         worker's own write is never reached). Nothing unless the worker began the record (CJ_LIO_MEMORY_MASK on).
-        `memory=False`: this chain hands the model no Memory item (the traveler file is not passed yet; when it is,
-        this must say so). A failure never touches the answer: that reply then keeps the rule before records."""
+        `memory`: whether this RUN has a Memory run, as the worker says it for the old answer path. A failure never touches the answer: that reply then keeps the rule before records."""
         from cj_agent.worker import _NEVER_SWALLOWED
         from cj_memory.given import mask_enabled
         if not mask_enabled():
             return
         try:
             from cj_message.lio_context_given import take
-            record = take(run.binding.run_id, memory=False)
+            record = take(run.binding.run_id, memory=getattr(run.worker, 'memory_run', None) is not None)
             if record is not None:
                 run.event('effect_committed', record)
         except _NEVER_SWALLOWED:

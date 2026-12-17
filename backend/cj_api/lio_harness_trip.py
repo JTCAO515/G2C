@@ -4,13 +4,13 @@
 
 The hooks read only, on the account's own runtime connection, and only while CJ_LIO_HARNESS_TRIP_READ is 1: off, nothing is opened
 and both hooks answer as if there were none. The lines are cj_trip's own (`JourneyOps.prompt_file`,
-`JourneyStore.changes_since`): missing trip facts are written as unknown and no internal id appears. A read that fails
+`JourneyOps.changes_since`): missing trip facts are written as unknown and no internal id appears. A read that fails
 costs the turn its trip section, never its answer.
 """
 import logging
 
 from .lio_harness.data import TripFile
-from .lio_harness.switch import trip_ensure_enabled, trip_read_enabled
+from .lio_harness.switch import safety_profile_enabled, trip_ensure_enabled, trip_read_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
 # The rows of the intent table that are talk about the trip to China. Not a greeting or "who are you", not a memory
@@ -61,7 +61,7 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
         if not enabled():
             return ()
         try:
-            lines = ops(database, scope).store.changes_since(since)
+            lines = ops(database, scope).changes_since(since)
         except Exception as error:
             _failed('changes', error)
             return ()
@@ -70,10 +70,22 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
     return snapshot, changes
 
 
+def safety_turn(request, state, gate):
+    # A #3079 notice keeps its ordinary route. A short follow-up can also inherit a safety lead
+    # when handle_turn builds the profile, after the host has already made its routing decision.
+    if gate.risk is not None or gate.notice:
+        return True
+    if not state.history or not safety_profile_enabled():
+        return False
+    from .lio_safety_gate import carried
+    previous = next((turn.text for turn in reversed(state.history) if turn.role == 'traveler'), None)
+    return previous is not None and bool(carried(previous, request.text))
+
+
 def first_journey(database, scope, intent, *, enabled=trip_ensure_enabled, ops=_ops):
-    """#2644: the account has one journey from its first message about travel. An active one is left as it is; none is
-    created as the App's own ensure creates it (the default conversation's Trip adopted by copy, once), with origin
-    `auto`. A failure is logged and the turn goes on."""
+    """#2644: the account has one journey from its first message about travel. An active journey is touched,
+    never replaced. A new one is empty (auto) or adopts the default conversation's eligible Trip by copy, once.
+    A failure is logged and the turn goes on."""
     if intent not in TRAVEL_ROWS or not enabled():
         return
     try:

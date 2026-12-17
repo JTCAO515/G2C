@@ -1,0 +1,86 @@
+{
+ "CA1501": {
+  "date": "2026-12-16",
+  "items": [
+   {
+    "actual_arrival": "2026-12-16 10:17:39",
+    "actual_departure": "2026-12-16 08:33:49",
+    "airline_name_en": "Air China",
+    "airline_name_zh": "中国国际航空",
+    "arrival": "SHA",
+    "arrival_airport_name_zh": "上海虹桥",
+    "arrival_terminal": "T2",
+    "baggage_carousel": "22",
+    "check_in_counter": "J,K",
+    "departure": "PEK",
+    "departure_airport_name_zh": "北京首都",
+    "departure_terminal": "T3",
+    "flight_number": "CA1501",
+    "gate": "C35",
+    "planned_arrival": "2026-12-16 11:00:00",
+    "planned_departure": "2026-12-16 08:25:00",
+    "status": "到达"
+   }
+  ],
+  "more": false,
+  "source": "VariFlight",
+  "version": "FLIGHTS.1"
+ },
+ "CA1831": {
+  "date": "2026-12-16",
+  "items": [
+   {
+    "airline_name_en": "Air China",
+    "airline_name_zh": "中国国际航空",
+    "arrival": "XMN",
+    "arrival_airport_name_zh": "厦门高崎",
+    "arrival_terminal": "T4",
+    "check_in_counter": "J,K",
+    "departure": "PEK",
+    "departure_airport_name_zh": "北京首都",
+    "departure_terminal": "T3",
+    "flight_number": "CA1831",
+    "planned_arrival": "2026-12-16 09:40:00",
+    "planned_departure": "2026-12-16 06:45:00",
+    "status": "提前取消"
+   }
+  ],
+  "more": false,
+  "source": "VariFlight",
+  "version": "FLIGHTS.1"
+ },
+ "CA9998": {
+  "date": "2026-12-16",
+  "items": [],
+  "more": false,
+  "source": "VariFlight",
+  "version": "FLIGHTS.1"
+ },
+ "MU5103": {
+  "date": "2026-12-16",
+  "items": [
+   {
+    "actual_arrival": "2026-12-16 11:32:00",
+    "actual_departure": "2026-12-16 09:51:49",
+    "airline_name_en": "China Eastern Airlines",
+    "airline_name_zh": "东方航空",
+    "arrival": "PEK",
+    "arrival_airport_name_zh": "北京首都",
+    "arrival_terminal": "T2",
+    "baggage_carousel": "12",
+    "check_in_counter": "C03-D07",
+    "departure": "SHA",
+    "departure_airport_name_zh": "上海虹桥",
+    "departure_terminal": "T2",
+    "flight_number": "MU5103",
+    "gate": "60",
+    "planned_arrival": "2026-12-16 11:15:00",
+    "planned_departure": "2026-12-16 09:00:00",
+    "status": "到达"
+   }
+  ],
+  "more": false,
+  "source": "VariFlight",
+  "version": "FLIGHTS.1"
+ }
+}

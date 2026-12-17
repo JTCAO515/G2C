@@ -178,6 +178,48 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_only_admitted_travel_turns_can_start_a_journey(self):
+        from test_lio_harness_host import SCOPE, Worker, run
+
+        with mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+            question = 'Plan 3 days in Shanghai for me'
+            run(question, Worker([]), enabled=False)
+            run(question, Worker([], national=False))
+            run(question, Worker([], buffered=False))
+            ensure.assert_not_called()
+            outcome = run(question, Worker([]))
+            ensure.assert_called_once_with(outcome.database, SCOPE, 'trip_plan')
+            self.assertEqual(outcome.result, 'answered by the old chain')
+
+    def test_a_safety_notice_on_the_general_route_does_not_start_a_journey(self):
+        from test_lio_harness_host import Worker, run
+        from cj_api.lio_safety_gate import lead
+
+        with mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+            for text, kind in (('孩子烧到四十度，哪里有儿科急诊？', 'medical'), ('同伴突然呼吸困难，叫不到人帮忙！', 'emergency')):
+                with self.subTest(kind=kind):
+                    worker = Worker(['MODEL'])
+                    run(text, worker, locale='zh')
+                    shown = ''.join(value for event, value in worker.events if event == 'text_delta')
+                    self.assertEqual(shown, lead((kind,), text, 'zh') + '\n\nMODEL')
+                    ensure.assert_not_called()
+
+    def test_safety_follow_up_does_not_start_a_journey_but_a_new_travel_question_can(self):
+        from cj_api.lio_harness.switch import SAFETY_PROFILE
+        from cj_api.lio_harness.testing import ListTrace
+        from test_lio_harness_host import Legacy, SCOPE, Worker, run
+
+        with mock.patch.dict(os.environ, {SAFETY_PROFILE: '1'}), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+            for prior, question, locale in (('我签证过期了', '那我该怎么办', 'zh'),
+                                            ('my visa has expired', 'so what should I do now?', 'en')):
+                with self.subTest(locale=locale):
+                    trace = ListTrace()
+                    run(question, Worker(['MODEL']), Legacy([prior]), locale=locale, trace=trace)
+                    self.assertEqual(trace.records[0]['route']['intent'], 'overstay')
+                    ensure.assert_not_called()
+            outcome = run('Plan 3 days in Shanghai for me', Worker([]), Legacy(['my visa has expired']))
+            ensure.assert_called_once_with(outcome.database, SCOPE, 'trip_plan')
+
     def test_the_shared_state_has_both_hooks(self):
         database, mask = object(), (lambda text: text)
         state = lio_harness_host.shared_state(database, mask)
