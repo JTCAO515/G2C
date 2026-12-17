@@ -179,8 +179,7 @@ struct LioMeHomePage: View {
             memoryAfterEditing = false
             showingMemory = true
         }) {
-            LioMeEditPage(language: language, model: profile,
-                          openMemories: memoryPage == nil ? nil : { memoryAfterEditing = true })
+            LioMeEditPage(language: language, model: profile, openMemories: openMemoriesAfterEditing)
         }
         .onChange(of: router?.memoryRequest, initial: true) { _, request in
             guard let request, let router else { return }
@@ -215,6 +214,11 @@ struct LioMeHomePage: View {
         .alert(LioMemoryConsentCopy.settingFailed(language), isPresented: $couldNotSavePause) {
             Button(language.text("OK", "好"), role: .cancel) {}
         }
+    }
+
+    private var openMemoriesAfterEditing: (@MainActor () -> Void)? {
+        guard memoryPage != nil else { return nil }
+        return { memoryAfterEditing = true }
     }
 
     // MARK: - Name
