@@ -54,6 +54,10 @@
       "plist": "G2CShowCardEnabled"
     },
     {
+      "setting": "G2C_SHOW_CARD_PINS_ENABLED",
+      "plist": "G2CShowCardPinsEnabled"
+    },
+    {
       "setting": "G2C_MENU_ORDER_ENABLED",
       "plist": "G2CMenuOrderEnabled"
     },
