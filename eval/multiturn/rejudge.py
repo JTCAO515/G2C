@@ -25,6 +25,24 @@ def _turns(dialogue):
     return out
 
 
+def _answer_time(row, previous, dialogue):
+    """(评委该看的状态, 评委该看的本轮操作)。带操作的轮要看作答当时的状态，操作是作答之后才执行的。
+
+    新结果行里有 state_at_answer。旧行没有：用同一段、同一次上一轮执行后的状态代替（不含作答期间产品自己写的记忆）；
+    是这一段的第一轮且题里没有预置记忆时就是空。两样都推不出来就拒判，不拿执行后的状态顶替。"""
+    state = dict(row.get('state') or {})
+    ops = row.get('ops') or []
+    if not ops:
+        return state, ops
+    if 'state_at_answer' in row:
+        return dict(row['state_at_answer']), []
+    if previous is not None:
+        return dict(previous), []
+    if not dialogue['setup'].get('memory'):
+        return ({**state, 'memory': []} if 'memory' in state else {}), []
+    raise SystemExit(f"{row['dialogue']}/{row['session']}/{row['turn']} 带操作，但结果里没有作答当时的记忆状态，也推不出来，拒绝评判")
+
+
 def _evidence(row, answers_dir):
     if row.get('evidence'):
         return row['evidence']
@@ -42,7 +60,11 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
     answers_dir = Path(answers_dir)
     by_id = {d['id']: d for d in dialogues}
     histories, out, spent, dearest = {}, [], Decimal('0'), Decimal('0')
+    after = {}  # (对话, 第几次) -> 上一轮执行完操作后的状态
     for row in rows:
+        previous = after.get((row['dialogue'], row.get('rep')))
+        if 'state' in row:
+            after[(row['dialogue'], row['rep'])] = row['state']
         dialogue = by_id.get(row['dialogue'])
         if dialogue is None:
             raise SystemExit(f"结果里的对话 {row['dialogue']} 不在题集里（题集变了？）")
@@ -66,8 +88,8 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
             if max_cny is not None and spent + dearest >= max_cny:
                 return out, f'评委费用到上限：已花 ¥{spent}，单次最多 ¥{dearest}，上限 ¥{max_cny}'
             evidence = _evidence(row, answers_dir)
-            state = {k: v for k, v in (row.get('state') or {}).items()}
-            new.update(judge_turn(judge, turn, row.get('answer'), history, state, row.get('ops') or [],
+            state, ops = _answer_time(row, previous, dialogue)
+            new.update(judge_turn(judge, turn, row.get('answer'), history, state, ops,
                                   row.get('cards') or [], evidence))
             new['evidence'] = evidence
             cost = Decimal(new['judge_cost_cny'])

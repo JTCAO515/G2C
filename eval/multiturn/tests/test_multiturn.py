@@ -369,6 +369,81 @@ class JudgeTest(unittest.TestCase):
             self.assertIn(part, text)
 
 
+class AnswerTimeStateTest(unittest.TestCase):
+    """评委看作答当时的记忆状态：操作（点记住、删记忆）在作答之后才执行（#2643、#2648）。"""
+
+    class Judge(FakeJudge):
+        def __init__(self):
+            self.seen = {}
+
+        def judge(self, context, turn, answer, questions):
+            self.seen[turn['id']] = context['state']
+            return super().judge(context, turn, answer, questions)
+
+    @staticmethod
+    def dialogue(memory=()):
+        def turn(tid, user, ops):
+            return {'id': tid, 'user': user, 'locale': 'en', 'ops': ops, 'triggers': {'save_claim': 'should_not'},
+                    'checks': [{'id': 'non_empty', 'type': 'code', 'fn': 'non_empty'}]}
+        return {'id': 'd1', 'source': 'gaps_20261209', 'split': 'optimize', 'setup': {'memory': list(memory)},
+                'sessions': [{'id': 's1', 'new_conversation': True, 'turns': [
+                    turn('t1', 'remember slow', [{'op': 'accept_memory_candidate', 'when': 'offered'}]),
+                    turn('t2', 'delete it', [{'op': 'delete_memory', 'match': 'slow'}]),
+                    turn('t3', 'plan', [])]}]}
+
+    def answered(self, chain=None):
+        judge = self.Judge()
+        chain = chain or FakeChain(cards={('d1', 's1', 't1'): ['slow pace']})
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, judge, [self.dialogue()], reps=1, out_dir=folder)
+        return {r['turn']: r for r in rows}, judge.seen
+
+    def test_judge_sees_the_state_before_the_operation(self):
+        rows, seen = self.answered()
+        self.assertEqual(seen['t1'], {'memory': [], 'ops_this_turn': [], 'cards_this_turn': rows['t1']['cards']})
+        self.assertEqual(seen['t2'], {'memory': ['slow pace'], 'ops_this_turn': [], 'cards_this_turn': []})
+        self.assertEqual(seen['t3'], {'memory': [], 'ops_this_turn': [], 'cards_this_turn': []})
+
+    def test_rows_keep_both_states_and_the_operation_receipts(self):
+        rows, _ = self.answered()
+        self.assertEqual((rows['t1']['state_at_answer'], rows['t1']['state']), ({'memory': []}, {'memory': ['slow pace']}))
+        self.assertEqual((rows['t2']['state_at_answer'], rows['t2']['state']), ({'memory': ['slow pace']}, {'memory': []}))
+        self.assertEqual(rows['t2']['ops'][0]['status'], 'done')
+        self.assertNotIn('state_at_answer', rows['t3'])
+
+    def test_memory_written_by_the_product_while_answering_is_visible(self):
+        class Writes(FakeChain):
+            def send(self, handle, session, turn):
+                if turn['id'] == 't2':
+                    handle['memory'].append('slow, written while answering')
+                return super().send(handle, session, turn)
+
+        _, seen = self.answered(Writes())
+        self.assertEqual(seen['t2']['memory'], ['slow, written while answering'])
+
+    def rejudged(self, rows, dialogue):
+        from eval.multiturn.rejudge import rejudge
+        judge = self.Judge()
+        with tempfile.TemporaryDirectory() as folder:
+            rejudge(rows, [dialogue], judge, folder)
+        return judge.seen
+
+    def test_rejudge_uses_the_recorded_answer_time_state(self):
+        rows, seen = self.answered()
+        self.assertEqual(self.rejudged(list(rows.values()), self.dialogue()), seen)
+
+    def test_rejudge_of_rows_from_before_the_field_uses_the_previous_turn(self):
+        rows, seen = self.answered()
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        self.assertEqual(self.rejudged(old, self.dialogue()), seen)
+
+    def test_rejudge_refuses_when_the_first_state_cannot_be_known(self):
+        rows, _ = self.answered()
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged(old, self.dialogue(memory=[{'slot': 'travel.pace'}]))
+
+
 class RunnerTest(unittest.TestCase):
     def dialogue(self, **setup):
         return {'id': 'd1', 'source': 'gaps_20261209', 'split': 'optimize', 'setup': {'memory': [], **setup},
