@@ -39,7 +39,8 @@
             "cj_lio_memory_consent",
             "cj_lio_turn_trace",
             "cj_lio_chat_review_consent",
-            "cj_traveler_profile"
+            "cj_traveler_profile",
+            "cj_memory_consent_event"
           ],
           "source": "backend/message/sql/candidate.sql@b722281001f57cc7bc1c7df8dd38f2543e7dc250",
           "status": "candidate_or_local_only; production_not_provisioned",
@@ -54,11 +55,13 @@
             "per-conversation selection_epoch and explicit travel/none reference; no Trip or Memory facts",
             "MESSAGE-SOURCE@1 explicit conversation end_id/generation/epoch/through and reserved conversation_type (travel only); source consent authority is owned by C, not inferred from this metadata",
             "MSG3/4 copied source_content/hash physically erasable under original memory intent; retained original selection/raw chat are human history, not permission to reconstruct model context",
+            "cj_message_receipt.lio_muted_reminder_kinds (#2852, migration 0074): the kinds of reminder the traveler had turned off when they sent this Lio message, only words from a closed list of eight, written with the message only while CJ_LIO_MUTED_REMINDERS=1 (default off), immutable, erased with the message row by the existing account deletion hook (clearing chat history does not delete receipt rows; no new table or hook)",
             "cj_lio_chip (#1727, migration 0059): one-time tap-to-ask tickets for an answer: random 43-character ticket, SHA-256 of the offered question text (never the text), chain level 1-4, 24 h expiry, and the messages that used and were made free by it (cj_message_receipt.demo_chip_free marks a free question); written by the server when an answer completes, spent in the transaction that records the traveler's question; erased by ON DELETE CASCADE from cj_message_chat and cj_message_receipt under the existing account hook (no DELETE grant, no new hook)",
             "cj_lio_memory_consent (#1970, migration 0060): the account's append-only record of consent to Lio memory suggestions: number, state granted or withdrawn, consent text version string (never the text), request id and server time; written only by the signed account through PUT /v1/lio/memory/consent, read by the server before generating or delivering a suggestion while CJ_LIO_MEMORY_CONSENT_REQUIRED is on; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook (no DELETE grant, no new hook)",
             "cj_lio_turn_trace (#2646, migration 0069): per-RUN trace of what Lio sent to and got back from each model, tool and memory call, plus check results: the full request (system prompt, messages, tool list), the streamed output, status, timing, attempt id, input byte count and SHA-256, with run/conversation/message ids. De-identified on write by cj_trace.redact (lio-trace-redact.1: e-mail, phone, ID/passport, Luhn-valid card numbers, secrets, coordinates to 2 decimals, home address keys, health sentences, sentences stating a person's religion or religious diet, the new chain's safety profile and non-empty halal/diet/mobility check results, trip-private keys); free-text names and addresses and local numbers under 8 digits are not detected. Written only while the worker switch CJ_LIO_TRACE=1 names the account (default off); runtime may insert for its bound account, never read the content columns and holds no DELETE (it can only blank them); read only by the operator in READ ONLY transactions that show unexpired, unerased rows (cj_trace.view, deploy/hk/lio_trace.py). Retention 30 days, stamped by the database (expires_at), content blanked hourly by the worker's trace thread (the ids, names, status, timing and token counts stay with the RUN receipt); erased with the account by ON DELETE CASCADE from cj_message_receipt under the existing account hook (no new hook), and cj_trace.erase_scope for in-transaction erasure paths (history clearing and memory deletion: #2731)",
             "cj_lio_chat_review_consent (#2790, migration 0070): the account's append-only record of separate consent to having a de-identified sample of its chats read to improve Lio (policy 1.3): number, state granted or withdrawn, consent text version string (never the text), request id and server time; written only by the signed account through PUT /v1/lio/chat-review/consent, read by no route to decide anything and by the sample export (operator role, read only) to take only accounts granted for the current text version; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook (no DELETE grant, no new hook)",
-            "cj_traveler_profile (#1883, migration 0072): the account's setup profile: preferred name, birth year and month (never the day), picked help topics, and ticked needs (diet, allergy, mobility, travelling with children or seniors, one free line of 60 characters), each need with the database time and text version of its separate consent; read and written only by the signed account through GET/PUT /v4/me/profile while CJ_ME_PROFILE is on (default off), may reveal health, religion or companions; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook (no DELETE grant, no new hook); avatar_id (#3378, migration 0075): which of sixteen preset avatars the account picked, a code from a closed list and never a picture, read and written only by the signed account through GET/PUT /v4/me/avatar while CJ_ME_AVATAR is on (default off), erased with the row"
+            "cj_traveler_profile (#1883, migration 0072): the account's setup profile: preferred name, birth year and month (never the day), picked help topics, and ticked needs (diet, allergy, mobility, travelling with children or seniors, one free line of 60 characters), each need with the database time and text version of its separate consent; read and written only by the signed account through GET/PUT /v4/me/profile while CJ_ME_PROFILE is on (default off), may reveal health, religion or companions; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook (no DELETE grant, no new hook); avatar_id (#3378, migration 0075): which of sixteen preset avatars the account picked, a code from a closed list and never a picture, read and written only by the signed account through GET/PUT /v4/me/avatar while CJ_ME_AVATAR is on (default off), erased with the row",
+            "cj_memory_consent_event (#2665, migration 0071): the account's append-only trip-info decisions: number, journey id, trip class, decision, consent text version, request id, time; no item id or content; no writer yet; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook"
           ],
           "retention": "Chat, drafts, travel context and action/association evidence until user/account deletion; profile/fence rows remain non-recyclable through cleanup",
           "cleanup_hook": "cj_cleanup.account_hooks.DomainHook; explicit code-owned tables, original persisted intent, account fence, verified physical erasure and atomic original result; no owner/C data guessing; memory purpose B-MEMORY-PAYLOAD@1 clears proven copied Trip/edit source caches and stops old delivery, preserving raw human chat; MESSAGE-history.5 explicitly reports erased source",
@@ -122,7 +125,10 @@
             "cj_memory_item",
             "cj_memory_operation",
             "cj_memory_erasure_manifest",
-            "cj_memory_erasure_fence"
+            "cj_memory_erasure_fence",
+            "cj_memory_item_span",
+            "cj_memory_deletion_record",
+            "cj_memory_erasure_pre0071"
           ],
           "source": "backend/memory/schema.sql@426d337b0647d7770f1716fad83f2e5e724d28e4",
           "status": "provided/local_runtime_only; production_not_provisioned",
@@ -133,10 +139,13 @@
             "subject/slot/context/operation/item IDs",
             "content/types/status/version/record and occurrence times",
             "Temporary immutable original deletion command, full exact source/message/job association and stopped selection until all original domains confirm; removed with authority step or account erasure",
-            "MEMORY-ERASURE-EVIDENCE@1 exact enqueue/Pub bytes and source/text/document hashes in same temporary immutable manifest; no invented C prepared SHA; same item/account hook deletes all proof bytes"
+            "MEMORY-ERASURE-EVIDENCE@1 exact enqueue/Pub bytes and source/text/document hashes in same temporary immutable manifest; no invented C prepared SHA; same item/account hook deletes all proof bytes",
+            "cj_memory_item_span (#2665, migration 0071): message coordinates, the receipt's input SHA-256 and code-point offsets of a saved item's source quote; never the quote or its hash. Deleted by the item's authority step, and with the item row",
+            "cj_memory_deletion_record (#2665, migration 0071): content-free record of one item deletion: SHA-256 of the item id, operation id, tier, trip class or general slot name, reason and times. Kept after the item is gone; deleted only with cj_memory_scope at account erasure",
+            "cj_memory_erasure_pre0071 (#2665, migration 0071): operation ids of item deletions that were already frozen when 0071 ran. Deleted only with cj_memory_scope at account erasure"
           ],
-          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
-          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks(store,memory_scope): explicit CLEANUP@1.1 account/item dispatch; original manifest + require_intent; item authority runs after all payload domains confirm; account hook also deletes new manifest. Old account_hooks stays account-only.",
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL. The content-free deletion record and pre0071 operation ids outlive the item and go only with account deletion",
+          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks(store,memory_scope): explicit CLEANUP@1.1 account/item dispatch; original manifest + require_intent; item authority runs after all payload domains confirm, deletes the item's quote positions and stamps its deletion record complete; account hook also deletes new manifest, and the 0071 tables go by cascade from cj_memory_scope. Old account_hooks stays account-only.",
           "restore_fence": "M35/M41 account fences; M44 irreversible scope/reference SHA256 item/source/operation/message/decision/job/action barriers. No content or private IDs retained; restore must replay barriers before reads/writes. Offline/device restoration remains A scope.",
           "owner_line": "C",
           "retention_category": "user_content",

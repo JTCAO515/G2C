@@ -67,6 +67,36 @@ import UIKit
         }
     }
 
+    /// #3303: the same card with the server's reviewed sentences, the longest it really gets, at the largest size.
+    @Test func rendersLocalHelpWithTheReviewedSentences() throws {
+        let repo = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: repo.appendingPathComponent("backend/cj_api/tests/lio_card_examples.v1.json"))
+        let root = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let valid = try #require(root["valid"] as? [[String: Any]])
+        for (id, language) in [("local-help-fire", LioLanguage.chinese), ("local-help-english-two", .english)] {
+            let object = try #require(valid.first { $0["id"] as? String == id }?["card"] as? [String: Any])
+            let card = try #require(LioCatalogCard(object))
+            try shot("\(id)-largest", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: false,
+                     size: .accessibility5)
+        }
+    }
+
+    /// #3303: the same card in a build with calling on, at the usual and the largest size.
+    @Test func rendersLocalHelpWithCallButtons() throws {
+        for language in [LioLanguage.chinese, .english] {
+            let chinese = language == .chinese
+            var view = LioCatalogCardView(card: .localHelp(
+                channels: [chinese ? "着火请立即拨打 119；有人受伤，同时拨打 120。" : "For a fire call 119 now. If anyone is hurt, also call 120."],
+                numbers: ["119", "120"]), language: language, now: Self.shotDay)
+            view.dials = true
+            let name = "local_help-call-\(chinese ? "zh" : "en")"
+            try shot("\(name)-light", view, dark: false, size: .large)
+            try shot("\(name)-largest", view, dark: false, size: .accessibility5)
+        }
+    }
+
     @Test func rendersEveryKind() throws {
         for language in [LioLanguage.chinese, .english] {
             for card in cards(language) {

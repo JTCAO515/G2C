@@ -772,6 +772,8 @@ class RunWorker:
                 if command['creation_intent']!='none':
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
+        # #2852: what the answer is told about reminders this message said are off; it does not depend on memory.
+        self.lio_muted_reminders = getattr(original, 'muted_reminder_kinds', ())
         if self.memory is not None:
             self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
                                else self.memory.capture(binding))

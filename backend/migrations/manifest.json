@@ -580,12 +580,28 @@
       "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
     },
     {
+      "version": 73,
+      "name": "trip_ops_message_scope",
+      "file": "backend/migrations/0073_trip_ops_message_scope.sql",
+      "sha256": "98987d491a24e973d413549806d1cf2e71faba0c4d7f796752f95097d9de25c2",
+      "down": "backend/migrations/down/0073_trip_ops_message_scope.down.sql",
+      "down_sha256": "0116d579b50c0faeab094ceb5f5c414a68e62b3f50016e58535b80c994bffe86"
+    },
+    {
+      "version": 74,
+      "name": "lio_muted_reminder_kinds",
+      "file": "backend/migrations/0074_lio_muted_reminder_kinds.sql",
+      "sha256": "c4922d6caa03643f1c1af049ef5ae43ac834ff3c3e24a53e3eaa98d974ab0a9a",
+      "down": "backend/migrations/down/0074_lio_muted_reminder_kinds.down.sql",
+      "down_sha256": "d9c4c342f387e5adf78970c31ebacadae54b7269e506caadc46916b806ffad72"
+    },
+    {
       "version": 75,
       "name": "traveler_avatar",
       "file": "backend/migrations/0075_traveler_avatar.sql",
       "sha256": "7d8a7aff6491e7dd5ad6b1b55cad0cb3ccf716225117d5689637dd2cc184f9c3",
       "down": "backend/migrations/down/0075_traveler_avatar.down.sql",
-      "down_sha256": "323ed89269e0364b7769e4bdc5fc4b644b414720ec1da69f83fe418f63111f8e"
+      "down_sha256": "1461ad8a00e61903711c197c56f84a5c883ea7a74efe29f65b9821e848b1aaab"
     }
   ]
 }

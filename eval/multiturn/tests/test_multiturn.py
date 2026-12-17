@@ -369,6 +369,155 @@ class JudgeTest(unittest.TestCase):
             self.assertIn(part, text)
 
 
+class AnswerTimeStateTest(unittest.TestCase):
+    """评委看作答当时的记忆状态：操作（点记住、删记忆）在作答之后才执行（#2643、#2648）。"""
+
+    class Judge(FakeJudge):
+        def __init__(self):
+            self.seen = {}
+
+        def judge(self, context, turn, answer, questions):
+            self.seen[turn['id']] = context['state']
+            return super().judge(context, turn, answer, questions)
+
+    @staticmethod
+    def dialogue(memory=()):
+        def turn(tid, user, ops):
+            return {'id': tid, 'user': user, 'locale': 'en', 'ops': ops, 'triggers': {'save_claim': 'should_not'},
+                    'checks': [{'id': 'non_empty', 'type': 'code', 'fn': 'non_empty'}]}
+        return {'id': 'd1', 'source': 'gaps_20261209', 'split': 'optimize', 'setup': {'memory': list(memory)},
+                'sessions': [{'id': 's1', 'new_conversation': True, 'turns': [
+                    turn('t1', 'remember slow', [{'op': 'accept_memory_candidate', 'when': 'offered'}]),
+                    turn('t2', 'delete it', [{'op': 'delete_memory', 'match': 'slow'}]),
+                    turn('t3', 'plan', [])]}]}
+
+    def answered(self, chain=None):
+        judge = self.Judge()
+        chain = chain or FakeChain(cards={('d1', 's1', 't1'): ['slow pace']})
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, judge, [self.dialogue()], reps=1, out_dir=folder)
+        return {r['turn']: r for r in rows}, judge.seen
+
+    def test_judge_sees_the_state_before_the_operation(self):
+        rows, seen = self.answered()
+        self.assertEqual(seen['t1'], {'memory': [], 'ops_this_turn': [], 'cards_this_turn': rows['t1']['cards']})
+        self.assertEqual(seen['t2'], {'memory': ['slow pace'], 'ops_this_turn': [], 'cards_this_turn': []})
+        self.assertEqual(seen['t3'], {'memory': [], 'ops_this_turn': [], 'cards_this_turn': []})
+
+    def test_rows_keep_both_states_and_the_operation_receipts(self):
+        rows, _ = self.answered()
+        self.assertEqual((rows['t1']['state_at_answer'], rows['t1']['state']), ({'memory': []}, {'memory': ['slow pace']}))
+        self.assertEqual((rows['t2']['state_at_answer'], rows['t2']['state']), ({'memory': ['slow pace']}, {'memory': []}))
+        self.assertEqual(rows['t2']['ops'][0]['status'], 'done')
+        self.assertNotIn('state_at_answer', rows['t3'])
+
+    def test_memory_written_by_the_product_while_answering_is_visible(self):
+        class Writes(FakeChain):
+            def send(self, handle, session, turn):
+                if turn['id'] == 't2':
+                    handle['memory'].append('slow, written while answering')
+                return super().send(handle, session, turn)
+
+        _, seen = self.answered(Writes())
+        self.assertEqual(seen['t2']['memory'], ['slow, written while answering'])
+
+    def test_an_operation_the_chain_cannot_do_stays_visible(self):
+        class Cannot(FakeChain):
+            def apply(self, handle, op, outcome):
+                if op['op'] == 'delete_memory':
+                    return {'op': op['op'], 'status': 'unsupported', 'detail': 'no memory page here'}
+                return super().apply(handle, op, outcome)
+
+        rows, seen = self.answered(Cannot(cards={('d1', 's1', 't1'): ['slow pace']}))
+        expected = [{'op': 'delete_memory', 'status': 'unsupported', 'detail': 'no memory page here'}]
+        self.assertEqual(seen['t2']['ops_this_turn'], expected)
+        self.assertEqual(seen['t1']['ops_this_turn'], [])
+        self.assertEqual(self.rejudged(list(rows.values()), self.dialogue()), seen)
+
+    def test_rejudge_of_old_rows_refuses_when_the_previous_turn_is_missing(self):
+        rows, _ = self.answered()
+        old = {k: {x: v for x, v in r.items() if x != 'state_at_answer'} for k, r in rows.items()}
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged([old['t2'], old['t3']], self.dialogue())
+
+    def test_rejudge_of_old_rows_keeps_each_repetition_to_itself(self):
+        judge = self.Judge()
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(FakeChain(cards={('d1', 's1', 't1'): ['slow pace']}), judge, [self.dialogue()], reps=2,
+                       out_dir=folder)
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows]
+        without_first_of_rep2 = [r for r in old if not (r['rep'] == 2 and r['turn'] == 't1')]
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged(without_first_of_rep2, self.dialogue())
+
+    def rejudged(self, rows, dialogue):
+        from eval.multiturn.rejudge import rejudge
+        judge = self.Judge()
+        with tempfile.TemporaryDirectory() as folder:
+            rejudge(rows, [dialogue], judge, folder)
+        return judge.seen
+
+    def test_rejudge_uses_the_recorded_answer_time_state(self):
+        rows, seen = self.answered()
+        self.assertEqual(self.rejudged(list(rows.values()), self.dialogue()), seen)
+
+    def test_old_no_op_receipts_keep_memory_written_while_answering(self):
+        class Writes(FakeChain):
+            def send(self, handle, session, turn):
+                handle['memory'].append(turn['id'])
+                return super().send(handle, session, turn)
+
+            def apply(self, handle, op, outcome):
+                if op['op'] == 'delete_memory':
+                    return {'op': op['op'], 'status': 'unsupported', 'detail': ''}
+                return super().apply(handle, op, outcome)
+
+        rows, seen = self.answered(Writes())
+        self.assertEqual(rows['t1']['ops'][0]['status'], 'not_offered')
+        self.assertEqual(seen['t2']['memory'], ['t1', 't2'])
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        self.assertEqual(self.rejudged(old, self.dialogue()), seen)
+
+    def test_rejudge_rejects_missing_mismatched_or_malformed_operation_records(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        for bad in ([], None, False, [None], [{'op': 'delete_memory', 'status': 'done'}],
+                    [{'op': 'accept_memory_candidate', 'status': 'unknown'}], first['ops'] * 2):
+            with self.subTest(ops=bad), self.assertRaisesRegex(SystemExit, '操作记录'):
+                self.rejudged([dict(first, ops=bad)], self.dialogue())
+        with self.assertRaisesRegex(SystemExit, '操作记录'):
+            self.rejudged([{k: v for k, v in first.items() if k != 'ops'}], self.dialogue())
+        with self.assertRaisesRegex(SystemExit, '快照'):
+            self.rejudged([dict(first, state_at_answer=None)], self.dialogue())
+
+    def test_old_failed_op_does_not_prove_the_answer_time_state(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        del first['state_at_answer']
+        first['ops'][0]['status'] = 'error'
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged([first], self.dialogue())
+
+    def test_old_write_with_unexplained_changes_cannot_use_an_empty_baseline(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        del first['state_at_answer']
+        for memory in (['during answer', 'slow pace'], [{'slot': 'travel.pace', 'version': 2}]):
+            with self.subTest(memory=memory), self.assertRaisesRegex(SystemExit, '推不出来'):
+                self.rejudged([dict(first, state={'memory': memory})], self.dialogue())
+
+    def test_rejudge_of_rows_from_before_the_field_uses_the_previous_turn(self):
+        rows, seen = self.answered()
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        self.assertEqual(self.rejudged(old, self.dialogue()), seen)
+
+    def test_rejudge_refuses_when_the_first_state_cannot_be_known(self):
+        rows, _ = self.answered()
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged(old, self.dialogue(memory=[{'slot': 'travel.pace'}]))
+
+
 class RunnerTest(unittest.TestCase):
     def dialogue(self, **setup):
         return {'id': 'd1', 'source': 'gaps_20261209', 'split': 'optimize', 'setup': {'memory': [], **setup},
@@ -1928,6 +2077,17 @@ class ProductPairTest(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(SystemExit) as refused:
                 main(base + extra)
             self.assertIn(missing, str(refused.exception))
+
+    def test_judge_subcommand_still_needs_approval_and_a_cost_cap(self):
+        with tempfile.TemporaryDirectory() as folder:
+            answers = Path(folder) / 'answers'
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'none', '--out', str(answers)])
+            base = ['judge', str(answers), '--judge', 'openai', '--out', str(Path(folder) / 'judged')]
+            for extra in ([], ['--max-cny', '1'], ['--live-approval', 'test']):
+                with self.subTest(extra=extra), self.assertRaises(SystemExit) as refused:
+                    main(base + extra)
+                self.assertIn('--live-approval 和 --max-cny', str(refused.exception))
+            self.assertFalse((Path(folder) / 'judged' / 'results.jsonl').exists())
 
     def test_planned_turns_missing_on_both_sides_and_partial_failure(self):
         from eval.multiturn.compare import pair

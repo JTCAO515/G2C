@@ -291,8 +291,9 @@ def parse_avatar_request(raw):
 class AvatarStore:
     """Reads and writes one account's avatar code through the account-scoped connection."""
 
-    def __init__(self, database):
+    def __init__(self, database, *, before_commit=None):
         self.database = database
+        self.before_commit = before_commit
 
     def _transaction(self, scope):
         return Repository(lambda: self.database.connect(scope), scope).transaction()
@@ -307,11 +308,13 @@ class AvatarStore:
             if chosen is None:
                 # Removing what was never there creates no row.
                 tx.cur.execute('UPDATE cj_traveler_profile SET avatar_id=NULL WHERE scope=%s', (scope,))
-                return None
-            tx.cur.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
-            tx.lock_scope()
-            tx.cur.execute('INSERT INTO cj_traveler_profile(scope,avatar_id) VALUES(%s,%s) '
-                           'ON CONFLICT(scope) DO UPDATE SET avatar_id=excluded.avatar_id', (scope, chosen))
+            else:
+                tx.cur.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
+                tx.lock_scope()
+                tx.cur.execute('INSERT INTO cj_traveler_profile(scope,avatar_id) VALUES(%s,%s) '
+                               'ON CONFLICT(scope) DO UPDATE SET avatar_id=excluded.avatar_id', (scope, chosen))
+            if self.before_commit is not None:
+                self.before_commit(tx)
             return chosen
 
 
@@ -322,10 +325,9 @@ def register_me_avatar_routes(app, boundary, database):
     from fastapi import Request
     from fastapi.responses import JSONResponse
     from starlette.concurrency import run_in_threadpool
+    from cj_auth.interfaces import AdmissionStatus
     from cj_message.auth_boundary import AccessBlocked, IdentityChanged
     from .message_routes import BodyError, _read_body, _token
-
-    store = AvatarStore(database)
 
     def answer(value, status=200):
         return JSONResponse(value, status_code=status, headers={'Cache-Control': 'no-store'})
@@ -345,8 +347,21 @@ def register_me_avatar_routes(app, boundary, database):
             def operate(context):
                 # The body is judged only after the account was admitted, as for the profile.
                 if not write:
-                    return store.read(context.scope)
-                return store.write(context.scope, parse_avatar_request(raw))
+                    return AvatarStore(database).read(context.scope)
+
+                def before_commit(tx):
+                    # Same bound transaction as the write. Keep the independent
+                    # history return guard even after this check succeeds.
+                    checker = boundary.checker
+                    if boundary.checker_in_transaction is not None:
+                        checker = boundary.checker_in_transaction(tx, context.scope)
+                    decision = checker.check(token)
+                    if decision.status is not AdmissionStatus.ALLOWED:
+                        raise AccessBlocked(decision, 'commit')
+                    if decision.principal != context.principal:
+                        raise IdentityChanged('commit')
+
+                return AvatarStore(database, before_commit=before_commit).write(context.scope, parse_avatar_request(raw))
 
             chosen = await run_in_threadpool(boundary.with_history_context, token, operate)
             return answer(dict(version=AVATAR_VERSION, avatar_id=chosen))

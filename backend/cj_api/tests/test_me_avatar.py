@@ -52,5 +52,65 @@ class Switch(unittest.TestCase):
             self.assertFalse(profile.profile_enabled())
 
 
+
+class AvatarWriteBoundary(unittest.TestCase):
+    """A response denial is not proof that a completed transaction was rolled back."""
+
+    def test_identity_changes_before_and_after_commit(self):
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+        from cj_auth.admission import AdmissionChecker
+        from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus, TrustedPrincipal
+        from cj_message.auth_boundary import Boundary
+        from cj_message.domain import CommitUnknown
+
+        def decision(subject):
+            if subject is None:
+                return AdmissionDecision(AdmissionStatus.DENIED, AdmissionReason.NOT_INVITED)
+            return AdmissionDecision(AdmissionStatus.ALLOWED, AdmissionReason.ACCEPTED,
+                                     TrustedPrincipal('fixture', subject, 'fixture', 1, 1, 100))
+
+        for chosen in ('yak', None):
+            for at_commit, at_return, lost, status, committed in (
+                    ('a', 'a', False, 200, True), (None, 'a', False, 403, False),
+                    ('b', 'a', False, 403, False), ('a', None, False, 403, True),
+                    ('a', 'b', False, 403, True), ('a', 'a', True, 503, True)):
+                with self.subTest(chosen=chosen, commit=at_commit, after=at_return, lost=lost):
+                    checker = Mock(spec=AdmissionChecker)
+                    checker.check.side_effect = [decision('a'), decision('a'), decision(at_return)]
+                    current = Mock(spec=AdmissionChecker)
+                    current.check.return_value = decision(at_commit)
+                    factory = Mock(return_value=current)
+                    boundary = Boundary(checker, lambda p: SimpleNamespace(scope=p.subject), lambda: 'unused',
+                                        checker_in_transaction=factory)
+                    tx = Mock()
+                    commits = []
+
+                    @contextmanager
+                    def transaction(scope):
+                        yield tx
+                        commits.append(scope)
+                        if lost:
+                            raise CommitUnknown()
+
+                    app = FastAPI()
+                    with patch.object(profile, 'avatar_enabled', return_value=True):
+                        profile.register_me_avatar_routes(app, boundary, None)
+                    with patch.object(profile.AvatarStore, '_transaction', side_effect=transaction):
+                        response = TestClient(app).put('/v4/me/avatar', content=body(chosen), headers={
+                            'Authorization': 'Bearer synthetic', 'Content-Type': 'application/octet-stream'})
+                    self.assertEqual(response.status_code, status)
+                    self.assertEqual(response.headers['cache-control'], 'no-store')
+                    self.assertEqual(response.json(), json.loads(body(chosen)) if status == 200 else
+                                     {'failure': 'unavailable'})
+                    self.assertEqual(commits, ['a'] if committed else [])
+                    factory.assert_called_once_with(tx, 'a')
+                    current.check.assert_called_once_with('synthetic')
+                    self.assertEqual(tx.cur.execute.call_count, 1 if chosen is None else 2)
+
+
 if __name__ == '__main__':
     unittest.main()
