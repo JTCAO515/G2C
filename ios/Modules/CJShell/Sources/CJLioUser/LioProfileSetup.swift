@@ -229,12 +229,12 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
     /// put in is added, and anything changed elsewhere since the page opened is left as it is. A newly ticked need or
     /// new words go with the consent text version the page showed; a request that adds neither carries none.
     func saveEdit(shown: LioMeProfile, wanted: LioMeProfile) async throws -> LioProfileRequired {
-        let stored = try await read()
+        let stored = try await checkedProfile(from: shown, to: wanted)
         var body = Change()
-        if wanted.preferredName != shown.preferredName {
+        if wanted.preferredName != shown.preferredName, wanted.preferredName != stored.preferredName {
             if let name = wanted.preferredName { body.preferred_name = name } else { body.clearsName = true }
         }
-        if wanted.birthYearMonth != shown.birthYearMonth {
+        if wanted.birthYearMonth != shown.birthYearMonth, wanted.birthYearMonth != stored.birthYearMonth {
             if let value = wanted.birthYearMonth { body.birth_year_month = value } else { body.clearsBirth = true }
         }
         func merged(_ held: [String], _ before: [String], _ after: [String]) -> [String] {

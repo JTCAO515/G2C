@@ -5,6 +5,8 @@ import Testing
 /// #3375: the edit page behind the "What Lio knows about you" card: what it asks to be saved and what one save sends.
 @MainActor struct LioMeEditPageTests {
     @MainActor final class Service {
+        var name: String? = "Emma"
+        var birth: String? = "1994-03"
         var help = ["food", "translate"]
         var ticks = ["halal", "allergy", "other"]
         var words: String? = "ground floor"
@@ -20,7 +22,8 @@ import Testing
                     code = status
                 }
                 let reply: [String: Any] = code == 422 ? ["failure": "under_min_age", "min_age": 18] : [
-                    "version": "ME-PROFILE.1", "preferred_name": "Emma", "birth_year_month": "1994-03", "help_with": help,
+                    "version": "ME-PROFILE.1", "preferred_name": name.map { $0 as Any } ?? NSNull(),
+                    "birth_year_month": birth.map { $0 as Any } ?? NSNull(), "help_with": help,
                     "needs": ticks.map { ["code": $0, "consented_at": "2026-12-16T03:04:05.678+00:00", "consent_text_version": "t.1"] },
                     "needs_other": words.map { $0 as Any } ?? NSNull(), "updated_at": "2026-12-16T03:04:05.678+00:00",
                 ]
@@ -239,5 +242,131 @@ import Testing
         session.draft.year = nil
         session.draft.month = nil
         #expect(session.birthProblem(at: boundary, language: language) == nil)
+    }
+
+    @Test(arguments: [true, false], [true, false])
+    func changedOtherIsNotDeletedByAnOldConfirmation(wholePage: Bool, hadWords: Bool) async throws {
+        let service = Service()
+        if !hadWords { service.words = nil }
+        let model = LioMeProfileModel()
+        let source = service.client.meProfileSource
+        await model.load(source)
+        let shown = try #require(model.profile)
+        let wanted = LioMeUnderstanding.removing(.needsOther, from: shown)
+        service.words = "updated elsewhere"
+        await model.load(source) // A refresh while the confirmation is open must not retarget it.
+        let saved = if wholePage { await model.saveEdits(from: shown, to: wanted) }
+                    else { await model.change(from: shown) { LioMeUnderstanding.removing(.needsOther, from: $0) } }
+        #expect(!saved && model.conflicted && model.failed)
+        #expect(service.puts.isEmpty)
+        let current = try #require(model.profile)
+        #expect(current.needsOther == service.words)
+        #expect(LioMeProfileDraft.deletions(from: current, to: wanted, language: .english) == ["updated elsewhere"])
+        #expect(await model.change(from: current) { LioMeUnderstanding.removing(.needsOther, from: $0) })
+        #expect(service.puts.count == 1)
+        #expect(service.puts.first?["needs"] as? [String] == ["halal", "allergy"])
+        #expect(service.puts.first?["consent_text_version"] == nil)
+    }
+
+    @Test(arguments: [true, false])
+    func otherChangedElsewherePreservesDraftAndBlocksTheWholeWrite(removed: Bool) async throws {
+        let service = Service()
+        let model = LioMeProfileModel()
+        await model.load(service.client.meProfileSource)
+        var session = LioMeEditSession()
+        session.take(model.profile)
+        let shown = try #require(session.opened)
+        session.draft.other = "local draft"
+        session.draft.name = "Em"
+        if removed { service.ticks.removeAll { $0 == "other" } }
+        service.words = removed ? nil : "updated elsewhere"
+        let wanted = session.draft.wanted(from: shown)
+        #expect(!(await model.saveEdits(from: shown, to: wanted)))
+        session.take(model.profile)
+        #expect(session.opened == shown && session.draft.wanted(from: shown) == wanted)
+        #expect(model.conflicted && model.editable && !model.saving)
+        #expect(model.editFailureMessage(.english).contains("changed elsewhere"))
+        #expect(model.editFailureMessage(.chinese).contains("别处更改"))
+        #expect(!(await model.saveEdits(from: shown, to: wanted)))
+        #expect(service.puts.isEmpty)
+    }
+
+    @Test(arguments: [true, false], [true, false])
+    func scalarChangesAndDeletionsRequireTheOriginalValue(wholePage: Bool, deleting: Bool) async throws {
+        for field in [LioUnderstandingRow.Field.name, .birth] {
+            let service = Service()
+            let source = service.client.meProfileSource
+            let model = LioMeProfileModel()
+            await model.load(source)
+            let shown = try #require(model.profile)
+            var wanted = shown
+            if field == .name {
+                service.name = "New"
+                wanted.preferredName = deleting ? nil : "Em"
+            } else {
+                service.birth = "1996-01"
+                wanted.birthYearMonth = deleting ? nil : "1995-04"
+            }
+            let target = wanted
+            func save() async -> Bool {
+                if wholePage { return await model.saveEdits(from: shown, to: target) }
+                return await model.change(from: shown) { _ in target }
+            }
+            await model.load(source)
+            #expect(!(await save()))
+            #expect(model.conflicted && service.puts.isEmpty)
+            service.name = target.preferredName
+            service.birth = target.birthYearMonth
+            #expect(await save())
+            #expect(!model.conflicted && !model.failed && service.puts.isEmpty)
+        }
+    }
+
+    @Test func satisfiedEditsDoNotResendConsentOrOverwriteUnrelatedValues() async throws {
+        let service = Service()
+        let source = service.client.meProfileSource
+        let shown = try await source.load()
+        var wanted = shown
+        wanted.needsOther = "new words"
+        wanted.preferredName = "Em"
+        service.words = wanted.needsOther
+        service.name = wanted.preferredName
+        service.birth = "1995-01"
+        let kept = try await source.edit!(shown, wanted)
+        #expect(service.puts.isEmpty && kept.birthYearMonth == service.birth)
+        wanted.helpWith = ["translate"]
+        _ = try await source.edit!(shown, wanted)
+        let sent = try #require(service.puts.first)
+        #expect(Set(sent.keys) == ["version", "help_with"])
+        #expect(service.puts.count == 1)
+    }
+
+    @Test(arguments: [true, false], [200, 404, 422, 503])
+    func oldOwnerCannotPublishOrRetryAgainstTheNewOwner(wholePage: Bool, status: Int) async throws {
+        let model = LioMeProfileModel()
+        let service = Service()
+        let replacement = service.client.meProfileSource
+        let old = LioMeProfileSource(owner: .init(environment: UUID(), account: UUID()),
+                                     load: { .init(preferredName: "previous") }, save: { _, wanted in
+            await model.load(replacement)
+            switch status {
+            case 200: return wanted
+            case 404: throw LioProfileFailure.off
+            case 422: throw LioProfileFailure.underMinAge(18)
+            default: throw LioProfileFailure.unavailable
+            }
+        })
+        await model.load(old)
+        let shown = try #require(model.profile)
+        let wanted = LioMeUnderstanding.removing(.name, from: shown)
+        func save() async -> Bool {
+            if wholePage { return await model.saveEdits(from: shown, to: wanted) }
+            return await model.change(from: shown) { _ in wanted }
+        }
+        #expect(!(await save()))
+        #expect(model.profile?.preferredName == "Emma")
+        #expect(!model.failed && !model.saving && !model.conflicted && model.refusedUnderAge == nil)
+        #expect(!(await save()))
+        #expect(service.puts.isEmpty)
     }
 }

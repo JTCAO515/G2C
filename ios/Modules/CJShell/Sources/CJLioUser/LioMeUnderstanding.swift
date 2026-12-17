@@ -26,6 +26,8 @@ public struct LioMeProfile: Equatable, Sendable {
     public var needs: [String]
     public var needsOther: String?
     public var updatedAt: Date?
+    /// Local only. An open editor or confirmation cannot submit to a replacement account.
+    fileprivate var editingSession: UUID?
 
     public init(preferredName: String? = nil, birthYearMonth: String? = nil, helpWith: [String] = [],
                 needs: [String] = [], needsOther: String? = nil, updatedAt: Date? = nil) {
@@ -456,6 +458,8 @@ enum LioMeUnderstanding {
     private(set) var profile: LioMeProfile?
     private(set) var saving = false
     private(set) var failed = false
+    private(set) var conflicted = false
+    private var editingSession: UUID?
     /// Set when the service refused the last change because of the birth month.
     private(set) var refusedUnderAge: Int?
     @ObservationIgnored private var source: LioMeProfileSource?
@@ -464,61 +468,70 @@ enum LioMeUnderstanding {
     var editable: Bool { source != nil && profile != nil }
 
     func load(_ source: LioMeProfileSource?) async {
-        if source?.owner != self.source?.owner { profile = nil }
+        if source?.owner != self.source?.owner || source == nil {
+            editingSession = UUID()
+            profile = nil
+            saving = false
+            failed = false
+            conflicted = false
+            refusedUnderAge = nil
+        }
         self.source = source
         revision += 1
-        guard let source else { profile = nil; return }
+        guard let source else { return }
         let started = revision
         do {
             let value = try await source.load()
             guard started == revision, !Task.isCancelled else { return }
-            profile = value
+            publish(value)
         } catch LioProfileFailure.off {
             // The service has the profile switched off: nothing to show or edit.
             if started == revision { profile = nil }
         } catch {}
     }
 
-    /// Applies one change. Nothing changes on screen until the service has answered.
-    @discardableResult func change(_ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
-        guard let source, let current = profile, !saving else { return false }
-        saving = true
-        failed = false
-        refusedUnderAge = nil
-        revision += 1
-        let started = revision
-        defer { saving = false }
-        do {
-            let kept = try await source.save(current, edit(current))
-            guard source.owner == self.source?.owner else { return false }
-            // A read that began while this was on its way may hold what was just changed.
-            if started != revision { revision += 1 }
-            profile = kept
-            return true
-        } catch {
-            if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
-            if case LioProfileFailure.off = error { profile = nil }
-            failed = true
-            return false
-        }
+    private func publish(_ value: LioMeProfile) {
+        var current = value
+        current.editingSession = editingSession
+        profile = current
     }
 
-    /// Saves the edit page: what differs between `shown`, as the page opened, and `wanted`.
+    /// A change of owner invalidates the snapshot even when the first account signs back in.
+    func isCurrent(_ shown: LioMeProfile) -> Bool { shown.editingSession == editingSession }
+
+    /// A confirmation uses the row as it was shown, even if a later refresh finished in the meantime.
+    @discardableResult func change(from shown: LioMeProfile? = nil, _ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
+        guard let source, let original = shown ?? profile else { return false }
+        return await save(from: original, to: edit(original), using: source.save)
+    }
+
     @discardableResult func saveEdits(from shown: LioMeProfile, to wanted: LioMeProfile) async -> Bool {
-        guard let source, profile != nil, !saving else { return false }
+        guard let source else { return false }
+        return await save(from: shown, to: wanted, using: source.edit ?? source.save)
+    }
+
+    private func save(from shown: LioMeProfile, to wanted: LioMeProfile,
+                      using write: @MainActor (LioMeProfile, LioMeProfile) async throws -> LioMeProfile) async -> Bool {
+        guard isCurrent(shown), profile != nil, !saving else { return false }
         saving = true
         failed = false
+        conflicted = false
         refusedUnderAge = nil
         revision += 1
-        let started = revision
-        defer { saving = false }
+        defer { if isCurrent(shown) { saving = false } }
         do {
-            let kept = try await (source.edit ?? source.save)(shown, wanted)
-            guard source.owner == self.source?.owner else { return false }
-            if started != revision { revision += 1 }
-            profile = kept
+            let kept = try await write(shown, wanted)
+            guard isCurrent(shown) else { return false }
+            revision += 1
+            publish(kept)
             return true
         } catch {
+            guard isCurrent(shown) else { return false }
+            if let conflict = error as? LioMeProfileConflict {
+                revision += 1
+                publish(conflict.current)
+                conflicted = true
+            }
             if case LioProfileFailure.underMinAge(let age) = error { refusedUnderAge = age }
             if case LioProfileFailure.off = error { profile = nil }
             failed = true

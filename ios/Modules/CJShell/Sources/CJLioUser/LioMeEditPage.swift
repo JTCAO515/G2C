@@ -105,6 +105,10 @@ extension LioMeProfileModel {
 
     func editFailureMessage(_ language: LioLanguage) -> String {
         guard editable else { return unavailableMessage(language) }
+        if conflicted {
+            return language.text("Your profile changed elsewhere. Nothing was saved. Close and reopen the editor to review the latest details.",
+                                 "资料已在别处更改，本次没有保存。请关闭并重新打开编辑页，核对最新资料。")
+        }
         if let age = refusedUnderAge {
             return language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
                                  "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。")
@@ -124,7 +128,7 @@ struct LioMeEditPage: View {
     /// Opens the memory page after this one closes; nil where the host has none.
     let openMemories: (@MainActor () -> Void)?
     @State private var session = LioMeEditSession()
-    @State private var deleting: [String]?
+    @State private var deleting: (shown: LioMeProfile, wanted: LioMeProfile, labels: [String])?
     @State private var problem: String?
     @Environment(\.dismiss) private var dismiss
 
@@ -182,16 +186,21 @@ struct LioMeEditPage: View {
             }
             .alert(language.text("Save and delete these?", "保存并删除这些？"),
                    isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-                   presenting: deleting) { _ in
-                Button(language.text("Save and delete", "保存并删除"), role: .destructive) { save() }
+                   presenting: deleting) { pending in
+                Button(language.text("Save and delete", "保存并删除"), role: .destructive) {
+                    save(from: pending.shown, to: pending.wanted)
+                }
                 Button(language.text("Cancel", "取消"), role: .cancel) {}
-            } message: { gone in
-                Text(verbatim: gone.joined(separator: language == .chinese ? "、" : ", "))
+            } message: { pending in
+                Text(verbatim: pending.labels.joined(separator: language == .chinese ? "、" : ", "))
             }
         }
         .tint(LioTheme.vermilion)
         .interactiveDismissDisabled(model.saving || session.changed)
-        .onChange(of: model.profile, initial: true) { _, profile in session.take(profile) }
+        .onChange(of: model.profile, initial: true) { _, profile in
+            if let shown = session.opened, !model.isCurrent(shown) { dismiss(); return }
+            session.take(profile)
+        }
     }
 
     private var nameSection: some View {
@@ -314,17 +323,15 @@ struct LioMeEditPage: View {
             return
         }
         let gone = LioMeProfileDraft.deletions(from: shown, to: wanted, language: language)
-        if gone.isEmpty { save() } else { deleting = gone }
+        if gone.isEmpty { save(from: shown, to: wanted) } else { deleting = (shown, wanted, gone) }
     }
 
-    private func save() {
-        guard let shown = session.opened else { return }
-        let wanted = session.draft.wanted(from: shown)
+    private func save(from shown: LioMeProfile, to wanted: LioMeProfile) {
         guard wanted != shown else { dismiss(); return }
         Task {
             if await model.saveEdits(from: shown, to: wanted) {
                 dismiss()
-            } else {
+            } else if model.isCurrent(shown) {
                 problem = model.editFailureMessage(language)
             }
         }

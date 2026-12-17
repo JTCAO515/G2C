@@ -13,13 +13,39 @@ public extension LioProfileSetupClient {
     }
 }
 
+/// The account still has a profile, but a value the traveller acted on has changed.
+struct LioMeProfileConflict: Error {
+    let current: LioMeProfile
+}
+
 extension LioProfileSetupClient {
+    /// Compare only the fields being edited. The "other" tick and its words are one deletion/consent target.
+    /// ME-PROFILE.1 has no conditional PUT, so this detects changes through the last GET only.
+    func checkedProfile(from shown: LioMeProfile, to wanted: LioMeProfile) async throws -> LioProfileRequired {
+        let stored = try await read()
+        let oldOther = (shown.needs.contains("other"), shown.needsOther)
+        let newOther = (wanted.needs.contains("other"), wanted.needsOther)
+        let storedOther = (stored.needCodes.contains("other"), stored.needsOther)
+        func conflicts(_ old: String?, _ new: String?, _ current: String?) -> Bool {
+            old != new && current != old && current != new
+        }
+        if conflicts(shown.preferredName, wanted.preferredName, stored.preferredName)
+            || conflicts(shown.birthYearMonth, wanted.birthYearMonth, stored.birthYearMonth)
+            || (oldOther != newOther && storedOther != oldOther && storedOther != newOther) {
+            throw LioMeProfileConflict(current: LioMeProfile(stored))
+        }
+        return stored
+    }
+
     func saveMe(from shown: LioMeProfile, to wanted: LioMeProfile) async throws -> LioProfileRequired {
+        let stored = try await checkedProfile(from: shown, to: wanted)
         if wanted.preferredName != shown.preferredName {
+            if stored.preferredName == wanted.preferredName { return stored }
             if let name = wanted.preferredName { return try await saveName(name) }
             return try await deleteName()
         }
         if wanted.birthYearMonth != shown.birthYearMonth {
+            if stored.birthYearMonth == wanted.birthYearMonth { return stored }
             if let value = wanted.birthYearMonth { return try await saveBirthYearMonth(value) }
             return try await deleteBirthYearMonth()
         }
@@ -29,7 +55,6 @@ extension LioProfileSetupClient {
         if clearsWords { droppedNeeds.insert("other") }
         // A list is replaced whole, so what remains is taken from what is stored now, not from what the page last
         // read: an item deleted elsewhere since then does not come back, and one added elsewhere is not deleted.
-        let stored = try await read()
         let help = stored.helpWith.filter { !droppedHelp.contains($0) }
         let ticked = stored.needCodes.filter { !droppedNeeds.contains($0) }
         let newHelp = help != stored.helpWith ? help : nil
