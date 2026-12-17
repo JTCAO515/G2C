@@ -701,8 +701,7 @@ class ProfileTest(unittest.TestCase):
         env = _profile_env(hk, ['m4-synthetic-b', 'm4-synthetic-a'])
         self.assertEqual(env['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'], '["m4-synthetic-a", "m4-synthetic-b"]')
         self.assertEqual(load_profile('main-default')['env'], {'CJ_MODEL_PROVIDER': 'deepseek'})
-        with self.assertRaises(ValueError):  # #2687 合并前拒跑
-            load_profile('new-chain')
+        self.assertEqual(load_profile('new-chain')['env']['CJ_LIO_HARNESS'], '1')  # 接线 #2995 已合，pending 已解除
 
     def test_e5_effort_profiles_pin_one_thinking_level(self):
         from eval.multiturn.local_chain import load_profile
@@ -1910,14 +1909,25 @@ class LabelsTest(unittest.TestCase):
 
 
 class ProductPairTest(unittest.TestCase):
-    def test_fixture_is_the_only_new_chain_mode_and_real_judges_stay_blocked(self):
+    def test_new_chain_can_be_built_for_fixture_and_live_runs(self):
         from eval.multiturn.local_chain import LocalChain
         self.assertEqual(LocalChain('new-chain').profile['env']['CJ_LIO_HARNESS'], '1')
-        with self.assertRaisesRegex(ValueError, '还不能跑'):
-            LocalChain('new-chain', mode='live', live_approval='test')
-        with self.assertRaisesRegex(ValueError, '还不能跑'):
-            main(['run', '--chain', 'local', '--profile', 'new-chain', '--mode', 'fixture',
-                  '--ids', 'gp-04', '--judge', 'claude', '--out', 'unused'])
+        self.assertEqual(LocalChain('new-chain', mode='live', live_approval='test').mode, 'live')
+
+    def test_new_chain_live_still_needs_approval_and_a_cost_cap(self):
+        from eval.multiturn.local_chain import LocalChain
+        with self.assertRaisesRegex(ValueError, '--live-approval'):
+            LocalChain('new-chain', mode='live')
+        base = ['run', '--chain', 'local', '--profile', 'new-chain', '--ids', 'gp-04', '--out', 'unused']
+        cases = [(['--mode', 'live', '--max-cny', '1'], '--live-approval'),
+                 (['--mode', 'live', '--live-approval', 'test'], '--max-cny'),
+                 (['--mode', 'live'], '--live-approval'),
+                 (['--mode', 'fixture', '--judge', 'openai', '--max-cny', '1'], '--live-approval'),
+                 (['--mode', 'fixture', '--judge', 'openai', '--live-approval', 'test'], '--max-cny')]
+        for extra, missing in cases:
+            with self.subTest(extra=extra), self.assertRaises(SystemExit) as refused:
+                main(base + extra)
+            self.assertIn(missing, str(refused.exception))
 
     def test_planned_turns_missing_on_both_sides_and_partial_failure(self):
         from eval.multiturn.compare import pair
@@ -2505,6 +2515,29 @@ class OpenAIJudgeTest(unittest.TestCase):
         out, _ = rejudge([old], [dialogue], FakeJudge(), Path(tempfile.gettempdir()))
         self.assertNotIn('judge_served_model', out[0])
 
+
+
+class TrailingQuestionTest(unittest.TestCase):
+    def test_counts_last_non_empty_line_of_answered_runs(self):
+        from eval.multiturn.runner import trailing_question
+        runs = [{'answer': 'Take line 2.\nWant the map?\n\n'}, {'answer': '坐二号线。'}, {'answer': '你想去哪儿？'},
+                {'answer': 'Why? Because it is closed.'}, {'answer': ''}, {}]
+        self.assertEqual(trailing_question(runs), {'n': 4, 'count': 2, 'rate': 0.5})
+
+    def test_no_answers(self):
+        from eval.multiturn.runner import trailing_question
+        self.assertEqual(trailing_question([{'answer': ''}]), {'n': 0, 'count': 0, 'rate': None})
+
+    def test_report_tolerates_summaries_written_before_the_metric(self):
+        from eval.multiturn import report
+        from eval.multiturn.runner import summarize
+        summary = summarize([], reps=1)
+        meta = {'chain': 'fake', 'profile': 'p', 'judge': 'none', 'reps': 1, 'splits': [], 'cases_digest': '0' * 16,
+                'source_commit': '0' * 40, 'started': '-', 'finished': '-'}
+        summary.pop('trailing_question')
+        self.assertNotIn('结尾是问句', report.markdown(summary, meta, []))
+        summary['trailing_question'] = {'n': 4, 'count': 1, 'rate': 0.25}
+        self.assertIn('结尾是问句的回答：25.0%（1/4）', report.markdown(summary, meta, []))
 
 if __name__ == '__main__':
     unittest.main()
