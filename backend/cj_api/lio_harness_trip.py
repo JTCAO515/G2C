@@ -12,6 +12,7 @@ import re
 
 from .lio_clarification_link import FIELDS, link_reply
 from .lio_harness.data import TripFile
+from .lio_harness.history import _AUXILIARIES
 from .lio_harness.switch import safety_profile_enabled, trip_ensure_enabled, trip_read_enabled
 from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST, planning_withdrawn
 from .lio_positive_trip import known_city_term, known_destination, supports
@@ -81,16 +82,17 @@ _APPROVAL_ZH = r'(?:确认|同意|批准|许可|授权|允许)'
 # A direction to wait for the traveler is sufficient even when the operation
 # was named in another sentence. A bare confirmation must end there or lead
 # into a sequencing instruction; a following factual object belongs to it.
-_OWNER_DECISION = rf'(?:confirm|approve|agree|consent|authori[sz]e|say|give (?:you )?(?:my|our|the|{_APPROVAL}))'
+_OWNER_DECISION = rf'(?:(?:confirm|consent)(?:ed)?|approved?|agreed?|authori[sz]ed?|say|give (?:you )?(?:my|our|the|{_APPROVAL}))'
+_DECISION_MODIFIERS = (rf"(?:(?:{'|'.join(_AUXILIARIES)}|be|been|able to|ready to|a chance to|time to|get to|to|"
+                       r"first|now|still|just|[a-z]+ly) ){0,5}")
+_WAIT_DECISION = re.compile(
+    r"\b(?:(?:wait|hold(?: off)?|pause|not) (?:until|till) (?:i|we)(?:'m|'re|'ve|'ll)? |"
+    r"wait for (?:me|us) to |(?P<need>(?:i|we) (?:need to|have to|must) ))"
+    rf"{_DECISION_MODIFIERS}(?P<decision>{_OWNER_DECISION})\b")
 _OWNER_DECISION_ZH = rf'(?:{_APPROVAL_ZH}|点头|说(?:可以|好|行))'
 _WAIT_FOR_OWNER = re.compile(
-    rf'\b(?:wait|hold(?: off)?|pause|not) (?:until|till) (?:'
-    rf'(?:i|we) (?:explicitly )?{_OWNER_DECISION}|'
-    r"(?:i|we)(?: have|'ve) (?:confirmed|approved|agreed|consented)|"
-    rf'you (?:have|get|receive) (?:my|our) {_APPROVAL})\b|'
-    rf'\bwait for (?:me|us) to {_OWNER_DECISION}\b|'
-    rf'\b(?:until|after|only (?:if|when|once)) (?:i|we) {_OWNER_DECISION}(?=$|,)|'
-    rf'\b(?:i|we) (?:need to|have to|must) {_OWNER_DECISION} (?:first|before)\b|'
+    rf'\b(?:wait|hold(?: off)?|pause|not) (?:until|till) you (?:have|get|receive) (?:my|our) {_APPROVAL}\b|'
+    rf'\b(?:until|after|only (?:if|when|once)) (?:i|we) {_DECISION_MODIFIERS}{_OWNER_DECISION}(?=$|,)|'
     rf'(?:前(?:请|要|须)?先?|先)(?:和|与|跟|向)我们?{_APPROVAL_ZH}(?:一下)?(?=$|[，,]|再|[之以]?后)|'
     rf'(?:在|经|等到?|待|由|要|必须)我们?先?{_OWNER_DECISION_ZH}了?(?:[之以]?[前后]|再|才|$|[，,])|'
     rf'(?:^|[，,])我们?(?:需要|得|必须)?先?{_OWNER_DECISION_ZH}了?[之以]?后(?:再|才)|'
@@ -100,7 +102,7 @@ _OWNER_CHECK = re.compile(
     rf'\b(?:(?:ask|check with) (?:me|us) (?:first|before|for)|ask first|before [^.!?;]{{1,48}}\bask (?:me|us)$|'
     rf'(?:ask for|wait for|get|obtain|need|requires?) (?:my |our )?(?:explicit )?{_APPROVAL}|'
     rf'only with (?:my|our) {_APPROVAL}|(?:my|our) {_APPROVAL} is (?:required|pending)|'
-    r'(?:i|we) (?:need to|must) (?:agree|approve)|wait for (?:me|us) to (?:confirm|agree|approve))\b|'
+    r'(?:i|we) (?:need to|must) (?:agree|approve))\b|'
     r'^(?:please )?wait for (?:my|our) [\w-]+(?: [\w-]+)?$|^请?等我(?!的)[^，,]{1,12}$|'
     rf'(?:先(?:让|询问|问过?)|前问)我|(?:征得|征求|经过|取得|得到|须经)(?:本人|我们?的?)?{_APPROVAL_ZH}')
 _UNCONFIRMED = re.compile(
@@ -227,12 +229,39 @@ def _exclude_fact_or_preference(match):
     return '' if all(_content_constraint(part) for part in parts) else match[0]
 
 
+def _confirming_fact(tail):
+    from cj_message.lio_followups import chip_topics
+    from .lio_planning_consult import _FACT_TOPIC, _TRANSIT
+
+    # "Before buying tickets" describes timing, not the object of "confirm".
+    target = re.split(r'[,，]|\b(?:before|after|then|but|and)\b', tail, maxsplit=1)[0].strip()
+    target = _TRIP_CONTEXT.sub('', target)
+    if not target or _RECORD_ACTION.search(target) or re.search(rf'\b(?:{_TRIP_NOUN}|{_APPROVAL}|{_DATA_EN})\b', target):
+        return False
+    if re.search(r'\bopen(?:ing)? (?:this|that|it|one)\b', target):
+        return False
+    return bool(_FACT_TOPIC.search(target) or _TRANSIT.search(target) or 'stay' in chip_topics(target)
+                or re.match(r'(?:first )?(?:whether|if) there (?:is|are)\b', target))
+
+
+def _waits_for_decision(sentence):
+    for wait in _WAIT_DECISION.finditer(sentence):
+        tail = sentence[wait.end():].strip()
+        if wait['need'] and not re.match(r'(?:first|before)\b', tail):
+            continue
+        if wait['decision'] in ('confirm', 'confirmed') and _confirming_fact(tail):
+            continue
+        return True
+    return False
+
+
 def journey_read_only(text):
     words = ' '.join(text.split())
     if _READ_ONLY.search(words) or _NO_PERMISSION.search(words):
         return True
     # A wait instruction can share a clause with a pace preference.
-    if any(_WAIT_FOR_OWNER.search(part.strip()) for part in re.split(r'[.!?。！？;；]', words)):
+    if any(_WAIT_FOR_OWNER.search(part.strip()) or _waits_for_decision(part)
+           for part in re.split(r'[.!?。！？;；]', words)):
         return True
     remaining = re.sub(r'[^.,!?;。！？；，\n]+', _exclude_fact_or_preference, text)
     remaining = ' '.join(remaining.split())
