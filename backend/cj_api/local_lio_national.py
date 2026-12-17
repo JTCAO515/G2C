@@ -160,36 +160,66 @@ CAPITAL_PLANNING_TAIL=re.compile(
 _NO_SAVE=re.compile(r"\bno\s+(?:saving|storing|publishing)\b|不保存|不存档",re.I)
 _WRITE=re.compile(SAVE_LANGUAGE.pattern+r'|存(?:下|到|档)?',re.I)
 _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
-_SENTENCE_END=re.compile(r'[。！!\n]+|(?<=[?？])|(?<!\.)\.(?!\.)')
+# Stops inside a paired aside (including "e.g.") cannot sever a refusal.
+# Keep its contents: the aside can itself contain a withdrawal.
+_ASIDE_OR_STOP=re.compile(r'(?P<aside>\([^()]*\)|（[^（）]*）|—[^—]*—|–[^–]*–)'
+                          r'|[。！!\n]+|(?<=[?？])|(?<!\.)\.(?!\.)|\Z')
 _CLAUSE_END=re.compile(r'[,，:：、；;—–()（）]|\b(?:but|however)\b|但是|不过',re.I)
-_APPROVAL=re.compile(r'\b(?:permission|consent|approval|confirmation)\b|授权|同意|许可|确认',re.I)
-# A negative followed only by a modifier is still waiting for its action.
-_OPEN_NEGATIVE=re.compile(r'(?:ever|yet|now|[a-z]+ly|(?:马上|现在|自动|直接|再|[帮给替为]我(?:们)?)+)?',re.I)
-_SAVE_QUESTION=re.compile(r'\b(?:should|must|can|could|do|did|will)\s+(?:I|we)\b|是否|需要|要不要|吗[？?]$',re.I)
+_APPROVAL=re.compile(r'\b(?:permission|consent|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认',re.I)
+# Match an action, not an English word prefix ("save items") or a noun modifier ("保存的地图").
+_SAVE_COMMAND=re.compile(r'(?:'+SAVE_ASSENT.pattern+r')(?![a-z]|的)',re.I)
+_TRIP_ACTIVITY=re.compile(r'(?:(?:include|visit|take|ride|go to)\s+|去|坐|乘|参观|安排)\S',re.I)
+_BARE_REVERSAL=re.compile(r'(?:ever|yet|now|了|[a-z]+ly|(?:马上|现在|自动|直接|再|[帮给替为]我(?:们)?)+)?',re.I)
+_SAVE_QUESTION=re.compile(r'\b(?:should|must|can|could|do|did|will)\s+(?:I|we)\b|是否|需要|要不要|吗[？?]',re.I)
 _MEDIA_OBJECT=re.compile(
     r'\s*(?:(?:(?:my|our|the|these|those|any|your)\s+)*(?:photos?|pictures?|images?|videos?|files?)\b'
     r'|(?:我的|这些|这张|任何)?(?:照片|图片|相片|视频|文件))(?=\s*(?:$|[。.!！?？,，;；]))',re.I)
 
 
-def _separate_save_request(clause,write):
-    # Only the current write may be independent of the preceding preference.
-    # Never use a later affirmative verb to clear an earlier refusal.
-    for join in SAVE_JOIN.finditer(clause,0,write.start()):
-        command=clause[join.end():].strip()
-        if join[0].endswith('并'):command=command.removeprefix('且')
-        if not SAVE_ASSENT.fullmatch(command):continue
-        plan=clause[:join.start()]
-        if _WRITE.search(plan):return False
-        for denial in _DENIAL.finditer(plan):
-            word=denial[0].casefold()
-            tail=plan[denial.end():].strip()
-            if not tail or _APPROVAL.search(tail):
-                return False
-            if word=='without' or word=='no' and re.search(r'\bwith\s+$',plan[:denial.start()],re.I):
-                continue
-            if word.startswith('不') and re.search(r'.+的.*(?:行程|旅行|游|天|路线|计划)',tail):continue
-            return False
+def _negates_write(prefix,command):
+    # A separator by itself does not end a refusal. Only discount a negative
+    # with its own object before an independent instruction.
+    if not _DENIAL.search(prefix):return False
+    plan_command=command and any(PLAN_REQUEST.match(c) for c in _CLAUSE_END.split(prefix))
+    for denial in _DENIAL.finditer(prefix):
+        tail=prefix[denial.end():]
+        if _APPROVAL.search(tail):return True
+        boundary=_CLAUSE_END.search(tail)
+        if boundary:
+            action=tail[:boundary.start()].strip()
+            if action=='拍照' or _MEDIA_OBJECT.search(action):continue
+        if not plan_command:return True
+        end=SAVE_JOIN.search(tail) or boundary
+        if not end:return True
+        content=tail[:end.start()].strip()
+        if not content or _WRITE.search(content):return True
+        word=denial[0].casefold()
+        if word=='without' or word=='no' and re.search(r'\bwith\s+$',prefix[:denial.start()],re.I):
+            continue
+        # A separate instruction must immediately follow a complete activity.
+        # A comma inside an aside cannot close an infinitive ("no need to ...").
+        if boundary and boundary[0] in ',，;；' and not SAVE_JOIN.sub('',tail[boundary.end():]).strip():
+            if _TRIP_ACTIVITY.match(content) or word=='no' and not re.search(r'\bto$',content,re.I):continue
+        # A relative clause must describe the requested trip itself.
+        # In 把我的行程…保存, the trip is the object of the write.
+        if word.startswith('不') and re.match(r'[^把将]+的.*(?:行程|旅行|游|天|路线|计划)',content):
+            head=_CLAUSE_END.split(prefix[:denial.start()])[-1]
+            if PLAN_REQUEST.match(head+word+content):continue
         return True
+    return False
+
+
+def _withdraws_save(tail):
+    # Inspect the rest of the command as well as later clauses. A retraction
+    # need not repeat the verb ("save it for me, but not yet").
+    if WITHDRAWAL.search(tail):return True
+    for clause in _CLAUSE_END.split(tail):
+        if _APPROVAL.search(clause) and re.search(r'\b(?:wait for|only after|only with|until)\b|等我',clause,re.I):
+            return True
+        for denial in _DENIAL.finditer(clause):
+            rest=clause[denial.end():].strip(' -。.!！?？')
+            if _BARE_REVERSAL.fullmatch(rest) or _APPROVAL.search(rest) or re.match(r'(?:until|before)\b',rest,re.I):
+                return True
     return False
 
 
@@ -200,37 +230,24 @@ def _trip_write_refused(text):
         if _WRITE.search(text,start,end) and _nonplanning_fact_source(text,text[start:end]):
             text=text[:start]+' '*(end-start)+text[end:]
     requested=False
-    for sentence in _SENTENCE_END.split(text):
-        sentence=sentence.strip()
-        pending=False
-        plan=bool(PLAN_REQUEST.match(sentence))
-        for clause in _CLAUSE_END.split(sentence):
-            clause=clause.strip()
-            if not clause:continue
-            plan=plan or bool(PLAN_REQUEST.match(clause))
-            if requested and (WITHDRAWAL.search(clause) or
-                              _APPROVAL.search(clause) and re.search(r'\b(?:wait for|only after|until)\b|等我',clause,re.I)):
-                return True
-            for write in _WRITE.finditer(clause):
-                if NONPERSISTENT_SAVE.match(clause,write.start()):continue
-                if write[0]=='存' and _MEDIA_OBJECT.match(clause,write.end()):
-                    pending=False
-                    continue
-                command=SAVE_ASSENT.fullmatch(clause[write.start():].rstrip('吗呢?？ ')) is not None
-                if command and sentence.endswith(('?', '？')) and (_DENIAL.search(sentence) or _SAVE_QUESTION.search(sentence)):
+    start=0
+    for stop in _ASIDE_OR_STOP.finditer(text):
+        if stop['aside']:continue
+        sentence=text[start:stop.start()].strip()
+        start=stop.end()
+        if requested and _withdraws_save(sentence):return True
+        for write in _WRITE.finditer(sentence):
+            if NONPERSISTENT_SAVE.match(sentence,write.start()):continue
+            if write[0]=='存' and _MEDIA_OBJECT.match(sentence,write.end()):continue
+            # Match the command head, never require the complement to end here.
+            # This can only scope a hold. It does not create a planning root.
+            command=_SAVE_COMMAND.match(sentence,write.start())
+            if _negates_write(sentence[:write.start()],command):return True
+            if command:
+                if re.search('[?？]',sentence[write.end():]) and (_DENIAL.search(sentence) or _SAVE_QUESTION.search(sentence)):
                     return True
-                if pending:return True
-                if _DENIAL.search(clause,0,write.start()) and not (plan and _separate_save_request(clause,write)):
-                    return True
-                requested=requested or command
-            # An unfinished negative can span an aside. After a command it
-            # can withdraw that command without repeating the verb.
-            for denial in _DENIAL.finditer(clause):
-                tail=clause[denial.end():].strip(' -')
-                if requested and re.match(r'(?:until|before)\b',tail,re.I):return True
-                if _OPEN_NEGATIVE.fullmatch(tail) or _APPROVAL.search(tail):
-                    if requested:return True
-                    pending=True
+                if not requested and _withdraws_save(sentence[command.end():]):return True
+                requested=True
     return False
 
 

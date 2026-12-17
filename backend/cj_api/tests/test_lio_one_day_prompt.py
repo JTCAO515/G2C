@@ -353,6 +353,69 @@ class QuotedDay(unittest.TestCase):
                             self.assertEqual(result['authority_barrier_message_id'], 'national-message')
                             self.assertEqual((lookups, registered, saved), ([], [], []))
 
+    def check_save_scope(self, text, *, refused):
+        short = '一日' if '上海' in text else 'a full day'
+        for source in (short, text):
+            for intent in ('plan', 'save'):
+                for root in (0, None):
+                    with self.subTest(text=text, source=source, intent=intent, root=root):
+                        self.assertEqual(publication_held(text), refused)
+                        state, lookups, registered, saved = self.dated(text, source, root, intent=intent)
+                        if refused:
+                            self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+                            self.assertEqual(state['authority_barrier_message_id'], 'national-message')
+                        elif root is None:
+                            self.assertEqual((state['status'], state['authority']), ('plan_preview', 'none'))
+                        else:
+                            self.assertEqual(state['status'], 'ready_to_publish')
+                            self.assertEqual(state['facts']['duration_days']['sources'],
+                                             [dict(message_id='national-message', quote=source)])
+                            self.assertEqual(state['facts']['start_date']['value'], '2026-11-12')
+                        calls = int(not refused and root is not None)
+                        self.assertEqual((len(lookups), len(registered), len(saved)), (calls, calls, calls))
+
+    def test_an_aside_cannot_detach_a_write_from_its_negation(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for prefix, modifier, action in (
+                (en + "I don't want you to ", 'automatically', ' save this itinerary.'),
+                (en + 'Please do not on my behalf ', 'even for now', ' save it for me.'),
+                ('Plan a full day in Shanghai, no need to ', 'automatically', ' save it. We arrive tomorrow.'),
+                (zh + '我不想让你', '自动', '保存。'),
+                ('帮我规划上海一日游，我不想让你把我的行程', '自动', '保存。明天抵达。'),
+                (zh + '请不要在后台', '或本机', '保存行程。')):
+            for left, right in (('', ''), ('(', ')'), ('（', '）'), ('—', '—'), ('–', '–'), (', ', ','), ('，', '，')):
+                self.check_save_scope(prefix + left + modifier + right + action, refused=True)
+
+        for left, right in (('(', ')'), ('（', '）'), ('—', '—'), ('–', '–')):
+            self.check_save_scope(en + "I don't want you to " + left + "e.g., automatically" + right
+                                  + " save this itinerary.", refused=True)
+            self.check_save_scope(zh + '请不要在后台' + left + '比如在本机。' + right + '保存行程。', refused=True)
+
+    def test_a_save_complement_does_not_change_scope_or_override_a_later_hold(self):
+        for plan, join, commands, arrival, holds in (
+                ('Plan a full day in Shanghai without museums', ' and ',
+                 ('save it for me', 'save it please'), '. We arrive tomorrow.',
+                 ('?', ', but not yet', ' only after I confirm', ' only after I have confirmed',
+                  ' only with my consent', ' (actually, do not save it)')),
+                ('帮我规划不去博物馆的上海一日游', '并',
+                 ('保存一下', '保存到我的行程里'), '，明天抵达。',
+                 ('吗？', '，但先别', '，还是不要了', '，等我确认', '（还是别存）'))):
+            for command in commands:
+                for separator in ('', '，' if '上海' in plan else ','):
+                    request = plan + separator + join + command
+                    self.check_save_scope(request + arrival, refused=False)
+                    for hold in holds:
+                        self.check_save_scope(request + hold + arrival, refused=True)
+
+    def test_an_excluded_activity_has_its_own_object_before_the_save_instruction(self):
+        for text in ('Plan a full day in Shanghai, no museums, save it for me. We arrive tomorrow.',
+                     "Plan a full day in Shanghai, don't include museums, and save it please. We arrive tomorrow.",
+                     '帮我规划上海一日游，不坐地铁，保存一下。明天抵达。',
+                     '帮我规划上海一日游，不去博物馆，并保存一下。明天抵达。',
+                     '帮我规划上海一日游，不要安排地铁，保存到行程。明天抵达。'):
+            self.check_save_scope(text, refused=False)
+
     def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
         for text, quote in (
                 ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
