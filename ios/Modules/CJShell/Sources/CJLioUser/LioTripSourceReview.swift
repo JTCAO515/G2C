@@ -1,8 +1,9 @@
 import Foundation
 
-/// `G2CTripSourceReviewEnabled` in the build's Info.plist (#2838); off unless it says YES. With it on, a sourced row on
-/// the trip home says when its check is past the review period, in the words and by the clock of the answer's source
-/// card (`LioCatalogCardCopy`). With it off the rows are exactly as before.
+/// `G2CTripSourceReviewEnabled` in the build's Info.plist (#2838); off unless it says YES. With it on, an open booking
+/// row on the trip home says when its rule's check is past the review period, in the words and by the clock of the
+/// answer's source card (`LioCatalogCardCopy`). Business rows are left out: each entry has its own `expires_on` and
+/// already says so once it is past. With the switch off the rows are exactly as before.
 enum LioTripSourceReview {
     static let infoKey = "G2CTripSourceReviewEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }

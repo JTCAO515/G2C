@@ -693,7 +693,8 @@ struct LioTripHome: View {
                 if let source = LioTripHomeCopy.bookingSource(id: id, language) {
                     Text(source).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    if let line = LioTripSourceReview.line(bookingID: id, now: fixedNow ?? .now, language) {
+                    if !task.isDone,
+                       let line = LioTripSourceReview.line(bookingID: id, now: fixedNow ?? .now, language) {
                         sourceReview(line, key: task.key)
                     }
                 }
@@ -715,10 +716,6 @@ struct LioTripHome: View {
             Text(LioTripHomeCopy.businessSource(source, language))
                 .font(.caption).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            if let line = LioTripSourceReview.line(checkedOn: source.checkedOn.description,
-                                                   now: fixedNow ?? .now, language) {
-                sourceReview(line, key: key)
-            }
             ForEach(Array(source.urls.enumerated()), id: \.offset) { index, url in
                 Link(destination: url) {
                     Label(url.host ?? url.absoluteString, systemImage: "arrow.up.right.square")
