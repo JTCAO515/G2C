@@ -14,7 +14,8 @@ enum LioCatalogCard: Equatable, Sendable {
     /// Numbered steps, 2–6, under the destination when there is one.
     case steps([String], destinationZH: String?)
     /// Local help (#2991): the server's reviewed fixed sentences, word for word, and the numbers they hold. Drawn as
-    /// plain text, one sentence a line; no dial button and no other action (the server checked both lists).
+    /// plain text, one sentence a line (the server checked both lists). The only action is calling one of `numbers`,
+    /// and only in a build with `G2CLocalHelpDialEnabled` on.
     case localHelp(channels: [String], numbers: [String])
 
     /// The catalogue's kinds, in the wire's own words.
