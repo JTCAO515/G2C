@@ -4,9 +4,8 @@ The api never calls a model. It asks `ReminderAdvice.lookup` (over the private s
 for the advice already written for a card; a card with none is queued here, and one background thread asks DeepSeek,
 once, and keeps the answer only when `reminder_text_writer.write` would show it. The next read of that card finds it.
 
-The cache is a small SQLite file of the worker's own: key = hash of what the model is sent, value = the accepted advice
-(only sentences from `reminder_advice`'s closed list can be accepted) or NULL for "asked, nothing usable". No account,
-trip id or item name is stored.
+The worker's SQLite cache distinguishes local cards by a hash including the display name. Only the accepted advice
+(sentences from `reminder_advice`'s closed list) or NULL is cached. No account, trip id or item name is stored.
 """
 from collections import OrderedDict
 from datetime import datetime
@@ -62,10 +61,10 @@ def card_key(record, language, name):
             return None
         if record['kind'] in ('booking_release', 'closed_day') and writer._closing_split(fixed.body) is None:
             return None  # a one-sentence template has no closing advice to replace
-        sent = json.dumps([PROMPT_VERSION, model_request(record, language, name)], ensure_ascii=False, sort_keys=True)
+        local = json.dumps([PROMPT_VERSION, model_request(record, language, name)], ensure_ascii=False, sort_keys=True)
     except (KeyError, TypeError, ValueError, IndexError, AttributeError):
         return None
-    return hashlib.sha256(sent.encode()).hexdigest()
+    return hashlib.sha256(local.encode()).hexdigest()
 
 
 class DeepSeekAdvice:
@@ -210,7 +209,8 @@ class ReminderAdvice:
                 attempt = self._budget.begin(key)
 
             try:
-                supplier, usage, text = self._model.generate(model_request(record, language, name), reserve)
+                # The display name can contain arbitrary traveler text. Keep it local to the card and its cache key.
+                supplier, usage, text = self._model.generate(model_request(record, language, name=None), reserve)
                 self._budget.finish(attempt, supplier, usage)
             except Exception as error:  # `write` turns any of these into the template; what happened is kept here
                 outcome['error'] = error

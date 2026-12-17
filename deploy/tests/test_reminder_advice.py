@@ -226,6 +226,33 @@ REPLY = dict(id='abc', choices=[dict(message=dict(content='{"advice": "x"}'), fi
              usage=dict(prompt_tokens=10, completion_tokens=2, total_tokens=12, prompt_cache_hit_tokens=0))
 
 
+@pytest.mark.parametrize('case_id', ['booking-1', 'closed-1', 'last-unverified-1', 'weather-1'])
+@pytest.mark.parametrize('language,name', [
+    ('zh', '美籍旅客乘G1234'), ('en', 'US citizen on flight CA1234'), ('zh', 'https://x.test'),
+])
+def test_worker_never_sends_the_item_name(tmp_path, budget, caplog, capsys, case_id, language, name):
+    record = CARDS[f'{case_id}-{language}']['record']
+    connection = Connection(reply=REPLY)
+    model = worker.DeepSeekAdvice('secret', connection=lambda: connection)
+    subject = service(tmp_path, budget, model)
+    assert subject.lookup([(record, language, name)]) == [None]
+    assert subject.work_once()
+
+    # Capture the downstream HTTP request, including the system message. The local cache
+    # still distinguishes names, and the template still shows the original stop.
+    body = connection.sent[2]
+    payload = json.loads(body['messages'][1]['content'])
+    assert payload['item_name'] is None
+    assert body['messages'][1:] == writer.request(record, language)['messages']
+    assert name not in json.dumps(body, ensure_ascii=False)
+    captured = capsys.readouterr()
+    assert name not in caplog.text + captured.out + captured.err
+    assert name.encode() not in (tmp_path / 'advice.sqlite').read_bytes()
+    assert name not in str(rows(budget))
+    if record['kind'] == 'last_service':
+        assert name in rt.template(record, language, name=name, now=NOW).body
+
+
 def test_the_call_is_reserved_after_connecting_and_before_sending():
     connection = Connection(reply=REPLY)
     client = worker.DeepSeekAdvice('secret', connection=lambda: connection)
@@ -444,6 +471,15 @@ def reply_bytes(cards, language='zh'):
     triggers = [dict(c['record'], text=read.words(c['record'], {'items': [{'id': 'item-1', 'text': c['name']}]},
                                                   language, NOW)) for c in cards]
     return json.dumps(dict(version=read.VERSION_2, triggers=triggers), ensure_ascii=False).encode()
+
+
+def test_cached_free_text_cannot_reach_the_card(tmp_path, budget):
+    subject = service(tmp_path, budget, Model())
+    cache = worker.AdviceCache(tmp_path / 'advice.sqlite')
+    cache.put(worker.card_key(*item()), '美籍旅客乘G1234')
+    raw = reply_bytes([CARD])
+    assert read.with_model_words(raw, [CARD['name']], subject.lookup, 'zh', NOW) == raw
+    assert not subject.work_once() and not rows(budget)
 
 
 def test_cached_advice_replaces_only_the_closing_words():
