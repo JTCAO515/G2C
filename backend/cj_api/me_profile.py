@@ -311,7 +311,8 @@ class AvatarStore:
             else:
                 tx.cur.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
                 tx.lock_scope()
-                tx.cur.execute('INSERT INTO cj_traveler_profile(scope,avatar_id) VALUES(%s,%s) '
+                # An avatar can predate the first profile edit. Keep any existing profile time.
+                tx.cur.execute('INSERT INTO cj_traveler_profile(scope,avatar_id,updated_at) VALUES(%s,%s,NULL) '
                                'ON CONFLICT(scope) DO UPDATE SET avatar_id=excluded.avatar_id', (scope, chosen))
             if self.before_commit is not None:
                 self.before_commit(tx)

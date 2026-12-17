@@ -35,7 +35,7 @@
 | 415 | `unavailable` | Content-Type 不对 |
 | 503 | `unavailable` | 暂时不可用，PUT 结果可能未知 |
 
-`GET /v4/me/profile` 不含这一项。注销账号时随行级联删除。
+`GET /v4/me/profile` 不含头像。仅设置头像时，资料的 `updated_at` 仍为 `null`。更换或移除头像不改变已有资料时间。实际修改资料时才更新时间，包括清空最后一项。注销账号时随行级联删除。
 
 ## PUT 没有可信回执时
 
