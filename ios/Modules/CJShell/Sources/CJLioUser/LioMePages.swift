@@ -113,7 +113,6 @@ struct LioMeHomePage: View {
     let memoryPage: AnyView?
     @State private var profile = LioMeProfileModel()
     @State private var renaming = false
-    @State private var editingBirth = false
     @State private var editingProfile = false
     @State private var memoryAfterEditing = false
     @State private var showingMemory = false
@@ -173,7 +172,6 @@ struct LioMeHomePage: View {
         .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
         .sheet(item: $deletingMemory) { $0.view }
         .sheet(isPresented: $renaming) { LioMeNameEditor(language: language, model: profile) }
-        .sheet(isPresented: $editingBirth) { LioMeBirthEditor(language: language, model: profile) }
         .sheet(isPresented: $editingProfile, onDismiss: {
             guard memoryAfterEditing else { return }
             memoryAfterEditing = false

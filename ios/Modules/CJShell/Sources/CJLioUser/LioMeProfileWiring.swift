@@ -1,7 +1,8 @@
 import Foundation
 
-/// Me's profile rows on `/v4/me/profile` (#2672, contracts/me/ME-PROFILE-V1.md). The page changes or deletes the name and
-/// the birth month and deletes the rest; it never ticks a need, so nothing here sends a consent text version.
+/// Me's profile on `/v4/me/profile` (#2672, #3375, contracts/me/ME-PROFILE-V1.md). `saveMe` is a single row's change and
+/// never ticks a need, so it sends no consent text version; the edit page's `saveEdit` sends one only with a newly
+/// ticked need or new words.
 public extension LioProfileSetupClient {
     var meProfileSource: LioMeProfileSource {
         var source = LioMeProfileSource(owner: owner, load: { LioMeProfile(try await read()) }) { shown, wanted in

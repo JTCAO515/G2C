@@ -153,6 +153,29 @@ import Testing
         #expect(!draft.valid)
     }
 
+    @Test func aProfileThatArrivesAfterThePageOpenedIsWhatIsEdited() {
+        var session = LioMeEditSession()
+        session.take(nil)
+        #expect(session.opened == nil)
+        #expect(!session.changed)
+        let stored = LioMeProfile(preferredName: "Emma", needs: ["halal"])
+        session.take(stored)
+        #expect(session.opened == stored)
+        #expect(session.draft.name == "Emma")
+        #expect(session.draft.ticked == ["halal"])
+    }
+
+    @Test func aLaterReadDoesNotReplaceWhatIsBeingEdited() {
+        var session = LioMeEditSession()
+        session.take(LioMeProfile(preferredName: "Emma"))
+        session.draft.name = "Em"
+        #expect(session.changed)
+        session.take(LioMeProfile(preferredName: "Someone"))
+        session.take(nil)
+        #expect(session.opened?.preferredName == "Emma")
+        #expect(session.draft.name == "Em")
+    }
+
     @Test func anUnderAgeRefusalChangesNothingShown() async throws {
         let service = Service()
         let model = LioMeProfileModel()

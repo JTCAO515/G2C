@@ -73,6 +73,21 @@ struct LioMeProfileDraft: Equatable {
     }
 }
 
+/// The draft and what it started from. It starts once, from the first profile the page is given, which may arrive
+/// after the page is open; later reads do not touch what the traveller is editing.
+struct LioMeEditSession: Equatable {
+    private(set) var opened: LioMeProfile?
+    var draft = LioMeProfileDraft(LioMeProfile())
+
+    mutating func take(_ profile: LioMeProfile?) {
+        guard opened == nil, let profile else { return }
+        opened = profile
+        draft = LioMeProfileDraft(profile)
+    }
+
+    var changed: Bool { opened.map { draft != LioMeProfileDraft($0) } ?? false }
+}
+
 #if os(iOS)
 import SwiftUI
 
@@ -83,8 +98,7 @@ struct LioMeEditPage: View {
     let model: LioMeProfileModel
     /// Opens the memory page after this one closes; nil where the host has none.
     let openMemories: (@MainActor () -> Void)?
-    @State private var shown = LioMeProfile()
-    @State private var draft = LioMeProfileDraft(LioMeProfile())
+    @State private var session = LioMeEditSession()
     @State private var deleting: [String]?
     @State private var problem: String?
     @Environment(\.dismiss) private var dismiss
@@ -92,11 +106,19 @@ struct LioMeEditPage: View {
     var body: some View {
         NavigationStack {
             Form {
-                if model.editable {
+                if model.editable, session.opened != nil {
                     nameSection
                     birthSection
                     helpSection
                     tickSection
+                } else {
+                    Section {
+                        Text(language.text("What you filled in isn’t available right now.", "暂时看不到你填的资料。"))
+                            .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("lio.me.edit.unavailable")
+                    }
+                    .lioRow()
                 }
                 if let openMemories {
                     Section {
@@ -105,7 +127,7 @@ struct LioMeEditPage: View {
                             openMemories()
                         }
                         .frame(minHeight: 44)
-                        .disabled(model.saving)
+                        .disabled(model.saving || session.changed)
                         .accessibilityIdentifier("lio.me.edit.memories")
                     } header: {
                         header(language.text("What Lio remembers", "Lio 记住的"))
@@ -122,10 +144,10 @@ struct LioMeEditPage: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(language.text("Cancel", "取消")) { dismiss() }.disabled(model.saving)
                 }
-                if model.editable {
+                if model.editable, session.opened != nil {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(language.text("Save", "保存")) { askOrSave() }
-                            .disabled(model.saving || !draft.valid)
+                            .disabled(model.saving || !session.draft.valid)
                             .accessibilityIdentifier("lio.me.edit.save")
                     }
                 }
@@ -143,16 +165,13 @@ struct LioMeEditPage: View {
             }
         }
         .tint(LioTheme.vermilion)
-        .interactiveDismissDisabled(model.saving || draft != LioMeProfileDraft(shown))
-        .onAppear {
-            shown = model.profile ?? LioMeProfile()
-            draft = LioMeProfileDraft(shown)
-        }
+        .interactiveDismissDisabled(model.saving || session.changed)
+        .onChange(of: model.profile, initial: true) { _, profile in session.take(profile) }
     }
 
     private var nameSection: some View {
         Section {
-            TextField(language.text("Name or nickname", "名字或昵称"), text: $draft.name)
+            TextField(language.text("Name or nickname", "名字或昵称"), text: $session.draft.name)
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("lio.me.edit.name")
         } header: {
@@ -170,12 +189,12 @@ struct LioMeEditPage: View {
 
     private var birthSection: some View {
         Section {
-            Picker(language.text("Year", "年"), selection: $draft.year) {
+            Picker(language.text("Year", "年"), selection: $session.draft.year) {
                 Text(language.text("Not set", "未填")).tag(Int?.none)
                 ForEach(years, id: \.self) { Text(verbatim: String($0)).tag(Int?.some($0)) }
             }
             .accessibilityIdentifier("lio.me.edit.year")
-            Picker(language.text("Month", "月"), selection: $draft.month) {
+            Picker(language.text("Month", "月"), selection: $session.draft.month) {
                 Text(language.text("Not set", "未填")).tag(Int?.none)
                 ForEach(1...12, id: \.self) { Text(verbatim: String($0)).tag(Int?.some($0)) }
             }
@@ -194,7 +213,7 @@ struct LioMeEditPage: View {
             LioChipFlow(spacing: LioTheme.Spacing.xs) {
                 ForEach(LioProfileHelp.allCases, id: \.self) { item in
                     chip(language.text(item.english, item.chinese), id: item.rawValue,
-                         on: draft.help.contains(item.rawValue)) { draft.help.formSymmetricDifference([item.rawValue]) }
+                         on: session.draft.help.contains(item.rawValue)) { session.draft.help.formSymmetricDifference([item.rawValue]) }
                 }
             }
             .padding(.vertical, 4)
@@ -218,16 +237,16 @@ struct LioMeEditPage: View {
                 LioChipFlow(spacing: LioTheme.Spacing.xs) {
                     ForEach(LioProfileNeed.allCases, id: \.self) { item in
                         chip(language.text(item.english, item.chinese), id: item.rawValue,
-                             on: draft.ticked.contains(item.rawValue)) { draft.ticked.formSymmetricDifference([item.rawValue]) }
+                             on: session.draft.ticked.contains(item.rawValue)) { session.draft.ticked.formSymmetricDifference([item.rawValue]) }
                     }
                 }
-                if draft.ticked.contains("other") {
-                    TextField(language.text("One line, optional", "一句话，选填"), text: $draft.other)
+                if session.draft.ticked.contains("other") {
+                    TextField(language.text("One line, optional", "一句话，选填"), text: $session.draft.other)
                         .frame(minHeight: 44)
                         .padding(.horizontal, LioTheme.Spacing.sm)
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                         .accessibilityIdentifier("lio.me.edit.other")
-                    if draft.other.unicodeScalars.count > LioMeProfileDraft.otherLimit {
+                    if session.draft.other.unicodeScalars.count > LioMeProfileDraft.otherLimit {
                         Text(language.text("Up to 60 characters.", "最多 60 个字。"))
                             .font(.footnote).foregroundStyle(LioTheme.vermilion)
                     }
@@ -263,12 +282,14 @@ struct LioMeEditPage: View {
     }
 
     private func askOrSave() {
-        let gone = LioMeProfileDraft.deletions(from: shown, to: draft.wanted(from: shown), language: language)
+        guard let shown = session.opened else { return }
+        let gone = LioMeProfileDraft.deletions(from: shown, to: session.draft.wanted(from: shown), language: language)
         if gone.isEmpty { save() } else { deleting = gone }
     }
 
     private func save() {
-        let wanted = draft.wanted(from: shown)
+        guard let shown = session.opened else { return }
+        let wanted = session.draft.wanted(from: shown)
         guard wanted != shown else { dismiss(); return }
         Task {
             if await model.saveEdits(from: shown, to: wanted) {
