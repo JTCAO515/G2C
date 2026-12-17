@@ -21,6 +21,8 @@ struct LioMeView<Menu: View>: View {
     let memory: AnyView?
     let menu: Menu
     @State private var showingMemory = false
+    @State private var avatar = LioMeAvatarModel()
+    @Environment(\.lioAvatarClient) private var avatarClient
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
     @State private var copiedProblemNotes = false
@@ -145,6 +147,7 @@ struct LioMeView<Menu: View>: View {
                 previews
             }
             .lioPage()
+            .task(id: avatarClient?.owner) { await avatar.load(avatarClient) }
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
         }
@@ -212,12 +215,14 @@ struct LioMeView<Menu: View>: View {
 
     private var header: some View {
         HStack(spacing: LioTheme.Spacing.sm) {
-            Text("G")
-                .font(LioTheme.display(.title).weight(.bold))
-                .foregroundStyle(LioTheme.onVermilion)
-                .frame(width: 60, height: 60)
-                .background(LioTheme.vermilion, in: Circle())
-                .accessibilityHidden(true)
+            LioMeAvatarSlot(language: language, model: avatar) {
+                Text("G")
+                    .font(LioTheme.display(.title).weight(.bold))
+                    .foregroundStyle(LioTheme.onVermilion)
+                    .frame(width: 60, height: 60)
+                    .background(LioTheme.vermilion, in: Circle())
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 Text(language.text("Traveller", "旅行者")).font(LioTheme.display(.title2).weight(.semibold))
                 Text(language.text("Internal tester", "内部测试账号"))

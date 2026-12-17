@@ -352,6 +352,14 @@ final class LioProfileSetupModel {
         }
     }
 
+    /// The preset avatar row on the first step (#3378): shown only once the avatar service answered for this account.
+    private(set) var avatarOffered = false
+    var avatar: LioAvatarPreset?
+    @ObservationIgnored private var storedAvatar: LioAvatarPreset?
+    @ObservationIgnored private var avatars: LioAvatarClient?
+    /// The one save of the pick. It does not hold up the steps, and a failure is left for Me.
+    @ObservationIgnored private(set) var avatarSave: Task<Void, Never>?
+
     /// The profile as it was read when the steps came up.
     private var stored = LioProfileRequired(preferredName: nil, birthYearMonth: nil)
     @ObservationIgnored private var client: LioProfileSetupClient?
@@ -363,8 +371,9 @@ final class LioProfileSetupModel {
     var isPresenting: Bool { step != nil }
 
     /// Called whenever the session becomes usable. A read that fails shows nothing and is tried again next time.
-    func check(with client: LioProfileSetupClient?) async {
+    func check(with client: LioProfileSetupClient?, avatars: LioAvatarClient? = nil) async {
         if client?.owner != owner { reset() }
+        self.avatars = avatars?.owner == client?.owner ? avatars : nil
         owner = client?.owner
         self.client = client
         guard let client, !settled, step == nil else { return }
@@ -385,6 +394,7 @@ final class LioProfileSetupModel {
                 month = Int(parts[1])
             }
             step = .name
+            await offerAvatar(asked)
         } catch LioProfileFailure.off {
             if generation == asked { settled = true }
         } catch {
@@ -392,8 +402,33 @@ final class LioProfileSetupModel {
         }
     }
 
+    private func offerAvatar(_ asked: Int) async {
+        guard let avatars else { return }
+        let kept: LioAvatarPreset?
+        do { kept = try await avatars.read() } catch { return }
+        guard generation == asked, step != nil else { return }
+        storedAvatar = kept
+        if avatar == nil { avatar = kept }
+        avatarOffered = true
+    }
+
+    private func saveAvatar() {
+        guard avatarOffered, let avatars, let chosen = avatar, chosen != storedAvatar else { return }
+        storedAvatar = chosen
+        avatarSave = Task { _ = try? await avatars.save(chosen) }
+    }
+
+    private func clearAvatar() {
+        avatarOffered = false
+        avatar = nil
+        storedAvatar = nil
+    }
+
     private func reset() {
         generation += 1
+        avatarSave?.cancel()
+        avatarSave = nil
+        clearAvatar()
         settled = false
         step = nil
         busy = false
@@ -435,6 +470,7 @@ final class LioProfileSetupModel {
                 _ = try await client.saveRequired(name: trimmedName,
                                                   birthYearMonth: String(format: "%04d-%02d", year, month))
                 guard generation == asked else { return }
+                saveAvatar()
                 step = .help
             } else if current == .help {
                 try await client.saveOptional(help: help, needs: needs, other: other, stored: stored)
@@ -461,6 +497,7 @@ final class LioProfileSetupModel {
     }
 
     private func finish() {
+        clearAvatar()
         step = nil
         problem = nil
         settled = true

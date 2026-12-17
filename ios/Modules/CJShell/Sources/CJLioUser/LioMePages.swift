@@ -112,6 +112,8 @@ struct LioMeHomePage: View {
     let pages: LioMePages
     let memoryPage: AnyView?
     @State private var profile = LioMeProfileModel()
+    @State private var avatar = LioMeAvatarModel()
+    @Environment(\.lioAvatarClient) private var avatarClient
     @State private var renaming = false
     @State private var editingBirth = false
     @State private var showingMemory = false
@@ -158,6 +160,7 @@ struct LioMeHomePage: View {
         .onAppear { visible = true }
         .onDisappear { visible = false }
         .task(id: visible) { if visible { await profile.load(pages.profile) } }
+        .task(id: visible ? avatarClient?.owner : nil) { if visible { await avatar.load(avatarClient) } }
         .task(id: reading) {
             guard reading, let memory = pages.memory else { return }
             await memory.appear()
@@ -213,7 +216,7 @@ struct LioMeHomePage: View {
         let name = profile.profile?.preferredName.flatMap(LioMeUnderstanding.validName)
         let shown = name ?? language.text("Traveller", "旅行者")
         let label = HStack(spacing: LioTheme.Spacing.sm) {
-            if !typeSize.isAccessibilitySize {
+            if !typeSize.isAccessibilitySize, !avatar.available {
                         Text(verbatim: String(shown.prefix(1)).uppercased())
                             .font(LioTheme.display(.title).weight(.bold))
                             .foregroundStyle(LioTheme.onVermilion)
@@ -238,15 +241,19 @@ struct LioMeHomePage: View {
         .padding(.vertical, LioTheme.Spacing.xs)
         .contentShape(Rectangle())
         return Section {
-            if profile.editable {
-                Button { renaming = true } label: { label }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
-                    .accessibilityIdentifier("lio.me.name")
-            } else {
-                label
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("lio.me.name")
+            // The avatar is its own button beside the name's, so it is outside `label`.
+            HStack(spacing: LioTheme.Spacing.sm) {
+                LioMeAvatarSlot(language: language, model: avatar) { EmptyView() }
+                if profile.editable {
+                    Button { renaming = true } label: { label }
+                        .buttonStyle(.plain)
+                        .accessibilityHint(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
+                        .accessibilityIdentifier("lio.me.name")
+                } else {
+                    label
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("lio.me.name")
+                }
             }
         }
         .listRowBackground(Color.clear)

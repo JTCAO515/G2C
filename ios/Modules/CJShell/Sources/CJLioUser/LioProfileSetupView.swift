@@ -6,16 +6,18 @@ extension View {
     /// (build 101, #1883). `client` is nil while the build switch is off. `presenting` follows whether they are up, for
     /// the host's emergency-help button.
     /// `accountDeletion` is the host's own "Delete account" page: the steps cover the menu it is otherwise reached from.
-    public func lioProfileSetup(client: LioProfileSetupClient?, ready: Bool, presenting: Binding<Bool>,
+    public func lioProfileSetup(client: LioProfileSetupClient?, avatar: LioAvatarClient? = nil, ready: Bool,
+                                presenting: Binding<Bool>,
                                 signOut: @escaping @MainActor () -> Void,
                                 accountDeletion: @escaping @MainActor () -> AnyView) -> some View {
-        modifier(LioProfileSetupHost(client: client, ready: ready, presenting: presenting, signOut: signOut,
+        modifier(LioProfileSetupHost(client: client, avatar: avatar, ready: ready, presenting: presenting, signOut: signOut,
                                      accountDeletion: accountDeletion))
     }
 }
 
 private struct LioProfileSetupHost: ViewModifier {
     let client: LioProfileSetupClient?
+    let avatar: LioAvatarClient?
     let ready: Bool
     @Binding var presenting: Bool
     let signOut: @MainActor () -> Void
@@ -34,7 +36,7 @@ private struct LioProfileSetupHost: ViewModifier {
             .animation(.easeOut(duration: 0.2), value: model.step)
             .task(id: ready ? client?.owner : nil) {
                 guard ready else { return }
-                await model.check(with: client)
+                await model.check(with: client, avatars: avatar)
             }
             .onChange(of: model.isPresenting, initial: true) { _, up in presenting = up }
             .onDisappear { presenting = false }
@@ -147,6 +149,17 @@ struct LioProfileSetupView: View {
             LioBilingual(english: "Up to 30 characters. You can change it later in Me.",
                          chinese: "最多 30 个字，以后可以在「我的」里改。", font: .footnote, secondaryFont: .footnote,
                          color: LioTheme.inkSecondary)
+            if model.avatarOffered {
+                LioBilingual(english: "Pick an avatar, optional", chinese: "选一个头像，选填", font: .headline,
+                             color: LioTheme.ink)
+                    .padding(.top, LioTheme.Spacing.sm)
+                    .accessibilityAddTraits(.isHeader)
+                LioAvatarGrid(selected: model.avatar, label: { "\($0.english) \($0.chinese)" }) { preset in
+                    typing = false
+                    model.avatar = model.avatar == preset ? nil : preset
+                }
+                .disabled(model.busy)
+            }
         }
     }
 
