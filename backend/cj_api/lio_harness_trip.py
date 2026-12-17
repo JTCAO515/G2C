@@ -8,14 +8,66 @@ and both hooks answer as if there were none. The lines are cj_trip's own (`Journ
 costs the turn its trip section, never its answer.
 """
 import logging
+import re
 
+from .lio_clarification_link import FIELDS, link_reply
 from .lio_harness.data import TripFile
 from .lio_harness.switch import safety_profile_enabled, trip_ensure_enabled, trip_read_enabled
+from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST
+from .lio_positive_trip import known_destination, supports
 
 _audit = logging.getLogger('cj_usage.audit')
-# The rows of the intent table that are talk about the trip to China. Not a greeting or "who are you", not a memory
-# instruction, and not a turn the safety gate took: nobody gets a journey for asking for help in an emergency.
+# Eligible rows only. The host also needs evidence in this turn before it can call first_journey.
 TRAVEL_ROWS = frozenset({'entry_policy', 'trip_plan', 'city_transport', 'payment', 'food', 'weather', 'general'})
+
+# The router deliberately sends even "plan my homework" to the old chain. For a write, require a trip
+# object or a destination with a travel action. @ stands for a city recognised by the host.
+_TRIP = re.compile(r'\b(?:trip|itinerary)(?: (?:in|to) @)?$|(?:行程|旅行|旅游|自由行|[日天]游)$')
+_VISIT = re.compile(
+    rf'(?:我|我们)?(?:想|要|打算|计划)?去@(?:旅行|旅游|玩(?:{NUMBER})天|玩)?|'
+    rf'@(?:{NUMBER})[天日](?:游|行程|怎么安排|怎么玩|推荐去哪)?|'
+    rf'(?:plan |i would like |we have )?(?:{NUMBER}|a) (?:relaxed |easy )?days? in @(?: with my (?:family|parents))?|'
+    r"(?:(?:i|we) (?:want|would like) to (?:visit|travel to)|(?:i am|i'm|we are|we're) "
+    r'(?:visiting|travelling to|traveling to|going to)) @(?: (?:soon|next (?:week|month)))?')
+_ADVICE = re.compile(
+    r"(?:(?:it is |it's |for )?my )?first (?:time in|trip to|visit to) @|(?:这是我|我)?第一次[去来]@|"
+    r'(?:去|来)@(?:旅行|旅游)(?:需要注意什么|有什么建议)|'
+    r'(?:what (?:should|can) (?:i|we) (?:see|visit|do)|(?:what are (?:some |the )?)?'
+    r'(?:things to do|places to visit|must-see sights|tourist attractions)) in @|'
+    r'(?:(?:any )?travel tips|what should i pack) for @|@(?:有什么好玩的|怎么玩|有哪些景点)')
+
+
+def travel_request(text, cities):
+    if '@' in text:
+        return False
+    clause = re.split(r'[.!?。！？]', text, maxsplit=1)[0].strip()
+    if NEGATED.search(clause):
+        return False
+    if known_destination(clause) or OPEN_PLAN.fullmatch(clause):
+        return True
+    city = cities.search(clause)
+    planning = PLAN_REQUEST.match(clause)
+    if (city and (planning or EARLIER_DURATION.search(clause))
+            and supports('city', clause, city[0], registered_city_terms=(city[0],))):
+        return True
+    shape = re.sub(r'\bchina\b|中国', '@', cities.sub('@', clause))
+    lead = re.split(r'[,，]', shape, maxsplit=1)[0]
+    return bool((planning and _TRIP.search(shape)) or _VISIT.fullmatch(lead) or _ADVICE.fullmatch(lead))
+
+
+_ASKED = {
+    'city': re.compile(r'哪个城市|哪座城市|(?:which|what) city'),
+    'duration_days': re.compile(r'几天|多少天|how many days'),
+    'start_date': re.compile(r'哪天开始|哪天出发|what date|when .*start'),
+    'party_size': re.compile(r'几个人|多少人|how many people'),
+}
+
+
+def travel_reply(question, text):
+    # Require a self-describing answer before looking at Lio's wording. The host has no trusted
+    # clarification marker for a bare number. No slot is filled and no save is granted here.
+    reply = link_reply(text, FIELDS)
+    return reply is not None and bool(_ASKED[reply.field].search(question.casefold()))
 
 
 def _ops(database, scope):

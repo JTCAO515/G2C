@@ -178,6 +178,66 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_only_travel_evidence_counts_even_when_the_old_planner_takes_the_turn(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        ordinary = ('What is 2 + 2?', '讲个笑话。', 'Hello', 'Who are you?', 'What do you remember about me?',
+                    'Help me plan my homework schedule.', '帮我规划三天的复习计划', 'Plan a meeting in Shanghai',
+                    'I have 3 days of homework', 'Save it', 'What is the capital of China?', 'I like food',
+                    'Remember that I like museums.', '记住我想去上海旅行', 'Translate "Plan a trip to Beijing".',
+                    '我不想去上海旅行', 'Do not plan my trip.', 'Shanghai', '2 people',
+                    'Is the Shanghai office open?', 'How much does training cost?', 'What time is it in China?',
+                    '写一篇关于第一次来中国的作文', 'Do you remember my first trip to China?',
+                    'Plan my homework, not a trip', '记忆里的预算改成500，还有，去故宫要预约吗')
+        travel = ('Plan 3 days in Shanghai for me', '帮我规划上海三日游', '北京三天怎么安排？',
+                  'First time in China, any tips?', '第一次来中国，有什么建议？', 'What should I see in Beijing?',
+                  '故宫要预约吗？', 'Where should I stay in Shanghai?', 'How do I pay for things in China?',
+                  'How do I get from Pudong Airport to the Bund?', 'Will it rain in Shanghai tomorrow?',
+                  'What should I eat in Chengdu?', 'Do I need a visa to enter China?', '明天上海天气怎么样',
+                  'How do I buy train tickets in China?', '去中国旅游需要注意什么？', 'What should I pack for China?',
+                  'Plan 3 days in Chengdu starting tomorrow', 'I want to travel to China',
+                  'What are some things to do in Shanghai?', "I'm visiting China next month, any tips?",
+                  '我第一次去上海，有什么建议？')
+        for pending in (False, True):
+            for text in (*ordinary, *travel):
+                with self.subTest(text=text, pending=pending), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+                    legacy = Legacy(['Plan a trip to Shanghai'], previous=dict(status='needs_details')) if pending else Legacy()
+                    outcome = run(text, Worker(['MODEL']), legacy, replies={'m-0': 'For how many days?'},
+                                  memory_intent=lio_harness_host.memory_intent)
+                    self.assertEqual(ensure.call_count, int(text in travel))
+                    if pending:
+                        self.assertEqual(outcome.result, 'answered by the old chain')
+
+    def test_short_answers_need_a_matching_travel_question(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        for prior, question, reply, expected in (
+                ('Plan a trip', 'Which city would you like to visit?', 'Shanghai', True),
+                ('帮我规划北京行程', '你打算玩几天？', '三天', True),
+                ('Plan a trip to Shanghai', 'For how many days?', '3 days', True),
+                ('Plan a trip', 'How many people are traveling?', '2 people', True),
+                ('帮我规划上海三日游', '你打算哪天开始？', '3月5日', True),
+                ('Plan a trip', 'Which city would you like to visit?', '3 days', False),
+                ('Plan a trip', 'For how many days?', '3 days of homework', False),
+                ('Plan a trip', 'For how many days?', '3', False),
+                ('Plan a trip', 'Does this look right?', '3 days', False),
+                ('Help me plan my homework schedule.', 'For how many days?', '3 days', False)):
+            with self.subTest(prior=prior, question=question, reply=reply), mock.patch.object(
+                    lio_harness_host, 'first_journey') as ensure:
+                legacy = Legacy([prior], previous=dict(status='needs_details'))
+                run(reply, Worker([]), legacy, replies={'m-0': question})
+                self.assertEqual(ensure.call_count, int(expected))
+
+    def test_travel_answer_needs_adjacent_history_and_an_open_plan(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        with mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+            run('3 days', Worker([]), Legacy(['Plan a trip']), replies={'m-0': 'For how many days?'})
+            interrupted = Legacy(['Plan a trip', 'Thanks'], previous=dict(status='needs_details'))
+            run('3 days', Worker([]), interrupted, replies={'m-0': 'For how many days?', 'm-1': 'For how many days?'})
+            run('3 days', Worker([]), Legacy(['Plan a trip'], previous=dict(status='needs_details')), replies={})
+            ensure.assert_not_called()
+
     def test_only_admitted_travel_turns_can_start_a_journey(self):
         from test_lio_harness_host import SCOPE, Worker, run
 

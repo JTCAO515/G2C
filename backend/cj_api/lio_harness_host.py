@@ -40,7 +40,7 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
-from .lio_harness_trip import first_journey, safety_turn
+from .lio_harness_trip import TRAVEL_ROWS, first_journey, safety_turn, travel_reply, travel_request
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled
@@ -503,6 +503,53 @@ def memory_intent(request, state):
     return 'memory_query' if command.kind == 'list' else 'memory_command'
 
 
+def _travel_question(original, text):
+    from cj_message.lio_followups import topics
+    from .lio_intake_skip import _generic_text
+    from .lio_planning_consult import plain_fact_question
+    from .lio_practical_question import _LANDMARKS, practical_question
+
+    if practical_question(original) or _place_evidence(text)[1] == 'place' or _LOCAL.fullmatch(text):
+        return True
+    if _WEATHER.search(text) and _weather_query(text)[1]:
+        return True
+    destination = city_term((text,)) or '中国' in text or re.search(r'\bchina\b', text)
+    if destination and _generic_text(original):
+        return True
+    if not plain_fact_question(original):
+        return False
+    services = topics(text)
+    if 'taxi' in services or 'arrival' in services or any(place in text for place in _LANDMARKS):
+        return True
+    if re.search(r'\b(?:airports?|hotels?|metro|subway|train tickets?)\b|机场|高铁|地铁|酒店|火车票', text):
+        return True
+    return bool(destination and ('payment' in services or _WEATHER.search(text)
+                                 or re.search(r'\b(?:eat|food|cash|sim|esim)\b|吃|现金|电话卡', text)))
+
+
+def _journey_turn(run, request, state, route, recognise_memory):
+    from .lio_entry_rules import entry_question
+    from .lio_flow_intake import _META_REQUEST
+
+    if route.intent.key not in TRAVEL_ROWS:
+        return False
+    # The legacy row (including a pending plan) takes precedence over the memory recogniser in routing.
+    if route.intent.key in ('trip_plan', 'entry_policy') and recognise_memory(request, state) is not None:
+        return False
+    text = _fold(request.text)
+    if _META_REQUEST.match(text):
+        return False
+    if route.intent.key == 'entry_policy' or (route.by == 'state' and entry_question(request.text) is not None):
+        return True
+    if travel_request(text, _CITY) or _travel_question(request.text, text):
+        return True
+    if route.by != 'state' or len(state.history) < 2 or state.history[-1].role != 'lio':
+        return False
+    previous = next(_prior_turns(run, state), None)
+    return bool(previous and previous == _fold(state.history[-2].text) and travel_request(previous, _CITY)
+                and travel_reply(state.history[-1].text, text))
+
+
 def answer_memory(worker, binding, text):
     """`(messages, key)`: the Memory messages this RUN's answer models are given, and what they are told about them
     (#2647). The messages are the old chain's own (`Worker._memory_messages`: the same capture, consent and
@@ -738,7 +785,8 @@ class HarnessDispatch:
         gate = safety_gate(request, state)
         route = route_intent(request, state, gate, memory_intent=self._memory_intent)
         channel = route.intent.channel
-        if not safety_turn(request, state, gate):
+        if (not safety_turn(request, state, gate)
+                and _journey_turn(run, request, state, route, self._memory_intent or memory_intent)):
             first_journey(self.database, binding.scope, route.intent.key)
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)

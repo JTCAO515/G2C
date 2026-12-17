@@ -316,6 +316,46 @@ def main(config, conninfo):
     assert [row[1:3] for row in journeys(carol)] == [('auto', 'active')]
     print('PASS an account without a Trip scope row gets its journey too')
 
+    # Synthetic message history and supplier, real host routing and restricted journey connection.
+    from types import SimpleNamespace
+    from cj_api import lio_harness_host as host, lio_state
+    from cj_api.lio_harness.switch import TRIP_ENSURE
+    from test_lio_harness_host import DAY, SCOPE, Legacy, Worker, bound, stored
+
+    def chat(text, pending):
+        legacy = Legacy(['Plan a trip to Shanghai'], previous=dict(status='needs_details')) if pending else Legacy()
+        messages = stored(legacy, text, {'m-0': 'For how many days?'})
+        dispatch = host.HarnessDispatch(legacy, database, enabled=lambda scope: scope == SCOPE,
+                                        state=lio_state.HarnessState(messages), memory_intent=host.memory_intent)
+        dispatch.execute(Worker(['MODEL']), bound(len(messages.rows)), SimpleNamespace(sequence=1), text,
+                         SimpleNamespace(locale='en', question_day=DAY))
+
+    def activity():
+        with database.connect(SCOPE) as conn:
+            return conn.execute('SELECT journey_id,last_active_at FROM cj_journey WHERE scope=%s',
+                                (trip_scope_for(SCOPE),)).fetchall()
+
+    def unrelated(expected):
+        for pending in (False, True):
+            for text in ('What is 2 + 2?', '讲个笑话。', 'Help me plan my homework schedule.', 'Hello',
+                         'What do you remember about me?', 'Remember that I like museums.'):
+                chat(text, pending)
+                assert activity() == expected, (text, pending)
+
+    initial = counts()
+    with patch.dict(os.environ, {TRIP_ENSURE: '1'}):
+        unrelated([])
+        assert counts() == initial
+        chat('First time in China, any tips?', False)
+        [(jid, created)] = activity()
+        assert journeys(SCOPE) == [(jid, 'auto', 'active', True)]
+        unrelated([(jid, created)])
+        chat('3 days', True)
+        [(same, touched)] = activity()
+        assert same == jid and touched > created
+        assert counts() == (initial[0] + 1, *initial[1:])
+    print('PASS ordinary turns with/without pending planning neither create nor touch; travel and its answer do')
+
 
 if __name__ == '__main__':
     path = Path(os.environ['CJ_E2E_CONNINFO'])
