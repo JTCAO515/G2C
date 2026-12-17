@@ -74,6 +74,9 @@ def _load_operation(cur,subject_digest,operation_id,*,lock_mode=None):
     else:manifest=freeze(bytes(raw),tuple(inventory),versions=tuple(versions))
     targets=tuple(identifier(t) for t in targets)
     if not targets or len(set(targets))!=len(targets) or set(targets)-set(manifest.inventory):raise Unavailable('cleanup targets unavailable')
+    # Account cleanup covers the entire frozen inventory, unlike memory and diagnostics.
+    if purpose=='account' and tuple(sorted(targets))!=manifest.inventory:
+        raise Unavailable('original account target inventory differs')
     if plan_raw is None:plan=None
     else:
         plan_raw=bytes(plan_raw)
@@ -231,6 +234,15 @@ class Store:
         value=dict(operation_id=operation_id,status=status,steps=steps)
         return value
 
+    def _original_invocation(self,cur,request,*,allow_new=False):
+        cur.execute('SELECT invocation_id,request_digest FROM cj_cleanup_step '
+                    'WHERE subject_digest=%s AND operation_id=%s AND target=%s',
+                    (self.subject_digest,request.operation_id,request.target))
+        row=cur.fetchone()
+        if row is None and allow_new:return False
+        if row!=(request.invocation_id,request.digest):raise Conflict('original cleanup invocation required')
+        return True
+
     def intent(self,request:HookRequest):
         if request.subject_digest!=self.subject_digest:raise Denied('operation unavailable')
         with self.transaction(request.operation_id) as cur:
@@ -240,21 +252,19 @@ class Store:
             if (purpose,manifest.digest,entry.version)!=(request.selection.kind,request.registry_digest,request.entry_digest):
                 raise Conflict('cleanup request binding mismatch')
             if entry.protocol!=request.protocol:raise Conflict('cleanup protocol mismatch')
-            cur.execute('SELECT invocation_id,request_digest FROM cj_cleanup_step WHERE subject_digest=%s AND operation_id=%s AND target=%s',
-                        (self.subject_digest,request.operation_id,request.target))
-            old=cur.fetchone()
-            if old is not None:
-                if old!=(request.invocation_id,request.digest):raise Conflict('original cleanup invocation required')
-                return False
+            if self._original_invocation(cur,request,allow_new=True):return False
             if plan is None or plan.get(request.target)!={'domain_scope':request.domain_scope,'selection':request.selection.to_dict()}:
                 raise Conflict('confirmed cleanup selection mismatch')
             cur.execute('INSERT INTO cj_cleanup_step(subject_digest,operation_id,target,invocation_id,request_digest,request_bytes,state) VALUES(%s,%s,%s,%s,%s,%s,\'in_progress\') ON CONFLICT DO NOTHING RETURNING target',
                 (self.subject_digest,request.operation_id,request.target,request.invocation_id,request.digest,request.original_utf8))
             created=cur.fetchone() is not None
-            cur.execute('SELECT invocation_id,request_digest FROM cj_cleanup_step WHERE subject_digest=%s AND operation_id=%s AND target=%s',
-                        (self.subject_digest,request.operation_id,request.target))
-            if cur.fetchone()!=(request.invocation_id,request.digest):raise Conflict('original cleanup invocation required')
+            self._original_invocation(cur,request)
         return created
+
+    def require_reconciliation(self,request):
+        # A device reconcile can record a domain result before receipt() validates it.
+        with self.snapshot(request.operation_id) as cur:
+            self._original_invocation(cur,request)
 
     def receipt(self,request,result):
         result=CODECS[request.protocol].HookReceipt.from_bytes(result.original_utf8,request)

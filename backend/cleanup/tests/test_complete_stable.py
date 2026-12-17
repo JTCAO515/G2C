@@ -40,6 +40,8 @@ class AllConfirmed(unittest.TestCase):
 
 class FakeStore:
     """Records the order of Store calls made by Coordinator."""
+    subject_digest = 'a' * 64
+
     def __init__(self, statuses):
         self.statuses, self.calls = list(statuses), []
 
@@ -82,7 +84,7 @@ class CoordinatorQuery(unittest.TestCase):
 
     def test_advance_on_unfinished_blocked_still_denied(self):
         store = FakeStore(['in_progress', 'blocked'])
-        request = SimpleNamespace(operation_id='op', target=A)
+        request = SimpleNamespace(operation_id='op', target=A, subject_digest=store.subject_digest)
         with self.assertRaises(Denied):
             Coordinator(store, self.registry, {A: object()}).advance(request)
 
