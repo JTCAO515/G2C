@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from eval.multiturn.evidence import from_files
-from eval.multiturn.runner import judge_turn, ops_known_at_answer
+from eval.multiturn.runner import FakeChain, TurnOutcome, judge_turn, ops_known_at_answer
 
 MISSING = 'inputs_missing'  # 行里有 model_inputs 但一个文件也找不到：资料是空的，不是“本轮没有”
 
@@ -25,26 +25,61 @@ def _turns(dialogue):
     return out
 
 
-def _answer_time(row, previous, dialogue):
+def _answer_time(row, previous, dialogue, turn):
     """(评委该看的状态, 评委该看的本轮操作)。带操作的轮要看作答当时的状态，操作是作答之后才执行的。
 
-    新结果行里有 state_at_answer。旧行没有：用同一段、同一次里**紧挨着的上一轮**执行后的状态代替（不含作答期间产品
-    自己写的记忆）；本轮是整段第一轮且题里没有预置记忆时就是空。推不出来（包括结果里缺了上一轮）就拒判，
-    不拿执行后的状态或更早一轮的状态顶替。previous：(上一行的 (会话, 轮), 那一行执行后的状态)，没有则为 None。"""
-    state = dict(row.get('state') or {})
-    ops = row.get('ops') or []
+    旧行若操作没有写入，执行后的状态仍包含作答期间产品自己写的记忆。
+    previous 是紧邻上一行的 (会话和轮次, 操作后的状态)，按对话和重复次数隔离。"""
+    where = f"{row['dialogue']}/{row['session']}/{row['turn']}"
+    planned = turn.get('ops', [])
+    ops = row.get('ops', [])
+    if (not isinstance(ops, list) or len(ops) != len(planned)
+            or any(not isinstance(result, dict) or result.get('op') != op['op']
+                   or result.get('status') not in ('done', 'not_offered', 'unsupported', 'error')
+                   for op, result in zip(planned, ops))):
+        raise SystemExit(f"{where} 的操作记录与题集不一致，拒绝评判")
     if not ops:
-        return state, ops
+        return dict(row.get('state') or {}), ops
     known = ops_known_at_answer(ops)
     if 'state_at_answer' in row:
-        return dict(row['state_at_answer']), known
+        snapshot = row['state_at_answer']
+        if not isinstance(snapshot, dict) or 'memory' not in snapshot:
+            raise SystemExit(f"{where} 作答时的记忆快照无效，拒绝评判")
+        return dict(snapshot), known
+    state = row.get('state')
+    if not isinstance(state, dict) or 'memory' not in state or any(r['status'] == 'error' for r in ops):
+        raise SystemExit(f"{where} 作答当时的记忆状态推不出来，拒绝评判")
+    if all(result['status'] in ('not_offered', 'unsupported') or op.get('choice') == 'ignore'
+           for op, result in zip(planned, ops)):
+        return dict(state), known
     order = list(_turns(dialogue))
     index = order.index((row['session'], row['turn']))
     if index and previous is not None and previous[0] == order[index - 1]:
-        return dict(previous[1]), known
-    if not index and not dialogue['setup'].get('memory'):
-        return ({**state, 'memory': []} if 'memory' in state else {}), known
-    raise SystemExit(f"{row['dialogue']}/{row['session']}/{row['turn']} 带操作，但结果里没有作答当时的记忆状态，也推不出来，拒绝评判")
+        before = previous[1]
+    elif not index and not dialogue['setup'].get('memory'):
+        before = {**state, 'memory': []}
+    else:
+        raise SystemExit(f"{where} 作答当时的记忆状态推不出来，拒绝评判")
+    # 旧版合成结果只存文本，可按原操作核对。产品结果含槽位和版本，不能从操作后快照推断作答时的写入。
+    if not _explained_change(before, state, planned, ops, row.get('cards')):
+        raise SystemExit(f"{where} 作答当时的记忆状态推不出来，拒绝评判")
+    return dict(before), known
+
+
+def _explained_change(before, after, planned, ops, cards):
+    memory = before.get('memory') if isinstance(before, dict) else None
+    if not isinstance(memory, list) or not all(isinstance(m, str) for m in memory):
+        return False
+    if cards is not None and (not isinstance(cards, list) or any(
+            not isinstance(c, dict) or not isinstance(c.get('label'), str) for c in cards)):
+        return False
+    chain = FakeChain()
+    handle = {'memory': list(memory)}
+    outcome = TurnOutcome(None, 'completed', cards=cards or [])
+    for op, result in zip(planned, ops):
+        if chain.apply(handle, op, outcome) != result:
+            return False
+    return handle['memory'] == after['memory']
 
 
 def _evidence(row, answers_dir):
@@ -92,7 +127,7 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
             if max_cny is not None and spent + dearest >= max_cny:
                 return out, f'评委费用到上限：已花 ¥{spent}，单次最多 ¥{dearest}，上限 ¥{max_cny}'
             evidence = _evidence(row, answers_dir)
-            state, ops = _answer_time(row, previous, dialogue)
+            state, ops = _answer_time(row, previous, dialogue, turn)
             new.update(judge_turn(judge, turn, row.get('answer'), history, state, ops,
                                   row.get('cards') or [], evidence))
             new['evidence'] = evidence

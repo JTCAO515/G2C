@@ -461,6 +461,51 @@ class AnswerTimeStateTest(unittest.TestCase):
         rows, seen = self.answered()
         self.assertEqual(self.rejudged(list(rows.values()), self.dialogue()), seen)
 
+    def test_old_no_op_receipts_keep_memory_written_while_answering(self):
+        class Writes(FakeChain):
+            def send(self, handle, session, turn):
+                handle['memory'].append(turn['id'])
+                return super().send(handle, session, turn)
+
+            def apply(self, handle, op, outcome):
+                if op['op'] == 'delete_memory':
+                    return {'op': op['op'], 'status': 'unsupported', 'detail': ''}
+                return super().apply(handle, op, outcome)
+
+        rows, seen = self.answered(Writes())
+        self.assertEqual(rows['t1']['ops'][0]['status'], 'not_offered')
+        self.assertEqual(seen['t2']['memory'], ['t1', 't2'])
+        old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
+        self.assertEqual(self.rejudged(old, self.dialogue()), seen)
+
+    def test_rejudge_rejects_missing_mismatched_or_malformed_operation_records(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        for bad in ([], None, False, [None], [{'op': 'delete_memory', 'status': 'done'}],
+                    [{'op': 'accept_memory_candidate', 'status': 'unknown'}], first['ops'] * 2):
+            with self.subTest(ops=bad), self.assertRaisesRegex(SystemExit, '操作记录'):
+                self.rejudged([dict(first, ops=bad)], self.dialogue())
+        with self.assertRaisesRegex(SystemExit, '操作记录'):
+            self.rejudged([{k: v for k, v in first.items() if k != 'ops'}], self.dialogue())
+        with self.assertRaisesRegex(SystemExit, '快照'):
+            self.rejudged([dict(first, state_at_answer=None)], self.dialogue())
+
+    def test_old_failed_op_does_not_prove_the_answer_time_state(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        del first['state_at_answer']
+        first['ops'][0]['status'] = 'error'
+        with self.assertRaisesRegex(SystemExit, '推不出来'):
+            self.rejudged([first], self.dialogue())
+
+    def test_old_write_with_unexplained_changes_cannot_use_an_empty_baseline(self):
+        rows, _ = self.answered()
+        first = rows['t1']
+        del first['state_at_answer']
+        for memory in (['during answer', 'slow pace'], [{'slot': 'travel.pace', 'version': 2}]):
+            with self.subTest(memory=memory), self.assertRaisesRegex(SystemExit, '推不出来'):
+                self.rejudged([dict(first, state={'memory': memory})], self.dialogue())
+
     def test_rejudge_of_rows_from_before_the_field_uses_the_previous_turn(self):
         rows, seen = self.answered()
         old = [{k: v for k, v in r.items() if k != 'state_at_answer'} for r in rows.values()]
