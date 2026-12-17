@@ -192,6 +192,9 @@ LIO_SWITCHES=frozenset({
     # (cj_api.lio_memory_v3; worker reads it; only 'off'/'on', anything else is off and one audit line). Registered only:
     # absent stays off. Once it has been on, turning it off is reported first (ADR-0015).
     'CJ_LIO_MEMORY_MODEL_V3',
+    # #2644: the new chain reads the traveler's journey into its context (cj_api.lio_harness.switch; worker reads it; only
+    # '0'/'1'). Read only. Registered only: absent stays off.
+    'CJ_LIO_HARNESS_TRIP_READ',
     # #2991: a fixed-lead turn also carries a `local_help` card (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off. C9 reads the three Hong Kong env files for the key before it is turned on.
     'CJ_LIO_HARNESS_LOCAL_HELP_CARD'})
