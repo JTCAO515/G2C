@@ -48,6 +48,7 @@ class MemoryRepositoryDouble:
         self.items[c.item_id]=Item(c,1,status,datetime.now(timezone.utc))
         return receipt
     def detail(self,iid):return self.items.get(iid)
+    legacy_detail = detail
     def list_items(self,after,limit):
         return [v for k,v in sorted(self.items.items()) if after is None or k>after][:limit]
     def groups(self):
