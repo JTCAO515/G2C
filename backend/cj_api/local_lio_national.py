@@ -20,7 +20,7 @@ from .lio_positive_trip import destination_query,destination_request,known_city_
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow,_nonplanning_fact_source,_quoted_data_spans
 from .lio_national_intake import continuous_source_start
 from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
-from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply,NONPERSISTENT_SAVE,SAVE_LANGUAGE,SAVE_JOIN,SAVE_ASSENT
+from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply,NONPERSISTENT_SAVE,SAVE_LANGUAGE,SAVE_JOIN,SAVE_ASSENT,WITHDRAWAL
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
@@ -160,30 +160,33 @@ CAPITAL_PLANNING_TAIL=re.compile(
 _NO_SAVE=re.compile(r"\bno\s+(?:saving|storing|publishing)\b|不保存|不存档",re.I)
 _WRITE=re.compile(SAVE_LANGUAGE.pattern+r'|存(?:下|到|档)?',re.I)
 _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
-_CLAUSE_END=re.compile(r'[。！!；;\n]+|(?<=[?？])|(?<!\.)\.(?!\.)|\b(?:but|however)\b|但是|不过',re.I)
+_SENTENCE_END=re.compile(r'[。！!\n]+|(?<=[?？])|(?<!\.)\.(?!\.)')
+_CLAUSE_END=re.compile(r'[,，:：、；;—–()（）]|\b(?:but|however)\b|但是|不过',re.I)
+_APPROVAL=re.compile(r'\b(?:permission|consent|approval|confirmation)\b|授权|同意|许可|确认',re.I)
+# A negative followed only by a modifier is still waiting for its action.
+_OPEN_NEGATIVE=re.compile(r'(?:ever|yet|now|[a-z]+ly|(?:马上|现在|自动|直接|再|[帮给替为]我(?:们)?)+)?',re.I)
 _SAVE_QUESTION=re.compile(r'\b(?:should|must|can|could|do|did|will)\s+(?:I|we)\b|是否|需要|要不要|吗[？?]$',re.I)
 _MEDIA_OBJECT=re.compile(
     r'\s*(?:(?:(?:my|our|the|these|those|any|your)\s+)*(?:photos?|pictures?|images?|videos?|files?)\b'
     r'|(?:我的|这些|这张|任何)?(?:照片|图片|相片|视频|文件))(?=\s*(?:$|[。.!！?？,，;；]))',re.I)
 
 
-def _separate_save_request(sentence):
-    # A content restriction can end at the join between a plan and a
-    # complete save command. This only scopes the refusal, never grants a write.
-    for join in SAVE_JOIN.finditer(sentence):
-        command=sentence[join.end():].strip()
+def _separate_save_request(clause,write):
+    # Only the current write may be independent of the preceding preference.
+    # Never use a later affirmative verb to clear an earlier refusal.
+    for join in SAVE_JOIN.finditer(clause,0,write.start()):
+        command=clause[join.end():].strip()
         if join[0].endswith('并'):command=command.removeprefix('且')
         if not SAVE_ASSENT.fullmatch(command):continue
-        plan=sentence[:join.start()]
-        if not PLAN_REQUEST.match(plan) or _WRITE.search(plan):return False
+        plan=clause[:join.start()]
+        if _WRITE.search(plan):return False
         for denial in _DENIAL.finditer(plan):
             word=denial[0].casefold()
             tail=plan[denial.end():].strip()
-            if not tail or re.search(r'\b(?:permission|consent|approval|confirmation)\b|授权|同意|许可|确认',tail,re.I):
+            if not tail or _APPROVAL.search(tail):
                 return False
             if word=='without' or word=='no' and re.search(r'\bwith\s+$',plan[:denial.start()],re.I):
                 continue
-            # The negated relative clause describes the trip before 并保存.
             if word.startswith('不') and re.search(r'.+的.*(?:行程|旅行|游|天|路线|计划)',tail):continue
             return False
         return True
@@ -191,38 +194,43 @@ def _separate_save_request(sentence):
 
 
 def _trip_write_refused(text):
-    # Only unquoted instructions can constrain the current operation. Keep
-    # offsets stable so a repeated instruction outside a quotation still wins.
     if not _WRITE.search(text):return False
-    if not _DENIAL.search(text) and not (PLAN_REQUEST.match(text) and _SAVE_QUESTION.search(text)):return False
+    # Omit quoted examples, keeping an identical instruction outside the quote.
     for start,end in reversed(_quoted_data_spans(text)):
         if _WRITE.search(text,start,end) and _nonplanning_fact_source(text,text[start:end]):
             text=text[:start]+' '*(end-start)+text[end:]
-    for sentence in _CLAUSE_END.split(text):
+    requested=False
+    for sentence in _SENTENCE_END.split(text):
         sentence=sentence.strip()
-        if _separate_save_request(sentence):continue
         pending=False
-        for clause in re.split(r'[,，:：]',sentence):
+        plan=bool(PLAN_REQUEST.match(sentence))
+        for clause in _CLAUSE_END.split(sentence):
             clause=clause.strip()
-            # A standalone negative can govern the verb beyond an aside
-            # ("Never, under any circumstances, save it"). A separate
-            # negated action, such as "don't take photos", ends at the comma.
+            if not clause:continue
+            plan=plan or bool(PLAN_REQUEST.match(clause))
+            if requested and (WITHDRAWAL.search(clause) or
+                              _APPROVAL.search(clause) and re.search(r'\b(?:wait for|only after|until)\b|等我',clause,re.I)):
+                return True
             for write in _WRITE.finditer(clause):
-                # Keep questions about saving separate from actual commands.
-                # "Store" can also be a place and "saved" can describe a plan.
-                if (clause.endswith(('?', '？')) and (_DENIAL.search(sentence) or _SAVE_QUESTION.search(clause))
-                        and SAVE_ASSENT.fullmatch(clause[write.start():-1].rstrip('吗呢 '))):
-                    return True
-                if not (pending or _DENIAL.search(clause,0,write.start())):continue
                 if NONPERSISTENT_SAVE.match(clause,write.start()):continue
-                # A short 存 with its own media object never binds the trip.
                 if write[0]=='存' and _MEDIA_OBJECT.match(clause,write.end()):
                     pending=False
                     continue
-                return True
-            if not pending:
-                denial=_DENIAL.search(clause)
-                pending=denial is not None and not clause[denial.end():].strip(' —–-')
+                command=SAVE_ASSENT.fullmatch(clause[write.start():].rstrip('吗呢?？ ')) is not None
+                if command and sentence.endswith(('?', '？')) and (_DENIAL.search(sentence) or _SAVE_QUESTION.search(sentence)):
+                    return True
+                if pending:return True
+                if _DENIAL.search(clause,0,write.start()) and not (plan and _separate_save_request(clause,write)):
+                    return True
+                requested=requested or command
+            # An unfinished negative can span an aside. After a command it
+            # can withdraw that command without repeating the verb.
+            for denial in _DENIAL.finditer(clause):
+                tail=clause[denial.end():].strip(' -')
+                if requested and re.match(r'(?:until|before)\b',tail,re.I):return True
+                if _OPEN_NEGATIVE.fullmatch(tail) or _APPROVAL.search(tail):
+                    if requested:return True
+                    pending=True
     return False
 
 

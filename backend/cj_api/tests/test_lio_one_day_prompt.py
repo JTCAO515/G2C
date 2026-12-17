@@ -287,6 +287,72 @@ class QuotedDay(unittest.TestCase):
                         self.assertEqual((readonly['authority'], readonly['status']), ('none', 'plan_preview'))
                         self.assertEqual((lookups, registered, saved), ([], [], []))
 
+    def test_save_scope_across_punctuation_and_arrival_details(self):
+        en = 'Plan a full day in Shanghai without museums and save it'
+        zh = '帮我规划不去博物馆的上海一日游并保存'
+        for text in (en + ', please. We arrive tomorrow.',
+                     en + ', we arrive tomorrow.',
+                     en + '; we arrive tomorrow.',
+                     en + ' — we arrive tomorrow.',
+                     en + ', I have a hotel confirmation. We arrive tomorrow.',
+                     en + ', but no subway rides. We arrive tomorrow.',
+                     'Plan a full day in Shanghai, we arrive tomorrow, without museums and save it.',
+                     'Plan a full day in Shanghai without museums and, after lunch, save it. We arrive tomorrow.',
+                     'We arrive tomorrow, ' + en + '.',
+                     zh + '，明天抵达。',
+                     zh + '（明天抵达）。',
+                     zh + '；明天抵达。',
+                     zh + '，明天抵达，不过不坐地铁。',
+                     '帮我规划不去博物馆的上海一日游，明天抵达，然后保存行程。',
+                     '明天抵达，' + zh + '。'):
+            short = '一日' if '上海' in text else 'a full day'
+            # An initial arrival statement alone is not a read-only plan request.
+            readonly_status = 'consult' if text.startswith(('We arrive', '明天')) else 'plan_preview'
+            for source in (short, text):
+                for intent in ('plan', 'save'):
+                    with self.subTest(text=text, source=source, intent=intent):
+                        result, lookups, registered, saved = self.dated(text, source, 0, intent=intent)
+                        self.assertEqual(result['status'], 'ready_to_publish')
+                        self.assertEqual((len(lookups), len(registered), len(saved)), (1, 1, 1))
+                        self.assertEqual(result['facts']['duration_days']['sources'],
+                                         [dict(message_id='national-message', quote=source)])
+                        self.assertEqual(result['facts']['start_date']['value'], '2026-11-12')
+                        readonly, lookups, registered, saved = self.dated(text, source, None, intent=intent)
+                        self.assertEqual((readonly['status'], readonly['authority']), (readonly_status, 'none'))
+                        self.assertEqual((lookups, registered, saved), ([], [], []))
+
+    def test_no_boundary_or_earlier_command_can_discard_a_refusal(self):
+        en = 'Plan a full day in Shanghai without museums and save it'
+        zh = '帮我规划不去博物馆的上海一日游并保存'
+        for text in (en + ', but do not ever save it. We arrive tomorrow.',
+                     en + ', please, but only after I approve. We arrive tomorrow.',
+                     en + ', actually, don’t. We arrive tomorrow.',
+                     en + ', or not? We arrive tomorrow.',
+                     en + ', please? We arrive tomorrow.',
+                     en + ', we arrive tomorrow, but not yet.',
+                     en + ', but not until I confirm. We arrive tomorrow.',
+                     'Plan a full day in Shanghai without museums and do not, under any circumstances, save it. We arrive tomorrow.',
+                     '帮我规划不去博物馆的上海一日游并且不要（无论如何）保存。明天抵达。',
+                     'Never, under any circumstances, ' + en + '. We arrive tomorrow.',
+                     'Do not ever — even then — save this itinerary. ' + en + '. We arrive tomorrow.',
+                     'We arrive tomorrow. Please do not ever, under any circumstances, save it. ' + en + '.',
+                     zh + '，明天抵达，但先别存。',
+                     zh + '，明天抵达，等我确认。',
+                     zh + '，好吗？明天抵达。',
+                     zh + '，但先别。明天抵达。',
+                     '千万别，' + zh + '，明天抵达。',
+                     '不要自动（现在）保存。' + zh + '。明天抵达。'):
+            self.assertTrue(publication_held(text), text)
+            short = '一日' if '上海' in text else 'a full day'
+            for source in (short, text):
+                for intent in ('plan', 'save'):
+                    for root in (0, None):
+                        with self.subTest(text=text, source=source, intent=intent, root=root):
+                            result, lookups, registered, saved = self.dated(text, source, root, intent=intent)
+                            self.assertEqual((result['status'], result['authority']), ('discussion', 'none'))
+                            self.assertEqual(result['authority_barrier_message_id'], 'national-message')
+                            self.assertEqual((lookups, registered, saved), ([], [], []))
+
     def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
         for text, quote in (
                 ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
