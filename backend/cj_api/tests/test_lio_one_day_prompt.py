@@ -4,12 +4,14 @@ The six sentences below still got "For how many days?" after #3345, whose host r
 What the model returns cannot be asserted here; these pin the instruction, and that the host keeps a length of 1 quoted
 from each of them.
 """
+import json
 import unittest
 from datetime import date
 from types import SimpleNamespace
 
 from cj_api.local_lio_national import intake_prompt
 from test_lio_missing_duration import missing, parse
+from test_lio_planning_flow import answer, context, original, run
 
 
 SENTENCES = (
@@ -40,6 +42,65 @@ class OneDayPrompt(unittest.TestCase):
                 intake, _, facts = parse(wire, text)
                 self.assertEqual(intake.duration_days, 1)
                 self.assertEqual(facts['duration_days'], dict(value=1, sources=[dict(message_id='current', quote=quote)]))
+
+
+class QuotedDay(unittest.TestCase):
+    def ask(self, text, quote, *, root=0):
+        locale = 'zh' if '上海' in text else 'en'
+        wire = missing(text, '上海' if locale == 'zh' else 'Shanghai')
+        wire.update(duration_days=1, planning_request_index=root, question_fields=[], reply='OK.',
+                    field_sources=[dict(field='duration_days', source_index=0, quote=quote)])
+        days = [dict(day_index=1, activities=[dict(place_name='外滩' if locale == 'zh' else 'The Bund',
+                                                   verb='visit', period='morning')])]
+        saved, events, lookups, _ = run(wire, text, locale=locale,
+                                        discussion_output=json.dumps(dict(answer='...', days=days)))
+        self.assertEqual(saved, [])
+        return context(events), answer(events), lookups
+
+    def test_daily_units_and_nested_excursions_do_not_supply_the_length(self):
+        for text, quote in (
+                ('Plan a trip to Shanghai on 500 yuan a day.', 'a day'),
+                ('Plan my Shanghai trip with two meals a day.', 'a day'),
+                ('Plan a trip to Shanghai including a day trip to Suzhou.', 'a day'),
+                ('帮我规划上海行程，预算一天五百元。', '一天'),
+                ('帮我规划上海行程，一天两顿饭。', '一天'),
+                ('帮我规划上海行程，其中一天去苏州。', '一天'),
+                ('帮我规划上海行程，包括苏州一日游。', '一日')):
+            for source in (quote, text):
+                for root in (0, None):
+                    with self.subTest(text=text, source=source, root=root):
+                        state, reply, lookups = self.ask(text, source, root=root)
+                        self.assertEqual((state['status'], lookups), ('needs_details', []))
+                        self.assertNotIn('duration_days', state['facts'])
+                        self.assertIn('几天' if '上海' in text else 'days', reply)
+                        if root is None:
+                            self.assertEqual(state['authority'], 'none')
+
+    def test_a_day_from_a_prior_budget_is_still_a_rate_on_continue(self):
+        earlier = 'Plan a trip to Shanghai on 500 yuan a day.'
+        current = 'Please continue.'
+        wire = missing(earlier, 'Shanghai')
+        wire.update(duration_days=1, current_source_index=1, question_fields=[], reply='OK.',
+                    field_sources=[dict(field='duration_days', source_index=0, quote='a day')])
+        saved, events, lookups, _ = run(wire, current, locale='en', turns=(original(earlier), original(current)))
+        self.assertEqual((saved, lookups), ([], []))
+        self.assertNotIn('duration_days', context(events)['facts'])
+        self.assertIn('days', answer(events))
+
+    def test_whole_day_and_standalone_day_trip_keep_the_original_source(self):
+        for text, quote in (
+                ('Plan a day in Shanghai on 500 yuan a day.', 'a day'),
+                ('Plan a full day in Shanghai with two meals a day.', 'a full day'),
+                ('Plan a day trip to Shanghai.', 'a day'),
+                ('帮我规划上海一日游。', '一日'),
+                ('帮我安排上海一天，一天两顿饭。', '一天'),
+                ('帮我安排上海一整天，一天五百元。', '一整天')):
+            with self.subTest(text=text):
+                state, reply, lookups = self.ask(text, quote)
+                self.assertIn('外滩' if '上海' in text else 'The Bund', reply)
+                self.assertEqual((state['status'], len(lookups)), ('plan_preview', 1))
+                self.assertEqual(state['facts']['duration_days'],
+                                 dict(value=1, sources=[dict(message_id='national-message', quote=quote)]))
 
 
 if __name__ == '__main__':

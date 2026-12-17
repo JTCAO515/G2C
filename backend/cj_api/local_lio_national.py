@@ -174,6 +174,28 @@ def readonly_plan_requested(text,city):
     return re.fullmatch(rf'\s*(?:{zh}|{en})[。.!！\s]*',text,re.I)is not None
 
 
+# #3325: a verbatim day quote can still be a unit or just one outing.
+# Require a local cue. In particular, a day trip can itself be the requested plan.
+_NON_DURATION_DAY=re.compile(
+    r'\b(?:yuan|rmb|cny|dollars?|meals?|times?|stops?|visits?|once|twice)\s+(?:a|per|each)\s+day\b'
+    r'|[¥￥$]\s*\d+(?:\.\d+)?\s+(?:a|per|each)\s+day\b'
+    r'|\b(?:including|include|with)\s+(?:a|one)\s+day[ -]trip\b'
+    r'|其中(?:的)?\s*(?:一|1)天'
+    r'|(?:包含|包括|加上)[^，。！？,!?\n]{0,12}?(?:一|1)[日天]游'
+    r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*[¥￥$]?\s*[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
+    r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
+_DAY_WORD=re.compile(r'\bday\b|[天日]',re.I)
+
+
+def _unit_or_outing(text,quote):
+    # Locators have no character offsets. Keep a repeated quote if it can also
+    # refer to a real length ("plan a day in Shanghai on 500 yuan a day").
+    if not _DAY_WORD.search(quote):return False
+    remaining=_NON_DURATION_DAY.sub(lambda match:' '*len(match[0]),text)
+    return all(not _DAY_WORD.search(remaining[match.start():match.end()])
+               for match in re.finditer(re.escape(quote),text))
+
+
 def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
     dates=', '.join(turn.question_day.isoformat() for turn in turns)
     system=answer_prompt(locale)+' '+CURRENT_SYSTEM+' Original traveler messages have source indices 0 through '+str(len(turns)-1)+'. Stored memory data is not an indexed traveler message. A week without a stated day (such as 下周 or next week) is not an exact start date: keep start_date null with the original uncertainty, and plan by day numbers without asking again. Resolve stated weekdays against their original message day. Original local China days in that order: '+dates
@@ -184,6 +206,8 @@ def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
              'One day often has no digit: when the length of the requested plan is a day, a full day, one day, 一天 or 一整天, '
              'return duration_days=1 and quote those exact words. Half a day, a date or weekday (a day in March, 哪一天), '
              'someday (有一天想去) and one day inside a longer trip (第一天) state no length. '
+             'Quote the whole trip length only. Daily rates (500 yuan a day, 一天五百元), frequencies (two meals a day, '
+             '一天两顿饭) and side trips (including a day trip to Suzhou, 其中一天去苏州) do not give that length. '
              'Every known observation needs its own original field_sources entry; unstated values stay missing. '
              'No fixed commitments means fixed_items:[]; luxury describes a preference, not a fixed booking.')
     if discussion_only:
@@ -624,6 +648,19 @@ class NationalLioPlanning:
                 status='discussion'if held else'needs_details',facts=facts,nonplanning_message_ids=[],**_days_asked(binding),
                 **({'authority_barrier_message_id':binding.message_id}if held else {})))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
+        # Withhold only after parse_flow validated and rebound the original sources.
+        # Neither the execution nor the read-only projection may use a daily unit.
+        non_duration=read_only.duration_days==1 and all(
+            _unit_or_outing(turns[ref['source_index']].text,ref['quote'])
+            for ref in read_only.sources['duration_days'])
+        if non_duration:
+            read_only.duration_days=None
+            read_only.sources.pop('duration_days')
+            read_only.facts.pop('duration_days',None)
+            if intake.duration_days is not None:
+                intake=replace(intake,duration_days=None,sources={k:v for k,v in intake.sources.items()if k!='duration_days'})
+                facts.pop('duration_days',None)
+            question_fields=[]  # let _clarify ask for the missing length in the request language
         if isinstance(intake,Intake) and intake.city is not None:
             # A locator for the whole short request 「去成都」 names only its
             # literal place; the request verb is not part of the lookup name.
@@ -701,7 +738,7 @@ class NationalLioPlanning:
         if (not planning and previous is None and not booking_unclear
                 and not intake.publication_hold and not publication_held(text)
                 and read_only.city is not None and readonly_plan_requested(text,read_only.city)
-                and read_only.duration_days is None and question_fields==['duration_days']):
+                and read_only.duration_days is None and (non_duration or question_fields==['duration_days'])):
             city=read_only.city
             literal=destination_query(turns[city['source_index']].text,city['query'])
             city_mid=source_ids[city['source_index']]
