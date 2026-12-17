@@ -229,27 +229,41 @@ def _exclude_fact_or_preference(match):
     return '' if all(_content_constraint(part) for part in parts) else match[0]
 
 
-def _confirming_fact(tail):
+_CONFIRMATION_PART = re.compile(
+    r'(?:[,，]\s*)?(?:\b(?:and(?: then)?|or|as well as|then|but)\b|[&/])|[,，]|'
+    r'\b(?:before|after)\b(?=[^,]*\bconfirm(?:ed)?\b)')
+_EVENT_TIME = re.compile(
+    r"\b(?!(?:the|my|our|this|that|new|travel)\b)[a-z][a-z'-]* (?:dates?|schedules?)\b|"
+    r'\b(?:dates?|schedules?) (?:of|for) (?:the |an? )[\w-]+\b')
+
+
+def _confirming_fact(part):
     from cj_message.lio_followups import chip_topics
     from .lio_planning_consult import _FACT_TOPIC, _TRANSIT
 
+    # A second decision can have its own subject or share the first one.
+    if _RECORD_ACTION.search(part) or re.search(rf'\b(?!confirm(?:ed)?\b){_OWNER_DECISION}\b', part):
+        return False
     # "Before buying tickets" describes timing, not the object of "confirm".
-    target = re.split(r'[,，]|\b(?:before|after|then|but|and)\b', tail, maxsplit=1)[0].strip()
+    target = re.split(r'\b(?:before|after)\b', part, maxsplit=1)[0].strip()
     target = _TRIP_CONTEXT.sub('', target)
-    if not target or _RECORD_ACTION.search(target) or re.search(rf'\b(?:{_TRIP_NOUN}|{_APPROVAL}|{_DATA_EN})\b', target):
+    if not target or re.search(rf'\b(?:{_TRIP_NOUN}|plans?|{_APPROVAL}|{_DATA_EN})\b', target):
         return False
     if re.search(r'\bopen(?:ing)? (?:this|that|it|one)\b', target):
         return False
-    return bool(_FACT_TOPIC.search(target) or _TRANSIT.search(target) or 'stay' in chip_topics(target)
+    return bool(_FACT_TOPIC.search(target) or _TRANSIT.search(target) or _EVENT_TIME.search(target)
+                or 'stay' in chip_topics(target)
                 or re.match(r'(?:first )?(?:whether|if) there (?:is|are)\b', target))
 
 
 def _waits_for_decision(sentence):
     for wait in _WAIT_DECISION.finditer(sentence):
         tail = sentence[wait.end():].strip()
-        if wait['need'] and not re.match(r'(?:first|before)\b', tail):
+        if wait['need'] and 'first' not in wait[0].split() and not re.match(r'(?:first|before)\b', tail):
             continue
-        if wait['decision'] in ('confirm', 'confirmed') and _confirming_fact(tail):
+        # An unrelated fact cannot release a wait on another object or verb.
+        if wait['decision'] in ('confirm', 'confirmed') and all(
+                _confirming_fact(part) for part in _CONFIRMATION_PART.split(tail)):
             continue
         return True
     return False
