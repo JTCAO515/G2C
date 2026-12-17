@@ -4,7 +4,7 @@ On top of the edit_trip wiring of #2644 (migration 0073), against the real propo
 - box 3: a proposal that was stored while its reply was lost is found by its original action and not submitted again,
   and "your trip is updated" passes the answer check only when the status line read from the store says done;
 - box 4: no internal identifier of any of these writes is in any of the seven sections, the messages or the tool results
-  the model reads, for each status the store can be in.
+  the model reads, with a proposal waiting, accepted, and past its expiry (declined and superseded are not run here).
 Synthetic data only; no model and no network.
 """
 from dataclasses import replace
@@ -73,9 +73,11 @@ def main(config, conninfo):
         found = {owner, journeys.scope, 'trip-ops-'}
         for request in requests:
             found |= {request.run_id, request.message_id, write_action(request, 'trip_save', '', trip.EDIT_TARGET, {}).key}
-        for proposal, journey, trip_id in rows('SELECT proposal_id,journey_id,trip_id FROM cj_trip_ops_proposal WHERE scope=%s',
-                                               journeys.scope):
-            found |= {str(value) for value in (proposal, journey, trip_id) if value}
+        found |= {write_action(request, 'trip_save', '', trip.EDIT_TARGET, {}).key[:32] for request in requests}
+        found |= {port.request.run_id, port.request.message_id, plan.key, plan.key[:32]}
+        for row in rows('SELECT proposal_id,journey_id,trip_id,lio_action_id,ops_sha256,base_sha256 '
+                        'FROM cj_trip_ops_proposal WHERE scope=%s', journeys.scope):
+            found |= {str(value) for value in row if value}
         return found
 
     def scanned(request, state, results, *requests):
@@ -102,13 +104,15 @@ def main(config, conninfo):
         calls.append(kwargs.get('action_id'))
         made = real(self, *args, **kwargs)
         if len(calls) == 1:
-            raise OSError('synthetic: the reply was lost after the commit')
+            raise ConnectionResetError('synthetic: the reply was lost after the commit')
         return made
 
     with patch.object(JourneyOps, 'propose', propose_then_drop):
         first = edit(lost, '北京慢游', state_for(lost, ()))
         stored = rows('SELECT proposal_id,status FROM cj_trip_ops_proposal WHERE run_id=%s', lost.run_id)
         assert len(calls) == 1 and [status for _, status in stored] == ['pending'], (calls, stored)
+        # The same call already answers from the original action: unknown outcome, then a query, no second submit.
+        assert first.ok and first.content == trip.PROPOSED, first
         again = edit(replace(lost, run_id='run-write-1-again'), '另一个名字', state_for(lost, ()))
     assert len(calls) == 1, ('the original action must be read, not submitted again', calls)
     assert rows('SELECT count(*) FROM cj_trip_ops_proposal WHERE scope=%s AND status=%s', journeys.scope, 'pending') == [(1,)]
