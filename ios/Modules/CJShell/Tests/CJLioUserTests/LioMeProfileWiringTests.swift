@@ -6,6 +6,8 @@ import Testing
 @MainActor struct LioMeProfileWiringTests {
     @MainActor final class Server {
         var status = 200
+        /// When set, what a PUT answers; reads still answer `status`.
+        var putStatus: Int?
         var help = ["food", "translate"]
         var needs = ["halal", "allergy", "other"]
         var words: String? = "ground floor"
@@ -22,8 +24,9 @@ import Testing
                     "needs": needs.map { ["code": $0, "consented_at": "2026-12-16T03:04:05.678+00:00", "consent_text_version": "t.1"] },
                     "needs_other": words.map { $0 as Any } ?? NSNull(), "updated_at": "2026-12-16T03:04:05.678+00:00",
                 ]
-                let data = try JSONSerialization.data(withJSONObject: status == 422 ? ["failure": "under_min_age", "min_age": 18] : reply)
-                return (data, HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+                let code = request.httpMethod == "PUT" ? putStatus ?? status : status
+                let data = try JSONSerialization.data(withJSONObject: code == 422 ? ["failure": "under_min_age", "min_age": 18] : reply)
+                return (data, HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!)
             }
         }
     }
@@ -292,6 +295,21 @@ import Testing
         #expect(!deleted)
         #expect(model.failed)
         #expect(model.profile == nil)
+    }
+
+    /// A list deletion reads first; here the read answers and only the write finds the profile off.
+    @Test(arguments: [LioUnderstandingRow.Field.helpWith("food"), .need("halal"), .needsOther])
+    func aListDeletionWhoseWriteFindsTheProfileOffFails(field: LioUnderstandingRow.Field) async {
+        let server = Server()
+        let model = LioMeProfileModel()
+        await model.load(server.client.meProfileSource)
+        server.putStatus = 404
+        let deleted = await model.change { LioMeUnderstanding.removing(field, from: $0) }
+        #expect(server.puts.count == 1)
+        #expect(!deleted)
+        #expect(model.failed)
+        #expect(model.profile == nil)
+        #expect(!model.editable)
     }
 
     @Test func anUnderAgeRefusalIsToldApart() async {

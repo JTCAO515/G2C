@@ -35,6 +35,19 @@ struct LioCatalogCardsTests {
         return (try #require(root["version"] as? String), try list("valid"), try list("invalid"))
     }
 
+    /// #3303: the same, on the reviewed sentences in the server's own examples.
+    @Test func theReviewedSentencesAreSpokenInTheirOwnLanguage() throws {
+        let cards = try Self.examples().valid.compactMap { example in
+            LioCatalogCard(example.card).map { (example.id, $0) }
+        }
+        var spoken: [String: [String]] = [:]
+        for case let (id, .localHelp(channels, _)) in cards {
+            spoken[id] = channels.map { LioCatalogCardCopy.spokenLocale(of: $0).identifier }
+        }
+        #expect(spoken["local-help-fire"] == ["zh-Hans"])
+        #expect(spoken["local-help-english-two"] == ["en", "en"])
+    }
+
     @Test func everyValidExampleIsDrawn() throws {
         let examples = try Self.examples()
         #expect(examples.version == "cards.1")
