@@ -416,6 +416,52 @@ class QuotedDay(unittest.TestCase):
                      '帮我规划上海一日游，不要安排地铁，保存到行程。明天抵达。'):
             self.check_save_scope(text, refused=False)
 
+    def test_deferred_save_has_priority_over_activity_preferences_and_command_complements(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for delay in ('not right now', 'not yet please', 'not quite yet', 'not just now thanks',
+                      'not at the moment', 'not immediately please', 'not right away please', 'not until I say so'):
+            self.check_save_scope(en + 'Save it for me, but ' + delay + '.', refused=True)
+            self.check_save_scope('Plan a full day in Shanghai, do not include museums and please save it — '
+                                  + delay + '. We arrive tomorrow.', refused=True)
+        for instruction in ('Only after I confirm may you save it.', 'After my approval, please save this itinerary.',
+                            'Save it after I approve.', 'Please save it once I have confirmed.',
+                            'Wait for my confirmation before saving this itinerary.', 'Only save it when I confirm.',
+                            'Please wait until I confirm. Save this trip.', 'Save it when I have given my approval.',
+                            'Save it, but not at this point.',
+                            'Save it but not now and take the subway later.'):
+            self.check_save_scope(en + instruction, refused=True)
+        for instruction in ('只有我确认后才能保存。', '我确认之后，请再保存一下。', '我还没有确认，保存要等一下。',
+                            '需要我同意后再保存行程。', '请等我确认后再保存。', '请保存一下，不过不是现在。',
+                            '请保存一下，先不要马上。', '只有我确认后才能存。', '必须经我确认才能保存。',
+                            '我尚未确认。请保存一下。', '请我确认一下再保存。', '请保存，但先别急。'):
+            self.check_save_scope(zh + instruction, refused=True)
+
+    def test_coordinated_activity_and_save_keep_separate_objects(self):
+        for activity in ('不去博物馆', '不坐地铁'):
+            for join in ('并', '，并', '并且', '，然后请'):
+                command = '帮我规划上海一日游，' + activity + join + ('保存' if activity == '不去博物馆' else '保存一下')
+                self.check_save_scope(command + '，明天抵达。', refused=False)
+                self.check_save_scope(command + '，但只有我确认后才可以。明天抵达。', refused=True)
+        for join in (' and ', ', and ', ', and please ', ' then please '):
+            command = "Plan a full day in Shanghai, don't include museums" + join + 'save it'
+            self.check_save_scope(command + '. We arrive tomorrow.', refused=False)
+            self.check_save_scope(command + ', but not right now. We arrive tomorrow.', refused=True)
+        for command in ('Save it, but do not visit museums right now.', 'Save it, but no subway rides today.',
+                        'Save it, I have a hotel confirmation.', 'Save it, but do not take photos yet.',
+                        'Save it but not museums today.', 'Save it, after lunch I will confirm my hotel booking.',
+                        'Save it. Visit the museum after I confirm my tickets.'):
+            self.check_save_scope('Plan a full day in Shanghai. We arrive tomorrow. ' + command, refused=False)
+        for command in ('保存一下，不过现在不要去博物馆。', '确认了酒店，保存行程。', '保存，今天不坐地铁。', '保存一下，确认后去博物馆。'):
+            self.check_save_scope('帮我规划上海一日游，明天抵达。' + command, refused=False)
+
+    def test_translated_delay_is_data_but_the_same_unquoted_instruction_still_blocks(self):
+        for request, data, instruction in (
+                ('Save it for me. ', 'Translate "not right now" into Chinese.', 'Not right now.'),
+                ('保存一下。', '请翻译「只有我确认后」。', '只有我确认后。')):
+            self.assertFalse(publication_held(request + data))
+            self.assertTrue(publication_held(request + data + ' ' + instruction))
+
     def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
         for text, quote in (
                 ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
