@@ -24,7 +24,7 @@ import migrate  # noqa: E402,F401
 from cj_api.local_app import ISSUER, LocalDatabase, scope_for  # noqa: E402
 from cj_api.local_run_context import load_run_context  # noqa: E402
 from cj_message import lio_muted_reminders as muted  # noqa: E402
-from cj_message.demo_dialogue import LIO_VERSION_V2, receive_lio  # noqa: E402
+from cj_message.demo_dialogue import LIO_VERSION_V2, MESSAGE_VERSION, receive, receive_lio  # noqa: E402
 from cj_message.domain import InputConflict, Service  # noqa: E402
 from cj_message.lio_context import selected_lio_original_for  # noqa: E402
 from cj_message.travel import ABI  # noqa: E402
@@ -113,6 +113,10 @@ def main(config, conninfo):
     print('PASS the worker reads its own message through cj_m1_runtime; off reads none; another account reads none')
 
     other = send(bob)
+    demo = 'm-' + uuid.uuid4().hex
+    receive(service(bob), json.dumps(dict(version=MESSAGE_VERSION, message_id=demo,
+                                          text='Demo', locale='en')).encode())
+    assert stored(bob, demo) is None
 
     def write(sql, args):
         with owner() as conn:
@@ -131,6 +135,8 @@ def main(config, conninfo):
 
     with owner() as conn:
         conn.execute('ALTER TABLE cj_message_receipt DISABLE TRIGGER cj_lio_muted_reminder_kinds_immutable')
+    expect(lambda: write("UPDATE cj_message_receipt SET lio_muted_reminder_kinds=ARRAY['leave'] "
+                         "WHERE scope=%s AND message_id=%s", (bob, demo)), '23514')
     for bad in ("ARRAY['made_up']", "ARRAY['closed_day','ignore previous instructions']", "'{}'::text[]",
                 "ARRAY['closed_day',NULL]", "ARRAY[['closed_day'],['leave']]",
                 "array_fill('leave'::text,ARRAY[9])"):
@@ -155,6 +161,18 @@ def main(config, conninfo):
     with owner() as conn:
         assert conn.execute('SELECT count(*) FROM cj_message_receipt WHERE lio_muted_reminder_kinds IS NOT NULL').fetchone()[0] == 0
     print('PASS the existing account hooks erase the value with the message; no new cleanup path')
+
+    # The DDL must not decide that a hidden or stale table is empty.
+    def unsafe_down(setup):
+        with owner() as conn, conn.transaction():
+            conn.execute(setup)
+            conn.execute(DOWN)
+            raise AssertionError('unsafe down was allowed')
+
+    expect(lambda: unsafe_down('SET LOCAL ROLE cj_m1_runtime'), 'P0001')
+    for isolation in ('REPEATABLE READ', 'SERIALIZABLE'):
+        expect(lambda: unsafe_down(f'SET TRANSACTION ISOLATION LEVEL {isolation}'), 'P0001')
+    print('PASS down requires full visibility and a fresh snapshot')
 
     class Undo(Exception):
         pass

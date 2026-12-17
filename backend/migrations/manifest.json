@@ -591,9 +591,9 @@
       "version": 74,
       "name": "lio_muted_reminder_kinds",
       "file": "backend/migrations/0074_lio_muted_reminder_kinds.sql",
-      "sha256": "90c4152f6d9aaff7a5fdea5a093e1893b02418b63a4f771a5c97cf5e7120aa1b",
+      "sha256": "c4922d6caa03643f1c1af049ef5ae43ac834ff3c3e24a53e3eaa98d974ab0a9a",
       "down": "backend/migrations/down/0074_lio_muted_reminder_kinds.down.sql",
-      "down_sha256": "e8edb01fd1d9f9fb52917cd9f25a7cc4a60a67306363b144f0654497ba98ac70"
+      "down_sha256": "d9c4c342f387e5adf78970c31ebacadae54b7269e506caadc46916b806ffad72"
     }
   ]
 }

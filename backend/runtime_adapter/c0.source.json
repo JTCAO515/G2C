@@ -3,14 +3,14 @@
   "adapter_files": {
     "backend/runtime_adapter/__init__.py": "b7f8d6f176bb1a49e545f665eb035ebbcd4e0bfd439ee40e7404d521eea44f6e",
     "backend/runtime_adapter/adapter.py": "4d0d49dd94ca685ffdad3139b42dbe71ad76ea61833af40ef30bf4214eefcf76",
-    "backend/runtime_adapter/configuration.py": "fb0951ff121e2d44e7100ec82315681aed13907cfff17f58686d7f7bfc9bd42a",
+    "backend/runtime_adapter/configuration.py": "5bf536c1e18dd76931d7e2f302b4749071d15e6fe5568306069347d4b45a2e47",
     "backend/runtime_adapter/contract.py": "37289fd9b2c6b29845d43ee094cf761a7e4d76bd48581b051484ceb854cd4bbd",
     "backend/runtime_adapter/evidence.py": "80474e588c4f4b3470a1befebb5071477ab7cc35608966b6de57500d339289cf",
     "backend/runtime_adapter/journal.py": "77f04f30a0986943dd6d66206b119422f41666d195bfda9414e601d2a93b3d4c",
     "backend/runtime_adapter/ports.py": "a932b5aca19afc4d4d65f89c22753b007ce5a95e784507d503bb93f3b74e174c",
     "backend/runtime_adapter/profiles.py": "b15d1bd8c9ece05ced4e4a345ad5b237ac2e2255a8126bc72a397ac9a6a455d5"
   },
-  "adapter_sha256": "8bcfb58b5bfe3df87801218f9ebc696552a43912952403d064736d074811142b",
+  "adapter_sha256": "d7e40d1976dc86bc87c1a948bcad09ab2c7b8bc38c44d68a481bedc485549aa4",
   "c0": {
     "example.clarification": "If useful, ask at most one optional question and never repeat a question already answered. If the traveler declines to provide dates, keep discussing options without asking for dates.",
     "prompt.answer_style": "Be friendly and concise. Answer in the requested language.",
@@ -127,6 +127,7 @@
     "backend/message/cj_message/demo_dialogue.py": "1c0de17c9a2d63e3369714064bbd47933ff0b199859f8fd6add16ef6c12af05d",
     "backend/message/cj_message/lio_context.py": "a2d7165bc5a77a91db3febf26db16b26365a00c2a78aadb466c5c11cef4d2371",
     "backend/message/cj_message/lio_exploration_schema.py": "3e4ca0e72352551034e2741f6994160fff7976a82f97ea9cfe1abf809774e48f",
+    "backend/message/cj_message/lio_muted_reminders.py": "7c6c133bc9426171fcc8317c8066c81cd88471342722e89ab3c4c4dd158f73f8",
     "backend/message/cj_message/lio_pipeline_schema.py": "d46dfe27500e5f8304cd46a3ee25ae8453e84b1a229d22795fa3dd54773e9653",
     "backend/message/cj_message/lio_wire.py": "05d514c2ea863ad51202be8064c79b07ba5d20cb669e95db113a05a468c965d2",
     "backend/message/cj_message/travel_reference.py": "4d15a79526ee57bd5198fa67350c349b4dd42f026d633a7b7dbf86d97b340c32",
@@ -137,7 +138,7 @@
     "eval/optimization/score_v2.py": "015fa9f21b418fe49a5ac07a5fb3027e0422620a6616029f2ba6438bfa1e9322",
     "tooling/optimization/uv.lock": "c3729fbcd04627cb07bde4f5f21b9c4fbfa4748b3d7468d550c7fc2af62bc343"
   },
-  "system_prompt_sha256": "749620ab729fa7e739d1a6aa713450c007944b99278d312dec86ec14cee27294",
+  "system_prompt_sha256": "d550dc0152a24289457ff36592844275b51689d0f6652244c1ab361101325288",
   "task_sha256": "9d4376ba7512d6f3c0741036ae1bd0dda99752bbc9f8b8fb8dd7025c61a530ec",
   "task_version": "G2C-dialogue-cases.2",
   "tool_implementation_sha256": "49c2cf362e4a73e112f104ecbeb3881dd4efa5a81d8d06ea873eb526234ecf58",

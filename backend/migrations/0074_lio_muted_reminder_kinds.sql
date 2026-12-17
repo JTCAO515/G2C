@@ -10,7 +10,8 @@ ALTER TABLE public.cj_message_receipt ADD CONSTRAINT cj_lio_muted_reminder_kinds
         AND cardinality(lio_muted_reminder_kinds) BETWEEN 1 AND 8
         AND array_position(lio_muted_reminder_kinds,NULL) IS NULL
         AND lio_muted_reminder_kinds <@ ARRAY['booking_release','closed_day','last_service','weather_alert','visa_stay','flight_change','train_check','leave']::text[]
-        AND demo_dialogue_input_sha256 IS NOT NULL));
+        AND demo_dialogue_input_sha256 IS NOT NULL
+        AND demo_dialogue_protocol IS NOT DISTINCT FROM 'LIO-message.1'));
 
 CREATE FUNCTION public.cj_lio_muted_reminder_kinds_guard() RETURNS trigger
 LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
