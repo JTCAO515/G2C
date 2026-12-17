@@ -186,6 +186,12 @@ def _slot(raw_command, raw_input):
         return None
     sources = set()
     for i in slots:
+        named = _prose_sources(messages[i]['content'])
+        if named == 'unreadable':
+            return 'unreadable'
+        if named is not None:
+            sources |= named
+            continue
         try:
             payload = json.loads(messages[i]['content'][len(MEMORY_PREFIX):])
         except (ValueError, RecursionError):
@@ -197,6 +203,24 @@ def _slot(raw_command, raw_input):
     head = 'trip_context' if system and first['content'].startswith(TRIP_PREFIX) else (
         'other_system' if system else 'no_system')
     return old in slots, head, sources
+
+
+def _prose_sources(content):
+    """source_ids of a MEMORY-RUN-CONSUME@3 slot (#2668: a header line, then prose), None when the slot is not one."""
+    head, newline, _ = content[len(MEMORY_PREFIX):].partition('\n')
+    if not newline:
+        return None
+    try:
+        header = json.loads(head)
+    except (ValueError, RecursionError):
+        return None
+    if type(header) is not dict or header.get('version') != 'MEMORY-RUN-CONSUME@3':
+        return None
+    pairs = header.get('sources')
+    if type(pairs) is not list or not pairs or any(
+            type(pair) is not list or len(pair) != 2 or type(pair[0]) is not str for pair in pairs):
+        return 'unreadable'
+    return {pair[0] for pair in pairs}
 
 
 def missed(db, deadline):
