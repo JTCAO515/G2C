@@ -431,7 +431,11 @@ def test_preflight_prices_the_whole_payload_and_denies_before_sending(tmp_path):
         assert Run(adapter, [case], [candidate], client, daily=daily).go()
 
 
-@pytest.mark.parametrize('incomplete', ['eof', 'bad_arguments', 'mixed', 'wrong_finish', 'no_id', None])
+@pytest.mark.parametrize('incomplete', [
+    'eof', 'bad_arguments', 'mixed', 'wrong_finish', 'no_id', None,
+    'invalid_first', 'invalid_last', 'duplicate_equal', 'four_fragments', 'five_fragments',
+    'five_across_events', 'bad_prompt_details', 'bad_completion_details', 'valid_details',
+])
 def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomplete):
     from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
 
@@ -446,6 +450,11 @@ def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomp
         args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
                 else dict(topic='passport_booking'))
         arg_text = '{' if incomplete in ('eof', 'bad_arguments') else json.dumps(args)
+        if incomplete in ('invalid_first', 'invalid_last', 'duplicate_equal'):
+            field = next(iter(args))
+            duplicate = json.dumps({field: args[field] if incomplete == 'duplicate_equal' else False})
+            left, right = (arg_text, duplicate) if incomplete == 'invalid_last' else (duplicate, arg_text)
+            arg_text = left[:-1] + ',' + right[1:]
         call = dict(index=0, id='call-1', function=dict(name=name, arguments=arg_text))
         if incomplete == 'no_id':
             del call['id']
@@ -457,6 +466,23 @@ def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomp
             del choice['finish_reason']
         event = dict(id='test-1', model=candidate.model, choices=[choice],
                      usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))
+        if incomplete == 'bad_prompt_details':
+            event['usage']['prompt_tokens_details'] = []
+        if incomplete == 'bad_completion_details':
+            event['usage']['completion_tokens_details'] = False
+        if incomplete == 'valid_details':
+            event['usage'].update(prompt_tokens_details={'cached_tokens': 1},
+                                  completion_tokens_details={'reasoning_tokens': 2})
+        if incomplete in ('four_fragments', 'five_fragments', 'five_across_events'):
+            count = 4 if incomplete == 'four_fragments' else 5
+            call['function']['arguments'] = arg_text[:1]
+            delta['tool_calls'].extend(dict(index=0, function=dict(arguments=arg_text[i:i+1]))
+                                       for i in range(1, count - 1))
+            last = dict(index=0, function=dict(arguments=arg_text[count-1:]))
+            if incomplete == 'five_across_events':
+                choice['delta'] = dict(tool_calls=[last])
+                return _sse([dict(id='test-1', model=candidate.model, choices=[dict(delta=delta)]), event])
+            delta['tool_calls'].append(last)
         return _sse([event], done=incomplete != 'eof')
 
     monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
@@ -464,11 +490,13 @@ def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomp
     monkeypatch.setattr(HttpClient.opener, 'open', stream)
     run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
     assert run.go() is None and len(run.rows) == 36
-    valid = incomplete is None
+    valid = incomplete in (None, 'four_fragments', 'five_across_events', 'valid_details')
     for row in run.rows:
         assert row['grounded'] == row['format_ok'] == valid
-        if incomplete == 'bad_arguments':
+        if incomplete in ('bad_arguments', 'invalid_first', 'invalid_last', 'duplicate_equal'):
             assert row['correct'] and not row['args_ok'] and row['error'] is None
+        if incomplete in ('bad_prompt_details', 'bad_completion_details', 'five_fragments'):
+            assert row['error'] and (row['input_tokens'], row['output_tokens']) == (10, 7)
     for groups in grounded_report(run).values():
         for group in ('e', 'b'):
             assert groups[group]['grounded'] == int(valid)
@@ -690,6 +718,9 @@ def test_stream_failure_preserves_already_validated_usage(monkeypatch, tmp_path,
     dict(choices={}),
     dict(system_fingerprint=3),
     dict(system_fingerprint=[1]),
+    dict(error=None),
+    dict(error={'code': 'synthetic'}),
+    dict(error=False, choices=[dict(delta=None)]),
 ])
 def test_bad_answer_never_discards_separately_priceable_usage(monkeypatch, tmp_path, source, position, bad):
     from decimal import Decimal
@@ -843,3 +874,50 @@ def test_terminal_usage_requires_matching_identity_even_on_timeout(monkeypatch, 
         assert row['cost_cny'] == (0.0229435 if known else reserved)
         if known and ending in ('eof', 'close', 'late_usage'):
             assert 'TimeoutError' in row['error']
+
+
+@pytest.mark.parametrize('key', ['prompt_tokens_details', 'completion_tokens_details'])
+@pytest.mark.parametrize('detail', [False, True, 0, '', [], ['bad'], None, {}, {'cached_tokens': 1, 'reasoning_tokens': 2}])
+def test_usage_details_cannot_erase_an_overrun(monkeypatch, key, detail):
+    from eval.callsites.translation_text import TranslationText
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    event = dict(id='mt-1', model=candidate.model, usage=dict(prompt_tokens=32768, completion_tokens=3),
+                 choices=[dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')])
+    event['usage'][key] = detail
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: _sse([event]))
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    stop = run.go()
+    assert 'exceeds reservation' in stop
+    assert ('invalid token details' in stop) == (type(detail) is not dict)
+    row, = run.rows
+    assert not row['correct'] and row['cost_cny'] == 0.0229435
+    assert (row['input_tokens'], row['output_tokens']) == (32768, 3)
+
+
+@pytest.mark.parametrize('repeated,known', [
+    ('"id":"other",', False), ('"model":"other",', False), ('"usage":{},', False),
+    ('"choices":[],', True), ('"unrelated":{"field":0,"field":1},', True),
+])
+def test_duplicate_stream_keys_reject_answer_without_guessing_identity_or_amount(monkeypatch, repeated, known):
+    from io import BytesIO
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    event = dict(id='mt-1', model=candidate.model, usage=dict(prompt_tokens=32768, completion_tokens=3),
+                 choices=[dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')])
+    raw = ('data: {' + repeated + json.dumps(event)[1:] + '\n\ndata: [DONE]\n').encode()
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: BytesIO(raw))
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    assert (run.go() is not None) == known
+    assert len(run.rows) == (1 if known else 2)
+    for row in run.rows:
+        assert row['error'] and not row['format_ok'] and not row['correct']
+        assert row['cost_cny'] == (0.0229435 if known else reserved)

@@ -5,6 +5,7 @@ check, whether it was correct, whether it was empty, latency (first token and to
 system fingerprint the supplier reported. Nothing is sent over the network unless a real client is passed in, and
 a real client requires a Ledger. An unexpectedly expensive receipt is charged in full and stops the run.
 """
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 import fcntl
@@ -14,6 +15,7 @@ import os
 import time
 import urllib.request
 
+from cj_api.lio_harness.loop import MAX_CALLS_PER_STEP
 from cj_api.translation import SUPPLIER_ID
 from cj_strict_json import reject_duplicates
 from cj_usage.authorization_budget import CNY_SCALE, MODEL_PRICES
@@ -268,23 +270,40 @@ class _InvalidReceipt(ValueError):
     pass
 
 
-def _usage(usage, candidate):
+def _record_usage(usage, candidate, tokens):
+    """Commit independently priced counts before checking ancillary usage details."""
+    if tokens:
+        raise _InvalidReceipt('duplicate or premature usage')
     if type(usage) is not dict:
         raise _InvalidReceipt('missing usage')
     source, output = usage.get('prompt_tokens'), usage.get('completion_tokens')
     if _units(candidate, source, output) is None:
         raise _InvalidReceipt('invalid token counts')
-    # The translation ledger needs the two counts only. Check the total whenever supplied.
-    if 'total_tokens' in usage or candidate.supplier != 'dashscope-mt':
-        total = usage.get('total_tokens')
-        if type(total) is not int or total != source + output:
-            raise _InvalidReceipt('invalid token total')
-    cached = (usage.get('prompt_tokens_details') or {}).get('cached_tokens', usage.get('prompt_cache_hit_tokens', 0))
-    reasoning = (usage.get('completion_tokens_details') or {}).get('reasoning_tokens', 0)
-    if (type(cached) is not int or not 0 <= cached <= source or type(reasoning) is not int
-            or reasoning < 0 or _units(candidate, source, max(output, reasoning)) is None):
+    # Translation is priced from the pair alone. Other models require a matching total.
+    total = usage.get('total_tokens')
+    matches = type(total) is int and total == source + output
+    if candidate.supplier != 'dashscope-mt' and not matches:
+        raise _InvalidReceipt('invalid token total')
+    tokens.update(input_tokens=source, output_tokens=output)
+    if 'total_tokens' in usage and not matches:
+        raise _InvalidReceipt('invalid token total')
+
+    completion = usage.get('completion_tokens_details', {})
+    if type(completion) is not dict:
         raise _InvalidReceipt('invalid token details')
-    return dict(input_tokens=source, output_tokens=output, cached_tokens=cached, reasoning_tokens=reasoning)
+    reasoning = completion.get('reasoning_tokens', 0)
+    if type(reasoning) is not int or reasoning < 0 or _units(candidate, source, max(output, reasoning)) is None:
+        raise _InvalidReceipt('invalid token details')
+    tokens['reasoning_tokens'] = reasoning
+
+    prompt = usage.get('prompt_tokens_details', {})
+    if type(prompt) is not dict:
+        raise _InvalidReceipt('invalid token details')
+    hits = usage.get('prompt_cache_hit_tokens', 0)
+    cached = prompt.get('cached_tokens', hits)
+    if any(type(count) is not int or not 0 <= count <= source for count in (hits, cached)):
+        raise _InvalidReceipt('invalid token details')
+    tokens['cached_tokens'] = cached
 
 
 def _elapsed_ms(started):
@@ -304,6 +323,8 @@ class _Answer:
     first_ms: int | None = None
 
     def append(self, chunk, elapsed_ms):
+        if 'error' in chunk:
+            raise _InvalidReceipt('supplier error or model mismatch')
         if chunk.get('system_fingerprint') is not None:
             if type(chunk['system_fingerprint']) is not str:
                 raise _InvalidReceipt('invalid fingerprint')
@@ -332,7 +353,7 @@ class _Answer:
                 raise _InvalidReceipt('invalid text delta')
             self.parts.append(text)
         fragments = delta.get('tool_calls', [])
-        if type(fragments) is not list:
+        if type(fragments) is not list or len(fragments) > MAX_CALLS_PER_STEP:
             raise _InvalidReceipt('invalid tool fragments')
         if (text or fragments) and self.first_ms is None:
             self.first_ms = elapsed_ms
@@ -340,7 +361,7 @@ class _Answer:
             if type(call) is not dict:
                 raise _InvalidReceipt('invalid tool fragment')
             index = call.get('index')
-            if type(index) is not int or not 0 <= index < 4 or call.get('type', 'function') != 'function':
+            if type(index) is not int or not 0 <= index < MAX_CALLS_PER_STEP or call.get('type', 'function') != 'function':
                 raise _InvalidReceipt('invalid tool index')
             slot = self.calls.setdefault(index, ['', '', ''])
             ident = call.get('id')
@@ -358,6 +379,25 @@ class _Answer:
                 slot[position] += part
 
 
+def _event(data):
+    """A duplicate anywhere rejects the answer. Only unambiguous receipt fields remain usable."""
+    duplicate = False
+    unique = reject_duplicates(_InvalidReceipt, 'duplicate stream field')
+
+    def fields(pairs):
+        nonlocal duplicate
+        try:
+            return unique(pairs)
+        except _InvalidReceipt:
+            duplicate = True
+            counts = Counter(key for key, _ in pairs)
+            # Never let first/last-key wins select a model, identity or charge.
+            return {key: value if counts[key] == 1 else None for key, value in pairs}
+
+    chunk = json.loads(data, object_pairs_hook=fields)
+    return chunk, duplicate
+
+
 def _read_stream(response, candidate, payload, started, tokens):
     receipt = answer_error = None
     answer = _Answer()
@@ -368,14 +408,14 @@ def _read_stream(response, candidate, payload, started, tokens):
             _elapsed_ms(started)
             continue
         data = line[5:].strip()
-        if done:
+        if done and (tokens or data == '[DONE]'):
             raise _InvalidReceipt('data after DONE')
         if data == '[DONE]':
             done = True
             _elapsed_ms(started)
             continue
-        chunk = json.loads(data, object_pairs_hook=reject_duplicates(ValueError, 'duplicate stream field'))
-        if type(chunk) is not dict or chunk.get('model') != candidate.model or 'error' in chunk:
+        chunk, duplicate = _event(data)
+        if type(chunk) is not dict or chunk.get('model') != candidate.model:
             raise _InvalidReceipt('supplier error or model mismatch')
         rid = chunk.get('id')
         if type(rid) is not str or not SUPPLIER_ID.fullmatch(rid) or receipt not in (None, rid):
@@ -383,12 +423,14 @@ def _read_stream(response, candidate, payload, started, tokens):
         receipt = rid
         # Price the first verified receipt independently of this or any earlier answer fragment.
         if chunk.get('usage') is not None:
-            if tokens:
-                raise _InvalidReceipt('duplicate or premature usage')
-            tokens.update(_usage(chunk['usage'], candidate))
+            _record_usage(chunk['usage'], candidate, tokens)
+        if done:
+            raise _InvalidReceipt('data after DONE')
         elapsed_ms = _elapsed_ms(started)
         if answer_error is None:
             try:
+                if duplicate:
+                    raise _InvalidReceipt('duplicate stream field')
                 answer.append(chunk, elapsed_ms)
                 if tokens and answer.finish is None:
                     raise _InvalidReceipt('duplicate or premature usage')

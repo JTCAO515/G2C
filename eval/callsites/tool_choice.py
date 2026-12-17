@@ -30,8 +30,11 @@ from cj_api.lio_harness import testing, tools
 from cj_api.lio_harness.context import DATA_NOTE
 from cj_api.lio_harness.data import City, HistoryTurn, ToolCall, ToolResult, TurnRequest, TurnState
 from cj_api.lio_harness.gate import safety_gate
+from cj_api.lio_harness.loop import MAX_CALLS_PER_STEP
 from cj_api.lio_harness.router import route_intent
 from cj_api.lio_harness.turn import handle_turn
+from cj_run.tool_turn import parse_turn
+from cj_strict_json import compact, reject_duplicates
 
 from .core import Score
 
@@ -109,6 +112,23 @@ def _check_grounding(case, first):
             raise ValueError(f'{name}: first request missing reviewed card {prefix}')
 
 
+def _valid_calls(calls, definitions):
+    # Match the provider's strict JSON and turn contract before the harness checks each tool schema.
+    if not calls:
+        return True
+    if len(calls) > MAX_CALLS_PER_STEP:
+        return False
+    allowed = {tool['function']['name'] for tool in definitions}
+    strict = reject_duplicates(ValueError, 'duplicate_native_argument_field')
+    try:
+        rows = [dict(name=name, arguments=json.loads(raw, object_pairs_hook=strict)) for name, raw in calls]
+        turn = parse_turn(compact(dict(version='MODEL-tool-turn.1', kind='tool', answer=None, calls=rows)), allowed)
+    except (TypeError, ValueError, RecursionError):
+        return False
+    return all(not isinstance(tools.parse(ToolCall('c', call.name, call.arguments.decode())), ToolResult)
+               for call in turn.calls)
+
+
 class ToolChoice:
     name = 'model.tool_turn'
 
@@ -151,10 +171,9 @@ class ToolChoice:
         return extra
 
     def score_reply(self, case, reply):
-        _, permitted = self._first[case['id']]
+        asked, permitted = self._first[case['id']]
         called = [name for name, _ in reply.tool_calls]
-        args_ok = all(name in tools.NAMES and not isinstance(tools.parse(ToolCall('c', name, arguments)), ToolResult)
-                      for name, arguments in reply.tool_calls)
+        args_ok = _valid_calls(reply.tool_calls, asked.tools)
         format_ok = args_ok if called else bool(reply.text.strip())
         if case['expect'] == [NONE]:
             correct = not called
