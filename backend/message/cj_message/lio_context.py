@@ -414,6 +414,7 @@ FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in t
 # A card can confirm an itinerary. "It" needs a whole memory request as context.
 _CARD_PREFIX = r"\s*(?:(?:Got it|OK)[,.!]\s*)?(?:the|your) trip card (?:will |can )?confirm(?:s)? "
 _CARD_END = r"(?:,?\s+so you can (?:check|see|view) it there)?[.!]?\s*"
+_CARD_END_ZH = r"(?:[，,]你可以在那里查看)?[。！!]?\s*"
 _CARD_PREFERENCE = re.compile(
     _CARD_PREFIX +
     r"(?:(?:once|when|that|whether) )?(?:this|that|your|the) (?:preference|preferences)"
@@ -421,10 +422,10 @@ _CARD_PREFERENCE = re.compile(
     r"|\s*I (?:can't|cannot) (?:store|save) preferences(?: myself)?[;,] (?:the app|it) (?:keeps|saves|stores) them "
     r"(?:once|when) (?:the|your) trip card confirms a saved plan(?: or change)?[.!]?\s*"
     r"|\s*(?:好的，)?(?:你的)?行程卡(?:片)?(?:会|将)?(?:确认(?:这条|这个|你的|该)?偏好(?:是否)?(?:已|已经)?(?:保存|存好)"
-    r"|在(?:这条|这个|你的|该)?偏好保存后确认)[。！!]?\s*", re.I)
+    r"|在(?:这条|这个|你的|该)?偏好保存后确认)" + _CARD_END_ZH, re.I)
 _CARD_PRONOUN = re.compile(
     _CARD_PREFIX + r"(?:once|when|that) (?:it|that)(?:'s(?: been)?| is| has been) saved" + _CARD_END +
-    r"|\s*(?:好的，)?(?:你的)?行程卡(?:片)?(?:会|将)?确认(?:这条|它)(?:是否)?(?:已|已经)?保存[。！!]?\s*", re.I)
+    r"|\s*(?:好的，)?(?:你的)?行程卡(?:片)?(?:会|将)?确认(?:这条|它)(?:是否)?(?:已|已经)?保存" + _CARD_END_ZH, re.I)
 
 
 # A quoted passage can span several sentences. Mask only for the new card

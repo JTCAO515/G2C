@@ -9,8 +9,8 @@ import unittest
 from datetime import date
 from types import SimpleNamespace
 
-from cj_api.local_lio_national import intake_prompt
-from test_lio_missing_duration import missing, parse
+from cj_api.local_lio_national import intake_prompt, publication_held
+from test_lio_missing_duration import missing, parse, prior_context
 from test_lio_planning_flow import answer, context, original, run
 
 
@@ -225,8 +225,9 @@ class QuotedDay(unittest.TestCase):
                 ('Plan a trip to Shanghai, starting with a day trip to Suzhou. We arrive tomorrow.', 'a day'),
                 ('Plan a full day in Shanghai. We arrive tomorrow.', 'a full day'),
                 ('帮我规划上海一天。明天抵达。', '一天')):
-            holds = (('先不保存。', '只想听建议，不保存。') if '上海' in text else
-                     (' Do not save it.', ' Just give me ideas, no saving.', ' Don’t save it.'))
+            holds = (('先不保存。', '只想听建议，不保存。', '不要帮我保存。', '先别自动保存。') if '上海' in text else
+                     (' Do not save it.', ' Just give me ideas, no saving.', ' Don’t save it.',
+                      ' Do not automatically save this itinerary.', ' Please don’t immediately save it.'))
             for suffix in holds:
                 for source in (quote, text + suffix):
                     for root in (0, None):
@@ -250,6 +251,84 @@ class QuotedDay(unittest.TestCase):
                     self.assertEqual(state['facts']['start_date']['value'], '2026-11-12')
                     readonly, _, registered, saved = self.dated(text, source, None)
                     self.assertEqual((readonly['authority'], registered, saved), ('none', [], []))
+
+    def test_modified_refusal_is_scoped_to_the_original_instruction(self):
+        for quote, instruction in (
+                ('Translate “Do not automatically save it.” into Chinese.', 'Do not automatically save it.'),
+                ('请翻译「不要帮我保存」。', '不要帮我保存。')):
+            self.assertFalse(publication_held(quote))
+            self.assertTrue(publication_held(quote + ' ' + instruction))
+        self.assertFalse(publication_held('Do not automatically save time.'))
+
+    def pending_trip(self, zh):
+        first = '帮我规划上海行程，明天到。' if zh else 'Plan a trip to Shanghai. I arrive tomorrow.'
+        wire = missing(first, '上海' if zh else 'Shanghai')
+        wire.update(start_date='2026-11-12', field_sources=[
+            dict(field='start_date', source_index=0, quote='明天' if zh else 'tomorrow')])
+        saved, events, lookups, _ = run(wire, first, locale='zh' if zh else 'en')
+        self.assertEqual((saved, lookups), ([], []))
+        previous = prior_context(events)
+        self.assertEqual((previous['status'], previous['authority']), ('needs_details', 'plan'))
+        self.assertEqual(set(previous['facts']), {'city', 'start_date'})
+        return first, previous
+
+    def follow(self, history, previous, text, quote, root, zh, city=None):
+        wire = missing(text, city, index=len(history))
+        wire.update(duration_days=1, planning_request_index=root, question_fields=[], reply='OK.',
+                    field_sources=[dict(field='duration_days', source_index=len(history), quote=quote)])
+        saved, events, lookups, _ = run(wire, text, locale='zh' if zh else 'en', previous=previous,
+                                        turns=tuple(map(original, (*history, text))))
+        return context(events), lookups, [v for k, v in events if k == 'registered'], saved
+
+    def test_a_side_trip_cannot_complete_the_pending_trip_but_a_later_length_can(self):
+        for zh, added, quote, length, day in (
+                (False, 'Add a day trip to Suzhou.', 'a day', 'Just one day.', 'one day'),
+                (True, '想加一个苏州一日游。', '一日', '只玩一天。', '一天'),
+                (False, 'Add a guided day trip to Suzhou.', 'day trip', 'Just one day.', 'one day'),
+                (True, '想加一趟苏州一日游。', '一日', '只玩一天。', '一天'),
+                (False, 'Add a day trip to Suzhou and a day trip to Hangzhou.', 'a day', 'Just one day.', 'one day'),
+                (True, '想加一个苏州一日游和杭州一日游。', '一日游', '只玩一天。', '一天')):
+            first, previous = self.pending_trip(zh)
+            for source in (quote, added):
+                for root in (0, 1, None):
+                    with self.subTest(source=source, root=root):
+                        held, lookups, registered, saved = self.follow((first,), previous, added, source, root, zh)
+                        self.assertEqual((lookups, registered, saved), ([], [], []))
+                        self.assertEqual(held['status'], 'needs_details')
+                        self.assertEqual(held['facts'], previous['facts'])
+                        if root is None:
+                            self.assertEqual(held['authority'], 'none')
+                            self.assertNotIn('authority_source_message_ids', held)
+                        if root == 0:
+                            self.assertEqual(held['authority_source_message_ids'], ['prior-0'])
+                            done, _, registered, saved = self.follow((first, added), held, length, day, 0, zh)
+                            self.assertEqual((len(registered), len(saved)), (1, 1))
+                            self.assertEqual(done['facts']['duration_days']['sources'],
+                                             [dict(message_id='national-message', quote=day)])
+
+    def test_an_added_city_cannot_take_over_the_pending_trip(self):
+        for zh, addition, city in ((True, '想加一个苏州一日游。', '苏州'),
+                                   (False, 'Add a day trip to Suzhou.', 'Suzhou')):
+            first, previous = self.pending_trip(zh)
+            state, lookups, registered, saved = self.follow((first,), previous, addition, addition, 0, zh, city)
+            self.assertEqual((lookups, registered, saved), ([], [], []))
+            self.assertEqual((state['authority'], state['status']), ('none', 'needs_details'))
+            self.assertEqual(state['facts'], previous['facts'])
+
+    def test_real_one_day_correction_with_an_earlier_city_keeps_the_current_source(self):
+        for zh, text, quote in ((False, 'Actually, make it a day trip to Shanghai.', 'a day'),
+                                (True, '改成上海一日游。', '一日')):
+            first, previous = self.pending_trip(zh)
+            for root in (0, None):
+                with self.subTest(text=text, root=root):
+                    result, _, registered, saved = self.follow((first,), previous, text, quote, root, zh)
+                    self.assertEqual(result['facts']['duration_days']['sources'],
+                                     [dict(message_id='national-message', quote=quote)])
+                    if root is None:
+                        self.assertEqual((result['status'], result['authority']), ('plan_preview', 'none'))
+                        self.assertEqual((registered, saved), ([], []))
+                    else:
+                        self.assertEqual((len(registered), len(saved)), (1, 1))
 
     def test_a_day_from_a_prior_budget_is_still_a_rate_on_continue(self):
         earlier = 'Plan a trip to Shanghai on 500 yuan a day.'

@@ -49,6 +49,7 @@ class CardClaim(unittest.TestCase):
     def test_visible_claims_change_without_changing_run_or_trip_evidence(self):
         for locale, request, claim, prefix, neutral in (
                 ('zh', '请记住我喜欢博物馆。', '行程卡会确认它已保存。', '好的，', FOLLOW_THIS_TURN[0]),
+                ('zh', '请记住我喜欢博物馆。', '行程卡会确认它已保存，你可以在那里查看。', '好的，', FOLLOW_THIS_TURN[0]),
                 ('en', 'Please remember that I like museums and history.',
                  "The trip card will confirm once it's saved.", 'Got it, ', FOLLOW_THIS_TURN[1]),
                 ('en', 'Please remember that I like museums and history.',
@@ -90,6 +91,17 @@ class CardClaim(unittest.TestCase):
         card = calendar_card(revision(EXAMPLES['dated']))
         row = _message(item, state('completed', text), trip=card)
         self.assertEqual((row['answer'], row['trip']), (text, card))
+
+    @patch.dict(os.environ, CJ_LIO_SAVE_WORDING='1')
+    def test_chinese_followup_keeps_trip_receipts_negation_and_translated_or_quoted_text(self):
+        claim = '行程卡会确认它已保存，你可以在那里查看。'
+        item = SimpleNamespace(message_id='m', text='请记住我喜欢博物馆。', locale='zh')
+        for text in ('行程卡不会确认它已保存，你可以在那里查看。', '引用「' + claim + '」'):
+            self.assertEqual(_message(item, state('completed', text))['answer'], text)
+        card = calendar_card(revision(EXAMPLES['dated']))
+        self.assertEqual(_message(item, state('completed', claim), trip=card)['answer'], claim)
+        item.text = "Translate: The trip card will confirm once it's saved, so you can check it there."
+        self.assertEqual(_message(item, state('completed', claim))['answer'], claim)
 
     def test_translations_across_languages_are_not_memory_promises(self):
         en = 'The trip card will confirm once this preference is saved.'
