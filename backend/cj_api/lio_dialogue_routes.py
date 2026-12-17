@@ -128,11 +128,11 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     # Failed streams can leave provisional text in the original RUN. Keep
     # those bytes for diagnosis without returning them as a terminal answer.
     # A pronoun could refer to the itinerary even if this poll did not ask for the receipt.
-    question = None
-    if (status == 'completed' and trip is None and receipt is None and state.status == 'completed'
-            and not any(e in (BOUND_EFFECT, EDIT_BOUND_EFFECT) or e.startswith(RECEIPT_EFFECT) for e in state.effects)):
-        question = item.text
-    answer = display_answer(state.text, locale, question=question) if state is not None and status != 'failed' else ''
+    answer = ''
+    if state is not None and status != 'failed':
+        trip_evidence = trip is not None or receipt is not None or any(
+            e in (BOUND_EFFECT, EDIT_BOUND_EFFECT) or e.startswith(RECEIPT_EFFECT) for e in state.effects)
+        answer = display_answer(state.text, locale, question=item.text, trip_evidence=trip_evidence)
     if identity and status == 'completed' and answer is not None:
         introduction = self_description(item.text, locale)
         if introduction is not None:

@@ -11,7 +11,7 @@ from cj_message.lio_plan_needs import BOUND_EFFECT, EDIT_BOUND_EFFECT
 from test_lio_calendar_cards import EXAMPLES, revision
 from test_lio_rich_card import CASES
 from test_lio_rich_receipt import RECEIPTS, state
-from cj_message.lio_context import FOLLOW_THIS_TURN, display_answer
+from cj_message.lio_context import FOLLOW_THIS_TURN, UNSETTLED_VISIBLE_ANSWER, display_answer
 
 
 @patch.dict(os.environ, CJ_LIO_MEMORY_STATUS='on')
@@ -44,6 +44,47 @@ class CardClaim(unittest.TestCase):
                     row = _message(item, result, trip=trip)
                     self.assertEqual(row['answer'], expected)
                     self.assertEqual(row['trip'], trip)
+
+    def test_visible_claims_change_without_changing_run_or_trip_evidence(self):
+        for locale, request, claim, prefix, neutral in (
+                ('zh', '请记住我喜欢博物馆。', '行程卡会确认它已保存。', '好的，', FOLLOW_THIS_TURN[0]),
+                ('en', 'Please remember that I like museums and history.',
+                 "The trip card will confirm once it's saved.", 'Got it, ', FOLLOW_THIS_TURN[1])):
+            item = SimpleNamespace(message_id='m', text=request, locale=locale)
+            for status, effects, visible in (('running', (), 'answering'), ('completed', (), 'completed'),
+                                              ('unknown', (UNSETTLED_VISIBLE_ANSWER,), 'completed')):
+                for text in (claim, prefix + claim[0].lower() + claim[1:]):
+                    with self.subTest(status=status, text=text):
+                        result = state(status, text, *effects)
+                        row = _message(item, result)
+                        self.assertEqual((row['status'], row['answer'], row['trip']), (visible, neutral, None))
+                        self.assertEqual((result.status, result.text, result.effects), (status, text, effects))
+                        with patch.dict(os.environ, CJ_LIO_MEMORY_STATUS='off'):
+                            self.assertEqual(_message(item, result)['answer'], text)
+                        for effect in (BOUND_EFFECT, EDIT_BOUND_EFFECT, RECEIPT_EFFECT + 'synthetic'):
+                            backed = state(status, text, *effects, effect)
+                            self.assertEqual(_message(item, backed)['answer'], text)
+            for status in ('unknown', 'failed'):
+                row = _message(item, state(status, claim))
+                self.assertEqual((row['status'], row['answer']), ('failed', ''))
+
+    def test_translations_across_languages_are_not_memory_promises(self):
+        en = 'The trip card will confirm once this preference is saved.'
+        zh = '行程卡会确认这条偏好是否已保存。'
+        for locale, question, translated in (
+                ('en', 'Translate into Chinese: ' + en, zh),
+                ('zh', '请把「' + zh + '」翻译成英文。', en),
+                ('en', 'How do you say "' + zh + '" in English?', en),
+                ('zh', '把这句翻成中文：' + en, zh)):
+            item = SimpleNamespace(message_id='m', text=question, locale=locale)
+            for status, effects in (('running', ()), ('completed', ()), ('unknown', (UNSETTLED_VISIBLE_ANSWER,))):
+                with self.subTest(question=question, status=status):
+                    self.assertEqual(_message(item, state(status, translated, *effects))['answer'], translated)
+            self.assertIsNone(display_answer(translated + ' run_id', locale, question=question))
+        self.assertEqual(display_answer(zh, 'zh', question='我喜欢翻译小说。'), FOLLOW_THIS_TURN[0])
+        self.assertEqual(display_answer(en, 'en', question='Can you translate a menu?'), FOLLOW_THIS_TURN[1])
+        self.assertEqual(display_answer(zh, 'zh', question='Translate the title on my trip card.'), FOLLOW_THIS_TURN[0])
+        self.assertEqual(display_answer(en, 'en', question='翻译行程卡上的地名。'), FOLLOW_THIS_TURN[1])
 
     def test_questions_negation_and_itinerary_confirmation_are_unchanged(self):
         for locale, text in (

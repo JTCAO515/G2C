@@ -177,23 +177,34 @@ def readonly_plan_requested(text,city):
 # #3325: a verbatim day quote can still be a unit or just one outing.
 # Require a local cue. In particular, a day trip can itself be the requested plan.
 _NON_DURATION_DAY=re.compile(
-    r'\b(?:yuan|rmb|cny|dollars?|meals?|times?|stops?|visits?|once|twice)\s+(?:a|per|each)\s+day\b'
-    r'|[¥￥$]\s*\d+(?:\.\d+)?\s+(?:a|per|each)\s+day\b'
-    r'|\b(?:including|include|with)\s+(?:a|one)\s+day[ -]trip\b'
+    r'\b(?:yuan|rmb|cny|usd|dollars?|meals?|times?|stops?|visits?|once|twice)\s+(?:a|per|each)\s+day\b'
+    r'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*\s+(?:a|per|each)\s+day\b'
+    r'|\b(?:including|include|with)\s+(?:a|one|1)[ -](?:(?:full|whole)[ -])?day[ -]trip\b'
     r'|其中(?:的)?\s*(?:一|1)天'
     r'|(?:包含|包括|加上)[^，。！？,!?\n]{0,12}?(?:一|1)[日天]游'
-    r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*[¥￥$]?\s*[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
+    r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*(?:吃|用餐|花|预算|[¥￥$])?\s*'
+    r'[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
     r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
 _DAY_WORD=re.compile(r'\bday\b|[天日]',re.I)
+# This is only evidence for retaining an existing one-day quote alongside a
+# rate or excursion. A date, weekday or ordinal cannot stand in for a length.
+_ONE_DAY_LENGTH=re.compile(
+    r'\b(?:plan|organize|create|spend|stay|have|for|with)\s+(?:(?:me|us|just|only)\s+)?'
+    r'(?P<en>(?:a|one|1)[ -](?:(?:full|whole|single)[ -])?day)\b'
+    r'(?=[ -](?:trip|tour|itinerary|visit|in|to|on|with|for)\b|\s*(?:[,.!?;]|$))'
+    r'|(?<![第每前后哪周零一二两三四五六七八九十百千万\d])(?P<zh>(?:一|1)(?:整?天|日))'
+    r'(?=游|时间|的?(?:行程|旅行|路线)|(?<=天)\s*(?:[，。！？,.;!?；]|$))',re.I)
 
 
 def _unit_or_outing(text,quote):
     # Locators have no character offsets. Keep a repeated quote if it can also
     # refer to a real length ("plan a day in Shanghai on 500 yuan a day").
     if not _DAY_WORD.search(quote):return False
-    remaining=_NON_DURATION_DAY.sub(lambda match:' '*len(match[0]),text)
-    return all(not _DAY_WORD.search(remaining[match.start():match.end()])
-               for match in re.finditer(re.escape(quote),text))
+    remaining,count=_NON_DURATION_DAY.subn(lambda match:' '*len(match[0]),text)
+    if not count:return False
+    lengths=[match.span(match.lastgroup)for match in _ONE_DAY_LENGTH.finditer(remaining)]
+    return not any(start<source.end() and source.start()<end
+                   for source in re.finditer(re.escape(quote),text) for start,end in lengths)
 
 
 def intake_prompt(locale,turns,*,discussion_only=False,scene=None):

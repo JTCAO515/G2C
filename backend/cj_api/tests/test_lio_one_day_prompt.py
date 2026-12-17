@@ -65,7 +65,14 @@ class QuotedDay(unittest.TestCase):
                 ('帮我规划上海行程，预算一天五百元。', '一天'),
                 ('帮我规划上海行程，一天两顿饭。', '一天'),
                 ('帮我规划上海行程，其中一天去苏州。', '一天'),
-                ('帮我规划上海行程，包括苏州一日游。', '一日')):
+                ('帮我规划上海行程，包括苏州一日游。', '一日'),
+                ('帮我规划上海行程，明天出发，预算一天五百元。', '一天'),
+                ('帮我规划上海行程，星期日出发，一天吃两顿饭。', '一天'),
+                ('帮我规划上海行程，一天吃两顿饭。', '一天'),
+                ('帮我规划上海行程，有一天想去苏州，预算一天五百元。', '一天'),
+                ('Plan a trip to Shanghai on USD 100 a day.', 'a day'),
+                ('Plan a trip to Shanghai on a day in March, USD 100 a day.', 'a day'),
+                ('Plan a trip to Shanghai including a full day trip to Suzhou.', 'a full day')):
             for source in (quote, text):
                 for root in (0, None):
                     with self.subTest(text=text, source=source, root=root):
@@ -73,6 +80,23 @@ class QuotedDay(unittest.TestCase):
                         self.assertEqual((state['status'], lookups), ('needs_details', []))
                         self.assertNotIn('duration_days', state['facts'])
                         self.assertIn('几天' if '上海' in text else 'days', reply)
+                        if root is None:
+                            self.assertEqual(state['authority'], 'none')
+
+    def test_explicit_length_survives_a_second_day_reference_in_either_projection(self):
+        for text, quote in (
+                ('Plan a trip to Shanghai for a day on USD 100 a day.', 'a day'),
+                ('Plan a full day trip to Shanghai on USD 100 a day.', 'a full day'),
+                ('帮我安排上海一日游，一天吃两顿饭。', '一日'),
+                ('帮我规划上海一天，明天出发，预算一天五百元。', '一天')):
+            for source in (quote, text):
+                for root in (0, None):
+                    with self.subTest(text=text, source=source, root=root):
+                        state, reply, _ = self.ask(text, source, root=root)
+                        self.assertEqual(state['status'], 'plan_preview')
+                        self.assertEqual(state['facts']['duration_days'],
+                                         dict(value=1, sources=[dict(message_id='national-message', quote=source)]))
+                        self.assertIn('外滩' if '上海' in text else 'The Bund', reply)
                         if root is None:
                             self.assertEqual(state['authority'], 'none')
 
