@@ -1,7 +1,7 @@
 """Call point 18, text only (#2650, from #1763): the translation plugin's text call.
 
 The qwen-mt-flash request is the product's (cj_api.translation: one user message, translation_options with the
-product's language names, max_tokens 2048). General-model candidates (text output) get a one-line instruction instead,
+product's language names, max_tokens 2048), except that the runner streams it and the product does not. General-model candidates (text output) get a one-line instruction instead,
 since they take no translation_options. `format_ok`: the output is in the target script and is not the source echoed
 back. `correct`: additionally every `must` group has one of its alternatives in the output (case-insensitive) and no
 `never` string appears: numbers, names, negations and allergens, the things that hurt a traveler when lost. It is a

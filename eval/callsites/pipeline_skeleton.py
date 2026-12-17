@@ -1,8 +1,10 @@
 """Call point 9, first half (#2650, from #1763): the trip pipeline's skeleton call.
 
-System prompt, payload (`skeleton_data`), the strict json_schema and the validator are imported from production.
-The one approximation: production prepends the conversation through `host._input`; here the request is the traveler's
-one sentence followed by the same data object. `format_ok`: the output validates as the production `Skeleton` schema.
+System prompt, payload (`skeleton_data`), the strict json_schema, the output limit and the validator are imported from
+production. Three differences from the production request: production prepends the conversation through `host._input`,
+here it is the traveler's one sentence followed by the same data object; the schema is also appended to the system
+prompt for every candidate, the strict one included, because json_object candidates get no server-side schema; and the
+sentences cj_agent.provider appends to a system prompt are not added. `format_ok`: the output validates as the production `Skeleton` schema.
 `correct`: production's `parse_skeleton` accepts it (every day once, code-selected sight counts and meal periods,
 distinct stops). Whether the named venues exist is not checked: that is the map lookup's job and needs Gaode.
 The wording call (second half of row 9) is not covered. Nothing is sent without --real.
@@ -12,6 +14,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from cj_agent.provider import M4_REAL_OUTPUT_TOKENS
 from cj_api.lio_pipeline_model import SKELETON_SYSTEM, skeleton_data
 from cj_api.lio_pipeline_skeleton import CapacityExceeded, SkeletonUnavailable, parse_skeleton, recipes
 from cj_message.lio_exploration_schema import response_format
@@ -21,7 +24,7 @@ from cj_needs.domain import InvalidInput, decode
 from .core import Score
 
 CASES = Path(__file__).with_name('pipeline_skeleton_cases.v1.json')
-MAX_TOKENS = 1024   # cj_agent.provider: a structured exploration call gets config.max_output_tokens
+MAX_TOKENS = M4_REAL_OUTPUT_TOKENS   # a structured exploration call gets the whole real-output limit
 
 
 def expected(case):

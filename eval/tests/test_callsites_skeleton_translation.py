@@ -52,6 +52,12 @@ def test_skeleton_candidates_send_the_output_mode_they_name():
         core.parse_candidate('deepseek:off:json_schema')
 
 
+def test_skeleton_output_limit_is_productions():
+    from cj_agent.provider import M4_REAL_OUTPUT_TOKENS
+    adapter = PipelineSkeleton()
+    assert adapter.request(adapter.cases()[0])['max_tokens'] == M4_REAL_OUTPUT_TOKENS
+
+
 def test_mt_request_is_the_products():
     adapter = TranslationText()
     case = next(c for c in adapter.cases() if c['source'] == 'en')
