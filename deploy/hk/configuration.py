@@ -143,6 +143,10 @@ LIO_SWITCHES=frozenset({
     # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
     # without it nothing is taken). Registered only: absent stays off.
     'CJ_LIO_MEMORY_COMMANDS',
+    # #2667 R-1c: "stop using" and "change" a saved preference done for real from chat (cj_api.lio_memory_chat_actions;
+    # worker only; only 'off' or 'on', anything else is off and one audit line; needs CJ_LIO_MEMORY_COMMANDS=on).
+    # Registered only: absent stays off.
+    'CJ_LIO_MEMORY_CHAT_ACTIONS',
     # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
     # '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_CONSULT_CITY',
