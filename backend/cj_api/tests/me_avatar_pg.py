@@ -113,6 +113,32 @@ def main(config, conninfo):
     assert count('cj_message_scope', alice) == 0 and count('cj_traveler_profile', alice) == 0
     print('PASS never picked: null; a read or a removal creates no row')
 
+    # A profile with any content still needs a time, even if it also has an avatar.
+    constraint = 'cj_traveler_profile_content_time_check'
+    consent = dict(consented_at='2026-01-01T00:00:00+00:00', consent_text_version='fixture.1')
+    with database.connect(alice) as conn:
+        conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s)', (alice,))
+        for name, birth, help_with, needs, other in (
+            ('River', None, [], {}, None),
+            (None, '1990-05', [], {}, None),
+            (None, None, ['translate'], {}, None),
+            (None, None, [], {'vegetarian': consent}, None),
+            (None, None, [], {'other': consent}, 'Quiet room'),
+        ):
+            try:
+                with conn.transaction():
+                    conn.execute("INSERT INTO cj_traveler_profile(scope,avatar_id,preferred_name,birth_year_month,"
+                                 "help_with,needs,needs_other,updated_at) VALUES(%s,'koi',%s,%s,%s,%s::jsonb,%s,NULL)",
+                                 (alice, name, birth, help_with, json.dumps(needs), other))
+            except psycopg.errors.CheckViolation as error:
+                assert error.diag.constraint_name == constraint
+            else:
+                raise AssertionError('profile content without a timestamp was accepted')
+        assert conn.execute("INSERT INTO cj_traveler_profile(scope,preferred_name) VALUES(%s,'River') "
+                            "RETURNING updated_at", (alice,)).fetchone()[0] is not None
+        conn.rollback()
+    print('PASS nonempty profile requires a time; legacy inserts still get the default')
+
     empty = read_profile()
     assert empty['updated_at'] is None
     for value in ('panda', 'monkey', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'dragon',
@@ -180,6 +206,7 @@ def main(config, conninfo):
         bind()
         assert conn.execute('SELECT avatar_id FROM cj_traveler_profile').fetchall() == [('koi',)]
         assert conn.execute("UPDATE cj_traveler_profile SET avatar_id='panda' WHERE scope=%s", (bob,)).rowcount == 0
+        expect(lambda: conn.execute('UPDATE cj_traveler_profile SET updated_at=NULL WHERE scope=%s', (alice,)), '23514')
         for bad in ('phoenix', '', 'KOI'):
             bind()
             expect(lambda: conn.execute('UPDATE cj_traveler_profile SET avatar_id=%s WHERE scope=%s', (bad, alice)), '23514')
@@ -223,11 +250,19 @@ def main(config, conninfo):
             expect(lambda: conn.execute(down), 'P0001')
             conn.rollback()
     with owner() as conn:
+        columns = 'SELECT preferred_name,updated_at FROM cj_traveler_profile WHERE scope=%s'
+        check = "SELECT convalidated FROM pg_constraint WHERE conrelid='public.cj_traveler_profile'::regclass AND conname=%s"
+        before = conn.execute(columns, (alice,)).fetchone()
+        assert conn.execute(check, (constraint,)).fetchone() == (True,)
         conn.execute(down)
+        assert conn.execute(check, (constraint,)).fetchone() is None
+        assert conn.execute(columns, (alice,)).fetchone() == before
         assert time_column(conn) == ('NO', 'clock_timestamp()')
         assert conn.execute("SELECT count(*) FROM information_schema.columns WHERE table_name='cj_traveler_profile' "
                             "AND column_name='avatar_id'").fetchone()[0] == 0
         conn.execute((DIR / '0075_traveler_avatar.sql').read_text())
+        assert conn.execute(check, (constraint,)).fetchone() == (True,)
+        assert conn.execute(columns, (alice,)).fetchone() == before
         assert time_column(conn) == ('YES', 'clock_timestamp()')
         assert conn.execute("SELECT has_column_privilege('cj_m1_runtime','public.cj_traveler_profile','avatar_id','UPDATE')").fetchone()[0]
         conn.rollback()

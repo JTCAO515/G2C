@@ -13,4 +13,5 @@ DO $$ BEGIN
 END $$;
 ALTER TABLE public.cj_traveler_profile
  ALTER COLUMN updated_at SET NOT NULL,
+ DROP CONSTRAINT cj_traveler_profile_content_time_check,
  DROP COLUMN avatar_id;
