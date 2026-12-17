@@ -156,7 +156,8 @@
     { "setting": "G2C_ME_UNDERSTANDING_ENABLED", "plist": "G2CMeUnderstandingEnabled" },
     { "setting": "G2C_ONBOARDING_PROFILE_ENABLED", "plist": "G2COnboardingProfileEnabled" },
     { "setting": "G2C_REMINDER_CHAT_CARDS_ENABLED", "plist": "G2CReminderChatCardsEnabled" },
-    { "setting": "G2C_REMINDER_MUTED_HEADER_ENABLED", "plist": "G2CReminderMutedHeaderEnabled" }
+    { "setting": "G2C_REMINDER_MUTED_HEADER_ENABLED", "plist": "G2CReminderMutedHeaderEnabled" },
+    { "setting": "G2C_ME_LIO_VIEW_ENABLED", "plist": "G2CMeLioViewEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
