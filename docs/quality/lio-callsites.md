@@ -174,6 +174,8 @@
   - 两种“对”：一是摘出的槽位集合与标注相同；二是只算能过生产第二道关 `supported_preference` 的条目，槽位集合仍与标注相同。第二种才等于“生产会写成候选”。
   - 剔除的题：生产本地规则能直接认出的题不会送到模型，适配器会剔除。
   - 题目在 `memory_extract_cases.v1.json`。主组正例已由 R 线核对（本地规则认不出、能过第二道关）。
+- `pipeline_skeleton`（第 9 行的骨架一半，#2650）：提示词、`skeleton_data`、strict schema、`parse_skeleton` 都从生产导入；会话前文用一句旅客原话代替。格式：能过生产 `Skeleton` schema；对：`parse_skeleton` 接受。不查地点是否真实存在。候选可写 `dashscope:off:json_schema`（生产现用的 strict）。40 题在 `pipeline_skeleton_cases.v1.json`。推荐理由措辞那一次调用未覆盖。
+- `translation_text`（第 18 行的文本一项，#2650）：`dashscope-mt:off:text` 按产品的 `translation_options` 调 `qwen-mt-flash`，通用模型候选改用一句翻译指令。格式：输出是目标语言且不是原样回显；对：数字、名称、否定、过敏原等 `must` 词都在。只是下限，不评流畅度；语音、图片、朗读未覆盖。40 题在 `translation_text_cases.v1.json`。
 - `route`：路由接上模型调用后再加。
 - `tool_choice`（`model.tool_turn`，新链路第一步，F-3 #2735）：
   - 输入：生产的新链路 `handle_turn` 在内存端口上跑一轮，取它发给模型的第一个请求（路由、上下文组装都是生产代码），系统提示词再加 provider 在流式工具轮追加的几句（测试核对 provider 源码），工具表是 `lio_harness.tools.TOOLS`，tool_choice auto。不调模型的题（固定回答、程序、旧链路）会被剔除。

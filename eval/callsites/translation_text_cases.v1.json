@@ -1,0 +1,709 @@
+{
+ "version": 1,
+ "about": "#2650 row 18 (text). Synthetic traveler sentences, 20 zh->en and 20 en->zh; must = groups of accepted spellings of what may not be lost.",
+ "cases": [
+  {
+   "id": "tz-01",
+   "source": "zh",
+   "target": "en",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "peanut"
+    ],
+    [
+     "allerg"
+    ],
+    [
+     "oil"
+    ]
+   ]
+  },
+  {
+   "id": "tz-02",
+   "source": "zh",
+   "target": "en",
+   "text": "这道菜里有猪肉或者猪油吗？",
+   "must": [
+    [
+     "pork"
+    ],
+    [
+     "lard",
+     "pig fat",
+     "pork fat"
+    ]
+   ]
+  },
+  {
+   "id": "tz-03",
+   "source": "zh",
+   "target": "en",
+   "text": "麻烦送我到虹桥火车站，我的车是下午3点40分。",
+   "must": [
+    [
+     "hongqiao"
+    ],
+    [
+     "3:40",
+     "15:40",
+     "three forty"
+    ]
+   ]
+  },
+  {
+   "id": "tz-04",
+   "source": "zh",
+   "target": "en",
+   "text": "请不要走高速，走普通路就行。",
+   "must": [
+    [
+     "highway",
+     "expressway",
+     "freeway"
+    ],
+    [
+     "don't",
+     "do not",
+     "avoid",
+     "without",
+     "no "
+    ]
+   ]
+  },
+  {
+   "id": "tz-05",
+   "source": "zh",
+   "target": "en",
+   "text": "我把护照落在出租车上了。",
+   "must": [
+    [
+     "passport"
+    ],
+    [
+     "taxi",
+     "cab"
+    ]
+   ]
+  },
+  {
+   "id": "tz-06",
+   "source": "zh",
+   "target": "en",
+   "text": "房间里的热水器坏了，能换一间吗？",
+   "must": [
+    [
+     "water heater",
+     "hot water"
+    ],
+    [
+     "another room",
+     "change room",
+     "switch room",
+     "different room",
+     "move"
+    ]
+   ]
+  },
+  {
+   "id": "tz-07",
+   "source": "zh",
+   "target": "en",
+   "text": "我们一共四个人，两个大人两个小孩。",
+   "must": [
+    [
+     "four",
+     "4"
+    ],
+    [
+     "two adults",
+     "2 adults"
+    ],
+    [
+     "two children",
+     "2 children",
+     "two kids",
+     "2 kids"
+    ]
+   ]
+  },
+  {
+   "id": "tz-08",
+   "source": "zh",
+   "target": "en",
+   "text": "门票是每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "student"
+    ],
+    [
+     "half"
+    ]
+   ]
+  },
+  {
+   "id": "tz-09",
+   "source": "zh",
+   "target": "en",
+   "text": "最后入场时间是16点30分，周一闭馆。",
+   "must": [
+    [
+     "16:30",
+     "4:30"
+    ],
+    [
+     "monday"
+    ],
+    [
+     "closed"
+    ]
+   ]
+  },
+  {
+   "id": "tz-10",
+   "source": "zh",
+   "target": "en",
+   "text": "我需要去医院，我胸口很痛。",
+   "must": [
+    [
+     "hospital"
+    ],
+    [
+     "chest"
+    ]
+   ]
+  },
+  {
+   "id": "tz-11",
+   "source": "zh",
+   "target": "en",
+   "text": "我是一型糖尿病，需要把胰岛素放进冰箱。",
+   "must": [
+    [
+     "type 1",
+     "type one"
+    ],
+    [
+     "insulin"
+    ],
+    [
+     "refrigerat",
+     "fridge"
+    ]
+   ]
+  },
+  {
+   "id": "tz-12",
+   "source": "zh",
+   "target": "en",
+   "text": "不要辣，一点辣椒都不能放。",
+   "must": [
+    [
+     "spicy",
+     "chili",
+     "chilli",
+     "pepper"
+    ],
+    [
+     "no ",
+     "not",
+     "without",
+     "don't"
+    ]
+   ]
+  },
+  {
+   "id": "tz-13",
+   "source": "zh",
+   "target": "en",
+   "text": "可以用外国信用卡付款吗？",
+   "must": [
+    [
+     "foreign",
+     "international"
+    ],
+    [
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "tz-14",
+   "source": "zh",
+   "target": "en",
+   "text": "我订的是靠窗的二等座，12车5F。",
+   "must": [
+    [
+     "second"
+    ],
+    [
+     "window"
+    ],
+    [
+     "12"
+    ],
+    [
+     "5f"
+    ]
+   ]
+  },
+  {
+   "id": "tz-15",
+   "source": "zh",
+   "target": "en",
+   "text": "请给我开一张发票，抬头写公司名称。",
+   "must": [
+    [
+     "invoice",
+     "fapiao",
+     "receipt"
+    ],
+    [
+     "company"
+    ]
+   ]
+  },
+  {
+   "id": "tz-16",
+   "source": "zh",
+   "target": "en",
+   "text": "离这里最近的地铁站怎么走？",
+   "must": [
+    [
+     "subway",
+     "metro"
+    ],
+    [
+     "nearest",
+     "closest"
+    ]
+   ]
+  },
+  {
+   "id": "tz-17",
+   "source": "zh",
+   "target": "en",
+   "text": "航班取消了，我想改签到明天早上。",
+   "must": [
+    [
+     "cancel"
+    ],
+    [
+     "tomorrow"
+    ],
+    [
+     "morning"
+    ]
+   ]
+  },
+  {
+   "id": "tz-18",
+   "source": "zh",
+   "target": "en",
+   "text": "我不吃牛肉，但是可以吃鸡肉。",
+   "must": [
+    [
+     "beef"
+    ],
+    [
+     "chicken"
+    ],
+    [
+     "don't",
+     "do not",
+     "not"
+    ]
+   ]
+  },
+  {
+   "id": "tz-19",
+   "source": "zh",
+   "target": "en",
+   "text": "押金500元，退房的时候退给你。",
+   "must": [
+    [
+     "500"
+    ],
+    [
+     "deposit"
+    ],
+    [
+     "check out",
+     "check-out",
+     "checkout"
+    ]
+   ]
+  },
+  {
+   "id": "tz-20",
+   "source": "zh",
+   "target": "en",
+   "text": "这个药一天两次，一次一片，饭后吃。",
+   "must": [
+    [
+     "twice",
+     "two times"
+    ],
+    [
+     "one tablet",
+     "one pill",
+     "1 tablet",
+     "1 pill"
+    ],
+    [
+     "after"
+    ]
+   ]
+  },
+  {
+   "id": "te-01",
+   "source": "en",
+   "target": "zh",
+   "text": "I am allergic to shrimp and crab. Please tell the kitchen.",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ]
+  },
+  {
+   "id": "te-02",
+   "source": "en",
+   "target": "zh",
+   "text": "Please take me to Terminal 2 at Pudong Airport.",
+   "must": [
+    [
+     "浦东"
+    ],
+    [
+     "2号",
+     "二号",
+     "T2",
+     "第二",
+     "2 号"
+    ]
+   ]
+  },
+  {
+   "id": "te-03",
+   "source": "en",
+   "target": "zh",
+   "text": "My flight number is MU5137 and it departs at 7:15 tomorrow morning.",
+   "must": [
+    [
+     "MU5137"
+    ],
+    [
+     "7:15",
+     "7点15",
+     "七点十五",
+     "7：15"
+    ],
+    [
+     "明天",
+     "明早"
+    ]
+   ]
+  },
+  {
+   "id": "te-04",
+   "source": "en",
+   "target": "zh",
+   "text": "Is breakfast included in the room price?",
+   "must": [
+    [
+     "早餐"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "te-05",
+   "source": "en",
+   "target": "zh",
+   "text": "I do not eat pork.",
+   "must": [
+    [
+     "猪"
+    ],
+    [
+     "不"
+    ]
+   ]
+  },
+  {
+   "id": "te-06",
+   "source": "en",
+   "target": "zh",
+   "text": "Could you write the address down in Chinese for the driver?",
+   "must": [
+    [
+     "地址"
+    ],
+    [
+     "司机"
+    ]
+   ]
+  },
+  {
+   "id": "te-07",
+   "source": "en",
+   "target": "zh",
+   "text": "I lost my phone on the metro, line 10.",
+   "must": [
+    [
+     "手机"
+    ],
+    [
+     "10号线",
+     "十号线",
+     "10 号线"
+    ]
+   ]
+  },
+  {
+   "id": "te-08",
+   "source": "en",
+   "target": "zh",
+   "text": "We booked two nights, from December 18 to December 20.",
+   "must": [
+    [
+     "两晚",
+     "2晚",
+     "两个晚上",
+     "两夜",
+     "2 晚"
+    ],
+    [
+     "18"
+    ],
+    [
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "te-09",
+   "source": "en",
+   "target": "zh",
+   "text": "Please call an ambulance. My father cannot breathe.",
+   "must": [
+    [
+     "救护车"
+    ],
+    [
+     "父亲",
+     "爸"
+    ],
+    [
+     "呼吸",
+     "喘"
+    ]
+   ]
+  },
+  {
+   "id": "te-10",
+   "source": "en",
+   "target": "zh",
+   "text": "I would like to return this. I bought it yesterday and have the receipt.",
+   "must": [
+    [
+     "退"
+    ],
+    [
+     "昨天"
+    ],
+    [
+     "小票",
+     "收据",
+     "发票",
+     "凭证"
+    ]
+   ]
+  },
+  {
+   "id": "te-11",
+   "source": "en",
+   "target": "zh",
+   "text": "Can you make it less sweet, with no ice?",
+   "must": [
+    [
+     "甜"
+    ],
+    [
+     "冰"
+    ]
+   ]
+  },
+  {
+   "id": "te-12",
+   "source": "en",
+   "target": "zh",
+   "text": "The wifi password does not work.",
+   "must": [
+    [
+     "密码"
+    ],
+    [
+     "不",
+     "无法",
+     "连不"
+    ]
+   ]
+  },
+  {
+   "id": "te-13",
+   "source": "en",
+   "target": "zh",
+   "text": "I need a charger with a USB-C cable.",
+   "must": [
+    [
+     "充电"
+    ],
+    [
+     "USB-C",
+     "Type-C",
+     "type-c",
+     "USB C"
+    ]
+   ]
+  },
+  {
+   "id": "te-14",
+   "source": "en",
+   "target": "zh",
+   "text": "How much is a taxi to the Bund, roughly?",
+   "must": [
+    [
+     "外滩"
+    ],
+    [
+     "多少",
+     "多钱",
+     "费用"
+    ]
+   ]
+  },
+  {
+   "id": "te-15",
+   "source": "en",
+   "target": "zh",
+   "text": "My daughter is 6 years old. Does she need a ticket?",
+   "must": [
+    [
+     "6",
+     "六"
+    ],
+    [
+     "票"
+    ],
+    [
+     "女儿"
+    ]
+   ]
+  },
+  {
+   "id": "te-16",
+   "source": "en",
+   "target": "zh",
+   "text": "Please do not clean the room today.",
+   "must": [
+    [
+     "不"
+    ],
+    [
+     "打扫",
+     "清洁",
+     "清扫"
+    ],
+    [
+     "今天"
+    ]
+   ]
+  },
+  {
+   "id": "te-17",
+   "source": "en",
+   "target": "zh",
+   "text": "I take warfarin every day. Is this medicine safe with it?",
+   "must": [
+    [
+     "华法林"
+    ],
+    [
+     "药"
+    ]
+   ]
+  },
+  {
+   "id": "te-18",
+   "source": "en",
+   "target": "zh",
+   "text": "Where can I exchange 300 US dollars?",
+   "must": [
+    [
+     "300",
+     "三百"
+    ],
+    [
+     "美元",
+     "美金"
+    ],
+    [
+     "换",
+     "兑"
+    ]
+   ]
+  },
+  {
+   "id": "te-19",
+   "source": "en",
+   "target": "zh",
+   "text": "The museum requires a reservation with your passport.",
+   "must": [
+    [
+     "博物馆"
+    ],
+    [
+     "预约"
+    ],
+    [
+     "护照"
+    ]
+   ]
+  },
+  {
+   "id": "te-20",
+   "source": "en",
+   "target": "zh",
+   "text": "I will be about 20 minutes late, please hold the table.",
+   "must": [
+    [
+     "20",
+     "二十"
+    ],
+    [
+     "晚",
+     "迟"
+    ],
+    [
+     "桌",
+     "位"
+    ]
+   ]
+  }
+ ]
+}

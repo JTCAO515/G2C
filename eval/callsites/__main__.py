@@ -21,11 +21,13 @@ from eval.dashscope_budget import DashScopeDay
 from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize,
                    worst_cost_cny)
 from .memory_extract import MemoryExtract
+from .pipeline_skeleton import PipelineSkeleton
 from .reminder_text import ReminderText
+from .translation_text import TranslationText
 from .tool_choice import ToolChoice, grounded_report
 
 # --real 用的密钥必须是评测那两把（指纹登记在 eval.multiturn.judge）：现网密钥不许拿来跑评测。
-KEY_ITEMS = {'dashscope': 'g2c-dashscope-eval', 'deepseek': 'g2c-deepseek'}
+KEY_ITEMS = {'dashscope': 'g2c-dashscope-eval', 'dashscope-mt': 'g2c-dashscope-eval', 'deepseek': 'g2c-deepseek'}
 
 
 def check_keys(candidates, environ):
@@ -38,7 +40,7 @@ def check_keys(candidates, environ):
             raise SystemExit(f'{variable} 不是评测密钥 {item}（指纹不一致或没设置），停止评测（不打印密钥）')
 
 
-ADAPTERS = {'memory_extract': MemoryExtract, 'reminder_text': ReminderText, 'tool_choice': ToolChoice}
+ADAPTERS = {'memory_extract': MemoryExtract, 'reminder_text': ReminderText, 'tool_choice': ToolChoice, 'pipeline_skeleton': PipelineSkeleton, 'translation_text': TranslationText}
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -67,7 +69,7 @@ def main(argv=None):
     print(f'{args.callsite}: {len(cases)} cases x {len(candidates)} candidates x {args.repeats} = '
           f'{len(cases) * len(candidates) * args.repeats} calls; worst case {worst:.2f} CNY', file=sys.stderr)
     if args.real:
-        if any(c.supplier == 'dashscope' for c in candidates):
+        if any(c.supplier.startswith('dashscope') for c in candidates):
             DashScopeDay().check()  # 读 key、打开 --out 之前就停
         check_keys(candidates, os.environ)
         client, ledger = HttpClient(), Ledger(args.max_cost_cny, path=args.ledger)

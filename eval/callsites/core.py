@@ -22,7 +22,11 @@ SUPPLIERS = {
     # name: (base url, model id, region, environment variable holding the key)
     'dashscope': (DASHSCOPE_BASE, 'qwen3.8-flash', 'cn-beijing', 'CJ_MODEL_API_KEY'),
     'deepseek': (DEEPSEEK_BASE, 'deepseek-flash', 'cn-mainland', 'CJ_DEEPSEEK_API_KEY'),
+    'dashscope-mt': (DASHSCOPE_BASE, 'qwen-mt-flash', 'cn-beijing', 'CJ_MODEL_API_KEY'),
 }
+# Models the Lio ledger prices elsewhere. qwen-mt-flash: cj_usage.translation_budget.translation_price charges
+# 7 per input token and 19.5 per output token in the same 1e-7 CNY unit; a test compares the two.
+EXTRA_PRICES = {('qwen-mt-flash', 'cn-beijing', DASHSCOPE_BASE): (7, 19.5)}
 THINKING = ('off', 'low', 'high', 'max')
 # Same headroom the product gives thinking on top of the visible answer (cj_agent.provider).
 REASONING_TOKENS = {'off': 0, 'low': 4096, 'high': 4096, 'max': 8192}
@@ -34,12 +38,17 @@ class Candidate:
     name: str
     supplier: str
     thinking: str = 'off'
-    output: str = 'json_object'          # json_object | text
+    output: str = 'json_object'          # json_object | text | json_schema
 
     def __post_init__(self):
-        if self.supplier not in SUPPLIERS or self.thinking not in THINKING or self.output not in ('json_object', 'text'):
+        if (self.supplier not in SUPPLIERS or self.thinking not in THINKING
+                or self.output not in ('json_object', 'text', 'json_schema')):
             raise ValueError(f'unknown candidate {self}')
-        if self.supplier == 'dashscope' and self.thinking != 'off':
+        if self.output == 'json_schema' and self.supplier != 'dashscope':
+            raise ValueError('json_schema strict output is only supported on dashscope')
+        if self.supplier == 'dashscope-mt' and self.output != 'text':
+            raise ValueError('qwen-mt-flash returns plain text only')
+        if self.supplier.startswith('dashscope') and self.thinking != 'off':
             # No thinking budget is sent, so low/high/max would be the same request: only off is compared.
             raise ValueError('dashscope candidates are compared with thinking off only')
 
@@ -50,7 +59,8 @@ class Candidate:
     def price(self):
         """(input, output) in 1e-7 CNY per token: the ledger's own prices (authorization_budget.MODEL_PRICES)."""
         base, model, region, _ = SUPPLIERS[self.supplier]
-        return MODEL_PRICES[(model, region, base)]
+        key = (model, region, base)
+        return EXTRA_PRICES[key] if key in EXTRA_PRICES else MODEL_PRICES[key]
 
 
 def parse_candidate(text):
@@ -90,6 +100,13 @@ def body(candidate, request):
     `tools` is a native tool turn as cj_agent.provider sends it on the streaming answer path: tool_choice auto, plain
     text otherwise (no response_format), parallel calls allowed except on DeepSeek (provider._deepseek_body drops
     the field)."""
+    if candidate.supplier == 'dashscope-mt':
+        # The product's text call (cj_api.translation): one user message and translation_options, no system prompt.
+        if 'translation_options' not in request:
+            raise ValueError('qwen-mt-flash only takes translation requests')
+        return dict(model=candidate.model, messages=list(request['messages']), stream=True,
+                    stream_options=dict(include_usage=True), max_tokens=request['max_tokens'],
+                    translation_options=dict(request['translation_options']))
     messages = [dict(role='system', content=request['system']), *request['messages']]
     value = dict(model=candidate.model, messages=messages, stream=True, stream_options=dict(include_usage=True),
                  max_tokens=request['max_tokens'] + REASONING_TOKENS[candidate.thinking])
@@ -105,6 +122,8 @@ def body(candidate, request):
             value['parallel_tool_calls'] = True
     elif candidate.output == 'json_object':
         value['response_format'] = dict(type='json_object')
+    elif candidate.output == 'json_schema':
+        value['response_format'] = request['response_format']
     if 'temperature' in request:
         value['temperature'] = request['temperature']
     return value
@@ -278,7 +297,7 @@ class Run:
                         worst = worst_cost_cny(candidate, payload)
                         if self.ledger is not None:
                             self.ledger.admit(worst)
-                        counted = self.daily if candidate.supplier == 'dashscope' else None
+                        counted = self.daily if candidate.supplier.startswith('dashscope') else None
                         if counted is not None and counted.reached():
                             raise BudgetReached(counted.reached())
                         reply = self.client.send(candidate, payload)
