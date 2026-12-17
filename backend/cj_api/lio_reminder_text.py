@@ -1,0 +1,268 @@
+"""A-7 (#2851): the worker's side of the model-written closing advice on a trip reminder card.
+
+The api never calls a model. It asks `ReminderAdvice.lookup` (over the private socket, deploy/hk/reminder_advice_relay)
+for the advice already written for a card; a card with none is queued here, and one background thread asks DeepSeek,
+once, and keeps the answer only when `reminder_text_writer.write` would show it. The next read of that card finds it.
+
+The cache is a small SQLite file of the worker's own: key = hash of what the model is sent, value = the accepted advice
+(only sentences from `reminder_advice`'s closed list can be accepted) or NULL for "asked, nothing usable". No account,
+trip id or item name is stored.
+"""
+from collections import OrderedDict
+from datetime import datetime
+import hashlib
+from http.client import HTTPException, HTTPSConnection
+import json
+import logging
+import socket
+import sqlite3
+import sys
+from threading import Condition, Lock, Thread, Timer
+import time
+
+from cj_feasibility import reminder_advice, reminder_text as rt, reminder_text_writer as writer
+from cj_feasibility.reminders import BEIJING
+from cj_strict_json import reject_duplicates
+from cj_usage.metered_exit import BudgetUnknown
+from cj_usage.reminder_budget import MODEL, ReminderDuplicate, ReminderLimit
+
+LOGGER = logging.getLogger(__name__)
+PROMPT_VERSION = 'reminder-advice.1'
+HOST = 'api.deepseek.com'
+TARGET = '/chat/completions'
+SOCKET_TIMEOUT = 10
+TOTAL_TIMEOUT = 20
+MAX_RESPONSE = 64 * 1024
+KEPT_SECONDS = 7 * 86_400     # an accepted advice
+REFUSED_SECONDS = 86_400      # "asked, nothing usable": not asked again for a day
+MAX_ROWS = 5000
+MAX_QUEUE = 200
+PAUSE_SECONDS = 600           # after a limit or an unreadable ledger, no call at all for this long
+FAILURES_TO_PAUSE = 3         # calls in a row with no usable reply (each may hold money in the ledger) ...
+FAILURE_PAUSE_SECONDS = 3600  # ... stop all calls for this long
+
+
+def model_request(record, language, name):
+    """The writer's request plus the sentences this card may show: anything else would be refused after it was paid."""
+    request = writer.request(record, language, name=name)
+    allowed = sorted(frozenset().union(*(reminder_advice.CLAUSES[language].get(kind, ())
+                                         for kind in reminder_advice._lists_for(record))))
+    request['system'] += ('\nUse only these sentences, copied exactly, one or two of them: '
+                          + json.dumps(allowed, ensure_ascii=False))
+    return request
+
+
+def card_key(record, language, name):
+    """The cache key of a card, or None for a card no model text can go on."""
+    try:
+        if record.get('kind') not in rt.WORDED or language not in rt.LANGUAGES:
+            return None
+        fixed = rt.template(record, language, name=name)
+        if fixed is None:
+            return None
+        if record['kind'] in ('booking_release', 'closed_day') and writer._closing_split(fixed.body) is None:
+            return None  # a one-sentence template has no closing advice to replace
+        sent = json.dumps([PROMPT_VERSION, model_request(record, language, name)], ensure_ascii=False, sort_keys=True)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        return None
+    return hashlib.sha256(sent.encode()).hexdigest()
+
+
+class DeepSeekAdvice:
+    """One non-streaming JSON call to DeepSeek Flash, thinking off. `reserve` runs after DNS and TLS and before the
+    request is written, so a call that cannot be sent is not charged."""
+
+    def __init__(self, api_key, *, connection=None, total_timeout=TOTAL_TIMEOUT):
+        if type(api_key) is not str or not api_key:
+            raise ValueError('server-side DeepSeek key required')
+        self._api_key = api_key
+        self._connection = connection or (lambda: HTTPSConnection(HOST, timeout=SOCKET_TIMEOUT))
+        self._total = total_timeout
+
+    def generate(self, request, reserve):
+        """(supplier id, usage, text). Raises OSError / ValueError when there is no usable reply."""
+        body = json.dumps(dict(
+            model=MODEL, messages=[dict(role='system', content=request['system']), *request['messages']],
+            max_tokens=request['max_tokens'], temperature=request['temperature'],
+            response_format={'type': 'json_object'}, thinking={'type': 'disabled'}, stream=False),
+            ensure_ascii=False).encode()
+        connection = self._connection()
+        expired = []
+
+        def expire():
+            expired.append(True)
+            open_socket = getattr(connection, 'sock', None)
+            if open_socket is not None:
+                try:  # `close` alone does not wake a thread blocked in `read`
+                    open_socket.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+            connection.close()
+
+        deadline = Timer(self._total, expire)
+        deadline.daemon = True
+        deadline.start()
+        try:
+            connection.connect()
+            connection.auto_open = 0  # a connection the deadline closed is not silently opened again
+            reserve()
+            if expired:
+                raise ValueError('deadline passed before the request was sent')
+            connection.request('POST', TARGET, body, {'Authorization': 'Bearer ' + self._api_key,
+                                                      'Content-Type': 'application/json'})
+            response = connection.getresponse()
+            data = response.read(MAX_RESPONSE + 1)
+            if response.status != 200 or len(data) > MAX_RESPONSE:
+                raise ValueError('unusable reply')
+            reply = json.loads(data, object_pairs_hook=reject_duplicates(ValueError, 'duplicate DeepSeek field'))
+            choice, = reply['choices']
+            supplier, text = reply['id'], choice['message']['content']
+            usage = {k: reply['usage'][k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
+            if (type(supplier) is not str or not 1 <= len(supplier) <= 256 or type(text) is not str
+                    or any(type(v) is not int or v < 0 for v in usage.values()) or self._api_key in text):
+                raise ValueError('unexpected receipt')
+        except (KeyError, TypeError, IndexError, HTTPException, AttributeError):
+            raise ValueError('unusable reply') from None
+        finally:
+            deadline.cancel()
+            connection.close()
+        return supplier, usage, text
+
+
+class AdviceCache:
+    def __init__(self, path, *, clock=time.time):
+        self._path, self._clock = str(path), clock
+        with self._connect() as db:
+            db.execute('CREATE TABLE IF NOT EXISTS advice(key TEXT PRIMARY KEY, advice TEXT, at INTEGER NOT NULL)')
+
+    def _connect(self):
+        return sqlite3.connect(self._path, timeout=2)
+
+    def get(self, key):
+        """(known, advice): known is False when the card was never asked about or its row has expired."""
+        db = self._connect()
+        try:
+            row = db.execute('SELECT advice, at FROM advice WHERE key=?', (key,)).fetchone()
+        finally:
+            db.close()
+        if row is None:
+            return False, None
+        advice, at = row
+        if self._clock() - at > (REFUSED_SECONDS if advice is None else KEPT_SECONDS):
+            return False, None
+        return True, advice
+
+    def put(self, key, advice):
+        db = self._connect()
+        try:
+            with db:
+                db.execute('INSERT OR REPLACE INTO advice VALUES(?,?,?)', (key, advice, int(self._clock())))
+                db.execute('DELETE FROM advice WHERE key IN (SELECT key FROM advice ORDER BY at DESC, rowid DESC '
+                           'LIMIT -1 OFFSET ?)', (MAX_ROWS,))
+        finally:
+            db.close()
+
+
+class ReminderAdvice:
+    def __init__(self, cache, model, budget, known_names, *, clock=time.monotonic, now=lambda: datetime.now(BEIJING)):
+        self._cache, self._model, self._budget, self._known_names = cache, model, budget, known_names
+        self._clock, self._now = clock, now
+        self._queue = OrderedDict()
+        self._lock = Lock()
+        self._wake = Condition(self._lock)
+        self._paused_until = 0.0
+        self._failures = 0
+        self._stopped = False
+
+    def lookup(self, items):
+        """One advice or None per `(record, language, name)`. Never waits for a model: a card not yet asked about is
+        queued and answered None."""
+        answers = []
+        for record, language, name in items:
+            key = card_key(record, language, name)
+            if key is None:
+                answers.append(None)
+                continue
+            known, advice = self._cache.get(key)
+            answers.append(advice)
+            if not known:
+                with self._lock:
+                    if key not in self._queue and len(self._queue) < MAX_QUEUE:
+                        self._queue[key] = (record, language, name)
+                        self._wake.notify()
+        return answers
+
+    def work_once(self):
+        """Write the advice of one queued card. False when there was nothing to do."""
+        with self._lock:
+            if not self._queue or self._clock() < self._paused_until:
+                return False
+            key, (record, language, name) = self._queue.popitem(last=False)
+        if self._cache.get(key)[0]:
+            return True
+        outcome = {}
+
+        def complete(_):
+            attempt = None
+
+            def reserve():
+                nonlocal attempt
+                attempt = self._budget.begin(key)
+
+            try:
+                supplier, usage, text = self._model.generate(model_request(record, language, name), reserve)
+                self._budget.finish(attempt, supplier, usage)
+            except Exception as error:  # `write` turns any of these into the template; what happened is kept here
+                outcome['error'] = error
+                raise
+            outcome['text'] = text
+            return text
+
+        worded = writer.write(complete, record, language, known_names=self._known_names(), name=name, now=self._now())
+        error = outcome.get('error')
+        if isinstance(error, ReminderDuplicate):
+            self._cache.put(key, None)  # asked earlier today and nothing was kept
+        elif isinstance(error, (ReminderLimit, BudgetUnknown)):
+            with self._lock:
+                self._paused_until = self._clock() + PAUSE_SECONDS
+                self._queue.clear()
+            print('ALERT reminder_advice_paused', file=sys.stderr, flush=True)
+        elif error is not None:
+            self._cache.put(key, None)
+            with self._lock:
+                self._failures += 1
+                if self._failures >= FAILURES_TO_PAUSE:
+                    self._failures = 0
+                    self._paused_until = self._clock() + FAILURE_PAUSE_SECONDS
+                    self._queue.clear()
+                    print('ALERT reminder_advice_supplier_failing error_type=' + type(error).__name__,
+                          file=sys.stderr, flush=True)
+        else:
+            with self._lock:
+                self._failures = 0
+            shown = worded is not None and worded[1] == rt.MODEL
+            self._cache.put(key, writer.parse(outcome['text']) if shown else None)
+        return True
+
+    def start(self):
+        def loop():
+            while True:
+                with self._lock:
+                    while not self._stopped and (not self._queue or self._clock() < self._paused_until):
+                        self._wake.wait(timeout=5)
+                    if self._stopped:
+                        return
+                try:
+                    self.work_once()
+                except Exception as error:  # the thread outlives one bad card; only the type is logged
+                    LOGGER.warning('reminder_advice_failed error=%s', type(error).__name__)
+                    time.sleep(1)
+
+        thread = Thread(target=loop, daemon=True, name='reminder-advice')
+        thread.start()
+        return thread
+
+    def stop(self):
+        with self._lock:
+            self._stopped = True
+            self._wake.notify_all()

@@ -27,6 +27,10 @@ Words (A-7 #2851, TRIP-REMINDERS.2): a read that asks for it with `version=TRIP-
 four parameters) is answered in TRIP-REMINDERS.2 when `CJ_LIO_TRIP_REMINDER_TEXT=1` (api.env, read on every request):
 each record as in .1 plus `text`, the card's words (`cj_feasibility.reminder_text`; the fixed template until the model
 writer of step 2 lands). Off, the same request is answered in TRIP-REMINDERS.1, and its `version` says so.
+
+Model words (step 2): with `CJ_LIO_TRIP_REMINDER_MODEL=1` as well, a .2 reply asks the worker's cache (never a model)
+for a closing advice already written for each card, after the database work is done. Advice that passes the writer's
+checks here again replaces that card's template `text`; a miss, a timeout or any failure leaves the template.
 """
 from datetime import datetime
 from functools import lru_cache
@@ -45,7 +49,7 @@ from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import LocalDatabase, trip_resolver
 from cj_api.message_routes import _error, _token
 from cj_fact import attraction
-from cj_feasibility import reminder_text, reminders
+from cj_feasibility import reminder_text, reminder_text_writer, reminders
 from .auth_boundary import Boundary
 from .domain import Denied, identifier
 
@@ -53,6 +57,7 @@ VERSION = 'TRIP-REMINDERS.1'
 LOGGER = logging.getLogger(__name__)
 VERSION_2 = 'TRIP-REMINDERS.2'
 TEXT_SWITCH = 'CJ_LIO_TRIP_REMINDER_TEXT'
+MODEL_SWITCH = 'CJ_LIO_TRIP_REMINDER_MODEL'
 PATH = '/v1/trip-reminders'
 SWITCH = 'CJ_LIO_TRIP_REMINDERS'
 WEATHER_SWITCH = 'CJ_LIO_TRIP_WEATHER_ALERTS'
@@ -79,6 +84,41 @@ def last_service_enabled(environ=None):
 def text_enabled(environ=None):
     """Only the exact value '1' answers a TRIP-REMINDERS.2 request in .2; anything else answers it in .1."""
     return (os.environ if environ is None else environ).get(TEXT_SWITCH) == '1'
+
+
+def model_enabled(environ=None):
+    """Only when both the words switch and the model switch are exactly '1' (fail closed)."""
+    environ = os.environ if environ is None else environ
+    return text_enabled(environ) and environ.get(MODEL_SWITCH) == '1'
+
+
+def with_model_words(raw, names, source, language, now):
+    """The encoded .2 reply with the text of each card the worker has advice for replaced. `names`: the item name of
+    each trigger, in order. Anything that goes wrong returns `raw` as it came."""
+    try:
+        reply = json.loads(raw)
+        records = reply['triggers']
+        if len(records) != len(names):
+            return raw
+        asked = [(index, {k: v for k, v in record.items() if k != 'text'}) for index, record in enumerate(records)
+                 if record.get('text') is not None and record.get('kind') in reminder_text.WORDED]
+        if not asked:
+            return raw
+        advice = source([(record, language, names[index]) for index, record in asked])
+        changed = False
+        for (index, record), words_ in zip(asked, advice):
+            if words_ is None:
+                continue
+            answer = json.dumps({'advice': words_}, ensure_ascii=False)
+            worded = reminder_text_writer.write(lambda _request, answer=answer: answer, record, language,
+                                                known_names=known_names(), name=names[index], now=now)
+            if worded is not None and worded[1] == reminder_text.MODEL:
+                records[index]['text'] = worded[0].record(language, worded[1])
+                changed = True
+        return compact(reply) if changed else raw
+    except Exception as error:
+        LOGGER.warning('trip_reminder_model_text_failed error=%s', type(error).__name__)
+        return raw
 
 
 @lru_cache(maxsize=1)
@@ -257,6 +297,9 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                    if 'weather_alert' in kinds and weather_enabled() else None)
         moment = now()
         language = query['language'] if 'version' in query and text_enabled() else None
+        advice = (getattr(request.app.state, 'reminder_advice', None)
+                  if language is not None and model_enabled() else None)
+        names = []
 
         def operation():
             alerts = version = None
@@ -286,12 +329,18 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                     version_out = VERSION_2
                     for record in records:
                         record['text'] = words(record, content, language, moment)
+                    if advice is not None:
+                        names[:] = [item_name(content, record['subject']['item_id'], language) for record in records]
                 raw = compact(dict(version=version_out, request_id=request.state.request_id, trip_id=query['trip_id'],
                                    trip_version=None if trip is None else trip.version, triggers=records))
                 if len(raw) > max_response_bytes:
                     raise Denied('reminder private response exceeds bound')
                 return raw
-            return boundary.with_operation(token, encode)
+            raw = boundary.with_operation(token, encode)
+            if advice is None or not names:
+                return raw
+            worded = with_model_words(raw, names, advice, language, moment)  # outside the database work
+            return raw if len(worded) > max_response_bytes else worded
 
         try:
             return Response(content=await run_in_threadpool(operation), media_type='application/json')

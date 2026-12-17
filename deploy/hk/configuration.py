@@ -166,6 +166,9 @@ LIO_SWITCHES=frozenset({
     # local_reminder_read, cj_feasibility.reminder_text; api only; read on every request; only '1' turns it on; off,
     # the request is answered in TRIP-REMINDERS.1). Registered only: absent stays off.
     'CJ_LIO_TRIP_REMINDER_TEXT',
+    # #2851 (A-7 step 2): the worker writes a reminder card's closing advice with DeepSeek ahead of time and the api's
+    # .2 reply uses it from the worker's cache (api and worker; only '1' turns it on, and only with the switch above).
+    'CJ_LIO_TRIP_REMINDER_MODEL',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
