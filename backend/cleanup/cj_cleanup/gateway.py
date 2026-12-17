@@ -124,8 +124,9 @@ class Gateway:
         # or its unresolved accounting evidence.
         metadata=GatewayStore(binding.store)
         coordinator=self._original_coordinator(binding,operation_id)
-        if self.pin_descriptive_drift and coordinator.query(operation_id)['status']=='blocked':
-            raise Denied('cleanup hook unavailable')
+        # Latch incompatible drift first. A blocked original still stops its tasks
+        # and records the gate, as with the switch off; _run_original refuses dispatch.
+        if self.pin_descriptive_drift:coordinator.query(operation_id)
         if binding.stop_tasks(operation_id) is not True:
             metadata.record_gate(operation_id,'original_tasks_not_yet_stopped')
             return
