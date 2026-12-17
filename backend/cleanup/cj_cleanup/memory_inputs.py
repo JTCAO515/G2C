@@ -79,7 +79,35 @@ def _registered_model_envelope(value):
     return core == _HK_NATIVE_FIELDS or value['answer_format_profile'] == 'lio-user.1'
 
 
+PROSE_VERSION='MEMORY-RUN-CONSUME@3'
+
+
+def _prose_items(content):
+    """The sources of a `MEMORY-RUN-CONSUME@3` slot (#2668), or None when the slot is not one.
+
+    @3 is one header line `{"version":…,"sources":[[source_id,source_version],…]}`, a newline, then prose for the model.
+    Only the header is read; the prose can name no source and unname none. A header that says @3 and is otherwise not
+    exactly that is refused. Nothing writes @3 yet: cleanup must be able to read it before anything does."""
+    head,newline,_=content[len(PREFIX):].partition('\n')
+    if not newline:return None
+    try:header=decode(head.encode('utf-8'))
+    except Denied:return None
+    if type(header) is not dict or header.get('version')!=PROSE_VERSION:return None
+    sources=header.get('sources')
+    if set(header)!={'version','sources'} or type(sources) is not list or not sources:
+        raise Denied('unknown original Memory context')
+    for pair in sources:
+        if (type(pair) is not list or len(pair)!=2 or type(pair[0]) is not str or not pair[0]
+                or type(pair[1]) is not int or pair[1]<1):
+            raise Denied('original Memory source fields unavailable')
+    if len({tuple(pair) for pair in sources})!=len(sources):
+        raise Denied('original Memory source fields unavailable')
+    return [dict(source_id=source,source_version=version) for source,version in sources]
+
+
 def _slot_items(content):
+    prose=_prose_items(content)
+    if prose is not None:return prose
     payload=decode(content[len(PREFIX):].encode('utf-8'))
     if (type(payload) is not dict or set(payload)!={'version','items'}
             or payload['version'] not in ('MEMORY-RUN-CONSUME@1','MEMORY-RUN-CONSUME@2') or type(payload['items']) is not list):
