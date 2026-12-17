@@ -1,3 +1,22 @@
+/// The one-card actions also run in the host-side Swift tests.
+@MainActor enum LioMeCardActions {
+    static func editingDisabled(profile: LioMeProfileModel, clearing: Bool) -> Bool {
+        profile.saving || clearing
+    }
+
+    /// Keep the latest request in the router until the sheet that owns presentation has closed.
+    static func takeMemoryRequest(from router: LioRouter?, afterEditing: Bool,
+                                  editingProfile: Bool, renaming: Bool, deleting: Bool,
+                                  showingMemory: Bool) -> LioRouter.MemoryRequest? {
+        guard !editingProfile, !renaming, !deleting, !showingMemory else { return nil }
+        if let router, let request = router.memoryRequest {
+            router.memoryRequest = nil
+            return request
+        }
+        return afterEditing ? .init(itemID: nil) : nil
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -171,21 +190,19 @@ struct LioMeHomePage: View {
             clearTask?.cancel()
             if !showingMemory, deletingMemory == nil { pages.memory?.disappear() }
         }
-        .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
-        .sheet(item: $deletingMemory) { $0.view }
-        .sheet(isPresented: $renaming) { LioMeNameEditor(language: language, model: profile) }
-        .sheet(isPresented: $editingProfile, onDismiss: {
-            guard memoryAfterEditing else { return }
-            memoryAfterEditing = false
-            showingMemory = true
-        }) {
+        .sheet(isPresented: $showingMemory, onDismiss: {
+            memoryItem = nil
+            presentRequestedMemory()
+        }) { memorySheet }
+        .sheet(item: $deletingMemory, onDismiss: { presentRequestedMemory() }) { $0.view }
+        .sheet(isPresented: $renaming, onDismiss: { presentRequestedMemory() }) {
+            LioMeNameEditor(language: language, model: profile)
+        }
+        .sheet(isPresented: $editingProfile, onDismiss: { presentRequestedMemory() }) {
             LioMeEditPage(language: language, model: profile, openMemories: openMemoriesAfterEditing)
         }
         .onChange(of: router?.memoryRequest, initial: true) { _, request in
-            guard let request, let router else { return }
-            memoryItem = request.itemID
-            showingMemory = true
-            router.memoryRequest = nil
+            if request != nil { presentRequestedMemory() }
         }
         .alert(language.text("Delete this?", "删除这一条？"),
                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
@@ -214,6 +231,20 @@ struct LioMeHomePage: View {
         .alert(LioMemoryConsentCopy.settingFailed(language), isPresented: $couldNotSavePause) {
             Button(language.text("OK", "好"), role: .cancel) {}
         }
+    }
+
+    private var editingDisabled: Bool {
+        LioMeCardActions.editingDisabled(profile: profile, clearing: clearing)
+    }
+
+    private func presentRequestedMemory() {
+        guard let request = LioMeCardActions.takeMemoryRequest(
+            from: router, afterEditing: memoryAfterEditing, editingProfile: editingProfile,
+            renaming: renaming, deleting: deletingMemory != nil, showingMemory: showingMemory
+        ) else { return }
+        memoryItem = request.itemID
+        memoryAfterEditing = false
+        showingMemory = true
     }
 
     private var openMemoriesAfterEditing: (@MainActor () -> Void)? {
@@ -254,6 +285,7 @@ struct LioMeHomePage: View {
         return Section {
             if profile.editable {
                 Button { renaming = true } label: { label }
+                    .disabled(editingDisabled)
                     .buttonStyle(.plain)
                     .accessibilityHint(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
                     .accessibilityIdentifier("lio.me.name")
@@ -350,7 +382,7 @@ struct LioMeHomePage: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderless)
-                .disabled(clearing)
+                .disabled(editingDisabled)
                 .accessibilityIdentifier("lio.me.understanding.edit")
             }
         }
@@ -373,7 +405,7 @@ struct LioMeHomePage: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(clearing || profile.saving)
+            .disabled(editingDisabled)
             .accessibilityHint(language.text("Opens the edit page", "打开编辑页"))
             .accessibilityIdentifier("lio.me.understanding.open")
         } else {
@@ -456,7 +488,7 @@ struct LioMeHomePage: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(clearing || profile.saving)
+        .disabled(editingDisabled)
         .accessibilityIdentifier("lio.me.understanding.row.\(row.id)")
     }
 
