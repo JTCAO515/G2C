@@ -95,10 +95,11 @@ def main(config, conninfo):
     assert count('cj_message_scope', alice) == 0 and count('cj_traveler_profile', alice) == 0
     print('PASS never picked: null; a read or a removal creates no row')
 
-    for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot'):
+    for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'dragon',
+                  'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow', 'teapot'):
         assert (put(ALICE, value).json(), get(ALICE).json()) == (wire(value), wire(value))
     assert count('cj_traveler_profile', alice) == 1
-    refused = put(ALICE, 'dragon')
+    refused = put(ALICE, 'phoenix')
     assert (refused.status_code, refused.json()) == (400, {'failure': 'invalid'}) and get(ALICE).json() == wire('teapot')
     print('PASS a new account picks and changes; a value outside the list is refused and nothing moves')
 
@@ -132,7 +133,7 @@ def main(config, conninfo):
         bind()
         assert conn.execute('SELECT avatar_id FROM cj_traveler_profile').fetchall() == [('koi',)]
         assert conn.execute("UPDATE cj_traveler_profile SET avatar_id='panda' WHERE scope=%s", (bob,)).rowcount == 0
-        for bad in ('dragon', '', 'KOI'):
+        for bad in ('phoenix', '', 'KOI'):
             bind()
             expect(lambda: conn.execute('UPDATE cj_traveler_profile SET avatar_id=%s WHERE scope=%s', (bad, alice)), '23514')
         bind()

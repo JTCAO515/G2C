@@ -15,12 +15,13 @@ def body(value='koi', **extra):
 
 class Request(unittest.TestCase):
     def test_each_preset_and_null_are_accepted(self):
-        for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot', None):
+        for value in ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot',
+                      'dragon', 'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow', None):
             with self.subTest(value=value):
                 self.assertEqual(profile.parse_avatar_request(body(value)), value)
 
     def test_everything_else_is_refused(self):
-        for raw in (b'', b'null', b'[]', b'{}', b'not json', b'\xff', body(''), body('Panda'), body(' koi'), body('dragon'),
+        for raw in (b'', b'null', b'[]', b'{}', b'not json', b'\xff', body(''), body('Panda'), body(' koi'), body('phoenix'),
                     body('https://example.invalid/me.png'), body(3), body(['koi']), body(scope='local:someone'),
                     b'{"version":"ME-AVATAR.1"}', b'{"avatar_id":"koi"}',
                     b'{"version":"ME-AVATAR.1","avatar_id":"koi","avatar_id":"lion"}',

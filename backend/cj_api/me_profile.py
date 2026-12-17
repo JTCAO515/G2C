@@ -261,7 +261,8 @@ def register_me_profile_routes(app, boundary, database, clock=lambda: datetime.n
 
 AVATAR_VERSION = 'ME-AVATAR.1'
 AVATAR_SWITCH = 'CJ_ME_AVATAR'
-AVATARS = ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot')
+AVATARS = ('panda', 'lion', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'teapot',
+           'dragon', 'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow')
 AVATAR_MAX_BODY_BYTES = 256
 
 

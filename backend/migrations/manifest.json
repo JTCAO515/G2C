@@ -583,7 +583,7 @@
       "version": 75,
       "name": "traveler_avatar",
       "file": "backend/migrations/0075_traveler_avatar.sql",
-      "sha256": "a9aefecf9fbcd4efede7b5f0f0001f7ccd8f71b6826345ace4a9179c392a18f5",
+      "sha256": "ba97e2f11252408988bc95c47e6392f568855ff841f9ad52268c8fe0f7140b3f",
       "down": "backend/migrations/down/0075_traveler_avatar.down.sql",
       "down_sha256": "323ed89269e0364b7769e4bdc5fc4b644b414720ec1da69f83fe418f63111f8e"
     }
