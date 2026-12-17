@@ -56,6 +56,13 @@ def card_key(record, language, name):
     try:
         if record.get('kind') not in rt.WORDED or language not in rt.LANGUAGES:
             return None
+        # Alert titles and sender names are supplier text. A link must never reach the model,
+        # even if the card's output check would reject it later.
+        if record['kind'] == 'weather_alert':
+            fields = [record['facts'].get('event_name', ''), record['facts']['headline'],
+                      *(source['title'] for source in record['sources'])]
+            if any(rt._LINK.search(text) or '://' in text for text in map(rt._fold, fields)):
+                return None
         fixed = rt.template(record, language, name=name)
         if fixed is None:
             return None
@@ -79,7 +86,7 @@ class DeepSeekAdvice:
         self._total = total_timeout
 
     def generate(self, request, reserve):
-        """(supplier id, usage, text). Raises OSError / ValueError when there is no usable reply."""
+        """Return supplier id, usage and text (None for an unfinished generation). Refuse invalid receipts."""
         body = json.dumps(dict(
             model=MODEL, messages=[dict(role='system', content=request['system']), *request['messages']],
             max_tokens=request['max_tokens'], temperature=request['temperature'],
@@ -118,8 +125,13 @@ class DeepSeekAdvice:
             supplier, text = reply['id'], choice['message']['content']
             usage = {k: reply['usage'][k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
             if (type(supplier) is not str or not 1 <= len(supplier) <= 256 or type(text) is not str
-                    or any(type(v) is not int or v < 0 for v in usage.values()) or self._api_key in text):
+                    or any(type(v) is not int or not 0 <= v <= 1_000_000 for v in usage.values())
+                    or not 0 < usage['total_tokens'] == usage['prompt_tokens'] + usage['completion_tokens']
+                    or self._api_key in text):
                 raise ValueError('unexpected receipt')
+            if choice['finish_reason'] != 'stop':
+                # The usage is known even if the advice was cut off. Settle it, then keep the template.
+                text = None
         except (KeyError, TypeError, IndexError, HTTPException, AttributeError):
             raise ValueError('unusable reply') from None
         finally:
@@ -212,6 +224,8 @@ class ReminderAdvice:
                 # The display name can contain arbitrary traveler text. Keep it local to the card and its cache key.
                 supplier, usage, text = self._model.generate(model_request(record, language, name=None), reserve)
                 self._budget.finish(attempt, supplier, usage)
+                if text is None:
+                    raise ValueError('unfinished reminder generation')
             except Exception as error:  # `write` turns any of these into the template; what happened is kept here
                 outcome['error'] = error
                 raise

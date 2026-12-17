@@ -107,7 +107,7 @@ def with_model_words(raw, names, source, language, now):
             return raw
         advice = source([(record, language, names[index]) for index, record in asked])
         changed = False
-        for (index, record), words_ in zip(asked, advice):
+        for (index, record), words_ in zip(asked, advice, strict=True):
             if words_ is None:
                 continue
             answer = json.dumps({'advice': words_}, ensure_ascii=False)

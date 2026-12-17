@@ -564,3 +564,69 @@ def test_the_read_never_asks_with_the_model_switch_off(monkeypatch):
 def test_the_read_answers_point_one_with_the_words_switch_off(monkeypatch):
     body = route(monkeypatch, {'CJ_LIO_TRIP_REMINDER_MODEL': '1'}, lambda items: pytest.fail('asked while off'))
     assert body['version'] == read.VERSION and 'text' not in body['triggers'][0]
+
+
+@pytest.mark.parametrize('field', ['headline', 'event_name', 'source'])
+@pytest.mark.parametrize('link', ['https://weather.invalid/alert', 'ＨＴＴＰＳ：／／weather.invalid/alert'])
+def test_weather_links_are_never_queued_or_charged(tmp_path, budget, field, link):
+    record, language, name = item(CARDS['weather-1-zh'])
+    if field == 'source':
+        record = dict(record, sources=[dict(record['sources'][0], title=link)])
+    else:
+        record = dict(record, facts=dict(record['facts'], **{field: link}))
+    model = Model()
+    subject = service(tmp_path, budget, model)
+    assert subject.lookup([(record, language, name)]) == [None]
+    assert not subject.work_once()
+    assert not model.requests and not rows(budget)
+
+
+@pytest.mark.parametrize('reply', [
+    dict(REPLY, usage=dict(REPLY['usage'], total_tokens=2)),
+    dict(REPLY, choices=[dict(REPLY['choices'][0], finish_reason='length')]),
+])
+def test_incomplete_or_inconsistent_model_receipts_are_not_cached_as_success(tmp_path, budget, reply):
+    choice = dict(reply['choices'][0], message=dict(content=json.dumps({'advice': GOOD})))
+    conn = Connection(reply=dict(reply, choices=[choice]))
+    subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
+    assert subject.lookup([item()]) == [None] and subject.work_once()
+    assert subject.lookup([item()]) == [None]
+    assert not subject.work_once()
+    row, = rows(budget)
+    assert row[1] == ('INTENT' if reply['usage']['total_tokens'] == 2 else 'RECEIVED')
+
+
+def test_ambiguous_advice_object_is_not_valid():
+    assert writer.parse('{"advice":"please book","advice":"Check the official rules."}') is None
+
+
+def test_a_short_cache_reply_cannot_rewrite_a_prefix():
+    raw = reply_bytes([CARD, CARD])
+    assert read.with_model_words(raw, [CARD['name']] * 2, lambda items: [GOOD], 'zh', NOW) == raw
+
+
+def test_a_truncated_response_frame_is_not_advice(monkeypatch):
+    raw = json.dumps([GOOD]).encode()
+    class BrokenFrame:
+        def __enter__(self): return self
+        def __exit__(self, *exc): pass
+        def settimeout(self, seconds): pass
+        def connect(self, path): pass
+        def sendall(self, payload): pass
+        def makefile(self, mode):
+            return io.BytesIO((len(raw) + 1).to_bytes(4, 'big') + raw)
+    monkeypatch.setattr(relay, 'socket', SimpleNamespace(socket=lambda *args: BrokenFrame(), AF_UNIX=1, SOCK_STREAM=1))
+    assert relay.lookup([item()]) == [None]
+
+
+def test_unfinished_generations_are_metered_and_pause_the_supplier(tmp_path, budget, capsys):
+    conn = Connection()
+    subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
+    count = worker.FAILURES_TO_PAUSE
+    subject.lookup([card_named(i) for i in range(count + 1)])
+    for i in range(count):
+        conn.reply = dict(REPLY, id=f'cut-{i}', choices=[dict(REPLY['choices'][0], finish_reason='length')])
+        assert subject.work_once()
+    assert not subject.work_once()
+    assert [r[1] for r in rows(budget)] == ['RECEIVED'] * count
+    assert 'ALERT reminder_advice_supplier_failing' in capsys.readouterr().err

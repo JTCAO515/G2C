@@ -310,6 +310,17 @@ class CalendarReadChecks(unittest.TestCase):
                         finally:
                             invited.write_bytes(original)
 
+                    def revoke_then_timeout(items):
+                        revoke_invitation()
+                        raise TimeoutError('cache timeout')
+
+                    client.app.state.reminder_advice = revoke_then_timeout
+                    try:
+                        withheld(read_words(lang))
+                        self.assertNotEqual(invited.read_bytes(), original)
+                    finally:
+                        invited.write_bytes(original)
+
             # A signed replacement while looking up words also invalidates the original trip snapshot.
             updates = []
 

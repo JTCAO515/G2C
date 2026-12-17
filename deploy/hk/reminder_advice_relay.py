@@ -43,7 +43,10 @@ def lookup(items, *, path=SOCKET):
                 size = int.from_bytes(incoming.read(4), 'big')
                 if not 0 < size <= MAX_RESPONSE:
                     return nothing
-                reply = json.loads(incoming.read(size))
+                raw = incoming.read(size)
+                if len(raw) != size:
+                    return nothing
+                reply = json.loads(raw)
     except (OSError, ValueError, TypeError, RecursionError):
         return nothing
     if type(reply) is not list or len(reply) != len(items) or any(a is not None and type(a) is not str for a in reply):
