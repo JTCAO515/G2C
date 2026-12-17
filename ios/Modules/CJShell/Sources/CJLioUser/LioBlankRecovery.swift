@@ -149,7 +149,7 @@ struct LioBlankRecoverySheet: View {
                                        "这段对话里没有可续接的消息。草稿已保留，请到「设置 → 旧对话」核对当前账号的记录。"))
                 } else if failed {
                     Text(language.text("Couldn’t confirm a chat. Your draft is still here. Check your account and connection, then try again or choose another chat.",
-                                       "暂时无法确认对话。草稿仍在，请核对账号和网络后重试，或选择其他对话。"))
+                                       "暂时无法确认对话。草稿仍在。请检查账号和网络后重试，或选择其他对话。"))
                 } else if checking != nil || choices.isEmpty {
                     ProgressView()
                 }

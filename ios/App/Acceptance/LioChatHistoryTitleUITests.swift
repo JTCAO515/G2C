@@ -120,7 +120,7 @@ import XCTest
             let row = app.buttons["A past question"]
             XCTAssertTrue(row.waitForExistence(timeout: 8), app.debugDescription)
             XCTAssertFalse(app.staticTexts[chinese ? "暂时打不开旧对话列表。" : "Couldn’t read the chat list."].exists)
-            let scope = app.staticTexts["lio.archive.scope"]
+            let scope = app.staticTexts["lio.archive.notice"]
             XCTAssertTrue(scope.exists)
             XCTAssertTrue(scope.label.contains(chinese ? "不会切换当前对话" : "won’t change your current chat"))
             try audit(app, name: "history-title-visit-\(visit)")

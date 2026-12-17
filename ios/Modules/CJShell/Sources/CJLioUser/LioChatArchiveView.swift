@@ -68,7 +68,7 @@ private struct LioChatArchiveIndex: View {
                             .font(.footnote)
                             .foregroundStyle(LioTheme.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("lio.archive.scope")
+                            .accessibilityIdentifier("lio.archive.notice")
                             .lioRow()
                     }
                 }
