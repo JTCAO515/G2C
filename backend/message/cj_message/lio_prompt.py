@@ -285,6 +285,24 @@ ALLERGY = ('For food allergies never suggest tasting, testing or trying a small 
            'out, advise skipping the dish.')
 
 
+# #3325 (CJ_LIO_SAVE_WORDING): the saving sentence of every version above is about itineraries, and the model put it on
+# Memory too ("the trip card will confirm once it's saved", answering "please remember that I like museums"). A host
+# sentence after the prompt, so the word-for-word Lab version stays as it is.
+TRIP_ONLY_SAVING = (' The trip card is for itineraries only: it never confirms or stores a preference the traveler asks you '
+                    'to remember. When they ask you to remember something, acknowledge it and do not say where it will be '
+                    'saved or what will confirm it, unless they ask.')
+
+
+def save_wording():
+    """TRIP_ONLY_SAVING while CJ_LIO_SAVE_WORDING is exactly 1, else ''. Any other value than 0 is off with an audit code."""
+    value = os.environ.get('CJ_LIO_SAVE_WORDING', '0')
+    if value == '1':
+        return TRIP_ONLY_SAVING
+    if value != '0':
+        logging.getLogger('cj_usage.audit').warning('LIO_SWITCH_INVALID name=CJ_LIO_SAVE_WORDING')
+    return ''
+
+
 def template_enabled():
     """Server switch for the single answer template; off unless explicitly set to 1."""
     value = os.environ.get('CJ_LIO_PROMPT_TEMPLATE', '0')

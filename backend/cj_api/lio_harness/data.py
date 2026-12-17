@@ -133,6 +133,9 @@ class TurnState:
     writes: tuple = ()  # WriteStatus
     legacy_planning_open: bool = False  # the old planning dialogue is waiting for an answer
     stretch: Stretch | None = None  # where this stretch begins (#2645); metadata for the trace and edit_trip
+    # What this turn's models are told about the traveler's saved preferences (context.MEMORY_LINES). '' when the host has
+    # no Memory at all. A key only: the items themselves are a message the host adds to each model call, never state.
+    memory: str = ''
     safety_profile: object = None  # safety_profile.Profile of this turn, set by step 1 while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3);
     # the checks of step 6 read it from here instead of building it again
 
