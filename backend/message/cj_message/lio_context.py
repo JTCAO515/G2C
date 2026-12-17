@@ -410,18 +410,67 @@ _NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
 
 
-def _replace_just_saved(text, chinese):
+# #3325: limit the rewrite to an affirmative statement about preferences.
+# A card can confirm an itinerary. "It" needs a whole memory request as context.
+_CARD_PREFIX = r"(?:the|your) trip card (?:will |can )?confirm(?:s)? "
+_CARD_PREFERENCE = re.compile(
+    r"\s*(?:(?:Got it|OK)[,.!]\s*)?" + _CARD_PREFIX +
+    r"(?:(?:once|when|that|whether) )?(?:this|that|your|the) (?:preference|preferences)"
+    r" (?:is|are|was|were|has been|have been) saved[.!]?\s*"
+    r"|\s*I (?:can't|cannot) (?:store|save) preferences(?: myself)?[;,] (?:the app|it) (?:keeps|saves|stores) them "
+    r"(?:once|when) (?:the|your) trip card confirms a saved plan(?: or change)?[.!]?\s*"
+    r"|\s*(?:好的，)?(?:你的)?行程卡(?:片)?(?:会|将)?确认(?:这条|这个|你的|该)?偏好(?:是否)?(?:已|已经)?(?:保存|存好)[。！!]?\s*", re.I)
+_CARD_PRONOUN = re.compile(
+    r"\s*" + _CARD_PREFIX + r"(?:once|when|that) (?:it(?:'s| is)|that's) saved[.!]?\s*"
+    r"|\s*行程卡(?:片)?(?:会|将)?确认(?:这条|它)(?:是否)?(?:已|已经)?保存[。！!]?\s*", re.I)
+
+
+# A quoted passage can span several sentences. Mask only for the new card
+# check; the original save, safety and internal-data checks still see every byte.
+_CARD_QUOTE = re.compile(r'“[^“”]*”|「[^「」]*」|『[^『』]*』|"[^"]*"|`[^`]*`'
+                         r"|(?<!\w)['‘](?:[^'‘’]|(?<=\w)['’](?=\w))*['’](?!\w)")
+_CARD_ECHO = re.compile(r'翻译|复述|引用|原话|\b(?:translate|repeat|quote|verbatim)\b', re.I)
+
+
+def _card_claims(text, parts, question):
+    if '行程卡' not in text and 'trip card' not in text.lower():
+        return set()
+    visible = _CARD_QUOTE.sub(lambda m: '#' * len(m[0]), text)
+    echo = question.casefold() if question and _CARD_ECHO.search(question) else ''
+    claims, pronouns = set(), set()
+    start = 0
+    for i, part in enumerate(parts):
+        end = start + len(part)
+        statement = visible[start:end].replace('’', "'")
+        start = end
+        if echo and part.strip().rstrip('。.！!').casefold() in echo:
+            continue
+        if _CARD_PREFERENCE.fullmatch(statement):
+            claims.add(i)
+        elif question and _CARD_PRONOUN.fullmatch(statement):
+            pronouns.add(i)
+    if pronouns:
+        from .lio_memory_commands import classify
+        command = classify(question)
+        if command is not None and command.kind == 'remember':
+            claims.update(pronouns)
+    return claims
+
+
+def _replace_just_saved(text, chinese, question):
     parts = _SENTENCE_END.split(text)
     def claim(part):
         english = part.replace('’', "'")
         return bool(_UPDATED_ZH.fullmatch(part) or _UPDATED_EN.fullmatch(english)
                     or (_JUST_SAVED_ZH.search(part) and not _NEGATED_ZH.search(part))
                     or (_JUST_SAVED_EN.search(english) and not _NEGATED_EN.search(english)))
-    if not any(claim(part) for part in parts):
+    claims = _card_claims(text, parts, question)
+    claims.update(i for i, part in enumerate(parts) if claim(part))
+    if not claims:
         return text   # nothing to replace: the bytes stay exactly as written
     kept, replaced = [], False
-    for part in parts:
-        if not claim(part):
+    for i, part in enumerate(parts):
+        if i not in claims:
             kept.append(part)
         elif not replaced:
             lead = part[:len(part) - len(part.lstrip())]
@@ -469,7 +518,7 @@ def _plain(text):
     return _HYPHENS.sub('-', _INVISIBLE_CHARS.sub('', text))
 
 
-def display_answer(text, locale):
+def display_answer(text, locale, *, question=None):
     # Checked before any rewrite and once more on the text that would be shown (#1483).
     if _hides_internal(text):
         return None
@@ -481,7 +530,7 @@ def display_answer(text, locale):
     text = _drop_save_button_sentences(text)
     from .lio_plan_memory import status_enabled
     if status_enabled():
-        text = _replace_just_saved(text, chinese)
+        text = _replace_just_saved(text, chinese, question)
     text = text.replace('查询', '查看').replace('核实', '确认')
     return None if _hides_internal(text) else text
 
