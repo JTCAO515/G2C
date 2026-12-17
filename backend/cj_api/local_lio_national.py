@@ -165,17 +165,27 @@ _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无
 _ASIDE_OR_STOP=re.compile(r'(?P<aside>\([^()]*\)|（[^（）]*）|—[^—]*—|–[^–]*–)'
                           r'|[。！!\n]+|(?<=[?？])|(?<!\.)\.(?!\.)|\Z')
 _CLAUSE_END=re.compile(r'[,，:：、；;—–()（）]|\b(?:but|however)\b|但是|不过',re.I)
-_APPROVAL=re.compile(r'\b(?:permission|consent|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认',re.I)
+_APPROVAL=re.compile(r'\b(?:permission|consent|authori[sz]ation|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认|批准|允许',re.I)
 # Match an action, not an English word prefix ("save items") or a noun modifier ("保存的地图").
 _SAVE_COMMAND=re.compile(r'(?:'+SAVE_ASSENT.pattern+r')(?![a-z]|的)',re.I)
 _TRIP_ACTIVITY=re.compile(r'(?:(?:include|visit|take|ride|go to)\s+|去|坐|乘|参观|安排)\S',re.I)
-_DEFERRED_TIME=re.compile(r'\b(?:now|yet|immediately|(?:right|straight) away|at (?:this|the) (?:time|moment|point|stage))\b'
+_DEFERRED_TIME=re.compile(r'\b(?:now|yet|immediately|(?:right|straight) away|at (?:present|(?:this|the) (?:time|moment|point|stage)))\b'
                           r'|^(?:today|tonight|tomorrow)\b|现在|马上|立刻|立即|暂时|目前|今天|明天',re.I)
 _BARE_REVERSAL=re.compile(r'(?:ever|yet|now|急|了|[a-z]+ly|(?:马上|现在|自动|直接|再|[帮给替为]我(?:们)?)+)?',re.I)
 _SAVE_QUESTION=re.compile(r'\b(?:should|must|can|could|do|did|will)\s+(?:I|we)\b|是否|需要|要不要|吗[？?]',re.I)
 _MEDIA_OBJECT=re.compile(
     r'\s*(?:(?:(?:my|our|the|these|those|any|your)\s+)*(?:photos?|pictures?|images?|videos?|files?)\b'
     r'|(?:我的|这些|这张|任何)?(?:照片|图片|相片|视频|文件))(?=\s*(?:$|[。.!！?？,，;；]))',re.I)
+
+
+def _confirmation_status(before,rest):
+    # A passive status or an explicit non-trip object can close a negation.
+    # Never exempt a bare "not approved", or an approval about the write.
+    status=re.match(r'\s*(?:(?:yet|been)\s+)*(?:approved|confirmed)\b',rest,re.I)
+    if not status or _WRITE.search(rest):return False
+    if re.search(r'\b(?:it|this|that|trip|itinerary|plan)\b',before+rest,re.I):return False
+    return bool(re.search(r'\b(?:is|was|has|are|were)\s+$',before,re.I)
+                or re.match(r'\s+(?:my|our|the|a)\s+\w',rest[status.end():],re.I))
 
 
 def _negates_write(prefix,command):
@@ -185,8 +195,10 @@ def _negates_write(prefix,command):
     plan_command=command and any(PLAN_REQUEST.match(c) for c in _CLAUSE_END.split(prefix))
     for denial in _DENIAL.finditer(prefix):
         tail=prefix[denial.end():]
-        if _APPROVAL.search(tail):return True
         boundary=_CLAUSE_END.search(tail)
+        separate=boundary and boundary[0] in ',，;；'
+        if separate and _confirmation_status(prefix[:denial.start()],tail[:boundary.start()]):continue
+        if _APPROVAL.search(tail):return True
         if boundary:
             action=tail[:boundary.start()].strip()
             if action=='拍照' or _MEDIA_OBJECT.search(action):continue
@@ -201,7 +213,6 @@ def _negates_write(prefix,command):
             continue
         # A negated activity with its own object ends before a parallel
         # command. Its connector can stand on its own or follow punctuation.
-        separate=boundary and boundary[0] in ',，;；'
         if _TRIP_ACTIVITY.match(content) and (join or separate):continue
         if word=='no' and separate and not re.search(r'\bto$',content,re.I):
             if not SAVE_JOIN.sub('',tail[boundary.end():]).strip():continue
@@ -214,34 +225,84 @@ def _negates_write(prefix,command):
     return False
 
 
+# Keep the condition and its dependent action together. For example,
+# hotel confirmation can govern either check-in or saving the itinerary.
+_ASK_USER=re.compile(r'\b(?:ask(?:ing)?|check(?:ing)? with|consult(?:ing)?)\s+(?:me|us)\b'
+                     r'|(?:询问|问问?|征询)(?:一下|过)?我(?:们)?',re.I)
+_PERMISSION_REQUEST=re.compile(
+    r'\b(?:ask|get|obtain|seek|request|need|require[sd]?|must have)\b|征[求得]|[取获]得|得到|需要|须经|经过|先跟|先向',re.I)
+_ORDER=re.compile(r'\b(?:after|before|prior to|once|when|until|upon|pending|wait (?:until|for)|with (?:my|our))\b'
+                  r'|等|待|只有|未经|尚未|还未|还没|没有|方可|(?:之|以)?前|后再',re.I)
+
+
+def _personal_hold(part,ask,approval):
+    # With no named write, require a personal instruction or an outstanding
+    # decision with no other object. "I confirm my tickets" has its own object.
+    if ask and re.fullmatch(r'(?:\s+for\s+(?:(?:my|our)\s+)?(?:approval|permission|consent|confirmation))?'
+                            r'(?:\s+first)?|(?:的意见|是否同意)?',part[ask.end():],re.I):
+        return True
+    if not approval:return False
+    before,after=part[:approval.start()],part[approval.end():]
+    if re.fullmatch(r'\s+(?:is\s+)?(?:still\s+)?pending',after,re.I):
+        return bool(re.search(r'\b(?:my|our)\s+$',before,re.I))
+    if not re.fullmatch(r'(?:\s+(?:to\s+)?(?:it|this|(?:my|the|this) (?:trip|plan|itinerary)))?(?:\s+(?:first|yet|please))?'
+                        r'|(?:(?:这份|我的)?(?:行程|计划))?(?:之后|后)?(?:才可以|才能)?',after,re.I):return False
+    if re.match(r"(?:I|we|not)\b|我",before,re.I) and (_DENIAL.search(before) or re.search(r'\brefuse\b',before,re.I)):
+        return True
+    if not re.search(r"\b(?:(?:my|our)\s+(?:explicit\s+)?|(?:I|we)\s+(?:(?:have|need to)\s+)*"
+                     r"|(?:me|us)\s+to\s+)$|我(?:们)?(?:的|尚未|还未|还没(?:有)?|没有)?(?:给你)?$",before,re.I):
+        return False
+    return bool(_PERMISSION_REQUEST.search(before) or _ORDER.match(before) or _DENIAL.search(before)
+                or re.search(r"^(?:please|only)\s+(?:wait|after|when|with)\b|等|待|只有|未经|尚未|还未|还没|没有",before,re.I))
+
+
+_BEFORE_ACTION=re.compile(r'\b(?:before|prior to)\b|[前时]',re.I)
+_CONDITION_FIRST=re.compile(r'^(?:only\s+)?(?:after|once|when|upon|until|pending)\b|(?:后|才|再)$',re.I)
+
+
+def _approval_for_write(previous,part,following):
+    ask=_ASK_USER.search(part)
+    approval=_APPROVAL.search(part)
+    if not (ask or approval):return False
+    if _WRITE.search(part):
+        # The checkpoint and its action are in the same clause.
+        if ask or _PERMISSION_REQUEST.search(part) or _ORDER.search(part):return True
+        return bool(re.match(r'\s*(?:之|以|过|一下)?(?:后|前|才|再)',part[approval.end():])
+                    or re.search(r"\bnot\b|n't\b",part[:approval.start()],re.I))
+
+    # "Before saving, ask me" names the action first. "After I confirm,
+    # book the hotel" names it second. Adjacency alone is not a condition.
+    if _BEFORE_ACTION.search(previous):return bool(_WRITE.search(previous))
+    if _BEFORE_ACTION.search(part[:(ask or approval).start()]):return False
+    if _WRITE.search(previous) and re.match(r'only\s+(?:after|when|with)\b',part,re.I):return True
+    if following and _CONDITION_FIRST.search(part):return bool(_WRITE.search(following))
+    return _personal_hold(part,ask,approval)
+
+
 def _awaits_approval(text):
-    # A condition on the write may be stated on either side of the verb.
-    # A reference to a confirmation alone is not a condition.
-    for clause in re.split(r'[,，;；。.!！?？\n]',text):
-        if not _APPROVAL.search(clause):continue
-        if re.search(r'\b(?:wait for|only after|only with|until|pending)\b|等我',clause,re.I):return True
-        if _TRIP_ACTIVITY.search(clause) and not _WRITE.search(clause):continue
-        for match in _APPROVAL.finditer(clause):
-            before,after=clause[:match.start()],clause[match.end():]
-            if re.search(r"\b(?:after|once|when|upon|before)\b.*\b(?:my|our|your)\s+(?:explicit\s+)?$"
-                         r"|\b(?:after|once|when|upon|before)\s+(?:(?:I|we|you|my|our|your|have|has|explicit|[a-z]+ly)\s+)*$"
-                         r"|(?:\bnot|n't)\s+(?:yet\s+)?$|等|待|只有|未经|尚未|还没|没有",before,re.I):
-                return True
-            if re.match(r'\s*(?:之|以|过|一下)?(?:后|前|才|再)',after):return True
+    for sentence in re.split(r'[;；。.!！?？\n]',text):
+        parts=re.split(r'[,，]|\b(?:and|but|however|then)\b|但是|不过|并且',sentence,flags=re.I)
+        parts=['',*(p.strip() for p in parts if p.strip()),'']
+        if any(_approval_for_write(parts[i-1],parts[i],parts[i+1]) for i in range(1,len(parts)-1)):
+            return True
     return False
 
 
 def _withdraws_save(tail):
     # Inspect the rest of the command as well as later clauses. A retraction
     # need not repeat the verb ("save it for me, but not yet").
-    if WITHDRAWAL.search(tail):return True
+    # Approval-related matches were scoped by _awaits_approval above.
+    if any(not _APPROVAL.search(m[0]) for m in WITHDRAWAL.finditer(tail)):return True
     for clause in _CLAUSE_END.split(tail):
         for denial in _DENIAL.finditer(clause):
             rest=clause[denial.end():].strip(' -。.!！?？')
-            if _BARE_REVERSAL.fullmatch(rest) or _APPROVAL.search(rest) or re.match(r'(?:until|before)\b',rest,re.I):
+            if _BARE_REVERSAL.fullmatch(rest) or re.match(r'(?:until|before)\b',rest,re.I):
                 return True
             # Look for the time being refused, not the full wording of the
             # refusal. "Don't visit museums yet" limits an activity instead.
+            before=clause[:denial.start()]
+            if _confirmation_status(before,rest) or re.search(r'\bconfirmation\s+(?:is|was)\s+$',before,re.I):
+                continue
             target=SAVE_JOIN.split(rest,maxsplit=1)[0]
             if (denial[0].casefold() not in ('no','without') and _DEFERRED_TIME.search(target)
                     and not _TRIP_ACTIVITY.search(target) and not _MEDIA_OBJECT.search(target)):
@@ -253,12 +314,13 @@ def _trip_write_refused(text):
     if not _WRITE.search(text):return False
     # Omit quoted examples, keeping an identical instruction outside the quote.
     for start,end in reversed(_quoted_data_spans(text)):
-        if (any(pattern.search(text,start,end) for pattern in (_WRITE,_DENIAL,_APPROVAL))
+        if (any(pattern.search(text,start,end) for pattern in (_WRITE,_DENIAL,_APPROVAL,_ASK_USER))
                 and _nonplanning_fact_source(text,text[start:end])):
             text=text[:start]+' '*(end-start)+text[end:]
     # An outstanding approval condition can precede the instruction in
     # its own sentence. Ignore quoted instructions and time/money idioms.
-    if _WRITE.search(NONPERSISTENT_SAVE.sub('',text)) and _awaits_approval(text):return True
+    actions=NONPERSISTENT_SAVE.sub('',text)
+    if _WRITE.search(actions) and _awaits_approval(actions):return True
     requested=False
     start=0
     for stop in _ASIDE_OR_STOP.finditer(text):

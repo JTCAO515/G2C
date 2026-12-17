@@ -462,6 +462,136 @@ class QuotedDay(unittest.TestCase):
             self.assertFalse(publication_held(request + data))
             self.assertTrue(publication_held(request + data + ' ' + instruction))
 
+    def test_pending_travel_facts_and_activity_conditions_do_not_revoke_an_independent_save(self):
+        en = 'Plan a full day in Shanghai and save it now. We arrive tomorrow. '
+        zh = '帮我规划上海一日游并立即保存，明天抵达。'
+        for item, action in (('hotel', 'Check in'), ('tickets', 'Visit the museum'),
+                             ('visa', 'Book my flight'), ('payment', 'Collect the order')):
+            for detail in (f'My {item} confirmation is pending.',
+                           f'{action} only after I confirm my {item}.',
+                           f'Once I confirm my {item}, {action.lower()}.',
+                           f'Please ask me before you {action.lower()}.'):
+                self.check_save_scope(en + detail, refused=False)
+        for item, action in (('酒店', '入住'), ('门票', '参观'), ('签证', '出发'), ('付款', '取货')):
+            for detail in (f'{item}确认后再{action}。', f'{item}还在等待确认。',
+                           f'{action}前先问一下我。', f'只有{item}确认后才能{action}。'):
+                self.check_save_scope(zh + detail, refused=False)
+
+    def test_permission_before_writing_is_a_hold_even_without_a_model_marker(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for instruction in ('Ask me first before saving the itinerary.', 'Please ask me before you save this trip.',
+                            'Before saving, ask me first.', 'Before you save it, check with me.',
+                            'Get my permission before saving it.', 'Ask for my consent before you save it.',
+                            'Please save it, but ask me first.', 'Wait for my approval before you store it.',
+                            'Only save it with my permission.', 'Save it for me, but not at present.',
+                            'Save it, just not at present please.', 'I have not approved saving this trip.'):
+            self.check_save_scope(en + instruction, refused=True)
+        for instruction in ('保存之前要先征得我的同意。', '保存前先问一下我。', '保存之前，请先问我。',
+                            '先询问我再保存。', '请先征求我的许可，然后再保存到行程。',
+                            '存之前先问问我。', '保存行程前请先征得我的授权。', '请保存，但先问我。',
+                            '保存需要我的同意。', '我还没同意保存。'):
+            self.check_save_scope(zh + instruction, refused=True)
+
+    def test_a_travel_confirmation_can_be_a_condition_of_the_write_itself(self):
+        for item in ('hotel', 'tickets', 'visa', 'payment'):
+            text = f'Plan a full day in Shanghai. We arrive tomorrow. Save it only after I confirm my {item}.'
+            self.check_save_scope(text, refused=True)
+        for item in ('酒店', '门票', '签证', '付款'):
+            text = f'帮我规划上海一日游，明天抵达。{item}确认后再保存。'
+            self.check_save_scope(text, refused=True)
+
+    def test_standalone_confirmation_and_personal_permission(self):
+        en = 'Plan a full day in Shanghai and save it now. We arrive tomorrow. '
+        zh = '帮我规划上海一日游并立即保存，明天抵达。'
+        for detail in ('My payment is not confirmed yet.', 'My visa has not been approved yet.',
+                       'My ticket confirmation is not ready yet.', 'I have not confirmed my hotel yet.',
+                       'After I confirm, book the hotel.', 'Do not check in until my booking is confirmed.',
+                       'Ask me before booking the hotel.', 'Get my permission before buying tickets.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我确认。', '我同意。', '我已经同意。', '我确认后，再买门票。', '我还没有确认酒店。'):
+            self.check_save_scope(zh + detail, refused=False)
+        for detail in ('First get my approval.', 'Ask me for permission.', 'You must have my consent to save this.',
+                       'I have not yet confirmed the itinerary.', 'Only after I confirm my tickets may you save it.',
+                       'Save it, but only after I confirm my tickets.', 'Ask me for permission first.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('保存行程前须得到我的许可。', '保存前请我先确认。', '要先经过我的确认才能保存。',
+                       '经本人允许方可保存。', '我还未同意保存行程。'):
+            self.check_save_scope(zh + detail, refused=True)
+
+    def test_an_unrelated_confirmation_cannot_change_scope_with_a_different_separator(self):
+        en = 'Plan a full day in Shanghai and save it now'
+        zh = '帮我规划上海一日游并立即保存'
+        for space in ('. ', ', ', ' and '):
+            for fact in ('I need to confirm my hotel for this trip.', 'The hotel confirmation for this trip is pending.',
+                         'I will pay once I confirm it.'):
+                self.check_save_scope(en + space + fact + ' We arrive tomorrow.', refused=False)
+            for hold in ('Ask my permission first.', 'Ask me first, please.', 'I have not given my permission yet.',
+                         'Wait for me to confirm.', 'Only after you get my approval.', 'Not right now until I approve.'):
+                self.check_save_scope(en + space + hold + ' We arrive tomorrow.', refused=True)
+        for space in ('。', '，'):
+            for hold in ('但先经过我的确认。', '请先跟我确认。', '要先问一下我的意见。', '先问我是否同意。'):
+                self.check_save_scope(zh + space + hold + '明天抵达。', refused=True)
+        for fact in ('My payment is not confirmed', 'My visa is not approved yet', 'I have not confirmed the hotel yet'):
+            self.check_save_scope(f'Plan a full day in Shanghai. We arrive tomorrow. {fact}, save the plan now.',
+                                  refused=False)
+
+    def test_a_separate_permission_request_binds_to_its_own_action(self):
+        en = 'Plan a full day in Shanghai and save it now. We arrive tomorrow. '
+        zh = '帮我规划上海一日游并立即保存，明天抵达。'
+        for detail in ('Before paying, ask me first.', 'Ask me first before buying tickets.',
+                       'Before booking my hotel, get my approval.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('付款时要先问我。', '请在入住前先问我。', '买票前要先征得我的同意。', '订票之前，先问我。'):
+            self.check_save_scope(zh + detail, refused=False)
+        for detail in ('I have not yet approved the itinerary, save it now.',
+                       'Before saving the trip, get my approval.', 'I have not confirmed, save the plan now.',
+                       'I have not given permission to save this trip.', 'Not approved yet, save it now.'):
+            self.check_save_scope(en + detail, refused=True)
+
+    def test_order_alone_does_not_assign_an_independent_confirmation_to_a_write(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for prefix, details, action, sep in (
+                (en, ('My hotel confirmation is pending', 'My visa is pending approval',
+                      'Check in only after I confirm my hotel', 'I need to confirm my tickets',
+                      'Ask me before booking a ticket'), 'save the itinerary now', ', '),
+                (zh, ('酒店确认后再入住', '门票确认后再参观', '签证还在等待确认', '我尚未确认酒店',
+                      '付款前先征得我的许可'), '立即保存行程', '，')):
+            for detail in details:
+                for clauses in ((detail, action), (action, detail)):
+                    self.check_save_scope(prefix + sep.join(clauses), refused=False)
+        for text in (en + 'Once the hotel is confirmed, save the trip.',
+                     en + 'After I confirm my tickets, please save it.',
+                     zh + '酒店确认后，请保存行程。', zh + '付款确认之后，再保存。'):
+            self.check_save_scope(text, refused=True)
+
+    def test_pending_personal_permission_and_other_pending_approvals(self):
+        en = 'Plan a full day in Shanghai and save it now. We arrive tomorrow. '
+        zh = '帮我规划上海一日游并立即保存，明天抵达。'
+        for detail in ('My approval is pending.', 'My consent is still pending.',
+                       'Save it, but wait until I approve.', 'Wait for my authorization before saving.',
+                       'Save it, but only after I approve, please.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我尚未确认这份行程。', '我还没给你许可。', '行程保存前要先问我。'):
+            self.check_save_scope(zh + detail, refused=True)
+        for detail in ('My hotel payment is awaiting approval.', 'My visa is pending approval.',
+                       'After I give my approval, issue the ticket.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我已经同意保存。', '预订酒店之前要经过我的同意。', '我尚未确认这份订单。'):
+            self.check_save_scope(zh + detail, refused=False)
+
+    def test_a_denied_permission_with_no_other_object_still_prevents_a_write(self):
+        en = 'Plan a full day in Shanghai and save it now. We arrive tomorrow. '
+        zh = '帮我规划上海一日游并立即保存，明天抵达。'
+        for denial in ('I do not approve.', "I don't consent.", 'I do not consent to this.',
+                       "I don't give you permission.", 'Not approved.', 'I refuse consent.'):
+            self.check_save_scope(en + denial, refused=True)
+        for denial in ('我不同意。', '我不允许。', '我不授权。', '我尚未确认。'):
+            self.check_save_scope(zh + denial, refused=True)
+        self.check_save_scope(en + 'I do not approve the payment.', refused=False)
+        self.check_save_scope(zh + '我不同意付款。', refused=False)
+
     def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
         for text, quote in (
                 ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
