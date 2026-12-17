@@ -16,6 +16,8 @@ public struct LioMePages {
     let memory: (any LioUnderstandingMemoryControlling)?
     /// The existing confirmation page for the deletion `memory` last prepared. It closes itself.
     let memoryDeletion: (@MainActor () -> AnyView?)?
+    /// "How Lio sees you" (#2672). nil until a host supplies its sources, and then shown only with the build's switch.
+    var lioView: LioMeLioViewSources?
 
     public init<General: View, About: View>(
         deletion: AnyView? = nil, signOut: (@MainActor () -> Void)? = nil, profile: LioMeProfileSource? = nil,
@@ -581,6 +583,15 @@ struct LioMeHomePage: View {
 
     private var pagesSection: some View {
         Section {
+            if LioMeLioViewFeature.enabledInBuild, let sources = pages.lioView {
+                NavigationLink {
+                    LioMeLioViewPage(language: language, sources: sources, memories: memoryState.items,
+                                     manage: memoryPage == nil ? nil : { showingMemory = true })
+                } label: {
+                    LioMeRowLabel(language: language, symbol: "eye", en: "How Lio sees you", zh: "Lio 眼中的你")
+                }
+                .accessibilityIdentifier("lio.me.lio-view")
+            }
             NavigationLink {
                 LioMeSettingsPage(language: language, pages: pages)
             } label: {
