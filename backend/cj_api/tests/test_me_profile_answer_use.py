@@ -5,7 +5,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from cj_api import me_profile_answer_use as use
+from cj_api import me_profile, me_profile_answer_use as use
 
 TEXT = 'fixture.answer'
 NOW = datetime(2026, 12, 17, tzinfo=timezone.utc)
@@ -119,6 +119,50 @@ class Consent(unittest.TestCase):
         self.assertEqual(updated.wire(self.allowed, saved=SAVED)['answers'], 'none')
         new = apply(self.allowed, policy=updated, enabled=True, consent_text_version='fixture.next')
         self.assertEqual(new, use.State(3, {'enabled': use.Consent(NOW, 'fixture.next')}))
+
+    def test_reopening_parent_does_not_restore_any_child_or_accept_a_delayed_grant(self):
+        off = apply(self.allowed, enabled=False)
+        reopened = apply(off, enabled=True, consent_text_version=TEXT)
+        self.assertEqual(POLICY.wire(reopened, saved=SAVED)['sensitive'], {'halal': False, 'allergy': False})
+        with self.assertRaises(use.Conflict):
+            apply(reopened, revision=self.allowed.revision, sensitive={'halal': True}, consent_text_version=TEXT)
+
+    def test_removing_then_resaving_a_need_never_restores_answer_consent(self):
+        saved = me_profile.merge(me_profile._EMPTY, {'needs': ['halal', 'allergy']}, 'fixture.save', 't0')
+        deleted = me_profile.merge(saved, {'needs': ['halal']}, None, 't1')
+        resaved = me_profile.merge(deleted, {'needs': ['halal', 'allergy']}, 'fixture.save', 't2')
+        both = apply(self.allowed, sensitive={'halal': True}, consent_text_version=TEXT)
+        for state in (both, self.basic):
+            with self.subTest(revision=state.revision):
+                reduced = state.after_needs_change(before=saved['needs'].keys(), after=deleted['needs'].keys())
+                self.assertEqual(reduced.revision, state.revision + 1)
+                self.assertNotIn('allergy', reduced.grants)
+                self.assertNotIn('allergy', POLICY.wire(reduced, saved=deleted['needs'])['sensitive'])
+                restored = reduced.after_needs_change(before=deleted['needs'].keys(), after=resaved['needs'].keys())
+                self.assertEqual(restored, use.State(state.revision + 2, reduced.grants))
+                self.assertEqual(POLICY.wire(restored, saved=resaved['needs'])['sensitive'],
+                                 {'halal': 'halal' in state.grants, 'allergy': False})
+                with self.assertRaises(use.Conflict):
+                    apply(restored, revision=state.revision, sensitive={'allergy': True}, consent_text_version=TEXT)
+                fresh = apply(restored, sensitive={'allergy': True}, consent_text_version=TEXT)
+                self.assertEqual(fresh.grants['allergy'], use.Consent(NOW, TEXT))
+                self.assertIs(fresh.after_needs_change(before=saved['needs'].keys(), after=resaved['needs'].keys()),
+                              fresh)
+
+    def test_notice_change_and_withdrawal_in_either_order_block_delayed_consent(self):
+        updated = use.AnswerUse('fixture.next', sensitive_enabled=True)
+        grant = dict(policy=updated, enabled=True, consent_text_version=updated.text_version,
+                     revision=self.allowed.revision)
+        withdrawn = apply(self.allowed, policy=updated, enabled=False, revision=0)
+        self.assertEqual(withdrawn, use.State(3))
+        with self.assertRaises(use.Conflict):
+            apply(withdrawn, **grant)
+        renewed = apply(self.allowed, **grant)
+        with self.assertRaises(use.ConsentVersion):
+            apply(renewed, policy=updated, sensitive={'allergy': True}, consent_text_version=TEXT)
+        off = apply(renewed, policy=updated, enabled=False, revision=self.allowed.revision)
+        self.assertEqual(off, use.State(4))
+        self.assertEqual(POLICY.wire(off, saved=SAVED)['answers'], 'none')
 
     def test_sensitive_switch_off_hides_saved_keys_and_rejects_grants_but_allows_withdrawal(self):
         policy = use.AnswerUse(TEXT)

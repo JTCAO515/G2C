@@ -5,6 +5,7 @@ State and saved needs under the same scope lock as profile edits, and persist ch
 returning wire(). A profile edit must invalidate removed grants and advance revision in that
 same transaction, even when the answer-use route is off.
 """
+from collections.abc import Set
 from dataclasses import dataclass, field
 from datetime import datetime
 import json
@@ -80,6 +81,14 @@ class Consent:
 class State:
     revision: int = 0
     grants: dict[str, Consent] = field(default_factory=dict)
+
+    def after_needs_change(self, *, before: Set[str], after: Set[str]) -> 'State':
+        """Compare saved need codes under the profile write lock, even when answer use is off."""
+        if before == after:
+            return self
+        # A pending grant must also expire when a previously ungranted need is removed.
+        kept = {k: v for k, v in self.grants.items() if k == 'enabled' or (k in before and k in after)}
+        return State(self.revision + 1, kept)
 
 
 @dataclass(frozen=True)
