@@ -1,7 +1,124 @@
 {
   "schema": 1,
-  "currentBuild": 100,
+  "currentBuild": 101,
   "releases": [
+    {
+      "build": 101,
+      "previousBuild": 100,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "101（内部测试组）：强退 App 后重新打开，会先向服务器核对并恢复 Apple、Google 的登录，不必重新登录。",
+              "打开 App 直接进登录页，不再先出现内测说明页；已登录的直接进 App。",
+              "行程：可以在指定的某一天直接加地点和时段，一次保存，整站可撤销；改某一站的时间或换地点前会先确认，并留一步撤销。已保存的行程换了地点后，路书、地图和打车的目的地一起跟着变。",
+              "打车：起点默认用你当前的位置，可一键切回；行程里的站点换了或改了地址，不再沿用旧的终点。",
+              "工具首页把翻译、出示卡、回酒店放在前面，常用子项可以直接进；去掉了装饰图标。Metro 城市卡改为英文在上、中文在下，加入 41 座城市的当地地标。",
+              "地点收藏改称本机「想去」；抵达首页显示已保存酒店的中文地址，可一键给司机看；大字号下语言选择能完整显示。",
+              "离线页分清本机行程和路书，并说明同步状态还没有确认；行程地图区分「没有安排」「没有坐标」「加载失败」。",
+              "景点预约规则更新：陕西历史博物馆本馆和秦汉馆的预约、节假日闭馆说明分开写清。",
+              "「我的」页重做：去掉旅行护照和印章，新增「Lio 对你的了解」，列出已保存的记忆，可暂停记忆、逐条删除或全部清空；设置、账号、邀请三页换了新界面。",
+              "问外国人出入境、居留等问题该找谁时，Lio 的资料里新增国家移民管理机构 12367 热线。",
+              "本版把之前关着的大部分功能打开，供内部测试：记忆、读对话同意、位置同意、共享地点、面对面、醒狮状态和分享、地点工具、行程商务。其中要服务器配合的部分，服务器没打开时不会出现或用不了。"
+            ],
+            "en": [
+              "101 (internal testing group): after you force-quit the app and open it again, it checks with the server and restores your Apple or Google sign-in, so you do not have to sign in again.",
+              "The app now opens straight on the sign-in page, without the internal-testing notice page first; if you are already signed in it goes straight into the app.",
+              "Trips: you can add a place and a time slot straight to a chosen day, saved in one step and undone as a whole; changing the time of a stop or swapping its place asks first and keeps one undo. When a saved trip changes a place, the roadbook, the map and the taxi destination follow it.",
+              "Taxi: the pickup point now defaults to where you are, with one tap to switch back; when a stop in the trip is replaced or its address changes, the old destination is no longer kept.",
+              "The Tools home puts Translate, Show Card and Back to Hotel first and takes the common sub-items straight in; the decorative icons are gone. Metro city cards now show English above Chinese and add local landmarks for 41 cities.",
+              "Saved places are now called “Want to go” on this phone; the arrival home shows the Chinese address of your saved hotel to show a driver in one tap; with large text, the language picker shows in full.",
+              "The offline page tells trips saved on this phone from roadbooks and says that the sync status is not confirmed; the trip map tells “nothing scheduled”, “no coordinates” and “failed to load” apart.",
+              "Sight booking rules updated: the booking and holiday-closure notes for the Shaanxi History Museum main hall and the Qin-Han Hall are now written separately.",
+              "Me is rebuilt: the travel passport and stamps are gone, and a new “What Lio knows about you” lists your saved memories, where you can pause memory, delete them one by one or clear them all; Settings, Account and Invite have a new look.",
+              "For questions about whom to call on entry, exit or residence matters as a foreigner, Lio now has the 12367 immigration hotline in its information.",
+              "This build switches on most of the features that were off, for internal testing: memory, chat review consent, location consent, shared places, face-to-face, lion states and sharing, place tools and trip business items. Parts that need the server do not appear or do not work until the server opens them."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "构建 101 接续 100：主要是行程编辑更稳（加地点、改时间、换地点都有确认和撤销）、打车起点、工具首页、「我的」页和离线页的整理，以及强退后恢复登录。之前关着的功能大多在这一版打开了。"
+            ],
+            "en": [
+              "Build 101 follows build 100: mainly steadier trip editing (adding places, changing times and swapping places all confirm and can be undone), the taxi pickup, a tidier Tools home, Me and offline page, and restoring sign-in after a force-quit. Most features that were off before are switched on in this build."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "用 Apple、Google 各登录一次，强退 App 再打开，看是不是还在登录状态；退出登录后再试下一种。",
+              "在一个行程里给某一天加地点和时段，再撤销；改一站的时间，再换一个地点，看路书、地图和打车目的地有没有跟着变；打车默认起点应是你当前的位置。",
+              "打开「我的」，看「Lio 对你的了解」里的记忆对不对，试暂停记忆和删除一条；飞行模式下再打开 App，看离线页里本机行程和路书是不是分开显示。",
+              "把系统字号调到最大，看工具首页、「我的」和语言选择有没有被截断。发现不对，请记下时间和做了什么，连同截图发到内部测试群。"
+            ],
+            "en": [
+              "Sign in once with Apple and once with Google; force-quit the app and open it again to see whether you are still signed in; sign out before trying the next one.",
+              "In a trip, add a place and a time slot to one day and undo it; change the time of a stop, then swap its place, and check that the roadbook, the map and the taxi destination follow; the taxi pickup should default to where you are.",
+              "Open Me and check that the memories under “What Lio knows about you” are right, and try pausing memory and deleting one; then open the app in airplane mode and check that the offline page shows the trips on this phone and the roadbooks apart.",
+              "Set the system text size to the largest and check that the Tools home, Me and the language picker are not cut off. If anything looks wrong, note the time and what you did and send it with a screenshot to the internal test group."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "这一版只发内部测试组，不发外部测试员。",
+              "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
+              "登录后的设置步骤（称呼、出生年月、需要）已经做在这一版里，但服务器还没打开：现在不会出现，也不会收集这些资料，「我的」里也没有这几项，这一版不用测。",
+              "提醒（含末班车提示、天气提醒）和服务器保存的统一行程（旅程）在服务器上都还没打开，这一版不用测。",
+              "新打开的功能都是第一次给内部组用，哪里不对请截图发内部测试群；机场和火车站信息仍是草稿。"
+            ],
+            "en": [
+              "This build goes to the internal testing group only, not to external testers.",
+              "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
+              "The setup steps after sign-in (name, birth month and year, travel requirements) are in this build, but the server has not opened them yet: they do not appear, nothing is collected and Me does not show these fields. There is nothing to test here yet.",
+              "Reminders (including last-service tips and weather alerts) and the single server-side trip (the journey) are not open on the server yet. There is nothing to test here in this build.",
+              "The newly opened features are being used by the internal group for the first time; please send a screenshot to the internal test group if anything is off. Airport and station information is still a draft."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "强退后重新打开时，App 会把保存的登录凭证发到我们的服务器核对，确认还有效才恢复登录。",
+              "隐私政策更新到 1.7（12 月 16 日生效），写明设置步骤里的称呼、出生年月和勾选的需要怎么保存和删除；服务器打开这项功能之前不会收集。"
+            ],
+            "en": [
+              "When you open the app again after a force-quit, it sends the saved sign-in token to our server to check that it is still valid before it restores your sign-in.",
+              "The privacy policy is updated to 1.7 (effective 16 December). It says how the name, birth month and year and ticked travel requirements from the setup steps are stored and deleted; none of this is collected until the server opens the feature."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 100,
       "previousBuild": 61,
@@ -106,105 +223,6 @@
             "en": [
               "Apple and Google sign-in are now open on the server: when you sign in, the app sends the sign-in token from Apple or Google to our server to verify it.",
               "The trip home asks our server for the list and details of the trips your account has saved (viewing only, no changes) and shows them with the ones saved on this phone."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 61,
-      "previousBuild": 60,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "61（正式登录验收版，只发内部测试组）：第一次接上正式登录，可以用邮箱和密码（注册、找回密码时用验证码确认邮箱）、Apple 或 Google 登录；登录页换成新设计（照片墙和漂浮的 Lio）。",
-              "服务端还没打开正式登录时，登录页只有「内部测试邀请码」入口，用邀请码登录和以前一样。",
-              "同时带上 60 之后的修复：回答没生成时可以点「再问一次」；回答页脚会跟到最底部，不再被输入框挡住；开屏和聊天首页换成醒狮；类别徽标改成图形；工具页重新分组，新增「回酒店」卡。",
-              "地点库补全多座城市；入境和景点预约规则更新；单方面免签政策延期到 2028 年 12 月 31 日，入境提示同步更新。"
-            ],
-            "en": [
-              "61 (sign-in check, internal testing group only): the first build with real sign-in, using an email and password (a code confirms the email when you register or reset the password), Apple or Google. The sign-in page has a new design (photo wall and a floating Lio).",
-              "Until sign-in is opened on the server, the sign-in page shows only the internal test invitation entry, and signing in with an invitation code works as before.",
-              "Also includes the fixes since build 60: tap “Ask again” when an answer could not be produced; the answer footer now follows to the bottom instead of hiding behind the input box; a lion on the launch screen and chat home; category badges are now pictures; Tools are regrouped, with a new “Back to hotel” card.",
-              "More cities in the place library; updated entry and sight booking rules; the unilateral visa-free arrangement now runs to 31 December 2028, and the arrival tips follow."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "构建 61 接续构建 60：加上正式登录（要等服务端打开才能用）和 60 之后的修复，主要的几条见上。"
-            ],
-            "en": [
-              "Build 61 follows build 60: it adds real sign-in (usable once the server opens it) and the fixes since 60; the main ones are listed above."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "先在只有邀请码入口时，用邀请码照常登录一次。",
-              "服务端打开后按顺序试：用邮箱注册并设密码（会收到验证码），退出后用密码登录，再点「忘记密码」重设；然后试 Apple 登录、Google 登录。每次登录后到「我的」退出，再试下一种。",
-              "验证码邮件：看发件人和标题，键盘上方自动填充的应是 6 位验证码。",
-              "登录不上或提示不对，请记下时间和登录方式，连同截图发到内部测试群。"
-            ],
-            "en": [
-              "First, with only the invitation entry showing, sign in with an invitation code as usual.",
-              "Once the server opens sign-in, try in order: register with an email and set a password (a code arrives by email), sign out and sign in with the password, then reset it from “Forgot password?”; then Apple, then Google. Sign out from Me after each one before trying the next.",
-              "Code emails: look at the sender and subject; the suggestion above the keyboard should be the 6-digit code.",
-              "If sign-in fails or a message looks wrong, note the time and the sign-in method and send it with a screenshot to the internal test group."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "这一版只发内部测试组，不发外部测试员。",
-              "正式登录由服务端分步打开：先邮箱和密码，再 Apple 和 Google；还没打开的方式不会出现在登录页。",
-              "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
-              "之前已列的照旧：航班号服务关着，机场和火车站信息是草稿；自动保存没开。"
-            ],
-            "en": [
-              "This build goes to the internal testing group only, not to external testers.",
-              "The server opens sign-in step by step: email and password first, then Apple and Google. A method that is not open yet does not appear on the sign-in page.",
-              "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
-              "As listed before: the flight number service is switched off, airport and station information is a draft, and autosave is off."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "新增联网：登录时，App 把你输入的邮箱、密码，或 Apple、Google 给出的登录凭证发到我们的服务器验证；密码在服务器上只存加密摘要，不存明文；验证码邮件由我们通过阿里云邮件推送发出。"
-            ],
-            "en": [
-              "New online use: when you sign in, the app sends the email and password you type, or the sign-in token from Apple or Google, to our server to verify it. The server keeps only a one-way hash of the password, never the password itself. Code emails are sent for us by Alibaba Cloud DirectMail."
             ]
           }
         }

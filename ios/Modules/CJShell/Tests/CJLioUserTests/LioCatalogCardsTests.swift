@@ -6,6 +6,13 @@ import Testing
 /// #2836: the app reads the card catalogue's cards (cards.1) as the server's examples describe them; a card it cannot
 /// read whole is left out on its own, an unknown kind included.
 struct LioCatalogCardsTests {
+    /// #3303: VoiceOver reads each local help sentence in the language it is written in.
+    @Test(arguments: [("报警请拨打 110。", "zh-Hans"), ("遇到紧急情况可拨 12345 或找酒店前台。", "zh-Hans"),
+                      ("Call 110 for the police.", "en"), ("Call 120 for an ambulance.", "en"), ("110", "en")])
+    func aLocalHelpSentenceIsSpokenInItsOwnLanguage(sentence: String, locale: String) {
+        #expect(LioCatalogCardCopy.spokenLocale(of: sentence).identifier == locale)
+    }
+
     private struct Example {
         let id: String
         let card: [String: Any]
