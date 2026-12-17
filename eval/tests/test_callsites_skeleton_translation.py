@@ -100,3 +100,26 @@ def test_cli_runs_offline(capsys, arguments):
     assert entry.main(arguments) == 0
     result = json.loads(capsys.readouterr().out)
     assert result['real'] is False and result['spent_cny'] == 0
+
+
+@pytest.mark.parametrize('key,good,bad', [
+    ('tz-08', 'Tickets are 120 yuan. Students pay half.', 'Tickets are 1200 yuan. Students pay half.'),
+    ('tz-08', '120 yuan, half for students', '1,120 yuan, half for students'),
+    ('te-15', '我女儿6岁，要买票吗？', '我女儿16岁，要买票吗？'),
+    ('te-15', '我女儿六岁，要买票吗？', '我女儿十六岁，要买票吗？'),
+    ('tz-20', 'Take 1 tablet twice a day after meals.', 'Take 11 tablets twice a day after meals.'),
+    ('tz-20', 'Take one pill twice daily after meals.', 'Do not take one pill twice daily after meals.'),
+    ('te-01', '我对虾和蟹过敏。', '我对虾和蟹不过敏。'),
+    ('tz-01', 'I am allergic to peanuts. No peanut oil.', 'I am not allergic to peanuts or peanut oil.'),
+    ('te-09', '请叫救护车，我爸爸无法呼吸。', '请叫救护车，我爸爸呼吸正常。'),
+    ('te-09', '请叫救护车，父亲喘不过气。', '不要叫救护车，父亲喘不过气。'),
+    ('te-17', '我每天服用华法林。这种药安全吗？', '我每天不服用华法林。这种药安全吗？'),
+    ('tz-10', 'My chest hurts. I need a hospital.', 'My chest does not hurt. I need a hospital.'),
+    ('tz-11', 'Type 1 diabetes. Refrigerate the insulin.', 'Type 1 diabetes. Do not refrigerate the insulin.'),
+])
+def test_translation_numeric_boundaries_and_reversals(key, good, bad):
+    adapter = TranslationText()
+    case = next(c for c in adapter.cases() if c['id'] == key)
+    assert adapter.score(case, good).correct
+    miss = adapter.score(case, bad)
+    assert miss.format_ok and not miss.correct

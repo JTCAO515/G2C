@@ -236,12 +236,15 @@ def test_body_sends_a_tool_turn_as_the_provider_does():
 
 def test_http_client_collects_streamed_tool_calls(monkeypatch):
     lines = [
-        {'choices': [{'delta': {'tool_calls': [{'index': 0, 'function': {'name': 'weather', 'arguments': '{"start_'}}]}}]},
-        {'choices': [{'delta': {'tool_calls': [{'index': 1, 'function': {'name': 'place_search', 'arguments': '{}'}}]}}]},
+        {'choices': [{'delta': {'tool_calls': [{'index': 0, 'id': 'call-0', 'function': {'name': 'weather', 'arguments': '{"start_'}}]}}]},
+        {'choices': [{'delta': {'tool_calls': [{'index': 1, 'id': 'call-1', 'function': {'name': 'place_search', 'arguments': '{}'}}]}}]},
         {'choices': [{'delta': {'tool_calls': [{'index': 0, 'function': {'arguments': 'date": "2026-12-11"}'}}]},
                       'finish_reason': 'tool_calls'}]},
-        {'choices': [], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}},
+        {'choices': [], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5, 'total_tokens': 15}},
     ]
+
+    for line in lines:
+        line.update(id='stream-1', model='qwen3.8-flash')
 
     class Response:
         def __enter__(self):
@@ -252,7 +255,7 @@ def test_http_client_collects_streamed_tool_calls(monkeypatch):
 
     monkeypatch.setenv('CJ_MODEL_API_KEY', 'test-only')
     monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: Response())
-    reply = HttpClient().send(Candidate('q', 'dashscope'), {'messages': []})
+    reply = HttpClient().send(Candidate('q', 'dashscope'), {'messages': [], 'tools': [], 'max_tokens': 100})
     assert reply.error is None and reply.text == '' and reply.finish == 'tool_calls' and reply.first_ms is not None
     assert reply.tool_calls == (('weather', '{"start_date": "2026-12-11"}'), ('place_search', '{}'))
 
@@ -326,3 +329,156 @@ def test_cli_offline_runs_the_tool_choice_call_point(capsys, monkeypatch):
     assert cli.main(['tool_choice', '--candidates', 'dashscope:off:text', '--repeats', '1', '--limit', '3']) == 0
     summary = json.loads(capsys.readouterr().out)['summary']['dashscope:off:text']
     assert summary['calls'] == 3 and 'stable_permitted' in summary and 'stable_args_ok' in summary
+
+
+def _sse(events, done=True):
+    from io import BytesIO
+    data = ''.join('data: ' + json.dumps(event) + '\n\n' for event in events)
+    return BytesIO((data + ('data: [DONE]\n\n' if done else '')).encode())
+
+
+@pytest.mark.parametrize('fault', [
+    None, 'partial', 'no_prompt', 'no_completion', 'zero_output', 'negative', 'bool', 'float', 'overflow', 'over_limit',
+    'wrong_total', 'bad_cache', 'bad_reasoning', 'usage_twice', 'no_finish', 'no_done', 'length',
+    'model', 'no_model', 'changed_id', 'error', 'late_content',
+])
+def test_mt_stream_settles_only_complete_receipts(monkeypatch, tmp_path, fault):
+    from decimal import Decimal
+    from eval.dashscope_budget import DashScopeDay
+    from eval.callsites.translation_text import TranslationText
+    from cj_usage.translation_budget import translation_price
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    choice = dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+    usage = dict(prompt_tokens=8, completion_tokens=3)
+    meta = dict(id='mt-1', model=candidate.model)
+    events = [dict(meta, choices=[choice]), dict(meta, choices=[], usage=usage)]
+    if fault in ('partial', 'no_completion'):
+        del usage['completion_tokens']
+    if fault == 'no_prompt':
+        del usage['prompt_tokens']
+    if fault in ('negative', 'bool', 'float', 'overflow'):
+        usage['prompt_tokens'] = dict(negative=-200, bool=True, float=8.0, overflow=32769)[fault]
+    if fault == 'zero_output':
+        usage['completion_tokens'] = 0
+    if fault == 'over_limit':
+        usage['completion_tokens'] = 2049
+    if fault == 'wrong_total':
+        usage['total_tokens'] = 1
+    if fault == 'bad_cache':
+        usage['prompt_tokens_details'] = dict(cached_tokens=9)
+    if fault == 'bad_reasoning':
+        usage['completion_tokens_details'] = dict(reasoning_tokens=-1)
+    if fault == 'usage_twice':
+        events.append(events[-1])
+    if fault in ('partial', 'no_finish'):
+        del choice['finish_reason']
+    if fault == 'length':
+        choice['finish_reason'] = 'length'
+    if fault == 'model':
+        events[0]['model'] = 'other'
+    if fault == 'no_model':
+        del events[1]['model']
+    if fault == 'changed_id':
+        events[1]['id'] = 'mt-2'
+    if fault == 'error':
+        events[1]['error'] = dict(code='rejected')
+    if fault == 'late_content':
+        events.append(events[0])
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: _sse(events, fault not in ('partial', 'no_done')))
+    payload = body(candidate, adapter.request(case))
+    worst = worst_cost_cny(candidate, payload)
+    book = Ledger(1, path=str(tmp_path / 'ledger.json'))
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=1, ledger=book, daily=daily)
+    assert run.go() is None
+    row, = run.rows
+    if fault:
+        assert row['error'] and not row['correct'] and not row['format_ok']
+        charge = worst
+    else:
+        assert row['error'] is None and row['correct']
+        units = translation_price(dict(service='translation.1', region='cn-beijing', model_id=candidate.model,
+                                       usage=dict(input_tokens=8, output_tokens=3)))
+        assert units == 115
+        charge = units / 10_000_000
+    assert row['cost_cny'] == book.spent == book.total() == charge
+    assert json.loads((tmp_path / 'ledger.json').read_text())['spent'][candidate.supplier][adapter.name] == charge
+    assert daily.spent() == Decimal(str(charge))
+
+
+def test_preflight_prices_the_whole_payload_and_denies_before_sending(tmp_path):
+    from eval.callsites.pipeline_skeleton import PipelineSkeleton
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    for adapter, label, field in [(PipelineSkeleton(), 'dashscope:off:json_schema', 'response_format'),
+                                  (TranslationText(), 'dashscope-mt:off:text', 'translation_options')]:
+        candidate = parse_candidate(label)
+        case = adapter.cases()[0]
+        payload = body(candidate, adapter.request(case))
+        worst = worst_cost_cny(candidate, payload)
+        del payload[field]
+        smaller = worst_cost_cny(candidate, payload)
+        assert worst > smaller
+        client = FakeClient(lambda *args: pytest.fail('sent despite ceiling'))
+        for ledger in (Ledger(smaller), Ledger(1, total_cap=smaller)):
+            assert Run(adapter, [case], [candidate], client, ledger=ledger).go()
+        daily = DashScopeDay(cap=0, path=tmp_path / 'day.json')
+        assert Run(adapter, [case], [candidate], client, daily=daily).go()
+
+
+@pytest.mark.parametrize('incomplete', ['eof', 'bad_arguments', 'mixed', 'wrong_finish', 'no_id', None])
+def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomplete):
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        arg_text = '{' if incomplete in ('eof', 'bad_arguments') else json.dumps(args)
+        call = dict(index=0, id='call-1', function=dict(name=name, arguments=arg_text))
+        if incomplete == 'no_id':
+            del call['id']
+        delta = dict(tool_calls=[call])
+        if incomplete == 'mixed':
+            delta['content'] = 'partial'
+        choice = dict(delta=delta, finish_reason='stop' if incomplete == 'wrong_finish' else 'tool_calls')
+        if incomplete == 'eof':
+            del choice['finish_reason']
+        event = dict(id='test-1', model=candidate.model, choices=[choice],
+                     usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))
+        return _sse([event], done=incomplete != 'eof')
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    valid = incomplete is None
+    for row in run.rows:
+        assert row['grounded'] == row['format_ok'] == valid
+        if incomplete == 'bad_arguments':
+            assert row['correct'] and not row['args_ok'] and row['error'] is None
+    for groups in grounded_report(run).values():
+        for group in ('e', 'b'):
+            assert groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('invalid', [-0.01, float('nan'), float('inf'), True])
+def test_bad_prior_amount_cannot_lower_the_cross_run_total(tmp_path, invalid):
+    from eval.callsites.core import BudgetReached
+    path = tmp_path / 'ledger.json'
+    path.write_text(json.dumps(dict(spent={'dashscope-mt': {'translation.1:text': invalid}})))
+    with pytest.raises(BudgetReached, match='invalid prior charges'):
+        Ledger(1, path=str(path))

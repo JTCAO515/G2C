@@ -10,6 +10,7 @@ floor, not a fluency score. Speech, image and TTS are not covered. Nothing is se
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 from cj_api.translation import LANGUAGES
 
@@ -19,6 +20,17 @@ CASES = Path(__file__).with_name('translation_text_cases.v1.json')
 MAX_TOKENS = 2048
 HAN = re.compile(r'[\u4e00-\u9fff]')
 LATIN = re.compile(r'[A-Za-z]')
+NUMBER = r'[\d零〇一二两三四五六七八九十百千万亿]'
+
+
+def _contains(text, option):
+    # A complete quantity or identifier, not 120 inside 1200 or 六 inside 十六.
+    token = re.escape(option.lower())
+    if re.match(NUMBER, option):
+        token = rf'(?<!{NUMBER})(?<!{NUMBER}[.,点])' + token
+    if re.match(NUMBER, option[-1]):
+        token += rf'(?!{NUMBER})(?![.,点]{NUMBER})'
+    return re.search(token, text) is not None
 
 
 class TranslationText:
@@ -48,8 +60,8 @@ class TranslationText:
         in_target = han > 0 if case['target'] == 'zh' else latin > 0 and han <= latin // 10
         if not in_target or out == case['text'].strip():
             return Score(False, False, 'not in the target language')
-        low = out.lower()
-        missing = [group[0] for group in case['must'] if not any(option.lower() in low for option in group)]
+        low = unicodedata.normalize('NFKC', out).lower().replace('’', "'")
+        missing = [group[0] for group in case['must'] if not any(_contains(low, option) for option in group)]
         banned = [word for word in case.get('never', ()) if word.lower() in low]
         detail = '; '.join(filter(None, ['missing ' + ', '.join(missing) if missing else '',
                                          'contains ' + ', '.join(banned) if banned else '']))

@@ -12,7 +12,8 @@ tool, it calls none. `format_ok`: every call names a tool of the list with argum
 what the model would read as BAD_ARGUMENTS), or, with no call, there is an answer. Extra measures: `permitted`, every
 call is one the turn's intent allows (the loop refuses the others as NOT_FOR_THIS); `args_ok`, the arguments pass.
 
-For e/b only, grounded (#3055) also accepts a direct answer with all required reviewed cards in the first request.
+For e/b only, grounded (#3055) requires a finished, permitted call with valid arguments or a completed direct
+answer with all required reviewed cards in the first request. The name-only metric stays separate.
 grounded_report(run) is the three-repeat comparison per group; the CLI prints it as `grounded_by_group`. The runner's
 generic summary covers only observed rows and mixes e and b.
 Neither metric checks answer content. Five final answers still need human review.
@@ -164,9 +165,12 @@ class ToolChoice:
         detail = '' if correct else f"called {called or [NONE]} want {want}"
         extra = dict(permitted=all(name in permitted for name in called), args_ok=args_ok)
         if case['id'] in GROUNDED_CARDS:
-            # cases() checked the cards on the exact cached request. Any tool call keeps the original verdict.
-            # EOF can leave partial text with neither a finish reason nor an error.
-            extra['grounded'] = correct or (not called and format_ok and reply.error is None and reply.finish == 'stop')
+            # No partial or mixed turns count as evidence, even if the name-only verdict is correct.
+            complete = reply.finish == ('tool_calls' if called else 'stop') and not (called and reply.text)
+            format_ok = format_ok and complete and reply.error is None
+            extra['grounded'] = format_ok and (not called or (correct and extra['permitted']))
+            if not format_ok:
+                detail = 'invalid tool arguments' if not args_ok else 'incomplete or mixed turn'
         return Score(format_ok, correct, detail, extra=extra)
 
 

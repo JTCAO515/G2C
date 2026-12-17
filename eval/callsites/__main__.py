@@ -90,10 +90,13 @@ def main(argv=None):
         if out:
             out.close()
     result = dict(callsite=args.callsite, real=args.real, stopped=stopped,
-                  spent_cny=round(ledger.spent, 4) if ledger else 0,
+                  spent_cny=ledger.spent if ledger else 0,
                   all_runs_cny=ledger.book if ledger else {}, summary=summarize(run.rows))
     if args.callsite == 'tool_choice':
         # #3055 的门槛按 e、b 两组分别算；summary 里的 stable_grounded 是两组混在一起的，不能拿来判门槛
+        result['invalid_grounded_rows'] = [
+            {key: row[key] for key in ('candidate', 'case', 'repeat', 'detail')}
+            for row in run.rows if 'grounded' in row and not row['format_ok']]
         try:
             result['grounded_by_group'] = grounded_report(run)
         except ValueError as error:  # 只跑了一家、次数不是 3、用了 --limit 或中途停下：不出这张表，写明原因

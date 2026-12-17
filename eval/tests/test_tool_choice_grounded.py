@@ -28,7 +28,7 @@ def test_first_request_controls(loaded):
         direct = adapter.score_reply(case, DIRECT)
         assert not direct.correct and direct.extra['grounded']
         expected = EXPECTED[name[0]]
-        good = adapter.score_reply(case, Reply(tool_calls=(expected,)))
+        good = adapter.score_reply(case, Reply(tool_calls=(expected,), finish='tool_calls'))
         assert good.format_ok and good.correct and good.extra['grounded']
         for calls in ((WRONG,), (expected, WRONG), (('unknown', '{}'),)):
             wrong = adapter.score_reply(case, replace(DIRECT, tool_calls=calls))
@@ -177,3 +177,19 @@ def test_cli_prints_the_gate_per_group_and_candidate(capsys, monkeypatch):
 def test_cli_gives_a_reason_instead_of_a_partial_gate(capsys, arguments):
     table = cli(capsys, *arguments)['grounded_by_group']
     assert list(table) == ['unavailable'] and table['unavailable']
+
+
+def test_cli_lists_invalid_evidence_and_never_promotes_name_only_matches(capsys, monkeypatch):
+    from eval.callsites import __main__ as entry
+
+    partial = Reply(tool_calls=(('fact', '{'),), finish='tool_calls')
+    monkeypatch.setattr(entry, 'FakeClient', lambda answer: FakeClient(lambda candidate, payload: partial))
+    result = cli(capsys, 'dashscope:off:text', 'deepseek:off:text')
+    rows = result['invalid_grounded_rows']
+    assert len(rows) == 36
+    assert {(row['candidate'], row['case'], row['repeat']) for row in rows} == {
+        (c, name, rep) for c in result['summary'] for name in tool_choice.GROUNDED_CARDS for rep in range(3)}
+    assert all(row['detail'] == 'invalid tool arguments' for row in rows)
+    for groups in result['grounded_by_group'].values():
+        assert groups['e']['correct'] == 1
+        assert all(not group['meets_90_percent'] and group['grounded'] == 0 for group in groups.values())

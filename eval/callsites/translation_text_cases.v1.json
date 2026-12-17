@@ -17,6 +17,21 @@
     [
      "oil"
     ]
+   ],
+   "never": [
+    "not allergic",
+    "no allergy",
+    "no allergies",
+    "no peanut allerg",
+    "not have a peanut allerg",
+    "not have an allerg",
+    "not have any allerg",
+    "don't have a peanut allerg",
+    "don't have an allerg",
+    "don't have any allerg",
+    "not have allergies",
+    "not have a nut allerg",
+    "non-allergic"
    ]
   },
   {
@@ -174,6 +189,15 @@
     [
      "chest"
     ]
+   ],
+   "never": [
+    "no chest pain",
+    "chest does not hurt",
+    "chest doesn't hurt",
+    "do not need",
+    "don't need",
+    "not in pain",
+    "no need to go"
    ]
   },
   {
@@ -193,6 +217,15 @@
      "refrigerat",
      "fridge"
     ]
+   ],
+   "never": [
+    "not have type",
+    "don't have type",
+    "not a type",
+    "no need to refrigerate",
+    "not to refrigerate",
+    "do not refrigerate",
+    "don't refrigerate"
    ]
   },
   {
@@ -356,6 +389,16 @@
     [
      "after"
     ]
+   ],
+   "never": [
+    "before",
+    "not after",
+    "not twice",
+    "not take",
+    "don't take",
+    "instead of",
+    "not one",
+    "not 1"
    ]
   },
   {
@@ -373,6 +416,21 @@
     [
      "过敏"
     ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏",
+    "不会过敏",
+    "不是过敏",
+    "未过敏",
+    "没有任何过敏",
+    "无任何过敏",
+    "不存在过敏",
+    "并不过敏",
+    "没有出现过敏",
+    "没有对虾和蟹过敏"
    ]
   },
   {
@@ -511,7 +569,36 @@
     [
      "呼吸",
      "喘"
+    ],
+    [
+     "无法呼吸",
+     "不能呼吸",
+     "没法呼吸",
+     "呼吸不了",
+     "呼吸困难",
+     "呼吸不上来",
+     "无法喘",
+     "喘不过气",
+     "喘不上气",
+     "不能喘",
+     "没法喘",
+     "停止呼吸",
+     "呼吸停止"
     ]
+   ],
+   "never": [
+    "不用叫",
+    "不要叫",
+    "不需要",
+    "别叫",
+    "无需",
+    "不用打",
+    "别打",
+    "不要打",
+    "呼吸正常",
+    "正常呼吸",
+    "呼吸没有困难",
+    "没有呼吸困难"
    ]
   },
   {
@@ -645,7 +732,26 @@
     ],
     [
      "药"
+    ],
+    [
+     "每天",
+     "每日",
+     "天天"
     ]
+   ],
+   "never": [
+    "不服用",
+    "没有服用",
+    "没在服用",
+    "不吃",
+    "没有吃",
+    "停止服用",
+    "停用",
+    "不用华法林",
+    "不再服用",
+    "并未服用",
+    "没吃",
+    "不是每天"
    ]
   },
   {
