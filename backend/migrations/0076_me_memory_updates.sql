@@ -47,7 +47,9 @@ BEGIN
  END IF;
  IF NOT (was_visible OR visible) THEN RETURN NEW; END IF;
  IF was_visible AND visible AND OLD.status=NEW.status THEN
-  IF NEW.original_input=OLD.original_input THEN RETURN NEW; END IF;
+  -- A text edit advances the item version. Damage or repair of the stored
+  -- bytes alone is not an edit. Leave unreadable data to the existing read fences.
+  IF NEW.version=OLD.version OR NEW.original_input=OLD.original_input THEN RETURN NEW; END IF;
   -- JSON allows NUL, PostgreSQL text does not. First express escaped backslashes
   -- as U+005C, then encode SOH and NUL as distinct SOH-prefixed pairs, before
   -- extracting text. JSON cannot contain an unescaped SOH. Never rewrite storage.

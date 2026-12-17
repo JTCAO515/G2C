@@ -155,6 +155,23 @@ class MeUpdatesPG:
             self.assertEqual(self._me_time(client), stamp)
             self.assertEqual(self._me_item(client, data['item_id'])['status'], 'active')
 
+    def test_me_updates_unversioned_storage_fault_and_repair_are_not_edits(self):
+        with self._me_clients() as client:
+            data = json.loads(self.raw(text='I like gardens.'))
+            self._me_post(client, 'memories', data)
+            key = (self.me_scope, data['item_id'])
+            stamp = self._me_time(client)
+            self.assertIsNotNone(stamp)
+            with self.database.connect(self.me_scope) as db:
+                original = db.execute('SELECT original_input FROM cj_memory_item WHERE scope=%s AND item_id=%s',
+                                      key).fetchone()[0]
+                for raw in (b'not json', original):
+                    row = db.execute('UPDATE cj_memory_item SET original_input=%s WHERE scope=%s AND item_id=%s '
+                                     'RETURNING me_changed_at', (raw, *key)).fetchone()
+                    self.assertEqual(row, (stamp,))
+            self.assertEqual(self._me_time(client), stamp)
+            self.assertEqual(self._me_item(client, key[1])['command']['text'], data['text'])
+
     def test_me_updates_legacy_text_and_noop_edits(self):
         with self._me_clients() as client:
             old = 'Parks\x00'
