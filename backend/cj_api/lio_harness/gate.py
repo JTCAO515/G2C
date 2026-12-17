@@ -20,6 +20,17 @@ def old_allergy(request, state):
     return bool(allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries))
 
 
+def food_allergy(request, state, profile):
+    """A food allergy said in this conversation, an allergy entry of the traveler file, or an allergy constraint of the
+    profile. Narrower than old_allergy, which any safety entry satisfies (#3326)."""
+    from cj_message.lio_safety import allergy_context
+    from .contracts import category
+    said = [turn.text for turn in state.history if turn.role == 'traveler']
+    return bool(allergy_context((*said, request.text))
+                or any(entry.safety and category(entry.key) == 'allergy' for entry in state.traveler.entries)
+                or (profile is not None and any(key.startswith('allergy:') for key in profile.keys)))
+
+
 def safety_gate(request, state, profile=None):
     """`profile` is the turn's safety_profile.Profile (M-3, CJ_LIO_HARNESS_SAFETY_PROFILE=1; None while it is off).
     Without one the rule is old_allergy alone, as before. With one, old_allergy stays the floor and the profile only
@@ -50,7 +61,8 @@ def safety_gate(request, state, profile=None):
         if key:
             risk = 'decline'
             keys.append(key)
-    return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy, notice=found)
+    return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy,
+                food_allergy=food_allergy(request, state, profile), notice=found)
 
 
 def fixed_lines(request, gate):
@@ -128,7 +140,7 @@ def strip_vouching(text, request, gate):
     from cj_message.lio_safety import no_guarantee_enabled, strip_guarantees
     if not no_guarantee_enabled() or 'safety_profile' not in gate.keys:
         return text
-    if gate.profile is not None and not gate.allergy:
+    if (gate.profile is not None and not gate.allergy) or not getattr(gate, 'food_allergy', True):
         return text
     return strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
 

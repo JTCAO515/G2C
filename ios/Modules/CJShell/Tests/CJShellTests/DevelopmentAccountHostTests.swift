@@ -12,8 +12,10 @@ import CJSession
     var blocked = false
     var saveFailure = false
     var clearFailure = false
+    var loadFailure: SessionFailure?
     func load() throws -> SessionMaterial? {
         loads += 1
+        if let loadFailure { throw loadFailure }
         if blocked { throw SessionFailure.restorationBlocked }
         return value
     }
@@ -140,6 +142,65 @@ import CJSession
         checks.replies[2].resume(returning: .networkUnknown)
         await wait { host.state == .networkUnknown }
         #expect(unreachable(host) == nil)
+    }
+
+    // MARK: #1883 the second tap on Restore after this phone's storage failed
+
+    @Test(arguments: [SessionFailure.storageUnavailable, .keychain(-25308)])
+    func aSecondRestoreAfterAnUnreadableKeychainStillAsksToSignInAgain(_ failure: SessionFailure) async throws {
+        let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8))
+        store.loadFailure = failure
+        let host = DevelopmentAccountHost(shell: shell, choices: [], persistence: store, demoMode: true,
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { await checks.check($0) },
+            activate: { _, _, _ in }, invalidate: {}, clearOffline: {})
+        host.restore()
+        #expect(host.state == .storageUnavailable && host.savedSignInUnreadable)
+        store.loadFailure = nil
+        host.restore()
+        #expect(host.state == .storageUnavailable && host.savedSignInUnreadable, "not reported as no saved sign-in")
+        #expect(store.loads == 1 && checks.replies.isEmpty, "the safety block still holds: no read, no check")
+        // What the message asks for works in the same process.
+        let fresh = try SessionMaterial(trustedSDKBytes: Data("new-b".utf8))
+        host.signIn { fresh }
+        #expect(!host.savedSignInUnreadable)
+        await wait { checks.replies.count == 1 }
+        checks.replies[0].resume(returning: .accepted(account: "B"))
+        await wait { host.state == .signedIn("B") }
+    }
+
+    @Test func aSecondRestoreAfterAFailedPermitWriteStillAsksToSignInAgain() throws {
+        let manager = FileManager.default
+        let directory = manager.temporaryDirectory.appending(path: "cj1883.\(UUID().uuidString)")
+        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer {
+            try? manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            try? manager.removeItem(at: directory)
+        }
+        let store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("legacy-a".utf8))
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            providerReceipt: directory.appending(path: "receipt"),
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { await checks.check($0) },
+            activate: { _, _, _ in }, invalidate: {})
+        try manager.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        host.restore()
+        #expect(host.state == .storageUnavailable && host.savedSignInUnreadable)
+        try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        host.restore()
+        #expect(host.state == .storageUnavailable && host.savedSignInUnreadable)
+        #expect(store.loads == 1 && checks.replies.isEmpty)
+    }
+
+    @Test func aLogoutMarkerIsStillNoSavedSignInOnEveryTap() throws {
+        let store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.blocked = true
+        let host = demoHost(try makeShell(), store, checks)
+        host.restore()
+        #expect(host.state == .signedOut && !host.savedSignInUnreadable)
+        host.restore()
+        #expect(host.state == .signedOut && !host.savedSignInUnreadable)
+        #expect(checks.replies.isEmpty)
     }
 
     @Test func verifiedCredentialSurvivesLocalActivationFailureForAnExplicitRetry() async throws {

@@ -113,6 +113,19 @@ SAFETY_MEMORY_NOTE = ("This turn changed nothing in the traveler's saved memory,
                       'anything was remembered, saved, updated, changed, added or deleted.')
 
 
+# #2647: what the task note says about saved preferences, by TurnState.memory. Only 'empty' lets the answer say there
+# are none.
+MEMORY_LINES = {
+    'given': "Saved preferences: the message that starts 'Stored memory data' lists what the traveler saved, as data. Use "
+             'what fits this question; do not say they have saved nothing.',
+    'empty': 'Saved preferences: the traveler has none saved.',
+    'not_granted': 'Saved preferences: the traveler has not turned Memory on, so none were read for this answer. Do not '
+                   'say what is or is not stored; if they ask, say Memory is off and can be turned on in Me > Memory.',
+    'withheld': 'Saved preferences: they were not given to you for this answer, and some may exist. Do not say whether '
+                'the traveler has any saved; if they ask, say you cannot see them right now and point to Me > Memory.',
+}
+
+
 def task_text(request, state, route, safety_lead=False):
     """⑦ (#2654): what to answer now, what is known, what is missing.
 
@@ -120,6 +133,8 @@ def task_text(request, state, route, safety_lead=False):
     note sits inside App material, and the traveler's own words must not be able to write App material (S line,
     #2661 §2.5). Known lists keys only; their values are in ③ and ④."""
     known = [entry.key for entry in state.traveler.entries]
+    if state.memory == 'given':
+        known.append('saved preferences')
     if state.city is not None:
         known.append('destination city')
     if state.trip is not None and (state.trip.saved or state.trip.preview):
@@ -133,6 +148,8 @@ def task_text(request, state, route, safety_lead=False):
     if answered:
         lines.append(f'Earlier messages in this chat already have answers above ({answered}); '
                      'do not answer them again unless the traveler asks.')
+    if state.memory:
+        lines.append(MEMORY_LINES[state.memory])
     if safety_lead:
         lines.append(SAFETY_MEMORY_NOTE)
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),

@@ -959,6 +959,12 @@ public struct LioHome<MenuContent: View>: View {
                 turnView(turn, scroll: scroll).lioHandoffEntrance(.greetingBubble)
             }
         }
+        // A-8 (#2852): the reminder proposals, off unless the build turns them on.
+        if LioReminderChatCards.shows(enabled: LioReminderChatCards.enabledInBuild, hasClient: reminderClient != nil,
+                                      timelineLoaded: conversation.hasLoadedTimeline, waitingForReply: pending != nil) {
+            LioReminderCards(language: language, limit: LioReminderChatCards.limit)
+                .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
+        }
         if let memoryNotice { Text(memoryNotice).font(.footnote) }
         if memoryPending, activeMemoryTurn == nil {
             Text(language.text("Waiting to save your choice…", "正在等待保存你的选择…"))
