@@ -218,6 +218,12 @@ enum LioMeUnderstanding {
         return all.compactMap { kind, rows in rows.isEmpty ? nil : LioUnderstandingGroup(kind: kind, rows: rows) }
     }
 
+    /// Whether a row draws its own delete button: every profile row, while the profile can be changed. Saved memories
+    /// are deleted on their own page's terms and draw none here.
+    static func showsDeleteButton(_ row: LioUnderstandingRow, editable: Bool) -> Bool {
+        editable && row.field != nil && row.memoryID == nil
+    }
+
     /// Removes what one profile row stands for.
     static func removing(_ field: LioUnderstandingRow.Field, from profile: LioMeProfile) -> LioMeProfile {
         var next = profile
