@@ -6,8 +6,11 @@ DO $$ BEGIN
     current_setting('transaction_isolation') NOT IN ('read committed', 'read uncommitted') THEN
   RAISE EXCEPTION '0075 down requires complete visibility and a fresh snapshot';
  END IF;
- IF EXISTS(SELECT 1 FROM public.cj_traveler_profile WHERE avatar_id IS NOT NULL) THEN
+ -- Removing an avatar need not imply that the traveler ever edited their profile.
+ IF EXISTS(SELECT 1 FROM public.cj_traveler_profile WHERE avatar_id IS NOT NULL OR updated_at IS NULL) THEN
   RAISE EXCEPTION 'traveler_avatar down refused: retained private data';
  END IF;
 END $$;
-ALTER TABLE public.cj_traveler_profile DROP COLUMN avatar_id;
+ALTER TABLE public.cj_traveler_profile
+ ALTER COLUMN updated_at SET NOT NULL,
+ DROP COLUMN avatar_id;

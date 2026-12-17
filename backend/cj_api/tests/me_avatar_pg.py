@@ -89,19 +89,60 @@ def main(config, conninfo):
     def wire(value):
         return dict(version='ME-AVATAR.1', avatar_id=value)
 
+    down = (DIR / 'down/0075_traveler_avatar.down.sql').read_text()
+
+    def read_profile():
+        response = http.get('/v4/me/profile', headers=headers(ALICE))
+        assert response.status_code == 200
+        return response.json()
+
+    def save_name(name):
+        response = http.put('/v4/me/profile', headers=dict(headers(ALICE), **octets),
+                            content=json.dumps(dict(version='ME-PROFILE.1', preferred_name=name)).encode())
+        assert response.status_code == 200 and response.json() == read_profile()
+        return response.json()
+
+    def time_column(conn):
+        return conn.execute("SELECT is_nullable,column_default FROM information_schema.columns "
+                            "WHERE table_schema='public' AND table_name='cj_traveler_profile' "
+                            "AND column_name='updated_at'").fetchone()
+
     first = get(ALICE)
     assert (first.status_code, first.json()) == (200, wire(None)) and first.headers['cache-control'] == 'no-store'
     assert put(ALICE, None).json() == wire(None)
     assert count('cj_message_scope', alice) == 0 and count('cj_traveler_profile', alice) == 0
     print('PASS never picked: null; a read or a removal creates no row')
 
+    empty = read_profile()
+    assert empty['updated_at'] is None
     for value in ('panda', 'monkey', 'koi', 'crane', 'lantern', 'xiaolongbao', 'train', 'dragon',
                   'rabbit', 'cat', 'yak', 'tiger', 'deer', 'camel', 'swallow', 'teapot'):
         assert (put(ALICE, value).json(), get(ALICE).json()) == (wire(value), wire(value))
+        assert read_profile() == empty
     assert count('cj_traveler_profile', alice) == 1
     refused = put(ALICE, 'phoenix')
     assert (refused.status_code, refused.json()) == (400, {'failure': 'invalid'}) and get(ALICE).json() == wire('teapot')
     print('PASS a new account picks and changes; a value outside the list is refused and nothing moves')
+
+    assert put(ALICE, None).json() == wire(None)
+    assert read_profile() == empty and save_name(None) == empty
+    with owner() as conn:
+        assert time_column(conn) == ('YES', 'clock_timestamp()')
+        assert conn.execute('SELECT avatar_id,updated_at FROM cj_traveler_profile').fetchall() == [(None, None)]
+        expect(lambda: conn.execute(down), 'P0001')
+        conn.rollback()
+    assert count('cj_traveler_profile', alice) == 1 and read_profile() == empty
+    print('PASS avatar-only changes preserve an unset profile time; removing the avatar still blocks down')
+
+    named = save_name('River')
+    assert named['preferred_name'] == 'River' and named['updated_at'] is not None
+    assert save_name('River') == named
+    cleared = save_name(None)
+    assert cleared['updated_at'] > named['updated_at']
+    assert cleared == dict(empty, updated_at=cleared['updated_at'])
+    assert save_name(None) == cleared
+    assert put(ALICE, 'teapot').json() == wire('teapot') and read_profile() == cleared
+    print('PASS the last field removal advances profile time once; repeat clear and new avatar preserve it')
 
     profile = http.put('/v4/me/profile', content=b'{"version":"ME-PROFILE.1","preferred_name":"Anna"}',
                        headers=dict(headers(ALICE), **octets))
@@ -109,10 +150,16 @@ def main(config, conninfo):
     assert get(ALICE).json() == wire('teapot')
     assert put(ALICE, None).json() == wire(None)
     kept = http.get('/v4/me/profile', headers=headers(ALICE)).json()
+    assert kept == profile.json() and kept['updated_at'] > cleared['updated_at']
     assert kept['preferred_name'] == 'Anna' and count('cj_traveler_profile', alice) == 1
     print('PASS profile and avatar share the row and leave each other alone')
 
     assert put(ALICE, 'koi').status_code == 200
+    assert read_profile() == kept
+    with owner() as conn:
+        # At this point the only row has a real profile time and an avatar.
+        expect(lambda: conn.execute(down), 'P0001')
+        conn.rollback()
     assert get(BOB).json() == wire(None)
     assert put(BOB, 'monkey').status_code == 200
     assert (get(ALICE).json(), get(BOB).json()) == (wire('koi'), wire('monkey'))
@@ -159,7 +206,6 @@ def main(config, conninfo):
     assert count('cj_traveler_profile', erin) == 0 and count('cj_message_scope', erin) == 0
     print('PASS retired account: no row')
 
-    down = (DIR / 'down/0075_traveler_avatar.down.sql').read_text()
     with owner() as conn:
         expect(lambda: conn.execute(down), 'P0001')
         conn.rollback()
@@ -171,13 +217,21 @@ def main(config, conninfo):
 
     with owner() as conn:
         conn.execute('UPDATE cj_traveler_profile SET avatar_id=NULL')
+    for isolation in ('REPEATABLE READ', 'SERIALIZABLE'):
+        with owner() as conn:
+            conn.execute('SET TRANSACTION ISOLATION LEVEL ' + isolation)
+            expect(lambda: conn.execute(down), 'P0001')
+            conn.rollback()
     with owner() as conn:
         conn.execute(down)
+        assert time_column(conn) == ('NO', 'clock_timestamp()')
         assert conn.execute("SELECT count(*) FROM information_schema.columns WHERE table_name='cj_traveler_profile' "
                             "AND column_name='avatar_id'").fetchone()[0] == 0
         conn.execute((DIR / '0075_traveler_avatar.sql').read_text())
+        assert time_column(conn) == ('YES', 'clock_timestamp()')
         assert conn.execute("SELECT has_column_privilege('cj_m1_runtime','public.cj_traveler_profile','avatar_id','UPDATE')").fetchone()[0]
         conn.rollback()
+    assert read_profile() == kept
     print('PASS down without avatars drops the column, and up adds it back')
 
 
