@@ -181,6 +181,9 @@ def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
              'Return every supplied day count with its own field_sources entry: for 三天, '
              'duration_days=3 and {field:"duration_days",source_index:<its original index>,quote:"三天"}. '
              'A known duration without that exact original source entry is invalid. '
+             'One day often has no digit: when the length of the requested plan is a day, a full day, one day, 一天 or 一整天, '
+             'return duration_days=1 and quote those exact words. Half a day, a date or weekday (a day in March, 哪一天), '
+             'someday (有一天想去) and one day inside a longer trip (第一天) state no length. '
              'Every known observation needs its own original field_sources entry; unstated values stay missing. '
              'No fixed commitments means fixed_items:[]; luxury describes a preference, not a fixed booking.')
     if discussion_only:
