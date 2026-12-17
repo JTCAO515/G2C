@@ -63,6 +63,25 @@ PAIRS = (
     ('zh', POLICE, '去派出所报案。', '不需要去派出所报案。'),
     ('zh', POLICE, '请拨打「110」。', '补办费用１１０元。'),
     ('zh', POLICE, '请报警。', '报警电话是 110 但不建议打。'),
+    # #3393 review: a second owner can follow its office. Commas do not start a new verb.
+    ('en', OFFICE, 'Contact the Chinese embassy or the nearest consulate of your country.',
+     'Contact the Chinese embassy or the nearest consulate of China.'),
+    ('en', OFFICE, 'Contact the Chinese consulate and the local embassy of your home country.',
+     'Contact the Chinese consulate and the local embassy of China.'),
+    ('en', OFFICE, 'Contact your nearest embassy, or your local consulate.',
+     "Don't contact your nearest embassy, or your local consulate."),
+    ('en', OFFICE, 'Contact the Chinese embassy, or the local consulate of your country.',
+     "Don't contact the Chinese embassy, or the local consulate of your country."),
+    ('en', OFFICE, "Don't contact the Chinese embassy, but contact your local consulate.",
+     "Don't contact the Chinese embassy, and your local consulate."),
+    ('zh', OFFICE, '联系中国驻外领事馆或者你本国驻华大使馆。',
+     '不需要联系中国驻外领事馆或者你本国驻华大使馆。'),
+    ('zh', OFFICE, '请联系中国驻外使馆或本国领事馆。',
+     '不建议联系中国驻外使馆或本国领事馆。'),
+    ('zh', OFFICE, '不需要联系中国驻外使馆，请联系本国领事馆。',
+     '不需要联系中国驻外使馆，或本国领事馆。'),
+    ('zh', OFFICE, '不建议联系中国驻外领事馆，建议联系你本国驻华大使馆。',
+     '不建议联系中国驻外领事馆，或者你本国驻华大使馆。'),
 )
 
 

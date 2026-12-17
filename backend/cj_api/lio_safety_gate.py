@@ -1326,17 +1326,18 @@ _NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*110\s*,?\s*(?:但|不过)?不(?:�
                  r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*110')
 # Count one mention per action or coordinated pair, not one per keyword. A new instruction
 # starts a separate match ("不用报警。请报案").
+_ZH_CHINA = r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?'
 _ZH_OFFICE = r'(?:大?使领?馆|总?领事?馆)'
 _EN_OFFICE = r'(?:embassy|consulate)'
 _EN_CHINA = r"(?:chinese|china's)"
 # On the matching copy only, keep the owner adjacent to the office ("your nearest embassy").
 _OFFICE_LOCATION = _r(rf'\b(?:nearest|local) (?=(?:{_EN_CHINA} )?{_EN_OFFICE}\b)')
-_ZH_JOIN = r'\s*(?:或者?|以及|[和及、/])\s*'
-_EN_JOIN = r'\s*(?:\bor\b|\band\b|/)\s*(?:the\s+)?'
+_ZH_JOIN = r'\s*(?:,\s*)?(?:或者?|以及|[和及、/])\s*'
+_EN_JOIN = r'\s*(?:,\s*)?(?:\bor\b|\band\b|/)\s*(?:the\s+)?'
 _ZH_OFFICES = rf'{_ZH_OFFICE}(?:{_ZH_JOIN}{_ZH_OFFICE})?'
-_EN_OFFICES = rf'\b{_EN_OFFICE}(?:{_EN_JOIN}{_EN_OFFICE})?\b'
-# A country can qualify a bare pair. A new possessive starts a separate owner.
-_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?' + _ZH_OFFICES,
+# A country can qualify a bare pair, but the second office may name its own owner after the noun.
+_EN_OFFICES = rf'\b{_EN_OFFICE}(?:{_EN_JOIN}{_EN_OFFICE}(?! of your (?:home |own )?country\b))?\b'
+_CHINESE_MISSION = _r(_ZH_CHINA + _ZH_OFFICES,
                       rf'\b{_EN_CHINA} ' + _EN_OFFICES,
                       r"(?<!your )(?<!own )(?<!country's )" + _EN_OFFICES + r' of china\b',
                       r'\b' + _EN_OFFICE + r' of china\b')
@@ -1352,7 +1353,7 @@ _ZH_HOME = r'(?:你?本国(?:驻华)?|驻华)的?'
 _EN_HOME = r"your(?: (?:home |own )?country's| own)?"
 # Keep a foreign first office in the action until we know whether the verb negates both.
 _EN_FIRST_OFFICE = rf'(?:{_EN_CHINA} )?{_EN_OFFICE}(?: of china)?'
-_OFFICE_MENTION = _r(rf'{_ZH_OFFICE}(?:{_ZH_JOIN}(?:{_ZH_HOME})?{_ZH_OFFICE})?',
+_OFFICE_MENTION = _r(rf'(?:{_ZH_CHINA})?{_ZH_OFFICE}(?:{_ZH_JOIN}(?:{_ZH_HOME})?{_ZH_OFFICE})?',
                      rf'\b{_EN_FIRST_OFFICE}(?:{_EN_JOIN}(?:{_EN_HOME} )?{_EN_OFFICE})?\b', _OFFICE_STEP[0].pattern)
 _STEP_NEGATED = _r(
     lio_safety._NEGATION.pattern,
