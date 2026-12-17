@@ -78,6 +78,24 @@ _NO_WRITE_EN = re.compile(
 # confirmation ("my hotel isn't confirmed") cannot withhold a different action.
 _APPROVAL = r'(?:confirmation|agreement|permission|consent|approval|authori[sz]ation)'
 _APPROVAL_ZH = r'(?:确认|同意|批准|许可|授权|允许)'
+# A direction to wait for the traveler is sufficient even when the operation
+# was named in another sentence. A bare confirmation must end there or lead
+# into a sequencing instruction; a following factual object belongs to it.
+_OWNER_DECISION = rf'(?:confirm|approve|agree|consent|authori[sz]e|say|give (?:you )?(?:my|our|the|{_APPROVAL}))'
+_OWNER_DECISION_ZH = rf'(?:{_APPROVAL_ZH}|点头|说(?:可以|好|行))'
+_WAIT_FOR_OWNER = re.compile(
+    rf'\b(?:wait|hold(?: off)?|pause|not) (?:until|till) (?:'
+    rf'(?:i|we) (?:explicitly )?{_OWNER_DECISION}|'
+    r"(?:i|we)(?: have|'ve) (?:confirmed|approved|agreed|consented)|"
+    rf'you (?:have|get|receive) (?:my|our) {_APPROVAL})\b|'
+    rf'\bwait for (?:me|us) to {_OWNER_DECISION}\b|'
+    rf'\b(?:until|after|only (?:if|when|once)) (?:i|we) {_OWNER_DECISION}(?=$|,)|'
+    rf'\b(?:i|we) (?:need to|have to|must) {_OWNER_DECISION} (?:first|before)\b|'
+    rf'(?:前(?:请|要|须)?先?|先)(?:和|与|跟|向)我们?{_APPROVAL_ZH}(?:一下)?(?=$|[，,]|再|[之以]?后)|'
+    rf'(?:在|经|等到?|待|由|要|必须)我们?先?{_OWNER_DECISION_ZH}了?(?:[之以]?[前后]|再|才|$|[，,])|'
+    rf'(?:^|[，,])我们?(?:需要|得|必须)?先?{_OWNER_DECISION_ZH}了?[之以]?后(?:再|才)|'
+    rf'(?:^|[，,])我们?(?:需要|得|必须)?先{_APPROVAL_ZH}(?:一下)?$|'
+    rf'有我们?的{_APPROVAL_ZH}才')
 _OWNER_CHECK = re.compile(
     rf'\b(?:(?:ask|check with) (?:me|us) (?:first|before|for)|ask first|before [^.!?;]{{1,48}}\bask (?:me|us)$|'
     rf'(?:ask for|wait for|get|obtain|need|requires?) (?:my |our )?(?:explicit )?{_APPROVAL}|'
@@ -212,6 +230,9 @@ def _exclude_fact_or_preference(match):
 def journey_read_only(text):
     words = ' '.join(text.split())
     if _READ_ONLY.search(words) or _NO_PERMISSION.search(words):
+        return True
+    # A wait instruction can share a clause with a pace preference.
+    if any(_WAIT_FOR_OWNER.search(part.strip()) for part in re.split(r'[.!?。！？;；]', words)):
         return True
     remaining = re.sub(r'[^.,!?;。！？；，\n]+', _exclude_fact_or_preference, text)
     remaining = ' '.join(remaining.split())

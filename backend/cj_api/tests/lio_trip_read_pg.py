@@ -381,6 +381,15 @@ def main(config, conninfo):
                          '我想去北京旅游。等我点头再创建出行。',
                          '帮我规划上海三日游。等我说可以再建行程。',
                          '我想去北京旅游。创建出行前必须得到我的允许。',
+                         'Plan a trip to Shanghai. Wait until I confirm.',
+                         'I want to visit China. Please wait until I approve the new trip.',
+                         'Plan a trip to Shanghai. Wait until I confirm trip creation.',
+                         'I want to visit China. Wait until I approve the creation of a new journey.',
+                         'I want to visit China. I need to confirm before you proceed.',
+                         '帮我规划上海三日游。创建前请先和我确认。',
+                         '我想去北京旅游。创建行程要在我确认之后。',
+                         '帮我规划上海三日游。请在创建之前和我确认。',
+                         'Plan a trip to Shanghai with no shopping. Please wait until I confirm the new trip.',
                          'Do I need a visa for China? Read-only please.', '只读。入境中国需要签证吗？',
                          '我要去上海旅游局上班。', '我去北京旅游学院读书。'):
                 chat(text, pending)
