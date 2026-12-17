@@ -124,8 +124,8 @@ def check(chain, folder, rep, removal):
     contexts = []
     checks = 0
 
-    def capture(*args):
-        context = assemble(*args)
+    def capture(*args, **kwargs):
+        context = assemble(*args, **kwargs)
         contexts.append({s.number: s.text for s in context.sections})
         return context
 

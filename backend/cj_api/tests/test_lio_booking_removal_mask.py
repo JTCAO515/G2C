@@ -246,8 +246,8 @@ def check_edit_pg():
 
         captured = []
 
-        def capture(*args):
-            context = assemble(*args)
+        def capture(*args, **kwargs):
+            context = assemble(*args, **kwargs)
             captured.append({s.number: s.text for s in context.sections})
             return context
 
