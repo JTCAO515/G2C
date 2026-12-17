@@ -83,6 +83,20 @@ import UIKit
         }
     }
 
+    /// #3303: the same card in a build with calling on, at the usual and the largest size.
+    @Test func rendersLocalHelpWithCallButtons() throws {
+        for language in [LioLanguage.chinese, .english] {
+            let chinese = language == .chinese
+            var view = LioCatalogCardView(card: .localHelp(
+                channels: [chinese ? "着火请立即拨打 119；有人受伤，同时拨打 120。" : "For a fire call 119 now. If anyone is hurt, also call 120."],
+                numbers: ["119", "120"]), language: language, now: Self.shotDay)
+            view.dials = true
+            let name = "local_help-call-\(chinese ? "zh" : "en")"
+            try shot("\(name)-light", view, dark: false, size: .large)
+            try shot("\(name)-largest", view, dark: false, size: .accessibility5)
+        }
+    }
+
     @Test func rendersEveryKind() throws {
         for language in [LioLanguage.chinese, .english] {
             for card in cards(language) {

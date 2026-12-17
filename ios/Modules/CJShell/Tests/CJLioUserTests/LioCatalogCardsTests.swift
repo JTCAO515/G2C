@@ -48,6 +48,26 @@ struct LioCatalogCardsTests {
         #expect(spoken["local-help-english-two"] == ["en", "en"])
     }
 
+    /// #3303: calling from a local help card.
+    @Test func theDialSwitchIsOffUnlessTheBuildSaysYes() {
+        #expect(!LioLocalHelpDial.enabled(infoValue: nil))
+        #expect(!LioLocalHelpDial.enabled(infoValue: ""))
+        #expect(!LioLocalHelpDial.enabled(infoValue: "NO"))
+        #expect(LioLocalHelpDial.enabled(infoValue: "YES"))
+        #expect(LioLocalHelpDial.calls(["110", "120"], enabled: false).isEmpty)
+    }
+
+    @Test func eachNumberOnTheCardIsOneCallToExactlyThatNumber() {
+        let calls = LioLocalHelpDial.calls(["119", "120", "12301", "110", "119"], enabled: true)
+        #expect(calls.map(\.number) == ["119", "120", "12301", "110"])
+        #expect(calls.map(\.url.absoluteString) == ["tel:119", "tel:120", "tel:12301", "tel:110"])
+    }
+
+    @Test(arguments: ["", "11", "1234567890123", "110,9", "*21#", "110 120", "+86110", "１１０", "١١٠", "tel:110", "110;ext=1"])
+    func anythingButPlainDigitsIsNotDialled(number: String) {
+        #expect(LioLocalHelpDial.calls([number], enabled: true).isEmpty)
+    }
+
     @Test func everyValidExampleIsDrawn() throws {
         let examples = try Self.examples()
         #expect(examples.version == "cards.1")
