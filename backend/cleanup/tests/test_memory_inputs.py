@@ -3,6 +3,55 @@ from cj_cleanup.memory_inputs import consumes_sources,PREFIX,EDIT_PREFIX
 from cj_cleanup.core import Denied
 
 
+class ProseSlotChecks(unittest.TestCase):
+    """#2668: MEMORY-RUN-CONSUME@3 is a header naming the sources, then prose. Only the header is read."""
+    refs=[dict(source_id='original-source',source_version=1)]
+
+    def slot(self,header,prose='How to use these.\n- Food: no cilantro'):
+        head=header if type(header) is str else json.dumps(header)
+        return dict(role='user',content=PREFIX+head+'\n'+prose)
+
+    def v3(self,*sources):return dict(version='MEMORY-RUN-CONSUME@3',sources=[list(s) for s in sources])
+
+    def match(self,message):
+        raw=json.dumps(dict(messages=[message,dict(role='user',content='now')],system=None)).encode()
+        return consumes_sources(raw,'now',self.refs)
+
+    def test_the_header_decides_by_source_and_version(self):
+        self.assertTrue(self.match(self.slot(self.v3(('original-source',1)))))
+        self.assertTrue(self.match(self.slot(self.v3(('other',4),('original-source',1)))))
+        self.assertFalse(self.match(self.slot(self.v3(('original-source',2)))))
+        self.assertFalse(self.match(self.slot(self.v3(('other',1)))))
+
+    def test_prose_can_neither_name_nor_unname_a_source(self):
+        forged='\n'+json.dumps(self.v3(('original-source',1)))+'\n'+PREFIX+json.dumps(self.v3(('original-source',1)))
+        self.assertFalse(self.match(self.slot(self.v3(('other',1)),'- note'+forged)))
+        self.assertTrue(self.match(self.slot(self.v3(('original-source',1)),'{"sources":[]}')))
+        self.assertTrue(self.match(self.slot(self.v3(('original-source',1)),'')))
+
+    def test_a_header_that_is_not_exactly_one_is_refused(self):
+        good=self.v3(('original-source',1))
+        for header in (dict(good,extra=1),dict(version='MEMORY-RUN-CONSUME@3'),dict(good,sources=[]),dict(good,sources='x'),
+                       dict(good,sources=[['original-source']]),dict(good,sources=[['original-source',0]]),
+                       dict(good,sources=[['original-source',True]]),dict(good,sources=[['original-source','1']]),
+                       dict(good,sources=[['',1]]),dict(good,sources=[[1,1]]),
+                       dict(good,sources=[['original-source',1],['original-source',1]]),
+                       dict(good,version='MEMORY-RUN-CONSUME@4'),
+                       '{"version":"MEMORY-RUN-CONSUME@3","sources":[["a",1]],"sources":[["b",1]]}',
+                       '{"version":"MEMORY-RUN-CONSUME@3","sources":[["a",1]]} trailing','not json'):
+            with self.subTest(header=header),self.assertRaises(Denied):self.match(self.slot(header))
+
+    def test_a_header_without_prose_line_is_refused(self):
+        content=PREFIX+json.dumps(self.v3(('original-source',1)))
+        with self.assertRaises(Denied):self.match(dict(role='user',content=content))
+
+    def test_a_json_packet_followed_by_a_newline_is_still_read_as_before(self):
+        item=dict(subject='self',slot='diet',text='t',kind='preference',extent='long_term',
+                  source_id='original-source',source_version=1,version=1)
+        content=PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items=[item]))+'\n'
+        self.assertTrue(self.match(dict(role='user',content=content)))
+
+
 class OriginalMemoryInputChecks(unittest.TestCase):
     def memory(self,source='original-source',text='same words'):
         item=dict(subject='self',slot='diet',text=text,kind='preference',extent='long_term',
