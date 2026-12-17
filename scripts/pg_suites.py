@@ -1135,6 +1135,22 @@ def group_multiturn_local():
 GROUPS.update(multiturn_local=group_multiturn_local)
 
 
+def group_memory_mask_removal():
+    """#2643: a stopped or deleted memory, its source message and the replies that quoted it stay out of later model input."""
+    return script('eval/multiturn/tests/memory_removal_pg.py')
+
+
+GROUPS.update(memory_mask_removal=group_memory_mask_removal)
+
+
+def group_memory_mask_booking():
+    """#2643: booking words cannot carry a stopped memory back in; signed PG17 regression, fixture model only."""
+    return script('backend/cj_api/tests/test_lio_booking_removal_mask.py')
+
+
+GROUPS.update(memory_mask_booking=group_memory_mask_booking)
+
+
 def group_cleanup_complete_stable():
     """#3031: a complete cleanup operation is final under registry drift; unfinished ones still latch."""
     status = _fresh_runtime_check('cleanup_complete_stable', 55525, 'cj3031_stable',
@@ -1186,6 +1202,8 @@ MINUTES = {
     'signin_password': 0.5,
     # #2647: local run 2 cases x 2 switch groups about 0.6 min. Refresh from CI.
     'multiturn_local': 0.6,
+    # #2643: local runs 1.9 and 0.9 min. Refresh from CI.
+    'memory_mask_removal': 2.0, 'memory_mask_booking': 1.0,
     # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
