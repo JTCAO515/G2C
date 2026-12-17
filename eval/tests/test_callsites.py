@@ -677,3 +677,169 @@ def test_stream_failure_preserves_already_validated_usage(monkeypatch, tmp_path,
         retry = Run(adapter, [case], [candidate], HttpClient(), repeats=1, ledger=reopened, daily=today)
         assert 'approved' in retry.go() and not retry.rows and len(sent) == 1
     reopened._lock.close()
+
+
+@pytest.mark.parametrize('source', [8, 32768])
+@pytest.mark.parametrize('position', ['before', 'same', 'after'])
+@pytest.mark.parametrize('bad', [
+    dict(choices=[dict(delta=None)]),
+    dict(choices=[dict(delta=dict(content=False))]),
+    dict(choices=[dict(delta=dict(tool_calls=[dict(index=False)]))]),
+    dict(choices=[dict(delta=dict(tool_calls=[dict(index=0, function=[])]))]),
+    dict(choices=[None]),
+    dict(choices={}),
+    dict(system_fingerprint=3),
+    dict(system_fingerprint=[1]),
+])
+def test_bad_answer_never_discards_separately_priceable_usage(monkeypatch, tmp_path, source, position, bad):
+    from decimal import Decimal
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    meta = dict(id='mt-1', model=candidate.model)
+    final = dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+    usage = dict(prompt_tokens=source, completion_tokens=3, total_tokens=source + 3)
+    malformed = dict(meta, **bad)
+    if position == 'same':
+        event = dict(malformed, usage=usage)
+        if isinstance(bad.get('choices'), list) and isinstance(bad['choices'][0], dict):
+            event['choices'] = [dict(bad['choices'][0], finish_reason='stop')]
+        events = [event]
+    else:
+        receipt = dict(meta, choices=[final], usage=usage)
+        events = [malformed, receipt] if position == 'before' else [receipt, malformed]
+    sent = []
+
+    def stream(request, timeout):
+        sent.append(1)
+        return _sse(events)
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    path = tmp_path / 'ledger.json'
+    ledger = Ledger(0.02, path=str(path), total_cap=0.02)
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    recorded = []
+    stopped = run.go(on_row=recorded.append)
+    over = source == 32768
+    assert (stopped is not None) == over
+    assert len(sent) == len(recorded) == (1 if over else 2)
+    assert summarize(recorded)[candidate.name]['errors'] == len(sent)
+    for row in recorded:
+        assert not row['format_ok'] and not row['correct'] and row['error']
+        assert row['input_tokens'] == source and row['output_tokens'] == 3
+        assert row['cost_cny'] == (0.0229435 if over else reserved)
+    expected = 0.0229435 if over else round(2 * reserved, 7)
+    assert ledger.spent == json.loads(path.read_text())['spent'][candidate.supplier][adapter.name] == expected
+    assert DashScopeDay(path=daily.path).spent() == Decimal(str(expected))
+    ledger._lock.close()
+
+
+@pytest.mark.parametrize('identifier,delay,valid', [
+    ('suffix', None, True), (None, None, True), ('', None, True),
+    (False, None, False), (True, None, False), (0, None, False), (1, None, False),
+    ([], None, False), ({}, None, False), (['id'], None, False), ({'id': 1}, None, False),
+    ('suffix', 'eof', False), ('suffix', 'close', False), ('suffix', 'boundary', True),
+])
+def test_tool_identity_and_whole_call_deadline(monkeypatch, identifier, delay, valid):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    from eval.callsites import core
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(core, 'time', SimpleNamespace(monotonic=lambda: clock.now))
+
+    @contextmanager
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        text = json.dumps(args)
+        first = dict(index=0, id='prefix', function=dict(name=name, arguments=text[:4]))
+        last = dict(index=0, id=identifier, function=dict(arguments=text[4:]))
+        meta = dict(id='response-1', model=candidate.model)
+        events = [dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[first]))]),
+                  dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[last]), finish_reason='tool_calls')],
+                       usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))]
+
+        def chunks():
+            yield from _sse(events)
+            if delay == 'eof':
+                clock.now += timeout + 1
+
+        yield chunks()
+        if delay in ('close', 'boundary'):
+            clock.now += timeout + (delay == 'close')
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    for row in run.rows:
+        assert row['format_ok'] == row['grounded'] == row['correct'] == valid
+        assert row['input_tokens'] == 10 and row['output_tokens'] == 7
+        if delay:
+            assert row['total_ms'] == (90000 if valid else 91000)
+        if not valid:
+            assert row['error'] == ('TimeoutError' if delay else 'invalid tool identity')
+    for groups in grounded_report(run).values():
+        for group, count in [('e', 4), ('b', 2)]:
+            assert groups[group]['cases'] == count and groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('ending', ['on_time', 'eof', 'close', 'late_usage', 'no_done'])
+@pytest.mark.parametrize('identity', ['valid', 'changed', 'wrong_model'])
+def test_terminal_usage_requires_matching_identity_even_on_timeout(monkeypatch, ending, identity):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    from eval.callsites import core
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(core, 'time', SimpleNamespace(monotonic=lambda: clock.now))
+
+    @contextmanager
+    def stream(request, timeout):
+        def chunks():
+            first = dict(index=0, delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+            yield from _sse([dict(id='mt-1', model=candidate.model, choices=[first])], done=False)
+            if ending == 'late_usage':
+                clock.now += timeout + 1
+            receipt = dict(id='mt-2' if identity == 'changed' else 'mt-1',
+                           model='other' if identity == 'wrong_model' else candidate.model,
+                           choices=[], usage=dict(prompt_tokens=32768, completion_tokens=3))
+            yield from _sse([receipt], done=ending != 'no_done')
+            if ending == 'eof':
+                clock.now += timeout + 1
+        yield chunks()
+        if ending == 'close':
+            clock.now += timeout + 1
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    stop = run.go()
+    known = identity == 'valid'
+    assert (stop is not None) == known and len(run.rows) == (1 if known else 2)
+    for row in run.rows:
+        assert not row['correct'] and not row['format_ok'] and row['error']
+        assert row['cost_cny'] == (0.0229435 if known else reserved)
+        if known and ending in ('eof', 'close', 'late_usage'):
+            assert 'TimeoutError' in row['error']

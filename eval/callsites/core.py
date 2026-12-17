@@ -5,7 +5,7 @@ check, whether it was correct, whether it was empty, latency (first token and to
 system fingerprint the supplier reported. Nothing is sent over the network unless a real client is passed in, and
 a real client requires a Ledger. An unexpectedly expensive receipt is charged in full and stops the run.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 import fcntl
 import json
@@ -253,7 +253,9 @@ class HttpClient:
         tokens = {}
         try:
             with self.opener.open(request, timeout=TIMEOUT_SECONDS) as response:
-                return _read_stream(response, candidate, payload, started, tokens)
+                reply = _read_stream(response, candidate, payload, started, tokens)
+            # EOF and closing the response can both block after the last SSE line.
+            return replace(reply, total_ms=_elapsed_ms(started))
         except _InvalidReceipt as error:
             reason = str(error)
         except Exception as error:  # Never expose partial output or the transport exception payload.
@@ -285,82 +287,121 @@ def _usage(usage, candidate):
     return dict(input_tokens=source, output_tokens=output, cached_tokens=cached, reasoning_tokens=reasoning)
 
 
+def _elapsed_ms(started):
+    elapsed = time.monotonic() - started
+    if elapsed > TIMEOUT_SECONDS:
+        raise TimeoutError('whole call over the deadline')
+    return int(elapsed * 1000)
+
+
+@dataclass
+class _Answer:
+    parts: list = field(default_factory=list)
+    calls: dict = field(default_factory=dict)
+    indexed: bool | None = None
+    finish: str | None = None
+    fingerprint: str | None = None
+    first_ms: int | None = None
+
+    def append(self, chunk, elapsed_ms):
+        if chunk.get('system_fingerprint') is not None:
+            if type(chunk['system_fingerprint']) is not str:
+                raise _InvalidReceipt('invalid fingerprint')
+            self.fingerprint = chunk['system_fingerprint']
+        choices = chunk.get('choices', [])
+        if type(choices) is not list or len(choices) > 1 or (choices and self.finish is not None):
+            raise _InvalidReceipt('unexpected stream choice')
+        if not choices:
+            return
+        choice, = choices
+        if type(choice) is not dict:
+            raise _InvalidReceipt('invalid stream choice')
+        # Only one answer is requested. Do not mix numbered and unnumbered fragments.
+        if self.indexed is None:
+            self.indexed = 'index' in choice
+        if (('index' in choice) != self.indexed
+                or self.indexed and (type(choice['index']) is not int or choice['index'] != 0)):
+            raise _InvalidReceipt('inconsistent answer choice index')
+        self.finish = choice.get('finish_reason')
+        delta = choice.get('delta', {})
+        if type(delta) is not dict:
+            raise _InvalidReceipt('invalid answer delta')
+        text = delta.get('content')
+        if text is not None:
+            if type(text) is not str:
+                raise _InvalidReceipt('invalid text delta')
+            self.parts.append(text)
+        fragments = delta.get('tool_calls', [])
+        if type(fragments) is not list:
+            raise _InvalidReceipt('invalid tool fragments')
+        if (text or fragments) and self.first_ms is None:
+            self.first_ms = elapsed_ms
+        for call in fragments:
+            if type(call) is not dict:
+                raise _InvalidReceipt('invalid tool fragment')
+            index = call.get('index')
+            if type(index) is not int or not 0 <= index < 4 or call.get('type', 'function') != 'function':
+                raise _InvalidReceipt('invalid tool index')
+            slot = self.calls.setdefault(index, ['', '', ''])
+            ident = call.get('id')
+            if ident is not None:
+                if type(ident) is not str or len(slot[0]) + len(ident) > 128:
+                    raise _InvalidReceipt('invalid tool identity')
+                slot[0] += ident
+            function = call.get('function', {})
+            if type(function) is not dict:
+                raise _InvalidReceipt('invalid tool function')
+            for position, key in enumerate(('name', 'arguments'), 1):
+                part = function.get(key, '')
+                if type(part) is not str or len(slot[position]) + len(part) > 32768:
+                    raise _InvalidReceipt('invalid tool input')
+                slot[position] += part
+
+
 def _read_stream(response, candidate, payload, started, tokens):
-    first = receipt = finish = fingerprint = None
-    parts, calls = [], {}
+    receipt = answer_error = None
+    answer = _Answer()
     done = False
-    indexed = None
-    choice_error = None
     for raw in response:
-        if time.monotonic() - started > TIMEOUT_SECONDS:
-            raise TimeoutError('whole call over the deadline')
         line = raw.decode('utf-8').strip()
         if not line.startswith('data:'):
+            _elapsed_ms(started)
             continue
         data = line[5:].strip()
         if done:
             raise _InvalidReceipt('data after DONE')
         if data == '[DONE]':
             done = True
+            _elapsed_ms(started)
             continue
         chunk = json.loads(data, object_pairs_hook=reject_duplicates(ValueError, 'duplicate stream field'))
-        if chunk.get('model') != candidate.model or 'error' in chunk:
+        if type(chunk) is not dict or chunk.get('model') != candidate.model or 'error' in chunk:
             raise _InvalidReceipt('supplier error or model mismatch')
         rid = chunk.get('id')
         if type(rid) is not str or not SUPPLIER_ID.fullmatch(rid) or receipt not in (None, rid):
             raise _InvalidReceipt('missing or inconsistent receipt id')
         receipt = rid
-        if chunk.get('system_fingerprint') is not None:
-            fingerprint = chunk['system_fingerprint']
-            if type(fingerprint) is not str:
-                raise _InvalidReceipt('invalid fingerprint')
-        choices = chunk.get('choices', [])
-        if type(choices) is not list or len(choices) > 1 or (choices and finish is not None):
-            raise _InvalidReceipt('unexpected stream choice')
-        for choice in choices:
-            # Only one answer is requested. An entirely unindexed stream is supported,
-            # but switching index conventions cannot establish one continuous answer.
-            if indexed is None:
-                indexed = 'index' in choice
-            if (('index' in choice) != indexed
-                    or indexed and (type(choice['index']) is not int or choice['index'] != 0)):
-                choice_error = 'inconsistent answer choice index'
-            if choice_error:
-                # Discard the answer, but still account for a complete supplier usage receipt.
-                finish = choice.get('finish_reason')
-                continue
-            delta = choice.get('delta', {})
-            text = delta.get('content')
-            if text is not None:
-                if type(text) is not str:
-                    raise _InvalidReceipt('invalid text delta')
-                parts.append(text)
-            fragments = delta.get('tool_calls', [])
-            if type(fragments) is not list:
-                raise _InvalidReceipt('invalid tool fragments')
-            if (text or fragments) and first is None:
-                first = int((time.monotonic() - started) * 1000)
-            for call in fragments:
-                index = call['index']
-                if type(index) is not int or not 0 <= index < 4 or call.get('type', 'function') != 'function':
-                    raise _InvalidReceipt('invalid tool index')
-                slot = calls.setdefault(index, ['', '', ''])
-                function = call.get('function', {})
-                slot[0] += call.get('id') or ''
-                slot[1] += function.get('name', '')
-                slot[2] += function.get('arguments', '')
-            finish = choice.get('finish_reason')
+        # Price the first verified receipt independently of this or any earlier answer fragment.
         if chunk.get('usage') is not None:
-            if tokens or finish is None:
+            if tokens:
                 raise _InvalidReceipt('duplicate or premature usage')
             tokens.update(_usage(chunk['usage'], candidate))
+        elapsed_ms = _elapsed_ms(started)
+        if answer_error is None:
+            try:
+                answer.append(chunk, elapsed_ms)
+                if tokens and answer.finish is None:
+                    raise _InvalidReceipt('duplicate or premature usage')
+            except _InvalidReceipt as error:
+                # Never resume scoring a broken answer. Later events can still carry its usage.
+                answer_error = str(error)
     if not tokens:
         raise _InvalidReceipt('missing usage')
-    # A failed answer can still have a priceable, even over-budget, usage receipt.
+    parts, calls = answer.parts, answer.calls
     ids = {slot[0] for slot in calls.values()}
-    if choice_error:
-        error = choice_error
-    elif not done or finish != ('tool_calls' if calls else 'stop'):
+    if answer_error:
+        error = answer_error
+    elif not done or answer.finish != ('tool_calls' if calls else 'stop'):
         error = 'incomplete stream or finish reason'
     elif tokens['output_tokens'] > payload['max_tokens']:
         error = 'invalid token counts'
@@ -373,9 +414,9 @@ def _read_stream(response, candidate, payload, started, tokens):
         error = 'output without completion tokens'
     else:
         error = None
-    return Reply(text='' if error else ''.join(parts), **tokens, error=error, first_ms=first,
-                 total_ms=int((time.monotonic() - started) * 1000), finish=finish, model=candidate.model,
-                 fingerprint=fingerprint, tool_calls=() if error else tuple(tuple(calls[i][1:]) for i in range(len(calls))))
+    return Reply(text='' if error else ''.join(parts), **tokens, error=error, first_ms=answer.first_ms,
+                 finish=answer.finish, model=candidate.model, fingerprint=answer.fingerprint,
+                 tool_calls=() if error else tuple(tuple(calls[i][1:]) for i in range(len(calls))))
 
 
 @dataclass
