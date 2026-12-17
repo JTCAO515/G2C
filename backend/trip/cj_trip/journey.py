@@ -394,17 +394,23 @@ class JourneyStore:
                 diff = json.loads(bytes(raw))
                 if visible is not None:
                     diff = visible.diff(diff, proposal_id=proposal_id)
+                    if not diff:
+                        return None
                 return _change_line(head, diff, current_only=visible is not None and proposal_id is None)
 
             events = []
+            created = False
             # One action writes the Trip (cj_trip_commit_time), then its wishes, then its basis row, each at the
             # database clock. It is timed by the latest of them, the basis row, so a ``since`` falling between
             # two of its writes lists the action instead of missing the part read_snapshot(as_of) did not show.
-            cur.execute('SELECT greatest(t.committed_at,b.committed_at) AS at,b.basis,b.diff FROM cj_trip_ops_basis b '
+            cur.execute('SELECT greatest(t.committed_at,b.committed_at) AS at,b.basis,b.diff,b.trip_version '
+                        'FROM cj_trip_ops_basis b '
                         'LEFT JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(b.scope,b.action_id) '
                         'WHERE b.scope=%s AND b.journey_id=%s AND greatest(t.committed_at,b.committed_at)>%s',
                         (self.scope, journey.journey_id, since))
-            for at, basis, diff in cur.fetchall():
+            for at, basis, diff, version in cur.fetchall():
+                if version == 1:
+                    created = True
                 head = '你在 App 里改了' if basis == OPS_USER_BASIS else '你确认了 Lio 的修改'
                 events.append((at, line(head, diff)))
             cur.execute('SELECT created_at,diff,proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
@@ -436,7 +442,13 @@ class JourneyStore:
                             (self.scope, journey.trip_id, since))
                 events.extend((row[0], '这份行程已撤回') for row in cur.fetchall())
             events.sort(key=lambda event: event[0])
-            return tuple(line for _at, line in events)
+            lines = [text for _at, text in events if text is not None]
+            # create_trip records only add_item diffs. Read the current calendar, never a proposed or withdrawn one.
+            if created and visible is not None:
+                trip = self.trip_at(cur, journey, None)
+                if trip is not None:
+                    lines.append(f'已新建行程，当前{_trip_dates(json.loads(trip.content))}。')
+            return tuple(lines)
 
 
 # ---------------------------------------------------------------------- prompt rendering
@@ -509,6 +521,16 @@ def _known(value):
     return '未知' if text in ('未填', '不确定') else text
 
 
+def _fixed_item_text(item):
+    kind = _FIXED_KINDS.get(item.get('kind'), '安排')
+    start, end = _known(item.get('start')), _known(item.get('end'))
+    when = start if start == end or end == '未知' else f'{start} 到 {end}'
+    booking = item.get('booking_status')
+    state = _BOOKING.get(booking.get('value'), '未知') if type(booking) is dict and booking.get('state') == 'known' \
+        else '是否已订未知'
+    return f"{kind}「{item.get('description', '')}」，时间 {when}，{state}"
+
+
 def facts_lines(fields):
     """The trip facts (the journey's NEEDS fields) as prompt lines: arrival, departure, party size, pace and the
     fixed items. Every missing field is written as unknown, never guessed; no item id appears. Same fields,
@@ -520,14 +542,7 @@ def facts_lines(fields):
         lines.append('已定的安排（住宿、城际交通等）：没看到记录')
         return tuple(lines)
     lines.append('已定的安排：')
-    for item in items:
-        kind = _FIXED_KINDS.get(item.get('kind'), '安排')
-        start, end = _known(item.get('start')), _known(item.get('end'))
-        when = start if start == end or end == '未知' else f'{start} 到 {end}'
-        booking = item.get('booking_status')
-        state = _BOOKING.get(booking.get('value'), '未知') if type(booking) is dict and booking.get('state') == 'known' \
-            else '是否已订未知'
-        lines.append(f"- {kind}「{item.get('description', '')}」，时间 {when}，{state}")
+    lines.extend(f'- {_fixed_item_text(item)}' for item in items)
     return tuple(lines)
 
 
@@ -567,10 +582,22 @@ _diff_line = diff_line
 
 
 def _change_line(head, diff, *, current_only=False):
-    # A saved fact's before-value can be private history. Show only the current observation to Lio.
-    lines = [f"{_FACT_NAMES[entry['item']]}：{_fact_text(entry['after'])}"
-             if current_only and entry['kind'] == 'set_fact' else diff_line(entry)[2:] for entry in diff]
+    # Saved facts and bookings may have private before-values. Show only the current observation to Lio.
+    lines = []
+    for entry in diff:
+        if current_only and entry['kind'] == 'set_fact':
+            lines.append(f"{_FACT_NAMES[entry['item']]}：{_fact_text(entry['after'])}")
+        elif current_only and entry['kind'] == 'fixed_item_upsert':
+            lines.append(_fixed_item_text(entry['after']))
+        else:
+            lines.append(diff_line(entry)[2:])
     return f"{head}：{'；'.join(lines)}" if lines else head
+
+
+def _trip_dates(document):
+    calendar = document['calendar']
+    dates = '日期未定' if calendar['state'] != 'dated' else f"从 {calendar['start_date']} 开始"
+    return f"共 {len(document['days'])} 天，{dates}"
 
 
 def prompt_lines(snapshot, facts_lines=(), *, visible=None):
@@ -587,9 +614,7 @@ def prompt_lines(snapshot, facts_lines=(), *, visible=None):
     if document is None:
         saved.append('行程：还没有。')
     else:
-        calendar = document['calendar']
-        dates = '日期未定' if calendar['state'] != 'dated' else f"从 {calendar['start_date']} 开始"
-        saved.append(f"行程：{document['title']}，共 {len(document['days'])} 天，{dates}，第 {snapshot.trip.version} 版。")
+        saved.append(f"行程：{document['title']}，{_trip_dates(document)}，第 {snapshot.trip.version} 版。")
         by_id = {v: k for k, v in handles(snapshot).items()}
         for day in document['days']:
             n = day['day_index']

@@ -177,9 +177,22 @@ def main(config, conninfo):
     hotels = [dict(place=dict(state='unconfirmed', amap_id=None, name_zh=name, name_en=name, name_en_source=None,
                               coordinate=None, coordinate_role=None, address=None, source=None))
               for name in ('甲酒店', '乙酒店')]
-    edit(5, [dict(op='create_trip', title='两日游', days=[dict(theme='古城', area='东区'), dict(theme='郊游', area='北区')],
-                  items=[dict(day=1, text='古城门')], lodging=dict(area='东区', recommendations=hotels))])
+    create = dict(op='create_trip', title='两日游', start_date='2027-06-20',
+                  days=[dict(theme='古城', area='东区'), dict(theme='郊游', area='北区')],
+                  items=[dict(day=1, text='古城门')], lodging=dict(area='东区', recommendations=hotels))
+    draft_at = now()
+    draft = ops.propose(run_id='create', n=1, message_scope='m-read', ops=[create])
+    assert draft.state == 'proposed' and store.read_snapshot().trip is None, draft
+    assert '已新建行程' not in messages(draft_at) and '还没保存，等你确认' in messages(draft_at)
+    assert ops.decline(dict(client_action_id='app-read-draft', journey_id=journey.journey_id,
+                            proposal_ref=draft.proposal_ref)).state == 'saved'
+    creation = now()
+    edit(5, [create])
     journey = store.ensure()
+    sent = messages(creation)
+    assert '已新建行程，当前共 2 天，从 2027-06-20 开始' in sent and '古城门' in sent, sent
+    assert snapshot(alice, creation).version is None and '2027-06-20' in messages(now())
+    print('PASS a saved trip created during this stretch gives its current dates without moving the snapshot')
     pending = ops.propose(run_id='place', n=1, message_scope='m-read', ops=[dict(op='wish_to_day', wish='w1', day=1)])
     assert pending.state == 'proposed', pending
     placement = now()
@@ -205,16 +218,46 @@ def main(config, conninfo):
     proposed = ops.propose(run_id='accept', n=1, message_scope='m-read', ops=[dict(op='wish_to_day', wish='w1', day=2)])
     assert proposed.state == 'proposed', proposed
     ref = proposed.proposal_ref
+    assert '还没保存，等你确认' in messages(start) and store.read_snapshot().trip.version == 3
     confirmation = ops.confirmation(journey.journey_id, ref)
     saved = ops.accept(dict(client_action_id='app-place-accept', journey_id=journey.journey_id,
                             proposal_ref=ref, op_ids=None, confirmation=confirmation.confirmation))
     assert saved.state == 'saved', saved
     sent = messages(start)
     assert '你确认了 Lio 的修改：新增 第 2 天「丁地公园' in sent and sent.count('新增 第 2 天「丁地公园') == 1, sent
+    assert '还没保存，等你确认' not in sent, sent
     edit(9, [dict(op='replace_item', item=saved.diff[0]['item'], text='新展馆')], version=4)
     sent = messages(start)
     assert '丁地公园' not in sent and '新展馆' in sent, sent
+    assert '还没保存，等你确认' not in sent and '你确认了 Lio 的修改' not in sent, sent
     print('PASS accepted placement appears once; replacement keeps the new name only')
+
+    stay = dict(hotel, item_id='hotel-2', description='海滨旅馆',
+                start=dict(hotel['start'], date=known('2027-06-22'), time=known('15:00')),
+                end=dict(hotel['end'], date=known('2027-06-26'), time=known('11:00')))
+    booking = now()
+    edit(10, [dict(op='fixed_item_upsert', item=stay)], version=5, expected_needs_version=4)
+    sent = messages(booking)
+    assert '住宿「海滨旅馆」，时间 2027-06-22 15:00 到 2027-06-26 11:00，已订' in sent, sent
+    booked = now()
+    changed = dict(stay, end=dict(stay['end'], date=known('2027-06-25')))
+    edit(11, [dict(op='fixed_item_upsert', item=changed)], version=5, expected_needs_version=5)
+    for at in (booking, booked):
+        sent = messages(at)
+        assert '2027-06-22 15:00 到 2027-06-25 11:00，已订' in sent and '2027-06-26' not in sent, sent
+    edit(12, [dict(op='fixed_item_upsert', item=dict(changed, booking_status=known('cancelled')))],
+         version=5, expected_needs_version=6)
+    for at in (booking, booked, now()):
+        sent = messages(at)
+        assert '住宿「海滨旅馆」，时间 2027-06-22 15:00 到 2027-06-25 11:00，已取消' in sent, sent
+        assert '已订' not in sent and '2027-06-26' not in sent and 'hotel-2' not in sent, sent
+    cancelled = now()
+    edit(13, [dict(op='fixed_item_remove', item_id='hotel-2')], version=5, expected_needs_version=7)
+    for at in (booking, booked, cancelled):
+        sent = messages(at)
+        assert not any(x in sent for x in ('海滨旅馆', '2027-06-22', '2027-06-25', '2027-06-26', '已取消')), sent
+        assert '新展馆' in sent and 'Noted during this chat:' not in sent, sent
+    print('PASS same-stretch hotel changes show current times and booking status only, then disappear on removal')
 
 
 if __name__ == '__main__':
