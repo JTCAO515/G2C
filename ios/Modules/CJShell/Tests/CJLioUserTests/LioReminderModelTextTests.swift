@@ -63,6 +63,21 @@ import Testing
         }
     }
 
+    @Test func textLimitsFollowTheReplyLanguageWithoutDroppingTheTrigger() throws {
+        for (code, letter, titleMax, bodyMax) in [("zh", "字", 30, 140), ("en", "x", 80, 320)] {
+            let title = String(repeating: letter, count: titleMax)
+            let detail = String(repeating: letter, count: bodyMax)
+            for (heading, content, valid) in [(title, detail, true), (title + letter, detail, false),
+                                              (title, detail + letter, false), (title, detail + "\u{301}", false)] {
+                let text = words(["language": code, "title": heading, "body": content])
+                let reply = try #require(LioTripRemindersReply(body(version: "TRIP-REMINDERS.2", text: text),
+                                                              tripID: "trip-1", worded: true))
+                #expect(reply.triggers.map(\.dedupeKey) == [key])
+                #expect((reply.texts[key] != nil) == valid)
+            }
+        }
+    }
+
     private final class Seen { var urls: [URL] = [] }
 
     private func client(asks: Bool, seen: Seen, reply: Data) -> LioTripReminderClient {
@@ -119,6 +134,45 @@ import Testing
         #expect(board.serverText(for: trigger, language: .chinese, now: opens.addingTimeInterval(-60), local: beijing) != nil)
         #expect(board.serverText(for: trigger, language: .chinese, now: opens.addingTimeInterval(-60), local: london) == nil)
         #expect(board.serverText(for: trigger, language: .chinese, now: opens, local: beijing) == nil)
+    }
+
+    @Test(arguments: [LioLanguage.chinese, .english])
+    func unverifiedLastServiceShowsLocalPlannedDepartureOnlyOnTheCard(language: LioLanguage) async throws {
+        let beijing = try #require(TimeZone(identifier: "Asia/Shanghai"))
+        let london = try #require(TimeZone(identifier: "Europe/London"))
+        let day = "2026-12-14"
+        for (date, departure, localTime) in [(day, "22:30", "14:30"),
+                                             ("2026-12-15", "00:30", language.text("12/14 16:30", "12月14日 16:30"))] {
+            let suite = "g2c.reminder-model-text.\(UUID().uuidString)"
+            let defaults = try #require(UserDefaults(suiteName: suite))
+            defer { defaults.removePersistentDomain(forName: suite) }
+            let center = SharedFakeNotificationCenter()
+            let board = LioReminderBoard(defaults: defaults, center: center)
+            var service = LioServerReminderTests.record(kind: "last_service", key: "a>b", day: day, fire: nil,
+                dedupe: "last_service:a>b:\(day):unverified", proposal: ["review_change", "dismiss", "mute_kind"])
+            service["expires_at"] = "\(date)T\(departure):00+08:00"
+            service["level"] = "ask"
+            service["facts"] = ["day": day, "planned_departure": departure, "last_departure": NSNull()] as [String: Any]
+            service["sources"] = [] as [String]
+            let title = language.text("Last service unverified", "末班时间未核实")
+            let detail = language.text("You leave at \(departure) Beijing time. Check the last service.",
+                                       "你计划于北京时间 \(departure) 出发。请核实末班时间。")
+            service["text"] = words(["language": LioReminderServerText.code(language), "title": title, "body": detail])
+            let data = try JSONSerialization.data(withJSONObject: [
+                "version": "TRIP-REMINDERS.2", "request_id": "r", "trip_id": "trip-1", "trip_version": 3, "triggers": [service],
+            ])
+            var profile = LioTravelProfile()
+            profile.currentTrip = .init(id: "trip-1", version: 3, fromServer: true)
+            await board.refresh(client: client(asks: true, seen: Seen(), reply: data), scope: scope,
+                                profile: profile, language: language, now: now, rules: nil)
+            let trigger = try #require(board.cards(scope: scope, now: now).first)
+            let away = try #require(board.serverText(for: trigger, language: language, now: now, local: london))
+            #expect(away.title == title && away.body.hasPrefix(detail))
+            #expect(away.body.contains(language.text("planned departure in local time is \(localTime)", "计划于 \(localTime) 出发")))
+            #expect(board.serverText(for: trigger, language: language, now: now, local: beijing)?.body == detail)
+            #expect(trigger.lastServiceTime == nil && trigger.fireAt == nil && !trigger.offersReminder)
+            #expect(LioServerReminderPlanner.identifier(trigger, scope: scope) == nil && center.pending.isEmpty)
+        }
     }
 
     @Test func theBoardHasTheWordsOnlyInTheLanguageOnScreen() async throws {

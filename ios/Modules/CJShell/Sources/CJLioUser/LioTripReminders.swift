@@ -101,8 +101,10 @@ struct LioReminderServerText: Equatable, Sendable {
         guard let record = object as? [String: Any], let text = record["text"] as? [String: Any],
               let language = text["language"] as? String, ["zh", "en"].contains(language),
               let title = text["title"] as? String, let body = text["body"] as? String,
-              !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, title.count <= 80, !title.contains(where: \.isNewline),
-              !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, body.count <= 320,
+              !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !title.contains(where: \.isNewline),
+              !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              title.unicodeScalars.count <= (language == "zh" ? 30 : 80),
+              body.unicodeScalars.count <= (language == "zh" ? 140 : 320),
               let by = text["by"] as? String, ["template", "model"].contains(by) else { return nil }
         self.language = language
         self.title = title

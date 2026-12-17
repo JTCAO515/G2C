@@ -81,19 +81,25 @@ final class LioReminderBoard {
     /// A-7 (#2851): the server's words for `records`, when the last read asked for them.
     private var serverTexts: [String: LioReminderServerText] = [:]
 
-    /// The server's words for this card, only while its record is held, only in the language on screen and only while
-    /// they still say what the App's own words would: ticket words are written for before the release, and a time the
-    /// server writes is Beijing time alone, while the App adds the phone's own where that differs.
+    /// Choose card text at display time. The server knows Beijing time only.
     func serverText(for trigger: LioReminderTrigger, language: LioLanguage, now: Date = .now,
-                    local: TimeZone = .current) -> LioReminderServerText? {
+                    local: TimeZone = .current) -> (title: String, body: String)? {
         guard records.contains(trigger), let text = serverTexts[trigger.dedupeKey],
               text.language == LioReminderServerText.code(language) else { return nil }
         if let opens = trigger.opensAt, opens <= now { return nil }
+        // For an unverified service only the planned departure is known (validated against expires_at).
+        // The .1 fallback has no clock. Keep the .2 warning and label the traveler's own departure separately.
+        if trigger.reminderKind == .lastService, trigger.variant == "unverified",
+           let clock = LioReminderCardWords.localClock(trigger.expiresAt, language: language, local: local) {
+            let departure = language.text("Your planned departure in local time is \(clock).",
+                                          "按你当地的时间，计划于 \(clock) 出发。")
+            return (text.title, text.body + "\n" + departure)
+        }
         if let time = trigger.opensAt ?? trigger.lastServiceTime,
            local.secondsFromGMT(for: time) != LioAttractionBookingRule.calendar.timeZone.secondsFromGMT(for: time) {
             return nil
         }
-        return text
+        return (text.title, text.body)
     }
     /// A-6 (#2850): the records the phone computes itself (the train check), kept apart from the server's.
     private(set) var localRecords: [LioReminderTrigger] = []
@@ -950,18 +956,21 @@ struct LioReminderCardWords: Equatable {
         let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
         let day = LioAttractionReminder.visitText(date, language)
         var text = language.text("on \(day) at \(clock) Beijing time", "北京时间\(day) \(clock)")
-        if local.secondsFromGMT(for: date) != beijing.timeZone.secondsFromGMT(for: date) {
-            var phone = Calendar(identifier: .gregorian)
-            phone.timeZone = local
-            let mine = phone.dateComponents([.month, .day, .hour, .minute], from: date)
-            var localClock = String(format: "%02d:%02d", mine.hour ?? 0, mine.minute ?? 0)
-            if mine.month != parts.month || mine.day != parts.day {
-                // Another date where the phone is: written out, so 01:00 is not read as the Beijing day's.
-                localClock = language.text("\(mine.month ?? 0)/\(mine.day ?? 0) \(localClock)",
-                                           "\(mine.month ?? 0)月\(mine.day ?? 0)日 \(localClock)")
-            }
+        if let localClock = localClock(date, language: language, local: local) {
             text += language.text(" (\(localClock) where you are)", "（你那里 \(localClock)）")
         }
         return text
+    }
+
+    static func localClock(_ date: Date, language: LioLanguage, local: TimeZone) -> String? {
+        let beijing = LioAttractionBookingRule.calendar
+        guard local.secondsFromGMT(for: date) != beijing.timeZone.secondsFromGMT(for: date) else { return nil }
+        var phone = beijing
+        phone.timeZone = local
+        let clock = String(format: "%02d:%02d", phone.component(.hour, from: date), phone.component(.minute, from: date))
+        // Another date where the phone is: write it out so 01:00 is not read as the Beijing day's.
+        let month = phone.component(.month, from: date), day = phone.component(.day, from: date)
+        if month == beijing.component(.month, from: date), day == beijing.component(.day, from: date) { return clock }
+        return language.text("\(month)/\(day) \(clock)", "\(month)月\(day)日 \(clock)")
     }
 }
