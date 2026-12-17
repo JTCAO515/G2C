@@ -164,7 +164,7 @@ class Service:
     def groups(self):
         with self.repository.transaction() as tx:
             tx.lock_scope()
-            result = tx.groups()
+            result = tx.legacy_groups()
         return result
 
     def list_items(self, after=None, limit=50):
@@ -172,7 +172,7 @@ class Service:
         if after is not None and (type(after) is not str or not after): raise InvalidInput("after")
         with self.repository.transaction() as tx:
             tx.lock_scope()
-            result = tx.list_items(after, limit)
+            result = tx.legacy_list_items(after, limit)
         return result  # Live keyset page, not an immutable snapshot.
 
     def effective(self, subject, context_id=None):

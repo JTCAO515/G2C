@@ -132,10 +132,18 @@ class Transaction:
         row = self.cur.fetchone()
         return self._item(row) if row else None
     def groups(self):
+        self.cur.execute('SELECT subject,status,count(*) FROM cj_memory_item WHERE scope=%s GROUP BY subject,status ORDER BY subject,status', (self.scope,))
+        return self.cur.fetchall()
+    def legacy_groups(self):
         self.cur.execute('SELECT subject,status,count(*) FROM cj_memory_item i WHERE scope=%s AND '+_legacy_visible('i')+' GROUP BY subject,status ORDER BY subject,status', (self.scope,))
         return self.cur.fetchall()
     def list_items(self, after, limit):
-        self.cur.execute('SELECT '+self._columns()+' FROM cj_memory_item i WHERE scope=%s AND '+_legacy_visible('i')+' AND (%s::text IS NULL OR item_id COLLATE "C">%s COLLATE "C") ORDER BY item_id COLLATE "C" ASC LIMIT %s', (self.scope,after,after,limit))
+        return self._list_items(after, limit, legacy=False)
+    def legacy_list_items(self, after, limit):
+        return self._list_items(after, limit, legacy=True)
+    def _list_items(self, after, limit, *, legacy):
+        visible = ' AND '+_legacy_visible('i') if legacy else ''
+        self.cur.execute('SELECT '+self._columns()+' FROM cj_memory_item i WHERE scope=%s'+visible+' AND (%s::text IS NULL OR item_id COLLATE "C">%s COLLATE "C") ORDER BY item_id COLLATE "C" ASC LIMIT %s', (self.scope,after,after,limit))
         return [self._item(row) for row in self.cur.fetchall()]
 
     def require_current(self, context, subject, context_id=None):

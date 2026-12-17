@@ -503,11 +503,30 @@ class Model(unittest.TestCase):
         self.assertEqual(db.execute(rows).fetchall(),
                          [(digest(b'one'), 'new', 'general', 'travel.one', 'traveler', True)])
         self.assertEqual(db.execute('SELECT item_id FROM cj_memory_item_span').fetchall(), [('five',)])
-        # Frozen before the record was written (pre0071, or between 0071 and this code): the step still completes.
+        # The migration captured this scope and operation before deletion records existed.
         step(db, 'four', 'old')
         with role(db, 'cj_local_cleanup', op='old'):
             finish_deletion(db.cursor(), 'a', 'four', 'old')
         self.assertEqual(db.execute('SELECT count(*) FROM cj_memory_deletion_record').fetchone(), (1,))
+
+    def test_missing_record_after_0071_rolls_back_even_with_foreign_exemption(self):
+        from cj_cleanup.core import Denied
+        from cj_memory_withdrawal.item_cleanup import finish_deletion
+        db = self.db
+        legacy(db)
+        self.up()
+        manifest(db, 'six', 'new')
+        step(db, 'six', 'new')
+        span(db, 'six')
+        for foreign in (False, True):
+            with self.subTest(foreign=foreign), db.transaction(force_rollback=True):
+                if foreign:
+                    db.execute("INSERT INTO cj_memory_erasure_pre0071 VALUES('b','new')")
+                with self.assertRaisesRegex(Denied, 'original deletion record unavailable'), role(db, 'cj_local_cleanup', op='new'):
+                    finish_deletion(db.cursor(), 'a', 'six', 'new')
+                self.assertEqual(db.execute("SELECT scope,item_id FROM cj_memory_item_span").fetchall(), [('a', 'six')])
+                self.assertEqual(db.execute("SELECT item_id FROM cj_memory_erasure_manifest WHERE scope='a' AND operation_id='new'").fetchone(), ('six',))
+                self.assertEqual(db.execute("SELECT state FROM cj_cleanup_step WHERE operation_id='new'").fetchone(), ('in_progress',))
 
     def test_item_deletion_code_is_inert_before_0071(self):
         from cj_memory_withdrawal.erasure_store import record_deletion
@@ -533,8 +552,8 @@ class Model(unittest.TestCase):
 
         def seen():
             tx = Transaction(db.cursor(), 'a', typed_context=True)
-            return ([i.command.item_id for i in tx.list_items(None, 100)],
-                    sum(row[2] for row in tx.groups()),
+            return ([i.command.item_id for i in tx.legacy_list_items(None, 100)],
+                    sum(row[2] for row in tx.legacy_groups()),
                     tx.legacy_detail('one') is not None,
                     [i.command.item_id for i in tx.effective('self', None)])
 
@@ -546,6 +565,10 @@ class Model(unittest.TestCase):
             with self.subTest(change=change), db.transaction(force_rollback=True):
                 db.execute(f"UPDATE cj_memory_item SET {change} WHERE item_id='one'")
                 self.assertEqual(seen(), (['five', 'four', 'six', 'three', 'two'], 5, False, ['five']))
+                tx = Transaction(db.cursor(), 'a', typed_context=True)
+                self.assertEqual([i.command.item_id for i in tx.list_items(None, 100)], before[0])
+                self.assertEqual(sum(row[2] for row in tx.groups()), 6)
+                self.assertEqual([i.command.item_id for i in tx.legacy_list_items('four', 1)], ['six'])
         with db.transaction(force_rollback=True):
             db.execute(f"""UPDATE cj_memory_item SET command_schema=2,extent='current',context_kind='journey',
                        context_id='{JOURNEY}' WHERE item_id='one'""")

@@ -51,11 +51,13 @@ class MemoryRepositoryDouble:
     legacy_detail = detail
     def list_items(self,after,limit):
         return [v for k,v in sorted(self.items.items()) if after is None or k>after][:limit]
+    legacy_list_items = list_items
     def groups(self):
         groups={}
         for item in self.items.values():
             key=(item.command.subject,item.status);groups[key]=groups.get(key,0)+1
         return [(s,t,n) for (s,t),n in sorted(groups.items())]
+    legacy_groups = groups
 
 
 class MemoryWireTests(SyntheticFixture):

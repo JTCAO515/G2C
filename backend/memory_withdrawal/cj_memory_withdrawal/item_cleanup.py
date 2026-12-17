@@ -13,8 +13,8 @@ from .association_reader import AssociationReader
 
 def finish_deletion(cursor,scope,item_id,operation):
     """ADR-0015 6 and 4.3: drop the item's quote positions and close its deletion record. Call before the manifest goes:
-    both cleanup policies are bound to it. Schemas before 0071 have neither table, and a deletion frozen before the
-    record was written has no row to close."""
+    both cleanup policies are bound to it. Before 0071 neither table exists. After migration only operations
+    captured by its scoped snapshot may lack a record (ADR-0016 §8)."""
     cursor.execute("SELECT to_regclass('cj_memory_item_span') IS NOT NULL")
     if not cursor.fetchone()[0]:return
     cursor.execute('DELETE FROM cj_memory_item_span WHERE scope=%s AND item_id=%s',(scope,item_id))
@@ -23,6 +23,14 @@ def finish_deletion(cursor,scope,item_id,operation):
     # NULL asks the trigger to stamp the database's own clock; the role cannot read or choose the value.
     cursor.execute('UPDATE cj_memory_deletion_record SET completed_at=NULL WHERE scope=%s AND operation_id=%s AND item_sha256=%s',
                    (scope,operation,sha256(item_id.encode('utf-8')).hexdigest()))
+    if cursor.rowcount == 1:
+        return
+    if cursor.rowcount == 0:
+        cursor.execute('SELECT 1 FROM cj_memory_erasure_pre0071 WHERE scope=%s AND operation_id=%s',
+                       (scope,operation))
+        if cursor.fetchone() is not None:
+            return
+    raise Denied('original deletion record unavailable')
 
 
 class _ItemHook:

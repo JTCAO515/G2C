@@ -109,7 +109,7 @@ class OperationContext:
                 value = tx.legacy_detail(argument)
                 items = [] if value is None else [value]
             elif kind == 'list':
-                value = items = tx.list_items(*argument)
+                value = items = tx.legacy_list_items(*argument)
             else:
                 raise ValueError('title projection is read-only')
             current = [item for item in items if eligible(tx, item)]
