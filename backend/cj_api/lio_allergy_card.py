@@ -101,8 +101,9 @@ def _about_eating(texts):
 def card(request, state):
     """The card for this turn, or None: no allergen it can name, anything about allergies it cannot read in full, not
     about eating, or an earlier message of the conversation already brought up the same allergens over food."""
-    # An allergy on the traveler file is not read here, so a card could leave it out.
-    if any(entry.safety for entry in state.traveler.entries):
+    # The host gives the model saved items separately. This card cannot read them or the file's safety
+    # entries, so it could leave an allergen out. Only 'given' means items were passed on this turn.
+    if state.memory == 'given' or any(entry.safety for entry in state.traveler.entries):
         return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     if not any(_ALLERGY_WORD.search(text) for text in said):

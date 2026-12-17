@@ -212,6 +212,19 @@ class Turn(unittest.TestCase):
         self.assertEqual(result.reply.cards, (ShowCard('ask', ZH, EN),))
         self.assertTrue(result.trace['allergy_card'])
 
+    def test_only_memory_handed_to_the_model_blocks_the_card_and_the_warning_stays(self):
+        from cj_message import lio_safety
+        question = ask('I am allergic to shellfish. What can we order for lunch?')
+        with mock.patch.dict(os.environ, {ALLERGY_CARD: '1', lio_safety.NO_GUARANTEE: '1'}):
+            for memory in ('given', '', 'empty', 'withheld', 'not_granted'):
+                with self.subTest(memory=memory):
+                    result = handle_turn(question, ports(['Order mapo tofu with no seafood risk.'],
+                                                        state=TurnState(memory=memory)))
+                    self.assertIn(lio_safety._GUARANTEE_LINE['en'], result.reply.text)
+                    self.assertNotIn('no seafood risk', result.reply.text)
+                    self.assertEqual(result.reply.cards, () if memory == 'given' else (ShowCard('ask', ZH, EN),))
+                    self.assertEqual('allergy_card' in result.trace, memory != 'given')
+
     def test_off_and_unset_the_reply_is_what_it_was(self):
         off = self.reply('0')
         with mock.patch.dict(os.environ, {}, clear=False):
