@@ -53,8 +53,16 @@ sha256(operation_id)) and in 'whitelist' the full sha256(operation_id), registry
 names, counts and fixed refusal reasons or exception class names (plus SAFE_MESSAGES literals). Never printed: account, scope, subject, item,
 source, run, message or operation identifiers, content or JSON values.
 
+Execution also prints, per operation, `counts`: the rows each target's own erasing statements affected, read off
+the cursor inside the hook's transaction and kept only when that transaction committed (#3084; the image's code is not
+changed and nothing is counted by extra statements), in the dry run's per-table format. `counts_match_dry_run` compares
+them with what a dry-run read of the same operation counted just before it ran: false when any executed target differs,
+true when all 8 targets ran now and are equal, null otherwise (a target finished earlier, was reconciled or recovered,
+or the prediction could not be read).
+
 Exit codes: 0 done, 1 refused or failed, 3 payload barrier not ready.
 """
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 import re
@@ -426,6 +434,7 @@ class Operation:
         self.results = {}
         self.association_raw = None
         self.pinned = None
+        self.tally = Tally()
 
     def refuse(self, reason):
         if reason not in self.refusals:
@@ -696,6 +705,114 @@ def whitelist_relation(whitelist, candidates, complete):
         raise Refused('whitelisted_operation_not_candidate_nor_complete')
 
 
+# ------------------------------------------------------------------------------------- per-table counts (#3084)
+# target -> ((pattern, path in the dry run's counts), ...). '{}' is the table the pattern captured. Only statements that
+# return no rows are looked at (a read has a result description), and of those only the hooks' own erasing clauses
+# match: receipts, proofs, result rows and state changes of the protocol do not.
+_DELETED = ((re.compile(r'\bFROM (cj_[a-z0-9_]+) WHERE\b'), ('{}',)),)
+COUNTED = {
+    'business/message': (
+        (re.compile(r'\b(cj_[a-z0-9_]+) SET source_content=NULL,'), ('references', '{}:erase')),
+        (re.compile(r'\b(cj_message_delivery) SET acknowledged=true'), ('deliveries',))),
+    'checkpoints/run': (
+        (re.compile(r'\b(cj_run_record|cj_run_step_usage|cj_run_metered_operation) SET [a-z_]*input_bytes=NULL'),
+         ('inputs', '{}:erase')),
+        (re.compile(r'\b(cj_run_background_job) SET input_bytes=NULL'), ('jobs', 'erase'))),
+    'business/usage': (
+        (re.compile(r'\b(cj_(?!cleanup_)[a-z0-9_]+)\b'), ('writes',)),),
+    'memory-derived': _DELETED, 'business/memory-management-actions': _DELETED,
+    'business/trip-authoritative': _DELETED, 'business/memory-authoritative': _DELETED,
+    'business/cleanup-metadata': (
+        (re.compile(r'\b(cj_cleanup_operation) SET plan_bytes=NULL'), ('plan_bytes',)),
+        (re.compile(r'\b(cj_cleanup_step) SET request_bytes=NULL'), ('step_request_bytes',))),
+}
+
+
+class _CountingCursor:
+    """Forwards everything to the image's cursor; after a matching statement notes its rowcount in `seen`."""
+
+    def __init__(self, cursor, rules, seen):
+        self._cursor, self._rules, self._seen = cursor, rules, seen
+
+    def __getattr__(self, name):
+        return getattr(self._cursor, name)
+
+    def execute(self, query, *args, **kwargs):
+        result = self._cursor.execute(query, *args, **kwargs)
+        if type(query) is str and self._cursor.description is None:
+            for pattern, path in self._rules:
+                found = pattern.search(query)
+                if found:
+                    key = tuple(part.format(found.group(1)) for part in path)
+                    self._seen[key] = self._seen.get(key, 0) + max(self._cursor.rowcount, 0)
+                    break
+        return result
+
+
+class Tally:
+    """Rows affected per target, only from transactions that committed."""
+
+    def __init__(self):
+        self.target, self.counts = None, {}
+
+    def attach(self, store):
+        original = store.transaction
+
+        @contextmanager
+        def transaction(operation_id, *, writing=True):
+            target, seen = self.target, {}
+            with original(operation_id, writing=writing) as cursor:
+                yield _CountingCursor(cursor, COUNTED[target], seen) if writing and target in COUNTED else cursor
+            for path, rows in seen.items():   # reached only after the commit
+                node = self.counts.setdefault(target, {})
+                for part in path[:-1]:
+                    node = node.setdefault(part, {})
+                node[path[-1]] = node.get(path[-1], 0) + rows
+        store.transaction = transaction
+
+
+def comparable(target, counts):
+    """One target's counts as {path: rows} of what execution writes: the dry run also counts runs_stopped, rows it only
+    verifies as already erased and jobs that need no write; those and zero entries drop out."""
+    flat = {}
+
+    def walk(value, path):
+        if type(value) is dict:
+            for key, inner in value.items():
+                walk(inner, path + (key,))
+        elif (type(value) is int and value != 0 and path[-1] != 'runs_stopped'
+              and not path[-1].endswith(':verify_erased') and (path[:1] != ('jobs',) or path == ('jobs', 'erase'))):
+            flat[path] = value
+    walk(counts or {}, ())
+    return flat
+
+
+def counts_match(predicted, actual, actions):
+    """False: a target executed now differs from the prediction. True: all targets executed now, all equal. Else None."""
+    if predicted is None:
+        return None
+    executed = [t for t, action in actions.items() if action in ('advance', 'reexecute')]
+    for target in executed:
+        if target not in predicted and target != 'business/usage':
+            return None
+        if comparable(target, predicted.get(target)) != comparable(target, actual.get(target)):
+            return False
+    return True if set(executed) == set(COUNTED) else None
+
+
+def predict(runtime, current, row):
+    """What a dry run counts for this operation right now (READ ONLY), or None. Never gates the execution."""
+    try:
+        op = inspect(runtime, current, row, dry_run=True)
+        if op.refusals or op.info.get('complete'):
+            return None
+        value = dict(op.counts)
+        value.update(row.get('counts') or {})
+        return value or None
+    except Exception:
+        return None
+
+
 # ---------------------------------------------------------------------------------------------------- execution
 def _hooks(runtime, op):
     from cj_cleanup.memory_payloads import hooks as payload_hooks
@@ -706,6 +823,7 @@ def _hooks(runtime, op):
     if binding.owner_scope != op.scope or binding.store.subject_digest != op.subject:
         raise Stop('binding_differs')
     store = binding.store
+    op.tally.attach(store)
     hooks = erasure_hooks(store, op.scope)
     backend = payload_hooks(store, op.scope, AssociationReader(store, op.scope))
     if set(backend) != set(BACKEND_TARGETS):
@@ -772,6 +890,7 @@ def drive(store, hooks, coordinator, op, target, actions):
     """Plan 2.5's table for one target. The protocol exception is the last branch."""
     from cj_cleanup.store import CODECS
     state = _state(store, op, target)
+    op.tally.target = target
     request = op.requests[target]
     if state == 'confirmed':
         actions[target] = 'confirmed'
@@ -951,17 +1070,21 @@ def run(runtime, current, selection, arguments, *, image=None):
         done = []
         for op in sorted((o for o in ops if o.digest in chosen), key=lambda o: o.digest):
             if op.info.get('complete'):
-                done.append(dict(label=op.label, status='complete', actions={}))
+                done.append(dict(label=op.label, status='complete', actions={}, counts={}, counts_match_dry_run=None))
                 continue
+            predicted = predict(runtime, current, rows[op.digest])
             try:
                 actions = execute_operation(runtime, op)
             except Busy:
                 return 3, dict(result=RESULT_BUSY, label=op.label, done=done)
             except Stop as stop:
-                return 1, dict(result=RESULT_FAILED, label=op.label, reason=stop.reason, done=done)
+                return 1, dict(result=RESULT_FAILED, label=op.label, reason=stop.reason, done=done,
+                               counts=op.tally.counts)
             except Exception as error:
-                return 1, dict(result=RESULT_FAILED, label=op.label, error=type(error).__name__, done=done)
-            done.append(dict(label=op.label, status='complete', actions=actions))
+                return 1, dict(result=RESULT_FAILED, label=op.label, error=type(error).__name__, done=done,
+                               counts=op.tally.counts)
+            done.append(dict(label=op.label, status='complete', actions=actions, counts=op.tally.counts,
+                             counts_match_dry_run=counts_match(predicted, op.tally.counts, actions)))
         return 0, dict(result=RESULT_DONE, api_image=report['api_image'], operations=done)
     except Refused as refusal:
         return 1, dict(result=RESULT_REFUSED, reason=refusal.reason)

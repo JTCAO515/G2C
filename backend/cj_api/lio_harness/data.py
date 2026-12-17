@@ -159,6 +159,9 @@ class Gate:
     keys: tuple = ()  # the safety requirements that matched
     allergy: bool = False  # with a profile: strip_unsafe takes tasting advice out (safety_gate computes it); unused without
     profile: object = None  # the turn's safety_profile.Profile while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3), else None
+    # A food allergy is really there (said, or an allergy entry or constraint): halal or a mobility limit alone is not.
+    # Only strip_vouching reads it (#3326); a gate made by hand keeps the old condition.
+    food_allergy: bool = True
     notice: tuple = ()  # #3089 step 1: leading kinds only #3079's patterns find; the route stays, the reviewed lines go first
 
 

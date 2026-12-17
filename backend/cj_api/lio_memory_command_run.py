@@ -79,10 +79,14 @@ def respond(worker, binding, state, text, locale):
     titles = ()
     outcome = None
     marker = False
+    acted = None
     if _pool_off(binding):
         # #3059: a pool account (#3019) gets one sentence for every command; nothing is read, prepared or prompted.
         outcome = 'pool_off'
         sentence = rules.reply('pool', command.locale)
+    elif (acted := _chat_action(worker, binding, command, text)) is not None:
+        outcome = 'chat_action'
+        sentence, titles = acted
     elif command.kind == 'list':
         outcome, titles = _saved(worker, binding)
         sentence = _list_reply(command.locale, outcome, titles)
@@ -101,6 +105,12 @@ def respond(worker, binding, state, text, locale):
     if publish is not None:
         publish()
     return state
+
+
+def _chat_action(worker, binding, command, text):
+    """#2667: a stop or change done for real, or None (switch off, or not a message it takes)."""
+    from .lio_memory_chat_actions import handle
+    return handle(worker, binding, command, text)
 
 
 def _records(worker, binding, state, *, listed):

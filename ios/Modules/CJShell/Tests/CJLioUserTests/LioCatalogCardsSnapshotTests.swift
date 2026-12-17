@@ -52,6 +52,21 @@ import UIKit
         }
     }
 
+    /// #3303: the local help card is sentences and nothing to press, in both languages, at the usual and the largest size.
+    @Test func rendersLocalHelpWithNoButton() throws {
+        for language in [LioLanguage.chinese, .english] {
+            let chinese = language == .chinese
+            let card = LioCatalogCard.localHelp(
+                channels: chinese ? ["报警请拨打 110。", "急救请拨打 120。", "外国人政务咨询可拨打 12345。"]
+                                  : ["Call 110 for the police.", "Call 120 for an ambulance.", "Call 12345 for city services."],
+                numbers: ["110", "120", "12345"])
+            let name = "local_help-\(chinese ? "zh" : "en")"
+            try shot("\(name)-light", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: false, size: .large)
+            try shot("\(name)-largest", LioCatalogCardView(card: card, language: language, now: Self.shotDay), dark: false,
+                     size: .accessibility5)
+        }
+    }
+
     @Test func rendersEveryKind() throws {
         for language in [LioLanguage.chinese, .english] {
             for card in cards(language) {

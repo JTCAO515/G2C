@@ -132,3 +132,5 @@ if __name__=='__main__':
         exercise(Path(temp),Path(os.environ['CJ_E2E_CONNINFO']))
         from account_pin_pg import exercise_pin
         exercise_pin(Path(temp),Path(os.environ['CJ_E2E_CONNINFO']))
+        from account_pin_history_pg import exercise_history
+        exercise_history(Path(temp),Path(os.environ['CJ_E2E_CONNINFO']))
