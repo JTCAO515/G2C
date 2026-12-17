@@ -1,0 +1,7 @@
+-- local runtime only: build 101 (Refs #3378), which of the eight preset avatars the account picked (ME-AVATAR.1).
+-- Only a code from the closed list below, never a picture. NULL is "no avatar"; clearing is an UPDATE to NULL, and the
+-- value cascades away with the row. The row's policies and grants are 0072's; the runtime gains UPDATE of this one column.
+ALTER TABLE public.cj_traveler_profile ADD COLUMN avatar_id text
+ CONSTRAINT cj_traveler_profile_avatar_id_check
+ CHECK(avatar_id IS NULL OR avatar_id IN ('panda','lion','koi','crane','lantern','xiaolongbao','train','teapot'));
+GRANT UPDATE(avatar_id) ON public.cj_traveler_profile TO cj_m1_runtime;

@@ -578,6 +578,14 @@
       "sha256": "31f7f67dbcc468480eef3d17c8e31a42201ff62e357be401291408e3e69cb99a",
       "down": "backend/migrations/down/0072_traveler_profile.down.sql",
       "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
+    },
+    {
+      "version": 75,
+      "name": "traveler_avatar",
+      "file": "backend/migrations/0075_traveler_avatar.sql",
+      "sha256": "a9aefecf9fbcd4efede7b5f0f0001f7ccd8f71b6826345ace4a9179c392a18f5",
+      "down": "backend/migrations/down/0075_traveler_avatar.down.sql",
+      "down_sha256": "323ed89269e0364b7769e4bdc5fc4b644b414720ec1da69f83fe418f63111f8e"
     }
   ]
 }
