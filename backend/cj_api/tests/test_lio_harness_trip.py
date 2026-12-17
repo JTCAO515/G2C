@@ -195,6 +195,39 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip to Shanghai.', 'Please just answer my question.'),
                 ('First time in China, any tips?', 'Do not update my activity.'),
                 ('我想去北京旅游。', '先别为我创建出行。'),
+                ('我想去北京旅游。', '我不授权创建出行。'),
+                ('我想去北京旅游。', '请不要为我新增行程。'),
+                ('我想去北京旅游。', '不要存任何信息。'),
+                ('我想去北京旅游。', '请勿刷新活动时间。'),
+                ('我想去北京旅游。', '我没有授权你新开一趟旅行。'),
+                ('能帮我规划上海三天的行程吗？', '不允许新增任何出行记录。'),
+                ('明天上海天气怎么样？', '请别存下这些数据。'),
+                ('我想去上海旅游。', '不要刷新我的最近活跃时间。'),
+                ('我想去北京旅游。', '别安排任何行程。'),
+                ('帮我规划上海三日游。', '不要安排购物行程，也不授权创建出行。'),
+                ('I want to visit China.', 'I do not consent to a new journey.'),
+                ('I want to visit China.', "Please don't open a new trip."),
+                ('Do I need a visa to enter China?', 'I have not authorized you to start a journey.'),
+                ('I want to visit China.', 'I do not give permission to open an itinerary.'),
+                ('I want to visit China.', 'I did not grant you permission to create a new trip.'),
+                ('I want to visit China.', 'I do not permit trip creation.'),
+                ('I want to visit China.', "I don't agree to a new journey."),
+                ('I want to visit China.', 'Do not open or refresh a journey.'),
+                ('I want to visit China.', 'I have not given my consent to a new trip.'),
+                ('I want to visit China.', 'I decline consent to recording this.'),
+                ('I want to visit China.', 'Please do not add it to my trips.'),
+                ('I want to visit China.', 'Do not refresh my last active time.'),
+                ('I want to visit China.', 'Do not refresh my last seen timestamp.'),
+                ('I want to visit China.', 'No new journeys for now.'),
+                ('我想去北京旅游。', '不要动现有行程。'),
+                ('我想去北京旅游。', '我没有给你创建行程的权限。'),
+                ('我想去北京旅游。', '请不要存个人信息。'),
+                ('我想去北京旅游。', '不要为我增加新的行程。'),
+                ('我想去北京旅游。', '不要记任何东西。'),
+                ('Plan 3 days in Shanghai.', 'I have no trips booked yet, but do not create one.'),
+                ('Plan a trip to China.', 'No new trip, please.'),
+                ('Plan a trip to China.', 'Do not plan any itinerary.'),
+                ('Plan a trip to China.', 'I want no new journeys.'),
                 ('我想去上海旅游。', '请勿自动新建行程。'),
                 ('我想去上海旅游。', '我不同意创建出行。'),
                 ('I want to visit China.', '不做任何更改。'),
@@ -211,6 +244,38 @@ class Wiring(unittest.TestCase):
                         legacy = Legacy(['Plan a trip'], previous=dict(status='needs_city')) if pending else Legacy()
                         run(text, Worker(['MODEL']), legacy, memory_intent=lio_harness_host.memory_intent)
                         ensure.assert_not_called()
+
+    def test_facts_and_preferences_are_not_write_instructions(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        for request, context in (
+                ('Can you plan a trip to Shanghai?', 'I have no trips booked yet.'),
+                ('Plan 3 days in Shanghai.', 'I have no trip planned.'),
+                ('Plan a trip to China.', 'We currently have no journey scheduled.'),
+                ('Plan a trip to Beijing.', 'There are no trips on my calendar.'),
+                ('Plan a trip to Shanghai.', 'No trips booked yet.'),
+                ('Plan a trip to Shanghai.', 'I have no trips saved yet.'),
+                ('Plan a trip to Shanghai.', 'I have no plans to cancel.'),
+                ('Plan a trip to Shanghai.', 'Please do not plan shopping trips.'),
+                ('Plan a trip to Shanghai.', 'Do not add shopping to my itinerary.'),
+                ('Plan a trip to Shanghai.', 'Please do not make my trip too tight.'),
+                ('帮我规划上海三日游。', '我还没有保存的行程。'),
+                ('帮我规划上海三日游。', '不要安排购物行程。'),
+                ('帮我规划上海三日游。', '不要安排太早的行程。'),
+                ('帮我规划上海三日游。', '别安排赶时间的行程。'),
+                ('帮我规划上海三日游。', '我不想安排很累的行程。'),
+                ('帮我规划上海三日游。', '请不要添加购物点。'),
+                ('帮我规划上海三日游。', '我不想存行李。')):
+            for text in (context + ' ' + request, request + ' ' + context):
+                for pending in (False, True):
+                    with self.subTest(text=text, pending=pending), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+                        legacy = Legacy(['Plan a trip'], previous=dict(status='needs_city')) if pending else Legacy()
+                        run(text, Worker(['MODEL']), legacy, replies={'m-0': 'Which city would you like to visit?'},
+                            memory_intent=lio_harness_host.memory_intent)
+                        self.assertEqual(ensure.call_count, 1)
+            with self.subTest(context=context), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+                run(context, Worker(['MODEL']), memory_intent=lio_harness_host.memory_intent)
+                ensure.assert_not_called()
 
     def test_trip_action_and_place_belong_together_even_after_a_greeting(self):
         from test_lio_harness_host import Legacy, Worker, run
@@ -298,6 +363,8 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip', 'For how many days?', '3 days of homework', False),
                 ('Plan a trip', 'For how many days?', '3', False),
                 ('Plan a trip. Read only.', 'For how many days?', '3 days', False),
+                ('I do not consent to a new journey. Plan a trip.', 'For how many days?', '3 days', False),
+                ('我想去北京旅游。请勿刷新活动时间。', '你打算玩几天？', '三天', False),
                 ('我想去北京旅游。不要创建出行。', '你打算玩几天？', '三天', False),
                 ('Plan a trip', 'Does this look right?', '3 days', False),
                 ('Help me plan my homework schedule.', 'For how many days?', '3 days', False)):

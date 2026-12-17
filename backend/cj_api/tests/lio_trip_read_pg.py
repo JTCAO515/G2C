@@ -348,6 +348,12 @@ def main(config, conninfo):
                          '不要创建出行，也不要保存任何信息。我想去上海旅游。',
                          'I want to visit China. Please do not create a journey or save anything.',
                          'Read only. Please do not create a journey. I want to visit China.',
+                         '我不授权创建出行。我想去北京旅游。',
+                         '请不要为我新增行程。我想去北京旅游。',
+                         '我想去北京旅游。不要存任何信息。',
+                         '我想去北京旅游。请勿刷新活动时间。',
+                         'I want to visit China. I do not consent to a new journey.',
+                         "Please don't open a new trip. I want to visit China.",
                          'Do I need a visa for China? Read-only please.', '只读。入境中国需要签证吗？',
                          '我要去上海旅游局上班。', '我去北京旅游学院读书。'):
                 chat(text, pending)
@@ -381,6 +387,12 @@ def main(config, conninfo):
         ('What should I do in Shanghai for three days?', 'What should I do in Shanghai for three days of training?'),
         ('能帮我规划上海三天的行程吗？', '能帮我规划上海三天的课程吗？'),
         ('Can you plan a trip to China for two?', 'Can you plan a meeting in China for two?'),
+        ('I have no trips booked yet. Can you plan a trip to Shanghai?',
+         'I have no trips booked yet. I do not authorize another journey. Can you plan a trip to Shanghai?'),
+        ('I have no trip planned. Plan 3 days in Shanghai.',
+         'I have no trip planned. Please do not open one. Plan 3 days in Shanghai.'),
+        ('帮我规划上海三日游。不要安排购物行程。', '帮我规划上海三日游。不要安排购物行程，也不要新增出行。'),
+        ('帮我规划上海三日游。不要安排太早的行程。', '帮我规划上海三日游。不要安排太早的行程，别刷新上次活动时间。'),
     )
     initial = counts()
     with patch.dict(os.environ, {TRIP_ENSURE: '1'}):
