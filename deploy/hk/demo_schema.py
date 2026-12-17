@@ -270,13 +270,18 @@ ROLLBACK_RETAINED={
 def rollback_rows(db,target):
     """Read-only row counts of the tables migration `target` created, plus the rows its down refuses elsewhere
     (ROLLBACK_RETAINED); nonzero forbids its down."""
-    counts={name:db.execute(sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))).fetchone()[0]
-            for name in rollback_tables(target)}
-    for name,query in ROLLBACK_RETAINED.get(target,()):
-        row=db.execute(query).fetchone()
-        if row is None:
-            raise ValueError(f'rollback{target}_requires_full_visibility_and_fresh_snapshot')
-        counts[name]=row[0]
+    # READ COMMITTED takes a snapshot per statement. Count all blockers for a
+    # version together, including 0071's dropped tables and retained rows.
+    queries={name:sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))
+             for name in rollback_tables(target)}
+    queries.update((name,sql.SQL(query)) for name,query in ROLLBACK_RETAINED.get(target,()))
+    if not queries:return {}
+    columns=sql.SQL(', ').join(sql.SQL('({})').format(query) for query in queries.values())
+    row=db.execute(sql.SQL('SELECT {}').format(columns)).fetchone()
+    # A scalar subquery whose visibility/snapshot HAVING failed yields NULL, never zero.
+    if row is None or None in row:
+        raise ValueError(f'rollback{target}_requires_full_visibility_and_fresh_snapshot')
+    counts=dict(zip(queries,row,strict=True))
     if any(counts.values()):raise ValueError(f'rollback{target}_tables_hold_rows: stop and ask JT')
     return counts
 

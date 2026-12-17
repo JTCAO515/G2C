@@ -223,15 +223,68 @@ def test_check_rollback_reads_each_retained_column(version, columns):
         assert f"row_security_active('public.{table}')" in query
         assert "current_setting('transaction_isolation')" in query
         db = Mock()
-        db.execute.side_effect = lambda sql: Mock(fetchone=lambda: (int(sql == query),))
+        db.execute.return_value.fetchone.return_value = tuple(int(part == query) for part in retained.values())
         with pytest.raises(ValueError, match=f'rollback{version}_tables_hold_rows'):
             demo_schema.rollback_step_rows(db, version)
+        db.execute.assert_called_once()
+        statement = db.execute.call_args.args[0].as_string()
+        assert statement == 'SELECT ' + ', '.join(f'({part})' for part in retained.values())
+        db.execute.return_value.fetchone.return_value = tuple(None if part == query else 0 for part in retained.values())
+        with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+            demo_schema.rollback_step_rows(db, version)
     db = Mock()
-    db.execute.return_value.fetchone.return_value = (0,)
+    db.execute.return_value.fetchone.return_value = (0,) * len(columns)
     assert demo_schema.rollback_step_rows(db, version) == {version: dict.fromkeys(retained, 0)}
+    db.execute.assert_called_once()
     db.execute.return_value.fetchone.return_value = None
     with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
         demo_schema.rollback_step_rows(db, version)
+
+
+def test_rollback71_counts_dropped_tables_and_both_retained_conditions_in_one_read():
+    from unittest.mock import Mock
+
+    tables = demo_schema.rollback_tables(71)
+    retained = dict(demo_schema.ROLLBACK_RETAINED[71])
+    names = [*tables, *retained]
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,) * len(names)
+    assert demo_schema.rollback_rows(db, 71) == dict.fromkeys(names, 0)
+    db.execute.assert_called_once()
+    statement = db.execute.call_args.args[0].as_string()
+    assert statement.count('SELECT count(*)') == 6
+    for name in tables:
+        assert f'SELECT count(*) FROM public."{name}"' in statement
+    for predicate in retained.values():
+        assert predicate in statement
+    for blocked in names:
+        db.execute.return_value.fetchone.return_value = tuple(int(name == blocked) for name in names)
+        with pytest.raises(ValueError, match='rollback71_tables_hold_rows'):
+            demo_schema.rollback_rows(db, 71)
+
+
+def test_rollback75_cannot_combine_two_clear_counts_from_different_snapshots():
+    """Removing an avatar before any profile edit blocks rollback. Replacing the avatar and
+    then filling the profile also blocks it, even though the blocking column changes."""
+    from unittest.mock import Mock
+
+    snapshots = iter([(0, 1), (1, 0)])  # a concurrent writer commits (1, 1), then (1, 0)
+
+    def execute(query):
+        avatar, missing_time = next(snapshots)
+        query = query if isinstance(query, str) else query.as_string()
+        values = []
+        if 'avatar_id IS NOT NULL' in query:
+            values.append(avatar)
+        if 'updated_at IS NULL' in query:
+            values.append(missing_time)
+        return Mock(fetchone=lambda: tuple(values))
+
+    db = Mock()
+    db.execute.side_effect = execute
+    with pytest.raises(ValueError, match='rollback75_tables_hold_rows'):
+        demo_schema.rollback_step_rows(db, 75)
+    db.execute.assert_called_once()
 
 
 def test_the_71_chain_forces_no_gated_role(monkeypatch):
