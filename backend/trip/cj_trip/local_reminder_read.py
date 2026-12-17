@@ -31,6 +31,7 @@ writer of step 2 lands). Off, the same request is answered in TRIP-REMINDERS.1, 
 Model words (step 2): with `CJ_LIO_TRIP_REMINDER_MODEL=1` as well, a .2 reply asks the worker's cache (never a model)
 for a closing advice already written for each card, after the database work is done. Advice that passes the writer's
 checks here again replaces that card's template `text`; a miss, a timeout or any failure leaves the template.
+After the lookup the owner must still be allowed to read the same trip snapshot, even for a template.
 """
 from datetime import datetime
 from functools import lru_cache
@@ -315,7 +316,10 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                     found_alerts = weather.lookup(points)
                     alerts = found_alerts.get
 
+            snapshot = None
+
             def encode(context):
+                nonlocal snapshot
                 trip = context.detail(query['trip_id'])
                 content = None if trip is None else json.loads(trip.content)
                 found = []
@@ -330,6 +334,7 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                     for record in records:
                         record['text'] = words(record, content, language, moment)
                     if advice is not None:
+                        snapshot = trip
                         names[:] = [item_name(content, record['subject']['item_id'], language) for record in records]
                 raw = compact(dict(version=version_out, request_id=request.state.request_id, trip_id=query['trip_id'],
                                    trip_version=None if trip is None else trip.version, triggers=records))
@@ -340,7 +345,15 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
             if advice is None or not names:
                 return raw
             worded = with_model_words(raw, names, advice, language, moment)  # outside the database work
-            return raw if len(worded) > max_response_bytes else worded
+
+            def release(context):
+                # Trip equality covers ID, version and original bytes. The final operation also
+                # checks admission after serialization, including cache misses and timeouts.
+                if context.detail(query['trip_id']) != snapshot:
+                    raise Denied('trip changed during reminder lookup')
+                return raw if len(worded) > max_response_bytes else worded
+
+            return boundary.with_operation(token, release)
 
         try:
             return Response(content=await run_in_threadpool(operation), media_type='application/json')

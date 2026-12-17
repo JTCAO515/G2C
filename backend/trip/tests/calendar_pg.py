@@ -94,17 +94,21 @@ class CalendarReadChecks(unittest.TestCase):
         raw=packed(cases['unconfirmed']['content'])
         return legacy_id,self.saved_read_fixture(subject,raw),raw
 
-    def saved_read_fixture(self,subject,raw):
+    def saved_read_fixture(self,subject,raw,*,replacing=None):
         owner=scope_for(ISSUER,subject)
         database=LocalDatabase(CONNINFO,run_context=self.host.profiles[subject][1],travel_context=True,needs_context=True)
         repository=Repository(lambda:database.connect(owner),trip_scope_for(owner),self.signer,
                               structured=True,calendar=True,rich=True)
-        proposal=Proposal('rich-pg-'+uuid.uuid4().hex,'a-rich-'+uuid.uuid4().hex,0,
+        current = 0 if replacing is None else 1
+        proposal=Proposal('rich-pg-'+uuid.uuid4().hex,replacing or 'a-rich-'+uuid.uuid4().hex,current,
                           'synthetic-rich-read',int(time.time())+300,raw)
         digest=repository.publish(proposal)
         signed=self.signer.issue(repository.scope,repository.proposal_detail(proposal.proposal_id),
             action_id='rich-save-'+uuid.uuid4().hex,kind='accept',candidate_hash=digest)
-        self.assertEqual(repository.act(signed.action).committed_version,1)
+        if replacing is None:
+            self.assertEqual(repository.act(signed.action).committed_version,1)
+        else:
+            self.assertEqual(repository.act(signed.action).committed_version,2)
         return proposal.trip_id
 
     def test_rich_native_read_and_old_mixed_pages_preserve_original_bytes(self):
@@ -239,9 +243,12 @@ class CalendarReadChecks(unittest.TestCase):
             stored=reader.get('/v7/trip-structured',params={'trip_id':trip_id},headers=self.host.headers[subject]).json()
             self.assertEqual((stored['trip']['version'],packed(stored['trip']['content'])),(1,packed(rich)))
         invited=self.host.auth/'invited.json';original=invited.read_bytes();encode=api.compact
+        def revoke_invitation():
+            invited.write_text(json.dumps([s for s in json.loads(original) if s!=subject]))
+
         def revoke(value):
             raw=encode(value)
-            invited.write_text(json.dumps([s for s in json.loads(original) if s!=subject]))
+            revoke_invitation()
             return raw
         try:
             with TestClient(api.create_local_reminder_app(**options)) as client,patch.object(api,'compact',revoke),\
@@ -250,6 +257,70 @@ class CalendarReadChecks(unittest.TestCase):
                 self.assertEqual(result.status_code,503,result.text)
                 self.assertNotIn('triggers',result.json());self.assertNotIn('palace',result.text)
         finally:invited.write_bytes(original)
+
+        # A .2 read asks for cached words outside its first operation. Neither a hit nor the
+        # template fallback may escape a revocation while the worker is answering.
+        flags = {api.SWITCH: '1', api.TEXT_SWITCH: '1', api.MODEL_SWITCH: '1'}
+        with TestClient(api.create_local_reminder_app(**options)) as client, patch.dict('os.environ', flags):
+            def read_words(lang, who=subject):
+                return client.get(api.PATH, params=dict(query, version=api.VERSION_2, language=lang),
+                                  headers=self.host.headers[who])
+
+            def withheld(response):
+                self.assertEqual(response.status_code, 503)
+                self.assertNotIn('triggers', response.json())
+                self.assertNotIn(trip_id, response.text)
+
+            for lang, good in [('zh', '请以官方为准。'), ('en', 'Check the official rules.')]:
+                with self.subTest(language=lang):
+                    calls = []
+
+                    def lookup(items):
+                        calls.append(len(items))
+                        return [good] * len(items)
+
+                    client.app.state.reminder_advice = lookup
+                    self.assertEqual(read_words(lang, 'calendar-foreign').json()['triggers'], [])
+                    self.assertEqual(calls, [])
+                    self.assertEqual(read_words(lang).json()['triggers'][0]['text']['by'], 'model')
+                    self.assertEqual(calls, [2])
+
+                    def revoke_at_final_encoding(value):
+                        raw = encode(value)
+                        if value['triggers'][0]['text']['by'] == 'model':
+                            revoke_invitation()
+                        return raw
+
+                    try:
+                        with patch.object(api, 'compact', revoke_at_final_encoding):
+                            withheld(read_words(lang))
+                        self.assertNotEqual(invited.read_bytes(), original)
+                    finally:
+                        invited.write_bytes(original)
+
+                    for answer in (good, None):
+                        def revoke_during_lookup(items):
+                            revoke_invitation()
+                            return [answer] * len(items)
+
+                        client.app.state.reminder_advice = revoke_during_lookup
+                        try:
+                            withheld(read_words(lang))
+                            self.assertNotEqual(invited.read_bytes(), original)
+                        finally:
+                            invited.write_bytes(original)
+
+            # A signed replacement while looking up words also invalidates the original trip snapshot.
+            updates = []
+
+            def replace_during_lookup(items):
+                changed = dict(rich, title='Changed trip')
+                updates.append(self.saved_read_fixture(subject, packed(changed), replacing=trip_id))
+                return ['请以官方为准。'] * len(items)
+
+            client.app.state.reminder_advice = replace_during_lookup
+            withheld(read_words('zh'))
+            self.assertEqual(updates, [trip_id])
 
     def test_actual_signed_read_retains_three_days_legacy_and_owner_partition(self):
         legacy_id, trip_id, raw = self.saved()
