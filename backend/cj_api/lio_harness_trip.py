@@ -20,15 +20,30 @@ _audit = logging.getLogger('cj_usage.audit')
 # Eligible rows only. The host also needs evidence in this turn before it can call first_journey.
 TRAVEL_ROWS = frozenset({'entry_policy', 'trip_plan', 'city_transport', 'payment', 'food', 'weather', 'general'})
 
-# The router deliberately sends even "plan my homework" to the old chain. For a write, require a trip
-# object or a destination with a travel action. @ stands for a city recognised by the host.
-_TRIP = re.compile(r'\b(?:trip|itinerary)(?: (?:in|to) @)?$|(?:行程|旅行|旅游|自由行|[日天]游)$')
+# The router sends even "plan my homework" to the old chain. Here the request must target a trip,
+# or bind a travel action to a recognised destination (@). A time or companion may follow it,
+# but "visit China Daily online" is not a visit to China.
+_AFTER_PLACE = (
+    r'(?=$| (?:with|next|this|from|starting|during|in|on|tomorrow|soon|please)\b|'
+    r' for (?:me|us|next|this|(?:my|our) (?:family|parents|kids|children|friends)|'
+    rf'(?:a|{NUMBER}) (?:weeks?|days?|months?|family|adults?|people|kids))\b)')
+_DAYS = rf'(?:(?:{NUMBER}|a)[- ])?(?:(?:full|whole|relaxed|easy) )?days?'
+_PLAN_GOAL = re.compile(
+    rf'(?:{_DAYS} )?(?:@ )?(?:trip|itinerary|visit)(?:$| (?:in|to|for) @{_AFTER_PLACE})|'
+    rf'{_DAYS} in @{_AFTER_PLACE}')
+_WHEN = r'(?:(?:下+|本|这)个?(?:周|星期|月|礼拜)(?:[一二三四五六日天末])?|明天|后天|明年|\d{1,2}月(?:\d{1,2}[日号])?)'
+_ZH_TRIP = re.compile(
+    rf'(?:{_WHEN}|入境后)?的?(?:(?:{NUMBER})[天日]的?)?(?:去|到|在)?@?的?(?:行程|旅行|旅游|自由行)')
+_TOGETHER = rf'带[着上]?(?:(?:{NUMBER})个?)?(?:爸妈|父母|孩子|小孩|家人|朋友|老人)'
+_ZH_PLAN_GOAL = re.compile(
+    rf'{_WHEN}?的?(?:去|到|在)?@(?:玩)?(?:一整天|整整一天|(?:{NUMBER})[天日])'
+    rf'(?:游|的?行程|怎么安排|怎么玩|推荐去哪)?(?:{_TOGETHER}|$)')
 _VISIT = re.compile(
-    rf'(?:我|我们)?(?:想|要|打算|计划)?去@(?:旅行|旅游|玩(?:{NUMBER})天|玩)?|'
-    rf'@(?:{NUMBER})[天日](?:游|行程|怎么安排|怎么玩|推荐去哪)?|'
-    rf'(?:plan |i would like |we have )?(?:{NUMBER}|a) (?:relaxed |easy )?days? in @(?: with my (?:family|parents))?|'
-    r"(?:(?:i|we) (?:want|would like) to (?:visit|travel to)|(?:i am|i'm|we are|we're) "
-    r'(?:visiting|travelling to|traveling to|going to)) @(?: (?:soon|next (?:week|month)))?')
+    rf'{_WHEN}?(?:我们?|帮我)?{_WHEN}?(?:想|要|打算|计划|准备)?{_WHEN}?(?:{_TOGETHER})?'
+    rf'去@(?:旅行|旅游|游玩|(?:玩|逛)(?:(?:{NUMBER}|几)天|$)|$)|'
+    rf'(?:i would like |we have ){_DAYS} in @{_AFTER_PLACE}|'
+    r"(?:(?:i|we) (?:will|(?:plan|want|would like) to) (?:visit|travel to|go to)|(?:i am|i'm|we are|we're) "
+    r'(?:visiting|travelling to|traveling to|going to|planning a trip to)) @' + _AFTER_PLACE)
 _ADVICE = re.compile(
     r"(?:(?:it is |it's |for )?my )?first (?:time in|trip to|visit to) @|(?:这是我|我)?第一次[去来]@|"
     r'(?:去|来)@(?:旅行|旅游)(?:需要注意什么|有什么建议)|'
@@ -38,21 +53,46 @@ _ADVICE = re.compile(
 
 
 def travel_request(text, cities):
-    if '@' in text:
+    from .lio_exploration_profile import _PLAN_CONTEXT
+    from .lio_flow_intake import _META_REQUEST
+    from .lio_plan_understanding import _original_clauses, _quoted_source, _source_sentence
+
+    # A greeting can precede a request, but never join a place in one clause to a verb in another.
+    for start, end, clause in _original_clauses(text):
+        if _META_REQUEST.match(clause):
+            return False
+        if (_travel_clause(clause, cities) and not _quoted_source(text, start, end)
+                and not _PLAN_CONTEXT.search(_source_sentence(text, start, end))):
+            return True
+    return False
+
+
+def _travel_clause(clause, cities):
+    from .lio_flow_intake import _EN_REQ_HEAD, _ZH_REQ_HEAD, _one_day_quote
+
+    if '@' in clause or NEGATED.search(clause):
         return False
-    clause = re.split(r'[.!?。！？]', text, maxsplit=1)[0].strip()
-    if NEGATED.search(clause):
-        return False
+    clause = re.sub(r'^(?:can|could|would) you please ', 'please ', clause)
     if known_destination(clause) or OPEN_PLAN.fullmatch(clause):
         return True
     city = cities.search(clause)
+    if city and _one_day_quote(clause, city[0]):
+        return True
     planning = PLAN_REQUEST.match(clause)
     if (city and (planning or EARLIER_DURATION.search(clause))
             and supports('city', clause, city[0], registered_city_terms=(city[0],))):
         return True
     shape = re.sub(r'\bchina\b|中国', '@', cities.sub('@', clause))
-    lead = re.split(r'[,，]', shape, maxsplit=1)[0]
-    return bool((planning and _TRIP.search(shape)) or _VISIT.fullmatch(lead) or _ADVICE.fullmatch(lead))
+    # A request head must govern the journey itself, not e.g. an essay about a trip.
+    head = re.match(_EN_REQ_HEAD, shape)
+    if not head and planning:
+        head = re.match(r'(?:please )?(?:put together|draft) (?:a |an |my |our )?', shape)
+    if head:
+        return bool(_PLAN_GOAL.match(shape, head.end()))
+    head = re.match(_ZH_REQ_HEAD, shape)
+    return bool((head and _ZH_TRIP.fullmatch(shape, head.end()))
+                or _ZH_PLAN_GOAL.match(shape, head.end() if head else 0)
+                or _VISIT.match(shape) or _ADVICE.fullmatch(shape))
 
 
 _ASKED = {

@@ -178,6 +178,37 @@ class FirstJourney(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
+    def test_trip_action_and_place_belong_together_even_after_a_greeting(self):
+        from test_lio_harness_host import Legacy, Worker, run
+
+        travel = ('Plan a full day in Shanghai for me.', '帮我安排上海一整天，带两个孩子',
+                  '你好！帮我规划上海三日游。', 'Can you plan a trip to China for me?',
+                  'We are visiting China for a week.', 'Plan a trip to Shanghai for next week.',
+                  'Hi! I want to visit China.', '我下周去上海玩三天。',
+                  'Thanks. Could you please plan a trip to Beijing with my parents?',
+                  'Hi, we are visiting Chengdu with our two kids.', '麻烦帮我们安排一下北京整整一天，慢一点。',
+                  'Can you plan a full day in Shanghai with my kids?', '下个月我们想去杭州玩两天。',
+                  '我想带爸妈去深圳玩两天，给点建议吧。', '帮我规划一下入境后的三天行程', '帮我规划三日北京自由行',
+                  'We will visit China for a week.', 'Can you plan 3 days in Beijing next week?',
+                  'Can you plan a trip to China for me? What if it rains?')
+        ordinary = ('Plan a full day of training in Shanghai for me.', '帮我安排上海一整天的会议，带两个孩子',
+                    '你好！帮我规划上海三天的学习计划。', 'Can you plan a meeting in China for me?',
+                    'We are studying China for a week.', 'Plan a video call with Shanghai for next week.',
+                    'Hi! Translate "I want to visit China."', '我下周去上海开三天会。',
+                    'Hi! We are visiting China Daily online.', 'Shanghai. Can you plan my homework?',
+                    'Hi! Do not plan a trip to China.', '我下周不去上海玩三天。', '你好，翻译“你好！帮我规划上海三日游。”',
+                    'Can you plan a trip report for my class?', 'Hello! What do you remember about me?',
+                    'Plan my essay about a trip to Shanghai.', 'Plan a full day in Shanghai for a conference.',
+                    '帮我规划上海三天游戏开发', '我带孩子不去上海玩三天。', '我下周去上海玩游戏。',
+                    'I have an assignment. Translate: Hi! Plan a trip to Shanghai.')
+        for pending in (False, True):
+            for text in (*travel, *ordinary):
+                with self.subTest(text=text, pending=pending), mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+                    legacy = Legacy(['Plan a trip'], previous=dict(status='needs_city')) if pending else Legacy()
+                    run(text, Worker(['MODEL']), legacy, replies={'m-0': 'Which city would you like to visit?'},
+                        memory_intent=lio_harness_host.memory_intent)
+                    self.assertEqual(ensure.call_count, int(text in travel))
+
     def test_only_travel_evidence_counts_even_when_the_old_planner_takes_the_turn(self):
         from test_lio_harness_host import Legacy, Worker, run
 

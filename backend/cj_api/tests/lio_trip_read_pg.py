@@ -320,20 +320,25 @@ def main(config, conninfo):
     from types import SimpleNamespace
     from cj_api import lio_harness_host as host, lio_state
     from cj_api.lio_harness.switch import TRIP_ENSURE
-    from test_lio_harness_host import DAY, SCOPE, Legacy, Worker, bound, stored
+    from test_lio_harness_host import DAY, SCOPE, SUBJECT, Legacy, Worker, bound, stored
 
-    def chat(text, pending):
+    def chat(text, pending, subject=SUBJECT):
         legacy = Legacy(['Plan a trip to Shanghai'], previous=dict(status='needs_details')) if pending else Legacy()
         messages = stored(legacy, text, {'m-0': 'For how many days?'})
-        dispatch = host.HarnessDispatch(legacy, database, enabled=lambda scope: scope == SCOPE,
+        binding = bound(len(messages.rows))
+        binding.scope = scope_for(ISSUER, subject)
+        worker = Worker(['MODEL'])
+        worker.tools.services.national_subjects = frozenset({subject})
+        worker.tools.buffered_streaming_scopes = frozenset({binding.scope})
+        dispatch = host.HarnessDispatch(legacy, database, enabled=lambda scope: scope == binding.scope,
                                         state=lio_state.HarnessState(messages), memory_intent=host.memory_intent)
-        dispatch.execute(Worker(['MODEL']), bound(len(messages.rows)), SimpleNamespace(sequence=1), text,
+        dispatch.execute(worker, binding, SimpleNamespace(sequence=1), text,
                          SimpleNamespace(locale='en', question_day=DAY))
 
-    def activity():
-        with database.connect(SCOPE) as conn:
+    def activity(owner=SCOPE):
+        with database.connect(owner) as conn:
             return conn.execute('SELECT journey_id,last_active_at FROM cj_journey WHERE scope=%s',
-                                (trip_scope_for(SCOPE),)).fetchall()
+                                (trip_scope_for(owner),)).fetchall()
 
     def unrelated(expected):
         for pending in (False, True):
@@ -355,6 +360,36 @@ def main(config, conninfo):
         assert same == jid and touched > created
         assert counts() == (initial[0] + 1, *initial[1:])
     print('PASS ordinary turns with/without pending planning neither create nor touch; travel and its answer do')
+
+    pairs = (
+        ('Plan a full day in Shanghai for me.', 'Plan a full day of training in Shanghai for me.'),
+        ('帮我安排上海一整天，带两个孩子', '帮我安排上海一整天的会议，带两个孩子'),
+        ('你好！帮我规划上海三日游。', '你好！帮我规划上海三天的学习计划。'),
+        ('Can you plan a trip to China for me?', 'Can you plan a meeting in China for me?'),
+        ('We are visiting China for a week.', 'We are studying China for a week.'),
+        ('Plan a trip to Shanghai for next week.', 'Plan a video call with Shanghai for next week.'),
+        ('Hi! I want to visit China.', 'Hi! Translate "I want to visit China."'),
+        ('我下周去上海玩三天。', '我下周去上海开三天会。'),
+    )
+    initial = counts()
+    with patch.dict(os.environ, {TRIP_ENSURE: '1'}):
+        for i, (travel, other) in enumerate(pairs):
+            subject = f'm4-synthetic-journey-{i}'
+            owner = scope_for(ISSUER, subject)
+            chat(other, False, subject)
+            assert activity(owner) == [], other
+            chat(travel, False, subject)
+            made = activity(owner)
+            assert len(made) == 1, travel
+            [(jid, created)] = made
+            chat(other, True, subject)
+            assert activity(owner) == [(jid, created)], other
+            chat(travel, False, subject)
+            [(same, touched)] = activity(owner)
+            assert same == jid and touched > created, travel
+            assert journeys(owner) == [(jid, 'auto', 'active', True)]
+        assert counts() == (initial[0] + len(pairs), *initial[1:])
+    print('PASS travel clauses create and touch eight separate journeys; same-place controls do neither')
 
 
 if __name__ == '__main__':
