@@ -511,9 +511,9 @@ _GENERAL_SAFE = re.compile(r"safe|you(?:[’']ll| will) be fine|with confidence|
 # In the clause, before the claim: a denial, or the claim is something to ask, have confirmed, want or wait for. A
 # claim that somebody already confirmed or guarantees ("店家已确认不含虾", "I can guarantee it's shellfish-free") is a claim.
 _NOT_VOUCHED = re.compile(
-    r'不(?:一定|见得|等于|代表|保证|敢|能|能说|要以为|是|算)|没法|无法|未必|难说|难保|别|并非|并不|哪道|哪家|没有(?:哪|一)'
+    r'不(?:一定|见得|等于|代表|保证|敢|能|能说|要以为|是|算)|只说明|只代表|没法|无法|未必|难说|难保|别|并非|并不|哪道|哪家|没有(?:哪|一)'
     r'|问|(?<!已)(?<!已经)(?<!经过)(?<!经)(?:确认|核实)(?!过|了)|是否|有没有|能否|能不能|是不是|如果|要是|除非|只点|只选|想要|需要|要求|找'
-    r'|请(?:店|后厨|厨|服务员|老板|他们|对方|做|把|不要)'
+    r'|请(?:店|后厨|厨|服务员|老板|他们|对方|做|把|不要|确保|给|用|换|帮|勿|避免|提供|别)'
     r"|\b(?:not|never|no dish|no restaurant|nothing|none|neither|nor|cannot|unless|whether|ask\w*|make sure|once|until"
     r"|assum\w*|promise to|claims?|request\w*|(?:want|need)s? (?:a|an|it|them|something|dishes?)"
     r"|please (?:make|leave|ask|keep|cook|prepare|no)|looking for|keep it"
@@ -562,6 +562,25 @@ _TURN = re.compile(r'[，,；;]?\s*(?:但是?|不过|\bbut\b)\s*', _I)
 _WARNS = re.compile(r'避开|别点|不要点|不能点|不能吃|别吃|不要吃|含有?|\b(?:avoid\w*|skip|don[’\x27]t|do not|never|contains?)\b', _I)
 
 
+# Measured on real answers in an allergy conversation (#3326): what the first version took out and should not have.
+# A sentence that opens by telling the traveler to have something confirmed asks it of the whole list that follows, up
+# to where the sentence turns or starts recommending.
+_ASKS_FIRST = re.compile(
+    r"^[\s\d.)、•-]*(?:please )?(?:(?:ask|have|get)\b[^.;—–]{0,60}\b(?:confirm|check|verify|whether|make sure)\b"
+    r"|(?:confirm|check(?! out)|verify|double-check)\b)", _I)
+_ASK_ENDS = re.compile(r'[;；:：—–]|\b(?:but|though|although|however|while|whereas|since|as|because|so|then|order|which is|which are)\b'
+                       r'|,\s*(?:and\s+)?(?:the|this|that|these|those|it|they|you|most|all)\b', _I)
+# "choose individual pots and shellfish-free broth": a kind of broth to ask for.
+_CHOOSING = re.compile(r'\b(?:choose|pick|opt for|ask for|go for|request)\b', _I)
+_A_KIND = re.compile(r' (?:broth|base|pot|version|option)s?\b', _I)
+# A claim quoted in order to say it is not enough: 厨师说“不放花生”，只说明……, “菜里不放花生”还不够.
+_QUOTED = re.compile(r'“[^“”]*”|「[^「」]*」|"[^"]*"')
+_NOT_ENOUGH = re.compile(r"不够|不代表|不等于|只说明|只代表|不意味|不能说明"
+                         r"|\b(?:not enough|isn[’']t enough|doesn[’']t mean|does not mean|only means)\b", _I)
+# A list line that ends by vouching: "**麻婆豆腐** — tofu in chili-bean sauce, no shellfish".
+_TAIL_CLAIM = re.compile(r'[^—–\n]*,\s*no ' + _FREE_EN + r'\s*(?:[.。]\s*)?', _I)
+
+
 def no_guarantee_enabled():
     """Server switch for both chains; only '1' is on. Another value is off and leaves an audit code."""
     value = os.environ.get(NO_GUARANTEE, '0')
@@ -578,14 +597,31 @@ def _vouches(sentence):
     plain = sentence.replace('*', '').replace('_', ' ')
     # Each clause is read once, however many claims it holds: where it starts, and where its first denial or ask ends.
     edges = [edge.end() for edge in _VOUCH_CLAUSE.finditer(plain)]
-    denied, not_food = {}, None
+    denied, not_food, choosing = {}, None, {}
+    asked_until = -1
+    opening = _ASKS_FIRST.match(plain)
+    if opening:
+        end = _ASK_ENDS.search(plain, opening.end())
+        asked_until = end.start() if end else len(plain)
+    quotes = [quote.span() for quote in _QUOTED.finditer(plain)] if _NOT_ENOUGH.search(plain) else []
+    opens = [left for left, _ in quotes]
     for match in _VOUCHES.finditer(plain):
+        if match.start() < asked_until:
+            continue
+        quote = bisect_right(opens, match.start()) - 1
+        if quote >= 0 and match.start() < quotes[quote][1]:
+            continue
         index = bisect_right(edges, match.start())
+        start = edges[index - 1] if index else 0
         if index not in denied:
-            start = edges[index - 1] if index else 0
             found = _NOT_VOUCHED.search(plain, start, edges[index] if index < len(edges) else len(plain))
             denied[index] = found.end() if found else None
+            chosen = _CHOOSING.search(plain, start, edges[index] if index < len(edges) else len(plain))
+            choosing[index] = chosen.end() if chosen else None
         if denied[index] is not None and denied[index] <= match.start():
+            continue
+        if (choosing[index] is not None and choosing[index] <= match.start()
+                and match.group().lower().endswith('free') and _A_KIND.match(plain, match.end())):
             continue
         if _GENERAL_SAFE.match(match.group()):
             if not_food is None:
@@ -593,7 +629,9 @@ def _vouches(sentence):
             if not_food:
                 continue
         return True
-    return False
+    dash = max(plain.rfind('—'), plain.rfind('–'))
+    return (dash >= 0 and bool(_TAIL_CLAIM.fullmatch(plain, dash + 1))
+            and not re.search(r'allerg|过敏', plain, _I) and not _NOT_VOUCHED.search(plain, dash + 1))
 
 
 def _goes(clause):

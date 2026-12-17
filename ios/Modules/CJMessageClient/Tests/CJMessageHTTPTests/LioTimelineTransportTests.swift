@@ -80,6 +80,31 @@ struct LioTimelineTransportTests {
         #expect(calls.map(\.contentType) == ["application/octet-stream", nil])
     }
 
+    /// #2852: the reminder kinds that are off ride on the send as a header; the body and the reads do not change.
+    @Test(arguments: [LioTimelineWire.Version.v1, .v2])
+    func aSendCarriesTheTurnedOffReminderKinds(version: LioTimelineWire.Version) async throws {
+        let exit = LioExit()
+        let transport = try NoRedirectTransport(interceptedTransport: exit, messageEndpoint: try endpoint(),
+                                                validateMessage: {}, lio: true)
+        let original = version == .v1
+            ? try LioTimelineWire.Send(messageID: "one", text: "你好", locale: .chinese)
+            : try LioTimelineWire.Send(messageID: "one", text: "你好", locale: .chinese, destination: .newChat)
+        _ = try await transport.sendLio(original, bearer: "fixture", mutedReminderKinds: ["booking_release", "closed_day"])
+        _ = try await transport.sendLio(original, bearer: "fixture")
+        _ = try await transport.sendLio(original, bearer: "fixture", mutedReminderKinds: [])
+        _ = try await transport.readLio(conversationID: nil, before: nil, bearer: "fixture")
+        let calls = await exit.calls
+        #expect(calls.map(\.muted) == ["booking_release,closed_day", nil, nil, nil])
+        #expect(calls.prefix(3).allSatisfy { $0.body == original.originalUTF8 })
+    }
+
+    @Test func onlyPlainKeysMakeTheHeader() {
+        #expect(NoRedirectTransport.mutedReminderKindsValue([]) == nil)
+        #expect(NoRedirectTransport.mutedReminderKindsValue(["leave"]) == "leave")
+        #expect(NoRedirectTransport.mutedReminderKindsValue(["leave", "a b", "x\r\ny", "", "闭馆", "closed_day"]) == "leave,closed_day")
+        #expect(NoRedirectTransport.mutedReminderKindsValue([String(repeating: "a", count: 257)]) == nil)
+    }
+
     @Test func refusesUnscopedRoutesAndARevokedLease() async throws {
         let endpoint = try endpoint()
         let exit = LioExit()
@@ -211,6 +236,7 @@ private actor LioExit: ClientTransport {
         let path: String?
         let body: Data?
         let contentType: String?
+        let muted: String?
     }
 
     private(set) var calls: [Call] = []
@@ -218,7 +244,8 @@ private actor LioExit: ClientTransport {
     func send(_ request: HTTPRequest, body: HTTPBody?, baseURL: URL, operationID: String) async throws -> (HTTPResponse, HTTPBody?) {
         let bytes = if let body { try await Data(collecting: body, upTo: 16_384) } else { nil as Data? }
         calls.append(Call(method: request.method, path: request.path, body: bytes,
-                          contentType: request.headerFields[.contentType]))
+                          contentType: request.headerFields[.contentType],
+                          muted: request.headerFields[HTTPField.Name("X-G2C-Muted-Reminder-Kinds")!]))
         return (HTTPResponse(status: .ok), HTTPBody("{}"))
     }
 }

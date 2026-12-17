@@ -372,4 +372,13 @@ def summarize(rows, *, reps):
             slot['n'] += 1
             slot['fail'] += not item['passed']
     summary['by_category'] = dict(sorted(categories.items()))
+    summary['trailing_question'] = trailing_question(runs)
     return summary
+
+
+def trailing_question(runs):
+    """有正文的判次里，最后一个非空行以问号结尾的比例（#2627 的“结尾追问”口径）。代码算，只报数，不影响通过与否。"""
+    last = [lines[-1].rstrip() for r in runs
+            if (lines := [x for x in (r.get('answer') or '').splitlines() if x.strip()])]
+    hits = sum(line.endswith(('?', '？')) for line in last)
+    return {'n': len(last), 'count': hits, 'rate': round(hits / len(last), 4) if last else None}

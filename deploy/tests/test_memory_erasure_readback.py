@@ -338,3 +338,38 @@ def test_missed_counts_moved_slots_with_a_deleted_source_and_the_control():
                        scopes=2, first_message={'trip_context': 2, 'other_system': 1, 'no_system': 0},
                        control_old_place=1, unreadable=1, oversize=1)
     assert 'gone' not in json.dumps(got) and 'r1' not in json.dumps(got)
+
+
+# #3084: --compare, local only.
+def _recovery_outputs(tmp_path, item_rows=1, action='advance'):
+    label = 'a' * 16
+    counts = {'business/memory-authoritative': {'cj_memory_item': 1, 'cj_memory_source': 2}}
+    dry = dict(result='MEMORY_ERASURE_RECOVER_DRYRUN', operations=[dict(label=label, counts=counts)])
+    actual = {'business/memory-authoritative': {'cj_memory_item': item_rows, 'cj_memory_source': 2}}
+    done = dict(result='MEMORY_ERASURE_RECOVER_DONE', operations=[dict(
+        label=label, counts=actual, actions={'business/memory-authoritative': action})])
+    paths = tmp_path / 'dry.json', tmp_path / 'done.json'
+    for path, value in zip(paths, (dry, done)):
+        path.write_text(json.dumps(value))
+    return label, ['--compare', *map(str, paths)]
+
+
+@pytest.mark.parametrize('item_rows, action, expected', [
+    (1, 'advance', 'equal'), (0, 'advance', 'unequal'), (7, 'reexecute', 'unequal'), (1, 'reconcile', 'unreadable')])
+def test_compare_gives_one_verdict_per_table_without_ssh(tmp_path, monkeypatch, capsys, item_rows, action, expected):
+    module = wrapper()
+    monkeypatch.setattr(module.subprocess, 'run', lambda *a, **k: pytest.fail('ssh'))
+    label, argv = _recovery_outputs(tmp_path, item_rows, action)
+    assert module.main(argv) == 1   # the other seven targets have no counts here: unreadable
+    out = json.loads(capsys.readouterr().out)
+    tables = out['operations'][label]['business/memory-authoritative']
+    assert tables['cj_memory_item'] == expected
+    assert tables['cj_memory_source'] == ('unreadable' if action == 'reconcile' else 'equal')
+
+
+def test_compare_refuses_files_that_are_not_recovery_outputs(tmp_path, capsys):
+    path = tmp_path / 'x.json'
+    path.write_text('{"result":"OTHER","secret":"do-not-echo"}')
+    assert wrapper().main(['--compare', str(path), str(path)]) == 2
+    printed = capsys.readouterr()
+    assert 'do-not-echo' not in printed.out + printed.err

@@ -216,7 +216,7 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
             messages: MessageCapability(endpoint: endpoint, validate: validate, wire: .lio))
     }
 
-    func sendLio(_ original: LioTimelineWire.Send, bearer: String,
+    func sendLio(_ original: LioTimelineWire.Send, bearer: String, mutedReminderKinds: [String] = [],
                  observedResponse: (@MainActor @Sendable (HTTPResponse) -> Void)? = nil) async throws -> (HTTPResponse, HTTPBody?) {
         guard let messages, messages.wire == .lio else { throw MessageHTTPFailure.productionActivationUnavailable }
         let path = original.version == .v1 ? messages.wire.path : "/v\(original.version.rawValue)/lio/messages"
@@ -225,9 +225,23 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
         request.headerFields[.authorization] = "Bearer " + bearer
         request.headerFields[.contentType] = "application/octet-stream"
         request.headerFields[.accept] = "application/json"
+        if let value = Self.mutedReminderKindsValue(mutedReminderKinds) {
+            request.headerFields[Self.mutedReminderKindsField] = value
+        }
         return try await sendLocalWrite(request, body: HTTPBody(original.originalUTF8),
             baseURL: messages.endpoint.url, operationID: operation,
             capability: messages.boundary, messageWire: nil, observedResponse: observedResponse)
+    }
+
+    /// The optional header of a Lio send (#2852): the reminder kinds the traveler turned off. It is not part of the
+    /// original or its hash, and the server never refuses a message for it.
+    static let mutedReminderKindsField = HTTPField.Name("X-G2C-Muted-Reminder-Kinds")!
+
+    /// Comma separated, no spaces; nil (no header at all) when no kind is off. A word that is not a plain key is left out.
+    static func mutedReminderKindsValue(_ kinds: [String]) -> String? {
+        let words = kinds.filter { word in !word.isEmpty && word.allSatisfy { ("a"..."z").contains($0) || $0 == "_" } }
+        let value = words.joined(separator: ",")
+        return value.isEmpty || value.utf8.count > 256 ? nil : value
     }
 
     func readLio(conversationID: String?, before: String?, bearer: String,
