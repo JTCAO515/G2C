@@ -185,6 +185,72 @@ class QuotedDay(unittest.TestCase):
                     self.assertEqual((state['status'], lookups), ('needs_details', []))
                     self.assertNotIn('duration_days', state['facts'])
 
+    def dated(self, text, source, root):
+        zh = '上海' in text
+        wire = missing(text, '上海' if zh else 'Shanghai')
+        wire.update(duration_days=1, planning_request_index=root, question_fields=[], reply='OK.',
+                    start_date='2026-11-12', field_sources=[
+                        dict(field='duration_days', source_index=0, quote=source),
+                        dict(field='start_date', source_index=0, quote='明天' if zh else 'tomorrow')])
+        saved, events, lookups, _ = run(wire, text, locale='zh' if zh else 'en')
+        return context(events), lookups, [v for k, v in events if k == 'registered'], saved
+
+    def test_arrival_does_not_turn_a_side_trip_or_rate_into_a_publishable_day(self):
+        for text, quote in (
+                ('Plan a trip to Shanghai, starting with a day trip to Suzhou. We arrive tomorrow.', 'a day'),
+                ('Help me with a Shanghai trip for two people with a day trip to Suzhou. I arrive tomorrow.', 'a day'),
+                ('Plan a trip to Shanghai on USD 100 a day from tomorrow. What is the best day to visit the Bund?', 'a day'),
+                ('Plan a trip to Shanghai on USD 100 a day from tomorrow. What is the best day to visit the Bund?', 'best day'),
+                ('Plan a trip to Shanghai with a day trip to Suzhou on the second day. We arrive tomorrow.', 'a day'),
+                ('Plan a trip to Shanghai with a day trip to Suzhou on the second day. We arrive tomorrow.', 'second day'),
+                ('Plan a trip to Shanghai, with my parents, including a full day trip to Suzhou. We arrive tomorrow.', 'a full day'),
+                ('Plan a Shanghai trip. Start with a day trip to Suzhou. I arrive tomorrow.', 'a day'),
+                ('Plan a Shanghai trip with a guided day trip to Suzhou. We arrive tomorrow.', 'day trip'),
+                ('帮我规划上海行程，包括苏州一日游和杭州一日游。明天抵达。', '一日'),
+                ('帮我规划上海行程，明天抵达，一天吃两顿饭，第二天去外滩。', '一天')):
+            for source in (quote, text):
+                for root in (0, None):
+                    with self.subTest(text=text, source=source, root=root):
+                        state, lookups, registered, saved = self.dated(text, source, root)
+                        self.assertEqual((lookups, registered, saved), ([], [], []))
+                        self.assertNotIn('duration_days', state['facts'])
+                        self.assertIn(state['status'], ('needs_details', 'consult'))
+                        if state['status'] == 'needs_details':
+                            self.assertEqual(state['facts']['start_date']['value'], '2026-11-12')
+                        if root is None:
+                            self.assertEqual(state['authority'], 'none')
+
+    def test_an_explicit_hold_wins_even_when_a_real_day_and_arrival_are_known(self):
+        for text, quote in (
+                ('Plan a trip to Shanghai, starting with a day trip to Suzhou. We arrive tomorrow.', 'a day'),
+                ('Plan a full day in Shanghai. We arrive tomorrow.', 'a full day'),
+                ('帮我规划上海一天。明天抵达。', '一天')):
+            holds = (('先不保存。', '只想听建议，不保存。') if '上海' in text else
+                     (' Do not save it.', ' Just give me ideas, no saving.', ' Don’t save it.'))
+            for suffix in holds:
+                for source in (quote, text + suffix):
+                    for root in (0, None):
+                        with self.subTest(text=text, suffix=suffix, source=source, root=root):
+                            state, lookups, registered, saved = self.dated(text + suffix, source, root)
+                            self.assertEqual((lookups, registered, saved), ([], [], []))
+                            self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+                            self.assertEqual(state['authority_barrier_message_id'], 'national-message')
+
+    def test_tomorrow_and_an_independent_day_keep_their_sources_without_promoting_a_read_only_turn(self):
+        for text, quote in (
+                ('Plan and save a one-day trip to Shanghai. I arrive tomorrow.', 'one-day'),
+                ('Plan and save a full day in Shanghai on USD 100 a day. We arrive tomorrow.', 'a full day'),
+                ('帮我规划并保存上海一日游。明天抵达，一天吃两顿。', '一日')):
+            for source in (quote, text):
+                with self.subTest(text=text, source=source):
+                    state, lookups, registered, saved = self.dated(text, source, 0)
+                    self.assertEqual((len(lookups), len(registered), len(saved)), (1, 1, 1))
+                    self.assertEqual(state['facts']['duration_days'],
+                                     dict(value=1, sources=[dict(message_id='national-message', quote=source)]))
+                    self.assertEqual(state['facts']['start_date']['value'], '2026-11-12')
+                    readonly, _, registered, saved = self.dated(text, source, None)
+                    self.assertEqual((readonly['authority'], registered, saved), ('none', [], []))
+
     def test_a_day_from_a_prior_budget_is_still_a_rate_on_continue(self):
         earlier = 'Plan a trip to Shanghai on 500 yuan a day.'
         current = 'Please continue.'

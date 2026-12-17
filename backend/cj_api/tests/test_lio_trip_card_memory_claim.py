@@ -45,11 +45,16 @@ class CardClaim(unittest.TestCase):
                     self.assertEqual(row['answer'], expected)
                     self.assertEqual(row['trip'], trip)
 
+    @patch.dict(os.environ, CJ_LIO_SAVE_WORDING='1')
     def test_visible_claims_change_without_changing_run_or_trip_evidence(self):
         for locale, request, claim, prefix, neutral in (
                 ('zh', '请记住我喜欢博物馆。', '行程卡会确认它已保存。', '好的，', FOLLOW_THIS_TURN[0]),
                 ('en', 'Please remember that I like museums and history.',
-                 "The trip card will confirm once it's saved.", 'Got it, ', FOLLOW_THIS_TURN[1])):
+                 "The trip card will confirm once it's saved.", 'Got it, ', FOLLOW_THIS_TURN[1]),
+                ('en', 'Please remember that I like museums and history.',
+                 'The trip card will confirm once it’s been saved.', 'Got it, ', FOLLOW_THIS_TURN[1]),
+                ('en', 'Please remember that I like museums and history.',
+                 "The trip card will confirm once it's saved, so you can check it there.", 'Got it, ', FOLLOW_THIS_TURN[1])):
             item = SimpleNamespace(message_id='m', text=request, locale=locale)
             for status, effects, visible in (('running', (), 'answering'), ('completed', (), 'completed'),
                                               ('unknown', (UNSETTLED_VISIBLE_ANSWER,), 'completed')):
@@ -68,11 +73,30 @@ class CardClaim(unittest.TestCase):
                 row = _message(item, state(status, claim))
                 self.assertEqual((row['status'], row['answer']), ('failed', ''))
 
+    @patch.dict(os.environ, CJ_LIO_SAVE_WORDING='1')
+    def test_card_cannot_confirm_a_preference_after_saving(self):
+        item = SimpleNamespace(message_id='m', text='请记住我喜欢博物馆。', locale='zh')
+        for status, effects in (('running', ()), ('completed', ()), ('unknown', (UNSETTLED_VISIBLE_ANSWER,))):
+            row = _message(item, state(status, '行程卡会在偏好保存后确认。下午去外滩。', *effects))
+            self.assertEqual(row['answer'], FOLLOW_THIS_TURN[0] + '下午去外滩。')
+
+    def test_a_memory_request_preserves_a_negation_a_quote_and_a_real_trip_receipt(self):
+        item = SimpleNamespace(message_id='m', text='Please remember that I like museums.', locale='en')
+        for text in ("The trip card won't confirm once it's been saved.",
+                     "The trip card will confirm once it's saved, so you can check it there?",
+                     "You wrote “The trip card will confirm once it’s been saved.”"):
+            self.assertEqual(_message(item, state('completed', text))['answer'], text)
+        text = "The trip card will confirm once it's saved, so you can check it there."
+        card = calendar_card(revision(EXAMPLES['dated']))
+        row = _message(item, state('completed', text), trip=card)
+        self.assertEqual((row['answer'], row['trip']), (text, card))
+
     def test_translations_across_languages_are_not_memory_promises(self):
         en = 'The trip card will confirm once this preference is saved.'
         zh = '行程卡会确认这条偏好是否已保存。'
         for locale, question, translated in (
                 ('en', 'Translate into Chinese: ' + en, zh),
+                ('en', 'Translate into Chinese: ' + en, '行程卡会在偏好保存后确认。'),
                 ('zh', '请把「' + zh + '」翻译成英文。', en),
                 ('en', 'How do you say "' + zh + '" in English?', en),
                 ('zh', '把这句翻成中文：' + en, zh)):
@@ -89,6 +113,11 @@ class CardClaim(unittest.TestCase):
     def test_questions_negation_and_itinerary_confirmation_are_unchanged(self):
         for locale, text in (
                 ('zh', '行程卡不会确认偏好是否已保存。'),
+                ('zh', '行程卡不会在偏好保存后确认。'),
+                ('zh', '行程卡会在行程保存后确认。'),
+                ('zh', '行程卡会在偏好保存后确认吗？'),
+                ('en', "The trip card will not confirm once it's been saved."),
+                ('en', "The trip card will confirm once the itinerary has been saved, so you can check it there."),
                 ('zh', '行程卡会确认这条偏好是否已保存？'),
                 ('zh', '行程卡会确认行程是否已保存。'),
                 ('zh', '素食偏好已保存。行程卡会显示这份行程。'),
@@ -96,6 +125,7 @@ class CardClaim(unittest.TestCase):
                 ('en', "They wrote 'Hi. The trip card confirms this preference is saved. Is it true?'"),
                 ('en', "Your trip card confirms the preference."),
                 ('zh', '原话是『第一句。行程卡会确认这条偏好是否已保存。』'),
+                ('zh', '原话是「好的。行程卡会在偏好保存后确认。」'),
                 ('en', 'The trip card will confirm this preference?'),
                 ('en', 'Your trip card confirms a saved plan or change.'),
                 ('en', 'The trip card will confirm the itinerary based on your saved preferences.')):

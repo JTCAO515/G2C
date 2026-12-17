@@ -20,7 +20,7 @@ from .lio_positive_trip import destination_query,destination_request,known_city_
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
 from .lio_national_intake import continuous_source_start
 from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
-from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
+from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply,NONPERSISTENT_SAVE
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
@@ -157,8 +157,12 @@ CAPITAL_PLANNING_TAIL=re.compile(
     rf'(?:\.|\s+(?:and|then)\s+).*\b(?:plan(?:ning)?|itinerar(?:y|ies)|trips?|visit|(?:{NUMBER})[- ]+days?)\b',re.I)
 
 
+_NO_SAVE=re.compile(r"\bno\s+(?:saving|storing|publishing)\b|不保存|不存档",re.I)
+
+
 def publication_held(text):
-    return NONPERSISTENT.search(_UNDECIDED_DATE.sub('',text)) is not None
+    return (NONPERSISTENT.search(_UNDECIDED_DATE.sub('',text.replace('’',"'"))) is not None
+            or _NO_SAVE.search(NONPERSISTENT_SAVE.sub('',text)) is not None)
 
 
 def readonly_plan_requested(text,city):
@@ -176,14 +180,14 @@ def readonly_plan_requested(text,city):
 
 # #3325: a verbatim day quote can still be a unit or just one outing.
 # Require a local cue. In particular, a day trip can itself be the requested plan.
-_EN_OUTING=r'(?:a|(?:a\s+)?(?:one|1))[ -](?:(?:full|whole)[ -])?day[ -]trip\b'
+_EN_OUTING=r'(?:(?:a|(?:a\s+)?(?:one|1))[ -])?(?:(?:full|whole)[ -])?day[ -]trip\b'
 _PER_DAY=r'(?:\s+(?:a|per|each)\s+|\s*[/／]\s*)day\b'
 _ZH_OUTING=r'[^，。！？、,;；!?\n]{0,12}?(?:一|1)[日天]游'
 _NON_DURATION_DAY=re.compile(
     r'(?:\b(?:yuan|rmb|cny|usd|eur|gbp|dollars?|meals?|times?|stops?|visits?|once|twice)'
     rf'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*){_PER_DAY}'
     r'|(?:元|块|顿|餐|次)\s*[/／]\s*[天日]'
-    rf'|\b(?:including|include|(?P<link>with|and))\s+{_EN_OUTING}'
+    rf'|\b(?P<outing>(?:(?P<include>including|include)\s+)?{_EN_OUTING})'
     rf'(?:(?:\s+to\s+[\w -]{{1,40}}?)?(?:,\s*|\s+and\s+){_EN_OUTING})*'
     r'|其中(?:的)?\s*(?:一|1)天'
     r'|哪(?:一|1)?[天日]|\b(?:which|what)\s+day\b'
@@ -193,36 +197,54 @@ _NON_DURATION_DAY=re.compile(
     r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
 # Match day words in the original context so that a repeated "day" inside
 # Sunday or the 天 in 天津 cannot rescue a rate. No surrounding verb is required.
-_DAY_WORD=re.compile(r'\bday\b|(?<=[一1整全])[天日]',re.I)
+_DAY_WORD=re.compile(
+    r'\b(?:a|one|1|full|whole|single|all)[ -]+(?P<count>day)\b'
+    r'|\b(?P<trip>day)(?=[ -]trip\b)|(?P<zh>(?<=[一1整全])[天日])',re.I)
+_TRIP_NOUN=re.compile(r'\b(?:trip|itinerary|tour|visit|stay|vacation|journey)\b',re.I)
 _CALENDAR_DAY=re.compile(
     r'(?:[明今昨后前每半]|星期|礼拜|周|第[一二两三四五六七八九十\d]+|月\d{1,2})[天日]'
     r'|有一天(?=想|要去)|\b(?:half a|first|last|next|each|every) day\b'
     r'|\ba day in (?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
 
 
+def _attached_outing(text,match,city):
+    # Locate the main destination before the outing, across commas and party
+    # details. "Help me with a day trip to Shanghai" has no preceding plan.
+    if match['include']:return True
+    before=text[:match.start()].rstrip()
+    sentence=re.split(r'[.!?。！？\n]',before)[-1].strip()
+    linked=re.search(r'\b(?:with|and)$',sentence,re.I)
+    lead=sentence[:linked.start()].rstrip(' ,;') if linked else sentence
+    main=_TRIP_NOUN.search(lead)
+    if linked and (PLAN_REQUEST.match(lead) or main and main.end()==len(lead)):return True
+    if city is None:return False
+    query=city['query'].casefold()
+    if query not in before.casefold():return False
+    if linked and (main or readonly_plan_requested(lead,city)):return True
+    # An excursion to a different place can follow a separate sentence, or
+    # have intervening modifiers. Do not infer a length from its destination.
+    destination=re.match(r'\s+(?:to|in)\s+([^,.;!?\n]+)',text[match.end('outing'):],re.I)
+    return bool(destination and not destination[1].casefold().startswith(query)
+                and (_TRIP_NOUN.search(before) or PLAN_REQUEST.match(before)))
+
+
 def _non_duration_quote(text,quote,city):
-    # "Help me with a day trip" names the requested trip itself. A neutral
-    # connector needs an independent trip on its left in the same clause.
     def mask(match):
-        if match['link']:
-            before=text[:match.start()].rstrip(' ,，')
-            clause=re.split(r'[.!?,;。！？；，\n]',before)[-1].strip()
-            trip=re.search(r'\b(?:trip|itinerary|tour|visit|stay|vacation|journey)'
-                           r'(?:\s+(?:to|in|around)\s+([^,;.!?]+))?$',clause,re.I)
-            named_trip=trip and (not trip[1] or city is not None and trip[1].casefold()==city['query'].casefold())
-            if not named_trip and not (city is not None and readonly_plan_requested(clause,city)):
-                return match[0]
+        if match['outing'] and not _attached_outing(text,match,city):return match[0]
         return ' '*len(match[0])
     remaining=_NON_DURATION_DAY.sub(mask,text)
     if remaining==text:return False
     remaining=_CALENDAR_DAY.sub(lambda match:' '*len(match[0]),remaining)
-    # No offsets: preserve a repeated quote if it also names a separate length.
-    affected=False
+    # A bare calendar noun (e.g. "best day" or "second day") cannot rescue
+    # a unit. A short source may quote just the day word within a count.
+    days=[day.start(day.lastgroup) for day in _DAY_WORD.finditer(remaining)]
+    # A model can also cite only the ordinal or question, outside the masked
+    # rate/outing span. That day still needs its own evidence of a length.
+    affected=bool(re.search(r'\bday\b|[天日]',quote,re.I))
     for source in re.finditer(re.escape(quote),text):
         start,end=source.span()
         if remaining[start:end]!=quote:affected=True
-        day=_DAY_WORD.search(remaining,start,end+1)  # include the character at the word boundary
-        if day and day.end()<=end:return False
+        if any(start<=day<end for day in days):return False
     return affected
 
 
