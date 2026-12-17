@@ -2,7 +2,8 @@
 
 Without --real nothing leaves the machine: the plan (calls, worst-case cost) is printed and a fake model that
 always answers "nothing to extract" runs the whole pipeline. With --real a cost ceiling is required, keys come only
-from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY, must match the registered evaluation-key fingerprints, are never printed, and the run stops before the ceiling.
+from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY, must match the registered evaluation-key fingerprints, and are never printed.
+Each request must fit the remaining budget. A receipt above its reservation stops the run after the full charge.
 
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:off deepseek:low
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low --real --max-cost-cny 5 \\

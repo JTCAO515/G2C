@@ -3,7 +3,7 @@
 Every candidate answers every case `repeats` times. A row records whether the output passed the production format
 check, whether it was correct, whether it was empty, latency (first token and total), tokens, cost and the model and
 system fingerprint the supplier reported. Nothing is sent over the network unless a real client is passed in, and
-a real client always carries a cost ceiling (Ledger) that stops the run before it can be crossed.
+a real client requires a Ledger. An unexpectedly expensive receipt is charged in full and stops the run.
 """
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -145,10 +145,13 @@ def _units(candidate, source, output):
 
 def cost_cny(candidate, reply, worst):
     """Unknown receipts retain the whole hold. Thinking beyond reported output also counts."""
-    if reply.error is not None or type(reply.output_tokens) is not int or reply.output_tokens < 0:
+    if type(reply.output_tokens) is not int or reply.output_tokens < 0:
         return worst
     units = _units(candidate, reply.input_tokens, max(reply.output_tokens, reply.reasoning_tokens))
-    return worst if units is None else units / CNY_SCALE
+    if units is None:
+        return worst
+    cost = units / CNY_SCALE
+    return max(worst, cost) if reply.error is not None else cost
 
 
 def worst_cost_cny(candidate, payload):
@@ -170,7 +173,7 @@ APPROVED_TOTAL_CNY = 100.0
 
 @dataclass
 class Ledger:
-    """Hard ceilings in CNY: this run's, and (with `path`) the total over every run so far, kept in a JSON file
+    """Preflight ceilings in CNY: this run's, and (with `path`) the total over every run so far, kept in a JSON file
     outside the repository and split by supplier and call point. A call goes out only if its worst case still fits
     under both; the file is rewritten after every call."""
     max_cny: float
@@ -259,11 +262,11 @@ class _InvalidReceipt(ValueError):
     pass
 
 
-def _usage(usage, candidate, limit):
+def _usage(usage, candidate):
     if type(usage) is not dict:
         raise _InvalidReceipt('missing usage')
     source, output = usage.get('prompt_tokens'), usage.get('completion_tokens')
-    if _units(candidate, source, output) is None or output > limit:
+    if _units(candidate, source, output) is None:
         raise _InvalidReceipt('invalid token counts')
     # The translation ledger needs the two counts only. Check the total whenever supplied.
     if 'total_tokens' in usage or candidate.supplier != 'dashscope-mt':
@@ -273,7 +276,7 @@ def _usage(usage, candidate, limit):
     cached = (usage.get('prompt_tokens_details') or {}).get('cached_tokens', usage.get('prompt_cache_hit_tokens', 0))
     reasoning = (usage.get('completion_tokens_details') or {}).get('reasoning_tokens', 0)
     if (type(cached) is not int or not 0 <= cached <= source or type(reasoning) is not int
-            or not 0 <= reasoning <= limit or source + reasoning > 1_000_000):
+            or reasoning < 0 or _units(candidate, source, max(output, reasoning)) is None):
         raise _InvalidReceipt('invalid token details')
     return dict(input_tokens=source, output_tokens=output, cached_tokens=cached, reasoning_tokens=reasoning)
 
@@ -282,6 +285,8 @@ def _read_stream(response, candidate, payload, started):
     first = receipt = usage = finish = fingerprint = None
     parts, calls = [], {}
     done = False
+    indexed = None
+    choice_error = None
     for raw in response:
         if time.monotonic() - started > TIMEOUT_SECONDS:
             raise TimeoutError('whole call over the deadline')
@@ -309,6 +314,17 @@ def _read_stream(response, candidate, payload, started):
         if type(choices) is not list or len(choices) > 1 or (choices and finish is not None):
             raise _InvalidReceipt('unexpected stream choice')
         for choice in choices:
+            # Only one answer is requested. An entirely unindexed stream is supported,
+            # but switching index conventions cannot establish one continuous answer.
+            if indexed is None:
+                indexed = 'index' in choice
+            if (('index' in choice) != indexed
+                    or indexed and (type(choice['index']) is not int or choice['index'] != 0)):
+                choice_error = 'inconsistent answer choice index'
+            if choice_error:
+                # Discard the answer, but still account for a complete supplier usage receipt.
+                finish = choice.get('finish_reason')
+                continue
             delta = choice.get('delta', {})
             text = delta.get('content')
             if text is not None:
@@ -334,18 +350,27 @@ def _read_stream(response, candidate, payload, started):
             if usage is not None or finish is None:
                 raise _InvalidReceipt('duplicate or premature usage')
             usage = chunk['usage']
-    if not done or finish != ('tool_calls' if calls else 'stop'):
-        raise _InvalidReceipt('incomplete stream or finish reason')
+    tokens = _usage(usage, candidate)
+    # A failed answer can still have a priceable, even over-budget, usage receipt.
     ids = {slot[0] for slot in calls.values()}
-    if calls and ('tools' not in payload or any(parts) or set(calls) != set(range(len(calls)))
-                  or len(ids) != len(calls) or not all(SUPPLIER_ID.fullmatch(i) for i in ids)):
-        raise _InvalidReceipt('incomplete or mixed tool turn')
-    tokens = _usage(usage, candidate, payload['max_tokens'])
-    if (calls or any(parts)) and not tokens['output_tokens']:
-        raise _InvalidReceipt('output without completion tokens')
-    return Reply(text=''.join(parts), **tokens, first_ms=first, total_ms=int((time.monotonic() - started) * 1000),
-                 finish=finish, model=candidate.model, fingerprint=fingerprint,
-                 tool_calls=tuple(tuple(calls[i][1:]) for i in range(len(calls))))
+    if choice_error:
+        error = choice_error
+    elif not done or finish != ('tool_calls' if calls else 'stop'):
+        error = 'incomplete stream or finish reason'
+    elif tokens['output_tokens'] > payload['max_tokens']:
+        error = 'invalid token counts'
+    elif tokens['reasoning_tokens'] > payload['max_tokens']:
+        error = 'invalid token details'
+    elif calls and ('tools' not in payload or any(parts) or set(calls) != set(range(len(calls)))
+                    or len(ids) != len(calls) or not all(SUPPLIER_ID.fullmatch(i) for i in ids)):
+        error = 'incomplete or mixed tool turn'
+    elif (calls or any(parts)) and not tokens['output_tokens']:
+        error = 'output without completion tokens'
+    else:
+        error = None
+    return Reply(text='' if error else ''.join(parts), **tokens, error=error, first_ms=first,
+                 total_ms=int((time.monotonic() - started) * 1000), finish=finish, model=candidate.model,
+                 fingerprint=fingerprint, tool_calls=() if error else tuple(tuple(calls[i][1:]) for i in range(len(calls))))
 
 
 @dataclass
@@ -385,12 +410,16 @@ class Run:
                             self.ledger.charge(candidate.supplier, self.adapter.name, cost)
                         if counted is not None:
                             counted.add(Decimal(str(cost)))
-                        empty = reply.error is None and (not reply.text.strip() and not reply.tool_calls
-                                                         or reply.finish == 'length')
+                        error = reply.error
+                        if cost > worst:
+                            overrun = f'charge {cost:.7f} CNY exceeds reservation {worst:.7f} CNY'
+                            error = f'{error}; {overrun}' if error else overrun
+                        empty = error is None and (not reply.text.strip() and not reply.tool_calls
+                                                   or reply.finish == 'length')
                         # A failed or empty reply still counts against every measure this case is scored on.
                         failed = getattr(self.adapter, 'failed_extra', lambda case: {})(case)
-                        if reply.error is not None:
-                            score = Score(False, False, f'error: {reply.error}', extra=failed)
+                        if error is not None:
+                            score = Score(False, False, f'error: {error}', extra=failed)
                         elif empty:
                             score = Score(False, False, 'empty', extra=failed)
                         elif hasattr(self.adapter, 'score_reply'):      # adapters that read tool calls too
@@ -398,15 +427,17 @@ class Run:
                         else:
                             score = self.adapter.score(case, reply.text)
                         row = dict(callsite=self.adapter.name, case=case['id'], repeat=repeat, candidate=candidate.name,
-                                   format_ok=score.format_ok, correct=score.correct, empty=empty, error=reply.error,
+                                   format_ok=score.format_ok, correct=score.correct, empty=empty, error=error,
                                    detail=score.detail, first_ms=reply.first_ms, total_ms=reply.total_ms,
                                    input_tokens=reply.input_tokens, output_tokens=reply.output_tokens,
                                    cached_tokens=reply.cached_tokens, reasoning_tokens=reply.reasoning_tokens,
-                                   cost_cny=cost, model=reply.model, fingerprint=reply.fingerprint,
+                                   reserved_cny=worst, cost_cny=cost, model=reply.model, fingerprint=reply.fingerprint,
                                    **score.extra)
                         self.rows.append(row)
                         if on_row is not None:
                             on_row(row)
+                        if cost > worst:
+                            return error
             return None
         except BudgetReached as stop:
             return str(stop)
@@ -414,7 +445,7 @@ class Run:
 
 BASE_KEYS = ('callsite', 'case', 'repeat', 'candidate', 'format_ok', 'correct', 'empty', 'error', 'detail', 'first_ms',
              'total_ms', 'input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens', 'cost_cny', 'model',
-             'fingerprint')
+             'fingerprint', 'reserved_cny')
 
 
 def _percentile(values, q):

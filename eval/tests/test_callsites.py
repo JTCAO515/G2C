@@ -482,3 +482,112 @@ def test_bad_prior_amount_cannot_lower_the_cross_run_total(tmp_path, invalid):
     path.write_text(json.dumps(dict(spent={'dashscope-mt': {'translation.1:text': invalid}})))
     with pytest.raises(BudgetReached, match='invalid prior charges'):
         Ledger(1, path=str(path))
+
+
+@pytest.mark.parametrize('cap', ['run', 'total', 'both', 'room_remaining'])
+@pytest.mark.parametrize('output,branch,done', [(3, 0, True), (2049, 0, True), (3, 1, True), (3, 0, False)])
+def test_receipt_exceeding_reservation_is_charged_reported_and_stops(monkeypatch, tmp_path, cap, output, branch, done):
+    from decimal import Decimal
+    from cj_usage.translation_budget import translation_price
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    cost = translation_price(dict(service='translation.1', region='cn-beijing', model_id=candidate.model,
+                                  usage=dict(input_tokens=32768, output_tokens=output))) / 10_000_000
+    assert cost > reserved
+    sent = []
+
+    def stream(request, timeout):
+        sent.append(request)
+        meta = dict(id='mt-1', model=candidate.model)
+        first = dict(index=0, delta=dict(content='Peanut allergy.'))
+        last = dict(index=branch, delta=dict(content=' No peanut oil.'), finish_reason='stop')
+        return _sse([dict(meta, choices=[first]), dict(meta, choices=[last],
+                     usage=dict(prompt_tokens=32768, completion_tokens=output, total_tokens=32768 + output))], done=done)
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    path = tmp_path / 'ledger.json'
+    ledger = Ledger(reserved if cap in ('run', 'both') else 1, path=str(path),
+                    total_cap=reserved if cap in ('total', 'both') else 1)
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    recorded = []
+    stop = run.go(on_row=recorded.append)
+    assert 'exceeds reservation' in stop and len(sent) == 1
+    assert run.rows == recorded
+    row, = recorded
+    assert row['error'] == stop and not row['correct'] and not row['format_ok'] and not row['empty']
+    if output > 2048:
+        assert 'invalid token counts' in stop
+    if branch:
+        assert 'inconsistent answer choice index' in stop
+    if not done:
+        assert 'incomplete stream or finish reason' in stop
+    assert row['input_tokens'] == 32768 and row['output_tokens'] == output
+    assert row['reserved_cny'] == reserved and row['cost_cny'] == cost == ledger.spent == ledger.total()
+    assert json.loads(path.read_text())['spent'][candidate.supplier][adapter.name] == cost
+    assert daily.spent() == Decimal(str(cost))
+    summary = summarize(recorded)[candidate.name]
+    assert summary['errors'] == 1 and summary['calls'] == 1 and summary['call_accuracy'] == 0
+
+
+def test_exact_reservation_is_not_an_overrun():
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    payload = body(candidate, adapter.request(case))
+    reserved = worst_cost_cny(candidate, payload)
+    reply = Reply(text='Peanut allergy. No peanut oil.', input_tokens=len(json.dumps(payload).encode()),
+                  output_tokens=payload['max_tokens'], finish='stop', model=candidate.model)
+    ledger = Ledger(reserved, total_cap=reserved)
+    run = Run(adapter, [case], [candidate], FakeClient(lambda *_: reply), repeats=1, ledger=ledger)
+    assert run.go() is None and run.rows[0]['correct']
+    assert run.rows[0]['reserved_cny'] == run.rows[0]['cost_cny'] == reserved
+
+
+@pytest.mark.parametrize('index', [0, 1, False, '0', None, 'absent'])
+def test_streamed_tool_fragments_must_keep_one_answer_choice(monkeypatch, index):
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        text = json.dumps(args)
+        first = dict(index=0, id='call-1', function=dict(name=name, arguments=text[:4]))
+        last = dict(index=0, function=dict(arguments=text[4:]))
+        end = dict(delta=dict(tool_calls=[last]), finish_reason='tool_calls')
+        if index != 'absent':
+            end['index'] = index
+        meta = dict(id='response-1', model=candidate.model)
+        return _sse([dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[first]))]),
+                     dict(meta, choices=[end], usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))])
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    valid = type(index) is int and index == 0
+    for row in run.rows:
+        assert row['correct'] == row['grounded'] == row['format_ok'] == valid
+        if not valid:
+            assert row['error'] == 'inconsistent answer choice index'
+            assert row['cost_cny'] == row['reserved_cny']
+    for groups in grounded_report(run).values():
+        for group, count in [('e', 4), ('b', 2)]:
+            assert groups[group]['cases'] == count and groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
