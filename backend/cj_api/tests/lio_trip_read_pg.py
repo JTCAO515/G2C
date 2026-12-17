@@ -7,12 +7,17 @@ import json
 import os
 from pathlib import Path
 import sys
+from unittest.mock import patch
 
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from cj_agent.draft import trip_scope_for  # noqa: E402
+from cj_api.lio_harness.context import assemble  # noqa: E402
+from cj_api.lio_harness.data import TurnRequest, TurnState  # noqa: E402
+from cj_api.lio_harness.gate import safety_gate  # noqa: E402
+from cj_api.lio_harness.router import route_intent  # noqa: E402
 from cj_api.lio_harness_trip import hooks  # noqa: E402
 from cj_api.local_app import ISSUER, LocalDatabase, local_confirmation, scope_for  # noqa: E402
 from cj_message.needs_binding import needs_scope_for  # noqa: E402
@@ -50,7 +55,8 @@ def main(config, conninfo):
                      needs_scope=needs_scope_for(alice))
     journey = store.ensure()
     assert snapshot(alice, before).saved == ('还没有进行中的出行。',)
-    bare = snapshot(alice, now())
+    bare_at = now()
+    bare = snapshot(alice, bare_at)
     for line in ('行程：还没有。', '抵达：未知', '离开：未知', '人数：未知', '节奏：未知', '已定的安排（住宿、城际交通等）：没看到记录'):
         assert line in bare.saved, (line, bare.saved)
     print('PASS a journey with nothing filled in: every trip fact is written as unknown')
@@ -120,6 +126,53 @@ def main(config, conninfo):
     assert sum('已过期' in line for line in after) == 1, after
     assert not any('已过期' in line for line in changes(alice, now(), 'zh'))
     print('PASS a declined proposal and one that ran out of time each get a line; a waiting one gets none')
+
+    # ADR-0014 §8: the segment is still open. The hooks must not restore what the App has removed,
+    # even from an earlier change or a proposal. Inspect the messages actually assembled for the model.
+    def messages(at):
+        request = TurnRequest('read', alice, 'm-read', '我的行程？', 'zh', at.date())
+        state = TurnState(trip=snapshot(alice, at), updates=changes(alice, at, 'zh'))
+        route = route_intent(request, state, safety_gate(request, state))
+        return '\n'.join(m['content'] for m in assemble(request, state, route, ()).messages)
+
+    def edit(n, operations, **versions):
+        result = ops.apply(dict(client_action_id=f'app-clear-{n}', journey_id=journey.journey_id,
+                                trip_id=journey.trip_id, expected_version=0, ops=operations, **versions))
+        assert result.state == 'saved', result
+        return result.diff
+
+    first, kept = edit(1, [dict(op='wish_add', text='甲地遗迹'), dict(op='wish_add', text='乙地遗迹')])
+    proposal = ops.propose(run_id='earlier', n=1, message_scope='m-read', ops=[
+        dict(op='wish_remove', wish='w1'), dict(op='set_fact', field='arrival', value=dict(arrival, time=missing))])
+    assert proposal.state == 'proposed', proposal
+    segment = now()
+    visible = messages(segment)
+    assert '甲地遗迹' in visible and '北京' in visible and '王府井的酒店' in visible and 'Preview, not saved' in visible
+    late, = edit(2, [dict(op='wish_add', text='丙地遗迹')])
+    assert '丙地遗迹' in messages(segment)
+    edit(3, [dict(op='wish_remove', wish=first['item']), dict(op='wish_remove', wish=late['item']),
+             dict(op='set_fact', field='arrival', value=dict(arrival, place=missing)),
+             dict(op='fixed_item_remove', item_id='hotel-1')], expected_needs_version=2)
+    removed = ('甲地遗迹', '丙地遗迹', '北京', '王府井的酒店')
+    for at in (segment, bare_at):
+        sent = messages(at)
+        assert not any(value in sent for value in removed), sent
+        assert '乙地遗迹' in sent and '2027-03-01' in sent, sent
+    assert '- w2 乙地遗迹' in messages(segment), 'deleting w1 must not renumber handles in the same stretch'
+    with patch.object(JourneyStore, 'changes_since', side_effect=RuntimeError('unavailable')):
+        sent = messages(segment)
+        assert '乙地遗迹' in sent and not any(value in sent for value in removed), sent
+    edit(4, [dict(op='set_fact', field='arrival', value=dict(arrival, place=known('上海')))],
+         expected_needs_version=3)
+    sent = messages(segment)
+    assert '上海' in sent and not any(value in sent for value in removed), sent
+    with patch.object(JourneyOps, '_visibility', side_effect=RuntimeError('unavailable')):
+        sent = messages(segment)
+        assert 'Saved trip:' not in sent and 'Noted during this chat:' not in sent, sent
+    assert store.read_snapshot(as_of=segment).wishes[0].wish_id == first['item']
+    assert store.read_snapshot().wishes[0].wish_id == kept['item']
+    print('PASS removed wishes, cleared event place and removed hotel stay out of the assembled prompt, '
+          'including proposals, changes and a failed change read; visible handles keep their numbers')
 
 
 if __name__ == '__main__':

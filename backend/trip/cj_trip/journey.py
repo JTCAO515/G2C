@@ -378,7 +378,7 @@ class JourneyStore:
                           for r in cur.fetchall())
         return Snapshot(journey, trip, document, origins, wishes, proposals)
 
-    def changes_since(self, since, lang='zh'):
+    def changes_since(self, since, lang='zh', *, visibility=None):
         """What changed in the active journey after ``since`` (database clock), one traveler-readable line
         each, oldest first, without internal ids: App edits, Lio proposals and the traveler's decisions,
         undo and withdrawal. Pairs with ``read_snapshot(as_of=since)``."""
@@ -388,6 +388,14 @@ class JourneyStore:
             journey = self.active_in(cur)
             if journey is None:
                 return ()
+            visible = visibility(cur, journey) if visibility is not None else None
+
+            def line(head, raw, proposal_id=None):
+                diff = json.loads(bytes(raw))
+                if visible is not None:
+                    diff = visible.diff(diff, proposal_id=proposal_id)
+                return _change_line(head, diff, current_only=visible is not None and proposal_id is None)
+
             events = []
             # One action writes the Trip (cj_trip_commit_time), then its wishes, then its basis row, each at the
             # database clock. It is timed by the latest of them, the basis row, so a ``since`` falling between
@@ -398,25 +406,25 @@ class JourneyStore:
                         (self.scope, journey.journey_id, since))
             for at, basis, diff in cur.fetchall():
                 head = '你在 App 里改了' if basis == OPS_USER_BASIS else '你确认了 Lio 的修改'
-                events.append((at, _change_line(head, json.loads(bytes(diff)))))
-            cur.execute('SELECT created_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
+                events.append((at, line(head, diff)))
+            cur.execute('SELECT created_at,diff,proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
                         'AND created_at>%s', (self.scope, journey.journey_id, since))
-            for at, diff in cur.fetchall():
-                events.append((at, _change_line('Lio 提议修改（还没保存，等你确认）', json.loads(bytes(diff)))))
-            cur.execute("SELECT decided_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+            for at, diff, proposal_id in cur.fetchall():
+                events.append((at, line('Lio 提议修改（还没保存，等你确认）', diff, proposal_id)))
+            cur.execute("SELECT decided_at,diff,proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
                         "AND status='declined' AND decided_at>%s", (self.scope, journey.journey_id, since))
-            for at, diff in cur.fetchall():
-                events.append((at, _change_line('你没有采用 Lio 的提议', json.loads(bytes(diff)))))
-            cur.execute("SELECT decided_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+            for at, diff, proposal_id in cur.fetchall():
+                events.append((at, line('你没有采用 Lio 的提议', diff, proposal_id)))
+            cur.execute("SELECT decided_at,diff,proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
                         "AND status='superseded' AND decided_at>%s", (self.scope, journey.journey_id, since))
-            for at, diff in cur.fetchall():
-                events.append((at, _change_line('Lio 的这份提议已被替换，没有保存', json.loads(bytes(diff)))))
+            for at, diff, proposal_id in cur.fetchall():
+                events.append((at, line('Lio 的这份提议已被替换，没有保存', diff, proposal_id)))
             # A proposal stops waiting when its time runs out, whether or not anything has marked the row yet.
-            cur.execute("SELECT expires_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+            cur.execute("SELECT expires_at,diff,proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
                         "AND status IN ('pending','expired') AND expires_at>%s AND expires_at<=clock_timestamp()",
                         (self.scope, journey.journey_id, since))
-            for at, diff in cur.fetchall():
-                events.append((at, _change_line('Lio 的提议已过期，没有保存', json.loads(bytes(diff)))))
+            for at, diff, proposal_id in cur.fetchall():
+                events.append((at, line('Lio 的提议已过期，没有保存', diff, proposal_id)))
             if journey.trip_id is not None:
                 cur.execute("SELECT t.committed_at FROM cj_trip_receipt r "
                             "JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(r.scope,r.action_id) "
@@ -558,12 +566,14 @@ def diff_line(entry):
 _diff_line = diff_line
 
 
-def _change_line(head, diff):
-    lines = [diff_line(entry)[2:] for entry in diff]
+def _change_line(head, diff, *, current_only=False):
+    # A saved fact's before-value can be private history. Show only the current observation to Lio.
+    lines = [f"{_FACT_NAMES[entry['item']]}：{_fact_text(entry['after'])}"
+             if current_only and entry['kind'] == 'set_fact' else diff_line(entry)[2:] for entry in diff]
     return f"{head}：{'；'.join(lines)}" if lines else head
 
 
-def prompt_lines(snapshot, facts_lines=()):
+def prompt_lines(snapshot, facts_lines=(), *, visible=None):
     """Section 4 of the prompt as ``(saved, preview)`` line tuples, without titles (the caller adds them).
 
     ``saved`` is the committed Trip, the caller's already-rendered NEEDS lines and the wishes; ``preview``
@@ -593,14 +603,17 @@ def prompt_lines(snapshot, facts_lines=()):
             for item in items:
                 saved.append(_item_line(by_id[item['id']], item, snapshot.origins.get(item['id'], 'user')))
     saved.extend(facts_lines)
-    if snapshot.wishes:
-        saved.append('想去（还没排进哪天）：')
-        for k, wish in enumerate(snapshot.wishes, 1):
-            saved.append(f'- w{k} {wish.text}')
+    # Mask only after numbering: edit_trip resolves handles on the original stretch snapshot.
+    wishes = [f'- w{k} {wish.text}' for k, wish in enumerate(snapshot.wishes, 1)
+              if visible is None or wish.wish_id not in visible.removed]
+    if wishes:
+        saved.extend(['想去（还没排进哪天）：', *wishes])
     preview = []
     for k, proposal in enumerate(snapshot.proposals, 1):
-        preview.append(f'修改建议 {k}（基于第 {proposal.base_version} 版，等旅客确认）：')
-        preview.extend(_diff_line(entry) for entry in proposal.diff)
+        diff = proposal.diff if visible is None else visible.diff(proposal.diff, proposal_id=proposal.proposal_id)
+        if diff:
+            preview.append(f'修改建议 {k}（基于第 {proposal.base_version} 版，等旅客确认）：')
+            preview.extend(_diff_line(entry) for entry in diff)
     return tuple(saved), tuple(preview)
 
 

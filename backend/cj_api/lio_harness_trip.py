@@ -2,7 +2,7 @@
 
 Read only, on the account's own runtime connection, and only while CJ_LIO_HARNESS_TRIP_READ is 1: off, nothing is opened
 and both hooks answer as if there were none. The lines are cj_trip's own (`JourneyOps.prompt_file`,
-`JourneyStore.changes_since`): missing trip facts are written as unknown and no internal id appears. A read that fails
+`JourneyOps.changes_since`): missing trip facts are written as unknown and no internal id appears. A read that fails
 costs the turn its trip section, never its answer.
 """
 import logging
@@ -56,7 +56,7 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
         if not enabled():
             return ()
         try:
-            lines = ops(database, scope).store.changes_since(since)
+            lines = ops(database, scope).changes_since(since)
         except Exception as error:
             _failed('changes', error)
             return ()

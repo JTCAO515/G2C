@@ -299,6 +299,49 @@ def _optional_text(value, limit, index, name):
     return value
 
 
+@dataclass(frozen=True)
+class _PromptVisibility:
+    """ADR-0014 §8: the historical snapshot and diffs are immutable, permission to show them is not."""
+    removed: set
+    current: dict
+    current_proposals: set
+
+    @staticmethod
+    def fields(then, current):
+        # Keep the segment's known values for ordinary edits, never for observations now unset.
+        visible = {}
+        for key in FACT_FIELDS & then.keys() & current.keys():
+            old, now = then[key], current[key]
+            if key in ('arrival', 'departure'):
+                visible[key] = {k: value for k, value in old.items() if now[k]['state'] == 'known'}
+            elif now['state'] == 'known':
+                visible[key] = old
+        visible['fixed_items'] = [item for item in then.get('fixed_items', ())
+                                  if item in current.get('fixed_items', ())]
+        return visible
+
+    def diff(self, entries, *, proposal_id):
+        # A wish_to_day also generates an add_item with the same op index. Hide both together.
+        hidden = {e['op'] for e in entries if e['kind'] in WISH_OPS and e['item'] in self.removed}
+        shown = []
+        for entry in entries:
+            if entry['op'] in hidden:
+                continue
+            kind = entry['kind']
+            if kind == 'set_fact':
+                current = self.current.get(entry['item'])
+                if proposal_id is not None:
+                    # An old proposal can repeat a deleted value even when its before-state is empty again.
+                    if proposal_id not in self.current_proposals or entry['before'] != current:
+                        continue
+                elif entry['after'] != current:
+                    continue
+            if kind in ('fixed_item_remove', 'fixed_item_upsert') and entry['after'] not in self.current.get('fixed_items', ()):
+                continue
+            shown.append(entry)
+        return shown
+
+
 class JourneyOps:
     """Operation writes for one Trip scope; ``store`` is the :class:`cj_trip.journey.JourneyStore`."""
 
@@ -630,7 +673,7 @@ class JourneyOps:
         """Section 4 of the new chain's prompt (``TurnState.trip``): ``(saved, preview, version)``.
 
         Read in one transaction as of ``as_of`` (the start of the chat segment, database clock; None: now), so
-        the lines stay the same for the whole segment: the Trip version, wishes and pending proposals then
+        the lines stay the same except for removals (ADR-0014 §8): the Trip version, wishes and pending proposals then
         (:meth:`JourneyStore.snapshot_in`) and the trip facts of the NEEDS revision recorded by then. Unknown
         facts are written as unknown; no internal id appears. ``version`` is the Trip version or None.
         """
@@ -645,20 +688,39 @@ class JourneyOps:
                 saved, preview = prompt_lines(None)
                 return saved, preview, None
             snapshot = self.store.snapshot_in(cur, journey, as_of)
-            fields = self._needs_at(cur, journey, as_of)
-        saved, preview = prompt_lines(snapshot, facts_lines(fields))
+            visible = self._visibility(cur, journey)
+            fields = self._needs_at(cur, journey, as_of, visible)
+        saved, preview = prompt_lines(snapshot, facts_lines(fields), visible=visible)
         return saved, preview, snapshot.trip.version if snapshot.trip is not None else None
 
-    def _needs_at(self, cur, journey, as_of):
+    def _visibility(self, cur, journey):
+        cur.execute('SELECT wish_id FROM cj_journey_wish WHERE scope=%s AND journey_id=%s AND removed_at IS NOT NULL',
+                    (self.scope, journey.journey_id))
+        removed = {row[0] for row in cur.fetchall()}
+        version, fields = self._needs(cur, journey)
+        cur.execute('SELECT proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
+                    'AND base_needs_version=%s', (self.scope, journey.journey_id, version))
+        return _PromptVisibility(removed, fields, {row[0] for row in cur.fetchall()})
+
+    def changes_since(self, since):
+        return self.store.changes_since(since, visibility=self._visibility)
+
+    def _needs_at(self, cur, journey, as_of, visible):
         """The journey's NEEDS fields as recorded at ``as_of`` (None: now); {} without a NEEDS scope or record."""
-        if as_of is None:
-            return self._needs(cur, journey)[1]
-        if self.needs_scope is None:
-            return {}
+        if as_of is None or not visible.current:
+            return visible.current
         cur.execute('SELECT content FROM cj_needs_revision WHERE scope=%s AND needs_id=%s AND recorded_at<=%s '
                     'ORDER BY version DESC LIMIT 1', (self.needs_scope, journey.needs_id, as_of))
         row = cur.fetchone()
-        return json.loads(bytes(row[0])) if row else {}
+        if row is None:
+            return {}
+        fields = json.loads(bytes(row[0]))
+        # A clear followed by a refill must not resurrect the original in the cached segment.
+        cur.execute('SELECT content FROM cj_needs_revision WHERE scope=%s AND needs_id=%s AND recorded_at>%s',
+                    (self.needs_scope, journey.needs_id, as_of))
+        for content, in cur:
+            fields = visible.fields(fields, json.loads(bytes(content)))
+        return visible.fields(fields, visible.current)
 
     def view(self):
         """``GET /v1/journey`` (JOURNEY@1 2): the active journey, read in one transaction."""
