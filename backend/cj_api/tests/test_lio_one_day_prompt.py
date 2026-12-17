@@ -185,15 +185,25 @@ class QuotedDay(unittest.TestCase):
                     self.assertEqual((state['status'], lookups), ('needs_details', []))
                     self.assertNotIn('duration_days', state['facts'])
 
-    def dated(self, text, source, root):
+    def dated(self, text, source, root, *, intent='plan', hold=None):
         zh = '上海' in text
         wire = missing(text, '上海' if zh else 'Shanghai')
         wire.update(duration_days=1, planning_request_index=root, question_fields=[], reply='OK.',
                     start_date='2026-11-12', field_sources=[
                         dict(field='duration_days', source_index=0, quote=source),
                         dict(field='start_date', source_index=0, quote='明天' if zh else 'tomorrow')])
-        saved, events, lookups, _ = run(wire, text, locale='zh' if zh else 'en')
-        return context(events), lookups, [v for k, v in events if k == 'registered'], saved
+        wire['intent'] = intent
+        if hold is not None:
+            wire['publication_hold'] = dict(source_index=0, quote=hold)
+        locale = 'zh' if zh else 'en'
+        # Dated discussions use the answer-only envelope.
+        preview = json.dumps(dict(answer='第1天：去外滩。' if zh else 'Day 1: Visit The Bund.'))
+        saved, events, lookups, _ = run(wire, text, locale=locale, discussion_output=preview)
+        result = context(events)
+        if result['status'] == 'plan_preview':
+            self.assertIn('外滩' if zh else 'The Bund', answer(events))
+            self.assertIn('未保存建议' if zh else 'Unsaved suggestion', answer(events))
+        return result, lookups, [v for k, v in events if k == 'registered'], saved
 
     def test_arrival_does_not_turn_a_side_trip_or_rate_into_a_publishable_day(self):
         for text, quote in (
@@ -256,6 +266,58 @@ class QuotedDay(unittest.TestCase):
                     self.assertEqual(state['facts']['start_date']['value'], '2026-11-12')
                     readonly, _, registered, saved = self.dated(text, source, None)
                     self.assertEqual((readonly['authority'], registered, saved), ('none', [], []))
+
+    def test_excluding_trip_content_does_not_negate_a_separate_save_command(self):
+        for text, quote in (
+                ('Plan a full day in Shanghai without museums and save it. We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai with no subway rides and save it. We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai without museums. Save it. We arrive tomorrow.', 'a full day'),
+                ('Plan a one-day Shanghai itinerary without taxis then save this itinerary. I arrive tomorrow.', 'one-day'),
+                ('帮我规划不去博物馆的上海一日游并保存。明天抵达。', '一日'),
+                ('帮我安排不坐地铁的上海一日游并且保存行程。明天抵达。', '一日')):
+            for source in (quote, text):
+                for intent in ('plan', 'save'):
+                    with self.subTest(text=text, source=source, intent=intent):
+                        planned, lookups, registered, saved = self.dated(text, source, 0, intent=intent)
+                        self.assertEqual((len(lookups), len(registered), len(saved)), (1, 1, 1))
+                        self.assertEqual(planned['status'], 'ready_to_publish')
+                        self.assertEqual(planned['facts']['duration_days']['sources'],
+                                         [dict(message_id='national-message', quote=source)])
+                        readonly, lookups, registered, saved = self.dated(text, source, None, intent=intent)
+                        self.assertEqual((readonly['authority'], readonly['status']), ('none', 'plan_preview'))
+                        self.assertEqual((lookups, registered, saved), ([], [], []))
+
+    def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
+        for text, quote in (
+                ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai without museums, should I save it? We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai without museums. Do I need to save it? We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai, but do I need to save it? We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai without museums and do not ever save it. We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai without museums and save it. Actually, no saving. We arrive tomorrow.', 'a full day'),
+                ('Plan a full day in Shanghai. We arrive tomorrow. I do not want you to plan and save it.', 'a full day'),
+                ('帮我规划不去博物馆的上海一日游并保存吗？明天抵达。', '一日'),
+                ('帮我规划不坐地铁的上海一日游，需要我保存吗？明天抵达。', '一日'),
+                ('帮我规划不坐地铁的上海一日游并保存。改主意了，别存。明天抵达。', '一日'),
+                ('帮我规划不去博物馆的上海一日游并且不要自动保存。明天抵达。', '一日')):
+            for root in (0, None):
+                with self.subTest(text=text, root=root):
+                    held, lookups, registered, saved = self.dated(text, quote, root, intent='save')
+                    self.assertEqual((held['authority'], held['status']), ('none', 'discussion'))
+                    self.assertEqual(held['authority_barrier_message_id'], 'national-message')
+                    self.assertEqual((lookups, registered, saved), ([], [], []))
+
+    def test_a_question_with_a_store_or_a_saved_map_is_not_a_save_request(self):
+        for text in ('Can I take the subway to the Apple Store?', 'Where can I store luggage in Shanghai?',
+                     'Can I see my saved trips?', '你能帮我看一下已保存的地图吗？'):
+            with self.subTest(text=text):
+                self.assertFalse(publication_held(text))
+
+    def test_semantic_hold_still_wins_over_a_coordinated_save(self):
+        text = 'Plan a full day in Shanghai without museums and save it. We arrive tomorrow. Wait for me.'
+        held, lookups, registered, saved = self.dated(text, 'a full day', 0, intent='save', hold='Wait for me.')
+        self.assertEqual((held['authority'], held['status']), ('none', 'discussion'))
+        self.assertEqual((lookups, registered, saved), ([], [], []))
 
     def test_modified_refusal_is_scoped_to_the_original_instruction(self):
         for quote, instruction in (
