@@ -593,7 +593,7 @@
       "file": "backend/migrations/0074_lio_muted_reminder_kinds.sql",
       "sha256": "90c4152f6d9aaff7a5fdea5a093e1893b02418b63a4f771a5c97cf5e7120aa1b",
       "down": "backend/migrations/down/0074_lio_muted_reminder_kinds.down.sql",
-      "down_sha256": "afb03c4670aea504eb05c206b7beab25f5ad525bf9adcd7eaa818d93bfbf2d79"
+      "down_sha256": "e8edb01fd1d9f9fb52917cd9f25a7cc4a60a67306363b144f0654497ba98ac70"
     }
   ]
 }

@@ -34,7 +34,8 @@ def parse(values):
     is every value the header arrived with. A repeated or over-long header counts as one drop and keeps nothing."""
     if not values:
         return (), 0
-    if len(values) != 1 or len(values[0].encode('utf-8', 'replace')) > MAX_BYTES:
+    # Starlette decodes ASGI header values as Latin-1, one character per original wire byte.
+    if len(values) != 1 or len(values[0]) > MAX_BYTES:
         return (), 1
     words = values[0].split(',')
     said = {word for word in words if word in KINDS}

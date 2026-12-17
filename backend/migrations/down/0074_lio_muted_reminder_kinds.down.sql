@@ -1,5 +1,7 @@
 -- local runtime only: rollback refuses while any message still holds turned-off reminder kinds; it never erases them.
 -- To go down with such rows, turn CJ_LIO_MUTED_REMINDERS off first and get an operator decision for those values.
+-- Serialize the check and DROP with admissions already in flight. The DDL needs this lock anyway.
+LOCK TABLE public.cj_message_receipt IN ACCESS EXCLUSIVE MODE;
 DO $$ BEGIN
     IF EXISTS (SELECT 1 FROM public.cj_message_receipt WHERE lio_muted_reminder_kinds IS NOT NULL) THEN
         RAISE EXCEPTION 'Lio muted reminder kinds must be preserved';

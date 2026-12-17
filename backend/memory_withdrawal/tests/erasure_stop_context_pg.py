@@ -207,6 +207,12 @@ def exercise(root,path,*,backend_hooks=None,hold_payloads=None,expect_complete=F
             assert conn.execute('SELECT count(*) FROM cj_memory_operation WHERE item_id=%s',(iid,)).fetchone()==(0,)
             assert conn.execute('SELECT count(*) FROM cj_memory_history_origin WHERE item_id=%s',(iid,)).fetchone()==(0,)
             assert conn.execute('SELECT count(*) FROM cj_memory_erasure_manifest').fetchone()==(0,)
+            # #2665, full schema and the real roles: one record for this item, stamped complete; no quote positions left.
+            # The runtime login cannot read the record, so this reads as the fixture owner.
+            with psycopg.connect(**json.loads(path.read_text())) as owner_view:
+                assert owner_view.execute("""SELECT count(*),count(completed_at) FROM cj_memory_deletion_record
+                    WHERE item_sha256=encode(sha256(convert_to(%s,'UTF8')),'hex')""",(iid,)).fetchone()==(1,1)
+                assert owner_view.execute('SELECT count(*) FROM cj_memory_item_span WHERE item_id=%s',(iid,)).fetchone()==(0,)
         else:
             assert conn.execute('SELECT count(*) FROM cj_memory_source WHERE source_id=ANY(%s) AND active',(sources,)).fetchone()==(0,)
             assert conn.execute('SELECT count(*) FROM cj_memory_erasure_manifest').fetchone()==(1,)

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
+from starlette.requests import Request
 
 from cj_message import lio_muted_reminders as muted
 from cj_message.demo_dialogue import DialogueMessage, LIO_VERSION_V2, LIO_VERSION_V4
@@ -35,6 +36,16 @@ ON = {muted.SWITCH: '1'}
 ])
 def test_only_known_words_are_kept_and_the_rest_is_counted(values, kinds, dropped):
     assert muted.parse(values) == (kinds, dropped)
+
+
+def test_request_limit_counts_wire_bytes_before_unknown_words_are_discarded():
+    name = muted.HEADER.encode('ascii')
+    limit = b'leave,' + 'é'.encode('utf-8') * 125
+    assert len(limit) == 256
+    with patch.dict('os.environ', ON):
+        for values, expected in [([limit], ('leave',)), ([limit + b'x'], ()), ([limit, b'leave'], ())]:
+            request = Request({'type': 'http', 'headers': [(name, value) for value in values]})
+            assert muted.from_request(request) == expected
 
 
 def request_with(*values):

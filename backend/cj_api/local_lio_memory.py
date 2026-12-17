@@ -24,7 +24,8 @@ from cj_message.source import SourceQuery
 from cj_usage.background_exit import ModelInput
 from cj_usage.metered_exit import BudgetExceeded, BudgetUnknown
 from .lio_memory_preferences import (PREFERENCE_SLOTS, allows_pilot_preference_write,
-                                     explicit_pilot_preferences, supported_preference)
+                                     explicit_pilot_preferences)
+from .lio_memory_v3 import allows
 
 
 _LOGGER = logging.getLogger(__name__)
@@ -89,7 +90,7 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None, s
                                         transaction_binder=lambda connection, cursor: connection.bind_scope(cursor)), item_ids)
 
     service.titles = titles
-    return LioCandidates(service, subjects, original_allows=supported_preference)
+    return LioCandidates(service, subjects, original_allows=allows)
 
 
 def _local_preference_result(payload):
@@ -202,6 +203,12 @@ class LioMemoryExtraction:
         if _extract_gated(worker, binding):
             logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
             return None, 'gated'
+        # CJ_LIO_MEMORY_MODEL_V3 (#2666): a private turn, or one with an id or card number, is not enqueued at all; an
+        # original that cannot be read is not enqueued either. Same outcome and log line as the gate above, so the log
+        # does not say which turns were private. Off (the default) this reads nothing.
+        if _extract_withheld(worker, binding):
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
+            return None, 'gated'
         token = self.credential()
         coordinates = dict(message_id=binding.message_id, run_id=binding.run_id)
         options = dict(**coordinates, max_payload_bytes=32768)
@@ -307,7 +314,7 @@ def _outcome(payload, output):
             evidence = tuple(SimpleNamespace(quote=e['quote']) for e in entry['evidence'])
             command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'], evidence=evidence)
             if (entry['subject'] == 'self' and command.slot in data['slots'] and command.slot in PREFERENCE_SLOTS
-                    and supported_preference(command, source['text'])):
+                    and allows(command, source['text'])):
                 return 'candidate'
         return 'rejected'
     except Exception:
@@ -328,6 +335,19 @@ def _extract_gated(worker, binding):
                                                  binding.run_id, type(error).__name__)
         return False
     return not has_preference_cue(text)
+
+
+def _extract_withheld(worker, binding):
+    """True only while CJ_LIO_MEMORY_MODEL_V3 is on and the original turn may not be copied into an extraction job."""
+    from .lio_memory_v3 import enabled, turn_may_be_stored
+    if not enabled():
+        return False
+    try:
+        text = json.loads(worker.messages.query(binding.message_id).raw)['text']
+    except (AttributeError, KeyError, TypeError, ValueError, MessageUnavailable, Conflict, Unavailable,
+            OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError):
+        return True
+    return not turn_may_be_stored(text)
 
 
 def _record_hold(stage, error):
