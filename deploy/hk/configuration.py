@@ -82,6 +82,9 @@ ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
 # JT 2026-12-03 (#2299): optional worker keys for Lio's model supplier. Absent means DashScope
 # (CJ_MODEL_API_KEY, unchanged); CJ_MODEL_PROVIDER=deepseek also needs CJ_DEEPSEEK_API_KEY, which only
 # JT writes. Registered before any value is written, so a rollback target already accepts them.
+# #3031/#3051: api.env only, read once when the cleanup host is assembled (never hot). Absent means off. Registering the
+# name writes nothing; turning it on needs JT's approval and the adoption gate in ACCOUNT-REGISTRY-DRIFT-V1.md.
+CLEANUP_PIN_DESCRIPTIVE_DRIFT='CJ_CLEANUP_PIN_DESCRIPTIVE_DRIFT'
 MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 # 58.1 Lio switches (coord/58.1-flags-on.md, ADR-0012): optional keys of both api.env and worker.env so a
 # switch can be written to the process that reads it. Only the names are registered; absent means the
@@ -270,7 +273,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER
@@ -715,6 +718,13 @@ def cleanup_transaction(cursor,runtime_database):
         checkpoint.require_release(runtime,Path(os.environ['CJ_DEPLOY_CONTROL']))
 
 
+def cleanup_pin_descriptive_drift():
+    """'on' lets a confirmed account deletion continue on its original registry when only reviewed descriptions changed."""
+    value=os.environ.get(CLEANUP_PIN_DESCRIPTIVE_DRIFT,'off')
+    if value not in ('on','off'):raise ValueError('explicit_cleanup_pin_descriptive_drift_on_or_off_required')
+    return value
+
+
 def assembly_cleanup(database):
     from cj_api.local_cleanup import Configuration
     from cj_api.supabase_cleanup import SupabaseCleanupConfiguration
@@ -726,7 +736,8 @@ def assembly_cleanup(database):
         'business/needs-current-planning','business/feedback-private-actions','business/cleanup-metadata',
         'business/memory-management-actions','business/service-requests','business/service-sessions','business/service-staff-audit','business/signin-identities','business/signin-staff-audit','checkpoints/run','memory-derived',*TARGETS,'external-processing')
     config=Configuration({key_id:decoded('CJ_BETA_CLEANUP_B64',length=32)},key_id,3600,inventory,
-        Path(__file__).resolve().parents[2]/'backend/storage-registry.json',extra_hooks=account_hooks,control_records=True)
+        Path(__file__).resolve().parents[2]/'backend/storage-registry.json',extra_hooks=account_hooks,control_records=True,
+        pin_descriptive_drift=cleanup_pin_descriptive_drift())
     local=local_database_target()
     ca=None if local else Path(os.environ['CJ_SUPABASE_CA_FILE'])
     return SupabaseCleanupConfiguration(config,os.environ['CJ_SUPABASE_CLEANUP_URI'],ca,
