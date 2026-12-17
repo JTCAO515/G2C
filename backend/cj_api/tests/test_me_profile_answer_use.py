@@ -24,6 +24,12 @@ def apply(state, *, policy=POLICY, saved=SAVED, now=NOW, **fields):
     return policy.merge(state, change, saved=saved, now=now)
 
 
+def edit(old, **fields):
+    raw = json.dumps(dict(version=me_profile.VERSION, consent_text_version='fixture.save', **fields)).encode()
+    changes, consent = me_profile.parse_request(raw, now=NOW, minimum=18)
+    return me_profile.merge(old, changes, consent, 't1')
+
+
 class Request(unittest.TestCase):
     def test_refuse_ambiguous_bodies_unknown_keys_and_non_booleans(self):
         for raw in (b'', b'\xff', b'[]', b'null', b'{}', body(), body(version='ME-PROFILE.1', enabled=False),
@@ -164,6 +170,21 @@ class Consent(unittest.TestCase):
         self.assertEqual(off, use.State(4))
         self.assertEqual(POLICY.wire(off, saved=SAVED)['answers'], 'none')
 
+    def test_stale_withdrawal_clears_hidden_grants_even_if_the_old_notice_returns(self):
+        updated = use.AnswerUse('fixture.next')
+        both = apply(self.allowed, sensitive={'halal': True}, consent_text_version=TEXT)
+        self.assertEqual(updated.wire(both, saved=SAVED)['answers'], 'none')
+        withdraw = dict(policy=updated, saved=set(), revision=0, consent_text_version=TEXT,
+                        sensitive={'allergy': False})
+        one = apply(both, **withdraw)
+        self.assertEqual(one.revision, both.revision + 1)
+        self.assertIs(apply(one, **withdraw), one)
+        self.assertNotIn('allergy', one.grants)
+        self.assertFalse(POLICY.wire(one, saved=SAVED)['sensitive']['allergy'])
+        off = apply(one, policy=updated, revision=0, enabled=False)
+        self.assertEqual(off, use.State(one.revision + 1))
+        self.assertEqual(POLICY.wire(off, saved=SAVED)['answers'], 'none')
+
     def test_sensitive_switch_off_hides_saved_keys_and_rejects_grants_but_allows_withdrawal(self):
         policy = use.AnswerUse(TEXT)
         self.assertEqual(policy.wire(self.allowed, saved=SAVED),
@@ -174,6 +195,49 @@ class Consent(unittest.TestCase):
         self.assertEqual(apply(self.allowed, policy=policy, sensitive={'allergy': False}, revision=0),
                          use.State(3, self.basic.grants))
         self.assertEqual(apply(self.allowed, policy=policy, enabled=False), use.State(3))
+
+
+class ProfileChanges(unittest.TestCase):
+    def setUp(self):
+        self.profile = edit(me_profile._EMPTY, preferred_name='A', help_with=['food', 'translate'],
+                            needs=['vegetarian', 'allergy', 'halal', 'other'], needs_other='one')
+        basic = apply(use.State(), enabled=True, consent_text_version=TEXT)
+        self.allowed = apply(basic, sensitive={'allergy': True}, consent_text_version=TEXT)
+
+    def test_basic_edit_delete_and_restore_require_fresh_parent_and_child_consent(self):
+        for changes in (dict(preferred_name='B'), dict(preferred_name=None), dict(help_with=['food']),
+                        dict(help_with=[]), dict(needs=['allergy', 'halal', 'other']),
+                        dict(preferred_name=None, help_with=[], needs=[])):
+            with self.subTest(changes=changes):
+                changed = edit(self.profile, **changes)
+                off = self.allowed.after_profile_change(before=self.profile, after=changed)
+                self.assertEqual(off, use.State(self.allowed.revision + 1))
+                restored = off.after_profile_change(before=changed, after=self.profile)
+                self.assertEqual(restored, use.State(off.revision + 1))
+                with self.assertRaises(use.Conflict):
+                    apply(restored, revision=off.revision, enabled=True, consent_text_version=TEXT)
+                fresh = apply(restored, enabled=True, consent_text_version=TEXT, now=NEXT)
+                self.assertEqual(fresh.grants, {'enabled': use.Consent(NEXT, TEXT)})
+
+    def test_equivalent_values_and_non_answer_text_do_not_change_grants_or_revision(self):
+        for changes in (dict(preferred_name=' A ', help_with=['food', 'translate'], needs=sorted(SAVED)),
+                        dict(birth_year_month='1990-01'), dict(needs_other='two'), dict(needs_other=None)):
+            with self.subTest(changes=changes):
+                updated = edit(self.profile, **changes)
+                self.assertIs(self.allowed.after_profile_change(before=self.profile, after=updated), self.allowed)
+
+    def test_delete_only_one_sensitive_need_then_withdraw_or_reverse_the_order(self):
+        both = apply(self.allowed, sensitive={'halal': True}, consent_text_version=TEXT)
+        deleted = edit(self.profile, needs=['vegetarian', 'halal', 'other'])
+        first = both.after_profile_change(before=self.profile, after=deleted)
+        self.assertEqual(first, use.State(both.revision + 1, {k: both.grants[k] for k in ('enabled', 'halal')}))
+        revoke = dict(revision=0, sensitive={'allergy': False})
+        self.assertIs(apply(first, saved=deleted['needs'], **revoke), first)
+        reverse = apply(both, **revoke).after_profile_change(before=self.profile, after=deleted)
+        self.assertEqual(reverse, use.State(first.revision + 1, first.grants))
+        for state in (first, reverse):
+            with self.assertRaises(use.Conflict):
+                apply(state, revision=both.revision, sensitive={'allergy': True}, consent_text_version=TEXT)
 
 
 class Switches(unittest.TestCase):

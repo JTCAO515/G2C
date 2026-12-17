@@ -2,8 +2,8 @@
 
 No route or storage here. The host must use the admitted account's scope, read its validated
 State and saved needs under the same scope lock as profile edits, and persist changes before
-returning wire(). A profile edit must invalidate removed grants and advance revision in that
-same transaction, even when the answer-use route is off.
+returning wire(). Apply State.after_profile_change to the old and merged profile rows in
+that same transaction, even when the answer-use route is off.
 """
 from collections.abc import Set
 from dataclasses import dataclass, field
@@ -82,10 +82,20 @@ class State:
     revision: int = 0
     grants: dict[str, Consent] = field(default_factory=dict)
 
+    def after_profile_change(self, *, before: dict, after: dict) -> 'State':
+        """Compare normalized rows, never the partial PUT body. A single edit advances at most once."""
+        # Name, help topics and vegetarian share one grant. Replacing any of them requires
+        # fresh consent to the group, so its dependent grants must also start off.
+        if before['preferred_name'] != after['preferred_name'] or before['help_with'] != after['help_with']:
+            return State(self.revision + 1)
+        return self.after_needs_change(before=before['needs'].keys(), after=after['needs'].keys())
+
     def after_needs_change(self, *, before: Set[str], after: Set[str]) -> 'State':
         """Compare saved need codes under the profile write lock, even when answer use is off."""
         if before == after:
             return self
+        if ('vegetarian' in before) != ('vegetarian' in after):
+            return State(self.revision + 1)
         # A pending grant must also expire when a previously ungranted need is removed.
         kept = {k: v for k, v in self.grants.items() if k == 'enabled' or (k in before and k in after)}
         return State(self.revision + 1, kept)
