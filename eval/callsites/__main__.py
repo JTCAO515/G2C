@@ -22,7 +22,7 @@ from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, 
                    worst_cost_cny)
 from .memory_extract import MemoryExtract
 from .reminder_text import ReminderText
-from .tool_choice import ToolChoice
+from .tool_choice import ToolChoice, grounded_report
 
 # --real 用的密钥必须是评测那两把（指纹登记在 eval.multiturn.judge）：现网密钥不许拿来跑评测。
 KEY_ITEMS = {'dashscope': 'g2c-dashscope-eval', 'deepseek': 'g2c-deepseek'}
@@ -87,10 +87,16 @@ def main(argv=None):
     finally:
         if out:
             out.close()
-    print(json.dumps(dict(callsite=args.callsite, real=args.real, stopped=stopped,
-                          spent_cny=round(ledger.spent, 4) if ledger else 0,
-                          all_runs_cny=ledger.book if ledger else {}, summary=summarize(run.rows)),
-                     ensure_ascii=False, indent=1))
+    result = dict(callsite=args.callsite, real=args.real, stopped=stopped,
+                  spent_cny=round(ledger.spent, 4) if ledger else 0,
+                  all_runs_cny=ledger.book if ledger else {}, summary=summarize(run.rows))
+    if args.callsite == 'tool_choice':
+        # #3055 的门槛按 e、b 两组分别算；summary 里的 stable_grounded 是两组混在一起的，不能拿来判门槛
+        try:
+            result['grounded_by_group'] = grounded_report(run)
+        except ValueError as error:  # 只跑了一家、次数不是 3、用了 --limit 或中途停下：不出这张表，写明原因
+            result['grounded_by_group'] = dict(unavailable=str(error))
+    print(json.dumps(result, ensure_ascii=False, indent=1))
     return 0 if stopped is None else 2
 
 

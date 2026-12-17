@@ -147,7 +147,7 @@ uv run --locked python -B -m eval.multiturn pair "$out/hk-live" "$out/new-chain"
 - **开关组** 放在 `profiles/`：
   - `main-default`：代码默认值。
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
-  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。worker 已接线（#2995）。目前只支持断网的本地假模型。真实作答和真实评委仍受 #2687 的 pending 限制。
+  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。worker 已接线（#2995），12-16 起可以真模型作答、真评委评判（同样要 `--live-approval` 和 `--max-cny`）。新链路不接的消息会退回旧链路，读结果时按 `LIO_HARNESS_TURN` 审计行分开看。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
 - 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层用它；只用于生成被测回答，不当评委）、`g2c-deepseek`、`g2c-amap-web-key`。
 - 百炼每天最多花 ¥30（按账本公开标价估算，上海日期；评测密钥和现网共用阿里云余额，总控 1223）。`eval.multiturn run` 和 `eval.callsites --real` 共用计数文件 `~/.local/state/g2c-eval/dashscope-daily.json`（`CJ_EVAL_DASHSCOPE_STATE` 可换位置）；开跑前已满就不读 key，中途到了就停，不排队不重试，超出最多是各进程手上那一轮。开跑前先估算，超过 ¥10 先报总控。`eval/lio_entry_judge.py`、`eval/real.py` 这些老入口还没接这个上限。

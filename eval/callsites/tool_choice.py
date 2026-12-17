@@ -13,7 +13,8 @@ what the model would read as BAD_ARGUMENTS), or, with no call, there is an answe
 call is one the turn's intent allows (the loop refuses the others as NOT_FOR_THIS); `args_ok`, the arguments pass.
 
 For e/b only, grounded (#3055) also accepts a direct answer with all required reviewed cards in the first request.
-Use grounded_report(run) for the three-repeat comparison. The runner's generic summary covers only observed rows.
+grounded_report(run) is the three-repeat comparison per group; the CLI prints it as `grounded_by_group`. The runner's
+generic summary covers only observed rows and mixes e and b.
 Neither metric checks answer content. Five final answers still need human review.
 
 The cases follow tools.NAMES of today. When F-3 renames or adds tools (#2735 steps b to d), their `expect` changes in the

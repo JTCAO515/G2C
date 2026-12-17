@@ -153,3 +153,27 @@ def test_partial_results_cannot_pass(loaded, gap):
         run.repeats = 2
     with pytest.raises(ValueError):
         tool_choice.grounded_report(run)
+
+
+def cli(capsys, *arguments):
+    from eval.callsites.__main__ import main
+    assert main(['tool_choice', '--candidates', *arguments]) == 0
+    return json.loads(capsys.readouterr().out)
+
+
+def test_cli_prints_the_gate_per_group_and_candidate(capsys, monkeypatch):
+    from eval.callsites import __main__ as entry
+    monkeypatch.setattr(entry, 'FakeClient', lambda answer: FakeClient(lambda candidate, payload: DIRECT))
+    result = cli(capsys, 'dashscope:off:text', 'deepseek:off:text')
+    assert result['real'] is False and result['spent_cny'] == 0
+    for candidate in ('dashscope:off:text', 'deepseek:off:text'):
+        for group, count in [('e', 4), ('b', 2)]:
+            assert result['grounded_by_group'][candidate][group] == dict(
+                cases=count, correct=0, grounded=1, meets_90_percent=True)
+
+
+@pytest.mark.parametrize('arguments', [['dashscope:off:text'], ['dashscope:off:text', 'deepseek:off:text', '--repeats', '1'],
+                                       ['dashscope:off:text', 'deepseek:off:text', '--limit', '2']])
+def test_cli_gives_a_reason_instead_of_a_partial_gate(capsys, arguments):
+    table = cli(capsys, *arguments)['grounded_by_group']
+    assert list(table) == ['unavailable'] and table['unavailable']
