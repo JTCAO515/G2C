@@ -70,7 +70,7 @@ import Testing
 
     @Test func theCodesAreTheContractsCodes() {
         #expect(LioAvatarPreset.allCases.map(\.rawValue)
-                == ["panda", "lion", "koi", "crane", "lantern", "xiaolongbao", "train", "teapot",
+                == ["panda", "monkey", "koi", "crane", "lantern", "xiaolongbao", "train", "teapot",
                     "dragon", "rabbit", "cat", "yak", "tiger", "deer", "camel", "swallow"])
     }
 
@@ -136,7 +136,7 @@ import Testing
         let model = LioMeAvatarModel()
         await model.load(service.avatars)
         service.avatarStatus = 503
-        #expect(!(await model.choose(.lion)))
+        #expect(!(await model.choose(.monkey)))
         #expect(model.selected == .crane && model.failed && !model.busy)
     }
 

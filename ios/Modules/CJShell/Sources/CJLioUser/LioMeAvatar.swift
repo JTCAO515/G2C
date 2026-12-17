@@ -14,7 +14,7 @@ enum LioAvatarFeature {
 
 /// The sixteen pictures a traveler can pick from. The raw values are the codes of contracts/me/ME-AVATAR-V1.md.
 enum LioAvatarPreset: String, CaseIterable, Sendable {
-    case panda, lion, koi, crane, lantern, xiaolongbao, train, teapot
+    case panda, monkey, koi, crane, lantern, xiaolongbao, train, teapot
     case dragon, rabbit, cat, yak, tiger, deer, camel, swallow
 
     var assetName: String { "LioAvatarPreset-" + rawValue }
@@ -22,7 +22,7 @@ enum LioAvatarPreset: String, CaseIterable, Sendable {
     var english: String {
         switch self {
         case .panda: "Panda"
-        case .lion: "Lion dance"
+        case .monkey: "Monkey"
         case .koi: "Koi"
         case .crane: "Crane"
         case .lantern: "Lantern"
@@ -43,7 +43,7 @@ enum LioAvatarPreset: String, CaseIterable, Sendable {
     var chinese: String {
         switch self {
         case .panda: "熊猫"
-        case .lion: "醒狮"
+        case .monkey: "猴子"
         case .koi: "锦鲤"
         case .crane: "仙鹤"
         case .lantern: "灯笼"
