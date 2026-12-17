@@ -87,6 +87,11 @@ public enum LioUnderstandingMemoryState: Equatable, Sendable {
     /// `complete` is false while the service has more memories than were read.
     case loaded([LioUnderstandingMemoryItem], complete: Bool)
 
+    /// Without a controller no read confirmed that the account has no memories.
+    @MainActor static func forCard(_ controller: (any LioUnderstandingMemoryControlling)?) -> Self {
+        controller?.state ?? .failed
+    }
+
     public var items: [LioUnderstandingMemoryItem] {
         if case .loaded(let items, _) = self { return items }
         return []
@@ -212,7 +217,10 @@ enum LioMeCardItem: Identifiable, Equatable {
     case answerUse(LioProfileAnswerUse)
     case loading, failed, empty
 
-    var id: String {
+    /// The service distinguishes canonically equivalent memory IDs by their exact UTF-8 bytes.
+    var id: Data { Data(key.utf8) }
+
+    private var key: String {
         switch self {
         case .part(let part): "part.\(part.rawValue)"
         case .group(let kind): "group.\(kind.rawValue)"
@@ -292,8 +300,8 @@ enum LioMeUnderstanding {
         return items
     }
 
-    /// Whether a row draws its own delete button: every profile row, while the profile can be changed. Saved memories
-    /// are deleted on their own page's terms and draw none here.
+    /// Whether a profile row draws its delete button: every one, while the profile can be changed. It says nothing
+    /// about saved memories, whose button depends on whether the host can open their deletion.
     static func showsDeleteButton(_ row: LioUnderstandingRow, editable: Bool) -> Bool {
         editable && row.field != nil && row.memoryID == nil
     }

@@ -11,7 +11,8 @@ import Testing
     }
 
     private func ids(_ profile: LioMeProfile?, _ state: LioUnderstandingMemoryState) -> [String] {
-        LioMeUnderstanding.card(profile: profile, memory: state, language: .chinese).map(\.id)
+        LioMeUnderstanding.card(profile: profile, memory: state, language: .chinese)
+            .map { String(decoding: $0.id, as: UTF8.self) }
     }
 
     @Test func whatWasFilledInComesFirstThenWhatLioRemembers() {
@@ -49,6 +50,42 @@ import Testing
         #expect(ids(nil, .loaded([], complete: true)) == ["part.remembers", "empty"])
         #expect(ids(nil, .loaded([], complete: false)) == ["part.remembers", "loading"])
         #expect(ids(nil, .loading) == ["part.remembers", "loading"])
+    }
+
+    @Test func equivalentUnicodeSpellingsKeepDistinctRowsAndOriginalActionTargets() throws {
+        let keys = ["cafe\u{301}", "café"]
+        let items = LioMeUnderstanding.card(profile: profile, memory: .loaded(keys.map(memory), complete: true),
+                                            language: .english)
+        #expect(Set(items.map(\.id)).count == items.count)
+        let rows = items.suffix(2)
+        #expect(rows.map(\.id) == keys.map { Data("memory.\($0)".utf8) })
+        for (item, key) in zip(rows, keys) {
+            guard case .row(let row) = item else { Issue.record("Expected a memory row"); return }
+            let target = try #require(row.memoryID)
+            #expect(Data(target.utf8) == Data(key.utf8))
+            #expect(Data(row.id.utf8) == Data("memory.\(key)".utf8))
+            #expect(!LioMeUnderstanding.showsDeleteButton(row, editable: true))
+        }
+    }
+
+    @Test func missingHostIsNotAConfirmedEmptyList() {
+        @MainActor final class Host: LioUnderstandingMemoryControlling {
+            var state = LioUnderstandingMemoryState.loading
+            func appear() async {}
+            func disappear() {}
+            func prepareDeletion(of id: String) async -> Bool { false }
+            func clearAll() async -> LioUnderstandingClearResult { .stopped(remaining: nil) }
+        }
+
+        let missing = LioUnderstandingMemoryState.forCard(nil)
+        #expect(ids(nil, missing) == ["part.remembers", "failed"])
+        #expect(ids(profile, missing).suffix(3) == ["answer-use", "part.remembers", "failed"])
+        let host = Host()
+        #expect(ids(nil, .forCard(host)) == ["part.remembers", "loading"])
+        host.state = .loaded([], complete: true)
+        #expect(ids(nil, .forCard(host)) == ["part.remembers", "empty"])
+        host.state = .loaded([memory("a")], complete: true)
+        #expect(ids(nil, .forCard(host)) == ["part.remembers", "memory.a"])
     }
 
     @Test func everyLineHasItsOwnIdentity() {
