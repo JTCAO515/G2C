@@ -580,6 +580,14 @@
       "down_sha256": "b55630f8bc069a2e1781230e290f59726ff822683b7d2d7f0d73d5c45cddd7d1"
     },
     {
+      "version": 73,
+      "name": "trip_ops_message_scope",
+      "file": "backend/migrations/0073_trip_ops_message_scope.sql",
+      "sha256": "98987d491a24e973d413549806d1cf2e71faba0c4d7f796752f95097d9de25c2",
+      "down": "backend/migrations/down/0073_trip_ops_message_scope.down.sql",
+      "down_sha256": "0116d579b50c0faeab094ceb5f5c414a68e62b3f50016e58535b80c994bffe86"
+    },
+    {
       "version": 74,
       "name": "lio_muted_reminder_kinds",
       "file": "backend/migrations/0074_lio_muted_reminder_kinds.sql",

@@ -135,7 +135,7 @@ def test_the_receipt_insert_names_the_column_only_when_there_are_kinds(kinds):
 
 
 def test_the_new_chain_says_it_in_the_task_note_only_when_there_are_kinds():
-    state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=())
+    state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=(), memory='')
     route = SimpleNamespace(missing=())
     plain = TurnRequest('r', 'a', 'm', 'hi', 'en', date(2026, 12, 16))
     without = context.task_text(plain, state, route)
@@ -164,7 +164,7 @@ def test_with_closed_days_off_a_plan_for_a_closed_day_is_still_told_to_say_so():
     exception = ('if leaving it out would make a plan you give not work (for example a place that is closed on the day '
                  'you put it on), answer as usual and say so.')
     assert exception in muted.prompt(('closed_day',))
-    state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=())
+    state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=(), memory='')
     request = TurnRequest('r', 'a', 'm', 'Plan tomorrow for me: the Palace Museum, then Jingshan.', 'en',
                           date(2026, 12, 13), muted=('closed_day',))
     note = context.task_text(request, state, SimpleNamespace(missing=()))
