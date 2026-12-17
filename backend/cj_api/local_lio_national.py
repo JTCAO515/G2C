@@ -158,25 +158,50 @@ CAPITAL_PLANNING_TAIL=re.compile(
 
 
 _NO_SAVE=re.compile(r"\bno\s+(?:saving|storing|publishing)\b|不保存|不存档",re.I)
-_MODIFIED_REFUSAL=re.compile(
-    r"\b(?:do\s+not|don't|never|without)\s+(?:[a-z]+ly\s+){1,3}$"
-    r"|(?:不要|不用|不必|无需|别)(?:(?:帮|给|替|为)我(?:们)?|自动|直接|再|擅自){1,3}\s*$",re.I)
+_WRITE=re.compile(SAVE_LANGUAGE.pattern+r'|存(?:下|到|档)?',re.I)
+_DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
+_CLAUSE_END=re.compile(r'[。！？!?；;\n]+|(?<!\.)\.(?!\.)|\b(?:but|however)\b|但是|不过',re.I)
+_MEDIA_OBJECT=re.compile(
+    r'\s*(?:(?:(?:my|our|the|these|those|any|your)\s+)*(?:photos?|pictures?|images?|videos?|files?)\b'
+    r'|(?:我的|这些|这张|任何)?(?:照片|图片|相片|视频|文件))(?=\s*(?:$|[。.!！?？,，;；]))',re.I)
 
 
-def publication_held(text):
-    normalized=text.replace('’',"'")
-    if NONPERSISTENT.search(_UNDECIDED_DATE.sub('',normalized)):return True
-    if _NO_SAVE.search(NONPERSISTENT_SAVE.sub('',text)):return True
-    # Check the modifier directly before the save verb. A quoted translation
-    # is data, and saving money or time does not concern publication.
-    for verb in SAVE_LANGUAGE.finditer(normalized):
-        refusal=_MODIFIED_REFUSAL.search(normalized[:verb.start()])
-        if refusal and not NONPERSISTENT_SAVE.match(normalized,verb.start()):
-            # A quoted example must not hide an identical real instruction elsewhere.
-            start,end=refusal.start(),verb.end()
-            if not (any(left<=start and end<=right for left,right in _quoted_data_spans(text))
-                    and _nonplanning_fact_source(text,text[start:end])):return True
+def _trip_write_refused(text):
+    # Only unquoted instructions can constrain the current operation. Keep
+    # offsets stable so a repeated instruction outside a quotation still wins.
+    if not _DENIAL.search(text) or not _WRITE.search(text):return False
+    for start,end in reversed(_quoted_data_spans(text)):
+        if _WRITE.search(text,start,end) and _nonplanning_fact_source(text,text[start:end]):
+            text=text[:start]+' '*(end-start)+text[end:]
+    for sentence in _CLAUSE_END.split(text):
+        pending=False
+        for clause in re.split(r'[,，:：]',sentence):
+            # A standalone negative can govern the verb beyond an aside
+            # ("Never, under any circumstances, save it"). A separate
+            # negated action, such as "don't take photos", ends at the comma.
+            for write in _WRITE.finditer(clause):
+                if not (pending or _DENIAL.search(clause,0,write.start())):continue
+                if NONPERSISTENT_SAVE.match(clause,write.start()):continue
+                # A short 存 with its own media object never binds the trip.
+                if write[0]=='存' and _MEDIA_OBJECT.match(clause,write.end()):
+                    pending=False
+                    continue
+                return True
+            if not pending:
+                denial=_DENIAL.search(clause)
+                pending=denial is not None and not clause[denial.end():].strip(' —–-')
     return False
+
+
+def publication_held(text,*,preview=False):
+    normalized=text.replace('’',"'")
+    # The original holds remain a floor on every write. An unrelated media
+    # request may only lift the hold for the read-only itinerary preview.
+    if preview:
+        normalized=_WRITE.sub(lambda m:' ' if _MEDIA_OBJECT.match(normalized,m.end()) else m[0],normalized)
+    return (NONPERSISTENT.search(_UNDECIDED_DATE.sub('',normalized)) is not None
+            or _NO_SAVE.search(NONPERSISTENT_SAVE.sub('',normalized)) is not None
+            or _trip_write_refused(normalized))
 
 
 def readonly_plan_requested(text,city):
@@ -209,6 +234,7 @@ _NON_DURATION_DAY=re.compile(
     r'|其中(?:的)?\s*(?:一|1)天'
     r'|哪(?:一|1)?[天日]|\b(?:which|what)\s+day\b'
     rf'|(?:包含|包括|加上){_ZH_OUTING_LIST}'
+    r'|(?P<zh_outing>(?<![十\d])(?:一|1)[天日]游)'
     r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*(?:吃|用餐|花|预算|[¥￥$])?\s*'
     r'[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
     r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
@@ -224,13 +250,44 @@ _CALENDAR_DAY=re.compile(
     r'|\ba day in (?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
 
 
-def _attached_outing(text,match,city,earlier_city):
+_TOTAL_CHANGE=re.compile(
+    r'\b(?:make|change|switch)\s+(?:it|that|the (?:whole )?(?:trip|itinerary))(?:\s+to)?$'
+    r'|(?:改成|改为|换成|改到|调整为)$',re.I)
+_PART_OF_TRIP=re.compile(
+    r'\b(?:part of|as one of|(?:during|within) (?:the|this|our|my) (?:trip|itinerary))\b'
+    r'|其中|一部分|行程(?:中|里|内)|这趟(?:旅行|行程)中',re.I)
+_OUTING_DESTINATION=re.compile(r'\s+(?:to|in)\s+([^,.;!?\n]+)',re.I)
+
+
+def _attached_outing(text,match,city,prior,index):
     # Locate the main destination before the outing, across commas and party
     # details. "Help me with a day trip to Shanghai" has no preceding plan.
     if match['include']:return True
     before=text[:match.start()].rstrip()
     if match['addition']:
-        return earlier_city or (city is not None and city['query'].casefold() in before.casefold())
+        return prior is not None or (city is not None and city['query'].casefold() in before.casefold())
+    # A day excursion named inside an already bound trip does not set the
+    # length of that trip. Use the original destination even if the model
+    # substituted the excursion's destination on this turn.
+    if prior is not None:
+        if _PART_OF_TRIP.search(text):return True
+        main_city=_normalize(prior['query'])
+        if city is not None and city['source_index']==index:
+            # A correction with a newly sourced destination still goes through
+            # the existing city-change and date-boundary checks.
+            change=before.removesuffix(city['query']).rstrip() if match['zh_outing'] else before
+            if _TOTAL_CHANGE.search(change):main_city=_normalize(city['query'])
+        # Compare the destination next to the outing. A departure city or
+        # the mere presence of the old name elsewhere does not establish it.
+        if match['zh_outing']:
+            place=re.split(r'[，。！？,;；!?]',before)[-1].strip()
+            if not place or _TOTAL_CHANGE.search(place):return False
+            return not _normalize(place).removesuffix('市').endswith(main_city.removesuffix('市'))
+        destination=_OUTING_DESTINATION.match(text,match.end('outing'))
+        if destination:return not _normalize(destination[1]).startswith(main_city)
+        if not before or _TOTAL_CHANGE.search(before):return False
+        return not _normalize(before).endswith(main_city)
+    if match['zh_outing']:return False
     sentence=re.split(r'[.!?。！？\n]',before)[-1].strip()
     linked=re.search(r'\b(?:with|and)$',sentence,re.I)
     lead=sentence[:linked.start()].rstrip(' ,;') if linked else sentence
@@ -242,21 +299,20 @@ def _attached_outing(text,match,city,earlier_city):
     if linked and (main or readonly_plan_requested(lead,city)):return True
     # An excursion to a different place can follow a separate sentence, or
     # have intervening modifiers. Do not infer a length from its destination.
-    destination=re.match(r'\s+(?:to|in)\s+([^,.;!?\n]+)',text[match.end('outing'):],re.I)
+    destination=_OUTING_DESTINATION.match(text,match.end('outing'))
     return bool(destination and not destination[1].casefold().startswith(query)
                 and (_TRIP_NOUN.search(before) or PLAN_REQUEST.match(before)))
 
 
-def _non_duration_quote(turns,ref,city,pending_city_index):
+def _non_duration_quote(turns,ref,city,pending_city):
     # parse_flow rebinds restored facts. A new city proposal for the outing
     # cannot erase the earlier destination of a still-pending trip.
     index=ref['source_index']
     text,quote=turns[index].text,ref['quote']
-    earlier_city=(city is not None and city['source_index']<index
-                  or pending_city_index is not None and pending_city_index<index)
+    prior=next((c for c in (pending_city,city) if c is not None and c['source_index']<index),None)
     def mask(match):
-        if (match['outing'] or match['addition']) and not _attached_outing(text,match,city,earlier_city):
-            return match[0]
+        if match['outing'] or match['zh_outing'] or match['addition']:
+            if not _attached_outing(text,match,city,prior,index):return match[0]
         return ' '*len(match[0])
     remaining=_NON_DURATION_DAY.sub(mask,text)
     if remaining==text:return False
@@ -728,15 +784,15 @@ class NationalLioPlanning:
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
         # Withhold only after parse_flow validated and rebound the original sources.
         # Neither the execution nor the read-only projection may use a daily unit.
-        pending_city_index=None
+        pending_city=None
         if read_only.duration_days==1 and previous is not None and previous.get('status')=='needs_details':
             # Look up the actual retained message, not its old numerical index.
-            sources=previous.get('facts',{}).get('city',{}).get('sources',[])
-            if sources:
-                pending_city_index=next((i for i,row in enumerate(refs)
-                                         if row['message_id']==sources[0]['message_id']),None)
+            old=previous.get('facts',{}).get('city')
+            if old and old['sources']:
+                pending_city=next((dict(old['value'],source_index=i) for i,row in enumerate(refs)
+                                   if row['message_id']==old['sources'][0]['message_id']),None)
         non_duration=read_only.duration_days==1 and all(
-            _non_duration_quote(turns,ref,read_only.city,pending_city_index)
+            _non_duration_quote(turns,ref,read_only.city,pending_city)
             for ref in read_only.sources['duration_days'])
         if non_duration:
             read_only.duration_days=None
@@ -798,9 +854,10 @@ class NationalLioPlanning:
         # #2807 L2 (reminders 568): the intake may drop the planning request index on a later question while the
         # conversation still holds a plan with authority ("Is the metro safe at night?"). For this answer decision
         # only, the held plan counts as planning; every other branch keeps `planning` as it was.
+        held=publication_held(text)
         if consult_in_planning(intake,text,current=len(turns)-1,
                                planning=planning or authority!='none' and previous is not None,booking_unclear=booking_unclear,
-                               held=publication_held(text)):
+                               held=held):
             # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
             # the plan context stays exactly as it was, and this message is never a later planning source.
             logging.getLogger('cj_usage.audit').info('LIO_PLANNING_CONSULT_ANSWERED run_id=%s status=%s',
@@ -821,7 +878,7 @@ class NationalLioPlanning:
                          ref['source_index']==len(turns)-1 for ref in read_only.sources.get('duration_days',[])))):
             readonly_request=readonly_plan_requested(turns[read_only.city['source_index']].text,read_only.city)
         if (not planning and previous is None and not booking_unclear
-                and not intake.publication_hold and not publication_held(text)
+                and not intake.publication_hold and not held
                 and read_only.city is not None and readonly_plan_requested(text,read_only.city)
                 and read_only.duration_days is None and (non_duration or question_fields==['duration_days'])):
             city=read_only.city
@@ -834,9 +891,10 @@ class NationalLioPlanning:
                 read_only_data_message_ids=[binding.message_id],**_days_asked(binding)))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
         if (not planning and not booking_unclear
-                and not intake.publication_hold and not publication_held(text)
-                and read_only.city is not None and read_only.duration_days is not None
-                and readonly_request):
+                and not intake.publication_hold and read_only.city is not None
+                and read_only.duration_days is not None and readonly_request
+                and (not held or not publication_held(text,preview=True))):
+            if held:barrier_mid=binding.message_id  # preview never releases a write restriction
             window=None
             start=read_only.start_date
             arrival=read_only.arrival_date
@@ -867,7 +925,7 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority='none',status='plan_preview'))
             return self._discuss(worker,binding,state,original.locale,turns,refs,
                 day_count=read_only.duration_days,planning_window=window,destination=city['query'])
-        if intake.publication_hold or publication_held(text) or not planning and intake.intent=='discuss':
+        if intake.publication_hold or held or not planning and intake.intent=='discuss':
             state=context(worker,binding,state,dict(authority='none',status='discussion'))
             # P0-A: with CJ_LIO_DIALOGUE_HISTORY the answer model writes the reply, never the intake model. Memory is
             # not extracted from this turn, exactly as the side reply below never did.
@@ -877,12 +935,12 @@ class NationalLioPlanning:
             return self._reply(worker,binding,state,intake.reply)
         # The read-only continuation previously produced a preview with no
         # grant. A withheld length must not revive the earlier planning grant.
-        if non_duration and pending_city_index is not None and not booking_unclear:
+        if non_duration and pending_city is not None and not booking_unclear:
             # An added excursion can also be mislabelled as a new destination.
             # Never bind the old arrival or grant to that proposed city.
             side_city=(read_only.city is not None and read_only.city['source_index']==len(turns)-1
                        and not self._same_prior_city(read_only,previous)
-                       and any(m['addition'] for m in _NON_DURATION_DAY.finditer(text)))
+                       and any(m['addition'] or m['outing'] or m['zh_outing'] for m in _NON_DURATION_DAY.finditer(text)))
             if side_city:
                 facts=dict(previous['facts'])
             if side_city or intake.planning_request_index is None:
