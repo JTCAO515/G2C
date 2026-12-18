@@ -541,6 +541,8 @@ struct LioMenuSettings: View {
             LioAppearancePicker(language: shell.language.lio)
         }
         if part != .general { LioMenuAboutRows(shell: shell) }
+        // #3433: the rebuilt Me page puts the filing number after its own Version row; Me as it was ends with it here.
+        if part == .all { LioIcpFilingRow(language: shell.language.lio) }
     }
 }
 
