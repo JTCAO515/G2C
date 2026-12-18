@@ -1,7 +1,8 @@
-"""#2655: which failed answer calls are marked as askable again, at the real provider parser over synthetic wire data.
+"""#2655: which failed answer calls get a diagnostic mark, at the real provider parser over synthetic wire data.
 
 The mark changes nothing else: the same ProviderUnknown, no receipt, no text or call handed on, the attempt still an
-unknown INTENT. Only the new chain reads it, behind CJ_LIO_EMPTY_REASK.
+unknown INTENT. It is for diagnosis only: no caller asks again on it. The new chain asks again only after a settled
+receipt (reask_settled, native_reply['unusable']; cj_api/tests/test_lio_harness_empty_reask.py and lio_harness_pg.py).
 """
 import pytest
 
