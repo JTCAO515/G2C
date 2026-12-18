@@ -39,6 +39,13 @@ def _not_empty(draft, request, state, route, cards):
             return (Problem('truncated', 'The answer was cut off before it ended. Write it again shorter: the '
                                          'conclusion first, then only the steps the traveler needs.', effort='down'),)
         return ()
+    if draft.finish == 'length':
+        return (Problem('empty_answer', 'The answer was empty. The output limit was reached. '
+                                        'Write a shorter answer with the conclusion first.', effort='down'),)
+    if draft.finish == 'bad_arguments':
+        return (Problem('bad_format', 'Your last lookup call could not be read: its arguments were not one JSON object, '
+                                      'so nothing was looked up. Send it again as a single JSON object with the fields '
+                                      'the tool definition lists, or answer from what you have.'),)
     if draft.finish == 'step_limit':
         return (Problem('step_limit', 'You asked for another lookup on the last step. Answer now from the results you '
                                       'already have and say what they do not cover.'),)

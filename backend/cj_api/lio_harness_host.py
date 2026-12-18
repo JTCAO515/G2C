@@ -45,12 +45,13 @@ from .lio_harness.switch import trip_edit_enabled
 from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import currency_enabled, effort_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
 
+_UNUSABLE_FINISH = {'length': 'length', 'empty': 'stop', 'arguments': 'bad_arguments'}
 _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
 
@@ -327,6 +328,12 @@ class WorkerModel:
         filtered = getattr(provider, 'content_filtered', None)
         # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
         # every call of the turn has them and the turn's own trace never holds them.
+        if run.model_calls and run.memory:
+            # The previous answer does not authorize sending the same data again.
+            from cj_message.lio_plan_memory import allowed
+            if not allowed(run.worker, run.binding):
+                from cj_run.core import Denied
+                raise Denied('memory permission changed before follow-up')
         messages = [dict(message) for message in (*run.memory, *request.messages)]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
         if run.refs:
@@ -343,7 +350,8 @@ class WorkerModel:
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
-            harness_place_labels=True, **({'harness_trip_edit': True} if self.trip_edit else {}), **named))
+            harness_place_labels=True, reask_settled=empty_reask_enabled(),
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **named))
         text, called = [], False
         try:
             with closing(chunks):
@@ -354,6 +362,8 @@ class WorkerModel:
                         text.append(chunk)
         except provider.ProviderUnknown as error:
             if filtered is None or filtered(error) is not True:
+                # Unknown includes a failed receipt write, a failed settlement or an incomplete wire.
+                # A parser tag on the exception cannot authorize another operation.
                 raise
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
@@ -365,6 +375,12 @@ class WorkerModel:
         prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
         usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
                       cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
+        # Exhausting the registered stream includes Meter.settle and the completion guard.
+        # Never inspect this marker on the exception path, even if provider metadata exists.
+        kind = native_reply.get('unusable')
+        if kind is not None:
+            _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
+            return ModelTurn(finish=_UNUSABLE_FINISH[kind], usage=usage)
         if not called:
             return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']
@@ -534,7 +550,21 @@ def answer_memory(worker, binding, text):
     from cj_agent.worker import _NEVER_SWALLOWED
     from cj_message.lio_plan_memory import _count, _is_memory
     try:
-        given = tuple(message for message in worker._memory_messages(binding, text, answer=True) if _is_memory(message))
+        from cj_message.lio_plan_memory import allowed, guard_enabled, status_enabled
+        # Without a guard there is no authorization decision attached to the returned list.
+        if not guard_enabled() and not allowed(worker, binding):
+            return (), 'withheld'
+        messages = worker._memory_messages(binding, text, answer=True)
+        status = worker.lio_memory_status
+        if status == 'not_granted':
+            return (), 'not_granted'
+        if status == 'empty':
+            return (), 'empty'
+        if status == 'unavailable' or (status is None and guard_enabled() and
+                                       (status_enabled() or not allowed(worker, binding))):
+            return (), 'withheld'
+        # RuntimeRun.messages always puts the traveler's own instruction last.
+        given = tuple(message for message in messages[:-1] if _is_memory(message))
     except _NEVER_SWALLOWED:
         raise
     except Exception as error:
@@ -544,11 +574,6 @@ def answer_memory(worker, binding, text):
     if _count(given):
         return given, 'given'
     given = ()  # a message with no item in it says nothing the task note does not, so none is sent
-    status = getattr(worker, 'lio_memory_status', None)
-    if status == 'not_granted':
-        return given, 'not_granted'
-    if status == 'empty':
-        return given, 'empty'
     if status is None and getattr(captured, 'memory_unavailable', False) is False:
         try:
             items = json.loads(captured.payload.decode('utf-8'))['items']
@@ -814,6 +839,8 @@ class HarnessDispatch:
             # #3089 step 1: the worker already wrote these reviewed lines first (CJ_LIO_SAFETY_FIRST); not twice.
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
+        if run.model_calls:
+            self._record_save_proof(run, original.locale)
         self._record_given(run)
         self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
@@ -878,6 +905,32 @@ class HarnessDispatch:
             raise
         except Exception as error:
             _audit.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
+
+    def _record_save_proof(self, run, locale):
+        """#2626 Part 2, as the old answer path writes it (worker.py): which "X is saved" sentences of the finished answer
+        no saved item this RUN was given supports, as positions in the RUN's whole text. Nothing until that part
+        (#3362, cj_message.lio_memory_save_proof) is on main, and nothing while its switch is off."""
+        from cj_agent.worker import _NEVER_SWALLOWED
+        worker = run.worker
+        text = getattr(run.state, 'text', '')
+        if locale is None or not text.strip() or getattr(worker, 'memory_run', None) is None:
+            return
+        try:
+            try:
+                from cj_message.lio_memory_save_proof import saved_texts, unproved_effect
+            except ModuleNotFoundError as absent:
+                if absent.name != 'cj_message.lio_memory_save_proof':
+                    raise
+                return
+            status = worker.lio_memory_status
+            texts = saved_texts(run.memory) if status in ('saved', 'empty') else None
+            record = unproved_effect(text, status, texts)
+            if record is not None:
+                run.event('effect_committed', record)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            _audit.info('LIO_MEMORY_SAVE_PROOF_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
     def _record_given(self, run):
         """P-3 follow-up (#2643): which earlier originals and replies this answer's models were handed, written with

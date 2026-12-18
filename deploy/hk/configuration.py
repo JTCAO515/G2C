@@ -183,10 +183,11 @@ LIO_SWITCHES=frozenset({
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
-    # and no key there begins with CJ_LIO_HARNESS.
+    # and no key there begins with CJ_LIO_HARNESS. #2655 adds CJ_LIO_EMPTY_REASK (worker; only '0'/'1'), not counted
+    # then: its read-only check in the Hong Kong env files is on the next release's pre-release list (coordinator 12-18).
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
     'CJ_LIO_INTAKE_TURNS',  # #2654: the planning intake sees which earlier messages were answered; worker.env, '0'/'1'.
-    'CJ_LIO_HARNESS_EFFORT',
+    'CJ_LIO_HARNESS_EFFORT','CJ_LIO_EMPTY_REASK',
     # #2644 P4-e: the JOURNEY@1 App routes (/v1/journey…; API reads it; only 'off' or 'on', anything else is off).
     # Registered only: absent stays off. Hong Kong must have #2789 merged before it is turned on.
     'CJ_JOURNEY',
