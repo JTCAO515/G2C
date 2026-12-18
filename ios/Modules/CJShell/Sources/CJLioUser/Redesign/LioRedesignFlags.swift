@@ -30,6 +30,8 @@ public struct LioRedesignFlags: Sendable {
         case todayMap = "G2CRDTodayMapEnabled"
         /// Illustrated Metro city cards (one picture per city id). Off by default; the line drawing stays.
         case metroTiles = "G2CRDMetroTilesEnabled"
+        /// JT 2026-12-18 (#3432): the new chat home without its Eat/Go/See/Stay row. Off by default.
+        case noHomePills = "G2CRDNoHomePillsEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])
@@ -43,4 +45,10 @@ public struct LioRedesignFlags: Sendable {
     public subscript(flag: Flag) -> Bool {
         enabled.contains(flag)
     }
+}
+
+extension LioRedesignFlags {
+    /// Whether the new chat home shows its Eat/Go/See/Stay row (#2328). `noHomePills` removes the row and its space;
+    /// the lion then keeps its default pose, because only that row changes it.
+    var showsChatHomeShortcuts: Bool { !self[.noHomePills] }
 }
