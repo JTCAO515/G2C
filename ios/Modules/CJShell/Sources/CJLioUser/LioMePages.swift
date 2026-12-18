@@ -151,6 +151,7 @@ private struct LioMeRowLabel: View {
 
 /// One profile and memory card, followed by Invitation when sharing is available.
 struct LioMeHomePage: View {
+    let avatar: LioMeAvatarModel
     let language: LioLanguage
     let pages: LioMePages
     let memoryPage: AnyView?
@@ -327,15 +328,26 @@ struct LioMeHomePage: View {
         .accessibilityIdentifier("lio.me.name")
     }
 
-    // MARK: - What Lio Knows about you
+    private var avatarButton: some View {
+        LioMeAvatarSlot(language: language, model: avatar, size: 44) { EmptyView() }
+            .disabled(editingDisabled)
+    }
+
+    // MARK: - What Lio knows about you
 
     /// One card (#3375): what the traveller filled in, then what Lio remembers.
     private var understanding: some View {
         let state = memoryState
         let stored = profile.profile
         let items = LioMeUnderstanding.card(profile: stored, memory: state, language: language)
+        let hasName = items.contains { item in
+            guard case .row(let row) = item else { return false }
+            return row.field == .name
+        }
         return Section {
             titleRow(memoryUpdate.label(profile: stored?.updatedAt, owner: memoryUpdateOwner, language: language))
+            if avatar.available && !hasName { avatarButton }
+            if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
             ForEach(items) { item in cardItem(item, shown: stored) }
             memoryDetails
             memoryControls
@@ -453,7 +465,7 @@ struct LioMeHomePage: View {
 
     private func titleText(_ updated: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            LioMeBilingual(language, "What Lio Knows about you", "Lio 对你的了解",
+            LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
                            font: LioTheme.display(.headline).weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.me.understanding.title")
@@ -470,6 +482,7 @@ struct LioMeHomePage: View {
 
     private func rowView(_ row: LioUnderstandingRow, shown: LioMeProfile?) -> some View {
         HStack(spacing: LioTheme.Spacing.xs) {
+            if row.field == .name, avatar.available { avatarButton }
             if row.field == .name, !typeSize.isAccessibilitySize, profile.editable,
                let name = shown?.preferredName.flatMap(LioMeUnderstanding.validName) {
                 renameButton(name)

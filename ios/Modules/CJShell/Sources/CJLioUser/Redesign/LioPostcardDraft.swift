@@ -24,16 +24,17 @@ import SwiftUI
     }
 }
 
-enum PostcardStamp: String, CaseIterable {
-    case beijing, shanghai, hangzhou, lio
-    func name(_ lang: LioLanguage) -> String {
-        switch self {
-        case .beijing: lang.text("Beijing", "北京")
-        case .shanghai: lang.text("Shanghai", "上海")
-        case .hangzhou: lang.text("Hangzhou", "杭州")
-        case .lio: "Lio"
-        }
-    }
+/// A stamp is Lio or one of the Metro cities; a city's stamp is made from its Metro picture.
+struct PostcardStamp: Hashable, Identifiable {
+    let id: String
+    static let lio = PostcardStamp(id: "lio")
+    static let beijing = PostcardStamp(id: "beijing")
+    static let allCases: [PostcardStamp] = [lio] + LioMetroCity.allCases.map { PostcardStamp(id: $0.id) }
+
+    var city: LioMetroCity? { LioMetroCity.named(id) }
+
+    func name(_ lang: LioLanguage) -> String { city?.name(in: lang) ?? "Lio" }
+    func label(_ lang: LioLanguage) -> String { city.map { lang == .english ? $0.nameZH : $0.nameEN } ?? "醒狮" }
 }
 
 enum PostcardProblem: Error {

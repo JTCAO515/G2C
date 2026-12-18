@@ -131,10 +131,16 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
             sources.append(dict(title=title,url=url,observed_at=None))
     # Failed streams can leave provisional text in the original RUN. Keep
     # those bytes for diagnosis without returning them as a terminal answer.
-    spoken = state.text if state is not None else ''
-    if unproved_saves is not None and status != 'failed':
-        spoken = without_unproved(spoken, unproved_saves, locale == 'zh', question=item.text)
-    answer = display_answer(spoken, locale) if state is not None and status != 'failed' else ''
+    # A pronoun could refer to the itinerary even if this poll did not ask for the receipt.
+    answer = ''
+    if state is not None and status != 'failed':
+        trip_evidence = trip is not None or receipt is not None or any(
+            e in (BOUND_EFFECT, EDIT_BOUND_EFFECT) or e.startswith(RECEIPT_EFFECT) for e in state.effects)
+        # The save-proof verdict numbers the RUN's own sentences, so it applies to the original text first.
+        spoken = state.text
+        if unproved_saves is not None:
+            spoken = without_unproved(spoken, unproved_saves, locale == 'zh', question=item.text)
+        answer = display_answer(spoken, locale, question=item.text, trip_evidence=trip_evidence)
     if identity and status == 'completed' and answer is not None:
         introduction = self_description(item.text, locale)
         if introduction is not None:

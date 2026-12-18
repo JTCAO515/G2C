@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "request_id", "memory_updated_at"],
+  "properties": {
+    "version": {"const": "ME-MEMORY-UPDATES.1"},
+    "request_id": {"type": "string", "format": "uuid"},
+    "memory_updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}\\+00:00$"
+    }
+  }
+}

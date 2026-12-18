@@ -19,6 +19,11 @@ struct LioMeView: View {
     let memory: AnyView?
     let pages: LioMePages?
     @State private var showingMemory = false
+    @Environment(LioMeAvatarModel.self) private var setupAvatar: LioMeAvatarModel?
+    @State private var localAvatar = LioMeAvatarModel()
+    private var avatar: LioMeAvatarModel { setupAvatar ?? localAvatar }
+    @Environment(\.lioAvatarClient) private var avatarClient
+    @Environment(\.lioMeSession) private var session
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
     @State private var copiedProblemNotes = false
@@ -28,19 +33,28 @@ struct LioMeView: View {
     @Environment(\.lioConsent) private var consent
 
     var body: some View {
-        if let pages = LioMePages.rebuilt(pages, language: language) {
-            LioMeHomePage(language: language, pages: pages, memoryPage: memory)
-        } else {
-            current
+        Group {
+            if let pages = LioMePages.rebuilt(pages, language: language) {
+                LioMeHomePage(avatar: avatar, language: language, pages: pages, memoryPage: memory)
+            } else {
+                current
+            }
+        }
+        .task(id: session?.available == false ? nil : avatarClient?.sessionID) {
+            guard session?.available != false else { return }
+            await avatar.load(avatarClient)
         }
     }
 
     private var current: some View {
         NavigationStack {
             List {
-                Section { header }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                Section {
+                    header
+                    if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
                 Section {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
@@ -192,12 +206,14 @@ struct LioMeView: View {
 
     private var header: some View {
         HStack(spacing: LioTheme.Spacing.sm) {
-            Text("G")
-                .font(LioTheme.display(.title).weight(.bold))
-                .foregroundStyle(LioTheme.onVermilion)
-                .frame(width: 60, height: 60)
-                .background(LioTheme.vermilion, in: Circle())
-                .accessibilityHidden(true)
+            LioMeAvatarSlot(language: language, model: avatar) {
+                Text("G")
+                    .font(LioTheme.display(.title).weight(.bold))
+                    .foregroundStyle(LioTheme.onVermilion)
+                    .frame(width: 60, height: 60)
+                    .background(LioTheme.vermilion, in: Circle())
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 Text(language.text("Traveller", "旅行者")).font(LioTheme.display(.title2).weight(.semibold))
                 Text(language.text("Internal tester", "内部测试账号"))

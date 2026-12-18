@@ -61,6 +61,7 @@ struct DemoBetaRootView: View {
                     }
                     Button(shell.language.text("Sign out", "退出登录"), action: signOut)
                 }
+                .lioAvatar(trip.lioAvatar)
                 // #2672: the rebuilt Me page arranges these same rows; it shows behind G2CMeUnderstandingEnabled.
                 .lioMePages(memory: trip.typedMemory?.host, language: shell.language,
                             deletion: AnyView(LioAccountDeletion(shell: shell, root: root)), signOut: signOut,
@@ -86,7 +87,7 @@ struct DemoBetaRootView: View {
                         return root.trip === trip
                     })))
                 .id(root.lioPresentationID)
-                .lioProfileSetup(client: trip.lioProfileSetup, ready: sessionReady,
+                .lioProfileSetup(client: trip.lioProfileSetup, avatar: trip.lioAvatar, ready: sessionReady,
                                  presenting: $showsProfileSetup, signOut: signOut,
                                  accountDeletion: { AnyView(LioAccountDeletion(shell: shell, root: root)) })
                 .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,

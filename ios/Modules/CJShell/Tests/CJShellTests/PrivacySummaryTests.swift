@@ -110,7 +110,7 @@ struct PrivacySummaryTests {
                             shown.filter { $0.id != "choices" }.map(\.text))
                     let choices = try #require(shown.first { $0.id == "choices" }?.text)
                     let account = language.text("Ask Lio → Settings → Account", "「问 Lio」→「设置」→「账号」")
-                    let memory = rebuilt ? language.text("Me → What Lio Knows about you", "「我的」→「Lio 对你的了解」")
+                    let memory = rebuilt ? language.text("Me → What Lio knows about you", "「我的」→「Lio 对你的了解」")
                                          : language.text("Me → My memory", "「我的」→「我的记忆」")
                     #expect(choices.contains(account) == accountAvailable)
                     #expect(choices.contains(memory) == memoryAvailable)
