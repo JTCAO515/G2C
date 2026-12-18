@@ -650,6 +650,22 @@ def _missing_duration(text,city):
     return None
 
 
+def _one_day_quote(text,city):
+    """The words that state a one-day plan with no number in them (「a full day」「一整天」, #3325), or None. The WHOLE message
+    must be that request for this city: anything before, between or after it leaves the length missing."""
+    if type(city)is not str or not known_city_term(city):return None
+    where=re.escape(city)
+    match=re.fullmatch(
+        r'(?:(?:can|could|would) you\s+|please\s+)?(?:help (?:me|us) (?:to )?)?(?:plan|make|create|build|organize|put together)\s+'
+        r'(?:(?:me|us)\s+)?(?P<en>(?:a|one)\s+(?:(?:full|whole|single)\s+)?day)\s+(?:in|trip\s+to)\s+'+where+
+        r'(?:\s+for\s+(?:me|us))?(?:,?\s*please)?\s*[.!?]*'
+        r'|(?:请|麻烦)?\s*(?:(?:帮|给|为)(?:我们|我)\s*)?(?:规划|安排|设计|做)\s*(?:一下\s*)?'
+        r'(?:'+where+r'\s*(?:的\s*)?(?P<zh_after>一整天|整整一天)|(?P<zh_before>一整天|整整一天)\s*(?:的\s*)?'+where+r')'
+        r'\s*(?:(?:的\s*)?(?:行程|路线))?[。.!！?？]*',text.strip(),re.I)
+    if match is None:return None
+    return match['en']or match['zh_after']or match['zh_before']
+
+
 def _restore_duration_source(value,turns):
     """Only the latest traveler message may supply the missing fact or source."""
     if not turns:return 0
@@ -664,8 +680,10 @@ def _restore_duration_source(value,turns):
         if ('duration_days'not in value or value.get('intent')!='plan' or value.get('publication_hold')is not None
                 or value.get('planning_request_index')!=index or type(city)is not dict or city.get('source_index')!=index):return 0
         days=_missing_duration(text,query)
+    one_day=_one_day_quote(text,query)if days is None or days==1 else None
+    if one_day is not None:days=1
     if type(days)is not int:return 0
-    quote=_duration_quote(text,days,query)
+    quote=one_day if one_day is not None else _duration_quote(text,days,query)
     if quote is None:return 0
     if value['duration_days']is None:value['duration_days']=days
     refs.append(dict(field='duration_days',source_index=index,quote=quote))

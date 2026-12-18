@@ -8,6 +8,7 @@ are shown only when they are one short question back to the traveler and nothing
 from .intents import EDIT_TRIP, TRIP_EDIT
 
 # What edit_trip tells the model (lio_harness_trip.edit_trip), and what `settle` reads back.
+EDIT_TARGET = 'trip:edit'
 PROPOSED = '已生成修改建议，等旅客在 App 里确认；还没有改行程，不能说已经改好。'
 ACCEPTED = '这次的修改建议旅客已经在 App 里确认过。不要再提交一次。'
 UNKNOWN = '提交结果未知，不要重发，也不要说已经改好。'

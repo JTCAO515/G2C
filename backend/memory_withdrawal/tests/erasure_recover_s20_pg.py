@@ -90,6 +90,8 @@ def exercise(root, path):
 
     code, value = base.recover(w, base.execute(whitelist))
     assert (code, value['result']) == (0, tool.RESULT_DONE), value
+    base.assert_counted({e['label']: e for e in value['operations']}, planned)
+    assert len(value['operations']) == 5
     rows_after = base.operations(w)
     assert {(r[0], r[1]): (sha256(bytes(r[3])).hexdigest(), r[4]) for r in rows_after} == before_ops
     for subject, operation_id, plan, *_ in rows_after:

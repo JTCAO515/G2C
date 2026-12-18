@@ -46,19 +46,26 @@ class Coordinator:
             subject_digest=self.store.subject_digest,registry_digest=manifest.digest,
             entry_digest=entry.version,target=target,domain_scope=domain_scope,selection=selection)
 
-    def advance(self,request:HookRequest):
+    def _checked_hook(self,request):
+        # Check the subject before query(): drift audit may latch an unfinished operation.
+        if request.subject_digest!=self.store.subject_digest:
+            raise Denied('operation unavailable')
         if self.query(request.operation_id)['status']=='blocked' or request.target not in self.hooks:
             raise Denied('cleanup hook unavailable')
+        return self.hooks[request.target]
+
+    def advance(self,request:HookRequest):
+        hook=self._checked_hook(request)
         if self.store.intent(request):
             # Intent COMMIT has completed. A repeat advance never redispatches.
             if self.before_execute is not None:self.before_execute(request)
-            result=self.hooks[request.target].execute(request)
+            result=hook.execute(request)
             self.store.receipt(request,result)
         return self.query(request.operation_id)
 
     def reconcile(self,request:HookRequest):
-        if self.query(request.operation_id)['status']=='blocked' or request.target not in self.hooks:
-            raise Denied('cleanup hook unavailable')
-        result=self.hooks[request.target].reconcile(request)
+        hook=self._checked_hook(request)
+        self.store.require_reconciliation(request)
+        result=hook.reconcile(request)
         self.store.receipt(request,result)
         return self.query(request.operation_id)

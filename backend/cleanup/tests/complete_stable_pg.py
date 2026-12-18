@@ -14,10 +14,10 @@ from pathlib import Path
 
 import psycopg
 
-from cj_cleanup.core import Denied, digest, encode
+from cj_cleanup.core import Conflict, Denied, digest, encode
 from cj_cleanup.coordinator import Coordinator
 from cj_cleanup.hooks import Selection, make_receipt
-from cj_cleanup.postgres import CommitUnknown
+from cj_cleanup.postgres import CommitUnknown, Unavailable
 from cj_cleanup.registry import freeze
 from cj_cleanup.store import Store
 
@@ -41,7 +41,7 @@ def main():
     added = json.loads(raw); added['stores'][0]['objects'].append(dict(id='later', cleanup_hook='UNIMPLEMENTED'))
     drifts = (freeze(encode(described), INVENTORY), freeze(encode(added), INVENTORY), freeze(raw + b'\n', INVENTORY))
     plan = {t: {'domain_scope': 'owner', 'selection': {'kind': 'account'}} for t in INVENTORY}
-    outcomes, calls = {}, []
+    outcomes, calls, reconciled = {}, [], []
 
     class Hook:
         def execute(self, request):
@@ -49,6 +49,7 @@ def main():
             return make_receipt(request, outcomes.get((request.operation_id, request.target), 'confirmed'))
 
         def reconcile(self, request):
+            reconciled.append(request.target)
             return make_receipt(request, outcomes.get((request.operation_id, request.target), 'confirmed'))
 
     hooks = {t: Hook() for t in INVENTORY}
@@ -134,6 +135,47 @@ def main():
             raise AssertionError('unfinished drifted operation dispatched')
         assert len(calls) == dispatched
     print('PASS unfinished operations (no steps, partial, UNKNOWN, FAILED) still latch blocked under drift, stay latched when changed back, never dispatch')
+
+    # No callback or drift latch for a foreign request, even with the same operation ID.
+    other = Store(connect, digest(b'synthetic other'), lambda stage: None)
+    same.create('retry', digest(b'retry'), 'account', plan)
+    host(original, other).create('retry', digest(b'retry'), 'account', plan)
+    original_request = request('retry', FIRST)
+    outcomes['retry', FIRST] = 'unknown'
+    assert same.advance(original_request)['status'] == 'unknown'
+    dispatched = len(calls)
+    assert same.advance(original_request)['status'] == 'unknown' and len(calls) == dispatched
+    assert same.reconcile(original_request)['status'] == 'unknown' and reconciled == [FIRST]
+    for action in (host(drifts[1], other).advance, host(drifts[1], other).reconcile, host(original, other).reconcile):
+        try:
+            action(original_request)
+        except Denied:
+            pass
+        else:
+            raise AssertionError('foreign request accepted')
+        assert other.query('retry')['status'] == 'in_progress'
+    for invalid in (request('retry', SECOND), same.request('retry', FIRST, 'other', Selection('account'))):
+        try:
+            same.reconcile(invalid)
+        except Conflict:
+            pass
+        else:
+            raise AssertionError('missing or different original intent accepted')
+    assert reconciled == [FIRST] and len(calls) == dispatched
+
+    # Model an incomplete restore: a frozen account target disappeared along with its step.
+    same.create('short', digest(b'short'), 'account', plan)
+    assert same.advance(request('short', FIRST))['status'] == 'in_progress'
+    with psycopg.connect(**config) as conn:
+        assert conn.execute('UPDATE cj_cleanup_operation SET targets=%s::jsonb WHERE subject_digest=%s AND operation_id=%s',
+                            (json.dumps([FIRST]), subject, 'short')).rowcount == 1
+    try:
+        host(drifts[1]).query('short')
+    except Unavailable:
+        pass
+    else:
+        raise AssertionError('truncated frozen account inventory accepted')
+    print('PASS foreign retry isolation, original intent required before reconcile, truncated account inventory denied')
 
     # 4a. Race, driven in two steps: the read sees in_progress, the last
     # confirmation commits, then the audit runs and must not latch.

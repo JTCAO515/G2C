@@ -1,0 +1,220 @@
+{
+ "source": "VariFlight MCP getFlightStatus, recorded on the production account (#2850)",
+ "removed": [
+  "linkUrl (carries supplier token and acToken)",
+  "result.content (text copy of structuredContent)",
+  "9 other flights of the same run"
+ ],
+ "records": [
+  {
+   "flight": "CA1501",
+   "date": "2026-12-16",
+   "queried_utc": "2026-12-16T17:03:03.195707+00:00",
+   "result": {
+    "isError": false,
+    "structuredContent": {
+     "items": [
+      {
+       "AvgDelay": "16分钟",
+       "BaggageID": "22",
+       "BoardGate": "C35",
+       "BoardState": "",
+       "CheckDoor": "8、12号门",
+       "CheckinTable": "J,K",
+       "FlightArr": "上海",
+       "FlightArrAirport": "上海虹桥",
+       "FlightArrTerminal": "T2",
+       "FlightArrcode": "SHA",
+       "FlightArrtimeDate": "2026-12-16 10:17:39",
+       "FlightArrtimeEstDate": "2026-12-16 10:19:49",
+       "FlightArrtimePlanDate": "2026-12-16 11:00:00",
+       "FlightCompany": "中国国际航空",
+       "FlightDep": "北京",
+       "FlightDepAirport": "北京首都",
+       "FlightDepTerminal": "T3",
+       "FlightDepcode": "PEK",
+       "FlightDeptimeDate": "2026-12-16 08:33:49",
+       "FlightDeptimeEstDate": "2026-12-16 08:33:49",
+       "FlightDeptimePlanDate": "2026-12-16 08:25:00",
+       "FlightNo": "CA1501",
+       "FlightState": "到达",
+       "FlightStatusCode": 2,
+       "FlightYear": "10.1",
+       "aircraftNumber": "B7899",
+       "aircraftType": "波音",
+       "airlinesCode": "CA",
+       "arrLat": 31.19779,
+       "arrLon": 121.33347,
+       "cancelRate": "7%",
+       "depLat": 40.078537,
+       "depLon": 116.5871,
+       "distance": 1178,
+       "dst_timezone": 28800,
+       "fcategory": 0,
+       "flightDesc": "",
+       "flightPic": "",
+       "food": "--",
+       "generic": "B789",
+       "minPriceInfoList": [],
+       "miniAirplaneModels": "787-9",
+       "ontimeRate": "77%",
+       "org_timezone": 28800,
+       "reachExit": "国内出口",
+       "routeTime": "10-20分钟",
+       "shareFlight": "",
+       "size": "宽体机",
+       "stopAndForceLanding": [],
+       "uuid": "",
+       "wifi": "无"
+      }
+     ],
+     "kind": "collection"
+    }
+   }
+  },
+  {
+   "flight": "MU5103",
+   "date": "2026-12-16",
+   "queried_utc": "2026-12-16T17:03:05.544445+00:00",
+   "result": {
+    "isError": false,
+    "structuredContent": {
+     "items": [
+      {
+       "AvgDelay": "23分钟",
+       "BaggageID": "12",
+       "BoardGate": "60",
+       "BoardState": "",
+       "CheckDoor": "6、7号门",
+       "CheckinTable": "C03-D07",
+       "FlightArr": "北京",
+       "FlightArrAirport": "北京首都",
+       "FlightArrTerminal": "T2",
+       "FlightArrcode": "PEK",
+       "FlightArrtimeDate": "2026-12-16 11:32:00",
+       "FlightArrtimeEstDate": "2026-12-16 11:44:49",
+       "FlightArrtimePlanDate": "2026-12-16 11:15:00",
+       "FlightCompany": "东方航空",
+       "FlightDep": "上海",
+       "FlightDepAirport": "上海虹桥",
+       "FlightDepTerminal": "T2",
+       "FlightDepcode": "SHA",
+       "FlightDeptimeDate": "2026-12-16 09:51:49",
+       "FlightDeptimeEstDate": "2026-12-16 09:51:49",
+       "FlightDeptimePlanDate": "2026-12-16 09:00:00",
+       "FlightNo": "MU5103",
+       "FlightState": "到达",
+       "FlightStatusCode": 2,
+       "FlightYear": "18.3",
+       "aircraftNumber": "B6506",
+       "aircraftType": "空客",
+       "airlinesCode": "MU",
+       "arrLat": 40.078537,
+       "arrLon": 116.5871,
+       "cancelRate": "3%",
+       "depLat": 31.19779,
+       "depLon": 121.33347,
+       "distance": 1178,
+       "dst_timezone": 28800,
+       "fcategory": 0,
+       "flightDesc": "",
+       "flightPic": "",
+       "food": "--",
+       "generic": "A333",
+       "minPriceInfoList": [],
+       "miniAirplaneModels": "A330-343",
+       "ontimeRate": "40%",
+       "org_timezone": 28800,
+       "reachExit": "",
+       "routeTime": "5-10分钟",
+       "shareFlight": "",
+       "size": "宽体机",
+       "stopAndForceLanding": [],
+       "uuid": "",
+       "wifi": "有"
+      }
+     ],
+     "kind": "collection"
+    }
+   }
+  },
+  {
+   "flight": "CA1831",
+   "date": "2026-12-16",
+   "queried_utc": "2026-12-16T17:03:08.463708+00:00",
+   "result": {
+    "isError": false,
+    "structuredContent": {
+     "items": [
+      {
+       "AvgDelay": "13分钟",
+       "BaggageID": "",
+       "BoardGate": "",
+       "BoardState": "",
+       "CheckDoor": "8、12号门",
+       "CheckinTable": "J,K",
+       "FlightArr": "厦门",
+       "FlightArrAirport": "厦门高崎",
+       "FlightArrTerminal": "T4",
+       "FlightArrcode": "XMN",
+       "FlightArrtimeDate": "",
+       "FlightArrtimeEstDate": "",
+       "FlightArrtimePlanDate": "2026-12-16 09:40:00",
+       "FlightCompany": "中国国际航空",
+       "FlightDep": "北京",
+       "FlightDepAirport": "北京首都",
+       "FlightDepTerminal": "T3",
+       "FlightDepcode": "PEK",
+       "FlightDeptimeDate": "",
+       "FlightDeptimeEstDate": "",
+       "FlightDeptimePlanDate": "2026-12-16 06:45:00",
+       "FlightNo": "CA1831",
+       "FlightState": "提前取消",
+       "FlightStatusCode": 73,
+       "FlightYear": "",
+       "aircraftNumber": "",
+       "aircraftType": "",
+       "airlinesCode": "CA",
+       "arrLat": 24.543064,
+       "arrLon": 118.13418,
+       "cancelRate": "75%",
+       "depLat": 40.078537,
+       "depLon": 116.5871,
+       "distance": 1774,
+       "dst_timezone": 28800,
+       "fcategory": 0,
+       "flightDesc": "",
+       "flightPic": "",
+       "food": "--",
+       "generic": "JET",
+       "minPriceInfoList": [],
+       "miniAirplaneModels": "919",
+       "ontimeRate": "20%",
+       "org_timezone": 28800,
+       "reachExit": "",
+       "routeTime": "",
+       "shareFlight": "",
+       "size": "",
+       "stopAndForceLanding": [],
+       "uuid": "",
+       "wifi": "无"
+      }
+     ],
+     "kind": "collection"
+    }
+   }
+  },
+  {
+   "flight": "CA9998",
+   "date": "2026-12-16",
+   "queried_utc": "2026-12-16T17:03:11.096902+00:00",
+   "result": {
+    "isError": false,
+    "structuredContent": {
+     "items": [],
+     "kind": "collection"
+    }
+   }
+  }
+ ]
+}

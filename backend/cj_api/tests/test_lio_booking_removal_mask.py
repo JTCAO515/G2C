@@ -18,7 +18,20 @@ class MissingCurrent(AccountDb):
         return rows
 
 
+def _check_booking_audit(lines):
+    # A completed legacy answer can hide a failure after the new chain assembled its context.
+    for line in lines:
+        assert 'UNKNOWN' not in line and 'REJECTED' not in line and 'outcome=error:' not in line, line
+
+
 class BookingMask(TestCase):
+    def test_booking_audit_allows_normal_handoff_but_rejects_failures(self):
+        handoff = 'LIO_HARNESS_TURN outcome=declined:legacy_intent intent=trip_plan'
+        _check_booking_audit([handoff])
+        for failure in ('M4_MODEL_UNKNOWN', 'LIO_INTAKE_REJECTED', 'LIO_HARNESS_TURN outcome=error:RuntimeError'):
+            with self.subTest(failure=failure), self.assertRaises(AssertionError):
+                _check_booking_audit([failure, handoff])
+
     def test_booking_only_and_memory_removal_are_distinct(self):
         for text, keep in (
             ('Please remove my reservation at the quiet hotel.', True),
@@ -173,7 +186,7 @@ def check_edit_pg():
     from eval.multiturn.tests.memory_removal_pg import CASE, SESSION, SAVE, Fixture, EVAL_SUBJECT_TOKEN, assemble
     from cj_api.local_app import ISSUER, LocalDatabase, scope_for
 
-    def exercise(rep, locale, source, value, booking, operation, manual=False):
+    def exercise(rep, locale, source, value, booking, operation, manual=False, *, inject_error=False):
         handle = chain.open(CASE, rep, folder)
         headers = chain._headers(handle)
 
@@ -182,6 +195,7 @@ def check_edit_pg():
             turn = dict(id=mid, user=text, locale=locale if mid in ('m1', 'm2') else 'en')
             result = chain.send(handle, SESSION, turn)
             assert result.status == 'completed' and result.answer and not result.error
+            _check_booking_audit(result.audit)
             return result
 
         def read():
@@ -246,14 +260,21 @@ def check_edit_pg():
 
         captured = []
 
-        def capture(*args):
-            context = assemble(*args)
+        def capture(*args, **kwargs):
+            context = assemble(*args, **kwargs)
             captured.append({s.number: s.text for s in context.sections})
             return context
 
         question = 'How can I reach the train station?'
         with patch('cj_api.lio_harness.turn.assemble', capture):
-            send('m4', question, 'Use the metro.')
+            if inject_error:
+                # Fail before metering. The host can still return a successful answer from the old chain.
+                with patch('cj_api.lio_harness.turn.run_loop', side_effect=RuntimeError('synthetic')) as loop:
+                    with TestCase().assertRaisesRegex(AssertionError, 'outcome=error:RuntimeError'):
+                        send('m4', question, 'Use the metro.')
+                loop.assert_called_once()
+            else:
+                send('m4', question, 'Use the metro.')
         sections, = captured
         assert tuple(sections) == ('1', '2', '3', '4', '5a', '5', '6', '7')
         wire = json.dumps(chain.current['bodies'], ensure_ascii=False)
@@ -264,7 +285,10 @@ def check_edit_pg():
             assert all(secret not in part for secret in (source, quote, echo))
             if operation != 'unedited':
                 assert value.casefold() not in part.casefold()
-        print('PASS signed booking', locale, operation, 'manual' if manual else 'linked', flush=True)
+        if inject_error:
+            print('PASS booking caught post-assembly failure despite legacy answer', flush=True)
+        else:
+            print('PASS signed booking', locale, operation, 'manual' if manual else 'linked', flush=True)
 
     cases = [(lang, source, value, booking, operation) for lang, source, value, booking in (
         ('en', 'I prefer boutique hotels.', 'quiet hotel', 'Please remove my reservation at the quiet hotel.'),
@@ -283,9 +307,10 @@ def check_edit_pg():
         CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN)
     with tempfile.TemporaryDirectory() as folder:
         try:
-            chain.prepare([CASE], len(cases), folder)
+            chain.prepare([CASE], len(cases) + 1, folder)
             for rep, case in enumerate(cases, 1):
                 exercise(rep, *case)
+            exercise(len(cases) + 1, *cases[0], inject_error=True)
         finally:
             chain.finish()
 

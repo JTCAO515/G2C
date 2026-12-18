@@ -137,3 +137,68 @@ class PolicySource(unittest.TestCase):
         reply = answer(draft='')
         self.assertTrue(reply.conservative)
         self.assertEqual(reply.cards, ())
+
+
+def policy_answer(locale='en', today=DAY, *, shows=True, draft=None):
+    """A country's visa-free answer on the entry_policy row; the draft is the code-written answer unless given."""
+    text = '我持法国护照，去中国需要签证吗' if locale == 'zh' else 'I have a French passport. Do I need a visa for China?'
+    request = TurnRequest('run', 'scope', 'message', text, locale, today)
+    if draft is None:
+        draft = entry_reply(text, [], locale, today).text
+    return handle_turn(request, ports([draft] * 4, shows_cards=shows)).reply
+
+
+class PolicyAnswerSource(unittest.TestCase):
+    """#2838: a policy answer carries the four-field source card of the policy it states, or no card at all."""
+
+    def test_the_card_is_the_cited_policy_s_first_reviewed_source(self):
+        rules = load_rules()
+        policy = next(row for row in rules['policies'] if row['id'] == 'unilateral-visa-free-2026')
+        row_ = policy['sources'][0]
+        for locale, mark in (('zh', '：'), ('en', ': ')):
+            publisher, _, title = row_['publisher'][locale].partition(mark)
+            if len(title) > 80:
+                title = title.rsplit(' (', 1)[0]
+            with self.subTest(locale=locale):
+                reply = policy_answer(locale)
+                self.assertFalse(reply.conservative)
+                expected = dict(kind='source', url=row_['url'], title=title, publisher=publisher,
+                                published_on=row_['published'], observed_at=policy['checked_at'])
+                with patch.dict('os.environ', CJ_LIO_ANSWER_RICH='on'):
+                    self.assertEqual(row('rich2', cards.effect(reply.cards), text=reply.text)['rich']['show'],
+                                     dict(version='cards.1', cards=[expected]))
+                old = policy_answer(locale, shows=False)
+                self.assertEqual((old.text, old.sources, old.cards), (reply.text, reply.sources, ()))
+
+    def test_any_of_the_four_fields_missing_means_no_card_and_the_same_text(self):
+        def drop_published(policy): del policy['sources'][0]['published']
+        def future_published(policy): policy['sources'][0]['published'] = '2099-01-01'
+        def no_title(policy): policy['sources'][0]['publisher'] = dict(zh='外交部', en='Ministry of Foreign Affairs')
+        def no_publisher(policy): policy['sources'][0]['publisher'] = dict(zh='：只有标题', en=': only a title')
+        def no_checked(policy): policy['checked_at'] = None
+        def future_checked(policy): policy['checked_at'] = '2099-01-01'
+        for change in (drop_published, future_published, no_title, no_publisher, no_checked, future_checked):
+            for locale in ('zh', 'en'):
+                rules = load_rules()
+                change(next(row for row in rules['policies'] if row['id'] == 'unilateral-visa-free-2026'))
+                with self.subTest(change=change.__name__, locale=locale), patch('cj_fact.arrival.load_rules', return_value=rules):
+                    question = '我持法国护照，去中国需要签证吗' if locale == 'zh' else 'I have a French passport. Do I need a visa for China?'
+                    draft = entry_reply(question, [], locale, DAY, rules).text
+                    reply = policy_answer(locale, draft=draft)
+                    self.assertEqual((reply.text, reply.cards), (draft, ()))
+
+    def test_a_rewritten_answer_gets_no_card(self):
+        for locale, draft in (('zh', '法国护照可以免签入境，请以官方为准。'), ('en', 'You can enter visa-free. Please check the official source.')):
+            with self.subTest(locale=locale):
+                self.assertEqual(policy_answer(locale, draft=draft).cards, ())
+
+    def test_past_review_the_answer_cites_only_official_channels_and_has_no_card(self):
+        late = date(2027, 6, 1)
+        reply = policy_answer(today=late)
+        self.assertEqual(reply.cards, ())
+
+    def test_official_only_citations_give_no_card(self):
+        rules = load_rules()
+        fact = entry_fact('x', (Source('entry-official:0', 'NIA', 'https://www.nia.gov.cn/'),), rules, 'en', DAY)
+        self.assertNotIsInstance(fact, type(None))
+        self.assertEqual(with_source('x', (fact,), 'en'), ('x', ()))
