@@ -789,7 +789,7 @@ struct LioRoadbookView: View {
                             Button { taxiPlace = restaurant.taxiPlace } label: {
                                 Image(systemName: "car.fill").frame(width: 44, height: 44)
                             }
-                            .accessibilityLabel(language.text("Taxi to \(restaurant.nameZH)", "打车去\(restaurant.nameZH)"))
+                            .accessibilityLabel(language.text(LioRideFeature.enabledInBuild ? "Ride to \(restaurant.nameZH)" : "Taxi to \(restaurant.nameZH)", "打车去\(restaurant.nameZH)"))
                         }
                         if !readingArchive {
                             Button { driverPlace = restaurant.place } label: {

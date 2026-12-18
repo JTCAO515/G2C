@@ -70,6 +70,10 @@
       "plist": "G2CPlaceDrawersEnabled"
     },
     {
+      "setting": "G2C_RIDE_MAP_ENABLED",
+      "plist": "G2CRideMapEnabled"
+    },
+    {
       "setting": "G2C_TRIP_HOME_ENABLED",
       "plist": "G2CTripHomeEnabled"
     },

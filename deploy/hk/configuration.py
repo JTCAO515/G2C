@@ -187,6 +187,10 @@ LIO_SWITCHES=frozenset({
     # turns it on only after all three: migration 0072, the privacy policy that names these fields, and a shipped App
     # build whose Me page can show and delete them (the consent text on the setup steps promises that).
     'CJ_ME_PROFILE','CJ_ME_PROFILE_MIN_AGE',
+    # #3378: GET/PUT /v4/me/avatar, which preset avatar the account picked (cj_api.me_profile; api only; only 'off'/'on',
+    # anything else is off). Registered only: absent stays off. Hong Kong turns it on only after migration 0075 and the
+    # privacy policy sentence that names the avatar.
+    'CJ_ME_AVATAR',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.
     'CJ_LIO_HARNESS_SAFETY_PROFILE',
