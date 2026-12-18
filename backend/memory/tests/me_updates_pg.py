@@ -299,6 +299,16 @@ class MeUpdatesPG:
             db.execute("SET LOCAL session_replication_role = replica")
             db.execute('UPDATE public.cj_memory_item SET me_changed_at=NULL WHERE me_changed_at IS NOT NULL')
             db.execute('UPDATE public.cj_memory_scope SET memory_updated_at=NULL WHERE memory_updated_at IS NOT NULL')
+            # A time on either table alone still refuses down, and the refusal changes nothing.
+            for table, column in (('cj_memory_scope', 'memory_updated_at'), ('cj_memory_item', 'me_changed_at')):
+                stamped = db.execute(f'UPDATE public.{table} SET {column}=clock_timestamp() WHERE ctid=(SELECT ctid '
+                                     f'FROM public.{table} LIMIT 1)').rowcount
+                self.assertEqual(stamped, 1)
+                with self.assertRaisesRegex(psycopg.errors.RaiseException, 'memory time history exists'):
+                    with db.transaction():
+                        db.execute(down)
+                self.assertEqual(acl(db), at76)
+                db.execute(f'UPDATE public.{table} SET {column}=NULL')
             db.execute("SET LOCAL session_replication_role = origin")
             db.execute(down)
             at75 = acl(db)
