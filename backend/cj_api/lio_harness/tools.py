@@ -75,7 +75,34 @@ OPTIONAL_TOOLS = (
                                    description='ISO 4217 code to convert into, three capital letters.'))),
 )
 OPTIONAL_NAMES = tuple(tool['function']['name'] for tool in OPTIONAL_TOOLS)
-_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS + OPTIONAL_TOOLS}
+
+# The last three high-level tools of #2735, behind their own switch. They follow the optional tools above, in this order.
+LOOKUP_FACT, ASK_USER, SHOW_CARD = 'lookup_fact', 'ask_user', 'make_show_card'
+F3_TOOLS = (
+    _function(LOOKUP_FACT, 'Get reviewed fact cards on one topic: visa-free entry, transit, the arrival card, attraction '
+              'booking, payment, transport, internet, emergencies, booking with a passport, business. A card says its '
+              'conclusion, conditions, what it does not cover, its sources and the day it was checked. Quote it; never fill '
+              'an unknown from memory. An unknown topic returns the list of topics there are.', dict(
+                  topic=dict(type='string', minLength=1, maxLength=120, description='A topic key, for example '
+                             'entry.arrival_card or attraction.booking. Use a key this tool has listed when unsure.'),
+                  passport_country=dict(type='string', minLength=1, maxLength=120, description='The country that issued the '
+                                        'passport, as the traveler said it. Only for entry topics; never guess it.'),
+                  city=dict(type='string', minLength=1, maxLength=120, description='City name, for topics that are by city.'),
+                  place_name=dict(type='string', minLength=1, maxLength=120, description='Attraction name, for '
+                                  'attraction.booking.')), required=['topic']),
+    _function(ASK_USER, 'Ask the traveler for the one thing you cannot answer without. It looks nothing up and sends '
+              'nothing: it tells you how to put the question. Do not use it for what is already in the conversation.', dict(
+                  missing=dict(type='string', enum=['city', 'dates', 'passport_country', 'place', 'starting_point'],
+                               description='The single missing detail that blocks the answer.'))),
+    _function(SHOW_CARD, 'Put a card under your answer that the traveler can show a taxi or ride-hailing driver: the '
+              'destination name and address in Chinese. The text on the card is copied from a place found in this turn; '
+              'you write none of it. Search the place first.', dict(
+                  provider_id=dict(type='string', minLength=1, maxLength=200,
+                                   description='The label of the destination, copied exactly from a place_search or '
+                                               'place_detail result in this turn.'))),
+)
+F3_NAMES = tuple(tool['function']['name'] for tool in F3_TOOLS)
+_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS + OPTIONAL_TOOLS + F3_TOOLS}
 
 # Four groups of what a traveler needs (#2735). Every tool is in exactly one; a group may be empty until its tools come.
 GROUPS = {
@@ -101,6 +128,9 @@ EXAMPLES = {
     'fact': dict(start_date='2026-12-10', end_date='2026-12-10'),
     'visitor_fact': dict(topic='payment'),
     CURRENCY: dict(amount='100', from_currency='USD', to_currency='CNY'),
+    LOOKUP_FACT: dict(topic='attraction.booking', city='Beijing', place_name='Palace Museum'),
+    ASK_USER: dict(missing='city'),
+    SHOW_CARD: dict(provider_id='Yu Garden (1)'),
 }
 # What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
 _EXAMPLE_NOTES = {
@@ -111,6 +141,9 @@ _EXAMPLE_NOTES = {
     'fact': 'dates are local dates, start not after end',
     'visitor_fact': 'topic is one of payment, passport_booking, transport, internet, emergency',
     CURRENCY: 'amount is a plain decimal string; currencies are three-letter ISO codes, for example USD, EUR, JPY, CNY',
+    LOOKUP_FACT: 'topic is required; passport_country, city and place_name only where the topic needs them',
+    ASK_USER: 'missing is one of city, dates, passport_country, place, starting_point',
+    SHOW_CARD: 'copy the provider_id label from this turn’s place_search result',
 }
 
 
@@ -189,7 +222,45 @@ def _shaped(kind, text):
             and (not point or 1 <= len(fraction) <= 6 and fraction.isascii() and fraction.isdigit()))
 
 
+# What ask_user tells the model: the one question to end the answer with.
+_ASK = {
+    'city': 'which city they are in or going to',
+    'dates': 'which dates they mean',
+    'passport_country': 'which country issued their passport',
+    'place': 'which place they mean, with its name or the street',
+    'starting_point': 'where they are starting from',
+}
+
+
+def ask_user(missing):
+    return ('Nothing was looked up. Answer whatever does not depend on this, then end with exactly one short question, in '
+            'the traveler’s language, asking %s. Ask nothing else and do not guess it.' % _ASK[missing])
+
+
+SHOW_CARD_MADE = ('A card with this place’s Chinese name and address will appear under your answer. In one short sentence '
+                  'tell the traveler to show it to the driver. Do not write the card’s text yourself and do not promise '
+                  'the driver knows the place.')
+SHOW_CARD_UNKNOWN_PLACE = ('No card was made: that label is not a place found in this turn. Search the destination with '
+                           'place_search first and copy its provider_id label; if it cannot be found, say so and give no '
+                           'Chinese address from memory. For the argument format only, see %s.')
+SHOW_CARD_NO_ADDRESS = ('No card was made: this place came back without a usable Chinese name. Say you could not make the '
+                        'driver card and do not write a Chinese address from memory.')
+
+
+def fact_not_answered(detail):
+    return ('lookup_fact gave no card: %s Fix the arguments only if the traveler already told you the value and another '
+            'call is available; otherwise ask them that one thing, or say you have no reviewed card for it. Do not answer '
+            'the point from memory. For the argument format only, see %s.' % (detail, example(LOOKUP_FACT)))
+
+
+FACT_NO_CARD = ('No reviewed card covers this. Say so, point the traveler to the official channel if the result names one, '
+                'and do not state the rule from memory.')
+
+
 def unavailable(name):
+    if name in F3_NAMES:
+        return ('%s is not available right now, so it was not run. Answer from what you have and say what you could not '
+                'confirm. Do not call it again.' % name)
     return ('%s is not available right now, so it was not run. Answer without it: say you cannot look up the rate here and '
             'suggest a bank or payment app for the current rate. Do not estimate a rate from memory and do not call it '
             'again.' % name)
@@ -249,6 +320,11 @@ def parse(call):
     reads instead, which names the problem and shows a correct call. A name not in NAMES is the loop's to answer."""
     if call.name not in _SCHEMA:
         raise KeyError(call.name)
+    if call.name in F3_NAMES:
+        # While their switch is off these three are names outside the list, exactly as they were before they existed.
+        from .switch import f3_tools_enabled
+        if not f3_tools_enabled():
+            raise KeyError(call.name)
     try:
         value = json.loads(call.arguments or '{}')
     except (TypeError, ValueError):

@@ -103,7 +103,12 @@ import XCTest
         XCTAssertTrue(legacy.descendants(matching: .any)["lio.opening"].firstMatch.waitForExistence(timeout: 10),
                       legacy.debugDescription)
         let legacyComposer = legacy.descendants(matching: .any)["lio.composer"].firstMatch
-        XCTAssertTrue(legacyComposer.exists && legacyComposer.isEnabled && legacyComposer.isHittable)
+        // Wait, not one read: the greeting can appear a moment before the glass input above the tab bar finishes its
+        // entrance, so a single read just after the greeting can still find the input not yet hittable.
+        let legacyInput = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            legacyComposer.exists && legacyComposer.isEnabled && legacyComposer.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [legacyInput], timeout: 5), .completed, legacy.debugDescription)
         for index in 0..<4 { XCTAssertFalse(legacy.buttons["lio.example.\(index)"].exists, "\(index)") }
         XCTAssertEqual(legacy.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.chat-home.")).count, 0)
@@ -136,7 +141,10 @@ import XCTest
         }
         let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
         me.tap()
-        XCTAssertTrue(me.isSelected)
+        // Wait, not one read: the tab bar reports the new selection only after the tab switch is committed, which
+        // can lag the tap by a frame or two, so reading `isSelected` straight after the tap can still see Ask Lio.
+        let meSelected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "selected == true"), object: me)
+        XCTAssertEqual(XCTWaiter.wait(for: [meSelected], timeout: 5), .completed, app.debugDescription)
         // JT-20261217-001 02 moved the host's menu, with this sample's send count, from Me to Ask Lio's Settings.
         app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
         app.buttons["lio.chat.settings"].tap()

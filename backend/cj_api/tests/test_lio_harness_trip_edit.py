@@ -18,6 +18,7 @@ from cj_api.lio_harness.data import Gate, Stretch, ToolCall, TripFile, WriteStat
 from cj_api.lio_harness.intents import BY_KEY, EDIT_TRIP, INTENTS, TRIP_EDIT, editable
 from cj_api.lio_harness.ports import Ports
 from cj_api.lio_harness.router import route_intent
+from cj_api.lio_harness import switch
 from cj_api.lio_harness.switch import TRIP_EDIT as SWITCH, TRIP_READ, trip_edit_enabled
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput, RealServices, RealTools
 from cj_trip.journey_tool import EDIT_TRIP_TOOL
@@ -76,9 +77,66 @@ class OffIsByteForByte(unittest.TestCase):
     def test_a_call_of_the_name_gets_the_answer_it_always_got(self):
         for row in INTENTS:
             route = SimpleNamespace(intent=row)
-            listed = tuple(name for name in row.tools if name not in tools.OPTIONAL_NAMES)
+            listed = tuple(name for name in row.tools if name not in tools.OPTIONAL_NAMES + tools.F3_NAMES)
             self.assertEqual(loop.gated(ToolCall('c', EDIT_TRIP, '{}'), route, SAVED),
                              loop.NO_SUCH_TOOL.format(name=EDIT_TRIP, tools=', '.join(listed) or 'none'))
+
+
+class OptionalNamesStayOutOfTheList(unittest.TestCase):
+    """The optional sets (F3 here) and edit_trip are independent gates over one tool list. The listing a withheld call gets
+    back excludes F3_NAMES only because their switch is off: these say so, so a name that leaks while its switch is off is
+    found here and not by the exclusion above."""
+    OPTIONAL = tools.OPTIONAL_NAMES + tools.F3_NAMES
+    EDIT = staticmethod(lambda call, request, state: None)
+
+    def names(self, env, *, edit):
+        keys = (switch.F3_TOOLS, switch.CURRENCY)
+        with mock.patch.dict(os.environ, env):
+            for key in keys:
+                if key not in env:
+                    os.environ.pop(key, None)
+            return [t['function']['name'] for t in host.WorkerTools(SimpleNamespace(), None, False,
+                                                                     edit=self.EDIT if edit else None).definitions()]
+
+    def test_the_list_follows_each_gate_alone(self):
+        base = list(tools.NAMES)
+        for env, edit, expected in (
+                ({}, False, base),
+                ({switch.F3_TOOLS: '1'}, False, base + list(tools.F3_NAMES)),
+                ({}, True, base + [EDIT_TRIP]),
+                ({switch.F3_TOOLS: '1'}, True, base + list(tools.F3_NAMES) + [EDIT_TRIP])):
+            self.assertEqual(self.names(env, edit=edit), expected, (env, edit))
+
+    def test_off_no_optional_name_is_listed_with_or_without_edit_trip(self):
+        for edit in (False, True):
+            self.assertFalse(set(self.names({}, edit=edit)) & set(self.OPTIONAL), edit)
+
+    def test_off_the_withheld_listing_names_none_of_them(self):
+        with mock.patch.dict(os.environ, {}):
+            for key in (switch.F3_TOOLS, switch.CURRENCY):
+                os.environ.pop(key, None)
+            for row in INTENTS + (TRIP_EDIT,):
+                said = loop.gated(ToolCall('c', 'no_such_tool', '{}'), SimpleNamespace(intent=row), SAVED)
+                for name in self.OPTIONAL:
+                    self.assertNotIn(name, said, (row.key, name))
+
+    def test_each_gate_opens_only_its_own_call(self):
+        general = SimpleNamespace(intent=BY_KEY['general'])
+        editing = SimpleNamespace(intent=TRIP_EDIT)
+        state = SimpleNamespace(city='shanghai')
+
+        def gated(name, route, env):
+            with mock.patch.dict(os.environ, env):
+                if switch.F3_TOOLS not in env:
+                    os.environ.pop(switch.F3_TOOLS, None)
+                return loop.gated(ToolCall('c', name, '{}'), route, state)
+        for name in tools.F3_NAMES:
+            self.assertIn('There is no tool called', gated(name, general, {}))
+            self.assertNotIn('There is no tool called', gated(name, general, {switch.F3_TOOLS: '1'}) or '')
+        # edit_trip is the trip_edit row's tool whatever the F3 switch says, and no other row's.
+        for env in ({}, {switch.F3_TOOLS: '1'}):
+            self.assertNotIn('There is no tool called', gated(EDIT_TRIP, editing, env) or '')
+            self.assertIn('There is no tool called', gated(EDIT_TRIP, general, env))
 
 
 class WhoMayEdit(unittest.TestCase):
