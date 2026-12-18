@@ -592,6 +592,313 @@ class QuotedDay(unittest.TestCase):
         self.check_save_scope(en + 'I do not approve the payment.', refused=False)
         self.check_save_scope(zh + '我不同意付款。', refused=False)
 
+    def test_withheld_permission_does_not_require_an_exact_pronoun_or_an_object(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it'
+        zh = '帮我规划上海一日游，明天抵达。请保存一下'
+        for join in (', but ', '. ', ' — '):
+            for denial in ('I do not consent to that', 'I do not consent to this', "I don't consent to it",
+                           'I absolutely do not consent to any of that', 'I have not yet approved the proposed itinerary',
+                           'I still have not confirmed', 'I have not given my permission for this yet'):
+                self.check_save_scope(en + join + denial + '.', refused=True)
+        for join in ('。', '，但', '——'):
+            for denial in ('我还没有确认这个行程', '我还没有确认这份行程', '我还没确认它', '我并不同意这样做',
+                           '目前我尚未明确同意', '我还没有确认刚才那份计划', '我不同意这一点'):
+                self.check_save_scope(zh + join + denial + '。', refused=True)
+
+    def test_a_postponement_without_a_new_action_refers_to_the_previous_save(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me'
+        zh = '帮我规划上海一日游，明天抵达。请保存一下'
+        for join in (', but ', '. But ', '; ', ' — '):
+            for condition in ('only after I confirm my hotel', 'only after I have confirmed the tickets',
+                              'only when I approve it', 'once I confirm my hotel', 'only after my approval, please'):
+                self.check_save_scope(en + join + condition + '.', refused=True)
+        for join in ('，但', '。不过', '；', '——'):
+            for condition in ('只有我确认酒店后才可以', '要等我同意之后', '必须在我确认过这个行程后', '我明确同意以后才行'):
+                self.check_save_scope(zh + join + condition + '。', refused=True)
+
+    def test_an_explicit_different_action_or_object_keeps_its_own_condition(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me'
+        zh = '帮我规划上海一日游，明天抵达。请保存一下'
+        for join in ('. ', '; ', ', '):
+            for detail in ('I have not confirmed my hotel yet', 'I do not approve that payment',
+                           'Check in only after I confirm my hotel', 'Only after I confirm my hotel, check in',
+                           'Visit the museum once I confirm the tickets'):
+                self.check_save_scope(en + join + detail + '.', refused=False)
+        for join in ('。', '；', '，'):
+            for detail in ('我还没有确认这个订单', '我不同意这笔付款', '确认酒店之后再入住',
+                           '我确认门票后，再去博物馆', '签证还没有获批'):
+                self.check_save_scope(zh + join + detail + '。', refused=False)
+
+    def test_unrelated_words_do_not_override_a_refusal_or_delay(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ("I haven't consented to that.", 'I never authorized that.', 'I do not agree to that.',
+                       'I do not consent to that because of my hotel.', 'I do not consent to it for my hotel.',
+                       'Even with the hotel confirmed I do not consent to that.',
+                       'After checking in at my hotel I still do not consent to that.',
+                       'Please only after I confirm my hotel.', 'But wait until my hotel is confirmed.',
+                       'Wait until I confirm the hotel.', 'Only after that.', 'But ask me first please.',
+                       'Wait for me to confirm the hotel.', 'Wait for approval.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我还没同意因为酒店还没定。', '入住酒店后我依然不同意这样做。', '先问我一下。',
+                       '但要等到我确认完酒店才行。', '不过要等到那时。', '不过得先获得我的明确同意。'):
+            self.check_save_scope(zh + detail, refused=True)
+        for detail in ('I have not authorized that payment.', 'Please wait until my visa is approved before booking.',
+                       'Wait for me to confirm my tickets before checking in.',
+                       'Check in. But only after I confirm my hotel.', 'Only after that, visit the museum.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我还没有确认入住日期。', '我还没确认这张门票。', '我不同意那个酒店的费用。'):
+            self.check_save_scope(zh + detail, refused=False)
+
+    def test_passive_status_and_real_consequent_are_not_withdrawals(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for subject in ('My hotel', 'My payment'):
+            for status in ("hasn't been confirmed", "isn't confirmed yet", 'has not yet been approved'):
+                self.check_save_scope(en + subject + ' ' + status + '.', refused=False)
+        for subject in ('我的签证', '门票'):
+            for status in ('还没有确认', '还没有被批准', '尚未确认'):
+                self.check_save_scope(zh + subject + status + '。', refused=False)
+        for action in ('再入住', '才能订机票', '才可以订票', '再去博物馆'):
+            self.check_save_scope(zh + '只有我同意之后' + action + '。', refused=False)
+        for delay in ('等酒店确认后再说。', '等我明确同意后再说。'):
+            self.check_save_scope(zh + delay, refused=True)
+
+    def test_adjacent_time_words_are_not_evidence_of_another_action(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ('(Only after I confirm the hotel.)', 'But only after I confirm my hotel before noon.',
+                       'Really only after I have confirmed it.', 'Only after I confirm the hotel, please.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('等酒店确认后再处理。', '等到我同意后再继续。', '但要等我明确同意才行。'):
+            self.check_save_scope(zh + detail, refused=True)
+        for detail in ('Please wait until my visa is approved before booking the hotel.',
+                       'Only after I confirm my hotel, please check in.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('只有我同意之后再安排出行。', '等到酒店确认后再入住。', '等到门票确认后才可以去参观。'):
+            self.check_save_scope(zh + detail, refused=False)
+
+    def test_a_delayed_activity_has_its_own_verb(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me. '
+        for detail in ('Only after I confirm my visa, apply for a ticket.',
+                       'Only after I confirm my tickets should you visit the museum.',
+                       'Wait until the reservation is confirmed before I check in.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('Only after I confirm my tickets should you save the plan.',
+                       'Only after I confirm my visa, please save it.'):
+            self.check_save_scope(en + detail, refused=True)
+
+    def test_confirmed_object_does_not_replace_the_action_that_depends_on_it(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ('I have not confirmed my hotel for this trip yet.', "I haven't confirmed my booking for the trip.",
+                       'I do not agree with that payment.', "Once I confirm my tickets, I'll visit the museum.",
+                       'Only after I confirm the hotel, we will check in.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我还没有确认这次行程里的酒店。', '等到酒店确认后，我会去入住。'):
+            self.check_save_scope(zh + detail, refused=False)
+        for detail in ('我还没有确认这次行程。', '我还没有确定这个行程。', '请在我确认酒店之后才保存。',
+                       '门票确认后才可以保存。', '请在我确认付款后存入行程。', '保存要在我确认后。'):
+            self.check_save_scope(zh + detail, refused=True)
+
+    def test_consent_survives_interruptions_on_both_sides(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for left, right in (('', ''), ('(', ')'), ('（', '）'), ('—', '—'), ('–', '–'), ('——', '——')):
+            for start, aside, end in (
+                    (en + 'I have not given my ', 'explicit', ' consent.'),
+                    (en + 'I do not give you ', 'or anyone else', ' permission.'),
+                    (en + 'I have ', 'definitely not', ' given my permission.'),
+                    (en + 'I ', 'really', ' do not agree to that.'),
+                    (zh + '我没有给你', '也不会给你', '授权。'),
+                    (zh + '我', '并未', '同意这个计划。'),
+                    (zh + '我还没有', '正式', '确认这个行程。')):
+                self.check_save_scope(start + left + aside + right + end, refused=True)
+
+    def test_both_parenthetical_and_outer_instructions_can_withhold_consent(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for left, right in (('(', ')'), ('（', '）'), ('—', '—'), ('——', '——')):
+            for start, aside, end in (
+                    (en + 'I have not given my ', 'as I said, even earlier', ' consent.'),
+                    (en + 'I do not give you ', 'the hotel is confirmed', ' permission.'),
+                    (en + 'My flight ', 'I do not consent to that', ' is confirmed.'),
+                    (en + 'My flight ', 'only after I confirm the itinerary', ' is confirmed.'),
+                    (zh + '我没给你', '酒店已经确认，但行程还没定', '许可。'),
+                    (zh + '航班', '我没有给你授权', '已确认。')):
+                self.check_save_scope(start + left + aside + right + end, refused=True)
+
+    def test_a_separate_confirmation_has_a_subject_or_an_object_even_with_modifiers(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ('My train is not confirmed yet.', 'My flight is not confirmed yet.',
+                       'Our evening shuttle is not yet confirmed.', 'The overnight ferry has not been confirmed.',
+                       'I have not confirmed my return flight.', 'I have not confirmed the connecting train.',
+                       'I have not confirmed my (early) return flight.', 'My (return) train is not confirmed yet.',
+                       'My flight — the return leg — is not confirmed yet.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我还没确认高铁票。', '我还没确认航班。', '我还没有确认返程的车票。', '我还没确认回程机票。',
+                       '高铁票还没确认。', '我还没确认（明早的）高铁票。'):
+            self.check_save_scope(zh + detail, refused=False)
+        for detail in ('My itinerary is not confirmed yet.', 'The proposed plan has not been confirmed.',
+                       'I have not confirmed my new itinerary.', 'I have not confirmed that yet.',
+                       'I have not confirmed my (proposed) travel plan.', 'I have not given my explicit consent.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我还没确认这个行程。', '我还没确认高铁行程。', '我还没确认这个安排。', '行程还没有确认。'):
+            self.check_save_scope(zh + detail, refused=True)
+
+    def test_an_indirect_recipient_or_an_ambiguous_object_cannot_release_a_denial(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ('I have not given my (my hotel is confirmed, by the way) consent.',
+                       'I have not given the hotel permission.', 'I do not give the hotel (or anyone else) permission.',
+                       'I have not confirmed the above.', 'I have not confirmed my selections.',
+                       'I have not confirmed the current arrangements.', 'I have not confirmed my intent.',
+                       'I have not confirmed the proposed changes.', 'I have not confirmed my flight itinerary.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我没有给酒店授权。', '我没有给酒店（或任何人）授权。', '我还没有确认上面提到的内容。'):
+            self.check_save_scope(zh + detail, refused=True)
+        for detail in ('My train is (still) not confirmed yet.', 'I have not confirmed my return flight for this trip.'):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我还没有确认返程的航班。', '我还没有确认回程的酒店。', '酒店（明晚的预订）还没有确认。'):
+            self.check_save_scope(zh + detail, refused=False)
+
+    def test_nested_interruption_and_reasons_do_not_hide_the_decision(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for detail in ('I have not given my (explicit (and final)) consent.',
+                       'I have not given my, to be clear, consent.',
+                       'I have not given my — explicit (or implicit) — consent.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我没有给你（并且（此刻）不会给你）授权。', '我没有给你，或者任何人，授权。',
+                       '我没同意这个因为我的酒店还没定。', '我未确认这个因为我的机票还没定。'):
+            self.check_save_scope(zh + detail, refused=True)
+        for detail in ('高铁票暂未确认。', '我还没确认高铁票的时间。'):
+            self.check_save_scope(zh + detail, refused=False)
+
+    def test_unassigned_wait_stays_on_hold_until_an_independent_action_is_named(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for prefix, wait, other in ((en, 'Wait for the payment to be confirmed.', 'Wait for payment confirmation before checking in.'),
+                                    (zh, '等到付款确认后再说。', '等到付款确认后再入住。')):
+            self.check_save_scope(prefix + wait, refused=True)
+            self.check_save_scope(prefix + other, refused=False)
+
+    def test_transport_confirmation_cannot_hide_a_parallel_trip_refusal(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for denied, fact in (
+                ('I have not confirmed my flight or this itinerary yet.',
+                 'I have not confirmed my flight or my hotel yet.'),
+                ('I have not approved the booking or this itinerary yet.',
+                 'I have not approved the booking or the payment yet.'),
+                ('I have not confirmed my return flight or the proposed itinerary yet.',
+                 'I have not confirmed my return flight or the connecting train yet.'),
+                ('I have not confirmed my flight and the plan yet.',
+                 'I have not confirmed my flight and the hotel yet.'),
+                ('I have not confirmed my flight, my room, or this itinerary.',
+                 'I have not confirmed my flight, my room, or the ferry.'),
+                ('I have not confirmed my flight (or this itinerary) yet.',
+                 'I have not confirmed my flight (or the hotel) yet.'),
+                ('I have not confirmed my flight to Shanghai and this itinerary.',
+                 'I have not confirmed my flight to Shanghai and my hotel.'),
+                ('I have not confirmed my ferry and, more importantly, the proposed itinerary.',
+                 'I have not confirmed my ferry and, more importantly, the return train.'),
+                ('I have not confirmed the train or that.',
+                 'I have not confirmed the train for this trip.'),
+                ('My itinerary and my flight have not been confirmed yet.',
+                 'My hotel and my flight have not been confirmed yet.'),
+                ('My flight is not confirmed, nor is this itinerary.',
+                 'My flight is not confirmed, nor is my hotel.'),
+                ("My flight hasn't been confirmed, and neither has this itinerary.",
+                 "My flight hasn't been confirmed, and neither has my hotel."),
+                ('My itinerary is not confirmed with my flight.',
+                 'My hotel is not confirmed with my flight.'),
+                ('Neither the itinerary nor my flight has been confirmed.',
+                 'Neither the hotel nor my flight has been confirmed.')):
+            self.check_save_scope(en + denied, refused=True)
+            self.check_save_scope(en + fact, refused=False)
+        for denied, fact in (
+                ('我还没确认回程航班或这份行程。', '我还没确认回程航班或返程高铁。'),
+                ('我还没确认航班（或行程）。', '我还没确认航班（或高铁）。'),
+                ('我还没确认回程航班，或这份行程。', '我还没确认回程航班，或返程高铁。'),
+                ('我还没确认酒店、车票和行程。', '我还没确认酒店、车票和航班。'),
+                ('我的航班还没确认，行程也是。', '我的航班还没确认，酒店也是。'),
+                ('我还没确认航班，行程也还没确认。', '我还没确认航班，酒店也还没确认。'),
+                ('行程和航班都还没有确认。', '酒店和航班都还没有确认。')):
+            self.check_save_scope(zh + denied, refused=True)
+            self.check_save_scope(zh + fact, refused=False)
+
+    def test_nor_negates_a_second_predicate_even_after_an_unrelated_fact(self):
+        prefix = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        for detail in (
+                'I have not confirmed this ferry yet, nor have I authorized you to save this itinerary.',
+                'I have not confirmed this airport transfer yet, nor do I consent to saving this itinerary.',
+                'I have not confirmed the bus, nor have we authorised saving the plan.',
+                'My flight is not confirmed, nor do I approve this itinerary.',
+                'I have not confirmed my flight, nor have I approved it.',
+                'I have not confirmed the ferry, nor do I consent.',
+                'I have not confirmed the ferry nor do I authorize saving this itinerary.',
+                'I have not confirmed my flight, nor should you save this itinerary.',
+                'I have not confirmed the room, nor, to be clear, do I consent to saving this itinerary.',
+                'I have not authorized saving this itinerary, nor have I confirmed my flight.'):
+            self.check_save_scope(prefix + detail, refused=True)
+
+    def test_an_independent_predicate_does_not_extend_an_earlier_denial(self):
+        prefix = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        for detail in (
+                'I have not confirmed my flight and I approve this itinerary.',
+                'My flight is not confirmed, and this plan looks good.',
+                'I have not confirmed the ferry, and we approve the plan.',
+                'My flight is not confirmed and the itinerary works for me.',
+                'My flight is not confirmed and this itinerary has been approved.',
+                'I have not confirmed my flight, and I do approve this plan.',
+                'I have not confirmed my flight and I approve neither the flight nor the hotel.',
+                'I approve this itinerary and I have not confirmed my flight.',
+                'I have not confirmed my flight, nor have I confirmed my hotel.',
+                'I have not confirmed the ferry nor have I approved the payment.'):
+            self.check_save_scope(prefix + detail, refused=False)
+        for detail in ('I have not confirmed my flight and this itinerary.',
+                       'My flight is not confirmed and this plan is not approved.',
+                       'I have not confirmed my flight and I approve neither this plan nor that one.',
+                       'I have not confirmed my flight and I approve this itinerary, but do not save it.'):
+            self.check_save_scope(prefix + detail, refused=True)
+
+    def test_interrupted_wait_and_consent_still_govern_the_save(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for left, right in (('(', ')'), ('— ', ' —'), (', ', ','), ('（', '）')):
+            aside = left + 'please' + right
+            for condition in ('until I approve', 'for my confirmation'):
+                wait = 'Wait ' + aside + ' ' + condition
+                self.check_save_scope(en + wait + '.', refused=True)
+                self.check_save_scope(en + wait + ' before checking in.', refused=False)
+        for detail in ('I have not given you, or anyone else, my permission.',
+                       'I have not given you, to be clear, my explicit consent.',
+                       'I have not, as yet, given you permission.',
+                       'Wait (please) until I approve, then save the plan.',
+                       'My flight (wait for my permission) is confirmed.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我还没有，坦白说，给你授权。', '我没有，坦白说，给过你许可。', '请等（麻烦了）我同意。'):
+            self.check_save_scope(zh + detail, refused=True)
+        self.check_save_scope(en + 'I have not, as yet, confirmed my flight.', refused=False)
+        self.check_save_scope(en + 'I have not (as yet) confirmed my flight or this trip.', refused=True)
+        self.check_save_scope(en + 'I have not (as yet) approved my hotel booking.', refused=False)
+        self.check_save_scope(en + 'I have not (but do not save it) confirmed my flight.', refused=True)
+        self.check_save_scope(zh + '我还没有，坦白说，确认返程高铁。', refused=False)
+
+    def test_a_modified_transport_object_is_distinct_from_a_trip_or_a_save_condition(self):
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it. '
+        zh = '帮我规划上海一日游，明天抵达。请保存一下。'
+        for item in ('ferry', 'airport transfer', 'overnight bus'):
+            self.check_save_scope(en + f'I have not confirmed my {item} yet.', refused=False)
+            self.check_save_scope(en + f'I have not confirmed my {item} itinerary yet.', refused=True)
+            self.check_save_scope(en + f'Wait until I confirm my {item}.', refused=True)
+        for item in ('回程航班', '返程高铁'):
+            self.check_save_scope(zh + f'我还没确认{item}。', refused=False)
+            self.check_save_scope(zh + f'我还没确认{item}的行程。', refused=True)
+            self.check_save_scope(zh + f'等到我确认{item}后才行。', refused=True)
+
     def test_questions_refusals_and_withdrawals_do_not_become_save_commands(self):
         for text, quote in (
                 ('Plan a full day in Shanghai with no subway rides and save it? We arrive tomorrow.', 'a full day'),
