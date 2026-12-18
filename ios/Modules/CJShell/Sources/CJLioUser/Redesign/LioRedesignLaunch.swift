@@ -238,4 +238,29 @@ extension View {
             .lioEntrance(.launch, active: !LioLaunchMotion.played) { LioLaunchMotion.played = true }
     }
 }
+
+/// #3444 (`G2C_RD_MOTION_PORTRAIT_ENABLED` on): the same launch stage, entrance, return nod and landing anchor as
+/// `lioLaunchPortrait(redesigned:)`, with the moving portrait in place of the still head.
+private struct LioLaunchMotionPortrait: View {
+    let playback: LioPortraitPlayback
+    @Environment(\.lioLaunchStage) private var stage
+    @Environment(\.lioLaunchNod) private var nod
+
+    var body: some View {
+        LioMotionPortrait(playback: playback)
+            .opacity(stage == .finished ? 1 : 0)
+            .scaleEffect(nod ? 0.96 : 1)
+            .animation(.easeInOut(duration: LioTheme.Motion.returnNod / 2), value: nod)
+            .anchorPreference(key: LioLaunchPortraitAnchor.self, value: .bounds) { $0 }
+    }
+}
+
+@MainActor @ViewBuilder func lioLaunchPortrait(redesigned: Bool, motion playback: LioPortraitPlayback) -> some View {
+    if redesigned {
+        LioLaunchMotionPortrait(playback: playback)
+    } else {
+        LioMotionPortrait(playback: playback)
+            .lioEntrance(.launch, active: !LioLaunchMotion.played) { LioLaunchMotion.played = true }
+    }
+}
 #endif

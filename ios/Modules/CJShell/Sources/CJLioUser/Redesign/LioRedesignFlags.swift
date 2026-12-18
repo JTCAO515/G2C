@@ -32,6 +32,9 @@ public struct LioRedesignFlags: Sendable {
         case metroTiles = "G2CRDMetroTilesEnabled"
         /// JT 2026-12-18 (#3432): the new chat home without its Eat/Go/See/Stay row. Off by default.
         case noHomePills = "G2CRDNoHomePillsEnabled"
+        /// #3444: the Ask Lio portrait plays the Lio clip that matches the conversation. Off by default; off keeps the
+        /// still head.
+        case motionPortrait = "G2CRDMotionPortraitEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])

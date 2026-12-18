@@ -149,6 +149,9 @@ public struct LioHome<MenuContent: View>: View {
     @State private var savedPlans: LioSavedPlansModel
     @State private var planFollowUp: String?
     @State private var settingsOpen = false
+    /// #3444: the one portrait player of the signed-in home; nil (never made) unless the build turns the flag on.
+    @State private var portraitPlayback: LioPortraitPlayback? =
+        LioRedesignFlags.current[.motionPortrait] ? LioPortraitPlayback() : nil
     @Environment(\.lioMePages) private var hostPages
     @State private var meProfile = LioMeProfileModel()
     @Environment(\.verticalSizeClass) private var verticalSize
@@ -1238,7 +1241,7 @@ public struct LioHome<MenuContent: View>: View {
     private var floatingControls: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
-                lioLaunchPortrait(redesigned: redesignLaunch)
+                headerPortrait
                     // SPEC §10: where the sign-in avatar lands after signing in.
                     .lioHandoffTarget()
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
@@ -1276,6 +1279,22 @@ public struct LioHome<MenuContent: View>: View {
         .padding(.horizontal, LioGlassMetrics.edge)
         .padding(.bottom, LioTheme.Spacing.xs)
         .lioFloatingGroup()
+    }
+
+    /// #3444: with the flag off (the default) the still head, exactly as before. With it on, the moving portrait follows
+    /// the pending question; it rests (idle still, no player) whenever the Ask Lio page is not in front or its session
+    /// is suspended.
+    @ViewBuilder private var headerPortrait: some View {
+        if let portraitPlayback {
+            lioLaunchPortrait(redesigned: redesignLaunch, motion: portraitPlayback)
+                .modifier(LioMotionPortraitDriver(playback: portraitPlayback, cue: LioPortraitCue.resolve(
+                    pending: conversation.pending?.id, turns: conversation.turns, paused: conversation.pausedIDs,
+                    visible: scenePhase == .active && tab == .chat && !settingsOpen && !chatControlsSuspended
+                        && !conversation.sessionSuspended,
+                    reduceMotion: reduceMotion)))
+        } else {
+            lioLaunchPortrait(redesigned: redesignLaunch)
+        }
     }
 
     /// SOS keeps its rule: shown when the build has tools, and while the chat is suspended it is drawn above the page
