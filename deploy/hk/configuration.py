@@ -198,9 +198,6 @@ LIO_SWITCHES=frozenset({
     # #2644: the new chain reads the traveler's journey into its context (cj_api.lio_harness.switch; worker reads it; only
     # '0'/'1'). Read only. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_READ',
-    # #2644: the first message about travel creates the account's journey (worker reads it; only '0'/'1'). A write path:
-    # stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
-    'CJ_LIO_HARNESS_TRIP_ENSURE',
     # #2644: edit_trip on the new chain, proposals only (worker reads it; only '0'/'1'; also needs CJ_LIO_HARNESS_TRIP_READ).
     # A write path: stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_EDIT',
