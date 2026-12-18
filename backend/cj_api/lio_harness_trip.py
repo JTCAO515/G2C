@@ -557,16 +557,18 @@ def edit_trip(database, run, call, request, state, *, ops=_ops):
     if state.stretch is None:
         return ToolResult(UNAVAILABLE, ok=False)
     try:
-        if _drops_unnamed(ops(database, request.account), proposed, request, state):
-            return ToolResult(NOT_SAVED + KEEP, ok=False)
-    except Exception as error:
-        _failed('edit', error)   # a read: nothing has been written
-        return ToolResult(UNAVAILABLE, ok=False)
-    # From here a row may exist whatever happens next, so the turn can no longer be handed to the old chain.
-    run.begun += 1
-    try:
-        port = TripSavePort(request, ops(database, request.account), n=1, handles_as_of=state.stretch.started_at)
-        status = perform(port, write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments))
+        journeys = ops(database, request.account)
+        port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
+        action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments)
+        if _drops_unnamed(journeys, proposed, request, state):
+            # Refuse a new destructive edit, but report the original outcome on a retry.
+            status = port.existing(action)
+            if status is None:
+                return ToolResult(NOT_SAVED + KEEP, ok=False)
+        else:
+            # Once submitted the turn must never fall back to the old chain.
+            run.begun += 1
+            status = perform(port, action)
     except CompositionUnavailable as error:
         _failed('edit', error)   # raised before anything is stored (0073 not applied)
         return ToolResult(UNAVAILABLE, ok=False)

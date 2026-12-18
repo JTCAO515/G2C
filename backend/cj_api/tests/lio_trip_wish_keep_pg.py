@@ -85,6 +85,31 @@ def main(config, conninfo):
     assert not any('颐和园' in line for line in snapshot(other.request.account, one('SELECT clock_timestamp()')[0][0]).saved)
     print('PASS #2211 after confirmation the wish is read back on a new connection, the Trip is unchanged, another account sees none')
 
+    # The duplicate message still owns its original proposal even if the new model call would be refused.
+    _, replay = edit(7, '行程里再加一个钟鼓楼', swap)
+    assert replay.ok and replay.content == trip.PROPOSED and rows(7) == 1
+    assert journeys.store.read_snapshot().trip.content == before.trip.content
+    print('PASS an unnamed replacement on replay cannot invalidate an existing proposal')
+
+    # An old model call may return after a user switches or ends a journey. Even an op without handles
+    # must not write to the next journey or recreate an ended one.
+    at = one('SELECT clock_timestamp()')[0][0]
+    held = TurnState(trip=snapshot(owner, at), stretch=Stretch('held', at, 0))
+    fresh = journeys.store.start_new('app-new-journey')
+    read = trip.write_reader(database, enabled=lambda: True)
+    assert read(owner, ('run-7', 'run-8')) == ()
+    call = ToolCall('late', 'edit_trip', json.dumps(dict(ops=[dict(op='wish_add', text='天坛')])))
+    for n in (9, 10):
+        late = replace(port.request, run_id=f'run-{n}', message_id=f'message-{n}', text='先记在想去')
+        status = trip.edit_trip(database, SimpleNamespace(begun=0), call, late, held)
+        assert not status.ok and status.content.startswith(trip.NOT_SAVED) and rows(n) == 0
+        if n == 9:
+            untouched = journeys.store.read_snapshot()
+            assert untouched.journey.journey_id == fresh.journey_id and not untouched.proposals and not untouched.wishes
+            journeys.store.end(fresh.journey_id, 'user_ended', 'app-finish')
+    assert journeys.store.read_snapshot() is None
+    print('PASS switching hides old status and rejects late proposals; ending does not recreate a journey')
+
 
 if __name__ == '__main__':
     path = Path(os.environ['CJ_E2E_CONNINFO'])
