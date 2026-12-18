@@ -114,7 +114,7 @@ struct PostcardForm: View {
         .autocorrectionDisabled()
     }
 
-    /// Large text: one stamp per line. A fixed-size thumbnail on the left, both names on the right, free to wrap.
+    /// Large text: one stamp per line. A fixed-size thumbnail on the left, both names on the right.
     private var stampList: some View {
         LazyVStack(spacing: 8) {
             ForEach(PostcardStamp.allCases) { key in
@@ -131,11 +131,13 @@ struct PostcardForm: View {
                             Image(systemName: "exclamationmark.triangle").frame(width: 96, height: 62)
                         }
                         VStack(alignment: .leading, spacing: 2) {
+                            // A name is one word: shrink it to fit the line rather than break it mid-word.
                             Text(key.name(language)).font(.body)
+                                .lineLimit(1).minimumScaleFactor(0.5)
                             Text(key.label(language)).font(.footnote).foregroundStyle(.secondary)
+                                .lineLimit(1).minimumScaleFactor(0.5)
                         }
                         .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
                     .padding(8)
