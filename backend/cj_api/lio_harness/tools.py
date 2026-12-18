@@ -102,6 +102,8 @@ F3_TOOLS = (
                                                'place_detail result in this turn.'))),
 )
 F3_NAMES = tuple(tool['function']['name'] for tool in F3_TOOLS)
+# The two F3 tools that send nothing anywhere: no registered operation, so no row in the trace store and no operation key.
+LOCAL_NAMES = (ASK_USER, SHOW_CARD)
 
 # #2836 box 4, behind its own switch; after the tools above.
 TRANSIT = 'transit_route'

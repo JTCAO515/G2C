@@ -341,6 +341,10 @@ class WorkerModel:
         else:
             run.worker._model_history(run.binding, messages, request.system)
         native_reply = {}
+        # The optional tools whose switch is on go to the supplier too, not only into the context (#3427). Nothing is added
+        # while they are off, and the request is what it was.
+        extra = optional_definitions()
+        optional = {'harness_extra_tools': extra} if extra else {}
         key = 'model.tool_turn.' + str(run.model_calls)
         run.model_calls += 1
         run.begun += 1
@@ -351,7 +355,7 @@ class WorkerModel:
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
             harness_place_labels=True, reask_settled=empty_reask_enabled(),
-            **({'harness_trip_edit': True} if self.trip_edit else {}), **named))
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named))
         text, called = [], False
         try:
             with closing(chunks):
@@ -388,6 +392,15 @@ class WorkerModel:
             ToolCall(call['id'], call['function']['name'], call['function']['arguments']) for call in assistant['tool_calls']))
 
 
+def optional_definitions():
+    """The optional tools whose switch is on, in the order they follow the fixed list: convert_currency, the F3 tools, then
+    transit_route. The one place that says so: `WorkerTools.definitions` (the list the context and its prefix key are made
+    from) and `WorkerModel.complete` (the list the supplier is sent, #3427) both read it, so the model is offered what the
+    context says it was offered."""
+    return ((tools.OPTIONAL_TOOLS if currency_enabled() else ()) + (tools.F3_TOOLS if f3_tools_enabled() else ())
+            + (tools.TRANSIT_TOOLS if transit_steps_enabled() else ()))
+
+
 class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
@@ -401,9 +414,7 @@ class WorkerTools:
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
         # the list is exactly TOOLS, as before.
         extra = () if self.edit is None else (edit_tool(),)
-        return (tools.TOOLS + (tools.OPTIONAL_TOOLS if currency_enabled() else ())
-                + (tools.F3_TOOLS if f3_tools_enabled() else ())
-                + (tools.TRANSIT_TOOLS if transit_steps_enabled() else ()) + extra)
+        return tools.TOOLS + optional_definitions() + extra
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
@@ -639,8 +650,11 @@ def slim_trace(trace):
                               cache_miss_tokens=call['cache_miss_tokens']))
         else:
             key = None
-            # edit_trip is a write on the account's own connection (#2644), never a registered exit call.
-            if not call['withheld'] and call['name'] != EDIT_TRIP and not undispatched(call):
+            # edit_trip is a write on the account's own connection (#2644), and ask_user and make_show_card send nothing
+            # (#3427): none of them is a registered exit call, so none takes a key, and the next call's key stays the
+            # row `lio_harness_tools.call` registered it under.
+            if (not call['withheld'] and call['name'] != EDIT_TRIP and call['name'] not in tools.LOCAL_NAMES
+                    and not undispatched(call)):
                 key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
             calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
                               ok=call['ok'], withheld=call['withheld'], content=call['content']))
