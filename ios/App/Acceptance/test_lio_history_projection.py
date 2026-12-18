@@ -90,6 +90,12 @@ class CompleteHistoryProjectionTests(unittest.TestCase):
             with self.subTest(identifiers=[node['identifier'] for node in nodes]):
                 self.assertFalse(HistoryProjection().ingest(nodes)['body_complete'])
         self.assertTrue(HistoryProjection().ingest([example])['body_complete'])
+        # #3432: with the shortcut row hidden, the chat home container itself is the positive proof.
+        chat_home = dict(opening, identifier='lio.chat-home', label='')
+        read_failure = dict(opening, identifier='lio.read.failure', label='Couldn’t read this chat')
+        self.assertTrue(HistoryProjection().ingest([chat_home])['body_complete'])
+        self.assertFalse(HistoryProjection().ingest([chat_home] + legacy)['body_complete'])
+        self.assertFalse(HistoryProjection().ingest([chat_home, read_failure])['body_complete'])
 
 
 if __name__ == '__main__': unittest.main()
