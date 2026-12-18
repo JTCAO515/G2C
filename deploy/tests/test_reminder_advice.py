@@ -581,6 +581,38 @@ def test_weather_links_are_never_queued_or_charged(tmp_path, budget, field, link
     assert not model.requests and not rows(budget)
 
 
+# #3385 review: row 1f says no full address reaches the model, in any spelling.
+ADDRESSES = ['bit.ly/x', 'x.co/y', 'g2c.app/x', '气象.中国', 'example·com', 'example・com', 'example\u200b.com',
+             'weather\u200b.invalid/alert', 'exam\u2060ple.com', 'example . com', 'example。com', 'example．com',
+             'example点com', 'example 点 com', '8.8.8.8', 'alerts@example', 'h\u200bttps：／／weather.invalid',
+             '详见 qweather.com', '请访问 nmc。cn 查看', 'example[.]com', 'example(dot)com', 'example [点] cn',
+             '详情见 bit.ly/3abc']
+
+
+@pytest.mark.parametrize('field', ['headline', 'event_name', 'source'])
+@pytest.mark.parametrize('address', ADDRESSES)
+def test_weather_text_that_looks_like_an_address_is_never_queued_or_charged(tmp_path, budget, field, address):
+    record, language, name = item(CARDS['weather-1-zh'])
+    if field == 'source':
+        record = dict(record, sources=[dict(record['sources'][0], title=address)])
+    else:
+        record = dict(record, facts=dict(record['facts'], **{field: address}))
+    assert worker.card_key(record, language, name) is None
+    model = Model()
+    subject = service(tmp_path, budget, model)
+    assert subject.lookup([(record, language, name)]) == [None]
+    assert not subject.work_once()
+    assert not model.requests and not rows(budget)
+
+
+@pytest.mark.parametrize('case_id', sorted(c for c in CARDS if c.startswith('weather-')))
+def test_official_weather_wording_still_gets_model_advice(case_id):
+    record, language, name = item(CARDS[case_id])
+    assert worker.card_key(record, language, name) is not None
+    for headline in ('降雨量可达2.5毫米，阵风8级', '能见度小于0.5公里', 'Gusts up to 8.5 metres per second', 'QWeather'):
+        assert worker.card_key(dict(record, facts=dict(record['facts'], headline=headline)), language, name) is not None
+
+
 @pytest.mark.parametrize('reply', [
     dict(REPLY, usage=dict(REPLY['usage'], total_tokens=2)),
     dict(REPLY, choices=[dict(REPLY['choices'][0], finish_reason='length')]),

@@ -13,6 +13,7 @@ import hashlib
 from http.client import HTTPException, HTTPSConnection
 import json
 import logging
+import re
 import socket
 import sqlite3
 import sys
@@ -51,6 +52,21 @@ def model_request(record, language, name):
     return request
 
 
+# Row 1f of docs/privacy/outbound-dataflow.md: no full address goes to the model. Supplier text that looks like an
+# address in any spelling (bit.ly/x, x.co, 气象.中国, example·com, a zero-width space inside) keeps the template
+# (#3385 review). Stricter than the card's own check on purpose: a false hit only costs the model sentence.
+_INVISIBLE = re.compile('[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e'
+                        '\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]')
+_DOT = '[.\u3002\uff61\uff0e\u00b7\u30fb\u2022\u2027\u2219\u22c5\u2024\u0701\ua4f8]'
+_ADDRESS = re.compile(r'[/\\@]|[^\W_]\s?' + _DOT + r'\s?[^\W\d_]|\d+\.\d+\.\d+|点\s?[a-z]{2,}'
+                      r'|[\[({<]\s?(?:' + _DOT + r'|dot|点)\s?[\])}>]', re.IGNORECASE)
+
+
+def _looks_like_address(text):
+    text = _INVISIBLE.sub('', rt._fold(_INVISIBLE.sub('', text)))
+    return bool(rt._LINK.search(text) or '://' in text or _ADDRESS.search(text))
+
+
 def card_key(record, language, name):
     """The cache key of a card, or None for a card no model text can go on."""
     try:
@@ -61,7 +77,7 @@ def card_key(record, language, name):
         if record['kind'] == 'weather_alert':
             fields = [record['facts'].get('event_name', ''), record['facts']['headline'],
                       *(source['title'] for source in record['sources'])]
-            if any(rt._LINK.search(text) or '://' in text for text in map(rt._fold, fields)):
+            if any(_looks_like_address(text) for text in fields):
                 return None
         fixed = rt.template(record, language, name=name)
         if fixed is None:
