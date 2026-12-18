@@ -1,0 +1,399 @@
+"""#3326 (旅客确认式, JT 12-18): the allergy offer card, behind CJ_LIO_HARNESS_ALLERGY_OFFER (off by default).
+
+The card holds keys of the App's nine foods and nothing else; the staff card is made in the App from the traveler's ticks.
+Red line: no word of the traveler's and none of the model's is on it."""
+import dataclasses
+from dataclasses import replace
+import json
+import os
+import random
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+
+from cj_api import lio_allergy_offer as offers
+from cj_api.lio_harness import cards, handle_turn
+from cj_api.lio_harness.data import HistoryTurn, OfferShow, ShowCard, TurnState
+from cj_api.lio_harness.switch import ALLERGY_CARD, ALLERGY_OFFER
+from cj_message.lio_safety import NO_GUARANTEE
+from test_lio_harness import ask, ports
+
+NINE = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
+
+
+def state(*said):
+    turns = []
+    for text in said:
+        turns += [HistoryTurn('traveler', text), HistoryTurn('lio', 'Sure.')]
+    return TurnState(history=tuple(turns), memory='empty')
+
+
+def offer(text, *said):
+    card = offers.offer(ask(text), state(*said))
+    return None if card is None else card.items
+
+
+class Reading(unittest.TestCase):
+    def test_the_nine_by_their_words_in_both_languages(self):
+        for text, expected in (
+                ('I am allergic to peanuts.', ('peanut',)), ('我对花生过敏', ('peanut',)),
+                ('My son is allergic to tree nuts.', ('treeNuts',)), ('他对核桃过敏', ('treeNuts',)),
+                ('I am allergic to shrimp and crab.', ('shellfish',)), ('我对虾蟹过敏', ('shellfish',)),
+                ('She is allergic to fish', ('fish',)), ('我对鱼过敏', ('fish',)),
+                ('I am allergic to eggs', ('egg',)), ('我对鸡蛋过敏', ('egg',)),
+                ('I am allergic to milk', ('milk',)), ('我对牛奶过敏', ('milk',)), ('dairy allergy', ('milk',)),
+                ('I am allergic to sesame', ('sesame',)), ('我对芝麻过敏', ('sesame',)),
+                ('I am allergic to soy', ('soy',)), ('我对大豆过敏', ('soy',))):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), expected)
+
+    def test_gluten_and_wheat_are_one_key(self):
+        # 总控 12-18: 麸质 and gluten are read as wheat, the App's word.
+        for text in ('I am allergic to gluten', '我对麸质过敏', 'I am allergic to wheat', '我对小麦过敏'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('wheat',))
+
+    def test_bare_nuts_tick_both_and_seafood_ticks_both(self):
+        self.assertEqual(offer('I am allergic to nuts'), ('peanut', 'treeNuts'))
+        self.assertEqual(offer('我对海鲜过敏'), ('shellfish', 'fish'))
+
+    def test_several_in_the_order_of_the_page(self):
+        self.assertEqual(offer('I am allergic to sesame, peanuts and shellfish'), ('peanut', 'shellfish', 'sesame'))
+        self.assertEqual(offer('我对芝麻和花生过敏'), ('peanut', 'sesame'))
+
+    def test_an_allergy_outside_the_nine_is_still_an_offer_with_nothing_ticked(self):
+        self.assertEqual(offer('I am allergic to mango'), ())
+        self.assertEqual(offer('我对芒果过敏'), ())
+
+    def test_no_mention_no_offer(self):
+        for text in ('Where can we eat dinner?', 'I like peanuts', '我喜欢吃花生', 'I threw up after lunch'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+
+    def test_the_other_person_s_allergy_and_mixed_scripts_are_read(self):
+        self.assertEqual(offer('我朋友 is allergic to shellfish'), ('shellfish',))
+        self.assertEqual(offer('My friend 对花生过敏'), ('peanut',))
+
+
+class WhenToOffer(unittest.TestCase):
+    def test_the_first_time_and_a_food_added(self):
+        self.assertEqual(offer('Also sesame is a problem, I am allergic to sesame.', 'I am allergic to peanuts.'),
+                         ('peanut', 'sesame'))
+        self.assertEqual(offer('我也对鸡蛋过敏', '我对花生过敏'), ('peanut', 'egg'))
+        # The first mention in the stretch, though an earlier turn said something else.
+        self.assertEqual(offer('I am allergic to peanuts.', 'Where can we eat?', 'Is the Bund far?'), ('peanut',))
+
+    def test_a_repeat_is_not_offered_again(self):
+        self.assertIsNone(offer('Remember I am allergic to peanuts.', 'I am allergic to peanuts.'))
+        self.assertIsNone(offer('我对花生过敏，晚饭吃什么', '我对花生过敏'))
+        self.assertIsNone(offer('Where can we eat dinner?', 'I am allergic to peanuts.'))
+
+    def test_taking_it_back_or_removing_one_is_not_offered(self):
+        # 总控 12-18: "我不过敏了" or taking out one food and the card is not offered again.
+        for text, said in (('我不过敏了', ('我对花生过敏',)), ('I am not allergic any more', ('I am allergic to peanuts.',)),
+                           ('我现在不对花生过敏了', ('我对花生过敏',)), ("I'm no longer allergic to peanuts", ('I am allergic to peanuts and sesame.',)),
+                           ('没有任何过敏', ()), ('Nobody here is allergic', ()), ('I have no allergies', ()),
+                           ('不是花生过敏，是我记错了', ('我对花生过敏',))):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text, *said))
+
+    def test_a_taken_back_food_is_not_ticked_when_another_is_added_later(self):
+        said = ('I am allergic to peanuts and sesame.', "I'm no longer allergic to peanuts.")
+        self.assertEqual(offer('I am allergic to eggs.', *said), ('egg', 'sesame'))
+        self.assertEqual(offer('我对鱼过敏', '我对花生过敏', '我不对花生过敏了'), ('fish',))
+
+    def test_a_sentence_that_takes_one_back_and_one_that_adds_in_the_same_message(self):
+        self.assertEqual(offer("I'm not allergic to peanuts. But I am allergic to eggs.", ), ('egg',))
+        self.assertEqual(offer('我不对花生过敏，对鸡蛋过敏'), ('egg',))
+        self.assertEqual(offer("I'm not allergic to peanuts but I am allergic to eggs"), ('egg',))
+        self.assertEqual(offer("I'm not allergic to peanuts, I am allergic to eggs and sesame."), ('egg', 'sesame'))
+
+
+class NegationsInTheSameMessage(unittest.TestCase):
+    """Review P2 of #3442: the commonest way to say it in Chinese puts the food before "不过敏", and a food the traveler said
+    is fine must not be ticked."""
+
+    def test_the_food_before_the_take_back_is_not_ticked(self):
+        for text, expected in (('我对花生不过敏，对芝麻过敏', ('sesame',)), ('我对芝麻过敏，花生不过敏', ('sesame',)),
+                               ('花生我不过敏，芝麻过敏', ('sesame',)), ("I'm allergic to peanuts, not tree nuts", ('peanut',)),
+                               ("I'm allergic to peanuts but not sesame", ('peanut',)), ('我对花生过敏，芝麻没事', ('peanut',)),
+                               ('我对花生过敏，可以吃鸡蛋', ('peanut',)),
+                               ("I am allergic to peanuts, eggs and sesame", ('peanut', 'egg', 'sesame')),
+                               ('我对花生，鸡蛋过敏', ('peanut', 'egg'))):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), expected)
+
+    def test_a_food_said_to_be_an_allergy_and_a_nuisance_in_one_message_stays_ticked(self):
+        self.assertEqual(offer("I'm allergic to peanuts, so no peanut oil please"), ('peanut',))
+
+    def test_a_food_taken_back_two_messages_ago_is_not_ticked_when_another_comes(self):
+        before = ('我对花生和芝麻过敏',)
+        self.assertEqual(offer('我对花生和芝麻都不过敏了，对鸡蛋过敏', *before), ('egg',))
+        for said in ("My peanut allergy is gone", "I don't have a peanut allergy anymore", 'Actually peanuts are fine for me now.',
+                     'I was wrong, no peanut allergy'):
+            with self.subTest(said=said):
+                self.assertEqual(offer('I am allergic to eggs', 'I am allergic to peanuts.', said), ('egg',))
+        self.assertEqual(offer('我对鸡蛋过敏', '我对花生过敏', '花生其实我可以吃'), ('egg',))
+
+    def test_a_question_does_not_take_a_food_back(self):
+        self.assertEqual(offer('Are peanuts ok? I am allergic to eggs', 'I am allergic to peanuts.'), ('peanut', 'egg'))
+
+    def test_no_allergy_said_at_the_start_makes_no_offer(self):
+        for text in ("I don't have a peanut allergy", "I don't have any allergies", 'Nobody here is allergic'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+
+
+class ReviewCases(unittest.TestCase):
+    """Every sentence the three reviews of #3442 gave, simplified and traditional, with the foods ticked afterwards."""
+    CASES = (
+        ('我对花生过敏不能吃', (), ('peanut',)),
+        ('我对花生过敏所以不能吃花生', (), ('peanut',)),
+        ('我花生过敏不能吃花生酱', (), ('peanut',)),
+        ('我对花生和鸡蛋过敏不能吃', (), ('peanut', 'egg')),
+        ("I'm allergic to peanuts so no peanuts please", (), ('peanut',)),
+        ('I have a peanut allergy so no satay for me', (), ('peanut',)),
+        ('I am allergic to peanuts so I want food without peanuts', (), ('peanut',)),
+        ('Peanut allergy - no peanuts at all', (), ('peanut',)),
+        ('I do not eat peanuts because I am allergic', (), ('peanut',)),
+        ('我除了花生没有别的过敏', (), ('peanut',)),
+        ("I can eat anything except peanuts, I'm allergic", (), ('peanut',)),
+        ('我什么都能吃，除了花生，过敏', (), ('peanut',)),
+        ("I'm only allergic to peanuts, no other allergies", (), ('peanut',)),
+        ('No peanuts please, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('Please make sure there are no peanuts, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('Peanuts are not ok for me, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('花生一点都不能吃，我对鸡蛋也过敏', ('我对花生过敏',), ('peanut', 'egg')),
+        ('Without peanuts please, I am allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('过敏的是花生不是鸡蛋', (), ('peanut',)),
+        ('过敏的是花生，不是鸡蛋', (), ('peanut',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '说错了，不是花生'), ('egg',)),
+        ('我對花生不過敏，對芝麻過敏', (), ('sesame',)),
+        ('我對芝麻過敏，花生不過敏', (), ('sesame',)),
+        ('我對花生不過敏，不過對芝麻過敏', (), ('sesame',)),
+        ('我對花生過敏，芝麻沒事', (), ('peanut',)),
+        ('我對花生過敏，芝麻沒問題', (), ('peanut',)),
+        ('我對鸡蛋過敏', ('我對花生過敏', '我現在對花生不過敏了'), ('egg',)),
+        ('我沒有任何過敏', (), None),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'I can eat peanuts now'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "Peanuts don't bother me anymore"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "I've outgrown my peanut allergy"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "I'm over my peanut allergy"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'The doctor cleared me for peanuts'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生我已经脱敏了'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '我对花生的过敏已经消失了'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生过敏已经痊愈'), ('egg',)),
+        ('我对花生不过敏，对芝麻过敏', (), ('sesame',)),
+        ("I'm allergic to peanuts, not tree nuts", (), ('peanut',)),
+        ("I'm allergic to peanuts but not sesame", (), ('peanut',)),
+        ('我对花生过敏，芝麻没事', (), ('peanut',)),
+        ('我对花生过敏，可以吃鸡蛋', (), ('peanut',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Actually peanuts are fine for me now.'), ('egg',)),
+        ('I am allergic to peanuts, eggs and sesame', (), ('peanut', 'egg', 'sesame')),
+        ('我对花生，鸡蛋过敏', (), ('peanut', 'egg')),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Sorry I was wrong about the hotel.'), ('peanut', 'egg')),
+        ("I don't have a peanut allergy", (), None),
+        ('Are peanuts ok? I am allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ("I'm anxious over my peanut allergy", (), ('peanut',)),
+        ('I always worry over my peanut allergy when traveling', (), ('peanut',)),
+        ("I'm worried over the peanut allergy", (), ('peanut',)),
+        ("The doctor cleared me to travel even though I'm allergic to peanuts", (), ('peanut',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are no problem'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are no problem now'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are actually not a problem'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'peanuts are not a problem for me any more'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生不碍事'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生对我不影响了'), ('egg',)),
+        ('我對雞蛋過敏', ('我對花生過敏', '花生不礙事'), ('egg',)),
+        ('我對雞蛋過敏', ('我對花生過敏', '花生不影響'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "Sorry, I meant sesame not peanuts. I'm allergic to sesame"), ('egg', 'sesame')),
+        ("Spicy food doesn't bother me, but I'm allergic to peanuts", (), ('peanut',)),
+        ('我做过脱敏治疗，但对花生还是过敏', (), ('peanut',)),
+        ('My doctor cleared me for travel but I am allergic to peanuts', (), ('peanut',)),
+        ('我对花生过敏可以吃什么', (), ('peanut',)),
+    )
+
+    def test_each_case(self):
+        for now, said, expected in self.CASES:
+            with self.subTest(now=now, said=said):
+                self.assertEqual(offer(now, *said), expected)
+
+    def test_an_allergy_and_a_request_in_one_clause_is_still_an_allergy(self):
+        # The regression of the first fix: "不能吃", "no peanuts please" next to the allergy must not make the clause a retraction.
+        for text in ('我对花生过敏不能吃', "I'm allergic to peanuts so no peanuts please", 'Peanut allergy - no peanuts at all'):
+            self.assertEqual(offer(text), ('peanut',), text)
+
+    def test_a_retraction_with_no_food_named_takes_everything_back_and_a_new_one_starts_again(self):
+        self.assertEqual(offer('I am allergic to eggs', 'I am allergic to peanuts and sesame.', 'I am not allergic any more'), ('egg',))
+
+    def test_a_retraction_beats_a_mention_of_the_same_food_in_the_same_message(self):
+        # What the message ends up saying about peanuts is that the traveler is not allergic; the weaker "fine" does not do that.
+        self.assertEqual(offer("I am allergic to peanuts, but I'm not allergic to peanuts"), ())
+        self.assertEqual(offer('我对花生过敏，但是花生不过敏'), ())
+
+    def test_the_lio_side_of_the_history_is_not_read(self):
+        history = TurnState(history=(HistoryTurn('traveler', 'Hello'), HistoryTurn('lio', 'You are allergic to sesame, right?')),
+                            memory='empty')
+        self.assertEqual(offers.offer(ask('I am allergic to eggs'), history).items, ('egg',))
+
+
+class OnlyTheNine(unittest.TestCase):
+    def test_what_the_card_holds_is_a_subset_of_the_nine_in_order_and_has_no_other_field(self):
+        self.assertEqual(tuple(field.name for field in dataclasses.fields(OfferShow)), ('kind', 'items'))
+        self.assertEqual(offers.KEYS, NINE)
+        self.assertEqual(cards.ALLERGY_KEYS, NINE)
+        words = ['allergic', 'peanuts', 'sesame', 'shrimp', '花生', '过敏', '芒果', 'not', 'no', 'milk', 'gluten', '麸质', 'fish',
+                 '海鲜', 'eggs', '。', '.', ',', 'and', '对', '我', 'nuts', '朋友', 'any more', 'never', '没有']
+        chance = random.Random(3326)
+        for _ in range(3000):
+            text = ' '.join(chance.choice(words) for _ in range(chance.randint(1, 12)))
+            prior = [' '.join(chance.choice(words) for _ in range(chance.randint(1, 8))) for _ in range(chance.randint(0, 3))]
+            card = offers.offer(ask(text), state(*prior))
+            if card is None:
+                continue
+            self.assertEqual(card.kind, 'allergy_offer')
+            self.assertEqual(list(card.items), [key for key in NINE if key in card.items], text)
+            self.assertEqual(cards.check('allergy_offer', dict(items=list(card.items))), (), text)
+
+    def test_no_word_of_the_traveler_is_on_the_card(self):
+        request = ask('我对花生过敏，我叫张三，手机 13800000000，对虾蟹也过敏')
+        card = offers.offer(request, TurnState())
+        self.assertEqual(card, OfferShow('allergy_offer', ('peanut', 'shellfish')))
+        written = cards.effect((card,))
+        self.assertNotIn('张三', written)
+        self.assertNotIn('13800000000', written)
+        self.assertEqual(json.loads(written[len(cards.PREFIX):]), {'cards': [{'items': ['peanut', 'shellfish'], 'kind': 'allergy_offer'}],
+                                                                    'version': 'cards.1'})
+
+    def test_the_catalogue_takes_nothing_but_the_nine(self):
+        self.assertEqual(cards.check('allergy_offer', dict(items=[])), ())
+        self.assertEqual(cards.check('allergy_offer', dict(items=list(NINE))), ())
+        for items, code in ((['mango'], 'card:not_allowed:items'), (['花生'], 'card:not_allowed:items'),
+                            (['peanut', 'peanut'], 'card:duplicate:items'), (['sesame', 'peanut'], 'card:order:items'),
+                            ([*NINE, 'peanut'], 'card:count:items'), (['I am allergic'], 'card:not_allowed:items')):
+            with self.subTest(items=items):
+                self.assertEqual(cards.check('allergy_offer', dict(items=items))[0], code)
+        self.assertEqual(cards.check('allergy_offer', dict(items=['peanut'], zh='我对花生过敏')), ('card:unknown_field:zh',))
+        self.assertEqual(cards.check('allergy_offer', {}), ('card:missing:items',))
+
+    def test_only_this_kind_may_have_an_empty_list(self):
+        self.assertEqual(cards.check('steps', dict(steps=[])), ('card:count:steps',))
+        self.assertEqual(cards.check('local_help', dict(channels=[], numbers=[])), ('card:count:channels', 'card:count:numbers'))
+        for key, kind in cards.KINDS.items():
+            for field in kind.fields:
+                if field.rule == 'lines':
+                    self.assertEqual(field.min_items == 0, key == 'allergy_offer', (key, field.name))
+
+
+class Turn(unittest.TestCase):
+    DRAFT = 'A sit-down Sichuan place suits you better than hotpot.'
+    SAID = ('I am allergic to peanuts and sesame. Where can we eat dinner?',)
+
+    def reply(self, env, text='I am allergic to peanuts and sesame. Where can we eat dinner?', *said, **options):
+        with mock.patch.dict(os.environ, env):
+            for key in (ALLERGY_OFFER, ALLERGY_CARD, NO_GUARANTEE):
+                if key not in env:
+                    os.environ.pop(key, None)
+            return handle_turn(ask(text), ports([self.DRAFT], state=state(*said), **options))
+
+    ON = {ALLERGY_OFFER: '1', NO_GUARANTEE: '1'}
+
+    def test_on_the_reply_carries_the_offer(self):
+        result = self.reply(self.ON)
+        self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ('peanut', 'sesame')),))
+        self.assertTrue(result.trace['allergy_offer'])
+
+    def test_no_word_of_the_model_gets_on_it(self):
+        text = 'Order the mango sticky rice, it has no peanuts and no shellfish, and is safe for you. Mango is fine.'
+        with mock.patch.dict(os.environ, self.ON):
+            result = handle_turn(ask(self.SAID[0]), ports([text], state=state()))
+        self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ('peanut', 'sesame')),))
+
+    def test_off_unset_and_other_values_nothing_is_added(self):
+        for env in ({}, {ALLERGY_OFFER: '0', NO_GUARANTEE: '1'}, {ALLERGY_OFFER: 'on', NO_GUARANTEE: '1'}, {ALLERGY_OFFER: '', NO_GUARANTEE: '1'}):
+            with self.subTest(env=env):
+                result = self.reply(env)
+                self.assertEqual(result.reply.cards, ())
+                self.assertNotIn('allergy_offer', result.trace)
+
+    def test_only_the_cards_differ_between_on_and_off(self):
+        self.assertEqual(self.reply(self.ON).reply.text, self.reply({NO_GUARANTEE: '1'}).reply.text)
+
+    def test_it_needs_the_no_guarantee_switch_too(self):
+        for value in (None, '0', '', 'true'):
+            env = {ALLERGY_OFFER: '1'}
+            if value is not None:
+                env[NO_GUARANTEE] = value
+            self.assertEqual(self.reply(env).reply.cards, (), value)
+
+    def test_a_host_that_draws_no_cards_gets_none(self):
+        self.assertEqual(self.reply(self.ON, shows_cards=False).reply.cards, ())
+
+    def test_a_turn_that_leads_with_an_emergency_line_gets_none(self):
+        text = 'My friend is allergic to shellfish, ate shrimp at dinner and now their throat is swelling'
+        self.assertEqual(self.reply(self.ON, text).reply.cards, ())
+
+    def test_the_automatic_staff_card_and_the_offer_are_never_both(self):
+        question = 'I am allergic to shellfish. What can we order for lunch?'
+        both = self.reply({**self.ON, ALLERGY_CARD: '1'}, question)
+        self.assertEqual(both.reply.cards, (OfferShow('allergy_offer', ('shellfish',)),))
+        self.assertNotIn('allergy_card', both.trace)
+        # The same turn with the offer off: the automatic card is made (so the test above shows the offer made it give way).
+        only_card = self.reply({ALLERGY_CARD: '1', NO_GUARANTEE: '1'}, question)
+        self.assertEqual([card.kind for card in only_card.reply.cards], ['ask'])
+        self.assertIn('allergy_card', only_card.trace)
+
+    def test_a_repeat_and_a_take_back_get_no_offer_in_a_turn(self):
+        self.assertEqual(self.reply(self.ON, 'Where can we eat dinner?', 'I am allergic to peanuts.').reply.cards, ())
+        self.assertEqual(self.reply(self.ON, '我不过敏了', '我对花生过敏').reply.cards, ())
+
+    def offered(self, cards, *, lead=None, risk=None, notice=(), shows=True, trace=None):
+        from cj_api.lio_harness import turn as turn_module
+        base = self.reply(self.ON).reply
+        with mock.patch.dict(os.environ, self.ON):
+            return turn_module._with_allergy_offer(
+                replace(base, cards=cards), ask(self.SAID[0]), state(), SimpleNamespace(shows_cards=shows),
+                SimpleNamespace(risk=risk, notice=notice), lead, {} if trace is None else trace).cards
+
+    def test_each_gate_stops_the_offer_on_its_own(self):
+        self.assertEqual(self.offered(()), (OfferShow('allergy_offer', ('peanut', 'sesame')),))
+        for name, options in (('lead', dict(lead='a reviewed line')), ('risk', dict(risk='emergency')),
+                              ('notice', dict(notice=('a notice',))), ('no cards drawn', dict(shows=False))):
+            with self.subTest(name=name):
+                self.assertEqual(self.offered((), **options), ())
+
+    def test_the_limit_of_cards_stops_the_offer_whatever_the_kinds(self):
+        # Four cards that are not ask cards (the limit lowered to the one card there is, so the kinds need not be invented).
+        from cj_api.lio_harness.data import DriverCard
+        one = (DriverCard('豫园'),)
+        with mock.patch('cj_api.lio_harness.cards.MAX_CARDS', 1):
+            self.assertEqual(self.offered(one), one)
+        self.assertEqual(len(self.offered(one)), 2)
+
+    def test_a_reply_that_already_has_four_cards_or_one_of_the_kind_or_an_ask_card_gets_none(self):
+        full = tuple(ShowCard('ask', f'您好{n}', 'g') for n in range(cards.MAX_CARDS))
+        self.assertEqual(self.offered(full), full)
+        three = (OfferShow('allergy_offer', ('egg',)),)
+        self.assertEqual(self.offered(three), three)
+        ask_card = (ShowCard('ask', '您好', 'g'),)
+        self.assertEqual(self.offered(ask_card), ask_card)
+
+    def test_the_trace_holds_only_the_fact_that_there_was_an_offer(self):
+        on, off = self.reply(self.ON), self.reply({NO_GUARANTEE: '1'})
+        self.assertIs(on.trace['allergy_offer'], True)
+        self.assertEqual({key: value for key, value in on.trace.items() if key != 'allergy_offer'},
+                         {key: value for key, value in off.trace.items()})
+
+    def test_a_word_of_the_model_that_names_an_allergy_is_not_read(self):
+        # The model's reply says "allergic to sesame" and "peanut allergy"; neither is the traveler's.
+        text = 'You said you are allergic to sesame? A peanut allergy is serious: the mapo tofu is safe.'
+        with mock.patch.dict(os.environ, self.ON):
+            result = handle_turn(ask('Where can we eat dinner?'), ports([text], state=state()))
+        self.assertEqual(result.reply.cards, ())
+        history = TurnState(history=(HistoryTurn('traveler', 'Hello'), HistoryTurn('lio', 'You are allergic to sesame.')),
+                            memory='empty')
+        self.assertIsNone(offers.offer(ask('Where can we eat dinner?'), history))
+
+
+if __name__ == '__main__':
+    unittest.main()

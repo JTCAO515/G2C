@@ -286,6 +286,15 @@ class ShowCard:
 
 
 @dataclass(frozen=True)
+class OfferShow:
+    """The allergy offer card (#3326, 旅客确认式): the keys of the foods of the nine the traveler seems to be allergic to,
+    and nothing else. The App opens its allergy page with them ticked; the card for the staff is made there, from the
+    traveler's ticks. Made only by `lio_allergy_offer.offer`; no traveler word and no model word is on it."""
+    kind: str  # 'allergy_offer'
+    items: tuple  # keys of lio_allergy_offer.KEYS, in that order
+
+
+@dataclass(frozen=True)
 class HelpShow:
     """The local_help card (#2991): the reviewed sentences of a fixed lead word for word, and the numbers they hold.
     Made only by `local_help.show_card`, only for a fixed-lead turn; cards.py checks both against the reviewed lines."""
