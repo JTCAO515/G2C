@@ -384,3 +384,13 @@ def test_softened_and_listed_negatives_keep_their_sign():
     assert proof.unproved('Your museum preference is saved.', ("I don't really like museums",)) == [0]
     assert proof.unproved('博物馆偏好已保存。', ('我不是很喜欢博物馆',)) == [0]
     assert proof.unproved('Your preference for avoiding museums is saved.', ('I avoid places like museums',)) == []
+
+
+@pytest.mark.parametrize('text', ['你的博物馆偏好已在档。', '你的博物馆偏好已经保存了。', '您的博物馆偏好已保存。',
+                                  '你的不吃辣偏好已在档。', '你的精品酒店偏好已经记录。', '你喜欢博物馆的偏好已在档。',
+                                  '您对博物馆的偏好已在档。'])
+def test_whose_preference_it_is_does_not_count_as_its_topic(text):
+    assert proof.unproved(text, ('我喜欢精品酒店', '我喜欢博物馆', '不吃辣')) == []
+    assert proof.unproved(text, ('博物馆', '精品酒店', '我不吃辣')) == []
+    assert proof.unproved(text, ('我喜欢公园', '我喜欢夜市')) == [0]
+    assert proof.unproved(text, None) == [0]
