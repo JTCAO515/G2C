@@ -428,14 +428,32 @@ class AllergyWordingsTest(unittest.TestCase):
         "I can't have dairy", 'no peanuts please', 'never eat mango', 'alergia a los mariscos', 'soy alérgico', 'soy alergica',
         'アレルギー', '알레르기', 'guomin', 'guo min', '我对芒果guomin', '🚫🥜', '⚠️🥜', '❌🦐', '⛔ 🐟',
     )
+    # Second round (review of #3426): the orders of words and the foods the first list left out.
+    MORE = (
+        '不吃螃蟹', '不吃龙虾', '不吃甲壳类', '不吃生蚝', '不吃牡蛎', '不吃蛤蜊', '不吃鱿鱼', '不吃荞麦', '我不喝牛奶', '我不能喝牛奶',
+        '喝不了牛奶', '花生不能吃', '一点花生都不能碰', '不能吃任何坚果', '不碰花生', '沾不得花生', '吃不得花生', '别放花生',
+        '不要放花生', '请不要加花生', '菜里不要坚果', '不要花生', '去掉花生', '花生不行',
+        '吃了海鲜会有反应', '吃芒果有反应', '对芒果反应很大', '我对芒果的反应很大', '我海鲜不耐受', '我对小麦不耐受',
+        'avoid tree nuts', 'no tree nuts', "I can't eat any nuts", "can't have any shellfish", 'peanut-free', 'nut free',
+        'dairy-free', 'egg-free', 'I carry epinephrine', 'Auvi-Q', 'I react badly to shrimp', 'I reacted to shellfish',
+        'food sensitivities', 'no lobster', 'alergias', 'alérgicos', '알러지',
+        '⛔️🥜', '🙅🥜', '❌🦪', '❌🦑', '❌🍳', '🥜❌', '🚫🐚', '不要🥜',
+        '过－敏', '过—敏', '过~敏', '过、敏', '过\u00ad敏', '过\ufe0f敏', '过了敏', 'guò mǐn', '敏感体質', '喘不上气', '透不过气', '呼吸不畅',
+    )
     ORDINARY = (
         '我不吃辣', '少辣', '口味清淡', 'I prefer quiet entrances', 'I like long walks', '我喜欢博物馆', '看bee hives', 'Chinese food',
         '我想吃火锅', '吃饭时不要太吵', '我不喜欢人多的地方', 'I like noodles', '我会去长城', '我就想看看长城', 'no spicy food',
-        'I do not like crowds', '🚫🚗', '❌ 排队', '⚠️ 安静的入口',
+        'I do not like crowds', '🚫🚗', '❌ 排队', '⚠️ 安静的入口', '不吃香菜', '不吃葱', '不吃羊肉', '不要太吵', '不要人多',
+        '不要排队', '不要太贵的酒店',
     )
 
     def test_the_wordings_are_sensitive(self):
         for text in self.SENSITIVE:
+            with self.subTest(text=text):
+                self.assertTrue(sensitive(text))
+
+    def test_the_second_round_of_wordings_is_sensitive(self):
+        for text in self.MORE:
             with self.subTest(text=text):
                 self.assertTrue(sensitive(text))
 
@@ -450,3 +468,11 @@ class AllergyWordingsTest(unittest.TestCase):
                      'epi-pen', '哮喘', 'anaphylaxis'):
             with self.subTest(text=text):
                 self.assertTrue(sensitive(text))
+
+    def test_a_food_the_traveler_does_not_eat_is_not_filed_under_faith(self):
+        # The private classifier reads the branches of the pattern; a stray 牛 in the "does not eat" branch once made
+        # "我不吃花生" a religion line (review of #3426).
+        from cj_api.lio_memory_private import private_categories
+        for text in ('我不吃花生', '我不喝牛奶', '不吃螃蟹'):
+            with self.subTest(text=text):
+                self.assertEqual(private_categories(text), frozenset({'health'}))
