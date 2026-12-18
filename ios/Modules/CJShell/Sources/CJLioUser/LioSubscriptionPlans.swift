@@ -42,7 +42,7 @@ enum LioSubscriptionPlans {
               values: [.text(en: "10 a day", zh: "每天 10 张"), .included, .included]),
         .init(id: "trips", en: "Saved trip plans", zh: "保存的行程",
               values: [.text(en: "3", zh: "3 个"), highLimit, highLimit]),
-        .init(id: "tools", en: "Taxi, Nearby and Metro", zh: "打车、附近与地铁",
+        .init(id: "tools", en: LioRideFeature.english("Ride, Nearby and Metro"), zh: "打车、附近与地铁",
               values: [.included, .included, .included]),
         .init(id: "human", en: "Local help from our team", zh: "我方人员本地协助",
               values: [.excluded, .excluded, .text(en: "Planned", zh: "规划中")]),

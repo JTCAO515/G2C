@@ -24,7 +24,7 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
         case .payment: language.text("Set up mobile payment", "开通手机支付")
         case .internet: language.text("Get online", "解决上网")
         case .transfer: language.text("Leaving the airport", "出机场：接机或交通")
-        case .taxi: language.text("Taxi to your hotel", "打车去酒店")
+        case .taxi: language.ride("Ride to your hotel", "打车去酒店")
         case .emergency: language.text("Emergency help", "应急求助")
         }
     }
