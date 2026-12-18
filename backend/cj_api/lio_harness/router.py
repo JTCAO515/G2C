@@ -2,7 +2,7 @@
 before the rules; one light model call (ports.classify) only for a message no rule recognised."""
 from dataclasses import dataclass
 
-from .intents import BY_KEY, GENERAL, INTENTS, Intent
+from .intents import BY_KEY, GENERAL, INTENTS, TRIP_EDIT, Intent
 
 
 @dataclass(frozen=True)
@@ -84,7 +84,7 @@ _MEMORY_KEYS = ('memory_command', 'memory_query')
 _FIRST = frozenset({'crisis', 'emergency', 'medical', 'police'})
 
 
-def route_intent(request, state, gate, *, classify=None, memory_intent=None):
+def route_intent(request, state, gate, *, classify=None, memory_intent=None, trip_edit=None):
     def route(intent, by):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
@@ -109,6 +109,10 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None):
     # A message about the trip goes back to the old chain whatever else it says ("删掉这条行程" changes a trip, it does
     # not delete a memory). Otherwise the memory line's recogniser is asked before the remaining rows.
     if matched is not None and matched.channel == 'legacy':
+        # #2644: `trip_edit` is the host's, None unless its switch is on. A dialogue the old planner is waiting in was
+        # sent back above and never gets here.
+        if matched.key == 'trip_plan' and trip_edit is not None and trip_edit(request, state, gate):
+            return route(TRIP_EDIT, 'rule')
         return route(matched, 'rule')
     if memory_intent is not None:
         key = memory_intent(request, state)

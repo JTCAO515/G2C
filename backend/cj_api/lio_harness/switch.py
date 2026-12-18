@@ -29,6 +29,10 @@ TRIP_READ = 'CJ_LIO_HARNESS_TRIP_READ'
 # #2655: retry only a settled but unusable answer. Missing receipts still stop the RUN.
 # Only '0' or '1'. Off preserves the existing provider behavior.
 EMPTY_REASK = 'CJ_LIO_EMPTY_REASK'
+# #2644: a message that changes a saved trip stays on the new chain and its model gets `edit_trip`, which only makes a
+# proposal the traveler confirms in the App. Needs TRIP_READ as well: the model names items by the handles of section 4.
+# Off, the route, the tool list and every request are what they were.
+TRIP_EDIT = 'CJ_LIO_HARNESS_TRIP_EDIT'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -78,6 +82,10 @@ def trip_read_enabled(*, environ=None):
 
 def empty_reask_enabled(*, environ=None):
     return _on(EMPTY_REASK, environ)
+
+
+def trip_edit_enabled(*, environ=None):
+    return _on(TRIP_EDIT, environ) and _on(TRIP_READ, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

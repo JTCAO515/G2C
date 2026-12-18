@@ -210,6 +210,9 @@ LIO_SWITCHES=frozenset({
     # #2644: the new chain reads the traveler's journey into its context (cj_api.lio_harness.switch; worker reads it; only
     # '0'/'1'). Read only. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_READ',
+    # #2644: edit_trip on the new chain, proposals only (worker reads it; only '0'/'1'; also needs CJ_LIO_HARNESS_TRIP_READ).
+    # A write path: stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
+    'CJ_LIO_HARNESS_TRIP_EDIT',
     # #2991: a fixed-lead turn also carries a `local_help` card (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off. C9 reads the three Hong Kong env files for the key before it is turned on.
     'CJ_LIO_HARNESS_LOCAL_HELP_CARD'})

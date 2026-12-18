@@ -83,3 +83,5 @@ class Ports:
     # timeline serves them as `rich.show` (LIO-answer-rich.2). The ask tier's text never points at the card
     # (failure.ASK_LEAD), so it still reads right on an App that declares only rich.1 and shows no card.
     shows_cards: bool = False
+    # (request, state, gate) -> may this trip_plan message be answered with edit_trip (#2644). None: none is.
+    trip_edit: Callable | None = None

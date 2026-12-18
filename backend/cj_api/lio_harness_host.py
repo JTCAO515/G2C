@@ -40,6 +40,9 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
+from .lio_harness.intents import EDIT_TRIP, editable
+from .lio_harness.switch import trip_edit_enabled
+from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled
@@ -312,8 +315,8 @@ class _Run:
 class WorkerModel:
     """ModelPort over the registered `model.tool_turn` operation."""
 
-    def __init__(self, run, profile):
-        self.run, self.profile = run, profile
+    def __init__(self, run, profile, *, trip_edit=False):
+        self.run, self.profile, self.trip_edit = run, profile, trip_edit
 
     def complete(self, request):
         from dataclasses import fields
@@ -347,7 +350,8 @@ class WorkerModel:
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
-            harness_place_labels=True, reask_settled=empty_reask_enabled(), **named))
+            harness_place_labels=True, reask_settled=empty_reask_enabled(),
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **named))
         text, called = [], False
         try:
             with closing(chunks):
@@ -388,16 +392,18 @@ class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
 
-    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES):
+    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES, edit=None):
         self.run, self.city, self.chinese = run, city, chinese
         self.city_tools = city_tools
+        self.edit = edit  # (call, request, state) -> ToolResult on a trip_edit turn (#2644), None on every other
 
     def definitions(self):
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
         # the list is exactly TOOLS, as before.
+        extra = () if self.edit is None else (edit_tool(),)
         if currency_enabled():
-            return tools.TOOLS + tools.OPTIONAL_TOOLS
-        return tools.TOOLS
+            return tools.TOOLS + tools.OPTIONAL_TOOLS + extra
+        return tools.TOOLS + extra
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
@@ -420,6 +426,8 @@ class WorkerTools:
         return query_of(call) if normalised is None else normalised
 
     def call(self, call, request, state):
+        if call.name == EDIT_TRIP and self.edit is not None:
+            return self.edit(call, request, state)
         parsed = tools.parse(call)
         if isinstance(parsed, ToolResult):
             return parsed
@@ -451,7 +459,8 @@ def shared_state(database, mask):
 
 def _new_state(database, mask, state, hooks):
     snapshot, changes = hooks(database, mask)
-    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes)
+    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes,
+                 write_reader=write_reader(database))
 
 
 def memory_masker(database, scope, turns):
@@ -515,6 +524,18 @@ def memory_intent(request, state):
     if command is None:
         return None
     return 'memory_query' if command.kind == 'list' else 'memory_command'
+
+
+def _editable_on_turn_gate(request, state, gate):
+    """intents.editable on the gate handle_turn routes with (#3353 review, P1): with CJ_LIO_HARNESS_SAFETY_PROFILE on, a
+    constraint the traveler stated earlier adds its key there. Offered edit_trip on the narrower gate, the turn would go
+    back to the old chain inside handle_turn, after this host had begun it; so the host asks on the same gate."""
+    from .lio_harness.switch import safety_profile_enabled
+    if safety_profile_enabled():
+        from .lio_harness.safety_profile import for_turn
+        profile = for_turn(request, state)
+        gate = safety_gate(request, replace(state, safety_profile=profile), profile)
+    return editable(request, state, gate)
 
 
 def answer_memory(worker, binding, text):
@@ -597,7 +618,8 @@ def slim_trace(trace):
                               cache_miss_tokens=call['cache_miss_tokens']))
         else:
             key = None
-            if not call['withheld'] and not undispatched(call):
+            # edit_trip is a write on the account's own connection (#2644), never a registered exit call.
+            if not call['withheld'] and call['name'] != EDIT_TRIP and not undispatched(call):
                 key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
             calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
                               ok=call['ok'], withheld=call['withheld'], content=call['content']))
@@ -758,7 +780,9 @@ class HarnessDispatch:
         run.refs = tuple(refs)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
-        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
+        trip_edit = editable if trip_edit_enabled() else None
+        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent,
+                             trip_edit=trip_edit and _editable_on_turn_gate)
         channel = route.intent.channel
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
@@ -768,7 +792,9 @@ class HarnessDispatch:
             run.memory, held = answer_memory(worker, binding, text)
             state = replace(state, memory=held)
         city, city_tools = None, ()
-        if channel in ('model', 'fixed'):
+        editing = EDIT_TRIP in route.intent.tools
+        # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).
+        if channel in ('model', 'fixed') and not editing:
             term = _weather_destination(run, request.text, state)
             if term is not None:
                 city_tools = ('weather', 'visitor_fact')
@@ -781,8 +807,10 @@ class HarnessDispatch:
             city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
-        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools),
+        edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen)) if editing else None
+        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
+                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools, edit=edit),
+                      trip_edit=trip_edit,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
