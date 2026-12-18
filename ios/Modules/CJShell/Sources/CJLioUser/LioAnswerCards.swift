@@ -1,7 +1,7 @@
 import CJMessageHTTP
 import Foundation
 
-/// Words of the tool cards under an answer (#1993). The card titles are the contract's fixed labels
+/// Words of the tool cards under an answer (#1993). Card titles use the contract labels except for the Ride display name
 /// (`LIO-answer-rich.1`, `cards` table; `LioTimelineWire.Card.Kind.labels`). The rest is not in
 /// `codex-inbox/G4/ui-copy.json`, so its wording is a placeholder for the copy review (`isPlaceholder`);
 /// "not in this version" is `LioAnswerLayoutFeature.unavailableText`, the same words the answer's buttons use.
@@ -37,7 +37,10 @@ struct LioAnswerCardPresentation: Equatable, Identifiable {
 
     var id: LioTimelineWire.Card.Kind { card.kind }
 
-    var title: String { language.text(card.kind.labels.en, card.kind.labels.zh) }
+    var title: String {
+        if card.kind == .taxi { return language.ride("Ride there", card.kind.labels.zh) }
+        return language.text(card.kind.labels.en, card.kind.labels.zh)
+    }
 
     var symbol: String {
         switch card.kind {

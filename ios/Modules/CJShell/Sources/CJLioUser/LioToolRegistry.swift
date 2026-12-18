@@ -238,7 +238,7 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.taxi, symbol: "car.fill",
-                     name: ("Taxi", "打车"), summary: ("Find a place and open DiDi", "搜地点，用滴滴打车"),
+                     name: (LioRideFeature.english("Ride"), "打车"), summary: ("Find a place and open DiDi", "搜地点，用滴滴打车"),
                      gate: .availability { $0.taxi }, parameters: LioTaxiPlace.routeParameters) { context, route in
             #if os(iOS)
             if let taxiEntry = context.taxiEntry {
@@ -379,7 +379,7 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.returnHotel, symbol: "house.and.flag",
-                     name: ("Back to Hotel", "回酒店"), summary: ("Taxi back, show cards for locals", "打车回酒店、出示卡"),
+                     name: ("Back to Hotel", "回酒店"), summary: (LioRideFeature.english("Ride back, show cards for locals"), "打车回酒店、出示卡"),
                      gate: .availability { $0.returnHotel }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioReturnHotelTools.page(language: context.language, roadbookDirectory: context.roadbookDirectory,

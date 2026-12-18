@@ -99,7 +99,9 @@ import XCTest
             close.tap()
         }
 
-        app.tabBars.buttons["Me"].tap()
+        // #3400 moved the fixture's menu content (this capture button) from the Me tab to Ask Lio's Settings page.
+        app.buttons["lio.chat.settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5), app.debugDescription)
         let capture = app.buttons["fixture.quote.capture"]
         XCTAssertTrue(capture.waitForExistence(timeout: 8))
         capture.tap()
@@ -117,10 +119,15 @@ import XCTest
         return app
     }
 
+    /// #3400 removed the starter this used to tap; the sample question is typed into the input and sent.
     private func sendSample(in app: XCUIApplication) {
-        let example = app.buttons["lio.example.0"]
-        XCTAssertTrue(example.waitForExistence(timeout: 12))
-        example.tap()
+        let composer = element("lio.composer", in: app)
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            composer.exists && composer.isEnabled && composer.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 12), .completed, app.debugDescription)
+        composer.tap()
+        composer.typeText(app.launchArguments.contains("zh-Hans") ? "在上海怎么坐地铁？" : "How do I take the metro in Shanghai?")
         app.buttons["lio.send"].tap()
     }
 

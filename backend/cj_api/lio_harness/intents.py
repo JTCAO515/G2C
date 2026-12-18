@@ -109,6 +109,18 @@ INTENTS = (
 BY_KEY = {intent.key: intent for intent in INTENTS}
 GENERAL = BY_KEY['general']
 
+# #2644: what the trip_plan row becomes for a change to a saved trip while the host offers edit_trip. Not a row of the
+# table: nothing recognises it by itself, the light classifier cannot pick it, and without the host's say it does not exist.
+EDIT_TRIP = 'edit_trip'
+TRIP_EDIT = Intent('trip_edit', 'model', tools=(EDIT_TRIP,), step_limit=3)
+
+
+def editable(request, state, gate):
+    """Whether a message the trip_plan row matched may be answered with edit_trip. Only after the safety gate found
+    nothing at all, and only when section 4 shows a saved Trip the handles can point into."""
+    return (gate.risk is None and not gate.keys and not gate.notice and state.stretch is not None
+            and state.trip is not None and state.trip.version is not None)
+
 
 def validate(intents=INTENTS, packs=None):
     """The table is checked once at import: a row that names a missing pack, tool or contract never ships."""

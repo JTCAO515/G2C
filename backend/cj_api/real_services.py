@@ -204,6 +204,10 @@ class ModelInput:
     effort:str|None=None
     # Only the admitted WorkerModel uses RUN-local labels. This marker is never a wire field.
     harness_place_labels:bool=False
+    # Internal result handling only. Not a wire field or a change to the cleanup envelope.
+    reask_settled:bool=False
+    # #2644: this admitted WorkerModel turn also offers edit_trip. Never a wire field; False leaves the tool list as it is.
+    harness_trip_edit:bool=False
 
 
 def _taxi_destination(data):
@@ -855,6 +859,9 @@ class RealTools:
             eligible=[tool for tool in selected_tools if tool['function']['name']in('fact','visitor_fact')]
             if eligible:selected_tools=eligible
             else:final_answer=True
+        reask_settled = native_turn and argument.reask_settled
+        if reask_settled and (not argument.harness_place_labels or argument.retain_unsettled_answer):
+            raise BudgetUnknown('settled reask requires the harness answer channel')
         if native_turn and argument.harness_place_labels is True:
             if (not argument.national or not argument.lio_answer or self.runtime_fragments is not None
                     or turn_profile not in (M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM)):
@@ -865,6 +872,11 @@ class RealTools:
                 dict(tool, function=dict(tool['function'], description=PLACE_LABEL_DESCRIPTIONS[tool['function']['name']]))
                 if tool['function']['name'] in PLACE_LABEL_DESCRIPTIONS else tool
                 for tool in selected_tools]
+        if native_turn and argument.harness_trip_edit is True:
+            if argument.harness_place_labels is not True:
+                raise BudgetUnknown('trip edits require a native harness turn')
+            from cj_trip.journey_tool import EDIT_TRIP_TOOL
+            selected_tools = [*selected_tools, EDIT_TRIP_TOOL]
         if self.runtime_fragments is not None:
             if exploration or tasks:raise BudgetUnknown('native4 is not a legacy national runtime text slot')
             from runtime_adapter.contract import decode,Invalid
@@ -956,6 +968,7 @@ class RealTools:
                         native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),
                         release_after_send=discussion_handoff or inputs.get('response_mode')=='lio-memory-json.1',
                         **({'guarded_connect':True} if guarded_connect else {}),
+                        **({'reask_settled':True} if reask_settled else {}),
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',

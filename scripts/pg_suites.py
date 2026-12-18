@@ -567,6 +567,42 @@ def group_lio_trip_read():
 GROUPS.update(lio_trip_read=group_lio_trip_read)
 
 
+def group_lio_trip_edit():
+    # #2644: edit_trip through TripSavePort on restricted PG with a standard account scope (needs migration 0073).
+    return _fresh_runtime_check('lio_trip_edit',55899,'cj2644_trip_edit',
+        f'/tmp/cj2644-edit-{os.getpid()}','backend/cj_api/tests/lio_trip_edit_pg.py')
+
+
+GROUPS.update(lio_trip_edit=group_lio_trip_edit)
+
+
+def group_lio_trip_wish_keep():
+    # #2211, #2426: a place with no day becomes a confirmed wish; a re-plan does not drop what the traveler settled.
+    return _fresh_runtime_check('lio_trip_wish_keep',55899,'cj2211_wish_keep',
+        f'/tmp/cj2211-wish-{os.getpid()}','backend/cj_api/tests/lio_trip_wish_keep_pg.py')
+
+
+GROUPS.update(lio_trip_wish_keep=group_lio_trip_wish_keep)
+
+
+def group_lio_trip_writes():
+    # #2690 boxes 3 and 4 with a standard account: lost reply, claims from status lines only, no identifier to the model.
+    return _fresh_runtime_check('lio_trip_writes',55900,'cj2690_trip_writes',
+        f'/tmp/cj2690-writes-{os.getpid()}','backend/cj_api/tests/lio_trip_writes_2690_pg.py')
+
+
+GROUPS.update(lio_trip_writes=group_lio_trip_writes)
+
+
+def group_trip_readback():
+    # #1723 L1: a saved Beijing trip, edited through edit_trip, read back as the App's home, roadbook request and ride.
+    return _fresh_runtime_check('trip_readback',55917,'cj1723_readback',
+        f'/tmp/cj1723-readback-{os.getpid()}','backend/cj_api/tests/trip_readback_1723_pg.py')
+
+
+GROUPS.update(trip_readback=group_trip_readback)
+
+
 def group_background_v3():
     return script('backend/run/tests/probe_background_v3.py')
 
@@ -1009,6 +1045,15 @@ def group_lio_muted_reminders():
 GROUPS.update(lio_muted_reminders=group_lio_muted_reminders)
 
 
+def group_me_avatar():
+    # #3378: the preset avatar column on restricted PG: own-row only, closed list, erasure cascade, down refusal.
+    return _fresh_runtime_check('me_avatar',55902,'cj3378_avatar',
+        f'/tmp/cj3378-avatar-{os.getpid()}','backend/cj_api/tests/me_avatar_pg.py')
+
+
+GROUPS.update(me_avatar=group_me_avatar)
+
+
 def group_memory_model_0071():
     # #2665: migration 0071 up/down round trip, legacy-row preservation, private-storage scan and restricted roles.
     # The test builds its own private cluster at migration 70.
@@ -1220,8 +1265,8 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_save_host': 0.3,
-    'lio_trip_read': 0.3, 'lio_muted_reminders': 0.3,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'me_avatar': 0.3, 'lio_trip_save_host': 0.3,
+    'lio_trip_read': 0.3, 'lio_muted_reminders': 0.3, 'lio_trip_edit': 0.3, 'lio_trip_wish_keep': 0.3, 'lio_trip_writes': 0.3, 'trip_readback': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,

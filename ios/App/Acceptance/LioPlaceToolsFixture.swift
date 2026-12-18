@@ -34,10 +34,20 @@ private struct LioPlaceToolsFixture: View {
 
     var body: some View {
         NavigationStack {
-            LioStayView(language: chinese ? .chinese : .english,
-                        catalog: LioPlaceCatalog(library: nil, developmentPack: LioPlaceToolsSamples.pack))
+            let language: LioLanguage = chinese ? .chinese : .english
+            if ProcessInfo.processInfo.arguments.contains("--lio-stay-candidates") {
+                if let catalog = LioStayCandidatePreview.load() {
+                    LioStayView(language: language, catalog: catalog)
+                } else {
+                    Text(language.text("Candidate pack missing or invalid.", "候选包缺失或无效。"))
+                        .accessibilityIdentifier("lio.stay.candidates.invalid")
+                }
+            } else {
+                LioStayView(language: language,
+                            catalog: LioPlaceCatalog(library: nil, developmentPack: LioPlaceToolsSamples.pack))
+                    .environment(\.lioAddPlaceToTrip, { _ in true })
+            }
         }
-        .environment(\.lioAddPlaceToTrip, { _ in true })
         .preferredColorScheme(dark ? .dark : .light)
     }
 }

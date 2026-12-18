@@ -21,11 +21,15 @@ public struct LioRedesignFlags: Sendable {
         case naming = "G2CRDNamingEnabled"
         case lionStates = "G2CRDLionStatesEnabled"
         case shareLion = "G2CRDShareLionEnabled"
+        /// The invitation card becomes a postcard (stamp, message and signature choices). Off by default.
+        case postcard = "G2CRDPostcardEnabled"
         /// #2711: a cold launch with any trip on this device (before it too) opens the trip tab.
         case landingTrip = "G2CRDLandingTripEnabled"
         case tripMapSheet = "G2CRDTripMapSheetEnabled"
         /// #2691: the "today" map card on the trip home.
         case todayMap = "G2CRDTodayMapEnabled"
+        /// Illustrated Metro city cards (one picture per city id). Off by default; the line drawing stays.
+        case metroTiles = "G2CRDMetroTilesEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])

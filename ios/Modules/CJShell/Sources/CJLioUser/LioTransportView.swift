@@ -551,7 +551,7 @@ private struct LioTransportHubRow: View {
                                 recentStore: taxiEntry.recentStore, destination: place)
                 } label: { icon("car.fill") }
                 .buttonStyle(.plain)
-                .accessibilityLabel(language.text("Taxi to \(hub.nameEN)", "打车去\(hub.nameZH)"))
+                .accessibilityLabel(language.text(LioRideFeature.enabledInBuild ? "Ride to \(hub.nameEN)" : "Taxi to \(hub.nameEN)", "打车去\(hub.nameZH)"))
                 .accessibilityIdentifier("lio.transport.taxi.\(hub.id)")
             }
         }
@@ -589,7 +589,7 @@ private struct LioTransportHubActions: View {
                         LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                     recentStore: taxiEntry.recentStore, destination: place)
                     } label: {
-                        action(language.text("Taxi there", "打车去"), symbol: "car.fill")
+                        action(language.ride("Ride there", "打车去"), symbol: "car.fill")
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.transport.detail.taxi")
