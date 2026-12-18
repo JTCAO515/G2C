@@ -24,23 +24,26 @@ _PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences|memory|memories)\b"
 _BE_EN = r"\b(?:is|are|has\s+been|have\s+been|was|were)\s+(?:(?:now|already|just|also)\s+)*"
 _READ_EN = r"\bI(?:'ve| have)? (?:can |just |already )?(?:see|read|checked|retrieved|found|loaded) your (?:saved )?"
 _EN = (
-    re.compile(_READ_EN + r"preferences? for (?P<what>[^.,;:!?\n]{1,48})", re.I),
-    re.compile(_READ_EN + r"(?P<what>[^.,;:!?\n]{0,48}?)\b(?:preferences?|memories|memory)\b", re.I),
-    re.compile(r"\byour (?P<what>[^.,;:!?\n]{0,48}?)\bpreferences? " + _BE_EN + r"on file\b", re.I),
-    re.compile(r"\byour preference for (?P<what>[^.,;:!?\n]{1,48}?) " + _BE_EN + _DONE_EN + r"\b", re.I),
-    re.compile(r"\byour\s+(?P<what>[^.,;:!?\n]{0,48}?)\s*\bpreferences?\s*" + _BE_EN + _DONE_EN + r"\b", re.I),
-    re.compile(r"^(?P<what>[^.,;:!?\n]{0,64}?)" + _BE_EN + _DONE_EN + r"\s+(?:to|in|into|on|among)\s+" + _PLACE_EN, re.I),
-    re.compile(r"^(?P<what>[^.,;:!?\n]{0,64}?)\b(?:is|are)\s+now\s+(?:on|in|among)\s+your\s+" + _PLACE_EN, re.I),
+    ('read', re.compile(_READ_EN + r"preferences? for (?P<what>[^.,;:!?\n]{1,48})", re.I)),
+    ('read', re.compile(_READ_EN + r"(?P<what>[^.,;:!?\n]{0,48}?)\b(?:preferences?|memories|memory)\b", re.I)),
+    ('saved', re.compile(r"\byour (?P<what>[^.,;:!?\n]{0,48}?)\bpreferences? " + _BE_EN + r"on file\b", re.I)),
+    ('saved', re.compile(r"\byour preference for (?P<what>[^.,;:!?\n]{1,48}?) " + _BE_EN + _DONE_EN + r"\b", re.I)),
+    ('saved', re.compile(r"\byour\s+(?P<what>[^.,;:!?\n]{0,48}?)\s*\bpreferences?\s*" + _BE_EN + _DONE_EN + r"\b", re.I)),
+    ('saved', re.compile(r"^(?P<what>[^.,;:!?\n]{0,64}?)" + _BE_EN + _DONE_EN + r"\s+(?:to|in|into|on|among)\s+" + _PLACE_EN,
+                         re.I)),
+    ('saved', re.compile(r"^(?P<what>[^.,;:!?\n]{0,64}?)\b(?:is|are)\s+now\s+(?:on|in|among)\s+your\s+" + _PLACE_EN, re.I)),
 )
 _VERB_ZH = r'(?:添加|保存|记录|存|记|加)'
 _PLACE_ZH = r'(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)'
 _ZH = (
-    re.compile(r'我(?:已经|已|可以|能|刚刚)?(?:读取|读到|看到|看见|查到|找到)(?:了)?你的?(?:已保存的)?'
-               r'(?P<what>[^。！？，,；;：:\n]{0,16}?)(?:偏好|记忆)'),
-    re.compile(r'(?P<what>[^。！？，,；;：:\n]{0,16}?)偏好(?:已经|已)在档'),
-    re.compile(r'(?:已经|已)(?:将|把)(?P<what>[^。！？，,；;：:\n]{1,24}?)' + _VERB_ZH + r'(?:到|进|入|在)了?' + _PLACE_ZH),
-    re.compile(r'^(?P<what>[^。！？，,；;：:\n]{1,24}?)(?:现在)?(?:已经|已)(?:被)?' + _VERB_ZH + r'(?:到|进|入|在)了?' + _PLACE_ZH),
-    re.compile(r'(?P<what>[^。！？，,；;：:\n]{0,16}?)偏好(?:现在)?也?(?:已经|已)(?:被)?(?:保存|存好|存下|记下|记录|添加)'),
+    ('read', re.compile(r'我(?:已经|已|可以|能|刚刚)?(?:读取|读到|看到|看见|查到|找到)(?:了)?你的?(?:已保存的)?'
+                        r'(?P<what>[^。！？，,；;：:\n]{0,16}?)(?:偏好|记忆)')),
+    ('saved', re.compile(r'(?P<what>[^。！？，,；;：:\n]{0,16}?)偏好(?:已经|已)在档')),
+    ('saved', re.compile(r'(?:已经|已)(?:将|把)(?P<what>[^。！？，,；;：:\n]{1,24}?)' + _VERB_ZH + r'(?:到|进|入|在)了?'
+                         + _PLACE_ZH)),
+    ('saved', re.compile(r'^(?P<what>[^。！？，,；;：:\n]{1,24}?)(?:现在)?(?:已经|已)(?:被)?' + _VERB_ZH
+                         + r'(?:到|进|入|在)了?' + _PLACE_ZH)),
+    ('saved', re.compile(r'(?P<what>[^。！？，,；;：:\n]{0,16}?)偏好(?:现在)?也?(?:已经|已)(?:被)?(?:保存|存好|存下|记下|记录|添加)')),
 )
 _OPEN_EN = re.compile(r"\b(?:not|no|nothing|never|none|neither|if|once|after|until|when|unless|whether|can't|cannot|won't|would|will)\b|n't\b|\?", re.I)
 _OPEN_ZH = re.compile(r'没|未|不(?!吃|喝|喜欢|爱|想吃|想喝)|如果|一旦|之后|以后|后才|才会|才能|要是|是否|吗|[？?]')
@@ -65,46 +68,105 @@ def enabled():
 # its consequence, but a later "I will ..." cannot qualify an earlier save.
 _CLAUSE = re.compile(
     r'[;；—]|\b(?:and|but|so|yet|while)\s+(?=(?:your|i|we|you|it|will|would)\b)|而且|并且|但是|但|同时|所以', re.I)
+_STATEMENT = re.compile(r'[;；]')
 _CONDITION = r'(?:if|once|after|when|unless|until|whether)\b|如果|一旦|要是|假如|只有'
-_CONDITIONAL = re.compile(rf'^(?:{_CONDITION})', re.I)
 _COMMA = re.compile(rf'[,，](?!\s*(?:{_CONDITION}))', re.I)
+# A condition anywhere earlier in the same statement (up to a semicolon or the sentence end) governs every later
+# clause, joined by a comma, "and" or "so": "Sure, if you tap Remember, your ... is saved" is not a claim.
+_CONDITION_BEFORE = re.compile(
+    r"\b(?:if|once|after|when|whenever|unless|until|whether|as soon as)\b"
+    r"|\b(?:tap|tapping|click|clicking|press|pressing|hit|select)\b[^.;!?]{0,24}?\bremember\b"
+    r'|如果|一旦|要是|假如|只要|只有|之后|以后|后才|等你|点(?:击|一下)?了?[^。；;，,]{0,4}?记住', re.I)
+# After a claim, only a condition on that claim qualifies it ("... is saved once you tap Remember"); a later
+# "will", "won't", "以后" or "不用" continues the claim and must not let it escape. An English condition after a comma
+# qualifies the claim only when nothing follows it in the statement ("..., if you tap Remember."), not when it opens
+# the next clause ("..., if you want to change it, tell me"). Chinese puts a condition before what it governs, so after
+# a claim only the words up to the next comma count.
+_CONDITION_AFTER_EN = re.compile(r"\b(?:if|once|after(?!\s+all\b)|as soon as|whenever)\b|(?<!\bfor )\bwhen\b", re.I)
+_CONDITION_AFTER_ZH = re.compile(r'如果|一旦|要是|只要|后才|吗|么|是否')
+_NEXT_CLAUSE = re.compile(r'[,，;；—]')
 _EMPTY_LIST = re.compile(
     r"\b(?:your )?(?:saved )?(?:preferences?|memory|memories)(?: list)? (?:is|are) (?:currently )?empty\b"
     r'|(?:偏好|记忆)(?:列表)?(?:现在|目前)?(?:是空的|为空)', re.I)
+# "the list is empty", "it's empty", "目前是空的": an empty claim only in a sentence about preferences or memory.
+_EMPTY_LOOSE = re.compile(
+    r"\b(?:the |your |that |this )?list (?:is|are) (?:currently |now |still )?empty\b|\bit(?:'s| is) (?:currently |now |still )?empty\b"
+    r'|(?:现在|目前|还)?(?:是空的|为空)', re.I)
+_ABOUT_MEMORY = re.compile(r'\b(?:preferences?|memory|memories)\b|偏好|记忆', re.I)
 # A negative preference is still a positive assertion of storage. Remove its
 # polarity words for topic matching, but compare their sign independently.
 _NEGATIVE_PREFERENCE = re.compile(
     r"\b(?:(?:do not|don't|never|not) (?:like|love|enjoy|want|prefer|eat|drink|visit|visiting|eating|drinking)"
+    r"|not (?:a |really a |big )*fan of|not into|not interested in"
     r"|dislik(?:e|es|ing)|avoid(?:s|ing)?|hate[sd]?)\b"
     r'|不(?:太|怎么)?(?:喜欢|爱|想吃|想喝|吃|喝)|讨厌|避免', re.I)
+# In a saved item, a negative phrase covers the words after it until a contrast or a positive verb:
+# "I love museums but don't like crowds" supports museums, and avoiding crowds, but not avoiding museums.
+_POLARITY_TURN = re.compile(
+    r'(?P<negative>' + _NEGATIVE_PREFERENCE.pattern + r')'
+    r"|(?P<positive>\b(?:but|yet|however|though|although|whereas|while|like|likes|love|loves|enjoy|enjoys|prefer|prefers)\b"
+    r'|但是|但|可是|不过|然而|而|喜欢|喜爱|爱)', re.I)
 
 
-def _parts(text):
-    for group in _CLAUSE.split(text):
-        # Keep "if you tap Remember, ..." together. A semicolon starts a new statement.
-        if _CONDITIONAL.match(group.strip()):
+def _spans(text):
+    """(statement start, clause start, clause end) for each non-empty clause, in the sentence's own offsets."""
+    statement = 0
+    position = 0
+    for group in re.split(f'({_CLAUSE.pattern})', text, flags=re.I):
+        if group is None:
             continue
-        for part in _COMMA.split(group):
-            if part.strip():
-                yield part.strip()
+        start = position
+        position += len(group)
+        if _CLAUSE.fullmatch(group):
+            if _STATEMENT.fullmatch(group):
+                statement = position
+            continue
+        offset = start
+        for part in re.split(f'({_COMMA.pattern})', group, flags=re.I):
+            if part is None:
+                continue
+            begin = offset
+            offset += len(part)
+            if part.strip() and not _COMMA.fullmatch(part):
+                lead = len(part) - len(part.lstrip())
+                yield statement, begin + lead, begin + len(part.rstrip())
 
 
 def _claims(sentence):
-    """Each stated target. None denotes a claim that the whole list is empty."""
+    """Each stated target as (kind, what): kind is 'read', 'saved' or 'empty' (a claim that the whole list is empty)."""
     text = ' '.join(sentence.split()).replace('’', "'")
-    if len(text) > _MAX_SENTENCE:
-        return []
+    if len(text) > _MAX_SENTENCE or text.rstrip('"”」』）) ').endswith(('?', '？')):
+        return []   # a question, a tag question ("..., right?") included, asserts nothing
+    about_memory = bool(_ABOUT_MEMORY.search(text))
     claims = []
-    for clause in _parts(text):
-        patterns, qualifiers = (_ZH, _OPEN_ZH) if _HAN.search(clause) else (_EN, _OPEN_EN)
-        if qualifiers.search(_NEGATIVE_PREFERENCE.sub('', clause)):
+    for statement, start, end in _spans(text):
+        clause = text[start:end]
+        chinese = bool(_HAN.search(clause))
+        patterns, qualifiers = (_ZH, _OPEN_ZH) if chinese else (_EN, _OPEN_EN)
+        earlier = text[statement:start]
+        rest = _STATEMENT.split(text[start:], maxsplit=1)[0]
+
+        def qualified_after(end):
+            if chinese:
+                return bool(_CONDITION_AFTER_ZH.search(_NEXT_CLAUSE.split(clause[end:], maxsplit=1)[0]))
+            condition = _CONDITION_AFTER_EN.search(clause[end:])
+            return condition is not None and not _NEXT_CLAUSE.search(rest[end + condition.end():])
+
+        def stated(match):
+            # Negation, future and question words count only up to the end of the claim itself.
+            if qualifiers.search(_NEGATIVE_PREFERENCE.sub('', clause[:match.end()])):
+                return False
+            return not (_CONDITION_BEFORE.search(earlier) or qualified_after(match.end()))
+
+        empty = _EMPTY_LIST.search(clause) or (about_memory and _EMPTY_LOOSE.search(clause))
+        if empty:
+            if stated(empty):
+                claims.append(('empty', None))
             continue
-        if _EMPTY_LIST.search(clause):
-            claims.append(None)
-            continue
-        for pattern in patterns:
+        for kind, pattern in patterns:
             for match in pattern.finditer(clause):
-                claims.append(match['what'])
+                if stated(match):
+                    claims.append((kind, match['what']))
     return claims
 
 
@@ -117,6 +179,25 @@ def _words(text):
     return latin, han, bool(negatives)
 
 
+def _evidence(item):
+    """(positive latin, positive han, negative latin, negative han) of one saved item, each word under its own sign."""
+    item = item.replace('’', "'")
+    pieces = {False: [], True: []}
+    negative, begin = False, 0
+    for turn in _POLARITY_TURN.finditer(item):
+        pieces[negative].append(item[begin:turn.start()])
+        negative, begin = turn['negative'] is not None, turn.start()
+    pieces[negative].append(item[begin:])
+    positive_latin, positive_han, _ = _words('\n'.join(pieces[False]))
+    negative_latin, negative_han, _ = _words('\n'.join(pieces[True]))
+    return positive_latin, positive_han, negative_latin, negative_han
+
+
+def _names_nothing(what):
+    latin, han, _ = _words(what.removesuffix('的'))
+    return not latin and not han
+
+
 def _supported(what, evidence):
     if not evidence:
         return False
@@ -125,21 +206,27 @@ def _supported(what, evidence):
         return True   # "your preference is saved": names nothing, and something is saved
     # A shared adjective, or words spread across unrelated items, cannot prove a claim.
     comparable = False
-    for saved_latin, saved_han, saved_negative in evidence:
-        if negative == saved_negative and latin <= saved_latin and han <= saved_han:
+    for positive_latin, positive_han, negative_latin, negative_han in evidence:
+        saved_latin, saved_han = (negative_latin, negative_han) if negative else (positive_latin, positive_han)
+        if latin <= saved_latin and han <= saved_han:
             return True
-        if (latin and saved_latin) or (han and saved_han):
+        if (latin and (positive_latin or negative_latin)) or (han and (positive_han or negative_han)):
             comparable = True
     return not comparable  # preserve the existing cross-script abstention
 
 
 def unproved(text, texts, *, known_empty=False):
     """Positions in `_SENTENCE_END.split(text)` of saved claims that none of `texts` (this RUN's saved items) supports."""
-    evidence = [_words(part) for item in texts or () for part in _parts(item)]
+    evidence = [_evidence(item) for item in texts or ()]
     found = []
     for index, sentence in enumerate(_SENTENCE_END.split(text)):
-        for target in _claims(sentence):
-            supported = known_empty if target is None else _supported(target, evidence)
+        for kind, target in _claims(sentence):
+            if kind == 'empty':
+                supported = known_empty
+            elif known_empty and kind == 'read' and _names_nothing(target):
+                supported = True   # "I checked your saved preferences" when the list really is empty
+            else:
+                supported = _supported(target, evidence)
             if not supported:
                 found.append(index)
                 break

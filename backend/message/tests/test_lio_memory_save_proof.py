@@ -265,3 +265,77 @@ def test_multiple_claims_keep_original_effect_position_and_internal_data_guard(m
     assert proof.without_unproved(text, effect, False) == "Start. I'll go with that in this chat. End."
     internal = text.replace('park', 'run_id park')
     assert proof.without_unproved(internal, effect, False) == internal
+
+
+@pytest.mark.parametrize('text', [
+    'Your park preference is now saved and recommendations will reflect it.',
+    "Your park preference is saved and won't be forgotten.",
+    'Your park preference is now saved for when you visit Beijing.',
+    'Your park preference is now saved so that future plans will include parks.',
+    'Your park preference is saved until you remove it.',
+    'Your park preference is saved after all.',
+    'Your park preference is saved, if you want to change it, just tell me.',
+    "Your park preference is saved, and if you like I'll suggest parks.",
+    '我已将公园添加到你的偏好中以便以后推荐。',
+    '公园偏好已保存不用再说。',
+    '公园偏好已保存，如果你想改可以告诉我。',
+])
+def test_words_after_a_claim_do_not_let_it_escape(monkeypatch, text):
+    for key in ('CJ_LIO_MEMORY_SAVE_PROOF', 'CJ_LIO_MEMORY_STATUS', 'CJ_LIO_MEMORY_GUARD'):
+        monkeypatch.setenv(key, 'on')
+    assert proof.unproved_effect(text, 'not_granted', None) == proof.EFFECT + '0'
+    assert proof.unproved(text, (*HOTEL, *ZH_HOTEL)) == [0]
+
+
+@pytest.mark.parametrize('text', [
+    'Sure, if you tap Remember, your park preference is saved.',
+    'OK, after you tap Remember, your park preference is saved.',
+    'Once you tap Remember and your park preference is saved, I can suggest parks.',
+    "If you'd like, tap Remember so your park preference is saved.",
+    'Tap Remember so your park preference is saved.',
+    'Tap Remember and your park preference is saved.',
+    'Your park preference is saved once you tap Remember.',
+    'Your park preference is saved when you tap Remember.',
+    'Your park preference is saved, right?',
+    "Your park preference is saved, isn't it?",
+    '你点了“记住”之后，公园偏好已保存。',
+    '好的，你点了记住之后，公园偏好已保存。',
+    '好的，如果你点击记住，公园偏好已保存。',
+    '公园偏好已保存，对吗？',
+    '公园偏好已保存，是吗？',
+])
+def test_a_condition_or_question_governs_the_whole_statement(text):
+    assert proof.unproved(text, ()) == []
+
+
+@pytest.mark.parametrize('text', [
+    'I checked your saved preferences, and the list is empty.',
+    "I've checked your memory: it's empty.",
+    '我查到你的偏好，目前是空的。',
+])
+def test_reading_an_empty_list_is_true_only_when_the_list_is_empty(text):
+    assert proof.unproved(text, (), known_empty=True) == []
+    assert proof.unproved(text, HOTEL if text.isascii() else ZH_HOTEL) == [0]
+    assert proof.unproved('Your preference is saved.', (), known_empty=True) == [0]
+
+
+@pytest.mark.parametrize('stored,text', [
+    ("I love museums but don't like crowds", 'Your museum preference is saved.'),
+    ('I love museums but do not like crowds', 'Your museum preference is saved.'),
+    ("I don't like crowds but love museums", 'Your museum preference is saved.'),
+    ("I love museums but don't like crowds", 'Your preference for avoiding crowds is saved.'),
+    ('我喜欢博物馆不喜欢人多', '博物馆偏好已保存。'),
+    ('When traveling, I prefer quiet hotels', 'Your hotel preference is saved.'),
+    ('When traveling I prefer quiet hotels', 'Your hotel preference is saved.'),
+    ('If it rains, I like museums', 'Your museum preference is saved.'),
+    ('Once a week I like museums', 'Your museum preference is saved.'),
+    ('如果下雨，我喜欢博物馆', '博物馆偏好已保存。'),
+    ('只有安静的酒店我才住', '酒店偏好已保存。'),
+])
+def test_each_word_of_a_saved_item_keeps_its_own_sign_and_conditions_stay_evidence(stored, text):
+    assert proof.unproved(text, (stored,)) == []
+
+
+def test_a_mixed_item_does_not_prove_the_opposite_sign():
+    assert proof.unproved('Your preference for avoiding museums is saved.', ("I love museums but don't like crowds",)) == [0]
+    assert proof.unproved('Your museum preference is saved.', ("I'm not a fan of museums",)) == [0]
