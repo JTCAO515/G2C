@@ -66,6 +66,10 @@
       "plist": "G2CPlaceToolsEnabled"
     },
     {
+      "setting": "G2C_PLACE_DRAWERS_ENABLED",
+      "plist": "G2CPlaceDrawersEnabled"
+    },
+    {
       "setting": "G2C_RIDE_MAP_ENABLED",
       "plist": "G2CRideMapEnabled"
     },

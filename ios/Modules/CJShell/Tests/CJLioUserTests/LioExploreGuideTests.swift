@@ -96,6 +96,14 @@ struct LioExploreGuideTests {
         #expect(items.map(\.metres) == [200])
     }
 
+    @Test func pinUsesTheCoordinateOfTheKeptResult() throws {
+        let library = try catalog([place("pl_bj_a", "甲餐厅")])
+        let far = poi("1", "甲餐厅", .food, meters: 700, lat: 39.91)
+        let near = poi("2", "甲餐厅", .food, meters: 200, lat: 39.92)
+        let items = LioExploreGuide.intersect([far, near], with: library, kinds: all)
+        #expect(items.map(\.coordinate) == [near.coordinate])
+    }
+
     @Test func anEmptyLibraryOrNoResultsGivesNothing() throws {
         #expect(LioExploreGuide.intersect([poi("1", "全聚德烤鸭店", .food)], with: LioPlaceCatalog(library: nil), kinds: all).isEmpty)
         let library = try catalog([place("pl_bj_a", "全聚德烤鸭店")])
