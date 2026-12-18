@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 import unittest
 
-from cj_api.lio_memory_preferences import explicit_pilot_preference, explicit_pilot_preferences, supported_preference
+from cj_api.lio_memory_preferences import explicit_pilot_preference, explicit_pilot_preferences, sensitive, supported_preference
 from cj_api.local_lio_memory import pilot_write_configuration
 from cj_memory.domain import Unavailable
 from cj_memory.local import LocalMemoryConfiguration, LocalMemoryProfile, SlotPolicy
@@ -410,3 +410,43 @@ class MixedTurnTest(unittest.TestCase):
         self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote='快节奏的旅行'), original))
         self.assertFalse(supported_preference(entry('travel.pace', '快节奏的旅行', quote='我喜欢慢节奏的旅行'), original))
         self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote=original), original))
+
+
+class AllergyWordingsTest(unittest.TestCase):
+    """More ways to write an allergy that must not be stored, shown to the model or counted as used (#3326)."""
+    SENSITIVE = (
+        # the word split, in either script
+        '过 敏', '我對芒果過 敏', '过-敏', '过\u200b敏', '过·敏', '致敏',
+        # "sensitive", "reaction", a swelling without the body part, breathing
+        '我对芒果敏感', '我對芒果敏感', '对芒果有反应', '對芒果有反應', '过激反应', '吃虾会肿', '一碰花生就肿', '氣喘', '气喘', '喘不过气',
+        '呼吸困難', '敏感體質',
+        # a food the traveler says is off limits
+        '不吃花生', '不能吃海鲜', '吃不了芒果', '不能碰芝麻', '忌鸡蛋', '不吃鴨蛋', '不吃牛奶',
+        # English and other languages, pinyin, emoji
+        'epi pen', 'Epi  Pen', 'carries adrenaline', 'has an auto-injector', 'auto injector', 'sensitive to peanuts',
+        'sensitivity to shellfish', 'reacts to eggs', 'reaction to sesame', 'avoid shellfish', 'I cannot eat peanuts',
+        "I can't have dairy", 'no peanuts please', 'never eat mango', 'alergia a los mariscos', 'soy alérgico', 'soy alergica',
+        'アレルギー', '알레르기', 'guomin', 'guo min', '我对芒果guomin', '🚫🥜', '⚠️🥜', '❌🦐', '⛔ 🐟',
+    )
+    ORDINARY = (
+        '我不吃辣', '少辣', '口味清淡', 'I prefer quiet entrances', 'I like long walks', '我喜欢博物馆', '看bee hives', 'Chinese food',
+        '我想吃火锅', '吃饭时不要太吵', '我不喜欢人多的地方', 'I like noodles', '我会去长城', '我就想看看长城', 'no spicy food',
+        'I do not like crowds', '🚫🚗', '❌ 排队', '⚠️ 安静的入口',
+    )
+
+    def test_the_wordings_are_sensitive(self):
+        for text in self.SENSITIVE:
+            with self.subTest(text=text):
+                self.assertTrue(sensitive(text))
+
+    def test_ordinary_preferences_stay_storable(self):
+        for text in self.ORDINARY:
+            with self.subTest(text=text):
+                self.assertFalse(sensitive(text))
+
+    def test_nothing_that_was_sensitive_is_let_go(self):
+        # Only added: the sentences the filter already caught are still caught.
+        for text in ('过敏', '過敏', '我对花生过敏', 'I am allergic to peanuts', 'he needs an EpiPen', '嘴唇肿了', 'rashes', '起疹',
+                     'epi-pen', '哮喘', 'anaphylaxis'):
+            with self.subTest(text=text):
+                self.assertTrue(sensitive(text))
