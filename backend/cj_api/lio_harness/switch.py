@@ -26,8 +26,9 @@ LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
 # #2644: the turn reads the traveler's journey (trip, trip facts, what changed since the stretch began) into section 4 and
 # the updates (cj_api.lio_harness_trip). Read only. Off, no journey table is read and the turn is what it was.
 TRIP_READ = 'CJ_LIO_HARNESS_TRIP_READ'
-# #2644: the first message about travel gives the account its journey (origin auto, no Trip in it). A write to the journey
-# tables; nothing of a Trip is saved by it. Off, no such row is made by chat.
+# #2644: the first message about travel gives the account its journey (origin auto). A write to the journey tables: it is
+# empty, or adopts the default conversation's eligible Trip by copy once (ADR-0014); no new Trip content is saved by it.
+# Off, no such row is made by chat.
 TRIP_ENSURE = 'CJ_LIO_HARNESS_TRIP_ENSURE'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
