@@ -333,7 +333,7 @@ struct LioMeHomePage: View {
             .disabled(editingDisabled)
     }
 
-    // MARK: - What Lio Knows about you
+    // MARK: - What Lio knows about you
 
     /// One card (#3375): what the traveller filled in, then what Lio remembers.
     private var understanding: some View {
@@ -465,7 +465,7 @@ struct LioMeHomePage: View {
 
     private func titleText(_ updated: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            LioMeBilingual(language, "What Lio Knows about you", "Lio 对你的了解",
+            LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
                            font: LioTheme.display(.headline).weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.me.understanding.title")
