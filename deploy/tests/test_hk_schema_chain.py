@@ -193,7 +193,7 @@ def test_check_rollback_71_reads_the_rows_0071_down_refuses():
                       'superseded_by_sha256 IS NOT NULL'):
         assert condition in down and condition in retained['cj_memory_item[new format]'], condition
     assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
-    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 74, 75, 76}
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76}
 
 
 @pytest.mark.parametrize('version,columns', [
@@ -219,9 +219,9 @@ def test_check_rollback_reads_each_retained_column(version, columns):
         else:
             predicate = f'FROM public.{table} WHERE {column} IS NOT NULL'
             assert predicate in down
-        assert query.startswith(f'SELECT count(*) {predicate} HAVING ')
-        assert f"row_security_active('public.{table}')" in query
-        assert "current_setting('transaction_isolation')" in query
+        assert query == (f'SELECT count(*) {predicate}'
+                         f" HAVING NOT row_security_active('public.{table}')"
+                         " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
         db = Mock()
         db.execute.return_value.fetchone.return_value = tuple(int(part == query) for part in retained.values())
         with pytest.raises(ValueError, match=f'rollback{version}_tables_hold_rows'):
@@ -239,6 +239,40 @@ def test_check_rollback_reads_each_retained_column(version, columns):
     db.execute.return_value.fetchone.return_value = None
     with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
         demo_schema.rollback_step_rows(db, version)
+
+
+def test_check_rollback_73_reads_the_rows_0073_down_refuses():
+    """0073 drops no table; its down refuses a proposal whose message scope has a '/'. The read-only check counts
+    the same condition first, under the full-visibility and fresh-snapshot clause the other retained reads use."""
+    from unittest.mock import Mock
+
+    retained = dict(demo_schema.ROLLBACK_RETAINED[73])
+    assert list(retained) == ['cj_trip_ops_proposal[message_scope /]']
+    assert demo_schema.rollback_tables(73) == ()
+    assert schema_chain.chain_versions(73) == [73]
+    [migration] = [m for m in demo_schema.migrate.load() if m['version'] == 73]
+    down = (ROOT / migration['down']).read_text()
+    up = (ROOT / migration['file']).read_text()
+    predicate = "FROM public.cj_trip_ops_proposal WHERE strpos(message_scope,'/')>0"
+    assert f'IF EXISTS(SELECT 1 {predicate}) THEN' in down and down.count('RAISE EXCEPTION') == 1
+    # 0073 only added '/' to the 0068 pattern, so a row without '/' still satisfies the CHECK the down restores.
+    assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$')" in up
+    assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')" in down
+    [query] = retained.values()
+    assert query == (f'SELECT count(*) {predicate}'
+                     " HAVING NOT row_security_active('public.cj_trip_ops_proposal')"
+                     " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,)
+    assert demo_schema.rollback_step_rows(db, 73) == {73: {'cj_trip_ops_proposal[message_scope /]': 0}}
+    db.execute.assert_called_once()
+    assert db.execute.call_args.args[0].as_string() == f'SELECT ({query})'
+    db.execute.return_value.fetchone.return_value = (1,)
+    with pytest.raises(ValueError, match='rollback73_tables_hold_rows'):
+        demo_schema.rollback_step_rows(db, 73)
+    db.execute.return_value.fetchone.return_value = (None,)
+    with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+        demo_schema.rollback_step_rows(db, 73)
 
 
 def test_rollback71_counts_dropped_tables_and_both_retained_conditions_in_one_read():

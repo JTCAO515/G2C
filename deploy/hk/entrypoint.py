@@ -105,6 +105,8 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
     register_hotel_routes(app)
     from .roadbook_relay import register_roadbook_routes
     register_roadbook_routes(app)
+    from .reminder_advice_relay import register_reminder_advice
+    register_reminder_advice(app)
     from .metro_relay import register_metro_routes
     register_metro_routes(app)
     from .menu_relay import register_menu_routes
@@ -164,10 +166,11 @@ def worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_manife
     from .roadbook_relay import active_roadbook
     from .metro_relay import active_metro
     from .menu_relay import active_menu
+    from .reminder_advice_relay import active_reminder_advice
     with signing_socket(runtime), admin_socket(), active_translation(runtime, authorization), active_nearby(runtime, authorization), \
             active_hotel(runtime, authorization), active_transit(runtime, authorization), \
             active_roadbook(runtime, authorization), active_metro(runtime, authorization), \
-            active_menu(runtime, authorization):
+            active_menu(runtime, authorization), active_reminder_advice(authorization):
         _run_worker(runtime, tool_evidence=tool_evidence,runtime_manifest=runtime_manifest,app_smoke_manifest=app_smoke_manifest,
                     simulator_manifest=simulator_manifest,start_simulator=start_simulator)
 
