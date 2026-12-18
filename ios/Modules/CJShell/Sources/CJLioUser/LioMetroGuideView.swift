@@ -95,7 +95,15 @@ private struct LioMetroCityCard: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            if let drawing = LioMetroLandmark.drawing(for: city.id) {
+            if LioRedesignFlags.current[.metroTiles], let tile = LioMetroTile.image(for: city.id) {
+                // Never stretched: the whole picture stays inside the 62 pt slot.
+                Image(decorative: tile, scale: 1)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 62)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityHidden(true)
+            } else if let drawing = LioMetroLandmark.drawing(for: city.id) {
                 LioMetroLandmark(drawing: drawing)
                     .frame(height: 62)
                     .accessibilityHidden(true)

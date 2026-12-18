@@ -7,7 +7,7 @@ extension LioTaxiService {
     @MainActor func requiringLocationConsent(_ consent: LioLocationConsent?) -> Self {
         guard let consent else { return self }
         return LioTaxiService(search: search, currentPickup: consent.gate(currentPickup), estimate: estimate,
-                              rideLink: rideLink, openRideLink: openRideLink, openAppStore: openAppStore)
+                              rideLink: rideLink, openRideLink: openRideLink, openAppStore: openAppStore, driving: driving)
     }
 }
 
