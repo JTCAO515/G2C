@@ -405,6 +405,16 @@ final class LioProfileSetupModel {
         }
     }
 
+    /// The preset avatar row on the first step (#3378): shown only once the avatar service answered for this account.
+    private(set) var avatarOffered = false
+    var avatar: LioAvatarPreset?
+    @ObservationIgnored private var storedAvatar: LioAvatarPreset?
+    @ObservationIgnored private var avatars: LioAvatarClient?
+    // Me and setup share one write fence. The optional save can outlive the setup steps.
+    let avatarModel = LioMeAvatarModel()
+    var avatarNotice: LioMeAvatarModel.Notice?
+    @ObservationIgnored private(set) var avatarSave: Task<Void, Never>?
+
     /// The profile as it was read when the steps came up.
     private var stored = LioProfileRequired(preferredName: nil, birthYearMonth: nil)
     @ObservationIgnored private var client: LioProfileSetupClient?
@@ -415,11 +425,32 @@ final class LioProfileSetupModel {
 
     var isPresenting: Bool { step != nil }
 
+    func avatarNotice(for current: LioProfileSetupClient.Owner?) -> LioMeAvatarModel.Notice? {
+        guard let current, current == owner else { return nil }
+        return avatarNotice
+    }
+
     /// Called whenever the session becomes usable. A read that fails shows nothing and is tried again next time.
-    func check(with client: LioProfileSetupClient?) async {
-        if client?.owner != owner { reset() }
+    func check(with client: LioProfileSetupClient?, avatars: LioAvatarClient? = nil) async {
+        guard !Task.isCancelled else { return }
+        let incoming = avatars?.owner == client?.owner ? avatars : nil
+        if client?.owner != owner { reset(keeping: incoming?.sessionID) }
+        let avatarChanged = incoming?.sessionID != self.avatars?.sessionID
+        self.avatars = incoming
         owner = client?.owner
         self.client = client
+        if avatarChanged, let incoming, avatarSave != nil, avatarModel.busy {
+            // Retire the old PUT. A new session can establish only the current value.
+            let asked = generation
+            await avatarModel.load(incoming)
+            guard generation == asked, self.avatars?.sessionID == incoming.sessionID else { return }
+            avatarNotice = avatarModel.notice
+            return
+        }
+        if avatarChanged, step == .name, !avatarOffered {
+            await offerAvatar(generation)
+            return
+        }
         guard let client, !settled, step == nil else { return }
         let asked = generation
         do {
@@ -438,6 +469,7 @@ final class LioProfileSetupModel {
                 month = Int(parts[1])
             }
             step = .name
+            await offerAvatar(asked)
         } catch LioProfileFailure.off {
             if generation == asked { settled = true }
         } catch {
@@ -445,8 +477,64 @@ final class LioProfileSetupModel {
         }
     }
 
-    private func reset() {
+    private func offerAvatar(_ asked: Int) async {
+        guard let avatars else { return }
+        await avatarModel.load(avatars)
+        guard generation == asked, step == .name, avatarModel.sessionID == avatars.sessionID else { return }
+        guard avatarModel.available, !avatarModel.failed else {
+            avatarNotice = avatarModel.notice
+            return
+        }
+        storedAvatar = avatarModel.selected
+        avatar = storedAvatar
+        avatarOffered = true
+    }
+
+    private func saveAvatar() {
+        let chosen = avatar
+        let previous = storedAvatar
+        guard avatarOffered, chosen != previous else { return }
+        guard let avatars else { avatarNotice = .disabled; return }
+        let asked = generation
+        avatarSave = Task { [weak self] in
+            guard let self, generation == asked else { return }
+            defer { if generation == asked { avatarSave = nil } }
+            // Keep the choice across reconnects. Only an explicit Continue reaches this point.
+            guard self.avatars?.sessionID == avatars.sessionID else { avatarNotice = .readFailed; return }
+            if avatarModel.sessionID != avatars.sessionID {
+                await avatarModel.load(avatars)
+            }
+            guard generation == asked else { return }
+            guard self.avatars?.sessionID == avatars.sessionID, avatarModel.sessionID == avatars.sessionID,
+                  avatarModel.available, !avatarModel.failed else {
+                avatarNotice = avatarModel.notice ?? .readFailed
+                return
+            }
+            if avatarModel.selected == chosen { return }
+            guard avatarModel.selected == previous else {
+                avatarNotice = .currentDiffers
+                return
+            }
+            let saved = await avatarModel.choose(chosen)
+            guard generation == asked, self.avatars?.sessionID == avatars.sessionID else { return }
+            if !saved { avatarNotice = avatarModel.notice ?? .unconfirmed }
+        }
+    }
+
+    private func clearAvatar() {
+        avatarOffered = false
+        avatar = nil
+        storedAvatar = nil
+    }
+
+    private func reset(keeping sessionID: UUID?) {
         generation += 1
+        avatarSave?.cancel()
+        // Me can finish loading the incoming session before the setup host starts.
+        if sessionID == nil || avatarModel.sessionID != sessionID { avatarModel.reset() }
+        avatarNotice = nil
+        avatarSave = nil
+        clearAvatar()
         settled = false
         step = nil
         busy = false
@@ -488,6 +576,7 @@ final class LioProfileSetupModel {
                 _ = try await client.saveRequired(name: trimmedName,
                                                   birthYearMonth: String(format: "%04d-%02d", year, month))
                 guard generation == asked else { return }
+                saveAvatar()
                 step = .help
             } else if current == .help {
                 try await client.saveOptional(help: help, needs: needs, other: other, stored: stored)
@@ -514,6 +603,7 @@ final class LioProfileSetupModel {
     }
 
     private func finish() {
+        clearAvatar()
         step = nil
         problem = nil
         settled = true

@@ -24,7 +24,7 @@ from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_num
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
-from .lio_dialogue_history import dialogue_history_enabled, traveler_message
+from .lio_dialogue_history import dialogue_history_enabled, intake_turns, intake_turns_enabled, traveler_message
 
 class _IntakeCutOff(Exception):
     """The intake output was cut off at its token cap; handled like a rejected intake (#3317)."""
@@ -1069,6 +1069,8 @@ class NationalLioPlanning:
         # accepted main parser and its Memory-offset rules remain unchanged.
         messages=[dict(role='user',content='Original traveler source_index='+str(index)+
             ' (quote only the following original text):\n'+turn.text)for index,turn in enumerate(turns)]
+        # #2654 (CJ_LIO_INTAKE_TURNS, off by default): which earlier originals were already answered, never the answers.
+        if intake_turns_enabled():messages=intake_turns(self.database,binding,messages,refs,original.locale)
         memory_offset=0
         if worker.memory_run is not None:
             # #2084: through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on; off, unchanged.

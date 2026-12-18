@@ -192,4 +192,22 @@ struct LioCopyTests {
         #expect(matches.isEmpty, "Forbidden copy: \(matches.joined(separator: "\n"))")
         print("Lio user copy: \(matches.count) forbidden terms in \(files.count) source/resource files")
     }
+
+    /// The Me card's English title is settled as "What Lio knows about you", lower-case k (JT). A capital K once
+    /// shipped on screen and in the privacy path; any literal on the user surface that says "Knows about you"
+    /// is that old wording back.
+    @Test func meCardTitleKeepsItsSettledWording() throws {
+        let userSources = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser")
+        let enumerator = try #require(FileManager.default.enumerator(at: userSources, includingPropertiesForKeys: nil))
+        let files = enumerator.compactMap { $0 as? URL }.filter { ["swift", "json"].contains($0.pathExtension) }
+        #expect(!files.isEmpty)
+        let old = try files.filter { try String(contentsOf: $0, encoding: .utf8).contains("Knows about you") }
+        #expect(old.isEmpty, "Old Me card title: \(old.map(\.lastPathComponent))")
+        let pages = try String(contentsOf: userSources.appendingPathComponent("LioMePages.swift"), encoding: .utf8)
+        #expect(pages.contains("\"What Lio knows about you\""))
+        let paths = try String(contentsOf: userSources.appendingPathComponent("LioPrivacyPaths.swift"), encoding: .utf8)
+        #expect(paths.contains("Me → What Lio knows about you"))
+    }
 }

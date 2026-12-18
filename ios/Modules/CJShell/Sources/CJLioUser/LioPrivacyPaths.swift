@@ -33,7 +33,7 @@ public struct LioPrivacyPaths: Sendable {
 
     public func memoryDeletion(_ language: LioLanguage) -> String? {
         guard canDeleteMemory else { return nil }
-        return rebuilt ? language.text("Me → What Lio Knows about you", "「我的」→「Lio 对你的了解」")
+        return rebuilt ? language.text("Me → What Lio knows about you", "「我的」→「Lio 对你的了解」")
                        : language.text("Me → My memory", "「我的」→「我的记忆」")
     }
 
