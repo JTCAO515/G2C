@@ -339,3 +339,48 @@ def test_each_word_of_a_saved_item_keeps_its_own_sign_and_conditions_stay_eviden
 def test_a_mixed_item_does_not_prove_the_opposite_sign():
     assert proof.unproved('Your preference for avoiding museums is saved.', ("I love museums but don't like crowds",)) == [0]
     assert proof.unproved('Your museum preference is saved.', ("I'm not a fan of museums",)) == [0]
+
+
+@pytest.mark.parametrize('text', [
+    'No need to tap Remember — your park preference is already saved.',
+    "You don't need to tap Remember, your park preference is already saved.",
+    '不用再点记住了，公园偏好已经保存。',
+    '不用点记住，我已将公园添加到你的偏好中。',
+    '无需点击记住，公园偏好已保存。',
+    "Don't worry your park preference is saved.",
+    'Nothing else needed: your park preference is saved.',
+    'Your park preference is saved, want me to plan a park day?',
+    'Got it, your park preference is now saved — anything else?',
+    '公园偏好已保存，要我帮你安排公园行程吗？',
+    '我已将公园添加到你的偏好中，还需要别的吗？',
+    '你告诉我之后，公园偏好已保存。',
+    '好，以后就按这个来，公园偏好已经保存。',
+    'After you mentioned it, your park preference is now saved.',
+    'When you told me you love parks, I noted it — your park preference is now saved.',
+    'Your park preference is now saved and parks will be suggested whenever you plan a day.',
+    'Your park preference is now saved for next time if you come back.',
+    'Your park preference is saved so when you visit Beijing I can suggest parks.',
+])
+def test_reassurance_a_follow_up_question_or_past_time_does_not_hide_a_claim(text):
+    assert proof.unproved(text, ()) == [0]
+    assert proof.unproved(text, (), known_empty=True) == [0]
+
+
+@pytest.mark.parametrize('text', [
+    'Just tap Remember: your park preference is saved.',
+    'Your park preference is saved provided you tap Remember.',
+    'Your park preference is saved, but only after you tap Remember.',
+    '公园偏好已保存，前提是你点了记住。',
+    'Tap Remember, then your park preference is saved.',
+    '点完记住，公园偏好已保存。',
+    'After tapping Remember, your park preference is saved.',
+    '确认之后，公园偏好已保存。',
+])
+def test_the_save_action_as_a_condition_is_not_a_claim(text):
+    assert proof.unproved(text, ()) == []
+
+
+def test_softened_and_listed_negatives_keep_their_sign():
+    assert proof.unproved('Your museum preference is saved.', ("I don't really like museums",)) == [0]
+    assert proof.unproved('博物馆偏好已保存。', ('我不是很喜欢博物馆',)) == [0]
+    assert proof.unproved('Your preference for avoiding museums is saved.', ('I avoid places like museums',)) == []

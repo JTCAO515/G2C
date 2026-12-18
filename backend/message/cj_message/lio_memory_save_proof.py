@@ -72,18 +72,40 @@ _STATEMENT = re.compile(r'[;；]')
 _CONDITION = r'(?:if|once|after|when|unless|until|whether)\b|如果|一旦|要是|假如|只有'
 _COMMA = re.compile(rf'[,，](?!\s*(?:{_CONDITION}))', re.I)
 # A condition anywhere earlier in the same statement (up to a semicolon or the sentence end) governs every later
-# clause, joined by a comma, "and" or "so": "Sure, if you tap Remember, your ... is saved" is not a claim.
+# clause, joined by a comma, "and" or "so": "Sure, if you tap Remember, your ... is saved" is not a claim. "After" and
+# "when" (之后, 以后) are conditions only with the action that saves ("after you tap Remember"), not as past time
+# ("After you mentioned it, ..."), and telling the traveler there is no need to tap Remember is no condition at all.
+_ACTION_EN = r"(?:tap|tapping|click|clicking|press|pressing|hit|select|confirm|confirming|approve|approving|save|saving|agree|accept|choose)"
+_ACTION_ZH = r'(?:点|按|确认|同意|保存|选)'
 _CONDITION_BEFORE = re.compile(
-    r"\b(?:if|once|after|when|whenever|unless|until|whether|as soon as)\b"
+    r"\b(?:if|once|unless|until|whether|as soon as|provided|as long as)\b"
+    rf"|\b(?:after|when|whenever)\s+(?:\w+\s+){{0,3}}?{_ACTION_EN}\b|\b(?:after|when|whenever)\s+{_ACTION_EN}\b"
     r"|\b(?:tap|tapping|click|clicking|press|pressing|hit|select)\b[^.;!?]{0,24}?\bremember\b"
-    r'|如果|一旦|要是|假如|只要|只有|之后|以后|后才|等你|点(?:击|一下)?了?[^。；;，,]{0,4}?记住', re.I)
+    rf'|如果|一旦|要是|假如|只要|只有|等你|{_ACTION_ZH}[^。；;，,]{{0,8}}?(?:之后|以后|后)'
+    r'|点(?:击|一下|完)?了?[^。；;，,]{0,4}?记住', re.I)
+# Reassurance and "no need to tap Remember" neither negate nor condition the claim that follows them.
+_REASSURANCE = re.compile(
+    r"\b(?:no need to|(?:you )?(?:do not|don't|doesn't) (?:need|have) to|(?:you )?no longer need to|needn't|"
+    r"(?:it's |it is )?not necessary to|without)\s+(?:\w+\s+){0,2}?(?:tap|tapping|click|clicking|press|pressing|hit|select)\b"
+    r"[^.;!?]{0,24}?\bremember\b"
+    r"|\b(?:don't|do not) worry\b|\bno worries\b|\bno problem\b|\bnothing else (?:is )?needed\b"
+    r'|(?:不用|无需|不必|不需要|别再|用不着|没必要)再?点(?:击|一下)?了?[^。；;，,]{0,4}?记住了?|不用担心|别担心|没问题', re.I)
 # After a claim, only a condition on that claim qualifies it ("... is saved once you tap Remember"); a later
 # "will", "won't", "以后" or "不用" continues the claim and must not let it escape. An English condition after a comma
 # qualifies the claim only when nothing follows it in the statement ("..., if you tap Remember."), not when it opens
 # the next clause ("..., if you want to change it, tell me"). Chinese puts a condition before what it governs, so after
 # a claim only the words up to the next comma count.
-_CONDITION_AFTER_EN = re.compile(r"\b(?:if|once|after(?!\s+all\b)|as soon as|whenever)\b|(?<!\bfor )\bwhen\b", re.I)
+_CONDITION_AFTER_EN = re.compile(
+    rf"\b(?:if|once|after|when|whenever|as soon as|provided|as long as)\s+(?:\w+\s+){{0,3}}?(?:{_ACTION_EN}|remember)\b", re.I)
 _CONDITION_AFTER_ZH = re.compile(r'如果|一旦|要是|只要|后才|吗|么|是否')
+_PREMISE_ZH = re.compile(r'前提是|条件是')
+# A conjunction ends the claim's own words: "... is saved and parks will be suggested whenever you plan" is a claim.
+_CLAIM_END_EN = re.compile(r"\b(?:and|so|then|which|that|because|while)\b|\bbut\b(?!\s+only\b)", re.I)
+# A short tag after the last comma makes the whole sentence a question ("..., right?", "……，对吗？").
+_TAG = re.compile(
+    r"^(?:right|correct|ok(?:ay)?|yes|yeah|true|is it|isn't it|aren't they|hasn't it|haven't they|didn't i|don't you think|"
+    r"wouldn't you say|am i right|no)\W*$"
+    r'|^(?:你说)?(?:对吗|是吗|对吧|是吧|是不是|对不对|没错吧|好吗|行吗|可以吗)[？?。！!]*$', re.I)
 _NEXT_CLAUSE = re.compile(r'[,，;；—]')
 _EMPTY_LIST = re.compile(
     r"\b(?:your )?(?:saved )?(?:preferences?|memory|memories)(?: list)? (?:is|are) (?:currently )?empty\b"
@@ -96,15 +118,17 @@ _ABOUT_MEMORY = re.compile(r'\b(?:preferences?|memory|memories)\b|偏好|记忆'
 # A negative preference is still a positive assertion of storage. Remove its
 # polarity words for topic matching, but compare their sign independently.
 _NEGATIVE_PREFERENCE = re.compile(
-    r"\b(?:(?:do not|don't|never|not) (?:like|love|enjoy|want|prefer|eat|drink|visit|visiting|eating|drinking)"
+    r"\b(?:(?:do not|don't|never|not) (?:really |much |particularly |too )?"
+    r"(?:like|love|enjoy|want|prefer|eat|drink|visit|visiting|eating|drinking)"
     r"|not (?:a |really a |big )*fan of|not into|not interested in"
     r"|dislik(?:e|es|ing)|avoid(?:s|ing)?|hate[sd]?)\b"
-    r'|不(?:太|怎么)?(?:喜欢|爱|想吃|想喝|吃|喝)|讨厌|避免', re.I)
+    r'|不(?:太|怎么|是很|是特别|大)?(?:喜欢|爱|想吃|想喝|吃|喝)|讨厌|避免', re.I)
 # In a saved item, a negative phrase covers the words after it until a contrast or a positive verb:
 # "I love museums but don't like crowds" supports museums, and avoiding crowds, but not avoiding museums.
 _POLARITY_TURN = re.compile(
     r'(?P<negative>' + _NEGATIVE_PREFERENCE.pattern + r')'
-    r"|(?P<positive>\b(?:but|yet|however|though|although|whereas|while|like|likes|love|loves|enjoy|enjoys|prefer|prefers)\b"
+    r"|(?P<positive>\b(?:but|yet|however|though|although|whereas|while|likes|love|loves|enjoy|enjoys|prefer|prefers)\b"
+    r"|(?<!places )(?<!things )(?<!spots )(?<!sites )(?<!ones )(?<!such )\blike\b"
     r'|但是|但|可是|不过|然而|而|喜欢|喜爱|爱)', re.I)
 
 
@@ -135,28 +159,37 @@ def _spans(text):
 def _claims(sentence):
     """Each stated target as (kind, what): kind is 'read', 'saved' or 'empty' (a claim that the whole list is empty)."""
     text = ' '.join(sentence.split()).replace('’', "'")
-    if len(text) > _MAX_SENTENCE or text.rstrip('"”」』）) ').endswith(('?', '？')):
-        return []   # a question, a tag question ("..., right?") included, asserts nothing
+    if len(text) > _MAX_SENTENCE:
+        return []
+    spans = list(_spans(text))
+    question = text.rstrip('"”」』）) ').endswith(('?', '？'))
+    if question and spans and _TAG.match(text[spans[-1][1]:spans[-1][2]].strip()):
+        return []   # a tag question ("..., right?") asks about everything before it
     about_memory = bool(_ABOUT_MEMORY.search(text))
     claims = []
-    for statement, start, end in _spans(text):
+    for number, (statement, start, end) in enumerate(spans):
+        if question and number == len(spans) - 1:
+            continue   # the question itself asserts nothing; a claim before it, joined by a comma, still does
         clause = text[start:end]
         chinese = bool(_HAN.search(clause))
         patterns, qualifiers = (_ZH, _OPEN_ZH) if chinese else (_EN, _OPEN_EN)
-        earlier = text[statement:start]
         rest = _STATEMENT.split(text[start:], maxsplit=1)[0]
 
         def qualified_after(end):
             if chinese:
-                return bool(_CONDITION_AFTER_ZH.search(_NEXT_CLAUSE.split(clause[end:], maxsplit=1)[0]))
-            condition = _CONDITION_AFTER_EN.search(clause[end:])
+                return bool(_CONDITION_AFTER_ZH.search(_NEXT_CLAUSE.split(clause[end:], maxsplit=1)[0])
+                            or _PREMISE_ZH.search(rest[end:]))
+            own = _CLAIM_END_EN.split(rest[end:], maxsplit=1)[0]
+            condition = _CONDITION_AFTER_EN.search(own)
             return condition is not None and not _NEXT_CLAUSE.search(rest[end + condition.end():])
 
         def stated(match):
+            before = _REASSURANCE.sub(' ', text[statement:start] + clause[:match.start()])
             # Negation, future and question words count only up to the end of the claim itself.
-            if qualifiers.search(_NEGATIVE_PREFERENCE.sub('', clause[:match.end()])):
+            own = _REASSURANCE.sub(' ', clause[:match.end()])
+            if qualifiers.search(_NEGATIVE_PREFERENCE.sub('', own)):
                 return False
-            return not (_CONDITION_BEFORE.search(earlier) or qualified_after(match.end()))
+            return not (_CONDITION_BEFORE.search(before) or qualified_after(match.end()))
 
         empty = _EMPTY_LIST.search(clause) or (about_memory and _EMPTY_LOOSE.search(clause))
         if empty:
