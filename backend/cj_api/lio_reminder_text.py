@@ -19,6 +19,7 @@ import sqlite3
 import sys
 from threading import Condition, Lock, Thread, Timer
 import time
+import unicodedata
 
 from cj_feasibility import reminder_advice, reminder_text as rt, reminder_text_writer as writer
 from cj_feasibility.reminders import BEIJING
@@ -53,18 +54,30 @@ def model_request(record, language, name):
 
 
 # Row 1f of docs/privacy/outbound-dataflow.md: no full address goes to the model. Supplier text that looks like an
-# address in any spelling (bit.ly/x, x.co, 气象.中国, example·com, a zero-width space inside) keeps the template
-# (#3385 review). Stricter than the card's own check on purpose: a false hit only costs the model sentence.
-_INVISIBLE = re.compile('[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e'
-                        '\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]')
-_DOT = '[.\u3002\uff61\uff0e\u00b7\u30fb\u2022\u2027\u2219\u22c5\u2024\u0701\ua4f8]'
-_ADDRESS = re.compile(r'[/\\@]|[^\W_]\s?' + _DOT + r'\s?[^\W\d_]|\d+\.\d+\.\d+|点\s?[a-z]{2,}'
-                      r'|[\[({<]\s?(?:' + _DOT + r'|dot|点)\s?[\])}>]', re.IGNORECASE)
+# address in any spelling (bit.ly/x, x.co, 气象.中国, example·com, 8。8。8。8, a hidden character inside) keeps the
+# template (#3385 review). Stricter than the card's own check on purpose: a false hit only costs the model sentence.
+_INVISIBLE = re.compile('[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\ufe00-\ufe0f\uffa0'
+                        '\U000e0100-\U000e01ef]')
+_BROWSER_DOT = '[.\u3002\uff61\uff0e]'  # what a browser reads as a label dot (after NFKC: . and 。)
+_LOOKALIKE_DOT = '[\u00b7\u30fb\u2022\u2027\u2219\u22c5\u2024\u0701\ua4f8]'
+_ADDRESS = re.compile(
+    r'[\\@]|://'
+    # a slash, unless it only separates two numbers or two Chinese words (8/9级, Ⅳ级/一般, 微克/立方米)
+    r'|(?<![\d\u4e00-\u9fff])/|/(?![\d\u4e00-\u9fff])'
+    # a dot between a word and a letter, joined or spaced on both sides; "Warning. Stay" is a sentence
+    r'|[^\W_](?:\s?' + _BROWSER_DOT + r'|\s' + _BROWSER_DOT + r'\s)[^\W\d_]'
+    r'|[a-z0-9]\s?' + _LOOKALIKE_DOT + r'\s?[a-z]'
+    r'|(?<!\d)\d{1,3}(?:' + _BROWSER_DOT + r'\d{1,3}){3}(?!\d)'
+    r'|\[[0-9a-f.]*:[0-9a-f:.]*\]'
+    r'|[點点]\s?[a-z]{2,}|[\[(（【{<]\s?(?:' + _BROWSER_DOT + '|' + _LOOKALIKE_DOT + r'|dot|点|點)\s?[\])）】}>]',
+    re.IGNORECASE)
 
 
 def _looks_like_address(text):
+    text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
     text = _INVISIBLE.sub('', rt._fold(_INVISIBLE.sub('', text)))
-    return bool(rt._LINK.search(text) or '://' in text or _ADDRESS.search(text))
+    text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
+    return bool(rt._LINK.search(text) or _ADDRESS.search(text))
 
 
 def card_key(record, language, name):

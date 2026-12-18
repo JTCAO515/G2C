@@ -586,7 +586,9 @@ ADDRESSES = ['bit.ly/x', 'x.co/y', 'g2c.app/x', '气象.中国', 'example·com',
              'weather\u200b.invalid/alert', 'exam\u2060ple.com', 'example . com', 'example。com', 'example．com',
              'example点com', 'example 点 com', '8.8.8.8', 'alerts@example', 'h\u200bttps：／／weather.invalid',
              '详见 qweather.com', '请访问 nmc。cn 查看', 'example[.]com', 'example(dot)com', 'example [点] cn',
-             '详情见 bit.ly/3abc']
+             '详情见 bit.ly/3abc', 'example\U000e0100.com', 'example\U0001bca0.com', 'example\U0001d173.com',
+             '8。8。8。8', '8｡8｡8｡8', '[2001:db8::1]', 'example【点】com', 'example（.）com', 'example點com',
+             'weather.invalid/预警']
 
 
 @pytest.mark.parametrize('field', ['headline', 'event_name', 'source'])
@@ -609,8 +611,12 @@ def test_weather_text_that_looks_like_an_address_is_never_queued_or_charged(tmp_
 def test_official_weather_wording_still_gets_model_advice(case_id):
     record, language, name = item(CARDS[case_id])
     assert worker.card_key(record, language, name) is not None
-    for headline in ('降雨量可达2.5毫米，阵风8级', '能见度小于0.5公里', 'Gusts up to 8.5 metres per second', 'QWeather'):
-        assert worker.card_key(dict(record, facts=dict(record['facts'], headline=headline)), language, name) is not None
+    for headline in ('降雨量可达2.5毫米，阵风8级', '能见度小于0.5公里', 'Gusts up to 8.5 metres per second', 'QWeather',
+                     '阵风8/9级', '北京市气象台发布暴雨蓝色预警[Ⅳ级/一般]', 'PM2.5浓度超过150微克/立方米',
+                     '2026.12.11 08:00 发布', 'Rainstorm warning. Stay indoors', '温度降至-2.5℃'):
+        assert worker.card_key(dict(record, facts=dict(record['facts'], headline=headline)), language, name) is not None, headline
+    issuer = dict(record, sources=[dict(record['sources'][0], title='阿坝·藏族羌族自治州气象台')])
+    assert worker.card_key(issuer, language, name) is not None
 
 
 @pytest.mark.parametrize('reply', [
