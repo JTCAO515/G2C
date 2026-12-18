@@ -100,7 +100,7 @@ struct LioShowCardTests {
         var input = LioShowCardInput()
         input.foodAllergies = [.peanut, .shellfish]
         let allergy = LioShowCardKind.foodAllergy.content(input)
-        // JT's sentence with the names in the list's order, joined by 、 in Chinese and by "and" in English.
+        // JT's sentence with the names in the list's order, joined by 、 in Chinese and, for two, by " and " in English (three or more: commas and ", and").
         #expect(allergy.detailsZH.isEmpty)
         #expect(allergy.mainZH == "我们这桌有人对花生、虾蟹贝类过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
         #expect(allergy.english == ["Someone at our table is allergic to Peanuts and Shellfish. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."])

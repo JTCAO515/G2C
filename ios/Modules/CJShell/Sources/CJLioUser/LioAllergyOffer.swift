@@ -66,7 +66,16 @@ enum LioAllergyStaffCard {
     static let chineseTemplate = "我们这桌有人对{}过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。"
     static let englishTemplate = "Someone at our table is allergic to {}. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."
     static let chineseSeparator = "、"
-    static let englishSeparator = " and "
+
+    /// English names, JT 2026-12-18: one name alone; two joined by " and " with no comma; three or more with commas
+    /// and "and" before the last, the comma before it included (Peanuts, Tree nuts (…), and Sesame).
+    static func englishNames(_ names: [String]) -> String {
+        switch names.count {
+        case 0, 1: return names.first ?? ""
+        case 2: return "\(names[0]) and \(names[1])"
+        default: return names.dropLast().joined(separator: ", ") + ", and " + names[names.count - 1]
+        }
+    }
 
     /// The allergens in the list's own order, once each.
     static func ordered(_ allergens: some Collection<LioFoodAllergen>) -> [LioFoodAllergen] {
@@ -83,7 +92,7 @@ enum LioAllergyStaffCard {
     static func english(_ allergens: some Collection<LioFoodAllergen>) -> String? {
         let list = ordered(allergens)
         guard !list.isEmpty else { return nil }
-        return englishTemplate.replacingOccurrences(of: "{}", with: list.map(\.english).joined(separator: englishSeparator))
+        return englishTemplate.replacingOccurrences(of: "{}", with: englishNames(list.map(\.english)))
     }
 
     /// The card, or nil when nothing is confirmed: an empty card is never made.

@@ -74,7 +74,28 @@ struct LioAllergyOfferTests {
     @Test func severalNamesRunTogetherWithBracketsKept() {
         let chosen: [LioFoodAllergen] = [.sesame, .peanut, .treeNuts]
         #expect(LioAllergyStaffCard.chinese(chosen) == "我们这桌有人对花生、坚果（核桃、杏仁、腰果等）、芝麻过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
-        #expect(LioAllergyStaffCard.english(chosen) == "Someone at our table is allergic to Peanuts and Tree nuts (walnuts, almonds, cashews…) and Sesame. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us.")
+        #expect(LioAllergyStaffCard.english(chosen) == "Someone at our table is allergic to Peanuts, Tree nuts (walnuts, almonds, cashews…), and Sesame. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us.")
+    }
+
+    /// The English joining (JT 2026-12-18), spelled out by hand for one, two, three and all nine, so a change to the
+    /// joining has to change these lines too.
+    @Test func englishJoiningIsCommasWithAnOxfordAnd() {
+        let tail = ". Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."
+        let head = "Someone at our table is allergic to "
+        #expect(LioAllergyStaffCard.english([.peanut]) == head + "Peanuts" + tail)
+        #expect(LioAllergyStaffCard.english([.sesame, .peanut]) == head + "Peanuts and Sesame" + tail)
+        #expect(LioAllergyStaffCard.english([.sesame, .peanut, .treeNuts]) == head + "Peanuts, Tree nuts (walnuts, almonds, cashews…), and Sesame" + tail)
+        #expect(LioAllergyStaffCard.english(all) == head + "Peanuts, Tree nuts (walnuts, almonds, cashews…), Shellfish, Fish, Eggs, Milk and dairy, Wheat (flour, noodles, soy sauce), Soy, and Sesame" + tail)
+        // Chinese keeps 、 whatever the count.
+        #expect(LioAllergyStaffCard.chinese(all)?.hasPrefix("我们这桌有人对花生、坚果（核桃、杏仁、腰果等）、虾蟹贝类、鱼、鸡蛋、牛奶和奶制品、小麦（面粉、面条、酱油）、大豆和豆制品、芝麻过敏。") == true)
+    }
+
+    private func expectedEnglishNames(_ names: [String]) -> String {
+        switch names.count {
+        case 1: names[0]
+        case 2: names[0] + " and " + names[1]
+        default: names.dropLast().joined(separator: ", ") + ", and " + names[names.count - 1]
+        }
     }
 
     /// For every non-empty choice of the nine, the card is the template with the chosen names in list order and
@@ -96,7 +117,7 @@ struct LioAllergyOfferTests {
             let sentence = card.english[0]
             #expect(sentence.hasPrefix(en[0]) && sentence.hasSuffix(en[1]))
             let namesEN = String(sentence.dropFirst(en[0].count).dropLast(en[1].count))
-            #expect(namesEN == chosen.map(\.english).joined(separator: " and "))
+            #expect(namesEN == expectedEnglishNames(chosen.map(\.english)))
         }
     }
 
