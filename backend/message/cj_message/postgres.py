@@ -198,6 +198,9 @@ class Transaction:
             if dialogue.protocol in (LIO_VERSION_V3,LIO_VERSION_V4):
                 columns += ', lio_wire_protocol, lio_wire_input'
                 values += (dialogue.protocol, dialogue.wire_input)
+            if dialogue.muted_reminder_kinds:  # only with CJ_LIO_MUTED_REMINDERS on (migration 0074)
+                columns += ', lio_muted_reminder_kinds'
+                values += (list(dialogue.muted_reminder_kinds),)
         placeholders = ','.join(['%s'] * len(values))
         self.cur.execute(f'INSERT INTO cj_message_receipt ({columns}) VALUES ({placeholders})', values)
         if protected:

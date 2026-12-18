@@ -78,6 +78,29 @@ public final class LioReminderRoute {
 @MainActor @Observable
 final class LioReminderBoard {
     private(set) var records: [LioReminderTrigger] = []
+    /// A-7 (#2851): the server's words for `records`, when the last read asked for them.
+    private var serverTexts: [String: LioReminderServerText] = [:]
+
+    /// Choose card text at display time. The server knows Beijing time only.
+    func serverText(for trigger: LioReminderTrigger, language: LioLanguage, now: Date = .now,
+                    local: TimeZone = .current) -> (title: String, body: String)? {
+        guard records.contains(trigger), let text = serverTexts[trigger.dedupeKey],
+              text.language == LioReminderServerText.code(language) else { return nil }
+        if let opens = trigger.opensAt, opens <= now { return nil }
+        // For an unverified service only the planned departure is known (validated against expires_at).
+        // The .1 fallback has no clock. Keep the .2 warning and label the traveler's own departure separately.
+        if trigger.reminderKind == .lastService, trigger.variant == "unverified",
+           let clock = LioReminderCardWords.localClock(trigger.expiresAt, language: language, local: local) {
+            let departure = language.text("Your planned departure in local time is \(clock).",
+                                          "按你当地的时间，计划于 \(clock) 出发。")
+            return (text.title, text.body + "\n" + departure)
+        }
+        if let time = trigger.opensAt ?? trigger.lastServiceTime,
+           local.secondsFromGMT(for: time) != LioAttractionBookingRule.calendar.timeZone.secondsFromGMT(for: time) {
+            return nil
+        }
+        return (text.title, text.body)
+    }
     /// A-6 (#2850): the records the phone computes itself (the train check), kept apart from the server's.
     private(set) var localRecords: [LioReminderTrigger] = []
     /// The first read for this account has answered or failed: a notification opened before it can now be matched.
@@ -183,6 +206,7 @@ final class LioReminderBoard {
         decisions = Dictionary(uniqueKeysWithValues: Self.cardKinds.map { ($0, UUID()) })
         recordsTrip = nil
         records = []
+        serverTexts = [:]
         localRecords = []
         settled = false
         gate.reset()
@@ -217,12 +241,12 @@ final class LioReminderBoard {
         var input = LioServerReminderInput.keep
         if let trip = profile.serverTrip {
             if gate.due(now: now, trip: trip.id, version: trip.version) {
-                var outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                var outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds, language: language)
                 guard isCurrent() else { return }
                 // TRIP-REMINDERS.1: retry a version mismatch once. A null version means no accessible trip.
                 if case .read(let reply) = outcome, let version = reply.tripVersion, version != trip.version {
                     recordsTrip = nil
-                    outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                    outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds, language: language)
                     guard isCurrent() else { return }
                 }
                 guard outcome != .signInRequired else { return }
@@ -231,6 +255,7 @@ final class LioReminderBoard {
                     if let version = reply.tripVersion, version != trip.version { break }
                     recordsTrip = profile.currentTrip
                     records = reply.triggers
+                    serverTexts = reply.texts
                     input = .records(reply.triggers)
                     gate.read(at: now, trip: trip.id, version: trip.version)
                 case .off, .nothingEnabled:
@@ -754,6 +779,7 @@ struct LioReminderCards: View {
     @ViewBuilder
     private func card(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
         let words = LioReminderCardWords(trigger: trigger, language: language)
+        let served = board.serverText(for: trigger, language: language)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if let warning = trigger.weather {
                 // The level is written, the colour only repeats it.
@@ -765,8 +791,8 @@ struct LioReminderCards: View {
                 .font(.caption.weight(.semibold))
                     .accessibilityIdentifier("lio.reminder-card.level")
             }
-            Text(words.title).font(.headline).foregroundStyle(LioTheme.ink)
-            Text(words.detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            Text(served?.title ?? words.title).font(.headline).foregroundStyle(LioTheme.ink)
+            Text(served?.body ?? words.detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let line = outcomeLine(board.outcome(for: trigger, scope: scope)) {
                 Text(line).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
@@ -930,18 +956,21 @@ struct LioReminderCardWords: Equatable {
         let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
         let day = LioAttractionReminder.visitText(date, language)
         var text = language.text("on \(day) at \(clock) Beijing time", "北京时间\(day) \(clock)")
-        if local.secondsFromGMT(for: date) != beijing.timeZone.secondsFromGMT(for: date) {
-            var phone = Calendar(identifier: .gregorian)
-            phone.timeZone = local
-            let mine = phone.dateComponents([.month, .day, .hour, .minute], from: date)
-            var localClock = String(format: "%02d:%02d", mine.hour ?? 0, mine.minute ?? 0)
-            if mine.month != parts.month || mine.day != parts.day {
-                // Another date where the phone is: written out, so 01:00 is not read as the Beijing day's.
-                localClock = language.text("\(mine.month ?? 0)/\(mine.day ?? 0) \(localClock)",
-                                           "\(mine.month ?? 0)月\(mine.day ?? 0)日 \(localClock)")
-            }
+        if let localClock = localClock(date, language: language, local: local) {
             text += language.text(" (\(localClock) where you are)", "（你那里 \(localClock)）")
         }
         return text
+    }
+
+    static func localClock(_ date: Date, language: LioLanguage, local: TimeZone) -> String? {
+        let beijing = LioAttractionBookingRule.calendar
+        guard local.secondsFromGMT(for: date) != beijing.timeZone.secondsFromGMT(for: date) else { return nil }
+        var phone = beijing
+        phone.timeZone = local
+        let clock = String(format: "%02d:%02d", phone.component(.hour, from: date), phone.component(.minute, from: date))
+        // Another date where the phone is: write it out so 01:00 is not read as the Beijing day's.
+        let month = phone.component(.month, from: date), day = phone.component(.day, from: date)
+        if month == beijing.component(.month, from: date), day == beijing.component(.day, from: date) { return clock }
+        return language.text("\(month)/\(day) \(clock)", "\(month)月\(day)日 \(clock)")
     }
 }

@@ -70,6 +70,8 @@ class FakeRepo:
                     self_.aborted = True
                     raise psycopg.errors.UndefinedTable('relation missing')
                 return repo.items.get(item_id)
+
+            legacy_detail = detail  # the old interfaces read by id through the ADR-0015 filter
         return Tx()
 
 

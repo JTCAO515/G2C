@@ -15,7 +15,8 @@ from cj_agent.run_timing import accepted
 from cj_run.display_snapshot import SnapshotTooLarge
 
 from cj_message.lio_followups import VERSION as FOLLOWUPS_VERSION, wire_followups
-from cj_message import lio_cards, lio_entities, lio_rich_receipt
+from cj_message import lio_cards, lio_entities, lio_muted_reminders, lio_rich_receipt
+from cj_message.lio_memory_save_proof import EFFECT as SAVE_UNPROVED_EFFECT, without_unproved
 from .lio_memory_prompt import PROMPT_EFFECT
 from cj_memory.titles import USED_EFFECT, parse_used
 from cj_message.lio_entities import ENTITIES_EFFECT
@@ -88,6 +89,7 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     weather_city = None
     activity = None
     show = None
+    unproved_saves = None
     if state is not None:
         for effect in state.effects:
             if effect.startswith(SOURCE_EFFECT):
@@ -101,6 +103,8 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
                 used = effect
             elif effect == PROMPT_EFFECT:
                 prompt = True
+            elif effect.startswith(SAVE_UNPROVED_EFFECT):
+                unproved_saves = effect
             elif effect.startswith(SHOW_EFFECT):
                 show = effect   # the last one counts (LIO-answer-rich.2)
             elif effect.startswith(lio_cards.CARDS_EFFECT):
@@ -127,7 +131,10 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
             sources.append(dict(title=title,url=url,observed_at=None))
     # Failed streams can leave provisional text in the original RUN. Keep
     # those bytes for diagnosis without returning them as a terminal answer.
-    answer = display_answer(state.text, locale) if state is not None and status != 'failed' else ''
+    spoken = state.text if state is not None else ''
+    if unproved_saves is not None and status != 'failed':
+        spoken = without_unproved(spoken, unproved_saves, locale == 'zh', question=item.text)
+    answer = display_answer(spoken, locale) if state is not None and status != 'failed' else ''
     if identity and status == 'completed' and answer is not None:
         introduction = self_description(item.text, locale)
         if introduction is not None:
@@ -381,8 +388,9 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
         try:
             raw = await _read_body(request, 16384)
             selected = calendar_boundary if version == LIO_VERSION_V3 else boundary
+            muted = lio_muted_reminders.from_request(request)
             receipt = await run_in_threadpool(selected.receive_lio, token, raw, prepare_scope=prepare_scope,
-                                              version=version)
+                                              version=version, **({'muted': muted} if muted else {}))
         except BodyError as exc:
             return _failure(exc.status)
         except UserBusy:

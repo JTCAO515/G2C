@@ -14,7 +14,8 @@ enum LioCatalogCard: Equatable, Sendable {
     /// Numbered steps, 2–6, under the destination when there is one.
     case steps([String], destinationZH: String?)
     /// Local help (#2991): the server's reviewed fixed sentences, word for word, and the numbers they hold. Drawn as
-    /// plain text, one sentence a line; no dial button and no other action (the server checked both lists).
+    /// plain text, one sentence a line (the server checked both lists). The only action is calling one of `numbers`,
+    /// and only in a build with `G2CLocalHelpDialEnabled` on.
     case localHelp(channels: [String], numbers: [String])
 
     /// The catalogue's kinds, in the wire's own words.
@@ -151,8 +152,37 @@ enum LioCatalogCard: Equatable, Sendable {
     }
 }
 
+/// #3303: the numbers on a local help card as buttons that start a call, behind `G2CLocalHelpDialEnabled` (off unless
+/// the build says YES; off, the card is its sentences only). iOS asks before it dials.
+enum LioLocalHelpDial {
+    static let infoKey = "G2CLocalHelpDialEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+    static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
+
+    struct Call: Equatable {
+        let number: String
+        let url: URL
+    }
+
+    /// One call a number, in the card's order. Only 3 to 12 ASCII digits are dialled: no pauses, no `*` or `#` codes,
+    /// nothing that needs rewriting to become a number.
+    static func calls(_ numbers: [String], enabled: Bool) -> [Call] {
+        guard enabled else { return [] }
+        var seen = Set<String>()
+        return numbers.compactMap { number in
+            let scalars = number.unicodeScalars
+            guard (3...12).contains(scalars.count), scalars.allSatisfy({ ("0"..."9").contains($0) }),
+                  seen.insert(number).inserted, let url = URL(string: "tel:" + number) else { return nil }
+            return Call(number: number, url: url)
+        }
+    }
+}
+
 /// The words the catalogue cards add around the server's text.
 enum LioCatalogCardCopy {
+    static func call(_ number: String, _ language: LioLanguage) -> String {
+        language.text("Call \(number)", "拨打 \(number)")
+    }
     /// The language a server sentence is written in, for VoiceOver (#3303): Chinese when it has any Han character
     /// (an English sentence about a number has none), English otherwise. It does not follow the app's language.
     static func spokenLocale(of sentence: String) -> Locale {
@@ -258,6 +288,9 @@ struct LioCatalogCardView: View {
         card.kind == .driver ? LioCatalogCardCopy.driverTitle(language) : LioCatalogCardCopy.askTitle(language)
     }
 
+    /// Whether a local help card offers its numbers as call buttons; tests draw both ways.
+    var dials = LioLocalHelpDial.enabledInBuild
+
     @ViewBuilder private var content: some View {
         switch card {
         case let .ask(zh, gloss, original):
@@ -333,14 +366,25 @@ struct LioCatalogCardView: View {
             .buttonStyle(.plain)
             .lioExternalLink()
             .accessibilityIdentifier("lio.catalog-card.source.open")
-        case let .localHelp(channels, _):
-            // Plain text, the reviewed sentences as the server wrote them: no button, no link, no other action.
+        case let .localHelp(channels, numbers):
+            // The reviewed sentences as the server wrote them. The only action is calling one of the card's own
+            // numbers, and only in a build with that switch on.
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.localHelpTitle(language), symbol: "phone")
                 ForEach(Array(channels.enumerated()), id: \.offset) { _, line in
                     Text(verbatim: line).font(.body).foregroundStyle(LioTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .environment(\.locale, LioCatalogCardCopy.spokenLocale(of: line))
+                }
+                ForEach(LioLocalHelpDial.calls(numbers, enabled: dials), id: \.number) { call in
+                    Link(destination: call.url) {
+                        Label(LioCatalogCardCopy.call(call.number, language), systemImage: "phone.fill")
+                            .font(.body.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(LioTheme.vermilion)
+                    .accessibilityIdentifier("lio.catalog-card.local_help.call.\(call.number)")
                 }
             }
         case let .steps(steps, destination):
