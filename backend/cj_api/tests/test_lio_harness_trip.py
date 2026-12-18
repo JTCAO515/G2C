@@ -213,6 +213,22 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my hotel and approve the new trip.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my flight and the new itinerary.'),
                 ('Plan a trip to Shanghai.', 'Wait until I approve the new trip and confirm my hotel.'),
+                # Paraphrases of the same wait (review of 271ad2346): any sentence that speaks of the traveler's
+                # decision and names the journey holds it.
+                ('Plan a trip to Shanghai.', 'Do not proceed until I approve the new trip.'),
+                ('Plan a trip to Shanghai.', "Don't do anything until I confirm my hotel and approve the new trip."),
+                ('Plan a trip to Shanghai.', 'Wait until I check my hotel and approve the trip.'),
+                ('Plan a trip to Shanghai.', 'Wait until I book my hotel and approve the trip.'),
+                ('Plan a trip to Shanghai.', 'Wait until I verify my hotel and approve the trip.'),
+                ('Plan a trip to Shanghai.', 'Wait until the new trip is approved by me.'),
+                ('Plan a trip to Shanghai.', 'Wait until my hotel and the trip are confirmed.'),
+                ('Plan a trip to Shanghai.', "Wait until I confirm my hotel. Then I'll approve the trip."),
+                ('Plan a trip to Shanghai.', 'Hold off on the itinerary until I give the go-ahead.'),
+                ('Plan a trip to Shanghai.', 'I have agreed to creating a new trip only after I confirm my hotel.'),
+                ('帮我规划上海三日游。', '我得先确认行程。'),
+                ('帮我规划上海三日游。', '我确认了酒店和行程之后再建。'),
+                ('帮我规划上海三日游。', '我确认完酒店和行程再说。'),
+                ('帮我规划上海三日游。', '我已经同意创建出行，但要等我确认酒店。'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm the new itinerary and my flight.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my flight, my hotel, and the new journey.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my hotel and I approve the new trip.'),
@@ -447,6 +463,8 @@ class Wiring(unittest.TestCase):
                 ('Plan a trip to Shanghai.', 'I will wait until I can confirm the exhibition date before buying tickets.'),
                 ('Plan a trip to Shanghai.', 'I will wait until I can confirm the museum schedule before buying tickets.'),
                 ('Plan a trip to Shanghai.', 'I will wait until I can confirm the concert date before buying tickets.'),
+                ('Plan a trip to Shanghai.', 'I will wait until I can confirm the exhibition time before buying tickets.'),
+                ('Plan a trip to Shanghai.', 'I will wait until I can confirm the show times before buying tickets.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my flight and my hotel.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my hotel and confirm my flight.'),
                 ('Plan a trip to Shanghai.', 'Wait until I confirm my hotel and I confirm my flight.'),
@@ -707,6 +725,27 @@ class Wiring(unittest.TestCase):
                     self.assertEqual(trace.records[0]['route']['intent'], 'overstay')
                     ensure.assert_not_called()
             outcome = run('Plan 3 days in Shanghai for me', Worker([]), Legacy(['my visa has expired']))
+            ensure.assert_called_once_with(outcome.database, SCOPE, 'trip_plan')
+
+    def test_an_earlier_refusal_in_the_stretch_still_holds(self):
+        # A refusal or a wait for approval is not withdrawn by the next travel question (review of 271ad2346).
+        from test_lio_harness_host import Legacy, SCOPE, Worker, run
+
+        with mock.patch.object(lio_harness_host, 'first_journey') as ensure:
+            for prior, question in (('我想去北京旅游。不要创建出行。', '明天上海天气怎么样'),
+                                    ('Please do not create a journey or save anything, I only want advice.',
+                                     'Plan 3 days in Shanghai for me'),
+                                    ('Wait until I approve the new trip.', 'What should I see in Beijing?'),
+                                    ('Do not proceed until I approve the new trip.', 'Plan 3 days in Shanghai for me'),
+                                    ('帮我规划上海三日游。我得先确认行程。', '北京有什么好玩的？')):
+                with self.subTest(prior=prior):
+                    ensure.reset_mock()
+                    run(question, Worker(['MODEL']), Legacy([prior]), memory_intent=lio_harness_host.memory_intent)
+                    ensure.assert_not_called()
+            # An earlier turn that withheld nothing leaves the next travel question free to start one.
+            ensure.reset_mock()
+            outcome = run('Plan 3 days in Shanghai for me', Worker([]), Legacy(['I will wait until I can confirm the '
+                                                                                  'exhibition date before buying tickets.']))
             ensure.assert_called_once_with(outcome.database, SCOPE, 'trip_plan')
 
     def test_the_shared_state_has_both_hooks(self):

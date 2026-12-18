@@ -548,6 +548,9 @@ def _journey_turn(run, request, state, route, recognise_memory):
     # A refusal anywhere in the turn also vetoes entry and factual questions, before any early return.
     if journey_read_only(text) or _META_REQUEST.match(text):
         return False
+    # A refusal or a wait for approval earlier in this stretch still holds: the next travel question is not consent.
+    if any(journey_read_only(_fold(turn.text)) for turn in state.history if turn.role == 'traveler'):
+        return False
     if route.intent.key == 'entry_policy' or (route.by == 'state' and entry_question(request.text) is not None):
         return True
     if travel_request(text, _CITY) or _travel_question(request.text, text):
