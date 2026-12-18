@@ -41,6 +41,7 @@
 <key>G2CNewSignInScreenEnabled</key><string>$(G2C_NEW_SIGN_IN_SCREEN_ENABLED)</string>
 <key>G2CAnswerLayoutEnabled</key><string>$(G2C_ANSWER_LAYOUT_ENABLED)</string>
 <key>G2CTripBusinessEnabled</key><string>$(G2C_TRIP_BUSINESS_ENABLED)</string>
+<key>G2CTripSourceReviewEnabled</key><string>$(G2C_TRIP_SOURCE_REVIEW_ENABLED)</string>
 <key>G2CChatTripPlacesEnabled</key><string>$(G2C_CHAT_TRIP_PLACES_ENABLED)</string>
 <key>G2CTripCanvasEnabled</key><string>$(G2C_TRIP_CANVAS_ENABLED)</string>
 <key>G2CAnswerRichEnabled</key><string>$(G2C_ANSWER_RICH_ENABLED)</string>
@@ -86,8 +87,10 @@
 <key>G2COfflineModeEnabled</key><string>$(G2C_OFFLINE_MODE_ENABLED)</string>
 <key>G2CMeUnderstandingEnabled</key><string>$(G2C_ME_UNDERSTANDING_ENABLED)</string>
 <key>G2COnboardingProfileEnabled</key><string>$(G2C_ONBOARDING_PROFILE_ENABLED)</string>
+<key>G2CLocalHelpDialEnabled</key><string>$(G2C_LOCAL_HELP_DIAL_ENABLED)</string>
 <key>G2CReminderChatCardsEnabled</key><string>$(G2C_REMINDER_CHAT_CARDS_ENABLED)</string>
 <key>G2CReminderMutedHeaderEnabled</key><string>$(G2C_REMINDER_MUTED_HEADER_ENABLED)</string>
+<key>G2CReminderModelTextEnabled</key><string>$(G2C_REMINDER_MODEL_TEXT_ENABLED)</string>
 <key>G2CMeLioViewEnabled</key><string>$(G2C_ME_LIO_VIEW_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>

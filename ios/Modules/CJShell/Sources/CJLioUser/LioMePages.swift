@@ -1,3 +1,22 @@
+/// The one-card actions also run in the host-side Swift tests.
+@MainActor enum LioMeCardActions {
+    static func editingDisabled(profile: LioMeProfileModel, clearing: Bool) -> Bool {
+        profile.saving || clearing
+    }
+
+    /// Keep the latest request in the router until the sheet that owns presentation has closed.
+    static func takeMemoryRequest(from router: LioRouter?, afterEditing: Bool,
+                                  editingProfile: Bool, renaming: Bool, deleting: Bool,
+                                  showingMemory: Bool) -> LioRouter.MemoryRequest? {
+        guard !editingProfile, !renaming, !deleting, !showingMemory else { return nil }
+        if let router, let request = router.memoryRequest {
+            router.memoryRequest = nil
+            return request
+        }
+        return afterEditing ? .init(itemID: nil) : nil
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -115,11 +134,12 @@ struct LioMeHomePage: View {
     let memoryPage: AnyView?
     @State private var profile = LioMeProfileModel()
     @State private var renaming = false
-    @State private var editingBirth = false
+    @State private var editingProfile = false
+    @State private var memoryAfterEditing = false
     @State private var showingMemory = false
     @State private var memoryItem: String?
     @State private var deletingMemory: DeletionSheet?
-    @State private var removing: LioUnderstandingRow?
+    @State private var removing: (row: LioUnderstandingRow, shown: LioMeProfile)?
     @State private var confirmingClear = false
     @State private var clearing = false
     @State private var clearTask: Task<Void, Never>?
@@ -141,7 +161,7 @@ struct LioMeHomePage: View {
 
     /// The card reads memories only while it is on screen and no other memory page is over it: they share one host.
     private var reading: Bool {
-        visible && !showingMemory && deletingMemory == nil && !clearing && phase == .active
+        visible && !showingMemory && !editingProfile && deletingMemory == nil && !clearing && phase == .active
     }
 
     var body: some View {
@@ -170,30 +190,29 @@ struct LioMeHomePage: View {
             clearTask?.cancel()
             if !showingMemory, deletingMemory == nil { pages.memory?.disappear() }
         }
-        .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
-        .sheet(item: $deletingMemory) { $0.view }
-        .sheet(isPresented: $renaming) { LioMeNameEditor(language: language, model: profile) }
-        .sheet(isPresented: $editingBirth) { LioMeBirthEditor(language: language, model: profile) }
+        .sheet(isPresented: $showingMemory, onDismiss: {
+            memoryItem = nil
+            presentRequestedMemory()
+        }) { memorySheet }
+        .sheet(item: $deletingMemory, onDismiss: { presentRequestedMemory() }) { $0.view }
+        .sheet(isPresented: $renaming, onDismiss: { presentRequestedMemory() }) {
+            LioMeNameEditor(language: language, model: profile)
+        }
+        .sheet(isPresented: $editingProfile, onDismiss: { presentRequestedMemory() }) {
+            LioMeEditPage(language: language, model: profile, openMemories: openMemoriesAfterEditing)
+        }
         .onChange(of: router?.memoryRequest, initial: true) { _, request in
-            guard let request, let router else { return }
-            memoryItem = request.itemID
-            showingMemory = true
-            router.memoryRequest = nil
+            if request != nil { presentRequestedMemory() }
         }
         .alert(language.text("Delete this?", "删除这一条？"),
                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
-               presenting: removing) { row in
+               presenting: removing) { pending in
             Button(language.text("Delete", "删除"), role: .destructive) {
-                guard let field = row.field else { return }
-                Task {
-                    if !(await profile.change { LioMeUnderstanding.removing(field, from: $0) }) {
-                        notice = language.text("Couldn’t delete this. Try again.", "暂时无法删除，请再试一次。")
-                    }
-                }
+                deleteConfirmed(pending.row, from: pending.shown)
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
-        } message: { row in
-            Text(removalMessage(row))
+        } message: { pending in
+            Text(removalMessage(pending.row))
         }
         .alert(language.text("Delete all saved memories?", "删除全部已保存的记忆？"), isPresented: $confirmingClear) {
             Button(language.text("Delete all", "全部删除"), role: .destructive) { clearAll() }
@@ -207,6 +226,25 @@ struct LioMeHomePage: View {
         .alert(LioMemoryConsentCopy.settingFailed(language), isPresented: $couldNotSavePause) {
             Button(language.text("OK", "好"), role: .cancel) {}
         }
+    }
+
+    private var editingDisabled: Bool {
+        LioMeCardActions.editingDisabled(profile: profile, clearing: clearing)
+    }
+
+    private func presentRequestedMemory() {
+        guard let request = LioMeCardActions.takeMemoryRequest(
+            from: router, afterEditing: memoryAfterEditing, editingProfile: editingProfile,
+            renaming: renaming, deleting: deletingMemory != nil, showingMemory: showingMemory
+        ) else { return }
+        memoryItem = request.itemID
+        memoryAfterEditing = false
+        showingMemory = true
+    }
+
+    private var openMemoriesAfterEditing: (@MainActor () -> Void)? {
+        guard memoryPage != nil else { return nil }
+        return { memoryAfterEditing = true }
     }
 
     // MARK: - Name
@@ -242,6 +280,7 @@ struct LioMeHomePage: View {
         return Section {
             if profile.editable {
                 Button { renaming = true } label: { label }
+                    .disabled(editingDisabled)
                     .buttonStyle(.plain)
                     .accessibilityHint(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
                     .accessibilityIdentifier("lio.me.name")
@@ -264,12 +303,12 @@ struct LioMeHomePage: View {
         let items = LioMeUnderstanding.card(profile: stored, memory: state, language: language)
         return Section {
             titleRow(LioMeUnderstanding.updatedAt(profile: stored, memories: state.items))
-            ForEach(items) { item in cardItem(item) }
+            ForEach(items) { item in cardItem(item, shown: stored) }
         }
         .lioRow()
     }
 
-    @ViewBuilder private func cardItem(_ item: LioMeCardItem) -> some View {
+    @ViewBuilder private func cardItem(_ item: LioMeCardItem, shown: LioMeProfile?) -> some View {
         switch item {
         case .part(let part):
             partTitle(part)
@@ -280,7 +319,7 @@ struct LioMeHomePage: View {
                 .accessibilityIdentifier("lio.me.understanding.group.\(kind.rawValue)")
                 .listRowSeparator(.hidden, edges: .bottom)
         case .row(let row):
-            rowView(row)
+            rowView(row, shown: shown)
         case .answerUse(let use):
             Text(verbatim: use.note(language))
                 .font(.footnote)
@@ -338,7 +377,7 @@ struct LioMeHomePage: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderless)
-                .disabled(clearing)
+                .disabled(editingDisabled)
                 .accessibilityIdentifier("lio.me.understanding.edit")
             }
         }
@@ -346,7 +385,30 @@ struct LioMeHomePage: View {
         .listRowSeparator(.hidden, edges: .bottom)
     }
 
-    private func titleRow(_ updated: Date?) -> some View {
+    /// The card opens its edit page from here, where there is anything to edit.
+    @ViewBuilder private func titleRow(_ updated: Date?) -> some View {
+        if profile.editable || memoryPage != nil {
+            Button { editingProfile = true } label: {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    titleText(updated)
+                    Image(systemName: "chevron.right")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(editingDisabled)
+            .accessibilityHint(language.text("Opens the edit page", "打开编辑页"))
+            .accessibilityIdentifier("lio.me.understanding.open")
+        } else {
+            titleText(updated)
+        }
+    }
+
+    private func titleText(_ updated: Date?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             LioMeBilingual(language, "What Lio knows about you", "Lio 对你的了解",
                            font: LioTheme.display(.headline).weight(.semibold))
@@ -368,17 +430,17 @@ struct LioMeHomePage: View {
             .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
     }
 
-    private func rowView(_ row: LioUnderstandingRow) -> some View {
+    private func rowView(_ row: LioUnderstandingRow, shown: LioMeProfile?) -> some View {
         HStack(spacing: LioTheme.Spacing.xs) {
             rowButton(row)
             if LioMeUnderstanding.showsDeleteButton(row, editable: profile.editable)
                 || (row.memoryID != nil && pages.memoryDeletion != nil) {
-                deleteButton(row)
+                deleteButton(row, shown: shown)
             }
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if deletable(row), !profile.saving {
-                Button(role: nil) { delete(row) } label: {
+                Button(role: nil) { delete(row, shown: shown) } label: {
                     Label(language.text("Delete", "删除"), systemImage: "trash")
                 }
                 .tint(.red)
@@ -387,8 +449,8 @@ struct LioMeHomePage: View {
     }
 
     /// Swiping is not something a traveller finds: a row also carries its delete button. Both ask first.
-    private func deleteButton(_ row: LioUnderstandingRow) -> some View {
-        Button { delete(row) } label: {
+    private func deleteButton(_ row: LioUnderstandingRow, shown: LioMeProfile?) -> some View {
+        Button { delete(row, shown: shown) } label: {
             Image(systemName: "trash")
                 .font(.body)
                 .foregroundStyle(LioTheme.vermilion)
@@ -421,7 +483,7 @@ struct LioMeHomePage: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(clearing || profile.saving)
+        .disabled(editingDisabled)
         .accessibilityIdentifier("lio.me.understanding.row.\(row.id)")
     }
 
@@ -438,16 +500,30 @@ struct LioMeHomePage: View {
             memoryItem = id
             showingMemory = true
         } else if profile.editable {
-            switch row.field {
-            case .name: renaming = true
-            case .birth: editingBirth = true
-            default: break
+            // Every filled-in row opens the edit page: the ones that only took a tap and did nothing included.
+            editingProfile = true
+        }
+    }
+
+    private func deleteConfirmed(_ row: LioUnderstandingRow, from shown: LioMeProfile) {
+        guard let field = row.field else { return }
+        Task {
+            let saved = await profile.change(from: shown) { LioMeUnderstanding.removing(field, from: $0) }
+            guard !saved, profile.isCurrent(shown) else { return }
+            if profile.conflicted {
+                notice = language.text("This detail changed elsewhere. Nothing was deleted. Review it before deleting.",
+                                       "这项资料已在别处更改，本次没有删除。请核对后再确认删除。")
+            } else {
+                notice = profile.editFailureMessage(language)
             }
         }
     }
 
-    private func delete(_ row: LioUnderstandingRow) {
-        guard let id = row.memoryID else { removing = row; return }
+    private func delete(_ row: LioUnderstandingRow, shown: LioMeProfile?) {
+        guard let id = row.memoryID else {
+            if let shown, profile.isCurrent(shown) { removing = (row, shown) }
+            return
+        }
         guard let memory = pages.memory else { return }
         Task {
             guard await memory.prepareDeletion(of: id), let view = pages.memoryDeletion?() else {
@@ -618,6 +694,7 @@ private struct LioMeNameEditor: View {
     let language: LioLanguage
     let model: LioMeProfileModel
     @State private var text = ""
+    @State private var opened: LioMeProfile?
     @State private var failed = false
     @FocusState private var focused: Bool
     @Environment(\.dismiss) private var dismiss
@@ -636,7 +713,7 @@ private struct LioMeNameEditor: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("1 to 30 characters.", "1–30 字。"))
-                        if failed { Text(language.text("Couldn’t save. Try again.", "暂时无法保存，请再试一次。")) }
+                        if failed { Text(model.editFailureMessage(language)) }
                     }
                 }
                 .lioRow()
@@ -649,22 +726,27 @@ private struct LioMeNameEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(language.text("Save", "保存")) {
-                        guard let name = LioMeUnderstanding.validName(text) else { return }
+                        guard let opened, let name = LioMeUnderstanding.validName(text) else { return }
                         failed = false
                         Task {
-                            let saved = await model.change { var next = $0; next.preferredName = name; return next }
-                            if saved { dismiss() } else { failed = true }
+                            let saved = await model.change(from: opened) { var next = $0; next.preferredName = name; return next }
+                            if saved { dismiss() } else if model.isCurrent(opened) { failed = true }
                         }
                     }
-                    .disabled(model.saving || LioMeUnderstanding.validName(text) == nil)
+                    .disabled(model.saving || !model.editable || opened == nil || LioMeUnderstanding.validName(text) == nil)
                     .accessibilityIdentifier("lio.me.name.save")
                 }
             }
         }
         .tint(LioTheme.vermilion)
         .onAppear {
-            text = model.profile?.preferredName ?? ""
+            guard opened == nil else { return }
+            opened = model.profile
+            text = opened?.preferredName ?? ""
             focused = true
+        }
+        .onChange(of: model.profile) { _, _ in
+            if let opened, !model.isCurrent(opened) { dismiss() }
         }
         .presentationDetents([.medium, .large])
     }
@@ -675,6 +757,7 @@ private struct LioMeBirthEditor: View {
     let model: LioMeProfileModel
     @State private var year = 2000
     @State private var month = 1
+    @State private var opened: LioMeProfile?
     @State private var failed = false
     @Environment(\.dismiss) private var dismiss
 
@@ -699,12 +782,7 @@ private struct LioMeBirthEditor: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("Only the month and year are kept. They are not shown to anyone else.",
                                            "只保存年和月，不对外展示。"))
-                        if let age = model.refusedUnderAge, failed {
-                            Text(language.text("Go2China is for travellers aged \(age) and over. Nothing was changed.",
-                                               "Go2China 面向 \(age) 周岁及以上的用户。没有改动任何内容。"))
-                        } else if failed {
-                            Text(language.text("Couldn’t save. Check the date and try again.", "暂时无法保存，请检查后再试一次。"))
-                        }
+                        if failed { Text(model.editFailureMessage(language)) }
                     }
                 }
                 .lioRow()
@@ -717,22 +795,28 @@ private struct LioMeBirthEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(language.text("Save", "保存")) {
+                        guard let opened else { return }
                         let value = String(format: "%04d-%02d", year, month)
                         failed = false
                         Task {
-                            let saved = await model.change { var next = $0; next.birthYearMonth = value; return next }
-                            if saved { dismiss() } else { failed = true }
+                            let saved = await model.change(from: opened) { var next = $0; next.birthYearMonth = value; return next }
+                            if saved { dismiss() } else if model.isCurrent(opened) { failed = true }
                         }
                     }
-                    .disabled(model.saving)
+                    .disabled(model.saving || !model.editable || opened == nil)
                 }
             }
         }
         .tint(LioTheme.vermilion)
         .onAppear {
-            if let value = model.profile?.birthYearMonth.flatMap(LioMeUnderstanding.birthComponents) {
+            guard opened == nil else { return }
+            opened = model.profile
+            if let value = opened?.birthYearMonth.flatMap(LioMeUnderstanding.birthComponents) {
                 (year, month) = value
             }
+        }
+        .onChange(of: model.profile) { _, _ in
+            if let opened, !model.isCurrent(opened) { dismiss() }
         }
         .presentationDetents([.medium, .large])
     }

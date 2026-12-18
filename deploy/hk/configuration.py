@@ -93,6 +93,9 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 LIO_SWITCHES=frozenset({
     'CJ_LIO_INTAKE_DEDUPE',  # #3317: worker.env only, off unless '1'
     'CJ_LIO_SAVE_WORDING',  # #3325: one answer-prompt sentence, "the trip card is for itineraries"; worker.env only, off unless '1'
+    # #2852: api and worker read it, only '1' is on. Registered only: absent stays off. It is turned on only after
+    # migration 0074 and after the privacy policy says the turned-off reminder kinds are kept with the message.
+    'CJ_LIO_MUTED_REMINDERS',
     # With a food allergy in the conversation, sentences that call a dish safe or free of the allergen are replaced by
     # one fixed line (lio_safety, both chains; worker reads it; only '1' is on). Registered only: absent stays off.
     'CJ_LIO_ALLERGY_NO_GUARANTEE',
@@ -184,6 +187,10 @@ LIO_SWITCHES=frozenset({
     # turns it on only after all three: migration 0072, the privacy policy that names these fields, and a shipped App
     # build whose Me page can show and delete them (the consent text on the setup steps promises that).
     'CJ_ME_PROFILE','CJ_ME_PROFILE_MIN_AGE',
+    # #3378: GET/PUT /v4/me/avatar, which preset avatar the account picked (cj_api.me_profile; api only; only 'off'/'on',
+    # anything else is off). Registered only: absent stays off. Hong Kong turns it on only after migration 0075 and the
+    # privacy policy sentence that names the avatar.
+    'CJ_ME_AVATAR',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.
     'CJ_LIO_HARNESS_SAFETY_PROFILE',
@@ -198,9 +205,6 @@ LIO_SWITCHES=frozenset({
     # #2644: the new chain reads the traveler's journey into its context (cj_api.lio_harness.switch; worker reads it; only
     # '0'/'1'). Read only. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_READ',
-    # #2644: the first message about travel creates the account's journey (worker reads it; only '0'/'1'). A write path:
-    # stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
-    'CJ_LIO_HARNESS_TRIP_ENSURE',
     # #2644: edit_trip on the new chain, proposals only (worker reads it; only '0'/'1'; also needs CJ_LIO_HARNESS_TRIP_READ).
     # A write path: stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_EDIT',

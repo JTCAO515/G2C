@@ -1018,6 +1018,24 @@ def group_me_profile():
 GROUPS.update(me_profile=group_me_profile)
 
 
+def group_lio_muted_reminders():
+    # #2852: migration 0074 on restricted PG: closed list, immutable value, erasure with the message, down refusal.
+    return _fresh_runtime_check('lio_muted_reminders',55901,'cj2852_muted',
+        f'/tmp/cj2852-muted-{os.getpid()}','backend/cj_api/tests/lio_muted_reminders_pg.py')
+
+
+GROUPS.update(lio_muted_reminders=group_lio_muted_reminders)
+
+
+def group_me_avatar():
+    # #3378: the preset avatar column on restricted PG: own-row only, closed list, erasure cascade, down refusal.
+    return _fresh_runtime_check('me_avatar',55902,'cj3378_avatar',
+        f'/tmp/cj3378-avatar-{os.getpid()}','backend/cj_api/tests/me_avatar_pg.py')
+
+
+GROUPS.update(me_avatar=group_me_avatar)
+
+
 def group_memory_model_0071():
     # #2665: migration 0071 up/down round trip, legacy-row preservation, private-storage scan and restricted roles.
     # The test builds its own private cluster at migration 70.
@@ -1229,8 +1247,8 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_save_host': 0.3,
-    'lio_trip_read': 0.3, 'lio_trip_edit': 0.3, 'lio_trip_wish_keep': 0.3,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'me_avatar': 0.3, 'lio_trip_save_host': 0.3,
+    'lio_trip_read': 0.3, 'lio_muted_reminders': 0.3, 'lio_trip_edit': 0.3, 'lio_trip_wish_keep': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
