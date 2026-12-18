@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import CJLioUser
 
@@ -48,5 +49,15 @@ struct LioRideFeatureTests {
             #expect(LioLanguage.chinese.ride(ride, "打车", enabled: false) == "打车")
             #expect(LioLanguage.chinese.ride(ride, "打车", enabled: true) == "打车")
         }
+    }
+
+    /// The location-consent wrapper rebuilds the taxi service; it must carry the route map's driving service along,
+    /// or the map would never show with the consent switch on. The wrapper is iOS-only, so this reads its source.
+    @Test func theConsentWrapperKeepsTheDrivingService() throws {
+        let source = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/LioLocationConsentView.swift")
+        let text = try String(contentsOf: source, encoding: .utf8)
+        #expect(text.contains("openAppStore: openAppStore, driving: driving)"))
     }
 }
