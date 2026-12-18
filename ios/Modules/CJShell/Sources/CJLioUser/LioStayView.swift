@@ -204,7 +204,7 @@ struct LioStayView: View {
                 Text(language.text("Guide ranges only", "仅供参考的价位区间")).font(.footnote)
                 priceChips
                 if LioStayFilter.offersStars(in: catalog) { starChips }
-                else { Text(language.text("Star ratings unverified", "星级待核实")).font(.footnote) }
+                else { Text(language.text("No star information yet", "暂无星级信息")).font(.footnote) }
             case .sort:
                 LioFilterChip(title: smart, selected: !selection.byName, identifier: "lio.stay.sort.smart") {
                     selection.byName = false
