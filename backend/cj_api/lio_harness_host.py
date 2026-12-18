@@ -325,6 +325,12 @@ class WorkerModel:
         filtered = getattr(provider, 'content_filtered', None)
         # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
         # every call of the turn has them and the turn's own trace never holds them.
+        if run.model_calls and run.memory:
+            # The previous answer does not authorize sending the same data again.
+            from cj_message.lio_plan_memory import allowed
+            if not allowed(run.worker, run.binding):
+                from cj_agent.worker import Denied
+                raise Denied('memory permission changed before follow-up')
         messages = [dict(message) for message in (*run.memory, *request.messages)]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
         if run.refs:
@@ -521,7 +527,20 @@ def answer_memory(worker, binding, text):
     from cj_agent.worker import _NEVER_SWALLOWED
     from cj_message.lio_plan_memory import _count, _is_memory
     try:
-        given = tuple(message for message in worker._memory_messages(binding, text, answer=True) if _is_memory(message))
+        from cj_message.lio_plan_memory import allowed, guard_enabled, status_enabled
+        # Without a guard there is no authorization decision attached to the returned list.
+        if not guard_enabled() and not allowed(worker, binding):
+            return (), 'withheld'
+        messages = worker._memory_messages(binding, text, answer=True)
+        status = worker.lio_memory_status
+        if status == 'not_granted':
+            return (), 'not_granted'
+        if status == 'empty':
+            return (), 'empty'
+        if status == 'unavailable' or (status is None and guard_enabled() and status_enabled()):
+            return (), 'withheld'
+        # RuntimeRun.messages always puts the traveler's own instruction last.
+        given = tuple(message for message in messages[:-1] if _is_memory(message))
     except _NEVER_SWALLOWED:
         raise
     except Exception as error:
@@ -531,11 +550,6 @@ def answer_memory(worker, binding, text):
     if _count(given):
         return given, 'given'
     given = ()  # a message with no item in it says nothing the task note does not, so none is sent
-    status = getattr(worker, 'lio_memory_status', None)
-    if status == 'not_granted':
-        return given, 'not_granted'
-    if status == 'empty':
-        return given, 'empty'
     if status is None and getattr(captured, 'memory_unavailable', False) is False:
         try:
             items = json.loads(captured.payload.decode('utf-8'))['items']
@@ -794,7 +808,8 @@ class HarnessDispatch:
             # #3089 step 1: the worker already wrote these reviewed lines first (CJ_LIO_SAFETY_FIRST); not twice.
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
-        self._record_save_proof(run, original.locale)
+        if run.model_calls:
+            self._record_save_proof(run, original.locale)
         self._record_given(run)
         self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
@@ -876,7 +891,9 @@ class HarnessDispatch:
                 if absent.name != 'cj_message.lio_memory_save_proof':
                     raise
                 return
-            record = unproved_effect(text, getattr(worker, 'lio_memory_status', None), saved_texts(run.memory))
+            status = worker.lio_memory_status
+            texts = saved_texts(run.memory) if status in ('saved', 'empty') else None
+            record = unproved_effect(text, status, texts)
             if record is not None:
                 run.event('effect_committed', record)
         except _NEVER_SWALLOWED:

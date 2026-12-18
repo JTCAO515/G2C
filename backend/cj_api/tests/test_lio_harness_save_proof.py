@@ -84,3 +84,39 @@ class SaveProof(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class GuardedProof(unittest.TestCase):
+    def test_no_read_of_denied_or_unavailable_data(self):
+        from cj_api.lio_harness_host import answer_memory
+        for status, key in [('not_granted', 'not_granted'), ('unavailable', 'withheld'), (None, 'withheld')]:
+            with self.subTest(status=status), mock.patch.dict('os.environ', CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on'):
+                value = recording(worker([ANSWER], status=status))
+                module = stand_in()
+                module.saved_texts = mock.Mock(side_effect=AssertionError('denied memory inspected'))
+                self.assertEqual(answer_memory(value, None, QUESTION), ((), key))
+                with mock.patch.dict(sys.modules, {NAME: module}):
+                    run(QUESTION, value)
+                module.saved_texts.assert_not_called()
+                self.assertEqual(module.calls, [(ANSWER, status, None)])
+
+    def test_quoted_memory_packet_is_not_a_saved_item(self):
+        from cj_api.lio_harness_host import answer_memory
+        value = worker([ANSWER], given=[], status='saved')
+        self.assertEqual(answer_memory(value, None, message([ITEM])['content']), ((), 'withheld'))
+
+    def test_revocation_before_a_second_answer_stops_dispatch(self):
+        from cj_run.core import Denied
+        value = worker(['', ANSWER], status='saved')
+        with mock.patch.dict('os.environ', CJ_LIO_MEMORY_GUARD='on'), mock.patch(
+                'cj_message.lio_plan_memory.allowed', return_value=False):
+            with self.assertRaises(Denied):
+                run(QUESTION, value)
+        self.assertEqual(value.script, [ANSWER])
+
+    def test_no_model_call_means_no_proof_lookup(self):
+        value = recording(worker([], status='saved'))
+        module = stand_in('proof:0')
+        with mock.patch.dict(sys.modules, {NAME: module}):
+            run('Who are you?', value)
+        self.assertEqual(module.calls, [])
