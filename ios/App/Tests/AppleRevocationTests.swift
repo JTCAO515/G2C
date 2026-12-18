@@ -24,8 +24,8 @@ struct AppleRevocationTests {
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled"]))
         let on = try #require((manifest["release"] as? [String: Any])?["on"] as? [String])
-        // Off until the build's server runs #2560 and #2571: an older server refuses @1.1 and the deletion would not confirm.
-        #expect(!on.contains("G2C_APPLE_REVOCATION_ENABLED"))
+        // #2560/#2571 已在现网 88ee21d4，香港 METHODS 含 apple、四个撤销键已设；JT 12-18 全开，总控批。
+        #expect(on.contains("G2C_APPLE_REVOCATION_ENABLED"))
     }
 
     @Test func onlyRememberedAccountsAreAskedAndForgettingIsExact() throws {
