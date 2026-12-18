@@ -75,6 +75,35 @@ NOT_AN_EDIT = ('The arguments of this call were not {"ops": [...]}, so nothing w
                'JSON object holding only ops.')
 
 
+KEEP = ('这份改动会删掉或换掉几项旅客自己定的安排，而旅客这句话里没有提到它们。重新安排时把这些保留下来，只改旅客点名的和你新加的；'
+        '不确定要换哪几项，就问旅客一句。')
+
+
+def _drops_unnamed(journeys, ops, request, state):
+    """#2426: a re-plan keeps what the traveler settled. True when one proposal would remove or replace two or more items
+    of theirs (origin `user`: edited by them or confirmed by them) that their message does not name. A single item may be
+    pointed at without its name ("the second one"); the traveler sees it in the diff before anything changes."""
+    handles_of = [op.get('item') for op in ops if type(op) is dict and op.get('op') in ('remove_item', 'replace_item')]
+    if len(handles_of) < 2:
+        return False
+    from cj_trip.journey import handles
+    snapshot = journeys.store.read_snapshot(as_of=state.stretch.started_at)
+    if snapshot is None or snapshot.document is None:
+        return False
+    mapping, items = handles(snapshot), {item['id']: item for item in snapshot.document['items']}
+    said = request.text.casefold()
+    unnamed = set()
+    for handle in handles_of:
+        item = items.get(mapping.get(handle)) if type(handle) is str else None
+        if item is None or snapshot.origins.get(item['id'], 'user') != 'user':
+            continue
+        place = item.get('place')
+        names = [item['text']] + ([place.get('name_zh'), place.get('name_en')] if type(place) is dict else [])
+        if not any(type(name) is str and name.strip() and name.casefold() in said for name in names):
+            unnamed.add(item['id'])
+    return len(unnamed) >= 2
+
+
 def edit_tool():
     from cj_trip.journey_tool import EDIT_TRIP_TOOL
     return EDIT_TRIP_TOOL
@@ -90,16 +119,24 @@ def edit_trip(database, run, call, request, state, *, ops=_ops):
     from .lio_trip_save import TripSavePort
     try:
         arguments = json.loads(call.arguments)
-        parse_arguments(arguments)
+        proposed = parse_arguments(arguments)
     except (TypeError, ValueError):
         return ToolResult(NOT_AN_EDIT, ok=False)
     if state.stretch is None:
         return ToolResult(UNAVAILABLE, ok=False)
-    # From here a row may exist whatever happens next, so the turn can no longer be handed to the old chain.
-    run.begun += 1
     try:
-        port = TripSavePort(request, ops(database, request.account), n=1, handles_as_of=state.stretch.started_at)
-        status = perform(port, write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments))
+        journeys = ops(database, request.account)
+        port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
+        action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments)
+        if _drops_unnamed(journeys, proposed, request, state):
+            # Refuse a new destructive edit, but report the original outcome on a retry.
+            status = port.existing(action)
+            if status is None:
+                return ToolResult(NOT_SAVED + KEEP, ok=False)
+        else:
+            # Once submitted the turn must never fall back to the old chain.
+            run.begun += 1
+            status = perform(port, action)
     except CompositionUnavailable as error:
         _failed('edit', error)   # raised before anything is stored (0073 not applied)
         return ToolResult(UNAVAILABLE, ok=False)
