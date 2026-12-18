@@ -58,12 +58,14 @@ public struct LioIcpFilingRow: View {
         Link(destination: LioIcpFiling.queryURL) {
             HStack(spacing: 12) {
                 LioMeRowIcon("checkmark.seal")
-                LioMeBilingual(language, "ICP Filing No.", "ICP备案号")
+                // The number goes under the label: beside it, a long number is broken across three lines.
+                VStack(alignment: .leading, spacing: 4) {
+                    LioMeBilingual(language, "ICP Filing No.", "ICP备案号")
+                    Text(verbatim: LioIcpFiling.number)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Spacer(minLength: 8)
-                Text(verbatim: LioIcpFiling.number)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .multilineTextAlignment(.trailing)
-                    .fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "arrow.up.right.square").font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
