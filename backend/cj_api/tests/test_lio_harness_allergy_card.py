@@ -11,6 +11,7 @@ from cj_api import lio_allergy_card as allergy
 from cj_api.lio_harness import cards, handle_turn
 from cj_api.lio_harness.data import HistoryTurn, ShowCard, TurnState
 from cj_api.lio_harness.switch import ALLERGY_CARD
+from cj_message.lio_safety import NO_GUARANTEE
 from test_lio_harness import ask, ports
 
 SCHEMA = json.loads((Path(__file__).with_name('lio_card_catalog.schema.v1.json')).read_text())
@@ -23,7 +24,8 @@ def state(*said):
     turns = []
     for text in said:
         turns += [HistoryTurn('traveler', text), HistoryTurn('lio', 'Sure.')]
-    return TurnState(history=tuple(turns))
+    # A card needs Memory confirmed empty (review P2-1); the tests of the reading say so once, here.
+    return TurnState(history=tuple(turns), memory='empty')
 
 
 FIRST = 'Where should we eat something spicy in Chengdu tonight?'
@@ -166,7 +168,7 @@ class OnlyAWholeList(unittest.TestCase):
         for earlier in ('I am allergic to peanuts.', 'I cannot eat mango.', 'Mango makes my lips swollen.', '吃芒果後我的嘴脣會腫。'):
             with self.subTest(earlier=earlier):
                 self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
-        self.assertIsNotNone(allergy.card(request, TurnState(earlier='I like museums.')))
+        self.assertIsNotNone(allergy.card(request, TurnState(earlier='I like museums.', memory='empty')))
 
     def test_complete_non_food_preference_only(self):
         request = ask('I am allergic to shellfish. Where can we eat lunch?')
@@ -204,7 +206,7 @@ class OnlyAWholeList(unittest.TestCase):
             with self.subTest(earlier=earlier):
                 self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
         for earlier in ('I like museums.', '我们喜欢博物馆和长城。'):
-            self.assertEqual(allergy.card(request, TurnState(earlier=earlier)), ShowCard('ask', ZH, EN))
+            self.assertEqual(allergy.card(request, TurnState(earlier=earlier, memory='empty')), ShowCard('ask', ZH, EN))
 
     def test_a_question_that_names_someone_a_reaction_or_a_food_of_the_nine_by_another_name_no_card(self):
         # Review P1-2: a sentence that opens like a question was waved through as "about something else" even when it
@@ -222,6 +224,25 @@ class OnlyAWholeList(unittest.TestCase):
         # Plain questions still get the card.
         self.assertIsNotNone(allergy.card(ask('Where can we eat dinner near the Bund?'), state('I am allergic to peanuts.')))
         self.assertIsNotNone(allergy.card(ask('晚饭吃什么好，附近有火锅吗？'), state('我对花生过敏')))
+
+    def test_a_serious_reaction_anywhere_and_no_telling_which_allergen_no_card(self):
+        # 总控 12-18: hospital, can't breathe, throat tight, shock... in this turn, an earlier turn or the summary, and
+        # the card does not try to work out which allergen it belongs to: no card.
+        reactions = ('进医院', '喘不上气', '喉咙发紧', '休克', '送医', '呼吸困难', '窒息', '嘴麻了', '急诊', '叫了救护车',
+                     'ended up in the hospital', 'went to the ER', "can't breathe", 'throat closed up', 'went into anaphylactic shock',
+                     'needed an ambulance', 'lips swelled', 'trouble breathing', 'had to use an epipen', 'fainted', 'was wheezing')
+        for reaction in reactions:
+            with self.subTest(reaction=reaction):
+                now = '我对虾蟹过敏。晚饭吃什么？' if any('\u4e00' <= c <= '\u9fff' for c in reaction) else 'I am allergic to shellfish. Where can we eat dinner?'
+                zh = now.startswith('我')
+                about = '我朋友吃了之后' if zh else 'My friend ate something and '
+                for case in (allergy.card(ask(now), state(about + reaction)),
+                             allergy.card(ask(about + reaction + '。' + now), state()),
+                             allergy.card(ask(now), TurnState(earlier=about + reaction, memory='empty'))):
+                    self.assertIsNone(case)
+        # The same sentences without the reaction still get the card.
+        self.assertIsNotNone(allergy.card(ask('我对虾蟹过敏。晚饭吃什么？'), state('谢谢')))
+        self.assertIsNotNone(allergy.card(ask('I am allergic to shellfish. Where can we eat dinner?'), state('I like long walks.')))
 
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile
@@ -266,7 +287,8 @@ class Turn(unittest.TestCase):
     DRAFT = 'A sit-down Sichuan place suits you better than hotpot.'
 
     def reply(self, value, text=NOW, said=(FIRST,), **options):
-        with mock.patch.dict(os.environ, {ALLERGY_CARD: value}):
+        # The card goes with the sentences that take vouching out of the text (review P2-2): both switches are on.
+        with mock.patch.dict(os.environ, {ALLERGY_CARD: value, NO_GUARANTEE: '1'}):
             return handle_turn(ask(text), ports([self.DRAFT], state=state(*said), **options))
 
     def test_on_the_reply_carries_the_card(self):
@@ -274,18 +296,54 @@ class Turn(unittest.TestCase):
         self.assertEqual(result.reply.cards, (ShowCard('ask', ZH, EN),))
         self.assertTrue(result.trace['allergy_card'])
 
-    def test_only_memory_handed_to_the_model_blocks_the_card_and_the_warning_stays(self):
+    def test_only_confirmed_empty_memory_lets_a_card_be_made_and_the_warning_stays(self):
+        # Review P2-1 (总控 12-18): a card names the allergens of the conversation as the whole list, so Memory must be
+        # confirmed to hold nothing. Given to the model, kept from it by the guard, withheld, not granted, or a host with no
+        # Memory at all: the allergens on file are not the card's to know, and there is no card.
         from cj_message import lio_safety
         question = ask('I am allergic to shellfish. What can we order for lunch?')
+        cases = (('empty', False, True), ('given', False, False), ('', False, False), ('withheld', False, False),
+                 ('not_granted', False, False), ('empty', True, False), ('given', True, False))
         with mock.patch.dict(os.environ, {ALLERGY_CARD: '1', lio_safety.NO_GUARANTEE: '1'}):
-            for memory in ('given', '', 'empty', 'withheld', 'not_granted'):
-                with self.subTest(memory=memory):
+            for memory, filtered, shown in cases:
+                with self.subTest(memory=memory, filtered=filtered):
                     result = handle_turn(question, ports(['Order mapo tofu with no seafood risk.'],
-                                                        state=TurnState(memory=memory)))
+                                                        state=TurnState(memory=memory, memory_filtered=filtered)))
                     self.assertIn(lio_safety._GUARANTEE_LINE['en'], result.reply.text)
                     self.assertNotIn('no seafood risk', result.reply.text)
-                    self.assertEqual(result.reply.cards, () if memory == 'given' else (ShowCard('ask', ZH, EN),))
-                    self.assertEqual('allergy_card' in result.trace, memory != 'given')
+                    self.assertEqual(result.reply.cards, (ShowCard('ask', ZH, EN),) if shown else ())
+                    self.assertEqual('allergy_card' in result.trace, shown)
+
+    def test_saved_items_the_guard_kept_from_the_model_are_a_state_of_their_own(self):
+        # The host says so: more items in the RUN's Memory than the answer models were given.
+        from types import SimpleNamespace
+        from cj_api.lio_harness_host import memory_filtered
+        from cj_message.lio_plan_memory import MEMORY_PREFIX
+
+        def packet(*texts):
+            return dict(role='user', content=MEMORY_PREFIX + json.dumps(dict(version=1, items=[dict(text=t) for t in texts])))
+        run = SimpleNamespace(messages=lambda text: [packet('I am allergic to peanuts.', 'I like museums.')])
+        worker = SimpleNamespace(memory_run=run)
+        self.assertTrue(memory_filtered(worker, 'q', ()))
+        self.assertTrue(memory_filtered(worker, 'q', (packet('I like museums.'),)))
+        self.assertFalse(memory_filtered(worker, 'q', (packet('I am allergic to peanuts.', 'I like museums.'),)))
+        self.assertFalse(memory_filtered(SimpleNamespace(memory_run=None), 'q', ()))
+        broken = SimpleNamespace(memory_run=SimpleNamespace(messages=lambda text: 1 / 0))
+        self.assertTrue(memory_filtered(broken, 'q', ()))
+
+    def test_the_card_needs_the_no_guarantee_switch_too(self):
+        # Review P2-2 (总控 12-18): beside a text that may still vouch for a dish the card says two things at once.
+        for value in (None, '0', '', 'true', 'on'):
+            with self.subTest(no_guarantee=value):
+                env = {ALLERGY_CARD: '1'}
+                if value is not None:
+                    env[NO_GUARANTEE] = value
+                with mock.patch.dict(os.environ, env):
+                    if value is None:
+                        os.environ.pop(NO_GUARANTEE, None)
+                    result = handle_turn(ask(NOW), ports([self.DRAFT], state=state(FIRST)))
+                self.assertEqual(result.reply.cards, ())
+                self.assertNotIn('allergy_card', result.trace)
 
     def test_an_active_profile_can_veto_but_never_supply_an_allergen(self):
         from cj_api.lio_harness.safety_profile import Profile, Stated
@@ -294,7 +352,7 @@ class Turn(unittest.TestCase):
                                (('allergy:shellfish', 'allergy:peanut'), None)):
             with self.subTest(keys=keys):
                 profile = Profile(tuple(Stated(key, 'message') for key in keys))
-                self.assertEqual(allergy.card(question, TurnState(safety_profile=profile)), expected)
+                self.assertEqual(allergy.card(question, TurnState(safety_profile=profile, memory='empty')), expected)
 
     def test_off_and_unset_the_reply_is_what_it_was(self):
         off = self.reply('0')

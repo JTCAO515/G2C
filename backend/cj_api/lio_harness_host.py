@@ -539,6 +539,20 @@ def answer_memory(worker, binding, text):
     return given, 'withheld'
 
 
+def memory_filtered(worker, text, given):
+    """Whether saved items existed that the guard kept from the model: more items in the RUN's own Memory than in what
+    the answer models are given (#3326 review P2-1). Anything that cannot be counted is taken as filtered: the allergy card
+    must not be made on a guess about what the traveler has saved."""
+    captured = getattr(worker, 'memory_run', None)
+    if captured is None:
+        return False
+    from cj_message.lio_plan_memory import _count
+    try:
+        return _count(captured.messages(text)) > _count(given)
+    except Exception:
+        return True
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 
@@ -742,7 +756,7 @@ class HarnessDispatch:
         if channel in ('model', 'fixed'):
             # Read once for the turn; every model call of it starts with these messages (WorkerModel.complete).
             run.memory, held = answer_memory(worker, binding, text)
-            state = replace(state, memory=held)
+            state = replace(state, memory=held, memory_filtered=memory_filtered(worker, text, run.memory))
         city, city_tools = None, ()
         if channel in ('model', 'fixed'):
             term = _weather_destination(run, request.text, state)

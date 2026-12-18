@@ -76,17 +76,21 @@ _ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|coul
 # bear on who may not eat what. Anything below stops the card; it never adds a word to it. Wider than the nine the card
 # can name on purpose: more foods, other people, and what a reaction sounds like. Stopping too often costs a card,
 # never a missing allergen.
+# What a serious reaction sounds like, whatever the food. One of these anywhere in what the traveler said, or in the
+# summary of earlier segments, and there is no card: the card does not try to tell which allergen the reaction belongs to.
+_SEVERE = re.compile(
+    r'医院|急诊|急救|抢救|救护车|喘|窒息|憋气|喉咙|嗓子|舌头|嘴麻|舌麻|发麻|麻木|发紧|进院|送医|休克|昏|晕倒|倒下|肿|腫'
+    r'|(?<![a-z])(?:hospital\w*|er|emergency|ambulance|paramedics?|breath\w*|throat|tongue|chok\w*|tingl\w*|numb\w*|'
+    r'faint\w*|collaps\w*|anaphyla\w*|epi-?pens?|adrenaline|auto-?injector|swell\w*|swollen|wheez\w*|gasp\w*)(?![a-z])', re.I)
 _BEARS_ON_IT = re.compile(
     # people other than "we"
     r'老婆|老公|妻子|丈夫|孩子|小孩|儿子|女儿|宝宝|宝贝|朋友|同事|父母|爸爸|妈妈|家人|他们|他|她'
-    # reactions
-    r'|医院|急诊|急救|抢救|喘|窒息|喉咙|嗓子|舌头|嘴麻|舌麻|发麻|麻木|发紧|进院|送医|过激|反应'
+    r'|过激|反应'
     # foods that belong to the nine, by other names
     r'|生蚝|蚝|蛎|蛤|蚌|扇贝|贻贝|淡菜|龙虾|小龙虾|鲍鱼|鲍|螺|鱿鱼|章鱼|墨鱼|乌贼|海参|蟹黄|虾仁|鱼子|鱼籽|三文鱼|金枪鱼|鳕鱼'
     r'|榛子|开心果|碧根果|夏威夷果|松子|栗子|腰果|花生酱|芝麻酱|豆浆|豆腐|酱油|奶酪|芝士|酸奶|黄油|奶油|面粉|面包|蛋糕'
     r'|(?<![a-z])(?:wife|husband|son|daughter|kids?|child|children|baby|friends?|colleagues?|mom|dad|mother|father|partner'
-    r'|girlfriend|boyfriend|he|she|his|her|him|they|their|hospital|er|emergency|ambulance|breath\w*|throat|tongue|chok\w*'
-    r'|tingl\w*|numb\w*|faint\w*|dizzy|trouble|reaction|adrenaline|auto-?injector|'
+    r'|girlfriend|boyfriend|he|she|his|her|him|they|their|dizzy|trouble|reaction|'
     r'oysters?|clams?|mussels?|scallops?|lobsters?|crawfish|crayfish|squid|octopus|abalone|calamari|salmon|tuna|cod|anchov\w*|'
     r'sardines?|roe|hazelnuts?|pistachios?|pecans?|macadamia|pine nuts?|chestnuts?|cheese|yogh?urt|butter|cream|whey|casein|'
     r'bread|flour|cake|tofu|soy sauce|miso|tahini|peanut butter)(?![a-z])', re.I)
@@ -126,7 +130,10 @@ def card(request, state):
     about eating, or an earlier message of the conversation already brought up the same allergens over food."""
     # The host gives the model saved items separately. This card cannot read them or the file's safety
     # entries, so it could leave an allergen out. Only 'given' means items were passed on this turn.
-    if state.memory == 'given' or any(entry.safety for entry in state.traveler.entries):
+    # Only a confirmed empty Memory lets a card name the allergens of this conversation as the whole list: items handed to
+    # the model ('given'), kept from it (filtered or 'withheld'), or never read ('not_granted', or a host with no Memory)
+    # may hold another allergen the card cannot see. Where the list cannot be confirmed whole there is no card.
+    if state.memory != 'empty' or state.memory_filtered or any(entry.safety for entry in state.traveler.entries):
         return None
     # Earlier quotes reach the model but are truncated. Do not infer a complete list from them.
     # The same holds for the summary, which is read like a sentence of the conversation: a food of the nine, or anyone
@@ -135,6 +142,9 @@ def card(request, state):
             or _BEARS_ON_IT.search(state.earlier)):
         return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
+    # A serious reaction in the conversation or the summary, with no way to say which allergen it belongs to: no card.
+    if any(_SEVERE.search(text) for text in (*said, state.earlier)):
+        return None
     if not any(_ALLERGY_WORD.search(text) for text in said):
         return None
     told, so_far = set(), []

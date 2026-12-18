@@ -47,7 +47,7 @@ import run_worker
 QUESTION = 'First time in China, any tips?'
 ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
 PREFERENCE = 'Quiet travel pace, please.'
-TAGS = ('paused', 'erased', 'not-granted', 'unreadable', 'card-given', 'card-filtered')
+TAGS = ('paused', 'erased', 'not-granted', 'unreadable', 'card-given', 'card-filtered', 'card-empty')
 SUBJECT = 'm4-synthetic-harness-memory-'
 
 
@@ -144,13 +144,17 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
         assert MEMORY_LINES[key] in note, (key, note)
         assert not any(line in note for other, line in MEMORY_LINES.items() if other != key), (key, note)
 
-    # #3326: the card reads only the conversation. A saved item handed to the model blocks it, but an
-    # item removed by the guard does not. Both accounts have one active item and no conversation history.
+    # #3326: the card reads only the conversation, so it is made only when Memory is confirmed to hold nothing (review
+    # P2-1, 总控 12-18). Before: an item the guard kept from the model left a card that named shellfish and not the saved
+    # peanut. Now no card: given, filtered or none. Only the account with nothing saved gets one. Each account has no
+    # conversation history; the cards go with CJ_LIO_ALLERGY_NO_GUARANTEE (review P2-2).
     question = 'I am allergic to shellfish. What can we order?'
-    for tag, text in (('card-given', PREFERENCE), ('card-filtered', 'I am allergic to peanuts.')):
+    for tag, text in (('card-given', PREFERENCE), ('card-filtered', 'I am allergic to peanuts.'), ('card-empty', None)):
         _, scope, headers, turn = account(tag, memory)
-        save(headers, tag, text)
-        with patch.dict(os.environ, {ALLERGY_CARD: '1', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_STATUS': 'on'}):
+        if text is not None:
+            save(headers, tag, text)
+        with patch.dict(os.environ, {ALLERGY_CARD: '1', 'CJ_LIO_ALLERGY_NO_GUARANTEE': '1', 'CJ_LIO_MEMORY_GUARD': 'on',
+                                     'CJ_LIO_MEMORY_STATUS': 'on'}):
             packet, note, run_id = turn('harness-' + tag, question)
         with database.connect(scope) as db:
             shown = db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND run_id=%s AND kind='effect_committed' "
@@ -158,12 +162,16 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
         if tag == 'card-given':
             assert_given(packet, note)
             assert not shown, shown
+        elif tag == 'card-filtered':
+            # The guard kept the item from the model; the model's own note still says what it said, the card does not.
+            assert not packet and MEMORY_LINES['empty'] in note
+            assert not shown, shown
         else:
             assert not packet and MEMORY_LINES['empty'] in note
             (effect,), = shown
             card, = json.loads(effect.split(':', 1)[1])['cards']
-            assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh'] and '花生' not in card['zh']
-    print('PASS allergy card withheld only when the model received stored Memory', flush=True)
+            assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh']
+    print('PASS allergy card only on Memory confirmed empty: not when given, not when the guard filtered it', flush=True)
 
     # Paused.
     item = 'harness-memory-paused'

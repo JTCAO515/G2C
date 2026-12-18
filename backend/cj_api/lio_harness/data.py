@@ -137,6 +137,9 @@ class TurnState:
     # What this turn's models are told about the traveler's saved preferences (context.MEMORY_LINES). '' when the host has
     # no Memory at all. A key only: the items themselves are a message the host adds to each model call, never state.
     memory: str = ''
+    # True when saved items existed and the guard took out every one of them, so the model got none although some are on
+    # file (#3326 review P2-1). `memory` stays 'empty' for the model's own note; the allergy card reads this flag and stops.
+    memory_filtered: bool = False
     safety_profile: object = None  # safety_profile.Profile of this turn, set by step 1 while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3);
     # the checks of step 6 read it from here instead of building it again
 
