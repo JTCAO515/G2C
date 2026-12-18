@@ -4,6 +4,7 @@ import unittest
 from cj_memory.domain import Command, InvalidInput
 from cj_memory.typed import ContextRef, parse_manual, parse_stored
 from test_title_projection import TitleProjection, TitleWireContract
+from test_me_memory_updates import MeUpdatesContract
 
 
 def raw(**changes):
