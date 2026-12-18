@@ -584,6 +584,27 @@ def answer_memory(worker, binding, text):
     return given, 'withheld'
 
 
+def memory_filtered(worker, text, given):
+    """Whether saved items exist that the answer models were not given: more items on file than in what they are given
+    (#3326 review P2-1). The count is the whole canonical snapshot of the RUN (every slot, also those the prompt does not
+    select, and what the byte budget dropped) and the RUN's own Memory messages; the larger one counts. Anything that cannot
+    be counted is taken as filtered: the allergy card must not be made on a guess about what the traveler has saved."""
+    captured = getattr(worker, 'memory_run', None)
+    if captured is None:
+        return False
+    # A RUN that only fenced (a sign-in pool account while its Memory is off, or a store that could not be read) read no
+    # item at all: its snapshot is empty whatever is on file, so nothing it says proves there is none.
+    if getattr(captured, 'epoch_only', False) or getattr(captured, 'memory_unavailable', False):
+        return True
+    from cj_message.lio_plan_memory import _count
+    try:
+        kept = _count(given)
+        on_file = max(_count(captured.messages(text)), len(captured.snapshot.items))
+        return on_file > kept
+    except Exception:
+        return True
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 
@@ -790,7 +811,7 @@ class HarnessDispatch:
         if channel in ('model', 'fixed'):
             # Read once for the turn; every model call of it starts with these messages (WorkerModel.complete).
             run.memory, held = answer_memory(worker, binding, text)
-            state = replace(state, memory=held)
+            state = replace(state, memory=held, memory_filtered=memory_filtered(worker, text, run.memory))
         city, city_tools = None, ()
         editing = EDIT_TRIP in route.intent.tools
         # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).

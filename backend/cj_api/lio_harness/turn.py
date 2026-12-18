@@ -183,4 +183,27 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     if trace.get('guarantee_stripped'):
         text = keep_vouching_reminder(text, request)
     reply = replace(reply, text=text)
+    reply = _with_allergy_card(reply, request, state, ports, gate, lead, trace)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
+
+
+def _with_allergy_card(reply, request, state, ports, gate, lead, trace):
+    """#3326: the fixed show-the-staff card, after everything else is settled. Not on a turn that leads with reviewed
+    safety lines or is turned down, and not beside another ask card."""
+    from .cards import MAX_CARDS
+    from .switch import allergy_card_enabled
+    if not allergy_card_enabled() or not ports.shows_cards or lead or gate.risk is not None or gate.notice:
+        return reply
+    # The staff card beside a body text that still vouches for a dish says two things at once: the card is made only while
+    # the warning sentences that take such vouching out are on too (#3326 review P2-2).
+    from cj_message.lio_safety import no_guarantee_enabled
+    if not no_guarantee_enabled():
+        return reply
+    if len(reply.cards) >= MAX_CARDS or any(card.kind == 'ask' for card in reply.cards):
+        return reply
+    from ..lio_allergy_card import card as allergy_card
+    card = allergy_card(request, state)
+    if card is None:
+        return reply
+    trace['allergy_card'] = True
+    return replace(reply, cards=(*reply.cards, card))

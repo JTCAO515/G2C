@@ -24,7 +24,7 @@ import lio_dispatch_concurrency_pg
 import dev_auth
 from cj_agent.provider import _M4_REQUEST_SENT, DashScopeConfig, M4_BASE, M4_MODEL, MeteredDashScopeProvider
 from cj_api.lio_harness.context import MEMORY_LINES
-from cj_api.lio_harness.switch import SUBJECTS, SWITCH
+from cj_api.lio_harness.switch import ALLERGY_CARD, SUBJECTS, SWITCH
 from cj_api.local_app import ISSUER, load_confirmation_signer, scope_for
 from cj_api.local_cleanup import Configuration
 from cj_api.local_run_context import load_run_context
@@ -47,7 +47,7 @@ import run_worker
 QUESTION = 'First time in China, any tips?'
 ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
 PREFERENCE = 'Quiet travel pace, please.'
-TAGS = ('paused', 'erased', 'not-granted', 'unreadable')
+TAGS = ('paused', 'erased', 'not-granted', 'unreadable', 'card-given', 'card-filtered', 'card-empty', 'card-ng-saved', 'card-ng-empty')
 SUBJECT = 'm4-synthetic-harness-memory-'
 
 
@@ -80,9 +80,9 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
             assembly_planning=True, demo_planning=True, national_planning=True,
             lio_confirmation=signer, lio_memory_enabled=False)
 
-        def turn(mid):
+        def turn(mid, question=QUESTION):
             received = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
-                version='LIO-message.2', message_id=mid, text=QUESTION, locale='en', new_conversation=True)))
+                version='LIO-message.2', message_id=mid, text=question, locale='en', new_conversation=True)))
             assert received.status_code == 200, received.text
             packets = []
 
@@ -112,12 +112,12 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
 
         return subject, scope, headers, turn
 
-    def save(headers, item):
+    def save(headers, item, text=PREFERENCE):
         with TestClient(create_local_typed_app(conninfo_path=conninfo, auth_dir=auth,
                                                configuration=memory.collection)) as manager:
             saved = manager.post('/v2/memories', headers=headers, content=encode(dict(
                 version='MEMORY-manual.2', operation_id='save-' + item, item_id=item, subject='self', slot='travel.pace',
-                kind='preference', text=PREFERENCE, extent='long_term', occurred_at='synthetic', context=None)))
+                kind='preference', text=text, extent='long_term', occurred_at='synthetic', context=None)))
             assert saved.status_code == 200, saved.text
 
     def registered(scope, run_id):
@@ -143,6 +143,56 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
         assert not any(PREFERENCE in content for content in packet), packet
         assert MEMORY_LINES[key] in note, (key, note)
         assert not any(line in note for other, line in MEMORY_LINES.items() if other != key), (key, note)
+
+    # #3326: the card reads only the conversation, so it is made only when Memory is confirmed to hold nothing (review
+    # P2-1, 总控 12-18). Before: an item the guard kept from the model left a card that named shellfish and not the saved
+    # peanut. Now no card: given, filtered or none. Only the account with nothing saved gets one. Each account has no
+    # conversation history; the cards go with CJ_LIO_ALLERGY_NO_GUARANTEE (review P2-2).
+    question = 'I am allergic to shellfish. What can we order?'
+    for tag, text in (('card-given', PREFERENCE), ('card-filtered', 'I am allergic to peanuts.'), ('card-empty', None)):
+        _, scope, headers, turn = account(tag, memory)
+        if text is not None:
+            save(headers, tag, text)
+        with patch.dict(os.environ, {ALLERGY_CARD: '1', 'CJ_LIO_ALLERGY_NO_GUARANTEE': '1', 'CJ_LIO_MEMORY_GUARD': 'on',
+                                     'CJ_LIO_MEMORY_STATUS': 'on'}):
+            packet, note, run_id = turn('harness-' + tag, question)
+        with database.connect(scope) as db:
+            shown = db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND run_id=%s AND kind='effect_committed' "
+                               "AND value LIKE 'lio_show:%%'", (scope, run_id)).fetchall()
+        if tag == 'card-given':
+            assert_given(packet, note)
+            assert not shown, shown
+        elif tag == 'card-filtered':
+            # The guard kept the item from the model; the model's own note still says what it said, the card does not.
+            assert not packet and MEMORY_LINES['empty'] in note
+            assert not shown, shown
+        else:
+            assert not packet and MEMORY_LINES['empty'] in note
+            (effect,), = shown
+            card, = json.loads(effect.split(':', 1)[1])['cards']
+            assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh']
+    # Not granted (总控 12-18): no card while an item is on file, a card when nothing is. Consent is only a record; what
+    # proves there is nothing is the RUN's snapshot.
+    for tag, text in (('card-ng-saved', 'I am allergic to peanuts.'), ('card-ng-empty', None)):
+        _, scope, headers, turn = account(tag, memory)
+        if text is not None:
+            save(headers, tag, text)
+        with patch.dict(os.environ, {ALLERGY_CARD: '1', 'CJ_LIO_ALLERGY_NO_GUARANTEE': '1', 'CJ_LIO_MEMORY_GUARD': 'on',
+                                     'CJ_LIO_MEMORY_STATUS': 'on'}), \
+                patch('cj_message.lio_plan_memory._consent_state', lambda worker, binding: False):
+            packet, note, run_id = turn('harness-' + tag, question)
+        with database.connect(scope) as db:
+            shown = db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND run_id=%s AND kind='effect_committed' "
+                               "AND value LIKE 'lio_show:%%'", (scope, run_id)).fetchall()
+        assert not packet and MEMORY_LINES['not_granted'] in note, (tag, note)
+        if text is None:
+            (effect,), = shown
+            card, = json.loads(effect.split(':', 1)[1])['cards']
+            assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh']
+        else:
+            assert not shown, shown
+    print('PASS allergy card only on Memory confirmed empty: not when given, not when the guard filtered it; not granted '
+          'only when nothing is on file', flush=True)
 
     # Paused.
     item = 'harness-memory-paused'
