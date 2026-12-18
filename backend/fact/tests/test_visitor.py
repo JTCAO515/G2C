@@ -87,6 +87,19 @@ class VisitorFacts(unittest.TestCase):
                 self.write([entry(),bad])
                 with self.assertRaises(FactFailure):self.read()
 
+    def test_exact_source_page_is_approved_for_its_own_entry_only(self):
+        page='https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html'
+        value=entry();value['id']='visitor.chongqing.three-gorges-passport';value['source_urls']=[page]
+        self.write([value])
+        self.assertEqual(self.read()['entries'][0]['source_urls'],[page])
+        other='https://www.3gmuseum.cn/web/column/col5009773.html'
+        for identifier,urls in (('visitor.fixture.payment',[page]),
+                (value['id'],[other]),(value['id'],[page+'?from=share']),(value['id'],[page,other]),
+                (value['id'],['https://www.3gmuseum.cn/']),(value['id'],[page.replace('www.3gmuseum.cn','m.3gmuseum.cn')])):
+            with self.subTest(identifier=identifier,urls=urls):
+                self.write([{**value,'id':identifier,'source_urls':urls}])
+                with self.assertRaisesRegex(FactFailure,'unapproved_visitor_source'):self.read()
+
     def test_duplicate_ids_bad_json_and_missing_resource_fail(self):
         with self.assertRaises(FactFailure):self.read()
         self.write([entry()]);self.write([entry()],'other.json')

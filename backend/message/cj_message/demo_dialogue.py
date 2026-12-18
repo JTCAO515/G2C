@@ -1,6 +1,6 @@
 """Zero-setup admission using the original MESSAGE outbox and Travel authority."""
 from cj_strict_json import compact
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import re
@@ -38,6 +38,7 @@ class DialogueMessage:
     protocol: str = MESSAGE_VERSION
     wire_input: bytes | None = None
     chip_ticket: str | None = None  # LIO-message.2 only: a one-time tap-to-ask ticket (#1727)
+    muted_reminder_kinds: tuple = ()  # from the send's header, not its body (lio_muted_reminders, #2852)
 
     @classmethod
     def parse(cls, raw, *, version=MESSAGE_VERSION):
@@ -140,8 +141,10 @@ def receive(service, raw):
     return _receive(service, DialogueMessage.parse(raw))
 
 
-def receive_lio(service, raw, *, prepare_scope, version=LIO_VERSION):
+def receive_lio(service, raw, *, prepare_scope, version=LIO_VERSION, muted=()):
     command = DialogueMessage.parse(raw, version=version)
+    if muted:
+        command = replace(command, muted_reminder_kinds=tuple(muted))
     try:
         return _receive(service, command, prepare_scope=prepare_scope)
     except CommitUnknown:

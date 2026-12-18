@@ -40,6 +40,7 @@ def source_c0(*,resource_root=None):
              'backend/agent/cj_agent/lio_intake_optional_schema.py', 'backend/cj_api/lio_flow_intake.py',
              'backend/cj_api/lio_flat_intake.py', 'backend/cj_api/lio_sourced_intake.py',
              'backend/message/cj_message/lio_context.py',
+             'backend/message/cj_message/lio_muted_reminders.py',
              'backend/message/cj_message/demo_dialogue.py',
              'backend/message/cj_message/lio_wire.py',
              'backend/cj_api/local_lio_calendar.py',
