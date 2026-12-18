@@ -167,7 +167,7 @@ struct LioMotionPortrait: View {
             }
         }
         .frame(width: LioGlassMetrics.motionPortrait, height: LioGlassMetrics.motionPortrait)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
