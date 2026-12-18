@@ -541,7 +541,8 @@ struct LioMenuSettings: View {
             LioAppearancePicker(language: shell.language.lio)
         }
         if part != .general { LioMenuAboutRows(shell: shell) }
-        // #3433: the rebuilt Me page puts the filing number after its own Version row; Me as it was ends with it here.
+        // #3433: the rebuilt Me page puts the filing number after its own Version row. Where a host gives no Me pages,
+        // this list is the whole settings list and ends with it; LioHome adds it itself after the host's `about` rows.
         if part == .all { LioIcpFilingRow(language: shell.language.lio) }
     }
 }

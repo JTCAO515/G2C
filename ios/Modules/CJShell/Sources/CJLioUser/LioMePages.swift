@@ -64,6 +64,8 @@ public struct LioIcpFilingRow: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .multilineTextAlignment(.trailing)
                     .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "arrow.up.right.square").font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
             .frame(minHeight: 52)
         }

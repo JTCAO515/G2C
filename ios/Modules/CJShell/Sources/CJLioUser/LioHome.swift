@@ -1152,6 +1152,8 @@ public struct LioHome<MenuContent: View>: View {
                         }
                         hostPages.general
                         hostPages.about
+                        // #3433: a filing number is a legal display, so it does not depend on the rebuilt Me page's switch.
+                        LioIcpFilingRow(language: language)
                     } else {
                         menu
                     }
