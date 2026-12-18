@@ -190,28 +190,60 @@ def _confirmation_status(before,rest):
     return bool(re.search(r'\b(?:is|was|has|are|were)\s*$',before,re.I))
 
 
-# #3390 review P2: "Don't forget to save it" asks for the save.
-_REMINDER=re.compile(r"\s*(?:forget|忘了?|忘记)(?![a-z])",re.I)
+# #3390 review P2: "Don't forget to save it" asks for the save. Only when the save follows directly.
+_REMINDER=re.compile(r"\s*(?:forget(?:\s+to)?|忘了|忘记|忘)\s*",re.I)
 # A pronoun or bare demonstrative cannot show the negative concerns something else.
 _PRONOUN_CONTENT=re.compile(r"\b(?:it|this|that|these|those|so|one|them|anything|everything)\b|这|那|它",re.I)
+# Only a constraint of the trip itself (food, walking, sights, timing of the day) or another booking shows
+# the negative concerns something else. Anything outside these stays a refusal ("Not in my account").
+_CONSTRAINT_CONTENT=re.compile(
+    r"\b(?:eat\w*|drink\w*|spicy|pork|beef|meat|seafood|fish|vegetarian|vegan|alcohol|gluten|nuts?|dair(?:y|ies)|"
+    r"walk\w*|climb\w*|stairs|hik\w*|stand\w*|wheelchair|museums?|temples?|parks?|shopping|crowds?|queues?|"
+    r"nightlife|bars?|clubs?|early|late|book(?:ed|ing)?|reserved)\b|"
+    r"吃|喝|辣|肉|海鲜|素|酒|走|爬|楼梯|站|博物馆|寺|庙|公园|购物|人多|排队|早|晚|出门|订(?:好|了)?|预订",re.I)
 # Nor can an undecided traveler ("I haven't decided, save it").
 _UNDECIDED_CONTENT=re.compile(r"\b(?:decid\w*|sure|ready|certain|settled|made up)\b|决定|想好|确定|拿定",re.I)
 
 
 # "不用问我，直接保存": waiving the question is itself the go-ahead. Only a whole clause is removed.
 _WAIVER=re.compile(r"(?:\b(?:there's\s+)?no need to|\bdon't need to|\byou needn't|不用|无需|不必)\s*(?:再|先)?\s*(?:ask(?:ing)?\s+(?:me|us)|check(?:ing)?\s+with\s+(?:me|us)|问我(?:们)?|询问我(?:们)?)\s*(?:first|again)?\s*(?=[,，;；。.!！]|$)",re.I)
+_BARE_TAIL=re.compile(r"\s*(?:(?:it|this|the|my|trip|plan|itinerary|for|me|please|now)\b\s*)*吧?\s*[。.!！]*\s*",re.I)
+_BARE_SAVE=r"(?:"+SAVE_ASSENT.pattern+r")(?:\s+(?:for me|please|now|anyway))?\s*吧?\s*"
+_SAVE_AFTER_WAIVER=re.compile(r"[,，;；]\s*(?:(?:just|please|so|then|and)\s+|直接|请|就|那就)*"+_BARE_SAVE+r"(?:[。.!！]+\s*)?",re.I)
+_SAVE_BEFORE_WAIVER=re.compile(r"\s*(?:(?:please|just)\s+)?"+_BARE_SAVE+r"[,，;；]\s*",re.I)
+
+
+def _strip_waivers(text):
+    # Remove a waiver only when the rest of its sentence is a bare save command; any
+    # other words keep the waiver's own negative ("不用问我，晚点再保存").
+    def drop(match):
+        before=re.split(r'[。!！?？\n]|(?<!\.)\.(?!\.)',text[:match.start()])[-1]
+        after=text[match.end():]
+        stop=re.search(r'[。!！?？\n]|(?<!\.)\.(?!\.)',after)
+        sentence=after[:stop.end() if stop else len(after)]
+        rest=after[len(sentence):]
+        if not before.strip() and _SAVE_AFTER_WAIVER.fullmatch(sentence):return ' '
+        if _SAVE_BEFORE_WAIVER.fullmatch(before) and re.fullmatch(r'\s*[。.!！]*\s*',sentence):return ' '
+        return match[0]
+    return _WAIVER.sub(drop,text)
+
+
 _COMMAND_LEAD=re.compile(r"\s*(?:(?:and|but|so|then|just|please)\s+)*|\s*(?:但是?|不过|那就|就|请|直接|先)?\s*",re.I)
 
 
-def _unrelated_negative(denial,tail,boundary):
+def _unrelated_negative(denial,tail,boundary,command):
     # Only before an explicit save command: a negative with its own object
     # (a constraint or another booking), in its own clause, does not refuse the save.
-    if _REMINDER.match(tail):return True
+    if _REMINDER.fullmatch(tail):
+        # "别忘了保存前告诉我" still asks first: the reminder covers a bare save only.
+        return _BARE_TAIL.fullmatch(command.string[command.end():]) is not None
     if not boundary or boundary[0] not in ',，;；':return False
     # The save must follow as its own instruction, not as the rest of the refused one ("不要在后台，或本机，保存").
     if not _COMMAND_LEAD.fullmatch(tail[boundary.end():]):return False
     content=tail[:boundary.start()].strip()
     if not re.search(r'[a-z]{3,}|[\u4e00-\u9fff]',content,re.I) or _PRONOUN_CONTENT.search(content):return False
+    if not (_CONSTRAINT_CONTENT.search(content) or _OTHER_OBJECT.match(content) or _TRIP_ACTIVITY.match(content)):
+        return False
     return not any(pattern.search(content) for pattern in (
         _WRITE,_APPROVAL,_ASK_USER,_PERMISSION_REQUEST,_ORDER,_DEFERRED_TIME,_WITHHELD,_WRITE_OBJECT,_UNDECIDED_CONTENT))
 
@@ -231,7 +263,7 @@ def _negates_write(prefix,command):
             action=tail[:boundary.start()].strip()
             if action=='拍照' or _MEDIA_OBJECT.search(action):continue
         if not plan_command:
-            if command and _unrelated_negative(denial,tail,boundary):continue
+            if command and _unrelated_negative(denial,tail,boundary,command):continue
             return True
         join=SAVE_JOIN.search(tail)
         end=join or boundary
@@ -513,7 +545,7 @@ def _trip_write_refused(text):
         if (any(pattern.search(text,start,end) for pattern in (_WRITE,_DENIAL,_APPROVAL,_ASK_USER))
                 and _nonplanning_fact_source(text,text[start:end])):
             text=text[:start]+' '*(end-start)+text[end:]
-    text=_WAIVER.sub(' ',text)
+    text=_strip_waivers(text)
     # An outstanding approval condition can precede the instruction in
     # its own sentence. Ignore quoted instructions and time/money idioms.
     actions=NONPERSISTENT_SAVE.sub('',text)

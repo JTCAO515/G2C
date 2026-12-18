@@ -625,6 +625,21 @@ class QuotedDay(unittest.TestCase):
                        '请不要在后台，或本机，保存行程。'):
             self.check_save_scope(zh + detail, refused=True)
 
+    def test_a_reminder_a_waiver_or_a_constraint_does_not_carry_a_condition_past_the_hold(self):
+        # #3390 second review: the exemptions above cover a bare save only, and only a constraint of the trip.
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for detail in ("Don't forget to tell me before you save it.", "Don't forget to ask my wife, then save it.",
+                       'No need to ask me, nothing should be saved.', 'No need to ask me first, I will save it myself.',
+                       'Not till I land, save it.', 'Not in my account, save it.', "Don't upload, save it.",
+                       "Don't sync, save it.", "Don't proceed, save it.", 'No OK from me, save it.',
+                       'No go-ahead from me, save it.', "My wife hasn't said yes, save it.",
+                       "Not without my wife's okay, save it.", "I don't want to, save it.", 'No thanks, save it.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('别忘了保存前告诉我。', '别忘了先问我老婆，再保存。', '不用问我，我还没决定，保存。', '无需问我，保存前给我看。',
+                       '不必问我，晚点再保存。', '不到周五，保存。', '不要上传，保存在本地。', '别放云端，保存。', '不行，保存。'):
+            self.check_save_scope(zh + detail, refused=True)
+
     def test_a_postponement_without_a_new_action_refers_to_the_previous_save(self):
         en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me'
         zh = '帮我规划上海一日游，明天抵达。请保存一下'
