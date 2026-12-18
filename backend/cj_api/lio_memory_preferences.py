@@ -63,13 +63,13 @@ _FORMS = {
 _SENSITIVE = re.compile(
     r'起疹|疹子|皮疹|荨麻疹|蕁麻疹|休克|anaphyla|'
     # Exclude only the travel terms so a rash under a rash guard still counts.
-    r'(?<![a-z])(?:(?<!\bbee[ -])hives|epi-?pens?|rashes|rash(?![ -]guards?(?![a-z])))(?![a-z])|'
+    r'(?<![a-z])(?:(?<!(?<![a-z])bee[ -])hives|epi-?pens?|rashes|rash(?![ -]guards?(?![a-z])))(?![a-z])|'
     r'(?:嘴|唇|脣|脸|臉|喉|嗓子|舌)[^。？！?!，,]{0,12}[肿腫]|'
     # Allow short modifiers in either order, without counting ocean swells on their own.
     r"(?<![a-z])(?:lips?|mouth|face|throat|tongue)(?:['’]s)?(?:\s+[a-z]{1,16}){0,4}[\s-]+"
     r'(?:swell(?:s|ing|ed)?|swollen)(?![a-z])|'
     r'(?<![a-z])(?:swollen|swelling)(?:\s+[a-z]{1,16}){0,4}[\s-]+(?:lips?|mouth|face|throat|tongue)(?![a-z])|'
-    r'过敏|敏感体质|哮喘|糖尿病|高血压|心脏病|癌|病史|疾病|生病|患有|患者|胃病|肠胃|肠炎|癫痫|抑郁|焦虑症|精神疾病|精神类|失眠|药|'
+    r'过敏|過敏|敏感体质|哮喘|糖尿病|高血压|心脏病|癌|病史|疾病|生病|患有|患者|胃病|肠胃|肠炎|癫痫|抑郁|焦虑症|精神疾病|精神类|失眠|药|'
     r'怀孕|孕妇|孕期|哺乳|残疾|残障|行动不便|行动困难|腿脚不便|轮椅|拐杖|助行|视障|盲人|听障|耳聋|乳糖不耐|麸质|乳糜|'
     r'透析|手术|康复|医疗|医生|就医|诊断|低糖|无糖|忌口|'
     r'宗教|信仰|信教|教徒|穆斯林|回教|伊斯兰|清真|斋月|开斋|礼拜|祷告|祈祷|佛教|佛祖|拜佛|信佛|基督|天主|耶稣|教会|犹太|印度教|锡克|道教|'
