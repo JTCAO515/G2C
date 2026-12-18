@@ -182,6 +182,7 @@ LIO_SWITCHES=frozenset({
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
     # and no key there begins with CJ_LIO_HARNESS.
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
+    'CJ_LIO_INTAKE_TURNS',  # #2654: the planning intake sees which earlier messages were answered; worker.env, '0'/'1'.
     'CJ_LIO_HARNESS_EFFORT',
     # #2644 P4-e: the JOURNEY@1 App routes (/v1/journey…; API reads it; only 'off' or 'on', anything else is off).
     # Registered only: absent stays off. Hong Kong must have #2789 merged before it is turned on.
