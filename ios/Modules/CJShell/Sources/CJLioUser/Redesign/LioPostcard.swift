@@ -22,6 +22,7 @@ enum PostcardMessage: CaseIterable {
 }
 
 struct LioPostcard: View {
+    private static let shadowBlur: CGFloat = 5
     let language: LioLanguage
     let stamp: CGImage
     let message: PostcardMessage
@@ -35,7 +36,7 @@ struct LioPostcard: View {
             letter.frame(width: 788)
             Rectangle().fill(sea.opacity(0.32)).frame(width: 1, height: 506)
             VStack(spacing: 0) {
-                Image(decorative: stamp, scale: 1).rotationEffect(.degrees(4)).shadow(color: sea.opacity(0.15), radius: 5, y: 3)
+                Image(decorative: stamp, scale: 1).rotationEffect(.degrees(4)).shadow(color: sea.opacity(0.15), radius: Self.shadowBlur, y: 3)
                     .padding(.bottom, 47)
                 let side = CGFloat(qr.width * (162 / qr.width))
                 Image(decorative: qr, scale: 1).interpolation(.none).resizable()

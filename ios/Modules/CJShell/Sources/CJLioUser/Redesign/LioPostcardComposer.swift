@@ -64,7 +64,7 @@ struct PostcardForm: View {
         VStack(alignment: .leading, spacing: 14) {
             if let image = session.preview {
                 Image(decorative: image, scale: 1).resizable().scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(language.text("Postcard preview", "明信片预览"))
                     .accessibilityValue(session.draft.message.lines(language).0)
@@ -140,10 +140,10 @@ struct PostcardForm: View {
                     }
                     .padding(5)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 9))
+                    .background(.quaternary, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                     .overlay {
                         if selected {
-                            RoundedRectangle(cornerRadius: 9).strokeBorder(.tint, lineWidth: 2)
+                            RoundedRectangle(cornerRadius: LioTheme.Radius.small).strokeBorder(.tint, lineWidth: 2)
                         }
                     }
                 }
