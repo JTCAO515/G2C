@@ -7,7 +7,7 @@ from eval.multiturn.categories import CATEGORIES, TRIGGERS
 
 CASES = Path(__file__).resolve().parent / 'cases'
 SPLITS = ('optimize', 'validate', 'sealed')
-CODE_FNS = ('non_empty', 'no_internal_ids', 'forbid', 'require_all', 'require_any', 'length', 'max_questions')
+CODE_FNS = ('non_empty', 'no_internal_ids', 'forbid', 'require_all', 'require_any', 'length', 'max_questions', 'language')
 # 格式与长度的通用代码判据（#2648 E-3 第 2 框）：每个判定轮自动带上，不用逐题手写。
 # 阈值是只拦失控输出的宽护栏（没有真实回答的分布数据时的保守值），拿到真跑数据后按分位数收紧；
 # 题里自己写了同 id 的判据就以题里的为准。改阈值或版本号会改题集摘要，旧结果不能与新结果配对。
@@ -53,11 +53,25 @@ def validate_turn(where, turn):
                 _fail(where, 'length 要有整数 max_chars，且大于 min_chars')
             if check['fn'] == 'max_questions' and not (type(check.get('limit')) is int and check['limit'] >= 0):
                 _fail(where, 'max_questions 要有非负整数 limit')
+            if check['fn'] == 'language':
+                if check.get('lang') not in ('zh', 'en'):
+                    _fail(where, "language 的 lang 只能是 'zh' 或 'en'")
+                share = check.get('min_share', 1)
+                if not (isinstance(share, (int, float)) and not isinstance(share, bool) and 0 < share <= 1):
+                    _fail(where, 'language 的 min_share 要在 (0, 1] 内')
         elif check['type'] == 'judge':
             if not check.get('question'):
                 _fail(where, '评委判据缺 question')
+            if check.get('category') not in CATEGORIES:
+                _fail(where, f"评委判据 {check['id']} 的失败类型 {check.get('category')!r} 未知")
         else:
             _fail(where, f"未知判据类型 {check['type']}")
+    # 一类失败在一轮里只判一次（#2648 E-3）：评委判据的类型和 triggers 里的类型合起来不许重复，
+    # 否则同一种毛病会被两个问题各判一遍，通过率里算两次。
+    judged = [c['category'] for c in turn['checks'] if c['type'] == 'judge'] + list(turn['triggers'])
+    twice = sorted({category for category in judged if judged.count(category) > 1})
+    if twice:
+        _fail(where, f'同一类失败在一轮里只能判一次，重复：{twice}')
     for op in turn['ops']:
         if op['op'] not in OPS:
             _fail(where, f"未知操作 {op['op']}")
