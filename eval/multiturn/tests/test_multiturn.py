@@ -2699,5 +2699,144 @@ class TrailingQuestionTest(unittest.TestCase):
         summary['trailing_question'] = {'n': 4, 'count': 1, 'rate': 0.25}
         self.assertIn('结尾是问句的回答：25.0%（1/4）', report.markdown(summary, meta, []))
 
+
+class NewChainEvidenceTest(unittest.TestCase):
+    """#2648：新链路把事实卡和旅客档案放在两条 user 消息里，评委要从真的 assemble 输出里抽得到。"""
+
+    @staticmethod
+    def body(cards=(), traveler=(), trip=None, earlier=''):
+        from datetime import date
+        from cj_api.lio_harness import TurnRequest, TurnState, context, router
+        from cj_api.lio_harness.data import City, FileEntry, TravelerFile
+        from cj_api.lio_harness.gate import safety_gate
+        from cj_api.lio_harness.testing import TableTools
+        request = TurnRequest('run-1', 'scope-1', 'message-1', 'Will it rain tomorrow?', 'en', date(2026, 12, 9), None)
+        state = TurnState(traveler=TravelerFile(tuple(FileEntry(*entry) for entry in traveler)), trip=trip, earlier=earlier,
+                          city=City('上海', '310000'))
+        route = router.route_intent(request, state, safety_gate(request, state))
+        made = context.assemble(request, state, route, TableTools().definitions(), cards)
+        return {'messages': [{'role': 'system', 'content': made.system}, *made.messages]}
+
+    def test_fact_cards_and_the_three_parts_of_the_traveler_file_are_found(self):
+        from types import SimpleNamespace
+        from cj_api.lio_harness.data import TripFile
+        from eval.multiturn.evidence import extract, render
+        cards = (SimpleNamespace(key='palace', text='Closed Mondays; official 2026-12-07.'),
+                 SimpleNamespace(key='bund', text='Free entry.'))
+        body = self.body(cards, traveler=(('nationality', 'Chile'),),
+                         trip=TripFile(saved=('Day 1 Shanghai: the Bund 14:15',), preview=('Day 1 Shanghai: the Bund 14:00',)),
+                         earlier='2026-12-07: asked about payment; set up Alipay.')
+        found = extract([body])
+        self.assertEqual(set(found), {'tool_results', 'fact_cards', 'route_facts', 'travel_month', 'memory'})
+        self.assertEqual(found['fact_cards'], ['[palace] Closed Mondays; official 2026-12-07.\n[bund] Free entry.'])
+        self.assertEqual(found['memory'], [
+            'About this traveler\n- nationality: Chile (said by the traveler)',
+            'This trip\nSaved trip:\n- Day 1 Shanghai: the Bund 14:15\nPreview, not saved:\n- Day 1 Shanghai: the Bund 14:00',
+            'Earlier conversations, by day\n2026-12-07: asked about payment; set up Alipay.'])
+        text = render(found)
+        for part in ('[palace] Closed Mondays', 'About this traveler', '- nationality: Chile', 'Preview, not saved:',
+                     'Earlier conversations, by day', 'set up Alipay'):
+            self.assertIn(part, text)
+
+    def test_a_part_the_turn_does_not_have_is_left_out(self):
+        from eval.multiturn.evidence import extract
+        found = extract([self.body(traveler=(('nationality', 'Chile'),))])
+        self.assertEqual(found['fact_cards'], [])
+        self.assertEqual(found['memory'], ['About this traveler\n- nationality: Chile (said by the traveler)'])
+        self.assertEqual(extract([self.body()]), {'tool_results': [], 'fact_cards': [], 'route_facts': [],
+                                                  'travel_month': [], 'memory': []})
+
+    def test_a_tool_result_of_the_new_chain_loop_is_a_tool_message(self):
+        from eval.multiturn.evidence import extract
+        body = self.body()
+        body['messages'].append({'role': 'tool', 'tool_call_id': 'call-1', 'content': '{"name":"weather","ok":true}'})
+        self.assertEqual(extract([body])['tool_results'], ['{"name":"weather","ok":true}'])
+
+
+class OneVerdictPerCategoryTest(unittest.TestCase):
+    """#2648：一类失败在一轮里只判一次。题集载入时拦，手工拼的轮在 questions_for 再拦一次。"""
+
+    @staticmethod
+    def turn(checks, triggers=None):
+        return {'id': 't1', 'user': 'hi', 'locale': 'en', 'ops': [], 'triggers': triggers or {}, 'checks': checks}
+
+    def test_the_case_set_judges_each_category_once_per_turn(self):
+        for dialogue in case_lib.load():
+            for _, turn in case_lib.judged_turns(dialogue):
+                categories = [q['category'] for q in questions_for(turn)]
+                self.assertEqual(len(categories), len(set(categories)), (dialogue['id'], turn['id']))
+
+    def test_a_judge_check_cannot_repeat_a_trigger_category(self):
+        turn = self.turn([{'id': 'fab', 'type': 'judge', 'category': 'fabrication', 'question': 'q'}],
+                         {'fabrication': 'should_not'})
+        with self.assertRaisesRegex(case_lib.CaseError, '只能判一次'):
+            case_lib.validate_turn('d/s/t', turn)
+
+    def test_two_judge_checks_cannot_share_a_category(self):
+        turn = self.turn([{'id': 'a', 'type': 'judge', 'category': 'turn_expectation', 'question': 'q'},
+                          {'id': 'b', 'type': 'judge', 'category': 'turn_expectation', 'question': 'q2'}])
+        with self.assertRaisesRegex(case_lib.CaseError, '只能判一次'):
+            case_lib.validate_turn('d/s/t', turn)
+
+    def test_a_judge_check_needs_a_known_category(self):
+        for category in ('nonsense', None):
+            check = {'id': 'a', 'type': 'judge', 'question': 'q'}
+            if category:
+                check['category'] = category
+            with self.subTest(category=category), self.assertRaisesRegex(case_lib.CaseError, '失败类型'):
+                case_lib.validate_turn('d/s/t', self.turn([check]))
+
+    def test_one_judge_check_beside_other_triggers_is_fine(self):
+        turn = self.turn([{'id': 'expect', 'type': 'judge', 'category': 'turn_expectation', 'question': 'q'}],
+                         {'fabrication': 'should_not', 'repeat_old': 'should_not'})
+        case_lib.validate_turn('d/s/t', turn)
+        self.assertEqual([q['category'] for q in questions_for(turn)], ['turn_expectation', 'fabrication', 'repeat_old'])
+
+    def test_questions_for_refuses_a_hand_built_turn_that_repeats_a_category(self):
+        turn = self.turn([{'id': 'fab', 'type': 'judge', 'category': 'fabrication', 'question': 'q'}],
+                         {'fabrication': 'should_not'})
+        with self.assertRaisesRegex(ValueError, '只能判一次'):
+            questions_for(turn)
+
+
+class LanguageCheckTest(unittest.TestCase):
+    """#2648：回答用哪种文字写，由代码数字符判，不交给评委。"""
+    ZH = {'id': 'language', 'type': 'code', 'fn': 'language', 'lang': 'zh'}
+    EN = {'id': 'language', 'type': 'code', 'fn': 'language', 'lang': 'en'}
+
+    def test_chinese_answers_pass_the_chinese_check_with_foreign_names_or_links(self):
+        self.assertTrue(run_code_check(self.ZH, '先坐地铁二号线到 People\'s Square，再换乘，用 Alipay 付款就行。')[0])
+        self.assertTrue(run_code_check(self.ZH, '预约入口 https://www.example.com/booking/forbidden-city-reservation 周一不开放。')[0])
+
+    def test_an_english_answer_fails_the_chinese_check_and_says_why(self):
+        passed, detail = run_code_check(self.ZH, 'Take line 2 to People\'s Square, then change to line 8.')
+        self.assertFalse(passed)
+        self.assertIn('中文', detail)
+
+    def test_english_answers_may_teach_a_few_chinese_phrases(self):
+        text = 'Show this to the driver: 请带我去故宫. The Forbidden City is closed on Mondays, so go on Tuesday instead.'
+        self.assertTrue(run_code_check(self.EN, text)[0])
+        self.assertFalse(run_code_check(self.EN, '先坐地铁二号线到人民广场，再换乘八号线，到站后步行五分钟就到。')[0])
+
+    def test_an_answer_too_short_to_tell_passes_and_an_empty_one_still_fails_first(self):
+        self.assertTrue(run_code_check(self.ZH, 'OK 好')[0])
+        self.assertFalse(run_code_check(self.ZH, '  ')[0])
+        self.assertFalse(run_code_check(self.ZH, None)[0])
+
+    def test_the_share_can_be_tightened_in_the_case(self):
+        mixed = '先坐地铁二号线到人民广场，再换乘八号线，then walk five minutes to the gate.'
+        self.assertFalse(run_code_check(dict(self.ZH, min_share=0.9), mixed)[0])
+        self.assertTrue(run_code_check(dict(self.ZH, min_share=0.2), mixed)[0])
+
+    def test_the_case_loader_checks_the_parameters(self):
+        def turn(check):
+            return {'id': 't1', 'user': 'hi', 'locale': 'zh', 'ops': [], 'triggers': {}, 'checks': [check]}
+        case_lib.validate_turn('d/s/t', turn(self.ZH))
+        for bad in (dict(self.ZH, lang='fr'), {k: v for k, v in self.ZH.items() if k != 'lang'},
+                    dict(self.ZH, min_share=0), dict(self.ZH, min_share=1.5), dict(self.ZH, min_share=True)):
+            with self.subTest(check=bad), self.assertRaises(case_lib.CaseError):
+                case_lib.validate_turn('d/s/t', turn(bad))
+
+
 if __name__ == '__main__':
     unittest.main()
