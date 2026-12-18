@@ -61,11 +61,12 @@ enum LioGlassMetrics {
     static let maxBarWidth: CGFloat = 560
     static let headerCircle: CGFloat = 48
     static let portrait: CGFloat = 64
-    static let tabHeight: CGFloat = 66
+    static let tabHeight: CGFloat = 56
+    static let askWidth: CGFloat = 72
     static let tabGap: CGFloat = 13
     /// The tab bar sits this far into the home-indicator area, as in the design (bottom edge 21pt above the screen's).
     static let tabIntoHomeArea: CGFloat = 13
-    static let composerHeight: CGFloat = 47
+    static let composerHeight: CGFloat = 44
     static let composerToTabs: CGFloat = 12
     static let ring: CGFloat = 31
     static let ringLine: CGFloat = 0.9
@@ -442,7 +443,7 @@ struct LioTabBarHost: UIViewRepresentable {
     }
 }
 
-/// Trip, Tools and Me in one glass pill, Ask Lio in its own glass circle. Both are 66pt high with the same 33pt
+/// Trip, Tools and Me in one glass pill, Ask Lio in a shorter pill. Both are 56pt high with the same 28pt
 /// curve; the router's selected tab drives the look.
 struct LioFloatingTabBar: View {
     let language: LioLanguage
@@ -468,8 +469,8 @@ struct LioFloatingTabBar: View {
             .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
             .lioHandoffEntrance(.tabBar)
             askLio
-                .frame(width: LioGlassMetrics.tabHeight, height: LioGlassMetrics.tabHeight)
-                .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                .frame(width: LioGlassMetrics.askWidth, height: LioGlassMetrics.tabHeight)
+                .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
                 .lioHandoffEntrance(.askLio)
         }
         .lioFloatingGroup()
@@ -491,9 +492,9 @@ struct LioFloatingTabBar: View {
                     .font(.system(size: 22, weight: selected ? .semibold : .regular))
                     .accessibilityHidden(true)
                     .frame(height: 26)
-                    .padding(.top, 10)
+                    .padding(.top, 4)
                 LioTabCaption(title: title, selected: selected, color: color)
-                    .padding(.top, 5)
+                    .padding(.top, 1)
                 Capsule()
                     .fill(LioGlassPalette.marker)
                     .overlay { Capsule().stroke(LioGlassPalette.markerEdge, lineWidth: 0.5) }
@@ -519,11 +520,10 @@ struct LioFloatingTabBar: View {
         return Button { select(.chat) } label: {
             VStack(spacing: 0) {
                 LioPortrait(size: 32)
-                    .padding(2)
                     .overlay { Circle().stroke(Color.white, lineWidth: 2).opacity(selected ? 1 : 0) }
                     .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: LioGlassMetrics.portraitShadowBlur, y: 1)
-                    .frame(height: 36)
-                    .padding(.top, 4)
+                    .frame(height: 32)
+                    .padding(.top, 2)
                 LioTabCaption(title: title, selected: selected,
                               color: selected ? LioGlassPalette.selected : LioGlassPalette.muted)
                     .padding(.top, 1)
@@ -531,7 +531,7 @@ struct LioFloatingTabBar: View {
             }
             .foregroundStyle(selected ? LioGlassPalette.selected : LioGlassPalette.muted)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .contentShape(Circle())
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)

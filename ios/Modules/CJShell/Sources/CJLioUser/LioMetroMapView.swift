@@ -550,7 +550,7 @@ struct LioMetroStationSheet: View {
                     // Taxi place search covers some cities only; elsewhere directions remain.
                     if taxiEntry != nil, map.city.taxiCity != nil {
                         Button(action: taxi) {
-                            action(language.text("Taxi to this station", "打车去这站"), symbol: "car.fill", prominent: true)
+                            action(language.ride("Ride to this station", "打车去这站"), symbol: "car.fill", prominent: true)
                                 .overlay(alignment: .trailing) {
                                     if searching { ProgressView().tint(LioTheme.onVermilion).padding(.trailing, 16) }
                                 }
@@ -639,7 +639,7 @@ struct LioMetroStationSheet: View {
             get: { chosen != nil }, set: { if !$0 { chosen = nil } }), titleVisibility: .visible) {
             if let place = chosen {
                 if taxiEntry != nil, map.city.taxiCity != nil {
-                    Button(language.text("Taxi here", "打车去这里")) { onTaxi(place.taxiPlace) }
+                    Button(language.ride("Ride here", "打车去这里")) { onTaxi(place.taxiPlace) }
                 }
                 Button(language.text("Directions in AMap", "用高德地图导航")) { directions(to: place) }
             }

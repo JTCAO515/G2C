@@ -75,8 +75,9 @@ struct SupportInformationView: View {
 }
 
 public struct PrivacyNoticeView: View {
+    @Environment(\.lioPrivacyPaths) private var privacyPaths
     let language: ShellLanguage
-    /// The engineering shell links on to its Support page; Lio's Me tab has no such route (#1880).
+    /// The engineering shell links on to its Support page; Lio Settings has no such route (#1880).
     let showsSupportLink: Bool
     /// #2684: Lio's warm page and section style. Layout only: every sentence is `PrivacySummary` as approved.
     /// By default it follows `showsSupportLink`: Lio's Me opens this page without the Support link and gets the Lio
@@ -108,7 +109,7 @@ public struct PrivacyNoticeView: View {
             }
             // #1880: a short summary of the Go2China Privacy Policy 1.0 (approved by the coordinator under JT's
             // pre-authorisation, 2026-11-26). The full page generated from the policy text comes with #1747.
-            ForEach(PrivacySummary.paragraphs(language), id: \.id) { paragraph in
+            ForEach(PrivacySummary.paragraphs(language, lioPaths: privacyPaths), id: \.id) { paragraph in
                 Section {
                     Text(paragraph.text)
                         .fixedSize(horizontal: false, vertical: true)

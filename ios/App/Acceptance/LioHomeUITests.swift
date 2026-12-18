@@ -1439,24 +1439,22 @@ import CryptoKit
         if unrelatedRecovery { app.launchArguments += ["--lio-chat-unrelated-recovery-acceptance"] }
         app.launch()
         defer { app.terminate() }
-        let menu = app.buttons["lio.menu"]
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        let notice = app.descendants(matching: .any)["lio.chat.unconfirmed-draft"].firstMatch
+        XCTAssertTrue(notice.waitForExistence(timeout: 12))
         XCTAssertEqual(composer.value as? String, language == "en" ? "A question before staging" : "还没发出的合成问题")
-        XCTAssertTrue(app.buttons["lio.send"].isEnabled)
-        menu.tap()
-        XCTAssertTrue(app.buttons["lio.chat.new"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["lio.send"].exists)
+        XCTAssertFalse(app.buttons["lio.send"].isEnabled)
+        XCTAssertFalse(app.buttons["lio.chat.resume"].exists)
+        XCTAssertFalse(app.buttons["lio.chat.resume.confirm"].exists)
         app.terminate()
+
         app.launchArguments.removeAll { $0 == "--lio-chat-before-stage-acceptance" }
         app.launch()
-        XCTAssertTrue(menu.waitForExistence(timeout: 12))
-        menu.tap(); app.buttons["lio.chat.new"].tap()
-        let example = app.buttons["lio.example.0"]
-        XCTAssertTrue(example.waitForExistence(timeout: 8))
-        enterSampleQuestion(in: app, index: 0); app.buttons["lio.send"].tap()
         XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 12))
         composer.tap(); composer.typeText("My unsent follow-up")
-        showLioMe(app); tapRecreateClient(app); showLioChat(app)
+        XCTAssertTrue(app.buttons["lio.send"].isEnabled)
+        tapRecreateClient(app)
         XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 12), app.debugDescription)
         XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
         XCTAssertEqual(composer.value as? String, "My unsent follow-up")
@@ -1487,15 +1485,15 @@ import CryptoKit
                                "-lio.ui.appearance.v1", appearance]
         app.launch()
         defer { app.terminate() }
-        let menu = app.buttons["lio.menu"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 12))
-        menu.tap(); app.buttons["lio.chat.new"].tap()
-        XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
-        enterSampleQuestion(in: app, index: 0); app.buttons["lio.send"].tap()
-        showLioMe(app); tapRecreateClient(app); showLioChat(app)
+        // The fixture restores an uncertain first message from its local journal.
+        // A failure reading that receipt must never offer a new send or resume.
         let service = english ? "Our service is having a problem or is under maintenance. This isn’t your connection."
                               : "服务暂时出错或正在维护，不是你的网络问题。"
         XCTAssertTrue(app.staticTexts[service].waitForExistence(timeout: 12), app.debugDescription)
+        let send = app.buttons["lio.send"]
+        XCTAssertTrue(!send.exists || !send.isEnabled)
+        XCTAssertFalse(app.buttons["lio.chat.resume"].exists)
+        XCTAssertFalse(app.buttons["lio.resend"].exists)
         XCTAssertFalse(app.staticTexts[english ? "Couldn’t open your conversation. Try again when you’re connected."
                                                : "暂时无法打开对话，请联网后重试。"].exists)
         XCTAssertTrue(app.staticTexts[english ? "Please try again later. Your messages and draft stay on this device."
@@ -1531,80 +1529,78 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let menu = app.buttons["lio.menu"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 12))
-        menu.tap()
-        app.buttons["lio.chat.new"].tap()
-        let example = app.buttons["lio.example.0"]
-        XCTAssertTrue(example.waitForExistence(timeout: 8))
-        enterSampleQuestion(in: app, index: 0)
+        XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
+        let composer = app.descendants(matching: .any)["lio.composer"].firstMatch
+        composer.tap()
+        composer.typeText("A locally refused question")
         let send = app.buttons["lio.send"]
+        XCTAssertTrue(send.isEnabled)
         send.tap()
         let failure = app.staticTexts["lio.failure"]
         XCTAssertTrue(failure.waitForExistence(timeout: 8), app.debugDescription)
         XCTAssertEqual(failure.label, "这条消息没发出去，请换个说法再试。")
         XCTAssertFalse(app.buttons["lio.resend"].exists)
-        XCTAssertFalse(app.staticTexts["A separate reply."].exists)
+        XCTAssertFalse(app.staticTexts["An answer in the same chat."].exists)
+        XCTAssertTrue(app.staticTexts["An earlier reply."].exists)
 
-        let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
         composer.tap()
         composer.typeText("A fresh question")
+        XCTAssertTrue(send.isEnabled)
         send.tap()
-        XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["An answer in the same chat."].waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["An earlier reply."].exists)
+        app.buttons["lio.chat.settings"].tap()
+        let posts = app.staticTexts["synthetic.chat.posts"]
+        let onePost = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1"), object: posts)
+        XCTAssertEqual(XCTWaiter.wait(for: [onePost], timeout: 8), .completed)
     }
 
     private func exerciseChatHistory(_ language: String) {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         let chinese = language == "zh-Hans"
-        app.launchArguments = ["--lio-preview", "--lio-chat-history-acceptance", "-cj.ui.language.v1", language]
+        app.launchArguments = ["--lio-preview", "--lio-chat-history-acceptance", "--lio-archive-acceptance",
+                               "-cj.ui.language.v1", language]
         app.launch()
         defer { app.terminate() }
-
-        let menu = app.buttons["lio.menu"]
-        let oldReply = app.staticTexts["An earlier reply."]
-        let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-        XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
+        let settings = app.buttons["lio.chat.settings"]
+        let current = app.staticTexts["An earlier reply."]
+        let past = app.staticTexts["A separate reply."]
+        let composer = app.descendants(matching: .any)["lio.composer"].firstMatch
+        let send = app.buttons["lio.send"]
+        XCTAssertTrue(current.waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertFalse(past.exists)
         XCTAssertFalse(app.staticTexts["lio.opening"].exists)
-        menu.tap()
-        let newChat = app.buttons["lio.chat.new"]
-        XCTAssertEqual(newChat.label, chinese ? "新对话" : "New chat")
-        newChat.tap()
-        let example = app.buttons["lio.example.0"]
-        XCTAssertTrue(example.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["lio.opening"].exists)
-        XCTAssertFalse(oldReply.exists)
-        XCTAssertFalse(app.textViews["lio.question"].exists)
-        enterSampleQuestion(in: app, index: 0)
-        let firstQuestion = chinese ? "在上海怎么坐地铁？" : "How do I take the metro in Shanghai?"
-        XCTAssertEqual(composer.value as? String, firstQuestion)
-        app.buttons["lio.send"].tap()
-        let newReply = app.staticTexts["A separate reply."]
-        XCTAssertTrue(newReply.waitForExistence(timeout: 12), app.debugDescription)
-        XCTAssertFalse(oldReply.exists)
+        XCTAssertFalse(app.buttons["lio.chat.new"].exists)
         composer.tap()
         let draft = "A follow up draft"
         composer.typeText(draft)
-
-        func openHistory(_ title: String) {
-            menu.tap()
-            let history = app.buttons["lio.chat.history"]
-            XCTAssertEqual(history.label, chinese ? "历史对话" : "Chat history")
-            history.tap()
-            let row = app.buttons.matching(identifier: "lio.chat.history.row")
-                .matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+        let canSend = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            send.exists && send.isEnabled && send.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [canSend], timeout: 8), .completed)
+        for _ in 1...2 {
+            settings.tap()
+            let archive = app.buttons["lio.archive"]
+            XCTAssertTrue(archive.waitForExistence(timeout: 8))
+            XCTAssertEqual(archive.label, chinese ? "旧对话（只读）" : "Past chats (read only)")
+            archive.tap()
+            let row = app.buttons["A past question"]
             XCTAssertTrue(row.waitForExistence(timeout: 8))
             row.tap()
+            XCTAssertTrue(past.waitForExistence(timeout: 8))
+            XCTAssertFalse(current.exists)
+            XCTAssertFalse(composer.exists)
+            XCTAssertFalse(send.exists)
+            XCTAssertFalse(app.buttons["lio.resend"].exists)
+            app.navigationBars[chinese ? "只读" : "Read only"].buttons.firstMatch.tap()
+            app.navigationBars[chinese ? "旧对话" : "Past chats"].buttons.firstMatch.tap()
+            app.navigationBars[chinese ? "设置" : "Settings"].buttons.firstMatch.tap()
+            XCTAssertTrue(current.waitForExistence(timeout: 8))
+            XCTAssertFalse(past.exists)
+            XCTAssertEqual(composer.value as? String, draft)
+            XCTAssertTrue(send.isEnabled)
         }
-        openHistory(chinese ? "最早的对话" : "First conversation")
-        XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.staticTexts["lio.opening"].exists)
-        XCTAssertFalse(newReply.exists)
-        XCTAssertNotEqual(composer.value as? String, draft)
-        openHistory(firstQuestion)
-        XCTAssertTrue(newReply.waitForExistence(timeout: 8))
-        XCTAssertFalse(oldReply.exists)
-        XCTAssertEqual(composer.value as? String, draft)
     }
 
     private func exerciseInvitation(_ language: String) throws {
@@ -1621,13 +1617,13 @@ import CryptoKit
         // JT 12-15: no consent page; the terms and privacy line is on the page, and a tap signs in at once.
         XCTAssertTrue(app.descendants(matching: .any)["lio.signin.legal"].exists)
         try app.auditOnceSettled(for: .all)
-        XCTAssertFalse(app.buttons["lio.menu"].exists)
+        XCTAssertFalse(app.buttons["lio.chat.settings"].exists)
 
         field.tap()
         field.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
         XCTAssertTrue(proceed.isEnabled)
         proceed.tap()
-        XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["lio.example.0"].exists)
     }
 
@@ -2448,7 +2444,7 @@ import CryptoKit
                                        "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
                 app.launch()
                 XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
-                let menu = app.buttons["lio.menu"]
+                let menu = app.buttons["lio.chat.settings"]
                 XCTAssertFalse(app.buttons["lio.attach"].exists)
                 for button in [menu, app.buttons["lio.voice"]] {
                     XCTAssertTrue(button.isHittable)
@@ -2461,12 +2457,11 @@ import CryptoKit
                 image.lifetime = .keepAlways
                 add(image)
                 menu.tap()
-                let newChat = app.buttons["lio.chat.new"]
-                XCTAssertTrue(newChat.waitForExistence(timeout: 5))
-                newChat.tap()
-                XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
-                XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
+                let settings = app.navigationBars[language == "en" ? "Settings" : "设置"]
+                XCTAssertTrue(settings.waitForExistence(timeout: 5))
                 try app.auditOnceSettled(for: .all)
+                settings.buttons.firstMatch.tap()
+                XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 8))
                 let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                 composer.tap()
                 let draft = language == "en" ? "My draft" : "我的草稿"
@@ -2518,7 +2513,7 @@ import CryptoKit
     }
 
     /// The 2026-12-07 Ask Lio chrome on a real app run: symmetric header, composer above the floating tab bar with the
-    /// same outer edges, keyboard access, sending, New chat from the menu, SOS and the four tabs.
+    /// same outer edges, keyboard access, sending, Settings, SOS and the four tabs.
     func testAskLioChromeHeaderComposerAndFloatingTabs() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {
@@ -2534,7 +2529,7 @@ import CryptoKit
             }
             XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
             let window = app.windows.firstMatch.frame
-            let menu = app.buttons["lio.menu"], sos = app.buttons["lio.support.sos"]
+            let menu = app.buttons["lio.chat.settings"], sos = app.buttons["lio.support.sos"]
             XCTAssertTrue(sos.waitForExistence(timeout: 5))
 
             // Header: two 48pt circles level with each other, equally far from the screen edges, Lio centred.
@@ -2575,15 +2570,12 @@ import CryptoKit
             shot("home")
             try app.auditOnceSettled(for: .all)
 
-            // New chat from the menu (before sending: a reply still on its way keeps New chat unavailable).
             menu.tap()
-            let newChat = app.buttons["lio.chat.new"]
-            XCTAssertTrue(newChat.waitForExistence(timeout: 5))
-            let canStart = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: newChat)
-            XCTAssertEqual(XCTWaiter.wait(for: [canStart], timeout: 15), .completed)
-            newChat.tap()
-            XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
-            XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
+            let settings = app.navigationBars[en ? "Settings" : "设置"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["lio.archive"].exists)
+            settings.buttons.firstMatch.tap()
+            XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 8))
 
             // Focus through the keyboard shortcut. Only an explicit Send submits the draft.
             keyboard.tap()
@@ -2600,7 +2592,11 @@ import CryptoKit
             shot("typing")
             XCTAssertTrue(send.isEnabled)
             send.tap()
-            XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "lio.question").firstMatch.waitForExistence(timeout: 6))
+            let sentQuestion = app.descendants(matching: .any).matching(identifier: "lio.question")
+                .matching(NSPredicate(format: "value == %@", draft)).firstMatch
+            XCTAssertTrue(sentQuestion.waitForExistence(timeout: 6))
+            XCTAssertTrue(app.staticTexts["An answer in the same chat."].waitForExistence(timeout: 12))
+            XCTAssertTrue(app.staticTexts["An earlier reply."].exists)
             // Sent: the box is empty again (it reports either nothing or its placeholder).
             let left = composer.value as? String ?? ""
             XCTAssertTrue(left.isEmpty || left == (en ? "Ask Lio…" : "问 Lio…"), left)
@@ -2636,30 +2632,29 @@ import CryptoKit
 
         let oldReply = app.staticTexts["An earlier reply."]
         XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
-        let menu = app.buttons["lio.menu"]
+        let menu = app.buttons["lio.chat.settings"]
         let name = app.staticTexts["lio.name"]
         XCTAssertTrue(name.exists)
         XCTAssertEqual(name.label, "Lio")
         XCTAssertEqual(name.frame.midX, app.windows.firstMatch.frame.midX, accuracy: 2)
         XCTAssertLessThan(menu.frame.maxX, name.frame.minX)
         XCTAssertGreaterThanOrEqual(menu.frame.width, 44)
-        // 2026-12-07: the header has no new-chat shortcut; New chat is in the menu.
+        // The header has a Settings entry and no new-chat shortcut.
         XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
         // Audit only the top controls; other elements are covered by testEnglish/testChinese.
-        let controls: Set<String> = ["lio.name", "lio.menu"]
+        let controls: Set<String> = ["lio.name", "lio.chat.settings"]
         try app.auditOnceSettled(for: [.contrast, .hitRegion]) { issue in
             !controls.contains(issue.element?.identifier ?? "")
         }
 
         menu.tap()
-        let shortcut = app.buttons["lio.chat.new"]
-        XCTAssertTrue(shortcut.waitForExistence(timeout: 5))
-        XCTAssertTrue(shortcut.isEnabled)
-        shortcut.tap()
-        XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["lio.opening"].exists)
-        XCTAssertFalse(oldReply.exists)
-        XCTAssertFalse(app.textViews["lio.question"].exists)
+        let settings = app.navigationBars["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["lio.archive"].exists)
+        XCTAssertFalse(app.buttons["lio.chat.new"].exists)
+        settings.buttons.firstMatch.tap()
+        XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["lio.opening"].exists)
     }
 
     func testJumpToLatestReturnsToTheNewestReply() {
@@ -2906,7 +2901,7 @@ import CryptoKit
                 let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
                 app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language] + (shown ? ["--lio-ai-disclosure-preview"] : [])
                 app.launch()
-                XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+                XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
                 let line = app.descendants(matching: .any)["lio.answer.ai-disclosure"]
                 XCTAssertFalse(line.exists, "nothing before an answer")
                 enterSampleQuestion(in: app, index: 0)
@@ -2948,7 +2943,7 @@ import CryptoKit
                 return app
             }
             let plain = launch(false)
-            XCTAssertTrue(plain.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertTrue(plain.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
             XCTAssertFalse(plain.staticTexts["lio.chat-review.consent.title"].waitForExistence(timeout: 2))
             plain.tabBars.buttons[en ? "Me" : "我的"].tap()
             XCTAssertFalse(plain.buttons["lio.me.privacy"].waitForExistence(timeout: 2), "no Privacy row without a flag")
@@ -2970,7 +2965,7 @@ import CryptoKit
 
             decline.tap()
             XCTAssertFalse(title.waitForExistence(timeout: 3))
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 6))
             XCTAssertTrue(app.buttons["lio.voice"].isEnabled, "saying no stops nothing")
             XCTAssertFalse(title.waitForExistence(timeout: 2), "asked once")
 
@@ -3023,14 +3018,14 @@ import CryptoKit
             }
             // Default: straight in, no page, nothing withheld.
             let plain = launch(false)
-            XCTAssertTrue(plain.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertTrue(plain.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
             XCTAssertFalse(plain.staticTexts["lio.consent.title"].exists)
             XCTAssertFalse(plain.descendants(matching: .any)["lio.consent.ai-off"].exists)
             plain.terminate()
 
             let app = launch(true)
             defer { app.terminate() }
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12), app.debugDescription)
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12), app.debugDescription)
             XCTAssertFalse(app.staticTexts["lio.consent.title"].exists)
             let off = app.descendants(matching: .any)["lio.consent.ai-off"]
             XCTAssertTrue(off.waitForExistence(timeout: 4), "the notice where chat stopped")
@@ -3060,7 +3055,7 @@ import CryptoKit
             app.alerts.firstMatch.buttons[en ? "Cancel" : "取消"].tap()
             XCTAssertEqual(toggle.label, en ? "Turn off AI processing" : "关闭 AI 处理", "cancel keeps it on")
             app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 6))
             XCTAssertFalse(app.descendants(matching: .any)["lio.consent.ai-off"].exists, "the notice is gone")
 
             // Withdrawing (#1747 L1): confirm off, read the state back in Chat and in Privacy, then turn it on again.
@@ -3094,7 +3089,7 @@ import CryptoKit
             expectation(for: NSPredicate(format: "label == %@", en ? "Turn off AI processing" : "关闭 AI 处理"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
             app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 6))
             XCTAssertFalse(off.exists, "on again: the notice is gone")
         }
     }
@@ -3112,7 +3107,7 @@ import CryptoKit
                     + (toolsShown ? ["--lio-tools-preview"] : [])
                 app.launch()
                 defer { app.terminate() }
-                XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+                XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
                 app.buttons["lio.example.0"].tap()
                 let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                 let starter = composer.value as? String ?? ""
@@ -3146,7 +3141,7 @@ import CryptoKit
                     let asked = app.staticTexts[en ? "What if payment fails?" : "付不了怎么办"]
                     XCTAssertTrue(asked.waitForExistence(timeout: 8), "the chip's label went out as a question")
                     app.terminate(); app.launch()
-                    XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+                    XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
                     app.buttons["lio.example.0"].tap()
                     let composer2 = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                     let starter2 = composer2.value as? String ?? ""
@@ -3182,7 +3177,7 @@ import CryptoKit
                                    "--lio-answer-layout-preview", "--lio-answer-rich-preview"]
             app.launch()
             defer { app.terminate() }
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
             app.buttons["lio.example.0"].tap()
             let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
             let starter = composer.value as? String ?? ""
@@ -3203,7 +3198,7 @@ import CryptoKit
             XCTAssertEqual(app.staticTexts["lio.place.bubble.name.other"].label, en ? "故宫博物院" : "The Palace Museum")
             XCTAssertTrue(app.buttons["lio.place.bubble.driver"].exists && app.buttons["lio.place.bubble.navigate"].exists)
             XCTAssertGreaterThanOrEqual(app.buttons["lio.place.bubble.driver"].frame.height, 44)
-            XCTAssertTrue(app.buttons["lio.menu"].exists || app.tabBars.firstMatch.exists, "the chat is still there behind a card in place")
+            XCTAssertTrue(app.buttons["lio.chat.settings"].exists || app.tabBars.firstMatch.exists, "the chat is still there behind a card in place")
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "place-bubble-\(language)"; shot.lifetime = .keepAlways; add(shot)
             let more = app.buttons["lio.place.bubble.more"]
@@ -3227,7 +3222,7 @@ import CryptoKit
                                    "--lio-answer-layout-preview", "--lio-answer-rich-preview"]
             app.launch()
             defer { app.terminate() }
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
             app.buttons["lio.example.0"].tap()
             let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
             let starter = composer.value as? String ?? ""
@@ -3267,7 +3262,7 @@ import CryptoKit
                 app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language]
                     + (feedback ? ["--lio-answer-feedback-preview"] : []) + (disclosure ? ["--lio-ai-disclosure-preview"] : [])
                 app.launch()
-                XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+                XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
                 let notHelpful = app.buttons["lio.answer.feedback.not-helpful"]
                 let line = app.descendants(matching: .any)["lio.answer.ai-disclosure"]
                 XCTAssertFalse(notHelpful.exists, "nothing before an answer")
@@ -3332,7 +3327,7 @@ import CryptoKit
             app.launchArguments = ["--lio-preview", "--lio-answer-feedback-preview", "--lio-answer-feedback-fail-once",
                                    "-cj.ui.language.v1", language]
             app.launch()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
             enterSampleQuestion(in: app, index: 0)
             app.buttons["lio.send"].tap()
             let notHelpful = app.buttons["lio.answer.feedback.not-helpful"]
@@ -3365,7 +3360,7 @@ import CryptoKit
                 app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language, "-UIPreferredContentSizeCategoryName", size]
                 app.launch()
                 defer { app.terminate() }
-                XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+                XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
                 enterSampleQuestion(in: app, index: 0)
                 app.buttons["lio.send"].tap()
                 let answer = app.staticTexts["lio.answer"]
@@ -3390,7 +3385,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
         XCTAssertTrue(app.staticTexts["Lio"].exists)
         let greeting = app.staticTexts["lio.opening"]
         XCTAssertTrue(greeting.exists)
@@ -3902,7 +3897,7 @@ import CryptoKit
             XCTAssertTrue(app.scrollViews.firstMatch.frame.contains(element.frame), app.debugDescription)
         }
         func count(_ expected: Int, last: String? = nil) throws -> String {
-            let menu = app.buttons["lio.menu"]
+            let menu = app.buttons["lio.chat.settings"]
             ready(menu)
             showLioMe(app)
             let value = app.staticTexts["fixture.send-count"]
@@ -4389,12 +4384,12 @@ import CryptoKit
 @MainActor private func showLioMe(_ app: XCUIApplication) { showLioTab(app, ["Me", "我的"]) }
 
 @MainActor private func showLioTab(_ app: XCUIApplication, _ labels: [String]) {
-    // The keyboard covers the tab bar: the chat menu button ends typing, then its sheet is closed again.
-    if app.keyboards.firstMatch.exists, app.buttons["lio.menu"].exists {
-        app.buttons["lio.menu"].tap()
-        let done = app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "完成"])).firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 5), app.debugDescription)
-        done.tap()
+    // Open and leave Settings to dismiss the keyboard without changing the draft.
+    if app.keyboards.firstMatch.exists, app.buttons["lio.chat.settings"].exists {
+        app.buttons["lio.chat.settings"].tap()
+        let settings = app.navigationBars.matching(NSPredicate(format: "identifier IN %@", ["Settings", "设置"])).firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5), app.debugDescription)
+        settings.buttons.firstMatch.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
     }
     let tab = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
@@ -4408,9 +4403,9 @@ import CryptoKit
     chat.tap()
 }
 
-/// The fixture's "Recreate client" button sits below the settings rows on the Me page. iOS 27 builds that list
-/// lazily, so a row below the screen does not exist until it is scrolled into view (#1894).
+/// Recreate the verified client from the fixture row in Ask Lio Settings.
 @MainActor private func tapRecreateClient(_ app: XCUIApplication) {
+    app.buttons["lio.chat.settings"].tap()
     let recreate = app.buttons["synthetic.chat.recreate"]
     for _ in 0..<6 where !(recreate.exists && recreate.isHittable) { app.swipeUp() }
     XCTAssertTrue(recreate.isHittable, app.debugDescription)

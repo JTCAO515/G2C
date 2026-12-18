@@ -387,3 +387,13 @@ def test_compare_refuses_files_that_are_not_recovery_outputs(tmp_path, capsys):
     assert wrapper().main(['--compare', str(path), str(path)]) == 2
     printed = capsys.readouterr()
     assert 'do-not-echo' not in printed.out + printed.err
+
+
+def test_compare_authority_span_and_completion_separately():
+    label, target = 'a' * 16, 'business/memory-authoritative'
+    planned = {'cj_memory_item_span': 2, 'cj_memory_deletion_record:complete': 1}
+    dry = dict(result='MEMORY_ERASURE_RECOVER_DRYRUN', operations=[dict(label=label, counts={target: planned})])
+    entry = dict(label=label, counts={target: {'cj_memory_item_span': 2}}, actions={target: 'reexecute'})
+    done = dict(result='MEMORY_ERASURE_RECOVER_DONE', operations=[entry])
+    assert wrapper().compare(dry, done)[label][target] == {
+        'cj_memory_item_span': 'equal', 'cj_memory_deletion_record:complete': 'unequal'}

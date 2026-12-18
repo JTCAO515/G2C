@@ -75,7 +75,7 @@ struct LioMeetingCardView: View {
                                     recentStore: taxiEntry.recentStore, opensDestinationPicker: true,
                                     initialSearch: input.address.trimmingCharacters(in: .whitespacesAndNewlines))
                     } label: {
-                        Label(language.text("Taxi to the venue", "打车去会面地点"), systemImage: "car")
+                        Label(language.ride("Ride to the venue", "打车去会面地点"), systemImage: "car")
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
                     .accessibilityIdentifier("lio.business.meeting.taxi")
