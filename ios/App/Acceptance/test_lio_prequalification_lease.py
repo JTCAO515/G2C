@@ -133,7 +133,7 @@ class ReadOnlyLeaseTests(unittest.TestCase):
         session.command('scroll', direction='up')
         session.command('audit_all')
         self.assertEqual([(kind, fields.get('identifier')) for kind, fields in calls],
-                         [('tap', 'lio.menu'), ('tap', 'lio.chat.history'), ('tap', 'lio.earlier'),
+                         [('tap', 'lio.chat.settings'), ('tap', 'lio.archive'), ('tap', 'lio.earlier'),
                           ('swipe_up', None), ('audit_all_in_window', None)])
         for action in ['type', 'tap', 'private_invite', 'send', 'new_chat']:
             before = len(calls)

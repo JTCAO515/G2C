@@ -709,7 +709,7 @@ import CryptoKit
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
                 app.tabBars.buttons[language == "en" ? "Ask Lio" : "问 Lio"].tap()
-                XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 6))
+                XCTAssertTrue(lioComposerReady(app, timeout: 6, greeting: true), app.debugDescription)
                 app.terminate()
             }
         }
@@ -881,9 +881,9 @@ import CryptoKit
             let oldAnswer = app.staticTexts["lio.answer"]
             XCTAssertTrue(oldAnswer.waitForExistence(timeout: 8))
             XCTAssertTrue(oldAnswer.label.contains("Your earlier answer is still here."))
-            showLioMe(app)
+            showLioSettings(app)
             app.buttons["fixture.read.fail"].tap()
-            showLioChat(app)
+            leaveLioSettings(app)
             XCUIDevice.shared.press(.home)
             app.activate()
             XCTAssertTrue(app.staticTexts["lio.read.failure"].waitForExistence(timeout: 5))
@@ -907,9 +907,9 @@ import CryptoKit
                 XCTAssertTrue(app.buttons["lio.read.retry"].isEnabled)
                 XCTAssertFalse(app.progressIndicators.firstMatch.exists)
                 try app.auditOnceSettled(for: .all)
-                showLioMe(app)
+                showLioSettings(app)
                 app.buttons["fixture.read.restore"].tap()
-                showLioChat(app)
+                leaveLioSettings(app)
                 XCUIDevice.shared.press(.home)
                 app.activate()
                 XCTAssertTrue(app.staticTexts["lio.answer"].waitForExistence(timeout: 8))
@@ -1111,18 +1111,18 @@ import CryptoKit
             app.buttons["lio.send"].tap()
             let again = app.buttons["lio.askAgain"]
             XCTAssertTrue(again.waitForExistence(timeout: 8))
-            showLioMe(app)
+            showLioSettings(app)
             let count = app.staticTexts["fixture.timing.count"]
             XCTAssertTrue(count.waitForExistence(timeout: 5))
             XCTAssertEqual(count.label, "0")
-            showLioChat(app)
+            leaveLioSettings(app)
             again.tap()
             XCTAssertTrue(app.staticTexts["Here are some travel ideas."].waitForExistence(timeout: 8))
-            showLioMe(app)
+            showLioSettings(app)
             XCTAssertTrue(count.waitForExistence(timeout: 5))
             let recorded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1"), object: count)
             XCTAssertEqual(XCTWaiter.wait(for: [recorded], timeout: 8), .completed, count.label)
-            showLioChat(app)
+            leaveLioSettings(app)
             // Same chat-page audit as before #1452; wait for the tab switch to settle before sampling (#1501).
             XCTAssertTrue(app.staticTexts["Here are some travel ideas."].waitForExistence(timeout: 8))
             _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle after tab switch")], timeout: 1.5)
@@ -1624,7 +1624,9 @@ import CryptoKit
         XCTAssertTrue(proceed.isEnabled)
         proceed.tap()
         XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["lio.example.0"].exists)
+        // #3400: the loaded empty home shows its greeting and input where the first starter used to be.
+        XCTAssertTrue(app.descendants(matching: .any)["lio.opening"].firstMatch.exists
+                      && app.descendants(matching: .any)["lio.composer"].firstMatch.exists, app.debugDescription)
     }
 
     func testJourneyEnglish() throws { try exerciseJourney("en") }
@@ -1663,8 +1665,7 @@ import CryptoKit
             XCTAssertTrue(control.isHittable, app.debugDescription)
         }
 
-        let metro = app.buttons["lio.example.0"]
-        XCTAssertTrue(metro.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         XCTAssertFalse(app.textViews["lio.question"].exists)
         send.tap()
@@ -1833,7 +1834,7 @@ import CryptoKit
             attachment.lifetime = .keepAlways
             add(attachment)
             chat.tap()
-            XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
+            XCTAssertTrue(lioComposerReady(app, timeout: 8, greeting: true), app.debugDescription)
             app.terminate()
         }
     }
@@ -2186,8 +2187,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let example = app.buttons["lio.example.0"]
-        XCTAssertTrue(example.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
         let viewTrip = app.buttons["lio.trip.show"]
@@ -2217,8 +2217,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let sample = app.buttons["lio.example.1"]
-        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 1)
         app.buttons["lio.send"].tap()
         let reply = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", clarification)).firstMatch
@@ -2287,8 +2286,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let sample = app.buttons["lio.example.0"]
-        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
 
@@ -2325,8 +2323,7 @@ import CryptoKit
                 app.launch()
                 defer { app.terminate() }
 
-                let example = app.buttons["lio.example.1"]
-                XCTAssertTrue(example.waitForExistence(timeout: 12))
+                XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
                 enterSampleQuestion(in: app, index: 1)
                 app.buttons["lio.send"].tap()
                 let failure = app.staticTexts["lio.failure"]
@@ -2422,8 +2419,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let sample = app.buttons["lio.example.0"]
-        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
         XCTAssertTrue(app.staticTexts["lio.answer"].waitForExistence(timeout: 8))
@@ -2665,7 +2661,7 @@ import CryptoKit
         defer { app.terminate() }
 
         let jump = app.buttons["lio.jumpToLatest"]
-        XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         XCTAssertFalse(jump.exists)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
@@ -2701,7 +2697,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
         let answer = app.staticTexts["lio.answer"]
@@ -2718,8 +2714,7 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        let sample = app.buttons["lio.example.0"]
-        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
         enterSampleQuestion(in: app, index: 0)
         app.buttons["lio.send"].tap()
 
@@ -2744,21 +2739,27 @@ import CryptoKit
         XCTAssertFalse(app.buttons["lio.source"].exists)
     }
 
+    /// #3400 removed the starters this used to tap; the same sample question is now typed straight into the input.
+    /// A draft left in the input is replaced, as a starter replaced it.
     private func enterSampleQuestion(in app: XCUIApplication, index: Int) {
         let chinese = app.launchArguments.contains("zh-Hans")
         let questions = chinese
             ? ["在上海怎么坐地铁？", "帮我规划北京三天两晚的旅行。"]
             : ["How do I take the metro in Shanghai?", "Plan a three-day trip to Beijing."]
-        app.buttons["lio.example.\(index)"].tap()
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-        let starter = composer.value as? String ?? ""
-        XCTAssertFalse(starter.isEmpty)
+        XCTAssertTrue(lioComposerReady(app, timeout: 12), app.debugDescription)
         XCTAssertFalse(app.textViews["lio.question"].exists)
-        composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: starter.count) + questions[index])
+        composer.tap()
+        let existing = composer.value as? String ?? ""
+        let draft = existing == (chinese ? "问 Lio…" : "Ask Lio…") ? "" : existing
+        composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: draft.count) + questions[index])
         XCTAssertEqual(composer.value as? String, questions[index])
     }
 
-    func testStartersOnlyFillTheComposerInBothLanguages() throws {
+    /// #3400 (JT-20261217-001 04) removed the old home's four starters (Weather, Sights, Transport, Trips). Until then
+    /// this test tapped each starter; now it checks that the old home has none of them and no element left where they
+    /// were, and that a question typed straight into the input is sent exactly as typed, in both languages.
+    func testLegacyHomeHasNoStartersAndSendsTypedQuestionsInBothLanguages() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         for language in ["en", "zh-Hans"] {
@@ -2766,35 +2767,25 @@ import CryptoKit
             app.launch()
             let chinese = language == "zh-Hans"
             let labels = chinese ? ["天气", "景点", "交通", "行程"] : ["Weather", "Sights", "Transport", "Trips"]
-            let prefixes = chinese ? ["天气：", "景点：", "交通：", "规划行程："]
-                : ["Weather: ", "Sights: ", "Transport: ", "Plan a trip: "]
             let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-            XCTAssertTrue(composer.waitForExistence(timeout: 12))
-            let first = app.buttons["lio.example.0"]
-            let last = app.buttons["lio.example.3"]
-            XCTAssertTrue(first.isHittable)
-            XCTAssertTrue(last.isHittable)
-            XCTAssertEqual(first.frame.midY, last.frame.midY, accuracy: 1)
+            XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
+            let starters = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.example."))
+            XCTAssertEqual(starters.count, 0, app.debugDescription)
+            for label in labels { XCTAssertFalse(app.scrollViews.buttons[label].exists, label) }
             let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-            capture.name = "Lio-starters-" + language
+            capture.name = "Lio-no-starters-" + language
             capture.lifetime = .keepAlways
             add(capture)
-            for index in 0..<4 {
-                let button = app.buttons["lio.example.\(index)"]
-                XCTAssertEqual(button.label, labels[index])
-                button.tap()
-                XCTAssertEqual(composer.value as? String, prefixes[index])
-                XCTAssertFalse(app.textViews["lio.question"].exists)
-                XCTAssertFalse(app.staticTexts["lio.answer"].exists)
-                XCTAssertTrue(button.exists)
-            }
-            composer.typeText(chinese ? "北京三天" : "three days in Beijing")
+            let question = chinese ? "北京三天" : "three days in Beijing"
+            composer.tap()
+            composer.typeText(question)
+            XCTAssertEqual(composer.value as? String, question)
+            XCTAssertFalse(app.textViews["lio.question"].exists)
+            XCTAssertFalse(app.staticTexts["lio.answer"].exists)
             app.buttons["lio.send"].tap()
             XCTAssertTrue(app.textViews["lio.question"].waitForExistence(timeout: 8))
-            XCTAssertEqual(app.textViews["lio.question"].value as? String,
-                           prefixes[3] + (chinese ? "北京三天" : "three days in Beijing"))
-            XCTAssertFalse(first.exists)
-            XCTAssertFalse(last.exists)
+            XCTAssertEqual(app.textViews["lio.question"].value as? String, question)
+            XCTAssertEqual(starters.count, 0, app.debugDescription)
             app.terminate()
         }
     }
@@ -2814,7 +2805,7 @@ import CryptoKit
             app.launchArguments = ["--lio-preview", "--lio-journey-acceptance", "-cj.ui.language.v1", language,
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
             app.launch()
-            XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 12))
+            XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
             let input = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
             input.tap(); input.typeText(language == "en" ? "I prefer quiet hotels" : "我喜欢安静的酒店")
             app.buttons["lio.send"].tap()
@@ -2851,7 +2842,7 @@ import CryptoKit
             app.launchArguments = ["--lio-preview", "--lio-journey-acceptance", "-cj.ui.language.v1", language]
             if changed { app.launchArguments.append("--lio-memory-changed-acceptance") }
             app.launch()
-            XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 12))
+            XCTAssertTrue(lioComposerReady(app, timeout: 12, greeting: true), app.debugDescription)
             let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
             composer.tap(); composer.typeText(english ? "I prefer quiet hotels" : "我喜欢安静的酒店")
             app.buttons["lio.send"].tap()
@@ -3108,11 +3099,7 @@ import CryptoKit
                 app.launch()
                 defer { app.terminate() }
                 XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-                app.buttons["lio.example.0"].tap()
-                let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-                let starter = composer.value as? String ?? ""
-                composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: starter.count)
-                                  + (en ? "How do I take the metro in Shanghai?" : "在上海怎么坐地铁？"))
+                typeIntoLioComposer(app, en ? "How do I take the metro in Shanghai?" : "在上海怎么坐地铁？")
                 app.buttons["lio.send"].tap()
                 let first = app.staticTexts["lio.answer"], second = app.staticTexts["lio.answer.2"]
                 XCTAssertTrue(first.waitForExistence(timeout: 8))
@@ -3142,11 +3129,7 @@ import CryptoKit
                     XCTAssertTrue(asked.waitForExistence(timeout: 8), "the chip's label went out as a question")
                     app.terminate(); app.launch()
                     XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-                    app.buttons["lio.example.0"].tap()
-                    let composer2 = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-                    let starter2 = composer2.value as? String ?? ""
-                    composer2.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: starter2.count)
-                                       + (en ? "How do I take the metro in Shanghai?" : "在上海怎么坐地铁？"))
+                    typeIntoLioComposer(app, en ? "How do I take the metro in Shanghai?" : "在上海怎么坐地铁？")
                     app.buttons["lio.send"].tap()
                     XCTAssertTrue(payment.waitForExistence(timeout: 12))
                 }
@@ -3178,11 +3161,7 @@ import CryptoKit
             app.launch()
             defer { app.terminate() }
             XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-            app.buttons["lio.example.0"].tap()
-            let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-            let starter = composer.value as? String ?? ""
-            composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: starter.count)
-                              + (en ? "Tell me about the Palace Museum" : "介绍一下故宫"))
+            typeIntoLioComposer(app, en ? "Tell me about the Palace Museum" : "介绍一下故宫")
             app.buttons["lio.send"].tap()
             let first = app.staticTexts["lio.answer"], second = app.staticTexts["lio.answer.2"]
             XCTAssertTrue(first.waitForExistence(timeout: 8))
@@ -3223,11 +3202,7 @@ import CryptoKit
             app.launch()
             defer { app.terminate() }
             XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 12))
-            app.buttons["lio.example.0"].tap()
-            let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-            let starter = composer.value as? String ?? ""
-            composer.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: starter.count)
-                              + (en ? "Tell me about the Palace Museum" : "介绍一下故宫"))
+            typeIntoLioComposer(app, en ? "Tell me about the Palace Museum" : "介绍一下故宫")
             app.buttons["lio.send"].tap()
             let metro = app.buttons["lio.answer.card.metro"]
             XCTAssertTrue(metro.waitForExistence(timeout: 14), app.debugDescription)
@@ -3397,8 +3372,8 @@ import CryptoKit
         XCTAssertFalse(app.buttons["lio.send"].exists)
         XCTAssertTrue(app.buttons["lio.voice"].exists)
 
-        let sample = app.buttons["lio.example.0"]
-        XCTAssertTrue(sample.isHittable)
+        // #3400: no starters; the input is the control that must be reachable before the audit.
+        XCTAssertTrue(lioComposerReady(app, timeout: 12), app.debugDescription)
         try app.auditOnceSettled(for: .all)
 
         enterSampleQuestion(in: app, index: 0)
@@ -3541,7 +3516,7 @@ import CryptoKit
             }
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: settled, object: nil)], timeout: 12), .completed)
             try app.auditOnceSettled(for: .all)
-            showLioMe(app)
+            showLioSettings(app)
             let stored = app.staticTexts["fixture.finished-timings"]
             XCTAssertTrue(stored.waitForExistence(timeout: 5))
             XCTAssertEqual(stored.label, "1")
@@ -3568,12 +3543,12 @@ import CryptoKit
         copyOpening.tap()
         XCTAssertTrue(copyOpening.waitForNonExistence(timeout: 5))
         func copiedDigest() -> String? {
-            showLioMe(app)
+            showLioSettings(app)
             let probe = app.buttons["fixture.clipboard.probe"]
             XCTAssertTrue(probe.waitForExistence(timeout: 5))
             probe.tap()
             let digest = app.staticTexts["fixture.clipboard.digest"].value as? String
-            showLioChat(app)
+            leaveLioSettings(app)
             XCTAssertTrue(probe.waitForNonExistence(timeout: 5))
             return digest
         }
@@ -3899,7 +3874,7 @@ import CryptoKit
         func count(_ expected: Int, last: String? = nil) throws -> String {
             let menu = app.buttons["lio.chat.settings"]
             ready(menu)
-            showLioMe(app)
+            showLioSettings(app)
             let value = app.staticTexts["fixture.send-count"]
             XCTAssertTrue(value.waitForExistence(timeout: 5))
             XCTAssertEqual(value.label, String(expected))
@@ -3909,9 +3884,10 @@ import CryptoKit
             XCTAssertEqual(app.staticTexts["fixture.finished-timings"].label, String(expected))
             XCTAssertEqual(app.staticTexts["fixture.finished-timings"].value as? String, "complete")
             // Before #1452 this audit covered the chat menu sheet, which only held these fixture rows. That sheet is
-            // gone; the rows sit in the Me tab, whose audit is #1496. The chat page is audited below without any
-            // tolerance. An audit right after switching tabs reported contrast on settled text (#1501), so none here.
-            showLioChat(app)
+            // gone; the rows sat in the Me tab (#1496) and since #3400 sit in Ask Lio's Settings page. The chat page is
+            // audited below without any tolerance. An audit right after switching tabs reported contrast on settled
+            // text (#1501), so none here.
+            leaveLioSettings(app)
             XCTAssertTrue(value.waitForNonExistence(timeout: 5))
             ready(menu)
             return "lio.exploration." + messageID
@@ -4343,7 +4319,7 @@ import CryptoKit
   XCTAssertTrue(pending.waitForExistence(timeout:10),app.debugDescription)
   XCTAssertEqual(third.label,chinese ? "第 3 天":"Day 3")
   captureCalendarWire(app,"calendar-http-undone",chinese)
-  showLioMe(app)
+  showLioSettings(app)
   let counts = app.staticTexts["fixture.counts"]
   XCTAssertTrue(counts.waitForExistence(timeout:5))
   XCTAssertEqual(counts.label,"sends=2 undoPosts=1 undoReads=1 details=3")
@@ -4379,10 +4355,34 @@ import CryptoKit
     done.tap()
 }
 
-/// #1452: fixture controls passed to Lio as the menu content now show in the Me tab, not in the chat menu.
-/// Matched by label in both languages; the Tools tab is absent in some previews, so positions vary.
-@MainActor private func showLioMe(_ app: XCUIApplication) { showLioTab(app, ["Me", "我的"]) }
+/// #3400 moved the fixture controls passed to Lio as its menu content from the Me tab to Ask Lio's Settings page.
+/// Open Settings from the chat header (from another tab, through Ask Lio first). Opening Settings also dismisses the
+/// keyboard without changing the draft. Matched by title in both languages.
+@MainActor private func showLioSettings(_ app: XCUIApplication) {
+    let entry = app.buttons["lio.chat.settings"]
+    if !(entry.exists && entry.isHittable) {
+        let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Ask Lio", "问 Lio"])).firstMatch
+        XCTAssertTrue(chat.waitForExistence(timeout: 12), app.debugDescription)
+        chat.tap()
+    }
+    XCTAssertTrue(entry.waitForExistence(timeout: 12), app.debugDescription)
+    entry.tap()
+    XCTAssertTrue(lioSettingsBar(app).waitForExistence(timeout: 5), app.debugDescription)
+}
 
+/// Back from Ask Lio's Settings page to the chat.
+@MainActor private func leaveLioSettings(_ app: XCUIApplication) {
+    let settings = lioSettingsBar(app)
+    XCTAssertTrue(settings.waitForExistence(timeout: 5), app.debugDescription)
+    settings.buttons.firstMatch.tap()
+    XCTAssertTrue(settings.waitForNonExistence(timeout: 5), app.debugDescription)
+}
+
+@MainActor private func lioSettingsBar(_ app: XCUIApplication) -> XCUIElement {
+    app.navigationBars.matching(NSPredicate(format: "identifier IN %@", ["Settings", "设置"])).firstMatch
+}
+
+/// Matched by label in both languages; the Tools tab is absent in some previews, so positions vary.
 @MainActor private func showLioTab(_ app: XCUIApplication, _ labels: [String]) {
     // Open and leave Settings to dismiss the keyboard without changing the draft.
     if app.keyboards.firstMatch.exists, app.buttons["lio.chat.settings"].exists {
@@ -4397,10 +4397,25 @@ import CryptoKit
     tab.tap()
 }
 
-@MainActor private func showLioChat(_ app: XCUIApplication) {
-    let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Ask Lio", "问 Lio"])).firstMatch
-    XCTAssertTrue(chat.waitForExistence(timeout: 12), app.debugDescription)
-    chat.tap()
+/// #3400 removed the old home's four starters (`lio.example.0`–`3`), which were the sign that it had loaded. The
+/// input is that sign now: it exists, is enabled and takes a tap. With `greeting`, the opening line must also show:
+/// the old home draws it, like the starters before, only once its empty conversation has loaded. Waits rather than
+/// reads once, because the glass input can still be settling (not yet hittable) just after launch or a tab switch.
+@MainActor private func lioComposerReady(_ app: XCUIApplication, timeout: TimeInterval, greeting: Bool = false) -> Bool {
+    let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+    let opening = app.descendants(matching: .any)["lio.opening"].firstMatch
+    let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        composer.exists && composer.isEnabled && composer.isHittable && (!greeting || opening.exists)
+    }, object: nil)
+    return XCTWaiter.wait(for: [ready], timeout: timeout) == .completed
+}
+
+/// Type a question straight into the input, where a starter used to put its prefix (#3400).
+@MainActor private func typeIntoLioComposer(_ app: XCUIApplication, _ text: String) {
+    XCTAssertTrue(lioComposerReady(app, timeout: 12), app.debugDescription)
+    let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+    composer.tap()
+    composer.typeText(text)
 }
 
 /// Recreate the verified client from the fixture row in Ask Lio Settings.
