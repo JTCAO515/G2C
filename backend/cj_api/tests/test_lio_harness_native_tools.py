@@ -145,14 +145,63 @@ class TraceKeys(unittest.TestCase):
         keys = [entry['key'] for entry in host.slim_trace(dict(calls=calls))['calls']]
         self.assertEqual(keys, ['model.tool_turn.0', None, None, 'tool.0.0', 'tool.0.1', None, 'tool.0.2'])
 
-    def test_a_call_the_runner_refused_before_taking_a_key_has_none(self):
-        # Review of #3443: after an official page could not be read, a later `fact` is answered with PAGE_UNREADABLE and sends
-        # nothing; and a tool whose switch went off mid-turn gets `unavailable`. Neither has a row, so the next call keeps its key.
-        calls = [self.model(), self.entry('fact', ok=False, content=tools.PAGE_UNREADABLE),
-                 self.entry('lookup_fact'), self.entry('transit_route', ok=False, content=tools.unavailable('transit_route')),
+    def test_an_unreadable_official_page_is_a_row_the_first_time_and_not_the_second(self):
+        # #3317 and review of #3443: the first `fact` that finds the page unreadable WAS sent (it has its own row), the later ones
+        # are answered with the same words without sending anything. The text cannot tell them apart; the runner says which.
+        worker = type('W', (), {})()
+        asked = []
+
+        def stream(binding, key, registration, argument, progress=None):
+            asked.append(key)
+            if registration == 'tool.fact':
+                yield json.dumps(dict(source_url=None, retrieved_at='2026-12-16T08:00:00+00:00', request_ref='op-x', excerpts=[],
+                                      status='unknown', reason='official_page_unavailable'))
+            else:
+                yield json.dumps(dict(ok=True, content=dict(cards=[dict(key='k', text='t')]),
+                                      sources=[['k:0', 'NIA (checked 2026-12-10)', 'https://www.nia.gov.cn/x']]))
+        worker._registered_stream = stream
+        run = SimpleNamespace(worker=worker, binding=SimpleNamespace(run_id='r'), lookups=0, model_calls=1, step_tools=0, begun=0,
+                              page_unreadable=False, mismatched_place_sources=[], place_refs={}, event=lambda *event: None)
+        context = runner.ToolContext(run, city=None, chinese=False)
+        fact = dict(start_date='2026-12-16', end_date='2026-12-16')
+        calls = [self.model()]
+        with mock.patch.dict(os.environ, {switch.F3_TOOLS: '1'}):
+            for name, arguments in (('fact', fact), ('fact', dict(start_date='2026-12-20', end_date='2026-12-21')),
+                                    ('lookup_fact', dict(topic='entry.arrival_card'))):
+                result = runner.call(name, arguments, context)
+                calls.append(dict(self.entry(name, ok=result.ok, content=result.content), sent=result.sent))
+        keys = [entry['key'] for entry in host.slim_trace(dict(calls=calls))['calls'] if entry['kind'] == 'tool']
+        self.assertEqual(asked, ['tool.0.0', 'tool.0.1'])
+        self.assertEqual(keys, ['tool.0.0', None, 'tool.0.1'])
+
+    def test_a_whole_turn_keeps_every_trace_key_on_its_registered_row(self):
+        # Review of #3443, end to end: the loop, the host's tool port and the real runner over a worker that records its rows.
+        import sys
+        from test_lio_harness_host import call as native_call, run
+        unread = dict(source_url=None, retrieved_at='2026-12-16T08:00:00+00:00', request_ref='op-x', excerpts=[],
+                      status='unknown', reason='official_page_unavailable')
+        card = dict(ok=True, content=dict(cards=[dict(key='k', text='t')]),
+                    sources=[['k:0', 'NIA (checked 2026-12-10)', 'https://www.nia.gov.cn/x']])
+        script = [[native_call('fact', dict(start_date='2026-12-16', end_date='2026-12-16'))],
+                  [native_call('fact', dict(start_date='2026-12-20', end_date='2026-12-21'), id='c2'),
+                   native_call('ask_user', dict(missing='city'), id='c3'),
+                   native_call('lookup_fact', dict(topic='entry.arrival_card'), id='c4')], 'Done.']
+        worker = Worker(script, tools_table={'tool.fact': unread, 'tool.lookup_fact': card})
+        notes = []
+        store = SimpleNamespace(record=lambda binding, kind, name, **fields: notes.append(fields))
+        with mock.patch.dict(os.environ, {switch.F3_TOOLS: '1'}), mock.patch.dict(sys.modules, {'cj_trace': store}):
+            run('What should I wear to a temple?', worker)
+        (fields,) = notes
+        keys = [entry['key'] for entry in fields['input']['calls'] if entry['kind'] == 'tool']
+        registered = [key for key, registration, _ in worker.operations if registration != 'model.tool_turn']
+        self.assertEqual(registered, ['tool.0.0', 'tool.1.0'])
+        self.assertEqual(keys, ['tool.0.0', None, None, 'tool.1.0'])
+
+    def test_a_tool_whose_switch_went_off_mid_turn_has_no_key(self):
+        calls = [self.model(), self.entry('transit_route', ok=False, content=tools.unavailable('transit_route')),
                  self.entry('visitor_fact')]
         keys = [entry['key'] for entry in host.slim_trace(dict(calls=calls))['calls']]
-        self.assertEqual(keys, ['model.tool_turn.0', None, 'tool.0.0', None, 'tool.0.1'])
+        self.assertEqual(keys, ['model.tool_turn.0', None, 'tool.0.0'])
 
     def test_the_two_local_tools_are_the_ones_the_runner_answers_without_an_operation(self):
         self.assertEqual(tools.LOCAL_NAMES, (tools.ASK_USER, tools.SHOW_CARD))

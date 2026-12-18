@@ -637,11 +637,11 @@ def slim_trace(trace):
     # A call the tool port answered without dispatching (arguments refused, no city, allowance used up) has no row either.
     def undispatched(call):
         content, name = call['content'], call['name']
-        # PAGE_UNREADABLE (#3317: an official page that could not be read earlier in this RUN) and `unavailable` (a switch
-        # that went off mid-turn) are answered by the runner before it takes a key, like the three above (#3427 review).
-        return call['ok'] is False and (content in (TOO_MANY_LOOKUPS, tools.needs_city(name), tools.PAGE_UNREADABLE,
-                                                    tools.unavailable(name))
-                                        or content.startswith(name + ' was not run: '))
+        # `unavailable` (a switch that went off mid-turn) is answered before the runner takes a key, like the three above;
+        # so is a repeated `fact` after an unreadable page, which the runner marks `sent=False`: the same words as the first,
+        # sent call (which has a row of its own) say nothing, so the runner says it, not the text (#3427 review).
+        return (call['ok'] is False and (content in (TOO_MANY_LOOKUPS, tools.needs_city(name), tools.unavailable(name))
+                                         or content.startswith(name + ' was not run: '))) or call.get('sent', True) is False
     calls, model_index, tool_index = [], -1, 0
     for call in trace.get('calls', ()):
         if call['kind'] == 'model':

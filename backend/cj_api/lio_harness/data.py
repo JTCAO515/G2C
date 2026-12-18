@@ -185,6 +185,9 @@ class ToolResult:
     ok: bool = True
     sources: tuple = ()  # Source
     show: tuple = ()  # cards for the reply that code built from this call's result (make_show_card, #2735)
+    # False when the runner answered before it took an operation key (nothing was sent, no registered row): the trace must not
+    # number the call (#3427). Not part of what a result is: two results that say the same are equal.
+    sent: bool = field(default=True, compare=False)
 
 
 @dataclass(frozen=True)
