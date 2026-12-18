@@ -53,6 +53,11 @@ _STOP_EN = frozenset('''a an the this that these those it its your you i my me f
 _STOP_ZH = frozenset('喜欢 欢的 偏好 你的 这个 这条 这项 一个 一条 爱好 旅行 出行 已经 现在 关于 对于 保存 记忆'.split())
 _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
 _HAN = re.compile(r'[㐀-鿿]+')
+# A like-verb joins its object to whatever stands before it ("你喜欢博物馆", "我喜欢博物馆"): split the Han run there
+# so no pair spans the verb. Applied to claims and saved items alike.
+_LIKE_ZH = re.compile(r'喜欢|喜爱|偏爱')
+# Who the preference belongs to is not its topic: "你的博物馆偏好" names 博物馆, "您对博物馆的偏好" too.
+_OWNER_ZH = re.compile(r'^\s*(?:你们|您们|你|您)(?:的|对于|对)?')
 _LATIN = re.compile(r'[a-z]{3,}')
 
 
@@ -208,7 +213,7 @@ def _words(text):
     text = text.replace('’', "'")
     topics, negatives = _NEGATIVE_PREFERENCE.subn(' ', text)
     latin = {word.removesuffix('s') for word in _LATIN.findall(topics.lower()) if word not in _STOP_EN}
-    han = {run[i:i + 2] for run in _HAN.findall(text) for i in range(len(run) - 1)} - _STOP_ZH
+    han = {run[i:i + 2] for run in _HAN.findall(_LIKE_ZH.sub(' ', text)) for i in range(len(run) - 1)} - _STOP_ZH
     return latin, han, bool(negatives)
 
 
@@ -226,15 +231,19 @@ def _evidence(item):
     return positive_latin, positive_han, negative_latin, negative_han
 
 
+def _topic(what):
+    return _OWNER_ZH.sub('', what).removesuffix('的')
+
+
 def _names_nothing(what):
-    latin, han, _ = _words(what.removesuffix('的'))
+    latin, han, _ = _words(_topic(what))
     return not latin and not han
 
 
 def _supported(what, evidence):
     if not evidence:
         return False
-    latin, han, negative = _words(what.removesuffix('的'))
+    latin, han, negative = _words(_topic(what))
     if not latin and not han:
         return True   # "your preference is saved": names nothing, and something is saved
     # A shared adjective, or words spread across unrelated items, cannot prove a claim.
