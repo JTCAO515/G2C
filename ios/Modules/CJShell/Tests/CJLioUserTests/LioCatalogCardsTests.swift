@@ -35,6 +35,39 @@ struct LioCatalogCardsTests {
         return (try #require(root["version"] as? String), try list("valid"), try list("invalid"))
     }
 
+    /// #3303: the same, on the reviewed sentences in the server's own examples.
+    @Test func theReviewedSentencesAreSpokenInTheirOwnLanguage() throws {
+        let cards = try Self.examples().valid.compactMap { example in
+            LioCatalogCard(example.card).map { (example.id, $0) }
+        }
+        var spoken: [String: [String]] = [:]
+        for case let (id, .localHelp(channels, _)) in cards {
+            spoken[id] = channels.map { LioCatalogCardCopy.spokenLocale(of: $0).identifier }
+        }
+        #expect(spoken["local-help-fire"] == ["zh-Hans"])
+        #expect(spoken["local-help-english-two"] == ["en", "en"])
+    }
+
+    /// #3303: calling from a local help card.
+    @Test func theDialSwitchIsOffUnlessTheBuildSaysYes() {
+        #expect(!LioLocalHelpDial.enabled(infoValue: nil))
+        #expect(!LioLocalHelpDial.enabled(infoValue: ""))
+        #expect(!LioLocalHelpDial.enabled(infoValue: "NO"))
+        #expect(LioLocalHelpDial.enabled(infoValue: "YES"))
+        #expect(LioLocalHelpDial.calls(["110", "120"], enabled: false).isEmpty)
+    }
+
+    @Test func eachNumberOnTheCardIsOneCallToExactlyThatNumber() {
+        let calls = LioLocalHelpDial.calls(["119", "120", "12301", "110", "119"], enabled: true)
+        #expect(calls.map(\.number) == ["119", "120", "12301", "110"])
+        #expect(calls.map(\.url.absoluteString) == ["tel:119", "tel:120", "tel:12301", "tel:110"])
+    }
+
+    @Test(arguments: ["", "11", "1234567890123", "110,9", "*21#", "110 120", "+86110", "１１０", "١١٠", "tel:110", "110;ext=1"])
+    func anythingButPlainDigitsIsNotDialled(number: String) {
+        #expect(LioLocalHelpDial.calls([number], enabled: true).isEmpty)
+    }
+
     @Test func everyValidExampleIsDrawn() throws {
         let examples = try Self.examples()
         #expect(examples.version == "cards.1")

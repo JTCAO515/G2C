@@ -43,7 +43,7 @@ UNKNOWN_CALL_CNY = Decimal('0.05')
 
 def load_profile(name, *, fixture=False):
     profile = json.loads((PROFILES / f'{name}.json').read_text())
-    # #2995 已接入 worker。仅在断网的本地假模型中试跑新链，真实作答和评委仍等 #2687。
+    # 带 pending 的开关组拒跑；new-chain 例外地允许断网假模型试跑（它的 pending 已于 12-16 随 #3359 解除）。
     if profile.get('pending') and not (fixture and name == 'new-chain'):
         raise ValueError(f"开关组 {name} 还不能跑：{profile['pending']}")
     if profile.get('extends'):

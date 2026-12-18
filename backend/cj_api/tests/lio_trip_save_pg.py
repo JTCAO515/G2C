@@ -1,8 +1,8 @@
 """#2690: isolated trip_save PG checks. Run with CJ_ENV=local and no PG* or LIBPQ* variables.
 
 Default: synthetic MESSAGE scopes compatible with 0068, restricted role and real scope binding.
---host-scope: independently exercise LocalDatabase's actual issuer, including its slashes. Until the
-proposal message_scope constraint accepts that format, this probe MUST fail, without rewriting the scope.
+--host-scope: independently exercise LocalDatabase's actual issuer, including its slashes, without rewriting
+the scope. The proposal message_scope constraint accepts that format from migration 0073.
 """
 import argparse
 from dataclasses import replace

@@ -168,6 +168,37 @@ private actor MemoryHostTransport: ClientTransport {
         command.removeValue(forKey:"context_id");command["context"] = NSNull();value["command"] = command
         return value
     }
+    @Test(arguments: ["candidate", "withdrawn"])
+    func cardStopsLoadingAtThePageLimitAndCanReadAgain(_ status: String) async throws {
+        let pages = try (0..<20).map { index in
+            var row = typedItem(String(format: "item-%02d", index))
+            row["status"] = status
+            return try json(["version": "MEMORY-result.2", "items": [row]])
+        }
+        let wire = MemoryHostTransport(pages)
+        let fixture = try TypedMemoryHostFixture(shell: shell(), transport: wire)
+        defer { fixture.cleanup() }
+        let card = LioUnderstandingMemoryController(host: fixture.host, language: { .english })
+        await card.appear()
+        #expect(await wire.calls.count == 20)
+        #expect(fixture.host.hasMore)
+        #expect(card.state == .failed)
+
+        let empty = try json(["version": "MEMORY-result.2", "items": []])
+        await wire.enqueue(empty)
+        await card.appear()
+        #expect(card.state == .loaded([], complete: true))
+
+        await wire.enqueue(try json(["version": "MEMORY-result.2", "items": [typedItem("a-saved")]]))
+        for page in pages.dropFirst() { await wire.enqueue(page) }
+        await card.appear()
+        guard case .loaded(let items, complete: false) = card.state else {
+            Issue.record("An incomplete page with saved memories must keep its rows")
+            return
+        }
+        #expect(items.map(\.id) == ["a-saved"])
+    }
+
     @Test func typedPagesPreserveItemsAndRequireAnActualEmptyPage() async throws {
         let wire = MemoryHostTransport([try json(["version":"MEMORY-result.2","items":[typedItem("a")]]),try json(["version":"MEMORY-result.2","items":[]])])
         let f = try TypedMemoryHostFixture(shell:shell(),transport:wire);defer {f.cleanup()}

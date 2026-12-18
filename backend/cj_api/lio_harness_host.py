@@ -422,14 +422,20 @@ def shared_state(database, mask):
     """The process's one HarnessState for this database and id mask. The worker builds its host again for every scope
     on every loop, and the state must outlive that: it remembers each stretch's snapshot key between turns
     (prefix_break). Its tables are keyed by scope and locked, so the scopes' threads may share it."""
+    from .lio_harness_trip import hooks
     from .lio_state import HarnessState
     with _STATES_LOCK:
         held = _STATES.get((id(database), id(mask)))
         if held is None or held[0] is not database or held[1] is not mask:
-            held = _STATES[id(database), id(mask)] = (database, mask, HarnessState(database, masker=memory_masker, id_mask=mask))
+            held = _STATES[id(database), id(mask)] = (database, mask, _new_state(database, mask, HarnessState, hooks))
             while len(_STATES) > _STATES_KEPT:
                 _STATES.popitem(last=False)
         return held[2]
+
+
+def _new_state(database, mask, state, hooks):
+    snapshot, changes = hooks(database, mask)
+    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes)
 
 
 def memory_masker(database, scope, turns):
@@ -708,7 +714,7 @@ class HarnessDispatch:
         today = original.question_day or datetime.now(CHINA).date()
         # The same masking the history gets (#2661 S-5), so this message is byte-identical when it becomes history.
         request = TurnRequest(binding.run_id, binding.scope, binding.message_id, text if self._mask is None else self._mask(text),
-                              original.locale, today)
+                              original.locale, today, muted=getattr(original, 'muted_reminder_kinds', ()))
         # The state is read once, here: under the Memory mask when CJ_LIO_MEMORY_MASK is on (memory_masker), and
         # noted for this RUN's lio_context_given record as it is read (#2643; the worker began the record and this
         # runs in its call, inside running(run_id)). A turn that then goes back to the old chain keeps those notes:

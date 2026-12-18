@@ -16,6 +16,7 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from cj_api.lio_harness.context import assemble
+from cj_api.lio_dialogue_history import NOT_SHOWN
 from cj_api.lio_memory_mask import PLACEHOLDER, ref_digest
 from cj_api.local_app import ISSUER, LocalDatabase, scope_for
 from cj_api.local_cleanup import Configuration
@@ -124,8 +125,8 @@ def check(chain, folder, rep, removal):
     contexts = []
     checks = 0
 
-    def capture(*args):
-        context = assemble(*args)
+    def capture(*args, **kwargs):
+        context = assemble(*args, **kwargs)
         contexts.append({s.number: s.text for s in context.sections})
         return context
 
@@ -137,6 +138,8 @@ def check(chain, folder, rep, removal):
             result = chain.send(handle, SESSION, turn)
         assert result.status == "completed" and result.answer and not result.error
         assert not any("UNKNOWN" in line or "REJECTED" in line for line in result.audit)
+        # A turn the new chain failed on is answered by the old one, which would pass the checks below unnoticed.
+        assert not any("outcome=error:" in line for line in result.audit), result.audit
         for test in turn.get("checks", []):
             if test["type"] == "code":
                 assert run_code_check(test, result.answer)[0], test["id"]
@@ -204,11 +207,17 @@ def check(chain, folder, rep, removal):
     assert checks == 6 and packets and PLAN["user"] in json.dumps(packets)
     assert len(packets) == 2 and "response_format" in packets[0] and "response_format" not in packets[1]
     assert third.answer == NORMAL
-    plan_sections = list(contexts)
-    print("PASS gp-12 code checks 6/6, judge UNRUN. t3 packets", len(packets), "seven-section assemblies", len(contexts))
+    # t3 is a trip plan: the new chain declines it before assembling its seven sections, so what t3's models got is
+    # checked on the wire. The answer request must carry the earlier turn, masked: without it "absent" proves nothing.
+    assert contexts == []
+    assert any("outcome=declined:legacy_intent intent=trip_plan" in line for line in third.audit), third.audit
+    *history, current = [m for m in packets[1]["messages"] if m["role"] != "system"]
+    assert current == dict(role="user", content=PLAN["user"])
+    assert [m["role"] for m in history][-2:] == ["user", "assistant"]
+    assert [m["content"] for m in history][-2:] == [PLACEHOLDER["en"], NOT_SHOWN["en"]], history
+    print("PASS gp-12 code checks 6/6, judge UNRUN. t3 packets", len(packets), "masked history on the t3 answer request")
     sections, wire = extra("followup", "What else should I see?", "Explore the riverfront.")
-    inputs = [json.dumps(packets, ensure_ascii=False), json.dumps(plan_sections, ensure_ascii=False),
-              *sections.values(), wire]
+    inputs = [json.dumps(packets, ensure_ascii=False), *sections.values(), wire]
     for text in inputs:
         assert all(secret not in text for secret in (SAVE["user"], item["text"], first.answer, HELP))
         assert all(marker not in text for marker in (chain.removal, "慢节奏", ECHO))
