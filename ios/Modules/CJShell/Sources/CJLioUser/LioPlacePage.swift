@@ -26,6 +26,8 @@ struct LioPlacePage: View {
     /// Called after a tool opened (the page has already asked to be dismissed).
     var openedTool: (@MainActor () -> Void)?
 
+    var showsStayDates = false
+
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @Environment(\.dismiss) private var dismiss
@@ -56,6 +58,9 @@ struct LioPlacePage: View {
     @ViewBuilder private func content(_ page: LioPlacePresentation, _ place: LioPlace) -> some View {
         photoSlot(page)
         header(page)
+        if showsStayDates && place.category == .hotel {
+            LioStayDates(language: language).id(place.id)
+        }
         buttons(page, place)
         if let intro = page.intro { section(.about, lines: [intro], identifier: "intro") }
         openingAndBooking(page)
