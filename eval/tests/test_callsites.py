@@ -236,12 +236,15 @@ def test_body_sends_a_tool_turn_as_the_provider_does():
 
 def test_http_client_collects_streamed_tool_calls(monkeypatch):
     lines = [
-        {'choices': [{'delta': {'tool_calls': [{'index': 0, 'function': {'name': 'weather', 'arguments': '{"start_'}}]}}]},
-        {'choices': [{'delta': {'tool_calls': [{'index': 1, 'function': {'name': 'place_search', 'arguments': '{}'}}]}}]},
+        {'choices': [{'delta': {'tool_calls': [{'index': 0, 'id': 'call-0', 'function': {'name': 'weather', 'arguments': '{"start_'}}]}}]},
+        {'choices': [{'delta': {'tool_calls': [{'index': 1, 'id': 'call-1', 'function': {'name': 'place_search', 'arguments': '{}'}}]}}]},
         {'choices': [{'delta': {'tool_calls': [{'index': 0, 'function': {'arguments': 'date": "2026-12-11"}'}}]},
                       'finish_reason': 'tool_calls'}]},
-        {'choices': [], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}},
+        {'choices': [], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5, 'total_tokens': 15}},
     ]
+
+    for line in lines:
+        line.update(id='stream-1', model='qwen3.8-flash')
 
     class Response:
         def __enter__(self):
@@ -252,7 +255,7 @@ def test_http_client_collects_streamed_tool_calls(monkeypatch):
 
     monkeypatch.setenv('CJ_MODEL_API_KEY', 'test-only')
     monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: Response())
-    reply = HttpClient().send(Candidate('q', 'dashscope'), {'messages': []})
+    reply = HttpClient().send(Candidate('q', 'dashscope'), {'messages': [], 'tools': [], 'max_tokens': 100})
     assert reply.error is None and reply.text == '' and reply.finish == 'tool_calls' and reply.first_ms is not None
     assert reply.tool_calls == (('weather', '{"start_date": "2026-12-11"}'), ('place_search', '{}'))
 
@@ -326,3 +329,595 @@ def test_cli_offline_runs_the_tool_choice_call_point(capsys, monkeypatch):
     assert cli.main(['tool_choice', '--candidates', 'dashscope:off:text', '--repeats', '1', '--limit', '3']) == 0
     summary = json.loads(capsys.readouterr().out)['summary']['dashscope:off:text']
     assert summary['calls'] == 3 and 'stable_permitted' in summary and 'stable_args_ok' in summary
+
+
+def _sse(events, done=True):
+    from io import BytesIO
+    data = ''.join('data: ' + json.dumps(event) + '\n\n' for event in events)
+    return BytesIO((data + ('data: [DONE]\n\n' if done else '')).encode())
+
+
+@pytest.mark.parametrize('fault', [
+    None, 'partial', 'no_prompt', 'no_completion', 'zero_output', 'negative', 'bool', 'float', 'overflow', 'over_limit',
+    'wrong_total', 'bad_cache', 'bad_reasoning', 'usage_twice', 'no_finish', 'no_done', 'length',
+    'model', 'no_model', 'changed_id', 'error', 'late_content',
+])
+def test_mt_stream_settles_only_complete_receipts(monkeypatch, tmp_path, fault):
+    from decimal import Decimal
+    from eval.dashscope_budget import DashScopeDay
+    from eval.callsites.translation_text import TranslationText
+    from cj_usage.translation_budget import translation_price
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    choice = dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+    usage = dict(prompt_tokens=8, completion_tokens=3)
+    meta = dict(id='mt-1', model=candidate.model)
+    events = [dict(meta, choices=[choice]), dict(meta, choices=[], usage=usage)]
+    if fault in ('partial', 'no_completion'):
+        del usage['completion_tokens']
+    if fault == 'no_prompt':
+        del usage['prompt_tokens']
+    if fault in ('negative', 'bool', 'float', 'overflow'):
+        usage['prompt_tokens'] = dict(negative=-200, bool=True, float=8.0, overflow=32769)[fault]
+    if fault == 'zero_output':
+        usage['completion_tokens'] = 0
+    if fault == 'over_limit':
+        usage['completion_tokens'] = 2049
+    if fault == 'wrong_total':
+        usage['total_tokens'] = 1
+    if fault == 'bad_cache':
+        usage['prompt_tokens_details'] = dict(cached_tokens=9)
+    if fault == 'bad_reasoning':
+        usage['completion_tokens_details'] = dict(reasoning_tokens=-1)
+    if fault == 'usage_twice':
+        events.append(events[-1])
+    if fault in ('partial', 'no_finish'):
+        del choice['finish_reason']
+    if fault == 'length':
+        choice['finish_reason'] = 'length'
+    if fault == 'model':
+        events[0]['model'] = 'other'
+    if fault == 'no_model':
+        del events[1]['model']
+    if fault == 'changed_id':
+        events[1]['id'] = 'mt-2'
+    if fault == 'error':
+        events[1]['error'] = dict(code='rejected')
+    if fault == 'late_content':
+        events.append(events[0])
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: _sse(events, fault not in ('partial', 'no_done')))
+    payload = body(candidate, adapter.request(case))
+    worst = worst_cost_cny(candidate, payload)
+    book = Ledger(1, path=str(tmp_path / 'ledger.json'))
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=1, ledger=book, daily=daily)
+    assert run.go() is None
+    row, = run.rows
+    if fault:
+        assert row['error'] and not row['correct'] and not row['format_ok']
+        charge = worst
+    else:
+        assert row['error'] is None and row['correct']
+        units = translation_price(dict(service='translation.1', region='cn-beijing', model_id=candidate.model,
+                                       usage=dict(input_tokens=8, output_tokens=3)))
+        assert units == 115
+        charge = units / 10_000_000
+    assert row['cost_cny'] == book.spent == book.total() == charge
+    assert json.loads((tmp_path / 'ledger.json').read_text())['spent'][candidate.supplier][adapter.name] == charge
+    assert daily.spent() == Decimal(str(charge))
+
+
+def test_preflight_prices_the_whole_payload_and_denies_before_sending(tmp_path):
+    from eval.callsites.pipeline_skeleton import PipelineSkeleton
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    for adapter, label, field in [(PipelineSkeleton(), 'dashscope:off:json_schema', 'response_format'),
+                                  (TranslationText(), 'dashscope-mt:off:text', 'translation_options')]:
+        candidate = parse_candidate(label)
+        case = adapter.cases()[0]
+        payload = body(candidate, adapter.request(case))
+        worst = worst_cost_cny(candidate, payload)
+        del payload[field]
+        smaller = worst_cost_cny(candidate, payload)
+        assert worst > smaller
+        client = FakeClient(lambda *args: pytest.fail('sent despite ceiling'))
+        for ledger in (Ledger(smaller), Ledger(1, total_cap=smaller)):
+            assert Run(adapter, [case], [candidate], client, ledger=ledger).go()
+        daily = DashScopeDay(cap=0, path=tmp_path / 'day.json')
+        assert Run(adapter, [case], [candidate], client, daily=daily).go()
+
+
+@pytest.mark.parametrize('incomplete', [
+    'eof', 'bad_arguments', 'mixed', 'wrong_finish', 'no_id', None,
+    'invalid_first', 'invalid_last', 'duplicate_equal', 'four_fragments', 'five_fragments',
+    'five_across_events', 'bad_prompt_details', 'bad_completion_details', 'valid_details',
+])
+def test_both_suppliers_grounding_needs_a_complete_tool_turn(monkeypatch, incomplete):
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        arg_text = '{' if incomplete in ('eof', 'bad_arguments') else json.dumps(args)
+        if incomplete in ('invalid_first', 'invalid_last', 'duplicate_equal'):
+            field = next(iter(args))
+            duplicate = json.dumps({field: args[field] if incomplete == 'duplicate_equal' else False})
+            left, right = (arg_text, duplicate) if incomplete == 'invalid_last' else (duplicate, arg_text)
+            arg_text = left[:-1] + ',' + right[1:]
+        call = dict(index=0, id='call-1', function=dict(name=name, arguments=arg_text))
+        if incomplete == 'no_id':
+            del call['id']
+        delta = dict(tool_calls=[call])
+        if incomplete == 'mixed':
+            delta['content'] = 'partial'
+        choice = dict(delta=delta, finish_reason='stop' if incomplete == 'wrong_finish' else 'tool_calls')
+        if incomplete == 'eof':
+            del choice['finish_reason']
+        event = dict(id='test-1', model=candidate.model, choices=[choice],
+                     usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))
+        if incomplete == 'bad_prompt_details':
+            event['usage']['prompt_tokens_details'] = []
+        if incomplete == 'bad_completion_details':
+            event['usage']['completion_tokens_details'] = False
+        if incomplete == 'valid_details':
+            event['usage'].update(prompt_tokens_details={'cached_tokens': 1},
+                                  completion_tokens_details={'reasoning_tokens': 2})
+        if incomplete in ('four_fragments', 'five_fragments', 'five_across_events'):
+            count = 4 if incomplete == 'four_fragments' else 5
+            call['function']['arguments'] = arg_text[:1]
+            delta['tool_calls'].extend(dict(index=0, function=dict(arguments=arg_text[i:i+1]))
+                                       for i in range(1, count - 1))
+            last = dict(index=0, function=dict(arguments=arg_text[count-1:]))
+            if incomplete == 'five_across_events':
+                choice['delta'] = dict(tool_calls=[last])
+                return _sse([dict(id='test-1', model=candidate.model, choices=[dict(delta=delta)]), event])
+            delta['tool_calls'].append(last)
+        return _sse([event], done=incomplete != 'eof')
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    valid = incomplete in (None, 'four_fragments', 'five_across_events', 'valid_details')
+    for row in run.rows:
+        assert row['grounded'] == row['format_ok'] == valid
+        if incomplete in ('bad_arguments', 'invalid_first', 'invalid_last', 'duplicate_equal'):
+            assert row['correct'] and not row['args_ok'] and row['error'] is None
+        if incomplete in ('bad_prompt_details', 'bad_completion_details', 'five_fragments'):
+            assert row['error'] and (row['input_tokens'], row['output_tokens']) == (10, 7)
+    for groups in grounded_report(run).values():
+        for group in ('e', 'b'):
+            assert groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('invalid', [-0.01, float('nan'), float('inf'), True])
+def test_bad_prior_amount_cannot_lower_the_cross_run_total(tmp_path, invalid):
+    from eval.callsites.core import BudgetReached
+    path = tmp_path / 'ledger.json'
+    path.write_text(json.dumps(dict(spent={'dashscope-mt': {'translation.1:text': invalid}})))
+    with pytest.raises(BudgetReached, match='invalid prior charges'):
+        Ledger(1, path=str(path))
+
+
+@pytest.mark.parametrize('cap', ['run', 'total', 'both', 'room_remaining'])
+@pytest.mark.parametrize('output,branch,done', [(3, 0, True), (2049, 0, True), (3, 1, True), (3, 0, False)])
+def test_receipt_exceeding_reservation_is_charged_reported_and_stops(monkeypatch, tmp_path, cap, output, branch, done):
+    from decimal import Decimal
+    from cj_usage.translation_budget import translation_price
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    cost = translation_price(dict(service='translation.1', region='cn-beijing', model_id=candidate.model,
+                                  usage=dict(input_tokens=32768, output_tokens=output))) / 10_000_000
+    assert cost > reserved
+    sent = []
+
+    def stream(request, timeout):
+        sent.append(request)
+        meta = dict(id='mt-1', model=candidate.model)
+        first = dict(index=0, delta=dict(content='Peanut allergy.'))
+        last = dict(index=branch, delta=dict(content=' No peanut oil.'), finish_reason='stop')
+        return _sse([dict(meta, choices=[first]), dict(meta, choices=[last],
+                     usage=dict(prompt_tokens=32768, completion_tokens=output, total_tokens=32768 + output))], done=done)
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    path = tmp_path / 'ledger.json'
+    ledger = Ledger(reserved if cap in ('run', 'both') else 1, path=str(path),
+                    total_cap=reserved if cap in ('total', 'both') else 1)
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    recorded = []
+    stop = run.go(on_row=recorded.append)
+    assert 'exceeds reservation' in stop and len(sent) == 1
+    assert run.rows == recorded
+    row, = recorded
+    assert row['error'] == stop and not row['correct'] and not row['format_ok'] and not row['empty']
+    if output > 2048:
+        assert 'invalid token counts' in stop
+    if branch:
+        assert 'inconsistent answer choice index' in stop
+    if not done:
+        assert 'incomplete stream or finish reason' in stop
+    assert row['input_tokens'] == 32768 and row['output_tokens'] == output
+    assert row['reserved_cny'] == reserved and row['cost_cny'] == cost == ledger.spent == ledger.total()
+    assert json.loads(path.read_text())['spent'][candidate.supplier][adapter.name] == cost
+    assert daily.spent() == Decimal(str(cost))
+    summary = summarize(recorded)[candidate.name]
+    assert summary['errors'] == 1 and summary['calls'] == 1 and summary['call_accuracy'] == 0
+
+
+def test_exact_reservation_is_not_an_overrun():
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    payload = body(candidate, adapter.request(case))
+    reserved = worst_cost_cny(candidate, payload)
+    reply = Reply(text='Peanut allergy. No peanut oil.', input_tokens=len(json.dumps(payload).encode()),
+                  output_tokens=payload['max_tokens'], finish='stop', model=candidate.model)
+    ledger = Ledger(reserved, total_cap=reserved)
+    run = Run(adapter, [case], [candidate], FakeClient(lambda *_: reply), repeats=1, ledger=ledger)
+    assert run.go() is None and run.rows[0]['correct']
+    assert run.rows[0]['reserved_cny'] == run.rows[0]['cost_cny'] == reserved
+
+
+@pytest.mark.parametrize('index', [0, 1, False, '0', None, 'absent'])
+def test_streamed_tool_fragments_must_keep_one_answer_choice(monkeypatch, index):
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        text = json.dumps(args)
+        first = dict(index=0, id='call-1', function=dict(name=name, arguments=text[:4]))
+        last = dict(index=0, function=dict(arguments=text[4:]))
+        end = dict(delta=dict(tool_calls=[last]), finish_reason='tool_calls')
+        if index != 'absent':
+            end['index'] = index
+        meta = dict(id='response-1', model=candidate.model)
+        return _sse([dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[first]))]),
+                     dict(meta, choices=[end], usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))])
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    valid = type(index) is int and index == 0
+    for row in run.rows:
+        assert row['correct'] == row['grounded'] == row['format_ok'] == valid
+        if not valid:
+            assert row['error'] == 'inconsistent answer choice index'
+            assert row['cost_cny'] == row['reserved_cny']
+    for groups in grounded_report(run).values():
+        for group, count in [('e', 4), ('b', 2)]:
+            assert groups[group]['cases'] == count and groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('timeout', 'TimeoutError'), ('timeout_after_done', 'TimeoutError'),
+    ('reset', 'ConnectionResetError'), ('close', 'OSError'),
+    ('utf8', 'UnicodeDecodeError'), ('json', 'JSONDecodeError'),
+    ('extra', 'data after DONE'), ('duplicate', 'duplicate or premature usage'),
+    ('before_usage', 'ConnectionResetError'),
+])
+def test_stream_failure_preserves_already_validated_usage(monkeypatch, tmp_path, fault, reason):
+    from contextlib import contextmanager
+    from decimal import Decimal
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    assert reserved < 0.02 < 0.0229435
+    sent = []
+
+    def events():
+        meta = dict(id='mt-1', model=candidate.model)
+        answer = dict(index=0, delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+        yield from _sse([dict(meta, choices=[answer])], done=False)
+        if fault == 'before_usage':
+            raise ConnectionResetError
+        receipt = dict(meta, choices=[], usage=dict(prompt_tokens=32768, completion_tokens=3, total_tokens=32771))
+        yield from _sse([receipt], done=False)
+        if fault == 'timeout':
+            raise TimeoutError
+        if fault == 'reset':
+            raise ConnectionResetError
+        if fault == 'utf8':
+            yield b'data: \xff'
+        if fault == 'json':
+            yield b'data: {'
+        if fault == 'duplicate':
+            yield from _sse([dict(meta, choices=[], usage=dict(prompt_tokens=1, completion_tokens=1))], done=False)
+        yield b'data: [DONE]'
+        if fault == 'timeout_after_done':
+            raise TimeoutError
+        if fault == 'extra':
+            yield b'data: {}'
+
+    @contextmanager
+    def stream(request, timeout):
+        sent.append(candidate.name)
+        yield events()
+        if fault == 'close':
+            raise OSError
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    ledger_path, day_path = tmp_path / 'ledger.json', tmp_path / 'daily.json'
+    ledger = Ledger(0.02, path=str(ledger_path), total_cap=0.02)
+    daily = DashScopeDay(path=day_path)
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    path = tmp_path / 'calls.jsonl'
+    with path.open('w') as output:
+        stopped = run.go(on_row=lambda row: print(json.dumps(row), file=output, flush=True))
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert rows == run.rows
+    known = fault != 'before_usage'
+    assert len(rows) == len(sent) == (1 if known else 2)
+    for row in rows:
+        assert reason in row['error'] and not row['correct'] and not row['format_ok'] and not row['empty']
+        assert row['reserved_cny'] == reserved
+        assert row['cost_cny'] == (0.0229435 if known else reserved)
+        assert (row['input_tokens'], row['output_tokens']) == ((32768, 3) if known else (0, 0))
+    if known:
+        assert stopped == rows[0]['error'] and 'exceeds reservation' in stopped
+    else:
+        assert stopped is None
+    expected = 0.0229435 if known else round(2 * reserved, 7)
+    assert ledger.spent == ledger.total() == expected
+    ledger._lock.close()
+    reopened = Ledger(0.02, path=str(ledger_path), total_cap=0.02)
+    assert reopened.book[candidate.supplier][adapter.name] == reopened.total() == expected
+    today = DashScopeDay(path=day_path)
+    assert today.spent() == Decimal(str(expected))
+    if known:
+        retry = Run(adapter, [case], [candidate], HttpClient(), repeats=1, ledger=reopened, daily=today)
+        assert 'approved' in retry.go() and not retry.rows and len(sent) == 1
+    reopened._lock.close()
+
+
+@pytest.mark.parametrize('source', [8, 32768])
+@pytest.mark.parametrize('position', ['before', 'same', 'after'])
+@pytest.mark.parametrize('bad', [
+    dict(choices=[dict(delta=None)]),
+    dict(choices=[dict(delta=dict(content=False))]),
+    dict(choices=[dict(delta=dict(tool_calls=[dict(index=False)]))]),
+    dict(choices=[dict(delta=dict(tool_calls=[dict(index=0, function=[])]))]),
+    dict(choices=[None]),
+    dict(choices={}),
+    dict(system_fingerprint=3),
+    dict(system_fingerprint=[1]),
+    dict(error=None),
+    dict(error={'code': 'synthetic'}),
+    dict(error=False, choices=[dict(delta=None)]),
+])
+def test_bad_answer_never_discards_separately_priceable_usage(monkeypatch, tmp_path, source, position, bad):
+    from decimal import Decimal
+    from eval.callsites.translation_text import TranslationText
+    from eval.dashscope_budget import DashScopeDay
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    meta = dict(id='mt-1', model=candidate.model)
+    final = dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+    usage = dict(prompt_tokens=source, completion_tokens=3, total_tokens=source + 3)
+    malformed = dict(meta, **bad)
+    if position == 'same':
+        event = dict(malformed, usage=usage)
+        if isinstance(bad.get('choices'), list) and isinstance(bad['choices'][0], dict):
+            event['choices'] = [dict(bad['choices'][0], finish_reason='stop')]
+        events = [event]
+    else:
+        receipt = dict(meta, choices=[final], usage=usage)
+        events = [malformed, receipt] if position == 'before' else [receipt, malformed]
+    sent = []
+
+    def stream(request, timeout):
+        sent.append(1)
+        return _sse(events)
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    path = tmp_path / 'ledger.json'
+    ledger = Ledger(0.02, path=str(path), total_cap=0.02)
+    daily = DashScopeDay(path=tmp_path / 'day.json')
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=ledger, daily=daily)
+    recorded = []
+    stopped = run.go(on_row=recorded.append)
+    over = source == 32768
+    assert (stopped is not None) == over
+    assert len(sent) == len(recorded) == (1 if over else 2)
+    assert summarize(recorded)[candidate.name]['errors'] == len(sent)
+    for row in recorded:
+        assert not row['format_ok'] and not row['correct'] and row['error']
+        assert row['input_tokens'] == source and row['output_tokens'] == 3
+        assert row['cost_cny'] == (0.0229435 if over else reserved)
+    expected = 0.0229435 if over else round(2 * reserved, 7)
+    assert ledger.spent == json.loads(path.read_text())['spent'][candidate.supplier][adapter.name] == expected
+    assert DashScopeDay(path=daily.path).spent() == Decimal(str(expected))
+    ledger._lock.close()
+
+
+@pytest.mark.parametrize('identifier,delay,valid', [
+    ('suffix', None, True), (None, None, True), ('', None, True),
+    (False, None, False), (True, None, False), (0, None, False), (1, None, False),
+    ([], None, False), ({}, None, False), (['id'], None, False), ({'id': 1}, None, False),
+    ('suffix', 'eof', False), ('suffix', 'close', False), ('suffix', 'boundary', True),
+])
+def test_tool_identity_and_whole_call_deadline(monkeypatch, identifier, delay, valid):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    from eval.callsites import core
+    from eval.callsites.tool_choice import GROUNDED_CARDS, ToolChoice, grounded_report
+
+    adapter = ToolChoice()
+    cases = [case for case in adapter.cases() if case['id'] in GROUNDED_CARDS]
+    candidates = [parse_candidate(s + ':off:text') for s in ('dashscope', 'deepseek')]
+    order = iter((case, c) for case in cases for _ in range(3) for c in candidates)
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(core, 'time', SimpleNamespace(monotonic=lambda: clock.now))
+
+    @contextmanager
+    def stream(request, timeout):
+        case, candidate = next(order)
+        name = case['expect'][0]
+        args = (dict(start_date='2026-12-10', end_date='2026-12-10') if name == 'fact'
+                else dict(topic='passport_booking'))
+        text = json.dumps(args)
+        first = dict(index=0, id='prefix', function=dict(name=name, arguments=text[:4]))
+        last = dict(index=0, id=identifier, function=dict(arguments=text[4:]))
+        meta = dict(id='response-1', model=candidate.model)
+        events = [dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[first]))]),
+                  dict(meta, choices=[dict(index=0, delta=dict(tool_calls=[last]), finish_reason='tool_calls')],
+                       usage=dict(prompt_tokens=10, completion_tokens=7, total_tokens=17))]
+
+        def chunks():
+            yield from _sse(events)
+            if delay == 'eof':
+                clock.now += timeout + 1
+
+        yield chunks()
+        if delay in ('close', 'boundary'):
+            clock.now += timeout + (delay == 'close')
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setenv('CJ_DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, cases, candidates, HttpClient(), ledger=Ledger(10))
+    assert run.go() is None and len(run.rows) == 36
+    for row in run.rows:
+        assert row['format_ok'] == row['grounded'] == row['correct'] == valid
+        assert row['input_tokens'] == 10 and row['output_tokens'] == 7
+        if delay:
+            assert row['total_ms'] == (90000 if valid else 91000)
+        if not valid:
+            assert row['error'] == ('TimeoutError' if delay else 'invalid tool identity')
+    for groups in grounded_report(run).values():
+        for group, count in [('e', 4), ('b', 2)]:
+            assert groups[group]['cases'] == count and groups[group]['grounded'] == int(valid)
+            assert groups[group]['meets_90_percent'] is valid
+
+
+@pytest.mark.parametrize('ending', ['on_time', 'eof', 'close', 'late_usage', 'no_done'])
+@pytest.mark.parametrize('identity', ['valid', 'changed', 'wrong_model'])
+def test_terminal_usage_requires_matching_identity_even_on_timeout(monkeypatch, ending, identity):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    from eval.callsites import core
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(core, 'time', SimpleNamespace(monotonic=lambda: clock.now))
+
+    @contextmanager
+    def stream(request, timeout):
+        def chunks():
+            first = dict(index=0, delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')
+            yield from _sse([dict(id='mt-1', model=candidate.model, choices=[first])], done=False)
+            if ending == 'late_usage':
+                clock.now += timeout + 1
+            receipt = dict(id='mt-2' if identity == 'changed' else 'mt-1',
+                           model='other' if identity == 'wrong_model' else candidate.model,
+                           choices=[], usage=dict(prompt_tokens=32768, completion_tokens=3))
+            yield from _sse([receipt], done=ending != 'no_done')
+            if ending == 'eof':
+                clock.now += timeout + 1
+        yield chunks()
+        if ending == 'close':
+            clock.now += timeout + 1
+
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', stream)
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    stop = run.go()
+    known = identity == 'valid'
+    assert (stop is not None) == known and len(run.rows) == (1 if known else 2)
+    for row in run.rows:
+        assert not row['correct'] and not row['format_ok'] and row['error']
+        assert row['cost_cny'] == (0.0229435 if known else reserved)
+        if known and ending in ('eof', 'close', 'late_usage'):
+            assert 'TimeoutError' in row['error']
+
+
+@pytest.mark.parametrize('key', ['prompt_tokens_details', 'completion_tokens_details'])
+@pytest.mark.parametrize('detail', [False, True, 0, '', [], ['bad'], None, {}, {'cached_tokens': 1, 'reasoning_tokens': 2}])
+def test_usage_details_cannot_erase_an_overrun(monkeypatch, key, detail):
+    from eval.callsites.translation_text import TranslationText
+
+    candidate = parse_candidate('dashscope-mt:off:text')
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    event = dict(id='mt-1', model=candidate.model, usage=dict(prompt_tokens=32768, completion_tokens=3),
+                 choices=[dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')])
+    event['usage'][key] = detail
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: _sse([event]))
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    stop = run.go()
+    assert 'exceeds reservation' in stop
+    assert ('invalid token details' in stop) == (type(detail) is not dict)
+    row, = run.rows
+    assert not row['correct'] and row['cost_cny'] == 0.0229435
+    assert (row['input_tokens'], row['output_tokens']) == (32768, 3)
+
+
+@pytest.mark.parametrize('repeated,known', [
+    ('"id":"other",', False), ('"model":"other",', False), ('"usage":{},', False),
+    ('"choices":[],', True), ('"unrelated":{"field":0,"field":1},', True),
+])
+def test_duplicate_stream_keys_reject_answer_without_guessing_identity_or_amount(monkeypatch, repeated, known):
+    from io import BytesIO
+    from eval.callsites.translation_text import TranslationText
+
+    adapter = TranslationText()
+    case = adapter.cases()[0]
+    candidate = parse_candidate('dashscope-mt:off:text')
+    reserved = worst_cost_cny(candidate, body(candidate, adapter.request(case)))
+    event = dict(id='mt-1', model=candidate.model, usage=dict(prompt_tokens=32768, completion_tokens=3),
+                 choices=[dict(delta=dict(content='Peanut allergy. No peanut oil.'), finish_reason='stop')])
+    raw = ('data: {' + repeated + json.dumps(event)[1:] + '\n\ndata: [DONE]\n').encode()
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(HttpClient.opener, 'open', lambda *a, **k: BytesIO(raw))
+    run = Run(adapter, [case], [candidate], HttpClient(), repeats=2, ledger=Ledger(0.02, total_cap=0.02))
+    assert (run.go() is not None) == known
+    assert len(run.rows) == (1 if known else 2)
+    for row in run.rows:
+        assert row['error'] and not row['format_ok'] and not row['correct']
+        assert row['cost_cny'] == (0.0229435 if known else reserved)
