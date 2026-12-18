@@ -429,6 +429,13 @@ class Turn(unittest.TestCase):
         nothing = SimpleNamespace(messages=lambda text: [], snapshot=SimpleNamespace(items=()))
         self.assertFalse(memory_filtered(SimpleNamespace(memory_run=nothing), 'q', ()))
         self.assertTrue(memory_filtered(SimpleNamespace(memory_run=SimpleNamespace(messages=lambda text: [])), 'q', ()))
+        # A RUN that only fenced read nothing (a pool account with Memory off, an unreadable store): its empty snapshot
+        # proves nothing, and it is said to be 'not_granted' just as well (review P1, round 3).
+        for flag in ('epoch_only', 'memory_unavailable'):
+            fenced = SimpleNamespace(messages=lambda text: [], snapshot=SimpleNamespace(items=()), **{flag: True})
+            self.assertTrue(memory_filtered(SimpleNamespace(memory_run=fenced), 'q', ()), flag)
+        sound = SimpleNamespace(messages=lambda text: [], snapshot=SimpleNamespace(items=()), epoch_only=False, memory_unavailable=False)
+        self.assertFalse(memory_filtered(SimpleNamespace(memory_run=sound), 'q', ()))
 
     def test_the_card_needs_the_no_guarantee_switch_too(self):
         # Review P2-2 (总控 12-18): beside a text that may still vouch for a dish the card says two things at once.

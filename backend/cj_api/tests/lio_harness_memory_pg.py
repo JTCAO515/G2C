@@ -47,7 +47,7 @@ import run_worker
 QUESTION = 'First time in China, any tips?'
 ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
 PREFERENCE = 'Quiet travel pace, please.'
-TAGS = ('paused', 'erased', 'not-granted', 'unreadable', 'card-given', 'card-filtered', 'card-empty')
+TAGS = ('paused', 'erased', 'not-granted', 'unreadable', 'card-given', 'card-filtered', 'card-empty', 'card-ng-saved', 'card-ng-empty')
 SUBJECT = 'm4-synthetic-harness-memory-'
 
 
@@ -171,7 +171,28 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
             (effect,), = shown
             card, = json.loads(effect.split(':', 1)[1])['cards']
             assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh']
-    print('PASS allergy card only on Memory confirmed empty: not when given, not when the guard filtered it', flush=True)
+    # Not granted (总控 12-18): no card while an item is on file, a card when nothing is. Consent is only a record; what
+    # proves there is nothing is the RUN's snapshot.
+    for tag, text in (('card-ng-saved', 'I am allergic to peanuts.'), ('card-ng-empty', None)):
+        _, scope, headers, turn = account(tag, memory)
+        if text is not None:
+            save(headers, tag, text)
+        with patch.dict(os.environ, {ALLERGY_CARD: '1', 'CJ_LIO_ALLERGY_NO_GUARANTEE': '1', 'CJ_LIO_MEMORY_GUARD': 'on',
+                                     'CJ_LIO_MEMORY_STATUS': 'on'}), \
+                patch('cj_message.lio_plan_memory._consent_state', lambda worker, binding: False):
+            packet, note, run_id = turn('harness-' + tag, question)
+        with database.connect(scope) as db:
+            shown = db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND run_id=%s AND kind='effect_committed' "
+                               "AND value LIKE 'lio_show:%%'", (scope, run_id)).fetchall()
+        assert not packet and MEMORY_LINES['not_granted'] in note, (tag, note)
+        if text is None:
+            (effect,), = shown
+            card, = json.loads(effect.split(':', 1)[1])['cards']
+            assert card['kind'] == 'ask' and '虾蟹贝类' in card['zh']
+        else:
+            assert not shown, shown
+    print('PASS allergy card only on Memory confirmed empty: not when given, not when the guard filtered it; not granted '
+          'only when nothing is on file', flush=True)
 
     # Paused.
     item = 'harness-memory-paused'

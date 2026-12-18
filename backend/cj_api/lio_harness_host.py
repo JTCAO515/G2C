@@ -547,6 +547,10 @@ def memory_filtered(worker, text, given):
     captured = getattr(worker, 'memory_run', None)
     if captured is None:
         return False
+    # A RUN that only fenced (a sign-in pool account while its Memory is off, or a store that could not be read) read no
+    # item at all: its snapshot is empty whatever is on file, so nothing it says proves there is none.
+    if getattr(captured, 'epoch_only', False) or getattr(captured, 'memory_unavailable', False):
+        return True
     from cj_message.lio_plan_memory import _count
     try:
         kept = _count(given)
