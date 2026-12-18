@@ -500,7 +500,7 @@ struct LioShowCardsView: View {
         HStack(spacing: LioTheme.Spacing.sm) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(kind.title(language)).foregroundStyle(LioTheme.ink)
-                Text(kind.content(input).mainZH)
+                Text(kind.canShow(input) ? kind.content(input).mainZH : LioAllergyOfferCopy.pickOne(language))
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .lineLimit(1)
@@ -532,15 +532,25 @@ struct LioShowCardEditor: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                LioShowCardFace(content: kind.content(input), compact: true, identifierPrefix: "lio.show-card.preview")
-                    .padding(LioTheme.Spacing.md)
-                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                if kind.canShow(input) {
+                    LioShowCardFace(content: kind.content(input), compact: true, identifierPrefix: "lio.show-card.preview")
+                        .padding(LioTheme.Spacing.md)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                } else {
+                    // Only for the traveller, never on a card: an allergy card needs at least one choice.
+                    Text(LioAllergyOfferCopy.pickOne(language)).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        .padding(LioTheme.Spacing.md)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                        .accessibilityIdentifier("lio.show-card.pick-one")
+                }
                 Button {
                     showing = true
                 } label: {
                     Label(language.text("Show full screen", "全屏出示"), systemImage: "arrow.up.left.and.arrow.down.right")
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
+                .disabled(!kind.canShow(input))
                 .accessibilityIdentifier("lio.show-card.show")
                 ForEach(kind.fields, id: \.self) { field in
                     fieldView(field)
@@ -563,7 +573,9 @@ struct LioShowCardEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
         .fullScreenCover(isPresented: $showing) {
-            LioShowCardSheet(language: language, content: kind.content(input), title: kind.title(language))
+            if kind.canShow(input) {
+                LioShowCardSheet(language: language, content: kind.content(input), title: kind.title(language))
+            }
         }
         .fullScreenCover(isPresented: $showsMedicalCard) {
             if let medicalCard {

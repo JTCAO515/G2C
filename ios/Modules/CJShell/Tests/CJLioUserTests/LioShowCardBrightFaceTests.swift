@@ -15,12 +15,22 @@ struct LioShowCardBrightFaceTests {
 
     @Test func noCardOpensTheMainSentenceWithAGreetingUnderAGreeting() {
         for kind in LioShowCardKind.allCases {
-            for input in [LioShowCardInput(), LioShowCardInput(hotel: .init(nameZH: "北京王府井希尔顿酒店", addressZH: "北京市东城区王府井东街8号"), nights: 2)] {
+            for input in [LioShowCardInput(), LioShowCardInput(hotel: .init(nameZH: "北京王府井希尔顿酒店", addressZH: "北京市东城区王府井东街8号"), nights: 2)]
+            where kind.canShow(input) {
                 let face = kind.content(input).brightFace
                 #expect(!face.main.isEmpty, "\(kind)")
                 #expect(!((face.greeting ?? "").hasPrefix("您好") && face.main.hasPrefix("您好")), "\(kind)")
             }
         }
+    }
+
+    /// The allergy card with something chosen opens with JT's sentence and no greeting under a greeting.
+    @Test func theAllergyCardWithAChoiceHasAMainSentence() {
+        var input = LioShowCardInput()
+        input.foodAllergies = [.peanut]
+        let face = LioShowCardKind.foodAllergy.content(input).brightFace
+        #expect(!face.main.isEmpty && face.main.hasPrefix("我们这桌有人对花生过敏。"))
+        #expect(!((face.greeting ?? "").hasPrefix("您好") && face.main.hasPrefix("您好")))
     }
 
     @Test func generalCardsKeepTheirGreetingAndDriverCardsAreUntouched() {

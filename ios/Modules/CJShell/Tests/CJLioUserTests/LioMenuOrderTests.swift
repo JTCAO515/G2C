@@ -38,7 +38,8 @@ struct LioDietaryNeedTests {
             #expect(need.staffSentenceZH.hasSuffix("。"))
             #expect(!need.staffSentenceEN.isEmpty)
         }
-        #expect(LioDietaryNeed.peanut.staffSentenceZH == "我对花生过敏，请不要放，包括调料和高汤。")
+        #expect(LioDietaryNeed.peanut.staffSentenceZH == "我们这桌有人对花生过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
+        #expect(LioDietaryNeed.peanut.staffSentenceEN == "Someone at our table is allergic to Peanuts. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us.")
         #expect(LioDietaryNeed.peanut.text(.english) == "Peanut allergy")
         #expect(LioDietaryNeed.noSpicy.staffSentenceZH == "请不要放辣椒。")
     }
@@ -151,9 +152,9 @@ struct LioMenuOrderCardTests {
         let content = order.card(in: reading).showCard
         #expect(content.leadZH == "您好，我想点这些菜：")
         #expect(content.mainZH == "宫保鸡丁 × 1\n蛋炒饭 × 2")
-        #expect(content.detailsZH == ["我对花生过敏，请不要放，包括调料和高汤。", "谢谢！"])
+        #expect(content.detailsZH == ["我们这桌有人对花生过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。", "谢谢！"])
         #expect(content.english == ["Hello, I'd like to order:", "Kung Pao Chicken × 1", "Egg Fried Rice × 2",
-                                    "I'm allergic to peanut. Please leave it out, including sauces and broth."])
+                                    "Someone at our table is allergic to Peanuts. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."])
         #expect(content.noteZH == nil && content.noteEN == nil)
     }
 
@@ -196,7 +197,7 @@ struct LioMenuOrderCardTests {
 
     @Test func suggestedNotesFollowNeeds() {
         #expect(LioMenuNote.suggested(for: [.noSpicy, .peanut]) == [.need(.noSpicy), .need(.peanut)])
-        #expect(LioMenuNote.need(.peanut).chinese == "我对花生过敏，请不要放，包括调料和高汤。")
+        #expect(LioMenuNote.need(.peanut).chinese == "我们这桌有人对花生过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
         #expect(Set(LioMenuNote.common.map(\.id)).count == LioMenuNote.common.count)
     }
 }

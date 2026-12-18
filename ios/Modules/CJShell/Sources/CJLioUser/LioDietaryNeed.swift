@@ -38,6 +38,9 @@ enum LioDietaryNeed: String, Sendable, CaseIterable, Hashable {
         }
     }
 
+    /// The allergy as the show-card list names it (the two lists name the same nine allergens); nil for a preference.
+    var foodAllergen: LioFoodAllergen? { LioFoodAllergen.allCases.first { $0.dietaryNeed == self } }
+
     /// The allergen named in a "may contain" warning; the need's own name for preferences.
     func allergen(_ language: LioLanguage) -> String {
         switch self {
@@ -65,7 +68,9 @@ enum LioDietaryNeed: String, Sendable, CaseIterable, Hashable {
         case .noBeef: "我不吃牛肉。"
         case .noAlcohol: "请不要放酒。"
         case .noCoriander: "请不要放香菜。"
-        default: "我对\(allergen(.chinese))过敏，请不要放，包括调料和高汤。"
+        // JT's sentence for an allergy (2026-12-16), the same one the allergy card shows; the name is the show-card
+        // list's own (`LioFoodAllergen`), examples in brackets included.
+        default: foodAllergen.flatMap { LioAllergyStaffCard.chinese([$0]) } ?? ""
         }
     }
 
@@ -79,7 +84,7 @@ enum LioDietaryNeed: String, Sendable, CaseIterable, Hashable {
         case .noBeef: "I don't eat beef."
         case .noAlcohol: "No alcohol in the food, please."
         case .noCoriander: "No coriander, please."
-        default: "I'm allergic to \(allergen(.english)). Please leave it out, including sauces and broth."
+        default: foodAllergen.flatMap { LioAllergyStaffCard.english([$0]) } ?? ""
         }
     }
 }
