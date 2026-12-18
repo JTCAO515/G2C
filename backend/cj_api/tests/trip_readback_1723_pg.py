@@ -4,8 +4,8 @@ A standard account saves a three-day Beijing trip through the save path (TripSav
 keeps one more place as a wish, and then swaps a day-3 sight for that wish through edit_trip (#2644). Read back through
 the server's own surfaces:
 - home: GET /v1/journey (what the App's home and schedule read) holds all three days, the swap on day 3;
-- roadbook: the ROADBOOK.1 request the App builds from that read (sights, meals, free time; never hotels or travel)
-  names the swapped-in place and not the one it replaced, and enrichment fills every place (fake Gaode and model:
+- roadbook: the ROADBOOK.1 request the App builds from that read (every stop of the server trip; hotels are not
+  stops) names the swapped-in place and not the one it replaced, and enrichment fills every place (fake Gaode and model:
   no network, no paid call; this shows the saved data is enough to build and enrich it, not the content's quality);
 - ride: every matched place carries what the App's ride page needs (Chinese name and a GCJ-02 coordinate, or an
   address); a place that is not matched carries none of them, so the App offers no ride to it.
@@ -41,6 +41,7 @@ from cj_auth.jwt_adapter import JWTConfiguration, PyJWTVerifier, StaticPublicKey
 from cj_trip.confirmation import ConfirmationSigner  # noqa: E402
 from cj_trip.domain import packed  # noqa: E402
 from cj_trip.journey_ops import JourneyOps  # noqa: E402
+from cj_trip.journey_tool import _REASONS  # noqa: E402
 from cj_trip.journey_places import observed_place_verifier, place_from_record  # noqa: E402
 from cj_place.gaode import Config, Response  # noqa: E402
 from cj_place.gaode_v2 import POIDetail, parse, prepare  # noqa: E402
@@ -49,8 +50,6 @@ from cj_usage.roadbook_budget import BEIJING, RoadbookBudget, RoadbookPlaceBudge
 
 SUBJECT = 'm4-synthetic-demo-readback1723'
 KEY = b'synthetic-trip-save-pg-test-key-00001'
-# The App asks the roadbook for these kinds only (LioRoadbook.placesToFillIn); hotels and travel are skipped.
-ROADBOOK_KINDS = ('sight', 'meal', 'free_time')
 
 
 NOW = datetime(2026, 12, 18, tzinfo=timezone.utc)
@@ -146,16 +145,25 @@ def exercise(directory, conninfo):
     base.app_accept(keep, wish)
     print('PASS a three-day Beijing trip and one wish are saved through the save path, accepted in the App', flush=True)
 
-    # Negative: a place whose record does not match (an edited address) or that this run never observed is refused.
+    # Negative: a place whose record does not match (an edited address) or that this run never observed is refused
+    # for its place, and the same wish with a place this run did observe is proposed (the control).
+    def add(number, place):
+        asked = step(number, '这个也加上')
+        action = write_action(asked.request, 'trip_save', '', 'trip:wishes',
+                              dict(ops=[dict(op='wish_add', text='合成地点', place=place)]))
+        return asked, action, perform(asked, action)
+
     for number, place in ((4, dict(place_from_record(LAMA), address='合成的别处1号')), (5, place_from_record(UNSEEN))):
-        forged = step(number, '这个也加上')
-        refused = write_action(forged.request, 'trip_save', '', 'trip:wishes',
-                               dict(ops=[dict(op='wish_add', text='合成地点', place=place)]))
-        assert perform(forged, refused).state != 'proposed'
-    held = forged.journey.store.read_snapshot()
-    assert len(held.wishes) == 1 and held.wishes[0].place == place_from_record(LAMA), len(held.wishes)
-    print('PASS a place with an edited address or one this run never observed is refused and never becomes matched',
-          flush=True)
+        _, _, refused = add(number, place)
+        assert refused.state == 'failed' and refused.reason == _REASONS['place'], refused.state
+    control, action, made = add(6, place_from_record(SUMMER))
+    assert made.state == 'proposed', made.state
+    base.app_accept(control, action)
+    held = control.journey.store.read_snapshot()
+    observed = [place_from_record(LAMA), place_from_record(SUMMER)]
+    assert sorted(map(packed, (wish.place for wish in held.wishes))) == sorted(map(packed, observed)), len(held.wishes)
+    print('PASS a place with an edited address or one this run never observed is refused for its place and never '
+          'becomes matched; the same wish with an observed place is proposed and saved', flush=True)
 
     # edit_trip: day 3's sight becomes the wish's place, which the journey already holds.
     swap = step(3, '第三天把天坛换成雍和宫')
@@ -191,16 +199,22 @@ def exercise(directory, conninfo):
     print(f'PASS home: /v1/journey reads {len(by_day)} days with {[len(by_day[d]) for d in (1, 2, 3)]} items; '
           'day 3 holds the swapped-in place, the replaced one is gone', flush=True)
 
-    # The App's rule, copied here (it may drift from the App): LioRoadbook.placesToFillIn() and
-    # LioRoadbookDetail.encode in ios/Modules/CJShell/Sources/CJLioUser/LioRoadbookDetail.swift ask for sights, meals,
-    # free time and unspecified stops (never hotels or travel), with the stop id, the place's Chinese name, its
-    # English name when it differs, the city and no POI id. RoadbookRequest below is the server's own ROADBOOK.1
-    # schema (contracts/api/ROADBOOK.1.md): the request must pass it before enrich runs.
-    asked = [dict(id=item['id'], name_zh=item['place']['name_zh'] if item.get('place') else item['text'],
-                  name_en=(item['place'] or {}).get('name_en') or None, city='北京', poi_id=None)
-             for item in items if item['kind'] in ROADBOOK_KINDS]
+    # The App's rule, copied here (it may drift from the App). A server trip reaches the roadbook through
+    # LioItinerary.Stop.serverStop in ios/Modules/CJShell/Sources/CJLioUser/LioServerTripPlans.swift (every stop is
+    # .unspecified; its Chinese name is the item text; its English name is the matched place's, else the text) and
+    # LioItinerary.swift (Stop.name = item.text), then LioRoadbook.placesToFillIn() and LioRoadbookDetail.encode in
+    # LioRoadbookDetail.swift (sights, meals, free time and unspecified stops; English name dropped when it equals
+    # the Chinese one; no POI id). Hotels are lodging, not stops. RoadbookRequest below is the server's own
+    # ROADBOOK.1 schema (contracts/api/ROADBOOK.1.md): the request must pass it before enrich runs.
+    def english(item):
+        place = item.get('place') or {}
+        return place.get('name_en') if place.get('state') == 'matched' else item['text']
+
+    asked = [dict(id=item['id'], name_zh=item['text'],
+                  name_en=None if english(item) == item['text'] else english(item), city='北京', poi_id=None)
+             for item in items]
     names = [place['name_zh'] for place in asked]
-    assert len(asked) == 5 and LAMA['payload']['name_zh'] in names and TEMPLE['payload']['name_zh'] not in names
+    assert len(asked) == 5 and '雍和宫' in names and '天坛' not in names, len(asked)
     # A synthetic ledger on deploy/tests/test_lio_roadbook.py's fixed clock, inside the M4 authorization window.
     ledger = AuthorizationBudget(directory / 'budget', clock=lambda: datetime(2026, 11, 26, 10, tzinfo=BEIJING))
     service = RoadbookService(Gaode(), Flash(), RoadbookBudget(ledger), RoadbookPlaceBudget(ledger), MemoryRoadbookCache())
