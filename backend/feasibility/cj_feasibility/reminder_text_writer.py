@@ -18,6 +18,8 @@ A text that does not parse, or fails `reminder_text.check`, is never shown: `ren
 import json
 import re
 
+from cj_strict_json import reject_duplicates
+
 from . import reminder_advice
 from . import reminder_text as rt
 
@@ -60,7 +62,7 @@ def request(record, language, *, name=None):
 def parse(output):
     """The advice text from the model's output, or None when it is not exactly the object asked for."""
     try:
-        value = json.loads(output)
+        value = json.loads(output, object_pairs_hook=reject_duplicates(ValueError, 'duplicate advice field'))
     except (TypeError, ValueError, RecursionError):
         return None
     if type(value) is not dict or set(value) != {'advice'} or type(value['advice']) is not str:

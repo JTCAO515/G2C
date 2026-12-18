@@ -240,18 +240,23 @@ def rollback_tables(target):
     return tables
 
 
-def _retained_column(table, column, *, missing=False):
+def _retained_rows(name, table, condition):
     """Fixed migration predicates only. A filtered or stale view cannot prove a safe rollback."""
-    predicate = 'IS NULL' if missing else 'IS NOT NULL'
-    return (f'{table}[{column}]',
-            f"SELECT count(*) FROM public.{table} WHERE {column} {predicate}"
+    return (name,
+            f"SELECT count(*) FROM public.{table} WHERE {condition}"
             f" HAVING NOT row_security_active('public.{table}')"
             " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
+
+
+def _retained_column(table, column, *, missing=False):
+    predicate = 'IS NULL' if missing else 'IS NOT NULL'
+    return _retained_rows(f'{table}[{column}]', table, f'{column} {predicate}')
 
 
 # Rows a down keeps refusing that live in tables it does not drop: the same conditions as the down's own guard, read
 # first so the runbook stops before anything runs. 0071 (#3278) refuses new-format memory rows and card origins; its
 # dropped tables (including cj_memory_erasure_pre0071, the copy of the manifests at up time) are counted as usual.
+# 0073 drops no table: its down refuses a proposal whose message scope has the '/' that 0073 added to the pattern.
 ROLLBACK_RETAINED={
     71:(('cj_memory_item[new format]',
          "SELECT count(*) FROM public.cj_memory_item WHERE command_schema IS NOT NULL"
@@ -259,6 +264,7 @@ ROLLBACK_RETAINED={
          " OR reviewed_at IS NOT NULL OR state_changed_at IS NOT NULL OR superseded_by_sha256 IS NOT NULL"),
         ('cj_memory_history_origin[card]',
          "SELECT count(*) FROM public.cj_memory_history_origin WHERE origin_kind<>'job'")),
+    73:(_retained_rows('cj_trip_ops_proposal[message_scope /]', 'cj_trip_ops_proposal', "strpos(message_scope,'/')>0"),),
     74:(_retained_column('cj_message_receipt', 'lio_muted_reminder_kinds'),),
     75:(_retained_column('cj_traveler_profile', 'avatar_id'),
         _retained_column('cj_traveler_profile', 'updated_at', missing=True)),
@@ -594,7 +600,7 @@ if __name__=='__main__':
             for version,tables in counts.items():
                 retained=[name for name,_ in ROLLBACK_RETAINED.get(version,())]
                 dropped=len(tables)-len(retained)
-                print(f'PASS {dropped} table(s) dropped by migration {version} hold no rows (columns are its down guard)'
+                print(f'PASS {dropped} table(s) dropped by migration {version} hold no rows (other columns: its down guard)'
                       +(f'; no row its down refuses in {", ".join(retained)}' if retained else ''))
         elif single is not None and single[0]=='resume-schema':
             resume_schema(control,Path('/backups'),target=single[1])
