@@ -48,7 +48,7 @@ struct LioRideMap: View {
     }
 }
 
-/// Isolated candidate. Never requested by the normal app or the synthetic test provider.
+/// Driving route from Apple Maps. Only built when the Ride switch is on; the synthetic test provider never calls it.
 @MainActor
 enum LioRideMapKit {
     static func provider(_ relay: LioTaxiRelayClient) -> LioRideDirections {

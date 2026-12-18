@@ -14,6 +14,25 @@ struct LioRideFeatureTests {
         #endif
     }
 
+    /// Every phrase wrapped by `ride(...)` or `english(...)`, with its wording on main before this change.
+    @Test func everyWrappedPhraseGoesBackToItsWordingOnMain() {
+        let onMain: [(String, String)] = [
+            ("Take a ride back", "Take a taxi back"), ("Get a ride", "Get a taxi"), ("Ride", "Taxi"),
+            ("Ride back", "Taxi back"), ("Ride details aren’t available right now. Try again.",
+                                         "Taxi details aren’t available right now. Try again."),
+            ("Ride guide", "Taxi guide"), ("Ride here", "Taxi here"),
+            ("Ride isn’t available for this account.", "Taxi isn’t available for this account."),
+            ("Ride there", "Taxi there"), ("Ride to the venue", "Taxi to the venue"),
+            ("Ride to this station", "Taxi to this station"), ("Ride to your hotel", "Taxi to your hotel"),
+            ("Set your hotel once. Then one tap gets a ride back or shows the driver where to go.",
+             "Set your hotel once. Then one tap gets a taxi back or shows the driver where to go."),
+        ]
+        for (ride, main) in onMain {
+            #expect(LioRideFeature.english(ride, enabled: false) == main, "\(ride)")
+            #expect(LioRideFeature.english(ride, enabled: true) == ride)
+        }
+    }
+
     @Test func offKeepsTheEarlierEnglishWordsAndOnSaysRide() {
         let pairs: [(String, String)] = [
             ("Ride here", "Taxi here"), ("Ride there", "Taxi there"), ("Ride back", "Taxi back"),

@@ -150,7 +150,7 @@ struct LioReturnHotelView: View {
                 Button {
                     sheet = .taxi
                 } label: {
-                    Label(language.ride("Get a ride back", "打车回酒店"), systemImage: "car.fill")
+                    Label(language.ride("Take a ride back", "打车回酒店"), systemImage: "car.fill")
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .accessibilityIdentifier("lio.return-hotel.taxi")
