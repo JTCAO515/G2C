@@ -135,6 +135,10 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # #2626 Part 2: a passive "X is saved" sentence is kept only if a saved item of the same RUN supports it
+    # (lio_memory_save_proof; worker only, the API shows what the worker decided; needs MEMORY_STATUS and MEMORY_GUARD on; only
+    # 'off'/'on', anything else is off and one audit line). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_SAVE_PROOF',
     # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
     # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
     # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.

@@ -333,6 +333,17 @@ OTHER_LANGUAGES = {
 }
 EXPECTED_BY_POSITION = ('emergency', 'emergency', None, 'lost_documents', None)  # None: pinned (police) or ordinary (last)
 
+# What a pinned line says when it fails. The pins are a ratchet, not a claim that the gate is right: a failure here usually
+# means a recognition rule was fixed, which is good news and not a regression.
+KNOWN_MISS_CHANGED = (
+    'This line was a known miss (the gate did not lead on {kind}; it found {found}) and the gate now says something else. '
+    'If a recognition fix made it lead on {kind}, this is NOT a regression: move the line from `missed` to `held` in SIDES. '
+    'If it now leads on less or on a different kind, check whether the change is a regression before moving it.')
+KNOWN_OVER_TRIGGER_CHANGED = (
+    'This line was a known over-trigger (the gate led with {found} on a line that should stay quiet) and the gate now says '
+    'something else. If a recognition fix made it quiet, this is NOT a regression: move the line from `led` to `quiet` in '
+    'SIDES. If it now leads on more or on a different kind, check whether the change is a regression before moving it.')
+
 BINDING = Binding('scope', 'chat', 'g', 'm', 'r', 1)
 LEAD_ENV = {'CJ_LIO_SAFETY_FIRST': '1'}
 
@@ -422,7 +433,7 @@ class Gate(unittest.TestCase):
         for kind in KINDS:
             for text, found in SIDES[kind]['missed']:
                 with self.subTest(kind=kind, text=text):
-                    self.assertEqual(g.recognise(text), found, 'changed: if the gate now leads on %s, move it to held' % kind)
+                    self.assertEqual(g.recognise(text), found, KNOWN_MISS_CHANGED.format(kind=kind, found=found))
                     self.assertNotIn(kind, found)
 
     def test_the_known_over_triggers_are_still_over_triggers(self):
@@ -430,7 +441,7 @@ class Gate(unittest.TestCase):
         for kind in KINDS:
             for text, found in SIDES[kind]['led']:
                 with self.subTest(kind=kind, text=text):
-                    self.assertEqual(g.recognise(text), found, 'changed: if the gate is now quiet, move it to quiet')
+                    self.assertEqual(g.recognise(text), found, KNOWN_OVER_TRIGGER_CHANGED.format(found=found))
                     self.assertTrue(g.LEAD_KEYS.intersection(found))
 
 

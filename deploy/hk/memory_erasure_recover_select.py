@@ -14,16 +14,18 @@ rows under the cleanup login's RLS) -- these never reach a terminal: B prints on
   per memory operation
               blocked; step states by target; result rows by target; 'candidate' = blocked, or a step not
               'confirmed', or fewer than 8 steps (plan 2.2); 'complete' = 8 steps all confirmed
-  per candidate with a plan and a manifest (what the five item targets would delete, counted only)
+  per candidate with a plan and a manifest (what the five item targets would write, counted only)
               memory-derived: cj_memory_history_candidate_action / _origin / _job rows the hook deletes;
               business/memory-management-actions: cj_memory_management_action rows;
               business/trip-authoritative: cj_trip_scoped_result rows, proposals not accepted, and the rows of the
               nine child tables of those proposals (the whole derived Trip scope, as the traveller confirmed);
               business/memory-authoritative: cj_memory_operation, cj_memory_item, cj_memory_source and
-              cj_memory_erasure_manifest rows; business/cleanup-metadata: the plan_bytes row and the 8 step rows
+              cj_memory_erasure_manifest rows; from 0071 also item spans removed and deletion records completed;
+              business/cleanup-metadata: the plan_bytes row and the 8 step rows
   events      per candidate scope, effect_committed run events starting 'lio_memory_given:' / 'lio_context_given:'
               (information only: item erasure keeps them by design, see the registry's retention_details)
 """
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -70,6 +72,9 @@ COUNT_OPERATION = "SELECT count(*) FROM cj_memory_operation WHERE scope=%s AND i
 COUNT_ITEM = "SELECT count(*) FROM cj_memory_item WHERE scope=%s AND item_id=%s"
 COUNT_SOURCE = "SELECT count(*) FROM cj_memory_source WHERE scope=%s AND source_id=ANY(%s)"
 COUNT_MANIFEST = "SELECT count(*) FROM cj_memory_erasure_manifest WHERE scope=%s AND operation_id=%s"
+HAS_SPANS = "SELECT to_regclass('cj_memory_item_span') IS NOT NULL"
+COUNT_SPANS = "SELECT count(*) FROM cj_memory_item_span WHERE scope=%s AND item_id=%s"
+COUNT_COMPLETION = "SELECT count(*) FROM cj_memory_deletion_record WHERE scope=%s AND operation_id=%s AND item_sha256=%s"
 EVENTS = """
 SELECT count(*) FILTER (WHERE value LIKE 'lio\\_memory\\_given:%%'), count(*) FILTER (WHERE value LIKE 'lio\\_context\\_given:%%')
 FROM cj_run_event WHERE scope=%s AND kind='effect_committed'
@@ -89,7 +94,7 @@ def _one(db, sql, args):
 
 
 def _counts(db, plan, operation_id):
-    """Rows the five item hooks would delete for one operation (None when there is no plan or manifest)."""
+    """Rows the five item hooks would affect for one operation (None when there is no plan or manifest)."""
     if plan is None:
         return None
     try:
@@ -126,6 +131,12 @@ def _counts(db, plan, operation_id):
             cj_memory_erasure_manifest=_one(db, COUNT_MANIFEST, (scope, operation_id))),
         'business/cleanup-metadata': dict(plan_bytes=1, step_request_bytes=len(ORDER)),
     }
+    # Match finish_deletion's schema boundary and predicates. Only the hook decides whether zero rows are allowed.
+    if _one(db, HAS_SPANS, ()):
+        authority = counts['business/memory-authoritative']
+        authority['cj_memory_item_span'] = _one(db, COUNT_SPANS, (scope, item))
+        authority['cj_memory_deletion_record:complete'] = _one(
+            db, COUNT_COMPLETION, (scope, operation_id, sha256(item.encode('utf-8')).hexdigest()))
     given, context = db.execute(EVENTS, (scope,)).fetchone()
     return counts, dict(lio_memory_given=given, lio_context_given=context)
 
