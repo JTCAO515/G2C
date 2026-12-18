@@ -88,6 +88,34 @@ def main(config, conninfo):
             assert identifier not in text
     print('PASS a handle that is not on the trip proposes nothing, and no identifier reaches the model')
 
+    # A late edit shown for this journey cannot land on the traveler's next one, and cannot bring a journey back after
+    # the next one ends. The old status line is not read against the new journey either.
+    store = journeys.store
+    first = store.read_snapshot().journey.journey_id
+    other = store.start_new('app-edit-start-new')
+    assert other.journey_id != first
+    made = journeys.apply(dict(client_action_id='app-edit-elsewhere', journey_id=other.journey_id, trip_id=None,
+                               expected_version=0, ops=[dict(create, title='新行程')]))
+    assert made.state == 'saved', made
+    before = store.read_snapshot()
+    late = replace(request, run_id='run-5', message_id='message-5', text='加个想去')
+    _, moved = edit(late, [dict(op='wish_add', text='旧行程的愿望')])
+    after = store.read_snapshot()
+    assert not moved.ok and moved.content != trip.PROPOSED, moved
+    assert after.journey.journey_id == other.journey_id and after.trip.content == before.trip.content
+    assert not after.wishes and not after.proposals, after
+    assert one("SELECT count(*) FROM cj_trip_ops_proposal WHERE run_id='run-5'") == [(0,)]
+    assert read(owner, ('run-2',)) == (), read(owner, ('run-2',))
+    print('PASS an edit shown for an earlier journey proposes nothing on the next one and its status is not carried over')
+
+    store.end(other.journey_id, 'user_ended', 'app-edit-end')
+    later = replace(request, run_id='run-6', message_id='message-6', text='再加个想去')
+    _, ended = edit(later, [dict(op='wish_add', text='晚到的愿望')])
+    assert not ended.ok and ended.content != trip.PROPOSED, ended
+    assert store.read_snapshot() is None
+    assert one("SELECT count(*) FROM cj_trip_ops_proposal WHERE run_id='run-6'") == [(0,)]
+    print('PASS a late edit after the traveler ended the journey does not open another one')
+
 
 if __name__ == '__main__':
     path = Path(os.environ['CJ_E2E_CONNINFO'])

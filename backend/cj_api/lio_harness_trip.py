@@ -15,7 +15,7 @@ from .lio_harness.data import ToolResult, TripFile, WriteStatus, write_action
 from .lio_harness.history import _AUXILIARIES
 from .lio_harness.ports import perform
 from .lio_harness.switch import safety_profile_enabled, trip_edit_enabled, trip_ensure_enabled, trip_read_enabled
-from .lio_harness.trip_edit import ACCEPTED, NOT_SAVED, PROPOSED, UNAVAILABLE, UNKNOWN
+from .lio_harness.trip_edit import ACCEPTED, EDIT_TARGET, NOT_SAVED, PROPOSED, UNAVAILABLE, UNKNOWN
 from .lio_planning_grounding import EARLIER_DURATION, NEGATED, NUMBER, OPEN_PLAN, PLAN_REQUEST, planning_withdrawn
 from .lio_positive_trip import known_city_term, known_destination, supports
 
@@ -502,7 +502,6 @@ def first_journey(database, scope, intent, *, enabled=trip_ensure_enabled, ops=_
 # ---------------------------------------------------------------- edit_trip (CJ_LIO_HARNESS_TRIP_EDIT)
 
 # One proposal per traveler message: the write key is account, message, kind and this target.
-EDIT_TARGET = 'trip:edit'
 _LABEL = '行程修改建议'
 NOT_AN_EDIT = ('The arguments of this call were not {"ops": [...]}, so nothing was proposed. Send the call again with one '
                'JSON object holding only ops.')
@@ -558,7 +557,9 @@ def write_reader(database, *, enabled=trip_edit_enabled, ops=_ops):
             journeys = ops(database, scope)
             with journeys.repository.transaction() as cur:
                 cur.execute("SELECT status,status='pending' AND expires_at>clock_timestamp() FROM cj_trip_ops_proposal "
-                            'WHERE scope=%s AND message_scope=%s AND run_id=ANY(%s) ORDER BY created_at DESC,proposal_id LIMIT 8',
+                            'WHERE scope=%s AND message_scope=%s AND run_id=ANY(%s) '
+                            "AND (scope,journey_id) IN (SELECT scope,journey_id FROM cj_journey WHERE state='active') "
+                            'ORDER BY created_at DESC,proposal_id LIMIT 8',
                             (journeys.scope, scope, list(run_ids)))
                 rows = cur.fetchall()
         except Exception as error:
