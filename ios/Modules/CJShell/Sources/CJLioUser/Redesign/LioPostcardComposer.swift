@@ -60,7 +60,11 @@ struct PostcardForm: View {
                     .accessibilityIdentifier("lio.invite.preview")
             }
             Text(language.text("Stamp", "邮票")).font(.headline)
-            stampRow(width: typeSize.isAccessibilitySize ? 240 : 112)
+            if typeSize.isAccessibilitySize {
+                stampList
+            } else {
+                stampRow(width: 112)
+            }
             Picker(language.text("Message", "文字模板"), selection: draft.message) {
                 ForEach(PostcardMessage.allCases, id: \.self) { message in
                     Text(message.lines(language).0).tag(message)
@@ -110,6 +114,47 @@ struct PostcardForm: View {
         .autocorrectionDisabled()
     }
 
+    /// Large text: one stamp per line. A fixed-size thumbnail on the left, both names on the right, free to wrap.
+    private var stampList: some View {
+        LazyVStack(spacing: 8) {
+            ForEach(PostcardStamp.allCases) { key in
+                let selected = key == session.draft.stamp
+                Button {
+                    focused = nil
+                    draft.stamp.wrappedValue = key
+                } label: {
+                    HStack(spacing: 12) {
+                        if let image = art.image(for: key) {
+                            Image(decorative: image, scale: 1).resizable().scaledToFit()
+                                .frame(width: 96, height: 62)
+                        } else {
+                            Image(systemName: "exclamationmark.triangle").frame(width: 96, height: 62)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(key.name(language)).font(.body)
+                            Text(key.label(language)).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(8)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .background(.quaternary, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .overlay {
+                        if selected {
+                            RoundedRectangle(cornerRadius: LioTheme.Radius.small).strokeBorder(.tint, lineWidth: 2)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(key.name(language))
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier("lio.invite.stamp." + key.id)
+            }
+        }
+    }
+
     /// Lio and every Metro city, side by side. Swipe along the row; each stamp is made when it first shows.
     private func stampRow(width: CGFloat) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -126,10 +171,7 @@ struct PostcardForm: View {
                             } else {
                                 Image(systemName: "exclamationmark.triangle")
                             }
-                            Text(key.name(language)).font(.caption)
-                                .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: typeSize.isAccessibilitySize)
+                            Text(key.name(language)).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
                         }
                         .padding(5)
                         .frame(width: width, alignment: .center)
