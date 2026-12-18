@@ -33,7 +33,13 @@ SOURCE_HOSTS=frozenset({'english.www.gov.cn','www.beijing.gov.cn','www.chengdu.g
 # Pages outside SOURCE_HOSTS, each approved for one entry only: no host, path or entry expansion.
 # #3319 (2026-12-17): the museum's own no-reservation notice, decided under JT's 12-15 delegation; see SOURCES.md.
 SOURCE_PAGES=frozenset({('visitor.chongqing.three-gorges-passport',
-    'https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html')})
+    'https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html'),
+    # #2740 (2026-12-18): Tenpay's own current fee rule and user agreement, for the foreign-card entry only; JT limited the
+    # approval to limits and fees (issue #2740, 7795552298); see SOURCES.md.
+    ('visitor.mainland.mobile-pay-foreign-card',
+     'https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html'),
+    ('visitor.mainland.mobile-pay-foreign-card',
+     'https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html')})
 ALIASES={alias.casefold():city for city,aliases in (
     ('beijing',('beijing','北京','北京市','110000')),
     ('chengdu',('chengdu','成都','成都市','510100')),
