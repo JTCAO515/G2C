@@ -16,6 +16,7 @@ from cj_memory.typed_local import TypedConfiguration
 from e2e_local import CONNINFO, dev_auth
 from test_me_memory_updates import VALIDATOR
 
+MIGRATIONS = Path(__file__).resolve().parents[2] / 'migrations'
 PATH = '/v4/me/memory-updates'
 FLAG = 'CJ_ME_MEMORY_UPDATES'
 
@@ -259,3 +260,57 @@ class MeUpdatesPG:
                 self.assertEqual(db.execute('UPDATE cj_memory_scope SET epoch=epoch WHERE scope=%s', (scope,)).rowcount, 0)
             self.assertEqual(self._me_time(client), stamp)
             self.assertIsNone(self._me_time(client, other=True))
+
+    def test_me_updates_down_restores_the_original_insert_grants(self):
+        # 0076 narrows the runtime role's table INSERT on both tables to the columns they had before it, and its down
+        # puts the table INSERT back. Checked inside one transaction that is rolled back: the shared database keeps 76.
+        tables = ('cj_memory_item', 'cj_memory_scope')
+        up = (MIGRATIONS / '0076_me_memory_updates.sql').read_text()
+        down = (MIGRATIONS / 'down/0076_me_memory_updates.down.sql').read_text()
+
+        def acl(db):
+            return db.execute("""SELECT c.relname, c.relacl::text, coalesce((SELECT json_agg(json_build_array(
+                       a.attname, a.attacl::text) ORDER BY a.attname) FROM pg_attribute a
+                     WHERE a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped AND a.attacl IS NOT NULL), '[]')::text
+                FROM pg_class c WHERE c.oid IN ('public.cj_memory_item'::regclass, 'public.cj_memory_scope'::regclass)
+                ORDER BY 1""").fetchall()
+
+        def columns(db, table):
+            return {r[0] for r in db.execute("""SELECT attname FROM pg_attribute WHERE attrelid=%s::regclass
+                AND attnum>0 AND NOT attisdropped""", ('public.' + table,))}
+
+        def inserts(db, table):
+            return {c for c in columns(db, table) if db.execute(
+                "SELECT has_column_privilege('cj_m1_runtime', %s, %s, 'INSERT')", ('public.' + table, c)).fetchone()[0]}
+
+        def table_insert(db, table):
+            return db.execute("SELECT has_table_privilege('cj_m1_runtime', %s, 'INSERT')",
+                              ('public.' + table,)).fetchone()[0]
+
+        config = json.loads(Path(CONNINFO).read_text())
+        with psycopg.connect(**config) as db:
+            at76 = acl(db)
+            protected = {'cj_memory_item': 'me_changed_at', 'cj_memory_scope': 'memory_updated_at'}
+            for table in tables:
+                self.assertFalse(table_insert(db, table))
+                self.assertNotIn(protected[table], inserts(db, table))
+            narrowed = {table: inserts(db, table) for table in tables}
+            # Other tests leave time history behind; clear it only inside this transaction so down can run.
+            db.execute("SET LOCAL session_replication_role = replica")
+            db.execute('UPDATE public.cj_memory_item SET me_changed_at=NULL WHERE me_changed_at IS NOT NULL')
+            db.execute('UPDATE public.cj_memory_scope SET memory_updated_at=NULL WHERE memory_updated_at IS NOT NULL')
+            db.execute("SET LOCAL session_replication_role = origin")
+            db.execute(down)
+            at75 = acl(db)
+            for table in tables:
+                self.assertNotIn(protected[table], columns(db, table))
+                self.assertTrue(table_insert(db, table))
+                # Every column the table had before 0076 is exactly the narrowed INSERT list: none lost, none added.
+                self.assertEqual(narrowed[table], columns(db, table))
+            self.assertNotEqual(at75, at76)
+            db.execute(up)
+            self.assertEqual(acl(db), at76)
+            db.execute(down)
+            self.assertEqual(acl(db), at75)
+            db.rollback()
+            self.assertEqual(acl(db), at76)
