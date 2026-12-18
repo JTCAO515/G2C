@@ -68,6 +68,7 @@
 <key>G2CRDNamingEnabled</key><string>$(G2C_RD_NAMING_ENABLED)</string>
 <key>G2CRDLionStatesEnabled</key><string>$(G2C_RD_LION_STATES_ENABLED)</string>
 <key>G2CRDShareLionEnabled</key><string>$(G2C_RD_SHARE_LION_ENABLED)</string>
+<key>G2CRDPostcardEnabled</key><string>$(G2C_RD_POSTCARD_ENABLED)</string>
 <key>G2CRDLandingTripEnabled</key><string>$(G2C_RD_LANDING_TRIP_ENABLED)</string>
 <key>G2CRDTripMapSheetEnabled</key><string>$(G2C_RD_TRIP_MAP_SHEET_ENABLED)</string>
 <key>G2CRDTodayMapEnabled</key><string>$(G2C_RD_TODAY_MAP_ENABLED)</string>
