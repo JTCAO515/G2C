@@ -288,10 +288,10 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         _ = try await send(body)
     }
 
-    private func send(_ body: Change?) async throws -> LioProfileRequired {
+    private func response(path: String, body: Change?) async throws -> (Data, HTTPURLResponse) {
         try Task.checkCancellation()
         guard isCurrent(), let token = bearer(), !token.isEmpty else { throw LioProfileFailure.unavailable }
-        let url = baseURL.appending(path: "v4/me/profile")
+        let url = baseURL.appending(path: path)
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.httpMethod = body == nil ? "GET" : "PUT"
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
@@ -315,6 +315,20 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         guard let http = response as? HTTPURLResponse, http.url == url, data.count <= Self.maximumResponseBytes else {
             throw LioProfileFailure.unavailable
         }
+        return (data, http)
+    }
+
+    /// Same account and session fence as the profile. Never an input to the write API.
+    func readMemoryUpdate() async throws -> Date? {
+        let (data, http) = try await response(path: "v4/me/memory-updates", body: nil)
+        if http.statusCode == 404 { return nil }
+        guard http.statusCode == 200, http.value(forHTTPHeaderField: "Cache-Control") == "no-store",
+              let trace = http.value(forHTTPHeaderField: "X-Request-ID") else { throw LioProfileFailure.unavailable }
+        return try LioMeMemoryUpdate.decode(data, requestID: trace)
+    }
+
+    private func send(_ body: Change?) async throws -> LioProfileRequired {
+        let (data, http) = try await response(path: "v4/me/profile", body: body)
         switch http.statusCode {
         case 200:
             do { return try JSONDecoder().decode(LioProfileRequired.self, from: data) } catch { throw LioProfileFailure.unavailable }

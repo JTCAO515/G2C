@@ -83,6 +83,11 @@ final class LioChatTrips {
         }
     }
 
+    func isUnsentBlank(_ id: Data) -> Bool {
+        selectedID == id && blankIDs.contains(id) && firstQuestions.isEmpty
+            && retainedUnsent[id, default: []].isEmpty && !localIDs.values.contains { Data($0.utf8) == id }
+    }
+
     func switchChat(to id: Data, leaving previous: Data?, currentDraft: String) -> String {
         withPositionChange {
             if let previous {
@@ -93,6 +98,24 @@ final class LioChatTrips {
             draft = drafts[id] ?? ""
         }
         return draft
+    }
+
+    /// Publish the change only after the account-bound position store accepts the whole snapshot.
+    func leaveBlank(_ blank: Data, for target: Data) throws {
+        let next = LioChatContinuity()
+        next.inherit(self)
+        _ = next.switchChat(to: target, leaving: blank, currentDraft: draft)
+        if let positionWriter {
+            do {
+                try positionWriter(next.encodedPosition())
+            } catch {
+                positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+                throw error
+            }
+        }
+        replacingPosition = true
+        defer { replacingPosition = false }
+        inherit(next)
     }
 
     public func inherit(_ previous: LioChatContinuity) {
@@ -116,6 +139,7 @@ struct LioPositionSaveIssue: Equatable {
 /// Supplies conversation-scoped services for the current account. Starting a
 /// blank chat is local. The signed service creates it with the first send.
 public struct LioChatLibrary {
+    private var signedSessions: LioSignedChatSessions?
     let currentID: Data
     let history: @MainActor () async throws -> [LioChatSession]
     let newChat: @MainActor () -> LioChatSession
@@ -130,6 +154,39 @@ public struct LioChatLibrary {
         self.currentID = Data(currentID.utf8)
         self.history = history
         self.newChat = newChat
+    }
+
+    @MainActor func archive(session: LioSessionAvailability?, bound: UUID?, active: Data?,
+                            isCurrent: @escaping @MainActor () -> Bool) -> LioChatArchive? {
+        guard let session, session.available, session.revision == bound, isCurrent(),
+              let signedSessions, let continuity, let active else { return nil }
+        return LioChatArchive(client: signedSessions.client, position: continuity, original: currentID,
+                              active: active, revision: session.revision, isCurrent: isCurrent)
+    }
+
+    @MainActor var selectedBlank: Bool {
+        guard let continuity, let selected = continuity.selectedID else { return false }
+        return continuity.blankIDs.contains(selected)
+    }
+
+    @MainActor func blankRecovery(session: LioSessionAvailability?, bound: UUID?, active: Data?,
+                                  isCurrent: @escaping @MainActor () -> Bool) -> LioBlankRecovery? {
+        guard let session, session.available, session.revision == bound, isCurrent(),
+              let signedSessions, let continuity, let active, active != currentID,
+              continuity.isUnsentBlank(active) else { return nil }
+        return LioBlankRecovery(position: continuity, client: signedSessions.client, blank: active,
+                                original: currentID, revision: session.revision, isCurrent: isCurrent) {
+            signedSessions.existing(serverID: $0, localID: $1, title: $2)
+        }
+    }
+
+    /// The old blank-chat service would create a new conversation on send. The single-chat UI
+    /// keeps the draft with its original identity and never attaches that sender.
+    @MainActor func restoreForHome() async throws -> LioChatSession? {
+        let chat = try await restore?()
+        guard let chat, selectedBlank else { return chat }
+        return LioChatSession(id: String(decoding: chat.id, as: UTF8.self), title: chat.title,
+                              service: .unavailable, trips: nil, restoredUnsentFirst: chat.restoredUnsentFirst)
     }
 
     @MainActor
@@ -148,6 +205,7 @@ public struct LioChatLibrary {
             return try await sessions.history() + [LioChatSession(id: defaultID, title: title, service: defaultService)]
         }, newChat: { sessions.newChat() })
         library.continuity = continuity
+        if version == .v2 { library.signedSessions = sessions }
         library.restore = {
             guard let selected = continuity.selectedID, selected != Data(defaultID.utf8) else { return nil }
             do {
@@ -165,7 +223,7 @@ public struct LioChatLibrary {
 
 @MainActor
 private final class LioSignedChatSessions {
-    private let client: LioTimelineHTTP
+    let client: LioTimelineHTTP
     private let tripHistory: @MainActor (String) -> LioTripHistoryClient
     private let continuity: LioChatContinuity
     private let version: LioTimelineWire.Version
@@ -217,11 +275,14 @@ private final class LioSignedChatSessions {
 
     private func recordedSessions() throws -> [LioChatSession] {
         try client.savedChats().map { saved in
-            let service = conversationService(.existing(saved.id)) { _ in }
-            let trips = LioChatTrips(plan: LioTripPlan(client: tripHistory(saved.id)))
-            return LioChatSession(id: continuity.localIDs[Data(saved.id.utf8)] ?? saved.id, title: saved.title,
-                                  service: service, trips: trips)
+            existing(serverID: saved.id, localID: continuity.localIDs[Data(saved.id.utf8)] ?? saved.id, title: saved.title)
         }
+    }
+
+    func existing(serverID: String, localID: String, title: String) -> LioChatSession {
+        let service = conversationService(.existing(serverID)) { _ in }
+        let trips = LioChatTrips(plan: LioTripPlan(client: tripHistory(serverID)))
+        return LioChatSession(id: localID, title: title, service: service, trips: trips)
     }
 
     func newChat() -> LioChatSession {

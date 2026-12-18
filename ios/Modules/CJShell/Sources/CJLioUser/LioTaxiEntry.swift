@@ -8,7 +8,7 @@ public struct LioTaxiEntry: Sendable {
     let tripPlaces: [LioTaxiPlace]
     @MainActor static func internalBeta(relay: LioTaxiRelayClient, recentDirectory: URL,
                                         tripPlaces: [LioTaxiPlace]) -> Self {
-        let service = LioTaxiService(search: { query in
+        var service = LioTaxiService(search: { query in
             try await relay.search(query)
         }, currentPickup: {
             try relay.requireCurrentSession()
@@ -28,6 +28,9 @@ public struct LioTaxiEntry: Sendable {
         }, openAppStore: {
             UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id554499054")!)
         })
+        if LioRideFeature.enabledInBuild {
+            service.driving = LioRideMapKit.provider(relay)
+        }
         let recent = LioTaxiRecentPlaces(directory: recentDirectory, isCurrent: { relay.permitsLocalAccess })
         return Self(service: service, recentStore: recent, tripPlaces: tripPlaces)
     }
