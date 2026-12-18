@@ -135,6 +135,10 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # #2626 Part 2: a passive "X is saved" sentence is kept only if a saved item of the same RUN supports it
+    # (lio_memory_save_proof; worker only, the API shows what the worker decided; needs MEMORY_STATUS and MEMORY_GUARD on; only
+    # 'off'/'on', anything else is off and one audit line). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_SAVE_PROOF',
     # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
     # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
     # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.
@@ -291,7 +295,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER

@@ -82,6 +82,16 @@ class Transaction:
         if self.typed_context:
             names += ['context_kind','item_id','subject','slot','extent','context_id','source_id','source_version']
         return ','.join(prefix+name for name in names)
+    def memory_updated_at(self):
+        self.cur.execute('SELECT active,memory_updated_at FROM cj_memory_scope WHERE scope=%s FOR SHARE',
+                         (self.scope,))
+        row = self.cur.fetchone()
+        if row is None:
+            return None
+        if not row[0]:
+            raise Unavailable('scope unavailable')
+        return row[1]
+
     def lock_scope(self):
         self.cur.execute('SELECT epoch FROM cj_memory_scope WHERE scope=%s AND active FOR UPDATE', (self.scope,))
         row = self.cur.fetchone()

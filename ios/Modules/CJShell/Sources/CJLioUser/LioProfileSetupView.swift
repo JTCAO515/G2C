@@ -6,24 +6,33 @@ extension View {
     /// (build 101, #1883). `client` is nil while the build switch is off. `presenting` follows whether they are up, for
     /// the host's emergency-help button.
     /// `accountDeletion` is the host's own "Delete account" page: the steps cover the menu it is otherwise reached from.
-    public func lioProfileSetup(client: LioProfileSetupClient?, ready: Bool, presenting: Binding<Bool>,
+    public func lioProfileSetup(client: LioProfileSetupClient?, avatar: LioAvatarClient? = nil, ready: Bool,
+                                presenting: Binding<Bool>,
                                 signOut: @escaping @MainActor () -> Void,
                                 accountDeletion: @escaping @MainActor () -> AnyView) -> some View {
-        modifier(LioProfileSetupHost(client: client, ready: ready, presenting: presenting, signOut: signOut,
+        modifier(LioProfileSetupHost(client: client, avatar: avatar, ready: ready, presenting: presenting, signOut: signOut,
                                      accountDeletion: accountDeletion))
     }
 }
 
 private struct LioProfileSetupHost: ViewModifier {
     let client: LioProfileSetupClient?
+    let avatar: LioAvatarClient?
     let ready: Bool
     @Binding var presenting: Bool
     let signOut: @MainActor () -> Void
     let accountDeletion: @MainActor () -> AnyView
     @State private var model = LioProfileSetupModel()
 
+    private struct Session: Equatable {
+        let owner: LioProfileSetupClient.Owner?
+        let avatar: UUID?
+    }
+
     func body(content: Content) -> some View {
+        let notice = ready && avatar?.owner == client?.owner ? model.avatarNotice(for: client?.owner) : nil
         content
+            .environment(model.avatarModel)
             .accessibilityHidden(model.isPresenting)
             .overlay {
                 if let step = model.step {
@@ -31,10 +40,18 @@ private struct LioProfileSetupHost: ViewModifier {
                         .transition(.opacity)
                 }
             }
+            .alert("Avatar · 头像", isPresented: Binding(
+                get: { notice != nil },
+                set: { if !$0 { model.avatarNotice = nil } }
+            ), presenting: notice) { _ in
+                Button("OK · 好", role: .cancel) {}
+            } message: { notice in
+                Text(verbatim: notice.text(.english) + "\n" + notice.text(.chinese))
+            }
             .animation(.easeOut(duration: 0.2), value: model.step)
-            .task(id: ready ? client?.owner : nil) {
+            .task(id: ready ? Session(owner: client?.owner, avatar: avatar?.sessionID) : nil) {
                 guard ready else { return }
-                await model.check(with: client)
+                await model.check(with: client, avatars: avatar)
             }
             .onChange(of: model.isPresenting, initial: true) { _, up in presenting = up }
             .onDisappear { presenting = false }
@@ -69,6 +86,7 @@ struct LioProfileSetupView: View {
     let accountDeletion: @MainActor () -> AnyView
     @State private var showsAccountDeletion = false
     @FocusState private var typing: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -80,6 +98,7 @@ struct LioProfileSetupView: View {
                     case .birth: birthStep
                     case .help: helpStep
                     }
+                    if typeSize.isAccessibilitySize { paddedFooter }
                 }
                 .padding(.horizontal, LioTheme.Spacing.lg)
                 // Room for the host's emergency-help button in the top corner.
@@ -87,9 +106,10 @@ struct LioProfileSetupView: View {
                 .padding(.bottom, LioTheme.Spacing.lg)
             }
             .scrollDismissesKeyboard(.interactively)
-            footer
-                .padding(.horizontal, LioTheme.Spacing.lg)
-                .padding(.vertical, LioTheme.Spacing.sm)
+            .id(typeSize.isAccessibilitySize ? step.rawValue : 0)
+            if !typeSize.isAccessibilitySize {
+                paddedFooter.padding(.horizontal, LioTheme.Spacing.lg)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(LioTheme.paper.ignoresSafeArea())
@@ -147,6 +167,17 @@ struct LioProfileSetupView: View {
             LioBilingual(english: "Up to 30 characters. You can change it later in Me.",
                          chinese: "最多 30 个字，以后可以在「我的」里改。", font: .footnote, secondaryFont: .footnote,
                          color: LioTheme.inkSecondary)
+            if model.avatarOffered {
+                LioBilingual(english: "Pick an avatar, optional", chinese: "选一个头像，选填", font: .headline,
+                             color: LioTheme.ink)
+                    .padding(.top, LioTheme.Spacing.sm)
+                    .accessibilityAddTraits(.isHeader)
+                LioAvatarGrid(selected: model.avatar, label: { "\($0.english) \($0.chinese)" }) { preset in
+                    typing = false
+                    model.avatar = model.avatar == preset ? nil : preset
+                }
+                .disabled(model.busy)
+            }
         }
     }
 
@@ -275,6 +306,16 @@ struct LioProfileSetupView: View {
             .accessibilityIdentifier("lio.profileSetup.problem")
     }
 
+    private var paddedFooter: some View {
+        footer.padding(.vertical, LioTheme.Spacing.sm)
+    }
+
+    private var secondaryActions: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout())
+    }
+
     @ViewBuilder private var footer: some View {
         VStack(spacing: LioTheme.Spacing.xs) {
             Button {
@@ -292,19 +333,19 @@ struct LioProfileSetupView: View {
             .accessibilityIdentifier("lio.profileSetup.continue")
             switch step {
             case .name:
-                HStack {
+                secondaryActions {
                     quiet("Sign out", "退出登录", id: "signOut") { signOut() }
                     deleteAccount
                 }
             case .birth:
-                HStack {
+                secondaryActions {
                     quiet("Back", "上一步", id: "back") { model.back() }
                     if model.problem == .unavailable {
                         quiet("Maybe later", "以后再说", id: "later") { model.later() }
                     }
                 }
                 if model.problem != nil {
-                    HStack {
+                    secondaryActions {
                         quiet("Sign out", "退出登录", id: "signOut") { signOut() }
                         deleteAccount
                     }
@@ -327,6 +368,8 @@ struct LioProfileSetupView: View {
             Text(verbatim: english).font(.headline)
             Text(verbatim: chinese).font(.caption)
         }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func quiet(_ english: String, _ chinese: String, id: String, action: @escaping () -> Void) -> some View {

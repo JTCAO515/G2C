@@ -53,7 +53,7 @@ sha256(operation_id)) and in 'whitelist' the full sha256(operation_id), registry
 names, counts and fixed refusal reasons or exception class names (plus SAFE_MESSAGES literals). Never printed: account, scope, subject, item,
 source, run, message or operation identifiers, content or JSON values.
 
-Execution also prints, per operation, `counts`: the rows each target's own erasing statements affected, read off
+Execution also prints, per operation, `counts`: the rows affected by erasure (including record completion), read off
 the cursor inside the hook's transaction and kept only when that transaction committed (#3084; the image's code is not
 changed and nothing is counted by extra statements), in the dry run's per-table format. `counts_match_dry_run` compares
 them with what a dry-run read of the same operation counted just before it ran: false when any executed target differs,
@@ -721,7 +721,9 @@ COUNTED = {
     'business/usage': (
         (re.compile(r'\b(cj_(?!cleanup_)[a-z0-9_]+)\b'), ('writes',)),),
     'memory-derived': _DELETED, 'business/memory-management-actions': _DELETED,
-    'business/trip-authoritative': _DELETED, 'business/memory-authoritative': _DELETED,
+    'business/trip-authoritative': _DELETED,
+    'business/memory-authoritative': _DELETED + (
+        (re.compile(r'\b(cj_memory_deletion_record) SET completed_at=NULL WHERE\b'), ('{}:complete',)),),
     'business/cleanup-metadata': (
         (re.compile(r'\b(cj_cleanup_operation) SET plan_bytes=NULL'), ('plan_bytes',)),
         (re.compile(r'\b(cj_cleanup_step) SET request_bytes=NULL'), ('step_request_bytes',))),

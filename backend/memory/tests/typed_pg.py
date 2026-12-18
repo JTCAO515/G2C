@@ -23,9 +23,10 @@ from cj_memory.typed import ContextRef
 from cj_message.travel_reference import MessageContextAuthority
 from cj_message.travel import Selection
 from title_projection_pg import TitleProjectionPG
+from me_updates_pg import MeUpdatesPG
 
 
-class TypedStorageChecks(TitleProjectionPG,Harness):
+class TypedStorageChecks(MeUpdatesPG,TitleProjectionPG,Harness):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
