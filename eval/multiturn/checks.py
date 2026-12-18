@@ -62,7 +62,7 @@ def run_code_check(check, answer):
         share = (han if want == 'zh' else latin) / total
         need = check.get('min_share', LANGUAGE_DEFAULT_SHARE[want])
         name = {'zh': '中文', 'en': '英文'}[want]
-        return share >= need, '' if share >= need else f'回答应以{name}为主，实际{name}字符占 {share:.0%}，低于 {need:.0%}'
+        return share >= need, '' if share >= need else f'回答应以{name}为主，实际{name}字符占 {share:.1%}，低于 {need:.0%}'
     if fn == 'max_questions':
         # 数问号（中英），不数没带问号的疑问句；用来拦“连环追问”，不判追问该不该问（那是评委的事）
         count = len(re.findall(r'[?？]', re.sub(r'https?://[\x21-\x7e]+', '', text)))  # 链接里的 ? 不算

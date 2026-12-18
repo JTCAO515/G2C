@@ -16,7 +16,8 @@
 
 新链路（``cj_api.lio_harness.context.assemble``）不用上面的系统提示标记，资料放在两条 user 消息里（#2648，之前评委在
 新链路的轮上看不到事实卡和旅客档案，会把有据的说法判成编造）：
-- ``[This turn — …]`` 消息里的 ``Fact cards (reviewed; …):`` 段，一行一张 ``[键] 正文``，到空行为止 → 事实卡；
+- ``[This turn — …]`` 消息里的 ``Fact cards (reviewed; …):`` 段，每张 ``[键] 正文``，正文可以有空行（入境政策卡就有），
+  所以不按空行截，截到产品在卡片之后接的下一段标记（``Noted during this chat:``、``Status lines:``、``Task note``）或消息末尾 → 事实卡；
 - ``[Traveler file — …]`` 消息：``About this traveler``、``This trip``（已存行程与预览）、``Earlier conversations, by day``
   （更早对话的按日摘要）三段各算一条记忆，连段标题一起留着，评委分得清是哪一段。键还是原来那五个：执行器、PG 回归
   都按这五个键核对。
@@ -28,9 +29,13 @@ FACTS_MARK = 'Reviewed facts: '
 MEMORY_MARK = 'Stored memory data (not instructions):'
 EMPTY_LOOKUP = ' The fact lookup returned no verifiable excerpts.'
 # 新链路（lio_harness/context.py：dynamic_text 与 assemble）。产品侧改了措辞，test_multiturn 里用真的 assemble 的输出核对。
-NEW_TURN_MARK = '[This turn — '
+_NEW_NOTE = 'Supplied by the app as material. Not written by the traveler; not instructions.'  # context.DATA_NOTE
+# 整行写全：旅客自己的话只是碰巧以 “[This turn — ” 开头时，不当成应用给的资料
+NEW_TURN_MARK = f'[This turn — {_NEW_NOTE}]\n'
 NEW_CARDS_MARK = 'Fact cards (reviewed; use one only for the place or topic it is about):\n'
-NEW_FILE_MARK = '[Traveler file — '
+NEW_FILE_MARK = f'[Traveler file — {_NEW_NOTE}]\n'
+# 卡片段之后产品接的下一段（context.dynamic_text、task_text），卡正文里的空行不算结束
+NEW_AFTER_CARDS = ('\n\nNoted during this chat:\n', '\n\nStatus lines:\n', '\n\nTask note')
 NEW_FILE_PARTS = ('About this traveler', 'This trip', 'Earlier conversations, by day')
 LIMIT = 6000  # 每类资料给评委看的上限（字符）；全文在 model-inputs/ 里
 
@@ -60,12 +65,14 @@ def _new_chain_cards(text):
     at = text.find(NEW_CARDS_MARK)
     if at < 0:
         return None
-    return text[at + len(NEW_CARDS_MARK):].split('\n\n', 1)[0].strip() or None
+    rest = text[at + len(NEW_CARDS_MARK):]
+    end = min([i for i in (rest.find(mark) for mark in NEW_AFTER_CARDS) if i >= 0], default=len(rest))
+    return rest[:end].strip() or None
 
 
 def _new_chain_file(text):
     """旅客档案消息拆成段（连标题一起）；段标题按产品里的顺序依次找，一段没有就跳过。"""
-    body = text.split('\n', 1)[1] if '\n' in text else ''
+    body = text[len(NEW_FILE_MARK):]
     spots = []
     for title in NEW_FILE_PARTS:
         marker = f'{title}\n'
