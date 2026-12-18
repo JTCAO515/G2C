@@ -34,6 +34,7 @@
 <key>G2CShowCardPinsEnabled</key><string>$(G2C_SHOW_CARD_PINS_ENABLED)</string>
 <key>G2CMenuOrderEnabled</key><string>$(G2C_MENU_ORDER_ENABLED)</string>
 <key>G2CPlaceToolsEnabled</key><string>$(G2C_PLACE_TOOLS_ENABLED)</string>
+<key>G2CPlaceDrawersEnabled</key><string>$(G2C_PLACE_DRAWERS_ENABLED)</string>
 <key>G2CTripHomeEnabled</key><string>$(G2C_TRIP_HOME_ENABLED)</string>
 <key>G2CLocationConsentEnabled</key><string>$(G2C_LOCATION_CONSENT_ENABLED)</string>
 <key>G2CAIDisclosureEnabled</key><string>$(G2C_AI_DISCLOSURE_ENABLED)</string>

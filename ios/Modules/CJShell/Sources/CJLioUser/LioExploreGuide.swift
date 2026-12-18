@@ -57,6 +57,7 @@ enum LioExploreGuide {
         let kind: Kind
         /// Distance from the traveller as AMap reports it, in metres.
         let metres: Int?
+        let coordinate: LioTaxiPlace.Coordinate
         var id: String { entry.id }
     }
 
@@ -73,7 +74,7 @@ enum LioExploreGuide {
         for poi in results {
             guard let entry = match(poi, in: catalog), let kind = Kind(entry.place.category), kinds.contains(kind),
                   Kind(poi.category).map({ $0 == kind }) ?? true else { continue }
-            let item = Item(entry: entry, kind: kind, metres: poi.meters)
+            let item = Item(entry: entry, kind: kind, metres: poi.meters, coordinate: poi.coordinate)
             if let known = best[entry.id], (known.metres ?? .max) <= (item.metres ?? .max) { continue }
             best[entry.id] = item
         }

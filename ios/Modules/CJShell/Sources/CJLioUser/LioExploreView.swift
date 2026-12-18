@@ -1,4 +1,5 @@
 #if os(iOS)
+import MapKit
 import SwiftUI
 
 /// Explore (#2005): restaurants, sights and shops near the traveller that are also in our place library, best first.
@@ -25,7 +26,17 @@ struct LioExploreView: View {
     @State private var here: LioTaxiPlace?
     @State private var failureKind: LioStateKind = .error
     @State private var phase = Phase.locating
-    @State private var items: [LioExploreGuide.Item] = []
+    private enum Panel { case kind, distance, sort }
+    @State private var panel: Panel?
+    @State private var nearest = false
+    @State private var resultQuery: LioNearbyQuery?
+    @State private var matches: [LioExploreGuide.Item] = []
+    @State private var camera: MapCameraPosition = .automatic
+
+    private var items: [LioExploreGuide.Item] {
+        guard phase == .ready, query == resultQuery else { return [] }
+        return nearest ? matches.sorted { ($0.metres ?? .max) < ($1.metres ?? .max) } : matches
+    }
     @State private var opened: LioPlaceCatalog.Entry?
 
     /// Only the kinds Explore offers count: a library of hotels alone is an empty guide here.
@@ -86,24 +97,71 @@ struct LioExploreView: View {
 
     private var kindList: [LioExploreGuide.Kind] { LioExploreGuide.Kind.allCases }
 
-    private var filters: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    ForEach(kindList, id: \.self) { kind in
-                        LioFilterChip(title: kind.title(language), selected: kinds.contains(kind),
-                                      identifier: "lio.explore.kind." + kind.identifier) {
-                            if kinds.contains(kind) { kinds.remove(kind) } else { kinds.insert(kind) }
+    @ViewBuilder private var filters: some View {
+        if LioPlaceToolsFeature.drawersInBuild {
+            drawerFilters
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        ForEach(kindList, id: \.self) { kind in
+                            LioFilterChip(title: kind.title(language), selected: kinds.contains(kind),
+                                          identifier: "lio.explore.kind." + kind.identifier) {
+                                if kinds.contains(kind) { kinds.remove(kind) } else { kinds.insert(kind) }
+                            }
                         }
                     }
                 }
+                Picker(language.text("Distance", "距离"), selection: $radius) {
+                    ForEach([1000, 3000], id: \.self) { value in Text("\(value / 1000) km").tag(value) }
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 220)
+                .accessibilityIdentifier("lio.explore.radius")
             }
-            Picker(language.text("Distance", "距离"), selection: $radius) {
-                ForEach([1000, 3000], id: \.self) { value in Text("\(value / 1000) km").tag(value) }
+        }
+    }
+
+    private var drawerFilters: some View {
+        let selected = kindList.filter { kinds.contains($0) }.map { $0.title(language) }
+        let best = language.text("Best", "推荐")
+        let closest = language.text("Closest", "最近")
+        return LioPlaceDrawers(prefix: "lio.explore.filters", options: [
+            (.kind, "kind", language.text("Category", "分类"),
+             selected.isEmpty ? language.text("None", "未选择") : selected.joined(separator: " · ")),
+            (.distance, "distance", language.text("Distance", "距离"), "\(radius / 1000) km"),
+            (.sort, "sort", language.text("Sort", "排序"), nearest ? closest : best)
+        ], open: $panel) { choice in
+            switch choice {
+            case .kind:
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        ForEach(kindList, id: \.self) { kind in
+                            LioFilterChip(title: kind.title(language), selected: kinds.contains(kind),
+                                          identifier: "lio.explore.kind." + kind.identifier) {
+                                if kinds.contains(kind) { kinds.remove(kind) } else { kinds.insert(kind) }
+                            }
+                        }
+                    }
+                }
+            case .distance:
+                ForEach([1000, 3000], id: \.self) { value in
+                    LioFilterChip(title: "\(value / 1000) km", selected: radius == value,
+                                  identifier: "lio.explore.radius.\(value)") {
+                        radius = value
+                        panel = nil
+                    }
+                }
+            case .sort:
+                LioFilterChip(title: best, selected: !nearest, identifier: "lio.explore.sort.best") {
+                    nearest = false
+                    panel = nil
+                }
+                LioFilterChip(title: closest, selected: nearest, identifier: "lio.explore.sort.closest") {
+                    nearest = true
+                    panel = nil
+                }
             }
-            .pickerStyle(.segmented)
-            .frame(maxWidth: 220)
-            .accessibilityIdentifier("lio.explore.radius")
         }
     }
 
@@ -131,6 +189,7 @@ struct LioExploreView: View {
                 .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             }
         case .ready:
+            let items = self.items
             if kinds.isEmpty {
                 let text = language.text("Choose at least one kind of place.", "请至少选择一类地点。")
                 if LioStateKind.redesignEnabled {
@@ -138,6 +197,8 @@ struct LioExploreView: View {
                 } else {
                     note(text, id: "lio.explore.choose")
                 }
+            } else if resultQuery != query {
+                ProgressView(language.text("Looking around…", "正在查找附近…"))
             } else if items.isEmpty {
                 let text = language.text("No places in our guide nearby.", "附近暂无收录地点。")
                 if LioStateKind.redesignEnabled {
@@ -149,9 +210,30 @@ struct LioExploreView: View {
                     }
                 }
             } else {
+                if LioPlaceToolsFeature.drawersInBuild {
+                    resultMap(items)
+                }
                 ForEach(items) { item in card(item) }
+                if LioPlaceToolsFeature.drawersInBuild {
+                    Text(language.text("Nearby results from Gaode (AMap)", "附近地点信息来自高德"))
+                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                }
             }
         }
+    }
+
+    private func resultMap(_ items: [LioExploreGuide.Item]) -> some View {
+        Map(position: $camera) {
+            ForEach(items) { item in
+                Marker(item.entry.place.name(language),
+                       coordinate: CLLocationCoordinate2D(latitude: item.coordinate.latitude,
+                                                          longitude: item.coordinate.longitude))
+                    .tint(LioTheme.vermilion)
+            }
+        }
+        .frame(height: 220)
+        .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .accessibilityIdentifier("lio.explore.map")
     }
 
     @ViewBuilder private func exploreRecovery(_ failure: LioNearbyFailure) -> some View {
@@ -264,19 +346,23 @@ struct LioExploreView: View {
 
     private func search() async {
         guard let query else {
-            if here != nil { items = []; phase = .ready }
+            if here != nil { matches = []; resultQuery = nil; phase = .ready }
             return
         }
         phase = .searching
         do {
             let found = try await service.search(query)
             try Task.checkCancellation()
-            items = LioExploreGuide.intersect(found, with: catalog, kinds: kinds)
+            guard query == self.query else { return }
+            resultQuery = query
+            camera = .automatic
+            matches = LioExploreGuide.intersect(found, with: catalog, kinds: kinds)
             phase = .ready
         } catch is CancellationError {
             return
         } catch {
-            items = []
+            guard !Task.isCancelled, query == self.query else { return }
+            matches = []
             failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
