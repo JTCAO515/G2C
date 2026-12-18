@@ -29,8 +29,10 @@ def test_missing_public_dataset_never_falls_back_to_repo(tmp_path):
     with pytest.raises(FileNotFoundError):source_c0(resource_root=root)
 
 
-def test_policy_bundle_must_match_actual_imported_source(tmp_path):
-    root=bundle(tmp_path);path=root/'backend/cj_api/real_services.py'
+@pytest.mark.parametrize('name', ['backend/cj_api/real_services.py',
+                                  'backend/message/cj_message/lio_muted_reminders.py'])
+def test_policy_bundle_must_match_actual_imported_source(tmp_path, name):
+    root=bundle(tmp_path);path=root/name
     path.write_bytes(path.read_bytes()+b'\n# another build\n')
     with pytest.raises(Invalid,match='PUBLIC_POLICY_BUNDLE_SOURCE_MISMATCH'):
         source_c0(resource_root=root)

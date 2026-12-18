@@ -446,7 +446,7 @@ class Boundary:
         from .demo_dialogue import receive
         return receive(self._service(token), raw)
 
-    def receive_lio(self, token, raw, *, prepare_scope, version):
+    def receive_lio(self, token, raw, *, prepare_scope, version, muted=()):
         from .demo_dialogue import receive_lio
         service = self._service(token)
         limit = user_pending_limit()
@@ -458,7 +458,7 @@ class Boundary:
                 pending, known = tx.pending_and_known(mid)
             if pending >= limit and not known:
                 raise UserBusy(pending)
-        return receive_lio(service, raw, prepare_scope=prepare_scope, version=version)
+        return receive_lio(service, raw, prepare_scope=prepare_scope, version=version, muted=muted)
 
     def query_dialogue(self, token, message_id):
         from .demo_dialogue import query
