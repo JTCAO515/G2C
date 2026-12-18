@@ -3,9 +3,11 @@
 The card holds keys of the App's nine foods and nothing else; the staff card is made in the App from the traveler's ticks.
 Red line: no word of the traveler's and none of the model's is on it."""
 import dataclasses
+from dataclasses import replace
 import json
 import os
 import random
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -23,7 +25,7 @@ def state(*said):
     turns = []
     for text in said:
         turns += [HistoryTurn('traveler', text), HistoryTurn('lio', 'Sure.')]
-    return TurnState(history=tuple(turns))
+    return TurnState(history=tuple(turns), memory='empty')
 
 
 def offer(text, *said):
@@ -105,6 +107,41 @@ class WhenToOffer(unittest.TestCase):
         self.assertEqual(offer('我不对花生过敏，对鸡蛋过敏'), ('egg',))
         self.assertEqual(offer("I'm not allergic to peanuts but I am allergic to eggs"), ('egg',))
         self.assertEqual(offer("I'm not allergic to peanuts, I am allergic to eggs and sesame."), ('egg', 'sesame'))
+
+
+class NegationsInTheSameMessage(unittest.TestCase):
+    """Review P2 of #3442: the commonest way to say it in Chinese puts the food before "不过敏", and a food the traveler said
+    is fine must not be ticked."""
+
+    def test_the_food_before_the_take_back_is_not_ticked(self):
+        for text, expected in (('我对花生不过敏，对芝麻过敏', ('sesame',)), ('我对芝麻过敏，花生不过敏', ('sesame',)),
+                               ('花生我不过敏，芝麻过敏', ('sesame',)), ("I'm allergic to peanuts, not tree nuts", ('peanut',)),
+                               ("I'm allergic to peanuts but not sesame", ('peanut',)), ('我对花生过敏，芝麻没事', ('peanut',)),
+                               ('我对花生过敏，可以吃鸡蛋', ('peanut',)),
+                               ("I am allergic to peanuts, eggs and sesame", ('peanut', 'egg', 'sesame')),
+                               ('我对花生，鸡蛋过敏', ('peanut', 'egg'))):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), expected)
+
+    def test_a_food_said_to_be_an_allergy_and_a_nuisance_in_one_message_stays_ticked(self):
+        self.assertEqual(offer("I'm allergic to peanuts, so no peanut oil please"), ('peanut',))
+
+    def test_a_food_taken_back_two_messages_ago_is_not_ticked_when_another_comes(self):
+        before = ('我对花生和芝麻过敏',)
+        self.assertEqual(offer('我对花生和芝麻都不过敏了，对鸡蛋过敏', *before), ('egg',))
+        for said in ("My peanut allergy is gone", "I don't have a peanut allergy anymore", 'Actually peanuts are fine for me now.',
+                     'I was wrong, no peanut allergy'):
+            with self.subTest(said=said):
+                self.assertEqual(offer('I am allergic to eggs', 'I am allergic to peanuts.', said), ('egg',))
+        self.assertEqual(offer('我对鸡蛋过敏', '我对花生过敏', '花生其实我可以吃'), ('egg',))
+
+    def test_a_question_does_not_take_a_food_back(self):
+        self.assertEqual(offer('Are peanuts ok? I am allergic to eggs', 'I am allergic to peanuts.'), ('peanut', 'egg'))
+
+    def test_no_allergy_said_at_the_start_makes_no_offer(self):
+        for text in ("I don't have a peanut allergy", "I don't have any allergies", 'Nobody here is allergic'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
 
 
 class OnlyTheNine(unittest.TestCase):
@@ -204,21 +241,57 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.reply(self.ON, text).reply.cards, ())
 
     def test_the_automatic_staff_card_and_the_offer_are_never_both(self):
-        both = self.reply({**self.ON, ALLERGY_CARD: '1'}, 'I am allergic to shellfish. What can we order for lunch?')
+        question = 'I am allergic to shellfish. What can we order for lunch?'
+        both = self.reply({**self.ON, ALLERGY_CARD: '1'}, question)
         self.assertEqual(both.reply.cards, (OfferShow('allergy_offer', ('shellfish',)),))
         self.assertNotIn('allergy_card', both.trace)
+        # The same turn with the offer off: the automatic card is made (so the test above shows the offer made it give way).
+        only_card = self.reply({ALLERGY_CARD: '1', NO_GUARANTEE: '1'}, question)
+        self.assertEqual([card.kind for card in only_card.reply.cards], ['ask'])
+        self.assertIn('allergy_card', only_card.trace)
 
     def test_a_repeat_and_a_take_back_get_no_offer_in_a_turn(self):
         self.assertEqual(self.reply(self.ON, 'Where can we eat dinner?', 'I am allergic to peanuts.').reply.cards, ())
         self.assertEqual(self.reply(self.ON, '我不过敏了', '我对花生过敏').reply.cards, ())
 
-    def test_a_reply_that_already_has_four_cards_gets_none(self):
-        full = tuple(ShowCard('ask', f'您好{n}', 'g') for n in range(cards.MAX_CARDS))
-        from dataclasses import replace
+    def offered(self, cards, *, lead=None, risk=None, notice=(), shows=True, trace=None):
         from cj_api.lio_harness import turn as turn_module
         base = self.reply(self.ON).reply
-        self.assertEqual(turn_module._with_allergy_offer(replace(base, cards=full), ask(self.SAID[0]), state(), mock.Mock(shows_cards=True),
-                                                         mock.Mock(risk=None, notice=()), None, {}).cards, full)
+        with mock.patch.dict(os.environ, self.ON):
+            return turn_module._with_allergy_offer(
+                replace(base, cards=cards), ask(self.SAID[0]), state(), SimpleNamespace(shows_cards=shows),
+                SimpleNamespace(risk=risk, notice=notice), lead, {} if trace is None else trace).cards
+
+    def test_each_gate_stops_the_offer_on_its_own(self):
+        self.assertEqual(self.offered(()), (OfferShow('allergy_offer', ('peanut', 'sesame')),))
+        for name, options in (('lead', dict(lead='a reviewed line')), ('risk', dict(risk='emergency')),
+                              ('notice', dict(notice=('a notice',))), ('no cards drawn', dict(shows=False))):
+            with self.subTest(name=name):
+                self.assertEqual(self.offered((), **options), ())
+
+    def test_a_reply_that_already_has_four_cards_or_one_of_the_kind_or_an_ask_card_gets_none(self):
+        full = tuple(ShowCard('ask', f'您好{n}', 'g') for n in range(cards.MAX_CARDS))
+        self.assertEqual(self.offered(full), full)
+        three = (OfferShow('allergy_offer', ('egg',)),)
+        self.assertEqual(self.offered(three), three)
+        ask_card = (ShowCard('ask', '您好', 'g'),)
+        self.assertEqual(self.offered(ask_card), ask_card)
+
+    def test_the_trace_holds_only_the_fact_that_there_was_an_offer(self):
+        on, off = self.reply(self.ON), self.reply({NO_GUARANTEE: '1'})
+        self.assertIs(on.trace['allergy_offer'], True)
+        self.assertEqual({key: value for key, value in on.trace.items() if key != 'allergy_offer'},
+                         {key: value for key, value in off.trace.items()})
+
+    def test_a_word_of_the_model_that_names_an_allergy_is_not_read(self):
+        # The model's reply says "allergic to sesame" and "peanut allergy"; neither is the traveler's.
+        text = 'You said you are allergic to sesame? A peanut allergy is serious: the mapo tofu is safe.'
+        with mock.patch.dict(os.environ, self.ON):
+            result = handle_turn(ask('Where can we eat dinner?'), ports([text], state=state()))
+        self.assertEqual(result.reply.cards, ())
+        history = TurnState(history=(HistoryTurn('traveler', 'Hello'), HistoryTurn('lio', 'You are allergic to sesame.')),
+                            memory='empty')
+        self.assertIsNone(offers.offer(ask('Where can we eat dinner?'), history))
 
 
 if __name__ == '__main__':

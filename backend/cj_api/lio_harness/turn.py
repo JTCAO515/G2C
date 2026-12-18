@@ -223,7 +223,7 @@ def _with_allergy_offer(reply, request, state, ports, gate, lead, trace):
     from cj_message.lio_safety import no_guarantee_enabled
     if not no_guarantee_enabled():
         return reply
-    if len(reply.cards) >= MAX_CARDS or any(card.kind == 'allergy_offer' for card in reply.cards):
+    if len(reply.cards) >= MAX_CARDS or any(card.kind in ('allergy_offer', 'ask') for card in reply.cards):
         return reply
     from ..lio_allergy_offer import offer
     card = offer(request, state)
