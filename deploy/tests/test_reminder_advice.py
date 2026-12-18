@@ -588,7 +588,8 @@ ADDRESSES = ['bit.ly/x', 'x.co/y', 'g2c.app/x', '气象.中国', 'example·com',
              '详见 qweather.com', '请访问 nmc。cn 查看', 'example[.]com', 'example(dot)com', 'example [点] cn',
              '详情见 bit.ly/3abc', 'example\U000e0100.com', 'example\U0001bca0.com', 'example\U0001d173.com',
              '8。8。8。8', '8｡8｡8｡8', '[2001:db8::1]', 'example【点】com', 'example（.）com', 'example點com',
-             'weather.invalid/预警']
+             'weather.invalid/预警', '8.8.8/1', '10.1:8080/2', '0x08.0x08.0x08.0x08/1', '0010.8.8.8/1',
+             'x-.中国/预警', 'x_.中国/预警', {'x': 'https://bit.ly/3abc'}]
 
 
 @pytest.mark.parametrize('field', ['headline', 'event_name', 'source'])

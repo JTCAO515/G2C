@@ -65,7 +65,9 @@ _ADDRESS = re.compile(
     # a slash, unless it only separates two numbers or two Chinese words (8/9级, Ⅳ级/一般, 微克/立方米)
     r'|(?<![\d\u4e00-\u9fff])/|/(?![\d\u4e00-\u9fff])'
     # a dot between a word and a letter, joined or spaced on both sides; "Warning. Stay" is a sentence
-    r'|[^\W_](?:\s?' + _BROWSER_DOT + r'|\s' + _BROWSER_DOT + r'\s)[^\W\d_]'
+    r'|[\w-](?:\s?' + _BROWSER_DOT + r'|\s' + _BROWSER_DOT + r'\s)[^\W\d_]'
+    # a host a browser still parses before a slash (8.8.8/1, 10.1:8080/2, 0x08.0x08.0x08.0x08/1)
+    r'|(?<![0-9a-z_.\u3002:-])[0-9a-z_-]*[.\u3002:][0-9a-z_.\u3002:-]*/|0x[0-9a-f]+/'
     r'|[a-z0-9]\s?' + _LOOKALIKE_DOT + r'\s?[a-z]'
     r'|(?<!\d)\d{1,3}(?:' + _BROWSER_DOT + r'\d{1,3}){3}(?!\d)'
     r'|\[[0-9a-f.]*:[0-9a-f:.]*\]'
@@ -74,6 +76,8 @@ _ADDRESS = re.compile(
 
 
 def _looks_like_address(text):
+    if type(text) is not str:
+        return True
     text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
     text = _INVISIBLE.sub('', rt._fold(_INVISIBLE.sub('', text)))
     text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
