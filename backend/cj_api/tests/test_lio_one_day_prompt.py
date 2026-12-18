@@ -611,17 +611,18 @@ class QuotedDay(unittest.TestCase):
         zh = '帮我规划上海一日游，明天抵达。'
         for detail in ("I can't walk far, please save it.", "Don't forget to save it.", 'No museums please, and save it.',
                        "I haven't booked the hotel, but save it.", "The flight isn't booked; save the plan anyway.",
-                       "I don't eat pork, save it."):
+                       "I don't eat pork, save it.", 'No need to ask me, save it.', 'Save it, no need to ask me.'):
             self.check_save_scope(en + detail, refused=False)
-        for detail in ('我不吃辣，请保存。', '别忘了保存。', '不要太早出门，保存吧。'):
+        for detail in ('我不吃辣，请保存。', '别忘了保存。', '不要太早出门，保存吧。', '不用问我，直接保存。', '不必问我，保存。'):
             self.check_save_scope(zh + detail, refused=False)
         for detail in ("I don't want that, save it.", 'No, save it.', 'Never, ever save it.', "I haven't agreed, save it.",
                        "I haven't approved it, but save it.", "I don't consent, save it.", 'Not now, save it.',
                        "I'm not sure, save it.", "I haven't decided, save it.", "I can't confirm yet, save it.",
                        "Don't forget I haven't agreed, save it.", "I don't want the itinerary saved, save it.",
-                       'Please do not on my behalf, even for now, save it for me.'):
+                       'Please do not on my behalf, even for now, save it for me.', 'No need to ask me, but do not save it.'):
             self.check_save_scope(en + detail, refused=True)
-        for detail in ('我不同意，请保存。', '不要，保存。', '不是现在，保存吧。', '不用问我，直接保存。', '请不要在后台，或本机，保存行程。'):
+        for detail in ('我不同意，请保存。', '不要，保存。', '不是现在，保存吧。', '不用问我，不要保存。', '不用问我同不同意，保存吧。',
+                       '请不要在后台，或本机，保存行程。'):
             self.check_save_scope(zh + detail, refused=True)
 
     def test_a_postponement_without_a_new_action_refers_to_the_previous_save(self):

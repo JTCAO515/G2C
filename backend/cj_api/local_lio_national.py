@@ -198,6 +198,8 @@ _PRONOUN_CONTENT=re.compile(r"\b(?:it|this|that|these|those|so|one|them|anything
 _UNDECIDED_CONTENT=re.compile(r"\b(?:decid\w*|sure|ready|certain|settled|made up)\b|决定|想好|确定|拿定",re.I)
 
 
+# "不用问我，直接保存": waiving the question is itself the go-ahead. Only a whole clause is removed.
+_WAIVER=re.compile(r"(?:\b(?:there's\s+)?no need to|\bdon't need to|\byou needn't|不用|无需|不必)\s*(?:再|先)?\s*(?:ask(?:ing)?\s+(?:me|us)|check(?:ing)?\s+with\s+(?:me|us)|问我(?:们)?|询问我(?:们)?)\s*(?:first|again)?\s*(?=[,，;；。.!！]|$)",re.I)
 _COMMAND_LEAD=re.compile(r"\s*(?:(?:and|but|so|then|just|please)\s+)*|\s*(?:但是?|不过|那就|就|请|直接|先)?\s*",re.I)
 
 
@@ -511,6 +513,7 @@ def _trip_write_refused(text):
         if (any(pattern.search(text,start,end) for pattern in (_WRITE,_DENIAL,_APPROVAL,_ASK_USER))
                 and _nonplanning_fact_source(text,text[start:end])):
             text=text[:start]+' '*(end-start)+text[end:]
+    text=_WAIVER.sub(' ',text)
     # An outstanding approval condition can precede the instruction in
     # its own sentence. Ignore quoted instructions and time/money idioms.
     actions=NONPERSISTENT_SAVE.sub('',text)
