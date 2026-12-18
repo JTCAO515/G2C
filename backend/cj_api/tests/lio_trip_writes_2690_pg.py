@@ -59,7 +59,7 @@ def main(config, conninfo):
 
     def state_for(request, runs):
         started = rows('SELECT clock_timestamp()')[0][0]
-        return TurnState(trip=snapshot(owner, started), writes=read(owner, runs), updates=changes(owner, started, 'zh'),
+        return TurnState(trip=snapshot(owner, started), writes=read(owner, runs), updates=changes(owner, opened, 'zh'),
                          history=(HistoryTurn('traveler', '把名字改一下'), HistoryTurn('lio', '好的。')),
                          stretch=Stretch('stretch-write', started, 1))
 
