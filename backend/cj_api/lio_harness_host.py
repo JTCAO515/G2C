@@ -40,7 +40,7 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
-from .lio_harness_trip import TRAVEL_ROWS, first_journey, journey_read_only, safety_turn, travel_reply, travel_request
+from .lio_harness_trip import TRAVEL_ROWS, first_journey, journey_hold, safety_turn, travel_reply, travel_request
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import currency_enabled, effort_enabled
@@ -537,11 +537,16 @@ def _journey_turn(run, request, state, route, recognise_memory):
     if route.intent.key in ('trip_plan', 'entry_policy') and recognise_memory(request, state) is not None:
         return False
     text = _fold(request.text)
-    # A refusal anywhere in the turn also vetoes entry and factual questions, before any early return.
-    if journey_read_only(text) or _META_REQUEST.match(text):
+    # Allow-list (#2644, direction A): any decision, wait, permission or negation in the turn holds the journey,
+    # before any early return, so it also vetoes entry and factual questions.
+    if journey_hold(text) or _META_REQUEST.match(text):
         return False
-    # A refusal or a wait for approval earlier in this stretch still holds: the next travel question is not consent.
-    if any(journey_read_only(_fold(turn.text)) for turn in state.history if turn.role == 'traveler'):
+    # Nor may anything said earlier in this stretch: the next travel question is not consent. When the Memory mask
+    # changed, dropped or withheld an earlier turn, what the traveler said there is unknown, so the journey waits too.
+    stretch = state.stretch
+    if stretch is not None and (stretch.withheld or stretch.masked):
+        return False
+    if any(journey_hold(_fold(turn.text)) for turn in state.history if turn.role == 'traveler'):
         return False
     if route.intent.key == 'entry_policy' or (route.by == 'state' and entry_question(request.text) is not None):
         return True
@@ -550,7 +555,7 @@ def _journey_turn(run, request, state, route, recognise_memory):
     if route.by != 'state' or len(state.history) < 2 or state.history[-1].role != 'lio':
         return False
     previous = next(_prior_turns(run, state), None)
-    return bool(previous and previous == _fold(state.history[-2].text) and not journey_read_only(previous)
+    return bool(previous and previous == _fold(state.history[-2].text) and not journey_hold(previous)
                 and travel_request(previous, _CITY) and travel_reply(state.history[-1].text, text))
 
 

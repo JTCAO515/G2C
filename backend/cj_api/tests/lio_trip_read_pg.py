@@ -427,6 +427,16 @@ def main(config, conninfo):
          'I have no trips booked yet. I do not authorize another journey. Can you plan a trip to Shanghai?'),
         ('I have no trip planned. Plan 3 days in Shanghai.',
          'I have no trip planned. Please do not open one. Plan 3 days in Shanghai.'),
+        ('我还没保存过任何旅行计划。帮我规划上海三日游。', '我还没保存过任何旅行计划。这次也不要保存。帮我规划上海三日游。'),
+        ('Plan a trip to Shanghai with no shopping.',
+         'Plan a trip to Shanghai with no shopping. Do not create a trip.'),
+        ('Plan a trip to Shanghai with no early starts.', 'Plan a trip to Shanghai. No new trips please.'),
+        ('Plan a trip to Beijing with no museums.', 'Plan a trip to Beijing with no museums. Ask first.'),
+    )
+    # #2644 direction A (allow-list, approved by the coordinator on 12-18): a decision, wait, permission or negation
+    # anywhere in the message holds the journey until the save, so these travel clauses no longer create one either.
+    # Before direction A each first item created a journey here.
+    held = (
         ('帮我规划上海三日游。不要安排购物行程。', '帮我规划上海三日游。不要安排购物行程，也不要新增出行。'),
         ('帮我规划上海三日游。不要安排太早的行程。', '帮我规划上海三日游。不要安排太早的行程，别刷新上次活动时间。'),
         ("I haven't saved any trips yet. Plan 3 days in Shanghai.",
@@ -435,7 +445,6 @@ def main(config, conninfo):
          "I haven't saved a trip yet. Don't create one. Can you plan a trip to Shanghai?"),
         ("I don't have any saved trips. Plan 3 days in Shanghai.",
          "I don't have any saved trips. Plan 3 days in Shanghai. Don't save this one either."),
-        ('我还没保存过任何旅行计划。帮我规划上海三日游。', '我还没保存过任何旅行计划。这次也不要保存。帮我规划上海三日游。'),
         ("I want to visit China. I don't want to spend too much on this trip.",
          "I want to visit China. I don't want you to change my current trip."),
         ("Plan a trip to Shanghai. I don't want to change hotels on this trip.",
@@ -445,9 +454,6 @@ def main(config, conninfo):
         ("Plan 3 days in Shanghai. Please don't make the trip too tiring for my parents.",
          "Plan 3 days in Shanghai. Please don't make a new trip for my parents."),
         ('帮我规划上海三日游。不要安排太多走路的行程。', '帮我规划上海三日游。不要调整我原来走路太多的行程。'),
-        ('Plan a trip to Shanghai with no shopping.', 'Plan a trip to Shanghai with no shopping. Do not create a trip.'),
-        ('Plan a trip to Shanghai with no early starts.', 'Plan a trip to Shanghai. No new trips please.'),
-        ('Plan a trip to Beijing with no museums.', 'Plan a trip to Beijing with no museums. Ask first.'),
         ('Plan a trip to Shanghai. Please confirm the museum opening hours first.',
          'Plan a trip to Shanghai. Please ask me first before opening a trip.'),
         ('Plan a trip to Shanghai. I will wait until I can confirm the exhibition date before buying tickets.',
@@ -477,8 +483,16 @@ def main(config, conninfo):
             [(same, touched)] = activity(owner)
             assert same == jid and touched > created, travel
             assert journeys(owner) == [(jid, 'auto', 'active', True)]
+        for i, (travel, other) in enumerate(held):
+            subject = f'm4-synthetic-held-{i}'
+            owner = scope_for(ISSUER, subject)
+            for text in (travel, other):
+                for pending in (False, True):
+                    chat(text, pending, subject)
+                    assert activity(owner) == [], text
         assert counts() == (initial[0] + len(pairs), *initial[1:])
-    print(f'PASS travel clauses create and touch {len(pairs)} separate journeys; same-place controls do neither')
+    print(f'PASS travel clauses create and touch {len(pairs)} separate journeys; same-place controls do neither; '
+          f'{len(held)} held clauses wait for the save')
 
 
 if __name__ == '__main__':

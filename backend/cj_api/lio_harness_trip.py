@@ -269,45 +269,9 @@ def _waits_for_decision(sentence):
     return False
 
 
-# Paraphrases of "wait for my approval" do not converge on a pattern, and the two errors are not equal: holding a
-# journey back only defers it to a later turn or the first save, while creating one overrides the traveler. So one
-# sentence that both speaks of a traveler's decision and names a journey (or creating one) holds the write. Facts
-# confirmed without a journey in the same sentence ("confirm my hotel", "确认展览日期") are left to the rules below.
-_DECISION_EN = re.compile(
-    r'\b(?:approv(?:e[sd]?|al|ing)|confirm(?:s|ed|ing|ation)?|consent(?:s|ed|ing)?|authori[sz](?:e[sd]?|ing|ation)|'
-    r'permi(?:t|ts|tted|ssion)|agree(?:s|d|ing|ment)?|sign(?:s|ed)? off|go-ahead|green light)\b')
-_DECISION_ZH = re.compile(r'确认|同意|批准|授权|允许|许可|点头')
-_JOURNEY_EN = re.compile(rf'\b(?:{_TRIP_NOUN}|creat(?:e[sd]?|ing|ion)|open(?:ing)? (?:a|one|the|it|new))\b')
-_JOURNEY_ZH = re.compile(r'出行|行程|旅程|新建|创建|建立|开启|再[建开]|[建开](?:一|新)?[个趟份]')
-
-
-# Two narrow readings are not a wait. A trip named only as the time or setting of a fact ("my hotel for this trip",
-# "确认开放时间再安排行程"), and a decision the traveler states as already given, with no condition or negation in it.
-_JOURNEY_SETTING_EN = re.compile(rf'\b(?:for|before|during|on|of) (?:my|our|this|the) {_TRIP_NOUN}\b')
-_JOURNEY_SETTING_ZH = re.compile(r'(?:再|然后)(?:安排|规划)(?:一下)?行程')
-_GIVEN_EN = re.compile(
-    r"(?:i|we) (?:(?:have|hereby|already) )*(?:authori[sz]e[sd]?|agreed?|approved?|consent(?:ed)?)(?: you)?(?: to)? "
-    r'(?:creat|open|start|mak)')
-_GIVEN_ZH = re.compile(r'我们?(?:之前)?(?:已经?)?(?:同意|批准|授权|允许)你?(?:创建|新建|建立|开)')
-_CONDITION = re.compile(
-    r"\b(?:until|till|unless|if|when|once|after|before|wait|first|not|never|only|yet)\b|n't|"
-    r'不|没|别|勿|再|后|(?<![之以])前|才|等|如果|只有')
-
-
-def _decision_on_journey(sentence):
-    sentence = sentence.strip()
-    if (_GIVEN_EN.match(sentence) or _GIVEN_ZH.match(sentence)) and not _CONDITION.search(sentence):
-        return False
-    sentence = _JOURNEY_SETTING_ZH.sub('', _JOURNEY_SETTING_EN.sub('', sentence))
-    return bool((_DECISION_EN.search(sentence) and _JOURNEY_EN.search(sentence))
-                or (_DECISION_ZH.search(sentence) and _JOURNEY_ZH.search(sentence)))
-
-
 def journey_read_only(text):
     words = ' '.join(text.split())
     if _READ_ONLY.search(words) or _NO_PERMISSION.search(words):
-        return True
-    if any(_decision_on_journey(part) for part in re.split(r'[.!?。！？;；]', words.casefold())):
         return True
     # A wait instruction can share a clause with a pace preference.
     if any(_WAIT_FOR_OWNER.search(part.strip()) or _waits_for_decision(part)
@@ -318,6 +282,32 @@ def journey_read_only(text):
     if _NO_WRITE_ZH.search(remaining) or _NO_WRITE_EN.search(remaining) or planning_withdrawn(remaining):
         return True
     return any(_holds_write(part.strip()) for part in re.split(r'[.!?。！？;；]', remaining))
+
+
+# #2644, direction A (coordinator, 12-18): an allow-list, not a list of refusals. Two reviews showed that the ways a
+# traveler withholds consent do not converge on patterns. A journey is ensured only from a plain travel request: any
+# word of a decision, a wait, a permission or a negated action, anywhere in the text, holds it until a later turn or
+# the first save. Holding is cheap; creating against the traveler's wish is not.
+_HOLD_EN = re.compile(
+    r"\b(?:approv\w*|confirm\w*|consent\w*|authori[sz]\w*|permit\w*|permission|agree\w*|allow\w*|ok|okay|"
+    r'sign(?:s|ed|ing)? off|go-ahead|green light|decid\w*|decision|say so|wait\w*|until|till|hold\w*|paus\w*|'
+    r'hang on|pending|provided|unless|contingent|depending|later|not yet|let me|ask (?:me|us)|check with|'
+    r'once|as soon as|as long as|if|in case|assuming|subject to|(?:when|after|before) (?:i|we|you|it)|ready|'
+    r'maybe|perhaps|might|unsure|not sure|undecided|think\w*|skip\w*|cancel\w*|'
+    r"don't|do not|doesn't|does not|didn't|did not|won't|will not|not|never|nothing|without|no need|stop|rather)\b|n't\b")
+_HOLD_ZH = re.compile(
+    r'确认|同意|批准|批了|授权|允许|许可|点头|拍板|决定|想好|没定|未定|说了算|定了|再说|再看|看看再|想想|考虑|等我|等等|等一下|'
+    r'先别|别急|先不|暂时不|暂不|先问|问过我|问问我|问我|看情况|之后再|以后再|然后再|再[建开动弄]|才算|才能|'
+    r'一旦|如果|要是|假如|假设|的话|只要|前提|条件|取决|准备好|待定|回头再|稍后|过会|改天|晚点|缓一缓|放一放|且慢|慢着|'
+    r'等到|等候|等待|等着|等会|等下|也许|可能|不确定|取消|'
+    r'(?<![特区性类级个告分差识辨鉴派])别|[勿甭]|不要|不想|不用|不许|不准|不必|禁止|无需|没让|未经')
+
+
+def journey_hold(text):
+    """True unless the text could only be a plain request about travel (see above). Every refusal journey_read_only
+    recognises is also a hold."""
+    words = ' '.join(text.casefold().replace('\u2019', "'").replace('\u2018', "'").split())
+    return bool(_HOLD_EN.search(words) or _HOLD_ZH.search(words) or journey_read_only(words))
 
 
 # The router sends even "plan my homework" to the old chain. Here the request must target a trip,
