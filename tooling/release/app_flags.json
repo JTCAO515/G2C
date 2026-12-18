@@ -169,6 +169,7 @@
     { "setting": "G2C_OFFLINE_MODE_ENABLED", "plist": "G2COfflineModeEnabled" },
     { "setting": "G2C_ME_UNDERSTANDING_ENABLED", "plist": "G2CMeUnderstandingEnabled" },
     { "setting": "G2C_ONBOARDING_PROFILE_ENABLED", "plist": "G2COnboardingProfileEnabled" },
+    { "setting": "G2C_ME_AVATAR_ENABLED", "plist": "G2CMeAvatarEnabled" },
     { "setting": "G2C_LOCAL_HELP_DIAL_ENABLED", "plist": "G2CLocalHelpDialEnabled" },
     { "setting": "G2C_REMINDER_CHAT_CARDS_ENABLED", "plist": "G2CReminderChatCardsEnabled" },
     { "setting": "G2C_REMINDER_MUTED_HEADER_ENABLED", "plist": "G2CReminderMutedHeaderEnabled" },
