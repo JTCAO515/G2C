@@ -1,5 +1,22 @@
 import Foundation
 
+/// The App's ICP filing number (#3433), shown in Settings > About. Fixed text, no switch. The number is the same
+/// in both app languages and is not translated; only the label is.
+enum LioIcpFiling {
+    static let number = "粤ICP备2026210160号-2A"
+    /// The public MIIT query site. Tapping the row opens it in the system browser; the App itself sends nothing.
+    static let queryURL = URL(string: "https://beian.miit.gov.cn/")!
+
+    static func label(_ language: LioLanguage) -> String {
+        language.text("ICP Filing No.", "ICP备案号")
+    }
+
+    /// The whole line, as VoiceOver reads it and as the tests pin it.
+    static func line(_ language: LioLanguage) -> String {
+        language.text("ICP Filing No.: ", "ICP备案号：") + number
+    }
+}
+
 /// The one-card actions also run in the host-side Swift tests.
 @MainActor enum LioMeCardActions {
     static func editingDisabled(profile: LioMeProfileModel, clearing: Bool) -> Bool {
@@ -29,6 +46,37 @@ import Foundation
 #if os(iOS)
 import SwiftUI
 import UIKit
+
+/// The filing-number row for Settings > About (#3433): label on the left, the number on the right, and a tap opens
+/// the MIIT query site in the system browser (a plain link: no request from the App, nothing sent).
+public struct LioIcpFilingRow: View {
+    let language: LioLanguage
+
+    public init(language: LioLanguage) { self.language = language }
+
+    public var body: some View {
+        Link(destination: LioIcpFiling.queryURL) {
+            HStack(spacing: 12) {
+                LioMeRowIcon("checkmark.seal")
+                // The number goes under the label: beside it, a long number is broken across three lines.
+                VStack(alignment: .leading, spacing: 4) {
+                    LioMeBilingual(language, "ICP Filing No.", "ICP备案号")
+                    Text(verbatim: LioIcpFiling.number)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "arrow.up.right.square").font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+            }
+            .frame(minHeight: 52)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(LioIcpFiling.line(language))
+        .accessibilityAddTraits(.isLink)
+        .accessibilityIdentifier("lio.me.icp-filing")
+    }
+}
 
 /// What the host gives the rebuilt Me page (#2672). Settings and account actions stay the host's: the page only
 /// arranges them.
@@ -1038,6 +1086,7 @@ struct LioMeSettingsPage: View {
                 .frame(minHeight: 52)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("lio.me.version")
+                LioIcpFilingRow(language: language)
             } header: {
                 LioMeSectionTitle(language: language, en: "About", zh: "关于")
             }
