@@ -145,6 +145,15 @@ class TraceKeys(unittest.TestCase):
         keys = [entry['key'] for entry in host.slim_trace(dict(calls=calls))['calls']]
         self.assertEqual(keys, ['model.tool_turn.0', None, None, 'tool.0.0', 'tool.0.1', None, 'tool.0.2'])
 
+    def test_a_call_the_runner_refused_before_taking_a_key_has_none(self):
+        # Review of #3443: after an official page could not be read, a later `fact` is answered with PAGE_UNREADABLE and sends
+        # nothing; and a tool whose switch went off mid-turn gets `unavailable`. Neither has a row, so the next call keeps its key.
+        calls = [self.model(), self.entry('fact', ok=False, content=tools.PAGE_UNREADABLE),
+                 self.entry('lookup_fact'), self.entry('transit_route', ok=False, content=tools.unavailable('transit_route')),
+                 self.entry('visitor_fact')]
+        keys = [entry['key'] for entry in host.slim_trace(dict(calls=calls))['calls']]
+        self.assertEqual(keys, ['model.tool_turn.0', None, 'tool.0.0', None, 'tool.0.1'])
+
     def test_the_two_local_tools_are_the_ones_the_runner_answers_without_an_operation(self):
         self.assertEqual(tools.LOCAL_NAMES, (tools.ASK_USER, tools.SHOW_CARD))
 
