@@ -19,6 +19,7 @@ from cj_trip.journey_tool import parse_arguments, tool_result
 from .composition import CompositionUnavailable
 from .journey_routes import default_trip_id
 from .lio_harness.data import TurnRequest, WriteAction, WriteStatus, write_action
+from .lio_harness.trip_edit import EDIT_TARGET
 
 _UNKNOWN = WriteStatus('trip_save', '行程修改建议', 'submitted_unknown')
 _UNAVAILABLE = (CommitUnknown, TimeoutError, ConnectionError, OperationalError)
@@ -50,6 +51,10 @@ class TripSavePort:
             raise Denied('not a trip_save action for this turn')
         return 'trip-ops-' + action.key[:32]
 
+    def existing(self, action: WriteAction) -> WriteStatus | None:
+        """None only if the original key is known to have no receipt."""
+        return self._read(self._action_id(action), missing=None)
+
     def submit(self, action: WriteAction) -> WriteStatus:
         action_id = self._action_id(action)
         # A replay may carry invalid arguments or refer to handles removed by the original action.
@@ -62,10 +67,13 @@ class TripSavePort:
         except ValueError:
             return WriteStatus('trip_save', '行程修改建议', 'failed', '行程修改的格式不正确。')
         try:
-            self._ensure_journey()
+            # A delayed edit may not create a replacement journey after the original ended.
+            editing = action.target == EDIT_TARGET
+            if not editing:
+                self._ensure_journey()
             result = self.journey.propose(run_id=self.request.run_id, n=self.n, ops=ops,
                                           message_scope=self.request.account, handles_as_of=self.handles_as_of,
-                                          action_id=action_id)
+                                          action_id=action_id, **({'require_shown_trip': True} if editing else {}))
         except CheckViolation as error:
             # 0068 rejects the host's URL-based MESSAGE scope. Never invent an alias or expose the failing row.
             if error.diag.constraint_name != 'cj_trip_ops_proposal_message_scope_check':

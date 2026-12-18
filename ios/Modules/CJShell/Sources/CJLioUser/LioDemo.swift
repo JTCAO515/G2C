@@ -186,7 +186,7 @@ enum LioDemo {
             source: LioSource(id: "sample-metro", title: lang.text("Metro signs · Demo example", "地铁指示牌 · 演示示例"), url: nil),
             layout: preview ? (.split, [
                 .init(tool: "payment-guide", parameters: [:], label: lang.text("Payment setup guide", "打开支付开通指南")),
-                .init(tool: "taxi", parameters: [:], label: lang.text("Get a taxi", "打车"))
+                .init(tool: "taxi", parameters: [:], label: lang.ride("Get a ride", "打车"))
             ], [
                 .init(label: lang.text("What if payment fails?", "付不了怎么办"), ticket: String(repeating: "a", count: 43)),
                 .init(label: lang.text("Older question", "更早的问题"), ticket: nil)

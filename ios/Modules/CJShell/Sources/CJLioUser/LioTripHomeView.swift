@@ -459,7 +459,7 @@ struct LioTripHome: View {
             nowText(language.text("Back to your hotel", "回酒店"),
                     language.text("\(hotel.place.nameEN) · \(hotel.place.nameZH)", hotel.place.nameZH))
             if taxiEntry != nil {
-                primary(language.text("Taxi back", "打车回酒店"), "lio.trip-home.now.taxi") { sheet = .taxi }
+                primary(language.ride("Ride back", "打车回酒店"), "lio.trip-home.now.taxi") { sheet = .taxi }
             }
             secondary(language.text("Show the driver", "给司机看"), "lio.trip-home.now.driver") { sheet = .driver }
         } else {

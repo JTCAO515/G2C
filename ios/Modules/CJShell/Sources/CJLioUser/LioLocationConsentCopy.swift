@@ -15,8 +15,10 @@ enum LioLocationConsentCopy {
     /// #2353: the "Where am I?" wording is shown only in builds where that feature is on, so the copy never names a
     /// feature the traveller cannot see. The wording is the coordinator's draft of 2026-12-03 on the ticket.
     static func points(_ language: LioLanguage,
-                       whereAmI: Bool = LioLocalAddressFeature.enabledInBuild) -> [Point] {
-        [
+                       whereAmI: Bool = LioLocalAddressFeature.enabledInBuild,
+                       paths: LioPrivacyPaths? = nil) -> [Point] {
+        let path = paths?.location(language) ?? language.text("Me → Location", "「我的 → 位置」")
+        return [
             Point(id: "purpose", symbol: "mappin.and.ellipse", title: language.text("What for", "用途"),
                   text: whereAmI
                   ? language.text("To set your taxi pickup point, find places near you and show your current address in Chinese (“Where Am I?”).",
@@ -37,8 +39,8 @@ enum LioLocationConsentCopy {
                   text: language.text("We don't keep your location with your account. Amap and DiDi handle it under their own privacy policies.",
                                       "我们不会把你的位置和账号一起保存。高德和滴滴按各自的隐私政策处理。")),
             Point(id: "change", symbol: "switch.2", title: language.text("Change your mind", "撤回"),
-                  text: language.text("Turn this off anytime in Me → Location, or in iOS Settings.",
-                                      "可随时在「我的 → 位置」或系统设置中关闭。")),
+                  text: language.text("Turn this off anytime in \(path), or in iOS Settings.",
+                                      "可随时在\(path)或系统设置中关闭。")),
             Point(id: "without", symbol: "keyboard", title: language.text("Without it", "不同意"),
                   text: language.text("You can type a place instead; everything else still works.",
                                       "不同意也可以手动输入地点，其他功能不受影响。")),
