@@ -26,6 +26,7 @@ from cj_api.lio_harness.intents import BY_KEY  # noqa: E402
 from cj_api.lio_harness.ports import perform  # noqa: E402
 from cj_api.lio_harness.router import Route  # noqa: E402
 from cj_api.local_app import LocalDatabase  # noqa: E402
+from cj_trip.journey import handles  # noqa: E402
 from cj_trip.journey_ops import JourneyOps  # noqa: E402
 
 CLAIMS = ('I have updated your trip.', '我已经改好你的行程了。')
@@ -48,15 +49,17 @@ def main(config, conninfo):
     assert perform(port, plan).state == 'proposed'
     base.app_accept(port, plan)
     journeys = port.journey
-    snapshot, _ = trip.hooks(database, enabled=lambda: True)
+    snapshot, changes = trip.hooks(database, enabled=lambda: True)
     read = trip.write_reader(database, enabled=lambda: True)
+    # The chat segment opens here: whatever the traveler accepts later reaches section 6 as a change, as on the host.
+    opened = rows('SELECT clock_timestamp()')[0][0]
 
     def message(number, text='改个名字'):
         return replace(port.request, run_id=f'run-write-{number}', message_id=f'message-write-{number}', text=text)
 
     def state_for(request, runs):
         started = rows('SELECT clock_timestamp()')[0][0]
-        return TurnState(trip=snapshot(owner, started), writes=read(owner, runs),
+        return TurnState(trip=snapshot(owner, started), writes=read(owner, runs), updates=changes(owner, started, 'zh'),
                          history=(HistoryTurn('traveler', '把名字改一下'), HistoryTurn('lio', '好的。')),
                          stretch=Stretch('stretch-write', started, 1))
 
@@ -75,6 +78,10 @@ def main(config, conninfo):
             found |= {request.run_id, request.message_id, write_action(request, 'trip_save', '', trip.EDIT_TARGET, {}).key}
         found |= {write_action(request, 'trip_save', '', trip.EDIT_TARGET, {}).key[:32] for request in requests}
         found |= {port.request.run_id, port.request.message_id, plan.key, plan.key[:32]}
+        with journeys.repository.transaction() as cur:
+            # The item and wish ids section 4 turns into d1.1 / w1 handles: those must not reach the model either.
+            journey = journeys.store.active_in(cur)
+            found |= set(handles(journeys.store.snapshot_in(cur, journey, None)).values())
         for row in rows('SELECT proposal_id,journey_id,trip_id,lio_action_id,ops_sha256,base_sha256 '
                         'FROM cj_trip_ops_proposal WHERE scope=%s', journeys.scope):
             found |= {str(value) for value in row if value}
@@ -85,10 +92,15 @@ def main(config, conninfo):
         assert [section.number for section in assembled.sections] == ['1', '2', '3', '4', '5a', '5', '6', '7']
         everything = json.dumps([[section.text for section in assembled.sections], list(assembled.messages), list(results)],
                                 ensure_ascii=False, default=str)
+        # Section 4 must hold the trip: an empty one would make the scan below pass without reading anything.
+        assert state.trip is not None and '北京' in assembled.sections[3].text, assembled.sections[3].text
         hidden = identifiers(request, *requests)
         assert len(hidden) >= 6, hidden
         leaked = sorted(value for value in hidden if value in everything)
         assert not leaked, leaked
+        # Shortened or reshaped ids are not in `hidden`: no id-like string may reach the model at all.
+        shaped = sorted({match.group(0) for pattern in (checks._UUID, checks._HEX) for match in pattern.finditer(everything)})
+        assert not shaped, shaped
 
     none = message(0)
     before = state_for(none, ())
@@ -129,6 +141,7 @@ def main(config, conninfo):
     base.app_accept(replace(port, request=lost), action)
     done = state_for(lost, (lost.run_id,))
     assert [write.state for write in done.writes] == ['done'], done.writes
+    assert any('北京慢游' in line for line in done.updates), ('the accepted rename reaches section 6', done.updates)
     assert stopped(lost, done) == [False, False]
     decided = edit(lost, '北京慢游', done)
     assert decided.ok and decided.content == trip.ACCEPTED, decided
