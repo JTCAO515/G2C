@@ -35,6 +35,12 @@ def _about_lio(request, state):
 
 BUILT_IN_PROGRAMS = {'about_lio': _about_lio}
 
+# Appended by code when a tool made a driver card that this reply will not carry: the model was told the card would
+# appear, so its text may point at it.
+NO_DRIVER_CARD = {'zh': '（这次没能附上给司机看的卡片，请直接把目的地的名称和地址拿给司机确认。）',
+                  'en': '(I could not attach the driver card this time. Please show the driver the destination’s name '
+                        'and address directly.)'}
+
 
 def _trace(request, gate, route):
     packs = [key for key in (route.intent.pack, *route.intent.aux_packs) if key]
@@ -106,6 +112,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
+    made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
@@ -123,6 +130,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             settled = trip_edit.settle(draft.text, trace['calls'], request)
             trace['trip_edit'] = trip_edit.outcome(trace['calls'])
             draft = replace(draft, text=settled, finish='stop')
+        if draft.show:
+            made = draft.show
+        elif made:
+            draft = replace(draft, show=made)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -132,6 +143,9 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
+                show = (*show, *draft.show)
+            elif made and text.strip():
+                text = text.rstrip() + '\n\n' + NO_DRIVER_CARD['zh' if request.locale == 'zh' else 'en']
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break

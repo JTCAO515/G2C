@@ -207,6 +207,9 @@ LIO_SWITCHES=frozenset({
     # tool.currency.1, no cost; cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays
     # off. The worker must be able to reach www.ecb.europa.eu before it is turned on (read back first).
     'CJ_LIO_HARNESS_CURRENCY',
+    # #2735 F3: the new chain's model may call lookup_fact, ask_user and make_show_card (no external request, no cost).
+    # Registered only; absent = off.
+    'CJ_LIO_HARNESS_F3_TOOLS',
     # #2666 (R-1b): the Lio extraction skips private turns and publishes only what the label guard records
     # (cj_api.lio_memory_v3; worker reads it; only 'off'/'on', anything else is off and one audit line). Registered only:
     # absent stays off. Once it has been on, turning it off is reported first (ADR-0015).

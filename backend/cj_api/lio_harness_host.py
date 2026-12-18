@@ -45,7 +45,7 @@ from .lio_harness.switch import trip_edit_enabled
 from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
@@ -401,9 +401,8 @@ class WorkerTools:
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
         # the list is exactly TOOLS, as before.
         extra = () if self.edit is None else (edit_tool(),)
-        if currency_enabled():
-            return tools.TOOLS + tools.OPTIONAL_TOOLS + extra
-        return tools.TOOLS + extra
+        return (tools.TOOLS + (tools.OPTIONAL_TOOLS if currency_enabled() else ())
+                + (tools.F3_TOOLS if f3_tools_enabled() else ()) + extra)
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
