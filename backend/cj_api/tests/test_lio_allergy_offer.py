@@ -144,6 +144,82 @@ class NegationsInTheSameMessage(unittest.TestCase):
                 self.assertIsNone(offer(text))
 
 
+class ReviewCases(unittest.TestCase):
+    """Every sentence the two reviews of #3442 gave, simplified and traditional, with the foods ticked afterwards."""
+    CASES = (
+        ('我对花生过敏不能吃', (), ('peanut',)),
+        ('我对花生过敏所以不能吃花生', (), ('peanut',)),
+        ('我花生过敏不能吃花生酱', (), ('peanut',)),
+        ('我对花生和鸡蛋过敏不能吃', (), ('peanut', 'egg')),
+        ("I'm allergic to peanuts so no peanuts please", (), ('peanut',)),
+        ('I have a peanut allergy so no satay for me', (), ('peanut',)),
+        ('I am allergic to peanuts so I want food without peanuts', (), ('peanut',)),
+        ('Peanut allergy - no peanuts at all', (), ('peanut',)),
+        ('I do not eat peanuts because I am allergic', (), ('peanut',)),
+        ('我除了花生没有别的过敏', (), ('peanut',)),
+        ("I can eat anything except peanuts, I'm allergic", (), ('peanut',)),
+        ('我什么都能吃，除了花生，过敏', (), ('peanut',)),
+        ("I'm only allergic to peanuts, no other allergies", (), ('peanut',)),
+        ('No peanuts please, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('Please make sure there are no peanuts, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('Peanuts are not ok for me, I am also allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('花生一点都不能吃，我对鸡蛋也过敏', ('我对花生过敏',), ('peanut', 'egg')),
+        ('Without peanuts please, I am allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ('过敏的是花生不是鸡蛋', (), ('peanut',)),
+        ('过敏的是花生，不是鸡蛋', (), ('peanut',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '说错了，不是花生'), ('egg',)),
+        ('我對花生不過敏，對芝麻過敏', (), ('sesame',)),
+        ('我對芝麻過敏，花生不過敏', (), ('sesame',)),
+        ('我對花生不過敏，不過對芝麻過敏', (), ('sesame',)),
+        ('我對花生過敏，芝麻沒事', (), ('peanut',)),
+        ('我對花生過敏，芝麻沒問題', (), ('peanut',)),
+        ('我對鸡蛋過敏', ('我對花生過敏', '我現在對花生不過敏了'), ('egg',)),
+        ('我沒有任何過敏', (), None),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'I can eat peanuts now'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "Peanuts don't bother me anymore"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "I've outgrown my peanut allergy"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "I'm over my peanut allergy"), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'The doctor cleared me for peanuts'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生我已经脱敏了'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '我对花生的过敏已经消失了'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生过敏已经痊愈'), ('egg',)),
+        ('我对花生不过敏，对芝麻过敏', (), ('sesame',)),
+        ("I'm allergic to peanuts, not tree nuts", (), ('peanut',)),
+        ("I'm allergic to peanuts but not sesame", (), ('peanut',)),
+        ('我对花生过敏，芝麻没事', (), ('peanut',)),
+        ('我对花生过敏，可以吃鸡蛋', (), ('peanut',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Actually peanuts are fine for me now.'), ('egg',)),
+        ('I am allergic to peanuts, eggs and sesame', (), ('peanut', 'egg', 'sesame')),
+        ('我对花生，鸡蛋过敏', (), ('peanut', 'egg')),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Sorry I was wrong about the hotel.'), ('peanut', 'egg')),
+        ("I don't have a peanut allergy", (), None),
+        ('Are peanuts ok? I am allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+    )
+
+    def test_each_case(self):
+        for now, said, expected in self.CASES:
+            with self.subTest(now=now, said=said):
+                self.assertEqual(offer(now, *said), expected)
+
+    def test_an_allergy_and_a_request_in_one_clause_is_still_an_allergy(self):
+        # The regression of the first fix: "不能吃", "no peanuts please" next to the allergy must not make the clause a retraction.
+        for text in ('我对花生过敏不能吃', "I'm allergic to peanuts so no peanuts please", 'Peanut allergy - no peanuts at all'):
+            self.assertEqual(offer(text), ('peanut',), text)
+
+    def test_a_retraction_with_no_food_named_takes_everything_back_and_a_new_one_starts_again(self):
+        self.assertEqual(offer('I am allergic to eggs', 'I am allergic to peanuts and sesame.', 'I am not allergic any more'), ('egg',))
+
+    def test_a_retraction_beats_a_mention_of_the_same_food_in_the_same_message(self):
+        # What the message ends up saying about peanuts is that the traveler is not allergic; the weaker "fine" does not do that.
+        self.assertEqual(offer("I am allergic to peanuts, but I'm not allergic to peanuts"), ())
+        self.assertEqual(offer('我对花生过敏，但是花生不过敏'), ())
+
+    def test_the_lio_side_of_the_history_is_not_read(self):
+        history = TurnState(history=(HistoryTurn('traveler', 'Hello'), HistoryTurn('lio', 'You are allergic to sesame, right?')),
+                            memory='empty')
+        self.assertEqual(offers.offer(ask('I am allergic to eggs'), history).items, ('egg',))
+
+
 class OnlyTheNine(unittest.TestCase):
     def test_what_the_card_holds_is_a_subset_of_the_nine_in_order_and_has_no_other_field(self):
         self.assertEqual(tuple(field.name for field in dataclasses.fields(OfferShow)), ('kind', 'items'))
@@ -268,6 +344,14 @@ class Turn(unittest.TestCase):
                               ('notice', dict(notice=('a notice',))), ('no cards drawn', dict(shows=False))):
             with self.subTest(name=name):
                 self.assertEqual(self.offered((), **options), ())
+
+    def test_the_limit_of_cards_stops_the_offer_whatever_the_kinds(self):
+        # Four cards that are not ask cards (the limit lowered to the one card there is, so the kinds need not be invented).
+        from cj_api.lio_harness.data import DriverCard
+        one = (DriverCard('豫园'),)
+        with mock.patch('cj_api.lio_harness.cards.MAX_CARDS', 1):
+            self.assertEqual(self.offered(one), one)
+        self.assertEqual(len(self.offered(one)), 2)
 
     def test_a_reply_that_already_has_four_cards_or_one_of_the_kind_or_an_ask_card_gets_none(self):
         full = tuple(ShowCard('ask', f'您好{n}', 'g') for n in range(cards.MAX_CARDS))

@@ -118,7 +118,7 @@
 
 九个 key 对应 App 的 `LioFoodAllergen`（花生、坚果、虾蟹贝类、鱼、鸡蛋、牛奶和奶制品、小麦、大豆和豆制品、芝麻）。麸质、gluten 也读作 `wheat`。key 和接口形状已定，不再改。检查不过报 `card:not_allowed:items`（不在九类里）、`card:duplicate:items`、`card:order:items`、`card:count:items`（多于 9 个）。
 
-只在 `CJ_LIO_HARNESS_ALLERGY_OFFER=1`、宿主能显示卡片、`CJ_LIO_ALLERGY_NO_GUARANTEE=1`，且不是安全开头或拒答轮次时才放。**本段第一次提到过敏，或者这条消息让集合变大时才放；重复、取回（「我不过敏了」）、去掉某一项时不放。** 开着它时 `CJ_LIO_HARNESS_ALLERGY_CARD` 不再自动出卡（两个同开只放提议卡）。放在回答的最后一张；这条回答已经有 4 张卡时不放（没有改上限）。
+只在 `CJ_LIO_HARNESS_ALLERGY_OFFER=1`、宿主能显示卡片、`CJ_LIO_ALLERGY_NO_GUARANTEE=1`，且不是安全开头或拒答轮次时才放。**本段第一次提到过敏，或者这条消息让集合变大时才放；重复、取回（「我不过敏了」）、去掉某一项时不放。** 开着它时 `CJ_LIO_HARNESS_ALLERGY_CARD` 不再自动出卡（两个同开只放提议卡）。放在回答的最后一张；这条回答已经有 4 张卡、已经有同类卡、或已经有 `ask` 卡时不放（没有改上限）。
 
 **版本规则：新增卡种不升版；改已有卡种的字段才升 `cards.2`。** 依据：App 已能跳过不认识的卡种、其他卡照常显示（#2961、#3034，`LioShowCardsWireTests`）。所以 `local_help` 仍是 `cards.1`，旧 App 看不到这张卡，其余不受影响。
 

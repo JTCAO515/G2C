@@ -26,21 +26,27 @@ _FIND = re.compile('(?<![a-z])(?:' + '|'.join(words for words, _ in _ITEM_KEYS) 
 # whether to offer, and an offer for "I threw up" would be noise.
 _TRIGGER = re.compile(r'过敏|過敏|(?<![a-z])(?:allerg|anaphyla|epi-?pens?|coeliac|celiac)', re.I)
 # A clause that takes an allergy back outright: "I am not allergic any more", "没有任何过敏", "nobody here is allergic",
-# "My peanut allergy is gone". It removes the foods it names, all of them when it names none.
+# "My peanut allergy is gone", "花生我已经脱敏了". It removes the foods it names, all of them when it names none.
 _TAKEN_BACK = re.compile(
     r'不过敏|不再过敏|没(?:有)?(?:任何|什么)?(?:食物)?过敏|无(?:任何)?(?:食物)?过敏|不对[^，,。；;]{0,12}?过敏|不是[^，,。；;]{0,8}?过敏|过敏.{0,4}(?:好了|没了)|已经不过敏'
+    r'|脱敏|过敏.{0,6}(?:消失|痊愈|好了)'
     r'|\b(?:not|never|no longer|isn[’\']t|aren[’\']t|don[’\']t|doesn[’\']t|do not|does not)\s+(?:\w+\s+){0,3}allerg'
-    r'|\bno\s+(?:\w+\s+){0,2}allerg|\b(?:nobody|no one|none of us)\b|non-allergic|allergy[- ]free|outgrew|no longer have'
-    r'|allerg\w*\s+(?:is|are|has|have|went|was)\s+(?:gone|away|cleared|over)|(?:i was|i\'m|i am) wrong', re.I)
-# A clause that says a food is no trouble ("not tree nuts", "peanuts are fine now", "芝麻没事", "花生其实我可以吃"). Weaker than
-# the above: it removes only what was said in earlier messages, never what the same message says is an allergy, and not from a
-# question.
-_CLEAR = re.compile(r'\bnot\b|\bno\b|\bexcept\b|\bother than\b|\bwithout\b|\bfine\b|\bokay\b|\bok\b|\bsafe\b|\bno problem'
-                    r'|没事|没问题|不碍事|可以吃|能吃|不影响|除了', re.I)
+    r'|\bno\s+(?!(?:other|more|further|additional)\b)(?:\w+\s+){0,2}allerg|\b(?:nobody|no one|none of us)\b|non-allergic|allergy[- ]free|outgrew|outgrown|no longer have'
+    r'|allerg\w*\s+(?:is|are|has|have|went|was)\s+(?:gone|away|cleared|over)|\bover (?:my|the|his|her)\s+(?:\w+\s+){0,2}allerg'
+    r'|cleared me|(?:don|doesn)[’\']t bother', re.I)
+# A clause that says a food is no trouble ("peanuts are fine now", "芝麻没事", "花生其实我可以吃", "I can eat peanuts now"), or
+# that takes one named food out of what was just said ("..., not tree nuts", "过敏的是花生，不是鸡蛋"). Weaker than the above:
+# it removes only what was said in earlier messages, never what the same message says is an allergy, never from a question,
+# and never from a clause that itself brings up an allergy. "no peanuts please" and "不能吃花生" are requests, not retractions.
+_NEGATING = re.compile(r"\b(?:not|no|never|without)\b|n[’']t\b|不|没(?!事|问题)|别|无", re.I)
+_FINE = re.compile(r"\b(?:fine|ok|okay|safe)\b|\bno problem\b|\bcan eat\b.*\bnow\b|\bcan now (?:eat|have)\b|\bbother\b|(?<![不别没])(?:可以|能)吃|没事|没问题|不碍事|不影响", re.I)
+_NOT_FOOD = re.compile(r"^\s*(?:(?:but|and)\s+)?not\b|^\s*不是", re.I)
 _CLAUSES = re.compile(r'[^，,;；]+')
-_BREAK = re.compile(r'\b(?:but|however|although)\b|但是?|不过(?!敏)|而是', re.I)
+_BREAK = re.compile(r'\b(?:but|however|although)\b|但是?|不过(?!敏)|而是|(?=不是)', re.I)
 _ASKING = re.compile(r'[?？]|吗')
 _SENTENCES = re.compile(r'[^.!?。！？;；\n]+[.!?。！？;；\n]*')
+# The traditional characters of the words above and of the foods, so 對花生不過敏 reads like 对花生不过敏.
+_SIMPLE = str.maketrans('過對沒問題說錯現經後還點會體鮮這個們來嗎無癒脫蝦貝類魚雞麥麩質黃堅製乳', '过对没问题说错现经后还点会体鲜这个们来吗无愈脱虾贝类鱼鸡麦麸质黄坚制乳')
 
 
 def _named(sentence):
@@ -61,12 +67,19 @@ def _clauses(sentence):
     return out
 
 
+def _clears(clause):
+    """Whether a clause without an allergy in it says a food is no trouble or takes one out of what was just said."""
+    if _NOT_FOOD.match(clause):
+        return True
+    return bool(_FINE.search(clause)) and not _NEGATING.search(clause)
+
+
 def read(texts):
     """`(keys, mentioned)` after the traveler's messages in order: the keys of the nine now said to be an allergy, and whether
     an allergy was brought up and not taken back at all. A reading may be short or long: the traveler ticks on the App's page."""
     keys, mentioned = set(), False
     for text in texts:
-        for raw in _SENTENCES.findall(text):
+        for raw in _SENTENCES.findall(text.translate(_SIMPLE)):
             sentence = raw.strip()
             if not sentence:
                 continue
@@ -76,7 +89,7 @@ def read(texts):
                 if _TAKEN_BACK.search(clause):
                     names = _named(clause)
                     strong |= names if names else set(KEYS)
-                elif _CLEAR.search(clause) and not asked and _named(clause):
+                elif not _TRIGGER.search(clause) and not asked and _named(clause) and _clears(clause):
                     weak |= _named(clause)
                 else:
                     positive.append(clause)
