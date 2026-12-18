@@ -329,7 +329,7 @@ class WorkerModel:
             # The previous answer does not authorize sending the same data again.
             from cj_message.lio_plan_memory import allowed
             if not allowed(run.worker, run.binding):
-                from cj_agent.worker import Denied
+                from cj_run.core import Denied
                 raise Denied('memory permission changed before follow-up')
         messages = [dict(message) for message in (*run.memory, *request.messages)]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
@@ -347,7 +347,7 @@ class WorkerModel:
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
-            harness_place_labels=True, **named))
+            harness_place_labels=True, reask_settled=empty_reask_enabled(), **named))
         text, called = [], False
         try:
             with closing(chunks):
@@ -358,13 +358,9 @@ class WorkerModel:
                         text.append(chunk)
         except provider.ProviderUnknown as error:
             if filtered is None or filtered(error) is not True:
-                kind = provider.output_unusable(error) if empty_reask_enabled() else None
-                if kind is None:
-                    raise
-                # #2655: the call ended with nothing to use. Its attempt stays unknown in the usage journal and nothing
-                # of it (text or calls) goes on; verify sees an attempt without an answer and asks once more.
-                _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
-                return ModelTurn(finish=_UNUSABLE_FINISH[kind])
+                # Unknown includes a failed receipt write, a failed settlement or an incomplete wire.
+                # A parser tag on the exception cannot authorize another operation.
+                raise
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)
@@ -375,6 +371,12 @@ class WorkerModel:
         prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
         usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
                       cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
+        # Exhausting the registered stream includes Meter.settle and the completion guard.
+        # Never inspect this marker on the exception path, even if provider metadata exists.
+        kind = native_reply.get('unusable')
+        if kind is not None:
+            _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
+            return ModelTurn(finish=_UNUSABLE_FINISH[kind], usage=usage)
         if not called:
             return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']
@@ -537,7 +539,8 @@ def answer_memory(worker, binding, text):
             return (), 'not_granted'
         if status == 'empty':
             return (), 'empty'
-        if status == 'unavailable' or (status is None and guard_enabled() and status_enabled()):
+        if status == 'unavailable' or (status is None and guard_enabled() and
+                                       (status_enabled() or not allowed(worker, binding))):
             return (), 'withheld'
         # RuntimeRun.messages always puts the traveler's own instruction last.
         given = tuple(message for message in messages[:-1] if _is_memory(message))
