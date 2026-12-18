@@ -21,6 +21,8 @@ struct LioChatHomeView: View {
     let sessionIsCurrent: @MainActor () -> Bool
     let openTrip: () -> Void
     let useDraft: (String) -> Void
+    /// #3432 (`G2C_RD_NO_HOME_PILLS_ENABLED`): off removes the Eat/Go/See/Stay row; the input asks the same questions.
+    var showsShortcuts = LioRedesignFlags.current.showsChatHomeShortcuts
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -63,11 +65,14 @@ struct LioChatHomeView: View {
                     LioNowStrip(copy: now, action: openTrip)
                 }
                 // SPEC §10: after signing in, the lion with the greeting rows, then the shortcuts.
-                LioChatHomeLion(pose: pose, hops: hops, language: language)
+                // Only the shortcut row changes the pose, so without it the lion keeps its greeting.
+                LioChatHomeLion(pose: showsShortcuts ? pose : .hello, hops: hops, language: language)
                     .lioHandoffEntrance(.greetingRow)
                     .lioHandoffFocus()
                 Group {
-                    shortcuts
+                    if showsShortcuts {
+                        shortcuts
+                    }
                     if let context {
                         ideas(city: context.ideaCity)
                     }
