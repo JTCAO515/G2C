@@ -26,6 +26,8 @@ public struct LioRedesignFlags: Sendable {
         case tripMapSheet = "G2CRDTripMapSheetEnabled"
         /// #2691: the "today" map card on the trip home.
         case todayMap = "G2CRDTodayMapEnabled"
+        /// Illustrated Metro city cards (one picture per city id). Off by default; the line drawing stays.
+        case metroTiles = "G2CRDMetroTilesEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])
