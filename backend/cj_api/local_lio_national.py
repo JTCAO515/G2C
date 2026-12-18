@@ -200,14 +200,17 @@ _CONSTRAINT_CONTENT=re.compile(
     r"\b(?:eat\w*|drink\w*|spicy|pork|beef|meat|seafood|fish|vegetarian|vegan|alcohol|gluten|nuts?|dair(?:y|ies)|"
     r"walk\w*|climb\w*|stairs|hik\w*|stand\w*|wheelchair|museums?|temples?|parks?|shopping|crowds?|queues?|"
     r"nightlife|bars?|clubs?|early|late|book(?:ed|ing)?|reserved)\b|"
-    r"吃|喝|辣|肉|海鲜|素|酒|走|爬|楼梯|站|博物馆|寺|庙|公园|购物|人多|排队|早|晚|出门|订(?:好|了)?|预订",re.I)
+    r"吃|喝|辣|肉|海鲜|素|酒|走路|走太|走远|爬|楼梯|站着|站太久|博物馆|寺|庙|公园|购物|人多|排队|太早|早起|早上|太晚|晚上|晚饭|出门|订(?:好|了)?|预订",re.I)
+# Where or how the save is kept is the save itself ("不要上传到网站，保存"), and so is a date bound.
+_STORAGE_CONTENT=re.compile(r"\b(?:upload\w*|sync\w*|cloud|account|online|server|device|phone|locally|local)\b"
+                            r"|网站|网上|账号|账户|上传|同步|云端|云|本地|本机|手机|设备|早于|晚于",re.I)
 # Nor can an undecided traveler ("I haven't decided, save it").
 _UNDECIDED_CONTENT=re.compile(r"\b(?:decid\w*|sure|ready|certain|settled|made up)\b|决定|想好|确定|拿定",re.I)
 
 
 # "不用问我，直接保存": waiving the question is itself the go-ahead. Only a whole clause is removed.
 _WAIVER=re.compile(r"(?:\b(?:there's\s+)?no need to|\bdon't need to|\byou needn't|不用|无需|不必)\s*(?:再|先)?\s*(?:ask(?:ing)?\s+(?:me|us)|check(?:ing)?\s+with\s+(?:me|us)|问我(?:们)?|询问我(?:们)?)\s*(?:first|again)?\s*(?=[,，;；。.!！]|$)",re.I)
-_BARE_TAIL=re.compile(r"\s*(?:(?:it|this|the|my|trip|plan|itinerary|for|me|please|now)\b\s*)*吧?\s*[。.!！]*\s*",re.I)
+_BARE_TAIL=re.compile(r"\s*(?:(?:it|this|the|my|trip|plan|itinerary|for|me|please|now|anyway|too)\b\s*)*(?:一下)?吧?\s*[。.!！]*\s*",re.I)
 _BARE_SAVE=r"(?:"+SAVE_ASSENT.pattern+r")(?:\s+(?:for me|please|now|anyway))?\s*吧?\s*"
 _SAVE_AFTER_WAIVER=re.compile(r"[,，;；]\s*(?:(?:just|please|so|then|and)\s+|直接|请|就|那就)*"+_BARE_SAVE+r"(?:[。.!！]+\s*)?",re.I)
 _SAVE_BEFORE_WAIVER=re.compile(r"\s*(?:(?:please|just)\s+)?"+_BARE_SAVE+r"[,，;；]\s*",re.I)
@@ -244,6 +247,8 @@ def _unrelated_negative(denial,tail,boundary,command):
     if not re.search(r'[a-z]{3,}|[\u4e00-\u9fff]',content,re.I) or _PRONOUN_CONTENT.search(content):return False
     if not (_CONSTRAINT_CONTENT.search(content) or _OTHER_OBJECT.match(content) or _TRIP_ACTIVITY.match(content)):
         return False
+    # The save itself must be bare: "I don't eat pork, save it tomorrow" keeps its condition.
+    if _STORAGE_CONTENT.search(content) or not _BARE_TAIL.fullmatch(command.string[command.end():]):return False
     return not any(pattern.search(content) for pattern in (
         _WRITE,_APPROVAL,_ASK_USER,_PERMISSION_REQUEST,_ORDER,_DEFERRED_TIME,_WITHHELD,_WRITE_OBJECT,_UNDECIDED_CONTENT))
 

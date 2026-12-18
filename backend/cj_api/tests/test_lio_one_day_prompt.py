@@ -640,6 +640,21 @@ class QuotedDay(unittest.TestCase):
                        '不必问我，晚点再保存。', '不到周五，保存。', '不要上传，保存在本地。', '别放云端，保存。', '不行，保存。'):
             self.check_save_scope(zh + detail, refused=True)
 
+    def test_a_constraint_does_not_release_a_later_or_conditional_save_or_a_storage_refusal(self):
+        # #3390 third review: the save after a constraint must itself be bare; storage words are the save.
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for detail in ("I don't eat pork; save it.", "I don't eat pork, then save it."):
+            self.check_save_scope(en + detail, refused=False)
+        self.check_save_scope(zh + '我不吃辣，保存一下。', refused=False)
+        for detail in ("I can't walk far, save it later.", "I can't walk far, save it when my wife agrees.",
+                       "I don't eat pork, save it tomorrow.", "I don't eat pork, save it once my wife approves.",
+                       'No museums, save it later.', 'Not too early, save it tomorrow.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('不要上传到网站，保存。', '不要放到网站上，保存。', '不早于周五，保存。', '不要发到车站群里，保存。',
+                       '我不吃辣，明天再保存。'):
+            self.check_save_scope(zh + detail, refused=True)
+
     def test_a_postponement_without_a_new_action_refers_to_the_previous_save(self):
         en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me'
         zh = '帮我规划上海一日游，明天抵达。请保存一下'
