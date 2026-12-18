@@ -335,6 +335,22 @@ def output_truncated(error):
     return getattr(error,'output_truncated',None) is True
 
 
+def _unusable(kind,error):
+    """Mark a ProviderUnknown as a model output that ended but cannot be used (#2655): `empty`, a stop with no text
+    and no tool call after a complete receipt, or `arguments`, a tool call whose arguments are not JSON after a
+    complete receipt. Same class, message and reason as before; only output_unusable() tells them apart. The attempt
+    stays unknown in the journal and nothing of it is dispatched."""
+    error.output_unusable=kind
+    return error
+
+
+def output_unusable(error):
+    """Classification for diagnostics only. A failed attempt is never permission to reask."""
+    if output_truncated(error):return 'length'
+    kind=getattr(error,'output_unusable',None)
+    return kind if kind in ('empty','arguments') else None
+
+
 # Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
 THINKING_EFFORTS=('low','high','max')
 # Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
@@ -778,6 +794,10 @@ class MeteredDashScopeProvider:
             # retried at low; off, or any other value, the call is the one call it always was.
             # A caller that names the effort (#2687) gets the same low retry: a named max or high turn that runs out is
             # asked once more at low instead of ending unknown.
+            # The harness owns the single retry after both receipts have settled. Never stack a
+            # provider-local low retry underneath it (including on a missing DONE or usage).
+            if options.get('reask_settled'):
+                return self.answer._invoke(messages,system,attempt,**options)
             if os.environ.get('CJ_LIO_TARGETED_MAX')=='1' or options.get('effort') is not None:
                 return self.answer._with_low_retry(messages,system,attempt,**options)
             return self.answer._invoke(messages,system,attempt,**options)
@@ -834,7 +854,7 @@ class MeteredDashScopeProvider:
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,usage_out=None,_trial=None,_effort=None,_timeout=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,usage_out=None,reask_settled=False,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
         # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
         # retry's own _effort still wins. DashScope calls do not think and ignore it.
@@ -842,6 +862,12 @@ class MeteredDashScopeProvider:
         native_tools=tools or []
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
         incremental=native_turn_profile in (M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED)
+        if reask_settled and not (incremental and lio_answer and guarded_connect and native_reply is not None
+                                   and unsettled_answer_limit is None):
+            raise ProviderFailed('settled reask requires a harness answer')
+        # Captured originals retain their existing strict output contract. No local retry either.
+        if wire_observer is not None:
+            reask_settled=False
         stream_text=incremental and (not buffered or final_answer)
         proxy=native_turn_profile in (M4_NATIVE_TURN_PROFILE,M4_NATIVE_TURN_PROFILE_V2)
         compact=native_turn_profile==M4_NATIVE_TURN_PROFILE_V2
@@ -978,6 +1004,8 @@ class MeteredDashScopeProvider:
         phase='transport';committed=False;failure_reason='none';observed_finish='unseen';choice_rejection='none'
         envelope_shape=None;identity_rejection=None;identity_fields=None;identity_missing=False
         choices_after_stop=False
+        unusable=None
+        terminals=('stop','tool_calls','length') if reask_settled else ('stop','tool_calls')
         reasoning=[];reasoning_chars=0;reasoning_tokens=None
         try:
             wire_options={'guarded_connect':True} if guarded_connect and self.transport is None else {}
@@ -1060,14 +1088,16 @@ class MeteredDashScopeProvider:
                         choice_rejection='choices_shape';raise _M4Rejection('choice_rejected','M4 stream choice invalid')
                     if incremental and supplied is not None and not finished and (
                             not choices or type(choices[0]) is not dict
-                            or choices[0].get('finish_reason') not in ('stop','tool_calls')):
+                            or choices[0].get('finish_reason') not in terminals):
                         # usage on the same chunk as finish=length: the thinking ran out all the same.
                         if (_trial is not None and choices and type(choices[0]) is dict
                                 and choices[0].get('finish_reason')=='length'):
                             _trial['empty']='length'
                         if choices and type(choices[0]) is dict and choices[0].get('finish_reason')=='content_filter':
                             raise _filtered(ProviderUnknown('M4 usage before terminal choice'))
-                        raise ProviderUnknown('M4 usage before terminal choice')
+                        cut=ProviderUnknown('M4 usage before terminal choice')
+                        if choices and type(choices[0]) is dict:_unfinished(choices[0].get('finish_reason'),cut)
+                        raise cut
                     if finished and choices:
                         choices_after_stop=True
                     for choice in choices:
@@ -1078,7 +1108,7 @@ class MeteredDashScopeProvider:
                             finish=choice['finish_reason']
                             observed_finish=(finish if type(finish) is str and finish in ('stop','tool_calls','length','content_filter','function_call','null')
                                 else 'other' if type(finish) is str else 'invalid_type')
-                            if finish not in ('stop','tool_calls'):
+                            if finish not in terminals:
                                 if _trial is not None and finish=='length':_trial['empty']='length'
                                 choice_rejection='incomplete_finish'
                                 if finish=='content_filter':raise _filtered(_M4Rejection('choice_rejected','M4 model output incomplete'))
@@ -1086,7 +1116,7 @@ class MeteredDashScopeProvider:
                             # A forced named function can end with stop. Its
                             # complete call, identity, envelope, usage and DONE
                             # are checked below before settling or dispatching.
-                            if tool_choice=='none' and choice['finish_reason']!='stop':
+                            if tool_choice=='none' and choice['finish_reason']!='stop' and not (reask_settled and finish=='length'):
                                 choice_rejection='final_finish';raise _M4Rejection('choice_rejected','M4 final answer stop unavailable')
                             finished=True
                         delta=choice.get('delta',{})
@@ -1171,11 +1201,17 @@ class MeteredDashScopeProvider:
                                 failure_reason='receipt_metadata_incomplete'
                                 raise CompleteUnsettledAnswer(candidate)
                     raise ProviderUnknown('M4 complete usage receipt unavailable')
-                if incremental and (observed_finish!=('tool_calls' if calls else 'stop')
+                # Only after stable identity, valid usage and DONE. Never dispatch malformed or partial tools.
+                if reask_settled and not calls and observed_finish=='length':
+                    unusable='length'
+                elif reask_settled and not calls and observed_finish=='stop' and not ''.join(texts).strip():
+                    unusable='empty'
+                elif incremental and (observed_finish!=('tool_calls' if calls else 'stop')
                         or calls and set(calls)!=set(range(len(calls))) or not calls and not ''.join(texts).strip()):
-                    if _trial is not None and observed_finish=='stop' and not calls and not ''.join(texts).strip():
-                        _trial['empty']='empty_stop'
-                    raise ProviderUnknown('M4 streaming turn incomplete')
+                    empty=observed_finish=='stop' and not calls and not ''.join(texts).strip()
+                    if _trial is not None and empty:_trial['empty']='empty_stop'
+                    incomplete=ProviderUnknown('M4 streaming turn incomplete')
+                    raise _unusable('empty',incomplete) if empty else incomplete
                 def settled():
                     tokens=usage if reasoning_tokens is None else dict(usage,reasoning_tokens=reasoning_tokens)
                     return dict(model_id=self.supplier.model_id,endpoint=self.supplier.base_url,region=self.supplier.region,
@@ -1188,7 +1224,16 @@ class MeteredDashScopeProvider:
                     structured=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_structured_field'))
                     if self.config.api_key in json.dumps(structured,ensure_ascii=False):
                         raise ProviderUnknown('M4 structured model secret echo rejected')
-                if native_tools and (not incremental or calls):
+                if reask_settled and observed_finish=='tool_calls' and len(calls)==1 and not texts:
+                    item=calls[0]
+                    if (re.fullmatch(r'[A-Za-z0-9_-]{1,128}',item['id']) and
+                            item['name'] in {t['function']['name'] for t in native_tools} and
+                            self.config.api_key not in json.dumps(item,ensure_ascii=False)):
+                        try:
+                            json.loads(item['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))
+                        except json.JSONDecodeError:
+                            unusable='arguments'
+                if native_tools and (not incremental or calls) and unusable is None:
                     phase='native_turn'
                     if tool_choice=='none' and calls:raise ProviderUnknown('M4 disabled tool call returned')
                     if proxy:
@@ -1204,8 +1249,14 @@ class MeteredDashScopeProvider:
                             reason=('native_json_duplicate' if error.args==('duplicate_native_turn_field',) else 'native_json_invalid')
                             raise _M4Rejection(reason,'native turn JSON unavailable') from None
                     elif calls:
-                        result=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,calls=[
-                            dict(name=c['name'],arguments=json.loads(c['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))) for _,c in sorted(calls.items())])
+                        read=[]
+                        for _,c in sorted(calls.items()):
+                            try:
+                                read.append(dict(name=c['name'],arguments=json.loads(c['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))))
+                            except json.JSONDecodeError as error:
+                                if incremental and not incomplete_receipt:_unusable('arguments',error)
+                                raise
+                        result=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,calls=read)
                     else:
                         phase='native_answer_json'
                         answer=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_answer_field'))
@@ -1263,13 +1314,20 @@ class MeteredDashScopeProvider:
                         (time.monotonic()-sent)*1000)
                 phase='receipt_commit'
                 self.authorization.finish(attempt,metadata);receipt.update(metadata);committed=True
-                if native_reply is not None and native_tools and (not incremental or calls):native_reply['assistant']=assistant
+                if unusable is not None:
+                    native_reply['unusable']=unusable
+                elif native_reply is not None and native_tools and (not incremental or calls):
+                    native_reply['assistant']=assistant
                 # The same counts for a caller of any call kind (structured calls have no native_reply): written at the
                 # moment the receipt is, before the last chunk is yielded, so a reader at the end of the stream has them.
                 if caller_usage is not None:
                     if native_reply is not None:native_reply['usage']=dict(caller_usage)
                     if usage_out is not None:usage_out.update(caller_usage)
-                if incremental:
+                if unusable=='arguments':
+                    # Count discarded output against the normal operation output cap. Only the harness
+                    # receives this chunk and it never parses, displays or replays it.
+                    yield calls[0]['arguments']
+                elif incremental:
                     if calls:yield encoded
                     elif not stream_text:yield ''.join(texts)
                     elif pending:yield pending
@@ -1286,9 +1344,11 @@ class MeteredDashScopeProvider:
         except (httpx.HTTPError,httpx.StreamError):
             failure_reason='httpx_error'
             raise ProviderUnknown('M4 original model outcome unknown') from None
-        except (ValueError,TypeError,KeyError,UnicodeError):
+        except (ValueError,TypeError,KeyError,UnicodeError) as error:
             failure_reason='parse_error'
-            raise ProviderUnknown('M4 original model outcome unknown') from None
+            unknown=ProviderUnknown('M4 original model outcome unknown')
+            if getattr(error,'output_unusable',None)=='arguments':_unusable('arguments',unknown)
+            raise unknown from None
         finally:
             # #2799: the configured key is never a code, whatever its form.
             if type(observation.get('provider_code')) is str and _carries_key(observation['provider_code'],self.config.api_key):

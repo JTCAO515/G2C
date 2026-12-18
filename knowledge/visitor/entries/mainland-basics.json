@@ -111,13 +111,15 @@
       "chongqing",
       "shenzhen"
     ],
-    "text_zh": "可在手机上安装微信、支付宝或云闪付，用境外或中国手机号注册后按提示绑定银行卡；可绑定带 Visa、万事达、银联、美国运通、JCB、大来或发现标识的银行卡。境外银行卡绑定须经发卡行验证，失败时咨询支付产品客服或发卡行；支持的卡种、限额和收费因产品而异，以产品页面提示和服务协议为准。",
-    "text_en": "Install WeChat, Alipay or UnionPay on your phone, register with a foreign or Chinese mobile number and follow the prompts to link a bank card; cards with Visa, Mastercard, UnionPay, American Express, JCB, Diners Club or Discover logos can be linked. Linking an overseas card needs verification by the issuer; if it fails, ask the payment product’s customer service or your bank. Supported card brands, limits and fees vary by product; see the product’s prompts and service agreement.",
+    "text_zh": "可在手机上安装微信、支付宝或云闪付，用境外或中国手机号注册后按提示绑定银行卡；可绑定带 Visa、万事达、银联、美国运通、JCB、大来或发现标识的银行卡。境外银行卡绑定须经发卡行验证，失败时咨询支付产品客服或发卡行；支持的卡种、限额和收费因产品而异，以产品页面提示和服务协议为准。以下费率仅适用于微信支付。用已绑定的境外银行卡（含港澳台发行的卡）向中国内地支持该卡的商户消费付款，单笔人民币 200 元及以下，财付通免收国际卡手续费。超过 200 元，标准手续费按整笔金额的 3% 计算。付款前请在收银台核对实际费用和减免。200 元是手续费门槛，付款限额请查微信支付页面和发卡行规定。支付宝外卡手续费和限额请查支付宝页面。",
+    "text_en": "Install WeChat, Alipay or UnionPay on your phone, register with a foreign or Chinese mobile number and follow the prompts to link a bank card; cards with Visa, Mastercard, UnionPay, American Express, JCB, Diners Club or Discover logos can be linked. Linking an overseas card needs verification by the issuer; if it fails, ask the payment product’s customer service or your bank. Supported card brands, limits and fees vary by product; see the product’s prompts and service agreement. The following fee applies only to Weixin Pay. When you use a linked overseas bank card (including one issued in Hong Kong, Macao or Taiwan) at a participating merchant in mainland China, Tenpay waives its international card fee on purchases of RMB 200 or less. Above RMB 200, the standard fee is 3% of the full purchase amount. Check the actual fee and any discounts at checkout. RMB 200 is a fee threshold. Check Weixin Pay and your card issuer for payment limits. For Alipay fees and limits on overseas cards, check the Alipay app.",
     "source_urls": [
-      "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+      "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+      "https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html",
+      "https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html"
     ],
-    "checked_on": "2026-12-07",
-    "expires_on": "2027-01-06"
+    "checked_on": "2026-12-18",
+    "expires_on": "2026-12-31"
   },
   {
     "id": "visitor.mainland.currency-exchange",

@@ -511,7 +511,7 @@ import XCTest
 
     @objc func testSOSOpensEmergencyNumbersDuringChatAndRecovery() throws {
         continueAfterFailure = false
-        for (index, (arguments, hasNewChat, showConnectionError)) in [
+        for (index, (arguments, hasSettings, showConnectionError)) in [
             (["--lio-chat-history-acceptance", "--lio-support-sos"], true, false),
             (["--lio-chat-history-acceptance", "--lio-support-sos", "--lio-support-suspended"], false, false),
             (["--lio-session-recovery-acceptance", "--lio-support-sos"], false, false),
@@ -528,10 +528,10 @@ import XCTest
                 app.buttons["synthetic.recovery.offline"].tap()
             }
             XCTAssertTrue(sos.isEnabled)
-            if hasNewChat {
-                // 2026-12-07 header: SOS alone on the right, level with the menu and as far from the edge.
-                XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists, "New chat is in the menu")
-                let menu = app.buttons["lio.menu"].frame, window = app.windows.firstMatch.frame
+            if hasSettings {
+                // SOS and Settings occupy opposite edges of the header.
+                XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
+                let menu = app.buttons["lio.chat.settings"].frame, window = app.windows.firstMatch.frame
                 XCTAssertEqual(menu.midY, sos.frame.midY, accuracy: 1)
                 XCTAssertEqual(menu.minX - window.minX, window.maxX - sos.frame.maxX, accuracy: 1)
                 try app.performAccessibilityAudit(for: .all)

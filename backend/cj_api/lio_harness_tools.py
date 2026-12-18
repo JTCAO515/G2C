@@ -15,15 +15,16 @@ import json
 import logging
 
 from .lio_harness import tools
-from .lio_harness.data import Source, ToolResult
-from .lio_harness.switch import currency_enabled
+from .lio_harness.data import DriverCard, Source, StepsCard, ToolResult
+from .lio_harness.switch import tool_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
 TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
                     'they do not cover.')
 # The currency lookup reuses the travel-information activity: a new activity is a new App wire value (#2735 F3-c).
 ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
-            'visitor_fact': 'checking_travel_information', 'currency.1': 'checking_travel_information'}
+            'visitor_fact': 'checking_travel_information', 'currency.1': 'checking_travel_information',
+            'lookup_fact': 'checking_travel_information', 'transit.1': 'checking_places'}
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,10 @@ def _next_step(tool, name, data):
         return tools.upstream_failed(tool) if data['outcome'] in _PLACE_FAILED else None
     if name == 'currency.1':
         return None if data['status'] == 'ok' else tools.no_results(tool)
+    if name == 'transit.1':
+        return None if data['rides'] else tools.TRANSIT_NO_ROUTE
+    if name == 'lookup_fact':
+        return tools.FACT_NO_CARD if data['content'].get('status') in ('not_found', 'not_covered') else None
     if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
         return tools.no_results(tool)
     return None
@@ -84,7 +89,18 @@ def _place_result(result, refs, arguments):
 def _canonical(name, arguments, ctx):
     """Use identical RUN-local bindings for duplicate detection and actual dispatch."""
     from .real_services import canonical_tool
-    if name == 'place_detail':
+    if name == 'lookup_fact':
+        arguments = dict(arguments, locale='zh' if ctx.chinese else 'en')
+    elif name == 'transit_route':
+        points = {}
+        for end in ('origin', 'destination'):
+            place = ctx.run.place_refs[arguments[end + '_provider_id']]
+            point = place['coordinate']['value']
+            if point is None:
+                raise ValueError('place without a point')
+            points[end] = dict(provider_id=place['provider_id'], coordinate=point['raw'])
+        arguments = points
+    elif name == 'place_detail':
         place = ctx.run.place_refs[arguments['provider_id']]
         arguments = dict(provider_id=place['provider_id'])
     elif name == 'place_route':
@@ -106,17 +122,54 @@ def _canonical(name, arguments, ctx):
     return canonical_tool(name, json.dumps(arguments), city=ctx.city)
 
 
+def _steps_card(rides, destination_zh, chinese):
+    """The `steps` card for a complete set of rides, or None when the catalogue would not take it."""
+    from .lio_harness.cards import keep
+    lines = []
+    for ride in rides:
+        lines.append(f"在{ride['board']}乘{ride['line']}，到{ride['alight']}下车" if chinese else
+                     f"Take {ride['line']} from {ride['board']} to {ride['alight']}")
+    last = rides[-1]
+    if chinese:
+        lines.append((f"从{last['exit']}出站，" if last['exit'] else f"在{last['alight']}下车后，") + f'前往{destination_zh}')
+    else:
+        lines.append((f"Leave by {last['exit']}" if last['exit'] else f"From {last['alight']}") + f' and walk to {destination_zh}')
+    card = StepsCard(tuple(lines), destination_zh)
+    return card if keep((card,))[0] else None
+
+
+def _local(name, arguments, run):
+    """The two tools that send nothing anywhere: no registered operation, no metering, no allowance used."""
+    if name == tools.ASK_USER:
+        return ToolResult(tools.ask_user(arguments['missing']))
+    place = run.place_refs.get(arguments['provider_id'])
+    if place is None:
+        return ToolResult(tools.SHOW_CARD_UNKNOWN_PLACE % tools.example(name), ok=False)
+    from .lio_harness.cards import keep
+    observed = place.get('address_zh')
+    address = observed.get('value') if isinstance(observed, dict) else None
+    card = DriverCard(place['name_zh'], address if type(address) is str and address else None)
+    if not keep((card,))[0]:
+        # An address the card cannot carry is left off; a name it cannot carry means no card.
+        card = DriverCard(place['name_zh'])
+        if not keep((card,))[0]:
+            return ToolResult(tools.SHOW_CARD_NO_ADDRESS, ok=False)
+    return ToolResult(tools.SHOW_CARD_MADE, show=(card,))
+
+
 def call(name, arguments, ctx):
     """Run the call `name(arguments)`; `arguments` is what `tools.parse` returned for it."""
     from cj_agent.provider import ProviderFailed, ProviderUnknown
     from cj_message.lio_context import LioToolProgress
     from cj_usage.authorization_budget import canonical
-    if name in tools.CITY_TOOLS and ctx.city is None:
+    if name in tools.CITY_TOOLS + tools.TRANSIT_NAMES and ctx.city is None:
         return ToolResult(tools.needs_city(name), ok=False)
-    if name in tools.OPTIONAL_NAMES and not currency_enabled():
+    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES and not tool_enabled(name):
         # Never listed to the model while off; a call made anyway sends nothing and is not metered.
         return ToolResult(tools.unavailable(name), ok=False)
     run = ctx.run
+    if name in (tools.ASK_USER, tools.SHOW_CARD):
+        return _local(name, arguments, run)
     if name == 'fact' and run.page_unreadable:
         return ToolResult(tools.PAGE_UNREADABLE, ok=False)
     try:
@@ -158,17 +211,23 @@ def call(name, arguments, ctx):
         # #3317: a failed read, so a failed call: no evidence, no source, and no second request with other dates.
         run.page_unreadable = True
         return ToolResult(tools.PAGE_UNREADABLE, ok=False)
+    if registration == 'lookup_fact' and not data['ok']:
+        return ToolResult(tools.fact_not_answered(data['content'].get('error', 'the call did not fit the topic.')), ok=False)
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     if registration == 'place':
         if (name in ('place_detail', 'place_route') and data['outcome'] == 'binding_mismatch'
                 and not data['places'] and not data['routes']):
             run.mismatched_place_sources.extend(sources)
         result = _place_result(result, run.place_refs, arguments)
+    show = ()
+    if registration == 'transit.1' and data['rides']:
+        card = _steps_card(data['rides'], run.place_refs[arguments['destination_provider_id']]['name_zh'], ctx.chinese)
+        show = () if card is None else (card,)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
     next_step = _next_step(name, registration, data)
     if next_step is not None:
         body['next_step'] = next_step
-    return ToolResult(canonical(body).decode(), sources=sources)
+    return ToolResult(canonical(body).decode(), sources=sources, show=show)
 
 
 def query(name, arguments, ctx):
@@ -179,8 +238,10 @@ def query(name, arguments, ctx):
     from cj_agent.provider import ProviderUnknown
     if name in tools.CITY_TOOLS and ctx.city is None:
         return None
-    if name in tools.OPTIONAL_NAMES and not currency_enabled():
+    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES and not tool_enabled(name):
         return None
+    if name in (tools.ASK_USER, tools.SHOW_CARD):
+        return None  # nothing is sent; the loop compares the model's own call
     try:
         registration, sent = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
@@ -198,6 +259,13 @@ def _project(key, name, data, arguments, chinese):
         label = ('欧洲央行参考汇率（' + data['rate_date'] + '）' if chinese else
                  'ECB reference rate (' + data['rate_date'] + ')')
         return data, (Source(key, label, data['source_url'], data['retrieved_at']),)
+    if name == 'transit.1':
+        if not data['rides']:
+            return dict(rides=[]), ()
+        return (dict(rides=data['rides'], time_semantics='provider_route_at_query_time'),
+                (Source(key, '高德地图公交路线' if chinese else 'Amap transit directions', None, data['retrieved_at']),))
+    if name == 'lookup_fact':
+        return data['content'], tuple(Source(key + ':' + ref, title, url) for ref, title, url in data['sources'])
     if name == 'visitor_fact':
         sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
                                                        'Travel guidance (checked ' + entry['checked_on'] + ')'),

@@ -204,6 +204,10 @@ class ModelInput:
     effort:str|None=None
     # Only the admitted WorkerModel uses RUN-local labels. This marker is never a wire field.
     harness_place_labels:bool=False
+    # Internal result handling only. Not a wire field or a change to the cleanup envelope.
+    reask_settled:bool=False
+    # #2644: this admitted WorkerModel turn also offers edit_trip. Never a wire field; False leaves the tool list as it is.
+    harness_trip_edit:bool=False
 
 
 def _taxi_destination(data):
@@ -225,6 +229,24 @@ def canonical_tool(name,raw,*,city=None):
         from .currency_tools import conversion_query
         try:return 'currency.1',canonical(conversion_query(value))
         except ValueError:raise ProviderUnknown('currency arguments unavailable')from None
+    if name=='transit_route':
+        # #2836: two observed points and the server-confirmed city's name; nothing the model wrote goes out.
+        if city is None or type(value)is not dict or value.keys()!={'origin','destination'}:
+            raise ProviderUnknown('transit argument fields invalid')
+        query=dict(version='TRANSIT-query.1',city=city.name)
+        for end in ('origin','destination'):
+            point=value[end]
+            if type(point)is not dict or point.keys()!={'provider_id','coordinate'}or any(type(v)is not str for v in point.values()):
+                raise ProviderUnknown('transit endpoint invalid')
+            query[end]=point
+        return 'transit.1',canonical(query)
+    if name=='lookup_fact':
+        # #2735: the new chain's fact-card lookup; a local read of the reviewed catalogue, no city grant, no AMap.
+        if type(value)is not dict or not {'topic','locale'}<=value.keys()<={'topic','locale','passport_country','city','place_name'}:
+            raise ProviderUnknown('fact lookup argument fields invalid')
+        if value['locale']not in('zh','en')or any(type(v)is not str or not v.strip()or len(v)>120 for v in value.values()):
+            raise ProviderUnknown('fact lookup arguments unavailable')
+        return name,canonical(dict(value,version='FACT-lookup.1'))
     if name=='visitor_fact':
         from cj_fact.visitor import decode_query as visitor_query,decode_query_v3 as visitor_query_v3
         if type(value)is not dict or not {'topic'}<=value.keys()<={'topic','city'}:raise ProviderUnknown('visitor fact argument fields invalid')
@@ -539,10 +561,12 @@ class RealTools:
             'tool.lio_city.1':Registration('tool',self._city_input),
             'tool.lio_place_check.1':Registration('tool',self._place_check_input),
             'tool.currency.1':Registration('tool',self._currency_input),
+            'tool.transit.1':Registration('tool',self._transit_input),
             **pipeline,
             'memory.lio_extract.1':Registration('memory',self._lio_memory_input),
             **{'tool.'+name:Registration('tool',lambda argument,name=name:self._tool_input(name,argument)) for name in {NATIVE_REGISTRATION[n] for n in self.names}},
-            **({'tool.visitor_fact':Registration('tool',self._visitor_input)}if 'fact'in self.names else {})})
+            **({'tool.visitor_fact':Registration('tool',self._visitor_input),
+                'tool.lookup_fact':Registration('tool',self._lookup_fact_input)}if 'fact'in self.names else {})})
 
     def runtime_registrations(self, fragments,*,profile='national.1'):
         """One admitted RUN's immutable text candidate over the original exits.
@@ -835,6 +859,9 @@ class RealTools:
             eligible=[tool for tool in selected_tools if tool['function']['name']in('fact','visitor_fact')]
             if eligible:selected_tools=eligible
             else:final_answer=True
+        reask_settled = native_turn and argument.reask_settled
+        if reask_settled and (not argument.harness_place_labels or argument.retain_unsettled_answer):
+            raise BudgetUnknown('settled reask requires the harness answer channel')
         if native_turn and argument.harness_place_labels is True:
             if (not argument.national or not argument.lio_answer or self.runtime_fragments is not None
                     or turn_profile not in (M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM)):
@@ -845,6 +872,11 @@ class RealTools:
                 dict(tool, function=dict(tool['function'], description=PLACE_LABEL_DESCRIPTIONS[tool['function']['name']]))
                 if tool['function']['name'] in PLACE_LABEL_DESCRIPTIONS else tool
                 for tool in selected_tools]
+        if native_turn and argument.harness_trip_edit is True:
+            if argument.harness_place_labels is not True:
+                raise BudgetUnknown('trip edits require a native harness turn')
+            from cj_trip.journey_tool import EDIT_TRIP_TOOL
+            selected_tools = [*selected_tools, EDIT_TRIP_TOOL]
         if self.runtime_fragments is not None:
             if exploration or tasks:raise BudgetUnknown('native4 is not a legacy national runtime text slot')
             from runtime_adapter.contract import decode,Invalid
@@ -936,6 +968,7 @@ class RealTools:
                         native_turn_profile=inputs.get('native_turn_profile'),final_answer=inputs.get('external_tools_disabled',False),
                         release_after_send=discussion_handoff or inputs.get('response_mode')=='lio-memory-json.1',
                         **({'guarded_connect':True} if guarded_connect else {}),
+                        **({'reask_settled':True} if reask_settled else {}),
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
@@ -1040,6 +1073,103 @@ class RealTools:
             return invoke
         def complete(attempt,unit,output):
             return Receipt(attempt,'visitor-local:'+metadata['response_sha256'],unit,1,output)
+        return InvocationInput(original,None,bind,complete)
+
+    def _transit_input(self,argument):
+        """#2836 box 4: `tool.transit.1`, one AMap city transit lookup, budgeted as a route. Only line, stop and exit names
+        leave this method; the provider's answer is hashed and dropped."""
+        from dataclasses import asdict
+        from cj_place import transit_steps
+        from cj_place.gaode import Config
+        from cj_place.https_transport import ProviderCredentials,route_candidate_stream,ROUTE_REQUEST_SENT
+        from cj_place.models import Coordinate,Endpoint
+        from cj_place.rich_routes import CityRoute,prepare
+        from cj_usage.metered_exit import GuardedWireWrite,UNLOCKED_WIRE_START
+        raw_query,request_ref,*rest=argument
+        city=rest[0] if rest else None
+        value=json.loads(raw_query)
+        if city is None or type(value)is not dict or value.get('version')!='TRANSIT-query.1'or value.get('city')!=city.name:
+            raise ProviderUnknown('transit destination differs from original resolution')
+        try:
+            ends={end:Endpoint(value[end]['provider_id'],Coordinate(value[end]['coordinate']),'poi_center')for end in('origin','destination')}
+            query=CityRoute(ends['origin'],ends['destination'],'transit',city.name)
+        except(KeyError,TypeError,ValueError):raise ProviderUnknown('transit endpoints unavailable')from None
+        original=canonical(dict(name='transit_route',query=value,request_ref=request_ref,synthetic_only=True))
+        metadata={}
+        def bind(operation,guard):
+            def checked():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                self._require_national(operation.binding.scope)
+                return valid
+            def invoke():
+                if checked()is not True:raise BudgetUnknown('original transit authority unavailable')
+                budget=self.services.model.authorization
+                budget.begin(operation.command.attempt_id,'route',original);budget.check_date()
+                config=Config('https://restapi.amap.com',8192,65536,20,60)
+                request=prepare(config,query,request_ref,datetime.now(timezone.utc))
+                events=route_candidate_stream(config,request,ProviderCredentials(self.services.amap_key,budget.deadline),
+                                              before_send=checked,defer_write=GuardedWireWrite)
+                yield UNLOCKED_WIRE_START
+                try:
+                    for event in events:
+                        if isinstance(event,GuardedWireWrite):
+                            yield event
+                            continue
+                        if event is ROUTE_REQUEST_SENT:
+                            yield ''
+                            continue
+                        if event.state!='received':raise BudgetUnknown('original transit transport outcome unknown')
+                        if checked()is not True:raise BudgetUnknown('original transit authority changed')
+                        body=event.response.body
+                        try:found=transit_steps.rides(request,body)if event.response.http_status==200 else None
+                        except ValueError:found=None
+                        raw=canonical(dict(rides=[asdict(ride)for ride in found or ()],
+                                           retrieved_at=event.response.received_at.isoformat()))
+                        metadata.update(endpoint=config.origin+request.path,response_sha256=hashlib.sha256(raw).hexdigest(),
+                                        raw_response_sha256=hashlib.sha256(body).hexdigest(),
+                                        result_status='ok'if found else'no_named_route')
+                        budget.finish(operation.command.attempt_id,dict(metadata))
+                        if self.tool_evidence is not None:self.tool_evidence.record(operation,'transit_route',raw,metadata)
+                        yield raw.decode('utf8')
+                finally:events.close()
+            return invoke
+        def complete(attempt,unit,output):
+            return Receipt(attempt,'transit:'+metadata['response_sha256'],unit,1,output)
+        return InvocationInput(original,None,bind,complete)
+
+    def _lookup_fact_input(self,argument):
+        """#2735: `tool.lookup_fact`, a local read of the reviewed fact cards (cj_fact.card_lookup); no request leaves."""
+        from cj_fact import card_lookup
+        raw_query,request_ref,*rest=argument
+        value=json.loads(raw_query)
+        if type(value)is not dict or value.pop('version',None)!='FACT-lookup.1':raise ProviderUnknown('fact lookup request invalid')
+        if canonical_tool('lookup_fact',json.dumps(value))[1]!=raw_query:raise ProviderUnknown('fact lookup request not canonical')
+        locale=value.pop('locale')
+        fields={'topic':'topic','passport_country':'passport','city':'city','place_name':'place'}
+        original=canonical(dict(name='lookup_fact',query=json.loads(raw_query),request_ref=request_ref,synthetic_only=True))
+        metadata={}
+        def bind(operation,guard):
+            def checked():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                self._require_national(operation.binding.scope)
+                return valid
+            def invoke():
+                if checked()is not True:raise BudgetUnknown('original fact lookup authority unavailable')
+                today=(datetime.now(timezone.utc)+timedelta(hours=8)).date()
+                try:
+                    found=card_lookup.lookup({fields[k]:v for k,v in value.items()},today=today,locale=locale)
+                except (FactFailure,ValueError,OSError):raise BudgetUnknown('original fact card catalogue unavailable')from None
+                if checked()is not True:raise BudgetUnknown('original fact lookup authority changed')
+                raw=canonical(dict(ok=found.ok,content=json.loads(found.content),sources=[list(s)for s in found.sources]))
+                metadata.update(endpoint='local:fact-cards',response_sha256=hashlib.sha256(raw).hexdigest(),
+                                result_status='matched'if found.ok else'not_answered',actual_cost_cny='0',data_origin='maintainer_summary')
+                if self.tool_evidence is not None:self.tool_evidence.record(operation,'lookup_fact',raw,metadata)
+                yield raw.decode('utf8')
+            return invoke
+        def complete(attempt,unit,output):
+            return Receipt(attempt,'fact-lookup-local:'+metadata['response_sha256'],unit,1,output)
         return InvocationInput(original,None,bind,complete)
 
     def _currency_input(self,argument):

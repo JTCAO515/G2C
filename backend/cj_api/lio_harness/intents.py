@@ -12,7 +12,7 @@ import re
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call (lio_harness.tools, #2735).
-from .tools import NAMES as TOOL_NAMES, OPTIONAL_NAMES  # noqa: E402
+from .tools import F3_NAMES, NAMES as TOOL_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES  # noqa: E402
 from . import contracts  # noqa: E402
 
 # Keep the traveler element names for one-dimensional readers. Intent rows must resolve in the actual table.
@@ -104,10 +104,22 @@ INTENTS = (
     # Everything else, and any message that fits more than one of the rows above: no pack, every tool, never
     # "out of scope".
     # The optional tools (convert_currency, #2735 F3-c) are allowed here; the model sees one only while its switch is on.
-    Intent('general', 'model', tools=TOOL_NAMES + OPTIONAL_NAMES, step_limit=4),
+    Intent('general', 'model', tools=TOOL_NAMES + OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES, step_limit=4),
 )
 BY_KEY = {intent.key: intent for intent in INTENTS}
 GENERAL = BY_KEY['general']
+
+# #2644: what the trip_plan row becomes for a change to a saved trip while the host offers edit_trip. Not a row of the
+# table: nothing recognises it by itself, the light classifier cannot pick it, and without the host's say it does not exist.
+EDIT_TRIP = 'edit_trip'
+TRIP_EDIT = Intent('trip_edit', 'model', tools=(EDIT_TRIP,), step_limit=3)
+
+
+def editable(request, state, gate):
+    """Whether a message the trip_plan row matched may be answered with edit_trip. Only after the safety gate found
+    nothing at all, and only when section 4 shows a saved Trip the handles can point into."""
+    return (gate.risk is None and not gate.keys and not gate.notice and state.stretch is not None
+            and state.trip is not None and state.trip.version is not None)
 
 
 def validate(intents=INTENTS, packs=None):
@@ -128,7 +140,7 @@ def validate(intents=INTENTS, packs=None):
                 or intent.effort not in EFFORTS
                 or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
                 or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
-                or any(tool not in TOOL_NAMES + OPTIONAL_NAMES for tool in intent.tools)
+                or any(tool not in TOOL_NAMES + OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES for tool in intent.tools)
                 or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
                 # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
                 or not isinstance(intent.cards, tuple) or len(intent.cards) > MAX_CARDS or len(set(intent.cards)) != len(intent.cards)

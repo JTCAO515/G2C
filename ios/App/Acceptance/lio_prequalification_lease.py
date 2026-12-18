@@ -95,7 +95,8 @@ class ReadOnlyApp:
         else:
             require(not fields)
             if action == 'open_existing_history':
-                steps = [('tap', dict(identifier='lio.menu')), ('tap', dict(identifier='lio.chat.history'))]
+                # #3400: the menu became Settings, and its history entry the read-only list of past chats.
+                steps = [('tap', dict(identifier='lio.chat.settings')), ('tap', dict(identifier='lio.archive'))]
             elif action == 'earlier':
                 steps = [('tap', dict(identifier='lio.earlier'))]
             elif action in ('snapshot', 'audit_all'):

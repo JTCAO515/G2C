@@ -24,6 +24,7 @@ from .router import route_intent
 from .switch import safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
+from . import trip_edit
 
 
 def _about_lio(request, state):
@@ -33,6 +34,12 @@ def _about_lio(request, state):
 
 
 BUILT_IN_PROGRAMS = {'about_lio': _about_lio}
+
+# Appended by code when a tool made a driver card that this reply will not carry: the model was told the card would
+# appear, so its text may point at it.
+NO_DRIVER_CARD = {'zh': '（这次没能附上给司机看的卡片，请直接把目的地的名称和地址拿给司机确认。）',
+                  'en': '(I could not attach the driver card this time. Please show the driver the destination’s name '
+                        'and address directly.)'}
 
 
 def _trace(request, gate, route):
@@ -62,7 +69,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         # The checks of step 6 get it with the state they already take.
         state = replace(state, safety_profile=profile)
     gate = safety_gate(request, state, profile)
-    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
+    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent,
+                         trip_edit=ports.trip_edit)
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     if profile is not None:
         # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
@@ -104,6 +112,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
+    made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
@@ -116,6 +125,17 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if unvouched != draft.text:
             trace['guarantee_stripped'] = True
             draft = replace(draft, text=unvouched)
+        if trip_edit.applies(route) and draft.finish != 'content_filter':
+            # #2644: before the checks, so what they weigh is what the traveler would read.
+            settled = trip_edit.settle(draft.text, trace['calls'], request)
+            trace['trip_edit'] = trip_edit.outcome(trace['calls'])
+            draft = replace(draft, text=settled, finish='stop')
+        if draft.show:
+            # A retry may remake one kind and not another: the latest of each kind stands.
+            kinds = {card.kind for card in draft.show}
+            made = (*(card for card in made if card.kind not in kinds), *draft.show)
+        if made:
+            draft = replace(draft, show=made)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -125,6 +145,9 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
+                show = (*show, *draft.show)
+            elif any(card.kind == 'driver' for card in made) and text.strip():
+                text = text.rstrip() + '\n\n' + NO_DRIVER_CARD['zh' if request.locale == 'zh' else 'en']
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break

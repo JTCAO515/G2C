@@ -184,6 +184,7 @@ class ToolResult:
     content: str  # what the model reads: JSON text, or an error it can act on
     ok: bool = True
     sources: tuple = ()  # Source
+    show: tuple = ()  # cards for the reply that code built from this call's result (make_show_card, #2735)
 
 
 @dataclass(frozen=True)
@@ -253,6 +254,24 @@ class Draft:
     transcript: tuple = ()  # the tool rounds of this attempt (assistant and tool messages), kept for a retry
     evidence: tuple = ()  # what every successful lookup of this turn returned (all attempts): the checks' evidence
     show: tuple = ()  # ShowCard the answer offers to a third party (#2662); checked by share_safe
+
+
+@dataclass(frozen=True)
+class DriverCard:
+    """The destination a driver reads (cards.KINDS['driver']). Every value is copied by code from a place lookup."""
+    destination_zh: str
+    address_zh: str | None = None
+    landmark: str | None = None
+    pickup_note: str | None = None
+    kind: str = 'driver'
+
+
+@dataclass(frozen=True)
+class StepsCard:
+    """How to get there, in numbered steps (cards.KINDS['steps']). Every name is copied by code from a route lookup."""
+    steps: tuple
+    destination_zh: str | None = None
+    kind: str = 'steps'
 
 
 @dataclass(frozen=True)

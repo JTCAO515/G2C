@@ -14,7 +14,8 @@ CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON, every earlier original is followed by one
   stopping use excludes later context). The placeholder says the message was answered, without the answer.
 
 The traveler originals, their order and their source references are exactly those of the switch-off context; only assistant
-messages are added. A reply is data the model wrote: it is never a planning source, and it is not added to intake or planning.
+messages are added. A reply is data the model wrote: it is never a planning source, and its text is not added to intake or
+planning (CJ_LIO_INTAKE_TURNS gives the intake the placeholders alone, see `intake_turns`).
 
 The list is required (not set, empty or unreadable: off for everybody); the exact value `all` turns it on for every signed-in
 account. A switch value other than 0 or 1 is off with a warning, never a failed answer.
@@ -29,6 +30,8 @@ from .lio_assistant_context import visible_replies
 
 SWITCH = 'CJ_LIO_DIALOGUE_HISTORY'
 SUBJECTS = 'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'
+# #2654: the same shape for the planning intake, with placeholders only. Its own switch, '0' or '1'.
+INTAKE_SWITCH = 'CJ_LIO_INTAKE_TURNS'
 EVERYONE = 'all'
 REPLY_CHARACTERS = 1500
 TRUNCATED = {'zh': '（已截断）', 'en': ' (truncated)'}
@@ -82,6 +85,11 @@ def read_answers(database, binding, message_ids, mask=None):
     replies = visible_replies(database, binding, message_ids)
     if replies is not None:
         return {mid: text for mid, text in replies.items() if text.strip()}, set()
+    return None, answered_ids(database, binding, message_ids)
+
+
+def answered_ids(database, binding, message_ids):
+    """The earlier messages among `message_ids` whose RUN completed with text. Reads no reply text. Raises DatabaseError."""
     with database.connect(binding.scope) as db:
         # Only whether each RUN completed with text: no reply text is returned.
         rows = db.execute(
@@ -91,7 +99,37 @@ def read_answers(database, binding, message_ids, mask=None):
             "AND e.kind='text_delta' AND length(btrim(e.value,E' \\t\\r\\n'))>0)",
             (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
              list(message_ids))).fetchall()
-    return None, {row[0] for row in rows}
+    return {row[0] for row in rows}
+
+
+def intake_turns_enabled():
+    """CJ_LIO_INTAKE_TURNS (#2654): off unless exactly 1; any other value is off with a warning."""
+    value = os.environ.get(INTAKE_SWITCH, '0')
+    if value not in ('0', '1'):
+        _audit.warning('LIO_INTAKE_TURNS_INVALID value_length=%d', len(value))
+        return False
+    return value == '1'
+
+
+def intake_turns(database, binding, messages, refs, locale):
+    """The intake's labelled originals with one assistant message after each earlier one: that it was answered, or that it
+    was not. Never the answer itself. The intake's parser checks that a quote is in a traveler original, not that the value
+    came from the quote, so a reply shown here could become a trip constraint behind a traveler's "ok" (#2654).
+    `messages`: the originals oldest first, the current one last; `refs` is aligned with all but the last. Unchanged when
+    they do not line up or the RUN rows cannot be read."""
+    if not refs or len(messages) != len(refs) + 1:
+        return messages
+    try:
+        answered = answered_ids(database, binding, [ref['message_id'] for ref in refs])
+    except DatabaseError:
+        _audit.info('LIO_INTAKE_TURNS_SKIPPED run_id=%s reason=runs_unavailable', binding.run_id)
+        return messages
+    language = 'zh' if locale == 'zh' else 'en'
+    shown = []
+    for message, ref in zip(messages, refs):
+        state = NOT_SHOWN if ref['message_id'] in answered else NO_ANSWER
+        shown += [message, dict(role='assistant', content=state[language])]
+    return [*shown, messages[-1]]
 
 
 def traveler_message(text):
