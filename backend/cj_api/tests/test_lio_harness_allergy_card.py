@@ -271,7 +271,6 @@ class OnlyAWholeList(unittest.TestCase):
                 ('zh', '推荐没有芒果的餐厅'), ('zh', '怎么避开芒果？晚饭吃什么')):
             with self.subTest(now=now):
                 card = allergy.card(ask(now), state(before[lang]))
-                self.assertTrue(card is None or ('花生' in card.zh and 'peanuts' in card.gloss), (now, card))
                 self.assertIsNone(card, now)
         # Everyday questions, and a city, still get the card.
         for now in ('Where can we eat dinner near the Bund?', 'Where should we eat something spicy in Chengdu tonight?',
@@ -282,6 +281,25 @@ class OnlyAWholeList(unittest.TestCase):
         self.assertIsNotNone(allergy.card(ask('Where can we eat dinner?'), state(before['en'], 'Is the metro open late?')))
         self.assertIsNotNone(allergy.card(ask('晚饭吃什么'), state(before['zh'], '谢谢')))
 
+    def test_a_stretch_whose_history_was_held_back_no_card(self):
+        # Review P1-1 (round 2): when the mask could not be decided no earlier turn is sent, the card reads one message and
+        # not what came before it, and must not write that as the whole list.
+        from datetime import datetime, timezone
+        from cj_api.lio_harness.data import Stretch
+        request = ask('I am allergic to peanuts. Where can we eat dinner?')
+        started = datetime(2026, 12, 18, tzinfo=timezone.utc)
+        held = TurnState(memory='empty', stretch=Stretch('m1', started, 0, withheld=True))
+        whole = TurnState(memory='empty', stretch=Stretch('m1', started, 0))
+        self.assertIsNone(allergy.card(request, held))
+        self.assertIsNotNone(allergy.card(request, whole))
+
+    def test_words_that_point_at_a_dish_the_card_cannot_see_no_card(self):
+        # Review P1-2 (round 2): "the ones you recommended I don't eat" names no food; the dish is in Lio's last reply, which
+        # the card does not read. "不" is not an everyday word of asking where to eat.
+        for now in ('推荐的我不吃', '推荐的我不想吃', '怎么吃好，我吃了很不好', '有什么我吃了不好的', '晚饭吃什么，我不吃第一个'):
+            with self.subTest(now=now):
+                self.assertIsNone(allergy.card(ask(now), state('我对花生过敏')), now)
+
     def test_the_severe_reaction_words_work_on_their_own(self):
         # Review P2-1 of the second round: the serious-reaction rule has to be held by its own tests, with no person and no
         # food in the sentence for the other rules to stop it first.
@@ -289,8 +307,10 @@ class OnlyAWholeList(unittest.TestCase):
                      'I fainted', 'wheezing', '进医院', '喘不上气', '休克', '窒息', '急诊', '送医', '救护车', '喉咙发紧'):
             with self.subTest(text=text):
                 self.assertTrue(allergy._SEVERE.search(text), text)
-        for text in ('Where can we eat dinner?', 'Is the Bund far?', '晚饭吃什么', 'I like museums.', 'mala tingling'):
-            self.assertFalse(allergy._SEVERE.search(text) and text != 'mala tingling', text)
+        for text in ('Where can we eat dinner?', 'Is the Bund far?', '晚饭吃什么', 'I like museums.'):
+            self.assertFalse(allergy._SEVERE.search(text), text)
+        # A known over-stop: "tingling" of a spice is read as a reaction. The card is not made, which is the safe side.
+        self.assertTrue(allergy._SEVERE.search('mala tingling'))
 
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile

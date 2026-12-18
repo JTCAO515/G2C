@@ -112,7 +112,7 @@ _PLAIN_EN = frozenset("""
 _PLAIN_ZH = re.compile(
     '怎么走|怎么去|有没有|好吃的|可不可以|能不能|晚饭|午饭|早饭|夜宵|宵夜|早餐|午餐|晚餐|今晚|今天|明天|中午|早上|晚上|附近|周围|'
     '哪里|哪儿|怎么|什么|推荐|好吃|好的|我们|你们|是否|比较|多远|多久|分钟|小时|路线|地铁|公交|打车|博物馆|长城|外滩|故宫|豫园|'
-    '喜欢|景点|餐厅|饭店|饭馆|小吃|火锅|川菜|粤菜|地方|谢谢|麻烦|请问|一下|一起|[哪有好的吗呢吧啊了个家去走到在从和跟与及我你想要可能是不很最离远近站店吃看逛玩买请后前]')
+    '喜欢|景点|餐厅|饭店|饭馆|小吃|火锅|川菜|粤菜|地方|谢谢|麻烦|请问|一下|一起|[哪有好的吗呢吧啊了个家去走到在从和跟与及我你想要可能是很最离远近站店吃看逛玩买请后前]')
 _PLAIN_NOISE = re.compile(r'[\s\d，,。.、？?！!；;：:\-—"“”\'’（）()]')
 _PLAIN_WORD = re.compile(r"[a-z]+(?:['’][a-z]+)?")
 
@@ -168,6 +168,10 @@ def card(request, state):
     # whole canonical snapshot, which does not depend on consent, and found no item on file (`memory_filtered` is False then);
     # consent alone proves nothing, a withdrawn account keeps what it saved. Where the list cannot be confirmed whole there
     # is no card.
+    # The conversation the card reads is whole only if the host could read it: a stretch whose history was held back (a
+    # mask that cannot be decided) shows the card one message and nothing before it (review P1-1, round 2).
+    if state.stretch is not None and state.stretch.withheld:
+        return None
     if (state.memory not in ('empty', 'not_granted') or state.memory_filtered
             or any(entry.safety for entry in state.traveler.entries)):
         return None
