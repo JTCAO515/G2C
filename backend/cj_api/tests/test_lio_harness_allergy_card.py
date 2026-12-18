@@ -195,6 +195,34 @@ class OnlyAWholeList(unittest.TestCase):
         for item in ('archives', 'trash bins', 'rash guards', 'bee hives'):
             self.assertIsNotNone(allergy.card(ask('我对虾过敏。晚饭后去哪看' + item + '？'), state()))
 
+    def test_earlier_summary_with_a_food_of_the_nine_or_a_severe_reaction_no_card(self):
+        # Review P1-1: the summary used to be checked only for allergy words, so "peanuts put my son in hospital" let a
+        # card through that named shellfish alone.
+        request = ask('I am allergic to shellfish. Where can we eat lunch?')
+        for earlier in ('Peanuts put my son in hospital last year.', '我儿子吃花生会进医院', '孩子碰了芝麻就喘不上气',
+                        'My wife: eggs = ER visit.', 'My daughter carries adrenaline for sesame.'):
+            with self.subTest(earlier=earlier):
+                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
+        for earlier in ('I like museums.', '我们喜欢博物馆和长城。'):
+            self.assertEqual(allergy.card(request, TurnState(earlier=earlier)), ShowCard('ask', ZH, EN))
+
+    def test_a_question_that_names_someone_a_reaction_or_a_food_of_the_nine_by_another_name_no_card(self):
+        # Review P1-2: a sentence that opens like a question was waved through as "about something else" even when it
+        # carried who gets ill from what. The control is the same content with an opening the old rule did not wave through.
+        for said in (('我对花生过敏', '晚饭吃什么，我老婆一吃生蚝就进医院'),
+                     ('我对花生过敏', '有没有不含蛤蜊的菜？晚饭吃什么'),
+                     ('I am allergic to peanuts.', "Which restaurants don't use lobster or clams for my son? Where can we eat dinner?"),
+                     ('I am allergic to peanuts.', 'Are oysters and scallops ok for my wife, she ends up in hospital? Where can we eat dinner?'),
+                     ('I am allergic to peanuts.', 'Any kiwi gives my son trouble breathing. Where can we eat dinner?'),
+                     ('我对花生过敏', '今晚吃什么，我儿子碰了芒果就喘不上气'),
+                     ('我对花生过敏', '今晚孩子不吃芒果，去哪吃'),
+                     ('我对花生过敏', '哪里吃饭，孩子吃芒果会喉咙发紧')):
+            with self.subTest(said=said):
+                self.assertIsNone(allergy.card(ask(said[-1]), state(*said[:-1])))
+        # Plain questions still get the card.
+        self.assertIsNotNone(allergy.card(ask('Where can we eat dinner near the Bund?'), state('I am allergic to peanuts.')))
+        self.assertIsNotNone(allergy.card(ask('晚饭吃什么好，附近有火锅吗？'), state('我对花生过敏')))
+
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile
         held = TurnState(traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))

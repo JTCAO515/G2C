@@ -72,6 +72,24 @@ _AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|�
 _ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|could we|any|do you|does)\b|^(?:thanks?|thank you)$"
                         r"|^I (?:like|enjoy|prefer) (?:(?:long |short )?walks|museums)$"
                         r"|^(?:那)?(?:晚饭|午饭|早饭|今晚|中午|去哪|哪|怎么|什么|有什么|有没有|推荐)|^谢谢你?$", re.I)
+# Review P1 (#3360): a sentence let through as "about something else", and the summary of earlier segments, must not
+# bear on who may not eat what. Anything below stops the card; it never adds a word to it. Wider than the nine the card
+# can name on purpose: more foods, other people, and what a reaction sounds like. Stopping too often costs a card,
+# never a missing allergen.
+_BEARS_ON_IT = re.compile(
+    # people other than "we"
+    r'老婆|老公|妻子|丈夫|孩子|小孩|儿子|女儿|宝宝|宝贝|朋友|同事|父母|爸爸|妈妈|家人|他们|他|她'
+    # reactions
+    r'|医院|急诊|急救|抢救|喘|窒息|喉咙|嗓子|舌头|嘴麻|舌麻|发麻|麻木|发紧|进院|送医|过激|反应'
+    # foods that belong to the nine, by other names
+    r'|生蚝|蚝|蛎|蛤|蚌|扇贝|贻贝|淡菜|龙虾|小龙虾|鲍鱼|鲍|螺|鱿鱼|章鱼|墨鱼|乌贼|海参|蟹黄|虾仁|鱼子|鱼籽|三文鱼|金枪鱼|鳕鱼'
+    r'|榛子|开心果|碧根果|夏威夷果|松子|栗子|腰果|花生酱|芝麻酱|豆浆|豆腐|酱油|奶酪|芝士|酸奶|黄油|奶油|面粉|面包|蛋糕'
+    r'|(?<![a-z])(?:wife|husband|son|daughter|kids?|child|children|baby|friends?|colleagues?|mom|dad|mother|father|partner'
+    r'|girlfriend|boyfriend|he|she|his|her|him|they|their|hospital|er|emergency|ambulance|breath\w*|throat|tongue|chok\w*'
+    r'|tingl\w*|numb\w*|faint\w*|dizzy|trouble|reaction|adrenaline|auto-?injector|'
+    r'oysters?|clams?|mussels?|scallops?|lobsters?|crawfish|crayfish|squid|octopus|abalone|calamari|salmon|tuna|cod|anchov\w*|'
+    r'sardines?|roe|hazelnuts?|pistachios?|pecans?|macadamia|pine nuts?|chestnuts?|cheese|yogh?urt|butter|cream|whey|casein|'
+    r'bread|flour|cake|tofu|soy sauce|miso|tahini|peanut butter)(?![a-z])', re.I)
 _SENTENCE = re.compile(r'[.!?。！？;；\n]+')
 
 
@@ -85,7 +103,7 @@ def _named_in(text):
         if not _ALLERGY_WORD.search(sentence):
             if _AND_MORE.search(sentence):
                 return None
-            if _WORD.search(sentence) or not _ELSEWHERE.match(sentence):
+            if _WORD.search(sentence) or _BEARS_ON_IT.search(sentence) or not _ELSEWHERE.match(sentence):
                 return None
             continue
         match = next((m for m in (form.match(sentence) for form in _STRICT) if m), None)
@@ -111,7 +129,10 @@ def card(request, state):
     if state.memory == 'given' or any(entry.safety for entry in state.traveler.entries):
         return None
     # Earlier quotes reach the model but are truncated. Do not infer a complete list from them.
-    if _ALLERGY_WORD.search(state.earlier) or _AND_MORE.search(state.earlier):
+    # The same holds for the summary, which is read like a sentence of the conversation: a food of the nine, or anyone
+    # or anything that bears on it, and there is no card (review P1-1).
+    if (_ALLERGY_WORD.search(state.earlier) or _AND_MORE.search(state.earlier) or _WORD.search(state.earlier)
+            or _BEARS_ON_IT.search(state.earlier)):
         return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     if not any(_ALLERGY_WORD.search(text) for text in said):
