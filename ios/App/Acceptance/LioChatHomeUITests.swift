@@ -87,12 +87,18 @@ import XCTest
         let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
         me.tap()
         XCTAssertTrue(me.isSelected)
+        // JT-20261217-001 02 moved the host's menu, with this sample's send count, from Me to Ask Lio's Settings.
+        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
+        app.buttons["lio.chat.settings"].tap()
+        let settingsPage = app.navigationBars[chinese ? "设置" : "Settings"]
+        XCTAssertTrue(settingsPage.waitForExistence(timeout: 5), app.debugDescription)
         let sends = app.staticTexts["fixture.chat-home.sent"]
         for _ in 0..<4 where !sends.isHittable { app.swipeUp() }
         XCTAssertTrue(sends.waitForExistence(timeout: 10), app.debugDescription)
         let noSends = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "0"), object: sends)
         XCTAssertEqual(XCTWaiter.wait(for: [noSends], timeout: 5), .completed)
-        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
+        settingsPage.buttons.firstMatch.tap()
+        XCTAssertTrue(firstShortcut.waitForExistence(timeout: 5), app.debugDescription)
         firstShortcut.tap()
         XCTAssertEqual(composer.value as? String, chinese ? "美食：" : "Food: ")
         // #2328: the lion takes the shortcut's pose and says its line.
