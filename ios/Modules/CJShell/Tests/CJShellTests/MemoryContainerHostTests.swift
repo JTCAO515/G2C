@@ -2,6 +2,7 @@ import Foundation
 import CryptoKit
 import Observation
 import Testing
+import CJSession
 import CJAPI
 import CJMessageClient
 import CJMessageKeys
@@ -9,6 +10,7 @@ import CJMessageKeys
 import OpenAPIRuntime
 import HTTPTypes
 @testable import CJMemoryClient
+@testable import CJLioUser
 @testable import CJShell
 
 @MainActor private final class TypedHostTravelStorage: SecureMessageStorage {
@@ -19,12 +21,21 @@ import HTTPTypes
     func bearer(for scope: StorageScope,lease: Lease) async throws -> String? { "SYNTHETIC" }
 }
 
+@MainActor private final class ErasureTestSession: SessionPersistence {
+    var material: SessionMaterial?
+    func load() throws -> SessionMaterial? { material }
+    func save(_ material: SessionMaterial) throws { self.material = material }
+    func clearAndBlock() throws { material = nil }
+}
+
 private let memoryTrace = "00000000-0000-4000-8000-000000000001"
 private actor MemoryHostTransport: ClientTransport {
     var replies: [Data]
     var calls: [(String, HTTPRequest.Method, String)] = []
     var held = false
     var continuation: CheckedContinuation<Void, Never>?
+    var holdNext = false
+    func holdNextResponse() { holdNext = true }
     let holdFirst: Bool
     init(_ replies: [Data], holdFirst: Bool = false) { self.replies = replies; self.holdFirst = holdFirst }
     func enqueue(_ bytes: Data) { replies.append(bytes) }
@@ -32,10 +43,15 @@ private actor MemoryHostTransport: ClientTransport {
         calls.append((operationID, request.method, request.path ?? ""))
         guard !replies.isEmpty else { throw MemoryFailure.exchangeUnknown }
         let bytes = replies.removeFirst()
-        if holdFirst && calls.count == 1 { held = true; await withCheckedContinuation { continuation = $0 } }
+        if holdNext || (holdFirst && calls.count == 1) {
+            holdNext = false
+            held = true
+            await withCheckedContinuation { continuation = $0 }
+        }
         var response = HTTPResponse(status: .ok)
         response.headerFields[HTTPField.Name("X-Request-ID")!] = memoryTrace
         response.headerFields[.contentType] = "application/json"
+        if operationID == "readMemoryErasureProgressV1" { response.headerFields[.cacheControl] = "no-store" }
         return (response, HTTPBody(bytes))
     }
     func release() { continuation?.resume(); continuation = nil }
@@ -70,7 +86,7 @@ private actor MemoryHostTransport: ClientTransport {
     let legacyOriginal: MemoryPending?
     let legacy: MemoryClient?
     private var legacyRoots: [URL] = []
-    init(shell: ShellState,transport: MemoryHostTransport,withLegacyOriginal: Bool = false) throws {
+    init(shell: ShellState,transport: MemoryHostTransport,withLegacyOriginal: Bool = false, erasures: MemoryHostTransport? = nil) throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
         let f = source,key = SymmetricKey(size:.bits256),keyID = UUID()
@@ -103,7 +119,22 @@ private actor MemoryHostTransport: ClientTransport {
         travel = try TravelSelectionModel(ids:[],client:message,lease:lease,isCurrent:{f.current == f.binding})
         longTerm = TypedMemoryManualOption(label:"long-term",subject:"self",slot:"test",kind:.preference,scope:.longTerm)
         currentTravel = TypedMemoryManualOption(label:"current travel",subject:"self",slot:"test",kind:.preference,scope:.selectedTravel)
-        host = try TypedMemoryContainerHost(shell:shell,client:client,binding:f.binding,pageSize:2,options:[longTerm,currentTravel],travel:travel,legacy:oldClient,currentBinding:{f.observed()})
+        let erasureClient: MemoryErasureClient?
+        if let erasures {
+            let session = SessionLifecycle(persistence: ErasureTestSession(), restorePolicy: .userInitiatedOnly)
+            let operation = try session.beginTrustedSDKSave()
+            try session.save(SessionMaterial(trustedSDKBytes: Data("synthetic".utf8)), for: operation)
+            let root = directory.appendingPathExtension("erasures")
+            legacyRoots += [root, root.appendingPathExtension("CJMemoryErasureObservationsV1")]
+            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false,
+                                                    attributes: [.posixPermissions: 0o700])
+            let pending = try MemoryErasurePendingStore(directory: root, maximumBytes: 100_000, maximumRecords: 20,
+                                                         namespace: namespace, keyID: keyID, key: { key })
+            erasureClient = MemoryErasureClient(endpoint: endpoint, credentials: { _ in "SYNTHETIC" },
+                currentBinding: { f.observed() }, session: session, sessionOperation: operation,
+                pendingStore: pending, interceptedTransport: erasures)
+        } else { erasureClient = nil }
+        host = try TypedMemoryContainerHost(shell:shell,client:client,binding:f.binding,pageSize:2,options:[longTerm,currentTravel],travel:travel,legacy:oldClient,currentBinding:{f.observed()},erasureClient:erasureClient)
     }
     func cleanup() {
         try? FileManager.default.removeItem(at:directory)
@@ -168,6 +199,148 @@ private actor MemoryHostTransport: ClientTransport {
         command.removeValue(forKey:"context_id");command["context"] = NSNull();value["command"] = command
         return value
     }
+    @Test(arguments: ["complete", "detail", "observed", "unknown", "switched", "late"])
+    func interruptedClearThenAnotherConfirmation(_ scenario: String) async throws {
+        let empty = try json(["version": "MEMORY-result.2", "items": []])
+        let reads = MemoryHostTransport([
+            try json(["version": "MEMORY-result.2", "items": [typedItem("A")]]), empty,
+            try json(["version": "MEMORY-result.2", "item": typedItem("A")]),
+            try json(["version": "MEMORY-result.2", "item": typedItem("B")]), empty
+        ])
+        let erasures = MemoryHostTransport([]) // Lose A's POST response.
+        let fixture = try TypedMemoryHostFixture(shell: shell(), transport: reads, erasures: erasures)
+        defer { fixture.cleanup() }
+        let card = LioUnderstandingMemoryController(host: fixture.host, language: { .english })
+        let result = await card.clearAll()
+        let action = try #require(card.interruptedClearAction)
+        let model = try #require(fixture.host.erasurePresentation)
+        let original = try #require(model.original)
+        #expect(original.itemID == "A" && action == Data(original.actionID.utf8))
+        let owner = LioProfileSetupClient.Owner(environment: fixture.source.binding.environment,
+                                                account: fixture.source.binding.account)
+        let review = try #require(LioMeClearReview(result, owner: owner, action: action))
+        #expect(review.waiting(owner: owner, confirmed: nil))
+        #expect(await card.clearAll() == .stopped(remaining: nil))
+        #expect(await reads.calls.count == 3)
+        let complete = scenario != "unknown"
+        let steps = MemoryErasureTarget.allCases.map { ["target": $0.rawValue, "state": complete ? "confirmed" : "pending"] }
+        let progress: [String: Any] = ["action_id": original.actionID,
+            "operation_id": "memory-erasure-v1:" + String(repeating: "a", count: 64),
+            "item_version": 2, "scope_epoch": 5, "stop_use": "stopped",
+            "online_status": complete ? "complete" : "unknown", "steps": steps]
+        await erasures.enqueue(try json(["version": "MEMORY-ERASURE-response@1", "result": progress]))
+        let detail = scenario == "detail" ? fixture.host.enterSurface() : nil
+        if let detail { await fixture.host.loadDetail(itemID: "B", surface: detail) }
+        let query = try #require(model.prepareQuery())
+        if scenario == "switched" || scenario == "late" {
+            await erasures.holdNextResponse()
+            let old = Task { await model.perform(query) }
+            await wait(erasures)
+            if scenario == "switched" {
+                fixture.source.current = MemoryBinding(environment: owner.environment, account: UUID(),
+                                                       generation: UUID(), selection: UUID())
+            } else {
+                #expect(await card.prepareDeletion(of: "B"))
+            }
+            await erasures.release()
+            await old.value
+        } else {
+            await model.perform(query)
+        }
+        let resolved = scenario == "complete" || scenario == "detail" || scenario == "observed"
+        let controller: any LioUnderstandingMemoryControlling = card
+        let observed = LioMeCardActions.confirmedClear(review, owner: owner, memory: controller)
+        if resolved {
+            #expect(card.confirmedDeletionAction == action)
+            #expect(!review.waiting(owner: owner, confirmed: card.confirmedDeletionAction))
+            #expect(observed == action)
+            let other = LioProfileSetupClient.Owner(environment: owner.environment, account: UUID())
+            #expect(LioMeCardActions.confirmedClear(review, owner: other, memory: controller) == nil)
+            #expect(!controller.settleClear(Data("different".utf8)))
+            #expect(card.interruptedClearAction == action)
+            if scenario == "observed" {
+                #expect(controller.settleClear(action))
+                #expect(card.interruptedClearAction == nil)
+            }
+        } else {
+            #expect(card.confirmedDeletionAction == nil)
+            #expect(observed == nil)
+            #expect(!controller.settleClear(action))
+        }
+        if scenario == "detail" {
+            // The saved-memory detail can replace the same receipt without going through the Me controller.
+            try fixture.host.prepareErasure(surface: #require(detail))
+            fixture.host.leaveSurface(detail)
+        } else if resolved || scenario == "unknown" {
+            #expect(await card.prepareDeletion(of: "B"))
+        }
+        if scenario != "switched" { #expect(model.entry?.itemID == "B") }
+        card.disappear() // Cancel B without submitting.
+        if scenario == "complete" || scenario == "detail" {
+            // B replaced the slot before the card consumed A's completion.
+            let other = LioProfileSetupClient.Owner(environment: owner.environment, account: UUID())
+            #expect(LioMeCardActions.confirmedClear(review, owner: other, memory: controller) == nil)
+            #expect(!controller.settleClear(Data("B".utf8)))
+            let delayed = LioMeCardActions.confirmedClear(review, owner: owner, memory: controller)
+            #expect(delayed == action)
+            #expect(!review.waiting(owner: owner, confirmed: controller.confirmedDeletionAction))
+            #expect(controller.settleClear(action))
+            #expect(controller.confirmedDeletionAction == nil)
+            #expect(!controller.settleClear(action))
+        }
+        let before = await reads.calls.count
+        let retry = await card.clearAll()
+        if resolved {
+            #expect(retry == .cleared)
+            #expect(await reads.calls.count == before + 1)
+            #expect(card.interruptedClearAction == nil)
+        } else {
+            #expect(retry == .stopped(remaining: nil))
+            #expect(await reads.calls.count == before)
+            #expect(card.interruptedClearAction == action)
+        }
+        #expect(await erasures.calls.map { $0.1 } == [.post, .get])
+        if scenario == "unknown" {
+            // Start a fresh B confirmation after cancelling the first. Even a complete B cannot settle A.
+            await card.appear()
+            await reads.enqueue(try json(["version": "MEMORY-result.2", "item": typedItem("B")]))
+            try #require(await card.prepareDeletion(of: "B"))
+            await model.perform(try #require(model.prepareSubmission(acknowledged: true)))
+            let b = try #require(model.original)
+            #expect(b.itemID == "B")
+            let steps = MemoryErasureTarget.allCases.map { ["target": $0.rawValue, "state": "confirmed"] }
+            var receipt = progress
+            receipt["action_id"] = b.actionID
+            receipt["operation_id"] = "memory-erasure-v1:" + String(repeating: "b", count: 64)
+            receipt["online_status"] = "complete"
+            receipt["steps"] = steps
+            await erasures.enqueue(try json(["version": "MEMORY-ERASURE-response@1", "result": receipt]))
+            await model.perform(try #require(model.prepareQuery()))
+            #expect(model.progressIsCurrent && model.progress?.onlineComplete == true)
+            #expect(LioMeCardActions.confirmedClear(review, owner: owner, memory: controller) == nil)
+            #expect(!card.settleClear(Data(b.actionID.utf8)))
+            #expect(await card.clearAll() == .stopped(remaining: nil))
+            #expect(card.interruptedClearAction == action)
+        }
+    }
+
+    @Test func firstListFailureCanRecoverWithoutAnyDeletion() async throws {
+        let wire = MemoryHostTransport([])
+        let fixture = try TypedMemoryHostFixture(shell: shell(), transport: wire)
+        defer { fixture.cleanup() }
+        let card = LioUnderstandingMemoryController(host: fixture.host, language: { .english })
+        let result = await card.clearAll()
+        #expect(result != .cleared)
+        let review = try #require(LioMeClearReview(result, owner: nil, action: card.interruptedClearAction))
+        #expect(review.waiting(owner: nil, confirmed: nil))
+
+        await wire.enqueue(try json(["version": "MEMORY-result.2", "items": []]))
+        await card.appear()
+        #expect(card.state == .loaded([], complete: true))
+        #expect(await wire.calls.map { $0.1 } == [.get, .get])
+        #expect(!review.waiting(owner: nil, confirmed: nil, after: card.state))
+    }
+
     @Test(arguments: ["candidate", "withdrawn"])
     func cardStopsLoadingAtThePageLimitAndCanReadAgain(_ status: String) async throws {
         let pages = try (0..<20).map { index in

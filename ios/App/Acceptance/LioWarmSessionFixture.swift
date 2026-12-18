@@ -8,14 +8,21 @@ import Observation
     @State private var available = true
     @State private var failed = false
     @State private var renewed = false
+    @State private var readUnavailable = false
     @State private var reconnects = 0
     @State private var newChats = 0
     @State private var tripReads = WarmTripReads()
 
     private func service() -> LioService {
         let renewed = renewed
+        let readUnavailable = readUnavailable
         return LioService(updates: { _ in
             AsyncStream { output in
+                if readUnavailable {
+                    output.yield(.failed(.init(URLError(.cannotConnectToHost), stage: .timeline)))
+                    output.finish()
+                    return
+                }
                 do {
                     var rows: [[String: Any]] = [["message_id": "synthetic-existing", "text": "Existing question",
                         "answer": "Existing answer", "status": "completed", "sources": []]]
@@ -38,9 +45,21 @@ import Observation
                         try await tripReads.read(title: renewed ? "Trip after renewal" : "Trip before renewal")
                     }, record: { _ in nil }),
                     session: .init(revision: revision, available: available, showsRetry: failed),
-                    reconnect: { reconnects += 1; renewed = true; failed = false; revision = UUID(); available = true }) { EmptyView() }
+                    reconnect: {
+                        reconnects += 1
+                        renewed = true
+                        failed = false
+                        readUnavailable = false
+                        revision = UUID()
+                        available = true
+                    }) { EmptyView() }
             HStack {
-                Button("Refresh") { revision = UUID() }.accessibilityIdentifier("fixture.session.read-failure")
+                Button("Refresh") {
+                    if ProcessInfo.processInfo.arguments.contains("--chat-reader-failure") {
+                        readUnavailable = true
+                    }
+                    revision = UUID()
+                }.accessibilityIdentifier("fixture.session.read-failure")
                 Button("Suspend") { available = false }.accessibilityIdentifier("fixture.session.suspend")
                 Button("Connection error") { failed = true }.accessibilityIdentifier("fixture.session.offline")
             }
