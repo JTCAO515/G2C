@@ -1,6 +1,6 @@
 import unittest
 
-from lio_basic_ui_projection import EvidenceUnknown, project
+from lio_basic_ui_projection import EvidenceUnknown, chat_controls_ready, project
 
 
 def node(identifier, text='', *, value='', enabled=True, depth=1, progress=False):
@@ -72,6 +72,23 @@ class ActualAXProjectionTests(unittest.TestCase):
                         'lio.session.progress', 'lio.consent.ai-off']:
             self.assertFalse(project(base + [node(blocker)])['body_complete'])
         self.assertFalse(project(base[:1] + [node('lio.composer', enabled=False)] + base[2:])['body_complete'])
+
+    def test_a_pending_memory_choice_or_busy_settings_is_not_ready(self):
+        # A pending memory choice can show only its waiting line, with no spinner, while the input stays enabled.
+        turn = [node('lio.question', value='Q'), node('lio.answer', 'A', value='Reply complete')]
+        empty = [node('lio.chat.settings'), node('lio.composer', value='Ask Lio…'), node('lio.voice')] + turn
+        draft = [node('lio.chat.settings'), node('lio.composer', value='Draft'), node('lio.send')] + turn
+        for base in [empty, draft]:
+            self.assertTrue(project(base)['body_complete'])
+            self.assertTrue(chat_controls_ready(base))
+            waiting = base + [node('lio.memory.waiting', 'Waiting to save your choice…')]
+            self.assertFalse(project(waiting)['body_complete'])
+            self.assertFalse(chat_controls_ready(waiting))
+            self.assertEqual(project(waiting)['errors'], [])
+            for value in ['Busy', '处理中']:
+                busy = [node('lio.chat.settings', value=value)] + base[1:]
+                self.assertFalse(project(busy)['body_complete'])
+                self.assertFalse(chat_controls_ready(busy))
 
     def test_a_loaded_empty_chat_needs_its_actual_first_screen_content(self):
         base = [node('lio.menu'), node('lio.composer')]

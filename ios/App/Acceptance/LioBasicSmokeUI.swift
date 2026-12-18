@@ -124,7 +124,7 @@ private enum ReadWindowFailure: Error { case unavailable }
                         let blocked = ["lio.progress", "lio.chat.recovery", "lio.chat.unconfirmed-draft",
                                        "lio.session.progress", "lio.session.notice", "lio.position.notice",
                                        "lio.unsent.message", "lio.read.failure", "lio.read.retry", "lio.failure",
-                                       "lio.reply.unavailable", "lio.consent.ai-off"]
+                                       "lio.reply.unavailable", "lio.consent.ai-off", "lio.memory.waiting"]
                         let hasBlocker = blocked.contains { app.descendants(matching: .any)[$0].firstMatch.exists }
                         let send = app.buttons["lio.send"]
                         let keyboard = app.buttons["lio.voice"]
@@ -136,7 +136,9 @@ private enum ReadWindowFailure: Error { case unavailable }
                         let empty = ["", "Ask Lio…", "问 Lio…"].contains(composerText)
                         let inputReady = send.exists ? send.isEnabled && send.isHittable
                             : empty && keyboard.exists && keyboard.isEnabled && keyboard.isHittable
-                        guard settings.isEnabled, settings.isHittable, inputReady, !hasBlocker, !incomplete,
+                        // Settings carries the old menu's busy value (memory and trip waits included).
+                        guard settings.isEnabled, settings.isHittable, (settings.value as? String ?? "").isEmpty,
+                              inputReady, !hasBlocker, !incomplete,
                               !app.progressIndicators.firstMatch.exists, !app.activityIndicators.firstMatch.exists else {
                             throw CommandJSON.failure
                         }

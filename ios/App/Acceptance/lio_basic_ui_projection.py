@@ -14,6 +14,8 @@ ERROR_IDENTIFIERS = frozenset({
     'lio.position.notice', 'lio.session.notice', 'lio.read.retry', 'lio.chat.unconfirmed-draft',
     'lio.unsent.message', 'lio.consent.ai-off',
 })
+# Waiting is not a failure, but the chat cannot respond until the action it waits on finishes.
+WAITING_IDENTIFIERS = frozenset({'lio.memory.waiting'})
 HISTORY_ERRORS = frozenset({'Couldn’t show your conversations.', '暂时看不到对话。'})
 
 
@@ -37,7 +39,7 @@ def chat_controls_ready(nodes):
     if any(node['progress_indicator'] or node['identifier'] in {'lio.progress', 'lio.session.progress'}
            for node in nodes):
         return False
-    if any(node['identifier'] in ERROR_IDENTIFIERS for node in nodes):
+    if any(node['identifier'] in ERROR_IDENTIFIERS | WAITING_IDENTIFIERS for node in nodes):
         return False
     controls = {}
     for node in semantic_nodes(nodes):
@@ -48,6 +50,9 @@ def chat_controls_ready(nodes):
     if 'lio.chat.settings' not in controls:
         menu = controls.get('lio.menu', [])
         return bool(menu) and all(node['enabled'] and not node['value'] for node in menu)
+    # Settings carries the old menu's busy value, which covers memory and trip waits.
+    if not all(node['enabled'] and not node['value'] for node in controls['lio.chat.settings']):
+        return False
     if not composers[0]['enabled']:
         return False
     send = controls.get('lio.send', [])

@@ -1260,6 +1260,9 @@ public struct LioHome<MenuContent: View>: View {
                 .buttonStyle(.plain)
                 .lioFloatingSurface(Circle(), interactive: true, style: .clear)
                 .accessibilityLabel(language.text("Settings", "设置"))
+                // Settings replaced the old menu, which said "busy" while the chat could not respond. Keep that
+                // value: a pending memory choice or trip update can show only a waiting line, with no spinner.
+                .accessibilityValue(canRespondToChat ? "" : language.text("Busy", "处理中"))
                 .accessibilityIdentifier("lio.chat.settings")
                 .lioHandoffEntrance(.controls)
                 Spacer(minLength: 0)
