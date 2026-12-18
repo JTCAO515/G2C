@@ -36,6 +36,10 @@ struct LioPlaceRepository: Sendable {
         self.init(entries: places.map { ($0, false) })
     }
 
+    init(catalog: LioPlaceCatalog) {
+        self.init(entries: catalog.entries.map { ($0.place, $0.isDevelopment) })
+    }
+
     /// `entries` in priority order, each with whether it was read from the development pack; the first entry
     /// with an id wins, and only a winning entry counts as development data.
     private init(entries: [(place: LioPlace, development: Bool)]) {

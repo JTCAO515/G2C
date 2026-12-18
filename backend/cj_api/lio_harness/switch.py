@@ -20,12 +20,22 @@ EFFORT = 'CJ_LIO_HARNESS_EFFORT'
 # F3-c (#2735): the model may call convert_currency (ECB reference rates; tool.currency.1, no cost). Off by default; the
 # tool is neither listed to the model nor run while this is not exactly 1.
 CURRENCY = 'CJ_LIO_HARNESS_CURRENCY'
+# F3 (#2735): the model may call lookup_fact (local fact cards), ask_user (no request at all) and make_show_card (a driver
+# card filled by code from this turn's place results). Off by default; off, none is listed to the model or run.
+F3_TOOLS = 'CJ_LIO_HARNESS_F3_TOOLS'
 # #2991: the fixed-lead turn also carries its reviewed sentences and numbers as one `local_help` card. Only '0' or '1';
 # off, a fixed turn is byte for byte what it was (no card, no `lio_show:` effect).
 LOCAL_HELP_CARD = 'CJ_LIO_HARNESS_LOCAL_HELP_CARD'
 # #2644: the turn reads the traveler's journey (trip, trip facts, what changed since the stretch began) into section 4 and
 # the updates (cj_api.lio_harness_trip). Read only. Off, no journey table is read and the turn is what it was.
 TRIP_READ = 'CJ_LIO_HARNESS_TRIP_READ'
+# #2655: retry only a settled but unusable answer. Missing receipts still stop the RUN.
+# Only '0' or '1'. Off preserves the existing provider behavior.
+EMPTY_REASK = 'CJ_LIO_EMPTY_REASK'
+# #2644: a message that changes a saved trip stays on the new chain and its model gets `edit_trip`, which only makes a
+# proposal the traveler confirms in the App. Needs TRIP_READ as well: the model names items by the handles of section 4.
+# Off, the route, the tool list and every request are what they were.
+TRIP_EDIT = 'CJ_LIO_HARNESS_TRIP_EDIT'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -68,8 +78,27 @@ def currency_enabled(*, environ=None):
     return _on(CURRENCY, environ)
 
 
+def f3_tools_enabled(*, environ=None):
+    return _on(F3_TOOLS, environ)
+
+
+def tool_enabled(name, *, environ=None):
+    """Whether the optional tool `name` may be listed and run now; each set of optional tools has its own switch."""
+    from .tools import F3_NAMES
+    return f3_tools_enabled(environ=environ) if name in F3_NAMES else currency_enabled(environ=environ)
+
+
 def trip_read_enabled(*, environ=None):
     return _on(TRIP_READ, environ)
+
+
+
+def empty_reask_enabled(*, environ=None):
+    return _on(EMPTY_REASK, environ)
+
+
+def trip_edit_enabled(*, environ=None):
+    return _on(TRIP_EDIT, environ) and _on(TRIP_READ, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

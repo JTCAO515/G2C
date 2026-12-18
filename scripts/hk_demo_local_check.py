@@ -779,6 +779,15 @@ CHAIN71_ROWS={**CHAIN70_ROWS,
         f"consent_text_version,request_id) VALUES ('{S24_SCOPE}',1,'j-'||repeat('a',32),'diet','keep_journey','v1','req-s24')",
         '0071 down refused: retained memory data')}
 CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items())}
+# Single steps whose down drops no table but refuses a retained row (demo_schema.ROLLBACK_RETAINED): 0073, a pending
+# proposal of the S24 active journey whose message scope is an account MESSAGE scope (with the '/' 0073 allowed).
+SINGLE_RETAINED_ROWS={
+    73:(CHAIN70_ROWS[68][0]+";INSERT INTO public.cj_trip_ops_proposal(scope,proposal_id,journey_id,base_version,"
+        "base_needs_version,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) "
+        f"VALUES ('{S24_SCOPE}','p-'||repeat('b',32),'j-'||repeat('a',32),0,0,decode('7b7d','hex'),repeat('0',64),"
+        "decode('7b7d','hex'),'local:https://local.g2c.invalid:s24','run-s24','act-s24','pending')",
+        'trip_ops_message_scope down refused'),
+}
 # sign-in roles left after the chain's downs: 63 has only 0063's worker; 67 keeps 0066's two roles
 CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]}
 
@@ -832,12 +841,14 @@ def check_chain_rollback(operator,target):
 
 
 def check_single_rollback(operator,target):
-    """Runbook rollback target -> target-1: read-only emptiness of the tables its down drops, then that down."""
+    """Check every dropped table and retained-column guard before rehearsing this single down."""
     if target in schema_chain.CHAIN_FROM:return check_chain_rollback(operator,target)
     tables=demo_schema.rollback_tables(target)
     assert type(tables) is tuple and demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
+    retained=tuple(name for name,_ in demo_schema.ROLLBACK_RETAINED.get(target,()))
+    expected=dict.fromkeys(tables+retained,0)
     with operator() as (db,_):
-        assert demo_schema.rollback_rows(db,target)==dict.fromkeys(tables,0)
+        assert demo_schema.rollback_rows(db,target)==expected
         if tables==('cj_synthetic_after59',):
             with db.transaction():
                 db.execute('INSERT INTO public.cj_synthetic_after59 VALUES (1)')
@@ -845,11 +856,23 @@ def check_single_rollback(operator,target):
                 except ValueError as exc:assert 'stop and ask JT' in str(exc)
                 else:raise AssertionError('single-step rollback check missed a stored row')
                 raise psycopg.Rollback()
-        demo_schema.rollback_rows(db,target)
+        if target in SINGLE_RETAINED_ROWS:
+            insert,refusal=SINGLE_RETAINED_ROWS[target]
+            with db.transaction():
+                db.execute(insert)
+                try:demo_schema.rollback_rows(db,target)
+                except ValueError as exc:assert f'rollback{target}_tables_hold_rows' in str(exc),exc
+                else:raise AssertionError(f'single-step rollback check missed a {target} retained row')
+                try:migrate.down(db,migrate.load(),target-1)
+                except psycopg.Error as exc:assert refusal in str(exc),exc
+                else:raise AssertionError(f'down {target} accepted a retained row')
+                raise psycopg.Rollback()
+            assert migrate.applied(db)==list(range(1,target+1))
+        assert demo_schema.rollback_rows(db,target)==expected
         migrate.down(db,migrate.load(),target-1)
         assert migrate.applied(db)==list(range(1,target))
         assert all(db.execute('SELECT to_regclass(%s)',('public.'+name,)).fetchone()==(None,) for name in tables)
-    print(f'PASS schema{target} rollback check counts its own tables; empty {target} reverted to {target-1}')
+    print(f'PASS schema{target} rollback check counts dropped tables and retained rows; empty {target} reverted to {target-1}')
 
 
 def verify_upgrade(root, blueprint, target, *, direct=False):

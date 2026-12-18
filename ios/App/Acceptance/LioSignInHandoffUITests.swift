@@ -97,7 +97,7 @@ import XCTest
         } else {
             let s = moment(app) { $0.hasPrefix("success") }
             keep(app, "handoff-S+0.2", at: s.addingTimeInterval(0.2 * slow))
-            // Chat's menu button sits under the page during the hand-off: a tap there must not open the menu.
+            // A tap over the future Settings button during the hand-off must not open Settings.
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.08)).tap()
             // T0: the page is back on the welcome page and starts to leave. The hand-over runs T0 + 0.85 to + 1.00.
             let t0 = moment(app) { $0.hasSuffix("leaving") }
@@ -108,7 +108,8 @@ import XCTest
             }
             XCTAssertEqual(reach(app, "done", within: 120), ["success", "leaving", "revealing", "done"])
         }
-        XCTAssertFalse(app.buttons["lio.chat.new"].exists, "a tap during the hand-off opened the menu")
+        XCTAssertFalse(app.navigationBars["Settings"].exists, "a tap during the hand-off opened Settings")
+        XCTAssertFalse(app.navigationBars["设置"].exists, "a tap during the hand-off opened Settings")
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 5))
         XCTAssertTrue(composer.isHittable, "Chat's input bar is not usable after the hand-off")

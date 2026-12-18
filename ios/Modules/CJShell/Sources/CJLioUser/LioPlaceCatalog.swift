@@ -72,7 +72,7 @@ struct LioPlaceCatalog: Sendable {
     func entry(id: String) -> Entry? { entries.first { $0.id == id } }
 
     /// A repository over these places, for the place page.
-    var repository: LioPlaceRepository { LioPlaceRepository(places: entries.map(\.place)) }
+    var repository: LioPlaceRepository { LioPlaceRepository(catalog: self) }
 
     // MARK: Reading the extra fields
 
@@ -145,6 +145,18 @@ enum LioPlaceToolsFeature {
         #if DEBUG
         return ProcessInfo.processInfo.arguments.contains(LioDevPlacesPack.argument)
             || ProcessInfo.processInfo.arguments.contains("--lio-place-tools-preview")
+        #else
+        return false
+        #endif
+    }
+
+    /// JT-20261217-001 items 08-09: Stay and Nearby filter drawers, the Lio Recommended seal and Stay dates.
+    /// Off unless the build turns it on; with it off the earlier chips and pages are unchanged.
+    static let drawersInfoKey = "G2CPlaceDrawersEnabled"
+    static var drawersInBuild: Bool {
+        if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: drawersInfoKey)) { return true }
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("--lio-place-drawers")
         #else
         return false
         #endif

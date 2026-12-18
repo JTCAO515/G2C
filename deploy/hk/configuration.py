@@ -135,6 +135,10 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # #2626 Part 2: a passive "X is saved" sentence is kept only if a saved item of the same RUN supports it
+    # (lio_memory_save_proof; worker only, the API shows what the worker decided; needs MEMORY_STATUS and MEMORY_GUARD on; only
+    # 'off'/'on', anything else is off and one audit line). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_SAVE_PROOF',
     # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
     # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
     # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.
@@ -172,13 +176,18 @@ LIO_SWITCHES=frozenset({
     # local_reminder_read, cj_feasibility.reminder_text; api only; read on every request; only '1' turns it on; off,
     # the request is answered in TRIP-REMINDERS.1). Registered only: absent stays off.
     'CJ_LIO_TRIP_REMINDER_TEXT',
+    # #2851 (A-7 step 2): the worker writes a reminder card's closing advice with DeepSeek ahead of time and the api's
+    # .2 reply uses it from the worker's cache (api and worker; only '1' turns it on, and only with the switch above).
+    'CJ_LIO_TRIP_REMINDER_MODEL',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
-    # and no key there begins with CJ_LIO_HARNESS.
+    # and no key there begins with CJ_LIO_HARNESS. #2655 adds CJ_LIO_EMPTY_REASK (worker; only '0'/'1'), not counted
+    # then: its read-only check in the Hong Kong env files is on the next release's pre-release list (coordinator 12-18).
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
-    'CJ_LIO_HARNESS_EFFORT',
+    'CJ_LIO_INTAKE_TURNS',  # #2654: the planning intake sees which earlier messages were answered; worker.env, '0'/'1'.
+    'CJ_LIO_HARNESS_EFFORT','CJ_LIO_EMPTY_REASK',
     # #2644 P4-e: the JOURNEY@1 App routes (/v1/journey…; API reads it; only 'off' or 'on', anything else is off).
     # Registered only: absent stays off. Hong Kong must have #2789 merged before it is turned on.
     'CJ_JOURNEY',
@@ -187,6 +196,10 @@ LIO_SWITCHES=frozenset({
     # turns it on only after all three: migration 0072, the privacy policy that names these fields, and a shipped App
     # build whose Me page can show and delete them (the consent text on the setup steps promises that).
     'CJ_ME_PROFILE','CJ_ME_PROFILE_MIN_AGE',
+    # #3378: GET/PUT /v4/me/avatar, which preset avatar the account picked (cj_api.me_profile; api only; only 'off'/'on',
+    # anything else is off). Registered only: absent stays off. Hong Kong turns it on only after migration 0075 and the
+    # privacy policy sentence that names the avatar.
+    'CJ_ME_AVATAR',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.
     'CJ_LIO_HARNESS_SAFETY_PROFILE',
@@ -194,6 +207,9 @@ LIO_SWITCHES=frozenset({
     # tool.currency.1, no cost; cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays
     # off. The worker must be able to reach www.ecb.europa.eu before it is turned on (read back first).
     'CJ_LIO_HARNESS_CURRENCY',
+    # #2735 F3: the new chain's model may call lookup_fact, ask_user and make_show_card (no external request, no cost).
+    # Registered only; absent = off.
+    'CJ_LIO_HARNESS_F3_TOOLS',
     # #2666 (R-1b): the Lio extraction skips private turns and publishes only what the label guard records
     # (cj_api.lio_memory_v3; worker reads it; only 'off'/'on', anything else is off and one audit line). Registered only:
     # absent stays off. Once it has been on, turning it off is reported first (ADR-0015).
@@ -201,6 +217,9 @@ LIO_SWITCHES=frozenset({
     # #2644: the new chain reads the traveler's journey into its context (cj_api.lio_harness.switch; worker reads it; only
     # '0'/'1'). Read only. Registered only: absent stays off.
     'CJ_LIO_HARNESS_TRIP_READ',
+    # #2644: edit_trip on the new chain, proposals only (worker reads it; only '0'/'1'; also needs CJ_LIO_HARNESS_TRIP_READ).
+    # A write path: stays off until migration 0073 is applied in Hong Kong and read back. Registered only: absent stays off.
+    'CJ_LIO_HARNESS_TRIP_EDIT',
     # #2991: a fixed-lead turn also carries a `local_help` card (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off. C9 reads the three Hong Kong env files for the key before it is turned on.
     'CJ_LIO_HARNESS_LOCAL_HELP_CARD'})
@@ -284,7 +303,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER

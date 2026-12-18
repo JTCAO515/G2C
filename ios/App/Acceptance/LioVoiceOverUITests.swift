@@ -62,7 +62,12 @@ import XCTest
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "lio.segment.0").firstMatch.waitForExistence(timeout: 12))
             try voice.enable(); XCTAssertTrue(voice.isEnabled)
             log("--- " + language + " ---")
-            app.buttons["lio.menu"].tap()
+            try activate(app.buttons["lio.chat.settings"], spokenLabel: chinese ? "设置" : "Settings")
+            let settings = app.navigationBars[chinese ? "设置" : "Settings"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 8))
+            let back = settings.buttons.firstMatch
+            try activate(back, spokenLabel: back.label)
+            XCTAssertTrue(settings.waitForNonExistence(timeout: 8))
             log(try voice.currentSpeech().utterance)
             try hear(chinese ? "可以先聊一个大致安排" : "We can start with an outline")
             try hear(chinese ? "日期可以之后再定" : "Dates can stay open for now")

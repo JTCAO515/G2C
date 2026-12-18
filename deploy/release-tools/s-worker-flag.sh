@@ -147,6 +147,14 @@
 #   leaves them. While CJ_LIO_MEMORY_MASK is on the new chain declines every turn (audit `declined:memory_mask`): the
 #   lines are harmless then, and do nothing. The other three names of the chain (CJ_LIO_HARNESS_EFFORT, _DECLINE,
 #   _PII_MASK) are registered by the image but cannot be written here yet.
+# CJ_LIO_SAVE_WORDING (#3325, registered by #3345, merged fee19912; when Hong Kong turns it on is the coordinator's): one
+#   sentence after the worker's answer prompt, so a remembered preference is not said to be saved by the trip card
+#   (lio_prompt.save_wording, read by the worker only). `set CJ_LIO_SAVE_WORDING=1` /
+#   `unset CJ_LIO_SAVE_WORDING <sha256|unchecked>`, worker.env only, one recreate each. Only `1` is written: the reader is
+#   off unless the value is exactly 1. Never in common.env (#2466) or api.env; `set` refuses while either holds the name,
+#   as SAFETY. The image must register it (first by #3345; S25.1 88ee21d4 does not); every older image does not, so
+#   rollback-check counts it in worker.env, api.env and common.env: unset it before rolling back to an image built before
+#   fee19912. No order with any other key; `lab-off` leaves it.
 # usage: s-worker-flag.sh set KEY=on                       (the three Lio switches and the two memory switches)
 #        s-worker-flag.sh set CJ_MODEL_PROVIDER=deepseek
 #        s-worker-flag.sh set CJ_LIO_PROMPT_V2=1 | s-worker-flag.sh set CJ_LIO_TARGETED_MAX=1
@@ -159,6 +167,7 @@
 #        s-worker-flag.sh set CJ_LIO_NO_TRAILING_QUESTION=1
 #        s-worker-flag.sh set CJ_LIO_SAFETY_FIRST=1
 #        s-worker-flag.sh set CJ_LIO_INTAKE_DEDUPE=1
+#        s-worker-flag.sh set CJ_LIO_SAVE_WORDING=1
 #        s-worker-flag.sh set CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>[,<trial subject>...]
 #        s-worker-flag.sh set CJ_LIO_HARNESS=1
 #        s-worker-flag.sh rollback-check
@@ -174,11 +183,11 @@
 #        s-worker-flag.sh show
 #            worker.env sha256, which of these names it holds, and what the running worker reads for them.
 set -euo pipefail
-KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_INTAKE_DEDUPE|CJ_LIO_HARNESS|CJ_LIO_HARNESS_SUBJECTS_JSON)'
+KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_INTAKE_DEDUPE|CJ_LIO_SAVE_WORDING|CJ_LIO_HARNESS|CJ_LIO_HARNESS_SUBJECTS_JSON)'
 MODE=${1:?set|unset|show|rollback-check|lab-off}; shift
 case "$MODE" in
-    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_INTAKE_DEDUPE|CJ_LIO_HARNESS)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$|^CJ_LIO_HARNESS_SUBJECTS_JSON=m4-synthetic-demo-[a-z0-9]{12}(,m4-synthetic-demo-[a-z0-9]{12}){0,255}$ ]]; } \
-             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 | CJ_LIO_NO_TRAILING_QUESTION=1 | CJ_LIO_SAFETY_FIRST=1 | CJ_LIO_INTAKE_DEDUPE=1 | CJ_LIO_HARNESS=1 | CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>,... (one key)' >&2; exit 1; };;
+    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_INTAKE_DEDUPE|CJ_LIO_SAVE_WORDING|CJ_LIO_HARNESS)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$|^CJ_LIO_HARNESS_SUBJECTS_JSON=m4-synthetic-demo-[a-z0-9]{12}(,m4-synthetic-demo-[a-z0-9]{12}){0,255}$ ]]; } \
+             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 | CJ_LIO_NO_TRAILING_QUESTION=1 | CJ_LIO_SAFETY_FIRST=1 | CJ_LIO_INTAKE_DEDUPE=1 | CJ_LIO_SAVE_WORDING=1 | CJ_LIO_HARNESS=1 | CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>,... (one key)' >&2; exit 1; };;
     unset) { [ $# -eq 2 ] && [[ "$1" =~ $KEYS$ ]] && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
                || { echo 'unset KEY <sha256|unchecked>' >&2; exit 1; };;
     show|rollback-check) [ $# -eq 0 ] || { echo "$MODE takes no argument" >&2; exit 1; };;
@@ -208,15 +217,16 @@ TRAIL='CJ_LIO_NO_TRAILING_QUESTION'               # #2650/#2975: value `1`, work
 TEMPLATE_ON=b'CJ_LIO_PROMPT_TEMPLATE=1'           # the only common.env line that lets TRAIL act (lio_prompt.template_enabled)
 SFIRST='CJ_LIO_SAFETY_FIRST'                      # #3076/#3078: value `1`, worker.env only, as ENTRY; unset refused while MEMCMD is there
 DEDUPE='CJ_LIO_INTAKE_DEDUPE'                     # #3317: value `1`, worker.env only, as ENTRY
+SAVEWORD='CJ_LIO_SAVE_WORDING'                    # #3325/#3345: value `1`, worker.env only, as ENTRY
 MEMCMD='CJ_LIO_MEMORY_COMMANDS'                   # #2660: never written here; only its presence is counted (coordinator 1210)
 HARNESS='CJ_LIO_HARNESS'                          # build 100 #2657/#2814: value `1`, worker.env only; needs HLIST first
 HLIST='CJ_LIO_HARNESS_SUBJECTS_JSON'              # build 100 #2657/#2814: trial subjects (JSON array), never `all` from here; worker.env only
 TRIAL=r'm4-synthetic-demo-[a-z0-9]{12}'           # a trial subject, as deploy.hk.configuration.beta_subjects() requires of the demo list
 LISTS=(ROSTER,HLIST)                              # subject lists: written as a compact JSON array, shown only as a count
-WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY,TRAIL,SFIRST,DEDUPE,HARNESS,HLIST)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
+WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY,TRAIL,SFIRST,DEDUPE,SAVEWORD,HARNESS,HLIST)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
 NEWER=LAB+(FACT,)+WORKER_ONLY                     # first registered after 86effffb: rollback-check counts these
 LABOFF=(MAX,PROMPT,PROVIDER)                      # `lab-off` removes these in one write (GUARD stays)
-ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY,TRAIL,SFIRST,DEDUPE,HARNESS)},**{ARRIVAL:'on'})   # the only value `set` writes (LISTS: below)
+ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY,TRAIL,SFIRST,DEDUPE,SAVEWORD,HARNESS)},**{ARRIVAL:'on'})   # the only value `set` writes (LISTS: below)
 KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,)+WORKER_ONLY             # the keys this script may change
 SHOWN=KEYS+(SECRET,)                                      # the names reported; SECRET only as a count and "loaded"
 OWNER=(10001,10001);LIMIT=65536   # compose runs the worker as 10001:10001; the loader reads at most 65536 bytes
@@ -298,7 +308,7 @@ def probe():
     """(the running image registers what `key` needs, what the worker's loader reads for these names) in one process.
     A Lio key needs all three Lio switches registered (as in b7c1e8a6); a memory key (s-step68), a Lab key (step 17 ⑦)
     CJ_LIO_FACT_BLOCKS (#2435), CJ_LIO_ARRIVAL_BUTTON (#1595), CJ_LIO_SAFETY_LINES (#2529), either dialogue-history
-    name (#2580), CJ_LIO_ENTRY_RULES (#2578), CJ_LIO_NO_TRAILING_QUESTION (#2975), CJ_LIO_SAFETY_FIRST (#3078), CJ_LIO_INTAKE_DEDUPE (#3317) or either new-chain name (#2814) needs itself registered; lab-off only removes lines and needs nothing;
+    name (#2580), CJ_LIO_ENTRY_RULES (#2578), CJ_LIO_NO_TRAILING_QUESTION (#2975), CJ_LIO_SAFETY_FIRST (#3078), CJ_LIO_INTAKE_DEDUPE (#3317), CJ_LIO_SAVE_WORDING (#3345) or either new-chain name (#2814) needs itself registered; lab-off only removes lines and needs nothing;
     the provider needs both MODEL_SUPPLIER_KEYS."""
     got=in_worker(PROBE)
     if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(SHOWN):return False,'readback_failed'
@@ -342,7 +352,7 @@ if mode=='show':
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
     print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=sum(count(raw,k) for k in RETIRED),seen=readback(),preflight=preflight(),
                           registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg,
-                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg,trailing=TRAIL in reg,safety_first=SFIRST in reg,intake_dedupe=DEDUPE in reg,harness={HARNESS,HLIST}<=reg),
+                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg,trailing=TRAIL in reg,safety_first=SFIRST in reg,intake_dedupe=DEDUPE in reg,save_wording=SAVEWORD in reg,harness={HARNESS,HLIST}<=reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
 if mode=='rollback-check':
     # Step 17 ⑦: image 86effffb and older refuse a worker.env/api.env name they do not register, so these names must be
@@ -351,7 +361,7 @@ if mode=='rollback-check':
     print(json.dumps(dict(sha256=digest(raw),present=present,rollback_ready=ready,
                           older_than_d3422fb3_also_needs_removed={k:count(raw,k) for k in (PROVIDER,SECRET)}),sort_keys=True))
     if not ready:raise SystemExit('a name newer than 86effffb is still in worker.env, api.env or common.env: unset '+MAX+', then '+PROMPT+
-                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+', '+TRAIL+', '+SFIRST+', '+DEDUPE+', '+HARNESS+', '+HLIST+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81; '+TRAIL+': to any image built before efc0d333; '+SFIRST+': to any image built before 9773f466; '+DEDUPE+': to any image built before 1c9a8e1c; the new-chain pair: to any image built before 16c61426)')
+                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+', '+TRAIL+', '+SFIRST+', '+DEDUPE+', '+SAVEWORD+', '+HARNESS+', '+HLIST+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81; '+TRAIL+': to any image built before efc0d333; '+SFIRST+': to any image built before 9773f466; '+DEDUPE+': to any image built before 1c9a8e1c; '+SAVEWORD+': to any image built before fee19912; the new-chain pair: to any image built before 16c61426)')
     sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh, which also recreates the worker.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')

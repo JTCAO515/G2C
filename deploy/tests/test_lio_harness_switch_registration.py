@@ -66,5 +66,5 @@ def test_the_chain_reads_no_switch_outside_the_switch_module():
     files = [*root.joinpath('lio_harness').glob('*.py'), *root.glob('lio_harness_*.py')]
     named = set()
     for file in files:
-        named |= set(re.findall(r"""['"](CJ_LIO_HARNESS[A-Z_]*)['"]""", file.read_text()))
+        named |= set(re.findall(r"""['"](CJ_LIO_HARNESS[A-Z0-9_]*)['"]""", file.read_text()))
     assert named == set(NAMES)

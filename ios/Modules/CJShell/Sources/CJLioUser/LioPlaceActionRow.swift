@@ -118,7 +118,7 @@ struct LioPlaceActionRow: View {
 
     @ViewBuilder private func taxiButton(_ actions: LioPlaceActions) -> some View {
         if let route = actions.taxi {
-            Button { open(route) } label: { Label(language.text("Taxi", "打车"), systemImage: "car.fill") }
+            Button { open(route) } label: { Label(language.ride("Ride", "打车"), systemImage: "car.fill") }
                 .accessibilityIdentifier("\(identifierPrefix).taxi.\(stop.id)")
         }
     }

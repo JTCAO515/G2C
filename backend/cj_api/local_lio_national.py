@@ -17,14 +17,14 @@ from cj_needs.domain import InvalidInput
 from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
-from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
+from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow,_nonplanning_fact_source,_quoted_data_spans
 from .lio_national_intake import continuous_source_start
 from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
-from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
+from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply,NONPERSISTENT_SAVE,SAVE_LANGUAGE,SAVE_JOIN,SAVE_ASSENT,WITHDRAWAL
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
-from .lio_dialogue_history import dialogue_history_enabled, traveler_message
+from .lio_dialogue_history import dialogue_history_enabled, intake_turns, intake_turns_enabled, traveler_message
 
 class _IntakeCutOff(Exception):
     """The intake output was cut off at its token cap; handled like a rejected intake (#3317)."""
@@ -157,8 +157,435 @@ CAPITAL_PLANNING_TAIL=re.compile(
     rf'(?:\.|\s+(?:and|then)\s+).*\b(?:plan(?:ning)?|itinerar(?:y|ies)|trips?|visit|(?:{NUMBER})[- ]+days?)\b',re.I)
 
 
-def publication_held(text):
-    return NONPERSISTENT.search(_UNDECIDED_DATE.sub('',text)) is not None
+_NO_SAVE=re.compile(r"\bno\s+(?:saving|storing|publishing)\b|不保存|不存档",re.I)
+_WRITE=re.compile(SAVE_LANGUAGE.pattern+r'|存(?:下|到|档)?',re.I)
+_DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
+# Stops inside a paired aside (including "e.g.") cannot sever a refusal.
+# Keep its contents: the aside can itself contain a withdrawal.
+_ASIDE=re.compile(r'\([^()]*\)|（[^（）]*）|——?[^—]+——?|––?[^–]+––?')
+_ASIDE_OR_STOP=re.compile(r'(?P<aside>'+_ASIDE.pattern+r')|[。！!\n]+|(?<=[?？])|(?<!\.)\.(?!\.)|\Z')
+_CLAUSE_END=re.compile(r'[,，:：、；;—–()（）]|\b(?:but|however)\b|但是|不过',re.I)
+_APPROVAL=re.compile(r'\b(?:permission|consent(?:ed)?|agreed?|authori[sz](?:ation|ed?)|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认|批准|允许|确定(?=[^。！？,，；;]{0,16}(?:行程|计划))',re.I)
+# Match an action, not an English word prefix ("save items") or a noun modifier ("保存的地图").
+_SAVE_COMMAND=re.compile(r'(?:'+SAVE_ASSENT.pattern+r')(?![a-z]|的)',re.I)
+_TRIP_ACTIVITY=re.compile(r'(?:(?:include|visit|take|ride|go to)\s+|去|坐|乘|参观|安排)\S',re.I)
+_DEFERRED_TIME=re.compile(r'\b(?:now|yet|immediately|(?:right|straight) away|at (?:present|(?:this|the) (?:time|moment|point|stage)))\b'
+                          r'|^(?:today|tonight|tomorrow)\b|现在|马上|立刻|立即|暂时|目前|今天|明天',re.I)
+_BARE_REVERSAL=re.compile(r'(?:ever|yet|now|急|了|[a-z]+ly|(?:马上|现在|自动|直接|再|[帮给替为]我(?:们)?)+)?',re.I)
+_SAVE_QUESTION=re.compile(r'\b(?:should|must|can|could|do|did|will)\s+(?:I|we)\b|是否|需要|要不要|吗[？?]',re.I)
+_MEDIA_OBJECT=re.compile(
+    r'\s*(?:(?:(?:my|our|the|these|those|any|your)\s+)*(?:photos?|pictures?|images?|videos?|files?)\b'
+    r'|(?:我的|这些|这张|任何)?(?:照片|图片|相片|视频|文件))(?=\s*(?:$|[。.!！?？,，;；]))',re.I)
+
+
+def _confirmation_status(before,rest):
+    # Identify the subject of a passive status, or the object of a factual
+    # confirmation. A determiner alone ("the above") proves neither.
+    status=re.match(r'\s*(?:(?:yet|been)\s+)*(?:approved|confirmed)\b',rest,re.I)
+    if not status or _WRITE.search(rest):return False
+    target=rest[status.end():]
+    if _different_object(target):return True
+    if _WRITE_OBJECT.search(before+rest) or re.search(r'\b(?:it|this|that|permission|consent|approval)\b',before+rest,re.I):
+        return False
+    return bool(re.search(r'\b(?:is|was|has|are|were)\s*$',before,re.I))
+
+
+# #3390 review P2: "Don't forget to save it" asks for the save. Only when the save follows directly.
+_REMINDER=re.compile(r"\s*(?:forget(?:\s+to)?|忘了|忘记|忘)\s*",re.I)
+# A pronoun or bare demonstrative cannot show the negative concerns something else.
+_PRONOUN_CONTENT=re.compile(r"\b(?:it|this|that|these|those|so|one|them|anything|everything)\b|这|那|它",re.I)
+# Only a constraint of the trip itself (food, walking, sights, timing of the day) or another booking shows
+# the negative concerns something else. Anything outside these stays a refusal ("Not in my account").
+_CONSTRAINT_CONTENT=re.compile(
+    r"\b(?:eat\w*|drink\w*|spicy|pork|beef|meat|seafood|fish|vegetarian|vegan|alcohol|gluten|nuts?|dair(?:y|ies)|"
+    r"walk\w*|climb\w*|stairs|hik\w*|stand\w*|wheelchair|museums?|temples?|parks?|shopping|crowds?|queues?|"
+    r"nightlife|bars?|clubs?|early|late|book(?:ed|ing)?|reserved)\b|"
+    r"吃|喝|辣|肉|海鲜|素|酒|走路|走太|走远|爬|楼梯|站着|站太久|博物馆|寺|庙|公园|购物|人多|排队|太早|早起|早上|太晚|晚上|晚饭|出门|订(?:好|了)?|预订",re.I)
+# Where or how the save is kept is the save itself ("不要上传到网站，保存"), and so is a date bound.
+_STORAGE_CONTENT=re.compile(r"\b(?:upload\w*|sync\w*|cloud|account|online|server|device|phone|locally|local)\b"
+                            r"|网站|网上|账号|账户|上传|同步|云端|云|本地|本机|手机|设备|早于|晚于",re.I)
+# Nor can an undecided traveler ("I haven't decided, save it").
+_UNDECIDED_CONTENT=re.compile(r"\b(?:decid\w*|sure|ready|certain|settled|made up)\b|决定|想好|确定|拿定",re.I)
+
+
+# "不用问我，直接保存": waiving the question is itself the go-ahead. Only a whole clause is removed.
+_WAIVER=re.compile(r"(?:\b(?:there's\s+)?no need to|\bdon't need to|\byou needn't|不用|无需|不必)\s*(?:再|先)?\s*(?:ask(?:ing)?\s+(?:me|us)|check(?:ing)?\s+with\s+(?:me|us)|问我(?:们)?|询问我(?:们)?)\s*(?:first|again)?\s*(?=[,，;；。.!！]|$)",re.I)
+_BARE_TAIL=re.compile(r"\s*(?:(?:it|this|the|my|trip|plan|itinerary|for|me|please|now|anyway|too)\b\s*)*(?:一下)?吧?\s*[。.!！]*\s*",re.I)
+_BARE_SAVE=r"(?:"+SAVE_ASSENT.pattern+r")(?:\s+(?:for me|please|now|anyway))?\s*吧?\s*"
+_SAVE_AFTER_WAIVER=re.compile(r"[,，;；]\s*(?:(?:just|please|so|then|and)\s+|直接|请|就|那就)*"+_BARE_SAVE+r"(?:[。.!！]+\s*)?",re.I)
+_SAVE_BEFORE_WAIVER=re.compile(r"\s*(?:(?:please|just)\s+)?"+_BARE_SAVE+r"[,，;；]\s*",re.I)
+
+
+def _strip_waivers(text):
+    # Remove a waiver only when the rest of its sentence is a bare save command; any
+    # other words keep the waiver's own negative ("不用问我，晚点再保存").
+    def drop(match):
+        before=re.split(r'[。!！?？\n]|(?<!\.)\.(?!\.)',text[:match.start()])[-1]
+        after=text[match.end():]
+        stop=re.search(r'[。!！?？\n]|(?<!\.)\.(?!\.)',after)
+        sentence=after[:stop.end() if stop else len(after)]
+        rest=after[len(sentence):]
+        if not before.strip() and _SAVE_AFTER_WAIVER.fullmatch(sentence):return ' '
+        if _SAVE_BEFORE_WAIVER.fullmatch(before) and re.fullmatch(r'\s*[。.!！]*\s*',sentence):return ' '
+        return match[0]
+    return _WAIVER.sub(drop,text)
+
+
+_COMMAND_LEAD=re.compile(r"\s*(?:(?:and|but|so|then|just|please)\s+)*|\s*(?:但是?|不过|那就|就|请|直接|先)?\s*",re.I)
+
+
+def _unrelated_negative(denial,tail,boundary,command):
+    # Only before an explicit save command: a negative with its own object
+    # (a constraint or another booking), in its own clause, does not refuse the save.
+    if _REMINDER.fullmatch(tail):
+        # "别忘了保存前告诉我" still asks first: the reminder covers a bare save only.
+        return _BARE_TAIL.fullmatch(command.string[command.end():]) is not None
+    if not boundary or boundary[0] not in ',，;；':return False
+    # The save must follow as its own instruction, not as the rest of the refused one ("不要在后台，或本机，保存").
+    if not _COMMAND_LEAD.fullmatch(tail[boundary.end():]):return False
+    content=tail[:boundary.start()].strip()
+    if not re.search(r'[a-z]{3,}|[\u4e00-\u9fff]',content,re.I) or _PRONOUN_CONTENT.search(content):return False
+    if not (_CONSTRAINT_CONTENT.search(content) or _OTHER_OBJECT.match(content) or _TRIP_ACTIVITY.match(content)):
+        return False
+    # The save itself must be bare: "I don't eat pork, save it tomorrow" keeps its condition.
+    if _STORAGE_CONTENT.search(content) or not _BARE_TAIL.fullmatch(command.string[command.end():]):return False
+    return not any(pattern.search(content) for pattern in (
+        _WRITE,_APPROVAL,_ASK_USER,_PERMISSION_REQUEST,_ORDER,_DEFERRED_TIME,_WITHHELD,_WRITE_OBJECT,_UNDECIDED_CONTENT))
+
+
+def _negates_write(prefix,command):
+    # A separator by itself does not end a refusal. Only discount a negative
+    # with its own object before an independent instruction.
+    if not _DENIAL.search(prefix):return False
+    plan_command=command and any(PLAN_REQUEST.match(c) for c in _CLAUSE_END.split(prefix))
+    for denial in _DENIAL.finditer(prefix):
+        tail=prefix[denial.end():]
+        boundary=_CLAUSE_END.search(tail)
+        separate=boundary and boundary[0] in ',，;；'
+        if separate and _confirmation_status(prefix[:denial.start()],tail[:boundary.start()]):continue
+        if _APPROVAL.search(tail):return True
+        if boundary:
+            action=tail[:boundary.start()].strip()
+            if action=='拍照' or _MEDIA_OBJECT.search(action):continue
+        if not plan_command:
+            if command and _unrelated_negative(denial,tail,boundary,command):continue
+            return True
+        join=SAVE_JOIN.search(tail)
+        end=join or boundary
+        if not end:return True
+        content=tail[:end.start()].strip()
+        if not content or _WRITE.search(content):return True
+        word=denial[0].casefold()
+        if word=='without' or word=='no' and re.search(r'\bwith\s+$',prefix[:denial.start()],re.I):
+            continue
+        # A negated activity with its own object ends before a parallel
+        # command. Its connector can stand on its own or follow punctuation.
+        if _TRIP_ACTIVITY.match(content) and (join or separate):continue
+        if word=='no' and separate and not re.search(r'\bto$',content,re.I):
+            if not SAVE_JOIN.sub('',tail[boundary.end():]).strip():continue
+        # A relative clause must describe the requested trip itself.
+        # In 把我的行程…保存, the trip is the object of the write.
+        if word.startswith('不') and re.match(r'[^把将]+的.*(?:行程|旅行|游|天|路线|计划)',content):
+            head=_CLAUSE_END.split(prefix[:denial.start()])[-1]
+            if PLAN_REQUEST.match(head+word+content):continue
+        return True
+    return False
+
+
+# Keep the condition and its dependent action together. For example,
+# hotel confirmation can govern either check-in or saving the itinerary.
+_ASK_USER=re.compile(r'\b(?:ask(?:ing)?|check(?:ing)? with|consult(?:ing)?)\s+(?:me|us)\b'
+                     r'|(?:询问|问问?|征询)(?:一下|过)?我(?:们)?',re.I)
+_PERMISSION_REQUEST=re.compile(
+    r'\b(?:ask|get|obtain|seek|request|need|require[sd]?|must have)\b|征[求得]|[取获]得|得到|需要|须经|经过|先跟|先向',re.I)
+_ORDER=re.compile(r'\b(?:after|before|prior to|once|when|until|upon|pending|wait (?:until|for)|with (?:my|our))\b'
+                  r'|等|待|只有|未经|尚未|还未|还没|没有|方可|(?:之|以)?前|后再',re.I)
+
+
+# Denial is the default. Only a different, explicit subject or object can
+# narrow it. A pronoun, an omitted object or a reason is not such evidence.
+_OTHER_MATTER=(r'\b(?:hotels?|rooms?|accommodation|reservations?|bookings?|flights?|trains?|tickets?|visas?|orders?|'
+               r'payments?|charges?|ferr(?:y|ies)|airport transfers?|bus(?:es)?|shuttles?)\b'
+               r'|酒店|住宿|客房|入住|预订|订单|航班|高铁|火车|渡轮|巴士|票|签证|付款|支付|扣款')
+_OTHER_OBJECT=re.compile(
+    r'\s*(?:(?:to|of|with)\s+)?(?:(?:my|our|the|a|this|that|these|those)\s+)?'
+    r'(?:过|了)?(?:[这那本][次趟份个]?行程[里中]的?)?(?:[这那][个份笔家张次些班]|我的)?(?:[去回返往]程|往返)?(?:'+_OTHER_MATTER+r')',re.I)
+_OTHER_SUBJECT=re.compile(
+    r'(?:'+_OTHER_MATTER+r")(?:(?:\s+(?:is|was|has|have|are|were)(?:n't)?|\s+(?:not|yet|still|been|being|already))+"
+    r'|[都也]?(?:(?:尚|还|暂|仍)?(?:未|没(?:有)?)|不|已|被)+)$',re.I)
+_WRITE_OBJECT=re.compile(r'\b(?:trips?|itinerar(?:y|ies)|plans?|proposals?|changes?|arrangements?|requests?|decisions?|choices?|selections?|intentions?|intent|actions?)\b|行程|计划|安排|修改',re.I)
+_WITHHELD=re.compile(r"\b(?:neither|nor|refuse|decline|withhold|withheld|deny|denied)\b|未|没|拒绝|撤回",re.I)
+
+
+# Match modifiers up to the head noun without borrowing it from a reason.
+_MODIFIED_OBJECT=re.compile(
+    r'\s*(?:(?:my|our|the|an?)\s+(?:(?!(?:to|of|for|with|because|until|and|or)\b)[a-z-]+\s+){1,3}'
+    r'|[\u4e00-\u9fff]{1,12}的)(?:'+_OTHER_MATTER+r')',re.I)
+
+
+_COORDINATOR=re.compile(r'\b(?:or|nor|and|as well as)\b|[&/、]|或(?:者)?|和|以及|与|还有',re.I)
+# Inverted clauses carry their own negation. Keep "nor the itinerary"
+# and "nor is this itinerary" attached to their shared predicate.
+_NOR_PREDICATE=re.compile(r'\bnor\s+\w+\s+(?:I|we|you)\b',re.I)
+_ASSENT_CLAUSE=re.compile(
+    r"(?:I|we)(?:'ve)?\s+(?:(?:have|do|[a-z]+ly)\s+)*(?:approved?|agreed?|confirm(?:ed)?|consent(?:ed)?|authori[sz]ed?)\b"
+    r'|(?:(?:this|that|the|my|our)\s+)?(?:'+_WRITE_OBJECT.pattern+r')\s+'
+    r'(?:(?:looks|sounds|seems)\s+(?:good|fine|great|right)|works\s+for\s+(?:me|us)'
+    r'|(?:is|has been)\s+(?:approved|confirmed))\b',re.I)
+_NOUN_END=re.compile(r'(?:'+_OTHER_MATTER+'|'+_WRITE_OBJECT.pattern+r')$',re.I)
+_NOUN_START=re.compile(
+    r'\b(?:my|our|your|the|an?|it|this|that|these|those)\b|[这那]'
+    r'|(?:[a-z-]+\s+){0,3}(?:'+_OTHER_MATTER+'|'+_WRITE_OBJECT.pattern+r')',re.I)
+
+
+def _other_noun(target):
+    other=_OTHER_OBJECT.match(target)
+    if not other:
+        if re.search(r'因为|由于|所以',target):return False
+        other=_MODIFIED_OBJECT.match(target)
+        if not other:
+            # A compound ending in 票 is a ticket, not an itinerary.
+            return bool(re.fullmatch(r'\s*[\u4e00-\u9fff]{1,12}票(?:的[^，。；]*|[了呢]?)\s*',target)
+                        and not _WRITE_OBJECT.search(target))
+        if _WRITE_OBJECT.search(other[0]):return False
+    # In a booking for this trip, the trip qualifies the booking.
+    tail=target[other.end():].strip()
+    return not _WRITE_OBJECT.search(tail) or bool(re.fullmatch(
+        r'for\s+(?:(?:my|our|the|this|that)\s+)?(?:trip|itinerary|plan)(?:\s+yet)?',tail,re.I))
+
+
+def _different_object(target):
+    # A different object only narrows a denial if all its conjuncts qualify.
+    target=re.sub(r'^\s*either\s+', '', target, flags=re.I)
+    return all(_other_noun(noun) for noun in _COORDINATOR.split(target))
+
+
+def _denied_permission(part,approval):
+    before=part[:approval.start()]
+    denial=_DENIAL.search(before)
+    if not (denial or _WITHHELD.search(before)):
+        target=part[approval.end():]
+        neither=re.match(r'\s+neither\b',target,re.I)
+        return bool(neither and not _different_object(target[neither.end():]))
+    # A passive itinerary subject still governs the denial even when a
+    # following prepositional phrase names transport ("with my flight").
+    if _WRITE.search(part) or _WRITE_OBJECT.search(before):return True
+    # For a factual confirmation, use the same passive subject / direct
+    # noun phrase test as for the write prefix. Never extend this to consent.
+    if (denial and approval[0].casefold()=='confirmed'
+            and _confirmation_status(part[:denial.start()],part[denial.end():])):return False
+    target=part[approval.end():]
+    if _different_object(target):return False
+    # A passive status can share its predicate with a second subject
+    # ("nor is this itinerary", "行程也是").
+    if _COORDINATOR.search(target) and _WRITE_OBJECT.search(target):return True
+    return not _OTHER_SUBJECT.search(before.rstrip())
+
+
+def _personal_hold(part,ask,approval):
+    # Positive requests to ask first can also leave the action implicit.
+    if ask and re.fullmatch(r'(?:\s+for\s+(?:(?:my|our)\s+)?(?:approval|permission|consent|confirmation))?'
+                            r'(?:\s+(?:first|please))*|(?:的意见|是否同意|一下)?',part[ask.end():],re.I):
+        return True
+    if not approval:return False
+    before,after=part[:approval.start()],part[approval.end():]
+    if re.fullmatch(r'\s+(?:is\s+)?(?:still\s+)?pending',after,re.I):
+        return bool(re.search(r'\b(?:my|our)\s+$',before,re.I))
+    if not re.search(r"\b(?:(?:my|our)\s+(?:explicit\s+)?|(?:I|we)\s+(?:(?:have|need to)\s+)*"
+                     r"|(?:me|us)\s+to\s+)$|我(?:们)?(?:的(?:明确)?)?$",before,re.I):
+        return False
+    if _different_object(after) or _OTHER_ACTION.match(after):return False
+    return bool(_PERMISSION_REQUEST.search(before) or _ORDER.match(before)
+                or re.search(r"^(?:please|only)\s+(?:wait|after|when|with)\b|等|待|只有|未经",before,re.I))
+
+
+_BEFORE_ACTION=re.compile(r'\b(?:before|prior to)\b|[前时]',re.I)
+_CONDITION_FIRST=re.compile(r'^(?:only\s+)?(?:after|once|when|upon|until|pending)\b|(?:后|才|再)$',re.I)
+# An unfinished time condition can inherit the last action across punctuation.
+_DELAY_ONLY=re.compile(r'^(?:(?:please|[a-z]+ly)\s+)*(?:only\s+(?:after|when|once)|wait until)\b'
+                       r'|^(?:但|请|要|必须)*等到',re.I)
+_DELAYED_APPROVAL=re.compile(r'^(?:once|only with|(?:please\s+)?wait for|(?:after|when|until)\s+(?:I|we|you|my|our))\b'
+                             r'|^(?:但|请|要|必须)*等|后(?:再说|才行|才能|才可以|方可)?$',re.I)
+_CONSEQUENT=re.compile(r'\b(?:before|prior to|should|may|can|will)\s+|后',re.I)
+_OTHER_ACTION=re.compile(
+    r"^(?:(?:please|then|[a-z]+ly|(?:I|we|you)(?:'ll| will| can)?)\s+|我们?会|请|再|才|能|可以|之后|以后|后)*"
+    r'(?:(?:(?:book|pay|buy|collect|apply)(?:ing)?|check(?:ing)? in|issu(?:e|ing)|purchas(?:e|ing))\b'
+    r'|入住|买|订|支付|付款|参观|出发|取|'+_TRIP_ACTIVITY.pattern+r')',re.I)
+
+
+def _approval_for_write(previous,part,following,prior_write):
+    # Check every denial before interpreting a qualifier or an earlier assent.
+    if _NOR_PREDICATE.match(part) and _WRITE.search(part):return True
+    for approval in _APPROVAL.finditer(part):
+        if _denied_permission(part,approval):return True
+    ask=_ASK_USER.search(part)
+    approval=_APPROVAL.search(part)
+    delayed=_DELAY_ONLY.search(part)
+    if not (ask or approval or delayed):return False
+    if _WRITE.search(part):
+        if ask or delayed or _PERMISSION_REQUEST.search(part) or _ORDER.search(part):return True
+        after=part[approval.end():]
+        write=_WRITE.search(after)
+        return bool(re.match(r'\s*(?:之|以|过|一下)?(?:后|前|才|再)',after)
+                    or write and re.search(r'[后前才再]',after[:write.start()]))
+
+    # "Before saving, ask me" names the action first. "After I confirm,
+    # book the hotel" names it second. Adjacency alone is not a condition.
+    if _BEFORE_ACTION.search(previous):return bool(_WRITE.search(previous))
+    if following and (delayed or _CONDITION_FIRST.search(part)):
+        if _WRITE.search(following):return True
+        if _OTHER_ACTION.match(following):return False
+    if prior_write and (delayed or _DELAYED_APPROVAL.search(part)):
+        return not any(_OTHER_ACTION.match(part[m.end():]) for m in _CONSEQUENT.finditer(part))
+    if not (ask or approval) or _BEFORE_ACTION.search(part):return False
+    return _personal_hold(part,ask,approval)
+
+
+# A comma aside may end before the recipient or the possessive, not
+# necessarily immediately before "permission" or "授权".
+_COMMA_ASIDE=r'[,，][^,，。.!！?？;；\n]+[,，]'
+_APPROVAL_ASIDE=re.compile(
+    _ASIDE.pattern+r'|(?:(?<=\band)|(?<=\bor)|(?<=\bnor))'+_COMMA_ASIDE+
+    '|'+_COMMA_ASIDE+r'(?=[^,，。.!！?？;；\n]*(?:'+_APPROVAL.pattern+r'))',re.I)
+_INTERRUPTED_STATUS=re.compile(
+    r"(?:\bnot\b|n't\b)(?P<aside>\s*(?:"+_ASIDE.pattern+'|'+_COMMA_ASIDE+r')\s*)'
+    r'(?=(?:(?:yet|been)\s+)*(?:confirmed|approved)\b)',re.I)
+
+
+def _awaits_approval(text):
+    # Check each aside independently. Removing one layer reconnects the
+    # outer assertion; it must never undo an inner refusal. A modifier can
+    # also supply one half of the relationship ("I have (not) approved").
+    while _APPROVAL_ASIDE.search(text):
+        pieces=[]
+        modifiers=[]
+        start=0
+        first_write=_WRITE.search(text)
+        for match in _APPROVAL_ASIDE.finditer(text):
+            pieces.append(text[start:match.start()])
+            body=match[0].strip('()（）—–,， ')
+            if _approval_clauses(body,prior_write=bool(first_write and first_write.start()<match.start())):return True
+            negative=bool(_DENIAL.search(body) or _WITHHELD.search(body))
+            if negative != bool(_APPROVAL.search(body)) or _COORDINATOR.match(body):
+                modifiers.append((len(pieces),body))
+            pieces.append(' ')
+            start=match.end()
+        pieces.append(text[start:])
+        text=''.join(pieces)
+        if modifiers:
+            for index,body in modifiers:pieces[index]=' '+body+' '
+            if _approval_clauses(''.join(pieces)):return True
+    return _approval_clauses(text)
+
+
+def _approval_parts(sentence):
+    # Whitespace left by a removed aside cannot split a verb from its complement.
+    sentence=re.sub(r'(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])','', ' '.join(sentence.split()))
+    chunks=re.split(r'([,，:：—–()（）…]|\b(?:and|but|however|then)\b|但是|不过|并且|(?='+_NOR_PREDICATE.pattern+r'))',sentence,flags=re.I)
+    parts=['']
+    for i in range(0,len(chunks),2):
+        part=chunks[i].strip()
+        if not part:continue
+        # Preserve shared noun lists ("flight and itinerary", "room, or
+        # this plan") without joining an independent instruction or activity.
+        previous=parts[-1]
+        if (i and chunks[i-1].lower() in (',','，','and') and not _WRITE.search(previous)
+                and not _SAVE_COMMAND.match(part) and not _OTHER_ACTION.match(part)):
+            join=_COORDINATOR.match(part)
+            noun=part[join.end():].strip() if join else part
+            independent=not join and _ASSENT_CLAUSE.match(noun) and not (_DENIAL.search(noun) or _WITHHELD.search(noun))
+            if not independent and _NOUN_START.match(noun) and (_NOUN_END.search(previous) or _APPROVAL.search(previous)):
+                parts[-1]+=' and '+noun
+                continue
+        parts.append(part)
+    return parts+['']
+
+
+def _approval_clauses(text,*,prior_write=False):
+    for sentence in re.split(r'[;；。.!！?？\n]',text):
+        parts=_approval_parts(sentence)
+        for i in range(1,len(parts)-1):
+            part=parts[i]
+            if _approval_for_write(parts[i-1],part,parts[i+1],prior_write):return True
+            if _WRITE.search(part):prior_write=True
+            elif _OTHER_ACTION.match(part):prior_write=False
+    return False
+
+
+def _withdraws_save(tail):
+    # Inspect the rest of the command as well as later clauses. A retraction
+    # need not repeat the verb ("save it for me, but not yet").
+    # Approval-related matches were scoped by _awaits_approval above.
+    if any(not _APPROVAL.search(m[0]) for m in WITHDRAWAL.finditer(tail)):return True
+    # A negative immediately before an aside can look like a bare "not".
+    # Exempt only an independently confirmed status and keep any refusal inside the aside.
+    def status(match):
+        if _confirmation_status(tail[:match.start()],tail[match.end():]):
+            return match['aside']
+        return match[0]
+    tail=_INTERRUPTED_STATUS.sub(status,tail)
+    for clause in _CLAUSE_END.split(tail):
+        for denial in _DENIAL.finditer(clause):
+            rest=clause[denial.end():].strip(' -。.!！?？')
+            if _BARE_REVERSAL.fullmatch(rest) or re.match(r'(?:until|before)\b',rest,re.I):
+                return True
+            # Look for the time being refused, not the full wording of the
+            # refusal. "Don't visit museums yet" limits an activity instead.
+            before=clause[:denial.start()]
+            # "Not confirmed yet" was decided above with its subject intact.
+            if re.match(r'(?:yet\s+)?(?:been\s+)?confirmed\b',rest,re.I):continue
+            if _confirmation_status(before,rest) or re.search(r'\bconfirmation\s+(?:is|was)\s+$',before,re.I):
+                continue
+            target=SAVE_JOIN.split(rest,maxsplit=1)[0]
+            if (denial[0].casefold() not in ('no','without') and _DEFERRED_TIME.search(target)
+                    and not _TRIP_ACTIVITY.search(target) and not _MEDIA_OBJECT.search(target)):
+                return True
+    return False
+
+
+def _trip_write_refused(text):
+    if not _WRITE.search(text):return False
+    # Omit quoted examples, keeping an identical instruction outside the quote.
+    for start,end in reversed(_quoted_data_spans(text)):
+        if (any(pattern.search(text,start,end) for pattern in (_WRITE,_DENIAL,_APPROVAL,_ASK_USER))
+                and _nonplanning_fact_source(text,text[start:end])):
+            text=text[:start]+' '*(end-start)+text[end:]
+    text=_strip_waivers(text)
+    # An outstanding approval condition can precede the instruction in
+    # its own sentence. Ignore quoted instructions and time/money idioms.
+    actions=NONPERSISTENT_SAVE.sub('',text)
+    if _WRITE.search(actions) and _awaits_approval(actions):return True
+    requested=False
+    start=0
+    for stop in _ASIDE_OR_STOP.finditer(text):
+        if stop['aside']:continue
+        sentence=text[start:stop.start()].strip()
+        start=stop.end()
+        if requested and _withdraws_save(sentence):return True
+        for write in _WRITE.finditer(sentence):
+            if NONPERSISTENT_SAVE.match(sentence,write.start()):continue
+            if write[0]=='存' and _MEDIA_OBJECT.match(sentence,write.end()):continue
+            # Match the command head, never require the complement to end here.
+            # This can only scope a hold. It does not create a planning root.
+            command=_SAVE_COMMAND.match(sentence,write.start())
+            if _negates_write(sentence[:write.start()],command):return True
+            if command:
+                if re.search('[?？]',sentence[write.end():]) and (_DENIAL.search(sentence) or _SAVE_QUESTION.search(sentence)):
+                    return True
+                if not requested and _withdraws_save(sentence[command.end():]):return True
+                requested=True
+    return False
+
+
+def publication_held(text,*,preview=False):
+    normalized=text.replace('’',"'")
+    # The original holds remain a floor on every write. An unrelated media
+    # request may only lift the hold for the read-only itinerary preview.
+    if preview:
+        normalized=_WRITE.sub(lambda m:' ' if _MEDIA_OBJECT.match(normalized,m.end()) else m[0],normalized)
+    return (NONPERSISTENT.search(_UNDECIDED_DATE.sub('',normalized)) is not None
+            or _NO_SAVE.search(NONPERSISTENT_SAVE.sub('',normalized)) is not None
+            or _trip_write_refused(normalized))
 
 
 def readonly_plan_requested(text,city):
@@ -174,6 +601,119 @@ def readonly_plan_requested(text,city):
     return re.fullmatch(rf'\s*(?:{zh}|{en})[。.!！\s]*',text,re.I)is not None
 
 
+# #3325: a verbatim day quote can still be a unit or just one outing.
+# Require a local cue. In particular, a day trip can itself be the requested plan.
+_EN_OUTING=r'(?:(?:a|(?:a\s+)?(?:one|1))[ -])?(?:(?:full|whole)[ -])?day[ -]trip\b'
+_PER_DAY=r'(?:\s+(?:a|per|each)\s+|\s*[/／]\s*)day\b'
+_ZH_OUTING=r'[^，。！？、,;；!?\n]{0,12}?(?:一|1)[日天]游'
+_EN_OUTING_LIST=rf'(?:(?:\s+to\s+[\w -]{{1,40}}?)?(?:,\s*|\s+and\s+){_EN_OUTING})*'
+_ZH_OUTING_LIST=rf'{_ZH_OUTING}(?:(?:和|及|以及|、|还有){_ZH_OUTING})*'
+_NON_DURATION_DAY=re.compile(
+    r'(?:\b(?:yuan|rmb|cny|usd|eur|gbp|dollars?|meals?|times?|stops?|visits?|once|twice)'
+    rf'|(?:[¥￥$€£]|\b(?:usd|cny|rmb|eur|gbp))\s*\d+(?:[.,]\d+)*){_PER_DAY}'
+    r'|(?:元|块|顿|餐|次)\s*[/／]\s*[天日]'
+    rf'|(?P<addition>\badd(?:ing)?\s+(?:[a-z-]+\s+){{0,3}}?{_EN_OUTING}{_EN_OUTING_LIST}'
+    rf'|(?:添加|加入|加一|加个){_ZH_OUTING_LIST})'
+    rf'|\b(?P<outing>(?:(?P<include>including|include)\s+)?{_EN_OUTING}){_EN_OUTING_LIST}'
+    r'|其中(?:的)?\s*(?:一|1)天'
+    r'|哪(?:一|1)?[天日]|\b(?:which|what)\s+day\b'
+    rf'|(?:包含|包括|加上){_ZH_OUTING_LIST}'
+    r'|(?P<zh_outing>(?<![十\d])(?:一|1)[天日]游)'
+    r'|(?<![零一二两三四五六七八九十百千万\d])(?:一|1)[天日]\s*(?:吃|用餐|花|预算|[¥￥$])?\s*'
+    r'[零一二两三四五六七八九十百千万\d.]{1,12}\s*(?:元|块|顿|餐|次)'
+    r'|[零一二两三四五六七八九十百千万\d]\s*(?:元|块|顿|餐|次)\s*(?:一|1)天',re.I)
+# Match day words in the original context so that a repeated "day" inside
+# Sunday or the 天 in 天津 cannot rescue a rate. No surrounding verb is required.
+_DAY_WORD=re.compile(
+    r'\b(?:a|one|1|full|whole|single|all)[ -]+(?P<count>day)\b'
+    r'|\b(?P<trip>day)(?=[ -]trip\b)|(?P<zh>(?<=[一1整全])[天日])',re.I)
+_TRIP_NOUN=re.compile(r'\b(?:trip|itinerary|tour|visit|stay|vacation|journey)\b',re.I)
+_CALENDAR_DAY=re.compile(
+    r'(?:[明今昨后前每半]|星期|礼拜|周|第[一二两三四五六七八九十\d]+|月\d{1,2})[天日]'
+    r'|有一天(?=想|要去)|\b(?:half a|first|last|next|each|every) day\b'
+    r'|\ba day in (?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
+
+
+_TOTAL_CHANGE=re.compile(
+    r'\b(?:make|change|switch)\s+(?:it|that|the (?:whole )?(?:trip|itinerary))(?:\s+to)?$'
+    r'|(?:改成|改为|换成|改到|调整为)$',re.I)
+_PART_OF_TRIP=re.compile(
+    r'\b(?:part of|as one of|(?:during|within) (?:the|this|our|my) (?:trip|itinerary))\b'
+    r'|其中|一部分|行程(?:中|里|内)|这趟(?:旅行|行程)中',re.I)
+_OUTING_DESTINATION=re.compile(r'\s+(?:to|in)\s+([^,.;!?\n]+)',re.I)
+
+
+def _attached_outing(text,match,city,prior,index):
+    # Locate the main destination before the outing, across commas and party
+    # details. "Help me with a day trip to Shanghai" has no preceding plan.
+    if match['include']:return True
+    before=text[:match.start()].rstrip()
+    if match['addition']:
+        return prior is not None or (city is not None and city['query'].casefold() in before.casefold())
+    # A day excursion named inside an already bound trip does not set the
+    # length of that trip. Use the original destination even if the model
+    # substituted the excursion's destination on this turn.
+    if prior is not None:
+        if _PART_OF_TRIP.search(text):return True
+        main_city=_normalize(prior['query'])
+        if city is not None and city['source_index']==index:
+            # A correction with a newly sourced destination still goes through
+            # the existing city-change and date-boundary checks.
+            change=before.removesuffix(city['query']).rstrip() if match['zh_outing'] else before
+            if _TOTAL_CHANGE.search(change):main_city=_normalize(city['query'])
+        # Compare the destination next to the outing. A departure city or
+        # the mere presence of the old name elsewhere does not establish it.
+        if match['zh_outing']:
+            place=re.split(r'[，。！？,;；!?]',before)[-1].strip()
+            if not place or _TOTAL_CHANGE.search(place):return False
+            return not _normalize(place).removesuffix('市').endswith(main_city.removesuffix('市'))
+        destination=_OUTING_DESTINATION.match(text,match.end('outing'))
+        if destination:return not _normalize(destination[1]).startswith(main_city)
+        if not before or _TOTAL_CHANGE.search(before):return False
+        return not _normalize(before).endswith(main_city)
+    if match['zh_outing']:return False
+    sentence=re.split(r'[.!?。！？\n]',before)[-1].strip()
+    linked=re.search(r'\b(?:with|and)$',sentence,re.I)
+    lead=sentence[:linked.start()].rstrip(' ,;') if linked else sentence
+    main=_TRIP_NOUN.search(lead)
+    if linked and (PLAN_REQUEST.match(lead) or main and main.end()==len(lead)):return True
+    if city is None:return False
+    query=city['query'].casefold()
+    if query not in before.casefold():return False
+    if linked and (main or readonly_plan_requested(lead,city)):return True
+    # An excursion to a different place can follow a separate sentence, or
+    # have intervening modifiers. Do not infer a length from its destination.
+    destination=_OUTING_DESTINATION.match(text,match.end('outing'))
+    return bool(destination and not destination[1].casefold().startswith(query)
+                and (_TRIP_NOUN.search(before) or PLAN_REQUEST.match(before)))
+
+
+def _non_duration_quote(turns,ref,city,pending_city):
+    # parse_flow rebinds restored facts. A new city proposal for the outing
+    # cannot erase the earlier destination of a still-pending trip.
+    index=ref['source_index']
+    text,quote=turns[index].text,ref['quote']
+    prior=next((c for c in (pending_city,city) if c is not None and c['source_index']<index),None)
+    def mask(match):
+        if match['outing'] or match['zh_outing'] or match['addition']:
+            if not _attached_outing(text,match,city,prior,index):return match[0]
+        return ' '*len(match[0])
+    remaining=_NON_DURATION_DAY.sub(mask,text)
+    if remaining==text:return False
+    remaining=_CALENDAR_DAY.sub(lambda match:' '*len(match[0]),remaining)
+    # A bare calendar noun (e.g. "best day" or "second day") cannot rescue
+    # a unit. A short source may quote just the day word within a count.
+    days=[day.start(day.lastgroup) for day in _DAY_WORD.finditer(remaining)]
+    # A model can also cite only the ordinal or question, outside the masked
+    # rate/outing span. That day still needs its own evidence of a length.
+    affected=bool(re.search(r'\bday\b|[天日]',quote,re.I))
+    for source in re.finditer(re.escape(quote),text):
+        start,end=source.span()
+        if remaining[start:end]!=quote:affected=True
+        if any(start<=day<end for day in days):return False
+    return affected
+
+
 def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
     dates=', '.join(turn.question_day.isoformat() for turn in turns)
     system=answer_prompt(locale)+' '+CURRENT_SYSTEM+' Original traveler messages have source indices 0 through '+str(len(turns)-1)+'. Stored memory data is not an indexed traveler message. A week without a stated day (such as 下周 or next week) is not an exact start date: keep start_date null with the original uncertainty, and plan by day numbers without asking again. Resolve stated weekdays against their original message day. Original local China days in that order: '+dates
@@ -181,6 +721,11 @@ def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
              'Return every supplied day count with its own field_sources entry: for 三天, '
              'duration_days=3 and {field:"duration_days",source_index:<its original index>,quote:"三天"}. '
              'A known duration without that exact original source entry is invalid. '
+             'One day often has no digit: when the length of the requested plan is a day, a full day, one day, 一天 or 一整天, '
+             'return duration_days=1 and quote those exact words. Half a day, a date or weekday (a day in March, 哪一天), '
+             'someday (有一天想去) and one day inside a longer trip (第一天) state no length. '
+             'Quote the whole trip length only. Daily rates (500 yuan a day, 一天五百元), frequencies (two meals a day, '
+             '一天两顿饭) and side trips (including a day trip to Suzhou, 其中一天去苏州) do not give that length. '
              'Every known observation needs its own original field_sources entry; unstated values stay missing. '
              'No fixed commitments means fixed_items:[]; luxury describes a preference, not a fixed booking.')
     if discussion_only:
@@ -524,6 +1069,8 @@ class NationalLioPlanning:
         # accepted main parser and its Memory-offset rules remain unchanged.
         messages=[dict(role='user',content='Original traveler source_index='+str(index)+
             ' (quote only the following original text):\n'+turn.text)for index,turn in enumerate(turns)]
+        # #2654 (CJ_LIO_INTAKE_TURNS, off by default): which earlier originals were already answered, never the answers.
+        if intake_turns_enabled():messages=intake_turns(self.database,binding,messages,refs,original.locale)
         memory_offset=0
         if worker.memory_run is not None:
             # #2084: through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on; off, unchanged.
@@ -621,6 +1168,26 @@ class NationalLioPlanning:
                 status='discussion'if held else'needs_details',facts=facts,nonplanning_message_ids=[],**_days_asked(binding),
                 **({'authority_barrier_message_id':binding.message_id}if held else {})))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
+        # Withhold only after parse_flow validated and rebound the original sources.
+        # Neither the execution nor the read-only projection may use a daily unit.
+        pending_city=None
+        if read_only.duration_days==1 and previous is not None and previous.get('status')=='needs_details':
+            # Look up the actual retained message, not its old numerical index.
+            old=previous.get('facts',{}).get('city')
+            if old and old['sources']:
+                pending_city=next((dict(old['value'],source_index=i) for i,row in enumerate(refs)
+                                   if row['message_id']==old['sources'][0]['message_id']),None)
+        non_duration=read_only.duration_days==1 and all(
+            _non_duration_quote(turns,ref,read_only.city,pending_city)
+            for ref in read_only.sources['duration_days'])
+        if non_duration:
+            read_only.duration_days=None
+            read_only.sources.pop('duration_days')
+            read_only.facts.pop('duration_days',None)
+            if intake.duration_days is not None:
+                intake=replace(intake,duration_days=None,sources={k:v for k,v in intake.sources.items()if k!='duration_days'})
+                facts.pop('duration_days',None)
+            question_fields=[]  # let _clarify ask for the missing length in the request language
         if isinstance(intake,Intake) and intake.city is not None:
             # A locator for the whole short request 「去成都」 names only its
             # literal place; the request verb is not part of the lookup name.
@@ -673,9 +1240,10 @@ class NationalLioPlanning:
         # #2807 L2 (reminders 568): the intake may drop the planning request index on a later question while the
         # conversation still holds a plan with authority ("Is the metro safe at night?"). For this answer decision
         # only, the held plan counts as planning; every other branch keeps `planning` as it was.
+        held=publication_held(text)
         if consult_in_planning(intake,text,current=len(turns)-1,
                                planning=planning or authority!='none' and previous is not None,booking_unclear=booking_unclear,
-                               held=publication_held(text)):
+                               held=held):
             # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
             # the plan context stays exactly as it was, and this message is never a later planning source.
             logging.getLogger('cj_usage.audit').info('LIO_PLANNING_CONSULT_ANSWERED run_id=%s status=%s',
@@ -696,9 +1264,9 @@ class NationalLioPlanning:
                          ref['source_index']==len(turns)-1 for ref in read_only.sources.get('duration_days',[])))):
             readonly_request=readonly_plan_requested(turns[read_only.city['source_index']].text,read_only.city)
         if (not planning and previous is None and not booking_unclear
-                and not intake.publication_hold and not publication_held(text)
+                and not intake.publication_hold and not held
                 and read_only.city is not None and readonly_plan_requested(text,read_only.city)
-                and read_only.duration_days is None and question_fields==['duration_days']):
+                and read_only.duration_days is None and (non_duration or question_fields==['duration_days'])):
             city=read_only.city
             literal=destination_query(turns[city['source_index']].text,city['query'])
             city_mid=source_ids[city['source_index']]
@@ -709,9 +1277,10 @@ class NationalLioPlanning:
                 read_only_data_message_ids=[binding.message_id],**_days_asked(binding)))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['duration_days'])
         if (not planning and not booking_unclear
-                and not intake.publication_hold and not publication_held(text)
-                and read_only.city is not None and read_only.duration_days is not None
-                and readonly_request):
+                and not intake.publication_hold and read_only.city is not None
+                and read_only.duration_days is not None and readonly_request
+                and (not held or not publication_held(text,preview=True))):
+            if held:barrier_mid=binding.message_id  # preview never releases a write restriction
             window=None
             start=read_only.start_date
             arrival=read_only.arrival_date
@@ -742,7 +1311,7 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority='none',status='plan_preview'))
             return self._discuss(worker,binding,state,original.locale,turns,refs,
                 day_count=read_only.duration_days,planning_window=window,destination=city['query'])
-        if intake.publication_hold or publication_held(text) or not planning and intake.intent=='discuss':
+        if intake.publication_hold or held or not planning and intake.intent=='discuss':
             state=context(worker,binding,state,dict(authority='none',status='discussion'))
             # P0-A: with CJ_LIO_DIALOGUE_HISTORY the answer model writes the reply, never the intake model. Memory is
             # not extracted from this turn, exactly as the side reply below never did.
@@ -750,6 +1319,19 @@ class NationalLioPlanning:
                 worker.lio_no_memory_extract=binding.run_id
                 return None
             return self._reply(worker,binding,state,intake.reply)
+        # The read-only continuation previously produced a preview with no
+        # grant. A withheld length must not revive the earlier planning grant.
+        if non_duration and pending_city is not None and not booking_unclear:
+            # An added excursion can also be mislabelled as a new destination.
+            # Never bind the old arrival or grant to that proposed city.
+            side_city=(read_only.city is not None and read_only.city['source_index']==len(turns)-1
+                       and not self._same_prior_city(read_only,previous)
+                       and any(m['addition'] or m['outing'] or m['zh_outing'] for m in _NON_DURATION_DAY.finditer(text)))
+            if side_city:
+                facts=dict(previous['facts'])
+            if side_city or intake.planning_request_index is None:
+                state=context(worker,binding,state,dict(authority='none',status='needs_details'))
+                return self._clarify(worker,binding,state,original.locale,'',[],['duration_days'])
         if planning and not booking_unclear:
             missing=[]
             if intake.city is None:missing.append('city')

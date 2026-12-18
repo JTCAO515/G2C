@@ -104,10 +104,12 @@ struct LioStayView: View {
 
     @Environment(\.lioAddPlaceToTrip) private var addToTrip
     @Environment(\.colorScheme) private var colorScheme
-    @State private var filter = LioStayFilter()
+    @State private var selection = LioStaySelection()
     @State private var opened: LioPlaceCatalog.Entry?
 
-    private var results: [LioPlaceCatalog.Entry] { filter.apply(to: catalog) }
+    /// Drawers, seal and dates are one default-off switch; off keeps the earlier chips (JT-20261217-001 08).
+    private var drawers: Bool { LioPlaceToolsFeature.drawersInBuild }
+    private var results: [LioPlaceCatalog.Entry] { selection.results(in: catalog, language: language) }
 
     var body: some View {
         ScrollView {
@@ -125,7 +127,7 @@ struct LioStayView: View {
         .sheet(item: $opened) { entry in
             NavigationStack {
                 LioPlacePage(placeID: entry.id, language: language, repository: catalog.repository,
-                             onAddToTrip: placePageAction)
+                             onAddToTrip: placePageAction, showsStayDates: LioPlaceToolsFeature.drawersInBuild)
             }
         }
     }
@@ -169,11 +171,57 @@ struct LioStayView: View {
 
     // MARK: Filters
 
-    private var filters: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            cityChips
-            priceChips
-            if LioStayFilter.offersStars(in: catalog) { starChips }
+    @ViewBuilder private var filters: some View {
+        if drawers {
+            drawerFilters
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                cityChips
+                priceChips
+                if LioStayFilter.offersStars(in: catalog) { starChips }
+            }
+        }
+    }
+
+    private var drawerFilters: some View {
+        let city = LioStayFilter.cities.first { $0.id == selection.filter.city }
+        let all = language.text("All", "不限")
+        let budget = [selection.filter.band?.title(language), selection.filter.minimumStar.map(starTitle)]
+            .compactMap { $0 }.joined(separator: " · ")
+        let smart = language.text("Smart sort", "智能排序")
+        let name = language.text("Name", "名称")
+        let picks = language.text("Lio picks", "Lio 推荐")
+        let extra = [selection.recommendedOnly ? picks : "", selection.searchTerm].filter { !$0.isEmpty }.joined(separator: " · ")
+        return LioPlaceDrawers(prefix: "lio.stay.filters", options: [
+            (.city, "city", language.text("City", "城市"), city.map { language.text($0.en, $0.zh) } ?? all),
+            (.budget, "budget", language.text("Price & stars", "价格与星级"), budget.isEmpty ? all : budget),
+            (.sort, "sort", language.text("Sort", "排序"), selection.byName ? name : smart),
+            (.filters, "more", language.text("Filters", "筛选"), extra.isEmpty ? all : extra)
+        ], open: $selection.panel) { choice in
+            switch choice {
+            case .city: cityChips
+            case .budget:
+                Text(language.text("Guide ranges only", "仅供参考的价位区间")).font(.footnote)
+                priceChips
+                if LioStayFilter.offersStars(in: catalog) { starChips }
+                else { Text(language.text("No star information yet", "暂无星级信息")).font(.footnote) }
+            case .sort:
+                LioFilterChip(title: smart, selected: !selection.byName, identifier: "lio.stay.sort.smart") {
+                    selection.byName = false
+                    selection.panel = nil
+                }
+                LioFilterChip(title: name, selected: selection.byName, identifier: "lio.stay.sort.name") {
+                    selection.byName = true
+                    selection.panel = nil
+                }
+            case .filters:
+                TextField(language.text("Hotel name", "酒店名称"), text: $selection.keyword)
+                    .textFieldStyle(.roundedBorder)
+                    .accessibilityIdentifier("lio.stay.name")
+                Toggle(picks, isOn: $selection.recommendedOnly)
+                    .accessibilityIdentifier("lio.stay.picks")
+                if !results.isEmpty { changeFilters() }
+            }
         }
     }
 
@@ -181,26 +229,26 @@ struct LioStayView: View {
         let cities: [LioStayFilter.City] = LioStayFilter.cities
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
-                LioFilterChip(title: language.text("All cities", "全部城市"), selected: filter.city == nil,
-                              identifier: "lio.stay.city.all") { filter.city = nil }
+                LioFilterChip(title: language.text("All cities", "全部城市"), selected: selection.filter.city == nil,
+                              identifier: "lio.stay.city.all") { selection.selectCity(nil) }
                 ForEach(cities) { city in
-                    LioFilterChip(title: language.text(city.en, city.zh), selected: filter.city == city.id,
-                                  identifier: "lio.stay.city." + city.id) { filter.city = city.id }
+                    LioFilterChip(title: language.text(city.en, city.zh), selected: selection.filter.city == city.id,
+                                  identifier: "lio.stay.city." + city.id) { selection.selectCity(city.id) }
                 }
             }
         }
-        .accessibilityIdentifier("lio.stay.filters.city")
+        .accessibilityIdentifier(drawers ? "lio.stay.city.options" : "lio.stay.filters.city")
     }
 
     private var priceChips: some View {
         let bands: [LioPlaceCatalog.PriceBand] = LioPlaceCatalog.PriceBand.allCases
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
-                LioFilterChip(title: language.text("Any price", "不限价位"), selected: filter.band == nil,
-                              identifier: "lio.stay.band.any") { filter.band = nil }
+                LioFilterChip(title: language.text("Any price", "不限价位"), selected: selection.filter.band == nil,
+                              identifier: "lio.stay.band.any") { selection.filter.band = nil }
                 ForEach(bands, id: \.rawValue) { band in
-                    LioFilterChip(title: band.title(language), selected: filter.band == band,
-                                  identifier: "lio.stay.band." + band.rawValue) { filter.band = band }
+                    LioFilterChip(title: band.title(language), selected: selection.filter.band == band,
+                                  identifier: "lio.stay.band." + band.rawValue) { selection.filter.band = band }
                 }
             }
         }
@@ -211,11 +259,11 @@ struct LioStayView: View {
         let stars: [Int] = [3, 4, 5]
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
-                LioFilterChip(title: language.text("Any rating", "不限星级"), selected: filter.minimumStar == nil,
-                              identifier: "lio.stay.star.any") { filter.minimumStar = nil }
+                LioFilterChip(title: language.text("Any rating", "不限星级"), selected: selection.filter.minimumStar == nil,
+                              identifier: "lio.stay.star.any") { selection.filter.minimumStar = nil }
                 ForEach(stars, id: \.self) { star in
-                    LioFilterChip(title: starTitle(star), selected: filter.minimumStar == star,
-                                  identifier: "lio.stay.star.\(star)") { filter.minimumStar = star }
+                    LioFilterChip(title: starTitle(star), selected: selection.filter.minimumStar == star,
+                                  identifier: "lio.stay.star.\(star)") { selection.filter.minimumStar = star }
                 }
             }
         }
@@ -227,7 +275,9 @@ struct LioStayView: View {
     }
 
     private func changeFilters() -> some View {
-        Button(language.text("Change filters", "调整筛选")) { filter = LioStayFilter() }
+        Button(language.text("Change filters", "调整筛选")) {
+            selection = LioStaySelection()
+        }
             .buttonStyle(LioSecondaryButtonStyle())
             .accessibilityIdentifier("lio.stay.reset")
     }
@@ -248,6 +298,15 @@ struct LioStayView: View {
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Button { opened = entry } label: {
                 VStack(alignment: .leading, spacing: 4) {
+                    if drawers && entry.isDevelopment {
+                        Text(LioPlaceCopy.devData.text(language))
+                            .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
+                    } else if drawers && selection.recommended(entry) {
+                        Image("LioRecommendedSeal", bundle: .module)
+                            .resizable().scaledToFit().frame(width: 64, height: 64)
+                            .accessibilityLabel(language.text("Lio Recommended", "Lio 推荐"))
+                            .accessibilityIdentifier("lio.stay.recommended")
+                    }
                     Text(place.name(language)).font(.headline).multilineTextAlignment(.leading)
                     if let other = place.secondaryName(language) {
                         Text(other).font(.subheadline).foregroundStyle(LioTheme.inkSecondary).multilineTextAlignment(.leading)
@@ -276,11 +335,17 @@ struct LioStayView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
-    /// "★★★★ · ¥1,000–2,000 a night", with whatever of the two the library has.
+    /// Catalog ranges are independent of the dates in the sheet.
     private func facts(_ entry: LioPlaceCatalog.Entry) -> String? {
         var parts: [String] = []
-        if let star = entry.extras.star { parts.append(String(repeating: "★", count: star)) }
-        if let band = entry.extras.priceBand { parts.append(band.title(language) + language.text(" a night", " / 晚")) }
+        if let star = entry.extras.star {
+            parts.append(drawers ? language.text("Star rating: \(star)", "酒店星级 \(star) 星")
+                                 : String(repeating: "★", count: star))
+        }
+        if let band = entry.extras.priceBand {
+            parts.append(drawers ? language.text("Guide: ", "参考价位 ") + band.title(language)
+                                 : band.title(language) + language.text(" a night", " / 晚"))
+        }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

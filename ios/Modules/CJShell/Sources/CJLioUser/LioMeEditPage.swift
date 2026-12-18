@@ -331,7 +331,7 @@ struct LioMeEditPage: View {
         Task {
             if await model.saveEdits(from: shown, to: wanted) {
                 dismiss()
-            } else if model.isCurrent(shown) {
+            } else if model.shouldReportFailure(for: shown) {
                 problem = model.editFailureMessage(language)
             }
         }

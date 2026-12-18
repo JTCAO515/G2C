@@ -101,11 +101,12 @@ struct LioPrivacyView: View {
 /// What a stopped AI feature shows (#1747).
 struct LioAIOffNotice: View {
     let language: LioLanguage
+    @Environment(\.lioPrivacyPaths) private var privacyPaths
 
     var body: some View {
         HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
             Image(systemName: "sparkles").foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
-            Text(LioConsentCopy.aiOff(language))
+            Text(LioConsentCopy.aiOff(language, paths: privacyPaths))
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)

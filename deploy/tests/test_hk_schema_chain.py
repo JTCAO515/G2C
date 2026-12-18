@@ -193,7 +193,132 @@ def test_check_rollback_71_reads_the_rows_0071_down_refuses():
                       'superseded_by_sha256 IS NOT NULL'):
         assert condition in down and condition in retained['cj_memory_item[new format]'], condition
     assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
-    assert set(demo_schema.ROLLBACK_RETAINED) == {71}
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76}
+
+
+@pytest.mark.parametrize('version,columns', [
+    (74, [('cj_message_receipt', 'lio_muted_reminder_kinds')]),
+    (75, [('cj_traveler_profile', 'avatar_id'), ('cj_traveler_profile', 'updated_at')]),
+    (76, [('cj_memory_scope', 'memory_updated_at'), ('cj_memory_item', 'me_changed_at')]),
+])
+def test_check_rollback_reads_each_retained_column(version, columns):
+    from unittest.mock import Mock
+
+    retained = dict(demo_schema.ROLLBACK_RETAINED[version])
+    assert list(retained) == [f'{table}[{column}]' for table, column in columns]
+    assert demo_schema.rollback_tables(version) == ()
+    assert schema_chain.chain_versions(version) == [version]
+    [migration] = [m for m in demo_schema.migrate.load() if m['version'] == version]
+    down = (ROOT / migration['down']).read_text()
+    for table, column in columns:
+        query = retained[f'{table}[{column}]']
+        if (table, column) == ('cj_traveler_profile', 'updated_at'):
+            assert 'WHERE avatar_id IS NOT NULL OR updated_at IS NULL' in down
+            assert 'ALTER COLUMN updated_at SET NOT NULL' in down
+            predicate = 'FROM public.cj_traveler_profile WHERE updated_at IS NULL'
+        else:
+            predicate = f'FROM public.{table} WHERE {column} IS NOT NULL'
+            assert predicate in down
+        assert query == (f'SELECT count(*) {predicate}'
+                         f" HAVING NOT row_security_active('public.{table}')"
+                         " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
+        db = Mock()
+        db.execute.return_value.fetchone.return_value = tuple(int(part == query) for part in retained.values())
+        with pytest.raises(ValueError, match=f'rollback{version}_tables_hold_rows'):
+            demo_schema.rollback_step_rows(db, version)
+        db.execute.assert_called_once()
+        statement = db.execute.call_args.args[0].as_string()
+        assert statement == 'SELECT ' + ', '.join(f'({part})' for part in retained.values())
+        db.execute.return_value.fetchone.return_value = tuple(None if part == query else 0 for part in retained.values())
+        with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+            demo_schema.rollback_step_rows(db, version)
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,) * len(columns)
+    assert demo_schema.rollback_step_rows(db, version) == {version: dict.fromkeys(retained, 0)}
+    db.execute.assert_called_once()
+    db.execute.return_value.fetchone.return_value = None
+    with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+        demo_schema.rollback_step_rows(db, version)
+
+
+def test_check_rollback_73_reads_the_rows_0073_down_refuses():
+    """0073 drops no table; its down refuses a proposal whose message scope has a '/'. The read-only check counts
+    the same condition first, under the full-visibility and fresh-snapshot clause the other retained reads use."""
+    from unittest.mock import Mock
+
+    retained = dict(demo_schema.ROLLBACK_RETAINED[73])
+    assert list(retained) == ['cj_trip_ops_proposal[message_scope /]']
+    assert demo_schema.rollback_tables(73) == ()
+    assert schema_chain.chain_versions(73) == [73]
+    [migration] = [m for m in demo_schema.migrate.load() if m['version'] == 73]
+    down = (ROOT / migration['down']).read_text()
+    up = (ROOT / migration['file']).read_text()
+    predicate = "FROM public.cj_trip_ops_proposal WHERE strpos(message_scope,'/')>0"
+    assert f'IF EXISTS(SELECT 1 {predicate}) THEN' in down and down.count('RAISE EXCEPTION') == 1
+    # 0073 only added '/' to the 0068 pattern, so a row without '/' still satisfies the CHECK the down restores.
+    assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$')" in up
+    assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')" in down
+    [query] = retained.values()
+    assert query == (f'SELECT count(*) {predicate}'
+                     " HAVING NOT row_security_active('public.cj_trip_ops_proposal')"
+                     " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,)
+    assert demo_schema.rollback_step_rows(db, 73) == {73: {'cj_trip_ops_proposal[message_scope /]': 0}}
+    db.execute.assert_called_once()
+    assert db.execute.call_args.args[0].as_string() == f'SELECT ({query})'
+    db.execute.return_value.fetchone.return_value = (1,)
+    with pytest.raises(ValueError, match='rollback73_tables_hold_rows'):
+        demo_schema.rollback_step_rows(db, 73)
+    db.execute.return_value.fetchone.return_value = (None,)
+    with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
+        demo_schema.rollback_step_rows(db, 73)
+
+
+def test_rollback71_counts_dropped_tables_and_both_retained_conditions_in_one_read():
+    from unittest.mock import Mock
+
+    tables = demo_schema.rollback_tables(71)
+    retained = dict(demo_schema.ROLLBACK_RETAINED[71])
+    names = [*tables, *retained]
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,) * len(names)
+    assert demo_schema.rollback_rows(db, 71) == dict.fromkeys(names, 0)
+    db.execute.assert_called_once()
+    statement = db.execute.call_args.args[0].as_string()
+    assert statement.count('SELECT count(*)') == 6
+    for name in tables:
+        assert f'SELECT count(*) FROM public."{name}"' in statement
+    for predicate in retained.values():
+        assert predicate in statement
+    for blocked in names:
+        db.execute.return_value.fetchone.return_value = tuple(int(name == blocked) for name in names)
+        with pytest.raises(ValueError, match='rollback71_tables_hold_rows'):
+            demo_schema.rollback_rows(db, 71)
+
+
+def test_rollback75_cannot_combine_two_clear_counts_from_different_snapshots():
+    """Removing an avatar before any profile edit blocks rollback. Replacing the avatar and
+    then filling the profile also blocks it, even though the blocking column changes."""
+    from unittest.mock import Mock
+
+    snapshots = iter([(0, 1), (1, 0)])  # a concurrent writer commits (1, 1), then (1, 0)
+
+    def execute(query):
+        avatar, missing_time = next(snapshots)
+        query = query if isinstance(query, str) else query.as_string()
+        values = []
+        if 'avatar_id IS NOT NULL' in query:
+            values.append(avatar)
+        if 'updated_at IS NULL' in query:
+            values.append(missing_time)
+        return Mock(fetchone=lambda: tuple(values))
+
+    db = Mock()
+    db.execute.side_effect = execute
+    with pytest.raises(ValueError, match='rollback75_tables_hold_rows'):
+        demo_schema.rollback_step_rows(db, 75)
+    db.execute.assert_called_once()
 
 
 def test_the_71_chain_forces_no_gated_role(monkeypatch):

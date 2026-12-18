@@ -830,3 +830,71 @@ def test_the_pin_check_usage_errors(pin_check, argv, capsys):
 
 def test_the_pinned_registry_constant_is_what_the_pin_check_reports_against(pin_check):
     assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S24_REGISTRY_SHA256
+
+
+@pytest.mark.parametrize('has_tables, spans, completions', [
+    (False, 0, 0), (True, 0, 0), (True, 0, 1), (True, 3, 1)])
+def test_authority_counts(has_tables, spans, completions):
+    """Only synthetic SELECT results and hook statement text. No recovery or database."""
+    from contextlib import nullcontext
+    from unittest.mock import Mock
+
+    target = 'business/memory-authoritative'
+    plan = {'business/message': dict(domain_scope='scope', selection=dict(item_id='sample')),
+            'business/trip-authoritative': dict(domain_scope='trip')}
+    manifest = json.dumps(dict(source_refs=[], job_refs=[])).encode()
+
+    def read(sql, args):
+        result = Mock()
+        if sql == select_tool.OPEN_PROPOSALS:
+            result.fetchall.return_value = []
+        elif sql == select_tool.MANIFEST:
+            result.fetchone.return_value = (manifest,)
+        elif sql == select_tool.EVENTS:
+            result.fetchone.return_value = (0, 0)
+        elif 'to_regclass' in sql:
+            result.fetchone.return_value = (has_tables,)
+        elif 'cj_memory_item_span' in sql:
+            assert has_tables and args == ('scope', 'sample')
+            result.fetchone.return_value = (spans,)
+        elif 'cj_memory_deletion_record' in sql:
+            assert has_tables and args == ('scope', 'operation', sha256(b'sample').hexdigest())
+            result.fetchone.return_value = (completions,)
+        else:
+            result.fetchone.return_value = (0,)
+        return result
+
+    db = Mock()
+    db.execute.side_effect = read
+    planned, _ = select_tool._counts(db, json.dumps(plan).encode(), 'operation')
+    expected = {'cj_memory_item_span': spans, 'cj_memory_deletion_record:complete': completions} if has_tables else {}
+    assert planned[target] == dict(cj_memory_operation=0, cj_memory_item=0, cj_memory_source=0,
+                                   cj_memory_erasure_manifest=0, **expected)
+
+    # Read the real hook literals, forwarding them only to an in-memory mock.
+    source = ROOT / 'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py'
+    statements = [n.value for n in ast.walk(ast.parse(source.read_text())) if isinstance(n, ast.Constant)
+                  and isinstance(n.value, str) and n.value.startswith(('DELETE FROM cj_memory_item_span ',
+                                                                      'UPDATE cj_memory_deletion_record '))]
+    assert len(statements) == 2
+    cursor = Mock(description=None)
+    store = Mock()
+    store.transaction.return_value = nullcontext(cursor)
+    tally = tool.Tally()
+    tally.attach(store)
+    tally.target = target
+    with store.transaction('operation') as counted:
+        if has_tables:
+            for statement in statements:
+                cursor.rowcount = spans if 'cj_memory_item_span' in statement else completions
+                counted.execute(statement)
+        assert tally.counts == {}
+    assert tally.counts.get(target, {}) == expected
+    # Hold the seven unrelated targets at identical zero counts.
+    planned = {name: planned[target] if name == target else {} for name in tool.COUNTED}
+    actions = dict.fromkeys(tool.COUNTED, 'advance')
+    assert tool.counts_match(planned, tally.counts, actions) is True
+    for name, value in expected.items():
+        changed = {**planned, target: {**planned[target], name: value + 1}}
+        assert tool.counts_match(changed, tally.counts, actions) is False
+    assert tool.counts_match(planned, tally.counts, {target: 'reconcile'}) is None

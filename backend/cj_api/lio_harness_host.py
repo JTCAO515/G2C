@@ -40,14 +40,18 @@ from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
+from .lio_harness.intents import EDIT_TRIP, editable
+from .lio_harness.switch import trip_edit_enabled
+from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
-from .lio_harness.switch import currency_enabled, effort_enabled
+from .lio_harness.switch import currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
 
+_UNUSABLE_FINISH = {'length': 'length', 'empty': 'stop', 'arguments': 'bad_arguments'}
 _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
 
@@ -311,8 +315,8 @@ class _Run:
 class WorkerModel:
     """ModelPort over the registered `model.tool_turn` operation."""
 
-    def __init__(self, run, profile):
-        self.run, self.profile = run, profile
+    def __init__(self, run, profile, *, trip_edit=False):
+        self.run, self.profile, self.trip_edit = run, profile, trip_edit
 
     def complete(self, request):
         from dataclasses import fields
@@ -324,6 +328,12 @@ class WorkerModel:
         filtered = getattr(provider, 'content_filtered', None)
         # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
         # every call of the turn has them and the turn's own trace never holds them.
+        if run.model_calls and run.memory:
+            # The previous answer does not authorize sending the same data again.
+            from cj_message.lio_plan_memory import allowed
+            if not allowed(run.worker, run.binding):
+                from cj_run.core import Denied
+                raise Denied('memory permission changed before follow-up')
         messages = [dict(message) for message in (*run.memory, *request.messages)]
         # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
         if run.refs:
@@ -340,7 +350,8 @@ class WorkerModel:
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
-            harness_place_labels=True, **named))
+            harness_place_labels=True, reask_settled=empty_reask_enabled(),
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **named))
         text, called = [], False
         try:
             with closing(chunks):
@@ -351,6 +362,8 @@ class WorkerModel:
                         text.append(chunk)
         except provider.ProviderUnknown as error:
             if filtered is None or filtered(error) is not True:
+                # Unknown includes a failed receipt write, a failed settlement or an incomplete wire.
+                # A parser tag on the exception cannot authorize another operation.
                 raise
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
@@ -362,6 +375,12 @@ class WorkerModel:
         prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
         usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
                       cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
+        # Exhausting the registered stream includes Meter.settle and the completion guard.
+        # Never inspect this marker on the exception path, even if provider metadata exists.
+        kind = native_reply.get('unusable')
+        if kind is not None:
+            _audit.info('LIO_HARNESS_MODEL_UNUSABLE run_id=%s step=%d kind=%s', run.binding.run_id, request.step, kind)
+            return ModelTurn(finish=_UNUSABLE_FINISH[kind], usage=usage)
         if not called:
             return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']
@@ -373,16 +392,17 @@ class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
 
-    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES):
+    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES, edit=None):
         self.run, self.city, self.chinese = run, city, chinese
         self.city_tools = city_tools
+        self.edit = edit  # (call, request, state) -> ToolResult on a trip_edit turn (#2644), None on every other
 
     def definitions(self):
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
         # the list is exactly TOOLS, as before.
-        if currency_enabled():
-            return tools.TOOLS + tools.OPTIONAL_TOOLS
-        return tools.TOOLS
+        extra = () if self.edit is None else (edit_tool(),)
+        return (tools.TOOLS + (tools.OPTIONAL_TOOLS if currency_enabled() else ())
+                + (tools.F3_TOOLS if f3_tools_enabled() else ()) + extra)
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
@@ -405,6 +425,8 @@ class WorkerTools:
         return query_of(call) if normalised is None else normalised
 
     def call(self, call, request, state):
+        if call.name == EDIT_TRIP and self.edit is not None:
+            return self.edit(call, request, state)
         parsed = tools.parse(call)
         if isinstance(parsed, ToolResult):
             return parsed
@@ -436,7 +458,8 @@ def shared_state(database, mask):
 
 def _new_state(database, mask, state, hooks):
     snapshot, changes = hooks(database, mask)
-    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes)
+    return state(database, masker=memory_masker, id_mask=mask, trip_snapshot=snapshot, trip_changes=changes,
+                 write_reader=write_reader(database))
 
 
 def memory_masker(database, scope, turns):
@@ -502,6 +525,18 @@ def memory_intent(request, state):
     return 'memory_query' if command.kind == 'list' else 'memory_command'
 
 
+def _editable_on_turn_gate(request, state, gate):
+    """intents.editable on the gate handle_turn routes with (#3353 review, P1): with CJ_LIO_HARNESS_SAFETY_PROFILE on, a
+    constraint the traveler stated earlier adds its key there. Offered edit_trip on the narrower gate, the turn would go
+    back to the old chain inside handle_turn, after this host had begun it; so the host asks on the same gate."""
+    from .lio_harness.switch import safety_profile_enabled
+    if safety_profile_enabled():
+        from .lio_harness.safety_profile import for_turn
+        profile = for_turn(request, state)
+        gate = safety_gate(request, replace(state, safety_profile=profile), profile)
+    return editable(request, state, gate)
+
+
 def answer_memory(worker, binding, text):
     """`(messages, key)`: the Memory messages this RUN's answer models are given, and what they are told about them
     (#2647). The messages are the old chain's own (`Worker._memory_messages`: the same capture, consent and
@@ -514,7 +549,21 @@ def answer_memory(worker, binding, text):
     from cj_agent.worker import _NEVER_SWALLOWED
     from cj_message.lio_plan_memory import _count, _is_memory
     try:
-        given = tuple(message for message in worker._memory_messages(binding, text, answer=True) if _is_memory(message))
+        from cj_message.lio_plan_memory import allowed, guard_enabled, status_enabled
+        # Without a guard there is no authorization decision attached to the returned list.
+        if not guard_enabled() and not allowed(worker, binding):
+            return (), 'withheld'
+        messages = worker._memory_messages(binding, text, answer=True)
+        status = worker.lio_memory_status
+        if status == 'not_granted':
+            return (), 'not_granted'
+        if status == 'empty':
+            return (), 'empty'
+        if status == 'unavailable' or (status is None and guard_enabled() and
+                                       (status_enabled() or not allowed(worker, binding))):
+            return (), 'withheld'
+        # RuntimeRun.messages always puts the traveler's own instruction last.
+        given = tuple(message for message in messages[:-1] if _is_memory(message))
     except _NEVER_SWALLOWED:
         raise
     except Exception as error:
@@ -524,11 +573,6 @@ def answer_memory(worker, binding, text):
     if _count(given):
         return given, 'given'
     given = ()  # a message with no item in it says nothing the task note does not, so none is sent
-    status = getattr(worker, 'lio_memory_status', None)
-    if status == 'not_granted':
-        return given, 'not_granted'
-    if status == 'empty':
-        return given, 'empty'
     if status is None and getattr(captured, 'memory_unavailable', False) is False:
         try:
             items = json.loads(captured.payload.decode('utf-8'))['items']
@@ -573,7 +617,8 @@ def slim_trace(trace):
                               cache_miss_tokens=call['cache_miss_tokens']))
         else:
             key = None
-            if not call['withheld'] and not undispatched(call):
+            # edit_trip is a write on the account's own connection (#2644), never a registered exit call.
+            if not call['withheld'] and call['name'] != EDIT_TRIP and not undispatched(call):
                 key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
             calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
                               ok=call['ok'], withheld=call['withheld'], content=call['content']))
@@ -734,7 +779,9 @@ class HarnessDispatch:
         run.refs = tuple(refs)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
-        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
+        trip_edit = editable if trip_edit_enabled() else None
+        route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent,
+                             trip_edit=trip_edit and _editable_on_turn_gate)
         channel = route.intent.channel
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
@@ -744,7 +791,9 @@ class HarnessDispatch:
             run.memory, held = answer_memory(worker, binding, text)
             state = replace(state, memory=held)
         city, city_tools = None, ()
-        if channel in ('model', 'fixed'):
+        editing = EDIT_TRIP in route.intent.tools
+        # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).
+        if channel in ('model', 'fixed') and not editing:
             term = _weather_destination(run, request.text, state)
             if term is not None:
                 city_tools = ('weather', 'visitor_fact')
@@ -757,8 +806,10 @@ class HarnessDispatch:
             city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
-        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools),
+        edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen)) if editing else None
+        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
+                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools, edit=edit),
+                      trip_edit=trip_edit,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
@@ -787,6 +838,8 @@ class HarnessDispatch:
             # #3089 step 1: the worker already wrote these reviewed lines first (CJ_LIO_SAFETY_FIRST); not twice.
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
+        if run.model_calls:
+            self._record_save_proof(run, original.locale)
         self._record_given(run)
         self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
@@ -851,6 +904,32 @@ class HarnessDispatch:
             raise
         except Exception as error:
             _audit.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
+
+    def _record_save_proof(self, run, locale):
+        """#2626 Part 2, as the old answer path writes it (worker.py): which "X is saved" sentences of the finished answer
+        no saved item this RUN was given supports, as positions in the RUN's whole text. Nothing until that part
+        (#3362, cj_message.lio_memory_save_proof) is on main, and nothing while its switch is off."""
+        from cj_agent.worker import _NEVER_SWALLOWED
+        worker = run.worker
+        text = getattr(run.state, 'text', '')
+        if locale is None or not text.strip() or getattr(worker, 'memory_run', None) is None:
+            return
+        try:
+            try:
+                from cj_message.lio_memory_save_proof import saved_texts, unproved_effect
+            except ModuleNotFoundError as absent:
+                if absent.name != 'cj_message.lio_memory_save_proof':
+                    raise
+                return
+            status = worker.lio_memory_status
+            texts = saved_texts(run.memory) if status in ('saved', 'empty') else None
+            record = unproved_effect(text, status, texts)
+            if record is not None:
+                run.event('effect_committed', record)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            _audit.info('LIO_MEMORY_SAVE_PROOF_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
     def _record_given(self, run):
         """P-3 follow-up (#2643): which earlier originals and replies this answer's models were handed, written with

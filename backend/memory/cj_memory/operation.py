@@ -87,6 +87,11 @@ class OperationContext:
         self._check()
         return self._service.detail(item_id)
 
+    def memory_updated_at(self):
+        self._check()
+        with self._service.repository.transaction() as tx:
+            return tx.memory_updated_at()
+
     def project_titles(self, kind, argument, encode):
         """Encode one source-current read under the existing guarded scope lock."""
         self._check()

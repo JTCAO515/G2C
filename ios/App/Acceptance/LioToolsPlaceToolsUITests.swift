@@ -140,7 +140,7 @@ import XCTest
         }
         for (language, appearance) in [("en", "light"), ("zh-Hans", "dark")] {
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-            app.launchArguments = ["--lio-preview", "--lio-place-tools-acceptance", "-cj.ui.language.v1", language,
+            app.launchArguments = ["--lio-preview", "--lio-place-drawers", "--lio-place-tools-acceptance", "-cj.ui.language.v1", language,
                                    "-lio.ui.appearance.v1", appearance, "-UIPreferredContentSizeCategoryName",
                                    "UICTContentSizeCategoryL"]
             app.launch()
@@ -151,9 +151,11 @@ import XCTest
             }
             XCTAssertEqual(count(), 4)
             capture(app, "stay-all-\(language)-\(appearance)")
+            app.buttons["lio.stay.filters.budget"].tap()
             app.buttons["lio.stay.band.500-1000"].tap()
             XCTAssertEqual(count(), 1)
             XCTAssertTrue(app.buttons["lio.stay.open.pl_bj_b"].exists)
+            app.buttons["lio.stay.filters.city"].tap()
             app.buttons["lio.stay.city.shanghai"].tap()
             XCTAssertTrue(app.descendants(matching: .any)["lio.stay.empty"].waitForExistence(timeout: 4))
             capture(app, "stay-empty-\(language)-\(appearance)")
@@ -176,7 +178,7 @@ import XCTest
         }
         for (language, appearance) in [("en", "light"), ("zh-Hans", "dark")] {
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-            app.launchArguments = ["--lio-preview", "--lio-explore-acceptance", "-cj.ui.language.v1", language,
+            app.launchArguments = ["--lio-preview", "--lio-place-drawers", "--lio-explore-acceptance", "-cj.ui.language.v1", language,
                                    "-lio.ui.appearance.v1", appearance, "-UIPreferredContentSizeCategoryName",
                                    "UICTContentSizeCategoryL"]
             app.launch()
@@ -193,10 +195,12 @@ import XCTest
             // Best first: the department store (rank 1) before the restaurant (rank 2).
             XCTAssertLessThan(app.buttons["lio.explore.open.pl_bj_wangfujing"].frame.minY,
                               app.buttons["lio.explore.open.pl_bj_quanjude"].frame.minY)
-            app.buttons["3 km"].tap()
+            app.buttons["lio.explore.filters.distance"].tap()
+            app.buttons["lio.explore.radius.3000"].tap()
             XCTAssertTrue(app.buttons["lio.explore.open.pl_bj_gugong"].waitForExistence(timeout: 6))
             XCTAssertEqual(count(), 3)
             // Only sights.
+            app.buttons["lio.explore.filters.kind"].tap()
             app.buttons["lio.explore.kind.food"].tap()
             app.buttons["lio.explore.kind.shopping"].tap()
             XCTAssertTrue(app.buttons["lio.explore.open.pl_bj_gugong"].waitForExistence(timeout: 6))

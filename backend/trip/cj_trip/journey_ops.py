@@ -406,7 +406,7 @@ class JourneyOps:
                                                     ops=request['ops'], request_sha=request_sha)
             return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
-    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None, action_id=None):
+    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None, action_id=None, require_shown_trip=False):
         """Lio's ``edit_trip``: a pending proposal; the Trip does not change. Handles (``d1.2``, ``w1``) in
         ``item``, ``after_item``, ``items`` and ``wish`` are resolved here; the model never sees ids.
 
@@ -441,6 +441,10 @@ class JourneyOps:
             journey = self.store.active_in(cur) if row is None else self.store.journey_in(cur, row[3])
             if journey is None:
                 return WriteResult(action_id, 'not_saved', 'journey')
+            # Under the same scope lock as INSERT, even a handle-free edit must belong to the displayed journey.
+            if row is None and require_shown_trip and (
+                    handles_as_of is None or journey.created_at > handles_as_of or journey.trip_id is None):
+                return WriteResult(action_id, 'not_saved', 'stale')
             try:
                 as_of = row[4] if row is not None and handles_as_of is None else handles_as_of
                 resolved, names = self._resolve(cur, journey, ops, as_of, check_current=row is None)

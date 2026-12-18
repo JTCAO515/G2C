@@ -59,7 +59,13 @@ struct LioNearbyView: View {
     }
     @State private var radius = 1000
     @State private var nearest = false
-    @State private var places: [LioNearbyPOI] = []
+    private enum Panel { case kind, distance, sort }
+    @State private var panel: Panel?
+    @State private var resultQuery: LioNearbyQuery?
+    @State private var matches: [LioNearbyPOI] = []
+    private var places: [LioNearbyPOI] {
+        phase == .ready && resultQuery == query ? matches : []
+    }
     @State private var failureKind: LioStateKind = .error
     @State private var phase = LioNearbyPhase.locating
     @State private var selected: LioNearbyPOI?
@@ -124,38 +130,91 @@ struct LioNearbyView: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("lio.nearby.group")
             }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(essential == nil ? LioNearbyPlace.Category.leisure : LioNearbyPlace.Category.essentials,
-                            id: \.self) { category in
-                        let on = essential.map { $0 == category } ?? categories.contains(category)
-                        LioFilterChip(title: category.title(language), selected: on,
-                                      identifier: "lio.nearby.category." + category.rawValue) {
-                            if essential != nil { essential = category }
-                            else if on { categories.remove(category) } else { categories.insert(category) }
+            if LioPlaceToolsFeature.drawersInBuild {
+                let leisure = LioNearbyPlace.Category.leisure.filter { categories.contains($0) }
+                let selected = essential.map { [$0] } ?? leisure
+                let best = language.text("Best", "推荐")
+                let closest = language.text("Closest", "最近")
+                LioPlaceDrawers(prefix: "lio.nearby.filters", options: [
+                    (.kind, "kind", language.text("Category", "分类"),
+                     selected.isEmpty ? language.text("None", "未选择") :
+                        selected.map { $0.title(language) }.joined(separator: " · ")),
+                    (.distance, "distance", language.text("Distance", "距离"), distanceTitle(radius)),
+                    (.sort, "sort", language.text("Sort", "排序"), nearest ? closest : best)
+                ], open: $panel) { choice in
+                    switch choice {
+                    case .kind:
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(essential == nil ? LioNearbyPlace.Category.leisure : LioNearbyPlace.Category.essentials,
+                                        id: \.self) { category in
+                                    let on = essential.map { $0 == category } ?? categories.contains(category)
+                                    LioFilterChip(title: category.title(language), selected: on,
+                                                  identifier: "lio.nearby.category." + category.rawValue) {
+                                        if essential != nil { essential = category; panel = nil }
+                                        else if on { categories.remove(category) } else { categories.insert(category) }
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, LioTheme.outlineWidth)
+                        }
+                    case .distance:
+                        ForEach(LioNearbyQuery.radii, id: \.self) { value in
+                            LioFilterChip(title: distanceTitle(value), selected: radius == value,
+                                          identifier: "lio.nearby.radius.\(value)") {
+                                radius = value
+                                panel = nil
+                            }
+                        }
+                    case .sort:
+                        LioFilterChip(title: best, selected: !nearest, identifier: "lio.nearby.sort.best") {
+                            nearest = false
+                            panel = nil
+                        }
+                        LioFilterChip(title: closest, selected: nearest, identifier: "lio.nearby.sort.closest") {
+                            nearest = true
+                            panel = nil
                         }
                     }
                 }
-                .padding(.horizontal, LioTheme.outlineWidth)
-            }
-            // R1 (#2777): distance and order as the same chips instead of system-grey segmented controls, which are
-            // not in the palette.
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(LioNearbyQuery.radii, id: \.self) { value in
-                        LioFilterChip(title: value < 1000 ? "\(value) m" : "\(value / 1000) km", selected: radius == value,
-                                      identifier: "lio.nearby.radius.\(value)") { radius = value }
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(essential == nil ? LioNearbyPlace.Category.leisure : LioNearbyPlace.Category.essentials,
+                                id: \.self) { category in
+                            let on = essential.map { $0 == category } ?? categories.contains(category)
+                            LioFilterChip(title: category.title(language), selected: on,
+                                          identifier: "lio.nearby.category." + category.rawValue) {
+                                if essential != nil { essential = category }
+                                else if on { categories.remove(category) } else { categories.insert(category) }
+                            }
+                        }
                     }
-                    Divider().frame(height: 24).accessibilityHidden(true)
-                    LioFilterChip(title: language.text("Best", "推荐"), selected: !nearest,
-                                  identifier: "lio.nearby.sort.best") { nearest = false }
-                    LioFilterChip(title: language.text("Closest", "最近"), selected: nearest,
-                                  identifier: "lio.nearby.sort.closest") { nearest = true }
+                    .padding(.horizontal, LioTheme.outlineWidth)
                 }
-                // The selected chip's outline sits on the scroll view's edge; keep it from being clipped.
-                .padding(.horizontal, LioTheme.outlineWidth)
+                // R1 (#2777): distance and order as the same chips instead of system-grey segmented controls, which are
+                // not in the palette.
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(LioNearbyQuery.radii, id: \.self) { value in
+                            LioFilterChip(title: value < 1000 ? "\(value) m" : "\(value / 1000) km", selected: radius == value,
+                                          identifier: "lio.nearby.radius.\(value)") { radius = value }
+                        }
+                        Divider().frame(height: 24).accessibilityHidden(true)
+                        LioFilterChip(title: language.text("Best", "推荐"), selected: !nearest,
+                                      identifier: "lio.nearby.sort.best") { nearest = false }
+                        LioFilterChip(title: language.text("Closest", "最近"), selected: nearest,
+                                      identifier: "lio.nearby.sort.closest") { nearest = true }
+                    }
+                    // The selected chip's outline sits on the scroll view's edge; keep it from being clipped.
+                    .padding(.horizontal, LioTheme.outlineWidth)
+                }
             }
         }
+    }
+
+    private func distanceTitle(_ value: Int) -> String {
+        value < 1000 ? "\(value) m" : "\(value / 1000) km"
     }
 
     private var map: some View {
@@ -176,7 +235,7 @@ struct LioNearbyView: View {
     }
 
     @ViewBuilder private var content: some View {
-        switch phase {
+        switch phase == .ready && resultQuery != query ? .searching : phase {
         case .locating, .searching:
             ProgressView(phase == .locating ? language.text("Finding where you are…", "正在确定你的位置…")
                                             : language.text("Looking around…", "正在查找附近…"))
@@ -324,13 +383,16 @@ struct LioNearbyView: View {
         do {
             let found = try await service.search(query)
             try Task.checkCancellation()
-            places = found
+            guard query == self.query else { return }
+            resultQuery = query
+            matches = found
             phase = .ready
             camera = .automatic
         } catch is CancellationError {
             return
         } catch {
-            places = []
+            guard !Task.isCancelled, query == self.query else { return }
+            matches = []
             failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
@@ -381,7 +443,7 @@ struct LioNearbyPlaceView: View {
                         LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                     recentStore: taxiEntry.recentStore, destination: place.taxiPlace)
                     } label: {
-                        action(language.text("Taxi here", "打车去这里"), symbol: "car.fill", prominent: true)
+                        action(language.ride("Ride here", "打车去这里"), symbol: "car.fill", prominent: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.nearby.action.taxi")
