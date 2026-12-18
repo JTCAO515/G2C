@@ -24,7 +24,7 @@ from cj_trip.journey_tool import EDIT_TRIP_TOOL
 from cj_usage.authorization_budget import canonical
 from cj_usage.metered_exit import BudgetUnknown
 
-from test_lio_harness_host import DAY, SCOPE, SUBJECT, Worker, bound
+from test_lio_harness_host import DAY, SCOPE, SHANGHAI, SUBJECT, Legacy, Worker, bound, stored
 
 T = datetime(2026, 12, 16, tzinfo=timezone.utc)
 SAVED = TurnState(trip=TripFile(('行程：北京，共 3 天，日期未定，第 2 版。', '第 1 天', '- d1.1 09:00 长城'), (), '2'),
@@ -115,6 +115,63 @@ class WhoMayEdit(unittest.TestCase):
         self.assertEqual(loop.gated(ToolCall('c', 'weather', '{}'), SimpleNamespace(intent=TRIP_EDIT), SAVED), loop.NOT_FOR_THIS)
         for key in ('emergency', 'overstay', 'general'):
             self.assertIsNotNone(loop.gated(call, SimpleNamespace(intent=BY_KEY[key]), SAVED), key)
+
+
+class HostAndTurnAgree(unittest.TestCase):
+    """#3353 review (P1): the host offers edit_trip only on the gate handle_turn routes with, so a turn it offered never
+    goes back to the old chain after a metered call; and the trip_edit route looks up no city (P2)."""
+
+    SAVED_TRIP = TripFile(('行程：上海，共 3 天，日期未定，第 2 版。', '第 1 天', '- d1.1 09:00 外滩'), (), '2')
+
+    def turn(self, earlier, text, **switches):
+        from cj_api import lio_state
+        legacy = Legacy(earlier)
+        database = stored(legacy, text)
+        state = lio_state.HarnessState(database, masker=host.memory_masker,
+                                       trip_snapshot=lambda scope, as_of: self.SAVED_TRIP)
+        dispatch = host.HarnessDispatch(legacy, database, enabled=lambda scope: scope == SCOPE, state=state)
+        worker = Worker(['MODEL'], city=SHANGHAI)
+        environ = {SWITCH: switches.get('edit', '1'), TRIP_READ: '1',
+                   'CJ_LIO_HARNESS_SAFETY_PROFILE': switches.get('profile', '0')}
+        routes = []
+
+        def routed_here(*args, **kwargs):
+            routes.append(route_intent(*args, **kwargs).intent.key)
+            return route_intent(*args, **kwargs)
+
+        with mock.patch.dict(os.environ, environ), mock.patch.object(host, 'edit_trip') as edit, \
+                mock.patch.object(host, 'route_intent', routed_here):
+            result = dispatch.execute(worker, bound(len(database.rows)), SimpleNamespace(sequence=1), text,
+                                      SimpleNamespace(locale='zh', question_day=DAY))
+        edited = [operation for operation in worker.operations if getattr(operation[2], 'harness_trip_edit', False)]
+        self.routes = routes
+        return result, worker, edited, edit
+
+    def test_a_constraint_the_profile_keeps_routes_both_the_same_way(self):
+        for earlier, text in ((['我吃清真', '我在上海'], '按之前说的，把行程第二天换成外滩'),
+                              (['我吃清真'], 'Change my itinerary: swap day 1 for day 2, we will arrive in Shanghai on Monday'),
+                              (['我吃清真'], '刚才说的行程，把第二天改成外滩')):
+            with self.subTest(text=text):
+                off = self.turn(earlier, text, edit='0', profile='1')
+                result, worker, edited, edit = self.turn(earlier, text, profile='1')
+                # The host itself does not pick the trip_edit route where handle_turn's gate holds the turn.
+                self.assertEqual(self.routes, ['trip_plan'])
+                self.assertEqual(edited, [])
+                edit.assert_not_called()
+                # Exactly what the turn is with edit_trip off: no error, the same answer and lookups.
+                self.assertEqual((result is None, worker.events, worker.city_queries),
+                                 (off[0] is None, off[1].events, off[1].city_queries))
+
+    def test_without_a_constraint_the_change_reaches_edit_trip_and_looks_up_no_city(self):
+        for earlier, text in ((['我在上海'], '按之前说的，把行程第二天换成外滩'),
+                              ([], 'Change my itinerary: swap day 1 for day 2, we will arrive in Shanghai on Monday')):
+            for profile in ('0', '1'):
+                with self.subTest(text=text, profile=profile):
+                    result, worker, edited, edit = self.turn(earlier, text, profile=profile)
+                    self.assertIsNotNone(result)
+                    self.assertEqual(self.routes, ['trip_edit'])
+                    self.assertTrue(edited)
+                    self.assertEqual(worker.city_queries, [])
 
 
 class RegisteredExit(unittest.TestCase):

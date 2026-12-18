@@ -510,6 +510,18 @@ def memory_intent(request, state):
     return 'memory_query' if command.kind == 'list' else 'memory_command'
 
 
+def _editable_on_turn_gate(request, state, gate):
+    """intents.editable on the gate handle_turn routes with (#3353 review, P1): with CJ_LIO_HARNESS_SAFETY_PROFILE on, a
+    constraint the traveler stated earlier adds its key there. Offered edit_trip on the narrower gate, the turn would go
+    back to the old chain inside handle_turn, after this host had begun it; so the host asks on the same gate."""
+    from .lio_harness.switch import safety_profile_enabled
+    if safety_profile_enabled():
+        from .lio_harness.safety_profile import for_turn
+        profile = for_turn(request, state)
+        gate = safety_gate(request, replace(state, safety_profile=profile), profile)
+    return editable(request, state, gate)
+
+
 def answer_memory(worker, binding, text):
     """`(messages, key)`: the Memory messages this RUN's answer models are given, and what they are told about them
     (#2647). The messages are the old chain's own (`Worker._memory_messages`: the same capture, consent and
@@ -745,7 +757,7 @@ class HarnessDispatch:
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
         trip_edit = editable if trip_edit_enabled() else None
         route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent,
-                             trip_edit=trip_edit)
+                             trip_edit=trip_edit and _editable_on_turn_gate)
         channel = route.intent.channel
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
@@ -755,7 +767,9 @@ class HarnessDispatch:
             run.memory, held = answer_memory(worker, binding, text)
             state = replace(state, memory=held)
         city, city_tools = None, ()
-        if channel in ('model', 'fixed'):
+        editing = EDIT_TRIP in route.intent.tools
+        # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).
+        if channel in ('model', 'fixed') and not editing:
             term = _weather_destination(run, request.text, state)
             if term is not None:
                 city_tools = ('weather', 'visitor_fact')
@@ -768,7 +782,6 @@ class HarnessDispatch:
             city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
-        editing = EDIT_TRIP in route.intent.tools
         edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen)) if editing else None
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
                       tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools, edit=edit),
