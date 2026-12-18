@@ -48,9 +48,15 @@ import XCTest
         continueAfterFailure = false
         let size = "\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"
         let legacy = launch(chinese: chinese, dark: dark, redesign: false)
-        let legacyFirst = legacy.buttons["lio.example.0"]
-        XCTAssertTrue(legacyFirst.waitForExistence(timeout: 10))
-        XCTAssertEqual(legacyFirst.label, chinese ? "天气" : "Weather")
+        // JT-20261217-001 04 removed the old home's four shortcuts (change approved 12-18). The old home is loaded
+        // once its greeting shows; it then has a usable input, no shortcuts and nothing from the redesigned home.
+        XCTAssertTrue(legacy.descendants(matching: .any)["lio.opening"].firstMatch.waitForExistence(timeout: 10),
+                      legacy.debugDescription)
+        let legacyComposer = legacy.descendants(matching: .any)["lio.composer"].firstMatch
+        XCTAssertTrue(legacyComposer.exists && legacyComposer.isEnabled && legacyComposer.isHittable)
+        for index in 0..<4 { XCTAssertFalse(legacy.buttons["lio.example.\(index)"].exists, "\(index)") }
+        XCTAssertEqual(legacy.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.chat-home.")).count, 0)
         XCTAssertFalse(legacy.buttons["lio.chat-home.idea.beijing.hutong"].exists)
         XCTAssertFalse(legacy.buttons["lio.chat-home.now"].exists)
         attach(legacy, "rc-2-\(size)-off")
@@ -72,21 +78,27 @@ import XCTest
         XCTAssertFalse(app.staticTexts["A synthetic reply."].exists)
         // Filling the draft focuses the composer, so dismiss its keyboard before tapping the tab bar.
         if app.keyboards.firstMatch.exists {
-            app.buttons["lio.menu"].tap()
-            let done = app.navigationBars.buttons[chinese ? "完成" : "Done"]
-            XCTAssertTrue(done.waitForExistence(timeout: 5), app.debugDescription)
-            done.tap()
+            app.buttons["lio.chat.settings"].tap()
+            let settings = app.navigationBars[chinese ? "设置" : "Settings"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 5), app.debugDescription)
+            settings.buttons.firstMatch.tap()
             XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         }
         let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
         me.tap()
         XCTAssertTrue(me.isSelected)
+        // JT-20261217-001 02 moved the host's menu, with this sample's send count, from Me to Ask Lio's Settings.
+        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
+        app.buttons["lio.chat.settings"].tap()
+        let settingsPage = app.navigationBars[chinese ? "设置" : "Settings"]
+        XCTAssertTrue(settingsPage.waitForExistence(timeout: 5), app.debugDescription)
         let sends = app.staticTexts["fixture.chat-home.sent"]
         for _ in 0..<4 where !sends.isHittable { app.swipeUp() }
         XCTAssertTrue(sends.waitForExistence(timeout: 10), app.debugDescription)
         let noSends = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "0"), object: sends)
         XCTAssertEqual(XCTWaiter.wait(for: [noSends], timeout: 5), .completed)
-        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
+        settingsPage.buttons.firstMatch.tap()
+        XCTAssertTrue(firstShortcut.waitForExistence(timeout: 5), app.debugDescription)
         firstShortcut.tap()
         XCTAssertEqual(composer.value as? String, chinese ? "美食：" : "Food: ")
         // #2328: the lion takes the shortcut's pose and says its line.

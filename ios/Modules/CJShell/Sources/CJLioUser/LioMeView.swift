@@ -14,12 +14,10 @@ public extension EnvironmentValues {
     }
 }
 
-/// The "Me" tab (#1452): memory and privacy, account settings, travel features and previews.
-/// Settings and account rows come from the host (`menu`), so the tab adds no new account actions.
-struct LioMeView<Menu: View>: View {
+struct LioMeView: View {
     let language: LioLanguage
     let memory: AnyView?
-    let menu: Menu
+    let pages: LioMePages?
     @State private var showingMemory = false
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
@@ -28,21 +26,9 @@ struct LioMeView<Menu: View>: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
-    @Environment(\.lioMePages) private var hostPages
-
-    /// #2672: the rebuilt page, when the build turns it on and the host gave it its rows.
-    private var rebuiltPages: LioMePages? {
-        guard LioMeUnderstandingFeature.enabledInBuild else { return nil }
-        #if DEBUG
-        if hostPages == nil, LioMePreview.enabled {
-            return LioMePreview.pages(language: language, general: AnyView(LioAppearancePicker(language: language)))
-        }
-        #endif
-        return hostPages
-    }
 
     var body: some View {
-        if let pages = rebuiltPages {
+        if let pages = LioMePages.rebuilt(pages, language: language) {
             LioMeHomePage(language: language, pages: pages, memoryPage: memory)
         } else {
             current
@@ -103,12 +89,6 @@ struct LioMeView<Menu: View>: View {
                         }
                         .accessibilityIdentifier("lio.me.location")
                     }
-                }
-                .lioRow()
-                Section {
-                    menu
-                } header: {
-                    LioSectionHeader(language.text("Account and security", "账号与安全"))
                 }
                 .lioRow()
                 if LioRedesignFlags.current[.share] {

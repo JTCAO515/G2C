@@ -57,7 +57,7 @@ import XCTest
             app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en",
                                    "-lio.ui.appearance.v1", appearance,
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
-            if history { app.launchArguments.append("--lio-tab-history-acceptance") }
+            if history { app.launchArguments += ["--lio-tab-history-acceptance", "--lio-archive-acceptance"] }
             app.launch()
             defer { app.terminate() }
             let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
@@ -84,17 +84,28 @@ import XCTest
             XCTAssertTrue(chat.isSelected)
             XCTAssertFalse(trips.isSelected)
             if history {
-                app.buttons["lio.menu"].tap()
-                let entry = app.buttons["lio.chat.history"]
+                app.buttons["lio.chat.settings"].tap()
+                let entry = app.buttons["lio.archive"]
                 XCTAssertTrue(entry.waitForExistence(timeout: 8))
                 entry.tap()
-                XCTAssertTrue(app.navigationBars[chinese ? "历史对话" : "Chat history"].waitForExistence(timeout: 8))
-                let row = app.buttons["lio.chat.history.row"].firstMatch
-                let empty = app.staticTexts[chinese ? "你的对话会出现在这里。" : "Your conversations will appear here."]
-                let loaded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in row.exists || empty.exists }, object: nil)
-                XCTAssertEqual(XCTWaiter.wait(for: [loaded], timeout: 8), .completed)
-                XCTAssertFalse(app.staticTexts[chinese ? "暂时看不到对话。" : "Couldn’t show your conversations."].exists)
+                let historyPage = app.navigationBars[chinese ? "旧对话" : "Past chats"]
+                XCTAssertTrue(historyPage.waitForExistence(timeout: 8))
+                let row = app.buttons["A past question"]
+                XCTAssertTrue(row.waitForExistence(timeout: 8))
+                XCTAssertFalse(app.staticTexts[chinese ? "暂时打不开旧对话列表。" : "Couldn’t read the chat list."].exists)
                 try audit(app, name: "existing-chat-history-entry")
+                row.tap()
+                let detail = app.navigationBars[chinese ? "只读" : "Read only"]
+                XCTAssertTrue(detail.waitForExistence(timeout: 8))
+                XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 8))
+                XCTAssertFalse(app.descendants(matching: .any)["lio.composer"].firstMatch.exists)
+                XCTAssertFalse(app.buttons["lio.send"].exists)
+                try audit(app, name: "read-only-chat")
+                detail.buttons.firstMatch.tap()
+                historyPage.buttons.firstMatch.tap()
+                app.navigationBars[chinese ? "设置" : "Settings"].buttons.firstMatch.tap()
+                XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 8))
+                XCTAssertTrue(chat.isSelected)
             } else {
                 try audit(app, name: "ordinary-home-return")
             }
