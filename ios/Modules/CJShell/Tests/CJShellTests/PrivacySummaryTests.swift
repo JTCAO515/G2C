@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+@testable import CJLioUser
 @testable import CJShell
 
 /// #1880: the in-app privacy summary matches the Go2China Privacy Policy 1.0 and drops the beta notice's claims that
@@ -92,6 +93,31 @@ struct PrivacySummaryTests {
         for language in [ShellLanguage.english, .chinese] {
             #expect(!everything(language).localizedStandardContains("separate consent"), "the in-app location consent is off in build 58")
             #expect(!everything(language).contains("单独同意"))
+        }
+    }
+
+    @Test func lioChoicesFollowBothShellsAndOmitUnavailableControls() throws {
+        for rebuilt in [false, true] {
+            for (memoryAvailable, accountAvailable) in [(false, false), (false, true), (true, false), (true, true)] {
+                let paths = LioPrivacyPaths(rebuilt: rebuilt, hasAIConsent: true, memoryConsentEnabled: true,
+                                            canDeleteMemory: memoryAvailable, canDeleteAccount: accountAvailable)
+                for language in [ShellLanguage.english, .chinese] {
+                    let original = PrivacySummary.paragraphs(language)
+                    let shown = PrivacySummary.paragraphs(language, lioPaths: paths)
+                    #expect(original.map(\.id) == shown.map(\.id))
+                    #expect(original.map(\.title) == shown.map(\.title))
+                    #expect(original.filter { $0.id != "choices" }.map(\.text) ==
+                            shown.filter { $0.id != "choices" }.map(\.text))
+                    let choices = try #require(shown.first { $0.id == "choices" }?.text)
+                    let account = language.text("Ask Lio → Settings → Account", "「问 Lio」→「设置」→「账号」")
+                    let memory = rebuilt ? language.text("Me → What Lio Knows about you", "「我的」→「Lio 对你的了解」")
+                                         : language.text("Me → My memory", "「我的」→「我的记忆」")
+                    #expect(choices.contains(account) == accountAvailable)
+                    #expect(choices.contains(memory) == memoryAvailable)
+                    #expect(choices.contains(language.text("system Settings", "系统设置")))
+                    #expect(choices.contains("hello@go2china.space"))
+                }
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ public extension LioProfileSetupClient {
         var source = LioMeProfileSource(owner: owner, load: { LioMeProfile(try await read()) }) { shown, wanted in
             LioMeProfile(try await saveMe(from: shown, to: wanted))
         }
+        source.readMemoryUpdate = { try await readMemoryUpdate() }
         source.edit = { shown, wanted in LioMeProfile(try await saveEdit(shown: shown, wanted: wanted)) }
         return source
     }
