@@ -22,6 +22,7 @@ struct LioTaxiView: View {
     @State private var fares: [LioTaxiFare] = []
     @State private var recentNotice: String?
     @State private var failure: RequestFailure?
+    @State private var preview = LioRidePreview()
     @State private var requests = LioTaxiRequestState()
     @State private var sheet: Sheet?
     @State private var driverPlace: LioTaxiPlace?
@@ -53,7 +54,17 @@ struct LioTaxiView: View {
         let read = pickup.pending
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if let driving = service.driving, sessionIsCurrent(), scenePhase != .background {
+                    rideMap(driving)
+                }
                 routeCard
+                if service.driving != nil, !seenGuide {
+                    Button { sheet = .guide } label: {
+                        Label(language.text("How to use DiDi", "如何使用滴滴"), systemImage: "questionmark.circle")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lio.taxi.guide.inline")
+                }
                 if sessionIsCurrent() {
                     pickupStatus
                 } else {
@@ -80,18 +91,18 @@ struct LioTaxiView: View {
         .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
-        .navigationTitle(language.text("Taxi", "打车"))
+        .navigationTitle(language.ride("Ride", "打车"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { sheet = .guide } label: {
                     Image(systemName: "questionmark.circle").foregroundStyle(LioTheme.ink)
                 }
-                    .accessibilityLabel(language.text("Taxi guide", "打车指南"))
+                    .accessibilityLabel(language.ride("Ride guide", "打车指南"))
             }
         }
         .task {
-            if !seenGuide { sheet = .guide }
+            if service.driving == nil && !seenGuide { sheet = .guide }
             else { openInitialDestination() }
             do {
                 if let recentStore { recent = try recentStore.load() }
@@ -125,13 +136,14 @@ struct LioTaxiView: View {
             driverPlace = current.driver(driverPlace)
         }
         .onDisappear {
+            preview.retire()
             pickup.cancelPending(candidates: tripPlaces)
             requests.retire()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
                 if pickup.usesLocation { retireLocation() }
-                else { requests.retire() }
+                else { preview.retire(); requests.retire() }
             }
         }
         .task(id: requests.current?.id) {
@@ -181,6 +193,29 @@ struct LioTaxiView: View {
                 LioTaxiDriverCard(language: language, place: current)
             }
         }
+    }
+
+    private func rideMap(_ driving: @escaping LioRideDirections) -> some View {
+        let selected = endpoints
+        let state = preview.state(for: selected)
+        let scene = LioRideScene(endpoints: selected, state: state)
+        let revision = preview.revision
+        return LioRideMap(language: language, scene: scene, state: state)
+            .id(revision)
+            .task(id: selected.route) {
+                guard !Task.isCancelled, revision == preview.revision, sessionIsCurrent(),
+                      let route = selected.route, route.pickup.sameSelection(as: endpoints.pickup),
+                      route.destination.sameSelection(as: endpoints.destination) else { return }
+                let request = preview.begin(route)
+                let path: LioRidePath?
+                do {
+                    path = try await scene.load(using: driving)
+                } catch {
+                    path = nil
+                }
+                guard !Task.isCancelled, sessionIsCurrent(), scenePhase != .background else { return }
+                preview.finish(request, path: path, endpoints: endpoints)
+            }
     }
 
     private var routeCard: some View {
@@ -435,6 +470,7 @@ struct LioTaxiView: View {
     }
 
     private func retireRouteRequest() {
+        preview.retire()
         requests.retire()
         failure = nil
         fares = []
@@ -497,13 +533,13 @@ struct LioTaxiView: View {
         case .signInRequired:
             language.text("Sign in again, then try again.", "请重新登录后重试。")
         case .notEnabled:
-            language.text("Taxi isn’t available for this account.", "此账号暂未开通打车。")
+            language.ride("Ride isn’t available for this account.", "此账号暂未开通打车。")
         case .timedOut:
             language.text("DiDi took too long. Try again.", "滴滴响应超时，请重试。")
         case .queryTooLong:
             language.text("Use a shorter name.", "请输入更短的地点名称。")
         case .unavailable, nil:
-            language.text("Taxi details aren’t available right now. Try again.", "暂时无法获取打车信息，请重试。")
+            language.ride("Ride details aren’t available right now. Try again.", "暂时无法获取打车信息，请重试。")
         }
     }
 
@@ -524,7 +560,7 @@ struct LioTaxiView: View {
                 .padding(LioTheme.Spacing.md)
             }
             .background(LioTheme.paper)
-            .navigationTitle(language.text("Taxi guide", "打车指南"))
+            .navigationTitle(language.ride("Ride guide", "打车指南"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

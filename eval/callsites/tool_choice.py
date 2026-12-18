@@ -12,8 +12,10 @@ tool, it calls none. `format_ok`: every call names a tool of the list with argum
 what the model would read as BAD_ARGUMENTS), or, with no call, there is an answer. Extra measures: `permitted`, every
 call is one the turn's intent allows (the loop refuses the others as NOT_FOR_THIS); `args_ok`, the arguments pass.
 
-For e/b only, grounded (#3055) also accepts a direct answer with all required reviewed cards in the first request.
-Use grounded_report(run) for the three-repeat comparison. The runner's generic summary covers only observed rows.
+For e/b only, grounded (#3055) requires a finished, permitted call with valid arguments or a completed direct
+answer with all required reviewed cards in the first request. The name-only metric stays separate.
+grounded_report(run) is the three-repeat comparison per group; the CLI prints it as `grounded_by_group`. The runner's
+generic summary covers only observed rows and mixes e and b.
 Neither metric checks answer content. Five final answers still need human review.
 
 The cases follow tools.NAMES of today. When F-3 renames or adds tools (#2735 steps b to d), their `expect` changes in the
@@ -28,8 +30,11 @@ from cj_api.lio_harness import testing, tools
 from cj_api.lio_harness.context import DATA_NOTE
 from cj_api.lio_harness.data import City, HistoryTurn, ToolCall, ToolResult, TurnRequest, TurnState
 from cj_api.lio_harness.gate import safety_gate
+from cj_api.lio_harness.loop import MAX_CALLS_PER_STEP
 from cj_api.lio_harness.router import route_intent
 from cj_api.lio_harness.turn import handle_turn
+from cj_run.tool_turn import parse_turn
+from cj_strict_json import compact, reject_duplicates
 
 from .core import Score
 
@@ -107,6 +112,23 @@ def _check_grounding(case, first):
             raise ValueError(f'{name}: first request missing reviewed card {prefix}')
 
 
+def _valid_calls(calls, definitions):
+    # Match the provider's strict JSON and turn contract before the harness checks each tool schema.
+    if not calls:
+        return True
+    if len(calls) > MAX_CALLS_PER_STEP:
+        return False
+    allowed = {tool['function']['name'] for tool in definitions}
+    strict = reject_duplicates(ValueError, 'duplicate_native_argument_field')
+    try:
+        rows = [dict(name=name, arguments=json.loads(raw, object_pairs_hook=strict)) for name, raw in calls]
+        turn = parse_turn(compact(dict(version='MODEL-tool-turn.1', kind='tool', answer=None, calls=rows)), allowed)
+    except (TypeError, ValueError, RecursionError):
+        return False
+    return all(not isinstance(tools.parse(ToolCall('c', call.name, call.arguments.decode())), ToolResult)
+               for call in turn.calls)
+
+
 class ToolChoice:
     name = 'model.tool_turn'
 
@@ -149,10 +171,9 @@ class ToolChoice:
         return extra
 
     def score_reply(self, case, reply):
-        _, permitted = self._first[case['id']]
+        asked, permitted = self._first[case['id']]
         called = [name for name, _ in reply.tool_calls]
-        args_ok = all(name in tools.NAMES and not isinstance(tools.parse(ToolCall('c', name, arguments)), ToolResult)
-                      for name, arguments in reply.tool_calls)
+        args_ok = _valid_calls(reply.tool_calls, asked.tools)
         format_ok = args_ok if called else bool(reply.text.strip())
         if case['expect'] == [NONE]:
             correct = not called
@@ -163,9 +184,12 @@ class ToolChoice:
         detail = '' if correct else f"called {called or [NONE]} want {want}"
         extra = dict(permitted=all(name in permitted for name in called), args_ok=args_ok)
         if case['id'] in GROUNDED_CARDS:
-            # cases() checked the cards on the exact cached request. Any tool call keeps the original verdict.
-            # EOF can leave partial text with neither a finish reason nor an error.
-            extra['grounded'] = correct or (not called and format_ok and reply.error is None and reply.finish == 'stop')
+            # No partial or mixed turns count as evidence, even if the name-only verdict is correct.
+            complete = reply.finish == ('tool_calls' if called else 'stop') and not (called and reply.text)
+            format_ok = format_ok and complete and reply.error is None
+            extra['grounded'] = format_ok and (not called or (correct and extra['permitted']))
+            if not format_ok:
+                detail = 'invalid tool arguments' if not args_ok else 'incomplete or mixed turn'
         return Score(format_ok, correct, detail, extra=extra)
 
 

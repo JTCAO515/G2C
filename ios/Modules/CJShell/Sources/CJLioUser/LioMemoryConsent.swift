@@ -86,9 +86,10 @@ enum LioMemoryConsentCopy {
     static func turnOn(_ l: LioLanguage) -> String { l.text("Turn on memory", "开启记忆") }
     static func notNow(_ l: LioLanguage) -> String { l.text("Not now", "暂不开启") }
     static func details(_ l: LioLanguage) -> String { l.text("Read about memory", "查看记忆说明") }
-    static func detailsText(_ l: LioLanguage) -> String {
-        l.text("Once on, Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember. You can view, edit and delete memories at any time, or turn this off under Me. Please do not let it remember health, ID or religious information, or information that identifies other people.",
-               "开启后，Lio 会根据对话提出可以记住的偏好与事实（为此，对话内容会发给 AI 模型）。这些建议会随你的账号保存在服务器上；你点「记住」后才成为记忆，用于以后的对话。你可以随时查看、修改和删除记忆，或在「我的」里关闭。请不要让它记住健康、证件、宗教等敏感信息，或可识别他人的信息。")
+    static func detailsText(_ l: LioLanguage, paths: LioPrivacyPaths? = nil) -> String {
+        let path = paths?.privacy(l) ?? l.text("Me", "「我的」")
+        return l.text("Once on, Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember. You can view, edit and delete memories at any time, or turn this off under \(path). Please do not let it remember health, ID or religious information, or information that identifies other people.",
+               "开启后，Lio 会根据对话提出可以记住的偏好与事实（为此，对话内容会发给 AI 模型）。这些建议会随你的账号保存在服务器上；你点「记住」后才成为记忆，用于以后的对话。你可以随时查看、修改和删除记忆，或在\(path)里关闭。请不要让它记住健康、证件、宗教等敏感信息，或可识别他人的信息。")
     }
 
     // Me → Privacy
@@ -100,8 +101,8 @@ enum LioMemoryConsentCopy {
     /// The off line of ui-copy.json says Lio "stops using saved memories". A withdrawal does not do that (contract: items
     /// already remembered are not touched; stopping or erasing them stays with "My memory"), so this line says what is true.
     static func settingOffDetail(_ l: LioLanguage) -> String {
-        l.text("Off: Lio no longer suggests memories. What you already saved stays; change or delete it under My memory.",
-               "已关闭：Lio 不再提出记忆建议。已记住的内容不受影响，可在「我的记忆」里停用或删除。")
+        l.text("Off: Lio no longer suggests memories. What you already saved stays; change or delete it in Me.",
+               "已关闭：Lio 不再提出记忆建议。已记住的内容不受影响，可在「我的」里停用或删除。")
     }
     static func turnOff(_ l: LioLanguage) -> String { l.text("Turn off memory", "关闭记忆") }
     static func syncing(_ l: LioLanguage) -> String {
@@ -118,6 +119,7 @@ struct LioMemoryConsentCard: View {
     let turnOn: () -> Void
     let notNow: () -> Void
     @State private var showsDetails = false
+    @Environment(\.lioPrivacyPaths) private var privacyPaths
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -146,7 +148,7 @@ struct LioMemoryConsentCard: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.memory.consent.details")
             if showsDetails {
-                Text(LioMemoryConsentCopy.detailsText(language))
+                Text(LioMemoryConsentCopy.detailsText(language, paths: privacyPaths))
                     .font(.footnote).foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.memory.consent.details-text")

@@ -14,15 +14,16 @@ public extension EnvironmentValues {
     }
 }
 
-/// The "Me" tab (#1452): memory and privacy, account settings, travel features and previews.
-/// Settings and account rows come from the host (`menu`), so the tab adds no new account actions.
-struct LioMeView<Menu: View>: View {
+struct LioMeView: View {
     let language: LioLanguage
     let memory: AnyView?
-    let menu: Menu
+    let pages: LioMePages?
     @State private var showingMemory = false
-    @State private var avatar = LioMeAvatarModel()
+    @Environment(LioMeAvatarModel.self) private var setupAvatar: LioMeAvatarModel?
+    @State private var localAvatar = LioMeAvatarModel()
+    private var avatar: LioMeAvatarModel { setupAvatar ?? localAvatar }
     @Environment(\.lioAvatarClient) private var avatarClient
+    @Environment(\.lioMeSession) private var session
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
     @State private var copiedProblemNotes = false
@@ -30,33 +31,30 @@ struct LioMeView<Menu: View>: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
-    @Environment(\.lioMePages) private var hostPages
-
-    /// #2672: the rebuilt page, when the build turns it on and the host gave it its rows.
-    private var rebuiltPages: LioMePages? {
-        guard LioMeUnderstandingFeature.enabledInBuild else { return nil }
-        #if DEBUG
-        if hostPages == nil, LioMePreview.enabled {
-            return LioMePreview.pages(language: language, general: AnyView(LioAppearancePicker(language: language)))
-        }
-        #endif
-        return hostPages
-    }
 
     var body: some View {
-        if let pages = rebuiltPages {
-            LioMeHomePage(language: language, pages: pages, memoryPage: memory)
-        } else {
-            current
+        Group {
+            if let pages = LioMePages.rebuilt(pages, language: language) {
+                LioMeHomePage(avatar: avatar, language: language, pages: pages, memoryPage: memory)
+            } else {
+                current
+            }
+        }
+        .task(id: session?.available == false ? nil : avatarClient?.sessionID) {
+            guard session?.available != false else { return }
+            await avatar.load(avatarClient)
         }
     }
 
     private var current: some View {
         NavigationStack {
             List {
-                Section { header }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                Section {
+                    header
+                    if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
                 Section {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
@@ -107,12 +105,6 @@ struct LioMeView<Menu: View>: View {
                     }
                 }
                 .lioRow()
-                Section {
-                    menu
-                } header: {
-                    LioSectionHeader(language.text("Account and security", "账号与安全"))
-                }
-                .lioRow()
                 if LioRedesignFlags.current[.share] {
                     inviteSection
                 }
@@ -147,10 +139,6 @@ struct LioMeView<Menu: View>: View {
                 previews
             }
             .lioPage()
-            .task(id: avatarClient?.owner) { await avatar.load(avatarClient) }
-            .onReceive(NotificationCenter.default.publisher(for: LioAvatarClient.didSave).receive(on: RunLoop.main)) { _ in
-                Task { await avatar.load(avatarClient) }
-            }
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
         }

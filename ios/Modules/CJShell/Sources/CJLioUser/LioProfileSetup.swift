@@ -224,6 +224,45 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         return try await send(Change(help_with: keepingHelp, needs: keepingNeeds, clearsOther: clearingOther))
     }
 
+    /// Saving the Me page's edit page (#3375): one request with only what differs between `shown` and `wanted`. Lists
+    /// are replaced whole, so they are worked out from what is stored now: what the traveller took out goes, what they
+    /// put in is added, and anything changed elsewhere since the page opened is left as it is. A newly ticked need or
+    /// new words go with the consent text version the page showed; a request that adds neither carries none.
+    func saveEdit(shown: LioMeProfile, wanted: LioMeProfile) async throws -> LioProfileRequired {
+        let stored = try await checkedProfile(from: shown, to: wanted)
+        var body = Change()
+        if wanted.preferredName != shown.preferredName, wanted.preferredName != stored.preferredName {
+            if let name = wanted.preferredName { body.preferred_name = name } else { body.clearsName = true }
+        }
+        if wanted.birthYearMonth != shown.birthYearMonth, wanted.birthYearMonth != stored.birthYearMonth {
+            if let value = wanted.birthYearMonth { body.birth_year_month = value } else { body.clearsBirth = true }
+        }
+        func merged(_ held: [String], _ before: [String], _ after: [String]) -> [String] {
+            let removed = Set(before).subtracting(after)
+            let kept = held.filter { !removed.contains($0) }
+            return kept + after.filter { !before.contains($0) && !kept.contains($0) }
+        }
+        let help = merged(stored.helpWith, shown.helpWith, wanted.helpWith)
+        if help != stored.helpWith { body.help_with = help }
+        let ticks = merged(stored.needCodes, shown.needs, wanted.needs)
+        let hasOther = ticks.contains("other")
+        var newWords: String?
+        if wanted.needsOther != shown.needsOther, hasOther {
+            if let words = wanted.needsOther { if words != stored.needsOther { newWords = words } }
+            else if stored.needsOther != nil { body.clearsOther = true }
+        }
+        let adds = !Set(ticks).subtracting(stored.needCodes).isEmpty || newWords != nil
+        if ticks != stored.needCodes || newWords != nil {
+            body.needs = ticks
+            body.needs_other = newWords
+            if adds { body.consent_text_version = Self.needsConsentTextVersion }
+        }
+        let touches = body.preferred_name != nil || body.clearsName || body.birth_year_month != nil || body.clearsBirth
+            || body.help_with != nil || body.needs != nil || body.clearsOther
+        guard touches else { return stored }
+        return try await send(body)
+    }
+
     /// What the third step leaves ticked, against what `stored` already holds: a list that differs is sent whole, so an
     /// unticked item is deleted, and codes this build does not know are kept. Needs go with the consent text version
     /// the traveler saw.
@@ -249,10 +288,10 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         _ = try await send(body)
     }
 
-    private func send(_ body: Change?) async throws -> LioProfileRequired {
+    private func response(path: String, body: Change?) async throws -> (Data, HTTPURLResponse) {
         try Task.checkCancellation()
         guard isCurrent(), let token = bearer(), !token.isEmpty else { throw LioProfileFailure.unavailable }
-        let url = baseURL.appending(path: "v4/me/profile")
+        let url = baseURL.appending(path: path)
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.httpMethod = body == nil ? "GET" : "PUT"
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
@@ -276,6 +315,20 @@ enum LioProfileNeed: String, CaseIterable, Sendable {
         guard let http = response as? HTTPURLResponse, http.url == url, data.count <= Self.maximumResponseBytes else {
             throw LioProfileFailure.unavailable
         }
+        return (data, http)
+    }
+
+    /// Same account and session fence as the profile. Never an input to the write API.
+    func readMemoryUpdate() async throws -> Date? {
+        let (data, http) = try await response(path: "v4/me/memory-updates", body: nil)
+        if http.statusCode == 404 { return nil }
+        guard http.statusCode == 200, http.value(forHTTPHeaderField: "Cache-Control") == "no-store",
+              let trace = http.value(forHTTPHeaderField: "X-Request-ID") else { throw LioProfileFailure.unavailable }
+        return try LioMeMemoryUpdate.decode(data, requestID: trace)
+    }
+
+    private func send(_ body: Change?) async throws -> LioProfileRequired {
+        let (data, http) = try await response(path: "v4/me/profile", body: body)
         switch http.statusCode {
         case 200:
             do { return try JSONDecoder().decode(LioProfileRequired.self, from: data) } catch { throw LioProfileFailure.unavailable }
@@ -357,7 +410,9 @@ final class LioProfileSetupModel {
     var avatar: LioAvatarPreset?
     @ObservationIgnored private var storedAvatar: LioAvatarPreset?
     @ObservationIgnored private var avatars: LioAvatarClient?
-    /// The one save of the pick. It does not hold up the steps, and a failure is left for Me.
+    // Me and setup share one write fence. The optional save can outlive the setup steps.
+    let avatarModel = LioMeAvatarModel()
+    var avatarNotice: LioMeAvatarModel.Notice?
     @ObservationIgnored private(set) var avatarSave: Task<Void, Never>?
 
     /// The profile as it was read when the steps came up.
@@ -370,12 +425,32 @@ final class LioProfileSetupModel {
 
     var isPresenting: Bool { step != nil }
 
+    func avatarNotice(for current: LioProfileSetupClient.Owner?) -> LioMeAvatarModel.Notice? {
+        guard let current, current == owner else { return nil }
+        return avatarNotice
+    }
+
     /// Called whenever the session becomes usable. A read that fails shows nothing and is tried again next time.
     func check(with client: LioProfileSetupClient?, avatars: LioAvatarClient? = nil) async {
-        if client?.owner != owner { reset() }
-        self.avatars = avatars?.owner == client?.owner ? avatars : nil
+        guard !Task.isCancelled else { return }
+        let incoming = avatars?.owner == client?.owner ? avatars : nil
+        if client?.owner != owner { reset(keeping: incoming?.sessionID) }
+        let avatarChanged = incoming?.sessionID != self.avatars?.sessionID
+        self.avatars = incoming
         owner = client?.owner
         self.client = client
+        if avatarChanged, let incoming, avatarSave != nil, avatarModel.busy {
+            // Retire the old PUT. A new session can establish only the current value.
+            let asked = generation
+            await avatarModel.load(incoming)
+            guard generation == asked, self.avatars?.sessionID == incoming.sessionID else { return }
+            avatarNotice = avatarModel.notice
+            return
+        }
+        if avatarChanged, step == .name, !avatarOffered {
+            await offerAvatar(generation)
+            return
+        }
         guard let client, !settled, step == nil else { return }
         let asked = generation
         do {
@@ -404,20 +479,46 @@ final class LioProfileSetupModel {
 
     private func offerAvatar(_ asked: Int) async {
         guard let avatars else { return }
-        let kept: LioAvatarPreset?
-        do { kept = try await avatars.read() } catch { return }
-        guard generation == asked, step == .name else { return }
-        storedAvatar = kept
-        if avatar == nil { avatar = kept }
+        await avatarModel.load(avatars)
+        guard generation == asked, step == .name, avatarModel.sessionID == avatars.sessionID else { return }
+        guard avatarModel.available, !avatarModel.failed else {
+            avatarNotice = avatarModel.notice
+            return
+        }
+        storedAvatar = avatarModel.selected
+        avatar = storedAvatar
         avatarOffered = true
     }
 
     private func saveAvatar() {
-        // Un-picking the one that was stored is a removal.
         let chosen = avatar
-        guard avatarOffered, let avatars, chosen != storedAvatar else { return }
-        storedAvatar = chosen
-        avatarSave = Task { _ = try? await avatars.save(chosen) }
+        let previous = storedAvatar
+        guard avatarOffered, chosen != previous else { return }
+        guard let avatars else { avatarNotice = .disabled; return }
+        let asked = generation
+        avatarSave = Task { [weak self] in
+            guard let self, generation == asked else { return }
+            defer { if generation == asked { avatarSave = nil } }
+            // Keep the choice across reconnects. Only an explicit Continue reaches this point.
+            guard self.avatars?.sessionID == avatars.sessionID else { avatarNotice = .readFailed; return }
+            if avatarModel.sessionID != avatars.sessionID {
+                await avatarModel.load(avatars)
+            }
+            guard generation == asked else { return }
+            guard self.avatars?.sessionID == avatars.sessionID, avatarModel.sessionID == avatars.sessionID,
+                  avatarModel.available, !avatarModel.failed else {
+                avatarNotice = avatarModel.notice ?? .readFailed
+                return
+            }
+            if avatarModel.selected == chosen { return }
+            guard avatarModel.selected == previous else {
+                avatarNotice = .currentDiffers
+                return
+            }
+            let saved = await avatarModel.choose(chosen)
+            guard generation == asked, self.avatars?.sessionID == avatars.sessionID else { return }
+            if !saved { avatarNotice = avatarModel.notice ?? .unconfirmed }
+        }
     }
 
     private func clearAvatar() {
@@ -426,9 +527,12 @@ final class LioProfileSetupModel {
         storedAvatar = nil
     }
 
-    private func reset() {
+    private func reset(keeping sessionID: UUID?) {
         generation += 1
         avatarSave?.cancel()
+        // Me can finish loading the incoming session before the setup host starts.
+        if sessionID == nil || avatarModel.sessionID != sessionID { avatarModel.reset() }
+        avatarNotice = nil
         avatarSave = nil
         clearAvatar()
         settled = false

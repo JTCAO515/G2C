@@ -459,7 +459,7 @@ struct LioTripHome: View {
             nowText(language.text("Back to your hotel", "回酒店"),
                     language.text("\(hotel.place.nameEN) · \(hotel.place.nameZH)", hotel.place.nameZH))
             if taxiEntry != nil {
-                primary(language.text("Taxi back", "打车回酒店"), "lio.trip-home.now.taxi") { sheet = .taxi }
+                primary(language.ride("Ride back", "打车回酒店"), "lio.trip-home.now.taxi") { sheet = .taxi }
             }
             secondary(language.text("Show the driver", "给司机看"), "lio.trip-home.now.driver") { sheet = .driver }
         } else {
@@ -693,10 +693,21 @@ struct LioTripHome: View {
                 if let source = LioTripHomeCopy.bookingSource(id: id, language) {
                     Text(source).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    if !task.isDone,
+                       let line = LioTripSourceReview.line(bookingID: id, now: fixedNow ?? .now, language) {
+                        sourceReview(line, key: task.key)
+                    }
                 }
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The source card's past-review words under a sourced row (#2838).
+    private func sourceReview(_ line: String, key: String) -> some View {
+        Text(line).font(.caption.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("lio.trip-home.source-review.\(key)")
     }
 
     /// A sourced business item's check day and its official pages (#1765), each opened in the browser.

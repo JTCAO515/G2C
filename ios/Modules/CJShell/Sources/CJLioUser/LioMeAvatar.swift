@@ -1,3 +1,4 @@
+import CJStrictJSON
 import Foundation
 import Observation
 #if os(iOS)
@@ -75,10 +76,9 @@ enum LioAvatarFailure: Error, Equatable {
     typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
 
     nonisolated static let version = "ME-AVATAR.1"
-    /// Posted after the service kept a pick or a removal. It carries nothing: a listener reads for its own account.
-    nonisolated static let didSave = Notification.Name("LioAvatarClient.didSave")
     static let maximumResponseBytes = 1_024
 
+    let sessionID = UUID()
     let owner: LioProfileSetupClient.Owner
     private let baseURL: URL
     private let isCurrent: @MainActor () -> Bool
@@ -94,19 +94,13 @@ enum LioAvatarFailure: Error, Equatable {
         self.exchange = exchange
     }
 
-    private struct Body: Codable {
-        var version = LioAvatarClient.version
+    private struct Body: Encodable {
+        let version = LioAvatarClient.version
         let avatarID: String?
 
         enum CodingKeys: String, CodingKey { case version, avatarID = "avatar_id" }
 
         init(avatarID: String?) { self.avatarID = avatarID }
-
-        init(from decoder: Decoder) throws {
-            let values = try decoder.container(keyedBy: CodingKeys.self)
-            version = try values.decode(String.self, forKey: .version)
-            avatarID = try values.decode(String?.self, forKey: .avatarID)
-        }
 
         func encode(to encoder: Encoder) throws {
             var out = encoder.container(keyedBy: CodingKeys.self)
@@ -116,17 +110,34 @@ enum LioAvatarFailure: Error, Equatable {
         }
     }
 
-    /// The stored pick, or nil for none. A code this build does not know reads as none.
-    func read() async throws -> LioAvatarPreset? { try await send(nil) }
+    private enum Policy: StrictJSONPolicy {
+        static let failure = LioAvatarFailure.unavailable
+        static let requiresObjectRoot = true
+        static let maximumDepth = 2
+    }
+
+    enum Value: Equatable {
+        case known(LioAvatarPreset?)
+        case unknownCode
+
+        var preset: LioAvatarPreset? {
+            if case .known(let value) = self { return value }
+            return nil
+        }
+    }
+
+    // Older display consumers treat an unfamiliar preset as empty. Verification needs the original distinction.
+    func read() async throws -> LioAvatarPreset? { try await readValue().preset }
+    func readValue() async throws -> Value { try await send(nil) }
 
     @discardableResult
     func save(_ preset: LioAvatarPreset?) async throws -> LioAvatarPreset? {
         let kept = try await send(Body(avatarID: preset?.rawValue))
-        NotificationCenter.default.post(name: Self.didSave, object: nil)
-        return kept
+        guard kept == .known(preset) else { throw LioAvatarFailure.unavailable }
+        return preset
     }
 
-    private func send(_ body: Body?) async throws -> LioAvatarPreset? {
+    private func send(_ body: Body?) async throws -> Value {
         try Task.checkCancellation()
         guard isCurrent(), let token = bearer(), !token.isEmpty else { throw LioAvatarFailure.unavailable }
         let url = baseURL.appending(path: "v4/me/avatar")
@@ -155,10 +166,18 @@ enum LioAvatarFailure: Error, Equatable {
         }
         switch http.statusCode {
         case 200:
-            guard let answer = try? JSONDecoder().decode(Body.self, from: data), answer.version == Self.version else {
+            var reader = StrictJSONReader<Policy>(bytes: Array(data))
+            guard case .object(let fields) = try reader.document(), fields.count == 2,
+                  case .string(Self.version) = fields["version"], let raw = fields["avatar_id"] else {
                 throw LioAvatarFailure.unavailable
             }
-            return answer.avatarID.flatMap(LioAvatarPreset.init(rawValue:))
+            switch raw {
+            case .null: return .known(nil)
+            case .string(let code):
+                guard let preset = LioAvatarPreset(rawValue: code) else { return .unknownCode }
+                return .known(preset)
+            default: throw LioAvatarFailure.unavailable
+            }
         case 404: throw LioAvatarFailure.off
         default: throw LioAvatarFailure.unavailable
         }
@@ -206,57 +225,110 @@ final class LioMeAvatarModel {
     private(set) var available = false
     private(set) var selected: LioAvatarPreset?
     private(set) var busy = false
-    private(set) var failed = false
+    enum Notice: Equatable {
+        case readFailed, unconfirmed, unknownCode, currentMatches, currentDiffers, disabled
 
-    @ObservationIgnored private var client: LioAvatarClient?
-    /// Bumped on every account change, so an answer for the previous account changes nothing.
-    @ObservationIgnored private var generation = 0
-    /// Bumped when a save starts, so a read that was already on its way is dropped.
-    @ObservationIgnored private var saves = 0
-
-    func load(_ client: LioAvatarClient?) async {
-        if client?.owner != self.client?.owner {
-            generation += 1
-            available = false
-            selected = nil
-            busy = false
-            failed = false
-        }
-        self.client = client
-        guard let client, !busy else { return }
-        let asked = generation, savesBefore = saves
-        do {
-            let stored = try await client.read()
-            guard generation == asked, saves == savesBefore, !busy else { return }
-            selected = stored
-            available = true
-        } catch LioAvatarFailure.off {
-            if generation == asked { available = false; selected = nil }
-        } catch {
-            // Offline or a server problem: what was last shown stays.
+        func text(_ language: LioLanguage) -> String {
+            switch self {
+            case .readFailed: language.text("Couldn’t load your avatar.", "暂时无法显示头像。")
+            case .unconfirmed: language.text("Avatar change unconfirmed. Check the current avatar before choosing again.",
+                                             "头像变更结果未确认。请先核对当前头像，再重新选择。")
+            case .unknownCode: language.text("This version can’t display the current avatar.", "当前版本无法显示这个头像。")
+            case .currentMatches: language.text("The current avatar matches your choice.", "当前头像与所选一致。")
+            case .currentDiffers: language.text("The current avatar differs from your choice.", "当前头像与所选不同。")
+            case .disabled: language.text("Avatar changes are unavailable.", "暂时无法更改头像。")
+            }
         }
     }
 
-    /// True when the service kept the change. A failure leaves the previous pick on screen.
+    private(set) var notice: Notice?
+
+    func accessibilityLabel(_ language: LioLanguage) -> String {
+        if let notice, failed { return notice.text(language) }
+        guard let selected else { return language.text("Avatar: none", "头像：未选") }
+        return language.text("Avatar: \(selected.english)", "头像：\(selected.chinese)")
+    }
+
+    var failed: Bool { notice == .unconfirmed || notice == .readFailed || notice == .unknownCode }
+    private(set) var sessionID: UUID?
+    @ObservationIgnored private var client: LioAvatarClient?
+    @ObservationIgnored private var pending: LioAvatarClient.Value?
+    @ObservationIgnored private var generation = 0
+
+    func reset() {
+        generation += 1
+        sessionID = nil
+        client = nil
+        selected = nil
+        notice = nil
+        pending = nil
+        available = false
+        busy = false
+    }
+
+    func load(_ client: LioAvatarClient?) async {
+        guard !Task.isCancelled else { return }
+        guard let client else { reset(); return }
+        if client.owner != self.client?.owner { reset() }
+        if busy && client.sessionID == sessionID { return }
+        // A replacement session for this owner must read again. Retire the old write callback.
+        if busy {
+            busy = false
+            notice = .unconfirmed
+        }
+        self.client = client
+        sessionID = client.sessionID
+        generation += 1
+        let asked = generation
+        do {
+            let value = try await client.readValue()
+            guard generation == asked else { return }
+            selected = value.preset
+            available = true
+            guard case .known = value else {
+                notice = .unknownCode
+                return
+            }
+            notice = pending.map { $0 == value ? .currentMatches : .currentDiffers }
+            pending = nil
+        } catch LioAvatarFailure.off {
+            guard generation == asked else { return }
+            selected = nil
+            available = false
+            notice = pending == nil ? nil : .disabled
+        } catch {
+            guard generation == asked else { return }
+            notice = pending == nil ? .readFailed : .unconfirmed
+        }
+    }
+
+    func checkCurrent() async { await load(client) }
+
+    /// No automatic replay. Only a verified receipt establishes the outcome of this write.
     @discardableResult
     func choose(_ preset: LioAvatarPreset?) async -> Bool {
-        guard let client, available, !busy else { return false }
+        guard let client, available, !busy, pending == nil, !failed else { return false }
+        generation += 1
         let asked = generation
         busy = true
-        saves += 1
-        failed = false
+        pending = .known(preset)
+        notice = nil
+        defer { if generation == asked { busy = false } }
         do {
             let kept = try await client.save(preset)
             guard generation == asked else { return false }
             selected = kept
-            busy = false
+            pending = nil
             return true
-        } catch {
+        } catch LioAvatarFailure.off {
             guard generation == asked else { return false }
-            busy = false
-            failed = !(error is CancellationError)
-            return false
+            selected = nil
+            available = false
+            notice = .disabled
+        } catch {
+            if generation == asked { notice = .unconfirmed }
         }
+        return false
     }
 }
 
@@ -294,14 +366,14 @@ struct LioAvatarImage: View {
     }
 }
 
-/// The presets to pick from, four to a row. Tapping the picked one again is handled by the caller.
+/// The presets to pick from, wrapping at narrow widths. Tapping the picked one again is handled by the caller.
 struct LioAvatarGrid: View {
     let selected: LioAvatarPreset?
     let label: (LioAvatarPreset) -> String
     let pick: (LioAvatarPreset) -> Void
 
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.sm), count: 4),
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: LioTheme.Spacing.sm)],
                   spacing: LioTheme.Spacing.sm) {
             ForEach(LioAvatarPreset.allCases, id: \.self) { preset in
                 let on = preset == selected
@@ -323,6 +395,35 @@ struct LioAvatarGrid: View {
     }
 }
 
+struct LioAvatarStatus: View {
+    let language: LioLanguage
+    let model: LioMeAvatarModel
+    @Environment(\.lioAvatarClient) private var client
+
+    var body: some View {
+        if let client, model.sessionID == client.sessionID, let notice = model.notice {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                Text(notice.text(language))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.avatar.notice")
+                if model.failed {
+                    Button(language.text("Check current avatar", "核对当前头像")) {
+                        Task {
+                            guard client.sessionID == model.sessionID else { return }
+                            await model.checkCurrent()
+                        }
+                    }
+                    .buttonStyle(.borderless)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.avatar.check")
+                }
+            }
+        }
+    }
+}
+
 /// Me's avatar: shows `fallback` until the service answers for this account, then a button that opens the picker.
 struct LioMeAvatarSlot<Fallback: View>: View {
     let language: LioLanguage
@@ -330,9 +431,10 @@ struct LioMeAvatarSlot<Fallback: View>: View {
     var size: CGFloat = 60
     @ViewBuilder let fallback: () -> Fallback
     @State private var picking = false
+    @Environment(\.lioAvatarClient) private var client
 
     var body: some View {
-        if model.available {
+        if let client, model.sessionID == client.sessionID, model.available {
             Button { picking = true } label: {
                 Group {
                     if let preset = model.selected {
@@ -354,12 +456,15 @@ struct LioMeAvatarSlot<Fallback: View>: View {
                 }
                 .contentShape(Circle())
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(model.selected.map { language.text("Avatar: \($0.english)", "头像：\($0.chinese)") }
-                                ?? language.text("Avatar: none", "头像：未选"))
-            .accessibilityHint(language.text("Change your avatar", "更换头像"))
+            .buttonStyle(.borderless)
+            .disabled(model.busy || model.failed)
+            .accessibilityLabel(model.accessibilityLabel(language))
+            .accessibilityHint(model.failed ? "" : language.text("Change your avatar", "更换头像"))
             .accessibilityIdentifier("lio.me.avatar")
-            .sheet(isPresented: $picking) { LioMeAvatarSheet(language: language, model: model) }
+            .sheet(isPresented: $picking) {
+                LioMeAvatarSheet(language: language, model: model, sessionID: client.sessionID)
+            }
+            .onChange(of: client.sessionID) { _, _ in picking = false }
         } else {
             fallback()
         }
@@ -369,32 +474,31 @@ struct LioMeAvatarSlot<Fallback: View>: View {
 private struct LioMeAvatarSheet: View {
     let language: LioLanguage
     let model: LioMeAvatarModel
+    let sessionID: UUID
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: LioTheme.Spacing.md) {
+                    LioAvatarStatus(language: language, model: model)
                     LioAvatarGrid(selected: model.selected, label: { language.text($0.english, $0.chinese) }) { preset in
                         save(preset)
                     }
-                    if model.selected != nil {
+                    .disabled(model.failed)
+                    if model.selected != nil && !model.failed {
                         Button(role: .destructive) { save(nil) } label: {
                             Text(language.text("Remove avatar", "不用头像"))
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }
                         .accessibilityIdentifier("lio.avatar.remove")
                     }
-                    if model.failed {
-                        Text(language.text("Couldn’t save this just now. Try again.", "暂时没能保存，请再试一次。"))
-                            .font(.footnote)
-                            .foregroundStyle(LioTheme.danger)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
                 }
                 .padding(LioTheme.Spacing.lg)
             }
-            .disabled(model.busy)
+            .disabled(model.busy || sessionID != model.sessionID)
+            .opacity(sessionID == model.sessionID ? 1 : 0)
+            .accessibilityHidden(sessionID != model.sessionID)
             .background(LioTheme.paper.ignoresSafeArea())
             .navigationTitle(language.text("Choose an avatar", "选择头像"))
             .navigationBarTitleDisplayMode(.inline)
@@ -409,7 +513,10 @@ private struct LioMeAvatarSheet: View {
     }
 
     private func save(_ preset: LioAvatarPreset?) {
-        Task { if await model.choose(preset) { dismiss() } }
+        Task {
+            guard model.sessionID == sessionID else { return }
+            if await model.choose(preset) { dismiss() }
+        }
     }
 }
 #endif
