@@ -162,10 +162,14 @@ def card(request, state):
     about eating, or an earlier message of the conversation already brought up the same allergens over food."""
     # The host gives the model saved items separately. This card cannot read them or the file's safety
     # entries, so it could leave an allergen out. Only 'given' means items were passed on this turn.
-    # Only a confirmed empty Memory lets a card name the allergens of this conversation as the whole list: items handed to
-    # the model ('given'), kept from it (filtered or 'withheld'), or never read ('not_granted', or a host with no Memory)
-    # may hold another allergen the card cannot see. Where the list cannot be confirmed whole there is no card.
-    if state.memory != 'empty' or state.memory_filtered or any(entry.safety for entry in state.traveler.entries):
+    # Only a Memory confirmed to hold nothing lets a card name the allergens of this conversation as the whole list: items
+    # handed to the model ('given'), kept from it (filtered or 'withheld'), or a host that does not say what Memory is (state
+    # '') may hold another allergen the card cannot see. 'not_granted' counts as nothing only because the host read the RUN's
+    # whole canonical snapshot, which does not depend on consent, and found no item on file (`memory_filtered` is False then);
+    # consent alone proves nothing, a withdrawn account keeps what it saved. Where the list cannot be confirmed whole there
+    # is no card.
+    if (state.memory not in ('empty', 'not_granted') or state.memory_filtered
+            or any(entry.safety for entry in state.traveler.entries)):
         return None
     # Earlier quotes reach the model but are truncated. Do not infer a complete list from them.
     # The same holds for the summary, which is read like a sentence of the conversation: a food of the nine, or anyone

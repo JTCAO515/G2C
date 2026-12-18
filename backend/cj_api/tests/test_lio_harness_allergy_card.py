@@ -351,7 +351,7 @@ class Turn(unittest.TestCase):
         from cj_message import lio_safety
         question = ask('I am allergic to shellfish. What can we order for lunch?')
         cases = (('empty', False, True), ('given', False, False), ('', False, False), ('withheld', False, False),
-                 ('not_granted', False, False), ('empty', True, False), ('given', True, False))
+                 ('not_granted', False, True), ('not_granted', True, False), ('empty', True, False), ('given', True, False))
         with mock.patch.dict(os.environ, {ALLERGY_CARD: '1', lio_safety.NO_GUARANTEE: '1'}):
             for memory, filtered, shown in cases:
                 with self.subTest(memory=memory, filtered=filtered):
@@ -361,6 +361,29 @@ class Turn(unittest.TestCase):
                     self.assertNotIn('no seafood risk', result.reply.text)
                     self.assertEqual(result.reply.cards, (ShowCard('ask', ZH, EN),) if shown else ())
                     self.assertEqual('allergy_card' in result.trace, shown)
+
+    def test_not_granted_counts_as_empty_only_when_no_item_is_on_file(self):
+        # 总控 12-18: a traveler who has not turned Memory on has nothing stored, but the code does not assume it: consent is
+        # a record, a withdrawal erases nothing, and what proves there is nothing is the RUN's canonical snapshot, which does
+        # not depend on consent. `memory_filtered` is that count; with an item on file the state does not make a card.
+        request = ask('I am allergic to shellfish. What can we order for lunch?')
+        with mock.patch.dict(os.environ, {ALLERGY_CARD: '1', NO_GUARANTEE: '1'}):
+            for filtered, shown in ((False, True), (True, False)):
+                result = handle_turn(request, ports(['Order mapo tofu.'], state=TurnState(memory='not_granted', memory_filtered=filtered)))
+                self.assertEqual(bool(result.reply.cards), shown, filtered)
+        # Not granted, and the summary of earlier segments says peanuts: no card, whatever the consent says.
+        said = ask('I am allergic to shellfish. Where can we eat lunch?')
+        for earlier in ('Peanuts put my son in hospital last year.', 'I am allergic to peanuts.', '我儿子对花生过敏'):
+            self.assertIsNone(allergy.card(said, TurnState(memory='not_granted', earlier=earlier)), earlier)
+        # Not granted, and this turn names a serious reaction: no card.
+        for text in ('I am allergic to shellfish. Where can we eat lunch, my throat closed up last time?',
+                     '我对虾蟹过敏，晚饭吃什么，上次进医院了'):
+            self.assertIsNone(allergy.card(ask(text), TurnState(memory='not_granted')), text)
+        # The host does not say what Memory is (state unknown, no Memory worker): no card.
+        self.assertIsNone(allergy.card(said, TurnState(memory='')))
+        self.assertIsNone(allergy.card(said, TurnState()))
+        # With nothing on file and nothing else in the way, the card is made.
+        self.assertEqual(allergy.card(said, TurnState(memory='not_granted')), ShowCard('ask', ZH, EN))
 
     def test_saved_items_the_guard_kept_from_the_model_are_a_state_of_their_own(self):
         # The host says so: more items in the RUN's Memory than the answer models were given.
