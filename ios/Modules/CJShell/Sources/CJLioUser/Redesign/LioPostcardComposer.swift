@@ -126,7 +126,10 @@ struct PostcardForm: View {
                             } else {
                                 Image(systemName: "exclamationmark.triangle")
                             }
-                            Text(key.name(language)).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
+                            Text(key.name(language)).font(.caption)
+                                .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: typeSize.isAccessibilitySize)
                         }
                         .padding(5)
                         .frame(width: width, alignment: .center)
