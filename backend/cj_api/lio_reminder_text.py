@@ -53,35 +53,34 @@ def model_request(record, language, name):
     return request
 
 
-# Row 1f of docs/privacy/outbound-dataflow.md: no full address goes to the model. Supplier text that looks like an
-# address in any spelling (bit.ly/x, x.co, 气象.中国, example·com, 8。8。8。8, a hidden character inside) keeps the
-# template (#3385 review). Stricter than the card's own check on purpose: a false hit only costs the model sentence.
+# Row 1f of docs/privacy/outbound-dataflow.md: no full address goes to the model. Weather alert text is checked by
+# what it may contain, not by what an address looks like (#3385, 总控 12-18): after hidden characters are removed and
+# the text is folded, every safe format below is taken out; any character that is not a letter, a number, a space or
+# ordinary punctuation that is left over (a dot of any kind, a slash, a colon, @, a bracket ...) keeps the template.
+# A safe format is added only with an official alert that uses it.
 _INVISIBLE = re.compile('[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\ufe00-\ufe0f\uffa0'
                         '\U000e0100-\U000e01ef]')
-_BROWSER_DOT = '[.\u3002\uff61\uff0e]'  # what a browser reads as a label dot (after NFKC: . and 。)
-_LOOKALIKE_DOT = '[\u00b7\u30fb\u2022\u2027\u2219\u22c5\u2024\u0701\ua4f8]'
-_ADDRESS = re.compile(
-    r'[\\@]|://'
-    # a slash, unless it only separates two numbers or two Chinese words (8/9级, Ⅳ级/一般, 微克/立方米)
-    r'|(?<![\d\u4e00-\u9fff])/|/(?![\d\u4e00-\u9fff])'
-    # a dot between a word and a letter, joined or spaced on both sides; "Warning. Stay" is a sentence
-    r'|[\w-](?:\s?' + _BROWSER_DOT + r'|\s' + _BROWSER_DOT + r'\s)[^\W\d_]'
-    # a host a browser still parses before a slash (8.8.8/1, 10.1:8080/2, 0x08.0x08.0x08.0x08/1)
-    r'|(?<![0-9a-z_.\u3002:-])[0-9a-z_-]*[.\u3002:][0-9a-z_.\u3002:-]*/|0x[0-9a-f]+/'
-    r'|[a-z0-9]\s?' + _LOOKALIKE_DOT + r'\s?[a-z]'
-    r'|(?<!\d)\d{1,3}(?:' + _BROWSER_DOT + r'\d{1,3}){3}(?!\d)'
-    r'|\[[0-9a-f.]*:[0-9a-f:.]*\]'
-    r'|[點点]\s?[a-z]{2,}|[\[(（【{<]\s?(?:' + _BROWSER_DOT + '|' + _LOOKALIKE_DOT + r'|dot|点|點)\s?[\])）】}>]',
-    re.IGNORECASE)
+_SAFE_FORMATS = re.compile(
+    # The warning level suffix of China's alert system (国家预警信息发布中心), e.g. 中央气象台发布暴雨蓝色预警[Ⅳ级/一般]
+    # (nmc.cn alarm pages); NFKC folds Ⅳ to IV. English renderings read [Level IV/General].
+    r'\[(?:I{1,3}|IV)级/(?:特别严重|严重|较重|一般)\]'
+    r'|\[Level (?:I{1,3}|IV)/[A-Za-z ]{1,30}\]')
+# A degree sign cannot spell a host or a path, and cold and heat alerts nearly always carry one (总控 12-18).
+_ORDINARY = frozenset(' ，、；！？（）《》“”‘’—…-–,;!?()\'"℃°')
+_OTHER_SPELLINGS = re.compile(r'[點点]\s?[a-z]{2,}', re.IGNORECASE)  # example点com; rt._LINK covers "dot com"
 
 
 def _looks_like_address(text):
     if type(text) is not str:
         return True
     text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
-    text = _INVISIBLE.sub('', rt._fold(_INVISIBLE.sub('', text)))
+    # A full-width colon is Chinese punctuation (大风黄色预警：阵风可达8级); folded it would read as ':'.
+    text = _INVISIBLE.sub('', rt._fold(_INVISIBLE.sub('', text).replace('：', '，')))
     text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
-    return bool(rt._LINK.search(text) or _ADDRESS.search(text))
+    if rt._LINK.search(text) or _OTHER_SPELLINGS.search(text):
+        return True
+    rest = _SAFE_FORMATS.sub(' ', text)
+    return any(not (ch in _ORDINARY or ch.isspace() or unicodedata.category(ch)[0] in 'LN') for ch in rest)
 
 
 def card_key(record, language, name):

@@ -589,7 +589,9 @@ ADDRESSES = ['bit.ly/x', 'x.co/y', 'g2c.app/x', '气象.中国', 'example·com',
              '详情见 bit.ly/3abc', 'example\U000e0100.com', 'example\U0001bca0.com', 'example\U0001d173.com',
              '8。8。8。8', '8｡8｡8｡8', '[2001:db8::1]', 'example【点】com', 'example（.）com', 'example點com',
              'weather.invalid/预警', '8.8.8/1', '10.1:8080/2', '0x08.0x08.0x08.0x08/1', '0010.8.8.8/1',
-             'x-.中国/预警', 'x_.中国/预警', {'x': 'https://bit.ly/3abc'}]
+             'x-.中国/预警', 'x_.中国/预警', {'x': 'https://bit.ly/3abc'}, '8%2e8%2e8%2e8/1', '8%2E8%2E8%2E8/预警',
+             '8.8.8%2e8/1', '8%2e8%2e8/1', 'example%2e中国/预警', 'a!.中国/预警', 'a~.中国/预警', 'a+.中国/1',
+             'x\u2010.中国/预警', '详见8.8.8/1', '见x-.中国/预警', 'Ⅳ级8.8.8/1', '12.11/12.12', 'example\u2024com/x']
 
 
 @pytest.mark.parametrize('field', ['headline', 'event_name', 'source'])
@@ -608,16 +610,35 @@ def test_weather_text_that_looks_like_an_address_is_never_queued_or_charged(tmp_
     assert not model.requests and not rows(budget)
 
 
+def test_random_text_with_any_dot_slash_or_colon_outside_the_safe_formats_is_held():
+    # 总控 12-18: weather text may carry a dot, slash, colon, @ or bracket only inside a listed safe format.
+    import random
+    marks = list('./:@[]\\%') + ['。', '．', '｡', '·', '・', '•', '‧', '․', '／', '＼', '：', '＠', '［', '］', '﹒', '٫', '܁']
+    parts = list('abcxyz019') + ['中', '国', '气象', '预警', 'com', 'cn', '8', '级', ' ', '\u200b', '-', '_']
+    pick = random.Random(3385)
+    for _ in range(3000):
+        text = ''.join(pick.choice(parts) for _ in range(pick.randrange(0, 6)))
+        text += pick.choice(marks) + ''.join(pick.choice(parts + marks) for _ in range(pick.randrange(0, 6)))
+        if '：' in text and not any(m in text for m in marks if m != '：'):
+            continue  # a full-width colon alone is Chinese punctuation
+        assert worker._looks_like_address(text), repr(text)
+
+
 @pytest.mark.parametrize('case_id', sorted(c for c in CARDS if c.startswith('weather-')))
 def test_official_weather_wording_still_gets_model_advice(case_id):
     record, language, name = item(CARDS[case_id])
     assert worker.card_key(record, language, name) is not None
-    for headline in ('降雨量可达2.5毫米，阵风8级', '能见度小于0.5公里', 'Gusts up to 8.5 metres per second', 'QWeather',
-                     '阵风8/9级', '北京市气象台发布暴雨蓝色预警[Ⅳ级/一般]', 'PM2.5浓度超过150微克/立方米',
-                     '2026.12.11 08:00 发布', 'Rainstorm warning. Stay indoors', '温度降至-2.5℃'):
+    for headline in ('QWeather', '北京市气象台发布暴雨蓝色预警[Ⅳ级/一般]', '最低气温将降至-5℃', '气温降至零下8°C',
+                     'Yuanshi County Meteorological Observatory issues a blue warning for strong winds [Level IV/General]'):
         assert worker.card_key(dict(record, facts=dict(record['facts'], headline=headline)), language, name) is not None, headline
+    # No official alert in hand uses these formats, so the safe list does not take them yet and the card keeps the
+    # template (总控 12-18 批准改为模板句；无官方实例，按白名单不收).
+    for headline in ('降雨量可达2.5毫米，阵风8级', '能见度小于0.5公里', 'Gusts up to 8.5 metres per second', '阵风8/9级',
+                     'PM2.5浓度超过150微克/立方米', '2026.12.11 08:00 发布', 'Rainstorm warning. Stay indoors',
+                     '温度降至-2.5℃'):
+        assert worker.card_key(dict(record, facts=dict(record['facts'], headline=headline)), language, name) is None, headline
     issuer = dict(record, sources=[dict(record['sources'][0], title='阿坝·藏族羌族自治州气象台')])
-    assert worker.card_key(issuer, language, name) is not None
+    assert worker.card_key(issuer, language, name) is None
 
 
 @pytest.mark.parametrize('reply', [
