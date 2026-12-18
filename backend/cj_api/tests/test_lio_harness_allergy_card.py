@@ -161,6 +161,40 @@ class OnlyAWholeList(unittest.TestCase):
             with self.subTest(said=said):
                 self.assertIsNone(allergy.card(ask(said[-1]), state(*said[:-1])))
 
+    def test_earlier_quotes_may_hold_another_allergen(self):
+        request = ask('I am allergic to shellfish. Where can we eat lunch?')
+        for earlier in ('I am allergic to peanuts.', 'I cannot eat mango.', 'Mango makes my lips swollen.', '吃芒果後我的嘴脣會腫。'):
+            with self.subTest(earlier=earlier):
+                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
+        self.assertIsNotNone(allergy.card(request, TurnState(earlier='I like museums.')))
+
+    def test_complete_non_food_preference_only(self):
+        request = ask('I am allergic to shellfish. Where can we eat lunch?')
+        self.assertIsNotNone(allergy.card(request, state('I like long walks.')))
+        self.assertIsNone(allergy.card(request, state('I like long walks, mango is a problem.')))
+
+    def test_other_reactions_and_ordinary_activities(self):
+        for text in ('我对虾过敏。晚饭吃什么才合适，朋友吃芒果後嘴脣會腫？',
+                     'I am allergic to shellfish. Where can we eat if mango leaves my son with swollen lips?',
+                     'I am allergic to shellfish. Where can we get a rash guard if my son gets a rash after mango?',
+                     'I am allergic to shellfish. Where can we eat if my son needs an EpiPen for mango?'):
+            with self.subTest(text=text):
+                self.assertIsNone(allergy.card(ask(text), state()))
+        for activity in ('buy a rash guard', 'see bee hives'):
+            request = ask('I am allergic to shellfish. Where can we eat lunch and ' + activity + '?')
+            self.assertEqual(allergy.card(request, state()), ShowCard('ask', ZH, EN))
+
+    def test_mixed_script_reactions_block_in_questions_and_earlier_quotes(self):
+        from cj_api.lio_memory_preferences import sensitive
+        for reaction in ('吃芒果会起hives', '吃芒果会起RASHES', '吃芒果后出现rash', '吃芒果会有anaphylaxis',
+                         '我吃芒果需要EpiPen', '吃芒果后我会休克'):
+            with self.subTest(reaction=reaction):
+                self.assertTrue(sensitive(reaction))
+                self.assertIsNone(allergy.card(ask('我对虾过敏。晚饭吃什么，孩子' + reaction + '？'), state()))
+                self.assertIsNone(allergy.card(ask('我对虾过敏，晚饭吃什么？'), TurnState(earlier=reaction)))
+        for item in ('archives', 'trash bins', 'rash guards', 'bee hives'):
+            self.assertIsNotNone(allergy.card(ask('我对虾过敏。晚饭后去哪看' + item + '？'), state()))
+
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile
         held = TurnState(traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))
@@ -224,6 +258,15 @@ class Turn(unittest.TestCase):
                     self.assertNotIn('no seafood risk', result.reply.text)
                     self.assertEqual(result.reply.cards, () if memory == 'given' else (ShowCard('ask', ZH, EN),))
                     self.assertEqual('allergy_card' in result.trace, memory != 'given')
+
+    def test_an_active_profile_can_veto_but_never_supply_an_allergen(self):
+        from cj_api.lio_harness.safety_profile import Profile, Stated
+        question = ask('I am allergic to shellfish. Where can we eat dinner?')
+        for keys, expected in ((('allergy:shellfish',), ShowCard('ask', ZH, EN)),
+                               (('allergy:shellfish', 'allergy:peanut'), None)):
+            with self.subTest(keys=keys):
+                profile = Profile(tuple(Stated(key, 'message') for key in keys))
+                self.assertEqual(allergy.card(question, TurnState(safety_profile=profile)), expected)
 
     def test_off_and_unset_the_reply_is_what_it_was(self):
         off = self.reply('0')

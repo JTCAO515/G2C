@@ -58,14 +58,19 @@ _STRICT = tuple(re.compile(form, re.I) for form in (
     r'^' + _ZH_WHO + r'(?P<list>' + _ZH_LIST + r')(?:严重)?过敏' + _ZH_AFTER,
 ))
 # Words that say something is not to be eaten, the word "allergy" or not. A sentence with one must be a closed form.
-_ALLERGY_WORD = re.compile(r'过敏|乳糖不耐|不耐受|\ballerg|\banaphyla|\bcoeliac|\bceliac|\bintoleran|\breact\w*|\bswell\w*|肿|疹|痒|吐|拉肚子|不舒服|呼吸'
-                           r'|\bhives|\brash|\bitch\w*|\bsick|\bvomit\w*|\bthrow(?:s|ing)? up', re.I)
+# Chinese characters next to an English reaction must not hide it from the card.
+_ALLERGY_WORD = re.compile(
+    r'过敏|過敏|乳糖不耐|不耐受|肿|腫|休克|疹|痒|吐|拉肚子|不舒服|呼吸'
+    r'|(?<![a-z])(?:allerg|anaphyla|coeliac|celiac|intoleran|react\w*|swell\w*|swollen|'
+    r'(?<!(?<![a-z])bee[ -])hives|rash(?![ -]guards?(?![a-z]))|epi-?pens?(?![a-z])|'
+    r'itch\w*|sick|vomit\w*|throw(?:s|ing)? up)', re.I)
 _AND_MORE = re.compile(r"也是|还有|也不能|也不行|也一样|吃不了|不能吃|不能碰|别放|不放|不要|以及"
                        r"|\b(?:no|too|as well|also|either|plus|without|avoid\w*|can[’']?t (?:eat|have)|cannot (?:eat|have))\b", re.I)
 # In a conversation that brings up an allergy, before or after, every other sentence must plainly be about something
-# else: a question, or a thank-you with nothing after it.
+# else: a question, a thank-you or a complete statement about walking or museums.
 # "Mango." or "Yes, eggs." after "anything else?" is one more allergen.
 _ELSEWHERE = re.compile(r"^(?:and\s+)?(?:where|what|which|how|is|are|can we|could we|any|do you|does)\b|^(?:thanks?|thank you)$"
+                        r"|^I (?:like|enjoy|prefer) (?:(?:long |short )?walks|museums)$"
                         r"|^(?:那)?(?:晚饭|午饭|早饭|今晚|中午|去哪|哪|怎么|什么|有什么|有没有|推荐)|^谢谢你?$", re.I)
 _SENTENCE = re.compile(r'[.!?。！？;；\n]+')
 
@@ -105,6 +110,9 @@ def card(request, state):
     # entries, so it could leave an allergen out. Only 'given' means items were passed on this turn.
     if state.memory == 'given' or any(entry.safety for entry in state.traveler.entries):
         return None
+    # Earlier quotes reach the model but are truncated. Do not infer a complete list from them.
+    if _ALLERGY_WORD.search(state.earlier) or _AND_MORE.search(state.earlier):
+        return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     if not any(_ALLERGY_WORD.search(text) for text in said):
         return None
@@ -116,6 +124,10 @@ def card(request, state):
         told |= found
         so_far.append(frozenset(told))
     if not told or not _about_eating(said):
+        return None
+    # An active safety profile may withhold a partial card, never supply words for one.
+    if state.safety_profile is not None and any(
+            key.startswith('allergy:') and key not in told for key in state.safety_profile.keys):
         return None
     for index, keys in enumerate(so_far[:-1]):
         if keys == told and _about_eating(said[:index + 1]):
