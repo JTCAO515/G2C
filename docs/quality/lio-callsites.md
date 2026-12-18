@@ -174,10 +174,13 @@
   - 两种“对”：一是摘出的槽位集合与标注相同；二是只算能过生产第二道关 `supported_preference` 的条目，槽位集合仍与标注相同。第二种才等于“生产会写成候选”。
   - 剔除的题：生产本地规则能直接认出的题不会送到模型，适配器会剔除。
   - 题目在 `memory_extract_cases.v1.json`。主组正例已由 R 线核对（本地规则认不出、能过第二道关）。
+- `pipeline_skeleton`（第 9 行的骨架一半，#2650）：提示词、`skeleton_data`、strict schema、`parse_skeleton` 都从生产导入；与生产请求有三处不同：会话前文用一句旅客原话代替、schema 同时写进系统提示、不含 provider 追加的句子。格式：能过生产 `Skeleton` schema；对：`parse_skeleton` 接受。不查地点是否真实存在。候选可写 `dashscope:off:json_schema`（生产现用的 strict）。40 题在 `pipeline_skeleton_cases.v1.json`。推荐理由措辞那一次调用未覆盖。
+- `translation_text`（第 18 行的文本一项，#2650）：`dashscope-mt:off:text` 按产品的 `translation_options` 调 `qwen-mt-flash`，通用模型候选改用一句翻译指令。格式：输出是目标语言且不是原样回显；对：每组 `must` 至少命中一个选项，数字需匹配完整数值，过敏、用药、求助等题不得命中列举的反义表达 `never`。仅查指定词，不能证明语义正确或流畅；语音、图片、朗读未覆盖。40 题在 `translation_text_cases.v1.json`。
 - `route`：路由接上模型调用后再加。
 - `tool_choice`（`model.tool_turn`，新链路第一步，F-3 #2735）：
   - 输入：生产的新链路 `handle_turn` 在内存端口上跑一轮，取它发给模型的第一个请求（路由、上下文组装都是生产代码），系统提示词再加 provider 在流式工具轮追加的几句（测试核对 provider 源码），工具表是 `lio_harness.tools.TOOLS`，tool_choice auto。不调模型的题（固定回答、程序、旧链路）会被剔除。
   - 判分：第一步只调了该题接受的工具且至少一个，并且调到了该题 `require` 里列的工具（例如推荐地点必须来自 place_search，只查天气不算），或者该题不该调工具时一个都没调，算“对”。格式：每个调用都是表里的工具，参数能过 `tools.parse`；没调用时有正文。另报 `permitted`（调用的工具当前意图允许）、`args_ok`（参数能过）。
+  - #3055 的 `grounded_by_group` 按候选分别算 e、b 两组，每题三次都有效才得分，各组门槛均为 90%。工具名命中仍按原口径报告，计入门槛还需正常结束、工具获准且参数有效。直接回答须正常结束，且首个请求已含全部指定事实卡。流式回答只接收同一分支的片段。无效行列在 `invalid_grounded_rows`，留在分母内。
   - 题目在 `tool_choice_cases.v1.json`，44 道，中英混合，城市为上海、北京、成都、西安或未确认。F-3 改名、加工具时，同一个 PR 里改 `expect`。
 
 ```bash
@@ -194,8 +197,9 @@ python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low 
 - 输出方式是 json_object（默认）或 text。
 
 费用记账的规则：
-- 调用失败、超时、或没有返回 usage 时，按发出前的最坏值记账。
-- 思考 token 多于输出 token 时，按两者之和记。
+- 发送前按整个请求的字节数和输出上限估算，包含独立 schema、工具和翻译参数。超时、模型或回执编号不符、未正常结束、用量缺失或非法时记失败，按最坏值计费。账本和每日计数保留到千万分之一元，文本翻译按产品的逐笔进位规则计价。
+- 每次发送前检查本次和累计上限。供应商回执能计价且超出该次预留时，即使还有余额也要记足回执金额，标为失败并停止后续调用。结果行保留预留额 `reserved_cny` 和计入账本的 `cost_cny`。异常回执可能导致已发请求实际超出上限。
+- 保留原运行器的思考计费口径。思考 token 超过已报输出时补差额，按两者较大值计。
 
 新增调用点的对比，每个候选跑 3 次，报告正确率（3 次全对的比例）、格式失败率、空回答率、p50 和 p95 延迟、费用、题数、运行时间、模型返回的 `model` 和 `system_fingerprint`。
 

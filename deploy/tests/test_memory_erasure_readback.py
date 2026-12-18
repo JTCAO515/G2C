@@ -317,6 +317,20 @@ def test_slot_place_and_sources(raw, expected):
     assert tool._slot(MODEL, raw) == expected
 
 
+def prose(header):
+    return dict(role='user', content=tool.MEMORY_PREFIX + json.dumps(header) + '\nHow to use these.\n- Pace: slow')
+
+
+@pytest.mark.parametrize('header,expected', [
+    (dict(version='MEMORY-RUN-CONSUME@3', sources=[['s1', 1], ['s2', 3]]), (True, 'no_system', {'s1', 's2'})),
+    (dict(version='MEMORY-RUN-CONSUME@3', sources=[]), 'unreadable'),
+    (dict(version='MEMORY-RUN-CONSUME@3', sources=[[1, 1]]), 'unreadable'),
+    (dict(version='MEMORY-RUN-CONSUME@9', sources=[['s1', 1]]), 'unreadable'),
+])
+def test_slot_reads_the_sources_of_a_prose_slot(header, expected):
+    assert tool._slot(MODEL, model_input(prose(header), NOW)) == expected
+
+
 def test_slot_ignores_other_command_kinds():
     assert tool._slot(json.dumps(dict(kind='memory')).encode(), model_input(TRIP, slot('s1'), NOW)) is None
 
@@ -373,3 +387,13 @@ def test_compare_refuses_files_that_are_not_recovery_outputs(tmp_path, capsys):
     assert wrapper().main(['--compare', str(path), str(path)]) == 2
     printed = capsys.readouterr()
     assert 'do-not-echo' not in printed.out + printed.err
+
+
+def test_compare_authority_span_and_completion_separately():
+    label, target = 'a' * 16, 'business/memory-authoritative'
+    planned = {'cj_memory_item_span': 2, 'cj_memory_deletion_record:complete': 1}
+    dry = dict(result='MEMORY_ERASURE_RECOVER_DRYRUN', operations=[dict(label=label, counts={target: planned})])
+    entry = dict(label=label, counts={target: {'cj_memory_item_span': 2}}, actions={target: 'reexecute'})
+    done = dict(result='MEMORY_ERASURE_RECOVER_DONE', operations=[entry])
+    assert wrapper().compare(dry, done)[label][target] == {
+        'cj_memory_item_span': 'equal', 'cj_memory_deletion_record:complete': 'unequal'}

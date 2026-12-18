@@ -1,3 +1,4 @@
+import CJLioUser
 import Foundation
 
 /// #1880: the in-app privacy summary, aligned with the Go2China Privacy Policy 1.0 published on 2026-12-01;
@@ -27,7 +28,7 @@ public enum PrivacySummary {
                       "这是 Go2China 隐私政策的简短摘要，完整政策见 \(policyURL) 。")
     }
 
-    static func paragraphs(_ language: ShellLanguage) -> [Paragraph] {
+    static func paragraphs(_ language: ShellLanguage, lioPaths: LioPrivacyPaths? = nil) -> [Paragraph] {
         [
             Paragraph(id: "process", title: language.text("What we process", "我们处理什么"), text: language.text(
                 "You sign in with an invite code, or with Apple, Google or your email, and your sign-in details stay in this device's keychain. We process what you send to Lio, the trips you save, memories you agree to keep, what you enter in the tools, and usage counts. Location is read only when you use Taxi or Nearby and allow it in the system prompt. For Taxi it goes to DiDi and for Nearby to AMap; it is not stored with your account. What you fill in on your phone, such as the show cards, medical card and back-to-hotel card, stays only on this phone and is not uploaded; when you take a taxi back to your hotel, its name and location are sent as the destination. After you sign in, we ask you to fill in your profile: what to call you and your birth year and month (no day), to address you and check that you are 18 or over. You can also tell us what you'd like Lio's help with and tick needs (vegetarian, halal, allergies, limited mobility, travelling with children or older people, or a line you write); a need is saved only if you tick it. Your profile is kept with your account on our server for you to view, change and delete; for now it is only stored and shown and is not sent to AI models.",
@@ -41,11 +42,29 @@ public enum PrivacySummary {
             Paragraph(id: "keep", title: language.text("How long we keep it", "保存多久"), text: language.text(
                 "Chats, trips and memories are kept until you delete them or close your account. After the beta ends (31 December 2026), we may delete all accounts and their data; before deleting anything we will post a notice in the app and on go2china.space, at least 7 days in advance. Backups roll over after 30 days.",
                 "对话、行程和记忆保存到你删除或注销账号为止。内测期（到 2026 年 12 月 31 日）结束后，我们可能删除全部账号及其数据；删除前会在 App 里和官网 go2china.space 发公告通知，至少提前 7 天。备份按 30 天滚动。")),
-            Paragraph(id: "choices", title: language.text("Your choices", "你的选择"), text: language.text(
-                "You can delete memories and close your account in Me. You can turn off location for Go2China in system Settings. For anything else, email hello@go2china.space.",
-                "你可以在「我的」里删除记忆、注销账号；在系统设置里关闭 Go2China 的定位权限。其他请求请发邮件至 hello@go2china.space。")),
+            Paragraph(id: "choices", title: language.text("Your choices", "你的选择"), text: choices(language, lioPaths: lioPaths)),
             Paragraph(id: "adults", title: language.text("Adults only", "成年人使用"), text: language.text(
                 "Go2China is for adults aged 18 and over.", "Go2China 面向 18 周岁及以上的成年人。")),
         ]
+    }
+
+    private static func choices(_ language: ShellLanguage, lioPaths: LioPrivacyPaths?) -> String {
+        guard let lioPaths else {
+            return language.text(
+                "You can delete memories and close your account in Me. You can turn off location for Go2China in system Settings. For anything else, email hello@go2china.space.",
+                "你可以在「我的」里删除记忆、注销账号；在系统设置里关闭 Go2China 的定位权限。其他请求请发邮件至 hello@go2china.space。")
+        }
+        let lioLanguage: LioLanguage = language == .english ? .english : .chinese
+        var instructions: [String] = []
+        if let path = lioPaths.memoryDeletion(lioLanguage) {
+            instructions.append(language.text("You can delete memories under \(path).", "你可以在\(path)里删除记忆。"))
+        }
+        if let path = lioPaths.accountDeletion(lioLanguage) {
+            instructions.append(language.text("You can close your account under \(path).", "你可以在\(path)里注销账号。"))
+        }
+        instructions.append(language.text(
+            "You can turn off location for Go2China in system Settings. For anything else, email hello@go2china.space.",
+            "在系统设置里可关闭 Go2China 的定位权限。其他请求请发邮件至 hello@go2china.space。"))
+        return instructions.joined(separator: language == .english ? " " : "")
     }
 }

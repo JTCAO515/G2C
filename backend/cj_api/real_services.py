@@ -204,6 +204,8 @@ class ModelInput:
     effort:str|None=None
     # Only the admitted WorkerModel uses RUN-local labels. This marker is never a wire field.
     harness_place_labels:bool=False
+    # #2644: this admitted WorkerModel turn also offers edit_trip. Never a wire field; False leaves the tool list as it is.
+    harness_trip_edit:bool=False
 
 
 def _taxi_destination(data):
@@ -845,6 +847,11 @@ class RealTools:
                 dict(tool, function=dict(tool['function'], description=PLACE_LABEL_DESCRIPTIONS[tool['function']['name']]))
                 if tool['function']['name'] in PLACE_LABEL_DESCRIPTIONS else tool
                 for tool in selected_tools]
+        if native_turn and argument.harness_trip_edit is True:
+            if argument.harness_place_labels is not True:
+                raise BudgetUnknown('trip edits require a native harness turn')
+            from cj_trip.journey_tool import EDIT_TRIP_TOOL
+            selected_tools = [*selected_tools, EDIT_TRIP_TOOL]
         if self.runtime_fragments is not None:
             if exploration or tasks:raise BudgetUnknown('native4 is not a legacy national runtime text slot')
             from runtime_adapter.contract import decode,Invalid
@@ -1274,6 +1281,12 @@ class RealTools:
             from cj_message.lio_prompt import save_wording
             system+=save_wording()  # #3325 (CJ_LIO_SAVE_WORDING): the trip card is not what saves a preference
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
+        if lio_locale is not None and lio_layout:
+            # #2852 (CJ_LIO_MUTED_REMINDERS): reminder kinds this message said are off; none adds nothing.
+            muted=getattr(worker,'lio_muted_reminders',())
+            if muted:
+                from cj_message.lio_muted_reminders import prompt as muted_prompt
+                system+=' '+muted_prompt(muted)
         if (lio_layout or lio_locale is None) and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
             # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
             # the model must not claim anything was remembered, saved or changed. #3082: also the answer to a message

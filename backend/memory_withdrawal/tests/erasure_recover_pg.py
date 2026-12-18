@@ -79,6 +79,7 @@ ACTORS = ('rec-alice', 'rec-bob', 'rec-carol', 'rec-dave', 'rec-erin')
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 KEY_TABLES = ('cj_cleanup_operation', 'cj_cleanup_step', 'cj_cleanup_domain_result', 'cj_cleanup_request',
               'cj_memory_scope', 'cj_memory_item', 'cj_memory_source', 'cj_memory_operation',
+              'cj_memory_item_span', 'cj_memory_deletion_record',
               'cj_memory_erasure_manifest', 'cj_memory_erasure_fence', 'cj_memory_history_origin',
               'cj_memory_history_job', 'cj_memory_history_candidate_action', 'cj_memory_management_action',
               'cj_run_payload_erasure', 'cj_run_record', 'cj_run_step_usage', 'cj_run_metered_operation',
@@ -207,6 +208,21 @@ def build(root, path):
             for slot in kinds:
                 w.items[who, slot] = conn.execute('SELECT item_id,version FROM cj_memory_item WHERE slot=%s',
                                                   (slot,)).fetchone()
+            # #3084: the history item has no positions. Each other selected item has two.
+            # A position on another item in the same scope must survive.
+            positions = [(w.items[who, 'mobility.fact'][0], 0, 0, 4)]
+            if who != alice:
+                selected = w.items[who, 'diet.spicy'][0]
+                positions.extend([(selected, 0, 0, 4), (selected, 1, 5, 16)])
+            for item, ordinal, start, end in positions:
+                inserted = conn.execute("""
+                    INSERT INTO cj_memory_item_span
+                        (scope, item_id, ordinal, conversation_id, generation, sequence,
+                         message_id, input_sha256, "start", "end")
+                    SELECT scope, %s, %s, conversation_id, generation, sequence, message_id, input_sha256, %s, %s
+                    FROM cj_message_receipt WHERE scope=%s AND message_id=%s
+                    """, (item, ordinal, start, end, scope_for(ISSUER, who), 'question-' + who))
+                assert inserted.rowcount == 1
     with psycopg.connect(**w.config) as audit:
         for who in ACTORS:
             copies = sum(audit.execute(f'SELECT count(*) FROM {t} WHERE scope=%s AND {c} IS NOT NULL',
@@ -310,6 +326,9 @@ def scope_state(w, scope):
             proofs_run=q("SELECT count(*) FROM cj_run_payload_erasure WHERE owner_digest=%s AND kind='run'", owner),
             proofs=q('SELECT count(*) FROM cj_run_payload_erasure WHERE owner_digest=%s', owner),
             items=q('SELECT count(*) FROM cj_memory_item WHERE scope=%s', scope),
+            spans=q('SELECT count(*) FROM cj_memory_item_span WHERE scope=%s', scope),
+            deletion_records=q('SELECT count(*) FROM cj_memory_deletion_record WHERE scope=%s', scope),
+            completed=q('SELECT count(completed_at) FROM cj_memory_deletion_record WHERE scope=%s', scope),
             sources=q('SELECT count(*) FROM cj_memory_source WHERE scope=%s', scope),
             operations=q('SELECT count(*) FROM cj_memory_operation WHERE scope=%s', scope),
             manifests=q('SELECT count(*) FROM cj_memory_erasure_manifest WHERE scope=%s', scope),
@@ -437,6 +456,20 @@ def assert_counted(entries, planned):
         assert tables >= 5, (label, tables)
         assert entry['counts']['business/memory-authoritative']['cj_memory_item'] == 1
         assert entry['counts']['business/cleanup-metadata']['step_request_bytes'] == len(ORDER)
+        # comparable() omits zero rows. Require both keys even for a zero-span item.
+        actual = entry['counts']['business/memory-authoritative']
+        expected = planned[label]['business/memory-authoritative']
+        assert actual['cj_memory_item_span'] == expected['cj_memory_item_span']
+        assert actual['cj_memory_deletion_record:complete'] == expected['cj_memory_deletion_record:complete'] == 1
+
+
+def assert_authority_changes(before, now, authority):
+    """Compare the prediction to committed changes, including operations resumed across runs."""
+    assert now['spans'] == 1
+    assert before['spans'] - now['spans'] == authority['cj_memory_item_span']
+    assert before['deletion_records'] == now['deletion_records'] == 1
+    assert before['completed'] == 0
+    assert now['completed'] == authority['cj_memory_deletion_record:complete'] == 1
 
 
 def exercise(root, path):
@@ -678,6 +711,7 @@ def exercise(root, path):
         assert now['fence_actions'] == fence[label]
         assert now['manifests'] == 0 and now['items'] == before['items'] - 1
         authority = count['business/memory-authoritative']
+        assert_authority_changes(before, now, authority)
         assert before['sources'] - now['sources'] == authority['cj_memory_source']
         assert before['operations'] - now['operations'] == authority['cj_memory_operation']
         derived = count['memory-derived']

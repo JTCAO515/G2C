@@ -132,6 +132,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var conversation: LioConversation
     @State private var defaultTripPlan: LioTripPlan?
     @State private var selectedChat: LioChatSession?
+    @State private var blankRecovery: LioBlankRecovery?
     @State private var restoringChat: Bool
     @State private var restoreChatFailure: LioFailureDiagnosis?
     @State private var restoreChatRequest = 0
@@ -139,7 +140,6 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsEmergencySupport = false
     @State private var draft = ""
     @State private var focusesAskedDraft = false
-    @State private var chatDrafts: [Data: String] = [:]
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
     /// #1453: the open day-by-day plan, plans saved on this device, and what the composer gets after the plan closes.
@@ -148,7 +148,10 @@ public struct LioHome<MenuContent: View>: View {
     @State private var planZoomSource: Data?
     @State private var savedPlans: LioSavedPlansModel
     @State private var planFollowUp: String?
-    @State private var menuOpen = false
+    @State private var settingsOpen = false
+    @Environment(\.lioMePages) private var hostPages
+    @State private var meProfile = LioMeProfileModel()
+    @Environment(\.verticalSizeClass) private var verticalSize
     @State private var followsAnswer = true
     @State private var opening = Opening.beforeNext
     @Environment(\.lioChatHomeEnabled) private var redesignChatHome
@@ -205,7 +208,6 @@ public struct LioHome<MenuContent: View>: View {
     @State private var completedBodies: Set<Data> = []
     @State private var seenMemoryTags: Set<LioMemoryWire.Tag> = []
     @State private var savedCelebrations = 0
-    @State private var chatFading = false
     @State private var timing = LioTimingLog()
     private struct Observation: Equatable {
         let active: Bool
@@ -455,8 +457,22 @@ public struct LioHome<MenuContent: View>: View {
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
         let selected = selectedTrip
         let profilePlans = travelProfilePlans
+        let rebuiltPages = LioMePages.rebuilt(hostPages, language: language)
+        let canDeleteMemory = rebuiltPages == nil ? savedMemory != nil : hostPages?.memoryDeletion != nil
+        let privacyPaths = LioPrivacyPaths(
+            rebuilt: rebuiltPages != nil, hasAIConsent: consent != nil,
+            memoryConsentEnabled: LioMemoryConsentFeature.enabledInBuild,
+            canDeleteMemory: canDeleteMemory, canDeleteAccount: hostPages?.deletion != nil)
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
-            chat
+            NavigationStack {
+                chat
+                    .toolbar(.hidden, for: .navigationBar)
+                    .navigationDestination(isPresented: $settingsOpen) {
+                        settings(rebuiltPages: rebuiltPages)
+                            .toolbar(.visible, for: .navigationBar)
+                            .lioNavigationBarBackground()
+                    }
+            }
         } trips: {
             tripsTab(tripCard: tripCard, tripPlan: tripPlan, canObserve: canObserve)
         } tools: {
@@ -472,8 +488,10 @@ public struct LioHome<MenuContent: View>: View {
         } me: {
             LioMeView(language: language,
                       memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
-                      menu: menu)
+                      pages: hostPages)
         }
+        .environment(meProfile)
+        .environment(\.lioMeSession, session)
         .environment(\.lioAskLioDraft, askDraftHandler)
         // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
         // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
@@ -596,7 +614,7 @@ public struct LioHome<MenuContent: View>: View {
             restoreChatFailure = nil
             let expected = chatID
             do {
-                let chat = try await chatLibrary?.restore?()
+                let chat = try await chatLibrary?.restoreForHome()
                 try Task.checkCancellation()
                 if warmRestoration {
                     guard (chat?.id ?? chatLibrary?.currentID) == expected else {
@@ -631,11 +649,18 @@ public struct LioHome<MenuContent: View>: View {
             LioDiagnosticLog.shared.record(error: issue.problem, stage: .localRecord, at: issue.at)
         }
         .onChange(of: tab) { _, selection in
-            if selection != .chat { focusesAskedDraft = false }
+            if selection != .chat {
+                focusesAskedDraft = false
+                settingsOpen = false
+                cancelBlankRecovery()
+            }
             if !focusesAskedDraft { typing = false }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { typing = false }
+            if phase != .active {
+                typing = false
+                cancelBlankRecovery()
+            }
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }
@@ -685,6 +710,15 @@ public struct LioHome<MenuContent: View>: View {
         .task(id: pending?.id) {
             if let pending { await conversation.receive(pending) }
         }
+        .sheet(item: $blankRecovery) { recovery in
+            LioBlankRecoverySheet(recovery: recovery, language: language) { review in
+                try continueChat(recovery, review: review)
+            }
+        }
+        .onChange(of: session?.revision) { _, _ in cancelBlankRecovery() }
+        .onChange(of: chatControlsSuspended) { _, suspended in
+            if suspended { cancelBlankRecovery() }
+        }
         .sheet(item: $profileEdit) { edit in
             LioProfileChangeSheet(entry: edit.entry, language: language,
                                   canSend: canRespond(to: edit.turnID, in: edit.owner)) { text in
@@ -711,6 +745,7 @@ public struct LioHome<MenuContent: View>: View {
             // Each host session (another account, or the same account after returning) brings its own store.
             if savedPlans.storeID != savedPlansStore?.id { savedPlans = LioSavedPlansModel(store: savedPlansStore) }
         }
+        .environment(\.lioPrivacyPaths, privacyPaths)
     }
 
     /// The Trips tab: the trip home when the build has it, else the trip list (also "All trips" from the home).
@@ -920,7 +955,20 @@ public struct LioHome<MenuContent: View>: View {
         if let failure = conversation.timelineFailure {
             readFailureMessage(failure)
         }
-        if conversation.turns.isEmpty && conversation.timelineFailure == nil {
+        if selectedBlank {
+            Text(language.text("This draft has no confirmed conversation. Sending is paused. You can read past chats in Settings.",
+                               "这份草稿没有已确认的对话，暂时无法发送。可在设置里只读查看旧对话。"))
+                .accessibilityIdentifier("lio.chat.unconfirmed-draft")
+            if canRecoverBlank {
+                Button(language.text("Continue an existing chat", "继续已有对话")) {
+                    typing = false
+                    blankRecovery = chatLibrary?.blankRecovery(session: session, bound: boundRuntime, active: chatID,
+                                                              isCurrent: toolsSessionIsCurrent)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("lio.chat.resume")
+            }
+        } else if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
                 if showsRedesignedChatHome {
                     LioChatHomeView(language: language, tripStore: tripHomeStore, plans: selectedTrip?.scope.plans(savedPlans) ?? savedPlans.plans,
@@ -936,7 +984,6 @@ public struct LioHome<MenuContent: View>: View {
                         .id(tripHomeStore?.id)
                 } else {
                     if opening == .beforeNext { openingMessage }
-                    examples.lioHandoffEntrance(.shortcuts)
                 }
             } else if conversation.timelineUnavailable {
                 Text(language.text("Couldn’t show earlier messages. Try again.", "暂时看不到更早的消息，请再试一次。"))
@@ -993,8 +1040,6 @@ public struct LioHome<MenuContent: View>: View {
                         .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
                         .padding(.bottom, 12)
                         .frame(maxWidth: .infinity)
-                        .opacity(chatFading ? 0 : 1)
-                        .allowsHitTesting(!chatFading)
                     }
                     .frame(width: viewport.size.width, height: viewport.size.height)
                     .clipped()
@@ -1048,56 +1093,75 @@ public struct LioHome<MenuContent: View>: View {
         .alert(LioChatReviewConsentCopy.failed(language), isPresented: $chatReviewFailed) {
             Button(language.text("OK", "好")) {}
         }
-        .sheet(isPresented: $menuOpen) {
-            NavigationStack {
-                List {
-                    if isDemo {
-                        Text(language.text("Sample replies only", "仅提供演示回答"))
-                            .lioRow()
-                    }
-                    if let chatLibrary {
-                        Section {
-                            Button {
-                                startNewChat(chatLibrary)
-                            } label: {
-                                Label(language.text("New chat", "新对话"), systemImage: "square.and.pencil")
-                            }
-                            .disabled(!canSwitchChat)
-                            .accessibilityIdentifier("lio.chat.new")
-                            NavigationLink {
-                                LioChatHistoryView(library: chatLibrary, language: language, currentID: chatID,
-                                                   canSwitch: canSwitchChat, select: { switchChat($0) })
-                            } label: {
-                                Label(language.text("Chat history", "历史对话"), systemImage: "clock")
-                            }
-                            .accessibilityIdentifier("lio.chat.history")
+    }
+
+    private var archive: LioChatArchive? {
+        guard !chatControlsSuspended, !conversation.sessionSuspended else { return nil }
+        return chatLibrary?.archive(session: session, bound: boundRuntime, active: chatID) { [router, toolsSessionIsCurrent] in
+            router.tab == .chat && toolsSessionIsCurrent()
+        }
+    }
+
+    private var canRecoverBlank: Bool {
+        guard let chatID, let session, session.available, boundRuntime == session.revision,
+              chatLibrary?.continuity?.isUnsentBlank(chatID) == true else { return false }
+        return canRespondToChat && conversation.turns.isEmpty && tab == .chat
+            && chatLibrary?.continuity?.positionIssue == nil && toolsSessionIsCurrent()
+    }
+
+    private func cancelBlankRecovery() {
+        blankRecovery?.cancel()
+        blankRecovery = nil
+    }
+
+    private func continueChat(_ recovery: LioBlankRecovery, review: LioBlankRecovery.Review) throws {
+        guard blankRecovery === recovery, canRecoverBlank, let position = chatLibrary?.continuity else {
+            throw SessionRefreshFailure.changedConversation
+        }
+        let chat = try recovery.confirm(review, session: session, currentDraft: draft)
+        conversation.suspendForSessionRefresh()
+        selectedChat = chat
+        conversation = LioConversation(service: chat.service)
+        draft = position.draft
+        questionDrafts = [:]
+        profileEdit = nil
+        opening = .hidden
+        tripPath = []
+        memoryNotice = nil
+        followsAnswer = true
+        entering = []
+        completedBodies = []
+        seenMemoryTags = []
+        refreshRequest += 1
+    }
+
+    private var selectedBlank: Bool { chatLibrary?.selectedBlank == true }
+
+    // Push inside Chat so the app-level information sheet can still present from Settings.
+    @ViewBuilder private func settings(rebuiltPages: LioMePages?) -> some View {
+        if let pages = rebuiltPages {
+            LioMeSettingsPage(language: language, pages: pages, isDemo: isDemo, archive: archive)
+        } else {
+            // Keep the legacy privacy and location controls in Me while its redesign is disabled.
+            List {
+                if isDemo { Text(language.text("Sample replies only", "仅提供演示回答")).lioRow() }
+                Section {
+                    if let hostPages {
+                        if hostPages.deletion != nil || hostPages.signOut != nil {
+                            LioMeAccountLink(language: language, pages: hostPages)
                         }
-                        .lioRow()
+                        hostPages.general
+                        hostPages.about
+                    } else {
+                        menu
                     }
                 }
-                .lioPage()
-                .lioNavigationBarBackground()
-                .toolbarColorScheme(colorScheme, for: .navigationBar)
-                .navigationTitle(language.text("Menu", "菜单"))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        RunReadableText(text: language.text("Menu", "菜单"), style: .headline, color: LioTheme.ink)
-                            .fixedSize()
-                            .accessibilityAddTraits(.isHeader)
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button { menuOpen = false } label: {
-                            RunReadableText(text: language.text("Done", "完成"), color: LioTheme.vermilion)
-                                .fixedSize()
-                                .frame(minHeight: 44)
-                        }
-                        .accessibilityLabel(language.text("Done", "完成"))
-                    }
-                }
+                .lioRow()
+                LioChatArchiveLink(archive: archive, language: language)
             }
-            .tint(LioTheme.vermilion)
-            .preferredColorScheme(colorScheme)
+            .lioPage()
+            .navigationTitle(language.text("Settings", "设置"))
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 
@@ -1136,59 +1200,10 @@ public struct LioHome<MenuContent: View>: View {
 
     private var timingLanguage: String { language == .english ? "en" : "zh-Hans" }
 
-    private var canSwitchChat: Bool {
+    private var canRespondToChat: Bool {
         scenePhase == .active && conversation.pending == nil && !memoryBusy && !memoryPending
-            && tripPlan?.busy != true && tripPlan?.pending != true && !chatFading
+            && tripPlan?.busy != true && tripPlan?.pending != true && !settingsOpen
             && !restoringChat && !conversation.sessionSuspended && session?.available != false
-    }
-
-    /// Fades the current conversation out for `chatFadeOut` seconds, switches, then fades the opening in.
-    /// The switch itself and its guard are unchanged; Reduce Motion switches at once.
-    /// While the old chat fades out nothing else can switch, send or be tapped; the switch then re-checks
-    /// its conditions, so a deferred new chat never overrides something that changed meanwhile.
-    private func startNewChat(_ library: LioChatLibrary) {
-        guard canSwitchChat else { return }
-        guard !reduceMotion else {
-            switchChat(library.newChat(), opening: .beforeNext)
-            return
-        }
-        menuOpen = false
-        withAnimation(.easeOut(duration: LioTheme.Motion.chatFadeOut)) { chatFading = true }
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(LioTheme.Motion.chatFadeOut))
-            withAnimation(LioTheme.Motion.change) {
-                chatFading = false
-                if canSwitchChat { switchChat(library.newChat(), opening: .beforeNext) }
-            }
-        }
-    }
-
-    private func switchChat(_ chat: LioChatSession, opening: Opening = .hidden) {
-        guard canSwitchChat else { return }
-        if chat.id != chatID {
-            let nextDraft: String
-            if let continuity = chatLibrary?.continuity {
-                nextDraft = continuity.switchChat(to: chat.id, leaving: chatID, currentDraft: draft)
-            } else {
-                if let chatID { chatDrafts[chatID] = draft }
-                nextDraft = chatDrafts.removeValue(forKey: chat.id) ?? ""
-            }
-            conversation.retireTripSelection()
-            selectedChat = chat
-            conversation = LioConversation(service: chat.service)
-            questionDrafts = [:]
-            profileEdit = nil
-            self.opening = opening
-            draft = nextDraft
-            tripPath = []
-            memoryNotice = nil
-            followsAnswer = true
-            entering = []
-            completedBodies = []
-            seenMemoryTags = []
-            refreshRequest += 1
-        }
-        menuOpen = false
     }
 
     private func earlierMessages(_ scroll: ScrollViewProxy) -> some View {
@@ -1218,8 +1233,6 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var chatMasked: Bool { restoringChat && !warmRestoration }
-    /// The Ask Lio header (2026-12-07): the menu and SOS as two 48pt clear-glass circles at equal distances from the
-    /// screen edges, centred on the transparent Lio head, with the name below it. New chat is in the menu.
     private var floatingControls: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
@@ -1236,9 +1249,9 @@ public struct LioHome<MenuContent: View>: View {
             HStack(spacing: 0) {
                 Button {
                     typing = false
-                    menuOpen = true
+                    settingsOpen = true
                 } label: {
-                    Image(systemName: "line.3.horizontal")
+                    Image(systemName: "gearshape")
                         .font(.system(size: 19, weight: .medium))
                         .foregroundStyle(LioGlassPalette.ink)
                         .frame(width: LioGlassMetrics.headerCircle, height: LioGlassMetrics.headerCircle)
@@ -1246,11 +1259,11 @@ public struct LioHome<MenuContent: View>: View {
                 }
                 .buttonStyle(.plain)
                 .lioFloatingSurface(Circle(), interactive: true, style: .clear)
-                .accessibilityLabel(language.text("Menu", "菜单"))
-                // New chat lives in the menu now; its old header shortcut was disabled while the chat could not switch,
-                // and the smoke checks read that as "ready". The menu stays usable, so it says "busy" instead.
-                .accessibilityValue(canSwitchChat ? "" : language.text("Busy", "处理中"))
-                .accessibilityIdentifier("lio.menu")
+                .accessibilityLabel(language.text("Settings", "设置"))
+                // Settings replaced the old menu, which said "busy" while the chat could not respond. Keep that
+                // value: a pending memory choice or trip update can show only a waiting line, with no spinner.
+                .accessibilityValue(canRespondToChat ? "" : language.text("Busy", "处理中"))
+                .accessibilityIdentifier("lio.chat.settings")
                 .lioHandoffEntrance(.controls)
                 Spacer(minLength: 0)
                 chatRightControls
@@ -1352,41 +1365,6 @@ public struct LioHome<MenuContent: View>: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private var examples: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
-                ForEach(Array(LioDemo.starters(language).enumerated()), id: \.offset) { index, starter in
-                    Button {
-                        setDraft(starter.prefix)
-                        typing = true
-                    } label: {
-                        VStack(spacing: LioTheme.Spacing.xs) {
-                            Image(systemName: starter.symbol)
-                                .font(.title3)
-                                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                                .foregroundStyle(LioTheme.vermilion)
-                                .frame(width: 44, height: 44)
-                                .background(LioTheme.surfaceSunken, in: Circle())
-                                .accessibilityHidden(true)
-                            Text(starter.label)
-                                .font(.caption)
-                                .foregroundStyle(LioTheme.ink)
-                                .fixedSize(horizontal: true, vertical: false)
-                        }
-                        .frame(minWidth: 64, minHeight: 64)
-                        .padding(.horizontal, LioTheme.Spacing.xxs)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(starter.label)
-                    .accessibilityHint(language.text("Adds a starter. Finish your question, then send it.",
-                                                     "填入开头，补充问题后自行发送。"))
-                    .accessibilityIdentifier("lio.example.\(index)")
-                }
-            }
-            .padding(.vertical, LioTheme.Spacing.xxs)
-        }
-    }
-
     private func preparePendingQuestion() {
         guard let question = conversation.pending else { return }
         entering.formUnion([LioEntranceKey(turn: question.id, part: .answer),
@@ -1400,7 +1378,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private func sendQuestion(_ text: String, chipTicket: String? = nil) -> Bool {
-        guard !chatFading, scenePhase == .active, consent.allowsAIProcessing else { return false }
+        guard !selectedBlank, !settingsOpen, scenePhase == .active, consent.allowsAIProcessing else { return false }
         let showedWelcome = opening == .beforeNext && conversation.turns.isEmpty && conversation.hasLoadedTimeline
         guard conversation.send(text, language: language, chipTicket: chipTicket) else { return false }
         followsAnswer = true
@@ -1451,19 +1429,23 @@ public struct LioHome<MenuContent: View>: View {
 
     /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
     private var composer: some View {
+        let owner = conversation
         let placeholder = language.text("Ask Lio…", "问 Lio…")
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let canSend = !empty && conversation.pending == nil && !chatFading && consent.allowsAIProcessing
+        let canSend = !selectedBlank && !empty && conversation.pending == nil && !settingsOpen && consent.allowsAIProcessing
         let arrowColor: Color = colorScheme == .dark ? .black : .white
         let showsJump = !followsAnswer && !conversation.turns.isEmpty
         return HStack(alignment: .bottom, spacing: 0) {
-            TextField(placeholder, text: Binding(get: { draft }, set: { setDraft($0) }),
+            TextField(placeholder, text: Binding(get: { draft }, set: {
+                if conversation === owner { setDraft($0) }
+            }),
                       prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
                 .font(.body)
                 .foregroundStyle(LioTheme.ink)
                 .tint(LioGlassPalette.selected)
-                .lineLimit(1...5)
-                .padding(.vertical, 11)
+                // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
+                .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
+                .padding(.vertical, 8)
                 .frame(minHeight: 44)
                 .padding(.leading, 16)
                 .padding(.trailing, 4)
@@ -1543,7 +1525,7 @@ public struct LioHome<MenuContent: View>: View {
                 Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine).opacity(filled ? 0 : 1)
             }
             .frame(width: 44, height: 44)
-            .contentShape(Circle())
+            .contentShape(Rectangle())
     }
 
     private var keyboardButton: some View {
@@ -1557,7 +1539,7 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .buttonStyle(.plain)
-        .disabled(!consent.allowsAIProcessing || chatFading)
+        .disabled(!consent.allowsAIProcessing || settingsOpen)
         .accessibilityLabel(language.text("Open keyboard", "打开键盘"))
         .accessibilityHint(language.text("To dictate, use the dictation key on your keyboard if available.",
                                          "如键盘上有听写键，轻点即可听写。"))
@@ -1653,7 +1635,7 @@ public struct LioHome<MenuContent: View>: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 4) {
                 Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
-                if turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
+                if !selectedBlank, turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
                     Button {
                         if turn.id == conversation.turns.last?.id { followsAnswer = true }
                         conversation.resend(turn.id)
@@ -1704,13 +1686,13 @@ public struct LioHome<MenuContent: View>: View {
                 let answerText: (String, [LioPlaceSpan], String, Bool, LioEntranceKey) -> LioStreamingText = { source, places, identifier, completes, key in
                     LioStreamingText(source: source, places: places, streaming: turn.status == .answering,
                                      animate: entering.contains(key), language: language,
-                                     presentationActive: !chatFading && !menuOpen && tab == .chat,
+                                     presentationActive: !settingsOpen && tab == .chat,
                                      identifier: identifier,
                                      onFirstVisible: {
-                        guard conversation === owner, !chatFading else { return }
+                        guard conversation === owner, !settingsOpen else { return }
                         timing.mark(.firstText, turn.id)
                     }, onComplete: {
-                        guard completes, conversation === owner, !chatFading else { return }
+                        guard completes, conversation === owner, !settingsOpen else { return }
                         timing.mark(.finished, turn.id)
                         completedBodies.insert(turn.id)
                     }, onLayout: {
@@ -1793,10 +1775,10 @@ public struct LioHome<MenuContent: View>: View {
                 let isLatest = card == latestTripCard
                 let current = isLatest ? tripPlan?.current(in: card) : nil
                 if !fresh || cardBodyReady(turn) {
-                    LioResultEntrance(fresh: fresh, presentationActive: !chatFading && !menuOpen && tab == .chat, onShown: {
+                    LioResultEntrance(fresh: fresh, presentationActive: !settingsOpen && tab == .chat, onShown: {
                         guard conversation === owner else { return }
                         entering.remove(entrance)
-                        if scenePhase == .active, !chatFading, !menuOpen, tab == .chat {
+                        if scenePhase == .active, !settingsOpen, tab == .chat {
                             savedCelebrations += 1
                             if followsAnswer, conversation.turns.last?.id == turn.id { scroll.scrollTo("lio.bottom", anchor: .bottom) }
                         }
@@ -1895,7 +1877,7 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private func canRespond(to turnID: Data, in owner: LioConversation) -> Bool {
-        conversation === owner && conversation.turns.last?.id == turnID && canSwitchChat
+        conversation === owner && conversation.turns.last?.id == turnID && canRespondToChat
     }
 
     /// #1753: a finished answer whose text has fully appeared (failed and empty turns have none).
@@ -2161,7 +2143,7 @@ public struct LioHome<MenuContent: View>: View {
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("lio.failure.problems")
             }
-            if failure == .unfinished, consent.allowsAIProcessing {
+            if !selectedBlank, failure == .unfinished, consent.allowsAIProcessing {
                 Button(language.text("Ask again", "重新问")) {
                     followsAnswer = true
                     conversation.askAgain(turn.id)

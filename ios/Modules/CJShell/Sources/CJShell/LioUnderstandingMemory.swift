@@ -12,14 +12,16 @@ import Observation
                     delete: (String) async -> Bool) async -> LioUnderstandingClearResult {
         var deleted: Set<Data> = []
         for _ in 0..<limit {
-            guard !Task.isCancelled, let ids = await remaining() else { return .stopped(remaining: nil) }
+            guard !Task.isCancelled, let ids = await remaining() else {
+                return deleted.isEmpty ? .stopped(remaining: nil) : .awaitingList
+            }
             guard let next = ids.first else { return .cleared }
             // A confirmed deletion that is listed again is not retried: stop and say so.
             guard !deleted.contains(Data(next.utf8)) else { return .stopped(remaining: ids.count) }
             guard await delete(next) else { return .stopped(remaining: ids.count) }
             deleted.insert(Data(next.utf8))
         }
-        return .stopped(remaining: nil)
+        return deleted.isEmpty ? .stopped(remaining: nil) : .awaitingList
     }
 }
 
@@ -32,6 +34,29 @@ import Observation
     @ObservationIgnored private var surface: TypedMemorySurface?
     /// Pages read in one appearance. More than this and the card says so by leaving the rest to the memory page.
     private static let maximumPages = 20
+    private var stoppedAtPageLimit = false
+    public var interruptedClearAction: Data? {
+        switch host.clearReceipt {
+        case .waiting(let action), .confirmed(let action): action
+        case nil: nil
+        }
+    }
+
+    public var confirmedDeletionAction: Data? {
+        guard let model = host.erasurePresentation else { return nil }
+        if case .confirmed(let action) = host.clearReceipt { return action }
+        guard model.progressIsCurrent, let progress = model.progress, progress.onlineComplete else { return nil }
+        return Data(progress.actionID.utf8)
+    }
+
+    @discardableResult public func settleClear(_ action: Data) -> Bool {
+        guard confirmedDeletionAction == action else { return false }
+        if let pending = interruptedClearAction {
+            guard pending == action else { return false }
+            host.clearReceipt = nil
+        }
+        return true
+    }
 
     public init(host: TypedMemoryContainerHost, language: @escaping @MainActor () -> ShellLanguage) {
         self.host = host
@@ -53,6 +78,8 @@ import Observation
                     source: LioMemoryCopy.summary(recordedAt: value.recorded_at, longTerm: read.item.scope == .longTerm,
                                                   language: language))
             }
+            // The card has stopped reading. No saved item in this prefix does not mean an empty list.
+            if items.isEmpty, stoppedAtPageLimit, host.hasMore { return .failed }
             return .loaded(items, complete: !host.hasMore)
         }
     }
@@ -60,11 +87,14 @@ import Observation
     public func appear() async {
         guard let entered = host.enterSurface() else { return }
         surface = entered
+        stoppedAtPageLimit = false
         await host.loadItems(surface: entered)
         for _ in 1..<Self.maximumPages {
             guard !Task.isCancelled, host.hasMore else { return }
             await host.loadItems(surface: entered, more: true)
         }
+        guard surface == entered, !Task.isCancelled else { return }
+        stoppedAtPageLimit = host.hasMore
     }
 
     public func disappear() {
@@ -79,12 +109,18 @@ import Observation
     }
 
     public func clearAll() async -> LioUnderstandingClearResult {
+        // An empty reread cannot settle the previous POST, including a lost final receipt.
+        if let interruptedClearAction, !settleClear(interruptedClearAction) { return .stopped(remaining: nil) }
+        var deletionStarted = false
         let result = await LioUnderstandingClearLoop.run(remaining: { [self] in
             await savedIDs()
         }, delete: { [self] id in
-            await deleteOne(id)
+            deletionStarted = true
+            return await deleteOne(id)
         })
         disappear()
+        // The first list read stopped before the deletion callback. A missing action ID alone cannot prove this.
+        if !deletionStarted, case .stopped(nil) = result { return .awaitingList }
         return result
     }
 
@@ -125,30 +161,39 @@ import Observation
         guard host.erasurePresentation === model,
               !model.originals.contains(where: { Data($0.itemID.utf8) == Data(id.utf8) }),
               let work = model.prepareSubmission(acknowledged: true) else { return false }
+        // Keep only the opaque action identity until this deletion's online cleanup is confirmed.
+        let action = model.original.map { Data($0.actionID.utf8) }
+        host.clearReceipt = action.map(TypedMemoryContainerHost.ClearReceipt.waiting)
         await model.perform(work)
-        guard host.erasurePresentation === model, model.knownStopped else { return false }
-        let complete = await Self.waitForOnlineCleanup(model, host: host)
+        guard let action, host.erasurePresentation === model, model.knownStopped else { return false }
+        let complete = await Self.waitForOnlineCleanup(model, host: host, action: action)
         // Cancelled: the card is gone and another page may hold the host now. This device's records for the
         // stopped deletion stay until the traveller opens it under the memory page's deletion records.
-        guard !Task.isCancelled, host.erasurePresentation === model else { return false }
+        guard !Task.isCancelled, host.erasurePresentation === model,
+              model.original.map({ Data($0.actionID.utf8) }) == action else { return false }
+        if complete, !settleClear(action) { return false }
         host.clearErasedLocalContent()
         return complete
     }
 
     private static func waitForOnlineCleanup(_ model: MemoryErasurePresentation,
-                                             host: TypedMemoryContainerHost) async -> Bool {
+                                             host: TypedMemoryContainerHost, action: Data) async -> Bool {
+        // The presentation object can be reused for a different deletion while a query is suspended.
+        func current() -> Bool {
+            host.erasurePresentation === model && model.original.map({ Data($0.actionID.utf8) }) == action
+        }
         for _ in 0..<15 {
-            guard host.erasurePresentation === model else { return false }
+            guard current() else { return false }
             if model.progressIsCurrent, let progress = model.progress {
                 if progress.onlineComplete { return true }
                 if progress.phase == .blocked || progress.phase == .failed { return false }
             }
             do { try await Task.sleep(for: .seconds(3)) } catch { return false }
-            guard let query = model.prepareQuery() else { return false }
+            guard current(), let query = model.prepareQuery() else { return false }
             await model.perform(query)
             guard case .known = model.state else { return false }
         }
-        return model.progressIsCurrent && model.progress?.onlineComplete == true
+        return current() && model.progressIsCurrent && model.progress?.onlineComplete == true
     }
 
     private static func saved(_ read: TypedMemoryRead) -> Bool {
