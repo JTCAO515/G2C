@@ -406,3 +406,12 @@ Traveloka正常About及页脚实读，自述旅行平台，页脚TRAVELOKA SERVI
 ## 2026-12-07 全国出行事实卡的来源（Lab ①，#2435）
 
 `knowledge/travel/` 的出行卡来源 hostname 单独登记在 [knowledge/travel/README.md](../travel/README.md) 的“已批准的来源 hostname”一节，这里不重复列出；它们只限该目录的出行卡。
+
+## 2026-12-18 外卡消费手续费（#2740）
+
+批准方式：[JT 2026-12-17 在 #2740 确认](https://github.com/JTCAO515/G2C/issues/2740#issuecomment-7795552298)，仅限支付限额和手续费，可用支付机构自家现行规则页。下列两个精确页面只登记在 `visitor.py` 的 `SOURCE_PAGES`，只给 `visitor.mainland.mobile-pay-foreign-card` 一条使用，与原中国政府网指南一起。`SOURCE_HOSTS` 不变，其他条目、页面、整站及子域均不在范围内。[逐页核对与 12 月 24 日换版核对](reviews/payment/2026-12-18.md)。
+
+| 机构 | 精确页面 | 语言 | 用途 |
+|---|---|---|---|
+| 财付通 | https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html | 中文 | 仅用于 `visitor.mainland.mobile-pay-foreign-card` 一条，微信支付国际卡单笔手续费、门槛与减免。不扩整站、其他页面或子域 |
+| 财付通 | https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html | 中文 | 仅用于 `visitor.mainland.mobile-pay-foreign-card` 一条，微信支付用户服务协议附录二的适用对象、限额提示、收费方与收银台。不扩整站、其他页面或子域 |

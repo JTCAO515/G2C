@@ -191,6 +191,9 @@ def lookup(arguments, *, today, locale):
         chosen = [card]
     else:
         chosen = list(by_topic[topic])
+        if topic == 'payment':
+            # A replay must not quote a later fee review or count it towards MAX_CARDS.
+            chosen = [card for card in chosen if card.verified_on <= today]
         if passport and topic in ENTRY_TOPICS | {'entry.country': None}:
             chosen = [card for card in chosen if passport[1] in card.countries]
             if not chosen and topic in ENTRY_TOPICS:
