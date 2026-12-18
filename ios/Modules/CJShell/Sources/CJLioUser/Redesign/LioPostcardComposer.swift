@@ -60,7 +60,7 @@ struct PostcardForm: View {
                     .accessibilityIdentifier("lio.invite.preview")
             }
             Text(language.text("Stamp", "邮票")).font(.headline)
-            stampRow(width: typeSize.isAccessibilitySize ? 168 : 112)
+            stampRow(width: typeSize.isAccessibilitySize ? 240 : 112)
             Picker(language.text("Message", "文字模板"), selection: draft.message) {
                 ForEach(PostcardMessage.allCases, id: \.self) { message in
                     Text(message.lines(language).0).tag(message)
