@@ -264,6 +264,14 @@ class DriverCard:
 
 
 @dataclass(frozen=True)
+class StepsCard:
+    """How to get there, in numbered steps (cards.KINDS['steps']). Every name is copied by code from a route lookup."""
+    steps: tuple
+    destination_zh: str | None = None
+    kind: str = 'steps'
+
+
+@dataclass(frozen=True)
 class ShowCard:
     """A card the traveler shows to someone in China (#2655). `zh` is what the other person reads; `gloss` tells the
     traveler, in their language, what the card is for; `original` is the traveler's own message, word for word. Nothing

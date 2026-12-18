@@ -210,6 +210,9 @@ LIO_SWITCHES=frozenset({
     # #2735 F3: the new chain's model may call lookup_fact, ask_user and make_show_card (no external request, no cost).
     # Registered only; absent = off.
     'CJ_LIO_HARNESS_F3_TOOLS',
+    # #2836 box 4: the new chain's model may call transit_route (AMap city transit, budgeted as a route lookup). Registered
+    # only; absent = off. Turning it on waits for AMap's written answer on showing transit line details (#2739).
+    'CJ_LIO_HARNESS_TRANSIT_STEPS',
     # #2666 (R-1b): the Lio extraction skips private turns and publishes only what the label guard records
     # (cj_api.lio_memory_v3; worker reads it; only 'off'/'on', anything else is off and one audit line). Registered only:
     # absent stays off. Once it has been on, turning it off is reported first (ADR-0015).

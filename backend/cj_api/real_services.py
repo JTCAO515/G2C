@@ -229,6 +229,17 @@ def canonical_tool(name,raw,*,city=None):
         from .currency_tools import conversion_query
         try:return 'currency.1',canonical(conversion_query(value))
         except ValueError:raise ProviderUnknown('currency arguments unavailable')from None
+    if name=='transit_route':
+        # #2836: two observed points and the server-confirmed city's name; nothing the model wrote goes out.
+        if city is None or type(value)is not dict or value.keys()!={'origin','destination'}:
+            raise ProviderUnknown('transit argument fields invalid')
+        query=dict(version='TRANSIT-query.1',city=city.name)
+        for end in ('origin','destination'):
+            point=value[end]
+            if type(point)is not dict or point.keys()!={'provider_id','coordinate'}or any(type(v)is not str for v in point.values()):
+                raise ProviderUnknown('transit endpoint invalid')
+            query[end]=point
+        return 'transit.1',canonical(query)
     if name=='lookup_fact':
         # #2735: the new chain's fact-card lookup; a local read of the reviewed catalogue, no city grant, no AMap.
         if type(value)is not dict or not {'topic','locale'}<=value.keys()<={'topic','locale','passport_country','city','place_name'}:
@@ -550,6 +561,7 @@ class RealTools:
             'tool.lio_city.1':Registration('tool',self._city_input),
             'tool.lio_place_check.1':Registration('tool',self._place_check_input),
             'tool.currency.1':Registration('tool',self._currency_input),
+            'tool.transit.1':Registration('tool',self._transit_input),
             **pipeline,
             'memory.lio_extract.1':Registration('memory',self._lio_memory_input),
             **{'tool.'+name:Registration('tool',lambda argument,name=name:self._tool_input(name,argument)) for name in {NATIVE_REGISTRATION[n] for n in self.names}},
@@ -1061,6 +1073,69 @@ class RealTools:
             return invoke
         def complete(attempt,unit,output):
             return Receipt(attempt,'visitor-local:'+metadata['response_sha256'],unit,1,output)
+        return InvocationInput(original,None,bind,complete)
+
+    def _transit_input(self,argument):
+        """#2836 box 4: `tool.transit.1`, one AMap city transit lookup, budgeted as a route. Only line, stop and exit names
+        leave this method; the provider's answer is hashed and dropped."""
+        from dataclasses import asdict
+        from cj_place import transit_steps
+        from cj_place.gaode import Config
+        from cj_place.https_transport import ProviderCredentials,route_candidate_stream,ROUTE_REQUEST_SENT
+        from cj_place.models import Coordinate,Endpoint
+        from cj_place.rich_routes import CityRoute,prepare
+        from cj_usage.metered_exit import GuardedWireWrite,UNLOCKED_WIRE_START
+        raw_query,request_ref,*rest=argument
+        city=rest[0] if rest else None
+        value=json.loads(raw_query)
+        if city is None or type(value)is not dict or value.get('version')!='TRANSIT-query.1'or value.get('city')!=city.name:
+            raise ProviderUnknown('transit destination differs from original resolution')
+        try:
+            ends={end:Endpoint(value[end]['provider_id'],Coordinate(value[end]['coordinate']),'poi_center')for end in('origin','destination')}
+            query=CityRoute(ends['origin'],ends['destination'],'transit',city.name)
+        except(KeyError,TypeError,ValueError):raise ProviderUnknown('transit endpoints unavailable')from None
+        original=canonical(dict(name='transit_route',query=value,request_ref=request_ref,synthetic_only=True))
+        metadata={}
+        def bind(operation,guard):
+            def checked():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                self._require_national(operation.binding.scope)
+                return valid
+            def invoke():
+                if checked()is not True:raise BudgetUnknown('original transit authority unavailable')
+                budget=self.services.model.authorization
+                budget.begin(operation.command.attempt_id,'route',original);budget.check_date()
+                config=Config('https://restapi.amap.com',8192,65536,20,60)
+                request=prepare(config,query,request_ref,datetime.now(timezone.utc))
+                events=route_candidate_stream(config,request,ProviderCredentials(self.services.amap_key,budget.deadline),
+                                              before_send=checked,defer_write=GuardedWireWrite)
+                yield UNLOCKED_WIRE_START
+                try:
+                    for event in events:
+                        if isinstance(event,GuardedWireWrite):
+                            yield event
+                            continue
+                        if event is ROUTE_REQUEST_SENT:
+                            yield ''
+                            continue
+                        if event.state!='received':raise BudgetUnknown('original transit transport outcome unknown')
+                        if checked()is not True:raise BudgetUnknown('original transit authority changed')
+                        body=event.response.body
+                        try:found=transit_steps.rides(request,body)if event.response.http_status==200 else None
+                        except ValueError:found=None
+                        raw=canonical(dict(rides=[asdict(ride)for ride in found or ()],
+                                           retrieved_at=event.response.received_at.isoformat()))
+                        metadata.update(endpoint=config.origin+request.path,response_sha256=hashlib.sha256(raw).hexdigest(),
+                                        raw_response_sha256=hashlib.sha256(body).hexdigest(),
+                                        result_status='ok'if found else'no_named_route')
+                        budget.finish(operation.command.attempt_id,dict(metadata))
+                        if self.tool_evidence is not None:self.tool_evidence.record(operation,'transit_route',raw,metadata)
+                        yield raw.decode('utf8')
+                finally:events.close()
+            return invoke
+        def complete(attempt,unit,output):
+            return Receipt(attempt,'transit:'+metadata['response_sha256'],unit,1,output)
         return InvocationInput(original,None,bind,complete)
 
     def _lookup_fact_input(self,argument):

@@ -131,8 +131,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             trace['trip_edit'] = trip_edit.outcome(trace['calls'])
             draft = replace(draft, text=settled, finish='stop')
         if draft.show:
-            made = draft.show
-        elif made:
+            # A retry may remake one kind and not another: the latest of each kind stands.
+            kinds = {card.kind for card in draft.show}
+            made = (*(card for card in made if card.kind not in kinds), *draft.show)
+        if made:
             draft = replace(draft, show=made)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
@@ -144,7 +146,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
                 show = (*show, *draft.show)
-            elif made and text.strip():
+            elif any(card.kind == 'driver' for card in made) and text.strip():
                 text = text.rstrip() + '\n\n' + NO_DRIVER_CARD['zh' if request.locale == 'zh' else 'en']
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
