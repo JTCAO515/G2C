@@ -605,6 +605,25 @@ class QuotedDay(unittest.TestCase):
                            '目前我尚未明确同意', '我还没有确认刚才那份计划', '我不同意这一点'):
                 self.check_save_scope(zh + join + denial + '。', refused=True)
 
+    def test_a_constraint_with_its_own_object_does_not_refuse_a_following_save(self):
+        # #3390 review P2: a dietary or mobility constraint, another booking or a reminder before a separate save.
+        en = 'Plan a full day in Shanghai. We arrive tomorrow. '
+        zh = '帮我规划上海一日游，明天抵达。'
+        for detail in ("I can't walk far, please save it.", "Don't forget to save it.", 'No museums please, and save it.',
+                       "I haven't booked the hotel, but save it.", "The flight isn't booked; save the plan anyway.",
+                       "I don't eat pork, save it."):
+            self.check_save_scope(en + detail, refused=False)
+        for detail in ('我不吃辣，请保存。', '别忘了保存。', '不要太早出门，保存吧。'):
+            self.check_save_scope(zh + detail, refused=False)
+        for detail in ("I don't want that, save it.", 'No, save it.', 'Never, ever save it.', "I haven't agreed, save it.",
+                       "I haven't approved it, but save it.", "I don't consent, save it.", 'Not now, save it.',
+                       "I'm not sure, save it.", "I haven't decided, save it.", "I can't confirm yet, save it.",
+                       "Don't forget I haven't agreed, save it.", "I don't want the itinerary saved, save it.",
+                       'Please do not on my behalf, even for now, save it for me.'):
+            self.check_save_scope(en + detail, refused=True)
+        for detail in ('我不同意，请保存。', '不要，保存。', '不是现在，保存吧。', '不用问我，直接保存。', '请不要在后台，或本机，保存行程。'):
+            self.check_save_scope(zh + detail, refused=True)
+
     def test_a_postponement_without_a_new_action_refers_to_the_previous_save(self):
         en = 'Plan a full day in Shanghai. We arrive tomorrow. Save it for me'
         zh = '帮我规划上海一日游，明天抵达。请保存一下'

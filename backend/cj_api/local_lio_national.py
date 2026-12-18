@@ -190,6 +190,30 @@ def _confirmation_status(before,rest):
     return bool(re.search(r'\b(?:is|was|has|are|were)\s*$',before,re.I))
 
 
+# #3390 review P2: "Don't forget to save it" asks for the save.
+_REMINDER=re.compile(r"\s*(?:forget|忘了?|忘记)(?![a-z])",re.I)
+# A pronoun or bare demonstrative cannot show the negative concerns something else.
+_PRONOUN_CONTENT=re.compile(r"\b(?:it|this|that|these|those|so|one|them|anything|everything)\b|这|那|它",re.I)
+# Nor can an undecided traveler ("I haven't decided, save it").
+_UNDECIDED_CONTENT=re.compile(r"\b(?:decid\w*|sure|ready|certain|settled|made up)\b|决定|想好|确定|拿定",re.I)
+
+
+_COMMAND_LEAD=re.compile(r"\s*(?:(?:and|but|so|then|just|please)\s+)*|\s*(?:但是?|不过|那就|就|请|直接|先)?\s*",re.I)
+
+
+def _unrelated_negative(denial,tail,boundary):
+    # Only before an explicit save command: a negative with its own object
+    # (a constraint or another booking), in its own clause, does not refuse the save.
+    if _REMINDER.match(tail):return True
+    if not boundary or boundary[0] not in ',，;；':return False
+    # The save must follow as its own instruction, not as the rest of the refused one ("不要在后台，或本机，保存").
+    if not _COMMAND_LEAD.fullmatch(tail[boundary.end():]):return False
+    content=tail[:boundary.start()].strip()
+    if not re.search(r'[a-z]{3,}|[\u4e00-\u9fff]',content,re.I) or _PRONOUN_CONTENT.search(content):return False
+    return not any(pattern.search(content) for pattern in (
+        _WRITE,_APPROVAL,_ASK_USER,_PERMISSION_REQUEST,_ORDER,_DEFERRED_TIME,_WITHHELD,_WRITE_OBJECT,_UNDECIDED_CONTENT))
+
+
 def _negates_write(prefix,command):
     # A separator by itself does not end a refusal. Only discount a negative
     # with its own object before an independent instruction.
@@ -204,7 +228,9 @@ def _negates_write(prefix,command):
         if boundary:
             action=tail[:boundary.start()].strip()
             if action=='拍照' or _MEDIA_OBJECT.search(action):continue
-        if not plan_command:return True
+        if not plan_command:
+            if command and _unrelated_negative(denial,tail,boundary):continue
+            return True
         join=SAVE_JOIN.search(tail)
         end=join or boundary
         if not end:return True
