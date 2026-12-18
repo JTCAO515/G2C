@@ -594,6 +594,14 @@
       "sha256": "c4922d6caa03643f1c1af049ef5ae43ac834ff3c3e24a53e3eaa98d974ab0a9a",
       "down": "backend/migrations/down/0074_lio_muted_reminder_kinds.down.sql",
       "down_sha256": "d9c4c342f387e5adf78970c31ebacadae54b7269e506caadc46916b806ffad72"
+    },
+    {
+      "version": 75,
+      "name": "traveler_avatar",
+      "file": "backend/migrations/0075_traveler_avatar.sql",
+      "sha256": "5fb04258514f1ef65837ef767b9e78afcc2a08377d039cd558162bd710bdb257",
+      "down": "backend/migrations/down/0075_traveler_avatar.down.sql",
+      "down_sha256": "c348dd31504c5b4db1de025f50cdd28109039549a1747ac519d8f20fc058b7eb"
     }
   ]
 }
