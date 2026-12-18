@@ -1281,6 +1281,12 @@ class RealTools:
             from cj_message.lio_prompt import save_wording
             system+=save_wording()  # #3325 (CJ_LIO_SAVE_WORDING): the trip card is not what saves a preference
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
+        if lio_locale is not None and lio_layout:
+            # #2852 (CJ_LIO_MUTED_REMINDERS): reminder kinds this message said are off; none adds nothing.
+            muted=getattr(worker,'lio_muted_reminders',())
+            if muted:
+                from cj_message.lio_muted_reminders import prompt as muted_prompt
+                system+=' '+muted_prompt(muted)
         if (lio_layout or lio_locale is None) and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
             # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
             # the model must not claim anything was remembered, saved or changed. #3082: also the answer to a message

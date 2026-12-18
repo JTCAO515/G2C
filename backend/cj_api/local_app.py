@@ -727,6 +727,9 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             # Build 101: the account's setup profile, registered only while CJ_ME_PROFILE is on.
             from .me_profile import register_me_profile_routes
             register_me_profile_routes(app, lio_boundary, database)
+            # #3378: the preset avatar, registered only while CJ_ME_AVATAR is on.
+            from .me_profile import register_me_avatar_routes
+            register_me_avatar_routes(app, lio_boundary, database)
             if memory_cards is not None:
                 from .lio_memory_consent import register_lio_memory_consent_routes
                 from .lio_memory_routes import register_lio_memory_routes

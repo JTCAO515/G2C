@@ -2078,6 +2078,17 @@ class ProductPairTest(unittest.TestCase):
                 main(base + extra)
             self.assertIn(missing, str(refused.exception))
 
+    def test_judge_subcommand_still_needs_approval_and_a_cost_cap(self):
+        with tempfile.TemporaryDirectory() as folder:
+            answers = Path(folder) / 'answers'
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'none', '--out', str(answers)])
+            base = ['judge', str(answers), '--judge', 'openai', '--out', str(Path(folder) / 'judged')]
+            for extra in ([], ['--max-cny', '1'], ['--live-approval', 'test']):
+                with self.subTest(extra=extra), self.assertRaises(SystemExit) as refused:
+                    main(base + extra)
+                self.assertIn('--live-approval 和 --max-cny', str(refused.exception))
+            self.assertFalse((Path(folder) / 'judged' / 'results.jsonl').exists())
+
     def test_planned_turns_missing_on_both_sides_and_partial_failure(self):
         from eval.multiturn.compare import pair
         with tempfile.TemporaryDirectory() as folder:
