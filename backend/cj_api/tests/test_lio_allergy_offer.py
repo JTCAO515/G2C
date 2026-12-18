@@ -145,7 +145,7 @@ class NegationsInTheSameMessage(unittest.TestCase):
 
 
 class ReviewCases(unittest.TestCase):
-    """Every sentence the two reviews of #3442 gave, simplified and traditional, with the foods ticked afterwards."""
+    """Every sentence the three reviews of #3442 gave, simplified and traditional, with the foods ticked afterwards."""
     CASES = (
         ('我对花生过敏不能吃', (), ('peanut',)),
         ('我对花生过敏所以不能吃花生', (), ('peanut',)),
@@ -194,6 +194,23 @@ class ReviewCases(unittest.TestCase):
         ('I am allergic to eggs', ('I am allergic to peanuts.', 'Sorry I was wrong about the hotel.'), ('peanut', 'egg')),
         ("I don't have a peanut allergy", (), None),
         ('Are peanuts ok? I am allergic to eggs', ('I am allergic to peanuts.',), ('peanut', 'egg')),
+        ("I'm anxious over my peanut allergy", (), ('peanut',)),
+        ('I always worry over my peanut allergy when traveling', (), ('peanut',)),
+        ("I'm worried over the peanut allergy", (), ('peanut',)),
+        ("The doctor cleared me to travel even though I'm allergic to peanuts", (), ('peanut',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are no problem'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are no problem now'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'Peanuts are actually not a problem'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', 'peanuts are not a problem for me any more'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生不碍事'), ('egg',)),
+        ('我对鸡蛋过敏', ('我对花生过敏', '花生对我不影响了'), ('egg',)),
+        ('我對雞蛋過敏', ('我對花生過敏', '花生不礙事'), ('egg',)),
+        ('我對雞蛋過敏', ('我對花生過敏', '花生不影響'), ('egg',)),
+        ('I am allergic to eggs', ('I am allergic to peanuts.', "Sorry, I meant sesame not peanuts. I'm allergic to sesame"), ('egg', 'sesame')),
+        ("Spicy food doesn't bother me, but I'm allergic to peanuts", (), ('peanut',)),
+        ('我做过脱敏治疗，但对花生还是过敏', (), ('peanut',)),
+        ('My doctor cleared me for travel but I am allergic to peanuts', (), ('peanut',)),
+        ('我对花生过敏可以吃什么', (), ('peanut',)),
     )
 
     def test_each_case(self):
