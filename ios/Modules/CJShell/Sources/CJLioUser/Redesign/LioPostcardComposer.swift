@@ -6,24 +6,13 @@ import UIKit
 
 struct LioPostcardComposer: View {
     let language: LioLanguage
-    let stamps: [PostcardStamp: CGImage]
+    @State private var art = PostcardStampArt()
     @State private var session = PostcardSession()
     @State private var qr: CGImage?
 
-    #if os(iOS)
-    init(language: LioLanguage) {
-        self.language = language
-        var images = [PostcardStamp: CGImage]()
-        for key in PostcardStamp.allCases {
-            images[key] = UIImage(named: "Postcard-" + key.rawValue, in: .module, compatibleWith: nil)?.cgImage
-        }
-        stamps = images
-    }
-    #endif
-
     var body: some View {
         ScrollView {
-            PostcardForm(language: language, stamps: stamps, session: $session, qr: qr)
+            PostcardForm(language: language, art: art, session: $session, qr: qr)
                 .padding(16)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -34,7 +23,7 @@ struct LioPostcardComposer: View {
         .onChange(of: language, initial: true) {
             qr = PostcardDestination.current.qr()
             let draft = session.draft
-            session.update(draft, language: language, art: stamps[draft.stamp], qr: qr)
+            session.update(draft, language: language, art: art.image(for: draft.stamp), qr: qr)
         }
         .sheet(item: $session.sheet) { item in
             LioShareSheet(LioSharedImage(item.image)) { _, failed in
@@ -47,7 +36,7 @@ struct LioPostcardComposer: View {
 
 struct PostcardForm: View {
     let language: LioLanguage
-    let stamps: [PostcardStamp: CGImage]
+    let art: PostcardStampArt
     @Binding var session: PostcardSession
     let qr: CGImage?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -56,7 +45,7 @@ struct PostcardForm: View {
 
     var draft: Binding<PostcardDraft> {
         Binding(get: { session.draft }, set: { next in
-            session.update(next, language: language, art: stamps[next.stamp], qr: qr)
+            session.update(next, language: language, art: art.image(for: next.stamp), qr: qr)
         })
     }
 
@@ -71,7 +60,7 @@ struct PostcardForm: View {
                     .accessibilityIdentifier("lio.invite.preview")
             }
             Text(language.text("Stamp", "邮票")).font(.headline)
-            stampGrid(typeSize.isAccessibilitySize ? 2 : 4)
+            stampRow(width: typeSize.isAccessibilitySize ? 168 : 112)
             Picker(language.text("Message", "文字模板"), selection: draft.message) {
                 ForEach(PostcardMessage.allCases, id: \.self) { message in
                     Text(message.lines(language).0).tag(message)
@@ -121,35 +110,39 @@ struct PostcardForm: View {
         .autocorrectionDisabled()
     }
 
-    private func stampGrid(_ count: Int) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: count), spacing: 8) {
-            ForEach(PostcardStamp.allCases, id: \.self) { key in
-                let selected = key == session.draft.stamp
-                Button {
-                    focused = nil
-                    draft.stamp.wrappedValue = key
-                } label: {
-                    VStack(spacing: 6) {
-                        if let image = stamps[key] {
-                            Image(decorative: image, scale: 1).resizable().scaledToFit()
-                        } else {
-                            Image(systemName: "exclamationmark.triangle")
+    /// Lio and every Metro city, side by side. Swipe along the row; each stamp is made when it first shows.
+    private func stampRow(width: CGFloat) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(spacing: 8) {
+                ForEach(PostcardStamp.allCases) { key in
+                    let selected = key == session.draft.stamp
+                    Button {
+                        focused = nil
+                        draft.stamp.wrappedValue = key
+                    } label: {
+                        VStack(spacing: 6) {
+                            if let image = art.image(for: key) {
+                                Image(decorative: image, scale: 1).resizable().scaledToFit()
+                            } else {
+                                Image(systemName: "exclamationmark.triangle")
+                            }
+                            Text(key.name(language)).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
                         }
-                        Text(key.name(language)).font(.caption).minimumScaleFactor(0.90)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(5)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(.quaternary, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    .overlay {
-                        if selected {
-                            RoundedRectangle(cornerRadius: LioTheme.Radius.small).strokeBorder(.tint, lineWidth: 2)
+                        .padding(5)
+                        .frame(width: width, alignment: .center)
+                        .frame(minHeight: 44)
+                        .background(.quaternary, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                        .overlay {
+                            if selected {
+                                RoundedRectangle(cornerRadius: LioTheme.Radius.small).strokeBorder(.tint, lineWidth: 2)
+                            }
                         }
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(key.name(language))
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .accessibilityIdentifier("lio.invite.stamp." + key.id)
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityIdentifier("lio.invite.stamp." + key.rawValue)
             }
         }
     }

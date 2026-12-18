@@ -89,4 +89,29 @@ import Vision
         session.finish(.cancel)
         #expect(session.problem == nil && session.canShare)
     }
+
+    @Test func everyMetroCityAndLioHasAStamp() {
+        #expect(PostcardStamp.allCases.count == LioMetroCity.allCases.count + 1)
+        #expect(Set(PostcardStamp.allCases.map(\.id)).count == PostcardStamp.allCases.count)
+        #expect(PostcardStamp.allCases.first == .lio)
+        for stamp in PostcardStamp.allCases where stamp != .lio {
+            #expect(stamp.city != nil, "\(stamp.id)")
+            #expect(!stamp.name(.english).isEmpty && !stamp.label(.english).isEmpty)
+        }
+        #expect(PostcardStamp.beijing.name(.english) == "Beijing")
+        #expect(PostcardStamp.beijing.label(.english) == "北京")
+        #expect(PostcardStamp.lio.label(.english) == "醒狮")
+    }
+
+    @Test func stampFrameIsPerforatedAndFixedSize() throws {
+        let frame = LioPostcardStampFrame(art: solid(), title: "Xi'an", subtitle: "西安")
+        let image = try #require(LioShareRenderer.render(frame, pixels: LioPostcardStampFrame.size, colorScheme: .light))
+        #expect(image.width == 320 && image.height == 208)
+        let data = try #require(image.dataProvider?.data)
+        let bytes = try #require(CFDataGetBytePtr(data))
+        func alpha(_ x: Int, _ y: Int) -> UInt8 { bytes[y * image.bytesPerRow + x * (image.bitsPerPixel / 8) + 3] }
+        #expect(alpha(8, 0) == 0, "a perforation hole at the top edge")
+        #expect(alpha(160, 104) == 255)
+    }
 }
+
