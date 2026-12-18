@@ -36,11 +36,21 @@ public struct LioSharedImage: Identifiable {
 
 public struct LioShareSheet: UIViewControllerRepresentable {
     private let item: LioSharedImage
+    private let onFinish: ((_ completed: Bool, _ failed: Bool) -> Void)?
 
-    public init(_ item: LioSharedImage) { self.item = item }
+    public init(_ item: LioSharedImage, onFinish: ((_ completed: Bool, _ failed: Bool) -> Void)? = nil) {
+        self.item = item
+        self.onFinish = onFinish
+    }
 
     public func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: [item.image], applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: [item.image], applicationActivities: nil)
+        if let onFinish {
+            controller.completionWithItemsHandler = { _, completed, _, error in
+                onFinish(completed, error != nil)
+            }
+        }
+        return controller
     }
 
     public func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}

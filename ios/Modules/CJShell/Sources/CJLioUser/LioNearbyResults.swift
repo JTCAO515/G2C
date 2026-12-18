@@ -48,7 +48,7 @@ struct LioNearbyPlace: Identifiable, Equatable {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .taxi: language.text("Taxi here", "打车去这里")
+            case .taxi: language.ride("Ride here", "打车去这里")
             case .directions: language.text("Directions", "导航")
             case .showAddress: language.text("Show the address", "出示中文地址")
             case .askLio: language.text("Ask Lio", "问 Lio")

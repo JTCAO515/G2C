@@ -116,10 +116,38 @@ private enum ReadWindowFailure: Error { case unavailable }
                     // The installed ordinary Home must already be usable. This
                     // diagnostic never launches, signs in, or changes its data.
                     let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-                    let menu = app.buttons["lio.menu"]
-                    guard app.state == .runningForeground, composer.exists, composer.isHittable,
-                          menu.exists, menu.isEnabled, menu.isHittable,
-                          (menu.value as? String ?? "").isEmpty else { throw CommandJSON.failure }
+                    guard app.state == .runningForeground, composer.exists, composer.isEnabled, composer.isHittable else {
+                        throw CommandJSON.failure
+                    }
+                    let settings = app.buttons["lio.chat.settings"]
+                    if settings.exists {
+                        let blocked = ["lio.progress", "lio.chat.recovery", "lio.chat.unconfirmed-draft",
+                                       "lio.session.progress", "lio.session.notice", "lio.position.notice",
+                                       "lio.unsent.message", "lio.read.failure", "lio.read.retry", "lio.failure",
+                                       "lio.reply.unavailable", "lio.consent.ai-off", "lio.memory.waiting"]
+                        let hasBlocker = blocked.contains { app.descendants(matching: .any)[$0].firstMatch.exists }
+                        let send = app.buttons["lio.send"]
+                        let keyboard = app.buttons["lio.voice"]
+                        let answers = app.descendants(matching: .any).matching(identifier: "lio.answer")
+                        let incomplete = answers.allElementsBoundByIndex.contains {
+                            !["Reply complete", "回复已完成"].contains($0.value as? String ?? "")
+                        }
+                        let composerText = (composer.value as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                        let empty = ["", "Ask Lio…", "问 Lio…"].contains(composerText)
+                        let inputReady = send.exists ? send.isEnabled && send.isHittable
+                            : empty && keyboard.exists && keyboard.isEnabled && keyboard.isHittable
+                        // Settings carries the old menu's busy value (memory and trip waits included).
+                        guard settings.isEnabled, settings.isHittable, (settings.value as? String ?? "").isEmpty,
+                              inputReady, !hasBlocker, !incomplete,
+                              !app.progressIndicators.firstMatch.exists, !app.activityIndicators.firstMatch.exists else {
+                            throw CommandJSON.failure
+                        }
+                    } else {
+                        // Earlier pinned builds still expose the menu's busy value.
+                        let menu = app.buttons["lio.menu"]
+                        guard menu.exists, menu.isEnabled, menu.isHittable,
+                              (menu.value as? String ?? "").isEmpty else { throw CommandJSON.failure }
+                    }
                     if scopedRead { try requireReadWindow() }
                     else { try requireActionWindow() }
                     try app.performAccessibilityAudit(for: .all)

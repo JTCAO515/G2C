@@ -101,6 +101,7 @@ def exercise(root, path):
         now, before, count = base.scope_state(w, scope), states_before[label], planned[label]
         assert now['manifests'] == 0 and now['items'] == before['items'] - 1
         authority = count['business/memory-authoritative']
+        base.assert_authority_changes(before, now, authority)
         assert before['sources'] - now['sources'] == authority['cj_memory_source']
         assert before['operations'] - now['operations'] == authority['cj_memory_operation']
         derived = count['memory-derived']

@@ -48,6 +48,7 @@ SECOND_ANSWER = 'Spend the second day in one district and eat where the queues a
 AFTER_LOOKUP = 'Set up a payment app before you land; cards work in fewer places.'
 ALL_TOOLS = [tool['function']['name'] for tool in NATIONAL_TOOLS]
 CUT_OFF = object()
+NO_RECEIPT = object()   # #2655: cut off and no usage on the wire, so the attempt cannot settle
 LISTED_SUBJECT = object()   # replaced by the case's own subject
 LISTED = {SWITCH: '1', SUBJECTS: LISTED_SUBJECT}
 
@@ -68,7 +69,7 @@ class Lines(logging.Handler):
             self.masks.append(message)   # the R mask's own lines and the state's, read by the masked cases
 
 
-TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'masked', 'cross',
+TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'reask', 'reask-unsettled', 'masked', 'cross',
         'budget', 'erased')
 SUBJECT = 'm4-synthetic-harness-'   # + tag: one account per case
 
@@ -93,6 +94,11 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         ('program', LISTED, 'Who are you?', [], 'new'),
         # The supplier's output is cut off: the RUN ends unknown as the worker decides, and the old chain is not asked.
         ('cut-off', LISTED, QUESTION, [CUT_OFF], 'new'),
+        # #2655, CJ_LIO_EMPTY_REASK on: the cut-off call settles its receipt, is asked once more and the RUN completes with
+        # the second answer.
+        ('reask', {**LISTED, 'CJ_LIO_EMPTY_REASK': '1'}, QUESTION, [CUT_OFF, ANSWER], 'new'),
+        # The same switch, but the cut-off call has no usage receipt: nothing settles, the RUN ends unknown after one send.
+        ('reask-unsettled', {**LISTED, 'CJ_LIO_EMPTY_REASK': '1'}, QUESTION, [NO_RECEIPT], 'new'),
         # The Memory mask on: answered by the new chain all the same (it no longer goes back), then a second message.
         ('masked', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
         # A first conversation, then a new one: the first conversation's turn is in the second one's input.
@@ -137,12 +143,15 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
             turn = pending.pop(0)
             yield _M4_REQUEST_SENT
             observation['http_status'] = 200
-            called = turn is not CUT_OFF and not isinstance(turn, str)
+            cut = turn is CUT_OFF or turn is NO_RECEIPT
+            called = not cut and not isinstance(turn, str)
             value = dict(id=mid + '-' + str(len(packets)), model=M4_MODEL,
-                         choices=[dict(index=0, delta={'tool_calls': turn} if called else {'content': 'Start in' if turn is CUT_OFF else turn},
-                                       finish_reason='length' if turn is CUT_OFF else 'tool_calls' if called else 'stop')],
+                         choices=[dict(index=0, delta={'tool_calls': turn} if called else {'content': 'Start in' if cut else turn},
+                                       finish_reason='length' if cut else 'tool_calls' if called else 'stop')],
                          usage=dict(prompt_tokens=100, completion_tokens=20, total_tokens=120,
                                     prompt_tokens_details=dict(cached_tokens=64)))
+            if turn is NO_RECEIPT:
+                del value['usage']
             yield ('data: ' + json.dumps(value, ensure_ascii=False) + '\n\ndata: [DONE]\n\n').encode('utf-8')
 
         def process():
@@ -155,8 +164,9 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         audit.lines.clear()
         outcome, = process()
         assert pending == [], (tag, 'canned turns left', len(pending))
-        if tag == 'cut-off':
+        if tag in ('cut-off', 'reask-unsettled'):
             # One model call, by the new chain; its journal row stays an unknown attempt; nothing was answered twice.
+            # With the reask switch on, an attempt without a receipt is not asked again either (#2655).
             assert outcome.status == 'unknown' and len(packets) == 1, (tag, outcome.status, len(packets))
             assert packets[0]['messages'][0]['content'].startswith(prompt.SYSTEM_PROMPT)
             assert [(row['kind'], row['state']) for row in budget.inspect()] == [('model', 'INTENT')]
@@ -195,7 +205,11 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         roles = [m['role'] for m in packets[0]['messages']]
         assert roles == ['system', 'user', 'user'] and packets[0]['messages'][1]['content'] == text
         assert packets[0]['messages'][2]['content'].startswith('[This turn — ')
-        if tag in ('answered', 'masked', 'cross', 'budget', 'erased'):
+        if tag == 'reask':
+            assert message['answer'] == ANSWER and len(packets) == 2
+            # Both attempts settled: the first one's receipt is written before it is asked again (#2655).
+            assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED'), ('model', 'RECEIVED')]
+        elif tag in ('answered', 'masked', 'cross', 'budget', 'erased'):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
             assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']

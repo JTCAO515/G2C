@@ -27,6 +27,8 @@ public final class LioTimelineHTTP {
     private let connectivity: LioConnectivity?
     private let firstChatRecovery: MessageRecovery?
     private var firstChatInFlight = false
+    // Includes the credential wait before submitFirst can stage its journal entry.
+    private var preparingFirstSends = 0
     /// First messages the server turned away as busy in this process: the only ones that may be sent again without a lookup.
     private var busyTurnedAway: Set<Data> = []
     private var defaultCalendarConversationID: String?
@@ -120,6 +122,8 @@ public final class LioTimelineHTTP {
         if original.startsNewChat, firstChatRecovery == nil {
             throw MessageHTTPFailure.productionActivationUnavailable
         }
+        if original.startsNewChat { preparingFirstSends += 1 }
+        defer { if original.startsNewChat { preparingFirstSends -= 1 } }
         observe(.send)
         let token = try await bearer()
         if connectivity?.offline == true { return .notSent }
@@ -132,8 +136,20 @@ public final class LioTimelineHTTP {
     /// The first accepted original and its verified receipt are stored by
     /// account in the existing encrypted action journal.
     public func savedChats() throws -> [SavedChat] {
+        try savedChats(requiringSettledFirstSends: false)
+    }
+
+    /// A read-only check for leaving a legacy blank. The position may predate a journal write.
+    /// Never reconcile a missing receipt or change what read-only history can display.
+    public func savedChats(requiringSettledFirstSends: Bool) throws -> [SavedChat] {
         guard let firstChatRecovery else { throw MessageHTTPFailure.productionActivationUnavailable }
-        let chats = try recordedFirstActions(in: firstChatRecovery).compactMap { entry -> SavedChat? in
+        let records = try recordedFirstActions(in: firstChatRecovery)
+        if requiringSettledFirstSends {
+            guard preparingFirstSends == 0, !firstChatInFlight, records.allSatisfy({
+                $0.record.phase == .accepted || $0.record.phase == .notAccepted
+            }) else { throw RecoveryError.queryOnly }
+        }
+        let chats = try records.compactMap { entry -> SavedChat? in
             guard entry.record.phase == .accepted else { return nil }
             guard let receipt = entry.record.receipt else { throw RecoveryError.receiptMismatch }
             return SavedChat(id: try entry.original.confirm(receipt), title: entry.title)

@@ -3,7 +3,7 @@ which tools this intent may use, and what a failed call tells the model (#2655: 
 import json
 
 from .data import Draft, ModelRequest, ToolResult
-from .intents import TOOL_NAMES
+from .intents import EDIT_TRIP, TOOL_NAMES
 from .switch import tool_enabled
 from .tools import F3_NAMES, OPTIONAL_NAMES
 from .ports import ToolFailed
@@ -45,7 +45,9 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     # An optional tool is a tool of the list only while its switch is on; off, the answers are what they always were.
     optional = OPTIONAL_NAMES + F3_NAMES
     listed = tuple(name for name in route.intent.tools if name not in optional or tool_enabled(name))
-    if call.name not in TOOL_NAMES and not (call.name in optional and tool_enabled(call.name)):
+    # edit_trip is a tool only of the route that carries it (#2644); on every other turn it is a name there is no tool for.
+    offered = call.name == EDIT_TRIP and call.name in route.intent.tools
+    if call.name not in TOOL_NAMES and not offered and not (call.name in optional and tool_enabled(call.name)):
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(listed) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS

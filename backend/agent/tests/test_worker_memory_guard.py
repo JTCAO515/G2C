@@ -118,6 +118,16 @@ def test_on_reaction_descriptions_do_not_reach_the_answer_or_the_used_label():
     assert used == [dict(item_ids=['mem-0', 'mem-1'], total=2)]
 
 
+def test_traditional_allergy_is_filtered_from_memory_and_used_label():
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+    texts = ('我對芒果過敏', '我喜歡博物館', '我想看bee hives', '我看bee hives，吃芒果会起hives')
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=Run(texts))
+    assert memory_texts(inputs) == [texts[1], texts[2]]
+    assert used == [dict(item_ids=['mem-1', 'mem-2'], total=2)]
+    assert not turn_may_be_stored(texts[0])
+    assert not turn_may_be_stored(texts[3])
+
+
 def test_mixed_script_and_plural_reactions_are_filtered_before_the_model_and_extraction():
     from cj_api.lio_memory_v3 import turn_may_be_stored
 
