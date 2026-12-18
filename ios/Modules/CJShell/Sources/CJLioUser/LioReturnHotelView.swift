@@ -150,7 +150,7 @@ struct LioReturnHotelView: View {
                 Button {
                     sheet = .taxi
                 } label: {
-                    Label(language.text("Take a taxi back", "打车回酒店"), systemImage: "car.fill")
+                    Label(language.ride("Take a ride back", "打车回酒店"), systemImage: "car.fill")
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .accessibilityIdentifier("lio.return-hotel.taxi")
@@ -205,7 +205,7 @@ struct LioReturnHotelView: View {
 
     private var emptyState: some View {
         let title = language.text("Where are you staying?", "你住在哪家酒店？")
-        let message = language.text("Set your hotel once. Then one tap gets a taxi back or shows the driver where to go.",
+        let message = language.ride("Set your hotel once. Then one tap gets a ride back or shows the driver where to go.",
                                     "设置一次，之后一键打车回酒店，或把地址给司机看。")
         let tip = language.text("You can also tap “Set as my hotel” on a hotel search result.",
                                 "也可以在酒店搜索结果里点「设为我的酒店」。")

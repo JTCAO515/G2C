@@ -27,15 +27,27 @@ struct LioArrivalInviteEntry: View {
     let language: LioLanguage
     /// The rebuilt Me's invite page labels the row itself, English over Chinese.
     var title: (en: String, zh: String)?
+    /// Off by default (G2C_RD_POSTCARD_ENABLED): the old card stays until the postcard is switched on.
+    var postcard = LioRedesignFlags.current[.postcard]
 
     var body: some View {
         NavigationLink {
-            LioArrivalInviteComposer(language: language)
+            if postcard {
+                LioPostcardComposer(language: language)
+            } else {
+                LioArrivalInviteComposer(language: language)
+            }
         } label: {
             // #2683: the same icon well as the other Me rows.
             HStack(spacing: 12) {
                 LioMeRowIcon("envelope")
-                if let title {
+                if postcard {
+                    if title != nil {
+                        LioMeBilingual(language, "Make a postcard", "制作明信片")
+                    } else {
+                        Text(language.text("Make a postcard", "制作明信片")).lioTypeface(.body)
+                    }
+                } else if let title {
                     LioMeBilingual(language, title.en, title.zh)
                 } else {
                     Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)

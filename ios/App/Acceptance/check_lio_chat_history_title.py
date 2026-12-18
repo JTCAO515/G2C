@@ -47,7 +47,7 @@ def main():
     settings.write_text(settings.read_text().replace(str(app_source), str(generated))
                         .replace('space.go2china.foundation.local', 'space.go2china.history.title.acceptance'))
     sources = [test_path, app_source, ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioHome.swift',
-               ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioChatHistoryView.swift', *fixtures]
+               ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioChatArchiveView.swift', *fixtures]
     (output / 'source.json').write_text(json.dumps({
         'head': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
         'dirty': bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True)),
@@ -68,7 +68,7 @@ def main():
         result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
     summary = json.loads(subprocess.check_output(['xcrun', 'xcresulttool', 'get', 'test-results', 'summary', '--path', str(output / 'history-title.xcresult')]))
     (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    expected = len(args.case) if args.case else 4
+    expected = len(args.case) if args.case else 5
     if summary['passedTests'] + summary['failedTests'] != expected or summary['skippedTests'] != 0:
         raise RuntimeError('Actual native method count mismatch; do not treat as PASS')
     print(json.dumps({'native_exit': result.returncode, 'passed': summary['passedTests'], 'failed': summary['failedTests'], 'skipped': summary['skippedTests']}))

@@ -92,7 +92,7 @@ import XCTest
             field.tap(); field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: malformed.count))
             field.typeText(chinese ? "CJ_Tester@01" : "G2C@01")
             app.buttons["demo.invite.continue"].tap()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8), "signed in at once, no consent page")
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 8), "signed in at once, no consent page")
             try audit(app)
             app.terminate()
         }
@@ -185,7 +185,7 @@ import XCTest
             XCTAssertFalse(app.buttons["demo.invite.continue"].isEnabled)
             code.tap(); code.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
             app.buttons["demo.invite.continue"].tap()
-            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8), "signed in at once, no consent page")
+            XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 8), "signed in at once, no consent page")
             openInformation(app, chinese: chinese)
             let consent = app.staticTexts["demo.invite.consent"]
             XCTAssertTrue(consent.waitForExistence(timeout: 5))
@@ -219,17 +219,17 @@ import XCTest
             XCTAssertTrue(app.frame.contains(done.frame))
             XCTAssertGreaterThanOrEqual(done.frame.height, 44)
             done.tap()
-            // Closing the information page returns to the Me tab's row (#1452).
+            // Closing the information page returns to the Settings row.
             _ = informationRow(app)
             app.terminate()
         }
     }
 
-    /// #1452: the information page moved from the chat menu to the Me tab's settings and account rows.
     private func openInformation(_ app: XCUIApplication, chinese: Bool) {
-        let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
-        XCTAssertTrue(me.waitForExistence(timeout: 12))
-        me.tap()
+        let settings = app.buttons["lio.chat.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 12))
+        settings.tap()
+        XCTAssertTrue(app.navigationBars[chinese ? "设置" : "Settings"].waitForExistence(timeout: 8))
         informationRow(app).tap()
     }
 

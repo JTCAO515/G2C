@@ -48,6 +48,7 @@ public struct LioMeProfileSource: Sendable {
     let load: @MainActor @Sendable () async throws -> LioMeProfile
     /// Saves the change from what the page showed to what it should show, and returns the profile as the service kept it.
     let save: @MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile
+    var readMemoryUpdate: (@MainActor @Sendable () async throws -> Date?)?
     /// Saves several changes made together on the edit page; nil where the source cannot, and then `save` is used.
     var edit: (@MainActor @Sendable (_ shown: LioMeProfile, _ wanted: LioMeProfile) async throws -> LioMeProfile)?
 
@@ -104,6 +105,8 @@ public enum LioUnderstandingMemoryState: Equatable, Sendable {
 
 public enum LioUnderstandingClearResult: Equatable, Sendable {
     case cleared
+    /// No deletion started or all submitted deletions were confirmed. The list still needs a complete read.
+    case awaitingList
     /// Deleting stopped before the end; `remaining` memories were not confirmed as deleted (nil: the count is unknown).
     case stopped(remaining: Int?)
 }
@@ -112,6 +115,11 @@ public enum LioUnderstandingClearResult: Equatable, Sendable {
 /// reading and deleting go through the same checks as the memory page.
 @MainActor public protocol LioUnderstandingMemoryControlling: AnyObject {
     var state: LioUnderstandingMemoryState { get }
+    /// Opaque identities for correlating the original deletion with a later read of its receipt.
+    var interruptedClearAction: Data? { get }
+    var confirmedDeletionAction: Data? { get }
+    /// Retire only the interrupted action whose current online receipt matches the card.
+    func settleClear(_ action: Data) -> Bool
     /// Reads the saved memories. Called when the card comes on screen.
     func appear() async
     /// Gives up the read. Called when the card leaves the screen or another memory page takes over.
@@ -120,6 +128,12 @@ public enum LioUnderstandingClearResult: Equatable, Sendable {
     func prepareDeletion(of id: String) async -> Bool
     /// Deletes every saved memory, one by one through the existing deletion, stopping at the first unconfirmed one.
     func clearAll() async -> LioUnderstandingClearResult
+}
+
+public extension LioUnderstandingMemoryControlling {
+    var interruptedClearAction: Data? { nil }
+    var confirmedDeletionAction: Data? { nil }
+    func settleClear(_ action: Data) -> Bool { interruptedClearAction == nil && confirmedDeletionAction == action }
 }
 
 /// The words for the fixed profile codes. A code this build does not know is not shown.
@@ -391,7 +405,7 @@ enum LioMeUnderstanding {
         l.text("These are only saved in your account. Lio doesn’t use them when answering.", "这些只保存在你的账号里，Lio 回答时不会用到。")
     }
 
-    /// The newest change among the profile and the memories, or nil when neither has a time.
+    /// Latest visible record date only. It cannot represent edits, withdrawal or deletion.
     static func updatedAt(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem]) -> Date? {
         (memories.map(\.recordedAt) + [profile?.updatedAt].compactMap { $0 }).max()
     }
@@ -453,6 +467,13 @@ enum LioMeUnderstanding {
     }
 }
 
+/// Rebind the transport on warm restoration, without replacing the account's draft.
+struct LioMeReadKey: Equatable {
+    let owner: LioProfileSetupClient.Owner?
+    let session: LioSessionAvailability?
+    let active: Bool
+}
+
 /// What the profile rows show and change. Reads once per appearance; a failed read leaves what was last shown.
 @MainActor @Observable final class LioMeProfileModel {
     private(set) var profile: LioMeProfile?
@@ -465,9 +486,17 @@ enum LioMeUnderstanding {
     @ObservationIgnored private var source: LioMeProfileSource?
     @ObservationIgnored private var revision = 0
 
-    var editable: Bool { source != nil && profile != nil }
+    private var transportRevision: UUID?
+    private var ready = true
+    // The source is observation-ignored. Read the observed profile even before the first load.
+    var editable: Bool { ready && profile != nil && source != nil }
 
-    func load(_ source: LioMeProfileSource?) async {
+    func load(_ source: LioMeProfileSource?, session: LioSessionAvailability? = nil) async {
+        guard !Task.isCancelled else { return }
+        transportRevision = session?.revision
+        ready = session?.available != false
+        revision += 1
+        guard ready else { return }
         if source?.owner != self.source?.owner || source == nil {
             editingSession = UUID()
             profile = nil
@@ -477,7 +506,6 @@ enum LioMeUnderstanding {
             refusedUnderAge = nil
         }
         self.source = source
-        revision += 1
         guard let source else { return }
         let started = revision
         do {
@@ -486,7 +514,7 @@ enum LioMeUnderstanding {
             publish(value)
         } catch LioProfileFailure.off {
             // The service has the profile switched off: nothing to show or edit.
-            if started == revision { profile = nil }
+            if started == revision, !Task.isCancelled { profile = nil }
         } catch {}
     }
 
@@ -498,6 +526,9 @@ enum LioMeUnderstanding {
 
     /// A change of owner invalidates the snapshot even when the first account signs back in.
     func isCurrent(_ shown: LioMeProfile) -> Bool { shown.editingSession == editingSession }
+
+    /// A retired transport may leave the draft current, but only a current write can set failed.
+    func shouldReportFailure(for shown: LioMeProfile) -> Bool { failed && isCurrent(shown) }
 
     /// A confirmation uses the row as it was shown, even if a later refresh finished in the meantime.
     @discardableResult func change(from shown: LioMeProfile? = nil, _ edit: (LioMeProfile) -> LioMeProfile) async -> Bool {
@@ -512,7 +543,8 @@ enum LioMeUnderstanding {
 
     private func save(from shown: LioMeProfile, to wanted: LioMeProfile,
                       using write: @MainActor (LioMeProfile, LioMeProfile) async throws -> LioMeProfile) async -> Bool {
-        guard isCurrent(shown), profile != nil, !saving else { return false }
+        guard isCurrent(shown), editable, !saving else { return false }
+        let transport = transportRevision
         saving = true
         failed = false
         conflicted = false
@@ -521,12 +553,12 @@ enum LioMeUnderstanding {
         defer { if isCurrent(shown) { saving = false } }
         do {
             let kept = try await write(shown, wanted)
-            guard isCurrent(shown) else { return false }
+            guard isCurrent(shown), ready, transport == transportRevision else { return false }
             revision += 1
             publish(kept)
             return true
         } catch {
-            guard isCurrent(shown) else { return false }
+            guard isCurrent(shown), ready, transport == transportRevision else { return false }
             if let conflict = error as? LioMeProfileConflict {
                 revision += 1
                 publish(conflict.current)

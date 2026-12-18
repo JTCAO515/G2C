@@ -48,6 +48,11 @@ def questions_for(turn):
     for category, trigger in turn['triggers'].items():
         out.append({'id': f'{category}:{trigger}', 'category': category, 'trigger': trigger,
                     'question': judge_question(category, trigger)})
+    # 一类失败在一轮里只判一次（#2648）：题集载入时已校验，这里再拦一次手工拼出来的轮。
+    categories = [q['category'] for q in out]
+    twice = sorted({c for c in categories if categories.count(c) > 1})
+    if twice:
+        raise ValueError(f"同一类失败在一轮里只能判一次，重复：{twice}")
     return out
 
 
