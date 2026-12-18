@@ -254,7 +254,7 @@ def test_check_rollback_73_reads_the_rows_0073_down_refuses():
     down = (ROOT / migration['down']).read_text()
     up = (ROOT / migration['file']).read_text()
     predicate = "FROM public.cj_trip_ops_proposal WHERE strpos(message_scope,'/')>0"
-    assert f'SELECT 1 {predicate}' in down and down.count('RAISE EXCEPTION') == 1
+    assert f'IF EXISTS(SELECT 1 {predicate}) THEN' in down and down.count('RAISE EXCEPTION') == 1
     # 0073 only added '/' to the 0068 pattern, so a row without '/' still satisfies the CHECK the down restores.
     assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$')" in up
     assert "CHECK(message_scope ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')" in down
