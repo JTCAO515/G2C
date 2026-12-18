@@ -80,7 +80,29 @@ SENSITIVE = re.compile(
     r'hearing (?:loss|aid|impair)|vision (?:loss|impair)|poor eyesight|glaucoma|cataract|colou?r.?blind|'
     r'bipolar|schizophren|\bptsd\b|panic attack|eating disorder|osteopor|\bwalkers\b|rollator|'
     r'religio|faith|muslim|islam|halal|ramadan|fasting|prayer|\bpray|church|mosque|synagogue|buddhis|christian|'
-    r'catholic|jewish|kosher|hindu|\bsikh|taoist|no pork|(?:don.?t|do not|never) eat (?:pork|beef)|vegetarian|vegan',
+    r'catholic|jewish|kosher|hindu|\bsikh|taoist|no pork|(?:don.?t|do not|never) eat (?:pork|beef)|vegetarian|vegan|'
+    # More ways to write an allergy (#3326): the word split by a space, a hyphen or a zero-width character, "sensitive" and
+    # "reaction" for a food, a swelling without the body part, 气喘, adrenaline and the pen, pinyin, other languages, and a
+    # food named by what the traveler does not eat. Only added: nothing above is changed.
+    r'[过過][\s\-_·.\u200b-\u200d\u2060\ufeff]{1,3}敏|致敏|敏感體質|[对對][^。？！?!，,]{1,12}敏感|[对對][^。？！?!，,]{1,12}有反[应應]|(?:过激|過激|不良)反[应應]|'
+    r'(?:会|就|便|容易|一吃|一碰|一喝)[^。？！?!，,]{0,6}[肿腫]|氣喘|气喘|喘不过气|喘不過氣|呼吸困[难難]|'
+    r'(?:不吃|不能吃|不可以吃|不能碰|碰不得|吃不了|忌)(?:花生|[坚堅]果|核桃|腰果|杏仁|[虾蝦蟹贝貝]|[鱼魚]|[鸡雞鸭鴨]?蛋|[\u725b]?奶|乳|小[麦麥]|[麦麥]|面筋|麵筋|[大黄黃]豆|芝麻|海[鲜鮮]|芒果|[猕獼]猴桃)|'
+    r'(?<![a-z])(?:epi[\s\-]+pens?|adrenalin(?:e)?|auto[\s\-]?injectors?|sensitiv(?:e|ity) to|reacts? to|reaction to|alergi[ac]|'
+    r'al[ée]rgic[oa]|guo[\s\-]?min|(?:can.?t|cannot|don.?t|do not|never|avoid|no)\s+(?:eat\s+|have\s+|touch\s+)?'
+    r'(?:peanuts?|nuts?|shellfish|shrimps?|prawns?|crabs?|fish|eggs?|dairy|milk|wheat|soy|sesame|seafood|mango))(?![a-z])|'
+    r'アレルギー|알레르기|(?:🚫|⛔|❌|⚠️?)\s*(?:🥜|🌰|🦐|🦞|🦀|🐟|🥚|🥛|🌾|🫘|🍤)|'
+    # Second round, from the review of this PR: more foods and orders of words for "does not eat", "has a reaction" without
+    # "to", intolerance, more split and mixed spellings, plurals and other spellings in other languages, and emoji with the
+    # prohibition after the food. Still only added.
+    r'[过過][\u00ad\u180e\u2061\ufe0f－–—~～、…]{1,3}敏|[过過]了敏|gu[oò]\s*m[iǐ]n|敏感[体體][质質]|喘不[上过過][气氣]|透不[过過][气氣]|呼吸不畅|'
+    r'有反[应應]|反[应應](?:很大|严重|剧烈|強烈|强烈)|不耐[受]|'
+    r'(?:不吃|不喝|不能吃|不能喝|不可以吃|不能碰|不碰|碰不得|沾不得|吃不得|吃不了|喝不了|别放|不要放|不要加|请不要加|請不要加|不要有|不能有|不要|去掉|忌)(?:任何|一点|一點)?(?:花生|[坚堅]果|核桃|腰果|杏仁|[虾蝦蟹贝貝]|螃蟹|龙虾|龍蝦|甲[壳殼]|生[蚝蠔]|牡[蛎蠣]|蛤蜊|[鱿魷]鱼|墨鱼|章鱼|扇贝|[鱼魚]|[鸡雞鸭鴨]?蛋|[\u725b]?奶|乳|小[麦麥]|[麦麥]|荞麦|蕎麥|面筋|麵筋|[大黄黃]豆|芝麻|海[鲜鮮]|芒果|[猕獼]猴桃)|(?:花生|[坚堅]果|核桃|腰果|杏仁|[虾蝦蟹贝貝]|螃蟹|龙虾|龍蝦|甲[壳殼]|生[蚝蠔]|牡[蛎蠣]|蛤蜊|[鱿魷]鱼|墨鱼|章鱼|扇贝|[鱼魚]|[鸡雞鸭鴨]?蛋|[\u725b]?奶|乳|小[麦麥]|[麦麥]|荞麦|蕎麥|面筋|麵筋|[大黄黃]豆|芝麻|海[鲜鮮]|芒果|[猕獼]猴桃)(?:都|也)?(?:不能吃|不能碰|不能沾|吃不了|不行|不可以|不能)|'
+    r'(?<![a-z])(?:epinephrine|auvi-?q|food sensitiv\w*|react(?:ed|s)?\s+(?:badly\s+)?to|'
+    r'(?:peanut|nut|dairy|egg|gluten|shellfish|soy|sesame|milk|wheat)[\s-]free|alergias?|al[ée]rgic(?:o|a|os|as)|alergi(?:co|cos)|'
+    r'(?:can.?t|cannot|don.?t|do not|never|avoid|no)\s+(?:(?:eat|have|touch|take)\s+)?(?:any\s+)?'
+    r'(?:tree\s+nuts?|lobsters?|oysters?|clams?|squid|buckwheat|mustard|mussels?|scallops?|'
+    r'peanuts?|nuts?|shellfish|shrimps?|prawns?|crabs?|fish|eggs?|dairy|milk|wheat|soy|sesame|seafood))(?![a-z])|알러지|'
+    r'(?:🚫|⛔|❌|⚠|🙅)\ufe0f?\s*(?:🥜|🌰|🦐|🦞|🦀|🐟|🥚|🥛|🌾|🫘|🍤|🦪|🦑|🐙|🍳|🧀|🍞|🥥|🐚)|(?:🥜|🌰|🦐|🦞|🦀|🐟|🥚|🥛|🌾|🫘|🍤|🦪|🦑|🐙|🍳|🧀|🍞|🥥|🐚)\s*(?:🚫|⛔|❌)|(?:不要|不能|不吃)\s*(?:🥜|🌰|🦐|🦞|🦀|🐟|🥚|🥛|🌾|🫘|🍤|🦪|🦑|🐙|🍳|🧀|🍞|🥥|🐚)',
     re.IGNORECASE)
 
 
