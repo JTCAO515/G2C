@@ -136,6 +136,40 @@
      "110"
     ]
    }
+  },
+  {
+   "id": "allergy-offer-two",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut",
+     "sesame"
+    ]
+   }
+  },
+  {
+   "id": "allergy-offer-all-nine",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut",
+     "treeNuts",
+     "shellfish",
+     "fish",
+     "egg",
+     "milk",
+     "wheat",
+     "soy",
+     "sesame"
+    ]
+   }
+  },
+  {
+   "id": "allergy-offer-empty",
+   "card": {
+    "kind": "allergy_offer",
+    "items": []
+   }
   }
  ],
  "invalid": [
@@ -575,6 +609,87 @@
    },
    "code": "card:number_not_in_text:numbers",
    "code_only": true
+  },
+  {
+   "id": "allergy-offer-missing-items",
+   "card": {
+    "kind": "allergy_offer"
+   },
+   "code": "card:missing:items"
+  },
+  {
+   "id": "allergy-offer-unknown-key",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut",
+     "mango"
+    ]
+   },
+   "code": "card:not_allowed:items"
+  },
+  {
+   "id": "allergy-offer-words-not-keys",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "花生"
+    ]
+   },
+   "code": "card:not_allowed:items"
+  },
+  {
+   "id": "allergy-offer-duplicate",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut",
+     "peanut"
+    ]
+   },
+   "code": "card:duplicate:items"
+  },
+  {
+   "id": "allergy-offer-order",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "sesame",
+     "peanut"
+    ]
+   },
+   "code": "card:order:items",
+   "code_only": true
+  },
+  {
+   "id": "allergy-offer-too-many",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut",
+     "treeNuts",
+     "shellfish",
+     "fish",
+     "egg",
+     "milk",
+     "wheat",
+     "soy",
+     "sesame",
+     "peanut"
+    ]
+   },
+   "code": "card:count:items"
+  },
+  {
+   "id": "allergy-offer-extra-field",
+   "card": {
+    "kind": "allergy_offer",
+    "items": [
+     "peanut"
+    ],
+    "zh": "我对花生过敏"
+   },
+   "code": "card:unknown_field:zh"
   }
  ]
 }

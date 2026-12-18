@@ -74,7 +74,12 @@ KINDS = {kind.key: kind for kind in (
     # CJ_LIO_HARNESS_LOCAL_HELP_CARD is 1, and only on a fixed-lead turn, which carries no other card: the limit stays 4.
     Kind('local_help', (Field('channels', True, 420, 'lines', 1, 9), Field('numbers', True, 16, 'lines', 1, 8)),
          'local_help.show_card'),
+    # #3326 (旅客确认式, JT 12-18): the allergy offer. Keys of the App's nine foods and nothing else, none of the traveler's
+    # words and none of the model's; the App writes every word on its own page. Zero keys is a real card (an allergy was
+    # brought up and none of the nine was named), so this is the one kind whose list may be empty.
+    Kind('allergy_offer', (Field('items', True, 16, 'lines', 0, 9),), 'lio_allergy_offer.offer'),
 )}
+ALLERGY_KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
@@ -213,6 +218,8 @@ def check(kind, values):
             problems.append(f'card:{problem}:{field.name}')
     if kind == 'local_help' and not problems:
         problems.extend(_help_problems(values))
+    if kind == 'allergy_offer' and not problems:
+        problems.extend(_offer_problems(values))
     return tuple(problems)
 
 
@@ -232,6 +239,18 @@ def _help_problems(values):
         if numbers != expected:
             problems.append('card:number_not_in_text:numbers')
     return problems
+
+
+def _offer_problems(values):
+    """Only the App's nine keys go on an allergy offer, each once, in the order the App lists them."""
+    items = list(values['items'])
+    if any(item not in ALLERGY_KEYS for item in items):
+        return ['card:not_allowed:items']
+    if len(set(items)) != len(items):
+        return ['card:duplicate:items']
+    if items != [key for key in ALLERGY_KEYS if key in items]:
+        return ['card:order:items']
+    return []
 
 
 def values_of(card):

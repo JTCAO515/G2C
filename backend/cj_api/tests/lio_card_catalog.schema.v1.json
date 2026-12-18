@@ -179,6 +179,41 @@
           }
         }
       }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "allergy_offer"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "enum": [
+              "peanut",
+              "treeNuts",
+              "shellfish",
+              "fish",
+              "egg",
+              "milk",
+              "wheat",
+              "soy",
+              "sesame"
+            ]
+          }
+        }
+      }
     }
   ]
 }
