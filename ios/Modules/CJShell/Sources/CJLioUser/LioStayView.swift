@@ -302,8 +302,10 @@ struct LioStayView: View {
                         Text(LioPlaceCopy.devData.text(language))
                             .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
                     } else if drawers && selection.recommended(entry) {
-                        LioSeal("Lio", sub: "Recommended", style: .outline,
-                                accessibilityLabel: language.text("Lio Recommended", "Lio 推荐"))
+                        Image("LioRecommendedSeal", bundle: .module)
+                            .resizable().scaledToFit().frame(width: 64, height: 64)
+                            .accessibilityLabel(language.text("Lio Recommended", "Lio 推荐"))
+                            .accessibilityIdentifier("lio.stay.recommended")
                     }
                     Text(place.name(language)).font(.headline).multilineTextAlignment(.leading)
                     if let other = place.secondaryName(language) {
