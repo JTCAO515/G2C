@@ -558,6 +558,15 @@ def group_lio_trip_save_host():
 GROUPS.update(lio_trip_save_host=group_lio_trip_save_host)
 
 
+def group_lio_trip_read():
+    # #2644: the new chain's journey read (trip, trip facts, changes) on restricted PG with a standard account scope.
+    return _fresh_runtime_check('lio_trip_read',55899,'cj2644_trip_read',
+        f'/tmp/cj2644-read-{os.getpid()}','backend/cj_api/tests/lio_trip_read_pg.py')
+
+
+GROUPS.update(lio_trip_read=group_lio_trip_read)
+
+
 def group_background_v3():
     return script('backend/run/tests/probe_background_v3.py')
 
@@ -991,6 +1000,15 @@ def group_me_profile():
 GROUPS.update(me_profile=group_me_profile)
 
 
+def group_lio_muted_reminders():
+    # #2852: migration 0074 on restricted PG: closed list, immutable value, erasure with the message, down refusal.
+    return _fresh_runtime_check('lio_muted_reminders',55901,'cj2852_muted',
+        f'/tmp/cj2852-muted-{os.getpid()}','backend/cj_api/tests/lio_muted_reminders_pg.py')
+
+
+GROUPS.update(lio_muted_reminders=group_lio_muted_reminders)
+
+
 def group_memory_model_0071():
     # #2665: migration 0071 up/down round trip, legacy-row preservation, private-storage scan and restricted roles.
     # The test builds its own private cluster at migration 70.
@@ -1145,6 +1163,22 @@ def group_multiturn_local():
 GROUPS.update(multiturn_local=group_multiturn_local)
 
 
+def group_memory_mask_removal():
+    """#2643: a stopped or deleted memory, its source message and the replies that quoted it stay out of later model input."""
+    return script('eval/multiturn/tests/memory_removal_pg.py')
+
+
+GROUPS.update(memory_mask_removal=group_memory_mask_removal)
+
+
+def group_memory_mask_booking():
+    """#2643: booking words cannot carry a stopped memory back in; signed PG17 regression, fixture model only."""
+    return script('backend/cj_api/tests/test_lio_booking_removal_mask.py')
+
+
+GROUPS.update(memory_mask_booking=group_memory_mask_booking)
+
+
 def group_cleanup_complete_stable():
     """#3031: a complete cleanup operation is final under registry drift; unfinished ones still latch."""
     status = _fresh_runtime_check('cleanup_complete_stable', 55525, 'cj3031_stable',
@@ -1187,6 +1221,7 @@ MINUTES = {
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
     'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3, 'me_profile': 0.3, 'lio_trip_save_host': 0.3,
+    'lio_trip_read': 0.3, 'lio_muted_reminders': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
@@ -1196,6 +1231,8 @@ MINUTES = {
     'signin_password': 0.5,
     # #2647: local run 2 cases x 2 switch groups about 0.6 min. Refresh from CI.
     'multiturn_local': 0.6,
+    # #2643: local runs 1.9 and 0.9 min. Refresh from CI.
+    'memory_mask_removal': 2.0, 'memory_mask_booking': 1.0,
     # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.

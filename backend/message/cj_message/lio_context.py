@@ -552,6 +552,12 @@ class LioOriginal:
     locale: str
     question_day: date | None
     protocol: str = LIO_VERSION
+    muted_reminder_kinds: tuple = ()  # reminder kinds the traveler had turned off when they sent it (#2852)
+
+
+def _muted(database, binding):
+    from .lio_muted_reminders import read
+    return read(database, binding)
 
 
 def _origin_row(database,binding):
@@ -571,7 +577,7 @@ def original_for(database, binding):
         return None
     if row[2] is not None:
         raise Unavailable('newer Lio original requires its selected calendar worker')
-    return LioOriginal(row[0], row[1])
+    return LioOriginal(row[0], row[1], muted_reminder_kinds=_muted(database, binding))
 
 
 def calendar_original_for(database, binding):
@@ -580,7 +586,7 @@ def calendar_original_for(database, binding):
         return None
     if row[2] not in (None, LIO_VERSION_V3):
         raise Unavailable('original Lio capability unavailable')
-    return LioOriginal(row[0], row[1], LIO_VERSION if row[2] is None else row[2])
+    return LioOriginal(row[0], row[1], LIO_VERSION if row[2] is None else row[2], _muted(database, binding))
 
 
 def exploration_original_for(database,binding):
@@ -588,7 +594,7 @@ def exploration_original_for(database,binding):
     if row is None:return None
     if row[2]!=LIO_VERSION_V4:
         raise Unavailable('exploration worker requires an actual Lio4 original')
-    return LioOriginal(row[0],row[1],LIO_VERSION_V4)
+    return LioOriginal(row[0],row[1],LIO_VERSION_V4,_muted(database,binding))
 
 
 def selected_lio_original_for(database,binding):
@@ -597,4 +603,4 @@ def selected_lio_original_for(database,binding):
     if row is None:return None
     if row[2] not in (None,LIO_VERSION_V3,LIO_VERSION_V4):
         raise Unavailable('original Lio capability unavailable')
-    return LioOriginal(row[0],row[1],LIO_VERSION if row[2] is None else row[2])
+    return LioOriginal(row[0],row[1],LIO_VERSION if row[2] is None else row[2],_muted(database,binding))

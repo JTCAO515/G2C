@@ -191,9 +191,12 @@ struct LioShowCardsView: View {
     let readOnly: Bool
     /// #2853: which kinds of travel info the traveller agreed to share (R-2a #2669). Read when the page opens, comes
     /// back from a card or returns to the foreground, never while a card is being edited (a row that vanished under
-    /// an open editor would pop it). It must read in-memory state, not a file. Until that layer lands the default says none.
+    /// an open editor would pop it). It must read in-memory state, not a file. Until that layer lands the default is
+    /// `Consent.current`: off unless `G2CShowCardPinsEnabled` is on.
     let pinConsent: @MainActor () -> LioShowCardPins.Consent
     @State private var pins: [LioShowCardKind] = []
+    /// False while an editor covers the list: the lifted rows do not change until the list is back.
+    @State private var listVisible = false
     @State private var scrolledToSection = false
     @State private var input: LioShowCardInput
     @State private var loaded = false
@@ -210,7 +213,7 @@ struct LioShowCardsView: View {
 
     init(language: LioLanguage, hotel: LioStayHotel?, detailsStore: LioShowCardDetailsStore? = nil,
          detailScenes: Bool = true, section: LioShowCardSection? = nil, readOnly: Bool = false,
-         pinConsent: @escaping @MainActor () -> LioShowCardPins.Consent = { .none }) {
+         pinConsent: @escaping @MainActor () -> LioShowCardPins.Consent = { .current }) {
         self.language = language
         self.pinConsent = pinConsent
         self.readOnly = readOnly
@@ -402,7 +405,11 @@ struct LioShowCardsView: View {
             if phase == .active { reread() }
         }
         // #2853: after the read above, so the lifted cards follow what the page now holds.
-        .onAppear { refreshPins() }
+        .onAppear {
+            listVisible = true
+            refreshPins()
+        }
+        .onDisappear { listVisible = false }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refreshPins() }
         }
@@ -417,7 +424,9 @@ struct LioShowCardsView: View {
     }
 
     private func refreshPins() {
-        pins = detailScenes ? LioShowCardPins.pinned(details: LioShowCardDetails(input), consent: pinConsent()) : []
+        // From what is kept on this phone, not from ticks that could not be saved.
+        pins = LioShowCardPins.shown(pins, listVisible: listVisible,
+                                     details: detailScenes ? baseline : LioShowCardDetails(), consent: pinConsent())
     }
 
     /// Keeps what changed on this page, onto the file as it is now (#2853: the menu page writes here too).
@@ -448,6 +457,8 @@ struct LioShowCardsView: View {
     private func reread() {
         guard loaded, !readOnly, let detailsStore else { return }
         guard let saved = try? detailsStore.load() else { return }
+        // After this read and any save it makes, whichever of the two `onAppear`s ran first.
+        defer { refreshPins() }
         let current = LioShowCardDetails(input)
         let next = current.merged(onto: saved, since: baseline)
         baseline = saved

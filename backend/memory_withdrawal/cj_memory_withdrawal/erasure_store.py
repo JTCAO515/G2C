@@ -16,6 +16,20 @@ def reference_digest(kind,value):
     return sha256(raw).hexdigest()
 
 
+def record_deletion(cur,scope,item_id,operation):
+    """ADR-0015 4.3: the content-free record, in the transaction that freezes the item. Schemas before 0071 have none.
+
+    Only general items have a system-independent reason today; trip_info deletion waits for ADR-0016.
+    """
+    cur.execute("SELECT to_regclass('cj_memory_deletion_record') IS NOT NULL")
+    if not cur.fetchone()[0]:return
+    cur.execute("""INSERT INTO cj_memory_deletion_record(scope,item_sha256,operation_id,tier,slot,reason)
+        SELECT scope,%s,%s,tier,slot,'traveler' FROM cj_memory_item
+        WHERE scope=%s AND item_id=%s AND status='withdrawn' AND tier='general'""",
+        (reference_digest('item',item_id),operation,scope,item_id))
+    if cur.rowcount!=1:raise Unavailable('original deletion record unavailable')
+
+
 def freeze(memory,command,subject_digest,*,max_sources,max_jobs,max_bytes,headers=None):
     """Caller owns canonical current principal + Memory transaction and guard.
 
@@ -66,6 +80,7 @@ def freeze(memory,command,subject_digest,*,max_sources,max_jobs,max_bytes,header
         (scope,action_id,operation_id,original_input,input_sha256,association,association_sha256,evidence,evidence_sha256,item_id,item_version,scope_epoch)
         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)''',(scope,command.action_id,operation,command.raw,sha256(command.raw).hexdigest(),
         raw,sha256(raw).hexdigest(),evidence,sha256(evidence).hexdigest(),command.item_id,stopped[0],stopped_epoch))
+    record_deletion(cur,scope,command.item_id,operation)
     scope_digest=value['memory_scope_digest']
     def fence(kind,identifier,original_sha=None):
         cur.execute('''INSERT INTO cj_memory_erasure_fence(scope_digest,kind,reference_sha256,original_input_sha256)
