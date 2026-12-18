@@ -140,3 +140,20 @@ def test_reviewed_history():
     manifests = [historical_manifest(ref) for ref in revisions]
     assert [ref[:9] for ref, after, before in zip(revisions, manifests, manifests[1:])
             if compatible(before, after)] == ['97413ae4b', 'f8ff9f40f', '18cab8daf', 'eb4ca7bb4', '22c11a3c1']
+
+
+def test_contract_table_matches_policy():
+    """#3031: the reviewed key table in the contract and the code tables change together.
+
+    With test_pair_guard, this keeps a widened table out of any PR that changes the registry.
+    """
+    text = (ROOT / 'contracts/cleanup/ACCOUNT-REGISTRY-DRIFT-V1.md').read_text()
+    section = text.split('## Closed comparison', 1)[1].split('\n### ', 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith('| ') and '`' in line]
+    assert len(rows) == 2
+
+    def keys(row):
+        return frozenset(row.split('|')[2].replace('`', '').replace(' ', '').split(','))
+
+    assert rows[0].startswith('| Document root') and keys(rows[0]) == DESCRIPTIVE_TOP_KEYS
+    assert rows[1].startswith('| Ordinary target leaf') and keys(rows[1]) == DESCRIPTIVE_LEAF_KEYS

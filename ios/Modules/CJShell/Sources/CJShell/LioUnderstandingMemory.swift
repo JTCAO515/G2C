@@ -32,6 +32,7 @@ import Observation
     @ObservationIgnored private var surface: TypedMemorySurface?
     /// Pages read in one appearance. More than this and the card says so by leaving the rest to the memory page.
     private static let maximumPages = 20
+    private var stoppedAtPageLimit = false
 
     public init(host: TypedMemoryContainerHost, language: @escaping @MainActor () -> ShellLanguage) {
         self.host = host
@@ -53,6 +54,8 @@ import Observation
                     source: LioMemoryCopy.summary(recordedAt: value.recorded_at, longTerm: read.item.scope == .longTerm,
                                                   language: language))
             }
+            // The card has stopped reading. No saved item in this prefix does not mean an empty list.
+            if items.isEmpty, stoppedAtPageLimit, host.hasMore { return .failed }
             return .loaded(items, complete: !host.hasMore)
         }
     }
@@ -60,11 +63,14 @@ import Observation
     public func appear() async {
         guard let entered = host.enterSurface() else { return }
         surface = entered
+        stoppedAtPageLimit = false
         await host.loadItems(surface: entered)
         for _ in 1..<Self.maximumPages {
             guard !Task.isCancelled, host.hasMore else { return }
             await host.loadItems(surface: entered, more: true)
         }
+        guard surface == entered, !Task.isCancelled else { return }
+        stoppedAtPageLimit = host.hasMore
     }
 
     public func disappear() {

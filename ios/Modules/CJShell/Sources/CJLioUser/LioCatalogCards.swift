@@ -153,6 +153,13 @@ enum LioCatalogCard: Equatable, Sendable {
 
 /// The words the catalogue cards add around the server's text.
 enum LioCatalogCardCopy {
+    /// The language a server sentence is written in, for VoiceOver (#3303): Chinese when it has any Han character
+    /// (an English sentence about a number has none), English otherwise. It does not follow the app's language.
+    static func spokenLocale(of sentence: String) -> Locale {
+        let han = sentence.unicodeScalars.contains { $0.properties.isUnifiedIdeograph }
+        return Locale(identifier: han ? "zh-Hans" : "en")
+    }
+
     static func askTitle(_ language: LioLanguage) -> String { language.text("Ask someone nearby", "问问身边的人") }
     static func showFull(_ language: LioLanguage) -> String { language.text("Show full screen", "全屏出示") }
     static func yourWords(_ language: LioLanguage) -> String { language.text("What you asked", "你问的是") }
@@ -333,6 +340,7 @@ struct LioCatalogCardView: View {
                 ForEach(Array(channels.enumerated()), id: \.offset) { _, line in
                     Text(verbatim: line).font(.body).foregroundStyle(LioTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                        .environment(\.locale, LioCatalogCardCopy.spokenLocale(of: line))
                 }
             }
         case let .steps(steps, destination):

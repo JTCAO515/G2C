@@ -1278,10 +1278,13 @@ class RealTools:
         if lio_locale is not None and lio_layout:
             # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
             from cj_message.lio_plan_memory import status_prompt
+            from cj_message.lio_prompt import save_wording
+            system+=save_wording()  # #3325 (CJ_LIO_SAVE_WORDING): the trip card is not what saves a preference
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
-        if lio_layout and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
+        if (lio_layout or lio_locale is None) and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
             # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
-            # the model must not claim anything was remembered, saved or changed.
+            # the model must not claim anything was remembered, saved or changed. #3082: also the answer to a message
+            # that is not a Lio one (no locale, no layout), such as a point-and-edit of the trip whose edit was skipped.
             system+=SAFETY_FIRST_MEMORY_RULE
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.

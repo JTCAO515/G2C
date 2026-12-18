@@ -9,7 +9,8 @@ What the model writes, for every kind, is one `advice` text: the closing advice 
 from the record, so a date, a time or a number never comes from the model: the title and the facts sentence stay the
 template's (for `last_service`, the first sentence; for `weather_alert`, the official wording and its sender; for
 `booking_release` and `closed_day`, every sentence but the last). An advice with a digit, a number word or a relative
-day ("tonight", "tomorrow") is not used. A template with no separate closing sentence (booking opening soon or open
+day ("tonight", "tomorrow") is not used, and neither is one with any wording outside `reminder_advice`'s closed list of
+phrases (a place or institution no list knows, a button that does not exist, "等到早晨再走"). A template with no separate closing sentence (booking opening soon or open
 now) is never reworded. Buttons are never written: every card keeps the App's own labels.
 
 A text that does not parse, or fails `reminder_text.check`, is never shown: `render` returns the template.
@@ -17,6 +18,7 @@ A text that does not parse, or fails `reminder_text.check`, is never shown: `ren
 import json
 import re
 
+from . import reminder_advice
 from . import reminder_text as rt
 
 CALLSITE = 'lio.reminder_text.1'
@@ -117,7 +119,9 @@ def write(complete, record, language, *, known_names, name=None, now=None):
         return None
     written = None
     try:
-        written = compose(parse(complete(request(record, language, name=name))), record, language, name=name, now=now)
+        advice = parse(complete(request(record, language, name=name)))
+        if reminder_advice.plain(advice, language) and not reminder_advice.misplaced(advice, language, record):
+            written = compose(advice, record, language, name=name, now=now)
     except Exception:
         written = None
     return rt.render(record, language, name=name, now=now, known_names=known_names, written=written)
