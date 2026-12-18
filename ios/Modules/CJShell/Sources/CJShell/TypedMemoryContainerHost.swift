@@ -65,6 +65,9 @@ public enum MemoryOriginalReference: Equatable,Sendable {
     private let erasureClient: MemoryErasureClient?
     private let itemCleanup: MemoryItemLocalCleanup?
     private let erasureModel: MemoryErasurePresentation?
+    // The card may observe a completed clear only after another detail has replaced the presentation.
+    enum ClearReceipt { case waiting(Data), confirmed(Data) }
+    var clearReceipt: ClearReceipt?
     private var localCleanupValue: MemoryItemLocalCleanupState = .notChecked
     private var localCleanupAction: Data?
     public var localCleanupState: MemoryItemLocalCleanupState {
@@ -136,6 +139,10 @@ public enum MemoryOriginalReference: Equatable,Sendable {
               let erasureClient, let erasureModel else { throw MemoryFailure.staleBinding }
         let entry = try erasureClient.capture(read: read, reader: client, binding: binding)
         guard owns(surface), !working else { throw MemoryFailure.staleBinding }
+        if case .waiting(let action) = clearReceipt, erasureModel.progressIsCurrent,
+           let progress = erasureModel.progress, progress.onlineComplete, Data(progress.actionID.utf8) == action {
+            clearReceipt = .confirmed(action)
+        }
         erasureModel.replace(binding: binding, entry: entry)
         guard owns(surface) else { erasureModel.replace(binding: nil); throw MemoryFailure.staleBinding }
         localCleanupAction = nil; localCleanupValue = .notChecked

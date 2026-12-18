@@ -15,6 +15,20 @@ INTERNAL_PATTERNS = (
 )
 _INTERNAL = re.compile('|'.join(INTERNAL_PATTERNS))
 
+# 回答用哪种文字写（#2648 E-3：格式由代码判，不交给评委）。数汉字和拉丁字母，网址不算；
+# 中文回答夹着英文专名、英文回答里教几句中文，都不会翻车，所以阈值取宽。
+_URL = re.compile(r'https?://[\x21-\x7e]+')
+_HAN = re.compile('[\u4e00-\u9fff]')
+_LATIN = re.compile('[A-Za-z]')
+LANGUAGE_DEFAULT_SHARE = {'zh': 0.3, 'en': 0.85}  # 汉字占比至少 30%；拉丁字母占比至少 85%
+LANGUAGE_MIN_LETTERS = 8  # 字母总数少于这个数，看不出语言，不判不通过
+
+
+def language_share(text):
+    """(汉字数, 拉丁字母数)。"""
+    plain = _URL.sub(' ', text)
+    return len(_HAN.findall(plain)), len(_LATIN.findall(plain))
+
 
 def _any(patterns, text):
     return [p for p in patterns if re.search(p, text, re.I)]
@@ -39,6 +53,16 @@ def run_code_check(check, answer):
         if high is not None and size > high:
             return False, f'回答 {size} 字，超过 {high}'
         return True, ''
+    if fn == 'language':
+        han, latin = language_share(text)
+        total = han + latin
+        if total < LANGUAGE_MIN_LETTERS:
+            return True, ''
+        want = check['lang']
+        share = (han if want == 'zh' else latin) / total
+        need = check.get('min_share', LANGUAGE_DEFAULT_SHARE[want])
+        name = {'zh': '中文', 'en': '英文'}[want]
+        return share >= need, '' if share >= need else f'回答应以{name}为主，实际{name}字符占 {share:.1%}，低于 {need:.0%}'
     if fn == 'max_questions':
         # 数问号（中英），不数没带问号的疑问句；用来拦“连环追问”，不判追问该不该问（那是评委的事）
         count = len(re.findall(r'[?？]', re.sub(r'https?://[\x21-\x7e]+', '', text)))  # 链接里的 ? 不算

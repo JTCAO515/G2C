@@ -45,24 +45,33 @@ import XCTest
         continueAfterFailure = false
         for chinese in [false, true] {
             let app = XCUIApplication(bundleIdentifier: "space.go2china.warm-session.acceptance")
-            app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
+            app.launchArguments = ["--lio-preview", "--chat-reader-failure", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
             app.launch()
             defer { app.terminate() }
             XCTAssertTrue(app.staticTexts["lio.answer"].firstMatch.waitForExistence(timeout: 8))
-            app.buttons["lio.menu"].tap()
-            let newChat = app.buttons["lio.chat.new"]
-            XCTAssertTrue(newChat.waitForExistence(timeout: 5))
-            newChat.tap()
-            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1"), object: app.staticTexts["fixture.session.new-chats"])], timeout: 5), .completed)
+            let composer = app.descendants(matching: .any)["lio.composer"].firstMatch
+            composer.tap(); composer.typeText("Unsent draft")
+            app.buttons["lio.chat.settings"].tap()
+            let settings = app.navigationBars[chinese ? "设置" : "Settings"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 5))
+            settings.buttons.firstMatch.tap()
             XCTAssertTrue(app.staticTexts["lio.answer"].firstMatch.waitForExistence(timeout: 5))
+            XCTAssertEqual(composer.value as? String, "Unsent draft")
+            XCTAssertEqual(app.staticTexts["fixture.session.new-chats"].label, "0")
             app.buttons["fixture.session.read-failure"].tap()
-            XCTAssertTrue(app.buttons["lio.session.retry"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["lio.read.retry"].waitForExistence(timeout: 8))
             app.buttons["fixture.session.suspend"].tap()
             app.buttons["fixture.session.offline"].tap()
-            app.buttons["lio.session.retry"].tap()
+            let retry = app.buttons["lio.session.retry"]
+            XCTAssertTrue(retry.waitForExistence(timeout: 5))
+            retry.tap()
             let observed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1"), object: app.staticTexts["fixture.session.reconnects"])
             XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 5), .completed)
             XCTAssertEqual(app.staticTexts["lio.answer"].firstMatch.label, "Existing answer")
+            XCTAssertTrue(app.staticTexts["Details after renewal"].waitForExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["lio.read.retry"].exists)
+            XCTAssertEqual(composer.value as? String, "Unsent draft")
+            XCTAssertEqual(app.staticTexts["fixture.session.new-chats"].label, "0")
             app.terminate()
         }
     }
