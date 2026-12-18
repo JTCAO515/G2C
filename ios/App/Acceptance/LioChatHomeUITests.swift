@@ -48,9 +48,15 @@ import XCTest
         continueAfterFailure = false
         let size = "\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"
         let legacy = launch(chinese: chinese, dark: dark, redesign: false)
-        let legacyFirst = legacy.buttons["lio.example.0"]
-        XCTAssertTrue(legacyFirst.waitForExistence(timeout: 10))
-        XCTAssertEqual(legacyFirst.label, chinese ? "天气" : "Weather")
+        // JT-20261217-001 04 removed the old home's four shortcuts (change approved 12-18). The old home is loaded
+        // once its greeting shows; it then has a usable input, no shortcuts and nothing from the redesigned home.
+        XCTAssertTrue(legacy.descendants(matching: .any)["lio.opening"].firstMatch.waitForExistence(timeout: 10),
+                      legacy.debugDescription)
+        let legacyComposer = legacy.descendants(matching: .any)["lio.composer"].firstMatch
+        XCTAssertTrue(legacyComposer.exists && legacyComposer.isEnabled && legacyComposer.isHittable)
+        for index in 0..<4 { XCTAssertFalse(legacy.buttons["lio.example.\(index)"].exists, "\(index)") }
+        XCTAssertEqual(legacy.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.chat-home.")).count, 0)
         XCTAssertFalse(legacy.buttons["lio.chat-home.idea.beijing.hutong"].exists)
         XCTAssertFalse(legacy.buttons["lio.chat-home.now"].exists)
         attach(legacy, "rc-2-\(size)-off")
