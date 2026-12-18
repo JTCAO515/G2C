@@ -288,9 +288,13 @@ ALLERGY = ('For food allergies never suggest tasting, testing or trying a small 
 # #3325 (CJ_LIO_SAVE_WORDING): the saving sentence of every version above is about itineraries, and the model put it on
 # Memory too ("the trip card will confirm once it's saved", answering "please remember that I like museums"). A host
 # sentence after the prompt, so the word-for-word Lab version stays as it is.
-TRIP_ONLY_SAVING = (' The trip card is for itineraries only: it never confirms or stores a preference the traveler asks you '
-                    'to remember. When they ask you to remember something, acknowledge it and do not say where it will be '
-                    'saved or what will confirm it, unless they ask.')
+TRIP_ONLY_SAVING = (' The trip card is for itineraries only. It never confirms or stores a preference. '
+                    'The ban on claiming a save concerns new actions. For existing preferences, follow Memory status '
+                    'even when the traveler repeats a request. Describe only a listed preference as already on file. '
+                    'Without evidence, do not guess. For the new request, say "Got it" or 好的 and how you will use it '
+                    'in this conversation. Never imply that this turn saved anything or promise a future save or recall '
+                    '(no "I will remember", 记住了, 记下了, 已记下 or 我会记住). Do not claim saving is impossible '
+                    'or say where or how a preference will be saved or confirmed.')
 
 
 def save_wording():

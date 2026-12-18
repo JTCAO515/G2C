@@ -54,6 +54,7 @@ struct LioTaxiService: Sendable {
     let rideLink: @MainActor @Sendable (LioTaxiRoute) async throws -> URL
     let openRideLink: @MainActor @Sendable (URL) async throws -> Bool
     let openAppStore: @MainActor @Sendable () -> Void
+    var driving: LioRideDirections?
 }
 
 #if DEBUG

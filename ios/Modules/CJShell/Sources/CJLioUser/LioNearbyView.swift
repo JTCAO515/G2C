@@ -443,7 +443,7 @@ struct LioNearbyPlaceView: View {
                         LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                     recentStore: taxiEntry.recentStore, destination: place.taxiPlace)
                     } label: {
-                        action(language.text("Taxi here", "打车去这里"), symbol: "car.fill", prominent: true)
+                        action(language.ride("Ride here", "打车去这里"), symbol: "car.fill", prominent: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.nearby.action.taxi")

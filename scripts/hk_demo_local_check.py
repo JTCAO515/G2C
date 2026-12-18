@@ -832,12 +832,14 @@ def check_chain_rollback(operator,target):
 
 
 def check_single_rollback(operator,target):
-    """Runbook rollback target -> target-1: read-only emptiness of the tables its down drops, then that down."""
+    """Check every dropped table and retained-column guard before rehearsing this single down."""
     if target in schema_chain.CHAIN_FROM:return check_chain_rollback(operator,target)
     tables=demo_schema.rollback_tables(target)
     assert type(tables) is tuple and demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
+    retained=tuple(name for name,_ in demo_schema.ROLLBACK_RETAINED.get(target,()))
+    expected=dict.fromkeys(tables+retained,0)
     with operator() as (db,_):
-        assert demo_schema.rollback_rows(db,target)==dict.fromkeys(tables,0)
+        assert demo_schema.rollback_rows(db,target)==expected
         if tables==('cj_synthetic_after59',):
             with db.transaction():
                 db.execute('INSERT INTO public.cj_synthetic_after59 VALUES (1)')
@@ -845,11 +847,11 @@ def check_single_rollback(operator,target):
                 except ValueError as exc:assert 'stop and ask JT' in str(exc)
                 else:raise AssertionError('single-step rollback check missed a stored row')
                 raise psycopg.Rollback()
-        demo_schema.rollback_rows(db,target)
+        assert demo_schema.rollback_rows(db,target)==expected
         migrate.down(db,migrate.load(),target-1)
         assert migrate.applied(db)==list(range(1,target))
         assert all(db.execute('SELECT to_regclass(%s)',('public.'+name,)).fetchone()==(None,) for name in tables)
-    print(f'PASS schema{target} rollback check counts its own tables; empty {target} reverted to {target-1}')
+    print(f'PASS schema{target} rollback check counts dropped tables and retained rows; empty {target} reverted to {target-1}')
 
 
 def verify_upgrade(root, blueprint, target, *, direct=False):

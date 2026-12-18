@@ -195,7 +195,7 @@ struct LioTripTimeline: View {
                 }
                 if let destination = stop.taxiDestination, taxiEntry != nil {
                     Button { selectedTaxiPlace = destination } label: {
-                        Label(language.text("Taxi here", "打车去这里"), systemImage: "car")
+                        Label(language.ride("Ride here", "打车去这里"), systemImage: "car")
                             .frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("lio.trip.taxi.\(stop.id)")

@@ -7,7 +7,7 @@ extension LioTaxiService {
     @MainActor func requiringLocationConsent(_ consent: LioLocationConsent?) -> Self {
         guard let consent else { return self }
         return LioTaxiService(search: search, currentPickup: consent.gate(currentPickup), estimate: estimate,
-                              rideLink: rideLink, openRideLink: openRideLink, openAppStore: openAppStore)
+                              rideLink: rideLink, openRideLink: openRideLink, openAppStore: openAppStore, driving: driving)
     }
 }
 
@@ -33,6 +33,7 @@ struct LioLocationConsentSheet: View {
     let language: LioLanguage
     let allow: () -> Void
     let decline: () -> Void
+    @Environment(\.lioPrivacyPaths) private var privacyPaths
 
     var body: some View {
         NavigationStack {
@@ -42,7 +43,7 @@ struct LioLocationConsentSheet: View {
                         .font(LioTheme.display(.title).bold())
                         .foregroundStyle(LioTheme.ink)
                         .accessibilityAddTraits(.isHeader)
-                    ForEach(LioLocationConsentCopy.points(language)) { point in
+                    ForEach(LioLocationConsentCopy.points(language, paths: privacyPaths)) { point in
                         HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
                             Image(systemName: point.symbol)
                                 .foregroundStyle(LioTheme.vermilion)

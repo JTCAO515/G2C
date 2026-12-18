@@ -2,6 +2,7 @@
 from cj_strict_json import compact
 import json
 import logging
+import os
 from datetime import datetime,timezone
 from pathlib import Path
 from fastapi import Request
@@ -75,6 +76,7 @@ class _RequestBoundary(MemoryBoundary):
         return parse_manual(argument) if kind=='save' else None
 
     def _context_value(self, context, kind, argument):
+        if kind=='updates':return context.memory_updated_at()
         if kind=='save':return context.save_manual_typed(argument,self.authority)
         if self.title_projection is not None:
             return context.project_titles(kind,argument,self.title_projection)
@@ -82,7 +84,6 @@ class _RequestBoundary(MemoryBoundary):
 
 
 def _require_typed_host(configuration,max_body_bytes,max_response_bytes):
-    import os
     if (os.environ.get('CJ_ENV')!='local' or type(configuration) is not TypedConfiguration
             or type(max_body_bytes) is not int or not 1<=max_body_bytes<=32768
             or type(max_response_bytes) is not int or max_response_bytes<1):
@@ -114,13 +115,14 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
     auth_dir=Path(auth_dir)
     keys=StaticPublicKeys({KEY_ID:VerificationKey('RS256',(auth_dir/'public.pem').read_bytes())})
 
-    def resolve(principal):
+    def resolve(principal, *, provision=True):
         if principal.subject not in configuration.collection.profiles:
             raise MemorySourceRejected()
         scope=scope_for(principal.issuer,principal.subject)
-        with database.connect(scope) as conn:
-            if conn.execute('SELECT 1 FROM cj_memory_scope WHERE scope=%s',(scope,)).fetchone() is None:
-                conn.execute('INSERT INTO cj_memory_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING',(scope,))
+        if provision:
+            with database.connect(scope) as conn:
+                if conn.execute('SELECT 1 FROM cj_memory_scope WHERE scope=%s',(scope,)).fetchone() is None:
+                    conn.execute('INSERT INTO cj_memory_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING',(scope,))
         repository=Repository(lambda:database.connect(scope),scope,
             transaction_binder=lambda conn,cur:conn.bind_scope(cur),typed_context=True)
         return MemoryBinding(scope,Service(repository,manual_policy=configuration.policy(principal.subject)))
@@ -276,3 +278,34 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
 
     @app.get('/v3/memories')
     async def listing_titled(request:Request):return await list_read(request,True)
+
+    mode = os.environ.get('CJ_ME_MEMORY_UPDATES', 'off')
+    if mode not in ('on', 'off'):
+        raise CompositionUnavailable('invalid CJ_ME_MEMORY_UPDATES')
+    if mode == 'on':
+        # Reuse the same admission and policy. This read must not create a scope.
+        reader = MemoryBoundary(boundary.checker, lambda p: resolve(p, provision=False),
+                                boundary.source_policy, boundary.modules)
+        updates = _RequestBoundary(reader, None)
+
+        @app.get('/v4/me/memory-updates')
+        async def memory_updates(request: Request):
+            if request.query_params:
+                return _error(request,400,'INVALID_INPUT','input','failed','do_not_retry')
+            token = _token(request)
+            if token is None:
+                return _error(request,401,'ACCESS_DENIED','access','failed','do_not_retry')
+
+            def encode(moment):
+                stamp = None if moment is None else moment.astimezone(timezone.utc).isoformat(timespec='microseconds')
+                raw = compact(dict(version='ME-MEMORY-UPDATES.1', request_id=request.state.request_id,
+                                   memory_updated_at=stamp))
+                if len(raw)>max_response_bytes:
+                    raise ValueError('private output exceeds explicit limit')
+                return raw
+
+            try:
+                raw = await run_in_threadpool(updates.invoke, token, 'updates', None, encode)
+                return Response(content=raw, media_type='application/json')
+            except Exception as error:
+                return failure(request,False,error,'updates')
