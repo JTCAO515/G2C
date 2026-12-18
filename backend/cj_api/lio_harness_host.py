@@ -540,15 +540,18 @@ def answer_memory(worker, binding, text):
 
 
 def memory_filtered(worker, text, given):
-    """Whether saved items existed that the guard kept from the model: more items in the RUN's own Memory than in what
-    the answer models are given (#3326 review P2-1). Anything that cannot be counted is taken as filtered: the allergy card
-    must not be made on a guess about what the traveler has saved."""
+    """Whether saved items exist that the answer models were not given: more items on file than in what they are given
+    (#3326 review P2-1). The count is the whole canonical snapshot of the RUN (every slot, also those the prompt does not
+    select, and what the byte budget dropped) and the RUN's own Memory messages; the larger one counts. Anything that cannot
+    be counted is taken as filtered: the allergy card must not be made on a guess about what the traveler has saved."""
     captured = getattr(worker, 'memory_run', None)
     if captured is None:
         return False
     from cj_message.lio_plan_memory import _count
     try:
-        return _count(captured.messages(text)) > _count(given)
+        kept = _count(given)
+        on_file = max(_count(captured.messages(text)), len(captured.snapshot.items))
+        return on_file > kept
     except Exception:
         return True
 

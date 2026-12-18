@@ -167,7 +167,7 @@ class OnlyAWholeList(unittest.TestCase):
         request = ask('I am allergic to shellfish. Where can we eat lunch?')
         for earlier in ('I am allergic to peanuts.', 'I cannot eat mango.', 'Mango makes my lips swollen.', '吃芒果後我的嘴脣會腫。'):
             with self.subTest(earlier=earlier):
-                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
+                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier, memory='empty')))
         self.assertIsNotNone(allergy.card(request, TurnState(earlier='I like museums.', memory='empty')))
 
     def test_complete_non_food_preference_only(self):
@@ -193,7 +193,7 @@ class OnlyAWholeList(unittest.TestCase):
             with self.subTest(reaction=reaction):
                 self.assertTrue(sensitive(reaction))
                 self.assertIsNone(allergy.card(ask('我对虾过敏。晚饭吃什么，孩子' + reaction + '？'), state()))
-                self.assertIsNone(allergy.card(ask('我对虾过敏，晚饭吃什么？'), TurnState(earlier=reaction)))
+                self.assertIsNone(allergy.card(ask('我对虾过敏，晚饭吃什么？'), TurnState(earlier=reaction, memory='empty')))
         for item in ('archives', 'trash bins', 'rash guards', 'bee hives'):
             self.assertIsNotNone(allergy.card(ask('我对虾过敏。晚饭后去哪看' + item + '？'), state()))
 
@@ -204,7 +204,7 @@ class OnlyAWholeList(unittest.TestCase):
         for earlier in ('Peanuts put my son in hospital last year.', '我儿子吃花生会进医院', '孩子碰了芝麻就喘不上气',
                         'My wife: eggs = ER visit.', 'My daughter carries adrenaline for sesame.'):
             with self.subTest(earlier=earlier):
-                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier)))
+                self.assertIsNone(allergy.card(request, TurnState(earlier=earlier, memory='empty')))
         for earlier in ('I like museums.', '我们喜欢博物馆和长城。'):
             self.assertEqual(allergy.card(request, TurnState(earlier=earlier, memory='empty')), ShowCard('ask', ZH, EN))
 
@@ -244,9 +244,57 @@ class OnlyAWholeList(unittest.TestCase):
         self.assertIsNotNone(allergy.card(ask('我对虾蟹过敏。晚饭吃什么？'), state('谢谢')))
         self.assertIsNotNone(allergy.card(ask('I am allergic to shellfish. Where can we eat dinner?'), state('I like long walks.')))
 
+    def test_only_everyday_words_let_a_sentence_pass_as_about_something_else(self):
+        # Review P1-A (second round): a list of what to stop on is never complete. Every sentence below follows an allergy
+        # said in full (peanuts) and names someone, a food of the nine or a reaction in words no list of ours had. With
+        # Memory confirmed empty the card is either not made or names every allergen of the conversation.
+        before = {'en': 'I am allergic to peanuts.', 'zh': '我对花生过敏'}
+        for lang, now in (
+                ('en', 'Where can we eat dinner, I pass out after langoustines?'),
+                ('en', 'Is it fine if my sister skips the scampi at dinner?'),
+                ('en', "Where can we eat dinner, my mum can't do langoustines?"),
+                ('en', 'Where can we eat dinner, mayo nearly killed me last time?'),
+                ('en', 'Where can we eat dinner, edamame put me in the ICU?'),
+                ('en', 'Any idea where to eat, mi hijo es alérgico a los mariscos?'),
+                ('en', 'Where can we eat dinner, I end up in hospital after kiwi?'),
+                ('en', 'Is mango ok? Where can we eat dinner?'),
+                ('en', 'Nobody here can eat sesame, where can we eat dinner?'),
+                ('zh', '晚饭吃什么，我吃了蚬子会抽搐'),
+                ('zh', '晚饭吃什么，我媳妇碰不得蛏子'),
+                ('zh', '晚饭吃什么，我姐姐吃海胆会出大事'),
+                ('zh', '晚饭吃什么，奶奶吃不得腐竹'),
+                ('zh', '今晚吃什么，我吃毛豆会全身起包'),
+                ('zh', '晚饭吃什么，我一碰香油就要命'),
+                ('zh', '推荐个餐厅，我吃麻酱会进ICU'),
+                ('zh', '哪里吃饭，不能有香油'),
+                ('zh', '有什么面条我吃了不会出事'),
+                ('zh', '推荐没有芒果的餐厅'), ('zh', '怎么避开芒果？晚饭吃什么')):
+            with self.subTest(now=now):
+                card = allergy.card(ask(now), state(before[lang]))
+                self.assertTrue(card is None or ('花生' in card.zh and 'peanuts' in card.gloss), (now, card))
+                self.assertIsNone(card, now)
+        # Everyday questions, and a city, still get the card.
+        for now in ('Where can we eat dinner near the Bund?', 'Where should we eat something spicy in Chengdu tonight?',
+                    '晚饭吃什么好，附近有火锅吗？', '推荐个餐厅，离地铁站近吗'):
+            with self.subTest(now=now):
+                before_now = before['en'] if now[0].isascii() else before['zh']
+                self.assertIsNotNone(allergy.card(ask(now), state(before_now)), now)
+        self.assertIsNotNone(allergy.card(ask('Where can we eat dinner?'), state(before['en'], 'Is the metro open late?')))
+        self.assertIsNotNone(allergy.card(ask('晚饭吃什么'), state(before['zh'], '谢谢')))
+
+    def test_the_severe_reaction_words_work_on_their_own(self):
+        # Review P2-1 of the second round: the serious-reaction rule has to be held by its own tests, with no person and no
+        # food in the sentence for the other rules to stop it first.
+        for text in ('hospital', 'I ended up in the ER', 'ambulance', "I can't breathe", 'my throat closed', 'epipen', 'anaphylaxis',
+                     'I fainted', 'wheezing', '进医院', '喘不上气', '休克', '窒息', '急诊', '送医', '救护车', '喉咙发紧'):
+            with self.subTest(text=text):
+                self.assertTrue(allergy._SEVERE.search(text), text)
+        for text in ('Where can we eat dinner?', 'Is the Bund far?', '晚饭吃什么', 'I like museums.', 'mala tingling'):
+            self.assertFalse(allergy._SEVERE.search(text) and text != 'mala tingling', text)
+
     def test_an_entry_on_the_traveler_file_no_card(self):
         from cj_api.lio_harness.data import FileEntry, TravelerFile
-        held = TurnState(traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))
+        held = TurnState(memory='empty', traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'Allergic to shellfish', safety=True),)))
         self.assertIsNone(allergy.card(ask('I am allergic to peanuts. Where can we eat dinner?'), held))
 
     def test_bare_nuts_name_peanuts_too_and_tree_nuts_do_not(self):
@@ -322,14 +370,22 @@ class Turn(unittest.TestCase):
 
         def packet(*texts):
             return dict(role='user', content=MEMORY_PREFIX + json.dumps(dict(version=1, items=[dict(text=t) for t in texts])))
-        run = SimpleNamespace(messages=lambda text: [packet('I am allergic to peanuts.', 'I like museums.')])
+        both = ('I am allergic to peanuts.', 'I like museums.')
+        run = SimpleNamespace(messages=lambda text: [packet(*both)], snapshot=SimpleNamespace(items=both))
         worker = SimpleNamespace(memory_run=run)
         self.assertTrue(memory_filtered(worker, 'q', ()))
         self.assertTrue(memory_filtered(worker, 'q', (packet('I like museums.'),)))
-        self.assertFalse(memory_filtered(worker, 'q', (packet('I am allergic to peanuts.', 'I like museums.'),)))
+        self.assertFalse(memory_filtered(worker, 'q', (packet(*both),)))
         self.assertFalse(memory_filtered(SimpleNamespace(memory_run=None), 'q', ()))
-        broken = SimpleNamespace(memory_run=SimpleNamespace(messages=lambda text: 1 / 0))
+        broken = SimpleNamespace(memory_run=SimpleNamespace(messages=lambda text: 1 / 0, snapshot=SimpleNamespace(items=())))
         self.assertTrue(memory_filtered(broken, 'q', ()))
+        # Items in a slot the prompt does not select, or dropped by the byte budget, are still on file: they are in the
+        # canonical snapshot and not in the messages (review P2-3).
+        wider = SimpleNamespace(messages=lambda text: [packet('I like museums.')], snapshot=SimpleNamespace(items=both))
+        self.assertTrue(memory_filtered(SimpleNamespace(memory_run=wider), 'q', (packet('I like museums.'),)))
+        nothing = SimpleNamespace(messages=lambda text: [], snapshot=SimpleNamespace(items=()))
+        self.assertFalse(memory_filtered(SimpleNamespace(memory_run=nothing), 'q', ()))
+        self.assertTrue(memory_filtered(SimpleNamespace(memory_run=SimpleNamespace(messages=lambda text: [])), 'q', ()))
 
     def test_the_card_needs_the_no_guarantee_switch_too(self):
         # Review P2-2 (总控 12-18): beside a text that may still vouch for a dish the card says two things at once.

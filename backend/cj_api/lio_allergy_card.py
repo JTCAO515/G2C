@@ -94,6 +94,37 @@ _BEARS_ON_IT = re.compile(
     r'oysters?|clams?|mussels?|scallops?|lobsters?|crawfish|crayfish|squid|octopus|abalone|calamari|salmon|tuna|cod|anchov\w*|'
     r'sardines?|roe|hazelnuts?|pistachios?|pecans?|macadamia|pine nuts?|chestnuts?|cheese|yogh?urt|butter|cream|whey|casein|'
     r'bread|flour|cake|tofu|soy sauce|miso|tahini|peanut butter)(?![a-z])', re.I)
+# Review P1 (#3360, second round): a list of what to stop on is never complete (langoustines, mayo, edamame, 蚬, 腐竹,
+# "pass out", "起包", a sister, a grandmother, Spanish...). In a conversation that brings up an allergy, a sentence that
+# is not itself one of the closed forms is let through only when every word of it is an everyday word of asking where to
+# eat or go, below. Any other word and there is no card. This costs cards, never an allergen.
+_PLAIN_EN = frozenset("""
+    where what which how when who is are was be do does have can could should would will we i you it the a an to for in at of on and or
+    with near nearby around from by about this that these those there here my our us me any some something anything good best
+    nice great cheap quiet local famous popular open late early now today tonight tomorrow morning evening afternoon dinner
+    lunch breakfast brunch supper meal meals food dish dishes eat eating order menu restaurant restaurants place places spot
+    spots street area city town district go going get getting see visit buy find recommend recommendation recommendations
+    suggest suggestions like love enjoy prefer want need thanks thank please also ok okay fine far long short walk walks walking
+    museum museums park metro subway station bus taxi train hotel number one two three four five six seven eight nine ten first
+    second after before distance minute minutes hour hours archives trash bin bins rash guard guards bee hives spicy sichuan
+    cantonese chengdu beijing shanghai xi'an chongqing guangzhou shenzhen hangzhou bund yuyuan forbidden palace great wall
+    """.split())
+_PLAIN_ZH = re.compile(
+    '怎么走|怎么去|有没有|好吃的|可不可以|能不能|晚饭|午饭|早饭|夜宵|宵夜|早餐|午餐|晚餐|今晚|今天|明天|中午|早上|晚上|附近|周围|'
+    '哪里|哪儿|怎么|什么|推荐|好吃|好的|我们|你们|是否|比较|多远|多久|分钟|小时|路线|地铁|公交|打车|博物馆|长城|外滩|故宫|豫园|'
+    '喜欢|景点|餐厅|饭店|饭馆|小吃|火锅|川菜|粤菜|地方|谢谢|麻烦|请问|一下|一起|[哪有好的吗呢吧啊了个家去走到在从和跟与及我你想要可能是不很最离远近站店吃看逛玩买请后前]')
+_PLAIN_NOISE = re.compile(r'[\s\d，,。.、？?！!；;：:\-—"“”\'’（）()]')
+_PLAIN_WORD = re.compile(r"[a-z]+(?:['’][a-z]+)?")
+
+
+def _plain(sentence):
+    """Whether every word of the sentence is an everyday word of asking where to eat or go (review P1-A)."""
+    low = sentence.lower()
+    if any(word not in _PLAIN_EN for word in _PLAIN_WORD.findall(low)):
+        return False
+    return _PLAIN_NOISE.sub('', _PLAIN_ZH.sub('', _PLAIN_WORD.sub('', low))) == ''
+
+
 _SENTENCE = re.compile(r'[.!?。！？;；\n]+')
 
 
@@ -107,7 +138,8 @@ def _named_in(text):
         if not _ALLERGY_WORD.search(sentence):
             if _AND_MORE.search(sentence):
                 return None
-            if _WORD.search(sentence) or _BEARS_ON_IT.search(sentence) or not _ELSEWHERE.match(sentence):
+            if (_WORD.search(sentence) or _BEARS_ON_IT.search(sentence) or not _ELSEWHERE.match(sentence)
+                    or not _plain(sentence)):
                 return None
             continue
         match = next((m for m in (form.match(sentence) for form in _STRICT) if m), None)
@@ -139,7 +171,8 @@ def card(request, state):
     # The same holds for the summary, which is read like a sentence of the conversation: a food of the nine, or anyone
     # or anything that bears on it, and there is no card (review P1-1).
     if (_ALLERGY_WORD.search(state.earlier) or _AND_MORE.search(state.earlier) or _WORD.search(state.earlier)
-            or _BEARS_ON_IT.search(state.earlier)):
+            or _BEARS_ON_IT.search(state.earlier)
+            or not all(_plain(part.strip()) for part in _SENTENCE.split(state.earlier) if part.strip())):
         return None
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     # A serious reaction in the conversation or the summary, with no way to say which allergen it belongs to: no card.
