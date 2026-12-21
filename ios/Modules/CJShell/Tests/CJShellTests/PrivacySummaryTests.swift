@@ -34,6 +34,43 @@ struct PrivacySummaryTests {
         }
     }
 
+    @Test func policyUpdateNamesTheOptionalFlowsWithoutImplyingPermission() {
+        for language in [ShellLanguage.english, .chinese] {
+            let summary = everything(language)
+            let notice = PrivacySummary.updateNotice(language)
+            for word in ["1.8", language.text("Avatars", "头像"), language.text("reminders", "提醒"),
+                         language.text("feedback", "反馈"), language.text("route previews", "路线预览"),
+                         language.text("muted reminders, even defaults", "静音类别，含默认关闭项")] {
+                #expect(notice.contains(word))
+            }
+            for word in ["1.8", language.text("preset ID", "预设图编号"), language.text("No photo is uploaded", "不上传照片"),
+                         language.text("not what Lio used", "不能说明回答用过"),
+                         language.text("including defaults", "含默认关闭项"),
+                         language.text("even if you clear chat history", "清空聊天不会删除"),
+                         language.text("each feedback submission needs your agreement", "每次发送前都征求你的同意"),
+                         language.text("both coordinates to Apple Maps", "起点和终点坐标发给 Apple 地图"),
+                         language.text("manually selected points", "手动选点"), language.text("Where am I?", "我在哪")] {
+                #expect(summary.contains(word))
+            }
+        }
+    }
+
+    @Test func currentPrivacyInstructionsFollowTheAvailableControls() throws {
+        for rebuilt in [false, true] {
+            for ai in [false, true] {
+                let paths = LioPrivacyPaths(rebuilt: rebuilt, hasAIConsent: ai, memoryConsentEnabled: true,
+                                            canDeleteMemory: false, canDeleteAccount: false)
+                for language in [ShellLanguage.english, .chinese] {
+                    let lio: LioLanguage = language == .english ? .english : .chinese
+                    let choices = try #require(PrivacySummary.paragraphs(language, lioPaths: paths)
+                        .first { $0.id == "choices" }?.text)
+                    #expect(choices.contains(paths.privacy(lio)) == ai)
+                    #expect(choices.contains(paths.location(lio)) == LioLocationConsentFeature.enabledInBuild)
+                }
+            }
+        }
+    }
+
     /// #2946: policy 1.5 says what stays only on the phone, and the one exception (taxi back to the hotel).
     @Test func saysWhatStaysOnlyOnThePhoneInBothLanguages() {
         let english = PrivacySummary.paragraphs(.english).first { $0.id == "process" }?.text ?? ""

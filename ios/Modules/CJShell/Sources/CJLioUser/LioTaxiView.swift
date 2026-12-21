@@ -141,6 +141,7 @@ struct LioTaxiView: View {
             requests.retire()
         }
         .onChange(of: scenePhase) { _, phase in
+            if phase == .inactive { preview.retire() }
             if phase == .background {
                 if pickup.usesLocation { retireLocation() }
                 else { preview.retire(); requests.retire() }
@@ -195,27 +196,62 @@ struct LioTaxiView: View {
         }
     }
 
-    private func rideMap(_ driving: @escaping LioRideDirections) -> some View {
+    @ViewBuilder private func rideMap(_ driving: @escaping LioRideDirections) -> some View {
         let selected = endpoints
-        let state = preview.state(for: selected)
-        let scene = LioRideScene(endpoints: selected, state: state)
-        let revision = preview.revision
-        return LioRideMap(language: language, scene: scene, state: state)
-            .id(revision)
-            .task(id: selected.route) {
-                guard !Task.isCancelled, revision == preview.revision, sessionIsCurrent(),
-                      let route = selected.route, route.pickup.sameSelection(as: endpoints.pickup),
-                      route.destination.sameSelection(as: endpoints.destination) else { return }
-                let request = preview.begin(route)
-                let path: LioRidePath?
-                do {
-                    path = try await scene.load(using: driving)
-                } catch {
-                    path = nil
+        if let request = preview.approved(for: selected) {
+            let state = preview.state(for: selected)
+            LioRideMap(language: language, scene: LioRideScene(endpoints: selected, state: state), state: state)
+                .id(request.id)
+                .task(id: request.id) {
+                    guard !Task.isCancelled, scenePhase == .active,
+                          let scene = preview.take(request, endpoints: endpoints, sessionCurrent: sessionIsCurrent())
+                    else { return }
+                    let path: LioRidePath?
+                    do {
+                        path = try await scene.load(using: driving)
+                    } catch {
+                        path = nil
+                    }
+                    guard !Task.isCancelled, sessionIsCurrent(), scenePhase == .active else { return }
+                    preview.finish(request, path: path, endpoints: endpoints)
                 }
-                guard !Task.isCancelled, sessionIsCurrent(), scenePhase != .background else { return }
-                preview.finish(request, path: path, endpoints: endpoints)
+            Button(language.text("Close preview", "关闭预览")) { preview.skip() }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.ride.close-preview")
+        } else if let route = selected.route {
+            if preview.skipped {
+                Button(language.text("Preview route", "预览路线")) { preview.retire() }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.ride.reopen")
+            } else {
+                routeChoice(route, revision: preview.revision)
             }
+        }
+    }
+
+    private func routeChoice(_ route: LioTaxiRoute, revision: UUID) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Text(language.text(
+                "To preview a driving route, the app sends pickup and destination coordinates to Apple Maps, even if you picked them manually. If you use your current location, the pickup may be precise.",
+                "预览驾车路线时，App 会把上车点和目的地坐标发给 Apple 地图计算路线。手动选点也会发送。若使用当前位置，上车点可能是精确位置。"))
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("lio.ride.disclosure")
+            Button(language.text("Preview route", "预览路线")) {
+                guard scenePhase == .active, sessionIsCurrent(), revision == preview.revision,
+                      route.pickup.sameSelection(as: endpoints.pickup),
+                      route.destination.sameSelection(as: endpoints.destination) else { return }
+                preview.begin(route)
+            }
+            .buttonStyle(.borderedProminent)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("lio.ride.preview")
+            Button(language.text("Skip", "跳过")) { preview.skip() }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.ride.skip")
+        }
+        .padding(LioTheme.Spacing.md)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
     private var routeCard: some View {

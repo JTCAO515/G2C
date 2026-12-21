@@ -6,8 +6,7 @@ import Foundation
 /// service, with Anthropic as reader, added for policy 1.3 (#2649). What stays only on the phone added for policy 1.5 (#2946).
 /// The sign-in methods and what may happen to accounts after the beta added for policy 1.6 (#3017). Whether registration
 /// is open depends on the server, so the summary does not say it is. The setup profile added for policy 1.7 (#2672).
-/// Wording approved by the coordinator under JT's pre-authorisation (2026-11-26). Location wording follows the system
-/// permission only, because the in-app location consent (`G2CLocationConsentEnabled`) is off in build 58.
+/// Policy 1.8 (#3436): availability depends on the build and service. Seeing the notice grants no permissions.
 public enum PrivacySummary {
     struct Paragraph {
         let id: String
@@ -15,34 +14,41 @@ public enum PrivacySummary {
         let text: String
     }
 
-    static let policyURL = "https://go2china.space/privacy"
+    public static let policyURL = "https://go2china.space/privacy"
 
     public static func title(_ language: ShellLanguage) -> String { language.text("Privacy summary", "隐私摘要") }
+
+    public static func updateNotice(_ language: ShellLanguage) -> String {
+        language.text("Privacy 1.8 · Avatars, feedback and route previews. If you opt in, new messages include categories of muted reminders, even defaults. Read more.",
+                      "隐私政策 1.8 更新了头像、反馈和路线预览说明。你在「提醒」中选择分享后，新消息会附带静音类别，含默认关闭项。查看详情。")
+    }
 
     static func operatorLine(_ language: ShellLanguage) -> String {
         language.text("Go2China is operated by Guangzhou Chuangjing Technology Co., Ltd.", "Go2China 由广州创竞科技有限公司运营。")
     }
 
     static func intro(_ language: ShellLanguage) -> String {
-        language.text("This is a short summary of the Go2China Privacy Policy. The full policy is at \(policyURL) .",
-                      "这是 Go2China 隐私政策的简短摘要，完整政策见 \(policyURL) 。")
+        language.text("Go2China Privacy Policy 1.8 applies from publication. Features depend on your app version and account. Full policy: \(policyURL) .",
+                      "Go2China 隐私政策 1.8 自公布时生效。功能以你的版本和账号实际开放情况为准。完整政策见 \(policyURL) 。")
     }
 
     static func paragraphs(_ language: ShellLanguage, lioPaths: LioPrivacyPaths? = nil) -> [Paragraph] {
         [
             Paragraph(id: "process", title: language.text("What we process", "我们处理什么"), text: language.text(
-                "You sign in with an invite code, or with Apple, Google or your email, and your sign-in details stay in this device's keychain. We process what you send to Lio, the trips you save, memories you agree to keep, what you enter in the tools, and usage counts. Location is read only when you use Taxi or Nearby and allow it in the system prompt. For Taxi it goes to DiDi and for Nearby to AMap; it is not stored with your account. What you fill in on your phone, such as the show cards, medical card and back-to-hotel card, stays only on this phone and is not uploaded; when you take a taxi back to your hotel, its name and location are sent as the destination. After you sign in, we ask you to fill in your profile: what to call you and your birth year and month (no day), to address you and check that you are 18 or over. You can also tell us what you'd like Lio's help with and tick needs (vegetarian, halal, allergies, limited mobility, travelling with children or older people, or a line you write); a need is saved only if you tick it. Your profile is kept with your account on our server for you to view, change and delete; for now it is only stored and shown and is not sent to AI models.",
-                "你用邀请码，或用 Apple、Google、邮箱登录，登录凭据保存在本机钥匙串。我们处理你发给 Lio 的内容、你保存的行程、你同意保存的记忆、你在工具里输入的内容和用量计数。只有在你使用打车或附近、并在系统弹窗里允许后，才会读取位置；打车时发给滴滴，查找附近时发给高德，不和你的账号一起保存。出示卡、医疗卡、回酒店卡等你在手机上填写的内容，只存在这台手机上，不上传；打车回酒店时，酒店名称和位置会作为目的地发出。登录后我们会请你填设置资料：称呼和出生年月（只有年和月，没有日），用于称呼你、确认你年满 18 周岁；你还可以选填希望 Lio 帮你的方面，并勾选需要（素食、清真、过敏、行动不便、带小孩、带老人，和你自己写的一句话），需要里的每一项只有你勾选了才保存。设置资料随账号保存在服务器上，你可以查看、修改和删除；目前只保存和显示，还不会发给 AI 模型。")),
+                "You sign in with an invite code, or with Apple, Google or your email, and your sign-in details stay in this device's keychain. We process what you send to Lio, the trips you save, memories you agree to keep, what you enter in the tools, and usage counts. Taxi, Nearby and Where am I? read your location only with your permission in the app and the system prompt. Our Hong Kong service sends the pickup to DiDi and reduces your location to about 100 m for AMap address and nearby searches. We do not store your location with your account. What you fill in on your phone, such as the show cards, medical card and back-to-hotel card, stays only on this phone and is not uploaded; when you take a taxi back to your hotel, its name and location are sent as the destination. After you sign in, we ask you to fill in your profile: what to call you and your birth year and month (no day), to address you and check that you are 18 or over. You can also tell us what you'd like Lio's help with and tick needs (vegetarian, halal, allergies, limited mobility, travelling with children or older people, or a line you write); a need is saved only if you tick it. Your profile is kept with your account on our server for you to view, change and delete; for now it is only stored and shown and is not sent to AI models. Where available, an optional avatar saves only a preset ID with your account. No photo is uploaded. Change or remove it in Me. Update times show changes to your profile or saved memories, not what Lio used.",
+                "你用邀请码，或用 Apple、Google、邮箱登录，登录凭据保存在本机钥匙串。我们处理你发给 Lio 的内容、你保存的行程、你同意保存的记忆、你在工具里输入的内容和用量计数。你在 App 和系统弹窗里允许后，打车、附近和「我在哪」才会读取位置。香港服务把上车点发给滴滴，查附近和地址时将位置降到约 100 米精度再发给高德。位置不和账号一起保存。出示卡、医疗卡、回酒店卡等你在手机上填写的内容，只存在这台手机上，不上传；打车回酒店时，酒店名称和位置会作为目的地发出。登录后我们会请你填设置资料：称呼和出生年月（只有年和月，没有日），用于称呼你、确认你年满 18 周岁；你还可以选填希望 Lio 帮你的方面，并勾选需要（素食、清真、过敏、行动不便、带小孩、带老人，和你自己写的一句话），需要里的每一项只有你勾选了才保存。设置资料随账号保存在服务器上，你可以查看、修改和删除；目前只保存和显示，还不会发给 AI 模型。可选头像时，账号只保存预设图编号，不上传照片，可在「我的」更换或去掉。更新时间反映资料或记忆变动，不能说明回答用过哪些内容。")),
             Paragraph(id: "where", title: language.text("Where it is stored and who receives it", "存在哪、发给谁"), text: language.text(
-                "Your data is stored in Hong Kong, China (Alibaba Cloud). To reply, translate and read menus, the content is sent to Alibaba Cloud Model Studio in Beijing; some Lio chat replies are generated by DeepSeek in mainland China. Tool searches go to AMap, DiDi and VariFlight in mainland China; these requests do not include your account. Only if you agree in the app, a small sample of your chats may also be read by our staff or analysed with AI (Anthropic, United States) to improve the service, after identifying details such as phone numbers and email addresses are removed.",
-                "你的数据存放在中国香港（阿里云）。生成回答、翻译、识别菜单时，相关内容会发送到北京的阿里云百炼，部分 Lio 聊天回答由中国大陆的 DeepSeek 生成；工具查询会发给中国大陆的高德、滴滴、飞常准，这些请求不带你的账号。只有你在 App 内同意后，为改进服务，你的一小部分对话才会在去掉电话号码、邮箱等标识信息后，由我们的工作人员阅读，或用 AI（美国的 Anthropic）分析。")),
+                "Your data is stored in Hong Kong, China (Alibaba Cloud). To reply, translate and read menus, the content is sent to Alibaba Cloud Model Studio in Beijing; some Lio chat replies are generated by DeepSeek in mainland China. If you turn on sharing in Reminders, the answering model receives muted categories, including defaults, to avoid unsolicited reminders. If enabled, DeepSeek can also draft reminder suggestions from limited facts without your account or trip item name. Tool searches go to AMap, DiDi and VariFlight in mainland China; these requests do not include your account. Only if you agree in the app, a small sample of your chats may also be read by our staff or analysed with AI (Anthropic, United States) to improve the service, after identifying details such as phone numbers and email addresses are removed.",
+                "你的数据存放在中国香港（阿里云）。生成回答、翻译、识别菜单时，相关内容会发送到北京的阿里云百炼，部分 Lio 聊天回答由中国大陆的 DeepSeek 生成；如你在「提醒」里开启分享，回答模型会收到关闭的类别（含默认关闭项），以减少主动提醒。提醒建议功能开放后，DeepSeek 也可按限定事实撰写建议，不含账号或行程项名。工具查询会发给中国大陆的高德、滴滴、飞常准，这些请求不带你的账号。只有你在 App 内同意后，为改进服务，你的一小部分对话才会在去掉电话号码、邮箱等标识信息后，由我们的工作人员阅读，或用 AI（美国的 Anthropic）分析。")),
             Paragraph(id: "not", title: language.text("What we don't do", "我们不做什么"), text: language.text(
                 "We do not sell your information or use it for advertising. We do not collect passport or ID numbers, payment card numbers or your contacts.",
                 "我们不出售你的信息，也不用于广告；不收集护照等证件号码、支付卡号或你的通讯录。")),
             Paragraph(id: "keep", title: language.text("How long we keep it", "保存多久"), text: language.text(
-                "Chats, trips and memories are kept until you delete them or close your account. After the beta ends (31 December 2026), we may delete all accounts and their data; before deleting anything we will post a notice in the app and on go2china.space, at least 7 days in advance. Backups roll over after 30 days.",
-                "对话、行程和记忆保存到你删除或注销账号为止。内测期（到 2026 年 12 月 31 日）结束后，我们可能删除全部账号及其数据；删除前会在 App 里和官网 go2china.space 发公告通知，至少提前 7 天。备份按 30 天滚动。")),
-            Paragraph(id: "choices", title: language.text("Your choices", "你的选择"), text: choices(language, lioPaths: lioPaths)),
+                "Chats, trips and memories are kept until you delete them or close your account. Muted categories sent with messages remain on message receipts until account deletion, even if you clear chat history. Submitted feedback and its question ID also stay with your account until deletion. After the beta ends (31 December 2026), we may delete all accounts and their data; before deleting anything we will post a notice in the app and on go2china.space, at least 7 days in advance. Backups roll over after 30 days.",
+                "对话、行程和记忆保存到你删除或注销账号为止。随消息发送的静音类别保留在消息回执中，清空聊天不会删除。它们和你提交的反馈及相关提问编号都保存至注销账号。内测期（到 2026 年 12 月 31 日）结束后，我们可能删除全部账号及其数据；删除前会在 App 里和官网 go2china.space 发公告通知，至少提前 7 天。备份按 30 天滚动。")),
+            Paragraph(id: "choices", title: language.text("Your choices", "你的选择"), text: language.text(
+                "AI processing starts on for new sign-ins without a saved choice. Memory suggestions, location and chat review each ask first. Where available, each feedback submission needs your agreement. Only if you choose to preview a driving route will the app send both coordinates to Apple Maps, even for manually selected points. ",
+                "首次登录且没有已存选择时，AI 处理默认开启。记忆建议、定位和对话审阅分别询问。反馈功能开放后，每次发送前都征求你的同意。只有你选择预览驾车路线，App 才把起点和终点坐标发给 Apple 地图，手动选点也一样。") + choices(language, lioPaths: lioPaths)),
             Paragraph(id: "adults", title: language.text("Adults only", "成年人使用"), text: language.text(
                 "Go2China is for adults aged 18 and over.", "Go2China 面向 18 周岁及以上的成年人。")),
         ]
@@ -56,6 +62,12 @@ public enum PrivacySummary {
         }
         let lioLanguage: LioLanguage = language == .english ? .english : .chinese
         var instructions: [String] = []
+        if let path = lioPaths.aiChoices(lioLanguage) {
+            instructions.append(language.text("Manage AI processing under \(path).", "在\(path)管理 AI 处理。"))
+        }
+        if let path = lioPaths.locationChoice(lioLanguage) {
+            instructions.append(language.text("Manage location under \(path).", "在\(path)管理定位。"))
+        }
         if let path = lioPaths.memoryDeletion(lioLanguage) {
             instructions.append(language.text("You can delete memories under \(path).", "你可以在\(path)里删除记忆。"))
         }

@@ -1022,7 +1022,8 @@ private var developmentHostEnvironment: [String: String] {
                                            credentials: credentials, firstChatRecovery: recovery,
                                            validate: { try lifetime.validate() })
         // #2852: none while `G2CReminderMutedHeaderEnabled` is off.
-        lioClient.mutedReminderKinds = LioReminderMutedKinds.provider(account: configuration.accountID.uuidString)
+        lioClient.mutedReminderKinds = LioReminderMutedKinds.provider(
+            account: configuration.accountID, messageDirectory: root, isCurrent: { lifetime.current })
         let lioService = LioService.signedTimeline(lioClient, readFailed: { error in
             let observation = lioClient.lastObservation.flatMap { $0.kind == .timeline ? $0 : nil }
             LioDiagnosticLog.shared.record(error: error, stage: .timeline, observation: observation)

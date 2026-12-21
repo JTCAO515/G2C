@@ -44,20 +44,43 @@ import Testing
         #expect(!LioReminderMutedKinds.enabled(infoValue: nil))
         #expect(!LioReminderMutedKinds.enabled(infoValue: "NO"))
         #expect(LioReminderMutedKinds.enabled(infoValue: "YES"))
-        #expect(LioReminderMutedKinds.provider(account: "a", enabled: false, defaults: defaults()) == nil)
+        let account = UUID()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(account.uuidString)
+        #expect(LioReminderMutedKinds.provider(account: account, messageDirectory: root, isCurrent: { true },
+                                                enabled: false, defaults: defaults()) == nil)
+    }
+
+    @Test func noChoiceDoesNotShareEvenTheDefaultMutedKinds() throws {
+        let account = UUID()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(account.uuidString)
+        let read = LioReminderMutedKinds.provider(account: account, messageDirectory: root, isCurrent: { true },
+                                                  enabled: true, defaults: defaults())
+        let provider = try #require(read)
+        #expect(provider().isEmpty)
     }
 
     @Test func aSendReadsTheKindsThatAreOffAtThatMoment() throws {
         let store = defaults()
-        let provider = try #require(LioReminderMutedKinds.provider(account: "6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01",
-                                                                   enabled: true, defaults: store))
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        func optedIn(_ id: String) throws -> @MainActor () -> [String] {
+            let account = try #require(UUID(uuidString: id))
+            let root = folder.appendingPathComponent(id)
+            let consent = LioConsent.forSignedIn(store: .init(directory: LioConsentStore.storageDirectory(inMessageDirectory: root)))
+            let optedIn = consent.setMutedReminderSharing(true, isCurrent: { true })
+            try #require(optedIn)
+            let read = LioReminderMutedKinds.provider(account: account, messageDirectory: root, isCurrent: { true },
+                                                      enabled: true, defaults: store)
+            return try #require(read)
+        }
+        let provider = try optedIn("6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01")
         let settings = LioReminderSettingsStore(defaults: store, scope: scope)
         #expect(provider() == settings.load().mutedKinds.map(\.key))
         #expect(!provider().contains("closed_day"))
         settings.edit { $0.set(.closedDay, .off) }
         #expect(provider().contains("closed_day"))
-        let other = try #require(LioReminderMutedKinds.provider(account: "0B8E4D77-91A3-4E0C-8D62-3A5F7C19E2B4",
-                                                                enabled: true, defaults: store))
+        let other = try optedIn("0B8E4D77-91A3-4E0C-8D62-3A5F7C19E2B4")
+        #expect(other() == ["flight_change", "train_check", "leave"])
         #expect(!other().contains("closed_day"))
     }
 

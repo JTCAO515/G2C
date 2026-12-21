@@ -5,6 +5,22 @@ import Testing
 /// #1753 (W4-9): "Not helpful" under answers is off unless the build says YES, reads the approved wording,
 /// and keeps details within 500 characters and 6000 UTF-8 bytes.
 struct LioAnswerFeedbackTests {
+    @MainActor @Test func eachFeedbackStepRequiresItsOwnSingleDecision() {
+        var posts: [String] = []
+        let declined = LioFeedbackChoice { posts.append("declined") }
+        declined.decide(agree: false)
+        declined.decide(agree: true)
+        #expect(posts.isEmpty)
+        let first = LioFeedbackChoice { posts.append("report") }
+        first.decide(agree: true)
+        first.decide(agree: true)
+        #expect(posts == ["report"])
+        LioFeedbackChoice { posts.append("discarded details") }.decide(agree: false)
+        #expect(posts == ["report"])
+        LioFeedbackChoice { posts.append("details") }.decide(agree: true)
+        #expect(posts == ["report", "details"])
+    }
+
     @Test func detailsAreCleanedOfControlCharactersTheServerCountsAsBlank() {
         // Python's str.strip() treats U+001C–U+001F as blank; Foundation's trimming does not.
         #expect(LioAnswerFeedbackFeature.cleanedDetails("\u{1C}\u{1D} \u{1E}\n\u{1F}").isEmpty)
@@ -21,6 +37,8 @@ struct LioAnswerFeedbackTests {
         #expect(!ledger.contains(messageID: "m2", text: "This answer didn't help."), "another answer")
         #expect(!ledger.contains(messageID: "m1", text: "This answer didn't help"), "other words")
         #expect(!ledger.contains(messageID: "m1", text: "Wrong exit"), "details are their own line")
+        ledger.record(messageID: "m1", text: "Café")
+        #expect(!ledger.contains(messageID: "m1", text: "Cafe\u{301}"), "UTF-8 spelling matters")
     }
 
     @Test func flagIsOffUnlessTheBuildSaysYes() {

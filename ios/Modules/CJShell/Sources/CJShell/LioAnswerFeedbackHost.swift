@@ -31,6 +31,7 @@ import CJLioUser
     private var seenSaved: Set<Data> = []
     private var attempts: [Key: Attempt] = [:]
     private var busy = false
+    private var invalidated = false
 
     /// `client` must be Lio's own: never the engineering answer surface's (see `FeedbackContainerHost`).
     /// `maximumRecords` is the limit its pending store was made with.
@@ -55,7 +56,46 @@ import CJLioUser
     }
 
     /// Callback-free: retires queued work when the session ends.
-    public func invalidate() { presentation.replace(binding: nil) }
+    public func invalidate() {
+        invalidated = true
+        presentation.replace(binding: nil)
+    }
+
+    public func pendingFeedback() async -> [LioPendingFeedback]? {
+        guard !invalidated, !busy, let binding = currentBinding() else { return nil }
+        busy = true
+        defer { busy = false }
+        presentation.replace(binding: binding)
+        guard let saved = await savedLines(), currentBinding() == binding, !invalidated else { return nil }
+        return saved.compactMap { line in
+            guard let messageID = line.messageID, !arrived.contains(Data(line.id.utf8)) else { return nil }
+            return LioPendingFeedback(actionID: line.id, messageID: messageID, text: line.problem) { [weak self] in
+                guard let self else { return .unavailable }
+                return await self.retryOriginal(line, binding: binding)
+            }
+        }
+    }
+
+    /// A reviewed original can only be queried and, on an explicit null receipt, resent. Never create a replacement.
+    private func retryOriginal(_ line: SavedLine, binding: FeedbackBinding) async -> LioAnswerFeedbackOutcome {
+        guard !busy, !invalidated, line.messageID != nil, currentBinding() == binding else { return .unavailable }
+        busy = true
+        defer { busy = false }
+        presentation.replace(binding: binding)
+        guard let saved = await savedLines(),
+              saved.contains(where: { $0.id == line.id && $0.inputSHA256 == line.inputSHA256 }),
+              currentBinding() == binding, !invalidated else { return .notSent }
+        switch await lookUp(line.id) {
+        case .arrived: break
+        case .noSuchLine:
+            guard currentBinding() == binding, !invalidated, await resend(line.id) else { return .notSent }
+        case .unknown: return .notSent
+        }
+        guard currentBinding() == binding, !invalidated else { return .unavailable }
+        arrived.insert(Data(line.id.utf8))
+        report(line)
+        return .sent
+    }
 
     /// `userRetry` is true only for the traveller's own tap on "try again": then a saved line the server says it has no
     /// record of is sent again under its own ID and exact bytes (#1855, once per such answer); a first tap never does.
@@ -63,27 +103,33 @@ import CJLioUser
         guard !busy else { return .notSent }
         busy = true
         defer { busy = false }
-        // The first text for a step is the one kept; a repeat call for the same step reuses its line.
+        // Consent covers the frozen UTF-8, including when a previous attempt stopped before the save.
         var attempt = attempts[key] ?? Attempt(messageID: messageID, problem: problem)
+        guard attempt.problem.utf8.elementsEqual(problem.utf8) else { return .notSent }
         attempts[key] = attempt
         if let id = attempt.actionID, arrived.contains(Data(id.utf8)) { return .sent }
         guard open(messageID: messageID) else { return .unavailable }
         guard let saved = await savedLines() else { return .notSent }
         for line in saved { seenSaved.insert(Data(line.id.utf8)) }
-        for id in saved.map(\.id) where !arrived.contains(Data(id.utf8)) {
-            switch await lookUp(id) {
-            case .arrived: if let line = saved.first(where: { $0.id == id }) { report(line) }
+        if attempt.actionID == nil {
+            let matches = saved.filter { $0.matches(messageID: messageID, problem: problem) }
+            // No order in the journal identifies which of two identical lines the traveller chose.
+            guard matches.count <= 1 else { return .notSent }
+            attempt.actionID = matches.first?.id
+            attempts[key] = attempt
+        }
+        for line in saved where !arrived.contains(Data(line.id.utf8)) {
+            switch await lookUp(line.id) {
+            case .arrived: break
             case .noSuchLine:
-                guard userRetry, await resend(id) else { return .notSent }
-                if let line = saved.first(where: { $0.id == id }) { report(line) }
+                // Retrying B cannot authorize a POST of A, even for the same account.
+                guard userRetry, line.matches(messageID: messageID, problem: problem),
+                      attempt.actionID == line.id,
+                      await resend(line.id) else { return .notSent }
             case .unknown: return .notSent
             }
-            arrived.insert(Data(id.utf8))
-        }
-        if attempt.actionID == nil, let id = saved.first(where: { $0.matches(messageID: messageID, problem: attempt.problem) })?.id {
-            // Made by an earlier host for this message and text (the app went to the background, or reconnected).
-            attempt.actionID = id
-            attempts[key] = attempt
+            report(line)
+            arrived.insert(Data(line.id.utf8))
         }
         if let id = attempt.actionID {
             if arrived.contains(Data(id.utf8)) { return .sent }
@@ -124,7 +170,7 @@ import CJLioUser
 
     /// Points the shared presentation at this answer's message (message only, no run).
     private func open(messageID: String) -> Bool {
-        guard let binding = currentBinding(), let context = try? FeedbackContext(messageID: messageID) else {
+        guard !invalidated, let binding = currentBinding(), let context = try? FeedbackContext(messageID: messageID) else {
             presentation.replace(binding: nil)
             return false
         }
@@ -134,6 +180,7 @@ import CJLioUser
 
     private struct SavedLine {
         let id: String
+        let inputSHA256: String
         /// The message of a line shaped like Lio's own (this message alone, no expectation); nil for any other line.
         let messageID: String?
         let problem: String
@@ -157,7 +204,8 @@ import CJLioUser
                       only.kind == .message else { return nil }
                 return only.id
             }
-            return SavedLine(id: pending.actionID, messageID: own, problem: action?.problem ?? "")
+            return SavedLine(id: pending.actionID, inputSHA256: pending.inputSHA256,
+                             messageID: own, problem: action?.problem ?? "")
         }
     }
 

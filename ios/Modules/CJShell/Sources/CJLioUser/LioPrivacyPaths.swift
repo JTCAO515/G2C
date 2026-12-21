@@ -31,6 +31,14 @@ public struct LioPrivacyPaths: Sendable {
         return privacyAndData(language) + language.text(" → Location", "→「位置」")
     }
 
+    package func aiChoices(_ language: LioLanguage) -> String? {
+        hasAIConsent ? privacy(language) : nil
+    }
+
+    package func locationChoice(_ language: LioLanguage) -> String? {
+        LioLocationConsentFeature.enabledInBuild ? location(language) : nil
+    }
+
     public func memoryDeletion(_ language: LioLanguage) -> String? {
         guard canDeleteMemory else { return nil }
         return rebuilt ? language.text("Me → What Lio knows about you", "「我的」→「Lio 对你的了解」")

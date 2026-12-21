@@ -3262,6 +3262,14 @@ import CryptoKit
                     XCTAssertFalse(line.exists, "the feedback flag does not turn on the AI line")
                 }
                 notHelpful.tap()
+                let decline = app.alerts.buttons[en ? "Don’t send" : "不发送"]
+                let agree = app.alerts.buttons[en ? "Agree and send" : "同意并发送"]
+                XCTAssertTrue(decline.waitForExistence(timeout: 4))
+                decline.tap()
+                XCTAssertTrue(notHelpful.waitForExistence(timeout: 4))
+                notHelpful.tap()
+                XCTAssertTrue(agree.waitForExistence(timeout: 4))
+                agree.tap()
                 let sent = app.descendants(matching: .any)["lio.answer.feedback.sent"]
                 XCTAssertTrue(sent.waitForExistence(timeout: 8))
                 XCTAssertEqual(sent.label, en ? "Thanks, we got it." : "已收到，谢谢。")
@@ -3282,6 +3290,13 @@ import CryptoKit
                 let sheet = XCTAttachment(screenshot: app.screenshot())
                 sheet.name = "answer-feedback-details-\(language)"; sheet.lifetime = .keepAlways; add(sheet)
                 send.tap()
+                XCTAssertTrue(decline.waitForExistence(timeout: 4))
+                decline.tap()
+                XCTAssertTrue(field.waitForExistence(timeout: 4))
+                XCTAssertTrue(send.isEnabled)
+                send.tap()
+                XCTAssertTrue(agree.waitForExistence(timeout: 4))
+                agree.tap()
                 XCTAssertTrue(field.waitForNonExistence(timeout: 8))
                 XCTAssertTrue(sent.waitForExistence(timeout: 8))
                 XCTAssertTrue(details.waitForNonExistence(timeout: 8), "details go once")
@@ -3308,6 +3323,9 @@ import CryptoKit
             let notHelpful = app.buttons["lio.answer.feedback.not-helpful"]
             XCTAssertTrue(notHelpful.waitForExistence(timeout: 20), app.debugDescription)
             notHelpful.tap()
+            let agree = app.alerts.buttons[en ? "Agree and send" : "同意并发送"]
+            XCTAssertTrue(agree.waitForExistence(timeout: 4))
+            agree.tap()
             let retry = app.buttons["lio.answer.feedback.retry"]
             XCTAssertTrue(retry.waitForExistence(timeout: 8))
             XCTAssertEqual(retry.label, en ? "Not sent. Tap to try again." : "没发出去，点此重试。")
@@ -3315,6 +3333,8 @@ import CryptoKit
             let failed = XCTAttachment(screenshot: app.screenshot())
             failed.name = "answer-feedback-not-sent-\(language)"; failed.lifetime = .keepAlways; add(failed)
             retry.tap()
+            XCTAssertTrue(agree.waitForExistence(timeout: 4))
+            agree.tap()
             let sent = app.descendants(matching: .any)["lio.answer.feedback.sent"]
             XCTAssertTrue(sent.waitForExistence(timeout: 8))
             XCTAssertEqual(sent.label, en ? "Thanks, we got it." : "已收到，谢谢。")

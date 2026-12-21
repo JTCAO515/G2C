@@ -48,17 +48,39 @@ struct LioRidePreview {
 
     private(set) var revision = UUID()
     private var current: Request?
+    private var started = false
+    private(set) var skipped = false
     private var result: State = .loading
 
     mutating func retire() {
         revision = UUID()
         current = nil
+        skipped = false
         result = .loading
     }
 
-    mutating func begin(_ route: LioTaxiRoute) -> Request {
+    mutating func skip() {
+        retire()
+        skipped = true
+    }
+
+    /// A preview choice belongs to just these two selections and this presentation.
+    func approved(for endpoints: LioTaxiEndpoints) -> Request? {
+        guard let current, matches(current, endpoints) else { return nil }
+        return current
+    }
+
+    mutating func take(_ request: Request, endpoints: LioTaxiEndpoints, sessionCurrent: Bool) -> LioRideScene? {
+        guard sessionCurrent, !started, approved(for: endpoints)?.id == request.id else { return nil }
+        started = true
+        return LioRideScene(endpoints: endpoints, state: .loading)
+    }
+
+    @discardableResult mutating func begin(_ route: LioTaxiRoute) -> Request {
         let request = Request(route: route)
         current = request
+        skipped = false
+        started = false
         result = .loading
         return request
     }
