@@ -1,5 +1,6 @@
-"""S25 (coordinator 12-16): s-api-flag.sh writes CJ_ME_PROFILE (`on` only) to api.env only. It refuses `set` while
-common.env or worker.env holds the name, or on an image that does not register it; `unset` gives back the same bytes;
+"""s-api-flag.sh writes the three Me switches (`on` only) to api.env only. It refuses changes while
+common.env, worker.env or switches.env holds a managed name, or on an image that does not register it;
+`unset` gives back the same bytes;
 and every other api.env line stays byte for byte. The bash wrapper's argument checks run with a fake `timeout` and a
 failing `ssh`. The host program runs against a fake /srv/g2c-beta: `docker exec` answers the read-back from the fake
 api.env, `docker compose up` records a recreate, and `systemctl` says the backup is inactive. Nothing here reaches
@@ -22,6 +23,9 @@ from cj_api import me_profile
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / 'deploy/release-tools/s-api-flag.sh'
 NAME = 'CJ_ME_PROFILE'
+MEMORY = 'CJ_ME_MEMORY_UPDATES'
+AVATAR = 'CJ_ME_AVATAR'
+ME_KEYS = (NAME, MEMORY, AVATAR)
 IMAGE, IMAGE_ID = 'g2c-beta:fake', 'sha256:' + 'f' * 64
 API = 'CJ_FIXTURE_API_SECRET=fixture-only\nCJ_LIO_ANSWER_RICH=on\n'
 COMMON = 'CJ_BETA_SUBJECTS_JSON=[]\n'
@@ -40,7 +44,10 @@ if args[:1]==['exec']:
         k,_,v=line.partition(b'=')
         values.setdefault(k.decode(),v.decode())
     keys=json.loads(os.environ['FAKE_KEYS'])
-    print(json.dumps(dict(known=json.loads(os.environ['FAKE_KNOWN']),seen={k:values.get(k) for k in keys})));sys.exit(0)
+    if os.environ['FAKE_BAD_READBACK'] and (state/'recreates').exists() and (state/'recreates').read_text()=='up\n':
+        values.pop(os.environ['FAKE_BAD_READBACK'],None)
+    print(json.dumps(dict(known=json.loads(os.environ['FAKE_KNOWN']),seen={k:values.get(k) for k in keys},
+                          hot=json.loads(os.environ['FAKE_HOT']))));sys.exit(0)
 if args[:1]==['compose']:
     assert args[-5:]==['up','-d','--no-deps','--force-recreate','api'],args
     (state/'started').write_text(datetime.now(timezone.utc).isoformat().replace('+00:00','Z'))
@@ -76,7 +83,7 @@ def sha(b):
 
 
 class FakeHost:
-    def __init__(self, tmp_path, *, api=API, worker='', common=COMMON, known=(NAME,)):
+    def __init__(self, tmp_path, *, api=API, worker='', common=COMMON, known=ME_KEYS, hot=(), bad_readback=''):
         self.root = tmp_path / 'srv'
         (self.root / 'probes').mkdir(parents=True)
         self.state = tmp_path / 'state'
@@ -103,6 +110,8 @@ class FakeHost:
             text = text.replace(old, new)
         self.program = text
         self.known = list(known)
+        self.hot = list(hot)
+        self.bad_readback = bad_readback
 
     def write(self, name, content):
         path = self.root / name
@@ -119,7 +128,8 @@ class FakeHost:
     def run(self, *args):
         env = dict(os.environ, PATH=str(self.bin) + ':' + os.environ['PATH'], FAKE_ROOT=str(self.root),
                    FAKE_STATE=str(self.state), FAKE_KEYS=json.dumps(list(constants()['KEYS'])),
-                   FAKE_KNOWN=json.dumps(self.known), FAKE_IMAGE=IMAGE, FAKE_IMAGE_ID=IMAGE_ID)
+                   FAKE_KNOWN=json.dumps(self.known), FAKE_IMAGE=IMAGE, FAKE_IMAGE_ID=IMAGE_ID,
+                   FAKE_HOT=json.dumps(self.hot), FAKE_BAD_READBACK=self.bad_readback)
         result = subprocess.run([sys.executable, '-', *args], input=self.program, env=env, cwd=str(self.root),
                                 capture_output=True, text=True, timeout=120)
         lines = result.stdout.strip().splitlines()
@@ -149,11 +159,13 @@ def wrapper(*args, tmp_path):
     return result.returncode, reached
 
 
-def test_the_only_key_is_the_api_reader_and_set_writes_only_on():
+def test_supported_keys_are_me_api_switches_and_set_writes_only_on():
     assert NAME == me_profile.SWITCH and 'on' in me_profile.MODES
     assert NAME in configuration.LIO_SWITCHES and NAME not in configuration.COMMON_ENV_NAMES
     c = constants()
-    assert c['PROFILE'] == NAME and c['KEYS'] == (NAME,) and c['ON'] == {NAME: 'on'}
+    assert c['PROFILE'] == NAME and c['KEYS'] == ME_KEYS and c['ON'] == dict.fromkeys(ME_KEYS, 'on')
+    assert c['AVATAR'] == me_profile.AVATAR_SWITCH and AVATAR in configuration.LIO_SWITCHES
+    assert MEMORY not in configuration.LIO_SWITCHES | configuration.COMMON_ENV_NAMES
     assert me_profile.MIN_AGE_KEY not in SCRIPT.read_text().split("<<'PY'\n", 1)[1]
     with patch.dict(os.environ, {NAME: c['ON'][NAME]}, clear=True):
         assert me_profile.profile_enabled() is True
@@ -161,66 +173,73 @@ def test_the_only_key_is_the_api_reader_and_set_writes_only_on():
         assert me_profile.profile_enabled() is False
 
 
-def test_wrapper_arguments(tmp_path):
-    code, reached = wrapper('set', NAME + '=on', tmp_path=tmp_path)
-    assert code == 0 and reached is not None and ('set ' + NAME + '=on') in reached
-    for bad in ('1', 'off', 'true', 'on ', ''):
-        code, reached = wrapper('set', NAME + '=' + bad, tmp_path=tmp_path)
+@pytest.mark.parametrize('key', ME_KEYS)
+def test_wrapper_arguments(tmp_path, key):
+    code, reached = wrapper('set', key + '=on', tmp_path=tmp_path)
+    assert code == 0 and reached is not None and ('set ' + key + '=on') in reached
+    for bad in ('1', 'off', 'true', 'on ', '', 'on$(false)'):
+        code, reached = wrapper('set', key + '=' + bad, tmp_path=tmp_path)
         assert code == 1 and reached is None, bad
     for args in (('set', 'CJ_ME_PROFILE_MIN_AGE=18'), ('set', 'CJ_LIO_ANSWER_RICH=on'),
-                 ('unset', 'CJ_LIO_ANSWER_RICH', 'unchecked'), ('unset', NAME), ('unset', NAME, 'abc'),
-                 ('set', NAME + '=on', '--unset', 'CJ_LIO_TRIP_AUTOSAVE'), ('show', 'x'), ('lab-off',)):
+                 ('unset', 'CJ_LIO_ANSWER_RICH', 'unchecked'), ('unset', key), ('unset', key, 'abc'),
+                 ('set', key + '=on', '--unset', 'CJ_LIO_TRIP_AUTOSAVE'), ('show', 'x'), ('lab-off',)):
         code, reached = wrapper(*args, tmp_path=tmp_path)
         assert code == 1 and reached is None, args
     for expect in ('unchecked', 'a' * 64):
-        code, reached = wrapper('unset', NAME, expect, tmp_path=tmp_path)
+        code, reached = wrapper('unset', key, expect, tmp_path=tmp_path)
         assert code == 0 and reached is not None
     code, reached = wrapper('show', tmp_path=tmp_path)
     assert code == 0 and reached is not None
 
 
-def test_set_then_unset_on_a_fake_host_gives_back_the_same_bytes(tmp_path):
+@pytest.mark.parametrize('key', ME_KEYS)
+def test_set_then_unset_on_a_fake_host_gives_back_the_same_bytes(tmp_path, key):
     fake = FakeHost(tmp_path)
     before = fake.read('api.env')
     code, report, err = fake.run('show')
-    assert code == 0 and report['present'] == {NAME: 0} and report['registered'] == {'profile': True}
-    assert report['in_common'] == {NAME: False} and report['in_worker'] == {NAME: False}
-    code, report, err = fake.run('set', NAME + '=on')
+    assert code == 0 and report['present'] == dict.fromkeys(ME_KEYS, 0)
+    assert report['registered'] == {'profile': True, 'memory_updates': True, 'avatar': True}
+    assert report['in_common'] == report['in_worker'] == report['in_hot'] == dict.fromkeys(ME_KEYS, False)
+    off = dict.fromkeys(ME_KEYS)
+    code, report, err = fake.run('set', key + '=on')
     assert code == 0 and report['ok'] is True, (err, report)
-    assert report['before'] == sha(before) and report['seen'] == {NAME: 'on'} and report['seen_before'] == {NAME: None}
-    assert fake.read('api.env') == before + NAME.encode() + b'=on\n' and fake.recreates() == 1
+    assert report['before'] == sha(before) and report['seen'] == {**off, key: 'on'} and report['seen_before'] == off
+    assert fake.read('api.env') == before + key.encode() + b'=on\n' and fake.recreates() == 1
     # the secret's value never leaves the host
     assert 'fixture-only' not in json.dumps(report) and 'fixture-only' not in err
     # running it again changes nothing and recreates nothing
-    code, report, err = fake.run('set', NAME + '=on')
+    code, report, err = fake.run('set', key + '=on')
     assert code == 0 and report['changed'] is False and fake.recreates() == 1
     # unset with a wrong sha writes nothing
-    code, report, err = fake.run('unset', NAME, 'b' * 64)
-    assert code != 0 and fake.read('api.env') == before + NAME.encode() + b'=on\n' and fake.recreates() == 1
+    code, report, err = fake.run('unset', key, 'b' * 64)
+    assert code != 0 and fake.read('api.env') == before + key.encode() + b'=on\n' and fake.recreates() == 1
     # unset with the "before" sha gives back the original bytes
-    code, report, err = fake.run('unset', NAME, sha(before))
-    assert code == 0 and report['ok'] is True and report['seen'] == {NAME: None}, (err, report)
+    code, report, err = fake.run('unset', key, sha(before))
+    assert code == 0 and report['ok'] is True and report['seen'] == off, (err, report)
     assert fake.read('api.env') == before and fake.recreates() == 2
     assert not list((fake.root).glob('.api.env*'))
 
 
 @pytest.mark.parametrize('where', ['common.env', 'worker.env'])
-def test_set_refuses_while_another_file_holds_the_name(tmp_path, where):
+@pytest.mark.parametrize('key', ME_KEYS)
+def test_set_refuses_while_another_file_holds_the_name(tmp_path, where, key):
     files = dict(common=COMMON, worker='')
-    files[where.split('.')[0]] += NAME + '=on\n'
+    files[where.split('.')[0]] += key + '=on\n'
     fake = FakeHost(tmp_path, **files)
     before = fake.read('api.env')
-    code, report, err = fake.run('set', NAME + '=on')
+    code, report, err = fake.run('set', key + '=on')
     assert code != 0 and where in err and fake.read('api.env') == before and fake.recreates() == 0
 
 
-def test_set_refuses_on_an_image_that_does_not_register_it(tmp_path):
-    fake = FakeHost(tmp_path, known=())
+@pytest.mark.parametrize(('key', 'label'), ((NAME, 'profile'), (MEMORY, 'memory_updates'), (AVATAR, 'avatar')))
+def test_set_refuses_on_an_image_that_does_not_register_it(tmp_path, key, label):
+    fake = FakeHost(tmp_path, known=set(ME_KEYS) - {key})
     before = fake.read('api.env')
-    code, report, err = fake.run('set', NAME + '=on')
+    code, report, err = fake.run('set', key + '=on')
     assert code != 0 and 'does not register' in err and fake.read('api.env') == before and fake.recreates() == 0
     code, report, err = fake.run('show')
-    assert code == 0 and report['registered'] == {'profile': False}
+    assert code == 0 and report['registered'] == {
+        **dict.fromkeys(('profile', 'memory_updates', 'avatar'), True), label: False}
 
 
 def test_host_program_refuses_other_keys_and_values(tmp_path):
@@ -231,3 +250,72 @@ def test_host_program_refuses_other_keys_and_values(tmp_path):
         code, report, err = fake.run(*args)
         assert code != 0 and 'bad argument' in err, args
     assert fake.read('api.env') == before and fake.recreates() == 0
+
+
+@pytest.mark.parametrize('key', ME_KEYS)
+def test_refuses_hot_copy_even_if_cold_unset_would_be_a_noop(tmp_path, key):
+    fake = FakeHost(tmp_path, hot=(key,))
+    before = fake.read('api.env')
+    code, report, _ = fake.run('show')
+    assert code == 0 and report['in_hot'] == {k: k == key for k in ME_KEYS}
+    for args in (('set', key + '=on'), ('unset', key, sha(before))):
+        code, _, err = fake.run(*args)
+        assert code != 0 and 'switches.env' in err
+        assert fake.read('api.env') == before and fake.recreates() == 0
+
+
+def test_reverse_order_rollback_preserves_sibling_and_original_bytes(tmp_path):
+    fake = FakeHost(tmp_path, api=API.rstrip('\n') + '\n' + NAME + '=on')
+    original = fake.read('api.env')
+    code, first, err = fake.run('set', MEMORY + '=on')
+    assert code == 0 and first['seen'] == {NAME: 'on', MEMORY: 'on', AVATAR: None}, err
+    after_first = fake.read('api.env')
+    code, second, err = fake.run('set', AVATAR + '=on')
+    assert code == 0 and second['seen'] == dict.fromkeys(ME_KEYS, 'on'), err
+    full = fake.read('api.env')
+    code, _, err = fake.run('unset', MEMORY, first['before'])
+    assert code != 0 and 'expected file' in err and fake.read('api.env') == full and fake.recreates() == 2
+    for key, receipt, expected in ((AVATAR, second, after_first), (MEMORY, first, original)):
+        code, report, err = fake.run('unset', key, receipt['before'])
+        assert code == 0 and report['ok'] and fake.read('api.env') == expected, (report, err)
+    assert fake.recreates() == 4
+
+
+@pytest.mark.parametrize('key', (MEMORY, AVATAR))
+def test_failed_recreate_readback_restores_original_bytes_and_settings(tmp_path, key):
+    fake = FakeHost(tmp_path, api=API + NAME + '=on\n', bad_readback=key)
+    before = fake.read('api.env')
+    code, report, err = fake.run('set', key + '=on')
+    assert code != 0 and report['ok'] is False and report['restore'] == 'ok', (report, err)
+    assert report['seen_after_restore'] == {NAME: 'on', MEMORY: None, AVATAR: None}
+    assert fake.read('api.env') == before and sha(before) == report['before'] and fake.recreates() == 2
+    assert not list(fake.root.glob('.api.env*'))
+
+
+@pytest.mark.parametrize('memory_known', (False, True))
+def test_probe_checks_memory_in_the_image_loader_and_masks_values(tmp_path, capsys, memory_known):
+    from deploy.hk import hot_switches
+
+    prog = ast.parse(program())
+    assignment = next(node for node in prog.body if isinstance(node, ast.Assign)
+                      and ast.unparse(node.targets[0]) == 'PROBE')
+    code = eval(compile(ast.Expression(assignment.value), 'probe', 'eval'), constants())
+    path = tmp_path / 'api.env'
+    path.write_text(''.join(k + '=fixture-only\n' for k in sorted(configuration.SECRET_FILES['api']['api']))
+                    + NAME + '=private\n')
+    path.chmod(0o600)
+    load_environment = configuration.load_secret_environment
+
+    def load(role, *, root=tmp_path):
+        if root != tmp_path and not memory_known:
+            raise ValueError('explicit_secret_environment_fields_required')
+        load_environment(role, root=root)
+
+    with (patch.dict(os.environ, {}, clear=True),
+          patch.object(configuration, 'load_secret_environment', side_effect=load),
+          patch.object(hot_switches, 'read', return_value={AVATAR: 'on', 'CJ_LIO_CARDS': 'on'})):
+        exec(code, {})
+    got = json.loads(capsys.readouterr().out)
+    assert set(got['known']) == ({NAME, AVATAR, MEMORY} if memory_known else {NAME, AVATAR})
+    assert got['seen'] == {NAME: 'unexpected', MEMORY: None, AVATAR: None}
+    assert got['hot'] == [AVATAR]
