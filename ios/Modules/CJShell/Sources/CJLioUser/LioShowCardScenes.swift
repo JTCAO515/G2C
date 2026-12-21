@@ -4,13 +4,14 @@ import Foundation
 /// The driver sign (#1550) is one kind of show card.
 struct LioShowCardContent: Equatable, Sendable {
     enum Presentation: Equatable, Sendable {
-        case general, driver, frontDesk
+        case general, driver, frontDesk, allergy
 
-        var greeting: String {
+        var greeting: String? {
             switch self {
             case .general: "您好："
             case .driver: "师傅您好，请送我到："
             case .frontDesk: "您好，我想办理："
+            case .allergy: nil
             }
         }
     }
@@ -38,10 +39,14 @@ struct LioShowCardContent: Equatable, Sendable {
     /// under 您好，我想办理：. The driver's opening line is its own request and keeps its wording.
     var brightFace: (greeting: String?, main: String) {
         let hello = "您好，"
-        guard presentation != .driver else { return (presentation.greeting, mainZH) }
+        if presentation == .driver || presentation == .allergy { return (presentation.greeting, mainZH) }
         if leadZH?.hasPrefix("您好") == true || mainZH.hasPrefix("您好！") { return (nil, mainZH) }
         guard mainZH.hasPrefix(hello), mainZH.count > hello.count else { return (presentation.greeting, mainZH) }
         return (Presentation.general.greeting, String(mainZH.dropFirst(hello.count)))
+    }
+
+    var brightFaceClosing: String? {
+        presentation == .allergy || detailsZH.contains("谢谢！") ? nil : "谢谢！"
     }
 
     static func driver(nameZH: String, nameEN: String?, addressZH: String?, requestZH: String?) -> Self {

@@ -110,8 +110,8 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         let details: LioShowCardDetails?
     }
 
-    /// Nothing saved, a damaged file or a newer file all read as nothing remembered.
-    func load() throws -> LioShowCardDetails {
+    /// A missing file starts empty. A read that will authorize a replacement must also understand the archive.
+    func load(requiresReadableArchive: Bool = false) throws -> LioShowCardDetails {
         guard isCurrent() else { throw CancellationError() }
         let data: Data
         do {
@@ -120,7 +120,10 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
             return LioShowCardDetails()
         }
         guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1,
-              let details = archive.details else { return LioShowCardDetails() }
+              let details = archive.details else {
+            if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
+            return LioShowCardDetails()
+        }
         return details
     }
 
