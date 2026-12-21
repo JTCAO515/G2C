@@ -13,10 +13,10 @@ from unittest import mock
 
 from cj_api import lio_allergy_offer as offers
 from cj_api.lio_harness import cards, handle_turn
-from cj_api.lio_harness.data import HistoryTurn, OfferShow, ShowCard, TurnState
-from cj_api.lio_harness.switch import ALLERGY_CARD, ALLERGY_OFFER
-from cj_message.lio_safety import NO_GUARANTEE
-from test_lio_harness import ask, ports
+from cj_api.lio_harness.data import HistoryTurn, ModelTurn, OfferShow, ShowCard, TurnState
+from cj_api.lio_harness.switch import ALLERGY_CARD, ALLERGY_OFFER, SAFETY_PROFILE
+from cj_message.lio_safety import NO_GUARANTEE, _GUARANTEE_LINE, _TASTING_LINE
+from test_lio_harness import ask, flagging, ports
 
 NINE = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
 
@@ -351,9 +351,9 @@ class Turn(unittest.TestCase):
         from cj_api.lio_harness import turn as turn_module
         base = self.reply(self.ON).reply
         with mock.patch.dict(os.environ, self.ON):
-            return turn_module._with_allergy_offer(
-                replace(base, cards=cards), ask(self.SAID[0]), state(), SimpleNamespace(shows_cards=shows),
-                SimpleNamespace(risk=risk, notice=notice), lead, {} if trace is None else trace).cards
+            card = turn_module._allergy_offer(ask(self.SAID[0]), state(), SimpleNamespace(shows_cards=shows),
+                                              SimpleNamespace(risk=risk, notice=notice), lead)
+            return turn_module._with_allergy_offer(replace(base, cards=cards), card, {} if trace is None else trace).cards
 
     def test_each_gate_stops_the_offer_on_its_own(self):
         self.assertEqual(self.offered(()), (OfferShow('allergy_offer', ('peanut', 'sesame')),))
@@ -393,6 +393,82 @@ class Turn(unittest.TestCase):
         history = TurnState(history=(HistoryTurn('traveler', 'Hello'), HistoryTurn('lio', 'You are allergic to sesame.')),
                             memory='empty')
         self.assertIsNone(offers.offer(ask('Where can we eat dinner?'), history))
+
+
+class OfferSafety(unittest.TestCase):
+    ZH = '我對蝦過敏，能吃什麼？'
+    EN = 'I am allergic to kiwi. What can I order?'
+    CLAIM = 'These three are safe to order.'
+    TASTE = 'You can taste a small bite first to see how you react.'
+
+    def turn(self, question, drafts, *, profile='0', said=()):
+        with mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0', SAFETY_PROFILE: profile}):
+            return handle_turn(ask(question), ports(drafts, state=state(*said)))
+
+    def test_both_rewrites_hold_even_when_the_profile_misses_the_offer_or_no_box_is_ticked(self):
+        for profile in ('0', '1'):
+            for question, items, claim, taste, locale in (
+                    (self.ZH, ('shellfish',), '这几道可以放心点，完全不含海鲜：麻婆豆腐、辣子鸡。', '请先试吃一口。', 'zh'),
+                    (self.EN, (), self.CLAIM, self.TASTE, 'en')):
+                for draft, reminder in ((claim, _GUARANTEE_LINE), (taste, _TASTING_LINE)):
+                    with self.subTest(profile=profile, question=question, draft=draft):
+                        result = self.turn(question, [draft])
+                        self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', items),))
+                        self.assertNotIn(draft, result.reply.text)
+                        self.assertEqual(result.reply.text.count(reminder[locale]), 1)
+
+    def test_the_checks_see_clean_drafts_and_both_reminders_survive_retry_and_conservative_answers(self):
+        from cj_api.lio_harness import turn
+        unsafe = self.CLAIM + ' ' + self.TASTE
+        for finish, outcome in (('stop', 'answered_after_retry'), ('length', 'conservative')):
+            with self.subTest(finish=finish), mock.patch.object(turn, 'verify', wraps=turn.verify) as checks:
+                result = self.turn(self.EN, [ModelTurn(unsafe, finish='length'), ModelTurn(unsafe, finish=finish)])
+                self.assertEqual(result.trace['outcome'], outcome)
+                self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ()),))
+                self.assertEqual(checks.call_count, 2)
+                for text in [call.args[0].text for call in checks.call_args_list] + [result.reply.text]:
+                    self.assertNotIn(self.CLAIM, text)
+                    self.assertNotIn(self.TASTE, text)
+                    self.assertEqual(text.count(_GUARANTEE_LINE['en']), 1)
+                    self.assertEqual(text.count(_TASTING_LINE['en']), 1)
+
+    def test_trimmed_answer_keeps_the_safe_part_and_the_two_reminders(self):
+        from cj_api.lio_harness import verify
+        draft = ' '.join((self.CLAIM, self.TASTE, 'Open 24 hours.', 'Ask the kitchen.'))
+        with mock.patch.object(verify, 'CHECKS', (*verify.CHECKS, flagging('absolute_claim', '24 hours'))):
+            result = self.turn(self.EN, [draft, draft])
+        self.assertEqual(result.trace['conservative_tier'], 'trimmed')
+        self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ()),))
+        self.assertIn('Ask the kitchen.', result.reply.text)
+        for removed in (self.CLAIM, self.TASTE, '24 hours'):
+            self.assertNotIn(removed, result.reply.text)
+        for reminder in (_GUARANTEE_LINE, _TASTING_LINE):
+            self.assertEqual(result.reply.text.count(reminder['en']), 1)
+
+    def test_without_an_allergy_the_offer_switch_does_not_rewrite_the_answer(self):
+        draft = self.CLAIM + ' ' + self.TASTE
+        result = self.turn('What can I order?', [draft])
+        self.assertEqual(result.reply.text, draft)
+        self.assertEqual(result.reply.cards, ())
+
+    def test_an_added_food_keeps_the_safe_advice_and_only_the_travelers_keys(self):
+        safe = '请让后厨确认配料。'
+        result = self.turn(self.ZH, [safe + '请先试吃一口。'], said=('我對雞蛋過敏。',))
+        self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ('shellfish', 'egg')),))
+        self.assertIn(safe, result.reply.text)
+        self.assertNotIn('请先试吃一口', result.reply.text)
+
+    def test_provider_refusal_stays_conservative_without_an_offer_even_on_retry(self):
+        for question, first in (('I am allergic to peanuts. Where can we eat dinner?', []),
+                                (self.EN, [ModelTurn('Incomplete', finish='length')])):
+            with self.subTest(question=question):
+                result = self.turn(question, [*first, ModelTurn('', finish='content_filter')])
+                self.assertEqual(result.trace['outcome'], 'conservative')
+                self.assertEqual(result.trace['attempts'][-1]['finish'], 'content_filter')
+                self.assertEqual(len(result.trace['attempts']), len(first) + 1)
+                self.assertTrue(result.reply.conservative)
+                self.assertEqual(result.reply.cards, ())
+                self.assertNotIn('allergy_offer', result.trace)
 
 
 if __name__ == '__main__':
