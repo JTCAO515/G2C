@@ -111,19 +111,21 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
-    # Read the traveler once before the first draft. Even an offer with no boxes ticked needs both rewrites.
-    offer = _allergy_offer(request, state, ports, gate, lead)
+    # A repeated or unlisted allergy still matters even when the host will show no card.
+    from cj_message.lio_safety import no_guarantee_enabled
+    from ..lio_allergy_offer import active_allergy
+    protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
-        stripped = strip_unsafe(draft.text, request, gate, allergy_offer=offer is not None)
+        stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
             trace['tasting_stripped'] = True
             draft = replace(draft, text=stripped)
-        unvouched = strip_vouching(draft.text, request, gate, allergy_offer=offer is not None)
+        unvouched = strip_vouching(draft.text, request, gate, active_allergy=protect)
         if unvouched != draft.text:
             trace['guarantee_stripped'] = True
             draft = replace(draft, text=unvouched)
@@ -186,6 +188,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         text = keep_vouching_reminder(text, request)
     reply = replace(reply, text=text)
     reply = _with_allergy_card(reply, request, state, ports, gate, lead, trace)
+    offer = _allergy_offer(request, state, ports, gate, lead)
     reply = _with_allergy_offer(reply, offer, trace)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
 

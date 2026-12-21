@@ -77,10 +77,38 @@ def _clears(clause):
     return bool(_FINE.search(clause)) and not _NEGATING.search(_FINE.sub(' ', clause))
 
 
-def read(texts):
-    """`(keys, mentioned)` after the traveler's messages in order: the keys of the nine now said to be an allergy, and whether
-    an allergy was brought up and not taken back at all. A reading may be short or long: the traveler ticks on the App's page."""
+# Only a blanket retraction can end protection for every food. A food outside the nine is not a blanket:
+# compare its literal object locally, never as an offer key. An ambiguous object stays protected.
+_ALL_CLEAR = re.compile(
+    r'(?:我(?:们)?(?:现在)?|现在)?(?:已经)?(?:不再?|没(?:有)?|无)(?:任何|什么)?(?:食物|食品)?过敏了?'
+    r'|(?:(?:i|we)\s+(?:(?:am|are|have)\s+)?|i[’\']m\s+|we[’\']re\s+)?'
+    r'(?:(?:not|no longer)\s+allergic|(?:(?:don[’\']t|do not|no longer)\s+have(?:\s+any)?|no)\s+(?:food\s+)?allergies)'
+    r'(?:\s+any\s?more)?', re.I)
+_OBJECT = re.compile(r'\ballergic\s+to\s+(.{1,64}?)(?:\s+any\s?more)?$|对(.{1,64}?)(?:不再?|没)?过敏')
+
+
+def _unlisted_target(clause):
+    match = _OBJECT.search(clause.rstrip('.。!！?？;；').casefold())
+    return (match[1] or match[2]).strip() if match else None
+
+
+def _withdraw(clause, names, active, unlisted):
+    if 'allergy-free' in clause.casefold():
+        return  # a label on a dish is not a withdrawal
+    if names:
+        active.difference_update(names)
+    elif _ALL_CLEAR.fullmatch(clause.rstrip('.。!！;；')):
+        active.clear()
+        unlisted.clear()
+    elif target := _unlisted_target(clause):
+        unlisted.discard(target)
+
+
+def _read(texts):
+    """Keep the offer's first-mention history separate from the constraints still protecting the answer.
+    A mention outside the nine can outlive every checked box. It never adds a key to the offer."""
     keys, mentioned = set(), False
+    active, unlisted = set(), set()
     for text in texts:
         for raw in _SENTENCES.findall(text.translate(_SIMPLE)):
             sentence = raw.strip()
@@ -89,31 +117,54 @@ def read(texts):
             asked = bool(_ASKING.search(raw))
             positive, strong, weak = [], set(), set()
             for clause in _clauses(sentence):
-                if _TAKEN_BACK.search(clause) and (_named(clause) or not _NEEDS_FOOD.search(clause)):
-                    names = _named(clause)
+                names = _named(clause)
+                if _TAKEN_BACK.search(clause) and (names or not _NEEDS_FOOD.search(clause)):
                     strong |= names if names else set(KEYS)
-                elif not _TRIGGER.search(clause) and not asked and _named(clause) and _clears(clause):
-                    weak |= _named(clause)
+                    # A question or a weak correction of a preselection cannot lift a safety constraint.
+                    if not asked:
+                        _withdraw(clause, names, active, unlisted)
+                elif not _TRIGGER.search(clause) and not asked and names and _clears(clause):
+                    weak |= names
                 else:
                     positive.append(clause)
             joined = ', '.join(positive)
-            added = _named(joined) if _TRIGGER.search(joined) else set()
-            if added or _TRIGGER.search(joined):
-                mentioned = True
+            says_allergy = bool(_TRIGGER.search(joined))
+            added = _named(joined) if says_allergy else set()
+            mentioned |= says_allergy
             keys = (keys - strong - (weak - added)) | (added - strong)
+            active |= added
+            if says_allergy and not added:
+                unlisted.add(_unlisted_target(joined))
+    return keys, mentioned, bool(active or unlisted)
+
+
+def read(texts):
+    """The offer needs the ordered stretch's current keys and whether an allergy was ever mentioned."""
+    keys, mentioned, _ = _read(texts)
     return keys, mentioned
+
+
+def active_allergy(request, state):
+    """Protect any positive mention this turn, including a mixed message. On later turns only its
+    unwithdrawn constraints carry forward. Neither decision depends on whether a card is shown."""
+    _, said_now = read([request.text])
+    if said_now:
+        return True
+    before = [turn.text for turn in state.history if turn.role == 'traveler']
+    _, _, active = _read((*before, request.text))
+    return active
 
 
 def offer(request, state):
     """The offer for this turn, or None. Made when this message brings up an allergy (and does not only take one back), and
     either it is the first time in this stretch or it adds a food to what was said before: not on a repeat, not on a take-back,
     not on a removal."""
-    before = [turn.text for turn in state.history if turn.role == 'traveler']
-    prior, prior_mentioned = read(before)
-    now, _ = read(before + [request.text])
     _, said_now = read([request.text])
     if not said_now:
         return None
+    before = [turn.text for turn in state.history if turn.role == 'traveler']
+    prior, prior_mentioned = read(before)
+    now, _ = read(before + [request.text])
     if prior_mentioned and not (now - prior):
         return None
     return OfferShow('allergy_offer', tuple(key for key in KEYS if key in now))

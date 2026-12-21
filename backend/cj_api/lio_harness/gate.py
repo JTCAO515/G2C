@@ -125,21 +125,21 @@ def _allergy_rewrite(gate):
     return 'safety_profile' in gate.keys and (gate.profile is None or gate.allergy)
 
 
-def strip_unsafe(text, request, gate, *, allergy_offer=False):
-    """Take tasting advice out before verification and the conservative tiers. An offer also establishes the need for
-    this rewrite: its recogniser covers mentions the profile misses, even when no food is preselected."""
+def strip_unsafe(text, request, gate, *, active_allergy=False):
+    """Take tasting advice out before verification and the conservative tiers, including when the conversation
+    names an allergy the profile misses."""
     from cj_message.lio_safety import strip_tasting
-    if not allergy_offer and not _allergy_rewrite(gate):
+    if not active_allergy and not _allergy_rewrite(gate):
         return text
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
 
-def strip_vouching(text, request, gate, *, allergy_offer=False):
-    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, remove guarantees for a food allergy or an allergy offer."""
+def strip_vouching(text, request, gate, *, active_allergy=False):
+    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, remove guarantees for food allergies in the profile or conversation."""
     from cj_message.lio_safety import no_guarantee_enabled, strip_guarantees
     if not no_guarantee_enabled():
         return text
-    if not allergy_offer and not (_allergy_rewrite(gate) and getattr(gate, 'food_allergy', True)):
+    if not active_allergy and not (_allergy_rewrite(gate) and getattr(gate, 'food_allergy', True)):
         return text
     return strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
 

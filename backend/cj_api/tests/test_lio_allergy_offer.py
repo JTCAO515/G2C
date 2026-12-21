@@ -471,5 +471,121 @@ class OfferSafety(unittest.TestCase):
                 self.assertNotIn('allergy_offer', result.trace)
 
 
+class ConversationSafety(unittest.TestCase):
+    ZH = (OfferSafety.ZH, '那麻婆豆腐能吃嗎？', '这几道可以放心点，完全不含海鲜：麻婆豆腐、辣子鸡。', '请先试吃一口。')
+    EN = (OfferSafety.EN, 'What about fruit salad?', OfferSafety.CLAIM, OfferSafety.TASTE)
+
+    def chat(self, turns, *, profile='0', shows=True, switches=Turn.ON):
+        history = []
+        with mock.patch.dict(os.environ, {**switches, ALLERGY_CARD: '0', SAFETY_PROFILE: profile}):
+            for question, drafts in turns:
+                prior = TurnState(history=tuple(history), memory='empty')
+                result = handle_turn(ask(question), ports(drafts, state=prior, shows_cards=shows))
+                history.extend((HistoryTurn('traveler', question), HistoryTurn('lio', result.reply.text)))
+        return result
+
+    def assert_protected(self, result, claim, taste, locale):
+        self.assertNotIn(claim, result.reply.text)
+        self.assertNotIn(taste, result.reply.text)
+        for reminder in (_GUARANTEE_LINE, _TASTING_LINE):
+            self.assertEqual(result.reply.text.count(reminder[locale]), 1)
+        self.assertEqual(result.reply.cards, ())
+        self.assertNotIn('allergy_offer', result.trace)
+
+    def test_repeat_and_follow_up_keep_both_rewrites_without_repeating_the_offer(self):
+        simplified = ('我对虾过敏，能吃什么？', '那麻婆豆腐能吃吗？', *self.ZH[2:])
+        for profile in ('0', '1'):
+            for first, follow, claim, taste in (self.ZH, self.EN, simplified):
+                draft = claim + ' ' + taste
+                for question in (first, follow):
+                    with self.subTest(profile=profile, first=first, question=question):
+                        result = self.chat([(first, [draft]), (question, [draft])], profile=profile)
+                        self.assertEqual(result.trace['outcome'], 'answered')
+                        self.assert_protected(result, claim, taste, ask(first).locale)
+
+    def test_a_gap_and_a_retry_do_not_require_a_card_capable_host(self):
+        first, follow, claim, taste = self.EN
+        draft = claim + ' ' + taste
+        for finish in ('stop', 'length'):
+            with self.subTest(finish=finish):
+                result = self.chat([(first, ['Ask the kitchen.']), ('Where is the Bund?', ['By the river.']),
+                                    (follow, [ModelTurn(draft, finish='length'), ModelTurn(draft, finish=finish)])],
+                                   shows=False)
+                self.assertEqual(result.trace['outcome'], 'conservative' if finish == 'length' else 'answered_after_retry')
+                self.assert_protected(result, claim, taste, 'en')
+
+    def test_an_explicit_retraction_ends_the_extra_protection_and_lio_cannot_reinstate_it(self):
+        for (first, follow, claim, taste), withdrawal in (
+                (self.ZH, '我現在對蝦不過敏了。'), (self.ZH, '我沒有任何過敏。'),
+                (self.EN, 'I am no longer allergic to kiwi.'), (self.EN, 'I have no allergies.'),
+                (self.EN, 'I no longer have any allergies.')):
+            for profile in ('0', '1'):
+                with self.subTest(withdrawal=withdrawal, profile=profile):
+                    draft = claim + ' ' + taste
+                    result = self.chat([(first, [draft]), (withdrawal, [first]), (follow, [draft])], profile=profile)
+                    self.assertEqual(result.reply.text, draft)
+                    self.assertEqual(result.reply.cards, ())
+
+    def test_a_mixed_message_stays_protected_but_its_final_withdrawal_holds_on_follow_up(self):
+        for (_, follow, claim, taste), mixed in (
+                (self.ZH, '我對蝦過敏。我現在對蝦不過敏了。'),
+                (self.EN, 'I am allergic to kiwi. I am no longer allergic to kiwi.')):
+            with self.subTest(mixed=mixed):
+                draft = claim + ' ' + taste
+                result = self.chat([(mixed, [draft])])
+                self.assertEqual(result.reply.cards, (OfferShow('allergy_offer', ()),))
+                self.assertNotIn(claim, result.reply.text)
+                self.assertNotIn(taste, result.reply.text)
+                after = self.chat([(mixed, [draft]), (follow, [draft])])
+                self.assertEqual(after.reply.text, draft)
+                self.assertEqual(after.reply.cards, ())
+
+    def test_an_unlisted_allergy_stated_again_after_withdrawal_is_protected_without_a_second_card(self):
+        first, follow, claim, taste = self.EN
+        draft = claim + ' ' + taste
+        result = self.chat([(first, [draft]), ('I have no allergies.', ['OK.']), (first, [draft])])
+        self.assert_protected(result, claim, taste, 'en')
+
+    def test_removing_one_food_and_asking_about_another_cannot_clear_the_rest(self):
+        for first, correction in (('我對蝦和雞蛋過敏。', '我現在對雞蛋不過敏了。'),
+                                  (self.ZH[0], '我對蝦不過敏嗎？'),
+                                  (self.ZH[0], '我對芒果不過敏。'),
+                                  (self.EN[0], 'I am not allergic to eggs.'),
+                                  (self.EN[0], 'I am not allergic to mango.'),
+                                  (self.ZH[0], 'The shrimp dish is marked allergy-free.'),
+                                  (self.EN[0], 'The menu says allergy-free.')):
+            with self.subTest(first=first, correction=correction):
+                _, follow, claim, taste = self.EN
+                self.assertTrue(offers.active_allergy(ask(follow), state(first, correction)))
+                draft = claim + ' ' + taste
+                result = self.chat([(first, ['Ask the kitchen.']), (correction, ['OK.']), (follow, [draft])])
+                self.assert_protected(result, claim, taste, 'en')
+
+    def test_body_protection_follows_its_own_switch_and_not_the_offer_switch(self):
+        first, follow, claim, taste = self.EN
+        draft = claim + ' ' + taste
+        turns = [(first, ['Ask the kitchen.']), (follow, [draft])]
+        protected = self.chat(turns, switches={ALLERGY_OFFER: '0', NO_GUARANTEE: '1'})
+        self.assert_protected(protected, claim, taste, 'en')
+        off = self.chat(turns, switches={ALLERGY_OFFER: '1', NO_GUARANTEE: '0'})
+        self.assertEqual(off.reply.text, draft)
+        self.assertEqual(off.reply.cards, ())
+
+    def test_follow_up_keeps_the_restaurant_fact_and_the_warning_against_tasting(self):
+        safe = 'The restaurant opens at noon. Never try a bite first. No dish is guaranteed safe.'
+        result = self.chat([(self.EN[0], ['Ask the staff.']), (self.EN[1], [safe])])
+        self.assertEqual(result.reply.text, safe)
+        self.assertEqual(result.reply.cards, ())
+
+    def test_normal_denials_and_a_model_only_mention_do_not_start_a_constraint(self):
+        for first in ('我對蝦不過敏。', 'I am not allergic to kiwi.', 'I like kiwi.', 'Where can I eat?'):
+            with self.subTest(first=first):
+                _, follow, claim, taste = self.EN
+                draft = claim + ' ' + taste
+                result = self.chat([(first, [OfferSafety.EN]), (follow, [draft])])
+                self.assertEqual(result.reply.text, draft)
+                self.assertEqual(result.reply.cards, ())
+
+
 if __name__ == '__main__':
     unittest.main()
