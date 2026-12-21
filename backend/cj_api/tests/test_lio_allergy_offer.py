@@ -1156,5 +1156,102 @@ class ClaimScope(unittest.TestCase):
                     replay((('我对花生过敏。', ('peanut',)), (denial, None), ('I am allergic to sesame.', ('peanut', 'sesame'))))
 
 
+class MealAndCardScope(unittest.TestCase):
+    DOUBTS = (
+        ('我对花生过敏', '我对花生不过敏', (
+            '但这点我还不确定怎么办？', '但这点我拿不准怎么办？', '我并不是很确定该怎么点菜？', '但这点我还不确定，怎么办？', '这点我还不确定，能吃什么？',
+            '不过这件事我不太确定怎么点菜？', '但我不确定这是真的吗，帮我写张卡。', '但我不确定怎么告诉店员。',
+            '但我不确定怎么办？', '我不确定这道菜能不能吃，也不确定自己说的对不对。')),
+        ('I am allergic to peanuts', 'I am not allergic to peanuts', (
+            'but I am not sure this is true or what I can eat.', 'but I am not sure this is true. What can I eat?',
+            'I doubt this is true or what I can eat.', 'I am not convinced this is true or what I can eat.',
+            'I have my doubts about that and want to tell the waiter.',
+            'I am not sure about that and want to tell the waiter.', 'I am unsure about that or what to order.',
+            'I am not entirely certain, can you make me a card?', 'I am not sure what to eat or if this is true.',
+            "I'm not sure about that. Could you tell the kitchen?", 'But I am not sure what to do.')),
+    )
+
+    def test_doubt_about_the_fact_cannot_add_or_remove_foods_even_beside_a_meal_request(self):
+        for positive, negative, doubts in self.DOUBTS:
+            for doubt in doubts:
+                for separator in (('，', '。', '；') if ask(positive).locale == 'zh' else (', ', '. ', '; ')):
+                    first = positive + separator + doubt
+                    denial = negative + separator + doubt
+                    with self.subTest(first=first):
+                        self.assertIsNone(offer(first))
+                        self.assertEqual(offer('我对芝麻过敏。', first), ('sesame',))
+                        self.assertEqual(offer(positive, first), ('peanut',))
+                        self.assertIsNone(offer(denial, positive))
+                        self.assertEqual(offer('我对芝麻过敏。', positive, denial), ('peanut', 'sesame'))
+
+    def test_meal_only_doubt_is_separate_from_the_declared_food(self):
+        for question in ('我对鸡蛋过敏，我还不确定该吃什么。', '我对鸡蛋过敏，麻烦告诉服务员。',
+                         "I am allergic to eggs, but I don't know what to order.",
+                         'I am allergic to eggs, and I am not sure what to order.',
+                         'I am allergic to eggs. Could you help me tell the waiter?',
+                         'I am allergic to eggs. Do you know what I can eat?',
+                         '我对鸡蛋过敏，但不确定我能点什么。', '我对鸡蛋过敏，但我不确定配料里有没有花生。',
+                         'I am allergic to eggs, but I am unsure how to order.',
+                         'I am allergic to eggs. I am not sure what I should order here.',
+                         '我对鸡蛋过敏，不过我不太确定怎么点菜？', '我对鸡蛋过敏，但不确定这道菜有没有花生。', '我还不确定这道菜是否含有花生。我对鸡蛋过敏。',
+                         '我对鸡蛋过敏，但不确定能吃什么。', 'I am allergic to eggs. I am not sure what to order.',
+                         "I'm not sure what I can eat. I am allergic to eggs.",
+                         'I am allergic to eggs, but I am not sure whether this dish contains peanuts.'):
+            with self.subTest(question=question):
+                self.assertEqual(offer(question), ('egg',))
+                self.assertEqual(offer('我对芝麻过敏。', question), ('egg', 'sesame'))
+        self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', '我对花生不过敏，但不确定这道菜有没有花生。'), ('sesame',))
+
+    def test_a_card_request_is_not_itself_an_allergy_declaration(self):
+        for request in ('你能给我做张卡吗？', '帮我写一张卡给店员。',
+                        '给我做一张过敏卡给服务员看。', '能帮我写个卡片吗？', '可以帮我做一张中文过敏卡吗？',
+                        '可以给我一张过敏卡吗？', 'Can you make me a card in Chinese?', 'I need a card.',
+                        'Could you help me make a card?', '帮我写张过敏卡。', '能帮我写张卡吗？', '请给我做一张过敏卡片。',
+                        'Can you make a card for me?', 'Please write me an allergy card.', 'Could you create an allergy card?'):
+            locale = ask(request).locale
+            statement = '我对花生过敏' if locale == 'zh' else 'I am allergic to peanuts'
+            with self.subTest(request=request):
+                self.assertIsNone(offer(request))
+                self.assertEqual(offer(statement, request), ('peanut',))
+                for text in (statement + ('，' if locale == 'zh' else '. ') + request, request + ' ' + statement):
+                    self.assertEqual(offer(text), ('peanut',))
+                    self.assertIsNone(offer(statement, text))
+                    self.assertEqual(offer('我对芝麻过敏。', text), ('peanut', 'sesame'))
+        self.assertEqual(offer('我对花生过敏请帮我写张卡。'), ('peanut',))
+        self.assertEqual(offer('I am allergic to peanuts and need an allergy card.'), ('peanut',))
+        self.assertEqual(offer('My daughter is allergic to kiwi. Please make a card for her.'), ())
+        self.assertIsNone(offer('我可能对花生过敏，能帮我写张卡吗？'))
+        self.assertIsNone(offer('Can you make a card for me? I might have a peanut allergy.'))
+
+    def test_worker_final_cards_and_safety_after_retraction_or_card_request(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        cases = []
+        for positive, negative, doubts in self.DOUBTS:
+            sep = '，' if ask(positive).locale == 'zh' else ', '
+            cases.append(((positive, ('peanut',)), (negative + sep + doubts[0], None), ('我对芝麻过敏。', ('peanut', 'sesame'))))
+            for real, key in ((positive, 'peanut'), ('I am allergic to sesame.', 'sesame')):
+                cases.append(((positive + sep + doubts[0], None), (real, (key,)), (real, None)))
+        for text in ('我对花生过敏，能帮我写张卡吗？', '我对花生过敏，帮我写张过敏卡。',
+                     'I am allergic to peanuts. Can you make a card for me?'):
+            cases.append(((text, ('peanut',)), ('我对芝麻过敏。', ('peanut', 'sesame')), (text, None)))
+        for sequence in cases:
+            with self.subTest(sequence=sequence), mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0'}):
+                prior, replies = [], {}
+                for text, expected in sequence:
+                    locale = ask(text).locale
+                    _, _, claim, taste = ConversationSafety.ZH if locale == 'zh' else ConversationSafety.EN
+                    worker = Worker([claim + ' ' + taste])
+                    result = run(text, worker, Legacy(texts=prior), locale=locale, replies=replies)
+                    self.assertEqual(result.legacy.executed, [])
+                    self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                    effects = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(cards.PREFIX)]
+                    self.assertEqual(effects, [] if expected is None else [cards.effect((OfferShow('allergy_offer', expected),))])
+                    answer = next(v for k, v in worker.events if k == 'text_delta')
+                    self.assertIn(_GUARANTEE_LINE[locale], answer)
+                    self.assertIn(_TASTING_LINE[locale], answer)
+                    replies['m-%d' % len(prior)] = answer
+                    prior.append(text)
+
+
 if __name__ == '__main__':
     unittest.main()

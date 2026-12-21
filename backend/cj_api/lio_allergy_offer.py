@@ -203,10 +203,10 @@ def active_allergy(request, state):
 
 # Only preselection needs evidence of a declaration. The answer rewrites above still read the
 # original messages, including possible allergies, language questions and quoted statements.
-_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單',
-                            '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单')
+_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單幫張製備',
+                            '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单帮张制备')
 _UNCERTAIN = re.compile(
-    r'假如|假设|如果|倘若|要是|当有人|可能|也许|好像|似乎|是否|是不是|会不会|不确定|[怀懷]疑|例如|比如|举例|示例'
+    r'假如|假设|如果|倘若|要是|当有人|可能|也许|好像|似乎|是否|是不是|会不会|不(?:太|很|能|敢)?(?:确定|肯定)|[怀懷]疑|例如|比如|举例|示例'
     r'|\b(?:if|unless|whether|suppos(?:e|ing)|imagine|assuming|hypothetical(?:ly)?|maybe|might|possibly|unsure|uncertain|'
     r'(?:could|may|would|can) (?:(?:also|well|actually|just) )?(?:be|get|experience|have)|'
     r'(?:could|might|may) (?:i|we|they|he|she|(?:my|our) [\w-]+) have|probably|seems? to have|'
@@ -395,13 +395,51 @@ def _clear_claim(part):
     return bool(_NON_FOOD.search(words) and _ALSO_FOOD.search(words))
 
 
+# Discard an entire, unambiguous menu question before reading the food list.
+# A trailing keyword such as "order" is not enough to establish the scope of a doubt.
+_MEAL_DOUBT = re.compile(
+    rf'(?:我(?:们)?)?(?:还|也)?不(?:太|很)?确定(?:怎么点菜|(?:我们?)?(?:能|可以|应该|该)?[吃点]什么|'
+    rf'(?:这道菜|这个菜|里面|配料里|菜单里)(?:有没有|是否含有|含不含|有无){_FOODS})'
+    r"|(?:and |so )?(?:(?:i am |i['’]m |we are |we['’]re )?(?:not (?:quite )?(?:sure|certain)|unsure)"
+    r"|(?:i|we) (?:do not|don['’]t) know) "
+    rf'(?:(?:what|how) (?:to|(?:i|we) (?:can|should)) (?:eat|order)(?: here| tonight)?|'
+    rf'(?:if|whether) (?:(?:i|we) can eat (?:this|that|it)|(?:this|that|the) (?:dish|food) (?:contains|has) {_FOODS}))')
+# A request to make a card is an action, not another declaration or authorization to make a staff card.
+_CARD_REQUEST = re.compile(
+    r'(?:你|您)?(?:能不能|能否|能|可不可以|可以)?(?:请|請|麻烦)?(?:(?:帮我|给我|为我)?(?:写|做|制作|生成|准备)|给我|我要)'
+    r'(?:一?[张个個])?(?:中文|英文)?(?:食物)?(?:过敏)?卡(?:片)?(?:给(?:服务员|店员)看?)?(?:吗|呢|吧)?'
+    r'|(?:(?:can|could|would|will) you )?(?:please )?(?:help me )?(?:(?:i )?(?:need|want)|make|write|create|prepare|generate|give)'
+    r'(?: me| us)? (?:an? |the )?(?:chinese |english )?(?:food )?(?:allergy )?card'
+    r'(?: for (?:me|us|her|him))?(?: in (?:chinese|english))?(?: please)?')
+# A later dining keyword cannot by itself establish what an earlier fragment qualified.
+_SERVICE_LEAD = re.compile(
+    rf'^(?:用{_ZH_LANGUAGE})?(?:怎么|如何|能|可以|请|麻烦|想请问|我想|我该|我什么都)|'
+    r'^(?:(?:and )?so (?:is|are)|please|how|(?:can|could|would|do) you) ')
+_REQUEST_JOIN = re.compile(r'(?<=过敏)| and ')
+
+
+def _claim_text(part):
+    """Preserve the spacing around conjunctions when dropping a separate request."""
+    plain = part.strip().rstrip('.。!！?？;；').strip()
+    if _MEAL_DOUBT.fullmatch(plain) or _CARD_REQUEST.fullmatch(plain):
+        return ''
+    # A request can directly follow a declaration without a comma.
+    for boundary in _REQUEST_JOIN.finditer(plain):
+        if _CARD_REQUEST.fullmatch(plain, boundary.end()):
+            return ' ' + plain[:boundary.start()] + ' '
+    return part
+
+
 def _independent(part):
     """Other clauses must stand on their own as an ordering task, continuation or correction."""
     plain = part.rstrip('.。!！?？;；').strip()
-    if not plain or _ORDER.search(part) or _STAFF.search(part):
-        return True
     if _uncertain(part) or _DOUBT.search(part):
         return False
+    if not plain or _ORDER.match(plain) or _STAFF.match(plain):
+        return True
+    if _EATING.search(plain) or _ORDER.search(plain) or _STAFF.search(plain):
+        if _plain(plain) or _SERVICE_LEAD.match(plain):
+            return True
     if _FIND.search(part):
         if (_clears(plain) or _FINE.search(plain)) and not _ASKING.search(part):
             # A weak correction such as "peanuts are fine now" must leave no qualifier behind.
@@ -412,7 +450,7 @@ def _independent(part):
             return not re.sub(r'对|不是|可以吃|\b(?:for )?(?:me|us)\b|\bnot\b|\s+', '', rest)
         # Meal preferences and questions may mention another food but are filtered separately below.
         return True
-    return (_EATING.search(plain) or _TAKEN_BACK.search(plain) or _ADDITIONAL.fullmatch(plain)
+    return (_EATING.match(plain) or _TAKEN_BACK.search(plain) or _ADDITIONAL.fullmatch(plain)
             or (not _ASKING.search(part) and _plain(plain)) or _CORRECTION.sub('', plain) == ''
             or _FILLER_ZH.fullmatch(plain) or _FILLER_EN.fullmatch(plain)
             or re.match(r'我叫|手机|(?:my|our) (?:passport|phone|name) (?:number )?is ', plain)
@@ -436,6 +474,7 @@ def _declarations(scope):
             raw = _outside_wording(raw, request)
         parts = _NEXT.split(raw)
         for index in range(0, len(parts), 2):
+            parts[index] = _claim_text(parts[index])
             part = parts[index].strip()
             trigger = _TRIGGER.search(part)
             if not for_staff and _LANGUAGE.search(part):
