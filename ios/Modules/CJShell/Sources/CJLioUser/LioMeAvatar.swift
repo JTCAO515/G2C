@@ -429,6 +429,7 @@ struct LioMeAvatarSlot<Fallback: View>: View {
     let language: LioLanguage
     let model: LioMeAvatarModel
     var size: CGFloat = 60
+    var showsEditBadge = true
     @ViewBuilder let fallback: () -> Fallback
     @State private var picking = false
     @Environment(\.lioAvatarClient) private var client
@@ -449,10 +450,12 @@ struct LioMeAvatarSlot<Fallback: View>: View {
                     }
                 }
                 .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "pencil.circle.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(LioTheme.ink, LioTheme.surface)
-                        .accessibilityHidden(true)
+                    if showsEditBadge {
+                        Image(systemName: "pencil.circle.fill")
+                            .font(.system(size: 20))
+                            .foregroundStyle(LioTheme.ink, LioTheme.surface)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .contentShape(Circle())
             }

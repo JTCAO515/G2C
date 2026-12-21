@@ -23,6 +23,21 @@ struct LioMemoryConsentTests {
         return value
     }
 
+    @Test func meStoryRequiresAcknowledgedConsentAndStopsImmediatelyOnWithdrawal() throws {
+        let root = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let value = agreed(root)
+        #expect(!LioMeUnderstanding.canSummarize(nil))
+        #expect(!LioMeUnderstanding.canSummarize(value))
+        #expect(value.setMemory(true))
+        let request = try #require(value.memoryUnsynced)
+        #expect(!LioMeUnderstanding.canSummarize(value))
+        value.markMemorySynced(requestID: request.requestID)
+        #expect(LioMeUnderstanding.canSummarize(value))
+        #expect(value.setMemory(false))
+        #expect(!LioMeUnderstanding.canSummarize(value))
+    }
+
     // MARK: the flag
 
     @Test func flagIsOffUnlessTheBuildSaysYes() {

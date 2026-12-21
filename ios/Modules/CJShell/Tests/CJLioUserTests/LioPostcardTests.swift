@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import SwiftUI
 import Testing
 import Vision
 @testable import CJLioUser
@@ -19,6 +20,18 @@ import Vision
         request.symbologies = [.qr]
         try VNImageRequestHandler(cgImage: image).perform([request])
         return request.results?.map(\.payloadStringValue) ?? []
+    }
+
+    @Test func mePreviewHasOnlyTheWebsiteQR() throws {
+        for language in [LioLanguage.english, .chinese] {
+            let qr = try #require(PostcardDestination.current.qr())
+            let card = LioMePostcard(language: language, city: .beijing,
+                                     illustration: Image(decorative: solid(), scale: 1), stamp: solid(),
+                                     qr: qr, signature: nil)
+            let preview = try #require(card.rendered())
+            #expect(preview.width == 1200 && preview.height == 1040)
+            #expect(try decode(preview) == [LioShareRenderer.siteURL])
+        }
     }
 
     @Test func postcardFlagIsOffUnlessExplicitlyYes() {

@@ -1,0 +1,222 @@
+import SwiftUI
+
+/// Local preview only. The app has no source of friend codes. Sign-in credentials are never an input.
+struct LioMePostcard: View {
+    let language: LioLanguage
+    let city: PostcardStamp
+    let illustration: Image
+    let stamp: CGImage
+    let qr: CGImage
+    let signature: String?
+
+    private let paper = Color(red: 1, green: 0.94, blue: 0.83)
+    private let teal = Color(red: 0.02, green: 0.30, blue: 0.31)
+    static let size = CGSize(width: 1200, height: 1040)
+
+    var body: some View {
+        VStack(spacing: 0) {
+            illustration.resizable().scaledToFill()
+                .frame(width: 1200, height: 660).clipped()
+                .overlay(alignment: .topTrailing) {
+                    Image(decorative: stamp, scale: 1).resizable().frame(width: 264, height: 172)
+                        .rotationEffect(.degrees(-5)).shadow(radius: 8).padding(38)
+                }
+                .overlay {
+                    LinearGradient(stops: [.init(color: .clear, location: 0.6), .init(color: paper, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+            Spacer(minLength: 0)
+            footer
+        }
+        .overlay(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(language.text("Greetings from", "来自")).font(.system(size: 74, weight: .bold, design: .serif)).italic()
+                Text(verbatim: city.name(language)).font(.system(size: 92, weight: .heavy, design: .serif)).italic()
+                    .lineLimit(1).minimumScaleFactor(0.55)
+                Text(language.text("Let’s explore China together!", "一起去中国看看吧！"))
+                    .font(.system(size: 49, design: .serif)).italic().foregroundStyle(.black)
+                if let signature {
+                    Text(verbatim: signature).font(.system(size: 48, design: .serif)).italic().foregroundStyle(.black)
+                        .lineLimit(1).minimumScaleFactor(0.55)
+                }
+            }
+            .padding(.horizontal, 54).padding(.top, 485)
+        }
+        .frame(width: Self.size.width, height: Self.size.height)
+        .background(paper).foregroundStyle(teal)
+    }
+
+    private var footer: some View {
+        HStack(spacing: 26) {
+            #if os(iOS)
+            Image("LioHead", bundle: .module).resizable().scaledToFit().frame(width: 98, height: 102)
+            #endif
+            Text(verbatim: "Go2China").font(.system(size: 56, weight: .bold))
+                .foregroundStyle(Color(red: 0.28, green: 0.18, blue: 0.27))
+            Spacer()
+            Divider().frame(height: 84)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(language.text("Invitation code", "邀请码")).font(.system(size: 34))
+                Text(language.text("Not available", "暂未提供")).font(.system(size: 40, weight: .bold))
+            }
+            Spacer()
+            let side = CGFloat(qr.width * (134 / qr.width))
+            Image(decorative: qr, scale: 1).interpolation(.none).resizable()
+                .frame(width: side, height: side).padding(20).background(.white)
+        }
+        .frame(height: 192).overlay(alignment: .top) { Divider() }
+        .padding(.horizontal, 48).padding(.bottom, 12)
+    }
+
+    @MainActor func rendered() -> CGImage? {
+        LioShareRenderer.render(self, pixels: Self.size, colorScheme: .light)
+    }
+}
+
+#if os(iOS)
+private extension PostcardStamp {
+    @MainActor var illustration: Image? {
+        if self == .beijing { return LioRedesignAssets.image(id: "idea.beijing.wall") }
+        if let cover = LioPosterLion.coverID(city: id, prefersTall: false) {
+            return LioRedesignAssets.image(id: cover)
+        }
+        return LioMetroTile.image(for: id).map { Image(decorative: $0, scale: 1) }
+    }
+}
+
+struct LioMeInvitationTile: View {
+    let language: LioLanguage
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+                                          : AnyLayout(HStackLayout(spacing: 12))
+        layout {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(language.text("Invitation", "邀请")).font(.title2.weight(.heavy))
+                    .foregroundStyle(LioGlassPalette.selected)
+                HStack(spacing: 3) {
+                    Text(language.text("Share a postcard", "分享明信片"))
+                    Image(systemName: "chevron.forward").font(.caption.bold())
+                }
+                .font(.subheadline).foregroundStyle(LioGlassPalette.muted)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .layoutPriority(1)
+            if let picture = PostcardStamp.beijing.illustration {
+                Color.clear.aspectRatio(1.46, contentMode: .fit)
+                    .overlay { picture.resizable().scaledToFill() }.clipped()
+                    .overlay(alignment: .topTrailing) {
+                        Image(LioMetroTile.assetName(for: "beijing"), bundle: .module)
+                            .resizable().scaledToFit().frame(width: 48).padding(3)
+                            .background(LioStampPaper(step: 5)).padding(6)
+                    }
+                    .padding(6).background(LioStampPaper(step: 8))
+                    .rotationEffect(.degrees(-6)).shadow(color: .black.opacity(0.18), radius: 5, y: 3)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16).padding(.vertical, 22)
+        .meGlassCard().contentShape(Rectangle())
+    }
+}
+
+struct LioMeInvitePage: View {
+    let language: LioLanguage
+    let signature: String?
+    @State private var city = PostcardStamp.beijing
+    @State private var stamps = PostcardStampArt()
+    @State private var preview: CGImage?
+    @ScaledMetric(relativeTo: .footnote) private var width: CGFloat = 82
+    private let teal = Color(red: 0, green: 0.43, blue: 0.46)
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Text(language.text("Invitation", "邀请")).font(.title.bold())
+                    .frame(maxWidth: .infinity).padding(.horizontal, 48).frame(minHeight: 44)
+                    .overlay(alignment: .leading) { LioMeBackButton(language: language) }
+                Text(language.text("Choose a city", "选择城市")).font(.title3.bold())
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(alignment: .top, spacing: 10) {
+                        ForEach(PostcardStamp.allCases.filter { $0 != .lio }) { stamp in
+                            cityButton(stamp)
+                        }
+                    }
+                    .padding(.vertical, 6).padding(.horizontal, 3)
+                }
+                if let preview {
+                    Image(decorative: preview, scale: 1).resizable().scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .shadow(color: .black.opacity(0.16), radius: 6, y: 4)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(language.text("Greetings from \(city.name(language)). Scan to visit go2china.space.",
+                                                         "来自\(city.name(language))的问候。扫码访问 go2china.space。"))
+                        .accessibilityIdentifier("lio.me.invite.preview")
+                } else {
+                    Text(PostcardProblem.render.notice(language))
+                }
+                VStack(spacing: 12) {
+                    Label(language.text("Share Your Invitation", "分享邀请"), systemImage: "square.and.arrow.up")
+                        .font(.headline).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .background(Color(red: 0.34, green: 0.21, blue: 0.32), in: Capsule())
+                        .opacity(0.7)
+                        .accessibilityAddTraits(.isButton)
+                        .disabled(true)
+                        .accessibilityIdentifier("lio.me.invite.share")
+                    Text(language.text("Sharing is unavailable until you have a friend invitation code.",
+                                       "好友邀请码暂未提供，当前只能预览明信片。"))
+                        .font(.subheadline).multilineTextAlignment(.center)
+                        .accessibilityIdentifier("lio.me.invite.unavailable")
+                }
+            }
+            .foregroundStyle(LioGlassPalette.selected)
+            .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+            .padding(12).frame(maxWidth: .infinity)
+        }
+        .background { LioMeCanvas() }
+        .toolbar(.hidden, for: .navigationBar)
+        .lioHidesTabBar()
+        .onChange(of: city, initial: true) { render() }
+        .onChange(of: signature) { render() }
+        .onChange(of: language) { render() }
+    }
+
+    private func render() {
+        guard let picture = city.illustration, let stamp = stamps.image(for: city),
+              let qr = PostcardDestination.current.qr() else { preview = nil; return }
+        preview = LioMePostcard(language: language, city: city, illustration: picture, stamp: stamp,
+                                qr: qr, signature: signature).rendered()
+    }
+
+    private func cityButton(_ stamp: PostcardStamp) -> some View {
+        let selected = city == stamp
+        return Button { city = stamp } label: {
+            VStack(spacing: 8) {
+                Image(LioMetroTile.assetName(for: stamp.id), bundle: .module)
+                    .resizable().scaledToFill()
+                    .frame(width: width - 10, height: width * 1.24 - 10).clipped()
+                    .padding(5).background(LioStampPaper(step: 9))
+                    .shadow(color: .black.opacity(0.14), radius: 3, y: 2)
+                    .overlay(alignment: .bottomTrailing) {
+                        if selected {
+                            Image(systemName: "checkmark.circle.fill").font(.title2)
+                                .symbolRenderingMode(.palette).foregroundStyle(.white, teal).padding(3)
+                        }
+                    }
+                    .overlay {
+                        if selected { RoundedRectangle(cornerRadius: 9).stroke(teal, lineWidth: 2) }
+                    }
+                Text(stamp.name(language)).font(.footnote.weight(selected ? .bold : .regular))
+                    .frame(width: width).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(stamp.name(language))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("lio.invite.stamp." + stamp.id)
+    }
+}
+#endif

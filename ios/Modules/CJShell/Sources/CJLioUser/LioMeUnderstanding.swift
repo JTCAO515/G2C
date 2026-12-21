@@ -73,10 +73,14 @@ public struct LioUnderstandingMemoryItem: Identifiable, Equatable, Sendable {
     public let recordedAt: Date
     /// Saved but not used by Lio right now.
     public let deactivated: Bool
+    /// Only the host can establish subject and scope. Unknown provenance stays in management.
+    public let personalLongTerm: Bool
     /// When it was saved and where it came from, in the memory page's words.
     public let source: String
 
-    public init(id: String, text: String, category: String, recordedAt: Date, deactivated: Bool, source: String = "") {
+    public init(id: String, text: String, category: String, recordedAt: Date, deactivated: Bool, source: String = "",
+                personalLongTerm: Bool = false) {
+        self.personalLongTerm = personalLongTerm
         self.id = id
         self.source = source
         self.text = text
@@ -339,6 +343,60 @@ enum LioMeUnderstanding {
         return next
     }
 
+    @MainActor static func canSummarize(_ consent: LioConsent?) -> Bool {
+        consent?.memoryChoice == .granted && consent?.memoryUnsynced == nil
+    }
+
+    /// Read-only projection. Keep the original words of each preference, including negations.
+    static func paragraphs(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
+                           language l: LioLanguage, now: Date = .now) -> [String] {
+        var result = [String]()
+        if let profile {
+            let name = profile.preferredName.flatMap(validName)
+            let age = profile.birthYearMonth.flatMap { approximateAge($0, now: now) }
+            switch (name, age) {
+            case let (name?, age?):
+                result.append(l.text("Your name is \(name), and you’re about \(age).", "你叫\(name)，今年大约 \(age) 岁。"))
+            case let (name?, nil): result.append(l.text("Your name is \(name).", "你叫\(name)。"))
+            case let (nil, age?): result.append(l.text("You’re about \(age).", "你今年大约 \(age) 岁。"))
+            case (nil, nil): break
+            }
+            let needs = profile.needs.compactMap { code -> String? in
+                switch LioProfileNeed(rawValue: code) {
+                case .vegetarian: l.text("You prefer vegetarian meals.", "你吃素。")
+                case .halal: l.text("You prefer halal meals.", "你需要清真餐食。")
+                case .allergy: l.text("You’ve noted an allergy.", "你提到有过敏情况。")
+                case .reducedMobility: l.text("You’ve noted limited mobility.", "你提到行动不便。")
+                case .withChildren: l.text("You’re travelling with children.", "你会带孩子一起旅行。")
+                case .withSeniors: l.text("You’re travelling with older people.", "你会和长辈一起旅行。")
+                case .other, nil: nil
+                }
+            }
+            if !needs.isEmpty { result.append(needs.joined(separator: l.text(" ", ""))) }
+            if let other = nonBlank(profile.needsOther) {
+                result.append(l.text("You noted “\(other)”", "你还写道「\(other)」"))
+            }
+            let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
+            if !help.isEmpty {
+                result.append(l.text("You’d like my help with \(joined(help, l)).", "你希望我在\(joined(help, l))方面帮忙。"))
+            }
+        }
+        for memory in memories where memory.personalLongTerm && !memory.deactivated {
+            result.append(l.text("You said “\(memory.text)”", "你说过「\(memory.text)」"))
+        }
+        return result
+    }
+
+    private static func approximateAge(_ value: String, now: Date) -> Int? {
+        guard let birth = birthComponents(value), birth.year >= 1900 else { return nil }
+        // ME-PROFILE.1 measures completed years in UTC, after the birth month.
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let years = calendar.component(.year, from: now) - birth.year
+        let age = years - (calendar.component(.month, from: now) <= birth.month ? 1 : 0)
+        return age >= 0 ? age : nil
+    }
+
     /// Three to six sentences from fixed templates, in the order of the groups below them. Deactivated memories are
     /// left out: Lio is not using them. With nothing known it is a single line that says so.
     static func narrative(profile: LioMeProfile?, memories: [LioUnderstandingMemoryItem],
@@ -477,6 +535,7 @@ struct LioMeReadKey: Equatable {
 /// What the profile rows show and change. Reads once per appearance; a failed read leaves what was last shown.
 @MainActor @Observable final class LioMeProfileModel {
     private(set) var profile: LioMeProfile?
+    private(set) var readFailed = false
     private(set) var saving = false
     private(set) var failed = false
     private(set) var conflicted = false
@@ -491,9 +550,14 @@ struct LioMeReadKey: Equatable {
     // The source is observation-ignored. Read the observed profile even before the first load.
     var editable: Bool { ready && profile != nil && source != nil }
 
+    func visibleProfile(for owner: LioProfileSetupClient.Owner?) -> LioMeProfile? {
+        ready && source?.owner == owner ? profile : nil
+    }
+
     func load(_ source: LioMeProfileSource?, session: LioSessionAvailability? = nil) async {
         guard !Task.isCancelled else { return }
         transportRevision = session?.revision
+        readFailed = false
         ready = session?.available != false
         revision += 1
         guard ready else { return }
@@ -515,10 +579,13 @@ struct LioMeReadKey: Equatable {
         } catch LioProfileFailure.off {
             // The service has the profile switched off: nothing to show or edit.
             if started == revision, !Task.isCancelled { profile = nil }
-        } catch {}
+        } catch {
+            if started == revision, !Task.isCancelled { readFailed = true }
+        }
     }
 
     private func publish(_ value: LioMeProfile) {
+        readFailed = false
         var current = value
         current.editingSession = editingSession
         profile = current
