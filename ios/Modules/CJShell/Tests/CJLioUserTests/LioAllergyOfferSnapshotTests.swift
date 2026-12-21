@@ -60,5 +60,46 @@ import UIKit
             }
         }
     }
+
+    /// ImageRenderer leaves the scrolling fallback blank at accessibility sizes. Render the actual view in a window.
+    private func flippedShot(_ name: String, content: LioShowCardContent, dark: Bool, size: DynamicTypeSize) throws {
+        let view = LioShowCardBrightFace(content: content, language: .chinese,
+                                         identifierPrefix: "lio.allergy.sheet", flipBack: {})
+            .environment(\.colorScheme, dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, size)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 375, height: 667))
+        let host = UIHostingController(rootView: view)
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+        host.view.frame = window.bounds
+        window.layoutIfNeeded()
+        host.view.layoutIfNeeded()
+        let image = UIGraphicsImageRenderer(bounds: host.view.bounds).image { renderer in
+            host.view.layer.render(in: renderer.cgContext)
+        }
+        let face = try #require(image.cgImage)
+        var pixels = [UInt8](repeating: 255, count: face.width * face.height)
+        pixels.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: face.width, height: face.height,
+                                    bitsPerComponent: 8, bytesPerRow: face.width, space: CGColorSpaceCreateDeviceGray(),
+                                    bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            context?.draw(face, in: CGRect(x: 0, y: 0, width: face.width, height: face.height))
+        }
+        #expect(pixels.contains { $0 < 64 } && pixels.contains { $0 > 192 }, "Blank face: \(name)")
+        guard let folder = ProcessInfo.processInfo.environment["LIO_CARD_SHOTS_DIR"] else { return }
+        try #require(image.pngData()).write(to: URL(fileURLWithPath: folder).appendingPathComponent(name + ".png"))
+    }
+
+    @Test func rendersTheFlippedStaffCardAtSEWidth() throws {
+        for (label, chosen) in [("one", [LioFoodAllergen.peanut]), ("all", LioFoodAllergen.allCases)] {
+            let content = try #require(LioAllergyStaffCard.content(chosen))
+            for dark in [false, true] {
+                try flippedShot("allergy-flipped-\(label)-\(dark ? "dark" : "light")", content: content,
+                                dark: dark, size: .large)
+            }
+            try flippedShot("allergy-flipped-\(label)-largest", content: content, dark: false, size: .accessibility5)
+        }
+    }
 }
 #endif

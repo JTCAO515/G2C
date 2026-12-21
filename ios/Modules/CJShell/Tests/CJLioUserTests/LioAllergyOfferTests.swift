@@ -62,6 +62,35 @@ struct LioAllergyOfferTests {
 
     // MARK: the card for the staff
 
+    @Test func theFlippedStaffCardHasOnlyTheConfirmedSentence() throws {
+        let card = try #require(LioAllergyStaffCard.content([.peanut]))
+        #expect(card.brightFace.greeting == nil)
+        #expect(card.brightFaceClosing == nil)
+        #expect(card.brightFace.main == "我们这桌有人对花生过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
+        let ordinary = LioShowCardContent(mainZH: "请帮我叫车。")
+        #expect(ordinary.brightFace.greeting == "您好：")
+        #expect(ordinary.brightFaceClosing == "谢谢！")
+        #expect(LioShowCardContent(mainZH: "请帮我叫车。", detailsZH: ["谢谢！"]).brightFaceClosing == nil)
+    }
+
+    @MainActor @Test func unreadableArchivesCannotBeReplacedOnConfirmation() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent(LioShowCardDetailsStore.fileName)
+        let store = LioShowCardDetailsStore(directory: directory, isCurrent: { true })
+        for archive in ["{", #"{"version":2}"#, #"{"version":1,"details":null}"#] {
+            let original = Data(archive.utf8)
+            try original.write(to: file)
+            var state = LioAllergyConfirmState(offered: [.egg], store: store)
+            #expect(state.readFailed && state.card == nil)
+            #expect(throws: (any Error).self) { try state.confirm(in: store) }
+            #expect(state.card == LioAllergyStaffCard.content([.egg]))
+            #expect(throws: (any Error).self) { try LioAllergyConfirmState.keep([.egg], in: store) }
+            #expect(try Data(contentsOf: file) == original)
+        }
+    }
+
     @Test func theSentenceIsJTsWordForWord() {
         #expect(LioAllergyStaffCard.chinese([.peanut]) == "我们这桌有人对花生过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
         #expect(LioAllergyStaffCard.english([.peanut]) == "Someone at our table is allergic to Peanuts. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us.")
@@ -107,6 +136,9 @@ struct LioAllergyOfferTests {
         for mask in 1..<(1 << all.count) {
             let chosen = all.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element)
             let card = try #require(LioAllergyStaffCard.content(chosen.reversed()))
+            #expect(card.presentation == .allergy)
+            #expect(card.brightFace.greeting == nil && card.brightFaceClosing == nil)
+            #expect(card.brightFace.main == card.mainZH)
             #expect(card.leadZH == nil && card.detailsZH.isEmpty && card.noteZH == nil && card.noteEN == nil)
             #expect(card.english.count == 1)
             let lines = LioAllergyStaffCard.faceLines(card)
@@ -122,6 +154,71 @@ struct LioAllergyOfferTests {
     }
 
     // MARK: choosing and confirming
+
+    @MainActor @Test func recoveryAfterOpeningCannotOverwriteUnseenAllergies() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioShowCardDetailsStore(directory: directory, isCurrent: { true })
+        var details = LioShowCardDetails()
+        details.foodAllergies = [.fish]
+        details.bookingName = "Synthetic"
+        try store.save(details)
+        let file = directory.appendingPathComponent(LioShowCardDetailsStore.fileName)
+        let original = try Data(contentsOf: file)
+        try Data("{".utf8).write(to: file)
+        var state = LioAllergyConfirmState(offered: [.egg], store: store)
+        try original.write(to: file)
+        #expect(state.readFailed)
+        #expect(state.selected == [.egg] && state.card == nil)
+        #expect(throws: (any Error).self) { try state.confirm(in: store) }
+        #expect(state.card == LioAllergyStaffCard.content([.egg]))
+        #expect(try Data(contentsOf: file) == original)
+        var reopened = LioAllergyConfirmState(offered: [.egg], store: store)
+        #expect(!reopened.readFailed && reopened.selected == [.fish, .egg])
+        try reopened.confirm(in: store)
+        details.foodAllergies = [.fish, .egg]
+        #expect(try store.load() == details)
+    }
+
+    @MainActor @Test func aNewFileSupportsEditsButNeverWritesToAnotherAccount() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let a = LioShowCardDetailsStore(directory: root.appendingPathComponent("a"), isCurrent: { true })
+        let b = LioShowCardDetailsStore(directory: root.appendingPathComponent("b"), isCurrent: { true })
+        var state = LioAllergyConfirmState(offered: [.milk], store: a)
+        #expect(!state.readFailed && state.card == nil)
+        #expect(!FileManager.default.fileExists(atPath: root.path))
+        try state.confirm(in: a)
+        #expect(try a.load().foodAllergies == [.milk])
+        state.toggle(.sesame)
+        #expect(try a.load().foodAllergies == [.milk])
+        try state.confirm(in: a)
+        #expect(try a.load().foodAllergies == [.milk, .sesame])
+        state.toggle(.fish)
+        #expect(throws: CancellationError.self) { try state.confirm(in: b) }
+        #expect(!FileManager.default.fileExists(atPath: b.directory.path))
+        let stale = LioShowCardDetailsStore(directory: a.directory, isCurrent: { false })
+        #expect(throws: CancellationError.self) { try state.confirm(in: stale) }
+        #expect(try a.load().foodAllergies == [.milk, .sesame])
+    }
+
+    @MainActor @Test func confirmationRequiresAReadableAndCurrentSelectionOnDisk() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioShowCardDetailsStore(directory: directory, isCurrent: { true })
+        try store.save(LioShowCardDetails())
+        var state = LioAllergyConfirmState(offered: [.milk], store: store)
+        let file = directory.appendingPathComponent(LioShowCardDetailsStore.fileName)
+        let newer = Data(#"{"version":2,"details":null}"#.utf8)
+        try newer.write(to: file)
+        #expect(throws: (any Error).self) { try state.confirm(in: store) }
+        #expect(try Data(contentsOf: file) == newer)
+        var changed = LioShowCardDetails()
+        changed.foodAllergies = [.egg]
+        try store.save(changed)
+        #expect(throws: CancellationError.self) { try state.confirm(in: store) }
+        #expect(try store.load() == changed)
+    }
 
     @Test func choosingStartsFromTheOfferAndWhatIsKept() {
         let state = LioAllergyConfirmState(offered: [.peanut, .sesame], kept: [.fish, .peanut])

@@ -57,6 +57,11 @@ enum LioAllergyOfferCopy {
         language.text("This could not be kept on this phone, but you can still show the card.",
                       "没能记在这部手机上，但仍可以出示这张卡。")
     }
+
+    static func readFailed(_ language: LioLanguage) -> String {
+        language.text("Your saved details are unavailable. You can show this card, but changes won’t be saved. Reopen the list to try again.",
+                      "暂时打不开已存资料。你可以出示卡片，这次的改动不会保存。请重新打开清单再试。")
+    }
 }
 
 /// The card for the staff. The sentence is JT's, word for word (2026-12-16); `{}` takes the confirmed names in the
@@ -98,7 +103,7 @@ enum LioAllergyStaffCard {
     /// The card, or nil when nothing is confirmed: an empty card is never made.
     static func content(_ allergens: some Collection<LioFoodAllergen>) -> LioShowCardContent? {
         guard let zh = chinese(allergens), let en = english(allergens) else { return nil }
-        return LioShowCardContent(mainZH: zh, english: [en])
+        return LioShowCardContent(mainZH: zh, english: [en], presentation: .allergy)
     }
 
     /// Every sentence the card can show for these allergens, for tests that read the face.
@@ -120,9 +125,13 @@ extension LioFoodAllergen {
 struct LioAllergyConfirmState: Equatable, Sendable {
     private(set) var selected: Set<LioFoodAllergen>
     private(set) var confirmed: [LioFoodAllergen] = []
+    private var openedDirectory: URL?
+    private var baseline: [LioFoodAllergen]
+    private(set) var readFailed = false
 
     init(offered: [LioFoodAllergen], kept: [LioFoodAllergen]) {
         selected = Set(offered).union(kept)
+        baseline = kept
     }
 
     func isSelected(_ allergen: LioFoodAllergen) -> Bool { selected.contains(allergen) }
@@ -148,10 +157,31 @@ struct LioAllergyConfirmState: Equatable, Sendable {
 }
 
 extension LioAllergyConfirmState {
+    @MainActor init(offered: [LioFoodAllergen], store: LioShowCardDetailsStore?) {
+        do {
+            let kept = try store?.load(requiresReadableArchive: true).foodAllergies ?? []
+            self.init(offered: offered, kept: kept)
+            openedDirectory = store?.directory
+        } catch {
+            self.init(offered: offered, kept: [])
+            readFailed = true
+        }
+    }
+
+    /// A failed first read leaves this presentation display-only, even if the file later becomes readable.
+    @MainActor mutating func confirm(in store: LioShowCardDetailsStore?) throws {
+        guard let list = confirm() else { return }
+        guard let store, store.directory == openedDirectory else { throw CancellationError() }
+        try Self.keep(list, in: store, replacing: baseline)
+        baseline = list
+    }
+
     /// Keeps the confirmed list in the show-card details on this phone, next to everything else kept there. A file
     /// that cannot be read is not overwritten.
-    @MainActor static func keep(_ confirmed: [LioFoodAllergen], in store: LioShowCardDetailsStore) throws {
-        var details = try store.load()
+    @MainActor static func keep(_ confirmed: [LioFoodAllergen], in store: LioShowCardDetailsStore,
+                                replacing baseline: [LioFoodAllergen]? = nil) throws {
+        var details = try store.load(requiresReadableArchive: true)
+        if let baseline, details.foodAllergies != baseline { throw CancellationError() }
         details.foodAllergies = LioAllergyStaffCard.ordered(confirmed)
         try store.save(details)
     }
@@ -190,6 +220,7 @@ struct LioAllergyConfirmView: View {
     var body: some View {
         ScrollView {
             LioAllergyConfirmContent(language: language, offered: offered, store: store)
+                .id(store?.directory)
                 .padding(LioTheme.Spacing.md)
         }
         .lioPageCanvas()
@@ -216,15 +247,18 @@ struct LioAllergyConfirmContent: View {
     init(language: LioLanguage, offered: [LioFoodAllergen], store: LioShowCardDetailsStore?) {
         self.language = language
         self.store = store
-        // What is already kept is read once, here; an unreadable file counts as nothing kept.
-        let kept = (try? store?.load())?.foodAllergies ?? []
-        _state = State(initialValue: LioAllergyConfirmState(offered: offered, kept: kept))
+        _state = State(initialValue: LioAllergyConfirmState(offered: offered, store: store))
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             Text(LioAllergyOfferCopy.listTitle(language)).font(.headline).foregroundStyle(LioTheme.ink)
                 .accessibilityAddTraits(.isHeader)
+            if state.readFailed {
+                Text(LioAllergyOfferCopy.readFailed(language)).font(.footnote)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.allergy.read-failed")
+            }
             VStack(spacing: 0) {
                 ForEach(Array(LioFoodAllergen.allCases.enumerated()), id: \.element) { index, allergen in
                     row(allergen)
@@ -257,7 +291,7 @@ struct LioAllergyConfirmContent: View {
                     LioShowCardFace(content: card, compact: true, identifierPrefix: "lio.allergy.card")
                         .padding(LioTheme.Spacing.md)
                         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                    if keptFailed {
+                    if keptFailed && !state.readFailed {
                         Text(LioAllergyOfferCopy.notKept(language)).font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
                             .accessibilityIdentifier("lio.allergy.not-kept")
@@ -306,11 +340,9 @@ struct LioAllergyConfirmContent: View {
     }
 
     private func confirm() {
-        guard let list = state.confirm() else { return }
-        keptFailed = false
-        guard let store else { keptFailed = true; return }
         do {
-            try LioAllergyConfirmState.keep(list, in: store)
+            try state.confirm(in: store)
+            keptFailed = false
         } catch {
             keptFailed = true
         }
