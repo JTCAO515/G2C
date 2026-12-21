@@ -551,7 +551,9 @@ struct LioMeReadKey: Equatable {
     var editable: Bool { ready && profile != nil && source != nil }
 
     func visibleProfile(for owner: LioProfileSetupClient.Owner?) -> LioMeProfile? {
-        ready && source?.owner == owner ? profile : nil
+        // Observe the first publication even while the unobserved source is still unbound.
+        guard ready, let profile, source?.owner == owner else { return nil }
+        return profile
     }
 
     func load(_ source: LioMeProfileSource?, session: LioSessionAvailability? = nil) async {
