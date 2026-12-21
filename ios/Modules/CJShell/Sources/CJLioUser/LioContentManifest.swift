@@ -98,11 +98,13 @@ struct LioContentManifest: Sendable {
         return text
     }
 
+    private enum EnvelopeKey: String, CaseIterable { case payload, signature }
+
     init(envelope: Data, key: Curve25519.Signing.PublicKey, build: Int, city: String) throws {
         guard envelope.count <= Self.limit else { throw Failure.manifest }
-        let outer = try Self.document(envelope, fields: ["payload", "signature"])
-        let payload = try Self.base64(outer["payload"])
-        let signature = try Self.base64(outer["signature"])
+        let outer = try Self.document(envelope, fields: Set(EnvelopeKey.allCases.map(\.rawValue)))
+        let payload = try Self.base64(outer[EnvelopeKey.payload.rawValue])
+        let signature = try Self.base64(outer[EnvelopeKey.signature.rawValue])
         guard signature.count == 64, key.isValidSignature(signature, for: payload) else { throw Failure.signature }
         payloadDigest = Self.digest(payload)
         let fields = try Self.document(payload, fields: [
