@@ -1,6 +1,6 @@
 """#3029: the memory-erasure recovery tool without a database (the PG suite memory_erasure_recover runs it for real).
 
-Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S22
+Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S26
 sources, the A segment's statements and the release-tool wrapper.
 """
 import ast
@@ -21,6 +21,7 @@ from deploy.hk import memory_erasure_recover_tool as tool
 ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
 S20, S21, S22, S24 = 'd3258b21', '64d6a23a0', 'a9451bcd0', 'bf49cd6e9'
+S26 = '0633624a444438387485f8bc482214d390e3ec50'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -69,9 +70,50 @@ def test_registry_constants_are_git_full_sha256(texts):
 
 
 def test_pinned_sources_are_s24():
-    assert tool.PINNED_SOURCES is tool.S24_SOURCES
-    for path, expected in tool.PINNED_SOURCES.items():
+    assert len(tool.S24_SOURCES) == 46
+    for path, expected in tool.S24_SOURCES.items():
         assert sha256(git_show(S24, path)).hexdigest() == expected, path
+
+
+CHANGED_S26 = {
+    'backend/cj_api/local_app.py',
+    'backend/cleanup/cj_cleanup/coordinator.py',
+    'backend/cleanup/cj_cleanup/memory_inputs.py',
+    'backend/cleanup/cj_cleanup/store.py',
+    'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py',
+    'backend/storage-registry.json',
+    'deploy/hk/configuration.py',
+}
+
+
+def test_pinned_sources_are_s26():
+    assert tool.PINNED_SOURCES is tool.S26_SOURCES
+    assert tool.PINNED_SOURCES.keys() == tool.S24_SOURCES.keys()
+    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S24_SOURCES[path]} == CHANGED_S26
+    for path, expected in tool.PINNED_SOURCES.items():
+        assert sha256(git_show(S26, path)).hexdigest() == expected, path
+
+
+def test_s26_registry_matches_only_its_own_bytes(inventory):
+    raw = git_show(S26, 'backend/storage-registry.json')
+    current = frozen(raw, inventory)
+    assert sha256(raw).hexdigest() == tool.S26_REGISTRY_SHA256
+    assert tool.pinned_registry(current) is current
+    info = tool.registry_difference(current, current)
+    assert info['equals_current'] and not info['allowed_difference'] and info['difference'] == {}
+    _refused(raw + b'\n', raw, 'registry_unreviewed', inventory)
+
+
+@pytest.mark.parametrize('source', [S20, S21, S22, '4d5cebfeb', S24, 'b7622dda5', '88ee21d49'])
+def test_s26_never_applies_a_legacy_exception(source, inventory):
+    raw = git_show(source, 'backend/storage-registry.json')
+    old = frozen(raw, tuple(sorted(tool._leaves(tool._document(raw)))))
+    current = frozen(git_show(S26, 'backend/storage-registry.json'), inventory)
+    with pytest.raises(tool.Refused, match='^image_registry_not_pinned$'):
+        tool.pinned_registry(old)
+    for targets in (None, ('business/message',)):
+        with pytest.raises(tool.Refused, match='^registry_unreviewed$'):
+            tool.registry_difference(old, current, targets)
 
 
 def test_s22_to_s24_changes_nine_of_the_s22_files_and_adds_three():
@@ -529,8 +571,9 @@ def test_safe_text_keeps_fixed_literals_only():
     assert tool._safe(ValueError('a' * 200)) == 'ValueError'
 
 
-def test_safe_messages_are_literals_of_the_pinned_s24_sources():
-    sources = ''.join(git_show(S24, path).decode('utf-8') for path in tool.PINNED_SOURCES if path.endswith('.py'))
+@pytest.mark.parametrize('source', [S24, S26])
+def test_safe_messages_are_literals_of_the_pinned_sources(source):
+    sources = ''.join(git_show(source, path).decode('utf-8') for path in tool.PINNED_SOURCES if path.endswith('.py'))
     for message in tool.SAFE_MESSAGES:
         assert ("'" + message + "'") in sources, message
         assert re.fullmatch(r"[A-Za-z][A-Za-z ./-]*", message), message
@@ -663,6 +706,10 @@ def test_hk_inventory_is_the_registry_leaf_set(texts, monkeypatch):
     assert set(assembled.configuration.inventory) == set(tool._leaves(tool._document(texts[1])))
     assert set(tool._leaves(tool._document(texts[0]))) == set(tool._leaves(tool._document(texts[1])))
     assert assembled.configuration.control_records is True
+    current = assembled.configuration.registry_path.read_bytes()
+    assert current == git_show(S26, 'backend/storage-registry.json')
+    assert set(assembled.configuration.inventory) == set(tool._leaves(tool._document(current)))
+    assert not tool.pinned_registry(frozen(current, assembled.configuration.inventory)).gaps
 
 
 # --------------------------------------------------------------------------------------------------- wrapper
@@ -776,7 +823,7 @@ def pin_check():
 
 
 def test_pin_mismatches_lists_what_differs_or_is_absent():
-    files = {path: git_show(S24, path) for path in tool.PINNED_SOURCES}
+    files = {path: git_show(S26, path) for path in tool.PINNED_SOURCES}
     assert tool.pin_mismatches(files.get) == []
     files['backend/cleanup/cj_cleanup/store.py'] += b'\n'
     del files['deploy/hk/checkpoint.py']
@@ -786,7 +833,7 @@ def test_pin_mismatches_lists_what_differs_or_is_absent():
 def test_verify_sources_reads_the_pinned_files_under_the_root(tmp_path):
     for path in tool.PINNED_SOURCES:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes(git_show(S24, path))
+        (tmp_path / path).write_bytes(git_show(S26, path))
     tool.verify_sources(tmp_path)
     (tmp_path / 'backend/cleanup/cj_cleanup/coordinator.py').write_bytes(git_show(S22, 'backend/cleanup/cj_cleanup/coordinator.py'))
     with pytest.raises(tool.Refused) as caught:
@@ -795,22 +842,28 @@ def test_verify_sources_reads_the_pinned_files_under_the_root(tmp_path):
 
 
 def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old_one(pin_check, capsys):
-    assert pin_check.main(['--commit', S24]) == 0
+    assert pin_check.main(['--commit', S26]) == 0
     assert json.loads(capsys.readouterr().out) == dict(
-        result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[], registry_sha16='565e556b857f1e64',
-        pinned_registry_sha16='565e556b857f1e64')
-    # S22 (a9451bcd0): the nine files that changed, and the three cj_trace files that did not exist yet.
+        result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[], registry_sha16='37a458aee3b1c5d9',
+        pinned_registry_sha16='37a458aee3b1c5d9')
+    assert pin_check.main(['--commit', S24]) == 1
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26)
+    # Preserve the original 12 S22 mismatches plus the two new ones on S26.
     assert pin_check.main(['--commit', S22]) == 1
     value = json.loads(capsys.readouterr().out)
     assert value['result'] == pin_check.MISMATCH and value['registry_sha16'] == '4e3f868625a24084'
-    assert len(value['mismatched']) == 12 and value['mismatched'] == sorted(value['mismatched'])
+    old = {path for path, h in tool.S24_SOURCES.items() if not path.startswith('backend/trace/cj_trace/')
+           and sha256(git_show(S22, path)).hexdigest() != h} | {
+               path for path in tool.S24_SOURCES if path.startswith('backend/trace/cj_trace/')}
+    assert len(old) == 12
+    assert len(value['mismatched']) == 14 and value['mismatched'] == sorted(old | CHANGED_S26)
     assert 'backend/trace/cj_trace/recorder.py' in value['mismatched']
 
 
 def test_the_pin_check_on_an_extracted_tree(pin_check, tmp_path, capsys):
     for path in tool.PINNED_SOURCES:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes(git_show(S24, path))
+        (tmp_path / path).write_bytes(git_show(S26, path))
     assert pin_check.main(['--root', str(tmp_path)]) == 0
     assert json.loads(capsys.readouterr().out)['mismatched'] == []
     (tmp_path / 'backend/memory/cj_memory/runtime.py').write_bytes(b'x')
@@ -829,7 +882,7 @@ def test_the_pin_check_usage_errors(pin_check, argv, capsys):
 
 
 def test_the_pinned_registry_constant_is_what_the_pin_check_reports_against(pin_check):
-    assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S24_REGISTRY_SHA256
+    assert pin_check.load_tool().PINNED_SOURCES['backend/storage-registry.json'] == tool.S26_REGISTRY_SHA256
 
 
 @pytest.mark.parametrize('has_tables, spans, completions', [
