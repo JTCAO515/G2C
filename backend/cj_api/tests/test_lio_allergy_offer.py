@@ -953,5 +953,116 @@ class Preselection(unittest.TestCase):
                         prior.append(text)
 
 
+class WordUsage(unittest.TestCase):
+    REVIEW = (
+        '花生过敏用英语怎么讲？', '英文怎么写我对花生过敏？', '用英语怎么表达我对花生过敏？',
+        'Is it possible that I am allergic to peanuts?', 'I may have a peanut allergy.',
+    )
+    WORDING = (
+        '花生过敏，英语单词是什么？', 'Peanut allergy, in Mandarin Chinese?', 'Peanut allergy, can you write this in Chinese?',
+        'In Mandarin: I am allergic to peanuts', 'How would I tell someone I am allergic to peanuts?',
+        'There is a possibility I have a peanut allergy.',
+        'Translate word for word: I am allergic to peanuts. My son is allergic to sesame.',
+        'Translate the words I am allergic to peanuts. My friend is allergic to sesame.',
+        'How do I say I am allergic to peanuts but my friend is allergic to sesame in Chinese?',
+        '用英语怎么表达我对花生过敏但我朋友对芝麻过敏？',
+        '英文怎么写我对花生过敏，我对芝麻也过敏？',
+        '花生过敏怎么用英文来讲？', '花生过敏翻成英文？', '用英语表示我对花生过敏', '花生过敏，能帮我翻译成英文吗？',
+        '花生过敏 英译', '花生过敏，该如何用英文表述？', '花生过敏用什么英文比较合适？',
+        'I may actually have a peanut allergy.', 'Could my daughter have a peanut allergy?',
+        'I probably have a peanut allergy.', 'Is there any chance I am allergic to peanuts?',
+        'Peanut allergy, in French?', 'Peanut allergy, Chinese please.', 'Peanut allergy, please translate.',
+        'I am allergic to peanuts (EN)', 'I am allergic to peanuts — Mandarin?', 'Peanut allergy, how is this said?',
+        'Peanut allergy, what do you call it?', 'I am allergic to peanuts, is that the right way to say it?',
+        '花生過敏，英文怎麼講？', '花生过敏英文怎么写', '花生过敏的英语是什么？', '花生过敏的英文简称？',
+        '花生过敏，怎么用英语说？', '花生过敏，如何用英文表達？', '花生过敏英语怎么念？',
+        '花生过敏用英语该怎么拼？', '花生过敏英语里叫什么？', '花生过敏的英文说法', '花生过敏英文？',
+        '花生过敏，这个词英文怎么写？', '花生过敏，英语用哪个词？', '花生过敏，英文用词？',
+        '“花生过敏”用英文怎么讲？', '「我對花生過敏」英文怎麼寫？', '花生过敏（英文）？',
+        '花生过敏 EN?', '花生过敏用英语怎么讲', '花生过敏，英语？', '我对花生过敏，用英语怎么表达？',
+        'peanut allergy in Chinese?', 'peanut allergy in Mandarin please.', 'peanut allergy, in English?',
+        'Peanut allergy — how should I say it?', 'Peanut allergy, how do I write that in Mandarin?',
+        'Peanut allergy: how is it pronounced?', 'Peanut allergy, what is the English term?',
+        'Peanut allergy, how do I word that?', 'Peanut allergy, how do you spell it?',
+        'peanut allergy abbreviation?', 'Peanut allergy in ZH?', 'Peanut allergy, 中文怎么写？',
+        'How should I express I am allergic to peanuts in Chinese?', 'English for I am allergic to peanuts?',
+        'How do you write I am allergic to peanuts?', 'What is the Mandarin for I am allergic to peanuts?',
+        'Could I have a peanut allergy?', 'Could it be that I am allergic to peanuts?',
+        'Is it possible my daughter has a peanut allergy?', 'My son may have a peanut allergy.',
+        'I could have a peanut allergy.', 'I may be allergic to peanuts.', '我有可能对花生过敏吗？',
+    )
+
+    def test_wording_or_uncertainty_does_not_add_consume_or_remove_a_food(self):
+        for first in self.REVIEW + self.WORDING:
+            with self.subTest(first=first):
+                self.assertIsNone(offer(first))
+                self.assertEqual(offer('我对芝麻过敏。', first), ('sesame',))
+                self.assertEqual(offer('I am allergic to peanuts.', first), ('peanut',))
+                self.assertEqual(offer('I am allergic to kiwi.', first), ())
+        for denial in ('我对花生不过敏，英文怎么写？', 'I have no allergies, how do I say that in Mandarin?'):
+            with self.subTest(denial=denial):
+                self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', denial), ('peanut', 'sesame'))
+
+    def test_a_finished_wording_question_does_not_hide_the_following_fact(self):
+        for text in (
+                '花生过敏用英语怎么讲，但我本人对芝麻过敏。', '花生过敏用英语怎么讲，我实际上对芝麻过敏。',
+                '“花生过敏”英文怎么讲，但我本人对芝麻过敏。', '“花生过敏”英文怎么讲，我对芝麻过敏。',
+                'I have a sesame allergy, what is the word for peanut allergy?',
+                '花生过敏用英语怎么讲？其实我对芝麻过敏。', '「花生過敏」英文怎麼講？我對芝麻過敏。',
+                '花生过敏，怎么说？我自己对芝麻过敏。', '请翻译“花生过敏”。我对芝麻过敏。',
+                'Peanut allergy, how do I say it in Chinese? I am allergic to sesame.',
+                'How do you say "peanut allergy" in Mandarin? I have a sesame allergy.',
+                'Translate "peanut allergy" into Chinese, but I am allergic to sesame.',
+                'I am allergic to sesame. Peanut allergy, how do you say it in Chinese?'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('sesame',))
+                self.assertEqual(offer('I have a milk allergy.', text), ('milk', 'sesame'))
+
+    def test_a_wording_request_after_a_list_does_not_truncate_the_list(self):
+        self.assertEqual(offer('I am allergic to peanuts, eggs and milk, what is the word for sesame allergy?'),
+                         ('peanut', 'egg', 'milk'))
+        self.assertEqual(offer('我对花生和鸡蛋过敏，芝麻过敏英文怎么写？'), ('peanut', 'egg'))
+
+    def test_real_requests_to_staff_and_personal_statements_still_count(self):
+        for text in (
+                '请把“我对花生过敏”用英文写给厨师。', '请把“我对花生过敏”用英语告诉服务员。',
+                'I am allergic to peanuts in China.', 'I have a peanut allergy in general.',
+                '请用英语告诉店员我对花生过敏。', '请告诉店员我对花生过敏。', '请用英文帮我写给服务员：我对花生过敏。',
+                '我对花生过敏，用英文怎么跟店员讲？', '請用英文告訴店員「我對花生過敏」。',
+                'Please tell the waiter in English that I am allergic to peanuts.',
+                'How do I tell the waiter in Chinese that my son is allergic to peanuts?',
+                'How do I say "I am allergic to peanuts" to the waiter in Mandarin?',
+                'I am allergic to peanuts in Chinese food.', 'I am allergic to peanuts, please speak in English.',
+                'I have a peanut allergy, what can I eat in Chinese restaurants?',
+                '我对花生过敏，英语不太好，怎么点菜？', '我对花生过敏，请翻译成英语。',
+                'I have a peanut allergy. Can I order Chinese food?', 'I am allergic to peanuts, please translate that into Chinese.',
+                'Peanut allergy', '花生过敏', '花生过敏，可以点什么？', 'I am allergic to peanuts.'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertIsNone(offer('我对花生过敏。', text))
+
+    def test_worker_wording_and_first_actual_declaration_are_independent(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        for first in self.REVIEW:
+            locale = ask(first).locale
+            _, _, claim, taste = ConversationSafety.ZH if locale == 'zh' else ConversationSafety.EN
+            for key, question in (('sesame', '我对芝麻过敏。'), ('peanut', 'I am allergic to peanuts.')):
+                with self.subTest(first=first, key=key), mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0'}):
+                    prior, replies = [], {}
+                    for text in (first, question, question):
+                        worker = Worker([claim + ' ' + taste])
+                        result = run(text, worker, Legacy(texts=prior), locale=locale, replies=replies)
+                        self.assertEqual(result.legacy.executed, [])
+                        self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                        shows = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(cards.PREFIX)]
+                        expected = [cards.effect((OfferShow('allergy_offer', (key,)),))] if len(prior) == 1 else []
+                        self.assertEqual(shows, expected)
+                        answer = next(v for k, v in worker.events if k == 'text_delta')
+                        self.assertIn(_GUARANTEE_LINE[locale], answer)
+                        self.assertIn(_TASTING_LINE[locale], answer)
+                        replies['m-%d' % len(prior)] = answer
+                        prior.append(text)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -203,14 +203,36 @@ def active_allergy(request, state):
 
 # Only preselection needs evidence of a declaration. The answer rewrites above still read the
 # original messages, including possible allergies, language questions and quoted statements.
-_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給', '译设许确员务厅厨师么读猫药尘宠见当节给')
+_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單',
+                            '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单')
 _UNCERTAIN = re.compile(
     r'假如|假设|如果|倘若|要是|当有人|可能|也许|是否|是不是|会不会|不确定|[怀懷]疑|例如|比如|举例|示例'
     r'|\b(?:if|unless|whether|suppos(?:e|ing)|imagine|assuming|hypothetical(?:ly)?|maybe|might|possibly|'
-    r'(?:could|may|would|can) (?:be|get|experience)|not sure|i (?:think|suspect|wonder)|do you think|for example|for instance|i read that|am i|are we|do i have)\b')
+    r'(?:could|may|would|can) (?:(?:also|well|actually) )?(?:be|get|experience|have)|'
+    r'(?:could|might|may) (?:i|we|they|he|she|(?:my|our) [\w-]+) have|probably|seems? to have|'
+    r'is it possible(?! to )|could it be|there (?:is )?(?:a|any) (?:chance|possibility)|not sure|'
+    r'i (?:think|suspect|wonder)|do you think|for example|for instance|i read that|am i|are we|do i have)\b')
 _LANGUAGE = re.compile(
     r'翻译|译成|怎么说|如何说|怎么读|例句|造句|引用'
     r'|\b(?:translat\w*|rephrase|paraphrase|pronounce|phrase|example|how (?:do|would|can) (?:i|you) say)\b')
+# A wording question can name its object before the request, even across a comma.
+# Keep language names tied to a speech/writing task or a short target ("in Chinese?").
+# "Chinese food" and "Chinese restaurants" are not requests for vocabulary.
+_ZH_LANGUAGE = r'(?:[\u4e00-\u9fff]{1,4}[语文]|普通话)'
+_EXPRESSION = r'(?:说|讲|写|念|读|拼|表[达示述]|称呼|翻)'
+_WORDING = re.compile(
+    rf'(?:怎么|怎样|如何|咋)(?:(?:用|在)?{_ZH_LANGUAGE}(?:里|来)?)?{_EXPRESSION}'
+    rf'|(?:用|以)(?:什么)?{_ZH_LANGUAGE}(?:来)?{_EXPRESSION}|翻成|英译|中译'
+    r'|说法|叫法|写法|用词|单词|哪个词|什么词|简称|简写|缩写|发音|拼音|词汇|这个词'
+    r'|\b(?:word(?:s|ing)?|term(?:s|inology)?|abbreviat\w*|acronym|short (?:form|for)|equivalent|pronunciat\w*|pronounc\w*|spelling)\b'
+    r'|\b(?:how|what) (?:to |(?:do|does|would|can|could|should) (?:i|we|you|one) )(?:say|write|express|spell|put|call|convey|tell someone|phrase)\b'
+    r'|\b(?:how (?:is|are) (?:it|this|that|these|those) (?:said|written|spelled)|way to say)\b')
+_LANG_NAME = r'(?:english|mandarin(?: chinese)?|chinese|cantonese|french|spanish|japanese|korean|german|en|zh)'
+_TARGET = re.compile(
+    rf'(?:过敏|allerg(?:y|ies)|allergic to {_FOODS})[\s,，:：—(（-]*(?:用|的)?'
+    rf'(?:{_ZH_LANGUAGE}(?=$|[?？!！)）。，,]|里|怎么|是|叫|版|用|有|该|比较)'
+    rf'|(?:in )?{_LANG_NAME}(?: please)?[.?!）)]*$)'
+    rf'|\b(?:{_LANG_NAME} for\b|in {_LANG_NAME} *[:：]|(?:write|say|express) [^,，?？]{{0,64}}in {_LANG_NAME}\b)')
 _STAFF = re.compile(r'(?:给|让|讓|告[诉訴]|跟|向|在|和)(?:这家|那家|餐馆)?(?:店员|服务员|餐厅|后厨|厨师)'
                     r'|\b(?:for|to|tell|show|at|so) (?:the |a |my |our )?(?:waiters?|waitress(?:es)?|staff|servers?|chefs?|kitchen|restaurant)\b')
 _PERSONAL = re.compile(
@@ -292,14 +314,41 @@ def _task_scopes(text):
         # Only the request outside the quotation can identify the intended recipient.
         tail = re.split(r'[.!?。！？;；\n]', text[right:right + 96], maxsplit=1)[0].strip()
         recipient = _STAFF.search(lead) or _STAFF.match(tail)
-        if not recipient and re.match(r'(?:so |into |in |翻译|译成)', tail):
+        if not recipient and re.match(rf'(?:so |into |in |翻译|译成|用{_ZH_LANGUAGE})', tail):
             recipient = _STAFF.search(tail)
         if recipient and not _uncertain(_REQUEST_CONDITION.sub('', lead.strip())):
             message = quoted[1:-1].strip()
             if _PERSONAL.search(message) or _reported_reaction(message):
                 yield message
         start = right
+        # A postposed wording request still refers to the closed quotation. The next
+        # clause can start a fresh, independently attributed statement.
+        suffix = _NEXT.split(text[start:start + 96], maxsplit=1)
+        if len(suffix) == 3 and not _TRIGGER.search(suffix[0]) and _WORDING.search(suffix[0]):
+            start += len(suffix[0]) + len(suffix[1])
     yield text[start:]
+
+
+def _outside_wording(raw, request):
+    """A wording question can point back across a comma. Retain independently attributed
+    declarations either side, including all the objects of an earlier food list."""
+    task = _LANGUAGE.search(request)
+    if task and (request != raw or (not _ASKING.search(raw) and not _TRIGGER.search(raw, 0, task.start()))):
+        return raw  # a leading translation command still owns its unquoted block
+    cue = _WORDING.search(raw) or _TARGET.search(raw)
+    if not cue:
+        return '' if _LABEL.match(raw.strip()) and _LANGUAGE.search(raw) else raw
+    left = max(raw.rfind(',', 0, cue.start()), raw.rfind('，', 0, cue.start())) + 1
+    boundary = _NEXT.search(raw, cue.end())
+    right = boundary.start() if boundary else len(raw)
+    before, after = raw[:left], raw[right:]
+    # "peanut allergy, how do I say that?" has no separate declaration. A second
+    # allergy mentioned inside the wording clause gives that question its own object.
+    keep_before = _TRIGGER.search(raw, left, right) and _PERSONAL.search(before)
+    # Only a postposed cue closes an unquoted term. With a leading cue both halves of
+    # "how do I say A but B?" belong to the example.
+    keep_after = _TRIGGER.search(raw, 0, cue.start()) and _PERSONAL.search(after)
+    return (before if keep_before else '') + (after if keep_after else '')
 
 
 def _declarations(scope):
@@ -309,6 +358,8 @@ def _declarations(scope):
         for_staff = _STAFF.search(request) and (_PERSONAL.search(raw) or _reported_reaction(raw))
         if for_staff:
             raw = _REQUEST_CONDITION.sub('', raw.strip())
+        else:
+            raw = _outside_wording(raw, request)
         parts = _NEXT.split(raw)
         for index in range(0, len(parts), 2):
             part = parts[index].strip()
