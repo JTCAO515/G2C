@@ -658,6 +658,24 @@ worker 的双层运行策略可单独显式使用 `CJ_BETA_MEMORY_RUN_POLICY_GZI
 该入口使用原账本事务和非恢复控制锚，不调用首次 `activate`、不改任何限额或费用/占用记录。
 结果不明先读取同一原账与控制状态，不重复初始化或建立另一账本。
 
+正式登录池（#1883、#3436）另用同一入口的 `G2C-signin-pool-allocation.1` 清单。
+仅由获授权的香港账本负责人在已包含此工具的受审环境操作。清单为当前操作者拥有的 0600 普通文件，
+只含 `version` 和 `subjects`。逐个列明获批主体，每批 1–50 个且不重复，全部须在正式池和 Demo 名单中。
+工具复用正式池校验，拒绝邀请码主体。手测清单仍只接受原十二位十六进制后缀。
+两种清单的 CLI 预览均用 SQLite `mode=ro` 和 `query_only=ON`，在同一只读事务核生产者、账本身份、
+原尝试和分线摘要。原账与控制锚须是当前操作者拥有的 0600 普通文件。缺件、权限或锚异常时停查，
+不得补建或修改权限。WAL 模式的只读连接也可能创建辅助文件，预览遇到此模式即停，交账本负责人核实。
+
+1. 在 worker 的原配置和原账本上运行 `python -B -m deploy.hk.manual_test_allocations MANIFEST` 预览。
+   本次仅批准当前 20 个池号。核对清单与获批池名单完全一致、版本、A 组、requested=20、
+   existing_before=0、unbound_before=20、added=0、applied=false。池外缺项排除。名单或结果漂移时停查。
+2. 在原维护锁内核同清单和配置后，才运行 `python -B -m deploy.hk.manual_test_allocations MANIFEST --apply`。
+   只给缺少归属的池号追加现有 A 组，已属 A 的跳过，任何其他线归属都会整批拒绝。
+   原生产者、控制锚、账本事务、费用和次数上限、历史占款及 UNKNOWN 保护继续生效。
+3. 用步骤 1 的同一清单再预览，核 existing_before=20、unbound_before=0、added=0 和原账控制锚。
+   仅记录汇总。结果未知时先对账，禁止重放旧 RUN、手改归属、恢复旧账或重置额度。
+   工具代码回退不会撤销已提交的归属。发现误配立即暂停相关新调用并交总控按原账核处。
+
 `revoke <subject>` 立即拒绝原邀请码和会话；确认原 scope 无在途后，`rotate <subject>` 可登记
 新摘要与有效期，旧会话继续拒绝，每日计数保留。结果不明先 `inspect <subject>` 和原动作日志。
 
