@@ -38,6 +38,7 @@ class _Request:
     created_at: int
     reason: str
     rollback_of: int | None
+    valid_before: int
     state: str = "draft"
     reviewer: str | None = None
     published_at: int | None = None
@@ -108,15 +109,17 @@ class ContentRelease:
     def _version(self, revision):
         return self._get(self._published[revision]) if revision else None
 
-    def _baseline(self, expected):
+    def _baseline(self, expected, now):
         if not integer(expected, 0, MAX_REVISION - 1) or expected != len(self._published):
             raise Conflict("revision_changed")
         prior = self._version(expected)
+        if prior and prior.state == "published" and now >= prior.valid_before:
+            return "expired"
         return prior.state if prior else "bundled"
 
     def _available(self, row, now):
         return (row.state == "published" and row.revision == len(self._published)
-                and now < json.loads(row.raw)["expires_at"])
+                and now < row.valid_before)
 
     def _view(self, row, now):
         prior = self._version(row.expected_revision)
@@ -131,6 +134,7 @@ class ContentRelease:
                     expected_revision=row.expected_revision, revision=row.revision,
                     created_at=row.created_at, review_until=row.created_at + REVIEW_SECONDS,
                     published_at=row.published_at, payload=payload, before=before, changes=changes,
+                    baseline_state=row.baseline_state, valid_before=row.valid_before,
                     available=available, device=row.observed if fresh else "unknown",
                     observed_at=row.observed_at, evidence="local_synthetic")
 
@@ -164,7 +168,7 @@ class ContentRelease:
         with self._auth.store.locked():
             actor = self._actor(token)
             row = self._get(request_id)
-            if row.state in ("withdrawn", "cancelled") or self._now() >= json.loads(row.raw)["expires_at"]:
+            if row.state in ("withdrawn", "cancelled") or self._now() >= row.valid_before:
                 raise Conflict("preview_unavailable")
             self._audit(actor, "preview", request_id)
             return row.png
@@ -179,11 +183,13 @@ class ContentRelease:
         return self._view(row, now)
 
     def _draft(self, actor, expected, raw, png, reason, target, now):
-        baseline = self._baseline(expected)
+        baseline = self._baseline(expected, now)
         data = validate(raw, png, self._ids, now)
         if data["revision"] != expected + 1:
             raise Conflict("next_revision_required")
-        row = _Request(uuid4().hex, actor, expected, baseline, sha256(raw).hexdigest(), raw, png, now, reason, target)
+        valid_before = min([data["expires_at"], *(hotel["valid_until"] for hotel in data["hotels"])])
+        row = _Request(uuid4().hex, actor, expected, baseline, sha256(raw).hexdigest(), raw, png, now,
+                       reason, target, valid_before)
         return self._save(row, actor, "draft", now)
 
     def draft(self, token, csrf, *, expected_revision, payload: bytes, png: bytes | None = None, reason="update"):
@@ -196,9 +202,9 @@ class ContentRelease:
         """Reissue a still-valid, previously approved snapshot, or explicitly restore bundled content."""
         with self._auth.store.locked():
             actor = self._actor(token, "draft", csrf)
-            self._baseline(expected_revision)
-            require(integer(target_revision, 0, expected_revision - 1), "rollback_revision")
             now = self._now()
+            self._baseline(expected_revision, now)
+            require(integer(target_revision, 0, expected_revision - 1), "rollback_revision")
             prior = self._version(target_revision)
             rollout = json.loads(self._version(expected_revision).raw)["rollout_bps"]
             png = None
@@ -235,12 +241,11 @@ class ContentRelease:
                         raise Conflict("not_current")
                     changed = replace(row, state="withdrawn")
                 else:
-                    if self._baseline(row.expected_revision) != row.baseline_state:
+                    if self._baseline(row.expected_revision, now) != row.baseline_state:
                         raise Conflict("baseline_changed")
                     if now >= row.created_at + REVIEW_SECONDS:
                         raise Conflict("review_expired")
-                    data = json.loads(row.raw)
-                    if now >= data["expires_at"] or any(now >= h["valid_until"] for h in data["hotels"]):
+                    if now >= row.valid_before:
                         raise Conflict("content_expired")
                     self._require_grant(row.author, "draft")
                     if action == "approve":

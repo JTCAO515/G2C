@@ -142,3 +142,19 @@ def test_dashboard_links_and_local_rehearsal_isolation(desk):
         create_app(auth, proxy=ProxyEntry("demo.invalid", lambda: None), content_actors=("editor","review"))
     with pytest.raises(ValueError):
         create_app(auth, content_actors=("editor","editor"))
+
+
+def test_republish_same_tile_discloses_withdrawn_baseline(desk):
+    clients, public, _, _ = desk
+    editor, reviewer = clients["editor"], clients["review"]
+    tile = dict(DATA, hotel="", first="", zh="", en="", source="")
+    ref = post(editor, ROOT+"/preview", tile).headers["location"]
+    page = reviewer[0].get(ref).text
+    digest = {"digest": re.search(r'name="digest" value="([a-f0-9]{64})"', page)[1]}
+    for user, action in [(reviewer, "approve"), (editor, "publish"), (editor, "withdraw")]:
+        assert post(user, ref+"/"+action, digest).status_code == 303
+    assert public.get(FEED).status_code == 404
+    next_ref = post(editor, ROOT+"/preview", dict(tile, base="1")).headers["location"]
+    preview = reviewer[0].get(next_ref).text
+    assert "基线 · v1" in preview and "已撤回" in preview
+    assert "恢复分发" in preview and "内容无变化" not in preview

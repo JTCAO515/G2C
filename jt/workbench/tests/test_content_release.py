@@ -375,3 +375,38 @@ def test_manifest_limit_and_stale_facts_at_publish(local):
     with pytest.raises(ContentError, match="envelope_size"):
         validate(payload() + b" "*50000, PNG, IDS, NOW)
     assert local.service.resource(PATH) is None
+
+
+def test_earliest_hotel_deadline_stops_feed_and_observations(local):
+    t = local
+    row = publish(t, draft(t, validity=2))
+    rid = row["request_id"]
+    image = asset(row["payload"])
+
+    def report(phase):
+        raw = compact(["g2c.content.observation.1", rid, row["digest"], phase, t.clock.now])
+        t.service.observe(rid, phase=phase, signature=t.observer.sign(raw), at=t.clock.now)
+
+    t.clock.now = NOW + 1
+    assert read(t) == row["payload"] and t.http.get(image).status_code == 200
+    report("synced")
+    assert t.service.status(t.author[0], rid)["device"] == "synced"
+    for second in (2, 3):
+        t.clock.now = NOW + second
+        assert t.http.get(PATH).status_code == t.http.get(image).status_code == 404
+        with pytest.raises(Conflict, match="stale_evidence"):
+            report("applied")
+        status = t.service.status(t.author[0], rid)
+        assert not status["available"] and status["device"] == "unknown"
+
+
+def test_expired_baseline_requires_fresh_review(local):
+    t = local
+    publish(t, draft(t, validity=2))
+    candidate = draft(t, 2)
+    t.clock.now = NOW + 2
+    with pytest.raises(Conflict, match="baseline_changed"):
+        decide(t.service.approve, t.review, candidate)
+    fresh = draft(t, 2)
+    assert fresh["baseline_state"] == "expired"
+    assert publish(t, fresh)["available"]

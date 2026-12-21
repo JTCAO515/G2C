@@ -66,7 +66,7 @@ def _history(rows):
         live = ' · 当前' if r["available"] else ''
         items.append(f'<tr><td><a href="{_record(r)}">第 {r["revision"]} 版</a>{live}</td>'
                      f'<td>{STATES[r["state"]]}</td><td>{data["rollout_bps"]/100:g}%</td>'
-                     f'<td>{_stamp(data["expires_at"])}</td><td>{DEVICE[r["device"]]}</td>'
+                     f'<td>{_stamp(r["valid_before"])}</td><td>{DEVICE[r["device"]]}</td>'
                      f'<td><code>{r["digest"][:10]}</code></td></tr>')
     if not items:
         return '<p class="cr-empty">还没有发布记录。提交一份内容预览后，可在这里跟踪审批进度。</p>'
@@ -125,7 +125,7 @@ def _preview(data, hotels, tile_url):
         parts.append('<p>酒店简介沿用包内资料</p>')
     order = ' → '.join(escape(hotels[key]) for key in data["stay_order"])
     parts.append('<p>推荐顺序　' + (order or '默认排序') + '</p>')
-    parts.append(f'<p>灰度 {data["rollout_bps"]/100:g}% · 截至 {_stamp(data["expires_at"])}</p>')
+    parts.append(f'<p>灰度 {data["rollout_bps"]/100:g}% · 清单截至 {_stamp(data["expires_at"])}</p>')
     return ''.join(parts)
 
 def _number(value):
@@ -200,7 +200,11 @@ def _details(row, session, catalog, history, allowed, hotels, tiles):
         return _preview(data, hotels, ROOT + '/tiles/' + name)
     reason = {"update":"内容更新", "correction":"资料纠错", "rollback":"版本回滚"}[row["reason"]]
     labels = {"metro_tile": "地铁贴图", "hotels": "酒店简介", "stay_order": "推荐排序"}
-    diff = "、".join(labels[key] for key in row["changes"]) or "内容无变化"
+    changes = [labels[key] for key in row["changes"]]
+    stopped = {"withdrawn": "已撤回", "expired": "已过期"}.get(row["baseline_state"])
+    if stopped:
+        changes.insert(0, f"基线{stopped}，本次恢复分发")
+    diff = "、".join(changes) or "内容无变化"
     return f"""
       <a href="{ROOT}">‹ 返回内容发布</a>
       {_title('第 ' + str(row["revision"]) + ' 版 · ' + reason, STATES[row["state"]])}
