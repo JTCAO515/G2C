@@ -208,6 +208,9 @@ class ModelInput:
     reask_settled:bool=False
     # #2644: this admitted WorkerModel turn also offers edit_trip. Never a wire field; False leaves the tool list as it is.
     harness_trip_edit:bool=False
+    # #3427: the optional tools of the new chain whose switch is on (convert_currency, the F3 tools, transit_route), as
+    # `lio_harness_host.optional_definitions` lists them. Never a wire field; empty leaves the tool list as it is.
+    harness_extra_tools:tuple=()
 
 
 def _taxi_destination(data):
@@ -872,6 +875,15 @@ class RealTools:
                 dict(tool, function=dict(tool['function'], description=PLACE_LABEL_DESCRIPTIONS[tool['function']['name']]))
                 if tool['function']['name'] in PLACE_LABEL_DESCRIPTIONS else tool
                 for tool in selected_tools]
+        if native_turn and argument.harness_extra_tools:
+            if argument.harness_place_labels is not True or not argument.national:
+                raise BudgetUnknown('optional tools require a native harness turn')
+            from .lio_harness.tools import OPTIONAL_TOOLS, F3_TOOLS, TRANSIT_TOOLS
+            # Only the code-owned definitions of the three optional sets, whole: never a tool, a name or a parameter
+            # the caller made up. They go after the fixed list and before edit_trip, as `WorkerTools.definitions` has them.
+            if any(tool not in (*OPTIONAL_TOOLS, *F3_TOOLS, *TRANSIT_TOOLS) for tool in argument.harness_extra_tools):
+                raise BudgetUnknown('optional tools are the code-owned ones')
+            selected_tools = [*selected_tools, *argument.harness_extra_tools]
         if native_turn and argument.harness_trip_edit is True:
             if argument.harness_place_labels is not True:
                 raise BudgetUnknown('trip edits require a native harness turn')

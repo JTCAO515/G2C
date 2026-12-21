@@ -124,6 +124,6 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 found.append(result.content)
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,
-                                  withheld=withheld is not None, content=result.content))
+                                  withheld=withheld is not None, content=result.content, sent=result.sent))
             messages.append(dict(role='tool', tool_call_id=call.id, content=result.content))
     raise AssertionError('unreachable: the last step always returns')

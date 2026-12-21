@@ -44,6 +44,56 @@ import XCTest
         attach(app, "rc-2-zh-light-accessibility-largest")
     }
 
+    /// #3432 (`G2C_RD_NO_HOME_PILLS_ENABLED`): with the Eat/Go/See/Stay row removed, the home keeps the greeting,
+    /// the ideas and a working input, and the ideas move up into the row's place. Only a build with the flag on can
+    /// show this: `check_lio_chat_home.py --no-home-pills` builds one and sets TEST_RUNNER_G2C_EXPECT_NO_HOME_PILLS.
+    func testNoHomePillsKeepsGreetingIdeasAndInput() throws {
+        guard ProcessInfo.processInfo.environment["G2C_EXPECT_NO_HOME_PILLS"] == "1" else {
+            throw XCTSkip("Needs a G2C_RD_NO_HOME_PILLS_ENABLED=YES build (check_lio_chat_home.py --no-home-pills)")
+        }
+        for chinese in [false, true] { try exerciseWithoutPills(chinese: chinese) }
+    }
+
+    /// Greeting bubble bottom (`lio.opening` maxY) to the first idea's top, in points. The lion figure between them
+    /// is hidden from accessibility, so the bubble is the stable anchor. Measured 2026-12-18 with this suite's
+    /// fixture on iPhone 16 Pro, iOS 27.2, text size L, light, en and zh alike: flag off, bubble bottom (206.8) to
+    /// the shortcut row top (434.3) = 227.5, and to the first idea = 331.2 (row 87.7 + spacing 16); flag on, bubble
+    /// bottom to the first idea = 227.5. The bound is the off-build gap to the row plus half a spacing, so a leftover
+    /// empty row (331.2) or a leftover 16 pt spacing (243.5) fails.
+    private static let maxGreetingToFirstIdea: CGFloat = 236
+
+    private func exerciseWithoutPills(chinese: Bool) throws {
+        continueAfterFailure = false
+        let language = chinese ? "zh" : "en"
+        let app = launch(chinese: chinese, dark: false)
+        let home = app.descendants(matching: .any)["lio.chat-home"].firstMatch
+        XCTAssertTrue(home.waitForExistence(timeout: 10), app.debugDescription)
+        let idea = app.buttons["lio.chat-home.idea.beijing.hutong"]
+        XCTAssertTrue(idea.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.example.")).count, 0, app.debugDescription)
+        let opening = app.descendants(matching: .any)["lio.opening"].firstMatch
+        XCTAssertTrue(opening.exists, app.debugDescription)
+        let composer = app.descendants(matching: .any)["lio.composer"].firstMatch
+        let usable = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"), object: composer)
+        XCTAssertEqual(XCTWaiter.wait(for: [usable], timeout: 5), .completed, app.debugDescription)
+        let gap = idea.frame.minY - opening.frame.maxY
+        XCTContext.runActivity(named: "rc-nopills-\(language)-light gap \(gap): \(opening.frame) to \(idea.frame)") { _ in }
+        XCTAssertGreaterThan(gap, 0, "\(opening.frame) \(idea.frame)")
+        XCTAssertLessThanOrEqual(gap, Self.maxGreetingToFirstIdea, "\(opening.frame) \(idea.frame)")
+        attach(app, "rc-nopills-\(language)-light")
+
+        let question = chinese ? "上海哪里吃小笼包？" : "Where to eat xiaolongbao in Shanghai?"
+        composer.tap()
+        composer.typeText(question)
+        XCTAssertEqual(composer.value as? String, question)
+        app.buttons["lio.send"].tap()
+        // The fixture's synthetic service answers with this same line in both languages.
+        XCTAssertTrue(app.staticTexts["A synthetic reply."].waitForExistence(timeout: 10), app.debugDescription)
+        app.terminate()
+    }
+
     private func exercise(chinese: Bool, dark: Bool) throws {
         continueAfterFailure = false
         let size = "\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"

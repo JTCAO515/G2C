@@ -26,7 +26,10 @@ class HistoryProjection:
             return self.view(errors, progress=True, earlier=True)
         if not groups:
             has_turn = any(node['identifier'] in {'lio.question', 'lio.answer', 'lio.failure'} for node in nodes)
-            empty = (any(node['identifier'].startswith('lio.example.') for node in nodes)
+            # Positive proof of an empty chat: the new chat home container (exact id; LioHome renders it
+            # only for a loaded, turn-free, failure-free timeline) or a legacy shortcut. lio.opening is not proof.
+            empty = (any(node['identifier'] == 'lio.chat-home' or node['identifier'].startswith('lio.example.')
+                         for node in nodes)
                      and not has_turn and not progress and not errors)
             if empty:
                 self.count, self.rows = 0, {}
