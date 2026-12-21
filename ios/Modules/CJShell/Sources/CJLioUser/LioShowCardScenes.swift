@@ -15,6 +15,10 @@ struct LioShowCardContent: Equatable, Sendable {
         }
     }
 
+    /// A card with nothing to show (an allergy card with nothing chosen yet).
+    static let noFace = LioShowCardContent(mainZH: "")
+    var hasFace: Bool { !mainZH.isEmpty }
+
     /// A short Chinese line above the main sentence, such as 请送我到这个火车站.
     var leadZH: String?
     /// The largest line.
@@ -164,6 +168,12 @@ enum LioShowCardPins {
 }
 
 /// One card. Declaration order is the order shown in each scene.
+extension LioShowCardKind {
+    /// Whether this card has anything to show with the details entered so far; false only for an allergy card with
+    /// nothing chosen, which the page then does not offer full screen.
+    func canShow(_ input: LioShowCardInput) -> Bool { content(input).hasFace }
+}
+
 enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
     case checkIn, extendStay, luggage, callTaxi
     case symptoms, sameMedicine, drugAllergy
@@ -348,17 +358,9 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
             return LioShowCardContent(mainZH: need.staffSentenceZH, detailsZH: ["谢谢！"],
                                       english: [need.staffSentenceEN + " Thank you!"])
         case .foodAllergy:
-            let allergies = LioFoodAllergen.allCases.filter(input.foodAllergies.contains)
-            guard !allergies.isEmpty else {
-                return LioShowCardContent(mainZH: "我对某些食物过敏，请先跟我确认配料。", detailsZH: ["谢谢！"],
-                                          english: ["I have food allergies. Please check the ingredients with me first. Thank you!"])
-            }
-            return LioShowCardContent(
-                mainZH: "我对以下食物过敏，请不要放，包括调料、酱汁和高汤：",
-                detailsZH: allergies.map(\.chinese),
-                english: ["I'm allergic to the foods below. Please leave them out, including sauces, seasoning and stock:"]
-                    + allergies.map(\.english),
-                noteZH: "如果不确定，请告诉我。谢谢！", noteEN: "If you're not sure, please tell me. Thank you!")
+            // The traveller's confirmed list in JT's sentence, and nothing else. With nothing chosen there is no card:
+            // the page tells the traveller to choose, and the card cannot be shown.
+            return LioAllergyStaffCard.content(input.foodAllergies) ?? .noFace
         case .payCash:
             return LioShowCardContent(mainZH: "您好，请问可以付现金吗？", english: ["Hello, can I pay in cash?"])
         case .payForeignCard:
