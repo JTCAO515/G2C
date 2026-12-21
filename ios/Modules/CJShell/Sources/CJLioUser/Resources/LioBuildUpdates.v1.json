@@ -16,12 +16,18 @@
             "zh": [
               "102（内部测试组）：打开「问 Lio」就能接着聊。点左上角的设置按钮，可以查看以往对话，也可以调整语言、外观和隐私选项。",
               "「我的」把你填写的资料和 Lio 记住的内容分开列在一张卡上。邀请朋友时，可以选邮票、换留言、加署名，做一张明信片。",
-              "地铁城市卡换上当地风景插画。行程中需要再次核对的信息有了提示。"
+              "地铁城市卡换上当地风景插画。行程中需要再次核对的信息有了提示。",
+              "在「打车」里选好两地后，可以选择把起点和终点坐标交给 Apple 地图预览路线。手动选点也会先询问，跳过仍可手动叫车。",
+              "点「没帮上」可以反馈回答中的问题。每次发送、补充说明或重试前都会询问你。",
+              "如果 Lio 提议制作过敏卡，请自己核对并勾选，确认后再出示。卡片不能保证食物安全。"
             ],
             "en": [
               "102 (internal testing group): continue your conversation in Ask Lio. Open Settings at the top left to read past chats and change language, appearance or privacy options.",
               "Me separates the details you entered from what Lio remembers on one card. To invite a friend, pick a stamp, choose a message and sign your postcard.",
-              "Metro city cards have new local illustrations. Trip details that need another look are flagged for review."
+              "Metro city cards have new local illustrations. Trip details that need another look are flagged for review.",
+              "In Ride, choose whether to send both coordinates to Apple Maps for a route preview. You get the same choice for typed places. You can skip the preview and still use Ride.",
+              "You can flag an unhelpful answer. You’ll be asked before sending feedback, adding details or trying again.",
+              "If Lio suggests an allergy card, review and select the items yourself before confirming and showing it. A card cannot guarantee that food is safe."
             ]
           }
         },
@@ -51,13 +57,13 @@
               "用现有测试账号登录，强退后重新打开，检查登录状态和当前对话。",
               "输入一段草稿，进入设置查看以往对话，再返回。确认草稿还在，且没有自动发送。",
               "在「我的」核对资料与记忆分区，再到「邀请」预览明信片。用中英文和大字号各试一次。",
-              "在地铁页切换城市，检查插画和城市名是否对应。"
+              "在「打车」中跳过路线预览，检查手动操作是否仍可用。请勿为测试实际下单。"
             ],
             "en": [
               "Sign in with your test account. Force-quit and reopen the app, then check your sign-in state and current chat.",
               "Type a draft, read a past chat in Settings and return. Check that your draft is still there and nothing was sent.",
               "Check both sections in Me, then preview a postcard in Invitation. Try English and Chinese with larger text.",
-              "Switch cities in Metro and check that each illustration matches the city name."
+              "Skip the Ride preview and check that manual entry still works. Do not book a ride just to test the app."
             ]
           }
         },
@@ -70,11 +76,13 @@
           "items": {
             "zh": [
               "仅限内部测试，不发外部测试员。请勿为测试拨打求助电话或注销常用账号。",
-              "这次不测试更换头像、叫车地图或直接订酒店。明信片上的二维码目前打开官网。"
+              "明信片上的二维码目前打开官网。酒店暂不支持直接预订。",
+              "头像功能分批开放。看到入口后，可在「我的」里更换或移除头像。"
             ],
             "en": [
               "This build goes to internal testers only, not to external testers. Do not call help numbers or delete your regular account just to test the app.",
-              "Avatar selection, the ride map and direct hotel booking are outside this test. The postcard QR code currently opens the website."
+              "The postcard QR code opens the website. Direct hotel booking is unavailable.",
+              "Avatars are rolling out in stages. Once available, you can change or remove yours in Me."
             ]
           }
         },
@@ -87,11 +95,13 @@
           "items": {
             "zh": [
               "线上服务仍使用现有内测环境。提醒取决于行程内容和已开启的服务，通知还需要系统许可。",
-              "资料时间和记忆时间分别来自服务器。服务暂未提供记忆更新时间时，只显示可确认的资料时间。"
+              "资料时间和记忆时间分别来自服务器。服务暂未提供记忆更新时间时，只显示可确认的资料时间。",
+              "「提醒」里可以选择是否与 Lio 分享已关闭的类别，默认不分享。关闭 AI 处理也会停止分享。"
             ],
             "en": [
               "The app uses the existing beta service. Reminders depend on trip details and service availability. Notifications also need permission on your device.",
-              "Profile and memory dates come from the server. If the service has no memory update date, only the available profile date is shown."
+              "Profile and memory dates come from the server. If the service has no memory update date, only the available profile date is shown.",
+              "In Reminders, sharing muted categories with Lio is off by default. Turning off AI processing also stops sharing."
             ]
           }
         }

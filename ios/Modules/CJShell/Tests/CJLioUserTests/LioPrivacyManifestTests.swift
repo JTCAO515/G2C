@@ -1,9 +1,8 @@
 import Foundation
 import Testing
 
-/// 总控 1063: the App's privacy manifest matches what it collects: formal sign-in gives an email address; the
-/// TestFlight build has no way to send feedback (answer feedback is switched off), so no customer support data is
-/// declared while that switch is off.
+/// Build 102 restores the customer support declaration with opt-in answer feedback.
+/// Keep the full purpose list and the independent release-switch check in sync.
 struct LioPrivacyManifestTests {
     private static let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -41,7 +40,7 @@ struct LioPrivacyManifestTests {
         let app = ["AppFunctionality"]
         let expected = ["PreciseLocation": app, "UserID": app, "DeviceID": app, "EmailAddress": app,
                         "PhotosorVideos": app, "AudioData": app, "SearchHistory": app, "OtherUsageData": app,
-                        "OtherDiagnosticData": app,
+                        "OtherDiagnosticData": app, "CustomerSupport": app,
                         "OtherUserContent": ["AppFunctionality", "ProductPersonalization"]]
         #expect(declared == Dictionary(uniqueKeysWithValues: expected.map { ("NSPrivacyCollectedDataType" + $0.key, $0.value) }))
     }
