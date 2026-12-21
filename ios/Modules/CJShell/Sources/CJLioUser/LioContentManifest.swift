@@ -12,6 +12,13 @@ struct LioContentManifest: Sendable {
     let hotels: [String: Intro]
     let order: [String]
 
+    func nextExpiry(after time: Int) -> Int? {
+        guard expiresAt > time else { return nil }
+        return hotels.values.reduce(expiresAt) { earliest, hotel in
+            hotel.validUntil > time ? min(earliest, hotel.validUntil) : earliest
+        }
+    }
+
     struct Intro: Sendable {
         let zh, en, source: String
         let verifiedAt, validUntil: Int

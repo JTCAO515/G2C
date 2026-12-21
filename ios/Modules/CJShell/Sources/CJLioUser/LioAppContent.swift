@@ -20,12 +20,22 @@ public final class LioAppContent {
         let image: CGImage?
     }
 
-    /// The signed envelope is the only pointer to immutable, digest-addressed images.
-    /// Remember newer out-of-cohort revisions too, without discarding the active envelope.
+    private struct AdoptionID: Codable, Equatable {
+        let revision: Int
+        let digest: String
+
+        init(_ manifest: LioContentManifest) {
+            revision = manifest.revision
+            digest = manifest.payloadDigest
+        }
+    }
+
+    /// A rollout miss advances latest but preserves both active bytes and their independent identity.
     private struct Record: Codable {
         let latest: Int
         let payloadDigest: String
         let active: Data?
+        let adopted: AdoptionID?
     }
 
     private let directory: URL
@@ -36,6 +46,8 @@ public final class LioAppContent {
     private let clock: () -> Date
     let bucket: Int
     private var observed: Int
+    // A view can observe expiry before the scheduled wake. Persist it without publishing during view evaluation.
+    @ObservationIgnored private var readFloor = 0
     private var installed: [String: Snapshot] = [:]
 
     public convenience init(directory: URL, build: Int, publicKey: Data, origin: URL, fetch: @escaping Fetch) throws {
@@ -82,22 +94,26 @@ public final class LioAppContent {
 
     private var now: Int { Int(clock().timeIntervalSince1970) }
 
-    /// Persist the last observed wall time at refresh, launch and visible expiry boundaries.
-    /// A clock moved backwards may not bring expired facts back.
-    private func checkTime() throws {
-        let time = now
+    private func persistTime(_ time: Int) throws {
         let file = directory.appendingPathComponent("clock")
+        var persisted = 0
         if let data = try Self.bytes(file, limit: 20) {
             guard let previous = Int(String(decoding: data, as: UTF8.self)), previous > 0 else { throw Failure.storage }
-            observed = max(observed, previous)
+            persisted = previous
         }
-        guard time >= observed else {
+        readFloor = max(readFloor, persisted)
+        guard time >= readFloor else { throw Failure.clock }
+        readFloor = time
+        if time > persisted { try Data(String(time).utf8).write(to: file, options: .atomic) }
+    }
+
+    private func checkTime() throws {
+        do {
+            try persistTime(now)
+            observed = readFloor
+        } catch {
             installed.removeAll()
-            throw Failure.clock
-        }
-        if time > observed {
-            try Data(String(time).utf8).write(to: file, options: .atomic)
-            observed = time
+            throw error
         }
     }
 
@@ -105,22 +121,37 @@ public final class LioAppContent {
         max(0, Double(expiry) - clock().timeIntervalSince1970)
     }
 
-    func recheck() {
-        do { try checkTime() } catch { installed.removeAll() }
+    struct ExpiryCheck: Equatable {
+        let deadline: Int
+        let generation: Int
     }
 
-    func snapshot(for city: String) -> Snapshot? {
-        let time = now
-        guard time >= observed, let snapshot = installed[city],
-              snapshot.manifest.issuedAt <= time, time < snapshot.manifest.expiresAt else { return nil }
+    private var generation = 0
+
+    func recheck() {
+        generation += 1
+        do { try checkTime() } catch { return } // checkTime has already removed unusable content.
+    }
+
+    func snapshot(for city: String) -> Snapshot? { snapshot(for: city, at: now) }
+
+    private func snapshot(for city: String, at time: Int) -> Snapshot? {
+        guard let snapshot = installed[city], time >= observed, time >= readFloor else { return nil }
+        let manifest = snapshot.manifest
+        // Only a newly crossed deadline warrants disk I/O on the display path.
+        if let deadline = manifest.nextExpiry(after: readFloor), time >= deadline {
+            do { try persistTime(time) } catch { return nil }
+        }
+        guard manifest.issuedAt <= time, time < manifest.expiresAt else { return nil }
         return snapshot
     }
 
     public func revision(for city: String) -> Int? { snapshot(for: city)?.manifest.revision }
 
     func intro(for place: LioPlace) -> LioContentManifest.Intro? {
-        guard let city = place.city, let value = snapshot(for: city)?.manifest.hotels[place.id],
-              now < value.validUntil else { return nil }
+        let time = now
+        guard let city = place.city, let value = snapshot(for: city, at: time)?.manifest.hotels[place.id],
+              time < value.validUntil else { return nil }
         return value
     }
 
@@ -137,10 +168,9 @@ public final class LioAppContent {
         return result
     }
 
-    var nextExpiry: Int? {
-        installed.values.flatMap { item in
-            [item.manifest.expiresAt] + item.manifest.hotels.values.map(\.validUntil)
-        }.filter { $0 > observed }.min()
+    var expiryCheck: ExpiryCheck? {
+        let deadline = installed.values.compactMap { $0.manifest.nextExpiry(after: observed) }.min()
+        return deadline.map { ExpiryCheck(deadline: $0, generation: generation) }
     }
 
     private func pointer(_ city: String) throws -> URL {
@@ -168,12 +198,14 @@ public final class LioAppContent {
         let file = try pointer(city)
         try checkTime()
         do {
-            guard let stored = try record(file), let raw = stored.active else {
+            let record = try record(file)
+            guard (record?.active == nil) == (record?.adopted == nil) else { throw Failure.storage }
+            guard let stored = record, let raw = stored.active else {
                 installed[city] = nil
                 return nil
             }
             let value = try LioContentManifest(envelope: raw, key: key, build: build, city: city)
-            guard value.revision <= stored.latest, bucket < value.rollout,
+            guard stored.adopted == AdoptionID(value), value.revision <= stored.latest, bucket < value.rollout,
                   value.revision != stored.latest || value.payloadDigest == stored.payloadDigest
             else { throw Failure.storage }
             guard value.issuedAt <= observed, observed < value.expiresAt else { throw Failure.expired }
@@ -205,7 +237,8 @@ public final class LioAppContent {
         }
         let prior = try previous()
         let matches = bucket < manifest.rollout
-        let next = Record(latest: manifest.revision, payloadDigest: digest, active: matches ? raw : prior?.active)
+        let next = Record(latest: manifest.revision, payloadDigest: digest, active: matches ? raw : prior?.active,
+                          adopted: matches ? AdoptionID(manifest) : prior?.adopted)
         guard matches else {
             if prior?.latest != manifest.revision { try save(next, to: file) }
             return .outsideRollout(manifest.revision)

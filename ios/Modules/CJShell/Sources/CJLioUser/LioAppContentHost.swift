@@ -39,11 +39,11 @@ private struct LioContentLifetime: ViewModifier {
     @Environment(\.scenePhase) private var phase
 
     func body(content view: Content) -> some View {
-        let deadline = content.nextExpiry
+        let check = content.expiryCheck
         view.environment(content)
-            .task(id: deadline) {
-                guard let deadline else { return }
-                let seconds = content.secondsUntil(deadline)
+            .task(id: check) {
+                guard let check else { return }
+                let seconds = content.secondsUntil(check.deadline)
                 do { try await Task.sleep(for: .seconds(seconds)) } catch { return }
                 content.recheck()
             }

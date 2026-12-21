@@ -18,6 +18,13 @@ import Testing
         try FileManager.default.removeItem(at: directory)
     }
 
+    func pointer() throws -> URL {
+        let installation = directory.appending(path: "one")
+        let files = try FileManager.default.contentsOfDirectory(at: installation, includingPropertiesForKeys: nil)
+        let scope = try #require(files.first { $0.lastPathComponent != "bucket" })
+        return scope.appending(path: "beijing.plist")
+    }
+
     func png(_ scale: Int) throws -> Data {
         let base = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent()
@@ -287,6 +294,110 @@ import Testing
                                          publicKey: otherKey, origin: f.origin) { _, _ in throw URLError(.cancelled) }
         #expect(try isolated.restore(city: "beijing") == nil)
         #expect(f.requests.allSatisfy { $0 == "/v1/app-content/beijing.json" })
+    }
+
+    @Test(arguments: [2499, 2500])
+    func onlyTheOriginalActiveEnvelopeCanSurviveRestart(bucket: Int) async throws {
+        let f = ContentFixture()
+        let current = try f.client(bucket: bucket)
+        defer { try? f.remove() }
+        let a = try f.png(2), b = try f.png(3)
+        let one = try f.signed(f.payload(1, a))
+        let two = try f.signed(f.payload(2, b, rollout: 2500))
+        let three = try f.signed(f.payload(3, a, rollout: 2500))
+        for (document, image) in [(one, a), (two, b), (three, a)] {
+            f.document = document
+            f.image = image
+            try await current.refresh(city: "beijing")
+        }
+        let expected = bucket == 2499 ? 3 : 1
+        let normal = try f.client()
+        #expect(try normal.restore(city: "beijing") == expected)
+        f.document = two
+        await #expect(throws: LioAppContent.Failure.replay) { try await normal.refresh(city: "beijing") }
+
+        // Replace only the active bytes. Both replacements are valid signatures for this installation.
+        let file = try f.pointer()
+        let object = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil)
+        var record = try #require(object as? [String: Any])
+        #expect(record["latest"] as? Int == 3)
+        record["active"] = bucket == 2499 ? two : try f.signed(f.payload(1, b))
+        try b.write(to: file.deletingLastPathComponent().appending(path: LioContentManifest.digest(b) + ".png"))
+        try PropertyListSerialization.data(fromPropertyList: record, format: .binary, options: 0).write(to: file)
+        let restarted = try f.client()
+        #expect(throws: LioAppContent.Failure.storage) { try restarted.restore(city: "beijing") }
+        #expect(restarted.revision(for: "beijing") == nil)
+    }
+
+    @Test func unboundCacheDoesNotAuthorizeRestoreOrPreventANewSignedAdoption() async throws {
+        let f = ContentFixture()
+        let client = try f.client()
+        defer { try? f.remove() }
+        f.document = try f.signed(f.payload(1))
+        try await client.refresh(city: "beijing")
+        let file = try f.pointer()
+        let object = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil)
+        var record = try #require(object as? [String: Any])
+        record["adopted"] = nil
+        try PropertyListSerialization.data(fromPropertyList: record, format: .binary, options: 0).write(to: file)
+        let next = try f.client()
+        #expect(throws: LioAppContent.Failure.storage) { try next.restore(city: "beijing") }
+        f.document = try f.signed(f.payload(2))
+        #expect(try await next.refresh(city: "beijing") == .adopted(2))
+        #expect(try f.client().restore(city: "beijing") == 2)
+    }
+
+    @Test(arguments: [100, 600])
+    func observingExpiryPreventsResurrectionWithoutATimer(boundary: Int) async throws {
+        let f = ContentFixture()
+        let client = try f.client()
+        defer { try? f.remove() }
+        let place = try #require(LioPlaceCatalog.current.entry(id: f.ids[0])).place
+        f.document = try f.signed(f.payload(3))
+        try await client.refresh(city: "beijing")
+        f.now += boundary - 1
+        client.recheck()
+        func visible(_ reader: LioAppContent) -> Bool {
+            boundary == 100 ? reader.intro(for: place) != nil : reader.revision(for: "beijing") != nil
+        }
+        #expect(visible(client))
+        f.now += 2
+        #expect(!visible(client))
+        f.now -= 2
+        #expect(!visible(client))
+        client.recheck()
+        #expect(!visible(client))
+        let restarted = try f.client()
+        #expect(throws: LioAppContent.Failure.clock) { try restarted.restore(city: "beijing") }
+        #expect(!visible(restarted))
+        f.now += 2
+        if boundary == 100 {
+            #expect(try restarted.restore(city: "beijing") == 3)
+            #expect(restarted.intro(for: place) == nil)
+        } else {
+            #expect(throws: LioAppContent.Failure.expired) { try restarted.restore(city: "beijing") }
+        }
+    }
+
+    @Test func recheckingReschedulesEvenWhenTheDeadlineIsUnchanged() async throws {
+        let f = ContentFixture()
+        let client = try f.client()
+        defer { try? f.remove() }
+        f.document = try f.signed(f.payload(1))
+        try await client.refresh(city: "beijing")
+        let first = try #require(client.expiryCheck)
+        #expect(client.secondsUntil(first.deadline) == 100)
+        f.now += 99
+        client.recheck()
+        let second = try #require(client.expiryCheck)
+        #expect(second != first && second.deadline == first.deadline)
+        #expect(client.secondsUntil(second.deadline) == 1)
+        client.recheck()
+        #expect(client.expiryCheck != second)
+        #expect(try f.client().restore(city: "beijing") == 1)
+        f.now += 1
+        client.recheck()
+        #expect(client.expiryCheck?.deadline == f.now + 500)
     }
 
     @Test func staleDownloadCannotUndoNewerRevision() async throws {
