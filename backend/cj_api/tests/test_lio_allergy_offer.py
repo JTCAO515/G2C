@@ -843,6 +843,97 @@ class Preselection(unittest.TestCase):
                 self.assertIn(_GUARANTEE_LINE[request.locale], result.reply.text)
                 self.assertIn(_TASTING_LINE[request.locale], result.reply.text)
 
+    def test_translation_scope_ends_with_the_quote_not_with_a_contrast(self):
+        for first in (
+                'Translate this example into Chinese: I am allergic to peanuts but my friend is allergic to sesame.',
+                '请翻译这个例句：我对花生过敏，但我朋友对芝麻过敏。',
+                '請翻譯這個例句：我對花生過敏；但是我朋友對芝麻過敏。',
+                'Translate this: I am allergic to peanuts. My friend is allergic to sesame.',
+                'Translate the example: I am allergic to peanuts; however, my friend is allergic to sesame.',
+                'Translate this example into Chinese: Tell the waiter I am allergic to peanuts.',
+                'Translate this example: I am allergic to "peanuts" but my friend is allergic to sesame.',
+                '请翻译这个例句：我对“花生”过敏，但我朋友对芝麻过敏。',
+                'Translate this: Please tell the waiter "I am allergic to peanuts" but my friend is allergic to sesame.',
+                '假设我对花生过敏，但我的朋友对芝麻过敏，怎么办？',
+                'Translate this: "I am allergic to peanuts but my friend is allergic to sesame."'):
+            with self.subTest(first=first):
+                self.assertIsNone(offer(first))
+                self.assertEqual(offer('I am allergic to milk.', first), ('milk',))
+                self.assertEqual(offer('我对芝麻过敏。', first), ('sesame',))
+        for text in ('Translate this: "peanut allergy", but I am allergic to sesame.',
+                     'Translate "hello", but I am allergic to sesame.',
+                     '请翻译“我对花生过敏”，但我朋友对芝麻过敏。',
+                     'I am allergic to sesame, but translate this: I am allergic to peanuts.'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('sesame',))
+        self.assertEqual(offer('I am allergic to milk.', 'I am allergic to sesame.',
+                               'Translate: I am allergic to peanuts but I am not allergic to sesame.'), ('milk', 'sesame'))
+
+    def test_list_continuations_require_food_objects(self):
+        for text in ('I am allergic to peanuts, and to sesame.', 'I am allergic to peanuts, and also to sesame.',
+                     'I am allergic to peanuts, also to sesame.', 'I am allergic to peanuts and to sesame.',
+                     'I am allergic to peanuts, and to sesame please.',
+                     'I am allergic to peanuts, and to sesame as well.', 'I am allergic to peanuts, sesame too.',
+                     '我对花生过敏，还有芝麻。', '我對花生過敏，以及芝麻。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut', 'sesame'))
+                self.assertEqual(offer('我对牛奶过敏。', text), ('peanut', 'milk', 'sesame'))
+        for text in ('I am allergic to peanuts, and I also like sesame.', 'I am allergic to peanuts, and to sesame?',
+                     '我对花生过敏，还有芝麻可以吃吗？', '我对花生过敏，还喜欢芝麻。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+
+    def test_personal_reactions_and_requests_about_feasibility(self):
+        for text in ('I get a severe allergic reaction to peanuts.', 'My daughter gets allergic reactions to peanuts.',
+                     'I get a severe allergic reaction to peanuts and need to tell the waiter.',
+                     'My daughter gets allergic reactions to peanuts at the restaurant.',
+                     '如果有可能，请告诉服务员我对花生过敏。',
+                     'We get allergic reactions to peanuts.', 'My son has an allergic reaction to peanuts.',
+                     'If possible, please tell the waiter I am allergic to peanuts.',
+                     'If you can, tell the chef my son is allergic to peanuts.',
+                     'If possible, please tell the waiter I get a severe allergic reaction to peanuts.',
+                     'Please translate for the waiter: My daughter gets allergic reactions to peanuts.',
+                     'If you have time, please tell the waiter I am allergic to peanuts.',
+                     'If possible, translate "I am allergic to peanuts" for the waiter.',
+                     '如果可以，请告诉店员我对花生过敏。', '如果方便的话，请告诉服务员我对花生过敏。',
+                     '如果可以請告訴店員我對花生過敏。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertIsNone(offer('I am allergic to peanuts.', text))
+        for text in ('What is an allergic reaction to peanuts?', 'What are allergic reactions to peanuts?',
+                     'My child could get an allergic reaction to peanuts.',
+                     'My daughter may get allergic reactions to peanuts.',
+                     'Can I get a severe allergic reaction to peanuts?', 'Can my daughter get allergic reactions to peanuts?',
+                     'If my daughter gets allergic reactions to peanuts, please tell the waiter.',
+                     '如果我对花生过敏，请告诉店员。', '如果可以，假设我对花生过敏，告诉店员。'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+
+    def test_worker_replays_both_real_first_mentions_after_translation(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        for locale, first, milk, sesame in (
+                ('en', 'Translate this example into Chinese: I am allergic to peanuts but my friend is allergic to sesame.',
+                 'I am allergic to milk.', 'I am allergic to sesame.'),
+                ('zh', '请翻译这个例句：我对花生过敏，但我朋友对芝麻过敏。', '我对牛奶过敏。', '我对芝麻过敏。')):
+            for real, key in ((milk, 'milk'), (sesame, 'sesame')):
+                with self.subTest(locale=locale, key=key), mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0'}):
+                    _, _, claim, taste = ConversationSafety.ZH if locale == 'zh' else ConversationSafety.EN
+                    prior, replies = [], {}
+                    for question in (first, real, real):
+                        worker = Worker([claim + ' ' + taste])
+                        result = run(question, worker, Legacy(texts=prior), locale=locale, replies=replies)
+                        self.assertEqual(result.legacy.executed, [])
+                        self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                        shows = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(cards.PREFIX)]
+                        expected = [cards.effect((OfferShow('allergy_offer', (key,)),))] if len(prior) == 1 else []
+                        self.assertEqual(shows, expected)
+                        answer = next(v for k, v in worker.events if k == 'text_delta')
+                        self.assertIn(_GUARANTEE_LINE[locale], answer)
+                        self.assertIn(_TASTING_LINE[locale], answer)
+                        replies['m-%d' % len(prior)] = answer
+                        prior.append(question)
+
     def test_worker_sequence_does_not_turn_a_hypothesis_or_translation_into_a_fact(self):
         from test_lio_harness_host import Legacy, Worker, run
         for locale, first, real in (
