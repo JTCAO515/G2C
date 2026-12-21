@@ -15,13 +15,15 @@ Hong Kong upgrade target or a Hong Kong schema.
   anchor demo-schema71. 0068-0070 only create new tables; 0071 also adds columns to cj_memory_item and
   cj_memory_history_origin and fills them for every existing row (the step program compares the original columns
   byte for byte and checks the filled ones). The earlier 70 from 67 was never applied on Hong Kong.
+- 76 from 72: S26 carries 0073 (proposal scope), 0074 (muted reminders), 0075 (preset avatar) and 0076
+  (Me memory timestamps). The signed 0072 anchor remains the prerequisite. No intermediate version may serve.
 """
-CHAIN_FROM={59:55,67:63,71:67}
+CHAIN_FROM={59:55,67:63,71:67,76:72}
 FIRST_SINGLE=60
 
 
 def inside_chain(version):
-    """True for a version strictly between a chain's start and its target (56..58, 64..66, 68..70)."""
+    """True for a version strictly between a chain's start and its target (56..58, 64..66, 68..70, 73..75)."""
     return any(start<version<target for target,start in CHAIN_FROM.items())
 
 
