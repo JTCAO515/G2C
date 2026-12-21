@@ -715,9 +715,15 @@ public struct LioHome<MenuContent: View>: View {
                 try continueChat(recovery, review: review)
             }
         }
-        .onChange(of: session?.revision) { _, _ in cancelBlankRecovery() }
+        .onChange(of: session?.revision) { _, _ in
+            cancelBlankRecovery()
+            feedbackDetails = nil
+        }
         .onChange(of: chatControlsSuspended) { _, suspended in
-            if suspended { cancelBlankRecovery() }
+            if suspended {
+                cancelBlankRecovery()
+                feedbackDetails = nil
+            }
         }
         .sheet(item: $profileEdit) { edit in
             LioProfileChangeSheet(entry: edit.entry, language: language,
@@ -1738,6 +1744,7 @@ public struct LioHome<MenuContent: View>: View {
             if conversation.pausedIDs.contains(turn.id) { pausedReadsRow }
             if answerShown(turn) {
                 LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
+                    .id(session?.revision)
                     .onAppear {
                         // Build 60 feedback (#2323): the footer appears after the answer has already been followed to
                         // the bottom, so its own height stayed under the message box. Follow once more for it.
@@ -1961,7 +1968,8 @@ public struct LioHome<MenuContent: View>: View {
 
     private func sendFeedback(_ step: LioAnswerFeedbackStep, turnID: Data, messageID: String,
                               details: String? = nil, retry: Bool = false) {
-        guard let answerFeedback, !feedbackBusy else { return }
+        guard let answerFeedback, !feedbackBusy, !chatControlsSuspended, toolsSessionIsCurrent(),
+              conversation.turns.contains(where: { $0.id == turnID && $0.question.messageID == messageID }) else { return }
         let ledger = feedbackLedger
         answerFeedback.onLineConfirmed = { messageID, text in ledger.record(messageID: messageID, text: text) }
         let text: String

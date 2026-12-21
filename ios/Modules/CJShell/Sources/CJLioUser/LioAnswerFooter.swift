@@ -95,6 +95,19 @@ public enum LioAnswerFeedbackStep: Hashable, Sendable { case notHelpful, details
 /// How one feedback call ended. `notSent` covers every case where it is not known to have arrived.
 public enum LioAnswerFeedbackOutcome: Equatable, Sendable { case sent, notSent, full, unavailable }
 
+/// A decision covers one tap and its exact payload. Reopening the prompt requires another choice.
+@MainActor final class LioFeedbackChoice {
+    private var send: (() -> Void)?
+
+    init(_ send: @escaping () -> Void) { self.send = send }
+
+    func decide(agree: Bool) {
+        let action = send
+        send = nil
+        if agree { action?() }
+    }
+}
+
 /// What sends answer feedback for Lio. The host keeps one for the signed-in session and handles one call at a time.
 /// Each call names only the answer's message; Lio never passes chat text, place or device details.
 @MainActor public protocol LioAnswerFeedbackSending: AnyObject {
@@ -154,6 +167,23 @@ enum LioAnswerFeedbackPhase: Equatable {
 #endif
 
 #if os(iOS)
+private extension View {
+    func feedbackChoice(_ choice: Binding<LioFeedbackChoice?>, language: LioLanguage) -> some View {
+        alert(language.text("Send this feedback?", "把这次反馈发给我们吗？"), isPresented: Binding(
+            get: { choice.wrappedValue != nil }, set: { if !$0 { choice.wrappedValue = nil } }
+        ), presenting: choice.wrappedValue) { pending in
+            Button(language.text("Agree and send", "同意并发送")) { pending.decide(agree: true) }
+                .accessibilityIdentifier("lio.answer.feedback.agree")
+            Button(language.text("Don’t send", "不发送"), role: .cancel) { pending.decide(agree: false) }
+                .accessibilityIdentifier("lio.answer.feedback.decline")
+        } message: { _ in
+            Text(language.text(
+                "We’ll keep your “Not helpful” report, any details you submit separately and the related question ID with your account in Hong Kong to investigate the issue. We delete them when you delete your account. Please leave out personal information. You can keep using Lio without sending feedback.",
+                "我们会把“没帮上”、你另行提交的补充说明和相关提问编号按账号保存在香港，用于排查问题，注销账号时删除。请勿填写个人信息。不发送也能继续使用 Lio。"))
+        }
+    }
+}
+
 /// What follows a finished answer: the AI line and the feedback control, each when the build shows it.
 struct LioAnswerFooter: View {
     struct Feedback {
@@ -168,6 +198,7 @@ struct LioAnswerFooter: View {
     let language: LioLanguage
     let showsDisclosure: Bool
     var feedback: Feedback?
+    @State private var choice: LioFeedbackChoice?
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -185,7 +216,7 @@ struct LioAnswerFooter: View {
                         .accessibilityLabel(LioAIDisclosureFeature.text(language))
                         .accessibilityIdentifier("lio.answer.ai-disclosure")
                 }
-                if let feedback { feedbackRow(feedback) }
+                if let feedback { feedbackRow(feedback).feedbackChoice($choice, language: language) }
             }
         }
     }
@@ -202,7 +233,7 @@ struct LioAnswerFooter: View {
                        + Text(LioAnswerFeedbackFeature.Copy.notHelpful(language)),
                        label: LioAnswerFeedbackFeature.Copy.notHelpful(language),
                        id: "lio.answer.feedback.not-helpful",
-                       enabled: feedback.enabled && feedback.phase == .ready, perform: feedback.notHelpful)
+                       enabled: feedback.enabled && feedback.phase == .ready, perform: { choice = LioFeedbackChoice(feedback.notHelpful) })
             case .sent, .sending(.details):
                 note(LioAnswerFeedbackFeature.Copy.thanks(language), id: "lio.answer.feedback.sent")
                 action(Text(LioAnswerFeedbackFeature.Copy.addDetails(language)),
@@ -214,7 +245,7 @@ struct LioAnswerFooter: View {
             case .notSent:
                 action(Text(LioAnswerFeedbackFeature.Copy.notSent(language)),
                        label: LioAnswerFeedbackFeature.Copy.notSent(language),
-                       id: "lio.answer.feedback.retry", enabled: feedback.enabled, perform: feedback.retry)
+                       id: "lio.answer.feedback.retry", enabled: feedback.enabled, perform: { choice = LioFeedbackChoice(feedback.retry) })
             case .full:
                 note(LioAnswerFeedbackFeature.Copy.full(language), id: "lio.answer.feedback.full")
             }
@@ -260,6 +291,7 @@ struct LioAnswerFooter: View {
 struct LioAnswerFeedbackDetailsSheet: View {
     let language: LioLanguage
     let onSend: (String) -> Void
+    @State private var choice: LioFeedbackChoice?
     @State private var text = ""
     @FocusState private var typing: Bool
     @Environment(\.dismiss) private var dismiss
@@ -324,12 +356,16 @@ struct LioAnswerFeedbackDetailsSheet: View {
         }
         .background(LioTheme.paper)
         .task { typing = true }
+        .feedbackChoice($choice, language: language)
     }
 
     private func send() {
-        guard !trimmed.isEmpty else { return }
-        onSend(trimmed)
-        dismiss()
+        let details = trimmed
+        guard !details.isEmpty else { return }
+        choice = LioFeedbackChoice { [onSend, dismiss] in
+            onSend(details)
+            dismiss()
+        }
     }
 }
 #endif

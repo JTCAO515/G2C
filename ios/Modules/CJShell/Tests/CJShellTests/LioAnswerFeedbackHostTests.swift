@@ -1,7 +1,7 @@
 import Foundation
 import CryptoKit
 import Testing
-import CJLioUser
+@testable import CJLioUser
 import OpenAPIRuntime
 import HTTPTypes
 @testable import CJFeedbackClient
@@ -176,6 +176,45 @@ private actor LioFeedbackServer: ClientTransport {
         let all = await f.server.submitted
         #expect(all.count == 3 && Set(all).count == 1)
         #expect(try f.store.pending().isEmpty)
+    }
+
+    @Test func reportAndDetailsAreSeparatelyAuthorizedOnTheWire() async throws {
+        let f = try LioFeedbackFixture()
+        var operation: Task<LioAnswerFeedbackOutcome, Never>?
+        let report = {
+            LioFeedbackChoice { operation = Task { await f.host.notHelpful(messageID: "A", problem: self.problem) } }
+        }
+        let details = {
+            LioFeedbackChoice { operation = Task { await f.host.addDetails(messageID: "A", text: "Wrong exit") } }
+        }
+        report().decide(agree: false)
+        #expect(operation == nil)
+        #expect(await f.server.submitted.isEmpty)
+        #expect(await f.server.lookUps.isEmpty)
+        report().decide(agree: true)
+        #expect(await operation?.value == .sent)
+        #expect(await f.server.submitted.count == 1)
+        operation = nil
+        details().decide(agree: false)
+        #expect(operation == nil)
+        #expect(await f.server.submitted.count == 1)
+        details().decide(agree: true)
+        #expect(await operation?.value == .sent)
+        let actions = try await f.actions()
+        #expect(actions.map { $0["problem"] as? String } == [problem, "Wrong exit"])
+        #expect(actions.allSatisfy { $0["references"] as? [[String: String]] == [["kind": "message", "id": "A"]] })
+        #expect(await f.server.lookUps.isEmpty)
+    }
+
+    @Test func retryConsentForAnotherAnswerCannotResendTheFirst() async throws {
+        let f = try LioFeedbackFixture()
+        await f.server.set(.refuse)
+        #expect(await f.host.notHelpful(messageID: "message-A", problem: problem) == .notSent)
+        let original = try #require(try f.store.pending().first)
+        await f.server.set(.accept)
+        #expect(await f.host.retry(.notHelpful, messageID: "message-B", text: problem) == .notSent)
+        #expect(await f.server.submitted.count == 1)
+        #expect(try f.store.pending().map(\.actionID) == [original.actionID])
     }
 
     @Test func olderSavedLinesAreLookedUpBeforeAnythingNew() async throws {

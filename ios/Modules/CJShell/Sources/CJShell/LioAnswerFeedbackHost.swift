@@ -70,15 +70,18 @@ import CJLioUser
         guard open(messageID: messageID) else { return .unavailable }
         guard let saved = await savedLines() else { return .notSent }
         for line in saved { seenSaved.insert(Data(line.id.utf8)) }
-        for id in saved.map(\.id) where !arrived.contains(Data(id.utf8)) {
-            switch await lookUp(id) {
-            case .arrived: if let line = saved.first(where: { $0.id == id }) { report(line) }
+        for line in saved where !arrived.contains(Data(line.id.utf8)) {
+            switch await lookUp(line.id) {
+            case .arrived: break
             case .noSuchLine:
-                guard userRetry, await resend(id) else { return .notSent }
-                if let line = saved.first(where: { $0.id == id }) { report(line) }
+                // Retrying B cannot authorize a POST of A, even for the same account.
+                guard userRetry, line.matches(messageID: messageID, problem: problem),
+                      attempt.actionID == nil || attempt.actionID == line.id,
+                      await resend(line.id) else { return .notSent }
             case .unknown: return .notSent
             }
-            arrived.insert(Data(id.utf8))
+            report(line)
+            arrived.insert(Data(line.id.utf8))
         }
         if attempt.actionID == nil, let id = saved.first(where: { $0.matches(messageID: messageID, problem: attempt.problem) })?.id {
             // Made by an earlier host for this message and text (the app went to the background, or reconnected).

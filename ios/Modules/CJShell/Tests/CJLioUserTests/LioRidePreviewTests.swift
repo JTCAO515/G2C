@@ -19,6 +19,59 @@ import Testing
         return try #require(LioRidePath(points: [a, b, c], seconds: 781, metres: 3520))
     }
 
+    @Test func manualAndLocationPreviewAreSeparateFromChoosingTheEndpoints() async throws {
+        let expected = try path()
+        var calls = 0
+        let driving: LioRideDirections = { from, to in
+            calls += 1
+            #expect(from != to)
+            return expected
+        }
+        var pickup = LioTaxiPickupState()
+        pickup.begin(consent: nil, isCurrent: { true })
+        pickup.finish(try #require(pickup.pending), result: .failure(LioTaxiFailure.locationDenied))
+        pickup.choose(station)
+        let manual = LioTaxiPlace(nameZH: "合成酒店", nameEN: "Hotel", addressZH: nil,
+                                  coordinate: .init(latitude: 39.93, longitude: 116.43, referenceSystem: .gcj02))
+        for pair in [endpoints(gps, station), endpoints(pickup.place, manual)] {
+            var preview = LioRidePreview()
+            let selected = try #require(pair.route)
+            let before = calls
+            #expect(preview.approved(for: pair) == nil)
+            preview.skip()
+            #expect(preview.skipped && preview.approved(for: pair) == nil)
+            var handoff = LioTaxiRequestState()
+            handoff.start(.handoff, route: selected)
+            let operation = try #require(handoff.current)
+            #expect(pair.accepts(operation, in: handoff))
+            #expect(calls == before)
+            preview.retire()
+            let request = preview.begin(selected)
+            let permit = preview.take(request, endpoints: pair, sessionCurrent: true)
+            let scene = try #require(permit)
+            #expect(scene.pickup == LioRideProjection.point(selected.pickup.coordinate))
+            #expect(scene.destination == LioRideProjection.point(selected.destination.coordinate))
+            let received = try await scene.load(using: driving)
+            #expect(preview.take(request, endpoints: pair, sessionCurrent: true) == nil)
+            #expect(calls == before + 1)
+            preview.skip()
+            preview.finish(request, path: received, endpoints: pair)
+            #expect(preview.approved(for: pair) == nil && preview.state(for: pair) != .ready(received))
+        }
+    }
+
+    @Test func changedEndpointsOrExpiredSessionCannotUseAPreviousChoice() throws {
+        let original = endpoints(gps, station)
+        let reversed = endpoints(station, gps)
+        var preview = LioRidePreview()
+        let request = preview.begin(try #require(original.route))
+        #expect(preview.take(request, endpoints: reversed, sessionCurrent: true) == nil)
+        #expect(preview.take(request, endpoints: original, sessionCurrent: false) == nil)
+        preview.retire()
+        #expect(preview.take(request, endpoints: original, sessionCurrent: true) == nil)
+        #expect(preview.approved(for: original) == nil)
+    }
+
     @Test func deniedAndPrefilledNeverCreatePickup() throws {
         var pickup = LioTaxiPickupState()
         pickup.begin(consent: nil, isCurrent: { true })
