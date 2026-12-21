@@ -38,7 +38,7 @@
 | 11 | Let's Encrypt | Caddy ACME | `acme-v02.api.letsencrypt.org` | 证书 | 无（域名） | `deploy/hk/Caddyfile:10-11` |
 | 12 | Docker / Debian 软件源 | 构建期下载 | `download.docker.com`、`deb.debian.org` | 主机准备/镜像构建 | 无 | `deploy/hk/host-prepare.sh:34, 44`；`deploy/Dockerfile:2` |
 | 13 | 高德 iOS 地图 SDK | App SDK（仅 DEBUG + `G2C_AMAP_LOCAL`） | SDK 自定（未核实） | 行程地图「同意并加载高德地图」 | 可视区域、设备/网络信息（闭源，未核实）；不取定位 | `ios/Modules/CJShell/Sources/CJShell/AMapRecordedPlaceMap.swift:1-45` |
-| 14 | Apple MapKit / Apple 地图 | 系统框架 + 链接跳转 | `maps.apple.com` 及系统地图服务 | 行程/路线/附近地图；导航 | 可视区域；POI 坐标（导航终点）；附近地图显示用户位置（系统本地，未核实是否上报） | `LioNearbyView.swift:157-165, 401-415`；`LioLocalSupportView.swift:340-358` |
+| 14 | Apple MapKit / Apple 地图 | 系统框架 + 链接跳转 | `maps.apple.com` 及系统地图服务 | 行程/路线/附近地图、导航、Ride 驾车预览 | Ride 每次确认后发送上车点和目的地坐标（含手填，起点可能为精确位置）。可视区域；POI 坐标（导航终点）；附近地图显示用户位置（系统本地，未核实是否上报） | `LioRideMap.swift:53-86`、`LioTaxiView.swift`、`LioNearbyView.swift:157-165, 401-415`；`LioLocalSupportView.swift:340-358` |
 | 15 | 高德地图 App | 深链 | `iosamap://path`、`iosamap://poi` | 附近/地铁导航 | POI 坐标或站名（不含当前位置） | `LioNearbyView.swift:404-407`；`LioMetroMap.swift:314-316` |
 | 16 | Trip.com | 链接跳转（酒店经香港 302） | `www.trip.com` | 酒店、火车、机票、景点 | 城市、酒店名、**入住/离店日期、人数**、出行日期；无联盟 ID | `backend/cj_api/lio_hotel_search.py:144-195`；`deploy/hk/hotel_relay.py:109-126`；`lio_transport.py:376-389`；`LioAttractionBookingPartner.swift:41` |
 | 17 | Klook | 链接跳转 | `www.klook.com` | 景点预约 | 无（内置景点英文名） | `LioAttractionBookingPartner.swift:42` |
@@ -119,7 +119,7 @@
 | 2 | 国家移民管理局 `en.nia.gov.cn` 固定公告页 | `cj_fact/live_source.py:26-28` | M4 条目 3 只泛称「公开权威事实页」，未点名站点 |
 | 3 | 高德 `/v3/config/district` 行政区目录 | `lio_city.py:18-19` | M4 条目 3 列地点/路线/天气/公交/周边，未列行政区划接口（无用户数据） |
 | 4 | 设备 GPS 精确坐标 → 滴滴 MCP（打车起点、搜索偏置 `near`） | `taxi_tools.py:252-261, 356-415`；`LioTaxiPickupLocation.swift` | M4 条目 10 列出了工具名，但未明说会发**设备实时坐标**；条目 12 只讲「附近」读定位 |
-| 5 | Apple MapKit 地图 + 「附近」地图 `UserAnnotation` + 打开 Apple 地图（带 POI 坐标） | `LioNearbyView.swift:157-165, 401-415`；`LioLocalSupportView.swift:340-358` | M4 只把 Apple/MapKit 作为对照提及；Apple 作为数据接收方未登记 |
+| 5 | Apple MapKit 地图 + 「附近」地图 `UserAnnotation` + 打开 Apple 地图（带 POI 坐标） | `LioNearbyView.swift:157-165, 401-415`；`LioLocalSupportView.swift:340-358` | [M4 条目 21](../authorizations/M4.md) 只覆盖 Build 102 内部组 Ride 驾车预览。此处列的其他地图功能不在该授权范围内 |
 | 6 | 高德 App 深链 `iosamap://path`、`iosamap://poi`（POI 坐标/站名，`sourceApplication=Go2China`） | `LioNearbyView.swift:404-407`；`LioMetroMap.swift:314-316` | M4 未提 |
 | 7 | 飞常准 MCP `initialize` 发送 `clientInfo={name:'Go2China'}` | `variflight_tools.py:240-242` | 未提（无个人信息，仅品牌名） |
 | 8 | Let's Encrypt ACME、GitHub API（发布门禁）、GitHub Actions runner 探测健康检查、Docker/Debian 源 | 第 10 节 | 不在 M4（运维出站，无用户数据）；`MONITORING.md` 记录了 runner 探测 |
@@ -384,6 +384,9 @@
 
 ### 13. Apple MapKit / Apple 地图
 
+- Ride 驾车预览（[M4 条目 21](../authorizations/M4.md)，仅限 102 原内部组）。每次预览前向旅客说明接收方与两端坐标，手动选点也须确认。选择当前位置还须另获定位许可。拒绝时不向 Apple 请求路线，仍可手动叫车。换点、会话失效或关闭预览后，原选择不能用于下次请求。
+- `LioTaxiView.swift` 和 `LioRidePreview.swift` 核对当前会话与端点，`LioRideMap.swift` 用两个坐标构建 `MKMapItem`，调用 `MKDirections.calculate()`，交通方式为驾车。App 用返回的折线、预计时长和距离展示路线。这个请求从设备交给 Apple，不经过香港服务端，不新增服务端缓存或账本。关闭预览不能撤回已发送坐标。系统额外采集与 Apple 保留期限未核实。
+
 - MapKit 视图：`LioItineraryTimelineView`、`LioRouteMap`、`LioTripsView`、`LioNearbyView`、`TripPlaceMapView`（`import MapKit`，grep 结果）。文案：「查看地图会向 Apple 发送查看区域，不申请你的位置」（`TripPlaceMapView.swift:44`）。发出：地图可视区域（由 MapKit 决定）。
 - 打开 Apple 地图 App/网页：
   - 附近导航：`https://maps.apple.com/?daddr=<POI 纬度,经度>&q=<地名>`（`LioNearbyView.swift:401-415`）——**目的地 POI 坐标**，不含当前位置；
@@ -449,7 +452,10 @@
 
 ### C. 坐标流向（逐跳）
 
-#### C1. 打车（设备 GPS → 香港 → 滴滴；→ 滴滴 App）
+#### C1. 打车
+
+- Ride 驾车路线预览由 App 单独调用 Apple MapKit。经用户逐次确认发送起终点坐标，含手动选点。见附录 13。
+- 估价和叫车链接沿用香港与滴滴链路。
 1. App → 香港 `/v1/tools/taxi/estimate`、`/v1/tools/taxi/link`：`origin{lat,lng,coordinate_system:"WGS-84"}`；`/v1/tools/taxi/search`：`near`（当城市匹配时）（`LioTaxiWire.swift:74, 117-127`；`backend/cj_api/taxi_tools.py:98-122, 147-152`）。
 2. 香港服务端：WGS-84→GCJ-02 本地转换，格式化 6 位小数，检查在中国大陆内（`taxi_tools.py:252-261`）；**不落盘**（`PluginCalls` 只计次数，`plugin_tools.py:33-56`；访问日志不记 body/query，`deploy/hk/access_log.py:1-15`）。
 3. 香港 → 滴滴 MCP：`maps_regeocode{location}`、`taxi_estimate{from_lat,from_lng,…,from_name}`、`taxi_generate_ride_app_link{from_lat,…}`、`maps_textsearch{location}`（`taxi_tools.py:356-415`）。
