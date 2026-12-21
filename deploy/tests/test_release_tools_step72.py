@@ -19,8 +19,17 @@ from deploy.hk import demo_schema, schema_chain
 
 ROOT = Path(__file__).resolve().parents[2]
 PROGRAM_PATH = ROOT / 'deploy/release-tools/step-release-program.py'
-PROGRAM = PROGRAM_PATH.read_text()
-GATE = (ROOT / 'deploy/release-tools/step-gate.sh').read_text()
+# S26 replaced the entry points. Run the unmodified S25 assertions on the
+# exact, released 71 -> 72 implementation rather than teaching them a new target.
+S25_SOURCE = '9401dbb74d9da97b340c000a3f8b04d43176c64c'
+
+
+def at_s25(name):
+    return subprocess.check_output(['git', 'show', S25_SOURCE + ':' + name], cwd=ROOT, text=True)
+
+
+PROGRAM = at_s25('deploy/release-tools/step-release-program.py')
+GATE = at_s25('deploy/release-tools/step-gate.sh')
 S24_SOURCE = '59fef7826ece17bc5c2b2e063de4152eeb3e7414'
 
 
@@ -66,7 +75,7 @@ def host(tmp_path, module, directory=DIRECTORY, **change):
     stamp = lambda t: t.strftime('%Y-%m-%dT%H:%M:%S.%f+00:00')
     gate = dict(source=SOURCE, previous_source=OLD, previous_operator_source=OLD_OPERATOR,
                 source_contains=module['SOURCE_CONTAINS'], independent_review_approved=True,
-                script_sha256=hashlib.sha256(PROGRAM_PATH.read_bytes()).hexdigest(),
+                script_sha256=hashlib.sha256(Path(module['__file__']).read_bytes()).hexdigest(),
                 starts_at=stamp(now - timedelta(minutes=1)), ends_at=stamp(now + timedelta(minutes=60)),
                 configuration_sha256={n: hashlib.sha256((root / n).read_bytes()).hexdigest() for n in module['FILES']},
                 selector_sha256=hashlib.sha256((root / 'compose.env').read_bytes()).hexdigest(),
@@ -137,6 +146,10 @@ class Docker:
 
 def start(tmp_path, pools=(20, 20, 20), apply=False, answers=None, directory=DIRECTORY, **change):
     m = program()
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    path = tmp_path / 'step-release-program.py'
+    path.write_text(PROGRAM)
+    m['__file__'] = str(path)
     root, gate = host(tmp_path, m, directory, **change)
     docker = Docker(m, pools, answers or {})
     m['ROOT'] = root
@@ -345,7 +358,7 @@ def test_rollback_text_names_the_switches_to_unset_first():
 
 
 def test_rehearsal_runs_this_program():
-    rehearsal = (ROOT / 'scripts/hk_demo_local_check.py').read_text()
+    rehearsal = at_s25('scripts/hk_demo_local_check.py')
     assert "'deploy/release-tools/step-release-program.py'" in rehearsal
     drifts = rehearsal.split('# S25 0072 (#3315)', 1)[1].split('\n)\n', 1)[0]
     readback = [q for q in program()['READBACK'] if 'cj_traveler_profile' in q]

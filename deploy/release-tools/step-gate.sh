@@ -2,12 +2,11 @@
 # usage: step-gate.sh <starts_at> <ends_at> <ledger_count> <ledger_sha256>   (writes/replaces gate.json; uploads program once)
 # Template for one schema step; fill DIR, the identities, the image IDs and the audit below per release (see README.md).
 # Times must be written as 2026-12-17T14:00:00.000000+00:00; a trailing Z is rejected by the program.
-# Step 25 (71 -> 72, one single step): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S25
+# Step 26 (72 -> 76, one reviewed chain): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S26
 # list) must be an ancestor of SOURCE in a fetched local clone (G2C_REPO, default: this checkout); the gate records
 # that list, and the program refuses a gate without exactly that list. SOURCE must be a first-parent commit of a
 # freshly fetched origin/main (a side branch carrying the same files never passes), and OLD an ancestor of SOURCE.
-# 0072 is a single step: SOURCE's deploy/hk/schema_chain.py must be the reviewed blob that holds no chain for 72 (the
-# same file as S24's; any change to it refuses until reviewed here). audit.source_ci is not typed by hand: it is the sha256 of the
+# SOURCE must carry the reviewed chain and release program. audit.source_ci is the sha256 of the
 # evidence `s54-release-verify.py local $SOURCE <PR>` wrote (G2C_RELEASE_STATE), which it writes only after the
 # exact-source main push ci.yml run and every exact-head approval passed; its source and image must be this gate's.
 set -euo pipefail
@@ -15,18 +14,20 @@ SSH=(ssh -i "${G2C_RELEASE_SSH_KEY:-$HOME/.ssh/g2c-beta.pem}" -o BatchMode=yes r
 P=$(cd "$(dirname "$0")" && pwd)/step-release-program.py
 REPO=${G2C_REPO:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)}
 H=$(shasum -a 256 "$P" | cut -d' ' -f1)
-DIR=/srv/g2c-beta/probes/step72-release-2026MMDD
+DIR=/srv/g2c-beta/probes/step76-release-2026MMDD
 SOURCE=FILL_40_HEX OLD=FILL_40_HEX OLD_OPERATOR=FILL_40_HEX
 IMAGE_ID=sha256:FILL OPERATOR_IMAGE_ID=sha256:FILL PREVIOUS_IMAGE_ID=sha256:FILL PREVIOUS_OPERATOR_IMAGE_ID=sha256:FILL
 AUDIT_REVIEWS='FILL' AUDIT_HK_VERIFY='FILL' AUDIT_RANGE_CHECK='FILL'
 STATE=${G2C_RELEASE_STATE:-$HOME/.local/share/g2c/b-server-smoke-20261118}
-[[ $# -eq 4 && $DIR =~ ^/srv/g2c-beta/probes/step72-release-20261[12][0-9]{2}$ ]] || { echo "args or DIR not filled" >&2; exit 2; }
+[[ $# -eq 4 && $DIR =~ ^/srv/g2c-beta/probes/step76-release-20261[12][0-9]{2}$ ]] || { echo "args or DIR not filled" >&2; exit 2; }
 for x in "$SOURCE" "$OLD" "$OLD_OPERATOR"; do [[ $x =~ ^[0-9a-f]{40}$ ]] || { echo "identity not filled: $x" >&2; exit 2; }; done
 for x in "$IMAGE_ID" "$OPERATOR_IMAGE_ID" "$PREVIOUS_IMAGE_ID" "$PREVIOUS_OPERATOR_IMAGE_ID"; do
   [[ $x =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "image id not filled: $x" >&2; exit 2; }; done
 for x in "$AUDIT_REVIEWS" "$AUDIT_HK_VERIFY" "$AUDIT_RANGE_CHECK"; do
-  [[ -n $x && $x != FILL ]] || { echo "audit not filled" >&2; exit 2; }; done
-# The S25 list comes from the program itself (the reviewed, hashed copy), so this script and HK check one list.
+  [[ $x =~ [^[:space:]] && ! $x =~ ^[[:space:]]*FILL[[:space:]]*$ ]] || { echo "audit not filled" >&2; exit 2; }; done
+[[ $SOURCE != "$OLD" && $SOURCE != "$OLD_OPERATOR" && $3 =~ ^(0|[1-9][0-9]*)$ && $4 =~ ^[0-9a-f]{64}$ ]] \
+  || { echo "distinct new source and exact ledger required" >&2; exit 2; }
+# The S26 list comes from the program itself (the reviewed, hashed copy), so this script and HK check one list.
 LIST=$(python3 - "$P" <<'PY'
 import ast,sys
 tree=ast.parse(open(sys.argv[1]).read())
@@ -34,7 +35,7 @@ tree=ast.parse(open(sys.argv[1]).read())
 for k,v in ast.literal_eval(value).items():print(v,k.replace(' ','_'))
 PY
 )
-[[ $(wc -l <<<"$LIST") -eq 4 ]] || { echo "S25 list must have 4 merges" >&2; exit 2; }
+[[ $(wc -l <<<"$LIST") -eq 8 ]] || { echo "S26 list must have 8 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
 # A failed fetch is never read as "main did not move": refuse.
 git -C "$REPO" fetch -q origin +refs/heads/main:refs/remotes/origin/main \
@@ -46,19 +47,26 @@ while read -r c name; do
   git -C "$REPO" merge-base --is-ancestor "$c" "$SOURCE" || { echo "NOT IN SOURCE: $name $c" >&2; exit 2; }
   echo "in source: $name $c"
 done <<<"$LIST"
-# SOURCE moves forward only: the live source OLD must be an ancestor of SOURCE. (The S24 and S21 lists are held by OLD:
-# the live S24 source 59fef782 contains all ten S24 merges and S23 4d5cebfe, which contains the 18 of S21.)
+# The original running source must also be an ancestor of SOURCE.
 git -C "$REPO" cat-file -e "$OLD^{commit}" || { echo "OLD $OLD not in $REPO (fetch first)" >&2; exit 2; }
 git -C "$REPO" merge-base --is-ancestor "$OLD" "$SOURCE" || { echo "OLD $OLD is not an ancestor of SOURCE" >&2; exit 2; }
 echo "in source: OLD $OLD"
-# SOURCE must carry the reviewed schema_chain.py byte for byte (git blob 049739c3, CHAIN_FROM={59:55,67:63,71:67}: 72 is
-# no chain, so 0072 goes in alone under demo-schema72). Any later change to that file refuses until reviewed here.
-CHAIN_BLOB=049739c3e8187fc8590141a2b498b8fa15ad0443
+# SOURCE, the approved operator chain and the exact program that will be uploaded must agree.
+CHAIN_BLOB=b3fe42e9c70f38b9114c9ee620ec7ee6ac4418dc
 [[ $(git -C "$REPO" rev-parse "$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]] \
   || { echo "SOURCE's deploy/hk/schema_chain.py is not the reviewed one (blob $CHAIN_BLOB)" >&2; exit 2; }
-git -C "$REPO" show "$SOURCE:deploy/hk/schema_chain.py" | grep -qx 'CHAIN_FROM={59:55,67:63,71:67}' \
-  || { echo "SOURCE's CHAIN_FROM is not the reviewed one (72 must be no chain)" >&2; exit 2; }
-echo "in source: CHAIN_FROM without 72, 72 single step (schema_chain.py blob $CHAIN_BLOB)"
+git -C "$REPO" show "$SOURCE:deploy/hk/schema_chain.py" | grep -qx 'CHAIN_FROM={59:55,67:63,71:67,76:72}' \
+  || { echo "SOURCE's CHAIN_FROM must include the single reviewed 72 -> 76 chain" >&2; exit 2; }
+git -C "$REPO" show "$SOURCE:deploy/release-tools/step-release-program.py" | shasum -a 256 | cut -d' ' -f1 | grep -qx "$H" \
+  || { echo "SOURCE release program differs" >&2; exit 2; }
+# #3304: do not release an image without a matching reviewed recovery tool.
+for f in deploy/hk/memory_erasure_recover_tool.py deploy/release-tools/check-erasure-recover-pins.py; do
+  git -C "$REPO" show "$SOURCE:$f" | cmp -s - "$REPO/$f" \
+    || { echo "recovery checker must match SOURCE: $f" >&2; exit 2; }
+done
+python3 -B "$REPO/deploy/release-tools/check-erasure-recover-pins.py" --commit "$SOURCE" \
+  || { echo "recovery pin mismatch: nothing written" >&2; exit 2; }
+echo "in source: 72 -> 76 chain (schema_chain.py blob $CHAIN_BLOB)"
 # Images built from #2466 (f0fdb46c) up to its fix #2473 (9b18b62c) refuse to start in HK (common.env carries the
 # skip-intake names that #2466 registered in LIO_SWITCHES). SOURCE must contain 9b18b62c; the two running identities
 # must not be in that range either, since a failed step rolls back to them.
@@ -97,7 +105,7 @@ program=Path(directory)/'step-release-program.py'
 if hashlib.sha256(program.read_bytes()).hexdigest()!=script:raise SystemExit('uploaded program differs')
 tree=ast.parse(program.read_text())
 [value]=[n.value for n in tree.body if isinstance(n,ast.Assign)and[t.id for t in n.targets if isinstance(t,ast.Name)]==['SOURCE_CONTAINS']]
-files=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
+files=('common.env','api.env','worker.env','operator.env','switches/switches.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
 gate=dict(source=source,previous_source=old,previous_operator_source=old_operator,script_sha256=script,starts_at=start,ends_at=end,
   source_contains=ast.literal_eval(value),
   independent_review_approved=True,
