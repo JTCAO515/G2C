@@ -10,7 +10,7 @@ what `read` finds is a subset of KEYS in KEYS order; the card has no other field
 """
 import re
 
-from .lio_allergy_card import _EATING, _ITEM_KEYS
+from .lio_allergy_card import _ITEM, _ITEM_KEYS
 from .lio_harness.data import OfferShow
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
@@ -109,27 +109,34 @@ def read(texts):
 _SELF_ZH = r'我(?:现在)?(?:已经)?'
 _SELF_EN = r"i(?: am|['’]m) "
 _CORRECTION = re.compile(r'^(?:actually[, ]+|其[实實][，, ]*)')
-_HAVE = r'(?:an? )?(?:allergy to (.+)|(.+) allergy)'
+# Only a complete list of food names makes a statement eligible for personal retraction. The words of
+# the nine stay distinct (shrimp and crab), as do plain fruit names outside the nine. Unknown words,
+# comparisons and extra subjects leave the statement protected. This grammar never adds preselection keys.
+_FOOD = (rf'(?:{_ITEM}|kiwis?|lychees?|mango(?:es)?|coconuts?|dragon fruit|passion fruit|papaya'
+         r'|奇[異异]果|[獼猕]猴桃|荔枝|芒果|椰子|火[龍龙]果|百香果|木瓜)')
+_LIST_BREAK = re.compile(r'(?: ?[,，、](?: (?:and|or))? ?| (?:and|or) | ?[&和与與及跟] ?)')
+_FOODS = rf'({_FOOD}(?:{_LIST_BREAK.pattern}{_FOOD})*)'
+_HAVE = rf'(?:an? )?(?:allergy to {_FOODS}|{_FOODS} allergy)'
 _STATED = re.compile(
-    _SELF_ZH + r'(?:也)?对(.+?)(?:都)?(?:严重)?过敏了?'
-    r'|' + _SELF_EN + r'(?:(?:also|severely) )?allergic to (.+)'
-    r'|i have ' + _HAVE)
+    rf'{_SELF_ZH}(?:也)?对{_FOODS}(?:都)?(?:严重)?过敏了?'
+    rf'|{_SELF_EN}(?:(?:also|severely) )?allergic to {_FOODS}'
+    rf'|i have {_HAVE}')
 _RETRACTED = re.compile(
-    _SELF_ZH + r'(?:对(.+?)(?:都)?(?:已经)?不再?|不再?对(.+?))过敏了?'
-    r'|' + _SELF_EN + r'(?:not|no longer) allergic to (.+?)(?: any ?more| now)?'
-    r"|i (?:don['’]t|do not|no longer) have " + _HAVE)
+    rf'{_SELF_ZH}(?:对{_FOODS}(?:都)?(?:已经)?不再?|不再?对{_FOODS})过敏了?'
+    rf'|{_SELF_EN}(?:not|no longer) allergic to {_FOODS}(?: any ?more| now)?'
+    rf"|i (?:don['’]t|do not|no longer) have {_HAVE}")
 _ALL_CLEAR = re.compile(
     _SELF_ZH + r'(?:不再?|没(?:有)?|无)(?:任何|什么)?(?:食物|食品)?过敏了?'
     r'|' + _SELF_EN + r'(?:no longer allergic|not allergic any ?more)'
     r"|i (?:(?:don['’]t|do not|no longer) have(?: any)?|have no) (?:food )?allergies(?: any ?more)?")
-_LIST_BREAK = re.compile(r'[,，、&和与及跟]|\b(?:and|or)\b')
+_MEAL_QUESTION = re.compile(r'(?:(?:what|where) (?:can|could|should) i (?:order|eat)|我?(?:能|可以|应该)吃什[么麼])[?？]+')
 _REFERENCE = re.compile(r'[它他她这那其]|\b(?:it|them|this|that|these|those|either|both)\b')
 
 
 def _objects(match):
     """Literal objects for this comparison only, never fields of a card, profile, or trace."""
     words = next(group for group in match.groups() if group)
-    return {part.strip() for part in _LIST_BREAK.split(words) if part.strip()}
+    return set(_LIST_BREAK.split(words))
 
 
 def _statements(text):
@@ -140,7 +147,8 @@ def _statements(text):
             continue
         if _ASKING.search(raw):
             head, _, question = sentence.replace('，', ',').rpartition(',')
-            if _EATING.search(question) and not _TRIGGER.search(question):
+            # A mere mention of eating in a trailing clause can hide another person's constraint.
+            if _MEAL_QUESTION.fullmatch(question.strip()):
                 if not head:
                     continue
                 sentence = head.strip()

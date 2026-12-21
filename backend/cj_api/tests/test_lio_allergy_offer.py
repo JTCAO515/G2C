@@ -660,6 +660,65 @@ class ConversationSafety(unittest.TestCase):
                     replies['m-%d' % len(prior)] = answer
                     prior.append(text)
 
+    def test_worker_personal_withdrawal_cannot_clear_a_companions_allergy(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        draft = OfferSafety.CLAIM + ' ' + OfferSafety.TASTE
+        clear = 'I no longer have any allergies.'
+        for first, correction, protected in (
+                ('I am allergic to kiwi, and so is my friend.', clear, True),
+                ('I am allergic to kiwi, just like my friend.', clear, True),
+                ('I am allergic to kiwi. So is my friend.', clear, True),
+                ('My friend and I are allergic to kiwi.', clear, True),
+                ('I am allergic to kiwi, and so is Sam — what can we order?', clear, True),
+                ('I am allergic to kiwi and lychee.', 'I am no longer allergic to kiwi.', True),
+                ('I am allergic to kiwi and lychee.', clear, False),
+                ('I am allergic to kiwi.', clear, False)):
+            for profile in ('0', '1'):
+                with self.subTest(first=first, correction=correction, profile=profile), mock.patch.dict(
+                        os.environ, {**Turn.ON, ALLERGY_CARD: '0', SAFETY_PROFILE: profile}):
+                    prior, replies = [], {}
+                    for text in (first, correction, 'What about fruit salad for my friend?'):
+                        worker = Worker([draft if len(prior) == 2 else 'Please ask the staff.'])
+                        result = run(text, worker, Legacy(texts=prior), replies=replies)
+                        self.assertEqual(result.legacy.executed, [])
+                        self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                        self.assertEqual([kind for kind, _ in worker.events],
+                                         ([] if prior else ['effect_committed']) + ['text_delta', 'completed'])
+                        if not prior:
+                            self.assertEqual(worker.events[0][1], cards.effect((OfferShow('allergy_offer', ()),)))
+                        answer = worker.events[-2][1]
+                        replies['m-%d' % len(prior)] = answer
+                        prior.append(text)
+                    if protected:
+                        self.assertNotIn(OfferSafety.CLAIM, answer)
+                        self.assertNotIn(OfferSafety.TASTE, answer)
+                        self.assertIn(_GUARANTEE_LINE['en'], answer)
+                        self.assertIn(_TASTING_LINE['en'], answer)
+                    else:
+                        self.assertEqual(answer, draft)
+
+    def test_only_plain_self_statements_with_complete_food_lists_can_be_fully_retracted(self):
+        for first in ('I am allergic to kiwi and so is Pat.', 'I am allergic to kiwi, as is Alex.',
+                      'I am allergic to kiwi, lychee, and so is Q.', 'I have a kiwi allergy, just like Sam.',
+                      'I have an allergy to kiwi (same for B).', 'I am allergic to kiwi, Alex too.',
+                      'I am allergic to kiwi and something else.', 'I am allergic to that.',
+                      'I am allergic to kiwi, as is someone at dinner — what can I order?',
+                      '我對蝦和小林一樣過敏。', '我對奇異果跟同行的人一樣過敏。',
+                      '我對蝦過敏，另一位也是，能吃什麼？', '我對蝦和別的東西過敏。'):
+            with self.subTest(first=first):
+                denial = '我沒有任何過敏。' if ask(first).locale == 'zh' else 'I have no allergies.'
+                self.assertTrue(offers.active_allergy(ask(denial), state(first)))
+                self.assertTrue(offers.active_allergy(ask('Dinner?'), state(first, denial)))
+
+    def test_single_speaker_lists_can_still_be_corrected_one_by_one_or_all_at_once(self):
+        for first, one, all_foods in (
+                ('I am allergic to kiwi, lychee, and cashews.', 'I am not allergic to kiwi.', 'I have no allergies.'),
+                ('I have an allergy to kiwi and lychee.', 'I am not allergic to lychee.', 'I have no allergies.'),
+                ('我對蝦、螃蟹和奇異果都過敏。', '我對螃蟹不過敏了。', '我沒有任何過敏。')):
+            with self.subTest(first=first):
+                self.assertTrue(offers.active_allergy(ask(one), state(first)))
+                self.assertFalse(offers.active_allergy(ask(all_foods), state(first, one)))
+
     def test_body_protection_follows_its_own_switch_and_not_the_offer_switch(self):
         first, follow, claim, taste = self.EN
         draft = claim + ' ' + taste
