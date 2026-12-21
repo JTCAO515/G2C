@@ -234,7 +234,7 @@ def test_changed_hot_switch_file_refuses_before_any_stop(tmp_path):
 
 def test_s26_forward_gate_binds_jt_authority_to_this_upgrade(tmp_path, monkeypatch):
     import runpy
-    source, previous = "a" * 40, "88ee21d496e924646c2bf73fdfa00e37ed7d6b7f"
+    source, previous = "827ec5dd000541941faaf00e2b8c4c83f13a6c2e", "88ee21d496e924646c2bf73fdfa00e37ed7d6b7f"
     stage = runpy.run_path(str(TOOLS / 's-build53-batch-stage.py'))['main']
     saved, uploaded = {}, {}
     ops = dict(ROOT='/synthetic', save=saved.__setitem__, safe_upload=uploaded.__setitem__)
