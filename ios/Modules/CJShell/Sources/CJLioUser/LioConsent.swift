@@ -32,6 +32,10 @@ import SwiftUI
         /// #1999: whether Lio may offer to remember preferences. Absent until the traveller has been asked once. It lives
         /// in this file, the account's one consent file, so it is kept and erased with the other choices.
         var memory: Memory? = nil
+        /// #3436: independent of notification settings. Existing accounts have no opt-in.
+        var shareMutedReminderKinds: Bool? = nil
+
+        var sharesMutedReminders: Bool { aiProcessing && shareMutedReminderKinds == true }
 
         struct Memory: Codable, Equatable {
             let state: LioMemoryConsentWire.State
@@ -142,11 +146,7 @@ final class LioConsent {
     func agree(aiProcessing: Bool, at date: Date = .now, isCurrent: @MainActor () -> Bool = { true }) -> Bool {
         guard isCurrent() else { return false }
         let new = LioConsentStore.Record(version: 1, storageAgreedAt: date, aiProcessing: aiProcessing, aiChangedAt: date)
-        do { try store?.save(new) } catch { return false }
-        record = new
-        implied = false
-        revision += 1
-        return true
+        return save(new)
     }
 
     /// Turns AI processing on or off (Me → Privacy). An account with no record yet (its file couldn't be read) is
@@ -156,12 +156,18 @@ final class LioConsent {
         guard isCurrent() else { return false }
         guard let record else { return agree(aiProcessing: on, at: date, isCurrent: isCurrent) }
         let new = LioConsentStore.Record(version: 1, storageAgreedAt: record.storageAgreedAt, aiProcessing: on, aiChangedAt: date,
-                                         memory: record.memory)
-        do { try store?.save(new) } catch { return false }
-        self.record = new
-        implied = false
-        revision += 1
-        return true
+                                         memory: record.memory,
+                                         shareMutedReminderKinds: on && record.sharesMutedReminders ? true : nil)
+        return save(new)
+    }
+
+    var sharesMutedReminders: Bool { record?.sharesMutedReminders == true }
+
+    /// Turning AI off also withdraws this opt-in. Turning AI back on never reinstates it.
+    func setMutedReminderSharing(_ on: Bool, isCurrent: @MainActor () -> Bool) -> Bool {
+        guard isCurrent(), store != nil, var updated = record, !on || updated.aiProcessing else { return false }
+        updated.shareMutedReminderKinds = on ? true : nil
+        return save(updated)
     }
 
     // MARK: memory (#1999)
@@ -215,9 +221,12 @@ final class LioConsent {
     }
 
     private func replace(_ memory: LioConsentStore.Record.Memory) -> Bool {
-        guard let record else { return false }
-        let new = LioConsentStore.Record(version: 1, storageAgreedAt: record.storageAgreedAt, aiProcessing: record.aiProcessing,
-                                         aiChangedAt: record.aiChangedAt, memory: memory)
+        guard var updated = record else { return false }
+        updated.memory = memory
+        return save(updated)
+    }
+
+    private func save(_ new: LioConsentStore.Record) -> Bool {
         do { try store?.save(new) } catch { return false }
         self.record = new
         implied = false

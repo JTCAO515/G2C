@@ -17,6 +17,7 @@ struct LioRemindersView: View {
     @State private var loaded = false
     @State private var result: LioReminderSync.Outcome?
     @State private var failed = false
+    @State private var sharingFailed = false
     /// The last `apply` started; the next one waits for it, so a slow permission prompt cannot finish after a newer choice.
     @State private var pending: Task<Void, Never>?
     @Environment(\.scenePhase) private var scenePhase
@@ -26,6 +27,7 @@ struct LioRemindersView: View {
     /// The signed-in account (#1922), the same scope the sight booking reminders use; signed out or in a preview,
     /// one shared scope that no account deletion targets.
     @Environment(\.lioReminderScope) private var accountScope
+    @Environment(\.lioConsent) private var consent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
 
     private var scope: LioAttractionReminderScope { accountScope ?? LioAttractionReminderScope(account: nil) }
@@ -40,6 +42,10 @@ struct LioRemindersView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                if LioReminderMutedKinds.enabledInBuild, let consent, let accountScope,
+                   accountScope != LioAttractionReminderScope(account: nil) {
+                    sharingCard(consent)
+                }
                 ForEach(LioReminderKind.pageOrder, id: \.key) { kind in kindCard(kind) }
                 notice
             }
@@ -51,6 +57,7 @@ struct LioRemindersView: View {
         .navigationTitle(LioTool.reminders.name(language))
         .navigationBarTitleDisplayMode(.inline)
         .task(id: scope.segment) {
+            sharingFailed = false
             loaded = true
             schedule()
             await pending?.value
@@ -58,6 +65,35 @@ struct LioRemindersView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active, loaded { schedule() }
         }
+    }
+
+    private func sharingCard(_ consent: LioConsent) -> some View {
+        let detail = language.text(
+            "When you turn this on, new messages from this account on this device include muted categories, even those off by default. Our Hong Kong service receives the categories without reminder content. The model answering you may receive them to reduce unwanted reminders. Categories stay with each message receipt until you delete your account. Clearing chat won’t remove them. Turning off sharing or AI processing stops sharing with new messages. Turning AI back on won’t restart sharing.",
+            "开启后，本机当前账号每次发新消息都会把关闭的提醒类别（含默认关闭项）发给香港服务，不含具体提醒内容。回答模型可能收到这些类别，以减少主动提醒。类别随每条消息的回执保存至注销账号，清空聊天不会删除。关闭分享或 AI 处理后，新消息不再分享。重新开启 AI 不会自动恢复分享。")
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Toggle(language.text("Share muted categories with Lio", "与 Lio 分享静音类别"), isOn: Binding(
+                get: { consent.sharesMutedReminders },
+                set: { sharingFailed = !consent.setMutedReminderSharing($0, isCurrent: sessionIsCurrent) }
+            ))
+            .font(.headline).foregroundStyle(LioTheme.ink)
+            .disabled(!loaded || !sessionIsCurrent() || !consent.aiProcessing)
+            .accessibilityIdentifier("lio.reminders.shareMuted")
+            .accessibilityHint(detail)
+            if !consent.aiProcessing {
+                Text(language.text("Sharing requires AI processing in Privacy.", "分享需要先在「隐私」中开启 AI 处理。"))
+                    .font(.subheadline).foregroundStyle(LioTheme.ink)
+            }
+            Text(detail).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if sharingFailed {
+                Text(language.text("Couldn’t save. Your previous choice still applies.", "保存失败，之前的选择仍然有效。"))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
+                    .accessibilityIdentifier("lio.reminders.shareMuted.failed")
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
     // MARK: - One kind
@@ -189,7 +225,9 @@ struct LioRemindersView: View {
     // MARK: - Shared
 
     private var notice: some View {
-        Text(language.text("“In the app” shows a card in Go2China only; “App and notification” also sets a notification on this phone. Reminders are set on this phone only; nothing is sent anywhere. They follow your plan as it was when you last opened this page. If you do not get them, allow notifications for Go2China in iOS Settings.",
+        let local = language.text("“In the app” shows a card in Go2China only. “App and notification” also sets a notification on this phone based on your plan when you last opened this page. If you don’t get notifications, allow them for Go2China in iOS Settings.",
+                                  "「只在 App 里」只在 Go2China 里出卡片。「App 里加通知」还会按你上次打开本页时的计划，在本机设置通知。收不到时，请在 iOS 设置里允许 Go2China 的通知。")
+        return Text(LioReminderMutedKinds.enabledInBuild ? local : language.text("“In the app” shows a card in Go2China only; “App and notification” also sets a notification on this phone. Reminders are set on this phone only; nothing is sent anywhere. They follow your plan as it was when you last opened this page. If you do not get them, allow notifications for Go2China in iOS Settings.",
                            "「只在 App 里」只在 Go2China 里出卡片；「App 里加通知」还会在这部手机上设通知。提醒只设在这部手机上，不会发送到任何地方。它们按你上次打开本页时的计划设置。收不到时，请在 iOS 设置里允许 Go2China 的通知。"))
             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)

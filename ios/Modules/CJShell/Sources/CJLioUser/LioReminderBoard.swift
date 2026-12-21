@@ -37,16 +37,30 @@ public enum LioReminderMutedKinds {
     static let infoKey = "G2CReminderMutedHeaderEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
 
-    /// Read at each send, from this account's Reminders settings as they are then.
-    @MainActor public static func provider(account: String) -> (@MainActor () -> [String])? {
-        provider(account: account, enabled: enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)),
-                 defaults: .standard)
+    static var enabledInBuild: Bool {
+        LioReminderFeature.enabledInBuild && enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey))
     }
 
-    @MainActor static func provider(account: String, enabled: Bool, defaults: UserDefaults) -> (@MainActor () -> [String])? {
-        guard enabled else { return nil }
-        let store = LioReminderSettingsStore(defaults: defaults, scope: .init(account: account))
-        return { store.load().mutedKinds.map(\.key) }
+    @MainActor public static func provider(account: UUID, messageDirectory: URL,
+                                           isCurrent: @escaping @MainActor () -> Bool) -> (@MainActor () -> [String])? {
+        provider(account: account, messageDirectory: messageDirectory, isCurrent: isCurrent,
+                 enabled: enabledInBuild, defaults: .standard)
+    }
+
+    /// Read the account's choices after the bearer wait, including on retries. A missing or unreadable
+    /// choice omits the optional header without preventing the message itself.
+    @MainActor static func provider(account: UUID, messageDirectory: URL, isCurrent: @escaping @MainActor () -> Bool,
+                                    enabled: Bool, defaults: UserDefaults) -> (@MainActor () -> [String])? {
+        guard enabled, UUID(uuidString: messageDirectory.lastPathComponent) == account else { return nil }
+        let consent = LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: messageDirectory))
+        let settings = LioReminderSettingsStore(defaults: defaults, scope: .init(account: account.uuidString))
+        return {
+            guard isCurrent() else { return [] }
+            do {
+                guard try consent.load()?.sharesMutedReminders == true else { return [] }
+            } catch { return [] }
+            return settings.load().mutedKinds.map(\.key)
+        }
     }
 }
 
