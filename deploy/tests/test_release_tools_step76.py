@@ -230,3 +230,33 @@ def test_changed_hot_switch_file_refuses_before_any_stop(tmp_path):
     with pytest.raises(ValueError, match='original configuration changed'):
         m['main'](args)
     assert not docker.calls
+
+
+def test_s26_forward_gate_binds_jt_authority_to_this_upgrade(tmp_path, monkeypatch):
+    import runpy
+    source, previous = "a" * 40, "88ee21d496e924646c2bf73fdfa00e37ed7d6b7f"
+    stage = runpy.run_path(str(TOOLS / 's-build53-batch-stage.py'))['main']
+    saved, uploaded = {}, {}
+    ops = dict(ROOT='/synthetic', save=saved.__setitem__, safe_upload=uploaded.__setitem__)
+    monkeypatch.setattr(runpy, 'run_path', lambda _: ops)
+    monkeypatch.setattr(stage.__globals__['subprocess'], 'check_output', lambda *a, **k: source)
+    monkeypatch.setitem(stage.__globals__, 'STATE', tmp_path)
+    monkeypatch.setitem(stage.__globals__, 'evidence', lambda sha: (
+        dict(primary=dict(source=sha), related=[]), 'image-' + sha, 'f' * 64))
+    monkeypatch.setattr(stage.__globals__['sys'], 'argv', ['stage', 'write-gate', source, previous, 'b-smoke-20261118-92'])
+    argv = stage.__globals__['sys'].argv
+    argv[3] = "b" * 40
+    with pytest.raises(SystemExit, match='S25.1 predecessor'):
+        stage()
+    assert not saved and not uploaded
+    argv[3] = previous
+    assert stage() == 0
+    raw, = saved.values()
+    assert list(uploaded.values()) == [raw]
+    gate = json.loads(raw)
+    assert gate['previous_source'] == previous and gate['source'] == source
+    assert gate['authority'] == 'JT 2026-12-21 Build 102 HK Beta S26, #3436/7902955122'
+    assert '72 to 76' in gate['reason'] and 'smoke' in gate['reason']
+    assert gate['source_bytes_equal'] and gate['imported_source_bytes_equal']
+    parsed = stage.__globals__['datetime'].fromisoformat
+    assert (parsed(gate['ends_at']) - parsed(gate['starts_at'])).total_seconds() == 29 * 60
