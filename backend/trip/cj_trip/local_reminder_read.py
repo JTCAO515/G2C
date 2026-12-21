@@ -93,7 +93,7 @@ def model_enabled(environ=None):
     return text_enabled(environ) and environ.get(MODEL_SWITCH) == '1'
 
 
-def with_model_words(raw, names, source, language, now):
+def with_model_words(raw, names, source, language, now, *, misses=None):
     """The encoded .2 reply with the text of each card the worker has advice for replaced. `names`: the item name of
     each trigger, in order. Anything that goes wrong returns `raw` as it came."""
     try:
@@ -105,10 +105,12 @@ def with_model_words(raw, names, source, language, now):
                  if record.get('text') is not None and record.get('kind') in reminder_text.WORDED]
         if not asked:
             return raw
-        advice = source([(record, language, names[index]) for index, record in asked])
+        advice = source([(record, language, None) for _, record in asked])
+        missing = []
         changed = False
         for (index, record), words_ in zip(asked, advice, strict=True):
             if words_ is None:
+                missing.append((record, language, None))
                 continue
             answer = json.dumps({'advice': words_}, ensure_ascii=False)
             worded = reminder_text_writer.write(lambda _request, answer=answer: answer, record, language,
@@ -116,7 +118,10 @@ def with_model_words(raw, names, source, language, now):
             if worded is not None and worded[1] == reminder_text.MODEL:
                 records[index]['text'] = worded[0].record(language, worded[1])
                 changed = True
-        return compact(reply) if changed else raw
+        result = compact(reply) if changed else raw
+        if misses is not None:
+            misses.extend(missing)
+        return result
     except Exception as error:
         LOGGER.warning('trip_reminder_model_text_failed error=%s', type(error).__name__)
         return raw
@@ -344,7 +349,8 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
             raw = boundary.with_operation(token, encode)
             if advice is None or not names:
                 return raw
-            worded = with_model_words(raw, names, advice, language, moment)  # outside the database work
+            misses = []
+            worded = with_model_words(raw, names, advice, language, moment, misses=misses)
 
             def release(context):
                 # Trip equality covers ID, version and original bytes. The final operation also
@@ -353,7 +359,13 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                     raise Denied('trip changed during reminder lookup')
                 return raw if len(worded) > max_response_bytes else worded
 
-            return boundary.with_operation(token, release)
+            result = boundary.with_operation(token, release)
+            # Only a successful release, including its final admission check, authorizes queueing.
+            if misses and enabled() and model_enabled():
+                enqueue = getattr(request.app.state, 'reminder_advice_enqueue', None)
+                if enqueue is not None:
+                    enqueue(misses)
+            return result
 
         try:
             return Response(content=await run_in_threadpool(operation), media_type='application/json')
