@@ -1064,5 +1064,97 @@ class WordUsage(unittest.TestCase):
                         prior.append(text)
 
 
+class ClaimScope(unittest.TestCase):
+    REVIEW = ('我对花生过敏的可能性有多大？', '我对花生过敏，但不确定。', '我好像对花生过敏。', '我似乎对花生过敏。',
+              'I have a peanut allergy, but I am not sure.', 'I am allergic to peanuts, maybe.',
+              'I may just have a peanut allergy.', '我对花生过敏，这句话英文对吗？',
+              'How can I explain in Chinese that I have a peanut allergy?')
+
+    HEDGED = (
+        '我对花生过敏，但不确定', '我对花生过敏。我还不太确定。', '不确定。我对花生过敏。',
+        '我对花生过敏？也许吧。', '我對花生過敏，不過還不能確定。', '我对花生过敏（未确认）',
+        '我对花生过敏吧。', '我好像对花生过敏，能吃什么？', '孩子似乎对花生过敏。',
+        '我对花生过敏。这句话对吗？', '我对花生过敏；这句怎么讲？',
+        'I am allergic to peanuts but not certain.', 'I am allergic to peanuts. Maybe.',
+        "I'm not sure. I am allergic to peanuts.", 'I am allergic to peanuts (I think).',
+        'I have a peanut allergy, I guess.', 'I am allergic to peanuts apparently.',
+        'My child may just have a peanut allergy.', 'My daughter seems allergic to peanuts.',
+        'I am allergic to peanuts. Is that sentence correct?', 'I am allergic to peanuts, or am I?',
+        '这句话英文对吗？我对花生过敏。', '我不太确定是不是花生过敏。我对花生过敏。',
+        'Not sure I have a peanut allergy. I am allergic to peanuts.',
+        'I am allergic to peanuts, not certain about peanuts.',
+        'I have a peanut allergy; that is only a guess.', 'I am allergic to peanuts. Maybe not.',
+    )
+
+    def test_uncertainty_does_not_create_a_fact_even_across_sentence_boundaries(self):
+        for first in self.REVIEW + self.HEDGED:
+            with self.subTest(first=first):
+                self.assertIsNone(offer(first))
+                self.assertEqual(offer('我对芝麻过敏。', first), ('sesame',))
+                self.assertEqual(offer('I am allergic to peanuts.', first), ('peanut',))
+                self.assertEqual(offer('I am allergic to kiwi.', first), ())
+
+    def test_uncertain_removals_cannot_discard_prior_confirmed_items(self):
+        previous = 'I am allergic to peanuts and milk.'
+        for denial in ('我对花生不过敏，但不确定。', '我可能对花生不过敏。', '我似乎对花生不过敏。',
+                       '我对花生不过敏。我不确定。', '我不确定。我对花生不过敏。', '我不过敏了，也许吧。',
+                       '花生可以吃了，但还不确定。', '我对花生不过敏，这句话英文对吗？',
+                       'I am not allergic to peanuts, but I am not sure.', 'I am not sure if I am allergic to peanuts.',
+                       "I am not allergic to peanuts. I'm not sure.", 'Maybe. I am not allergic to peanuts.',
+                       '花生没事 不是吧', '花生没事吧', '花生没事（我猜）', 'Peanuts are fine now I guess.', 'Peanuts are fine now. Not certain.',
+                       'Not sure I have a peanut allergy. I am not allergic to peanuts.',
+                       'I am not allergic to peanuts?', 'I no longer have allergies. Or do I?',
+                       'I have no allergies, I guess.', 'Peanuts are fine now. Maybe.'):
+            with self.subTest(denial=denial):
+                self.assertIsNone(offer(denial, previous))
+                self.assertIsNone(offer('I am allergic to peanuts.', previous, denial))
+                self.assertEqual(offer('我对芝麻过敏。', previous, denial), ('peanut', 'milk', 'sesame'))
+
+    def test_clear_statements_meal_questions_and_unrelated_turns_still_work(self):
+        for first in ('我对花生过敏，可以吃什么？', '请告诉店员我对花生过敏。', '我对花生过敏，但不确定这道菜有没有花生。',
+                      'My daughter is allergic to peanuts. Where can we eat?', 'I am allergic to peanuts, what can I order?',
+                      'Please tell the waiter that I have a peanut allergy.',
+                      'I am allergic to peanuts. I am not sure what to order.'):
+            with self.subTest(first=first):
+                self.assertEqual(offer(first), ('peanut',))
+                self.assertEqual(offer('我对芝麻过敏。', first, 'I am not sure.'), ('peanut', 'sesame'))
+                self.assertEqual(offer('我对芝麻过敏。', first, '我对花生不过敏。'), ('sesame',))
+        self.assertEqual(offer('I am allergic to peanuts.', 'I am not sure.'), ('peanut',))
+
+    def test_unrelated_identifier_is_not_a_qualification_or_a_preselection(self):
+        from cj_api.real_services import mask_model_text
+        text = 'I am allergic to kiwi. What can I order? My passport is E12345678.'
+        for value in ('0', '1'):
+            with self.subTest(mask=value), mock.patch.dict(os.environ, {'CJ_LIO_HARNESS_PII_MASK': value}):
+                self.assertEqual(offer(mask_model_text(text)), ())
+
+    def test_worker_does_not_commit_tentative_additions_or_retractions_to_preselection(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        def replay(turns):
+            prior, replies = [], {}
+            for text, expected in turns:
+                locale = ask(text).locale
+                _, _, claim, taste = ConversationSafety.ZH if locale == 'zh' else ConversationSafety.EN
+                worker = Worker([claim + ' ' + taste])
+                result = run(text, worker, Legacy(texts=prior), locale=locale, replies=replies)
+                self.assertEqual(result.legacy.executed, [])
+                self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                shows = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(cards.PREFIX)]
+                self.assertEqual(shows, [] if expected is None else [cards.effect((OfferShow('allergy_offer', expected),))])
+                answer = next(v for k, v in worker.events if k == 'text_delta')
+                self.assertIn(_GUARANTEE_LINE[locale], answer)
+                self.assertIn(_TASTING_LINE[locale], answer)
+                replies['m-%d' % len(prior)] = answer
+                prior.append(text)
+        with mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0'}):
+            for first in self.REVIEW:
+                for text, key in (('我对芝麻过敏。', 'sesame'), ('I am allergic to peanuts.', 'peanut')):
+                    with self.subTest(first=first, key=key):
+                        replay(((first, None), (text, (key,)), (text, None)))
+            for denial in ('我对花生不过敏，但不确定。', 'I am not allergic to peanuts, but I am not sure.'):
+                with self.subTest(denial=denial):
+                    replay((('我对花生过敏。', ('peanut',)), (denial, None), ('I am allergic to sesame.', ('peanut', 'sesame'))))
+
+
 if __name__ == '__main__':
     unittest.main()
