@@ -561,6 +561,105 @@ class ConversationSafety(unittest.TestCase):
                 result = self.chat([(first, ['Ask the kitchen.']), (correction, ['OK.']), (follow, [draft])])
                 self.assert_protected(result, claim, taste, 'en')
 
+    def test_only_the_named_food_and_the_travelers_own_statement_can_be_withdrawn(self):
+        for first, correction in (
+                ('我對蝦和螃蟹過敏。', '我現在對蝦不過敏了。'),
+                ('我對蝦和奇異果過敏。', '我現在對蝦不過敏了。'),
+                ('我對蝦過敏。', '我朋友對蝦不過敏。'),
+                ('I am allergic to kiwi.', 'My friend is not allergic to kiwi.'),
+                ('我對蝦、蟹都過敏。', '我對蟹不過敏了。'),
+                ('我對奇異果和蝦過敏。', '我不對蝦過敏了。'),
+                ('我對蝦過敏。', '我對那個不過敏了。'),
+                ('我對蝦過敏。', '他說我對蝦不過敏。'),
+                ('我對蝦過敏。', '如果我對蝦不過敏就好了。'),
+                ('我朋友對蝦過敏。', '我現在對蝦不過敏了。'),
+                ('我對蝦過敏。朋友也對蝦過敏。', '我沒有任何過敏。'),
+                ('我對蝦過敏，朋友也是，吃什麼？', '我現在對蝦不過敏了。'),
+                ('我對蝦過敏。', '我沒有任何過敏。可是朋友還是。'),
+                ('I am allergic to shrimp and crab.', 'I am no longer allergic to shrimp.'),
+                ('I am allergic to cashews, walnuts and kiwi.', 'I am not allergic to walnuts.'),
+                ('I am allergic to kiwi and lychee.', 'I am not allergic to kiwi.'),
+                ('I am allergic to kiwi.', 'I am not allergic to it.'),
+                ('I am allergic to kiwi.', 'She is no longer allergic to kiwi.'),
+                ('I am allergic to kiwi.', 'My friend is not allergic.'),
+                ('I am allergic to kiwi.', 'I wonder if I am not allergic to kiwi.'),
+                ('I am allergic to kiwi.', 'I am no longer allergic to kiwi?'),
+                ('I am allergic to kiwi.', 'Not allergic to kiwi.'),
+                ('I am allergic to kiwi.', 'I am not allergic to kiwi. Or am I?'),
+                ('I am allergic to kiwi.', 'I am not allergic to kiwi. My friend still is.'),
+                ('I am allergic to kiwi. So is my companion.', 'I have no allergies.'),
+                ('My friend is allergic to kiwi.', 'I am not allergic to kiwi.'),
+                ('I am allergic to kiwi. My son is allergic to kiwi.', 'I have no allergies.')):
+            locale = ask(first).locale
+            _, follow, claim, taste = self.ZH if locale == 'zh' else self.EN
+            if locale == 'zh':
+                follow = '那這道菜呢？'
+            for profile in ('0', '1'):
+                with self.subTest(first=first, correction=correction, profile=profile):
+                    # Assert the extra protection itself too: the older gate knows some of these foods.
+                    self.assertTrue(offers.active_allergy(ask(follow), state(first, correction)))
+                    result = self.chat([(first, ['OK.']), (correction, ['OK.']), (follow, [claim + ' ' + taste])],
+                                       profile=profile)
+                    self.assert_protected(result, claim, taste, locale)
+
+    def test_a_denial_cannot_swallow_a_positive_statement_in_the_same_sentence(self):
+        for first in ('我不對蝦過敏，但是我對奇異果過敏。', '我對蝦不過敏，對奇異果過敏。',
+                      'I am not allergic to mangoes but I am allergic to kiwi.',
+                      'I am not allergic to eggs, I am allergic to kiwi and lychee.'):
+            with self.subTest(first=first):
+                locale = ask(first).locale
+                _, follow, claim, taste = self.ZH if locale == 'zh' else self.EN
+                self.assertTrue(offers.active_allergy(ask(follow), state(first)))
+                result = self.chat([(first, ['OK.']), (follow, [claim + ' ' + taste])])
+                self.assert_protected(result, claim, taste, locale)
+
+    def test_corrections_compose_only_when_all_objects_are_accounted_for(self):
+        for first, one, last in (
+                ('我對蝦和螃蟹過敏。', '我現在對蝦不過敏了。', '我現在對螃蟹不過敏了。'),
+                ('我對蝦和奇異果過敏。', '我對奇異果不過敏了。', '我不對蝦過敏了。'),
+                ('I am allergic to kiwi and lychee.', "I'm no longer allergic to lychee.", "I'm not allergic to kiwi."),
+                ('I am allergic to walnuts and cashews.', 'I am not allergic to walnuts.', 'I have no allergies.')):
+            with self.subTest(first=first):
+                self.assertTrue(offers.active_allergy(ask(one), state(first)))
+                self.assertFalse(offers.active_allergy(ask(last), state(first, one)))
+                self.assertFalse(offers.active_allergy(ask('What about dinner?'), state(first, one, last)))
+
+    def test_unambiguous_list_corrections_and_independent_food_questions(self):
+        for first, denial in (
+                ('我對蝦和螃蟹過敏。', '我現在對蝦和螃蟹都不過敏了。'),
+                ('我對蝦過敏。', '我對蝦已經不過敏了。'),
+                ('我對蝦過敏。', '其實我不對蝦過敏。'),
+                ('I have an allergy to kiwi.', "Actually, I'm not allergic to kiwi."),
+                ('I have a kiwi allergy.', 'I no longer have a kiwi allergy.'),
+                ('I am allergic to kiwi and lychee.', 'I am no longer allergic to kiwi or lychee.'),
+                ('I am allergic to kiwi.', 'I am not allergic to kiwi now.'),
+                ('I am allergic to kiwi.', 'I am no longer allergic to kiwi. What can I order?')):
+            with self.subTest(first=first, denial=denial):
+                self.assertFalse(offers.active_allergy(ask(denial), state(first)))
+                self.assertFalse(offers.active_allergy(ask('What about dinner?'), state(first, denial)))
+
+    def test_worker_history_and_final_delta_keep_the_other_constraint_without_another_card(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        for locale, first, second, question, claim, taste in (
+                ('zh', '我對蝦和奇異果過敏。', '我現在對蝦不過敏了。', '那這道菜呢？', *self.ZH[2:]),
+                ('en', 'I am allergic to kiwi.', 'My friend is not allergic to kiwi.', *self.EN[1:])):
+            with self.subTest(locale=locale), mock.patch.dict(os.environ, {**Turn.ON, ALLERGY_CARD: '0'}):
+                prior, replies = [], {}
+                for text in (first, second, question):
+                    worker = Worker([claim + ' ' + taste])
+                    result = run(text, worker, Legacy(texts=prior), locale=locale, replies=replies)
+                    self.assertEqual(result.legacy.executed, [])
+                    self.assertEqual([op[1] for op in worker.operations], ['model.tool_turn'])
+                    self.assertEqual([kind for kind, _ in worker.events],
+                                     ([] if prior else ['effect_committed']) + ['text_delta', 'completed'])
+                    answer = worker.events[-2][1]
+                    self.assertNotIn(claim, answer)
+                    self.assertNotIn(taste, answer)
+                    self.assertIn(_GUARANTEE_LINE[locale], answer)
+                    self.assertIn(_TASTING_LINE[locale], answer)
+                    replies['m-%d' % len(prior)] = answer
+                    prior.append(text)
+
     def test_body_protection_follows_its_own_switch_and_not_the_offer_switch(self):
         first, follow, claim, taste = self.EN
         draft = claim + ' ' + taste

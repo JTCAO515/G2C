@@ -3,14 +3,14 @@
 Lio does not make the show-the-staff card. It offers to: this card names the foods of the nine the traveler seems to be
 allergic to, as keys, and the App opens the allergy page with them ticked. The traveler removes and adds, and only the
 traveler's tap makes the card for the staff, from the wording JT approved 2026-12-16 and the ticked names. So reading
-here only chooses what is ticked at first; it does not have to be complete, and nothing it reads is ever shown.
+for preselection need not be complete. Answer safety separately tracks what the traveler has not clearly withdrawn.
 
 Red line: no word of the traveler's and none of the model's goes on this card. `offer` takes only what `read` finds, and
 what `read` finds is a subset of KEYS in KEYS order; the card has no other field.
 """
 import re
 
-from .lio_allergy_card import _ITEM_KEYS
+from .lio_allergy_card import _EATING, _ITEM_KEYS
 from .lio_harness.data import OfferShow
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
@@ -77,38 +77,9 @@ def _clears(clause):
     return bool(_FINE.search(clause)) and not _NEGATING.search(_FINE.sub(' ', clause))
 
 
-# Only a blanket retraction can end protection for every food. A food outside the nine is not a blanket:
-# compare its literal object locally, never as an offer key. An ambiguous object stays protected.
-_ALL_CLEAR = re.compile(
-    r'(?:我(?:们)?(?:现在)?|现在)?(?:已经)?(?:不再?|没(?:有)?|无)(?:任何|什么)?(?:食物|食品)?过敏了?'
-    r'|(?:(?:i|we)\s+(?:(?:am|are|have)\s+)?|i[’\']m\s+|we[’\']re\s+)?'
-    r'(?:(?:not|no longer)\s+allergic|(?:(?:don[’\']t|do not|no longer)\s+have(?:\s+any)?|no)\s+(?:food\s+)?allergies)'
-    r'(?:\s+any\s?more)?', re.I)
-_OBJECT = re.compile(r'\ballergic\s+to\s+(.{1,64}?)(?:\s+any\s?more)?$|对(.{1,64}?)(?:不再?|没)?过敏')
-
-
-def _unlisted_target(clause):
-    match = _OBJECT.search(clause.rstrip('.。!！?？;；').casefold())
-    return (match[1] or match[2]).strip() if match else None
-
-
-def _withdraw(clause, names, active, unlisted):
-    if 'allergy-free' in clause.casefold():
-        return  # a label on a dish is not a withdrawal
-    if names:
-        active.difference_update(names)
-    elif _ALL_CLEAR.fullmatch(clause.rstrip('.。!！;；')):
-        active.clear()
-        unlisted.clear()
-    elif target := _unlisted_target(clause):
-        unlisted.discard(target)
-
-
-def _read(texts):
-    """Keep the offer's first-mention history separate from the constraints still protecting the answer.
-    A mention outside the nine can outlive every checked box. It never adds a key to the offer."""
+def read(texts):
+    """Current preselection and first-mention history for the App's nine keys only."""
     keys, mentioned = set(), False
-    active, unlisted = set(), set()
     for text in texts:
         for raw in _SENTENCES.findall(text.translate(_SIMPLE)):
             sentence = raw.strip()
@@ -120,9 +91,6 @@ def _read(texts):
                 names = _named(clause)
                 if _TAKEN_BACK.search(clause) and (names or not _NEEDS_FOOD.search(clause)):
                     strong |= names if names else set(KEYS)
-                    # A question or a weak correction of a preselection cannot lift a safety constraint.
-                    if not asked:
-                        _withdraw(clause, names, active, unlisted)
                 elif not _TRIGGER.search(clause) and not asked and names and _clears(clause):
                     weak |= names
                 else:
@@ -132,27 +100,96 @@ def _read(texts):
             added = _named(joined) if says_allergy else set()
             mentioned |= says_allergy
             keys = (keys - strong - (weak - added)) | (added - strong)
-            active |= added
-            if says_allergy and not added:
-                unlisted.add(_unlisted_target(joined))
-    return keys, mentioned, bool(active or unlisted)
-
-
-def read(texts):
-    """The offer needs the ordered stretch's current keys and whether an allergy was ever mentioned."""
-    keys, mentioned, _ = _read(texts)
     return keys, mentioned
 
 
+# Preselection can forget a whole category. The safety rewrites must instead account for each statement
+# in this stretch. Match only direct first-person statements, before _clauses can separate "not" from its
+# subject. No inference about who "my friend", "we" or a pronoun refers to.
+_SELF_ZH = r'我(?:现在)?(?:已经)?'
+_SELF_EN = r"i(?: am|['’]m) "
+_CORRECTION = re.compile(r'^(?:actually[, ]+|其[实實][，, ]*)')
+_HAVE = r'(?:an? )?(?:allergy to (.+)|(.+) allergy)'
+_STATED = re.compile(
+    _SELF_ZH + r'(?:也)?对(.+?)(?:都)?(?:严重)?过敏了?'
+    r'|' + _SELF_EN + r'(?:(?:also|severely) )?allergic to (.+)'
+    r'|i have ' + _HAVE)
+_RETRACTED = re.compile(
+    _SELF_ZH + r'(?:对(.+?)(?:都)?(?:已经)?不再?|不再?对(.+?))过敏了?'
+    r'|' + _SELF_EN + r'(?:not|no longer) allergic to (.+?)(?: any ?more| now)?'
+    r"|i (?:don['’]t|do not|no longer) have " + _HAVE)
+_ALL_CLEAR = re.compile(
+    _SELF_ZH + r'(?:不再?|没(?:有)?|无)(?:任何|什么)?(?:食物|食品)?过敏了?'
+    r'|' + _SELF_EN + r'(?:no longer allergic|not allergic any ?more)'
+    r"|i (?:(?:don['’]t|do not|no longer) have(?: any)?|have no) (?:food )?allergies(?: any ?more)?")
+_LIST_BREAK = re.compile(r'[,，、&和与及跟]|\b(?:and|or)\b')
+_REFERENCE = re.compile(r'[它他她这那其]|\b(?:it|them|this|that|these|those|either|both)\b')
+
+
+def _objects(match):
+    """Literal objects for this comparison only, never fields of a card, profile, or trace."""
+    words = next(group for group in match.groups() if group)
+    return {part.strip() for part in _LIST_BREAK.split(words) if part.strip()}
+
+
+def _statements(text):
+    """Allow a separate food question after a statement. Keep every other qualifier and subject intact."""
+    for raw in _SENTENCES.findall(text.translate(_SIMPLE)):
+        sentence = ' '.join(raw.casefold().split()).rstrip('.!！。;；')
+        if not sentence:
+            continue
+        if _ASKING.search(raw):
+            head, _, question = sentence.replace('，', ',').rpartition(',')
+            if _EATING.search(question) and not _TRIGGER.search(question):
+                if not head:
+                    continue
+                sentence = head.strip()
+        yield _CORRECTION.sub('', sentence)
+
+
+def _updated(active, text, positive):
+    """Apply only fully accounted-for messages. None means the scope is uncertain, not an empty set."""
+    pending = active.copy()
+    for sentence in _statements(text):
+        # Keep a denial from consuming a second declaration. Even another sentence without an allergy
+        # word may change the subject or cast doubt on a correction ("My friend still is.", "Or am I?").
+        if _ASKING.search(sentence) or len(_TRIGGER.findall(sentence)) != 1:
+            return None
+        if _ALL_CLEAR.fullmatch(sentence):
+            pending.clear()
+        elif match := _RETRACTED.fullmatch(sentence):
+            targets = _objects(match)
+            if not targets or not targets <= pending or _REFERENCE.search(sentence):
+                return None
+            pending -= targets
+        elif positive and (match := _STATED.fullmatch(sentence)):
+            targets = _objects(match)
+            if not targets:
+                return None
+            pending.update(targets)
+        else:
+            return None
+    return pending
+
+
 def active_allergy(request, state):
-    """Protect any positive mention this turn, including a mixed message. On later turns only its
-    unwithdrawn constraints carry forward. Neither decision depends on whether a card is shown."""
+    """Protect the current mention, even in a mixed message. A later personal correction can retire only
+    the speaker's literal targets. Unattributed or third-party statements remain protected in this stretch."""
     _, said_now = read([request.text])
     if said_now:
         return True
+    active = set()
     before = [turn.text for turn in state.history if turn.role == 'traveler']
-    _, _, active = _read((*before, request.text))
-    return active
+    for text in (*before, request.text):
+        if not _TRIGGER.search(text):
+            continue
+        _, positive = read([text])
+        updated = _updated(active, text, positive)
+        if updated is not None:
+            active = updated
+        elif positive:
+            return True
+    return bool(active)
 
 
 def offer(request, state):
