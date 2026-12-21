@@ -10,7 +10,8 @@ what `read` finds is a subset of KEYS in KEYS order; the card has no other field
 """
 import re
 
-from .lio_allergy_card import _ITEM, _ITEM_KEYS
+from .lio_allergy_card import _EATING, _ITEM, _ITEM_KEYS
+from .lio_safety_said import _ALLERGY_THING, _NOT_FOOD as _NON_FOOD
 from .lio_harness.data import OfferShow
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
@@ -200,16 +201,117 @@ def active_allergy(request, state):
     return bool(active)
 
 
+# Only preselection needs evidence of a declaration. The answer rewrites above still read the
+# original messages, including possible allergies, language questions and quoted statements.
+_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給', '译设许确员务厅厨师么读猫药尘宠见当节给')
+_UNCERTAIN = re.compile(
+    r'假如|假设|如果|倘若|要是|当有人|可能|也许|是否|是不是|会不会|不确定|[怀懷]疑|例如|比如|举例|示例'
+    r'|\b(?:if|unless|whether|suppos(?:e|ing)|imagine|assuming|hypothetical(?:ly)?|maybe|might|possibly|'
+    r'could be|may be|not sure|i (?:think|suspect|wonder)|do you think|for example|for instance|i read that|am i|are we|do i have)\b')
+_LANGUAGE = re.compile(
+    r'翻译|译成|怎么说|如何说|怎么读|例句|造句|引用'
+    r'|\b(?:translat\w*|rephrase|paraphrase|pronounce|phrase|example|how (?:do|would|can) (?:i|you) say)\b')
+_STAFF = re.compile(r'(?:给|让|讓|告[诉訴]|跟|向|在|和)(?:这家|那家|餐馆)?(?:店员|服务员|餐厅|后厨|厨师)'
+                    r'|\b(?:for|to|tell|show|at|so) (?:the |a |my |our )?(?:waiters?|waitress(?:es)?|staff|servers?|chefs?|kitchen|restaurant)\b')
+_PERSONAL = re.compile(
+    r'(?:我|他|她|孩子|朋友|同伴|对)[^，,。？！]{0,24}过敏'
+    r"|\b(?:\w+ (?:am|are|is)|\w+['’](?:m|s|re)) (?:\w+ ){0,2}allergic\b"
+    r"|\b(?:my|our|his|her|their|\w+ (?:has|have)|worried (?:about|over)) (?:[\w-]+ ){0,5}(?:allerg(?:y|ies|ic reaction)|coeliac|celiac)\b")
+_LABEL = re.compile(rf'^(?:{_FOODS} *(?:allerg(?:y|ies)|过敏)|allergic to |过敏的是|食物过敏|过敏[。.!！]?$)')
+_DOUBT = re.compile(r'什么是|是什么|什么意思|过敏吗|过敏是怎么|过敏有什么症状|常见吗|^(?:am|are|is|do|does) (?!there |this |it )[^,?]{0,32}allerg'
+                    r'|\b(?:how common|meaning|mean)\b')
+_EXTRA_NON_FOOD = re.compile(r'\b(?:seasonal|bees?|wasps?|grass|mou?ld)\b|季节性|蜂蜇|霉菌')
+_ALSO_FOOD = re.compile(rf'(?:\band |和|、|^ to ){_FOOD}')
+_EXCEPTION = re.compile(r'除了|\bexcept\b')
+_LIST_PART = re.compile(rf'(?:(?:and|or) |(?:我|他|她)?对)?{_FOODS}[。.!！]?')
+_NEXT = re.compile(r'([，,]|\b(?:but|however)\b|但是?|不过(?!敏))')
+
+
+def _uncertain(before):
+    match = _UNCERTAIN.search(before)
+    if not match:
+        return False
+    # "Can I eat here if I am allergic ...?" states a constraint while asking about the meal.
+    return not (match[0] == 'if' and _EATING.search(before[:match.start()])
+                and re.match(r"\s+(?:i am|i have|i['’]m|we are|we have|my |our )", before[match.end():]))
+
+
+def _declaration(part):
+    if _DOUBT.search(part) or (part.endswith(('?', '？')) and _STATED.fullmatch(part[:-1].strip())):
+        return False
+    nonfood = _NON_FOOD.search(part) or _EXTRA_NON_FOOD.search(part) or _ALLERGY_THING.search(part)
+    if nonfood and not (_FIND.search(part[:nonfood.start()]) or _ALSO_FOOD.search(part[nonfood.end():])):
+        return False
+    return _PERSONAL.search(part) or _LABEL.search(part) or _TAKEN_BACK.search(part)
+
+
+def _continuation(part):
+    """A list continuation or correction can name food without repeating the allergy word."""
+    return not _ASKING.search(part) and (_LIST_PART.fullmatch(part) or _TAKEN_BACK.search(part)
+                                         or _NEGATING.search(part) or _clears(part) or _EXCEPTION.search(part))
+
+
+def _unquoted(text):
+    """A quoted example, including all its inner clauses, is separate from the traveler's own words."""
+    if not re.search(r"""(?<!\w)['‘]|["“「『]""", text):
+        return text
+    from .lio_flow_intake import _quoted_data_spans
+    parts, start = [], 0
+    for left, right in _quoted_data_spans(text):
+        quoted = text[left:right]
+        if not _TRIGGER.search(quoted):
+            continue
+        prefix = text[start:left]
+        parts.append(prefix)
+        # Resolve the addressee locally. Punctuation inside the quotation can precede "for the waiter".
+        lead = re.split(r'[.!?。！？;；\n]', prefix)[-1]
+        tail = re.split(r'[.!?。！？;；\n]', text[right:right + 96], maxsplit=1)[0].strip()
+        recipient = _STAFF.search(lead) or _STAFF.match(tail)
+        if not recipient and re.match(r'(?:so |into |in |翻译|译成)', tail):
+            recipient = _STAFF.search(tail)
+        if recipient and _PERSONAL.search(quoted):
+            parts.append(re.sub(r'[.!?。！？;；\n]', ' ', quoted))
+        else:
+            parts.append('。')
+        start = right
+    return ''.join((*parts, text[start:]))
+
+
+def _for_offer(text):
+    """Apply the same scope to additions and retractions, now and in history. Retain the original
+    separators for lists and negations. A contrast can start a separate assertion after a language task."""
+    text = text.translate(_SIMPLE).translate(_FOR_OFFER).casefold()
+    # A line break after a task's colon still introduces the object of the task.
+    text = re.sub(r'[:：][ \t]*\n+', ': ', text)
+    for raw in _SENTENCES.findall(_unquoted(text)):
+        for_staff = _STAFF.search(raw) and _PERSONAL.search(raw)
+        parts = _NEXT.split(raw)
+        skip = False
+        for index in range(0, len(parts), 2):
+            part = parts[index].strip()
+            trigger = _TRIGGER.search(part)
+            if index and parts[index - 1] not in (',', '，'):
+                skip = False
+            if _uncertain(part[:trigger.start()] if trigger else part) or (not for_staff and _LANGUAGE.search(part)):
+                skip = True
+            if skip or (trigger and not _declaration(part)):
+                parts[index] = ''
+            elif not trigger and _FIND.search(part) and not _continuation(part):
+                parts[index] = ''
+        yield ''.join(parts)
+
+
 def offer(request, state):
     """The offer for this turn, or None. Made when this message brings up an allergy (and does not only take one back), and
     either it is the first time in this stretch or it adds a food to what was said before: not on a repeat, not on a take-back,
     not on a removal."""
-    _, said_now = read([request.text])
+    current = list(_for_offer(request.text))
+    _, said_now = read(current)
     if not said_now:
         return None
-    before = [turn.text for turn in state.history if turn.role == 'traveler']
+    before = [part for turn in state.history if turn.role == 'traveler' for part in _for_offer(turn.text)]
     prior, prior_mentioned = read(before)
-    now, _ = read(before + [request.text])
+    now, _ = read(before + current)
     if prior_mentioned and not (now - prior):
         return None
     return OfferShow('allergy_offer', tuple(key for key in KEYS if key in now))
