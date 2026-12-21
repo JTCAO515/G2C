@@ -26,13 +26,15 @@ MAX_RESPONSE = 64 * 1024
 CLIENT_TIMEOUT = 0.3   # seconds, for each of connect, send and read on the local socket
 
 
-def lookup(items, *, path=SOCKET):
+def lookup(items, *, path=SOCKET, enqueue=False):
     """One advice (str) or None per `(record, language, name)`. Any failure to ask is all None: the template."""
     nothing = [None] * len(items)
     if not items or len(items) > MAX_ITEMS:
         return nothing
     try:
-        raw = json.dumps([list(item) for item in items], ensure_ascii=False, separators=(',', ':')).encode()
+        cards = [[record, language, None] for record, language, _ in items]
+        payload = {'enqueue': cards} if enqueue else cards
+        raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode()
         if len(raw) > MAX_BODY:
             return nothing
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
@@ -56,6 +58,7 @@ def lookup(items, *, path=SOCKET):
 
 def register_reminder_advice(app, *, source=lookup):
     app.state.reminder_advice = source
+    app.state.reminder_advice_enqueue = lambda items: source(items, enqueue=True)
 
 
 def answer(incoming, service):
@@ -70,13 +73,20 @@ def answer(incoming, service):
         value = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate reminder field'))
     except (ValueError, RecursionError):
         return None
+    enqueue = type(value) is dict and set(value) == {'enqueue'}
+    if enqueue:
+        value = value['enqueue']
     if type(value) is not list or not 0 < len(value) <= MAX_ITEMS:
         return None
     for item in value:
         if (type(item) is not list or len(item) != 3 or type(item[0]) is not dict or type(item[1]) is not str
                 or not (item[2] is None or type(item[2]) is str)):
             return None
-    encoded = json.dumps(service.lookup([tuple(item) for item in value]), ensure_ascii=False,
+    items = [tuple(item) for item in value]
+    if enqueue:
+        service.enqueue(items)
+        return json.dumps([None] * len(items)).encode()
+    encoded = json.dumps(service.lookup(items), ensure_ascii=False,
                          separators=(',', ':')).encode()
     return encoded if len(encoded) <= MAX_RESPONSE else None
 
