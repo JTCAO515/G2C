@@ -70,6 +70,10 @@
       "plist": "G2CPlaceDrawersEnabled"
     },
     {
+      "setting": "G2C_ALLERGY_OFFER_ENABLED",
+      "plist": "G2CAllergyOfferEnabled"
+    },
+    {
       "setting": "G2C_RIDE_MAP_ENABLED",
       "plist": "G2CRideMapEnabled"
     },

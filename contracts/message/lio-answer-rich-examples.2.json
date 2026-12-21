@@ -294,6 +294,25 @@
           ]
         }
       }
+    },
+    {
+      "name": "show only: the allergy offer (#3326, keys of the App's nine foods, no words)",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "allergy_offer",
+              "items": [
+                "peanut",
+                "sesame"
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "invalid": [

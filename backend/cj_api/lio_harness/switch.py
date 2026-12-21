@@ -43,6 +43,7 @@ TRIP_EDIT = 'CJ_LIO_HARNESS_TRIP_EDIT'
 # #3326: a reply about eating also carries an `ask` card with the fixed sentence that tells restaurant staff about the
 # allergy. Only '0' or '1'; off, no card is added.
 ALLERGY_CARD = 'CJ_LIO_HARNESS_ALLERGY_CARD'
+ALLERGY_OFFER = 'CJ_LIO_HARNESS_ALLERGY_OFFER'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -75,6 +76,10 @@ def local_help_card_enabled(*, environ=None):
 
 def allergy_card_enabled(*, environ=None):
     return _on(ALLERGY_CARD, environ)
+
+
+def allergy_offer_enabled(*, environ=None):
+    return _on(ALLERGY_OFFER, environ)
 
 
 def safety_profile_enabled(*, environ=None):

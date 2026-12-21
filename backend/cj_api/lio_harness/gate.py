@@ -120,27 +120,26 @@ def safe_text(text, request, gate):
     return supplement_lines(strip_unsafe(text, request, gate), request, gate)
 
 
-def strip_unsafe(text, request, gate):
-    """safe_text's first rewrite alone: with a food allergy in the conversation, tasting advice taken out and the fixed
-    reminder put in its place. The turn applies it to every draft before verification and the conservative tiers see it
-    (M4M5, #2687 c13): a trimmed tier built from the draft never keeps only the sentence this would take out."""
+def _allergy_rewrite(gate):
+    # Without the profile, the old safety_profile key suffices. With it, a mobility limit alone is not an allergy.
+    return 'safety_profile' in gate.keys and (gate.profile is None or gate.allergy)
+
+
+def strip_unsafe(text, request, gate, *, active_allergy=False):
+    """Take tasting advice out before verification and the conservative tiers, including when the conversation
+    names an allergy the profile misses."""
     from cj_message.lio_safety import strip_tasting
-    if 'safety_profile' not in gate.keys:
-        return text
-    # With the profile (M-3): old_allergy, an allergy constraint or an unread entry (Gate.allergy); halal or a mobility
-    # limit of the conversation alone is no reason to take a sentence out.
-    if gate.profile is not None and not gate.allergy:
+    if not active_allergy and not _allergy_rewrite(gate):
         return text
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
 
-def strip_vouching(text, request, gate):
-    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, a draft's sentences that vouch for a dish taken out, on the turns strip_unsafe
-    acts on (lio_safety.strip_guarantees). Off, or without a food allergy to hold to, the draft as it is."""
+def strip_vouching(text, request, gate, *, active_allergy=False):
+    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, remove guarantees for food allergies in the profile or conversation."""
     from cj_message.lio_safety import no_guarantee_enabled, strip_guarantees
-    if not no_guarantee_enabled() or 'safety_profile' not in gate.keys:
+    if not no_guarantee_enabled():
         return text
-    if (gate.profile is not None and not gate.allergy) or not getattr(gate, 'food_allergy', True):
+    if not active_allergy and not (_allergy_rewrite(gate) and getattr(gate, 'food_allergy', True)):
         return text
     return strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
 

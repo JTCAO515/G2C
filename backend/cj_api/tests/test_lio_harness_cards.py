@@ -260,7 +260,10 @@ class WireTest(unittest.TestCase):
             # (the limit stays 4, no other card travels with it; test_lio_harness_local_help checks that, and that its
             # longest card is written and read back whole), so it is never one of five cards. The other four are
             # compared exactly as before.
-            if kind.key == 'local_help':
+            # #3326 (stop 6, coordinator 12-18): `allergy_offer` is left out for the same kind of reason. Its list holds only the
+            # App's nine keys (any other word fails `card:not_allowed:items`), and `lio_allergy_offer.offer` is dropped from a
+            # reply that already has four cards, so it is never the fifth. The other four are compared exactly as before.
+            if kind.key in ('local_help', 'allergy_offer'):
                 continue
             values = {}
             for field in kind.fields:
@@ -278,7 +281,7 @@ class WireTest(unittest.TestCase):
         value = cards.effect(longest)
         self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
         shown = cards.wire(value)
-        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key != 'local_help'])
+        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key not in ('local_help', 'allergy_offer')])
         self.assertNotIn('original', shown['cards'][0])
         short = cards.wire(cards.effect((ShowCard('ask', '您好', 'g', '好' * 200),)))
         self.assertEqual(short['cards'][0]['original'], '好' * 200)  # kept while it fits

@@ -17,11 +17,15 @@ enum LioCatalogCard: Equatable, Sendable {
     /// plain text, one sentence a line (the server checked both lists). The only action is calling one of `numbers`,
     /// and only in a build with `G2CLocalHelpDialEnabled` on.
     case localHelp(channels: [String], numbers: [String])
+    /// Offer to make an allergy card for restaurant staff: up to nine allergen keys and no words. The traveller picks
+    /// from the closed list and confirms; only keys the app knows are kept (`LioAllergyOffer.swift`).
+    case allergyOffer(items: [LioFoodAllergen])
 
     /// The catalogue's kinds, in the wire's own words.
     enum Kind: String, CaseIterable, Sendable {
         case ask, driver, source, steps
         case localHelp = "local_help"
+        case allergyOffer = "allergy_offer"
 
         /// The fields the catalogue has for this kind, `kind` included.
         var fields: Set<String> {
@@ -31,6 +35,7 @@ enum LioCatalogCard: Equatable, Sendable {
             case .source: ["kind", "title", "url", "observed_at", "publisher", "published_on"]
             case .steps: ["kind", "steps", "destination_zh"]
             case .localHelp: ["kind", "channels", "numbers"]
+            case .allergyOffer: ["kind", "items"]
             }
         }
     }
@@ -42,14 +47,17 @@ enum LioCatalogCard: Equatable, Sendable {
         case .source: .source
         case .steps: .steps
         case .localHelp: .localHelp
+        case .allergyOffer: .allergyOffer
         }
     }
 
-    /// The cards a list holds, in order: unreadable ones and a second card of one kind left out.
-    static func cards(_ list: [Any]) -> [LioCatalogCard] {
+    /// The cards a list holds, in order: unreadable ones and a second card of one kind left out. An allergy offer is
+    /// left out too while its switch is off, as if the app did not know the kind.
+    static func cards(_ list: [Any], allergyOffer: Bool = LioAllergyOfferFeature.enabledInBuild) -> [LioCatalogCard] {
         var seen = Set<Kind>()
         return list.compactMap { item in
-            guard let object = item as? [String: Any], let card = LioCatalogCard(object), seen.insert(card.kind).inserted
+            guard let object = item as? [String: Any], let card = LioCatalogCard(object),
+                  allergyOffer || card.kind != .allergyOffer, seen.insert(card.kind).inserted
             else { return nil }
             return card
         }
@@ -99,6 +107,11 @@ enum LioCatalogCard: Equatable, Sendable {
             }
             guard let channels = lines("channels", 1...9), let numbers = lines("numbers", 1...8) else { return nil }
             self = .localHelp(channels: channels, numbers: numbers)
+        case .allergyOffer:
+            // 0–9 keys, every one text. A key the app does not know is dropped; the rest keep the list's order.
+            guard let raw = object["items"] as? [Any], raw.count <= LioFoodAllergen.allCases.count,
+                  raw.allSatisfy({ $0 is String }) else { return nil }
+            self = .allergyOffer(items: LioFoodAllergen.offered(keys: raw))
         }
     }
 
@@ -133,7 +146,7 @@ enum LioCatalogCard: Equatable, Sendable {
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)
-        case .source, .steps, .localHelp: nil
+        case .source, .steps, .localHelp, .allergyOffer: nil
         }
     }
 
@@ -268,6 +281,7 @@ struct LioCatalogCardView: View {
     /// The day the card is read on; a test or snapshot fixes it, the app leaves it at now.
     var now: Date = .now
     @State private var showsFull = false
+    @State private var showsAllergy = false
 
     var body: some View {
         content
@@ -280,6 +294,11 @@ struct LioCatalogCardView: View {
                 if let face = card.faceContent {
                     LioShowCardSheet(language: language, content: face, title: faceTitle,
                                      identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
+                }
+            }
+            .sheet(isPresented: $showsAllergy) {
+                if case let .allergyOffer(items) = card {
+                    NavigationStack { LioAllergyOfferSheet(language: language, offered: items) }
                 }
             }
     }
@@ -386,6 +405,21 @@ struct LioCatalogCardView: View {
                     .tint(LioTheme.vermilion)
                     .accessibilityIdentifier("lio.catalog-card.local_help.call.\(call.number)")
                 }
+            }
+        case .allergyOffer:
+            // The title and the button are the app's own words; the card carries only the keys.
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                Text(LioAllergyOfferCopy.title(language)).font(.headline).foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("lio.catalog-card.allergy_offer.title")
+                Button { showsAllergy = true } label: {
+                    Text(LioAllergyOfferCopy.button(language)).font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(LioTheme.vermilion)
+                .accessibilityIdentifier("lio.catalog-card.allergy_offer.open")
             }
         case let .steps(steps, destination):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {

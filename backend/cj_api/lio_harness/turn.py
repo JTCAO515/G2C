@@ -111,17 +111,21 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
+    # A repeated or unlisted allergy still matters even when the host will show no card.
+    from cj_message.lio_safety import no_guarantee_enabled
+    from ..lio_allergy_offer import active_allergy
+    protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
-        stripped = strip_unsafe(draft.text, request, gate)
+        stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
             trace['tasting_stripped'] = True
             draft = replace(draft, text=stripped)
-        unvouched = strip_vouching(draft.text, request, gate)
+        unvouched = strip_vouching(draft.text, request, gate, active_allergy=protect)
         if unvouched != draft.text:
             trace['guarantee_stripped'] = True
             draft = replace(draft, text=unvouched)
@@ -184,6 +188,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         text = keep_vouching_reminder(text, request)
     reply = replace(reply, text=text)
     reply = _with_allergy_card(reply, request, state, ports, gate, lead, trace)
+    offer = _allergy_offer(request, state, ports, gate, lead)
+    reply = _with_allergy_offer(reply, offer, trace)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
 
 
@@ -191,9 +197,11 @@ def _with_allergy_card(reply, request, state, ports, gate, lead, trace):
     """#3326: the fixed show-the-staff card, after everything else is settled. Not on a turn that leads with reviewed
     safety lines or is turned down, and not beside another ask card."""
     from .cards import MAX_CARDS
-    from .switch import allergy_card_enabled
+    from .switch import allergy_card_enabled, allergy_offer_enabled
     if not allergy_card_enabled() or not ports.shows_cards or lead or gate.risk is not None or gate.notice:
         return reply
+    if allergy_offer_enabled():
+        return reply  # the traveler makes the card (旅客确认式): the offer wins, never both
     # The staff card beside a body text that still vouches for a dish says two things at once: the card is made only while
     # the warning sentences that take such vouching out are on too (#3326 review P2-2).
     from cj_message.lio_safety import no_guarantee_enabled
@@ -206,4 +214,28 @@ def _with_allergy_card(reply, request, state, ports, gate, lead, trace):
     if card is None:
         return reply
     trace['allergy_card'] = True
+    return replace(reply, cards=(*reply.cards, card))
+
+
+def _allergy_offer(request, state, ports, gate, lead):
+    """#3326: decide from traveler input alone, without changing the route or the safety profile."""
+    from .switch import allergy_offer_enabled
+    if not allergy_offer_enabled() or not ports.shows_cards or lead or gate.risk is not None or gate.notice:
+        return None
+    from cj_message.lio_safety import no_guarantee_enabled
+    if not no_guarantee_enabled():
+        return None
+    from ..lio_allergy_offer import offer
+    return offer(request, state)
+
+
+def _with_allergy_offer(reply, card, trace):
+    """Attach last, never on a provider refusal (including a retry) or beside an ask card."""
+    from .cards import MAX_CARDS
+    if card is None or any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
+                           for call in trace.get('calls', ())):
+        return reply
+    if len(reply.cards) >= MAX_CARDS or any(existing.kind in ('allergy_offer', 'ask') for existing in reply.cards):
+        return reply
+    trace['allergy_offer'] = True
     return replace(reply, cards=(*reply.cards, card))

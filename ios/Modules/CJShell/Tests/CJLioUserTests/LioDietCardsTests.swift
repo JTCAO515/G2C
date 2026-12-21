@@ -299,6 +299,7 @@ import Testing
     /// or a log.
     private static let allowed: Set<String> = [
         "Modules/CJShell/Sources/CJLioUser/LioAccountFolders.swift",
+        "Modules/CJShell/Sources/CJLioUser/LioAllergyOffer.swift",
         "Modules/CJShell/Sources/CJLioUser/LioDietaryNeed.swift",
         "Modules/CJShell/Sources/CJLioUser/LioMenuOrder.swift",
         "Modules/CJShell/Sources/CJLioUser/LioMenuOrderView.swift",

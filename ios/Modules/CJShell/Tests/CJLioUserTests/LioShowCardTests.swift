@@ -19,6 +19,8 @@ struct LioShowCardTests {
         for kind in LioShowCardKind.allCases {
             #expect(!kind.title(.english).isEmpty && !kind.title(.chinese).isEmpty)
             let content = kind.content(LioShowCardInput())
+            // Only an allergy card with nothing chosen has no face (see the guard test below).
+            guard kind.canShow(LioShowCardInput()) else { continue }
             #expect(!content.mainZH.isEmpty && !content.english.isEmpty)
             #expect(kind.identifier.hasPrefix("lio.show-card."))
         }
@@ -27,7 +29,7 @@ struct LioShowCardTests {
 
     @Test func noCardLeaksAPlaceholderOrAnEmptyLineWhenDetailsAreMissing() {
         for kind in LioShowCardKind.allCases {
-            for input in [LioShowCardInput(), filledInput()] {
+            for input in [LioShowCardInput(), filledInput()] where kind.canShow(input) {
                 let content = kind.content(input)
                 let lines = [content.leadZH, content.mainZH, content.noteZH, content.noteEN].compactMap { $0 }
                     + content.detailsZH + content.english
@@ -98,9 +100,10 @@ struct LioShowCardTests {
         var input = LioShowCardInput()
         input.foodAllergies = [.peanut, .shellfish]
         let allergy = LioShowCardKind.foodAllergy.content(input)
-        #expect(allergy.detailsZH == ["花生", "虾蟹贝类"])
-        #expect(allergy.english.contains("Peanuts") && allergy.english.contains("Shellfish"))
-        #expect(allergy.mainZH.contains("过敏"))
+        // JT's sentence with the names in the list's order, joined by 、 in Chinese and, for two, by " and " in English (three or more: commas and ", and").
+        #expect(allergy.detailsZH.isEmpty)
+        #expect(allergy.mainZH == "我们这桌有人对花生、虾蟹贝类过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
+        #expect(allergy.english == ["Someone at our table is allergic to Peanuts and Shellfish. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."])
         let spice = LioShowCardKind.noChilli.content(LioShowCardInput())
         #expect(spice.mainZH == "请不要放辣椒，一点辣都不要。")
         var mild = LioShowCardInput()
@@ -111,7 +114,9 @@ struct LioShowCardTests {
     @Test func listsKeepTheOrderTheyAreDeclaredIn() {
         var input = LioShowCardInput()
         input.foodAllergies = [.sesame, .peanut]
-        #expect(LioShowCardKind.foodAllergy.content(input).detailsZH == ["花生", "芝麻"])
+        let card = LioShowCardKind.foodAllergy.content(input)
+        #expect(card.detailsZH.isEmpty)
+        #expect(card.mainZH == "我们这桌有人对花生、芝麻过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。")
     }
 
     @Test func bankCardsCarryTheAmountAndCurrency() {
@@ -176,10 +181,36 @@ struct LioShowCardTests {
         let none = LioShowCardInput()
         #expect(LioShowCardKind.symptoms.content(none).mainZH == "您好，我身体不太舒服。")
         #expect(LioShowCardKind.drugAllergy.content(none).mainZH == "我对某些药物过敏。")
-        #expect(LioShowCardKind.foodAllergy.content(none).mainZH == "我对某些食物过敏，请先跟我确认配料。")
         for kind in [LioShowCardKind.symptoms, .drugAllergy, .foodAllergy] {
             #expect(!kind.content(none).mainZH.hasSuffix("："), "\(kind) ends on a colon with nothing after it")
         }
+    }
+
+    /// The allergy card (JT 2026-12-18): with nothing chosen there is no card, and so no full-screen entry; the
+    /// words on a card are JT's sentence and the chosen names, nothing else. Every other card still has a face.
+    @Test func anAllergyCardWithNothingChosenHasNoFaceAndCannotBeShown() {
+        let none = LioShowCardInput()
+        let empty = LioShowCardKind.foodAllergy.content(none)
+        #expect(!empty.hasFace && empty.mainZH.isEmpty && empty.detailsZH.isEmpty && empty.english.isEmpty)
+        #expect(empty.leadZH == nil && empty.noteZH == nil && empty.noteEN == nil)
+        #expect(!LioShowCardKind.foodAllergy.canShow(none))
+        for kind in LioShowCardKind.allCases where kind != .foodAllergy {
+            #expect(kind.canShow(none), "\(kind)")
+        }
+        var input = LioShowCardInput()
+        input.foodAllergies = [.sesame, .peanut]
+        let card = LioShowCardKind.foodAllergy.content(input)
+        #expect(LioShowCardKind.foodAllergy.canShow(input))
+        #expect(card == LioAllergyStaffCard.content([.peanut, .sesame]))
+        #expect(card.detailsZH.isEmpty && card.noteZH == nil)
+    }
+
+    /// Guard for the tests above that skip a card with no face: exactly the allergy card has none with nothing
+    /// entered. If another card kind ever shows nothing for an empty input, this fails and the change goes to the
+    /// stop-point-6 review instead of being skipped quietly (总控 12-18).
+    @Test func onlyTheAllergyCardHasNoFaceForAnEmptyInput() {
+        let faceless = LioShowCardKind.allCases.filter { !$0.canShow(LioShowCardInput()) }
+        #expect(Set(faceless) == [.foodAllergy])
     }
 
     @Test func exchangeUsesTheSingularForOne() {

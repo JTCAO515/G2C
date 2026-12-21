@@ -73,17 +73,19 @@ struct LioShowCardBrightFace: View {
             if let note = content.noteZH {
                 Text(note).lioTypeface(.showCardPolite)
             }
-            if !content.detailsZH.contains("谢谢！") {
-                Text(verbatim: "谢谢！").lioTypeface(.showCardPolite)
+            if let closing = content.brightFaceClosing {
+                Text(verbatim: closing).lioTypeface(.showCardPolite)
             }
             Spacer(minLength: 0)
-            HStack(spacing: LioTheme.Spacing.xs) {
-                ZStack {
-                    LioSeal("", size: .small, accessibilityLabel: "")
-                    LioEyes(state: .wide, size: .inline, palette: .onVermilion)
+            if content.presentation != .allergy {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    ZStack {
+                        LioSeal("", size: .small, accessibilityLabel: "")
+                        LioEyes(state: .wide, size: .inline, palette: .onVermilion)
+                    }
+                    .accessibilityHidden(true)
+                    Text(verbatim: "Go2China").lioTypeface(.meta)
                 }
-                .accessibilityHidden(true)
-                Text(verbatim: "Go2China").lioTypeface(.meta)
             }
         }
         .padding(LioTheme.Spacing.lg)
