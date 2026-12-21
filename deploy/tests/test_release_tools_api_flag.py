@@ -69,6 +69,16 @@ def program():
     return SCRIPT.read_text().split("<<'PY'\n", 1)[1].split('\nPY\n', 1)[0]
 
 
+@pytest.mark.parametrize("entry", ["api", "verify"])
+def test_optimized_python_refuses_before_reading_arguments_or_state(entry, tmp_path):
+    code = program() if entry == "api" else (SCRIPT.parent / "s54-release-verify.py").read_text()
+    result = subprocess.run([sys.executable, "-I", "-B", "-O", "-"], input=code, cwd=tmp_path,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert result.stderr.strip() == "release checks require Python assertions"
+    assert not result.stdout and not list(tmp_path.iterdir())
+
+
 def constants():
     head = program().split('\nmode=sys.argv[1]', 1)[0]
     tree = ast.parse(head)

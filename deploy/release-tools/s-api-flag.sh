@@ -41,6 +41,9 @@ timeout 1800 "${SSH[@]}" "python3 - $MODE $*" <<'PY'
 import fcntl,hashlib,json,os,re,signal,stat,subprocess,sys,time
 from datetime import datetime,timezone
 from pathlib import Path
+if sys.flags.optimize:
+    raise SystemExit('release checks require Python assertions')
+
 R=Path('/srv/g2c-beta');A=R/'api.env';COMMON=R/'common.env';WORKER=R/'worker.env';NAME='g2c-beta-api-1'
 PROFILE='CJ_ME_PROFILE';MEMORY_UPDATES='CJ_ME_MEMORY_UPDATES';AVATAR='CJ_ME_AVATAR'
 KEYS=(PROFILE,MEMORY_UPDATES,AVATAR)
