@@ -138,6 +138,8 @@ test("policy 1.8 names each optional disclosure and keeps the existing limits in
     ["阅读或关闭更新提示不会改变你的选择", "dismissing an update notice does not change your choices"],
     ["更换头像不改资料更新时间", "Changing your avatar does not change the profile time"],
     ["还不会发给 AI 模型", "not sent to AI models"], ["清空聊天不会删除", "Clearing chat history does not delete"],
+    ["与 Lio 分享静音类别", "Share muted categories with Lio"],
+    ["重新开启 AI 处理不会自动恢复分享", "Turning AI processing back on does not restart sharing"],
     ["默认关闭", "off by default"], ["消息回执", "message receipt"],
     ["每次发送前", "before each submission"], ["提问编号", "question ID"],
     ["手动选点", "manually selected"], ["起点和终点坐标", "pickup and destination coordinates"],

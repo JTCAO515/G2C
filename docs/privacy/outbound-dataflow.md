@@ -21,6 +21,7 @@
 | 1 | 阿里云百炼 DashScope | 服务端 API | `dashscope.aliyuncs.com`（北京） | Lio 对话/规划/记忆抽取（开关 `CJ_MODEL_PROVIDER=deepseek` 打开时，流式档 STREAM@2 的回答改发第 1e 行 DeepSeek） | 原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py:325-345, 570-600`；`backend/cj_api/real_services.py:658` |
 | 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期、已记住的记忆（回答输入里的 `Stored memory data` 段；`CJ_LIO_MEMORY_GUARD=on` 时滤掉健康、宗教条目） | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`）；`backend/agent/cj_agent/worker.py`（`_memory_messages`） |
 | 1f | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `api.env` 与 `worker.env` 都写 `CJ_LIO_TRIP_REMINDER_TEXT=1` 和 `CJ_LIO_TRIP_REMINDER_MODEL=1`（默认关闭，A-7 #2851；JT 2026-12-15 批准提醒文字由模型改写、供应商 DeepSeek、下列字段）：旅客读行程提醒后，worker 在后台为放票、闭馆日、末班车、天气预警四类卡写一句收尾建议。api 不直接请求；本机通知不经模型 | 提醒类别、白名单里的事实字段（如参观日、放票时间、末班时刻、官方预警原文）、来源标题（官方来源没有名称时，标题就是它的公开网站域名，如 `www.dpm.org.cn`）、按钮名、语言。天气预警标题、事件名称或发布方检测到链接时不请求模型。行程项名只用于本地展示和校验，不进入模型、缓存键或账本编号。只有再次确认授权和行程未变后才提交生成请求。发给模型的 `item_name` 固定为 `null`。**不发** 对话、记忆、国籍、航班或车次号、完整网址、账号、行程号 | `backend/feasibility/cj_feasibility/reminder_text_writer.py`（`request`、`FACT_KEYS`）；`backend/cj_api/lio_reminder_text.py`（`model_request`、`DeepSeekAdvice`）；`deploy/hk/reminder_advice_relay.py` |
+| 1g | 百炼或 DeepSeek（随该次回答） | 香港服务端 API | 见 1、1e | 当前账号在本机单独选择分享静音类别且允许 AI 处理，相关功能开启 | 关闭的提醒类别，含默认关闭项，不含具体提醒正文 | `LioReminderBoard.swift`、`lio_muted_reminders.py`、`real_services.py`、`lio_harness_host.py` |
 | 1a | 同上 | 服务端 API | 同上 + `dashscope-result-bj.oss-cn-beijing.aliyuncs.com`（TTS 结果下载） | 翻译插件（文字/语音/图片/TTS） | 原文、媒体（语音、照片，已去 EXIF） | `backend/cj_api/translation.py:30, 47-49, 304-421` |
 | 1b | 同上 | 服务端 API | 同上 | 点餐（OCR + 解释） | 媒体（菜单照片）、OCR 文字 | `backend/cj_api/lio_menu.py:298-330` |
 | 1c | 同上 | 服务端 API | 同上 | 路书 | 无（公开地点名/营业时间/地铁站） | `backend/cj_api/lio_roadbook.py:255-258, 343-380` |
@@ -177,6 +178,12 @@
    - `backend/storage-registry.json`：**没有**对应条目。唯一相关的是 `external-processing`（`status: not_provisioned`，保留期 UNDECIDED），未列预算账本或 ToolEvidence 目录。
 6. 代码依据：`backend/agent/cj_agent/provider.py:172-180, 210-211, 325-345, 412-437, 535-600, 860-931`；`backend/cj_api/real_services.py:306-420, 658`。
 7. 开关/限制：`RealServices.from_environment` 要求 `CJ_M4_SYNTHETIC_ONLY=1`，否则抛错（`real_services.py:351`）；主体必须匹配 `m4-synthetic-[a-z0-9-]{1,80}` 且在 `invited.json` 中（`real_services.py:313-318, 352`）；截止日后只允许 Demo 主体（`real_services.py:323-336`）。香港部署 `deploy/hk/common.env.example:3`、`deploy/hk/secret_setup.py:73` 固定写入 `CJ_M4_SYNTHETIC_ONLY=1`。授权：M4.md 条目 4（对话/规划管线）、条目 18（路书 flash 档）、条目 19（点餐）。
+
+#### 1.1 补充 · 对话中的提醒偏好（1g）
+
+App 的「与 Lio 分享静音类别」默认关闭。开启后按当前账号在发消息前读取选择。仅在允许 AI 处理时用 `X-G2C-Muted-Reminder-Kinds` 把关闭类别发送到香港。关闭分享或 AI 处理后新消息不再附带，重开 AI 不恢复分享。此选择不授权模型生成提醒建议（1f）。
+
+香港 API 在 `CJ_LIO_MUTED_REMINDERS=1` 时仅接受合同内的类别，按 0074 随原消息回执保存至注销。重放沿用原值，清空聊天不删除回执。适用的回答模型会收到用于减少主动提醒的类别提示。详见 [消息契约](../../contracts/message/LIO-MUTED-REMINDERS-V1.md)。
 
 #### 1.2 翻译插件：文字翻译 / 语音识别 / 图片 OCR / 图片原位翻译 / 语音合成
 
