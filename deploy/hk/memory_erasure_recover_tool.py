@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S24, bf49cd6e9; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S26, 0633624a4; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -18,10 +18,11 @@ writes and no operator connection. registry_bytes and blocked are never written.
 
 Each operation is driven with a Coordinator whose current registry is that operation's OWN stored registry (pinned),
 so Store.audit compares equal bytes and writes nothing, and Coordinator.request rebuilds the original requests byte
-for byte. Before anything runs, the stored registry is compared with the image's (REGISTRY_DIFFERENCES below: the
+for byte. Before anything runs, the stored registry must equal the pinned S26 registry byte for byte.
+The S24 comparison tables below are historical (#3029 regression coverage only): the
 reviewed per-target, per-key difference; REGISTRY_ADDED_TARGETS, whole leaves the image's registry and inventory add;
 REGISTRY_OUTSIDE_KEYS, top-level keys outside the cleanup tree: nothing more and nothing less is accepted, and no
-target of the operation may differ but checkpoints/run).
+step target may differ beyond STEP_TARGET_KEYS on S24.
 
 Per target the step state decides (plan 2.5):
   confirmed                      nothing
@@ -43,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S24_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S26_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -78,9 +79,9 @@ RESULT_BUSY = 'MEMORY_ERASURE_RECOVER_BARRIER_BUSY'
 S20_REGISTRY_SHA256 = 'ba8f35b11628f0b493ca64626fbf992267afb37f7433b215445a8016606501f0'   # d3258b21 (and S19 d44d21f2)
 S21_REGISTRY_SHA256 = '899ad4a22258fd2132e3713dc797915eb5bba9dc866358fa9728e7e76e2854cc'   # 64d6a23a
 S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f00f0363'   # a9451bcd0 (S22; S23 4d5cebfe is the same text)
-S24_REGISTRY_SHA256 = '565e556b857f1e64dac214ea20e53bc2604d70607840afeaf48fd23f80a203c1'   # bf49cd6e9 (S24, the pinned image)
+S24_REGISTRY_SHA256 = '565e556b857f1e64dac214ea20e53bc2604d70607840afeaf48fd23f80a203c1'   # bf49cd6e9 (S24, historical)
 # THE REVIEWED EXPECTED DIFFERENCE (coordinator 1024, requirement 2; re-reviewed for S24 in #3304). Stored registry sha256 ->
-# {target: keys that differ from the PINNED IMAGE's registry (S24)}. Exactly these (target, key) pairs must differ and
+# {target: keys that differ from the historical S24 registry}. Exactly these (target, key) pairs must differ and
 # nothing else in the whole document; a stored registry equal to the image's (no difference) is accepted and flagged.
 # S21 -> S22: #2643 P-3 (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details
 # memory_given and context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
@@ -139,7 +140,7 @@ WHITELIST_SIZE = 5
 HEX64 = re.compile(r'[0-9a-f]{64}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
 # The only exception messages ever printed: fixed literals of the pinned cleanup code (a test finds each one, quoted, in
-# the pinned bf49cd6e9 sources). Any other message, a KeyError's key say, prints as the class name alone.
+# the pinned sources). Any other message, a KeyError's key say, prints as the class name alone.
 SAFE_MESSAGES = frozenset({
     'cleanup hook unavailable', 'cleanup request binding mismatch', 'cleanup protocol mismatch',
     'confirmed cleanup selection mismatch', 'original cleanup invocation required', 'original cleanup intent unavailable',
@@ -221,7 +222,19 @@ S24_SOURCES = {
     'backend/trace/cj_trace/recorder.py': 'a66d8b873e1e0bb9abf1ef886c4cdb3e3b3a6f04b872ef547bbc559d597c16f0',
     'backend/trace/cj_trace/redact.py': '6290a2e5c50a206044501b8532afb1573a0f7f22da591ddbe48ae229bacef9f3',
 }
-PINNED_SOURCES = S24_SOURCES
+# #3304: S26 source 0633624a444438387485f8bc482214d390e3ec50. No alternative image is accepted.
+S26_REGISTRY_SHA256 = '37a458aee3b1c5d9f74d86dbc75c3af1ae95a673e08840bb291f2409486d5678'
+S26_SOURCES = {
+    **S24_SOURCES,
+    'backend/cj_api/local_app.py': '581384c7553716c6d72b51ad8840202821bc4e5c68cba0024318eecb345e133b',
+    'backend/cleanup/cj_cleanup/coordinator.py': '0a14f6e62b4f9cb83289419a9b1402429c4995a7dbc85fea453c9808186eaf73',
+    'backend/cleanup/cj_cleanup/memory_inputs.py': '2e833c51bdac1a7f4a83e9cd8242118772dbb0312f52d14868b4ae493e874ff9',
+    'backend/cleanup/cj_cleanup/store.py': '6b32d6f2166d76e7173eccf805215cdeaa21ab464ce49191d75d435c6880b732',
+    'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py': '4874e389eb52a2590ebc00606b8b4e9a114e10664826b93b8839d499ef2b4284',
+    'backend/storage-registry.json': S26_REGISTRY_SHA256,
+    'deploy/hk/configuration.py': '9f1f64c1e01779476c063762ec9841d6c62e46e8c4868f86ebb39af60affa899',
+}
+PINNED_SOURCES = S26_SOURCES
 
 
 class Refused(Exception):
@@ -340,6 +353,10 @@ def registry_difference(stored, current, targets=None, info=None):
         raise Refused('registry_gaps')
     if stored_sha == current_sha:
         allowed, added, outside = {}, frozenset(), frozenset()
+    elif current_sha == S26_REGISTRY_SHA256:
+        # #3340 changed the memory-authoritative hook. Drain old operations before cutover.
+        # Never consult S24's exceptions, even for an incomplete operation target set.
+        raise Refused('registry_unreviewed')
     elif stored_sha in REGISTRY_DIFFERENCES:
         allowed, added = REGISTRY_DIFFERENCES[stored_sha], REGISTRY_ADDED_TARGETS[stored_sha]
         outside = REGISTRY_OUTSIDE_KEYS[stored_sha]
@@ -1112,6 +1129,13 @@ def verify_sources(root):
         raise Refused('image_sources_not_pinned')
 
 
+def pinned_registry(current):
+    # Check the actual assembled registry as well as the image file checked by verify_sources.
+    if sha256(current.raw).hexdigest() != PINNED_SOURCES['backend/storage-registry.json']:
+        raise Refused('image_registry_not_pinned')
+    return current
+
+
 def main():
     from tempfile import TemporaryDirectory
     g = globals()
@@ -1131,8 +1155,8 @@ def main():
                 try:
                     database = runtime.database()
                     cleanup = SupabaseCleanupRuntime(database, assembly_cleanup(database), scope_for)
-                    code, value = run(cleanup, cleanup.registry(), g.get('SELECTION'), g.get('ARGUMENTS'),
-                                      image=g.get('API_IMAGE'))
+                    code, value = run(cleanup, pinned_registry(cleanup.registry()), g.get('SELECTION'),
+                                      g.get('ARGUMENTS'), image=g.get('API_IMAGE'))
                 finally:
                     runtime.close()
         except Refused as refusal:

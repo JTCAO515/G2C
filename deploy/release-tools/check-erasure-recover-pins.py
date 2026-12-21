@@ -52,7 +52,7 @@ def check(tool, read):
     registry = read('backend/storage-registry.json')
     value = dict(result=MISMATCH if bad else OK, pinned=len(tool.PINNED_SOURCES), mismatched=bad,
                  registry_sha16=None if registry is None else sha256(registry).hexdigest()[:16],
-                 pinned_registry_sha16=tool.S24_REGISTRY_SHA256[:16])
+                 pinned_registry_sha16=tool.PINNED_SOURCES['backend/storage-registry.json'][:16])
     return (1 if bad else 0), value
 
 
