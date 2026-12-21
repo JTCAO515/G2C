@@ -271,6 +271,52 @@ class CalendarReadChecks(unittest.TestCase):
                 self.assertNotIn('triggers', response.json())
                 self.assertNotIn(trip_id, response.text)
 
+            # A cache miss before the release check must not authorize a paid call.
+            from tempfile import TemporaryDirectory
+            from unittest.mock import Mock
+            from cj_api.lio_reminder_text import AdviceCache, ReminderAdvice
+            from cj_usage.authorization_budget import AuthorizationBudget
+            from cj_usage.reminder_budget import ReminderBudget
+            with TemporaryDirectory() as folder:
+                ledger_clock = lambda: datetime(2026, 11, 26, 10, tzinfo=BEIJING)
+                auth = AuthorizationBudget(Path(folder) / 'journal', clock=ledger_clock)
+                cache = AdviceCache(Path(folder) / 'words.sqlite')
+                def generate(request, reserve):
+                    reserve()
+                    return 'fixture-1', dict(prompt_tokens=300, completion_tokens=20, total_tokens=320), json.dumps(
+                        {'advice': '请以官方为准。'})
+
+                model = Mock()
+                model.generate.side_effect = generate
+                worker = ReminderAdvice(cache, model, ReminderBudget(auth), api.known_names, now=clock)
+                def revoked_miss(items):
+                    result = worker.lookup(items)
+                    revoke_invitation()
+                    return result
+                client.app.state.reminder_advice_enqueue = worker.enqueue
+                client.app.state.reminder_advice = revoked_miss
+                try:
+                    withheld(read_words('zh'))
+                finally:
+                    invited.write_bytes(original)
+                self.assertFalse(worker.work_once())
+                model.generate.assert_not_called()
+                with auth.connect() as db:
+                    self.assertEqual(db.execute("SELECT count(*) FROM attempt").fetchone()[0], 0)
+                with cache._connect() as db:
+                    self.assertEqual(db.execute("SELECT count(*) FROM advice").fetchone()[0], 0)
+
+                client.app.state.reminder_advice = worker.lookup
+                self.assertEqual(read_words('zh').status_code, 200)
+                self.assertTrue(worker.work_once())
+                model.generate.assert_called_once()
+                with auth.connect() as db:
+                    self.assertEqual(db.execute("SELECT state FROM attempt").fetchall(), [('RECEIVED',)])
+                with cache._connect() as db:
+                    self.assertEqual(db.execute("SELECT count(*) FROM advice").fetchone()[0], 1)
+                queued = []
+                client.app.state.reminder_advice_enqueue = queued.extend
+
             for lang, good in [('zh', '请以官方为准。'), ('en', 'Check the official rules.')]:
                 with self.subTest(language=lang):
                     calls = []
@@ -332,6 +378,7 @@ class CalendarReadChecks(unittest.TestCase):
             client.app.state.reminder_advice = replace_during_lookup
             withheld(read_words('zh'))
             self.assertEqual(updates, [trip_id])
+            self.assertEqual(queued, [])
 
     def test_actual_signed_read_retains_three_days_legacy_and_owner_partition(self):
         legacy_id, trip_id, raw = self.saved()
