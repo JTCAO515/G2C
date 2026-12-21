@@ -1,5 +1,16 @@
 import SwiftUI
 
+private extension LioTheme {
+    enum MePostcardShadow {
+        static let printedStamp: CGFloat = 8
+        #if os(iOS)
+        static let invitationTile: CGFloat = 5
+        static let preview: CGFloat = 6
+        static let cityStamp: CGFloat = 3
+        #endif
+    }
+}
+
 /// A public label, generated once per draft. No account, credential, device or URL data.
 struct LioMeInvitationDraft: Equatable {
     let source = "SRC-" + UUID().uuidString.prefix(13).replacingOccurrences(of: "-", with: "")
@@ -46,7 +57,7 @@ struct LioMePostcard: View {
                 .frame(width: 1200, height: 660).clipped()
                 .overlay(alignment: .topTrailing) {
                     Image(decorative: stamp, scale: 1).resizable().frame(width: 264, height: 172)
-                        .rotationEffect(.degrees(-5)).shadow(radius: 8).padding(38)
+                        .rotationEffect(.degrees(-5)).shadow(radius: LioTheme.MePostcardShadow.printedStamp).padding(38)
                 }
                 .overlay {
                     LinearGradient(stops: [.init(color: .clear, location: 0.6), .init(color: paper, location: 1)],
@@ -141,7 +152,7 @@ struct LioMeInvitationTile: View {
                             .background(LioStampPaper(step: 5)).padding(6)
                     }
                     .padding(6).background(LioStampPaper(step: 8))
-                    .rotationEffect(.degrees(-6)).shadow(color: .black.opacity(0.18), radius: 5, y: 3)
+                    .rotationEffect(.degrees(-6)).shadow(color: .black.opacity(0.18), radius: LioTheme.MePostcardShadow.invitationTile, y: 3)
                     .accessibilityHidden(true)
             }
         }
@@ -208,8 +219,8 @@ private struct LioMeInvitationComposer: View {
                 }
                 if let preview {
                     Image(decorative: preview.image, scale: 1).resizable().scaledToFit()
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-                        .shadow(color: .black.opacity(0.16), radius: 6, y: 4)
+                        .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                        .shadow(color: .black.opacity(0.16), radius: LioTheme.MePostcardShadow.preview, y: 4)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(language.text("Greetings from \(city.name(language)). Scan to visit go2china.space.",
                                                          "来自\(city.name(language))的问候。扫码访问 go2china.space。"))
@@ -286,7 +297,7 @@ private struct LioMeInvitationComposer: View {
                     .resizable().scaledToFill()
                     .frame(width: width - 10, height: width * 1.24 - 10).clipped()
                     .padding(5).background(LioStampPaper(step: 9))
-                    .shadow(color: .black.opacity(0.14), radius: 3, y: 2)
+                    .shadow(color: .black.opacity(0.14), radius: LioTheme.MePostcardShadow.cityStamp, y: 2)
                     .overlay(alignment: .bottomTrailing) {
                         if selected {
                             Image(systemName: "checkmark.circle.fill").font(.title2)
@@ -294,7 +305,9 @@ private struct LioMeInvitationComposer: View {
                         }
                     }
                     .overlay {
-                        if selected { RoundedRectangle(cornerRadius: 9).stroke(teal, lineWidth: 2) }
+                        if selected {
+                            RoundedRectangle(cornerRadius: LioTheme.Radius.small).stroke(teal, lineWidth: 2)
+                        }
                     }
                 Text(stamp.name(language)).font(.footnote.weight(selected ? .bold : .regular))
                     .frame(width: width).fixedSize(horizontal: false, vertical: true)

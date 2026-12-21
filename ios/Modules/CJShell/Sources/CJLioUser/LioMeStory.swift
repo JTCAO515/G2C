@@ -16,7 +16,7 @@ struct LioMeCanvas: View {
 
 extension View {
     func meGlassCard() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.hero, style: .continuous)
         return background(LioTheme.surface.opacity(0.56), in: shape)
             .overlay(shape.strokeBorder(LioGlassPalette.rimTop, lineWidth: 1))
     }
@@ -112,10 +112,10 @@ struct LioMeStory: View {
                 case .loading:
                     ProgressView()
                 case .failed:
-                    Text(language.text("Couldn’t load your memories.", "暂时无法读取记忆。"))
+                    Text(language.text("Couldn’t load your memories.", "暂时看不到你的记忆。"))
                         .accessibilityIdentifier("lio.me.understanding.failed")
                 case .loaded(_, false):
-                    Text(language.text("Only part of your memory list has loaded.", "只读取了部分记忆。"))
+                    Text(language.text("Only part of your memory list has loaded.", "这里只显示了部分记忆。"))
                 case .loaded(_, true):
                     if paragraphs.isEmpty {
                         Text(language.text("No personal memories to show yet.", "暂无可展示的本人记忆。"))
