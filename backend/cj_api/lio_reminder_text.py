@@ -1,10 +1,11 @@
 """A-7 (#2851): the worker's side of the model-written closing advice on a trip reminder card.
 
 The api never calls a model. It asks `ReminderAdvice.lookup` (over the private socket, deploy/hk/reminder_advice_relay)
-for the advice already written for a card; a card with none is queued here, and one background thread asks DeepSeek,
+for the advice already written for a card. Only after the final authorization check can the API enqueue a miss.
+One background thread asks DeepSeek,
 once, and keeps the answer only when `reminder_text_writer.write` would show it. The next read of that card finds it.
 
-The worker's SQLite cache distinguishes local cards by a hash including the display name. Only the accepted advice
+The worker keys advice by the name-free model request. Only the accepted advice
 (sentences from `reminder_advice`'s closed list) or NULL is cached. No account, trip id or item name is stored.
 """
 from collections import OrderedDict
@@ -95,12 +96,12 @@ def card_key(record, language, name):
                       *(source['title'] for source in record['sources'])]
             if any(_looks_like_address(text) for text in fields):
                 return None
-        fixed = rt.template(record, language, name=name)
+        fixed = rt.template(record, language)
         if fixed is None:
             return None
         if record['kind'] in ('booking_release', 'closed_day') and writer._closing_split(fixed.body) is None:
             return None  # a one-sentence template has no closing advice to replace
-        local = json.dumps([PROMPT_VERSION, model_request(record, language, name)], ensure_ascii=False, sort_keys=True)
+        local = json.dumps([PROMPT_VERSION, model_request(record, language, name=None)], ensure_ascii=False, sort_keys=True)
     except (KeyError, TypeError, ValueError, IndexError, AttributeError):
         return None
     return hashlib.sha256(local.encode()).hexdigest()
@@ -218,29 +219,30 @@ class ReminderAdvice:
         self._stopped = False
 
     def lookup(self, items):
-        """One advice or None per `(record, language, name)`. Never waits for a model: a card not yet asked about is
-        queued and answered None."""
+        """Read the cache without dispatching or reserving a call."""
         answers = []
         for record, language, name in items:
             key = card_key(record, language, name)
-            if key is None:
-                answers.append(None)
-                continue
-            known, advice = self._cache.get(key)
-            answers.append(advice)
-            if not known:
-                with self._lock:
-                    if key not in self._queue and len(self._queue) < MAX_QUEUE:
-                        self._queue[key] = (record, language, name)
-                        self._wake.notify()
+            answers.append(None if key is None else self._cache.get(key)[1])
         return answers
+
+    def enqueue(self, items):
+        """The API has released this snapshot. Do not keep the display name."""
+        for record, language, name in items:
+            key = card_key(record, language, name)
+            if key is None or self._cache.get(key)[0]:
+                continue
+            with self._lock:
+                if key not in self._queue and len(self._queue) < MAX_QUEUE:
+                    self._queue[key] = (record, language)
+                    self._wake.notify()
 
     def work_once(self):
         """Write the advice of one queued card. False when there was nothing to do."""
         with self._lock:
             if not self._queue or self._clock() < self._paused_until:
                 return False
-            key, (record, language, name) = self._queue.popitem(last=False)
+            key, (record, language) = self._queue.popitem(last=False)
         if self._cache.get(key)[0]:
             return True
         outcome = {}
@@ -253,7 +255,7 @@ class ReminderAdvice:
                 attempt = self._budget.begin(key)
 
             try:
-                # The display name can contain arbitrary traveler text. Keep it local to the card and its cache key.
+                # The display name can contain arbitrary traveler text. The API applies it only at display time.
                 supplier, usage, text = self._model.generate(model_request(record, language, name=None), reserve)
                 self._budget.finish(attempt, supplier, usage)
                 if text is None:
@@ -264,7 +266,7 @@ class ReminderAdvice:
             outcome['text'] = text
             return text
 
-        worded = writer.write(complete, record, language, known_names=self._known_names(), name=name, now=self._now())
+        worded = writer.write(complete, record, language, known_names=self._known_names(), now=self._now())
         error = outcome.get('error')
         if isinstance(error, ReminderDuplicate):
             self._cache.put(key, None)  # asked earlier today and nothing was kept

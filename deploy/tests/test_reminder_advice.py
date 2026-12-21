@@ -70,10 +70,45 @@ def rows(budget):
 
 # --- the worker ---
 
+def test_same_facts_different_names_share_one_call_and_one_ledger_row(tmp_path, budget):
+    model = Model()
+    subject = service(tmp_path, budget, model)
+    record, language, name = item()
+    other = record, language, 'Different stop'
+    assert worker.card_key(*other) == worker.card_key(*item()) == worker.card_key(record, language, None)
+    assert subject.lookup([item(), other]) == [None, None]
+    assert not subject.work_once() and not rows(budget)
+    subject.enqueue([item(), other])
+    assert subject.work_once() and not subject.work_once()
+    assert subject.lookup([other, item()]) == [GOOD, GOOD]
+    subject.enqueue([other])
+    assert not subject.work_once()
+    assert len(model.requests) == len(rows(budget)) == 1
+    attempt, state, _ = rows(budget)[0]
+    assert state == 'RECEIVED'
+    assert attempt.endswith(':' + worker.card_key(record, language, None))
+    assert json.loads(model.requests[0]['messages'][0]['content'])['item_name'] is None
+
+
+def test_private_relay_cannot_enqueue_on_a_cache_read(tmp_path, budget):
+    model = Model()
+    subject = service(tmp_path, budget, model)
+    cards = [list(item())]
+    assert json.loads(relay.answer(framed(cards), subject)) == [None]
+    assert not subject.work_once() and not rows(budget)
+    for invalid in [{'enqueue': cards, 'extra': True}, {'enqueue': []}, {'enqueue': [['x']]}]:
+        assert relay.answer(framed(invalid), subject) is None
+    assert not subject.work_once() and not rows(budget)
+    assert json.loads(relay.answer(framed({'enqueue': cards}), subject)) == [None]
+    assert subject.work_once() and len(model.requests) == len(rows(budget)) == 1
+
+
 def test_a_miss_answers_nothing_and_the_next_read_finds_the_written_advice(tmp_path, budget):
     model = Model()
     subject = service(tmp_path, budget, model)
     assert subject.lookup([item()]) == [None] and not model.requests  # no model call inside a lookup
+    assert not subject.work_once()
+    subject.enqueue([item()])
     assert subject.work_once() is True and len(model.requests) == 1
     assert subject.lookup([item()]) == [GOOD]
     assert subject.work_once() is False and len(model.requests) == 1
@@ -83,7 +118,7 @@ def test_a_miss_answers_nothing_and_the_next_read_finds_the_written_advice(tmp_p
 def test_words_the_check_refuses_are_paid_for_once_and_never_kept(tmp_path, budget, advice):
     model = Model(advice)
     subject = service(tmp_path, budget, model)
-    subject.lookup([item()])
+    subject.enqueue([item()])
     subject.work_once()
     assert subject.lookup([item()]) == [None]
     assert subject.work_once() is False and len(model.requests) == 1
@@ -93,25 +128,29 @@ def test_words_the_check_refuses_are_paid_for_once_and_never_kept(tmp_path, budg
 def test_a_failed_call_stays_reserved_and_is_not_retried(tmp_path, budget, error):
     model = Model(error=error)
     subject = service(tmp_path, budget, model)
-    subject.lookup([item()])
+    subject.enqueue([item()])
     subject.work_once()
     assert [state for _, state, _ in rows(budget)] == ['INTENT']
-    assert subject.lookup([item()]) == [None] and subject.work_once() is False
+    assert subject.lookup([item()]) == [None]
+    subject.enqueue([item()])
+    assert subject.work_once() is False
 
 
-def card_named(n):
-    return (CARD['record'], CARD['language'], f'景点{chr(0x4e00 + n)}')
+def card_on_day(n):
+    # Distinct paid calls must differ in a fact the supplier sees, not just the local label.
+    record = CARD['record']
+    return (dict(record, facts=dict(record['facts'], visit_day=f'2026-12-{n + 1:02d}')), CARD['language'], CARD['name'])
 
 
 def test_a_supplier_that_keeps_failing_stops_the_calls(tmp_path, budget, capsys):
     model, ticks = Model(error=ValueError('unusable reply')), [0.0]
     subject = service(tmp_path, budget, model, clock=lambda: ticks[0])
-    subject.lookup([card_named(n) for n in range(8)])
+    subject.enqueue([card_on_day(n) for n in range(8)])
     while subject.work_once():
         pass
     assert len(model.requests) == worker.FAILURES_TO_PAUSE == len(rows(budget))
     assert 'ALERT reminder_advice_supplier_failing error_type=ValueError' in capsys.readouterr().err
-    subject.lookup([card_named(20)])
+    subject.enqueue([card_on_day(20)])
     ticks[0] = worker.FAILURE_PAUSE_SECONDS - 1
     assert subject.work_once() is False
     ticks[0] = worker.FAILURE_PAUSE_SECONDS + 1
@@ -123,7 +162,7 @@ def test_a_reply_that_arrives_resets_the_failure_count(tmp_path, budget):
     subject = service(tmp_path, budget, model)
     for n, error in enumerate([ValueError(), ValueError(), None, ValueError(), ValueError()]):
         model.error = error
-        subject.lookup([card_named(n)])
+        subject.enqueue([card_on_day(n)])
         assert subject.work_once() is True
     assert len(model.requests) == 5
 
@@ -132,11 +171,11 @@ def test_nothing_is_sent_when_the_ledger_refuses_and_the_worker_pauses(tmp_path,
     monkeypatch.setattr(reminder_budget, 'DAILY_CALLS', 0)
     model, ticks = Model(), [0.0]
     subject = service(tmp_path, budget, model, clock=lambda: ticks[0])
-    subject.lookup([item(), item(CARDS['weather-1-zh'])])
+    subject.enqueue([item(), item(CARDS['weather-1-zh'])])
     assert subject.work_once() is True and not model.requests and not rows(budget)
     assert subject.work_once() is False
     monkeypatch.setattr(reminder_budget, 'DAILY_CALLS', 5)
-    subject.lookup([item()])
+    subject.enqueue([item()])
     assert subject.work_once() is False  # still inside the pause
     ticks[0] = worker.PAUSE_SECONDS + 1
     assert subject.work_once() is True and len(model.requests) == 1
@@ -147,14 +186,16 @@ def test_a_settlement_that_fails_shows_nothing_and_pauses(tmp_path, budget, monk
         raise BudgetUnknown('receipt unavailable')
     monkeypatch.setattr(budget, 'finish', broken)
     subject = service(tmp_path, budget, Model())
-    subject.lookup([item()])
+    subject.enqueue([item()])
     subject.work_once()
-    assert subject.lookup([item()]) == [None] and subject.work_once() is False
+    assert subject.lookup([item()]) == [None]
+    subject.enqueue([item()])
+    assert subject.work_once() is False
 
 
 def test_the_cache_holds_the_advice_and_nothing_about_the_trip(tmp_path, budget):
     subject = service(tmp_path, budget, Model())
-    subject.lookup([item()])
+    subject.enqueue([item()])
     subject.work_once()
     stored = (tmp_path / 'advice.sqlite').read_bytes()
     for private in (CARD['name'], CARD['record']['subject']['trip_id'], CARD['record']['subject']['item_id'],
@@ -196,7 +237,8 @@ def test_the_key_changes_with_what_is_sent_and_not_with_the_trip():
     record, language, name = item()
     other_trip = dict(record, subject=dict(record['subject'], trip_id='trip-9', item_id='item-9'))
     assert worker.card_key(other_trip, language, name) == worker.card_key(record, language, name)
-    assert worker.card_key(record, language, '国家博物馆') != worker.card_key(record, language, name)
+    assert worker.card_key(record, language, '国家博物馆') == worker.card_key(record, language, name)
+    assert worker.card_key(*card_on_day(1)) != worker.card_key(record, language, name)
     assert worker.card_key(dict(record, kind='visa_stay'), language, name) is None
     assert worker.card_key({'kind': 'closed_day'}, language, name) is None
 
@@ -236,10 +278,11 @@ def test_worker_never_sends_the_item_name(tmp_path, budget, caplog, capsys, case
     model = worker.DeepSeekAdvice('secret', connection=lambda: connection)
     subject = service(tmp_path, budget, model)
     assert subject.lookup([(record, language, name)]) == [None]
+    subject.enqueue([(record, language, name)])
     assert subject.work_once()
 
     # Capture the downstream HTTP request, including the system message. The local cache
-    # still distinguishes names, and the template still shows the original stop.
+    # ignores names, and the template still shows the original stop.
     body = connection.sent[2]
     payload = json.loads(body['messages'][1]['content'])
     assert payload['item_name'] is None
@@ -403,6 +446,21 @@ def test_the_relay_refuses_other_shapes(value):
 
 def test_no_socket_means_template(tmp_path):
     assert relay.lookup([item()], path=tmp_path / 'nobody.sock') == [None]
+
+
+def test_released_misses_over_a_real_socket(tmp_path, budget):
+    model = Model()
+    subject = service(tmp_path, budget, model)
+    with tempfile.TemporaryDirectory(prefix='ra') as folder:
+        path = Path(folder) / 's.sock'
+        with relay.advice_socket(subject, path=path):
+            app = SimpleNamespace(state=SimpleNamespace())
+            relay.register_reminder_advice(app, source=lambda cards, **kw: relay.lookup(cards, path=path, **kw))
+            assert app.state.reminder_advice([item()]) == [None]
+            assert not subject.work_once() and not rows(budget)
+            app.state.reminder_advice_enqueue([item()])
+            assert subject.work_once() and len(model.requests) == len(rows(budget)) == 1
+            assert app.state.reminder_advice([item()]) == [GOOD]
 
 
 def test_over_a_real_socket():
@@ -577,6 +635,7 @@ def test_weather_links_are_never_queued_or_charged(tmp_path, budget, field, link
     model = Model()
     subject = service(tmp_path, budget, model)
     assert subject.lookup([(record, language, name)]) == [None]
+    subject.enqueue([(record, language, name)])
     assert not subject.work_once()
     assert not model.requests and not rows(budget)
 
@@ -606,6 +665,7 @@ def test_weather_text_that_looks_like_an_address_is_never_queued_or_charged(tmp_
     model = Model()
     subject = service(tmp_path, budget, model)
     assert subject.lookup([(record, language, name)]) == [None]
+    subject.enqueue([(record, language, name)])
     assert not subject.work_once()
     assert not model.requests and not rows(budget)
 
@@ -649,7 +709,9 @@ def test_incomplete_or_inconsistent_model_receipts_are_not_cached_as_success(tmp
     choice = dict(reply['choices'][0], message=dict(content=json.dumps({'advice': GOOD})))
     conn = Connection(reply=dict(reply, choices=[choice]))
     subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
-    assert subject.lookup([item()]) == [None] and subject.work_once()
+    assert subject.lookup([item()]) == [None]
+    subject.enqueue([item()])
+    assert subject.work_once()
     assert subject.lookup([item()]) == [None]
     assert not subject.work_once()
     row, = rows(budget)
@@ -683,7 +745,7 @@ def test_unfinished_generations_are_metered_and_pause_the_supplier(tmp_path, bud
     conn = Connection()
     subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
     count = worker.FAILURES_TO_PAUSE
-    subject.lookup([card_named(i) for i in range(count + 1)])
+    subject.enqueue([card_on_day(i) for i in range(count + 1)])
     for i in range(count):
         conn.reply = dict(REPLY, id=f'cut-{i}', choices=[dict(REPLY['choices'][0], finish_reason='length')])
         assert subject.work_once()
