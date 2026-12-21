@@ -97,9 +97,13 @@ public enum LioAnswerFeedbackOutcome: Equatable, Sendable { case sent, notSent, 
 
 /// A decision covers one tap and its exact payload. Reopening the prompt requires another choice.
 @MainActor final class LioFeedbackChoice {
+    let original: String?
     private var send: (() -> Void)?
 
-    init(_ send: @escaping () -> Void) { self.send = send }
+    init(original: String? = nil, _ send: @escaping () -> Void) {
+        self.original = original
+        self.send = send
+    }
 
     func decide(agree: Bool) {
         let action = send
@@ -108,9 +112,33 @@ public enum LioAnswerFeedbackOutcome: Equatable, Sendable { case sent, notSent, 
     }
 }
 
+/// A local, single-use choice for one saved action. No credentials or transcript are carried by the view.
+@MainActor public final class LioPendingFeedback: Identifiable {
+    public let id: String
+    public let messageID: String
+    public let text: String
+    private var retry: (@MainActor () async -> LioAnswerFeedbackOutcome)?
+
+    public init(actionID: String, messageID: String, text: String,
+                retry: @escaping @MainActor () async -> LioAnswerFeedbackOutcome) {
+        id = actionID
+        self.messageID = messageID
+        self.text = text
+        self.retry = retry
+    }
+
+    func confirm() async -> LioAnswerFeedbackOutcome {
+        guard let retry else { return .notSent }
+        self.retry = nil
+        return await retry()
+    }
+}
+
 /// What sends answer feedback for Lio. The host keeps one for the signed-in session and handles one call at a time.
 /// Each call names only the answer's message; Lio never passes chat text, place or device details.
 @MainActor public protocol LioAnswerFeedbackSending: AnyObject {
+    /// Reads only the current account's local originals. Nil means the list is unavailable.
+    func pendingFeedback() async -> [LioPendingFeedback]?
     /// The fixed "Not helpful" line for this message's answer.
     func notHelpful(messageID: String, problem: String) async -> LioAnswerFeedbackOutcome
     /// What the traveller typed after "Not helpful" went through.
@@ -152,6 +180,7 @@ enum LioAnswerFeedbackPhase: Equatable {
     public var onLineConfirmed: (@MainActor (_ messageID: String, _ text: String) -> Void)?
     public init(failsFirst: Bool) { failsNext = failsFirst }
 
+    public func pendingFeedback() async -> [LioPendingFeedback]? { [] }
     public func notHelpful(messageID: String, problem: String) async -> LioAnswerFeedbackOutcome { await answer() }
     public func addDetails(messageID: String, text: String) async -> LioAnswerFeedbackOutcome { await answer() }
     public func retry(_ step: LioAnswerFeedbackStep, messageID: String, text: String) async -> LioAnswerFeedbackOutcome {
@@ -176,8 +205,9 @@ private extension View {
                 .accessibilityIdentifier("lio.answer.feedback.agree")
             Button(language.text("Don’t send", "不发送"), role: .cancel) { pending.decide(agree: false) }
                 .accessibilityIdentifier("lio.answer.feedback.decline")
-        } message: { _ in
-            Text(language.text(
+        } message: { pending in
+            let detail = pending.original.map { $0 + "\n\n" } ?? ""
+            Text(verbatim: detail + language.text(
                 "We’ll keep your “Not helpful” report, any details you submit separately and the related question ID with your account in Hong Kong to investigate the issue. We delete them when you delete your account. Please leave out personal information. You can keep using Lio without sending feedback.",
                 "我们会把“没帮上”、你另行提交的补充说明和相关提问编号按账号保存在香港，用于排查问题，注销账号时删除。请勿填写个人信息。不发送也能继续使用 Lio。"))
         }
@@ -193,6 +223,8 @@ struct LioAnswerFooter: View {
         let notHelpful: () -> Void
         let addDetails: () -> Void
         let retry: () -> Void
+        let retryText: String?
+        let review: (() -> Void)?
     }
 
     let language: LioLanguage
@@ -216,7 +248,14 @@ struct LioAnswerFooter: View {
                         .accessibilityLabel(LioAIDisclosureFeature.text(language))
                         .accessibilityIdentifier("lio.answer.ai-disclosure")
                 }
-                if let feedback { feedbackRow(feedback).feedbackChoice($choice, language: language) }
+                if let feedback {
+                    feedbackRow(feedback).feedbackChoice($choice, language: language)
+                    if let review = feedback.review {
+                        let label = language.text("Review pending feedback", "核对待发送的反馈")
+                        action(Text(label), label: label, id: "lio.answer.feedback.review",
+                               enabled: feedback.enabled, perform: review)
+                    }
+                }
             }
         }
     }
@@ -245,7 +284,7 @@ struct LioAnswerFooter: View {
             case .notSent:
                 action(Text(LioAnswerFeedbackFeature.Copy.notSent(language)),
                        label: LioAnswerFeedbackFeature.Copy.notSent(language),
-                       id: "lio.answer.feedback.retry", enabled: feedback.enabled, perform: { choice = LioFeedbackChoice(feedback.retry) })
+                       id: "lio.answer.feedback.retry", enabled: feedback.enabled, perform: { choice = LioFeedbackChoice(original: feedback.retryText, feedback.retry) })
             case .full:
                 note(LioAnswerFeedbackFeature.Copy.full(language), id: "lio.answer.feedback.full")
             }
@@ -284,6 +323,64 @@ struct LioAnswerFooter: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(minHeight: 44)
             .accessibilityIdentifier(id)
+    }
+}
+
+/// Local review only. Each action has its own confirmation, including equal lines under different IDs.
+struct LioPendingFeedbackSheet: View {
+    let language: LioLanguage
+    let lines: [LioPendingFeedback]?
+    let busy: Bool
+    let result: LioAnswerFeedbackOutcome?
+    let question: (String) -> String?
+    let confirm: (LioPendingFeedback) -> Void
+    @State private var choice: LioFeedbackChoice?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Text(language.text(
+                    "Check the original feedback below. If you agree, we’ll check whether it arrived and resend only that entry if it wasn’t received.",
+                    "请核对原反馈。同意后我们会先查收，只有明确未收到时才重发你选的这一条。"))
+                if busy {
+                    ProgressView()
+                } else if let result {
+                    Text(result == .sent ? LioAnswerFeedbackFeature.Copy.thanks(language)
+                         : language.text("Delivery unconfirmed. Review the entry before trying again.",
+                                         "暂时无法确认送达，请核对原反馈后再试。"))
+                }
+                if let lines {
+                    ForEach(lines) { line in
+                        Section {
+                            if let prompt = question(line.messageID) {
+                                Text(verbatim: prompt).font(.subheadline)
+                            }
+                            Text(language.text("Question ID", "提问编号") + " · " + line.messageID)
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text(verbatim: line.text).accessibilityIdentifier("lio.answer.feedback.original")
+                            Text(language.text("Feedback ID", "反馈编号") + " · " + line.id)
+                                .font(.caption).foregroundStyle(.secondary)
+                            Button(language.text("Check and resend if needed", "查收并在未送达时重发")) {
+                                choice = LioFeedbackChoice(original: line.text) { confirm(line) }
+                            }
+                            .disabled(busy)
+                            .accessibilityIdentifier("lio.answer.feedback.review.select")
+                        }
+                    }
+                } else if !busy {
+                    Text(language.text("Can’t read saved feedback right now.", "暂时无法读取已保存的反馈。"))
+                }
+            }
+            .navigationTitle(language.text("Pending feedback", "待确认的反馈"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Close", "关闭")) { dismiss() }
+                }
+            }
+            .feedbackChoice($choice, language: language)
+        }
     }
 }
 

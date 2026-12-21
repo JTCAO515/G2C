@@ -17,6 +17,9 @@ private actor LioFeedbackServer: ClientTransport {
     private(set) var submitted: [Data] = []
     private(set) var lookUps: [String] = []
 
+    private var lookupAvailable = true
+    func disableLookup() { lookupAvailable = false }
+
     func set(_ value: Submission) { submission = value }
     func receive(_ original: FeedbackPending) { arrived[original.actionID] = original.originalUTF8 }
 
@@ -34,6 +37,7 @@ private actor LioFeedbackServer: ClientTransport {
         let path = try #require(request.path)
         let id = try #require(URLComponents(string: path)?.queryItems?.first { $0.name == "action_id" }?.value)
         lookUps.append(id)
+        guard lookupAvailable else { throw FeedbackFailure.exchangeUnknown }
         guard let bytes = arrived[id] else { return try reply(NSNull()) }
         return try reply(receipt(id: id, bytes: bytes))
     }
@@ -99,6 +103,18 @@ private actor LioFeedbackServer: ClientTransport {
         host.invalidate()
         return LioAnswerFeedbackHost(client: client, currentBinding: current, maximumRecords: maximumRecords)
     }
+    /// Same encrypted store, different client, generation and selection.
+    func coldHost(account: UUID? = nil) throws -> LioAnswerFeedbackHost {
+        host.invalidate()
+        let binding = FeedbackBinding(environment: binding.environment, account: account ?? binding.account,
+                                      generation: UUID(), selection: UUID())
+        let current: @MainActor () -> FeedbackBinding? = { [session] in session.signedIn ? binding : nil }
+        let client = FeedbackClient(endpoint: try FeedbackEndpoint(url: #require(URL(string: "https://synthetic.invalid")),
+                                                                   maximumRequestBytes: 16384, maximumResponseBytes: 100_000),
+            credentials: { _ in "SYNTHETIC" }, currentBinding: current, pendingStore: store, interceptedTransport: server)
+        return LioAnswerFeedbackHost(client: client, currentBinding: current, maximumRecords: maximumRecords)
+    }
+
     deinit { try? FileManager.default.removeItem(at: directory) }
 
     /// A line an earlier session saved and maybe sent.
@@ -116,6 +132,148 @@ private actor LioFeedbackServer: ClientTransport {
 
 @Suite @MainActor struct LioAnswerFeedbackHostTests {
     private let problem = "This answer didn't help."
+
+    @Test func coldStartCanReviewTheOriginalDetailsAfterALanguageSwitch() async throws {
+        let f = try LioFeedbackFixture()
+        #expect(await f.host.notHelpful(messageID: "A", problem: problem) == .sent)
+        await f.server.set(.refuse)
+        let details = "Wrong exit, use the north gate"
+        #expect(await f.host.addDetails(messageID: "A", text: details) == .notSent)
+        let saved = try #require(try f.store.pending().first)
+        let host = try f.coldHost()
+        await f.server.set(.accept)
+        let pending = try #require(await host.pendingFeedback())
+        let original = try #require(pending.first)
+        #expect(pending.count == 1 && original.messageID == "A" && original.id == saved.actionID)
+        #expect(original.text.utf8.elementsEqual(details.utf8))
+        #expect(await f.server.lookUps.isEmpty, "local review is not a transmission")
+        for message in ["A", "B"] {
+            #expect(await host.notHelpful(messageID: message, problem: "这条回答没帮上忙。") == .notSent)
+            #expect(await host.retry(.notHelpful, messageID: message, text: "这条回答没帮上忙。") == .notSent)
+        }
+        #expect(await f.server.submitted.count == 2)
+        #expect(try f.store.pending().map(\.actionID) == [saved.actionID])
+        var retry: Task<LioAnswerFeedbackOutcome, Never>?
+        let prompt = { LioFeedbackChoice { retry = Task { await original.confirm() } } }
+        prompt().decide(agree: false)
+        #expect(retry == nil)
+        #expect(await f.server.submitted.count == 2)
+        let consent = prompt()
+        consent.decide(agree: true)
+        consent.decide(agree: true)
+        #expect(await retry?.value == .sent)
+        #expect(await f.server.submitted.last == saved.originalUTF8)
+        #expect(await f.server.submitted.count == 3)
+        #expect(try f.store.pending().isEmpty)
+        #expect(await host.notHelpful(messageID: "B", problem: "这条回答没帮上忙。") == .sent)
+    }
+
+    @Test func retryCannotChooseBetweenTwoSavedActionsWithTheSameWords() async throws {
+        let f = try LioFeedbackFixture()
+        for id in ["first-original", "second-original"] {
+            try f.store.append(FeedbackPending(problem: problem, expectation: "",
+                                               context: FeedbackContext(messageID: "message-A"), actionID: id))
+        }
+        let host = f.rebuiltHost()
+        #expect(await host.retry(.notHelpful, messageID: "message-A", text: problem) == .notSent)
+        #expect(await f.server.submitted.isEmpty)
+        #expect(try f.store.pending().count == 2)
+        let lines = try #require(await host.pendingFeedback())
+        let selected = try #require(lines.first { $0.id == "second-original" })
+        let saved = try #require(try f.store.pending().first { $0.actionID == selected.id })
+        #expect(await selected.confirm() == .sent)
+        #expect(await selected.confirm() == .notSent)
+        #expect(await f.server.lookUps == [selected.id])
+        #expect(await f.server.submitted == [saved.originalUTF8])
+        #expect(try f.store.pending().map(\.actionID) == ["first-original"])
+    }
+
+    @Test func pendingChoiceIsSpentEvenWhenTheResendDidNotArrive() async throws {
+        let f = try LioFeedbackFixture()
+        let saved = try await f.seed("one", arrived: false)
+        await f.server.set(.refuse)
+        let original = try #require(await f.host.pendingFeedback()?.first)
+        #expect(await original.confirm() == .notSent)
+        #expect(await original.confirm() == .notSent)
+        #expect(await f.server.submitted == [saved.originalUTF8])
+        #expect(await f.server.lookUps == ["one"])
+        #expect(try f.store.pending().count == 1)
+    }
+
+    @Test func unknownReceiptStopsRecoveryAndNewSubmissions() async throws {
+        let f = try LioFeedbackFixture()
+        _ = try await f.seed("old", arrived: false)
+        let original = try #require(await f.host.pendingFeedback()?.first)
+        await f.server.disableLookup()
+        #expect(await original.confirm() == .notSent)
+        #expect(await f.host.notHelpful(messageID: "B", problem: problem) == .notSent)
+        #expect(await f.server.submitted.isEmpty)
+        #expect(try f.store.pending().count == 1)
+    }
+
+    @Test func pendingReviewCannotFollowAnInvalidatedSessionOrChangedOriginal() async throws {
+        let f = try LioFeedbackFixture()
+        let saved = try await f.seed("one", arrived: false)
+        let before = try #require(await f.host.pendingFeedback()?.first)
+        let host = try f.coldHost()
+        #expect(await before.confirm() == .unavailable)
+        let changed = try #require(await host.pendingFeedback()?.first)
+        try f.store.remove(saved)
+        try f.store.append(FeedbackPending(problem: "Changed", expectation: "",
+                                           context: FeedbackContext(messageID: "message-old"), actionID: saved.actionID))
+        #expect(await changed.confirm() == .notSent)
+        let expired = try #require(await host.pendingFeedback()?.first)
+        f.signedIn = false
+        #expect(await expired.confirm() == .unavailable)
+        #expect(await host.pendingFeedback() == nil)
+        #expect(await f.server.lookUps.isEmpty)
+        #expect(await f.server.submitted.isEmpty)
+    }
+
+    @Test func anotherAccountCannotSeeOrResendTheSavedLine() async throws {
+        let f = try LioFeedbackFixture()
+        let saved = try await f.seed("one", arrived: false)
+        let choice = try #require(await f.host.pendingFeedback()?.first)
+        let other = try f.coldHost(account: UUID())
+        #expect(await other.pendingFeedback() == nil)
+        #expect(await choice.confirm() == .unavailable)
+        #expect(try f.store.pending().map(\.actionID) == [saved.actionID])
+        #expect(await f.server.lookUps.isEmpty)
+        #expect(await f.server.submitted.isEmpty)
+    }
+
+    @Test func reviewDoesNotAdoptRunOrExpectationFromAnotherSurface() async throws {
+        let f = try LioFeedbackFixture()
+        try f.store.append(FeedbackPending(problem: "Details", expectation: "Expected",
+                                           context: FeedbackContext(messageID: "A"), actionID: "other"))
+        try f.store.append(FeedbackPending(problem: "Details", expectation: "",
+                                           context: FeedbackContext(messageID: "A", runID: "run"), actionID: "run"))
+        #expect(await f.host.pendingFeedback()?.isEmpty == true)
+        #expect(try f.store.pending().count == 2)
+        #expect(await f.server.lookUps.isEmpty)
+        #expect(await f.server.submitted.isEmpty)
+    }
+
+    @Test func pendingReviewFindsReceiptWithoutPostingAgain() async throws {
+        let f = try LioFeedbackFixture()
+        let saved = try await f.seed("received", arrived: true)
+        let original = try #require(await f.host.pendingFeedback()?.first)
+        #expect(await original.confirm() == .sent)
+        #expect(await f.server.lookUps == [saved.actionID])
+        #expect(await f.server.submitted.isEmpty)
+        #expect(try f.store.pending().isEmpty)
+    }
+
+    @Test func retryBeforeSavingRefusesDifferentOriginalBytes() async throws {
+        let f = try LioFeedbackFixture()
+        f.signedIn = false
+        #expect(await f.host.addDetails(messageID: "message-A", text: "Café") == .unavailable)
+        f.signedIn = true
+        #expect(await f.host.retry(.details, messageID: "message-A", text: "Cafe\u{301}") == .notSent)
+        #expect(await f.server.submitted.isEmpty)
+        #expect(await f.host.retry(.details, messageID: "message-A", text: "Café") == .sent)
+        #expect(await f.server.submitted.count == 1)
+    }
 
     @Test func oneTapSendsTheFixedLineAboutThisMessageOnly() async throws {
         let f = try LioFeedbackFixture()

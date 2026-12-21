@@ -177,6 +177,17 @@ public struct LioHome<MenuContent: View>: View {
     /// #1991: places the server named in an answer are tappable words (`G2CAnswerRichEnabled`).
     private let answerRichOn = LioAnswerRichFeature.enabledInBuild
     @State private var feedbackDetails: FeedbackDetails?
+    @State private var pendingFeedback: [LioPendingFeedback]? = []
+    @State private var showsPendingFeedback = false
+    @State private var recoveringFeedback = false
+    @State private var feedbackRecoveryResult: LioAnswerFeedbackOutcome?
+
+    private struct FeedbackRefresh: Equatable {
+        let host: ObjectIdentifier?
+        let revision: UUID?
+        let active: Bool
+        let busy: Bool
+    }
     /// #1748: the account's in-app location choice, when the build asks for it (`G2CLocationConsentEnabled`).
     @State private var locationConsent: LioLocationConsent?
     /// #1747: the account's AI processing choice (Me → Privacy) and its memory choice. Signing in is the agreement to the
@@ -717,6 +728,8 @@ public struct LioHome<MenuContent: View>: View {
         }
         .onChange(of: session?.revision) { _, _ in
             cancelBlankRecovery()
+            showsPendingFeedback = false
+            pendingFeedback = []
             feedbackDetails = nil
         }
         .onChange(of: chatControlsSuspended) { _, suspended in
@@ -734,6 +747,13 @@ public struct LioHome<MenuContent: View>: View {
         }
         .alert(LioAnswerLayoutFeature.unavailableText(language), isPresented: $followupUnavailable) {
             Button(language.text("OK", "好")) {}
+        }
+        .task(id: feedbackRefresh) { await refreshPendingFeedback() }
+        .sheet(isPresented: $showsPendingFeedback) {
+            LioPendingFeedbackSheet(language: language, lines: pendingFeedback, busy: recoveringFeedback,
+                                    result: feedbackRecoveryResult, question: { messageID in
+                feedbackTurn(messageID)?.question.text
+            }, confirm: recoverFeedback)
         }
         .sheet(item: $feedbackDetails) { details in
             LioAnswerFeedbackDetailsSheet(language: language) { text in
@@ -1907,6 +1927,10 @@ public struct LioHome<MenuContent: View>: View {
         }, retry: {
             guard case .notSent(let step) = feedbackPhases[id] else { return }
             sendFeedback(step, turnID: id, messageID: messageID, retry: true)
+        }, retryText: feedbackRetryText(id), review: pendingFeedback?.isEmpty == true ? nil : {
+            guard !feedbackBusy, toolsSessionIsCurrent(), !chatControlsSuspended else { return }
+            feedbackRecoveryResult = nil
+            showsPendingFeedback = true
         })
     }
 
@@ -1964,12 +1988,57 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
-    private var feedbackBusy: Bool { feedbackPhases.values.contains { $0.isSending } }
+    private var feedbackBusy: Bool { recoveringFeedback || feedbackPhases.values.contains { $0.isSending } }
+
+    private func feedbackRetryText(_ id: Data) -> String? {
+        guard case .notSent(let step) = feedbackPhases[id] else { return nil }
+        return feedbackTexts[id]?[step]
+    }
+
+    private var feedbackRefresh: FeedbackRefresh {
+        FeedbackRefresh(host: answerFeedback.map(ObjectIdentifier.init), revision: session?.revision,
+                        active: scenePhase == .active && !chatControlsSuspended, busy: feedbackBusy)
+    }
+
+    private func refreshPendingFeedback() async {
+        guard let answerFeedback, feedbackRefresh.active, toolsSessionIsCurrent() else {
+            pendingFeedback = []
+            showsPendingFeedback = false
+            return
+        }
+        guard !feedbackBusy else { return }
+        let lines = await answerFeedback.pendingFeedback()
+        guard !Task.isCancelled, toolsSessionIsCurrent(), !feedbackBusy else { return }
+        pendingFeedback = lines
+    }
+
+    private func feedbackTurn(_ messageID: String) -> LioTurn? {
+        conversation.turns.first { $0.question.messageID.utf8.elementsEqual(messageID.utf8) }
+    }
+
+    private func recoverFeedback(_ line: LioPendingFeedback) {
+        guard feedbackRefresh.active, !feedbackBusy, toolsSessionIsCurrent(), showsPendingFeedback,
+              pendingFeedback?.contains(where: { $0 === line }) == true else { return }
+        recoveringFeedback = true
+        Task { @MainActor in
+            defer { recoveringFeedback = false }
+            guard toolsSessionIsCurrent() else { return }
+            let outcome = await line.confirm()
+            guard toolsSessionIsCurrent() else { return }
+            feedbackRecoveryResult = outcome
+            guard outcome == .sent else { return }
+            feedbackLedger.record(messageID: line.messageID, text: line.text)
+            guard let turn = feedbackTurn(line.messageID) else { return }
+            let report = line.text == LioAnswerFeedbackFeature.problem(.english)
+                || line.text == LioAnswerFeedbackFeature.problem(.chinese)
+            feedbackPhases[turn.id] = report ? .sent : .detailsSent
+        }
+    }
 
     private func sendFeedback(_ step: LioAnswerFeedbackStep, turnID: Data, messageID: String,
                               details: String? = nil, retry: Bool = false) {
         guard let answerFeedback, !feedbackBusy, !chatControlsSuspended, toolsSessionIsCurrent(),
-              conversation.turns.contains(where: { $0.id == turnID && $0.question.messageID == messageID }) else { return }
+              conversation.turns.contains(where: { $0.id == turnID && $0.question.messageID.utf8.elementsEqual(messageID.utf8) }) else { return }
         let ledger = feedbackLedger
         answerFeedback.onLineConfirmed = { messageID, text in ledger.record(messageID: messageID, text: text) }
         let text: String

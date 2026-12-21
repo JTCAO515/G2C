@@ -37,6 +37,8 @@ struct LioAnswerFeedbackTests {
         #expect(!ledger.contains(messageID: "m2", text: "This answer didn't help."), "another answer")
         #expect(!ledger.contains(messageID: "m1", text: "This answer didn't help"), "other words")
         #expect(!ledger.contains(messageID: "m1", text: "Wrong exit"), "details are their own line")
+        ledger.record(messageID: "m1", text: "Café")
+        #expect(!ledger.contains(messageID: "m1", text: "Cafe\u{301}"), "UTF-8 spelling matters")
     }
 
     @Test func flagIsOffUnlessTheBuildSaysYes() {

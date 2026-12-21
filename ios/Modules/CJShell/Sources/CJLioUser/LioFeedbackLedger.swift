@@ -6,14 +6,14 @@ import Foundation
 /// same words are never sent again under a new ID.
 @MainActor final class LioFeedbackLedger {
     private struct Line: Hashable {
-        let messageID: String
-        let text: String
+        let messageID: Data
+        let text: Data
     }
     private var confirmed: Set<Line> = []
 
-    func record(messageID: String, text: String) { confirmed.insert(Line(messageID: messageID, text: text)) }
+    func record(messageID: String, text: String) { confirmed.insert(Line(messageID: Data(messageID.utf8), text: Data(text.utf8))) }
 
     func contains(messageID: String, text: String) -> Bool {
-        confirmed.contains(Line(messageID: messageID, text: text))
+        confirmed.contains(Line(messageID: Data(messageID.utf8), text: Data(text.utf8)))
     }
 }
