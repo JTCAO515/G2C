@@ -401,7 +401,6 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             assert not marker.exists()and not destination.exists()
             with operator() as (db,_):assert migrate.applied(db)==demo_schema._previous(target)
         checkpoint.atomic(native,original_native)
-    if target in schema_chain.CHAIN_FROM and target>=demo_schema.FIRST_SINGLE:check_chain_start(control,backups,operator,schema_root,target)
     for prior_target in demo_schema.prior_anchors(target):
         prior_marker=control/f'demo-schema{prior_target}.json';original_prior=checkpoint.verified(prior_marker)
         stale=[dict(original_prior,state='INTENT'),dict(original_prior,lineage='foreign')]
@@ -505,7 +504,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
 
 
 def step_program():
-    """deploy/release-tools/step-release-program.py (S25: 71 -> 72), a host program: its constants, main() not run."""
+    """Load the checked-in step program without calling its host main()."""
     path=Path(__file__).resolve().parents[1]/'deploy/release-tools/step-release-program.py'
     namespace={'__name__':'step_release_program','__file__':str(path)}
     exec(compile(path.read_text(),str(path),'exec'),namespace)
@@ -620,7 +619,7 @@ QUALIFY_DRIFTS+=(
      "FROM information_schema.role_table_grants p "),
     ('GRANT UPDATE(scope) ON public.cj_traveler_profile TO cj_m1_runtime',
      'REVOKE UPDATE(scope) ON public.cj_traveler_profile FROM cj_m1_runtime',
-     "FROM information_schema.column_privileges p "),
+     "SELECT p.grantee,p.privilege_type,string_agg(p.column_name"),
     ('CREATE ROLE cj_drift_owner NOLOGIN; ALTER TABLE public.cj_traveler_profile OWNER TO cj_drift_owner',
      'ALTER TABLE public.cj_traveler_profile OWNER TO CURRENT_USER; DROP ROLE cj_drift_owner',
      "SELECT p.relname,p.relowner="),
@@ -634,6 +633,28 @@ QUALIFY_DRIFTS+=(
     ('ALTER TABLE public.cj_traveler_profile ADD CONSTRAINT cj_drift CHECK(preferred_name IS NULL) NOT VALID',
      'ALTER TABLE public.cj_traveler_profile DROP CONSTRAINT cj_drift',
      "AND p.contype='c'"),
+)
+
+
+# A separate reversible catalog discrepancy for each S26 readback. Use a
+# column rename to exercise the INSERT list without granting a new privilege.
+S26_DRIFTS=(
+    ('ALTER TABLE public.cj_trip_ops_proposal RENAME CONSTRAINT cj_trip_ops_proposal_message_scope_check TO cj_drift',
+     'ALTER TABLE public.cj_trip_ops_proposal RENAME CONSTRAINT cj_drift TO cj_trip_ops_proposal_message_scope_check',
+     '/* S26 checks */'),
+    ('ALTER TABLE public.cj_traveler_profile ALTER COLUMN updated_at DROP DEFAULT',
+     'ALTER TABLE public.cj_traveler_profile ALTER COLUMN updated_at SET DEFAULT clock_timestamp()',
+     '/* S26 columns */'),
+    ('ALTER TABLE public.cj_memory_scope RENAME COLUMN active TO active_drift',
+     'ALTER TABLE public.cj_memory_scope RENAME COLUMN active_drift TO active', '/* S26 grants */'),
+    ('ALTER TRIGGER cj_memory_visible_change ON public.cj_memory_item RENAME TO cj_drift',
+     'ALTER TRIGGER cj_drift ON public.cj_memory_item RENAME TO cj_memory_visible_change', '/* S26 triggers */'),
+    ('ALTER FUNCTION public.cj_memory_stamp_scope() SET search_path=pg_catalog',
+     'ALTER FUNCTION public.cj_memory_stamp_scope() SET search_path=pg_catalog,public,pg_temp', '/* S26 functions */'),
+    ('ALTER INDEX public.cj_memory_me_latest RENAME TO cj_drift',
+     'ALTER INDEX public.cj_drift RENAME TO cj_memory_me_latest', '/* S26 index */'),
+    ('ALTER TABLE public.cj_memory_scope NO FORCE ROW LEVEL SECURITY',
+     'ALTER TABLE public.cj_memory_scope FORCE ROW LEVEL SECURITY', '/* S26 RLS */'),
 )
 
 
@@ -664,12 +685,14 @@ def seed_legacy_memory(operator,step,control):
 
 
 def check_step_qualify(operator,control,step):
-    """The step program's QUALIFY, verbatim, passes at its TARGET (67 for S21, 71 for S24, 72 for S25) and prints only its
+    """The step program's QUALIFY, verbatim, passes at its TARGET and prints only its
     marker; each drift in QUALIFY_DRIFTS fails it at the READBACK query meant to catch it, and undone it passes
     again."""
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
     assert run_step_program(step['QUALIFY'],control)==marker
-    for drift,undo,query in QUALIFY_DRIFTS:
+    drifts=QUALIFY_DRIFTS
+    if step['TARGET']==76:drifts+=S26_DRIFTS
+    for drift,undo,query in drifts:
         assert sum(query in q for q in step['READBACK'])==1,query
         with operator() as (db,_):db.execute(drift)
         try:run_step_program(step['QUALIFY'],control)
@@ -678,15 +701,13 @@ def check_step_qualify(operator,control,step):
         finally:
             with operator() as (db,_):db.execute(undo)
         assert run_step_program(step['QUALIFY'],control)==marker
-    print(f"PASS step{step['TARGET']} EXPECT and QUALIFY programs ran verbatim; {len(QUALIFY_DRIFTS)} drifts each failed QUALIFY at their readback")
+    print(f"PASS step{step['TARGET']} EXPECT and QUALIFY programs ran verbatim; {len(drifts)} drifts each failed QUALIFY at their readback")
 
 
 def check_chain_start(control,backups,operator,schema_root,target):
-    """A chain image (1..67, 1..71) refuses a database that is not exactly at the chain start (63, 67): one at the
-    start + 1 (a partial chain left by hand: 64, 68) or at the start - 1 (62, 66). Nothing is written and no anchor
-    appears."""
+    """A chain image refuses every partial chain and the version immediately before the chain start."""
     start=schema_chain.CHAIN_FROM[target];marker=control/f'demo-schema{target}.json'
-    for version in (start+1,start-1):
+    for version in (*range(start+1,target),start-1):
         with operator() as (db,_),db.transaction():
             demo_schema._migration_session(db)
             (migrate.up if version>start else migrate.down)(db,migrate.load(),version)
@@ -699,12 +720,21 @@ def check_chain_start(control,backups,operator,schema_root,target):
             demo_schema._migration_session(db)
             (migrate.down if version>start else migrate.up)(db,migrate.load(),start)
             assert migrate.applied(db)==demo_schema._previous(target)
-            if version<start:
+            if version<start and start==63:
                 # 0063 re-created cj_signin_worker LOGIN; HK keeps it NOLOGIN (demo_schema, deploy/hk/schema.py)
                 db.execute('ALTER ROLE cj_signin_worker NOLOGIN')
     for command in (['--target',str(target-1)],['--check-rollback',str(start+1)],['--resume-schema'+str(target-2)]):
         assert demo_schema.single_command(command) is None
-    print(f'PASS schema{target} chain refused databases at {start+1} and {start-1}; inner versions are no command')
+    if target==76:
+        for inner in range(start+1,target):
+            stale=control/f'demo-schema{inner}.json'
+            checkpoint.atomic(stale,dict(state='COMPLETE',lineage=checkpoint.verified(control/'release.json')['lineage']))
+            try:demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
+            except ValueError as exc:assert 'unexpected intermediate anchor' in str(exc)
+            else:raise AssertionError('S26 accepted a stale intermediate anchor')
+            finally:stale.unlink()
+            assert not marker.exists() and not (backups/f'demo-schema{target}').exists()
+    print(f'PASS schema{target} refused {start-1} and {start+1}..{target-1}; no inner command')
 
 
 def check_schema59_in_public(operator):
@@ -778,37 +808,106 @@ CHAIN71_ROWS={**CHAIN70_ROWS,
     71:(S24_MESSAGE+";INSERT INTO public.cj_memory_consent_event(scope,seq,journey_id,trip_class,decision,"
         f"consent_text_version,request_id) VALUES ('{S24_SCOPE}',1,'j-'||repeat('a',32),'diet','keep_journey','v1','req-s24')",
         '0071 down refused: retained memory data')}
-CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items())}
-# Single steps whose down drops no table but refuses a retained row (demo_schema.ROLLBACK_RETAINED): 0073, a pending
-# proposal of the S24 active journey whose message scope is an account MESSAGE scope (with the '/' 0073 allowed).
-SINGLE_RETAINED_ROWS={
-    73:(CHAIN70_ROWS[68][0]+";INSERT INTO public.cj_trip_ops_proposal(scope,proposal_id,journey_id,base_version,"
-        "base_needs_version,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) "
-        f"VALUES ('{S24_SCOPE}','p-'||repeat('b',32),'j-'||repeat('a',32),0,0,decode('7b7d','hex'),repeat('0',64),"
-        "decode('7b7d','hex'),'local:https://local.g2c.invalid:s24','run-s24','act-s24','pending')",
-        'trip_ops_message_scope down refused'),
-}
-# sign-in roles left after the chain's downs: 63 has only 0063's worker; 67 keeps 0066's two roles
-CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]}
+# Each S26 down has a retained-row guard. Exercise one blocker at a time, including
+# either timestamp in isolation and an avatar cleared before the first profile edit.
+S26_PROPOSAL=(CHAIN70_ROWS[68][0]+";INSERT INTO public.cj_trip_ops_proposal(scope,proposal_id,journey_id,base_version,"
+    "base_needs_version,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) "
+    f"VALUES ('{S24_SCOPE}','p-'||repeat('b',32),'j-'||repeat('a',32),0,0,decode('7b7d','hex'),repeat('0',64),"
+    "decode('7b7d','hex'),'local:https://local.g2c.invalid:s24','run-s24','act-s24','pending')")
+S26_MUTED="""
+    INSERT INTO cj_message_scope(scope) VALUES ('s26-muted');
+    INSERT INTO cj_local_run_protection VALUES ('s26-muted','local-budget-needs.1');
+    INSERT INTO cj_local_metered_profile VALUES ('s26-muted','registered-exit.1');
+    INSERT INTO cj_message_context_profile VALUES ('s26-muted','message-travel.1');
+    INSERT INTO cj_message_chat(scope,conversation_id,generation,epoch,last_sequence)
+        VALUES ('s26-muted','chat','g',0,1);
+    INSERT INTO cj_message_receipt(scope,message_id,conversation_id,generation,sequence,run_id,input_sha256,
+        raw_input,demo_dialogue_input_sha256,demo_dialogue_locale,demo_dialogue_protocol,lio_muted_reminder_kinds)
+        VALUES ('s26-muted','msg','chat','g',1,'run',repeat('0',64),'{}',repeat('1',64),'en','LIO-message.1',ARRAY['leave']);
+    INSERT INTO cj_message_metered_requirement VALUES ('s26-muted','msg','run','registered-exit.1');
+    INSERT INTO cj_message_travel_reference(scope,message_id,run_id,conversation_id,generation,sequence,
+        input_sha256,reference_version,message_version,reference_kind,selection_epoch)
+        VALUES ('s26-muted','msg','run','chat','g',1,repeat('0',64),1,'MESSAGE-send.2','none',1);
+    SET CONSTRAINTS ALL IMMEDIATE
+"""
+S26_PROFILE="INSERT INTO cj_message_scope(scope) VALUES ('s26-profile');"
+S26_AVATAR_REFUSAL='traveler_avatar down refused'
+S26_TIME_REFUSAL='memory time history exists'
+CHAIN76_ROWS=[
+    (73,(S26_PROPOSAL,'trip_ops_message_scope down refused')),
+    (74,(S26_MUTED,'Lio muted reminder kinds must be preserved')),
+    (75,(S26_PROFILE+"INSERT INTO cj_traveler_profile(scope,avatar_id) VALUES ('s26-profile','monkey')",
+         S26_AVATAR_REFUSAL)),
+    (75,(S26_PROFILE+"INSERT INTO cj_traveler_profile(scope,updated_at) VALUES ('s26-profile',NULL)",
+         S26_AVATAR_REFUSAL)),
+    (76,("UPDATE cj_memory_scope SET memory_updated_at=clock_timestamp() WHERE scope='s26-old'",S26_TIME_REFUSAL)),
+    (76,("UPDATE cj_memory_item SET me_changed_at=clock_timestamp() WHERE scope='s26-old'",S26_TIME_REFUSAL)),
+    (76,("UPDATE cj_memory_item SET status='disabled' WHERE scope='s26-old'",S26_TIME_REFUSAL)),
+]
+CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items()),76:CHAIN76_ROWS}
+# No new sign-in roles since 0066.
+ADMIN_ROLES=[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]
+CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:ADMIN_ROLES,76:ADMIN_ROLES}
+
+
+def seed_schema72(operator):
+    """Committed pre-upgrade data exercises the backup, resume and unchanged-column comparisons."""
+    with operator() as (db,_):
+        db.execute(psycopg.sql.SQL("ALTER DATABASE {} SET timezone TO 'UTC'").format(psycopg.sql.Identifier(db.info.dbname)))
+        with db.transaction():
+            db.execute(S24_MESSAGE.replace(S24_SCOPE,'s26-old'))
+            db.execute(S26_PROPOSAL.replace(S24_SCOPE,'s26-old').replace('local:https://local.g2c.invalid:s24','legacy:trip'))
+            db.execute("INSERT INTO cj_traveler_profile(scope,preferred_name) VALUES ('s26-old','Example')")
+            db.execute("INSERT INTO cj_memory_scope(scope) VALUES ('s26-old')")
+            db.execute("INSERT INTO cj_memory_source VALUES ('s26-old','src',1,'{}',true,true,true,true,now())")
+            db.execute("""INSERT INTO cj_memory_item
+                (scope,item_id,version,status,subject,slot,extent,context_kind,context_id,source_id,source_version,original_input)
+                VALUES ('s26-old','first',1,'active','self','travel.interests','long_term','legacy','','src',1,'{}')""")
+
+
+def schema72_snapshot(step,control,previous=None):
+    """Run the actual release snapshot over the old columns, including the original timestamps and message scopes."""
+    if previous is None:
+        program=step['snapshot_program']()
+    else:
+        program=step['snapshot_program'](previous['tables'],list(previous['sequences']))
+    snapshot=json.loads(run_step_program(program,control))
+    for name in ('cj_trip_ops_proposal','cj_message_receipt','cj_traveler_profile','cj_memory_scope','cj_memory_item'):
+        assert snapshot['data']['public.'+name]['count']>0,name
+    return snapshot
+
+
+def check_s26_visibility(db):
+    for setting in ('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ',
+                    'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE','SET LOCAL ROLE cj_m1_runtime'):
+        with db.transaction():
+            db.execute('SET TRANSACTION READ ONLY')
+            db.execute(setting)
+            try:demo_schema.rollback_step_rows(db,76)
+            except ValueError as exc:assert 'requires_full_visibility_and_fresh_snapshot' in str(exc)
+            else:raise AssertionError('S26 accepted a filtered or stale read')
 
 
 def check_chain_rollback(operator,target):
-    """Runbook rollback of a chain (63 -> 67, 67 -> 71): `--check-rollback N` lists N..start+1 newest first, refuses
+    """Runbook rollback of a chain (63 -> 67, 67 -> 71, 72 -> 76): `--check-rollback N` lists N..start+1 newest first, refuses
     while any table a down drops holds a row; each down still refuses on its own guard (0067: staff write audit rows,
     which drop no table; 0069: unerased trace rows); empty, the downs return the database to the chain start."""
     start=schema_chain.CHAIN_FROM[target]
     assert demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
     with operator() as (db,_):
-        counts=demo_schema.rollback_step_rows(db,target)
+        if target==76:check_s26_visibility(db)
+        with db.transaction():
+            db.execute('SET TRANSACTION READ ONLY')
+            counts=demo_schema.rollback_step_rows(db,target)
         assert list(counts)==list(range(target,start,-1))
-        # each down's dropped tables, plus the rows 0071's down refuses elsewhere (demo_schema.ROLLBACK_RETAINED)
+        # each down's dropped tables, plus the rows retained-column guards refuse (demo_schema.ROLLBACK_RETAINED)
         assert counts=={v:dict(dict.fromkeys(demo_schema.rollback_tables(v),0),
                                **{name:0 for name,_ in demo_schema.ROLLBACK_RETAINED.get(v,())})
                         for v in range(start+1,target+1)}
         for version,(insert,refusal) in CHAIN_ROLLBACK_ROWS[target]:
             with db.transaction():
                 db.execute(insert)
-                if demo_schema.rollback_tables(version):
+                if demo_schema.rollback_tables(version) or version in demo_schema.ROLLBACK_RETAINED:
                     try:demo_schema.rollback_step_rows(db,target)
                     except ValueError as exc:assert f'rollback{version}_tables_hold_rows' in str(exc)
                     else:raise AssertionError(f'chain rollback check missed a {version} row')
@@ -856,18 +955,6 @@ def check_single_rollback(operator,target):
                 except ValueError as exc:assert 'stop and ask JT' in str(exc)
                 else:raise AssertionError('single-step rollback check missed a stored row')
                 raise psycopg.Rollback()
-        if target in SINGLE_RETAINED_ROWS:
-            insert,refusal=SINGLE_RETAINED_ROWS[target]
-            with db.transaction():
-                db.execute(insert)
-                try:demo_schema.rollback_rows(db,target)
-                except ValueError as exc:assert f'rollback{target}_tables_hold_rows' in str(exc),exc
-                else:raise AssertionError(f'single-step rollback check missed a {target} retained row')
-                try:migrate.down(db,migrate.load(),target-1)
-                except psycopg.Error as exc:assert refusal in str(exc),exc
-                else:raise AssertionError(f'down {target} accepted a retained row')
-                raise psycopg.Rollback()
-            assert migrate.applied(db)==list(range(1,target+1))
         assert demo_schema.rollback_rows(db,target)==expected
         migrate.down(db,migrate.load(),target-1)
         assert migrate.applied(db)==list(range(1,target))
@@ -974,6 +1061,12 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
             old=checkpoint.verified(control/'release.json')
             checkpoint.atomic(prior/'manifest.json',dict(schema=demo_schema._previous(target),
                 lineage=old['lineage'],fences=original))
+            if not direct and target>=demo_schema.FIRST_SINGLE and target in schema_chain.CHAIN_FROM:
+                check_chain_start(control,backups,operator,schema_root,target)
+            if target==76:
+                seed_schema72(operator)
+                step76=step_program()
+                before72=schema72_snapshot(step76,control)
             if target==52:
                 check_quota_resume(control,backups,operator,config,schema_root)
             elif chained(target) and not direct:
@@ -995,6 +1088,9 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
                     assert json.loads(run_step_program(step['MEMORY_AT_TARGET'],control))==fill
                 if direct and 'POOL_COUNT' in step:
                     assert step['pool_rows'](run_step_program(step['POOL_COUNT'],control))==pool
+            if target==76:
+                assert schema72_snapshot(step76,control,before72)==before72
+                assert not any((control/f'demo-schema{n}.json').exists() for n in (73,74,75))
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
             result=checkpoint.verified(base/'manifest.json')
@@ -1025,6 +1121,9 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
                 check_schema59_rollback(operator)
             if target>=60 and not direct:
                 check_single_rollback(operator,target)
+                if target==76:
+                    after72=schema72_snapshot(step76,control,before72)
+                    assert after72['data']==before72['data']
             if direct:print(f'PASS schema{target} direct upgrade from {schema_chain.CHAIN_FROM.get(target,target-1)} as the step program runs it')
 
 
@@ -2905,8 +3004,8 @@ if __name__=='__main__':
             with psycopg.connect(**conninfo,autocommit=True) as connection:
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
             # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, the 67
-            # chain from 63 and the 71 chain from 67 (deploy/hk/schema_chain.py); 64..66 and 68..70 are never a HK
-            # schema. The step program's TARGET (72, S25) is also rehearsed as one direct upgrade.
+            # chain from 63, 71 from 67 and 76 from 72. The internal versions of a chain are never a HK
+            # schema. The step program's TARGET is also rehearsed as one direct upgrade.
             for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
                                                    if not schema_chain.inside_chain(v))):
                 chain=after59_migrations(root,migrations) if version==60 else migrations[:version]

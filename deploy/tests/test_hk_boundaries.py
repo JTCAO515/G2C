@@ -67,7 +67,7 @@ from scripts.m4_budget_transfer import seal,adopt
 from scripts import m4_budget_transfer as transfer
 
 
-@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71])
+@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71,72,76])
 def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota_gate(tmp_path,monkeypatch,schema):
     from deploy.hk import demo_quota,entrypoint
     from contextlib import nullcontext
@@ -117,19 +117,23 @@ def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota
             with pytest.raises(ValueError,match='service and chip cutover incomplete'):
                 entrypoint._runtime_gate(database,runtime)
         checkpoint.atomic(tmp_path/'demo-schema59.json',dict(state='COMPLETE',lineage='original-lineage',from_version=55))
-    from deploy.hk.schema_chain import signed_anchors
-    # the 67 chain from 63 has one anchor (67), none for 64..66 (#S21 chain); the 71 chain from 67 one (71), none
-    # for 68..70 (S24 with 0071; coordinator 1363, then 12-15 stop 6 approved this update)
-    assert signed_anchors(schema)==[n for n in range(60,schema+1) if not 64<=n<=66 and not 68<=n<=70]
+    from deploy.hk.schema_chain import CHAIN_FROM, signed_anchors
+    assert signed_anchors(schema)==[n for n in range(60,schema+1)
+                                    if n not in (64,65,66,68,69,70,73,74,75)]
     for step in signed_anchors(schema):
-        for marker in (None,{'state':'INTENT','lineage':'original-lineage'},
-                       {'state':'COMPLETE','lineage':'foreign-lineage'}):
-            path=tmp_path/f'demo-schema{step}.json'
+        path=tmp_path/f'demo-schema{step}.json'
+        complete=dict(state='COMPLETE',lineage='original-lineage')
+        invalid=[None,dict(complete,from_version=step-1)]
+        if step in CHAIN_FROM:
+            invalid.append(complete)
+            complete=dict(complete,from_version=CHAIN_FROM[step])
+        invalid.extend((dict(complete,state='INTENT'),dict(complete,lineage='foreign-lineage')))
+        for marker in invalid:
             if marker is None:path.unlink(missing_ok=True)
             else:checkpoint.atomic(path,marker)
             with pytest.raises((ValueError,OSError)):
                 entrypoint._runtime_gate(database,runtime)
-        checkpoint.atomic(tmp_path/f'demo-schema{step}.json',dict(state='COMPLETE',lineage='original-lineage'))
+        checkpoint.atomic(path,complete)
     entrypoint._runtime_gate(database,runtime)
     runtime.context.current.meter.budget=80
     with pytest.raises(ValueError,match='quota cutover incomplete'):

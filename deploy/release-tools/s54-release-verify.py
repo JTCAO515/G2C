@@ -7,6 +7,9 @@ import runpy
 import subprocess
 import sys
 
+if sys.flags.optimize:
+    raise SystemExit('release checks require Python assertions')
+
 CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
@@ -15,8 +18,8 @@ primary = int(primary_raw)
 release = runpy.run_path(str(CODE / 'prepare-release-20261119.py'))
 context = release['main'].__globals__
 transport = runpy.run_path(str(CODE / 's54-release-relay.py'))
-policy = (STATE / 'policy-59fef782-4007d79e-20261216.json').read_bytes()
-assert sha256(policy).hexdigest() == 'f62fcb474d1e59153bf96fc728e6e74381f09d433d999ac14ba7496f1571ffb8'
+policy = (STATE / 'policy-88ee21d4-80892308-20261221.json').read_bytes()
+assert sha256(policy).hexdigest() == 'd87b4dd62a4bd20d21b3bcdece755ee023fbfbfc55961fb34aef93436ea132c9'
 require_source_abi = context['require_source_abi']
 context['require_source_abi'] = lambda actual, _: require_source_abi(actual, json.loads(policy))
 

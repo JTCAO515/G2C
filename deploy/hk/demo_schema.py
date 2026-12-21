@@ -61,7 +61,7 @@ def _require_original_schema54(control,lineage):
 
 
 # Reviewed multi-step upgrades (schema_chain.CHAIN_FROM): the 58.1 release carries 0056-0059 (#1769 #1770 #1771
-# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, and S24 carries 0068-0071 on a host at 67. Every
+# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, S24 carries 0068-0071 at 67, and S26 carries 0073-0076 at 72. Every
 # original image accepts exactly its own chain, so each chain is applied together under one signed anchor instead of
 # one image per migration.
 
@@ -74,15 +74,20 @@ def _require_original_schema55(control,lineage):
 
 
 # After the 55 -> 59 chain, every later migration is appended one at a time (0060 #1973, 0061 #1994, ...): one
-# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 71).
+# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 71, 72 -> 76).
 # 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
 EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
     """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then each later anchor below
-    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..70 for the 71 chain)."""
+    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..70 for the 71 chain, 73..75 for the 76 chain)."""
     _require_original_schema55(control,lineage)
+    if target==76:
+        for version in chain_versions(target)[:-1]:
+            marker=control/(schema_anchor(version)+'.json')
+            if marker.exists() or marker.is_symlink():
+                raise ValueError(f'unexpected intermediate anchor for schema{version}')
     for prior_target in prior_anchors(target):
         prior=checkpoint.verified(control/(schema_anchor(prior_target)+'.json'))
         if (prior['state']!='COMPLETE' or prior['lineage']!=lineage
@@ -273,31 +278,42 @@ ROLLBACK_RETAINED={
 }
 
 
-def rollback_rows(db,target):
-    """Read-only row counts of the tables migration `target` created, plus the rows its down refuses elsewhere
-    (ROLLBACK_RETAINED); nonzero forbids its down."""
-    # READ COMMITTED takes a snapshot per statement. Count all blockers for a
-    # version together, including 0071's dropped tables and retained rows.
-    queries={name:sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))
-             for name in rollback_tables(target)}
-    queries.update((name,sql.SQL(query)) for name,query in ROLLBACK_RETAINED.get(target,()))
-    if not queries:return {}
+def _rollback_counts(db,versions):
+    """One statement snapshot for all dropped tables and retained predicates in this check."""
+    counts={version:{} for version in versions}
+    queries={}
+    for version in counts:
+        for name in rollback_tables(version):
+            queries[version,name]=sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))
+        for name,query in ROLLBACK_RETAINED.get(version,()):
+            queries[version,name]=sql.SQL(query)
+    if not queries:return counts
     columns=sql.SQL(', ').join(sql.SQL('({})').format(query) for query in queries.values())
     row=db.execute(sql.SQL('SELECT {}').format(columns)).fetchone()
-    # A scalar subquery whose visibility/snapshot HAVING failed yields NULL, never zero.
-    if row is None or None in row:
-        raise ValueError(f'rollback{target}_requires_full_visibility_and_fresh_snapshot')
-    counts=dict(zip(queries,row,strict=True))
-    if any(counts.values()):raise ValueError(f'rollback{target}_tables_hold_rows: stop and ask JT')
+    if row is None:
+        raise ValueError(f'rollback{versions[0]}_requires_full_visibility_and_fresh_snapshot')
+    for (version,name),value in zip(queries,row,strict=True):
+        # A scalar subquery whose visibility/snapshot HAVING failed yields NULL, never zero.
+        if value is None:
+            raise ValueError(f'rollback{version}_requires_full_visibility_and_fresh_snapshot')
+        counts[version][name]=value
+    for version,values in counts.items():
+        if any(values.values()):raise ValueError(f'rollback{version}_tables_hold_rows: stop and ask JT')
     return counts
 
 
+def rollback_rows(db,target):
+    """Per-migration check, including internal migrations used by the rehearsal."""
+    return _rollback_counts(db,[target])[target]
+
+
 def rollback_step_rows(db,target):
-    """Read-only check for undoing one Hong Kong step (`--check-rollback N`): every migration the step applied,
-    newest first (67 -> 63: 0067, 0066, 0065, 0064; 71 -> 67: 0071, 0070, 0069, 0068), each through rollback_rows. A
-    step's downs then run in that order; each down still refuses on its own guard (0067: staff write audit rows;
-    0065: password hashes; 0069: unerased trace rows; 0071: rows it reads first, ROLLBACK_RETAINED)."""
-    return {version:rollback_rows(db,version) for version in reversed(chain_versions(target))}
+    """Check every down newest first before running any. S26 needs a single READ COMMITTED
+    snapshot across all four versions, including both ways an avatar can block a downgrade."""
+    if inside_chain(target):raise ValueError(f'HK schema{target} cutover incomplete')
+    versions=chain_versions(target)[::-1]
+    if target==76:return _rollback_counts(db,versions)
+    return {version:rollback_rows(db,version) for version in versions}
 
 
 def rollback59_rows(db):
@@ -492,7 +508,7 @@ def resume_schema59(control,backups,*,schema_root=None):
 
 def resume_schema(control,backups,*,target,schema_root=None):
     """Reconcile the original single-step upgrade to a target >= 60, never a new attempt."""
-    if target<FIRST_SINGLE:raise ValueError('explicit Demo schema resume required')
+    if target<FIRST_SINGLE or inside_chain(target):raise ValueError('explicit Demo schema resume required')
     return _resume_origin_schema(control,backups,target=target,schema_root=schema_root)
 
 
@@ -562,6 +578,7 @@ def daily_base(control,root,previous):
     base=root/anchor
     manifest=checkpoint.verified(base/'manifest.json')
     if (not local_database_target() or marker['state']!='COMPLETE'
+            or marker.get('from_version')!=CHAIN_FROM.get(current[-1])
             or prior['lineage']!=manifest['lineage'] or marker['lineage']!=manifest['lineage']
             or manifest['schema']!=current or marker['dump_sha256']!=manifest['dump_sha256']
             or any(not set(prior['fences'][name])<=set(rows) for name,rows in manifest['fences'].items())):
@@ -596,6 +613,8 @@ if __name__=='__main__':
             if not local_database_target():raise ValueError('HK local Demo rollback check required')
             with checkpoint.operator() as (db,_),db.transaction():
                 db.execute('SET TRANSACTION READ ONLY')
+                if migrate.applied(db)!=list(range(1,single[1]+1)):
+                    raise ValueError('exact rollback schema required')
                 counts=rollback_step_rows(db,single[1])
             for version,tables in counts.items():
                 retained=[name for name,_ in ROLLBACK_RETAINED.get(version,())]

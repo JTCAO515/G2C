@@ -26,7 +26,7 @@ from .configuration import (
     authorization, decoded, load_secret_environment, local_database_target,
 )
 from . import checkpoint,demo_quota,hot_switches,local_postgres
-from .schema_chain import signed_anchors
+from .schema_chain import CHAIN_FROM,signed_anchors
 
 
 def control():return Path(os.environ['CJ_DEPLOY_CONTROL'])
@@ -69,11 +69,12 @@ def _runtime_gate(database, runtime):
             if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
                 raise ValueError('HK service and chip cutover incomplete')
         # Anchors after the 59 chain: one per single step, one per reviewed chain (deploy/hk/schema_chain.py; the 67
-        # chain from 63 has none for 64..66, the 71 chain from 67 none for 68..70, and an image whose newest
-        # migration lies inside a chain refuses).
+        # chain from 63 has none for 64..66, the 71 chain from 67 none for 68..70, the 76 chain from 72 none for 73..75). An image whose newest
+        # migration lies inside a chain refuses.
         for target in signed_anchors(checkpoint.versions()[-1]):
             marker=checkpoint.verified(control()/f'demo-schema{target}.json')
-            if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
+            if (marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']
+                    or marker.get('from_version')!=CHAIN_FROM.get(target)):
                 raise ValueError(f'HK schema{target} cutover incomplete')
 
 

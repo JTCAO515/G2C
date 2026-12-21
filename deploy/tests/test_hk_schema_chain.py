@@ -20,22 +20,33 @@ PROGRAM = PROGRAM_PATH.read_text()
 GATE = (ROOT / 'deploy/release-tools/step-gate.sh').read_text()
 
 
-def constant(name):
-    [value] = [n.value for n in ast.parse(PROGRAM).body if isinstance(n, ast.Assign)
+S25_SOURCE = '9401dbb74d9da97b340c000a3f8b04d43176c64c'
+
+
+def at_s25(name):
+    return subprocess.check_output(['git', 'show', S25_SOURCE + ':' + name], cwd=ROOT, text=True)
+
+
+S25_PROGRAM = at_s25('deploy/release-tools/step-release-program.py')
+S25_GATE = at_s25('deploy/release-tools/step-gate.sh')
+
+
+def constant(name, program=PROGRAM):
+    [value] = [n.value for n in ast.parse(program).body if isinstance(n, ast.Assign)
                and [t.id for t in n.targets if isinstance(t, ast.Name)] == [name]]
     return value
 
 
-def program_module():
+def program_module(source=PROGRAM):
     namespace = {'__name__': 'step_release_program', '__file__': str(PROGRAM_PATH)}
-    exec(compile(PROGRAM, str(PROGRAM_PATH), 'exec'), namespace)
+    exec(compile(source, str(PROGRAM_PATH), 'exec'), namespace)
     return namespace
 
 
 def test_chain_table():
     # 70: 67 added by S24 (coordinator 1363), widened to 71: 67 when 0071 joined S24 (coordinator 12-15, stop 6)
-    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 71: 67} and schema_chain.FIRST_SINGLE == 60
-    assert [v for v in range(50, 73) if schema_chain.inside_chain(v)] == [56, 57, 58, 64, 65, 66, 68, 69, 70]
+    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 71: 67, 76: 72} and schema_chain.FIRST_SINGLE == 60
+    assert [v for v in range(50, 77) if schema_chain.inside_chain(v)] == [56, 57, 58, 64, 65, 66, 68, 69, 70, 73, 74, 75]
     assert schema_chain.signed_anchors(63) == [60, 61, 62, 63]
     assert schema_chain.signed_anchors(67) == [60, 61, 62, 63, 67]
     for inner in (64, 65, 66, 68, 69):
@@ -207,7 +218,7 @@ def test_check_rollback_reads_each_retained_column(version, columns):
     retained = dict(demo_schema.ROLLBACK_RETAINED[version])
     assert list(retained) == [f'{table}[{column}]' for table, column in columns]
     assert demo_schema.rollback_tables(version) == ()
-    assert schema_chain.chain_versions(version) == [version]
+    assert version in schema_chain.chain_versions(76)
     [migration] = [m for m in demo_schema.migrate.load() if m['version'] == version]
     down = (ROOT / migration['down']).read_text()
     for table, column in columns:
@@ -225,20 +236,20 @@ def test_check_rollback_reads_each_retained_column(version, columns):
         db = Mock()
         db.execute.return_value.fetchone.return_value = tuple(int(part == query) for part in retained.values())
         with pytest.raises(ValueError, match=f'rollback{version}_tables_hold_rows'):
-            demo_schema.rollback_step_rows(db, version)
+            demo_schema.rollback_rows(db, version)
         db.execute.assert_called_once()
         statement = db.execute.call_args.args[0].as_string()
         assert statement == 'SELECT ' + ', '.join(f'({part})' for part in retained.values())
         db.execute.return_value.fetchone.return_value = tuple(None if part == query else 0 for part in retained.values())
         with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
-            demo_schema.rollback_step_rows(db, version)
+            demo_schema.rollback_rows(db, version)
     db = Mock()
     db.execute.return_value.fetchone.return_value = (0,) * len(columns)
-    assert demo_schema.rollback_step_rows(db, version) == {version: dict.fromkeys(retained, 0)}
+    assert demo_schema.rollback_rows(db, version) == dict.fromkeys(retained, 0)
     db.execute.assert_called_once()
     db.execute.return_value.fetchone.return_value = None
     with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
-        demo_schema.rollback_step_rows(db, version)
+        demo_schema.rollback_rows(db, version)
 
 
 def test_check_rollback_73_reads_the_rows_0073_down_refuses():
@@ -249,7 +260,7 @@ def test_check_rollback_73_reads_the_rows_0073_down_refuses():
     retained = dict(demo_schema.ROLLBACK_RETAINED[73])
     assert list(retained) == ['cj_trip_ops_proposal[message_scope /]']
     assert demo_schema.rollback_tables(73) == ()
-    assert schema_chain.chain_versions(73) == [73]
+    assert schema_chain.chain_versions(76)[0] == 73
     [migration] = [m for m in demo_schema.migrate.load() if m['version'] == 73]
     down = (ROOT / migration['down']).read_text()
     up = (ROOT / migration['file']).read_text()
@@ -264,15 +275,15 @@ def test_check_rollback_73_reads_the_rows_0073_down_refuses():
                      " AND current_setting('transaction_isolation') IN ('read committed','read uncommitted')")
     db = Mock()
     db.execute.return_value.fetchone.return_value = (0,)
-    assert demo_schema.rollback_step_rows(db, 73) == {73: {'cj_trip_ops_proposal[message_scope /]': 0}}
+    assert demo_schema.rollback_rows(db, 73) == {'cj_trip_ops_proposal[message_scope /]': 0}
     db.execute.assert_called_once()
     assert db.execute.call_args.args[0].as_string() == f'SELECT ({query})'
     db.execute.return_value.fetchone.return_value = (1,)
     with pytest.raises(ValueError, match='rollback73_tables_hold_rows'):
-        demo_schema.rollback_step_rows(db, 73)
+        demo_schema.rollback_rows(db, 73)
     db.execute.return_value.fetchone.return_value = (None,)
     with pytest.raises(ValueError, match='requires_full_visibility_and_fresh_snapshot'):
-        demo_schema.rollback_step_rows(db, 73)
+        demo_schema.rollback_rows(db, 73)
 
 
 def test_rollback71_counts_dropped_tables_and_both_retained_conditions_in_one_read():
@@ -317,15 +328,16 @@ def test_rollback75_cannot_combine_two_clear_counts_from_different_snapshots():
     db = Mock()
     db.execute.side_effect = execute
     with pytest.raises(ValueError, match='rollback75_tables_hold_rows'):
-        demo_schema.rollback_step_rows(db, 75)
+        demo_schema.rollback_rows(db, 75)
     db.execute.assert_called_once()
 
 
-def test_the_71_chain_forces_no_gated_role(monkeypatch):
+@pytest.mark.parametrize('target', [71, 72, 76])
+def test_preexisting_gated_roles_are_only_checked(monkeypatch, target):
     seen = []
     monkeypatch.setattr(demo_schema, '_gated_role_nologin', lambda db, role, **kw: seen.append((role, kw['apply'])))
-    demo_schema._login_gated_roles_nologin(None, 71, applying=True, control=None, lineage='L')
-    # 0068-0071 create no role: 0063's and 0066's roles are only checked (NOLOGIN, or LOGIN with JT's marker)
+    demo_schema._login_gated_roles_nologin(None, target, applying=True, control=None, lineage='L')
+    # 0068-0076 create no role: 0063's and 0066's roles are only checked (NOLOGIN, or LOGIN with JT's marker)
     assert seen == [('cj_signin_admin', False), ('cj_signin_worker', False)]
 
 
@@ -336,7 +348,7 @@ S24_MEMORY_TABLES = ('cj_memory_item_span', 'cj_memory_consent_event', 'cj_memor
 def test_release_program_is_the_71_to_72_step():
     """Was test_release_program_is_the_67_to_71_chain (S24); S25 (coordinator 12-16, stop 6 approval A): the 67 -> 71
     chain and 0071 lines became their 71 -> 72 counterparts; the pool-account checks are unchanged."""
-    module = program_module()
+    module = program_module(S25_PROGRAM)
     assert (module['FROM'], module['TARGET']) == (71, 72)
     migrations = {f'backend/migrations/{m}' for m in (
         '0072_traveler_profile.sql', 'down/0072_traveler_profile.down.sql')}
@@ -353,13 +365,13 @@ def test_release_program_is_the_71_to_72_step():
     pool_count = module['POOL_COUNT']
     compile(pool_count, 'POOL_COUNT', 'exec')
     assert "SET TRANSACTION READ ONLY" in pool_count and repr(module['POOL_ROWS']) in pool_count
-    assert PROGRAM.count("pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))") == 1
-    assert PROGRAM.count("if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool:raise") == 1
-    assert PROGRAM.count("if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool:raise") == 1
-    assert PROGRAM.count('POOL_COUNT') == 4
-    preflight_part = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
+    assert S25_PROGRAM.count("pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))") == 1
+    assert S25_PROGRAM.count("if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool:raise") == 1
+    assert S25_PROGRAM.count("if pool_rows(run(gate['operator_image_id'],POOL_COUNT))!=pool:raise") == 1
+    assert S25_PROGRAM.count('POOL_COUNT') == 4
+    preflight_part = S25_PROGRAM[:S25_PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
     assert "pool=pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))" in preflight_part
-    apply_part = PROGRAM[PROGRAM.index("if '--apply'not in args:return"):]
+    apply_part = S25_PROGRAM[S25_PROGRAM.index("if '--apply'not in args:return"):]
     stop = apply_part.index("command(base+['stop','-t','20','worker'])")
     before_upgrade = apply_part.index("if pool_rows(run(gate['previous_operator_image_id'],POOL_COUNT))!=pool")
     upgrade = apply_part.index("printed=run(gate['operator_image_id'],upgrade,write=True)")
@@ -387,13 +399,13 @@ def test_release_program_is_the_71_to_72_step():
     assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 37
     assert module['POOL_ROWS'] not in qualify
     assert module['CHAIN_PROGRAM'].endswith('schema_chain.chain_versions(72)]))') and module['CHAIN_EXPECTED'] == [None, [72]]
-    preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
+    preflight = S25_PROGRAM[:S25_PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
     assert 'CHAIN_PROGRAM' in preflight and 'MIGRATION_PROGRAM' in preflight and 'QUALIFY_NAMES_PROGRAM' in preflight
-    assert 'nothing of 0072' in PROGRAM and 'cj_traveler_profile empty' in PROGRAM and '0064-0067 required' not in PROGRAM
+    assert 'nothing of 0072' in S25_PROGRAM and 'cj_traveler_profile empty' in S25_PROGRAM and '0064-0067 required' not in S25_PROGRAM
 
 
 def test_readback_71_covers_every_new_table_and_keeps_the_s21_queries():
-    module = program_module()
+    module = program_module(S25_PROGRAM)
     readback = module['READBACK']
     s21 = [q for q in readback if 'cj_signin_admin' in q or 'cj_roadbook_place_cache' in q or 'cj_message_scope' in q
            or 'prosecdef ORDER BY 1' in q]
@@ -445,28 +457,28 @@ def test_readback_70_column_counts_match_the_migration_text():
 def test_s25_source_list_matches_the_gate_script():
     """Was test_s24_source_list_matches_the_gate_script (S24, ten merges, the 67 -> 71 chain line); S25 (coordinator
     12-16, stop 6 approval A): four merges, step72 directory, and 72 is no chain."""
-    contains = ast.literal_eval(constant('SOURCE_CONTAINS'))
+    contains = ast.literal_eval(constant('SOURCE_CONTAINS', S25_PROGRAM))
     assert len(contains) == 4 and len(set(contains.values())) == 4
     assert all(re.fullmatch('#[0-9]{4} .+', k) and re.fullmatch('[0-9a-f]{40}', v) for k, v in contains.items())
     assert {k.split()[0] for k in contains} == {'#3315', '#3320', '#3327', '#3328'}
     assert contains['#3315 0072_traveler_profile'] == 'd91f543f3c61638ad0d8abd6736d839f9a0510ea'
-    assert f'-eq {len(contains)} ]]' in GATE and 'S25 list must have 4 merges' in GATE
-    assert 'DIR=/srv/g2c-beta/probes/step72-release-2026MMDD' in GATE and 'step72-release-20261[12][0-9]{2}$' in GATE
+    assert f'-eq {len(contains)} ]]' in S25_GATE and 'S25 list must have 4 merges' in S25_GATE
+    assert 'DIR=/srv/g2c-beta/probes/step72-release-2026MMDD' in S25_GATE and 'step72-release-20261[12][0-9]{2}$' in S25_GATE
     # 72 is no chain: SOURCE must carry this chain table, which has no 72
-    line = next(l for l in (ROOT / 'deploy/hk/schema_chain.py').read_text().splitlines() if l.startswith('CHAIN_FROM='))
-    assert f"grep -qx '{line}'" in GATE and '72:' not in line
+    line = next(l for l in at_s25('deploy/hk/schema_chain.py').splitlines() if l.startswith('CHAIN_FROM='))
+    assert f"grep -qx '{line}'" in S25_GATE and '72:' not in line
     # and SOURCE carries the reviewed schema_chain.py byte for byte, and moves forward from the live source
-    blob = subprocess.run(['git', 'hash-object', str(ROOT / 'deploy/hk/schema_chain.py')], capture_output=True,
-                          text=True, check=True).stdout.strip()
-    assert f'CHAIN_BLOB={blob}\n' in GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in GATE
-    assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in GATE
-    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in GATE
-    assert 'CONTENT_B' not in GATE and 'content_b' not in GATE
+    blob = subprocess.check_output(['git', 'rev-parse', S25_SOURCE + ':deploy/hk/schema_chain.py'],
+                                   cwd=ROOT, text=True).strip()
+    assert f'CHAIN_BLOB={blob}\n' in S25_GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in S25_GATE
+    assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in S25_GATE
+    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in S25_GATE
+    assert 'CONTENT_B' not in S25_GATE and 'content_b' not in S25_GATE
 
 
 def test_program_refuses_a_gate_without_exactly_the_s25_list(tmp_path):
     """Was test_program_refuses_a_gate_without_exactly_the_s24_list; the S24 list itself is now a wrong list."""
-    module = program_module()
+    module = program_module(S25_PROGRAM)
     contains = dict(module['SOURCE_CONTAINS'])
     s24 = ast.literal_eval([n.value for n in ast.parse(S24_PROGRAM).body if isinstance(n, ast.Assign)
                             and [t.id for t in n.targets if isinstance(t, ast.Name)] == ['SOURCE_CONTAINS']][0])
@@ -554,3 +566,86 @@ def test_gate_source_ci_evidence_must_name_this_source_and_image(tmp_path, chang
     missing = subprocess.run([sys.executable, '-', str(tmp_path / 'absent.json'), source, image],
                              input=evidence_program(), text=True, capture_output=True)
     assert missing.returncode != 0 and missing.stdout == ''
+
+
+def test_the_76_chain_from_72():
+    assert schema_chain.signed_anchors(76) == [60, 61, 62, 63, 67, 71, 72, 76]
+    assert schema_chain.prior_anchors(76) == [59, 60, 61, 62, 63, 67, 71, 72]
+    assert schema_chain.chain_versions(76) == [73, 74, 75, 76]
+    assert demo_schema._previous(76) == list(range(1, 73))
+    assert demo_schema._supported(76)
+    assert demo_schema.single_command(['--target', '76']) == ('target', 76)
+    assert demo_schema.single_command(['--check-rollback', '76']) == ('check-rollback', 76)
+    assert demo_schema.single_command(['--resume-schema76']) == ('resume-schema', 76)
+    for inner in (73, 74, 75):
+        assert not demo_schema._supported(inner)
+        for args in (['--target', str(inner)], ['--check-rollback', str(inner)], [f'--resume-schema{inner}']):
+            assert demo_schema.single_command(args) is None
+        with pytest.raises(ValueError, match=f'HK schema{inner} cutover incomplete'):
+            schema_chain.signed_anchors(inner)
+        with pytest.raises(ValueError, match='explicit Demo schema resume required'):
+            demo_schema.resume_schema(None, None, target=inner)
+        with pytest.raises(ValueError, match='cutover incomplete'):
+            demo_schema.rollback_step_rows(None, inner)
+
+
+def test_s26_six_blockers_share_one_statement_snapshot():
+    from unittest.mock import Mock
+
+    targets = [76, 75, 74, 73]
+    predicates = [(v, name, query) for v in targets for name, query in demo_schema.ROLLBACK_RETAINED[v]]
+    assert len(predicates) == 6
+    db = Mock()
+    db.execute.return_value.fetchone.return_value = (0,) * 6
+    counts = demo_schema.rollback_step_rows(db, 76)
+    assert list(counts) == targets
+    assert counts == {v: dict.fromkeys(dict(demo_schema.ROLLBACK_RETAINED[v]), 0) for v in targets}
+    db.execute.assert_called_once()
+    assert db.execute.call_args.args[0].as_string() == 'SELECT ' + ', '.join(f'({sql})' for _, _, sql in predicates)
+    for index, (version, _, _) in enumerate(predicates):
+        for value, reason in [(1, 'tables_hold_rows'), (None, 'requires_full_visibility_and_fresh_snapshot')]:
+            db.reset_mock()
+            db.execute.return_value.fetchone.return_value = tuple(value if i == index else 0 for i in range(6))
+            with pytest.raises(ValueError, match=f'rollback{version}_{reason}'):
+                demo_schema.rollback_step_rows(db, 76)
+            db.execute.assert_called_once()
+
+
+def test_s26_source_chain_and_gate_must_ship_together():
+    module = program_module()
+    assert (module['FROM'], module['TARGET']) == (72, 76)
+    assert module['CHAIN_EXPECTED'] == [72, [73, 74, 75, 76]]
+    assert 'schema_chain.chain_versions(76)' in module['CHAIN_PROGRAM']
+    assert 'demo_schema.rollback_step_rows(db,76)' in module['QUALIFY']
+    assert 'schema_chain.signed_anchors(76)' in module['QUALIFY']
+    assert module['READBACK_72'] == program_module(S25_PROGRAM)['READBACK']
+    assert module['READBACK'].keys() >= module['READBACK_72'].keys()
+    chain = ROOT / 'deploy/hk/schema_chain.py'
+    blob = subprocess.check_output(['git', 'hash-object', str(chain)], cwd=ROOT, text=True).strip()
+    line = next(l for l in chain.read_text().splitlines() if l.startswith('CHAIN_FROM='))
+    assert f"grep -qx '{line}'" in GATE and '76:72' in line
+    assert f'CHAIN_BLOB={blob}\n' in GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in GATE
+    assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in GATE
+    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in GATE
+    assert 'CONTENT_B' not in GATE and 'content_b' not in GATE
+
+
+def test_s26_daily_backup_requires_the_original_chain_start(tmp_path, monkeypatch):
+    control = tmp_path / 'control'
+    root = tmp_path / 'backups'
+    versions = list(range(1, 77))
+    base = root / 'demo-schema76'
+    marker = dict(state='COMPLETE', lineage='original', dump_sha256='test', from_version=72)
+    signed = {
+        root / 'previous' / 'manifest.json': dict(schema=versions[:72], lineage='original', fences={'memory': ['a']}),
+        base / 'manifest.json': dict(schema=versions, lineage='original', fences={'memory': ['a']}, dump_sha256='test'),
+        control / 'demo-schema76.json': marker,
+    }
+    monkeypatch.setattr(demo_schema.checkpoint, 'verified', signed.__getitem__)
+    monkeypatch.setattr(demo_schema.checkpoint, 'versions', lambda: versions)
+    monkeypatch.setattr(demo_schema, 'local_database_target', lambda: True)
+    assert demo_schema.daily_base(control, root, 'previous') == base
+    for wrong in (71, 75, None):
+        marker['from_version'] = wrong
+        with pytest.raises(ValueError, match='original signed Demo backup base required'):
+            demo_schema.daily_base(control, root, 'previous')

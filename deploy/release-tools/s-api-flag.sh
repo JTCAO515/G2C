@@ -1,38 +1,37 @@
 #!/bin/bash
-# Turn CJ_ME_PROFILE on or off in /srv/g2c-beta/api.env (build 101 #1883; S25, coordinator 12-16: the tool ships with S25,
-# the switch is written only on the coordinator's separate order, after the TestFlight build with the Me page is
-# installed and privacy policy 1.7 is read back live).
+# Set one API-only Me switch in /srv/g2c-beta/api.env, on the coordinator's separate order:
+# - CJ_ME_PROFILE (#1883): after the compatible build is installed and the privacy policy is read back.
+# - CJ_ME_MEMORY_UPDATES (#3399): after schema 0076, typed API and privacy readiness are verified.
+# - CJ_ME_AVATAR (#3379): after schema 0075, policy and disclosure are verified and Build 102 is installed and checked.
+# Image registration below checks configuration compatibility. The release owner verifies these release prerequisites.
 # Derived from the reviewed step-21 annex tool coord/notes/s-step68-scripts/s-api-flag.sh (CJ_LIO_ANSWER_RICH, sha
 # 24d8eb29da48) with the retired CJ_LIO_TRIP_AUTOSAVE pair logic taken out; the same rules as s-worker-flag.sh:
 # - api.env holds the api's secrets: the file is never copied and no line of it is printed. Only its sha256 is
 #   reported. `set` appends exactly one line, `unset` deletes exactly that line; every other line stays byte for byte.
-# - one key only, CJ_ME_PROFILE (cj_api.me_profile.profile_enabled: 'off' or 'on', anything else is off and logged);
-#   `set` takes only `on`; off means `unset` (the reader's default). CJ_ME_PROFILE_MIN_AGE is never written here
-#   (absent = 18, the privacy policy's). Refused if the name is in common.env (the loader would refuse to start) or in
-#   worker.env (the API is its only reader). The running image must register it in LIO_SWITCHES (#1883, merged fc05e602;
-#   S24 59fef782 does not register it, the S25 image does).
+# - `set` takes only `on`; `unset` restores the default off. CJ_ME_PROFILE_MIN_AGE is outside this tool's scope.
+#   Refused if a managed name is in common.env, worker.env or switches.env.
+#   The running image must accept the selected name in api.env.
 # - only the api is recreated (`up -d --no-deps --force-recreate api`; worker and migrate untouched); about half a
 #   minute without the App's API. Tell the coordinator before every run that changes something.
-# - read-back runs load_secret_environment('api') in a short-lived process inside the running api and prints only
-#   this key's value, masked (the process reads it itself, so `docker exec env` cannot see it).
+# - read-back runs load_secret_environment('api') inside the running api and reports only the managed settings.
 # - one api/worker change at a time: the same lock as s-common-flag.sh and s-worker-flag.sh.
-# - rollback: an image older than #1883 refuses the name in api.env; `unset CJ_ME_PROFILE` before rolling back to S24
-#   59fef782 or older.
-# usage: s-api-flag.sh set CJ_ME_PROFILE=on
-#        s-api-flag.sh unset CJ_ME_PROFILE <sha256-before-the-set|unchecked>
+# - rollback: remove any key the target image does not accept before switching images. Undo multiple changes in reverse order.
+# usage: s-api-flag.sh set <CJ_ME_PROFILE|CJ_ME_MEMORY_UPDATES|CJ_ME_AVATAR>=on
+#        s-api-flag.sh unset <CJ_ME_PROFILE|CJ_ME_MEMORY_UPDATES|CJ_ME_AVATAR> <sha256-before-the-set|unchecked>
 #            the sha256 is the "before" value printed by the `set` run being undone. The line is removed only if the
 #            result equals it byte for byte; otherwise nothing is written (stop and tell the coordinator).
 #            `unchecked` skips that comparison only; use it only when the coordinator says so.
 #        s-api-flag.sh show
-#            api.env sha256, how often the name occurs (api.env, common.env, worker.env), what the running api reads
-#            for it, preflight, registration.
+#            api.env sha256, managed key counts/locations, what the running image reads, preflight and registration.
 set -euo pipefail
 MODE=${1:?set|unset|show}; shift
+KEYS='CJ_ME_(PROFILE|MEMORY_UPDATES|AVATAR)'
+KEY_HELP='CJ_ME_PROFILE|CJ_ME_MEMORY_UPDATES|CJ_ME_AVATAR'
 case "$MODE" in
-    set) { [ $# -eq 1 ] && [[ "$1" =~ ^CJ_ME_PROFILE=on$ ]]; } \
-             || { echo 'set CJ_ME_PROFILE=on' >&2; exit 1; };;
-    unset) { [ $# -eq 2 ] && [ "$1" = CJ_ME_PROFILE ] && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
-               || { echo 'unset CJ_ME_PROFILE <sha256|unchecked>' >&2; exit 1; };;
+    set) { [ $# -eq 1 ] && [[ "$1" =~ ^${KEYS}=on$ ]]; } \
+             || { echo "set <$KEY_HELP>=on" >&2; exit 1; };;
+    unset) { [ $# -eq 2 ] && [[ "$1" =~ ^${KEYS}$ && "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
+               || { echo "unset <$KEY_HELP> <sha256|unchecked>" >&2; exit 1; };;
     show) [ $# -eq 0 ] || { echo 'show takes no argument' >&2; exit 1; };;
     *) echo 'set|unset|show' >&2; exit 1;;
 esac
@@ -42,9 +41,13 @@ timeout 1800 "${SSH[@]}" "python3 - $MODE $*" <<'PY'
 import fcntl,hashlib,json,os,re,signal,stat,subprocess,sys,time
 from datetime import datetime,timezone
 from pathlib import Path
+if sys.flags.optimize:
+    raise SystemExit('release checks require Python assertions')
+
 R=Path('/srv/g2c-beta');A=R/'api.env';COMMON=R/'common.env';WORKER=R/'worker.env';NAME='g2c-beta-api-1'
-PROFILE='CJ_ME_PROFILE';ON={PROFILE:'on'}   # the only key `set` writes and its only value
-KEYS=(PROFILE,)                             # the names counted and read back
+PROFILE='CJ_ME_PROFILE';MEMORY_UPDATES='CJ_ME_MEMORY_UPDATES';AVATAR='CJ_ME_AVATAR'
+KEYS=(PROFILE,MEMORY_UPDATES,AVATAR)
+ON=dict.fromkeys(KEYS,'on')
 OWNER=(10001,10001);LIMIT=65536   # compose runs the api as 10001:10001; the loader reads at most 65536 bytes
 mode=sys.argv[1]
 if mode=='set':
@@ -52,7 +55,7 @@ if mode=='set':
     key,value=sys.argv[2].split('=',1);assert key in ON and value==ON[key],'bad argument'
 elif mode=='unset':
     assert len(sys.argv)==4,'bad argument'
-    key,expect=sys.argv[2],sys.argv[3];assert key==PROFILE and re.fullmatch(r'[0-9a-f]{64}|unchecked',expect),'bad argument'
+    key,expect=sys.argv[2],sys.argv[3];assert key in ON and re.fullmatch(r'[0-9a-f]{64}|unchecked',expect),'bad argument'
 else:assert mode=='show' and len(sys.argv)==2,'bad argument';key=None
 digest=lambda b:hashlib.sha256(b).hexdigest()
 def sh(argv,timeout=120):
@@ -78,19 +81,46 @@ def in_api(code):
                      stderr=subprocess.DEVNULL,universal_newlines=True,timeout=90)
     lines=(r.stdout or '').strip().splitlines()
     return json.loads(lines[-1]) if r.returncode==0 and lines else None
-# Runs inside the api. Only this key's value is printed, and masked again on the host.
-PROBE=("import json,os\nimport deploy.hk.configuration as c\n"
-       "k=sorted(c.LIO_SWITCHES&set(%r))\nc.load_secret_environment('api')\n"
-       "s={x:os.environ.get(x) for x in %r}\n"
-       "print(json.dumps(dict(known=k,seen=s)))")%(KEYS,KEYS)
+# Runs inside the API. The memory switch is registered in the API loader, outside LIO_SWITCHES. Test acceptance with
+# dummy values in the container's private /tmp, never by copying the real secret file.
+PROBE="""import json,os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from deploy.hk import configuration as c, hot_switches
+
+keys=%r
+memory=%r
+known=c.LIO_SWITCHES.intersection(keys)
+hot=sorted(set(hot_switches.read('api')).intersection(keys))
+c.load_secret_environment('api')
+seen={k:os.environ.get(k) for k in keys}
+seen={k:(v if v in (None,'on','off') else 'unexpected') for k,v in seen.items()}
+os.environ.clear()
+with TemporaryDirectory(dir='/tmp') as directory:
+    root=Path(directory)
+    required=c.SECRET_FILES['api']['api']
+    path=root/'api.env'
+    path.touch(mode=0o600)
+    path.write_text(''.join(k+'=fixture-only\\n' for k in sorted(required))+memory+'=on\\n')
+    try:
+        c.load_secret_environment('api',root=root)
+    except ValueError as error:
+        if str(error)!='explicit_secret_environment_fields_required':
+            raise
+    else:
+        if os.environ.get(memory)=='on':
+            known=known|{memory}
+print(json.dumps(dict(known=sorted(known),seen=seen,hot=hot)))
+"""%(KEYS,MEMORY_UPDATES)
 def probe():
-    """(the running image registers PROFILE in LIO_SWITCHES, what the api's loader reads for it) in one process."""
     got=in_api(PROBE)
-    if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(KEYS):return False,'readback_failed'
-    registered=set(got.get('known') or ())
-    # Only these names and their values leave the host; anything but a short lowercase word is masked.
-    return PROFILE in registered,{k:(v if v is None or (isinstance(v,str) and re.fullmatch(r'[a-z]{1,8}',v)) else 'unexpected') for k,v in got['seen'].items()}
-def readback():return probe()[1]
+    if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(KEYS):
+        return (), 'readback_failed', ()
+    seen={k:(v if v in (None,'on','off') else 'unexpected') for k,v in got['seen'].items()}
+    return got['known'],seen,got['hot']
+def readback():
+    _,seen,hot=probe()
+    return seen if not hot else 'hot_setting_conflict'
 def same(a,b):return isinstance(a,dict) and isinstance(b,dict) and a==b
 def state():return json.loads(sh(['docker','inspect',NAME])[1])[0]
 def preflight():
@@ -109,11 +139,13 @@ def preflight():
     return dict(image_matches=image_matches,common_names_known=common<=created)
 if mode=='show':
     raw=read_api()
-    got=in_api(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
+    reg,seen,hot=probe()
     print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in KEYS},
                           in_common={k:k.encode() in names(COMMON.read_bytes()) for k in KEYS},
-                          in_worker={k:k.encode() in names(WORKER.read_bytes()) for k in KEYS},seen=readback(),
-                          preflight=preflight(),registered=dict(profile=PROFILE in reg)),sort_keys=True));sys.exit(0)
+                          in_worker={k:k.encode() in names(WORKER.read_bytes()) for k in KEYS},seen=seen,
+                          in_hot={k:k in hot for k in KEYS} if isinstance(seen,dict) else None,
+                          preflight=preflight(),registered=dict(profile=PROFILE in reg,memory_updates=MEMORY_UPDATES in reg,
+                                                               avatar=AVATAR in reg)),sort_keys=True));sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh and s-worker-flag.sh.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')
 try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -121,11 +153,14 @@ except OSError:raise SystemExit('another api/worker flag change is running')
 raw=read_api();before=digest(raw)
 for k in KEYS:assert count(raw,k)<=1,'a switch appears twice in api.env'
 # Never into common.env: the loader refuses to start when an api.env name is already in the environment, and a line
-# left there would keep the profile routes on after `unset` here. Never in worker.env: the API is the only reader.
+# left there could keep the API routes on after `unset` here. Never in worker.env: the API is the only reader.
 common=names(COMMON.read_bytes())
 for k in KEYS:assert k.encode() not in common,k+' is in common.env; the api would refuse to start or keep reading it'
 worker=names(WORKER.read_bytes())
 for k in KEYS:assert k.encode() not in worker,k+' is in worker.env; the API is its only reader: take it off there first'
+known,pre,hot=probe()
+assert isinstance(pre,dict),'read-back before the change failed'
+assert not hot,'a managed key is in switches.env; use only api.env'
 lines=raw.split(b'\n');line=(key+'='+ON.get(key,'')).encode()
 without=lambda ls,k:[l for l in ls if l.split(b'=',1)[0]!=k.encode()]
 touched=(key,)
@@ -147,9 +182,7 @@ assert others(new)==others(raw),'a line other than the keys would change'
 checks=preflight()
 assert checks['image_matches'],'running api image differs from compose.env CJ_BETA_IMAGE'
 assert checks['common_names_known'],'common.env has names the running api was not created with'
-known,pre=probe()
-assert isinstance(pre,dict),'read-back before the change failed'
-assert known,'the running image does not register this key'
+assert key in known,'the running image does not register this key'
 backup=sh(['systemctl','is-active','g2c-beta-backup.service'])[1]
 assert backup in('inactive','failed'),'backup running'
 signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
