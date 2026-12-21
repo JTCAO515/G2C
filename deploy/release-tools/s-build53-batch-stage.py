@@ -1,4 +1,4 @@
-"""Bind the original host deployer to the reviewed S26 batch and its actual predecessor."""
+"""Bind the S26 schema step or the explicit S26.1 app-only stage to its reviewed predecessor."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -13,6 +13,30 @@ CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
 OPERATOR=CODE / 'hk-operator.py'
+S26 = '827ec5dd000541941faaf00e2b8c4c83f13a6c2e'
+S26_IMAGE = 'sha256:f86534e119cc86183e872d55b2913297f3fe674f7ca1ab6a3f38dc1e18a9419f'
+BUILD_102 = '06160be583e8922613934a6a927a312932270d38'
+
+
+def check_s261_source(source, previous):
+    if previous != S26:
+        raise SystemExit('S26.1 requires the reviewed S26 predecessor')
+    # The final merge SHA is assigned after review. Limit it to this batch on main.
+    history = subprocess.check_output(['git', 'rev-list', '--first-parent', BUILD_102 + '..origin/main'], text=True)
+    if source not in history.splitlines():
+        raise SystemExit('S26.1 requires a main first-parent commit after Build 102')
+    required = {'M\tbackend/cj_api/lio_allergy_offer.py', 'M\tdeploy/hk/manual_test_allocations.py'}
+    allowed = required | {
+        'M\tbackend/cj_api/tests/test_lio_allergy_offer.py',
+        'M\tdeploy/hk/README.md',
+        'M\tdeploy/tests/test_manual_test_allocations.py',
+        'M\tdeploy/release-tools/s-build53-batch-stage.py',
+        'M\tdeploy/release-tools/README.md',
+        'A\tdeploy/tests/test_release_tools_s261.py',
+    }
+    changes = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', BUILD_102, source], text=True)
+    if not required <= set(changes.splitlines()) <= allowed:
+        raise SystemExit('source outside the S26.1 application batch')
 
 
 def evidence(source):
@@ -28,22 +52,41 @@ def evidence(source):
 def main():
     if sys.flags.optimize:
         raise SystemExit('release checks require Python assertions')
-    phase,source,previous,run=sys.argv[1:]
+    app_only = sys.argv[1:2] == ['--s26-1']
+    args = sys.argv[2:] if app_only else sys.argv[1:]
+    if len(args) != 4:
+        raise SystemExit('expected [--s26-1] PHASE SOURCE PREVIOUS RUN')
+    phase, source, previous, run = args
     assert phase in ('stage-permanent','write-gate','readback')
     assert all(re.fullmatch('[a-f0-9]{40}',value) for value in (source,previous)) and source!=previous
     assert re.fullmatch(r'b-smoke-20261118-[2-9][0-9]',run)
     assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==source
-    if previous != '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f':
+    if app_only:
+        if not re.fullmatch(r'b-smoke-20261118-[3-9][0-9]', run):
+            raise SystemExit('S26.1 needs a run supported by the full smoke sequence')
+        check_s261_source(source, previous)
+        authority = 'JT 2026-12-21 Build 102 HK Beta S26.1, #3451 and #3436'
+        reason = 'Build 102 Ask Lio and allergy offer, application only, schema 76, preflight and smoke'
+    elif previous != '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f':
         raise SystemExit('S26 requires the reviewed S25.1 predecessor')
+    else:
+        authority = 'JT 2026-12-21 Build 102 HK Beta S26, #3436/7902955122'
+        reason = 'Preflight and smoke for the reviewed 72 to 76 step, after backup, rehearsal, review, CI and notice'
     local,image,digest=evidence(source)
-    _,previous_image,_=evidence(previous)
+    prior,previous_image,_=evidence(previous)
+    if app_only:
+        if previous_image != S26_IMAGE or image == previous_image or not re.fullmatch('sha256:[0-9a-f]{64}', image):
+            raise SystemExit('S26.1 requires the exact S26 image and a distinct new app image')
+        for record, revision in ((local, source), (prior, previous)):
+            if (record['primary']['source'] != revision or record['local']['schema'] != 76
+                    or record['local']['c0'] != 'exact'):
+                raise SystemExit('S26.1 requires matching primary reviews, schema 76 and exact C0')
     ops=runpy.run_path(str(OPERATOR))
     if phase=='write-gate':
         now=datetime.now(timezone.utc)
         raw=json.dumps(dict(local['primary'],image_id=image,previous_source=previous,previous_image_id=previous_image,
            starts_at=now.isoformat(timespec='microseconds'),ends_at=(now+timedelta(minutes=29)).isoformat(timespec='microseconds'),
-           authority='JT 2026-12-21 Build 102 HK Beta S26, #3436/7902955122',
-           reason='Preflight and smoke for the reviewed 72 to 76 step, after backup, rehearsal, review, CI and notice',
+           authority=authority,reason=reason,
            source_bytes_equal=True,imported_source_bytes_equal=True,hk_image_proof_sha256=digest,
            related_reviews=local['related']),sort_keys=True).encode()
         ops['save'](STATE/(run+'-forward-gate.json'),raw)

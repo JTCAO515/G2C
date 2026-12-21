@@ -170,7 +170,9 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
   - 升级后的 `READBACK`（29 条只读查询，逐行比对）：S21 的 13 条在 71 上仍成立，原样保留（0068–0071 不给登录角色授权、不加 SECURITY DEFINER 函数、不给 `cj_message_scope` 加非内部触发器）；新增 8 条读回六张新表：RLS 开且强制、每条策略（命令、PERMISSIVE/RESTRICTIVE、角色）、触发器（启用状态和所调函数）、除属主外的表授权和列授权（运行时没有 DELETE；追踪表运行时只能插 19 列、读 4 列、清空 3 列）、表属主、触发器函数的 SECURITY INVOKER、固定 search_path、属主和只有属主能 EXECUTE；再 8 条读回 0071：四张新表的同类项、`cj_memory_item` 的 `memory_legacy_insert` 策略和运行时对 4 个新列的 UPDATE、两张旧表的 CHECK 约束全部已生效（含 `cj_memory_subject`）。新增查询按 name 和 sql_identifier 类型的列排序，`privilege_type` 例外，但它只有 DELETE、INSERT、SELECT、UPDATE 这几个大写 ASCII 值，所以香港库用什么排序规则都不影响结果。QUALIFY 只打印一行 `SCHEMA71_QUALIFIED`，程序核对这一行；所有镜像内程序在 `python -O`（断言失效）下直接拒跑。`scripts/hk_demo_local_check.py` 在真 PG 上原样执行 EXPECT 和 QUALIFY（resume 路径和一次直接升级各一遍），并逐一制造漂移（旧的和新增的读回各有覆盖），确认 QUALIFY 在对应查询上失败、撤销后通过。
 ### 当前 S26 操作入口
 
-本版 `s-build53-batch-stage.py` 沿用原编号格式与 29 分钟窗口，仅适用现役 S25.1（88ee21d4）到 S26 的预检与冒烟。JT 12 月 21 日授权记录见 [#3436](https://github.com/JTCAO515/G2C/issues/3436#issuecomment-7902955122)。切换由 step76 单独执行，不能用普通应用发布的 apply。下一次换源须更新前版限定和批准依据。
+原四参数 `s-build53-batch-stage.py PHASE S P R` 仅适用 S25.1（88ee21d4）到 S26 的预检与冒烟。JT 12 月 21 日授权记录见 [#3436](https://github.com/JTCAO515/G2C/issues/3436#issuecomment-7902955122)。切换由 step76 单独执行，不能用普通应用发布的 apply。
+
+**S26.1 应用发布**按上文普通应用发布顺序执行。仅第 3、4、7 步改用 `s-build53-batch-stage.py --s26-1 PHASE S P R`，PHASE 依次为 `stage-permanent`、`write-gate`、`readback`。P 固定为 `827ec5dd000541941faaf00e2b8c4c83f13a6c2e`，S 取 Build 102（06160be58）之后包含本批过敏提议与正式登录池工具的受审 main 第一父链合并点。两套原证据均须 schema 76、C0 exact。R 用获分配的全称，末两位 30–99。29 分钟窗口仅供这次应用切换与冒烟。保留现役 Compose operator 和日备镜像。正式池的原账本追加另按 [#3451](https://github.com/JTCAO515/G2C/issues/3451) 执行，过敏提议启用另核 [#3436](https://github.com/JTCAO515/G2C/issues/3436)。
 
 - 不带 `--apply` 是只读 preflight，期望输出 `STEP76_PREFLIGHT_PASS`。
 - 带 `--apply` 才切换，期望输出 `STEP76_CUTOVER_PASS`，同样不能重跑。
