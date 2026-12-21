@@ -69,8 +69,8 @@ struct LioRemindersView: View {
 
     private func sharingCard(_ consent: LioConsent) -> some View {
         let detail = language.text(
-            "When you turn this on, new messages from this account on this device include muted categories, even those off by default. Our Hong Kong service receives the categories without reminder content. The model answering you may receive them to reduce unwanted reminders. Categories stay with each message receipt until you delete your account. Clearing chat won’t remove them. Turning off sharing or AI processing stops sharing with new messages. Turning AI back on won’t restart sharing.",
-            "开启后，本机当前账号每次发新消息都会把关闭的提醒类别（含默认关闭项）发给香港服务，不含具体提醒内容。回答模型可能收到这些类别，以减少主动提醒。类别随每条消息的回执保存至注销账号，清空聊天不会删除。关闭分享或 AI 处理后，新消息不再分享。重新开启 AI 不会自动恢复分享。")
+            "When you turn this on, new messages from this account on this device include muted categories, even those off by default. Our Hong Kong service receives the categories without reminder content. The model answering you may receive them to reduce unwanted reminders. We keep these categories in a record of each message until you delete your account. Clearing chat won’t remove them. Turning off sharing or AI processing stops sharing with new messages. Turning AI back on won’t restart sharing.",
+            "开启后，本机当前账号每次发新消息都会把关闭的提醒类别（含默认关闭项）发给香港服务，不含具体提醒内容。回答模型可能收到这些类别，以减少主动提醒。系统会为每条消息单独记录这些类别，保留至你注销账号，清空聊天不会删除。关闭分享或 AI 处理后，新消息不再分享。重新开启 AI 不会自动恢复分享。")
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Toggle(language.text("Share muted categories with Lio", "与 Lio 分享静音类别"), isOn: Binding(
                 get: { consent.sharesMutedReminders },

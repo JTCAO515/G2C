@@ -342,13 +342,13 @@ struct LioPendingFeedbackSheet: View {
             List {
                 Text(language.text(
                     "Check the original feedback below. If you agree, we’ll check whether it arrived and resend only that entry if it wasn’t received.",
-                    "请核对原反馈。同意后我们会先查收，只有明确未收到时才重发你选的这一条。"))
+                    "请核对下方的反馈。你同意后，我们会先检查是否收到。只有确定没收到，才会重发你选的这一条。"))
                 if busy {
                     ProgressView()
                 } else if let result {
                     Text(result == .sent ? LioAnswerFeedbackFeature.Copy.thanks(language)
-                         : language.text("Delivery unconfirmed. Review the entry before trying again.",
-                                         "暂时无法确认送达，请核对原反馈后再试。"))
+                         : language.text("We couldn’t confirm it arrived. Review this feedback before trying again.",
+                                         "暂时无法确认是否送达，请核对这条反馈后再试。"))
                 }
                 if let lines {
                     ForEach(lines) { line in
@@ -369,7 +369,7 @@ struct LioPendingFeedbackSheet: View {
                         }
                     }
                 } else if !busy {
-                    Text(language.text("Can’t read saved feedback right now.", "暂时无法读取已保存的反馈。"))
+                    Text(language.text("Can’t read saved feedback right now.", "暂时无法打开已保存的反馈。"))
                 }
             }
             .navigationTitle(language.text("Pending feedback", "待确认的反馈"))

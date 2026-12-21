@@ -20,7 +20,7 @@ public enum PrivacySummary {
 
     public static func updateNotice(_ language: ShellLanguage) -> String {
         language.text("Privacy 1.8 · Avatars, feedback and route previews. If you opt in, new messages include categories of muted reminders, even defaults. Read more.",
-                      "隐私政策 1.8 更新了头像、反馈和路线预览说明。你选择分享后，新消息会附带静音类别，含默认关闭项。查看详情。")
+                      "隐私政策 1.8 更新了头像、反馈和路线预览说明。你在「提醒」中选择分享后，新消息会附带静音类别，含默认关闭项。查看详情。")
     }
 
     static func operatorLine(_ language: ShellLanguage) -> String {
