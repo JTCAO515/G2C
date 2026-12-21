@@ -168,10 +168,12 @@ def call(name, arguments, ctx):
         # Never listed to the model while off; a call made anyway sends nothing and is not metered.
         return ToolResult(tools.unavailable(name), ok=False)
     run = ctx.run
-    if name in (tools.ASK_USER, tools.SHOW_CARD):
+    if name in tools.LOCAL_NAMES:
         return _local(name, arguments, run)
     if name == 'fact' and run.page_unreadable:
-        return ToolResult(tools.PAGE_UNREADABLE, ok=False)
+        # The page was unreadable earlier in this RUN: nothing is sent, no key is taken (the first, sent call that found it
+        # unreadable has its own row, line below).
+        return ToolResult(tools.PAGE_UNREADABLE, ok=False, sent=False)
     try:
         registration, arguments_text = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
