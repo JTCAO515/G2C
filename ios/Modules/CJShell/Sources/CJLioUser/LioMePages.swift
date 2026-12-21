@@ -253,9 +253,9 @@ struct LioMeHomePage: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.understanding.open")
-                    if (LioRedesignFlags.current[.share] && LioRedesignFlags.current[.postcard]) || LioMePreview.enabled {
+                    if LioMeInvitationDraft.sharingEnabled(.current) || LioMePreview.enabled {
                         NavigationLink {
-                            LioMeInvitePage(language: language, signature: name)
+                            LioMeInvitePage(language: language, signature: name, owner: pages.profile?.owner)
                         } label: {
                             LioMeInvitationTile(language: language)
                         }

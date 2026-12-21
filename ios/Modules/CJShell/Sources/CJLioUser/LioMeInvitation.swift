@@ -1,9 +1,36 @@
 import SwiftUI
 
-/// Local preview only. The app has no source of friend codes. Sign-in credentials are never an input.
+/// A public label, generated once per draft. No account, credential, device or URL data.
+struct LioMeInvitationDraft: Equatable {
+    let source = "SRC-" + UUID().uuidString.prefix(13).replacingOccurrences(of: "-", with: "")
+    var city = PostcardStamp.beijing
+    var signed = false
+
+    static func sharingEnabled(_ flags: LioRedesignFlags) -> Bool { flags[.share] && flags[.postcard] }
+}
+
+/// SwiftUI discards both the rendered image and the sheet when this identity changes.
+/// These fields never enter the renderer.
+struct LioMeInvitationScope: Hashable {
+    private let owner: LioProfileSetupClient.Owner?
+    private let sessionID: UUID?
+    private let agreement: ObjectIdentifier
+    private let revision: Int
+
+    @MainActor init?(owner: LioProfileSetupClient.Owner?, session: LioSessionAvailability?,
+                     consent: LioConsent?, current: Bool, preview: Bool) {
+        guard current, let consent, consent.storageAgreed,
+              session?.available ?? preview else { return nil }
+        self.owner = owner
+        sessionID = session?.revision
+        agreement = ObjectIdentifier(consent)
+        revision = consent.revision
+    }
+}
+
 struct LioMePostcard: View {
     let language: LioLanguage
-    let city: PostcardStamp
+    let draft: LioMeInvitationDraft
     let illustration: Image
     let stamp: CGImage
     let qr: CGImage
@@ -31,11 +58,11 @@ struct LioMePostcard: View {
         .overlay(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(language.text("Greetings from", "来自")).font(.system(size: 74, weight: .bold, design: .serif)).italic()
-                Text(verbatim: city.name(language)).font(.system(size: 92, weight: .heavy, design: .serif)).italic()
+                Text(verbatim: draft.city.name(language)).font(.system(size: 92, weight: .heavy, design: .serif)).italic()
                     .lineLimit(1).minimumScaleFactor(0.55)
                 Text(language.text("Let’s explore China together!", "一起去中国看看吧！"))
                     .font(.system(size: 49, design: .serif)).italic().foregroundStyle(.black)
-                if let signature {
+                if draft.signed, let signature {
                     Text(verbatim: signature).font(.system(size: 48, design: .serif)).italic().foregroundStyle(.black)
                         .lineLimit(1).minimumScaleFactor(0.55)
                 }
@@ -56,9 +83,11 @@ struct LioMePostcard: View {
             Spacer()
             Divider().frame(height: 84)
             VStack(alignment: .leading, spacing: 6) {
-                Text(language.text("Invitation code", "邀请码")).font(.system(size: 34))
-                Text(language.text("Not available", "暂未提供")).font(.system(size: 40, weight: .bold))
+                Text(language.text("Invitation source", "邀请来源码")).font(.system(size: 30))
+                Text(verbatim: draft.source).font(.system(size: 37, weight: .bold, design: .monospaced))
+                Text(language.text("No beta access", "不提供内测资格")).font(.system(size: 26))
             }
+            .lineLimit(1).minimumScaleFactor(0.8)
             Spacer()
             let side = CGFloat(qr.width * (134 / qr.width))
             Image(decorative: qr, scale: 1).interpolation(.none).resizable()
@@ -125,9 +154,40 @@ struct LioMeInvitationTile: View {
 struct LioMeInvitePage: View {
     let language: LioLanguage
     let signature: String?
-    @State private var city = PostcardStamp.beijing
+    let owner: LioProfileSetupClient.Owner?
+    @Environment(\.lioMeSession) private var session
+    @Environment(\.lioConsent) private var consent
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.scenePhase) private var phase
+
+    private var scope: LioMeInvitationScope? {
+        LioMeInvitationScope(owner: owner, session: session, consent: consent,
+                             current: sessionIsCurrent(), preview: LioMePreview.enabled)
+    }
+
+    var body: some View {
+        if let opened = scope, phase != .background {
+            LioMeInvitationComposer(language: language, signature: signature) {
+                phase == .active && scope == opened && LioMeInvitationDraft.sharingEnabled(.current)
+            }
+            .id(opened)
+        } else {
+            Text(language.text("This invitation is no longer available.", "这张邀请已失效。"))
+                .toolbar(.visible, for: .navigationBar)
+        }
+    }
+}
+
+private struct LioMeInvitationComposer: View {
+    let language: LioLanguage
+    let signature: String?
+    let canShare: @MainActor () -> Bool
+    @State private var draft = LioMeInvitationDraft()
+    @State private var sheet: PostcardExport?
+    @State private var shareFailed = false
+    private var city: PostcardStamp { draft.city }
     @State private var stamps = PostcardStampArt()
-    @State private var preview: CGImage?
+    @State private var preview: PostcardExport?
     @ScaledMetric(relativeTo: .footnote) private var width: CGFloat = 82
     private let teal = Color(red: 0, green: 0.43, blue: 0.46)
 
@@ -147,29 +207,44 @@ struct LioMeInvitePage: View {
                     .padding(.vertical, 6).padding(.horizontal, 3)
                 }
                 if let preview {
-                    Image(decorative: preview, scale: 1).resizable().scaledToFit()
+                    Image(decorative: preview.image, scale: 1).resizable().scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .shadow(color: .black.opacity(0.16), radius: 6, y: 4)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(language.text("Greetings from \(city.name(language)). Scan to visit go2china.space.",
                                                          "来自\(city.name(language))的问候。扫码访问 go2china.space。"))
+                        .accessibilityValue(draft.source)
                         .accessibilityIdentifier("lio.me.invite.preview")
                 } else {
                     Text(PostcardProblem.render.notice(language))
                 }
                 VStack(spacing: 12) {
-                    Label(language.text("Share Your Invitation", "分享邀请"), systemImage: "square.and.arrow.up")
-                        .font(.headline).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Color(red: 0.34, green: 0.21, blue: 0.32), in: Capsule())
-                        .opacity(0.7)
-                        .accessibilityAddTraits(.isButton)
-                        .disabled(true)
-                        .accessibilityIdentifier("lio.me.invite.share")
-                    Text(language.text("Sharing is unavailable until you have a friend invitation code.",
-                                       "好友邀请码暂未提供，当前只能预览明信片。"))
+                    if let signature, !LioInvitationInput.accepts(signature) {
+                        Toggle(isOn: $draft.signed) {
+                            Text(language.text("Sign as \(signature)", "署名为\(signature)"))
+                        }
+                        .tint(teal).font(.subheadline)
+                        .accessibilityIdentifier("lio.me.invite.signature")
+                    }
+                    Button {
+                        guard canShare(), let preview, sheet == nil else { return }
+                        shareFailed = false
+                        sheet = preview
+                    } label: {
+                        Label(language.text("Share Your Invitation", "分享邀请"), systemImage: "square.and.arrow.up")
+                            .font(.headline).foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, minHeight: 54)
+                            .background(Color(red: 0.34, green: 0.21, blue: 0.32), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!canShare() || preview == nil || sheet != nil)
+                    .accessibilityIdentifier("lio.me.invite.share")
+                    Text(language.text("The code only marks this invitation. Friends register or sign in themselves. It doesn’t grant beta access.",
+                                       "来源码只标记这张邀请。朋友需自行注册或登录，不获得内测资格。"))
                         .font(.subheadline).multilineTextAlignment(.center)
-                        .accessibilityIdentifier("lio.me.invite.unavailable")
+                    if shareFailed {
+                        Text(PostcardProblem.share.notice(language)).foregroundStyle(LioTheme.vermilion)
+                    }
                 }
             }
             .foregroundStyle(LioGlassPalette.selected)
@@ -179,21 +254,33 @@ struct LioMeInvitePage: View {
         .background { LioMeCanvas() }
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()
-        .onChange(of: city, initial: true) { render() }
-        .onChange(of: signature) { render() }
+        .onChange(of: draft, initial: true) { render() }
+        .onChange(of: signature) { draft.signed = false; render() }
         .onChange(of: language) { render() }
+        .sheet(item: $sheet) { item in
+            if canShare(), item.id == preview?.id {
+                LioShareSheet(LioSharedImage(item.image)) { _, failed in
+                    guard sheet?.id == item.id else { return }
+                    sheet = nil
+                    shareFailed = failed
+                }
+                .ignoresSafeArea()
+            }
+        }
     }
 
     private func render() {
+        sheet = nil
+        shareFailed = false
         guard let picture = city.illustration, let stamp = stamps.image(for: city),
               let qr = PostcardDestination.current.qr() else { preview = nil; return }
-        preview = LioMePostcard(language: language, city: city, illustration: picture, stamp: stamp,
-                                qr: qr, signature: signature).rendered()
+        preview = LioMePostcard(language: language, draft: draft, illustration: picture, stamp: stamp,
+                                qr: qr, signature: signature).rendered().map(PostcardExport.init(image:))
     }
 
     private func cityButton(_ stamp: PostcardStamp) -> some View {
         let selected = city == stamp
-        return Button { city = stamp } label: {
+        return Button { draft.city = stamp } label: {
             VStack(spacing: 8) {
                 Image(LioMetroTile.assetName(for: stamp.id), bundle: .module)
                     .resizable().scaledToFill()
