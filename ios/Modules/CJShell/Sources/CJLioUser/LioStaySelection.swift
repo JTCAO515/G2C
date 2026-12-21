@@ -19,6 +19,13 @@ struct LioStaySelection {
         !entry.isDevelopment && entry.extras.isMainTier && entry.extras.acceptsForeigners == true
     }
 
+    @MainActor func results(in catalog: LioPlaceCatalog, language: LioLanguage,
+                            content: LioAppContent?) -> [LioPlaceCatalog.Entry] {
+        let matches = results(in: catalog, language: language)
+        guard !byName, let content else { return matches }
+        return content.smartOrder(matches)
+    }
+
     func results(in catalog: LioPlaceCatalog, language: LioLanguage) -> [LioPlaceCatalog.Entry] {
         let term = searchTerm
         let matches = filter.apply(to: catalog).filter { entry in
