@@ -1,7 +1,102 @@
 {
   "schema": 1,
-  "currentBuild": 101,
+  "currentBuild": 102,
   "releases": [
+    {
+      "build": 102,
+      "previousBuild": 101,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "102（内部测试组）：打开「问 Lio」就能接着聊。点左上角的设置按钮，可以查看以往对话，也可以调整语言、外观和隐私选项。",
+              "「我的」把你填写的资料和 Lio 记住的内容分开列在一张卡上。邀请朋友时，可以选邮票、换留言、加署名，做一张明信片。",
+              "地铁城市卡换上当地风景插画。行程中需要再次核对的信息有了提示。"
+            ],
+            "en": [
+              "102 (internal testing group): continue your conversation in Ask Lio. Open Settings at the top left to read past chats and change language, appearance or privacy options.",
+              "Me separates the details you entered from what Lio remembers on one card. To invite a friend, pick a stamp, choose a message and sign your postcard.",
+              "Metro city cards have new local illustrations. Trip details that need another look are flagged for review."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "从 101 升级后，首页不再显示四个快捷按钮。已有对话保留，旧对话可以查看，不会并到当前对话。"
+            ],
+            "en": [
+              "After upgrading from 101, the four shortcuts are gone from the home screen. Past chats remain available to read and stay separate from the current conversation."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "用现有测试账号登录，强退后重新打开，检查登录状态和当前对话。",
+              "输入一段草稿，进入设置查看以往对话，再返回。确认草稿还在，且没有自动发送。",
+              "在「我的」核对资料与记忆分区，再到「邀请」预览明信片。用中英文和大字号各试一次。",
+              "在地铁页切换城市，检查插画和城市名是否对应。"
+            ],
+            "en": [
+              "Sign in with your test account. Force-quit and reopen the app, then check your sign-in state and current chat.",
+              "Type a draft, read a past chat in Settings and return. Check that your draft is still there and nothing was sent.",
+              "Check both sections in Me, then preview a postcard in Invitation. Try English and Chinese with larger text.",
+              "Switch cities in Metro and check that each illustration matches the city name."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "仅限内部测试，不发外部测试员。请勿为测试拨打求助电话或注销常用账号。",
+              "这次不测试更换头像、叫车地图或直接订酒店。明信片上的二维码目前打开官网。"
+            ],
+            "en": [
+              "This build goes to internal testers only, not to external testers. Do not call help numbers or delete your regular account just to test the app.",
+              "Avatar selection, the ride map and direct hotel booking are outside this test. The postcard QR code currently opens the website."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "线上服务仍使用现有内测环境。提醒取决于行程内容和已开启的服务，通知还需要系统许可。",
+              "资料时间和记忆时间分别来自服务器。服务暂未提供记忆更新时间时，只显示可确认的资料时间。"
+            ],
+            "en": [
+              "The app uses the existing beta service. Reminders depend on trip details and service availability. Notifications also need permission on your device.",
+              "Profile and memory dates come from the server. If the service has no memory update date, only the available profile date is shown."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 101,
       "previousBuild": 100,
@@ -114,115 +209,6 @@
             "en": [
               "When you open the app again after a force-quit, it sends the saved sign-in token to our server to check that it is still valid before it restores your sign-in.",
               "The privacy policy is updated to 1.7 (effective 16 December). It says how the name, birth month and year and ticked travel requirements from the setup steps are stored and deleted; none of this is collected until the server opens the feature."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 100,
-      "previousBuild": 61,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "100（内部测试组）：Apple、Google 登录现在可以用，和邮箱密码、邀请码并列。",
-              "登录页、聊天首页、行程首页、工具页、「我的」和设置、邀请码页、隐私页按新设计整理：统一的背景、字号、按钮主次和图标；点外部链接统一用瓷青色。",
-              "行程首页新增「今天」地图卡，点开进全屏行程地图（底部抽屉、地点卡、按天筛选）；首页也会显示你账号在服务器上保存的行程。",
-              "回答等了很久还没出现时，3 分钟后每 30 秒自动再看一次，15 分钟后停止并给「点此刷新」。",
-              "连不上服务器时可以离线查看：本机已保存的行程、酒店电话和本机翻译。",
-              "有行程（包括出发前）时，打开 App 直接进行程页；没有行程仍进聊天。",
-              "「本地协助」里没发出去的话加密存放在本机；点餐的清真卡、素食卡与忌口选择同步；行程和订票的状态字样统一；注销账号完成页的按钮更稳。",
-              "入境和景点预约规则更新：文莱单方面免签，景点预约规则按 12 月 10 日的官方页面复核。"
-            ],
-            "en": [
-              "100 (internal testing group): Apple and Google sign-in now work, next to email and password and the invitation code.",
-              "The sign-in page, chat home, trip home, Tools, Me and settings, the invitation page and the privacy page follow the new design: one background, type scale, button hierarchy and icons; links that leave the app all use the same celadon colour.",
-              "The trip home has a Today map card that opens a full-screen trip map (bottom sheet, place card, filter by day); the trip home also shows the trips your account has saved on the server.",
-              "When an answer has not appeared for a long time, the app checks again every 30 seconds after 3 minutes, stops after 15 minutes, and offers “Tap to refresh”.",
-              "When the server cannot be reached you can view offline: the trips saved on this phone, hotel phone numbers and on-phone translation.",
-              "With a trip (even before departure), the app opens on the trip page; with no trip it still opens on chat.",
-              "Drafts in Local Support that were not sent are stored encrypted on this phone; the halal and vegetarian cards stay in step with your dietary choices when ordering; trip and booking status wording is consistent; the Done button on the account deletion page is steadier.",
-              "Entry and sight booking rules updated: unilateral visa-free entry for Brunei, and the sight booking rules were re-checked against the official pages on 10 December."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "构建 100 接续 61：主要是新页面设计、「今天」地图卡和全屏地图、离线查看、等回答时自动重看，以及 Apple、Google 登录在服务端打开。还没打开的新功能（旅程、提醒等）不会出现。"
-            ],
-            "en": [
-              "Build 100 follows build 61: mainly the new page design, the Today map card and full-screen map, offline viewing, automatic re-checks while waiting for an answer, and Apple and Google sign-in now open on the server. New features that are not open yet (journeys, reminders and so on) do not appear."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "邀请码、邮箱、Apple、Google 各登录一次；每次到「我的」退出再试下一种。Google 在中国大陆直连可能打不开，属预期，请改用邮箱或 Apple。",
-              "飞行模式下打开 App，看本机已保存的行程能不能看；有行程的账号冷启动，看是不是落在行程页。",
-              "在行程首页点「今天」地图卡进全屏地图，试按天筛选、点地点卡，再逐个打开工具页看新页面。",
-              "登录不上或提示不对，请记下时间和登录方式，连同截图发到内部测试群。"
-            ],
-            "en": [
-              "Sign in once each with an invitation code, email, Apple and Google; sign out from Me after each one before trying the next. Google may not load on a direct connection in mainland China, which is expected; use email or Apple instead.",
-              "Open the app in airplane mode and check that the trips saved on this phone can be viewed; cold-start an account that has a trip and check that it opens on the trip page.",
-              "On the trip home tap the Today map card to open the full-screen map, try the day filter and the place card, then open each tool page to see the new look.",
-              "If sign-in fails or a message looks wrong, note the time and the sign-in method and send it with a screenshot to the internal test group."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "这一版只发内部测试组，不发外部测试员。",
-              "「今天」地图卡和全屏地图目前只用示例数据看过一天（没看大字号和深色模式）；发现错位请截图。",
-              "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
-              "机场和火车站信息仍是草稿；旅程、提醒等新功能都没打开。"
-            ],
-            "en": [
-              "This build goes to the internal testing group only, not to external testers.",
-              "The Today map card and the full-screen map have so far been looked at only with sample data for one day (not with large text or dark mode); please send a screenshot if anything is misplaced.",
-              "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
-              "Airport and station information is still a draft; new features such as journeys and reminders are not switched on."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "Apple、Google 登录现在由服务端打开：登录时，App 把 Apple、Google 给出的登录凭证发到我们的服务器验证。",
-              "行程首页会向我们的服务器要你账号已保存的行程列表和详情（只看，不改），和本机保存的一起显示。"
-            ],
-            "en": [
-              "Apple and Google sign-in are now open on the server: when you sign in, the app sends the sign-in token from Apple or Google to our server to verify it.",
-              "The trip home asks our server for the list and details of the trips your account has saved (viewing only, no changes) and shows them with the ones saved on this phone."
             ]
           }
         }

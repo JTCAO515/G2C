@@ -183,8 +183,8 @@
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
-    "build": 101,
-    "previous": 100,
+    "build": 102,
+    "previous": 101,
     "marketing_version": "0.1.0",
     "on": [
       "G2C_TAXI_ENABLED",

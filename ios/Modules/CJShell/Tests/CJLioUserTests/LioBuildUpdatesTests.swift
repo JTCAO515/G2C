@@ -5,25 +5,26 @@ import Testing
 struct LioBuildUpdatesTests {
     @Test func bundledBookKeepsOnlyCurrentAndPreviousAndBothLanguages() throws {
         let book = try LioBuildUpdates.bundled.get()
-        #expect(book.currentBuild == 101)
-        #expect(book.releases.map(\.build) == [101, 100])
-        let current = try book.release(for: 101)
-        let previous = try book.release(for: 100)
-        #expect(current.previousBuild == 100)
+        #expect(book.currentBuild == 102)
+        #expect(book.releases.map(\.build) == [102, 101])
+        let current = try book.release(for: 102)
+        let previous = try book.release(for: 101)
+        #expect(current.previousBuild == 101)
         #expect(current.sections.map(\.id) == [.changes, .comparison, .testing, .known, .service])
-        // Build 101 is for the internal testing group only: trip editing, taxi pickup and sign-in restore after a force-quit.
-        #expect(current.whatToTest(.chinese).contains("101（内部测试组）"))
-        #expect(current.whatToTest(.english).contains("101 (internal testing group)"))
+        #expect(current.whatToTest(.chinese).contains("102（内部测试组）"))
+        #expect(current.whatToTest(.english).contains("102 (internal testing group)"))
+        #expect(current.whatToTest(.chinese).contains("明信片"))
+        #expect(current.whatToTest(.english).contains("postcard"))
         #expect(current.whatToTest(.chinese).contains("不发外部测试员"))
         #expect(current.whatToTest(.english).contains("not to external testers"))
-        #expect(previous.previousBuild == 61)
-        // Build 100 was the internal build with Apple and Google sign-in open and the Today map on.
-        #expect(previous.whatToTest(.chinese).contains("100（内部测试组）"))
-        #expect(previous.whatToTest(.english).contains("100 (internal testing group)"))
-        #expect(previous.whatToTest(.chinese).contains("Apple、Google 登录现在可以用"))
-        #expect(previous.whatToTest(.english).contains("Apple and Google sign-in now work"))
+        #expect(previous.previousBuild == 100)
+        #expect(previous.whatToTest(.chinese).contains("101（内部测试组）"))
+        #expect(previous.whatToTest(.english).contains("101 (internal testing group)"))
+        #expect(previous.whatToTest(.chinese).contains("Apple、Google"))
+        #expect(previous.whatToTest(.english).contains("Apple or Google sign-in"))
         #expect(previous.whatToTest(.chinese).contains("不发外部测试员"))
         #expect(previous.whatToTest(.english).contains("not to external testers"))
+        #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 100) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 61) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 60) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 59) }
