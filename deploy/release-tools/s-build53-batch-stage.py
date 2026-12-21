@@ -32,6 +32,7 @@ def check_s261_source(source, previous):
         'M\tdeploy/tests/test_manual_test_allocations.py',
         'M\tdeploy/release-tools/s-build53-batch-stage.py',
         'M\tdeploy/release-tools/README.md',
+        'M\tdeploy/tests/test_release_tools_step76.py',
         'A\tdeploy/tests/test_release_tools_s261.py',
     }
     changes = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', BUILD_102, source], text=True)
@@ -69,18 +70,21 @@ def main():
         reason = 'Build 102 Ask Lio and allergy offer, application only, schema 76, preflight and smoke'
     elif previous != '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f':
         raise SystemExit('S26 requires the reviewed S25.1 predecessor')
+    elif source != S26:
+        raise SystemExit('the schema step requires the reviewed S26 target')
     else:
         authority = 'JT 2026-12-21 Build 102 HK Beta S26, #3436/7902955122'
         reason = 'Preflight and smoke for the reviewed 72 to 76 step, after backup, rehearsal, review, CI and notice'
     local,image,digest=evidence(source)
     prior,previous_image,_=evidence(previous)
+    if local['primary']['source'] != source or prior['primary']['source'] != previous:
+        raise SystemExit('primary reviews must match the requested source and predecessor')
     if app_only:
         if previous_image != S26_IMAGE or image == previous_image or not re.fullmatch('sha256:[0-9a-f]{64}', image):
             raise SystemExit('S26.1 requires the exact S26 image and a distinct new app image')
-        for record, revision in ((local, source), (prior, previous)):
-            if (record['primary']['source'] != revision or record['local']['schema'] != 76
-                    or record['local']['c0'] != 'exact'):
-                raise SystemExit('S26.1 requires matching primary reviews, schema 76 and exact C0')
+        for record in (local, prior):
+            if record['local']['schema'] != 76 or record['local']['c0'] != 'exact':
+                raise SystemExit('S26.1 requires schema 76 and exact C0')
     ops=runpy.run_path(str(OPERATOR))
     if phase=='write-gate':
         now=datetime.now(timezone.utc)

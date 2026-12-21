@@ -11,6 +11,7 @@ import pytest
 
 
 STAGE = Path(__file__).parents[1] / 'release-tools/s-build53-batch-stage.py'
+S25_1 = '88ee21d496e924646c2bf73fdfa00e37ed7d6b7f'
 P = '827ec5dd000541941faaf00e2b8c4c83f13a6c2e'
 S26_IMAGE = 'sha256:f86534e119cc86183e872d55b2913297f3fe674f7ca1ab6a3f38dc1e18a9419f'
 S = 'a' * 40
@@ -50,9 +51,9 @@ def stage(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, 'check_output', git)
     monkeypatch.setitem(main.__globals__, 'STATE', tmp_path)
     monkeypatch.setattr(sys, 'argv', ['stage', '--s26-1', 'write-gate', S, P, RUN])
-    for revision, image in ((P, S26_IMAGE), (S, IMAGE)):
+    for revision, image in ((P, S26_IMAGE), (S, IMAGE), (S25_1, 'sha256:' + 'c' * 64)):
         prefix = 'release-20261119-' + revision[:8]
-        proof = dict(schema=76, c0='exact', uid=10001)
+        proof = dict(schema=72 if revision == S25_1 else 76, c0='exact', uid=10001)
         local = dict(source=revision, image=image, primary=dict(source=revision, pr_number=1), related=[], local=proof)
         remote = dict(source=revision, image=image, local_image=image, config_equal=True, layers_equal=True)
         for suffix, obj in (('evidence.json', local), ('hk-identity.json', remote), ('image-proof.stdout', proof)):
@@ -64,8 +65,31 @@ def empty(state):
     assert not state['saved'] and not state['uploaded'] and not state['calls']
 
 
+@pytest.mark.parametrize('phase', ['stage-permanent', 'write-gate', 'readback'])
+def test_old_predecessor_cannot_authorize_an_application_source(stage, phase):
+    main, state = stage
+    sys.argv[:] = ['stage', phase, S, S25_1, RUN]
+    with pytest.raises(SystemExit, match='S26 target'):
+        main()
+    empty(state)
+
+
+def test_old_gate_rejects_substituted_primary_source(stage, tmp_path):
+    main, state = stage
+    state['head'] = P
+    sys.argv[:] = ['stage', 'write-gate', P, S25_1, RUN]
+    path = tmp_path / ('release-20261119-' + P[:8] + '-evidence.json')
+    local = json.loads(path.read_bytes())
+    local['primary']['source'] = S
+    path.write_text(json.dumps(local))
+    with pytest.raises(SystemExit, match='primary'):
+        main()
+    empty(state)
+
+
 def test_application_gate_binds_exact_images_and_authority(stage, tmp_path):
     main, state = stage
+    state['changes'].append('M\tdeploy/tests/test_release_tools_step76.py')
     assert main() == 0
     raw, = state['saved'].values()
     assert list(state['uploaded'].values()) == [raw]
