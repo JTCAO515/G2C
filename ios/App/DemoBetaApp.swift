@@ -86,6 +86,10 @@ struct DemoBetaRootView: View {
                         guard case .signedIn = root.accounts.state else { return false }
                         return root.trip === trip
                     })))
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    PrivacyUpdateNotice(language: shell.language,
+                                        visible: sessionReady && !handoff.holdsSignIn && !showsProfileSetup)
+                }
                 .id(root.lioPresentationID)
                 .lioProfileSetup(client: trip.lioProfileSetup, avatar: trip.lioAvatar, ready: sessionReady,
                                  presenting: $showsProfileSetup, signOut: signOut,
@@ -200,6 +204,33 @@ struct DemoBetaRootView: View {
         return root.trip === root.lioRetainedTrip
     }
 
+}
+
+/// Also reaches returning accounts that resume without seeing the sign-in links.
+/// Dismissal belongs to this presentation only. It never changes a permission.
+private struct PrivacyUpdateNotice: View {
+    let language: ShellLanguage
+    let visible: Bool
+    @State private var dismissed = false
+
+    var body: some View {
+        if visible && !dismissed {
+            HStack(spacing: 8) {
+                Link(PrivacySummary.updateNotice(language), destination: URL(string: PrivacySummary.policyURL)!)
+                    .font(.footnote)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .accessibilityIdentifier("lio.privacy.update")
+                Button { dismissed = true } label: {
+                    Image(systemName: "xmark").frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(language.text("Dismiss notice", "关闭提示"))
+                .accessibilityIdentifier("lio.privacy.update.dismiss")
+            }
+            .padding(.horizontal)
+            .background(.regularMaterial)
+        }
+    }
 }
 
 private struct LioAccountDeletion: View {
