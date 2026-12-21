@@ -1,13 +1,17 @@
 """B-only append of explicitly approved manual-test or formal-pool scopes to the original A allocation."""
 import argparse
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import stat
 
 from cj_api.local_app import ISSUER,scope_for
 from cj_strict_json import reject_duplicates
+from cj_usage import authorization_budget
 from cj_usage.authorization_budget import AuthorizationBudget,HK_JOURNAL_ROOT,HK_PRODUCER
 from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.sublimits import scope_hash,snapshot
@@ -15,6 +19,50 @@ from .configuration import authorization,beta_subjects,load_secret_environment
 
 MANUAL = 'G2C-manual-test-allocation.1'
 POOL = 'G2C-signin-pool-allocation.1'
+
+
+class _PreviewBudget(AuthorizationBudget):
+    """Use the original HK checks without the writer's mkdir, read/write connection or chmod."""
+
+    def __init__(self):
+        self.root = HK_JOURNAL_ROOT
+        self.path = self.root / 'm4-outflows.sqlite'
+        self.producer = HK_PRODUCER
+        self.clock = lambda: datetime.now(timezone.utc)
+        self.deadline = authorization_budget.DEMO_DEADLINE
+        self.authorization_guard = authorization
+
+    @contextmanager
+    def connect(self):
+        # SQLite header bytes 18/19 are the write/read versions. Even mode=ro can create
+        # -wal and -shm for version 2. Never use immutable=1 to ignore a live writer.
+        with self.path.open('rb') as source:
+            source.seek(18)
+            if source.read(2) != b'\x01\x01':
+                raise BudgetUnknown('existing_rollback_journal_required_for_preview')
+        with closing(sqlite3.connect(self.path.as_uri() + '?mode=ro', uri=True, timeout=10)) as db:
+            db.execute('PRAGMA query_only=ON')
+            yield db
+
+    def require_producer(self, db):
+        # _append_a already began the snapshot. Check the identity against its original adoption anchor.
+        row = db.execute('SELECT ledger_id FROM producer WHERE singleton=1').fetchone()
+        if row is None:
+            raise BudgetUnknown('original HK producer missing')
+        self.ledger_id = row[0]
+        return super().require_producer(db)
+
+
+def _check_original_files():
+    if HK_JOURNAL_ROOT != authorization_budget.HK_JOURNAL_ROOT:
+        raise BudgetUnknown('existing_unique_HK_journal_and_control_required')
+    for path in (HK_JOURNAL_ROOT / 'm4-outflows.sqlite', authorization_budget.HK_ANCHOR):
+        try:
+            meta = path.lstat()
+        except FileNotFoundError:
+            raise BudgetUnknown('existing_unique_HK_journal_and_control_required') from None
+        if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.getuid() or stat.S_IMODE(meta.st_mode) != 0o600:
+            raise BudgetUnknown('owned_0600_journal_and_control_required')
 
 
 def allocate_manual_tests(budget,subjects,invited,*,apply=False):
@@ -72,7 +120,9 @@ def main():
     load_secret_environment('worker');authorization()
     if os.environ.get('CJ_M4_BUDGET_PRODUCER')!=HK_PRODUCER:raise ValueError('original_hk_producer_required')
     _,invited=beta_subjects()
-    budget=AuthorizationBudget(HK_JOURNAL_ROOT,authorization_guard=authorization,demo=True)
+    _check_original_files()
+    budget = (AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization, demo=True)
+              if args.apply else _PreviewBudget())
     allocate=allocate_signin_pool if value['version']==POOL else allocate_manual_tests
     print(json.dumps(allocate(budget,value['subjects'],invited,apply=args.apply),sort_keys=True))
 

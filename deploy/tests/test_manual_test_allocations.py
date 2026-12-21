@@ -2,6 +2,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 import json
 import os
+from pathlib import Path
+import sqlite3
+import stat
 from threading import Barrier
 
 import pytest
@@ -117,21 +120,13 @@ def test_unsafe_operator_manifest_stops_before_secret_or_budget_access(tmp_path,
 POOL = [f'm4-synthetic-demo-formal{n:06d}' for n in range(20)]
 
 
-def test_pool_manifest_adds_only_the_twenty_approved_scopes(tmp_path, monkeypatch, capsys):
-    from cj_agent.run_unknown import site_of
-
+@pytest.fixture
+def pool_cli(tmp_path, monkeypatch):
     budget, original = adopted_budget(tmp_path, monkeypatch)
-    before = state(budget)
-    anchor_before = parent.HK_ANCHOR.read_bytes()
-    scope = scope_for(ISSUER, POOL[0])
-    with pytest.raises(BudgetUnknown) as failure:
-        budget.begin(operation_id(scope), 'model', b'blocked synthetic request')
-    assert site_of(failure.value.args[0]) == '83c781087eb7'
-    assert state(budget) == before
-
     monkeypatch.setattr(manual_test_allocations, 'load_secret_environment', lambda role: None)
     monkeypatch.setattr(manual_test_allocations, 'authorization', lambda: None)
-    monkeypatch.setattr(manual_test_allocations, 'AuthorizationBudget', lambda *a, **kw: budget)
+    monkeypatch.setattr(manual_test_allocations, 'HK_JOURNAL_ROOT', budget.root)
+    monkeypatch.setattr(parent, 'DEMO_DEADLINE', datetime.max.replace(tzinfo=timezone.utc))
     monkeypatch.setenv('CJ_M4_BUDGET_PRODUCER', parent.HK_PRODUCER)
     monkeypatch.setenv('CJ_BETA_DB_TARGET', 'hk-local')
     for key in ('CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON'):
@@ -141,6 +136,115 @@ def test_pool_manifest_adds_only_the_twenty_approved_scopes(tmp_path, monkeypatc
     version = 'G2C-signin-pool-allocation.1'
     manifest.write_text(json.dumps(dict(version=version, subjects=POOL[::-1])))
     manifest.chmod(0o600)
+    monkeypatch.setattr('sys.argv', ['operator', str(manifest)])
+    return budget, original, manifest
+
+
+@pytest.mark.parametrize('mode', [0o600, 0o640])
+def test_cli_preview_never_opens_for_write_or_changes_permissions(pool_cli, monkeypatch, capsys, mode):
+    budget, _, manifest = pool_cli
+    budget.path.chmod(mode)
+    files = [budget.path, parent.HK_ANCHOR, manifest]
+    before = [(p.read_bytes(), p.stat().st_ctime_ns) for p in files]
+    opened, changed = [], []
+    connect, chmod = sqlite3.connect, os.chmod
+
+    def record_open(database, **kwargs):
+        opened.append(database.split('?')[-1])
+        return connect(database, **kwargs)
+
+    def record_chmod(path, *args, **kwargs):
+        changed.append(Path(path).name)
+        return chmod(path, *args, **kwargs)
+
+    monkeypatch.setattr(sqlite3, 'connect', record_open)
+    monkeypatch.setattr(os, 'chmod', record_chmod)
+    if mode == 0o600:
+        manual_test_allocations.main()
+        assert json.loads(capsys.readouterr().out)['unbound_before'] == 20
+    else:
+        with pytest.raises(BudgetUnknown):
+            manual_test_allocations.main()
+    assert (opened, changed) == ((['mode=ro'] if mode == 0o600 else []), [])
+    assert stat.S_IMODE(budget.path.stat().st_mode) == mode
+    assert [(p.read_bytes(), p.stat().st_ctime_ns) for p in files] == before
+
+
+def test_manual_preview_needs_no_write_access(pool_cli, monkeypatch, capsys):
+    budget, _, manifest = pool_cli
+    manifest.write_text(json.dumps(dict(version='G2C-manual-test-allocation.1', subjects=[OLD, NEW])))
+    before = state(budget)
+
+    def deny_write(*args, **kwargs):
+        pytest.fail('preview tried to change the filesystem')
+
+    with monkeypatch.context() as guard:
+        guard.setattr(os, 'chmod', deny_write)
+        guard.setattr(os, 'mkdir', deny_write)
+        manual_test_allocations.main()
+    assert json.loads(capsys.readouterr().out) == dict(
+        version='G2C-manual-test-allocation.1', line='A', requested=2, existing_before=1,
+        unbound_before=1, applied=False, added=0)
+    assert state(budget) == before
+
+
+@pytest.mark.parametrize('missing', ['directory', 'journal', 'anchor'])
+def test_preview_does_not_create_missing_files(pool_cli, missing):
+    budget, _, _ = pool_cli
+    path = {'directory': budget.root, 'journal': budget.path, 'anchor': parent.HK_ANCHOR}[missing]
+    path.rename(path.with_suffix('.absent'))
+    with pytest.raises(BudgetUnknown, match='existing_unique_HK_journal_and_control_required'):
+        manual_test_allocations.main()
+    assert not path.exists()
+
+
+def test_preview_cannot_create_sqlite_sidecars(pool_cli):
+    budget, _, _ = pool_cli
+    with budget.connect() as db:
+        assert db.execute('PRAGMA journal_mode=WAL').fetchone() == ('wal',)
+    before = set(budget.root.iterdir())
+    with pytest.raises(BudgetUnknown, match='rollback_journal'):
+        manual_test_allocations.main()
+    assert set(budget.root.iterdir()) == before
+
+
+@pytest.mark.parametrize('field', ['ledger_id', 'attempts_sha256', 'sublimits_sha256', 'state'])
+def test_preview_refuses_anchor_drift(pool_cli, field):
+    budget, _, _ = pool_cli
+    anchor = json.loads(parent.HK_ANCHOR.read_bytes())
+    anchor[field] = 'stale'
+    parent.HK_ANCHOR.write_text(json.dumps(anchor))
+    before = budget.path.read_bytes(), parent.HK_ANCHOR.read_bytes()
+    with pytest.raises(BudgetUnknown, match='non-restored'):
+        manual_test_allocations.main()
+    assert (budget.path.read_bytes(), parent.HK_ANCHOR.read_bytes()) == before
+
+
+def test_preview_refuses_expired_demo_and_wrong_producer(pool_cli, monkeypatch):
+    budget, _, _ = pool_cli
+    with monkeypatch.context() as clock:
+        clock.setattr(parent, 'DEMO_DEADLINE', datetime(2000, 1, 1, tzinfo=timezone.utc))
+        with pytest.raises(BudgetUnknown, match='authorization expired'):
+            manual_test_allocations.main()
+    with budget.connect() as db:
+        db.execute('UPDATE producer SET identity=?', (parent.MAC_PRODUCER,))
+    with pytest.raises(BudgetUnknown, match='original producer is read only'):
+        manual_test_allocations.main()
+
+
+def test_pool_manifest_adds_only_the_twenty_approved_scopes(pool_cli, monkeypatch, capsys):
+    from cj_agent.run_unknown import site_of
+
+    budget, original, manifest = pool_cli
+    version = 'G2C-signin-pool-allocation.1'
+    before = state(budget)
+    anchor_before = parent.HK_ANCHOR.read_bytes()
+    scope = scope_for(ISSUER, POOL[0])
+    with pytest.raises(BudgetUnknown) as failure:
+        budget.begin(operation_id(scope), 'model', b'blocked synthetic request')
+    assert site_of(failure.value.args[0]) == '83c781087eb7'
+    assert state(budget) == before
+
     for extra, missing, added in (([], 20, 0), (['--apply'], 20, 20), ([], 0, 0), (['--apply'], 0, 0)):
         monkeypatch.setattr('sys.argv', ['operator', str(manifest), *extra])
         manual_test_allocations.main()
