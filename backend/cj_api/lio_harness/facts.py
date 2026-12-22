@@ -52,7 +52,7 @@ def _rendered(card, kind, locale, today):
 
 
 def policy_source_field_gaps(cards=None, *, locale='en', today=None):
-    """Deterministic inventory of non-entry policy fact cards missing any of the four source-card fields (for F-line)."""
+    """Deterministic inventory of non-entry policy fact cards missing any source-card field (4 source fields or title)."""
     if today is None:
         from datetime import datetime
         from zoneinfo import ZoneInfo

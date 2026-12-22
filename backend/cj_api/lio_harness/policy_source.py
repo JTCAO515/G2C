@@ -91,6 +91,8 @@ _TITLE_MAX = next(field.max_chars for field in KINDS['source'].fields if field.n
 
 def _day(value, today):
     """`value` as an ISO day that is not in the future, or None."""
+    if type(today) is not date:
+        return None
     try:
         day = date.fromisoformat(value)
     except (TypeError, ValueError):
@@ -159,13 +161,13 @@ def _source_field_problems(title, publisher, url, published_on, observed_at, tod
 
 
 def missing_source_fields(card, locale, today, *, source_index=0):
-    """Missing or invalid fields among `REQUIRED_SOURCE_FIELDS` for an F-1 FactCard source row."""
+    """Missing or invalid fields among `REQUIRED_SOURCE_FIELDS` (plus `title` when invalid) for an F-1 FactCard source row."""
     title, publisher, url, published_on, observed_at = _source_row(card, locale, source_index)
     if title is None and publisher is None and url is None and published_on is None and observed_at is None:
         return REQUIRED_SOURCE_FIELDS
     problems = _source_field_problems(title, publisher, url, published_on, observed_at, today)
     bad = {code.rsplit(':', 1)[-1] for code in problems}
-    return tuple(field for field in REQUIRED_SOURCE_FIELDS if field in bad)
+    return tuple(field for field in (*REQUIRED_SOURCE_FIELDS, 'title') if field in bad)
 
 
 def visitor_policy_source(card, locale, today, *, source_index=0):
@@ -183,15 +185,33 @@ def visitor_policy_source(card, locale, today, *, source_index=0):
 
 
 def policy_fact(card, kind, text, sources, locale, today, *, source_index=0):
-    """Wrap a non-entry F-1 FactCard with reviewed four-field source-card metadata and overdue review state."""
+    """Wrap a non-entry F-1 FactCard with reviewed source-card metadata, strict citation matching, and overdue state."""
+    from cj_fact.card_lookup import checked_title
+
     source_locale = _source_locale(locale)
     conclusions = getattr(card, 'conclusion', None)
     summary = (conclusions[source_locale]
                if isinstance(conclusions, dict) and isinstance(conclusions.get(source_locale), str) else '')
     missing = missing_source_fields(card, source_locale, today, source_index=source_index)
     page = visitor_policy_source(card, source_locale, today, source_index=source_index)
-    if page is not None and not any(source.url == page.url for source in sources):
+    valid_index = isinstance(source_index, int) and not isinstance(source_index, bool) and source_index >= 0
+    expected_key = f'{card.key}:source-{source_index}' if valid_index else None
+    expired = is_review_overdue(getattr(card, 'hard_deadline', None), today)
+    if expired:
+        # Expired cards withhold any conclusion even when official[0].url matches sources[0].url.
         page = None
+        summary = ''
+    elif page is not None:
+        expected_title = checked_title(page.publisher, page.observed_at, source_locale)
+        matched = expected_key is not None and any(
+            source.key == expected_key and source.url == page.url and source.title == expected_title
+            for source in sources
+        )
+        if not matched:
+            page = None
+            summary = ''
+    elif expected_key is None or not any(source.key == expected_key for source in sources):
+        summary = ''
     review_on = getattr(card, 'review_on', None)
     review_due = _iso_day_or_raw(review_on)
     if review_due is not None and not isinstance(review_due, str):
@@ -249,24 +269,36 @@ def entry_fact(text, sources, rules, locale, today):
     return ArrivalCardFact('entry-rules', 'entry', text, sources, summary=fact['summary'][source_locale], page=page)
 
 
+def _notice_locale(locale):
+    """Effective locale matching pick_localized() for same-language notice deduplication."""
+    from ..i18n_locales import FALLBACK_LOCALE, i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return 'zh' if locale == 'zh' else FALLBACK_LOCALE
+    return normalize_locale(locale)
+
+
 def _has_official_notice(body, note, locale):
+    """Deduplicate same-language official notices; enabled non-zh/en locales may annotate English card.text."""
     if note in body:
         return True
-    if locale == 'zh':
+    effective = _notice_locale(locale)
+    if effective == 'zh':
         return '以官方为准' in body
-    if locale == 'en':
-        return 'check the official source' in body.lower() or 'official source decides' in body.lower()
+    if effective == 'en':
+        lowered = body.lower()
+        return 'check the official source' in lowered or 'official source decides' in lowered
     return False
 
 
 def _has_overdue_notice(body, note, locale):
+    """Deduplicate same-language overdue notices; enabled non-zh/en locales may annotate English EXPIRED card.text."""
     if note in body:
         return True
-    if locale == 'zh':
+    effective = _notice_locale(locale)
+    if effective == 'zh':
         return '已过复核期' in body or '已超复核期' in body
-    if locale == 'en':
-        lowered = body.lower()
-        return 'past its review' in lowered
+    if effective == 'en':
+        return 'past its review' in body.lower()
     return False
 
 
