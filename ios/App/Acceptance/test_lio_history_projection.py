@@ -1,6 +1,6 @@
 import unittest
 
-from lio_history_projection import HistoryProjection
+from lio_history_projection import HistoryProjection, project_archive_detail, project_archive_index
 
 
 def row(index, count, *, answer='A', failure=None, complete=True, earlier=False):
@@ -96,6 +96,96 @@ class CompleteHistoryProjectionTests(unittest.TestCase):
         self.assertTrue(HistoryProjection().ingest([chat_home])['body_complete'])
         self.assertFalse(HistoryProjection().ingest([chat_home] + legacy)['body_complete'])
         self.assertFalse(HistoryProjection().ingest([chat_home, read_failure])['body_complete'])
+
+
+class SettingsArchiveProjectionTests(unittest.TestCase):
+    def btn(self, label, *, identifier=''):
+        return dict(identifier=identifier, label=label, value='', type=9, enabled=True, progress_indicator=False)
+
+    def txt(self, label, *, identifier=''):
+        return dict(identifier=identifier, label=label, value='', type=48, enabled=True, progress_indicator=False)
+
+    def test_empty_archive_requires_positive_empty_marker_and_read_only_controls(self):
+        empty = [self.txt('Past chats'), self.txt('No past chats found on this device.', identifier='lio.archive.empty')]
+        view = project_archive_index(empty)
+        self.assertTrue(view['body_complete'])
+        self.assertTrue(view['empty'])
+        self.assertTrue(view['read_only'])
+        self.assertEqual(view['rows'], [])
+
+        # Missing positive marker or exposing composer fails closed.
+        self.assertFalse(project_archive_index([self.txt('Past chats')])['body_complete'])
+        self.assertFalse(project_archive_index(empty + [self.txt('', identifier='lio.composer')])['body_complete'])
+
+    def test_nonempty_archive_collects_identifierless_rows_and_ignores_chrome_and_drafts(self):
+        nodes = [
+            self.btn('Settings'),
+            self.txt('Unsent drafts on this device'),
+            self.txt('Unsent draft text'),
+            self.btn('Check the original chat'),
+            self.btn('A past question'),
+            self.txt('Only chats available to this account on this device are listed.', identifier='lio.archive.notice'),
+        ]
+        view = project_archive_index(nodes)
+        self.assertTrue(view['body_complete'])
+        self.assertFalse(view['empty'])
+        self.assertTrue(view['read_only'])
+        self.assertEqual([r['label'] for r in view['rows']], ['Check the original chat', 'A past question'])
+
+        # Drafts-only archive still shows lio.archive.notice with zero entry rows.
+        drafts_only = [self.txt('Unsent draft text'), self.txt('Notice', identifier='lio.archive.notice')]
+        self.assertTrue(project_archive_index(drafts_only)['body_complete'])
+        self.assertEqual(project_archive_index(drafts_only)['rows'], [])
+
+        # List error fails closed.
+        err = nodes + [self.txt('暂时打不开旧对话列表。')]
+        self.assertFalse(project_archive_index(err)['body_complete'])
+        self.assertEqual(project_archive_index(err)['errors'], ['暂时打不开旧对话列表。'])
+
+    def test_archive_detail_projects_bilingual_read_only_turns_states_and_pagination(self):
+        banner = self.txt('只读 · 仅显示文字消息')
+        nodes = [
+            banner,
+            self.txt('你'),
+            self.txt('第一问'),
+            self.txt('Lio'),
+            self.txt('第一答'),
+            self.txt('你'),
+            self.txt('第二问'),
+            self.txt('Lio'),
+            self.txt('没有文字回复。'),
+            self.txt('你'),
+            self.txt('第三问'),
+            self.txt('Lio'),
+            self.txt('这段文字无法显示。'),
+            self.txt('未能取得回复。'),
+        ]
+        view = project_archive_detail(nodes)
+        self.assertTrue(view['body_complete'])
+        self.assertTrue(view['read_only'])
+        self.assertEqual(view['transcript'], [
+            dict(question='第一问', answer='第一答', visible_failure=False),
+            dict(question='第二问', answer='', visible_failure=False),
+            dict(question='第三问', answer=None, visible_failure=True, failure_label='未能取得回复。'),
+        ])
+
+        # Earlier messages button without identifier keeps body_complete False.
+        paged = project_archive_detail(nodes + [self.btn('Earlier messages')])
+        self.assertTrue(paged['earlier_available'])
+        self.assertFalse(paged['body_complete'])
+
+        # Incomplete reply or lio.composer or failure blocks completion.
+        incomplete = [banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('Partial'), self.txt('Reply incomplete.')]
+        self.assertFalse(project_archive_detail(incomplete)['body_complete'])
+        self.assertFalse(project_archive_detail(nodes + [self.txt('', identifier='lio.composer')])['body_complete'])
+        failed = project_archive_detail([banner, self.txt('Couldn’t load these messages.', identifier='lio.archive.failure')])
+        self.assertFalse(failed['body_complete'])
+        self.assertEqual(failed['errors'], ['Couldn’t load these messages.'])
+
+        # Empty detail.
+        empty = project_archive_detail([self.txt('Read only · Text messages only'), self.txt('No messages in this chat.')])
+        self.assertTrue(empty['body_complete'])
+        self.assertEqual(empty['transcript'], [])
 
 
 if __name__ == '__main__': unittest.main()

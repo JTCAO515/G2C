@@ -159,17 +159,19 @@ class Coordinator:
         capture.originals = []
         actions = []
         targets = self.targets.setdefault(step['locale'], {})
-        # In C's approved first-setup order, SM01 has not yet added the
-        # default to accepted views. After that gate C includes it (even when
-        # empty); SM03/SM04 must not count it again or guess its CID from a title.
-        history_count = len(instruction['accepted_conversations']) + int(step['gate_id'] == 'SM01')
+        # Single continuous conversation + Settings read-only archive (#3400/#3430):
+        # the active conversation is excluded from Settings -> Past chats.
+        if 'archived_conversations' in instruction:
+            archive_count = len(instruction['archived_conversations'])
+        else:
+            archive_count = max(0, len(instruction['accepted_conversations']) - 1)
         if step['new_conversation']:
-            capture.new_chat(); actions.append('new_chat')
+            capture.verify_empty_chat()
         elif step['gate_id'] in ('SM01', 'SM04'):
-            role = 'old' if step['gate_id'] == 'SM01' else 'qa'
-            if role not in targets:
-                raise EvidenceUnknown('No previously observed target; standard-run selection is not implemented')
-            capture.select_transcript(targets[role], history_count)
+            target = targets.get('active') or targets.get('old')
+            if target is None:
+                raise EvidenceUnknown('No previously observed active conversation; standard-run selection is not implemented')
+            capture.verify_active_transcript(target)
         expected = step['text'] if step['text'] is not None else instruction['expected_draft']
         if expected is not None:
             _, before = capture.draft(expected)
@@ -199,28 +201,25 @@ class Coordinator:
                 _, after = capture.ready()
                 after['three_day_readback'] = three_days(after['transcript'][-1]['answer'], step['locale'])
             if after['body_complete'] and not after['errors']:
+                targets['active'] = after['transcript']
                 if step['gate_id'] == 'SEED2': targets['old'] = after['transcript']
                 if step['gate_id'] == 'SM02': targets['qa'] = after['transcript']
         elif step['gate_id'] == 'SM03':
-            history = capture.history(history_count)
+            history = capture.history(archive_count)
             actions = ['history']
             _, after = capture.ready()
+            if after['transcript'] != before['transcript'] or after['draft'] != before['draft']:
+                raise EvidenceUnknown('Read-only archive navigation altered the active continuous conversation')
         elif step['gate_id'] == 'SM01':
             capture.action('terminate'); self.guard(); capture.action('launch', language=step['locale'])
             _, after = capture.immediate()
             actions = ['cold_launch']
             lifecycle = [lifecycle_snapshot('cold_launch', after)]
-            # Keep the immediate cold result immutable. Only then collect the
-            # complete default/local candidate bodies needed for C's unique join.
+            # Keep the immediate cold result immutable. Under the single continuous
+            # conversation protocol, verify the active transcript directly without archive switching.
             if after['body_complete'] and not after['errors']:
-                history = capture.history(history_count)
-                history_errors = [error for entry in history['opened'] for error in entry['errors']]
-                if (history_errors or len(history['opened']) != len(history['rows'])
-                        or any(not entry['body_complete'] for entry in history['opened'])):
-                    after['errors'].extend(history_errors)
-                    after['body_complete'] = False
-                else:
-                    _, after = capture.select_transcript(targets['old'], history_count)
+                expected_target = targets.get('active') or targets.get('old') or before['transcript']
+                _, after = capture.verify_active_transcript(expected_target)
         elif step['gate_id'] == 'SM04':
             action = step['action']
             if action == 'background_return':

@@ -128,13 +128,26 @@ class ReadOnlyLeaseTests(unittest.TestCase):
             def command(self, kind, **fields):
                 calls.append((kind, fields)); return {'kind': kind}
         session = self.session(Native())
-        session.command('open_existing_history')
         session.command('earlier')
         session.command('scroll', direction='up')
         session.command('audit_all')
+        session.command('open_existing_history')
+        session.command('snapshot')
+        session.command('scroll', direction='down')
         self.assertEqual([(kind, fields.get('identifier')) for kind, fields in calls],
-                         [('tap', 'lio.chat.settings'), ('tap', 'lio.archive'), ('tap', 'lio.earlier'),
-                          ('swipe_up', None), ('audit_all_in_window', None)])
+                         [('tap', 'lio.earlier'), ('swipe_up', None), ('audit_all_in_window', None),
+                          ('tap', 'lio.chat.settings'), ('tap', 'lio.archive'),
+                          ('snapshot_in_window', None), ('swipe_down', None)])
+        # Inside Settings -> Past chats (read-only archive), lio.earlier, audit_all, and row selection are unavailable.
+        for blocked in ('earlier', 'audit_all', 'select_existing_default'):
+            before = len(calls)
+            with self.assertRaises(ValueError):
+                session.command(blocked)
+            self.assertEqual(len(calls), before)
+        session.command('launch')
+        session.command('earlier')
+        self.assertEqual(calls[-2][0], 'launch')
+        self.assertEqual((calls[-1][0], calls[-1][1].get('identifier')), ('tap', 'lio.earlier'))
         for action in ['type', 'tap', 'private_invite', 'send', 'new_chat']:
             before = len(calls)
             with self.assertRaises(ValueError): self.session(Native()).command(action)

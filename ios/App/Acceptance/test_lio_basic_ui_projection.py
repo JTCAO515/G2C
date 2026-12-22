@@ -95,6 +95,13 @@ class ActualAXProjectionTests(unittest.TestCase):
         self.assertFalse(project(base)['body_complete'])
         self.assertTrue(project(base + [node('lio.example.0', 'Weather')])['body_complete'])
 
+    def test_redesigned_chat_home_container_proves_empty_chat_without_shortcut_pills(self):
+        base = [node('lio.chat.settings'), node('lio.composer', value='Ask Lio…'), node('lio.voice')]
+        self.assertFalse(project(base)['body_complete'])
+        home = base + [node('lio.chat-home')]
+        self.assertTrue(project(home)['body_complete'])
+        self.assertFalse(project(home + [node('lio.archive.failure', 'Couldn’t load these messages.')])['body_complete'])
+
 
 if __name__ == '__main__':
     unittest.main()

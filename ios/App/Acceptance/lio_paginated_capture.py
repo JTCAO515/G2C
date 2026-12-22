@@ -86,47 +86,20 @@ class PagedCapture(Capture):
         view['spinner_past_deadline'] = True
         return raw, view
 
-    def new_chat(self):
+    def verify_empty_chat(self):
         self.projection = HistoryProjection()
-        return super().new_chat()
+        return super().verify_empty_chat()
 
-    def history(self, expected_count):
-        _, rows = self.history_rows()
-        if len(rows) != expected_count:
-            raise EvidenceUnknown('The complete local/default history list was not observed')
-        opened = []
-        for index, row in enumerate(rows):
-            if index:
-                _, current = self.history_rows()
-                if current != rows:
-                    raise EvidenceUnknown('Actual history order changed')
-            self.projection = HistoryProjection()
-            self.action('tap', identifier='lio.chat.history.row', index=index)
-            _, view = self.ready()
-            opened.append(dict(row_key=row['row_key'], transcript=view['transcript'], errors=view['errors'],
-                               body_complete=view['body_complete']))
-            if view['errors'] or not view['body_complete']:
-                break
-        return dict(rows=rows, opened=opened, default_row_key=rows[-1]['row_key'])
+    def history(self, expected_count=None):
+        result = super().history(expected_count)
+        if (len(result['opened']) != len(result['rows'])
+                or any(not entry['body_complete'] or entry['errors'] or not entry['read_only']
+                       for entry in result['opened'])):
+            raise EvidenceUnknown('Archive candidates are incomplete or writable; census is unknown')
+        return result
 
-    def select_transcript(self, target, expected_count):
-        raw, view = self.ready()
-        if view['transcript'] == target and view['body_complete']:
-            return raw, view
-        history = self.history(expected_count)
-        if (len(history['opened']) != len(history['rows'])
-                or any(not entry['body_complete'] or entry['errors'] for entry in history['opened'])):
-            raise EvidenceUnknown('History candidates are incomplete; uniqueness is unknown')
-        matches = [index for index, entry in enumerate(history['opened'])
-                   if entry['body_complete'] and not entry['errors'] and entry['transcript'] == target]
-        if len(matches) != 1:
-            raise EvidenceUnknown('No unique actual complete history matches the target')
-        _, rows = self.history_rows()
-        if rows != history['rows']:
-            raise EvidenceUnknown('History changed before target selection')
-        self.projection = HistoryProjection()
-        self.action('tap', identifier='lio.chat.history.row', index=matches[0])
-        return self.ready()
+    def select_transcript(self, target, expected_count=None):
+        return self.verify_active_transcript(target)
 
     def send_once(self, expected, *, timeout=90):
         _, before = self.ready()

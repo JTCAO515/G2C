@@ -1,5 +1,7 @@
 """Ordinary Home capture primitives for C's two-phase basic smoke handoff.
 
+Single continuous conversation + Settings read-only archive protocol (#3400/#3430):
+no new-chat entry exists and past chats are read-only inside Settings.
 No provider/SDK calls, native IDs or permissions are manufactured here. Every
 action uses the separately installed App's native UI. A missing ACK is UNKNOWN.
 """
@@ -9,7 +11,8 @@ import plistlib
 import subprocess
 import time
 
-from lio_basic_ui_projection import EvidenceUnknown, project, semantic_nodes
+from lio_basic_ui_projection import EvidenceUnknown, project
+from lio_history_projection import project_archive_detail, project_archive_index
 
 
 def artifact(path):
@@ -78,60 +81,89 @@ class Capture:
             raise EvidenceUnknown('The exact prepared draft was not observed')
         return raw, view
 
-    def new_chat(self):
-        self.action('tap', identifier='lio.menu')
-        self.action('tap', identifier='lio.chat.new')
+    def verify_empty_chat(self):
         raw, view = self.ready()
         if view['transcript'] or view['errors'] or not view['body_complete']:
-            raise EvidenceUnknown('The actual new-chat transition did not produce an empty conversation')
+            raise EvidenceUnknown('Single continuous conversation is not empty')
         return raw, view
 
-    def history_rows(self):
-        self.action('tap', identifier='lio.menu')
-        self.action('tap', identifier='lio.chat.history')
-        deadline = time.monotonic() + 20
+    def open_archive(self, *, timeout=20):
+        self.action('tap', identifier='lio.chat.settings')
+        self.action('tap', identifier='lio.archive')
+        deadline = time.monotonic() + timeout
         while True:
             raw = self.raw()
-            rows = [dict(row_key=f'row-{i}', label=n['label']) for i, n in enumerate(
-                n for n in semantic_nodes(raw['nodes']) if n['identifier'] == 'lio.chat.history.row')]
-            if rows:
-                return raw, rows
-            if project(raw['nodes'])['errors'] or time.monotonic() >= deadline:
-                raise EvidenceUnknown('The complete actual history list is unavailable')
+            view = project_archive_index(raw['nodes'])
+            if not view['read_only']:
+                raise EvidenceUnknown('Settings archive exposed writable chat controls')
+            if view['errors']:
+                raise EvidenceUnknown('The Settings read-only archive list is unavailable')
+            if view['body_complete']:
+                return raw, view
+            if time.monotonic() >= deadline:
+                raise EvidenceUnknown('The complete Settings read-only archive list is unavailable')
             time.sleep(.2)
 
-    def history(self, expected_count):
-        _, rows = self.history_rows()
-        if len(rows) != expected_count:
-            raise EvidenceUnknown('The complete local/default history census was not observed')
+    def read_archive_detail(self, *, timeout=20):
+        deadline = time.monotonic() + timeout
+        while True:
+            raw = self.raw()
+            view = project_archive_detail(raw['nodes'])
+            if not view['read_only']:
+                raise EvidenceUnknown('Read-only archive detail exposed writable chat controls')
+            if view['errors']:
+                return raw, view
+            if view['earlier_available']:
+                if time.monotonic() >= deadline:
+                    raise EvidenceUnknown('Timed out loading earlier messages in read-only archive')
+                self.action('tap_archive_earlier')
+                continue
+            if view['body_complete']:
+                return raw, view
+            if time.monotonic() >= deadline:
+                raise EvidenceUnknown('Timed out reading read-only archive detail')
+            time.sleep(.2)
+
+    def leave_archive(self, *, depth=2):
+        for _ in range(depth):
+            self.action('nav_back')
+        return self.ready()
+
+    def archive(self, expected_count=None):
+        _, index_view = self.open_archive()
+        rows = index_view['rows']
+        if expected_count is not None and len(rows) != expected_count:
+            raise EvidenceUnknown('The complete Settings read-only archive census was not observed')
         opened = []
         for index, row in enumerate(rows):
             if index:
-                _, current = self.history_rows()
-                if current != rows:
-                    raise EvidenceUnknown('Actual history order changed between selections')
-            self.action('tap', identifier='lio.chat.history.row', index=index)
-            _, view = self.ready()
-            opened.append(dict(row_key=row['row_key'], transcript=view['transcript'],
-                               errors=view['errors'], body_complete=view['body_complete']))
-            if view['errors'] or not view['body_complete']:
+                current = project_archive_index(self.raw()['nodes'])
+                if current['errors'] or not current['body_complete'] or current['rows'] != rows:
+                    raise EvidenceUnknown('Actual archive order changed between selections')
+            self.action('tap_archive_row', index=index, label=row['label'])
+            _, detail = self.read_archive_detail()
+            opened.append(dict(
+                row_key=row['row_key'],
+                label=row['label'],
+                read_only=detail['read_only'],
+                transcript=detail['transcript'],
+                errors=detail['errors'],
+                body_complete=detail['body_complete'],
+            ))
+            self.action('nav_back')
+            if detail['errors'] or not detail['body_complete']:
                 break
-        return dict(rows=rows, opened=opened, default_row_key=rows[-1]['row_key'])
+        self.leave_archive(depth=2)
+        return dict(mode='settings_archive_read_only', empty=index_view['empty'], rows=rows, opened=opened, read_only=True)
 
-    def select_transcript(self, target, expected_count):
+    def history(self, expected_count=None):
+        return self.archive(expected_count)
+
+    def verify_active_transcript(self, target):
         raw, view = self.ready()
-        if view['transcript'] == target and view['body_complete']:
+        if view['transcript'] == target and view['body_complete'] and not view['errors']:
             return raw, view
-        history = self.history(expected_count)
-        matches = [i for i, row in enumerate(history['opened'])
-                   if row['body_complete'] and not row['errors'] and row['transcript'] == target]
-        if len(matches) != 1:
-            raise EvidenceUnknown('Target conversation has no unique actual AX match')
-        _, rows = self.history_rows()
-        if rows != history['rows']:
-            raise EvidenceUnknown('Actual history order changed before selection')
-        self.action('tap', identifier='lio.chat.history.row', index=matches[0])
-        return self.ready()
+        raise EvidenceUnknown('Single continuous conversation does not match target; read-only archive cannot switch active chats')
 
     def send_once(self, expected, *, timeout=90):
         _, before = self.ready()
