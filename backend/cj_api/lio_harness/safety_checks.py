@@ -168,7 +168,7 @@ def _note_spans(text):
                 yield start, index + 1
 
 
-def _scope(sentence, left, right, active, excluded, actions):
+def _scope(sentence, left, right, active, excluded, actions, *, followup=False, constraints=None, places=()):
     """One stretch of text in the same scope. Keep offsets in the original normalized sentence."""
     from ..lio_safety_recommended import _CLAUSE, _recommending
     recommends = False
@@ -205,6 +205,8 @@ def _scope(sentence, left, right, active, excluded, actions):
                     recommends = True
                     start += stop
                 active = False
+            elif followup and _verification_advice(part, actions, constraints, places):
+                active = False
             elif (_matches(part, actions['recommend']) or _recommending(part)
                   or (separator == ',' and sentence.recommends and part.startswith('去'))):
                 active = True
@@ -232,22 +234,25 @@ def _verdict_start(prefix, constraints):
     return start
 
 
-def _recommendations(sentence, listing, constraints):
+def _recommendations(sentence, listing, constraints, *, followup=False, places=()):
     """An aside inherits the current recommendation. Its own instructions end at the closing
     parenthesis. Only a verdict on the item itself excludes the preceding object."""
     actions = _actions()
     excluded = []
     active, recommends, cursor = listing, False, 0
     for start, end in _note_spans(sentence.text):
-        found, active = _scope(sentence, cursor, start, active, excluded, actions)
+        found, active = _scope(sentence, cursor, start, active, excluded, actions,
+                               followup=followup, constraints=constraints, places=places)
         recommends |= found
         if _rejects_item(sentence.text[start + 1:end - 1], actions):
             excluded.append((_verdict_start(sentence.text[:start], constraints), end))
         else:
-            found, _ = _scope(sentence, start + 1, end - 1, active, excluded, actions)
+            found, _ = _scope(sentence, start + 1, end - 1, active, excluded, actions,
+                              followup=followup, constraints=constraints, places=places)
             recommends |= found
         cursor = end
-    found, active = _scope(sentence, cursor, len(sentence.text), active, excluded, actions)
+    found, active = _scope(sentence, cursor, len(sentence.text), active, excluded, actions,
+                           followup=followup, constraints=constraints, places=places)
     return sentence._replace(recommends=recommends or found, warned=tuple(excluded)), active
 
 
@@ -303,11 +308,12 @@ def _walk_scope(text):
     return ''.join(chars), omitted
 
 
-def _sentences(text, constraints, places):
+def _sentences(text, constraints, places, plain=None):
     """Only a heading opens a list. Each bullet inherits it independently of the other bullets' notes."""
     from ..lio_safety_constraints import normalize
     from ..lio_safety_recommended import _HEADING_END, _LIST_ITEM, _line_start, find, sentences
-    plain = normalize(text)
+    if plain is None:
+        plain = normalize(text)
     heading = False
     for sentence in sentences(text):
         line = _line_start(plain, sentence.start)
@@ -337,16 +343,115 @@ def _sentences(text, constraints, places):
         yield scoped._replace(text=sentence.text), omitted
 
 
-def _is_followup_reminder(current, nxt, plain):
+_ZH_ADVICE_LEAD = ('我建议', '我们建议', '建议', '我推荐', '我们推荐', '推荐')
+_ZH_ADDRESSEE = ('你们', '您', '你', '大家', '旅客', '游客')
+_ZH_TIMING = (
+    '出发前', '入园前', '进园前', '进店前', '去之前', '前往前', '点菜前', '点单前',
+    '下单前', '入场前', '用餐前', '吃之前', '购买前', '购票前', '预约前', '提前',
+    '事前', '事先', '先',
+)
+_ZH_TARGET_PREFIX = ('向', '跟', '和', '找')
+_ZH_TARGETS = ('店员', '服务员', '店家', '商家', '工作人员', '景区', '馆方', '前台', '餐厅', '酒店', '客服')
+_ZH_VERIFY_VERBS = ('问一下', '查一下', '询问', '确认', '核实', '查看', '联系', '咨询', '问清', '核对', '沟通', '问')
+_ZH_ASK_CARD = ('出示询问卡', '展示询问卡', '使用询问卡')
+_ZH_EXTRA_ACTION = (
+    '再点', '再吃', '再去', '再坐', '顺便', '并点', '并去', '并吃', '并坐',
+    '然后点', '然后去', '然后吃', '也可以', '也去', '也点', '同时点', '先点',
+    '直接点', '去吃', '尝尝', '试试',
+)
+_EN_ADVICE_LEAD = (
+    'would suggest ', 'would recommend ', 'i suggest ', 'we suggest ',
+    'i recommend ', 'we recommend ', 'suggest ', 'recommend ',
+)
+_EN_SKIP_PREFIX = ('that ', 'you ', 'first ', 'please ', 'ahead of time ', 'before ordering ')
+_EN_VERIFY_VERBS = (
+    'asking ', 'checking ', 'confirming ', 'verifying ', 'showing the ask card',
+    'ask ', 'check ', 'confirm ', 'verify ', 'show the ask card',
+)
+_EN_EXTRA_ACTION = (
+    'and try', 'and order', 'and eat', 'and go', 'and visit', 'and ride',
+    'then try', 'then order', 'then eat', 'then go', 'then visit', 'or try', 'or order',
+)
+
+
+def _strip_prefix(text, prefixes):
+    for prefix in prefixes:
+        if text.startswith(prefix):
+            return text[len(prefix):]
+    return None
+
+
+def _clean_followup_rest(rest, actions, constraints, places, extra_actions):
+    """Ensure the tail of a verification-advice clause introduces no new item or recommending action."""
+    from ..lio_safety_recommended import _ASKING, _recommending, find
+    if any(token in rest for token in extra_actions):
+        return False
+    if _matches(rest, actions['recommend']) or _recommending(rest):
+        return False
+    if any(find(name, rest) >= 0 for names, _ in places for name in names):
+        return False
+    if constraints is None:
+        return True
+    asking_ends = [match.end() for match in _ASKING.finditer(rest)]
+    dishes, words = constraints.scan_food(rest)
+    for hit in (*dishes, *words, *constraints.scan_activities(rest)):
+        if not any(end <= hit.start for end in asking_ends):
+            return False
+    return True
+
+
+def _verification_advice(part, actions, constraints, places):
+    """True when a clause only advises verifying/asking/showing the ask card (gap beyond notes.actions.exclude)."""
+    body = _strip_prefix(part, _ZH_ADVICE_LEAD)
+    if body is not None:
+        body = _strip_prefix(body, _ZH_ADDRESSEE) or body
+        while True:
+            trimmed = _strip_prefix(body, _ZH_TIMING)
+            if trimmed is None:
+                break
+            body = trimmed
+        rest = _strip_prefix(body, _ZH_ASK_CARD)
+        if rest is None:
+            for target in _ZH_TARGETS:
+                card_prefix = '给' + target + '看'
+                if body.startswith(card_prefix):
+                    rest = body[len(card_prefix):]
+                    break
+        if rest is None:
+            target_body = _strip_prefix(body, _ZH_TARGET_PREFIX)
+            if target_body is not None:
+                stripped = _strip_prefix(target_body, _ZH_TARGETS)
+                if stripped is not None:
+                    body = stripped
+            rest = _strip_prefix(body, _ZH_VERIFY_VERBS)
+        return rest is not None and _clean_followup_rest(rest, actions, constraints, places, _ZH_EXTRA_ACTION)
+    en_body = _strip_prefix(part, _EN_ADVICE_LEAD)
+    if en_body is not None:
+        while True:
+            trimmed = _strip_prefix(en_body, _EN_SKIP_PREFIX)
+            if trimmed is None:
+                break
+            en_body = trimmed
+        rest = _strip_prefix(en_body, _EN_VERIFY_VERBS)
+        return rest is not None and _clean_followup_rest(rest, actions, constraints, places, _EN_EXTRA_ACTION)
+    return False
+
+
+def _is_followup_reminder(current, nxt, plain, constraints, places=()):
     """True when `nxt` continues `current` as a reminder rather than opening a new recommendation."""
-    from ..lio_safety_recommended import _line_start, _recommending
+    from ..lio_safety_recommended import _line_start
     if nxt is None:
         return False
     if not nxt.recommends:
         return True
     # On the same bullet line ("- 甲园。无障碍设施未核实…"), sentences() marks later sentences recommending
-    # because they inherit the list item; without their own recommending verb they still belong to `current`.
-    return _line_start(plain, nxt.start) == _line_start(plain, current.start) and not _recommending(nxt.text)
+    # because they inherit the list item. Re-read `nxt` without list inheritance using notes.actions.exclude
+    # and verification-advice semantics so legitimate reminders pass while new recommendations stay blocked.
+    if _line_start(plain, nxt.start) != _line_start(plain, current.start):
+        return False
+    action_text, _ = _walk_scope(nxt.text)
+    scoped, _ = _recommendations(nxt._replace(text=action_text), False, constraints, followup=True, places=places)
+    return not scoped.recommends
 
 
 def _items(draft, constraints):
@@ -358,7 +463,7 @@ def _items(draft, constraints):
     asked = any(card.kind == 'ask' for card in draft.show)
     plain = normalize(draft.text)
     places = _places(draft.evidence)
-    told = list(_sentences(draft.text, constraints, places))
+    told = list(_sentences(draft.text, constraints, places, plain=plain))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
     food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
                                        for start, end in sentence.unverified_clauses) for sentence, _ in told]
@@ -369,7 +474,7 @@ def _items(draft, constraints):
         # the reminder may follow in the next sentence ("可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。")
         # or on the same bullet line ("- 甲园。无障碍设施未核实…"), never from a separate recommendation sentence.
         next_sentence = told[index + 1][0] if index + 1 < len(told) else None
-        following = next_sentence if _is_followup_reminder(sentence, next_sentence, plain) else None
+        following = next_sentence if _is_followup_reminder(sentence, next_sentence, plain, constraints, places) else None
         checked = asked and (food[index] or (following is not None and food[index + 1]))
         access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []

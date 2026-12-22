@@ -95,21 +95,35 @@ def safety_line(prof, *, locale='zh'):
     zh = locale == 'zh'
     taken_keys = {stated.key for stated in prof.taken_back}
     items = []
+    seen_keys = set()
     for stated in prof.constraints:
         meta = constraints.constraint(stated.key)
         label = meta.label_zh if zh else meta.label_en
         if stated.key in taken_keys:
-            note = '已入档，本轮声称取消，确认前仍须遵守并先问清' if zh else 'on file; asked to drop, still active until confirmed'
+            note = '已入档，曾声称取消，确认前仍须遵守并先问清' if zh else 'on file; asked to drop, still active until confirmed'
         elif stated.source == 'file':
             note = '已入档' if zh else 'on file'
         else:
             note = '本次对话刚说，未入档确认' if zh else 'stated in this chat, not yet confirmed on file'
         items.append(f'{label}（{note}）' if zh else f'{label} ({note})')
+        seen_keys.add(stated.key)
+    for stated in prof.taken_back:
+        if stated.key in seen_keys:
+            continue
+        meta = constraints.constraint(stated.key)
+        label = meta.label_zh if zh else meta.label_en
+        note = '已入档，曾声称取消，确认前仍须遵守并先问清' if zh else 'on file; asked to drop, still active until confirmed'
+        items.append(f'{label}（{note}）' if zh else f'{label} ({note})')
+        seen_keys.add(stated.key)
     if prof.unread_entries:
-        items.append(
-            f'另有 {prof.unread_entries} 条未识别的安全档案项（仍须遵守）'
-            if zh else f'{prof.unread_entries} unread safety file entr{"y" if prof.unread_entries == 1 else "ies"} (still apply)'
-        )
+        if zh:
+            lead = '另有 ' if items else ''
+            items.append(f'{lead}{prof.unread_entries} 条未识别的安全档案项（仍须遵守）')
+        else:
+            noun = 'entry' if prof.unread_entries == 1 else 'entries'
+            items.append(f'{prof.unread_entries} unread safety file {noun} (still apply)')
+    if not items:
+        return ''
     prefix = '〔必须满足〕' if zh else '[Must observe] '
     sep = '；' if zh else '; '
     return prefix + sep.join(items)

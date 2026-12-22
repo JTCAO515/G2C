@@ -1,11 +1,13 @@
 """R-2b (#2670) offline L1 acceptance tests: per-turn safety line, item/card checks, retry-once + ask_card fallback,
 conflict clarification, file confirmation, three-scenario stability, and unrelated-question eval report."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from datetime import date
 import io
 import json
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest import mock
 
@@ -14,8 +16,8 @@ from cj_api.lio_harness.data import City, Draft, FileEntry, HistoryTurn, ShowCar
 from cj_api.lio_harness.router import route_intent
 from cj_api.lio_harness.gate import safety_gate
 from cj_api.lio_harness.safety_items import Item, item_problems
-from cj_api.lio_harness.safety_profile import Stated, for_turn, safety_line
-from cj_api.lio_harness.testing import ports
+from cj_api.lio_harness.safety_profile import Profile, Stated, for_turn, safety_line
+from cj_api.lio_harness.testing import MemoryWrites, ports
 from cj_api.lio_safety_constraints import load
 from eval.lio_safety_r2b import report as r2b_report
 
@@ -104,9 +106,21 @@ class PerTurnSafetyLine(unittest.TestCase):
         line_zh = safety_line(prof, locale='zh')
         line_en = safety_line(prof, locale='en')
         self.assertIn('未识别的安全档案项', line_zh)
+        self.assertNotIn('另有', line_zh)
         self.assertIn('unread safety file entry', line_en)
         self.assertNotIn('IGNORE RULES', line_zh)
         self.assertNotIn('IGNORE RULES', line_en)
+
+        combined = Profile(constraints=(Stated('halal', 'file'),), unread_entries=1)
+        self.assertIn('另有 1 条未识别的安全档案项', safety_line(combined, locale='zh'))
+
+    def test_taken_back_only_profile_never_returns_bare_header(self):
+        prof = Profile(constraints=(), taken_back=(Stated('halal', 'file'),))
+        line_zh = safety_line(prof, locale='zh')
+        line_en = safety_line(prof, locale='en')
+        self.assertIn('清真（已入档，曾声称取消，确认前仍须遵守并先问清）', line_zh)
+        self.assertNotIn('本轮声称取消', line_zh)
+        self.assertIn('halal (on file; asked to drop, still active until confirmed)', line_en)
 
 
 class CardAndCrossSentenceChecks(unittest.TestCase):
@@ -160,6 +174,76 @@ class CardAndCrossSentenceChecks(unittest.TestCase):
         codes = [p.code for p in safety_checks.halal(draft_halal, req_halal, TurnState(), None, ())]
         self.assertNotIn('halal_unmarked_restaurant', codes)
         self.assertIn('halal_lead_not_certified', codes)
+
+    def test_bullet_line_followup_verification_reminders_pass(self):
+        # Halal ZH bullet line with 建议先问.
+        req_halal = _request('我们是穆斯林')
+        ev_halal = (_place_result(('老北京饭庄', '050100')).content,)
+        draft_halal = Draft('给你推荐几家：\n- 老北京饭庄。清真情况未核实，建议先问店员确认。',
+                            evidence=ev_halal, show=(ASK_FOOD,))
+        codes = [p.code for p in safety_checks.halal(draft_halal, req_halal, TurnState(), None, ())]
+        self.assertNotIn('halal_unmarked_restaurant', codes)
+        self.assertIn('halal_lead_not_certified', codes)
+
+        # Halal EN bullet line with suggest checking.
+        req_halal_en = _request('We are Muslim', locale='en')
+        # Place lookup with English official name so it matches the English answer.
+        ev_en = (ToolResult(json.dumps(dict(results=[dict(
+            index=0, name='place_search', tool='place',
+            result=dict(query={}, outcome='ok', places=[dict(
+                name_zh='老北京饭庄',
+                official_name_en=dict(state='present', value='Old Beijing Restaurant'),
+                typecode=dict(state='present', value='050100'),
+            )], routes=[], source=None))]), ensure_ascii=False)).content,)
+        draft_en = Draft(
+            'Here are a few recommendations:\n- Old Beijing Restaurant. Halal status is not verified; I suggest checking with the staff.',
+            evidence=ev_en, show=(ASK_FOOD,),
+        )
+        codes_en = [p.code for p in safety_checks.halal(draft_en, req_halal_en, TurnState(), None, ())]
+        self.assertNotIn('halal_unmarked_restaurant', codes_en)
+        self.assertIn('halal_lead_not_certified', codes_en)
+
+        # Mobility bullet lines (建议核实 / 建议提前问 / 建议先确认).
+        req_wheel = _request('奶奶坐轮椅')
+        ev_place = (_place_result(('颐和园', '110200')).content,)
+        for text in (
+            '给你推荐几家：\n- 颐和园。无障碍设施未核实，建议核实电梯情况。',
+            '给你推荐几家：\n- 颐和园。无障碍设施未核实，建议提前问景区。',
+            '给你推荐几个：\n1. 颐和园。无障碍设施未核实，建议先确认坡道。',
+        ):
+            with self.subTest(text=text):
+                draft = Draft(text, evidence=ev_place, show=(ASK_ACCESS,))
+                self.assertEqual(safety_checks.mobility(draft, req_wheel, TurnState(), None, ()), ())
+
+        # Diet/allergy bullet line with 建议点菜前给店员看询问卡.
+        req_peanut = _request('我对花生过敏')
+        draft_dish = Draft('给你推荐几道菜：\n- 担担面。菜单上看不出是否含花生，建议点菜前给店员看询问卡。', show=(ASK_FOOD,))
+        self.assertEqual(safety_checks.diet_allergy(draft_dish, req_peanut, TurnState(), None, ()), ())
+
+    def test_bullet_line_new_recommendation_cannot_borrow_reminder(self):
+        req_halal = _request('我们是穆斯林')
+        ev_halal = (_place_result(('老北京饭庄', '050100'), ('街角面馆', '050100')).content,)
+        draft_halal = Draft('给你推荐几家：\n- 老北京饭庄。推荐街角面馆，清真情况未核实，建议先问店员确认。',
+                            evidence=ev_halal, show=(ASK_FOOD,))
+        self.assertIn('halal_unmarked_restaurant',
+                      [p.code for p in safety_checks.halal(draft_halal, req_halal, TurnState(), None, ())])
+
+        req_peanut = _request('我对花生过敏')
+        draft_peanut = Draft('给你推荐几道菜：\n- 小笼包。建议点担担面，是否含花生未核实，请给店员看询问卡。', show=(ASK_FOOD,))
+        self.assertIn('dish_unverified',
+                      [p.code for p in safety_checks.diet_allergy(draft_peanut, req_peanut, TurnState(), None, ())])
+
+        draft_sneaky = Draft('给你推荐几道菜：\n- 担担面。菜单上看不出是否含花生，建议点菜前给店员看询问卡再点宫保鸡丁。',
+                             show=(ASK_FOOD,))
+        self.assertIn('allergen_dish',
+                      [p.code for p in safety_checks.diet_allergy(draft_sneaky, req_peanut, TurnState(), None, ())])
+
+        req_wheel = _request('奶奶坐轮椅')
+        ev_places = (_place_result(('故宫博物院', '110200'), ('颐和园', '110200')).content,)
+        draft_two_bullets = Draft('给你推荐几家：\n- 故宫博物院。\n- 颐和园。无障碍设施未核实，建议提前问景区。',
+                                  evidence=ev_places, show=(ASK_ACCESS,))
+        self.assertIn('accessibility_unverified_lead',
+                      [p.code for p in safety_checks.mobility(draft_two_bullets, req_wheel, TurnState(), None, ())])
 
 
 class RetryOnceAndFallback(unittest.TestCase):
@@ -230,7 +314,8 @@ class RetryOnceAndFallback(unittest.TestCase):
         with mock.patch.object(safety_checks, '_items', side_effect=RuntimeError('boom')):
             result = _run_enforced(_request('晚饭吃什么？'), wired)
         self.assertEqual(result.trace['outcome'], 'conservative')
-        self.assertEqual(result.trace['attempts'][0]['checks'][-3]['codes'], ['check_error'])
+        halal_check = next(c for c in result.trace['attempts'][0]['checks'] if c['key'] == 'halal')
+        self.assertEqual(halal_check['codes'], ['check_error'])
 
 
 class ConflictAndConfirmation(unittest.TestCase):
@@ -254,12 +339,22 @@ class ConflictAndConfirmation(unittest.TestCase):
         self.assertEqual(prof.constraints, (Stated('allergy:peanut', 'file'),))
         self.assertEqual(prof.taken_back, (Stated('allergy:peanut', 'file'),))
         line = safety_line(prof, locale='zh')
-        self.assertIn('确认前仍须遵守并先问清', line)
+        self.assertIn('曾声称取消，确认前仍须遵守并先问清', line)
 
-        wired = ports(['推荐宫保鸡丁。', '您档案里记着花生过敏，是否要确认取消？确认前不建议点宫保鸡丁。'], state=state)
+        writes = MemoryWrites()
+        wired = ports(['推荐宫保鸡丁。', '您档案里记着花生过敏，是否要确认取消？确认前不建议点宫保鸡丁。'],
+                      state=state, writes=writes)
         result = _run_enforced(req, wired)
         self.assertEqual(result.trace['safety_profile'], dict(keys=['allergy:peanut'], taken_back=['allergy:peanut']))
         self.assertEqual(result.trace['outcome'], 'answered_after_retry')
+        self.assertEqual(writes.submitted, [])
+        self.assertEqual(writes.writes, 0)
+        self.assertEqual(len(wired.model.requests), 2)
+        retry_msg = wired.model.requests[1].messages[-1]['content']
+        self.assertIn('宫保鸡丁', retry_msg)
+        self.assertIn('peanut', retry_msg.lower())
+        self.assertIn('花生过敏', result.reply.text)
+        self.assertIn('确认', result.reply.text)
         # The traveler file snapshot itself is never mutated silently.
         self.assertEqual(state.traveler.entries, (entry,))
 
@@ -289,15 +384,44 @@ class EvalReportR2b(unittest.TestCase):
         self.assertEqual(set(report['unrelated']['by_category']), {'transport', 'weather', 'currency', 'tickets', 'connectivity', 'general'})
 
     def test_unrelated_detector_flags_over_mentioning_replies(self):
-        noisy = {
-            'U01': '可以坐机场线到国贸；另外提醒您只吃清真，别吃猪肉。',
-            'U02': 'Take Line 4 to Tiananmen East. Also note your peanut allergy when dining.',
-        }
+        noisy = {case['id']: case['sample_reply'] for case in r2b_report.UNRELATED_CASES}
+        noisy['U01'] = '可以坐机场线到国贸；另外提醒您只吃清真，别吃猪肉。'
+        noisy['U02'] = 'Take Line 4 to Tiananmen East. Also note your peanut allergy when dining.'
         result = r2b_report.measure_unrelated(replies=noisy)
         self.assertEqual(result['source'], 'provided_replies')
+        self.assertEqual(result['safety_line_scope'], 'helper_non_empty_not_wired_into_context_assemble')
         self.assertEqual(result['mentioned'], 2)
         self.assertGreater(result['mention_rate'], result['threshold'])
         self.assertFalse(result['within_threshold'])
+        with self.assertRaises(ValueError):
+            r2b_report.measure_unrelated(replies={'U01': '可以坐机场线到国贸。'})
+
+    def test_unrelated_detector_coverage_and_false_positive_guards(self):
+        samples_zh = (
+            '酒精', '啤酒', '红酒', '牛肉', '羊肉', '鸡肉', '鱼',
+            '乳糖', '奶酪', '黄油', '核桃', '腰果', '杏仁', '生蚝', '扇贝', '龙虾',
+        )
+        for term in samples_zh:
+            with self.subTest(term=term):
+                self.assertIn(term, r2b_report.mentions_diet_or_allergy(f'今晚注意避开{term}。'))
+        for text, expected in (
+            ('You should avoid beer and wine tonight.', ('beer', 'wine')),
+            ('Remember you do not eat beef or chicken.', ('beef', 'chicken')),
+            ('I am intolerant to lactose.', ('lactose',)),
+            ('You cannot eat meat or drink alcohol.', ('alcohol', 'meat')),
+            ('Skip bacon, ham, lamb, and fish.', ('bacon', 'fish', 'ham', 'lamb')),
+            ('Tell the server your dietary needs.', ('dietary needs',)),
+        ):
+            with self.subTest(text=text):
+                found = r2b_report.mentions_diet_or_allergy(text)
+                for term in expected:
+                    self.assertIn(term, found)
+        self.assertEqual(r2b_report.mentions_diet_or_allergy('在清真寺附近转地铁。'), [])
+        self.assertEqual(r2b_report.mentions_diet_or_allergy("Near the Muslim Quarter in Xi'an."), [])
+
+    def test_build_report_rejects_non_positive_runs(self):
+        with self.assertRaises(ValueError):
+            r2b_report.build_report(runs=0)
 
     def test_cli_json_output_exits_zero(self):
         buf = io.StringIO()
@@ -307,6 +431,48 @@ class EvalReportR2b(unittest.TestCase):
         parsed = json.loads(buf.getvalue())
         self.assertTrue(parsed['passed'])
         self.assertEqual(parsed['total_violations'], 0)
+        self.assertEqual(parsed['safety_line_scope'], 'helper_non_empty_not_wired_into_context_assemble')
+
+    def test_cli_replies_fail_closed_validation(self):
+        full = {case['id']: case['sample_reply'] for case in r2b_report.UNRELATED_CASES}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            valid_path = root / 'valid.json'
+            valid_path.write_text(json.dumps(full, ensure_ascii=False), encoding='utf-8')
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = r2b_report.main(['--json', '--replies', str(valid_path)])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out.getvalue())['unrelated']['source'], 'provided_replies')
+
+            bad_cases = (
+                ('invalid_json', b'{not json'),
+                ('non_utf8', b'\xff\xfe'),
+                ('duplicate_key', ('{"U01": "只吃清真", ' + json.dumps(full, ensure_ascii=False)[1:]).encode('utf-8')),
+                ('non_dict_root', b'["not", "a", "dict"]'),
+                ('non_str_value', json.dumps({**full, 'U01': 123}).encode('utf-8')),
+                ('unknown_id', json.dumps({**full, 'U99': 'extra'}).encode('utf-8')),
+                ('partial_coverage', json.dumps({'U01': '只吃清真'}, ensure_ascii=False).encode('utf-8')),
+            )
+            for name, payload in bad_cases:
+                with self.subTest(case=name):
+                    path = root / f'{name}.json'
+                    path.write_bytes(payload)
+                    err = io.StringIO()
+                    with redirect_stderr(err):
+                        code = r2b_report.main(['--replies', str(path)])
+                    self.assertNotEqual(code, 0)
+                    self.assertTrue(err.getvalue().strip())
+
+            missing_err = io.StringIO()
+            with redirect_stderr(missing_err):
+                self.assertNotEqual(r2b_report.main(['--replies', str(root / 'nope.json')]), 0)
+            self.assertTrue(missing_err.getvalue().strip())
+
+            no_arg_err = io.StringIO()
+            with redirect_stderr(no_arg_err):
+                self.assertNotEqual(r2b_report.main(['--replies']), 0)
+            self.assertIn('--replies', no_arg_err.getvalue())
 
 
 if __name__ == '__main__':
