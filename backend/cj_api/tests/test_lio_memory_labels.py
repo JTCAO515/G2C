@@ -142,10 +142,27 @@ class Roads(unittest.TestCase):
 
     def test_disguised_spellings_do_not_hide_a_private_word(self):
         for quote, original in (('我们吃清 真', '我们吃清真。'), ('我们吃清\u200b真', '我们吃清真。'), ('We eat ＨＡＬＡＬ', 'We eat halal.'),
-                                ('We eat h-a-l-a-l', 'We eat h-a-l-a-l.')):
+                                ('We eat h-a-l-a-l', 'We eat h-a-l-a-l.'),
+                                ('心\ufe0f臟\ufe0f支\ufe0f架', '心\ufe0f臟\ufe0f支\ufe0f架'),
+                                ('高\u180e血\u180e壓', '高\u180e血\u180e壓'),
+                                ('心\u3164臟\u3164支\u3164架', '心\u3164臟\u3164支\u3164架'),
+                                ('糖\u034f尿\u034f病', '糖\u034f尿\u034f病'),
+                                ('m\ufe0fu\ufe0fs\ufe0fl\ufe0fi\ufe0fm', 'm\ufe0fu\ufe0fs\ufe0fl\ufe0fi\ufe0fm'),
+                                ('高-血-壓', '高-血-壓'),
+                                ('高·血·壓', '高·血·壓'),
+                                ('高.血.壓', '高.血.壓'),
+                                ('我 不 吃 豬 肉', '我 不 吃 豬 肉'),
+                                ('I rely on a w-a-l-k-e-r', 'I rely on a w-a-l-k-e-r')):
             verdict = judge(cand('x', quote), original)
             self.assertEqual(verdict.tier, 'trip_info', quote)        # a card of some kind, never a plain record
             self.assertIn(verdict.route, ('confirm_card', 'reason_card'), quote)
+        for quote, trip_class in (('我需要電梯', 'mobility'), ('樓梯爬不動', 'mobility'),
+                                  ('走太遠會喘', 'mobility'), ('我怕坐玻璃棧道', 'mobility'),
+                                  ('我不吃豬肉', 'diet'), ('我喝點白酒', 'diet'),
+                                  ('I need a v-e-g-a-n meal', 'diet')):
+            verdict = judge(cand('x', quote), quote + '。')
+            self.assertEqual((verdict.route, verdict.tier, verdict.trip_class), ('confirm_card', 'trip_info', trip_class), quote)
+        self.assertEqual(judge(cand('x', 'I have a s t h m a'), 'I have a s t h m a.').tier, 'trip_info')
 
     def test_a_relayed_companion_need_still_gets_its_card(self):
         for quote, route in (('我老公说他对花生过敏', 'confirm_card'), ('老婆说她不吃猪肉', 'confirm_card'), ('女朋友说她怕高', 'confirm_card'),

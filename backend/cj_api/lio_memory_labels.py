@@ -32,6 +32,7 @@ import unicodedata
 
 from .lio_memory_private import _EN_PLACES, _ZH_PLACES, private_categories
 from .lio_memory_quote import has_identifier, verified
+from .text_numbers import _FILLERS, _INVISIBLE
 
 DAY, JOURNEY, LONG_TERM = 'day', 'journey', 'long_term'
 SELF, PARTY = 'self', 'party'
@@ -76,19 +77,19 @@ _ALONE = re.compile(r"就我一个|我一个人|只有我|一个人(?:来|去|�
                     re.IGNORECASE)
 
 # What a private candidate asks for. `need` is a catalogue code of the card (R-2a); here only the class is decided.
-_ALLERGY = re.compile(r"过敏|\ballerg|\bgluten|celiac|coeliac|lactose|乳糖|麸质|shellfish|"
+_ALLERGY = re.compile(r"过敏|過敏|\ballerg|\bgluten|celiac|coeliac|lactose|乳糖|麸质|麩質|shellfish|"
                       r"(?:can.?t|cannot|unable to|not able to) eat (?:\w+ )?(?:peanuts?|nuts?|shellfish|gluten|dairy|eggs?|wheat|fish|soy)", re.IGNORECASE)
-_DIET = re.compile(r"清真|\bhalal\b|\bhalaal\b|\bkosher\b|洁食|不吃(?:猪|牛|荤|肉|海鲜|羊)|吃素|素食|\bvegetarian|\bvegan\b|\bveggie\b|plant[- ]based|"
-                   r"pescatarian|斋|no meat|meat[- ]free|(?:don.?t|do not|never|can.?t|cannot) eat (?:pork|beef|meat)|\bno pork\b|\bpork[- ]free\b|"
-                   r"不喝酒|不饮酒|滴酒不沾|\bno alcohol\b|alcohol[- ]free|\bteetotal|\bnon-?drinker\b|(?:don.?t|doesn.?t|do not|does not|never) drink\b", re.IGNORECASE)
+_DIET = re.compile(r"清真|\bhalal\b|\bhalaal\b|\bkosher\b|洁食|潔食|不吃(?:[猪豬]|牛|[荤葷]|肉|海[鲜鮮]|羊)|吃素|素食|\bvegetarian|\bvegan\b|\bveggie\b|plant[- ]based|"
+                   r"pescatarian|[斋齋]|no meat|meat[- ]free|(?:don.?t|do not|never|can.?t|cannot) eat (?:pork|beef|meat)|\bno pork\b|\bpork[- ]free\b|"
+                   r"不喝酒|不[饮飲]酒|滴酒不沾|\bno alcohol\b|alcohol[- ]free|\bteetotal|\bnon-?drinker\b|(?:don.?t|doesn.?t|do not|does not|never) drink\b", re.IGNORECASE)
 # Only what states a need. A body part, a condition or "limited mobility" is a reason (膝盖不好, a bad knee): the card asks.
-_MOBILITY_PLAIN = re.compile(r"轮椅|少走路|恐高|怕高|畏高|走不|走太(?:多|远)|\bwheelchair|step[- ]free|vertigo|glass bridge|elevator|电梯", re.IGNORECASE)
+_MOBILITY_PLAIN = re.compile(r"[轮輪]椅|少走路|恐高|怕高|畏高|走不|走太(?:多|[远遠])|\bwheelchair|step[- ]free|vertigo|glass bridge|elevator|[电電]梯", re.IGNORECASE)
 # A thing and a difficulty in the same half sentence, in any order (楼梯爬不动, stairs are hard for me): either word alone
 # is ordinary talk (我们想去爬山, a hotel with stairs), both together is a limit the traveller states. Wider than needed on
 # purpose: a card too many costs a tap, a limit stored without asking costs more.
-_MOBILITY_THING = re.compile(r"台阶|楼梯|缆车|爬山|爬楼|爬坡|栈道|走路|\b(?:stairs?|steps|cable cars?|climbing|hiking|walking|walks?|hills?|lifts?)\b", re.IGNORECASE)
-_FOOD_THING = re.compile(r"花生|坚果|核桃|虾|蟹|海鲜|牛奶|乳制品|鸡蛋|小麦|大豆|\b(?:peanuts?|nuts?|dairy|milk|shellfish|shrimp|eggs?|wheat|soy|sesame|fish)\b", re.IGNORECASE)
-_HARD = re.compile(r"吃力|费劲|费力|累|麻烦|吓人|可怕|起疹|疹子|过不去|不|没法|无法|受不了|算了|太多|太难|很难|别|避免|难|少|不用|"
+_MOBILITY_THING = re.compile(r"[台臺][阶階]|[楼樓]梯|[缆纜][车車]|爬山|爬[楼樓]|爬坡|[栈棧]道|走路|\b(?:stairs?|steps|cable cars?|climbing|hiking|walking|walks?|hills?|lifts?)\b", re.IGNORECASE)
+_FOOD_THING = re.compile(r"花生|[坚堅]果|核桃|[虾蝦]|蟹|海[鲜鮮]|牛奶|乳[制製]品|[鸡雞]蛋|小[麦麥]|大豆|\b(?:peanuts?|nuts?|dairy|milk|shellfish|shrimp|eggs?|wheat|soy|sesame|fish)\b", re.IGNORECASE)
+_HARD = re.compile(r"吃力|[费費][劲勁]|[费費]力|累|麻[烦煩]|[吓嚇]人|可怕|起疹|疹子|[过過]不去|不|[没沒]法|[无無]法|受不了|算了|太多|太[难難]|很[难難]|[别別]|避免|[难難]|少|不用|"
                    r"\b(?:can.?t|cannot|don.?t|doesn.?t|do not|no|not|never|avoid|without|hard|tough|difficult|problem|hate|afraid|scared|"
                    r"struggl\w*|nightmare|wears? me out|exhaust\w*|ill|hives|rash|react\w*|swell\w*|steer clear|dangerous|scary|terrif\w*|"
                    r"fear|sick|skip|need|unable|too many)\b|-free\b", re.IGNORECASE)
@@ -162,17 +163,43 @@ def subject_of(half):
     return PARTY
 
 
-_ZERO_WIDTH = re.compile('[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]')
-_CJK_GAP = re.compile('(?<=[\u3400-\u9fff])\\s+(?=[\u3400-\u9fff])')
+_CJK_SEP = re.compile(r'(?<=[\u3400-\u9fff])[\s\-·.、_‐‑‒–—―－．・･‧]+(?=[\u3400-\u9fff])')
 _SPELLED = re.compile(r'(?<![A-Za-z])(?:[A-Za-z][\s.\-_]){2,}[A-Za-z](?![A-Za-z])')
+_SPELLED_LEAD = re.compile(r'(?<![A-Za-z])([A-Za-z]\s+)((?:[A-Za-z][\s.\-_]){2,}[A-Za-z])(?![A-Za-z])')
+_SPELLED_TIGHT = re.compile(r'(?<![A-Za-z])(?:[A-Za-z][.\-_]){2,}[A-Za-z](?![A-Za-z])')
+_SPELLED_SEPS = re.compile(r'[\s.\-_]')
+
+
+def _strip_invisible(text):
+    return ''.join(
+        part
+        for ch in text
+        for part in unicodedata.normalize('NFKC', ch)
+        if unicodedata.category(part) not in _INVISIBLE and part not in _FILLERS
+    )
 
 
 def _views(text):
-    """The text as written and folded (NFKC, no zero-width characters, no gaps inside Chinese words, spelled-out letters
-    joined: "h-a-l-a-l" -> "halal"). The quote check forgives all of these, so the private checks have to as well."""
-    folded = _CJK_GAP.sub('', _ZERO_WIDTH.sub('', unicodedata.normalize('NFKC', text)))
-    joined = _SPELLED.sub(lambda m: re.sub(r'[\s.\-_]', '', m.group()), folded)
+    """The text as written and folded (NFKC, no invisible/combining/filler characters, no gaps or short inline
+    separators inside Chinese words, spelled-out letters joined: "h-a-l-a-l" -> "halal"). The quote check forgives
+    all of these, so the private checks have to as well."""
+    folded = _CJK_SEP.sub('', _strip_invisible(text))
+    joined = _SPELLED.sub(lambda m: _SPELLED_SEPS.sub('', m.group()), folded)
     return folded, joined
+
+
+def _detection_views(text):
+    """Unique views used by sensitive/private checks: raw, folded, joined, and spelled-out variants that preserve a
+    leading single-letter word ("I have a b l i n d spot" -> "I have a blind spot", "I rely on a w-a-l-k-e-r" ->
+    "I rely on a walker")."""
+    folded, joined = _views(text)
+    joined_lead = _SPELLED_LEAD.sub(lambda m: m.group(1) + _SPELLED_SEPS.sub('', m.group(2)), folded)
+    joined_tight = _SPELLED_TIGHT.sub(lambda m: _SPELLED_SEPS.sub('', m.group()), folded)
+    views = []
+    for view in (text, folded, joined, joined_lead, joined_tight):
+        if view not in views:
+            views.append(view)
+    return tuple(views)
 
 
 def _private_signals(text):
@@ -180,7 +207,7 @@ def _private_signals(text):
     if type(text) is not str:
         return frozenset({'health', 'religion', 'companion', 'minor', 'heights', 'alcohol'}), True
     categories, need = set(), False
-    for view in (text, *_views(text)):
+    for view in _detection_views(text):
         categories |= private_categories(view)
         # a sight named after a faith (清真寺) is something to visit, as in the word lists
         plain = _ZH_PLACES.sub(' ', _EN_PLACES.sub(' ', view))
@@ -191,10 +218,10 @@ def _private_signals(text):
 def trip_class_of(text, categories):
     """(trip_class, clear) for a private candidate. A clear need is one of the three classes; a private statement that
     names no need (an illness, a faith, 'I am Muslim') is a reason, and takes the reason card."""
-    folded = _ZH_PLACES.sub(' ', _EN_PLACES.sub(' ', _views(text)[1])) if type(text) is str else ''
-    if _FOOD.search(folded) or _DIET.search(folded):
+    plains = [_ZH_PLACES.sub(' ', _EN_PLACES.sub(' ', view)) for view in _detection_views(text)] if type(text) is str else ()
+    if any(_FOOD.search(plain) or _DIET.search(plain) for plain in plains):
         return 'diet', True
-    if categories & {'heights'} or _MOBILITY.search(folded):
+    if categories & {'heights'} or any(_MOBILITY.search(plain) for plain in plains):
         return 'mobility', True
     if categories & {'alcohol'}:
         return 'diet', True

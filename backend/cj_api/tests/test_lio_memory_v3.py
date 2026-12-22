@@ -83,6 +83,12 @@ class Guard(unittest.TestCase):
                            evidence=(N(quote=text),), private=False)
         self.assertTrue(v3.records(explicit_false, text))
         self.assertFalse(v3.records(explicit_false, text, model_private=True))
+        # P1-2: explicit model_private=False must never clear a non-False entry.private.
+        for flag in (True, 1, 0, None, 'true', 'false'):
+            flagged = N(slot='travel.pace', kind='preference', text=text,
+                        evidence=(N(quote=text),), private=flag)
+            with self.subTest(entry_private=flag, model_private=False):
+                self.assertFalse(v3.records(flagged, text, model_private=False))
 
     def test_sensitive_narrowed_and_disguised_traditional_medical_are_not_recorded(self):
         cases = (
@@ -96,6 +102,42 @@ class Guard(unittest.TestCase):
             'We eat ＨＡＬＡＬ',
             'I am M-u-s-l-i-m',
             "I'm p r e g n a n t",
+            # P1-3 (1): Cf / Mn / Me / Hangul fillers and CJK inline punctuation
+            '心\ufe0f臟\ufe0f支\ufe0f架',
+            '高\u180e血\u180e壓',
+            '心\u3164臟\u3164支\u3164架',
+            '糖\u034f尿\u034f病',
+            'm\ufe0fu\ufe0fs\ufe0fl\ufe0fi\ufe0fm',
+            '高-血-壓',
+            '高·血·壓',
+            '高.血.壓',
+            '高、血、壓',
+            # P1-3 (2): Traditional Chinese non-medical private terms & diet/mobility needs
+            '我不吃豬肉',
+            '我 不 吃 豬 肉',
+            '這次帶爸媽出來玩',
+            '我帶媽媽去旅遊',
+            '我帶我兒子去迪士尼',
+            '我們一家三口去北京',
+            '我帶孫子去玩',
+            '寶寶要用推車',
+            '女兒今年十歲',
+            '兒子上小學了',
+            '我需要電梯',
+            '樓梯爬不動',
+            '走太遠會喘',
+            '我怕坐玻璃棧道',
+            '我喝點白酒',
+            # P1-3 (3): Traditional Chinese identifier keywords
+            '我的卡號是6222021234567890123',
+            '我的銀行卡是6222021234567890123',
+            '我的帳號是123456789012',
+            '我的證件號是A123456789',
+            '我的身份證是110105194912310021',
+            '我的電話是415 555 0100',
+            # P2-1: leading single-letter word before spelled-out private word
+            'I have a b l i n d spot',
+            'I rely on a w-a-l-k-e-r',
         )
         for text in cases:
             with self.subTest(text=text):
@@ -161,7 +203,72 @@ class TurnMayBeStored(unittest.TestCase):
             'We eat ＨＡＬＡＬ',
             'I am M-u-s-l-i-m',
             "I'm p r e g n a n t",
+            # P1-3 (1): Cf / Mn / Me / Hangul fillers and CJK inline punctuation
+            '心\ufe0f臟\ufe0f支\ufe0f架',
+            '高\u180e血\u180e壓',
+            '心\u3164臟\u3164支\u3164架',
+            '糖\u034f尿\u034f病',
+            'm\ufe0fu\ufe0fs\ufe0fl\ufe0fi\ufe0fm',
+            '高-血-壓',
+            '高·血·壓',
+            '高.血.壓',
+            '高、血、壓',
+            # P1-3 (2): Traditional Chinese non-medical private terms & diet/mobility needs
+            '我不吃豬肉',
+            '我 不 吃 豬 肉',
+            '這次帶爸媽出來玩',
+            '我帶媽媽去旅遊',
+            '我帶我兒子去迪士尼',
+            '我們一家三口去北京',
+            '我帶孫子去玩',
+            '寶寶要用推車',
+            '女兒今年十歲',
+            '兒子上小學了',
+            '我需要電梯',
+            '樓梯爬不動',
+            '走太遠會喘',
+            '我怕坐玻璃棧道',
+            '我喝點白酒',
+            # P1-3 (3): Traditional Chinese identifier keywords
+            '我的卡號是6222021234567890123',
+            '我的銀行卡是6222021234567890123',
+            '我的帳號是123456789012',
+            '我的證件號是A123456789',
+            '我的身份證是110105194912310021',
+            '我的電話是415 555 0100',
+            # P2-1: leading single-letter word before spelled-out private word
+            'I have a b l i n d spot',
+            'I rely on a w-a-l-k-e-r',
             '我们吃清\u200b真',
+            # P1-3 (1): invisible / filler / CJK inline punctuation
+            '心\ufe0f臟\ufe0f支\ufe0f架',
+            '高\u180e血\u180e壓',
+            '心\u3164臟\u3164支\u3164架',
+            '糖\u034f尿\u034f病',
+            'm\ufe0fu\ufe0fs\ufe0fl\ufe0fi\ufe0fm',
+            '高-血-壓',
+            '高·血·壓',
+            '高.血.壓',
+            '高、血、壓',
+            # P1-3 (2): Traditional Chinese non-medical private classes
+            '我不吃豬肉',
+            '我 不 吃 豬 肉',
+            '這次帶爸媽出來玩',
+            '我帶媽媽去旅遊',
+            '我帶我兒子去迪士尼',
+            '我們一家三口去北京',
+            '我帶孫子去玩',
+            '寶寶要用推車',
+            '女兒今年十歲',
+            '兒子上小學了',
+            '我需要電梯',
+            '樓梯爬不動',
+            '走太遠會喘',
+            '我怕坐玻璃棧道',
+            '我喝點白酒',
+            # P2-1: leading single-letter word before spelled-out private word
+            'I have a b l i n d spot',
+            'I rely on a w-a-l-k-e-r',
             # sensitive() branches narrowed in private_categories()
             'I have a blind spot in my left eye',
             'I need an accessible ticket',
@@ -169,6 +276,12 @@ class TurnMayBeStored(unittest.TestCase):
             '我的电话是13800138000',
             '我的身份证号是11010519491231002X',
             '我的手 機 是 13800138000',
+            '我的卡號是6222021234567890123',
+            '我的銀行卡是6222021234567890123',
+            '我的帳號是123456789012',
+            '我的證件號是A123456789',
+            '我的身份證是110105194912310021',
+            '我的電話是415 555 0100',
             'card 4111 1111 1111 1111',
             'my passport is AB1234567',
             # non-str fails closed
@@ -242,6 +355,15 @@ class EvaluateCandidate(unittest.TestCase):
         v = v3.evaluate_candidate(dict(text='慢节奏', quote='我喜欢慢节奏', kind='preference', private=False),
                                   '我喜欢慢节奏', model_private=True)
         self.assertEqual((v.route, v.tier), ('reason_card', 'trip_info'))
+        # P1-2: explicit model_private=False must never clear a non-False candidate['private'].
+        for flag in (True, 1, 0, None, 'true', 'false'):
+            v = v3.evaluate_candidate(dict(text='慢节奏', quote='我喜欢慢节奏', kind='preference', private=flag),
+                                      '我喜欢慢节奏', model_private=False)
+            self.assertEqual((v.route, v.tier), ('reason_card', 'trip_info'), repr(flag))
+        # Both explicitly False remains general record.
+        v = v3.evaluate_candidate(dict(text='慢节奏', quote='我喜欢慢节奏', kind='preference', private=False),
+                                  '我喜欢慢节奏', model_private=False)
+        self.assertEqual((v.route, v.tier), ('record', 'general'))
         # Private inference -> drop
         v = v3.evaluate_candidate(dict(text='花生过敏', quote='我对花生过敏', kind='inference'), '我对花生过敏')
         self.assertEqual((v.route, v.reason), ('drop', 'private_inference'))
@@ -373,6 +495,58 @@ class PayloadAndOutcome(unittest.TestCase):
         # Off preserves the existing behavior for mixed batches.
         with switch('off'):
             self.assertEqual(host._outcome(p, self._output([good, bad_quote])), 'candidate')
+
+    def test_outcome_closes_all_v3_parity_divergences(self):
+        text = 'I prefer slow-paced trips.'
+        good = self._entry('I prefer slow-paced trips')
+        good_json = json.dumps(good, ensure_ascii=False)
+        priv_json = json.dumps(self._entry('I prefer slow-paced trips', extra={'private': True}), ensure_ascii=False)
+        p = self._payload(text)
+        with switch('on'):
+            # 1. Duplicate JSON keys in output (and payload content) are rejected.
+            self.assertEqual(host._outcome(p, f'{{"version":"MEMORY-EXTRACT@2","entries":[{priv_json}],"entries":[]}}'.encode()), 'rejected')
+            self.assertEqual(host._outcome(p, f'{{"version":"MEMORY-EXTRACT@2","entries":[],"entries":[{good_json}]}}'.encode()), 'rejected')
+            self.assertEqual(host._outcome(p, b'{"version":"MEMORY-EXTRACT@1","version":"MEMORY-EXTRACT@2","entries":[]}'), 'rejected')
+            dup_content = '{"messages":[{"ref":"m","text":"我有糖尿病","text":"I prefer slow-paced trips."}],"slots":["travel.pace"],"max_entries":3,"max_text_bytes":512}'
+            dup_payload = N(messages=(('user', dup_content),), system='')
+            self.assertEqual(host._outcome(dup_payload, self._output([good])), 'rejected')
+            # 2. Non-list entries return 'rejected' (not 'none').
+            for bad_entries in ({}, 1, None, '[]'):
+                self.assertEqual(host._outcome(p, self._output(bad_entries)), 'rejected', repr(bad_entries))
+            # 3. Multiple / duplicate evidence refs rejected for single-message Lio.
+            dup_ev = dict(good, evidence=[dict(ref='m', quote='I prefer slow-paced trips'),
+                                          dict(ref='m', quote='I prefer slow-paced trips')])
+            self.assertEqual(host._outcome(p, self._output([dup_ev])), 'rejected')
+            # 4. Duplicate canonical (subject, slot, extent) inside a batch rejected.
+            self.assertEqual(host._outcome(p, self._output([good, dict(good)])), 'rejected')
+            # 5. Invalid extent and non-demo extent='current' rejected.
+            self.assertEqual(host._outcome(p, self._output([dict(good, extent='forever')])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([dict(good, extent='current')])), 'rejected')
+            # 6. Bounds and types: max_entries, max_text_bytes, occurred_at, 16384B limit, non-bytes output.
+            many_data = dict(messages=[dict(ref='m', text='I prefer slow-paced trips.')],
+                             slots=['travel.pace'], max_entries=1, max_text_bytes=512)
+            many_payload = N(messages=(('user', json.dumps(many_data)),), system='')
+            other = self._entry('I prefer slow-paced trips', slot='travel.interests')
+            self.assertEqual(host._outcome(many_payload, self._output([good, other])), 'rejected')
+            tiny_data = dict(messages=[dict(ref='m', text='I prefer slow-paced trips.')],
+                             slots=['travel.pace'], max_entries=3, max_text_bytes=5)
+            tiny_payload = N(messages=(('user', json.dumps(tiny_data)),), system='')
+            self.assertEqual(host._outcome(tiny_payload, self._output([good])), 'rejected')
+            for bad_occ in ('   ', 'date\0unknown', 123):
+                self.assertEqual(host._outcome(p, self._output([dict(good, occurred_at=bad_occ)])), 'rejected', repr(bad_occ))
+            self.assertEqual(host._outcome(p, self._output([good]) + b' ' * 17000), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([good]).decode('utf-8')), 'rejected')
+            # 7. Case-sensitive quote-in-text matching.
+            lower_quote = self._entry('I prefer slow-paced trips', quote='i prefer slow-paced trips')
+            self.assertEqual(host._outcome(p, self._output([lower_quote])), 'rejected')
+
+    def test_payload_withheld_rejects_duplicate_json_keys(self):
+        dup_content = '{"messages":[{"text":"我有糖尿病","text":"I prefer quiet hotels"}]}'
+        dup_payload = N(messages=(('user', dup_content),), system='')
+        with switch('on'):
+            self.assertTrue(host._payload_withheld(dup_payload))
+        with switch('off'):
+            self.assertFalse(host._payload_withheld(dup_payload))
 
 
 class Enqueue(unittest.TestCase):

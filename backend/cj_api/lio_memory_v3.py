@@ -31,14 +31,8 @@ def enabled():
 
 
 def _unique_views(text):
-    from .lio_memory_labels import _views
-    folded, joined = _views(text)
-    views = [text]
-    if folded != text:
-        views.append(folded)
-    if joined != folded and joined != text:
-        views.append(joined)
-    return tuple(views)
+    from .lio_memory_labels import _detection_views
+    return _detection_views(text)
 
 
 def _is_sensitive_any_view(text):
@@ -66,10 +60,9 @@ def evaluate_candidate(candidate, original, *, confirmed_keep=False, model_priva
     from .lio_memory_labels import Verdict, judge
     if type(candidate) is not dict or type(original) is not str:
         return Verdict('drop', 'malformed')
-    if model_private is _UNSET:
-        flag = candidate['private'] if 'private' in candidate else False
-    else:
-        flag = model_private
+    candidate_flag = candidate['private'] if 'private' in candidate else False
+    caller_flag = False if model_private is _UNSET else model_private
+    flag = (candidate_flag is not False) or (caller_flag is not False)
     return judge(candidate, original, confirmed_keep=confirmed_keep, model_private=flag)
 
 
@@ -86,13 +79,15 @@ def records(entry, original, *, model_private=_UNSET):
         if type(raw_evidence) in (str, bytes, bytearray, dict):
             return False
         quotes = tuple(item.quote for item in raw_evidence)
+        entry_flag = getattr(entry, 'private') if hasattr(entry, 'private') else False
     except (AttributeError, TypeError):
         return False
     if (not quotes
             or _is_sensitive_any_view(text)
             or any(_is_sensitive_any_view(quote) for quote in quotes)):
         return False
-    flag = (getattr(entry, 'private') if hasattr(entry, 'private') else False) if model_private is _UNSET else model_private
+    caller_flag = False if model_private is _UNSET else model_private
+    flag = (entry_flag is not False) or (caller_flag is not False)
     return all(
         evaluate_candidate(dict(text=text, quote=quote, kind=kind), original, model_private=flag).route == 'record'
         for quote in quotes)
