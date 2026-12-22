@@ -26,6 +26,55 @@ LABELS = {
     'transport': ('查火车和航班', 'Trains & flights'),
     'currency': ('汇率换算', 'Convert currency'),
 }
+LABELS_I18N = {
+    'taxi': {
+        'fr': 'Taxi vers ce lieu',
+        'ja': 'ここへタクシー',
+        'ru': 'Такси туда',
+        'es': 'Taxi hasta aquí',
+        'ko': '여기까지 택시',
+    },
+    'metro': {
+        'fr': 'Plan du métro',
+        'ja': '地下鉄マップ',
+        'ru': 'Схема метро',
+        'es': 'Mapa del metro',
+        'ko': '지하철 노선도',
+    },
+    'transport': {
+        'fr': 'Trains et vols',
+        'ja': '列車とフライト',
+        'ru': 'Поезда и рейсы',
+        'es': 'Trenes y vuelos',
+        'ko': '기차 및 항공편',
+    },
+    'currency': {
+        'fr': 'Convertir devises',
+        'ja': '通貨換算',
+        'ru': 'Конвертер валют',
+        'es': 'Cambiar divisas',
+        'ko': '환율 계산',
+    },
+}
+
+
+def _label(kind, locale):
+    from cj_api.i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return LABELS[kind][0 if locale == 'zh' else 1]
+    code = normalize_locale(locale)
+    if code == 'zh':
+        return LABELS[kind][0]
+    return LABELS_I18N[kind].get(code, LABELS[kind][1])
+
+
+def _valid_labels(kind):
+    from cj_api.i18n_locales import enabled_locales, i18n_7lang_enabled
+    valid = set(LABELS[kind])
+    if i18n_7lang_enabled():
+        extra = LABELS_I18N[kind]
+        valid.update(extra[loc] for loc in enabled_locales() if loc in extra)
+    return valid
 # The six library cities that have a bundled metro map in the App (`Resources/Metro/LioMetroMap.<id>.v1.json`);
 # a test compares this with the files. A city outside it gets no metro card.
 METRO_CITIES = ('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing')
@@ -96,7 +145,6 @@ def build(question, locale, *, destination=None, library_city=None, taxi_topic=F
     `library_city` the confirmed destination city id (`lio_entities.city_for_adcode`) or None; `taxi_topic`
     says the question is about a taxi (decided by `lio_followups.topics`).
     """
-    index = 0 if locale == 'zh' else 1
     cards = []
     if taxi_topic and destination is not None and valid_location(destination.location) and _clean(destination.name_zh):
         lng, _, lat = destination.location.partition(',')
@@ -105,9 +153,9 @@ def build(question, locale, *, destination=None, library_city=None, taxi_topic=F
             if _clean(value):
                 parameters[name] = value.strip()
         if checked_parameters('taxi', parameters) is not None:
-            cards.append(dict(type='taxi', label=LABELS['taxi'][index], open=dict(tool='taxi', parameters=parameters)))
+            cards.append(dict(type='taxi', label=_label('taxi', locale), open=dict(tool='taxi', parameters=parameters)))
     if _TOPICS['metro'].search(question) and library_city in METRO_CITIES and library_city in _cities():
-        cards.append(dict(type='metro', label=LABELS['metro'][index], open=dict(tool='metro-guide', parameters={}),
+        cards.append(dict(type='metro', label=_label('metro', locale), open=dict(tool='metro-guide', parameters={}),
                           data=dict(city=_city(_cities()[library_city]))))
     if _TOPICS['transport'].search(question):
         named = _found_cities(question)
@@ -117,11 +165,11 @@ def build(question, locale, *, destination=None, library_city=None, taxi_topic=F
         elif len(named) == 1 and library_city in _cities() and library_city != named[0].id:
             pair = [_cities()[library_city], named[0]]
         if pair is not None:
-            cards.append(dict(type='transport', label=LABELS['transport'][index],
+            cards.append(dict(type='transport', label=_label('transport', locale),
                               open=dict(tool='transport', parameters={'from': pair[0].id, 'to': pair[1].id}),
                               data={'from': _city(pair[0]), 'to': _city(pair[1])}))
     if _TOPICS['currency'].search(question):
-        card = dict(type='currency', label=LABELS['currency'][index], open=dict(tool='currency', parameters={}))
+        card = dict(type='currency', label=_label('currency', locale), open=dict(tool='currency', parameters={}))
         quote = _quote(question)
         if quote is not None:
             card['data'] = dict(quote=quote)
@@ -142,7 +190,7 @@ def card_entry(card, library=None):
     try:
         kind = card['type']
         allowed = {'type', 'label', 'open', 'data'} if kind in ('metro', 'transport', 'currency') else {'type', 'label', 'open'}
-        if kind not in TOOLS or not set(card) <= allowed or card['label'] not in LABELS[kind]:
+        if kind not in TOOLS or not set(card) <= allowed or card['label'] not in _valid_labels(kind):
             return None
         opened = card['open']
         if type(opened) is not dict or set(opened) != {'tool', 'parameters'} or opened['tool'] != TOOLS[kind]:

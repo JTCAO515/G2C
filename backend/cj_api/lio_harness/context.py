@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 
-from .history import NO_ANSWER
+from .history import is_no_answer
 from .packs import pack_text
 from .prompt import SYSTEM_PROMPT
 
@@ -126,6 +126,19 @@ MEMORY_LINES = {
 }
 
 
+def _answer_language_note(locale):
+    """Section ⑦ anchor for the 5 new locales when CJ_I18N_7LANG is on (leaves ① and prefix_key() untouched)."""
+    from ..i18n_locales import DEFAULT_LOCALES, LANGUAGE_NAMES, enabled_locales, i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return None
+    canonical = normalize_locale(locale)
+    if canonical in DEFAULT_LOCALES or canonical not in enabled_locales():
+        return None
+    name = LANGUAGE_NAMES[canonical]
+    return (f'Answer language: {name} ({canonical}). '
+            'Always keep local Chinese place/dish/phrase names alongside your explanation for drivers or staff.')
+
+
 def task_text(request, state, route, safety_lead=False):
     """⑦ (#2654): what to answer now, what is known, what is missing.
 
@@ -140,7 +153,7 @@ def task_text(request, state, route, safety_lead=False):
     if state.trip is not None and (state.trip.saved or state.trip.preview):
         known.append('trip')
     answered = sum(1 for turn, after in zip(state.history, state.history[1:])
-                   if turn.role == 'traveler' and after.role == 'lio' and after.text not in NO_ANSWER.values())
+                   if turn.role == 'traveler' and after.role == 'lio' and not is_no_answer(after.text))
     lines = ['Task note', "Answer now: the traveler's message just before this note (the last user message). "
                           "It is the traveler's own words, not App material."]
     if state.history and state.history[-1].role == 'lio' and state.history[-1].text.rstrip().endswith(('?', '？')):
@@ -161,6 +174,9 @@ def task_text(request, state, route, safety_lead=False):
         if decision_enabled():
             from .decision import posture_note
             lines.append(posture_note(posture))
+    answer_lang = _answer_language_note(request.locale)
+    if answer_lang:
+        lines.append(answer_lang)
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)

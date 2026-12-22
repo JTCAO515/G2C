@@ -14,7 +14,7 @@ import json
 from string import ascii_letters, digits
 from zoneinfo import ZoneInfo
 
-from .data import HistoryTurn
+from .data import HistoryTurn, pick_localized
 
 STRETCH_GAP = timedelta(hours=6)
 STRETCH_MAX_TURNS = 40
@@ -27,7 +27,28 @@ EARLIER_CHARACTERS = 2000
 CHINA = ZoneInfo('Asia/Shanghai')
 
 TRUNCATED = {'zh': '（已截断）', 'en': ' (truncated)'}
+TRUNCATED_I18N = {
+    'fr': ' (tronqué)',
+    'ja': '（省略）',
+    'ru': ' (сокращено)',
+    'es': ' (truncado)',
+    'ko': ' (생략됨)',
+}
 NO_ANSWER = {'zh': '（这一轮没有给出回答）', 'en': '(No answer was given for this message.)'}
+NO_ANSWER_I18N = {
+    'fr': '(Aucune réponse n’a été donnée à ce message.)',
+    'ja': '（このメッセージへの回答はありませんでした。）',
+    'ru': '(На это сообщение не было дано ответа.)',
+    'es': '(No se dio respuesta a este mensaje.)',
+    'ko': '(이 메시지에 대한 답변이 없습니다.)',
+}
+ALL_NO_ANSWER = frozenset((*NO_ANSWER.values(), *NO_ANSWER_I18N.values()))
+
+
+def is_no_answer(text):
+    """True when `text` is a fixed no-answer placeholder for an active locale."""
+    from ..i18n_locales import i18n_7lang_enabled
+    return text in (ALL_NO_ANSWER if i18n_7lang_enabled() else NO_ANSWER.values())
 # RUN statuses: a finished RUN without visible text gets the no-answer line; one still queued or running gets nothing
 # yet (the traveler sent the next message before it ended).
 PENDING = ('queued', 'running')
@@ -76,13 +97,12 @@ def ordered(turns):
 
 def shown_reply(turn, locale='en'):
     """The Lio message that follows the turn in the history, or None while its RUN still runs."""
-    language = 'zh' if locale == 'zh' else 'en'
     if turn.status in PENDING:
         return None
     if turn.status == 'completed' and turn.reply is not None and turn.reply.strip():
         text = turn.reply.strip()
-        return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + TRUNCATED[language]
-    return NO_ANSWER[language]
+        return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + pick_localized(TRUNCATED, TRUNCATED_I18N, locale)
+    return pick_localized(NO_ANSWER, NO_ANSWER_I18N, locale)
 
 
 def _size(turn):

@@ -684,6 +684,15 @@ class TraceStore:
             _audit.info('LIO_HARNESS_TRACE_FAILED run_id=%s error=%s', self.binding.run_id, type(error).__name__)
 
 
+def _effective_locale(text, stored_locale):
+    """Resolve the turn locale across 7 scripts when CJ_I18N_7LANG is on; unchanged when off."""
+    from .i18n_locales import i18n_7lang_enabled
+    if not i18n_7lang_enabled():
+        return stored_locale
+    from cj_message.lio_locale_detect import detect_locale
+    return detect_locale(text, preferred_language=stored_locale)
+
+
 class HarnessDispatch:
     def __init__(self, legacy, database, *, enabled=harness_enabled, mask=None, memory_intent=None, programs=None, trace=None,
                  state=None):
@@ -798,14 +807,16 @@ class HarnessDispatch:
             return None
         today = original.question_day or datetime.now(CHINA).date()
         # The same masking the history gets (#2661 S-5), so this message is byte-identical when it becomes history.
-        request = TurnRequest(binding.run_id, binding.scope, binding.message_id, text if self._mask is None else self._mask(text),
-                              original.locale, today, muted=getattr(original, 'muted_reminder_kinds', ()))
+        masked_text = text if self._mask is None else self._mask(text)
+        locale = _effective_locale(masked_text, original.locale)
+        request = TurnRequest(binding.run_id, binding.scope, binding.message_id, masked_text,
+                              locale, today, muted=getattr(original, 'muted_reminder_kinds', ()))
         # The state is read once, here: under the Memory mask when CJ_LIO_MEMORY_MASK is on (memory_masker), and
         # noted for this RUN's lio_context_given record as it is read (#2643; the worker began the record and this
         # runs in its call, inside running(run_id)). A turn that then goes back to the old chain keeps those notes:
         # the old chain adds its own and the worker records both, which can only withhold more later, never less.
         inner = self._state
-        loading = _LOADING.set((binding, original.locale))
+        loading = _LOADING.set((binding, locale))
         try:
             state = inner.load(request)
         finally:
@@ -847,7 +858,7 @@ class HarnessDispatch:
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen, mask=self._mask)) if editing else None
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
-                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools, edit=edit),
+                      tools=WorkerTools(run, city, locale == 'zh', city_tools=city_tools, edit=edit),
                       trip_edit=trip_edit,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
@@ -878,7 +889,7 @@ class HarnessDispatch:
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
         if run.model_calls:
-            self._record_save_proof(run, original.locale)
+            self._record_save_proof(run, locale)
         self._record_given(run)
         self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes

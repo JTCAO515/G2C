@@ -6,7 +6,25 @@ from hashlib import sha256
 from cj_strict_json import compact
 
 from .cards import KINDS
-from .data import FactCard
+from .data import FactCard, pick_localized
+
+
+CHECK_OFFICIAL_NOTE = {'zh': '请以官方为准。', 'en': 'Please check the official source.'}
+CHECK_OFFICIAL_NOTE_I18N = {
+    'fr': 'Veuillez consulter la source officielle.',
+    'ja': '公式情報をご確認ください。',
+    'ru': 'Пожалуйста, проверьте официальный источник.',
+    'es': 'Por favor, consulta la fuente oficial.',
+    'ko': '공식 출처를 확인해 주세요.',
+}
+
+
+def _source_locale(locale):
+    """Reviewed policy/arrival metadata stays authoritative in zh/en; unknown/new locales fall back to 'en'."""
+    from ..i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return locale
+    return 'zh' if normalize_locale(locale) == 'zh' else 'en'
 
 
 @dataclass(frozen=True)
@@ -56,6 +74,7 @@ def _policy_page(sources, rules, locale, today):
     """
     if not sources:
         return None
+    locale = _source_locale(locale)
     first = sources[0]
     policy = next((row for row in rules['policies'] if first.key == 'entry-' + row['id'] + ':0'), None)
     if policy is None or not policy['sources']:
@@ -72,8 +91,9 @@ def _policy_page(sources, rules, locale, today):
 
 
 def entry_fact(text, sources, rules, locale, today):
+    source_locale = _source_locale(locale)
     if len(sources) != 1 or sources[0].key != 'entry-card:0':
-        page = _policy_page(sources, rules, locale, today)
+        page = _policy_page(sources, rules, source_locale, today)
         if page is None:
             return FactCard('entry-rules', 'entry', text, sources)
         # No summary: only the complete code-written answer qualifies for the card (with_source).
@@ -85,11 +105,11 @@ def entry_fact(text, sources, rules, locale, today):
     if (sources[0].url == _PAGE and row.get('published') == '2025-12-31'
             and fact.get('checked_at') == '2026-12-08' and _CHECKED <= today < _REVIEW
             and sha256(compact(fact, sort_keys=True, ensure_ascii=True, allow_nan=False)).hexdigest() == _A8_DIGEST
-            and row['publisher'][locale] == sources[0].title):
-        title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if locale == 'zh' else
+            and row['publisher'][source_locale] == sources[0].title):
+        title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if source_locale == 'zh' else
                             ('Beware of fraudulent arrival card websites', 'Foreign Affairs Office of Beijing Municipal Government'))
         page = SourceCard(title, publisher, sources[0].url, row['published'], _CHECKED.isoformat())
-    return ArrivalCardFact('entry-rules', 'entry', text, sources, summary=fact['summary'][locale], page=page)
+    return ArrivalCardFact('entry-rules', 'entry', text, sources, summary=fact['summary'][source_locale], page=page)
 
 
 def with_source(text, cards, locale):
@@ -102,6 +122,6 @@ def with_source(text, cards, locale):
         if card.page is not None:
             return text, (card.page,)
         if body == card.summary:
-            note = '请以官方为准。' if locale == 'zh' else 'Please check the official source.'
+            note = pick_localized(CHECK_OFFICIAL_NOTE, CHECK_OFFICIAL_NOTE_I18N, locale)
             return body + '\n\n' + note, ()
     return text, ()

@@ -57,6 +57,53 @@ LABELS = {
     'taxi': ('打车', 'Get a taxi'),
     'arrival': ('打开落地模式', 'Arrival Mode'),
 }
+LABELS_I18N = {
+    'payment_setup': {
+        'fr': 'Guide de paiement',
+        'ja': '支払い設定ガイド',
+        'ru': 'Гид по оплате',
+        'es': 'Guía de pagos',
+        'ko': '결제 설정 안내',
+    },
+    'taxi_to': {
+        'fr': 'Taxi vers ce lieu',
+        'ja': 'ここへタクシー',
+        'ru': 'Такси туда',
+        'es': 'Taxi hasta aquí',
+        'ko': '여기까지 택시',
+    },
+    'taxi': {
+        'fr': 'Prendre un taxi',
+        'ja': 'タクシーを呼ぶ',
+        'ru': 'Вызвать такси',
+        'es': 'Pedir un taxi',
+        'ko': '택시 타기',
+    },
+    'arrival': {
+        'fr': 'Mode arrivée',
+        'ja': '到着モード',
+        'ru': 'Режим прибытия',
+        'es': 'Modo llegada',
+        'ko': '도착 모드',
+    },
+}
+
+
+def _pick_pair(pair, extra, locale):
+    from cj_api.i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return pair[0 if locale == 'zh' else 1]
+    code = normalize_locale(locale)
+    if code == 'zh':
+        return pair[0]
+    return extra.get(code, pair[1])
+
+
+def _chip_limit(locale):
+    from cj_api.i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return CHIP_LABEL_LIMIT['zh' if locale == 'zh' else 'en']
+    return CHIP_LABEL_LIMIT['zh' if normalize_locale(locale) == 'zh' else 'en']
 
 # #1595: the Arrival Mode button, off unless CJ_LIO_ARRIVAL_BUTTON=on (worker.env). Only 'off' and 'on' are values,
 # as for the other CJ_LIO_* switches.
@@ -177,11 +224,10 @@ def allowed_actions(question, locale, *, destination=None, arrival=None):
     `arrival` says whether the Arrival Mode button may be offered; None reads CJ_LIO_ARRIVAL_BUTTON.
     Labels come from the fixed table.
     """
-    index = 0 if locale == 'zh' else 1
     found = topics(question)
     actions = []
     if 'payment' in found:
-        actions.append(Action('payment-guide', {}, LABELS['payment_setup'][index]))
+        actions.append(Action('payment-guide', {}, _pick_pair(LABELS['payment_setup'], LABELS_I18N['payment_setup'], locale)))
     if 'taxi' in found:
         parameters = {}
         key = 'taxi'
@@ -192,9 +238,9 @@ def allowed_actions(question, locale, *, destination=None, arrival=None):
                 if _clean(value):
                     parameters[name] = value.strip()
             key = 'taxi_to'
-        actions.append(Action('taxi', parameters, LABELS[key][index]))
+        actions.append(Action('taxi', parameters, _pick_pair(LABELS[key], LABELS_I18N[key], locale)))
     if 'arrival' in found and len(actions) < MAX_ACTIONS and (arrival_button_enabled() if arrival is None else arrival):
-        actions.append(Action('arrival', {}, LABELS['arrival'][index]))
+        actions.append(Action('arrival', {}, _pick_pair(LABELS['arrival'], LABELS_I18N['arrival'], locale)))
     return [action for action in actions if checked_parameters(action.tool, action.parameters) is not None][:MAX_ACTIONS]
 
 
@@ -212,7 +258,7 @@ def chips(raw, locale, *, forbidden=()):
 
     A chip that repeats an action label, repeats another chip or has a control character is dropped.
     """
-    limit = CHIP_LABEL_LIMIT['zh' if locale == 'zh' else 'en']
+    limit = _chip_limit(locale)
     kept = []
     for label in raw if type(raw) is list else []:
         if type(label) is not str or _CONTROL.search(label):
@@ -236,11 +282,30 @@ CHIP_TABLE = {
     'taxi': (('打车怎么付款', 'How do I pay a taxi?'), ('怎么告诉司机去哪', 'How to tell the driver?'),
              ('机场打车注意什么', 'Airport taxi tips')),
 }
+CHIP_TABLE_I18N = {
+    'payment': (
+        {'fr': 'Si ça ne passe pas ?', 'ja': '決済できない時は？', 'ru': 'Если оплата не прошла?', 'es': '¿Si falla el pago?', 'ko': '결제가 안 되면?'},
+        {'fr': 'Où est-ce refusé ?', 'ja': '使えない場所は？', 'ru': 'Где не принимают?', 'es': '¿Dónde no funciona?', 'ko': '안 되는 곳은?'},
+        {'fr': 'Payer le métro ?', 'ja': '地下鉄の乗車方法は？', 'ru': 'Как оплатить метро?', 'es': '¿Cómo uso el metro?', 'ko': '지하철 타는 법?'},
+    ),
+    'taxi': (
+        {'fr': 'Comment payer un taxi ?', 'ja': 'タクシーの払い方は？', 'ru': 'Как платить в такси?', 'es': '¿Cómo pago el taxi?', 'ko': '택시비 결제 방법?'},
+        {'fr': 'Indiquer la destination', 'ja': '行き先の伝え方は？', 'ru': 'Как сказать куда ехать?', 'es': 'Cómo indicar el destino', 'ko': '목적지 말하는 법?'},
+        {'fr': 'Taxi à l’aéroport', 'ja': '空港タクシーの注意', 'ru': 'Такси из аэропорта', 'es': 'Consejos en aeropuerto', 'ko': '공항 택시 팁'},
+    ),
+}
 
 # "Save to my trips" (#1976): the chip is an ordinary typed question, and the server reads it as the traveler
 # asking to save (`SAVE_ASSENT`); it is offered only after an answer that suggests a plan. The label must
 # stay one that `SAVE_ASSENT` accepts in both languages (a test pins it).
 SAVE_CHIP = ('保存到行程', 'Save to my trips')
+SAVE_CHIP_I18N = {
+    'fr': 'Enregistrer le voyage',
+    'ja': '旅程に保存',
+    'ru': 'Сохранить поездку',
+    'es': 'Guardar en mis viajes',
+    'ko': '여행에 저장',
+}
 
 _PLAN_REQUEST = re.compile(r'规划|安排[^。？！?!]{0,6}(?:行程|几天)|行程|玩\s*[0-9一二三四五六七八九十两]+\s*天|[0-9一二三四五六七八九十两]+\s*天(?:游|行程)|'
                            r'\bplan (?:my|a|the|our|\d)|\bitinerar|\b\d+[- ]days?\b[^.?!]{0,20}\b(?:trip|plan|itinerary)|\bday[- ]by[- ]day\b', re.I)
@@ -276,9 +341,10 @@ def is_plan_request(question):
     return _PLAN_REQUEST.search(question) is not None
 
 
-def _rows(group, locale):
-    index = 'zh' if locale == 'zh' else 'en'
-    return [row[index] for row in group]
+def _rows(section, group, locale):
+    base_rows = lio_chip_table.TABLE[section][group]
+    extra_rows = lio_chip_table.TABLE_I18N[section][group]
+    return [lio_chip_table.pick_row(base, extra, locale) for base, extra in zip(base_rows, extra_rows, strict=True)]
 
 
 def _spread(rows, question, count, *, skip=()):
@@ -306,8 +372,6 @@ def chips_for(question, locale, *, missing=None, plan_answer=None):
     question asks for one); (4) rows of the question's topics, then the fallback topic, so a normal answer
     never has fewer than MIN_CHIPS when the table has them.
     """
-    index = 0 if locale == 'zh' else 1
-    table = lio_chip_table.TABLE
     labels = []
 
     def add(rows):
@@ -317,18 +381,19 @@ def chips_for(question, locale, *, missing=None, plan_answer=None):
 
     group = lio_chip_table.MISSING_TO_GROUP.get(missing)
     if group is not None:
-        add(_rows(table['missing_info'][group], locale)[:2])
+        add(_rows('missing_info', group, locale)[:2])
     for topic in topics(question):
         rows = CHIP_TABLE.get(topic)
         if rows:
-            add([row[index] for row in rows])
+            extra_rows = CHIP_TABLE_I18N[topic]
+            add([_pick_pair(row, extra, locale) for row, extra in zip(rows, extra_rows, strict=True)])
             break
     if is_plan_request(question) if plan_answer is None else plan_answer:
-        add([SAVE_CHIP[index]])
+        add([_pick_pair(SAVE_CHIP, SAVE_CHIP_I18N, locale)])
     for topic in (*chip_topics(question), FALLBACK_TOPIC):
         if len(labels) >= MAX_CHIPS:
             break
-        add(_spread(_rows(table['topics'][topic], locale), question, MAX_CHIPS - len(labels), skip=labels))
+        add(_spread(_rows('topics', topic, locale), question, MAX_CHIPS - len(labels), skip=labels))
     return chips(labels, locale)
 
 
