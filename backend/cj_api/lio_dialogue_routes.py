@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from cj_message.demo_dialogue import LIO_CHAT_PATTERN, LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, message_id
-from cj_message.domain import InvalidInput
+from cj_message.domain import InvalidInput, unique_fields
 from cj_message.lio_context import FOLLOWUPS_EFFECT, LAYOUT_EFFECT, SOURCE_EFFECT, TOOL_EFFECT, UNSETTLED_VISIBLE_ANSWER, UNSAVED_PLAN_ANSWER, answer_locale, display_answer, self_description
 from cj_message.lio_plan_needs import BOUND_EFFECT, EDIT_BOUND_EFFECT
 from cj_run.core import Binding
@@ -89,20 +89,39 @@ def _weather_ref_title(name, locale):
 
 
 def _send_locale_allowed(raw):
-    """Gate send body `locale` against DEFAULT_LOCALES when off, or enabled_locales() when on.
+    """Gate send body `locale` against enabled_locales() when on, or DEFAULT_LOCALES when off.
 
+    Uses strict duplicate-key rejection matching `DialogueMessage.parse` (`unique_fields`).
     Never mutates `raw` (preserves input_sha256). Non-JSON or missing `locale` passes through so
     the boundary's own validation produces its exact 400 response.
     """
     from .i18n_locales import DEFAULT_LOCALES, enabled_locales, i18n_7lang_enabled
     try:
-        payload = json.loads(raw.decode('utf-8'))
+        payload = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_fields)
+    except InvalidInput:
+        return False
     except (UnicodeError, ValueError):
         return True
     if type(payload) is not dict or 'locale' not in payload:
         return True
     allowed = enabled_locales() if i18n_7lang_enabled() else DEFAULT_LOCALES
     return payload['locale'] in allowed
+
+
+def _receive_lio_i18n(selected, token, raw, *, prepare_scope, version, muted):
+    """Enforce enabled_locales() after auth/admission when CJ_I18N_7LANG=on.
+
+    C0-frozen `demo_dialogue.DialogueMessage.parse()` still restricts `locale` to ('zh', 'en')
+    (fail-closed HTTP 400) until coordinated with migration 0077; this gate keeps auth failures
+    returning 401/403 ahead of locale validation and rejects unsupported/duplicate-key payloads.
+    """
+    service_fn = getattr(selected, '_service', None)
+    if callable(service_fn):
+        service_fn(token)
+    if not _send_locale_allowed(raw):
+        raise InvalidInput('unsupported dialogue locale')
+    return selected.receive_lio(token, raw, prepare_scope=prepare_scope,
+                                version=version, **({'muted': muted} if muted else {}))
 
 
 def _message(item, state, *, expired=False, trip=None, memory=None, identity=True, declared=False, receipt=None, prompt_open=None, used_titles=None):
@@ -439,12 +458,17 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return _failure(400)
         try:
             raw = await _read_body(request, 16384)
-            if not _send_locale_allowed(raw):
-                return _failure(400)
             selected = calendar_boundary if version == LIO_VERSION_V3 else boundary
             muted = lio_muted_reminders.from_request(request)
-            receipt = await run_in_threadpool(selected.receive_lio, token, raw, prepare_scope=prepare_scope,
-                                              version=version, **({'muted': muted} if muted else {}))
+            from .i18n_locales import i18n_7lang_enabled
+            if i18n_7lang_enabled():
+                receipt = await run_in_threadpool(_receive_lio_i18n, selected, token, raw,
+                                                  prepare_scope=prepare_scope, version=version, muted=muted)
+            else:
+                # Off mode skips _send_locale_allowed entirely to preserve auth -> rate-limit -> parse
+                # order and byte-identical 401/403/503/400 responses from origin/main.
+                receipt = await run_in_threadpool(selected.receive_lio, token, raw, prepare_scope=prepare_scope,
+                                                  version=version, **({'muted': muted} if muted else {}))
         except BodyError as exc:
             return _failure(exc.status)
         except UserBusy:

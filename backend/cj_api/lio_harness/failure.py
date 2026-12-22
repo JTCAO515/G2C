@@ -161,14 +161,29 @@ def _language(request):
     return 'zh' if request.locale == 'zh' else 'en'
 
 
-def conservative_text(request, *, high_risk=False):
+HIGH_RISK_CONTRACTS = frozenset(('fixed_safety', 'policy'))
+
+
+def is_high_risk_route(route):
+    """Whether a route carries safety/policy obligations requiring reviewed fallback copy (I18N-03)."""
+    intent = getattr(route, 'intent', None)
+    if intent is None:
+        return True
+    return intent.contract in HIGH_RISK_CONTRACTS or intent.channel == 'fixed_only'
+
+
+def _pick_fallback(base, extra, locale, *, high_risk=False):
     if high_risk:
         from ..i18n_locales import i18n_7lang_enabled, normalize_locale
         if i18n_7lang_enabled():
-            code = normalize_locale(request.locale)
+            code = normalize_locale(locale)
             if FALLBACK_REVIEW_STATUS.get(code) != 'reviewed':
-                return CONSERVATIVE['en']
-    return pick_localized(CONSERVATIVE, CONSERVATIVE_I18N, request.locale)
+                return base['en']
+    return pick_localized(base, extra, locale)
+
+
+def conservative_text(request, *, high_risk=False):
+    return _pick_fallback(CONSERVATIVE, CONSERVATIVE_I18N, request.locale, high_risk=high_risk)
 
 
 SENTENCE_ENDS = '。！？!?.'
@@ -344,11 +359,13 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
     """The conservative answer for a turn whose retries ran out: the first tier of `fallback(route)` whose conditions
     hold. `recheck(text)` runs the enforced checks on a trimmed text and returns its problems. `shows_cards` is the
     host's `Ports.shows_cards`: without it the ask card tier is skipped."""
+    high_risk = is_high_risk_route(route)
     for tier in fallback(route):
         if tier == 'trimmed':
             trimmed = trim(draft.text, problems)
             if trimmed and not recheck(trimmed):
-                return Conservative(trimmed + '\n\n' + pick_localized(TRIMMED_NOTE, TRIMMED_NOTE_I18N, request.locale),
+                return Conservative(trimmed + '\n\n' + _pick_fallback(TRIMMED_NOTE, TRIMMED_NOTE_I18N, request.locale,
+                                                                      high_risk=high_risk),
                                     'trimmed', sources=draft.sources)
         elif tier == 'ask_card':
             # A message the provider's moderation refused is not put on a card for someone else to read.
@@ -358,7 +375,8 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
                 card = ask_card(request, route)
                 # The card is read by someone else: one that would carry private details is not offered (#2656).
                 if not share_leaks(card, request, state):
-                    return Conservative(pick_localized(ASK_LEAD, ASK_LEAD_I18N, request.locale), 'ask_card', cards=(card,))
+                    return Conservative(_pick_fallback(ASK_LEAD, ASK_LEAD_I18N, request.locale, high_risk=high_risk),
+                                        'ask_card', cards=(card,))
         elif tier == 'official':
             seen, channels = set(), []
             for source in (source for card in fact_cards for source in card.sources):
@@ -366,10 +384,11 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
                     seen.add(source.url)
                     channels.append(f'{source.title} {source.url}')
             if channels:
-                return Conservative(pick_localized(OFFICIAL_LEAD, OFFICIAL_LEAD_I18N, request.locale)
+                return Conservative(_pick_fallback(OFFICIAL_LEAD, OFFICIAL_LEAD_I18N, request.locale,
+                                                   high_risk=high_risk)
                                     + '\n' + '\n'.join('- ' + line for line in channels), 'official')
         elif tier == 'plain':
-            return Conservative(pick_localized(CONSERVATIVE, CONSERVATIVE_I18N, request.locale), 'plain')
+            return Conservative(conservative_text(request, high_risk=high_risk), 'plain')
     raise AssertionError('a traveler fallback without plain: ' + route.intent.contract)  # ruled out at import
 
 

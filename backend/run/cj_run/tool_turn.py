@@ -29,14 +29,22 @@ class ToolTurn:
 
 
 def _parse_i18n_answer(answer, calls, locale):
-    from cj_api.i18n_locales import enabled_locales
+    from cj_api.i18n_locales import _candidate_locale, enabled_locales, normalize_locale
     active = set(enabled_locales())
     if calls != [] or type(answer) is not dict or not answer or not set(answer) <= active:
         raise ValueError('invalid_bilingual_answer')
-    if locale is not None and (locale not in active or locale not in answer):
-        raise ValueError('invalid_bilingual_answer')
-    if len(answer) != 1 and not {'zh', 'en'} <= set(answer):
-        raise ValueError('invalid_bilingual_answer')
+    keys = set(answer)
+    if locale is None:
+        # Existing callers do not pass locale= yet and read .answer_zh / .answer_en directly.
+        if keys != {'zh', 'en'}:
+            raise ValueError('invalid_bilingual_answer')
+    else:
+        candidate = _candidate_locale(locale)
+        if candidate is None or candidate not in active:
+            raise ValueError('invalid_bilingual_answer')
+        canonical = normalize_locale(locale, enabled=active)
+        if keys != {canonical} and keys != {'zh', 'en'}:
+            raise ValueError('invalid_bilingual_answer')
     for text in answer.values():
         if type(text) is not str or not text.strip():
             raise ValueError('invalid_bilingual_answer')

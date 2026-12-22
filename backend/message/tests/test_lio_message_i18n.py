@@ -56,13 +56,34 @@ class FollowupsI18nTest(unittest.TestCase):
                 self.assertEqual(chips[0], followups.CHIP_TABLE['payment'][0][1])
 
         with patch.dict(os.environ, ALL_ENV, clear=True):
+            from cj_api.lio_planning_grounding import SAVE_ASSENT, planning_withdrawn, requests_save
             for locale in EXTRA_LOCALES:
                 actions = followups.allowed_actions('How do I pay with Alipay?', locale, arrival=True)
                 self.assertEqual(actions[0].label, followups.LABELS_I18N['payment_setup'][locale])
                 chips = followups.chips_for('How do I pay with Alipay?', locale)
                 self.assertEqual(chips[0], followups.CHIP_TABLE_I18N['payment'][0][locale])
                 plan_chips = followups.chips_for('Plan a 3-day trip', locale)
-                self.assertIn(followups.SAVE_CHIP_I18N[locale], plan_chips)
+                self.assertIn(followups.SAVE_CHIP[1], plan_chips)
+                self.assertNotIn(followups.SAVE_CHIP_I18N[locale], plan_chips)
+                self.assertIsNotNone(SAVE_ASSENT.fullmatch(followups.SAVE_CHIP[1]))
+            for locale, question, expected_save in (
+                ('zh', '帮我规划北京三天行程', followups.SAVE_CHIP[0]),
+                ('zh-Hans', '帮我规划北京三天行程', followups.SAVE_CHIP[0]),
+                ('en', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('fr', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('fr-CA', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('ja', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('ru', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('es', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('ko', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+                ('de', 'Plan a 3-day trip', followups.SAVE_CHIP[1]),
+            ):
+                with self.subTest(locale=locale):
+                    plan_chips = followups.chips_for(question, locale)
+                    self.assertIn(expected_save, plan_chips)
+                    self.assertIsNotNone(SAVE_ASSENT.fullmatch(expected_save))
+                    self.assertTrue(requests_save(expected_save))
+                    self.assertFalse(planning_withdrawn(expected_save))
             self.assertEqual(
                 followups.allowed_actions('How do I pay with Alipay?', 'de')[0].label,
                 followups.LABELS['payment_setup'][1],

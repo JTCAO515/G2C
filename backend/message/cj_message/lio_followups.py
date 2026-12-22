@@ -299,6 +299,7 @@ CHIP_TABLE_I18N = {
 # asking to save (`SAVE_ASSENT`); it is offered only after an answer that suggests a plan. The label must
 # stay one that `SAVE_ASSENT` accepts in both languages (a test pins it).
 SAVE_CHIP = ('保存到行程', 'Save to my trips')
+# Staged draft only — NOT emitted by chips_for() until SAVE_ASSENT accepts these 5 locales.
 SAVE_CHIP_I18N = {
     'fr': 'Enregistrer le voyage',
     'ja': '旅程に保存',
@@ -389,7 +390,9 @@ def chips_for(question, locale, *, missing=None, plan_answer=None):
             add([_pick_pair(row, extra, locale) for row, extra in zip(rows, extra_rows, strict=True)])
             break
     if is_plan_request(question) if plan_answer is None else plan_answer:
-        add([_pick_pair(SAVE_CHIP, SAVE_CHIP_I18N, locale)])
+        # Emit SAVE_CHIP[1] ('Save to my trips') for all non-zh locales until SAVE_ASSENT accepts
+        # the 5 new-locale labels, preserving the SAVE_ASSENT contract above.
+        add([_pick_pair(SAVE_CHIP, {}, locale)])
     for topic in (*chip_topics(question), FALLBACK_TOPIC):
         if len(labels) >= MAX_CHIPS:
             break

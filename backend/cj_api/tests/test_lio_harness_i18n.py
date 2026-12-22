@@ -148,6 +148,116 @@ class FailureTemplatesTest(unittest.TestCase):
             self.assertTrue(res.reply.conservative)
             self.assertEqual(res.reply.text, failure.CONSERVATIVE['en'])
 
+    def test_high_risk_contracts_fall_back_to_reviewed_english_across_all_tiers(self):
+        from cj_api.lio_harness import intents
+        from cj_api.lio_harness.router import Route
+        from cj_api.lio_harness.contracts import CONTRACTS
+
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            for intent_key in ('emergency', 'overstay', 'decline', 'entry_policy'):
+                route = Route(intents.BY_KEY[intent_key])
+                self.assertTrue(failure.is_high_risk_route(route), intent_key)
+                for locale in (*EXTRA_LOCALES, 'fr-CA'):
+                    req = TurnRequest('r', 's', 'm', 'help', locale, DAY)
+                    # plain tier
+                    plain = failure.conservative(req, TurnState(), route, Draft(), (), (), recheck=lambda _: ())
+                    self.assertEqual((plain.tier, plain.text), ('plain', failure.CONSERVATIVE['en']), (intent_key, locale))
+                # zh remains reviewed
+                plain_zh = failure.conservative(TurnRequest('r', 's', 'm', '帮助', 'zh', DAY),
+                                                TurnState(), route, Draft(), (), (), recheck=lambda _: ())
+                self.assertEqual((plain_zh.tier, plain_zh.text), ('plain', failure.CONSERVATIVE['zh']), intent_key)
+
+            # policy contract trimmed and official tiers must also avoid ai_draft copy
+            from cj_api.lio_harness.data import Problem
+            policy_route = Route(intents.BY_KEY['entry_policy'])
+            policy_req = TurnRequest('r', 's', 'm', 'visa rules?', 'fr', DAY)
+            trimmed_draft = Draft(text='Check NIA rules. Unverified claim.')
+            trimmed_probs = (Problem('unsourced_fact', 'warn', 'missing', quote='Unverified claim.'),)
+            trimmed_res = failure.conservative(policy_req, TurnState(), policy_route, trimmed_draft, trimmed_probs, (),
+                                               recheck=lambda _: ())
+            self.assertEqual(trimmed_res.tier, 'trimmed')
+            self.assertTrue(trimmed_res.text.endswith(failure.TRIMMED_NOTE['en']))
+            self.assertNotIn(failure.TRIMMED_NOTE_I18N['fr'], trimmed_res.text)
+
+            card = FactCard('entry-rules', 'entry', 'Official summary', (Source('s1', 'NIA', 'https://www.nia.gov.cn'),))
+            official_res = failure.conservative(policy_req, TurnState(), policy_route, Draft(), (), (card,),
+                                                recheck=lambda _: ())
+            self.assertEqual(official_res.tier, 'official')
+            self.assertTrue(official_res.text.startswith(failure.OFFICIAL_LEAD['en']))
+            self.assertNotIn(failure.OFFICIAL_LEAD_I18N['fr'], official_res.text)
+
+            # Low-risk route keeps localized trimmed/plain copy when switch is on
+            low_route = Route(intents.BY_KEY['food'])
+            self.assertFalse(failure.is_high_risk_route(low_route))
+            low_req = TurnRequest('r', 's', 'm', 'where to eat?', 'fr', DAY)
+            low_plain = failure.conservative(low_req, TurnState(), low_route, Draft(), (), (), recheck=lambda _: ())
+            self.assertEqual(low_plain.text, failure.CONSERVATIVE_I18N['fr'])
+            self.assertIn('fixed_safety', CONTRACTS)
+
+    def test_host_empty_reply_uses_high_risk_conservative_text(self):
+        from types import SimpleNamespace
+        from cj_api.lio_harness import intents
+        from cj_api.lio_harness.data import Reply, TurnResult
+        from cj_api.lio_harness.router import Route
+
+        class FakeRun:
+            def __init__(self):
+                self.worker = SimpleNamespace(lio_notice_led=None, lio_memory=None, lio_no_memory_extract=None)
+                self.binding = SimpleNamespace(run_id='r1', scope='s1', message_id='m1')
+                self.memory = ()
+                self.refs = ()
+                self.begun = False
+                self.state = self.first = object()
+                self.model_calls = 0
+                self.mismatched_place_sources = ()
+                self.events = []
+
+            def event(self, name, payload=None):
+                self.events.append((name, payload))
+
+        class FakeStatePort:
+            def load(self, request):
+                return TurnState()
+
+            def refs(self, request):
+                return ()
+
+        for trace_route, expected in (
+            ({'intent': 'emergency', 'channel': 'fixed', 'contract': 'fixed_safety'}, failure.CONSERVATIVE['en']),
+            ({'intent': 'entry_policy', 'channel': 'model', 'contract': 'policy'}, failure.CONSERVATIVE['en']),
+            (None, failure.CONSERVATIVE['en']),  # indeterminable route defaults to high_risk=True
+            ({'intent': 'food', 'channel': 'model', 'contract': 'plain'}, failure.CONSERVATIVE_I18N['fr']),
+        ):
+            with self.subTest(trace_route=trace_route), patch.dict(os.environ, ALL_ENV, clear=True):
+                h = host.HarnessDispatch.__new__(host.HarnessDispatch)
+                h._profile = lambda *_: SimpleNamespace()
+                h._mask = None
+                h._state = FakeStatePort()
+                h._programs = {}
+                h._memory_intent = None
+                h._city = lambda *_: None
+                h._trace = SimpleNamespace(record=lambda *_: None)
+                h._log = lambda *_: None
+                h._record_save_proof = lambda *_: None
+                h._record_given = lambda *_: None
+                h._record_memory = lambda *_: None
+                run = FakeRun()
+                original = SimpleNamespace(question_day=DAY, locale='fr', muted_reminder_kinds=())
+                trace = {'gate': {'risk': None}, 'outcome': 'answered'}
+                if trace_route is not None:
+                    trace['route'] = trace_route
+                fake_result = TurnResult('reply', Reply('', conservative=True), trace=trace)
+                with patch.object(host, 'route_intent', return_value=Route(intents.BY_KEY['food'])), \
+                        patch.object(host, 'safety_gate', return_value=SimpleNamespace()), \
+                        patch.object(host, 'answer_memory', return_value=((), ())), \
+                        patch.object(host, 'memory_filtered', return_value=False), \
+                        patch.object(host, '_weather_destination', return_value=None), \
+                        patch.object(host, '_place_destination', return_value=(None, False)), \
+                        patch.object(host, 'handle_turn', return_value=fake_result):
+                    h._turn(run, 'question', original)
+                text_events = [payload for name, payload in run.events if name == 'text_delta']
+                self.assertEqual(text_events, [expected])
+
 
 class HistoryAndFactsAndPolicyTest(unittest.TestCase):
     def test_history_placeholders_and_answered_count(self):
@@ -237,6 +347,86 @@ class HostAndRoutesTest(unittest.TestCase):
         with patch.dict(os.environ, PARTIAL_ENV, clear=True):
             self.assertTrue(routes._send_locale_allowed(json.dumps({'locale': 'ja'}).encode()))
             self.assertFalse(routes._send_locale_allowed(json.dumps({'locale': 'fr'}).encode()))
+            self.assertFalse(routes._send_locale_allowed(b'{"locale":"fr","locale":"en"}'))
+            self.assertFalse(routes._send_locale_allowed(b'{"locale":"en","locale":"fr"}'))
+
+    def test_send_route_auth_order_and_duplicate_keys(self):
+        from types import SimpleNamespace
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+        from cj_message.auth_boundary import UserBusy
+        from cj_message.domain import InvalidInput
+
+        class FakeBoundary:
+            def __init__(self, *, auth_exc=None, receive_exc=None):
+                self.auth_exc = auth_exc
+                self.receive_exc = receive_exc
+                self.calls = []
+
+            def _service(self, token):
+                self.calls.append('service')
+                if self.auth_exc is not None:
+                    raise self.auth_exc
+                return object()
+
+            def receive_lio(self, token, raw, **kwargs):
+                self.calls.append(('receive_lio', json.loads(raw.decode('utf-8')).get('locale')))
+                if self.receive_exc is not None:
+                    raise self.receive_exc
+                return SimpleNamespace(message_id='m-1', conversation_id='lio-dialogue-' + '0' * 32)
+
+        def make_client(boundary_obj):
+            app = FastAPI()
+
+            @app.middleware('http')
+            async def req_id(request, call_next):
+                request.state.request_id = '00000000-0000-0000-0000-000000000001'
+                return await call_next(request)
+
+            routes.register_lio_dialogue_routes(
+                app, boundary_obj, lambda scope: None, None, prepare_scope=lambda *_: None,
+            )
+            return TestClient(app)
+
+        headers = {'Authorization': 'Bearer tok-1', 'Content-Type': 'application/octet-stream'}
+        fr_body = json.dumps({'version': 'LIO-message.1', 'message_id': 'm1', 'text': 'hi', 'locale': 'fr'}).encode()
+        de_body = json.dumps({'version': 'LIO-message.1', 'message_id': 'm1', 'text': 'hi', 'locale': 'de'}).encode()
+        dup_body_1 = b'{"version":"LIO-message.1","message_id":"m1","text":"hi","locale":"fr","locale":"en"}'
+        dup_body_2 = b'{"version":"LIO-message.1","message_id":"m1","text":"hi","locale":"en","locale":"fr"}'
+
+        from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
+        from cj_message.auth_boundary import AccessBlocked
+        blocked_401_exc = AccessBlocked(AdmissionDecision(AdmissionStatus.DENIED, AdmissionReason.IDENTITY_INVALID), 'entry')
+        blocked_403_exc = AccessBlocked(AdmissionDecision(AdmissionStatus.DENIED, AdmissionReason.NOT_CJ_MEMBER), 'entry')
+
+        # Off mode: _send_locale_allowed is skipped completely, so auth/rate-limit errors are preserved verbatim.
+        with patch.dict(os.environ, {SWITCH_7LANG: 'off'}, clear=True), \
+                patch.object(routes, '_send_locale_allowed', side_effect=AssertionError('must not run when off')):
+            for exc, expected_status in (
+                (UserBusy(5), 503),
+                (InvalidInput('bad'), 400),
+                (blocked_401_exc, 401),
+                (blocked_403_exc, 403),
+            ):
+                b = FakeBoundary(receive_exc=exc)
+                r = make_client(b).post('/v1/lio/messages', content=fr_body, headers=headers)
+                self.assertEqual(r.status_code, expected_status)
+                self.assertEqual(b.calls, [('receive_lio', 'fr')])
+
+        # On mode: auth runs ahead of locale/duplicate-key rejection; duplicate keys fail closed with 400.
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            b_auth = FakeBoundary(auth_exc=blocked_401_exc)
+            r_auth = make_client(b_auth).post('/v1/lio/messages', content=de_body, headers=headers)
+            self.assertEqual(r_auth.status_code, 401)
+            self.assertEqual(b_auth.calls, ['service'])
+
+            b_dup = FakeBoundary()
+            client_dup = make_client(b_dup)
+            for payload in (dup_body_1, dup_body_2, de_body):
+                r = client_dup.post('/v1/lio/messages', content=payload, headers=headers)
+                self.assertEqual(r.status_code, 400)
+                self.assertEqual(r.json(), {'failure': 'unavailable'})
+            self.assertEqual(b_dup.calls, ['service', 'service', 'service'])
 
 
 class ToolTurnI18nTest(unittest.TestCase):
@@ -270,23 +460,46 @@ class ToolTurnI18nTest(unittest.TestCase):
             self.assertEqual((both.answer_zh, both.answer_en), ('你好', 'Hello'))
             self.assertEqual(both.answer_for('fr'), 'Hello')
 
-            plus = parse_turn(self._raw({'zh': '你好', 'en': 'Hello', 'ko': '안녕하세요'}), {'place'}, locale='ko')
-            self.assertEqual(plus.answer_for('ko'), '안녕하세요')
+            # Traditional bilingual {'zh', 'en'} remains accepted with explicit locale.
+            both_for_ko = parse_turn(self._raw({'zh': '你好', 'en': 'Hello'}), {'place'}, locale='ko')
+            self.assertEqual((both_for_ko.answer_zh, both_for_ko.answer_en), ('你好', 'Hello'))
+            self.assertEqual(both_for_ko.answer_for('ko'), 'Hello')
 
             for bad, req_loc in (
-                ({'fr': 'Bonjour'}, None),            # disabled locale
-                ({'de': 'Hallo'}, None),              # unsupported locale
-                ({}, None),                           # empty
-                ({'ja': '   '}, 'ja'),                # whitespace
-                ({'zh': '你好', 'ko': '안녕하세요'}, None),  # partial without en
-                ({'ja': 'こんにちは'}, 'ko'),           # missing requested locale
+                ({'ja': 'こんにちは'}, None),                       # locale=None requires {'zh', 'en'}
+                ({'fr': 'Bonjour'}, None),                         # disabled locale
+                ({'de': 'Hallo'}, None),                           # unsupported locale
+                ({}, None),                                        # empty
+                ({'ja': '   '}, 'ja'),                             # whitespace
+                ({'zh': '你好', 'ko': '안녕하세요'}, None),          # partial without en
+                ({'zh': 'a', 'en': 'b', 'ko': 'c'}, 'ko'),         # mixed 3-key rejected
+                ({'zh': 'a', 'en': 'b', 'ko': 'c'}, None),         # mixed 3-key rejected
+                ({'zh': 'a', 'ko': 'b'}, 'ko'),                    # mixed 2-key rejected
+                ({'ja': 'a', 'ko': 'b'}, 'ja'),                    # mixed 2-key rejected
+                ({'ja': 'こんにちは'}, 'ko'),                        # missing requested locale
+                ({'en': 'Hello'}, 'fr'),                           # disabled explicit locale
+                ({'en': 'Hello'}, 'de'),                           # unsupported explicit locale
+                ({'en': 'Hello'}, 'zh-Hant'),                      # unsupported subtag
                 ({'zh': '你好', 'en': 'Hello', 'extra': 'x'}, None),
             ):
                 with self.subTest(bad=bad, req_loc=req_loc), self.assertRaises(ValueError):
                     parse_turn(self._raw(bad), {'place'}, locale=req_loc)
 
             with self.assertRaises(ValueError):
-                parse_turn(self._raw({'ja': 'こんにちは'}, calls=[{'name': 'place', 'arguments': {}}]), {'place'})
+                parse_turn(self._raw({'ja': 'こんにちは'}, calls=[{'name': 'place', 'arguments': {}}]), {'place'}, locale='ja')
+
+        with patch.dict(os.environ, ALL_ENV, clear=True):
+            # BCP-47 tags normalize to canonical enabled code (fr-CA -> fr).
+            fr = parse_turn(self._raw({'fr': 'Bonjour'}), {'place'}, locale='fr-CA')
+            self.assertEqual(fr.answer_for('fr'), 'Bonjour')
+            self.assertIsNone(fr.answer_zh)
+            self.assertIsNone(fr.answer_en)
+            with self.assertRaises(ValueError):
+                parse_turn(self._raw({'fr': 'a', 'es': 'b'}), {'place'}, locale='fr-CA')
+            with self.assertRaises(ValueError):
+                parse_turn(self._raw({'zh': 'a', 'en': 'b', 'fr': 'c'}), {'place'}, locale='fr')
+            with self.assertRaises(ValueError):
+                parse_turn(self._raw({'fr': 'Bonjour'}), {'place'}, locale=None)
 
         legacy = ToolTurn('中文', 'English', ())
         self.assertEqual(legacy.answer_for('zh'), '中文')

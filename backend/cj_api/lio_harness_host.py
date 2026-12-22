@@ -870,7 +870,7 @@ class HarnessDispatch:
             self._log(binding, 'declined:' + str(result.reason), route.intent.key)
             return None
         from cj_message.lio_context import LioCitation
-        from .lio_harness.failure import conservative_text
+        from .lio_harness.failure import HIGH_RISK_CONTRACTS, conservative_text, is_high_risk_route
         for source in result.reply.sources:
             # compose keeps the original Source objects. A fact card can win the same key independently.
             if any(source is unverified for unverified in run.mismatched_place_sources):
@@ -887,7 +887,14 @@ class HarnessDispatch:
         if noticed and getattr(worker, 'lio_notice_led', None) == binding.run_id and reply_text.startswith(noticed.strip()):
             # #3089 step 1: the worker already wrote these reviewed lines first (CJ_LIO_SAFETY_FIRST); not twice.
             reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
-        run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
+        final_route = result.trace.get('route') if isinstance(result.trace, dict) else None
+        if isinstance(final_route, dict) and 'contract' in final_route and 'channel' in final_route:
+            high_risk = (final_route['contract'] in HIGH_RISK_CONTRACTS
+                         or final_route['channel'] == 'fixed_only'
+                         or is_high_risk_route(route))
+        else:
+            high_risk = True
+        run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request, high_risk=high_risk))
         if run.model_calls:
             self._record_save_proof(run, locale)
         self._record_given(run)
