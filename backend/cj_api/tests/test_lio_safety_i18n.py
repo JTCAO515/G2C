@@ -798,15 +798,25 @@ class Performance50k(unittest.TestCase):
             elapsed = time.perf_counter() - start
             self.assertLess(elapsed, 0.3, f'recognise took {elapsed:.3f}s on len={len(sample)}')
 
+        def _measure_pair(fn, sample_50k, sample_100k):
+            # 1 warmup + 3 interleaved rounds, taking min to avoid single-run GC pauses.
+            fn(sample_50k)
+            fn(sample_100k)
+            best_50k = float('inf')
+            best_100k = float('inf')
+            for _ in range(3):
+                t0 = time.perf_counter()
+                fn(sample_50k)
+                best_50k = min(best_50k, time.perf_counter() - t0)
+                t0 = time.perf_counter()
+                fn(sample_100k)
+                best_100k = min(best_100k, time.perf_counter() - t0)
+            return best_50k, best_100k
+
         # Linear scaling check for es overstay (50k vs 100k must not explode quadratically).
         es_50k = ('visa ' + 'quede mas tiempo ' * 3_500)[:50_000]
         es_100k = ('visa ' + 'quede mas tiempo ' * 7_000)[:100_000]
-        t0 = time.perf_counter()
-        g.recognise(es_50k)
-        dt_50k = time.perf_counter() - t0
-        t0 = time.perf_counter()
-        g.recognise(es_100k)
-        dt_100k = time.perf_counter() - t0
+        dt_50k, dt_100k = _measure_pair(g.recognise, es_50k, es_100k)
         self.assertLess(dt_100k, 0.3, f'es overstay 100k took {dt_100k:.3f}s')
         self.assertLess(dt_100k, max(dt_50k * 2.8, 0.05), f'non-linear es overstay: 50k={dt_50k:.4f}s 100k={dt_100k:.4f}s')
 
@@ -822,12 +832,7 @@ class Performance50k(unittest.TestCase):
         # Linear scaling check for ja/ko clause split (50k vs 100k).
         ja_50k = ('ピーナッツ、' * 8_300 + 'アレルギーがあります。')[:50_000]
         ja_100k = ('ピーナッツ、' * 16_600 + 'アレルギーがあります。')[:100_000]
-        t0 = time.perf_counter()
-        allergy_offer.read([ja_50k])
-        dt_ja_50k = time.perf_counter() - t0
-        t0 = time.perf_counter()
-        allergy_offer.read([ja_100k])
-        dt_ja_100k = time.perf_counter() - t0
+        dt_ja_50k, dt_ja_100k = _measure_pair(lambda text: allergy_offer.read([text]), ja_50k, ja_100k)
         self.assertLess(dt_ja_100k, 0.3, f'ja allergy read 100k took {dt_ja_100k:.3f}s')
         self.assertLess(dt_ja_100k, max(dt_ja_50k * 2.8, 0.05), f'non-linear ja read: 50k={dt_ja_50k:.4f}s 100k={dt_ja_100k:.4f}s')
 
