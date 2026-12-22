@@ -43,12 +43,27 @@ NO_ANSWER_I18N = {
     'ko': '(이 메시지에 대한 답변이 없습니다.)',
 }
 ALL_NO_ANSWER = frozenset((*NO_ANSWER.values(), *NO_ANSWER_I18N.values()))
+NOT_SHOWN = {'zh': '（这一轮已经回答过，回答内容不在这里显示）', 'en': '(This message was answered; the answer is not shown here.)'}
+NOT_SHOWN_I18N = {
+    'fr': '(Ce message a reçu une réponse ; elle n’est pas affichée ici.)',
+    'ja': '（このメッセージは回答済みですが、回答内容はここには表示されません。）',
+    'ru': '(На это сообщение уже был дан ответ; он здесь не отображается.)',
+    'es': '(Este mensaje ya recibió respuesta; no se muestra aquí.)',
+    'ko': '(이 메시지는 이미 답변되었으며, 답변 내용은 여기에 표시되지 않습니다.)',
+}
+ALL_NOT_SHOWN = frozenset((*NOT_SHOWN.values(), *NOT_SHOWN_I18N.values()))
 
 
 def is_no_answer(text):
     """True when `text` is a fixed no-answer placeholder for an active locale."""
     from ..i18n_locales import i18n_7lang_enabled
     return text in (ALL_NO_ANSWER if i18n_7lang_enabled() else NO_ANSWER.values())
+
+
+def is_not_shown(text):
+    """True when `text` is a fixed answered-but-hidden placeholder for an active locale."""
+    from ..i18n_locales import i18n_7lang_enabled
+    return text in (ALL_NOT_SHOWN if i18n_7lang_enabled() else NOT_SHOWN.values())
 # RUN statuses: a finished RUN without visible text gets the no-answer line; one still queued or running gets nothing
 # yet (the traveler sent the next message before it ended).
 PENDING = ('queued', 'running')
@@ -146,6 +161,27 @@ def history(turns, locale):
     return tuple(out)
 
 
+def intake_turns(turns, locale='en', *, answered=None):
+    """Alternating history for intake/classification (#2654 Plan A): placeholders only, never Lio's reply text.
+
+    When `answered` is supplied (message ids whose RUNs completed with text), only membership decides between
+    `NOT_SHOWN` and `NO_ANSWER`; `turn.reply` is never inspected. Otherwise a completed turn with a non-blank reply
+    that is not a `NO_ANSWER` placeholder emits `NOT_SHOWN`. Queued or running turns emit no assistant placeholder yet.
+    """
+    out = []
+    for turn in turns:
+        out.append(HistoryTurn('traveler', turn.text))
+        if turn.status in PENDING:
+            continue
+        has_answer = (turn.message_id in answered if answered is not None
+                      else turn.status == 'completed' and turn.reply is not None
+                      and bool(turn.reply.strip()) and not is_no_answer(turn.reply.strip()))
+        placeholder = (pick_localized(NOT_SHOWN, NOT_SHOWN_I18N, locale) if has_answer
+                       else pick_localized(NO_ANSWER, NO_ANSWER_I18N, locale))
+        out.append(HistoryTurn('lio', placeholder))
+    return tuple(out)
+
+
 _WORD = ascii_letters + digits + '_'
 _AUXILIARIES = ('am', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could',
                 'will', 'would', 'shall', 'should', 'may', 'might', 'must', 'need')
@@ -232,7 +268,8 @@ def _day_block(day, turns):
         lines.append(f'- {len(turns) - len(shown)} earlier messages that day not listed')
     for turn in shown:
         line = '- Traveler wrote (quoted): ' + quote(turn.text)
-        if turn.status == 'completed' and turn.reply is not None and turn.reply.strip():
+        if (turn.status == 'completed' and turn.reply is not None and turn.reply.strip()
+                and not is_no_answer(turn.reply.strip())):
             line += '; Lio replied (quoted): ' + quote(first_sentence(turn.reply))
         elif turn.status not in PENDING:
             line += '; no answer was given'
