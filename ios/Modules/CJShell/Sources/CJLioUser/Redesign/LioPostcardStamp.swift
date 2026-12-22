@@ -28,15 +28,19 @@ struct LioPostcardStampFrame: View {
             .frame(width: 288, height: 40)
         }
         .frame(width: Self.size.width, height: Self.size.height)
-        .background(perforatedPaper)
+        .background(LioStampPaper(step: 16))
     }
 
-    private var perforatedPaper: some View {
+}
+
+struct LioStampPaper: View {
+    let step: CGFloat
+
+    var body: some View {
         Canvas { context, size in
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white))
             context.blendMode = .clear
-            let step: CGFloat = 16
-            let r: CGFloat = 4.5
+            let r = step * 4.5 / 16
             var x = step / 2
             while x < size.width {
                 for y in [CGFloat(0), size.height] {

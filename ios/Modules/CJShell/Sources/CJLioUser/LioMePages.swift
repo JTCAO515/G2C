@@ -206,6 +206,7 @@ struct LioMeHomePage: View {
     @Environment(LioMeProfileModel.self) private var profile
     @Environment(\.lioMeSession) private var session
     @State private var memoryUpdate = LioMeMemoryUpdate.unknown
+    @State private var managingMemory = false
     @State private var renaming = false
     @State private var editingProfile = false
     @State private var memoryAfterEditing = false
@@ -235,18 +236,39 @@ struct LioMeHomePage: View {
 
     /// The card reads memories only while it is on screen and no other memory page is over it: they share one host.
     private var reading: Bool {
-        session?.available != false && visible && !showingMemory && !editingProfile && deletingMemory == nil && !clearing && phase == .active
+        (managingMemory || LioMeUnderstanding.canSummarize(consent))
+            && session?.available != false && visible && !showingMemory && !editingProfile
+            && deletingMemory == nil && !clearing && phase == .active
     }
 
     var body: some View {
         NavigationStack {
-            List {
-                understanding
-                invitation
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    identity.padding(.horizontal, 6).padding(.vertical, 8)
+                    NavigationLink {
+                        fullStory
+                    } label: {
+                        story(preview: true).meGlassCard().contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.me.understanding.open")
+                    if LioMeInvitationDraft.sharingEnabled(.current) || LioMePreview.enabled {
+                        NavigationLink {
+                            LioMeInvitePage(language: language, signature: name, owner: pages.profile?.owner)
+                        } label: {
+                            LioMeInvitationTile(language: language)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.invite")
+                    }
+                }
+                .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+                .padding(.horizontal, 11).padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
             }
-            .lioPage()
-            .navigationTitle(language.text("Me", "我的"))
-            .lioNavigationBarBackground(alwaysVisible: false)
+            .background { LioMeCanvas() }
+            .toolbar(.hidden, for: .navigationBar)
         }
         .tint(LioTheme.vermilion)
         .onAppear { visible = true }
@@ -356,46 +378,125 @@ struct LioMeHomePage: View {
         return pages.profile?.owner
     }
 
-    /// The name row still opens the full editor. Its monogram opens the single-field editor.
-    private func renameButton(_ name: String) -> some View {
-        Button { renaming = true } label: {
-            Text(verbatim: String(name.prefix(1)).uppercased())
-                .font(LioTheme.display(.headline).weight(.bold))
-                .foregroundStyle(LioTheme.onVermilion)
-                .frame(width: 44, height: 44)
-                .background(LioTheme.vermilion, in: Circle())
-                .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "pencil.circle.fill")
-                        .symbolRenderingMode(.palette)
-                        .foregroundStyle(LioTheme.surface, LioTheme.ink)
-                }
-        }
-        .disabled(editingDisabled)
-        .buttonStyle(.borderless)
-        .accessibilityLabel(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
-        .accessibilityIdentifier("lio.me.name")
+    private var currentProfile: LioMeProfile? {
+        guard session?.available != false, phase == .active else { return nil }
+        return profile.visibleProfile(for: pages.profile?.owner)
     }
 
-    private var avatarButton: some View {
-        LioMeAvatarSlot(language: language, model: avatar, size: 44) { EmptyView() }
-            .disabled(editingDisabled)
+    private var name: String? { currentProfile?.preferredName.flatMap(LioMeUnderstanding.validName) }
+
+    private var identity: some View {
+        VStack(alignment: .leading) {
+            HStack(spacing: 10) {
+                LioMeAvatarSlot(language: language, model: avatar, showsEditBadge: false) {
+                    Image(systemName: "person.crop.circle.fill").resizable().frame(width: 60, height: 60)
+                        .foregroundStyle(LioGlassPalette.muted).accessibilityHidden(true)
+                }
+                .disabled(editingDisabled)
+                Text(verbatim: name ?? language.text("Me", "我的"))
+                    .lioScaledFont(23, weight: .heavy, relativeTo: .title2)
+                    .fixedSize(horizontal: false, vertical: true)
+                if currentProfile != nil, profile.editable {
+                    Button { renaming = true } label: {
+                        Image(systemName: "pencil").font(.subheadline.bold()).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .frame(width: 28, height: 28).lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .disabled(editingDisabled)
+                    .accessibilityLabel(language.text("Change what Lio calls you", "修改 Lio 对你的称呼"))
+                    .accessibilityIdentifier("lio.me.name")
+                }
+            }
+            .foregroundStyle(LioGlassPalette.selected)
+            if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
+            if profile.readFailed {
+                Text(language.text("Couldn’t refresh your profile.", "暂时无法更新个人资料。"))
+                    .font(.subheadline).foregroundStyle(LioGlassPalette.muted)
+            }
+        }
+    }
+
+    private var storyStatus: String? {
+        if waitingForClear {
+            return language.text("Deletion isn’t confirmed. Check Memory deletions under Edit.",
+                                 "暂时无法确认删除结果。请点「编辑」查看记忆删除记录。")
+        }
+        if consent?.memoryUnsynced != nil { return LioMemoryConsentCopy.syncing(language) }
+        if !LioMeUnderstanding.canSummarize(consent) {
+            return language.text("Only your profile is shown until memory is enabled.", "记忆未开启，仅显示个人资料。")
+        }
+        return nil
+    }
+
+    private func story(preview: Bool) -> some View {
+        let stored = currentProfile
+        let status = storyStatus
+        let allowed = status == nil && reading && !managingMemory
+        let updated = (allowed ? memoryUpdate : .unknown)
+            .label(profile: stored?.updatedAt, owner: memoryUpdateOwner, language: language)
+        return LioMeStory(language: language, profile: stored, state: allowed ? memoryState : .loading,
+                          updated: updated, status: status, preview: preview)
+    }
+
+    private var fullStory: some View {
+        VStack(spacing: 12) {
+            HStack {
+                LioMeBackButton(language: language)
+                Spacer()
+                if (currentProfile != nil && profile.editable) || memoryPage != nil {
+                    Button { editingProfile = true } label: {
+                        Image(systemName: "pencil").font(.title3.bold()).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .frame(width: 44, height: 44).lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                    }
+                    .foregroundStyle(LioGlassPalette.selected)
+                    .disabled(editingDisabled)
+                    .accessibilityLabel(language.text("Edit", "编辑"))
+                    .accessibilityIdentifier("lio.me.understanding.edit")
+                }
+            }
+            .padding(.horizontal, 16)
+            GeometryReader { geometry in
+                ScrollView {
+                    VStack(spacing: 14) {
+                        story(preview: false)
+                            .frame(minHeight: max(0, geometry.size.height - 80), alignment: .top)
+                            .meGlassCard()
+                        NavigationLink {
+                            List { understanding }
+                                .lioPage()
+                                .navigationTitle(language.text("Manage memory", "管理记忆"))
+                                .navigationBarTitleDisplayMode(.inline)
+                                .toolbar(.visible, for: .navigationBar)
+                                .lioHidesTabBar()
+                                .onAppear { managingMemory = true }
+                                .onDisappear { managingMemory = false }
+                        } label: {
+                            Label(language.text("Manage memory and privacy", "管理记忆与隐私"), systemImage: "lock.shield")
+                                .frame(maxWidth: .infinity, minHeight: 52).meGlassCard()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.manage")
+                    }
+                    .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+                    .padding(.horizontal, 11).padding(.bottom, 16)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .background { LioMeCanvas() }
+        .toolbar(.hidden, for: .navigationBar)
+        .lioHidesTabBar()
     }
 
     // MARK: - What Lio knows about you
 
     /// One card (#3375): what the traveller filled in, then what Lio remembers.
     private var understanding: some View {
-        let state = memoryState
-        let stored = profile.profile
+        let state = reading ? memoryState : .loading
+        let stored = currentProfile
         let items = LioMeUnderstanding.card(profile: stored, memory: state, language: language)
-        let hasName = items.contains { item in
-            guard case .row(let row) = item else { return false }
-            return row.field == .name
-        }
         return Section {
             titleRow(memoryUpdate.label(profile: stored?.updatedAt, owner: memoryUpdateOwner, language: language))
-            if avatar.available && !hasName { avatarButton }
-            if avatar.notice != nil { LioAvatarStatus(language: language, model: avatar) }
             ForEach(items) { item in cardItem(item, shown: stored) }
             memoryDetails
             memoryControls
@@ -530,11 +631,6 @@ struct LioMeHomePage: View {
 
     private func rowView(_ row: LioUnderstandingRow, shown: LioMeProfile?) -> some View {
         HStack(spacing: LioTheme.Spacing.xs) {
-            if row.field == .name, avatar.available { avatarButton }
-            if row.field == .name, !typeSize.isAccessibilitySize, profile.editable,
-               let name = shown?.preferredName.flatMap(LioMeUnderstanding.validName) {
-                renameButton(name)
-            }
             rowButton(row)
             if LioMeUnderstanding.showsDeleteButton(row, editable: profile.editable)
                 || (row.memoryID != nil && pages.memoryDeletion != nil) {
@@ -643,7 +739,7 @@ struct LioMeHomePage: View {
 
     @ViewBuilder private var memoryControls: some View {
         let pausable = LioMemoryConsentFeature.enabledInBuild && consent != nil
-        let memories = memoryState.items
+        let memories = reading ? memoryState.items : []
         let clearable = pages.memoryDeletion != nil && (!memories.isEmpty || clearing)
         if pausable || clearable {
             if pausable, let consent {
@@ -747,20 +843,6 @@ struct LioMeHomePage: View {
                 LioMeRowLabel(language: language, symbol: "eye", en: "How Lio sees you", zh: "Lio 眼中的你")
             }
             .accessibilityIdentifier("lio.me.lio-view")
-        }
-    }
-
-    @ViewBuilder private var invitation: some View {
-        if LioRedesignFlags.current[.share] || LioMePreview.enabled {
-            Section {
-                NavigationLink {
-                    LioMeInvitePage(language: language)
-                } label: {
-                    LioMeRowLabel(language: language, symbol: "envelope", en: "Invitation", zh: "邀请")
-                }
-                .accessibilityIdentifier("lio.me.invite")
-            }
-            .lioRow()
         }
     }
 
@@ -1212,82 +1294,6 @@ struct LioMeAccountPage: View {
 }
 
 // MARK: - Invite
-
-/// Invite (#2672): what the app already has, an invitation code the traveller holds and the arrival card made from
-/// it. There is no per-account link or referral count to show, and no reward. The code stays on this page.
-struct LioMeInvitePage: View {
-    let language: LioLanguage
-    @State private var draft = LioArrivalInviteDraft()
-    @State private var copied = false
-    @FocusState private var codeFocused: Bool
-
-    static func shareText(code: String) -> String {
-        """
-        Come to China with Lio. My Go2China invitation code: \(code)
-        和 Lio 一起来中国吧。我的 Go2China 邀请码：\(code)
-        https://go2china.space
-        """
-    }
-
-    var body: some View {
-        List {
-            Section {
-                LioMeBilingual(language, "Bring a friend to China with Lio.", "带朋友和 Lio 一起来中国。",
-                               font: LioTheme.display(.title3).weight(.semibold))
-                    .padding(.vertical, LioTheme.Spacing.xs)
-            }
-            .lioRow()
-            Section {
-                TextField(LioArrivalInviteCopy.paste(language), text: $draft.code)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($codeFocused)
-                    .submitLabel(.done)
-                    .onSubmit { codeFocused = false }
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("lio.me.invite.code")
-                Button {
-                    guard let code = draft.renderableCode else { return }
-                    UIPasteboard.general.string = Self.shareText(code: code)
-                    copied = true
-                } label: {
-                    LioMeRowLabel(language: language, symbol: copied ? "checkmark" : "doc.on.doc",
-                                  en: copied ? "Copied" : "Copy invitation", zh: copied ? "已复制" : "复制邀请")
-                }
-                .buttonStyle(.plain)
-                .disabled(draft.renderableCode == nil)
-                .accessibilityIdentifier("lio.me.invite.copy")
-                ShareLink(item: Self.shareText(code: draft.renderableCode ?? "")) {
-                    LioMeRowLabel(language: language, symbol: "square.and.arrow.up", en: "Share", zh: "分享")
-                }
-                .buttonStyle(.plain)
-                .disabled(draft.renderableCode == nil)
-                .accessibilityIdentifier("lio.me.invite.share-text")
-            } header: {
-                LioMeSectionTitle(language: language, en: "Invitation code", zh: "邀请码")
-            } footer: {
-                Text(language.text("Enter a code you were given to pass on. Don’t share the code you sign in with.",
-                                   "填写给你用来转交的邀请码。不要分享你自己登录用的邀请码。"))
-            }
-            .lioRow()
-            Section {
-                LioArrivalInviteEntry(language: language, title: (en: "Make an arrival card", zh: "做一张入境卡"))
-            }
-            .lioRow()
-            Section {
-                Link(destination: LioMeLinks.website) {
-                    LioMeRowLabel(language: language, symbol: "doc.text", en: "Rules and details", zh: "规则与说明")
-                }
-                .accessibilityIdentifier("lio.me.invite.rules")
-            }
-            .lioRow()
-        }
-        .lioPage()
-        .navigationTitle(language.text("Invitation", "邀请"))
-        .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: draft.code) { _, _ in copied = false }
-    }
-}
 
 // MARK: - Debug preview
 

@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 @testable import CJLioUser
 
@@ -6,6 +7,43 @@ import Testing
     let owner = LioProfileSetupClient.Owner(environment: UUID(), account: UUID())
     let first = LioSessionAvailability(revision: UUID(), available: true)
     let next = LioSessionAvailability(revision: UUID(), available: true)
+
+    @Test func firstSignedInLoadInvalidatesThePlaceholder() async {
+        let model = LioMeProfileModel()
+        let source = LioMeProfileSource(owner: owner, load: { .init(preferredName: "A") },
+                                        save: { _, wanted in wanted })
+        var changes = 0
+        let editable = withObservationTracking {
+            model.visibleProfile(for: owner) != nil && model.editable
+        } onChange: {
+            MainActor.assumeIsolated { changes += 1 }
+        }
+        #expect(!editable)
+        await model.load(source, session: first)
+        #expect(model.visibleProfile(for: owner)?.preferredName == "A")
+        #expect(model.editable)
+        #expect(changes == 1)
+    }
+
+    @Test func switchingOwnersAndSuspendingNeverExposeThePreviousProfile() async {
+        let model = LioMeProfileModel()
+        let other = LioProfileSetupClient.Owner(environment: owner.environment, account: UUID())
+        let original = LioMeProfileSource(owner: owner, load: { .init(preferredName: "A") },
+                                          save: { _, wanted in wanted })
+        await model.load(original, session: first)
+        #expect(model.visibleProfile(for: other) == nil)
+        let replacement = LioMeProfileSource(owner: other, load: {
+            #expect(model.visibleProfile(for: other) == nil)
+            #expect(model.visibleProfile(for: self.owner) == nil)
+            return .init(preferredName: "B")
+        }, save: { _, wanted in wanted })
+        await model.load(replacement, session: next)
+        #expect(model.visibleProfile(for: owner) == nil)
+        #expect(model.visibleProfile(for: other)?.preferredName == "B")
+        await model.load(replacement, session: .init(revision: next.revision, available: false))
+        #expect(model.visibleProfile(for: other) == nil)
+        #expect(!model.editable)
+    }
 
     @Test func suspendedThenReconnectedKeepsDraftButUsesTheNewSource() async throws {
         let offline = LioSessionAvailability(revision: first.revision, available: false)
