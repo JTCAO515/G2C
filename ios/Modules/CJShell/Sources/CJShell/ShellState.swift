@@ -1,12 +1,63 @@
+import CJLioUser
 import Foundation
 import Observation
 
-public enum ShellLanguage: String, CaseIterable, Codable, Sendable {
+public enum ShellLanguage: String, CaseIterable, Codable, Hashable, Sendable {
     case english = "en"
     case chinese = "zh-Hans"
+    case french = "fr-FR"
+    case japanese = "ja-JP"
+    case russian = "ru-RU"
+    case spanish = "es"
+    case korean = "ko-KR"
 
+    public var bcp47: String { lioLanguage.bcp47 }
+    public var wireCode: String { lioLanguage.wireCode }
+    public var nativeDisplayName: String { lioLanguage.nativeDisplayName }
+    public var isHanScript: Bool { lioLanguage.isHanScript }
+    public var locale: Locale { lioLanguage.locale }
+
+    public var lioLanguage: LioLanguage {
+        switch self {
+        case .english: .english
+        case .chinese: .chinese
+        case .french: .french
+        case .japanese: .japanese
+        case .russian: .russian
+        case .spanish: .spanish
+        case .korean: .korean
+        }
+    }
+
+    public init(_ language: LioLanguage) {
+        switch language {
+        case .english: self = .english
+        case .chinese: self = .chinese
+        case .french: self = .french
+        case .japanese: self = .japanese
+        case .russian: self = .russian
+        case .spanish: self = .spanish
+        case .korean: self = .korean
+        }
+    }
+
+    public init(normalizing raw: String) {
+        self.init(LioLanguage(normalizing: raw))
+    }
+
+    /// Legacy binary helper kept for compatibility; non-Chinese languages always fall back to `english`.
     public func text(_ english: String, _ chinese: String) -> String {
-        self == .english ? english : chinese
+        self == .chinese ? chinese : english
+    }
+}
+
+public extension LioLanguage {
+    init(_ language: ShellLanguage) {
+        self = language.lioLanguage
+    }
+
+    var shellLanguage: ShellLanguage {
+        ShellLanguage(self)
     }
 }
 

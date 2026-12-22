@@ -127,6 +127,7 @@ enum LioMemoryCopy {
         switch language {
         case .english: ["Remember I like museums", "Remember I prefer slow-paced trips", "Remember I avoid spicy food"]
         case .chinese: ["记住我不吃辣", "记住我喜欢慢节奏的旅行", "记住我喜欢博物馆"]
+        default: ["Remember I like museums", "Remember I prefer slow-paced trips", "Remember I avoid spicy food"]
         }
     }
 
