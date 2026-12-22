@@ -20,7 +20,9 @@ from .intents import TOOL_NAMES
 _I = re.I
 
 # --- splitting into sentences ------------------------------------------------------------------------------------
-_SENTENCE = re.compile(r'[^。！？!?\n]+?(?:[。！？!?]+|\.(?=\s|$)|$)|[^\n]+', re.M)
+# ? and ! end a sentence before a space or the end of the line, like the period: "buy?id=3" stays in its link
+# (matches lio_fact_evidence._SENTENCE).
+_SENTENCE = re.compile(r'[^。！？\n]+?(?:[。！？]+|(?<![.!?])[.!?]+(?=\s|$)|$)|[^\n]+', re.M)
 
 
 def sentences(text):
@@ -114,12 +116,20 @@ _ABSOLUTE = re.compile(r'随时|任何时候|全天|24\s*小时|全年无休|永
                        r'no (?:booking|reservation) (?:is )?(?:needed|required)', _I)
 
 
-_NEG_BEFORE_ZH = re.compile(r'(?:并非|并不是|不能|无法|没法|不是|未|非|(?<!说)不)\s*$')
-_NEG_BEFORE_EN = re.compile(r"(?:^|\W)(?:not|never|isn't|aren't|can't|cannot|won't|don't|doesn't|no)\s+(?:open\s+)?$", _I)
+_NEG_BEFORE_ZH = re.compile(
+    r'(?:并非|并不是|不能说|不能|不会一直|不会|不确定|无法|没法|不是|没说|没有|没|未|'
+    r'(?<![莫除])非|'
+    r'(?<!不能)(?<!不是)(?<!并不会)(?<!不会)(?<!并不是)(?<!并非)(?<!无)(?<!不得)(?<!没有)(?<!不可)(?<!不敢)(?<!无法)(?<!没法)不)\s*$'
+)
+_NEG_BEFORE_EN = re.compile(
+    r"(?:^|\W)(?:not|never|isn't|aren't|can't|cannot|won't|don't|doesn't|no)\s+"
+    r"(?:(?:be|longer|necessarily|open)\s+){0,2}$",
+    _I,
+)
 
 
 def _negated_before(text, start):
-    prefix = text[max(0, start - 16):start]
+    prefix = text[max(0, start - 32):start].replace('’', "'")
     return bool(_NEG_BEFORE_ZH.search(prefix) or _NEG_BEFORE_EN.search(prefix))
 
 
@@ -137,7 +147,7 @@ def _evidenced_absolute(phrase, evidence):
 
 def no_absolutes(draft, request, state, route, cards):
     """A claim with no limits ("any time", "no need to book") only when the evidence says the same."""
-    evidence = ' '.join(_evidence(draft, request, state, cards).lower().split())
+    evidence = ' '.join(_evidence(draft, request, state, cards).replace('’', "'").lower().split())
     problems = []
     for sentence in sentences(draft.text):
         for match in _ABSOLUTE.finditer(sentence):

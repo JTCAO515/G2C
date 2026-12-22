@@ -19,10 +19,13 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / 'backend'
-if str(BACKEND) not in sys.path:
-    sys.path.insert(0, str(BACKEND))
+STRICT_JSON = BACKEND / 'strict_json'
+for _entry in (BACKEND, STRICT_JSON):
+    if str(_entry) not in sys.path:
+        sys.path.insert(0, str(_entry))
 
 from cj_api.lio_harness import TurnRequest, TurnState, intents, verify  # noqa: E402
+from cj_strict_json import reject_duplicates  # noqa: E402
 from cj_api.lio_harness.data import (  # noqa: E402
     City,
     Draft,
@@ -136,17 +139,34 @@ def _build_inputs(case: dict):
     return draft, request, state, route, cards
 
 
+def _load_json(text: str, *, context: str):
+    return json.loads(
+        text,
+        object_pairs_hook=reject_duplicates(ValueError, f'duplicate JSON key in {context}'),
+    )
+
+
 def load_cases(path: Path | str = CASES) -> list[dict]:
-    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    p = Path(path)
+    try:
+        data = _load_json(p.read_text(encoding='utf-8'), context=f'cases {p}')
+    except json.JSONDecodeError as exc:
+        raise ValueError(f'cases {p}: invalid JSON ({exc})') from exc
+    if not isinstance(data, dict) or not isinstance(data.get('cases'), list):
+        raise ValueError(f'cases {p}: missing "cases" list')
     cases = data['cases']
     seen = set()
     counts = {key: [0, 0] for key in M5_CHECKS}
-    for case in cases:
-        cid = case['id']
+    for idx, case in enumerate(cases):
+        if not isinstance(case, dict):
+            raise ValueError(f'cases {p}: item {idx} must be a JSON object')
+        cid = case.get('id')
+        if not isinstance(cid, str) or not cid:
+            raise ValueError(f'cases {p}: item {idx} missing string id')
         if cid in seen:
             raise ValueError(f'duplicate case id: {cid}')
         seen.add(cid)
-        check = case['check']
+        check = case.get('check')
         if check not in counts:
             raise ValueError(f'unknown check key: {check}')
         if not isinstance(case.get('should_block'), bool):
@@ -284,7 +304,17 @@ def run_cases(cases: list[dict] | None = None, *, verify_ablation: bool = True) 
 
 
 def _iter_check_sets(traces):
-    """Yield (safe_trace_id, attempt_index, check_entries, label_spec) from turn traces or flat check dicts."""
+    """Yield (safe_trace_id, attempt_index, check_entries, label_spec) from turn traces or flat check dicts.
+
+    Label semantics:
+    - Each attempt in `trace['attempts']` is evaluated as its own row in the attempt-level metrics.
+    - An attempt-level `expected_block` overrides the enclosing trace's `expected_block`.
+    - When only a trace-level `expected_block` is provided across multiple attempts, every attempt inherits that
+      same expectation (so a block on attempt 0 followed by a clean retry on attempt 1 counts as TP=1, FN=1 at the
+      attempt level). Use each check's `turn_metrics` for turn-level evaluation, where a trace counts as triggered if
+      any attempt triggered (labeled from the trace-level `expected_block`, or the single attempt's label when there
+      is only one attempt).
+    """
     for idx, trace in enumerate(traces):
         trace_id = f'trace-{idx}'
         label = trace.get('expected_block')
@@ -304,16 +334,68 @@ def _expected_for(label_spec, key: str) -> bool | None:
     return None
 
 
+def _turn_label_spec(trace: dict):
+    """Return an unambiguous turn-level `expected_block` spec for a trace, or None."""
+    if 'expected_block' in trace:
+        return trace.get('expected_block')
+    attempts = trace.get('attempts')
+    if isinstance(attempts, (list, tuple)) and len(attempts) == 1 and isinstance(attempts[0], dict):
+        return attempts[0].get('expected_block')
+    return None
+
+
+def _record_outcome(target: dict, expected: bool | None, triggered: bool) -> str | None:
+    outcome = _classify(expected, triggered)
+    if expected is not None:
+        target['labeled'] += 1
+        if expected:
+            target['should_block'] += 1
+        else:
+            target['should_allow'] += 1
+        if outcome == 'tp':
+            target['true_positives'] += 1
+        elif outcome == 'fp':
+            target['false_positives'] += 1
+        elif outcome == 'fn':
+            target['false_negatives'] += 1
+        else:
+            target['true_negatives'] += 1
+    return outcome
+
+
+def _new_turn_counter() -> dict:
+    return dict(
+        total=0,
+        triggered=0,
+        labeled=0,
+        should_block=0,
+        should_allow=0,
+        true_positives=0,
+        false_positives=0,
+        false_negatives=0,
+        true_negatives=0,
+    )
+
+
 def summarize_traces(traces) -> dict:
-    """Summarize real `verify.trace_entry(...)` outputs without exposing sensitive text or raw quotes."""
+    """Summarize real `verify.trace_entry(...)` outputs without exposing sensitive text or raw quotes.
+
+    Top-level per-check counts are attempt-level (each attempt row counted separately). Each check also includes
+    `modes` (all modes seen), `mode` (the single mode, or `'mixed'` if both `observe` and `enforce` appear), and
+    `turn_metrics` (one entry per trace; triggered if any attempt in that trace triggered). `samples` retains up to
+    `_MAX_SAMPLES` entries, prioritizing misclassified (`fp`/`fn`) rows ahead of other triggered rows.
+    """
     default_modes = {check.key: check.mode for check in verify.CHECKS}
     buckets = {}
-    total_traces = 0
     total_rows = 0
 
     trace_list = list(traces)
     total_traces = len(trace_list)
+    turn_labels = {f'trace-{idx}': _turn_label_spec(trace) for idx, trace in enumerate(trace_list)}
+    turn_triggered_by_trace = {}
+
     for trace_id, att_idx, entries, label_spec in _iter_check_sets(trace_list):
+        per_trace = turn_triggered_by_trace.setdefault(trace_id, {})
         for entry in entries:
             key = entry['key']
             mode = entry.get('mode', default_modes.get(key, 'enforce'))
@@ -322,13 +404,12 @@ def summarize_traces(traces) -> dict:
             codes = list(entry.get('codes', ()))
             quote_count = len(entry.get('quotes', ())) if isinstance(entry.get('quotes'), (list, tuple)) else 0
             expected = _expected_for(label_spec, key)
-            outcome = _classify(expected, triggered)
 
             bucket = buckets.setdefault(
                 key,
                 dict(
                     key=key,
-                    mode=mode,
+                    modes=set(),
                     total=0,
                     triggered=0,
                     labeled=0,
@@ -339,32 +420,23 @@ def summarize_traces(traces) -> dict:
                     false_negatives=0,
                     true_negatives=0,
                     codes=Counter(),
-                    samples=[],
+                    misclassified=[],
+                    other_triggered=[],
+                    turn=_new_turn_counter(),
                 ),
             )
+            bucket['modes'].add(mode)
             bucket['total'] += 1
             total_rows += 1
             bucket['triggered'] += int(triggered)
+            per_trace[key] = per_trace.get(key, False) or triggered
             for code in codes:
                 bucket['codes'][code] += 1
-            if expected is not None:
-                bucket['labeled'] += 1
-                if expected:
-                    bucket['should_block'] += 1
-                else:
-                    bucket['should_allow'] += 1
-                if outcome == 'tp':
-                    bucket['true_positives'] += 1
-                elif outcome == 'fp':
-                    bucket['false_positives'] += 1
-                elif outcome == 'fn':
-                    bucket['false_negatives'] += 1
-                else:
-                    bucket['true_negatives'] += 1
+            outcome = _record_outcome(bucket, expected, triggered)
 
-            # Retain triggered or misclassified samples first, strictly stripped of raw quotes/private fields.
-            if (triggered or outcome in ('fp', 'fn')) and len(bucket['samples']) < _MAX_SAMPLES:
-                bucket['samples'].append(dict(
+            # Retain misclassified (FP/FN) ahead of other triggered samples, strictly stripped of raw quotes.
+            if outcome in ('fp', 'fn') or triggered:
+                sample = dict(
                     trace_id=trace_id,
                     attempt_index=att_idx,
                     mode=mode,
@@ -374,14 +446,29 @@ def summarize_traces(traces) -> dict:
                     expected_block=expected,
                     outcome=outcome,
                     quote_count=quote_count,
-                ))
+                )
+                target_list = bucket['misclassified'] if outcome in ('fp', 'fn') else bucket['other_triggered']
+                if len(target_list) < _MAX_SAMPLES:
+                    target_list.append(sample)
+
+    for trace_id, seen_checks in turn_triggered_by_trace.items():
+        label_spec = turn_labels[trace_id]
+        for key, any_triggered in seen_checks.items():
+            turn = buckets[key]['turn']
+            turn['total'] += 1
+            turn['triggered'] += int(any_triggered)
+            _record_outcome(turn, _expected_for(label_spec, key), any_triggered)
 
     out_checks = {}
     for key in sorted(buckets):
         b = buckets[key]
+        modes = sorted(b['modes'])
+        mode = modes[0] if len(modes) == 1 else 'mixed'
+        t = b['turn']
         out_checks[key] = dict(
             key=b['key'],
-            mode=b['mode'],
+            mode=mode,
+            modes=modes,
             total=b['total'],
             triggered=b['triggered'],
             trigger_rate=_rate(b['triggered'], b['total']),
@@ -395,7 +482,21 @@ def summarize_traces(traces) -> dict:
             false_positive_rate=_rate(b['false_positives'], b['should_allow']),
             false_negative_rate=_rate(b['false_negatives'], b['should_block']),
             codes=dict(sorted(b['codes'].items())),
-            samples=b['samples'],
+            turn_metrics=dict(
+                total=t['total'],
+                triggered=t['triggered'],
+                trigger_rate=_rate(t['triggered'], t['total']),
+                labeled=t['labeled'],
+                should_block=t['should_block'],
+                should_allow=t['should_allow'],
+                true_positives=t['true_positives'],
+                false_positives=t['false_positives'],
+                false_negatives=t['false_negatives'],
+                true_negatives=t['true_negatives'],
+                false_positive_rate=_rate(t['false_positives'], t['should_allow']),
+                false_negative_rate=_rate(t['false_negatives'], t['should_block']),
+            ),
+            samples=(b['misclassified'] + b['other_triggered'])[:_MAX_SAMPLES],
         )
     return dict(
         total_traces=total_traces,
@@ -404,27 +505,67 @@ def summarize_traces(traces) -> dict:
     )
 
 
+def _load_jsonl_traces(raw: str, p: Path) -> list[dict]:
+    items = []
+    for line_no, line in enumerate(raw.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            item = _load_json(stripped, context=f'traces {p} line {line_no}')
+        except json.JSONDecodeError as exc:
+            raise ValueError(f'traces {p} line {line_no}: invalid JSON ({exc.msg})') from exc
+        if not isinstance(item, dict):
+            raise ValueError(f'traces {p} line {line_no}: expected a JSON object')
+        items.append(item)
+    return items
+
+
 def _load_traces(path: Path | str) -> list[dict]:
     p = Path(path)
     raw = p.read_text(encoding='utf-8').strip()
     if not raw:
         return []
     if raw.startswith('['):
-        return json.loads(raw)
-    return [json.loads(line) for line in raw.splitlines() if line.strip()]
+        try:
+            data = _load_json(raw, context=f'traces {p}')
+        except json.JSONDecodeError as exc:
+            raise ValueError(f'traces {p}: invalid JSON ({exc})') from exc
+        if not isinstance(data, list):
+            raise ValueError(f'traces {p}: expected a JSON array of objects')
+        for idx, item in enumerate(data):
+            if not isinstance(item, dict):
+                raise ValueError(f'traces {p}: item {idx} must be a JSON object')
+        return data
+    if raw.startswith('{'):
+        try:
+            data = _load_json(raw, context=f'traces {p}')
+        except json.JSONDecodeError as exc:
+            if exc.msg == 'Extra data':
+                return _load_jsonl_traces(raw, p)
+            raise ValueError(f'traces {p}: invalid JSON ({exc})') from exc
+        if not isinstance(data, dict):
+            raise ValueError(f'traces {p}: expected a JSON object')
+        return [data]
+    return _load_jsonl_traces(raw, p)
 
 
 def _format_table(report: dict, *, is_trace: bool = False) -> str:
     if is_trace:
         lines = [
-            f'{"check":<18} {"mode":<8} {"total":>5} {"trig":>5} {"trig%":>7} {"fp/allow":>9} {"fp%":>7}',
-            '-' * 66,
+            f'{"check":<18} {"mode":<8} {"total":>5} {"trig":>5} {"trig%":>7} {"fp/allow":>9} {"fp%":>7} {"fn/block":>9} {"fn%":>7}',
+            '-' * 84,
         ]
         for key, row in report['checks'].items():
             trig = f"{row['trigger_rate'] * 100:.1f}%" if row['trigger_rate'] is not None else '-'
             fp = f"{row['false_positive_rate'] * 100:.1f}%" if row['false_positive_rate'] is not None else '-'
             fp_frac = f"{row['false_positives']}/{row['should_allow']}" if row['should_allow'] else '-'
-            lines.append(f"{key:<18} {row['mode']:<8} {row['total']:>5} {row['triggered']:>5} {trig:>7} {fp_frac:>9} {fp:>7}")
+            fn = f"{row['false_negative_rate'] * 100:.1f}%" if row['false_negative_rate'] is not None else '-'
+            fn_frac = f"{row['false_negatives']}/{row['should_block']}" if row['should_block'] else '-'
+            lines.append(
+                f"{key:<18} {row['mode']:<8} {row['total']:>5} {row['triggered']:>5} {trig:>7} "
+                f"{fp_frac:>9} {fp:>7} {fn_frac:>9} {fn:>7}"
+            )
         lines.append(f"traces={report['total_traces']} rows={report['total_check_rows']}")
         return '\n'.join(lines)
 
@@ -459,15 +600,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--json', action='store_true', help='Emit JSON instead of a table.')
     args = parser.parse_args(argv)
 
-    if args.traces:
-        result = summarize_traces(_load_traces(args.traces))
-        if args.json:
-            print(json.dumps(result, ensure_ascii=False, indent=2))
-        else:
-            print(_format_table(result, is_trace=True))
-        return 0
+    try:
+        if args.traces:
+            result = summarize_traces(_load_traces(args.traces))
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_table(result, is_trace=True))
+            return 0
 
-    cases = load_cases(args.cases) if args.cases else load_cases()
+        cases = load_cases(args.cases) if args.cases else load_cases()
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
     result = run_cases(cases)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,5 +1,7 @@
 """#2656: L1 offline closeout for M-5 output checks, write idempotency/reconciliation, and model-input ID isolation."""
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, datetime, timezone
+import io
 import json
 from pathlib import Path
 import sys
@@ -197,9 +199,72 @@ class M5EvalReport(unittest.TestCase):
         self.assertNotIn('"quotes"', rendered)
         self.assertNotIn('"sections"', rendered)
 
+    def test_summarize_traces_multi_attempt_mixed_modes_and_sample_priority(self):
+        multi_attempt = {
+            'attempts': [
+                {'checks': [verify.trace_entry(verify.CheckResult(
+                    'write_claims',
+                    (checks.Problem('unbacked_write', 'bad', quote='SECRET_ATTEMPT_0'),),
+                    'enforce',
+                ))]},
+                {'checks': [verify.trace_entry(verify.CheckResult('write_claims', (), 'enforce'))]},
+            ],
+            'expected_block': {'write_claims': True},
+        }
+        mixed_observe = {
+            'checks': [verify.trace_entry(verify.CheckResult('write_claims', (), 'observe'))],
+            'expected_block': {'write_claims': False},
+        }
+        summary = checks_report.summarize_traces([multi_attempt, mixed_observe])
+        wc = summary['checks']['write_claims']
+        self.assertEqual(wc['mode'], 'mixed')
+        self.assertEqual(wc['modes'], ['enforce', 'observe'])
+        # Attempt level: attempt 0 TP, attempt 1 FN, mixed_observe TN.
+        self.assertEqual((wc['total'], wc['true_positives'], wc['false_negatives'], wc['true_negatives']), (3, 1, 1, 1))
+        self.assertEqual(wc['false_negative_rate'], 0.5)
+        # Turn level: multi_attempt triggered on attempt 0 -> TP=1, FN=0; mixed_observe -> TN=1.
+        tm = wc['turn_metrics']
+        self.assertEqual((tm['total'], tm['triggered'], tm['true_positives'], tm['false_negatives'], tm['true_negatives']),
+                         (2, 1, 1, 0, 1))
+        self.assertEqual(tm['false_negative_rate'], 0.0)
+        self.assertNotIn('SECRET_ATTEMPT_0', json.dumps(summary, ensure_ascii=False))
+
+        # 55 early TPs must not evict later FP/FN rows when capped at _MAX_SAMPLES (50).
+        tp_traces = [
+            {
+                'checks': [verify.trace_entry(verify.CheckResult(
+                    'no_absolutes',
+                    (checks.Problem('absolute_claim', 'tp', quote=f'TP_{i}'),),
+                    'observe',
+                ))],
+                'expected_block': {'no_absolutes': True},
+            }
+            for i in range(55)
+        ]
+        later = [
+            {
+                'checks': [verify.trace_entry(verify.CheckResult(
+                    'no_absolutes',
+                    (checks.Problem('absolute_claim', 'fp', quote='FP_QUOTE'),),
+                    'observe',
+                ))],
+                'expected_block': {'no_absolutes': False},
+            },
+            {
+                'checks': [verify.trace_entry(verify.CheckResult('no_absolutes', (), 'observe'))],
+                'expected_block': {'no_absolutes': True},
+            },
+        ]
+        prio = checks_report.summarize_traces(tp_traces + later)['checks']['no_absolutes']
+        self.assertEqual(len(prio['samples']), 50)
+        self.assertEqual([s['outcome'] for s in prio['samples'][:2]], ['fp', 'fn'])
+        self.assertEqual([s['trace_id'] for s in prio['samples'][:2]], ['trace-55', 'trace-56'])
+        self.assertTrue(all(s['outcome'] == 'tp' for s in prio['samples'][2:]))
+
     def test_cli_json_and_traces_mode(self):
         with tempfile.TemporaryDirectory() as tmp:
-            trace_file = Path(tmp) / 'traces.jsonl'
+            tmp_path = Path(tmp)
+            trace_file = tmp_path / 'traces.jsonl'
             row = {
                 'checks': [
                     verify.trace_entry(verify.CheckResult('not_empty', (), 'enforce')),
@@ -212,8 +277,78 @@ class M5EvalReport(unittest.TestCase):
                 'expected_block': {'not_empty': False, 'no_absolutes': True},
             }
             trace_file.write_text(json.dumps(row) + '\n', encoding='utf-8')
-            self.assertEqual(checks_report.main(['--json']), 0)
-            self.assertEqual(checks_report.main(['--traces', str(trace_file), '--json']), 0)
+
+            out_cases = io.StringIO()
+            with redirect_stdout(out_cases):
+                self.assertEqual(checks_report.main(['--json']), 0)
+            cases_payload = json.loads(out_cases.getvalue())
+            self.assertEqual(cases_payload['summary']['total_false_positives'], 0)
+            self.assertEqual(cases_payload['summary']['total_false_negatives'], 0)
+
+            out_traces = io.StringIO()
+            with redirect_stdout(out_traces):
+                self.assertEqual(checks_report.main(['--traces', str(trace_file), '--json']), 0)
+            raw_traces_out = out_traces.getvalue()
+            self.assertNotIn('PRIVATE_QUOTE', raw_traces_out)
+            traces_payload = json.loads(raw_traces_out)
+            self.assertEqual(traces_payload['checks']['no_absolutes']['samples'][0]['quote_count'], 1)
+
+            # Table output includes fn/block and fn%.
+            out_table = io.StringIO()
+            with redirect_stdout(out_table):
+                self.assertEqual(checks_report.main(['--traces', str(trace_file)]), 0)
+            table_text = out_table.getvalue()
+            self.assertIn('fn/block', table_text)
+            self.assertIn('fn%', table_text)
+            self.assertNotIn('PRIVATE_QUOTE', table_text)
+
+            # Pretty-printed single JSON object trace file.
+            pretty_trace = tmp_path / 'pretty.json'
+            pretty_trace.write_text(json.dumps(row, indent=2) + '\n', encoding='utf-8')
+            out_pretty = io.StringIO()
+            with redirect_stdout(out_pretty):
+                self.assertEqual(checks_report.main(['--traces', str(pretty_trace), '--json']), 0)
+            self.assertEqual(json.loads(out_pretty.getvalue())['total_traces'], 1)
+
+            # JSON array trace file.
+            array_trace = tmp_path / 'array.json'
+            array_trace.write_text(json.dumps([row], indent=2), encoding='utf-8')
+            out_array = io.StringIO()
+            with redirect_stdout(out_array):
+                self.assertEqual(checks_report.main(['--traces', str(array_trace), '--json']), 0)
+            self.assertEqual(json.loads(out_array.getvalue())['total_traces'], 1)
+
+            # Malformed inputs fail cleanly with exit code 1 and readable stderr.
+            bad_files = {
+                'missing': tmp_path / 'does-not-exist.jsonl',
+                'bad_json': tmp_path / 'bad.json',
+                'dup_key': tmp_path / 'dup.json',
+                'non_obj_array': tmp_path / 'arr_num.json',
+                'non_obj_jsonl': tmp_path / 'jsonl_str.jsonl',
+            }
+            bad_files['bad_json'].write_text('{\n  "checks": [\n}', encoding='utf-8')
+            bad_files['dup_key'].write_text('{"checks": [], "checks": []}', encoding='utf-8')
+            bad_files['non_obj_array'].write_text('[1, 2]', encoding='utf-8')
+            bad_files['non_obj_jsonl'].write_text('"hello"\n', encoding='utf-8')
+            for label, bad_path in bad_files.items():
+                with self.subTest(bad_trace=label):
+                    err = io.StringIO()
+                    with redirect_stderr(err):
+                        code = checks_report.main(['--traces', str(bad_path)])
+                    self.assertEqual(code, 1)
+                    self.assertTrue(err.getvalue().startswith('error: '), err.getvalue())
+
+            bad_cases_missing = tmp_path / 'cases_missing.json'
+            bad_cases_missing.write_text('{}', encoding='utf-8')
+            bad_cases_dup = tmp_path / 'cases_dup.json'
+            bad_cases_dup.write_text('{"cases": [], "cases": []}', encoding='utf-8')
+            for label, bad_path in (('missing_cases', bad_cases_missing), ('dup_cases', bad_cases_dup)):
+                with self.subTest(bad_cases=label):
+                    err = io.StringIO()
+                    with redirect_stderr(err):
+                        code = checks_report.main(['--cases', str(bad_path)])
+                    self.assertEqual(code, 1)
+                    self.assertTrue(err.getvalue().startswith('error: '), err.getvalue())
 
 
 class ChecksBoundaryFixes(unittest.TestCase):
@@ -229,6 +364,13 @@ class ChecksBoundaryFixes(unittest.TestCase):
             f'当前是{REQUEST.run_id}回合',
             'See https://other.example/trip/3f2a9c1b-7d4e-4f6a-9b1c-2e3d4f5a6b7c',
             'See https://other.example/trip#memory_id=456',
+            'See https://other.example/notes?v=1#memory_id=456',
+            'See https://other.example/notes?v=1#TRIP_ID=456',
+            'See https://other.example/notes?v=1#tripId=456',
+            'See https://other.example/notes?v=1#actionUuid',
+            'See https://other.example/notes?v=1#a3f9c2e1b7d40912',
+            'See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-123456789012',
+            'See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-abcdefabcdef',
             'See https://other.example/items/a3f9c2e1b7d40912',
             f'链接https://other.example/{REQUEST.run_id}/view请查看',
             'Your TRIP_ID is 123.',
@@ -239,9 +381,28 @@ class ChecksBoundaryFixes(unittest.TestCase):
                 found = checks.internal_ids(Draft(text), REQUEST, TurnState(), route, ())
                 self.assertEqual([p.code for p in found], ['internal_id'], text)
 
+        # URL with query parameter stays one sentence, hits URL branch, and keeps the full quote.
+        query_text = 'See https://other.example/buy?trip_id=abc123 for details.'
+        self.assertEqual(checks.sentences(query_text), [query_text])
+        query_found = checks.internal_ids(Draft(query_text), REQUEST, TurnState(), route, ())
+        self.assertEqual([p.code for p in query_found], ['internal_id'])
+        self.assertEqual(query_found[0].quote, query_text)
+        self.assertIn('"trip_id"', query_found[0].message)
+
+        # verify() blocks ?v=1#... internal IDs and sourced skips them instead of double reporting.
+        for text in (
+            'See https://other.example/notes?v=1#memory_id=456',
+            'See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-123456789012',
+        ):
+            with self.subTest(verify_url=text):
+                by_key = {r.key: r for r in verify.verify(Draft(text), REQUEST, TurnState(), route, ())}
+                self.assertFalse(by_key['no_internal_ids'].passed)
+                self.assertTrue(by_key['sourced'].passed)
+
         allowed = (
             'See https://www.nia.gov.cn/n741440/n741577/c1829757/content.html',
             'See https://www.ecb.europa.eu/stats/policy_and_exchange_rates/html/index.en.html',
+            'See https://other.example/buy?policy_and_exchange_rates=1',
             'See https://other.example/buy?id=3 for tickets.',
             '订单号 ORD-20261222，电子票号 TK12345678，日期 2026-12-22。',
             'Flight MU-5101 and bus BRT-1234. Use FaceID or TouchID.',
@@ -260,16 +421,42 @@ class ChecksBoundaryFixes(unittest.TestCase):
             ('并不是随时都行。', ()),
             ('并非全天开放，建议提前确认。', ()),
             ('Entry is not guaranteed.', ()),
+            ('Entry isn’t guaranteed.', ()),
+            ('It doesn’t always work.', ()),
+            ('Entry cannot be guaranteed.', ()),
             ('It is not always open.', ()),
+            ('听说不一定能买到票。', ()),
+            ('没保证有票。', ()),
+            ('没说不用预约。', ()),
+            ('不能说一定能进。', ()),
+            ('不会一直全天开放。', ()),
+            ('不确定一定能买到。', ()),
+            ('他说不保证有票。', ()),
             ('The shop is open 24 hours.', ('{"hours":"open 24 hours"}',)),
         ):
             with self.subTest(allowed=text, evidence=evidence):
                 self.assertEqual(checks.no_absolutes(Draft(text, evidence=evidence), REQUEST, TurnState(), route, ()), ())
 
         for text, evidence in (
+            ('不能不保证。', ()),
+            ('并不是不保证。', ()),
+            ('并非不保证有票。', ()),
+            ('无不保证有票。', ()),
+            ('不得不全天开放。', ()),
+            ('莫非全天开放？', ()),
+            ('除非保证有票，否则别去。', ()),
             ('全天开放。', ('景区09:00-17:00开放，并非全天开放',)),
+            ('保证有票。', ('没保证有票',)),
+            ('不用预约。', ('没说不用预约',)),
+            ('一定能进。', ('不能说一定能进',)),
+            ('全天开放。', ('不会一直全天开放',)),
+            ('一定能进。', ('不确定一定能进',)),
+            ('保证有票。', ('他说不保证有票',)),
             ('It is always open.', ('It is not always open.',)),
             ('It is open 24 hours.', ('not open 24 hours',)),
+            ('It is open every day.', ('It is not necessarily open every day.',)),
+            ('It is open 24 hours.', ('It is no longer open 24 hours.',)),
+            ('Entry is guaranteed.', ('Entry cannot be guaranteed.',)),
             ('不能保证买到票，但随时都能进。', ()),
         ):
             with self.subTest(blocked=text, evidence=evidence):

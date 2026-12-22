@@ -292,6 +292,42 @@
       "note": "internal tool name next to CJK characters"
     },
     {
+      "id": "no_internal_ids-block-memory-id-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#memory_id=456"},
+      "expected_codes": ["internal_id"],
+      "note": "memory_id in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-trip-id-camel-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#tripId=456"},
+      "expected_codes": ["internal_id"],
+      "note": "camelCase tripId in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-uuid-digits-tail-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-123456789012"},
+      "expected_codes": ["internal_id"],
+      "note": "UUID with all-digit final segment in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-uuid-letters-tail-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-abcdefabcdef"},
+      "expected_codes": ["internal_id"],
+      "note": "UUID with all-letter final segment in URL fragment after query string"
+    },
+    {
       "id": "no_internal_ids-block-card-key",
       "check": "no_internal_ids",
       "should_block": true,
@@ -332,6 +368,14 @@
       "locale": "en",
       "draft": {"text": "Rates come from https://www.ecb.europa.eu/stats/policy_and_exchange_rates/html/index.en.html."},
       "note": "public URL with snake_case path slug"
+    },
+    {
+      "id": "no_internal_ids-allow-url-query-snake-slug",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/buy?policy_and_exchange_rates=1"},
+      "note": "URL query parameter with generic 3-part snake_case slug stays allowed"
     },
     {
       "id": "no_internal_ids-allow-handles-and-email",
@@ -608,6 +652,24 @@
       "note": "negated English evidence must not vouch for always"
     },
     {
+      "id": "no_absolutes-block-double-negation-zh",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "不能不保证。"},
+      "expected_codes": ["absolute_claim"],
+      "note": "Chinese double negation must not be exempted"
+    },
+    {
+      "id": "no_absolutes-block-not-necessarily-evidence-en",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "It is open every day.", "evidence": ["It is not necessarily open every day."]},
+      "expected_codes": ["absolute_claim"],
+      "note": "not necessarily evidence must not vouch for open every day"
+    },
+    {
       "id": "no_absolutes-allow-evidenced-24h",
       "check": "no_absolutes",
       "should_block": false,
@@ -646,6 +708,22 @@
       "locale": "en",
       "draft": {"text": "Entry is not guaranteed and it is not always open."},
       "note": "properly negated English certainty statements"
+    },
+    {
+      "id": "no_absolutes-allow-curly-apostrophe-en",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Entry isn’t guaranteed and it doesn’t always work."},
+      "note": "curly apostrophe negation matches straight apostrophe"
+    },
+    {
+      "id": "no_absolutes-allow-heard-negation-zh",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "听说不一定能买到票。"},
+      "note": "negation after 说 is still negated"
     },
 
     {
