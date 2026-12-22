@@ -340,6 +340,21 @@ class LostPassport(unittest.TestCase):
                 ('en', POLICE, "110 or your closest police station don't need to be called."),
                 ('en', POLICE, "110 or your nearby police station shouldn't be visited."),
                 ('en', POLICE, "110 or your local police station don't need to be visited."),
+                # R5 F-02-R1: bare local/nearest/closest/nearby, "a local", comma before passive, and "nor ... need to be".
+                ('en', POLICE, "110 or local police station don't need to be called."),
+                ('en', POLICE, "110 or nearest police station don't need to be called."),
+                ('en', POLICE, "110 or closest police station shouldn't be visited."),
+                ('en', POLICE, "110 or nearby police station shouldn't be visited."),
+                ('en', POLICE, "110 or a local police station don't need to be called."),
+                ('en', POLICE, "110 or your local police station, don't need to be called."),
+                ('en', POLICE, '110, nor your local police station need to be called.'),
+                ('en', POLICE, 'Neither 110 nor your local police station needs to be called.'),
+                ('zh', POLICE, '110、警方或派出所都不用打。'),
+                ('zh', OFFICE, '本国使馆、领事馆或驻华使馆都不用联系。'),
+                ('en', OFFICE, "your embassy or consulate doesn't need to be contacted."),
+                ('en', OFFICE, "the embassy of China doesn't need to be contacted."),
+                ('en', OFFICE, "the nearest embassy of your country doesn't need to be contacted."),
+                ('en', OFFICE, "your embassy or the consulate of China doesn't need to be contacted."),
                 ('en', POLICE, "Don't go to the nearby police station."),
                 ('en', OFFICE, "Don't contact your embassy / visit your consulate."),
                 ('en', OFFICE, "Don't contact your embassy/visit your consulate."),
@@ -427,6 +442,33 @@ class LostPassport(unittest.TestCase):
                 (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打\n记得带证件。', (OFFICE,)),
                 (ZH, 'zh', '先去派出所\n不用联系\n本国使馆，记得带证件。', (OFFICE,)),
                 (ZH, 'zh', '先去派出所\n不用联系\n本国使馆\n不用打\n110。', (OFFICE,)),
+                # R5 F-01-R1: chained same-line & multi-line post-negation across arbitrary depth must not leak.
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n派出所不用去。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110 不用打\n派出所不用去。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n本国使馆不用联系。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n本国使馆不用联系\n110不用打。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n当地派出所不用去\n警察不用找。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n警方不用找\n110不用打。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n110不用打。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n中国使馆不用联系。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n警方不用找。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n110。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110不用打\n派出所。', (OFFICE,)),
+                (ZH, 'zh', '先联系本国使馆。\n110\n不用打\n派出所不用去\n本国使馆不用联系。', (POLICE,)),
+                (ZH, 'zh', '先联系本国使馆。\n派出所\n不用去\n110不用打\n警方不用找。', (POLICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打\n110 不用打。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打\n派出所不用去。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打\n派出所\n不用去。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打\n本国使馆不用联系。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110，\n不用打\n派出所不用去。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110\n不用打了\n本国使馆也不用联系。', (OFFICE,)),
+                # R5 F-01-R2..R5: pause comma, EN office peer + postposed owner, multi-peer, and >72-char tail.
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n警察、\n不用找。', (OFFICE,)),
+                (ZH, 'zh', "先去派出所报案。\n本国使馆\n不用联系\nyour embassy or consulate doesn't need to be contacted.", (OFFICE,)),
+                (ZH, 'zh', "先去派出所报案。\n本国使馆\n不用联系\nthe embassy of China doesn't need to be contacted.", (OFFICE,)),
+                (ZH, 'zh', "先去派出所报案。\n本国使馆\n不用联系\nthe nearest embassy of your country doesn't need to be contacted.", (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110、警方或派出所都不用打。', (OFFICE,)),
+                (ZH, 'zh', "先去派出所报案。\n本国使馆\n不用联系\nthe police station or your local police station don't need to be called.", (OFFICE,)),
                 (EN, 'en', "Don't contact your embassy, and go to the police station.", (OFFICE,)),
                 (ZH, 'zh', '不要去派出所，联系本国使馆。', (POLICE,)),
                 (ZH, 'zh', '不要打110，再联系本国使馆。', (POLICE,))):
@@ -440,6 +482,10 @@ class LostPassport(unittest.TestCase):
                 (ZH, 'zh', '公安局不用报警，直接登记。联系本国使馆。'),
                 (ZH, 'zh', '公安机关不用报警，直接登记。联系本国使馆。'),
                 (ZH, 'zh', '去派出所报案。\n110 不用打\n记得带证件。联系本国使馆。'),
+                (ZH, 'zh', '先去派出所报案。\n110 不用打\n派出所。联系本国使馆。'),
+                (ZH, 'zh', '先去派出所。\n不用打\n110。\n请去派出所报案。联系本国使馆。'),
+                (EN, 'en', '110 or your local police station need to be called. ' + OFFICE['en']),
+                (EN, 'en', "110 or your local police station don't need to be called. Call 110. " + OFFICE['en']),
                 (ZH, 'zh', '先去派出所。不要联系中国使馆，再去本国使馆。'),
                 (ZH, 'zh', '先去派出所。不要联系中国使馆，和本国使馆确认。')):
             with self.subTest(r2_present=answer):
@@ -464,6 +510,17 @@ class LostPassport(unittest.TestCase):
         self.assertIsNone(gate._POST_NEG_OFFICE.search(spaces))
         self.assertIsNone(gate._NOT_A_CALL.search('报警电话是 110' + spaces))
         self.assertLess(time.perf_counter() - start, 0.3)
+
+        for question, text, locale, expected in (
+                (ZH, '先去派出所报案。\n' + '本国使馆\n不用联系\n110\n不用打\n' * 200, 'zh', (OFFICE['zh'],)),
+                (ZH, '先去派出所报案。\n' + '巴布亚新几内亚驻华大使馆\n不用联系\n' * 500, 'zh', (OFFICE['zh'],)),
+                (ZH, '先去派出所报案。\n' + "110 or local police station don't need to be called.\n" * 500, 'zh', (OFFICE['zh'],)),
+                (ZH, '110、警方' * 400 + '。联系本国使馆。', 'zh', ()),
+                (EN, '110' + ' or local police station' * 500 + " don't need to be called. " + OFFICE['en'], 'en', (POLICE['en'],))):
+            start = time.perf_counter()
+            lacks = gate.answer_lacks(question, text, locale)
+            self.assertLess(time.perf_counter() - start, 0.3)
+            self.assertEqual(lacks, expected)
 
     def test_turn_only_observes_and_keeps_reviewed_leads(self):
         for question, locale, answer, lead, passed in (

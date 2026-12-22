@@ -1633,59 +1633,63 @@ _STEP_NEGATED_OFFICE = _r(
 # Post-negation only negates an object-fronted clause when the closing verb is followed by a boundary (no new object).
 # Hard line breaks are preserved on a parallel copy so newline-delimited lists keep their boundary.
 _ZH_POST_BOUND = r'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;\n]|但|不过|可是|而是)'
+_ZH_POST_WRAP_BOUND = r'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;]|但|不过|可是|而是|\n)'
 _ZH_POST_NEG_PREFIX = r'(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:再)?'
 _ZH_POST_POLICE_VERBS = r'(?:前往|联系|报案|拨?打|去|到|找|拨|管|通知)'
 _ZH_POST_OFFICE_VERBS = r'(?:前往|联系|拨?打|去|到|找|拨|管|通知)'
 _ZH_POST_CONJ = r'\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+'
-_ZH_POST_POLICE_TARGET = (
-    rf'(?:{_ZH_NEG_PLACE})?(?:110(?!\d|(?:\.\d+)?\s*+(?:元|块|人民币|yuan|rmb|cny))|警方|公安(?:局|机关)?+|派出所|警察)'
-)
+_ZH_POST_110 = r'110(?!\d|(?:\.\d+)?\s*+(?:元|块|人民币|yuan|rmb|cny))'
+_ZH_POST_POLICE_TARGET = rf'(?:{_ZH_NEG_PLACE})?(?:{_ZH_POST_110}|警方|公安(?:局|机关)?+|派出所|警察)'
 _ZH_POST_OFFICE_TARGET = rf'{_ZH_OFFICE_MOD}{_ZH_OFFICE}'
-_ZH_POST_POLICE_PEER = rf'\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?(?:110|警方|公安(?:局|机关)?|派出所|警察)'
-_ZH_POST_OFFICE_PEER = rf'{_ZH_POST_CONJ}{_ZH_POST_OFFICE_TARGET}'
-_ZH_POST_SEP = r'[ \t,]*+(?:\n[ \t]*+)?'
-_EN_POST_POLICE_PEER = (
-    r'(?:\s*+(?:,\s*+)?(?:or|nor)\s++|\s++and\s++)'
-    rf'(?:(?:the|your)\s++(?:{_EN_LOCAL}\s++)?)?(?:110|police(?:\s++station)?)'
-)
+_ZH_POST_POLICE_PEER = re.compile(rf'{_ZH_POST_CONJ}{_ZH_POST_POLICE_TARGET}', _I)
+_ZH_POST_OFFICE_PEER = re.compile(rf'{_ZH_POST_CONJ}{_ZH_POST_OFFICE_TARGET}', _I)
+_ZH_POST_SAME_SEP = r'[ \t,、]*+'
+_ZH_POST_WRAP_SEP = r'[ \t,、]*+\n[ \t]*+'
+_EN_POST_MOD = rf'(?:{_EN_MOD_BODY}|an?(?:\s++{_EN_LOCAL})?)'
+_EN_POST_OFFICE_SUFFIX = r'(?:\s++of\s++(?:china|your(?:\s++(?:home|own))?\s++country))?'
+_EN_POST_POLICE_TARGET = rf'(?:{_EN_POST_MOD}\s++)?(?:{_ZH_POST_110}\b|police(?:\s++station)?+\b)'
+_EN_POST_OFFICE_TARGET = rf'(?:{_EN_POST_MOD}\s++)?(?:{_EN_CHINA}\s++)?{_EN_OFFICE}{_EN_POST_OFFICE_SUFFIX}\b'
+_EN_POST_POLICE_PEER = re.compile(rf'(?:\s*+(?:,\s*+)?(?P<conj>or|nor)\s++|\s++and\s++){_EN_POST_POLICE_TARGET}', _I)
+_EN_POST_OFFICE_PEER = re.compile(rf'(?:\s*+(?:,\s*+)?(?P<conj>or|nor)\s++|\s++and\s++){_EN_POST_OFFICE_TARGET}', _I)
 _EN_POST_PASSIVE = r"(?:doesn't|does not|don't|do not|shouldn't|should not|needn't|need not)\s++(?:(?:need|have)\s++to\s++)?be\s++"
-_EN_POST_POLICE_NEG = rf"(?:{_EN_POST_POLICE_PEER})?\s++{_EN_POST_PASSIVE}(?:called|dialed|dialled|contacted|visited|notified)\b"
-_EN_POST_OFFICE_NEG = rf"\s++{_EN_POST_PASSIVE}(?:contacted|visited|called|notified)\b"
-_ZH_POST_TARGET_BARE = (
-    rf'(?:{_ZH_POST_POLICE_TARGET}|{_ZH_POST_OFFICE_TARGET}'
-    rf'|\b(?:{_EN_MOD_BODY}\s++)?(?:police(?:\s++station)?+|{_EN_OFFICE})\b)'
-)
-_ZH_POST_END_SAFE = rf'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;]|但|不过|可是|而是|\n(?!{_ZH_POST_TARGET_BARE}))'
-_ZH_POST_TARGET_START = (
-    rf'(?:{_ZH_POST_POLICE_TARGET}'
-    rf'(?!(?:{_ZH_POST_POLICE_PEER})?{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_END_SAFE}|{_EN_POST_POLICE_NEG})'
-    rf'|{_ZH_POST_OFFICE_TARGET}'
-    rf'(?!(?:{_ZH_POST_OFFICE_PEER})?{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_END_SAFE})'
-    rf'|\b(?:{_EN_MOD_BODY}\s++)?police(?:\s++station)?+\b'
-    rf'(?!{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_END_SAFE}|{_EN_POST_POLICE_NEG})'
-    rf'|\b(?:{_EN_MOD_BODY}\s++)?{_EN_OFFICE}\b'
-    rf'(?!{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_END_SAFE}|{_EN_POST_OFFICE_NEG}))'
-)
-# When a negation starts on a new line, a trailing newline followed by another target belongs to that next object
-# ("先去派出所\n不用联系\n本国使馆。"), whereas a non-target continuation keeps the post-negation ("本国使馆\n不用联系\n记得带证件。").
-_ZH_POST_BOUND_NL = rf'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;]|但|不过|可是|而是|\n(?!{_ZH_POST_TARGET_START}))'
+_EN_POST_NOR_BODY = r'(?:need(?:s)?|have|has)\s++to\s++be\s++'
+_EN_POST_POLICE_VERBS = r'(?:called|dialed|dialled|contacted|visited|notified)\b'
+_EN_POST_OFFICE_VERBS = r'(?:contacted|visited|called|notified)\b'
+_EN_POST_POLICE_NEG = re.compile(rf'(?:[ \t]*+,)?\s++{_EN_POST_PASSIVE}{_EN_POST_POLICE_VERBS}', _I)
+_EN_POST_POLICE_NOR_NEG = re.compile(rf'(?:[ \t]*+,)?\s++{_EN_POST_NOR_BODY}{_EN_POST_POLICE_VERBS}', _I)
+_EN_POST_OFFICE_NEG = re.compile(rf'(?:[ \t]*+,)?\s++{_EN_POST_PASSIVE}{_EN_POST_OFFICE_VERBS}', _I)
+_EN_POST_OFFICE_NOR_NEG = re.compile(rf'(?:[ \t]*+,)?\s++{_EN_POST_NOR_BODY}{_EN_POST_OFFICE_VERBS}', _I)
+_EN_POST_POLICE_SUFFIX = re.compile(r'\s++station\b', _I)
+_EN_POST_OFFICE_TAIL = re.compile(r'\s++of\s++(?:china|your(?:\s++(?:home|own))?\s++country)\b', _I)
+_EN_LEFT_NOR_POLICE = re.compile(rf'(?:\bnor\b|\bneither\b)\s++(?:{_EN_POST_MOD}\s++)?+$', _I)
+_EN_LEFT_NOR_OFFICE = re.compile(rf'(?:\bnor\b|\bneither\b)\s++(?:{_EN_POST_MOD}\s++)?(?:{_EN_CHINA}\s++)?+$', _I)
+_EN_NOR_IN_MATCH = re.compile(r'\bnor\b', _I)
+_POST_TARGET_START = re.compile(
+    rf'(?:(?P<police_zh>{_ZH_POST_POLICE_TARGET})'
+    rf'|(?P<office_zh>{_ZH_POST_OFFICE_TARGET})'
+    rf'|(?P<police_en>\b{_EN_POST_POLICE_TARGET})'
+    rf'|(?P<office_en>\b{_EN_POST_OFFICE_TARGET}))',
+    _I)
 _ZH_LEFT_POLICE_PEER = re.compile(
     rf'(?:(?<!\d)110(?!\d)|警方|公安(?:局|机关)?|派出所|警察)\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?\s*+$',
     _I)
-_ZH_POST_STATION_ALARM = _r(
-    rf'(?<!\s)[ \t]*+{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND}',
-    rf'(?<!\s)\n{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND_NL}')
 _ZH_STATIONS = frozenset(('派出所', '公安局', '公安机关'))
+_ZH_POST_SAME_POLICE = re.compile(
+    rf'{_ZH_POST_SAME_SEP}{_ZH_POST_NEG_PREFIX}({_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_BOUND}', _I)
+_ZH_POST_WRAP_POLICE = re.compile(
+    rf'{_ZH_POST_WRAP_SEP}{_ZH_POST_NEG_PREFIX}({_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_WRAP_BOUND}', _I)
+_ZH_POST_SAME_OFFICE = re.compile(
+    rf'{_ZH_POST_SAME_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND}', _I)
+_ZH_POST_WRAP_OFFICE = re.compile(
+    rf'{_ZH_POST_WRAP_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_WRAP_BOUND}', _I)
 _POST_NEG_POLICE = _r(
-    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?[ \t]*+{_ZH_POST_NEG_PREFIX}{_ZH_POST_POLICE_VERBS}{_ZH_POST_BOUND}',
-    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?\n{_ZH_POST_NEG_PREFIX}{_ZH_POST_POLICE_VERBS}{_ZH_POST_BOUND_NL}',
-    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?[ \t]*+{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND}',
-    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?\n{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND_NL}',
-    rf"(?<!\s)(?:\s++station)?{_EN_POST_POLICE_NEG}")
+    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER.pattern})*+{_ZH_POST_SAME_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_BOUND}',
+    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER.pattern})*+{_ZH_POST_WRAP_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_WRAP_BOUND}',
+    rf'(?<!\s)(?:\s++station\b)?(?:(?:\s*+(?:,\s*+)?(?:or|nor)\s++|\s++and\s++){_EN_POST_POLICE_TARGET})*+{_EN_POST_POLICE_NEG.pattern}')
 _POST_NEG_OFFICE = _r(
-    rf'(?<!\s)[ \t]*+{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND}',
-    rf'(?<!\s)\n{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND_NL}',
-    rf"(?<!\s){_EN_POST_OFFICE_NEG}")
+    rf'(?<!\s)(?:{_ZH_POST_OFFICE_PEER.pattern})*+{_ZH_POST_SAME_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND}',
+    rf'(?<!\s)(?:{_ZH_POST_OFFICE_PEER.pattern})*+{_ZH_POST_WRAP_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_WRAP_BOUND}',
+    rf'(?<!\s)(?:{_EN_POST_OFFICE_TAIL.pattern})?(?:(?:\s*+(?:,\s*+)?(?:or|nor)\s++|\s++and\s++){_EN_POST_OFFICE_TARGET})*+{_EN_POST_OFFICE_NEG.pattern}')
 # A reported quote alone is not a new instruction. Quotes around a number or office name still
 # belong to the surrounding action ("请拨打「110」", "不需要联系「本国大使馆」").
 _REPORTED_STEP = _r(
@@ -1726,16 +1730,149 @@ def _strip_spans(pattern, plain, lines):
     return ''.join(plain_parts), ''.join(line_parts)
 
 
-def _is_police_post_negated(match, answer, post_text):
-    if not _POST_NEG_POLICE.match(post_text, match.end(), match.end() + 72):
+_POST_NONE = 0
+_POST_NEG = 1
+_POST_STATION_ALARM = 2
+_POST_EN_NOR_PASSIVE = 3
+_POST_RULES = {
+    'police': (
+        _EN_POST_POLICE_SUFFIX,
+        _ZH_POST_POLICE_PEER,
+        _EN_POST_POLICE_PEER,
+        _EN_POST_POLICE_NEG,
+        _EN_POST_POLICE_NOR_NEG,
+        _ZH_POST_SAME_POLICE,
+        _ZH_POST_WRAP_POLICE,
+    ),
+    'office': (
+        _EN_POST_OFFICE_TAIL,
+        _ZH_POST_OFFICE_PEER,
+        _EN_POST_OFFICE_PEER,
+        _EN_POST_OFFICE_NEG,
+        _EN_POST_OFFICE_NOR_NEG,
+        _ZH_POST_SAME_OFFICE,
+        _ZH_POST_WRAP_OFFICE,
+    ),
+}
+
+
+def _post_negation_state(start_pos, start_domain, post_text, memo):
+    """Iteratively resolve same-line, peer-coordinated, and newline-chained post-negation in O(N) time."""
+    trail = []
+    pos, domain = start_pos, start_domain
+    tail_state = _POST_NONE
+    while True:
+        key = (pos, domain)
+        if key in memo:
+            tail_state = memo[key]
+            break
+        suffix_pat, zh_peer_pat, en_peer_pat, en_neg_pat, en_nor_pat, zh_same_pat, zh_wrap_pat = _POST_RULES[domain]
+        scan_pos = pos
+        if m := suffix_pat.match(post_text, scan_pos):
+            scan_pos = m.end()
+            if (scan_pos, domain) in memo:
+                tail_state = memo[(scan_pos, domain)]
+                trail.append((key, [], tail_state))
+                break
+        peer_ends = []
+        saw_nor = False
+        memo_hit = False
+        while True:
+            if peer_ends and (scan_pos, domain) in memo:
+                cached = memo[(scan_pos, domain)]
+                if cached == _POST_STATION_ALARM:
+                    step_state = _POST_NEG
+                elif cached == _POST_EN_NOR_PASSIVE:
+                    step_state = _POST_NEG if saw_nor else _POST_EN_NOR_PASSIVE
+                else:
+                    step_state = cached
+                tail_state = step_state
+                trail.append((key, peer_ends, step_state))
+                memo_hit = True
+                break
+            if m := zh_peer_pat.match(post_text, scan_pos):
+                scan_pos = m.end()
+                peer_ends.append(scan_pos)
+            elif m := en_peer_pat.match(post_text, scan_pos):
+                if m.group('conj') == 'nor':
+                    saw_nor = True
+                scan_pos = m.end()
+                peer_ends.append(scan_pos)
+            else:
+                break
+        if memo_hit:
+            break
+        if en_neg_pat.match(post_text, scan_pos):
+            tail_state = _POST_NEG
+            trail.append((key, peer_ends, _POST_NEG))
+            break
+        if en_nor_pat.match(post_text, scan_pos):
+            step_state = _POST_NEG if saw_nor else _POST_EN_NOR_PASSIVE
+            tail_state = step_state
+            trail.append((key, peer_ends, step_state))
+            break
+        if m := zh_same_pat.match(post_text, scan_pos):
+            is_alarm = domain == 'police' and not peer_ends and m.group(1) == '报警'
+            step_state = _POST_STATION_ALARM if is_alarm else _POST_NEG
+            tail_state = step_state
+            trail.append((key, peer_ends, step_state))
+            break
+        if m := zh_wrap_pat.match(post_text, scan_pos):
+            is_alarm = domain == 'police' and not peer_ends and m.group(1) == '报警'
+            if is_alarm:
+                tail_state = _POST_STATION_ALARM
+                trail.append((key, peer_ends, _POST_STATION_ALARM))
+                break
+            if not m.group(0).endswith('\n'):
+                tail_state = _POST_NEG
+                trail.append((key, peer_ends, _POST_NEG))
+                break
+            next_pos = m.end()
+            while next_pos < len(post_text) and post_text[next_pos] in ' \t\n':
+                next_pos += 1
+            if next_pos >= len(post_text) or not (target := _POST_TARGET_START.match(post_text, next_pos)):
+                tail_state = _POST_NEG
+                trail.append((key, peer_ends, _POST_NEG))
+                break
+            trail.append((key, peer_ends, None))
+            pos = target.end()
+            domain = 'police' if (target.lastgroup or '').startswith('police') else 'office'
+            continue
+        tail_state = _POST_NONE
+        trail.append((key, peer_ends, _POST_NONE))
+        break
+    chain_state = _POST_NEG if tail_state == _POST_NEG else _POST_NONE
+    for idx, (key, peer_ends, explicit_state) in enumerate(trail):
+        is_last = idx == len(trail) - 1
+        final_state = explicit_state if (is_last and explicit_state is not None) else chain_state
+        memo[key] = final_state
+        if len(peer_ends) > 1:
+            peer_state = _POST_NEG if final_state == _POST_STATION_ALARM else final_state
+            for p_end in peer_ends[:-1]:
+                memo[(p_end, key[1])] = peer_state
+    return memo[(start_pos, start_domain)]
+
+
+def _is_post_negated(domain, match, answer, post_text, memo=None):
+    if memo is None:
+        memo = {}
+    state = _post_negation_state(match.end(), domain, post_text, memo)
+    if state == _POST_NONE:
         return False
     # "去派出所不用报警，直接登记" negates calling 110, not going to the station; only exempt a bare station
     # with no police peer on either side.
-    if (match.group(0) in _ZH_STATIONS
-            and _ZH_POST_STATION_ALARM.match(post_text, match.end(), match.end() + 72)
-            and not _ZH_LEFT_POLICE_PEER.search(answer, max(0, match.start() - 32), match.start())):
-        return False
+    if state == _POST_STATION_ALARM:
+        return (match.group(0) not in _ZH_STATIONS
+                or bool(_ZH_LEFT_POLICE_PEER.search(answer, max(0, match.start() - 32), match.start())))
+    if state == _POST_EN_NOR_PASSIVE:
+        left_nor = _EN_LEFT_NOR_POLICE if domain == 'police' else _EN_LEFT_NOR_OFFICE
+        return bool(_EN_NOR_IN_MATCH.search(match.group(0))
+                    or left_nor.search(answer, max(0, match.start() - 64), match.start()))
     return True
+
+
+def _is_police_post_negated(match, answer, post_text, memo=None):
+    return _is_post_negated('police', match, answer, post_text, memo)
 
 
 def _affirmed_mentions(pattern, answer, *, pre_negated, post_negated=None, post_text=None):
@@ -1746,7 +1883,7 @@ def _affirmed_mentions(pattern, answer, *, pre_negated, post_negated=None, post_
             if callable(post_negated):
                 if post_negated(match, answer, target):
                     continue
-            elif post_negated.match(target, match.end(), match.end() + 72):
+            elif post_negated.match(target, match.end()):
                 continue
         if pre_negated.search(answer, max(0, match.start() - 64), match.start()):
             continue
@@ -1764,15 +1901,19 @@ def answer_lacks(question, answer, locale):
     plain = lines.replace('\n', ' ')
     locale = 'zh' if locale == 'zh' else 'en'
     missing = []
+    police_memo = {}
     if not any(_affirmed_mentions(_REPORT_MENTION, _blank(_NOT_A_CALL, plain),
-                                  pre_negated=_STEP_NEGATED_POLICE, post_negated=_is_police_post_negated,
+                                  pre_negated=_STEP_NEGATED_POLICE,
+                                  post_negated=lambda m, a, t: _is_police_post_negated(m, a, t, police_memo),
                                   post_text=lines)):
         missing.append(_POLICE_STEP[1][locale])
     offices, offices_lines = _strip_spans(_OFFICE_LOCATION, plain, lines)
     eligible = _blank(_CHINESE_MISSION, offices)
+    office_memo = {}
     if not any(_OFFICE_STEP[0].search(eligible, m.start(), m.end())
                for m in _affirmed_mentions(_OFFICE_MENTION, offices,
-                                            pre_negated=_STEP_NEGATED_OFFICE, post_negated=_POST_NEG_OFFICE,
+                                            pre_negated=_STEP_NEGATED_OFFICE,
+                                            post_negated=lambda m, a, t: _is_post_negated('office', m, a, t, office_memo),
                                             post_text=offices_lines)):
         missing.append(_OFFICE_STEP[1][locale])
     return tuple(missing)
