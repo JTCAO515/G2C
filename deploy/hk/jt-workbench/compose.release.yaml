@@ -1,0 +1,10 @@
+# Only the staff app. Provision the dedicated directory separately, never create it implicitly.
+services:
+  app:
+    volumes:
+      - type: bind
+        source: /srv/g2c-beta/jt-workbench/release
+        target: /run/jt-release
+        read_only: true
+        bind:
+          create_host_path: false

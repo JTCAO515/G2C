@@ -109,10 +109,12 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
     ''', login=True, status=401 if failed else 200)
 
 
-def home_page(session: Session, *, content_desk=False, review_desk=False) -> HTMLResponse:
+def home_page(session: Session, *, content_desk=False, review_desk=False, hk_release=False) -> HTMLResponse:
     links = ""
     if session.role == Role.ADMIN:
         items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据")]
+        if hk_release:
+            items.append(("/admin/hk-release", "香港 Beta 申请与回执", "内部 103 · 展示开关与北京内容"))
         if content_desk:
             items.append(("/admin/content", "内容发布", "预览地铁、酒店与推荐排序的版本差异"))
         if review_desk:
@@ -230,7 +232,13 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
         target = escape(event.staff_target) if event.staff_target is not None else '—'
         action = ACTION_LABELS[event.action]
         detail = event.case_detail
-        if detail is not None:
+        if detail and detail.step_id and detail.step_id.startswith("hk103:"):
+            label = "提交申请" if detail.action == "advance" else "申请预览"
+            if detail.step_id == "hk103:snapshot":
+                label = "回执检查点"
+            action = (f'香港 Beta {label} · 快照 {detail.revision}<br><code>{escape(detail.step_id)}</code>'
+                      f'<br><code>{escape(detail.reason or "")}</code>')
+        elif detail is not None:
             step = f' · <code>{escape(detail.step_id)}</code>' if detail.step_id else ''
             revision = f' · 版本 {detail.revision}' if detail.revision is not None else ''
             reason = f'<br>{CASE_DENIAL_LABELS.get(detail.reason, "操作被拒绝。")}' if detail.reason else ''
