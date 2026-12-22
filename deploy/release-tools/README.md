@@ -209,6 +209,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 2. `install-reviewed-abi-*.py`：模板。填入新旧策略的哈希、现役源和现役镜像，审查后在发布锁下装到香港，然后读回核对哈希。
 3. 把 `s54-release-verify.py` 里的策略文件名和哈希改指新策略，随 PR 送审。
 
+S27（12-22 候选）从 S26（`827ec5dd`）的 `d87b4dd6` 换至 `policy-827ec5dd-380bb37c-20261222.json`（`d7b316f4`）。仅 `backend/migrations/manifest.json` 变化（新增 `0077_i18n_7lang`）。发布前用最终源重算四项并核对两组摘要。审查后用 `install-reviewed-abi-20261222-step27.py` 在锁下安装，原策略备份在 `probes/b-smoke-20261118-80/prior-app-release-policy-20261222-step27.json`。安装步骤不切换服务。
+
 S26（12-21 候选）从 S25.1 的 f62fcb47 换至 `policy-88ee21d4-80892308-20261221.json`（d87b4dd6）。仅 `backend/migrations/manifest.json` 变化（0073–0076）。发布前用最终源重算四项并核对两组摘要。审查后用 `install-reviewed-abi-20261221-step26.py` 在锁下安装，原策略备份在 `probes/b-smoke-20261118-80/prior-app-release-policy-20261221-step26.json`。安装步骤不切换服务。
 
 本轮仅从 72 升到 76。先验证备份与恢复、清理单排空、恢复工具钉值、双端环境和热开关文件，绑定已审源、CI、镜像和执行窗口。不得跨版本续跑旧单。通知停服后按 step76 执行，读回 44 项和双进程健康。回退先运行 `--check-rollback 76`，六项中任一不通过时停止回退，保留数据并向前修复。
