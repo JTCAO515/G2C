@@ -235,7 +235,16 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_HARNESS_ALLERGY_OFFER',
     # W2-1: classify response posture (plan/decide/do/explain/troubleshoot) into section 7 task_text only
     # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
-    'CJ_LIO_HARNESS_DECISION'})
+    'CJ_LIO_HARNESS_DECISION',
+    # #1702: 7-locale i18n rollout switches (cj_api.i18n_locales; CJ_I18N_7LANG 'off'/'on' and
+    # CJ_I18N_ENABLED_LOCALES subset of zh,en,fr,ja,ru,es,ko read by api and worker; CJ_I18N_PIVOT_SAFETY
+    # 'off'/'observe'/'on' read by worker). Registered only: absent stays off (('zh', 'en') / 'off').
+    'CJ_I18N_7LANG',
+    'CJ_I18N_ENABLED_LOCALES',
+    'CJ_I18N_PIVOT_SAFETY',
+    # #2668 R-1d: MEMORY-RUN-CONSUME@3 prose rendering switch (cj_api.lio_memory_prose; worker reads it;
+    # only 'off'/'on', anything else fails closed to off). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_PROSE'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
