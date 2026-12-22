@@ -33,14 +33,31 @@ struct LioAttractionBookingView: View {
             .foregroundStyle(LioTheme.ink)
             .lioPageCanvas() // G1 (#2681): the Tools canvas, like the hub it opens from.
             .tint(LioTheme.vermilion)
-            .navigationTitle(language.text("Sight Bookings", "景点预约"))
+            .navigationTitle(LioTripLocaleCopy.pick(
+                language,
+                en: "Sight Bookings",
+                zh: "景点预约",
+                fr: "Réservations de visites",
+                ja: "観光スポット予約",
+                ru: "Бронирование билетов",
+                es: "Reservas de visitas",
+                ko: "명소 예약"
+            ))
             .navigationBarTitleDisplayMode(.inline)
     }
 
     var content: some View {
             VStack(alignment: .leading, spacing: 20) {
-                Text(language.text("Many museums and landmarks in China need a real-name booking days ahead. Here is when tickets open, and Lio can remind you.",
-                                   "国内不少博物馆和景点需要提前几天实名预约。这里列出什么时候放票，Lio 可以提醒你。"))
+                Text(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Many museums and landmarks in China need a real-name booking days ahead. Here is when tickets open, and Lio can remind you.",
+                    zh: "国内不少博物馆和景点需要提前几天实名预约。这里列出什么时候放票，Lio 可以提醒你。",
+                    fr: "De nombreux musées et sites en Chine demandent une réservation nominative plusieurs jours à l’avance. Voici les ouvertures de billets, et Lio peut vous prévenir.",
+                    ja: "中国の多くの博物館や名所では数日前の実名予約が必要です。発売時期を確認でき、Lio がリマインドできます。",
+                    ru: "Многие музеи и достопримечательности Китая требуют именного бронирования за несколько дней. Здесь указано время открытия продаж, и Lio может напомнить.",
+                    es: "Muchos museos y monumentos de China requieren reserva nominativa días antes. Aquí verás cuándo abren las entradas y Lio puede avisarte.",
+                    ko: "중국의 많은 박물관과 명소는 며칠 전 실명 예약이 필요합니다. 예매 오픈 시점을 확인하고 Lio 알림을 설정할 수 있습니다."
+                ))
                     .foregroundStyle(LioTheme.inkSecondary)
                 ForEach(cities, id: \.0) { city, rules in
                     VStack(alignment: .leading, spacing: 10) {
@@ -70,11 +87,11 @@ struct LioAttractionBookingView: View {
     private func row(_ rule: LioAttractionBookingRule) -> some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                // G4 (#2681): the Chinese name on top, as on the gate and the booking page; English under it.
+                // G4 (#2681): the Chinese name on top, as on the gate and the booking page; non-Chinese under it.
                 Text(rule.nameZH).lioTypeface(.hanziStop, text: rule.nameZH)
-                    // R1 (#2782): VoiceOver reads the Chinese name in a Chinese voice on English screens too.
+                    // R1 (#2782): VoiceOver reads the Chinese name in a Chinese voice on every screen language.
                     .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
-                if language == .english {
+                if language != .chinese {
                     Text(rule.nameEN).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 }
                 LioAttractionBookingBadge(rule: rule, language: language, today: today)
@@ -169,10 +186,10 @@ struct LioAttractionBookingDetail: View {
     var content: some View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 6) {
-                    // G4 (#2681): the Chinese name on top, the English one under it.
+                    // G4 (#2681): the Chinese name on top, the non-Chinese one under it.
                     Text(rule.nameZH).lioTypeface(.hanziTitle, text: rule.nameZH).accessibilityAddTraits(.isHeader)
                         .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
-                    if language == .english { Text(rule.nameEN).foregroundStyle(LioTheme.inkSecondary) }
+                    if language != .chinese { Text(rule.nameEN).foregroundStyle(LioTheme.inkSecondary) }
                     LioAttractionBookingBadge(rule: rule, language: language, today: today)
                 }
                 if !stale { facts }
@@ -190,19 +207,76 @@ struct LioAttractionBookingDetail: View {
     private var facts: some View {
         VStack(alignment: .leading, spacing: 10) {
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 10) {
-            fact(language.text("Booking", "预约"), requirementText)
+            fact(LioTripLocaleCopy.pick(language, en: "Booking", zh: "预约", fr: "Réservation", ja: "予約", ru: "Бронирование", es: "Reserva", ko: "예약"), requirementText)
             if let days = rule.windowDays {
-                fact(language.text("Book ahead", "最多提前"), language.text("Up to \(days) days", "\(days) 天"))
+                let dayLabel = LioTripLocaleCopy.days(days, language)
+                fact(
+                    LioTripLocaleCopy.pick(language, en: "Book ahead", zh: "最多提前", fr: "À l’avance", ja: "予約開始", ru: "За сколько дней", es: "Antelación", ko: "사전 예약"),
+                    LioTripLocaleCopy.pick(
+                        language,
+                        en: "Up to \(dayLabel)",
+                        zh: "\(days) 天",
+                        fr: "Jusqu’à \(dayLabel)",
+                        ja: "最大\(dayLabel)前",
+                        ru: "Максимум за \(dayLabel)",
+                        es: "Hasta \(dayLabel)",
+                        ko: "최대 \(dayLabel) 전"
+                    )
+                )
             }
             if rule.requirement == .required || rule.requirement == .bookingOrOnSite {
-                fact(language.text("Tickets open", "放票时间"),
-                     rule.releaseTime.map { language.text("\($0.text) Beijing time", "北京时间 \($0.text)") }
-                        ?? language.text("Not published", "官方未写"))
+                fact(
+                    LioTripLocaleCopy.pick(language, en: "Tickets open", zh: "放票时间", fr: "Ouverture", ja: "発売時刻", ru: "Открытие продаж", es: "Apertura", ko: "예매 오픈"),
+                    rule.releaseTime.map { release in
+                        LioTripLocaleCopy.pick(
+                            language,
+                            en: "\(release.text) Beijing time",
+                            zh: "北京时间 \(release.text)",
+                            fr: "\(release.text) (heure de Pékin)",
+                            ja: "\(release.text)（北京時間）",
+                            ru: "\(release.text) (пекинское время)",
+                            es: "\(release.text) (hora de Pekín)",
+                            ko: "\(release.text)(베이징 시간)"
+                        )
+                    } ?? LioTripLocaleCopy.pick(
+                        language,
+                        en: "Not published",
+                        zh: "官方未写",
+                        fr: "Non publié",
+                        ja: "未公表",
+                        ru: "Не опубликовано",
+                        es: "No publicado",
+                        ko: "미공개"
+                    )
+                )
             }
-            fact(language.text("Passport", "护照"), rule.passport == .accepted
-                 ? language.text("Accepted for booking", "可用护照预约")
-                 : language.text("Not mentioned in the rules", "官方规则未提护照"))
-            if let closed = closedText { fact(language.text("Closed", "闭馆"), closed) }
+            fact(
+                LioTripLocaleCopy.pick(language, en: "Passport", zh: "护照", fr: "Passeport", ja: "パスポート", ru: "Паспорт", es: "Pasaporte", ko: "여권"),
+                rule.passport == .accepted
+                    ? LioTripLocaleCopy.pick(
+                        language,
+                        en: "Accepted for booking",
+                        zh: "可用护照预约",
+                        fr: "Accepté pour la réservation",
+                        ja: "パスポートで予約可",
+                        ru: "Принимается для бронирования",
+                        es: "Aceptado para reservar",
+                        ko: "여권으로 예약 가능"
+                    )
+                    : LioTripLocaleCopy.pick(
+                        language,
+                        en: "Not mentioned in the rules",
+                        zh: "官方规则未提护照",
+                        fr: "Non précisé dans les règles",
+                        ja: "公式規則に記載なし",
+                        ru: "Не указано в правилах",
+                        es: "No mencionado en las reglas",
+                        ko: "공식 규정에 언급 없음"
+                    )
+            )
+            if let closed = closedText {
+                fact(LioTripLocaleCopy.pick(language, en: "Closed", zh: "闭馆", fr: "Fermeture", ja: "休館日", ru: "Выходной", es: "Cerrado", ko: "휴관일"), closed)
+            }
             }
             ForEach(rule.limits(language) + rule.notes(language), id: \.self) { line in
                 Label(line, systemImage: "info.circle").font(.subheadline).fixedSize(horizontal: false, vertical: true)
@@ -215,22 +289,97 @@ struct LioAttractionBookingDetail: View {
 
     private var requirementText: String {
         switch rule.requirement {
-        case .required: language.text("Real-name booking required", "需实名预约")
-        case .bookingOrOnSite: language.text("Book ahead or buy on site", "可预约，也可现场购票")
-        case .notRequired: language.text("Not needed for regular galleries", "常设展免预约")
-        case .unknown: language.text("Not listed yet", "暂未收录")
+        case .required:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Real-name booking required",
+                zh: "需实名预约",
+                fr: "Réservation nominative requise",
+                ja: "実名予約必須",
+                ru: "Требуется именное бронирование",
+                es: "Reserva nominativa obligatoria",
+                ko: "실명 예약 필수"
+            )
+        case .bookingOrOnSite:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Book ahead or buy on site",
+                zh: "可预约，也可现场购票",
+                fr: "Réservation ou achat sur place",
+                ja: "予約または当日券購入",
+                ru: "Бронь заранее или билет на месте",
+                es: "Reserva previa o compra en el lugar",
+                ko: "사전 예약 또는 현장 구매"
+            )
+        case .notRequired:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Not needed for regular galleries",
+                zh: "常设展免预约",
+                fr: "Non requis pour les galeries permanentes",
+                ja: "常設展は予約不要",
+                ru: "Для постоянных залов не требуется",
+                es: "No necesario para salas permanentes",
+                ko: "상설 전시 예약 불필요"
+            )
+        case .unknown:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Not listed yet",
+                zh: "暂未收录",
+                fr: "Pas encore répertorié",
+                ja: "未掲載",
+                ru: "Пока нет данных",
+                es: "Aún sin listar",
+                ko: "아직 미등록"
+            )
         }
     }
 
     private var closedText: String? {
         guard let days = rule.closedWeekdays else { return nil }
-        if days.isEmpty { return language.text("Open every day", "每天开放") }
-        let names = days.sorted().map { day in
-            let en = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-            let zh = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
-            return language.text(en[(day - 1) % 7], zh[(day - 1) % 7])
-        }.joined(separator: language.text(", ", "、"))
-        return rule.openOnPublicHolidays ? names + language.text(" (open on public holidays)", "（法定节假日除外）") : names
+        if days.isEmpty {
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Open every day",
+                zh: "每天开放",
+                fr: "Ouvert tous les jours",
+                ja: "毎日開館",
+                ru: "Открыто ежедневно",
+                es: "Abierto todos los días",
+                ko: "매일 운영"
+            )
+        }
+        let namesArray: [String]
+        if language == .english {
+            namesArray = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+        } else if language == .chinese {
+            namesArray = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
+        } else {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = language.locale
+            namesArray = calendar.standaloneWeekdaySymbols
+        }
+        let selected = days.sorted().map { namesArray[($0 - 1) % 7] }
+        let names: String
+        if language == .english {
+            names = selected.joined(separator: ", ")
+        } else if language == .chinese {
+            names = selected.joined(separator: "、")
+        } else {
+            names = LioLocalizedFormat.list(selected, kind: .and, language: language)
+        }
+        let holidayNote = LioTripLocaleCopy.pick(
+            language,
+            en: " (open on public holidays)",
+            zh: "（法定节假日除外）",
+            fr: " (ouvert les jours fériés)",
+            ja: "（祝日を除く）",
+            ru: " (открыто в праздничные дни)",
+            es: " (abierto en festivos)",
+            ko: " (공휴일 제외)"
+        )
+        return rule.openOnPublicHolidays ? names + holidayNote : names
     }
 
     private func fact(_ title: String, _ value: String) -> some View {
@@ -243,15 +392,45 @@ struct LioAttractionBookingDetail: View {
 
     @ViewBuilder private var reminder: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(language.text("Release reminder", "放票提醒")).lioTypeface(.section).accessibilityAddTraits(.isHeader)
-            DatePicker(language.text("Visit day", "参观日"), selection: $visit,
-                       in: LioAttractionBookingRule.calendar.startOfDay(for: today)..., displayedComponents: .date)
+            Text(LioTripLocaleCopy.pick(
+                language,
+                en: "Release reminder",
+                zh: "放票提醒",
+                fr: "Rappel d’ouverture",
+                ja: "発売リマインダー",
+                ru: "Напоминание о старте продаж",
+                es: "Recordatorio de apertura",
+                ko: "예매 오픈 알림"
+            )).lioTypeface(.section).accessibilityAddTraits(.isHeader)
+            DatePicker(
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Visit day",
+                    zh: "参观日",
+                    fr: "Jour de visite",
+                    ja: "見学日",
+                    ru: "Дата визита",
+                    es: "Día de visita",
+                    ko: "방문일"
+                ),
+                selection: $visit,
+                in: LioAttractionBookingRule.calendar.startOfDay(for: today)...,
+                displayedComponents: .date
+            )
                 .environment(\.calendar, LioAttractionBookingRule.calendar)
-                .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_GB"))
+                .environment(\.locale, language.locale)
                 .frame(minHeight: 44)
             if rule.closedOn(visit) {
-                Label(language.text("Closed on this day. Pick another day unless it is a public holiday.",
-                                    "这一天闭馆（法定节假日除外），建议换一天。"), systemImage: "exclamationmark.triangle")
+                Label(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Closed on this day. Pick another day unless it is a public holiday.",
+                    zh: "这一天闭馆（法定节假日除外），建议换一天。",
+                    fr: "Fermé ce jour-là (sauf jour férié). Choisissez une autre date.",
+                    ja: "この日は休館日です（祝日を除く）。別日をご検討ください。",
+                    ru: "В этот день закрыто (кроме праздников). Выберите другую дату.",
+                    es: "Cerrado ese día (salvo festivo). Elige otra fecha.",
+                    ko: "이날은 휴관일입니다(공휴일 제외). 다른 날을 선택해 주세요."
+                ), systemImage: "exclamationmark.triangle")
                     .font(.subheadline)
             }
             Text(planText).font(.subheadline).fixedSize(horizontal: false, vertical: true)
@@ -259,8 +438,12 @@ struct LioAttractionBookingDetail: View {
                 Button {
                     Task { await toggle(request) }
                 } label: {
-                    Label(scheduled ? language.text("Cancel reminder", "取消提醒") : language.text("Remind me", "提醒我"),
-                          systemImage: scheduled ? "bell.slash" : "bell")
+                    Label(
+                        scheduled
+                            ? LioTripLocaleCopy.pick(language, en: "Cancel reminder", zh: "取消提醒", fr: "Annuler le rappel", ja: "リマインダーを解除", ru: "Отменить напоминание", es: "Cancelar recordatorio", ko: "알림 취소")
+                            : LioTripLocaleCopy.pick(language, en: "Remind me", zh: "提醒我", fr: "Me rappeler", ja: "リマインド", ru: "Напомнить", es: "Recordarme", ko: "알림 받기"),
+                        systemImage: scheduled ? "bell.slash" : "bell"
+                    )
                         .foregroundStyle(LioTheme.onVermilion)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -269,8 +452,16 @@ struct LioAttractionBookingDetail: View {
                 .accessibilityIdentifier("lio.booking.remind")
             }
             if let notice { Text(notice).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
-            Text(language.text("Reminders stay on this iPhone as local notifications; nothing is uploaded.",
-                               "提醒只在本机用系统通知，不上传任何数据。"))
+            Text(LioTripLocaleCopy.pick(
+                language,
+                en: "Reminders stay on this iPhone as local notifications; nothing is uploaded.",
+                zh: "提醒只在本机用系统通知，不上传任何数据。",
+                fr: "Les rappels restent sur cet iPhone sous forme de notifications locales ; rien n’est envoyé.",
+                ja: "リマインダーはこの iPhone のローカル通知として保存され、送信されません。",
+                ru: "Напоминания хранятся только на этом iPhone как локальные уведомления и никуда не отправляются.",
+                es: "Los recordatorios permanecen en este iPhone como notificaciones locales; no se sube ningún dato.",
+                ko: "알림은 이 iPhone의 로컬 알림으로만 저장되며 외부로 전송되지 않습니다."
+            ))
                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -280,32 +471,111 @@ struct LioAttractionBookingDetail: View {
     }
 
     private var planText: String {
-        let format = Date.FormatStyle(date: .abbreviated, time: .shortened)
-            .locale(Locale(identifier: language == .chinese ? "zh_CN" : "en_GB"))
-        var style = format
-        style.timeZone = LioAttractionBookingRule.calendar.timeZone
-        var dayStyle = Date.FormatStyle(date: .abbreviated, time: .omitted)
-            .locale(Locale(identifier: language == .chinese ? "zh_CN" : "en_GB"))
-        dayStyle.timeZone = LioAttractionBookingRule.calendar.timeZone
+        let timeZone = LioAttractionBookingRule.calendar.timeZone
         switch LioAttractionReminder.plan(for: rule, visit: visit, now: today) {
         case .exact(let opens, let fire):
-            return language.text("Tickets open \(opens.formatted(style)) Beijing time. Lio reminds you at \(fire.formatted(style)).",
-                                 "北京时间 \(opens.formatted(style)) 放票，Lio 会在 \(fire.formatted(style)) 提醒你。")
+            let opensText = LioTripLocaleCopy.abbreviatedDateTime(opens, language: language, timeZone: timeZone)
+            let fireText = LioTripLocaleCopy.abbreviatedDateTime(fire, language: language, timeZone: timeZone)
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Tickets open \(opensText) Beijing time. Lio reminds you at \(fireText).",
+                zh: "北京时间 \(opensText) 放票，Lio 会在 \(fireText) 提醒你。",
+                fr: "Ouverture des billets le \(opensText) (heure de Pékin). Lio vous rappelle à \(fireText).",
+                ja: "北京時間 \(opensText) に発売開始。Lio が \(fireText) にお知らせします。",
+                ru: "Продажи откроются \(opensText) (пекинское время). Lio напомнит в \(fireText).",
+                es: "Las entradas abren el \(opensText) (hora de Pekín). Lio te avisará el \(fireText).",
+                ko: "베이징 시간 \(opensText)에 예매가 열리며 \(fireText)에 알려 드립니다."
+            )
         case .firstDay(let day, _):
-            return language.text("Booking opens on \(day.formatted(dayStyle)); the release time is not published, so Lio reminds you that morning.",
-                                 "\(day.formatted(dayStyle)) 起可预约，官方未写放票时间，Lio 当天上午提醒你。")
+            let dayText = LioTripLocaleCopy.abbreviatedDate(day, language: language, timeZone: timeZone)
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Booking opens on \(dayText); the release time is not published, so Lio reminds you that morning.",
+                zh: "\(dayText) 起可预约，官方未写放票时间，Lio 当天上午提醒你。",
+                fr: "Réservation ouverte le \(dayText) ; heure non publiée, Lio vous rappellera le matin même.",
+                ja: "\(dayText)から予約可。発売時刻は未公表のため、当日午前にお知らせします。",
+                ru: "Бронирование откроется \(dayText); время старта не опубликовано, поэтому Lio напомнит утром того дня.",
+                es: "Reservas desde el \(dayText); la hora no se ha publicado, así que Lio te avisará esa mañana.",
+                ko: "\(dayText)부터 예약 가능하며 오픈 시각이 미공개이므로 당일 오전에 알려 드립니다."
+            )
         case .opensSoon(let opens):
-            return language.text("Tickets open at \(opens.formatted(style)) Beijing time, in a few minutes.",
-                                 "北京时间 \(opens.formatted(style)) 放票，马上就到。")
-        case .alreadyOpen: return language.text("Booking for this day is already open.", "这一天已经可以预约。")
-        case .unknownWindow: return language.text("The booking window is not published, so no reminder can be set.", "官方未写提前几天放票，暂不能设提醒。")
-        case .notNeeded: return language.text("No booking needed.", "不需要预约。")
-        case .pastVisit: return language.text("Pick a future day.", "请选今天以后的日期。")
+            let opensText = LioTripLocaleCopy.abbreviatedDateTime(opens, language: language, timeZone: timeZone)
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Tickets open at \(opensText) Beijing time, in a few minutes.",
+                zh: "北京时间 \(opensText) 放票，马上就到。",
+                fr: "Ouverture des billets à \(opensText) (heure de Pékin), dans quelques minutes.",
+                ja: "北京時間 \(opensText) にまもなく発売開始です。",
+                ru: "Продажи откроются в \(opensText) (пекинское время), уже скоро.",
+                es: "Las entradas abren el \(opensText) (hora de Pekín), en pocos minutos.",
+                ko: "베이징 시간 \(opensText)에 곧 예매가 시작됩니다."
+            )
+        case .alreadyOpen:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Booking for this day is already open.",
+                zh: "这一天已经可以预约。",
+                fr: "La réservation est déjà ouverte pour ce jour.",
+                ja: "この日の予約はすでに受付中です。",
+                ru: "Бронирование на эту дату уже открыто.",
+                es: "La reserva para este día ya está abierta.",
+                ko: "이 날짜는 이미 예약할 수 있습니다."
+            )
+        case .unknownWindow:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "The booking window is not published, so no reminder can be set.",
+                zh: "官方未写提前几天放票，暂不能设提醒。",
+                fr: "Le délai d’ouverture n’est pas publié : impossible de programmer un rappel.",
+                ja: "何日前から予約できるか未公表のため、リマインダーを設定できません。",
+                ru: "Срок открытия бронирования не опубликован, поэтому напоминание недоступно.",
+                es: "No se publica el plazo de reserva, por lo que no se puede crear un recordatorio.",
+                ko: "사전 예약 기간이 미공개여서 알림을 설정할 수 없습니다."
+            )
+        case .notNeeded:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "No booking needed.",
+                zh: "不需要预约。",
+                fr: "Aucune réservation requise.",
+                ja: "予約は不要です。",
+                ru: "Бронирование не требуется.",
+                es: "No se requiere reserva.",
+                ko: "예약이 필요하지 않습니다."
+            )
+        case .pastVisit:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Pick a future day.",
+                zh: "请选今天以后的日期。",
+                fr: "Choisissez une date future.",
+                ja: "本日以降の日付を選んでください。",
+                ru: "Выберите будущую дату.",
+                es: "Elige una fecha futura.",
+                ko: "오늘 이후 날짜를 선택하세요."
+            )
         case .stale where stale:
-            return language.text("These rules are due for review; check the official channel.", "规则待复核，请查官方渠道。")
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "These rules are due for review; check the official channel.",
+                zh: "规则待复核，请查官方渠道。",
+                fr: "Ces règles doivent être revérifiées ; consultez le site officiel.",
+                ja: "規則の再確認時期です。公式窓口でご確認ください。",
+                ru: "Правила требуют повторной проверки; уточните в официальном источнике.",
+                es: "Estas reglas requieren revisión; consulta el canal oficial.",
+                ko: "규정 재확인이 필요합니다. 공식 채널을 확인하세요."
+            )
         case .stale:
-            return language.text("These rules are due for review before then; check the official channel nearer the time.",
-                                 "到那时规则可能已变化，请临近时查官方渠道。")
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "These rules are due for review before then; check the official channel nearer the time.",
+                zh: "到那时规则可能已变化，请临近时查官方渠道。",
+                fr: "Ces règles peuvent changer d’ici là ; vérifiez le canal officiel à l’approche de la visite.",
+                ja: "その頃には規則が変更されている可能性があります。近づいたら公式窓口をご確認ください。",
+                ru: "К этому времени правила могут измениться; проверьте официальный источник ближе к дате.",
+                es: "Estas reglas podrían cambiar antes de esa fecha; revisa el canal oficial cuando se acerque.",
+                ko: "그때쯤 규정이 바뀔 수 있습니다. 방문 전 공식 채널을 다시 확인하세요."
+            )
         }
     }
 
@@ -315,26 +585,77 @@ struct LioAttractionBookingDetail: View {
         if scheduled {
             await reminders.cancel(request.id)
             scheduled = false
-            notice = language.text("Reminder cancelled.", "已取消提醒。")
+            notice = LioTripLocaleCopy.pick(
+                language,
+                en: "Reminder cancelled.",
+                zh: "已取消提醒。",
+                fr: "Rappel annulé.",
+                ja: "リマインダーを解除しました。",
+                ru: "Напоминание отменено.",
+                es: "Recordatorio cancelado.",
+                ko: "알림이 취소되었습니다."
+            )
             return
         }
         do {
             switch try await reminders.schedule(request, isCurrent: sessionIsCurrent) {
             case .scheduled:
                 scheduled = true
-                notice = language.text("Reminder set.", "已设好提醒。")
+                notice = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Reminder set.",
+                    zh: "已设好提醒。",
+                    fr: "Rappel activé.",
+                    ja: "リマインダーを設定しました。",
+                    ru: "Напоминание настроено.",
+                    es: "Recordatorio activado.",
+                    ko: "알림이 설정되었습니다."
+                )
             case .off:
-                notice = language.text("Ticket reminders are off. Turn them on in Reminders first.",
-                                       "放票提醒已关闭，请先在「提醒」中打开。")
+                notice = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Ticket reminders are off. Turn them on in Reminders first.",
+                    zh: "放票提醒已关闭，请先在「提醒」中打开。",
+                    fr: "Les rappels de billets sont désactivés. Activez-les d’abord dans Rappels.",
+                    ja: "発売リマインダーがオフです。先に「リマインダー」でオンにしてください。",
+                    ru: "Напоминания о билетах выключены. Сначала включите их в «Напоминаниях».",
+                    es: "Los recordatorios de entradas están desactivados. Actívalos primero en Recordatorios.",
+                    ko: "예매 알림이 꺼져 있습니다. 먼저 ‘알림’에서 켜 주세요."
+                )
             case .full:
-                notice = language.text("No space for another reminder. Cancel one before adding a new one.",
-                                       "提醒名额已满，请先取消一条再添加。")
+                notice = LioTripLocaleCopy.pick(
+                    language,
+                    en: "No space for another reminder. Cancel one before adding a new one.",
+                    zh: "提醒名额已满，请先取消一条再添加。",
+                    fr: "Limite de rappels atteinte. Annulez-en un avant d’en ajouter un nouveau.",
+                    ja: "リマインダーの上限です。1件解除してから追加してください。",
+                    ru: "Нет места для нового напоминания. Отмените одно из существующих.",
+                    es: "No queda espacio para otro recordatorio. Cancela uno antes de añadir otro.",
+                    ko: "알림 한도에 도달했습니다. 기존 알림을 하나 취소한 뒤 추가하세요."
+                )
             case .notAllowed:
-                notice = language.text("Turn on notifications for Go2China in Settings to get reminders.",
-                                       "请在系统设置里允许 Go2China 发送通知。")
+                notice = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Turn on notifications for Go2China in Settings to get reminders.",
+                    zh: "请在系统设置里允许 Go2China 发送通知。",
+                    fr: "Activez les notifications pour Go2China dans les Réglages pour recevoir les rappels.",
+                    ja: "リマインダーを受け取るには、設定で Go2China の通知をオンにしてください。",
+                    ru: "Включите уведомления для Go2China в настройках, чтобы получать напоминания.",
+                    es: "Activa las notificaciones de Go2China en Ajustes para recibir recordatorios.",
+                    ko: "알림을 받으려면 설정에서 Go2China 알림을 허용해 주세요."
+                )
             }
         } catch {
-            notice = language.text("Could not set the reminder. Try again.", "提醒没设成功，请重试。")
+            notice = LioTripLocaleCopy.pick(
+                language,
+                en: "Could not set the reminder. Try again.",
+                zh: "提醒没设成功，请重试。",
+                fr: "Impossible de créer le rappel. Veuillez réessayer.",
+                ja: "リマインダーを設定できませんでした。もう一度お試しください。",
+                ru: "Не удалось настроить напоминание. Повторите попытку.",
+                es: "No se pudo configurar el recordatorio. Inténtalo de nuevo.",
+                ko: "알림을 설정하지 못했습니다. 다시 시도해 주세요."
+            )
         }
     }
 
@@ -342,8 +663,19 @@ struct LioAttractionBookingDetail: View {
         let partners = LioAttractionPartner.links(for: rule)
         return VStack(alignment: .leading, spacing: 10) {
             Link(destination: rule.officialChannel.url) {
-                Label(language.text("Book on \(rule.officialChannel.nameEN)", "去\(rule.officialChannel.nameZH)预约"),
-                      systemImage: "arrow.up.right.square")
+                Label(
+                    LioTripLocaleCopy.pick(
+                        language,
+                        en: "Book on \(rule.officialChannel.nameEN)",
+                        zh: "去\(rule.officialChannel.nameZH)预约",
+                        fr: "Réserver sur \(rule.officialChannel.nameEN)",
+                        ja: "\(rule.officialChannel.nameZH)で予約",
+                        ru: "Бронировать: \(rule.officialChannel.nameEN)",
+                        es: "Reservar en \(rule.officialChannel.nameEN)",
+                        ko: "\(rule.officialChannel.nameZH)에서 예약"
+                    ),
+                    systemImage: "arrow.up.right.square"
+                )
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
             // #2810 (spec §2): porcelain links; the reminder button stays this page's one vermilion action.
@@ -351,8 +683,20 @@ struct LioAttractionBookingDetail: View {
             .accessibilityIdentifier("lio.booking.official")
             ForEach(partners, id: \.url) { link in
                 Link(destination: link.url) {
-                    Label(language.text("Tickets on \(link.partner.name(language))", "在 \(link.partner.name(language)) 看门票"),
-                          systemImage: "ticket")
+                    let partnerName = link.partner.name(language)
+                    Label(
+                        LioTripLocaleCopy.pick(
+                            language,
+                            en: "Tickets on \(partnerName)",
+                            zh: "在 \(partnerName) 看门票",
+                            fr: "Billets sur \(partnerName)",
+                            ja: "\(partnerName) でチケットを見る",
+                            ru: "Билеты на \(partnerName)",
+                            es: "Entradas en \(partnerName)",
+                            ko: "\(partnerName)에서 티켓 보기"
+                        ),
+                        systemImage: "ticket"
+                    )
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
                 .lioExternalLink()
@@ -370,8 +714,17 @@ struct LioAttractionBookingDetail: View {
 
     private var sources: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(language.text("Checked on \(rule.checkedOn). \(LioAttractionBookingRule.officialFirst(language))",
-                               "核对日期 \(rule.checkedOn)。\(LioAttractionBookingRule.officialFirst(language))"))
+            let noticeText = LioAttractionBookingRule.officialFirst(language)
+            Text(LioTripLocaleCopy.pick(
+                language,
+                en: "Checked on \(rule.checkedOn). \(noticeText)",
+                zh: "核对日期 \(rule.checkedOn)。\(noticeText)",
+                fr: "Vérifié le \(rule.checkedOn). \(noticeText)",
+                ja: "確認日 \(rule.checkedOn)。\(noticeText)",
+                ru: "Проверено \(rule.checkedOn). \(noticeText)",
+                es: "Revisado el \(rule.checkedOn). \(noticeText)",
+                ko: "확인일 \(rule.checkedOn). \(noticeText)"
+            ))
             ForEach(rule.sources, id: \.self) { source in
                 Link(destination: source) {
                     Text(source.absoluteString).lineLimit(1).truncationMode(.middle)
@@ -400,7 +753,16 @@ struct LioAttractionBookingStopSample: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(language.text("Day 2 · Central axis", "第 2 天 · 中轴线")).font(LioTheme.display(.title2))
+            Text(LioTripLocaleCopy.pick(
+                language,
+                en: "Day 2 · Central axis",
+                zh: "第 2 天 · 中轴线",
+                fr: "Jour 2 · Axe central",
+                ja: "2日目 · 中軸線",
+                ru: "День 2 · Центральная ось",
+                es: "Día 2 · Eje central",
+                ko: "2일차 · 중축선"
+            )).font(LioTheme.display(.title2))
             ForEach(Array(stops.enumerated()), id: \.offset) { index, stop in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 12) {
@@ -414,7 +776,16 @@ struct LioAttractionBookingStopSample: View {
                         HStack {
                             LioAttractionBookingBadge(rule: rule, language: language, today: today)
                             Spacer(minLength: 8)
-                            Text(language.text("Book", "预约")).font(.subheadline.weight(.semibold))
+                            Text(LioTripLocaleCopy.pick(
+                                language,
+                                en: "Book",
+                                zh: "预约",
+                                fr: "Réserver",
+                                ja: "予約",
+                                ru: "Бронь",
+                                es: "Reservar",
+                                ko: "예약"
+                            )).font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14).frame(minHeight: 44)
                                 .background(LioTheme.surfaceSunken, in: Capsule())
                         }

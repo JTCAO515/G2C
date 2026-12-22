@@ -18,22 +18,82 @@ enum LioTransportRelayFailure: Error, Equatable {
     func message(_ language: LioLanguage) -> String {
         switch self {
         case .signInRequired:
-            language.text("Sign in again to compare trains and flights.", "请重新登录后再比较火车和飞机。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Sign in again to compare trains and flights.",
+                zh: "请重新登录后再比较火车和飞机。",
+                fr: "Reconnectez-vous pour comparer les trains et les vols.",
+                ja: "列車と飛行機を比較するには再度サインインしてください。",
+                ru: "Войдите снова, чтобы сравнить поезда и рейсы.",
+                es: "Vuelve a iniciar sesión para comparar trenes y vuelos.",
+                ko: "기차와 항공편을 비교하려면 다시 로그인해 주세요."
+            )
         case .unavailableForAccount:
-            language.text("Intercity search isn't available for this account yet.", "这个账号暂时不能使用城际交通搜索。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Intercity search isn't available for this account yet.",
+                zh: "这个账号暂时不能使用城际交通搜索。",
+                fr: "La recherche interurbaine n’est pas encore disponible pour ce compte.",
+                ja: "このアカウントでは都市間交通の検索をまだ利用できません。",
+                ru: "Междугородний поиск пока недоступен для этого аккаунта.",
+                es: "La búsqueda interurbana aún no está disponible para esta cuenta.",
+                ko: "이 계정에서는 아직 도시 간 교통 검색을 이용할 수 없습니다."
+            )
         case .quotaExceeded:
-            language.text("You've reached today's search limit. Try again tomorrow, or check on 12306 and Trip.com.",
-                          "今天的搜索次数已用完，明天再试，或直接在 12306、Trip.com 查看。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "You've reached today's search limit. Try again tomorrow, or check on 12306 and Trip.com.",
+                zh: "今天的搜索次数已用完，明天再试，或直接在 12306、Trip.com 查看。",
+                fr: "Limite quotidienne atteinte. Réessayez demain ou consultez 12306 et Trip.com.",
+                ja: "本日の検索上限に達しました。明日お試しいただくか、12306・Trip.com をご確認ください。",
+                ru: "Лимит поиска на сегодня исчерпан. Повторите завтра или проверьте на 12306 и Trip.com.",
+                es: "Has alcanzado el límite de búsqueda de hoy. Inténtalo mañana o revisa 12306 y Trip.com.",
+                ko: "오늘 검색 한도에 도달했습니다. 내일 다시 시도하거나 12306과 Trip.com에서 확인하세요."
+            )
         case .offline:
-            language.text("You're offline. Connect to the internet and try again.", "当前没有网络，联网后再试。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "You're offline. Connect to the internet and try again.",
+                zh: "当前没有网络，联网后再试。",
+                fr: "Vous êtes hors ligne. Connectez-vous à Internet puis réessayez.",
+                ja: "オフラインです。インターネットに接続してからお試しください。",
+                ru: "Нет подключения к сети. Подключитесь к интернету и повторите попытку.",
+                es: "Estás sin conexión. Conéctate a internet e inténtalo de nuevo.",
+                ko: "오프라인 상태입니다. 인터넷에 연결한 뒤 다시 시도해 주세요."
+            )
         case .timedOut:
-            language.text("This took too long. Try again.", "等待时间太长，请重试。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "This took too long. Try again.",
+                zh: "等待时间太长，请重试。",
+                fr: "Délai dépassé. Veuillez réessayer.",
+                ja: "応答に時間がかかりました。もう一度お試しください。",
+                ru: "Время ожидания истекло. Повторите попытку.",
+                es: "La solicitud tardó demasiado. Inténtalo de nuevo.",
+                ko: "응답 시간이 초과되었습니다. 다시 시도해 주세요."
+            )
         case .unavailable:
-            language.text("Couldn't compare right now. Try again, or check on 12306 and Trip.com.",
-                          "暂时无法比较，请重试，或直接在 12306、Trip.com 查看。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Couldn't compare right now. Try again, or check on 12306 and Trip.com.",
+                zh: "暂时无法比较，请重试，或直接在 12306、Trip.com 查看。",
+                fr: "Comparaison impossible pour le moment. Réessayez ou consultez 12306 et Trip.com.",
+                ja: "現在比較できません。再試行するか、12306・Trip.com をご確認ください。",
+                ru: "Не удалось выполнить сравнение. Повторите попытку или проверьте на 12306 и Trip.com.",
+                es: "No se pudo comparar ahora mismo. Inténtalo de nuevo o revisa 12306 y Trip.com.",
+                ko: "지금 비교할 수 없습니다. 다시 시도하거나 12306과 Trip.com에서 확인하세요."
+            )
         case .lookupUnavailable:
-            language.text("Couldn't look up this flight right now. Try again later, or check the airline's app or site.",
-                          "暂时查不到这个航班，请稍后再试，或在航空公司 App 或官网查看。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Couldn't look up this flight right now. Try again later, or check the airline's app or site.",
+                zh: "暂时查不到这个航班，请稍后再试，或在航空公司 App 或官网查看。",
+                fr: "Impossible de trouver ce vol pour le moment. Réessayez plus tard ou consultez la compagnie aérienne.",
+                ja: "現在この便を確認できません。時間をおいて試すか、航空会社のアプリまたは公式サイトをご確認ください。",
+                ru: "Не удалось найти этот рейс сейчас. Повторите позже или проверьте в приложении или на сайте авиакомпании.",
+                es: "No se pudo consultar este vuelo ahora mismo. Inténtalo más tarde o revisa la app o web de la aerolínea.",
+                ko: "지금 이 항공편을 확인할 수 없습니다. 잠시 후 다시 시도하거나 항공사 앱·웹사이트에서 확인하세요."
+            )
         }
     }
 }

@@ -105,8 +105,16 @@ final class LioReminderBoard {
         // The .1 fallback has no clock. Keep the .2 warning and label the traveler's own departure separately.
         if trigger.reminderKind == .lastService, trigger.variant == "unverified",
            let clock = LioReminderCardWords.localClock(trigger.expiresAt, language: language, local: local) {
-            let departure = language.text("Your planned departure in local time is \(clock).",
-                                          "按你当地的时间，计划于 \(clock) 出发。")
+            let departure = LioTripLocaleCopy.pick(
+                language,
+                en: "Your planned departure in local time is \(clock).",
+                zh: "按你当地的时间，计划于 \(clock) 出发。",
+                fr: "Votre départ prévu en heure locale est à \(clock).",
+                ja: "現地時間での出発予定は \(clock) です。",
+                ru: "Ваше плановое отправление по местному времени: \(clock).",
+                es: "Tu salida prevista en hora local es a las \(clock).",
+                ko: "현지 시간 기준 출발 예정 시각은 \(clock)입니다."
+            )
             return (text.title, text.body + "\n" + departure)
         }
         if let time = trigger.opensAt ?? trigger.lastServiceTime,
@@ -610,52 +618,154 @@ struct LioWeatherWarning: Equatable, Sendable {
     let issuer: String
 
     func eventName(_ language: LioLanguage) -> String {
-        let names: [String: (String, String)] = [
-            "typhoon": ("typhoon", "台风"), "rainstorm": ("rainstorm", "暴雨"), "snowstorm": ("snowstorm", "暴雪"),
-            "cold_wave": ("cold wave", "寒潮"), "gale": ("gale", "大风"), "sandstorm": ("sandstorm", "沙尘暴"),
-            "high_temperature": ("high heat", "高温"), "lightning": ("lightning", "雷电"), "hail": ("hail", "冰雹"),
-            "fog": ("fog", "大雾"), "sand_dust": ("blowing sand", "沙尘"),
-        ]
-        let name = names[event] ?? ("weather", "天气")
-        return language.text(name.0, name.1)
+        switch event {
+        case "typhoon":
+            LioTripLocaleCopy.pick(language, en: "typhoon", zh: "台风", fr: "typhon", ja: "台風", ru: "тайфуне", es: "tifón", ko: "태풍")
+        case "rainstorm":
+            LioTripLocaleCopy.pick(language, en: "rainstorm", zh: "暴雨", fr: "fortes pluies", ja: "豪雨", ru: "ливне", es: "tormenta", ko: "호우")
+        case "snowstorm":
+            LioTripLocaleCopy.pick(language, en: "snowstorm", zh: "暴雪", fr: "tempête de neige", ja: "大雪", ru: "снегопаде", es: "nevada intensa", ko: "폭설")
+        case "cold_wave":
+            LioTripLocaleCopy.pick(language, en: "cold wave", zh: "寒潮", fr: "vague de froid", ja: "寒波", ru: "похолодании", es: "ola de frío", ko: "한파")
+        case "gale":
+            LioTripLocaleCopy.pick(language, en: "gale", zh: "大风", fr: "coup de vent", ja: "強風", ru: "сильном ветре", es: "vendaval", ko: "강풍")
+        case "sandstorm":
+            LioTripLocaleCopy.pick(language, en: "sandstorm", zh: "沙尘暴", fr: "tempête de sable", ja: "砂嵐", ru: "песчаной буре", es: "tormenta de arena", ko: "황사 폭풍")
+        case "high_temperature":
+            LioTripLocaleCopy.pick(language, en: "high heat", zh: "高温", fr: "forte chaleur", ja: "高温", ru: "жаре", es: "calor intenso", ko: "폭염")
+        case "lightning":
+            LioTripLocaleCopy.pick(language, en: "lightning", zh: "雷电", fr: "orages", ja: "雷", ru: "грозе", es: "tormenta eléctrica", ko: "낙뢰")
+        case "hail":
+            LioTripLocaleCopy.pick(language, en: "hail", zh: "冰雹", fr: "grêle", ja: "ひょう", ru: "граде", es: "granizo", ko: "우박")
+        case "fog":
+            LioTripLocaleCopy.pick(language, en: "fog", zh: "大雾", fr: "brouillard", ja: "濃霧", ru: "тумане", es: "niebla", ko: "짙은 안개")
+        case "sand_dust":
+            LioTripLocaleCopy.pick(language, en: "blowing sand", zh: "沙尘", fr: "poussière de sable", ja: "砂塵", ru: "пыльной буре", es: "polvo y arena", ko: "황사")
+        default:
+            LioTripLocaleCopy.pick(language, en: "weather", zh: "天气", fr: "météo", ja: "天候", ru: "погоде", es: "tiempo", ko: "기상")
+        }
     }
 
     /// The warning's level colour in words; empty for a colour this build does not know.
     private func colorName(_ language: LioLanguage) -> String {
-        let names: [String: (String, String)] = [
-            "yellow": ("Yellow", "黄色"), "amber": ("Amber", "琥珀色"), "orange": ("Orange", "橙色"),
-            "red": ("Red", "红色"), "purple": ("Purple", "紫色"), "black": ("Black", "黑色"),
-        ]
-        let name = names[color] ?? ("", "")
-        return language.text(name.0, name.1)
+        switch color {
+        case "yellow":
+            LioTripLocaleCopy.pick(language, en: "Yellow", zh: "黄色", fr: "jaune", ja: "黄", ru: "жёлтый", es: "amarilla", ko: "황색")
+        case "amber":
+            LioTripLocaleCopy.pick(language, en: "Amber", zh: "琥珀色", fr: "ambre", ja: "琥珀", ru: "янтарный", es: "ámbar", ko: "호박색")
+        case "orange":
+            LioTripLocaleCopy.pick(language, en: "Orange", zh: "橙色", fr: "orange", ja: "橙", ru: "оранжевый", es: "naranja", ko: "주황색")
+        case "red":
+            LioTripLocaleCopy.pick(language, en: "Red", zh: "红色", fr: "rouge", ja: "赤", ru: "красный", es: "roja", ko: "적색")
+        case "purple":
+            LioTripLocaleCopy.pick(language, en: "Purple", zh: "紫色", fr: "violet", ja: "紫", ru: "фиолетовый", es: "morada", ko: "보라색")
+        case "black":
+            LioTripLocaleCopy.pick(language, en: "Black", zh: "黑色", fr: "noir", ja: "黒", ru: "чёрный", es: "negra", ko: "흑색")
+        default:
+            ""
+        }
     }
 
     /// The level written on the card: "黄色预警" / "Yellow warning".
     func badge(_ language: LioLanguage) -> String {
-        let color = colorName(language)
-        if color.isEmpty { return language.text("Weather warning", "气象预警") }
-        return language.text("\(color) warning", "\(color)预警")
+        let level = colorName(language)
+        if level.isEmpty {
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Weather warning",
+                zh: "气象预警",
+                fr: "Alerte météo",
+                ja: "気象警報",
+                ru: "Погодное предупреждение",
+                es: "Aviso meteorológico",
+                ko: "기상 특보"
+            )
+        }
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "\(level) warning",
+            zh: "\(level)预警",
+            fr: "Alerte \(level)",
+            ja: "\(level)警報",
+            ru: "Предупреждение (\(level))",
+            es: "Alerta \(level)",
+            ko: "\(level) 특보"
+        )
     }
 
     /// "黄色暴雨预警 · 12月11日" / "Yellow rainstorm warning · 11 Dec".
     func title(date: String, language: LioLanguage) -> String {
-        let color = colorName(language), event = eventName(language)
-        let english = color.isEmpty ? event.prefix(1).uppercased() + event.dropFirst() : "\(color) \(event)"
-        return language.text("\(english) warning · \(date)", "\(color)\(event)预警 · \(date)")
+        let level = colorName(language), hazard = eventName(language)
+        let english = level.isEmpty ? hazard.prefix(1).uppercased() + hazard.dropFirst() : "\(level) \(hazard)"
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "\(english) warning · \(date)",
+            zh: "\(level)\(hazard)预警 · \(date)",
+            fr: level.isEmpty ? "Alerte \(hazard) · \(date)" : "Alerte \(level) (\(hazard)) · \(date)",
+            ja: level.isEmpty ? "\(hazard)警報 · \(date)" : "\(hazard)\(level)警報 · \(date)",
+            ru: level.isEmpty ? "Предупреждение о \(hazard) · \(date)" : "Предупреждение о \(hazard) (\(level)) · \(date)",
+            es: level.isEmpty ? "Aviso de \(hazard) · \(date)" : "Alerta \(level) por \(hazard) · \(date)",
+            ko: level.isEmpty ? "\(hazard) 특보 · \(date)" : "\(hazard) \(level) 특보 · \(date)"
+        )
     }
 
     func detail(_ language: LioLanguage) -> String {
-        let check = language.text("Check the latest warning before you go.", "出发前请再看一眼最新预警。")
-        let source = issuer == "QWeather" ? language.text("Via QWeather.", "经和风天气发布。")
-            : language.text("Issued by \(issuer), via QWeather.", "\(issuer)发布（经和风天气）。")
-        return language.text("Official wording (Chinese): \(headline)\n\(source) \(check)", "\(headline)\n\(source)\(check)")
+        let check = LioTripLocaleCopy.pick(
+            language,
+            en: "Check the latest warning before you go.",
+            zh: "出发前请再看一眼最新预警。",
+            fr: "Vérifiez la dernière alerte avant de partir.",
+            ja: "出発前に最新の警報をご確認ください。",
+            ru: "Проверьте последнее предупреждение перед выходом.",
+            es: "Revisa el aviso más reciente antes de salir.",
+            ko: "출발 전 최신 특보를 다시 확인하세요."
+        )
+        let source = issuer == "QWeather"
+            ? LioTripLocaleCopy.pick(
+                language,
+                en: "Via QWeather.",
+                zh: "经和风天气发布。",
+                fr: "Via QWeather.",
+                ja: "QWeather 経由で配信。",
+                ru: "Через QWeather.",
+                es: "A través de QWeather.",
+                ko: "QWeather 제공."
+            )
+            : LioTripLocaleCopy.pick(
+                language,
+                en: "Issued by \(issuer), via QWeather.",
+                zh: "\(issuer)发布（经和风天气）。",
+                fr: "Publié par \(issuer), via QWeather.",
+                ja: "\(issuer)発表（QWeather 経由）。",
+                ru: "Выпущено: \(issuer) (через QWeather).",
+                es: "Emitido por \(issuer), vía QWeather.",
+                ko: "\(issuer) 발표(QWeather 제공)."
+            )
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "Official wording (Chinese): \(headline)\n\(source) \(check)",
+            zh: "\(headline)\n\(source)\(check)",
+            fr: "Texte officiel (chinois) : \(headline)\n\(source) \(check)",
+            ja: "公式発表（中国語）：\(headline)\n\(source)\(check)",
+            ru: "Официальный текст (китайский): \(headline)\n\(source) \(check)",
+            es: "Texto oficial (chino): \(headline)\n\(source) \(check)",
+            ko: "공식 문구(중국어): \(headline)\n\(source) \(check)"
+        )
     }
 
     /// What "Ask Lio" puts in the message box.
     func draft(day: String, language: LioLanguage) -> String {
         let date = LioAttractionBookingRule.day(day).map { LioAttractionReminder.visitText($0, language) } ?? day
-        return language.text("There is a weather warning for \(date): \(headline). How should I change my plan that day?",
-                             "\(date)有气象预警：\(headline)。我这天的行程要怎么调整？")
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "There is a weather warning for \(date): \(headline). How should I change my plan that day?",
+            zh: "\(date)有气象预警：\(headline)。我这天的行程要怎么调整？",
+            fr: "Il y a une alerte météo pour le \(date) : \(headline). Comment adapter mon programme ce jour-là ?",
+            ja: "\(date)に気象警報が出ています：\(headline)。この日の予定をどう調整すればよいですか？",
+            ru: "На \(date) действует погодное предупреждение: \(headline). Как скорректировать план на этот день?",
+            es: "Hay un aviso meteorológico para el \(date): \(headline). ¿Cómo debería ajustar mi plan ese día?",
+            ko: "\(date)에 기상 특보가 있습니다: \(headline). 이날 일정을 어떻게 조정하면 좋을까요?"
+        )
     }
 
     #if os(iOS)
@@ -673,8 +783,16 @@ extension LioReminderTrigger {
         if let weather { return weather.draft(day: day, language: language) }
         guard reminderKind == .lastService else { return nil }
         let date = LioAttractionReminder.visitText(expiresAt, language)
-        return language.text("How could I leave earlier or take a taxi on \(date) to avoid missing the last service?",
-                             "\(date)我想避免错过末班车。能否提早出发或改打车？")
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "How could I leave earlier or take a taxi on \(date) to avoid missing the last service?",
+            zh: "\(date)我想避免错过末班车。能否提早出发或改打车？",
+            fr: "Comment partir plus tôt ou prendre un taxi le \(date) pour ne pas manquer le dernier départ ?",
+            ja: "\(date)の終電を逃さないよう、早めに出発するかタクシーを使うにはどうすればよいですか？",
+            ru: "Как выехать раньше или взять такси \(date), чтобы не опоздать на последний рейс?",
+            es: "¿Cómo puedo salir antes o tomar un taxi el \(date) para no perder el último servicio?",
+            ko: "\(date)에 막차를 놓치지 않으려면 일찍 출발하거나 택시를 어떻게 이용하면 좋을까요?"
+        )
     }
 
     /// What "Got it" remembers. A weather warning's `dedupe_key` has no level, so the level is added: a warning put
@@ -778,10 +896,28 @@ struct LioReminderCards: View {
             }
             .alert(LioReminderCardWords.muteTitle(language),
                    isPresented: Binding(get: { prompt != nil }, set: { if !$0 { muting = nil } }), presenting: prompt) { asked in
-                Button(language.text("Turn off and cancel", "关掉并取消"), role: .destructive) {
+                Button(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Turn off and cancel",
+                    zh: "关掉并取消",
+                    fr: "Désactiver et annuler",
+                    ja: "オフにして取り消す",
+                    ru: "Выключить и отменить",
+                    es: "Desactivar y cancelar",
+                    ko: "끄고 취소"
+                ), role: .destructive) {
                     Task { muting = await board.requestMute(asked.trigger, scope: asked.scope, confirming: asked) }
                 }
-                Button(language.text("Keep for now", "先保留"), role: .cancel) {}
+                Button(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Keep for now",
+                    zh: "先保留",
+                    fr: "Garder pour l’instant",
+                    ja: "今は残す",
+                    ru: "Пока оставить",
+                    es: "Mantener por ahora",
+                    ko: "일단 유지"
+                ), role: .cancel) {}
             } message: { asked in
                 Text(LioReminderCardWords.muteMessage(asked.count, language: language))
             }
@@ -833,7 +969,16 @@ struct LioReminderCards: View {
     @ViewBuilder
     private func buttons(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
         if trigger.proposal.contains("open_official"), LioReminderBoard.officialURL(trigger) != nil {
-            Button(language.text("Official page", "打开官方页面")) {
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Official page",
+                zh: "打开官方页面",
+                fr: "Page officielle",
+                ja: "公式ページ",
+                ru: "Официальный сайт",
+                es: "Página oficial",
+                ko: "공식 페이지"
+            )) {
                 if let url = board.officialPage(trigger, scope: scope) { openURL(url) }
             }
             .buttonStyle(.bordered).lioExternalLink()
@@ -842,7 +987,16 @@ struct LioReminderCards: View {
         let presented = board.decision(for: trigger)
         let outcome = board.outcome(for: trigger, scope: scope)
         if trigger.offersReminder, outcome != .set {
-            Button(language.text("Remind me", "提醒我")) {
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Remind me",
+                zh: "提醒我",
+                fr: "Me rappeler",
+                ja: "リマインド",
+                ru: "Напомнить",
+                es: "Recordarme",
+                ko: "알림 받기"
+            )) {
                 Task {
                     _ = await board.remind(trigger, scope: scope, language: language, profile: profile(), presented: presented)
                 }
@@ -853,19 +1007,46 @@ struct LioReminderCards: View {
         }
         if trigger.proposal.contains("review_change"), trigger.adjustmentDraft(language) != nil, let askDraft {
             // Only fills the message box; the traveler reads it and sends it, or not.
-            Button(language.text("Ask Lio how to adjust", "问 Lio 怎么调整")) {
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Ask Lio how to adjust",
+                zh: "问 Lio 怎么调整",
+                fr: "Demander à Lio comment ajuster",
+                ja: "Lio に調整方法を聞く",
+                ru: "Спросить Lio, как изменить",
+                es: "Preguntar a Lio cómo ajustar",
+                ko: "Lio에게 조정 방법 묻기"
+            )) {
                 board.askAbout(trigger, scope: scope, language: language, draft: askDraft)
             }
             .buttonStyle(.borderedProminent).tint(LioTheme.vermilion)
             .accessibilityIdentifier("lio.reminder-card.ask")
         }
         if trigger.proposal.contains("dismiss") {
-            Button(language.text("Got it", "知道了")) { board.dismiss(trigger, scope: scope) }
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Got it",
+                zh: "知道了",
+                fr: "Compris",
+                ja: "了解",
+                ru: "Понятно",
+                es: "Entendido",
+                ko: "확인"
+            )) { board.dismiss(trigger, scope: scope) }
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("lio.reminder-card.dismiss")
         }
         if trigger.proposal.contains("mute_kind") {
-            Button(language.text("Not this kind again", "这类不再提醒")) {
+            Button(LioTripLocaleCopy.pick(
+                language,
+                en: "Not this kind again",
+                zh: "这类不再提醒",
+                fr: "Ne plus rappeler ce type",
+                ja: "この種類は通知しない",
+                ru: "Больше не напоминать",
+                es: "No recordar este tipo",
+                ko: "이 유형 다시 알리지 않기"
+            )) {
                 Task { muting = await board.requestMute(trigger, scope: scope, presented: presented) }
             }
             .buttonStyle(.borderless).foregroundStyle(LioTheme.inkSecondary)
@@ -875,14 +1056,61 @@ struct LioReminderCards: View {
 
     private func outcomeLine(_ outcome: LioReminderBoard.ReminderOutcome?) -> String? {
         switch outcome {
-        case .setting?: language.text("Setting reminder…", "正在设置提醒…")
-        case .set?: language.text("Reminder set on this phone.", "已在这台手机上设好提醒。")
-        case .notAllowed?: language.text("Notifications are off for Go2China. Turn them on in iOS Settings.",
-                                         "Go2China 的通知没有打开，请在 iOS 设置里打开。")
-        case .notSet?: language.text("No pending reminder found. Check the time and your existing reminders.",
-                                     "没有找到待发提醒，请检查时间和已设置的提醒。")
-        case .failed?: language.text("Could not confirm this reminder. Check your reminders before trying again.",
-                                     "无法确认提醒是否已设好，请先查看已有提醒。")
+        case .setting?:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Setting reminder…",
+                zh: "正在设置提醒…",
+                fr: "Activation du rappel…",
+                ja: "リマインダーを設定中…",
+                ru: "Настройка напоминания…",
+                es: "Configurando recordatorio…",
+                ko: "알림 설정 중…"
+            )
+        case .set?:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Reminder set on this phone.",
+                zh: "已在这台手机上设好提醒。",
+                fr: "Rappel enregistré sur ce téléphone.",
+                ja: "この端末にリマインダーを設定しました。",
+                ru: "Напоминание настроено на этом телефоне.",
+                es: "Recordatorio guardado en este teléfono.",
+                ko: "이 기기에 알림을 설정했습니다."
+            )
+        case .notAllowed?:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Notifications are off for Go2China. Turn them on in iOS Settings.",
+                zh: "Go2China 的通知没有打开，请在 iOS 设置里打开。",
+                fr: "Les notifications sont désactivées pour Go2China. Activez-les dans les Réglages iOS.",
+                ja: "Go2China の通知がオフです。iOS の設定からオンにしてください。",
+                ru: "Уведомления для Go2China выключены. Включите их в настройках iOS.",
+                es: "Las notificaciones de Go2China están desactivadas. Actívalas en los Ajustes de iOS.",
+                ko: "Go2China 알림이 꺼져 있습니다. iOS 설정에서 켜 주세요."
+            )
+        case .notSet?:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "No pending reminder found. Check the time and your existing reminders.",
+                zh: "没有找到待发提醒，请检查时间和已设置的提醒。",
+                fr: "Aucun rappel en attente trouvé. Vérifiez l’heure et vos rappels existants.",
+                ja: "予定中のリマインダーが見つかりません。時刻と設定済みの通知を確認してください。",
+                ru: "Ожидающее напоминание не найдено. Проверьте время и текущие напоминания.",
+                es: "No se encontró ningún recordatorio pendiente. Revisa la hora y tus avisos actuales.",
+                ko: "예정된 알림을 찾지 못했습니다. 시각과 기존 알림을 확인하세요."
+            )
+        case .failed?:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Could not confirm this reminder. Check your reminders before trying again.",
+                zh: "无法确认提醒是否已设好，请先查看已有提醒。",
+                fr: "Impossible de confirmer ce rappel. Vérifiez vos rappels avant de réessayer.",
+                ja: "設定を確認できませんでした。再試行する前に設定済みの通知をご確認ください。",
+                ru: "Не удалось подтвердить напоминание. Проверьте список напоминаний перед повтором.",
+                es: "No se pudo confirmar este recordatorio. Revisa tus recordatorios antes de reintentar.",
+                ko: "알림 설정을 확인하지 못했습니다. 다시 시도하기 전에 기존 알림을 확인하세요."
+            )
         case nil: nil
         }
     }
@@ -902,65 +1130,238 @@ struct LioReminderCardWords: Equatable {
         switch trigger.reminderKind {
         case .lastService?:
             if let last = trigger.lastServiceTime {
-                title = language.text("You may miss the last service · \(visit)", "\(visit)可能赶不上末班车")
+                title = LioTripLocaleCopy.pick(
+                    language,
+                    en: "You may miss the last service · \(visit)",
+                    zh: "\(visit)可能赶不上末班车",
+                    fr: "Risque de manquer le dernier départ · \(visit)",
+                    ja: "終電に間に合わないおそれ · \(visit)",
+                    ru: "Риск опоздать на последний рейс · \(visit)",
+                    es: "Podrías perder el último servicio · \(visit)",
+                    ko: "막차를 놓칠 수 있습니다 · \(visit)"
+                )
                 let when = Self.time(last, language: language, local: local)
-                detail = language.text("The last service leaves \(when). Consider leaving earlier or taking a taxi.",
-                                       "末班车于\(when)发车。可以提早出发或改打车。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "The last service leaves \(when). Consider leaving earlier or taking a taxi.",
+                    zh: "末班车于\(when)发车。可以提早出发或改打车。",
+                    fr: "Le dernier départ est \(when). Pensez à partir plus tôt ou à prendre un taxi.",
+                    ja: "終電は\(when)発です。早めに出発するかタクシー利用をご検討ください。",
+                    ru: "Последний рейс отправляется \(when). Можно выехать раньше или взять такси.",
+                    es: "El último servicio sale \(when). Considera salir antes o tomar un taxi.",
+                    ko: "막차는 \(when)에 출발합니다. 일찍 출발하거나 택시를 이용하세요."
+                )
             } else {
-                title = language.text("Last service unverified · \(visit)", "\(visit)末班时间未确认")
-                detail = language.text("Check the last metro or bus before you leave, or take a taxi.",
-                                       "出发前请自行确认末班地铁或公交时间，或改打车。")
+                title = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Last service unverified · \(visit)",
+                    zh: "\(visit)末班时间未确认",
+                    fr: "Dernier départ non vérifié · \(visit)",
+                    ja: "終電時刻は未確認 · \(visit)",
+                    ru: "Время последнего рейса не подтверждено · \(visit)",
+                    es: "Último servicio sin confirmar · \(visit)",
+                    ko: "막차 시각 미확인 · \(visit)"
+                )
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Check the last metro or bus before you leave, or take a taxi.",
+                    zh: "出发前请自行确认末班地铁或公交时间，或改打车。",
+                    fr: "Vérifiez l’heure du dernier métro ou bus avant de partir, ou prenez un taxi.",
+                    ja: "出発前に終電・終バスをご確認いただくか、タクシーをご利用ください。",
+                    ru: "Перед выходом проверьте время последнего метро или автобуса либо возьмите такси.",
+                    es: "Revisa la hora del último metro o autobús antes de salir, o toma un taxi.",
+                    ko: "출발 전 마지막 지하철·버스 시각을 직접 확인하거나 택시를 이용하세요."
+                )
             }
         case .weatherAlert?:
             title = trigger.weather?.title(date: visit, language: language) ?? ""
             detail = trigger.weather?.detail(language) ?? ""
         case .trainCheck?:
             // A-6 #2850: the number the traveller gave and a pointer to 12306; no status, since we have none.
-            title = language.text("Train \(trigger.key) on \(visit)", "\(visit) 的车次 \(trigger.key)")
-            detail = language.text("Check your train on 12306 before you travel: times and platforms come from there.",
-                                   "出发前请到 12306 核对车次，时间和检票口以 12306 为准。")
+            title = LioTripLocaleCopy.pick(
+                language,
+                en: "Train \(trigger.key) on \(visit)",
+                zh: "\(visit) 的车次 \(trigger.key)",
+                fr: "Train \(trigger.key) le \(visit)",
+                ja: "\(visit) の列車 \(trigger.key)",
+                ru: "Поезд \(trigger.key) · \(visit)",
+                es: "Tren \(trigger.key) el \(visit)",
+                ko: "\(visit) 열차 \(trigger.key)"
+            )
+            detail = LioTripLocaleCopy.pick(
+                language,
+                en: "Check your train on 12306 before you travel: times and platforms come from there.",
+                zh: "出发前请到 12306 核对车次，时间和检票口以 12306 为准。",
+                fr: "Vérifiez votre train sur 12306 avant de partir : les horaires et voies y figurent.",
+                ja: "出発前に 12306 で列車をご確認ください。時刻と改札口は 12306 が基準です。",
+                ru: "Перед поездкой проверьте поезд на 12306: расписание и выход указаны там.",
+                es: "Revisa tu tren en 12306 antes de viajar: allí aparecen horarios y andenes.",
+                ko: "출발 전 12306에서 열차를 확인하세요. 시각과 승차구는 12306 기준입니다."
+            )
         case .flightChange?:
             // A-6 #2850: what the supplier said, nothing more (no estimated time: #3010).
-            title = language.text("Flight \(trigger.key) on \(visit)", "\(visit) 的航班 \(trigger.key)")
+            title = LioTripLocaleCopy.pick(
+                language,
+                en: "Flight \(trigger.key) on \(visit)",
+                zh: "\(visit) 的航班 \(trigger.key)",
+                fr: "Vol \(trigger.key) le \(visit)",
+                ja: "\(visit) の便 \(trigger.key)",
+                ru: "Рейс \(trigger.key) · \(visit)",
+                es: "Vuelo \(trigger.key) el \(visit)",
+                ko: "\(visit) 항공편 \(trigger.key)"
+            )
             switch trigger.variant {
             case "cancelled"?:
-                detail = language.text("VariFlight shows this flight as cancelled. Check with your airline.",
-                                       "飞常准显示这个航班已取消，请向航空公司确认。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "VariFlight shows this flight as cancelled. Check with your airline.",
+                    zh: "飞常准显示这个航班已取消，请向航空公司确认。",
+                    fr: "VariFlight indique ce vol comme annulé. Vérifiez auprès de votre compagnie.",
+                    ja: "VariFlight ではこの便は欠航と表示されています。航空会社にご確認ください。",
+                    ru: "VariFlight показывает, что рейс отменён. Уточните у авиакомпании.",
+                    es: "VariFlight indica que este vuelo está cancelado. Confírmalo con tu aerolínea.",
+                    ko: "VariFlight에 결항으로 표시됩니다. 항공사에 확인하세요."
+                )
             case "delayed"?:
-                detail = language.text("VariFlight shows this flight as delayed. Check with your airline.",
-                                       "飞常准显示这个航班延误，请向航空公司确认。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "VariFlight shows this flight as delayed. Check with your airline.",
+                    zh: "飞常准显示这个航班延误，请向航空公司确认。",
+                    fr: "VariFlight indique ce vol comme retardé. Vérifiez auprès de votre compagnie.",
+                    ja: "VariFlight ではこの便は遅延と表示されています。航空会社にご確認ください。",
+                    ru: "VariFlight показывает задержку рейса. Уточните у авиакомпании.",
+                    es: "VariFlight indica que este vuelo va con retraso. Confírmalo con tu aerolínea.",
+                    ko: "VariFlight에 지연으로 표시됩니다. 항공사에 확인하세요."
+                )
             default:
-                detail = language.text("VariFlight shows a new departure time. Check with your airline.",
-                                       "飞常准显示起飞时间有变，请向航空公司确认。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "VariFlight shows a new departure time. Check with your airline.",
+                    zh: "飞常准显示起飞时间有变，请向航空公司确认。",
+                    fr: "VariFlight indique un nouvel horaire de départ. Vérifiez auprès de votre compagnie.",
+                    ja: "VariFlight では出発時刻の変更が表示されています。航空会社にご確認ください。",
+                    ru: "VariFlight показывает новое время вылета. Уточните у авиакомпании.",
+                    es: "VariFlight indica una nueva hora de salida. Confírmalo con tu aerolínea.",
+                    ko: "VariFlight에 출발 시각 변경으로 표시됩니다. 항공사에 확인하세요."
+                )
             }
         case .closedDay?:
-            title = language.text("\(name) is closed on \(visit)", "\(name) \(visit)闭馆")
-            detail = language.text("Your trip has it on that day. Check the official rules and pick another day if you can.",
-                                   "你的行程这天安排了这里。请以官方为准，能换一天就换一天。")
+            title = LioTripLocaleCopy.pick(
+                language,
+                en: "\(name) is closed on \(visit)",
+                zh: "\(name) \(visit)闭馆",
+                fr: "\(name) est fermé le \(visit)",
+                ja: "\(name)は\(visit)休館です",
+                ru: "\(name) закрыто \(visit)",
+                es: "\(name) cierra el \(visit)",
+                ko: "\(name) \(visit) 휴관"
+            )
+            detail = LioTripLocaleCopy.pick(
+                language,
+                en: "Your trip has it on that day. Check the official rules and pick another day if you can.",
+                zh: "你的行程这天安排了这里。请以官方为准，能换一天就换一天。",
+                fr: "Votre voyage prévoit cette visite ce jour-là. Vérifiez les règles officielles et choisissez un autre jour si possible.",
+                ja: "旅程でこの日に予定されています。公式情報をご確認のうえ、可能であれば別日にご変更ください。",
+                ru: "Этот пункт стоит в вашем плане на этот день. Проверьте официальные правила и перенесите визит, если возможно.",
+                es: "Tu viaje lo incluye ese día. Revisa las reglas oficiales y cámbialo de día si puedes.",
+                ko: "이날 일정에 포함되어 있습니다. 공식 규정을 확인하시고 가능하면 다른 날로 조정하세요."
+            )
         default:
-            title = language.text("\(name): tickets for \(visit)", "\(name) · \(visit)的门票")
+            title = LioTripLocaleCopy.pick(
+                language,
+                en: "\(name): tickets for \(visit)",
+                zh: "\(name) · \(visit)的门票",
+                fr: "\(name) : billets pour le \(visit)",
+                ja: "\(name) · \(visit)のチケット",
+                ru: "\(name): билеты на \(visit)",
+                es: "\(name): entradas para el \(visit)",
+                ko: "\(name) · \(visit) 티켓"
+            )
             if let opens = trigger.opensAt, opens > now {
                 let when = Self.time(opens, language: language, local: local)
-                detail = language.text("Booking opens \(when). Book on the official channel.",
-                                       "\(when)开放预约，请到官方渠道预约。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Booking opens \(when). Book on the official channel.",
+                    zh: "\(when)开放预约，请到官方渠道预约。",
+                    fr: "Ouverture des réservations \(when). Réservez via le canal officiel.",
+                    ja: "\(when)に予約開始です。公式窓口からご予約ください。",
+                    ru: "Бронирование откроется \(when). Оформляйте через официальный канал.",
+                    es: "Las reservas abren \(when). Reserva en el canal oficial.",
+                    ko: "\(when)에 예약이 열립니다. 공식 채널에서 예약하세요."
+                )
             } else if trigger.opensAt != nil || trigger.fireAt == nil {
-                detail = language.text("Booking is open now. Book on the official channel.", "现在已开放预约，请到官方渠道预约。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Booking is open now. Book on the official channel.",
+                    zh: "现在已开放预约，请到官方渠道预约。",
+                    fr: "Les réservations sont ouvertes. Réservez via le canal officiel.",
+                    ja: "現在予約できます。公式窓口からご予約ください。",
+                    ru: "Бронирование уже открыто. Оформляйте через официальный канал.",
+                    es: "Las reservas ya están abiertas. Reserva en el canal oficial.",
+                    ko: "지금 예약할 수 있습니다. 공식 채널에서 예약하세요."
+                )
             } else {
-                detail = language.text("Booking opens on the first bookable day; the release time is not published.",
-                                       "开放预约当天提醒你；官方未公布具体放票时间。")
+                detail = LioTripLocaleCopy.pick(
+                    language,
+                    en: "Booking opens on the first bookable day; the release time is not published.",
+                    zh: "开放预约当天提醒你；官方未公布具体放票时间。",
+                    fr: "Rappel le premier jour de réservation ; l’heure d’ouverture n’est pas publiée.",
+                    ja: "予約開始日にお知らせします。具体的な発売時刻は公表されていません。",
+                    ru: "Напоминание в первый день бронирования; точное время старта не опубликовано.",
+                    es: "Te avisamos el primer día reservable; la hora de apertura no se ha publicado.",
+                    ko: "예약 가능 첫날 알려 드립니다. 구체적인 오픈 시각은 미공개입니다."
+                )
             }
         }
     }
 
     static func muteTitle(_ language: LioLanguage) -> String {
-        language.text("Turn off this kind of reminder?", "不再提醒这一类？")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Turn off this kind of reminder?",
+            zh: "不再提醒这一类？",
+            fr: "Désactiver ce type de rappel ?",
+            ja: "この種類のリマインダーをオフにしますか？",
+            ru: "Отключить этот тип напоминаний?",
+            es: "¿Desactivar este tipo de recordatorio?",
+            ko: "이 유형의 알림을 끄시겠습니까?"
+        )
     }
 
     static func muteMessage(_ count: Int, language: LioLanguage) -> String {
-        let english = count == 1 ? "1 reminder" : "\(count) reminders"
-        return language.text(
-            "This also cancels \(english) you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.",
-            "会一起取消你设的 \(count) 条提醒。之后可以在「提醒」设置里重新打开，已取消的需要重新设置。")
+        LioTripLocaleCopy.plural(
+            count,
+            language: language,
+            en: LioPluralForms(
+                one: "This also cancels {count} reminder you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.",
+                other: "This also cancels {count} reminders you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again."
+            ),
+            zh: LioPluralForms(
+                other: "会一起取消你设的 {count} 条提醒。之后可以在「提醒」设置里重新打开，已取消的需要重新设置。"
+            ),
+            fr: LioPluralForms(
+                one: "Cela annulera également {count} rappel que vous avez configuré. Vous pourrez réactiver ce type dans Rappels ; les rappels annulés devront être reconfigurés.",
+                many: "Cela annulera également {count} rappels que vous avez configurés. Vous pourrez réactiver ce type dans Rappels ; les rappels annulés devront être reconfigurés.",
+                other: "Cela annulera également {count} rappels que vous avez configurés. Vous pourrez réactiver ce type dans Rappels ; les rappels annulés devront être reconfigurés."
+            ),
+            ja: LioPluralForms(
+                other: "設定済みのリマインダー {count}件も一緒に取り消されます。後で「リマインダー」設定から再度オンにできますが、取り消したものは再設定が必要です。"
+            ),
+            ru: LioPluralForms(
+                one: "Это также отменит {count} напоминание, которое вы настроили. Этот тип можно снова включить в «Напоминаниях»; отменённые придётся настроить заново.",
+                few: "Это также отменит {count} напоминания, которые вы настроили. Этот тип можно снова включить в «Напоминаниях»; отменённые придётся настроить заново.",
+                many: "Это также отменит {count} напоминаний, которые вы настроили. Этот тип можно снова включить в «Напоминаниях»; отменённые придётся настроить заново.",
+                other: "Это также отменит {count} напоминания, которые вы настроили. Этот тип можно снова включить в «Напоминаниях»; отменённые придётся настроить заново."
+            ),
+            es: LioPluralForms(
+                one: "Esto también cancelará {count} recordatorio que configuraste. Puedes volver a activar este tipo en Recordatorios; los cancelados deberán configurarse de nuevo.",
+                many: "Esto también cancelará {count} recordatorios que configuraste. Puedes volver a activar este tipo en Recordatorios; los cancelados deberán configurarse de nuevo.",
+                other: "Esto también cancelará {count} recordatorios que configuraste. Puedes volver a activar este tipo en Recordatorios; los cancelados deberán configurarse de nuevo."
+            ),
+            ko: LioPluralForms(
+                other: "직접 설정한 알림 {count}개도 함께 취소됩니다. 나중에 ‘알림’ 설정에서 다시 켤 수 있지만 취소된 알림은 다시 설정해야 합니다."
+            )
+        )
     }
 
     /// "12月12日 20:00（北京时间）" and, elsewhere, "· 你那里 13:00".
@@ -969,9 +1370,27 @@ struct LioReminderCardWords: Equatable {
         let parts = beijing.dateComponents([.month, .day, .hour, .minute], from: date)
         let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
         let day = LioAttractionReminder.visitText(date, language)
-        var text = language.text("on \(day) at \(clock) Beijing time", "北京时间\(day) \(clock)")
+        var text = LioTripLocaleCopy.pick(
+            language,
+            en: "on \(day) at \(clock) Beijing time",
+            zh: "北京时间\(day) \(clock)",
+            fr: "le \(day) à \(clock) (heure de Pékin)",
+            ja: "\(day) \(clock)（北京時間）",
+            ru: "\(day) в \(clock) (пекинское время)",
+            es: "el \(day) a las \(clock) (hora de Pekín)",
+            ko: "\(day) \(clock)(베이징 시간)"
+        )
         if let localClock = localClock(date, language: language, local: local) {
-            text += language.text(" (\(localClock) where you are)", "（你那里 \(localClock)）")
+            text += LioTripLocaleCopy.pick(
+                language,
+                en: " (\(localClock) where you are)",
+                zh: "（你那里 \(localClock)）",
+                fr: " (\(localClock) chez vous)",
+                ja: "（現地時間 \(localClock)）",
+                ru: " (\(localClock) у вас)",
+                es: " (\(localClock) en tu zona)",
+                ko: " (현지 \(localClock))"
+            )
         }
         return text
     }
@@ -985,6 +1404,9 @@ struct LioReminderCardWords: Equatable {
         // Another date where the phone is: write it out so 01:00 is not read as the Beijing day's.
         let month = phone.component(.month, from: date), day = phone.component(.day, from: date)
         if month == beijing.component(.month, from: date), day == beijing.component(.day, from: date) { return clock }
-        return language.text("\(month)/\(day) \(clock)", "\(month)月\(day)日 \(clock)")
+        if language == .english { return "\(month)/\(day) \(clock)" }
+        if language == .chinese { return "\(month)月\(day)日 \(clock)" }
+        let formattedDay = LioLocalizedFormat.monthDay(date, language: language, timeZone: local)
+        return "\(formattedDay) \(clock)"
     }
 }

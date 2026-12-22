@@ -39,11 +39,41 @@ enum LioHotelPriceBand: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .any: language.text("Any price", "不限价格")
-        case .under300: language.text("Under ¥300", "¥300 以下")
+        case .any:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Any price",
+                zh: "不限价格",
+                fr: "Tous les prix",
+                ja: "指定なし",
+                ru: "Любая цена",
+                es: "Cualquier precio",
+                ko: "전체 가격"
+            )
+        case .under300:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Under ¥300",
+                zh: "¥300 以下",
+                fr: "Moins de ¥300",
+                ja: "¥300 未満",
+                ru: "До ¥300",
+                es: "Menos de ¥300",
+                ko: "¥300 미만"
+            )
         case .from300to600: "¥300–600"
         case .from600to1000: "¥600–1,000"
-        case .over1000: language.text("Over ¥1,000", "¥1,000 以上")
+        case .over1000:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Over ¥1,000",
+                zh: "¥1,000 以上",
+                fr: "Plus de ¥1,000",
+                ja: "¥1,000 以上",
+                ru: "От ¥1,000",
+                es: "Más de ¥1,000",
+                ko: "¥1,000 이상"
+            )
         }
     }
 }
@@ -55,17 +85,94 @@ struct LioHotelQuery: Equatable, Sendable {
 
         func message(_ language: LioLanguage) -> String {
             switch self {
-            case .search(.cityRequired): language.text("Enter a city to search for hotels.", "请输入城市再查找酒店。")
+            case .search(.cityRequired):
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Enter a city to search for hotels.",
+                    zh: "请输入城市再查找酒店。",
+                    fr: "Saisissez une ville pour chercher des hôtels.",
+                    ja: "ホテルを探す都市を入力してください。",
+                    ru: "Введите город для поиска отелей.",
+                    es: "Introduce una ciudad para buscar hoteles.",
+                    ko: "호텔을 검색할 도시를 입력하세요."
+                )
             case .search(.invalidCity):
-                language.text("Enter a city name of up to 100 characters.", "请输入不超过 100 字的城市名称。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Enter a city name of up to 100 characters.",
+                    zh: "请输入不超过 100 字的城市名称。",
+                    fr: "Saisissez un nom de ville de 100 caractères maximum.",
+                    ja: "都市名は100文字以内で入力してください。",
+                    ru: "Введите название города длиной до 100 символов.",
+                    es: "Introduce un nombre de ciudad de hasta 100 caracteres.",
+                    ko: "도시 이름은 100자 이내로 입력하세요."
+                )
             case .search(.checkoutMustFollowCheckin):
-                language.text("Checkout must be after check-in.", "退房日期须晚于入住日期。")
-            case .search(.invalidGuestCount): language.text("Enter at least one guest.", "请至少选择一位入住客人。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Checkout must be after check-in.",
+                    zh: "退房日期须晚于入住日期。",
+                    fr: "La date de départ doit être postérieure à l’arrivée.",
+                    ja: "チェックアウト日はチェックイン日より後にしてください。",
+                    ru: "Дата выезда должна быть позже даты заезда.",
+                    es: "La salida debe ser posterior a la entrada.",
+                    ko: "체크아웃 날짜는 체크인 날짜 이후여야 합니다."
+                )
+            case .search(.invalidGuestCount):
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Enter at least one guest.",
+                    zh: "请至少选择一位入住客人。",
+                    fr: "Indiquez au moins un voyageur.",
+                    ja: "宿泊人数は1名以上を選んでください。",
+                    ru: "Укажите хотя бы одного гостя.",
+                    es: "Indica al menos un huésped.",
+                    ko: "투숙객을 1명 이상 선택하세요."
+                )
             case .invalidLandmark:
-                language.text("Enter an area or landmark of up to 100 characters.", "请输入不超过 100 字的区域或地标。")
-            case .stayTooLong: language.text("Search for stays of up to 30 nights.", "一次最多搜索 30 晚。")
-            case .tooManyGuests: language.text("Search for up to 10 guests.", "一次最多搜索 10 位客人。")
-            case .checkInPast: language.text("Check-in can’t be before today.", "入住日期不能早于今天。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Enter an area or landmark of up to 100 characters.",
+                    zh: "请输入不超过 100 字的区域或地标。",
+                    fr: "Saisissez un quartier ou un repère de 100 caractères maximum.",
+                    ja: "エリアや目印は100文字以内で入力してください。",
+                    ru: "Введите район или ориентир длиной до 100 символов.",
+                    es: "Introduce una zona o punto de referencia de hasta 100 caracteres.",
+                    ko: "지역이나 랜드마크는 100자 이내로 입력하세요."
+                )
+            case .stayTooLong:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Search for stays of up to 30 nights.",
+                    zh: "一次最多搜索 30 晚。",
+                    fr: "Recherche limitée à 30 nuits maximum.",
+                    ja: "1回の検索は最大30泊までです。",
+                    ru: "Можно искать проживание не более чем на 30 ночей.",
+                    es: "Busca estancias de hasta 30 noches.",
+                    ko: "한 번에 최대 30박까지 검색할 수 있습니다."
+                )
+            case .tooManyGuests:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Search for up to 10 guests.",
+                    zh: "一次最多搜索 10 位客人。",
+                    fr: "Recherche limitée à 10 voyageurs maximum.",
+                    ja: "1回の検索は最大10名までです。",
+                    ru: "Можно искать не более чем для 10 гостей.",
+                    es: "Busca para un máximo de 10 huéspedes.",
+                    ko: "한 번에 최대 10명까지 검색할 수 있습니다."
+                )
+            case .checkInPast:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Check-in can’t be before today.",
+                    zh: "入住日期不能早于今天。",
+                    fr: "La date d’arrivée ne peut pas être antérieure à aujourd’hui.",
+                    ja: "チェックイン日は本日以降にしてください。",
+                    ru: "Дата заезда не может быть раньше сегодняшнего дня.",
+                    es: "La entrada no puede ser anterior a hoy.",
+                    ko: "체크인 날짜는 오늘 이전일 수 없습니다."
+                )
             }
         }
     }
@@ -124,9 +231,39 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
 
         func label(_ language: LioLanguage) -> String {
             switch self {
-            case .accepted: language.text("Accepts international guests", "可接待外国人")
-            case .notAccepted: language.text("Doesn’t accept international guests", "不接待外国人")
-            case .unknown: language.text("International guests: check on Trip.com", "是否接待外国人：请在 Trip.com 确认")
+            case .accepted:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Accepts international guests",
+                    zh: "可接待外国人",
+                    fr: "Accepte les voyageurs étrangers",
+                    ja: "外国人宿泊可",
+                    ru: "Принимает иностранных гостей",
+                    es: "Acepta huéspedes internacionales",
+                    ko: "외국인 투숙 가능"
+                )
+            case .notAccepted:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Doesn’t accept international guests",
+                    zh: "不接待外国人",
+                    fr: "N’accepte pas les voyageurs étrangers",
+                    ja: "外国人宿泊不可",
+                    ru: "Не принимает иностранных гостей",
+                    es: "No acepta huéspedes internacionales",
+                    ko: "외국인 투숙 불가"
+                )
+            case .unknown:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "International guests: check on Trip.com",
+                    zh: "是否接待外国人：请在 Trip.com 确认",
+                    fr: "Voyageurs étrangers : vérifier sur Trip.com",
+                    ja: "外国人受入可否：Trip.com で確認",
+                    ru: "Иностранные гости: уточните на Trip.com",
+                    es: "Huéspedes internacionales: confirma en Trip.com",
+                    ko: "외국인 투숙 여부: Trip.com에서 확인"
+                )
             }
         }
     }
@@ -138,15 +275,40 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
         let kind: Kind
 
         func text(_ language: LioLanguage) -> String {
-            let range = min == max ? "¥" + Self.yuan(min) : "¥" + Self.yuan(min) + "–" + Self.yuan(max)
+            let minText = Self.yuan(min, language: language)
+            let maxText = Self.yuan(max, language: language)
+            let range = min == max ? "¥" + minText : "¥" + minText + "–" + maxText
             switch kind {
-            case .live: return language.text("\(range) a night", "每晚 \(range)")
-            case .reference: return language.text("\(range) a night · reference", "参考价 每晚 \(range)")
+            case .live:
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "\(range) a night",
+                    zh: "每晚 \(range)",
+                    fr: "\(range) par nuit",
+                    ja: "1泊 \(range)",
+                    ru: "\(range) за ночь",
+                    es: "\(range) por noche",
+                    ko: "1박 \(range)"
+                )
+            case .reference:
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "\(range) a night · reference",
+                    zh: "参考价 每晚 \(range)",
+                    fr: "\(range) par nuit · indicatif",
+                    ja: "参考価格 1泊 \(range)",
+                    ru: "\(range) за ночь · ориентир",
+                    es: "\(range) por noche · referencia",
+                    ko: "참고가 1박 \(range)"
+                )
             }
         }
 
-        private static func yuan(_ value: Int) -> String {
-            value.formatted(.number.grouping(.automatic).locale(Locale(identifier: "en_US")))
+        private static func yuan(_ value: Int, language: LioLanguage) -> String {
+            let locale = (language == .english || language == .chinese)
+                ? Locale(identifier: "en_US")
+                : language.locale
+            return value.formatted(.number.grouping(.automatic).locale(locale))
         }
     }
 
@@ -156,12 +318,33 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
         let meters: Int
 
         func text(_ language: LioLanguage) -> String {
-            let name = language == .english ? (nameEN ?? nameZH) : nameZH
+            let name = language != .chinese ? (nameEN ?? nameZH) : nameZH
             if meters < 1000 {
-                return language.text("\(meters) m to \(name)", "距\(name) \(meters) 米")
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "\(meters) m to \(name)",
+                    zh: "距\(name) \(meters) 米",
+                    fr: "\(meters) m de \(name)",
+                    ja: "\(name)まで \(meters) m",
+                    ru: "\(meters) м до \(name)",
+                    es: "A \(meters) m de \(name)",
+                    ko: "\(name)까지 \(meters) m"
+                )
             }
-            let km = String(format: "%.1f", (Double(meters) / 100).rounded() / 10)
-            return language.text("\(km) km to \(name)", "距\(name) \(km) 公里")
+            let kmValue = (Double(meters) / 100).rounded() / 10
+            let km = (language == .english || language == .chinese)
+                ? String(format: "%.1f", kmValue)
+                : kmValue.formatted(.number.precision(.fractionLength(1)).locale(language.locale))
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "\(km) km to \(name)",
+                zh: "距\(name) \(km) 公里",
+                fr: "\(km) km de \(name)",
+                ja: "\(name)まで \(km) km",
+                ru: "\(km) км до \(name)",
+                es: "A \(km) km de \(name)",
+                ko: "\(name)까지 \(km) km"
+            )
         }
     }
 
@@ -178,16 +361,16 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
     let booking: URL
 
     func title(_ language: LioLanguage) -> String {
-        language == .english ? (nameEN ?? nameZH) : nameZH
+        language != .chinese ? (nameEN ?? nameZH) : nameZH
     }
 
-    /// The Chinese name under the English one, so travellers can match the sign at the door.
+    /// The Chinese name under the non-Chinese one, so travellers can match the sign at the door.
     func subtitle(_ language: LioLanguage) -> String? {
-        language == .english && nameEN != nil ? nameZH : nil
+        language != .chinese && nameEN != nil ? nameZH : nil
     }
 
     func address(_ language: LioLanguage) -> String {
-        language == .english ? (addressEN ?? addressZH) : addressZH
+        language != .chinese ? (addressEN ?? addressZH) : addressZH
     }
 
     func priceText(_ language: LioLanguage) -> String? { price?.text(language) }
@@ -205,8 +388,28 @@ struct LioHotelResults: Sendable {
 
         func credit(_ language: LioLanguage) -> String {
             switch self {
-            case .gaode: language.text("Hotel list from Gaode (AMap)", "酒店信息来自高德")
-            case .tripCom: language.text("Hotel list from Trip.com", "酒店信息来自 Trip.com")
+            case .gaode:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Hotel list from Gaode (AMap)",
+                    zh: "酒店信息来自高德",
+                    fr: "Liste d’hôtels fournie par Gaode (AMap)",
+                    ja: "ホテル一覧提供：Gaode（高徳地図）",
+                    ru: "Список отелей: Gaode (AMap)",
+                    es: "Lista de hoteles de Gaode (AMap)",
+                    ko: "호텔 목록 제공: Gaode(고덕지도)"
+                )
+            case .tripCom:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Hotel list from Trip.com",
+                    zh: "酒店信息来自 Trip.com",
+                    fr: "Liste d’hôtels fournie par Trip.com",
+                    ja: "ホテル一覧提供：Trip.com",
+                    ru: "Список отелей: Trip.com",
+                    es: "Lista de hoteles de Trip.com",
+                    ko: "호텔 목록 제공: Trip.com"
+                )
             }
         }
     }
@@ -217,11 +420,61 @@ struct LioHotelResults: Sendable {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .near: language.text("the area", "区域")
-            case .checkIn: language.text("the check-in date", "入住日期")
-            case .checkOut: language.text("the checkout date", "退房日期")
-            case .guests: language.text("the guest count", "人数")
-            case .price: language.text("the price range", "价格区间")
+            case .near:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "the area",
+                    zh: "区域",
+                    fr: "le quartier",
+                    ja: "エリア",
+                    ru: "район",
+                    es: "la zona",
+                    ko: "지역"
+                )
+            case .checkIn:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "the check-in date",
+                    zh: "入住日期",
+                    fr: "la date d’arrivée",
+                    ja: "チェックイン日",
+                    ru: "дату заезда",
+                    es: "la fecha de entrada",
+                    ko: "체크인 날짜"
+                )
+            case .checkOut:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "the checkout date",
+                    zh: "退房日期",
+                    fr: "la date de départ",
+                    ja: "チェックアウト日",
+                    ru: "дату выезда",
+                    es: "la fecha de salida",
+                    ko: "체크아웃 날짜"
+                )
+            case .guests:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "the guest count",
+                    zh: "人数",
+                    fr: "le nombre de voyageurs",
+                    ja: "宿泊人数",
+                    ru: "число гостей",
+                    es: "el número de huéspedes",
+                    ko: "투숙 인원"
+                )
+            case .price:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "the price range",
+                    zh: "价格区间",
+                    fr: "la fourchette de prix",
+                    ja: "価格帯",
+                    ru: "диапазон цен",
+                    es: "el rango de precios",
+                    ko: "가격대"
+                )
             }
         }
     }
@@ -229,10 +482,25 @@ struct LioHotelResults: Sendable {
     /// Conditions the list could not use, for the traveller to check on the booking site; nil when all applied.
     func notice(_ language: LioLanguage) -> String? {
         guard !unappliedFilters.isEmpty else { return nil }
-        let locale = Locale(identifier: language == .chinese ? "zh_CN" : "en_US")
-        let list = unappliedFilters.map { $0.title(language) }.formatted(.list(type: .and).locale(locale))
-        return language.text("This list doesn’t take \(list) into account yet. Confirm them on Trip.com before you book.",
-                             "这份列表还没按\(list)筛选，预订前请在 Trip.com 确认。")
+        let titles = unappliedFilters.map { $0.title(language) }
+        let list: String
+        if language == .chinese {
+            list = titles.formatted(.list(type: .and).locale(Locale(identifier: "zh_CN")))
+        } else if language == .english {
+            list = titles.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))
+        } else {
+            list = LioLocalizedFormat.list(titles, kind: .and, language: language)
+        }
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "This list doesn’t take \(list) into account yet. Confirm them on Trip.com before you book.",
+            zh: "这份列表还没按\(list)筛选，预订前请在 Trip.com 确认。",
+            fr: "Cette liste ne prend pas encore en compte \(list). Vérifiez ces critères sur Trip.com avant de réserver.",
+            ja: "この一覧は\(list)で絞り込まれていません。予約前に Trip.com でご確認ください。",
+            ru: "Этот список пока не учитывает \(list). Проверьте их на Trip.com перед бронированием.",
+            es: "Esta lista aún no tiene en cuenta \(list). Confírmalo en Trip.com antes de reservar.",
+            ko: "이 목록에는 아직 \(list) 조건이 반영되지 않았습니다. 예약 전 Trip.com에서 확인하세요."
+        )
     }
 
     let source: Source
@@ -243,9 +511,15 @@ struct LioHotelResults: Sendable {
 
     /// #225 disclosure draft; shown once under the list, only for affiliate hand-offs (wording for JT to confirm).
     static func disclosure(_ language: LioLanguage) -> String {
-        language.text(
-            "Some links are affiliate links. If you book through them, Go2China may earn a commission at no extra cost to you.",
-            "部分链接为推广链接，你通过它预订时，Go2China 可能获得佣金，价格不受影响。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Some links are affiliate links. If you book through them, Go2China may earn a commission at no extra cost to you.",
+            zh: "部分链接为推广链接，你通过它预订时，Go2China 可能获得佣金，价格不受影响。",
+            fr: "Certains liens sont des liens affiliés. Si vous réservez par leur intermédiaire, Go2China peut percevoir une commission sans frais supplémentaires pour vous.",
+            ja: "一部のリンクは提携リンクです。経由して予約された場合、追加料金なしで Go2China が手数料を受け取ることがあります。",
+            ru: "Некоторые ссылки — партнёрские. Если вы бронируете через них, Go2China может получить комиссию без доплаты для вас.",
+            es: "Algunos enlaces son de afiliados. Si reservas a través de ellos, Go2China puede recibir una comisión sin coste adicional para ti.",
+            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다."
         )
     }
 }
@@ -255,13 +529,72 @@ enum LioHotelFailure: Error, Equatable {
 
     func message(_ language: LioLanguage) -> String {
         switch self {
-        case .signInRequired: language.text("Sign in again, then try again.", "请重新登录后重试。")
-        case .notEnabled: language.text("Hotel search isn’t available for this account yet.", "此账号暂未开通酒店搜索。")
+        case .signInRequired:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Sign in again, then try again.",
+                zh: "请重新登录后重试。",
+                fr: "Reconnectez-vous puis réessayez.",
+                ja: "再度サインインしてからお試しください。",
+                ru: "Войдите снова и повторите попытку.",
+                es: "Vuelve a iniciar sesión e inténtalo de nuevo.",
+                ko: "다시 로그인한 뒤 시도해 주세요."
+            )
+        case .notEnabled:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Hotel search isn’t available for this account yet.",
+                zh: "此账号暂未开通酒店搜索。",
+                fr: "La recherche d’hôtels n’est pas encore disponible pour ce compte.",
+                ja: "このアカウントではホテル検索をまだ利用できません。",
+                ru: "Поиск отелей пока недоступен для этого аккаунта.",
+                es: "La búsqueda de hoteles aún no está disponible para esta cuenta.",
+                ko: "이 계정에서는 아직 호텔 검색을 이용할 수 없습니다."
+            )
         case .quotaExceeded:
-            language.text("Hotel search has reached its limit for today. Try again tomorrow.", "今天的酒店搜索次数已用完，请明天再试。")
-        case .rateLimited: language.text("Too many searches right now. Try again later.", "搜索太频繁，请稍后再试。")
-        case .timedOut: language.text("This took too long. Try again.", "搜索超时，请重试。")
-        case .unavailable: language.text("Hotel search isn’t available right now. Try again.", "酒店搜索暂时不可用，请重试。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Hotel search has reached its limit for today. Try again tomorrow.",
+                zh: "今天的酒店搜索次数已用完，请明天再试。",
+                fr: "La limite quotidienne de recherche d’hôtels est atteinte. Réessayez demain.",
+                ja: "本日のホテル検索回数の上限に達しました。明日お試しください。",
+                ru: "Лимит поиска отелей на сегодня исчерпан. Повторите завтра.",
+                es: "Has alcanzado el límite diario de búsquedas de hoteles. Inténtalo mañana.",
+                ko: "오늘 호텔 검색 한도에 도달했습니다. 내일 다시 시도해 주세요."
+            )
+        case .rateLimited:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Too many searches right now. Try again later.",
+                zh: "搜索太频繁，请稍后再试。",
+                fr: "Trop de recherches en peu de temps. Réessayez plus tard.",
+                ja: "検索が集中しています。しばらくしてからお試しください。",
+                ru: "Слишком много запросов. Повторите позже.",
+                es: "Demasiadas búsquedas seguidas. Inténtalo más tarde.",
+                ko: "검색 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+            )
+        case .timedOut:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "This took too long. Try again.",
+                zh: "搜索超时，请重试。",
+                fr: "Délai dépassé. Veuillez réessayer.",
+                ja: "応答に時間がかかりました。もう一度お試しください。",
+                ru: "Время ожидания истекло. Повторите попытку.",
+                es: "La búsqueda tardó demasiado. Inténtalo de nuevo.",
+                ko: "검색 시간이 초과되었습니다. 다시 시도해 주세요."
+            )
+        case .unavailable:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Hotel search isn’t available right now. Try again.",
+                zh: "酒店搜索暂时不可用，请重试。",
+                fr: "La recherche d’hôtels est temporairement indisponible. Réessayez.",
+                ja: "現在ホテル検索を利用できません。もう一度お試しください。",
+                ru: "Поиск отелей сейчас недоступен. Повторите попытку.",
+                es: "La búsqueda de hoteles no está disponible ahora. Inténtalo de nuevo.",
+                ko: "현재 호텔 검색을 이용할 수 없습니다. 다시 시도해 주세요."
+            )
         }
     }
 }

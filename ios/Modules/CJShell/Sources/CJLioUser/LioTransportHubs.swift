@@ -32,22 +32,22 @@ struct LioHubPlace: Decodable, Equatable, Identifiable, Sendable {
     let checkedOn: String?
 
     func name(_ language: LioLanguage) -> String { language == .chinese ? nameZh : nameEn }
-    func secondaryName(_ language: LioLanguage) -> String? { language == .english ? nameZh : nil }
+    func secondaryName(_ language: LioLanguage) -> String? { language != .chinese ? nameZh : nil }
 
-    /// English first in the English UI; the Chinese text when no English was written (the pack says so by
+    /// English first outside Simplified Chinese; the Chinese text when no English was written (the pack says so by
     /// leaving the English field out).
     func toCity(_ language: LioLanguage) -> [String] {
         let english = toCityEn ?? []
-        return language == .english && !english.isEmpty ? english : (toCityZh ?? [])
+        return language != .chinese && !english.isEmpty ? english : (toCityZh ?? [])
     }
 
     func tips(_ language: LioLanguage) -> [String] {
         let english = foreignerTipsEn ?? []
-        return language == .english && !english.isEmpty ? english : (foreignerTipsZh ?? [])
+        return language != .chinese && !english.isEmpty ? english : (foreignerTipsZh ?? [])
     }
 
     func terminalNote(_ terminal: Terminal, _ language: LioLanguage) -> String? {
-        language == .english ? (terminal.noteEn ?? terminal.noteZh) : terminal.noteZh
+        language != .chinese ? (terminal.noteEn ?? terminal.noteZh) : terminal.noteZh
     }
 
     /// The official page, only when it is a plain https URL.
