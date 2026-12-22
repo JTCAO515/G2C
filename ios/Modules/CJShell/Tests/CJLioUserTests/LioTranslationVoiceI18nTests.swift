@@ -38,6 +38,37 @@ struct LioTranslationVoiceI18nTests {
         #expect(LioTranslationLanguage(rawValue: "ar") == nil)
     }
 
+    @Test func enabledCasesRespectI18nPolicyGateAndExcludeUnsupportedLanguages() {
+        #expect(LioTranslationLanguage.enabledCases() == [.english, .chinese])
+        #expect(LioTranslationLanguage.enabledCases(for: .defaultPolicy) == [.english, .chinese])
+
+        let gateOffWithAll = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguages: Set(LioLanguage.allCases))
+        #expect(LioTranslationLanguage.enabledCases(for: gateOffWithAll) == [.english, .chinese])
+        for lang in LioLanguage.allCases {
+            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: .defaultPolicy) == (.english, .chinese))
+        }
+
+        let allSevenPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: Set(LioLanguage.allCases))
+        let allSeven = LioTranslationLanguage.enabledCases(for: allSevenPolicy)
+        #expect(allSeven == LioTranslationLanguage.allCases)
+        #expect(allSeven.count == 7)
+        #expect(!allSeven.map(\.bcp47).contains("zh-Hant"))
+        #expect(!allSeven.map(\.bcp47).contains("ar"))
+        #expect(!allSeven.map(\.rawValue).contains("zh-Hant"))
+        #expect(!allSeven.map(\.rawValue).contains("ar"))
+        #expect(!allSeven.map(\.wireCode).contains("zh-Hant"))
+        #expect(!allSeven.map(\.wireCode).contains("ar"))
+        for lang in LioLanguage.allCases {
+            let expectedSource: LioTranslationLanguage = lang == .chinese ? .english : LioTranslationLanguage(appLanguage: lang)
+            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: allSevenPolicy) == (expectedSource, .chinese))
+        }
+
+        let pilotPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ja, ko, zh-Hant, ar")
+        #expect(LioTranslationLanguage.enabledCases(for: pilotPolicy) == [.english, .chinese, .japanese, .korean])
+        #expect(LioTranslationLanguage.defaultPair(for: .japanese, policy: pilotPolicy) == (.japanese, .chinese))
+        #expect(LioTranslationLanguage.defaultPair(for: .french, policy: pilotPolicy) == (.english, .chinese))
+    }
+
     @Test func recentTranslationDecodingSupportsLegacyAndNormalizedTagsAndRejectsUnsupported() throws {
         let legacyJSON = Data("""
         {

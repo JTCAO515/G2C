@@ -82,6 +82,11 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
     /// Autonym reused from `LioLanguage.nativeDisplayName`.
     var nativeDisplayName: String { appLanguage.nativeDisplayName }
 
+    /// Enabled translation languages in canonical picker order, gated by `policy`.
+    static func enabledCases(for policy: LioI18nPolicy = .defaultPolicy) -> [LioTranslationLanguage] {
+        policy.orderedEnabledLanguages.map(Self.init(appLanguage:))
+    }
+
     /// Default source/target pair for the Translation tool.
     /// Chinese UI keeps `en -> zh`; non-Chinese UI opens as `traveller -> zh`.
     static func defaultPair(for appLanguage: LioLanguage) -> (source: LioTranslationLanguage, target: LioTranslationLanguage) {
@@ -89,6 +94,14 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             return (.english, .chinese)
         }
         return (LioTranslationLanguage(appLanguage: appLanguage), .chinese)
+    }
+
+    /// Policy-gated default pair so disabled app languages fall back safely to `en -> zh`.
+    static func defaultPair(
+        for appLanguage: LioLanguage,
+        policy: LioI18nPolicy
+    ) -> (source: LioTranslationLanguage, target: LioTranslationLanguage) {
+        defaultPair(for: policy.effectiveLanguage(for: appLanguage))
     }
 
     /// Localized name of this translation language in each of the 7 app languages.
@@ -184,7 +197,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .spanish: "по-испански"
             case .korean: "по-корейски"
             }
-        default:
+        case .english, .chinese, .japanese, .korean:
             displayName(in: language)
         }
     }

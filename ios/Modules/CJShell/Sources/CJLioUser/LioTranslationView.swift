@@ -35,6 +35,8 @@ struct LioTextTranslationView: View {
     var onPhoneOnly = false
     /// Default-off build switch (`G2CFaceToFaceEnabled`), overridable for tests.
     var faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
+    /// Default-off 7-language rollout gate (`[.english, .chinese]` until enabled).
+    var i18nPolicy: LioI18nPolicy = .defaultPolicy
     @State private var source: LioTranslationLanguage
     @State private var target: LioTranslationLanguage
     @State private var input = ""
@@ -74,7 +76,8 @@ struct LioTextTranslationView: View {
         isCurrent: @escaping @MainActor () -> Bool,
         relay: LioRelayTranslationClient?,
         onPhoneOnly: Bool = false,
-        faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
+        faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild,
+        i18nPolicy: LioI18nPolicy = .defaultPolicy
     ) {
         self.language = language
         self.history = history
@@ -83,7 +86,8 @@ struct LioTextTranslationView: View {
         self.relay = relay
         self.onPhoneOnly = onPhoneOnly
         self.faceToFaceEnabled = faceToFaceEnabled
-        let pair = LioTranslationLanguage.defaultPair(for: language)
+        self.i18nPolicy = i18nPolicy
+        let pair = LioTranslationLanguage.defaultPair(for: language, policy: i18nPolicy)
         _source = State(initialValue: pair.source)
         _target = State(initialValue: pair.target)
     }
@@ -622,14 +626,25 @@ struct LioTextTranslationView: View {
         .tint(LioTheme.vermilion)
     }
 
+    private var enabledLanguages: [LioTranslationLanguage] {
+        LioTranslationLanguage.enabledCases(for: i18nPolicy)
+    }
+
     private func languagePicker(_ title: String, selection: Binding<LioTranslationLanguage>,
                                 other: Binding<LioTranslationLanguage>) -> some View {
-        Menu {
-            ForEach(LioTranslationLanguage.allCases, id: \.self) { choice in
+        let choices = enabledLanguages
+        return Menu {
+            ForEach(choices, id: \.self) { choice in
                 Button(name(choice)) {
                     let previous = selection.wrappedValue
                     selection.wrappedValue = choice
-                    if choice == other.wrappedValue { other.wrappedValue = previous }
+                    if choice == other.wrappedValue {
+                        if choices.contains(previous) {
+                            other.wrappedValue = previous
+                        } else if let fallback = choices.first(where: { $0 != choice }) {
+                            other.wrappedValue = fallback
+                        }
+                    }
                 }
             }
         } label: {
