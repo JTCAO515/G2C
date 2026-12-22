@@ -31,7 +31,7 @@ import re
 import unicodedata
 
 from .lio_memory_private import _EN_PLACES, _ZH_PLACES, private_categories
-from .lio_memory_quote import has_identifier, verified
+from .lio_memory_quote import _collapse_cjk_sep, has_identifier, verified
 from .text_numbers import _FILLERS, _INVISIBLE
 
 DAY, JOURNEY, LONG_TERM = 'day', 'journey', 'long_term'
@@ -163,7 +163,6 @@ def subject_of(half):
     return PARTY
 
 
-_CJK_SEP = re.compile(r'(?<=[\u3400-\u9fff])[\s\-·.、_‐‑‒–—―－．・･‧]+(?=[\u3400-\u9fff])')
 _SPELLED = re.compile(r'(?<![A-Za-z])(?:[A-Za-z][\s.\-_]){2,}[A-Za-z](?![A-Za-z])')
 _SPELLED_LEAD = re.compile(r'(?<![A-Za-z])([A-Za-z]\s+)((?:[A-Za-z][\s.\-_]){2,}[A-Za-z])(?![A-Za-z])')
 _SPELLED_TIGHT = re.compile(r'(?<![A-Za-z])(?:[A-Za-z][.\-_]){2,}[A-Za-z](?![A-Za-z])')
@@ -180,10 +179,10 @@ def _strip_invisible(text):
 
 
 def _views(text):
-    """The text as written and folded (NFKC, no invisible/combining/filler characters, no gaps or short inline
-    separators inside Chinese words, spelled-out letters joined: "h-a-l-a-l" -> "halal"). The quote check forgives
-    all of these, so the private checks have to as well."""
-    folded = _CJK_SEP.sub('', _strip_invisible(text))
+    """The text as written and folded (NFKC, no invisible/combining/filler characters, no gaps or inline separators
+    inside Chinese words aligned with `lio_memory_quote._ignored()` minus `_STOPS`, spelled-out letters joined:
+    "h-a-l-a-l" -> "halal"). The quote check forgives all of these, so the private checks have to as well."""
+    folded = _collapse_cjk_sep(_strip_invisible(text))
     joined = _SPELLED.sub(lambda m: _SPELLED_SEPS.sub('', m.group()), folded)
     return folded, joined
 

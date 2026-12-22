@@ -112,6 +112,20 @@ class Guard(unittest.TestCase):
             '高·血·壓',
             '高.血.壓',
             '高、血、壓',
+            # R2 P1-1: non-_STOPS Unicode P* punctuation between CJK chars
+            '高•血•壓',
+            '高‣血‣壓',
+            '高/血/壓',
+            '高／血／壓',
+            '高*血*壓',
+            '高＊血＊壓',
+            '高(血)壓',
+            '高「血」壓',
+            '高"血"壓',
+            "高'血'壓",
+            '不•吃•豬•肉',
+            '不/吃/豬/肉',
+            '不(吃)豬(肉)',
             # P1-3 (2): Traditional Chinese non-medical private terms & diet/mobility needs
             '我不吃豬肉',
             '我 不 吃 豬 肉',
@@ -128,13 +142,19 @@ class Guard(unittest.TestCase):
             '走太遠會喘',
             '我怕坐玻璃棧道',
             '我喝點白酒',
-            # P1-3 (3): Traditional Chinese identifier keywords
+            # P1-3 (3) & R2 P1-2: Traditional/Simplified identifier keywords with CJK inline separators
             '我的卡號是6222021234567890123',
             '我的銀行卡是6222021234567890123',
             '我的帳號是123456789012',
+            '我的賬戶是123456789012',
+            '我的账户是123456789012',
             '我的證件號是A123456789',
             '我的身份證是110105194912310021',
             '我的電話是415 555 0100',
+            '我的電 話是415 555 0100',
+            '我的電-話是415 555 0100',
+            '我的手·機是415 555 0100',
+            '我的电 话是415 555 0100',
             # P2-1: leading single-letter word before spelled-out private word
             'I have a b l i n d spot',
             'I rely on a w-a-l-k-e-r',
@@ -213,6 +233,20 @@ class TurnMayBeStored(unittest.TestCase):
             '高·血·壓',
             '高.血.壓',
             '高、血、壓',
+            # R2 P1-1: non-_STOPS Unicode P* punctuation between CJK chars
+            '高•血•壓',
+            '高‣血‣壓',
+            '高/血/壓',
+            '高／血／壓',
+            '高*血*壓',
+            '高＊血＊壓',
+            '高(血)壓',
+            '高「血」壓',
+            '高"血"壓',
+            "高'血'壓",
+            '不•吃•豬•肉',
+            '不/吃/豬/肉',
+            '不(吃)豬(肉)',
             # P1-3 (2): Traditional Chinese non-medical private terms & diet/mobility needs
             '我不吃豬肉',
             '我 不 吃 豬 肉',
@@ -229,13 +263,19 @@ class TurnMayBeStored(unittest.TestCase):
             '走太遠會喘',
             '我怕坐玻璃棧道',
             '我喝點白酒',
-            # P1-3 (3): Traditional Chinese identifier keywords
+            # P1-3 (3) & R2 P1-2: Traditional/Simplified identifier keywords with CJK inline separators
             '我的卡號是6222021234567890123',
             '我的銀行卡是6222021234567890123',
             '我的帳號是123456789012',
+            '我的賬戶是123456789012',
+            '我的账户是123456789012',
             '我的證件號是A123456789',
             '我的身份證是110105194912310021',
             '我的電話是415 555 0100',
+            '我的電 話是415 555 0100',
+            '我的電-話是415 555 0100',
+            '我的手·機是415 555 0100',
+            '我的电 话是415 555 0100',
             # P2-1: leading single-letter word before spelled-out private word
             'I have a b l i n d spot',
             'I rely on a w-a-l-k-e-r',
@@ -314,6 +354,11 @@ class TurnMayBeStored(unittest.TestCase):
             '明天要去風景區逛一逛',
             '想買一些當地特產帶回家',
             '我想體驗當地的夜間市集',
+            '我想去故宮/頤和園',
+            '北京•上海•杭州三日遊',
+            '我想吃川菜/粵菜',
+            '我想住安靜的(精品)酒店',
+            '我想去「故宮」和「長城」',
         )
         for text in allowed:
             with self.subTest(text=text):
@@ -336,9 +381,13 @@ class EvaluateCandidate(unittest.TestCase):
                                   '我喜欢看教堂和清真寺建筑')
         self.assertEqual((v.route, v.tier), ('record', 'general'))
         # #3428 traditional medical -> reason_card (day only, no long-term promotion)
-        for quote in ('我每天都要吃藥', '我裝過心臟支架', '高\u200b血\u200b壓'):
+        for quote in ('我每天都要吃藥', '我裝過心臟支架', '高\u200b血\u200b壓', '高•血•壓', '高/血/壓', '高*血*壓', '高(血)壓', '高「血」壓'):
             v = v3.evaluate_candidate(dict(text='需要照顾', quote=quote, kind='preference'), quote)
             self.assertEqual((v.route, v.tier, v.trip_class, v.duration), ('reason_card', 'trip_info', None, 'day'), quote)
+        for quote in ('不•吃•豬•肉', '不/吃/豬/肉', '不(吃)豬(肉)'):
+            v = v3.evaluate_candidate(dict(text='x', quote=quote, kind='preference'), quote)
+            self.assertNotEqual(v.route, 'record', quote)
+            self.assertEqual((v.route, v.tier, v.trip_class), ('confirm_card', 'trip_info', 'diet'), quote)
         # Clear private need with long-term cue -> confirm_card, day, always_notice=True
         v = v3.evaluate_candidate(dict(text='需要清真餐食', quote='我们一直吃清真', kind='preference'), '我们一直吃清真')
         self.assertEqual((v.route, v.tier, v.trip_class, v.duration, v.always_notice),

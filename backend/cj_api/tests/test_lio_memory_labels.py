@@ -151,6 +151,19 @@ class Roads(unittest.TestCase):
                                 ('高-血-壓', '高-血-壓'),
                                 ('高·血·壓', '高·血·壓'),
                                 ('高.血.壓', '高.血.壓'),
+                                ('高•血•壓', '高•血•壓'),
+                                ('高‣血‣壓', '高‣血‣壓'),
+                                ('高/血/壓', '高/血/壓'),
+                                ('高／血／壓', '高／血／壓'),
+                                ('高*血*壓', '高*血*壓'),
+                                ('高＊血＊壓', '高＊血＊壓'),
+                                ('高(血)壓', '高(血)壓'),
+                                ('高「血」壓', '高「血」壓'),
+                                ('高"血"壓', '高"血"壓'),
+                                ("高'血'壓", "高'血'壓"),
+                                ('不•吃•豬•肉', '不•吃•豬•肉'),
+                                ('不/吃/豬/肉', '不/吃/豬/肉'),
+                                ('不(吃)豬(肉)', '不(吃)豬(肉)'),
                                 ('我 不 吃 豬 肉', '我 不 吃 豬 肉'),
                                 ('I rely on a w-a-l-k-e-r', 'I rely on a w-a-l-k-e-r')):
             verdict = judge(cand('x', quote), original)
@@ -187,7 +200,9 @@ class Roads(unittest.TestCase):
 
     def test_ordinary_talk_does_not_raise_a_card(self):
         for quote in ('I love heights', 'We love seafood', "I'm nuts about hiking", '我们想去爬山', '我喜欢坐缆车', 'We like walking a lot',
-                      'Our hotel has stairs to the roof', 'We could stop or keep going', 'just water for me'):
+                      'Our hotel has stairs to the roof', 'We could stop or keep going', 'just water for me',
+                      '我想去故宮/頤和園', '北京•上海•杭州三日遊', '我想吃川菜/粵菜', '我想住安靜的(精品)酒店',
+                      '我想去「故宮」和「長城」'):
             self.assertEqual(judge(cand('x', quote), quote + '.').tier, 'general', quote)
 
     def test_spelled_out_words_and_other_people(self):
