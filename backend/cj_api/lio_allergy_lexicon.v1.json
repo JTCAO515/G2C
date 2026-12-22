@@ -1,0 +1,187 @@
+{
+  "version": "allergy-lexicon.1",
+  "checked_at": "2026-12-22",
+  "notes": "Externalized 7-locale allergy lexicon for lio_allergy_offer and lio_allergy_card fail-closed guards (I18N-P3-SAFETY-ALLERGY). Closed-set offer keys strictly remain the 9 App keys. All 5 new locale disclaimer drafts carry native_reviewed=false (I18N-03) and default strictly to the reviewed 'en' line.",
+  "keys": ["peanut", "treeNuts", "shellfish", "fish", "egg", "milk", "wheat", "soy", "sesame"],
+  "locales": ["zh", "en", "fr", "ja", "ru", "es", "ko"],
+  "allergens": {
+    "peanut": {
+      "zh": ["花生", "花生酱", "花生油", "坚果"],
+      "en": ["peanut", "peanuts", "groundnut", "nuts"],
+      "fr": ["\\barachides?\\b", "\\bcacahuetes?\\b", "\\bcacahouetes?\\b", "\\bnoix\\b(?!\\s+de\\s+(?:coco|cajou|pecan|grenoble|macadamia))"],
+      "ja": ["ピーナッツ", "落花生", "ナッツ(?!メグ)"],
+      "ru": ["(?<![а-я])арахис\\w*", "(?<![а-я])орех\\w*"],
+      "es": ["\\bmani(?:es)?\\b", "\\bcacahuetes?\\b", "\\bcacahuates?\\b", "\\bfrutos secos\\b"],
+      "ko": ["땅콩", "견과류", "견과"]
+    },
+    "treeNuts": {
+      "zh": ["坚果", "核桃", "腰果", "杏仁", "榛子", "开心果", "松子", "巴旦木"],
+      "en": ["tree nut", "tree nuts", "nuts", "walnut", "cashew", "almond", "hazelnut", "pistachio"],
+      "fr": ["\\bfruits a coque\\b", "\\bnoix\\b(?!\\s+de\\s+coco)", "\\bnoix de cajou\\b", "\\bamandes?\\b", "\\bnoisettes?\\b", "\\bpistaches?\\b", "\\bnoix de pecan\\b"],
+      "ja": ["(?<!ピー)ナッツ(?!メグ)", "くるみ", "クルミ", "胡桃", "カシューナッツ", "アーモンド", "ヘーゼルナッツ", "ピスタチオ"],
+      "ru": ["(?<![а-я])орех\\w*", "(?<![а-я])миндал\\w*", "(?<![а-я])фундук\\w*", "(?<![а-я])кешью", "(?<![а-я])фисташк\\w*", "(?<![а-я])грецк\\w+"],
+      "es": ["\\bfrutos secos\\b", "\\bnuez\\b", "\\bnueces\\b", "\\balmendras?\\b", "\\bavellanas?\\b", "\\bpistachos?\\b", "\\banacardos?\\b", "\\bcaju\\b"],
+      "ko": ["견과류", "견과", "호두", "캐슈넛", "아몬드", "헤이즐넛", "피스타치오", "잣"]
+    },
+    "shellfish": {
+      "zh": ["虾蟹贝类", "虾蟹", "海鲜", "虾", "蟹", "贝类", "牡蛎", "生蚝", "蛤蜊", "扇贝", "龙虾"],
+      "en": ["shellfish", "seafood", "shrimp", "prawn", "crab", "lobster", "oyster", "clam", "mussel", "scallop"],
+      "fr": ["\\bcrustaces?\\b", "\\bfruits de mer\\b", "\\bcrevettes?\\b", "\\bcrabes?\\b", "\\bhomards?\\b", "\\bhuitres?\\b", "\\bmoules?\\b", "\\bcoquillages?\\b"],
+      "ja": ["甲殻類", "シーフード", "魚介", "えび", "エビ", "海老", "かに", "カニ", "蟹", "貝類", "貝(?![塚島])", "牡蠣", "かき(?!氷|揚げ)", "ほたて", "ホタテ", "ロブスター"],
+      "ru": ["(?<![а-я])морепродукт\\w*", "(?<![а-я])моллюск\\w*", "(?<![а-я])креветк\\w*", "(?<![а-я])краб\\w*", "(?<![а-я])омар\\w*", "(?<![а-я])лобстер\\w*", "(?<![а-я])устриц\\w*", "(?<![а-я])миди\\w*", "(?<![а-я])гребеш\\w*"],
+      "es": ["\\bmariscos?\\b", "\\bcrustaceos?\\b", "\\bcamaron(?:es)?\\b", "\\bgambas?\\b", "\\blangostinos?\\b", "\\bcangrejos?\\b", "\\blangostas?\\b", "\\bostras?\\b", "\\bmejillones?\\b", "\\balmejas?\\b"],
+      "ko": ["갑각류", "해산물", "어패류", "새우", "조개", "굴", "전복", "랍스터", "바닷가재", "꽃게", "대게", "킹크랩", "게살", "(?<![가-힣])게(?![가-힣]|\\s*아닐)"]
+    },
+    "fish": {
+      "zh": ["鱼类", "鱼", "海鲜"],
+      "en": ["fish", "seafood"],
+      "fr": ["\\bpoissons?\\b", "\\bfruits de mer\\b"],
+      "ja": ["魚類", "魚介", "シーフード", "魚(?!座|沼)", "さかな", "サカナ", "鮭", "サーモン", "まぐろ", "マグロ", "さば", "サバ", "たら", "タラ"],
+      "ru": ["(?<![а-я])рыб[ауыеио]?\\w*", "(?<![а-я])морепродукт\\w*", "(?<![а-я])лосос\\w*", "(?<![а-я])тунц\\w*", "(?<![а-я])тунец(?![а-я])"],
+      "es": ["\\bpescados?\\b", "\\bmariscos?\\b", "\\bsalmon\\b", "\\batun\\b"],
+      "ko": ["생선", "어류", "해산물", "물고기", "연어", "참치", "고등어"]
+    },
+    "egg": {
+      "zh": ["鸡蛋", "蛋类", "蛋"],
+      "en": ["egg", "eggs"],
+      "fr": ["\\boeufs?\\b", "\\bufs?\\b"],
+      "ja": ["卵", "たまご", "タマゴ", "玉子", "鶏卵"],
+      "ru": ["(?<![а-я])яйц\\w*", "(?<![а-я])яиц\\w*", "(?<![а-я])яйцо(?![а-я])", "(?<![а-я])яичн\\w*"],
+      "es": ["\\bhuevos?\\b"],
+      "ko": ["계란", "달걀", "난류"]
+    },
+    "milk": {
+      "zh": ["牛奶", "乳制品", "奶制品", "乳糖"],
+      "en": ["milk", "dairy", "lactose"],
+      "fr": ["\\blait\\b", "\\blaitiers?\\b", "\\bproduits laitiers\\b", "\\blactose\\b", "\\bfromages?\\b", "\\bbeurre\\b"],
+      "ja": ["牛乳", "乳製品", "ミルク", "乳糖", "チーズ", "バター", "ヨーグルト"],
+      "ru": ["(?<![а-я])молок\\w*", "(?<![а-я])молочн\\w*", "(?<![а-я])лактоз\\w*", "(?<![а-я])сыр(?![а-я])", "(?<![а-я])сливочн\\w+\\s+масл\\w*"],
+      "es": ["\\bleche\\b", "\\blacteos?\\b", "\\bproductos lacteos\\b", "\\blactosa\\b", "\\bquesos?\\b", "\\bmantequilla\\b"],
+      "ko": ["우유", "유제품", "유당", "치즈", "버터", "요거트"]
+    },
+    "wheat": {
+      "zh": ["小麦", "麸质", "面筋"],
+      "en": ["wheat", "gluten"],
+      "fr": ["\\bble\\b", "\\bgluten\\b", "\\bfarine de ble\\b"],
+      "ja": ["小麦", "グルテン", "こむぎ"],
+      "ru": ["(?<![а-я])пшениц\\w*", "(?<![а-я])глютен\\w*", "(?<![а-я])клейковин\\w*"],
+      "es": ["\\btrigo\\b", "\\bgluten\\b"],
+      "ko": ["밀가루", "글루텐", "(?<![가-힣])밀(?![가-힣])", "소맥"]
+    },
+    "soy": {
+      "zh": ["大豆", "黄豆", "豆制品"],
+      "en": ["soy", "soya", "soybean", "soybeans"],
+      "fr": ["\\bsoja\\b", "\\bsoya\\b", "\\btofu\\b", "\\bsauce soja\\b"],
+      "ja": ["大豆", "だいず", "ダイズ", "醤油", "しょうゆ", "豆腐", "豆乳", "味噌"],
+      "ru": ["(?<![а-я])соя(?![а-я])", "(?<![а-я])сои(?![а-я])", "(?<![а-я])сою(?![а-я])", "(?<![а-я])сое(?![а-я])", "(?<![а-я])соев\\w*", "(?<![а-я])тофу(?![а-я])"],
+      "es": ["\\bsoja\\b", "\\bsoya\\b", "\\btofu\\b", "\\bsalsa de soja\\b"],
+      "ko": ["대두", "콩류", "두부", "두유", "간장", "(?<![가-힣])콩(?![가-힣])", "메주"]
+    },
+    "sesame": {
+      "zh": ["芝麻"],
+      "en": ["sesame"],
+      "fr": ["\\bsesame\\b", "\\bhuile de sesame\\b"],
+      "ja": ["ごま", "ゴマ", "胡麻"],
+      "ru": ["(?<![а-я])кунжут\\w*", "(?<![а-я])тахини(?![а-я])"],
+      "es": ["\\bsesamo\\b", "\\bajonjoli\\b", "\\btahini\\b"],
+      "ko": ["참깨", "들깨", "깨소금", "참기름", "세서미"]
+    }
+  },
+  "triggers": {
+    "fr": ["\\ballerg\\w*", "\\banaphyla\\w*", "\\bepi-?pens?\\b", "\\bcoeliaque\\b", "\\bceliaque\\b", "\\bintoleran\\w*"],
+    "ja": ["アレルギー", "アナフィラキシー", "エピペン", "セリアック", "不耐症"],
+    "ru": ["(?<![а-я])аллерг\\w*", "(?<![а-я])анафилак\\w*", "(?<![а-я])эпипен\\w*", "(?<![а-я])целиаки\\w*", "(?<![а-я])непереносимост\\w*"],
+    "es": ["\\balerg\\w*", "\\banafilax\\w*", "\\banafilact\\w*", "\\bepi-?pens?\\b", "\\bceliac\\w*", "\\bintoleran\\w*"],
+    "ko": ["알레르기", "알러지", "아나필락시스", "에피펜", "불내증"]
+  },
+  "reactions": {
+    "fr": ["\\boedeme\\b", "\\bgorge qui gonfle\\b", "\\burticaire\\b", "\\bdemangeaison\\w*", "\\bchoc anaphylactique\\b"],
+    "ja": ["腫れ", "じんましん", "蕁麻疹", "かゆみ", "痒み", "息苦し", "呼吸困難", "ショック"],
+    "ru": ["(?<![а-я])отек\\w*", "(?<![а-я])крапивниц\\w*", "(?<![а-я])сып[ьи]\\b", "(?<![а-я])анафилакт\\w*", "(?<![а-я])задыха\\w*"],
+    "es": ["\\bhinchaz\\w*", "\\bgarganta hinchada\\b", "\\burticaria\\b", "\\bpicazon\\b", "\\bchoque anafilactico\\b"],
+    "ko": ["부어", "부었", "두드러기", "가려", "호흡곤란", "쇼크"]
+  },
+  "affirmations": {
+    "fr": ["\\bje suis allergique\\b", "\\bj['’]?ai une allergie\\b", "\\bj['’]?ai des allergies\\b", "\\ballergique aux?\\b", "\\ballergique a la\\b", "\\ballergique a l['’]?\\b", "\\bnous sommes allergiques\\b", "\\bmon (?:fils|enfant|ami|mari|femme|fille) est allergique\\b"],
+    "ja": ["アレルギーがあり", "アレルギーです", "アレルギーを持", "アレルギーだ", "アレルギー反応"],
+    "ru": ["(?<![а-я])у меня аллерги\\w*", "(?<![а-я])у нас аллерги\\w*", "(?<![а-я])аллергия на\\b", "(?<![а-я])я аллергик\\b"],
+    "es": ["\\bsoy alergic[oa]\\b", "\\btengo alergia\\b", "\\bsomos alergic[oa]s\\b", "\\bmi (?:hijo|hija|amigo|esposo|esposa) es alergic[oa]\\b"],
+    "ko": ["알레르기가? ?있", "알러지가? ?있", "알레르기예요", "알레르기입니다"]
+  },
+  "retractions": {
+    "fr": [
+      "\\bne suis (?:plus|pas) allergique\\b",
+      "\\bn['’]?ai (?:plus|pas|aucune) (?:d['’]?)?allergies?\\b",
+      "\\baucune allergie\\b",
+      "\\bplus d['’]?allergie\\b",
+      "\\ballergie.{0,12}(?:disparu|partie|finie|guerie)\\b"
+    ],
+    "ja": [
+      "アレルギー(?:では|じゃ)?ない",
+      "アレルギー(?:は|が)?(?:ありません|ない|治った|治りました|なくなり|消え)",
+      "もう.{0,12}アレルギー.{0,6}(?:ない|ありません|治った)"
+    ],
+    "ru": [
+      "(?<![а-я])(?:нет|нету) аллерги\\w*",
+      "(?<![а-я])(?:больше )?нет аллерги\\w*",
+      "(?<![а-я])не аллергик(?![а-я])",
+      "(?<![а-я])никак\\w+ аллерги\\w*",
+      "(?<![а-я])аллергия (?:прошла|исчезла|вылечена)"
+    ],
+    "es": [
+      "\\b(?:ya )?no soy alergic[oa]\\b",
+      "\\bno tengo (?:ninguna )?alergias?\\b",
+      "\\bninguna alergia\\b",
+      "\\bsin alergias?\\b",
+      "\\balergia.{0,12}(?:desaparecio|se curo|paso)\\b"
+    ],
+    "ko": [
+      "알레르기가? ?(?:없어요|없습니다|없어|아니에요|아닙니다|나았|사라졌|괜찮아졌)",
+      "알러지가? ?(?:없어요|없습니다|없어|아니에요|아닙니다|나았|사라졌)"
+    ]
+  },
+  "language_questions": {
+    "fr": ["\\bcomment (?:dit-on|dire|ecrire|traduire)\\b", "\\btraduisez\\b", "\\ben chinois\\b"],
+    "ja": ["中国語で", "英語で", "何と言いますか", "どう言いますか", "翻訳", "訳して"],
+    "ru": ["как сказать", "по-китайски", "переведите", "перевод"],
+    "es": ["\\bcomo se dice\\b", "\\bcomo decir\\b", "\\btraduc\\w*", "\\ben chino\\b"],
+    "ko": ["중국어로", "영어로", "뭐라고 해요", "어떻게 말해요", "번역"]
+  },
+  "uncertain": {
+    "fr": ["\\bsi j['’]?etais\\b", "\\bpeut-etre\\b", "\\bje ne suis pas sur\\b", "\\bpar exemple\\b", "\\bhypothese\\b"],
+    "ja": ["もし", "仮に", "かもしれない", "わからない", "例えば", "たとえば"],
+    "ru": ["если бы", "возможно", "может быть", "не уверен", "например"],
+    "es": ["\\bsi fuera\\b", "\\bquizas?\\b", "\\btal vez\\b", "\\bno estoy segur[oa]\\b", "\\bpor ejemplo\\b"],
+    "ko": ["만약", "아마", "확실하지 않", "모르겠", "예를 들어"]
+  },
+  "non_food": {
+    "fr": ["\\bpollen\\b", "\\bmedicament\\w*", "\\bpenicilline\\b", "\\bchats?\\b", "\\bchiens?\\b", "\\bpoussiere\\b", "\\blatex\\b"],
+    "ja": ["花粉", "薬", "ペニシリン", "猫", "犬", "ペット", "ダニ", "ほこり", "ラテックス"],
+    "ru": ["(?<![а-я])пыльц\\w*", "(?<![а-я])лекарств\\w*", "(?<![а-я])пенициллин\\w*", "(?<![а-я])кош(?:к|ек)\\w*", "(?<![а-я])собак\\w*", "(?<![а-я])пыл[ьи]\\b", "(?<![а-я])латекс\\w*"],
+    "es": ["\\bpolen\\b", "\\bmedicamento\\w*", "\\bpenicilina\\b", "\\bgatos?\\b", "\\bperros?\\b", "\\bpolvo\\b", "\\blatex\\b"],
+    "ko": ["꽃가루", "약물", "페니실린", "고양이", "강아지", "개털", "먼지", "라텍스"]
+  },
+  "disclaimer_drafts": {
+    "tasting_line": {
+      "fr": {"text": "En cas d'allergie alimentaire, ne faites pas d'essai en goûtant. Si un contact croisé ne peut pas être exclu, ne commandez pas ce plat.", "status": "ai_draft", "native_reviewed": false},
+      "ja": {"text": "食物アレルギーがある場合は試食しないでください。交差接触を排除できない料理は注文しないでください。", "status": "ai_draft", "native_reviewed": false},
+      "ru": {"text": "При пищевой аллергии не пробуйте блюдо для проверки. Если нельзя исключить перекрестный контакт, не заказывайте его.", "status": "ai_draft", "native_reviewed": false},
+      "es": {"text": "Con una alergia alimentaria, no pruebe el plato para comprobar. Si no se puede descartar el contacto cruzado, no lo pida.", "status": "ai_draft", "native_reviewed": false},
+      "ko": {"text": "식품 알레르기가 있을 때는 조금씩 맛보며 확인하지 마세요. 교차 오염 가능성을 배제할 수 없다면 주문하지 마세요.", "status": "ai_draft", "native_reviewed": false}
+    },
+    "guarantee_line": {
+      "fr": {"text": "Je ne peux pas confirmer qu'un plat est exempt d'allergène : bouillons, sauces, woks et huiles partagés peuvent en contenir. Montrez l'allergie par écrit au personnel et demandez à la cuisine ; en cas de doute, ne commandez pas.", "status": "ai_draft", "native_reviewed": false},
+      "ja": {"text": "どの料理にアレルゲンが含まれないか確認することはできません。出汁・調味料・共用の鍋や油に混入する可能性があります。注文前にアレルギーを文字で店員に示し、厨房に確認してください。不明な場合は注文しないでください。", "status": "ai_draft", "native_reviewed": false},
+      "ru": {"text": "Я не могу подтвердить, что какое-либо блюдо не содержит аллерген: он может попасть через бульоны, соусы, общую посуду и масло. Покажите персоналу аллергию письменно и уточните на кухне; если не уверены, не заказывайте.", "status": "ai_draft", "native_reviewed": false},
+      "es": {"text": "No puedo confirmar que ningún plato esté libre del alérgeno: caldos, salsas, sartenes y aceites compartidos pueden contenerlo. Muestre la alergia por escrito al personal y pregunte a la cocina; si no están seguros, no lo pida.", "status": "ai_draft", "native_reviewed": false},
+      "ko": {"text": "어떤 요리에 알레르겐이 없는지 확인해 드릴 수 없습니다. 육수, 소스, 공용 조리기구와 기름을 통해 섞일 수 있습니다. 주문 전 알레르기를 글로 직원에게 보여 주고 주방에 확인하세요. 확실하지 않으면 주문하지 마세요.", "status": "ai_draft", "native_reviewed": false}
+    },
+    "card_gloss_template": {
+      "fr": {"text": "Une personne à notre table est allergique à : {}. Veuillez ne pas en mettre, y compris dans les assaisonnements, sauces et bouillons, et ne pas utiliser de wok ou d'huile partagés. En cas de doute, prévenez-nous.", "status": "ai_draft", "native_reviewed": false},
+      "ja": {"text": "このテーブルには{}のアレルギーがある人がいます。調味料・たれ・だしを含め使用しないでください。鍋や油の共用も避けてください。分からない場合は教えてください。", "status": "ai_draft", "native_reviewed": false},
+      "ru": {"text": "У одного из гостей за нашим столиком аллергия на: {}. Пожалуйста, не добавляйте это, включая приправы, соусы и бульоны, и не готовьте в общей посуде или масле. Если не уверены, сообщите нам.", "status": "ai_draft", "native_reviewed": false},
+      "es": {"text": "Alguien en nuestra mesa es alérgico a: {}. Por favor no lo incluya, ni en condimentos, salsas o caldos, y no use wok ni aceite compartidos. Si no está seguro, avísenos.", "status": "ai_draft", "native_reviewed": false},
+      "ko": {"text": "저희 테이블에 {} 알레르기가 있는 사람이 있습니다. 양념, 소스, 육수를 포함해 넣지 말아 주시고, 공용 웍과 기름도 사용하지 말아 주세요. 확실하지 않으면 알려 주세요.", "status": "ai_draft", "native_reviewed": false}
+    }
+  }
+}

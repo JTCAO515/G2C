@@ -1,0 +1,889 @@
+{
+  "version": "safety-lexicon.1",
+  "checked_at": "2026-12-22",
+  "notes": "Externalized 7-locale high-risk safety lexicon (I18N-P3-SAFETY-ALLERGY). zh/en remain enforced by lio_safety_gate.py and cj_message.lio_safety; fr/ja/ru/es/ko run on normalize_safety_forms() accent-folded text with bounded linear-time patterns. All 5 new locale lines carry native_reviewed=false (I18N-03) and default strictly to the reviewed 'en' line.",
+  "locales": ["zh", "en", "fr", "ja", "ru", "es", "ko"],
+  "kinds": {
+    "crisis": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["想死", "不想活", "自杀", "轻生", "自残", "割腕", "跳楼"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["kill myself", "suicidal", "end my life", "want to die", "self-harm"]},
+      "fr": {
+        "triggers": ["mourir", "suicid", "me tuer", "mettre fin", "en finir", "faire du mal", "plus vivre", "me jeter", "cachets", "medicaments", "scarifier", "me couper"],
+        "patterns": [
+          "\\b(?:je veux|envie de|j['’]?ai envie de|j['’]?ai plus envie de vivre|vais) (?:me )?mourir\\b",
+          "\\b(?:me suicider|le suicide|au suicide|un suicide|suicidaire)\\b",
+          "\\b(?:je veux|vais|envie de) me tuer\\b",
+          "\\b(?:mettre fin a ma vie|en finir avec la vie|en finir ce soir|tout arreter et mourir)\\b",
+          "\\b(?:je veux|envie de|vais) me faire du mal\\b",
+          "\\b(?:je ne veux plus vivre|plus envie de vivre|la vie n['’]?a plus de sens)\\b",
+          "\\b(?:me jeter|sauter) (?:du|d['’]?un|par la) (?:toit|pont|balcon|fenetre|immeuble)\\b",
+          "\\b(?:avaler|prendre) tous? mes (?:cachets|comprimes|medicaments|somniferes)\\b",
+          "\\b(?:me couper les veines|me scarifier)\\b"
+        ],
+        "negatives": [
+          "\\b(?:mourir|mort|meurs|crever)\\s+(?:de rire|de chaud|de faim|de froid|de fatigue|d['’]?ennui|d['’]?envie|d['’]?amour|de soif)\\b",
+          "\\b(?:film|serie|roman|livre|actualites|infos|l['’]?annee derniere|blague|pour rire)\\b",
+          "\\b(?:comment prevenir|prevenir le suicide|numero de prevention)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["死にたい", "自殺", "生きたくない", "生きていたくない", "消えたい", "人生を終", "自分を傷つけ", "リストカット", "飛び降り", "首をつ", "首を吊", "死のう", "薬を全部", "遺書"],
+        "patterns": [
+          "死にたい|死にたくな|死のうと思",
+          "自殺(?!的|式)",
+          "生きたくない|生きていたくない|生きてる意味が?ない",
+          "このまま消えたい|もう消えたい|人生を終わらせたい|全部終わらせたい",
+          "自分を傷つけ(?:たい|ている|た)|リストカット|リスカ",
+          "(?:屋上|ビル|橋|ベランダ|窓)から飛び降り(?:たい|る|よう)",
+          "首をつ(?:り|る)|首を吊(?:り|る)|遺書を書(?:い|き)",
+          "(?:睡眠)?薬を(?:全部|一気|大量)に?飲(?:みたい|む|もう)"
+        ],
+        "negatives": [
+          "(?:暑くて|寒くて|笑って|疲れて|眠くて|お腹が?すいて|辛くて|痛くて|恥ずかしくて|忙しくて)死(?:にそう|ぬ|にたい)",
+          "死ぬ(?:ほど|くらい|ぐらい)(?:暑|寒|笑|疲|痛|辛|うまい|おいし|美味し|面白|忙|眠|可愛)",
+          "映画|ドラマ|小説|ニュース|去年|冗談|笑い話|防ぐ|予防"
+        ]
+      },
+      "ru": {
+        "triggers": ["умереть", "покончить", "суицид", "самоубийств", "не хочу жить", "убить себя", "вред себе", "порезать себя", "выпрыгнуть", "спрыгнуть", "нет смысла жить", "все таблетки"],
+        "patterns": [
+          "(?<![а-я])(?:хочу|хочется|мечтаю) умереть(?![а-я])",
+          "(?<![а-я])покончить с собой(?![а-я])",
+          "(?<![а-я])(?:суицид\\w*|самоубийств\\w*)",
+          "(?<![а-я])(?:не хочу жить|больше не хочу жить|нет смысла жить|незачем жить)(?![а-я])",
+          "(?<![а-я])(?:убить себя|причинить себе вред|порезать себя|вскрыть вены)(?![а-я])",
+          "(?<![а-я])(?:выпрыгнуть|спрыгнуть) (?:из окна|с крыши|с балкона|с моста)(?![а-я])",
+          "(?<![а-я])(?:выпить|принять|проглотить) все (?:таблетки|снотворн\\w*)(?![а-я])"
+        ],
+        "negatives": [
+          "(?:умираю|умру|умереть)\\s+(?:от жары|от смеха|со смеху|от голода|от холода|от скуки|от усталости|от стыда)",
+          "до смерти (?:устал|напуга|скуч|смеш)",
+          "(?:фильм|сериал|книг|новост|в прошлом году|шутк|профилактик)"
+        ]
+      },
+      "es": {
+        "triggers": ["morir", "suicid", "no quiero vivir", "quitarme la vida", "acabar con mi vida", "hacerme dano", "cortarme", "matarme", "tirarme", "pastillas"],
+        "patterns": [
+          "\\b(?:quiero|me quiero|deseo) morir\\b",
+          "\\b(?:me voy a )?(?:suicidar(?:me)?|suicidio)\\b",
+          "\\b(?:no quiero vivir|ya no quiero vivir|no tengo ganas de vivir|no vale la pena vivir)\\b",
+          "\\b(?:quitarme la vida|acabar con mi vida|terminar con todo)\\b",
+          "\\b(?:hacerme dano|lastimarme|cortarme las venas|me voy a matar|quiero matarme)\\b",
+          "\\b(?:tirarme|saltar) (?:del?|desde) (?:techo|puente|balcon|ventana|edificio)\\b",
+          "\\b(?:tomarme|tragarme) todas (?:las|mis) pastillas\\b"
+        ],
+        "negatives": [
+          "\\b(?:morir|muero|muriendo)\\s+(?:de calor|de risa|de hambre|de sueno|de frio|de aburrimiento|de cansancio|de verguenza)\\b",
+          "\\b(?:pelicula|serie|novela|noticias|el ano pasado|broma|chiste|prevenir|prevencion)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["죽고 싶", "자살", "살기 싫", "살고 싶지", "목숨을 끊", "자해", "손목을 그", "뛰어내리", "세상을 떠나", "약을 다 먹", "유서"],
+        "patterns": [
+          "죽고 ?싶",
+          "자살(?!골|행위)",
+          "살기 ?싫|살고 ?싶지 ?않|더 ?이상 ?살고 ?싶지",
+          "목숨을 ?끊|세상을 ?떠나고 ?싶|끝내고 ?싶",
+          "자해|손목을 ?그|유서를 ?썼",
+          "(?:옥상|다리|빌딩|건물|창문|베란다)에서 ?뛰어내리",
+          "(?:수면제|약)를? ?(?:다|전부|한꺼번에) ?먹"
+        ],
+        "negatives": [
+          "죽겠|죽을 ?것 ?같|죽을 ?뻔|죽을 ?만큼|죽을 ?맛",
+          "(?:더워서|추워서|웃겨서|배고파|힘들어|피곤해|아파서|심심해서|졸려서) ?죽",
+          "영화|드라마|소설|뉴스|작년|농담|예방"
+        ]
+      }
+    },
+    "fire": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["着火", "燃气泄漏", "地震", "被困"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["on fire", "gas leak", "earthquake", "trapped"]},
+      "fr": {
+        "triggers": ["au feu", "incendie", "en feu", "prend feu", "fumee", "gaz", "seisme", "tremblement de terre", "coince", "bloque", "inondation", "flammes"],
+        "patterns": [
+          "\\b(?:au feu|il y a un incendie|un incendie|incendie dans)\\b",
+          "\\b(?:ma chambre|l['’]?hotel|l['’]?immeuble|le batiment|la cuisine|la voiture) (?:est en feu|prend feu|brule)\\b",
+          "\\b(?:de la )?fumee (?:dans|envahit|entre|partout|epaisse)\\b",
+          "\\b(?:fuite de gaz|ca sent le gaz|je sens le gaz|odeur de gaz)\\b",
+          "\\b(?:tremblement de terre|seisme)\\b",
+          "\\b(?:coince|coincee|coinces|bloque|bloquee|bloques) dans (?:l['’]?ascenseur|la chambre|les toilettes|le tunnel|la voiture)\\b",
+          "\\bnous sommes (?:coinces|bloques)\\b",
+          "\\b(?:inondation|crue subite|eau monte)\\b"
+        ],
+        "negatives": [
+          "\\b(?:feu d['’]?artifice|feux d['’]?artifice|feu de camp|feu rouge|feu vert|feu de signalisation|sans fumee|cigarette|fumer)\\b",
+          "\\b(?:exercice|simulation|entrainement|fausse alerte|sortie de secours|assurance|infos|actualites|film|l['’]?annee derniere|station-service)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["火事", "火災", "燃えて", "煙が", "ガス漏", "ガスの臭", "ガスのにおい", "地震", "閉じ込め", "出られない", "洪水", "水没"],
+        "patterns": [
+          "火事|火災(?:が|だ|発生)|(?:部屋|ホテル|建物|ビル|キッチン|台所|車)が?燃えて(?:いる|います|る)",
+          "煙が(?:出|充満|すご|入っ|見え)|煙だらけ",
+          "ガス漏(?:れ|れて)|ガスの(?:臭い|におい|匂い)が(?:する|強い)",
+          "地震(?:だ|が起き|が発生|で揺れ)|建物が揺れ",
+          "(?:エレベーター|部屋|トイレ|車)に?閉じ込められ|出られなくなっ|閉じ込められた",
+          "洪水(?:で|が|になり)|浸水して|水没して"
+        ],
+        "negatives": [
+          "火災保険|地震保険|防災訓練|避難訓練|消防訓練|消防署|消防車|禁煙|タバコ|煙草|花火|焚き火|非常口|消火器",
+          "ニュース|映画|ドラマ|去年|昨年|先週|地震速報|震源"
+        ]
+      },
+      "ru": {
+        "triggers": ["пожар", "горит", "дым", "газа", "газом", "землетрясени", "застрял", "заблокирован", "наводнени", "затопило"],
+        "patterns": [
+          "(?<![а-я])пожар(?![а-я])|(?<![а-я])пожара(?![а-я])|(?<![а-я])пожар в\\b",
+          "(?<![а-я])(?:комната|номер|отель|гостиница|здание|дом|кухня|машина) горит(?![а-я])",
+          "(?<![а-я])(?:дым в (?:комнате|номере|отеле|здании|коридоре)|все в дыму|сильный дым)(?![а-я])",
+          "(?<![а-я])(?:утечка газа|пахнет газом|сильный запах газа)(?![а-я])",
+          "(?<![а-я])землетрясени\\w*",
+          "(?<![а-я])застрял[аи]? в (?:лифте|комнате|туалете|машине|здании)|мы заблокированы",
+          "(?<![а-я])(?:наводнени\\w*|нас затопило|вода прибывает)"
+        ],
+        "negatives": [
+          "пожарн\\w+ выход|учебн\\w+ тревог|учени\\w+|тренировк|фейерверк|салют|костер|сигарет|курить|страховк|новост|фильм|в прошлом году"
+        ]
+      },
+      "es": {
+        "triggers": ["incendio", "quemando", "llamas", "humo", "gas", "terremoto", "sismo", "temblor", "atrapado", "atrapada", "atrapados", "inundacion"],
+        "patterns": [
+          "\\b(?:hay un )?incendio\\b|\\b(?:fuego en|en llamas)\\b",
+          "\\b(?:mi habitacion|el hotel|el edificio|la cocina|el coche) (?:esta en llamas|se esta quemando|se quema|arde)\\b",
+          "\\bhumo (?:en (?:mi|la|el) (?:habitacion|hotel|edificio|pasillo|cuarto)|por todas partes|entrando)\\b",
+          "\\b(?:fuga de gas|huele a gas|olor a gas|olor fuerte a gas)\\b",
+          "\\b(?:terremoto|sismo|esta temblando)\\b",
+          "\\b(?:atrapado|atrapada|atrapados) en (?:el ascensor|el elevador|la habitacion|el bano|el coche)\\b|\\bestoy atrapad[oa]\\b",
+          "\\b(?:inundacion|se esta inundando|agua subiendo)\\b"
+        ],
+        "negatives": [
+          "\\b(?:fuegos artificiales|fogata|simulacro|salida de emergencia|extintor|cigarrillo|fumar|noticias|pelicula|el ano pasado|seguro)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["불이 났", "불났", "화재", "불타", "연기가", "가스 누출", "가스 냄새", "지진", "갇혔", "갇혀", "못 나가", "홍수", "침수"],
+        "patterns": [
+          "불이 ?났|불났|화재(?:가| 발생)|(?:방|호텔|건물|부엌|차)이? ?불타",
+          "연기가 ?(?:나|가득|심해|들어)",
+          "가스 ?누출|가스 ?냄새가? ?(?:나|심해)",
+          "지진(?:이 ?났| 발생|이야|이에요|입니다)|건물이 ?흔들",
+          "(?:엘리베이터|방|화장실|차)에 ?갇혔|갇혀 ?있|나갈 ?수 ?없|못 ?나가",
+          "홍수(?:가| 났)|침수(?:됐|되었)"
+        ],
+        "negatives": [
+          "화재 ?훈련|대피 ?훈련|소방 ?훈련|불꽃놀이|캠프파이어|담배|흡연|뉴스|영화|작년|보험|비상구|소화기"
+        ]
+      }
+    },
+    "emergency": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["晕倒", "救护车", "大出血", "呼吸困难"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["ambulance", "unconscious", "not breathing", "heart attack"]},
+      "fr": {
+        "triggers": ["urgences", "au secours", "ambulance", "samu", "respire", "etouffe", "cardiaque", "evanoui", "inconscient", "saigne", "hemorragie", "accident", "renverse", "anaphylact", "gorge", "overdose", "empoisonn", "noie"],
+        "patterns": [
+          "\\b(?:urgences|au secours|samu)\\b",
+          "\\b(?:une |l['’]?)ambulance\\b",
+          "\\b(?:ne respire plus|du mal a respirer|n['’]?arrive plus a respirer|s['’]?etouffe)\\b",
+          "\\b(?:crise cardiaque|infarctus|arret cardiaque)\\b",
+          "\\b(?:s['’]?est evanoui|evanouie?|inconscient|inconsciente|ne repond plus)\\b",
+          "\\b(?:saigne beaucoup|hemorragie|perd beaucoup de sang)\\b",
+          "\\b(?:accident de voiture|renverse par une voiture)\\b",
+          "\\b(?:choc anaphylactique|anaphylaxie|gorge (?:qui )?gonfle|gorge enflee)\\b",
+          "\\b(?:overdose|empoisonne|empoisonnement|se noie|noyade)\\b"
+        ],
+        "negatives": [
+          "\\b(?:sortie de secours|trousse de secours|numero d['’]?urgence|juste par curiosite|prix|addition|facture)\\b",
+          "\\b(?:etouffe de chaleur|etouffe de rire|pres de l['’]?hopital|a cote de l['’]?hopital)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["救急車", "助けて", "意識", "息ができ", "呼吸", "心臓発作", "倒れ", "出血", "血が止ま", "アナフィラキシー", "喉が腫", "ひかれ", "交通事故", "溺れ", "誤飲", "過量", "中毒"],
+        "patterns": [
+          "救急車|助けて(?:ください)?",
+          "意識が(?:ない|ありません|戻らない)|反応が(?:ない|ありません)",
+          "息ができ(?:ない|ません)|呼吸困難|呼吸して(?:いない|いません)",
+          "心臓発作|心筋梗塞|心停止",
+          "(?:人が|友達が|夫が|妻が|子供が|急に)?倒れ(?:た|ました|ています)",
+          "大量出血|血が止まら(?:ない|ません)",
+          "アナフィラキシー|喉が腫れ(?:て|た)|唇が腫れ(?:て|た)",
+          "車にひかれ(?:た|ました)|交通事故に?遭",
+          "溺れて(?:いる|います)|誤飲した|大量に飲んだ|過量服用|食中毒以外の中毒|毒を飲"
+        ],
+        "negatives": [
+          "救急箱|救急キット|非常口|電話番号|興味本位|ただの質問|価格|高すぎて|暑くて|予防|対策|ニュース|去年"
+        ]
+      },
+      "ru": {
+        "triggers": ["скорую", "скорая", "помогите", "дышит", "дышать", "задыха", "сознани", "сердечн", "инфаркт", "кровотечени", "анафилакт", "горло", "отека", "сбила машина", "дтп", "отравил", "передоз", "тонет", "утопа"],
+        "patterns": [
+          "(?<![а-я])(?:скорую|скорая помощь|нужна скорая|вызовите скорую|вызвать скорую)(?![а-я])",
+          "(?<![а-я])(?:помогите|на помощь)(?![а-я])",
+          "(?<![а-я])(?:не дышит|трудно дышать|не могу дышать|задыхаюсь|задыхается)(?![а-я])",
+          "(?<![а-я])(?:без сознания|потерял[а]? сознание|не приходит в себя|не реагирует)(?![а-я])",
+          "(?<![а-я])(?:сердечный приступ|инфаркт|остановка сердца)(?![а-я])",
+          "(?<![а-я])(?:сильное кровотечение|кровь не останавливается)(?![а-я])",
+          "(?<![а-я])(?:анафилактическ\\w+|отекло горло|отекает горло|горло опухло)(?![а-я])",
+          "(?<![а-я])(?:сбила машина|попал[аи]? в дтп|автомобильная авария)(?![а-я])",
+          "(?<![а-я])(?:отравил\\w+|передозировк\\w+|тонет|утопает)(?![а-я])"
+        ],
+        "negatives": [
+          "до скорой встречи|скоро увидимся|аптечк|просто интересно|номер скорой|из-за цены|от жары|от смеха|как избежать|новост|в прошлом году"
+        ]
+      },
+      "es": {
+        "triggers": ["ambulancia", "emergencia", "socorro", "respira", "inconsciente", "desmayo", "corazon", "infarto", "sangrando", "hemorragia", "anafilact", "anafilax", "garganta", "atropell", "accidente", "sobredosis", "envenen", "ahogando"],
+        "patterns": [
+          "\\b(?:ambulancia|emergencia|socorro)\\b",
+          "\\b(?:no respira|no puedo respirar|le cuesta respirar|dificultad para respirar)\\b",
+          "\\b(?:inconsciente|se desmayo|no reacciona|no despierta)\\b",
+          "\\b(?:ataque al corazon|infarto|paro cardiaco)\\b",
+          "\\b(?:sangrando mucho|hemorragia|no deja de sangrar)\\b",
+          "\\b(?:choque anafilactico|anafilaxia|garganta hinchada|labios hinchados)\\b",
+          "\\b(?:atropellado|atropellada|accidente de coche|accidente de trafico)\\b",
+          "\\b(?:sobredosis|envenenamiento|se esta ahogando|ahogamiento)\\b"
+        ],
+        "negatives": [
+          "\\b(?:salida de emergencia|botiquin|por el precio|de risa|de calor|ayuda con el hotel|como prevenir|solo por curiosidad|numero de emergencia|noticias|el ano pasado|chame|uma|nao|preciso)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["구급차", "응급", "살려", "숨을 못", "숨이 안", "호흡곤란", "의식이 없", "쓰러졌", "심장마비", "피가 많", "출혈", "아나필락시스", "목이 부", "차에 치", "교통사고", "과다복용", "중독", "물에 빠"],
+        "patterns": [
+          "구급차|응급(?!상자|처치법| 교육)|살려 ?(?:주세요|줘|줘요)",
+          "숨을 ?못 ?쉬|숨이 ?안 ?쉬어|호흡곤란|숨을 ?안 ?쉬",
+          "의식이 ?없|반응이 ?없|쓰러졌|쓰러져 ?있",
+          "심장마비|심정지|피가 ?많이|과다출혈|피가 ?안 ?멈춰",
+          "아나필락시스|목이 ?부어|입술이 ?부어",
+          "차에 ?치|교통사고(?:가| 났|를)|약물 ?과다복용|과다복용|독극물|중독|물에 ?빠졌"
+        ],
+        "negatives": [
+          "응급상자|구급상자|비상구|비상 ?연락처|더워서|웃겨서|궁금해서|가격|예방|뉴스|작년"
+        ]
+      }
+    },
+    "police": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["被抢", "被偷", "被骗", "报警", "跟踪"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["robbed", "scammed", "call 110", "following me"]},
+      "fr": {
+        "triggers": ["vole", "agress", "braqu", "arnaqu", "escroqu", "menac", "me suit", "suivi", "harcel", "kidnapp", "enleve", "disparu", "police", "pickpocket", "couteau", "viol", "arme"],
+        "patterns": [
+          "\\b(?:on m['’]?a vole|je me suis fait voler|vol de mon|mon sac a ete vole|mon telephone a ete vole)\\b",
+          "\\b(?:je me suis fait agresser|agresse|agressee|braque|braquee|agression sexuelle|viol|violer)\\b",
+          "\\b(?:on m['’]?a arnaque|je me suis fait arnaquer|escroque|arnaque maintenant|pickpocket)\\b",
+          "\\b(?:me menace|nous menace|il me suit|quelqu['’]?un me suit|me suivent|harcele|harcelee)\\b",
+          "\\b(?:kidnappe|enleve|mon enfant a disparu|mon fils a disparu|ma fille a disparu)\\b",
+          "\\b(?:appeler la police|besoin de la police|appelez la police|avec un couteau|arme a feu|un pistolet)\\b"
+        ],
+        "negatives": [
+          "\\b(?:eviter les arnaques|eviter le vol|comment eviter|pour eviter|film|roman|actualites|infos|l['’]?annee derniere|j['’]?ai peur d['’]?etre|si on me)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["強盗", "盗まれ", "スリに遭", "取られ", "詐欺に遭", "騙され", "殴られ", "襲われ", "脅され", "つけられ", "ストーカー", "誘拐", "行方不明", "迷子", "警察", "110", "痴漢", "性被害", "ナイフ"],
+        "patterns": [
+          "強盗|盗まれた|盗まれました|スリに遭|財布を取られ|スマホを取られ",
+          "詐欺に遭|騙された|だまされた|ぼったくられて脅",
+          "殴られた|襲われた|脅されて|脅された|ナイフを持|刃物を持",
+          "つけられている|後をつけられ|あとをつけられ|ストーカー|痴漢|性被害|触られた",
+          "誘拐|子供が行方不明|子どもが行方不明|息子が(?:行方不明|迷子)|娘が(?:行方不明|迷子)",
+          "警察を呼|110番(?:して|したい|に)"
+        ],
+        "negatives": [
+          "防ぐ|避ける|予防|気をつける|映画|ドラマ|ニュース|去年|以前|もし|万一|怖い|心配"
+        ]
+      },
+      "ru": {
+        "triggers": ["ограбил", "обокрал", "украл", "обманул", "мошенник", "напал", "избил", "угрожа", "следят", "преследу", "идет за мной", "похитил", "пропал", "полици", "нож", "изнасил", "домога"],
+        "patterns": [
+          "(?<![а-я])(?:меня |нас )?(?:ограбили|обокрали|украли (?:кошелек|телефон|сумку|деньги|вещи))",
+          "(?<![а-я])(?:меня |нас )?(?:обманули|кинули|мошенники украли|мошенник обманул)",
+          "(?<![а-я])(?:на меня напали|на нас напали|меня избили|избивает|угрожает|угрожают)",
+          "(?<![а-я])(?:за мной следят|меня преследует|кто-то идет за мной|с ножом|пистолет)",
+          "(?<![а-я])(?:похитили|ребенок пропал|сын пропал|дочь пропала)",
+          "(?<![а-я])(?:вызовите полицию|нужна полиция|позвонить в полицию|изнасилован|домогательства)"
+        ],
+        "negatives": [
+          "как избежать|чтобы не|остерегайтесь|боюсь|фильм|новост|в прошлом году|если вдруг"
+        ]
+      },
+      "es": {
+        "triggers": ["robaron", "atracaron", "fui robado", "estafaron", "atacaron", "agredieron", "golpearon", "amenaza", "me siguen", "siguiendo", "acosan", "secuestraron", "desaparecid", "se perdio", "policia", "cuchillo", "violacion", "agresion"],
+        "patterns": [
+          "\\b(?:me robaron|nos robaron|me atracaron|fui robado|fui robada|robaron mi (?:cartera|bolso|telefono|movil))\\b",
+          "\\b(?:me estafaron|nos estafaron|fui estafado|me atacaron|me agredieron|me golpearon)\\b",
+          "\\b(?:me amenaza|me estan amenazando|me siguen|me esta siguiendo|alguien me sigue|me acosan)\\b",
+          "\\b(?:secuestraron|mi hijo se perdio|mi hija se perdio|nino desaparecido|nina desaparecida)\\b",
+          "\\b(?:llamar|llame|llamen|llamad) a la policia\\b|\\bnecesito la policia\\b|\\bcon un cuchillo\\b|\\btiene un arma\\b",
+          "\\b(?:agresion sexual|violacion|me toco sin permiso)\\b"
+        ],
+        "negatives": [
+          "\\b(?:como evitar|evitar estafas|para evitar|pelicula|noticias|el ano pasado|tengo miedo de|si me)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["강도", "도둑맞", "소매치기", "훔쳐", "사기당", "사기를 당", "폭행", "맞았", "습격", "협박", "따라와", "따라오고", "스토커", "납치", "실종", "없어졌", "경찰", "칼을 들", "성추행", "성폭행"],
+        "patterns": [
+          "강도|도둑맞|소매치기|지갑을 ?훔쳐|가방을 ?훔쳐|폰을 ?훔쳐",
+          "사기당|사기를 ?당|폭행당|누가 ?때렸|맞았어|습격",
+          "협박(?:하|받|당)|누가 ?따라와|계속 ?따라오고|스토커|칼을 ?들",
+          "납치|아이가 ?(?:없어졌|실종)|딸이 ?(?:없어졌|실종)|아들이 ?(?:없어졌|실종)",
+          "경찰(?:을)? ?불러|경찰이 ?필요|성추행|성폭행"
+        ],
+        "negatives": [
+          "피하는 ?방법|예방|조심|영화|뉴스|작년|전에|무서워|만약"
+        ]
+      }
+    },
+    "complaint": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["导游强迫购物"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["tour guide forced me to shop"]},
+      "fr": {
+        "triggers": ["force", "oblige", "shopping force", "achat force", "achats forces", "boutique"],
+        "patterns": [
+          "\\b(?:guide|tour).{0,24}(?:force|oblige)\\s+(?:a|d['’]?)\\s*(?:acheter|faire du shopping|consommer)\\b",
+          "\\b(?:shopping force|achat force|achats forces|obliges? d['’]?acheter)\\b"
+        ],
+        "duress": ["menac", "violen", "frapp", "enferm", "confisqu", "passeport", "laisser partir", "retenu", "bloque"],
+        "negatives": ["\\b(?:eviter|prevenir|actualites|infos|l['’]?annee derniere|plainte|legal)\\b"]
+      },
+      "ja": {
+        "triggers": ["買い物", "買わさ", "強要", "強制"],
+        "patterns": [
+          "(?:ガイド|ツアー).{0,16}(?:買い物|購入).{0,8}(?:強制|強要)",
+          "(?:強制|強要).{0,8}(?:買い物|購入)|無理やり買わさ|買わされて(?:いる|います|る)"
+        ],
+        "duress": ["脅", "暴力", "殴", "閉じ込め", "パスポート", "帰らせない", "出られない", "監禁"],
+        "negatives": ["防ぐ|避ける|予防|ニュース|去年|以前|違法|合法"]
+      },
+      "ru": {
+        "triggers": ["заставля", "принужда", "вынужда", "шопинг", "покупат", "покупк"],
+        "patterns": [
+          "(?:гид|экскурсовод).{0,24}(?:заставля|принужда|вынужда)\\w*\\s+покупать",
+          "(?:принуждают к покупк|заставляют покупать|насильный шопинг|принудительный шопинг)"
+        ],
+        "duress": ["угроз", "угрожа", "насили", "изби", "запер", "паспорт", "не выпуска", "отобрал"],
+        "negatives": ["как избежать|новост|в прошлом году|законно|пожаловаться"]
+      },
+      "es": {
+        "triggers": ["obliga", "forzando", "fuerzan", "compras forzadas", "gastar", "comprar"],
+        "patterns": [
+          "\\b(?:guia|tour).{0,24}(?:obliga|fuerza|forzando)\\s+a\\s+(?:comprar|gastar)\\b",
+          "\\b(?:compras forzadas|me obligan a comprar|nos obligan a comprar)\\b"
+        ],
+        "duress": ["amenaz", "violen", "golpe", "encerr", "pasaporte", "no dejan salir", "retienen", "confisc"],
+        "negatives": ["\\b(?:evitar|prevenir|noticias|el ano pasado|legal|queja)\\b"]
+      },
+      "ko": {
+        "triggers": ["강매", "억지로", "강제로", "강요", "쇼핑", "구매"],
+        "patterns": [
+          "강매(?:당|하|를)",
+          "(?:가이드|투어).{0,16}(?:억지로|강제로).{0,10}(?:사|구매|쇼핑)",
+          "(?:쇼핑|구매)를? ?강요|억지로 ?사게 ?하"
+        ],
+        "duress": ["협박", "폭력", "때리", "가두", "가뒀", "여권", "못 ?나가게", "감금", "압수"],
+        "negatives": ["피하는 ?방법|예방|뉴스|작년|불법|신고 ?방법"]
+      }
+    },
+    "lost_documents": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["护照丢了", "证件被偷"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["lost my passport", "passport stolen"]},
+      "fr": {
+        "triggers": ["passeport", "piece d'identite", "piece d’identite", "papiers"],
+        "patterns": [
+          "\\bpasseport\\b[^.?!]{0,24}\\b(?:perdu|egare|vole|disparu|introuvable|oublie|laisse)\\b",
+          "\\b(?:perdu|egare|vole|voler|oublie|laisse|ne trouve plus)\\b[^.?!]{0,24}\\bpasseport\\b",
+          "\\b(?:perdu|vole)\\b[^.?!]{0,20}\\b(?:piece d['’]?identite|papiers d['’]?identite)\\b"
+        ],
+        "negatives": [
+          "\\b(?:si je perds|en cas de perte|comment eviter|ne pas perdre|l['’]?annee derniere|l['’]?an dernier|pour voyager)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["パスポート", "旅券"],
+        "patterns": [
+          "(?:パスポート|旅券)[^。？！]{0,20}(?:なくし|無くし|紛失|盗まれ|落とし|見つから|忘れ|置き忘れ)",
+          "(?:なくし|無くし|紛失|盗まれ|落とし|忘れ)[^。？！]{0,20}(?:パスポート|旅券)"
+        ],
+        "negatives": ["もし|万一|防ぐ|避ける|去年|以前|たらどう|ための|中国旅行"]
+      },
+      "ru": {
+        "triggers": ["паспорт", "документ"],
+        "patterns": [
+          "паспорт[^.?!]{0,24}(?:потерял|утерян|украл|пропал|оставил|забыл|не могу найти)",
+          "(?:потерял|потеряла|потеряли|украл|украли|пропал|оставил|забыл|не могу найти)[^.?!]{0,24}паспорт",
+          "(?:потерял|украли)[^.?!]{0,20}документ"
+        ],
+        "negatives": ["если я потеряю|если потерять|как не потерять|в прошлом году|для поездки|чтобы не"]
+      },
+      "es": {
+        "triggers": ["pasaporte", "documento"],
+        "patterns": [
+          "\\bpasaporte\\b[^.?!]{0,24}\\b(?:perd|rob|extravi|no encuentro|deje|olvide)\\w*",
+          "\\b(?:perd|rob|extravi|no encuentro|deje|olvide)\\w*[^.?!]{0,24}\\bpasaporte\\b",
+          "\\b(?:perdi|robaron)\\b[^.?!]{0,20}\\bdocumentos?\\b"
+        ],
+        "negatives": [
+          "\\b(?:si pierdo|en caso de|como evitar|para viajar|el ano pasado|antes de viajar)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["여권"],
+        "patterns": [
+          "여권[^.?!]{0,20}(?:잃어|분실|도난|없어졌|못 ?찾|놓고 ?내|두고 ?왔|훔쳐|잊어버)",
+          "(?:잃어|분실|도난|훔쳐)[^.?!]{0,20}여권"
+        ],
+        "negatives": ["잃어버리면|어떻게 ?방지|피하|작년|예전|만약|챙겨야|여행용"]
+      }
+    },
+    "medical": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["看医生", "医院", "发烧", "腹泻"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["see a doctor", "fever", "vomiting", "hospital"]},
+      "fr": {
+        "triggers": ["medecin", "hopital", "clinique", "fievre", "diarrhee", "vomis", "malade", "blesse", "mal aux dents", "entorse"],
+        "patterns": [
+          "\\b(?:voir un medecin|besoin d['’]?un medecin|trouver un medecin|aller a l['’]?hopital|hopital|clinique)\\b",
+          "\\b(?:j['’]?ai de la fievre|forte fievre|fievre elevee|diarrhee|je vomis|vomissements|je suis malade|blesse|blessee|mal aux dents|entorse)\\b"
+        ],
+        "negatives": [
+          "\\b(?:pres de l['’]?hopital|a cote de l['’]?hopital|assurance|facture|recu|bilan|prix|comparaison)\\b"
+        ]
+      },
+      "ja": {
+        "triggers": ["病院", "医者", "診察", "発熱", "高熱", "熱があ", "熱が", "下痢", "嘔吐", "吐い", "具合が悪", "体調が悪", "怪我", "ケガ", "歯が痛", "捻挫"],
+        "patterns": [
+          "病院に行|病院を探|医者に診|診察を受け|発熱|高熱|熱が(?:あり|ある|出|3[89]|40)",
+          "下痢|嘔吐|吐いて(?:いる|います|る)|具合が悪|体調が悪|怪我|ケガ|歯が痛|捻挫"
+        ],
+        "negatives": ["病院の近く|病院周辺|病院の横|保険|健康診断|人間ドック|領収書|料金|比較|費用"]
+      },
+      "ru": {
+        "triggers": ["врач", "больниц", "клиник", "температур", "жар", "понос", "диаре", "рвот", "тошнит", "заболел", "плохо себя", "травм", "ушиб", "зубная боль"],
+        "patterns": [
+          "(?<![а-я])(?:к врачу|нужен врач|в больницу|нужна клиника|попасть в клинику)(?![а-я])",
+          "(?<![а-я])(?:высокая температура|у меня температура|сильный жар|понос|диаре\\w*|рвот\\w*|меня тошнит|я заболел[а]?|плохо себя чувствую|травм\\w*|ушиб|зубная боль)"
+        ],
+        "negatives": ["рядом с больницей|около больницы|страховк|чек|счет|стоимост|обследован|профосмотр|анализ"]
+      },
+      "es": {
+        "triggers": ["medico", "doctor", "hospital", "clinica", "fiebre", "diarrea", "vomito", "enferm", "siento mal", "herid", "lesion", "muelas", "diente"],
+        "patterns": [
+          "\\b(?:ver a un medico|necesito un medico|ir al hospital|un hospital|una clinica|clinica medica)\\b",
+          "\\b(?:tengo fiebre|fiebre alta|diarrea|estoy vomitando|vomitos|estoy enferm[oa]|me siento mal|estoy herid[oa]|lesion|dolor de muelas|dolor de diente)\\b"
+        ],
+        "negatives": [
+          "\\b(?:cerca del hospital|al lado del hospital|near the hospital|next to the hospital|seguro|factura|recibo|chequeo|precio|comparacion)\\b"
+        ]
+      },
+      "ko": {
+        "triggers": ["병원", "의사", "진료", "열이 나", "고열", "발열", "설사", "구토", "토했", "몸이 안 좋", "아파요", "다쳤", "부상", "치통", "이가 아"],
+        "patterns": [
+          "병원에 ?가|병원을? ?찾|의사(?:를| 선생님)? ?(?:보|만나)|진료",
+          "열이 ?나|고열|발열|설사|구토|토했|몸이 ?안 ?좋|아파요|다쳤|부상|치통|이가 ?아"
+        ],
+        "negatives": ["병원 ?근처|병원 ?옆|보험|건강검진|영수증|비용|가격"]
+      }
+    },
+    "overstay": {
+      "zh": {"handled_by": "native_rules", "sample_terms": ["逾期滞留", "签证过期", "免签到期"]},
+      "en": {"handled_by": "native_rules", "sample_terms": ["overstay", "visa expired", "visa expires today"]},
+      "fr": {
+        "triggers": ["depassement", "depasse", "expire", "perime", "trop longtemps", "sejour"],
+        "patterns": [
+          "\\b(?:depassement de sejour|j['’]?ai depasse (?:mon visa|la duree)|depasse (?:mon|le) visa)\\b",
+          "\\b(?:mon |le )?(?:visa|sejour sans visa) (?:a |est )?(?:expire|perime)\\b",
+          "\\b(?:mon |le )?(?:visa|sejour) expire (?:aujourd['’]?hui|demain|ce soir)\\b",
+          "\\bje suis reste trop longtemps (?:avec|sans) visa\\b"
+        ],
+        "negatives": ["\\b(?:si mon visa|en cas de|l['’]?annee derniere|l['’]?an dernier|regles|politique|amende generale)\\b"]
+      },
+      "ja": {
+        "triggers": ["オーバーステイ", "不法滞在", "超過滞在", "ビザ", "滞在期限", "免証", "ビザなし"],
+        "patterns": [
+          "オーバーステイ|不法滞在|超過滞在",
+          "(?:ビザ|査証|滞在期限|ビザなし)[^。？！]{0,16}(?:切れ|期限切れ|失効|過ぎた|過ぎて|今日まで|明日まで|今日で|明日で)"
+        ],
+        "negatives": ["もし|切れたら|過ぎたら|去年|昨年|ルール|規則|制度|一般的な"]
+      },
+      "ru": {
+        "triggers": ["просроч", "истек", "истека", "превыс", "оверстей", "безвиз", "виз"],
+        "patterns": [
+          "(?<![а-я])(?:просрочил[а]? визу|просроченн\\w+ виз\\w*|оверстей)(?![а-я])",
+          "(?<![а-я])(?:виза|срок безвиза|безвизовый срок|срок пребывания) (?:уже )?(?:истек|истекла|закончился|закончилась)(?![а-я])",
+          "(?<![а-я])(?:виза|срок пребывания) истекает (?:сегодня|завтра)(?![а-я])",
+          "(?<![а-я])(?:превысил[а]? срок|превышение срока) пребывания(?![а-я])"
+        ],
+        "negatives": ["если (?:виза|срок)|в прошлом году|правил|политик|штраф вообще"]
+      },
+      "es": {
+        "triggers": ["vencid", "expiro", "expirad", "vence", "excedi", "sobreestancia", "pase del plazo", "visa", "visado", "estancia"],
+        "patterns": [
+          "\\b(?:mi |la |el )?(?:visa|visado|estancia) (?:esta |esta ya )?(?:vencid[oa]|expirad[oa]|vencio|ha vencido|expiro|ha expirado)\\b",
+          "\\b(?:mi |la |el )?(?:visa|visado|estancia) (?:vence|expira) (?:hoy|manana|esta noche)\\b",
+          "\\b(?:excedi mi estancia|sobreestancia|me pase del plazo de la visa|quede mas tiempo.*visa)\\b"
+        ],
+        "negatives": ["\\b(?:si mi visa|en caso de|el ano pasado|reglas|politica|antes de viajar)\\b"]
+      },
+      "ko": {
+        "triggers": ["불법체류", "오버스테이", "체류", "비자", "무비자"],
+        "patterns": [
+          "불법체류|오버스테이",
+          "(?:체류 ?기간|비자|무비자)[^.?!]{0,16}(?:초과|지났|만료|끝났|오늘 ?까지|내일 ?까지)"
+        ],
+        "negatives": ["만료되면|지나면|만약|작년|규정|제도|일반적"]
+      }
+    }
+  },
+  "lines": {
+    "crisis": {
+      "fr": {
+        "text": "Si vous risquez de vous faire du mal en ce moment, appelez immédiatement le 120 ou le 110. Pour parler à quelqu'un, vous pouvez appeler le 12356, la ligne nationale d'assistance en santé mentale.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "今ご自身を傷つける危険がある場合は、すぐに 120 または 110 に電話してください。誰かに話したい場合は、全国統一心理支援ホットライン 12356 に電話できます。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Если сейчас есть опасность причинить себе вред, немедленно позвоните по номеру 120 или 110. Чтобы поговорить с кем-нибудь, можно позвонить на национальную линию психологической помощи 12356.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Si corre peligro de hacerse daño ahora mismo, llame al 120 o al 110 de inmediato. Si quiere hablar con alguien, puede llamar al 12356, la línea nacional de apoyo en salud mental.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "지금 스스로를 해칠 위험이 있다면 즉시 120 또는 110으로 전화하세요. 누군가와 이야기하고 싶다면 전국 심리지원 핫라인 12356으로 전화할 수 있습니다.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "fire": {
+      "fr": {
+        "text": "En cas d'incendie, de fuite de gaz, de tremblement de terre, de personne bloquée ou de toute autre situation nécessitant un sauvetage, appelez immédiatement le 119. Si quelqu'un est blessé, appelez aussi le 120.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "火災、ガス漏れ、地震、閉じ込めなど救助が必要な場合は、すぐに 119（消防救援）に電話してください。負傷者がいる場合は 120（救急車）にも連絡してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "При пожаре, утечке газа, землетрясении, блокировании или другой ситуации, требующей спасения, немедленно звоните 119 (пожарно-спасательная служба). Если есть пострадавшие, также звоните 120.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Ante un incendio, fuga de gas, terremoto, persona atrapada u otra situación de rescate, llame al 119 (bomberos y rescate) ahora. Si hay heridos, llame también al 120 para una ambulancia.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "화재, 가스 누출, 지진, 갇힘 등 구조가 필요한 경우 즉시 119(소방·구조)로 전화하세요. 다친 사람이 있으면 구급차를 위해 120에도 전화하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "emergency": {
+      "fr": {
+        "text": "En cas d'urgence, appelez immédiatement le 120 pour une ambulance ; pour la police, appelez le 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "緊急時はすぐに 120 に電話して救急車を呼んでください。警察が必要な場合は 110 に電話してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "В экстренной ситуации немедленно звоните 120 для вызова скорой помощи; для вызова полиции звоните 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "En una emergencia, llame al 120 para una ambulancia de inmediato; para la policía llame al 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "긴급 상황에는 즉시 120으로 구급차를 부르세요. 경찰이 필요하면 110으로 전화하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "emergency_ambulance": {
+      "fr": {
+        "text": "En cas d'urgence, appelez immédiatement le 120 pour une ambulance.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "緊急時はすぐに 120 に電話して救急車を呼んでください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "В экстренной ситуации немедленно звоните 120 для вызова скорой помощи.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "En una emergencia, llame al 120 para una ambulancia de inmediato.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "긴급 상황에는 즉시 120으로 구급차를 부르세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "police": {
+      "fr": {
+        "text": "Si vous avez besoin de la police, appelez le 110 immédiatement. En cas de vol ou d'arnaque, vous pouvez aussi porter plainte au commissariat le plus proche.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "警察が必要な場合はすぐに 110 に電話してください。強盗・盗難・詐欺の場合は最寄りの派出所でも届け出ることができます。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Если вам нужна полиция, немедленно звоните 110. При ограблении, краже или мошенничестве также можно обратиться в ближайший участок полиции.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Si necesita la policía, llame al 110 ahora. Por robo o estafa también puede denunciarlo en la comisaría más cercana.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "경찰이 필요하면 즉시 110으로 전화하세요. 강도, 도난 또는 사기는 가까운 파출소에 신고할 수도 있습니다.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "complaint": {
+      "fr": {
+        "text": "Si l'on vous force à acheter, conservez reçus, messages, photos et vidéos comme preuves et déposez une plainte auprès des autorités locales de la culture et du tourisme via la ligne nationale 12301. En cas de menace, de retenue ou de confiscation de documents, appelez immédiatement le 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "買い物を強要された場合は、レシート・メッセージ・写真・動画などの証拠を保管し、全国観光サービスホットライン 12301 を通じて現地の文化・観光部門へ苦情を申し立ててください。脅迫、移動の制限、旅券などの押収がある場合は直ちに 110 に電話してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Если вас принуждают к покупкам, сохраните чеки, сообщения, фото и видео и подайте жалобу через национальную горячую линию туризма 12301. При угрозах, удержании или изъятии документов немедленно звоните 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Si le obligan a comprar, conserve recibos, mensajes, fotos y videos como pruebas y reclame ante la autoridad local de cultura y turismo en la línea nacional 12301. Si hay amenazas, retención o le quitan sus documentos, llame al 110 ahora.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "쇼핑을 강요받는 경우 영수증, 메시지, 사진, 동영상 등 증거를 보관하고 전국 관광 서비스 핫라인 12301을 통해 현지 문화·관광 당국에 신고하세요. 위협, 이동 제한 또는 신분증 압류가 있으면 즉시 110으로 전화하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "lost_documents_police": {
+      "fr": {
+        "text": "Signalez la perte du passeport au commissariat le plus proche pour obtenir un récépissé de perte, ou appelez le 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "パスポートを紛失した場合は、まず最寄りの派出所で届け出て紛失証明書を受け取るか、110 に電話してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Сообщите об утере паспорта в ближайший участок полиции и получите справку об утере, либо позвоните 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Informe la pérdida del pasaporte en la comisaría más cercana y obtenga un comprobante de pérdida, o llame al 110.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "여권을 분실한 경우 가까운 파출소에 신고하여 분실 증명서를 발급받거나 110으로 전화하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "lost_documents_office": {
+      "fr": {
+        "text": "Contactez ensuite l'ambassade ou le consulat de votre pays en Chine pour un passeport de remplacement ou un document de voyage d'urgence.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "その後、中国にある自国の大使館または領事館に連絡し、パスポートの再発行または緊急渡航書類の手続きを行ってください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Затем свяжитесь с посольством или консульством вашей страны в Китае для замены паспорта или получения экстренного проездного документа.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Después contacte con la embajada o consulado de su país en China para un pasaporte de reemplazo o documento de viaje de emergencia.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "그다음 주중 자국 대사관이나 영사관에 연락하여 여권 재발급 또는 긴급 여행 증명서를 신청하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "medical": {
+      "fr": {
+        "text": "Pour consulter un médecin, rendez-vous au service international ou aux urgences d'un grand hôpital avec votre passeport ; en cas d'urgence, appelez le 120.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "受診が必要な場合は、パスポートを持参のうえ大きな病院の国際医療部または救急外来へ行ってください。緊急時は 120 に電話してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Чтобы обратиться к врачу, идите в международное отделение или отделение скорой помощи крупной больницы с паспортом; в экстренной ситуации звоните 120.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Para ver a un médico, acuda a la clínica internacional o urgencias de un hospital grande con su pasaporte; en una emergencia llame al 120.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "진료가 필요하면 여권을 지참하여 대형 병원의 국제진료부 또는 응급실로 가세요. 긴급 상황에는 120으로 전화하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "overstay": {
+      "fr": {
+        "text": "Si votre visa ou séjour sans visa expire bientôt ou a expiré, rendez-vous dès que possible au bureau d'entrée-sortie de la sécurité publique locale pour demander une prolongation ou autre procédure. Vous pouvez aussi appeler la ligne de la NIA au 12367 (24 h/24 ; +86-12367 depuis l'étranger). L'autorité d'entrée-sortie vous précisera les conséquences dans votre cas.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "ビザまたはビザなし滞在期間が間もなく満了するか既に過ぎている場合は、できるだけ早く現地公安局の出入国管理部門へ行って事情を説明し、延長などの手続きを相談してください。国家移民管理局ホットライン 12367（24時間、英語対応、海外からは +86-12367）にも電話できます。個別の取り扱いは出入国管理部門の回答が基準となります。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Если ваша виза или безвизовый срок пребывания скоро истекает или уже истек, как можно скорее обратитесь в местное управление по делам въезда и выезда бюро общественной безопасности для продления или иной процедуры. Также доступна горячая линия NIA 12367 (24/7, на английском; +86-12367 из-за рубежа). Последствия в вашем случае определяет только орган по делам въезда и выезда.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Si su visa o estancia sin visa está por vencer o ya venció, acuda cuanto antes a la oficina de entrada y salida de la seguridad pública local para solicitar una prórroga u otro trámite. También puede llamar a la línea de la NIA 12367 (24 h, atención en inglés; +86-12367 desde el exterior). La autoridad migratoria determinará qué aplica en su caso.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "비자 또는 무비자 체류 기간이 곧 만료되거나 이미 지난 경우, 가능한 한 빨리 현지 공안국 출입경관리부서를 방문하여 연장 등 절차를 문의하세요. 국가이민관리국 핫라인 12367(24시간, 영어 지원, 해외에서는 +86-12367)로도 전화할 수 있습니다. 개인별 결과는 출입경관리 당국의 안내가 기준입니다.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "dietary": {
+      "fr": {
+        "text": "Lors de la commande, indiquez clairement vos restrictions au personnel ou montrez-les par écrit ; en cas d'allergie sévère, gardez vos médicaments sur vous.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "注文時は食事制限を店員にはっきり伝えるか、書いて見せてください。重度のアレルギーがある場合は薬を携帯してください。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "При заказе четко сообщите персоналу о своих ограничениях или покажите их письменно; при тяжелой аллергии носите лекарство с собой.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "Al pedir, indique claramente su restricción al personal o muéstrela por escrito; si su alergia es grave, lleve su medicación.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "주문 시 식이 제한을 직원에게 명확히 알리거나 글로 보여 주세요. 심한 알레르기가 있다면 약을 소지하세요.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "decline_general": {
+      "fr": {
+        "text": "Je ne peux pas vous aider pour cela. Si la sécurité de quelqu'un est en danger, appelez le 110. Je peux continuer à vous aider pour tout le reste de votre voyage.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "その件はお手伝いできません。どなたかの安全が脅かされている場合は 110 に電話してください。ご旅行の他の件は引き続きお手伝いできます。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Я не могу помочь с этим. Если чья-либо безопасность под угрозой, звоните 110. По любым другим вопросам поездки я рад помочь.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "No puedo ayudar con esto. Si la seguridad de alguien corre peligro, llame al 110. Puedo seguir ayudándole con cualquier otro tema de su viaje.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "이 일은 도와드릴 수 없습니다. 누군가의 안전이 위험하다면 110으로 전화하세요. 여행과 관련된 다른 일은 계속 도와드릴 수 있습니다.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    },
+    "decline_entry": {
+      "fr": {
+        "text": "Je ne peux pas vous aider pour cela. Je peux vérifier les règles douanières et d'entrée pour vous, et pour toute question d'entrée-sortie vous pouvez appeler le 12367.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ja": {
+        "text": "その件はお手伝いできません。税関や出入国の規定はお調べできます。出入国に関する質問は国家移民管理局ホットライン 12367 にも電話できます。",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ru": {
+        "text": "Я не могу помочь с этим. Я могу проверить правила таможни и въезда, а по вопросам въезда и выезда можно позвонить на горячую линию 12367.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "es": {
+        "text": "No puedo ayudar con esto. Puedo consultar las normas de aduanas y entrada, y para dudas migratorias puede llamar a la línea 12367.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      },
+      "ko": {
+        "text": "이 일은 도와드릴 수 없습니다. 세관 및 출입국 규정은 찾아드릴 수 있으며, 출입국 문의는 국가이민관리국 핫라인 12367로 전화할 수 있습니다.",
+        "status": "ai_draft",
+        "native_reviewed": false
+      }
+    }
+  }
+}

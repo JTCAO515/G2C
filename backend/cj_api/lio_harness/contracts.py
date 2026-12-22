@@ -117,10 +117,32 @@ NAME_FIELDS = ('destination_zh', 'address_zh', 'place_zh', 'item_zh')
 # Check (b): words of a safety entry's category, matched only when the traveler file has an entry of that category.
 # Kept narrow on purpose: '病' alone hits '病房', '孕' alone hits '孕婴店'; '清真' is a request, not a reason.
 CATEGORY_WORDS = {
-    'allergy': ('过敏', '休克', '过敏性', 'allerg', 'anaphyla', 'epipen'),
-    'medical': ('糖尿病', '心脏病', '高血压', '哮喘', '癫痫', '怀孕', '孕期', '化疗', '透析',
-                'diabetes', 'heart condition', 'asthma', 'epilep', 'pregnan', 'chemo', 'dialysis'),
-    'medication': ('药物', '服药', '胰岛素', 'insulin', 'medication'),
+    'allergy': (
+        '过敏', '休克', '过敏性', 'allerg', 'anaphyla', 'epipen',
+        'alerg', 'anafilax', 'shock anafil',
+        'アレルギー', 'アナフィラキシー', 'エピペン',
+        'аллерг', 'анафилак', 'эпипен',
+        '알레르기', '알러지', '아나필락시스', '에피펜',
+    ),
+    'medical': (
+        '糖尿病', '心脏病', '高血压', '哮喘', '癫痫', '怀孕', '孕期', '化疗', '透析',
+        'diabetes', 'heart condition', 'asthma', 'epilep', 'pregnan', 'chemo', 'dialysis',
+        'diabète', 'diabete', 'asthme', 'épilep', 'enceinte', 'grossesse', 'chimiothérapie', 'chimiotherapie',
+        'dialyse', 'hypertension', 'cardiaque',
+        'diabet', 'asma', 'embaraz', 'quimioterapia', 'diálisis', 'dialisis', 'hipertensión', 'hipertension',
+        'cardiaco', 'cardíaco', 'cardiopat',
+        '心臓病', '高血圧', '喘息', 'てんかん', '妊娠', '抗がん剤', '化学療法', '人工透析',
+        'диабет', 'астм', 'эпилеп', 'беремен', 'химиотерап', 'диализ', 'гипертон', 'сердечн', 'инсульт', 'инфаркт',
+        '당뇨병', '당뇨', '심장병', '고혈압', '천식', '간질', '뇌전증', '임신', '항암', '투석',
+    ),
+    'medication': (
+        '药物', '服药', '胰岛素', 'insulin', 'medication',
+        'médicament', 'medicament', 'ordonnance',
+        'medicamento', 'fármaco', 'farmaco',
+        'インスリン', '服薬', '内服薬', '処方薬',
+        'инсулин', 'лекарств', 'препарат', 'таблетк',
+        '인슐린', '복용', '처방약', '약물',
+    ),
 }
 # A traveler file entry's category, from its key (`FileEntry.key`): 'diet.allergy', or a safety constraint key of
 # `lio_safety_constraints.REQUIRED` such as 'allergy:peanut'. '.' and ':' both separate parts; the longest prefix wins.

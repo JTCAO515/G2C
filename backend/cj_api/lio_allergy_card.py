@@ -4,9 +4,59 @@ Both sentences are fixed (wording approved by JT, 2026-12-16) and only the aller
 it can name, read from the traveler's messages in this conversation. Nothing the model wrote and none of the traveler's words go on it. The
 recognisers live here because cj_api.lio_harness holds no regular expressions.
 """
+from functools import lru_cache
+import json
+from pathlib import Path
 import re
 
 from .lio_harness.data import ShowCard
+from .lio_safety_constraints import normalize_safety_forms
+
+_ALLERGY_LEXICON_PATH = Path(__file__).with_name('lio_allergy_lexicon.v1.json')
+_I18N_CARD_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+
+
+_SHARED_ZH_EN_COGNATES = frozenset((
+    r'\bsesame\b', r'\bgluten\b', r'\btofu\b', r'\bsoya\b',
+    '蟹', '卵', '大豆', '小麦', '牛乳', '乳製品', '貝類', '貝(?![塚島])', '魚(?!座|沼)', '魚類',
+    '海老', '玉子', '胡麻', '胡桃', '鶏卵', '甲殻類', '牡蠣',
+))
+
+
+@lru_cache(maxsize=1)
+def _i18n_card_blockers():
+    """Compile 5-locale allergy/reaction triggers so card() fails closed on unread foreign-language allergies.
+
+    Avoid patterns identical to English/Chinese closed-form words already read by _ITEM_KEYS/_ALLERGY_WORD so valid
+    zh/en closed-form allergy conversations continue to build cards normally.
+    """
+    raw = json.loads(_ALLERGY_LEXICON_PATH.read_text(encoding='utf-8'))
+    patterns = [
+        r'\ballergie\b', r'\ballergique\b', r'\bcoeliaque\b', r'\bceliaque\b',
+        r'\banaphylaxie\b', r'\bchoc anaphylactique\b',
+    ]
+    for locale in ('es', 'ja', 'ru', 'ko'):
+        for group in ('triggers', 'reactions'):
+            for pat in raw.get(group, {}).get(locale, ()):
+                if locale == 'es' and pat in (r'\bepi-?pens?\b', r'\bintoleran\w*'):
+                    continue
+                patterns.append(pat)
+    for pat in raw.get('reactions', {}).get('fr', ()):
+        patterns.append(pat)
+    for locale in _I18N_CARD_LOCALES:
+        for by_loc in raw.get('allergens', {}).values():
+            for pat in by_loc.get(locale, ()):
+                if pat in _SHARED_ZH_EN_COGNATES:
+                    continue
+                patterns.append(pat)
+    return tuple(re.compile(p) for p in patterns)
+
+
+def _has_i18n_allergy_blocker(text):
+    _, folded = normalize_safety_forms(text)
+    if folded.isascii() and not any(w in folded for w in ('allergie', 'allergique', 'coeliaque', 'celiaque', 'anaphylaxie', 'oedeme', 'urticaire', 'alerg', 'anafil', 'arachid', 'cacahu', 'noix', 'crustac', 'crevett', 'poisson', 'oeuf', 'lait', 'soja', 'mani', 'marisc', 'pescad', 'huevo', 'leche', 'trigo')):
+        return False
+    return any(pat.search(folded) for pat in _i18n_card_blockers())
 
 ZH = '我们这桌有人对{}过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。'
 EN = ("Someone at our table is allergic to {}. Please leave it out, including in seasonings, sauces and stock, and please "
@@ -185,6 +235,9 @@ def card(request, state):
     said = [turn.text for turn in state.history if turn.role == 'traveler'] + [request.text]
     # A serious reaction in the conversation or the summary, with no way to say which allergen it belongs to: no card.
     if any(_SEVERE.search(text) for text in (*said, state.earlier)):
+        return None
+    # Fail closed if a non-zh/en allergy/reaction word appears (cannot guarantee closed list completeness).
+    if any(_has_i18n_allergy_blocker(text) for text in (*said, state.earlier)):
         return None
     if not any(_ALLERGY_WORD.search(text) for text in said):
         return None

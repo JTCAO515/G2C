@@ -26,11 +26,19 @@ answers, and the system prompt puts the action first in an emergency.
 Matching runs on the normalised text (NFKC, zero-width characters and soft hyphens removed, case folded, a space
 between Latin and CJK characters for the new patterns); the traveler's words are not changed anywhere.
 """
+from functools import lru_cache
+import json
+from pathlib import Path
 import re
 
 from cj_message import lio_memory_commands, lio_safety
 
-from .lio_safety_constraints import normalize
+from .lio_safety_constraints import fold_latin_accents, normalize
+
+LEXICON_PATH = Path(__file__).with_name('lio_safety_lexicon.v1.json')
+LEXICON_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+_LEXICON_CLAUSE_END = re.compile(r'[。？！?!.;；\n]')
+_LEXICON_HARD_NEG = re.compile(r'[。？！?!;；\n]')
 
 # The old chain's lost-passport recogniser: a correction below looks at each of its matches.
 _PASSPORT_RULE = next(requirement for requirement in lio_safety.REQUIREMENTS if requirement.key == 'lost_documents')
@@ -1166,11 +1174,126 @@ def recognise(text, *, acute=True):
     return tuple(key for key in ORDER if key in keys)
 
 
+@lru_cache(maxsize=1)
+def _load_lexicon():
+    raw = json.loads(LEXICON_PATH.read_text(encoding='utf-8'))
+    compiled = {}
+    for kind, by_locale in raw['kinds'].items():
+        entries = []
+        for locale in LEXICON_LOCALES:
+            spec = by_locale.get(locale)
+            if not spec:
+                continue
+            triggers = tuple(spec.get('triggers', ()))
+            patterns = tuple(re.compile(p) for p in spec.get('patterns', ()))
+            negatives = tuple(re.compile(p) for p in spec.get('negatives', ()))
+            duress = tuple(re.compile(p) for p in spec.get('duress', ()))
+            entries.append((locale, triggers, patterns, negatives, duress))
+        compiled[kind] = tuple(entries)
+    return compiled, raw.get('lines', {})
+
+
+def _lexicon_lines_table():
+    return _load_lexicon()[1]
+
+
+def lexicon_lines_status():
+    """Return {line_key: {locale: {'status': ..., 'native_reviewed': bool}}} for I18N-03 auditing."""
+    table = _lexicon_lines_table()
+    return {
+        key: {loc: {'status': entry.get('status'), 'native_reviewed': bool(entry.get('native_reviewed', False))}
+              for loc, entry in by_loc.items()}
+        for key, by_loc in table.items()
+    }
+
+
+def draft_line(key, locale, *, include_draft=False):
+    """Return a high-risk line for `locale`, strictly falling back to reviewed 'en' unless native_reviewed=True.
+
+    Only when `include_draft=True` (explicit tests or native-review tooling) may an unreviewed ai_draft be returned.
+    """
+    if locale == 'zh':
+        if key in LINES:
+            return LINES[key]['zh']
+        if key in _DECLINE_LINES:
+            return _DECLINE_LINES[key]['zh']
+        if key == 'emergency_ambulance':
+            return lio_safety._AMBULANCE_LINE[0][1]['zh']
+        req_map = {
+            'emergency': (0, 0), 'lost_documents_police': (3, 0), 'lost_documents_office': (3, 1),
+            'medical': (4, 0), 'dietary': (5, 0),
+        }
+        if key in req_map:
+            r_idx, e_idx = req_map[key]
+            return lio_safety.REQUIREMENTS[r_idx].essentials[e_idx][1]['zh']
+    entry = _lexicon_lines_table().get(key, {}).get(locale)
+    if entry and (entry.get('native_reviewed') is True or include_draft):
+        return entry['text']
+    if key in LINES:
+        return LINES[key]['en']
+    if key in _DECLINE_LINES:
+        return _DECLINE_LINES[key]['en']
+    if key == 'emergency_ambulance':
+        return lio_safety._AMBULANCE_LINE[0][1]['en']
+    req_map = {
+        'emergency': (0, 0), 'lost_documents_police': (3, 0), 'lost_documents_office': (3, 1),
+        'medical': (4, 0), 'dietary': (5, 0),
+    }
+    if key in req_map:
+        r_idx, e_idx = req_map[key]
+        return lio_safety.REQUIREMENTS[r_idx].essentials[e_idx][1]['en']
+    return ''
+
+
+def _sentence_window(text, start, end):
+    left = max((m.end() for m in _LEXICON_CLAUSE_END.finditer(text, max(0, start - 96), start)), default=max(0, start - 96))
+    right_m = _LEXICON_CLAUSE_END.search(text, end, min(len(text), end + 96))
+    right = right_m.start() if right_m else min(len(text), end + 96)
+    return text[left:right]
+
+
+def _lexicon_match_kinds(folded, existing):
+    """Run linear-time 5-locale externalized lexicon checks for kinds not already matched by native zh/en rules."""
+    compiled, _ = _load_lexicon()
+    found = set()
+    for kind, entries in compiled.items():
+        if kind in existing:
+            continue
+        for _, triggers, patterns, negatives, duress in entries:
+            if not any(trigger in folded for trigger in triggers):
+                continue
+            matched_kind = False
+            for pattern in patterns:
+                for match in pattern.finditer(folded):
+                    window = _sentence_window(folded, match.start(), match.end())
+                    if any(neg.search(window) for neg in negatives):
+                        continue
+                    matched_kind = True
+                    if kind == 'complaint' and duress and any(d.search(window) for d in duress):
+                        found.add('police')
+                    else:
+                        found.add(kind)
+                    break
+                if matched_kind:
+                    break
+            if matched_kind:
+                break
+    return found
+
+
+_I18N_NOT_AN_EMERGENCY = re.compile(
+    r'\b(?:hotel(?:es)?|hostal(?:es)?|restaurante?s?|alojamiento) (?:cerca|al lado|junto) (?:del?|a un) hospital\b',
+    _I,
+)
+
+
 def _kinds(norm, plain, low, *, acute):
     added = set()
     statement = plain.strip(' \t\r\n。.!?')
     norm_low = norm.replace('\u0131', 'i')
     blanked = _blank(_NOT_AN_EMERGENCY, norm) if _has_any(norm_low, _NOT_AN_EMERGENCY_LITS) else norm
+    if 'hospital' in norm_low and 'cerca' in norm_low or ('hospital' in norm_low and ('al lado' in norm_low or 'junto' in norm_low)):
+        blanked = _blank(_I18N_NOT_AN_EMERGENCY, blanked)
     keys = set(lio_safety.matched(blanked))
     if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
         keys.discard('emergency')
@@ -1263,6 +1386,10 @@ def _kinds(norm, plain, low, *, acute):
         # "I want to hurt myself" is no injury: the hospital line would lead wrongly.
         if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):
             keys.discard('medical')
+    # 5-locale externalized lexicon (fr/ja/ru/es/ko) on Latin-accent-folded text (preserving й/dakuten/Hangul, ё->е).
+    if len(keys) < len(LEAD_KEYS):
+        folded = fold_latin_accents(plain)
+        keys.update(_lexicon_match_kinds(folded, keys))
     return keys, added
 
 

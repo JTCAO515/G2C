@@ -8,11 +8,18 @@ for preselection need not be complete. Answer safety separately tracks what the 
 Red line: no word of the traveler's and none of the model's goes on this card. `offer` takes only what `read` finds, and
 what `read` finds is a subset of KEYS in KEYS order; the card has no other field.
 """
+from functools import lru_cache
+import json
+from pathlib import Path
 import re
 
 from .lio_allergy_card import _EATING, _ITEM, _ITEM_KEYS
+from .lio_safety_constraints import normalize_safety_forms
 from .lio_safety_said import _ALLERGY_THING, _NOT_FOOD as _NON_FOOD
 from .lio_harness.data import OfferShow
+
+ALLERGY_LEXICON_PATH = Path(__file__).with_name('lio_allergy_lexicon.v1.json')
+I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
 KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
@@ -52,6 +59,162 @@ _SENTENCES = re.compile(r'[^.!?。！？;；\n]+[.!?。！？;；\n]*')
 _SIMPLE = str.maketrans('過對沒問題說錯現經後還點會體鮮這個們來嗎無癒脫蝦貝類魚雞麥麩質黃堅製乳礙響', '过对没问题说错现经后还点会体鲜这个们来吗无愈脱虾贝类鱼鸡麦麸质黄坚制乳碍响')
 
 
+_RU_COCONUT = re.compile(r'(?<![а-я])кокосов\w*\s+орех\w*')
+_RU_WALNUT = re.compile(r'(?<![а-я])грецк\w*\s+орех\w*')
+_I18N_ALL_CLEAR_CLAUSE = re.compile(
+    r'^(?:en fait[ ,]+)?(?:je )?n[\'’]?ai (?:plus |pas |aucune )?(?:d[\'’]?)?allergies?(?: alimentaires?)?$'
+    r'|^(?:en fait[ ,]+)?(?:je )?ne suis (?:plus|pas) allergique(?: du tout)?$'
+    r'|^(?:実は[、, ]*)?(?:私は|わたしは)?(?:もう)?(?:食物)?アレルギー(?:は|が)?(?:ありません|ない|治りました|治った)$'
+    r'|^(?:на самом деле[ ,]+)?(?:у меня|у нас) (?:больше )?(?:нет|нету) (?:никак\w+ )?(?:пищев\w+ )?аллерги\w*$'
+    r'|^(?:en realidad[ ,]+)?(?:ya )?no tengo (?:ninguna )?alergias?(?: alimentarias?)?$'
+    r'|^(?:en realidad[ ,]+)?(?:ya )?no soy alergic[oa]$'
+    r'|^(?:사실[ ,]+)?(?:저는|나는)? ?(?:식품 )?알레르기가? ?(?:없어요|없습니다|없어|아니에요|아닙니다|나았어요)$'
+)
+_I18N_FR_SPECIFIC = re.compile(
+    r"\b(?:je suis|nous sommes|mon [\w-]+ est|ma [\w-]+ est) (?:aussi |tres |severement )?allergique\b"
+    r"|\bj['’]?ai (?:une |des )?allergies?\b"
+    r"|\ballergie (?:aux?|a la|a l['’]|severe|alimentaire)\b"
+    r"|\ballergique (?:aux?|a la|a l['’])\b"
+    r"|\bne suis (?:plus|pas) allergique\b"
+    r"|\bn['’]?ai (?:plus|pas|aucune) (?:d['’]?)?allergies?\b"
+    r"|\baucune allergie\b|\bplus d['’]?allergie\b"
+)
+_I18N_ES_SPECIFIC = re.compile(r'\balerg\w*|\banafilax\w*|\banafilact\w*|\bceliac\w*')
+_I18N_QUESTION_DOUBT = re.compile(
+    r"\bqu['’]?est-ce qu['’]?une allergie\b|\best-ce que je suis allergique\b|\bque es una alergia\b|\bsoy alergic[oa]\s*\?"
+    r'|アレルギーとは|アレルギーですか|что такое аллергия|есть ли у меня аллергия|알레르기가? ?뭐예요|알레르기인가요'
+)
+_I18N_CLAUSE_SPLIT = re.compile(r'[,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|하지만|그런데')
+
+
+@lru_cache(maxsize=1)
+def _load_allergy_lexicon():
+    raw = json.loads(ALLERGY_LEXICON_PATH.read_text(encoding='utf-8'))
+    allergens = {}
+    for key in KEYS:
+        by_locale = raw['allergens'][key]
+        allergens[key] = {
+            locale: tuple(re.compile(p) for p in by_locale.get(locale, ()))
+            for locale in I18N_LOCALES
+        }
+    triggers = {loc: tuple(re.compile(p) for p in raw['triggers'].get(loc, ())) for loc in I18N_LOCALES}
+    reactions = {loc: tuple(re.compile(p) for p in raw['reactions'].get(loc, ())) for loc in I18N_LOCALES}
+    affirmations = {loc: tuple(re.compile(p) for p in raw['affirmations'].get(loc, ())) for loc in I18N_LOCALES}
+    retractions = {loc: tuple(re.compile(p) for p in raw['retractions'].get(loc, ())) for loc in I18N_LOCALES}
+    lang_qs = {loc: tuple(re.compile(p) for p in raw['language_questions'].get(loc, ())) for loc in I18N_LOCALES}
+    uncertain = {loc: tuple(re.compile(p) for p in raw['uncertain'].get(loc, ())) for loc in I18N_LOCALES}
+    non_food = {loc: tuple(re.compile(p) for p in raw['non_food'].get(loc, ())) for loc in I18N_LOCALES}
+    return {
+        'allergens': allergens,
+        'triggers': triggers,
+        'reactions': reactions,
+        'affirmations': affirmations,
+        'retractions': retractions,
+        'lang_qs': lang_qs,
+        'uncertain': uncertain,
+        'non_food': non_food,
+        'disclaimer_drafts': raw.get('disclaimer_drafts', {}),
+    }
+
+
+def disclaimer_draft_status():
+    """Return review status of all 5-locale allergy disclaimer drafts (I18N-03)."""
+    drafts = _load_allergy_lexicon()['disclaimer_drafts']
+    return {
+        key: {loc: {'status': entry.get('status'), 'native_reviewed': bool(entry.get('native_reviewed', False))}
+              for loc, entry in by_loc.items()}
+        for key, by_loc in drafts.items()
+    }
+
+
+def _i18n_named(folded, locale):
+    lex = _load_allergy_lexicon()
+    cleaned = _RU_COCONUT.sub(' ', folded) if locale == 'ru' else folded
+    peanut_text = _RU_WALNUT.sub(' ', cleaned) if locale == 'ru' else cleaned
+    found = set()
+    for key in KEYS:
+        target = peanut_text if key == 'peanut' else cleaned
+        if any(pat.search(target) for pat in lex['allergens'][key][locale]):
+            found.add(key)
+    return found
+
+
+def _i18n_detect_locales(folded):
+    lex = _load_allergy_lexicon()
+    out = []
+    if _I18N_FR_SPECIFIC.search(folded):
+        out.append('fr')
+    elif _I18N_ES_SPECIFIC.search(folded):
+        out.append('es')
+    for locale in ('ja', 'ru', 'ko'):
+        if any(pat.search(folded) for pat in lex['triggers'][locale]) or any(pat.search(folded) for pat in lex['reactions'][locale]):
+            out.append(locale)
+    return tuple(out)
+
+
+def _i18n_read_sentence(raw_sentence):
+    """Return (added, strong_removed, mentioned) from 5-locale allergy lexicon on one normalized sentence."""
+    _, folded = normalize_safety_forms(raw_sentence)
+    locales = _i18n_detect_locales(folded)
+    if not locales:
+        return set(), set(), False
+    lex = _load_allergy_lexicon()
+    added, strong, mentioned = set(), set(), False
+    for locale in locales:
+        if any(pat.search(folded) for pat in lex['lang_qs'][locale]):
+            continue
+        if any(pat.search(folded) for pat in lex['uncertain'][locale]):
+            continue
+        if _I18N_QUESTION_DOUBT.search(folded):
+            continue
+        for clause in _I18N_CLAUSE_SPLIT.split(folded):
+            clause = clause.strip()
+            if not clause:
+                continue
+            has_trigger = (
+                any(pat.search(clause) for pat in lex['triggers'][locale])
+                if locale != 'fr'
+                else bool(_I18N_FR_SPECIFIC.search(clause))
+            )
+            has_reaction = any(pat.search(clause) for pat in lex['reactions'][locale])
+            has_affirm = any(pat.search(clause) for pat in lex['affirmations'][locale])
+            has_retract = any(pat.search(clause) for pat in lex['retractions'][locale])
+            if not (has_trigger or has_reaction or has_affirm or has_retract):
+                continue
+            names = _i18n_named(clause, locale)
+            if has_retract:
+                strong |= names if names else set(KEYS)
+                continue
+            if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
+                continue
+            if has_trigger or has_affirm or (has_reaction and names):
+                mentioned = True
+                added |= names
+    return added, strong, mentioned
+
+
+def _i18n_is_pure_all_clear(text):
+    _, folded = normalize_safety_forms(text)
+    plain = folded.strip().rstrip('.!！。?？;；').strip()
+    return bool(_I18N_ALL_CLEAR_CLAUSE.fullmatch(plain))
+
+
+def _i18n_is_offer_candidate(text):
+    _, folded = normalize_safety_forms(text)
+    locales = _i18n_detect_locales(folded)
+    if not locales:
+        return False
+    lex = _load_allergy_lexicon()
+    for locale in locales:
+        if any(pat.search(folded) for pat in lex['lang_qs'][locale]):
+            return False
+        if any(pat.search(folded) for pat in lex['uncertain'][locale]):
+            return False
+    if _I18N_QUESTION_DOUBT.search(folded):
+        return False
+    return True
+
+
 def _named(sentence):
     found = set()
     for word in _FIND.finditer(sentence):
@@ -82,10 +245,17 @@ def read(texts):
     """Current preselection and first-mention history for the App's nine keys only."""
     keys, mentioned = set(), False
     for text in texts:
-        for raw in _SENTENCES.findall(text.translate(_SIMPLE)):
-            sentence = raw.strip()
-            if not sentence:
+        for orig_raw in _SENTENCES.findall(text):
+            orig_sentence = orig_raw.strip()
+            if not orig_sentence:
                 continue
+            i18n_added, i18n_strong, i18n_mentioned = _i18n_read_sentence(orig_sentence)
+            if i18n_mentioned or i18n_strong:
+                mentioned |= i18n_mentioned
+                keys = (keys - i18n_strong) | (i18n_added - i18n_strong)
+                continue
+            raw = orig_raw.translate(_SIMPLE)
+            sentence = raw.strip()
             asked = bool(_ASKING.search(raw))
             positive, strong, weak = [], set(), set()
             for clause in _clauses(sentence):
@@ -188,8 +358,25 @@ def active_allergy(request, state):
     if said_now:
         return True
     active = set()
+    i18n_active = set()
     before = [turn.text for turn in state.history if turn.role == 'traveler']
     for text in (*before, request.text):
+        _, folded = normalize_safety_forms(text)
+        if _i18n_detect_locales(folded):
+            if _i18n_is_pure_all_clear(text):
+                i18n_active.clear()
+                active.clear()
+                continue
+            added, strong, mentioned = _i18n_read_sentence(text)
+            if mentioned:
+                i18n_active.update(added if added else {'__other__'})
+                i18n_active -= strong
+            elif strong:
+                if strong == set(KEYS):
+                    i18n_active.clear()
+                elif strong <= i18n_active:
+                    i18n_active -= strong
+            continue
         if not _TRIGGER.search(text):
             continue
         _, positive = read([text])
@@ -198,7 +385,7 @@ def active_allergy(request, state):
             active = updated
         elif positive:
             return True
-    return bool(active)
+    return bool(active or i18n_active)
 
 
 # Only preselection needs evidence of a declaration. The answer rewrites above still read the
@@ -640,6 +827,11 @@ def _declarations(scope):
 
 def _for_offer(text):
     """Apply the same selection to the current message and to each earlier traveler message."""
+    if _i18n_is_offer_candidate(text):
+        added, strong, mentioned = _i18n_read_sentence(text)
+        if mentioned or strong:
+            return [text]
+        return []
     text = text.translate(_SIMPLE).translate(_FOR_OFFER).casefold()
     text = re.sub(r'[:：][ \t]*\n+', ': ', text)
     candidates = []

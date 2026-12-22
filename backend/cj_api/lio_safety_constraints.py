@@ -28,25 +28,99 @@ import unicodedata
 
 from cj_strict_json import reject_duplicates
 
+from .i18n_locales import SUPPORTED_LOCALES
+
 VERSION = 'safety-constraints.1'
 PATH = Path(__file__).with_name('lio_safety_constraints.v1.json')
 KINDS = ('diet', 'allergy', 'mobility')
 REQUIRED = ('halal', 'no_pork', 'vegetarian', 'vegan', 'allergy:peanut', 'allergy:tree_nut', 'allergy:shellfish',
             'allergy:fish', 'allergy:egg', 'allergy:dairy', 'allergy:wheat', 'allergy:soy', 'allergy:sesame', 'no_stairs',
             'wheelchair', 'no_heights', 'pregnant', 'infant')
+_REQUIRED_WORD_LOCALES = frozenset(('zh', 'en'))
+_ALLOWED_WORD_LOCALES = frozenset(SUPPORTED_LOCALES)
 _PLAIN = {**dict.fromkeys(map(ord, '\u200b\u200c\u200d\u2060\ufeff\u00ad')),
           **dict.fromkeys(map(ord, '\u2018\u2019\u02bc\u2032'), "'"),
           **dict.fromkeys(map(ord, '\u2010\u2011\u2012\u2013\u2014\u2212'), '-')}
-_LATIN = re.compile(r'[a-z]')
+_LATIN = re.compile(r'[a-z\u00c0-\u024f]')
+_SCRIPT_LATIN = r'a-z\u00c0-\u024f\u1e00-\u1eff'
+_SCRIPT_CYRILLIC = r'\u0400-\u052f'
+_SCRIPT_KANA = r'\u3040-\u30ff'
+_SCRIPT_CJK_HANGUL = r'\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af'
+_SCRIPT_HANGUL = r'\uac00-\ud7af'
+_MIXED_BOUNDARY = re.compile(
+    rf'(?<=[{_SCRIPT_LATIN}{_SCRIPT_CYRILLIC}])(?=[{_SCRIPT_CJK_HANGUL}])'
+    rf'|(?<=[{_SCRIPT_CJK_HANGUL}])(?=[{_SCRIPT_LATIN}{_SCRIPT_CYRILLIC}])'
+    rf'|(?<=[{_SCRIPT_LATIN}])(?=[{_SCRIPT_CYRILLIC}])'
+    rf'|(?<=[{_SCRIPT_CYRILLIC}])(?=[{_SCRIPT_LATIN}])'
+    rf'|(?<=[{_SCRIPT_KANA}])(?=[{_SCRIPT_HANGUL}])'
+    rf'|(?<=[{_SCRIPT_HANGUL}])(?=[{_SCRIPT_KANA}])'
+)
 
 
 class ConstraintsError(ValueError):
     """The constraints file is missing, malformed or refers to something it does not define."""
 
 
+def strip_format_chars(text):
+    """Remove Unicode format (Cf) characters such as zero-width spaces, bidi marks and soft hyphens."""
+    if text.isascii():
+        return text
+    return ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
+
+
+def fold_latin_accents(text):
+    """Produce a Latin-accent-folded recall copy while keeping Cyrillic й, Japanese dakuten and Hangul intact.
+
+    Also maps Russian ё -> е and French œ -> oe / æ -> ae.
+    """
+    if text.isascii():
+        return text
+    out = []
+    prev_latin = False
+    for ch in text:
+        if unicodedata.category(ch) == 'Mn':
+            if not prev_latin:
+                out.append(ch)
+            continue
+        if ch == 'ё':
+            out.append('е')
+            prev_latin = False
+            continue
+        if ch == 'œ':
+            out.append('oe')
+            prev_latin = True
+            continue
+        if ch == 'æ':
+            out.append('ae')
+            prev_latin = True
+            continue
+        cp = ord(ch)
+        if 0x00C0 <= cp <= 0x024F or 0x1E00 <= cp <= 0x1EFF:
+            base = ''.join(c for c in unicodedata.normalize('NFD', ch) if unicodedata.category(c) != 'Mn')
+            out.append(base)
+            prev_latin = bool(base) and base[-1].isascii() and base[-1].isalpha()
+        else:
+            out.append(ch)
+            prev_latin = ch.isascii() and ch.isalpha()
+    return ''.join(out)
+
+
+def insert_script_boundaries(text):
+    """Insert a single space at boundaries between Latin/Cyrillic, CJK/Hangul, and Kana/Hangul scripts."""
+    return _MIXED_BOUNDARY.sub(' ', text)
+
+
 def normalize(text):
-    """The form every match runs on: NFKC (full-width to half-width), zero-width characters removed, case folded."""
-    return unicodedata.normalize('NFKC', text).translate(_PLAIN).casefold()
+    """The form every match runs on: Cf format characters removed first, NFKC, punctuation plain, case folded, ё->е."""
+    cleaned = strip_format_chars(text)
+    normalized = unicodedata.normalize('NFKC', cleaned).translate(_PLAIN).casefold()
+    return normalized if normalized.isascii() else normalized.replace('ё', 'е')
+
+
+def normalize_safety_forms(text):
+    """Return (normalized_with_boundaries, latin_accent_folded_copy) for multi-script safety matching."""
+    norm = insert_script_boundaries(normalize(text))
+    return norm, fold_latin_accents(norm)
 
 
 @dataclass(frozen=True)
@@ -86,19 +160,24 @@ class Constraint:
 
 
 def _pattern(term):
-    """English words between non-letters, spaces and hyphens interchangeable, the last one also plural; Chinese
-    words as substrings."""
+    """Latin words between non-letters, spaces and hyphens interchangeable, the last one also plural; other
+    scripts as substrings."""
     if not _LATIN.search(term):
         return re.compile(re.escape(term))
     body = r'[\s\-]+'.join(re.escape(part) for part in re.split(r'[\s\-]+', term))
-    return re.compile(r'(?<![a-z])' + body + r'(?:e?s)?(?![a-z])')
+    return re.compile(r'(?<![a-z\u00c0-\u024f])' + body + r'(?:e?s)?(?![a-z\u00c0-\u024f])')
 
 
 def _words(entry, where):
-    if set(entry) != {'zh', 'en'}:
+    if type(entry) is not dict or not _REQUIRED_WORD_LOCALES.issubset(entry):
         raise ConstraintsError(f'{where}: zh and en word lists required')
+    extra = set(entry) - _ALLOWED_WORD_LOCALES
+    if extra:
+        raise ConstraintsError(f'{where}: unsupported locale(s) {sorted(extra)}')
     words = []
-    for language in ('zh', 'en'):
+    for language in SUPPORTED_LOCALES:
+        if language not in entry:
+            continue
         values = entry[language]
         if type(values) is not list or not all(type(word) is str and word.strip() and word == normalize(word).strip()
                                                for word in values):
@@ -159,9 +238,12 @@ class SafetyConstraints:
         self._dishes, seen = [], set()
         for index, dish in enumerate(data['dishes']):
             where = f'dishes[{index}]'
-            if type(dish) is not dict or set(dish) != {'zh', 'en', 'contains', 'often'}:
+            if (type(dish) is not dict
+                    or not {'zh', 'en', 'contains', 'often'}.issubset(dish)
+                    or not set(dish).issubset({'contains', 'often'} | _ALLOWED_WORD_LOCALES)):
                 raise ConstraintsError(where + ': fields')
-            words = _words(dict(zh=dish['zh'], en=dish['en']), where)
+            dish_words = {lang: dish[lang] for lang in SUPPORTED_LOCALES if lang in dish}
+            words = _words(dish_words, where)
             if not dish['zh'] or seen & set(words):
                 raise ConstraintsError(where + ': a Chinese name required, and no name used by another dish')
             seen |= set(words)
@@ -189,7 +271,10 @@ class SafetyConstraints:
             raise ConstraintsError(f'constraints.{key}: kind')
         kind = value['kind']
         label = value.get('label')
-        if type(label) is not dict or set(label) != {'zh', 'en'} or not all(type(text) is str and text for text in label.values()):
+        if (type(label) is not dict
+                or not _REQUIRED_WORD_LOCALES.issubset(label)
+                or not set(label).issubset(_ALLOWED_WORD_LOCALES)
+                or not all(type(text) is str and text for text in label.values())):
             raise ConstraintsError(f'constraints.{key}: zh and en label required')
         food = set(self._ingredients) | set(self._groups)
         where = 'constraints.' + key
