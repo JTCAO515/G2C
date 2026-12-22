@@ -122,30 +122,45 @@ class DeidentifiedFeedbackTests(unittest.TestCase):
 
     def test_b1_regex_linear_time_on_20k_inputs(self):
         payloads = (
-            ('a_dot_b_20k', 'a.b' * 6667),
-            ('han_20k', '张' * 20000),
-            ('digits_20k', '1' * 20000),
-            ('a_at_b_10k', 'a' * 5000 + '@' + 'b' * 5000),
-            ('a_20k', 'a' * 20000),
-            ('name_round2_20k', '我叫' + '张' * 20000),
-            ('name_split_20k', '我叫张三' + '张' * 10000 + '我叫李四' + '李' * 10000),
-            ('order_ws_20k', 'order' + ' ' * 20000 + '!'),
-            ('passport_ws_20k', 'passport' + ' ' * 20000 + '!'),
-            ('flight_ws_20k', 'flight' + ' ' * 20000 + '!'),
-            ('train_ws_20k', 'train' + ' ' * 20000 + '!'),
-            ('room_ws_20k', 'room' + ' ' * 20000 + '!'),
-            ('contact_ws_20k', 'contact' + ' ' * 20000 + '!'),
+            ('a_dot_b_20k', 'a.b' * 1667, 'a.b' * 6667),
+            ('han_20k', '张' * 5000, '张' * 20000),
+            ('digits_20k', '1' * 5000, '1' * 20000),
+            ('a_at_b_10k', 'a' * 1250 + '@' + 'b' * 1250, 'a' * 5000 + '@' + 'b' * 5000),
+            ('a_20k', 'a' * 5000, 'a' * 20000),
+            ('name_round2_20k', '我叫' + '张' * 5000, '我叫' + '张' * 20000),
+            (
+                'name_split_20k',
+                '我叫张三' + '张' * 2500 + '我叫李四' + '李' * 2500,
+                '我叫张三' + '张' * 10000 + '我叫李四' + '李' * 10000,
+            ),
+            ('order_ws_20k', 'order' + ' ' * 5000 + '!', 'order' + ' ' * 20000 + '!'),
+            ('passport_ws_20k', 'passport' + ' ' * 5000 + '!', 'passport' + ' ' * 20000 + '!'),
+            ('flight_ws_20k', 'flight' + ' ' * 5000 + '!', 'flight' + ' ' * 20000 + '!'),
+            ('train_ws_20k', 'train' + ' ' * 5000 + '!', 'train' + ' ' * 20000 + '!'),
+            ('room_ws_20k', 'room' + ' ' * 5000 + '!', 'room' + ' ' * 20000 + '!'),
+            ('contact_ws_20k', 'contact' + ' ' * 5000 + '!', 'contact' + ' ' * 20000 + '!'),
         )
-        for label, text in payloads:
-            with self.subTest(payload=label):
-                t0 = time.perf_counter()
-                scrub_pii(text)
-                scrub_dt = time.perf_counter() - t0
-                t1 = time.perf_counter()
-                find_pii(text)
-                find_dt = time.perf_counter() - t1
-                self.assertLess(scrub_dt, 0.05, f'scrub_pii({label}) took {scrub_dt:.4f}s')
-                self.assertLess(find_dt, 0.05, f'find_pii({label}) took {find_dt:.4f}s')
+        for label, short_text, long_text in payloads:
+            for fn_name, fn in (('scrub_pii', scrub_pii), ('find_pii', find_pii)):
+                with self.subTest(payload=label, fn=fn_name):
+                    best_short = float('inf')
+                    best_long = float('inf')
+                    for _ in range(2):
+                        t0 = time.perf_counter()
+                        fn(short_text)
+                        best_short = min(best_short, time.perf_counter() - t0)
+                        t1 = time.perf_counter()
+                        fn(long_text)
+                        best_long = min(best_long, time.perf_counter() - t1)
+
+                    self.assertLess(best_long, 0.5, f'{fn_name}({label}) took {best_long:.4f}s')
+                    # 4x input should scale roughly linearly (~4x), never quadratically (~16x).
+                    ratio = best_long / max(best_short, 0.005)
+                    self.assertLess(
+                        ratio,
+                        7.0,
+                        f'{fn_name}({label}) scaled super-linearly: short={best_short:.4f}s, long={best_long:.4f}s ({ratio:.2f}x)',
+                    )
 
     def test_case_bank_file_validates_and_matches_builder(self):
         self.assertTrue(CASE_BANK_PATH.exists(), 'eval/multiturn/memory_failure_cases.v1.json missing')
