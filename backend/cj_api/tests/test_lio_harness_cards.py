@@ -280,9 +280,9 @@ class WireTest(unittest.TestCase):
             # #3326 (stop 6, coordinator 12-18): `allergy_offer` is left out for the same kind of reason. Its list holds only the
             # App's nine keys (any other word fails `card:not_allowed:items`), and `lio_allergy_offer.offer` is dropped from a
             # reply that already has four cards, so it is never the fifth. The other four are compared exactly as before.
-            # W1-0: `pick_choice` and `save_phrase_hint` are additive cards.1 contracts with no producer yet; MAX_CARDS stays 4,
-            # and dedicated tests below check their worst-case UTF-8 byte budgets within MAX_EFFECT_BYTES.
-            if kind.key in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint'):
+            # W1-0 / W2-1: `pick_choice`, `save_phrase_hint`, and `shop_assist` are additive cards.1 contracts with no producer yet;
+            # MAX_CARDS stays 4, and dedicated tests below check their worst-case UTF-8 byte budgets within MAX_EFFECT_BYTES.
+            if kind.key in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint', 'shop_assist'):
                 continue
             values = {}
             for field in kind.fields:
@@ -300,7 +300,7 @@ class WireTest(unittest.TestCase):
         value = cards.effect(longest)
         self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
         shown = cards.wire(value)
-        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key not in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint')])
+        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key not in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint', 'shop_assist')])
         self.assertNotIn('original', shown['cards'][0])
         short = cards.wire(cards.effect((ShowCard('ask', '您好', 'g', '好' * 200),)))
         self.assertEqual(short['cards'][0]['original'], '好' * 200)  # kept while it fits
@@ -461,6 +461,73 @@ class AdditiveCardsTest(unittest.TestCase):
         older = {key: kind for key, kind in cards.KINDS.items() if key not in ('pick_choice', 'save_phrase_hint')}
         with mock.patch.object(cards, 'KINDS', older):
             self.assertEqual([c['kind'] for c in cards.wire(stored)['cards']], ['driver'])
+
+    def test_shop_assist_boundaries_claims_and_forbidden_fields(self):
+        validator = Draft202012Validator(SCHEMA)
+        self.assertEqual(cards.KINDS['shop_assist'].produced_by, '')
+        card = cards.ShopAssistCard(
+            item_label='A' * 80,
+            price_verdict_scope='sample_compared',
+            spec_checks=('brand:match', 'model:mismatch', 'variant:unknown', 'qty:match', 'warranty:unknown'),
+            barcode='AbC0123456789' + 'X' * 19,
+            quoted_price_cny='9999999999999.99',
+            search_keywords_zh=('词' * 40, '茶' * 40, '礼' * 40, '盒' * 40),
+            inquiry_zh='询' * 120,
+        )
+        wire = cards.wire(cards.effect((card,)))
+        self.assertEqual(wire['version'], 'cards.1')
+        self.assertEqual(list(validator.iter_errors(wire['cards'][0])), [])
+
+        for bad_price in ('-1', '+1', '00', '007', '10.', '.5', '10.123', '¥10', 'abc'):
+            self.assertEqual(cards.check('shop_assist', dict(
+                item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'],
+                quoted_price_cny=bad_price)), ('card:not_allowed:quoted_price_cny',), bad_price)
+        for bad_key in ('url', 'is_fake', 'is_scam', 'authenticity'):
+            self.assertEqual(cards.check('shop_assist', dict(
+                item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'],
+                **{bad_key: 'x'})), (f'card:unknown_field:{bad_key}',), bad_key)
+        for bad_claim in ('假货茶叶', '疑似诈骗', '正品保证', 'fake bag', 'total scam', 'guaranteed authentic'):
+            self.assertEqual(cards.check('shop_assist', dict(
+                item_label=bad_claim, price_verdict_scope='sample_compared', spec_checks=['brand:unknown'])),
+                ('card:forbidden_claim:item_label',), bad_claim)
+        with self.assertRaises(ValueError):
+            cards.ShopAssistCard(item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'], kind='ask')
+
+    def test_four_card_effect_with_shop_assist_stays_within_byte_limit(self):
+        shop = cards.ShopAssistCard(
+            item_label='😀' * 80,
+            price_verdict_scope='sample_compared',
+            spec_checks=('brand:match', 'model:unknown', 'variant:mismatch', 'qty:match', 'warranty:unknown'),
+            barcode='A' * 32,
+            quoted_price_cny='9999999999999.99',
+            search_keywords_zh=('😀' * 40, '😁' * 40, '😂' * 40, '😃' * 40),
+            inquiry_zh='😀' * 120,
+        )
+        pick = cards.PickChoiceCard(
+            primary_id='pl_bj_' + 'a' * 58,
+            primary_reason_keys=('😀' * 80, '😁' * 80),
+            tradeoff='😀' * 80,
+            alt_id='pl_sh_' + 'b' * 58,
+            alt_when='😀' * 80,
+            verified_status='verified',
+        )
+        phrase = cards.SavePhraseHintCard(zh='😀' * 120, gloss='😀' * 160, phrase_kind='custom_phrase')
+        driver = _Card('driver', dict(destination_zh='😀' * 40, address_zh='😀' * 80, landmark='😀' * 40, pickup_note='😀' * 60))
+        value = cards.effect((shop, pick, phrase, driver))
+        self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
+        shown = cards.wire(value)
+        self.assertEqual([c['kind'] for c in shown['cards']], ['shop_assist', 'pick_choice', 'save_phrase_hint', 'driver'])
+
+    def test_older_reader_skips_shop_assist_without_dropping_existing_cards(self):
+        from unittest import mock
+        stored = cards.PREFIX + json.dumps({'version': 'cards.1', 'cards': [
+            _example('shop-assist-full'),
+            _example('pick-choice-full'),
+            _example('driver-destination-only'),
+        ]}, ensure_ascii=False)
+        older = {key: kind for key, kind in cards.KINDS.items() if key != 'shop_assist'}
+        with mock.patch.object(cards, 'KINDS', older):
+            self.assertEqual([c['kind'] for c in cards.wire(stored)['cards']], ['pick_choice', 'driver'])
 
 
 if __name__ == '__main__':

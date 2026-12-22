@@ -28,13 +28,14 @@
 | 过敏提议卡 `allergy_offer` | `Reply.cards` | `lio_allergy_offer.offer`（#3326，旅客确认式），开关 `CJ_LIO_HARNESS_ALLERGY_OFFER` | `cards.py` | 服务端待上线；App 选择页另派（Stay 线），旧 App 跳过 |
 | 精选推荐卡 `pick_choice` | `Reply.cards` | 还没有生成方（W1-0 合约前置，后续接地点库/核实包；开关预留 `CJ_LIO_HARNESS_PICK_CARD=0` 默认关） | `cards.py` | 字段与校验已定；未改 `turn.py`，不默认吐出；旧 App 跳过 |
 | 短句收藏提示卡 `save_phrase_hint` | `Reply.cards` | 还没有生成方（W1-0 合约前置） | `cards.py` | 字段与校验已定；未改 `turn.py`，不默认吐出；旧 App 跳过 |
+| 购物核对辅助卡 `shop_assist` | `Reply.cards` | 还没有生成方（W2-1 增量契约） | `cards.py` | 字段与校验已定；禁止 `url` / `is_fake` / `is_scam` / `authenticity` 及欺诈/鉴真绝对化词；旧 App 跳过 |
 | 打车、地铁、大交通、汇率 | `rich.cards`（LIO-answer-rich.1） | `cj_message.lio_cards` | 写入时和每次读出时都查（同一模块） | 已上线，开关控制 |
 | 地点（正文里可点的地名） | `rich.entities`（LIO-answer-rich.1） | `cj_message.lio_entities` | 同上 | 已上线，开关控制 |
 | 出示卡 `LioShowCard` | App 本地 | App 根据旅客档案生成 | App | 已上线 |
 | 行程卡 | 行程接口 | 行程服务 | 行程契约 | 已上线 |
 | 行程修改卡 | App 本地 | App 根据出行数据生成（`LioTripChange`，P4 #2865） | App | U-4（#2839） |
 
-## 3. 走 `Reply.cards` 的八种卡片
+## 3. 走 `Reply.cards` 的九种卡片
 
 字数按 Unicode 字符计。下表「单行」的意思是：
 - 首尾不能有空白，不能为空；可选字段可以不给，但给了就不能是空串；
@@ -152,6 +153,25 @@
 - 后续接入 `turn.py` 时，**不与 `ask` 同轮共存**，与 `allergy_offer` 同级按低优先级挂载，严禁越过 `MAX_CARDS = 4`。
 - 构造器 `cards.SavePhraseHintCard` 在实例化时即执行 `cards.check` 校验。
 
+### 购物核对辅助卡 `shop_assist`（W2-1 增量契约）
+
+提供中性、可核对的商品规格检查点、中文检索词与店员询价句。仍属 `cards.1`，不升 `cards.2`（旧客户端自动跳过未知 `kind`）；`MAX_CARDS = 4` 与 `MAX_EFFECT_BYTES = 8192` 不变。当前无生产端（`produced_by == ''`），不改 `turn.py`，不默认吐出。
+
+| 字段 | 必填 | 规则 | 显示 |
+|---|---|---|---|
+| `item_label` | 是 | 单行，≤80；拒绝绝对化欺诈/鉴真词 | 商品标签 |
+| `price_verdict_scope` | 是 | 单行，≤16，枚举：`local_only` \| `sample_compared` \| `unverified` | 价格对照范围徽章 |
+| `spec_checks` | 是 | 1–5 项数组，每项为 `<key>:<status>`，其中 `<key>` ∈ `brand` \| `model` \| `variant` \| `qty` \| `warranty`，`<status>` ∈ `match` \| `mismatch` \| `unknown`；同一 `<key>` 不得重复（仅代码校验） | 规格核对清单 |
+| `barcode` | 否 | 单行，≤32，仅 ASCII 字母与数字 | 扫码条码 |
+| `quoted_price_cny` | 否 | 单行，≤16，规范非负十进制字符串（`0`、`12`、`199.5`、`199.50`，禁前导零/负号/币符，最多 2 位小数） | 店内报价（CNY） |
+| `search_keywords_zh` | 否 | 1–4 条，不重复，每条单行 ≤40；拒绝绝对化欺诈/鉴真词 | 中文检索关键词 |
+| `inquiry_zh` | 否 | 单行，≤120；拒绝绝对化欺诈/鉴真词 | 给店员看的询价句 |
+
+**硬规则**：
+- 严禁包含 `url`、`is_fake`、`is_scam`、`authenticity` 等字段（`additionalProperties: false` 与 `card:unknown_field:*`）。
+- 报价高于参考样本时仅能展示样本对照范围与规格差异，严禁输出绝对化欺诈/假货/保真/鉴真断言（仅代码校验：`card:forbidden_claim:*`）。
+- 构造器 `cards.ShopAssistCard` 在实例化时即执行 `cards.check` 校验。
+
 **版本规则：新增卡种不升版；改已有卡种的字段才升 `cards.2`。** 依据：App 已能跳过不认识的卡种、其他卡照常显示（#2961、#3034，`LioShowCardsWireTests`）。所以 `local_help` 仍是 `cards.1`，旧 App 看不到这张卡，其余不受影响。
 
 **一个例外：`ask.gloss` 的上限从 200 放宽到 320，没有升版（#3326，总控 2026-12-16 批准）。** 理由：这是只放宽、不收紧，以前合格的卡仍然合格；App 不校验 `gloss` 的长度、也不截断，现有客户端照常显示；而升 `cards.2` 会让现有 App 看到不认识的目录版本、一张卡都不显示。其他字段仍按上面的规则。
@@ -171,15 +191,16 @@
 | `too_long` | 超过字数上限 |
 | `character` | 有不允许的字符 |
 | `type` | 类型不对 |
-| `count` | 步骤卡的步骤条数不在 2–6 之间；`local_help` 的 `channels` 不在 1–9、`numbers` 不在 1–8 之间；`allergy_offer` 的 `items` 多于 9 个（它可以是 0 个，别的卡种的列表仍然至少 1 个）；`pick_choice` 的 `primary_reason_keys` 不在 1–2 之间 |
+| `count` | 步骤卡的步骤条数不在 2–6 之间；`local_help` 的 `channels` 不在 1–9、`numbers` 不在 1–8 之间；`allergy_offer` 的 `items` 多于 9 个（它可以是 0 个，别的卡种的列表仍然至少 1 个）；`pick_choice` 的 `primary_reason_keys` 不在 1–2 之间；`shop_assist` 的 `spec_checks` 不在 1–5 之间或 `search_keywords_zh` 不在 1–4 之间 |
 | `url` | 链接不合格 |
 | `date` | 日期不合格 |
 | `unmasked` | 原话里还有没遮掉的敏感信息 |
 | `unknown_field` | 有目录里没有的字段 |
 | `not_reviewed` | `local_help` 的某一句不是已审固定句原文 |
 | `number_not_in_text` | `local_help` 的号码不等于各句里该类别的号码（整号匹配、按句子顺序） |
-| `duplicate` | `local_help` 的句子或号码重复（`channels`、`numbers`）；`allergy_offer` 的 `items` 重复；`pick_choice` 的 `primary_reason_keys` 重复或 `alt_id` 与 `primary_id` 相同 |
-| `not_allowed` | `allergy_offer` 的 `items` 里有九个 key 以外的东西（词、别的 key）；`pick_choice` 的 `primary_id`/`alt_id` 不符合 `pl_<cc>_...` 或 `verified_status` 不在枚举内；`save_phrase_hint` 的 `phrase_kind` 不在枚举内 |
+| `duplicate` | `local_help` 的句子或号码重复（`channels`、`numbers`）；`allergy_offer` 的 `items` 重复；`pick_choice` 的 `primary_reason_keys` 重复或 `alt_id` 与 `primary_id` 相同；`shop_assist` 的 `spec_checks` 键重复或 `search_keywords_zh` 重复 |
+| `not_allowed` | `allergy_offer` 的 `items` 里有九个 key 以外的东西（词、别的 key）；`pick_choice` 的 `primary_id`/`alt_id` 不符合 `pl_<cc>_...` 或 `verified_status` 不在枚举内；`save_phrase_hint` 的 `phrase_kind` 不在枚举内；`shop_assist` 的 `price_verdict_scope`、`spec_checks`、`barcode` 或 `quoted_price_cny` 格式不合规 |
+| `forbidden_claim` | `shop_assist` 的 `item_label`、`search_keywords_zh` 或 `inquiry_zh` 含绝对化欺诈/鉴真/保真断言词（仅代码校验） |
 | `order` | `allergy_offer` 的 `items` 没有按固定顺序 |
 
 另有几个不带字段的代码：`card:unknown_kind`（不认识的卡片类型）、`card:unreadable`（卡片读不出来）、`card:duplicate_kind`、`card:too_many`。
@@ -220,6 +241,7 @@ App 这边（UI-1）：
 
 - [x] 目录、Schema 和四类正反例已齐（#2876、#3005）；W1-0 增量预留 `pick_choice`、`save_phrase_hint`（仍属 `cards.1`，未改 `turn.py`，无生产端）。
 - [ ] W1-0 下游同步（不在本 5 文件合约包写锁内）：`contracts/message/lio-answer-rich-examples.2.json`（及 `LIO-ANSWER-RICH-V2.md` 计数）须补齐两种新卡例以通过 `test_lio_answer_rich_contract.py`；App `LioCatalogCards.swift`（PR-W1-6）须支持解码后方可通过 `LioCatalogCardsTests.everyValidExampleIsDrawn`。
+- [ ] W2-1 增量契约：已新增 `shop_assist`（复用 `pick_choice`，不建重复 `pick_comparison`，维持 `cards.1` / `MAX_CARDS = 4` / `MAX_EFFECT_BYTES = 8192`），已同步 `lio-answer-rich-examples.2.json` 与 `LIO-ANSWER-RICH-V2.md`；App 侧解码与视图由 `W2-1-IOS` 承接（在合入前 `LioCatalogCardsTests.everyValidExampleIsDrawn` 会拦截新增样例，`LioCatalogCard.cards` 会按未知 `kind` 优雅跳过）。
 - [x] 服务端逐卡校验。11 个好例保留，37 个坏例逐一丢卡、记录原因并保留正文。
 - [x] 时间线格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试（#3005）。
 - [x] App 支持 rich.2 声明、解码与旧版回退（`LioShowCardsWireTests`），能跳过未知卡片（#2961、#3034）。四类原生视图的中英、浅深色、常规及最大辅助字号共 [32/32 格已核图](https://github.com/JTCAO515/G2C/issues/2662#issuecomment-7663530748)。#3228 的旧入口截图另计。

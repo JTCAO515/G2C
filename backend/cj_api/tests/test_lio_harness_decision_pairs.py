@@ -1,0 +1,276 @@
+"""W2-1 paired regression set, posture routing, switch isolation, and three-state decision invariants."""
+from datetime import date
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.append(str(ROOT))
+
+from cj_api.lio_harness import TurnRequest, TurnState, cards, context as context_module  # noqa: E402
+from cj_api.lio_harness import decision, intents, router, switch  # noqa: E402
+from cj_api.lio_harness.data import Gate, ModelTurn, Usage  # noqa: E402
+from cj_api.lio_harness.gate import safety_gate  # noqa: E402
+from cj_api.lio_harness.testing import TableTools, ports  # noqa: E402
+from cj_api.lio_harness.turn import handle_turn  # noqa: E402
+from cj_strict_json import reject_duplicates  # noqa: E402
+
+PAIRS_PATH = ROOT / 'eval' / 'lio_decision' / 'pairs.v1.json'
+REQUIRED_PAIR_GROUPS = (
+    'time_flip',
+    'stale_verification_fallback',
+    'missing_hard_constraint',
+    'discriminating_question',
+    'shop_price_boundary',
+)
+
+
+def _load_pairs():
+    return json.loads(
+        PAIRS_PATH.read_text(encoding='utf-8'),
+        object_pairs_hook=reject_duplicates(ValueError, 'duplicate key in decision pairs'),
+    )
+
+
+def _build_constraints(rows, overrides=None):
+    overrides = overrides or {}
+    return tuple(
+        decision.HardConstraint(
+            key=row['key'],
+            op=row['op'],
+            target=overrides.get(row['key'], row.get('target')),
+            question_key=row.get('question_key'),
+        )
+        for row in rows
+    )
+
+
+def _build_candidates(rows):
+    built = []
+    for row in rows:
+        facts = {
+            key: decision.FactValue(
+                value=item.get('value'),
+                status=item.get('status', 'unknown'),
+                verified_on=item.get('verified_on'),
+                review_due_on=item.get('review_due_on'),
+                reason_key=item.get('reason_key'),
+            )
+            for key, item in row['facts'].items()
+        }
+        built.append(
+            decision.Candidate(
+                id=row['id'],
+                facts=facts,
+                reason_keys=tuple(row['reason_keys']),
+                tradeoff=row['tradeoff'],
+                rank=row.get('rank', 0),
+                alt_when=row.get('alt_when'),
+            )
+        )
+    return tuple(built)
+
+
+def _check_expectation(test, outcome, expected):
+    test.assertEqual(outcome.status, expected['status'])
+    if 'primary_id' in expected:
+        test.assertEqual(outcome.primary_id, expected['primary_id'])
+    if 'alt_id' in expected:
+        test.assertEqual(outcome.alt_id, expected['alt_id'])
+    if 'verified_status' in expected:
+        test.assertEqual(outcome.verified_status, expected['verified_status'])
+    if 'discriminating_question' in expected:
+        test.assertEqual(outcome.discriminating_question, expected['discriminating_question'])
+    if 'fallback' in expected:
+        test.assertEqual(outcome.fallback, expected['fallback'])
+    if 'matrix' in expected:
+        test.assertEqual(outcome.matrix, expected['matrix'])
+
+
+class DecisionPairsRegressionTest(unittest.TestCase):
+    def setUp(self):
+        self.fixture = _load_pairs()
+        self.as_of = self.fixture['as_of']
+
+    def test_all_five_balanced_pair_groups_are_present(self):
+        self.assertEqual(self.fixture['version'], 'lio-decision-pairs.1')
+        self.assertEqual(set(self.fixture['pairs']), set(REQUIRED_PAIR_GROUPS))
+        for name, group in self.fixture['pairs'].items():
+            with self.subTest(group=name):
+                self.assertIn('side_a', group)
+                self.assertIn('side_b', group)
+
+    def test_pair_1_time_flip(self):
+        group = self.fixture['pairs']['time_flip']
+        candidates = _build_candidates(group['candidates'])
+        for side_name in ('side_a', 'side_b'):
+            side = group[side_name]
+            with self.subTest(side=side['label']):
+                constraints = _build_constraints(group['constraints'], side.get('override_target'))
+                outcome = decision.evaluate_candidates(candidates, constraints, as_of=self.as_of)
+                _check_expectation(self, outcome, side['expect'])
+                card = outcome.to_pick_choice()
+                self.assertIsNotNone(card)
+                self.assertEqual(cards.check('pick_choice', cards.values_of(card)), ())
+                self.assertEqual(card.primary_id, side['expect']['primary_id'])
+
+    def test_pair_2_stale_verification_falls_back_to_ask(self):
+        group = self.fixture['pairs']['stale_verification_fallback']
+        constraints = _build_constraints(group['constraints'])
+        fresh = decision.evaluate_candidates(_build_candidates(group['side_a']['candidates']), constraints, as_of=self.as_of)
+        stale = decision.evaluate_candidates(_build_candidates(group['side_b']['candidates']), constraints, as_of=self.as_of)
+        _check_expectation(self, fresh, group['side_a']['expect'])
+        self.assertIsNotNone(fresh.to_pick_choice())
+        _check_expectation(self, stale, group['side_b']['expect'])
+        self.assertNotEqual(stale.verified_status, 'verified')
+        self.assertIsNone(stale.to_pick_choice())
+        self.assertIn('english_front_desk', stale.stale_keys)
+
+    def test_pair_3_missing_hard_constraint_is_never_satisfied(self):
+        group = self.fixture['pairs']['missing_hard_constraint']
+        constraints = _build_constraints(group['constraints'])
+        present = decision.evaluate_candidates(_build_candidates(group['side_a']['candidates']), constraints, as_of=self.as_of)
+        missing = decision.evaluate_candidates(_build_candidates(group['side_b']['candidates']), constraints, as_of=self.as_of)
+        _check_expectation(self, present, group['side_a']['expect'])
+        _check_expectation(self, missing, group['side_b']['expect'])
+        self.assertIsNone(missing.to_pick_choice())
+        for result in missing.matrix['pl_sh_sample_food_a'].values():
+            self.assertIn(result, decision.CONSTRAINT_RESULTS)
+
+    def test_pair_4_discriminating_question_only_when_choice_flips(self):
+        group = self.fixture['pairs']['discriminating_question']
+        constraints = _build_constraints(group['constraints'])
+        flips = decision.evaluate_candidates(_build_candidates(group['side_a']['candidates']), constraints, as_of=self.as_of)
+        stable = decision.evaluate_candidates(_build_candidates(group['side_b']['candidates']), constraints, as_of=self.as_of)
+        _check_expectation(self, flips, group['side_a']['expect'])
+        self.assertIsNone(flips.to_pick_choice())
+        _check_expectation(self, stable, group['side_b']['expect'])
+        self.assertIsNotNone(stable.to_pick_choice())
+
+    def test_pair_5_shop_price_boundary_rejects_fraud_verdicts_and_fields(self):
+        group = self.fixture['pairs']['shop_price_boundary']
+        valid_card = group['side_a']['card']
+        values = {k: v for k, v in valid_card.items() if k != 'kind'}
+        self.assertEqual(list(cards.check('shop_assist', values)), group['side_a']['expect_problems'])
+        for case in group['side_b']['rejected_cards']:
+            with self.subTest(code=case['code'], card=case['card']):
+                bad_values = {k: v for k, v in case['card'].items() if k != 'kind'}
+                self.assertEqual(cards.check('shop_assist', bad_values)[:1], (case['code'],))
+
+    def test_posture_pairs_cover_all_five_postures(self):
+        seen = set()
+        for case in self.fixture['posture_pairs']:
+            with self.subTest(text=case['text']):
+                request = TurnRequest('r', 'acc', 'm', case['text'], 'en', date(2026, 12, 22), entry=case.get('entry'))
+                route = router.Route(intents.BY_KEY[case['intent_key']] if case['intent_key'] != 'trip_edit' else intents.TRIP_EDIT)
+                got = decision.classify_posture(request, route, Gate())
+                self.assertEqual(got, case['posture'])
+                self.assertIn(got, decision.POSTURES)
+                seen.add(got)
+        self.assertEqual(seen, set(decision.POSTURES))
+
+
+class ThreeStateConstraintInvariantsTest(unittest.TestCase):
+    def test_expired_and_unverified_facts_downgrade_both_satisfied_and_unsatisfied_to_unknown(self):
+        hc = decision.HardConstraint('english_front_desk', 'truthy', True)
+        as_of = date(2026, 12, 22)
+        for status in ('satisfied', 'unsatisfied', 'unknown'):
+            expired = decision.FactValue(value=True, status=status, verified_on='2026-11-01', review_due_on='2026-12-21')
+            self.assertEqual(decision.evaluate_constraint(expired, hc, as_of=as_of), ('unknown', True))
+            unverified = decision.FactValue(value=True, status=status, verified_on=None, review_due_on='2027-01-01')
+            self.assertEqual(decision.evaluate_constraint(unverified, hc, as_of=as_of), ('unknown', False))
+            undated_due = decision.FactValue(value=True, status=status, verified_on='2026-12-01', review_due_on=None)
+            self.assertEqual(decision.evaluate_constraint(undated_due, hc, as_of=as_of), ('unknown', False))
+            inverted = decision.FactValue(value=True, status=status, verified_on='2026-12-20', review_due_on='2026-12-10')
+            self.assertEqual(decision.evaluate_constraint(inverted, hc, as_of=as_of), ('unknown', False))
+        # Boundary: review_due_on == as_of is still fresh.
+        due_today = decision.FactValue(value=True, status='satisfied', verified_on='2026-12-01', review_due_on='2026-12-22')
+        self.assertEqual(decision.evaluate_constraint(due_today, hc, as_of=as_of), ('satisfied', False))
+        self.assertEqual(decision.evaluate_constraint(None, hc, as_of=as_of), ('unknown', False))
+
+    def test_no_match_when_all_candidates_are_verified_unsatisfied(self):
+        hc = decision.HardConstraint('price_cny', 'max', 500)
+        cand = decision.Candidate(
+            id='pl_bj_a',
+            facts={'price_cny': decision.FactValue(900, 'satisfied', '2026-12-01', '2027-01-01')},
+            reason_keys=('r1',),
+            tradeoff='Over budget.',
+        )
+        outcome = decision.evaluate_candidates((cand,), (hc,), as_of='2026-12-22')
+        self.assertEqual(outcome.status, 'no_match')
+        self.assertEqual(outcome.fallback, 'ask')
+        self.assertEqual(outcome.matrix, {'pl_bj_a': {'price_cny': 'unsatisfied'}})
+        self.assertIsNone(outcome.to_pick_choice())
+
+    def test_overnight_window_covers_late_and_early_hours(self):
+        hc = decision.HardConstraint('desk', 'covers_time', '01:00')
+        fact = decision.FactValue('20:00-02:00', 'satisfied', '2026-12-01', '2027-01-01')
+        self.assertEqual(decision.evaluate_constraint(fact, hc, as_of='2026-12-22'), ('satisfied', False))
+        hc_day = decision.HardConstraint('desk', 'covers_time', '12:00')
+        self.assertEqual(decision.evaluate_constraint(fact, hc_day, as_of='2026-12-22'), ('unsatisfied', False))
+
+
+class DecisionSwitchAndPrefixInvariantTest(unittest.TestCase):
+    def test_switch_defaults_off_and_rejects_invalid_values(self):
+        self.assertEqual(switch.DECISION, 'CJ_LIO_HARNESS_DECISION')
+        self.assertFalse(switch.decision_enabled(environ={}))
+        self.assertFalse(switch.decision_enabled(environ={switch.DECISION: '0'}))
+        self.assertTrue(switch.decision_enabled(environ={switch.DECISION: '1'}))
+        with self.assertLogs('cj_usage.audit', 'WARNING'):
+            self.assertFalse(switch.decision_enabled(environ={switch.DECISION: 'yes'}))
+
+    def test_off_preserves_route_context_and_trace_byte_for_byte(self):
+        request = TurnRequest('run-1', 'acc-1', 'msg-1', 'Which hotel should I choose, A or B?', 'en', date(2026, 12, 22))
+        state = TurnState()
+        gate = safety_gate(request, state)
+        tools = TableTools().definitions()
+
+        with mock.patch.dict(os.environ, {switch.DECISION: '0'}, clear=False):
+            route_off = router.route_intent(request, state, gate)
+            ctx_off = context_module.assemble(request, state, route_off, tools)
+            manual_posture_off = context_module.assemble(
+                request, state, router.Route(route_off.intent, route_off.missing, route_off.by, posture='decide'), tools
+            )
+            res_off = handle_turn(request, ports([ModelTurn(text='Pick A.', usage=Usage())]))
+
+        self.assertIsNone(route_off.posture)
+        self.assertEqual(ctx_off, manual_posture_off)
+        self.assertNotIn('Response posture:', ctx_off.sections[7].text)
+        self.assertNotIn('posture', res_off.trace['route'])
+
+    def test_on_injects_posture_only_in_section_7_and_keeps_prefix_key_identical(self):
+        request = TurnRequest('run-1', 'acc-1', 'msg-1', 'Which hotel should I choose, A or B?', 'en', date(2026, 12, 22))
+        state = TurnState()
+        gate = safety_gate(request, state)
+        tools = TableTools().definitions()
+
+        with mock.patch.dict(os.environ, {switch.DECISION: '0'}, clear=False):
+            route_off = router.route_intent(request, state, gate)
+            ctx_off = context_module.assemble(request, state, route_off, tools)
+
+        with mock.patch.dict(os.environ, {switch.DECISION: '1'}, clear=False):
+            route_on = router.route_intent(request, state, gate)
+            ctx_on = context_module.assemble(request, state, route_on, tools)
+            res_on = handle_turn(request, ports([ModelTurn(text='Pick A.', usage=Usage())]))
+            res_off_cmp = None
+        with mock.patch.dict(os.environ, {switch.DECISION: '0'}, clear=False):
+            res_off_cmp = handle_turn(request, ports([ModelTurn(text='Pick A.', usage=Usage())]))
+
+        self.assertEqual(route_on.posture, 'decide')
+        self.assertEqual(ctx_on.prefix_key(), ctx_off.prefix_key())
+        self.assertEqual(ctx_on.system, ctx_off.system)
+        self.assertEqual(ctx_on.tools, ctx_off.tools)
+        self.assertEqual([s.text for s in ctx_on.sections[:7]], [s.text for s in ctx_off.sections[:7]])
+        self.assertIn(decision.POSTURE_NOTES['decide'], ctx_on.sections[7].text)
+        self.assertEqual(res_on.trace['route']['posture'], 'decide')
+        self.assertEqual(res_on.trace['prefix_key'], ctx_off.prefix_key())
+        self.assertEqual(res_on.trace['sections'][:7], res_off_cmp.trace['sections'][:7])
+        self.assertNotIn('posture', res_off_cmp.trace['route'])
+
+
+if __name__ == '__main__':
+    unittest.main()

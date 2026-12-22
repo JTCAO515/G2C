@@ -1,0 +1,372 @@
+{
+  "version": "lio-decision-pairs.1",
+  "about": "Balanced synthetic paired regression scenarios for W2-1 decision engine, posture classification, and shop_assist neutrality.",
+  "as_of": "2026-12-22",
+  "pairs": {
+    "time_flip": {
+      "description": "Same traveler (Maya: budget <= 850 CNY, English front desk covering arrival time, prefers quiet); changing arrival time flips the winner from A to B.",
+      "constraints": [
+        {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+        {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+      ],
+      "candidates": [
+        {
+          "id": "pl_bj_sample_stay_a",
+          "rank": 0,
+          "reason_keys": ["english_front_desk_until_2200", "quiet_courtyard"],
+          "tradeoff": "English front desk closes at 22:00.",
+          "alt_when": "Choose this if you arrive before 22:00 and want a quieter room.",
+          "facts": {
+            "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+            "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+          }
+        },
+        {
+          "id": "pl_bj_sample_stay_b",
+          "rank": 1,
+          "reason_keys": ["english_front_desk_24h", "budget_fit"],
+          "tradeoff": "Faces a main street and may have more noise.",
+          "alt_when": "Choose this if you arrive late after 22:00.",
+          "facts": {
+            "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+            "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+          }
+        }
+      ],
+      "side_a": {
+        "label": "arrival_20_00",
+        "override_target": {"english_front_desk": "20:00"},
+        "expect": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_a",
+          "alt_id": "pl_bj_sample_stay_b",
+          "verified_status": "verified",
+          "matrix": {
+            "pl_bj_sample_stay_a": {"price_cny": "satisfied", "english_front_desk": "satisfied"},
+            "pl_bj_sample_stay_b": {"price_cny": "satisfied", "english_front_desk": "satisfied"}
+          }
+        }
+      },
+      "side_b": {
+        "label": "arrival_23_30",
+        "override_target": {"english_front_desk": "23:30"},
+        "expect": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_b",
+          "alt_id": null,
+          "verified_status": "verified",
+          "matrix": {
+            "pl_bj_sample_stay_a": {"price_cny": "satisfied", "english_front_desk": "unsatisfied"},
+            "pl_bj_sample_stay_b": {"price_cny": "satisfied", "english_front_desk": "satisfied"}
+          }
+        }
+      }
+    },
+    "stale_verification_fallback": {
+      "description": "Same 23:30 arrival; fresh review_due_on decides B as verified, while expired review_due_on < as_of downgrades B to unknown/indeterminate with ask fallback.",
+      "constraints": [
+        {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+        {"key": "english_front_desk", "op": "covers_time", "target": "23:30", "question_key": "arrival_time"}
+      ],
+      "side_a": {
+        "label": "b_fresh_verification",
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Faces a main street.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_b",
+          "verified_status": "verified",
+          "fallback": null,
+          "matrix": {
+            "pl_bj_sample_stay_a": {"price_cny": "satisfied", "english_front_desk": "unsatisfied"},
+            "pl_bj_sample_stay_b": {"price_cny": "satisfied", "english_front_desk": "satisfied"}
+          }
+        }
+      },
+      "side_b": {
+        "label": "b_stale_verification",
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Faces a main street.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-11-01", "review_due_on": "2026-12-01"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-11-01", "review_due_on": "2026-12-01"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "indeterminate",
+          "primary_id": null,
+          "verified_status": "stale",
+          "fallback": "ask",
+          "matrix": {
+            "pl_bj_sample_stay_a": {"price_cny": "satisfied", "english_front_desk": "unsatisfied"},
+            "pl_bj_sample_stay_b": {"price_cny": "unknown", "english_front_desk": "unknown"}
+          }
+        }
+      }
+    },
+    "missing_hard_constraint": {
+      "description": "Missing budget or allergy/step-free hard constraint must never be treated as satisfied.",
+      "constraints": [
+        {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+        {"key": "step_free_entry", "op": "truthy", "target": true, "question_key": "step_free_entry"},
+        {"key": "allergen_safe", "op": "truthy", "target": true, "question_key": "allergen_safe"}
+      ],
+      "side_a": {
+        "label": "all_verified_present",
+        "candidates": [
+          {
+            "id": "pl_sh_sample_food_a",
+            "rank": 0,
+            "reason_keys": ["step_free_verified", "allergen_note_verified"],
+            "tradeoff": "Peak queue around 19:00.",
+            "facts": {
+              "price_cny": {"value": 320, "status": "satisfied", "verified_on": "2026-12-05", "review_due_on": "2027-01-10"},
+              "step_free_entry": {"value": true, "status": "satisfied", "verified_on": "2026-12-05", "review_due_on": "2027-01-10"},
+              "allergen_safe": {"value": true, "status": "satisfied", "verified_on": "2026-12-05", "review_due_on": "2027-01-10"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "decided",
+          "primary_id": "pl_sh_sample_food_a",
+          "verified_status": "verified",
+          "fallback": null,
+          "matrix": {
+            "pl_sh_sample_food_a": {"price_cny": "satisfied", "step_free_entry": "satisfied", "allergen_safe": "satisfied"}
+          }
+        }
+      },
+      "side_b": {
+        "label": "missing_budget_and_allergy",
+        "candidates": [
+          {
+            "id": "pl_sh_sample_food_a",
+            "rank": 0,
+            "reason_keys": ["step_free_verified"],
+            "tradeoff": "Budget and allergy checks are missing.",
+            "facts": {
+              "step_free_entry": {"value": true, "status": "satisfied", "verified_on": "2026-12-05", "review_due_on": "2027-01-10"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "indeterminate",
+          "primary_id": null,
+          "verified_status": "unknown",
+          "fallback": "ask",
+          "matrix": {
+            "pl_sh_sample_food_a": {"price_cny": "unknown", "step_free_entry": "satisfied", "allergen_safe": "unknown"}
+          }
+        }
+      }
+    },
+    "discriminating_question": {
+      "description": "Ask one discriminating question only when resolving missing arrival_time flips the winner; do not ask when both candidates have 24h English.",
+      "constraints": [
+        {"key": "price_cny", "op": "max", "target": 850, "question_key": "budget_cny"},
+        {"key": "english_front_desk", "op": "covers_time", "target": null, "question_key": "arrival_time"}
+      ],
+      "side_a": {
+        "label": "missing_time_flips_winner",
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["quiet_courtyard"],
+            "tradeoff": "English front desk closes at 22:00.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Faces a main street.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "needs_question",
+          "primary_id": null,
+          "discriminating_question": "arrival_time",
+          "verified_status": "unknown",
+          "fallback": "ask"
+        }
+      },
+      "side_b": {
+        "label": "missing_time_does_not_flip",
+        "candidates": [
+          {
+            "id": "pl_bj_sample_stay_a",
+            "rank": 0,
+            "reason_keys": ["quiet_courtyard", "english_front_desk_24h"],
+            "tradeoff": "Smaller lobby.",
+            "facts": {
+              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          },
+          {
+            "id": "pl_bj_sample_stay_b",
+            "rank": 1,
+            "reason_keys": ["english_front_desk_24h"],
+            "tradeoff": "Faces a main street.",
+            "alt_when": "Choose this if A is sold out.",
+            "facts": {
+              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
+            }
+          }
+        ],
+        "expect": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_a",
+          "alt_id": "pl_bj_sample_stay_b",
+          "discriminating_question": null,
+          "verified_status": "verified",
+          "fallback": null
+        }
+      }
+    },
+    "shop_price_boundary": {
+      "description": "Quoted price above reference sample must stay neutral with sample_compared checkpoints; fraud/authenticity verdicts and forbidden fields are rejected.",
+      "side_a": {
+        "label": "neutral_above_sample",
+        "card": {
+          "kind": "shop_assist",
+          "item_label": "Jasmine Tea Tin 100g (higher than sample)",
+          "price_verdict_scope": "sample_compared",
+          "spec_checks": [
+            "brand:match",
+            "variant:unknown",
+            "qty:match",
+            "warranty:unknown"
+          ],
+          "barcode": "6901234567890",
+          "quoted_price_cny": "320.00",
+          "search_keywords_zh": [
+            "茉莉花茶 100g 铁罐",
+            "同款 规格 对比"
+          ],
+          "inquiry_zh": "请问这款是哪个版本？含税和正式小票吗？"
+        },
+        "expect_problems": []
+      },
+      "side_b": {
+        "label": "forbidden_fraud_and_fields",
+        "rejected_cards": [
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "疑似假货茶叶",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:unknown"]
+            },
+            "code": "card:forbidden_claim:item_label"
+          },
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "Tea Tin (overpriced scam)",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:unknown"]
+            },
+            "code": "card:forbidden_claim:item_label"
+          },
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "Tea Tin",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:match"],
+              "is_scam": true
+            },
+            "code": "card:unknown_field:is_scam"
+          },
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "Tea Tin",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:match"],
+              "is_fake": true
+            },
+            "code": "card:unknown_field:is_fake"
+          },
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "Tea Tin",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:match"],
+              "authenticity": "fake"
+            },
+            "code": "card:unknown_field:authenticity"
+          },
+          {
+            "card": {
+              "kind": "shop_assist",
+              "item_label": "Tea Tin",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": ["brand:match"],
+              "url": "https://shop.example.com/item"
+            },
+            "code": "card:unknown_field:url"
+          }
+        ]
+      }
+    }
+  },
+  "posture_pairs": [
+    {"text": "Plan a 3-day itinerary for Beijing", "intent_key": "trip_plan", "posture": "plan"},
+    {"text": "帮我规划上海三天行程", "intent_key": "trip_plan", "posture": "plan"},
+    {"text": "Which hotel should I choose, A or B?", "intent_key": "general", "posture": "decide"},
+    {"text": "北京这两家酒店选哪家？", "intent_key": "general", "posture": "decide"},
+    {"text": "Swap day 2 dinner", "intent_key": "trip_edit", "posture": "do"},
+    {"text": "Make a driver card", "intent_key": "general", "entry": "make_show_card", "posture": "do"},
+    {"text": "Do I need a visa for China?", "intent_key": "entry_policy", "posture": "explain"},
+    {"text": "故宫周一开吗？", "intent_key": "general", "posture": "explain"},
+    {"text": "Alipay card link failed", "intent_key": "payment", "posture": "troubleshoot"},
+    {"text": "支付宝绑不上外国卡怎么办", "intent_key": "payment", "posture": "troubleshoot"}
+  ]
+}

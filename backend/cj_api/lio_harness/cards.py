@@ -29,6 +29,9 @@ Rows (`KINDS`):
   `inquiry`; named `phrase_kind` because top-level `kind` is the cards.1 discriminator) offered for traveler-confirmed
   local saving to per-account `My Cards`. Never written to long-term memory, and never mounted alongside `ask` in the
   same turn (low priority, same tier as `allergy_offer`).
+- `shop_assist` (W2-1, cards.1 additive): neutral shopping check card (`item_label`, `price_verdict_scope`,
+  `spec_checks`, optional `barcode`, `quoted_price_cny`, `search_keywords_zh`, `inquiry_zh`). Never carries `url`,
+  `is_fake`, `is_scam`, or `authenticity`, and rejects absolute fraud/authenticity claims.
 
 On the wire (LIO-answer-rich.2, contracts/message/LIO-ANSWER-RICH-V2.md): the host writes `effect(cards)` as one
 `lio_show:` effect of the run, and the timeline reads it back with `wire(value)`, which checks every card again by the
@@ -103,10 +106,35 @@ KINDS = {kind.key: kind for kind in (
         Field('gloss', True, 160),
         Field('phrase_kind', True, 16),
     ), ''),
+    # W2-1 (cards.1 additive, no producer yet): neutral shopping verification card. Strictly no url, is_fake, is_scam,
+    # or authenticity fields; rejects absolute fraud/authenticity claims. MAX_CARDS stays 4.
+    Kind('shop_assist', (
+        Field('item_label', True, 80),
+        Field('price_verdict_scope', True, 16),
+        Field('spec_checks', True, 80, 'lines', 1, 5),
+        Field('barcode', False, 32),
+        Field('quoted_price_cny', False, 16),
+        Field('search_keywords_zh', False, 40, 'lines', 1, 4),
+        Field('inquiry_zh', False, 120),
+    ), ''),
 )}
 ALLERGY_KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
 VERIFIED_STATUSES = ('verified', 'stale', 'unknown')
 PHRASE_KINDS = ('custom_phrase', 'inquiry')
+PRICE_VERDICT_SCOPES = ('local_only', 'sample_compared', 'unverified')
+SPEC_CHECK_KEYS = ('brand', 'model', 'variant', 'qty', 'warranty')
+SPEC_CHECK_STATUSES = ('match', 'mismatch', 'unknown')
+_FORBIDDEN_SHOP_CLAIMS = (
+    '假货', '赝品', '高仿', '山寨', '诈骗', '骗局', '骗子', '黑店', '欺诈', '坑人', '宰客',
+    '正品保证', '保证正品', '一定是正品', '绝对正品', '肯定是真', '一定是真', '绝对真品',
+    '鉴定为真', '鉴定为假', '真伪鉴定', '保真', '假一赔',
+    'fake', 'counterfeit', 'knockoff', 'knock-off', 'replica', 'scam', 'fraud', 'fraudulent',
+    'rip-off', 'ripoff', 'cheat', 'cheated', 'swindle', 'forgery', 'forged',
+    'authentic guaranteed', 'guaranteed authentic', '100% authentic',
+    'definitely genuine', 'definitely real', 'verified authentic', 'verified real',
+    'certified real', 'proven fake', 'is fake', 'is a fake', 'is scam', 'is a scam',
+)
+_SHOP_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789_')
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
@@ -251,6 +279,8 @@ def check(kind, values):
         problems.extend(_pick_problems(values))
     if kind == 'save_phrase_hint' and not problems:
         problems.extend(_phrase_problems(values))
+    if kind == 'shop_assist' and not problems:
+        problems.extend(_shop_assist_problems(values))
     return tuple(problems)
 
 
@@ -326,6 +356,79 @@ def _phrase_problems(values):
     return []
 
 
+def _ascii_alnum(value):
+    return all(('a' <= ch <= 'z') or ('A' <= ch <= 'Z') or ('0' <= ch <= '9') for ch in value)
+
+
+def _price_cny(value):
+    """Canonical non-negative decimal string (0, 12, 199.5, 199.50); no leading zeros like 007, max 2 decimals."""
+    whole, dot, frac = value.partition('.')
+    if not whole or not (whole.isascii() and whole.isdigit()):
+        return False
+    if len(whole) > 1 and whole[0] == '0':
+        return False
+    if dot:
+        return 1 <= len(frac) <= 2 and frac.isascii() and frac.isdigit()
+    return True
+
+
+def _has_forbidden_shop_claim(text):
+    lowered = text.casefold()
+    end_limit = len(lowered)
+    for phrase in _FORBIDDEN_SHOP_CLAIMS:
+        if not phrase.isascii():
+            if phrase in lowered:
+                return True
+            continue
+        start = 0
+        plen = len(phrase)
+        while True:
+            idx = lowered.find(phrase, start)
+            if idx == -1:
+                break
+            before_ok = idx == 0 or lowered[idx - 1] not in _SHOP_TOKEN_CHARS
+            after_pos = idx + plen
+            after_ok = after_pos >= end_limit or lowered[after_pos] not in _SHOP_TOKEN_CHARS
+            if before_ok and after_ok:
+                return True
+            start = idx + 1
+    return False
+
+
+def _shop_assist_problems(values):
+    """A shop_assist card gives neutral verification checkpoints only; never fraud/authenticity verdicts or URLs."""
+    problems = []
+    if _has_forbidden_shop_claim(values['item_label']):
+        problems.append('card:forbidden_claim:item_label')
+    if values['price_verdict_scope'] not in PRICE_VERDICT_SCOPES:
+        problems.append('card:not_allowed:price_verdict_scope')
+    spec_keys = []
+    for entry in values['spec_checks']:
+        key, sep, status = entry.partition(':')
+        if not sep or ':' in status or key not in SPEC_CHECK_KEYS or status not in SPEC_CHECK_STATUSES:
+            problems.append('card:not_allowed:spec_checks')
+            break
+        spec_keys.append(key)
+    if len(set(spec_keys)) != len(spec_keys):
+        problems.append('card:duplicate:spec_checks')
+    barcode = values.get('barcode')
+    if barcode is not None and not _ascii_alnum(barcode):
+        problems.append('card:not_allowed:barcode')
+    price = values.get('quoted_price_cny')
+    if price is not None and not _price_cny(price):
+        problems.append('card:not_allowed:quoted_price_cny')
+    keywords = values.get('search_keywords_zh')
+    if keywords is not None:
+        if len(set(keywords)) != len(keywords):
+            problems.append('card:duplicate:search_keywords_zh')
+        if any(_has_forbidden_shop_claim(item) for item in keywords):
+            problems.append('card:forbidden_claim:search_keywords_zh')
+    inquiry = values.get('inquiry_zh')
+    if inquiry is not None and _has_forbidden_shop_claim(inquiry):
+        problems.append('card:forbidden_claim:inquiry_zh')
+    return problems
+
+
 @dataclass(frozen=True)
 class PickChoiceCard:
     """Validated pick_choice card (cards.1). Code fills every field from the place library / verified overlay."""
@@ -361,6 +464,30 @@ class SavePhraseHintCard:
         problems = check(self.kind, values_of(self))
         if problems:
             raise ValueError(f'invalid save_phrase_hint card: {",".join(problems)}')
+
+
+@dataclass(frozen=True)
+class ShopAssistCard:
+    """Validated shop_assist card (cards.1). Neutral shopping checks only; no url, fraud, or authenticity claims."""
+    item_label: str
+    price_verdict_scope: str
+    spec_checks: tuple
+    barcode: str | None = None
+    quoted_price_cny: str | None = None
+    search_keywords_zh: tuple | None = None
+    inquiry_zh: str | None = None
+    kind: str = 'shop_assist'
+
+    def __post_init__(self):
+        if self.kind != 'shop_assist':
+            raise ValueError(f'invalid shop_assist kind: {self.kind!r}')
+        if isinstance(self.spec_checks, (list, tuple)):
+            object.__setattr__(self, 'spec_checks', tuple(self.spec_checks))
+        if isinstance(self.search_keywords_zh, (list, tuple)):
+            object.__setattr__(self, 'search_keywords_zh', tuple(self.search_keywords_zh))
+        problems = check(self.kind, values_of(self))
+        if problems:
+            raise ValueError(f'invalid shop_assist card: {",".join(problems)}')
 
 
 def values_of(card):
