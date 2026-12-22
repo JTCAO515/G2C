@@ -82,6 +82,7 @@ struct LioMetroGuideView: View {
 
 /// Keep the two names together and give long names the full card width.
 private struct LioMetroCityCard: View {
+    @Environment(LioAppContent.self) private var content: LioAppContent?
     let city: LioMetroCity
 
     var body: some View {
@@ -95,7 +96,7 @@ private struct LioMetroCityCard: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            if LioRedesignFlags.current[.metroTiles], let tile = LioMetroTile.image(for: city.id) {
+            if LioRedesignFlags.current[.metroTiles], let tile = content?.snapshot(for: city.id)?.image ?? LioMetroTile.image(for: city.id) {
                 // Never stretched: the whole picture stays inside the 62 pt slot.
                 Image(decorative: tile, scale: 1)
                     .resizable()
