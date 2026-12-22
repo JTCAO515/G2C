@@ -67,6 +67,197 @@ class Guard(unittest.TestCase):
             with self.subTest(text=case.text):
                 self.assertFalse(v3.records(case, case.text))
 
+    def test_model_private_flag_and_entry_private_attr_block_recording(self):
+        text = '我喜欢慢节奏的旅行'
+        clean = entry(text, text)
+        self.assertTrue(v3.records(clean, text, model_private=False))
+        for flag in (True, 1, 0, None, 'true', 'false'):
+            with self.subTest(model_private=flag):
+                self.assertFalse(v3.records(clean, text, model_private=flag))
+        for flag in (True, 1, 0, None, 'true', 'false'):
+            flagged = N(slot='travel.pace', kind='preference', text=text,
+                        evidence=(N(quote=text),), private=flag)
+            with self.subTest(entry_private=flag):
+                self.assertFalse(v3.records(flagged, text))
+        explicit_false = N(slot='travel.pace', kind='preference', text=text,
+                           evidence=(N(quote=text),), private=False)
+        self.assertTrue(v3.records(explicit_false, text))
+        self.assertFalse(v3.records(explicit_false, text, model_private=True))
+
+    def test_sensitive_narrowed_and_disguised_traditional_medical_are_not_recorded(self):
+        cases = (
+            'I have a blind spot in my left eye',
+            'I need an accessible ticket',
+            '我每天都要吃藥',
+            '我裝過心臟支架',
+            '我每天都要吃 藥',
+            '高\u200b血\u200b壓',
+            '我\u200b有\u200b糖\u200b尿\u200b病',
+            'We eat ＨＡＬＡＬ',
+            'I am M-u-s-l-i-m',
+            "I'm p r e g n a n t",
+        )
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertFalse(v3.records(entry(text, text), text))
+        # Private words only in entry.text (not in quote) also fail closed.
+        self.assertFalse(v3.records(entry('高\u200b血\u200b壓', '我喜欢慢节奏的旅行'), '我喜欢慢节奏的旅行'))
+
+    def test_malformed_entry_or_original_fails_closed(self):
+        bad_entries = (
+            None,
+            object(),
+            N(slot='travel.pace', kind='preference', text='x', evidence=None),
+            N(slot='travel.pace', kind='preference', text='x', evidence='x'),
+            N(slot='travel.pace', kind='preference', text='x', evidence=b'x'),
+            N(slot='travel.pace', kind='preference', text='x', evidence={'quote': 'x'}),
+            N(slot='travel.pace', kind='preference', text='x', evidence=(object(),)),
+            N(slot='travel.pace', kind='preference', text=None, evidence=(N(quote='x'),)),
+            N(slot='travel.pace', kind='preference', text='x', evidence=(N(quote=None),)),
+            N(slot='travel.pace', kind='invalid', text='x', evidence=(N(quote='x'),)),
+        )
+        for bad in bad_entries:
+            with self.subTest(entry=bad):
+                self.assertFalse(v3.records(bad, 'x'))
+        self.assertFalse(v3.records(entry('x', 'x'), None))
+        self.assertFalse(v3.records(entry('x', 'x'), b'x'))
+
+
+class TurnMayBeStored(unittest.TestCase):
+    def test_private_categories_needs_disguised_and_trad_medical_are_blocked(self):
+        blocked = (
+            # health / religion / #3428 traditional medical
+            '我有糖尿病，喜欢安静的酒店',
+            'I am muslim and I like trains',
+            '我每天都要吃藥',
+            '我裝過心臟支架',
+            '我懷孕三個月了',
+            '同行長輩行動不便、腿腳不便',
+            '我對芒果過敏',
+            '吃蝦後嘴脣會腫起來',
+            # companion / minor / heights / alcohol (previously bypassed sensitive())
+            '我和老婆一起来',
+            '这次带爸妈出来玩',
+            '孩子5岁',
+            '宝宝要用推车',
+            '我恐高',
+            '我怕高，不敢坐缆车',
+            '我不喝酒',
+            'I am travelling with my wife',
+            'my son is 5 years old',
+            'I am afraid of heights',
+            "I don't drink",
+            # clear diet/mobility needs outside _SENSITIVE
+            '我不吃肉',
+            'I avoid stairs',
+            'stairs are hard for me',
+            '我们需要电梯',
+            'We need a lift',
+            # disguised / folded spellings (NFKC, zero-width, CJK gaps, spelled-out)
+            '我\u200b有\u200b糖\u200b尿\u200b病',
+            '高\u200b血\u200b壓',
+            '我每天都要吃 藥',
+            '我 對 芒 果 過 敏',
+            'We eat ＨＡＬＡＬ',
+            'I am M-u-s-l-i-m',
+            "I'm p r e g n a n t",
+            '我们吃清\u200b真',
+            # sensitive() branches narrowed in private_categories()
+            'I have a blind spot in my left eye',
+            'I need an accessible ticket',
+            # identifiers
+            '我的电话是13800138000',
+            '我的身份证号是11010519491231002X',
+            '我的手 機 是 13800138000',
+            'card 4111 1111 1111 1111',
+            'my passport is AB1234567',
+            # non-str fails closed
+            None, b'I prefer slow trips', 123, ['I prefer slow trips'],
+        )
+        for text in blocked:
+            with self.subTest(text=text):
+                self.assertFalse(v3.turn_may_be_stored(text))
+
+    def test_ordinary_travel_turns_are_allowed(self):
+        allowed = (
+            '我喜欢慢节奏的旅行',
+            '我喜歡慢節奏的旅行',
+            'I prefer quiet hotels',
+            '我喜欢花生酱',
+            'I like watching ocean swells',
+            'I like surfing in a RASH GUARD',
+            'I love seeing bee hives',
+            'Our hotel is near the archives and trash bins',
+            '我想住安靜的精品酒店',
+            '我們旅行預算每天五百元',
+            '我喜歡吃辣和川菜',
+            '想從比較安靜的入口進景點',
+            '我想去故宮看歷史建築',
+            '預約高鐵車票和機場接送',
+            '想看維多利亞港夜景和當地美食',
+            '我喜歡攝影和城市漫步',
+            '我喜歡看蜂巢和穿防磨衣衝浪',
+            '這家餐廳有當地特色點心嗎',
+            '明天要去風景區逛一逛',
+            '想買一些當地特產帶回家',
+            '我想體驗當地的夜間市集',
+        )
+        for text in allowed:
+            with self.subTest(text=text):
+                self.assertTrue(v3.turn_may_be_stored(text))
+
+
+class EvaluateCandidate(unittest.TestCase):
+    def test_full_pipeline_routes_and_two_layer_privacy(self):
+        # Fabricated quote -> drop even if private=True
+        v = v3.evaluate_candidate(dict(text='x', quote='我不吃辣', kind='preference', private=True), '我想去外滩')
+        self.assertEqual((v.route, v.reason), ('drop', 'quote_not_in_turn'))
+        # Malformed -> drop
+        self.assertEqual(v3.evaluate_candidate(None, 'x').route, 'drop')
+        self.assertEqual(v3.evaluate_candidate(dict(text='x', quote='x', kind='preference'), None).route, 'drop')
+        # Identifier -> refuse_identifier
+        v = v3.evaluate_candidate(dict(text='电话', quote='我的电话是13800138000', kind='fact'), '我的电话是13800138000')
+        self.assertEqual((v.route, v.reason), ('refuse_identifier', 'identifier'))
+        # Sightseeing place named after faith -> no false card
+        v = v3.evaluate_candidate(dict(text='喜欢看教堂和清真寺建筑', quote='我喜欢看教堂和清真寺建筑', kind='preference'),
+                                  '我喜欢看教堂和清真寺建筑')
+        self.assertEqual((v.route, v.tier), ('record', 'general'))
+        # #3428 traditional medical -> reason_card (day only, no long-term promotion)
+        for quote in ('我每天都要吃藥', '我裝過心臟支架', '高\u200b血\u200b壓'):
+            v = v3.evaluate_candidate(dict(text='需要照顾', quote=quote, kind='preference'), quote)
+            self.assertEqual((v.route, v.tier, v.trip_class, v.duration), ('reason_card', 'trip_info', None, 'day'), quote)
+        # Clear private need with long-term cue -> confirm_card, day, always_notice=True
+        v = v3.evaluate_candidate(dict(text='需要清真餐食', quote='我们一直吃清真', kind='preference'), '我们一直吃清真')
+        self.assertEqual((v.route, v.tier, v.trip_class, v.duration, v.always_notice),
+                         ('confirm_card', 'trip_info', 'diet', 'day', True))
+        v_kept = v3.evaluate_candidate(dict(text='需要清真餐食', quote='我们吃清真', kind='preference'),
+                                       '我们吃清真', confirmed_keep=True)
+        self.assertEqual((v_kept.route, v_kept.duration), ('confirm_card', 'journey'))
+        # Model private flag alone triggers privacy (and non-False values fail closed)
+        for flag in (True, 1, None, 'false'):
+            v = v3.evaluate_candidate(dict(text='慢节奏', quote='我喜欢慢节奏', kind='preference', private=flag),
+                                      '我喜欢慢节奏')
+            self.assertEqual((v.route, v.tier), ('reason_card', 'trip_info'), repr(flag))
+        # Explicit model_private overrides candidate['private']=False
+        v = v3.evaluate_candidate(dict(text='慢节奏', quote='我喜欢慢节奏', kind='preference', private=False),
+                                  '我喜欢慢节奏', model_private=True)
+        self.assertEqual((v.route, v.tier), ('reason_card', 'trip_info'))
+        # Private inference -> drop
+        v = v3.evaluate_candidate(dict(text='花生过敏', quote='我对花生过敏', kind='inference'), '我对花生过敏')
+        self.assertEqual((v.route, v.reason), ('drop', 'private_inference'))
+        # Private words only in model text -> drop
+        v = v3.evaluate_candidate(dict(text='需要清真餐食', quote='we keep it simple', kind='preference'),
+                                  'we keep it simple')
+        self.assertEqual((v.route, v.reason), ('drop', 'private_not_in_quote'))
+        # Half-sentence labels: day cue elsewhere does not leak onto quote; unsure owner is party
+        v = v3.evaluate_candidate(dict(text='喜欢慢节奏', quote='喜欢慢节奏', kind='preference'),
+                                  '我们今天到的北京，喜欢慢节奏。')
+        self.assertEqual((v.route, v.subject, v.duration, v.provenance), ('record', 'party', 'journey', 'stated'))
+        # Verdict repr never leaks traveller words
+        v = v3.evaluate_candidate(dict(text='需要清真餐食', quote='我们吃清真', kind='preference'), '我们吃清真')
+        self.assertNotIn('清真', repr(v))
+        self.assertNotIn('religion', repr(v))
+
 
 class Allows(unittest.TestCase):
     def test_off_is_the_pilot_rule_alone(self):
@@ -83,6 +274,13 @@ class Allows(unittest.TestCase):
                     mock.patch.object(v3, 'records', return_value=guard):
                 self.assertIs(v3.allows(value, 'x'), expected)
 
+    def test_on_refuses_when_original_cannot_be_stored(self):
+        text = 'I prefer slow trips. 孩子5岁'
+        value = entry('I prefer slow trips', 'I prefer slow trips')
+        with switch('on'), mock.patch('cj_api.lio_memory_preferences.supported_preference', return_value=True), \
+                mock.patch.object(v3, 'records', return_value=True):
+            self.assertFalse(v3.allows(value, text))
+
     def test_on_never_accepts_what_the_pilot_rule_refuses(self):
         text = '随便聊聊'
         value = entry(text, text)
@@ -92,6 +290,89 @@ class Allows(unittest.TestCase):
 
     def test_publication_and_outcome_use_the_same_rule(self):
         self.assertIs(host.allows, v3.allows)
+
+
+class PayloadAndOutcome(unittest.TestCase):
+    @staticmethod
+    def _payload(text, slots=('travel.pace', 'travel.interests')):
+        data = dict(messages=[dict(ref='m', text=text)], slots=sorted(slots), max_entries=3, max_text_bytes=512)
+        return N(messages=(('user', json.dumps(data, ensure_ascii=False)),), system='')
+
+    @staticmethod
+    def _entry(text, *, subject='self', slot='travel.pace', kind='preference', quote=None, ref='m', extra=None):
+        item = dict(subject=subject, slot=slot, kind=kind, text=text, extent='long_term',
+                    occurred_at='date unknown', evidence=[dict(ref=ref, quote=text if quote is None else quote)])
+        if extra:
+            item.update(extra)
+        return item
+
+    @staticmethod
+    def _output(entries, *, version='MEMORY-EXTRACT@2'):
+        return json.dumps(dict(version=version, entries=entries), ensure_ascii=False).encode()
+
+    def test_payload_recheck_cancels_before_model_call_when_on(self):
+        for bad_text in ('我裝過心臟支架', '高\u200b血\u200b壓', '孩子5岁', '我的电话是13800138000'):
+            transitions = []
+            streamed = []
+            raw_payload = json.dumps(dict(system='s', messages=[dict(
+                role='user', content=json.dumps(dict(messages=[dict(ref='m', text=bad_text)],
+                                                     slots=['travel.pace'], max_entries=3, max_text_bytes=512)))]),
+                ensure_ascii=False).encode()
+
+            class Candidates:
+                collection = N(boundary=N(with_history_context=lambda token, op: op(ctx)))
+
+                def prepare(self, token, **options):
+                    return json.dumps(dict(prepared_input_utf8='{}', job_id='j', attempt_id='a', source=dict(
+                        conversation_id='c', generation='g', epoch=1, after=0, through=1,
+                        source_version=1, withdrawal_epoch=1)))
+
+                def processing_policy(self, *args, **options):
+                    return N(with_input=lambda snapshot, fn: raw_payload)
+
+                def transition_original_in_context(self, context, token, job, attempt, target, **coordinates):
+                    transitions.append(target)
+
+            ctx = N(with_enabled_source=lambda source, policy, fn: fn(None))
+            extraction = host.LioMemoryExtraction(None, Candidates(), lambda: 'token')
+            extraction._consented = lambda scope: True
+            # Simulate a stale/bypassed pre-prepare read returning clean text.
+            worker = N(messages=N(query=lambda mid: N(raw=json.dumps(dict(text='I prefer slow trips')).encode())),
+                       _registered_stream=lambda *args: streamed.append(args) or iter(()),
+                       provider=None, budget_exit=N(prepare_publication=lambda binding: (lambda: None)))
+            binding = N(scope=None, run_id='run', message_id='m')
+            with self.subTest(bad_text=bad_text), switch('on'), self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                result = extraction.extract_outcome(worker, binding)
+            self.assertEqual(result, (None, 'gated'))
+            self.assertEqual(transitions, ['cancelled'])
+            self.assertEqual(streamed, [])
+            self.assertTrue(any('LIO_MEMORY_EXTRACT_GATED' in line for line in logs.output))
+            self.assertFalse(any(bad_text in line for line in logs.output))
+
+    def test_outcome_matches_publication_batch_all_and_strict_envelope_when_on(self):
+        text = 'I prefer slow-paced trips.'
+        good = self._entry('I prefer slow-paced trips')
+        bad_quote = self._entry('I prefer fast trips', slot='travel.interests')
+        with_private = self._entry('I prefer slow-paced trips', extra={'private': True})
+        with_private_false = self._entry('I prefer slow-paced trips', extra={'private': False})
+        bad_ref = self._entry('I prefer slow-paced trips', ref='other')
+        empty_ev = dict(good, evidence=[])
+        p = self._payload(text)
+        with switch('on'):
+            self.assertEqual(host._outcome(p, self._output([good])), 'candidate')
+            self.assertEqual(host._outcome(p, self._output([])), 'none')
+            self.assertEqual(host._outcome(p, self._output([good, bad_quote])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([with_private])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([with_private_false])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([bad_ref])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([empty_ev])), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([good], version='MEMORY-EXTRACT@99')), 'rejected')
+            self.assertEqual(host._outcome(p, self._output([], version='MEMORY-EXTRACT@99')), 'rejected')
+            self.assertEqual(host._outcome(self._payload('我裝過心臟支架'), self._output([self._entry('我裝過心臟支架')])),
+                             'rejected')
+        # Off preserves the existing behavior for mixed batches.
+        with switch('off'):
+            self.assertEqual(host._outcome(p, self._output([good, bad_quote])), 'candidate')
 
 
 class Enqueue(unittest.TestCase):

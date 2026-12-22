@@ -240,6 +240,10 @@ class LioMemoryExtraction:
         try:
             actual = self._owned(token, source_bytes)
             payload = ModelInput.parse(actual)
+            if _payload_withheld(payload):
+                logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
+                hold('cancelled')
+                return None, 'gated'
             # A uniquely supported explicit statement already provides its own
             # exact value and evidence. It needs no external extraction call.
             output = _local_preference_result(payload)
@@ -302,14 +306,44 @@ class LioMemoryExtraction:
 
 def _outcome(payload, output):
     """'none', 'rejected' or 'candidate' for the model output: an entry counts only when the publication would accept
-    it (subject self, a pilot preference slot, `supported_preference` against the original turn). Never raises."""
+    it (subject self, a pilot preference slot, `allows` against the original turn). Under CJ_LIO_MEMORY_MODEL_V3=on,
+    mirrors `lio_candidates._Result._entries` and `model_v2`: checks the envelope, exact entry keys (rejecting any
+    `private` field), matching opaque evidence `ref`, storable source text, and every entry in the batch. Never raises."""
     try:
+        from .lio_memory_v3 import enabled as v3_enabled, turn_may_be_stored
+        v3_on = v3_enabled()
         (_, content), = payload.messages
         data = json.loads(content)
         source, = data['messages']
-        entries = json.loads(output)['entries']
+        if v3_on and not turn_may_be_stored(source['text']):
+            return 'rejected'
+        parsed = json.loads(output)
+        if v3_on and (type(parsed) is not dict or set(parsed) != {'version', 'entries'}
+                      or parsed['version'] != OUTPUT_VERSION):
+            return 'rejected'
+        entries = parsed['entries']
         if type(entries) is not list or not entries:
             return 'none'
+        if v3_on:
+            fields = {'subject', 'slot', 'kind', 'text', 'extent', 'occurred_at', 'evidence'}
+            for entry in entries:
+                if type(entry) is not dict or set(entry) != fields:
+                    return 'rejected'
+                raw_evidence = entry['evidence']
+                if type(raw_evidence) is not list or not raw_evidence:
+                    return 'rejected'
+                evidence = []
+                for item in raw_evidence:
+                    if (type(item) is not dict or set(item) != {'ref', 'quote'}
+                            or item['ref'] != source['ref'] or type(item['quote']) is not str):
+                        return 'rejected'
+                    evidence.append(SimpleNamespace(quote=item['quote']))
+                command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'],
+                                          evidence=tuple(evidence))
+                if not (entry['subject'] == 'self' and command.slot in data['slots'] and command.slot in PREFERENCE_SLOTS
+                        and allows(command, source['text'])):
+                    return 'rejected'
+            return 'candidate'
         for entry in entries:
             evidence = tuple(SimpleNamespace(quote=e['quote']) for e in entry['evidence'])
             command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'], evidence=evidence)
@@ -335,6 +369,20 @@ def _extract_gated(worker, binding):
                                                  binding.run_id, type(error).__name__)
         return False
     return not has_preference_cue(text)
+
+
+def _payload_withheld(payload):
+    """True only while CJ_LIO_MEMORY_MODEL_V3 is on and the prepared source text may not be sent to the model."""
+    from .lio_memory_v3 import enabled, turn_may_be_stored
+    if not enabled():
+        return False
+    try:
+        (_, content), = payload.messages
+        source, = json.loads(content)['messages']
+        text = source['text']
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return True
+    return not turn_may_be_stored(text)
 
 
 def _extract_withheld(worker, binding):
