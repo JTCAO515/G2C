@@ -140,27 +140,159 @@ public extension LioUnderstandingMemoryControlling {
     func settleClear(_ action: Data) -> Bool { interruptedClearAction == nil && confirmedDeletionAction == action }
 }
 
+/// Seven-language text bundle used across Me understanding and settings rows.
+struct LioMeText: Equatable, Sendable {
+    let en: String
+    let zh: String
+    let fr: String
+    let ja: String
+    let ru: String
+    let es: String
+    let ko: String
+
+    init(_ en: String, _ zh: String, fr: String, ja: String, ru: String, es: String, ko: String) {
+        self.en = en
+        self.zh = zh
+        self.fr = fr
+        self.ja = ja
+        self.ru = ru
+        self.es = es
+        self.ko = ko
+    }
+
+    func value(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: en
+        case .chinese: zh
+        case .french: fr
+        case .japanese: ja
+        case .russian: ru
+        case .spanish: es
+        case .korean: ko
+        }
+    }
+}
+
 /// The words for the fixed profile codes. A code this build does not know is not shown.
 enum LioMeProfileCodes {
     static func helpWith(_ code: String, _ l: LioLanguage) -> String? {
         switch code {
-        case "plan_trip": l.text("planning trips", "规划行程")
-        case "translate": l.text("translation", "翻译沟通")
-        case "pay_transport": l.text("payments and transport", "支付与交通")
-        case "food": l.text("food recommendations", "吃喝推荐")
-        case "emergency": l.text("emergency help", "应急求助")
+        case "plan_trip":
+            switch l {
+            case .english: "planning trips"
+            case .chinese: "规划行程"
+            case .french: "la planification de voyages"
+            case .japanese: "旅行プランの作成"
+            case .russian: "планирование поездок"
+            case .spanish: "planificar viajes"
+            case .korean: "여행 일정 계획"
+            }
+        case "translate":
+            switch l {
+            case .english: "translation"
+            case .chinese: "翻译沟通"
+            case .french: "la traduction"
+            case .japanese: "翻訳とコミュニケーション"
+            case .russian: "перевод и общение"
+            case .spanish: "traducción"
+            case .korean: "번역과 소통"
+            }
+        case "pay_transport":
+            switch l {
+            case .english: "payments and transport"
+            case .chinese: "支付与交通"
+            case .french: "les paiements et transports"
+            case .japanese: "支払いと移動"
+            case .russian: "оплату и транспорт"
+            case .spanish: "pagos y transporte"
+            case .korean: "결제와 교통"
+            }
+        case "food":
+            switch l {
+            case .english: "food recommendations"
+            case .chinese: "吃喝推荐"
+            case .french: "les recommandations de repas"
+            case .japanese: "食事のおすすめ"
+            case .russian: "рекомендации по еде"
+            case .spanish: "recomendaciones de comida"
+            case .korean: "맛집 추천"
+            }
+        case "emergency":
+            switch l {
+            case .english: "emergency help"
+            case .chinese: "应急求助"
+            case .french: "l’aide d’urgence"
+            case .japanese: "緊急時のサポート"
+            case .russian: "экстренную помощь"
+            case .spanish: "ayuda de emergencia"
+            case .korean: "긴급 도움"
+            }
         default: nil
         }
     }
 
     static func need(_ code: String, _ l: LioLanguage) -> String? {
         switch code {
-        case "vegetarian": l.text("Vegetarian", "素食")
-        case "halal": l.text("Halal", "清真")
-        case "allergy": l.text("Allergies", "过敏")
-        case "reduced_mobility": l.text("Limited mobility", "行动不便")
-        case "with_children": l.text("Travelling with children", "带小孩")
-        case "with_seniors": l.text("Travelling with older people", "带老人")
+        case "vegetarian":
+            switch l {
+            case .english: "Vegetarian"
+            case .chinese: "素食"
+            case .french: "Végétarien"
+            case .japanese: "ベジタリアン"
+            case .russian: "Вегетарианское питание"
+            case .spanish: "Vegetariano"
+            case .korean: "채식"
+            }
+        case "halal":
+            switch l {
+            case .english: "Halal"
+            case .chinese: "清真"
+            case .french: "Halal"
+            case .japanese: "ハラール"
+            case .russian: "Халяль"
+            case .spanish: "Halal"
+            case .korean: "할랄"
+            }
+        case "allergy":
+            switch l {
+            case .english: "Allergies"
+            case .chinese: "过敏"
+            case .french: "Allergies"
+            case .japanese: "アレルギー"
+            case .russian: "Аллергии"
+            case .spanish: "Alergias"
+            case .korean: "알레르기"
+            }
+        case "reduced_mobility":
+            switch l {
+            case .english: "Limited mobility"
+            case .chinese: "行动不便"
+            case .french: "Mobilité réduite"
+            case .japanese: "移動に配慮が必要"
+            case .russian: "Ограниченная мобильность"
+            case .spanish: "Movilidad reducida"
+            case .korean: "거동이 불편함"
+            }
+        case "with_children":
+            switch l {
+            case .english: "Travelling with children"
+            case .chinese: "带小孩"
+            case .french: "Voyage avec des enfants"
+            case .japanese: "子ども連れ"
+            case .russian: "Поездка с детьми"
+            case .spanish: "Viaje con niños"
+            case .korean: "아이와 동행"
+            }
+        case "with_seniors":
+            switch l {
+            case .english: "Travelling with older people"
+            case .chinese: "带老人"
+            case .french: "Voyage avec des seniors"
+            case .japanese: "高齢者と同行"
+            case .russian: "Поездка с пожилыми"
+            case .spanish: "Viaje con personas mayores"
+            case .korean: "어르신과 동행"
+            }
         default: nil
         }
     }
@@ -191,12 +323,34 @@ struct LioUnderstandingGroup: Identifiable, Equatable {
         case basics, help, health, travel, preferences
 
         func titles() -> (en: String, zh: String) {
+            let copy = localizedCopy()
+            return (copy.en, copy.zh)
+        }
+
+        func localizedCopy() -> LioMeText {
             switch self {
-            case .basics: ("Basics", "基本信息")
-            case .help: ("What you most often need help with", "你最常需要的帮助")
-            case .health: ("Food and health", "饮食与健康需求")
-            case .travel: ("Travel and companions", "出行与同行人")
-            case .preferences: ("Preferences and habits", "偏好与习惯")
+            case .basics:
+                LioMeText("Basics", "基本信息", fr: "Informations de base", ja: "基本情報",
+                          ru: "Основное", es: "Datos básicos", ko: "기본 정보")
+            case .help:
+                LioMeText("What you most often need help with", "你最常需要的帮助",
+                          fr: "Ce pour quoi vous demandez le plus souvent de l’aide",
+                          ja: "よく手伝ってほしいこと",
+                          ru: "В чём вам чаще всего нужна помощь",
+                          es: "En qué sueles necesitar más ayuda",
+                          ko: "가장 자주 도움이 필요한 항목")
+            case .health:
+                LioMeText("Food and health", "饮食与健康需求", fr: "Alimentation et santé",
+                          ja: "食事と健康", ru: "Питание и здоровье", es: "Alimentación y salud",
+                          ko: "식단 및 건강")
+            case .travel:
+                LioMeText("Travel and companions", "出行与同行人", fr: "Voyage et accompagnants",
+                          ja: "移動と同伴者", ru: "Поездка и попутчики", es: "Viaje y acompañantes",
+                          ko: "여행 및 동행인")
+            case .preferences:
+                LioMeText("Preferences and habits", "偏好与习惯", fr: "Préférences et habitudes",
+                          ja: "好みと習慣", ru: "Предпочтения и привычки", es: "Preferencias y hábitos",
+                          ko: "선호 및 습관")
             }
         }
     }
@@ -214,8 +368,15 @@ enum LioProfileAnswerUse: Equatable, Sendable {
     func note(_ l: LioLanguage) -> String {
         switch self {
         case .notUsed:
-            l.text("What you filled in above is only saved in your account. Lio doesn’t use it when answering.",
-                   "上面「你填的」这些只保存在你的账号里，Lio 回答时不会用到。")
+            switch l {
+            case .english: "What you filled in above is only saved in your account. Lio doesn’t use it when answering."
+            case .chinese: "上面「你填的」这些只保存在你的账号里，Lio 回答时不会用到。"
+            case .french: "Les informations renseignées ci-dessus sont enregistrées uniquement dans votre compte. Lio ne les utilise pas pour répondre."
+            case .japanese: "上の入力内容はアカウントに保存されるだけで、Lio の回答には使われません。"
+            case .russian: "Указанные выше сведения хранятся только в вашем аккаунте. Lio не использует их в ответах."
+            case .spanish: "Lo que completaste arriba solo se guarda en tu cuenta. Lio no lo usa al responder."
+            case .korean: "위에서 입력한 내용은 계정에만 저장되며 Lio가 답변할 때 사용하지 않습니다."
+            }
         }
     }
 }
@@ -226,9 +387,20 @@ enum LioMeCardItem: Identifiable, Equatable {
         case filledIn, remembers
 
         func titles() -> (en: String, zh: String) {
+            let copy = localizedCopy()
+            return (copy.en, copy.zh)
+        }
+
+        func localizedCopy() -> LioMeText {
             switch self {
-            case .filledIn: ("What you filled in", "你填的")
-            case .remembers: ("What Lio remembers", "Lio 记住的")
+            case .filledIn:
+                LioMeText("What you filled in", "你填的", fr: "Ce que vous avez renseigné",
+                          ja: "入力した内容", ru: "Что вы указали", es: "Lo que completaste",
+                          ko: "내가 입력한 정보")
+            case .remembers:
+                LioMeText("What Lio remembers", "Lio 记住的", fr: "Ce que Lio retient",
+                          ja: "Lio が覚えていること", ru: "Что помнит Lio", es: "Lo que recuerda Lio",
+                          ko: "Lio가 기억하는 내용")
             }
         }
     }
@@ -263,10 +435,28 @@ enum LioMeUnderstanding {
         var health: [LioUnderstandingRow] = [], travel: [LioUnderstandingRow] = []
         if let profile {
             if let name = nonBlank(profile.preferredName) {
-                basics.append(.init(id: "profile.name", text: l.text("Name: \(name)", "称呼：\(name)"), field: .name))
+                let text = switch l {
+                case .english: "Name: \(name)"
+                case .chinese: "称呼：\(name)"
+                case .french: "Nom : \(name)"
+                case .japanese: "呼び名：\(name)"
+                case .russian: "Имя: \(name)"
+                case .spanish: "Nombre: \(name)"
+                case .korean: "호칭: \(name)"
+                }
+                basics.append(.init(id: "profile.name", text: text, field: .name))
             }
             if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
-                basics.append(.init(id: "profile.birth", text: l.text("Born: \(month)", "出生年月：\(month)"), field: .birth))
+                let text = switch l {
+                case .english: "Born: \(month)"
+                case .chinese: "出生年月：\(month)"
+                case .french: "Naissance : \(month)"
+                case .japanese: "生年月：\(month)"
+                case .russian: "Дата рождения: \(month)"
+                case .spanish: "Nacimiento: \(month)"
+                case .korean: "출생 연월: \(month)"
+                }
+                basics.append(.init(id: "profile.birth", text: text, field: .birth))
             }
             for code in profile.helpWith {
                 guard let text = LioMeProfileCodes.helpWith(code, l) else { continue }
@@ -281,7 +471,16 @@ enum LioMeUnderstanding {
                 health.append(.init(id: "profile.need.other", text: other, field: .needsOther))
             } else if profile.needs.contains("other") {
                 // Ticked without any words: it is stored with a consent record, so it must be here to delete.
-                health.append(.init(id: "profile.need.other", text: l.text("Something else", "其他"), field: .needsOther))
+                let otherText = switch l {
+                case .english: "Something else"
+                case .chinese: "其他"
+                case .french: "Autre"
+                case .japanese: "その他"
+                case .russian: "Другое"
+                case .spanish: "Otro"
+                case .korean: "기타"
+                }
+                health.append(.init(id: "profile.need.other", text: otherText, field: .needsOther))
             }
         }
         let preferences = memories.map {
@@ -356,35 +555,174 @@ enum LioMeUnderstanding {
             let age = profile.birthYearMonth.flatMap { approximateAge($0, now: now) }
             switch (name, age) {
             case let (name?, age?):
-                result.append(l.text("Your name is \(name), and you’re about \(age).", "你叫\(name)，今年大约 \(age) 岁。"))
-            case let (name?, nil): result.append(l.text("Your name is \(name).", "你叫\(name)。"))
-            case let (nil, age?): result.append(l.text("You’re about \(age).", "你今年大约 \(age) 岁。"))
+                result.append(nameAndAgeSentence(name: name, age: age, l))
+            case let (name?, nil):
+                let line = switch l {
+                case .english: "Your name is \(name)."
+                case .chinese: "你叫\(name)。"
+                case .french: "Vous vous appelez \(name)."
+                case .japanese: "お名前は\(name)さんです。"
+                case .russian: "Вас зовут \(name)."
+                case .spanish: "Te llamas \(name)."
+                case .korean: "이름은 \(name)님입니다."
+                }
+                result.append(line)
+            case let (nil, age?):
+                result.append(ageSentence(age: age, l))
             case (nil, nil): break
             }
             let needs = profile.needs.compactMap { code -> String? in
                 switch LioProfileNeed(rawValue: code) {
-                case .vegetarian: l.text("You prefer vegetarian meals.", "你吃素。")
-                case .halal: l.text("You prefer halal meals.", "你需要清真餐食。")
-                case .allergy: l.text("You’ve noted an allergy.", "你提到有过敏情况。")
-                case .reducedMobility: l.text("You’ve noted limited mobility.", "你提到行动不便。")
-                case .withChildren: l.text("You’re travelling with children.", "你会带孩子一起旅行。")
-                case .withSeniors: l.text("You’re travelling with older people.", "你会和长辈一起旅行。")
+                case .vegetarian:
+                    switch l {
+                    case .english: "You prefer vegetarian meals."
+                    case .chinese: "你吃素。"
+                    case .french: "Vous préférez les repas végétariens."
+                    case .japanese: "ベジタリアンの食事を好みます。"
+                    case .russian: "Вы предпочитаете вегетарианскую еду."
+                    case .spanish: "Prefieres comida vegetariana."
+                    case .korean: "채식을 선호합니다."
+                    }
+                case .halal:
+                    switch l {
+                    case .english: "You prefer halal meals."
+                    case .chinese: "你需要清真餐食。"
+                    case .french: "Vous préférez les repas halal."
+                    case .japanese: "ハラールの食事を好みます。"
+                    case .russian: "Вы предпочитаете халяльную еду."
+                    case .spanish: "Prefieres comida halal."
+                    case .korean: "할랄 식사를 선호합니다."
+                    }
+                case .allergy:
+                    switch l {
+                    case .english: "You’ve noted an allergy."
+                    case .chinese: "你提到有过敏情况。"
+                    case .french: "Vous avez signalé une allergie."
+                    case .japanese: "アレルギーがあると記載しています。"
+                    case .russian: "Вы отметили наличие аллергии."
+                    case .spanish: "Indicaste que tienes alergias."
+                    case .korean: "알레르기가 있다고 표시했습니다."
+                    }
+                case .reducedMobility:
+                    switch l {
+                    case .english: "You’ve noted limited mobility."
+                    case .chinese: "你提到行动不便。"
+                    case .french: "Vous avez signalé une mobilité réduite."
+                    case .japanese: "移動に配慮が必要と記載しています。"
+                    case .russian: "Вы отметили ограниченную мобильность."
+                    case .spanish: "Indicaste movilidad reducida."
+                    case .korean: "거동이 불편하다고 표시했습니다."
+                    }
+                case .withChildren:
+                    switch l {
+                    case .english: "You’re travelling with children."
+                    case .chinese: "你会带孩子一起旅行。"
+                    case .french: "Vous voyagez avec des enfants."
+                    case .japanese: "子どもと一緒に旅行します。"
+                    case .russian: "Вы путешествуете с детьми."
+                    case .spanish: "Viajas con niños."
+                    case .korean: "아이와 함께 여행합니다."
+                    }
+                case .withSeniors:
+                    switch l {
+                    case .english: "You’re travelling with older people."
+                    case .chinese: "你会和长辈一起旅行。"
+                    case .french: "Vous voyagez avec des seniors."
+                    case .japanese: "高齢の方と一緒に旅行します。"
+                    case .russian: "Вы путешествуете с пожилыми людьми."
+                    case .spanish: "Viajas con personas mayores."
+                    case .korean: "어르신과 함께 여행합니다."
+                    }
                 case .other, nil: nil
                 }
             }
-            if !needs.isEmpty { result.append(needs.joined(separator: l.text(" ", ""))) }
+            let separator = switch l {
+            case .chinese, .japanese: ""
+            case .english, .french, .russian, .spanish, .korean: " "
+            }
+            if !needs.isEmpty { result.append(needs.joined(separator: separator)) }
             if let other = nonBlank(profile.needsOther) {
-                result.append(l.text("You noted “\(other)”", "你还写道「\(other)」"))
+                let line = switch l {
+                case .english: "You noted “\(other)”"
+                case .chinese: "你还写道「\(other)」"
+                case .french: "Vous avez noté « \(other) »"
+                case .japanese: "「\(other)」とも記載しています"
+                case .russian: "Вы добавили: «\(other)»"
+                case .spanish: "También anotaste “\(other)”"
+                case .korean: "“\(other)”(이)라고도 적었습니다"
+                }
+                result.append(line)
             }
             let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
             if !help.isEmpty {
-                result.append(l.text("You’d like my help with \(joined(help, l)).", "你希望我在\(joined(help, l))方面帮忙。"))
+                let list = joined(help, l)
+                let line = switch l {
+                case .english: "You’d like my help with \(list)."
+                case .chinese: "你希望我在\(list)方面帮忙。"
+                case .french: "Vous souhaitez mon aide pour \(list)."
+                case .japanese: "\(list)でのサポートを希望しています。"
+                case .russian: "Вы хотели бы получать помощь в вопросах: \(list)."
+                case .spanish: "Quieres que te ayude con \(list)."
+                case .korean: "\(list)에 대해 도움을 원합니다."
+                }
+                result.append(line)
             }
         }
         for memory in memories where memory.personalLongTerm && !memory.deactivated {
-            result.append(l.text("You said “\(memory.text)”", "你说过「\(memory.text)」"))
+            let line = switch l {
+            case .english: "You said “\(memory.text)”"
+            case .chinese: "你说过「\(memory.text)」"
+            case .french: "Vous avez dit « \(memory.text) »"
+            case .japanese: "「\(memory.text)」と伝えました"
+            case .russian: "Вы сказали: «\(memory.text)»"
+            case .spanish: "Dijiste “\(memory.text)”"
+            case .korean: "“\(memory.text)”(이)라고 말했습니다"
+            }
+            result.append(line)
         }
         return result
+    }
+
+    private static func nameAndAgeSentence(name: String, age: Int, _ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Your name is \(name), and you’re about \(age)."
+        case .chinese: "你叫\(name)，今年大约 \(age) 岁。"
+        case .french: "Vous vous appelez \(name) et vous avez environ \(age) ans."
+        case .japanese: "お名前は\(name)さんで、年齢はおよそ\(age)歳です。"
+        case .russian:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Вас зовут {name}, вам примерно {count} год.",
+                    few: "Вас зовут {name}, вам примерно {count} года.",
+                    many: "Вас зовут {name}, вам примерно {count} лет.",
+                    other: "Вас зовут {name}, вам примерно {count} лет."
+                ).resolve(count: age, for: .russian),
+                arguments: ["name": name, "count": String(age)]
+            )
+        case .spanish: "Te llamas \(name) y tienes unos \(age) años."
+        case .korean: "이름은 \(name)님이며, 나이는 약 \(age)세입니다."
+        }
+    }
+
+    private static func ageSentence(age: Int, _ l: LioLanguage) -> String {
+        switch l {
+        case .english: "You’re about \(age)."
+        case .chinese: "你今年大约 \(age) 岁。"
+        case .french: "Vous avez environ \(age) ans."
+        case .japanese: "年齢はおよそ\(age)歳です。"
+        case .russian:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Вам примерно {count} год.",
+                    few: "Вам примерно {count} года.",
+                    many: "Вам примерно {count} лет.",
+                    other: "Вам примерно {count} лет."
+                ).resolve(count: age, for: .russian),
+                arguments: ["count": String(age)]
+            )
+        case .spanish: "Tienes unos \(age) años."
+        case .korean: "나이는 약 \(age)세입니다."
+        }
     }
 
     private static func approximateAge(_ value: String, now: Date) -> Int? {
@@ -404,46 +742,156 @@ enum LioMeUnderstanding {
         var sentences: [String] = []
         if let profile {
             if let name = nonBlank(profile.preferredName) {
-                sentences.append(l.text("You asked to be called \(name).", "你填的称呼是 \(name)。"))
+                let line = switch l {
+                case .english: "You asked to be called \(name)."
+                case .chinese: "你填的称呼是 \(name)。"
+                case .french: "Vous avez choisi le nom \(name)."
+                case .japanese: "呼び名は \(name) と登録されています。"
+                case .russian: "Вы указали имя \(name)."
+                case .spanish: "Elegiste que te llamemos \(name)."
+                case .korean: "호칭을 \(name)(으)로 설정했습니다."
+                }
+                sentences.append(line)
             }
             if let month = profile.birthYearMonth.flatMap({ birthText($0, l) }) {
-                sentences.append(l.text("You were born in \(month).", "你出生于 \(month)。"))
+                let line = switch l {
+                case .english: "You were born in \(month)."
+                case .chinese: "你出生于 \(month)。"
+                case .french: "Vous êtes né(e) en \(month)."
+                case .japanese: "\(month)生まれです。"
+                case .russian: "Дата рождения: \(month)."
+                case .spanish: "Naciste en \(month)."
+                case .korean: "\(month) 출생입니다."
+                }
+                sentences.append(line)
             }
             let help = profile.helpWith.compactMap { LioMeProfileCodes.helpWith($0, l) }
             if !help.isEmpty {
-                sentences.append(l.text("You most often need help with \(joined(help, l)).", "你最常需要的帮助：\(joined(help, l))。"))
+                let list = joined(help, l)
+                let line = switch l {
+                case .english: "You most often need help with \(list)."
+                case .chinese: "你最常需要的帮助：\(list)。"
+                case .french: "Vous demandez le plus souvent de l’aide pour \(list)."
+                case .japanese: "よく手伝ってほしいこと：\(list)。"
+                case .russian: "Чаще всего вам нужна помощь: \(list)."
+                case .spanish: "Sueles necesitar ayuda con \(list)."
+                case .korean: "가장 자주 도움이 필요한 항목: \(list)."
+                }
+                sentences.append(line)
             }
             var wishes = profile.needs.compactMap { LioMeProfileCodes.need($0, l) }
             if let other = nonBlank(profile.needsOther) { wishes.append(other) }
             if !wishes.isEmpty {
-                sentences.append(l.text("Noted in your profile: \(joined(wishes, l)).", "你的资料里记着：\(joined(wishes, l))。"))
+                let list = joined(wishes, l)
+                let line = switch l {
+                case .english: "Noted in your profile: \(list)."
+                case .chinese: "你的资料里记着：\(list)。"
+                case .french: "Indiqué dans votre profil : \(list)."
+                case .japanese: "プロフィールに記載：\(list)。"
+                case .russian: "Указано в профиле: \(list)."
+                case .spanish: "Anotado en tu perfil: \(list)."
+                case .korean: "프로필에 기록된 내용: \(list)."
+                }
+                sentences.append(line)
             }
         }
         let used = memories.filter { !$0.deactivated }
         var categories: [String] = []
         for item in used where !categories.contains(item.category) { categories.append(item.category) }
         guard !(sentences.isEmpty && used.isEmpty) else {
-            return [l.text("Lio doesn’t know anything about you yet. Tell Lio what you like when you chat.",
-                           "Lio 还不了解你。聊天时告诉 Lio 你喜欢什么。")]
+            let empty = switch l {
+            case .english: "Lio doesn’t know anything about you yet. Tell Lio what you like when you chat."
+            case .chinese: "Lio 还不了解你。聊天时告诉 Lio 你喜欢什么。"
+            case .french: "Lio ne vous connaît pas encore. Dites-lui ce que vous aimez dans le chat."
+            case .japanese: "Lio はまだあなたのことを知りません。チャットで好みを伝えてみてください。"
+            case .russian: "Lio пока ничего о вас не знает. Расскажите в чате, что вам нравится."
+            case .spanish: "Lio aún no te conoce. Cuéntale lo que te gusta en el chat."
+            case .korean: "Lio가 아직 회원님을 잘 몰라요. 채팅에서 취향을 알려 주세요."
+            }
+            return [empty]
         }
         if !used.isEmpty {
-            sentences.append(used.count == 1
-                ? l.text("You’ve asked Lio to remember one thing.", "你让 Lio 记住了 1 件事。")
-                : l.text("You’ve asked Lio to remember \(used.count) things.", "你让 Lio 记住了 \(used.count) 件事。"))
+            sentences.append(rememberedCountSentence(used.count, l))
         }
-        let closing = l.text("You can change or delete any of it below.", "下面每一条你都可以修改或删除。")
+        let closing = switch l {
+        case .english: "You can change or delete any of it below."
+        case .chinese: "下面每一条你都可以修改或删除。"
+        case .french: "Vous pouvez modifier ou supprimer chaque élément ci-dessous."
+        case .japanese: "下の各項目はいつでも変更・削除できます。"
+        case .russian: "Любую запись ниже можно изменить или удалить."
+        case .spanish: "Puedes cambiar o eliminar cualquiera de estos datos abajo."
+        case .korean: "아래 항목은 언제든지 수정하거나 삭제할 수 있습니다."
+        }
         for category in categories where sentences.count < 5 {
             guard let first = used.first(where: { $0.category == category }) else { continue }
             let text = trimmedSentence(first.text)
-            sentences.append(l.text("\(category): “\(text)”.", "\(category)：「\(text)」。"))
+            let line = switch l {
+            case .english: "\(category): “\(text)”."
+            case .chinese: "\(category)：「\(text)」。"
+            case .french: "\(category) : « \(text) »."
+            case .japanese: "\(category)：「\(text)」。"
+            case .russian: "\(category): «\(text)»."
+            case .spanish: "\(category): “\(text)”."
+            case .korean: "\(category): “\(text)”."
+            }
+            sentences.append(line)
         }
         if sentences.count < 2 {
             // Lio reads saved memories and not the profile, so only memories may be said to shape its suggestions.
-            sentences.append(used.isEmpty ? notUsedInAnswers(l)
-                : l.text("Lio uses this to make its suggestions fit you.", "Lio 会据此让建议更适合你。"))
+            let usesMemories = switch l {
+            case .english: "Lio uses this to make its suggestions fit you."
+            case .chinese: "Lio 会据此让建议更适合你。"
+            case .french: "Lio s’appuie dessus pour adapter ses suggestions."
+            case .japanese: "Lio はこれをもとに提案を合わせます。"
+            case .russian: "Lio использует это, чтобы подбирать подходящие советы."
+            case .spanish: "Lio usa esto para adaptar sus sugerencias a ti."
+            case .korean: "Lio가 이를 바탕으로 더 맞는 제안을 드립니다."
+            }
+            sentences.append(used.isEmpty ? notUsedInAnswers(l) : usesMemories)
         }
         sentences.append(closing)
         return Array(sentences.prefix(6))
+    }
+
+    private static func rememberedCountSentence(_ count: Int, _ l: LioLanguage) -> String {
+        switch l {
+        case .english:
+            count == 1
+                ? "You’ve asked Lio to remember one thing."
+                : "You’ve asked Lio to remember \(count) things."
+        case .chinese:
+            "你让 Lio 记住了 \(count) 件事。"
+        case .french:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Vous avez demandé à Lio de retenir {count} élément.",
+                    other: "Vous avez demandé à Lio de retenir {count} éléments."
+                ).resolve(count: count, for: .french),
+                arguments: ["count": String(count)]
+            )
+        case .japanese:
+            "Lio に \(count) 件のことを覚えておくよう頼みました。"
+        case .russian:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Вы попросили Lio запомнить {count} факт.",
+                    few: "Вы попросили Lio запомнить {count} факта.",
+                    many: "Вы попросили Lio запомнить {count} фактов.",
+                    other: "Вы попросили Lio запомнить {count} фактов."
+                ).resolve(count: count, for: .russian),
+                arguments: ["count": String(count)]
+            )
+        case .spanish:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Le pediste a Lio que recuerde {count} cosa.",
+                    other: "Le pediste a Lio que recuerde {count} cosas."
+                ).resolve(count: count, for: .spanish),
+                arguments: ["count": String(count)]
+            )
+        case .korean:
+            "Lio에게 \(count)가지를 기억해 달라고 했어요."
+        }
     }
 
     /// The sentences under "What Lio knows about you": saved memories only.
@@ -460,7 +908,15 @@ enum LioMeUnderstanding {
     }
 
     static func notUsedInAnswers(_ l: LioLanguage) -> String {
-        l.text("These are only saved in your account. Lio doesn’t use them when answering.", "这些只保存在你的账号里，Lio 回答时不会用到。")
+        switch l {
+        case .english: "These are only saved in your account. Lio doesn’t use them when answering."
+        case .chinese: "这些只保存在你的账号里，Lio 回答时不会用到。"
+        case .french: "Ces informations sont enregistrées uniquement dans votre compte. Lio ne les utilise pas pour répondre."
+        case .japanese: "これらはアカウントに保存されるだけで、Lio の回答には使われません。"
+        case .russian: "Эти данные хранятся только в вашем аккаунте. Lio не использует их в ответах."
+        case .spanish: "Estos datos solo se guardan en tu cuenta. Lio no los usa al responder."
+        case .korean: "이 정보는 계정에만 저장되며 Lio가 답변할 때 사용하지 않습니다."
+        }
     }
 
     /// Latest visible record date only. It cannot represent edits, withdrawal or deletion.
@@ -487,10 +943,30 @@ enum LioMeUnderstanding {
 
     static func birthText(_ value: String, _ l: LioLanguage) -> String? {
         guard let (year, month) = birthComponents(value) else { return nil }
-        if l == .chinese { return "\(year) 年 \(month) 月" }
-        let names = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
-                     "October", "November", "December"]
-        return "\(names[month - 1]) \(year)"
+        switch l {
+        case .chinese:
+            return "\(year) 年 \(month) 月"
+        case .english:
+            let names = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                         "October", "November", "December"]
+            return "\(names[month - 1]) \(year)"
+        case .french:
+            let names = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+                         "octobre", "novembre", "décembre"]
+            return "\(names[month - 1]) \(year)"
+        case .japanese:
+            return "\(year)年\(month)月"
+        case .russian:
+            let names = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь",
+                         "октябрь", "ноябрь", "декабрь"]
+            return "\(names[month - 1]) \(year)"
+        case .spanish:
+            let names = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+                         "octubre", "noviembre", "diciembre"]
+            return "\(names[month - 1]) de \(year)"
+        case .korean:
+            return "\(year)년 \(month)월"
+        }
     }
 
     static let nameLimit = 30
@@ -519,9 +995,15 @@ enum LioMeUnderstanding {
     }
 
     private static func joined(_ words: [String], _ l: LioLanguage) -> String {
-        guard l == .english else { return words.joined(separator: "、") }
-        guard words.count > 1, let last = words.last else { return words.first ?? "" }
-        return words.dropLast().joined(separator: ", ") + " and " + last
+        switch l {
+        case .english:
+            guard words.count > 1, let last = words.last else { return words.first ?? "" }
+            return words.dropLast().joined(separator: ", ") + " and " + last
+        case .chinese:
+            return words.joined(separator: "、")
+        case .french, .japanese, .russian, .spanish, .korean:
+            return LioLocalizedFormat.list(words, kind: .and, language: l)
+        }
     }
 }
 

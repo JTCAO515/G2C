@@ -17,8 +17,15 @@ enum LioAIDisclosureFeature {
     }
 
     static func text(_ language: LioLanguage) -> String {
-        language.text("AI-generated and may be wrong. Double-check anything important.",
-                      "由 AI 生成，可能有误，重要信息请自行确认。")
+        switch language {
+        case .english: "AI-generated and may be wrong. Double-check anything important."
+        case .chinese: "由 AI 生成，可能有误，重要信息请自行确认。"
+        case .french: "Généré par IA et peut comporter des erreurs. Vérifiez toute information importante."
+        case .japanese: "AI が生成した内容のため誤りがある可能性があります。重要な情報はご自身で確かめてください。"
+        case .russian: "Ответ создан ИИ и может содержать ошибки. Проверяйте важную информацию."
+        case .spanish: "Generado por IA y puede contener errores. Comprueba cualquier dato importante."
+        case .korean: "AI가 생성한 내용으로 오류가 있을 수 있습니다. 중요한 정보는 직접 다시 확인해 주세요."
+        }
     }
 }
 
@@ -52,7 +59,15 @@ enum LioAnswerFeedbackFeature {
 
     /// The fixed line sent for "Not helpful", in the language the app is showing. No chat text goes with it.
     static func problem(_ language: LioLanguage) -> String {
-        language.text("This answer didn't help.", "这条回答没帮上忙。")
+        switch language {
+        case .english: "This answer didn't help."
+        case .chinese: "这条回答没帮上忙。"
+        case .french: "Cette réponse n’a pas aidé."
+        case .japanese: "この回答は役に立ちませんでした。"
+        case .russian: "Этот ответ не помог."
+        case .spanish: "Esta respuesta no me ayudó."
+        case .korean: "이 답변은 도움이 되지 않았어요."
+        }
     }
 
     /// What is sent for the typed details: control characters other than line breaks and tabs removed (the
@@ -74,17 +89,236 @@ enum LioAnswerFeedbackFeature {
     }
 
     enum Copy {
-        static func notHelpful(_ language: LioLanguage) -> String { language.text("Not helpful", "没帮上") }
-        static func thanks(_ language: LioLanguage) -> String { language.text("Thanks, we got it.", "已收到，谢谢。") }
-        static func addDetails(_ language: LioLanguage) -> String { language.text("Add details", "补充说明") }
+        static func notHelpful(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Not helpful"
+            case .chinese: "没帮上"
+            case .french: "Pas utile"
+            case .japanese: "役に立たない"
+            case .russian: "Не помогло"
+            case .spanish: "No fue útil"
+            case .korean: "도움 안 됨"
+            }
+        }
+        static func thanks(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Thanks, we got it."
+            case .chinese: "已收到，谢谢。"
+            case .french: "Merci, c’est bien reçu."
+            case .japanese: "受け取りました。ありがとうございます。"
+            case .russian: "Спасибо, мы получили отзыв."
+            case .spanish: "Gracias, lo hemos recibido."
+            case .korean: "잘 받았습니다. 감사합니다."
+            }
+        }
+        static func addDetails(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Add details"
+            case .chinese: "补充说明"
+            case .french: "Ajouter des détails"
+            case .japanese: "詳細を追加"
+            case .russian: "Добавить детали"
+            case .spanish: "Añadir detalles"
+            case .korean: "상세 내용 추가"
+            }
+        }
         static func detailsPrompt(_ language: LioLanguage) -> String {
-            language.text("What went wrong? Don't include personal details.", "哪里不对？请不要填写个人信息。")
+            switch language {
+            case .english: "What went wrong? Don't include personal details."
+            case .chinese: "哪里不对？请不要填写个人信息。"
+            case .french: "Qu’est-ce qui n’allait pas ? N’incluez pas d’informations personnelles."
+            case .japanese: "どこが違いましたか？個人情報は入力しないでください。"
+            case .russian: "Что пошло не так? Не указывайте личные данные."
+            case .spanish: "¿Qué salió mal? No incluyas datos personales."
+            case .korean: "무엇이 잘못됐나요? 개인정보는 입력하지 마세요."
+            }
         }
         static func notSent(_ language: LioLanguage) -> String {
-            language.text("Not sent. Tap to try again.", "没发出去，点此重试。")
+            switch language {
+            case .english: "Not sent. Tap to try again."
+            case .chinese: "没发出去，点此重试。"
+            case .french: "Non envoyé. Touchez pour réessayer."
+            case .japanese: "送信できませんでした。タップしてやり直す。"
+            case .russian: "Не отправлено. Нажмите, чтобы повторить."
+            case .spanish: "No enviado. Toca para reintentar."
+            case .korean: "전송되지 않았습니다. 탭하여 다시 시도하세요."
+            }
         }
         static func full(_ language: LioLanguage) -> String {
-            language.text("Feedback is full for now.", "反馈已满，暂不能提交。")
+            switch language {
+            case .english: "Feedback is full for now."
+            case .chinese: "反馈已满，暂不能提交。"
+            case .french: "Les retours sont complets pour le moment."
+            case .japanese: "現在フィードバックを受け付けられません。"
+            case .russian: "Лимит отзывов временно заполнен."
+            case .spanish: "Por ahora no se pueden enviar más comentarios."
+            case .korean: "현재 의견을 더 받을 수 없습니다."
+            }
+        }
+        static func confirmTitle(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Send this feedback?"
+            case .chinese: "把这次反馈发给我们吗？"
+            case .french: "Envoyer ce retour ?"
+            case .japanese: "このフィードバックを送りますか？"
+            case .russian: "Отправить этот отзыв?"
+            case .spanish: "¿Enviar este comentario?"
+            case .korean: "이 의견을 보낼까요?"
+            }
+        }
+        static func confirmAgree(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Agree and send"
+            case .chinese: "同意并发送"
+            case .french: "Accepter et envoyer"
+            case .japanese: "同意して送信"
+            case .russian: "Согласиться и отправить"
+            case .spanish: "Aceptar y enviar"
+            case .korean: "동의하고 보내기"
+            }
+        }
+        static func confirmDecline(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Don’t send"
+            case .chinese: "不发送"
+            case .french: "Ne pas envoyer"
+            case .japanese: "送らない"
+            case .russian: "Не отправлять"
+            case .spanish: "No enviar"
+            case .korean: "보내지 않기"
+            }
+        }
+        static func confirmMessage(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "We’ll keep your “Not helpful” report, any details you submit separately and the related question ID with your account in Hong Kong to investigate the issue. We delete them when you delete your account. Please leave out personal information. You can keep using Lio without sending feedback."
+            case .chinese: "我们会把“没帮上”、你另行提交的补充说明和相关提问编号按账号保存在香港，用于排查问题，注销账号时删除。请勿填写个人信息。不发送也能继续使用 Lio。"
+            case .french: "Nous conserverons votre signalement « Pas utile », les détails envoyés séparément et l’identifiant de la question avec votre compte à Hong Kong pour examiner le problème. Ils sont supprimés lors de la suppression du compte. N’indiquez pas d’informations personnelles. Vous pouvez continuer à utiliser Lio sans envoyer de retour."
+            case .japanese: "「役に立たない」の報告、別で送った詳細、関連する質問 ID を、問題調査のためアカウントとともに香港に保存し、アカウント削除時に削除します。個人情報は記入しないでください。送らなくても Lio を続けられます。"
+            case .russian: "Мы сохраним отметку «Не помогло», отдельные пояснения и ID вопроса вместе с вашим аккаунтом в Гонконге, чтобы разобраться с проблемой. Они удаляются при удалении аккаунта. Не указывайте личные данные. Пользоваться Lio можно и без отправки отзыва."
+            case .spanish: "Guardaremos tu aviso «No fue útil», los detalles que envíes aparte y el ID de la pregunta con tu cuenta en Hong Kong para investigar el problema. Se eliminan cuando borras tu cuenta. No incluyas datos personales. Puedes seguir usando Lio sin enviar comentarios."
+            case .korean: "문제 확인을 위해 ‘도움 안 됨’ 신고, 별도로 보낸 상세 내용, 관련 질문 ID를 계정과 함께 홍콩에 저장하며 계정 삭제 시 함께 삭제합니다. 개인정보는 입력하지 마세요. 의견을 보내지 않아도 Lio를 계속 사용할 수 있습니다."
+            }
+        }
+        static func reviewPending(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Review pending feedback"
+            case .chinese: "核对待发送的反馈"
+            case .french: "Vérifier les retours en attente"
+            case .japanese: "送信待ちのフィードバックを確認"
+            case .russian: "Проверить неотправленные отзывы"
+            case .spanish: "Revisar comentarios pendientes"
+            case .korean: "보류 중인 의견 확인"
+            }
+        }
+        static func pendingIntro(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Check the original feedback below. If you agree, we’ll check whether it arrived and resend only that entry if it wasn’t received."
+            case .chinese: "请核对下方的反馈。你同意后，我们会先检查是否收到。只有确定没收到，才会重发你选的这一条。"
+            case .french: "Vérifiez le retour ci-dessous. Avec votre accord, nous regarderons s’il est bien arrivé et nous ne renverrons cette entrée que s’il n’a pas été reçu."
+            case .japanese: "下のフィードバック内容を確認してください。同意すると届いているか調べ、届いていない場合だけこの 1 件を再送します。"
+            case .russian: "Проверьте текст отзыва ниже. С вашего согласия мы посмотрим, дошёл ли он, и отправим повторно только эту запись, если она не получена."
+            case .spanish: "Revisa el comentario de abajo. Si aceptas, comprobaremos si llegó y solo reenviaremos esa entrada si no se recibió."
+            case .korean: "아래 의견 내용을 확인해 주세요. 동의하시면 도착 여부를 확인한 뒤, 받지 못한 경우에만 선택한 항목을 다시 보냅니다."
+            }
+        }
+        static func pendingUnconfirmed(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "We couldn’t confirm it arrived. Review this feedback before trying again."
+            case .chinese: "暂时无法确认是否送达，请核对这条反馈后再试。"
+            case .french: "Impossible de confirmer la réception. Vérifiez ce retour avant de réessayer."
+            case .japanese: "届いたか確かめられませんでした。内容を見てからもう一度試してください。"
+            case .russian: "Не удалось подтвердить получение. Проверьте этот отзыв перед повторной попыткой."
+            case .spanish: "No pudimos confirmar que llegara. Revisa este comentario antes de reintentarlo."
+            case .korean: "전달 여부를 확인하지 못했습니다. 다시 시도하기 전에 이 의견을 확인해 주세요."
+            }
+        }
+        static func questionID(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Question ID"
+            case .chinese: "提问编号"
+            case .french: "ID de question"
+            case .japanese: "質問 ID"
+            case .russian: "ID вопроса"
+            case .spanish: "ID de pregunta"
+            case .korean: "질문 ID"
+            }
+        }
+        static func feedbackID(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Feedback ID"
+            case .chinese: "反馈编号"
+            case .french: "ID de retour"
+            case .japanese: "フィードバック ID"
+            case .russian: "ID отзыва"
+            case .spanish: "ID de comentario"
+            case .korean: "의견 ID"
+            }
+        }
+        static func checkAndResend(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Check and resend if needed"
+            case .chinese: "查收并在未送达时重发"
+            case .french: "Vérifier et renvoyer si besoin"
+            case .japanese: "確認して未着なら再送"
+            case .russian: "Проверить и отправить при необходимости"
+            case .spanish: "Comprobar y reenviar si hace falta"
+            case .korean: "확인 후 필요 시 다시 보내기"
+            }
+        }
+        static func cannotReadSaved(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Can’t read saved feedback right now."
+            case .chinese: "暂时无法打开已保存的反馈。"
+            case .french: "Impossible d’ouvrir les retours enregistrés pour le moment."
+            case .japanese: "保存されたフィードバックを今開けません。"
+            case .russian: "Сейчас не удаётся открыть сохранённые отзывы."
+            case .spanish: "No se pueden abrir los comentarios guardados ahora."
+            case .korean: "지금은 저장된 의견을 열 수 없습니다."
+            }
+        }
+        static func pendingTitle(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Pending feedback"
+            case .chinese: "待确认的反馈"
+            case .french: "Retours en attente"
+            case .japanese: "確認待ちのフィードバック"
+            case .russian: "Отзывы в ожидании"
+            case .spanish: "Comentarios pendientes"
+            case .korean: "확인 대기 중인 의견"
+            }
+        }
+        static func close(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Close"
+            case .chinese: "关闭"
+            case .french: "Fermer"
+            case .japanese: "閉じる"
+            case .russian: "Закрыть"
+            case .spanish: "Cerrar"
+            case .korean: "닫기"
+            }
+        }
+        static func cancel(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Cancel"
+            case .chinese: "取消"
+            case .french: "Annuler"
+            case .japanese: "キャンセル"
+            case .russian: "Отмена"
+            case .spanish: "Cancelar"
+            case .korean: "취소"
+            }
+        }
+        static func send(_ language: LioLanguage) -> String {
+            switch language {
+            case .english: "Send"
+            case .chinese: "发送"
+            case .french: "Envoyer"
+            case .japanese: "送信"
+            case .russian: "Отправить"
+            case .spanish: "Enviar"
+            case .korean: "보내기"
+            }
         }
     }
 }
@@ -198,18 +432,16 @@ enum LioAnswerFeedbackPhase: Equatable {
 #if os(iOS)
 private extension View {
     func feedbackChoice(_ choice: Binding<LioFeedbackChoice?>, language: LioLanguage) -> some View {
-        alert(language.text("Send this feedback?", "把这次反馈发给我们吗？"), isPresented: Binding(
+        alert(LioAnswerFeedbackFeature.Copy.confirmTitle(language), isPresented: Binding(
             get: { choice.wrappedValue != nil }, set: { if !$0 { choice.wrappedValue = nil } }
         ), presenting: choice.wrappedValue) { pending in
-            Button(language.text("Agree and send", "同意并发送")) { pending.decide(agree: true) }
+            Button(LioAnswerFeedbackFeature.Copy.confirmAgree(language)) { pending.decide(agree: true) }
                 .accessibilityIdentifier("lio.answer.feedback.agree")
-            Button(language.text("Don’t send", "不发送"), role: .cancel) { pending.decide(agree: false) }
+            Button(LioAnswerFeedbackFeature.Copy.confirmDecline(language), role: .cancel) { pending.decide(agree: false) }
                 .accessibilityIdentifier("lio.answer.feedback.decline")
         } message: { pending in
             let detail = pending.original.map { $0 + "\n\n" } ?? ""
-            Text(verbatim: detail + language.text(
-                "We’ll keep your “Not helpful” report, any details you submit separately and the related question ID with your account in Hong Kong to investigate the issue. We delete them when you delete your account. Please leave out personal information. You can keep using Lio without sending feedback.",
-                "我们会把“没帮上”、你另行提交的补充说明和相关提问编号按账号保存在香港，用于排查问题，注销账号时删除。请勿填写个人信息。不发送也能继续使用 Lio。"))
+            Text(verbatim: detail + LioAnswerFeedbackFeature.Copy.confirmMessage(language))
         }
     }
 }
@@ -251,7 +483,7 @@ struct LioAnswerFooter: View {
                 if let feedback {
                     feedbackRow(feedback).feedbackChoice($choice, language: language)
                     if let review = feedback.review {
-                        let label = language.text("Review pending feedback", "核对待发送的反馈")
+                        let label = LioAnswerFeedbackFeature.Copy.reviewPending(language)
                         action(Text(label), label: label, id: "lio.answer.feedback.review",
                                enabled: feedback.enabled, perform: review)
                     }
@@ -340,15 +572,12 @@ struct LioPendingFeedbackSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Text(language.text(
-                    "Check the original feedback below. If you agree, we’ll check whether it arrived and resend only that entry if it wasn’t received.",
-                    "请核对下方的反馈。你同意后，我们会先检查是否收到。只有确定没收到，才会重发你选的这一条。"))
+                Text(LioAnswerFeedbackFeature.Copy.pendingIntro(language))
                 if busy {
                     ProgressView()
                 } else if let result {
                     Text(result == .sent ? LioAnswerFeedbackFeature.Copy.thanks(language)
-                         : language.text("We couldn’t confirm it arrived. Review this feedback before trying again.",
-                                         "暂时无法确认是否送达，请核对这条反馈后再试。"))
+                         : LioAnswerFeedbackFeature.Copy.pendingUnconfirmed(language))
                 }
                 if let lines {
                     ForEach(lines) { line in
@@ -356,12 +585,12 @@ struct LioPendingFeedbackSheet: View {
                             if let prompt = question(line.messageID) {
                                 Text(verbatim: prompt).font(.subheadline)
                             }
-                            Text(language.text("Question ID", "提问编号") + " · " + line.messageID)
+                            Text(LioAnswerFeedbackFeature.Copy.questionID(language) + " · " + line.messageID)
                                 .font(.caption).foregroundStyle(.secondary)
                             Text(verbatim: line.text).accessibilityIdentifier("lio.answer.feedback.original")
-                            Text(language.text("Feedback ID", "反馈编号") + " · " + line.id)
+                            Text(LioAnswerFeedbackFeature.Copy.feedbackID(language) + " · " + line.id)
                                 .font(.caption).foregroundStyle(.secondary)
-                            Button(language.text("Check and resend if needed", "查收并在未送达时重发")) {
+                            Button(LioAnswerFeedbackFeature.Copy.checkAndResend(language)) {
                                 choice = LioFeedbackChoice(original: line.text) { confirm(line) }
                             }
                             .disabled(busy)
@@ -369,14 +598,14 @@ struct LioPendingFeedbackSheet: View {
                         }
                     }
                 } else if !busy {
-                    Text(language.text("Can’t read saved feedback right now.", "暂时无法打开已保存的反馈。"))
+                    Text(LioAnswerFeedbackFeature.Copy.cannotReadSaved(language))
                 }
             }
-            .navigationTitle(language.text("Pending feedback", "待确认的反馈"))
+            .navigationTitle(LioAnswerFeedbackFeature.Copy.pendingTitle(language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Close", "关闭")) { dismiss() }
+                    Button(LioAnswerFeedbackFeature.Copy.close(language)) { dismiss() }
                 }
             }
             .feedbackChoice($choice, language: language)
@@ -403,7 +632,7 @@ struct LioAnswerFeedbackDetailsSheet: View {
                 : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
             controls {
                 Button { dismiss() } label: {
-                    Text(language.text("Cancel", "取消"))
+                    Text(LioAnswerFeedbackFeature.Copy.cancel(language))
                         .font(.body)
                         .foregroundStyle(LioTheme.vermilion)
                         .fixedSize(horizontal: false, vertical: true)
@@ -414,7 +643,7 @@ struct LioAnswerFeedbackDetailsSheet: View {
                 .accessibilityIdentifier("lio.answer.feedback.details.cancel")
                 if !typeSize.isAccessibilitySize { Spacer() }
                 Button(action: send) {
-                    Text(language.text("Send", "发送"))
+                    Text(LioAnswerFeedbackFeature.Copy.send(language))
                         .font(.headline)
                         .foregroundStyle(trimmed.isEmpty ? LioTheme.inkSecondary : LioTheme.vermilion)
                         .fixedSize(horizontal: false, vertical: true)

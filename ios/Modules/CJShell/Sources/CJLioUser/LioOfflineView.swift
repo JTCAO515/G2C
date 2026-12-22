@@ -72,24 +72,64 @@ struct LioOfflineTrips {
 
     func source(_ book: LioRoadbook, _ language: LioLanguage) -> String {
         // For a converted plan, createdAt is the time of reading, not the time of saving.
-        guard let savedAt = savedTimes[book.route] else { return language.text("Saved trip on this phone", "本机已保存行程") }
+        guard let savedAt = savedTimes[book.route] else {
+            return switch language {
+            case .english: "Saved trip on this phone"
+            case .chinese: "本机已保存行程"
+            case .french: "Voyage enregistré sur ce téléphone"
+            case .japanese: "この端末に保存された旅行"
+            case .russian: "Поездка, сохранённая на этом телефоне"
+            case .spanish: "Viaje guardado en este teléfono"
+            case .korean: "이 기기에 저장된 여행"
+            }
+        }
         let stamp = savedAt.formatted(.dateTime.year().month().day().hour().minute()
-            .locale(Locale(identifier: language == .chinese ? "zh_CN" : "en_US")))
-        return language.text("Roadbook saved on this phone · \(stamp)", "本机路书 · 保存于 \(stamp)")
+            .locale(language.locale))
+        return switch language {
+        case .english: "Roadbook saved on this phone · \(stamp)"
+        case .chinese: "本机路书 · 保存于 \(stamp)"
+        case .french: "Carnet de route enregistré sur ce téléphone · \(stamp)"
+        case .japanese: "この端末のロードブック · 保存日時 \(stamp)"
+        case .russian: "Дорожная книга на этом телефоне · \(stamp)"
+        case .spanish: "Cuaderno guardado en este teléfono · \(stamp)"
+        case .korean: "이 기기의 로드북 · 저장됨 \(stamp)"
+        }
     }
 
     func notice(_ language: LioLanguage) -> String? {
         if plansUnreadable {
             if books.isEmpty {
-                return language.text("Couldn’t read saved trips on this phone. No trips are available to view right now.",
-                                     "本机保存的行程打不开。当前没有可查看的行程。")
+                return switch language {
+                case .english: "Couldn’t read saved trips on this phone. No trips are available to view right now."
+                case .chinese: "本机保存的行程打不开。当前没有可查看的行程。"
+                case .french: "Impossible d’ouvrir les voyages enregistrés sur ce téléphone. Aucun voyage n’est disponible pour le moment."
+                case .japanese: "この端末に保存された旅行を開けません。今表示できる旅行はありません。"
+                case .russian: "Не удалось открыть сохранённые поездки на этом телефоне. Сейчас нет доступных поездок."
+                case .spanish: "No se pudieron abrir los viajes guardados en este teléfono. No hay viajes disponibles ahora."
+                case .korean: "이 기기에 저장된 여행을 열 수 없습니다. 현재 볼 수 있는 여행이 없습니다."
+                }
             }
-            return language.text("Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”.",
-                                 "本机保存的行程打不开。仍可在「本机行程」查看路书。")
+            return switch language {
+            case .english: "Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”."
+            case .chinese: "本机保存的行程打不开。仍可在「本机行程」查看路书。"
+            case .french: "Impossible d’ouvrir les voyages enregistrés sur ce téléphone. Vous pouvez toujours consulter les carnets dans « Voyages sur ce téléphone »."
+            case .japanese: "この端末に保存された旅行を開けません。「この端末の旅行」でロードブックを表示できます。"
+            case .russian: "Не удалось открыть сохранённые поездки на этом телефоне. Дорожные книги по-прежнему доступны в разделе «Поездки на этом телефоне»."
+            case .spanish: "No se pudieron abrir los viajes guardados en este teléfono. Aún puedes ver los cuadernos en «Viajes en este teléfono»."
+            case .korean: "이 기기에 저장된 여행을 열 수 없습니다. ‘이 기기의 여행’에서 로드북을 계속 볼 수 있습니다."
+            }
         }
         // The roadbook store skips unreadable files, so an empty result only tells us what's available.
         if books.isEmpty {
-            return language.text("No trips are available to view on this phone.", "这台手机上暂无可查看的行程。")
+            return switch language {
+            case .english: "No trips are available to view on this phone."
+            case .chinese: "这台手机上暂无可查看的行程。"
+            case .french: "Aucun voyage n’est disponible sur ce téléphone."
+            case .japanese: "この端末で表示できる旅行はありません。"
+            case .russian: "На этом телефоне пока нет доступных поездок."
+            case .spanish: "No hay viajes disponibles para ver en este teléfono."
+            case .korean: "이 기기에서 볼 수 있는 여행이 없습니다."
+            }
         }
         return nil
     }
@@ -154,6 +194,240 @@ struct LioOfflineToday: Equatable {
     }
 }
 
+enum LioOfflineCopy {
+    static func intro(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "You’re viewing copies on this phone. Sync with the server hasn’t been verified."
+        case .chinese: "这里显示的是这台手机上的副本，尚未确认是否已与服务器同步。"
+        case .french: "Vous consultez des copies sur ce téléphone. La synchronisation avec le serveur n’a pas été confirmée."
+        case .japanese: "この端末にあるコピーを表示しています。サーバーとの同期はまだ確かめられていません。"
+        case .russian: "Вы просматриваете копии на этом телефоне. Синхронизация с сервером не подтверждена."
+        case .spanish: "Estás viendo copias en este teléfono. No se ha confirmado la sincronización con el servidor."
+        case .korean: "이 기기에 저장된 사본을 보고 있습니다. 서버와의 동기화는 아직 확인되지 않았습니다."
+        }
+    }
+    static func title(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Offline"
+        case .chinese: "离线查看"
+        case .french: "Hors ligne"
+        case .japanese: "オフライン"
+        case .russian: "Офлайн"
+        case .spanish: "Sin conexión"
+        case .korean: "오프라인"
+        }
+    }
+    static func close(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Close"
+        case .chinese: "关闭"
+        case .french: "Fermer"
+        case .japanese: "閉じる"
+        case .russian: "Закрыть"
+        case .spanish: "Cerrar"
+        case .korean: "닫기"
+        }
+    }
+    static func today(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Today"
+        case .chinese: "今天"
+        case .french: "Aujourd’hui"
+        case .japanese: "今日"
+        case .russian: "Сегодня"
+        case .spanish: "Hoy"
+        case .korean: "오늘"
+        }
+    }
+    static func noToday(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "No saved trip has a day dated today among the trips available on this phone."
+        case .chinese: "本机可查看的行程里没有今天的安排。"
+        case .french: "Aucun voyage disponible sur ce téléphone n’a de journée prévue aujourd’hui."
+        case .japanese: "この端末で表示できる旅行に、今日の予定はありません。"
+        case .russian: "Среди поездок на этом телефоне нет планов на сегодня."
+        case .spanish: "Ningún viaje disponible en este teléfono tiene un día para hoy."
+        case .korean: "이 기기에서 볼 수 있는 여행에 오늘 일정이 없습니다."
+        }
+    }
+    static func showDriver(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Show the driver"
+        case .chinese: "给司机看"
+        case .french: "Montrer au chauffeur"
+        case .japanese: "運転手に見せる"
+        case .russian: "Показать водителю"
+        case .spanish: "Mostrar al conductor"
+        case .korean: "기사님께 보여주기"
+        }
+    }
+    static func yourHotel(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Your hotel"
+        case .chinese: "我住的酒店"
+        case .french: "Votre hôtel"
+        case .japanese: "宿泊ホテル"
+        case .russian: "Ваш отель"
+        case .spanish: "Tu hotel"
+        case .korean: "숙소 호텔"
+        }
+    }
+    static func room(_ value: String, _ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Room \(value)"
+        case .chinese: "房间号 \(value)"
+        case .french: "Chambre \(value)"
+        case .japanese: "部屋番号 \(value)"
+        case .russian: "Номер \(value)"
+        case .spanish: "Habitación \(value)"
+        case .korean: "객실 \(value)"
+        }
+    }
+    static func phone(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Phone"
+        case .chinese: "酒店电话"
+        case .french: "Téléphone"
+        case .japanese: "電話番号"
+        case .russian: "Телефон"
+        case .spanish: "Teléfono"
+        case .korean: "전화번호"
+        }
+    }
+    static func optional(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Optional"
+        case .chinese: "选填"
+        case .french: "Facultatif"
+        case .japanese: "任意"
+        case .russian: "Необязательно"
+        case .spanish: "Opcional"
+        case .korean: "선택 사항"
+        }
+    }
+    static func hotelPhoneLabel(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Hotel phone, optional"
+        case .chinese: "酒店电话，选填"
+        case .french: "Téléphone de l’hôtel, facultatif"
+        case .japanese: "ホテルの電話番号、任意"
+        case .russian: "Телефон отеля, необязательно"
+        case .spanish: "Teléfono del hotel, opcional"
+        case .korean: "호텔 전화번호, 선택 사항"
+        }
+    }
+    static func callHotel(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Call the hotel"
+        case .chinese: "给酒店打电话"
+        case .french: "Appeler l’hôtel"
+        case .japanese: "ホテルに電話する"
+        case .russian: "Позвонить в отель"
+        case .spanish: "Llamar al hotel"
+        case .korean: "호텔에 전화하기"
+        }
+    }
+    static func hotelUnreadable(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Couldn’t read hotel details on this phone."
+        case .chinese: "本机保存的酒店信息打不开。"
+        case .french: "Impossible d’ouvrir les détails de l’hôtel sur ce téléphone."
+        case .japanese: "この端末に保存されたホテル情報を開けません。"
+        case .russian: "Не удалось открыть данные об отеле на этом телефоне."
+        case .spanish: "No se pudieron abrir los datos del hotel en este teléfono."
+        case .korean: "이 기기에 저장된 호텔 정보를 열 수 없습니다."
+        }
+    }
+    static func noHotel(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "No hotel details available on this phone."
+        case .chinese: "本机暂无可查看的酒店信息。"
+        case .french: "Aucun détail d’hôtel disponible sur ce téléphone."
+        case .japanese: "この端末に表示できるホテル情報はありません。"
+        case .russian: "На этом телефоне нет данных об отеле."
+        case .spanish: "No hay datos del hotel disponibles en este teléfono."
+        case .korean: "이 기기에서 볼 수 있는 호텔 정보가 없습니다."
+        }
+    }
+    static func showCards(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Show cards"
+        case .chinese: "出示卡"
+        case .french: "Cartes à montrer"
+        case .japanese: "見せるカード"
+        case .russian: "Карточки для показа"
+        case .spanish: "Tarjetas para mostrar"
+        case .korean: "보여주기 카드"
+        }
+    }
+    static func helpNumbers(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Emergency and embassy numbers"
+        case .chinese: "紧急电话和使馆电话"
+        case .french: "Numéros d’urgence et ambassades"
+        case .japanese: "緊急連絡先と大使館の電話番号"
+        case .russian: "Экстренные службы и посольства"
+        case .spanish: "Teléfonos de emergencia y embajadas"
+        case .korean: "긴급 전화 및 대사관 번호"
+        }
+    }
+    static func tripsOnPhone(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Trips on this phone"
+        case .chinese: "本机行程"
+        case .french: "Voyages sur ce téléphone"
+        case .japanese: "この端末の旅行"
+        case .russian: "Поездки на этом телефоне"
+        case .spanish: "Viajes en este teléfono"
+        case .korean: "이 기기의 여행"
+        }
+    }
+    static func translateOnPhone(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Translate on this phone"
+        case .chinese: "本机翻译"
+        case .french: "Traduire sur ce téléphone"
+        case .japanese: "この端末で翻訳"
+        case .russian: "Перевод на этом телефоне"
+        case .spanish: "Traducir en este teléfono"
+        case .korean: "이 기기에서 번역"
+        }
+    }
+    static func savePhoneFailed(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "The phone could not be kept on this phone."
+        case .chinese: "电话没能保存在这台手机上。"
+        case .french: "Le numéro n’a pas pu être enregistré sur ce téléphone."
+        case .japanese: "電話番号をこの端末に保存できませんでした。"
+        case .russian: "Не удалось сохранить номер на этом телефоне."
+        case .spanish: "No se pudo guardar el número en este teléfono."
+        case .korean: "전화번호를 이 기기에 저장하지 못했습니다."
+        }
+    }
+    static func entryBanner(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "View trips, show cards and phone numbers available offline."
+        case .chinese: "查看本机可用的行程、出示卡和电话。"
+        case .french: "Consultez les voyages, cartes et numéros disponibles hors ligne."
+        case .japanese: "オフラインで見られる旅行、カード、電話番号を表示します。"
+        case .russian: "Посмотрите поездки, карточки и телефоны, доступные офлайн."
+        case .spanish: "Consulta viajes, tarjetas y teléfonos disponibles sin conexión."
+        case .korean: "오프라인에서 볼 수 있는 여행, 카드, 전화번호를 확인하세요."
+        }
+    }
+    static func open(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Open"
+        case .chinese: "打开"
+        case .french: "Ouvrir"
+        case .japanese: "開く"
+        case .russian: "Открыть"
+        case .spanish: "Abrir"
+        case .korean: "열기"
+        }
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 
@@ -192,8 +466,7 @@ public struct LioOfflineView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                    Text(language.text("You’re viewing copies on this phone. Sync with the server hasn’t been verified.",
-                                       "这里显示的是这台手机上的副本，尚未确认是否已与服务器同步。"))
+                    Text(LioOfflineCopy.intro(language))
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -209,12 +482,12 @@ public struct LioOfflineView: View {
             }
             .lioPageCanvas()
             .foregroundStyle(LioTheme.ink)
-            .navigationTitle(language.text("Offline", "离线查看"))
+            .navigationTitle(LioOfflineCopy.title(language))
             .navigationBarTitleDisplayMode(.inline)
             .accessibilityIdentifier("lio.offline")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Close", "关闭"), action: close)
+                    Button(LioOfflineCopy.close(language), action: close)
                         .tint(LioTheme.ink)
                         .accessibilityIdentifier("lio.offline.close")
                 }
@@ -250,7 +523,7 @@ public struct LioOfflineView: View {
 
     @ViewBuilder private var todayCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Label(language.text("Today", "今天"), systemImage: "calendar").font(.headline)
+            Label(LioOfflineCopy.today(language), systemImage: "calendar").font(.headline)
                 .accessibilityIdentifier("lio.offline.today")
                 .accessibilityAddTraits(.isHeader)
             if trips.plansUnreadable, let message = trips.notice(language) {
@@ -268,8 +541,7 @@ public struct LioOfflineView: View {
                     stopRow(stop)
                 }
             } else if !trips.plansUnreadable {
-                Text(language.text("No saved trip has a day dated today among the trips available on this phone.",
-                                   "本机可查看的行程里没有今天的安排。"))
+                Text(LioOfflineCopy.noToday(language))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.offline.today.none")
@@ -285,7 +557,7 @@ public struct LioOfflineView: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let time = stop.time { Text(time).font(.caption).foregroundStyle(LioTheme.inkSecondary) }
                 Text(stop.place.nameZH).font(.body.weight(.semibold))
-                if language == .english, stop.place.nameEN != stop.place.nameZH { Text(stop.place.nameEN).font(.subheadline) }
+                if language != .chinese, stop.place.nameEN != stop.place.nameZH { Text(stop.place.nameEN).font(.subheadline) }
                 if let address = stop.place.address {
                     Text(address).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 }
@@ -297,7 +569,7 @@ public struct LioOfflineView: View {
             } label: {
                 Image(systemName: "text.viewfinder").frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityLabel(language.text("Show the driver", "给司机看"))
+            .accessibilityLabel(LioOfflineCopy.showDriver(language))
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.offline.stop.\(stop.id)")
@@ -305,7 +577,7 @@ public struct LioOfflineView: View {
 
     @ViewBuilder private var hotelCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Label(language.text("Your hotel", "我住的酒店"), systemImage: "bed.double").font(.headline)
+            Label(LioOfflineCopy.yourHotel(language), systemImage: "bed.double").font(.headline)
                 .accessibilityAddTraits(.isHeader)
             if let hotel {
                 Text(hotel.place.nameZH).lioTypeface(.hanziTitle, text: hotel.place.nameZH)
@@ -314,12 +586,12 @@ public struct LioOfflineView: View {
                     Text(address).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 }
                 if let room = hotel.roomNumber {
-                    Text(language.text("Room \(room)", "房间号 \(room)")).font(.subheadline)
+                    Text(LioOfflineCopy.room(room, language)).font(.subheadline)
                 }
-                Text(language.text("Phone", "酒店电话"))
+                Text(LioOfflineCopy.phone(language))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityHidden(true)
-                TextField(language.text("Optional", "选填"), text: $phone,
+                TextField(LioOfflineCopy.optional(language), text: $phone,
                           axis: dynamicTypeSize > .large ? .vertical : .horizontal)
                     .keyboardType(.phonePad)
                     .textContentType(.telephoneNumber)
@@ -327,11 +599,11 @@ public struct LioOfflineView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .onChange(of: phone) { _, value in savePhone(value) }
-                    .accessibilityLabel(language.text("Hotel phone, optional", "酒店电话，选填"))
+                    .accessibilityLabel(LioOfflineCopy.hotelPhoneLabel(language))
                     .accessibilityIdentifier("lio.offline.hotel.phone")
                 if let url = hotel.dialURL {
                     Link(destination: url) {
-                        Label(language.text("Call the hotel", "给酒店打电话"), systemImage: "phone.fill")
+                        Label(LioOfflineCopy.callHotel(language), systemImage: "phone.fill")
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .buttonStyle(LioSecondaryButtonStyle())
@@ -341,14 +613,14 @@ public struct LioOfflineView: View {
                     driverSign = DriverSign(nameZH: hotel.place.nameZH, nameEN: hotel.place.nameEN,
                                             addressZH: hotel.place.addressZH, requestZH: LioStayHotel.driverRequestZH)
                 } label: {
-                    Label(language.text("Show the driver", "给司机看"), systemImage: "text.viewfinder")
+                    Label(LioOfflineCopy.showDriver(language), systemImage: "text.viewfinder")
                 }
                 .buttonStyle(LioSecondaryButtonStyle())
                 .accessibilityIdentifier("lio.offline.hotel.driver")
             } else if loaded {
                 Text(hotelUnreadable
-                     ? language.text("Couldn’t read hotel details on this phone.", "本机保存的酒店信息打不开。")
-                     : language.text("No hotel details available on this phone.", "本机暂无可查看的酒店信息。"))
+                     ? LioOfflineCopy.hotelUnreadable(language)
+                     : LioOfflineCopy.noHotel(language))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
             }
@@ -360,21 +632,21 @@ public struct LioOfflineView: View {
 
     private var links: some View {
         VStack(spacing: 0) {
-            link(language.text("Show cards", "出示卡"), symbol: "person.text.rectangle", id: "lio.offline.show-cards") {
+            link(LioOfflineCopy.showCards(language), symbol: "person.text.rectangle", id: "lio.offline.show-cards") {
                 LioShowCardsView(language: language, hotel: hotel, detailsStore: account.detailsStore, readOnly: true)
             }
             Divider().padding(.leading, LioTheme.Spacing.md)
-            link(language.text("Emergency and embassy numbers", "紧急电话和使馆电话"), symbol: "phone.badge.waveform",
+            link(LioOfflineCopy.helpNumbers(language), symbol: "phone.badge.waveform",
                  id: "lio.offline.help") {
                 LioLocalSupportView(language: language)
             }
             Divider().padding(.leading, LioTheme.Spacing.md)
-            link(language.text("Trips on this phone", "本机行程"), symbol: "book.closed", id: "lio.offline.trips") {
+            link(LioOfflineCopy.tripsOnPhone(language), symbol: "book.closed", id: "lio.offline.trips") {
                 LioOfflineTripList(language: language, trips: trips)
             }
             if account.allowsTranslation {
                 Divider().padding(.leading, LioTheme.Spacing.md)
-                link(language.text("Translate on this phone", "本机翻译"), symbol: "character.bubble",
+                link(LioOfflineCopy.translateOnPhone(language), symbol: "character.bubble",
                      id: "lio.offline.translate") {
                     LioTextTranslationView(language: language, history: nil, enabled: true, isCurrent: account.isCurrent,
                                            relay: nil, onPhoneOnly: true)
@@ -395,6 +667,7 @@ public struct LioOfflineView: View {
                     .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
             .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
             .contentShape(Rectangle())
         }
@@ -412,7 +685,7 @@ public struct LioOfflineView: View {
             self.hotel = updated
             notice = nil
         } catch {
-            notice = language.text("The phone could not be kept on this phone.", "电话没能保存在这台手机上。")
+            notice = LioOfflineCopy.savePhoneFailed(language)
         }
     }
 }
@@ -431,11 +704,10 @@ public struct LioOfflineEntry: View {
         Button(action: open) {
             HStack(spacing: LioTheme.Spacing.sm) {
                 Image(systemName: "wifi.slash").accessibilityHidden(true)
-                Text(language.text("View trips, show cards and phone numbers available offline.",
-                                   "查看本机可用的行程、出示卡和电话。"))
+                Text(LioOfflineCopy.entryBanner(language))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Text(language.text("Open", "打开")).font(.subheadline.weight(.semibold))
+                Text(LioOfflineCopy.open(language)).font(.subheadline.weight(.semibold))
             }
             .font(.subheadline)
             .foregroundStyle(LioTheme.ink)
@@ -483,7 +755,7 @@ struct LioOfflineTripList: View {
                 }
             }
         }
-        .navigationTitle(language.text("Trips on this phone", "本机行程"))
+        .navigationTitle(LioOfflineCopy.tripsOnPhone(language))
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("lio.offline.trip-list")
     }

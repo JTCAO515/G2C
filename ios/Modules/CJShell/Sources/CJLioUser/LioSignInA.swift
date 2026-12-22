@@ -228,74 +228,648 @@ enum LioSignInAColors {
 // MARK: - Copy (SPEC §5)
 
 enum LioSignInACopy {
-    static func tagline(_ l: LioLanguage) -> String { l.text("Your local helper in China", "你在中国的本地助手") }
-    static func email(_ l: LioLanguage) -> String { l.text("Email", "邮箱") }
-    static func password(_ l: LioLanguage) -> String { l.text("Password", "密码") }
-    static func newPassword(_ l: LioLanguage) -> String { l.text("New password", "新密码") }
-    static func forgot(_ l: LioLanguage) -> String { l.text("Forgot password?", "忘记密码？") }
-    static func newHere(_ l: LioLanguage) -> String { l.text("New here?", "还没有账号？") }
-    static func register(_ l: LioLanguage) -> String { l.text("Register", "注册") }
-    static func invite(_ l: LioLanguage) -> String { l.text("Use an invite code", "使用内部测试邀请码") }
-    static func signIn(_ l: LioLanguage) -> String { l.text("Sign in", "登录") }
-    static func divider(_ l: LioLanguage) -> String { l.text("or continue with", "或使用以下方式") }
-    static func legalLead(_ l: LioLanguage) -> String { l.text("By continuing you agree to the ", "继续即表示你同意 ") }
-    static func terms(_ l: LioLanguage) -> String { l.text("Terms of Service", "服务条款") }
-    static func legalJoin(_ l: LioLanguage) -> String { l.text(" and the ", " 和 ") }
-    static func privacy(_ l: LioLanguage) -> String { l.text("Privacy Policy", "隐私政策") }
-    static func legalEnd(_ l: LioLanguage) -> String { l.text(".", "") }
-    static func showPassword(_ l: LioLanguage) -> String { l.text("Show password", "显示密码") }
-    static func hidePassword(_ l: LioLanguage) -> String { l.text("Hide password", "隐藏密码") }
-    static func photoCredits(_ l: LioLanguage) -> String { l.text("Photo credits", "照片来源") }
-    static func language(_ l: LioLanguage) -> String { l.text("Language", "语言") }
+    static func tagline(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Your local helper in China"
+        case .chinese: "你在中国的本地助手"
+        case .french: "Votre aide locale en Chine"
+        case .japanese: "中国でのローカルアシスタント"
+        case .russian: "Ваш местный помощник в Китае"
+        case .spanish: "Tu asistente local en China"
+        case .korean: "중국에서의 현지 도우미"
+        }
+    }
+    static func email(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Email"
+        case .chinese: "邮箱"
+        case .french: "E-mail"
+        case .japanese: "メールアドレス"
+        case .russian: "Эл. почта"
+        case .spanish: "Correo electrónico"
+        case .korean: "이메일"
+        }
+    }
+    static func password(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Password"
+        case .chinese: "密码"
+        case .french: "Mot de passe"
+        case .japanese: "パスワード"
+        case .russian: "Пароль"
+        case .spanish: "Contraseña"
+        case .korean: "비밀번호"
+        }
+    }
+    static func newPassword(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "New password"
+        case .chinese: "新密码"
+        case .french: "Nouveau mot de passe"
+        case .japanese: "新しいパスワード"
+        case .russian: "Новый пароль"
+        case .spanish: "Nueva contraseña"
+        case .korean: "새 비밀번호"
+        }
+    }
+    static func forgot(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Forgot password?"
+        case .chinese: "忘记密码？"
+        case .french: "Mot de passe oublié ?"
+        case .japanese: "パスワードをお忘れですか？"
+        case .russian: "Забыли пароль?"
+        case .spanish: "¿Olvidaste tu contraseña?"
+        case .korean: "비밀번호를 잊으셨나요?"
+        }
+    }
+    static func newHere(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "New here?"
+        case .chinese: "还没有账号？"
+        case .french: "Nouveau ici ?"
+        case .japanese: "初めてですか？"
+        case .russian: "Впервые здесь?"
+        case .spanish: "¿Nuevo aquí?"
+        case .korean: "처음이신가요?"
+        }
+    }
+    static func register(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Register"
+        case .chinese: "注册"
+        case .french: "Créer un compte"
+        case .japanese: "新規登録"
+        case .russian: "Регистрация"
+        case .spanish: "Registrarse"
+        case .korean: "회원가입"
+        }
+    }
+    static func invite(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Use an invite code"
+        case .chinese: "使用内部测试邀请码"
+        case .french: "Utiliser un code d’invitation"
+        case .japanese: "招待コードを使う"
+        case .russian: "Войти по коду приглашения"
+        case .spanish: "Usar un código de invitación"
+        case .korean: "초대 코드 사용하기"
+        }
+    }
+    static func signIn(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Sign in"
+        case .chinese: "登录"
+        case .french: "Se connecter"
+        case .japanese: "サインイン"
+        case .russian: "Войти"
+        case .spanish: "Iniciar sesión"
+        case .korean: "로그인"
+        }
+    }
+    static func divider(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "or continue with"
+        case .chinese: "或使用以下方式"
+        case .french: "ou continuer avec"
+        case .japanese: "または別の方法で続行"
+        case .russian: "или продолжить через"
+        case .spanish: "o continúa con"
+        case .korean: "또는 다음으로 계속"
+        }
+    }
+    static func legalLead(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "By continuing you agree to the "
+        case .chinese: "继续即表示你同意 "
+        case .french: "En continuant, vous acceptez les "
+        case .japanese: "続行することで、"
+        case .russian: "Продолжая, вы принимаете "
+        case .spanish: "Al continuar, aceptas los "
+        case .korean: "계속하면 다음 약관에 동의하게 됩니다: "
+        }
+    }
+    static func terms(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Terms of Service"
+        case .chinese: "服务条款"
+        case .french: "Conditions d’utilisation"
+        case .japanese: "利用規約"
+        case .russian: "Условия использования"
+        case .spanish: "Términos del servicio"
+        case .korean: "서비스 이용약관"
+        }
+    }
+    static func legalJoin(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: " and the "
+        case .chinese: " 和 "
+        case .french: " et la "
+        case .japanese: " および "
+        case .russian: " и "
+        case .spanish: " y la "
+        case .korean: " 및 "
+        }
+    }
+    static func privacy(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Privacy Policy"
+        case .chinese: "隐私政策"
+        case .french: "Politique de confidentialité"
+        case .japanese: "プライバシーポリシー"
+        case .russian: "Политику конфиденциальности"
+        case .spanish: "Política de privacidad"
+        case .korean: "개인정보 처리방침"
+        }
+    }
+    static func legalEnd(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "."
+        case .chinese: ""
+        case .french: "."
+        case .japanese: "に同意したことになります。"
+        case .russian: "."
+        case .spanish: "."
+        case .korean: "."
+        }
+    }
+    static func showPassword(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Show password"
+        case .chinese: "显示密码"
+        case .french: "Afficher le mot de passe"
+        case .japanese: "パスワードを表示"
+        case .russian: "Показать пароль"
+        case .spanish: "Mostrar contraseña"
+        case .korean: "비밀번호 보기"
+        }
+    }
+    static func hidePassword(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Hide password"
+        case .chinese: "隐藏密码"
+        case .french: "Masquer le mot de passe"
+        case .japanese: "パスワードを隠す"
+        case .russian: "Скрыть пароль"
+        case .spanish: "Ocultar contraseña"
+        case .korean: "비밀번호 숨기기"
+        }
+    }
+    static func photoCredits(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Photo credits"
+        case .chinese: "照片来源"
+        case .french: "Crédits photo"
+        case .japanese: "写真クレジット"
+        case .russian: "Источники фото"
+        case .spanish: "Créditos de fotos"
+        case .korean: "사진 출처"
+        }
+    }
+    static func language(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Language"
+        case .chinese: "语言"
+        case .french: "Langue"
+        case .japanese: "言語"
+        case .russian: "Язык"
+        case .spanish: "Idioma"
+        case .korean: "언어"
+        }
+    }
     static func comingSoonPassword(_ l: LioLanguage) -> String {
-        l.text("Signing in with email and password is coming soon. For now, please use your internal test invitation code.",
-               "邮箱密码登录即将开放，请先使用内部测试邀请码。")
+        switch l {
+        case .english: "Signing in with email and password is coming soon. For now, please use your internal test invitation code."
+        case .chinese: "邮箱密码登录即将开放，请先使用内部测试邀请码。"
+        case .french: "La connexion par e-mail et mot de passe arrive bientôt. Pour l’instant, utilisez votre code d’invitation."
+        case .japanese: "メールとパスワードでのサインインは近日公開です。現在は招待コードをご利用ください。"
+        case .russian: "Вход по почте и паролю скоро появится. Пока используйте код приглашения для теста."
+        case .spanish: "El inicio con correo y contraseña llegará pronto. Por ahora, usa tu código de invitación."
+        case .korean: "이메일과 비밀번호 로그인은 곧 지원됩니다. 지금은 초대 코드를 사용해 주세요."
+        }
+    }
+    static func comingSoonTitle(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Coming soon"
+        case .chinese: "即将开放"
+        case .french: "Bientôt disponible"
+        case .japanese: "近日公開"
+        case .russian: "Скоро"
+        case .spanish: "Próximamente"
+        case .korean: "곧 제공"
+        }
+    }
+    static func useInviteCode(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Use invitation code"
+        case .chinese: "使用邀请码"
+        case .french: "Utiliser un code d’invitation"
+        case .japanese: "招待コードを使う"
+        case .russian: "Использовать код приглашения"
+        case .spanish: "Usar código de invitación"
+        case .korean: "초대 코드 사용"
+        }
+    }
+    static func ok(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "OK"
+        case .chinese: "好"
+        case .french: "OK"
+        case .japanese: "OK"
+        case .russian: "ОК"
+        case .spanish: "OK"
+        case .korean: "확인"
+        }
+    }
+    static func close(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Close"
+        case .chinese: "关闭"
+        case .french: "Fermer"
+        case .japanese: "閉じる"
+        case .russian: "Закрыть"
+        case .spanish: "Cerrar"
+        case .korean: "닫기"
+        }
+    }
+    static func done(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Done"
+        case .chinese: "完成"
+        case .french: "Terminé"
+        case .japanese: "完了"
+        case .russian: "Готово"
+        case .spanish: "Listo"
+        case .korean: "완료"
+        }
+    }
+    static func creditsIntro(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Photos on the sign-in screen, resized and cropped; otherwise unchanged."
+        case .chinese: "登录页照片，仅缩放和裁切，未做其他修改。"
+        case .french: "Photos de l’écran de connexion, redimensionnées et recadrées ; sinon inchangées."
+        case .japanese: "サインイン画面の写真はサイズ調整と切り抜きのみで、その他の編集は行っていません。"
+        case .russian: "Фотографии на экране входа изменены только по размеру и кадрированию."
+        case .spanish: "Fotos de la pantalla de inicio, redimensionadas y recortadas; sin otros cambios."
+        case .korean: "로그인 화면 사진은 크기 조정과 자르기만 했으며 그 외에는 변경하지 않았습니다."
+        }
+    }
+    static func source(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Source"
+        case .chinese: "出处"
+        case .french: "Source"
+        case .japanese: "出典"
+        case .russian: "Источник"
+        case .spanish: "Fuente"
+        case .korean: "출처"
+        }
+    }
+    static func rulePending(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Not yet"
+        case .chinese: "未满足"
+        case .french: "Pas encore"
+        case .japanese: "未達"
+        case .russian: "Пока нет"
+        case .spanish: "Aún no"
+        case .korean: "미충족"
+        }
+    }
+    static func ruleMet(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Met"
+        case .chinese: "已满足"
+        case .french: "Rempli"
+        case .japanese: "達成"
+        case .russian: "Выполнено"
+        case .spanish: "Cumplido"
+        case .korean: "충족"
+        }
+    }
+    static func ruleFailed(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Not met"
+        case .chinese: "不符合"
+        case .french: "Non conforme"
+        case .japanese: "条件外"
+        case .russian: "Не соответствует"
+        case .spanish: "No cumple"
+        case .korean: "조건 불충족"
+        }
+    }
+    static func languageShortTag(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "EN"
+        case .chinese: "中文"
+        case .french: "FR"
+        case .japanese: "日本語"
+        case .russian: "RU"
+        case .spanish: "ES"
+        case .korean: "한국어"
+        }
     }
 
     // Register, reset and code pages (SPEC §8).
-    static func registerTitle(_ l: LioLanguage) -> String { l.text("Create your account", "创建账号") }
-    static func resetTitle(_ l: LioLanguage) -> String { l.text("Reset your password", "重设密码") }
-    static func registerLead(_ l: LioLanguage) -> String {
-        l.text("Sign up with email. We’ll send a code to make sure it’s you.", "用邮箱注册，我们会发验证码确认是你本人。")
-    }
-    static func resetLead(_ l: LioLanguage) -> String {
-        l.text("Enter your email and a new password. It takes effect once you verify, and signs you out on other devices.",
-               "输入注册邮箱和新密码，验证后生效。其他设备上的登录会退出。")
-    }
-    static func createPassword(_ l: LioLanguage) -> String { l.text("Create a password", "设置密码") }
-    static func rule(_ rule: LioPasswordRule, _ l: LioLanguage) -> String {
-        switch rule {
-        case .length: l.text("At least 8 characters", "至少 8 个字符")
-        case .email: l.text("Not the same as your email", "不能和邮箱相同")
-        case .common: l.text("Not a common password", "不是常见密码")
+    static func registerTitle(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Create your account"
+        case .chinese: "创建账号"
+        case .french: "Créez votre compte"
+        case .japanese: "アカウントを作成"
+        case .russian: "Создайте аккаунт"
+        case .spanish: "Crea tu cuenta"
+        case .korean: "계정 만들기"
         }
     }
-    static func sendCode(_ l: LioLanguage) -> String { l.text("Send code", "发送验证码") }
+    static func resetTitle(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Reset your password"
+        case .chinese: "重设密码"
+        case .french: "Réinitialisez votre mot de passe"
+        case .japanese: "パスワードを再設定"
+        case .russian: "Сбросьте пароль"
+        case .spanish: "Restablece tu contraseña"
+        case .korean: "비밀번호 재설정"
+        }
+    }
+    static func registerLead(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Sign up with email. We’ll send a code to make sure it’s you."
+        case .chinese: "用邮箱注册，我们会发验证码确认是你本人。"
+        case .french: "Inscrivez-vous par e-mail. Nous enverrons un code pour confirmer que c’est bien vous."
+        case .japanese: "メールで登録します。ご本人確認のため確認コードを送ります。"
+        case .russian: "Зарегистрируйтесь по почте. Мы отправим код для подтверждения."
+        case .spanish: "Regístrate con tu correo. Te enviaremos un código para confirmar que eres tú."
+        case .korean: "이메일로 가입하세요. 본인 확인을 위해 인증 코드를 보내드립니다."
+        }
+    }
+    static func resetLead(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Enter your email and a new password. It takes effect once you verify, and signs you out on other devices."
+        case .chinese: "输入注册邮箱和新密码，验证后生效。其他设备上的登录会退出。"
+        case .french: "Saisissez votre e-mail et un nouveau mot de passe. Il s’applique après confirmation et déconnecte vos autres appareils."
+        case .japanese: "登録メールと新しいパスワードを入力してください。確認後に反映され、他の端末からはサインアウトされます。"
+        case .russian: "Введите почту и новый пароль. Он вступит в силу после подтверждения и выйдет из аккаунта на других устройствах."
+        case .spanish: "Introduce tu correo y una nueva contraseña. Se aplicará al confirmar y cerrará sesión en otros dispositivos."
+        case .korean: "이메일과 새 비밀번호를 입력하세요. 인증 후 적용되며 다른 기기에서는 로그아웃됩니다."
+        }
+    }
+    static func createPassword(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Create a password"
+        case .chinese: "设置密码"
+        case .french: "Créer un mot de passe"
+        case .japanese: "パスワードを設定"
+        case .russian: "Придумайте пароль"
+        case .spanish: "Crea una contraseña"
+        case .korean: "비밀번호 설정"
+        }
+    }
+    static func rule(_ rule: LioPasswordRule, _ l: LioLanguage) -> String {
+        switch rule {
+        case .length:
+            switch l {
+            case .english: "At least 8 characters"
+            case .chinese: "至少 8 个字符"
+            case .french: "Au moins 8 caractères"
+            case .japanese: "8 文字以上"
+            case .russian: "Не менее 8 символов"
+            case .spanish: "Al menos 8 caracteres"
+            case .korean: "8자 이상"
+            }
+        case .email:
+            switch l {
+            case .english: "Not the same as your email"
+            case .chinese: "不能和邮箱相同"
+            case .french: "Différent de votre e-mail"
+            case .japanese: "メールアドレスと同じではないこと"
+            case .russian: "Не совпадает с эл. почтой"
+            case .spanish: "Distinta de tu correo"
+            case .korean: "이메일과 같지 않음"
+            }
+        case .common:
+            switch l {
+            case .english: "Not a common password"
+            case .chinese: "不是常见密码"
+            case .french: "Pas un mot de passe courant"
+            case .japanese: "よくあるパスワードではないこと"
+            case .russian: "Не распространённый пароль"
+            case .spanish: "No es una contraseña común"
+            case .korean: "흔한 비밀번호가 아님"
+            }
+        }
+    }
+    static func sendCode(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Send code"
+        case .chinese: "发送验证码"
+        case .french: "Envoyer le code"
+        case .japanese: "コードを送信"
+        case .russian: "Отправить код"
+        case .spanish: "Enviar código"
+        case .korean: "코드 보내기"
+        }
+    }
     static func haveAccount(_ l: LioLanguage) -> (lead: String, action: String) {
-        (l.text("Already have an account?", "已有账号？"), l.text("Sign in", "登录"))
+        switch l {
+        case .english: ("Already have an account?", "Sign in")
+        case .chinese: ("已有账号？", "登录")
+        case .french: ("Déjà un compte ?", "Se connecter")
+        case .japanese: ("すでにアカウントをお持ちですか？", "サインイン")
+        case .russian: ("Уже есть аккаунт?", "Войти")
+        case .spanish: ("¿Ya tienes cuenta?", "Iniciar sesión")
+        case .korean: ("이미 계정이 있으신가요?", "로그인")
+        }
     }
     static func remembered(_ l: LioLanguage) -> (lead: String, action: String) {
-        (l.text("Remembered it?", "想起来了？"), l.text("Back to sign in", "返回登录"))
+        switch l {
+        case .english: ("Remembered it?", "Back to sign in")
+        case .chinese: ("想起来了？", "返回登录")
+        case .french: ("Retrouvé ?", "Retour à la connexion")
+        case .japanese: ("思い出しましたか？", "サインインに戻る")
+        case .russian: ("Вспомнили?", "Вернуться ко входу")
+        case .spanish: ("¿La recordaste?", "Volver a iniciar sesión")
+        case .korean: ("기억나셨나요?", "로그인으로 돌아가기")
+        }
     }
-    static func codeTitle(_ l: LioLanguage) -> String { l.text("Enter the code", "输入验证码") }
-    static func codeSentTo(_ l: LioLanguage) -> String { l.text("Sent to ", "已发送到 ") }
-    static func codeExpiry(_ l: LioLanguage) -> String { l.text("It expires in 10 minutes", "10 分钟内有效") }
-    static func code(_ l: LioLanguage) -> String { l.text("6-digit code", "6 位验证码") }
-    static func paste(_ l: LioLanguage) -> String { l.text("Paste", "粘贴") }
-    static func resend(_ l: LioLanguage) -> String { l.text("Resend", "重新发送") }
+    static func codeTitle(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Enter the code"
+        case .chinese: "输入验证码"
+        case .french: "Saisissez le code"
+        case .japanese: "確認コードを入力"
+        case .russian: "Введите код"
+        case .spanish: "Introduce el código"
+        case .korean: "인증 코드 입력"
+        }
+    }
+    static func codeSentTo(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Sent to "
+        case .chinese: "已发送到 "
+        case .french: "Envoyé à "
+        case .japanese: "送信先："
+        case .russian: "Отправлено на "
+        case .spanish: "Enviado a "
+        case .korean: "전송 대상: "
+        }
+    }
+    static func codeExpiry(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "It expires in 10 minutes"
+        case .chinese: "10 分钟内有效"
+        case .french: "Il expire dans 10 minutes"
+        case .japanese: "10 分間有効です"
+        case .russian: "Действует 10 минут"
+        case .spanish: "Caduca en 10 minutos"
+        case .korean: "10분 동안 유효합니다"
+        }
+    }
+    static func code(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "6-digit code"
+        case .chinese: "6 位验证码"
+        case .french: "Code à 6 chiffres"
+        case .japanese: "6 桁のコード"
+        case .russian: "6-значный код"
+        case .spanish: "Código de 6 dígitos"
+        case .korean: "6자리 코드"
+        }
+    }
+    static func paste(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Paste"
+        case .chinese: "粘贴"
+        case .french: "Coller"
+        case .japanese: "貼り付け"
+        case .russian: "Вставить"
+        case .spanish: "Pegar"
+        case .korean: "붙여넣기"
+        }
+    }
+    static func resend(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Resend"
+        case .chinese: "重新发送"
+        case .french: "Renvoyer"
+        case .japanese: "再送"
+        case .russian: "Отправить снова"
+        case .spanish: "Reenviar"
+        case .korean: "다시 보내기"
+        }
+    }
     static func resendIn(_ l: LioLanguage, seconds: Int) -> String {
-        l.text("Resend in \(seconds)s", "\(seconds) 秒后可重新发送")
+        switch l {
+        case .english: "Resend in \(seconds)s"
+        case .chinese: "\(seconds) 秒后可重新发送"
+        case .french: "Renvoyer dans \(seconds) s"
+        case .japanese: "\(seconds) 秒後に再送できます"
+        case .russian: "Повторно через \(seconds) с"
+        case .spanish: "Reenviar en \(seconds) s"
+        case .korean: "\(seconds)초 후 다시 보내기"
+        }
     }
-    static func verify(_ l: LioLanguage) -> String { l.text("Verify and sign in", "验证并登录") }
-    static func signingIn(_ l: LioLanguage) -> String { l.text("Signing in…", "正在登录…") }
-    static func otherEmail(_ l: LioLanguage) -> String { l.text("Use a different email", "换个邮箱") }
-    static func spamHint(_ l: LioLanguage) -> String { l.text("Didn’t get it? Check your spam folder.", "没收到？看看垃圾邮件文件夹。") }
+    static func verify(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Verify and sign in"
+        case .chinese: "验证并登录"
+        case .french: "Confirmer et se connecter"
+        case .japanese: "確認してサインイン"
+        case .russian: "Подтвердить и войти"
+        case .spanish: "Confirmar e iniciar sesión"
+        case .korean: "확인 후 로그인"
+        }
+    }
+    static func signingIn(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Signing in…"
+        case .chinese: "正在登录…"
+        case .french: "Connexion…"
+        case .japanese: "サインイン中…"
+        case .russian: "Вход…"
+        case .spanish: "Iniciando sesión…"
+        case .korean: "로그인 중…"
+        }
+    }
+    static func otherEmail(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Use a different email"
+        case .chinese: "换个邮箱"
+        case .french: "Utiliser un autre e-mail"
+        case .japanese: "別のメールアドレスを使う"
+        case .russian: "Другая эл. почта"
+        case .spanish: "Usar otro correo"
+        case .korean: "다른 이메일 사용"
+        }
+    }
+    static func spamHint(_ l: LioLanguage) -> String {
+        switch l {
+        case .english: "Didn’t get it? Check your spam folder."
+        case .chinese: "没收到？看看垃圾邮件文件夹。"
+        case .french: "Rien reçu ? Vérifiez vos spams."
+        case .japanese: "届きませんか？迷惑メールフォルダをご確認ください。"
+        case .russian: "Не пришло? Проверьте папку «Спам»."
+        case .spanish: "¿No lo recibiste? Revisa la carpeta de spam."
+        case .korean: "받지 못하셨나요? 스팸함을 확인해 주세요."
+        }
+    }
     /// A wrong code (the server's one 401 for wrong, expired or spent): tries left out of the code's 5
     /// (ACCOUNT-SIGNIN@1), counted on this device; none left means a new code is needed.
     static func wrongCode(_ l: LioLanguage, left: Int) -> String {
-        left > 0 ? l.text(left == 1 ? "That code isn’t right. 1 try left." : "That code isn’t right. \(left) tries left.",
-                          "验证码不对，还可以再试 \(left) 次。")
-                 : l.text("That code no longer works. Send a new one.", "这个验证码已失效，请重新发送。")
+        guard left > 0 else {
+            return switch l {
+            case .english: "That code no longer works. Send a new one."
+            case .chinese: "这个验证码已失效，请重新发送。"
+            case .french: "Ce code n’est plus valide. Envoyez-en un nouveau."
+            case .japanese: "このコードは無効になりました。新しいコードを送信してください。"
+            case .russian: "Этот код больше не действует. Отправьте новый."
+            case .spanish: "Ese código ya no sirve. Envía uno nuevo."
+            case .korean: "이 코드는 더 이상 유효하지 않습니다. 새 코드를 보내 주세요."
+            }
+        }
+        return switch l {
+        case .english:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "That code isn’t right. 1 try left.",
+                    other: "That code isn’t right. {count} tries left."
+                ).resolve(count: left, for: .english),
+                arguments: ["count": String(left)]
+            )
+        case .chinese:
+            "验证码不对，还可以再试 \(left) 次。"
+        case .french:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Code incorrect. Il reste {count} essai.",
+                    other: "Code incorrect. Il reste {count} essais."
+                ).resolve(count: left, for: .french),
+                arguments: ["count": String(left)]
+            )
+        case .japanese:
+            "コードが違います。あと \(left) 回試せます。"
+        case .russian:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Неверный код. Осталась {count} попытка.",
+                    few: "Неверный код. Осталось {count} попытки.",
+                    many: "Неверный код. Осталось {count} попыток.",
+                    other: "Неверный код. Осталось {count} попыток."
+                ).resolve(count: left, for: .russian),
+                arguments: ["count": String(left)]
+            )
+        case .spanish:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Ese código no es correcto. Queda {count} intento.",
+                    other: "Ese código no es correcto. Quedan {count} intentos."
+                ).resolve(count: left, for: .spanish),
+                arguments: ["count": String(left)]
+            )
+        case .korean:
+            "코드가 맞지 않습니다. \(left)회 더 시도할 수 있습니다."
+        }
     }
 }
 
