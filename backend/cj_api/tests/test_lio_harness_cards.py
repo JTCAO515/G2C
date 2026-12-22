@@ -229,6 +229,7 @@ class KeepTest(unittest.TestCase):
         }
         for key, names in expected_fields.items():
             self.assertEqual(tuple(field.name for field in cards.KINDS[key].fields), names)
+        self.assertEqual(cards.KINDS['steps'].produced_by, 'cards.steps_from_route')
         self.assertEqual(cards.KINDS['pick_choice'].produced_by, '')
         self.assertEqual(cards.KINDS['save_phrase_hint'].produced_by, '')
 

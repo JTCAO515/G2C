@@ -21,7 +21,9 @@ Rows (`KINDS`):
 - `source` (#2838): where a fact comes from, who published it and when, and when it was checked. https only.
   `publisher` and `published_on` were added before cards.1 ever went out (stop 6, coordinator 969): no producer,
   server or App release had read or written cards.1 then; a later change of fields takes a new version.
-- `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.
+- `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line. Code builds it deterministically from a
+  trusted `place_route` or `transit_route` result (`steps_from_route` / `steps_from_evidence`), never from model text,
+  and rejects internal IDs, coordinates, and unverified fares.
 - `pick_choice` (W1-0, cards.1 additive): one primary place choice with 1-2 reason keys, a tradeoff, an optional
   alternative with switch condition, and verification status (`verified` | `stale` | `unknown`). Code fills every field
   from the place library / verified overlay; models must never invent prices, addresses, or verification flags.
@@ -43,6 +45,7 @@ card and the trip change card (#2839; the App builds them from the trip it alrea
 """
 from dataclasses import dataclass, fields as _dataclass_fields
 from datetime import date
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import json
 import unicodedata
 from urllib.parse import urlsplit
@@ -78,7 +81,7 @@ KINDS = {kind.key: kind for kind in (
     Kind('source', (Field('title', True, 80), Field('url', True, 500, 'https'), Field('observed_at', True, 10, 'date'),
                     Field('publisher', True, 60), Field('published_on', True, 10, 'date')),
          ''),
-    Kind('steps', (Field('steps', True, 80, 'lines'), Field('destination_zh', False, 40)), ''),
+    Kind('steps', (Field('steps', True, 80, 'lines'), Field('destination_zh', False, 40)), 'cards.steps_from_route'),
     # #2991: the reviewed sentences of a fixed lead, and the numbers they hold. A new kind needs no new version (the App
     # skips a kind it does not know, #2961 and #3034); changing a field of an old kind does. Made only while
     # CJ_LIO_HARNESS_LOCAL_HELP_CARD is 1, and only on a fixed-lead turn, which carries no other card: the limit stays 4.
@@ -138,6 +141,18 @@ _FORBIDDEN_SHOP_CLAIMS = (
     'proven fake', 'is fake', 'is a fake', 'is scam', 'is a scam',
 )
 _SHOP_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789')
+_ASCII_LETTERS = frozenset('abcdefghijklmnopqrstuvwxyz')
+_FORBIDDEN_STEPS_SUBSTRINGS = (
+    'provider_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
+    'raw_response_sha256', 'source_sha256', 'http://', 'https://',
+    'gcj-02', 'gcj02', 'wgs84', 'wgs-84', 'bd09', 'bd-09',
+    '¥', '￥', '$', '€', '£', '₩', '₽',
+    '票价', '车费', '打车费', '起步价', '单价', '块钱', '人民币',
+)
+_FORBIDDEN_STEPS_TOKENS = (
+    'rmb', 'cny', 'usd', 'eur', 'fare', 'fares', 'ticket price',
+    'lat:', 'lng:', 'lon:', 'latitude:', 'longitude:',
+)
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
@@ -274,6 +289,8 @@ def check(kind, values):
         problem = _field_problem(value, field)
         if problem:
             problems.append(f'card:{problem}:{field.name}')
+    if kind == 'steps' and not problems:
+        problems.extend(_steps_problems(values))
     if kind == 'local_help' and not problems:
         problems.extend(_help_problems(values))
     if kind == 'allergy_offer' and not problems:
@@ -285,6 +302,412 @@ def check(kind, values):
     if kind == 'shop_assist' and not problems:
         problems.extend(_shop_assist_problems(values))
     return tuple(problems)
+
+
+def _has_token_phrase(text_lower, phrases, token_chars=_SHOP_TOKEN_CHARS):
+    end_limit = len(text_lower)
+    for phrase in phrases:
+        start = 0
+        plen = len(phrase)
+        check_before = phrase[0] in token_chars
+        check_after = phrase[-1] in token_chars
+        while True:
+            idx = text_lower.find(phrase, start)
+            if idx == -1:
+                break
+            before_ok = not check_before or idx == 0 or text_lower[idx - 1] not in token_chars
+            after_pos = idx + plen
+            after_ok = not check_after or after_pos >= end_limit or text_lower[after_pos] not in token_chars
+            if before_ok and after_ok:
+                return True
+            start = idx + 1
+    return False
+
+
+def _has_coordinate_pair(text):
+    """True when `text` holds `<num>,<num>` with at least two decimal digits on each side (e.g. `121.49,31.22`)."""
+    start = 0
+    while True:
+        comma = text.find(',', start)
+        if comma == -1:
+            return False
+        left = comma - 1
+        while left >= 0 and text[left] == ' ':
+            left -= 1
+        left_end = left + 1
+        while left >= 0 and (text[left].isascii() and text[left].isdigit() or text[left] in '.-'):
+            left -= 1
+        left_num = text[left + 1:left_end]
+        right = comma + 1
+        while right < len(text) and text[right] == ' ':
+            right += 1
+        right_start = right
+        while right < len(text) and (text[right].isascii() and text[right].isdigit() or text[right] in '.-'):
+            right += 1
+        right_num = text[right_start:right]
+        if _is_coord_number(left_num) and _is_coord_number(right_num):
+            return True
+        start = comma + 1
+
+
+def _is_coord_number(token):
+    if token.startswith('-'):
+        token = token[1:]
+    whole, dot, frac = token.partition('.')
+    return bool(dot and whole and frac and len(frac) >= 2 and whole.isascii() and whole.isdigit()
+                and frac.isascii() and frac.isdigit())
+
+
+def _has_internal_id_token(text):
+    """Detect supplier POI IDs (`B0...`), `op-...` refs, and `pl_xx_...` place keys without flagging transit lines."""
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch.isascii() and (ch.isalnum() or ch in '_-'):
+            j = i
+            while j < n and text[j].isascii() and (text[j].isalnum() or text[j] in '_-'):
+                j += 1
+            token = text[i:j]
+            low = token.casefold()
+            if low.startswith('op-') and len(low) >= 6:
+                return True
+            if _place_id(low):
+                return True
+            for part in token.replace('-', '_').split('_'):
+                if (8 <= len(part) <= 16 and part.casefold().startswith('b0')
+                        and _ascii_alnum(part) and any('0' <= c <= '9' for c in part)):
+                    return True
+            i = j
+        else:
+            i += 1
+    return False
+
+
+def _has_digit_yuan(text):
+    """Flag numeric CNY amounts like `15元` or `4.5 元`, while allowing place names such as `三元桥`."""
+    start = 0
+    while True:
+        idx = text.find('元', start)
+        if idx == -1:
+            return False
+        prev = idx - 1
+        while prev >= 0 and text[prev] == ' ':
+            prev -= 1
+        if prev >= 0 and text[prev].isascii() and text[prev].isdigit():
+            return True
+        start = idx + 1
+
+
+def _has_forbidden_steps_content(text):
+    normalized = unicodedata.normalize('NFKC', text)
+    lowered = normalized.casefold()
+    if any(marker in lowered for marker in _FORBIDDEN_STEPS_SUBSTRINGS):
+        return True
+    if _has_token_phrase(lowered, _FORBIDDEN_STEPS_TOKENS, _ASCII_LETTERS):
+        return True
+    if _has_coordinate_pair(normalized) or _has_internal_id_token(normalized) or _has_digit_yuan(normalized):
+        return True
+    return False
+
+
+def _steps_problems(values):
+    """A steps card holds deterministic route steps only: no internal IDs, coordinates, or unverified fares."""
+    problems = []
+    if any(_has_forbidden_steps_content(line) for line in values['steps']):
+        problems.append('card:not_allowed:steps')
+    dest = values.get('destination_zh')
+    if dest is not None and _has_forbidden_steps_content(dest):
+        problems.append('card:not_allowed:destination_zh')
+    return problems
+
+
+def _is_chinese(locale):
+    if locale == 'zh':
+        return True
+    from ..i18n_locales import i18n_7lang_enabled, normalize_locale
+    return i18n_7lang_enabled() and normalize_locale(locale) == 'zh'
+
+
+def _read_observed_quantity(observed, unit):
+    """Return non-negative Decimal value for `unit`, `None` when absent/unobserved, or `False` when invalid."""
+    if observed is None:
+        return None
+    if not isinstance(observed, dict):
+        return False
+    if 'state' in observed:
+        if observed['state'] != 'present':
+            return None
+        inner = observed.get('value')
+    else:
+        inner = observed.get('value')
+    if inner is None:
+        return None
+    if isinstance(inner, dict):
+        if 'unit' in inner and inner['unit'] != unit:
+            return False
+        raw = inner.get('value', inner.get('raw'))
+    else:
+        raw = inner
+    if isinstance(raw, bool) or not isinstance(raw, (str, int)):
+        return False
+    text = str(raw).strip()
+    if not text or not text.isascii():
+        return False
+    try:
+        amount = Decimal(text)
+    except InvalidOperation:
+        return False
+    if not amount.is_finite() or amount < 0:
+        return False
+    return amount
+
+
+def _format_distance(meters, chinese):
+    if meters is None or meters == 0:
+        return None
+    if meters < 1000:
+        whole = int(meters.to_integral_value(rounding=ROUND_HALF_UP))
+        if whole < 1000:
+            return f'{whole}米' if chinese else f'{whole} m'
+        return '1.0公里' if chinese else '1.0 km'
+    km = (meters / Decimal('1000')).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+    km_text = str(km)[:-2] if str(km).endswith('.0') else str(km)
+    return f'{km_text}公里' if chinese else f'{km_text} km'
+
+
+def _format_duration(seconds, chinese):
+    if seconds is None or seconds == 0:
+        return None
+    total_mins = max(1, int(((seconds + Decimal('30')) // Decimal('60'))))
+    if total_mins < 60:
+        return f'{total_mins}分钟' if chinese else f'{total_mins} min'
+    hours, mins = divmod(total_mins, 60)
+    if chinese:
+        return f'{hours}小时{mins}分钟' if mins else f'{hours}小时'
+    return f'{hours} hr {mins} min' if mins else f'{hours} hr'
+
+
+def _place_name_from_map(provider_id, places):
+    if not isinstance(provider_id, str) or not isinstance(places, dict):
+        return None
+    entry = places.get(provider_id)
+    if isinstance(entry, str):
+        return entry
+    if isinstance(entry, dict):
+        name = entry.get('name_zh')
+        return name if isinstance(name, str) else None
+    return None
+
+
+def _checked_steps_card(lines, destination_zh):
+    from .data import StepsCard
+    if not MIN_STEPS <= len(lines) <= MAX_STEPS:
+        return None
+    card = StepsCard(tuple(lines), destination_zh)
+    return card if check(card.kind, values_of(card)) == () else None
+
+
+def _steps_from_transit(result, chinese, destination_zh):
+    if 'outcome' in result and result['outcome'] != 'ok':
+        return None
+    rides = result.get('rides')
+    if not isinstance(rides, (list, tuple)) or not rides:
+        return None
+    if destination_zh is not None and (not isinstance(destination_zh, str) or not destination_zh.strip()):
+        return None
+    lines = []
+    last_exit = None
+    last_alight = None
+    for ride in rides:
+        if not isinstance(ride, dict):
+            return None
+        line, board, alight = ride.get('line'), ride.get('board'), ride.get('alight')
+        if not all(isinstance(part, str) and part and part == part.strip() for part in (line, board, alight)):
+            return None
+        exit_name = ride.get('exit')
+        if exit_name is not None and exit_name != '':
+            if not isinstance(exit_name, str) or exit_name != exit_name.strip():
+                return None
+        else:
+            exit_name = None
+        lines.append(f'在{board}乘{line}，到{alight}下车' if chinese else f'Take {line} from {board} to {alight}')
+        last_exit, last_alight = exit_name, alight
+    if destination_zh is not None:
+        if chinese:
+            tail = (f'从{last_exit}出站，' if last_exit else f'在{last_alight}下车后，') + f'前往{destination_zh}'
+        else:
+            tail = (f'Leave by {last_exit}' if last_exit else f'From {last_alight}') + f' and walk to {destination_zh}'
+        lines.append(tail)
+    elif last_exit is not None:
+        lines.append(f'从{last_exit}出站' if chinese else f'Leave by {last_exit}')
+    return _checked_steps_card(lines, destination_zh)
+
+
+def _steps_from_place_route(result, chinese, origin_name, destination_zh, places):
+    if result.get('outcome') != 'ok':
+        return None
+    routes = result.get('routes')
+    if not isinstance(routes, (list, tuple)) or not routes or not isinstance(routes[0], dict):
+        return None
+    for container in (result, routes[0]):
+        if 'time_semantics' in container and container['time_semantics'] != 'provider_estimate_at_query_time':
+            return None
+        if 'future_guaranteed' in container and container['future_guaranteed'] is not False:
+            return None
+    top_raw = result.get('query')
+    if 'query' in result and not isinstance(top_raw, dict):
+        return None
+    route_raw = routes[0].get('query')
+    if 'query' in routes[0] and not isinstance(route_raw, dict):
+        return None
+    top_query = top_raw if isinstance(top_raw, dict) else None
+    route_query = route_raw if isinstance(route_raw, dict) else None
+    if top_query is not None and route_query is not None:
+        if top_query.get('mode') != route_query.get('mode'):
+            return None
+        for end in ('origin', 'destination'):
+            top_end, route_end = top_query.get(end), route_query.get(end)
+            if not isinstance(top_end, dict) or not isinstance(route_end, dict):
+                return None
+            for field in ('provider_id', 'coordinate_role', 'coordinate'):
+                if top_end.get(field) != route_end.get(field):
+                    return None
+    query = route_query if route_query is not None else top_query
+    if not isinstance(query, dict):
+        return None
+    mode = query.get('mode')
+    if mode not in ('walking', 'driving'):
+        return None
+    origin, dest = query.get('origin'), query.get('destination')
+    if not isinstance(origin, dict) or not isinstance(dest, dict):
+        return None
+    origin_label = origin_name if origin_name is not None else _place_name_from_map(origin.get('provider_id'), places)
+    dest_label = destination_zh if destination_zh is not None else _place_name_from_map(dest.get('provider_id'), places)
+    if not isinstance(origin_label, str) or not origin_label or origin_label != origin_label.strip():
+        return None
+    if not isinstance(dest_label, str) or not dest_label or dest_label != dest_label.strip():
+        return None
+    meters = _read_observed_quantity(routes[0].get('distance'), 'm')
+    seconds = _read_observed_quantity(routes[0].get('duration'), 's')
+    if meters is False or seconds is False:
+        return None
+    dist_text = _format_distance(meters, chinese)
+    dur_text = _format_duration(seconds, chinese)
+    parts = [part for part in (dist_text, dur_text) if part is not None]
+    if chinese:
+        mode_text = '步行' if mode == 'walking' else '驾车'
+        metric = ('约' + '、约'.join(parts)) if parts else ''
+        lines = [f'从{origin_label}出发，{mode_text}{metric}', f'前往{dest_label}（查询时估算）']
+    else:
+        mode_text = 'walk' if mode == 'walking' else 'drive'
+        if len(parts) == 2:
+            metric = f' about {parts[0]} (about {parts[1]})'
+        elif len(parts) == 1:
+            metric = f' about {parts[0]}'
+        else:
+            metric = ''
+        lines = [f'Start from {origin_label}, {mode_text}{metric}', f'Head to {dest_label} (estimate at query time)']
+    return _checked_steps_card(lines, dest_label)
+
+
+def steps_from_route(route, *, locale='zh', origin_name=None, destination_zh=None, places=None):
+    """Build a validated `StepsCard` deterministically from a trusted `place_route` or `transit_route` result.
+
+    Accepts either the raw result dict (`{'rides': [...]}` or `{'outcome': 'ok', 'query': ..., 'routes': [...]}`)
+    or the wrapped `ToolResult.content` payload (`{'results': [{'name': ..., 'result': ...}]}`). Returns `None`
+    when endpoints/rides are missing, empty, mismatched, out of catalogue bounds, or contain forbidden content.
+    """
+    if not isinstance(route, dict):
+        return None
+    chinese = _is_chinese(locale)
+    if 'results' in route and isinstance(route['results'], list):
+        latest_transit = None
+        latest_place = None
+        for entry in route['results']:
+            if not isinstance(entry, dict):
+                continue
+            name, tool = entry.get('name'), entry.get('tool')
+            payload = entry.get('result')
+            if not isinstance(payload, dict):
+                continue
+            if name == 'transit_route' and tool in (None, 'transit.1'):
+                card = _steps_from_transit(payload, chinese, destination_zh)
+                if card is not None:
+                    latest_transit = card
+            elif name == 'place_route' and tool in (None, 'place'):
+                if payload.get('outcome') == 'binding_mismatch':
+                    latest_place = None
+                else:
+                    card = _steps_from_place_route(payload, chinese, origin_name, destination_zh, places)
+                    if card is not None:
+                        latest_place = card
+        return latest_transit if latest_transit is not None else latest_place
+    if 'rides' in route:
+        return _steps_from_transit(route, chinese, destination_zh)
+    if 'routes' in route:
+        return _steps_from_place_route(route, chinese, origin_name, destination_zh, places)
+    return None
+
+
+def steps_from_evidence(evidence, *, locale='zh'):
+    """Build the turn's `StepsCard` from trusted `ToolResult.content` JSON strings collected by the loop.
+
+    Resolves `place_route` endpoints strictly via `place_search` / `place_detail` results from the same turn
+    (never using raw supplier IDs or model text). Prefers the latest valid `transit_route` card over `place_route`;
+    a `place_route` `binding_mismatch` clears any earlier `place_route` candidate.
+    """
+    if not evidence:
+        return None
+    parsed = []
+    places = {}
+    conflicting = set()
+    for raw in evidence:
+        if not isinstance(raw, str):
+            continue
+        try:
+            payload = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(payload, dict) or not isinstance(payload.get('results'), list):
+            continue
+        for entry in payload['results']:
+            if not isinstance(entry, dict) or not isinstance(entry.get('result'), dict):
+                continue
+            name, tool, result = entry.get('name'), entry.get('tool'), entry['result']
+            if name in ('place_search', 'place_detail') and tool in (None, 'place') and result.get('outcome') == 'ok':
+                rows = result.get('places')
+                if not isinstance(rows, list):
+                    continue
+                for place in rows:
+                    if not isinstance(place, dict):
+                        continue
+                    label, name_zh = place.get('provider_id'), place.get('name_zh')
+                    if isinstance(label, str) and isinstance(name_zh, str) and name_zh:
+                        if label in places and places[label] != name_zh:
+                            conflicting.add(label)
+                        else:
+                            places[label] = name_zh
+            elif (name == 'transit_route' and tool in (None, 'transit.1')) or (
+                name == 'place_route' and tool in (None, 'place')
+            ):
+                parsed.append((name, result))
+    for label in conflicting:
+        places.pop(label, None)
+    chinese = _is_chinese(locale)
+    latest_transit = None
+    latest_place = None
+    for name, result in parsed:
+        if name == 'transit_route':
+            card = _steps_from_transit(result, chinese, None)
+            if card is not None:
+                latest_transit = card
+        elif result.get('outcome') == 'binding_mismatch':
+            latest_place = None
+        else:
+            card = _steps_from_place_route(result, chinese, None, None, places)
+            if card is not None:
+                latest_place = card
+    return latest_transit if latest_transit is not None else latest_place
 
 
 def _help_problems(values):

@@ -7,6 +7,7 @@ any model call, and the host hands the same message to the old chain unchanged.
 import hashlib
 
 from . import VERSION
+from .cards import steps_from_evidence
 from .compose import compose
 from .context import assemble
 from .facts import collect_cards_and_dropped
@@ -162,7 +163,12 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
                 text, show = with_source(text, cards, request.locale)
-                show = (*show, *draft.show)
+                turn_show = list(draft.show)
+                if not any(getattr(card, 'kind', None) == 'steps' for card in turn_show):
+                    steps_card = steps_from_evidence(draft.evidence, locale=request.locale)
+                    if steps_card is not None:
+                        turn_show.append(steps_card)
+                show = (*show, *turn_show)
             elif any(card.kind == 'driver' for card in made) and text.strip():
                 text = text.rstrip() + '\n\n' + pick_localized(NO_DRIVER_CARD, NO_DRIVER_CARD_I18N, request.locale)
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
