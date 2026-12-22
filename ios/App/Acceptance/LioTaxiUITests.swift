@@ -141,7 +141,7 @@ import XCTest
                 .contains(en ? "Location is off" : "位置已关闭"))
             shot("5-me-location-off")
 
-            app.tabBars.buttons[en ? "Tools" : "工具"].tap()
+            app.tabBars.buttons[en ? "Toolkit" : "工具箱"].tap()
             let back = app.navigationBars.buttons.element(boundBy: 0)
             if back.waitForExistence(timeout: 3) && !app.buttons["lio.tools.taxi"].exists { back.tap() }
             XCTAssertTrue(app.buttons["lio.tools.taxi"].waitForExistence(timeout: 5), app.debugDescription)
@@ -213,7 +213,7 @@ import XCTest
         if let scenario { app.launchArguments.append("--lio-taxi-preview-\(scenario)") }
         app.launchArguments += extraArguments
         app.launch()
-        let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+        let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.taxi"].tap()

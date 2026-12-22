@@ -10,7 +10,7 @@ import XCTest
                                "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.taxi"].tap()
@@ -49,7 +49,7 @@ import XCTest
                                "--lio-hotels-preview", "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         let taxi = app.buttons["lio.tools.taxi"]
@@ -148,7 +148,7 @@ import XCTest
                                "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
         if partial { app.launchArguments.append("--lio-hotels-preview-partial") }
         app.launch()
-        let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+        let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.hotels"].tap()

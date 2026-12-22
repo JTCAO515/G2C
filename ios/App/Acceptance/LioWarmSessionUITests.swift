@@ -83,7 +83,7 @@ import XCTest
             app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
             app.launch()
             defer { app.terminate() }
-            let tab = app.tabBars.buttons[chinese ? "行程" : "Trip"]
+            let tab = app.tabBars.buttons[chinese ? "行程" : "Trips"]
             tab.tap()
             XCTAssertTrue(app.staticTexts["Trip before renewal"].waitForExistence(timeout: 8))
             app.buttons["fixture.session.suspend"].tap()
@@ -104,7 +104,7 @@ import XCTest
             app.launchArguments = ["--lio-preview", "--trip-reader-race", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
             app.launch()
             defer { app.terminate() }
-            app.tabBars.buttons[chinese ? "行程" : "Trip"].tap()
+            app.tabBars.buttons[chinese ? "行程" : "Trips"].tap()
             XCTAssertTrue(app.staticTexts["Trip before renewal"].waitForExistence(timeout: 8))
             app.buttons["fixture.trip.hold"].tap()
             app.buttons["fixture.session.read-failure"].tap()

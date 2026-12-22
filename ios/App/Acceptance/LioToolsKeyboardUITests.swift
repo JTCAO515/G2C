@@ -8,7 +8,7 @@ import XCTest
                          "--lio-translation-relay-preview"]
         let ask = app.buttons["lio.ask-lio"]
         let composer = app.textViews["lio.composer"]
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         let translation = app.buttons["lio.tools.translation"]
 
         func launch(_ flags: [String], language: String = "en", appearance: String = "light") {
@@ -87,7 +87,7 @@ import XCTest
         for (language, appearance) in [("en", "dark"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
             launch(enabled, language: language, appearance: appearance)
             XCTAssertTrue(ask.waitForExistence(timeout: 5))
-            let translatedTools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+            let translatedTools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
             XCTAssertLessThanOrEqual(ask.frame.maxY, translatedTools.frame.minY + 1)
             capture("\(language)-\(appearance)")
             app.terminate()
@@ -103,7 +103,7 @@ import XCTest
                                        "-lio.ui.appearance.v1", appearance]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 app.buttons["lio.tools.translation"].tap()
@@ -145,7 +145,7 @@ import XCTest
                                        "UICTContentSizeCategoryAccessibilityXXXL"]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 app.buttons["lio.tools.translation"].tap()
@@ -173,7 +173,7 @@ import XCTest
                                "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -211,7 +211,7 @@ import XCTest
         app.launchArguments = ["--lio-preview", "--lio-tools-preview", "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()

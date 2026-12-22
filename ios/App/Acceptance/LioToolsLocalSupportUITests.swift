@@ -266,7 +266,7 @@ import XCTest
                                        "-lio.ui.appearance.v1", appearance]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 let support = app.buttons["lio.tools.local-support"]
@@ -363,7 +363,7 @@ import XCTest
     }
 
     private func openLocalSupport(_ app: XCUIApplication, language: String = "en") {
-        let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+        let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         let support = app.buttons["lio.tools.local-support"]
@@ -390,7 +390,7 @@ import XCTest
 
         func openDraft() {
             app.launch()
-            let tools = app.tabBars.buttons["Tools"]
+            let tools = app.tabBars.buttons["Toolkit"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             app.buttons["lio.tools.local-support"].tap()
@@ -589,7 +589,7 @@ import XCTest
 
         let ready = app.staticTexts["fixture.support.dial-intercept-ready"]
         XCTAssertTrue(ready.waitForExistence(timeout: 8))
-        app.tabBars.buttons["Tools"].tap()
+        app.tabBars.buttons["Toolkit"].tap()
         app.buttons["lio.tools.local-support"].tap()
         let dial = app.buttons["lio.support.test-dial"]
         for _ in 0..<5 where !dial.isHittable { app.swipeUp() }
