@@ -26,13 +26,15 @@
 | 步骤卡 `steps` | `Reply.cards` | 还没有生成方（how_to_get_there） | `cards.py` | 字段已定 |
 | 当地求助卡 `local_help` | `Reply.cards` | `lio_harness.local_help.show_card`（#2991），只在固定开头那一轮 | `cards.py` | 服务端已生成；App 样式另派，旧 App 跳过 |
 | 过敏提议卡 `allergy_offer` | `Reply.cards` | `lio_allergy_offer.offer`（#3326，旅客确认式），开关 `CJ_LIO_HARNESS_ALLERGY_OFFER` | `cards.py` | 服务端待上线；App 选择页另派（Stay 线），旧 App 跳过 |
+| 精选推荐卡 `pick_choice` | `Reply.cards` | 还没有生成方（W1-0 合约前置，后续接地点库/核实包；开关预留 `CJ_LIO_HARNESS_PICK_CARD=0` 默认关） | `cards.py` | 字段与校验已定；未改 `turn.py`，不默认吐出；旧 App 跳过 |
+| 短句收藏提示卡 `save_phrase_hint` | `Reply.cards` | 还没有生成方（W1-0 合约前置） | `cards.py` | 字段与校验已定；未改 `turn.py`，不默认吐出；旧 App 跳过 |
 | 打车、地铁、大交通、汇率 | `rich.cards`（LIO-answer-rich.1） | `cj_message.lio_cards` | 写入时和每次读出时都查（同一模块） | 已上线，开关控制 |
 | 地点（正文里可点的地名） | `rich.entities`（LIO-answer-rich.1） | `cj_message.lio_entities` | 同上 | 已上线，开关控制 |
 | 出示卡 `LioShowCard` | App 本地 | App 根据旅客档案生成 | App | 已上线 |
 | 行程卡 | 行程接口 | 行程服务 | 行程契约 | 已上线 |
 | 行程修改卡 | App 本地 | App 根据出行数据生成（`LioTripChange`，P4 #2865） | App | U-4（#2839） |
 
-## 3. 走 `Reply.cards` 的六种卡片
+## 3. 走 `Reply.cards` 的八种卡片
 
 字数按 Unicode 字符计。下表「单行」的意思是：
 - 首尾不能有空白，不能为空；可选字段可以不给，但给了就不能是空串；
@@ -120,6 +122,36 @@
 
 只在 `CJ_LIO_HARNESS_ALLERGY_OFFER=1`、宿主能显示卡片、`CJ_LIO_ALLERGY_NO_GUARANTEE=1`，且不是安全开头或拒答轮次时才放。**本段第一次提到过敏，或者这条消息让集合变大时才放；重复、取回（「我不过敏了」）、去掉某一项时不放。** 开着它时 `CJ_LIO_HARNESS_ALLERGY_CARD` 不再自动出卡（两个同开只放提议卡）。放在回答的最后一张；这条回答已经有 4 张卡、已经有同类卡、或已经有 `ask` 卡时不放（没有改上限）。
 
+### 精选推荐卡 `pick_choice`（W1-0 前置契约）
+
+给出一个首选地点、1–2 条结构化理由、一条短板、可选备选与改选条件，以及该地点的核实状态。仍属 `cards.1`，不升 `cards.2`（旧客户端自动跳过未知 `kind`）；`MAX_CARDS = 4` 与 `MAX_EFFECT_BYTES = 8192` 不变。当前无生产端（`produced_by == ''`），不改 `turn.py`，不默认吐出。
+
+| 字段 | 必填 | 规则 | 显示 |
+|---|---|---|---|
+| `primary_id` | 是 | 单行，≤64，符合地点库 ID 格式 `^pl_[a-z]{2}_[a-z0-9]+(_[a-z0-9]+)*$` | 首选地点（由 App 查 `LioPlaces.v1.json` / 核实包渲染） |
+| `primary_reason_keys` | 是 | 1–2 条，不重复，每条单行 ≤80（结构化 key 或审核短句） | 首选理由 |
+| `tradeoff` | 是 | 单行，≤80 | 短板 |
+| `alt_id` | 否 | 同 `primary_id` 格式；不能与 `primary_id` 相同（`card:duplicate:alt_id`，仅代码校验） | 可选备选地点 |
+| `alt_when` | 否 | 单行，≤80；出现时必须同时给出 `alt_id`（缺 `alt_id` 报 `card:missing:alt_id`） | 改选条件 |
+| `verified_status` | 是 | 单行，≤16，枚举：`verified` \| `stale` \| `unknown` | 核实状态印章 |
+
+**硬规则**：所有字段（含地点 ID、理由、短板、备选、改选条件及核实标志）**必须由代码侧从地点库 / 核实包填入，严禁模型发明价格、地址或核实标志**。任何额外字段（如 `price`、`address_zh`、`verified`）均被 `additionalProperties: false` 与 `card:unknown_field:*` 拒绝。构造器 `cards.PickChoiceCard` 在实例化时即执行 `cards.check` 校验。
+
+### 短句收藏提示卡 `save_phrase_hint`（W1-0 前置契约）
+
+提供一条结构化双语短句，供前端让旅客确认后存入分账号本机 `My Cards`（点 `Show` 走共用 `LioShowCardSheet`）。仍属 `cards.1`，不升 `cards.2`（旧客户端自动跳过未知 `kind`）；`MAX_CARDS = 4` 与 `MAX_EFFECT_BYTES = 8192` 不变。当前无生产端（`produced_by == ''`），不改 `turn.py`，不默认吐出。
+
+| 字段 | 必填 | 规则 | 显示 |
+|---|---|---|---|
+| `zh` | 是 | 单行，≤120 | 中文短句 |
+| `gloss` | 是 | 单行，≤160 | 旅客语言释义 |
+| `phrase_kind` | 是 | 单行，≤16，枚举：`custom_phrase` \| `inquiry` | 收藏分类（因顶层 `kind` 已作卡种判别字段，故子类型字段命名为 `phrase_kind`） |
+
+**硬规则**：
+- 旅客须本人确认后才存入分账号本机 `My Cards`，**绝不写入长期记忆**。
+- 后续接入 `turn.py` 时，**不与 `ask` 同轮共存**，与 `allergy_offer` 同级按低优先级挂载，严禁越过 `MAX_CARDS = 4`。
+- 构造器 `cards.SavePhraseHintCard` 在实例化时即执行 `cards.check` 校验。
+
 **版本规则：新增卡种不升版；改已有卡种的字段才升 `cards.2`。** 依据：App 已能跳过不认识的卡种、其他卡照常显示（#2961、#3034，`LioShowCardsWireTests`）。所以 `local_help` 仍是 `cards.1`，旧 App 看不到这张卡，其余不受影响。
 
 **一个例外：`ask.gloss` 的上限从 200 放宽到 320，没有升版（#3326，总控 2026-12-16 批准）。** 理由：这是只放宽、不收紧，以前合格的卡仍然合格；App 不校验 `gloss` 的长度、也不截断，现有客户端照常显示；而升 `cards.2` 会让现有 App 看到不认识的目录版本、一张卡都不显示。其他字段仍按上面的规则。
@@ -134,20 +166,20 @@
 
 | 问题 | 意思 |
 |---|---|
-| `missing` | 必填字段缺失 |
+| `missing` | 必填字段缺失；`pick_choice` 带了 `alt_when` 却缺少 `alt_id` |
 | `blank` | 为空，或首尾有空白 |
 | `too_long` | 超过字数上限 |
 | `character` | 有不允许的字符 |
 | `type` | 类型不对 |
-| `count` | 步骤卡的步骤条数不在 2–6 之间；`local_help` 的 `channels` 不在 1–9、`numbers` 不在 1–8 之间；`allergy_offer` 的 `items` 多于 9 个（它可以是 0 个，别的卡种的列表仍然至少 1 个） |
+| `count` | 步骤卡的步骤条数不在 2–6 之间；`local_help` 的 `channels` 不在 1–9、`numbers` 不在 1–8 之间；`allergy_offer` 的 `items` 多于 9 个（它可以是 0 个，别的卡种的列表仍然至少 1 个）；`pick_choice` 的 `primary_reason_keys` 不在 1–2 之间 |
 | `url` | 链接不合格 |
 | `date` | 日期不合格 |
 | `unmasked` | 原话里还有没遮掉的敏感信息 |
 | `unknown_field` | 有目录里没有的字段 |
 | `not_reviewed` | `local_help` 的某一句不是已审固定句原文 |
 | `number_not_in_text` | `local_help` 的号码不等于各句里该类别的号码（整号匹配、按句子顺序） |
-| `duplicate` | `local_help` 的句子或号码重复（`channels`、`numbers`）；`allergy_offer` 的 `items` 重复 |
-| `not_allowed` | `allergy_offer` 的 `items` 里有九个 key 以外的东西（词、别的 key） |
+| `duplicate` | `local_help` 的句子或号码重复（`channels`、`numbers`）；`allergy_offer` 的 `items` 重复；`pick_choice` 的 `primary_reason_keys` 重复或 `alt_id` 与 `primary_id` 相同 |
+| `not_allowed` | `allergy_offer` 的 `items` 里有九个 key 以外的东西（词、别的 key）；`pick_choice` 的 `primary_id`/`alt_id` 不符合 `pl_<cc>_...` 或 `verified_status` 不在枚举内；`save_phrase_hint` 的 `phrase_kind` 不在枚举内 |
 | `order` | `allergy_offer` 的 `items` 没有按固定顺序 |
 
 另有几个不带字段的代码：`card:unknown_kind`（不认识的卡片类型）、`card:unreadable`（卡片读不出来）、`card:duplicate_kind`、`card:too_many`。
@@ -186,7 +218,8 @@ App 这边（UI-1）：
 
 以下按 [#2836 的验收记录](https://github.com/JTCAO515/G2C/issues/2836)列出主线代码和本地验证进度。
 
-- [x] 目录、Schema 和四类正反例已齐（#2876、#3005）。
+- [x] 目录、Schema 和四类正反例已齐（#2876、#3005）；W1-0 增量预留 `pick_choice`、`save_phrase_hint`（仍属 `cards.1`，未改 `turn.py`，无生产端）。
+- [ ] W1-0 下游同步（不在本 5 文件合约包写锁内）：`contracts/message/lio-answer-rich-examples.2.json`（及 `LIO-ANSWER-RICH-V2.md` 计数）须补齐两种新卡例以通过 `test_lio_answer_rich_contract.py`；App `LioCatalogCards.swift`（PR-W1-6）须支持解码后方可通过 `LioCatalogCardsTests.everyValidExampleIsDrawn`。
 - [x] 服务端逐卡校验。11 个好例保留，37 个坏例逐一丢卡、记录原因并保留正文。
 - [x] 时间线格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试（#3005）。
 - [x] App 支持 rich.2 声明、解码与旧版回退（`LioShowCardsWireTests`），能跳过未知卡片（#2961、#3034）。四类原生视图的中英、浅深色、常规及最大辅助字号共 [32/32 格已核图](https://github.com/JTCAO515/G2C/issues/2662#issuecomment-7663530748)。#3228 的旧入口截图另计。

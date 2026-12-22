@@ -170,6 +170,63 @@
     "kind": "allergy_offer",
     "items": []
    }
+  },
+  {
+   "id": "pick-choice-full",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk",
+     "near_metro_line_2"
+    ],
+    "tradeoff": "Older bathroom than newer business hotels nearby.",
+    "alt_id": "pl_bj_sample_stay_b",
+    "alt_when": "Choose this if you prefer a quieter courtyard room.",
+    "verified_status": "verified"
+   }
+  },
+  {
+   "id": "pick-choice-minimal",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_sh_sample_food_a",
+    "primary_reason_keys": [
+     "english_menu"
+    ],
+    "tradeoff": "Queue is usually longer after 18:30.",
+    "verified_status": "stale"
+   }
+  },
+  {
+   "id": "pick-choice-unknown",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_gz_sample_sight_a",
+    "primary_reason_keys": [
+     "step_free_entry"
+    ],
+    "tradeoff": "Verification status has not yet been checked.",
+    "verified_status": "unknown"
+   }
+  },
+  {
+   "id": "save-phrase-custom",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请不要放香菜，谢谢。",
+    "gloss": "No cilantro, please.",
+    "phrase_kind": "custom_phrase"
+   }
+  },
+  {
+   "id": "save-phrase-inquiry",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请问这附近有可以刷国际信用卡的药店吗？",
+    "gloss": "Is there a pharmacy nearby that takes international cards?",
+    "phrase_kind": "inquiry"
+   }
   }
  ],
  "invalid": [
@@ -690,6 +747,259 @@
     "zh": "我对花生过敏"
    },
    "code": "card:unknown_field:zh"
+  },
+  {
+   "id": "pick-choice-missing-primary",
+   "card": {
+    "kind": "pick_choice",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified"
+   },
+   "code": "card:missing:primary_id"
+  },
+  {
+   "id": "pick-choice-bad-primary-id",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "hotel-1",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified"
+   },
+   "code": "card:not_allowed:primary_id"
+  },
+  {
+   "id": "pick-choice-bad-alt-id",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "alt_id": "PL_BJ_UPPER",
+    "alt_when": "If you want larger rooms.",
+    "verified_status": "verified"
+   },
+   "code": "card:not_allowed:alt_id"
+  },
+  {
+   "id": "pick-choice-alt-same-as-primary",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "alt_id": "pl_bj_sample_stay_a",
+    "alt_when": "If you want larger rooms.",
+    "verified_status": "verified"
+   },
+   "code": "card:duplicate:alt_id",
+   "code_only": true
+  },
+  {
+   "id": "pick-choice-alt-when-without-alt-id",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "alt_when": "If you prefer quieter streets.",
+    "verified_status": "unknown"
+   },
+   "code": "card:missing:alt_id"
+  },
+  {
+   "id": "pick-choice-zero-reasons",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [],
+    "tradeoff": "Small rooms.",
+    "verified_status": "unknown"
+   },
+   "code": "card:count:primary_reason_keys"
+  },
+  {
+   "id": "pick-choice-three-reasons",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "r1",
+     "r2",
+     "r3"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "unknown"
+   },
+   "code": "card:count:primary_reason_keys"
+  },
+  {
+   "id": "pick-choice-duplicate-reasons",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk",
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified"
+   },
+   "code": "card:duplicate:primary_reason_keys"
+  },
+  {
+   "id": "pick-choice-tradeoff-too-long",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短板短",
+    "verified_status": "unknown"
+   },
+   "code": "card:too_long:tradeoff"
+  },
+  {
+   "id": "pick-choice-alt-when-too-long",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "alt_id": "pl_bj_sample_stay_b",
+    "alt_when": "条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条件条",
+    "verified_status": "unknown"
+   },
+   "code": "card:too_long:alt_when"
+  },
+  {
+   "id": "pick-choice-bad-verified-status",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "confirmed"
+   },
+   "code": "card:not_allowed:verified_status"
+  },
+  {
+   "id": "pick-choice-extra-price-field",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified",
+    "price": "¥480"
+   },
+   "code": "card:unknown_field:price"
+  },
+  {
+   "id": "pick-choice-extra-address-field",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified",
+    "address_zh": "北京市东城区"
+   },
+   "code": "card:unknown_field:address_zh"
+  },
+  {
+   "id": "pick-choice-extra-verified-bool",
+   "card": {
+    "kind": "pick_choice",
+    "primary_id": "pl_bj_sample_stay_a",
+    "primary_reason_keys": [
+     "english_front_desk"
+    ],
+    "tradeoff": "Small rooms.",
+    "verified_status": "verified",
+    "verified": true
+   },
+   "code": "card:unknown_field:verified"
+  },
+  {
+   "id": "save-phrase-missing-zh",
+   "card": {
+    "kind": "save_phrase_hint",
+    "gloss": "No cilantro, please.",
+    "phrase_kind": "custom_phrase"
+   },
+   "code": "card:missing:zh"
+  },
+  {
+   "id": "save-phrase-zh-too-long",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请",
+    "gloss": "Too long.",
+    "phrase_kind": "custom_phrase"
+   },
+   "code": "card:too_long:zh"
+  },
+  {
+   "id": "save-phrase-gloss-too-long",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "你好",
+    "gloss": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    "phrase_kind": "inquiry"
+   },
+   "code": "card:too_long:gloss"
+  },
+  {
+   "id": "save-phrase-zh-newline",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请不要放香菜\n谢谢",
+    "gloss": "No cilantro, please.",
+    "phrase_kind": "custom_phrase"
+   },
+   "code": "card:character:zh"
+  },
+  {
+   "id": "save-phrase-bad-kind",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请不要放香菜",
+    "gloss": "No cilantro, please.",
+    "phrase_kind": "allergy_card"
+   },
+   "code": "card:not_allowed:phrase_kind"
+  },
+  {
+   "id": "save-phrase-extra-memory-field",
+   "card": {
+    "kind": "save_phrase_hint",
+    "zh": "请不要放香菜",
+    "gloss": "No cilantro, please.",
+    "phrase_kind": "custom_phrase",
+    "save_to_memory": true
+   },
+   "code": "card:unknown_field:save_to_memory"
   }
  ]
 }
