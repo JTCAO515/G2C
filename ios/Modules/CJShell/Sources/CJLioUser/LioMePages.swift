@@ -870,15 +870,20 @@ public struct LioIcpFilingRow: View {
                 // The number goes under the label: beside it, a long number is broken across three lines.
                 VStack(alignment: .leading, spacing: 4) {
                     LioMeBilingual(language, LioIcpFiling.labelCopy)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Text(verbatim: LioIcpFiling.number)
                         .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Spacer(minLength: 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "arrow.up.right.square").font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
-            .frame(minHeight: 52)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(LioIcpFiling.line(language))
@@ -1077,19 +1082,116 @@ private struct LioMeSectionTitle: View {
     }
 }
 
-/// A list row: icon well and a localized/bilingual title.
+/// A settings or list row: icon well, full-width wrapping localized/bilingual title, and optional trailing symbol.
 private struct LioMeRowLabel: View {
     let language: LioLanguage
     let symbol: String
     let copy: LioMeText
+    var trailingSymbol: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
             LioMeRowIcon(symbol)
             LioMeBilingual(language, copy)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let trailingSymbol {
+                Image(systemName: trailingSymbol)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, 4)
-        .frame(minHeight: 52, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+}
+
+/// Eager grouped-card page container for Settings (#3441): avoids lazy `List` unmounting off-screen rows
+/// during AX5 Dynamic Type audits.
+struct LioSettingsScrollPage<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                content()
+            }
+            .frame(maxWidth: LioGlassMetrics.maxBarWidth, alignment: .leading)
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .top)
+        }
+        .lioPageCanvas()
+        .accessibilityIdentifier("lio.settings.scroll")
+    }
+}
+
+struct LioSettingsGroupCard<Header: View, Content: View>: View {
+    private let header: Header
+    private let content: Content
+
+    init(@ViewBuilder header: () -> Header, @ViewBuilder content: () -> Content) {
+        self.header = header()
+        self.content = content()
+    }
+
+    init(@ViewBuilder content: () -> Content) where Header == EmptyView {
+        self.header = EmptyView()
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if Header.self != EmptyView.self {
+                header
+                    .padding(.horizontal, LioTheme.Spacing.xs)
+            }
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                content
+            }
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.sm)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct LioSettingsRowDivider: View {
+    var body: some View {
+        Divider()
+            .overlay(LioTheme.hairline)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Gives `LioChatArchiveLink`'s `Label` the shared Settings row layout, full width, and multi-line wrapping
+/// inside eager `ScrollView` cards (#3441).
+struct LioSettingsArchiveLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: LioTheme.Spacing.sm) {
+            configuration.icon
+                .font(.body.weight(.semibold))
+                .foregroundStyle(LioTheme.ink)
+                .frame(width: 36, height: 36)
+                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                .accessibilityHidden(true)
+            configuration.title
+                .font(.body)
+                .foregroundStyle(LioTheme.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityHidden(true)
+        }
+        .padding(.vertical, LioTheme.Spacing.xxs)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 
@@ -1996,8 +2098,10 @@ struct LioMeAccountLink: View {
         NavigationLink {
             LioMeAccountPage(language: language, pages: pages, model: profile)
         } label: {
-            LioMeRowLabel(language: language, symbol: "person.crop.circle", copy: LioMePagesCopy.account)
+            LioMeRowLabel(language: language, symbol: "person.crop.circle", copy: LioMePagesCopy.account,
+                          trailingSymbol: "chevron.forward")
         }
+        .buttonStyle(.plain)
         .accessibilityIdentifier("lio.me.account")
     }
 }
@@ -2015,29 +2119,48 @@ struct LioMeSettingsPage: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        List {
-            if isDemo { Text(LioMePagesCopy.demoRepliesOnly(language)).lioRow() }
-            Section {
+        let hasPrivacyRow = consent != nil || chatReviewConsent != nil
+        LioSettingsScrollPage {
+            if isDemo {
+                LioSettingsGroupCard {
+                    Text(LioMePagesCopy.demoRepliesOnly(language))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            LioSettingsGroupCard {
                 LioMeAccountLink(language: language, pages: pages)
             }
-            .lioRow()
-            Section {
-                pages.general
-            } header: {
+            LioSettingsGroupCard {
                 LioMeSectionTitle(language: language, copy: LioMePagesCopy.general)
+            } content: {
+                pages.general
             }
-            .lioRow()
-            LioChatArchiveLink(archive: archive, language: language)
-            Section {
+            if let archive {
+                LioSettingsGroupCard {
+                    LioChatArchiveLink(archive: archive, language: language)
+                        .labelStyle(LioSettingsArchiveLabelStyle())
+                        .buttonStyle(.plain)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            LioSettingsGroupCard {
+                LioMeSectionTitle(language: language, copy: LioMePagesCopy.notifications)
+            } content: {
                 if LioReminderFeature.enabledInBuild {
                     NavigationLink {
                         LioRemindersView(language: language, profile: {
                             toolServices.get(LioTravelProfileSource.self)?.read(LioTripDay(date: .now)) ?? LioTravelProfile()
                         })
                     } label: {
-                        LioMeRowLabel(language: language, symbol: "bell.badge", copy: LioMePagesCopy.reminders)
+                        LioMeRowLabel(language: language, symbol: "bell.badge", copy: LioMePagesCopy.reminders,
+                                      trailingSymbol: "chevron.forward")
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.reminders")
+                    LioSettingsRowDivider()
                 }
                 Button {
                     if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
@@ -2046,51 +2169,71 @@ struct LioMeSettingsPage: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.me.notifications")
-            } header: {
-                LioMeSectionTitle(language: language, copy: LioMePagesCopy.notifications)
             }
-            .lioRow()
-            Section {
-                if let consent {
-                    NavigationLink {
-                        LioPrivacyView(language: language, consent: consent)
-                    } label: {
-                        LioMeRowLabel(language: language, symbol: "lock.shield",
-                                      copy: LioMemoryConsentFeature.enabledInBuild ? LioMePagesCopy.aiAndMemory : LioMePagesCopy.aiProcessing)
-                    }
-                    .accessibilityIdentifier("lio.me.privacy")
-                } else if let chatReviewConsent {
-                    NavigationLink {
-                        LioChatReviewPrivacyView(language: language, consent: chatReviewConsent)
-                    } label: {
-                        LioMeRowLabel(language: language, symbol: "lock.shield", copy: LioMePagesCopy.privacy)
-                    }
-                    .accessibilityIdentifier("lio.me.privacy")
-                }
-                if let locationConsent {
-                    NavigationLink {
-                        LioLocationSettingsView(language: language, consent: locationConsent)
-                    } label: {
-                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                            LioMeRowLabel(language: language, symbol: "location", copy: LioMePagesCopy.location)
-                            if locationConsent.withdrawalIssue != nil {
-                                Text(LioMePagesCopy.reviewLocationSettings(language))
-                                    .font(.footnote).foregroundStyle(LioTheme.vermilion)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
+            if hasPrivacyRow || locationConsent != nil {
+                LioSettingsGroupCard {
+                    LioMeSectionTitle(language: language, copy: LioMePagesCopy.privacyAndData)
+                } content: {
+                    if let consent {
+                        NavigationLink {
+                            LioPrivacyView(language: language, consent: consent)
+                        } label: {
+                            LioMeRowLabel(language: language, symbol: "lock.shield",
+                                          copy: LioMemoryConsentFeature.enabledInBuild ? LioMePagesCopy.aiAndMemory : LioMePagesCopy.aiProcessing,
+                                          trailingSymbol: "chevron.forward")
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.privacy")
+                    } else if let chatReviewConsent {
+                        NavigationLink {
+                            LioChatReviewPrivacyView(language: language, consent: chatReviewConsent)
+                        } label: {
+                            LioMeRowLabel(language: language, symbol: "lock.shield", copy: LioMePagesCopy.privacy,
+                                          trailingSymbol: "chevron.forward")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.privacy")
                     }
-                    .accessibilityIdentifier("lio.me.location")
+                    if hasPrivacyRow && locationConsent != nil {
+                        LioSettingsRowDivider()
+                    }
+                    if let locationConsent {
+                        NavigationLink {
+                            LioLocationSettingsView(language: language, consent: locationConsent)
+                        } label: {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                                    LioMeRowLabel(language: language, symbol: "location", copy: LioMePagesCopy.location)
+                                    if locationConsent.withdrawalIssue != nil {
+                                        Text(LioMePagesCopy.reviewLocationSettings(language))
+                                            .font(.footnote).foregroundStyle(LioTheme.vermilion)
+                                            .multilineTextAlignment(.leading)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                Image(systemName: "chevron.forward")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(LioTheme.inkSecondary)
+                                    .accessibilityHidden(true)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.me.location")
+                    }
                 }
-            } header: {
-                LioMeSectionTitle(language: language, copy: LioMePagesCopy.privacyAndData)
             }
-            .lioRow()
-            Section {
+            LioSettingsGroupCard {
+                LioMeSectionTitle(language: language, copy: LioMePagesCopy.helpAndFeedback)
+            } content: {
                 VStack(alignment: .leading, spacing: 4) {
                     LioMeBilingual(language, LioMePagesCopy.reportProblem)
                     Text(LioMePagesCopy.reportProblemNote(language))
                         .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     if !LioDiagnosticLog.shared.entries.isEmpty {
                         Button {
@@ -2100,8 +2243,9 @@ struct LioMeSettingsPage: View {
                             Text(copiedProblemNotes ? LioMePagesCopy.copied(language)
                                                     : LioMePagesCopy.copyIssueRecord(language))
                                 .foregroundStyle(LioTheme.ink)
+                                .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
-                                .frame(minHeight: 44, alignment: .leading)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -2109,40 +2253,46 @@ struct LioMeSettingsPage: View {
                     }
                 }
                 .padding(.vertical, 4)
-            } header: {
-                LioMeSectionTitle(language: language, copy: LioMePagesCopy.helpAndFeedback)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .lioRow()
-            Section {
+            LioSettingsGroupCard {
+                LioMeSectionTitle(language: language, copy: LioMePagesCopy.about)
+            } content: {
                 pages.about
+                LioSettingsRowDivider()
                 Link(destination: LioMeLinks.privacyPolicy) {
-                    LioMeRowLabel(language: language, symbol: "doc.text", copy: LioMePagesCopy.privacyPolicy)
+                    LioMeRowLabel(language: language, symbol: "doc.text", copy: LioMePagesCopy.privacyPolicy,
+                                  trailingSymbol: "arrow.up.right.square")
                 }
                 .accessibilityIdentifier("lio.me.privacy-policy")
+                LioSettingsRowDivider()
                 NavigationLink {
                     LioSubscriptionView(language: language)
                 } label: {
-                    LioMeRowLabel(language: language, symbol: "sparkles", copy: LioMePagesCopy.plans)
+                    LioMeRowLabel(language: language, symbol: "sparkles", copy: LioMePagesCopy.plans,
+                                  trailingSymbol: "chevron.forward")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.me.subscription")
+                LioSettingsRowDivider()
                 HStack(spacing: 12) {
                     LioMeRowIcon("info")
                     LioMeBilingual(language, LioMePagesCopy.version)
-                    Spacer(minLength: 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Text(verbatim: Self.version)
-                        .foregroundStyle(LioTheme.inkSecondary).monospacedDigit()
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .monospacedDigit()
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
-                .frame(minHeight: 52)
+                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("lio.me.version")
+                LioSettingsRowDivider()
                 LioIcpFilingRow(language: language)
-            } header: {
-                LioMeSectionTitle(language: language, copy: LioMePagesCopy.about)
             }
-            .lioRow()
         }
-        .lioPage()
         .environment(\.lioI18nPolicy, pages.i18nPolicy)
         .navigationTitle(LioMePagesCopy.settings(language))
         .navigationBarTitleDisplayMode(.inline)
