@@ -214,6 +214,25 @@ class Identifier(unittest.TestCase):
             # deliberately wide
             ('确认号 HB12345678', {'passport'}),
             ('FR 06 12 34 56 78', {'phone'}), ('138\t0013\t8000', {'phone'}), ('0086 138 0013 8000', {'phone'}), ('HKID K123456(7)', {'id_card'}),
+            # Traditional Chinese identifier keywords (#2666 P1-3)
+            ('我的卡號是6222021234567890123', {'bank_card'}),
+            ('我的銀行卡是6222021234567890123', {'bank_card'}),
+            ('我的帳號是123456789012', {'bank_card'}),
+            ('我的賬戶是123456789012', {'bank_card'}),
+            ('我的账户是123456789012', {'bank_card'}),
+            ('我的證件號是A123456789', {'id_card'}),
+            ('我的身份證是110105194912310021', {'id_card'}),
+            ('我的電話是415 555 0100', {'phone'}),
+            ('我的手機是415 555 0100', {'phone'}),
+            ('我的號碼是415 555 0100', {'phone'}),
+            ('我的護照號是123456789', {'passport'}),
+            # CJK inline separator folding on identifier keywords (#2666 R2 P1-2)
+            ('我的電 話是415 555 0100', {'phone'}),
+            ('我的電-話是415 555 0100', {'phone'}),
+            ('我的手·機是415 555 0100', {'phone'}),
+            ('我的电 话是415 555 0100', {'phone'}),
+            ('我的身(份)證是110105194912310021', {'id_card'}),
+            ('我的護/照號是123456789', {'passport'}),
         )
         for text, kinds in cases:
             with self.subTest(text=text):
