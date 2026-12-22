@@ -71,6 +71,12 @@ def respond(worker, binding, state, text, locale):
     earlier = _earlier(worker, binding, text)
     worker.lio_memory_earlier = (binding.run_id, earlier)
     if command is None:
+        if earlier is not None and not _pool_off(binding):
+            acted = _chat_follow_up(worker, binding, text, locale, earlier)
+            if acted is not None:
+                if rules.paused(earlier):
+                    worker.lio_memory_paused = binding.run_id
+                return _finish_chat_action(worker, binding, state, acted, kind='chat_action')
         # An unreadable history may hide a pause: extract nothing (a missed suggestion costs a tap).
         if earlier is None or rules.paused(earlier):
             worker.lio_memory_paused = binding.run_id
@@ -85,8 +91,7 @@ def respond(worker, binding, state, text, locale):
         outcome = 'pool_off'
         sentence = rules.reply('pool', command.locale)
     elif (acted := _chat_action(worker, binding, command, text)) is not None:
-        outcome = 'chat_action'
-        sentence, titles = acted
+        return _finish_chat_action(worker, binding, state, acted, kind=command.kind)
     elif command.kind == 'list':
         outcome, titles = _saved(worker, binding)
         sentence = _list_reply(command.locale, outcome, titles)
@@ -108,9 +113,32 @@ def respond(worker, binding, state, text, locale):
 
 
 def _chat_action(worker, binding, command, text):
-    """#2667: a stop or change done for real, or None (switch off, or not a message it takes)."""
-    from .lio_memory_chat_actions import handle
-    return handle(worker, binding, command, text)
+    """#2667: a stop, change, or corroboration handled by chat actions, or None (switch off, or not taken)."""
+    from .lio_memory_chat_actions import execute
+    return execute(worker, binding, command, text)
+
+
+def _chat_follow_up(worker, binding, text, locale, earlier):
+    """#2667: a numbered candidate pick or notice-bar action reply, or None."""
+    from .lio_memory_chat_actions import follow_up
+    return follow_up(worker, binding, text, locale, earlier)
+
+
+def _finish_chat_action(worker, binding, state, acted, *, kind):
+    outcome = f'chat_action:{acted.status}:{acted.outcome}'
+    _log(binding, kind, outcome)
+    state = worker._event(binding, state, 'text_delta', acted.sentence)
+    if acted.effect is not None:
+        try:
+            state = worker._event(binding, state, 'effect_committed', acted.effect)
+        except Exception as error:
+            from cj_agent.worker import _NEVER_SWALLOWED
+            if isinstance(error, _NEVER_SWALLOWED):
+                raise
+            _AUDIT.info('LIO_MEMORY_CHAT_ACTION_EFFECT_UNAVAILABLE run_id=%s error=%s',
+                        binding.run_id, type(error).__name__)
+    state = _records(worker, binding, state, listed=acted.listed)
+    return worker._event(binding, state, 'completed')
 
 
 def _records(worker, binding, state, *, listed):
