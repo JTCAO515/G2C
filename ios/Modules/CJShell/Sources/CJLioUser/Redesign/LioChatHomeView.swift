@@ -42,7 +42,16 @@ struct LioChatHomeView: View {
     @State private var pose: LioChatHomePose = .hello
     @State private var hops = 0
     @State private var dismissedBannerKeys: Set<String> = []
+    @State private var dismissedBannerScope = ""
     @State private var welcomeDismissed = false
+
+    private var debugHidesWelcome: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("--lio-hide-welcome")
+        #else
+        false
+        #endif
+    }
 
     private struct TripRead {
         let model: LioTripHomeModel
@@ -55,6 +64,7 @@ struct LioChatHomeView: View {
         let tab: LioTab?
         let active: Bool
         let language: LioLanguage
+        let dismissScope: String
     }
 
     private var routableTools: Set<LioTool> {
@@ -72,13 +82,13 @@ struct LioChatHomeView: View {
                 LioWelcomeEntry.shouldShow(
                     hasRestoredHistory: hasRestoredHistory,
                     hasTrip: $0.hasTrip,
-                    dismissed: welcomeDismissed || LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
+                    dismissed: debugHidesWelcome || welcomeDismissed || LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
                 )
             } ?? false
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 if let banner = context?.banner,
                    banner.situation != .firstUse,
-                   !dismissedBannerKeys.contains(banner.dismissalKey.rawValue),
+                   !(dismissedBannerScope == dismissScope && dismissedBannerKeys.contains(banner.dismissalKey.rawValue)),
                    !LioStageBannerDismissals.isDismissed(banner.dismissalKey, scope: dismissScope) {
                     LioStageBannerView(
                         copy: banner,
@@ -86,6 +96,10 @@ struct LioChatHomeView: View {
                         open: { if banner.actionOpensTrips { openTrip() } },
                         dismiss: {
                             LioStageBannerDismissals.dismiss(banner.dismissalKey, scope: dismissScope)
+                            if dismissedBannerScope != dismissScope {
+                                dismissedBannerScope = dismissScope
+                                dismissedBannerKeys = []
+                            }
                             dismissedBannerKeys.insert(banner.dismissalKey.rawValue)
                         }
                     )
@@ -119,8 +133,18 @@ struct LioChatHomeView: View {
                 .lioHandoffEntrance(.shortcuts)
             }
         }
-        .task(id: Refresh(store: tripStore?.id, tab: router?.tab, active: scenePhase == .active, language: language)) {
+        .onChange(of: dismissScope) { _, newScope in
+            dismissedBannerScope = newScope
+            dismissedBannerKeys = []
+            welcomeDismissed = LioStageBannerDismissals.isWelcomeDismissed(scope: newScope)
+        }
+        .task(id: Refresh(store: tripStore?.id, tab: router?.tab, active: scenePhase == .active,
+                          language: language, dismissScope: dismissScope)) {
             guard scenePhase == .active, router?.tab == .chat || router == nil else { return }
+            if dismissedBannerScope != dismissScope {
+                dismissedBannerScope = dismissScope
+                dismissedBannerKeys = []
+            }
             welcomeDismissed = LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
             let model = LioTripHomeModel(store: tripStore)
             let tools = LioTripHomeTools.fromBuild(messageDirectory: messageDirectory, isCurrent: sessionIsCurrent,

@@ -14,8 +14,8 @@ import XCTest
                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
         defer { app.terminate() }
-        let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
+        let chat = app.tabBars.buttons["Lio"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
         XCTAssertTrue(trips.waitForExistence(timeout: 12))
         trips.tap()
         XCTAssertTrue(trips.isSelected)

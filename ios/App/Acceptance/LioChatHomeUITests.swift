@@ -13,13 +13,13 @@ import XCTest
         XCTAssertTrue(strip.waitForExistence(timeout: 10))
         XCTAssertTrue(strip.label.contains("Shanghai"))
         XCTAssertTrue(strip.label.contains("4 days"))
-        XCTAssertTrue(strip.label.contains("Next:"))
+        XCTAssertTrue(strip.label.contains("Top priority:"))
         XCTAssertGreaterThanOrEqual(strip.frame.height, 44)
         XCTAssertTrue(app.buttons["lio.chat-home.idea.shanghai.bund"].exists)
         XCTAssertFalse(app.buttons["lio.chat-home.idea.beijing.hutong"].exists)
         attach(app, "rc-2-en-light-with-trip")
         strip.tap()
-        XCTAssertTrue(app.tabBars.buttons["Trip"].isSelected)
+        XCTAssertTrue(app.tabBars.buttons["Trips"].isSelected)
         let header = app.descendants(matching: .any)["lio.trip-home.header"].firstMatch
         XCTAssertTrue(header.waitForExistence(timeout: 10))
     }
@@ -27,7 +27,7 @@ import XCTest
     /// #2328: at the largest text size the ideas are full-width lines and the shortcuts sit two to a row.
     func testLargestTextKeepsTheIdeasAndShortcutsReachable() {
         continueAfterFailure = false
-        let app = launch(chinese: true, dark: false, largest: true)
+        let app = launch(chinese: true, dark: false, largest: true, hideWelcome: true)
         let first = app.buttons["lio.chat-home.idea.beijing.hutong"]
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         XCTAssertEqual(first.label, "胡同, 走着逛胡同，半天")
@@ -65,7 +65,7 @@ import XCTest
     private func exerciseWithoutPills(chinese: Bool) throws {
         continueAfterFailure = false
         let language = chinese ? "zh" : "en"
-        let app = launch(chinese: chinese, dark: false)
+        let app = launch(chinese: chinese, dark: false, hideWelcome: true)
         let home = app.descendants(matching: .any)["lio.chat-home"].firstMatch
         XCTAssertTrue(home.waitForExistence(timeout: 10), app.debugDescription)
         let idea = app.buttons["lio.chat-home.idea.beijing.hutong"]
@@ -117,7 +117,17 @@ import XCTest
         attach(legacy, "rc-2-\(size)-off")
         legacy.terminate()
 
-        let app = launch(chinese: chinese, dark: dark)
+        let welcome = launch(chinese: chinese, dark: dark)
+        let welcomeCard = welcome.descendants(matching: .any)["lio.welcome.card"].firstMatch
+        XCTAssertTrue(welcomeCard.waitForExistence(timeout: 10))
+        for id in ["lio.welcome.plan", "lio.welcome.in-china", "lio.welcome.help", "lio.welcome.skip"] {
+            XCTAssertTrue(welcome.buttons[id].exists, id)
+        }
+        XCTAssertFalse(welcome.buttons["lio.example.0"].exists)
+        attach(welcome, "rc-2-\(size)-welcome")
+        welcome.terminate()
+
+        let app = launch(chinese: chinese, dark: dark, hideWelcome: true)
         let idea = app.buttons["lio.chat-home.idea.beijing.hutong"]
         XCTAssertTrue(idea.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["lio.chat-home.now"].exists)
@@ -142,11 +152,11 @@ import XCTest
         let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
         me.tap()
         // Wait, not one read: the tab bar reports the new selection only after the tab switch is committed, which
-        // can lag the tap by a frame or two, so reading `isSelected` straight after the tap can still see Ask Lio.
+        // can lag the tap by a frame or two, so reading `isSelected` straight after the tap can still see Lio.
         let meSelected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "selected == true"), object: me)
         XCTAssertEqual(XCTWaiter.wait(for: [meSelected], timeout: 5), .completed, app.debugDescription)
-        // JT-20261217-001 02 moved the host's menu, with this sample's send count, from Me to Ask Lio's Settings.
-        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
+        // JT-20261217-001 02 moved the host's menu, with this sample's send count, from Me to Lio's Settings.
+        app.tabBars.buttons["Lio"].tap()
         app.buttons["lio.chat.settings"].tap()
         let settingsPage = app.navigationBars[chinese ? "设置" : "Settings"]
         XCTAssertTrue(settingsPage.waitForExistence(timeout: 5), app.debugDescription)
@@ -171,7 +181,7 @@ import XCTest
     }
 
     private func launch(chinese: Bool, dark: Bool, redesign: Bool = true,
-                        currentTrip: Bool = false, largest: Bool = false) -> XCUIApplication {
+                        currentTrip: Bool = false, largest: Bool = false, hideWelcome: Bool = false) -> XCUIApplication {
         let app = XCUIApplication(bundleIdentifier: "space.go2china.chathome.acceptance")
         app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en",
                                "-lio.ui.appearance.v1", dark ? "dark" : "light",
@@ -179,6 +189,7 @@ import XCTest
                                largest ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryL"]
         if redesign { app.launchArguments.append("--lio-chat-home-redesign") }
         if currentTrip { app.launchArguments.append("--lio-chat-home-current-trip") }
+        if hideWelcome { app.launchArguments.append("--lio-hide-welcome") }
         app.launch()
         return app
     }

@@ -196,16 +196,65 @@ struct LioStageBannerTests {
             stage: .arrivalDay, arrivalToolAvailable: false, tripKey: tripA, dismissedKeys: [], manuallyExpanded: true
         ))
 
-        LioArrivalBannerDismissal.dismiss(tripA, defaults: defaults)
-        let dismissed = LioArrivalBannerDismissal.dismissedKeys(defaults: defaults)
+        LioArrivalBannerDismissal.dismiss(tripA, scope: "acct-1", defaults: defaults)
+        let dismissedA = LioArrivalBannerDismissal.dismissedKeys(scope: "acct-1", defaults: defaults)
+        let dismissedB = LioArrivalBannerDismissal.dismissedKeys(scope: "acct-2", defaults: defaults)
         #expect(!LioArrivalBannerDismissal.shouldShow(
-            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripA, dismissedKeys: dismissed, manuallyExpanded: false
+            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripA, dismissedKeys: dismissedA, manuallyExpanded: false
         ))
         #expect(LioArrivalBannerDismissal.canRestore(
-            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripA, dismissedKeys: dismissed, manuallyExpanded: false
+            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripA, dismissedKeys: dismissedA, manuallyExpanded: false
         ))
         #expect(LioArrivalBannerDismissal.shouldShow(
-            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripB, dismissedKeys: dismissed, manuallyExpanded: false
+            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripB, dismissedKeys: dismissedA, manuallyExpanded: false
         ))
+        // Dismissing on account A never hides the same trip key on account B.
+        #expect(LioArrivalBannerDismissal.shouldShow(
+            stage: .arrivalDay, arrivalToolAvailable: true, tripKey: tripA, dismissedKeys: dismissedB, manuallyExpanded: false
+        ))
+    }
+
+    @Test func urgentActiveSuppressesAllOpeningSituations() throws {
+        let arrival = try #require(LioTripDay("2026-03-10"))
+        let noTrip = LioTripChecklist(.init(now: arrival.start(in: zone), timeZone: zone))
+        let profile = LioTripProfile(arrival: arrival, stayDays: 4, cityID: "shanghai", startedAt: arrival.start(in: zone))
+        let times: [Date] = [
+            arrival.adding(days: -3).start(in: zone).addingTimeInterval(10 * 3_600),
+            arrival.start(in: zone).addingTimeInterval(10 * 3_600),
+            arrival.adding(days: 1).start(in: zone).addingTimeInterval(10 * 3_600),
+            arrival.adding(days: 1).start(in: zone).addingTimeInterval(20 * 3_600),
+            arrival.adding(days: 3).start(in: zone).addingTimeInterval(9 * 3_600),
+        ]
+        #expect(LioStageBannerCopy.resolve(
+            hasRestoredHistory: false, checklist: noTrip, city: "China",
+            now: arrival.start(in: zone), timeZone: zone, language: .english, urgentActive: true
+        ) == nil)
+        for now in times {
+            let checklist = LioTripChecklist(.init(now: now, timeZone: zone, profile: profile))
+            #expect(LioStageBannerCopy.resolve(
+                hasRestoredHistory: false, checklist: checklist, city: "Shanghai",
+                now: now, timeZone: zone, language: .english, urgentActive: true
+            ) == nil)
+        }
+    }
+
+    @Test func daytimeBannerTruncatesSecondsFromStopTime() throws {
+        let arrival = try #require(LioTripDay("2026-03-10"))
+        let day2 = arrival.adding(days: 1)
+        let now = day2.start(in: zone).addingTimeInterval(10 * 3_600)
+        let profile = LioTripProfile(arrival: arrival, stayDays: 4, cityID: "shanghai", startedAt: now)
+        let plan = LioPlanSummary(
+            tripID: "t-sec", tripVersion: 1, title: "Shanghai", startDate: arrival.description, undated: false,
+            days: [.init(number: 2, date: day2.description, items: [
+                .init(id: "s1", label: "豫园", startTime: "11:30:00", endTime: nil, fixed: nil)
+            ])]
+        )
+        let checklist = LioTripChecklist(.init(now: now, timeZone: zone, profile: profile, plans: [plan]))
+        let daytime = try #require(LioStageBannerCopy.resolve(
+            hasRestoredHistory: false, checklist: checklist, city: "上海",
+            now: now, timeZone: zone, language: .chinese, urgentActive: false
+        ))
+        #expect(daytime.detail?.contains("11:30") == true)
+        #expect(daytime.detail?.contains("11:30:00") == false)
     }
 }

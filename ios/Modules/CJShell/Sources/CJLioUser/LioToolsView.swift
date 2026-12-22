@@ -25,8 +25,20 @@ struct LioToolsView: View {
     /// Pages open when no router is present (previews).
     @State private var localPath: [LioRoute] = []
     @AppStorage(LioArrivalProgress.storageKey) private var storedArrivalProgress = ""
-    @State private var dismissedArrivalKeys: Set<String> = LioArrivalBannerDismissal.dismissedKeys()
+    @State private var dismissedArrivalScope = ""
+    @State private var dismissedArrivalKeys: Set<String> = []
     @State private var manuallyExpandedArrival = false
+
+    private var arrivalDismissScope: String {
+        LioStageBannerDismissals.scope(for: roadbookDirectory)
+    }
+
+    private var activeDismissedArrivalKeys: Set<String> {
+        let scope = arrivalDismissScope
+        return dismissedArrivalScope == scope
+            ? dismissedArrivalKeys
+            : LioArrivalBannerDismissal.dismissedKeys(scope: scope)
+    }
 
     private var context: LioToolContext {
         var context = LioToolContext(language: language)
@@ -84,11 +96,13 @@ struct LioToolsView: View {
             let arrivalAvailable = visible.contains(.arrival)
             let stage = forcedSuggestionStage(context) ?? phase.stage
             let progress = LioArrivalProgress(stored: storedArrivalProgress)
-            let manual = manuallyExpandedArrival || debugForcesArrivalBanner(context)
+            let scope = arrivalDismissScope
+            let currentDismissed = activeDismissedArrivalKeys
+            let manual = (dismissedArrivalScope == scope && manuallyExpandedArrival) || debugForcesArrivalBanner(context)
             if LioArrivalBannerDismissal.shouldShow(stage: stage,
                                                   arrivalToolAvailable: arrivalAvailable,
                                                   tripKey: tripKey,
-                                                  dismissedKeys: dismissedArrivalKeys,
+                                                  dismissedKeys: currentDismissed,
                                                   manuallyExpanded: manual),
                let route = LioRoute(tool: .arrival) {
                 LioArrivalBannerView(
@@ -97,17 +111,21 @@ struct LioToolsView: View {
                     totalCount: LioArrivalStep.allCases.count,
                     open: { path.wrappedValue.append(route) },
                     dismiss: {
-                        LioArrivalBannerDismissal.dismiss(tripKey)
-                        dismissedArrivalKeys.insert(tripKey)
+                        LioArrivalBannerDismissal.dismiss(tripKey, scope: scope)
+                        var updated = currentDismissed
+                        updated.insert(tripKey)
+                        dismissedArrivalScope = scope
+                        dismissedArrivalKeys = updated
                         manuallyExpandedArrival = false
                     }
                 )
             } else if LioArrivalBannerDismissal.canRestore(stage: stage,
                                                            arrivalToolAvailable: arrivalAvailable,
                                                            tripKey: tripKey,
-                                                           dismissedKeys: dismissedArrivalKeys,
+                                                           dismissedKeys: currentDismissed,
                                                            manuallyExpanded: manual) {
                 Button {
+                    dismissedArrivalScope = scope
                     manuallyExpandedArrival = true
                 } label: {
                     HStack(spacing: LioTheme.Spacing.xs) {
@@ -155,7 +173,7 @@ struct LioToolsView: View {
         let visible = LioToolCatalog.visible(availability)
         let visibleSet = Set(visible)
         let cards = shownCards(availability, visible: visible, context: context)
-        let pageTitle = redesignGroups ? LioToolkitLayout.title(language) : LioToolCatalog.title(language)
+        let pageTitle = LioTabCopy.title(.tools, language: language)
         NavigationStack(path: path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -204,7 +222,14 @@ struct LioToolsView: View {
         }
         .tint(LioTheme.vermilion)
         .onAppear {
-            dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys()
+            let scope = arrivalDismissScope
+            dismissedArrivalScope = scope
+            dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: scope)
+        }
+        .onChange(of: arrivalDismissScope) { _, newScope in
+            dismissedArrivalScope = newScope
+            dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: newScope)
+            manuallyExpandedArrival = false
         }
     }
 

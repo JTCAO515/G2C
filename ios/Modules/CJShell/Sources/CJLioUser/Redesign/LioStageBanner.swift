@@ -43,6 +43,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
         departureHub: String? = nil,
         urgentActive: Bool = false
     ) -> LioStageBannerCopy? {
+        // Dynamic context banners must never interrupt urgent troubleshooting in any phase.
+        guard !urgentActive else { return nil }
         let dayKey = LioTripDay(date: now, timeZone: timeZone).description
         let tripID = checklist.plan?.tripID ?? (checklist.hasTrip ? "local-trip" : "no-trip")
 
@@ -143,8 +145,6 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 )
             }
 
-            // Daytime exploration recommendations must never interrupt urgent troubleshooting.
-            guard !urgentActive else { return nil }
             var format = Date.FormatStyle(date: .omitted, time: .shortened,
                                           locale: Locale(identifier: language == .chinese ? "zh-CN" : "en"))
             format.timeZone = timeZone
@@ -152,7 +152,7 @@ struct LioStageBannerCopy: Equatable, Sendable {
             let title = language.text("Day \(day) · \(time)", "第 \(day) 天 · \(time)")
             let detail: String
             if case .today(_, let stop?, _) = checklist.now {
-                if let stopTime = stop.time, !stopTime.isEmpty {
+                if let stopTime = Self.formattedStopTime(stop.time) {
                     detail = language.text("Next stop: \(stop.name(language)) · \(stopTime)",
                                            "下一站：\(stop.name(language)) · \(stopTime)")
                 } else {
@@ -193,6 +193,19 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 actionOpensTrips: true
             )
         }
+    }
+
+    /// Formats a stop time as `HH:mm`, stripping seconds when present.
+    private static func formattedStopTime(_ raw: String?) -> String? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return nil }
+        if let hhmm = LioReminderPlanner.clock(trimmed) { return hhmm }
+        let parts = trimmed.split(separator: ":", omittingEmptySubsequences: false)
+        if parts.count >= 2, parts.count <= 3,
+           let hour = Int(parts[0]), let minute = Int(parts[1]),
+           (0..<24).contains(hour), (0..<60).contains(minute) {
+            return String(format: "%02d:%02d", hour, minute)
+        }
+        return trimmed
     }
 }
 
@@ -248,6 +261,7 @@ struct LioStageBannerDismissals: Sendable {
 /// Dismissing hides the strip for the current trip only without deleting `LioArrivalProgress`.
 enum LioArrivalBannerDismissal {
     static let storageKey = "lio.toolkit.arrival.dismissed.v1"
+    static let storageKeyPrefix = "lio.toolkit.arrival.dismissed.v1."
     private static let maximumTrips = 30
 
     static func tripKey(tripID: String?, arrival: LioTripDay?) -> String {
@@ -274,18 +288,19 @@ enum LioArrivalBannerDismissal {
         arrivalToolAvailable && stage == .arrivalDay && dismissedKeys.contains(tripKey) && !manuallyExpanded
     }
 
-    static func dismissedKeys(defaults: UserDefaults = .standard) -> Set<String> {
-        Set(defaults.stringArray(forKey: storageKey) ?? [])
+    static func dismissedKeys(scope: String, defaults: UserDefaults = .standard) -> Set<String> {
+        Set(defaults.stringArray(forKey: storageKeyPrefix + scope) ?? [])
     }
 
-    static func dismiss(_ tripKey: String, defaults: UserDefaults = .standard) {
-        var list = defaults.stringArray(forKey: storageKey) ?? []
+    static func dismiss(_ tripKey: String, scope: String, defaults: UserDefaults = .standard) {
+        let key = storageKeyPrefix + scope
+        var list = defaults.stringArray(forKey: key) ?? []
         if !list.contains(tripKey) {
             list.append(tripKey)
             if list.count > maximumTrips {
                 list.removeFirst(list.count - maximumTrips)
             }
-            defaults.set(list, forKey: storageKey)
+            defaults.set(list, forKey: key)
         }
     }
 }

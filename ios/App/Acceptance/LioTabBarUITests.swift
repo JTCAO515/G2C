@@ -1,11 +1,11 @@
 import XCTest
 
 @MainActor final class LioTabBarUITests: XCTestCase {
-    /// The floating bar (2026-12-07): Trip, Tools and Me in the pill, then Ask Lio in its own circle.
+    /// The floating bar (Wave 1): Trips, Toolkit and Me in the pill, then Lio in its companion pill.
     func testFourTabsAppearInOrderAndToolsStaysSelectedOnReturn() throws {
         continueAfterFailure = false
-        for (language, labels) in [("en", ["Trip", "Tools", "Me", "Ask Lio"]),
-                                  ("zh-Hans", ["行程", "工具", "我的", "问 Lio"])] {
+        for (language, labels) in [("en", ["Trips", "Toolkit", "Me", "Lio"]),
+                                  ("zh-Hans", ["行程", "工具箱", "我的", "Lio"])] {
             let app = XCUIApplication(bundleIdentifier: "space.go2china.tab.acceptance")
             app.launchArguments = ["--lio-preview", "--lio-tab-order-acceptance", "-cj.ui.language.v1", language]
             app.launch()
@@ -60,8 +60,8 @@ import XCTest
             if history { app.launchArguments += ["--lio-tab-history-acceptance", "--lio-archive-acceptance"] }
             app.launch()
             defer { app.terminate() }
-            let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
-            let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
+            let chat = app.tabBars.buttons["Lio"]
+            let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
             XCTAssertTrue(chat.waitForExistence(timeout: 12))
             XCTAssertTrue(chat.isSelected)
             XCTAssertTrue(trips.isEnabled)
@@ -139,10 +139,10 @@ import XCTest
                 app.launch()
                 defer { app.terminate() }
 
-                let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
-                let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
+                let chat = app.tabBars.buttons["Lio"]
+                let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
                 XCTAssertTrue(chat.waitForExistence(timeout: 10))
-                let landsOnTrip = redesign && phase == "china"
+                let landsOnTrip = false
                 XCTAssertEqual(trips.isSelected, landsOnTrip)
                 XCTAssertEqual(chat.isSelected, !landsOnTrip)
                 capture(app, name: "\(language)-\(phase)-cold-\(redesign)")
