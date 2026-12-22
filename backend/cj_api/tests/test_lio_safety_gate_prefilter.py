@@ -9,9 +9,28 @@ from cj_message import lio_safety
 _SENTINEL_EMPTY = ()
 
 
+def _has_inline_flags(items):
+    """Return True if any SUBPATTERN node in the parsed AST sets or clears flags."""
+    for op, av in items:
+        if op is rp.SUBPATTERN:
+            _, add_flags, del_flags, sub = av
+            if add_flags or del_flags or _has_inline_flags(sub):
+                return True
+        elif op is rp.BRANCH:
+            if any(_has_inline_flags(branch) for branch in av[1]):
+                return True
+        elif op in (rp.MAX_REPEAT, rp.MIN_REPEAT, rp.POSSESSIVE_REPEAT):
+            if _has_inline_flags(av[2]):
+                return True
+        elif op in (rp.ASSERT, rp.ASSERT_NOT):
+            if _has_inline_flags(av[1]):
+                return True
+    return False
+
+
 def _ast_covers(items, lit_set):
     """Sound over-approximation check: returns True only if every match of `items`
-    MUST contain at least one literal from `lit_set` on casefolded text with U+0131 -> 'i'.
+    MUST contain at least one literal from `lit_set` on text folded by lio_safety._fold().
     """
     max_len = max((len(lit) for lit in lit_set), default=0)
 
@@ -20,7 +39,7 @@ def _ast_covers(items, lit_set):
 
     def step(op, av, tails):
         if op is rp.LITERAL:
-            ch = chr(av).casefold().replace('\u0131', 'i')
+            ch = lio_safety._fold(chr(av))
             out = set()
             for tail in tails:
                 nxt = tail + ch
@@ -31,7 +50,7 @@ def _ast_covers(items, lit_set):
             if av and av[0][0] is not rp.NEGATE and all(iop is rp.LITERAL for iop, _ in av):
                 out = set()
                 for _, iav in av:
-                    ch = chr(iav).casefold().replace('\u0131', 'i')
+                    ch = lio_safety._fold(chr(iav))
                     for tail in tails:
                         nxt = tail + ch
                         if not has_lit(nxt):
@@ -171,12 +190,17 @@ class PrefilterSoundness(unittest.TestCase):
             self.assertIn(id(req), lio_safety._QUESTION_LITS, f'REQUIREMENTS[{idx}] missing _QUESTION_LITS')
 
     def test_every_literal_tuple_is_ast_necessary_across_all_branches(self):
-        for name, pattern, lits in _all_entries():
+        entries = _all_entries()
+        self.assertEqual(len(entries), 64)
+        for name, pattern, lits in entries:
             with self.subTest(name=name):
+                self.assertEqual(pattern.flags, re.I | re.UNICODE, f'{name} unexpected flags {pattern.flags!r}')
+                parsed = rp.parse(pattern.pattern)
+                self.assertFalse(_has_inline_flags(parsed), f'{name} contains inline flags')
                 self.assertTrue(lits, f'{name} has empty literal tuple')
                 for lit in lits:
                     self.assertEqual(lit, lio_safety._fold(lit), f'{name} literal {lit!r} not folded')
-                self.assertTrue(_ast_covers(rp.parse(pattern.pattern), lits),
+                self.assertTrue(_ast_covers(parsed, lits),
                                 f'{name} literals do not soundly cover every regex branch')
 
     def test_unicode_casefold_covers_re_ignorecase_for_all_literal_chars(self):
@@ -186,8 +210,8 @@ class PrefilterSoundness(unittest.TestCase):
         for ch in chars:
             with self.subTest(char=ch):
                 for matched in set(re.compile(re.escape(ch), re.I).findall(all_unicode)):
-                    self.assertIn(ch, matched.casefold().replace('\u0131', 'i'),
-                                  f'U+{ord(matched):04X} matches {ch!r} under re.I')
+                    self.assertEqual(ch, lio_safety._fold(matched),
+                                     f'U+{ord(matched):04X} matches {ch!r} under re.I')
 
     def test_substitution_targets_cannot_introduce_guarded_literals(self):
         # _BREATH_LITS is checked before _BREATH_IDIOM.sub(' ', ...).replace('会不会是', '是不是').
@@ -198,6 +222,89 @@ class PrefilterSoundness(unittest.TestCase):
         for name in ('_ALARM_LITS', '_FIRE_NOW_LITS'):
             for lit in getattr(g, name):
                 self.assertNotIn(' ', lit, f'{name} contains space in {lit!r}')
+        # _STRONG_LITS, _STRONG_POLICE_LITS, _MORE_LITS and _MORE_POLICE_LITS are checked on `low`
+        # before _THING_FELL.sub(' ', ...), _SHOOTING.sub(' ', ...) and _THING_GONE.sub(' ', ...).
+        # Space-containing literals are single-space ASCII word phrases (e.g. 'passed out', 'on fire'):
+        # after _MIXED inserts spaces at Latin/CJK boundaries, replacing a CJK match yields >= 3 spaces,
+        # and the ASCII patterns (_SHOOTING, English _THING_FELL) are \b-bounded so replacing them with ' '
+        # cannot join two letters across a single space.
+        for name in ('_STRONG_LITS', '_STRONG_POLICE_LITS', '_MORE_LITS', '_MORE_POLICE_LITS'):
+            for lit in getattr(g, name):
+                if ' ' in lit:
+                    self.assertRegex(lit, r'^[a-z]+(?: [a-z]+)+$',
+                                     f'{name} space-containing literal {lit!r} must be single-space ASCII words')
+        # Verify every top-level branch of _SHOOTING, _THING_FELL and _THING_GONE is either \b-bounded
+        # or starts and ends strictly with CJK characters separated from [a-z] by _MIXED.
+        def _is_cjk(cp):
+            return 0x3040 <= cp <= 0x30FF or 0x3400 <= cp <= 0x9FFF or 0xAC00 <= cp <= 0xD7AF
+
+        def _node_all_cjk(node):
+            op, av = node
+            if op is rp.LITERAL:
+                return _is_cjk(av)
+            if op is rp.IN and av and av[0][0] is not rp.NEGATE:
+                return all(iop is rp.LITERAL and _is_cjk(iav) for iop, iav in av)
+            if op is rp.SUBPATTERN:
+                return bool(av[3]) and all(_node_all_cjk(child) for child in av[3])
+            if op is rp.BRANCH:
+                return all(bool(b) and all(_node_all_cjk(child) for child in b) for b in av[1])
+            return False
+
+        def _cjk_end(seq):
+            idx = len(seq) - 1
+            while idx >= 0:
+                op, av = seq[idx]
+                if op in (rp.MAX_REPEAT, rp.MIN_REPEAT, rp.POSSESSIVE_REPEAT) and av[0] == 0:
+                    if not (av[2] and all(_node_all_cjk(child) for child in av[2])):
+                        return False
+                    idx -= 1
+                    continue
+                return _node_all_cjk((op, av))
+            return False
+
+        def _cjk_start(seq):
+            for op, av in seq:
+                if op is rp.SUBPATTERN and av[3]:
+                    if not _cjk_start(av[3]):
+                        return False
+                    return True
+                return _node_all_cjk((op, av))
+            return False
+
+        def _top_branches(pattern):
+            parsed = list(rp.parse(pattern.pattern))
+            if len(parsed) == 1 and parsed[0][0] is rp.BRANCH:
+                return [list(b) for b in parsed[0][1][1]]
+            return [parsed]
+
+        for name, sub_pat in (('_SHOOTING', g._SHOOTING), ('_THING_FELL', g._THING_FELL), ('_THING_GONE', g._THING_GONE)):
+            for branch in _top_branches(sub_pat):
+                word_bounded = (branch[0] == (rp.AT, rp.AT_BOUNDARY) and branch[-1] == (rp.AT, rp.AT_BOUNDARY))
+                cjk_bounded = _cjk_start(branch) and _cjk_end(branch)
+                self.assertTrue(word_bounded or cjk_bounded, f'{name} branch lacks safe boundary: {branch!r}')
+
+        for name, sub_pat, lits in (
+            ('_THING_FELL', g._THING_FELL, g._STRONG_LITS),
+            ('_SHOOTING', g._SHOOTING, g._STRONG_POLICE_LITS),
+            ('_THING_GONE', g._THING_GONE, g._MORE_LITS + g._MORE_POLICE_LITS),
+        ):
+            checked = 0
+            for lit in lits:
+                if ' ' not in lit:
+                    continue
+                left, right = lit.split(' ', 1)
+                for sample_match in ('手机掉进了', '手机掉了', 'shooting', 'phone fell into'):
+                    if not sub_pat.fullmatch(sample_match):
+                        continue
+                    for lsep, rsep in (('', ''), (' ', ''), ('', ' '), (' ', ' ')):
+                        mixed = g._MIXED.sub(' ', left + lsep + sample_match + rsep + right)
+                        replaced = sub_pat.sub(' ', mixed)
+                        if replaced == mixed:
+                            continue
+                        checked += 1
+                        self.assertNotIn(lit, lio_safety._fold(replaced),
+                                         f'{name} bridged {lit!r} via {sample_match!r} ({lsep!r},{rsep!r})')
+            self.assertGreater(checked, 0, f'{name} exercised no actual substitution')
 
     def test_unnormalized_matched_handles_case_and_turkish_dotless_i(self):
         cases = (
@@ -337,11 +444,54 @@ class PrefilterSoundness(unittest.TestCase):
                 self.assertTrue(g._crisis_more(text.casefold()))
                 self.assertTrue(g._has_any(lio_safety._fold(text), g._CRISIS_MORE_LITS))
 
-    def test_turkish_dotless_i_in_gate_recognise(self):
+    def test_turkish_dotted_and_dotless_i_regression(self):
+        # P1-1 regression: U+0130 ('İ') expands to 'i\u0307' under str.casefold(), which previously
+        # caused lio_safety.matched() / supplement() to drop matches on unnormalized input.
+        safety_cases = (
+            ('HİT BY A CAR', ('emergency',)),
+            ('CAR ACCİDENT', ('emergency',)),
+            ('HİT BY A BİKE', ('emergency',)),
+            ('FİRST AİD', ('emergency',)),
+            ('CHEST PAİN', ('emergency',)),
+            ('NOT BREATHİNG', ('emergency',)),
+            ('BLEEDİNG A LOT', ('emergency',)),
+            ('POİSONİNG', ('emergency',)),
+            ('UNRESPONSİVE', ('emergency',)),
+            ('FAİNTED', ('emergency',)),
+            ('SEİZURE', ('emergency',)),
+            ('CHOKİNG', ('emergency',)),
+            ('HOSPİTAL', ('medical',)),
+            ('CLİNİC', ('medical',)),
+            ('I AM SİCK', ('medical',)),
+            ('I AM İLL', ('medical',)),
+            ('VOMİTİNG', ('medical',)),
+            ('DİARRHEA', ('medical',)),
+            ('İNJURED', ('medical',)),
+            ('I AM VEGETARİAN', ('dietary',)),
+        )
+        for text, expected in safety_cases:
+            with self.subTest(safety=text):
+                self.assertEqual(lio_safety.matched(text), expected)
+                self.assertEqual(lio_safety.matched(text), _raw_matched(text))
+                self.assertTrue(lio_safety.supplement(text, 'ok', 'en'))
+                self.assertTrue(lio_safety.supplement(text, '好的', 'zh'))
+
+        # Gate recognise() normalises via str.casefold() first (same as baseline).
         self.assertIn('fire', g.recognise('my room ıs on fıre'))
         self.assertIn('overstay', g.recognise('my vısa expıred yesterday'))
         self.assertIn('crisis', g.recognise('i want to dıe'))
         self.assertIn('lost_documents', g.recognise('i lost my passport'))
+        self.assertEqual(g.recognise('HİT BY A CAR'), ())
+        self.assertEqual(g.recognise('MY ROOM İS ON FİRE'), ())
+
+        # Direct helper calls with low=None retain casefold() + U+0130/U+0131 consistency.
+        self.assertEqual(g._acute('HELP'), (True, False, False))
+        self.assertEqual(g._acute('MY ROOM İS ON FİRE'), (False, False, True))
+        self.assertEqual(g._acute('我好害怕 MY ROOM İS ON FİRE'), (False, False, True))
+        self.assertTrue(g._fire_more('MY KITCHEN IS ON FIRE'))
+        self.assertTrue(g._fire_more('MY KİTCHEN İS ON FİRE'))
+        self.assertTrue(g._crisis_more('I bought sleeping PILLS and I want to take them all'))
+        self.assertEqual(g._without_smoking_alarms('I smoked and the ALARM went off'), ' ')
 
 
 if __name__ == '__main__':

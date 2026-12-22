@@ -89,7 +89,7 @@ def _has_any(low, lits):
 
 
 # Over-approximation pre-filters: each _*_LITS tuple must cover all top-level branches of its pattern
-# on casefolded text with U+0131 ('ı') mapped to 'i' (proven by re._parser AST check in tests).
+# on text folded by lio_safety._fold() (casefold with U+0130/U+0131 mapped to 'i'; proven by re._parser AST check).
 
 
 # --- corrections to the old recognisers (new chain only) ---
@@ -481,7 +481,7 @@ _CRISIS_MORE_LITS = (
 
 
 def _crisis_more(plain, low=None):
-    if not _has_any(plain.replace('\u0131', 'i') if low is None else low, _CRISIS_MORE_LITS):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _CRISIS_MORE_LITS):
         return False
     return any(found.search(plain) and (unless is None or not unless.search(plain)) for found, unless in _CRISIS_MORE)
 
@@ -655,7 +655,7 @@ _SENTENCE = re.compile(r'[^。？！?!.\n]+')
 
 
 def _without_smoking_alarms(plain, low=None):
-    if not _has_any(plain.replace('\u0131', 'i') if low is None else low, _ALARM_LITS):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _ALARM_LITS):
         return plain
     if _REAL_FIRE.search(plain):  # a sign of fire anywhere in the message: nothing is excused
         return plain
@@ -947,19 +947,20 @@ _FIRE_MORE_LITS = (
 
 
 def _fire_more(plain, low=None):
-    if not _has_any(plain.replace('\u0131', 'i') if low is None else low, _FIRE_MORE_LITS):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _FIRE_MORE_LITS):
         return False
     return bool(_FIRE_MORE.search(plain)) and not _NO_FIRE_MORE.search(plain)
 
 
 def _acute(plain, low=None):
     """(emergency, police, fire) for the #3079 patterns."""
-    if low is None:
-        low = plain.replace('\u0131', 'i')
+    fold = lio_safety._fold if low is None else None
+    if fold is not None:
+        low = fold(plain)
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
     if '害怕' in low:
         plain = _AFRAID_NOW.sub(' ', plain)
-        low = plain.replace('\u0131', 'i')
+        low = fold(plain) if fold is not None else plain.replace('\u0131', 'i')
     told_value = None
 
     def is_told():
@@ -970,16 +971,18 @@ def _acute(plain, low=None):
                                or bool(_STILL.search(plain) or _NOW_AGAIN.search(plain)) and not _STILL_NOT.search(plain)))
         return told_value
 
-    police_text = plain
-    filmed_checked = False
+    police_src = plain
+    police_low = low
+    police_text = None
 
     def get_police_text():
-        nonlocal police_text, filmed_checked
-        if not filmed_checked:
-            filmed_checked = True
+        nonlocal police_text
+        if police_text is None:
             # A photo shoot is no gunfire ("photo shooting in the park").
-            if 'shooting' in low and _has_any(low, _FILMING_LITS) and _FILMING.search(plain):
-                police_text = _SHOOTING.sub(' ', plain)
+            if 'shooting' in police_low and _has_any(police_low, _FILMING_LITS) and _FILMING.search(police_src):
+                police_text = _SHOOTING.sub(' ', police_src)
+            else:
+                police_text = police_src
         return police_text
 
     strong = bool(_has_any(low, _STRONG_LITS) and is_told()
@@ -989,9 +992,7 @@ def _acute(plain, low=None):
                          and _real(_STRONG_POLICE, get_police_text(), _PREVENTION))
     if _has_any(low, _BITE_LITS) and _has_any(low, _BUGS_LITS) and _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
-        low = plain.replace('\u0131', 'i')
-        police_text = plain
-        filmed_checked = False
+        low = fold(plain) if fold is not None else plain.replace('\u0131', 'i')
     alone_value = None
 
     def is_alone():

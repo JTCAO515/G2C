@@ -206,8 +206,8 @@ REQUIREMENTS = (
 # Over-approximation pre-filters for REQUIREMENTS[i].question (every tuple must cover all top-level branches
 # after _fold(); verified by re._parser AST prover in test_lio_safety_gate_prefilter.py).
 def _fold(text):
-    # U+0131 ('ı') is the only code point matched by ASCII re.I whose casefold() lacks 'i'.
-    return text.casefold().replace('\u0131', 'i')
+    # U+0130 ('İ', whose casefold() expands to 'i\u0307') and U+0131 ('ı') both match ASCII 'i' under re.I.
+    return text.replace('\u0130', 'i').casefold().replace('\u0131', 'i')
 
 
 _QUESTION_LITS = {
