@@ -72,6 +72,26 @@ class PairedRoutingEval(unittest.TestCase):
         )
         self.assertEqual(summary['unstable_cases'], 1)
         self.assertEqual(summary['classify_run_correct'], [195, 194, 195])
+        miss = next(item for item in summary['misses'] if item['text'] == target)
+        self.assertEqual(miss['classify'], ['payment', 'general', 'payment'])
+        self.assertEqual(miss['route_source'], 'classify')
+        self.assertIsNone(miss['fallback_reason'])
+
+        fb_replay = {target: [{'intent': 'payment', 'confidence': 0.9}, 'not_a_valid_intent', {'intent': 'payment', 'confidence': 0.9}]}
+        fb_summary = paired.evaluate_paired(
+            self.pairs, paired=True, memory_intent=memory_intent, replay=fb_replay, runs=3, classify_ambiguous=True
+        )
+        fb_miss = next(item for item in fb_summary['misses'] if item['text'] == target)
+        self.assertEqual(fb_miss['classify'], ['payment', 'general', 'payment'])
+        self.assertEqual(fb_miss['route_source'], 'classify')
+        self.assertEqual(fb_miss['fallback_reason'], 'invalid_intent')
+
+    def test_load_replay_rejects_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'dup.json'
+            path.write_text('{"responses":{"a":["food"],"a":["general"]}}', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                paired.load_replay(path)
 
     def test_cli_json_and_text_output(self):
         buf = StringIO()

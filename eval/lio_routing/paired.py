@@ -46,7 +46,12 @@ def _route_once(text, *, classify=None, memory_intent=None, classify_ambiguous=F
 
 def load_replay(path):
     """Load a deterministic replay mapping `{text: [raw_output, ...]}` from JSON."""
-    payload = json.loads(Path(path).read_text())
+    from cj_strict_json import reject_duplicates
+
+    payload = json.loads(
+        Path(path).read_text(encoding='utf-8'),
+        object_pairs_hook=reject_duplicates(ValueError, 'duplicate replay key'),
+    )
     if not isinstance(payload, dict):
         raise ValueError('replay payload must be a JSON object')
     responses = payload.get('responses', payload)
@@ -242,14 +247,15 @@ def evaluate_paired(
                 'text': case['text'],
             })
         if any(k != case['intent'] for k in keys):
+            miss_rt = next(rt for rt in case_routes if rt.intent.key != case['intent'])
             misses.append({
                 'intent': case['intent'],
                 'side': case['side'],
                 'near': case.get('near'),
                 'baseline': base_got[idx],
-                'classify': first_rt.intent.key,
-                'route_source': first_rt.route_source,
-                'fallback_reason': first_rt.classify_fallback,
+                'classify': keys if len(set(keys)) > 1 else first_rt.intent.key,
+                'route_source': miss_rt.route_source,
+                'fallback_reason': miss_rt.classify_fallback,
                 'text': case['text'],
             })
 

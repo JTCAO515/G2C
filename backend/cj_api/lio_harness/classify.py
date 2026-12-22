@@ -11,6 +11,8 @@ import json
 import math
 from typing import Protocol
 
+from cj_strict_json import reject_duplicates
+
 from .data import ModelRequest, TurnRequest, TurnState
 from .intents import (
     BUDGET_TIERS,
@@ -39,6 +41,7 @@ FALLBACK_REASONS: tuple[str, ...] = (
 _FALLBACK_SET = frozenset(FALLBACK_REASONS)
 _ALLOWED_PAYLOAD_KEYS = frozenset({'intent', 'confidence', 'is_plain_fact_consult'})
 _SOURCES = frozenset({'classify', 'none'})
+_REJECT_DUPLICATES = reject_duplicates(ValueError, 'duplicate key')
 
 # Terse closed-enum prompt for future lightweight host adapters (`ModelRequest.purpose='route'`).
 CLASSIFY_SYSTEM_PROMPT = (
@@ -63,6 +66,34 @@ class ClassifyResult:
     thinking_level: str = GENERAL.effort
     budget_tier: str = BUDGET_TIERS[GENERAL.effort]
     source: str = 'classify'
+
+    def __post_init__(self):
+        if type(self.intent) is not str or self.intent not in ALLOWED_INTENT_SET:
+            raise ValueError('intent must be an allowed classifiable intent')
+        ok_conf, confidence = _parse_confidence(self.confidence)
+        if not ok_conf:
+            raise ValueError('confidence must be None or a finite number in [0, 1]')
+        object.__setattr__(self, 'confidence', confidence)
+        if self.fallback_reason is not None and (
+            type(self.fallback_reason) is not str or self.fallback_reason not in _FALLBACK_SET
+        ):
+            raise ValueError('invalid fallback_reason')
+        if self.is_plain_fact_consult is not None and type(self.is_plain_fact_consult) is not bool:
+            raise ValueError('is_plain_fact_consult must be bool or None')
+        if type(self.thinking_level) is not str or self.thinking_level not in BUDGET_TIERS:
+            raise ValueError('invalid thinking_level')
+        if type(self.budget_tier) is not str or self.budget_tier != BUDGET_TIERS[self.thinking_level]:
+            raise ValueError('budget_tier does not match thinking_level')
+        if type(self.source) is not str or self.source not in _SOURCES:
+            raise ValueError('invalid classify source')
+        if self.fallback_reason is not None and (
+            self.intent != DEFAULT_INTENT or self.is_plain_fact_consult is not None
+        ):
+            raise ValueError('fallback results must use default intent without is_plain_fact_consult')
+        if self.source == 'none' and self.fallback_reason != 'unconfigured':
+            raise ValueError("source 'none' requires fallback_reason='unconfigured'")
+        if self.fallback_reason == 'unconfigured' and self.source != 'none':
+            raise ValueError("fallback_reason 'unconfigured' requires source='none'")
 
     @property
     def accepted(self) -> bool:
@@ -120,10 +151,13 @@ def build_classify_request(request: TurnRequest, state: TurnState | None = None)
 def _check_min_confidence(min_confidence: float) -> float:
     if isinstance(min_confidence, bool) or not isinstance(min_confidence, (int, float)):
         raise ValueError('min_confidence must be a finite number in [0, 1]')
-    value = float(min_confidence)
+    try:
+        value = float(min_confidence)
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise ValueError('min_confidence must be a finite number in [0, 1]') from exc
     if not math.isfinite(value) or not 0.0 <= value <= 1.0:
         raise ValueError('min_confidence must be a finite number in [0, 1]')
-    return value
+    return 0.0 if value == 0.0 else value
 
 
 def _accepted(
@@ -152,7 +186,9 @@ def _fallback(
     source: str = 'classify',
 ) -> ClassifyResult:
     safe_reason = reason if reason in _FALLBACK_SET else 'error'
-    safe_source = source if source in _SOURCES else 'classify'
+    safe_source = 'none' if safe_reason == 'unconfigured' else (
+        source if (source in _SOURCES and source != 'none') else 'classify'
+    )
     spec = thinking_spec(DEFAULT_INTENT)
     return ClassifyResult(
         intent=DEFAULT_INTENT,
@@ -165,15 +201,6 @@ def _fallback(
     )
 
 
-def _reject_duplicate_keys(pairs):
-    out = {}
-    for key, value in pairs:
-        if key in out:
-            raise ValueError('duplicate key')
-        out[key] = value
-    return out
-
-
 def _reject_non_finite(token):
     raise ValueError('non-finite constant')
 
@@ -181,7 +208,7 @@ def _reject_non_finite(token):
 def _parse_json_object(text: str):
     return json.loads(
         text,
-        object_pairs_hook=_reject_duplicate_keys,
+        object_pairs_hook=_REJECT_DUPLICATES,
         parse_constant=_reject_non_finite,
     )
 
@@ -191,10 +218,13 @@ def _parse_confidence(value) -> tuple[bool, float | None]:
         return True, None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False, None
-    number = float(value)
+    try:
+        number = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False, None
     if not math.isfinite(number) or not 0.0 <= number <= 1.0:
         return False, None
-    return True, number
+    return True, (0.0 if number == 0.0 else number)
 
 
 def _parse_bool_or_none(value) -> tuple[bool, bool | None]:
@@ -250,6 +280,8 @@ def parse_classify_output(raw, *, min_confidence: float = DEFAULT_MIN_CONFIDENCE
     """Strictly parse and validate a raw classifier output; never raises on bad output."""
     threshold = _check_min_confidence(min_confidence)
     if isinstance(raw, ClassifyResult):
+        if raw.source == 'none' or raw.fallback_reason == 'unconfigured':
+            return _fallback('invalid_output', source='classify')
         source = raw.source if raw.source in _SOURCES else 'classify'
         if raw.fallback_reason is not None:
             ok_conf, confidence = _parse_confidence(raw.confidence)
@@ -312,7 +344,10 @@ def classify_intent(
         return _fallback('timeout', source='classify')
     except Exception:
         return _fallback('error', source='classify')
-    return parse_classify_output(raw, min_confidence=threshold)
+    try:
+        return parse_classify_output(raw, min_confidence=threshold)
+    except Exception:
+        return _fallback('error', source='classify')
 
 
 def may_consult_in_planning(

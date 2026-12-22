@@ -1,6 +1,8 @@
 """Unit tests for the closed-enum classifier contract, thinking levels, and router integration (#2688)."""
+from collections.abc import Mapping
 from datetime import date
 import json
+import math
 from pathlib import Path
 import sys
 import unittest
@@ -24,6 +26,34 @@ from cj_api.lio_harness.classify import (  # noqa: E402
 
 def _req(text='故宫值得去吗', *, locale='zh', entry=None):
     return TurnRequest('run-secret-1', 'acct-secret-1', 'msg-secret-1', text, locale, date(2026, 12, 22), entry=entry)
+
+
+def _raw_result(**overrides):
+    obj = object.__new__(ClassifyResult)
+    defaults = {
+        'intent': 'general',
+        'confidence': None,
+        'fallback_reason': None,
+        'is_plain_fact_consult': None,
+        'thinking_level': intents.GENERAL.effort,
+        'budget_tier': intents.BUDGET_TIERS[intents.GENERAL.effort],
+        'source': 'classify',
+    }
+    defaults.update(overrides)
+    for key, value in defaults.items():
+        object.__setattr__(obj, key, value)
+    return obj
+
+
+class _BadMap(Mapping):
+    def __getitem__(self, key):
+        raise RuntimeError('secret-123')
+
+    def __iter__(self):
+        return iter(('intent',))
+
+    def __len__(self):
+        return 1
 
 
 class IntentSingleSourceOfTruth(unittest.TestCase):
@@ -60,6 +90,8 @@ class ClassifyContract(unittest.TestCase):
         self.assertFalse(schema['additionalProperties'])
         self.assertEqual(schema['properties']['intent']['enum'], list(ALLOWED_INTENTS))
         self.assertIn('is_plain_fact_consult', schema['properties'])
+        for key in ALLOWED_INTENTS:
+            self.assertIn(key, classify.CLASSIFY_SYSTEM_PROMPT)
         req = build_classify_request(_req('上海の天気はどうですか？', locale='ja'), TurnState())
         self.assertEqual(req.purpose, 'route')
         self.assertFalse(req.allow_tools)
@@ -110,13 +142,22 @@ class ClassifyContract(unittest.TestCase):
             {'intent': 'food', 'confidence': True},
             {'intent': 'food', 'confidence': float('nan')},
             {'intent': 'food', 'confidence': float('inf')},
+            {'intent': 'food', 'confidence': float('-inf')},
+            {'intent': 'food', 'confidence': 10**400},
             {'intent': 'food', 'is_plain_fact_consult': 'true'},
             {'intent': 'food', 'is_plain_fact_consult': 1},
             '{"intent":"food","intent":"payment"}',
+            r'{"intent":"food","\u0069ntent":"payment"}',
             '{"intent":"food","confidence":NaN}',
+            '{"intent":"food","confidence":Infinity}',
+            '{"intent":"food","confidence":-Infinity}',
+            '{"intent":"food","confidence":' + '9' * 400 + '}',
+            '{"intent":"food","confidence":1' + '0' * 4299 + '}',
             '{not valid json',
-            ClassifyResult(intent='decline', fallback_reason=None),
-            ClassifyResult(intent='food', confidence=float('nan')),
+            _raw_result(intent='decline', fallback_reason=None),
+            _raw_result(intent='food', confidence=float('nan')),
+            _raw_result(intent='food', confidence=0.8, source='none'),
+            ClassifyResult(intent='general', fallback_reason='unconfigured', source='none'),
         )
         for raw in bad_payloads:
             with self.subTest(raw=raw):
@@ -126,6 +167,66 @@ class ClassifyContract(unittest.TestCase):
                 self.assertIsNotNone(res.fallback_reason)
                 trace_json = json.dumps(res.as_trace(), ensure_ascii=False)
                 self.assertNotIn('leak-secret', trace_json)
+
+        neg_zero = parse_classify_output('{"intent":"food","confidence":-0.0}')
+        self.assertTrue(neg_zero.accepted)
+        self.assertEqual(neg_zero.confidence, 0.0)
+        self.assertEqual(math.copysign(1.0, neg_zero.confidence), 1.0)
+
+        for huge in (
+            10**400,
+            float('inf'),
+            float('-inf'),
+        ):
+            with self.subTest(min_confidence=huge):
+                with self.assertRaises(ValueError):
+                    parse_classify_output('food', min_confidence=huge)
+                with self.assertRaises(ValueError):
+                    classify_intent(_req(), TurnState(), None, min_confidence=huge)
+                with self.assertRaises(ValueError):
+                    may_consult_in_planning(ClassifyResult(intent='food', confidence=0.8), min_confidence=huge)
+
+        for huge_json in (
+            '{"intent":"food","confidence":' + '9' * 400 + '}',
+            '{"intent":"food","confidence":1' + '0' * 4299 + '}',
+        ):
+            with self.subTest(huge_json_len=len(huge_json)):
+                res = classify_intent(_req(), TurnState(), lambda rq, st, payload=huge_json: payload)
+                self.assertEqual((res.intent, res.fallback_reason, res.source), ('general', 'invalid_output', 'classify'))
+                route = router.route_intent(_req('故宫值得去吗'), TurnState(), Gate(),
+                                            classify=lambda rq, st, payload=huge_json: payload)
+                self.assertEqual((route.intent.key, route.by, route.route_source, route.classify_fallback),
+                                 ('general', 'default', 'classify', 'invalid_output'))
+
+    def test_classify_result_validates_on_construction(self):
+        for kwargs in (
+            {'intent': 'decline'},
+            {'intent': 'made_up'},
+            {'intent': 'food', 'confidence': float('nan')},
+            {'intent': 'food', 'confidence': 10**400},
+            {'intent': 'food', 'confidence': True},
+            {'intent': 'food', 'confidence': 1.2},
+            {'intent': 'food', 'is_plain_fact_consult': 1},
+            {'intent': 'food', 'source': 'other'},
+            {'intent': 'food', 'source': 'none'},
+            {'intent': 'general', 'fallback_reason': 'error', 'source': 'none'},
+            {'intent': 'general', 'fallback_reason': 'unconfigured', 'source': 'classify'},
+            {'intent': 'general', 'fallback_reason': 'bogus'},
+            {'intent': 'food', 'fallback_reason': 'error'},
+            {'intent': 'general', 'fallback_reason': 'error', 'is_plain_fact_consult': True},
+            {'intent': 'food', 'thinking_level': 'unknown'},
+            {'intent': 'food', 'thinking_level': 'low', 'budget_tier': 'deep'},
+        ):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    ClassifyResult(**kwargs)
+        valid = ClassifyResult(intent='food', confidence=-0.0)
+        self.assertEqual(valid.confidence, 0.0)
+        self.assertEqual(math.copysign(1.0, valid.confidence), 1.0)
+        self.assertEqual(
+            ClassifyResult(intent='general', fallback_reason='unconfigured', source='none').source,
+            'none',
+        )
 
     def test_low_confidence_threshold_fails_closed(self):
         res = parse_classify_output({'intent': 'food', 'confidence': 0.4, 'is_plain_fact_consult': True}, min_confidence=0.6)
@@ -150,11 +251,14 @@ class ClassifyContract(unittest.TestCase):
         def boom_err(request, state):
             raise RuntimeError(f'boom on {request.text} {request.message_id}')
 
-        for fn, expected in ((boom_timeout, 'timeout'), (boom_err, 'error')):
+        def bad_map_port(request, state):
+            return _BadMap()
+
+        for fn, expected in ((boom_timeout, 'timeout'), (boom_err, 'error'), (bad_map_port, 'error')):
             res = classify_intent(req, st, fn)
             self.assertEqual((res.intent, res.fallback_reason, res.source), ('general', expected, 'classify'))
             blob = json.dumps(res.as_trace(), ensure_ascii=False)
-            for secret in ('13800138000', 'acct-secret-1', 'msg-secret-1', 'run-secret-1', '我的私人秘密原话'):
+            for secret in ('13800138000', 'acct-secret-1', 'msg-secret-1', 'run-secret-1', '我的私人秘密原话', 'secret-123'):
                 self.assertNotIn(secret, blob)
 
     def test_may_consult_in_planning_for_multilingual_turns(self):
@@ -195,6 +299,27 @@ class RouterClassifyIntegration(unittest.TestCase):
                 self.assertEqual(route.intent.key, want)
                 self.assertIsNone(route.route_source)
                 self.assertIsNone(route.classify_fallback)
+
+        for label, req, state, gate, memory_intent, want in (
+            ('emergency', _req('故宫值得去吗'), TurnState(), Gate(risk='emergency', keys=('crisis',)), None, 'emergency'),
+            ('overstay', _req('故宫值得去吗'), TurnState(), Gate(risk='emergency', keys=('overstay',)), None, 'overstay'),
+            ('decline', _req('故宫值得去吗'), TurnState(), Gate(risk='decline', keys=('decline',)), None, 'decline'),
+            ('entry', _req('故宫值得去吗', entry='food'), TurnState(), Gate(), None, 'food'),
+            ('legacy_planning_open', _req('故宫值得去吗'), TurnState(legacy_planning_open=True), Gate(), None, 'trip_plan'),
+            ('memory_command', _req('故宫值得去吗'), TurnState(), Gate(), lambda rq, st: 'memory_command', 'memory_command'),
+            ('memory_query', _req('故宫值得去吗'), TurnState(), Gate(), lambda rq, st: 'memory_query', 'memory_query'),
+        ):
+            for ambig in (False, True):
+                with self.subTest(path=label, classify_ambiguous=ambig):
+                    route = router.route_intent(
+                        req, state, gate,
+                        classify=must_not_call,
+                        memory_intent=memory_intent,
+                        classify_ambiguous=ambig,
+                    )
+                    self.assertEqual(route.intent.key, want)
+                    self.assertIsNone(route.route_source)
+                    self.assertIsNone(route.classify_fallback)
 
     def test_default_miss_calls_classify_and_records_route_source(self):
         route = router.route_intent(
