@@ -19,6 +19,8 @@ import logging
 
 from psycopg import Error as DatabaseError
 
+from cj_message.lio_memory_save_proof import EFFECT as SAVE_UNPROVED_EFFECT, without_unproved
+
 REPLY_CHARACTERS = 400
 ELLIPSIS = '…'
 
@@ -35,6 +37,58 @@ _REPLY_ALLOWED = (
     "AND NOT EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
     "AND NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)"
 )
+
+
+def apply_save_proof(reply, effect, question, demo_locale):
+    """Apply a stored save-proof verdict identically to `lio_dialogue_routes._message`."""
+    if effect is None or not effect.startswith(SAVE_UNPROVED_EFFECT):
+        return reply
+    from cj_message.lio_context import answer_locale
+    locale = answer_locale(question, demo_locale) if question is not None else demo_locale
+    return without_unproved(reply, effect, locale == 'zh', question=question)
+
+
+def _unproved_saves(db, binding, message_ids, *, guard_allowed=False):
+    """{message_id: (effect, question, demo_locale)} for completed replies that recorded a save-proof verdict.
+    Returns None when `guard_allowed` is True and Memory was stopped during the read."""
+    if not message_ids:
+        return {}
+    from .lio_state import _original_text
+    params = dict(
+        scope=binding.scope,
+        conversation=binding.conversation_id,
+        generation=binding.generation,
+        sequence=binding.message_sequence,
+        ids=list(message_ids),
+        save_unproved=SAVE_UNPROVED_EFFECT,
+    )
+    guard = _REPLY_ALLOWED if guard_allowed else 'TRUE'
+    if guard_allowed:
+        params['digest'] = sha256(binding.scope.encode()).hexdigest()
+    sql = (
+        'WITH verdicts AS ('
+        'SELECT m.message_id,m.conversation_id,m.input_sha256,m.raw_input,m.demo_dialogue_locale,'
+        '(SELECT ev.value FROM cj_run_event ev WHERE ev.scope=m.scope AND ev.run_id=m.run_id '
+        "AND ev.kind='effect_committed' AND starts_with(ev.value,%(save_unproved)s) "
+        'ORDER BY ev.sequence DESC LIMIT 1) AS effect '
+        'FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
+        'WHERE m.scope=%(scope)s AND m.conversation_id=%(conversation)s AND m.generation=%(generation)s '
+        "AND m.sequence<%(sequence)s AND m.message_id=ANY(%(ids)s) AND r.status='completed') "
+        f'SELECT CASE WHEN {guard} THEN message_id END,'
+        f'CASE WHEN {guard} THEN conversation_id END,'
+        f'CASE WHEN {guard} THEN input_sha256 END,'
+        f'CASE WHEN {guard} THEN raw_input END,'
+        f'CASE WHEN {guard} THEN demo_dialogue_locale END,'
+        f'CASE WHEN {guard} THEN effect END '
+        'FROM verdicts WHERE effect IS NOT NULL'
+    )
+    found = {}
+    for message_id, conversation_id, digest, raw_input, demo_locale, effect in db.execute(sql, params).fetchall():
+        if message_id is None:
+            return None
+        question = _original_text(raw_input, conversation_id, message_id, digest)
+        found[message_id] = (effect, question, demo_locale)
+    return found
 
 
 def visible_replies(database, binding, message_ids):
@@ -61,10 +115,17 @@ def visible_replies(database, binding, message_ids):
             "AND r.status='completed' AND e.kind='text_delta' ORDER BY m.sequence,e.sequence",
             dict(params, conversation=binding.conversation_id, generation=binding.generation,
                  sequence=binding.message_sequence, ids=list(message_ids))).fetchall()
-    replies = {}
-    for message_id, value in rows:
-        if value is None:
-            return None
-        replies[message_id] = replies.get(message_id, '') + value
+        replies = {}
+        for message_id, value in rows:
+            if value is None:
+                return None
+            replies[message_id] = replies.get(message_id, '') + value
+        check_ids = [mid for mid, text in replies.items() if text.strip()]
+        if check_ids:
+            verdicts = _unproved_saves(db, binding, check_ids, guard_allowed=True)
+            if verdicts is None:
+                return None
+            for mid, (effect, question, demo_locale) in verdicts.items():
+                replies[mid] = apply_save_proof(replies[mid], effect, question, demo_locale)
     return replies
 

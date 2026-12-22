@@ -24,10 +24,12 @@ def given(*ids, complete=True):
 class Db:
     """A scope's rows; `execute` answers the mask's own statements by their text."""
     def __init__(self, *, epoch=3, items=None, actions=(), fenced=(), origins=None, records=None, replies=None,
-                 receipts=()):
+                 receipts=(), verdicts=()):
         self.epoch, self.items, self.actions, self.fenced = epoch, dict(items or {}), list(actions), set(fenced)
         self.receipts = list(receipts)   # earlier message ids of this conversation, for the fence scan
         self.origins, self.records, self.replies = dict(origins or {}), dict(records or {}), dict(replies or {})
+        self.verdicts = list(verdicts)
+        self.verdict_ids = []
         self.after_read = None
 
     @contextmanager
@@ -36,10 +38,10 @@ class Db:
         yield self
 
     def execute(self, sql, params=None):
-        rows = self._rows(sql)
+        rows = self._rows(sql, params)
         return SimpleNamespace(fetchone=lambda: rows[0] if rows else None, fetchall=lambda: rows)
 
-    def _rows(self, sql):
+    def _rows(self, sql, params=None):
         if sql.startswith('SELECT epoch'):
             return [(self.epoch,)]
         if 'reference_sha256 FROM cj_memory_erasure_fence' in sql:
@@ -67,6 +69,10 @@ class Db:
             if self.after_read is not None:
                 self.after_read()
             return rows
+        if sql.startswith('WITH verdicts'):
+            self.verdict_ids.append(list(params['ids']))
+            allowed = set(params['ids'])
+            return [row for row in self.verdicts if row[0] in allowed]
         raise AssertionError(sql)
 
 
@@ -152,7 +158,7 @@ class Decision(unittest.TestCase):
     def test_a_failed_read_gives_none(self):
         from psycopg import OperationalError
         class Broken(Db):
-            def _rows(self, sql):
+            def _rows(self, sql, params=None):
                 raise OperationalError('down')
         self.assertIsNone(m.read_mask(Broken(), BINDING, REFS))
 
@@ -175,6 +181,40 @@ class Replies(unittest.TestCase):
             db.epoch += 1
         db.after_read = stop
         self.assertIsNone(m.masked_replies(db, BINDING, mask, ['m1']))
+
+    def test_save_proof_matches_display_and_skips_withheld_messages(self):
+        import os
+        from unittest.mock import patch
+        from cj_api.lio_dialogue_history import read_answers
+        from cj_api.lio_dialogue_routes import _message
+        from cj_message import lio_memory_save_proof as proof
+        q1 = 'Is my museum preference saved?'
+        r1 = 'Sure. Your museum preference is now saved. Try the Capital Museum.'
+        body = json.dumps(dict(version='MESSAGE-draft.1', conversation_id='c', message_id='m1', text=q1,
+                               trip_id=None, creation_intent='none')).encode()
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': 'on'}):
+            effect = proof.unproved_effect(r1, 'saved', ())
+        expected = _message(SimpleNamespace(message_id='m1', text=q1, locale='en'),
+                            SimpleNamespace(status='completed', text=r1, effects=(effect,),
+                                            draft_outcome=None))['answer']
+        self.assertNotIn('Your museum preference is now saved', expected)
+        verdict = ('m1', 'c', sha256(body).hexdigest(), body, 'en', effect)
+        db = Db(items={'a': 'active', 'b': 'withdrawn'},
+                records={'m1': [given('a')], 'm2': [given('b')]},
+                replies={'m1': r1, 'm2': 'Your museum preference is now saved.'},
+                verdicts=[verdict])
+        mask = m.read_mask(db, BINDING, REFS[:2])
+        for switch in ('on', 'off'):
+            with self.subTest(switch=switch), patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                db.verdict_ids.clear()
+                replies, answered = read_answers(db, BINDING, ['m1', 'm2'], mask=mask)
+                self.assertEqual((replies, answered), ({'m1': expected}, {'m2'}))
+                self.assertEqual(db.verdict_ids, [['m1']])   # m2 is withheld: verdict/raw_input never queried
+
+        # Without effect, text is untouched byte-for-byte.
+        raw_db = Db(items={'a': 'active'}, records={'m1': [given('a')]}, replies={'m1': '  raw reply  '})
+        raw_mask = m.read_mask(raw_db, BINDING, REFS[:1])
+        self.assertEqual(read_answers(raw_db, BINDING, ['m1'], mask=raw_mask), ({'m1': '  raw reply  '}, set()))
 
 
 

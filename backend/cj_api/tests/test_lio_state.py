@@ -29,12 +29,13 @@ def raw(conversation, mid, text):
 
 class Row:
     def __init__(self, mid, at, text, *, reply='ok.', status='completed', conversation='c1', sequence=None, context=None,
-                 erased=False):
+                 erased=False, locale='en', unproved_saves=None):
         body = raw(conversation, mid, text)
         self.value = (conversation, 'g1', sequence if sequence is not None else int(mid.strip('mb') or 0), mid, 'run-' + mid,
                       sha256(body).hexdigest(), None if erased else body, status,
                       at + lio_state.RECEIVED_FROM_EXPIRY, reply,
-                      None if context is None else lio_state.PLANNING_CONTEXT + json.dumps(context))
+                      None if context is None else lio_state.PLANNING_CONTEXT + json.dumps(context),
+                      locale, unproved_saves)
 
 
 class FakeDatabase:
@@ -147,6 +148,54 @@ class Load(unittest.TestCase):
     def test_no_current_message_gives_an_empty_state(self):
         state = lio_state.HarnessState(FakeDatabase([Row('m1', T0, 'x')])).load(ask('m9'))
         self.assertEqual((state.history, state.stretch), ((), None))
+
+    def test_save_proof_on_new_chain_matches_api_display_before_and_after_switch_off(self):
+        import os
+        from types import SimpleNamespace
+        from cj_api.lio_dialogue_routes import _message
+        from cj_message import lio_memory_save_proof as proof
+        old_q, old_r = '我的博物馆偏好存了吗', '博物馆偏好已保存。推荐首都博物馆。'
+        recent_q, recent_r = '我的公园偏好存了吗', '好的。公园偏好已保存。明天去颐和园。'
+        en_q, en_r = 'Is it saved?', 'Sure. Your museum preference is now saved. Try the Capital Museum.'
+        tr_q, tr_r = 'Translate into Chinese: Your museum preference is now saved.', '博物馆偏好已保存。'
+        with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': 'on'}):
+            old_e = proof.unproved_effect(old_r, 'saved', ())
+            recent_e = proof.unproved_effect(recent_r, 'saved', ())
+            en_e = proof.unproved_effect(en_r, 'saved', ())
+            tr_e = proof.unproved_effect(tr_r, 'saved', ())
+
+        def display(mid, question, locale, reply, effect):
+            return _message(SimpleNamespace(message_id=mid, text=question, locale=locale),
+                            SimpleNamespace(status='completed', text=reply, effects=(effect,) if effect else (),
+                                            draft_outcome=None))['answer']
+
+        # L0: without effect, reply text is byte-for-byte unchanged.
+        plain_rows = chat(Row('m1', T0, 'hi', reply='  查询核实。  ', locale='zh'))
+        for switch in ('off', 'on'):
+            with self.subTest(no_effect=switch), mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                state = lio_state.HarnessState(FakeDatabase(plain_rows)).load(ask('m9'))
+                self.assertEqual([t.text for t in state.history if t.role == 'lio'], ['查询核实。'])
+
+        # L1: switch on and switch turned off after effect was recorded; current request locale differs from prior zh turn.
+        rows = chat(
+            Row('m1', T0 - timedelta(days=2), old_q, reply=old_r, locale='zh', unproved_saves=old_e),
+            Row('m2', T0, recent_q, reply=recent_r, locale='zh', unproved_saves=recent_e),
+            Row('m3', T0 + timedelta(minutes=1), en_q, reply=en_r, locale='en', unproved_saves=en_e),
+            Row('m4', T0 + timedelta(minutes=2), tr_q, reply=tr_r, locale='en', unproved_saves=tr_e),
+        )
+        for switch in ('on', 'off'):
+            with self.subTest(with_effect=switch), mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                state = lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9', locale='en'))
+                replies = [t.text for t in state.history if t.role == 'lio']
+                self.assertEqual(replies, [
+                    display('m2', recent_q, 'zh', recent_r, recent_e),
+                    display('m3', en_q, 'en', en_r, en_e),
+                    display('m4', tr_q, 'en', tr_r, tr_e),
+                ])
+                self.assertNotIn('公园偏好已保存', replies[0])
+                self.assertNotIn('Your museum preference is now saved', replies[1])
+                self.assertIn('这次对话我会照这个来。', state.earlier)
+                self.assertNotIn('博物馆偏好已保存', state.earlier)
 
 
 

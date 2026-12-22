@@ -991,7 +991,7 @@ class UnderTheMemoryMask(unittest.TestCase):
         from cj_api.lio_harness.history import Turn
         out = []
         for row in rows:
-            conversation, generation, sequence, mid, run_id, digest, _, status, expires, reply, _ = row.value
+            conversation, generation, sequence, mid, run_id, digest, _, status, expires, reply, _ = row.value[:11]
             out.append(Turn(conversation, generation, sequence, mid, run_id, digest, expires - lio_state.RECEIVED_FROM_EXPIRY,
                             'text of ' + mid, status, reply))
         return tuple(out)

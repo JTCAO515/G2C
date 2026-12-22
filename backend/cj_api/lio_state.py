@@ -65,7 +65,7 @@ from cj_message.domain import Command, InvalidInput
 from cj_message.lio_context_given import fail, note, note_derived
 from cj_strict_json import compact
 
-from .lio_assistant_context import _REPLY_ALLOWED
+from .lio_assistant_context import SAVE_UNPROVED_EFFECT, _REPLY_ALLOWED, apply_save_proof
 from .lio_harness.data import City, Stretch, TravelerFile, TurnState
 from .lio_harness.history import CHINA, EARLIER_DAYS, Turn, day_digest, history, layout
 
@@ -85,7 +85,10 @@ _READ = (
     "(SELECT string_agg(e.value,'' ORDER BY e.sequence) FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id "
     "AND e.kind='text_delta'),"
     "(SELECT e.value FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id AND e.kind='effect_committed' "
-    'AND e.value LIKE %(context)s ORDER BY e.sequence DESC LIMIT 1) '
+    'AND e.value LIKE %(context)s ORDER BY e.sequence DESC LIMIT 1),'
+    'm.demo_dialogue_locale,'
+    "(SELECT e.value FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id AND e.kind='effect_committed' "
+    'AND starts_with(e.value,%(save_unproved)s) ORDER BY e.sequence DESC LIMIT 1) '
     'FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
     'JOIN cj_message_chat c ON c.scope=m.scope AND c.conversation_id=m.conversation_id AND c.generation=m.generation '
     'CROSS JOIN here '
@@ -183,11 +186,14 @@ class HarnessState:
             self._shown.pop((scope, request.message_id), None)
         rows, fenced = self._read(scope, request.message_id)
         turns, contexts = [], {}
-        for conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context in rows:
+        for (conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context,
+             demo_locale, unproved_saves) in rows:
             text = _original_text(raw, conversation, mid, digest)
             erased = fence_digest(conversation, generation, sequence, mid, digest) in fenced
             if (text is None or erased) and mid != request.message_id:
                 continue  # an erased or unreadable original is left out, never shown
+            if mid != request.message_id and status == 'completed' and reply is not None and unproved_saves is not None:
+                reply = apply_save_proof(reply, unproved_saves, text, demo_locale)
             turns.append(Turn(conversation, generation, sequence, mid, run, digest, expires - RECEIVED_FROM_EXPIRY,
                               request.text if mid == request.message_id else text, status, reply))
             if context is not None:
@@ -300,6 +306,7 @@ class HarnessState:
     def _read(self, scope, message_id):
         with self.database.connect(scope) as db:
             rows = db.execute(_READ, dict(scope=scope, message=message_id, context=PLANNING_CONTEXT + '%',
+                                          save_unproved=SAVE_UNPROVED_EFFECT,
                                           protocol=LIO_VERSION, window=timedelta(days=READ_DAYS))).fetchall()
             fenced = {row[0] for row in db.execute(_FENCED, (sha256(scope.encode()).hexdigest(),)).fetchall()}
         return rows, fenced
