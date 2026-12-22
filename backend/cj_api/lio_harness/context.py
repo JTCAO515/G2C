@@ -220,6 +220,8 @@ def _validated_prose_slot(memory_prose):
     from ..lio_memory_prose import MemoryProse, validate_memory_prose_message
     if not isinstance(memory_prose, MemoryProse):
         raise TypeError('memory_prose must be a MemoryProse instance or None')
+    if memory_prose.stable_message is None and memory_prose.recent_message is None:
+        raise ValueError('memory_prose must include at least one validated @3 message')
     if memory_prose.stable_message is not None:
         validate_memory_prose_message(memory_prose.stable_message)
     if memory_prose.recent_message is not None:

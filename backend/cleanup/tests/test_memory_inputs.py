@@ -239,4 +239,22 @@ class ProseProducerIntegrationChecks(unittest.TestCase):
         # Empty input produces no @3 header message at all.
         self.assertIsNone(render_memory_prose(()))
 
+    def test_filtered_sensitive_and_unconfirmed_inferred_items_leave_no_lineage(self):
+        from cj_api.lio_memory_prose import MemoryItem, render_memory_prose
+        keep = MemoryItem('src-keep', 1, 'lodging.style', 'quiet hotels')
+        excluded = (
+            MemoryItem('src-ctrl-zh', 1, 'diet.note', '过\x00敏'),
+            MemoryItem('src-nl-pork', 1, 'diet.note', 'no\npork'),
+            MemoryItem('src-nfkc', 1, 'diet.note', 'ＡＬＬＥＲＧＹ'),
+            MemoryItem('src-inf-trip', 1, 'travel.pace', 'slow', extent='current', origin='inferred', confirmed=False),
+            MemoryItem('src-inf-recent', 1, 'dining.time', 'early', extent='long_term', recent=True, origin='inferred', confirmed=False),
+        )
+        prose = render_memory_prose((*excluded, keep), locale='en')
+        self.assertIsNotNone(prose)
+        raw = self._envelope([prose.message, dict(role='user', content='now')])
+        self.assertTrue(consumes_sources(raw, 'now', [dict(source_id='src-keep', source_version=1)]))
+        for item in excluded:
+            with self.subTest(source_id=item.source_id):
+                self.assertFalse(consumes_sources(raw, 'now', [dict(source_id=item.source_id, source_version=1)]))
+
 if __name__=='__main__':unittest.main()

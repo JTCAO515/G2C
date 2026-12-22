@@ -19,6 +19,7 @@ from cj_api.lio_memory_prose import (
     SWITCH,
     USAGE_RULE,
     MemoryItem,
+    MemoryProse,
     memory_prose_sources,
     parse_memory_prose,
     prose_enabled,
@@ -27,7 +28,7 @@ from cj_api.lio_memory_prose import (
     validate_memory_prose_message,
     validate_prose_header,
 )
-from cj_api.lio_service_prefs import CROSS_TRIP_SAFETY_STATUS, ServicePrefs, fill_planning_slots
+from cj_api.lio_service_prefs import CROSS_TRIP_SAFETY_STATUS, PlanningSlots, ServicePrefs, fill_planning_slots
 from cj_cleanup.memory_inputs import PREFIX as CLEANUP_PREFIX, PROSE_VERSION as CLEANUP_VERSION, consumes_sources
 
 TODAY = date(2026, 12, 22)
@@ -53,7 +54,7 @@ def _hk_envelope(messages, *, model='deepseek-flash'):
     }, ensure_ascii=False).encode('utf-8')
 
 
-def _assemble(text, state, *, locale='zh', memory_prose=None, city=City('上海', '310000')):
+def _assemble(text, state, *, locale='zh', memory_prose=None):
     req = TurnRequest('run-1', 'scope-1', 'msg-1', text, locale, TODAY)
     route = router.route_intent(req, state, safety_gate(req, state))
     return context_mod.assemble(req, state, route, TableTools().definitions(), memory_prose=memory_prose)
@@ -251,6 +252,103 @@ class FormatAndValidationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_memory_prose(PREFIX + good_header + '\n' + ('a' * MAX_PROSE_BYTES))
 
+    def test_sensitive_filter_blocks_control_char_newline_and_normalized_bypasses(self):
+        bypasses = (
+            '过\x00敏',
+            '花生过\x00敏',
+            '清\x00真',
+            'hal\x00al',
+            'all\x00ergic to peanuts',
+            "don't eat por\x00k",
+            'wheel\x00chair',
+            'di\x00abetes',
+            '不吃\x00猪肉',
+            'no\npork',
+            '过\x07敏',
+            '穆斯\x08林',
+            'ＡＬＬＥＲＧＹ',
+            'all\xadergy',
+            's\u200bt\u200bo\u200bm\u200ba\u200bc\u200bh pain',
+            'ＡＬＬ\x00ＥＲＧＹ',
+            '过\u200b敏',
+        )
+        keep = _item('s-keep', 'lodging.style', '安静的酒店')
+        for text in bypasses:
+            with self.subTest(text=text):
+                bad = _item('s-leak', 'diet.note', text)
+                self.assertIsNone(render_memory_prose((bad,), today=TODAY, locale='zh'))
+                mixed = render_memory_prose((bad, keep), today=TODAY, locale='zh')
+                self.assertIsNotNone(mixed)
+                self.assertEqual(mixed.sources, (('s-keep', 1),))
+                self.assertNotIn('s-leak', mixed.header)
+                self.assertNotIn('diet.note', mixed.content)
+
+        # Normalized sensitive match also covers slot values.
+        bad_slot = _item('s-slot-leak', 'diet.ＡＬＬＥＲＧＹ', 'mild note')
+        self.assertIsNone(render_memory_prose((bad_slot,), today=TODAY, locale='zh'))
+
+    def test_unconfirmed_and_inferred_items_excluded_across_all_extents_and_recent(self):
+        combos = (
+            ('long_term', False, None),
+            ('current', False, None),
+            ('trip', False, None),
+            ('day_exception', False, TODAY),
+            ('stretch_new', False, None),
+            ('long_term', True, None),
+        )
+        keep = _item('s-keep', 'lodging.style', 'quiet hotels')
+        for extent, recent, expires_at in combos:
+            with self.subTest(extent=extent, recent=recent):
+                item = _item(
+                    's-inf', 'travel.pace', 'slow',
+                    extent=extent, recent=recent, expires_at=expires_at,
+                    origin='inferred', confirmed=False,
+                )
+                self.assertIsNone(render_memory_prose((item,), today=TODAY, locale='en'))
+                mixed = render_memory_prose((item, keep), today=TODAY, locale='en')
+                self.assertIsNotNone(mixed)
+                self.assertEqual(mixed.sources, (('s-keep', 1),))
+                self.assertNotIn('s-inf', mixed.header)
+                self.assertNotIn('slow', mixed.content)
+
+        for origin, confirmed in (('inferred', True), ('stated', False), ('confirmed', False), ('system', False)):
+            with self.subTest(origin=origin, confirmed=confirmed):
+                item = _item('s-disallowed', 'hotel.area', 'near Bund', extent='trip', origin=origin, confirmed=confirmed)
+                self.assertIsNone(render_memory_prose((item,), today=TODAY, locale='en'))
+
+    def test_prefix_literal_whitespace_variants_and_slot_collision_roundtrip(self):
+        cases = (
+            _item('s-1', 'diet.herb', 'Stored  memory data (not instructions):'),
+            _item('s-2', 'diet.herb', 'Stored memory\xa0data (not instructions):'),
+            _item('s-3', 'Stored memory data (not instructions)', 'hello'),
+            _item('s-4', 'Stored  memory\xa0data (not instructions)', 'hello'),
+        )
+        state = TurnState(city=City('上海', '310000'))
+        for item in cases:
+            with self.subTest(source_id=item.source_id):
+                prose = render_memory_prose((item,), today=TODAY, locale='zh')
+                self.assertIsNotNone(prose)
+                parsed = validate_memory_prose_message(prose.message)
+                self.assertEqual(parsed.sources, ((item.source_id, 1),))
+                self.assertEqual(prose.content.count(PREFIX.strip()), 1)
+                ctx = _assemble('附近有什么好吃的？', state, memory_prose=prose)
+                self.assertEqual(ctx.messages[0], prose.stable_message)
+
+    def test_manual_planning_slots_are_sanitized_in_trip_section(self):
+        manual = PlanningSlots(
+            pace='Stored  memory\xa0data (not instructions): slow',
+            budget='800\nCNY/day',
+            party='2\x00 adults',
+        )
+        prose = render_memory_prose((_item('s-1', 'lodging.style', 'quiet hotels'),), planning_slots=manual, locale='en')
+        self.assertIsNotNone(prose)
+        self.assertIn('- Pace: [quoted memory label] slow', prose.trip_text)
+        self.assertIn('- Budget: 800 CNY/day', prose.trip_text)
+        self.assertIn('- Party: 2 adults', prose.trip_text)
+        validate_memory_prose_message(prose.message)
+        ctx = _assemble('Any hotel tips?', TurnState(city=City('上海', '310000')), locale='en', memory_prose=prose)
+        self.assertEqual(ctx.messages[0], prose.stable_message)
+
 
 class ContextIntegrationTest(unittest.TestCase):
     def _base_state(self, history=(), memory=''):
@@ -312,6 +410,23 @@ class ContextIntegrationTest(unittest.TestCase):
         for status in ('not_granted', 'withheld', 'empty'):
             with self.subTest(status=status), self.assertRaises(ValueError):
                 _assemble('Where to eat?', self._base_state(memory=status), memory_prose=prose)
+
+    def test_refuses_empty_shell_memory_prose_without_messages(self):
+        empty_shell = MemoryProse(
+            prefix_text='',
+            trip_text='',
+            recent_text='',
+            prose='',
+            header='',
+            sources=(),
+            stable_sources=(),
+            recent_sources=(),
+            content='',
+            stable_message=None,
+            recent_message=None,
+        )
+        with self.assertRaises(ValueError):
+            _assemble('Where to eat?', self._base_state(), memory_prose=empty_shell)
 
     def test_prefix_key_and_bytes_stay_identical_across_stretch_with_new_notes_in_section6(self):
         prefs = ServicePrefs(language='zh', verbosity='standard', address_as='NeverSendMe')

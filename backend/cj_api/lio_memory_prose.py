@@ -29,7 +29,7 @@ import re
 
 from cj_strict_json import compact, reject_duplicates
 
-from .lio_memory_preferences import sensitive
+from .lio_memory_preferences import normalize_sensitive_text, sensitive
 from .lio_service_prefs import (
     PlanningSlots,
     ServicePrefs,
@@ -105,13 +105,29 @@ def _validate_max_bytes(max_bytes):
     return max_bytes
 
 
+def _replace_prefix_literal(text):
+    while _PREFIX_LITERAL.search(text):
+        text = _PREFIX_LITERAL.sub('[quoted memory label]', text)
+    return text
+
+
+def _is_sensitive(raw_value, clean_value):
+    for candidate in (raw_value, clean_value):
+        if sensitive(candidate):
+            return True
+        raw_view, folded_view = normalize_sensitive_text(candidate)
+        if sensitive(raw_view) or sensitive(folded_view):
+            return True
+    return False
+
+
 def _sanitize_line(value, label):
     """Flatten arbitrary traveler/memory text into one safe prose line that cannot forge a header."""
     _validate_utf8(value, label)
     text = _LINE_BREAKS.sub(' ', value)
     text = _CONTROL_CHARS.sub('', text)
-    text = _PREFIX_LITERAL.sub('[quoted memory label]', text)
     text = _WHITESPACE.sub(' ', text).strip()
+    text = _replace_prefix_literal(text)
     if not text:
         raise ValueError(f'{label} must not be blank')
     return text
@@ -246,7 +262,7 @@ def _format_bullet(slot, text, *, zh=True, expires_at=None):
     if expires_at is not None:
         iso = expires_at.isoformat()
         line += f'（有效至 {iso}）' if zh else f' (valid until {iso})'
-    return line
+    return _replace_prefix_literal(line)
 
 
 def _sort_key(item):
@@ -271,9 +287,9 @@ def _format_trip_section(trip_items, planning_slots, *, zh):
     lines = []
     if planning_slots is not None:
         unknown = UNKNOWN_MARKERS['zh' if zh else 'en']
-        pace = unknown if planning_slots.pace == UNKNOWN_SLOT else planning_slots.pace
-        budget = unknown if planning_slots.budget == UNKNOWN_SLOT else planning_slots.budget
-        party = unknown if planning_slots.party == UNKNOWN_SLOT else planning_slots.party
+        pace = unknown if planning_slots.pace == UNKNOWN_SLOT else _sanitize_line(planning_slots.pace, 'planning_slots.pace')
+        budget = unknown if planning_slots.budget == UNKNOWN_SLOT else _sanitize_line(planning_slots.budget, 'planning_slots.budget')
+        party = unknown if planning_slots.party == UNKNOWN_SLOT else _sanitize_line(planning_slots.party, 'planning_slots.party')
         if zh:
             lines.extend((f'- 节奏：{pace}', f'- 预算：{budget}', f'- 同行人：{party}'))
         else:
@@ -293,11 +309,12 @@ def _partition_items(items, *, today, filter_sensitive):
         item = _coerce_item(raw)
         if not item.active:
             continue
-        if filter_sensitive and (sensitive(item.text) or sensitive(item.slot)):
+        if not item.confirmed or item.origin not in _PREFIX_ORIGINS:
             continue
-        # Validate sanitization up front and drop nothing silently except explicit rules below.
-        _sanitize_line(item.slot, 'slot')
-        _sanitize_line(item.text, 'text')
+        clean_slot = _sanitize_line(item.slot, 'slot')
+        clean_text = _sanitize_line(item.text, 'text')
+        if filter_sensitive and (_is_sensitive(item.slot, clean_slot) or _is_sensitive(item.text, clean_text)):
+            continue
         if item.extent == 'day_exception':
             if item.expires_at is None:
                 continue
@@ -308,8 +325,6 @@ def _partition_items(items, *, today, filter_sensitive):
         if item.recent or item.extent == 'stretch_new':
             recent_items.append(item)
         elif item.extent == 'long_term':
-            if not item.confirmed or item.origin not in _PREFIX_ORIGINS:
-                continue
             prefix_items.append(item)
         elif item.extent in _TRIP_EXTENTS:
             trip_items.append(item)
