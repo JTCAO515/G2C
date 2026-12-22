@@ -233,7 +233,7 @@ class SystemPrompt(unittest.TestCase):
 
     def test_nothing_that_changes_from_turn_to_turn(self):
         self.assertIsNone(re.search(r'\b20\d\d\b|today is|\{|\}', prompt.SYSTEM_PROMPT))
-        self.assertEqual(prompt.PROMPT_VERSION, 'lio-system.1')
+        self.assertEqual(prompt.PROMPT_VERSION, 'lio-system.2')
 
 
 class Packs(unittest.TestCase):
@@ -379,7 +379,7 @@ class Turn(unittest.TestCase):
         self.assertEqual([tool['function']['name'] for tool in request.tools], list(intents.TOOL_NAMES))
         trace = wired.trace.records[0]
         self.assertEqual((trace['chain'], trace['prompt'], trace['intents'], trace['outcome']),
-                         ('harness.0', 'lio-system.1', intents.TABLE_VERSION, 'answered'))
+                         ('harness.0', 'lio-system.2', intents.TABLE_VERSION, 'answered'))
         self.assertEqual(trace['route']['intent'], 'general')
         json.dumps(trace)  # the whole record is plain JSON
 
