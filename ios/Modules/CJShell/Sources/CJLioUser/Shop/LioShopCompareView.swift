@@ -87,7 +87,7 @@ struct LioShopCompareView: View {
         Group {
             if !primaryAsset.detectedBarcodes.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(language.text("Detected barcodes (on device)", "本机识别到的条码"))
+                    Text(LioShopCopy.detectedBarcodesTitle(language))
                         .font(.subheadline.weight(.semibold))
                     ForEach(primaryAsset.detectedBarcodes, id: \.self) { code in
                         Text(code)
@@ -96,10 +96,7 @@ struct LioShopCompareView: View {
                     }
                 }
             } else {
-                Text(language.text(
-                    "No barcode found on device. You can still enter specs and the store quote below.",
-                    "本机未识别到条码，仍可在下方填写规格与店内报价。"
-                ))
+                Text(LioShopCopy.noBarcodeFound(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             }
@@ -109,7 +106,7 @@ struct LioShopCompareView: View {
     private var ocrLinesSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack {
-                Text(language.text("Detected text lines (unconfirmed)", "本机识别文字（未确认）"))
+                Text(LioShopCopy.detectedTextLinesTitle(language))
                     .font(.subheadline.weight(.semibold))
                 Spacer(minLength: 8)
                 Button {
@@ -120,8 +117,8 @@ struct LioShopCompareView: View {
                     } else {
                         Label(
                             crop == nil
-                                ? language.text("Rescan text", "重新识字")
-                                : language.text("Scan selection", "识别选区"),
+                                ? LioShopCopy.rescanText(language)
+                                : LioShopCopy.scanSelection(language),
                             systemImage: "text.viewfinder"
                         )
                         .font(.caption.weight(.semibold))
@@ -132,17 +129,11 @@ struct LioShopCompareView: View {
             }
 
             if draft.ocrLines.isEmpty {
-                Text(language.text(
-                    "No text lines detected yet. You can type the specs directly below.",
-                    "暂未识别到文字行，可在下方直接输入规格。"
-                ))
+                Text(LioShopCopy.noTextLinesDetected(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             } else {
-                Text(language.text(
-                    "Tap a line to fill a field, then edit if needed. Recognized text isn’t confirmed automatically.",
-                    "点选文字行填入对应规格并按需修正；识别文字不会自动视为已确认。"
-                ))
+                Text(LioShopCopy.tapOCRLineHint(language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
 
@@ -155,7 +146,7 @@ struct LioShopCompareView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 4)
                             if line.isConfirmed {
-                                Text(language.text("Applied", "已填入"))
+                                Text(LioShopCopy.applied(language))
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(LioTheme.jade)
                             }
@@ -194,10 +185,10 @@ struct LioShopCompareView: View {
     private var categoryAndSpecSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack {
-                Text(language.text("Item category", "商品类别"))
+                Text(LioShopCopy.itemCategory(language))
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                Picker(language.text("Item category", "商品类别"), selection: $draft.spec.category) {
+                Picker(LioShopCopy.itemCategory(language), selection: $draft.spec.category) {
                     ForEach(LioShopCategory.allCases) { category in
                         Text(category.title(language)).tag(category)
                     }
@@ -227,10 +218,10 @@ struct LioShopCompareView: View {
 
     private var priceAndCurrencySection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Store quote (CNY)", "店内报价（人民币）"))
+            Text(LioShopCopy.storeQuoteCNY(language))
                 .font(.subheadline.weight(.semibold))
             TextField(
-                language.text("Store quote in CNY (e.g. ¥128)", "店内报价（元，如 ¥128）"),
+                LioShopCopy.storeQuotePlaceholder(language),
                 text: $quotedPriceText
             )
             .keyboardType(.decimalPad)
@@ -239,11 +230,11 @@ struct LioShopCompareView: View {
             .accessibilityIdentifier("lio.scan.shop.price")
 
             HStack {
-                Text(language.text("Reference currency", "折算币种"))
+                Text(LioShopCopy.referenceCurrency(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
                 Spacer()
-                Picker(language.text("Reference currency", "折算币种"), selection: $draft.spec.displayCurrency) {
+                Picker(LioShopCopy.referenceCurrency(language), selection: $draft.spec.displayCurrency) {
                     ForEach(LioCurrencyRates.Currency.allCases.filter { $0 != .cny }, id: \.self) { currency in
                         Text("\(currency.flag) \(currency.rawValue)").tag(currency)
                     }
@@ -253,18 +244,12 @@ struct LioShopCompareView: View {
 
             if let converted = draft.spec.formattedConvertedQuote(quotedPriceCNY: quotedPriceCNY, using: currencyRates),
                let currencyRates {
-                Text(language.text(
-                    "≈ \(converted) (ECB \(currencyRates.date), reference only)",
-                    "≈ \(converted)（参考汇率 \(currencyRates.date)）"
-                ))
+                Text(LioShopCopy.convertedQuote(converted, date: currencyRates.date, language: language))
                 .font(.footnote.monospacedDigit())
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.scan.shop.converted")
             } else if quotedPriceCNY != nil && currencyRates == nil {
-                Text(language.text(
-                    "No exchange-rate snapshot loaded offline. Open Currency Converter when online for reference rates.",
-                    "当前未加载汇率快照；联网后可在汇率换算工具中查看参考汇率。"
-                ))
+                Text(LioShopCopy.noOfflineRates(language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
             }
@@ -273,7 +258,7 @@ struct LioShopCompareView: View {
 
     private var keywordsSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Chinese search phrases", "中文检索词"))
+            Text(LioShopCopy.chineseSearchPhrases(language))
                 .font(.subheadline.weight(.semibold))
             Text(LioShopKeywords.usageHint(language))
                 .font(.caption)
@@ -281,10 +266,7 @@ struct LioShopCompareView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if keywords.isEmpty {
-                Text(language.text(
-                    "Fill in brand, model, or barcode above to build copyable Chinese phrases.",
-                    "在上方填入品牌、型号或条码后可生成一键复制的中文检索词。"
-                ))
+                Text(LioShopCopy.emptyKeywordsHint(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             } else {
@@ -301,8 +283,8 @@ struct LioShopCompareView: View {
                         } label: {
                             Label(
                                 copiedKeyword == keyword
-                                    ? language.text("Copied", "已复制")
-                                    : language.text("Copy", "复制"),
+                                    ? LioShopCopy.copied(language)
+                                    : LioShopCopy.copy(language),
                                 systemImage: copiedKeyword == keyword ? "checkmark" : "doc.on.doc"
                             )
                             .font(.caption.weight(.semibold))
@@ -319,7 +301,7 @@ struct LioShopCompareView: View {
 
     private var noteSection: some View {
         TextField(
-            language.text("Notes (model, size, accessories)", "备注（型号、容量、配件）"),
+            LioShopCopy.notesPlaceholder(language),
             text: $noteText,
             axis: .vertical
         )
@@ -333,12 +315,9 @@ struct LioShopCompareView: View {
 
     private var referenceScreenshotSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Side-by-side reference screenshot", "参考截图对照（仅本机）"))
+            Text(LioShopCopy.referenceSectionTitle(language))
                 .font(.subheadline.weight(.semibold))
-            Text(language.text(
-                "Pick a 2nd online screenshot to compare locally side by side. It is kept in memory only and never uploaded.",
-                "可从相册选取第 2 张线上参考截图进行本机并排对照；仅保存在内存中，绝不自动上传。"
-            ))
+            Text(LioShopCopy.referenceSectionHint(language))
             .font(.caption)
             .foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -346,11 +325,11 @@ struct LioShopCompareView: View {
             HStack(spacing: LioTheme.Spacing.xs) {
                 comparisonThumb(
                     data: primaryAsset.jpegData,
-                    label: language.text("In store", "店内拍摄")
+                    label: LioShopCopy.inStoreLabel(language)
                 )
                 comparisonThumb(
                     data: draft.referenceImageData,
-                    label: language.text("Reference", "参考截图")
+                    label: LioShopCopy.referenceLabel(language)
                 )
             }
 
@@ -362,8 +341,8 @@ struct LioShopCompareView: View {
                 } label: {
                     Label(
                         draft.referenceImageData == nil
-                            ? language.text("Add reference screenshot", "选择参考截图")
-                            : language.text("Change screenshot", "更换参考截图"),
+                            ? LioShopCopy.addReferenceScreenshot(language)
+                            : LioShopCopy.changeScreenshot(language),
                         systemImage: "photo.badge.plus"
                     )
                 }
@@ -371,7 +350,7 @@ struct LioShopCompareView: View {
                 .accessibilityIdentifier("lio.scan.shop.reference-pick")
 
                 if draft.referenceImageData != nil {
-                    Button(language.text("Remove", "移除")) {
+                    Button(LioShopCopy.remove(language)) {
                         retireReferencePicker()
                         draft.referenceImageData = nil
                     }
@@ -387,7 +366,7 @@ struct LioShopCompareView: View {
             }
 
             TextField(
-                language.text("Reference sample price in CNY (optional)", "参考样本价（元，选填）"),
+                LioShopCopy.referencePricePlaceholder(language),
                 text: $draft.spec.referencePriceText
             )
             .keyboardType(.decimalPad)
@@ -408,7 +387,7 @@ struct LioShopCompareView: View {
                     VStack(spacing: 4) {
                         Image(systemName: "photo")
                             .foregroundStyle(LioTheme.inkSecondary)
-                        Text(language.text("None", "未选"))
+                        Text(LioShopCopy.noneSelected(language))
                             .font(.caption2)
                             .foregroundStyle(LioTheme.inkSecondary)
                     }
@@ -427,7 +406,7 @@ struct LioShopCompareView: View {
 
     private var specChecklistSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Check each spec against screenshot 2", "逐项核对规格"))
+            Text(LioShopCopy.specChecklistTitle(language))
                 .font(.subheadline.weight(.semibold))
             ForEach(LioShopSpecKey.allCases) { key in
                 VStack(alignment: .leading, spacing: 4) {
@@ -462,35 +441,35 @@ struct LioShopCompareView: View {
 
     private var termsAndTimingSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Store terms & departure timing", "税费、保修与离境时间"))
+            Text(LioShopCopy.termsAndTimingTitle(language))
                 .font(.subheadline.weight(.semibold))
 
             triStateRow(
-                label: language.text("Tax included", "是否含税"),
+                label: LioShopCopy.taxIncluded(language),
                 selection: $draft.spec.taxIncluded
             )
             triStateRow(
-                label: language.text("International warranty", "国际保修"),
+                label: LioShopCopy.internationalWarranty(language),
                 selection: $draft.spec.internationalWarranty
             )
             triStateRow(
-                label: language.text("Official invoice", "官方小票 / 发票"),
+                label: LioShopCopy.officialInvoice(language),
                 selection: $draft.spec.officialInvoiceAvailable
             )
 
             HStack {
-                Text(language.text("Departure date (read-only)", "离境日期（只读）"))
+                Text(LioShopCopy.departureDateReadOnly(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
                 Spacer()
-                Text(departureDay?.description ?? language.text("Not set", "未设置"))
+                Text(departureDay?.description ?? LioShopCopy.notSet(language))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(LioTheme.ink)
             }
             .accessibilityIdentifier("lio.scan.shop.departure-date")
 
             Toggle(
-                language.text("Check an estimated arrival date", "核对预计收货日期"),
+                LioShopCopy.checkArrivalToggle(language),
                 isOn: Binding(
                     get: { draft.spec.estimatedArrivalDay != nil },
                     set: { enabled in
@@ -508,7 +487,7 @@ struct LioShopCompareView: View {
 
             if let arrivalDay = draft.spec.estimatedArrivalDay {
                 DatePicker(
-                    language.text("Estimated arrival", "预计收货"),
+                    LioShopCopy.estimatedArrival(language),
                     selection: Binding(
                         get: { arrivalDay.pickerDate() },
                         set: { draft.spec.estimatedArrivalDay = LioArrivalDay(picked: $0) }
@@ -574,7 +553,7 @@ struct LioShopCompareView: View {
             let checkpoints = currentOutcome.authenticityCheckpoints(language)
             if !checkpoints.isEmpty {
                 Divider()
-                Text(language.text("Objective checkpoints", "客观核对提示"))
+                Text(LioShopCopy.objectiveCheckpoints(language))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
                 ForEach(checkpoints, id: \.self) { point in
@@ -596,7 +575,7 @@ struct LioShopCompareView: View {
             onShowInquiryCard()
         } label: {
             Label(
-                language.text("Show staff inquiry card", "生成店员询价卡"),
+                LioShopCopy.showInquiryCard(language),
                 systemImage: "person.text.rectangle"
             )
             .frame(maxWidth: .infinity)
@@ -620,7 +599,7 @@ struct LioShopCompareView: View {
                 if referenceAdoptionID == request {
                     referenceAdoptionID = nil
                     if isCurrent(), allowsAIProcessing {
-                        referenceError = language.text("Couldn’t load that screenshot.", "无法加载该截图，请换一张重试。")
+                        referenceError = LioShopCopy.referenceLoadError(language)
                     }
                 }
                 return
@@ -634,7 +613,7 @@ struct LioShopCompareView: View {
             if referenceAdoptionID == request {
                 referenceAdoptionID = nil
                 if isCurrent(), allowsAIProcessing {
-                    referenceError = language.text("Couldn’t load that screenshot.", "无法加载该截图，请换一张重试。")
+                    referenceError = LioShopCopy.referenceLoadError(language)
                 }
             }
         }
@@ -657,8 +636,13 @@ struct LioShopInquirySheet: View {
     var body: some View {
         LioShowCardSheet(
             language: language,
-            content: LioShopInquiryCard.content(spec: spec, quotedPriceCNY: quotedPriceCNY, barcodes: barcodes),
-            title: language.text("Ask store staff", "店员询价卡"),
+            content: LioShopInquiryCard.content(
+                spec: spec,
+                quotedPriceCNY: quotedPriceCNY,
+                barcodes: barcodes,
+                language: language
+            ),
+            title: LioShopCopy.inquirySheetTitle(language),
             identifierPrefix: "lio.scan.shop.card"
         ) {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
@@ -666,7 +650,7 @@ struct LioShopInquirySheet: View {
                     openFaceToFace()
                 } label: {
                     Label(
-                        language.text("Open Face to Face", "跳转面对面翻译"),
+                        LioShopCopy.openFaceToFace(language),
                         systemImage: "person.2.wave.2"
                     )
                     .frame(maxWidth: .infinity)
@@ -675,10 +659,7 @@ struct LioShopInquirySheet: View {
                 .accessibilityIdentifier("lio.scan.shop.open-face-to-face")
 
                 if faceToFaceUnavailable {
-                    Text(language.text(
-                        "Face to Face isn’t available in this build.",
-                        "当前版本暂未开启面对面翻译。"
-                    ))
+                    Text(LioShopCopy.faceToFaceUnavailable(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
                 }

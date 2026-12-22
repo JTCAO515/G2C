@@ -366,4 +366,71 @@ struct LioScanSessionTests {
         }
         #expect(session.draft(for: .shop).shopQuotedPriceText.count == LioMenuSubtotal.maxPriceTextLength)
     }
+
+    @Test func scanCopyAndFailuresCoverAllSevenLanguages() {
+        let allFailures: [LioScanFailure] = [
+            .noAsset, .aiProcessingNotAllowed, .serviceUnavailable, .offline,
+            .timedOut, .quota, .signInRequired, .unreadableImage, .noText,
+        ]
+        let permissionStates: [LioScanPermissionState] = [.cameraDenied, .cameraRestricted, .hardwareUnavailable]
+
+        for language in LioLanguage.allCases {
+            for mode in LioScanMode.allCases {
+                #expect(!mode.title(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                #expect(!mode.preCaptureHint(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                #expect(!mode.primaryActionTitle(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if language != .english && language != .chinese {
+                    #expect(mode.preCaptureHint(language) != mode.preCaptureHint(.english))
+                    #expect(mode.preCaptureHint(language) != mode.preCaptureHint(.chinese))
+                }
+            }
+            for state in permissionStates {
+                let notice = state.noticeText(language) ?? ""
+                #expect(!notice.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if language != .english && language != .chinese {
+                    #expect(notice != state.noticeText(.english))
+                }
+            }
+            #expect(LioScanPermissionState.notDetermined.noticeText(language) == nil)
+            #expect(LioScanPermissionState.authorized.noticeText(language) == nil)
+
+            for failure in allFailures {
+                let msg = failure.message(language)
+                #expect(!msg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if language != .english && language != .chinese {
+                    #expect(msg != failure.message(.english), "Untranslated \(failure) for \(language.bcp47)")
+                }
+            }
+
+            let uiStrings = [
+                LioScanCopy.navigationTitle(language),
+                LioScanCopy.modePickerLabel(language),
+                LioScanCopy.orderCardTitle(language),
+                LioScanCopy.takePhoto(language),
+                LioScanCopy.chooseFromLibrary(language),
+                LioScanCopy.selectCenter(language),
+                LioScanCopy.useFullPhoto(language),
+                LioScanCopy.replace(language),
+                LioScanCopy.askQuestionLabel(language),
+                LioScanCopy.askQuestionPlaceholder(language),
+                LioScanCopy.menuModeHint(language),
+                LioScanCopy.shopToolsLabel(language),
+                LioScanCopy.recordedQuote("¥128", language: language),
+                LioScanCopy.barcodes("6901234567890", language: language),
+                LioScanCopy.shopLocalNoteOnly(language),
+                LioScanCopy.unreadableDish(language),
+                LioScanCopy.priceToConfirm(language),
+                LioScanCopy.confirmableSubtotal(language),
+                LioScanCopy.showStaff(language),
+                LioScanCopy.openSettings(language),
+            ]
+            for value in uiStrings {
+                #expect(!value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "empty scan copy for \(language.bcp47)")
+            }
+            if language != .english && language != .chinese {
+                #expect(LioScanCopy.menuModeHint(language) != LioScanCopy.menuModeHint(.english))
+                #expect(LioScanCopy.shopLocalNoteOnly(language) != LioScanCopy.shopLocalNoteOnly(.english))
+            }
+        }
+    }
 }
