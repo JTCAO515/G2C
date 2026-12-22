@@ -79,6 +79,9 @@ _MAX_CHARS = 80
 _TRANSIT_HOURS = re.compile(r'240\s*(?:小时|hours?)', re.I)
 
 
+EVERYONE = 'all'
+
+
 def skip_intake_enabled(scope=None):
     value = os.environ.get('CJ_LIO_SKIP_INTAKE', '0')
     if value not in ('0', '1'):
@@ -89,6 +92,8 @@ def skip_intake_enabled(scope=None):
     raw = os.environ.get('CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON')
     if raw is None or not raw.strip():
         return False
+    if raw == EVERYONE:
+        return True
     try:
         subjects = json.loads(raw)
         if type(subjects) is not list or len(set(subjects)) != len(subjects) or any(type(s) is not str or not s for s in subjects):

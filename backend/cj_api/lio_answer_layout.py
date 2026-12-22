@@ -11,6 +11,7 @@ import os
 import re
 
 LAYOUTS = ('flat', 'one-screen')
+EVERYONE = 'all'
 # The server's account names for the invite cohort (`G2C@NN` codes map to these); the deploy side
 # checks that every name belongs to the 99-account roster before it writes the variable.
 _SUBJECT = re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
@@ -25,12 +26,16 @@ def layout_mode():
 
 
 def subjects():
-    """The accounts the layout is on for: a non-empty list of distinct invite-cohort names, read only
-    while the switch is `one-screen` (an unset or invalid list then fails loudly, never silently on)."""
+    """The accounts the layout is on for: a non-empty list of distinct invite-cohort names or
+    ``'all'``, read only while the switch is `one-screen` (an unset or invalid list then fails
+    loudly, never silently on)."""
     if layout_mode() != 'one-screen':
         return frozenset()
+    raw = os.environ.get('CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON', '')
+    if raw == EVERYONE:
+        return EVERYONE
     try:
-        values = json.loads(os.environ.get('CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON', ''))
+        values = json.loads(raw)
     except (ValueError, RecursionError):   # a 100000-deep `[` value raises RecursionError: still the same loud ValueError
         raise ValueError('answer layout subjects must be a JSON list') from None
     # Names are checked before the distinctness test: set() of a nested list would raise TypeError, not ValueError.
@@ -51,7 +56,9 @@ def answer_layout(subject, question):
     if layout_mode() != 'one-screen':
         return None
     from cj_message.lio_context import self_description
-    if subject not in subjects() or self_description(question, 'zh') is not None or self_description(question, 'en') is not None:
+    selected = subjects()
+    eligible = (type(subject) is str and bool(subject)) if selected == EVERYONE else subject in selected
+    if not eligible or self_description(question, 'zh') is not None or self_description(question, 'en') is not None:
         return 'single'
     return 'split'
 

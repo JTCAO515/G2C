@@ -28,6 +28,7 @@ import re
 
 SWITCH = 'CJ_LIO_MEMORY_EXTRACT_GATE'
 SUBJECTS = 'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'
+EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
 
@@ -47,6 +48,8 @@ def gate_subjects():
     raw = os.environ.get(SUBJECTS)
     if raw is None or not raw.strip():
         return frozenset()
+    if raw == EVERYONE:
+        return EVERYONE
     try:
         values = json.loads(raw)
         # Types are checked before the distinctness test: set() of a nested list would raise TypeError.
@@ -61,12 +64,14 @@ def gate_subjects():
 
 
 def gate_for(scope):
-    """True only for an account scope on the list while the switch is `1`; a missing scope is off."""
+    """True only for an account scope on the list (or ``'all'``) while the switch is `1`; a missing scope is off."""
     if scope is None:
         return False
     subjects = gate_subjects()
     if not subjects:
         return False
+    if subjects == EVERYONE:
+        return True
     from .local_app import ISSUER, scope_for
     return scope in {scope_for(ISSUER, subject) for subject in subjects}
 

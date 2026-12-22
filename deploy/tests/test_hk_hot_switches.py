@@ -89,6 +89,16 @@ def test_summary_hides_long_values():
     assert hot_switches.summary({})=='-'
 
 
+def test_hot_switches_accepts_all_for_layout_and_skip_intake_subjects(tmp_path):
+    path=write(tmp_path,'CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=all\nCJ_LIO_SKIP_INTAKE_SUBJECTS_JSON=all\n')
+    expected={'CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON':'all','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON':'all'}
+    for role in ('api','worker'):
+        assert hot_switches.read(role,path)==expected
+    assert hot_switches.summary(expected)=='CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=all CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON=all'
+    with pytest.raises(ValueError,match='explicit_hot_switch_lines_required'):
+        hot_switches.read('worker',write(tmp_path,'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=all\n'))
+
+
 def child_recorder(tmp_path,fail_generation=False):
     def child(index):
         def stop(*_):
