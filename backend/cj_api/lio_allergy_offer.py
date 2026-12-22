@@ -203,8 +203,8 @@ def active_allergy(request, state):
 
 # Only preselection needs evidence of a declaration. The answer rewrites above still read the
 # original messages, including possible allergies, language questions and quoted statements.
-_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單幫張製備嚴準認發',
-                            '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单帮张制备严准认发')
+_FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單幫張製備嚴準認發帶攜隨請話樣該實舉裡麵湯醬飯衛醫險腎筆並時動導應著盤誰兒寶媽進',
+                            '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单帮张制备严准认发带携随请话样该实举里面汤酱饭卫医险肾笔并时动导应着盘谁儿宝妈进')
 _ZH_SEVERITY = (r'会?(?:有(?:过敏性)?(?:休克|窒息|生命危险|严重(?:过敏)?反应)|'
                 r'(?:过敏性)?休克|窒息|危及(?:生命)?|致命|很?严重|送医|进医院|出事)')
 _ZH_DISH_SUBJECT = r'(?:这道菜|这个菜|那道菜|那个菜|这盘|这碗|菜里|汤里|酱里|面里|饭里|里面|配料|食材|菜单|餐厅|饭店|店家|店里|后厨|厨师)'
@@ -322,6 +322,11 @@ _ADJUNCT_CLAIM = re.compile(
 )
 _SEVERITY_MODAL = re.compile(
     r'^(?:(?:and|so|plus) )?(?:it|this|that) (?:can|may|might) be (?:fatal|deadly|severe|dangerous|life-threatening)$')
+_ZH_SEVERITY_HEDGE = re.compile(rf'(?:可能性?|会不会){_ZH_SEVERITY}')
+_ZH_SEVERITY_BEFORE = re.compile(rf'(?:可能性?|会不会){_ZH_SEVERITY}$')
+_EN_REACTION_MODAL = re.compile(
+    r'\b(?:can|may|might|could) (?:have|get|experience|cause|lead to) '
+    r'(?:an? )?(?:(?:severe|fatal|deadly|dangerous|life-threatening) )?(?:reactions?|anaphylaxis|shock)\b')
 
 
 def _adjunct(part):
@@ -496,7 +501,7 @@ _ZH_DISH_OR_PLACE = (
     r'(?![我你他她它这那谁][们]?|自己|本人|大家|孩子|朋友|同伴|家人|儿子|女儿|宝宝|老公|老婆|爸爸|妈妈|爸妈)[\u4e00-\u9fff]{2,8})'
 )
 _MEAL_DOUBT = re.compile(
-    rf'(?:我(?:们)?)?(?:还|也)?不(?:太|很)?确定(?:怎么点菜|(?:我们?)?(?:能|可以|应该|该)?[吃点]什么|'
+    rf'(?:我(?:们)?)?(?:还|也)?(?:不(?:太|很)?确定|拿不准)(?:怎么点菜|(?:我们?)?(?:能|可以|应该|该)?[吃点]什么|'
     rf'(?:去哪|哪里|哪儿)(?:家)?(?:餐厅|饭店|饭馆)?(?:吃|吃饭|点菜)|'
     rf'{_ZH_DISH_OR_PLACE}(?:有没有|是否有|是否含(?:有)?|含不含|放没放|加没加|用没用|有无){_FOODS}(?:油|酱|粉|碎|制品|成分)?)'
     r"|(?:(?:and|so) )?(?:(?:i am |i['’]m |we are |we['’]re )?(?:not (?:quite )?(?:sure|certain)|unsure)"
@@ -507,7 +512,11 @@ _MEAL_DOUBT = re.compile(
     rf'there (?:is|are)(?: any)? {_FOODS}(?: oil| sauce| powder| paste)?'
     rf'(?: in (?:it|this|that|there|the (?:dish|food|sauce|soup|meal)))?|'
     rf'(?:(?:this|that|the) (?:dish|food|sauce|soup|meal|menu|item|plate|bowl|restaurant|place|kitchen|chef|cook|'
-    rf'[a-z0-9\'-]+(?: [a-z0-9\'-]+){{0,3}})|it) '
+    rf'[a-z0-9\'-]+(?: [a-z0-9\'-]+){{0,3}})'
+    rf'|(?!(?:i|we|you|he|she|they|my|our|his|her|their|someone|anyone|anybody|nobody|everyone|everybody|'
+    rf'this|that|these|those|there|allergy|allergies)\b)'
+    rf'[a-z0-9\'-]+(?: [a-z0-9\'-]+){{0,3}}'
+    rf'|it) '
     rf'(?:contains?|has|have|uses?|used|includes?) {_FOODS}(?: oil| sauce| powder| paste)?))')
 # A request to make a card is an action, not another declaration or authorization to make a staff card.
 _CARD_REQUEST = re.compile(
@@ -558,8 +567,10 @@ def _independent(part, *, has_retraction=False):
     plain = part.rstrip('.。!！?？;；').strip()
     if not plain:
         return True
-    if not has_retraction and _SEVERITY_MODAL.fullmatch(plain):
-        return True
+    if _SEVERITY_MODAL.fullmatch(plain):
+        return not has_retraction
+    if has_retraction and (_ZH_SEVERITY_HEDGE.search(plain) or _EN_REACTION_MODAL.search(plain)):
+        return False
     if _uncertain(plain) or _DOUBT.search(plain) or _SENTENCE_CHECK.search(plain):
         return False
     if _FINE.search(plain) and not _ASKING.search(part) and _FIND.search(plain) and _UNCERTAIN_CLAIM.search(plain):
@@ -607,7 +618,8 @@ def _declarations(scope):
                     return None
                 parts[index] = ''
                 continue
-            if trigger and _uncertain(part[:trigger.start()], in_claim=True):
+            if trigger and (_uncertain(part[:trigger.start()], in_claim=True)
+                            or _ZH_SEVERITY_BEFORE.search(part[:trigger.start()])):
                 # A standalone hypothetical question can precede an independent real statement.
                 if candidates or any(parts[:index:2]) or not _ASKING.search(raw):
                     return None

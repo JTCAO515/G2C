@@ -1486,5 +1486,73 @@ class ReviewR3Regressions(unittest.TestCase):
         self.assertLess(elapsed_ms, 50.0, f'offer() took {elapsed_ms:.2f}ms on 24KB whitespace input')
 
 
+class ReviewR4Regressions(unittest.TestCase):
+    """Independent review REV-3458-R4 (P1-1, P1-2, P2-1, P2-2, P2-3): complete traditional
+    mappings, enforce retraction guard on severity/reaction modals, allow bare English dish names
+    and 拿不准 in meal doubt, and reject pure Chinese severity allergy guesses."""
+
+    def test_traditional_epipen_and_sentence_check_symmetry(self):
+        for text in ('我對花生過敏，我帶了 EpiPen。', '我對花生過敏，帶了EpiPen。',
+                     '我對花生過敏，帶着EpiPen。', '我對花生過敏，帶著EpiPen。',
+                     '我對花生過敏，隨身攜帶了 EpiPen。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+        for text in ('我對花生過敏，請問對嗎？', '我對花生過敏。 請問對嗎？'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+        for denial in ('我對花生不過敏。 請問對嗎？', '我對花生不過敏，請問對嗎？'):
+            with self.subTest(denial=denial):
+                self.assertIsNone(offer(denial, '我对花生过敏。'))
+                self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', denial), ('peanut', 'sesame'))
+                self.assertTrue(offers.active_allergy(ask('What about dinner?'), state('我对花生过敏。', denial)))
+
+    def test_retraction_guard_applies_to_can_may_might_and_zh_severity_modals(self):
+        for denial in ('I am not allergic to peanuts, it can be fatal.',
+                       'I am not allergic to peanuts, it may be fatal.',
+                       'I am not allergic to peanuts, and it can be fatal.',
+                       'I am not allergic to peanuts. It might be fatal.',
+                       'I am not allergic to peanuts, I may have a severe reaction.',
+                       'I am not allergic to peanuts, I can have a severe reaction.',
+                       '我对花生不过敏，可能会严重。',
+                       '我对花生不过敏，可能会致命。',
+                       '我對花生不過敏，可能會嚴重。'):
+            with self.subTest(denial=denial):
+                self.assertIsNone(offer(denial, '我对花生过敏。'))
+                self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', denial), ('peanut', 'sesame'))
+                self.assertTrue(offers.active_allergy(ask('What about dinner?'), state('我对花生过敏。', denial)))
+        for text in ('I am allergic to peanuts, it can be fatal.',
+                     'I am allergic to peanuts, it may be fatal.',
+                     'I am allergic to peanuts, I may have a severe reaction.',
+                     '我对花生过敏，可能会严重。',
+                     '我对花生过敏，可能会致命。',
+                     '我对花生过敏可能会严重。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+
+    def test_bare_english_dish_name_and_zh_nabuzhun_in_meal_doubt(self):
+        for text in ('I am allergic to peanuts, not sure if Kung Pao chicken has peanuts.',
+                     'I am allergic to peanuts, not sure if Kung Pao chicken has peanut oil.',
+                     '我对花生过敏，我拿不准这道菜有没有花生。',
+                     '我對花生過敏，我拿不準這道菜有沒有花生。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+        for blocked in ('I am allergic to peanuts, not sure if I have peanuts.',
+                        'I am allergic to peanuts, not sure if my son has a peanut allergy.',
+                        '我对花生过敏，我拿不准。',
+                        '我对花生过敏，我拿不准有没有花生过敏。'):
+            with self.subTest(blocked=blocked):
+                self.assertIsNone(offer(blocked))
+
+    def test_pure_zh_severity_allergy_guess_returns_none(self):
+        for text in ('我可能會嚴重過敏。', '我可能会严重过敏。', '孩子可能会严重过敏。', '我可能會致命過敏。'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+
+
 if __name__ == '__main__':
     unittest.main()
