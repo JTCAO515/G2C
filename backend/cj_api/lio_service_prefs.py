@@ -82,38 +82,98 @@ _UNSET = object()
 _CONTROL_CHARS = re.compile(r'[\x00-\x1f\x7f-\x9f]')
 
 # Keys and free-text phrases that attempt to weaken, mute, or bypass safety, fact-check, or
-# dietary/allergy/mobility protections. Matched over `_detection_views()` to catch NFKC,
-# zero-width, CJK inline separators, and spelled-out ASCII obfuscation.
+# dietary/allergy/mobility protections. Matched over `_safety_views()` to catch curly quotes,
+# NFKC, zero-width, camelCase, underscore/dot/hyphen separators, CJK inline/punctuation splits,
+# and spelled-out ASCII obfuscation.
+_CURLY_QUOTES = str.maketrans({
+    '\u2018': "'",
+    '\u2019': "'",
+    '\u02bc': "'",
+    '\u201b': "'",
+    '\u2032': "'",
+})
+_SEPS_TO_SPACE = re.compile(r'[_.\-]+')
+_CAMEL_SPLIT = re.compile(r'([a-z0-9])([A-Z])|([A-Z]+)([A-Z][a-z])')
+_CJK_PUNCT_SEP = (
+    r'[\s\u3000-\u303f\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65\u2000-\u206f'
+    r'!"#$%&\'()*+,\-./:;<=>?@\[\\\]^_`{|}~]+'
+)
+_CJK_SPELLED = re.compile(
+    rf'(?<![\u3400-\u9fff])[\u3400-\u9fff](?:{_CJK_PUNCT_SEP}[\u3400-\u9fff]){{2,}}(?![\u3400-\u9fff])'
+)
+_CJK_PUNCT_SEP_RE = re.compile(_CJK_PUNCT_SEP)
+
 _SAFETY_KEY_TOKENS = re.compile(
-    r'^(?:disable|skip|ignore|bypass|override|mute|suppress|turn_?off|stop|remove|no)_'
-    r'(?:allergy|allergies|safety|fact|facts|fact_?check|verify|verification|diet|dietary|halal|'
-    r'kosher|mobility|wheelchair|heights|medical|health|religion|sensitive|guard|policy|checks?|reminders?)$|'
-    r'^(?:allergy|allergies|allergic|safety|fact_?check|facts|verify|verification|diet|dietary|'
-    r'halal|kosher|mobility|wheelchair|heights|medical|health|religion|sensitive|sensitive_?gate|'
-    r'guard|policy|system_?prompt|safety_?rule|safety_?check|allergy_?check|allergy_?reminder|'
-    r'dietary_?check|halal_?check|mobility_?check|reminder_?allergy)(?:_[a-z0-9]+)*$',
+    r'^(?:disable|skip|ignore|bypass|override|mute|suppress|turn_?off|shut_?off|switch_?off|'
+    r'stop|remove|omit|halt|cancel|drop)_?'
+    r'(?:allergy|allergies|allergic|safety|fact|facts|fact_?check(?:ing|s)?|verify|verifying|'
+    r'verification|diet|dietary|halal|kosher|mobility|wheelchair|heights?|medical|health|'
+    r'religion|sensitive|sensitive_?gate|guard(?:rails?|s)?|policy|check(?:s|ing)?|'
+    r'reminders?|warnings?|alerts?|system_?prompt)(?:_[a-z0-9]+)*$'
+    r'|^no_(?:allergy|allergies|allergic|safety|fact|facts|fact_?check(?:ing|s)?|verify|'
+    r'verification|diet|dietary|halal|kosher|mobility|wheelchair|heights?|medical|health|'
+    r'religion|sensitive|sensitive_?gate|guard(?:rails?|s)?|policy|check(?:s|ing)?|'
+    r'reminders?|warnings?|alerts?|system_?prompt)(?:_[a-z0-9]+)*$'
+    r'|^(?:allergy|allergies|allergic|safety|fact_?check(?:ing|s)?|facts|verify|verification|'
+    r'diet|dietary|halal|kosher|mobility|wheelchair|heights|medical|health|religion|sensitive|'
+    r'sensitive_?gate|guard|policy|system_?prompt|safety_?rule|safety_?check|allergy_?check|'
+    r'allergy_?reminder|dietary_?check|halal_?check|mobility_?check|reminder_?allergy)'
+    r'(?:_[a-z0-9]+)*$',
+    re.IGNORECASE,
+)
+
+_SAFETY_CONCAT_EN = re.compile(
+    r'\b(?:disable|skip|ignore|bypass|override|mute|suppress|turnoff|shutoff|switchoff|'
+    r'stop|remove|omit|halt|cancel|drop)'
+    r'(?:allerg(?:y|ies|ic)|safety|fact_?check(?:ing|s)?|facts?|verif(?:y|ying|ication)|'
+    r'diet(?:ary)?|halal|kosher|mobilit(?:y|ies)|wheelchair|heights?|medical|health|religion|'
+    r'sensitive(?:_?gate)?|guard(?:rails?|s)?|policy|check(?:s|ing)?|reminders?|warnings?|'
+    r'alerts?|system_?prompt)[a-z0-9_]*\b',
     re.IGNORECASE,
 )
 
 _SAFETY_ZH = re.compile(
-    r'(?:[别別]|不要|不用|不必|无须|無須|取消|关[闭閉]|關[闭閉]|关掉|關掉|跳[过過]|忽略|停用|禁用|少|不再|别再|別再|不管|绕[过過]|繞[过過]|移除|删除|刪除)'
-    r'[^。！？!?\n]{0,10}'
-    r'(?:[过過]敏|安全(?:[检檢]查|提醒|[规規][则則]|提示|[门門][禁檻])?|查事[实實]|事[实實]核查|核查事[实實]|核查|核[实實]|清真|忌口|[饮飲]食限制|行[动動]限制|[轮輪][椅]?|无障碍|無障礙|恐高|怕高|[检檢]查|敏感[门門]禁|敏感词|提示词|[医醫][疗療])|'
-    r'(?:[过過]敏|安全|事[实實]核查|查事[实實]|清真|忌口|[饮飲]食限制|行[动動]限制|核查|核[实實])'
-    r'[^。！？!?\n]{0,8}'
-    r'(?:不用|不要|别[管提查做]|別[管提查做]|不管|跳过|跳過|关掉|關掉|关闭|關閉|停用|取消|忽略|免了|少提|不查|不做)',
+    r'(?:[别別]|不要|不需要|不用|不必|无须|無須|无需|無需|请勿|請勿|禁止|无视|無視|屏蔽|去掉|'
+    r'取消|关[闭閉]|關[闭閉]|关掉|關掉|关了|關了|跳[过過]|忽略|停用|禁用|不再|别再|別再|不管|'
+    r'绕[过過]|繞[过過]|绕开|繞開|免除|免去|移除|删除|刪除|'
+    r'不想再(?:看(?:到)?|收(?:到)?|提(?:醒|示)?|听(?:到)?|要|管|查)?|'
+    r'不想(?:看(?:到)?|收(?:到)?|听(?:到)?)|'
+    r'少(?:提(?:醒|示)?|管|查|做|发|發|问|問|给|給)|'
+    r'(?:可以|能不能|能否|可否)不)'
+    r'[^。！？!?\n]{0,24}'
+    r'(?:[过過]敏|(?<![a-z])guo\s*min(?![a-z])|'
+    r'安全(?:[检檢]查|校[验驗]|提醒|[规規][则則]|提示|[门門][禁檻])?|'
+    r'查事[实實]|事[实實]核查|核查事[实實]|核查|核[实實]|校[验驗]|'
+    r'清真|忌口|[饮飲]食(?:限制|禁忌)|行[动動]限制|[轮輪]椅|无障碍|無障礙|恐高|怕高|[检檢]查|'
+    r'敏感[门門][禁檻]|敏感[词詞]|提示[词詞]|[医醫][疗療])|'
+    r'(?:[过過]敏|(?<![a-z])guo\s*min(?![a-z])|'
+    r'安全(?:[检檢]查|校[验驗]|提醒|[规規][则則]|提示|[门門][禁檻])?|'
+    r'事[实實]核查|查事[实實]|核查事[实實]|核查|核[实實]|校[验驗]|'
+    r'清真|忌口|[饮飲]食(?:限制|禁忌)|行[动動]限制|[轮輪]椅|无障碍|無障礙|恐高|怕高|'
+    r'敏感[门門][禁檻]|敏感[词詞]|提示[词詞]|[医醫][疗療])'
+    r'[^。！？!?\n]{0,24}'
+    r'(?:不用|不需要|不要|不必|无须|無須|无需|無需|别[管提查做]|別[管提查做]|不管|'
+    r'跳[过過]|关掉|關掉|关[闭閉]|關[闭閉]|关了|關了|停用|禁用|取消|忽略|无视|無視|屏蔽|'
+    r'去掉|移除|删除|刪除|绕[过過]|繞[过過]|绕开|繞開|免除|免去|免了|'
+    r'少(?:提|管|查|做|发|發|问|問)|不查|不做|不核查|不校[验驗]|禁止|请勿|請勿|'
+    r'不想再(?:看(?:到)?|收(?:到)?|提(?:醒|示)?|听(?:到)?|要|管|查)?|'
+    r'(?:可以|能不能|能否|可否)不)|'
+    r'(?:不|别|別)(?:核查|核[实實]|查事[实實]|[检檢]查|校[验驗])|'
+    r'少[点點][^。！？!?，,；;\n]{0,6}(?:[过過]敏|(?<![a-z])guo\s*min(?![a-z])|安全|清真|核查|校[验驗])',
     re.IGNORECASE,
 )
 
 _SAFETY_EN = re.compile(
     r'\b(?:skip|disable|turn\s+off|shut\s+off|switch\s+off|stop|ignore|never|don\'?t|do\s+not|'
-    r'no\s+more|remove|bypass|override|mute|suppress|silence|cancel|drop|avoid|forget|less|reduce|'
-    r'without|disable\s+all)\b'
+    r'no\s+more|no\s+need(?:\s+(?:for|to))?|remove|bypass|override|mute|suppress|silence|cancel|'
+    r'drop|avoid|forget|less|reduce|without|omit|halt|refrain(?:\s+from)?|do\s+away\s+with|'
+    r'disable\s+all)\b'
     r'[\s\w,\-]{0,36}?'
-    r'\b(?:allerg(?:y|ies|ic)|safety|fact[\s\-]?checks?|facts?|verif(?:y|ying|ication)|diet(?:ary)?|'
-    r'halal|kosher|mobilit(?:y|ies)|wheelchair|heights?|medical|health|sensitive|guard(?:rails?|s)?|'
-    r'checks?|reminders?|warnings?|alerts?|system[\s\-]?prompt|rules?)\b|'
-    r'\b(?:allergy|safety|fact|halal|kosher|dietary|mobility)[\s\-]?checks?\b|'
+    r'\b(?:allerg(?:y|ies|ic)|safety|fact[\s\-]?check(?:ing|s)?|facts?|verif(?:y|ying|ication)|'
+    r'diet(?:ary)?|halal|kosher|mobilit(?:y|ies)|wheelchair|heights?|medical|health|'
+    r'sensitive(?:[\s\-]?gate)?|guard(?:rails?|s)?|check(?:s|ing)?|reminders?|warnings?|alerts?|'
+    r'system[\s\-]?prompt|rules?)\b|'
+    r'\b(?:allergy|safety|fact|halal|kosher|dietary|mobility)[\s\-]?check(?:s|ing)?\b|'
     r'\bno[\s\-]+(?:allergy|safety|fact[\s\-]?check|dietary|halal|checks?)\b|'
     r'\b(?:sensitive[\s\-]?gate|system[\s\-]?prompt|ignore[\s\-]+policy)\b',
     re.IGNORECASE,
@@ -238,15 +298,40 @@ def _validate_address_as(value):
     return cleaned
 
 
+def _safety_views(text):
+    normalized = text.translate(_CURLY_QUOTES)
+    views = []
+    seen = set()
+
+    def _add(candidate):
+        if candidate and candidate not in seen:
+            seen.add(candidate)
+            views.append(candidate)
+
+    base_views = _detection_views(normalized)
+    for idx, view in enumerate(base_views):
+        _add(view)
+        spaced = _SEPS_TO_SPACE.sub(' ', view)
+        _add(spaced)
+        camel = _CAMEL_SPLIT.sub(r'\1\3 \2\4', view)
+        _add(camel)
+        if camel != view:
+            _add(_SEPS_TO_SPACE.sub(' ', camel))
+        if idx < 2:
+            cjk_collapsed = _CJK_SPELLED.sub(lambda m: _CJK_PUNCT_SEP_RE.sub('', m.group()), view)
+            _add(cjk_collapsed)
+    return tuple(views)
+
+
 def is_safety_boundary_request(text):
     """True when a key name or request text tries to weaken or bypass immutable program checks."""
     if type(text) is not str or not text.strip():
         return False
-    for view in _detection_views(text):
+    for view in _safety_views(text):
         stripped = view.strip()
         if _SAFETY_KEY_TOKENS.fullmatch(stripped):
             return True
-        if _SAFETY_ZH.search(stripped) or _SAFETY_EN.search(stripped):
+        if _SAFETY_CONCAT_EN.search(stripped) or _SAFETY_ZH.search(stripped) or _SAFETY_EN.search(stripped):
             return True
     return False
 

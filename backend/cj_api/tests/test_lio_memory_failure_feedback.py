@@ -1,6 +1,7 @@
 """L1 tests for R-4 (#2674) memory failure classification, de-identified eval feedback, and zero-PII stats."""
 import json
 from pathlib import Path
+import time
 import unittest
 
 from cj_api.lio_memory_failure_feedback import (
@@ -14,6 +15,7 @@ from cj_api.lio_memory_failure_feedback import (
     build_default_case_bank,
     classify_memory_failure,
     find_matching_case,
+    find_pii,
     generate_deidentified_case,
     is_memory_failure_complaint,
     load_case_bank,
@@ -109,6 +111,41 @@ class DeidentifiedFeedbackTests(unittest.TestCase):
         self.assertEqual(deident_findings(cleaned), [])
         for secret in ('陈明宇', 'G2C@42', 'alice.zhang@example.com', '138-1234-5678', 'E12345678', '11010519900101123X', 'CA981', 'G1234', 'ORD-99887766', '1208'):
             self.assertNotIn(secret, cleaned)
+
+    def test_ascii_email_matching_preserves_prefix_and_percent_local_part(self):
+        self.assertEqual(scrub_pii('邮箱alice@example.com'), '邮箱[EMAIL]')
+        self.assertEqual(find_pii('邮箱alice@example.com'), ['[EMAIL]'])
+        self.assertEqual(scrub_pii('alice.zhang+tag@sub.example.co.uk'), '[EMAIL]')
+        self.assertEqual(find_pii('alice.zhang+tag@sub.example.co.uk'), ['[EMAIL]'])
+        self.assertEqual(scrub_pii('a%b@example.com'), '[EMAIL]')
+        self.assertEqual(find_pii('a%b@example.com'), ['[EMAIL]'])
+
+    def test_b1_regex_linear_time_on_20k_inputs(self):
+        payloads = (
+            ('a_dot_b_20k', 'a.b' * 6667),
+            ('han_20k', '张' * 20000),
+            ('digits_20k', '1' * 20000),
+            ('a_at_b_10k', 'a' * 5000 + '@' + 'b' * 5000),
+            ('a_20k', 'a' * 20000),
+            ('name_round2_20k', '我叫' + '张' * 20000),
+            ('name_split_20k', '我叫张三' + '张' * 10000 + '我叫李四' + '李' * 10000),
+            ('order_ws_20k', 'order' + ' ' * 20000 + '!'),
+            ('passport_ws_20k', 'passport' + ' ' * 20000 + '!'),
+            ('flight_ws_20k', 'flight' + ' ' * 20000 + '!'),
+            ('train_ws_20k', 'train' + ' ' * 20000 + '!'),
+            ('room_ws_20k', 'room' + ' ' * 20000 + '!'),
+            ('contact_ws_20k', 'contact' + ' ' * 20000 + '!'),
+        )
+        for label, text in payloads:
+            with self.subTest(payload=label):
+                t0 = time.perf_counter()
+                scrub_pii(text)
+                scrub_dt = time.perf_counter() - t0
+                t1 = time.perf_counter()
+                find_pii(text)
+                find_dt = time.perf_counter() - t1
+                self.assertLess(scrub_dt, 0.05, f'scrub_pii({label}) took {scrub_dt:.4f}s')
+                self.assertLess(find_dt, 0.05, f'find_pii({label}) took {find_dt:.4f}s')
 
     def test_case_bank_file_validates_and_matches_builder(self):
         self.assertTrue(CASE_BANK_PATH.exists(), 'eval/multiturn/memory_failure_cases.v1.json missing')

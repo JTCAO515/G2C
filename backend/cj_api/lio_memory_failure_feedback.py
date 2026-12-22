@@ -122,21 +122,21 @@ _TOPIC_PATTERNS = (
 # `eval.multiturn.deident.RULES` (flight/train/booking/order/room numbers, names, hotels).
 _SCRUB_RULES = (
     (re.compile(r'G2C\s*[@＠]\s*\d+'), '[TEST_ACCOUNT]'),
-    (re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+'), '[EMAIL]'),
+    (re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+'), '[EMAIL]'),
     (re.compile(r'\b[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\b', re.IGNORECASE), '[DEVICE_ID]'),
     (re.compile(r'\bD\d-[0-9a-f]{12}\.[\w-]+'), '[INVITE_CODE]'),
-    (re.compile(r'(?:订单号|确认号|单号|预订号|pnr|order\s*(?:no\.?|number|id|#)?|booking\s*(?:no\.?|number|ref(?:erence)?|code|#)?|confirmation\s*(?:no\.?|number|code|#)?|reservation\s*(?:no\.?|number|code|#)?)\s*[:：#]?\s*[A-Za-z0-9-]{4,}', re.IGNORECASE), '[BOOKING_REF]'),
+    (re.compile(r'(?:订单号|确认号|单号|预订号|pnr|order(?:\s*(?:no\.?|number|id|#))?|booking(?:\s*(?:no\.?|number|ref(?:erence)?|code|#))?|confirmation(?:\s*(?:no\.?|number|code|#))?|reservation(?:\s*(?:no\.?|number|code|#))?)\s*(?:[:：#]\s*)?[A-Za-z0-9-]{4,}', re.IGNORECASE), '[BOOKING_REF]'),
     (re.compile(r'\b(?:ORD|HTL|BK|CNFM|RES)-[A-Za-z0-9]{4,}\b', re.IGNORECASE), '[BOOKING_REF]'),
-    (re.compile(r'(?:护照号?|passport\s*(?:no\.?|number|#)?)\s*[:：#]?\s*[A-Za-z]{1,2}\d{6,9}', re.IGNORECASE), '[PASSPORT]'),
+    (re.compile(r'(?:护照号?|passport(?:\s*(?:no\.?|number|#))?)\s*(?:[:：#]\s*)?[A-Za-z]{1,2}\d{6,9}', re.IGNORECASE), '[PASSPORT]'),
     (re.compile(r'\b[A-Z]{1,2}\d{7,9}\b'), '[ID_OR_PASSPORT]'),
     (re.compile(r'(?<!\d)(?:\+?\d[\d\s\-().]{8,}\d)(?!\d)'), '[PHONE]'),
-    (re.compile(r'(?:航班号?|flight\s*(?:no\.?|number)?)\s*[:：#]?\s*[A-Z0-9]{2}\s?\d{2,4}\b', re.IGNORECASE), '[FLIGHT_NO]'),
+    (re.compile(r'(?:航班号?|flight(?:\s*(?:no\.?|number))?)\s*(?:[:：#]\s*)?[A-Z0-9]{2}\s?\d{2,4}\b', re.IGNORECASE), '[FLIGHT_NO]'),
     (re.compile(r'(?<![A-Za-z0-9])[A-Z]{2}\d{2,4}(?![A-Za-z0-9])'), '[FLIGHT_NO]'),
-    (re.compile(r'(?:车次|train\s*(?:no\.?|number)?)\s*[:：#]?\s*[GDCTZK]\d{1,4}\b', re.IGNORECASE), '[TRAIN_NO]'),
+    (re.compile(r'(?:车次|train(?:\s*(?:no\.?|number))?)\s*(?:[:：#]\s*)?[GDCTZK]\d{1,4}\b', re.IGNORECASE), '[TRAIN_NO]'),
     (re.compile(r'(?<![A-Za-z0-9])[GDCTZK]\d{2,4}(?![A-Za-z0-9])'), '[TRAIN_NO]'),
-    (re.compile(r'(?:房间号?|room\s*(?:no\.?|number|#)?)\s*[:：#]?\s*\d{3,5}\b', re.IGNORECASE), '[ROOM_NO]'),
+    (re.compile(r'(?:房间号?|room(?:\s*(?:no\.?|number|#))?)\s*(?:[:：#]\s*)?\d{3,5}\b', re.IGNORECASE), '[ROOM_NO]'),
     (re.compile(r'(?:我叫|姓名[:：]?|联系人[:：]?)\s*[\u4e00-\u9fff]{2,4}'), '[NAME]'),
-    (re.compile(r'\b(?:my name is|contact\s*[:#]?)\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}', re.IGNORECASE), '[NAME]'),
+    (re.compile(r'\b(?:my name is|contact(?:\s*[:#])?)\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}', re.IGNORECASE), '[NAME]'),
     (re.compile(r'\b(?:Mr|Mrs|Ms|Dr)\.\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}'), '[NAME]'),
     (re.compile(r'(?:住在|入住)\s*[\u4e00-\u9fffA-Za-z0-9]{2,20}(?:酒店|宾馆|饭店|民宿)'), '[HOTEL]'),
     (re.compile(r'\b(?:staying at|booked at)\s+(?:the\s+)?[A-Z][A-Za-z0-9 &\'-]{1,35}(?:Hotel|Inn|Suites|Resort|Lodge)\b'), '[HOTEL]'),
@@ -379,11 +379,12 @@ def scrub_pii(text):
     """Strip personal identifiers from free text for diagnostics (never used verbatim in evals)."""
     if type(text) is not str:
         return ''
-    current = masked(text)
+    current = text
     for _ in range(3):
         updated = current
         for pattern, replacement in _SCRUB_RULES:
             updated = pattern.sub(replacement, updated)
+        updated = masked(updated)
         if updated == current:
             break
         current = updated
