@@ -17,6 +17,8 @@ enum LioJourneyFailure: Error, Equatable {
     case unknownAction
     /// 503 `busy`: nothing was written; the same request may be sent again after `Retry-After`.
     case busy
+    /// 409 `already_imported` (4.5): this journey already recorded device import consent under another action id.
+    case alreadyImported
     /// No answer (offline, timed out), 503 `unavailable`, or a reply this build cannot read. For a write the
     /// outcome is unknown: reconcile by the same id.
     case unavailable
@@ -72,6 +74,10 @@ enum LioJourneyFailure: Error, Equatable {
     func decline(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/proposals/decline", body) }
     func undo(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/undo", body) }
     func end(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/end", body) }
+    /// 4.5: record explicit consent and optionally import NEEDS trip details in one transaction.
+    func deviceImport(_ body: Data) async throws -> JourneyV1.WriteResult {
+        try await write("v1/journey/device-import", body)
+    }
 
     /// 4.3: the result of an earlier write, by its id.
     func action(_ id: String) async throws -> JourneyV1.WriteResult {
@@ -124,6 +130,7 @@ enum LioJourneyFailure: Error, Equatable {
         case (400, .dependencyMissing): throw LioJourneyFailure.dependencyMissing
         case (400, _), (413, _), (415, _): throw LioJourneyFailure.invalidRequest
         case (404, .unknownAction): throw LioJourneyFailure.unknownAction
+        case (409, _): throw LioJourneyFailure.alreadyImported
         case (503, .busy): throw LioJourneyFailure.busy
         default: throw LioJourneyFailure.unavailable
         }

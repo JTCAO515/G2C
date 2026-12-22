@@ -50,6 +50,7 @@ from cj_strict_json import compact
 DOMAIN = 'journey-confirmation-v1'
 WISH_OPS = frozenset({'wish_add', 'wish_remove', 'wish_to_day'})
 FACT_OPS = frozenset({'set_fact', 'fixed_item_upsert', 'fixed_item_remove'})
+IMPORT_OPS = frozenset({'set_fact', 'fixed_item_upsert'})
 FACT_FIELDS = frozenset({'arrival', 'departure', 'party_size', 'pace'})
 # (required, optional) fields of the wish ops, as trip_ops._ARGS for the Trip ops; the edit_trip schema is built
 # from both tables.
@@ -102,6 +103,10 @@ class Refused(Exception):
     def __init__(self, reason, index=None, detail=''):
         super().__init__(f'{reason} at op {index}: {detail}' if detail else reason)
         self.reason, self.index = reason, index
+
+
+class DeviceImportConflict(Exception):
+    """The journey already recorded a different device import consent action (JOURNEY@1 4.5, HTTP 409)."""
 
 
 @dataclass(frozen=True)
@@ -678,7 +683,97 @@ class JourneyOps:
                 cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND ended_action_id=%s', (self.scope, action_id))
                 if cur.fetchone() is not None:   # an App end (4.4)
                     found = WriteResult(action_id, 'saved')
+            if found is None:
+                cur.execute('SELECT device_import_at FROM cj_journey WHERE scope=%s AND device_import_action_id=%s',
+                            (self.scope, action_id))
+                row = cur.fetchone()
+                if row is not None:   # a consent-only record written through JourneyStore.record_device_import (4.5)
+                    found = self._with_import_time(WriteResult(action_id, 'saved'), row[0])
             return found
+
+    @_app_write
+    def device_import(self, request):
+        """``POST /v1/journey/device-import`` (4.5): ``{client_action_id, journey_id, consent, ops}`` with
+        ``expected_needs_version`` iff ``ops`` is non-empty.
+
+        Updates ``cj_journey.device_import_action_id`` in the same transaction as the NEEDS import and the
+        ``cj_trip_ops_basis`` row (matching :meth:`JourneyStore.record_device_import` and trigger ``cj_journey_order``
+        without opening a second connection that would deadlock on the scope lock or split consent from the import).
+        """
+        action_id = self._app_id(request, {'client_action_id', 'journey_id', 'consent', 'ops'},
+                                 {'expected_needs_version'})
+        if type(request['journey_id']) is not str:
+            raise ValueError('journey id required')
+        if type(request['consent']) is not bool or request['consent'] is not True:
+            raise ValueError('explicit consent required')
+        ops = request['ops']
+        if type(ops) is not list or len(ops) > MAX_OPS:
+            raise ValueError('bounded ops list required')
+        has_ops = bool(ops)
+        for index, op in enumerate(ops):
+            if type(op) is not dict or op.get('op') not in IMPORT_OPS:
+                return self._not_saved(action_id, Refused(
+                    'invalid', index, 'device import only accepts set_fact and fixed_item_upsert'))
+        if has_ops != ('expected_needs_version' in request):
+            return self._not_saved(action_id, Refused(
+                'invalid', None, 'expected_needs_version goes with imported ops, and only with them'))
+        if has_ops and type(request['expected_needs_version']) is not int:
+            return self._not_saved(action_id, Refused('invalid', None, 'expected_needs_version must be an integer'))
+        request_sha = self._request_sha('device_import', request)
+        with self.repository.transaction(before_lock=self._fence if has_ops and self.needs_scope else None) as cur:
+            previous = self._previous(cur, action_id, request_sha)
+            if previous is not None:
+                if previous.state == 'saved':
+                    stored = self.store.journey_in(cur, request['journey_id'])
+                    if stored is not None and stored.device_import_action_id == action_id:
+                        return self._with_import_time(previous, stored.device_import_at)
+                    return WriteResult(action_id, 'not_saved', 'id_reused')
+                if (previous.state == 'not_saved' and previous.reason == 'id_reused' and not has_ops
+                        and self._consent_only_match(cur, request['journey_id'], action_id)):
+                    stored = self.store.journey_in(cur, request['journey_id'])
+                    return self._with_import_time(WriteResult(action_id, 'saved'), stored.device_import_at)
+                return previous
+            try:
+                journey = self._journey(cur, request['journey_id'])
+                if journey.device_import_action_id is not None:
+                    raise DeviceImportConflict('device import consent already recorded')
+                if has_ops:
+                    plan = self._plan(cur, journey, None, ops, action_id=action_id)
+                    if request['expected_needs_version'] != plan.needs_base:
+                        raise Refused('version', None, 'trip facts changed')
+                else:
+                    plan = _Plan()
+            except Refused as refused:
+                return self._not_saved(action_id, refused)
+            # Write-once consent slot (0068 cj_journey_order stamps device_import_at with clock_timestamp()).
+            cur.execute('UPDATE cj_journey SET device_import_action_id=%s WHERE scope=%s AND journey_id=%s',
+                        (action_id, self.scope, journey.journey_id))
+            _committed, needs_version = self._commit(cur, journey, None, plan, action_id=action_id,
+                                                     basis=OPS_USER_BASIS, ops=ops, request_sha=request_sha)
+            updated = self.store.journey_in(cur, journey.journey_id)
+            return self._with_import_time(
+                WriteResult(action_id, 'saved', diff=tuple(plan.diff), needs_version=needs_version),
+                updated.device_import_at)
+
+    @staticmethod
+    def _with_import_time(result, imported_at):
+        if imported_at is None:
+            return result
+        return WriteResult(result.action_id, result.state, result.reason, result.trip, result.diff,
+                           result.proposal_ref, dict(result.detail, device_import_at=_iso(imported_at)),
+                           result.needs_version, result.feasibility)
+
+    def _consent_only_match(self, cur, journey_id, action_id):
+        """True only when ``action_id`` exists solely as ``cj_journey.device_import_action_id`` on ``journey_id``."""
+        stored = self.store.journey_in(cur, journey_id)
+        if stored is None or stored.device_import_action_id != action_id:
+            return False
+        cur.execute('SELECT 1 FROM cj_trip_ops_basis WHERE scope=%s AND action_id=%s '
+                    'UNION ALL SELECT 1 FROM cj_trip_ops_proposal WHERE scope=%s AND %s IN (lio_action_id,decided_action_id) '
+                    'UNION ALL SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,created_action_id) '
+                    'UNION ALL SELECT 1 FROM cj_trip_receipt WHERE scope=%s AND action_id=%s',
+                    (self.scope, action_id) * 4)
+        return cur.fetchone() is None
 
     def prompt_file(self, *, as_of=None):
         """Section 4 of the new chain's prompt (``TurnState.trip``): ``(saved, preview, version)``.

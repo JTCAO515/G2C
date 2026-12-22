@@ -196,6 +196,123 @@ final class LioJourneyStore {
         return await write(actionID) { try await self.client.end(body) }
     }
 
+    /// Fields on the active journey that the traveler can clear back to missing or remove (ADR-0014 §8).
+    enum ClearableField: Sendable, Equatable {
+        case arrival
+        case departure
+        case partySize
+        case pace
+        case fixedItem(id: String)
+
+        var op: JourneyV1.Op {
+            let missing = JourneyV1.Value.object(["state": .string("missing")])
+            let emptyEvent = JourneyV1.Value.object([
+                "date": missing, "time": missing, "timezone": missing, "place": missing
+            ])
+            switch self {
+            case .arrival: return .setFact("arrival", emptyEvent)
+            case .departure: return .setFact("departure", emptyEvent)
+            case .partySize: return .setFact("party_size", missing)
+            case .pace: return .setFact("pace", missing)
+            case .fixedItem(let id): return .fixedItemRemove(id)
+            }
+        }
+    }
+
+    /// Canonical request body for `POST /v1/journey/device-import` (JOURNEY@1 4.5).
+    static func deviceImportBody(actionID: String, journeyID: String, expectedNeedsVersion: Int?,
+                                 ops: [JourneyV1.Op]) throws -> Data {
+        guard actionID.hasPrefix("app-"), actionID.utf8.count <= 128,
+              actionID.wholeMatch(of: /app-[A-Za-z0-9_.:-]+/) != nil,
+              ops.count <= 50,
+              ops.allSatisfy({ $0.name == "set_fact" || $0.name == "fixed_item_upsert" })
+        else { throw LioJourneyFailure.invalidRequest }
+        var body: [String: JourneyV1.Value]
+        if ops.isEmpty {
+            body = [
+                "client_action_id": .string(actionID),
+                "consent": .bool(true),
+                "journey_id": .string(journeyID),
+                "ops": .array([])
+            ]
+        } else {
+            // Reuse `JourneyV1.opsBody` so the wire version key stays owned by `CJTripClient`.
+            let opsData = try JourneyV1.opsBody(
+                actionID: actionID, journeyID: journeyID, tripID: nil, expectedVersion: 0,
+                expectedNeedsVersion: expectedNeedsVersion, ops: ops
+            )
+            guard case .object(var fields) = try JourneyV1.Value.json(opsData) else {
+                throw LioJourneyFailure.invalidRequest
+            }
+            fields.removeValue(forKey: "trip_id")
+            fields.removeValue(forKey: "expected_version")
+            fields["consent"] = .bool(true)
+            body = fields
+        }
+        let encoded = JourneyV1.Value.object(body).encoded
+        guard encoded.count <= JourneyV1.maximumRequestBytes else { throw LioJourneyFailure.invalidRequest }
+        return encoded
+    }
+
+    /// 4.5: record explicit consent and optionally upload local NEEDS trip details. Never creates a journey or sends
+    /// anything unless `consent` is `true`.
+    func deviceImport(consent: Bool, ops: [JourneyV1.Op] = [],
+                      actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard consent else { return .failed(.invalidRequest) }
+        let mine = generation
+        if snapshot?.journey == nil, await ensure() == nil {
+            return .failed(mine == generation ? (readFailure ?? .unavailable) : .accountChanged)
+        }
+        guard mine == generation else { return .failed(.accountChanged) }
+        guard let snapshot, let journey = snapshot.journey else { return .failed(readFailure ?? .unavailable) }
+        let body: Data
+        do {
+            body = try Self.deviceImportBody(
+                actionID: actionID, journeyID: journey.journeyID,
+                expectedNeedsVersion: ops.isEmpty ? nil : (snapshot.facts?.needsVersion ?? 0),
+                ops: ops
+            )
+        } catch {
+            return .failed(.invalidRequest)
+        }
+        return await write(actionID) { try await self.client.deviceImport(body) }
+    }
+
+    /// 4.1 / ADR-0014 §8: clear one saved trip detail field or remove one fixed item (flight/hotel) on the active
+    /// journey. Never creates a journey implicitly.
+    func clearField(_ field: ClearableField, actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let snapshot, let journey = snapshot.journey else { return .failed(.invalidRequest) }
+        let body: Data
+        do {
+            body = try JourneyV1.opsBody(
+                actionID: actionID, journeyID: journey.journeyID, tripID: snapshot.trip?.tripID,
+                expectedVersion: snapshot.trip?.version ?? 0,
+                expectedNeedsVersion: snapshot.facts?.needsVersion ?? 0,
+                ops: [field.op]
+            )
+        } catch {
+            return .failed(.invalidRequest)
+        }
+        return await write(actionID) { try await self.client.apply(body) }
+    }
+
+    /// 4.1 / ADR-0014 §8: remove one wish from the active journey. Never creates a journey implicitly.
+    func removeWish(_ wishID: String, actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let snapshot, let journey = snapshot.journey else { return .failed(.invalidRequest) }
+        let body: Data
+        do {
+            body = try JourneyV1.opsBody(
+                actionID: actionID, journeyID: journey.journeyID, tripID: snapshot.trip?.tripID,
+                expectedVersion: snapshot.trip?.version ?? 0,
+                expectedNeedsVersion: snapshot.facts?.needsVersion ?? 0,
+                ops: [.wishRemove(wishID)]
+            )
+        } catch {
+            return .failed(.invalidRequest)
+        }
+        return await write(actionID) { try await self.client.apply(body) }
+    }
+
     /// Asks the server about every unresolved write. A write found (saved or not) leaves the list and the journey
     /// is read again; a write still missing stays while it may be on its way (`inFlightWindow`).
     func reconcile() async {

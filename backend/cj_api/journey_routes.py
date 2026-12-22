@@ -29,7 +29,7 @@ from cj_message.needs_binding import needs_scope_for
 from cj_trip.auth_boundary import Boundary
 from cj_trip.domain import Conflict, Denied
 from cj_trip.journey import JourneyConfirm, JourneyStore
-from cj_trip.journey_ops import JourneyOps, Refused, WriteResult, _iso, retryable
+from cj_trip.journey_ops import DeviceImportConflict, JourneyOps, Refused, WriteResult, _iso, retryable
 
 from .history_routes import _query
 from .lio_dialogue_routes import _json
@@ -114,6 +114,13 @@ def _wire(result):
     return result
 
 
+def _device_import_wire(result):
+    data = result.wire()
+    if result.state == 'saved' and 'device_import_at' in result.detail:
+        data['device_import_at'] = result.detail['device_import_at']
+    return data
+
+
 def register_journey_routes(app, database, checker, signer):
     """Register the JOURNEY@1 routes, only while CJ_JOURNEY is `on` (otherwise nothing changes)."""
     if not journey_enabled():
@@ -138,6 +145,8 @@ def register_journey_routes(app, database, checker, signer):
     def failure(error):
         if isinstance(error, UnknownAction):
             return _error(404, 'unknown_action')
+        if isinstance(error, DeviceImportConflict):
+            return _error(409, 'already_imported')
         if isinstance(error, Refused):   # confirmation: no action id of its own
             if error.reason == 'dependency_missing':
                 return _error(400, 'dependency_missing')
@@ -244,6 +253,23 @@ def register_journey_routes(app, database, checker, signer):
     @app.post('/v1/journey/end')
     async def end(request: Request):
         return await write(request, ('client_action_id', 'journey_id'), lambda ops: ops.end)
+
+    @app.post('/v1/journey/device-import')
+    async def device_import(request: Request):
+        token = _token(request)
+        if token is None:
+            return _error(401, 'unauthenticated')
+        if request.scope['query_string']:
+            return _error(400, 'invalid_request')
+        try:
+            value = await body(request, ('client_action_id', 'journey_id', 'consent', 'ops'),
+                               ('expected_needs_version',))
+        except BodyError as error:
+            return _error(error.status, 'invalid_request' if error.status < 500 else 'unavailable')
+        except (ValueError, UnicodeError, RecursionError):
+            return _error(400, 'invalid_request')
+        action_id = value.get('client_action_id') if type(value.get('client_action_id')) is str else None
+        return await run(token, lambda ops, owner: _device_import_wire(ops.device_import(value)), action_id=action_id)
 
     @app.get('/v1/journey/actions')
     async def actions(request: Request):
