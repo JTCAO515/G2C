@@ -1554,5 +1554,31 @@ class ReviewR4Regressions(unittest.TestCase):
                 self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
 
 
+class ReviewR5Regressions(unittest.TestCase):
+    """Independent review REV-3458-R5 (P1-1): reject Chinese severity hedges even when modifiers or allergens intervene before the trigger."""
+
+    def test_zh_severity_hedges_with_modifiers_or_allergens_before_trigger_return_none(self):
+        for text in (
+                '我可能会严重地过敏。',
+                '我可能會嚴重地過敏。',
+                '我可能会致命地过敏。',
+                '我可能会很严重地过敏。',
+                '我会不会严重地过敏。',
+                '我可能会严重地对花生过敏。',
+                '我可能会严重花生过敏。',
+                '我可能會嚴重花生過敏。',
+                '我可能会严重对花生过敏。',
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+
+    def test_positive_zh_severity_declarations_after_trigger_still_preselect(self):
+        for text in ('我对花生过敏可能会严重。', '我对花生过敏，可能会严重。'):
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), ('peanut',))
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+
+
 if __name__ == '__main__':
     unittest.main()

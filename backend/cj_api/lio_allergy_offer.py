@@ -323,7 +323,6 @@ _ADJUNCT_CLAIM = re.compile(
 _SEVERITY_MODAL = re.compile(
     r'^(?:(?:and|so|plus) )?(?:it|this|that) (?:can|may|might) be (?:fatal|deadly|severe|dangerous|life-threatening)$')
 _ZH_SEVERITY_HEDGE = re.compile(rf'(?:可能性?|会不会){_ZH_SEVERITY}')
-_ZH_SEVERITY_BEFORE = re.compile(rf'(?:可能性?|会不会){_ZH_SEVERITY}$')
 _EN_REACTION_MODAL = re.compile(
     r'\b(?:can|may|might|could) (?:have|get|experience|cause|lead to) '
     r'(?:an? )?(?:(?:severe|fatal|deadly|dangerous|life-threatening) )?(?:reactions?|anaphylaxis|shock)\b')
@@ -619,7 +618,7 @@ def _declarations(scope):
                 parts[index] = ''
                 continue
             if trigger and (_uncertain(part[:trigger.start()], in_claim=True)
-                            or _ZH_SEVERITY_BEFORE.search(part[:trigger.start()])):
+                            or _ZH_SEVERITY_HEDGE.search(part[:trigger.start()])):
                 # A standalone hypothetical question can precede an independent real statement.
                 if candidates or any(parts[:index:2]) or not _ASKING.search(raw):
                     return None
