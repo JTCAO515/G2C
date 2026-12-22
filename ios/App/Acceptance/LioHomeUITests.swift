@@ -2238,6 +2238,8 @@ import CryptoKit
         XCTAssertFalse(app.staticTexts[fixed].exists)
         firstDay.tap()
         XCTAssertTrue(app.staticTexts[fixed].waitForExistence(timeout: 6))
+        for _ in 0..<3 where show.frame.maxY > composer.frame.minY - 12 { app.swipeUp() }
+        XCTAssertTrue(show.isHittable, app.debugDescription)
         show.tap()
 
         XCTAssertTrue(app.navigationBars[trips].waitForExistence(timeout: 8))
@@ -2267,11 +2269,37 @@ import CryptoKit
         app.buttons["lio.trip.select-day.1"].tap()
         XCTAssertTrue(hotel.waitForExistence(timeout: 8))
         let fixedStatus = app.staticTexts[chinese ? "固定安排" : "Fixed plan"]
-        if fixedStatus.frame.maxY > app.tabBars.firstMatch.frame.minY - 12 { app.swipeUp() }
-        XCTAssertTrue(fixedStatus.isHittable)
-        XCTAssertLessThanOrEqual(fixedStatus.frame.maxY, app.tabBars.firstMatch.frame.minY)
-        waitForStillScreen(app)
-        try app.auditOnceSettled(for: .all)
+        if fixedStatus.frame.maxY > app.tabBars.firstMatch.frame.minY - 12 {
+            // #3429: at AX5 the timeline is taller than one screen. Audit the top first while the title, map,
+            // Apple privacy notice and legal link sit cleanly below the navigation bar, then scroll down and
+            // audit the lower stops with only contrast already scrolled above the navigation bar set aside (#1501).
+            let navBottom = app.navigationBars.firstMatch.frame.maxY
+            let tripTitle = app.staticTexts[chinese ? "北京三日行" : "Three days in Beijing"]
+            for _ in 0..<3 {
+                if tripTitle.exists && tripTitle.frame.minY >= navBottom { break }
+                app.swipeDown()
+            }
+            waitForStillScreen(app)
+            try app.auditOnceSettled(for: .all, exemptContrastUnderTabBarEdge: true)
+            let topAttachment = XCTAttachment(screenshot: app.screenshot())
+            topAttachment.name = "trip-timeline-\(language)-\(appearance)-\(largest ? "largest" : "normal")-top"
+            topAttachment.lifetime = .keepAlways
+            add(topAttachment)
+
+            for _ in 0..<3 {
+                if fixedStatus.isHittable && fixedStatus.frame.maxY <= app.tabBars.firstMatch.frame.minY - 12 { break }
+                app.swipeUp()
+            }
+            XCTAssertTrue(fixedStatus.isHittable)
+            XCTAssertLessThanOrEqual(fixedStatus.frame.maxY, app.tabBars.firstMatch.frame.minY)
+            waitForStillScreen(app)
+            try app.auditOnceSettled(for: .all, exemptContrastAboveNavigationBar: true)
+        } else {
+            XCTAssertTrue(fixedStatus.isHittable)
+            XCTAssertLessThanOrEqual(fixedStatus.frame.maxY, app.tabBars.firstMatch.frame.minY)
+            waitForStillScreen(app)
+            try app.auditOnceSettled(for: .all)
+        }
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "trip-timeline-\(language)-\(appearance)-\(largest ? "largest" : "normal")"
         attachment.lifetime = .keepAlways
@@ -4500,18 +4528,33 @@ extension XCUIApplication {
     /// `exemptContrastUnderStatusBar` (one case only, testExplorationQuestionsLargeText): a contrast issue reported
     /// twice whose element reaches into the status bar's band is kept as evidence instead of failing. Every other
     /// issue still fails.
+    ///
+    /// `exemptContrastUnderTabBarEdge` / `exemptContrastAboveNavigationBar` (one helper only, `exerciseTrip` when
+    /// a tall AX5 timeline must be audited in top and bottom viewports): the top pass sets aside contrast on elements
+    /// crossing the translucent tab bar's top edge (which the bottom pass then audits in full), and the bottom pass
+    /// sets aside contrast on elements already scrolled completely above the navigation bar (which the top pass
+    /// already audited in full). Both retain evidence; thresholds and every other issue are unchanged.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
                                      exemptContrastUnderStatusBar: Bool = false,
+                                     exemptContrastAboveNavigationBar: Bool = false,
+                                     exemptContrastUnderTabBarEdge: Bool = false,
                                      _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
         let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
         XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
-        if types.contains(.contrast) { try auditContrastTwice(issueHandler, exemptUnderStatusBar: exemptContrastUnderStatusBar) }
+        if types.contains(.contrast) {
+            try auditContrastTwice(issueHandler,
+                                   exemptUnderStatusBar: exemptContrastUnderStatusBar,
+                                   exemptAboveNavigationBar: exemptContrastAboveNavigationBar,
+                                   exemptUnderTabBarEdge: exemptContrastUnderTabBarEdge)
+        }
         let rest = types.subtracting(.contrast)
         if !rest.isEmpty { try performAccessibilityAudit(for: rest) { issue in try issueHandler?(issue) ?? false } }
     }
 
     @MainActor private func auditContrastTwice(_ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)?,
-                                               exemptUnderStatusBar: Bool) throws {
+                                               exemptUnderStatusBar: Bool,
+                                               exemptAboveNavigationBar: Bool,
+                                               exemptUnderTabBarEdge: Bool) throws {
         // Element details and screenshots are read after each audit: reading them inside the handler breaks the audit.
         var firstSample: [XCUIAccessibilityAuditIssue] = []
         try performAccessibilityAudit(for: .contrast) { issue in
@@ -4569,6 +4612,23 @@ extension XCUIApplication {
             }
             if !underBar.isEmpty { Self.keepEvidence(underBar, of: self, name: "contrast-under-status-bar-exempt") }
             confirmed = confirmed.filter { issue in !underBar.contains { $0 === issue } }
+        }
+        if exemptUnderTabBarEdge {
+            let underBarEdge = confirmed.filter { issue in
+                guard let element = issue.element, element.exists else { return false }
+                let frame = element.frame
+                return frame.maxY > barTop && !tabFrames.contains(frame)
+            }
+            if !underBarEdge.isEmpty { Self.keepEvidence(underBarEdge, of: self, name: "contrast-under-tab-bar-edge-exempt") }
+            confirmed = confirmed.filter { issue in !underBarEdge.contains { $0 === issue } }
+        }
+        if exemptAboveNavigationBar, let maxBarBottom = barBottoms.max() {
+            let aboveBar = confirmed.filter { issue in
+                guard let element = issue.element, element.exists else { return false }
+                return element.frame.maxY <= maxBarBottom
+            }
+            if !aboveBar.isEmpty { Self.keepEvidence(aboveBar, of: self, name: "contrast-above-navigation-bar-exempt") }
+            confirmed = confirmed.filter { issue in !aboveBar.contains { $0 === issue } }
         }
         let secondOnly = secondSample.filter { !firstKeys.contains(Self.auditKey($0)) }
         if !secondOnly.isEmpty { Self.keepEvidence(secondOnly, of: self, name: "contrast-second-sample-only") }
