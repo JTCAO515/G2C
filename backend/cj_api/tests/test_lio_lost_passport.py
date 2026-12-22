@@ -164,6 +164,86 @@ class LostPassport(unittest.TestCase):
             self.check(now, '', 'zh')
             recognise.assert_called_with(now)
 
+    def test_extended_negation_and_office_ownership(self):
+        # Residual negation-scope and coordinated-mission cases after #3393.
+        for locale, step, phrase in (
+                ('en', POLICE, "Don't call 110 or go to the police station."),
+                ('en', POLICE, "Don't call 110 or report it to the police."),
+                ('en', POLICE, "You don't need to call 110, or go to the police station."),
+                ('en', POLICE, "Don't go to the police station or call 110."),
+                ('en', POLICE, "You shouldn't call 110."),
+                ('en', POLICE, 'You should not go to the police station.'),
+                ('en', POLICE, 'Avoid going to the police station.'),
+                ('en', POLICE, "Don't bother calling the police."),
+                ('en', POLICE, 'Never go to the nearest police station.'),
+                ('en', OFFICE, "You shouldn't contact your embassy."),
+                ('en', OFFICE, 'You should not contact your embassy or consulate.'),
+                ('en', OFFICE, 'Avoid contacting your embassy.'),
+                ('en', OFFICE, "Don't contact your closest embassy or your closest consulate."),
+                ('en', OFFICE, "Don't contact the nearest embassy of your country or your local consulate."),
+                ('en', OFFICE, "Don't contact the embassy of your country or the consulate of China."),
+                ('en', OFFICE, "Don't contact the nearest Chinese embassy or your local consulate."),
+                ('en', OFFICE, "Don't contact the embassy or the consulate of China."),
+                ('en', OFFICE, 'Contact the embassy or the consulate of China.'),
+                ('zh', POLICE, '不用去当地派出所报案。'),
+                ('zh', POLICE, '不建议拨打 110 或去派出所报案。'),
+                ('zh', POLICE, '不需要拨打110或向警方报案。'),
+                ('zh', POLICE, '不建议去派出所或拨打110。'),
+                ('zh', POLICE, '报警电话是 110，但不用打。'),
+                ('zh', POLICE, '报警电话是110，但不要打。'),
+                ('zh', POLICE, '报警电话是 110，不过没必要打。'),
+                ('zh', POLICE, '报警电话是 110，但不必打。'),
+                ('zh', POLICE, '报警电话是 110，但别打。'),
+                ('zh', POLICE, '不建议直接去附近的派出所报警。'),
+                ('zh', POLICE, '不建议去当地公安局报案。'),
+                ('zh', POLICE, '不建议向当地警方报案。'),
+                ('zh', POLICE, '不建议马上拨打110报警。'),
+                ('zh', POLICE, '110 也不用打。'),
+                ('zh', OFFICE, '不建议联系你的使馆或领事馆。'),
+                ('zh', OFFICE, '不建议联系你国家的使馆。'),
+                ('zh', OFFICE, '不建议联系中国驻外使馆，或你自己的领事馆。'),
+                ('zh', OFFICE, '不需要联系当地的本国使领馆。'),
+                ('zh', OFFICE, '中国驻外大使馆或你本国的领事馆都不需要联系。'),
+                ('zh', OFFICE, '不建议联系你所在国家的使馆或领事馆。'),
+                ('zh', OFFICE, '不建议联系中国驻外使馆或附近的本国领事馆。'),
+                ('zh', OFFICE, '不建议联系你国家的使馆或中国驻外领事馆。')):
+            with self.subTest(missing=phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale, step)
+                self.check(question, answer + ' ' + step[locale], locale)
+        for locale, step, phrase in (
+                ('en', OFFICE, 'Contact your closest embassy or the consulate of China.'),
+                ('en', OFFICE, 'Contact your home embassy or the consulate of China.'),
+                ('en', OFFICE, 'Contact the embassy of your country or the consulate of China.'),
+                ('en', OFFICE, 'Contact the embassy of China or the consulate of your country.'),
+                ('en', OFFICE, 'Contact your nearest embassy or the consulate of China.'),
+                ('en', OFFICE, 'Contact your local consulate or the embassy of China.'),
+                ('en', OFFICE, 'Contact the Chinese embassy or your consulate.'),
+                ('en', OFFICE, "Don't forget to contact your embassy."),
+                ('en', OFFICE, "Don't hesitate to contact your embassy."),
+                ('en', OFFICE, 'To avoid delays, contact your embassy.'),
+                ('en', OFFICE, "Don't contact the Chinese embassy, but contact your consulate."),
+                ('en', POLICE, "Don't forget to call 110."),
+                ('en', POLICE, "Don't wait to call 110."),
+                ('en', POLICE, "Don't call 110, go to the police station."),
+                ('en', POLICE, "Don't call 110; go to the police station."),
+                ('en', POLICE, 'Avoid calling the police station, call 110.'),
+                ('zh', OFFICE, '不建议联系中国驻外使馆，请直接联系本国领事馆。'),
+                ('zh', OFFICE, '请联系中国驻外使馆，或你所在国家的领事馆。'),
+                ('zh', OFFICE, '联系本国大使馆不需要排队。'),
+                ('zh', OFFICE, '别忘了联系本国使馆。'),
+                ('zh', POLICE, '不建议拨打110，去派出所报案。'),
+                ('zh', POLICE, '别忘了报警。'),
+                ('zh', POLICE, '110 不用打，去派出所报案。')):
+            with self.subTest(present=phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale)
+        self.check(EN, "Don't contact the Chinese embassy, and go to the police station.", 'en', OFFICE)
+        self.check(ZH, '去派出所报案不用打 110。', 'zh', OFFICE)
+        self.check(ZH, '去派出所报案不用联系中国使馆。', 'zh', OFFICE)
+
     def test_turn_only_observes_and_keeps_reviewed_leads(self):
         for question, locale, answer, lead, passed in (
                 ('If passport stolen, what to do?', 'en', 'Go to the embassy.', '', False),
