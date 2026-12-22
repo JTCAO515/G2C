@@ -1,6 +1,6 @@
 """#3029: the memory-erasure recovery tool without a database (the PG suite memory_erasure_recover runs it for real).
 
-Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S26
+Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S27
 sources, the A segment's statements and the release-tool wrapper.
 """
 import ast
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
 S20, S21, S22, S24 = 'd3258b21', '64d6a23a0', 'a9451bcd0', 'bf49cd6e9'
 S26 = '0633624a444438387485f8bc482214d390e3ec50'
+S27 = '380bb37cf59568c9df0143aa8b7abb631e597fb1'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -87,11 +88,21 @@ CHANGED_S26 = {
 
 
 def test_pinned_sources_are_s26():
-    assert tool.PINNED_SOURCES is tool.S26_SOURCES
-    assert tool.PINNED_SOURCES.keys() == tool.S24_SOURCES.keys()
-    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S24_SOURCES[path]} == CHANGED_S26
-    for path, expected in tool.PINNED_SOURCES.items():
+    assert tool.S26_SOURCES.keys() == tool.S24_SOURCES.keys()
+    assert {path for path, h in tool.S26_SOURCES.items() if h != tool.S24_SOURCES[path]} == CHANGED_S26
+    for path, expected in tool.S26_SOURCES.items():
         assert sha256(git_show(S26, path)).hexdigest() == expected, path
+
+
+CHANGED_S27 = {'deploy/hk/configuration.py'}
+
+
+def test_pinned_sources_are_s27():
+    assert tool.PINNED_SOURCES is tool.S27_SOURCES
+    assert tool.PINNED_SOURCES.keys() == tool.S26_SOURCES.keys()
+    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S26_SOURCES[path]} == CHANGED_S27
+    for path, expected in tool.PINNED_SOURCES.items():
+        assert sha256(git_show(S27, path)).hexdigest() == expected, path
 
 
 def test_s26_registry_matches_only_its_own_bytes(inventory):
@@ -571,7 +582,7 @@ def test_safe_text_keeps_fixed_literals_only():
     assert tool._safe(ValueError('a' * 200)) == 'ValueError'
 
 
-@pytest.mark.parametrize('source', [S24, S26])
+@pytest.mark.parametrize('source', [S24, S26, S27])
 def test_safe_messages_are_literals_of_the_pinned_sources(source):
     sources = ''.join(git_show(source, path).decode('utf-8') for path in tool.PINNED_SOURCES if path.endswith('.py'))
     for message in tool.SAFE_MESSAGES:
@@ -823,7 +834,7 @@ def pin_check():
 
 
 def test_pin_mismatches_lists_what_differs_or_is_absent():
-    files = {path: git_show(S26, path) for path in tool.PINNED_SOURCES}
+    files = {path: git_show(S27, path) for path in tool.PINNED_SOURCES}
     assert tool.pin_mismatches(files.get) == []
     files['backend/cleanup/cj_cleanup/store.py'] += b'\n'
     del files['deploy/hk/checkpoint.py']
@@ -833,7 +844,7 @@ def test_pin_mismatches_lists_what_differs_or_is_absent():
 def test_verify_sources_reads_the_pinned_files_under_the_root(tmp_path):
     for path in tool.PINNED_SOURCES:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes(git_show(S26, path))
+        (tmp_path / path).write_bytes(git_show(S27, path))
     tool.verify_sources(tmp_path)
     (tmp_path / 'backend/cleanup/cj_cleanup/coordinator.py').write_bytes(git_show(S22, 'backend/cleanup/cj_cleanup/coordinator.py'))
     with pytest.raises(tool.Refused) as caught:
@@ -842,13 +853,15 @@ def test_verify_sources_reads_the_pinned_files_under_the_root(tmp_path):
 
 
 def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old_one(pin_check, capsys):
-    assert pin_check.main(['--commit', S26]) == 0
+    assert pin_check.main(['--commit', S27]) == 0
     assert json.loads(capsys.readouterr().out) == dict(
         result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[], registry_sha16='37a458aee3b1c5d9',
         pinned_registry_sha16='37a458aee3b1c5d9')
+    assert pin_check.main(['--commit', S26]) == 1
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27)
     assert pin_check.main(['--commit', S24]) == 1
     assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26)
-    # Preserve the original 12 S22 mismatches plus the two new ones on S26.
+    # Preserve the original 12 S22 mismatches plus the two new ones on S26/S27.
     assert pin_check.main(['--commit', S22]) == 1
     value = json.loads(capsys.readouterr().out)
     assert value['result'] == pin_check.MISMATCH and value['registry_sha16'] == '4e3f868625a24084'
@@ -863,7 +876,7 @@ def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old
 def test_the_pin_check_on_an_extracted_tree(pin_check, tmp_path, capsys):
     for path in tool.PINNED_SOURCES:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes(git_show(S26, path))
+        (tmp_path / path).write_bytes(git_show(S27, path))
     assert pin_check.main(['--root', str(tmp_path)]) == 0
     assert json.loads(capsys.readouterr().out)['mismatched'] == []
     (tmp_path / 'backend/memory/cj_memory/runtime.py').write_bytes(b'x')

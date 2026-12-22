@@ -18,8 +18,8 @@ primary = int(primary_raw)
 release = runpy.run_path(str(CODE / 'prepare-release-20261119.py'))
 context = release['main'].__globals__
 transport = runpy.run_path(str(CODE / 's54-release-relay.py'))
-policy = (STATE / 'policy-88ee21d4-80892308-20261221.json').read_bytes()
-assert sha256(policy).hexdigest() == 'd87b4dd62a4bd20d21b3bcdece755ee023fbfbfc55961fb34aef93436ea132c9'
+policy = (STATE / 'policy-827ec5dd-380bb37c-20261222.json').read_bytes()
+assert sha256(policy).hexdigest() == 'd7b316f43767a512641538f61850932bc8d4dd26643a2c37b5d3a98b026a59bf'
 require_source_abi = context['require_source_abi']
 context['require_source_abi'] = lambda actual, _: require_source_abi(actual, json.loads(policy))
 
