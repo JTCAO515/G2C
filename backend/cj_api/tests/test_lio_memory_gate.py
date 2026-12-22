@@ -98,6 +98,33 @@ class Switch(unittest.TestCase):
         with self.assertLogs('cj_usage.audit', 'WARNING'):
             self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
 
+    def test_all_enables_gate_for_every_account_only_when_exact(self):
+        self.use(subjects='all')
+        self.assertEqual(gate.gate_subjects(), frozenset())
+        self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
+        self.use('0', 'all')
+        self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
+        self.use('on', 'all')
+        with self.assertLogs('cj_usage.audit', 'WARNING'):
+            self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
+        self.use('1', 'all')
+        self.assertEqual(gate.gate_subjects(), gate.EVERYONE)
+        self.assertTrue(gate.gate_for(scope_for(ISSUER, ALICE)))
+        self.assertTrue(gate.gate_for(scope_for(ISSUER, BOB)))
+        self.assertTrue(gate.gate_for(scope_for(ISSUER, 'anyone')))
+        self.assertFalse(gate.gate_for(None))
+        for bad in ('ALL', ' all ', 'all ', ' all', '"all"', 'not json'):
+            with self.subTest(bad=bad):
+                self.use('1', bad)
+                with self.assertLogs('cj_usage.audit', 'WARNING'):
+                    self.assertEqual(gate.gate_subjects(), frozenset())
+                self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
+        for closed in ('["all"]', '[]', '', '  '):
+            with self.subTest(closed=closed):
+                self.use('1', closed)
+                self.assertFalse(gate.gate_for(scope_for(ISSUER, ALICE)))
+                self.assertFalse(gate.gate_for(scope_for(ISSUER, BOB)))
+
 
 class Cue(unittest.TestCase):
     def test_preferences_are_cues(self):

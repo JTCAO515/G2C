@@ -46,8 +46,8 @@ CJ_HOTEL_INTERNAL_SUBJECTS_JSON	服务端	旅行服务与业务	HK Beta	限定�
 CJ_HOT_SWITCHES	服务端	运维与性能	HK Beta	启用 HUP 热更基础设施	API+Worker	0 / 1，缺省 0	受审挂载、权限、无重复配置、API 多进程与 worker 重执行	重建服务	已有启用后的启动摘要和轮换日志。加每实例证据	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		deploy/hk/hot_switches.py:33
 CJ_JOURNEY	服务端	行程与提醒	HK Beta	JOURNEY@1 API 路由	API	off / on，缺省 off	#2789、迁移及客户端。操作仍须旅客确认	条件热更或重建	接口与一账号单有效旅程规则	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/journey_routes.py:52
 CJ_LIO_ALLERGY_NO_GUARANTEE	服务端	对话与呈现	HK Beta	过敏回答替换无依据的保证	Worker	0 / 1，缺省 0	过敏上下文，旧链与新链	条件热更或重建	合成餐饮回合的固定替换及非过敏对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_safety.py:584
-CJ_LIO_ANSWER_LAYOUT	服务端	对话与呈现	HK Beta	选择回答排版	API+Worker	flat / one-screen，缺省 flat	one-screen 必须有有效受邀名单。App 排版能力	条件热更或重建	渲染用 wire 布局及名单外对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_answer_layout.py:19
-CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON	服务端	对话与呈现	依宿主	缩小回答排版试点	API+Worker	非空唯一受邀账号 JSON 数组。one-screen 下缺失会报错	ANSWER_LAYOUT。禁止展示成员	不可直接更改	合成名单内外排版。返回仅匹配结果	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_answer_layout.py:27
+CJ_LIO_ANSWER_LAYOUT	服务端	对话与呈现	HK Beta	选择回答排版	API+Worker	flat / one-screen，缺省 flat	one-screen 必须有有效受邀名单。App 排版能力	条件热更或重建	渲染用 wire 布局及名单外对照	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_answer_layout.py:20
+CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON	服务端	对话与呈现	依宿主	缩小回答排版试点	API+Worker	非空唯一受邀账号 JSON 数组 / 字面 all。one-screen 下缺失会报错	ANSWER_LAYOUT。禁止展示成员	不可直接更改	合成名单内外排版。返回仅匹配结果	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_answer_layout.py:28
 CJ_LIO_ANSWER_RICH	服务端	对话与呈现	HK Beta	丰富的回答载荷	API	off / on，缺省 off	App 可解析 rich 对象。实体/卡片各自独立开关	条件热更或重建	API 输出选用的富结构和旧客户端负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_entities.py:56
 CJ_LIO_ARRIVAL_BUTTON	服务端	对话与呈现	HK Beta	入口与落地回答的抵达模式按钮	Worker	off / on，缺省 off	已发行且支持 G2CArrivalModeEnabled 的 App	条件热更或重建	回答带可用按钮且老版本不会误导	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_followups.py:66
 CJ_LIO_CARDS	服务端	对话与呈现	HK Beta	回答中的结构化展示卡	API+Worker	off / on，缺省 off	对应工具与客户端卡片能力	条件热更或重建	wire 卡片和空结果负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_cards.py:46
@@ -81,8 +81,8 @@ CJ_LIO_INTAKE_TURNS	服务端	对话与呈现	HK Beta	规划 intake 感知已回
 CJ_LIO_MEMORY_CHAT_ACTIONS	服务端	记忆、隐私与擦除	HK Beta	从对话执行停用或更改记忆	Worker	off / on，缺省 off	MEMORY_COMMANDS=on。只对授权对象	条件热更或重建	操作回执、拥有者负例和相同动作的 readback	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_memory_chat_actions.py:27
 CJ_LIO_MEMORY_COMMANDS	服务端	记忆、隐私与擦除	HK Beta	程序响应记忆指令及一次性提示	Worker	off / on，缺省 off	MEMORY_GUARD=on 才启用	条件热更或重建	合成指令的实际响应、提取和写入分支	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_memory_commands.py:35
 CJ_LIO_MEMORY_CONSENT_REQUIRED	服务端	记忆、隐私与擦除	HK Beta	要求受控的敏感记忆同意路径	API+Worker	0 / 1，缺省 0	既有同意、撤回、持久化及删除规则	条件热更或重建	无同意/撤回负例和同意后合法读写	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_memory_consent.py:26
-CJ_LIO_MEMORY_EXTRACT_GATE	服务端	记忆、隐私与擦除	HK Beta	对记忆提取应用额外限制	Worker	0 / 1，缺省 0	有效名单和既有 scope	重建服务	合成内外账号提取分支	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		backend/cj_api/lio_memory_gate.py:34
-CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON	服务端	记忆、隐私与擦除	依宿主	限定提取限制试点范围	Worker	唯一非空字符串名单 JSON。缺省无有效名单	MEMORY_EXTRACT_GATE、名单禁止展示	不可直接更改	合成账号有/无命中	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_memory_gate.py:43
+CJ_LIO_MEMORY_EXTRACT_GATE	服务端	记忆、隐私与擦除	HK Beta	对记忆提取应用额外限制	Worker	0 / 1，缺省 0	有效名单和既有 scope	重建服务	合成内外账号提取分支	用原批准流程恢复上一配置，重建涉及角色并复核。数据变化另核		backend/cj_api/lio_memory_gate.py:35
+CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON	服务端	记忆、隐私与擦除	依宿主	限定提取限制试点范围	Worker	唯一非空字符串名单 JSON / 字面 all。缺省无有效名单	MEMORY_EXTRACT_GATE、名单禁止展示	不可直接更改	合成账号有/无命中	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_memory_gate.py:44
 CJ_LIO_MEMORY_FENCE_ONLY	服务端	记忆、隐私与擦除	HK Beta	读取记忆异常时进入只维持围栏的模式	Worker	off / on，缺省 off	任何围栏、撤回和拒绝仍生效	条件热更或重建	故障注入下无记忆、围栏仍有效	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/memory/cj_memory/runtime.py:52
 CJ_LIO_MEMORY_GUARD	服务端	记忆、隐私与擦除	HK Beta	控制对话记忆保护层	Worker	off / on，缺省 off	已接受的写入约束。关闭前核连带开关	条件热更或重建	合成写证据和同意负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_plan_memory.py:74
 CJ_LIO_MEMORY_MASK	服务端	记忆、隐私与擦除	HK Beta	按停用条目收窄回复和遮蔽来源	Worker	off / on，缺省 off	P-3、擦除后引用边界	条件热更或重建	以合成材料证实外发上下文边界	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/memory/cj_memory/given.py:32
@@ -108,9 +108,9 @@ CJ_LIO_READ_LEASE	服务端	运维与性能	HK Beta	只读 Lio API 参与退役�
 CJ_LIO_SAFETY_FIRST	服务端	对话与呈现	HK Beta	高风险优先走固定安全提示	Worker	0 / 1，缺省 0	审定分类与线索。安全审批	条件热更或重建	路由、固定提示、无越权写入	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_safety_first.py:22
 CJ_LIO_SAFETY_LINES	服务端	对话与呈现	HK Beta	在回答加入指定安全提示	Worker	0 / 1，缺省 0	匹配安全类别和审定文案	条件热更或重建	正负例输出及副作用核对	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_safety.py:215
 CJ_LIO_SAVE_WORDING	服务端	对话与呈现	HK Beta	提示区分行程卡的保存表述	Worker	0 / 1，缺省 0	实际答复提示版本	条件热更或重建	脱敏模板标记与合成回答	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/message/cj_message/lio_prompt.py:300
-CJ_LIO_SKIP_INTAKE	服务端	对话与呈现	HK Beta	通用问题跳过规划 intake 模型请求	API+Worker	0 / 1，缺省 0	名单。共享配置 同名迁移兼容	条件热更或重建	合成请求的实际分支和计量	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_intake_skip.py:82
-CJ_LIO_SKIP_INTAKE_LATER	服务端	对话与呈现	HK Beta	扩大到符合条件的后续回合	API+Worker	0 / 1，缺省 0	SKIP_INTAKE 与名单	条件热更或重建	多轮正负例分支与计量	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_intake_skip.py:110
-CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON	服务端	对话与呈现	依宿主	限定跳过 intake 的账号	API+Worker	唯一 JSON 数组。缺省不选账号	SKIP_INTAKE。隐藏成员	不可直接更改	合成名单内外分支	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_intake_skip.py:82
+CJ_LIO_SKIP_INTAKE	服务端	对话与呈现	HK Beta	通用问题跳过规划 intake 模型请求	API+Worker	0 / 1，缺省 0	名单。共享配置 同名迁移兼容	条件热更或重建	合成请求的实际分支和计量	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_intake_skip.py:85
+CJ_LIO_SKIP_INTAKE_LATER	服务端	对话与呈现	HK Beta	扩大到符合条件的后续回合	API+Worker	0 / 1，缺省 0	SKIP_INTAKE 与名单	条件热更或重建	多轮正负例分支与计量	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_intake_skip.py:115
+CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON	服务端	对话与呈现	依宿主	限定跳过 intake 的账号	API+Worker	唯一 JSON 数组 / 字面 all。缺省不选账号	SKIP_INTAKE。隐藏成员	不可直接更改	合成名单内外分支	保留原有控制面。经责任人授权，按原入口恢复并复核		backend/cj_api/lio_intake_skip.py:85
 CJ_LIO_TARGETED_MAX	服务端	模型与工具	HK Beta	指定回答用更高推理强度	Worker	0 / 1，缺省 0	适配的 DeepSeek answer 路径，计量和额度	条件热更或重建	实际 provider payload 脱敏字段及账本	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/agent/cj_agent/lio_thinking.py:70
 CJ_LIO_TASKS	服务端	对话与呈现	HK Beta	识别旅行或商务任务	Worker	0 / 1，缺省 0	场景包、城市、工具目录及风险规则	条件热更或重建	合成任务分类和实际工具筛选	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_tasks.py:60
 CJ_LIO_TIMELINE_STATUS	服务端	对话与呈现	HK Beta	返回对话时间线状态	API	0 / 1，缺省 0	App 支持、同账号访问边界	条件热更或重建	路由及授权正负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_timeline_status.py:28

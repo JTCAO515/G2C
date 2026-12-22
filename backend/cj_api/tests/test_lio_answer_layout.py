@@ -83,6 +83,23 @@ class Switch(unittest.TestCase):
             self.assertEqual(answer_prompt('zh', layout=layout.prompt_layout(value)), answer_prompt('zh'))
         self.assertNotEqual(answer_prompt('zh', layout='one-screen'), answer_prompt('zh'))
 
+    def test_all_enables_one_screen_for_every_account_only_when_exact(self):
+        with env('flat', 'all'):
+            self.assertEqual(layout.subjects(), frozenset())
+            self.assertIsNone(layout.answer_layout(ONE, 'How do I pay with Alipay?'))
+        with env('one-screen', 'all'):
+            self.assertEqual(layout.subjects(), layout.EVERYONE)
+            self.assertEqual(layout.answer_layout(ONE, 'How do I pay with Alipay?'), 'split')
+            self.assertEqual(layout.answer_layout(OTHER, 'How do I pay with Alipay?'), 'split')
+            self.assertEqual(layout.answer_layout('m4-synthetic-cohort-01', 'How do I pay with Alipay?'), 'split')
+            self.assertEqual(layout.answer_layout(None, 'How do I pay with Alipay?'), 'single')
+            self.assertEqual(layout.answer_layout('', 'How do I pay with Alipay?'), 'single')
+            self.assertEqual(layout.answer_layout(ONE, 'who are you'), 'single')
+        for bad in ('ALL', ' all ', 'all ', ' all', '["all"]', '"all"', '[]', '', 'not json'):
+            with self.subTest(bad=bad), env('one-screen', bad):
+                with self.assertRaises(ValueError):
+                    layout.subjects()
+
 
 class Actions(unittest.TestCase):
     def test_payment_and_taxi_questions_get_fixed_buttons(self):

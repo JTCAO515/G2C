@@ -98,6 +98,7 @@ from pathlib import Path
 if not __debug__:raise SystemExit('run with assertions on (python3 -E, no -O)')
 SUBJECTS='CJ_BETA_SUBJECTS_JSON';DEMO='CJ_BETA_DEMO_SUBJECTS_JSON'
 GATE='CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'   # full Lio list in common.env (P3-8); optional
+EVERYONE='all'
 POOL='CJ_SIGNIN_POOL_SUBJECTS_JSON'               # the formal pool subjects (#2565); the first add writes the line
 TYPED=('CJ_BETA_TYPED_MEMORY_POLICY_B64','CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64')
 MESSAGE='CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON'
@@ -193,8 +194,9 @@ def majority(typed,run,demo):
     outliers=[[i,differing(template,subject_memory(typed,run,s))] for i,s in enumerate(demo) if i not in inside]
     return template,dict(sha256=digest(key.encode('utf8')),shared=len(members),demo=len(demo),outliers=outliers)
 def gate_list(raw):
-    """The memory-gate list as backend/cj_api/lio_memory_gate.py accepts it (distinct names, none blank), else refused.
+    """The memory-gate list as backend/cj_api/lio_memory_gate.py accepts it (distinct names, none blank, or `all`), else refused.
     An empty or blank value is off for everybody there: refused here too (delete the line or make it full by hand)."""
+    if raw==EVERYONE:return EVERYONE
     try:g=json.loads(raw)
     except (ValueError,RecursionError):g=None
     assert type(g) is list and all(type(x) is str and x.strip() for x in g) and len(set(g))==len(g),\
@@ -220,7 +222,8 @@ def templates(files):
     assert type(message) is list and set(demo)<=set(message),MESSAGE+' must list every demo subject; nothing written'
     gate=value(common,GATE)
     if gate is not None:
-        assert set(demo)<=set(gate_list(gate)),GATE+' must list every demo subject (a full list); nothing written'
+        g=gate_list(gate)
+        if g!=EVERYONE:assert set(demo)<=set(g),GATE+' must list every demo subject (a full list); nothing written'
     for s in demo:
         assert s in typed['collection']['profiles'] and s in run['collection']['collection']['profiles'] and s in run['selections'],\
             'a demo subject without a memory profile or selection; nothing written'
@@ -243,7 +246,7 @@ def add(files,new):
     rk=one_of(worker,RUN);run=policy_decode(rk,value(worker,rk))
     message=json.loads(value(api,MESSAGE))
     gate=None if value(common,GATE) is None else gate_list(value(common,GATE))
-    assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])|set(gate or ())),\
+    assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])|(set() if gate in (None,EVERYONE) else set(gate))),\
         'a new subject is already in a memory roster; nothing written'
     pool=None if value(common,POOL) is None else pool_list(value(common,POOL),demo)
     for s in new:
@@ -252,7 +255,7 @@ def add(files,new):
         run['selections'][s]=t['selection']
     common_new=with_value(with_value(common,SUBJECTS,dumps_like(value(common,SUBJECTS),subjects+new)),
                           DEMO,dumps_like(value(common,DEMO),demo+new))
-    if gate is not None:common_new=with_value(common_new,GATE,dumps_like(value(common,GATE),gate+new))
+    if gate not in (None,EVERYONE):common_new=with_value(common_new,GATE,dumps_like(value(common,GATE),gate+new))
     common_new=(appended(common_new,POOL,json.dumps(new,separators=(',',':'))) if pool is None
                 else with_value(common_new,POOL,dumps_like(value(common,POOL),pool+new)))
     out=dict(common=common_new,
@@ -296,7 +299,9 @@ def sizes(files):
     demo=json.loads(value(common,DEMO) or '[]')
     out=dict(subjects=len(json.loads(value(common,SUBJECTS) or '[]')),demo=len(demo))
     if value(common,GATE) is not None:
-        try:g=gate_list(value(common,GATE));out.update(memory_gate=len(g),memory_gate_full=set(demo)<=set(g))
+        try:
+            g=gate_list(value(common,GATE))
+            out.update(memory_gate=EVERYONE if g==EVERYONE else len(g),memory_gate_full=True if g==EVERYONE else set(demo)<=set(g))
         except AssertionError:out.update(memory_gate=None,memory_gate_full=False)   # the other sizes still print
     if value(common,POOL) is not None:
         try:out.update(pool=len(pool_list(value(common,POOL),demo)))
