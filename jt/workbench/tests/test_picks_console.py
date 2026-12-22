@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import asyncio
 import json
 import os
 import re
@@ -19,11 +20,12 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from fastapi.testclient import TestClient
 
 from jt.workbench import picks_protocol as proto
-from jt.workbench.app import SESSION_COOKIE, create_app
+from jt.workbench.app import SESSION_COOKIE, ProxyEntry, create_app
 from jt.workbench.auth import Auth
 from jt.workbench.picks_console import ROOT
+from jt.workbench.picks_store import FactRecord, PicksError, PicksStore
 from jt.workbench.security import new_token, token_digest
-from jt.workbench.store import Account, MemoryStore, Role, Session
+from jt.workbench.store import Account, AuditResult, MemoryStore, Role, Session
 
 ORIGIN = "https://127.0.0.1:8443"
 NOW = 1_797_928_000  # 2026-12-22 16:26:40+08:00 (UTC+8)
@@ -36,7 +38,7 @@ def desk():
     clock = SimpleNamespace(now=NOW)
     store = MemoryStore()
     auth = Auth(store, clock=lambda: clock.now, monotonic=lambda: NOW)
-    app = create_app(auth)
+    app = create_app(auth, picks=PicksStore())
     clients = {}
     for user, role in (
         ("author", Role.ADMIN),
@@ -133,8 +135,86 @@ def test_nav_auth_csrf_csp_and_no_private_key_in_web_modules(desk):
         for node in ast.walk(tree):
             if isinstance(node, ast.Name):
                 assert node.id not in forbidden_names, f"{filename} references {node.id}"
+            elif isinstance(node, ast.Attribute):
+                assert node.attr not in forbidden_names, f"{filename} accesses {node.attr}"
             elif isinstance(node, ast.alias):
                 assert node.name not in forbidden_names, f"{filename} imports {node.name}"
+
+
+def _asgi_get(app, *, host: str, path: str, cookie: str = "") -> tuple[int, str]:
+    headers = [(b"host", host.encode()), (b"x-forwarded-proto", b"https")]
+    if cookie:
+        headers.append((b"cookie", cookie.encode()))
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "GET",
+        "scheme": "http",
+        "path": path,
+        "raw_path": path.encode(),
+        "query_string": b"",
+        "root_path": "",
+        "headers": headers,
+        "client": None,
+        "server": (host, 80),
+    }
+    sent: list[dict] = []
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        sent.append(message)
+
+    asyncio.run(app(scope, receive, send))
+    start = next(msg for msg in sent if msg["type"] == "http.response.start")
+    body = b"".join(msg.get("body", b"") for msg in sent if msg["type"] == "http.response.body")
+    return start["status"], body.decode("utf-8")
+
+
+def test_picks_disabled_by_default_and_proxy_guard():
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    store.save_account(Account("admin", Role.ADMIN))
+    token, csrf = new_token(), new_token()
+    store.save_session(token_digest(token), Session("admin", Role.ADMIN, csrf, NOW + 7200, NOW + 900))
+
+    default_app = create_app(auth)
+    assert not hasattr(default_app.state, "picks")
+    with TestClient(default_app, base_url=ORIGIN, follow_redirects=False) as client:
+        client.cookies.set(SESSION_COOKIE, token)
+        home = client.get("/")
+        assert home.status_code == 200
+        assert ROOT not in home.text
+        accounts = client.get("/admin/accounts")
+        assert accounts.status_code == 200
+        assert ROOT not in accounts.text
+        for path in (ROOT, f"{ROOT}/corrections", f"{ROOT}/pl_bj_huaerdaofu", f"{ROOT}/export/beijing.json"):
+            assert client.get(path).status_code == 404
+
+    proxy = ProxyEntry("jtadmin.go2china.space", lambda: None)
+    proxy_app = create_app(auth, proxy=proxy)
+    assert not any(getattr(route, "path", "").startswith(ROOT) for route in proxy_app.routes)
+    home_status, home_html = _asgi_get(
+        proxy_app, host=proxy.host, path="/", cookie=f"{SESSION_COOKIE}={token}"
+    )
+    assert home_status == 200
+    assert ROOT not in home_html
+    picks_status, _ = _asgi_get(
+        proxy_app, host=proxy.host, path=ROOT, cookie=f"{SESSION_COOKIE}={token}"
+    )
+    assert picks_status == 404
+
+    class NonMemoryStore(MemoryStore):
+        pass
+
+    with pytest.raises(ValueError, match="local in-memory workbench"):
+        create_app(auth, proxy=proxy, picks=PicksStore())
+    with pytest.raises(ValueError, match="local in-memory workbench"):
+        create_app(Auth(NonMemoryStore(), clock=lambda: NOW, monotonic=lambda: NOW), picks=PicksStore())
+    with pytest.raises(ValueError, match="HK requests cannot share a rehearsal"):
+        create_app(auth, hk_release=True, picks=PicksStore())
 
 
 def test_pilot_default_list_and_filters(desk):
@@ -463,7 +543,7 @@ def test_one_click_revoke_and_correction_ticket_linkage(desk):
     admin_detail = reviewer[0].get(f"{ROOT}/{place_id}").text
     assert ticket_id in admin_detail and ticket_reason in admin_detail and "已确认撤章" in reviewer[0].get(f"{ROOT}/corrections").text
 
-    # Dismissing an invalid ticket does not bump revision.
+    # Dismissing an invalid ticket requires dual review (author != reviewer) and does not bump revision.
     assert _post(
         author,
         f"{ROOT}/corrections",
@@ -471,9 +551,88 @@ def test_one_click_revoke_and_correction_ticket_linkage(desk):
     ).status_code == 303
     corr_html2 = author[0].get(f"{ROOT}/corrections").text
     ticket_id2 = re.search(r"工单 <code>([a-f0-9]{16})</code>.*?False report", corr_html2, re.S).group(1)
-    assert _post(author, f"{ROOT}/corrections/{ticket_id2}/dismiss", {"note": "Not reproducible"}).status_code == 303
+    assert "双人复核约束：工单创建人不可自行驳回" in corr_html2
+    assert _post(author, f"{ROOT}/corrections/{ticket_id2}/dismiss", {"note": "Not reproducible"}).status_code == 403
+    assert any(
+        ev.actor == "author"
+        and ev.result == AuditResult.DENIED
+        and ev.operations_detail is not None
+        and ev.operations_detail.action == "picks_dismiss_ticket"
+        and ticket_id2 in ev.operations_detail.reference
+        for ev in desk.store.audit_events()
+    )
+    assert _post(reviewer, f"{ROOT}/corrections/{ticket_id2}/dismiss", {"note": "Not reproducible"}).status_code == 303
+    corr_after = reviewer[0].get(f"{ROOT}/corrections").text
+    assert "已驳回误报" in corr_after and "驳回人 <code>reviewer</code>" in corr_after
     _, _, resp_after = _export_json(desk, "shanghai")
     assert resp_after.headers["x-g2c-picks-revision"] == "4"
+
+
+def test_shopping_and_hub_categories_cannot_be_ticketed_or_revoked(desk):
+    author = desk.clients["author"]
+    token = author[0].cookies.get(SESSION_COOKIE)
+    csrf = author[1]
+    picks_store: PicksStore = desk.app.state.picks
+
+    for place_id in ("pl_bj_china_world_mall", "pl_bj_beijingbei"):
+        with pytest.raises(PicksError, match="category_has_no_facts"):
+            picks_store.create_correction_ticket(
+                desk.auth, token, csrf,
+                place_id=place_id, fact_key="english_front_desk", summary="Invalid category ticket",
+            )
+        with pytest.raises(PicksError, match="category_has_no_facts"):
+            picks_store.propose_revoke_fact(
+                desk.auth, token, csrf,
+                place_id=place_id, expected_revision=0, fact_key="english_front_desk",
+                revoked_reason="Should be rejected",
+            )
+        ticket_resp = _post(
+            author,
+            f"{ROOT}/corrections",
+            {"place_id": place_id, "fact_key": "english_front_desk", "summary": "Should fail", "source_url": ""},
+        )
+        assert ticket_resp.status_code == 400 and "category_has_no_facts" in ticket_resp.text
+        fact_resp = _post(
+            author,
+            f"{ROOT}/{place_id}/facts",
+            {
+                "expected_revision": "0",
+                "fact_key": "english_front_desk",
+                "status": "satisfied",
+                "hours": "",
+                "reason": "",
+                "verified_on": TODAY,
+                "review_due_on": DUE_30,
+                "source_url": "",
+            },
+        )
+        assert fact_resp.status_code == 400 and "category_has_no_facts" in fact_resp.text
+        revoke_resp = _post(
+            author,
+            f"{ROOT}/{place_id}/revoke",
+            {"expected_revision": "0", "fact_key": "english_front_desk", "revoked_reason": "Should fail"},
+        )
+        assert revoke_resp.status_code == 400 and "category_has_no_facts" in revoke_resp.text
+
+    assert author[0].get(f"{ROOT}/export/beijing.json").status_code == 404
+
+
+def test_fact_record_is_expiring_soon_bounds():
+    valid_soon = FactRecord(status="satisfied", verified_on="2026-12-01", review_due_on="2026-12-29")
+    assert valid_soon.is_expiring_soon(as_of="2026-12-22") is True
+    assert valid_soon.is_expiring_soon(as_of="2026-12-21") is False
+    assert valid_soon.is_expiring_soon(as_of="2026-12-30") is False
+
+    future_verified = FactRecord(status="satisfied", verified_on="2026-12-25", review_due_on="2026-12-28")
+    assert future_verified.evaluated_status(as_of="2026-12-22") == "unknown"
+    assert future_verified.is_expiring_soon(as_of="2026-12-22") is False
+
+    inverted = FactRecord(status="satisfied", verified_on="2026-12-25", review_due_on="2026-12-24")
+    assert inverted.evaluated_status(as_of="2026-12-24") == "unknown"
+    assert inverted.is_expiring_soon(as_of="2026-12-24") is False
+
+    unknown_status = FactRecord(status="unknown", verified_on="2026-12-01", review_due_on="2026-12-25")
+    assert unknown_status.is_expiring_soon(as_of="2026-12-22") is False
 
 
 def test_protocol_matches_swift_lio_picks_overlay_rules():
@@ -700,6 +859,9 @@ def test_offline_ed25519_signing_fd_and_cli_isolation(tmp_path):
         proto.verify_envelope(env_bytes, public_key=pub_bytes, city="beijing", now=NOW + 30 * 86400)
     with pytest.raises(proto.PicksProtocolError, match="revision_rollback"):
         proto.verify_envelope(env_bytes, public_key=pub_bytes, city="beijing", now=NOW, min_revision=2)
+    for bad_now in (True, float(NOW), str(NOW)):
+        with pytest.raises(proto.PicksProtocolError, match="invalid_value"):
+            proto.verify_envelope(env_bytes, public_key=pub_bytes, city="beijing", now=bad_now)
     with pytest.raises(proto.PicksProtocolError, match="invalid_min_build"):
         proto.sign_envelope(
             city="beijing",

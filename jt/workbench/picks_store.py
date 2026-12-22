@@ -84,7 +84,10 @@ class FactRecord:
         if self.status == "unknown" or not self.verified_on or not self.review_due_on:
             return False
         today = parse_iso_day(china_today() if as_of is None else as_of)
+        verified = parse_iso_day(self.verified_on)
         due = parse_iso_day(self.review_due_on)
+        if due < verified or verified > today:
+            return False
         return today <= due and (due - today).days <= within_days
 
     def to_overlay_dict(self) -> dict:
@@ -614,6 +617,19 @@ class PicksStore:
                 data={"editorial_recommended": editorial_recommended, "editorial_reason": reason},
             )
 
+    def _validate_place_fact_key(self, place_id: str, fact_key: str) -> dict:
+        row = self._catalog.get(place_id)
+        if row is None:
+            raise PicksNotFound("unknown_place")
+        if fact_key not in FACT_KEY_SET:
+            raise PicksError("invalid_fact_key")
+        allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
+        if not allowed_keys:
+            raise PicksError("category_has_no_facts")
+        if fact_key not in allowed_keys:
+            raise PicksError("fact_key_category_mismatch")
+        return row
+
     def propose_fact(
         self,
         auth: Auth,
@@ -632,21 +648,7 @@ class PicksStore:
     ) -> ChangeRequest:
         with auth.store.locked(), self._lock:
             actor = self._require_admin(auth, token, csrf=csrf, action="propose_fact")
-            row = self._catalog.get(place_id)
-            if row is None:
-                raise PicksNotFound("unknown_place")
-            allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
-            allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
-            if fact_key not in FACT_KEY_SET:
-                raise PicksError("invalid_fact_key")
-            existing = self._cities[row["city"]].entries.get(place_id)
-            has_existing = existing is not None and fact_key in existing.fact_map()
-            if not has_existing and allowed_keys and fact_key not in allowed_keys:
-                raise PicksError("fact_key_category_mismatch")
-            if allowed_keys and fact_key not in allowed_keys:
-                raise PicksError("fact_key_category_mismatch")
-            if not allowed_keys:
-                raise PicksError("category_has_no_facts")
+            self._validate_place_fact_key(place_id, fact_key)
             if status not in FACT_STATUS_SET:
                 raise PicksError("invalid_value")
             try:
@@ -701,16 +703,7 @@ class PicksStore:
     ) -> ChangeRequest:
         with auth.store.locked(), self._lock:
             actor = self._require_admin(auth, token, csrf=csrf, action="propose_revoke")
-            row = self._catalog.get(place_id)
-            if row is None:
-                raise PicksNotFound("unknown_place")
-            allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
-            if fact_key not in FACT_KEY_SET:
-                raise PicksError("invalid_fact_key")
-            existing = self._cities[row["city"]].entries.get(place_id)
-            has_existing = existing is not None and fact_key in existing.fact_map()
-            if not has_existing and allowed_keys and fact_key not in allowed_keys:
-                raise PicksError("fact_key_category_mismatch")
+            self._validate_place_fact_key(place_id, fact_key)
             try:
                 clean_reason = validate_optional_text(revoked_reason, strip=True)
             except PicksProtocolError as error:
@@ -799,19 +792,7 @@ class PicksStore:
     ) -> CorrectionTicket:
         with auth.store.locked(), self._lock:
             actor = self._require_admin(auth, token, csrf=csrf, action="create_ticket")
-            row = self._catalog.get(place_id)
-            if row is None:
-                raise PicksNotFound("unknown_place")
-            allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
-            if fact_key not in FACT_KEY_SET:
-                raise PicksError("invalid_fact_key")
-            existing = self._cities[row["city"]].entries.get(place_id)
-            has_existing = existing is not None and fact_key in existing.fact_map()
-            if not has_existing and allowed_keys and fact_key not in allowed_keys:
-                raise PicksError("fact_key_category_mismatch")
-            allowed_keys = CATEGORY_FACT_KEYS.get(row["category"], ())
-            if allowed_keys and fact_key not in allowed_keys:
-                raise PicksError("fact_key_category_mismatch")
+            row = self._validate_place_fact_key(place_id, fact_key)
             try:
                 clean_summary = validate_optional_text(summary, strip=True)
                 clean_url = validate_optional_https_url(source_url, strip=True)
@@ -861,6 +842,9 @@ class PicksStore:
                 raise PicksNotFound("unknown_ticket")
             if ticket.state != "open":
                 raise PicksConflict("ticket_not_open")
+            if actor == ticket.author:
+                self._append_wb_audit(auth, actor, "dismiss_ticket", f"{ticket_id}:same_actor", denied=True)
+                raise AccessDenied
             try:
                 clean_note = validate_optional_text(note, strip=True)
             except PicksProtocolError as error:

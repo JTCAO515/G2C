@@ -580,6 +580,7 @@ def verify_envelope(
     manifest = _validate_manifest(outer["manifest"], expected_city=city, catalog=catalog)
     _require(manifest["revision"] >= min_revision, "revision_rollback")
     if now is not None:
+        _require(type(now) is int, "invalid_value")
         _require(manifest["issued_at"] <= now < manifest["expires_at"], "expired_or_not_yet_valid")
     payload_bytes = _decode_b64_strict(outer["payload"])
     signature = _decode_b64_strict(outer["signature"])

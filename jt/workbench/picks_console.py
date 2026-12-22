@@ -329,7 +329,7 @@ def _render_list_page(
         f'</tr></thead><tbody>{"".join(rows_html) or "<tr><td colspan=\"8\">没有符合条件的门店。</td></tr>"}</tbody></table>'
         f'</section></section>'
     )
-    return pages.page("门店核实", body, session=session)
+    return pages.page("门店核实", body, session=session, picks_desk=True)
 
 
 def _render_place_page(session, detail: dict, *, notice: str = "", error: str = "", status_code: int = 200) -> Response:
@@ -450,7 +450,7 @@ def _render_place_page(session, detail: dict, *, notice: str = "", error: str = 
         f'<tbody>{audit_rows}</tbody></table></section>'
         f'</section>'
     )
-    return pages.page(view.name_zh, body, session=session, status=status_code)
+    return pages.page(view.name_zh, body, session=session, status=status_code, picks_desk=True)
 
 
 def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: str = "", error: str = "", status_code: int = 200) -> Response:
@@ -480,16 +480,23 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         city_rev = revisions[t.city]
         actions = ""
         if t.state == "open":
+            dismiss_block = (
+                '<p class="pk-guard">双人复核约束：工单创建人不可自行驳回，请由另一名管理员处理。</p>'
+                if session.username == t.author
+                else (
+                    f'<form method="post" action="{ROOT}/corrections/{escape(t.ticket_id, quote=True)}/dismiss">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    f'<input name="note" maxlength="280" placeholder="驳回说明（必填）" required>'
+                    f'<button type="submit" class="secondary">驳回误报</button></form>'
+                )
+            )
             actions = (
                 f'<div class="pk-actions">'
                 f'<form method="post" action="{ROOT}/corrections/{escape(t.ticket_id, quote=True)}/propose-revoke">'
                 f'{pages.csrf_field(session.csrf)}{_hidden("expected_revision", city_rev)}'
                 f'<input name="revoked_reason" maxlength="280" placeholder="撤章原因（必填）" required>'
                 f'<button type="submit" class="danger">确认纠错 → 发起撤章复核</button></form>'
-                f'<form method="post" action="{ROOT}/corrections/{escape(t.ticket_id, quote=True)}/dismiss">'
-                f'{pages.csrf_field(session.csrf)}'
-                f'<input name="note" maxlength="280" placeholder="驳回说明（必填）" required>'
-                f'<button type="submit" class="secondary">驳回误报</button></form>'
+                f'{dismiss_block}'
                 f'</div>'
             )
         elif t.state == "confirmed":
@@ -537,7 +544,7 @@ def _render_corrections_page(session, store: PicksStore, data: dict, *, notice: 
         f'<section class="panel pk-queue"><h2>近期已完结复核</h2>{recent_html}</section>'
         f'</section>'
     )
-    return pages.page("纠错工单", body, session=session, status=status_code)
+    return pages.page("纠错工单", body, session=session, status=status_code, picks_desk=True)
 
 
 def _error_status(error: Exception) -> int:

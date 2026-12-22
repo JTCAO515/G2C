@@ -65,7 +65,7 @@ def csrf_field(token: str) -> str:
 
 def page(
     title: str, content: str, *, session: Session | None = None, login: bool = False, status: int = 200,
-    script: str = "",
+    script: str = "", picks_desk: bool = False,
 ) -> HTMLResponse:
     nav = ''
     if session is not None:
@@ -73,9 +73,10 @@ def page(
         if session.role == Role.OPERATOR:
             sections += '<a href="/cases">案件</a><a href="/operations">运营台</a>'
         if session.role == Role.ADMIN:
+            picks_nav = '<a href="/admin/picks">门店核实</a>' if picks_desk else ''
             sections = ('<a href="/admin/accounts">员工账号</a><a href="/admin/beta-users">外测用户</a>'
                         '<a href="/admin/server-switches">服务器功能开关</a>'
-                        '<a href="/admin/picks">门店核实</a>'
+                        f'{picks_nav}'
                         '<a href="/admin/audit">审计日志</a>')
         nav = (
             f'<nav aria-label="工作台导航"><a href="/">首页</a>{sections}</nav>'
@@ -111,11 +112,14 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
     ''', login=True, status=401 if failed else 200)
 
 
-def home_page(session: Session, *, content_desk=False, review_desk=False, hk_release=False) -> HTMLResponse:
+def home_page(
+    session: Session, *, content_desk=False, review_desk=False, hk_release=False, picks_desk: bool = False,
+) -> HTMLResponse:
     links = ""
     if session.role == Role.ADMIN:
-        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据"),
-                 ("/admin/picks", "门店核实", "分店推荐、客观事实核实与纠错撤章")]
+        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据")]
+        if picks_desk:
+            items.append(("/admin/picks", "门店核实", "分店推荐、客观事实核实与纠错撤章"))
         if hk_release:
             items.append(("/admin/hk-release", "香港 Beta 申请与回执", "内部 103 · 展示开关与北京内容"))
         if content_desk:
@@ -131,7 +135,7 @@ def home_page(session: Session, *, content_desk=False, review_desk=False, hk_rel
           <p>当前角色 <strong>{ROLE_LABELS[session.role]}</strong></p>
         </section>
         {links}
-    ''', session=session)
+    ''', session=session, picks_desk=picks_desk)
 
 
 def select_options(labels, selected: str = "") -> str:
