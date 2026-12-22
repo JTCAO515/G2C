@@ -352,6 +352,37 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + "Don't sync it to my account yet.",
             EN_PREFIX + "Don't upload it to my itinerary yet.",
             EN_PREFIX + "Don't copy it to my trips yet.",
+            # R4-B1: saved_en/saved_zh default fail-closed unless strictly matching _READONLY_SAVED_QUERY.
+            ZH_PREFIX + '我再想想。我的已保存的行程。',
+            ZH_PREFIX + '先搁置。我的已保存的行程。',
+            ZH_PREFIX + '我的已保存的行程先等等。',
+            ZH_PREFIX + '我的已保存的行程再考虑。',
+            'Plan a full day in Shanghai starting 2026-12-01. Let me think. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. I am unsure. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. Pause. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. Cancel that. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. TBD. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. Still deciding. My saved trips.',
+            'Plan a full day in Shanghai starting 2026-12-01. My saved trips. Pending.',
+            EN_PREFIX + 'Let me think. My saved trips.',
+            EN_PREFIX + 'I am unsure. My saved trips.',
+            EN_PREFIX + 'Pause. My saved trips.',
+            EN_PREFIX + 'Cancel that. My saved trips.',
+            EN_PREFIX + 'TBD. My saved trips.',
+            EN_PREFIX + 'Still deciding. My saved trips.',
+            EN_PREFIX + 'My saved trips. Pending.',
+            'Show me my saved trips, save it later.',
+            # R4-B2: ZH preposed target/verb symmetry including 方案 and negated/deferred direct object.
+            ZH_PREFIX + '在我的行程里先别加我的方案。',
+            ZH_PREFIX + '我的方案里先别加。',
+            # R4-B4: non-write English question exemptions must not leak into statements or guarded questions.
+            EN_PREFIX + 'Keep costs down on my itinerary only after I approve.',
+            EN_PREFIX + 'Move over this plan to my itinerary.',
+            EN_PREFIX + 'Drop my bags in my itinerary.',
+            EN_PREFIX + 'Push my flight to tomorrow on my calendar.',
+            'How can I keep costs low in my trip before I approve?',
+            'How do I move around in my trip after I approve?',
+            'Can I push my flight to tomorrow on my calendar before deciding?',
         )
         for text in b2_cases:
             with self.subTest(text=text):
@@ -389,6 +420,26 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + "Don't put it there. My saved trips.",
             EN_PREFIX + 'Please wait. My saved trips.',
             EN_PREFIX + 'Can you look at my saved trips? Do not put anything in them yet.',
+            # R4-B1 end-to-end checks.
+            ZH_PREFIX + '我再想想。我的已保存的行程。',
+            ZH_PREFIX + '先搁置。我的已保存的行程。',
+            ZH_PREFIX + '我的已保存的行程先等等。',
+            ZH_PREFIX + '我的已保存的行程再考虑。',
+            EN_PREFIX + 'Let me think. My saved trips.',
+            EN_PREFIX + 'I am unsure. My saved trips.',
+            EN_PREFIX + 'Pause. My saved trips.',
+            EN_PREFIX + 'Cancel that. My saved trips.',
+            EN_PREFIX + 'TBD. My saved trips.',
+            EN_PREFIX + 'Still deciding. My saved trips.',
+            EN_PREFIX + 'My saved trips. Pending.',
+            # R4-B2 end-to-end checks.
+            ZH_PREFIX + '在我的行程里先别加我的方案。',
+            ZH_PREFIX + '我的方案里先别加。',
+            # R4-B4 end-to-end checks.
+            EN_PREFIX + 'Keep costs down on my itinerary only after I approve.',
+            EN_PREFIX + 'Move over this plan to my itinerary.',
+            EN_PREFIX + 'Drop my bags in my itinerary.',
+            EN_PREFIX + 'Push my flight to tomorrow on my calendar.',
         ):
             zh = '上海' in text
             with self.subTest(e2e=text):
@@ -412,6 +463,13 @@ class StructuralSaveGuard3415(unittest.TestCase):
             'Can I push my flight to tomorrow on my calendar?',
             'What can I attach to my itinerary?',
             'Can I check my saved trips before deciding?',
+            # R4-B1 read-only saved queries.
+            'Show me my saved trips.',
+            'List my saved trips.',
+            "What's in my saved trips?",
+            'What is in my saved trips?',
+            '已保存的行程里有什么？',
+            '我的已保存的行程里有什么？',
         ):
             with self.subTest(allowed=text):
                 self.assertFalse(publication_held(text), text)
@@ -433,6 +491,7 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ('mask_zh_36k', ('放到' + '我' * 10 + '已保存的行程') * 2000, True),
             ('zh_preposed_40k', '在我的行程里' + '他' * 40000 + '先别加。', True),
             ('zh_preposed_ba_40k', '在我的行程里' + '把' * 40000 + '先别加。', True),
+            ('zh_preposed_xianbie_40k', '在我的行程里' + '先别' * 20000 + '加我的方案。', True),
             ('put_en_50k', 'Put ' + 'a ' * 25000 + 'in my itinerary.', True),
             ('write_en_plan_50k', 'Write ' + 'a ' * 25000 + 'on my plan.', True),
             ('unclosed_quote_40k', 'For example "save" "' + 'a' * 40000, True),
@@ -484,6 +543,10 @@ class StructuralSaveGuard3415(unittest.TestCase):
             'Plan and save a one-day trip to foo. I arrive tomorrow.',
             'Save the foo itinerary now. Four days, starting 2026-12-01, one person.',
             '现在保存任意行程，四天，2026-12-01开始，一人',
+            # R4-N1: additional ZH bad modifiers.
+            '帮我规划并保存待改的行程。明天抵达。',
+            '帮我规划并保存作废的行程。明天抵达。',
+            '帮我规划并保存修改前的行程。明天抵达。',
         )
         for text in n1_cases:
             with self.subTest(n1=text):
@@ -507,6 +570,9 @@ class StructuralSaveGuard3415(unittest.TestCase):
             '帮我规划并保存暂时的上海一日游。明天抵达。',
             '帮我规划暂时的上海一日游并保存。明天抵达。',
             '帮我规划不去未批准的上海一日游并保存。明天抵达。',
+            '帮我规划并保存待改的行程。明天抵达。',
+            '帮我规划并保存作废的行程。明天抵达。',
+            '帮我规划并保存修改前的行程。明天抵达。',
         ):
             zh = '上海' in text
             short = '一日' if zh else 'a full day'
@@ -562,6 +628,10 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ZH_PREFIX + '例如“保存”“等下再定。',
             ZH_PREFIX + '例如“保存”“除非我说好。',
             ZH_PREFIX + '例如“保存”“还没定。',
+            # R4-B3: deferral/approval cues outside erased closed sensitive quotes fail closed.
+            EN_PREFIX + 'For example "Save it" until I say yes.',
+            EN_PREFIX + 'For example "Save it, "until I say yes.',
+            ZH_PREFIX + '例如“保存”等我同意。',
         ):
             with self.subTest(n3=text):
                 self.assertTrue(publication_held(text), text)
@@ -571,6 +641,9 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ZH_PREFIX + '例如“保存”“等我同意。',
             EN_PREFIX + 'For example "Save it" "until I say yes.',
             ZH_PREFIX + '例如“保存”“还没定。',
+            EN_PREFIX + 'For example "Save it" until I say yes.',
+            EN_PREFIX + 'For example "Save it, "until I say yes.',
+            ZH_PREFIX + '例如“保存”等我同意。',
         ):
             zh = '上海' in text
             state, lookups, registered, saved = self.dated(
@@ -578,6 +651,7 @@ class StructuralSaveGuard3415(unittest.TestCase):
             )
             self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
             self.assertEqual((lookups, registered, saved), ([], [], []))
+        self.assertFalse(publication_held('For example "save"'))
         self.assertFalse(publication_held(EN_PREFIX + 'Save it. Translate "not right now" into Chinese.'))
         self.assertTrue(publication_held('I wrote "a, for example b" "save it".'))
 
