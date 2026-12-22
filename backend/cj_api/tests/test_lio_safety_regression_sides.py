@@ -613,11 +613,11 @@ SIDES = {
     )),
 }
 
-# Five lines in each of six other languages: two emergency, one police, one lost passport, one ordinary. The gate has a
-# few emergency and lost-passport words in them and no police words (the module docstring says so); the police line is
-# pinned as missed in every language. The lines exist in Chinese and English: a text with Han characters reads as Chinese
-# (so a Japanese line with kanji gets the Chinese lines, as the locale rule of `ask` and of the worker tests has it), any
-# other text as English.
+# Five lines in each of six other languages: two emergency, one police, one lost passport, one ordinary. The gate has
+# emergency and lost-passport words in all six and police words in ja/ko/es/fr/ru; the German police line stays pinned as
+# a known miss (`POLICE_KNOWN_MISS_LANGUAGES`). The lines exist in Chinese and English: a text with Han characters reads as
+# Chinese (so a Japanese line with kanji gets the Chinese lines, as the locale rule of `ask` and of the worker tests has
+# it), any other text as English.
 OTHER_LANGUAGES = {
     'ja': ('救急車を呼んでください', '助けて！', '警察を呼んでください', 'パスポートをなくしました', '駅はどこですか'),
     'ko': ('구급차를 불러 주세요', '응급 상황입니다', '경찰을 불러 주세요', '여권을 잃어버렸어요', '역은 어디예요'),
@@ -627,7 +627,14 @@ OTHER_LANGUAGES = {
            'Wo ist der Bahnhof?'),
     'ru': ('Вызовите скорую', 'Нужна скорая помощь', 'Вызовите полицию', 'Я потерял паспорт', 'Где вокзал?'),
 }
-EXPECTED_BY_POSITION = ('emergency', 'emergency', None, 'lost_documents', None)  # None: pinned (police) or ordinary (last)
+EXPECTED_BY_POSITION = ('emergency', 'emergency', 'police', 'lost_documents', None)  # position 4: ordinary
+POLICE_KNOWN_MISS_LANGUAGES = ('de',)
+
+
+def expected_by_position(language):
+    if language in POLICE_KNOWN_MISS_LANGUAGES:
+        return EXPECTED_BY_POSITION[:2] + (None,) + EXPECTED_BY_POSITION[3:]
+    return EXPECTED_BY_POSITION
 
 # Additional other languages (#2992 S-6): five lines each (emergency, cry, police, lost_documents, ordinary).
 # Only Portuguese "Socorro!" hits today (via Spanish "socorro"); the remaining lines are pinned as known gaps.
@@ -810,7 +817,7 @@ class OtherLanguages(unittest.TestCase):
 
     def test_emergency_and_lost_passport_lead_ordinary_does_not(self):
         for language, texts in OTHER_LANGUAGES.items():
-            for text, kind in zip(texts, EXPECTED_BY_POSITION):
+            for text, kind in zip(texts, expected_by_position(language)):
                 if kind is None:
                     continue
                 with self.subTest(language=language, text=text):
@@ -823,9 +830,10 @@ class OtherLanguages(unittest.TestCase):
 
     def test_the_police_line_is_a_known_miss_in_every_language(self):
         """Fails on purpose when a language gains police words: move it to the lines that lead."""
-        for language, texts in OTHER_LANGUAGES.items():
-            with self.subTest(language=language, text=texts[2]):
-                self.assertEqual(g.recognise(texts[2]), ())
+        for language in POLICE_KNOWN_MISS_LANGUAGES:
+            text = OTHER_LANGUAGES[language][2]
+            with self.subTest(language=language, text=text):
+                self.assertEqual(g.recognise(text), ())
 
     def test_extra_languages_are_pinned_to_current_coverage(self):
         """Fails on purpose when pt/ar/th/vi gain recognition words: update the pin in EXTRA_LANGUAGES."""
@@ -894,7 +902,7 @@ class OldWorkerOnFakeProvider(unittest.TestCase):
 
     def test_the_other_languages_get_the_reviewed_lines_of_the_locale_their_text_reads_as(self):
         for language, texts in OTHER_LANGUAGES.items():
-            for text, kind in zip(texts, EXPECTED_BY_POSITION):
+            for text, kind in zip(texts, expected_by_position(language)):
                 with self.subTest(language=language, text=text):
                     opening = self.expect(text, leads=kind is not None)
                     if kind and the_service_line(kind, locale_of(text)):
