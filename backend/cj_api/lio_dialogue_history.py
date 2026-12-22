@@ -67,9 +67,18 @@ def dialogue_history_enabled(binding):
     return scope in {scope_for(ISSUER, subject) for subject in subjects}
 
 
+def _localized(base, extra_name, locale):
+    from .i18n_locales import FALLBACK_LOCALE, i18n_7lang_enabled
+    if not i18n_7lang_enabled():
+        return base['zh' if locale == 'zh' else FALLBACK_LOCALE]
+    from .lio_harness import history as harness_history
+    from .lio_harness.data import pick_localized
+    return pick_localized(base, getattr(harness_history, extra_name), locale)
+
+
 def cut(text, language='zh'):
     text = text.strip()
-    return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + TRUNCATED[language]
+    return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + _localized(TRUNCATED, 'TRUNCATED_I18N', language)
 
 
 def read_answers(database, binding, message_ids, mask=None):
@@ -124,11 +133,11 @@ def intake_turns(database, binding, messages, refs, locale):
     except DatabaseError:
         _audit.info('LIO_INTAKE_TURNS_SKIPPED run_id=%s reason=runs_unavailable', binding.run_id)
         return messages
-    language = 'zh' if locale == 'zh' else 'en'
     shown = []
     for message, ref in zip(messages, refs):
         state = NOT_SHOWN if ref['message_id'] in answered else NO_ANSWER
-        shown += [message, dict(role='assistant', content=state[language])]
+        extra = 'NOT_SHOWN_I18N' if state is NOT_SHOWN else 'NO_ANSWER_I18N'
+        shown += [message, dict(role='assistant', content=_localized(state, extra, locale))]
     return [*shown, messages[-1]]
 
 
@@ -149,19 +158,22 @@ def alternate(history, texts, refs, replies, answered, locale):
     replies: {message_id: text} or None (no reply text may be used); answered: ids known to have a reply when replies is None,
     and (P-3) ids answered but withheld when replies is a dict.
     """
+    if not texts:
+        raise ValueError('current original text required')
     prior, current = texts[:-1], texts[-1]
     if len(prior) != len(refs):
         raise ValueError('aligned original references required')
-    language = 'zh' if locale == 'zh' else 'en'
     messages = list(history)
     for text, ref in zip(prior, refs):
         messages.append(traveler_message(text))
         mid = ref['message_id']
         if replies is None:
-            reply = NOT_SHOWN[language] if mid in answered else NO_ANSWER[language]
+            reply = (_localized(NOT_SHOWN, 'NOT_SHOWN_I18N', locale) if mid in answered
+                     else _localized(NO_ANSWER, 'NO_ANSWER_I18N', locale))
         else:
-            reply = (cut(replies[mid], language) if mid in replies else NOT_SHOWN[language] if mid in answered
-                     else NO_ANSWER[language])
+            reply = (cut(replies[mid], locale) if mid in replies
+                     else _localized(NOT_SHOWN, 'NOT_SHOWN_I18N', locale) if mid in answered
+                     else _localized(NO_ANSWER, 'NO_ANSWER_I18N', locale))
         messages.append(dict(role='assistant', content=reply))
     messages.append(traveler_message(current))
     return messages

@@ -104,6 +104,72 @@ class Alternation(unittest.TestCase):
     def test_misaligned_references_are_refused(self):
         with self.assertRaises(ValueError):
             alternate([], ('a', 'b'), (), {}, set(), 'zh')
+        with self.assertRaises(ValueError):
+            alternate([], (), (), {}, set(), 'zh')
+
+    def test_7lang_placeholders_and_truncation_are_gated_by_i18n_switch(self):
+        from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
+        from cj_api.lio_harness import history as harness_history
+
+        env_off = {SWITCH_7LANG: 'off', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
+        env_on = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
+        long_text = 'w' * (REPLY_CHARACTERS + 5)
+
+        with patch.dict(os.environ, env_off, clear=False):
+            for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+                with self.subTest(mode='off', locale=locale):
+                    self.assertEqual(cut(long_text, locale), 'w' * REPLY_CHARACTERS + ' (truncated)')
+                    msgs = alternate([], ('q1', 'q2', 'q3'), (ref('m1'), ref('m2')), None, {'m1'}, locale)
+                    self.assertEqual(msgs[1]['content'], NOT_SHOWN['en'])
+                    self.assertEqual(msgs[3]['content'], NO_ANSWER['en'])
+
+        with patch.dict(os.environ, env_on, clear=False):
+            for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+                with self.subTest(mode='on', locale=locale):
+                    self.assertEqual(
+                        cut(long_text, locale),
+                        'w' * REPLY_CHARACTERS + harness_history.TRUNCATED_I18N[locale],
+                    )
+                    msgs = alternate([], ('q1', 'q2', 'q3'), (ref('m1'), ref('m2')), None, {'m1'}, locale)
+                    self.assertEqual(msgs[1]['content'], harness_history.NOT_SHOWN_I18N[locale])
+                    self.assertEqual(msgs[3]['content'], harness_history.NO_ANSWER_I18N[locale])
+
+            # Subset enabled list falls back safely to 'en', never 'zh'.
+            with patch.dict(os.environ, {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,fr'}, clear=False):
+                self.assertEqual(cut(long_text, 'ja'), 'w' * REPLY_CHARACTERS + ' (truncated)')
+                msgs = alternate([], ('q1', 'q2', 'q3'), (ref('m1'), ref('m2')), None, {'m1'}, 'ja')
+                self.assertEqual(msgs[1]['content'], NOT_SHOWN['en'])
+                self.assertEqual(msgs[3]['content'], NO_ANSWER['en'])
+
+    def test_intake_turns_7lang_placeholders_never_expose_reply_text(self):
+        from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
+        from cj_api.lio_harness import history as harness_history
+
+        class FakeDb:
+            def connect(self, _scope):
+                return self
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def execute(self, sql, params):
+                assert sql.startswith('SELECT m.message_id FROM ')
+                return SimpleNamespace(fetchall=lambda: [('m1',)])
+
+        binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=4, run_id='r')
+        messages = [dict(role='user', content='u1'), dict(role='user', content='u2'), dict(role='user', content='u3')]
+        refs = (ref('m1'), ref('m2'))
+        env_on = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
+        with patch.dict(os.environ, env_on, clear=False):
+            for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+                with self.subTest(locale=locale):
+                    shown = history.intake_turns(FakeDb(), binding, messages, refs, locale)
+                    self.assertEqual([m['role'] for m in shown], ['user', 'assistant', 'user', 'assistant', 'user'])
+                    self.assertEqual(shown[1]['content'], harness_history.NOT_SHOWN_I18N[locale])
+                    self.assertEqual(shown[3]['content'], harness_history.NO_ANSWER_I18N[locale])
 
 
 class Reader(unittest.TestCase):
