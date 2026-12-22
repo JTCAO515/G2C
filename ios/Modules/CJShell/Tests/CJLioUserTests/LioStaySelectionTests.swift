@@ -84,4 +84,15 @@ struct LioStaySelectionTests {
         #expect(!LioPlaceToolsFeature.drawersInBuild)
         #endif
     }
+
+    @Test func picksCatalogMatchesBundledStayHotelsWithoutFabricatingStarsOrBadges() {
+        let bundled = LioPlaceCatalog.current
+        #expect(!LioStayFilter.offersStars(in: bundled))
+        let stayHotels = LioStaySelection().results(in: bundled, language: .english)
+        let picks = LioPicksCatalog(base: bundled, overlay: nil)
+        #expect(!picks.offersStars)
+        let pickHotels = picks.items(category: .hotels, language: .english)
+        #expect(pickHotels.map(\.id) == stayHotels.map(\.id))
+        #expect(pickHotels.allSatisfy { !$0.hasStarRating && !$0.editorialRecommended && !$0.hasVerifiedBadge() })
+    }
 }

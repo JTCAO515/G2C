@@ -102,19 +102,11 @@ struct LioStayView: View {
     let language: LioLanguage
     var catalog: LioPlaceCatalog = .current
 
-    @Environment(\.lioAddPlaceToTrip) private var addToTrip
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(LioAppContent.self) private var appContent: LioAppContent?
-    @State private var selection = LioStaySelection()
-    @State private var opened: LioPlaceCatalog.Entry?
-
-    /// Drawers, seal and dates are one default-off switch; off keeps the earlier chips (JT-20261217-001 08).
-    private var drawers: Bool { LioPlaceToolsFeature.drawersInBuild }
-    private var results: [LioPlaceCatalog.Entry] { selection.results(in: catalog, language: language, content: appContent) }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { content }
+            LioStayBrowseContent(language: language, catalog: catalog)
                 .padding(LioTheme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -125,12 +117,84 @@ struct LioStayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
-        .sheet(item: $opened) { entry in
-            NavigationStack {
-                LioPlacePage(placeID: entry.id, language: language, repository: catalog.repository,
-                             onAddToTrip: placePageAction, showsStayDates: LioPlaceToolsFeature.drawersInBuild)
-            }
+    }
+}
+
+/// Reusable hotel browsing content with 4 filter drawers, #3455 hot-update intros/ordering,
+/// and optional Lio's Picks overlay badges.
+struct LioStayBrowseContent: View {
+    let language: LioLanguage
+    var catalog: LioPlaceCatalog = .current
+    var overlay: LioPicksOverlay? = nil
+    var asOf: Date = .now
+    var forcesDrawers = false
+    var personalMatches: [String: LioPersonalMatch] = [:]
+    var selectedCity: Binding<String?>? = nil
+
+    @Environment(\.lioAddPlaceToTrip) private var addToTrip
+    @Environment(LioAppContent.self) private var appContent: LioAppContent?
+    @State private var selection: LioStaySelection
+    @State private var opened: LioPlaceCatalog.Entry?
+
+    init(
+        language: LioLanguage,
+        catalog: LioPlaceCatalog = .current,
+        overlay: LioPicksOverlay? = nil,
+        asOf: Date = .now,
+        forcesDrawers: Bool = false,
+        personalMatches: [String: LioPersonalMatch] = [:],
+        selectedCity: Binding<String?>? = nil
+    ) {
+        self.language = language
+        self.catalog = catalog
+        self.overlay = overlay
+        self.asOf = asOf
+        self.forcesDrawers = forcesDrawers
+        self.personalMatches = personalMatches
+        self.selectedCity = selectedCity
+        var initial = LioStaySelection()
+        initial.filter.city = selectedCity?.wrappedValue
+        _selection = State(initialValue: initial)
+    }
+
+    /// Drawers, seal and dates are one default-off switch in Stay; Picks `.hotels` forces the 4 drawers on.
+    private var drawers: Bool { forcesDrawers || LioPlaceToolsFeature.drawersInBuild }
+
+    private var results: [LioPlaceCatalog.Entry] {
+        guard let overlay else {
+            return selection.results(in: catalog, language: language, content: appContent)
         }
+        var baseSelection = selection
+        baseSelection.recommendedOnly = false
+        let matches = baseSelection.results(in: catalog, language: language, content: appContent)
+        guard selection.recommendedOnly else { return matches }
+        return matches.filter { entry in
+            !entry.isDevelopment && overlay.entry(for: entry.id)?.editorialRecommended == true
+        }
+    }
+
+    private func pickItem(for entry: LioPlaceCatalog.Entry) -> LioPickItem? {
+        guard let overlay else { return nil }
+        return LioPickItem(
+            entry: entry,
+            overlayEntry: overlay.entry(for: entry.id),
+            personalMatch: personalMatches[entry.id]
+        )
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { content }
+            .onChange(of: selectedCity?.wrappedValue) { _, newValue in
+                if selection.filter.city != newValue {
+                    selection.filter.city = newValue
+                }
+            }
+            .sheet(item: $opened) { entry in
+                NavigationStack {
+                    LioPlacePage(placeID: entry.id, language: language, repository: catalog.repository,
+                                 onAddToTrip: placePageAction, showsStayDates: LioPlaceToolsFeature.drawersInBuild)
+                }
+            }
     }
 
     @ViewBuilder private var content: some View {
@@ -184,14 +248,19 @@ struct LioStayView: View {
         }
     }
 
+    private var availableCities: [LioStayFilter.City] {
+        guard let overlay else { return LioStayFilter.cities }
+        return LioPicksCatalog(base: catalog, overlay: overlay).cities(for: .hotels)
+    }
+
     private var drawerFilters: some View {
-        let city = LioStayFilter.cities.first { $0.id == selection.filter.city }
+        let city = availableCities.first { $0.id == selection.filter.city }
         let all = language.text("All", "不限")
         let budget = [selection.filter.band?.title(language), selection.filter.minimumStar.map(starTitle)]
             .compactMap { $0 }.joined(separator: " · ")
         let smart = language.text("Smart sort", "智能排序")
         let name = language.text("Name", "名称")
-        let picks = language.text("Lio picks", "Lio 推荐")
+        let picks = overlay == nil ? language.text("Lio picks", "Lio 推荐") : language.text("Lio Recommended", "Lio 推荐")
         let extra = [selection.recommendedOnly ? picks : "", selection.searchTerm].filter { !$0.isEmpty }.joined(separator: " · ")
         return LioPlaceDrawers(prefix: "lio.stay.filters", options: [
             (.city, "city", language.text("City", "城市"), city.map { language.text($0.en, $0.zh) } ?? all),
@@ -227,14 +296,20 @@ struct LioStayView: View {
     }
 
     private var cityChips: some View {
-        let cities: [LioStayFilter.City] = LioStayFilter.cities
+        let cities: [LioStayFilter.City] = availableCities
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 LioFilterChip(title: language.text("All cities", "全部城市"), selected: selection.filter.city == nil,
-                              identifier: "lio.stay.city.all") { selection.selectCity(nil) }
+                              identifier: "lio.stay.city.all") {
+                    selection.selectCity(nil)
+                    selectedCity?.wrappedValue = nil
+                }
                 ForEach(cities) { city in
                     LioFilterChip(title: language.text(city.en, city.zh), selected: selection.filter.city == city.id,
-                                  identifier: "lio.stay.city." + city.id) { selection.selectCity(city.id) }
+                                  identifier: "lio.stay.city." + city.id) {
+                        selection.selectCity(city.id)
+                        selectedCity?.wrappedValue = city.id
+                    }
                 }
             }
         }
@@ -278,6 +353,7 @@ struct LioStayView: View {
     private func changeFilters() -> some View {
         Button(language.text("Change filters", "调整筛选")) {
             selection = LioStaySelection()
+            selectedCity?.wrappedValue = nil
         }
             .buttonStyle(LioSecondaryButtonStyle())
             .accessibilityIdentifier("lio.stay.reset")
@@ -296,12 +372,15 @@ struct LioStayView: View {
 
     private func card(_ entry: LioPlaceCatalog.Entry) -> some View {
         let place = entry.place
+        let pick = pickItem(for: entry)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Button { opened = entry } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     if drawers && entry.isDevelopment {
                         Text(LioPlaceCopy.devData.text(language))
                             .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
+                    } else if let pick {
+                        LioPicksBadgeRow(item: pick, language: language, asOf: asOf)
                     } else if drawers && selection.recommended(entry) {
                         Image("LioRecommendedSeal", bundle: .module)
                             .resizable().scaledToFit().frame(width: 64, height: 64)
@@ -323,6 +402,9 @@ struct LioStayView: View {
                     if let update {
                         Text(verbatim: language.text("Source · ", "来源 · ") + update.source)
                             .font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    if let pick {
+                        LioPicksFactsSummary(item: pick, language: language, asOf: asOf)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
