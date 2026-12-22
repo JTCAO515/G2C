@@ -52,7 +52,7 @@ class Switch(unittest.TestCase):
 
 class OffIsByteForByte(unittest.TestCase):
     def test_the_system_prompt(self):
-        self.assertEqual(prompt.PROMPT_VERSION, 'lio-system.1')
+        self.assertEqual(prompt.PROMPT_VERSION, 'lio-system.2')
         self.assertEqual(hashlib.sha256(prompt.SYSTEM_PROMPT.encode()).hexdigest(), SYSTEM_PROMPT_SHA256)
 
     def test_the_tool_list(self):
@@ -769,7 +769,7 @@ class ReplanConfirmedReplace(unittest.TestCase):
         self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
 
 
-SYSTEM_PROMPT_SHA256 = '037229d880a129c1815f0c59fe81d370dcb6028c88b8c5665636e9e9c6fa69d6'
+SYSTEM_PROMPT_SHA256 = '98b116b4cb1b6a74cb6283b021043b4bbcd228234fd7e4338a58d12266a5846e'
 
 
 if __name__ == '__main__':
