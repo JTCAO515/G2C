@@ -19,7 +19,9 @@ question about something else qualifies; anything that could touch the plan stay
 """
 import os
 import re
+import unicodedata
 
+from .i18n_locales import enabled_locales
 from .lio_practical_question import _LANDMARKS, _named
 
 SWITCH = 'CJ_LIO_PLANNING_CONSULT_ANSWER'
@@ -337,9 +339,173 @@ _WHOLE_FACT = re.compile(
     r"what(?:'s| is) the best way to get to (?-i:[A-Z][a-z]*)\??", re.I)
 
 
+_I18N_KANA = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
+_I18N_CYRILLIC = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
+_I18N_HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
+_I18N_CLAUSE_SPLIT = re.compile(r'[？?。！!；;\r\n—…]+|,(?!\d{3}(?!\d))|、|，')
+
+_I18N_CONSULT_RULES = {
+    'ja': {
+        'greeting': re.compile(r'^\s*(?:こんにちは|こんばんは|おはようございます|すみません|質問ですが)[、,，:：\s]*'),
+        'request': re.compile(
+            r'旅程|行程|プラン|スケジュール|[0-9０-９一二三四五六七八九十]+日目|初日|最終日|'
+            r'変更|変え(?:て|たい|られ)|入れ替え|追加|加え(?:て|たい)|削除|外し(?:て|たい)|省(?:いて|く)|スキップ|キャンセル|保存|続け|'
+            r'代わりに|もっと(?:ゆっくり|少なく|長く)|歩くの(?:を|が)少な|疲れる|詰め込|遅く出発|早く出発|延ばし|短縮|'
+            r'おすすめ(?:の)?(?:レストラン|ホテル|宿|場所|店)|夕食(?:は|に)?何|ランチ(?:は|に)?何|どこで食べ|どこに泊|'
+            r'もし雨|雨が降ったら|閉まってたら|行けるかな|行った方がいい|どっちがいい|何時に行く|何時に出発|何日間'
+        ),
+        'question': re.compile(r'(?:ですか|ますか|でしょうか|いくら|何時|いつ|どこ|どうやって|どう行|どのくらい|必要|ありますか|できますか|使えますか|開いて|営業|閉館|閉まり|かかりますか)[？?。!！\s]*$|[？?]\s*$'),
+        'topic': re.compile(
+            r'何時|営業時間?|開(?:館|園|店|いて)|閉(?:館|園|店|まり)|休館|定休日|料金|チケット|入場料|いくら|無料|'
+            r'予約|並(?:ぶ|び)|混雑|天気|気温|寒|暑|雨|雪|服装|安全|治安|支払い?|現金|カード|クレジット|アリペイ|alipay|wechat|微信|'
+            r'パスポート|ビザ|身分証|wifi|wi-fi|sim|通信|ネット|トイレ|荷物|ロッカー|両替|為替|チップ|コンセント|充電|'
+            r'写真|撮影|英語|メニュー|音声ガイド|車椅子|車いす|バリアフリー|地下鉄|バス|タクシー|電車|新幹線|空港|所要時間|乗り換え|直通|終電|始発|辛い'
+        ),
+    },
+    'ru': {
+        'greeting': re.compile(r'^\s*(?:привет|здравствуйте|извините|подскажите|скажите)[,،:：\s]*', re.I),
+        'request': re.compile(
+            r'(?<![а-я])(?:маршрут\w*|план\w*|расписани\w*|день\s*\d+|\d+\s*й?\s*день|перв\w+\s+день|втор\w+\s+день|трет\w+\s+день|последн\w+\s+день|'
+            r'измен\w*|помен\w*|замен\w*|перенес\w*|добав\w*|убер\w*|удал\w*|пропуст\w*|отмен\w*|сохран\w*|продолж\w*|'
+            r'вместо|помедленн\w*|меньше\s+ходить|поменьше|побольше|продл\w*|сократ\w*|попозже|пораньше|'
+            r'хочу|хотим|предпочита\w*|давай(?:те)?|посоветуй\w*|порекомендуй\w*|куда\s+пойти|где\s+поесть|где\s+остановиться|'
+            r'что\s+поесть|какой\s+отель|если\s+(?:пойдет\s+дождь|закрыт\w*)|на\s+ужин|на\s+обед|сколько\s+дней)(?![а-я])', re.I
+        ),
+        'question': re.compile(r'(?:\?$|(?<![а-я])(?:сколько|во\s+сколько|когда|где|как|нужн[аоы]?|можно|есть\s+ли|принимают\s+ли|работает\s+ли|открыт\w*|закрыт\w*|безопасн\w*|ли)(?![а-я]))', re.I),
+        'topic': re.compile(
+            r'(?<![а-я])(?:открыт\w*|открыва\w*|закрыт\w*|закрыва\w*|час\w*\s+работ\w*|время\s+работ\w*|работает|билет\w*|цен\w*|стоит|стоимост\w*|бесплатн\w*|'
+            r'брон\w*|очеред\w*|погод\w*|холодн\w*|жарк\w*|дожд\w*|снег\w*|надеть|безопасн\w*|'
+            r'оплат\w*|платить|наличн\w*|карт\w*|alipay|wechat|алипей|паспорт\w*|виз\w*|'
+            r'wifi|wi-fi|вайфай|сим|интернет|туалет\w*|багаж\w*|камер\w*\s+хранени\w*|обмен|валют\w*|чаев\w*|розетк\w*|зарядк\w*|'
+            r'фото|снимать|английск\w*|меню|аудиогид\w*|инвалидн\w+\s+коляск\w*|метро|автобус\w*|такси|поезд\w*|аэропорт\w*|пересадк\w*|прямой|остр\w*)(?![а-я])', re.I
+        ),
+    },
+    'ko': {
+        'greeting': re.compile(r'^\s*(?:안녕하세요|안녕|저기요|실례지만|궁금한\s*게\s*있어요)[,，:：\s]*'),
+        'request': re.compile(
+            r'일정|여행\s*계획|스케줄|[0-9]+일\s*차|첫째\s*날|둘째\s*날|셋째\s*날|마지막\s*날|'
+            r'바꿔|바꾸|변경|옮겨|추가|넣어|빼줘|삭제|제외|건너뛰|취소|저장|계속|'
+            r'대신|천천히|덜\s*걷|줄여|늘려|늦게\s*출발|일찍\s*출발|'
+            r'추천|어디서\s*먹|뭐\s*먹|어느\s*호텔|어느\s*식당|비가\s*오면|닫으면|몇\s*일|가는\s*게\s*좋'
+        ),
+        'question': re.compile(r'(?:인가요|나요|가요|까요|해요|돼요|되나요|있나요|있어요|필요한가요|필요해요|얼마|몇\s*시|언제|어디|어떻게|왜|가능한가요|받나요|열어요|닫아요)[?？。!\s]*$|[?？]\s*$'),
+        'topic': re.compile(
+            r'몇\s*시|운영\s*시간|영업\s*시간|열(?:어|리|나요)|닫(?:아|히|나요)|휴무|휴관|티켓|입장료|가격|얼마|요금|무료|'
+            r'예약|예매|줄|대기|혼잡|날씨|기온|춥|더|비|눈|옷차림|안전|치안|'
+            r'결제|지불|현금|카드|신용카드|알리페이|위챗|alipay|wechat|여권|비자|신분증|'
+            r'와이파이|wifi|유심|sim|인터넷|화장실|짐|보관|락커|환전|환율|팁|콘센트|충전|'
+            r'사진|촬영|영어|메뉴|오디오\s*가이드|휠체어|지하철|버스|택시|기차|고속철|공항|환승|직통|막차|첫차|매운|맵'
+        ),
+    },
+    'fr': {
+        'cue': re.compile(r"(?<![a-z])(?:est-ce|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|accepte[nt]?|ouvert\w*|ouvr\w*|ferm\w*|billets?|horaires?|reservation|especes|carte\s+bancaire|aeroport|cite\s+interdite|musee)(?![a-z])", re.I),
+        'greeting': re.compile(r'^\s*(?:bonjour|bonsoir|salut|excusez-moi|pardon)[,\s:]*', re.I),
+        'request': re.compile(
+            r"(?<![a-z])(?:itineraire|programme|plan|planning|jour\s*\d+|premier\s+jour|deuxieme\s+jour|troisieme\s+jour|dernier\s+jour|"
+            r"changer|change|remplacer|remplace|deplacer|deplace|ajouter|ajoute|enlever|enleve|retirer|supprimer|sauter|annuler|enregistrer|sauvegarder|continuer|"
+            r"au\s+lieu|plus\s+lent|moins\s+de\s+marche|raccourcir|prolonger|partir\s+plus\s+tard|partir\s+plus\s+tot|"
+            r"on\s+(?:va|peut|pourrait|devrait)|nous\s+(?:voulons|voudrions|preferons)|je\s+(?:veux|voudrais|prefere)|"
+            r"recommand\w*|conseill\w*|ou\s+(?:manger|diner|dejeuner|dormir)|quel\s+hotel|quel\s+restaurant|s[' ]il\s+pleut|si\s+c[' ]est\s+ferme|combien\s+de\s+jours)(?![a-z])", re.I
+        ),
+        'question': re.compile(r"(?:\?$|(?<![a-z])(?:est-ce\s+que|combien|faut-il|dois-je|peut-on|puis-je|a\s+quelle\s+heure|ou\s+est|ou\s+sont|y\s+a-t-il|accepte-t-on|est-il|est-elle|sont-ils)(?![a-z]))", re.I),
+        'topic': re.compile(
+            r"(?<![a-z])(?:ouvert\w*|ouvr\w*|ferm\w*|horaires?|heures?\s+d[' ]ouverture|billet\w*|tarif\w*|prix|cout\w*|combien|gratuit\w*|"
+            r"reserv\w*|file\s+d[' ]attente|meteo|temps|froid|chaud|pluie|neige|porter|vetements?|securite|sur\w*|"
+            r"pay\w*|especes|carte\w*|alipay|wechat|passeport|visa|identite|"
+            r"wifi|sim|internet|toilettes?|bagages?|consigne|change|devise|pourboire|prise|chargeur|"
+            r"photo\w*|anglais|menu|audio[- ]?guide|fauteuil\s+roulant|pmr|metro|bus|taxi|train|aeroport|correspondance|direct|epice)(?![a-z])", re.I
+        ),
+    },
+    'es': {
+        'cue': re.compile(r"(?:[¿]|(?<![a-z])(?:cuanto|cuando|donde|necesito|puedo|hay\s+que|a\s+que\s+hora|aceptan|abiert\w*|cerrad\w*|entrada\w*|horario\w*|reserva|efectivo|tarjeta|aeropuerto|museo)(?![a-z]))", re.I),
+        'greeting': re.compile(r'^\s*(?:hola|buenos\s+dias|buenas\s+tardes|disculpe|perdona)[,\s:]*', re.I),
+        'request': re.compile(
+            r"(?<![a-z])(?:itinerario|plan|agenda|dia\s*\d+|primer\s+dia|segundo\s+dia|tercer\s+dia|ultimo\s+dia|"
+            r"cambi\w*|reemplaz\w*|mov(?:er|amos)|mueve|anad\w*|agreg\w*|quit\w*|elimin\w*|salt\w*|cancel\w*|guard\w*|continu\w*|"
+            r"en\s+lugar\s+de|en\s+vez\s+de|mas\s+lento|menos\s+caminar|acortar|alargar|salir\s+mas\s+tarde|salir\s+mas\s+temprano|"
+            r"podemos|deberiamos|quiero|queremos|prefiero|preferimos|vamos\s+a|recomiend\w*|sugier\w*|"
+            r"donde\s+(?:comer|cenar|almorzar|dormir)|que\s+hotel|que\s+restaurante|si\s+llueve|si\s+esta\s+cerrado|cuantos\s+dias)(?![a-z])", re.I
+        ),
+        'question': re.compile(r"(?:\?$|(?<![a-z])(?:cuanto|cuando|donde|como|necesito|puedo|se\s+puede|hay\s+que|a\s+que\s+hora|aceptan|esta\s+abiert\w*|abre|cierra)(?![a-z]))", re.I),
+        'topic': re.compile(
+            r"(?<![a-z])(?:abiert\w*|cerrad\w*|abre|cierra|horario\w*|entrada\w*|boleto\w*|precio\w*|cuesta|cuanto|gratis|gratuit\w*|"
+            r"reserv\w*|fila|cola|clima|tiempo|frio|calor|lluvia|nieve|ropa|segur\w*|"
+            r"pagar|pago|efectivo|tarjeta\w*|alipay|wechat|pasaporte|visa|identificacion|"
+            r"wifi|sim|internet|bano\w*|equipaje|consigna|cambio|moneda|propina|enchufe|cargador|"
+            r"foto\w*|ingles|menu|audioguia|silla\s+de\s+ruedas|metro|autobus|bus|taxi|tren|aeropuerto|transbordo|directo|picante)(?![a-z])", re.I
+        ),
+    },
+}
+
+
+def _fold_latin_consult(text):
+    out = []
+    for ch in text:
+        code = ord(ch)
+        if code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+        else:
+            out.append(ch)
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def _i18n_plain_fact_question(straight):
+    """Strict 5-locale pure-fact whitelist, active only for locales enabled in cj_api.i18n_locales."""
+    allowed_extra = set(enabled_locales()) - {'zh', 'en'}
+    if not allowed_extra:
+        return False
+    if _PLAN_WORDS.search(straight) or _REQUEST.search(straight):
+        return False
+    if _I18N_KANA.search(straight):
+        lang, norm = 'ja', unicodedata.normalize('NFKC', straight)
+    elif _I18N_CYRILLIC.search(straight):
+        lang, norm = 'ru', unicodedata.normalize('NFKC', straight).casefold().replace('ё', 'е')
+    elif _I18N_HANGUL.search(straight):
+        lang, norm = 'ko', unicodedata.normalize('NFKC', straight)
+    else:
+        folded = _fold_latin_consult(unicodedata.normalize('NFKC', straight).casefold())
+        fr_hit = 'fr' in allowed_extra and _I18N_CONSULT_RULES['fr']['cue'].search(folded) is not None
+        es_hit = 'es' in allowed_extra and _I18N_CONSULT_RULES['es']['cue'].search(folded) is not None
+        if fr_hit and not es_hit:
+            lang, norm = 'fr', folded
+        elif es_hit and not fr_hit:
+            lang, norm = 'es', folded
+        else:
+            return False
+    if lang not in allowed_extra:
+        return False
+    rule = _I18N_CONSULT_RULES[lang]
+    if rule['request'].search(norm):
+        return False
+    question = rule['greeting'].sub('', norm).strip()
+    clauses = [part.strip() for part in _I18N_CLAUSE_SPLIT.split(question) if part.strip()]
+    if not clauses:
+        return False
+    # Require an explicit interrogative marker (never a bare English question with a stray loanword).
+    if lang in ('fr', 'es') and not any(rule['question'].search(part) for part in clauses):
+        return False
+    has_question = ('?' in straight or '？' in straight) or any(rule['question'].search(part) for part in clauses)
+    if not has_question:
+        return False
+    for part in clauses:
+        if len(clauses) > 1 and not rule['question'].search(part):
+            return False
+        if not rule['topic'].search(part):
+            return False
+    return True
+
+
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
+    if _plain_fact_question_zh_en(straight, text):
+        return True
+    return _i18n_plain_fact_question(straight)
+
+
+def _plain_fact_question_zh_en(straight, text):
     if _WHOLE_FACT.fullmatch(straight.strip()):
         return True
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):

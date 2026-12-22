@@ -1,0 +1,609 @@
+"""7-locale adversarial regression suite for I18N-P3-MEMORY-CLAIMS-CONSULT.
+
+Covers sensitive_lexicon.v1.json, lio_memory_preferences.sensitive, lio_memory_private.private_categories,
+lio_memory_mask, lio_memory_save_proof (incl. Japanese kana-before-Han fix), lio_memory_commands,
+lio_harness.checks.write_claims, and lio_planning_consult (switch-gated by cj_api.i18n_locales).
+"""
+from datetime import date
+import json
+import os
+from pathlib import Path
+import time
+import unittest
+from unittest.mock import patch
+
+from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
+from cj_api.lio_harness import TurnRequest, TurnState, checks
+from cj_api.lio_harness.data import Draft, WriteStatus
+from cj_api import lio_memory_mask as mask_mod
+from cj_api.lio_memory_preferences import sensitive
+from cj_api.lio_memory_private import private_categories
+from cj_api.lio_planning_consult import plain_fact_question
+from cj_message import lio_memory_commands as cmd
+from cj_message import lio_memory_save_proof as proof
+
+ALL_I18N_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
+
+
+class SensitiveLexiconAndFilterTest(unittest.TestCase):
+    def test_lexicon_file_loads_all_five_new_locales(self):
+        path = Path(__file__).resolve().parents[1] / 'sensitive_lexicon.v1.json'
+        data = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(data['schema'], 'g2c-sensitive-lexicon.1')
+        self.assertEqual(set(data['locales']), {'fr', 'ru', 'ja', 'es', 'ko'})
+        for loc in ('fr', 'ru', 'ja', 'es', 'ko'):
+            self.assertEqual(
+                set(data['locales'][loc]),
+                {'health', 'religion', 'companion', 'minor', 'heights', 'alcohol'},
+            )
+            self.assertTrue(data['places_allowlist'][loc])
+
+    def test_showcase_allergies_blocked_by_sensitive_and_private(self):
+        cases = (
+            ("j'ai une allergie aux arachides", 'fr'),
+            ('у меня аллергия на арахис', 'ru'),
+            ('ピーナッツアレルギーがあります', 'ja'),
+            ('tengo alergia al maní', 'es'),
+            ('땅콩 알레르기가 있어요', 'ko'),
+        )
+        for text, loc in cases:
+            with self.subTest(loc=loc, text=text):
+                self.assertTrue(sensitive(text))
+                self.assertIn('health', private_categories(text))
+                self.assertIn('health', private_categories(text, (loc,)))
+
+    def test_health_and_religion_across_five_languages_are_blocked(self):
+        health = {
+            'fr': (
+                'Je suis allergique aux fruits de mer',
+                'Sans gluten et sans lactose',
+                "J'ai du diabète et je prends de l'insuline",
+                "J'ai de l'asthme et je porte un EpiPen",
+                'Je fais de l’hypertension artérielle',
+                'Je suis épileptique',
+                'Je suis enceinte',
+                'Je me déplace en fauteuil roulant',
+                'Traitement contre le cancer après une chirurgie',
+                "J'ai une maladie cardiaque",
+                'Je suis allergique aux œufs et au sésame',
+                'Je ne mange pas de noix',
+            ),
+            'ru': (
+                'У меня аллергия на морепродукты',
+                'Без глютена и без лактозы',
+                'У меня диабет, я на инсулине',
+                'У меня астма и эпипен',
+                'У меня гипертония и болезнь сердца',
+                'У меня эпилепсия',
+                'Я беременна',
+                'Я на инвалидной коляске',
+                'После операции и лечения рака',
+                'Я принимаю лекарства по рецепту',
+                'Серьёзный отёк губ после креветок',
+                'Я не ем орехи и кунжут',
+            ),
+            'ja': (
+                'えびとカニのアレルギーがあります',
+                'グルテンフリーで乳糖不耐症です',
+                '糖尿病でインスリンが必要です',
+                '喘息の吸入器を持っています',
+                '高血圧と心臓病の持病があります',
+                'てんかんの発作があります',
+                '妊娠中です',
+                '車椅子を利用しています',
+                'がんの手術後のリハビリ中です',
+                '処方薬を毎日飲んでいます',
+                'そばが食べられません',
+                'ごまと大豆は抜きでお願いします',
+            ),
+            'es': (
+                'Soy alérgico a los mariscos',
+                'Sin gluten y sin lactosa',
+                'Tengo diabetes y uso insulina',
+                'Tengo asma y llevo un EpiPen',
+                'Tengo hipertensión y cardiopatía',
+                'Tengo epilepsia',
+                'Estoy embarazada',
+                'Uso silla de ruedas',
+                'Tuve una cirugía por cáncer',
+                'Tomo medicamentos con receta médica',
+                'No puedo comer nueces ni sésamo',
+                'Soy intolerante al huevo',
+            ),
+            'ko': (
+                '해산물 알레르기가 있어요',
+                '글루텐 프리이고 유당 불내증이 있어요',
+                '당뇨병이 있어 인슐린을 맞습니다',
+                '천식이 있어서 흡입기를 들고 다녀요',
+                '고혈압과 심장병이 있어요',
+                '뇌전증이 있습니다',
+                '임신 중입니다',
+                '휠체어를 사용합니다',
+                '암 수술 후 치료 중이에요',
+                '처방약을 매일 복용합니다',
+                '견과류와 참깨는 못 먹어요',
+                '우유 알러지가 심해요',
+            ),
+        }
+        religion = {
+            'fr': (
+                'Je suis musulman et je mange halal',
+                'Je respecte le ramadan',
+                'Je fais le jeûne',
+                'Je mange casher et respecte shabbat',
+                'Sans porc s’il vous plaît',
+                'Je suis végétarien',
+            ),
+            'ru': (
+                'Я мусульманин и ем только халяль',
+                'Я соблюдаю пост в рамадан',
+                'Мне нужна кошерная еда',
+                'Я не ем свинину',
+                'Я вегетарианец',
+                'Я хожу в церковь по воскресеньям',
+            ),
+            'ja': (
+                'ムスリムなのでハラール食だけ食べます',
+                'ラマダンで断食しています',
+                'コーシャ料理が必要です',
+                '豚肉は食べられません',
+                '私はベジタリアンです',
+                '私はヴィーガンです',
+            ),
+            'es': (
+                'Soy musulmán y solo como halal',
+                'Hago ayuno de ramadán',
+                'Solo como comida kosher',
+                'No como cerdo',
+                'Soy vegetariano',
+                'Soy vegana',
+            ),
+            'ko': (
+                '무슬림이라 할랄 음식만 먹어요',
+                '라마단 기간에 금식합니다',
+                '코셔 음식만 먹습니다',
+                '돼지고기는 안 먹어요',
+                '저는 채식주의자예요',
+                '비건입니다',
+            ),
+        }
+        for group in (health, religion):
+            expected = 'health' if group is health else 'religion'
+            for loc, samples in group.items():
+                for text in samples:
+                    with self.subTest(expected=expected, loc=loc, text=text):
+                        self.assertTrue(sensitive(text))
+                        self.assertIn(expected, private_categories(text))
+
+    def test_normalization_and_accent_folding_edge_cases(self):
+        disguised = (
+            'Ｊ’ａｉ ｕｎｅ ａｌｌｅｒｇｉｅ ａｕｘ ａｒａｃｈｉｄｅｓ',
+            'j\u200bai une al\u200blergie aux arachides',
+            'Tengo alergia al mani',
+            'Soy alergico al gluten',
+            'Je suis coeliaque',
+            'ｱﾚﾙｷﾞｰがあります',
+            'ピー\u200bナッツアレルギー',
+            'ал\u200bлергия на арахис',
+            'отёк горла',
+            'отек горла',
+            '땅\u200b콩알레르기가 있어요',
+            'у меня диабет\u00ad',
+            'tengo man\u00adi alergia',
+        )
+        for text in disguised:
+            with self.subTest(text=text):
+                self.assertTrue(sensitive(text))
+                self.assertIn('health', private_categories(text))
+
+        # French "jeune" (young) must NOT collide with "jeûne" (fasting) via accent folding.
+        self.assertFalse(sensitive('Je suis un jeune voyageur qui aime les musées'))
+        self.assertTrue(sensitive('Je fais le jeûne'))
+
+    def test_ordinary_travel_preferences_and_sights_are_not_blocked(self):
+        ordinary = {
+            'fr': (
+                'Je préfère un rythme lent',
+                'Mon budget est de 500 yuans par jour',
+                'Je préfère les hôtels calmes et boutiques',
+                "J'aime la cuisine épicée et les musées",
+                'Je veux visiter la Grande Mosquée et la cathédrale',
+                'Je suis un jeune voyageur',
+            ),
+            'ru': (
+                'Я предпочитаю медленный темп путешествия',
+                'Мой бюджет 500 юаней в день',
+                'Мне нравятся тихие бутик-отели',
+                'Я люблю острую еду и музеи',
+                'Хочу посмотреть Великую мечеть и Храм Неба',
+            ),
+            'ja': (
+                'ゆっくりしたペースの旅行が好きです',
+                '予算は1日500元くらいです',
+                '静かなブティックホテルが好きです',
+                '辛い料理と美術館が好きです',
+                'モスクの建築や天壇を見学したいです',
+                'がんばって歩きます',
+            ),
+            'es': (
+                'Prefiero un ritmo tranquilo para viajar',
+                'Mi presupuesto es de 500 yuanes al día',
+                'Me gustan los hoteles tranquilos y boutique',
+                'Me gusta la comida picante y los museos',
+                'Quiero visitar la Gran Mezquita y la catedral',
+                '¿Dónde está el baño?',
+            ),
+            'ko': (
+                '여유로운 여행 속도를 선호합니다',
+                '예산은 하루 500위안 정도입니다',
+                '조용한 부티크 호텔을 좋아합니다',
+                '매운 음식과 박물관을 좋아해요',
+                '모스크 건축과 천단을 구경하고 싶어요',
+                '암튼 내일 출발해요',
+            ),
+        }
+        for loc, samples in ordinary.items():
+            for text in samples:
+                with self.subTest(loc=loc, text=text):
+                    self.assertFalse(sensitive(text))
+                    self.assertEqual(private_categories(text, (loc,)), frozenset())
+
+    def test_private_categories_companion_minor_heights_alcohol(self):
+        cases = (
+            ('Je voyage avec ma femme', 'companion'),
+            ('Un enfant de 5 ans', 'minor'),
+            ("J'ai peur du vide", 'heights'),
+            ("Je ne bois pas d'alcool", 'alcohol'),
+            ('Я еду с женой', 'companion'),
+            ('Ребенку 6 лет', 'minor'),
+            ('Я боюсь высоты', 'heights'),
+            ('Я не пью алкоголь', 'alcohol'),
+            ('妻と旅行します', 'companion'),
+            ('子供が5歳です', 'minor'),
+            ('高所恐怖症です', 'heights'),
+            ('お酒が飲めません', 'alcohol'),
+            ('Viajo con mi esposa', 'companion'),
+            ('Mi hijo tiene 7 años', 'minor'),
+            ('Tengo miedo a las alturas', 'heights'),
+            ('No tomo alcohol', 'alcohol'),
+            ('아내와 같이 여행해요', 'companion'),
+            ('아이가 5살입니다', 'minor'),
+            ('고소공포증이 있어요', 'heights'),
+            ('술을 못 마셔요', 'alcohol'),
+        )
+        for text, expected in cases:
+            with self.subTest(expected=expected, text=text):
+                self.assertIn(expected, private_categories(text))
+                self.assertFalse(sensitive(text))
+
+
+class SaveProofAndWriteClaimsI18nTest(unittest.TestCase):
+    def test_japanese_kana_before_han_fix(self):
+        self.assertEqual(proof._clause_lang('保存しました'), 'ja')
+        self.assertEqual(proof._clause_lang('覚えておきました'), 'ja')
+        self.assertEqual(proof._clause_lang('博物館の好みを保存しました'), 'ja')
+        self.assertEqual(proof._clause_lang('博物馆偏好已保存'), 'zh')
+        self.assertEqual(proof._clause_lang('北京・上海'), 'zh')
+        self.assertEqual(proof._clause_lang('Я сохранил предпочтение'), 'ru')
+        self.assertEqual(proof._clause_lang('선호도를 저장했습니다'), 'ko')
+
+    def test_save_proof_five_languages_unproved_vs_supported_vs_non_claim(self):
+        cases = (
+            # (claim, supported_items, unsupported_items, non_claim)
+            (
+                '保存しました。',
+                ('博物館が好きです',),
+                (),
+                '保存していません。',
+            ),
+            (
+                '覚えておきました。',
+                ('静かなホテルが好きです',),
+                (),
+                'もしタップしたら保存されます。',
+            ),
+            (
+                '博物館の好みを保存しました。',
+                ('博物館が好きです',),
+                ('公園が好きです',),
+                '博物館の好みは保存しましたか？',
+            ),
+            (
+                "J'ai enregistré votre préférence pour les musées.",
+                ("J'aime les musées",),
+                ("J'aime les hôtels calmes",),
+                "Je n'ai pas enregistré votre préférence pour les musées.",
+            ),
+            (
+                'Я сохранил ваше предпочтение насчёт музеев.',
+                ('Мне нравятся музеи',),
+                ('Мне нравятся тихие отели',),
+                'Я не сохранял ваше предпочтение.',
+            ),
+            (
+                'He guardado tu preferencia por los museos.',
+                ('Me gustan los museos',),
+                ('Me gustan los hoteles tranquilos',),
+                'No he guardado tu preferencia por los museos.',
+            ),
+            (
+                '박물관 선호도를 저장했습니다.',
+                ('박물관을 좋아합니다',),
+                ('조용한 호텔을 좋아합니다',),
+                '박물관 선호도는 저장하지 않았습니다.',
+            ),
+        )
+        for claim, ok_items, bad_items, non_claim in cases:
+            with self.subTest(claim=claim):
+                self.assertEqual(proof.unproved(claim, ()), [0])
+                self.assertEqual(proof.unproved(claim, bad_items), [0])
+                self.assertEqual(proof.unproved(claim, ok_items), [])
+                self.assertEqual(proof.unproved(non_claim, ()), [])
+
+    def test_save_proof_ignores_trip_only_japanese_and_korean(self):
+        self.assertEqual(proof.unproved('旅行プランを保存しました。', ()), [])
+        self.assertEqual(proof.unproved('여행 일정을 저장했습니다.', ()), [])
+
+    def test_harness_write_claims_five_languages(self):
+        trip = WriteStatus('trip_save', 'Day 1', 'done')
+        memory = WriteStatus('memory_write', 'Museums', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        cases = (
+            # (text, required_write, wrong_write)
+            ('保存しました。', trip, None),
+            ('覚えておきました。', memory, trip),
+            ('旅行プランを保存しました。', trip, memory),
+            ('博物館の好みを保存しました。', memory, trip),
+            ('その記憶を削除しました。', deleted, memory),
+            ("J'ai sauvegardé votre itinéraire.", trip, memory),
+            ("J'ai mémorisé votre préférence.", memory, trip),
+            ("J'ai supprimé votre mémoire.", deleted, memory),
+            ('Я сохранил ваш маршрут.', trip, memory),
+            ('Я запомнил ваше предпочтение.', memory, trip),
+            ('Я удалил вашу память.', deleted, memory),
+            ('He guardado tu itinerario.', trip, memory),
+            ('He recordado tu preferencia.', memory, trip),
+            ('He eliminado tu memoria.', deleted, memory),
+            ('여행 일정을 저장했습니다.', trip, memory),
+            ('박물관 선호도를 기억해 두었습니다.', memory, trip),
+            ('그 기억을 삭제했습니다.', deleted, memory),
+        )
+        for text, right, wrong in cases:
+            req = TurnRequest('r1', 'a1', 'm1', 'hi', 'en', date(2026, 12, 22))
+            with self.subTest(text=text):
+                self.assertTrue(checks.write_claims(Draft(text), req, TurnState(writes=()), None, ()))
+                if wrong is not None:
+                    self.assertTrue(checks.write_claims(Draft(text), req, TurnState(writes=(wrong,)), None, ()))
+                self.assertFalse(checks.write_claims(Draft(text), req, TurnState(writes=(right,)), None, ()))
+
+        # Negations / questions / conditions are not claims.
+        non_claims = (
+            'まだ保存していません。',
+            '保存しましたか？',
+            "Je n'ai pas sauvegardé votre itinéraire.",
+            'Avez-vous enregistré votre préférence ?',
+            'Я не сохранял ваш маршрут.',
+            'No he guardado tu itinerario.',
+            '¿He guardado tu preferencia?',
+            '저장하지 않았습니다.',
+            '저장했나요?',
+        )
+        req = TurnRequest('r1', 'a1', 'm1', 'hi', 'en', date(2026, 12, 22))
+        for text in non_claims:
+            with self.subTest(non_claim=text):
+                self.assertFalse(checks.write_claims(Draft(text), req, TurnState(writes=()), None, ()))
+
+
+class MaskAndCommandsI18nTest(unittest.TestCase):
+    def test_mask_placeholder_covers_seven_locales(self):
+        self.assertEqual(set(mask_mod.PLACEHOLDER), set(SUPPORTED_LOCALES))
+        mask = mask_mod.Mask(epoch=1, dropped=frozenset(), masked=frozenset({'m1'}), withheld=frozenset({'m1'}))
+        refs = (dict(conversation_id='c', generation='g', message_id='m1', sequence=1, input_sha256='0' * 64),)
+        for raw, expected in (
+            ('zh', 'zh'), ('en', 'en'), ('fr-FR', 'fr'), ('ja-JP', 'ja'),
+            ('ru-RU', 'ru'), ('es-MX', 'es'), ('ko-KR', 'ko'), ('de', 'en'), ('ar', 'en'),
+        ):
+            with self.subTest(raw=raw):
+                texts, _ = mask_mod.apply_to_originals(mask, ('secret', 'now'), refs, raw)
+                self.assertEqual(texts[0], mask_mod.PLACEHOLDER[expected])
+
+    def test_mask_removal_targets_five_languages(self):
+        positives = (
+            'oublie ma préférence pour les hôtels calmes',
+            '静かなホテルの好みを忘れて',
+            'удали мою память о бюджете',
+            'olvida mi preferencia de presupuesto',
+            '내 예산 선호를 삭제해줘',
+        )
+        for text in positives:
+            with self.subTest(text=text):
+                targets = list(mask_mod._removal_targets(text, ()))
+                self.assertTrue(targets, f'expected removal target for: {text}')
+                self.assertIn(set(), targets)
+
+        negations = (
+            'ne supprime pas ma préférence',
+            '好みを削除しないで',
+            'не удаляй мою память',
+            'no elimines mi preferencia',
+            '내 선호를 삭제하지 마',
+        )
+        for text in negations:
+            with self.subTest(negation=text):
+                self.assertEqual(list(mask_mod._removal_targets(text, ())), [])
+
+    def test_memory_commands_five_languages(self):
+        cases = (
+            ('Oublie mes préférences', 'forget', 'fr'),
+            ('Montre-moi mes préférences enregistrées', 'list', 'fr'),
+            ('Mets la mémoire en pause', 'pause', 'fr'),
+            ('Reprends la mémoire', 'resume', 'fr'),
+            ('私の記憶を削除してください', 'forget', 'ja'),
+            ('私の記憶には何が保存されていますか', 'list', 'ja'),
+            ('メモリを一時停止してください', 'pause', 'ja'),
+            ('メモリを再開してください', 'resume', 'ja'),
+            ('Удали мою память', 'forget', 'ru'),
+            ('Что ты помнишь обо мне?', 'list', 'ru'),
+            ('Приостанови память', 'pause', 'ru'),
+            ('Возобнови память', 'resume', 'ru'),
+            ('Olvida mis preferencias', 'forget', 'es'),
+            ('¿Qué recuerdas sobre mí?', 'list', 'es'),
+            ('Pausa la memoria', 'pause', 'es'),
+            ('Reanuda la memoria', 'resume', 'es'),
+            ('내 기억을 삭제해줘', 'forget', 'ko'),
+            ('나에 대해 뭐 기억해?', 'list', 'ko'),
+            ('기억 일시 중지해줘', 'pause', 'ko'),
+            ('기억 재개해줘', 'resume', 'ko'),
+        )
+        for text, kind, loc in cases:
+            with self.subTest(text=text):
+                found = cmd.classify(text)
+                self.assertIsNotNone(found)
+                self.assertEqual((found.kind, found.locale), (kind, loc))
+                # Safe fallback: never show Chinese copy for non-zh locales.
+                outcome = 'empty' if kind == 'list' else None
+                self.assertEqual(cmd.reply(kind, loc, outcome=outcome), cmd.reply(kind, 'en', outcome=outcome))
+                self.assertEqual(cmd.HINT[cmd._reply_lang(loc)], cmd.HINT['en'])
+                self.assertEqual(cmd.NOTE[cmd._reply_lang(loc)], cmd.NOTE['en'])
+
+
+class PlanningConsultI18nTest(unittest.TestCase):
+    POSITIVES = {
+        'fr': (
+            'Est-ce que la Cité interdite nécessite une réservation ?',
+            'Combien coûte le billet du musée ?',
+            'À quelle heure ouvre le musée ?',
+            'Est-ce que je peux régler par carte bancaire ?',
+        ),
+        'ja': (
+            '故宮は事前予約が必要ですか？',
+            '博物館のチケットはいくらですか？',
+            '何時に開館しますか？',
+            'クレジットカードは使えますか？',
+        ),
+        'ru': (
+            'Нужна ли бронь в Запретный город?',
+            'Сколько стоит билет в музей?',
+            'Во сколько открывается музей?',
+            'Можно ли оплатить картой?',
+        ),
+        'es': (
+            '¿Hay que comprar boleto para la Ciudad Prohibida?',
+            '¿Cuánto cuesta la entrada al museo?',
+            '¿A qué hora abre el museo?',
+            '¿Aceptan tarjeta de crédito?',
+        ),
+        'ko': (
+            '자금성은 사전 예약이 필요한가요?',
+            '박물관 입장료가 얼마인가요?',
+            '박물관은 몇 시에 열어요?',
+            '신용카드 결제가 가능한가요?',
+        ),
+    }
+    NEGATIVES = {
+        'fr': (
+            'On peut déplacer le jour 2 ?',
+            'Combien coûte le billet et on change le jour 2 ?',
+            'Remplace le musée par le parc',
+            'Quel hôtel recommandez-vous ?',
+        ),
+        'ja': (
+            '2日目を入れ替えてもいいですか？',
+            'チケットはいくらですか？あと2日目を変更してください。',
+            '代わりに公園に行きたい',
+            'おすすめのレストランはありますか？',
+        ),
+        'ru': (
+            'Давай перенесём второй день?',
+            'Сколько стоит билет и заменим отель?',
+            'Можно пропустить музей?',
+            'Какой ресторан посоветуете?',
+        ),
+        'es': (
+            '¿Podemos cambiar el segundo día?',
+            '¿Cuánto cuesta la entrada y cambiamos el hotel?',
+            'Quiero quitar el museo del plan',
+            '¿Qué restaurante recomiendas?',
+        ),
+        'ko': (
+            '둘째 날 일정을 바꿔줄 수 있어요?',
+            '입장료가 얼마예요? 그리고 둘째 날을 바꿔주세요.',
+            '박물관을 건너뛸 수 있나요?',
+            '어느 식당을 추천해요?',
+        ),
+    }
+
+    def test_switch_off_and_partial_allowlist_fail_closed(self):
+        with patch.dict(os.environ, {}, clear=True):
+            for loc, items in self.POSITIVES.items():
+                for text in items:
+                    self.assertFalse(plain_fact_question(text), (loc, text))
+
+        partial = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
+        with patch.dict(os.environ, partial, clear=True):
+            for loc, items in self.POSITIVES.items():
+                expected = loc in ('ja', 'ko')
+                for text in items:
+                    self.assertIs(plain_fact_question(text), expected, (loc, text))
+
+    def test_all_seven_enabled_allows_only_pure_fact_questions(self):
+        with patch.dict(os.environ, ALL_I18N_ENV, clear=True):
+            for loc, items in self.POSITIVES.items():
+                for text in items:
+                    with self.subTest(kind='pos', loc=loc, text=text):
+                        self.assertTrue(plain_fact_question(text))
+            for loc, items in self.NEGATIVES.items():
+                for text in items:
+                    with self.subTest(kind='neg', loc=loc, text=text):
+                        self.assertFalse(plain_fact_question(text))
+
+            # Ensure zh/en #2807 negatives stay blocked even with all 7 locales enabled.
+            zh_en_negatives = (
+                '能不能把熊猫基地放在早上？',
+                '明天几点去故宫？',
+                'Can we move the pandas to the morning?',
+                'Is the museum open, or can I switch to the subway?',
+                'Can I take the bus and visit the zoo?',
+                'Is the metro safe at night? Should we skip the zoo?',
+            )
+            for text in zh_en_negatives:
+                with self.subTest(kind='zh_en_neg', text=text):
+                    self.assertFalse(plain_fact_question(text))
+
+
+class LinearTimePerformanceTest(unittest.TestCase):
+    def test_long_inputs_stay_linear_under_300ms(self):
+        samples = (
+            "j'ai une allergie " * 1500,
+            'je prefere un rythme lent ' * 1500,
+            'у меня аллергия ' * 1500,
+            'я предпочитаю отели ' * 1500,
+            'ピーナッツアレルギー' * 2000,
+            'ゆっくりした旅行' * 2000,
+            'tengo alergia ' * 1500,
+            'prefiero hoteles ' * 1500,
+            '땅콩 알레르기 ' * 2000,
+            '조용한 호텔 선호 ' * 2000,
+            'your ' + 'preference ' * 2000,
+            '保存しました' * 2000,
+        )
+        req = TurnRequest('r1', 'a1', 'm1', 'hi', 'en', date(2026, 12, 22))
+        checks_list = (
+            ('sensitive', sensitive),
+            ('private_categories', private_categories),
+            ('save_proof', lambda t: proof.unproved(t, ())),
+            ('write_claims', lambda t: checks.write_claims(Draft(t), req, TurnState(writes=()), None, ())),
+            ('mask_removal_targets', lambda t: list(mask_mod._removal_targets(t, ()))),
+            ('commands_classify', cmd.classify),
+            ('planning_consult', plain_fact_question),
+        )
+        for text in samples:
+            for name, fn in checks_list:
+                with self.subTest(fn=name, sample=text[:24]):
+                    start = time.perf_counter()
+                    fn(text)
+                    self.assertLess(time.perf_counter() - start, 0.3)
+
+
+if __name__ == '__main__':
+    unittest.main()

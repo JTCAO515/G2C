@@ -20,7 +20,9 @@ spaces says nothing, and gives no categories.
 import bisect
 import re
 
-from .lio_memory_preferences import _SENSITIVE
+from .i18n_locales import SUPPORTED_LOCALES
+from .lio_memory_preferences import (_SENSITIVE, _SENSITIVE_LEXICON, _SENSITIVE_PLACES,
+                                      _locale_script_present, normalize_sensitive_text)
 
 _FAITH = re.compile(r'宗教|信|教|穆斯林|回教|伊斯兰|清真|斋|礼拜|祷告|祈祷|佛|基督|天主|耶稣|犹太|锡克|猪|牛|荤|素|洁食|经|拜|安息|耆那|'
                     r'周五|religio|faith|muslim|islam|halal|ramadan|fasting|pray|church|mosque|synagogue|buddhis|christian|'
@@ -206,28 +208,61 @@ _COMPILED = {language: {category: re.compile('|'.join(filter(None, [pattern, *_O
 _PLACES = {'zh': _ZH_PLACES, 'en': _EN_PLACES}
 
 
-def _hits(language, text):
+def _matched_outside_places(pattern, text, places, starts):
+    for match in pattern.finditer(text):
+        index = bisect.bisect_right(starts, match.start()) - 1
+        if index < 0 or places[index][1] < match.end():
+            return True
+    return False
+
+
+def _place_spans(place_pattern, text):
+    if place_pattern is None:
+        return (), ()
+    places = tuple(match.span() for match in place_pattern.finditer(text))
+    return places, tuple(start for start, _ in places)
+
+
+def _hits(language, text, views=None):
     """Categories whose words appear in `text` outside every place name of that language."""
-    places = [match.span() for match in _PLACES[language].finditer(text)]   # in order, never overlapping
-    starts = [start for start, _ in places]
+    if language in _COMPILED:
+        places, starts = _place_spans(_PLACES[language], text)
+        return {category for category, pattern in _COMPILED[language].items()
+                if _matched_outside_places(pattern, text, places, starts)}
+    categories = _SENSITIVE_LEXICON.get(language)
+    if categories is None:
+        return set()
+    raw_view, folded_view = views if views is not None else normalize_sensitive_text(text)
+    if not _locale_script_present(language, raw_view):
+        return set()
+    place_pattern = _SENSITIVE_PLACES.get(language)
+    raw_places, raw_starts = _place_spans(place_pattern, raw_view)
+    folded_places, folded_starts = _place_spans(place_pattern, folded_view)
+    if language in ('fr', 'es'):
+        en_raw, en_raw_starts = _place_spans(_EN_PLACES, raw_view)
+        en_fold, en_fold_starts = _place_spans(_EN_PLACES, folded_view)
+        raw_places = tuple(sorted(raw_places + en_raw))
+        raw_starts = tuple(start for start, _ in raw_places)
+        folded_places = tuple(sorted(folded_places + en_fold))
+        folded_starts = tuple(start for start, _ in folded_places)
     found = set()
-    for category, pattern in _COMPILED[language].items():
-        for match in pattern.finditer(text):
-            index = bisect.bisect_right(starts, match.start()) - 1
-            if index < 0 or places[index][1] < match.end():
-                found.add(category)
-                break
+    for category, (raw_pat, folded_pat) in categories.items():
+        if raw_pat is not None and _matched_outside_places(raw_pat, raw_view, raw_places, raw_starts):
+            found.add(category)
+        elif folded_pat is not None and _matched_outside_places(folded_pat, folded_view, folded_places, folded_starts):
+            found.add(category)
     return found
 
 
-def private_categories(text, languages=('zh', 'en')):
+def private_categories(text, languages=SUPPORTED_LOCALES):
     """The private categories `text` speaks of, using the word list of each language in `languages`; every category
     when `text` is not a str (fails closed, as `sensitive(None)` does)."""
     if type(text) is not str:
         return frozenset(CATEGORIES)
     if not text.strip():
         return frozenset()
+    views = normalize_sensitive_text(text) if any(lang in _SENSITIVE_LEXICON for lang in languages) else None
     found = set()
     for language in languages:
-        found |= _hits(language, text)
+        found |= _hits(language, text, views)
     return frozenset(found)

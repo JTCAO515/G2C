@@ -1,5 +1,8 @@
 """Explicit preference language supported by the synthetic Lio pilot."""
+import json
+from pathlib import Path
 import re
+import unicodedata
 
 
 _EN = r"(?:I (?:(?:usually|always|generally) )?(?:prefer|like|enjoy) |prefers? )?"
@@ -74,7 +77,7 @@ _SENSITIVE = re.compile(
     r'透析|手术|康复|医疗|医生|就医|诊断|低糖|无糖|忌口|'
     r'宗教|信仰|信教|教徒|穆斯林|回教|伊斯兰|清真|斋月|开斋|礼拜|祷告|祈祷|佛教|佛祖|拜佛|信佛|基督|天主|耶稣|教会|犹太|印度教|锡克|道教|'
     r'不吃猪|不吃牛|不吃荤|吃素|素食|斋戒|洁食|'
-    r'(?:吃|守|持)斋|斋饭|斋期|视力|听力|晕车|晕船|近视|散光|\boperations?\b|recover(?:ing|y)|\blent\b|\bcane\b|(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b|\bfasting\b|'
+    r'(?:吃|守|持)斋|斋饭|斋期|视力|听力|晕车|晕船|近视|散光|\boperations?\b|recover(?:ing|y)|(?<!rythme )(?<!allure )(?<!tempo )\blent\b|\bcane\b|(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b|\bfasting\b|'
     r'有孕|孕在身|身体不好|身体不太好|腿(?:脚)?(?:不好|不便|疼|痛|有问题)|膝(?:盖)?(?:不好|疼|痛|有问题)|腰(?:不好|疼|痛|有问题)|关节|痛风|溃疡|高血糖|心脏|化疗|头疼|头痛|耳聋|聋哑|失聪|失明|全盲|盲童|无障碍|自闭|多动症|'
     r'念经|诵经|礼佛|佛门|拜拜(?!肉)|安息日|耆那|周五不吃肉|斋日|'
     r'chemo|arthritis|\bdeaf\b|\bblind\b(?! (?:tasting|date|box))|\bautis|\badhd\b|accessib(?!le (?:price|pric|cost|fare))|\bbad (?:back|knee|knees|leg|legs)\b|can.?t (?:climb|walk)|shabbat|\bjain\b|pescatarian|on fridays|\bkosher\b|'
@@ -121,9 +124,108 @@ _SENSITIVE = re.compile(
     re.IGNORECASE)
 
 
+_FORMAT_CHARS_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe0e\ufe0f\ufeff]')
+_LATIN_EXT_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1effœæ]')
+
+
+def _strip_format_chars(text):
+    if _FORMAT_CHARS_RE.search(text) is None:
+        return text
+    return ''.join(
+        ch for ch in text
+        if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u3164', '\ufe0e', '\ufe0f', '\u034f')
+    )
+
+
+def _fold_latin_accents(text):
+    """Strip combining marks on Latin characters only, leaving Cyrillic й, Japanese voiced kana, and Hangul intact."""
+    if _LATIN_EXT_RE.search(text) is None:
+        return text
+    out = []
+    for ch in text:
+        code = ord(ch)
+        if 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+        else:
+            out.append(ch)
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def normalize_sensitive_text(text):
+    """Return (raw_view, folded_view) for multi-script sensitive matching (NFKC, strip Cf/fillers, casefold, ё->е)."""
+    nfkc = unicodedata.normalize('NFKC', text)
+    raw_view = _strip_format_chars(nfkc).casefold().replace('’', "'").replace('ё', 'е')
+    return raw_view, _fold_latin_accents(raw_view)
+
+
+def _compile_lexicon():
+    path = Path(__file__).with_name('sensitive_lexicon.v1.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if data.get('schema') != 'g2c-sensitive-lexicon.1':
+        raise ValueError('unexpected sensitive lexicon schema')
+    by_locale = {}
+    sensitive_by_locale = {}
+    for locale, categories in data['locales'].items():
+        compiled_categories = {}
+        raw_sensitive, folded_sensitive = [], []
+        for category, spec in categories.items():
+            raw_parts = tuple(spec.get('raw_patterns', ()))
+            folded_parts = tuple(spec.get('patterns', ()))
+            raw_pat = re.compile('|'.join(raw_parts), re.IGNORECASE) if raw_parts else None
+            folded_pat = re.compile('|'.join(folded_parts), re.IGNORECASE) if folded_parts else None
+            compiled_categories[category] = (raw_pat, folded_pat)
+            if category in ('health', 'religion'):
+                raw_sensitive.extend(raw_parts)
+                folded_sensitive.extend(folded_parts)
+        by_locale[locale] = compiled_categories
+        sensitive_by_locale[locale] = (
+            re.compile('|'.join(raw_sensitive), re.IGNORECASE) if raw_sensitive else None,
+            re.compile('|'.join(folded_sensitive), re.IGNORECASE) if folded_sensitive else None,
+        )
+    places = {
+        locale: re.compile('|'.join(parts), re.IGNORECASE)
+        for locale, parts in data.get('places_allowlist', {}).items()
+        if parts
+    }
+    return sensitive_by_locale, by_locale, places
+
+
+_HAS_LATIN_RE = re.compile(r'[A-Za-z\u00c0-\u024f\u1e00-\u1effœæ]')
+_HAS_CYRILLIC_RE = re.compile(r'[\u0400-\u04ff]')
+_HAS_HANGUL_RE = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
+_HAS_CJK_OR_KANA_RE = re.compile(r'[\u3040-\u30ff\u3400-\u9fff]')
+
+
+def _locale_script_present(locale, text):
+    if locale == 'ru':
+        return _HAS_CYRILLIC_RE.search(text) is not None
+    if locale == 'ko':
+        return _HAS_HANGUL_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+    if locale == 'ja':
+        return _HAS_CJK_OR_KANA_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+    return _HAS_LATIN_RE.search(text) is not None
+
+
+_SENSITIVE_I18N_BY_LOCALE, _SENSITIVE_LEXICON, _SENSITIVE_PLACES = _compile_lexicon()
+
+
 def sensitive(text):
     """True when text mentions health or religion (see above)."""
-    return type(text) is not str or _SENSITIVE.search(text) is not None
+    if type(text) is not str:
+        return True
+    if _SENSITIVE.search(text) is not None:
+        return True
+    raw_view, folded_view = normalize_sensitive_text(text)
+    for locale, (raw_pat, folded_pat) in _SENSITIVE_I18N_BY_LOCALE.items():
+        if not _locale_script_present(locale, raw_view):
+            continue
+        if raw_pat is not None and raw_pat.search(raw_view) is not None:
+            return True
+        if folded_pat is not None and folded_pat.search(folded_view) is not None:
+            return True
+    return False
 
 
 PREFERENCE_SLOTS = frozenset(_FORMS)

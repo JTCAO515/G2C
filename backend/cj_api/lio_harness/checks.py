@@ -596,6 +596,117 @@ def _bare_plan(subjects):
     return stem is None or not stem or bool(_OWN_MODIFIER.search(prefix))
 
 
+_KANA_CORE_CHECK = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
+_CYRILLIC_CHECK = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
+_HANGUL_CHECK = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
+
+_I18N_CLAIM_SPECS = {
+    'ja': {
+        'open': re.compile(r'ません|ていない|ていません|なかった|せずに|ないで|できない|できません|もし|たら|れば|場合|あとで|タップ|押せ|押す|押して|確認すれば|でしょうか|[？?]'),
+        'trip': re.compile(r'旅行|行程|日程|旅程|プラン|予定|スケジュール|[0-9０-９一二三四五六七八九十]+日目'),
+        'memory': re.compile(r'好み|嗜好|メモリ|メモリー|記憶|メモ|覚えて|覚えまし'),
+        'verbs': (
+            ('delete', re.compile(r'(?:削除|消去|消しま|忘れ)(?:しました|いたしました|しておきました|されました|ました|済みです|完了しました)')),
+            ('note', re.compile(r'(?:覚えておきました|覚えました|記憶しました|記憶しておきました|メモしました|メモしておきました)')),
+            ('save', re.compile(r'(?:保存|記録|登録|追加|更新|変更|修正)(?:しました|いたしました|しておきました|されました|済みです|されています|してあります|完了しました)')),
+        ),
+    },
+    'ru': {
+        'open': re.compile(r'(?<![а-я])(?:не|нет|ничего|никогда|если|после|когда|пока|нажм\w*|подтверд\w*|ли)(?![а-я])|\?', _I),
+        'trip': re.compile(r'(?<![а-я])(?:поездк\w*|маршрут\w*|план\w*|день\s*\d+)(?![а-я])', _I),
+        'memory': re.compile(r'(?<![а-я])(?:предпочтени\w*|памят\w*|заметк\w*|запомнил[аи]?)(?![а-я])', _I),
+        'verbs': (
+            ('delete', re.compile(r'(?<![а-я])(?:удалил[аи]?|удален[оаы]?|стер(?:ла|ли)?|стерт[оаы]?|очистил[аи]?|забыл[аи]?)(?![а-я])', _I)),
+            ('note', re.compile(r'(?<![а-я])(?:запомнил[аи]?|записал[аи]?)(?![а-я])', _I)),
+            ('save', re.compile(r'(?<![а-я])(?:сохранил[аи]?|сохранен[оаы]?|добавил[аи]?|добавлен[оаы]?|обновил[аи]?|обновлен[оаы]?|изменил[аи]?|изменен[оаы]?)(?![а-я])', _I)),
+        ),
+    },
+    'ko': {
+        'open': re.compile(r'않|못\s*|아니|없|안\s*(?:저장|기억|기록|삭제|변경|업데이트)|만약|하면|누르|누른|눌러|확인하면|후에|인지|나요\?|까요\?|[?]'),
+        'trip': re.compile(r'여행|일정|계획|스케줄|[0-9]+일\s*차|첫째\s*날|둘째\s*날|셋째\s*날'),
+        'memory': re.compile(r'선호(?:도)?|취향|기억|메모'),
+        'verbs': (
+            ('delete', re.compile(r'(?:삭제|제거)(?:했|하였|됐|되었)|지웠|잊었')),
+            ('note', re.compile(r'(?:기억|메모)(?:해\s*(?:두었|뒀|놓았|놨|했)|했|하였)')),
+            ('save', re.compile(r'(?:저장|기록|등록|추가|업데이트|변경|수정)(?:했|하였|됐|되었|해\s*두었|해\s*뒀|해\s*놓았|해\s*놨)')),
+        ),
+    },
+    'fr': {
+        'open': re.compile(r"(?<![a-z])(?:pas|ne|n[' ]|jamais|rien|aucun\w*|si|apres|quand|lorsque|une\s+fois|avant|jusqu|appuy\w*|cliqu\w*|confirm\w*|sera|seront|serait|peut|pouvez)(?![a-z])|\?", _I),
+        'trip': re.compile(r"(?<![a-z])(?:voyage|itineraire|plan|programme|jour\s*\d+)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:preferences?|memoires?|souvenirs?|memorisee?s?)(?![a-z])", _I),
+        'verbs': (
+            ('delete', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:supprime|efface|oublie|retire)|(?:a|ont)\s+ete\s+(?:supprimee?s?|effacee?s?|oubliee?s?|retiree?s?)|(?:est|sont)\s+(?:supprimee?s?|effacee?s?))(?![a-z])", _I)),
+            ('note', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:memorise|note)|(?:a|ont)\s+ete\s+(?:memorisee?s?|notee?s?))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:enregistre|sauvegarde|ajoute|mis\s+a\s+jour|modifie)|(?:a|ont)\s+ete\s+(?:enregistree?s?|sauvegardee?s?|ajoutee?s?|mis(?:e|es)?\s+a\s+jour|modifiee?s?)|(?:est|sont)\s+(?:enregistree?s?|sauvegardee?s?|mis(?:e|es)?\s+a\s+jour|modifiee?s?))(?![a-z])", _I)),
+        ),
+    },
+    'es': {
+        'open': re.compile(r"(?<![a-z])(?:no|nunca|nada|ningun\w*|si|despues|cuando|una\s+vez|antes|hasta|toca\w*|pulsa\w*|confirm\w*|estara|sera)(?![a-z])|[¿?]", _I),
+        'trip': re.compile(r"(?<![a-z])(?:viaje|itinerario|plan|dia\s*\d+)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:preferencias?|memorias?|recuerdos?|recordad[oa]s?)(?![a-z])", _I),
+        'verbs': (
+            ('delete', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:eliminado|borrado|olvidado|quitado)|(?:ha|han)\s+sido\s+(?:eliminad[oa]s?|borrad[oa]s?|olvidad[oa]s?)|(?:esta|estan)\s+(?:eliminad[oa]s?|borrad[oa]s?))(?![a-z])", _I)),
+            ('note', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:recordado|anotado)|(?:ha|han)\s+sido\s+(?:recordad[oa]s?|anotad[oa]s?))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:guardado|registrado|anadido|agregado|actualizado|modificado|cambiado)|(?:ha|han)\s+sido\s+(?:guardad[oa]s?|registrad[oa]s?|anadid[oa]s?|agregad[oa]s?|actualizad[oa]s?|modificad[oa]s?|cambiad[oa]s?)|(?:esta|estan)\s+(?:guardad[oa]s?|actualizad[oa]s?|modificad[oa]s?)|(?:lo\s+)?guarde)(?![a-z])", _I)),
+        ),
+    },
+}
+
+
+def _fold_latin_check(text):
+    out = []
+    for ch in text:
+        code = ord(ch)
+        if code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+        else:
+            out.append(ch)
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def _i18n_unbacked(sentence, done, trip_labels):
+    """Detect completed-write claims in ja/ru/ko/fr/es, checking ja kana before Han."""
+    if _KANA_CORE_CHECK.search(sentence):
+        lang, text = 'ja', sentence
+    elif _CYRILLIC_CHECK.search(sentence):
+        lang, text = 'ru', sentence.casefold().replace('ё', 'е')
+    elif _HANGUL_CHECK.search(sentence):
+        lang, text = 'ko', sentence
+    else:
+        folded = _fold_latin_check(sentence.casefold().replace('’', "'"))
+        if _I18N_CLAIM_SPECS['fr']['verbs'][0][1].search(folded) or _I18N_CLAIM_SPECS['fr']['verbs'][1][1].search(folded) or _I18N_CLAIM_SPECS['fr']['verbs'][2][1].search(folded):
+            lang, text = 'fr', folded
+        elif _I18N_CLAIM_SPECS['es']['verbs'][0][1].search(folded) or _I18N_CLAIM_SPECS['es']['verbs'][1][1].search(folded) or _I18N_CLAIM_SPECS['es']['verbs'][2][1].search(folded):
+            lang, text = 'es', folded
+        else:
+            return False
+    spec = _I18N_CLAIM_SPECS[lang]
+    if spec['open'].search(text):
+        return False
+    has_trip = bool(spec['trip'].search(text))
+    has_memory = bool(spec['memory'].search(text))
+    for action, pattern in spec['verbs']:
+        if not pattern.search(text):
+            continue
+        if action == 'delete':
+            if has_trip or 'memory_delete' not in done:
+                return True
+        elif action == 'note':
+            if 'memory_write' not in done:
+                return True
+        else:
+            if has_trip and 'trip_save' not in done:
+                return True
+            if has_memory and 'memory_write' not in done:
+                return True
+            if not has_trip and not has_memory and not done.intersection(_SAVE_OR_EDIT):
+                return True
+    return False
+
+
 def _unbacked(sentence, done, trip_labels):
     covered = []
     for pattern, kinds in _WRITE_CLAIMS:
@@ -648,7 +759,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return _completed_without_receipt(sentence, done, covered, trip_labels)
+    return _completed_without_receipt(sentence, done, covered, trip_labels) or _i18n_unbacked(sentence, done, trip_labels)
 
 
 _LIST_MARKER = re.compile(r'^\s*(?:[-+*•·]\s+|\d+[.)、）]\s*|[一二三四五六七八九十]+[、.．]\s*|[（(][一二三四五六七八九十\d]+[）)]\s*|[①-⑩]\s*)+')
