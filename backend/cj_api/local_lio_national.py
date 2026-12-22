@@ -18,7 +18,10 @@ from cj_needs.domain import InvalidInput
 from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
-from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow,_nonplanning_fact_source,_quoted_data_spans
+from .lio_flow_intake import (
+    ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow,
+    _META_REQUEST,_META_SUFFIX,_SOURCE_BREAK,_quoted_data_spans,
+)
 from .lio_national_intake import continuous_source_start
 from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply,NONPERSISTENT_SAVE,SAVE_LANGUAGE,SAVE_JOIN,SAVE_ASSENT,WITHDRAWAL
@@ -172,8 +175,14 @@ _WRITE_TRIGGER=re.compile(
     +r'|\bpin(?:s|ned|ning)?\b'
     +r'|\blog(?:s|ged|ging)?\b'
     +r'|\badd(?:s|ed|ing)?\s+(?:(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))\s+)?to\b',re.I)
-_ZH_WRITE_INTO=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|存|写)(?:入|到|进)')
-_ZH_WRITE_TARGET=re.compile(r'行程|日程|账户|账号|云端|计划|trips?',re.I)
+_ZH_PUT_VERB=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|移动|移|复制|插入|导入|发|存|写)(?:入|到|进|至|于|在)')
+_ZH_WRITE_INTO=_ZH_PUT_VERB
+_ZH_WRITE_TARGET=re.compile(r'行程|日程|日历|账户|账号|云端|计划|trips?',re.I)
+_ZH_PREPOSED_TARGET=re.compile(r'(?:在|往|进|到)(?:我(?:们)?的)?(?:行程|日程|日历|账户|账号|云端)(?:里|中)?')
+_ZH_PREPOSED_VERB=re.compile(
+    r'(?:先别|先不|别|不要|暂不|不|再|就|给我|帮我)?'
+    r'(?:加|添|放|记|写|存|移动|移|复制|插入|导入|同步|上传|登记|收藏|收录)'
+    r'(?:上|下|入|进|到|吧|了|一下)?(?=$|[，,。！？.!?\s这那它]|吧|了|一下)')
 _ZH_WRITE_SENT_BREAK=re.compile(r'[。！？.!?\n;；]')
 _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
 _APPROVAL=re.compile(r'\b(?:permission|consent(?:ed)?|agreed?|authori[sz](?:ation|ed?)|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认|批准|允许|确定(?=[^。！？,，；;]{0,16}(?:行程|计划))',re.I)
@@ -185,7 +194,7 @@ _NON_COMMAND_WRITE=re.compile(
     r'\b(?:apple|grocery|book|department|convenience)\s+store\b'
     r'|\bstore\s+(?:luggage|bags?|suitcases?)\b'
     r'|(?P<saved_en>\bsaved\s+(?:trips?|itinerar(?:y|ies)|plans?|maps?|places?)\b)'
-    r'|(?P<saved_zh>已保存的[\u4e00-\u9fff]{1,6})'
+    r'|(?P<saved_zh>已保存的(?:行程|日程|计划|地图|地点|攻略|方案))'
     r'|(?<!保)存(?='+_MEDIA_OBJECT.pattern+r')',re.I)
 _EN_PUT_VERB=re.compile(
     r'\b(?:add|bookmark|insert|append|attach|record|upload|sync)(?:s|ed|ing)?\b'
@@ -194,22 +203,54 @@ _EN_PUT_VERB=re.compile(
     r'|\b(?:put(?:s|ting)?|keep(?:s|ing)?|kept|stick(?:s|ing)?|drop(?:s|ped|ping)?|push(?:es|ed|ing)?|wrote|written)\b'
     r'|\b(?:commit(?:s|ted|ting)?|pin(?:s|ned|ning)?|log(?:s|ged|ging)?)\b'
     r'|\bcop(?:y|ies|ied|ying)\b',re.I)
-_ZH_PUT_VERB=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|移|移动|复制|插入|存|写)(?:入|到|进|至|于|在)')
+_EN_PUT_OBJ_VERB=re.compile(
+    r'\b(?:put(?:s|ting)?|keep(?:s|ing)?|kept|sync(?:s|ed|ing)?|upload(?:s|ed|ing)?|'
+    r'cop(?:y|ies|ied|ying)|append(?:s|ed|ing)?|insert(?:s|ed|ing)?|mov(?:e|es|ed|ing)|'
+    r'push(?:es|ed|ing)?|drop(?:s|ped|ping)?|attach(?:es|ed|ing)?|plac(?:e|es|ed|ing)|stick(?:s|ing)?)\b',re.I)
+_EN_PUT_TARGET_PHRASE=re.compile(
+    r'\b(?:(?:in|into|to|onto)\s+(?:(?:my|our|the|this|that|a|an)\s+)?(?:saved\s+)?(?:trips?|itinerar(?:y|ies)|account|calendar)'
+    r'|on\s+(?:(?:my|our|the|this|that|a|an)\s+)?(?:saved\s+)?calendar)\b',re.I)
+_MASK_DEFER_CUE=re.compile(
+    r'\b(?:wait(?:ing)?|until|unless|later|tomorrow|yet|before|after|only|defer(?:red|ring)?|hold|skip|avoid|refrain|'
+    r'never|nobody|nothing|ok|okay|go[- ]ahead|review)\b'
+    r'|先别|先不|先放|先问|等(?:我|一下|到)|稍后|晚点|回头|明天再|暂缓|缓缓|之后再|过目|再议|免了|只有|加上',re.I)
 _MASK_SENT_BREAK=re.compile(r'[。！？.!?;；\n]')
 _QUOTE_CLOSE={'“':'”','「':'」','『':'』','‘':'’','"':'"',"'":"'"}
+_QUOTE_CHARS=frozenset(('"',"'",'“','”','「','」','『','』','‘','’'))
+_UNCLOSED_QUOTE_CUE=re.compile(
+    r'\b(?:wait\s+(?:for|until)|hold\s+(?:on|off)|later|tomorrow|before\s+sav\w*|go[- ]ahead|ok|okay)\b'
+    r'|等(?:我|一下|到)|稍后|晚点|回头|明天再|先给|过目|再说|暂缓|缓缓',re.I)
 
 
-def _has_zh_write_into_target(text):
-    if _ZH_WRITE_INTO.search(text) is None:return False
-    for sent in _ZH_WRITE_SENT_BREAK.split(text):
-        found=_ZH_WRITE_INTO.search(sent)
-        if found is not None and _ZH_WRITE_TARGET.search(sent,found.end()) is not None:
+def _has_en_put_into_target(text):
+    if _EN_PUT_OBJ_VERB.search(text) is None or _EN_PUT_TARGET_PHRASE.search(text) is None:
+        return False
+    for sent in _MASK_SENT_BREAK.split(text):
+        if _EN_PUT_OBJ_VERB.search(sent) is not None and _EN_PUT_TARGET_PHRASE.search(sent) is not None:
             return True
     return False
 
 
+def _has_zh_write_into_target(text):
+    has_fwd=_ZH_WRITE_INTO.search(text) is not None
+    has_rev=_ZH_PREPOSED_TARGET.search(text) is not None
+    if not has_fwd and not has_rev:return False
+    for sent in _ZH_WRITE_SENT_BREAK.split(text):
+        if has_fwd:
+            found=_ZH_WRITE_INTO.search(sent)
+            if found is not None and _ZH_WRITE_TARGET.search(sent,found.end()) is not None:
+                return True
+        if has_rev:
+            target=_ZH_PREPOSED_TARGET.search(sent)
+            if target is not None and _ZH_PREPOSED_VERB.search(sent,target.end()) is not None:
+                return True
+    return False
+
+
 def _has_write_trigger(text):
-    return _WRITE_TRIGGER.search(text) is not None or _has_zh_write_into_target(text)
+    return (_WRITE_TRIGGER.search(text) is not None
+            or _has_en_put_into_target(text)
+            or _has_zh_write_into_target(text))
 
 
 def _is_closed_quote_span(text,start,end):
@@ -228,33 +269,35 @@ def _is_closed_quote_span(text,start,end):
     return False
 
 
+def _mask_sentence_non_command_write(sent):
+    if _NON_COMMAND_WRITE.search(sent) is None:
+        return sent
+    keep_saved=(_EN_PUT_VERB.search(sent) is not None
+                or _ZH_PUT_VERB.search(sent) is not None
+                or _DENIAL.search(sent) is not None
+                or _APPROVAL.search(sent) is not None
+                or _ASK_USER.search(sent) is not None
+                or _MASK_DEFER_CUE.search(sent) is not None)
+    if not keep_saved:
+        return _NON_COMMAND_WRITE.sub(lambda m:' '*len(m[0]),sent)
+    return _NON_COMMAND_WRITE.sub(
+        lambda m:m[0] if (m.group('saved_en') or m.group('saved_zh')) else ' '*len(m[0]),
+        sent)
+
+
 def _mask_non_command_write(text):
+    if _NON_COMMAND_WRITE.search(text) is None:
+        return text
     out=[]
     pos=0
-    en_write_seen=False
-    zh_write_seen=False
-    for match in _NON_COMMAND_WRITE.finditer(text):
-        start,end=match.span()
-        chunk=text[pos:start]
-        if chunk:
-            breaks=_MASK_SENT_BREAK.split(chunk)
-            if len(breaks)>1:
-                en_write_seen=False
-                zh_write_seen=False
-                tail=breaks[-1]
-            else:
-                tail=chunk
-            if not en_write_seen and _EN_PUT_VERB.search(tail):
-                en_write_seen=True
-            if not zh_write_seen and _ZH_PUT_VERB.search(tail):
-                zh_write_seen=True
-            out.append(chunk)
-        if (match.group('saved_en') and en_write_seen) or (match.group('saved_zh') and zh_write_seen):
-            out.append(match[0])
-        else:
-            out.append(' '*(end-start))
-        pos=end
-    out.append(text[pos:])
+    for brk in _MASK_SENT_BREAK.finditer(text):
+        end=brk.start()
+        if end>pos:
+            out.append(_mask_sentence_non_command_write(text[pos:end]))
+        out.append(brk[0])
+        pos=brk.end()
+    if pos<len(text):
+        out.append(_mask_sentence_non_command_write(text[pos:]))
     return ''.join(out)
 
 _EN_OTHER_HEAD=(r'(?:hotels?|rooms?|accommodation|reservations?|bookings?|flights?|trains?|tickets?|visas?|orders?|'
@@ -448,8 +491,24 @@ def _collapse_cjk_spaces(text):
     return re.sub(r'(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])','',' '.join(text.split()))
 
 
+_ZH_BAD_TRIP_MOD=re.compile(
+    r'暂时|临时|暂定|备选|备用|替代|草稿|草案|试用|测试|示例|样例|练习|模拟|'
+    r'待确认|待审|待定|待批|未确认|未批准|未经|未同意|未授权|未审核|未决定|未定|'
+    r'初步|假设|假如|旧(?:的|行程|计划|方案|攻略)|上次|以前|之前|昨天|后天|下周|下个月|'
+    r'再说|条件|可能|未必|先不|别(?!忘)|不要(?!安排)|不用')
+_EN_BAD_TRIP_DEST=re.compile(
+    r'\b(?:to|in)\s+(?:unapproved|provisional|conditional|temporary|temp|draft|backup|test|testing|'
+    r'sample|demo|example|mock|fake|old|pending|unconfirmed|optional|maybe|later|tomorrow|yesterday|'
+    r'tentative|hypothetical|cancel(?:l)?ed|rejected|revoked|deferred|unknown|tbd|wip|placeholder|'
+    r'invalid|disputed|unverified|unauthorized|unauthorised|nowhere|nothing|none)\b',re.I)
+
+
 def _is_bare_save_clause(clause):
-    return _EN_BARE_SAVE.fullmatch(clause) is not None or _ZH_BARE_SAVE.fullmatch(clause) is not None
+    if _EN_BARE_SAVE.fullmatch(clause) is not None:
+        return _EN_BAD_TRIP_DEST.search(clause) is None
+    if _ZH_BARE_SAVE.fullmatch(clause) is not None:
+        return _ZH_BAD_TRIP_MOD.search(clause) is None
+    return False
 
 
 def _split_and_segment(seg):
@@ -520,9 +579,8 @@ def _split_top_clauses(sentence):
             if (_EN_AFTER_MEAL.fullmatch(part)
                     and prev_had_and and not prev_has_write
                     and len(merged_parts[-1])==1
-                    and (_CONSTRAINT_CLAUSE.fullmatch(prev_last_part)
-                         or (_PLAN_CLAUSE.fullmatch(prev_last_part)
-                             and _EN_CONSTRAINT_CUE.search(prev_last_part) is not None))
+                    and _PLAN_CLAUSE.fullmatch(prev_last_part)
+                    and _EN_CONSTRAINT_CUE.search(prev_last_part) is not None
                     and _is_bare_save_clause(_EDGE_JOIN.sub('',nxt).strip())):
                 prev_had_and=False
                 continue
@@ -615,7 +673,9 @@ def _classify_clause(clause,prev_kind):
     if _has_write_trigger(c):return None
     for candidate in (c,stripped):
         if _SIMPLE_BENIGN_CLAUSE.fullmatch(candidate):return 'benign'
-        if _PLAN_CLAUSE.fullmatch(candidate):return 'benign'
+        if (_PLAN_CLAUSE.fullmatch(candidate)
+                and _ZH_BAD_TRIP_MOD.search(candidate) is None
+                and _EN_BAD_TRIP_DEST.search(candidate) is None):return 'benign'
         if _CONSTRAINT_CLAUSE.fullmatch(candidate):return 'benign'
         if _OTHER_MATTER_CLAUSE.fullmatch(candidate):return 'other'
         if prev_kind=='other' and _OTHER_CONTINUATION.fullmatch(candidate):return 'other'
@@ -699,72 +759,178 @@ def _clauses_allowed(text,*,require_save):
 
 
 def _flush_open_dashes(stack):
-    while len(stack)>1 and stack[-1][0] not in ('(','（'):
-        tok,buf=stack.pop()
-        stack[-1][1].append(tok)
-        stack[-1][1].extend(buf)
+    while stack and stack[-1][0] not in ('(','（'):
+        stack.pop()
 
 
 def _unwrap_asides(text):
     if text.count('(')!=text.count(')') or text.count('（')!=text.count('）'):
         return None
-    stack=[['root',[]]]
+    out=[]
+    stack=[]
     pos=0
     for match in _ASIDE_TOKEN.finditer(text):
         start,end=match.span()
         if start>pos:
-            stack[-1][1].append(text[pos:start])
+            out.append(text[pos:start])
         tok=match[0]
         if tok in ('(','（'):
-            stack.append([tok,[]])
+            stack.append((tok,len(out)))
+            out.append(tok)
         elif tok in (')','）'):
             _flush_open_dashes(stack)
             expected='(' if tok==')' else '（'
-            if len(stack)<=1 or stack[-1][0]!=expected:
+            if not stack or stack[-1][0]!=expected:
                 return None
-            _,buf=stack.pop()
-            body=''.join(buf).strip()
+            _,open_idx=stack.pop()
+            body=''.join(out[open_idx+1:]).strip()
             if not body:
                 return None
             if not (_BENIGN_ASIDE.fullmatch(body) or _clauses_allowed(body,require_save=False)):
                 return None
-            stack[-1][1].append(' ')
+            out[open_idx:]=[' ']
         elif tok in ('——','—','––','–'):
-            if len(stack)>1 and stack[-1][0]==tok:
-                _,buf=stack.pop()
-                body=''.join(buf).strip()
+            if stack and stack[-1][0]==tok:
+                _,open_idx=stack.pop()
+                body=''.join(out[open_idx+1:]).strip()
                 if not body:
                     return None
                 if not (_BENIGN_ASIDE.fullmatch(body) or _clauses_allowed(body,require_save=False)):
                     return None
-                stack[-1][1].append(' ')
+                out[open_idx:]=[' ']
             else:
-                stack.append([tok,[]])
+                stack.append((tok,len(out)))
+                out.append(tok)
         else:
             _flush_open_dashes(stack)
-            stack[-1][1].append(tok)
+            out.append(tok)
         pos=end
     if pos<len(text):
-        stack[-1][1].append(text[pos:])
+        out.append(text[pos:])
     _flush_open_dashes(stack)
-    if len(stack)!=1:
+    if stack:
         return None
-    return ''.join(stack[0][1])
+    return ''.join(out)
+
+
+def _meta_prefix_in_slice(text,start,end,*,at_seg_start):
+    pos=start
+    if not at_seg_start:
+        comma_en=text.find(',',pos,end)
+        comma_zh=text.find('，',pos,end)
+        if comma_en==-1 and comma_zh==-1:
+            return False
+        if comma_en==-1:
+            pos=comma_zh+1
+        elif comma_zh==-1:
+            pos=comma_en+1
+        else:
+            pos=(comma_en if comma_en<comma_zh else comma_zh)+1
+    while True:
+        comma_en=text.find(',',pos,end)
+        comma_zh=text.find('，',pos,end)
+        if comma_en==-1:
+            sep=comma_zh
+        elif comma_zh==-1:
+            sep=comma_en
+        else:
+            sep=comma_en if comma_en<comma_zh else comma_zh
+        piece_end=end if sep==-1 else sep
+        if _META_REQUEST.match(text[pos:piece_end]) is not None:
+            return True
+        if sep==-1:
+            return False
+        pos=sep+1
+
+
+def _meta_suffix_at(text,start,seg_end):
+    pos=start
+    while pos<seg_end and text[pos] in ' ,，:：':
+        pos+=1
+    if pos>=seg_end or text[pos] in _QUOTE_CHARS:
+        return False
+    tail=text[pos:min(seg_end,pos+128)]
+    return _META_REQUEST.match(tail) is not None or _META_SUFFIX.match(tail) is not None
+
+
+def _nonplanning_erase_spans(text):
+    """Single-pass O(n) quote classification; returns None to fail closed on sensitive unclosed quotes."""
+    spans=_quoted_data_spans(text)
+    if not spans:
+        return ()
+    sensitive=[]
+    for start,end in spans:
+        span=text[start:end]
+        has_sensitive=(_has_write_trigger(span)
+                       or _DENIAL.search(text,start,end) is not None
+                       or _APPROVAL.search(text,start,end) is not None
+                       or _ASK_USER.search(text,start,end) is not None)
+        if not _is_closed_quote_span(text,start,end):
+            if has_sensitive or _UNCLOSED_QUOTE_CUE.search(text,start,end) is not None:
+                return None
+            continue
+        if has_sensitive:
+            sensitive.append((start,end))
+    if not sensitive:
+        return ()
+    stripped=text.strip().rstrip('。.!！').strip()
+    if any(text[start:end]==stripped for start,end in spans):
+        return sensitive
+    breaks=[]
+    si=0
+    n_spans=len(spans)
+    for part in _SOURCE_BREAK.finditer(text):
+        p_start=part.start()
+        while si<n_spans and spans[si][1]<=p_start:
+            si+=1
+        if si<n_spans and spans[si][0]<=p_start<spans[si][1]:
+            continue
+        breaks.append((p_start,part.end()))
+    erase=[]
+    bi=0
+    n_breaks=len(breaks)
+    sp_i=0
+    idx=0
+    n_sens=len(sensitive)
+    while idx<n_sens:
+        left,_=sensitive[idx]
+        while bi<n_breaks and breaks[bi][1]<=left:
+            bi+=1
+        seg_start=breaks[bi-1][1] if bi>0 else 0
+        seg_end=breaks[bi][0] if bi<n_breaks else len(text)
+        group_end=idx+1
+        while group_end<n_sens and sensitive[group_end][1]<=seg_end:
+            group_end+=1
+        while sp_i<n_spans and spans[sp_i][1]<=seg_start:
+            sp_i+=1
+        seg_pos=seg_start
+        seen_meta=False
+        for j in range(idx,group_end):
+            s_left,s_right=sensitive[j]
+            while sp_i<n_spans and spans[sp_i][0]<s_left:
+                g_end=spans[sp_i][0]
+                if not seen_meta and g_end>seg_pos:
+                    if _meta_prefix_in_slice(text,seg_pos,g_end,at_seg_start=seg_pos==seg_start):
+                        seen_meta=True
+                seg_pos=spans[sp_i][1]
+                sp_i+=1
+            if not seen_meta and s_left>seg_pos:
+                if _meta_prefix_in_slice(text,seg_pos,s_left,at_seg_start=seg_pos==seg_start):
+                    seen_meta=True
+            seg_pos=s_right
+            if seen_meta or _meta_suffix_at(text,s_right,seg_end):
+                erase.append((s_left,s_right))
+        idx=group_end
+    return erase
 
 
 def _trip_write_refused(text):
     if not _has_write_trigger(text):return False
     # Omit verified closed quoted examples, keeping identical instructions outside the quote.
-    # Unclosed quotes containing write/denial/approval/ask wording fail closed.
-    erase=[]
-    for start,end in _quoted_data_spans(text):
-        span=text[start:end]
-        has_sensitive=(_has_write_trigger(span)
-                       or any(pattern.search(text,start,end) for pattern in (_DENIAL,_APPROVAL,_ASK_USER)))
-        if not has_sensitive:continue
-        if not _is_closed_quote_span(text,start,end):continue
-        if _nonplanning_fact_source(text,span):
-            erase.append((start,end))
+    # Any unclosed quote containing write/denial/approval/ask/defer wording fails closed
+    # before any closed quote is erased.
+    erase=_nonplanning_erase_spans(text)
+    if erase is None:return True
     if erase:
         parts=[]
         pos=0

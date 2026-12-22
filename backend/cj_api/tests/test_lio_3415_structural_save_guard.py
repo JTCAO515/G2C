@@ -238,6 +238,8 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + 'Save it. I have not, as yet, confirmed my flight, or this trip.',
             'Plan a full day in Shanghai without museums and, after lunch, save it later. We arrive tomorrow.',
             'Plan a full day in Shanghai and, after lunch, save it. We arrive tomorrow.',
+            EN_PREFIX + 'I do not eat pork and, after lunch, save it.',
+            EN_PREFIX + "I haven't booked my hotel and, after lunch, save it.",
             ZH_PREFIX + '保存，坦白说，明天抵达。',
         )
         for text in b1_cases:
@@ -247,6 +249,7 @@ class StructuralSaveGuard3415(unittest.TestCase):
         for text in (
             EN_PREFIX + 'Save it, after lunch, please.',
             EN_PREFIX + 'Save it, as yet, please.',
+            EN_PREFIX + "I haven't booked my hotel and, after lunch, save it.",
         ):
             with self.subTest(e2e=text):
                 state, lookups, registered, saved = self.dated(text, 'a full day', 0, intent='save', hold=None)
@@ -291,6 +294,44 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ZH_PREFIX + '先别登记到我的日程。',
             ZH_PREFIX + '别加入到我下个月准备和家人一起去玩的那个行程里。',
             ZH_PREFIX + '先别放进我下个月准备和家人一起去玩的那个日程里。',
+            # R2-B2: saved_zh noun boundary, whole-sentence masking, and EN/ZH verb symmetry.
+            ZH_PREFIX + '不要在我的已保存的行程里加上这个。',
+            ZH_PREFIX + '已保存的行程里先别放。',
+            ZH_PREFIX + '已保存的行程先别加。',
+            ZH_PREFIX + '这份方案先别放在我的日程里。',
+            ZH_PREFIX + '先别记在我的行程里。',
+            ZH_PREFIX + '先别移到我的行程里。',
+            ZH_PREFIX + '先别移动到我的日程里。',
+            ZH_PREFIX + '先别复制到我的行程里。',
+            ZH_PREFIX + '先别插入到我的行程里。',
+            ZH_PREFIX + '先别写至我的行程里。',
+            ZH_PREFIX + '先别放至我的行程里。',
+            ZH_PREFIX + '先别导入到我的行程里。',
+            ZH_PREFIX + '先别发到我的日程里。',
+            ZH_PREFIX + '先别同步到我的日历。',
+            ZH_PREFIX + '在我的行程里先别加。',
+            EN_PREFIX + "I don't want this in my saved trips.",
+            EN_PREFIX + 'Not in my saved trips yet.',
+            EN_PREFIX + "My saved trips — don't put this there.",
+            EN_PREFIX + 'My saved trips should not have this added.',
+            EN_PREFIX + "Into my saved trips, don't put this.",
+            EN_PREFIX + "To my saved trips, don't copy this.",
+            EN_PREFIX + 'Put this in my itinerary only after I approve.',
+            EN_PREFIX + 'Keep it in my account only after I approve.',
+            EN_PREFIX + 'Sync this to my account only after I approve.',
+            EN_PREFIX + 'Upload this to my trips only after I approve.',
+            EN_PREFIX + 'Copy this to my itinerary only after I approve.',
+            EN_PREFIX + 'Append this to my itinerary after I review.',
+            EN_PREFIX + 'Insert this into my itinerary after I review.',
+            EN_PREFIX + 'Move this into my trips after I approve.',
+            EN_PREFIX + 'Push this to my account after I confirm.',
+            EN_PREFIX + 'Drop this into my trips later.',
+            EN_PREFIX + 'Attach this to my itinerary after I review.',
+            EN_PREFIX + "Don't put it in my trips yet.",
+            EN_PREFIX + "Don't keep it in my account yet.",
+            EN_PREFIX + "Don't sync it to my account yet.",
+            EN_PREFIX + "Don't upload it to my itinerary yet.",
+            EN_PREFIX + "Don't copy it to my trips yet.",
         )
         for text in b2_cases:
             with self.subTest(text=text):
@@ -298,7 +339,14 @@ class StructuralSaveGuard3415(unittest.TestCase):
                 self.assertTrue(publication_held(text, preview=True), text)
         for text in (
             ZH_PREFIX + '把这份方案放到已保存的行程里，先问我。',
+            ZH_PREFIX + '不要在我的已保存的行程里加上这个。',
+            ZH_PREFIX + '已保存的行程里先别放。',
+            ZH_PREFIX + '先别同步到我的日历。',
+            ZH_PREFIX + '在我的行程里先别加。',
             EN_PREFIX + 'Keep this in my saved trips only after I approve.',
+            EN_PREFIX + "I don't want this in my saved trips.",
+            EN_PREFIX + 'Put this in my itinerary only after I approve.',
+            EN_PREFIX + "Don't sync it to my account yet.",
             EN_PREFIX + 'Wait for my OK, then bookmark this trip.',
             ZH_PREFIX + '先别放进日程。',
             ZH_PREFIX + '别加入到我下个月准备和家人一起去玩的那个行程里。',
@@ -328,6 +376,15 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ('zh_other_45k', '保存。' + '酒店，' * 15000 + '暂未确认。', True),
             ('asides_50k', 'Save it ' + '(please)' * 6250, False),
             ('zh_long_dist_40k', '别加入到' + '他' * 40000 + '行程里。', True),
+            ('dash_dot_40k', 'Save it. ' + '—a–a' * 10000 + '.', True),
+            ('dash_paren_40k', 'Save it (' + '—a–a' * 10000 + ') now.', True),
+            ('quote_save_8.4k', 'For example ' + '"save" ' * 1200, False),
+            ('quote_save_40k', 'For example ' + '"save" ' * 5700, False),
+            ('quote_nometa_40k', 'Hello ' + '"save" ' * 5700, True),
+            ('mask_en_72k', ('put ' + 'a ' * 10 + 'saved trips ') * 2000, True),
+            ('mask_zh_36k', ('放到' + '我' * 10 + '已保存的行程') * 2000, True),
+            ('zh_preposed_40k', '在我的行程里' + '他' * 40000 + '先别加。', True),
+            ('put_en_50k', 'Put ' + 'a ' * 25000 + 'in my itinerary.', True),
         )
         for name, text, expected in payloads:
             with self.subTest(payload=name):
@@ -335,7 +392,7 @@ class StructuralSaveGuard3415(unittest.TestCase):
                 actual = publication_held(text)
                 elapsed_ms = (time.perf_counter() - start) * 1000
                 self.assertEqual(actual, expected)
-                self.assertLess(elapsed_ms, 200.0, f'{name} took {elapsed_ms:.2f} ms')
+                self.assertLess(elapsed_ms, 100.0, f'{name} took {elapsed_ms:.2f} ms')
 
     def test_n1_n2_n3_n4_hardening(self):
         # N1: modifier wildcards removed from bare save allowlists.
@@ -356,6 +413,15 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ZH_PREFIX + '把这份后天的行程保存。',
             ZH_PREFIX + '把这份下周的行程保存。',
             ZH_PREFIX + '把我的待审行程保存。',
+            # R2-N2: plan-and-save modifier / destination tightening.
+            '帮我规划并保存暂时的上海一日游。明天抵达。',
+            '帮我规划并保存待确认的行程。明天抵达。',
+            '帮我规划并保存未批准的行程。明天抵达。',
+            '帮我规划并保存备选行程。明天抵达。',
+            '帮我规划暂时的上海一日游并保存。明天抵达。',
+            '帮我规划不去未批准的上海一日游并保存。明天抵达。',
+            'Plan and save a one-day trip to unapproved. I arrive tomorrow.',
+            'Plan and save a full day in test. We arrive tomorrow.',
         )
         for text in n1_cases:
             with self.subTest(n1=text):
@@ -363,12 +429,17 @@ class StructuralSaveGuard3415(unittest.TestCase):
         for text in (
             EN_PREFIX + 'Save my unapproved trip.',
             ZH_PREFIX + '把这份暂时的行程保存。',
+            '帮我规划并保存暂时的上海一日游。明天抵达。',
+            '帮我规划暂时的上海一日游并保存。明天抵达。',
+            '帮我规划不去未批准的上海一日游并保存。明天抵达。',
         ):
             zh = '上海' in text
+            short = '一日' if zh else 'a full day'
             state, lookups, registered, saved = self.dated(
-                text, '一日' if zh else 'a full day', 0, intent='save', hold=None
+                text, short, 0, intent='save', hold=None
             )
             self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+            self.assertEqual(state['authority_barrier_message_id'], 'national-message')
             self.assertEqual((lookups, registered, saved), ([], [], []))
 
         # N2: same-sentence comma-attached conditions after save fail closed.
@@ -404,15 +475,25 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + 'For example “Save it 「wait for my OK”',
             ZH_PREFIX + '例如“保存，等我同意。',
             ZH_PREFIX + '请翻译「别保存。',
+            # R2-N4: closed sensitive quote followed by sensitive unclosed quote fails closed.
+            EN_PREFIX + 'For example "Save it" "wait for my OK.',
+            ZH_PREFIX + '例如“保存”“等我同意。',
         ):
             with self.subTest(n3=text):
                 self.assertTrue(publication_held(text), text)
-        state, lookups, registered, saved = self.dated(
-            EN_PREFIX + 'For example "Save it, wait for my OK.', 'a full day', 0, intent='save', hold=None
-        )
-        self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
-        self.assertEqual((lookups, registered, saved), ([], [], []))
+        for text in (
+            EN_PREFIX + 'For example "Save it, wait for my OK.',
+            EN_PREFIX + 'For example "Save it" "wait for my OK.',
+            ZH_PREFIX + '例如“保存”“等我同意。',
+        ):
+            zh = '上海' in text
+            state, lookups, registered, saved = self.dated(
+                text, '一日' if zh else 'a full day', 0, intent='save', hold=None
+            )
+            self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+            self.assertEqual((lookups, registered, saved), ([], [], []))
         self.assertFalse(publication_held(EN_PREFIX + 'Save it. Translate "not right now" into Chinese.'))
+        self.assertTrue(publication_held('I wrote "a, for example b" "save it".'))
 
         # N4: NFKC normalization defeats fullwidth Latin obfuscation.
         for text in (
