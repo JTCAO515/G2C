@@ -21,7 +21,7 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
-from .switch import safety_profile_enabled
+from .switch import decision_enabled, safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
@@ -44,12 +44,15 @@ NO_DRIVER_CARD = {'zh': '（这次没能附上给司机看的卡片，请直接�
 
 def _trace(request, gate, route):
     packs = [key for key in (route.intent.pack, *route.intent.aux_packs) if key]
+    route_trace = dict(intent=route.intent.key, channel=route.intent.channel, by=route.by, missing=list(route.missing),
+                       packs={key: PACKS[key].version for key in packs}, step_limit=route.intent.step_limit,
+                       effort=route.intent.effort, contract=route.intent.contract)
+    if route.posture is not None and decision_enabled():
+        route_trace['posture'] = route.posture
     return dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
                 message_id=request.message_id, locale=request.locale,
                 gate=dict(risk=gate.risk, keys=list(gate.keys), **({'notice': list(gate.notice)} if gate.notice else {})),
-                route=dict(intent=route.intent.key, channel=route.intent.channel, by=route.by, missing=list(route.missing),
-                           packs={key: PACKS[key].version for key in packs}, step_limit=route.intent.step_limit,
-                           effort=route.intent.effort, contract=route.intent.contract))
+                route=route_trace)
 
 
 def _finish(ports, request, result):

@@ -66,6 +66,7 @@ CJ_LIO_HARNESS	服务端	模型与工具	HK Beta	选择新版 Lio 协调链	Work
 CJ_LIO_HARNESS_ALLERGY_CARD	服务端	模型与工具	HK Beta	饮食回答附审定过敏问询卡	Worker	0 / 1，缺省 0	新版协调链、可显示卡片、无保证策略和风险门禁。allergy offer 启用时优先且两卡互斥	条件热更或重建	合成卡片 wire 与非餐饮负例	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:77
 CJ_LIO_HARNESS_ALLERGY_OFFER	服务端	模型与工具	HK Beta	新版链建议旅客确认后制作过敏沟通卡	Worker	0 / 1，缺省 0	新版协调链和 CJ_LIO_ALLERGY_NO_GUARANTEE。App 须支持 G2C_ALLERGY_OFFER_ENABLED。风险或安全引导场景先行，和旧卡互斥	条件热更或重建	合成对话核对九种食品选项、卡片互斥、已有安全引导/模型拒绝与旧客户端分支。真机另验	沿批准路径恢复上一配置，逐 Worker 与客户端读回。回退后的旧卡仍按其自身条件控制		backend/cj_api/lio_harness/switch.py:81
 CJ_LIO_HARNESS_CURRENCY	服务端	模型与工具	HK Beta	允许新链调用 ECB 汇率	Worker	0 / 1，缺省 0	HARNESS、ECB 可达、登记出口	条件热更或重建	工具注册及合成成功/不可用	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:93
+CJ_LIO_HARNESS_DECISION	服务端	模型与工具	HK Beta	新版链按问答姿态注入任务提示	Worker	0 / 1，缺省 0	HARNESS。关闭时路由、上下文与 trace 保持不变	条件热更或重建	合成对话核对五类姿态、section 7 注入与前缀不变性	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:49
 CJ_LIO_HARNESS_DECLINE	服务端	模型与工具	HK Beta	允许新链走审定拒答	Worker	0 / 1，缺省 0	HARNESS、审定安全文案	条件热更或重建	合成风险回合拒答与不写入	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:65
 CJ_LIO_HARNESS_EFFORT	服务端	模型与工具	HK Beta	按意图给模型传推理强度	Worker	0 / 1，缺省 0	HARNESS、供应商支持及费用门禁	条件热更或重建	供应商选项与结算证据	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:89
 CJ_LIO_HARNESS_F3_TOOLS	服务端	模型与工具	HK Beta	允许事实检索、澄清和展示卡	Worker	0 / 1，缺省 0	HARNESS。卡片只来自当轮结果	条件热更或重建	列出与实际调度均受控	沿原授权和配置来源恢复上一版本。热更或重建后逐实例读回。已发生副作用留账		backend/cj_api/lio_harness/switch.py:97

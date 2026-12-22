@@ -155,6 +155,12 @@ def task_text(request, state, route, safety_lead=False):
     if request.muted:
         from cj_message.lio_muted_reminders import prompt as muted_prompt
         lines.append(muted_prompt(request.muted))
+    posture = getattr(route, 'posture', '')
+    if posture:
+        from .switch import decision_enabled
+        if decision_enabled():
+            from .decision import posture_note
+            lines.append(posture_note(posture))
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)

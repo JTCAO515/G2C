@@ -513,4 +513,231 @@ struct LioCatalogCardsTests {
         #expect(shifted[1].id == original[0].id)
         #expect(shifted[2].id == original[1].id)
     }
+
+    /// W2-1: every `shop_assist` invalid example in the shared catalogue file is rejected.
+    @Test func everyShopAssistInvalidExampleIsLeftOut() throws {
+        let invalid = try Self.examples().invalid.filter {
+            ($0.card["kind"] as? String) == "shop_assist"
+        }
+        #expect(invalid.count == 20)
+        for example in invalid {
+            #expect(LioCatalogCard(example.card) == nil, "\(example.id) (\(example.code ?? ""))")
+        }
+    }
+
+    /// W2-1: `shop_assist` decodes strictly, keeps `faceContent == nil`, opens a pure Chinese inquiry show card only
+    /// on demand, rejects unknown fields (including `questions_zh`, `url`, `is_fake`, `is_scam`, `authenticity`),
+    /// and isolates malformed/duplicate cards from valid siblings.
+    @Test func shopAssistDecodesStrictlyMatchesServerRulesAndKeepsPureChineseShowSheet() throws {
+        let full = try #require(LioCatalogCard([
+            "kind": "shop_assist",
+            "item_label": "Jasmine Tea Tin 100g",
+            "price_verdict_scope": "sample_compared",
+            "spec_checks": ["brand:match", "model:unknown", "variant:mismatch", "qty:match", "warranty:unknown"],
+            "barcode": "6901234567890",
+            "quoted_price_cny": "198.50",
+            "search_keywords_zh": ["茉莉花茶 100g 礼盒", "品牌 茉莉花茶 规格"],
+            "inquiry_zh": "请问含税吗？有正式小票和退换规则说明吗？",
+        ]))
+        #expect(full == .shopAssist(
+            itemLabel: "Jasmine Tea Tin 100g",
+            priceVerdictScope: .sampleCompared,
+            specChecks: [
+                .init(key: .brand, status: .match),
+                .init(key: .model, status: .unknown),
+                .init(key: .variant, status: .mismatch),
+                .init(key: .qty, status: .match),
+                .init(key: .warranty, status: .unknown),
+            ],
+            barcode: "6901234567890",
+            quotedPriceCNY: "198.50",
+            searchKeywordsZH: ["茉莉花茶 100g 礼盒", "品牌 茉莉花茶 规格"],
+            inquiryZH: "请问含税吗？有正式小票和退换规则说明吗？"
+        ))
+        #expect(full.faceContent == nil)
+        #expect(full.isRenderable)
+        #expect(LioCatalogCard.renderableCards([full]).count == 1)
+
+        // On-demand inquiry show card contains pure Chinese text only.
+        let sheet = LioCatalogCard.shopAssistShowCardContent(inquiryZH: "请问含税吗？有正式小票和退换规则说明吗？")
+        #expect(sheet.mainZH == "请问含税吗？有正式小票和退换规则说明吗？")
+        #expect(sheet.detailsZH.isEmpty)
+        #expect(sheet.english.isEmpty)
+        #expect(sheet.noteZH == nil)
+        #expect(sheet.noteEN == nil)
+        #expect(sheet.brightFace.greeting == "您好：")
+
+        // Optional fields may be NSNull, never wrong types.
+        let nulls = try #require(LioCatalogCard([
+            "kind": "shop_assist",
+            "item_label": "Silk Scarf",
+            "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:unknown"],
+            "barcode": NSNull(),
+            "quoted_price_cny": NSNull(),
+            "search_keywords_zh": NSNull(),
+            "inquiry_zh": NSNull(),
+        ]))
+        #expect(nulls == .shopAssist(
+            itemLabel: "Silk Scarf",
+            priceVerdictScope: .localOnly,
+            specChecks: [.init(key: .brand, status: .unknown)],
+            barcode: nil,
+            quotedPriceCNY: nil,
+            searchKeywordsZH: nil,
+            inquiryZH: nil
+        ))
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "barcode": 6901234567890,
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "quoted_price_cny": 198.5,
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "search_keywords_zh": "茉莉花茶",
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "inquiry_zh": ["请问含税吗？"],
+        ]) == nil)
+
+        // Exact boundaries for barcode, quoted_price_cny (13 integer digits max), lengths, and spec_checks.
+        let maxValid = LioCatalogCard([
+            "kind": "shop_assist",
+            "item_label": String(repeating: "A", count: 80),
+            "price_verdict_scope": "unverified",
+            "spec_checks": ["brand:match", "model:mismatch", "variant:unknown", "qty:match", "warranty:unknown"],
+            "barcode": "AbC0123456789" + String(repeating: "X", count: 19),
+            "quoted_price_cny": "9999999999999.99",
+            "search_keywords_zh": [
+                String(repeating: "词", count: 40),
+                String(repeating: "茶", count: 40),
+                String(repeating: "礼", count: 40),
+                String(repeating: "盒", count: 40),
+            ],
+            "inquiry_zh": String(repeating: "询", count: 120),
+        ])
+        #expect(maxValid != nil)
+
+        for okPrice in ["0", "0.5", "0.50", "12", "199.5", "199.50", "1234567890123", "1234567890123.45"] {
+            #expect(LioCatalogCard.isQuotedPriceCNY(okPrice), "\(okPrice)")
+        }
+        for badPrice in ["", "-1", "+1", "00", "007", "01.5", "10.", ".5", "10.123", "¥10", "abc",
+                         "12345678901234", "12345678901234.5", "1234567890123456", "1.2.3", " 10", "10 ", "１０"] {
+            #expect(!LioCatalogCard.isQuotedPriceCNY(badPrice), "\(badPrice)")
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+                "spec_checks": ["brand:match"], "quoted_price_cny": badPrice,
+            ]) == nil, "\(badPrice)")
+        }
+
+        #expect(LioCatalogCard.isASCIIAlnum("A"))
+        #expect(LioCatalogCard.isASCIIAlnum(String(repeating: "Z", count: 32)))
+        for badBarcode in ["", String(repeating: "Z", count: 33), "690-123", "690 123", "６９０", "abc_123"] {
+            #expect(!LioCatalogCard.isASCIIAlnum(badBarcode), "\(badBarcode)")
+        }
+
+        for badSpec in [["brand"], ["brand:"], [":match"], ["brand:match:extra"], ["price:match"], ["brand:ok"],
+                        ["brand:match", "brand:mismatch"], []] {
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+                "spec_checks": badSpec,
+            ]) == nil, "\(badSpec)")
+        }
+        // Length overflows and duplicates.
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": String(repeating: "A", count: 81),
+            "price_verdict_scope": "local_only", "spec_checks": ["brand:match"],
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "inquiry_zh": String(repeating: "询", count: 121),
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "search_keywords_zh": ["茉莉花茶", "茉莉花茶"],
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:match"], "search_keywords_zh": [String(repeating: "词", count: 41)],
+        ]) == nil)
+
+        // Forbidden claim parity with backend `test_shop_assist_boundaries_claims_and_forbidden_fields`.
+        for badClaim in [
+            "假货茶叶", "疑似诈骗", "正品保证", "fake bag", "total scam", "guaranteed authentic",
+            "f\u{200D}ake bag", "假\u{200D}货", "正\u{FE0F}品保证", "is_fake", "tea_scam", "fake_bag",
+            "fake\u{200D}bag", "tea\u{200D}fake", "fake\u{FE0F}bag",
+            "guaranteed_authentic", "guaranteed__authentic", "guaranteed_genuine",
+            "100%_authentic", "100%_genuine", "100%_real",
+            "knock_off", "rip_off", "knock\u{200D}off", "rip\u{200D}off",
+            "definitely_authentic", "definitely_real", "verified_authentic", "certified_authentic",
+            "\u{FF46}\u{200D}\u{FF41}\u{FF4B}\u{FF45}", "fakes", "scams", "scammer",
+            "100% genuine", "100% real", "guaranteed genuine", "guaranteed real",
+            "definitely authentic", "certified authentic",
+        ] {
+            #expect(LioCatalogCard.hasForbiddenShopClaim(badClaim), "\(badClaim.debugDescription)")
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": badClaim,
+                "price_verdict_scope": "sample_compared", "spec_checks": ["brand:unknown"],
+            ]) == nil, "item_label: \(badClaim.debugDescription)")
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": "Tea",
+                "price_verdict_scope": "sample_compared", "spec_checks": ["brand:unknown"],
+                "search_keywords_zh": [badClaim],
+            ]) == nil, "keyword: \(badClaim.debugDescription)")
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": "Tea",
+                "price_verdict_scope": "sample_compared", "spec_checks": ["brand:unknown"],
+                "inquiry_zh": badClaim,
+            ]) == nil, "inquiry: \(badClaim.debugDescription)")
+        }
+        for okClaim in [
+            "Jasmine Tea Tin 100g", "tea_house_gift_box", "100%_cotton_tote",
+            "茶\u{200D}叶", "茶\u{FE0F}叶", "authentic_craft_tea", "real_silk_scarf",
+        ] {
+            #expect(!LioCatalogCard.hasForbiddenShopClaim(okClaim), "\(okClaim.debugDescription)")
+            #expect(LioCatalogCard([
+                "kind": "shop_assist", "item_label": okClaim,
+                "price_verdict_scope": "sample_compared", "spec_checks": ["brand:unknown"],
+            ]) != nil, "\(okClaim.debugDescription)")
+        }
+
+        // Unknown fields (including questions_zh) and duplicates are dropped singly while valid cards remain.
+        let list: [Any] = [
+            ["kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"], "url": "https://example.com/"],
+            ["kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"], "is_fake": false],
+            ["kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"], "is_scam": true],
+            ["kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"], "authenticity": "verified"],
+            ["kind": "shop_assist", "item_label": "Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"], "questions_zh": ["含税吗？"]],
+            ["kind": "shop_assist", "item_label": "Jasmine Tea", "price_verdict_scope": "local_only",
+             "spec_checks": ["brand:match"]],
+            ["kind": "shop_assist", "item_label": "Duplicate", "price_verdict_scope": "unverified",
+             "spec_checks": ["qty:unknown"]],
+            ["kind": "steps", "steps": ["进店核对标签", "保留小票"]],
+        ]
+        #expect(LioCatalogCard.cards(list).map(\.kind) == [.shopAssist, .steps])
+
+        // Bilingual copy stays neutral with no authenticity/fraud verdicts or seal icons.
+        #expect(LioCatalogCardCopy.shopAssistTitle(.english) == "Shopping check")
+        #expect(LioCatalogCardCopy.shopAssistTitle(.chinese) == "购物核对")
+        for basis in [LioCatalogCard.PriceVerdictScope.localOnly, .sampleCompared, .unverified] {
+            for lang in [LioLanguage.english, .chinese] {
+                let badge = LioCatalogCardCopy.shopPriceBasisBadge(basis, lang)
+                #expect(!badge.symbol.contains("seal"))
+                #expect(!LioCatalogCard.hasForbiddenShopClaim(badge.label))
+            }
+        }
+        #expect(LioCatalogCardCopy.shopNeutralNote(.english).contains("Does not judge authenticity"))
+        #expect(LioCatalogCardCopy.shopNeutralNote(.chinese).contains("不作真假鉴定"))
+        #expect(LioCatalogCardCopy.shopSpecKeyLabel(.warranty, .chinese) == "保修")
+        #expect(LioCatalogCardCopy.shopSpecStatus(.mismatch, .english).label == "Differs")
+    }
 }

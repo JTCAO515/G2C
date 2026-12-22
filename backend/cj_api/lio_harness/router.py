@@ -10,6 +10,7 @@ class Route:
     intent: Intent
     missing: tuple = ()
     by: str = 'default'  # 'entry' | 'gate' | 'state' | 'program' | 'memory' | 'rule' | 'model' | 'default'
+    posture: str | None = None
 
 
 def _rules():
@@ -86,7 +87,12 @@ _FIRST = frozenset({'crisis', 'emergency', 'medical', 'police'})
 
 def route_intent(request, state, gate, *, classify=None, memory_intent=None, trip_edit=None):
     def route(intent, by):
-        return Route(intent, _missing(intent, request, state), by)
+        from .switch import decision_enabled
+        built = Route(intent, _missing(intent, request, state), by)
+        if not decision_enabled():
+            return built
+        from .decision import classify_posture
+        return Route(built.intent, built.missing, built.by, posture=classify_posture(request, built, gate))
     if gate.risk == 'emergency':
         # An overstay has its own row for its card; with a lost passport beside it, it is still that row. Beside a
         # danger to life or a matter for the police it is not: the model would hold only the overstay card and write

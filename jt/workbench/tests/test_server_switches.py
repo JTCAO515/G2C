@@ -40,7 +40,7 @@ def login(browser, auth, role=Role.ADMIN):
 def test_catalogue_covers_registered_switches_and_separates_client_flags():
     server = [row for row in ENTRIES if row.source != "iOS"]
     assert len({row.key for row in ENTRIES}) == len(ENTRIES)
-    assert len(server) == 199
+    assert len(server) == 200
     assert all(row.purpose and row.default and row.dependencies and row.impact
                and row.route and row.verify and row.rollback for row in ENTRIES)
     for row in server:
@@ -82,7 +82,7 @@ def test_only_admin_can_access_catalogue(auth):
         assert response.status_code == 200
         assert "access-control-allow-origin" not in response.headers
         assert response.headers["cache-control"] == "no-store"
-        assert "199" in response.text and "83" in response.text
+        assert "200" in response.text and "83" in response.text
         assert browser.post(PATH).status_code == 405
         assert [event.actor for event in auth.store.audit_events() if event.action == AuditAction.VIEW] == ["admin"]
 

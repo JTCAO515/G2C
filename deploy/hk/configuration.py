@@ -232,7 +232,10 @@ LIO_SWITCHES=frozenset({
     # #3326 (旅客确认式, JT 12-18): a reply that brings up an allergy carries an `allergy_offer` card (cj_api.lio_harness.switch;
     # worker reads it; only '0'/'1'). Registered only: absent stays off. Not together with CJ_LIO_HARNESS_ALLERGY_CARD (the
     # offer wins), and only while CJ_LIO_ALLERGY_NO_GUARANTEE is on.
-    'CJ_LIO_HARNESS_ALLERGY_OFFER'})
+    'CJ_LIO_HARNESS_ALLERGY_OFFER',
+    # W2-1: classify response posture (plan/decide/do/explain/troubleshoot) into section 7 task_text only
+    # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
+    'CJ_LIO_HARNESS_DECISION'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.

@@ -44,6 +44,9 @@ TRIP_EDIT = 'CJ_LIO_HARNESS_TRIP_EDIT'
 # allergy. Only '0' or '1'; off, no card is added.
 ALLERGY_CARD = 'CJ_LIO_HARNESS_ALLERGY_CARD'
 ALLERGY_OFFER = 'CJ_LIO_HARNESS_ALLERGY_OFFER'
+# W2-1: classify response posture (plan/decide/do/explain/troubleshoot) into section 7 task_text only.
+# Only '0' or '1'; off, router, context, and turn stay byte-for-byte unchanged.
+DECISION = 'CJ_LIO_HARNESS_DECISION'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -80,6 +83,10 @@ def allergy_card_enabled(*, environ=None):
 
 def allergy_offer_enabled(*, environ=None):
     return _on(ALLERGY_OFFER, environ)
+
+
+def decision_enabled(*, environ=None):
+    return _on(DECISION, environ)
 
 
 def safety_profile_enabled(*, environ=None):

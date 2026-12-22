@@ -355,6 +355,37 @@
           ]
         }
       }
+    },
+    {
+      "name": "show only: a shop_assist card (W2-1, neutral shopping checkpoints)",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "shop_assist",
+              "item_label": "Jasmine Tea Tin 100g",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": [
+                "brand:match",
+                "model:unknown",
+                "variant:mismatch",
+                "qty:match",
+                "warranty:unknown"
+              ],
+              "barcode": "6901234567890",
+              "quoted_price_cny": "198.50",
+              "search_keywords_zh": [
+                "茉莉花茶 100g 礼盒",
+                "品牌 茉莉花茶 规格"
+              ],
+              "inquiry_zh": "请问含税吗？有正式小票和退换规则说明吗？"
+            }
+          ]
+        }
+      }
     }
   ],
   "invalid": [
@@ -638,6 +669,27 @@
               "observed_at": "2026-12-01",
               "publisher": "国家移民管理局",
               "published_on": "2026-11-25"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "shop_assist with forbidden is_fake field",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "shop_assist",
+              "item_label": "Jasmine Tea Tin 100g",
+              "price_verdict_scope": "sample_compared",
+              "spec_checks": [
+                "brand:match"
+              ],
+              "is_fake": false
             }
           ]
         }

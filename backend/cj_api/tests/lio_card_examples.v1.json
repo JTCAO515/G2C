@@ -227,6 +227,52 @@
     "gloss": "Is there a pharmacy nearby that takes international cards?",
     "phrase_kind": "inquiry"
    }
+  },
+  {
+   "id": "shop-assist-full",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Jasmine Tea Tin 100g",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:match",
+     "model:unknown",
+     "variant:mismatch",
+     "qty:match",
+     "warranty:unknown"
+    ],
+    "barcode": "6901234567890",
+    "quoted_price_cny": "198.50",
+    "search_keywords_zh": [
+     "茉莉花茶 100g 礼盒",
+     "品牌 茉莉花茶 规格"
+    ],
+    "inquiry_zh": "请问含税吗？有正式小票和退换规则说明吗？"
+   }
+  },
+  {
+   "id": "shop-assist-local-only",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Silk Scarf (Store Tag)",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:unknown",
+     "qty:match"
+    ]
+   }
+  },
+  {
+   "id": "shop-assist-unverified",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Ceramic Teapot Set",
+    "price_verdict_scope": "unverified",
+    "spec_checks": [
+     "model:unknown"
+    ],
+    "quoted_price_cny": "0"
+   }
   }
  ],
  "invalid": [
@@ -1000,6 +1046,274 @@
     "save_to_memory": true
    },
    "code": "card:unknown_field:save_to_memory"
+  },
+  {
+   "id": "shop-assist-missing-item-label",
+   "card": {
+    "kind": "shop_assist",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ]
+   },
+   "code": "card:missing:item_label"
+  },
+  {
+   "id": "shop-assist-bad-scope",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "market_verified",
+    "spec_checks": [
+     "brand:match"
+    ]
+   },
+   "code": "card:not_allowed:price_verdict_scope"
+  },
+  {
+   "id": "shop-assist-zero-spec-checks",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": []
+   },
+   "code": "card:count:spec_checks"
+  },
+  {
+   "id": "shop-assist-six-spec-checks",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match",
+     "model:match",
+     "variant:match",
+     "qty:match",
+     "warranty:match",
+     "extra:match"
+    ]
+   },
+   "code": "card:count:spec_checks"
+  },
+  {
+   "id": "shop-assist-bad-spec-check-token",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "price:match"
+    ]
+   },
+   "code": "card:not_allowed:spec_checks"
+  },
+  {
+   "id": "shop-assist-duplicate-spec-key",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match",
+     "brand:mismatch"
+    ]
+   },
+   "code": "card:duplicate:spec_checks",
+   "code_only": true
+  },
+  {
+   "id": "shop-assist-bad-barcode",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "barcode": "690-123"
+   },
+   "code": "card:not_allowed:barcode"
+  },
+  {
+   "id": "shop-assist-negative-price",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "quoted_price_cny": "-10.00"
+   },
+   "code": "card:not_allowed:quoted_price_cny"
+  },
+  {
+   "id": "shop-assist-leading-zero-price",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "quoted_price_cny": "007"
+   },
+   "code": "card:not_allowed:quoted_price_cny"
+  },
+  {
+   "id": "shop-assist-three-decimal-price",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "quoted_price_cny": "19.999"
+   },
+   "code": "card:not_allowed:quoted_price_cny"
+  },
+  {
+   "id": "shop-assist-five-keywords",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "search_keywords_zh": [
+     "词一",
+     "词二",
+     "词三",
+     "词四",
+     "词五"
+    ]
+   },
+   "code": "card:count:search_keywords_zh"
+  },
+  {
+   "id": "shop-assist-inquiry-newline",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "inquiry_zh": "请问含税吗？\n有小票吗？"
+   },
+   "code": "card:character:inquiry_zh"
+  },
+  {
+   "id": "shop-assist-extra-url",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "url": "https://example.com/"
+   },
+   "code": "card:unknown_field:url"
+  },
+  {
+   "id": "shop-assist-extra-is-fake",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "is_fake": false
+   },
+   "code": "card:unknown_field:is_fake"
+  },
+  {
+   "id": "shop-assist-extra-is-scam",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "is_scam": true
+   },
+   "code": "card:unknown_field:is_scam"
+  },
+  {
+   "id": "shop-assist-extra-authenticity",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "authenticity": "verified"
+   },
+   "code": "card:unknown_field:authenticity"
+  },
+  {
+   "id": "shop-assist-claim-zh-fake",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "疑似假货茶叶",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:unknown"
+    ]
+   },
+   "code": "card:forbidden_claim:item_label",
+   "code_only": true
+  },
+  {
+   "id": "shop-assist-claim-en-scam",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Scam souvenir stall",
+    "price_verdict_scope": "sample_compared",
+    "spec_checks": [
+     "brand:unknown"
+    ]
+   },
+   "code": "card:forbidden_claim:item_label",
+   "code_only": true
+  },
+  {
+   "id": "shop-assist-claim-keyword-authentic",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Jade Bracelet",
+    "price_verdict_scope": "unverified",
+    "spec_checks": [
+     "brand:unknown"
+    ],
+    "search_keywords_zh": [
+     "玉镯 正品保证"
+    ]
+   },
+   "code": "card:forbidden_claim:search_keywords_zh",
+   "code_only": true
+  },
+  {
+   "id": "shop-assist-claim-inquiry-guaranteed",
+   "card": {
+    "kind": "shop_assist",
+    "item_label": "Tea Tin",
+    "price_verdict_scope": "local_only",
+    "spec_checks": [
+     "brand:match"
+    ],
+    "inquiry_zh": "这一定是正品吗？"
+   },
+   "code": "card:forbidden_claim:inquiry_zh",
+   "code_only": true
   }
  ]
 }
