@@ -4,7 +4,8 @@ import unittest
 from unittest.mock import patch
 
 from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
-from cj_message.lio_context import _KANA_WORDS, answer_locale, detect_locale
+from cj_message.lio_context import answer_locale
+from cj_message.lio_locale_detect import _KANA_WORDS, detect_locale
 
 ALL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
 
