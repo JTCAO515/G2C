@@ -10,11 +10,13 @@ struct LioPicksView: View {
     let initialCategory: LioPicksCategory
     let initialCity: String?
     let catalog: LioPicksCatalog
-    var asOf: Date = .now
+    var asOf: Date? = nil
     var personalMatches: [String: LioPersonalMatch] = [:]
+    var overlayStore: LioPicksOverlayStore? = nil
 
     @Environment(\.lioAddPlaceToTrip) private var addToTrip
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(LioPicksOverlayStore.self) private var environmentOverlayStore: LioPicksOverlayStore?
     @State private var category: LioPicksCategory
     @State private var selectedCity: String?
     @State private var sort: LioPicksSort = .smart
@@ -25,8 +27,9 @@ struct LioPicksView: View {
         initialCategory: LioPicksCategory = .forYou,
         initialCity: String? = nil,
         catalog: LioPicksCatalog = .current,
-        asOf: Date = .now,
-        personalMatches: [String: LioPersonalMatch] = [:]
+        asOf: Date? = nil,
+        personalMatches: [String: LioPersonalMatch] = [:],
+        overlayStore: LioPicksOverlayStore? = nil
     ) {
         self.language = language
         self.initialCategory = initialCategory
@@ -34,9 +37,22 @@ struct LioPicksView: View {
         self.catalog = catalog
         self.asOf = asOf
         self.personalMatches = personalMatches
+        self.overlayStore = overlayStore
         _category = State(initialValue: initialCategory)
         let normalized = initialCity?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         _selectedCity = State(initialValue: (normalized?.isEmpty == false) ? normalized : nil)
+    }
+
+    private var activeOverlayStore: LioPicksOverlayStore? {
+        overlayStore ?? environmentOverlayStore
+    }
+
+    private var effectiveDate: Date {
+        asOf ?? activeOverlayStore?.currentDate ?? .now
+    }
+
+    private var effectiveCatalog: LioPicksCatalog {
+        catalog.resolved(using: activeOverlayStore, asOf: effectiveDate)
     }
 
     var body: some View {
@@ -60,7 +76,7 @@ struct LioPicksView: View {
                 LioPlacePage(
                     placeID: entry.id,
                     language: language,
-                    repository: catalog.base.repository,
+                    repository: effectiveCatalog.base.repository,
                     onAddToTrip: placePageAction,
                     showsStayDates: entry.place.category == .hotel && LioPlaceToolsFeature.drawersInBuild
                 )
@@ -91,33 +107,35 @@ struct LioPicksView: View {
     }
 
     @ViewBuilder private var categoryContent: some View {
+        let checkDate = effectiveDate
+        let resolvedCatalog = catalog.resolved(using: activeOverlayStore, asOf: checkDate)
         if category == .hotels {
             LioStayBrowseContent(
                 language: language,
-                catalog: catalog.base,
-                overlay: catalog.overlay,
-                asOf: asOf,
+                catalog: resolvedCatalog.base,
+                overlay: resolvedCatalog.overlay,
+                asOf: checkDate,
                 forcesDrawers: true,
                 personalMatches: personalMatches,
                 selectedCity: $selectedCity
             )
         } else {
-            generalContent
+            generalContent(resolvedCatalog: resolvedCatalog, checkDate: checkDate)
         }
     }
 
-    @ViewBuilder private var generalContent: some View {
-        if catalog.base.isDevelopment {
+    @ViewBuilder private func generalContent(resolvedCatalog: LioPicksCatalog, checkDate: Date) -> some View {
+        if resolvedCatalog.base.isDevelopment {
             LioDevelopmentDataBanner(language: language)
         }
-        cityChips
+        cityChips(for: resolvedCatalog)
         sortChips
-        let shown = catalog.items(
+        let shown = resolvedCatalog.items(
             category: category,
             city: selectedCity,
             sort: sort,
             language: language,
-            asOf: asOf,
+            asOf: checkDate,
             personalMatches: personalMatches
         )
         if shown.isEmpty {
@@ -141,7 +159,7 @@ struct LioPicksView: View {
                 LioPickCard(
                     item: item,
                     language: language,
-                    asOf: asOf,
+                    asOf: checkDate,
                     onOpen: { opened = item.entry },
                     onAddToTrip: placePageAction.map { action in
                         { @MainActor in action(item.place) }
@@ -151,8 +169,8 @@ struct LioPicksView: View {
         }
     }
 
-    private var cityChips: some View {
-        let cities = catalog.cities(for: category)
+    private func cityChips(for resolvedCatalog: LioPicksCatalog) -> some View {
+        let cities = resolvedCatalog.cities(for: category)
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 LioFilterChip(

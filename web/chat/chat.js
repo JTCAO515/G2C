@@ -213,14 +213,17 @@ const node = (tag, cls, value) => {
   if (value !== undefined) el.textContent = value;
   return el;
 };
-let locale = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+// Ask Lio currently keeps UI and LIO-message.4 wire locales on en/zh (web/api/chat.js enforces ["en", "zh"]);
+// other site languages (fr/ja/ru/es/ko/ar) safely fall back to en here without altering the stored preference.
+const resolveLocale = (value) => (typeof value === 'string' && value.toLowerCase().split('-')[0] === 'zh' ? 'zh' : 'en');
+let locale = resolveLocale(navigator.language || 'en');
 try {
   const saved = localStorage.getItem('g2c-lang');
-  if (saved === 'en' || saved === 'zh') locale = saved;
+  if (saved) locale = resolveLocale(saved);
 } catch {
   /* Language preference is optional. */
 }
-const t = (key) => copy[locale][key];
+const t = (key) => (Object.hasOwn(copy, locale) ? copy[locale] : copy.en)[key] ?? copy.en[key];
 function button(label, action, cls = 'text-btn') {
   const result = node('button', cls, label);
   result.type = 'button';
@@ -1250,7 +1253,7 @@ function applyLanguage() {
   journey?.render();
 }
 $('language').addEventListener('change', () => {
-  locale = $('language').value;
+  locale = resolveLocale($('language').value);
   try {
     localStorage.setItem('g2c-lang', locale);
   } catch {

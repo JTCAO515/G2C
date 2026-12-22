@@ -35,6 +35,9 @@ unknown ACK leaves the wrapper stopped; it does not replay the action.
 
 Only fixed read actions are exposed: launch in the bound language, activate,
 snapshot, menu/history, Earlier, up/down scroll, complete `audit_all` and stop.
+When inside Settings -> Past chats after `open_existing_history`, `earlier` and
+`audit_all` are rejected (archive detail has no `lio.earlier` or composer), and
+`select_existing_default` always fails closed.
 The existing native audit retains `.all` without a filtering closure and still
 requires an already usable ordinary Home. No generic tap/type, sign-in,
 new-chat or send command is exposed by this adapter.

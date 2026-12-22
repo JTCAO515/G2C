@@ -194,6 +194,12 @@ function build(markdown) {
   <link rel="canonical" href="https://go2china.space/privacy">
   <link rel="icon" type="image/png" href="assets/g2c-logo.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    :lang(ja) { --font: "Onest", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", system-ui, sans-serif; }
+    :lang(ko) { --font: "Onest", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+    :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { letter-spacing: 0; line-height: 1.24; }
+    .policy-note { border-inline-start: 4px solid var(--gold); }
+  </style>
 </head>
 <body class="policy-page">
   <header class="top">
@@ -205,9 +211,10 @@ function build(markdown) {
       <div class="top-actions">
         <label class="sr" for="lang-select">Language / 语言</label>
         <select class="lang" id="lang-select">
-          <option value="en">English</option><option value="zh">简体中文</option>
-          <option value="ru">Русский</option><option value="es">Español</option>
-          <option value="ar">العربية</option><option value="fr">Français</option>
+          <option value="en" lang="en">English</option><option value="zh" lang="zh-CN">简体中文</option>
+          <option value="ru" lang="ru">Русский</option><option value="es" lang="es">Español</option>
+          <option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">Français</option>
+          <option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option>
         </select>
       </div>
     </div>
@@ -215,7 +222,7 @@ function build(markdown) {
 
   <main class="policy">
     <h1 data-i18n="privacyPage.title">Privacy policy</h1>
-    <p class="policy-note" id="policy-note" hidden></p>
+    <p class="policy-note" id="policy-note" role="note" aria-live="polite" hidden></p>
     <article class="policy-text" lang="en" dir="ltr" id="policy-en">
 ${render(page.en, "en")}
     </article>

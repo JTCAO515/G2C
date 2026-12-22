@@ -309,6 +309,11 @@ test("trims, strips control characters and cuts long text to the limit, like the
   assert.equal(delivered[0].name, "Sam");
   assert.equal(delivered[0].note.length, 1000);
   assert.equal(delivered[0].lang, "en");
+  for (const supported of ["ja", "ko", "ar"]) {
+    const out = validate({ ...request, lang: supported }, NOW);
+    assert.equal(out.ok, true, supported);
+    assert.equal(out.data.lang, supported, supported);
+  }
   // early-access.js cuts over-long text to its limit instead of rejecting it; this endpoint does the same.
   const early = earlyAccess.validate({ name: "x".repeat(150), email: "guest@example.com", source: "Search", note: "n".repeat(1500) });
   assert.equal(early.ok, true);
@@ -374,7 +379,7 @@ test("every language has the full form copy and says only what the form does", (
   const w = {};
   new Function("window", fs.readFileSync(path.join(WEB, "i18n.js"), "utf8"))(w);
   const languages = Object.keys(w.G2C.T);
-  assert.deepEqual(languages.sort(), ["ar", "en", "es", "fr", "ru", "zh"]);
+  assert.deepEqual(languages.sort(), ["ar", "en", "es", "fr", "ja", "ko", "ru", "zh"]);
   const shape = (o) => (Array.isArray(o) ? o.map(shape) : typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, shape(v)])) : typeof o);
   const strings = (o) => (typeof o === "string" ? [o] : Object.values(o).flatMap(strings));
   const en = w.G2C.T.en.sr;

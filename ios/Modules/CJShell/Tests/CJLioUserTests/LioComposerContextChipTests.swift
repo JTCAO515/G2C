@@ -218,4 +218,81 @@ struct LioComposerContextChipTests {
         #expect(!composed.contains("不要带入引用"))
         #expect(!composed.contains("acct-z"))
     }
+
+    @Test func allSevenLanguagesProduceLocalizedKindTitlesPromptReferencesAndAccessibilityCopy() throws {
+        let chip = try #require(LioComposerContextChip(
+            kind: .place,
+            id: "pl_sh_bund",
+            labelZH: "外滩",
+            labelEN: "The Bund",
+            ownerAccountID: "acct-7"
+        ))
+
+        let expectedKindTitles: [LioLanguage: [LioComposerContextChip.Kind: String]] = [
+            .english: [.place: "Place", .hotel: "Hotel", .tripStop: "Trip stop", .scanAsset: "Scan"],
+            .chinese: [.place: "地点", .hotel: "酒店", .tripStop: "行程站", .scanAsset: "扫描"],
+            .french: [.place: "Lieu", .hotel: "Hôtel", .tripStop: "Étape", .scanAsset: "Scan"],
+            .japanese: [.place: "場所", .hotel: "ホテル", .tripStop: "立ち寄り先", .scanAsset: "スキャン"],
+            .russian: [.place: "Место", .hotel: "Отель", .tripStop: "Пункт маршрута", .scanAsset: "Скан"],
+            .spanish: [.place: "Lugar", .hotel: "Hotel", .tripStop: "Parada", .scanAsset: "Escaneo"],
+            .korean: [.place: "장소", .hotel: "호텔", .tripStop: "경유지", .scanAsset: "스캔"],
+        ]
+
+        let expectedPromptRefs: [LioLanguage: String] = [
+            .english: "[About Place: The Bund]",
+            .chinese: "【当前引用 · 地点：外滩】",
+            .french: "[À propos · Lieu : The Bund]",
+            .japanese: "【参照 · 場所：The Bund】",
+            .russian: "[Тема · Место: The Bund]",
+            .spanish: "[Sobre · Lugar: The Bund]",
+            .korean: "[관련 장소: The Bund]",
+        ]
+
+        let expectedHints: [LioLanguage: String] = [
+            .english: "Sent with this message only. Never saved to memory.",
+            .chinese: "仅随本条消息发送，不会写入长期记忆。",
+            .french: "Envoyé uniquement avec ce message. Jamais enregistré dans la mémoire.",
+            .japanese: "このメッセージにのみ添付して送信され、長期記憶には保存されません。",
+            .russian: "Отправляется только с этим сообщением. Не сохраняется в памяти.",
+            .spanish: "Se envía solo con este mensaje. Nunca se guarda en la memoria.",
+            .korean: "이 메시지와 함께만 전송되며 장기 기억에 저장되지 않습니다.",
+        ]
+
+        let expectedRemoveLabels: [LioLanguage: String] = [
+            .english: "Remove attached reference",
+            .chinese: "移除当前引用",
+            .french: "Supprimer la référence jointe",
+            .japanese: "添付した参照を削除",
+            .russian: "Удалить прикреплённую ссылку",
+            .spanish: "Eliminar referencia adjunta",
+            .korean: "첨부된 참조 제거",
+        ]
+
+        #expect(Set(LioLanguage.allCases).count == 7)
+        for language in LioLanguage.allCases {
+            for kind in LioComposerContextChip.Kind.allCases {
+                let title = kind.title(language)
+                #expect(!title.isEmpty)
+                #expect(title == expectedKindTitles[language]?[kind], "\(language.bcp47) \(kind.rawValue)")
+            }
+
+            let expectedLabel = language == .chinese ? "外滩" : "The Bund"
+            #expect(chip.label(language) == expectedLabel)
+            #expect(chip.kindTitle(language) == expectedKindTitles[language]?[.place])
+            #expect(chip.promptReference(for: language) == expectedPromptRefs[language], "\(language.bcp47)")
+
+            let composed = chip.composedMessage(draft: "Open now?", language: language, currentAccountID: "acct-7")
+            #expect(composed == "\(expectedPromptRefs[language]!)\nOpen now?")
+            #expect(chip.composedMessage(draft: composed, language: language, currentAccountID: "acct-7") == composed)
+            #expect(!composed.contains("acct-7"))
+
+            let hint = LioComposerContextChip.accessibilityHint(language)
+            #expect(!hint.isEmpty)
+            #expect(hint == expectedHints[language], "\(language.bcp47)")
+
+            let removeLabel = LioComposerContextChip.removeAccessibilityLabel(language)
+            #expect(!removeLabel.isEmpty)
+            #expect(removeLabel == expectedRemoveLabels[language], "\(language.bcp47)")
+        }
+    }
 }

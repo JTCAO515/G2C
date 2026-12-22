@@ -105,6 +105,29 @@ struct LioPlace: Equatable, Identifiable, Sendable {
     func tips(_ language: LioLanguage) -> [String] {
         language == .english && !tipsEN.isEmpty ? tipsEN : tipsZH
     }
+
+    // MARK: - Localized Sidecar Helpers
+
+    /// Display name for a canonical/BCP-47 `languageCode` using an optional `LioPlaceI18nStore`.
+    /// `zh` always returns `nameZH`; missing or disabled sidecar fields fall back to `nameEN`.
+    func name(languageCode: String?, i18nStore: LioPlaceI18nStore = .empty) -> String {
+        i18nStore.resolvedName(for: self, languageCode: languageCode)
+    }
+
+    /// Secondary name shown under `name(languageCode:i18nStore:)` for matching local signs and drivers.
+    func secondaryName(languageCode: String?, i18nStore: LioPlaceI18nStore = .empty) -> String? {
+        i18nStore.resolvedSecondaryName(for: self, languageCode: languageCode)
+    }
+
+    /// Localized aliases for `languageCode`, falling back to `aliasesEN` (or `aliasesZH` for `zh`).
+    func aliases(languageCode: String?, i18nStore: LioPlaceI18nStore = .empty) -> [String] {
+        i18nStore.resolvedAliases(for: self, languageCode: languageCode)
+    }
+
+    /// One-line intro for `languageCode`, falling back cleanly to `introShortEN` when sidecar data is absent.
+    func introShort(languageCode: String?, i18nStore: LioPlaceI18nStore = .empty) -> String? {
+        i18nStore.resolvedIntroShort(for: self, languageCode: languageCode)
+    }
 }
 
 // MARK: - Decoding

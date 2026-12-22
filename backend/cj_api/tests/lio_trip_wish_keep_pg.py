@@ -41,12 +41,13 @@ def main(config, conninfo):
     before = journeys.store.read_snapshot()
     assert before.trip.version == 1 and set(before.origins.values()) == {'user'}, before
 
-    def edit(n, text, ops):
+    def edit(n, text, ops, *, ask_replace=False):
         started = one('SELECT clock_timestamp()')[0][0]
         request = replace(port.request, run_id=f'run-{n}', message_id=f'message-{n}', text=text)
         state = TurnState(stretch=Stretch(request.message_id, started, 0))
+        payload = dict(ops=ops, **({'ask_to_replace_confirmed': True} if ask_replace else {}))
         result = trip.edit_trip(database, SimpleNamespace(begun=0),
-                                ToolCall('c', 'edit_trip', json.dumps(dict(ops=ops))), request, state)
+                                ToolCall('c', 'edit_trip', json.dumps(payload)), request, state)
         return request, result
 
     def rows(n):
@@ -90,6 +91,46 @@ def main(config, conninfo):
     assert replay.ok and replay.content == trip.PROPOSED and rows(7) == 1
     assert journeys.store.read_snapshot().trip.content == before.trip.content
     print('PASS an unnamed replacement on replay cannot invalidate an existing proposal')
+
+    # #3414: whole replanning replaces origin='user' items only through a single pending App proposal and confirmation.
+    replace_all = [*swap, dict(op='replace_item', item='d1.3', text='什刹海')]
+    _, no_flag = edit(11, '全部都换', replace_all)
+    assert not no_flag.ok and no_flag.content == trip.NOT_SAVED + trip.KEEP and rows(11) == 0
+    assert journeys.store.read_snapshot().trip.content == before.trip.content
+    declined_req, pending_decline = edit(12, '全部都换', replace_all, ask_replace=True)
+    assert pending_decline.ok and pending_decline.content.split('\n')[1:] == ['- 故宫', '- 景山', '- 北海'], pending_decline
+    assert rows(12) == 1 and journeys.store.read_snapshot().trip.content == before.trip.content
+    declined_action = write_action(declined_req, 'trip_save', '', trip.EDIT_TARGET, {})
+    declined_ref = journeys.query('trip-ops-' + declined_action.key[:32]).proposal_ref
+    assert all('user' in entry['marks'] for entry in journeys.query('trip-ops-' + declined_action.key[:32]).diff)
+    jid = journeys.store.read_snapshot().journey.journey_id
+    assert journeys.decline(dict(client_action_id='app-decline-3414', journey_id=jid, proposal_ref=declined_ref)).state == 'saved'
+    assert journeys.store.read_snapshot().trip.content == before.trip.content
+    _, declined_retry = edit(12, '全部都换', replace_all, ask_replace=True)
+    assert not declined_retry.ok and declined_retry.content == trip.NOT_SAVED + '旅客已拒绝这份建议。'
+    print('PASS #3414 no confirmation and App decline both keep all confirmed items intact')
+
+    replan_req, pending_replan = edit(13, '全部都换', replace_all, ask_replace=True)
+    assert pending_replan.ok and pending_replan.content.split('\n')[1:] == ['- 故宫', '- 景山', '- 北海'], pending_replan
+    assert journeys.store.read_snapshot().trip.content == before.trip.content
+    base.app_accept(replace(port, request=replan_req), write_action(replan_req, 'trip_save', '', trip.EDIT_TARGET, {}))
+    after_replan = journeys.store.read_snapshot()
+    assert [item['text'] for item in after_replan.document['items']] == ['天坛', '前门', '什刹海']
+    assert set(after_replan.origins.values()) == {'user'}
+    _, replan_retry = edit(13, '全部都换', replace_all, ask_replace=True)
+    assert replan_retry.ok and replan_retry.content == trip.ACCEPTED
+
+    overbroad = [dict(op='replace_item', item='d1.1', text='颐和园'),
+                 dict(op='replace_item', item='d1.2', text='故宫'),
+                 dict(op='replace_item', item='d1.3', text='景山')]
+    _, kept_after = edit(14, '把天坛换成颐和园', overbroad)
+    assert not kept_after.ok and kept_after.content == trip.NOT_SAVED + trip.KEEP and rows(14) == 0
+    assert [item['text'] for item in journeys.store.read_snapshot().document['items']] == ['天坛', '前门', '什刹海']
+    one_req, one_ok = edit(15, '把天坛换成颐和园', [dict(op='replace_item', item='d1.1', text='颐和园')])
+    assert one_ok.ok and one_ok.content == trip.PROPOSED
+    base.app_accept(replace(port, request=one_req), write_action(one_req, 'trip_save', '', trip.EDIT_TARGET, {}))
+    assert [item['text'] for item in journeys.store.read_snapshot().document['items']] == ['颐和园', '前门', '什刹海']
+    print('PASS #3414 single-use confirmation replaces all once, then individual edits still protect other confirmed items')
 
     # An old model call may return after a user switches or ends a journey. Even an op without handles
     # must not write to the next journey or recreate an ended one.

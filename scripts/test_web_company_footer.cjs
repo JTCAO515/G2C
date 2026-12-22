@@ -19,7 +19,7 @@ function copy() {
 
 test("every language carries the licensed name and address", () => {
   const T = copy();
-  assert.deepStrictEqual(Object.keys(T).sort(), ["ar", "en", "es", "fr", "ru", "zh"]);
+  assert.deepStrictEqual(Object.keys(T).sort(), ["ar", "en", "es", "fr", "ja", "ko", "ru", "zh"]);
   for (const [lang, t] of Object.entries(T)) {
     const zh = lang === "zh";
     assert.strictEqual(t.companyName, zh ? NAME_ZH : NAME_EN, lang);

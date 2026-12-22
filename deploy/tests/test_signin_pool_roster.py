@@ -382,6 +382,33 @@ def test_a_malformed_memory_gate_list_is_refused_and_show_still_reports(raw):
     assert HOST['gate_list'](json.dumps(DEMO)) == DEMO
 
 
+@pytest.mark.parametrize('raw', ['ALL', ' all ', '"all"'])
+def test_non_exact_all_memory_gate_list_is_still_refused(raw):
+    f = files(gate='raw:' + raw)
+    with pytest.raises(AssertionError, match='not a list of distinct non-blank names'):
+        HOST['add'](f, NEW)
+    with pytest.raises(AssertionError, match='not a list of distinct non-blank names'):
+        HOST['templates'](f)
+    got = HOST['sizes'](f)
+    assert got['memory_gate'] is None and got['memory_gate_full'] is False
+
+
+def test_memory_gate_all_is_full_and_stays_all_on_add(monkeypatch):
+    before = files(gate='raw:all')
+    sizes = HOST['sizes'](before)
+    assert sizes['memory_gate'] == 'all' and sizes['memory_gate_full'] is True
+    after = HOST['add'](before, NEW)
+    common = env_of(after['common'])
+    assert common[lio_memory_gate.SUBJECTS] == 'all'
+    for name, value in {**common, **env_of(after['api']), **env_of(after['worker'])}.items():
+        monkeypatch.setenv(name, value)
+    from cj_api.local_app import ISSUER, scope_for
+    assert all(lio_memory_gate.gate_for(scope_for(ISSUER, s)) for s in DEMO + NEW)
+    saved = HOST['changed_lines'](before, after)
+    assert lio_memory_gate.SUBJECTS not in saved['common']
+    assert HOST['restored'](after, json.loads(json.dumps(saved))) == before
+
+
 def test_show_reports_any_template_failure_by_class_name_only():
     host = TOOL['HOST']
     assert "except Exception as e:out.update(template=None,why='unreadable: '+type(e).__name__)" in host

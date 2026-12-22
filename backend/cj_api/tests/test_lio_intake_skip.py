@@ -67,6 +67,26 @@ def test_switch_needs_one_and_a_list_naming_the_account():
         assert skip.skip_intake_enabled(named) is False             # an invalid value is off, never an error in a RUN
 
 
+def test_all_enables_skip_intake_for_every_account_only_when_exact():
+    from cj_api.local_app import ISSUER, scope_for
+    named, other = scope_for(ISSUER, 'named-account'), scope_for(ISSUER, 'other-account')
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': 'all'}, clear=False):
+        os.environ.pop('CJ_LIO_SKIP_INTAKE', None)
+        assert skip.skip_intake_enabled(named) is False
+    for switch_val in ('0', 'on'):
+        with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': switch_val, 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': 'all'}):
+            assert skip.skip_intake_enabled(named) is False
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': '1', 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': 'all'}):
+        assert skip.skip_intake_enabled(named) is True
+        assert skip.skip_intake_enabled(other) is True
+        assert skip.skip_intake_enabled(scope_for(ISSUER, 'anyone')) is True
+        assert skip.skip_intake_enabled(None) is False
+    for bad in ('ALL', ' all ', 'all ', ' all', '"all"', '["all"]', '[]', '', '  ', 'not json'):
+        with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': '1', 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': bad}):
+            assert skip.skip_intake_enabled(named) is False, bad
+            assert skip.skip_intake_enabled(other) is False, bad
+
+
 @pytest.mark.parametrize('text,locale', [('外国游客在中国怎么用支付宝？', 'zh'), ('Can I pay with my Visa card in China?', 'en')])
 def test_the_skipped_intake_output_behaves_exactly_like_the_models_consult_answer(text, locale):
     # What the model returns for such a question (the existing consult test) and what the rule substitutes give the same

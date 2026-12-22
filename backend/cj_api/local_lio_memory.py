@@ -14,13 +14,16 @@ from cj_memory.local import LocalMemoryProfile
 from cj_memory.postgres import Repository
 from cj_memory_jobs.codec import Conflict, Unavailable
 from cj_memory_jobs.collection import CollectionService
-from cj_memory_jobs.extraction import CollectionPolicy, CollectionUnavailable, InvalidExtraction
+from cj_memory_jobs.extraction import (CollectionPolicy, CollectionUnavailable, InvalidExtraction,
+                                       _model_value, _value_entries)
 from cj_memory_jobs.lio_candidates import LioCandidates
 from cj_memory_jobs.model_v2 import OUTPUT_VERSION
 from cj_memory_jobs.postgres import encode
+from cj_memory_jobs.publication_result import is_demo_candidate
 from cj_memory_jobs.service import OperationWithheld
 from cj_message.domain import CommitUnknown as MessageCommitUnknown, Unavailable as MessageUnavailable
 from cj_message.source import SourceQuery
+from cj_strict_json import reject_duplicates
 from cj_usage.background_exit import ModelInput
 from cj_usage.metered_exit import BudgetExceeded, BudgetUnknown
 from .lio_memory_preferences import (PREFERENCE_SLOTS, allows_pilot_preference_write,
@@ -240,6 +243,10 @@ class LioMemoryExtraction:
         try:
             actual = self._owned(token, source_bytes)
             payload = ModelInput.parse(actual)
+            if _payload_withheld(payload):
+                logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
+                hold('cancelled')
+                return None, 'gated'
             # A uniquely supported explicit statement already provides its own
             # exact value and evidence. It needs no external extraction call.
             output = _local_preference_result(payload)
@@ -302,21 +309,70 @@ class LioMemoryExtraction:
 
 def _outcome(payload, output):
     """'none', 'rejected' or 'candidate' for the model output: an entry counts only when the publication would accept
-    it (subject self, a pilot preference slot, `supported_preference` against the original turn). Never raises."""
+    it (subject self, a pilot preference slot, `allows` against the original turn). Under CJ_LIO_MEMORY_MODEL_V3=on,
+    reuses `extraction._model_value`, `extraction._value_entries`, and `is_demo_candidate` to mirror
+    `lio_candidates._Result._entries` and `model_v2`: rejects duplicate JSON keys, non-list `entries`, invalid or
+    duplicate evidence refs, duplicate `(subject, slot, extent)`, out-of-range bounds, non-`bytes` output, case
+    mismatches, non-demo candidates, storable source text violations, and any failing entry in the batch. Never raises."""
     try:
+        from .lio_memory_v3 import enabled as v3_enabled, turn_may_be_stored
+        v3_on = v3_enabled()
         (_, content), = payload.messages
-        data = json.loads(content)
+        if not v3_on:
+            data = json.loads(content)
+            source, = data['messages']
+            entries = json.loads(output)['entries']
+            if type(entries) is not list or not entries:
+                return 'none'
+            for entry in entries:
+                evidence = tuple(SimpleNamespace(quote=e['quote']) for e in entry['evidence'])
+                command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'], evidence=evidence)
+                if (entry['subject'] == 'self' and command.slot in data['slots'] and command.slot in PREFERENCE_SLOTS
+                        and allows(command, source['text'])):
+                    return 'candidate'
+            return 'rejected'
+        data = json.loads(content, object_pairs_hook=reject_duplicates(ValueError, 'duplicate payload field'))
+        if type(data) is not dict or type(data['slots']) is not list:
+            return 'rejected'
+        max_entries, max_text_bytes = data['max_entries'], data['max_text_bytes']
+        if (type(max_entries) is not int or not 1 <= max_entries <= 100
+                or type(max_text_bytes) is not int or not 1 <= max_text_bytes <= 4096):
+            return 'rejected'
         source, = data['messages']
-        entries = json.loads(output)['entries']
-        if type(entries) is not list or not entries:
+        if type(source) is not dict or type(source['ref']) is not str or type(source['text']) is not str:
+            return 'rejected'
+        if not turn_may_be_stored(source['text']):
+            return 'rejected'
+        parsed = _model_value(output)
+        if (type(parsed) is not dict or set(parsed) != {'version', 'entries'}
+                or parsed['version'] != OUTPUT_VERSION or type(parsed['entries']) is not list):
+            return 'rejected'
+        if not parsed['entries']:
             return 'none'
-        for entry in entries:
-            evidence = tuple(SimpleNamespace(quote=e['quote']) for e in entry['evidence'])
-            command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'], evidence=evidence)
-            if (entry['subject'] == 'self' and command.slot in data['slots'] and command.slot in PREFERENCE_SLOTS
-                    and allows(command, source['text'])):
-                return 'candidate'
-        return 'rejected'
+        ref_id = source['ref']
+        translated_entries = []
+        for item in parsed['entries']:
+            if type(item) is not dict or type(item.get('evidence')) is not list:
+                return 'rejected'
+            evidence = []
+            for ref in item['evidence']:
+                if (type(ref) is not dict or set(ref) != {'ref', 'quote'}
+                        or type(ref['ref']) is not str or ref['ref'] != ref_id):
+                    return 'rejected'
+                evidence.append(dict(message_id=ref_id, quote=ref['quote']))
+            translated_entries.append(dict(item, evidence=evidence))
+        translated = dict(version='MEMORY-EXTRACT@1', entries=translated_entries)
+        slots = set(data['slots'])
+
+        def selector(subject, slot):
+            if subject != 'self' or slot not in slots or slot not in PREFERENCE_SLOTS:
+                raise CollectionUnavailable('canonical collection scope unavailable')
+
+        message = SimpleNamespace(receipt=SimpleNamespace(message_id=ref_id), text=source['text'])
+        entries = tuple(_value_entries(translated, (message,), max_entries, max_text_bytes, selector))
+        if any(not is_demo_candidate(entry) or not allows(entry, source['text']) for entry in entries):
+            return 'rejected'
+        return 'candidate'
     except Exception:
         return 'rejected'
 
@@ -335,6 +391,21 @@ def _extract_gated(worker, binding):
                                                  binding.run_id, type(error).__name__)
         return False
     return not has_preference_cue(text)
+
+
+def _payload_withheld(payload):
+    """True only while CJ_LIO_MEMORY_MODEL_V3 is on and the prepared source text may not be sent to the model."""
+    from .lio_memory_v3 import enabled, turn_may_be_stored
+    if not enabled():
+        return False
+    try:
+        (_, content), = payload.messages
+        parsed = json.loads(content, object_pairs_hook=reject_duplicates(ValueError, 'duplicate payload field'))
+        source, = parsed['messages']
+        text = source['text']
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return True
+    return not turn_may_be_stored(text)
 
 
 def _extract_withheld(worker, binding):

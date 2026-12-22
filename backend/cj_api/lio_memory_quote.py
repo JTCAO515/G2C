@@ -82,6 +82,42 @@ def _ignored(char):
     return category[0] in ('P', 'Z') or category in ('Cc', 'Cf')
 
 
+# Inline CJK separators collapsed in detection views: legacy separators (kept for strictness, including -, ., 、, —, ―)
+# plus every character ignored by `_ignored()` that is not a hard stop in `_STOPS` (e.g. •, ‣, /, *, (, 「, ", ').
+_LEGACY_CJK_SEP = frozenset('-·.、_‐‑‒–—―－．・･‧')
+
+
+def _is_cjk_char(char):
+    return '\u3400' <= char <= '\u9fff'
+
+
+def _is_cjk_sep(char):
+    if char.isspace() or char in _LEGACY_CJK_SEP:
+        return True
+    return char not in _STOPS and _ignored(char)
+
+
+def _collapse_cjk_sep(text):
+    """Collapse runs of inline CJK separators strictly between two CJK characters."""
+    if not text:
+        return text
+    out, i, length = [], 0, len(text)
+    while i < length:
+        if _is_cjk_sep(text[i]):
+            j = i + 1
+            while j < length and _is_cjk_sep(text[j]):
+                j += 1
+            if i > 0 and _is_cjk_char(text[i - 1]) and j < length and _is_cjk_char(text[j]):
+                i = j
+                continue
+            out.append(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out)
+
+
 def _word(char):
     """A letter or digit of a script that puts spaces between words (Latin, Cyrillic, Greek, Arabic, ...)."""
     if char and unicodedata.category(char)[0] == 'M':   # Indic vowel signs: inside a word, not after it
@@ -170,10 +206,10 @@ _GROUP = re.compile(r'[0-9]+(?:[Xx](?![A-Za-z]))?')
 _JOIN = re.compile(r' {0,2}[().\-]? {0,2}[()]? {0,2}')   # what may stand between two groups of one number
 _PASSPORT = re.compile(r'(?<![0-9A-Za-z])[A-Za-z]{1,2}[ \-]?[0-9]{7,8}(?![0-9A-Za-z])')
 _KEYWORDS = (
-    ('passport', re.compile(r'护照|\b(?:passport|reisepass|passeport|pasaporte)\b', re.I)),
-    ('id_card', re.compile(r'身份证|证件|\b(?:ID|identity (?:card|number)|national id)\b', re.I)),
-    ('phone', re.compile(r'电话|手机|号码|微信|\b(?:phone|mobile|tel|cell|whats ?app|wechat|line id)\b', re.I)),
-    ('bank_card', re.compile(r'卡号|银行卡|信用卡|账号|\b(?:card number|credit card|debit card|bank card|'
+    ('passport', re.compile(r'护照|護照|\b(?:passport|reisepass|passeport|pasaporte)\b', re.I)),
+    ('id_card', re.compile(r'身份证|身份證|身分證|证件|證件|\b(?:ID|identity (?:card|number)|national id)\b', re.I)),
+    ('phone', re.compile(r'电话|電話|手机|手機|号码|號碼|微信|\b(?:phone|mobile|tel|cell|whats ?app|wechat|line id)\b', re.I)),
+    ('bank_card', re.compile(r'卡号|卡號|银行卡|銀行卡|信用卡|[账帳賬][号號户戶]|\b(?:card number|credit card|debit card|bank card|'
                              r'account (?:number|no\.?))(?![A-Za-z])', re.I)),
 )
 _DATE = re.compile(r'(?<![0-9])[0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?![0-9])')   # 2027-05-01 is not an identifier
@@ -298,7 +334,11 @@ def identifier_kinds(text):
     for sentence in _SENTENCES.findall(text):
         sentence = _DATE.sub(' ', sentence)
         if _CODE.search(sentence) or _LONG_DIGITS.search(sentence):
-            kinds |= {kind for kind, words in _KEYWORDS if words.search(sentence)}
+            folded_sentence = _collapse_cjk_sep(sentence)
+            kinds |= {
+                kind for kind, words in _KEYWORDS
+                if words.search(sentence) or (folded_sentence != sentence and words.search(folded_sentence))
+            }
     return frozenset(kinds)
 
 

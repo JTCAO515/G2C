@@ -125,7 +125,7 @@ class CoordinatorFences(unittest.TestCase):
         after = dict(before, errors=['Actual read failure'], body_complete=False, transcript=[])
         immediate_calls = []
         fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
-            select_transcript=lambda *args: None, draft=lambda *args: ({}, dict(before)),
+            verify_active_transcript=lambda *args: None, draft=lambda *args: ({}, dict(before)),
             ready=lambda **kwargs: ({}, dict(before)), action=lambda *args, **kwargs: None,
             immediate=lambda **kwargs: immediate_calls.append(True) or ({}, dict(before if len(immediate_calls) == 1 else after)),
             history=lambda *args: self.fail('Do not repair an immediate cold failure through history navigation'))
@@ -154,14 +154,96 @@ class CoordinatorFences(unittest.TestCase):
         counts = []
         def history(count):
             counts.append(count)
-            self.assertEqual(count, 3)
-            return dict(rows=[], opened=[])
+            self.assertEqual(count, 2)
+            return dict(mode='settings_archive_read_only', empty=False, rows=[], opened=[], read_only=True)
         fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
                                ready=lambda **kwargs: ({}, dict(before)), immediate=lambda **kwargs: ({}, dict(before)), history=history)
         with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
                 patch('watch_lio_basic_smoke.verify_installation'):
             runner.phase(instruction)
-        self.assertEqual(counts, [3])
+        self.assertEqual(counts, [2])
+
+    def test_sm03_rejects_active_conversation_mutation_after_archive_visit(self):
+        step = dict(gate_id='SM03', locale='zh', text=None, nonce='synthetic-archive-iso', new_conversation=False)
+        plan = dict(self.plan, steps=[step])
+        path = self.root / 'archive-iso-plan.json'; save(path, plan)
+        config = dict(self.config, plan=dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                      qualification_sha256='q', admission_wait_seconds=1)
+        runner = Coordinator(config, self.root, self.root / 'archive-iso-out')
+        instruction = self.root / '00-prepare.json'
+        save(instruction, dict(version='LIO-basic-ui-instruction.2', app=self.app, run_id=plan['run_id'], step=step,
+                               expected_draft='keep draft', accepted_conversations={'active': {}},
+                               archived_conversations=['old-1']))
+        save(self.root / '00-admission.json', dict(version='LIO-basic-ui-admission.2', run_id=plan['run_id'],
+             nonce=step['nonce'], qualification_sha256='q', checkpoint_ref='synthetic-checkpoint'))
+        before = dict(errors=[], body_complete=True, transcript=[dict(question='Q', answer='A', visible_failure=False)],
+                      draft='keep draft', greeting_count=0)
+        fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
+                               ready=lambda **kwargs: ({}, dict(before, draft='altered')),
+                               draft=lambda *args: ({}, dict(before)),
+                               immediate=lambda **kwargs: ({}, dict(before)),
+                               history=lambda count: (self.assertEqual(count, 1), dict(mode='settings_archive_read_only', empty=False, rows=[], opened=[], read_only=True))[1])
+        with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
+                patch('watch_lio_basic_smoke.verify_installation'):
+            with self.assertRaises(EvidenceUnknown):
+                runner.phase(instruction)
+
+    def test_single_conversation_new_conversation_verifies_empty_without_new_chat_tap(self):
+        step = self.steps[0]
+        plan = dict(self.plan, steps=[step])
+        path = self.root / 'single-empty-plan.json'; save(path, plan)
+        config = dict(self.config, plan=dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                      qualification_sha256='q', admission_wait_seconds=1)
+        runner = Coordinator(config, self.root, self.root / 'single-empty-out')
+        instruction = self.root / '00-prepare.json'
+        save(instruction, dict(version='LIO-basic-ui-instruction.2', app=self.app, run_id=plan['run_id'], step=step,
+                               expected_draft=None, accepted_conversations={}))
+        save(self.root / '00-admission.json', dict(version='LIO-basic-ui-admission.2', run_id=plan['run_id'],
+             nonce=step['nonce'], qualification_sha256='q', checkpoint_ref='synthetic-checkpoint'))
+        before = dict(errors=[], body_complete=True, transcript=[], draft=step['text'], greeting_count=1)
+        after = dict(errors=[], body_complete=True, transcript=[dict(question=step['text'], answer='Ok', visible_failure=False)],
+                     draft='', greeting_count=0)
+        empty_checks = []
+        fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
+                               verify_empty_chat=lambda: empty_checks.append(True) or ({}, dict(before, draft='')),
+                               draft=lambda *args: ({}, dict(before)),
+                               immediate=lambda **kwargs: ({}, dict(before)),
+                               send_once=lambda text: ({}, dict(after), dict(clock='actual_App_monotonic', first_body_ms=10, complete_ms=20)))
+        with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
+                patch('watch_lio_basic_smoke.verify_installation'):
+            runner.phase(instruction)
+        from lio_basic_ui_driver import decode
+        witness = decode((self.root / '00-A-completed.json').read_bytes())
+        self.assertEqual(empty_checks, [True])
+        self.assertEqual(witness['actions'], ['send'])
+        self.assertEqual(runner.targets['zh']['active'], after['transcript'])
+
+    def test_sm01_cold_success_verifies_single_conversation_without_archive_navigation(self):
+        step = dict(gate_id='SM01', locale='zh', text=None, nonce='synthetic-cold-ok', new_conversation=False)
+        plan = dict(self.plan, steps=[step])
+        path = self.root / 'cold-ok-plan.json'; save(path, plan)
+        config = dict(self.config, plan=dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                      qualification_sha256='q', admission_wait_seconds=1)
+        runner = Coordinator(config, self.root, self.root / 'cold-ok-out')
+        transcript = [dict(question='Q', answer='A', visible_failure=False)]
+        runner.targets = {'zh': {'active': transcript}}
+        instruction = self.root / '00-prepare.json'
+        save(instruction, dict(version='LIO-basic-ui-instruction.2', app=self.app, run_id=plan['run_id'], step=step,
+                               expected_draft='keep draft', accepted_conversations={'active': {}}))
+        save(self.root / '00-admission.json', dict(version='LIO-basic-ui-admission.2', run_id=plan['run_id'],
+             nonce=step['nonce'], qualification_sha256='q', checkpoint_ref='synthetic-checkpoint'))
+        before = dict(errors=[], body_complete=True, transcript=transcript, draft='keep draft', greeting_count=0)
+        verified = []
+        fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
+                               verify_active_transcript=lambda target: verified.append(target) or ({}, dict(before)),
+                               draft=lambda *args: ({}, dict(before)),
+                               action=lambda *args, **kwargs: None,
+                               immediate=lambda **kwargs: ({}, dict(before)),
+                               history=lambda *args: self.fail('SM01 should not navigate Settings archive'))
+        with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
+                patch('watch_lio_basic_smoke.verify_installation'):
+            runner.phase(instruction)
+        self.assertEqual(verified, [transcript, transcript])
 
     def test_lifecycle_record_cannot_be_rewritten_by_later_navigation(self):
         from watch_lio_basic_smoke import lifecycle_snapshot
@@ -195,6 +277,45 @@ class CoordinatorFences(unittest.TestCase):
         with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
                 patch('watch_lio_basic_smoke.verify_installation'):
             with self.assertRaises(EvidenceUnknown): runner.phase(instruction)
+
+    def test_invalid_archived_conversations_type_fails_closed(self):
+        step = dict(gate_id='SM03', locale='zh', text=None, nonce='synthetic-bad-type', new_conversation=False)
+        plan = dict(self.plan, steps=[step]); path = self.root / 'bad-type-plan.json'; save(path, plan)
+        config = dict(self.config, plan=dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                      qualification_sha256='q', admission_wait_seconds=1)
+        runner = Coordinator(config, self.root, self.root / 'bad-type-out')
+        instruction = self.root / '00-prepare.json'
+        save(instruction, dict(version='LIO-basic-ui-instruction.2', app=self.app, run_id=plan['run_id'], step=step,
+                               expected_draft=None, accepted_conversations={}, archived_conversations='not-a-list'))
+        fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[])
+        with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
+                patch('watch_lio_basic_smoke.verify_installation'):
+            with self.assertRaises(EvidenceUnknown):
+                runner.phase(instruction)
+
+    def test_empty_active_transcript_is_not_overridden_by_old_target(self):
+        step = dict(gate_id='SM01', locale='zh', text=None, nonce='synthetic-empty-active', new_conversation=False)
+        plan = dict(self.plan, steps=[step]); path = self.root / 'empty-active-plan.json'; save(path, plan)
+        config = dict(self.config, plan=dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                      qualification_sha256='q', admission_wait_seconds=1)
+        runner = Coordinator(config, self.root, self.root / 'empty-active-out')
+        runner.targets = {'zh': {'active': [], 'old': [dict(question='Old Q', answer='Old A', visible_failure=False)]}}
+        instruction = self.root / '00-prepare.json'
+        save(instruction, dict(version='LIO-basic-ui-instruction.2', app=self.app, run_id=plan['run_id'], step=step,
+                               expected_draft=None, accepted_conversations={'active': {}}))
+        save(self.root / '00-admission.json', dict(version='LIO-basic-ui-admission.2', run_id=plan['run_id'],
+             nonce=step['nonce'], qualification_sha256='q', checkpoint_ref='synthetic-checkpoint'))
+        before = dict(errors=[], body_complete=True, transcript=[], draft='', greeting_count=0)
+        verified = []
+        fake = SimpleNamespace(native=SimpleNamespace(simulator='synthetic'), originals=[],
+                               verify_active_transcript=lambda target: verified.append(target) or ({}, dict(before)),
+                               ready=lambda **kwargs: ({}, dict(before)),
+                               action=lambda *args, **kwargs: None,
+                               immediate=lambda **kwargs: ({}, dict(before)))
+        with patch.object(runner, 'guard', return_value={}), patch.object(runner, 'client', return_value=fake), \
+                patch('watch_lio_basic_smoke.verify_installation'):
+            runner.phase(instruction)
+        self.assertEqual(verified, [[], []])
 
 
 if __name__ == '__main__': unittest.main()

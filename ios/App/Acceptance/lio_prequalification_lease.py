@@ -86,6 +86,7 @@ class ReadOnlyApp:
         self.expected, self.locale = expected, locale
         self.clock, self.verify_artifact = clock, verify_artifact
         self.failed = False
+        self.in_archive = False
 
     def command(self, action, **fields):
         require(not self.failed and action in ACTIONS)
@@ -95,16 +96,23 @@ class ReadOnlyApp:
         else:
             require(not fields)
             if action == 'open_existing_history':
-                # #3400: the menu became Settings, and its history entry the read-only list of past chats.
+                # #3400/#3430: Settings -> Past chats opens the read-only archive list.
+                # Rows have no AX identifier and read-only detail has no lio.earlier or composer.
                 steps = [('tap', dict(identifier='lio.chat.settings')), ('tap', dict(identifier='lio.archive'))]
             elif action == 'earlier':
+                if self.in_archive:
+                    raise ValueError('Read-only archive detail has no lio.earlier identifier; use active chat only')
                 steps = [('tap', dict(identifier='lio.earlier'))]
-            elif action in ('snapshot', 'audit_all'):
-                steps = [(action + '_in_window', {})]
+            elif action == 'snapshot':
+                steps = [('snapshot_in_window', {})]
+            elif action == 'audit_all':
+                if self.in_archive:
+                    raise ValueError('Settings archive has no composer for active-home audit_all')
+                steps = [('audit_all_in_window', {})]
             elif action == 'select_existing_default':
-                # The old App has no CID in AX. Never guess a row from its title
-                # or treat a UI ordinal as B's original conversation identity.
-                raise ValueError('Existing default selection needs a separately verified UI mapping')
+                # Single continuous conversation cannot switch active chats via read-only archive,
+                # and archive rows have no AX identifier or CID.
+                raise ValueError('Single continuous conversation cannot switch active chats via read-only archive')
             else:
                 steps = [(action, dict(language=self.locale) if action == 'launch' else {})]
         self.failed = True
@@ -117,5 +125,9 @@ class ReadOnlyApp:
             permission = json.loads(raw)
             result = self.native.command(kind, startsAt=permission['starts_at'], endsAt=permission['ends_at'],
                                          **arguments)
+        if action == 'open_existing_history':
+            self.in_archive = True
+        elif action == 'launch':
+            self.in_archive = False
         self.failed = False
         return result

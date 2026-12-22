@@ -39,6 +39,18 @@ class Outcome(unittest.TestCase):
         for bad in (b'', b'{', b'{"entries":3}', b'{"entries":[{"slot":1}]}'):
             self.assertIn(_outcome(payload('I prefer slow-paced trips.'), bad), ('rejected', 'none'))
 
+    def test_v3_off_keeps_legacy_entries_handling(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MODEL_V3': 'off'}):
+            self.assertEqual(_outcome(payload('I prefer slow-paced trips.'), b'{"entries":{}}'), 'none')
+            self.assertEqual(_outcome(payload('I prefer slow-paced trips.'), b'{"entries":3}'), 'none')
+            no_ver = json.dumps(dict(entries=[dict(
+                subject='self', slot='travel.pace', kind='preference', text='I prefer slow-paced trips',
+                extent='long_term', occurred_at='date unknown',
+                evidence=[dict(ref='m', quote='I prefer slow-paced trips')])])).encode()
+            self.assertEqual(_outcome(payload('I prefer slow-paced trips.'), no_ver), 'candidate')
+
 
 class Paused(unittest.TestCase):
     def test_a_paused_run_reads_prepares_and_calls_nothing(self):

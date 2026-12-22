@@ -6,7 +6,7 @@
   "use strict";
 
   const { T } = window.G2C;
-  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr"];
+  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr", "ja", "ko"];
   const $ = (s) => document.querySelector(s);
   const pick = (d, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), d);
 

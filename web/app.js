@@ -2,7 +2,7 @@
   "use strict";
 
   const { T, PLACES } = window.G2C;
-  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr"];
+  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr", "ja", "ko"];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Values exactly as the Jotform early access form stores them (the server checks the same lists).
@@ -16,7 +16,8 @@
   const BACKUP_FORM = "https://form.jotform.com/263094082842055";
   const HERO_PLACE = {
     en: "Jinshanling Great Wall, Hebei", zh: "金山岭长城，河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
-    es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي"
+    es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي",
+    ja: "金山嶺長城（河北省）", ko: "진산링 만리장성, 허베이"
   };
 
   const browserLanguage = (navigator.language || "en").toLowerCase().split("-")[0];
@@ -80,8 +81,9 @@
     document.querySelectorAll("[data-i18n]").forEach((n) => { const v = pick(d, n.dataset.i18n); if (v != null) n.textContent = v; });
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = pick(d, n.dataset.i18nPh) || ""; });
     document.querySelectorAll("[data-list]").forEach((n) => { n.innerHTML = d[n.dataset.list].map((x) => `<li>${esc(x)}</li>`).join(""); });
-    window.renderShowcase(lang);
-    window.renderTravelTools(lang);
+    const fallbackLang = (map) => (map && Object.hasOwn(map, lang) ? lang : "en");
+    window.renderShowcase(fallbackLang(window.G2C.showcase));
+    window.renderTravelTools(fallbackLang(window.G2C.travel));
     renderScenes();
     renderAccount(account.classList.contains("signed-in"));
     $("#lang-select").value = lang;
@@ -408,7 +410,7 @@
     if (bad.length) {
       bad.forEach((n) => form.elements[n].closest(".field-l").classList.add("bad"));
       const text = [bad.some((n) => n !== "consentAbroad") ? d.bad : "", data.consentAbroad ? "" : d.eaAbroadBad];
-      msg.classList.add("err"); msg.textContent = text.filter(Boolean).join(lang === "zh" ? "" : " "); form.elements[bad[0]].focus();
+      msg.classList.add("err"); msg.textContent = text.filter(Boolean).join(lang === "zh" || lang === "ja" ? "" : " "); form.elements[bad[0]].focus();
       return;
     }
     submit.disabled = true; msg.textContent = d.sending;

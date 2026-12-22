@@ -211,6 +211,74 @@ def check_attempt_ids(owner, runtime, sink):
     print('PASS repeated model attempts withheld, equal distinct attempts counted, tool and other scope isolated')
 
 
+def check_erase_scope_boundary(owner, runtime, sink):
+    """#2731: cj_trace.erase_scope blanks all rows of the bound account (keeping empty shells per #3298 A),
+    is idempotent, ignores unbound cursors, leaves other accounts intact, and refuses cj_local_cleanup.
+    Note: build 101 has no server-side clear-history endpoint; this validates the trace helper contract only."""
+    alice = binding(ALICE, 'run-a2')
+    bob = binding(BOB, 'run-a2')
+    model = cj_trace.begin(alice, kind='model', name='es.model', raw=b'{"q":"secret plan"}', attempt_id='es-a1')
+    cj_trace.attach_usage(model, input_tokens=11, output_tokens=7, cached_tokens=3, reasoning_tokens=2)
+    list(cj_trace.observe(model, iter(['{"reply":"hello"}'])))
+    cj_trace.record(alice, 'note', 'es.note', input={'memo': 'stay blank'}, output={'ok': True})
+    cj_trace.record(bob, 'note', 'es.bob', input={'memo': 'keep bob'}, output={'ok': True})
+    sink.drain()
+    with owner() as conn:
+        seeded = conn.execute("SELECT name, count(*) FROM cj_lio_turn_trace WHERE name LIKE 'es.%' "
+                              'GROUP BY name ORDER BY name').fetchall()
+        assert seeded == [('es.bob', 1), ('es.model', 1), ('es.note', 1)], seeded
+        alice_total_before = conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s',
+                                          (ALICE,)).fetchone()[0]
+        alice_unerased_before = conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s '
+                                             'AND erased_at IS NULL', (ALICE,)).fetchone()[0]
+        assert alice_unerased_before >= 2
+        bob_before = conn.execute('SELECT id, input, output, meta, erased_at FROM cj_lio_turn_trace '
+                                  'WHERE scope=%s ORDER BY id', (BOB,)).fetchall()
+        assert any(r[4] is None and r[1] != {} for r in bob_before)
+        with conn.transaction():
+            conn.execute('SET LOCAL ROLE cj_local_cleanup')
+            bound(conn, ALICE)
+            try:
+                with conn.transaction():
+                    cj_trace.erase_scope(conn.cursor())
+            except psycopg.Error as error:
+                assert error.sqlstate == '42501', (error.sqlstate, str(error)[:200])
+            else:
+                raise AssertionError('cj_local_cleanup was allowed to call cj_trace.erase_scope')
+            refused(conn, 'DELETE FROM cj_lio_turn_trace')
+            conn.execute('RESET ROLE')
+    with runtime() as conn, conn.transaction():
+        assert cj_trace.erase_scope(conn.cursor()) == 0                         # unbound cursor blanks nothing
+    with owner() as conn:
+        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND erased_at IS NULL',
+                            (ALICE,)).fetchone()[0] == alice_unerased_before
+    with runtime() as conn, conn.transaction():
+        bound(conn, ALICE)
+        assert cj_trace.erase_scope(conn.cursor()) == alice_unerased_before
+        assert cj_trace.erase_scope(conn.cursor()) == 0                         # idempotent on blank shells
+    with owner() as conn:
+        alice_total_after = conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s',
+                                         (ALICE,)).fetchone()[0]
+        alice_unerased_after = conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s '
+                                            'AND erased_at IS NULL', (ALICE,)).fetchone()[0]
+        alice_nonblank = conn.execute("SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND NOT ("
+                                      "erased_at IS NOT NULL AND input='{}'::jsonb AND output IS NULL "
+                                      "AND meta='{}'::jsonb)", (ALICE,)).fetchone()[0]
+        shell = conn.execute('SELECT status, input_tokens, output_tokens, cached_tokens, reasoning_tokens '
+                             "FROM cj_lio_turn_trace WHERE scope=%s AND name='es.model'", (ALICE,)).fetchone()
+        bob_after = conn.execute('SELECT id, input, output, meta, erased_at FROM cj_lio_turn_trace '
+                                 'WHERE scope=%s ORDER BY id', (BOB,)).fetchall()
+        assert alice_total_after == alice_total_before
+        assert (alice_unerased_after, alice_nonblank) == (0, 0)
+        assert shell == ('ok', 11, 7, 3, 2), shell
+        assert bob_after == bob_before
+        with view.reader(conn) as cursor:
+            visible = view.run(cursor, 'run-a2')
+            assert not any(r['scope'] == ALICE for r in visible)
+            assert any(r['scope'] == BOB and r['name'] == 'es.bob' for r in visible)
+    print('PASS erase_scope boundary: blank shells kept, metadata preserved, idempotent, other account intact, cj_local_cleanup refused')
+
+
 def main(config, conninfo):
     owner = lambda: psycopg.connect(**config, autocommit=True)
     runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True)
@@ -395,6 +463,7 @@ def main(config, conninfo):
     check_erasure_floor(owner, runtime, sink)
     check_turn_usage(owner, runtime, sink)
     check_attempt_ids(owner, runtime, sink)
+    check_erase_scope_boundary(owner, runtime, sink)
     migrations = migrate.load()
     with owner() as conn:
         try:

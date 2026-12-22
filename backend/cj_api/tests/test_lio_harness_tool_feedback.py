@@ -206,3 +206,33 @@ class ToolFeedback(unittest.TestCase):
         entry, = VISITOR['entries']
         self.assertIn(entry['text_en'], content)
         self.assertNotIn(entry['id'], content)
+
+    def test_visitor_fact_empty_and_matched_strip_internal_metadata(self):
+        entry, = VISITOR['entries']
+        matched = dict(
+            version='FACT-result.3',
+            request_ref='op-visitor-secret',
+            catalogue_sha256='a' * 64,
+            evaluated_at='2026-12-10T08:00:00+00:00',
+            query=dict(version='FACT-query.3', topic='payment'),
+            data_origin='maintainer_summary',
+            status='matched',
+            entries=[dict(entry, topic='payment', cities=['shanghai'])],
+        )
+        no_match = dict(matched, status='no_match', entries=[])
+        for response, city, expected_status in ((matched, SHANGHAI, 'matched'), (no_match, None, 'no_match')):
+            with self.subTest(status=expected_status, city=city is not None):
+                content = self.feedback('visitor_fact', city=city, response=response)
+                body = json.loads(content)
+                result = body['results'][0]['result']
+                self.assertEqual((result['data_origin'], result['status']), ('maintainer_summary', expected_status))
+                for marker in ('op-visitor-secret', 'catalogue_sha256', 'request_ref', 'evaluated_at',
+                               'FACT-result', 'FACT-query', entry['id'], '"topic"', '"cities"'):
+                    self.assertNotIn(marker, content)
+                if expected_status == 'no_match':
+                    self.assertEqual(result['entries'], [])
+                    self.assertIn('Do not cite this lookup', body['next_step'])
+                    self.assertIn('Which city are you in?', body['next_step'])
+                else:
+                    self.assertIn(entry['text_en'], content)
+                    self.assertNotIn('next_step', body)

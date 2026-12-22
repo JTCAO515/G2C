@@ -99,6 +99,7 @@
 <key>G2CReminderMutedHeaderEnabled</key><string>$(G2C_REMINDER_MUTED_HEADER_ENABLED)</string>
 <key>G2CReminderModelTextEnabled</key><string>$(G2C_REMINDER_MODEL_TEXT_ENABLED)</string>
 <key>G2CMeLioViewEnabled</key><string>$(G2C_ME_LIO_VIEW_ENABLED)</string>
+<key>G2CMyCardsEnabled</key><string>$(G2C_MY_CARDS_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>
