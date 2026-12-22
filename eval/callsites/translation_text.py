@@ -21,7 +21,7 @@ I18N_CASES = Path(__file__).with_name('translation_text_i18n_cases.v1.json')
 MAX_TOKENS = 2048
 HAN = re.compile(r'[\u4e00-\u9fff]')
 LATIN = re.compile(r'[A-Za-z]')
-LATIN_LETTER = re.compile(r'[A-Za-z\u00c0-\u024f]')
+LATIN_LETTER = re.compile(r'[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f]')
 KANA = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u31f0-\u31ff]')
 CYRILLIC = re.compile(r'[\u0400-\u04ff]')
 HANGUL = re.compile(r'[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]')
@@ -43,7 +43,8 @@ def _in_target_script(target, text):
         # Allow concise preserved Chinese street/station names alongside French/Spanish text.
         return latin_letter > 0 and han * 3 <= latin_letter and kana == 0 and cyrillic == 0 and hangul == 0
     if target == 'ja':
-        return kana > 0 and cyrillic == 0 and hangul == 0
+        # Allow short Latin terms (e.g. T2, Wi-Fi) while rejecting mostly English text with stray kana.
+        return kana > 0 and kana * 2 >= latin_letter and cyrillic == 0 and hangul == 0
     if target == 'ru':
         return cyrillic > 0 and han * 3 <= cyrillic and kana == 0 and hangul == 0
     if target == 'ko':

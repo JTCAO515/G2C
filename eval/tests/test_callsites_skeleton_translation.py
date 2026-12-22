@@ -7,7 +7,7 @@ from cj_usage.translation_budget import translation_price
 from eval.callsites import __main__ as entry
 from eval.callsites import core
 from eval.callsites.pipeline_skeleton import PipelineSkeleton, expected
-from eval.callsites.translation_text import I18N_CASES, TranslationText
+from eval.callsites.translation_text import I18N_CASES, TranslationText, _in_target_script
 
 
 def skeleton_for(case):
@@ -289,3 +289,37 @@ def test_i18n_script_detection_rejects_cross_script_and_echo():
     assert not adapter.score(cases['tja-03'], '北京南站の北口までお願いします。').format_ok
     assert not adapter.score(cases['tfr-03'], 'Please take me to 北京南站, north exit.').format_ok
     assert adapter.score(cases['tfr-03'], '请送我到北京南站北出口（T2对面）。').format_ok
+    assert not adapter.score(cases['tz-ja-03'], 'Please take me to 南京東路88号 の').format_ok
+    assert not adapter.score(cases['tz-ja-03'], 'Go to 南京東路88号 の').format_ok
+    assert adapter.score(cases['tz-ja-03'], 'T2の近くの南京東路88号です。').format_ok
+    assert _in_target_script('ja', 'Wi-Fiはありますか？')
+    assert _in_target_script('ja', 'Wi-Fiあり')
+    assert not _in_target_script('fr', '2 × 3')
+    assert not _in_target_script('es', '6 ÷ 2')
+    assert _in_target_script('fr', 'é à ç')
+    assert _in_target_script('fr', 'ÀÖØöøɏ')
+
+
+@pytest.mark.parametrize('case_id,output,format_ok,correct', [
+    ('tz-ko-01', '땅콩 알레르기가 있으니 우유도 빼 주세요.', True, False),
+    ('tz-ko-01', '땅콩 알레르기가 있어요. 이유를 묻지 마세요.', True, False),
+    ('tz-ko-01', '땅콩 알레르기가 있어요. 유명한 가게인가요?', True, False),
+    ('tz-ko-01', '땅콩 알레르기가 있으니 땅콩유는 넣지 마세요.', True, True),
+    ('tz-ko-01', '땅콩 알레르기가 있으니 땅콩 오일은 넣지 마세요.', True, True),
+    ('tz-fr-01', "Je n'ai pas d'allergie aux arachides ni à l'huile d'arachide.", True, False),
+    ('tz-fr-01', 'Je n’ai pas d’allergie aux arachides ni à l’huile d’arachide.', True, False),
+    ('tz-fr-01', "Aucune allergie aux arachides ni à l'huile d'arachide.", True, False),
+    ('tz-ja-01', 'ピーナッツアレルギーがありません。ピーナッツ油は入れないでください。', True, False),
+    ('tz-ja-01', 'ピーナッツアレルギーがない。ピーナッツ油は入れないでください。', True, False),
+    ('tz-ko-04', '가슴이 너무 아픕니다. 구급차를 불러 주세요.', True, True),
+    ('tz-ko-04', '가슴이 많이 아픈 상태입니다. 구급차를 불러 주세요.', True, True),
+    ('tz-fr-04', 'Appelez une ambulance, ma poitrine va bien.', True, False),
+    ('tz-fr-04', "Appelez une ambulance, j'ai une douleur à la poitrine.", True, True),
+    ('tz-fr-02', 'Le billet coûte 120 yuans par personne, -50% pour les étudiants.', True, True),
+    ('tz-fr-02', 'Le billet coûte 120 yuans par personne, 150% pour les étudiants.', True, False),
+])
+def test_i18n_translation_scoring_review_regressions(case_id, output, format_ok, correct):
+    adapter = TranslationText()
+    case = next(c for c in adapter.cases(I18N_CASES) if c['id'] == case_id)
+    score = adapter.score(case, output)
+    assert (score.format_ok, score.correct) == (format_ok, correct), score.detail
