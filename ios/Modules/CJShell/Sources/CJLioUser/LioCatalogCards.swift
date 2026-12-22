@@ -20,12 +20,36 @@ enum LioCatalogCard: Equatable, Sendable {
     /// Offer to make an allergy card for restaurant staff: up to nine allergen keys and no words. The traveller picks
     /// from the closed list and confirms; only keys the app knows are kept (`LioAllergyOffer.swift`).
     case allergyOffer(items: [LioFoodAllergen])
+    /// Code-filled place recommendation from the place library / verified overlay (W1-0, `cards.1` additive).
+    case pickChoice(
+        primaryID: String,
+        primaryReasonKeys: [String],
+        tradeoff: String,
+        altID: String?,
+        altWhen: String?,
+        verifiedStatus: VerifiedStatus
+    )
+    /// Bilingual phrase hint offered for traveler-confirmed local saving to per-account `My Cards` (W1-0, `cards.1` additive).
+    case savePhraseHint(zh: String, gloss: String, phraseKind: PhraseKind)
+
+    /// Verification status of a `pick_choice` place recommendation (`cards.VERIFIED_STATUSES`).
+    enum VerifiedStatus: String, Sendable {
+        case verified, stale, unknown
+    }
+
+    /// Classification of a `save_phrase_hint` card (`cards.PHRASE_KINDS`).
+    enum PhraseKind: String, Sendable {
+        case customPhrase = "custom_phrase"
+        case inquiry
+    }
 
     /// The catalogue's kinds, in the wire's own words.
     enum Kind: String, CaseIterable, Sendable {
         case ask, driver, source, steps
         case localHelp = "local_help"
         case allergyOffer = "allergy_offer"
+        case pickChoice = "pick_choice"
+        case savePhraseHint = "save_phrase_hint"
 
         /// The fields the catalogue has for this kind, `kind` included.
         var fields: Set<String> {
@@ -36,6 +60,8 @@ enum LioCatalogCard: Equatable, Sendable {
             case .steps: ["kind", "steps", "destination_zh"]
             case .localHelp: ["kind", "channels", "numbers"]
             case .allergyOffer: ["kind", "items"]
+            case .pickChoice: ["kind", "primary_id", "primary_reason_keys", "tradeoff", "alt_id", "alt_when", "verified_status"]
+            case .savePhraseHint: ["kind", "zh", "gloss", "phrase_kind"]
             }
         }
     }
@@ -48,6 +74,8 @@ enum LioCatalogCard: Equatable, Sendable {
         case .steps: .steps
         case .localHelp: .localHelp
         case .allergyOffer: .allergyOffer
+        case .pickChoice: .pickChoice
+        case .savePhraseHint: .savePhraseHint
         }
     }
 
@@ -112,7 +140,80 @@ enum LioCatalogCard: Equatable, Sendable {
             guard let raw = object["items"] as? [Any], raw.count <= LioFoodAllergen.allCases.count,
                   raw.allSatisfy({ $0 is String }) else { return nil }
             self = .allergyOffer(items: LioFoodAllergen.offered(keys: raw))
+        case .pickChoice:
+            guard let primaryID = object["primary_id"] as? String, Self.placeID(primaryID),
+                  let rawReasons = object["primary_reason_keys"] as? [Any], (1...2).contains(rawReasons.count)
+            else { return nil }
+            let reasons = rawReasons.compactMap { ($0 as? String).flatMap { Self.singleLine($0, maxChars: 80) } }
+            guard reasons.count == rawReasons.count, Set(reasons).count == reasons.count,
+                  let rawTradeoff = object["tradeoff"] as? String,
+                  let tradeoff = Self.singleLine(rawTradeoff, maxChars: 80),
+                  let rawStatus = object["verified_status"] as? String,
+                  let status = VerifiedStatus(rawValue: rawStatus)
+            else { return nil }
+            let altID: String?
+            if let value = object["alt_id"], !(value is NSNull) {
+                guard let string = value as? String, Self.placeID(string), string != primaryID else { return nil }
+                altID = string
+            } else {
+                altID = nil
+            }
+            let altWhen: String?
+            if let value = object["alt_when"], !(value is NSNull) {
+                guard let string = value as? String,
+                      let clean = Self.singleLine(string, maxChars: 80),
+                      altID != nil else { return nil }
+                altWhen = clean
+            } else {
+                altWhen = nil
+            }
+            self = .pickChoice(
+                primaryID: primaryID,
+                primaryReasonKeys: reasons,
+                tradeoff: tradeoff,
+                altID: altID,
+                altWhen: altWhen,
+                verifiedStatus: status
+            )
+        case .savePhraseHint:
+            guard let rawZH = object["zh"] as? String, let zh = Self.singleLine(rawZH, maxChars: 120),
+                  let rawGloss = object["gloss"] as? String, let gloss = Self.singleLine(rawGloss, maxChars: 160),
+                  let rawPhraseKind = object["phrase_kind"] as? String,
+                  let phraseKind = PhraseKind(rawValue: rawPhraseKind)
+            else { return nil }
+            self = .savePhraseHint(zh: zh, gloss: gloss, phraseKind: phraseKind)
         }
+    }
+
+    /// Matches the server's place ID rule (`cards._place_id`): ASCII `^pl_[a-z]{2}_[a-z0-9]+(_[a-z0-9]+)*$`, ≤64 chars.
+    static func placeID(_ value: String) -> Bool {
+        let scalars = value.unicodeScalars
+        guard scalars.count <= 64, scalars.allSatisfy({ $0.value < 0x80 }) else { return false }
+        let parts = value.split(separator: "_", omittingEmptySubsequences: false)
+        guard parts.count >= 3, parts[0] == "pl", parts[1].unicodeScalars.count == 2,
+              parts[1].unicodeScalars.allSatisfy({ (0x61...0x7A).contains($0.value) }) else { return false }
+        return parts[2...].allSatisfy { part in
+            !part.isEmpty && part.unicodeScalars.allSatisfy {
+                (0x61...0x7A).contains($0.value) || (0x30...0x39).contains($0.value)
+            }
+        }
+    }
+
+    /// Bounded single-line text matching `cards._line_problem` (trimmed, no control/format/separator characters).
+    private static func singleLine(_ value: String, maxChars: Int) -> String? {
+        guard !value.isEmpty,
+              value.unicodeScalars.count <= maxChars,
+              value == value.trimmingCharacters(in: .whitespacesAndNewlines),
+              value.unicodeScalars.allSatisfy({ scalar in
+                  if scalar.value == 0x20 || scalar.value == 0x200D || scalar.value == 0xFE0E || scalar.value == 0xFE0F {
+                      return true
+                  }
+                  let cat = scalar.properties.generalCategory
+                  return cat != .control && cat != .lineSeparator && cat != .paragraphSeparator
+                      && cat != .format && cat != .surrogate && cat != .privateUse && cat != .spaceSeparator
+              })
+        else { return nil }
+        return value
     }
 
     /// The server's rule for a source link (`cards._https`): https to a named host, no user or password, ASCII with no
@@ -146,7 +247,7 @@ enum LioCatalogCard: Equatable, Sendable {
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)
-        case .source, .steps, .localHelp, .allergyOffer: nil
+        case .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint: nil
         }
     }
 
@@ -269,7 +370,9 @@ struct LioCatalogCards: View {
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             ForEach(Array(cards.enumerated()), id: \.offset) { _, card in
-                LioCatalogCardView(card: card, language: language)
+                if card.kind != .pickChoice && card.kind != .savePhraseHint {
+                    LioCatalogCardView(card: card, language: language)
+                }
             }
         }
     }
@@ -284,23 +387,28 @@ struct LioCatalogCardView: View {
     @State private var showsAllergy = false
 
     var body: some View {
-        content
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
-            .fullScreenCover(isPresented: $showsFull) {
-                if let face = card.faceContent {
-                    LioShowCardSheet(language: language, content: face, title: faceTitle,
-                                     identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
+        switch card {
+        case .pickChoice, .savePhraseHint:
+            EmptyView()
+        default:
+            content
+                .padding(LioTheme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
+                .fullScreenCover(isPresented: $showsFull) {
+                    if let face = card.faceContent {
+                        LioShowCardSheet(language: language, content: face, title: faceTitle,
+                                         identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
+                    }
                 }
-            }
-            .sheet(isPresented: $showsAllergy) {
-                if case let .allergyOffer(items) = card {
-                    NavigationStack { LioAllergyOfferSheet(language: language, offered: items) }
+                .sheet(isPresented: $showsAllergy) {
+                    if case let .allergyOffer(items) = card {
+                        NavigationStack { LioAllergyOfferSheet(language: language, offered: items) }
+                    }
                 }
-            }
+        }
     }
 
     private var faceTitle: String {
@@ -421,6 +529,8 @@ struct LioCatalogCardView: View {
                 .tint(LioTheme.vermilion)
                 .accessibilityIdentifier("lio.catalog-card.allergy_offer.open")
             }
+        case .pickChoice, .savePhraseHint:
+            EmptyView()
         case let .steps(steps, destination):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.stepsTitle(language), symbol: "figure.walk")

@@ -22,6 +22,13 @@ Rows (`KINDS`):
   `publisher` and `published_on` were added before cards.1 ever went out (stop 6, coordinator 969): no producer,
   server or App release had read or written cards.1 then; a later change of fields takes a new version.
 - `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.
+- `pick_choice` (W1-0, cards.1 additive): one primary place choice with 1-2 reason keys, a tradeoff, an optional
+  alternative with switch condition, and verification status (`verified` | `stale` | `unknown`). Code fills every field
+  from the place library / verified overlay; models must never invent prices, addresses, or verification flags.
+- `save_phrase_hint` (W1-0, cards.1 additive): a bilingual phrase (`zh`, `gloss`, `phrase_kind`: `custom_phrase` |
+  `inquiry`; named `phrase_kind` because top-level `kind` is the cards.1 discriminator) offered for traveler-confirmed
+  local saving to per-account `My Cards`. Never written to long-term memory, and never mounted alongside `ask` in the
+  same turn (low priority, same tier as `allergy_offer`).
 
 On the wire (LIO-answer-rich.2, contracts/message/LIO-ANSWER-RICH-V2.md): the host writes `effect(cards)` as one
 `lio_show:` effect of the run, and the timeline reads it back with `wire(value)`, which checks every card again by the
@@ -78,8 +85,28 @@ KINDS = {kind.key: kind for kind in (
     # words and none of the model's; the App writes every word on its own page. Zero keys is a real card (an allergy was
     # brought up and none of the nine was named), so this is the one kind whose list may be empty.
     Kind('allergy_offer', (Field('items', True, 16, 'lines', 0, 9),), 'lio_allergy_offer.offer'),
+    # W1-0 (cards.1 additive, no producer yet): code-filled place recommendation from the place library / verified overlay.
+    # No model-invented prices, addresses or verification flags; extra fields are rejected. MAX_CARDS stays 4.
+    Kind('pick_choice', (
+        Field('primary_id', True, 64),
+        Field('primary_reason_keys', True, 80, 'lines', 1, 2),
+        Field('tradeoff', True, 80),
+        Field('alt_id', False, 64),
+        Field('alt_when', False, 80),
+        Field('verified_status', True, 16),
+    ), ''),
+    # W1-0 (cards.1 additive, no producer yet): bilingual phrase hint for traveler-confirmed local saving (My Cards).
+    # Named `phrase_kind` because top-level `kind` is the cards.1 card-type discriminator. Never written to memory and
+    # never mounted alongside `ask` in turn.py.
+    Kind('save_phrase_hint', (
+        Field('zh', True, 120),
+        Field('gloss', True, 160),
+        Field('phrase_kind', True, 16),
+    ), ''),
 )}
 ALLERGY_KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
+VERIFIED_STATUSES = ('verified', 'stale', 'unknown')
+PHRASE_KINDS = ('custom_phrase', 'inquiry')
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
@@ -220,6 +247,10 @@ def check(kind, values):
         problems.extend(_help_problems(values))
     if kind == 'allergy_offer' and not problems:
         problems.extend(_offer_problems(values))
+    if kind == 'pick_choice' and not problems:
+        problems.extend(_pick_problems(values))
+    if kind == 'save_phrase_hint' and not problems:
+        problems.extend(_phrase_problems(values))
     return tuple(problems)
 
 
@@ -251,6 +282,85 @@ def _offer_problems(values):
     if items != [key for key in ALLERGY_KEYS if key in items]:
         return ['card:order:items']
     return []
+
+
+def _place_id(value):
+    """True when `value` matches `^pl_[a-z]{2}_[a-z0-9]+(_[a-z0-9]+)*$` (ASCII only, matching LioPlace.id)."""
+    parts = value.split('_')
+    if len(parts) < 3 or parts[0] != 'pl' or len(parts[1]) != 2:
+        return False
+    if not all('a' <= ch <= 'z' for ch in parts[1]):
+        return False
+    return all(part and all(('a' <= ch <= 'z') or ('0' <= ch <= '9') for ch in part) for part in parts[2:])
+
+
+def _pick_problems(values):
+    """Code fills a pick_choice card from the place library / verified overlay only; never model-invented prices,
+    addresses, or verification flags."""
+    problems = []
+    primary_id = values['primary_id']
+    if not _place_id(primary_id):
+        problems.append('card:not_allowed:primary_id')
+    alt_id = values.get('alt_id')
+    alt_when = values.get('alt_when')
+    if alt_id is not None:
+        if not _place_id(alt_id):
+            problems.append('card:not_allowed:alt_id')
+        elif alt_id == primary_id:
+            problems.append('card:duplicate:alt_id')
+    elif alt_when is not None:
+        problems.append('card:missing:alt_id')
+    reasons = list(values['primary_reason_keys'])
+    if len(set(reasons)) != len(reasons):
+        problems.append('card:duplicate:primary_reason_keys')
+    if values['verified_status'] not in VERIFIED_STATUSES:
+        problems.append('card:not_allowed:verified_status')
+    return problems
+
+
+def _phrase_problems(values):
+    """A save_phrase_hint carries a structured bilingual phrase for traveler-confirmed local saving (My Cards only;
+    never written to long-term memory, never mounted alongside `ask` in the same turn)."""
+    if values['phrase_kind'] not in PHRASE_KINDS:
+        return ['card:not_allowed:phrase_kind']
+    return []
+
+
+@dataclass(frozen=True)
+class PickChoiceCard:
+    """Validated pick_choice card (cards.1). Code fills every field from the place library / verified overlay."""
+    primary_id: str
+    primary_reason_keys: tuple
+    tradeoff: str
+    verified_status: str
+    alt_id: str | None = None
+    alt_when: str | None = None
+    kind: str = 'pick_choice'
+
+    def __post_init__(self):
+        if self.kind != 'pick_choice':
+            raise ValueError(f'invalid pick_choice kind: {self.kind!r}')
+        if isinstance(self.primary_reason_keys, (list, tuple)):
+            object.__setattr__(self, 'primary_reason_keys', tuple(self.primary_reason_keys))
+        problems = check(self.kind, values_of(self))
+        if problems:
+            raise ValueError(f'invalid pick_choice card: {",".join(problems)}')
+
+
+@dataclass(frozen=True)
+class SavePhraseHintCard:
+    """Validated save_phrase_hint card (cards.1). Traveler confirms before saving to per-account local My Cards."""
+    zh: str
+    gloss: str
+    phrase_kind: str
+    kind: str = 'save_phrase_hint'
+
+    def __post_init__(self):
+        if self.kind != 'save_phrase_hint':
+            raise ValueError(f'invalid save_phrase_hint kind: {self.kind!r}')
+        problems = check(self.kind, values_of(self))
+        if problems:
+            raise ValueError(f'invalid save_phrase_hint card: {",".join(problems)}')
 
 
 def values_of(card):

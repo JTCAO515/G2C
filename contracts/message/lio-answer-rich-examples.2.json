@@ -313,6 +313,48 @@
           ]
         }
       }
+    },
+    {
+      "name": "show only: a pick_choice card (W1-0, code-filled place recommendation)",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "pick_choice",
+              "primary_id": "pl_bj_sample_stay_a",
+              "primary_reason_keys": [
+                "english_front_desk",
+                "near_metro_line_2"
+              ],
+              "tradeoff": "Older bathroom than newer business hotels nearby.",
+              "alt_id": "pl_bj_sample_stay_b",
+              "alt_when": "Choose this if you prefer a quieter courtyard room.",
+              "verified_status": "verified"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show only: a save_phrase_hint card (W1-0, bilingual phrase for local My Cards)",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "save_phrase_hint",
+              "zh": "请不要放香菜，谢谢。",
+              "gloss": "No cilantro, please.",
+              "phrase_kind": "custom_phrase"
+            }
+          ]
+        }
+      }
     }
   ],
   "invalid": [
