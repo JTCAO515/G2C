@@ -128,8 +128,9 @@ def dynamic_text(request, state, route, cards):
                      + '\n'.join(f'[{card.key}] {card.text}' for card in cards))
     if state.updates:
         parts.append('Noted during this chat:\n' + '\n'.join('- ' + line for line in state.updates))
-    if state.writes:
-        parts.append('Status lines:\n' + '\n'.join(_status_line(write) for write in state.writes))
+    writes = getattr(state, 'writes', ())
+    if writes:
+        parts.append('Status lines:\n' + '\n'.join(_status_line(write) for write in writes))
     return '\n\n'.join(parts)
 
 
@@ -209,7 +210,7 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     if answered:
         lines.append(f'Earlier messages in this chat already have answers above ({answered}); '
                      'do not answer them again unless the traveler asks.')
-    if state.writes:
+    if getattr(state, 'writes', ()):
         lines.append('Write status: only say something was saved, changed or deleted when Status lines above marks it done.')
     if state.memory:
         lines.append(MEMORY_LINES[state.memory])
