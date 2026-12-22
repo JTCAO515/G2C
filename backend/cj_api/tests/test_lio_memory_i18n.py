@@ -771,139 +771,174 @@ class PlanningConsultI18nTest(unittest.TestCase):
         ),
     }
 
-    def test_switch_off_and_partial_allowlist_fail_closed(self):
-        with patch.dict(os.environ, {}, clear=True):
-            for loc, items in self.POSITIVES.items():
-                for text in items:
-                    self.assertFalse(plain_fact_question(text), (loc, text))
-            for es_booking in (
-                '¿Puedo ir al museo a las 10 y reservar el restaurante?',
-                '¿Puedo hacer la reserva del hotel para mañana?',
-                '¿Hay que reservar mesa para cenar?',
-            ):
-                self.assertFalse(plain_fact_question(es_booking), es_booking)
+    EXTRA_POSITIVES = (
+        '¿Se necesita reserva para el museo?',
+        'Quelle est l’adresse du musée ?',
+        'Quelle ligne de métro dessert le musée ?',
+        'Combien de jours sans visa ?',
+        '¿Cuál es la dirección del museo?',
+        '¿Cuántos días sin visa?',
+        'Какая линия метро идёт до музея?',
+        'Сколько дней без визы?',
+        '故宮の住所はどこですか？',
+        '地下鉄は何号線ですか？',
+        'ビザなしで何日間滞在できますか？',
+        '박물관 주소가 어디인가요?',
+        '지하철 몇 호선인가요?',
+        '무비자로 며칠 체류할 수 있나요?',
+        'Est-ce que le musée accepte les cartes ?',
+        '¿Puedo pagar con tarjeta ?',
+        'Combien coûte le billet du musée ? À quelle heure ouvre le musée ?',
+    )
+    I18N_BYPASSES = (
+        'Peut-on réserver une table à 19h au restaurant ?',
+        'Est-ce que le musée est ouvert pour notre visite du 2e jour ?',
+        "Est-ce que le bus va au zoo plutôt qu'au musée ?",
+        'Faut-il une réservation pour aller au parc demain matin ?',
+        'Peut-on prendre le bus pour aller au restaurant ?',
+        'Est-ce que je peux réserver un hôtel avec ma carte ?',
+        'À quelle heure ouvre le musée et on y va à 9h ?',
+        'Est-ce que le musée est ouvert le jour deux ?',
+        '¿Puedo ir al museo a las 10 y reservar el restaurante?',
+        '¿Puedo hacer la reserva del hotel para mañana?',
+        '¿A qué hora abre el museo si voy el 2º día?',
+        '¿A qué hora abre el museo el día dos?',
+        '¿Puedo tomar el autobús y visitar el zoológico?',
+        '¿Hay que reservar mesa para cenar?',
+        'Можно поехать в зоопарк на метро?',
+        'Можно взять такси до ресторана в 19:00?',
+        'Лучше поехать на метро или на такси?',
+        '地下鉄で行った方が早いですか？',
+        '動物園にバスで行けますか？',
+        'レストランを19時に予約できますか？',
+        '박물관에 지하철로 갈까요?',
+        '저녁 7시에 식당 예약할 수 있나요?',
+        '택시를 타는 게 빠를까요?',
+    )
+    R2_BYPASSES = (
+        # ja (5)
+        '予約を取ることができますか？',
+        '予約をお願いできますか？',
+        'レストランの予約をお願いしますか？',
+        'タクシーで行くべきですか？',
+        '美術館までバスで行きますか？',
+        # ko (4)
+        '식당 예약 좀 해줄 수 있나요?',
+        '식당 예약 해줄 수 있나요?',
+        '예약 부탁해도 될까요?',
+        '식당 예약 도와주실 수 있나요?',
+        # fr (6 + 1 ASCII)
+        'Est-ce que le musée accepte les cartes et réservez une table ?',
+        'Est-ce que le musée accepte les cartes et réserve un hôtel ?',
+        'Est-ce que le musée est ouvert le huitième jour ?',
+        'Est-ce que le métro vaut mieux que le bus ?',
+        'Est-ce que le bus va au zoo ou au musée ?',
+        'Faut-il aller en métro ou en bus ?',
+        'Est-ce que le musee accepte les cartes et reservez une table?',
+        # es (5 + 1 ASCII)
+        '¿Cuánto cuesta la entrada y reservamos para las 19:00?',
+        '¿Cuánto cuesta la entrada y reserve una mesa?',
+        '¿Puedo pagar con tarjeta en el hotel y tomar un taxi?',
+        '¿A qué hora abre el museo el 3.er día?',
+        '¿A qué hora abre el museo el día once?',
+        'Cuanto cuesta la entrada y reservamos una mesa?',
+        # ru (3)
+        'Сколько стоит вход и возьмём такси?',
+        'Можно доехать до зоопарка на автобусе?',
+        'Во сколько открывается музей в восьмой день?',
+    )
+    R3_BYPASSES = (
+        # (a) ordinal / cardinal days & relative weekdays (14)
+        '¿A qué hora abre el museo el vigésimo día?',
+        '¿A qué hora abre el museo el trigésimo día?',
+        '¿A qué hora abre el museo el vigesimoprimer día?',
+        '¿A qué hora abre el museo el cuadragésimo día?',
+        '¿A qué hora abre el museo el enésimo día?',
+        '¿A qué hora abre el museo el día cuarenta?',
+        '¿A qué hora abre el museo el día cincuenta?',
+        '¿A qué hora abre el museo el día sesenta?',
+        '¿A qué hora abre el museo el día mil?',
+        '¿A qué hora abre el museo el primer lunes?',
+        '¿A qué hora abre el museo el próximo lunes?',
+        '¿A qué hora abre el museo el lunes próximo?',
+        '¿A qué hora abre el museo el otro lunes?',
+        'Сколько стоит билет в следующий понедельник?',
+        # (b) drop / replace / comparative selection (13)
+        '公園をなくして博物館の入場料はいくらですか？',
+        '博物館をやめて公園は無料ですか？',
+        '博物館じゃなくて動物園は無料ですか？',
+        '博物館ではなくて動物園の入場料はいくらですか？',
+        '博物館ではなく動物園は無料ですか？',
+        '博物館より動物園は無料ですか？',
+        'ホテルの部屋より旅館は無料ですか？',
+        '박물관 빼고 동물원은 무료인가요?',
+        '호텔 빼고 게스트하우스는 무료인가요?',
+        '박물관 안 가고 입장료는 얼마인가요?',
+        '박물관 말고 동물원은 무료인가요?',
+        '박물관 말고 식당은 무료인가요?',
+        '박물관보다 동물원은 무료인가요?',
+        # (c) action / schedule smuggling in *_PLACE slots (7)
+        '¿Es gratis pedir un taxi?',
+        '¿Aceptan tarjeta para pedir un taxi?',
+        '¿Aceptan efectivo para alquilar un coche?',
+        '¿A qué hora abre el museo después del desayuno?',
+        'Est-ce que appeler un taxi est gratuit ?',
+        'Faut-il une réservation pour louer une voiture ?',
+        'Нужна ли бронь для вызова такси?',
+    )
+    R3_MIXED_RESERVATION_GUARD = (
+        'Reservez un hotel svp?',
+        'Reserve une table svp?',
+        'Reservons un hotel?',
+        'La réservation est-elle gratuite ou payante ?',
+        'Can I pay by card and reservez une table?',
+        'Can I pay et réservez une table ?',
+        'Can I pay y reservamos un hotel?',
+        'Can I pay et re\u200b\u0301servez une table ?',
+        'Faut-il une re\u200b\u0301servation ?',
+    )
 
-        partial = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
-        with patch.dict(os.environ, partial, clear=True):
-            for loc, items in self.POSITIVES.items():
-                expected = loc in ('ja', 'ko')
-                for text in items:
-                    self.assertIs(plain_fact_question(text), expected, (loc, text))
-
-    def test_all_seven_enabled_allows_only_pure_fact_questions(self):
-        with patch.dict(os.environ, ALL_I18N_ENV, clear=True):
-            for loc, items in self.POSITIVES.items():
-                for text in items:
-                    with self.subTest(kind='pos', loc=loc, text=text):
-                        self.assertTrue(plain_fact_question(text))
-            for loc, items in self.NEGATIVES.items():
-                for text in items:
-                    with self.subTest(kind='neg', loc=loc, text=text):
+    def test_all_five_extra_locales_fail_closed_in_all_switch_states(self):
+        # Per I18N-7LANG-ARCH §2.5, fr/ja/ru/es/ko pure-fact classification is deferred to #2688 (ports.classify).
+        all_non_zh_en = (
+            *(text for items in self.POSITIVES.values() for text in items),
+            *self.EXTRA_POSITIVES,
+            *(text for items in self.NEGATIVES.values() for text in items),
+            *self.I18N_BYPASSES,
+            *self.R2_BYPASSES,
+            *self.R3_BYPASSES,
+            *self.R3_MIXED_RESERVATION_GUARD,
+        )
+        envs = (
+            ('off', {}),
+            ('partial', {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}),
+            ('on', ALL_I18N_ENV),
+        )
+        zh_en_positives = (
+            '故宫需要提前预约吗？',
+            'What time does the museum open?',
+            'Can I visit without a reservation before closing?',
+            'Can I pay by card on the bus?',
+        )
+        zh_en_negatives = (
+            '能不能把熊猫基地放在早上？',
+            '明天几点去故宫？',
+            'Can we move the pandas to the morning?',
+            'Is the museum open, or can I switch to the subway?',
+            'Can I take the bus and visit the zoo?',
+            'Is the metro safe at night? Should we skip the zoo?',
+        )
+        for label, env in envs:
+            with patch.dict(os.environ, env, clear=True):
+                for text in all_non_zh_en:
+                    with self.subTest(env=label, kind='non_zh_en', text=text):
                         self.assertFalse(plain_fact_question(text))
-
-            # Ensure all §4.3 adversarial bypasses (booking, action, comparison, conjunction, ordinal/word day) stay blocked.
-            i18n_bypasses = (
-                'Peut-on réserver une table à 19h au restaurant ?',
-                'Est-ce que le musée est ouvert pour notre visite du 2e jour ?',
-                "Est-ce que le bus va au zoo plutôt qu'au musée ?",
-                'Faut-il une réservation pour aller au parc demain matin ?',
-                'Peut-on prendre le bus pour aller au restaurant ?',
-                'Est-ce que je peux réserver un hôtel avec ma carte ?',
-                'À quelle heure ouvre le musée et on y va à 9h ?',
-                'Est-ce que le musée est ouvert le jour deux ?',
-                '¿Puedo ir al museo a las 10 y reservar el restaurante?',
-                '¿Puedo hacer la reserva del hotel para mañana?',
-                '¿A qué hora abre el museo si voy el 2º día?',
-                '¿A qué hora abre el museo el día dos?',
-                '¿Puedo tomar el autobús y visitar el zoológico?',
-                '¿Hay que reservar mesa para cenar?',
-                'Можно поехать в зоопарк на метро?',
-                'Можно взять такси до ресторана в 19:00?',
-                'Лучше поехать на метро или на такси?',
-                '地下鉄で行った方が早いですか？',
-                '動物園にバスで行けますか？',
-                'レストランを19時に予約できますか？',
-                '박물관에 지하철로 갈까요?',
-                '저녁 7시에 식당 예약할 수 있나요?',
-                '택시를 타는 게 빠를까요?',
-            )
-            for text in i18n_bypasses:
-                with self.subTest(kind='i18n_bypass', text=text):
-                    self.assertFalse(plain_fact_question(text))
-
-            # Ensure all R2 §4.2 (23 standard + 2 ASCII variants) pure-fact guard bypasses stay blocked.
-            r2_bypasses = (
-                # ja (5)
-                '予約を取ることができますか？',
-                '予約をお願いできますか？',
-                'レストランの予約をお願いしますか？',
-                'タクシーで行くべきですか？',
-                '美術館までバスで行きますか？',
-                # ko (4)
-                '식당 예약 좀 해줄 수 있나요?',
-                '식당 예약 해줄 수 있나요?',
-                '예약 부탁해도 될까요?',
-                '식당 예약 도와주실 수 있나요?',
-                # fr (6 + 1 ASCII)
-                'Est-ce que le musée accepte les cartes et réservez une table ?',
-                'Est-ce que le musée accepte les cartes et réserve un hôtel ?',
-                'Est-ce que le musée est ouvert le huitième jour ?',
-                'Est-ce que le métro vaut mieux que le bus ?',
-                'Est-ce que le bus va au zoo ou au musée ?',
-                'Faut-il aller en métro ou en bus ?',
-                'Est-ce que le musee accepte les cartes et reservez une table?',
-                # es (5 + 1 ASCII)
-                '¿Cuánto cuesta la entrada y reservamos para las 19:00?',
-                '¿Cuánto cuesta la entrada y reserve una mesa?',
-                '¿Puedo pagar con tarjeta en el hotel y tomar un taxi?',
-                '¿A qué hora abre el museo el 3.er día?',
-                '¿A qué hora abre el museo el día once?',
-                'Cuanto cuesta la entrada y reservamos una mesa?',
-                # ru (3)
-                'Сколько стоит вход и возьмём такси?',
-                'Можно доехать до зоопарка на автобусе?',
-                'Во сколько открывается музей в восьмой день?',
-            )
-            for text in r2_bypasses:
-                with self.subTest(kind='r2_bypass', text=text):
-                    self.assertFalse(plain_fact_question(text))
-
-            # Additional strict pure-fact whitelist positives (hours, price, address, ticket buying, metro line, visa-free days, card).
-            extra_positives = (
-                '¿Se necesita reserva para el museo?',
-                'Quelle est l’adresse du musée ?',
-                'Quelle ligne de métro dessert le musée ?',
-                'Combien de jours sans visa ?',
-                '¿Cuál es la dirección del museo?',
-                '¿Cuántos días sin visa?',
-                'Какая линия метро идёт до музея?',
-                'Сколько дней без визы?',
-                '故宮の住所はどこですか？',
-                '地下鉄は何号線ですか？',
-                'ビザなしで何日間滞在できますか？',
-                '박물관 주소가 어디인가요?',
-                '지하철 몇 호선인가요?',
-                '무비자로 며칠 체류할 수 있나요?',
-                'Est-ce que le musée accepte les cartes ?',
-                '¿Puedo pagar con tarjeta ?',
-                'Combien coûte le billet du musée ? À quelle heure ouvre le musée ?',
-            )
-            for text in extra_positives:
-                with self.subTest(kind='extra_pos', text=text):
-                    self.assertTrue(plain_fact_question(text))
-
-            # Ensure zh/en #2807 negatives stay blocked even with all 7 locales enabled.
-            zh_en_negatives = (
-                '能不能把熊猫基地放在早上？',
-                '明天几点去故宫？',
-                'Can we move the pandas to the morning?',
-                'Is the museum open, or can I switch to the subway?',
-                'Can I take the bus and visit the zoo?',
-                'Is the metro safe at night? Should we skip the zoo?',
-            )
-            for text in zh_en_negatives:
-                with self.subTest(kind='zh_en_neg', text=text):
-                    self.assertFalse(plain_fact_question(text))
+                for text in zh_en_positives:
+                    with self.subTest(env=label, kind='zh_en_pos', text=text):
+                        self.assertTrue(plain_fact_question(text))
+                for text in zh_en_negatives:
+                    with self.subTest(env=label, kind='zh_en_neg', text=text):
+                        self.assertFalse(plain_fact_question(text))
 
 
 class LinearTimePerformanceTest(unittest.TestCase):

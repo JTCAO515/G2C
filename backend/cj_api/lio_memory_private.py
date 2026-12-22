@@ -238,12 +238,32 @@ def _merge_spans(spans):
     return tuple(merged), tuple(start for start, _ in merged)
 
 
+def _has_hit(pattern, text, get_places):
+    first = pattern.search(text)
+    if first is None:
+        return False
+    places, starts = get_places()
+    if not places:
+        return True
+    index = bisect.bisect_right(starts, first.start()) - 1
+    if index < 0 or places[index][1] < first.end():
+        return True
+    return _matched_outside_places(pattern, text, places, starts)
+
+
 def _hits(language, text, views=None):
     """Categories whose words appear in `text` outside every place name of that language."""
     if language in _COMPILED:
-        places, starts = _place_spans(_PLACES[language], text)
+        cached = None
+
+        def get_places():
+            nonlocal cached
+            if cached is None:
+                cached = _place_spans(_PLACES[language], text)
+            return cached
+
         return {category for category, pattern in _COMPILED[language].items()
-                if _matched_outside_places(pattern, text, places, starts)}
+                if _has_hit(pattern, text, get_places)}
     categories = _SENSITIVE_LEXICON.get(language)
     if categories is None:
         return set()
@@ -251,18 +271,36 @@ def _hits(language, text, views=None):
     if not _locale_script_present(language, raw_view):
         return set()
     place_pattern = _SENSITIVE_PLACES.get(language)
-    raw_places, raw_starts = _place_spans(place_pattern, raw_view)
-    folded_places, folded_starts = _place_spans(place_pattern, folded_view)
-    if language in ('fr', 'es'):
-        en_raw, _ = _place_spans(_EN_PLACES, raw_view)
-        en_fold, _ = _place_spans(_EN_PLACES, folded_view)
-        raw_places, raw_starts = _merge_spans(raw_places + en_raw)
-        folded_places, folded_starts = _merge_spans(folded_places + en_fold)
+    raw_cached = None
+    folded_cached = None
+
+    def get_raw_places():
+        nonlocal raw_cached
+        if raw_cached is None:
+            places, starts = _place_spans(place_pattern, raw_view)
+            if language in ('fr', 'es'):
+                en_raw, _ = _place_spans(_EN_PLACES, raw_view)
+                places, starts = _merge_spans(places + en_raw)
+            raw_cached = (places, starts)
+        return raw_cached
+
+    def get_folded_places():
+        nonlocal folded_cached
+        if folded_view is raw_view:
+            return get_raw_places()
+        if folded_cached is None:
+            places, starts = _place_spans(place_pattern, folded_view)
+            if language in ('fr', 'es'):
+                en_fold, _ = _place_spans(_EN_PLACES, folded_view)
+                places, starts = _merge_spans(places + en_fold)
+            folded_cached = (places, starts)
+        return folded_cached
+
     found = set()
     for category, (raw_pat, folded_pat) in categories.items():
-        if raw_pat is not None and _matched_outside_places(raw_pat, raw_view, raw_places, raw_starts):
+        if raw_pat is not None and _has_hit(raw_pat, raw_view, get_raw_places):
             found.add(category)
-        elif folded_pat is not None and _matched_outside_places(folded_pat, folded_view, folded_places, folded_starts):
+        elif folded_pat is not None and _has_hit(folded_pat, folded_view, get_folded_places):
             found.add(category)
     return found
 
