@@ -161,7 +161,7 @@ enum LioTripLocaleCopy {
         let locale: Locale = switch language {
         case .chinese: Locale(identifier: "zh_CN")
         case .english: Locale(identifier: "en_GB")
-        default: language.locale
+        case .french, .japanese, .russian, .spanish, .korean: language.locale
         }
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale
@@ -174,7 +174,7 @@ enum LioTripLocaleCopy {
         let locale: Locale = switch language {
         case .chinese: Locale(identifier: "zh_CN")
         case .english: Locale(identifier: "en_GB")
-        default: language.locale
+        case .french, .japanese, .russian, .spanish, .korean: language.locale
         }
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale

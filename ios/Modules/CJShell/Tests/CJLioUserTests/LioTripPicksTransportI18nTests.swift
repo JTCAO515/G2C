@@ -227,7 +227,7 @@ struct LioTripPicksTransportI18nTests {
         )
         #expect(hub.driverRequestZH == "请送我到这个机场")
         for language in allLanguages where language != .chinese {
-            #expect(hub.secondaryName(in: language) == "北京首都国际机场")
+            #expect(hub.secondaryName(language) == "北京首都国际机场")
             #expect(hub.toCity(language) == ["Airport Express"])
             #expect(hub.tips(language) == ["Keep your passport ready"])
             #expect(hub.terminalNote(hub.terminals![0], language) == "International flights")
@@ -349,10 +349,12 @@ struct LioTripPicksTransportI18nTests {
         let weatherTrigger = try #require(LioReminderTrigger(record: weatherRecord))
         let warning = try #require(weatherTrigger.weather)
 
+        let day = try #require(LioTripDay("2026-12-14"))
+        let now = try #require(LioAttractionBookingRule.day("2026-12-10"))
         let trainRecord = try #require(LioTravelNumberReminders.trainCheck(
             number: "G79",
-            day: try #require(LioTripDay("2026-12-14")),
-            now: try #require(LioAttractionBookingRule.day("2026-12-10"))
+            day: day,
+            now: now
         ))
 
         for language in allLanguages {

@@ -418,7 +418,13 @@ struct LioAttractionBookingDetail: View {
                 displayedComponents: .date
             )
                 .environment(\.calendar, LioAttractionBookingRule.calendar)
-                .environment(\.locale, language.locale)
+                .environment(\.locale, {
+                    switch language {
+                    case .chinese: Locale(identifier: "zh_CN")
+                    case .english: Locale(identifier: "en_GB")
+                    case .french, .japanese, .russian, .spanish, .korean: language.locale
+                    }
+                }())
                 .frame(minHeight: 44)
             if rule.closedOn(visit) {
                 Label(LioTripLocaleCopy.pick(
