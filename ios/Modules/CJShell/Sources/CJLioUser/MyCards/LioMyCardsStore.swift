@@ -1,4 +1,5 @@
 import CryptoKit
+import Darwin
 import Foundation
 import Observation
 import SwiftUI
@@ -361,6 +362,7 @@ enum LioMyCardsError: Error, Equatable, Sendable {
     case confirmationRequired
     case emptyPhrase
     case limitReached
+    case invalidStoragePath
 }
 
 /// Purely on-device per-account store for My Cards. Never uploads to a server or writes to chat memory.
@@ -415,12 +417,39 @@ enum LioMyCardsError: Error, Equatable, Sendable {
     /// never silently overwrite unreadable saved cards.
     func load(requiresReadableArchive: Bool = false) throws -> LioMyCardsArchive {
         guard isCurrent() else { throw CancellationError() }
-        let data: Data
-        do {
-            data = try Data(contentsOf: file)
-        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+        try Self.validateDirectoryURL(directory)
+        let parent = directory.deletingLastPathComponent()
+        guard try Self.validateExistingEntry(at: parent, expectedType: S_IFDIR),
+              try Self.validateExistingEntry(at: directory, expectedType: S_IFDIR),
+              try Self.validateExistingEntry(at: file, expectedType: S_IFREG) else {
             return LioMyCardsArchive()
         }
+        let dirFD = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        if dirFD < 0 {
+            if errno == ENOENT { return LioMyCardsArchive() }
+            throw LioMyCardsError.invalidStoragePath
+        }
+        defer { close(dirFD) }
+        var dirStat = stat()
+        guard fstat(dirFD, &dirStat) == 0,
+              (dirStat.st_mode & S_IFMT) == S_IFDIR,
+              dirStat.st_uid == getuid() else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        let fileFD = openat(dirFD, Self.fileName, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        if fileFD < 0 {
+            if errno == ENOENT { return LioMyCardsArchive() }
+            throw LioMyCardsError.invalidStoragePath
+        }
+        defer { close(fileFD) }
+        var fileStat = stat()
+        guard fstat(fileFD, &fileStat) == 0,
+              (fileStat.st_mode & S_IFMT) == S_IFREG,
+              fileStat.st_uid == getuid(),
+              fileStat.st_nlink == 1 else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        let data = try Self.readAll(from: fileFD)
         guard let archive = try? Self.decoder.decode(LioMyCardsArchive.self, from: data),
               archive.version == LioMyCardsArchive.currentVersion else {
             if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
@@ -448,27 +477,37 @@ enum LioMyCardsError: Error, Equatable, Sendable {
             try clear()
             return
         }
+        try Self.validateDirectoryURL(directory)
         let parent = directory.deletingLastPathComponent()
-        let parentName = parent.lastPathComponent
-        let isAccountSlot = parentName == Self.guestDirectoryName
-            || (parentName.hasPrefix("acct-") && parentName.count == 69
-                && parentName.dropFirst(5).allSatisfy(\.isHexDigit))
-        if isAccountSlot, !FileManager.default.fileExists(atPath: parent.path) {
-            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
+        let parentExists = try Self.validateExistingEntry(at: parent, expectedType: S_IFDIR)
+        if Self.isAccountSlotDirectory(parent) {
+            if !parentExists {
+                try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
+                                                        attributes: [.posixPermissions: 0o700])
+            }
+            try Self.hardenPrivateDirectory(parent)
+        }
+        let directoryExists = try Self.validateExistingEntry(at: directory, expectedType: S_IFDIR)
+        if !directoryExists {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                     attributes: [.posixPermissions: 0o700])
         }
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o700])
-        var storedDirectory = directory
-        var attributes = URLResourceValues()
-        attributes.isExcludedFromBackup = true
-        try storedDirectory.setResourceValues(attributes)
+        let dirFD = try Self.openAndHardenPrivateDirectory(directory)
+        defer { close(dirFD) }
+
+        var existingFile = stat()
+        if fstatat(dirFD, Self.fileName, &existingFile, AT_SYMLINK_NOFOLLOW) == 0 {
+            guard (existingFile.st_mode & S_IFMT) == S_IFREG,
+                  existingFile.st_uid == getuid(),
+                  existingFile.st_nlink == 1 else {
+                throw LioMyCardsError.invalidStoragePath
+            }
+        } else if errno != ENOENT {
+            throw LioMyCardsError.invalidStoragePath
+        }
+
         let data = try Self.encoder.encode(sanitized)
-        #if os(iOS)
-        try data.write(to: file, options: [.atomic, .completeFileProtection])
-        #else
-        try data.write(to: file, options: .atomic)
-        #endif
+        try Self.writeAtomically(data, toDirectoryFD: dirFD, directory: directory, fileName: Self.fileName)
     }
 
     @discardableResult
@@ -516,10 +555,189 @@ enum LioMyCardsError: Error, Equatable, Sendable {
 
     func clear() throws {
         guard isCurrent() else { throw CancellationError() }
-        do {
-            try FileManager.default.removeItem(at: file)
-        } catch let error as CocoaError where error.code == .fileNoSuchFile {
+        try Self.validateDirectoryURL(directory)
+        let parent = directory.deletingLastPathComponent()
+        guard try Self.validateExistingEntry(at: parent, expectedType: S_IFDIR),
+              try Self.validateExistingEntry(at: directory, expectedType: S_IFDIR) else {
             return
+        }
+        let dirFD = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        if dirFD < 0 {
+            if errno == ENOENT { return }
+            throw LioMyCardsError.invalidStoragePath
+        }
+        defer { close(dirFD) }
+        var dirStat = stat()
+        guard fstat(dirFD, &dirStat) == 0,
+              (dirStat.st_mode & S_IFMT) == S_IFDIR,
+              dirStat.st_uid == getuid() else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        var fileStat = stat()
+        if fstatat(dirFD, Self.fileName, &fileStat, AT_SYMLINK_NOFOLLOW) == 0 {
+            guard (fileStat.st_mode & S_IFMT) == S_IFREG,
+                  fileStat.st_uid == getuid(),
+                  fileStat.st_nlink == 1 else {
+                throw LioMyCardsError.invalidStoragePath
+            }
+            if unlinkat(dirFD, Self.fileName, 0) != 0 {
+                if errno == ENOENT { return }
+                throw CocoaError(.fileWriteUnknown)
+            }
+            _ = fsync(dirFD)
+        } else if errno != ENOENT {
+            throw LioMyCardsError.invalidStoragePath
+        }
+    }
+
+    private static func isAccountSlotDirectory(_ url: URL) -> Bool {
+        let name = url.lastPathComponent
+        return name == guestDirectoryName
+            || (name.hasPrefix("acct-") && name.count == 69
+                && name.dropFirst(5).allSatisfy(\.isHexDigit))
+    }
+
+    private static func validateDirectoryURL(_ url: URL) throws {
+        guard url.isFileURL else { throw LioMyCardsError.invalidStoragePath }
+        let path = url.path
+        guard path.hasPrefix("/"), !path.contains("\0") else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        let components = url.pathComponents
+        guard !components.contains("."), !components.contains("..") else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        let segments = path.split(separator: "/")
+        guard !segments.isEmpty, !segments.contains(where: { $0 == "." || $0 == ".." }) else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        let name = url.lastPathComponent
+        guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\0") else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+    }
+
+    private static func validateExistingEntry(at url: URL, expectedType: mode_t) throws -> Bool {
+        var entry = stat()
+        if lstat(url.path, &entry) == 0 {
+            guard (entry.st_mode & S_IFMT) == expectedType, entry.st_uid == getuid() else {
+                throw LioMyCardsError.invalidStoragePath
+            }
+            if expectedType == S_IFREG, entry.st_nlink != 1 {
+                throw LioMyCardsError.invalidStoragePath
+            }
+            return true
+        }
+        guard errno == ENOENT else {
+            throw LioMyCardsError.invalidStoragePath
+        }
+        return false
+    }
+
+    private static func hardenPrivateDirectory(_ url: URL) throws {
+        let fd = try openAndHardenPrivateDirectory(url)
+        close(fd)
+    }
+
+    private static func openAndHardenPrivateDirectory(_ url: URL) throws -> Int32 {
+        let dirFD = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard dirFD >= 0 else { throw LioMyCardsError.invalidStoragePath }
+        do {
+            var entry = stat()
+            guard fstat(dirFD, &entry) == 0,
+                  (entry.st_mode & S_IFMT) == S_IFDIR,
+                  entry.st_uid == getuid() else {
+                throw LioMyCardsError.invalidStoragePath
+            }
+            if (entry.st_mode & 0o777) != 0o700 {
+                guard fchmod(dirFD, 0o700) == 0 else {
+                    throw CocoaError(.fileWriteNoPermission)
+                }
+            }
+            try excludeFromBackup(url)
+            return dirFD
+        } catch {
+            close(dirFD)
+            throw error
+        }
+    }
+
+    private static func excludeFromBackup(_ url: URL) throws {
+        var stored = url
+        var attributes = URLResourceValues()
+        attributes.isExcludedFromBackup = true
+        try stored.setResourceValues(attributes)
+    }
+
+    private static func writeAtomically(_ data: Data, toDirectoryFD dirFD: Int32, directory: URL,
+                                        fileName: String) throws {
+        let tempName = ".\(fileName).tmp.\(UUID().uuidString)"
+        let tempURL = directory.appendingPathComponent(tempName)
+        let tempFD = openat(dirFD, tempName, O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW | O_CLOEXEC, 0o600)
+        guard tempFD >= 0 else { throw CocoaError(.fileWriteUnknown) }
+        var tempOpen = true
+        var tempMoved = false
+        defer {
+            if tempOpen { close(tempFD) }
+            if !tempMoved { _ = unlinkat(dirFD, tempName, 0) }
+        }
+        guard fchmod(tempFD, 0o600) == 0 else { throw CocoaError(.fileWriteNoPermission) }
+        try writeAll(data, to: tempFD)
+        try excludeFromBackup(tempURL)
+        #if os(iOS)
+        try FileManager.default.setAttributes(
+            [.protectionKey: FileProtectionType.complete, .posixPermissions: 0o600],
+            ofItemAtPath: tempURL.path
+        )
+        #endif
+        guard fchmod(tempFD, 0o600) == 0, fsync(tempFD) == 0 else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        guard close(tempFD) == 0 else {
+            tempOpen = false
+            throw CocoaError(.fileWriteUnknown)
+        }
+        tempOpen = false
+        guard renameat(dirFD, tempName, dirFD, fileName) == 0 else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        tempMoved = true
+        _ = fsync(dirFD)
+    }
+
+    private static func writeAll(_ data: Data, to fd: Int32) throws {
+        try data.withUnsafeBytes { rawBuffer in
+            guard let base = rawBuffer.baseAddress else { return }
+            var offset = 0
+            while offset < rawBuffer.count {
+                let written = write(fd, base.advanced(by: offset), rawBuffer.count - offset)
+                if written > 0 {
+                    offset += written
+                } else if written == -1 && errno == EINTR {
+                    continue
+                } else {
+                    throw CocoaError(.fileWriteUnknown)
+                }
+            }
+        }
+    }
+
+    private static func readAll(from fd: Int32) throws -> Data {
+        var data = Data()
+        var buffer = [UInt8](repeating: 0, count: 65_536)
+        while true {
+            let bytesRead = buffer.withUnsafeMutableBytes { rawBuffer in
+                read(fd, rawBuffer.baseAddress!, rawBuffer.count)
+            }
+            if bytesRead > 0 {
+                data.append(buffer, count: bytesRead)
+            } else if bytesRead == 0 {
+                return data
+            } else if errno == EINTR {
+                continue
+            } else {
+                throw CocoaError(.fileReadUnknown)
+            }
         }
     }
 }

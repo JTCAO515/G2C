@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -377,9 +378,195 @@ import Testing
         let slotAttrs = try FileManager.default.attributesOfItem(atPath: slotDirectory.path)
         let slotMode = (slotAttrs[.posixPermissions] as? NSNumber)?.intValue
         #expect(slotMode == 0o700)
+        #expect(try slotDirectory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
 
         let values = try directory.resourceValues(forKeys: [.isExcludedFromBackupKey])
         #expect(values.isExcludedFromBackup == true)
+
+        let file = directory.appendingPathComponent(LioMyCardsStore.fileName)
+        let fileAttrs = try FileManager.default.attributesOfItem(atPath: file.path)
+        let fileMode = (fileAttrs[.posixPermissions] as? NSNumber)?.intValue
+        #expect(fileMode == 0o600)
+        #expect(try file.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
+        #if os(iOS)
+        #expect(fileAttrs[.protectionKey] as? FileProtectionType == .complete)
+        #endif
+
+        var fileStat = stat()
+        #expect(lstat(file.path, &fileStat) == 0)
+        #expect((fileStat.st_mode & S_IFMT) == S_IFREG)
+        #expect((fileStat.st_mode & 0o777) == 0o600)
+        #expect(fileStat.st_uid == getuid())
+        #expect(fileStat.st_nlink == 1)
+
+        var dirStat = stat()
+        #expect(lstat(directory.path, &dirStat) == 0)
+        #expect((dirStat.st_mode & S_IFMT) == S_IFDIR)
+        #expect((dirStat.st_mode & 0o077) == 0)
+        #expect(dirStat.st_uid == getuid())
+    }
+
+    @Test func saveTightensPreexistingPermissiveModuleDirectoriesWithoutAlteringHostRoot() throws {
+        let base = try temporaryDirectory("my-cards-tighten")
+        defer { try? FileManager.default.removeItem(at: base) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: base.path)
+
+        let directory = LioMyCardsStore.storageDirectory(baseDirectory: base, accountID: "account-tighten")
+        let slotDirectory = directory.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o755])
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: slotDirectory.path)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: directory.path)
+
+        let file = directory.appendingPathComponent(LioMyCardsStore.fileName)
+        let phrase = try #require(LioMyPhraseCard(chinese: "少油", english: "Less oil"))
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        let seeded = try encoder.encode(LioMyCardsArchive(phrases: [phrase]))
+        try seeded.write(to: file)
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
+        var nonExcluded = URLResourceValues()
+        nonExcluded.isExcludedFromBackup = false
+        var mutableFile = file
+        try mutableFile.setResourceValues(nonExcluded)
+
+        let store = LioMyCardsStore(directory: directory, isCurrent: { true })
+        let updated = try #require(LioMyPhraseCard(chinese: "不要花生", english: "No peanuts"))
+        try store.upsertPhrase(updated)
+
+        let baseMode = (try FileManager.default.attributesOfItem(atPath: base.path)[.posixPermissions] as? NSNumber)?.intValue
+        #expect(baseMode == 0o755, "host/base root outside module slot must not be chmodded")
+
+        let slotMode = (try FileManager.default.attributesOfItem(atPath: slotDirectory.path)[.posixPermissions] as? NSNumber)?.intValue
+        let dirMode = (try FileManager.default.attributesOfItem(atPath: directory.path)[.posixPermissions] as? NSNumber)?.intValue
+        let fileMode = (try FileManager.default.attributesOfItem(atPath: file.path)[.posixPermissions] as? NSNumber)?.intValue
+        #expect(slotMode == 0o700)
+        #expect(dirMode == 0o700)
+        #expect(fileMode == 0o600)
+        #expect(try slotDirectory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
+        #expect(try directory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
+        #expect(try file.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
+
+        // Also check non-slot message directory root is not altered when my-cards is tightened.
+        let messageRoot = base.appendingPathComponent("message-root", isDirectory: true)
+        let messageCards = LioMyCardsStore.storageDirectory(inMessageDirectory: messageRoot)
+        try FileManager.default.createDirectory(at: messageCards, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o755])
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: messageRoot.path)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: messageCards.path)
+        let messageStore = LioMyCardsStore(directory: messageCards, isCurrent: { true })
+        try messageStore.upsertPhrase(updated)
+
+        let msgRootMode = (try FileManager.default.attributesOfItem(atPath: messageRoot.path)[.posixPermissions] as? NSNumber)?.intValue
+        let msgCardsMode = (try FileManager.default.attributesOfItem(atPath: messageCards.path)[.posixPermissions] as? NSNumber)?.intValue
+        let msgFile = messageCards.appendingPathComponent(LioMyCardsStore.fileName)
+        let msgFileMode = (try FileManager.default.attributesOfItem(atPath: msgFile.path)[.posixPermissions] as? NSNumber)?.intValue
+        #expect(msgRootMode == 0o755)
+        #expect(msgCardsMode == 0o700)
+        #expect(msgFileMode == 0o600)
+    }
+
+    @Test func rejectsFileAndDanglingSymlinksAcrossLoadSaveClearAndHardlinks() throws {
+        let root = try temporaryDirectory("my-cards-file-symlinks")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let directory = LioMyCardsStore.storageDirectory(inMessageDirectory: root)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        let file = directory.appendingPathComponent(LioMyCardsStore.fileName)
+        let external = root.appendingPathComponent("external-secret.json")
+        let sentinel = Data("{\"keep\":\"external\"}".utf8)
+        try sentinel.write(to: external)
+
+        try FileManager.default.createSymbolicLink(at: file, withDestinationURL: external)
+        let store = LioMyCardsStore(directory: directory, isCurrent: { true })
+        let phrase = try #require(LioMyPhraseCard(chinese: "不要香菜", english: "No coriander"))
+        let archive = LioMyCardsArchive(phrases: [phrase])
+
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.clear() }
+        #expect(try Data(contentsOf: external) == sentinel)
+        var linkStat = stat()
+        #expect(lstat(file.path, &linkStat) == 0 && (linkStat.st_mode & S_IFMT) == S_IFLNK)
+
+        try FileManager.default.removeItem(at: file)
+        let missingTarget = root.appendingPathComponent("missing-target.json")
+        try FileManager.default.createSymbolicLink(at: file, withDestinationURL: missingTarget)
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.clear() }
+        #expect(!FileManager.default.fileExists(atPath: missingTarget.path))
+        #expect(lstat(file.path, &linkStat) == 0 && (linkStat.st_mode & S_IFMT) == S_IFLNK)
+
+        // Reject hardlinks (st_nlink > 1) as well.
+        try FileManager.default.removeItem(at: file)
+        try FileManager.default.linkItem(at: external, to: file)
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try store.clear() }
+        #expect(try Data(contentsOf: external) == sentinel)
+    }
+
+    @Test func rejectsDirectoryAndParentSymlinksAndDotSegmentsAcrossLoadSaveAndClear() throws {
+        let root = try temporaryDirectory("my-cards-dir-symlinks")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let phrase = try #require(LioMyPhraseCard(chinese: "温水", english: "Warm water"))
+        let archive = LioMyCardsArchive(phrases: [phrase])
+
+        let externalDir = root.appendingPathComponent("external-dir", isDirectory: true)
+        try FileManager.default.createDirectory(at: externalDir, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        let externalFile = externalDir.appendingPathComponent(LioMyCardsStore.fileName)
+        let sentinel = Data("{\"external\":true}".utf8)
+        try sentinel.write(to: externalFile)
+
+        // 1. Directory symlink to existing external directory
+        let account1 = root.appendingPathComponent("account1", isDirectory: true)
+        try FileManager.default.createDirectory(at: account1, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        let dirSymlink = LioMyCardsStore.storageDirectory(inMessageDirectory: account1)
+        try FileManager.default.createSymbolicLink(at: dirSymlink, withDestinationURL: externalDir)
+        let dirSymlinkStore = LioMyCardsStore(directory: dirSymlink, isCurrent: { true })
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try dirSymlinkStore.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try dirSymlinkStore.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try dirSymlinkStore.clear() }
+        #expect(try Data(contentsOf: externalFile) == sentinel)
+
+        // 2. Dangling directory symlink
+        let account2 = root.appendingPathComponent("account2", isDirectory: true)
+        try FileManager.default.createDirectory(at: account2, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        let missingDir = root.appendingPathComponent("missing-dir", isDirectory: true)
+        let danglingDirSymlink = LioMyCardsStore.storageDirectory(inMessageDirectory: account2)
+        try FileManager.default.createSymbolicLink(at: danglingDirSymlink, withDestinationURL: missingDir)
+        let danglingDirStore = LioMyCardsStore(directory: danglingDirSymlink, isCurrent: { true })
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try danglingDirStore.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try danglingDirStore.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try danglingDirStore.clear() }
+        #expect(!FileManager.default.fileExists(atPath: missingDir.path))
+
+        // 3. Parent directory symlink
+        let parentSymlink = root.appendingPathComponent("parent-symlink", isDirectory: true)
+        try FileManager.default.createSymbolicLink(at: parentSymlink, withDestinationURL: externalDir)
+        let parentSymlinkStore = LioMyCardsStore(
+            directory: LioMyCardsStore.storageDirectory(inMessageDirectory: parentSymlink),
+            isCurrent: { true }
+        )
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try parentSymlinkStore.load() }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try parentSymlinkStore.save(archive) }
+        #expect(throws: LioMyCardsError.invalidStoragePath) { try parentSymlinkStore.clear() }
+        #expect(try Data(contentsOf: externalFile) == sentinel)
+
+        // 4. Reject "." and ".." path segments
+        let dotDotURL = root.appendingPathComponent("..").appendingPathComponent(LioMyCardsStore.directoryName)
+        let dotURL = root.appendingPathComponent(".").appendingPathComponent(LioMyCardsStore.directoryName)
+        for badURL in [dotDotURL, dotURL] {
+            let badStore = LioMyCardsStore(directory: badURL, isCurrent: { true })
+            #expect(throws: LioMyCardsError.invalidStoragePath) { try badStore.load() }
+            #expect(throws: LioMyCardsError.invalidStoragePath) { try badStore.save(archive) }
+            #expect(throws: LioMyCardsError.invalidStoragePath) { try badStore.clear() }
+        }
     }
 
     @Test func featureGateDefaultsToOffAndHonorsExplicitOverride() {
