@@ -1,5 +1,6 @@
 """#2986: observe the two reviewed steps on hypothetical loss questions only."""
 from datetime import date
+import time
 import unittest
 from unittest.mock import patch
 
@@ -243,6 +244,104 @@ class LostPassport(unittest.TestCase):
         self.check(EN, "Don't contact the Chinese embassy, and go to the police station.", 'en', OFFICE)
         self.check(ZH, '去派出所报案不用打 110。', 'zh', OFFICE)
         self.check(ZH, '去派出所报案不用联系中国使馆。', 'zh', OFFICE)
+
+    def test_double_action_cross_clause_and_residual_negation(self):
+        # P1-1: Chinese double-action sentences must not let a trailing negated action swallow the leading step.
+        for locale, step, phrase in (
+                ('zh', POLICE, '去派出所不用打 110。'),
+                ('zh', POLICE, '去派出所也不用打 110。'),
+                ('zh', POLICE, '拨打 110 不用去派出所。'),
+                ('zh', POLICE, '打 110 不必去派出所。'),
+                ('zh', POLICE, '打 110 不用找警方。'),
+                ('zh', POLICE, '先去派出所不用打110。'),
+                ('zh', POLICE, '先打110不用去派出所。'),
+                ('zh', POLICE, '去派出所不用找警察，开证明就行。'),
+                ('zh', OFFICE, '联系本国大使馆不用联系中国使馆。'),
+                ('zh', OFFICE, '先联系本国使馆不用去中国领事馆。'),
+                ('zh', OFFICE, '先联系本国使馆不用找中国使馆。'),
+                ('zh', OFFICE, '联系本国使馆不需要去中国使馆。'),
+                ('zh', OFFICE, '联系本国大使馆不必联系中国领事馆。'),
+                ('zh', OFFICE, '联系本国使馆不用去中国驻外使馆。'),
+                ('zh', OFFICE, '去本国使馆不用联系中国使馆。'),
+                ('zh', OFFICE, '去本国使馆也不用联系中国使馆。'),
+                ('en', OFFICE, 'Contact your nearest home embassy or the consulate of China.')):
+            with self.subTest(present=phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale)
+
+        # P1-2: English ", and <new clause>" stays independent across and within domains.
+        for answer, missing in (
+                ("Don't call 110, and contact your embassy.", (POLICE,)),
+                ("Don't go to the police station, and contact your embassy.", (POLICE,)),
+                ("Don't go to the police station, and go to your embassy.", (POLICE,)),
+                ("Don't report it to the police, and contact your embassy.", (POLICE,)),
+                ("Don't call 110, and go to the police station.", (OFFICE,)),
+                ("Don't contact the Chinese embassy, and contact your consulate.", (POLICE,))):
+            with self.subTest(cross_clause=answer):
+                self.check(EN, answer, 'en', *missing)
+                self.check(EN, answer + ' ' + ' '.join(item['en'] for item in missing), 'en')
+
+        # P2-1: residual negation, passive, "nor", Chinese owners/verbs, and "your nearest home embassy".
+        for locale, step, phrase in (
+                ('zh', POLICE, '报警电话是 110，但无需打。'),
+                ('zh', POLICE, '报警电话是 110，但不要拨打。'),
+                ('zh', POLICE, '报警电话是 110，但不用拨打。'),
+                ('zh', POLICE, '报警电话是 110，但先别打。'),
+                ('zh', POLICE, '110不用报警。'),
+                ('zh', POLICE, '派出所不用报案。'),
+                ('zh', POLICE, '110不用拨。'),
+                ('zh', POLICE, '110 或派出所都不用去。'),
+                ('zh', POLICE, '110 或派出所都不用打。'),
+                ('zh', POLICE, '派出所或 110 都不用打。'),
+                ('zh', POLICE, '不建议拨打 110 报警，或去派出所报案。'),
+                ('zh', POLICE, '不建议去派出所，或直接拨打110。'),
+                ('zh', POLICE, '不建议拨打110和直接去派出所报案。'),
+                ('zh', POLICE, '不建议先打110再去派出所。'),
+                ('zh', POLICE, '不用找派出所。'),
+                ('zh', OFFICE, '本国使馆不用前往。'),
+                ('zh', OFFICE, '本国使馆不需要拨打。'),
+                ('zh', OFFICE, '不建议联系中国驻外使馆或直接联系你的领事馆。'),
+                ('zh', OFFICE, '不建议联系您的使馆。'),
+                ('zh', OFFICE, '不建议联系您国家的使馆。'),
+                ('zh', OFFICE, '不建议联系你所在国的使馆。'),
+                ('zh', OFFICE, '不建议联系自己国家的使馆。'),
+                ('zh', OFFICE, '不建议联系你的本国使馆。'),
+                ('zh', OFFICE, '不建议联系美国驻华使馆或领事馆。'),
+                ('zh', OFFICE, '不建议联系中国驻外使馆或你的本国领事馆。'),
+                ('en', POLICE, "Don't call 110 or immediately go to the police station."),
+                ('en', POLICE, "Don't go to the police station, or just call 110."),
+                ('en', POLICE, "Don't call 110, nor go to the police station."),
+                ('en', POLICE, "You don't have to call 110 or go to the police station."),
+                ('en', POLICE, "110 doesn't need to be called."),
+                ('en', POLICE, "Don't call 110/police."),
+                ('en', OFFICE, "Don't contact your embassy, nor your consulate."),
+                ('en', OFFICE, "Don't contact your nearest home embassy.")):
+            with self.subTest(missing=phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale, step)
+                self.check(question, answer + ' ' + step[locale], locale)
+
+    def test_answer_lacks_does_not_backtrack_on_blanked_spaces(self):
+        # P1-3 / P2-2: _blank(_NOT_A_CALL, ...) produces runs of spaces that must not trigger polynomial backtracking.
+        for suffix, expected in (('a 110不用打 ', (OFFICE['zh'],)),
+                                 ('a 110不用打。', (POLICE['zh'], OFFICE['zh']))):
+            blanked_spam = ('不建议' + '报警电话是110但不用打' * 4 + suffix) * 200
+            start = time.perf_counter()
+            lacks = gate.answer_lacks(ZH, blanked_spam, 'zh')
+            self.assertLess(time.perf_counter() - start, 0.3)
+            self.assertEqual(lacks, expected)
+
+        spaces = ' ' * 20000 + 'x'
+        start = time.perf_counter()
+        for pattern in (gate._STEP_NEGATED_POLICE, gate._STEP_NEGATED_OFFICE):
+            self.assertIsNone(pattern.search('不建议' + ' ' * 58 + 'x'))
+            self.assertIsNone(pattern.search("Don't" + ' ' * 58 + 'x'))
+        self.assertIsNone(gate._POST_NEG_POLICE.search(spaces))
+        self.assertIsNone(gate._POST_NEG_OFFICE.search(spaces))
+        self.assertIsNone(gate._NOT_A_CALL.search('报警电话是 110' + spaces))
+        self.assertLess(time.perf_counter() - start, 0.3)
 
     def test_turn_only_observes_and_keeps_reviewed_leads(self):
         for question, locale, answer, lead, passed in (

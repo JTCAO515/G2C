@@ -1539,8 +1539,8 @@ _HOW_TO_PREVENT = _r(r'预防|防止|避免|以免|免得|怎么防|如何防', 
 _PASSPORT_IF = _r(_WHAT_IF.pattern, r'(?<!sure )(?<!know )(?<!wonder )(?<!wondering )\bif\s+(?:your|passport)\b')
 _SENTENCE_END = _r(r'[。？！?!.;；\n]')
 # Ignore the whole mention, so "报警电话是 110 但不建议打" cannot pass on either keyword.
-_NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*110\s*,?\s*(?:但|不过)?(?:别|没必要|不(?:建议|需要|用|要|必))打',
-                 r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*110')
+_NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*+110\s*+(?:,\s*+)?(?:但|不过)?(?:先)?(?:别|没必要|无需|不(?:建议|需要|用|要|必))拨?打',
+                 r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*+(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*+110')
 # Count one mention per action or coordinated pair, not one per keyword. A new instruction
 # starts a separate match ("不用报警。请报案").
 _ZH_CHINA = r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?'
@@ -1549,10 +1549,11 @@ _EN_OFFICE = r'(?:embassy|consulate)'
 _EN_CHINA = r"(?:chinese|china's)"
 _EN_OF_HOME = r' of your(?: (?:home|own))? country'
 # On the matching copy only, keep the owner adjacent to the office ("your nearest embassy", "your home embassy").
-_OFFICE_LOCATION = _r(rf'\b(?:nearest|closest|local|nearby) (?=(?:{_EN_CHINA} )?{_EN_OFFICE}\b)',
+_OFFICE_LOCATION = _r(rf'(?<=\byour )(?:nearest|closest|local|nearby) home (?={_EN_OFFICE}\b)',
+                      rf'\b(?:nearest|closest|local|nearby) (?=(?:{_EN_CHINA} )?{_EN_OFFICE}\b)',
                       rf'(?<=\byour )home (?={_EN_OFFICE}\b)')
 _ZH_JOIN = r'\s*(?:,\s*)?(?:或者?|以及|[和及、/])\s*'
-_EN_JOIN = r'\s*(?:,\s*)?(?:\bor\b|\band\b|/)\s*(?:the\s+)?'
+_EN_JOIN = r'\s*(?:,\s*)?(?:\bor\b|\band\b|\bnor\b|/)\s*(?:the\s+)?'
 _ZH_OFFICES = rf'{_ZH_OFFICE}(?:{_ZH_JOIN}{_ZH_OFFICE})?'
 # A country can qualify a bare pair, but the second office may name its own owner after the noun.
 _EN_OFFICES = rf'\b{_EN_OFFICE}(?:{_EN_JOIN}{_EN_OFFICE}(?!{_EN_OF_HOME}\b))?\b'
@@ -1568,29 +1569,58 @@ _REPORT_MENTION = _r(
     _POLICE_STEP[0].pattern)
 # Negation still governs coordinated objects when they repeat "your" or a Chinese owner. A fresh
 # verb or sentence ends the pair. Keep these modifiers out of the country exclusion above.
-_ZH_HOME = r'(?:(?:你(?:们)?(?:所在)?国家|你(?:们)?自己|你)的?(?:驻华)?|你?本国(?:驻华)?|驻华)的?'
+_ZH_YOU = r'[你您](?:们)?'
+_ZH_HOME = rf'(?:(?:{_ZH_YOU}(?:所在)?国(?:家)?|(?:{_ZH_YOU})?自己(?:国(?:家)?)?|{_ZH_YOU})的?(?:驻华)?|(?:{_ZH_YOU}的?)?本国(?:驻华)?|驻华)的?'
 _ZH_NEG_PLACE = r'(?:当地|附近)的?'
 _EN_HOME = r"your(?: (?:home |own )?country's| own)?"
 # Keep a foreign first office (or a postposed home owner) in the action until we know whether the verb negates both.
 _EN_FIRST_OFFICE = rf'(?:{_EN_CHINA} )?{_EN_OFFICE}(?: of china|{_EN_OF_HOME})?'
 _OFFICE_MENTION = _r(rf'(?:{_ZH_CHINA})?{_ZH_OFFICE}(?:{_ZH_JOIN}(?:{_ZH_NEG_PLACE})?(?:{_ZH_HOME})?{_ZH_OFFICE})?',
                      rf'\b{_EN_FIRST_OFFICE}(?:{_EN_JOIN}(?:{_EN_HOME} )?{_EN_OFFICE})?\b', _OFFICE_STEP[0].pattern)
-_ZH_NEG_PREFIX = r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:马上|立刻|立即|直接|先|再)?\s*'
-_ZH_POLICE_VERB = r'(?:去|到|向|拨?打)'
-_ZH_POLICE_OBJ = rf'(?:{_ZH_NEG_PLACE})?(?:警方|公安(?:局|机关)?|派出所)'
-_EN_NEG = r"\b(?:don't|do not|shouldn't|should not|never|no need to|(?:don't|do not) bother|avoid)(?: need to)?"
-_EN_NEG_VERB = r"(?: go(?:ing)? to| call(?:ing)?| dial(?:ing)?| contact(?:ing)?|(?: call(?:ing)? 110 to)? report(?:ing)? (?:it )?to)"
-_EN_NEG_MOD = rf"(?: the(?: local| nearest| closest)?| local| nearest| closest| {_EN_HOME})?"
-_EN_NEG_COORD = (rf"(?:{_EN_NEG_MOD}(?: 110| police(?: station)?)"
-                 rf"\s*(?:,\s*)?(?:or|and|/){_EN_NEG_VERB}?{_EN_NEG_MOD})?")
-_STEP_NEGATED = _r(
+# Pre-negation uses possessive whitespace (\s*+/\s++) so blanked prompt spans cannot trigger polynomial backtracking,
+# and keeps police vs office verbs/objects separate so ", and <new clause>" does not bleed across steps.
+_ZH_NEG_HEAD = r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)[你您]?'
+_ZH_OPT_ADV = r'(?:\s*+(?:马上|立刻|直接|先|再))?'
+_ZH_POLICE_VERB = r'(?:前往|联系|拨?打|去|到|向|找)'
+_ZH_POLICE_OBJ = rf'(?:{_ZH_NEG_PLACE})?(?:警方|公安(?:局|机关)?|派出所|警察)'
+_ZH_POLICE_CONJ = r'(?:\s*+(?:,\s*+)?(?:或者?|以及|[和及、/])|\s*+再)'
+_ZH_OFFICE_VERB = r'(?:前往|联系|拨?打|去|到|找)'
+_ZH_OFFICE_CONJ = r'(?:\s*+(?:,\s*+)?(?:或者?|以及|[和及、/]))'
+_ZH_OFFICE_MOD = rf'(?:{_ZH_NEG_PLACE})?(?:{_ZH_CHINA}|[\u4e00-\u9fff]{{1,6}}驻华|{_ZH_HOME})?'
+_EN_NEG = r"\b(?:don't|do not|doesn't|does not|shouldn't|should not|never|no need to|needn't|need not|(?:don't|do not) bother|avoid)(?:\s++(?:need|have)\s++to)?"
+_EN_ADV = r"(?:\s++(?:immediately|just|directly|first|ever|even|also))?"
+_EN_NEG_MOD = rf"(?:\s++(?:the(?:\s++(?:local|nearest|closest))?|local|nearest|closest|{_EN_HOME}))?"
+_EN_POLICE_VERB = r"(?:\s++(?:go(?:ing)?\s++to|call(?:ing)?|dial(?:ing|ling)?|(?:call(?:ing)?\s++110\s++to\s++)?report(?:ing)?\s++(?:it\s++)?to))"
+_EN_POLICE_COORD = (
+    rf"(?:{_EN_NEG_MOD}\s++(?:110|police(?:\s++station)?)"
+    rf"(?:\s*+,\s*+(?:or|nor)|\s++(?:or|nor|and)|\s*+/\s*+)(?:{_EN_ADV}{_EN_POLICE_VERB}|{_EN_POLICE_VERB})?{_EN_NEG_MOD})?"
+)
+_EN_OFFICE_VERB = r"(?:\s++(?:go(?:ing)?\s++to|contact(?:ing)?|visit(?:ing)?|call(?:ing)?))"
+_EN_OFFICE_COORD = (
+    rf"(?:{_EN_NEG_MOD}\s++(?:chinese\s++|china's\s++)?{_EN_OFFICE}(?:\s++of\s++(?:china|your(?:\s++(?:home|own))?\s++country))?"
+    rf"(?:\s*+,\s*+(?:or|nor)|\s++(?:or|nor|and)|\s*+/\s*+)(?:{_EN_ADV}{_EN_OFFICE_VERB}|{_EN_OFFICE_VERB})?{_EN_NEG_MOD})?"
+)
+_STEP_NEGATED_POLICE = _r(
     lio_safety._NEGATION.pattern,
-    rf'{_ZH_NEG_PREFIX}(?:(?:{_ZH_POLICE_VERB}\s*)?(?:110|{_ZH_POLICE_OBJ})\s*(?:,\s*)?(?:或者?|[和及、/])\s*)?'
-    rf'(?:{_ZH_POLICE_VERB}\s*(?:110\s*)?)?(?:{_ZH_NEG_PLACE})?(?:{_ZH_POLICE_OBJ})?\s*$',
-    rf'{_ZH_NEG_PREFIX}(?:联系|去|到)?\s*(?:{_ZH_NEG_PLACE})?(?:{_ZH_HOME})?(?:大|大?使馆[或和及])?\s*$',
-    rf'{_EN_NEG}{_EN_NEG_VERB}?{_EN_NEG_MOD}{_EN_NEG_COORD}(?: embassy (?:or|and))?\s+$')
-_ZH_POST_NEG_POLICE = _r(r'\s*(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:去|到|找|拨?打)')
-_ZH_POST_NEG_OFFICE = _r(r'\s*(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:去|到|联系|找)')
+    rf'{_ZH_NEG_HEAD}{_ZH_OPT_ADV}'
+    rf'(?:\s*+(?:{_ZH_POLICE_VERB}\s*+)?(?:110|{_ZH_POLICE_OBJ})(?:\s*+(?:报警|报案))?{_ZH_POLICE_CONJ}{_ZH_OPT_ADV})?'
+    rf'(?:\s*+{_ZH_POLICE_VERB}(?:\s*+110)?)?(?:\s*+(?:{_ZH_POLICE_OBJ}|{_ZH_NEG_PLACE}))?\s*+$',
+    rf'{_EN_NEG}(?:{_EN_ADV}{_EN_POLICE_VERB})?{_EN_NEG_MOD}{_EN_POLICE_COORD}(?:\s++|(?<=/))$')
+_STEP_NEGATED_OFFICE = _r(
+    lio_safety._NEGATION.pattern,
+    rf'{_ZH_NEG_HEAD}{_ZH_OPT_ADV}(?:\s*+{_ZH_OFFICE_VERB})?'
+    rf'(?:\s*+{_ZH_OFFICE_MOD}{_ZH_OFFICE}{_ZH_OFFICE_CONJ}{_ZH_OPT_ADV}(?:\s*+{_ZH_OFFICE_VERB})?)?'
+    rf'(?:\s*+{_ZH_NEG_PLACE})?(?:\s*+(?:[\u4e00-\u9fff]{{1,6}}驻华|{_ZH_HOME}))?(?:\s*+[大总])?\s*+$',
+    rf'{_EN_NEG}(?:{_EN_ADV}{_EN_OFFICE_VERB})?{_EN_NEG_MOD}{_EN_OFFICE_COORD}(?:\s++|(?<=/))$')
+# Post-negation only negates an object-fronted clause when the closing verb is followed by a boundary (no new object).
+_ZH_POST_BOUND = r'(?:\s*+(?:了|吧))?\s*+(?:$|[,.?!。？！、;\n]|但|不过|可是|而是)'
+_ZH_POST_POLICE_PEER = rf'\s*+(?:或者?|以及|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?(?:110|警方|公安(?:局|机关)?|派出所|警察)'
+_POST_NEG_POLICE = _r(
+    rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?\s*+(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:再)?(?:前往|联系|报警|报案|拨?打|去|到|找|拨|管){_ZH_POST_BOUND}',
+    r"(?<!\s)\s*+(?:doesn't|does not|don't|do not|shouldn't|should not|needn't|need not)\s++(?:(?:need|have)\s++to\s++)?be\s++(?:called|dialed|dialled|contacted|visited|notified)\b")
+_POST_NEG_OFFICE = _r(
+    rf'(?<!\s)\s*+(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:再)?(?:前往|联系|拨?打|去|到|找|拨){_ZH_POST_BOUND}',
+    r"(?<!\s)\s*+(?:doesn't|does not|don't|do not|shouldn't|should not|needn't|need not)\s++(?:(?:need|have)\s++to\s++)?be\s++(?:contacted|visited|called|notified)\b")
 # A reported quote alone is not a new instruction. Quotes around a number or office name still
 # belong to the surrounding action ("请拨打「110」", "不需要联系「本国大使馆」").
 _REPORTED_STEP = _r(
@@ -1618,12 +1648,11 @@ def _passport_what_if(text):
     return False
 
 
-def _affirmed_mentions(pattern, answer, *, post_negated=None, post_skip_suffix=()):
+def _affirmed_mentions(pattern, answer, *, pre_negated, post_negated=None):
     for match in pattern.finditer(answer):
-        if _STEP_NEGATED.search(answer, max(0, match.start() - 64), match.start()):
+        if pre_negated.search(answer, max(0, match.start() - 64), match.start()):
             continue
-        if (post_negated is not None and not match.group(0).endswith(post_skip_suffix)
-                and post_negated.match(answer, match.end(), match.end() + 24)):
+        if post_negated is not None and post_negated.match(answer, match.end(), match.end() + 40):
             continue
         yield match
 
@@ -1638,11 +1667,12 @@ def answer_lacks(question, answer, locale):
     locale = 'zh' if locale == 'zh' else 'en'
     missing = []
     if not any(_affirmed_mentions(_REPORT_MENTION, _blank(_NOT_A_CALL, plain),
-                                  post_negated=_ZH_POST_NEG_POLICE, post_skip_suffix=('报警', '报案'))):
+                                  pre_negated=_STEP_NEGATED_POLICE, post_negated=_POST_NEG_POLICE)):
         missing.append(_POLICE_STEP[1][locale])
     offices = _OFFICE_LOCATION.sub('', plain)
     eligible = _blank(_CHINESE_MISSION, offices)
     if not any(_OFFICE_STEP[0].search(eligible, m.start(), m.end())
-               for m in _affirmed_mentions(_OFFICE_MENTION, offices, post_negated=_ZH_POST_NEG_OFFICE)):
+               for m in _affirmed_mentions(_OFFICE_MENTION, offices,
+                                            pre_negated=_STEP_NEGATED_OFFICE, post_negated=_POST_NEG_OFFICE)):
         missing.append(_OFFICE_STEP[1][locale])
     return tuple(missing)
