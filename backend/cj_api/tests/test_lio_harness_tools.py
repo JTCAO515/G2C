@@ -6,14 +6,16 @@ codecs (canonical_tool, _lio_tool_result) underneath.
 """
 import dataclasses
 import json
+import os
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from cj_agent.provider import ProviderFailed, ProviderUnknown
 from cj_api import lio_harness_host as host
 from cj_api import lio_harness_tools as host_tools
 from cj_api.lio_city import CityReference
-from cj_api.lio_harness import tools
+from cj_api.lio_harness import switch, tools
 from cj_api.lio_harness.data import ToolCall, ToolResult
 from cj_api.lio_harness.intents import TOOL_NAMES
 from cj_api.real_services import NATIONAL_TOOLS
@@ -31,6 +33,8 @@ FACT = dict(source_url='https://en.nia.gov.cn/n147418/n147463/index.html', retri
 VISITOR = dict(data_origin='local', status='found', entries=[dict(
     id='payment-1', text_zh='外卡可绑定支付宝。', text_en='Foreign cards can be added to Alipay.',
     source_urls=['https://www.pbc.gov.cn/'], checked_on='2026-12-01', expires_on='2027-03-01')])
+# Matches cj_fact.visitor.lookup's real empty shape; VISITOR above stays unchanged for lio_harness_tools_results.v1.json.
+VISITOR_EMPTY = dict(data_origin='maintainer_summary', status='no_match', entries=[])
 TABLE = {'tool.place': PLACE, 'tool.weather': WEATHER, 'tool.fact': FACT, 'tool.visitor_fact': VISITOR}
 
 
@@ -82,6 +86,10 @@ class TheList(unittest.TestCase):
         for name in tools.NAMES:
             with self.subTest(name=name):
                 self.assertEqual(tools.parse(ToolCall('c', name, json.dumps(tools.EXAMPLES[name]))), tools.EXAMPLES[name])
+        with patch.dict(os.environ, {switch.CURRENCY: '1', switch.F3_TOOLS: '1', switch.TRANSIT_STEPS: '1'}):
+            for name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES:
+                with self.subTest(name=name):
+                    self.assertEqual(tools.parse(ToolCall('c', name, json.dumps(tools.EXAMPLES[name]))), tools.EXAMPLES[name])
 
 
 class Parse(unittest.TestCase):
@@ -302,10 +310,14 @@ class WhenItCannot(unittest.TestCase):
         self.assertIn('shorter or more common keyword', body['next_step'])
         for name, registration, empty in (('weather', 'tool.weather', dict(WEATHER, forecasts=[])),
                                           ('fact', 'tool.fact', dict(FACT, excerpts=[])),
-                                          ('visitor_fact', 'tool.visitor_fact', dict(VISITOR, entries=[]))):
+                                          ('visitor_fact', 'tool.visitor_fact', VISITOR_EMPTY)):
             with self.subTest(name=name):
                 result, _ = one(name, tools.EXAMPLES[name], table=dict(TABLE, **{registration: empty}))
-                self.assertEqual(json.loads(result.content)['next_step'], tools.no_results(name))
+                body = json.loads(result.content)
+                self.assertEqual(body['next_step'], tools.no_results(name))
+                if name == 'visitor_fact':
+                    self.assertEqual(body['results'][0]['result'], VISITOR_EMPTY)
+                    self.assertEqual(result.sources, ())
 
     def test_a_place_lookup_the_provider_could_not_answer_says_not_to_repeat_it(self):
         # The place lookup returns these as data with no places, not as an error: not "nothing matched, try again".
@@ -368,6 +380,204 @@ class WhenItCannot(unittest.TestCase):
                     self.assertRaises(ProviderFailed):
                 one(name, tools.EXAMPLES[name], table={'tool.place': dict(PLACE, provider_code='10012')})
             self.assertEqual(logs.output, [f'WARNING:cj_usage.audit:LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool={name}'])
+
+    def test_transit_route_without_city_is_neither_dispatched_nor_queried(self):
+        with patch.dict(os.environ, {switch.TRANSIT_STEPS: '1'}):
+            worker = Worker(tools_table=TABLE)
+            ctx = context(worker, city=None)
+            ctx.run.place_refs.update(PRIOR)
+            self.assertIsNone(host_tools.query(tools.TRANSIT, tools.EXAMPLES[tools.TRANSIT], ctx))
+            result = host_tools.call(tools.TRANSIT, tools.EXAMPLES[tools.TRANSIT], ctx)
+            self.assertFalse(result.ok)
+            self.assertEqual(result.content, tools.needs_city(tools.TRANSIT))
+            self.assertEqual(worker.operations, [])
+
+    def test_lookup_fact_error_keeps_public_topics_and_cities_with_example(self):
+        error_payload = dict(
+            ok=False,
+            content=dict(
+                error='This topic is city by city: send "city".',
+                cities=['guangzhou', ''],
+                topics=['entry.arrival_card', 'attraction.booking'],
+            ),
+            sources=[],
+        )
+        with patch.dict(os.environ, {switch.F3_TOOLS: '1'}):
+            result, _ = one(tools.LOOKUP_FACT, dict(topic='business.trade_fair_registration'),
+                            table={'tool.lookup_fact': error_payload})
+        self.assertFalse(result.ok)
+        self.assertIn('Cities: guangzhou.', result.content)
+        self.assertIn('Topics: entry.arrival_card, attraction.booking.', result.content)
+        self.assertIn(tools.example(tools.LOOKUP_FACT), result.content)
+
+
+class PayloadIsolation(unittest.TestCase):
+    """Internal IDs, table PKs, hashes and internal paths never enter model-facing tool payloads."""
+
+    def test_internal_fields_are_stripped_from_every_registered_tool_payload(self):
+        place_with_internals = dict(
+            PLACE,
+            request_ref='op-secret-place',
+            provider_code='10000',
+            provider_count=1,
+            source=dict(
+                endpoint='https://restapi.amap.com/v5/place/text',
+                received_at=dict(iso8601='2026-12-10T08:00:00+08:00'),
+                request_ref='op-secret-place',
+                binding_digest='a' * 64,
+                recording_ref='/internal/recordings/place.json',
+            ),
+            places=[dict(
+                provider_id='B0PRIVATEID',
+                name='豫园',
+                name_zh='豫园',
+                parent_id=dict(state='present', value='PARENT_PK'),
+                navigation_id=dict(state='present', value='NAV_PK'),
+                coordinate=dict(value=dict(raw='121.492156,31.227252')),
+            )],
+        )
+        weather_with_internals = dict(
+            WEATHER,
+            original_sha256='b' * 64,
+            request_ref='op-secret-weather',
+            region_adcode='310000',
+            actual_cost_cny='0.01',
+        )
+        fact_with_internals = dict(
+            FACT,
+            original_sha256='c' * 64,
+            original_bytes=512,
+            request_ref='op-secret-fact',
+        )
+        visitor_with_internals = dict(
+            version='FACT-result.2',
+            request_ref='op-secret-visitor',
+            catalogue_sha256='d' * 64,
+            evaluated_at='2026-12-10T08:00:00+00:00',
+            data_origin='maintainer_summary',
+            status='matched',
+            entries=[dict(
+                id='visitor.internal-pk-1',
+                topic='payment',
+                cities=['shanghai'],
+                text_zh='外卡可绑定支付宝。',
+                text_en='Foreign cards can be added to Alipay.',
+                source_urls=['https://www.pbc.gov.cn/'],
+                checked_on='2026-12-01',
+                expires_on='2027-03-01',
+            )],
+        )
+        currency_with_internals = dict(
+            status='ok',
+            source='ECB euro foreign exchange reference rates',
+            rate_date='2026-12-12',
+            source_url='https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+            retrieved_at='2026-12-15T00:00:00+00:00',
+            amount='100',
+            from_currency='USD',
+            to_currency='CNY',
+            rate='7.20000000',
+            converted='720.00',
+            note='A daily reference rate.',
+            request_ref='op-secret-currency',
+            source_sha256='e' * 64,
+            supplier_read=True,
+            cache_path='/internal/ecb.sqlite',
+        )
+        transit_with_internals = dict(
+            rides=[dict(line='地铁2号线', board='积水潭', alight='前门', exit='C口',
+                        provider_id='LINE_PK', polyline='116.3,39.9;116.4,39.9',
+                        internal_path='/internal/transit')],
+            retrieved_at='2026-12-16T00:00:00+00:00',
+            request_ref='op-secret-transit',
+            raw_response_sha256='f' * 64,
+        )
+        lookup_with_internals = dict(
+            ok=True,
+            content=dict(
+                status='found',
+                more=0,
+                request_ref='op-secret-lookup',
+                catalogue_path='/internal/cards.json',
+                cards=[dict(
+                    key='attraction.booking.beijing-palace-museum',
+                    source_id='attraction:beijing.palace-museum',
+                    state='current',
+                    checked_on='2026-12-15',
+                    text='The Palace Museum: Booking ahead is required.',
+                )],
+            ),
+            sources=[['attraction.booking.beijing-palace-museum:source-0',
+                      'Palace Museum (checked 2026-12-15)', 'https://www.dpm.org.cn/']],
+        )
+        table = {
+            'tool.place': place_with_internals,
+            'tool.weather': weather_with_internals,
+            'tool.fact': fact_with_internals,
+            'tool.visitor_fact': visitor_with_internals,
+            'tool.currency.1': currency_with_internals,
+            'tool.transit.1': transit_with_internals,
+            'tool.lookup_fact': lookup_with_internals,
+        }
+        place_detail_with_internals = dict(
+            place_with_internals,
+            query=dict(kind='Detail', provider_id='B0FFFAB6J2'),
+        )
+        route_query = dict(
+            kind='RouteQuery',
+            mode='walking',
+            origin=dict(provider_id='B0FFFAB6J2', coordinate_role='entrance',
+                        coordinate=dict(raw='121.492156,31.227252')),
+            destination=dict(provider_id='B00155LJ6V', coordinate_role='poi_center',
+                             coordinate=dict(raw='121.490317,31.240018')),
+        )
+        place_route_with_internals = dict(
+            place_with_internals,
+            query=route_query,
+            places=[],
+            routes=[dict(query=route_query, distance=dict(value='2350'), duration=dict(value='1800'),
+                         time_semantics='provider_estimate_at_query_time', future_guaranteed=False)],
+        )
+        refs = {
+            'Yu Garden (1)': dict(
+                provider_id='B0FFFAB6J2',
+                name_zh='豫园',
+                coordinate=dict(value=dict(raw='121.492156,31.227252')),
+                entrance_coordinate=dict(value=dict(raw='121.492156,31.227252')),
+            ),
+            'The Bund (2)': dict(
+                provider_id='B00155LJ6V',
+                name_zh='外滩',
+                coordinate=dict(value=dict(raw='121.490317,31.240018')),
+            ),
+        }
+        forbidden = (
+            'op-secret-', 'B0PRIVATEID', 'B0FFFAB6J2', 'B00155LJ6V', 'PARENT_PK', 'NAV_PK', 'parent_id', 'navigation_id',
+            'binding_digest', 'recording_ref', 'original_sha256', 'original_bytes',
+            'visitor.internal-pk-1', 'catalogue_sha256', 'source_sha256', 'supplier_read',
+            'cache_path', 'LINE_PK', 'polyline', 'internal_path', 'raw_response_sha256',
+            'catalogue_path', 'attraction.booking.beijing-palace-museum', 'attraction:beijing.palace-museum',
+            'source_id', '/internal/', 'restapi.amap.com', 'provider_code', 'provider_count',
+        )
+        tables = {
+            'place_detail': dict(table, **{'tool.place': place_detail_with_internals}),
+            'place_route': dict(table, **{'tool.place': place_route_with_internals}),
+        }
+        with patch.dict(os.environ, {switch.CURRENCY: '1', switch.F3_TOOLS: '1', switch.TRANSIT_STEPS: '1'}):
+            for name in ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact',
+                         tools.CURRENCY, tools.TRANSIT, tools.LOOKUP_FACT):
+                with self.subTest(name=name):
+                    worker = Worker(tools_table=tables.get(name, table))
+                    ctx = context(worker)
+                    ctx.run.place_refs.update(refs)
+                    result = host_tools.call(name, tools.EXAMPLES[name], ctx)
+                    self.assertTrue(result.ok, result.content)
+                    for marker in forbidden:
+                        self.assertNotIn(marker, result.content, (name, marker))
+                    if name == 'visitor_fact':
+                        self.assertEqual(result.sources[0].key, 'tool.0.0:visitor.internal-pk-1')
+                    if name == tools.LOOKUP_FACT:
+                        self.assertEqual(result.sources[0].key, 'tool.0.0:attraction.booking.beijing-palace-museum:source-0')
 
 
 class UnreadablePage(unittest.TestCase):
