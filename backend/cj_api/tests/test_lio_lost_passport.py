@@ -323,6 +323,70 @@ class LostPassport(unittest.TestCase):
                 self.check(question, answer, locale, step)
                 self.check(question, answer + ' ' + step[locale], locale)
 
+        # P2-1 / P2-2 / P2-3 & R2 P1 regressions: slash spacing, cross-step single negation, newline post-negation,
+        # station + 不用报警, police station passive post-negation, and symmetry gaps.
+        for locale, step, phrase in (
+                ('en', POLICE, "Don't call 110 / go to the police station."),
+                ('en', POLICE, "Don't call 110 / the police station."),
+                ('en', POLICE, "Don't call 110/the police station."),
+                ('en', POLICE, "Don't call 110 / police."),
+                ('en', POLICE, "The police station doesn't need to be visited."),
+                ('en', POLICE, "The police station shouldn't be visited."),
+                ('en', POLICE, "110 or the police station don't need to be called."),
+                ('en', POLICE, "Don't go to the nearby police station."),
+                ('en', OFFICE, "Don't contact your embassy / visit your consulate."),
+                ('en', OFFICE, "Don't contact your embassy/visit your consulate."),
+                ('en', OFFICE, "Don't contact your embassy / the consulate."),
+                ('zh', POLICE, '报警电话是 110，但不用先打。'),
+                ('zh', POLICE, '报警电话是 110，但建议别打。'),
+                ('zh', POLICE, '派出所或 110 都不用报警。'),
+                ('zh', OFFICE, '不建议先联系中国使馆再去本国使馆。'),
+                ('zh', OFFICE, '本国使馆不用管。'),
+                ('zh', OFFICE, '本国使馆不用通知。'),
+                ('zh', OFFICE, '不建议联系巴布亚新几内亚驻华使馆或领事馆。')):
+            with self.subTest(r2_missing=phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale, step)
+                self.check(question, answer + ' ' + step[locale], locale)
+
+        for question, locale, answer, missing in (
+                (ZH, 'zh', '不要去本国使馆和派出所。', (POLICE, OFFICE)),
+                (EN, 'en', "Don't call 110 or contact your embassy.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your embassy or go to the police station.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't call 110 or visit your embassy.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't call 110, nor contact your embassy.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact the Chinese embassy, nor call 110.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your embassy and go to the police station.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't call 110 / contact your embassy.", (POLICE, OFFICE)),
+                (ZH, 'zh', '不要打110或联系本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不要联系本国使馆或打110。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不建议先去派出所再去本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不要去派出所和联系本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不要打110，或联系本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不要打110以及联系本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '不要报警或联系本国使馆。', (POLICE, OFFICE)),
+                (ZH, 'zh', '110 不用打\n请联系本国使馆。', (POLICE,)),
+                (ZH, 'zh', '110 不用打\r\n请联系本国使馆。', (POLICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆不用联系\n记得带证件。', (OFFICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n记得带证件。', (OFFICE,)),
+                (EN, 'en', "Don't contact your embassy, and go to the police station.", (OFFICE,)),
+                (ZH, 'zh', '不要去派出所，联系本国使馆。', (POLICE,)),
+                (ZH, 'zh', '不要打110，再联系本国使馆。', (POLICE,))):
+            with self.subTest(r2_pair=answer):
+                self.check(question, answer, locale, *missing)
+                self.check(question, answer + ' ' + ' '.join(item[locale] for item in missing), locale)
+
+        for question, locale, answer in (
+                (ZH, 'zh', '去派出所不用报警，直接登记。联系本国使馆。'),
+                (ZH, 'zh', '去派出所不用报警。联系本国使馆。'),
+                (ZH, 'zh', '公安局不用报警，直接登记。联系本国使馆。'),
+                (ZH, 'zh', '去派出所报案。\n110 不用打\n记得带证件。联系本国使馆。'),
+                (ZH, 'zh', '先去派出所。不要联系中国使馆，再去本国使馆。'),
+                (ZH, 'zh', '先去派出所。不要联系中国使馆，和本国使馆确认。')):
+            with self.subTest(r2_present=answer):
+                self.check(question, answer, locale)
+
     def test_answer_lacks_does_not_backtrack_on_blanked_spaces(self):
         # P1-3 / P2-2: _blank(_NOT_A_CALL, ...) produces runs of spaces that must not trigger polynomial backtracking.
         for suffix, expected in (('a 110不用打 ', (OFFICE['zh'],)),
