@@ -340,6 +340,24 @@ class LostPassport(unittest.TestCase):
                 ('zh', POLICE, '报警电话是 110，但不用先打。'),
                 ('zh', POLICE, '报警电话是 110，但建议别打。'),
                 ('zh', POLICE, '派出所或 110 都不用报警。'),
+                # R3 F1: reverse coordination before 派出所/公安局/公安机关 + 不用报警.
+                ('zh', POLICE, '110 或派出所都不用报警。'),
+                ('zh', POLICE, '110 和派出所都不用报警。'),
+                ('zh', POLICE, '110、派出所都不用报警。'),
+                ('zh', POLICE, '警方或派出所都不用报警。'),
+                ('zh', POLICE, '110 或派出所不用报警。'),
+                ('zh', POLICE, '110，或派出所都不用报警。'),
+                # R3 F2: "your local/nearest/closest/nearby (home)" before police station.
+                ('en', POLICE, "Don't go to your local police station."),
+                ('en', POLICE, "Don't go to your nearest police station."),
+                # R3 F4: full 公安局/公安机关 post-negation and reverse coordination.
+                ('zh', POLICE, '公安局不用去。'),
+                ('zh', POLICE, '公安机关不用去。'),
+                ('zh', POLICE, '公安局不用联系。'),
+                ('zh', POLICE, '110 或公安局都不用去。'),
+                ('zh', POLICE, '110 或公安机关都不用去。'),
+                ('zh', POLICE, '110 或公安局都不用报警。'),
+                ('zh', POLICE, '110 或公安机关都不用报警。'),
                 ('zh', OFFICE, '不建议先联系中国使馆再去本国使馆。'),
                 ('zh', OFFICE, '本国使馆不用管。'),
                 ('zh', OFFICE, '本国使馆不用通知。'),
@@ -359,6 +377,12 @@ class LostPassport(unittest.TestCase):
                 (EN, 'en', "Don't contact the Chinese embassy, nor call 110.", (POLICE, OFFICE)),
                 (EN, 'en', "Don't contact your embassy and go to the police station.", (POLICE, OFFICE)),
                 (EN, 'en', "Don't call 110 / contact your embassy.", (POLICE, OFFICE)),
+                # R3 F2: "your local/nearest/closest/nearby (home)" in cross-step slash and coordinated negation.
+                (EN, 'en', "Don't contact your local embassy / go to the local police station.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your nearest home embassy or call 110.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your nearest embassy or call 110.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your home embassy or call 110.", (POLICE, OFFICE)),
+                (EN, 'en', "Don't contact your\nlocal embassy / go to the police station.", (POLICE, OFFICE)),
                 (ZH, 'zh', '不要打110或联系本国使馆。', (POLICE, OFFICE)),
                 (ZH, 'zh', '不要联系本国使馆或打110。', (POLICE, OFFICE)),
                 (ZH, 'zh', '不建议先去派出所再去本国使馆。', (POLICE, OFFICE)),
@@ -370,6 +394,10 @@ class LostPassport(unittest.TestCase):
                 (ZH, 'zh', '110 不用打\r\n请联系本国使馆。', (POLICE,)),
                 (ZH, 'zh', '先去派出所报案。\n本国使馆不用联系\n记得带证件。', (OFFICE,)),
                 (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n记得带证件。', (OFFICE,)),
+                # R3 F3: next-line pre-negation before a wrapped target must not swallow the prior line's step.
+                (ZH, 'zh', '先去派出所\n不用联系\n本国使馆。', (OFFICE,)),
+                (ZH, 'zh', '先联系本国使馆\n不用打\n110。', (POLICE,)),
+                (ZH, 'zh', '先去派出所报案。\n本国使馆\n不用联系\n110 不用打。', (OFFICE,)),
                 (EN, 'en', "Don't contact your embassy, and go to the police station.", (OFFICE,)),
                 (ZH, 'zh', '不要去派出所，联系本国使馆。', (POLICE,)),
                 (ZH, 'zh', '不要打110，再联系本国使馆。', (POLICE,))):
@@ -381,6 +409,7 @@ class LostPassport(unittest.TestCase):
                 (ZH, 'zh', '去派出所不用报警，直接登记。联系本国使馆。'),
                 (ZH, 'zh', '去派出所不用报警。联系本国使馆。'),
                 (ZH, 'zh', '公安局不用报警，直接登记。联系本国使馆。'),
+                (ZH, 'zh', '公安机关不用报警，直接登记。联系本国使馆。'),
                 (ZH, 'zh', '去派出所报案。\n110 不用打\n记得带证件。联系本国使馆。'),
                 (ZH, 'zh', '先去派出所。不要联系中国使馆，再去本国使馆。'),
                 (ZH, 'zh', '先去派出所。不要联系中国使馆，和本国使馆确认。')):
