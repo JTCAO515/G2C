@@ -19,10 +19,16 @@ spaces says nothing, and gives no categories.
 """
 import bisect
 import re
+try:
+    import re._constants as _re_constants
+    import re._parser as _re_parser
+except ImportError:  # pragma: no cover - Python < 3.11 fallback
+    import sre_constants as _re_constants
+    import sre_parse as _re_parser
 
 from .i18n_locales import SUPPORTED_LOCALES
 from .lio_memory_preferences import (_SENSITIVE, _SENSITIVE_LEXICON, _SENSITIVE_PLACES,
-                                      _locale_script_present, normalize_sensitive_text)
+                                      normalize_sensitive_text)
 
 _FAITH = re.compile(r'宗教|信|教|穆斯林|回教|伊斯兰|清真|斋|礼拜|祷告|祈祷|佛|基督|天主|耶稣|犹太|锡克|猪|牛|荤|素|洁食|经|拜|安息|耆那|'
                     r'周五|religio|faith|muslim|islam|halal|ramadan|fasting|pray|church|mosque|synagogue|buddhis|christian|'
@@ -215,6 +221,286 @@ _EN_RELIGION_ATTEND_MOD = re.compile(
 )
 _PLACES = {'zh': _ZH_PLACES, 'en': _EN_PLACES}
 
+_POSSESSIVE_REPEAT = getattr(_re_constants, 'POSSESSIVE_REPEAT', None)
+_REPEAT_OPS = tuple(op for op in (_re_constants.MAX_REPEAT, _re_constants.MIN_REPEAT, _POSSESSIVE_REPEAT)
+                    if op is not None)
+_ATTEND_LITS = ('church', 'mass', 'mosque', 'synagogue')
+_ATTEND_ITEMS = tuple((lit, frozenset(lit)) for lit in _ATTEND_LITS)
+
+# Script tags matching `lio_memory_preferences._locale_script_present` plus CJK (for `zh`) and emoji (for `en`).
+_SCRIPT_CJK = 1
+_SCRIPT_JA = 2
+_SCRIPT_KO = 4
+_SCRIPT_RU = 8
+_SCRIPT_EMOJI = 16
+_SCRIPT_LATIN = 32
+_SCRIPT_EDGE = 64
+
+
+def _char_script_mask(ch):
+    code = ord(ch)
+    if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+        return _SCRIPT_LATIN
+    if code < 0x00c0:
+        return 0
+    if code <= 0x024f or 0x1e00 <= code <= 0x1eff or ch in ('œ', 'æ'):
+        return _SCRIPT_LATIN | (_SCRIPT_EDGE if code == 0x0131 else 0)
+    if code == 0x0307:
+        return _SCRIPT_EDGE
+    if 0x0400 <= code <= 0x04ff:
+        return _SCRIPT_RU
+    if 0x3400 <= code <= 0x9fff:
+        return _SCRIPT_CJK | _SCRIPT_JA
+    if 0x3040 <= code <= 0x30ff:
+        return _SCRIPT_JA
+    if 0xac00 <= code <= 0xd7af or 0x1100 <= code <= 0x11ff or 0x3130 <= code <= 0x318f:
+        return _SCRIPT_KO
+    if 0x2600 <= code <= 0x27bf or 0x1f000 <= code <= 0x1ffff:
+        return _SCRIPT_EMOJI
+    return 0
+
+
+def _script_mask(chars, is_ascii):
+    if is_ascii:
+        for ch in chars:
+            if ch.isalpha():
+                return _SCRIPT_LATIN
+        return 0
+    mask = 0
+    for ch in chars:
+        mask |= _char_script_mask(ch)
+    return mask
+
+
+def _split_top_level(pattern):
+    branches, depth, in_class, class_start, current, index = [], 0, False, False, '', 0
+    length = len(pattern)
+    while index < length:
+        char = pattern[index]
+        if char == '\\':
+            current += pattern[index:index + 2]
+            index += 2
+            continue
+        if in_class:
+            if char == '^' and class_start:
+                pass
+            elif char == ']' and not class_start:
+                in_class = False
+            else:
+                class_start = False
+        elif char == '[':
+            in_class = True
+            class_start = True
+        elif char == '(':
+            depth += 1
+        elif char == ')':
+            depth -= 1
+        elif char == '|' and depth == 0:
+            branches.append(current)
+            current = ''
+            index += 1
+            continue
+        current += char
+        index += 1
+    branches.append(current)
+    return [branch for branch in branches if branch]
+
+
+def _combine_disj(left, right, cap=256):
+    if left is None or right is None:
+        return None
+    merged = left | right
+    return merged if len(merged) <= cap else None
+
+
+def _lit_score(lits):
+    min_len = min(len(lit) for lit in lits)
+    bucket = 0 if min_len >= 4 else (1 if min_len == 3 else (2 if min_len == 2 else 3))
+    return (bucket, len(lits), -min_len)
+
+
+def _best_conj(left, right):
+    if left is None:
+        return right
+    if right is None:
+        return left
+    return left if _lit_score(left) <= _lit_score(right) else right
+
+
+def _seq_literals(nodes):
+    """Return a sound frozenset of literals where any match implies at least one literal appears in `text.casefold()`.
+
+    Returns None when no finite necessary literal set is proved; callers then fall back to running the regex directly.
+    """
+    best = None
+    run = []
+
+    def flush():
+        nonlocal best, run
+        if run:
+            best = _best_conj(best, frozenset((''.join(run).casefold(),)))
+            run = []
+
+    for op, av in nodes:
+        if op is _re_constants.LITERAL:
+            run.append(chr(av))
+            continue
+        flush()
+        if op is _re_constants.SUBPATTERN:
+            best = _best_conj(best, _seq_literals(av[3]))
+        elif op is _re_constants.BRANCH:
+            disj = frozenset()
+            for alt in av[1]:
+                disj = _combine_disj(disj, _seq_literals(alt))
+                if disj is None:
+                    break
+            best = _best_conj(best, disj)
+        elif op in _REPEAT_OPS:
+            if av[0] >= 1:
+                best = _best_conj(best, _seq_literals(av[2]))
+        elif op is _re_constants.IN:
+            if not (av and av[0][0] is _re_constants.NEGATE) and len(av) <= 8 and all(
+                sub_op is _re_constants.LITERAL for sub_op, _ in av
+            ):
+                best = _best_conj(best, frozenset(chr(sub_av).casefold() for _, sub_av in av))
+    flush()
+    return best
+
+
+def _has_groupref(nodes):
+    for op, av in nodes:
+        if op is _re_constants.GROUPREF or op is _re_constants.GROUPREF_EXISTS:
+            return True
+        if op is _re_constants.SUBPATTERN and _has_groupref(av[3]):
+            return True
+        if op is _re_constants.BRANCH and any(_has_groupref(alt) for alt in av[1]):
+            return True
+        if op in _REPEAT_OPS and _has_groupref(av[2]):
+            return True
+    return False
+
+
+def _required_script_bit(lits):
+    # Only tag a branch when EVERY literal in its disjunction contains a character of that script.
+    for bit in (_SCRIPT_CJK, _SCRIPT_JA, _SCRIPT_KO, _SCRIPT_RU, _SCRIPT_EMOJI, _SCRIPT_LATIN):
+        if all(any(_char_script_mask(ch) & bit for ch in lit) for lit in lits):
+            return bit
+    return 0
+
+
+class _FastPattern:
+    """Sound literal-and-script prefilter around an original compiled regex.
+
+    When any branch passes its necessary condition and matches, the final decision is always delegated to
+    `_has_hit(self.orig, ...)` so place-span `finditer` semantics stay identical to the original pattern.
+    """
+    __slots__ = ('orig', 'flags', 'script_groups', 'unguarded')
+
+    def __init__(self, pattern):
+        self.orig = pattern
+        self.flags = pattern.flags
+        if _has_groupref(_re_parser.parse(pattern.pattern, self.flags).data):
+            self.script_groups = ()
+            self.unguarded = (pattern,)
+            return
+        by_script = {}
+        unguarded = []
+        for branch in _split_top_level(pattern.pattern):
+            try:
+                parsed = _re_parser.parse(branch, self.flags)
+            except re.error:
+                self.script_groups = ()
+                self.unguarded = (pattern,)
+                return
+            lits = _seq_literals(parsed.data)
+            if lits is None:
+                unguarded.append(re.compile(branch, self.flags))
+                continue
+            lits_t = tuple(sorted(lits))
+            bit = _required_script_bit(lits_t)
+            by_script.setdefault(bit, []).append((tuple((lit, frozenset(lit)) for lit in lits_t), branch))
+        groups = []
+        for bit, raw_items in by_script.items():
+            uniq_lits = {}
+            for lit_pairs, _ in raw_items:
+                for lit, req in lit_pairs:
+                    uniq_lits[lit] = req
+            groups.append((bit, tuple(sorted(uniq_lits.items())), raw_items, [None] * len(raw_items)))
+        self.script_groups = tuple(groups)
+        self.unguarded = tuple(unguarded)
+
+    def has_hit(self, text, state, get_places):
+        text_cf, chars, mask, lit_cache = state
+        if mask & _SCRIPT_EDGE:
+            return _has_hit(self.orig, text, get_places)
+        for branch_pat in self.unguarded:
+            if branch_pat.search(text) is not None:
+                return _has_hit(self.orig, text, get_places)
+        for bit, all_lits, raw_items, compiled_cache in self.script_groups:
+            if bit and not (mask & bit):
+                continue
+            group_hit = False
+            for lit, req in all_lits:
+                cached = lit_cache.get(lit)
+                if cached is None:
+                    cached = req <= chars and lit in text_cf
+                    lit_cache[lit] = cached
+                if cached:
+                    group_hit = True
+                    break
+            if not group_hit:
+                continue
+            for idx, (lit_pairs, branch) in enumerate(raw_items):
+                branch_hit = False
+                for lit, req in lit_pairs:
+                    cached = lit_cache.get(lit)
+                    if cached is None:
+                        cached = req <= chars and lit in text_cf
+                        lit_cache[lit] = cached
+                    if cached:
+                        branch_hit = True
+                        break
+                if not branch_hit:
+                    continue
+                branch_pat = compiled_cache[idx]
+                if branch_pat is None:
+                    branch_pat = re.compile(branch, self.flags)
+                    compiled_cache[idx] = branch_pat
+                if branch_pat.search(text) is not None:
+                    return _has_hit(self.orig, text, get_places)
+        return False
+
+
+def _make_state(text_cf):
+    chars = frozenset(text_cf)
+    return (text_cf, chars, _script_mask(chars, text_cf.isascii()), {})
+
+
+def _locale_mask_present(language, mask):
+    if language == 'ru':
+        return bool(mask & _SCRIPT_RU)
+    if language == 'ko':
+        return bool(mask & (_SCRIPT_KO | _SCRIPT_LATIN))
+    if language == 'ja':
+        return bool(mask & (_SCRIPT_JA | _SCRIPT_LATIN))
+    return bool(mask & _SCRIPT_LATIN)
+
+
+_FAST_COMPILED = {
+    language: {category: _FastPattern(pattern) for category, pattern in categories.items()}
+    for language, categories in _COMPILED.items()
+}
+_FAST_LEXICON = {
+    language: {
+        category: (
+            _FastPattern(raw_pat) if raw_pat is not None else None,
+            _FastPattern(folded_pat) if folded_pat is not None else None,
+        )
+        for category, (raw_pat, folded_pat) in categories.items()
+    }
+    for language, categories in _SENSITIVE_LEXICON.items()
+}
+
 
 def _matched_outside_places(pattern, text, places, starts):
     for match in pattern.finditer(text):
@@ -289,9 +575,15 @@ def _has_en_religion_attend(text, get_places):
     return False
 
 
-def _hits(language, text, views=None):
+def _hits(language, text, views=None, _text_state=None, _view_states=None, _skip=None):
     """Categories whose words appear in `text` outside every place name of that language."""
-    if language in _COMPILED:
+    if language in _FAST_COMPILED:
+        state = _text_state if _text_state is not None else _make_state(text.casefold())
+        mask = state[2]
+        if language == 'zh' and not (mask & _SCRIPT_CJK):
+            return set()
+        if language == 'en' and not (mask & (_SCRIPT_LATIN | _SCRIPT_JA | _SCRIPT_KO | _SCRIPT_EMOJI | _SCRIPT_EDGE)):
+            return set()
         cached = None
 
         def get_places():
@@ -300,14 +592,39 @@ def _hits(language, text, views=None):
                 cached = _place_spans(_PLACES[language], text)
             return cached
 
-        return {category for category, pattern in _COMPILED[language].items()
-                if _has_hit(pattern, text, get_places)
-                or (language == 'en' and category == 'religion' and _has_en_religion_attend(text, get_places))}
-    categories = _SENSITIVE_LEXICON.get(language)
+        found = set()
+        for category, fast_pat in _FAST_COMPILED[language].items():
+            if _skip is not None and category in _skip:
+                continue
+            if fast_pat.has_hit(text, state, get_places):
+                found.add(category)
+            elif language == 'en' and category == 'religion' and (mask & (_SCRIPT_LATIN | _SCRIPT_EDGE)):
+                text_cf, chars, _, lit_cache = state
+                if mask & _SCRIPT_EDGE:
+                    may_attend = True
+                else:
+                    may_attend = False
+                    for lit, req in _ATTEND_ITEMS:
+                        hit = lit_cache.get(lit)
+                        if hit is None:
+                            hit = req <= chars and lit in text_cf
+                            lit_cache[lit] = hit
+                        if hit:
+                            may_attend = True
+                            break
+                if may_attend and _has_en_religion_attend(text, get_places):
+                    found.add(category)
+        return found
+    categories = _FAST_LEXICON.get(language)
     if categories is None:
         return set()
     raw_view, folded_view = views if views is not None else normalize_sensitive_text(text)
-    if not _locale_script_present(language, raw_view):
+    if _view_states is not None:
+        raw_state, folded_state = _view_states
+    else:
+        raw_state = _make_state(raw_view)
+        folded_state = raw_state if folded_view is raw_view else _make_state(folded_view)
+    if not _locale_mask_present(language, raw_state[2]):
         return set()
     place_pattern = _SENSITIVE_PLACES.get(language)
     raw_cached = None
@@ -337,10 +654,15 @@ def _hits(language, text, views=None):
 
     found = set()
     for category, (raw_pat, folded_pat) in categories.items():
-        if raw_pat is not None and _has_hit(raw_pat, raw_view, get_raw_places):
+        if _skip is not None and category in _skip:
+            continue
+        if raw_pat is not None and raw_pat.has_hit(raw_view, raw_state, get_raw_places):
             found.add(category)
-        elif folded_pat is not None and _has_hit(folded_pat, folded_view, get_folded_places):
-            found.add(category)
+        elif folded_pat is not None:
+            if folded_view is raw_view and raw_pat is not None and raw_pat.orig.pattern == folded_pat.orig.pattern:
+                continue
+            if folded_pat.has_hit(folded_view, folded_state, get_folded_places):
+                found.add(category)
     return found
 
 
@@ -351,12 +673,40 @@ def private_categories(text, languages=SUPPORTED_LOCALES):
         return frozenset(CATEGORIES)
     if not text.strip():
         return frozenset()
-    has_i18n = any(lang in _SENSITIVE_LEXICON for lang in languages)
-    views = normalize_sensitive_text(text) if has_i18n else None
-    space_views = normalize_sensitive_text(text.replace('\u2026', ' ')) if has_i18n and '\u2026' in text else None
+    is_ascii = text.isascii()
+    has_i18n = any(lang in _FAST_LEXICON for lang in languages)
+    if is_ascii:
+        text_cf = text.lower()
+        text_state = _make_state(text_cf)
+        views = (text_cf, text_cf) if has_i18n else None
+        view_states = (text_state, text_state) if has_i18n else None
+        space_views = None
+        space_states = None
+    else:
+        text_state = _make_state(text.casefold()) if any(lang in _FAST_COMPILED for lang in languages) else None
+        if has_i18n:
+            views = normalize_sensitive_text(text)
+            raw_view, folded_view = views
+            raw_state = _make_state(raw_view)
+            folded_state = raw_state if folded_view is raw_view else _make_state(folded_view)
+            view_states = (raw_state, folded_state)
+            if '\u2026' in text:
+                space_views = normalize_sensitive_text(text.replace('\u2026', ' '))
+                s_raw, s_fold = space_views
+                s_raw_state = _make_state(s_raw)
+                s_fold_state = s_raw_state if s_fold is s_raw else _make_state(s_fold)
+                space_states = (s_raw_state, s_fold_state)
+            else:
+                space_views = None
+                space_states = None
+        else:
+            views = None
+            view_states = None
+            space_views = None
+            space_states = None
     found = set()
     for language in languages:
-        found |= _hits(language, text, views)
-        if space_views is not None and language in _SENSITIVE_LEXICON:
-            found |= _hits(language, text, space_views)
+        found |= _hits(language, text, views, _text_state=text_state, _view_states=view_states, _skip=found)
+        if space_views is not None and language in _FAST_LEXICON:
+            found |= _hits(language, text, space_views, _text_state=text_state, _view_states=space_states, _skip=found)
     return frozenset(found)
