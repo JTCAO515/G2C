@@ -918,19 +918,26 @@ extension View {
     }
 }
 
-/// The language menu on glass (SPEC §3): "EN" / "中文".
+/// The language menu on glass (SPEC §3), filtered by `LioI18nPolicy` (default: `en` and `zh-Hans` only).
 struct LioSignInALanguagePill: View {
     let language: LioLanguage
     let select: (LioLanguage) -> Void
+    var policy: LioI18nPolicy? = nil
+    @Environment(\.lioI18nPolicy) private var environmentPolicy
+
+    private var activePolicy: LioI18nPolicy { policy ?? environmentPolicy }
 
     var body: some View {
+        let choices = activePolicy.orderedEnabledLanguages
+        let shown = activePolicy.effectiveLanguage(for: language)
         Menu {
-            Button("English") { select(.english) }
-            Button("简体中文") { select(.chinese) }
+            ForEach(choices, id: \.self) { option in
+                Button(option.nativeDisplayName) { select(activePolicy.effectiveLanguage(for: option)) }
+            }
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "globe").accessibilityHidden(true)
-                Text(language.text("EN", "中文")).fixedSize()
+                Text(LioSignInACopy.languageShortTag(shown)).fixedSize()
                 Image(systemName: "chevron.down").font(.caption2.weight(.semibold)).accessibilityHidden(true)
             }
             .lioSignInAFont(14, .semibold)
@@ -941,8 +948,8 @@ struct LioSignInALanguagePill: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel(LioSignInACopy.language(language))
-        .accessibilityValue(language.text("English", "简体中文"))
+        .accessibilityLabel(LioSignInACopy.language(shown))
+        .accessibilityValue(shown.nativeDisplayName)
         .accessibilityIdentifier("lio.language")
     }
 }
@@ -979,7 +986,7 @@ struct LioSignInALegal: View {
                 NavigationStack {
                     LioDemoNoticePage(language: language) {
                         Button { showingTerms = false } label: {
-                            Text(language.text("Close", "关闭")).frame(minHeight: 44)
+                            Text(LioSignInACopy.close(language)).frame(minHeight: 44)
                         }
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("lio.signin.a.terms.close")

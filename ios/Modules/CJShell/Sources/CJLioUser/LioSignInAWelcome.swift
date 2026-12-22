@@ -84,12 +84,12 @@ struct LioSignInAWelcome: View {
         .onChange(of: passwordFocused) { _, now in face.privacy = now }
         .onChange(of: email) { _, _ in localFailure = nil; onEdit() }
         .onChange(of: password) { _, now in localFailure = nil; if !now.isEmpty { onEdit() } }
-        .alert(language.text("Coming soon", "即将开放"),
+        .alert(LioSignInACopy.comingSoonTitle(language),
                isPresented: Binding(get: { comingSoon != nil }, set: { if !$0 { comingSoon = nil } }),
                presenting: comingSoon) { _ in
-            Button(language.text("Use invitation code", "使用邀请码")) { onInvite() }
+            Button(LioSignInACopy.useInviteCode(language)) { onInvite() }
                 .accessibilityIdentifier("lio.signin.soon.invite")
-            Button(language.text("OK", "好"), role: .cancel) {}
+            Button(LioSignInACopy.ok(language), role: .cancel) {}
         } message: { text in
             Text(text)
         }
@@ -225,7 +225,9 @@ struct LioSignInAWelcome: View {
             Text(LioSignInACopy.divider(language))
                 .lioSignInAFont(13, relativeTo: .footnote)
                 .foregroundStyle(LioSignInAPalette.white(LioSignInAColors.divider))
-                .fixedSize()
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(1)
             line
         }
         .accessibilityHidden(true)
@@ -250,7 +252,7 @@ struct LioSignInAWelcome: View {
         }
         .buttonStyle(LioSignInPressStyle())
         .accessibilityLabel(channel.title(language))
-        .accessibilityHint(formalOn ? "" : language.text("Coming soon", "即将开放"))
+        .accessibilityHint(formalOn ? "" : LioSignInACopy.comingSoonTitle(language))
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
     }
 
@@ -310,8 +312,7 @@ struct LioSignInACreditsPage: View {
     var body: some View {
         List {
             Section {
-                Text(language.text("Photos on the sign-in screen, resized and cropped; otherwise unchanged.",
-                                   "登录页照片，仅缩放和裁切，未做其他修改。"))
+                Text(LioSignInACopy.creditsIntro(language))
                     .font(.footnote)
             }
             ForEach(LioSignInAPhotos.all) { photo in
@@ -321,7 +322,7 @@ struct LioSignInACreditsPage: View {
                     HStack(spacing: 12) {
                         if let licence = URL(string: photo.licenceURL) { Link(photo.licence, destination: licence) }
                         if let source = URL(string: photo.source) {
-                            Link(language.text("Source", "出处"), destination: source)
+                            Link(LioSignInACopy.source(language), destination: source)
                         }
                     }
                     .font(.footnote)
@@ -334,7 +335,7 @@ struct LioSignInACreditsPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(language.text("Done", "完成")) { dismiss() }
+                Button(LioSignInACopy.done(language)) { dismiss() }
                     .accessibilityIdentifier("lio.signin.a.credits.done")
             }
         }

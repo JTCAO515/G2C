@@ -209,9 +209,9 @@ struct LioSignInARules: View {
 
     private func value(_ state: LioPasswordRuleState) -> String {
         switch state {
-        case .pending: language.text("Not yet", "未满足")
-        case .met: language.text("Met", "已满足")
-        case .failed: language.text("Not met", "不符合")
+        case .pending: LioSignInACopy.rulePending(language)
+        case .met: LioSignInACopy.ruleMet(language)
+        case .failed: LioSignInACopy.ruleFailed(language)
         }
     }
 }
