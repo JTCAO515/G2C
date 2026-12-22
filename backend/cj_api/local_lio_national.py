@@ -17,7 +17,7 @@ from cj_needs.domain import InvalidInput
 
 from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
-from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
+from .lio_positive_trip import _KNOWN_CITIES,destination_query,destination_request,known_city_term,known_destination,supports
 from .lio_flow_intake import (
     ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow,
     _META_REQUEST,_META_SUFFIX,_SOURCE_BREAK,_quoted_data_spans,
@@ -175,16 +175,22 @@ _WRITE_TRIGGER=re.compile(
     +r'|\bpin(?:s|ned|ning)?\b'
     +r'|\blog(?:s|ged|ging)?\b'
     +r'|\badd(?:s|ed|ing)?\s+(?:(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))\s+)?to\b',re.I)
-_ZH_PUT_VERB=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|移动|移|复制|插入|导入|发|存|写)(?:入|到|进|至|于|在)')
+_ZH_PUT_VERB=re.compile(r'(?:添加|加入|记录|收藏|收录|同步|上传|登记|移动|复制|插入|导入|归档|(?<!参)加|添|(?<!开)(?<!播)放|记|移|(?<!出)发|存|写)(?:进去|上去|入|到|进|至|于|在)')
 _ZH_WRITE_INTO=_ZH_PUT_VERB
 _ZH_WRITE_TARGET=re.compile(r'行程|日程|日历|账户|账号|云端|计划|trips?',re.I)
-_ZH_PREPOSED_TARGET=re.compile(r'(?:在|往|进|到)(?:我(?:们)?的)?(?:行程|日程|日历|账户|账号|云端)(?:里|中)?')
+_ZH_PREPOSED_TARGET=re.compile(
+    r'(?:(?:在|往|进|到)\s*)?(?:我(?:们)?(?:的)?|已保存的|这(?:个|份)?|那(?:个|份)?)?'
+    r'(?:行程|日程|日历|账户|账号|云端|计划)(?:里|中|内|上)?')
 _ZH_PREPOSED_VERB=re.compile(
-    r'(?:先别|先不|别|不要|暂不|不|再|就|给我|帮我)?'
-    r'(?:加|添|放|记|写|存|移动|移|复制|插入|导入|同步|上传|登记|收藏|收录)'
-    r'(?:上|下|入|进|到|吧|了|一下)?(?=$|[，,。！？.!?\s这那它]|吧|了|一下)')
+    r'(?:先别|先不(?:要|用|必)?|别|不要|暂不(?:要)?|不用|不|先|再|就|给我|帮我)?'
+    r'(?:(?:把|将)[^，,。！？.!?\n;；把将]{1,12})?'
+    r'(?:添加|加入|放入|放进|放到|放至|记入|记进|记到|写入|写进|写到|写至|存入|存进|存到|存至|'
+    r'移动|移入|移进|移到|移至|复制|插入|导入|导出|同步|上传|登记|收藏|收录|发送|发到|发进|归档|记录|保存|保留|'
+    r'(?<!参)加|添|(?<!开)(?<!播)放|记|写|存|移|(?<!出)发|贴|塞)'
+    r'(?:上去|进去|进来|出来|下来|过去|过来|上|下|入|进|到|至|在|着|掉|好|完|了|吧|一下|过)?'
+    r'(?=$|[，,。！？.!?\s这那它吗呢吧啊了]|一下)')
 _ZH_WRITE_SENT_BREAK=re.compile(r'[。！？.!?\n;；]')
-_DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
+_DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不|没|未",re.I)
 _APPROVAL=re.compile(r'\b(?:permission|consent(?:ed)?|agreed?|authori[sz](?:ation|ed?)|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认|批准|允许|确定(?=[^。！？,，；;]{0,16}(?:行程|计划))',re.I)
 _ASK_USER=re.compile(r'\b(?:ask(?:ing)?|check(?:ing)? with|consult(?:ing)?)\s+(?:me|us)\b|(?:询问|问问?|征询)(?:一下|过)?我(?:们)?',re.I)
 _MEDIA_OBJECT=re.compile(
@@ -204,12 +210,28 @@ _EN_PUT_VERB=re.compile(
     r'|\b(?:commit(?:s|ted|ting)?|pin(?:s|ned|ning)?|log(?:s|ged|ging)?)\b'
     r'|\bcop(?:y|ies|ied|ying)\b',re.I)
 _EN_PUT_OBJ_VERB=re.compile(
-    r'\b(?:put(?:s|ting)?|keep(?:s|ing)?|kept|sync(?:s|ed|ing)?|upload(?:s|ed|ing)?|'
-    r'cop(?:y|ies|ied|ying)|append(?:s|ed|ing)?|insert(?:s|ed|ing)?|mov(?:e|es|ed|ing)|'
-    r'push(?:es|ed|ing)?|drop(?:s|ped|ping)?|attach(?:es|ed|ing)?|plac(?:e|es|ed|ing)|stick(?:s|ing)?)\b',re.I)
+    r'\b(?:put(?:s|ting)?|keep(?:s|ing)?(?!\s+(?:costs?|budget|expenses?|spending|prices?)\s+(?:low|down)\b)|kept|'
+    r'sync(?:s|ed|ing)?|upload(?:s|ed|ing)?|cop(?:y|ies|ied|ying)|append(?:s|ed|ing)?|'
+    r'insert(?:s|ed|ing)?|includ(?:e|es|ed|ing)|writ(?:e|es|ing)|wrote|written|'
+    r'mov(?:e|es|ed|ing)(?!\s+(?:around|about|between|from|on|out|over)\b)|'
+    r'push(?:es|ed|ing)?(?!\s+(?:(?:my|our|the|this|that)\s+)?(?:flight|train|booking|reservation|check-?in|departure|arrival)\s+to\s+(?:tomorrow|today|later|next\s+\w+|yesterday|\d{4}-\d{2}-\d{2})\b)|'
+    r'drop(?:s|ped|ping)?(?!\s+(?:off\s+)?(?:(?:my|our|the|these|those)\s+)?(?:bags?|luggage|suitcases?|backpacks?|packs?|coats?|keys?)\b)|'
+    r'attach(?:es|ed|ing)?|plac(?:e|es|ed|ing)|stick(?:s|ing)?)\b',re.I)
 _EN_PUT_TARGET_PHRASE=re.compile(
-    r'\b(?:(?:in|into|to|onto)\s+(?:(?:my|our|the|this|that|a|an)\s+)?(?:saved\s+)?(?:trips?|itinerar(?:y|ies)|account|calendar)'
-    r'|on\s+(?:(?:my|our|the|this|that|a|an)\s+)?(?:saved\s+)?calendar)\b',re.I)
+    r'\b(?:(?:in|into|to|onto|on)\s+(?:(?:my|our|the|this|that|a|an)\s+)?(?:saved\s+)?'
+    r'(?:trips?|itinerar(?:y|ies)|plans?|account|calendar))\b'
+    r'(?!\s+(?:bags?|luggage|suitcases?|backpacks?|packs?|gear|kits?|insurance|budget|costs?|clothes|clothing|essentials?|money|cash|cards?|passports?|shoes)\b)',
+    re.I)
+_STANDALONE_EN_INFO_QUESTION=re.compile(
+    r'\s*(?:what|where|how)\s+(?:can|could|should)\s+(?:i|we)\s+[^.!?\n;；?？]+[?？]\s*',re.I)
+_STANDALONE_EN_INFO_GUARD=re.compile(
+    r'\b(?:until|unless|wait(?:ing)?|hold|later|tomorrow|yet|only|defer(?:red|ring)?|skip|avoid|refrain)\b',re.I)
+_READONLY_SAVED_QUERY=re.compile(
+    r'\s*(?:(?:can|could|may)\s+(?:i|we)\s+(?:see|view|check|look\s+at|open|show|find|read)\s+(?:my|our|the)\s+'
+    r'saved\s+(?:trips?|itinerar(?:y|ies)|plans?|maps?|places?)'
+    r'(?:\s+before\s+(?:deciding|(?:i|we)\s+decide))?'
+    r'|(?:你能?|可以|请)?(?:帮我|给我)?(?:看(?:一下|看)|查看|打开|查一下)\s*(?:我(?:们)?(?:的)?)?'
+    r'已保存的(?:行程|日程|计划|地图|地点|攻略|方案)(?:吗)?)[?？。.!！\s]*',re.I)
 _MASK_DEFER_CUE=re.compile(
     r'\b(?:wait(?:ing)?|until|unless|later|tomorrow|yet|before|after|only|defer(?:red|ring)?|hold|skip|avoid|refrain|'
     r'never|nobody|nothing|ok|okay|go[- ]ahead|review)\b'
@@ -218,12 +240,22 @@ _MASK_SENT_BREAK=re.compile(r'[。！？.!?;；\n]')
 _QUOTE_CLOSE={'“':'”','「':'」','『':'』','‘':'’','"':'"',"'":"'"}
 _QUOTE_CHARS=frozenset(('"',"'",'“','”','「','」','『','』','‘','’'))
 _UNCLOSED_QUOTE_CUE=re.compile(
-    r'\b(?:wait\s+(?:for|until)|hold\s+(?:on|off)|later|tomorrow|before\s+sav\w*|go[- ]ahead|ok|okay)\b'
-    r'|等(?:我|一下|到)|稍后|晚点|回头|明天再|先给|过目|再说|暂缓|缓缓',re.I)
+    r'\b(?:wait|hold|later|tomorrow|before|after|until|unless|when|only|decide[sd]?|deciding|'
+    r'think(?:ing)?|consider(?:ing)?|say(?:s|ing)?|said|signal|second|moment|yet|still|maybe|'
+    r'might|pending|review|glance|go[- ]ahead|ok|okay|if|defer\w*|pause|stop|cancel\w*)\b'
+    r'|等|稍后|晚点|回头|明天|先给|先别|先不|先放|先问|过目|再说|再想|想想|再定|暂缓|缓缓|'
+    r'除非|如果|假如|假设|要是|一旦|只有|直到|之前|之后|以后|再|还没|没定|未定|决定|考虑|斟酌|犹豫|说好|允许|同意|批准',re.I)
 
 
 def _has_en_put_into_target(text):
     if _EN_PUT_OBJ_VERB.search(text) is None or _EN_PUT_TARGET_PHRASE.search(text) is None:
+        return False
+    if (_STANDALONE_EN_INFO_QUESTION.fullmatch(text) is not None
+            and _WRITE_TRIGGER.search(text) is None
+            and _DENIAL.search(text) is None
+            and _APPROVAL.search(text) is None
+            and _ASK_USER.search(text) is None
+            and _STANDALONE_EN_INFO_GUARD.search(text) is None):
         return False
     for sent in _MASK_SENT_BREAK.split(text):
         if _EN_PUT_OBJ_VERB.search(sent) is not None and _EN_PUT_TARGET_PHRASE.search(sent) is not None:
@@ -269,36 +301,22 @@ def _is_closed_quote_span(text,start,end):
     return False
 
 
-def _mask_sentence_non_command_write(sent):
-    if _NON_COMMAND_WRITE.search(sent) is None:
-        return sent
-    keep_saved=(_EN_PUT_VERB.search(sent) is not None
-                or _ZH_PUT_VERB.search(sent) is not None
-                or _DENIAL.search(sent) is not None
-                or _APPROVAL.search(sent) is not None
-                or _ASK_USER.search(sent) is not None
-                or _MASK_DEFER_CUE.search(sent) is not None)
-    if not keep_saved:
-        return _NON_COMMAND_WRITE.sub(lambda m:' '*len(m[0]),sent)
-    return _NON_COMMAND_WRITE.sub(
-        lambda m:m[0] if (m.group('saved_en') or m.group('saved_zh')) else ' '*len(m[0]),
-        sent)
-
-
 def _mask_non_command_write(text):
     if _NON_COMMAND_WRITE.search(text) is None:
         return text
-    out=[]
-    pos=0
-    for brk in _MASK_SENT_BREAK.finditer(text):
-        end=brk.start()
-        if end>pos:
-            out.append(_mask_sentence_non_command_write(text[pos:end]))
-        out.append(brk[0])
-        pos=brk.end()
-    if pos<len(text):
-        out.append(_mask_sentence_non_command_write(text[pos:]))
-    return ''.join(out)
+    if _READONLY_SAVED_QUERY.fullmatch(text) is not None:
+        return _NON_COMMAND_WRITE.sub(lambda m:' '*len(m[0]),text)
+    keep_saved=(_EN_PUT_VERB.search(text) is not None
+                or _ZH_PUT_VERB.search(text) is not None
+                or _DENIAL.search(text) is not None
+                or _APPROVAL.search(text) is not None
+                or _ASK_USER.search(text) is not None
+                or _MASK_DEFER_CUE.search(text) is not None)
+    if not keep_saved:
+        return _NON_COMMAND_WRITE.sub(lambda m:' '*len(m[0]),text)
+    return _NON_COMMAND_WRITE.sub(
+        lambda m:m[0] if (m.group('saved_en') or m.group('saved_zh')) else ' '*len(m[0]),
+        text)
 
 _EN_OTHER_HEAD=(r'(?:hotels?|rooms?|accommodation|reservations?|bookings?|flights?|trains?|tickets?|visas?|orders?|'
                 r'payments?|charges?|ferr(?:y|ies)|airport transfers?|bus(?:es)?|shuttles?)')
@@ -326,23 +344,28 @@ _BENIGN_ASIDE=re.compile(
     rf'(?:or|and)\s+{_EN_OTHER_NP}|'
     rf'或(?:者)?\s*{_ZH_OTHER_NP}|明早的|明晚的预订|明日抵达|明天抵达|坦白说)\s*',re.I)
 
+# Controlled destination whitelist unified with lio_positive_trip._KNOWN_CITIES (no arbitrary wildcards).
+_EN_CITY_ALT='(?:'+'|'.join(re.escape(c) for c in sorted((c for c in _KNOWN_CITIES if c.isascii()),key=len,reverse=True))+')'
+_ZH_CITY_ALT='(?:'+'|'.join(re.escape(c) for c in sorted((c for c in _KNOWN_CITIES if not c.isascii()),key=len,reverse=True))+')'
+
 # Unconditional bare save commands (fullmatch only; zero unknown trailing/leading words or modifiers).
 _EN_SAVE_CORE=(
-    r'(?:save|store)\s+(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))'
+    rf'(?:save|store)\s+(?:it|this|(?:this|the|my)\s+(?:{_EN_CITY_ALT}\s+)?(?:trip|plan|itinerary))'
     r'(?:\s+(?:to|in)\s+(?:my\s+account|my\s+trips|the\s+trips\s+tab|(?:my\s+|the\s+)?(?:trips?|itinerary)(?:\s+tab)?))?'
     r'|(?:save|store)\s+(?:it\s+|this\s+)?(?:to|in)\s+(?:my\s+|the\s+)?(?:trips?|itinerary)(?:\s+tab)?')
 _EN_SAVE_TAIL=r'(?:\s+(?:for\s+me|for\s+us|please|now|right\s+now|immediately|anyway|too))*'
 _EN_SAVE_LEAD=r'(?:(?:and|then|so|just|please|now|also|anyway)\s+)*'
 _EN_BARE_SAVE=re.compile(
     rf'{_EN_SAVE_LEAD}(?:{_EN_SAVE_CORE}){_EN_SAVE_TAIL}'
+    rf'|{_EN_SAVE_LEAD}plan\s+and\s+save\s+(?:it|this|(?:this|the|my)\s+(?:{_EN_CITY_ALT}\s+)?(?:trip|plan|itinerary)){_EN_SAVE_TAIL}'
     rf'|(?:please\s+)?plan\s+and\s+save\s+(?:(?:a|an)\s+)?(?:one[- ]day|full[- ]day|a\s+full\s+day|full\s+day|day)\s+'
-    rf'(?:(?:trip|itinerary)\s+)?(?:to|in)\s+[a-z]+'
+    rf'(?:(?:trip|itinerary)\s+)?(?:to|in)\s+{_EN_CITY_ALT}'
     rf'(?:\s+on\s+(?:usd|rmb|cny|eur|gbp)\s+\d+\s+a\s+day)?{_EN_SAVE_TAIL}'
     rf"|don't\s+forget\s+to\s+(?:{_EN_SAVE_CORE}){_EN_SAVE_TAIL}",re.I)
 
 _ZH_SAVE_CORE=(
-    r'(?:把(?:这份|这个|我的)?行程)?'
-    r'保存(?:这份行程|这个行程|行程|到(?:我的)?\s*(?:行程|trips?)(?:页|里)?)?(?:一下|吧)?')
+    rf'(?:把(?:这份|这个|我的)?(?:{_ZH_CITY_ALT})?行程)?'
+    rf'保存(?:(?:这份|这个|我的)?(?:{_ZH_CITY_ALT})?行程|到(?:我的)?\s*(?:行程|trips?)(?:页|里)?)?(?:一下|吧)?')
 _ZH_SAVE_LEAD=r'(?:(?:请|麻烦|现在|直接|立即|马上|就|那就|并|并且|然后)\s*)*'
 _ZH_TRIP_TARGET=r'(?:(?:不去|不坐|不要安排)[\u4e00-\u9fff]{1,6}的?)?[\u4e00-\u9fff]{0,8}(?:(?:一|1)[日天]游|行程|旅行|旅游|攻略)'
 _ZH_BARE_SAVE=re.compile(
@@ -357,7 +380,7 @@ _WAIVER_CLAUSE=re.compile(
 
 _PLAN_CLAUSE=re.compile(
     rf'(?:please\s+)?plan\s+(?:a\s+|an\s+)?(?:one[- ]day|full[- ]day|full\s+day|day)\s+'
-    rf'(?:(?:[a-z]+\s+)?(?:trip|itinerary)\s*)?(?:(?:to|in)\s+[a-z]+)?'
+    rf'(?:(?:{_EN_CITY_ALT}\s+)?(?:trip|itinerary)\s*)?(?:(?:to|in)\s+{_EN_CITY_ALT})?'
     rf'(?:\s+(?:without\s+{_EN_CONSTRAINT_NOUN}|with\s+no\s+{_EN_CONSTRAINT_NOUN}|on\s+(?:usd|rmb|cny|eur|gbp)\s+\d+\s+a\s+day))*'
     rf'|(?:请\s*)?(?:帮我|给我|帮我们)?(?:规划|安排|设计|做){_ZH_TRIP_TARGET}',re.I)
 
@@ -460,7 +483,7 @@ _CLAUSE_SPLIT=re.compile(
     r'[,，:：—–]|\s+(?:but|however|then)\s+'
     r'|\s+(?=nor\s+(?:do|have|is|are)\b)'
     r'|但是|不过'
-    r'|(?<=.)\s*(?=(?:并|并且|然后)(?:请|直接|立即|把|保存(?:$|[^一-龥]|这份|这个|行程|一下|吧|到)))',re.I)
+    r'|(?<=.)\s*(?=(?:并|并且)(?:请|直接|立即|把)|(?<!规划)(?<!安排)(?<!设计)(?<!做)(?:并|并且)保存(?:$|[^一-龥]|这份|这个|行程|一下|吧|到)|然后(?:请|直接|立即|把|保存(?:$|[^一-龥]|这份|这个|行程|一下|吧|到)))',re.I)
 _AND_SPLIT=re.compile(r'(?<!\bplan)\s+and\s+',re.I)
 _AND_CLAUSE_TRIGGER=re.compile(
     r'\b(?:save|store|i|we|this|the\s+(?:plan|itinerary)|my\s+(?:hotel|payment|visa|ticket)|no\s+subway|check|visit|book|buy|collect|apply|issue|pay)\b',re.I)
@@ -492,10 +515,12 @@ def _collapse_cjk_spaces(text):
 
 
 _ZH_BAD_TRIP_MOD=re.compile(
-    r'暂时|临时|暂定|备选|备用|替代|草稿|草案|试用|测试|示例|样例|练习|模拟|'
-    r'待确认|待审|待定|待批|未确认|未批准|未经|未同意|未授权|未审核|未决定|未定|'
+    r'暂时|临时|暂定|暂缓|备选|备用|替代|草稿|草案|草拟|试用|试行|测试|示例|样例|练习|模拟|虚构|假想|预演|演练|演示|'
+    r'非正式|不正式|不确定|不完整|不成熟|拟定|暂估|预估|预计|'
+    r'待确认|待审|待定|待批|待核实|待商议|未确认|未批准|未经|未同意|未授权|未审核|未决定|未定|未核实|未定稿|未最终|'
+    r'还没|没(?:有)?(?:批准|确认|同意|授权|审核|决定|定|核实|定稿|想好|过目|敲定)|尚未|暂未|'
     r'初步|假设|假如|旧(?:的|行程|计划|方案|攻略)|上次|以前|之前|昨天|后天|下周|下个月|'
-    r'再说|条件|可能|未必|先不|别(?!忘)|不要(?!安排)|不用')
+    r'再说|条件|可能|未必|先不|别(?!忘)|不要(?!安排(?!的|(?=$|[，,。！？.!?\s])))|不用')
 _EN_BAD_TRIP_DEST=re.compile(
     r'\b(?:to|in)\s+(?:unapproved|provisional|conditional|temporary|temp|draft|backup|test|testing|'
     r'sample|demo|example|mock|fake|old|pending|unconfirmed|optional|maybe|later|tomorrow|yesterday|'
@@ -866,7 +891,7 @@ def _nonplanning_erase_spans(text):
                        or _APPROVAL.search(text,start,end) is not None
                        or _ASK_USER.search(text,start,end) is not None)
         if not _is_closed_quote_span(text,start,end):
-            if has_sensitive or _UNCLOSED_QUOTE_CUE.search(text,start,end) is not None:
+            if has_sensitive or sensitive or _UNCLOSED_QUOTE_CUE.search(text,start,end) is not None:
                 return None
             continue
         if has_sensitive:
