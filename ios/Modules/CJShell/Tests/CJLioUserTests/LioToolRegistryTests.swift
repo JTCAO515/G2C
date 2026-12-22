@@ -173,4 +173,65 @@ struct LioToolRegistryTests {
         #expect(LioTab.initial(arguments: ["--lio-initial-tab", "trips"]) == .trips)
         #endif
     }
+
+    @Test func scanRouteResolvesKnownModesAndFallsBackToAskLio() throws {
+        let menuURL = try #require(URL(string: "go2china://tool/scan?mode=menu"))
+        let menuRoute = try #require(LioRoute(url: menuURL))
+        #expect(LioToolRegistry.scanInitialMode(for: menuRoute) == .menu)
+
+        let shopURL = try #require(URL(string: "go2china://tool/scan?mode=SHOP"))
+        let shopRoute = try #require(LioRoute(url: shopURL))
+        #expect(LioToolRegistry.scanInitialMode(for: shopRoute) == .shop)
+
+        for value in ["ask", "asklio", "ask-lio", "unknown", ""] {
+            let route = try #require(LioRoute(tool: .scan, parameters: ["mode": value]))
+            #expect(LioToolRegistry.scanInitialMode(for: route) == .askLio, "mode=\(value)")
+        }
+
+        let missingRoute = try #require(LioRoute(tool: .scan))
+        #expect(LioToolRegistry.scanInitialMode(for: missingRoute) == .askLio)
+    }
+
+    @Test func picksRouteParsesCategoryAndCityAndFallsBackToForYou() throws {
+        let cases: [(params: [String: String], category: LioPicksCategory, city: String?)] = [
+            ([:], .forYou, nil),
+            (["category": "for-you", "city": "  Beijing  "], .forYou, "beijing"),
+            (["category": "hotels", "city": "Shanghai"], .hotels, "shanghai"),
+            (["category": "food", "city": "   "], .food, nil),
+            (["category": "sights", "city": "Chengdu"], .sights, "chengdu"),
+            (["category": "unknown", "city": "XI'AN"], .forYou, "xi'an"),
+        ]
+        for item in cases {
+            let route = try #require(LioRoute(tool: .picks, parameters: item.params))
+            let resolved = LioToolRegistry.picksDestination(for: route)
+            #expect(resolved.category == item.category)
+            #expect(resolved.city == item.city)
+        }
+    }
+
+    @Test func legacyHotelsRouteRemainsRoutableWithCityWhileStandaloneStayCardHidden() throws {
+        #expect(!LioPlaceToolsFeature.standaloneStayCardShown)
+        #expect(!LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: true))
+        #expect(LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: false))
+        #expect(LioToolRegistry.entry(for: .hotels)?.placement == .routeOnly)
+
+        let availability = LioToolCatalog.Availability(taxi: true, currency: true, hotels: true, nearby: true,
+                                                       roadbook: true, transport: true, returnHotel: true,
+                                                       convenience: true)
+        let visible = LioToolCatalog.visible(availability)
+        #expect(visible.contains(.hotels))
+        let defaultCards = LioToolCatalog.cards(availability)
+        #expect(!defaultCards.contains(.hotels))
+        #expect(!LioToolCatalog.groupedCards(defaultCards + [.hotels], visible: visible).contains(.hotels))
+        let defaultHome = LioToolCatalog.home(cards: defaultCards + [.hotels], visible: visible)
+        #expect(!(defaultHome.quick + defaultHome.sections.flatMap(\.tools)).contains(.hotels))
+
+        let legacyCards = LioToolCatalog.cards(availability, standaloneStayCard: true)
+        #expect(legacyCards.contains(.hotels))
+        #expect(LioToolCatalog.groupedCards(legacyCards, visible: visible, standaloneStayCard: true).contains(.hotels))
+
+        let legacyURL = try #require(URL(string: "go2china://tool/hotels?city=shanghai"))
+        let route = try #require(LioRoute(url: legacyURL))
+        #expect(route.tool == .hotels && route["city"] == "shanghai")
+    }
 }

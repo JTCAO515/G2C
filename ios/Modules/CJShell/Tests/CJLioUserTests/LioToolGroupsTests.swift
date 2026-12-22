@@ -25,23 +25,33 @@ struct LioToolGroupsTests {
             attractionBooking: true, menuOrder: true, returnHotel: true, convenience: true)
         let cards = LioToolCatalog.cards(availability)
         let visible = LioToolCatalog.visible(availability)
-        // Wave 1 (PR-W1-1): default hides standalone Back to Hotel while keeping the route available.
+        // Wave 1 (PR-W1-1 / DEC-01): default hides standalone Back to Hotel and Stay while keeping both routes available.
         let defaultShown = LioToolCatalog.groupedCards(cards, visible: visible)
-        #expect(defaultShown.count == 10)
+        #expect(defaultShown.count == 9)
         #expect(!defaultShown.contains(.returnHotel))
-        #expect(LioToolCatalog.grouped(defaultShown).map(\.tools) == [[.taxi, .metro, .transport], [.hotels, .eatPlay],
+        #expect(!defaultShown.contains(.hotels))
+        #expect(LioToolCatalog.grouped(defaultShown).map(\.tools) == [[.taxi, .metro, .transport], [.eatPlay],
                                                                       [.showCards, .translation, .money], [.convenience, .localSupport]])
 
         let shown = LioToolCatalog.groupedCards(cards, visible: visible, standaloneReturnHotel: true)
         let sections = LioToolCatalog.grouped(shown)
-        #expect(cards.count == 9, "the plain grid keeps its nine cards")
-        #expect(shown.count == 11)
+        #expect(cards.count == 8, "the plain grid keeps its eight cards under DEC-01")
+        #expect(shown.count == 10)
         #expect(LioToolCatalog.Group.allCases == [.transit, .eatStay, .talkPay, .help])
         #expect(sections.map(\.group) == [.transit, .eatStay, .talkPay, .help])
-        #expect(sections.map(\.tools) == [[.taxi, .metro, .transport, .returnHotel], [.hotels, .eatPlay],
+        #expect(sections.map(\.tools) == [[.taxi, .metro, .transport, .returnHotel], [.eatPlay],
                                           [.showCards, .translation, .money], [.convenience, .localSupport]])
         #expect(sections.map { $0.group.title(.chinese) } == ["出行", "吃住", "沟通与支付", "求助"])
         #expect(sections.map { $0.group.title(.english) } == ["Getting around", "Eat & stay", "Talk & pay", "Help"])
+
+        // Regression check: opting back into both standalone cards restores the legacy 9/11 layout.
+        let legacyCards = LioToolCatalog.cards(availability, standaloneStayCard: true)
+        let legacyShown = LioToolCatalog.groupedCards(legacyCards, visible: visible,
+                                                      standaloneReturnHotel: true, standaloneStayCard: true)
+        #expect(legacyCards.count == 9)
+        #expect(legacyShown.count == 11)
+        #expect(LioToolCatalog.grouped(legacyShown).map(\.tools) == [[.taxi, .metro, .transport, .returnHotel], [.hotels, .eatPlay],
+                                                                     [.showCards, .translation, .money], [.convenience, .localSupport]])
     }
 
     @Test func everyToolsOwnBadgeNamesWhatItIsFor() {

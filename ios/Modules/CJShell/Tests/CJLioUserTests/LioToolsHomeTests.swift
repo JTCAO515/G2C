@@ -15,10 +15,15 @@ struct LioToolsHomeTests {
             #expect(home.quick == (hotel ? [.translation, .showCards, .returnHotel] : [.translation, .showCards]))
             let remaining = home.sections.flatMap(\.tools)
             #expect(remaining.contains(.localSupport))
-            #expect(remaining.contains(.hotels))
+            #expect(!remaining.contains(.hotels))
             let all = home.quick + remaining
             #expect(Set(all) == Set(LioToolCatalog.groupedCards(cards, visible: visible, standaloneReturnHotel: true)))
             #expect(all.count == Set(all).count)
+
+            let legacyCards = LioToolCatalog.cards(availability, standaloneStayCard: true)
+            let legacyHome = LioToolCatalog.home(cards: legacyCards, visible: visible,
+                                                 standaloneReturnHotel: true, standaloneStayCard: true)
+            #expect(legacyHome.sections.flatMap(\.tools).contains(.hotels))
         }
     }
 

@@ -165,9 +165,9 @@ enum LioPlaceToolsFeature {
         #endif
     }
 
-    /// Decoupled Stay card visibility (`PR-W1-1`): remains `true` until `Lio's Picks` ships in Toolkit (`PR-W1-2`/`PR-W1-5`),
-    /// after which Stay moves into `Lio's Picks → Hotels` while `go2china://tool/hotels?city=...` stays routable.
-    static let standaloneStayCardShown = true
+    /// Decoupled Stay card visibility (`PR-W1-1` / DEC-01): hidden once `Lio's Picks` is wired in Toolkit,
+    /// moving Stay into `Lio's Picks → Hotels` while `go2china://tool/hotels?city=...` stays routable.
+    static let standaloneStayCardShown = standaloneStayCardShown(picksInToolkit: true)
 
     static func standaloneStayCardShown(picksInToolkit: Bool) -> Bool {
         !picksInToolkit

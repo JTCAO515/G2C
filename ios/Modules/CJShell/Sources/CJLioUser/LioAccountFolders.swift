@@ -17,6 +17,11 @@ public enum LioAccountFolders {
     /// Details typed on the show cards (`LioShowCardDetailsStore`, #1572): one fixed file name.
     public static let showCardDetailsDirectoryName = LioShowCardDetailsStore.directoryName
 
+    /// On-device My Cards wallet (`LioMyCardsStore`): one fixed file name. Sign-out keeps the file in the
+    /// account's isolated folder; account deletion and invalid-session cleanup erase it (`LioMyCardsCleanup`,
+    /// Plan A in `docs/privacy/on-device-cleanup.md`).
+    public static let myCardsDirectoryName = LioMyCardsStore.directoryName
+
     /// The only file names a roadbook folder may hold; anything else keeps cleanup incomplete.
     public static func isRoadbookFileName(_ name: String) -> Bool {
         // Bytes, not characters: a hex letter followed by a combining mark must not pass.

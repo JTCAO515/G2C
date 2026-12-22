@@ -1,3 +1,4 @@
+import CryptoKit
 import Darwin
 import Foundation
 import Testing
@@ -600,5 +601,137 @@ import Testing
                 #expect(!source.contains(token), "\(path) must not contain \(token)")
             }
         }
+    }
+
+    @Test func accountFoldersRegistersMyCardsDirectoryName() {
+        #expect(LioAccountFolders.myCardsDirectoryName == LioMyCardsStore.directoryName)
+    }
+
+    @Test func savePhraseActionPersistsWhenCurrentAndFlagEnabled() throws {
+        let root = try temporaryDirectory("my-cards-save-phrase")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let maybeAction = LioMyCardsPhraseSaver.action(
+            featureEnabled: true,
+            messageDirectory: root,
+            hostHandler: nil,
+            isSessionValid: { true }
+        )
+        let action = try #require(maybeAction)
+
+        let inquiry = LioSavePhraseRequest(zh: "请问可以刷卡吗？", gloss: "Can I pay by card?", phraseKind: .inquiry)
+        let custom = LioSavePhraseRequest(zh: "少放辣，谢谢。", gloss: "Less spicy, please.", phraseKind: .customPhrase)
+        #expect(action(inquiry))
+        #expect(action(custom))
+
+        let store = LioMyCardsStore(directory: LioMyCardsStore.storageDirectory(inMessageDirectory: root),
+                                    isCurrent: { true })
+        let archive = try store.load(requiresReadableArchive: true)
+        #expect(archive.phrases.count == 2)
+        #expect(archive.phrases[0].chinese == "少放辣，谢谢。")
+        #expect(archive.phrases[0].english == "Less spicy, please.")
+        #expect(archive.phrases[0].titleZH == "常用短句")
+        #expect(archive.phrases[1].chinese == "请问可以刷卡吗？")
+        #expect(archive.phrases[1].titleZH == "询问短句")
+    }
+
+    @Test func savePhraseActionReturnsFalseWithoutOverwritingCorruptArchive() throws {
+        let root = try temporaryDirectory("my-cards-save-corrupt")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let directory = LioMyCardsStore.storageDirectory(inMessageDirectory: root)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        let file = directory.appendingPathComponent(LioMyCardsStore.fileName)
+        let corrupt = Data("{corrupt-my-cards".utf8)
+        try corrupt.write(to: file)
+        let beforeHash = Data(SHA256.hash(data: corrupt))
+
+        let maybeAction = LioMyCardsPhraseSaver.action(
+            featureEnabled: true,
+            messageDirectory: root,
+            hostHandler: nil,
+            isSessionValid: { true }
+        )
+        let action = try #require(maybeAction)
+        let request = LioSavePhraseRequest(zh: "请给我温水。", gloss: "Warm water, please.", phraseKind: .customPhrase)
+        #expect(!action(request))
+
+        let afterBytes = try Data(contentsOf: file)
+        #expect(afterBytes == corrupt)
+        #expect(Data(SHA256.hash(data: afterBytes)) == beforeHash)
+    }
+
+    @Test func savePhraseActionReturnsFalseWhenSessionStale() throws {
+        let root = try temporaryDirectory("my-cards-save-stale")
+        defer { try? FileManager.default.removeItem(at: root) }
+        @MainActor final class SessionFlag { var current = true }
+        let flag = SessionFlag()
+        let maybeAction = LioMyCardsPhraseSaver.action(
+            featureEnabled: true,
+            messageDirectory: root,
+            hostHandler: nil,
+            isSessionValid: { flag.current }
+        )
+        let action = try #require(maybeAction)
+        flag.current = false
+
+        let request = LioSavePhraseRequest(zh: "洗手间在哪里？", gloss: "Where is the restroom?", phraseKind: .inquiry)
+        #expect(!action(request))
+        let file = LioMyCardsStore.storageDirectory(inMessageDirectory: root)
+            .appendingPathComponent(LioMyCardsStore.fileName)
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+    }
+
+    @Test func savePhraseActionNilWhenFeatureDisabled() throws {
+        let root = try temporaryDirectory("my-cards-save-disabled")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let action = LioMyCardsPhraseSaver.action(
+            featureEnabled: false,
+            messageDirectory: root,
+            hostHandler: nil,
+            isSessionValid: { true }
+        )
+        #expect(action == nil)
+    }
+
+    @Test func myCardsSourcesResolveMatchesHotelCityAndHidesMismatch() throws {
+        let root = try temporaryDirectory("my-cards-resolve-city")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let roadbookDir = LioAccountFolders.roadbooks(inMessageDirectory: root)
+        let hotelStore = LioReturnHotelStore(directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: root),
+                                             isCurrent: { true })
+        try hotelStore.save(sampleHotel(roomNumber: "1806", phone: "010 8888 9999"))
+
+        let maybeMatched = LioMyCardsSources.resolve(
+            explicit: nil,
+            roadbookDirectory: roadbookDir,
+            ownerKey: "env/acct-1",
+            currentCity: "Beijing",
+            isCurrent: { true }
+        )
+        let matched = try #require(maybeMatched)
+        let model = LioMyCardsModel()
+        model.bind(sources: matched)
+        model.reload()
+        #expect(model.visibleHotel?.nameZH == "北京王府井希尔顿酒店")
+        let content = try #require(model.visibleHotel?.driverShowCardContent)
+        let rendered = ([content.leadZH, content.mainZH, content.noteZH, content.noteEN].compactMap { $0 }
+                        + content.detailsZH + content.english).joined(separator: "\n")
+        #expect(!rendered.contains("1806"))
+        #expect(!rendered.contains("8888"))
+
+        let maybeMismatched = LioMyCardsSources.resolve(
+            explicit: nil,
+            roadbookDirectory: roadbookDir,
+            ownerKey: "env/acct-1",
+            currentCity: "Shanghai",
+            isCurrent: { true }
+        )
+        let mismatched = try #require(maybeMismatched)
+        model.bind(sources: mismatched)
+        model.reload()
+        #expect(model.hotel != nil)
+        #expect(model.cityMismatch)
+        #expect(model.visibleHotel == nil)
+        #expect(model.cardCount == 0)
     }
 }
