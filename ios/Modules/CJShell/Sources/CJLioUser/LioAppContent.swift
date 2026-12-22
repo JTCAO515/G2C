@@ -58,7 +58,8 @@ public final class LioAppContent {
 
     init(directory root: URL, build: Int, publicKey: Data, origin: URL, target: LioContentTarget = .local,
          fetch: @escaping Fetch, clock: @escaping () -> Date, draw: () -> Int) throws {
-        guard build == 103, root.isFileURL, target.accepts(origin) else { throw Failure.target }
+        // Allow only the approved 103...104 range; the scope digest below isolates cache directories per build.
+        guard (103...104).contains(build), root.isFileURL, target.accepts(origin) else { throw Failure.target }
         self.target = target
         self.key = try Curve25519.Signing.PublicKey(rawRepresentation: publicKey)
         self.clock = clock
