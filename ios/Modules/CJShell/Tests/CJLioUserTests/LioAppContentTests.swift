@@ -73,14 +73,14 @@ import Testing
         return try signed(content)
     }
 
-    func payload(_ revision: Int, _ png: Data? = nil, rollout: Int = 10_000) -> [String: Any] {
+    func payload(_ revision: Int, _ png: Data? = nil, rollout: Int = 10_000, build: Int = 103) -> [String: Any] {
         let hotel: [String: Any] = [
             "id": ids[0], "intro_short_zh": "合成介绍 \(revision)", "intro_short_en": "Fixture \(revision)",
             "source": "curated-bj-01", "verified_at": now - 60, "valid_until": now + 100
         ]
         var value: [String: Any] = [
             "schema": "g2c.content.1", "environment": "local", "channel": "internal", "city": "beijing",
-            "capabilities": ["metro_tile", "hotel_intro", "stay_order"], "min_build": 103, "max_build": 103,
+            "capabilities": ["metro_tile", "hotel_intro", "stay_order"], "min_build": build, "max_build": build,
             "issued_at": now, "expires_at": now + 600, "rollout_bps": rollout, "revision": revision,
             "metro_tile": NSNull(), "hotels": [hotel], "stay_order": Array(ids.reversed())
         ]
@@ -110,6 +110,7 @@ import Testing
 
 @MainActor struct LioAppContentTests {
     @Test func signedBetaBuildAndExactAnonymousResourcePaths() throws {
+        // LioBetaContent stays strictly bound to the authorized internal-103 channel (build "103" only).
         for value: String? in [nil, "102", "104", "0103", "103 "] {
             #expect(!LioBetaContent.eligible(build: value, beta: true, device: true))
         }
@@ -129,6 +130,46 @@ import Testing
         #expect(!LioContentTarget.local.accepts(endpoint))
         #expect(!target.accepts(ContentFixture().origin))
         #expect(try LioContentTarget.local.request(ContentFixture().origin).value(forHTTPHeaderField: "X-G2C-Content") == nil)
+    }
+
+    @Test func controlledBuildRangeIsolatesCachesPerBuild() async throws {
+        let f = ContentFixture()
+        defer { try? f.remove() }
+        for rejectedBuild in [0, 102, 105] {
+            #expect(throws: LioAppContent.Failure.target) { try f.client(build: rejectedBuild) }
+        }
+        let build103 = try f.client(build: 103)
+        let build104 = try f.client(build: 104)
+        let doc103 = try f.signed(f.payload(1, build: 103))
+        let doc104 = try f.signed(f.payload(2, build: 104))
+        var spanning = f.payload(3, build: 103)
+        spanning["max_build"] = 104
+        let docSpanning = try f.signed(spanning)
+
+        f.document = doc103
+        #expect(try await build103.refresh(city: "beijing") == .adopted(1))
+        #expect(try build104.restore(city: "beijing") == nil)
+        await f.rejected(build104, keeping: nil)
+
+        // LioContentManifest pins exact min_build == max_build == build until multi-build manifests are authorized.
+        f.document = docSpanning
+        await f.rejected(build103, keeping: 1)
+        await f.rejected(build104, keeping: nil)
+
+        f.document = doc104
+        #expect(try await build104.refresh(city: "beijing") == .adopted(2))
+        await f.rejected(build103, keeping: 1)
+        #expect(try f.client(build: 103).restore(city: "beijing") == 1)
+        #expect(try f.client(build: 104).restore(city: "beijing") == 2)
+
+        let installation = f.directory.appending(path: "one")
+        let scopes = try FileManager.default.contentsOfDirectory(at: installation, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent != "bucket" }
+        #expect(scopes.count == 2)
+        for scope in scopes {
+            #expect(FileManager.default.fileExists(atPath: scope.appending(path: "beijing.plist").path))
+        }
+        #expect(f.requests.allSatisfy { $0 == "/v1/app-content/beijing.json" })
     }
 
     @Test func betaAndLocalRejectEachOthersSignedContentsAndKeepSeparateStorage() async throws {

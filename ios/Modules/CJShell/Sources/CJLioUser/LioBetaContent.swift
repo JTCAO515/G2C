@@ -54,6 +54,8 @@ public final class LioBetaContent {
         self.makeClient = makeClient
     }
 
+    // Keep the signed HK Beta remote channel locked to build 103 (internal-103 header, G2CInternalContent103,
+    // and LioBetaContentRow label) even though LioAppContent admits builds 103...104.
     static func eligible(build: String?, beta: Bool, device: Bool) -> Bool {
         build == "103" && beta && device
     }
