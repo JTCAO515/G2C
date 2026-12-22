@@ -1634,17 +1634,41 @@ _STEP_NEGATED_OFFICE = _r(
 # Hard line breaks are preserved on a parallel copy so newline-delimited lists keep their boundary.
 _ZH_POST_BOUND = r'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;\n]|但|不过|可是|而是)'
 _ZH_POST_NEG_PREFIX = r'(?:都|均|也)?(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:再)?'
+_ZH_POST_POLICE_VERBS = r'(?:前往|联系|报案|拨?打|去|到|找|拨|管|通知)'
+_ZH_POST_OFFICE_VERBS = r'(?:前往|联系|拨?打|去|到|找|拨|管|通知)'
+_ZH_POST_CONJ = r'\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+'
+_ZH_POST_POLICE_TARGET = (
+    rf'(?:{_ZH_NEG_PLACE})?(?:110(?!\d|(?:\.\d+)?\s*+(?:元|块|人民币|yuan|rmb|cny))|警方|公安(?:局|机关)?+|派出所|警察)'
+)
+_ZH_POST_OFFICE_TARGET = rf'{_ZH_OFFICE_MOD}{_ZH_OFFICE}'
+_ZH_POST_POLICE_PEER = rf'\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?(?:110|警方|公安(?:局|机关)?|派出所|警察)'
+_ZH_POST_OFFICE_PEER = rf'{_ZH_POST_CONJ}{_ZH_POST_OFFICE_TARGET}'
+_ZH_POST_SEP = r'[ \t,]*+(?:\n[ \t]*+)?'
+_EN_POST_POLICE_PEER = (
+    r'(?:\s*+(?:,\s*+)?(?:or|nor)\s++|\s++and\s++)'
+    rf'(?:(?:the|your)\s++(?:{_EN_LOCAL}\s++)?)?(?:110|police(?:\s++station)?)'
+)
+_EN_POST_PASSIVE = r"(?:doesn't|does not|don't|do not|shouldn't|should not|needn't|need not)\s++(?:(?:need|have)\s++to\s++)?be\s++"
+_EN_POST_POLICE_NEG = rf"(?:{_EN_POST_POLICE_PEER})?\s++{_EN_POST_PASSIVE}(?:called|dialed|dialled|contacted|visited|notified)\b"
+_EN_POST_OFFICE_NEG = rf"\s++{_EN_POST_PASSIVE}(?:contacted|visited|called|notified)\b"
+_ZH_POST_TARGET_BARE = (
+    rf'(?:{_ZH_POST_POLICE_TARGET}|{_ZH_POST_OFFICE_TARGET}'
+    rf'|\b(?:{_EN_MOD_BODY}\s++)?(?:police(?:\s++station)?+|{_EN_OFFICE})\b)'
+)
+_ZH_POST_END_SAFE = rf'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;]|但|不过|可是|而是|\n(?!{_ZH_POST_TARGET_BARE}))'
 _ZH_POST_TARGET_START = (
-    rf'(?:(?:{_ZH_NEG_PLACE})?(?:110(?!\d|(?:\.\d+)?\s*+(?:元|块|人民币|yuan|rmb|cny))|警方|公安(?:局|机关)?|派出所|警察'
-    rf'|{_ZH_OFFICE_MOD}{_ZH_OFFICE})'
-    rf'|\b(?:{_EN_MOD_BODY}\s++)?(?:police|{_EN_OFFICE})\b)(?![ \t]*+{_ZH_POST_NEG_PREFIX})'
+    rf'(?:{_ZH_POST_POLICE_TARGET}'
+    rf'(?!(?:{_ZH_POST_POLICE_PEER})?{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_END_SAFE}|{_EN_POST_POLICE_NEG})'
+    rf'|{_ZH_POST_OFFICE_TARGET}'
+    rf'(?!(?:{_ZH_POST_OFFICE_PEER})?{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_END_SAFE})'
+    rf'|\b(?:{_EN_MOD_BODY}\s++)?police(?:\s++station)?+\b'
+    rf'(?!{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}(?:{_ZH_POST_POLICE_VERBS}|报警){_ZH_POST_END_SAFE}|{_EN_POST_POLICE_NEG})'
+    rf'|\b(?:{_EN_MOD_BODY}\s++)?{_EN_OFFICE}\b'
+    rf'(?!{_ZH_POST_SEP}{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_END_SAFE}|{_EN_POST_OFFICE_NEG}))'
 )
 # When a negation starts on a new line, a trailing newline followed by another target belongs to that next object
 # ("先去派出所\n不用联系\n本国使馆。"), whereas a non-target continuation keeps the post-negation ("本国使馆\n不用联系\n记得带证件。").
 _ZH_POST_BOUND_NL = rf'(?:[ \t]*+(?:了|吧))?[ \t]*+(?:$|[,.?!。？！、;]|但|不过|可是|而是|\n(?!{_ZH_POST_TARGET_START}))'
-_ZH_POST_POLICE_VERBS = r'(?:前往|联系|报案|拨?打|去|到|找|拨|管|通知)'
-_ZH_POST_OFFICE_VERBS = r'(?:前往|联系|拨?打|去|到|找|拨|管|通知)'
-_ZH_POST_POLICE_PEER = rf'\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?(?:110|警方|公安(?:局|机关)?|派出所|警察)'
 _ZH_LEFT_POLICE_PEER = re.compile(
     rf'(?:(?<!\d)110(?!\d)|警方|公安(?:局|机关)?|派出所|警察)\s*+(?:(?:,\s*+)?(?:或者?|以及)|[和及、/])\s*+(?:{_ZH_NEG_PLACE})?\s*+$',
     _I)
@@ -1652,21 +1676,16 @@ _ZH_POST_STATION_ALARM = _r(
     rf'(?<!\s)[ \t]*+{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND}',
     rf'(?<!\s)\n{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND_NL}')
 _ZH_STATIONS = frozenset(('派出所', '公安局', '公安机关'))
-_EN_POST_POLICE_PEER = (
-    r'(?:\s*+(?:,\s*+)?(?:or|nor)\s++|\s++and\s++)'
-    r'(?:the\s++(?:(?:local|nearest|closest|nearby)\s++)?)?(?:110|police(?:\s++station)?)'
-)
-_EN_POST_PASSIVE = r"(?:doesn't|does not|don't|do not|shouldn't|should not|needn't|need not)\s++(?:(?:need|have)\s++to\s++)?be\s++"
 _POST_NEG_POLICE = _r(
     rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?[ \t]*+{_ZH_POST_NEG_PREFIX}{_ZH_POST_POLICE_VERBS}{_ZH_POST_BOUND}',
     rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?\n{_ZH_POST_NEG_PREFIX}{_ZH_POST_POLICE_VERBS}{_ZH_POST_BOUND_NL}',
     rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?[ \t]*+{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND}',
     rf'(?<!\s)(?:{_ZH_POST_POLICE_PEER})?\n{_ZH_POST_NEG_PREFIX}报警{_ZH_POST_BOUND_NL}',
-    rf"(?<!\s)(?:\s++station)?(?:{_EN_POST_POLICE_PEER})?\s++{_EN_POST_PASSIVE}(?:called|dialed|dialled|contacted|visited|notified)\b")
+    rf"(?<!\s)(?:\s++station)?{_EN_POST_POLICE_NEG}")
 _POST_NEG_OFFICE = _r(
     rf'(?<!\s)[ \t]*+{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND}',
     rf'(?<!\s)\n{_ZH_POST_NEG_PREFIX}{_ZH_POST_OFFICE_VERBS}{_ZH_POST_BOUND_NL}',
-    rf"(?<!\s)\s++{_EN_POST_PASSIVE}(?:contacted|visited|called|notified)\b")
+    rf"(?<!\s){_EN_POST_OFFICE_NEG}")
 # A reported quote alone is not a new instruction. Quotes around a number or office name still
 # belong to the surrounding action ("请拨打「110」", "不需要联系「本国大使馆」").
 _REPORTED_STEP = _r(
