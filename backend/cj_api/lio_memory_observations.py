@@ -13,9 +13,11 @@ Pure, zero-migration module. Enforces three hard red lines from `memory-plan-v3.
    confirmation card is already shown this turn; `compute_candidate_baseline()` outputs only numeric
    counts/rates under safe canonical keys with zero traveller words or PII.
 """
+import copy
 from dataclasses import dataclass, field
 import re
 from typing import Mapping, Sequence
+import unicodedata
 
 from .lio_memory_chat_actions import (
     FREE_TEXT_SLOTS,
@@ -93,10 +95,9 @@ _BLOCKED_SLOTS = frozenset({'diet', 'health', 'medical', 'body', 'mobility', 're
 _OPAQUE_FIELDS = frozenset({'event_id', 'message_id', 'session_id', 'trip_id', 'timestamp', 'seen_at',
                             'created_at', 'last_seen_at'})
 
-# Word-boundary and phrase patterns evaluated across raw, detection, and leetspeak views.
-_BLOCKED_TEXT_RE = re.compile(
+# Word-boundary and phrase patterns evaluated across raw, detection, NFD-folded, and leetspeak views.
+_BLOCKED_ASCII_BODY = (
     # Allergies & food reactions
-    r'(?<![a-z])(?:'
     r'allerg\w*|anaphyla\w*|epi[\s\-_.]*pens?|adrenalin\w*|auto[\s\-_.]*injector\w*|'
     r'intoleran\w*|celiac|coeliac|gluten|lactose|histamine|fodmap|sulfit\w*|sulphit\w*|'
     r'peanuts?|tree\s*nuts?|nuts?|walnuts?|cashews?|almonds?|hazelnuts?|pecans?|pistachios?|'
@@ -122,8 +123,13 @@ _BLOCKED_TEXT_RE = re.compile(
     r'pregnan\w*|postpartum|breastfeed\w*|maternity|menstruat\w*|period\s*pain|cramps?|'
     r'disabilit\w*|disabled|handicap\w*|amput\w*|wheelchair\w*|crutch\w*|rollator|walker|'
     r'step[\s\-_.]*free|barrier[\s\-_.]*free|accessibility|accessible\s*(?:route|path|entrance|toilet|room)|'
-    r'less\s*walk\w*|low[\s\-_.]*walk\w*|slow[\s\-_.]*walk\w*|fewer\s*steps?|avoid\s*(?:stairs?|steps?|hills?)|'
-    r'no\s*(?:stairs?|steps?)|can.?t\s*(?:walk|climb)|cannot\s*(?:walk|climb)|'
+    r'less[\s\-_.]*walk\w*|low[\s\-_.]*walk\w*|slow[\s\-_.]*walk\w*|fewer\s*steps?|avoid\s*(?:stairs?|steps?|hills?)|'
+    r'no\s*(?:stairs?|steps?)|'
+    r'low[\s\-_.]*stamina|(?:get[\s\-_.]*)?tired[\s\-_.]*easily|'
+    r'(?:don[\'’‘ʼ′＇]?t|doesn[\'’‘ʼ′＇]?t|do[\s\-_.]*not|does[\s\-_.]*not|can[\'’‘ʼ′＇]?t|cannot|won[\'’‘ʼ′＇]?t|never)[\s\-_.]*(?:'
+    r'climb(?:[\s\-_.]*(?:stairs?|steps?|hills?))?|walk(?:[\s\-_.]*(?:far|long|much))?|'
+    r'eat[\s\-_.]*(?:pork|beef|meat|fish|seafood|shellfish|dairy|eggs?|gluten|nuts?|peanuts?|spicy|carbs?|sugar|salt|oil)|'
+    r'drink)|'
     r'bad\s*(?:knee|knees|back|leg|legs|hip|hips|heart|stomach|eyes?)|'
     r'heart\s*(?:problem|issue|condition|disease|attack|failure)|knee\s*pain|back\s*pain|joint\s*pain|'
     r'mobility|gait|limp(?:ing)?|posture|step[\s\-_.]*rate|step[\s\-_.]*count|stride|cadence|'
@@ -137,7 +143,7 @@ _BLOCKED_TEXT_RE = re.compile(
     # Religion, faith & worship practices
     r'religio\w*|faith|muslim\w*|islam\w*|halal|halaal|ramadan|eid|salah|namaz|quran|koran|'
     r'prayer\w*|pray(?:s|ing|ed)?|mosque\w*|church\w*|christian\w*|catholic\w*|protestant\w*|'
-    r'orthodox|baptis\w*|gospel|sunday\s*(?:service|mass)|attend(?:ing)?\s*mass|jesus|'
+    r'orthodox|baptis\w*|gospel|sunday\s*(?:service|mass)|(?:attend(?:ing)?|go[\s\-_.]*to)[\s\-_.]*mass|mass|jesus|'
     r'buddhis\w*|temple\s*(?:worship|prayer)|monk\w*|jewish|judaism|kosher|shabbat|sabbath|'
     r'synagogue\w*|rabbi|hindu\w*|sikh\w*|taoist\w*|taoism|jain\w*|shinto|'
     r'fasting|fast\s*on\s*(?:friday|wednesday)|lent|scripture\w*|worship\w*|'
@@ -145,23 +151,27 @@ _BLOCKED_TEXT_RE = re.compile(
     # Diet, dietary restrictions, eating habits, tastes & alcohol
     r'diet\w*|eating\s*(?:habit|pattern|rule|disorder|schedule|style|restriction)s?|'
     r'meal\s*(?:pattern|habit|restriction|schedule|time|timing)s?|'
+    r'regular[\s\-_.]*meals?|eat[\s\-_.]*light|light[\s\-_.]*meals?|'
+    r'late[\s\-_.]*dinner|early[\s\-_.]*breakfast|'
     r'food\s*(?:habit|pattern|restriction|rule|avoid\w*|sensitiv\w*|intoleran\w*)|'
     r'vegetarian\w*|vegan\w*|veggie\w*|pescatarian\w*|plant[\s\-_.]*based|carnivore|paleo|'
     r'keto\w*|low[\s\-_.]*carb\w*|low[\s\-_.]*sugar|sugar[\s\-_.]*free|no[\s\-_.]*sugar|'
     r'low[\s\-_.]*sodium|low[\s\-_.]*salt|salt[\s\-_.]*free|low[\s\-_.]*fat|fat[\s\-_.]*free|'
-    r'low[\s\-_.]*calorie|calori\w*|intermittent\s*fast\w*|skip(?:ping)?\s*(?:breakfast|meals?)|'
+    r'low[\s\-_.]*calorie|calori\w*|intermittent\s*fast\w*|skip(?:ping)?[\s\-_.]*(?:breakfast|lunch|dinner|meals?)|'
     r'binge|anorex\w*|bulim\w*|picky\s*eater|portion\s*size|appetite|nutrition\w*|'
-    r'no\s*(?:pork|beef|meat|fish|seafood|garlic|onion|cilantro|coriander|msg|sugar|salt|oil)|'
+    r'no[\s\-_.]*(?:pork|beef|meat|fish|seafood|garlic|onion|cilantro|coriander|msg|sugar|salt|oil|carbs?|drink|alcohol|beer|wine)|'
     r'(?:pork|beef|meat|dairy|egg|nut|peanut|gluten|soy|sesame|wheat|sugar|salt|alcohol)[\s\-_.]*free|'
     r'spic(?:y|e|iness)|non[\s\-_.]*spicy|mild\s*food|sweet\s*(?:food|tooth|flavo[u]?r)|'
     r'salty\s*(?:food|flavo[u]?r)|sour\s*(?:food|flavo[u]?r)|savory\s*(?:food|flavo[u]?r)|'
     r'taste\s*(?:preference|profile)|flavo[u]?r\s*preference|'
-    r'alcohol\w*|sober|teetotal\w*|non[\s\-_.]*drinker|no\s*(?:drink|alcohol|beer|wine)|'
+    r'alcohol\w*|sober|teetotal\w*|non[\s\-_.]*drinker|'
     r'beer|wine|baijiu|liquor|vodka|whisk(?:e)?y|cocktails?|caffeine|decaf|'
-    r'jie[\s\-_.]*kou|su[\s\-_.]*shi|yin[\s\-_.]*shi|bu[\s\-_.]*chi[\s\-_.]*(?:la|zhu|niu|rou)|'
+    r'jie[\s\-_.]*kou|ji[\s\-_.]*kou|su[\s\-_.]*shi|yin[\s\-_.]*shi|bu[\s\-_.]*chi[\s\-_.]*(?:la|zhu|niu|rou)|'
     r'chi[\s\-_.]*su|bu[\s\-_.]*he[\s\-_.]*jiu'
-    r')(?![a-z])|'
-    # Chinese terms (simplified & traditional)
+)
+
+# Chinese terms (simplified & traditional)
+_BLOCKED_ZH_BODY = (
     r'过敏|過敏|致敏|过敏原|過敏原|敏感体质|敏感體質|起疹|疹子|皮疹|荨麻疹|蕁麻疹|肿胀|腫脹|休克|'
     r'乳糖不耐|麸质|麩質|乳糜泻|乳糜瀉|蚕豆病|蠶豆病|'
     r'花生|坚果|堅果|核桃|腰果|杏仁|榛子|海鲜|海鮮|虾|蝦|蟹|龙虾|龍蝦|贝类|貝類|生蚝|生蠔|牡蛎|牡蠣|扇贝|扇貝|'
@@ -175,10 +185,12 @@ _BLOCKED_TEXT_RE = re.compile(
     r'帕金森|痴呆|阿兹海默|阿茲海默|贫血|貧血|甲亢|甲减|甲減|湿疹|濕疹|鼻炎|皮炎|银屑病|銀屑病|'
     r'手术|手術|化疗|化療|放疗|放療|透析|洗肾|洗腎|医院|醫院|诊所|診所|医生|醫生|就医|就醫|'
     r'处方|處方|服药|服藥|吃药|吃藥|药物|藥物|血型|体检|體檢|疫苗|康复|康復|受伤|受傷|'
+    r'腰椎|颈椎|頸椎|脚伤|腳傷|骨折|扭伤|扭傷|瘸|(?<![左右前])拐(?![弯彎角])|'
     r'怀孕|懷孕|孕妇|孕婦|孕期|备孕|備孕|产后|產後|哺乳|生理期|经期|經期|痛经|痛經|大姨妈|大姨媽|'
     r'残疾|殘疾|残障|殘障|行动不便|行動不便|行动困难|行動困難|腿脚不便|腿腳不便|腿疼|腿痛|膝盖|膝蓋|腰疼|腰痛|背痛|'
-    r'轮椅|輪椅|拐杖|助行|无障碍|無障礙|少走路|少爬坡|少台阶|少台階|少臺階|爬不动|爬不動|走不动|走不動|'
-    r'步频|步頻|步数|步數|配速|心率|血氧|体温|體溫|体检|'
+    r'轮椅|輪椅|拐杖|助行|无障碍|無障礙|少走路|少走点|少走點|少走|慢走|少爬坡|台阶|台階|臺階|'
+    r'体力差|體力差|容易累|易累|多休息|爬不动|爬不動|走不动|走不動|'
+    r'步频|步頻|步数|步數|配速|心率|血氧|体温|體溫|'
     r'体重|體重|身高|身材|体型|體型|体脂|體脂|肥胖|偏胖|太胖|超重|减肥|減肥|瘦身|减脂|減脂|偏瘦|太瘦|矮个|矮個|'
     r'左撇子|色盲|色弱|近视|近視|远视|遠視|老花|散光|视力|視力|盲人|失明|听力|聽力|耳聋|耳聾|失聪|失聰|'
     r'恐高|怕高|畏高|晕高|暈高|幽闭恐惧|幽閉恐懼|'
@@ -187,20 +199,27 @@ _BLOCKED_TEXT_RE = re.compile(
     r'佛教|佛祖|信佛|拜佛|礼佛|禮佛|寺庙|寺廟|烧香|燒香|吃斋|吃齋|持斋|持齋|守斋|守齋|斋戒|齋戒|斋饭|齋飯|'
     r'犹太|猶太|洁食|潔食|安息日|拉比|印度教|锡克|錫克|道教|神道|念经|念經|诵经|誦經|'
     r'饮食|飲食|膳食|忌口|进食|進食|食谱|食譜|餐食|饮食规律|飲食規律|饮食习惯|飲食習慣|用餐规律|用餐規律|'
-    r'吃辣|不吃辣|少辣|微辣|中辣|重辣|特辣|怕辣|嗜辣|辣度|辛辣|辣椒|麻辣|香辣|辣味|无辣不欢|免辣|'
+    r'吃辣|不吃辣|少辣|微辣|中辣|重辣|特辣|怕辣|嗜辣|辣度|辛辣|辣椒|麻辣|香辣|辣味|无辣不欢|無辣不歡|免辣|'
     r'清淡|重口|甜口|咸口|鹹口|酸口|甜味|咸味|鹹味|酸味|'
-    r'吃素|素食|纯素|純素|全素|奶蛋素|蛋奶素|素菜|素餐|荤素|葷素|不吃肉|不吃猪|不吃豬|不吃牛|不吃荤|不吃葷|'
+    r'吃素|素食|纯素|純素|全素|奶蛋素|蛋奶素|素菜|素餐|荤素|葷素|荤食|葷食|不吃肉|不吃猪|不吃豬|不吃牛|不吃荤|不吃葷|'
+    r'不吃早[饭飯]|不吃午[饭飯]|不吃晚[饭飯]|跳[过過](?:早[餐饭飯]|午[餐饭飯]|晚[餐饭飯])|'
     r'不吃蒜|不吃葱|不吃蔥|不吃香菜|不放味精|'
     r'低糖|无糖|無糖|控糖|少糖|不加糖|少盐|少鹽|低盐|低鹽|低脂|少油|低卡|热量|熱量|卡路里|'
     r'生酮|低碳|轻断食|輕斷食|断食|斷食|节食|節食|暴食|厌食|厭食|偏食|挑食|饭量|飯量|食量|空腹|'
     r'早饭规律|早飯規律|午饭规律|午飯規律|晚饭很晚|晚飯很晚|宵夜|夜宵|'
     r'喝酒|饮酒|飲酒|戒酒|醉酒|忌酒|不碰酒|滴酒不沾|酒量|酒精|啤酒|红酒|紅酒|白酒|黄酒|黃酒|米酒|'
-    r'葡萄酒|鸡尾酒|雞尾酒|酒吧|清吧|小酒馆|小酒館|小酌|咖啡因|无咖啡因',
+    r'葡萄酒|鸡尾酒|雞尾酒|酒吧|清吧|小酒馆|小酒館|小酌|咖啡因|无咖啡因'
+)
+
+_BLOCKED_ASCII_LOWER_RE = re.compile(rf'(?<![a-z])(?=[a-z])(?:{_BLOCKED_ASCII_BODY})(?![a-z])')
+_BLOCKED_ZH_RE = re.compile(_BLOCKED_ZH_BODY)
+_BLOCKED_TEXT_RE = re.compile(
+    rf'(?<![a-z])(?=[a-z])(?:{_BLOCKED_ASCII_BODY})(?![a-z])|{_BLOCKED_ZH_BODY}',
     re.IGNORECASE,
 )
 
 # Compact (separator-stripped) unambiguous terms catching `a*l*l*e*r*g*y`, `v_e_g_a_n`, `过/敏`, `糖·尿·病`.
-_COMPACT_BLOCKED_RE = re.compile(
+_COMPACT_ASCII_BODY = (
     r'allergy|allergic|allergen|anaphylax|epipen|adrenaline|intoleran|celiac|coeliac|gluten|lactose|'
     r'peanut|treenut|walnut|cashew|almond|hazelnut|shellfish|shrimp|prawn|lobster|oyster|scallop|'
     r'dairy|wheat|buckwheat|sesame|'
@@ -211,73 +230,162 @@ _COMPACT_BLOCKED_RE = re.compile(
     r'medication|medicine|prescription|surgery|hospital|clinic|diagnosis|bloodtype|vaccine|'
     r'pregnant|pregnancy|postpartum|breastfeed|menstruat|disability|disabled|wheelchair|crutch|'
     r'stepfree|barrierfree|lesswalking|lowwalk|slowwalk|fewersteps|avoidstairs|nostairs|'
+    r'lowstamina|gettiredeasily|tiredeasily|'
+    r'dontclimbstairs|dontclimbsteps|doesntclimbstairs|cantclimb|cannotclimb|cantwalk|cannotwalk|'
     r'badknee|badback|badheart|badstomach|heartproblem|heartissue|heartcondition|heartattack|heartfailure|'
     r'kneepain|backpain|mobility|steprate|stepcount|cadence|walkingspeed|walkingpace|'
     r'heartrate|bloodoxygen|bodyweight|bodyfat|overweight|obese|obesity|weightloss|lefthanded|'
     r'colorblind|colourblind|acrophob|claustrophob|fearofheights|afraidofheights|'
     r'religion|religious|muslim|islam|halal|halaal|ramadan|salah|namaz|quran|koran|prayer|mosque|'
     r'christian|catholic|protestant|baptism|buddhist|buddhism|jewish|judaism|kosher|shabbat|sabbath|'
-    r'synagogue|hindu|sikh|taoist|jain|shinto|fasting|worship|'
+    r'synagogue|hindu|sikh|taoist|jain|shinto|fasting|worship|gotomass|attendmass|sundaymass|'
     r'dietary|eatinghabit|eatingpattern|eatingdisorder|mealpattern|mealschedule|foodrestriction|'
     r'foodavoid|vegetarian|vegan|pescatarian|plantbased|carnivore|ketogenic|lowcarb|lowsugar|'
     r'sugarfree|nosugar|lowsodium|lowsalt|lowfat|lowcalorie|calorie|intermittentfast|'
-    r'skipbreakfast|skipmeal|nopork|nobeef|nomeat|porkfree|beeffree|meatfree|dairyfree|eggfree|'
+    r'skipbreakfast|skiplunch|skipdinner|skipmeal|latedinner|earlybreakfast|regularmeal|eatlight|lightmeal|'
+    r'nopork|nobeef|nomeat|nocarbs|donteatpork|donteatbeef|donteatmeat|donteatspicy|'
+    r'doesnteatpork|doesnteatbeef|doesnteatmeat|donoteatpork|donoteatbeef|donoteatmeat|'
+    r'doesnoteatpork|doesnoteatbeef|doesnoteatmeat|dontdrink|doesntdrink|donotdrink|doesnotdrink|'
+    r'porkfree|beeffree|meatfree|dairyfree|eggfree|'
     r'nutfree|glutenfree|soyfree|sesamefree|wheatfree|alcoholfree|noalcohol|spicy|alcohol|sober|'
-    r'teetotal|caffeine|decaf|guomin|qingzhen|jiekou|yinshi|tangniaobing|gaoxueya|xiaochuan|'
-    r'xinzangbing|huaiyun|lunyi|konggao|shaozoulu|bupin|'
+    r'teetotal|caffeine|decaf|guomin|qingzhen|musilin|libai|zhaijie|jiekou|jikou|sushi|yinshi|'
+    r'buchila|buchizhu|buchiniu|buchirou|chisu|buhejiu|'
+    r'tangniaobing|gaoxueya|xiaochuan|xinzangbing|huaiyun|lunyi|konggao|shaozoulu|bupin'
+)
+_COMPACT_ZH_BODY = (
     r'过敏|過敏|致敏|乳糖|麸质|麩質|糖尿病|高血压|高血壓|低血压|低血壓|高血脂|哮喘|气喘|氣喘|'
     r'心脏病|心臟病|胃病|肠胃|腸胃|痛风|痛風|关节炎|關節炎|偏头痛|偏頭痛|抑郁|抑鬱|焦虑|焦慮|'
     r'失眠|癫痫|癲癇|癌症|肿瘤|腫瘤|手术|手術|化疗|化療|透析|胰岛素|胰島素|处方|處方|病史|疾病|'
-    r'生病|怀孕|懷孕|孕妇|孕婦|孕期|哺乳|残疾|殘疾|残障|殘障|轮椅|輪椅|拐杖|无障碍|無障礙|'
+    r'生病|腰椎|颈椎|頸椎|脚伤|腳傷|骨折|扭伤|扭傷|瘸|(?<![左右前])拐(?![弯彎角])|'
+    r'怀孕|懷孕|孕妇|孕婦|孕期|哺乳|残疾|殘疾|残障|殘障|轮椅|輪椅|拐杖|无障碍|無障礙|'
     r'盲人|失明|耳聋|耳聾|失聪|失聰|视力|視力|近视|近視|色盲|左撇子|体重|體重|身高|减肥|減肥|'
-    r'肥胖|超重|瘦身|体脂|體脂|步频|步頻|步数|步數|配速|心率|血氧|少走路|少台阶|少台階|少臺階|'
+    r'肥胖|超重|瘦身|体脂|體脂|步频|步頻|步数|步數|配速|心率|血氧|'
+    r'少走路|少走点|少走點|少走|慢走|少爬坡|台阶|台階|臺階|体力差|體力差|容易累|易累|多休息|'
     r'爬不动|爬不動|走不动|走不動|腿疼|膝盖|膝蓋|腰疼|恐高|怕高|畏高|'
     r'宗教|信仰|穆斯林|伊斯兰|伊斯蘭|回民|清真|斋月|齋月|开斋|開齋|礼拜|禮拜|祷告|禱告|祈祷|祈禱|'
     r'教堂|基督|天主|耶稣|耶穌|佛教|信佛|拜佛|礼佛|禮佛|寺廟|寺庙|吃斋|吃齋|斋戒|齋戒|犹太|猶太|'
-    r'洁食|潔食|安息日|印度教|锡克|錫克|道教|忌口|饮食|飲食|膳食|吃素|素食|纯素|純素|不吃猪|不吃豬|'
-    r'不吃牛|不吃肉|不吃辣|吃辣|少辣|微辣|重辣|清淡|甜口|咸口|鹹口|酸口|生酮|低碳|低糖|无糖|無糖|'
+    r'洁食|潔食|安息日|印度教|锡克|錫克|道教|忌口|饮食|飲食|膳食|'
+    r'用餐规律|用餐規律|早饭规律|早飯規律|午饭规律|午飯規律|晚饭很晚|晚飯很晚|宵夜|夜宵|'
+    r'吃素|素食|纯素|純素|全素|荤食|葷食|不吃猪|不吃豬|不吃牛|不吃肉|'
+    r'不吃早[饭飯]|不吃午[饭飯]|不吃晚[饭飯]|跳[过過](?:早[餐饭飯]|午[餐饭飯]|晚[餐饭飯])|'
+    r'无辣不欢|無辣不歡|不吃辣|吃辣|少辣|微辣|重辣|清淡|甜口|咸口|鹹口|酸口|生酮|低碳|低糖|无糖|無糖|'
     r'少盐|少鹽|少油|低卡|热量|熱量|断食|斷食|节食|節食|喝酒|饮酒|飲酒|戒酒|滴酒不沾|酒精|啤酒|'
     r'红酒|紅酒|白酒|花生|坚果|堅果|核桃|腰果|杏仁|海鲜|海鮮|螃蟹|龙虾|龍蝦|扇贝|扇貝|牡蛎|牡蠣|'
     r'生蚝|生蠔|鸡蛋|雞蛋|牛奶|乳制|乳製|小麦|小麥|荞麦|蕎麥|大豆|芝麻|芒果|猕猴桃|獼猴桃|'
-    r'起疹|皮疹|荨麻疹|蕁麻疹|休克|肿胀|腫脹|呼吸困难|呼吸困難|喘不上气|喘不上氣|咖啡因',
-    re.IGNORECASE,
+    r'起疹|皮疹|荨麻疹|蕁麻疹|休克|肿胀|腫脹|呼吸困难|呼吸困難|喘不上气|喘不上氣|咖啡因'
+)
+
+_COMPACT_ASCII_LOWER_RE = re.compile(_COMPACT_ASCII_BODY)
+_COMPACT_ZH_RE = re.compile(_COMPACT_ZH_BODY)
+_COMPACT_BLOCKED_RE = re.compile(rf'{_COMPACT_ASCII_BODY}|{_COMPACT_ZH_BODY}', re.IGNORECASE)
+
+# Squeezed (all consecutive duplicate chars collapsed to 1) unambiguous multi-syllable roots catching
+# arbitrary stretched obfuscations like `aaalllerrrgggy` -> `alergy` or `vvveeegggaaannn` -> `vegan`.
+_SQUEEZED_ASCII_LOWER_RE = re.compile(
+    r'alergy|alergic|alergen|anaphylax|epipen|adrenaline|intoleran|celiac|coeliac|gluten|lactose|'
+    r'peanut|trenut|walnut|cashew|almond|hazelnut|shelfish|shrimp|prawn|lobster|oyster|scalop|'
+    r'dairy|wheat|buckwheat|sesame|diabet|insulin|hypertension|hypotension|blodpresure|blodsugar|'
+    r'cholesterol|asthma|inhaler|cancer|tumor|tumour|leukemia|chemo|dialysis|dementia|alzheimer|'
+    r'parkinson|autism|adhd|bipolar|ptsd|schizophren|depresion|depresed|anxietydisorder|insomnia|'
+    r'epilepsy|migraine|vertigo|arthritis|eczema|psoriasis|dermatitis|rhinitis|thyroid|anemia|'
+    r'disease|ilnes|medication|medicine|prescription|surgery|hospital|clinic|diagnosis|blodtype|'
+    r'vacine|pregnant|pregnancy|postpartum|breastfed|menstruat|disability|disabled|whelchair|crutch|'
+    r'stepfre|barierfre|leswalking|lowwalk|slowwalk|fewersteps|avoidstairs|nostairs|'
+    r'lowstamina|getiredeasily|tiredeasily|'
+    r'dontclimbstairs|dontclimbsteps|doesntclimbstairs|cantclimb|canotclimb|cantwalk|canotwalk|'
+    r'badkne|badback|badheart|badstomach|heartproblem|heartisue|heartcondition|heartatack|heartfailure|'
+    r'knepain|backpain|mobility|steprate|stepcount|cadence|walkingsped|walkingpace|'
+    r'heartrate|blodoxygen|bodyweight|bodyfat|overweight|obese|obesity|weightlos|lefthanded|'
+    r'colorblind|colourblind|acrophob|claustrophob|fearofheights|afraidofheights|'
+    r'religion|religious|muslim|islam|halal|ramadan|salah|namaz|quran|koran|prayer|mosque|'
+    r'christian|catholic|protestant|baptism|budhist|budhism|jewish|judaism|kosher|shabat|sabath|'
+    r'synagogue|hindu|sikh|taoist|jain|shinto|fasting|worship|gotomas|atendmas|sundaymas|'
+    r'dietary|eatinghabit|eatingpatern|eatingdisorder|mealpatern|mealschedule|fodrestriction|'
+    r'fodavoid|vegetarian|vegan|pescatarian|plantbased|carnivore|ketogenic|lowcarb|lowsugar|'
+    r'sugarfre|nosugar|lowsodium|lowsalt|lowfat|lowcalorie|calorie|intermitentfast|'
+    r'skipbreakfast|skiplunch|skipdiner|skipmeal|latediner|earlybreakfast|regularmeal|eatlight|lightmeal|'
+    r'nopork|nobef|nomeat|nocarbs|donteatpork|donteatbef|donteatmeat|donteatspicy|'
+    r'doesnteatpork|doesnteatbef|doesnteatmeat|donoteatpork|donoteatbef|donoteatmeat|'
+    r'doesnoteatpork|doesnoteatbef|doesnoteatmeat|dontdrink|doesntdrink|donotdrink|doesnotdrink|'
+    r'porkfre|befre|meatfre|dairyfre|egfre|nutfre|glutenfre|soyfre|sesamefre|wheatfre|'
+    r'alcoholfre|noalcohol|spicy|alcohol|sober|tetotal|cafeine|decaf|'
+    r'guomin|qingzhen|musilin|libai|zhaijie|jiekou|jikou|sushi|yinshi|'
+    r'buchila|buchizhu|buchiniu|buchirou|chisu|buhejiu|'
+    r'tangniaobing|gaoxueya|xiaochuan|xinzangbing|huaiyun|lunyi|konggao|shaozoulu|bupin'
 )
 
 _NON_WORD_CHARS = re.compile(r'[^0-9A-Za-z\u3400-\u9fff]+')
 _REPEAT_CHARS = re.compile(r'(.)\1{2,}')
-_ASCII_LETTER = re.compile(r'[A-Za-z]')
+_ALL_REPEAT_CHARS = re.compile(r'(.)\1+')
+_ASCII_LETTER = re.compile(r'[a-z]')
+_CJK_RE = re.compile(r'[\u3400-\u9fff]')
 
-_LEET_BASE = str.maketrans({'0': 'o', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i'})
-_LEET_I = str.maketrans({'1': 'i', '|': 'i'})
-_LEET_L = str.maketrans({'1': 'l', '|': 'l'})
+_LEET_TRANS_I = str.maketrans({
+    '0': 'o', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i', '1': 'i', '|': 'i',
+})
+_LEET_TRANS_L = str.maketrans({
+    '0': 'o', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i', '1': 'l', '|': 'l',
+})
+
+
+def _fold_diacritics(text):
+    """Strip combining marks (`Mn`) after NFD decomposition to fold toned pinyin (`qīngzhēn` -> `qingzhen`)."""
+    if text.isascii():
+        return text
+    decomposed = unicodedata.normalize('NFD', text)
+    stripped = ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    return stripped if len(stripped) != len(decomposed) else text
+
+
+def _matches_blocked_lower(lower):
+    if _BLOCKED_ASCII_LOWER_RE.search(lower):
+        return True
+    if not lower.isascii() and _CJK_RE.search(lower) and _BLOCKED_ZH_RE.search(lower):
+        return True
+    return False
+
+
+def _matches_compact_lower(compact):
+    if _COMPACT_ASCII_LOWER_RE.search(compact):
+        return True
+    if not compact.isascii() and _CJK_RE.search(compact) and _COMPACT_ZH_RE.search(compact):
+        return True
+    return False
 
 
 def _extended_views(text):
-    """Detection views plus compact, de-stretched, and leetspeak views for obfuscation resistance."""
+    """Detection views plus NFD-folded, compact, de-stretched (1x & 2x), and leetspeak views."""
     base = list(_detection_views(text))
-    extra = []
+    nfd_base = []
     for view in base:
+        nfd = _fold_diacritics(view)
+        if nfd != view:
+            nfd_base.append(nfd)
+    extra = []
+    for view in (*base, *nfd_base):
         lower = view.casefold()
         compact = _NON_WORD_CHARS.sub('', lower)
         if compact and compact != view:
             extra.append(compact)
-        destretched = _REPEAT_CHARS.sub(r'\1', compact)
-        if destretched and destretched != compact:
-            extra.append(destretched)
+        for repl in (r'\1', r'\1\1'):
+            destretched = _REPEAT_CHARS.sub(repl, compact)
+            if destretched and destretched != compact:
+                extra.append(destretched)
         if _ASCII_LETTER.search(lower):
-            mapped = lower.translate(_LEET_BASE)
-            for variant in (mapped.translate(_LEET_I), mapped.translate(_LEET_L)):
+            for trans in (_LEET_TRANS_I, _LEET_TRANS_L):
+                variant = lower.translate(trans)
                 if variant != lower:
                     extra.append(variant)
-                    v_compact = _NON_WORD_CHARS.sub('', variant)
+                    v_compact = compact.translate(trans) if compact else ''
                     if v_compact:
                         extra.append(v_compact)
-                    v_destretched = _REPEAT_CHARS.sub(r'\1', v_compact)
-                    if v_destretched and v_destretched != v_compact:
-                        extra.append(v_destretched)
+                    for repl in (r'\1', r'\1\1'):
+                        v_destretched = _REPEAT_CHARS.sub(repl, v_compact)
+                        if v_destretched and v_destretched != v_compact:
+                            extra.append(v_destretched)
     seen = set()
     out = []
-    for item in (*base, *extra):
+    for item in (*base, *nfd_base, *extra):
         if item not in seen:
             seen.add(item)
             out.append(item)
@@ -299,20 +407,95 @@ def is_blocked_slot(slot):
 def is_blocked_text(text):
     """True when `text` hits sensitive(), private_categories(), identifiers, or body/health/religion/diet gates.
 
-    Fails closed on non-strings.
+    Fails closed on non-strings. Short-circuits on fast local regexes before calling upstream
+    `private_categories()` (avoiding upstream quadratic backtracking on inputs containing `mass`,
+    `church`, `mosque`, or `synagogue`) and limits upstream checks to at most 2 deduplicated core views.
     """
     if type(text) is not str:
         return True
     if not text.strip():
         return False
-    views = _extended_views(text)
-    for view in views:
-        if sensitive(view) or private_categories(view) or has_identifier(view):
+
+    # Fast-path on raw text before building any derived views.
+    raw_lower = text.casefold()
+    if _matches_blocked_lower(raw_lower):
+        return True
+
+    det_views = _detection_views(text)
+    # Core views for upstream checks: folded + spelled-joined (at most 2 unique views).
+    # `_detection_views` returns (raw, folded, joined, joined_lead, joined_tight) deduplicated.
+    # NFKC/invisible-folded view (`folded`) is strictly cleaner and faster than raw fullwidth text
+    # while never weakening `sensitive()`, `private_categories()`, or `has_identifier()`.
+    if len(det_views) >= 3:
+        core_views = (det_views[1], det_views[2])
+    elif len(det_views) == 2:
+        core_views = (det_views[1],)
+    else:
+        core_views = (det_views[0],)
+
+    # Collect unique lowercased text views (including NFD diacritic-folded variants) and scan fast regexes first.
+    seen_lower = {raw_lower}
+    text_lowers = [raw_lower]
+    for view in det_views[1:]:
+        low = view.casefold()
+        if low not in seen_lower:
+            seen_lower.add(low)
+            text_lowers.append(low)
+    for low in list(text_lowers):
+        nfd = _fold_diacritics(low)
+        if nfd not in seen_lower:
+            seen_lower.add(nfd)
+            text_lowers.append(nfd)
+
+    # 1) Check word-boundary regexes across text views (and leetspeak variants derived via fast translate).
+    seen_leet = set()
+    for low in text_lowers:
+        if low is not raw_lower and _matches_blocked_lower(low):
             return True
-        if _BLOCKED_TEXT_RE.search(view):
-            return True
-        compact = _NON_WORD_CHARS.sub('', view.casefold())
-        if compact and _COMPACT_BLOCKED_RE.search(compact):
+        if _ASCII_LETTER.search(low):
+            for trans in (_LEET_TRANS_I, _LEET_TRANS_L):
+                variant = low.translate(trans)
+                if variant != low and variant not in seen_lower and variant not in seen_leet:
+                    seen_leet.add(variant)
+                    if _matches_blocked_lower(variant):
+                        return True
+
+    # 2) Build deduplicated compact views once, derive 1x/2x de-stretched, squeezed, and leet compacts.
+    seen_compact = set()
+    seen_squeezed = set()
+    compact_bases = []
+    for low in text_lowers:
+        compact = _NON_WORD_CHARS.sub('', low)
+        if compact and compact not in seen_compact:
+            seen_compact.add(compact)
+            compact_bases.append(compact)
+            if _matches_compact_lower(compact):
+                return True
+            if _ASCII_LETTER.search(compact):
+                for trans in (_LEET_TRANS_I, _LEET_TRANS_L):
+                    v_compact = compact.translate(trans)
+                    if v_compact != compact and v_compact not in seen_compact:
+                        seen_compact.add(v_compact)
+                        compact_bases.append(v_compact)
+                        if _matches_compact_lower(v_compact):
+                            return True
+    for compact in compact_bases:
+        for repl in (r'\1', r'\1\1'):
+            destretched = _REPEAT_CHARS.sub(repl, compact)
+            if destretched and destretched not in seen_compact:
+                seen_compact.add(destretched)
+                if _matches_compact_lower(destretched):
+                    return True
+        squeezed = _ALL_REPEAT_CHARS.sub(r'\1', compact)
+        if squeezed and squeezed not in seen_squeezed:
+            seen_squeezed.add(squeezed)
+            if _SQUEEZED_ASCII_LOWER_RE.search(squeezed):
+                return True
+
+    # 3) Run upstream sensitive / private_categories / has_identifier on at most 2 deduplicated core views.
+    for view in core_views:
+        langs = ('en',) if (view.isascii() or not _CJK_RE.search(view)) else ('zh', 'en')
+        if sensitive(view) or private_categories(view, languages=langs) or has_identifier(view):
             return True
     return False
 
@@ -345,6 +528,10 @@ def is_blocked_event(event):
     """True if an action event touches any private, body, health, religion, allergy, or diet signal."""
     if isinstance(event, ActionEvent):
         if event.slot is not None and is_blocked_slot(event.slot):
+            return True
+        if type(event.tags) is str or not isinstance(event.tags, (list, tuple, set, frozenset)):
+            return True
+        if event.metadata is not None and not isinstance(event.metadata, Mapping):
             return True
         if (is_blocked_text(event.action) or is_blocked_text(event.category)
                 or is_blocked_text(event.value) or is_blocked_text(event.label)):
@@ -406,10 +593,14 @@ class ObservationCandidate:
     superseded_by: str | None = None
 
     def __post_init__(self):
-        if self.status != STATUS_PENDING:
+        if type(self.status) is not str or self.status != STATUS_PENDING:
             raise ValueError('background observations must stay pending_confirmation')
-        if self.support_count < 1:
-            raise ValueError('support_count must be >= 1')
+        if type(self.support_count) is not int or self.support_count < 1:
+            raise ValueError('support_count must be an int >= 1')
+        if type(self.owner) is not str or self.owner not in ('self', 'party'):
+            raise ValueError('owner must be self or party')
+        if type(self.source) is not str or self.source not in ('action_events', 'unextracted_utterance'):
+            raise ValueError('source must be action_events or unextracted_utterance')
         if is_blocked_slot(self.slot) or is_blocked_text(self.category) or is_blocked_text(self.canonical_value):
             raise ValueError('blocked privacy/body/health/religion/diet observation rejected')
         if is_blocked_text(self.text_zh) or is_blocked_text(self.text_en):
@@ -641,6 +832,11 @@ def _extract_from_utterance(item, already_extracted_ids):
         return None, False
     if ts is not None and type(ts) is not str:
         return None, True
+    if 'has_companions' in item and type(item['has_companions']) is not bool:
+        return None, True
+    extra_fields = {k: v for k, v in item.items() if k != 'text'}
+    if _scan_payload(extra_fields):
+        return None, True
     if is_blocked_text(text) or not turn_may_be_stored(text):
         return None, True
     if sensitive(text) or private_categories(text) or has_identifier(text):
@@ -811,8 +1007,8 @@ def extract_observations(
 
 def _as_dict_copy(record):
     if isinstance(record, Mapping):
-        return dict(record)
-    return {
+        return copy.deepcopy(dict(record))
+    return copy.deepcopy({
         'key': getattr(record, 'key', ''),
         'slot': getattr(record, 'slot', ''),
         'category': getattr(record, 'category', getattr(record, 'slot', '')),
@@ -823,10 +1019,22 @@ def _as_dict_copy(record):
         'support_count': getattr(record, 'support_count', 1),
         'status': getattr(record, 'status', ''),
         'owner': getattr(record, 'owner', 'party'),
+        'source': getattr(record, 'source', 'action_events'),
         'event_ids': tuple(getattr(record, 'event_ids', ())),
         'source_message_ids': tuple(getattr(record, 'source_message_ids', ())),
         'last_seen_at': getattr(record, 'last_seen_at', None),
-    }
+    })
+
+
+def _evidence_count(event_ids, msg_ids, primary_source):
+    """Count distinct primary evidence IDs without double-counting event + message IDs of the same item."""
+    if event_ids and msg_ids:
+        return max(1, len(event_ids) if primary_source == 'action_events' else len(msg_ids))
+    if event_ids:
+        return len(event_ids)
+    if msg_ids:
+        return len(msg_ids)
+    return 1
 
 
 def _re_render_if_rule(category, canonical_value, count, fallback_zh, fallback_en):
@@ -862,24 +1070,31 @@ def merge_observations(new_observations: Sequence, existing_records: Sequence = 
         slot = rec.get('slot', '')
         category = rec.get('category', slot)
         canon = rec.get('canonical_value') or _canonical_value(slot, rec.get('text', '')) or ''
-        if is_blocked_slot(slot) or is_blocked_text(category) or is_blocked_text(canon):
+        text_zh = rec.get('text_zh', '') or f'{canon}'
+        text_en = rec.get('text_en', '') or f'{canon}'
+        if (is_blocked_slot(slot) or is_blocked_text(category) or is_blocked_text(canon)
+                or is_blocked_text(text_zh) or is_blocked_text(text_en)):
             blocked_count += 1
             continue
         key = rec.get('key') or _candidate_key(slot, category, canon)
-        event_ids = tuple(sorted(set(rec.get('event_ids', ()))))
-        msg_ids = tuple(sorted(set(rec.get('source_message_ids', ()))))
-        support = max(int(rec.get('support_count', 1) or 1), len(event_ids) + len(msg_ids) if (event_ids or msg_ids) else 1)
+        event_ids = tuple(sorted(set(rec.get('event_ids') or ())))
+        msg_ids = tuple(sorted(set(rec.get('source_message_ids') or ())))
+        raw_source = rec.get('source', 'action_events')
+        source = raw_source if raw_source in ('action_events', 'unextracted_utterance') else 'action_events'
+        raw_support = rec.get('support_count', 1)
+        base_support = raw_support if type(raw_support) is int and raw_support >= 1 else 1
+        support = max(base_support, _evidence_count(event_ids, msg_ids, source))
         pending_by_key[key] = ObservationCandidate(
             key=key,
             slot=slot,
             category=category,
             canonical_value=canon,
-            text_zh=rec.get('text_zh', '') or f'{canon}',
-            text_en=rec.get('text_en', '') or f'{canon}',
+            text_zh=text_zh,
+            text_en=text_en,
             support_count=support,
             status=STATUS_PENDING,
             owner=rec.get('owner', 'party') if rec.get('owner') in ('self', 'party') else 'party',
-            source=rec.get('source', 'action_events') if isinstance(rec.get('source'), str) else 'action_events',
+            source=source,
             event_ids=event_ids,
             source_message_ids=msg_ids,
             last_seen_at=rec.get('last_seen_at'),
@@ -930,16 +1145,9 @@ def merge_observations(new_observations: Sequence, existing_records: Sequence = 
             merged_events = tuple(sorted(set(existing.event_ids) | set(obs.event_ids)))
             merged_msgs = tuple(sorted(set(existing.source_message_ids) | set(obs.source_message_ids)))
             if merged_events or merged_msgs:
-                # Only count distinct evidence IDs so replaying identical events never inflates support_count.
-                unique_evidence = len(merged_events) + len(merged_msgs)
-                if obs.event_ids and obs.source_message_ids and existing.event_ids and existing.source_message_ids:
-                    # Event-level IDs are primary for action events; message IDs are primary for utterances.
-                    support = len(merged_events) if obs.source == 'action_events' else len(merged_msgs)
-                elif merged_events:
-                    support = len(merged_events)
-                else:
-                    support = len(merged_msgs)
-                support = max(1, support if support else unique_evidence)
+                # Only count distinct primary evidence IDs so replaying identical events never inflates support_count.
+                primary = obs.source if (obs.event_ids and obs.source_message_ids and existing.event_ids and existing.source_message_ids) else existing.source
+                support = _evidence_count(merged_events, merged_msgs, primary)
             else:
                 support = existing.support_count
             zh, en = _re_render_if_rule(existing.category, existing.canonical_value, support,
@@ -1049,10 +1257,14 @@ def _suppressed_reason(context, *, has_confirm_card=False):
         return None
     if isinstance(context, Mapping):
         for flag in ('emergency', 'navigating', 'hurried'):
-            if context.get(flag) is True:
-                return f'suppressed_{flag}'
-        if context.get('has_confirm_card') is True:
-            return 'suppressed_confirm_card'
+            if flag in context:
+                val = context.get(flag)
+                if val is not None and val is not False:
+                    return f'suppressed_{flag}'
+        if 'has_confirm_card' in context:
+            val = context.get('has_confirm_card')
+            if val is not None and val is not False:
+                return 'suppressed_confirm_card'
         mode = context.get('mode')
         if type(mode) is str and mode.strip().casefold() in SUPPRESSED_CONTEXTS:
             return f'suppressed_{mode.strip().casefold()}'

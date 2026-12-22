@@ -1,13 +1,16 @@
 """L1 acceptance tests for R-3a (#2671): recomputable trip recap, companion isolation, and unseen deferral."""
 from dataclasses import replace
 from datetime import datetime, timezone
+import time
 import unittest
 
 from cj_api.lio_trip_recap import (
     MAX_RECAP_ITEMS,
     MIN_RECAP_ITEMS,
+    PendingRecapPrompt,
     RecapEvent,
     STATUS_PENDING_SHOW,
+    _is_private_text,
     build_trip_recap,
     mark_recap_seen,
     pending_recap_for_next_trip,
@@ -139,6 +142,123 @@ class TripRecapRecomputableL1_1(unittest.TestCase):
         self.assertEqual((by_type['afternoons_unscheduled'].numerator, by_type['afternoons_unscheduled'].denominator), (4, 5))
         self.assertTrue(recompute_and_verify(recap, events).ok)
 
+    def test_r3a_all_20_adversarial_private_events_excluded_and_safe_words_allowed(self):
+        base_events = [
+            RecapEvent('m0', 'meal', category='local_spot', trip_id='t1'),
+            RecapEvent('d0', 'day_plan', afternoon_free=True, trip_id='t1'),
+        ]
+        meal_leaks = [
+            'a*l*l*e*r*g*y', 'beer', '吃辣', 'eating habit', 'h4l4l', 'jiekou',
+            'low salt', 'no_pork', 'qingzhen', 'skip breakfast', '甜口', 'qīngzhēn',
+            'v3gan', '饮食规律', 'don’t eat pork',
+        ]
+        day_leaks = ['bupin', 'd1abetes', 'less_walking', '少爬坡', 'step_rate: low']
+        leak_events = [
+            RecapEvent(f'lm-{i}', 'meal', category='local_spot', metadata={'note': txt}, trip_id='t1')
+            for i, txt in enumerate(meal_leaks)
+        ] + [
+            RecapEvent(f'ld-{i}', 'day_plan', afternoon_free=True, metadata={'note': txt}, trip_id='t1')
+            for i, txt in enumerate(day_leaks)
+        ]
+        recap = build_trip_recap('t1', base_events + leak_events)
+        self.assertEqual(recap.excluded_private_count, 20)
+        by_type = {i.fact_type: i for i in recap.items}
+        self.assertEqual((by_type['meals_local_spot'].numerator, by_type['meals_local_spot'].denominator), (1, 1))
+        self.assertEqual((by_type['afternoons_unscheduled'].numerator, by_type['afternoons_unscheduled'].denominator), (1, 1))
+        self.assertTrue(recompute_and_verify(recap, base_events + leak_events).ok)
+
+        # Extra P1 bypasses & 20k mass latency check
+        for sample in ('don’t\u200beat\u200bpork', 'aaalllerrrgggy', '無辣不歡', 'qīngzhēn', 'I go to mass'):
+            with self.subTest(sample=sample):
+                self.assertTrue(_is_private_text(sample))
+        t0 = time.perf_counter()
+        self.assertTrue(_is_private_text('I go to mass ' * 1538))
+        self.assertLess(time.perf_counter() - t0, 0.3)
+
+        # All 33+ ordinary recap safe words must remain allowed (0 false positives)
+        safe_words = (
+            'meal', 'meal_choice', 'dining_choice', 'local_spot', 'local_neighborhood',
+            'local_bistro', 'chain', 'day_plan', 'afternoon_schedule', 'unscheduled_afternoon',
+            'price_choice', 'option_choice', 'hotel_choice', 'budget', 'value', 'lower_price',
+            'moderate', 'attraction_visit', 'venue_action', 'guide_requested', 'activity_choice',
+            'attraction_choice', 'museum', 'art', 'history', 'architecture', 'park',
+            'place_action', 'card_action', 'save', 'photo_spot', 'tool_request',
+            'price_check', 'currency_conversion',
+        )
+        for word in safe_words:
+            with self.subTest(word=word):
+                self.assertFalse(_is_private_text(word), f'false positive on safe recap word: {word!r}')
+
+    def test_recompute_and_verify_checks_count_order_notice_labels_and_status(self):
+        events = _five_category_events()
+        recap = build_trip_recap('trip-full', events, has_companions=True)
+        self.assertTrue(recompute_and_verify(recap, events).ok)
+
+        # Empty items on 5-category trip must fail
+        empty_check = recompute_and_verify(replace(recap, items=()), events)
+        self.assertFalse(empty_check.ok)
+        self.assertTrue(any('item_count_mismatch' in m for m in empty_check.mismatches))
+
+        # Swapped Top-4 order must fail
+        swapped = replace(recap, items=(recap.items[1], recap.items[0], recap.items[2], recap.items[3]))
+        swap_check = recompute_and_verify(swapped, events)
+        self.assertFalse(swap_check.ok)
+        self.assertIn('item_order_mismatch', swap_check.mismatches)
+
+        # Replacing Top-1 with 5th category must fail
+        fifth_recap_item = replace(
+            recap.items[0],
+            fact_type='museum_art_choices',
+            numerator=1,
+            denominator=2,
+            event_ids=('a-mus-0', 'a-park-0'),
+            matched_event_ids=('a-mus-0',),
+            text_zh='2 次活动选择里 1 次是博物馆或艺术类',
+            text_en='1 of 2 activity choices were museums, art, history, or architecture',
+        )
+        replaced_top = replace(recap, items=(fifth_recap_item, *recap.items[1:]))
+        fifth_check = recompute_and_verify(replaced_top, events)
+        self.assertFalse(fifth_check.ok)
+        self.assertTrue(any('item_not_in_top_ranked:museum_art_choices' in m for m in fifth_check.mismatches))
+
+        # Tampered companion notices and labels must fail
+        notice_check = recompute_and_verify(replace(recap, companion_notice_zh='x'), events)
+        self.assertFalse(notice_check.ok)
+        self.assertIn('companion_notice_zh_mismatch', notice_check.mismatches)
+        label_check = recompute_and_verify(
+            replace(recap, items=(replace(recap.items[0], companion_label_en='y'), *recap.items[1:])),
+            events,
+        )
+        self.assertFalse(label_check.ok)
+        self.assertTrue(any('companion_label_mismatch' in m for m in label_check.mismatches))
+
+        # Tampered item.status via object.__setattr__ must fail
+        bad_status_item = replace(recap.items[0])
+        object.__setattr__(bad_status_item, 'status', 'active')
+        status_check = recompute_and_verify(replace(recap, items=(bad_status_item, *recap.items[1:])), events)
+        self.assertFalse(status_check.ok)
+        self.assertTrue(any('invalid_item_status' in m for m in status_check.mismatches))
+
+        # Unexpected companion labels when has_companions=False must fail
+        solo_recap = build_trip_recap('trip-full', events, has_companions=False)
+        solo_tampered = replace(solo_recap, items=(replace(solo_recap.items[0], companion_label_zh='x'), *solo_recap.items[1:]))
+        self.assertFalse(recompute_and_verify(solo_tampered, events).ok)
+
+    def test_coerce_recap_event_validates_bools_and_strips_event_id(self):
+        events = [
+            RecapEvent('m-bad', 'meal', category='local_spot', has_companions='yes', trip_id='t1'),
+            RecapEvent('m-bad-2', 'day_plan', afternoon_free=1, trip_id='t1'),
+            RecapEvent(' m1 ', 'meal', category='local_spot', trip_id='t1'),
+            RecapEvent('m1', 'meal', category='local_spot', trip_id='t1'),
+            RecapEvent('d1', 'day_plan', afternoon_free=True, trip_id='t1'),
+        ]
+        recap = build_trip_recap('t1', events)
+        self.assertEqual(recap.excluded_private_count, 2)
+        self.assertFalse(recap.has_companions)
+        by_type = {i.fact_type: i for i in recap.items}
+        self.assertEqual(by_type['meals_local_spot'].event_ids, ('m1',))
+        self.assertTrue(recompute_and_verify(recap, events).ok)
+
     def test_scopes_events_by_trip_id(self):
         events = _sample_events('trip-a') + [
             RecapEvent('other-trip-m', 'meal', category='local_spot', trip_id='trip-b'),
@@ -204,10 +324,16 @@ class CompanionIsolationAndDeferral(unittest.TestCase):
         # Passing explicit seen_at clears the pending prompt
         self.assertIsNone(pending_recap_for_next_trip(recap, seen_at='2026-12-22T18:00:00Z'))
 
-        # Marking recap seen persists cleared state even when seen_at arg is omitted
+        # Marking recap seen persists cleared state even when seen_at arg is omitted or empty string
         seen_recap = mark_recap_seen(recap, datetime(2026, 12, 22, 18, 0, tzinfo=timezone.utc))
         self.assertIsNotNone(seen_recap.seen_at)
         self.assertIsNone(pending_recap_for_next_trip(seen_recap))
+        self.assertIsNone(pending_recap_for_next_trip(seen_recap, seen_at=''))
+        self.assertIsNone(pending_recap_for_next_trip(seen_recap, seen_at='   '))
+
+        # PendingRecapPrompt structurally enforces auto_promote_long_term=False
+        with self.assertRaises(ValueError):
+            PendingRecapPrompt(STATUS_PENDING_SHOW, 'trip-unseen', recap, False, auto_promote_long_term=True)
 
         # Empty recap never produces a deferred prompt
         empty = build_trip_recap('trip-empty', [])

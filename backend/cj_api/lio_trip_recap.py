@@ -19,10 +19,7 @@ from datetime import datetime
 import re
 from typing import Mapping, Sequence
 
-from .lio_memory_labels import _detection_views
-from .lio_memory_preferences import sensitive
-from .lio_memory_private import private_categories
-from .lio_memory_quote import has_identifier
+from .lio_memory_observations import is_blocked_text
 
 MIN_RECAP_ITEMS = 2
 MAX_RECAP_ITEMS = 4
@@ -31,40 +28,6 @@ STATUS_PENDING_SHOW = 'pending_show'
 
 _DIGITS_RE = re.compile(r'\d+')
 _OPAQUE_FIELDS = frozenset({'event_id', 'trip_id', 'timestamp', 'seen_at', 'day_key'})
-
-# Privacy / sensitive / dietary-restriction / mobility-limitation gate for recap events.
-# Note: ordinary meal venue types (`local_spot`, `chain`, etc.) are allowed for countable recap
-# facts such as "5 of 7 meals were at local neighborhood spots", while private dietary rules
-# (`halal`, `kosher`, `vegan`, `allergy`, `no_pork`), health, religion, and mobility are excluded.
-_RECAP_PRIVATE_RE = re.compile(
-    r'(?<![a-z])(?:'
-    r'allerg\w*|anaphyla\w*|epi[\s\-_.]*pens?|intoleran\w*|celiac|coeliac|gluten|lactose|'
-    r'peanuts?|shellfish|dairy|wheat|sesame|'
-    r'diabet\w*|insulin|hypertension|asthma\w*|cancer|chemo\w*|dialysis|stroke|epilep\w*|'
-    r'arthritis|gout|migraine|vertigo|depression|insomnia|disease\w*|illness\w*|medical|'
-    r'medicine\w*|medicat\w*|prescription|surgery|hospital|clinic|diagnos\w*|pregnan\w*|'
-    r'disabilit\w*|disabled|wheelchair|crutch\w*|step[\s\-_.]*free|mobility|'
-    r'less\s*walk\w*|low[\s\-_.]*walk\w*|slow[\s\-_.]*walk\w*|bad\s*(?:knee|back|leg)|'
-    r'knee\s*pain|back\s*pain|acrophob\w*|fear\s*of\s*heights|afraid\s*of\s*heights|'
-    r'religio\w*|muslim\w*|islam\w*|halal|halaal|ramadan|salah|namaz|prayer\w*|pray|'
-    r'mosque|church|christian\w*|catholic\w*|buddhis\w*|jewish|judaism|kosher|shabbat|'
-    r'synagogue|hindu\w*|sikh\w*|taoist\w*|fasting|'
-    r'vegetarian\w*|vegan\w*|pescatarian\w*|keto\w*|low[\s\-_.]*carb|low[\s\-_.]*sugar|'
-    r'sugar[\s\-_.]*free|no\s*(?:pork|beef|meat|alcohol)|pork[\s\-_.]*free|alcohol[\s\-_.]*free|'
-    r'sober|teetotal|allergic\s*to|dietary\s*restrict\w*|spic(?:y|iness)|non[\s\-_.]*spicy'
-    r')(?![a-z])|'
-    r'过敏|過敏|乳糖|麸质|麩質|糖尿病|高血压|高血壓|哮喘|心脏病|心臟病|疾病|生病|病史|胃病|肠胃|腸胃|'
-    r'痛风|痛風|关节炎|關節炎|癌症|手术|手術|化疗|化療|胰岛素|胰島素|处方|處方|服药|服藥|吃药|吃藥|'
-    r'怀孕|懷孕|孕妇|孕婦|孕期|残疾|殘疾|残障|殘障|轮椅|輪椅|拐杖|无障碍|無障礙|'
-    r'少走路|少台阶|少台階|腿疼|膝盖|膝蓋|腰疼|恐高|怕高|畏高|步频|步頻|'
-    r'宗教|信仰|穆斯林|伊斯兰|伊斯蘭|回民|清真|斋月|齋月|礼拜|禮拜|祷告|禱告|祈祷|祈禱|'
-    r'基督|天主|信佛|拜佛|礼佛|禮佛|吃斋|吃齋|斋戒|齋戒|犹太|猶太|洁食|潔食|安息日|'
-    r'忌口|吃素|素食|纯素|純素|不吃猪|不吃豬|不吃牛|不吃肉|不吃辣|少辣|戒酒|滴酒不沾|酒精',
-    re.IGNORECASE,
-)
-
-# Private categories that block a recap event (companion/minor are handled explicitly via `has_companions`).
-_RECAP_BLOCKED_PRIVATE_CATEGORIES = frozenset({'health', 'religion', 'heights', 'alcohol'})
 
 COMPANION_LABEL_ZH = '这是带同行人出行时的情况，默认不升成本人长期偏好'
 COMPANION_LABEL_EN = 'Observed while traveling with companions; not promoted to personal long-term preferences by default'
@@ -151,6 +114,10 @@ class PendingRecapPrompt:
     has_companions: bool
     auto_promote_long_term: bool = False
 
+    def __post_init__(self):
+        if self.auto_promote_long_term is not False:
+            raise ValueError('auto_promote_long_term must always be False')
+
     def to_dict(self):
         return {
             'status': self.status,
@@ -217,16 +184,8 @@ _SPEC_BY_TYPE = {spec[0]: spec for spec in _FACT_SPECS}
 
 
 def _is_private_text(text):
-    if type(text) is not str:
-        return True
-    if not text.strip():
-        return False
-    for view in _detection_views(text):
-        if sensitive(view) or has_identifier(view) or _RECAP_PRIVATE_RE.search(view):
-            return True
-        if private_categories(view) & _RECAP_BLOCKED_PRIVATE_CATEGORIES:
-            return True
-    return False
+    """Delegate directly to `lio_memory_observations.is_blocked_text()` so recap enforces the exact same gate."""
+    return is_blocked_text(text)
 
 
 def _scan_recap_payload(value):
@@ -260,10 +219,31 @@ def _coerce_event(raw):
             return None, True
         if type(raw.kind) is not str or not raw.kind.strip():
             return None, True
+        if (type(raw.category) is not str or type(raw.action) is not str
+                or (raw.trip_id is not None and type(raw.trip_id) is not str)
+                or type(raw.afternoon_free) is not bool or type(raw.guide_requested) is not bool
+                or type(raw.has_companions) is not bool
+                or (raw.metadata is not None and not isinstance(raw.metadata, Mapping))
+                or (raw.timestamp is not None and type(raw.timestamp) is not str)):
+            return None, True
         if (_is_private_text(raw.kind) or _is_private_text(raw.category) or _is_private_text(raw.action)
                 or _scan_recap_payload(raw.metadata)):
             return None, True
-        return raw, False
+        return (
+            RecapEvent(
+                event_id=raw.event_id.strip(),
+                kind=raw.kind.strip().casefold(),
+                category=raw.category.strip().casefold(),
+                action=raw.action.strip().casefold(),
+                trip_id=raw.trip_id,
+                afternoon_free=raw.afternoon_free,
+                guide_requested=raw.guide_requested,
+                has_companions=raw.has_companions,
+                metadata=raw.metadata,
+                timestamp=raw.timestamp,
+            ),
+            False,
+        )
     if not isinstance(raw, Mapping):
         return None, True
     event_id = raw.get('event_id')
@@ -422,6 +402,28 @@ def recompute_and_verify(recap: TripRecap, events: Sequence) -> RecapVerificatio
     if companions_in_events and not recap.has_companions:
         mismatches.append('missing_companion_flag')
     expected_map = _compute_fact_buckets(prepared, trip_companions=expected_companions)
+    if len(expected_map) < MIN_RECAP_ITEMS:
+        expected_ranked = ()
+    else:
+        expected_ranked = tuple(
+            sorted(
+                expected_map.values(),
+                key=lambda item: (-item.denominator, -item.numerator, item.fact_type),
+            )[:MAX_RECAP_ITEMS]
+        )
+    expected_notice_zh = COMPANION_LABEL_ZH if expected_companions else ''
+    expected_notice_en = COMPANION_LABEL_EN if expected_companions else ''
+    if recap.companion_notice_zh != expected_notice_zh:
+        mismatches.append('companion_notice_zh_mismatch')
+    if recap.companion_notice_en != expected_notice_en:
+        mismatches.append('companion_notice_en_mismatch')
+    if len(recap.items) != len(expected_ranked):
+        mismatches.append(f'item_count_mismatch:{len(recap.items)}!={len(expected_ranked)}')
+    expected_order = tuple(item.fact_type for item in expected_ranked)
+    actual_order = tuple(item.fact_type for item in recap.items if isinstance(item, RecapItem))
+    if len(recap.items) == len(expected_ranked) and actual_order != expected_order:
+        mismatches.append('item_order_mismatch')
+    expected_types = set(expected_order)
 
     seen_types = set()
     for item in recap.items:
@@ -434,10 +436,16 @@ def recompute_and_verify(recap: TripRecap, events: Sequence) -> RecapVerificatio
         seen_types.add(item.fact_type)
         if item.auto_promote_long_term is not False:
             mismatches.append(f'item_auto_promote_true:{item.fact_type}')
+        if type(item.status) is not str or item.status != STATUS_PENDING:
+            mismatches.append(f'invalid_item_status:{item.fact_type}')
         if item.has_companions != recap.has_companions:
             mismatches.append(f'companion_flag_mismatch:{item.fact_type}')
-        if recap.has_companions and (not item.companion_label_zh or not item.companion_label_en):
-            mismatches.append(f'missing_companion_label:{item.fact_type}')
+        if recap.has_companions and (
+            item.companion_label_zh != COMPANION_LABEL_ZH or item.companion_label_en != COMPANION_LABEL_EN
+        ):
+            mismatches.append(f'companion_label_mismatch:{item.fact_type}')
+        if not recap.has_companions and (item.companion_label_zh or item.companion_label_en):
+            mismatches.append(f'unexpected_companion_label:{item.fact_type}')
         if item.fact_type not in _SPEC_BY_TYPE:
             mismatches.append(f'unknown_fact_type:{item.fact_type}')
             continue
@@ -445,6 +453,8 @@ def recompute_and_verify(recap: TripRecap, events: Sequence) -> RecapVerificatio
         if expected is None:
             mismatches.append(f'fact_not_recomputable:{item.fact_type}')
             continue
+        if item.fact_type not in expected_types:
+            mismatches.append(f'item_not_in_top_ranked:{item.fact_type}')
         if item.numerator != expected.numerator:
             mismatches.append(f'numerator_mismatch:{item.fact_type}:{item.numerator}!={expected.numerator}')
         if item.denominator != expected.denominator:
@@ -487,12 +497,17 @@ def mark_recap_seen(recap: TripRecap, seen_at) -> TripRecap:
     )
 
 
+def _has_seen_at(value) -> bool:
+    if isinstance(value, datetime):
+        return True
+    return type(value) is str and bool(value.strip())
+
+
 def pending_recap_for_next_trip(recap: TripRecap | None, seen_at=None) -> PendingRecapPrompt | None:
-    """Carry over an unseen recap to the next trip creation; clear once `seen_at` is present."""
+    """Carry over an unseen recap to the next trip creation; clear once either `seen_at` is non-empty."""
     if recap is None or not isinstance(recap, TripRecap) or not recap.items:
         return None
-    effective_seen = seen_at if seen_at is not None else recap.seen_at
-    if effective_seen is not None and effective_seen != '':
+    if _has_seen_at(recap.seen_at) or _has_seen_at(seen_at):
         return None
     return PendingRecapPrompt(
         status=STATUS_PENDING_SHOW,

@@ -1,5 +1,6 @@
 """L1 acceptance tests for R-3a (#2671): background observations, R-1c merge, throttling, and baseline metrics."""
 import copy
+import time
 import unittest
 
 from cj_api.lio_memory_observations import (
@@ -274,6 +275,117 @@ class PrivacyAndInferenceRedLineL1_2(unittest.TestCase):
         cands, blocked = extract_observations(events)
         self.assertEqual(blocked, 0)
         self.assertEqual(len(cands), 5)
+        for safe_text in ('左拐去博物馆', '右拐', '前方拐弯', '街角拐角', 'a massage salon', 'massive park', 'skip the queue'):
+            with self.subTest(safe_text=safe_text):
+                self.assertFalse(is_blocked_text(safe_text))
+
+    def test_r3a_review_adversarial_bypasses_blocked_and_zero_candidates(self):
+        samples = [
+            # Curly quotes + zero-width
+            'don’t\u200beat\u200bpork', 'don’t eat pork', 'don’t climb stairs',
+            'doesn’t eat beef', 'doesn’t drink', 'doesn’t\u200bdrink',
+            # Stretched characters
+            'aaalllerrrgggy', 'aaalllerrrgggic', 'vvv333gggaaannn',
+            'a-a-a-l-l-l-e-r-r-r-g-g-g-y', 'w-h-e-e-e-l-c-h-a-i-r',
+            # Traditional & Chinese gaps
+            '無辣不歡', '無*辣*不*歡', '无辣不欢', '葷食', '葷*食',
+            '不吃早飯', '不吃午飯', '不吃晚飯', '跳过早餐', '跳過早餐', '臺階',
+            '体力差', '體力差', '容易累', '易累', '多休息', '慢走', '少走点', '少走',
+            '腰椎', '頸椎', '腳傷', '骨折', '扭傷', '瘸', '拐',
+            # Toned pinyin (including zero-width)
+            'gǔomǐn', 'tángniàobìng', 'shǎozǒulù', 'bùpín', 'huáiyùn', 'lúnyǐ',
+            'kǒnggāo', 'qīngzhēn', 'qīng\u200bzhēn', 'jìkǒu', 'sùshí', 'yǐnshí', 'bùchīlà',
+            # English diet / mobility / religion
+            'no_carbs', 'skip lunch', 'skip dinner', 'late dinner', 'early breakfast',
+            'regular meals', 'eat light', 'light meals', 'low stamina', 'get tired easily',
+            'I go to mass',
+            # Compact pinyin & separated Chinese gaps
+            'buchila', 'buchizhu', 'buchiniu', 'buchirou', 'chisu', 'buhejiu',
+            'b-u-c-h-i-l-a', '少*爬*坡', '全*素', '用*餐*规*律', '早*饭*规*律',
+            '午*饭*规*律', '晚*饭*很*晚', '宵*夜', '夜*宵',
+        ]
+        for s in samples:
+            with self.subTest(sample=s):
+                self.assertTrue(is_blocked_text(s), f'failed to block: {s!r}')
+
+        events = [
+            ActionEvent(f'adv-lbl-{i}', 'select', 'price_focus', 'budget', label=s)
+            for i, s in enumerate(samples)
+        ] + [
+            ActionEvent('x2', 'select', 'price_focus', 'budget', metadata={'qīngzhēn': 'yes'}),
+            ActionEvent('x4', 'select', 'price_focus', 'budget', label='無辣不歡'),
+            ActionEvent('x5', 'select', 'price_focus', 'budget', label='don’t\u200beat\u200bpork'),
+            ActionEvent('x6', 'select', 'price_focus', 'budget', label='aaalllerrrgggy'),
+        ]
+        cands, blocked = extract_observations(events)
+        self.assertEqual(cands, ())
+        self.assertEqual(blocked, len(events))
+
+    def test_long_input_20k_performance_under_threshold(self):
+        cases = {
+            'code_20k': ('def foo(bar_baz_123): return bar_baz_123 + 42\n' * 435, False),
+            'leet_no_hit': ('x1y3z4w5q7a0b$c@d!e ' * 1000, False),
+            'alnum_mix': ('a1b2c3d4e5f6g7h8i9j0' * 1000, False),
+            'nested_word_20k': ('abc ' * 4999 + 'xy', False),
+            'guo_sep': ('g-u-o-m-z ' * 2000, False),
+            'spelled_lead': ('a b c d e f ' * 1515, False),
+            'num_join_20k': ('12 34 56 78 90 ' * 1333, False),
+            'mass_20k': ('I go to mass ' * 1538, True),
+            'fullwidth_20k': ('ａｂｃ　１２３　' * 2500, False),
+        }
+        for name, (text, expected) in cases.items():
+            with self.subTest(case=name):
+                t0 = time.perf_counter()
+                result = is_blocked_text(text)
+                elapsed = time.perf_counter() - t0
+                self.assertEqual(result, expected)
+                self.assertLess(elapsed, 0.3, f'{name} took {elapsed:.3f}s')
+
+    def test_p2_validation_deepcopy_support_count_and_utterance_extra_fields(self):
+        # ActionEvent tags must not be a bare str
+        self.assertTrue(is_blocked_event(ActionEvent('e1', 'select', 'price_focus', 'budget', tags='safe')))
+
+        # ObservationCandidate.__post_init__ boundary checks
+        base = dict(
+            key='k', slot='travel.budget', category='price_focus',
+            canonical_value='budget-friendly', text_zh='经济实惠', text_en='budget',
+        )
+        for bad in ({'owner': 'peanut allergy'}, {'source': 'bad'}, {'status': 123}, {'support_count': True}, {'support_count': 0}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ObservationCandidate(**{**base, **bad})
+
+        # Existing pending record with both event_ids and source_message_ids must not inflate support_count
+        pending_rec = {
+            **base, 'support_count': 1, 'status': STATUS_PENDING,
+            'source': 'action_events', 'event_ids': ('e1',), 'source_message_ids': ('m1',),
+        }
+        merged = merge_observations([], existing_records=[pending_rec])
+        self.assertEqual(merged.candidates[0].support_count, 1)
+
+        # preserved_active must be deep-copied
+        active_entry = {
+            'key': 'travel.budget:a', 'slot': 'travel.budget', 'status': STATUS_ACTIVE,
+            'metadata': {'tags': ['keep']},
+        }
+        res_active = merge_observations([], existing_records=[active_entry])
+        res_active.preserved_active[0]['metadata']['tags'].append('mutated')
+        self.assertEqual(active_entry['metadata']['tags'], ['keep'])
+
+        # Blocked text_zh/text_en in existing pending record skipped & counted (not raising ValueError)
+        blocked_existing = {
+            **base, 'key': 'blk', 'text_zh': '花生过敏', 'status': STATUS_PENDING, 'event_ids': ('e9',),
+        }
+        res_blk = merge_observations([], existing_records=[blocked_existing])
+        self.assertEqual(res_blk.candidates, ())
+        self.assertEqual(res_blk.blocked_count, 1)
+
+        # _extract_from_utterance scans extra dict fields and validates has_companions
+        u_cands, u_blocked = extract_observations(unextracted_utterances=[
+            {'message_id': 'u1', 'text': 'I prefer boutique hotels', 'metadata': {'reason': 'peanut allergy'}},
+            {'message_id': 'u2', 'text': 'I prefer boutique hotels', 'has_companions': 'yes'},
+        ])
+        self.assertEqual(u_cands, ())
+        self.assertEqual(u_blocked, 2)
 
 
 class ThrottlerAndBaselineL1_3(unittest.TestCase):
@@ -304,11 +416,15 @@ class ThrottlerAndBaselineL1_3(unittest.TestCase):
         cands, _ = extract_observations(_safe_events())
         for ctx in ('emergency', 'navigating', 'hurried',
                     {'emergency': True}, {'navigating': True}, {'hurried': True},
+                    {'emergency': 1}, {'navigating': 'yes'}, {'hurried': 0}, {'has_confirm_card': 1},
                     {'mode': 'EMERGENCY'}, {'navigating'}):
             with self.subTest(ctx=ctx):
                 decision = throttle_candidates(cands, context=ctx)
                 self.assertEqual(decision.selected, ())
                 self.assertTrue(decision.reason.startswith('suppressed_'))
+
+        self.assertEqual(len(throttle_candidates(cands, context={'emergency': False}).selected), 1)
+        self.assertEqual(len(throttle_candidates(cands, context={'emergency': None}).selected), 1)
 
         card_decision = throttle_candidates(cands, has_confirm_card=True)
         self.assertEqual(card_decision.selected, ())
