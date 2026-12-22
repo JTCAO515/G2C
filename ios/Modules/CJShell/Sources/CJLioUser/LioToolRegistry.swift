@@ -38,7 +38,7 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let eatPlay = LioTool("eat-play")
     static let convenience = LioTool("convenience")
     static let money = LioTool("money")
-    // Wave 1 (PR-W1-1): registered as `.routeOnly` with bridge views until PR-W1-3 / PR-W1-5 ship dedicated screens.
+    // Wave 1 (W1-INTEGRATE): registered as `.routeOnly` opening `LioScanHostView` and `LioPicksView`.
     static let scan = LioTool("scan")
     static let picks = LioTool("picks")
 
@@ -190,6 +190,19 @@ enum LioToolRegistry {
         entries.first { $0.tool == tool }
     }
 
+    /// Resolves the initial mode for `go2china://tool/scan?mode=...`, falling back safely to `.askLio`.
+    static func scanInitialMode(for route: LioRoute) -> LioScanMode {
+        LioScanMode(routeParameter: route["mode"]) ?? .askLio
+    }
+
+    /// Resolves the category and normalized city for `go2china://tool/picks?category=...&city=...`,
+    /// falling back safely to `.forYou` and treating blank cities as `nil`.
+    static func picksDestination(for route: LioRoute) -> (category: LioPicksCategory, city: String?) {
+        let category = LioPicksCategory(queryValue: route["category"]) ?? .forYou
+        let trimmed = route["city"]?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return (category, (trimmed?.isEmpty == false) ? trimmed : nil)
+    }
+
     /// Every tool, in card order. One entry per tool; this is the only place a tool is declared.
     static let entries: [LioToolEntry] = [
         // #1742: one tool for everything shown to someone. It took over the Phrase Cards card and slot; phrases and
@@ -264,9 +277,10 @@ enum LioToolRegistry {
             }
             #endif
         },
+        // DEC-01: Stay lives inside `Lio's Picks → Hotels`; keep `hotels` registered as `.routeOnly` for legacy deep links.
         LioToolEntry(.hotels, symbol: "bed.double",
                      name: ("Stay", "住"), summary: ("Find hotels by city and dates", "按城市和日期找酒店"),
-                     gate: .availability { $0.hotels }, parameters: ["city"]) { context, route in
+                     gate: .availability { $0.hotels }, placement: .routeOnly, parameters: ["city"]) { context, route in
             #if os(iOS)
             context.hotelPage(route: route)
             #endif
@@ -405,13 +419,13 @@ enum LioToolRegistry {
             LioLocalSupportView(language: context.language, directory: try? LocalSupportDirectory.bundled())
             #endif
         },
-        // Wave 1 (PR-W1-1): bridge routes for Scan and Lio's Picks; PR-W1-3 and PR-W1-5 replace these views.
+        // Wave 1 (W1-INTEGRATE): dedicated screens for unified Scan and Lio's Picks.
         LioToolEntry(.scan, symbol: "viewfinder",
                      name: ("Scan", "扫一扫"),
                      summary: ("Ask, read menus, or check items", "拍菜单、识商品或提问"),
                      placement: .routeOnly, parameters: ["mode"]) { context, route in
             #if os(iOS)
-            context.scanBridgePage(route: route)
+            context.scanPage(route: route)
             #endif
         },
         LioToolEntry(.picks, symbol: "sparkles",
@@ -419,7 +433,7 @@ enum LioToolRegistry {
                      summary: ("Curated hotels, food and sights", "精选酒店、美食与景点"),
                      placement: .routeOnly, parameters: ["category", "city"]) { context, route in
             #if os(iOS)
-            context.picksBridgePage(route: route)
+            context.picksPage(route: route)
             #endif
         },
     ]
@@ -527,8 +541,13 @@ extension LioToolContext {
 
     @ViewBuilder fileprivate func hotelPage(route: LioRoute) -> some View {
         if LioPlaceToolsFeature.enabledInBuild {
-            // #2004: only the hotels we have collected; the old search stays behind the switch being off.
-            LioStayView(language: language)
+            // #2004 / DEC-01: keep legacy `hotels` deep links routed into Lio's Picks → Hotels.
+            LioPicksView(
+                language: language,
+                initialCategory: .hotels,
+                initialCity: route["city"],
+                catalog: .current
+            )
         } else if let finder = hotelSearch {
             let (profile, today) = travelProfile()
             let search = profile.hotelSearch(routeCity: route["city"], today: today)
@@ -554,52 +573,171 @@ extension LioToolContext {
         }
     }
 
-    @ViewBuilder fileprivate func scanBridgePage(route: LioRoute) -> some View {
-        switch route["mode"]?.lowercased() {
-        case "menu":
-            if !aiProcessingAllowed {
-                LioAIOffNotice(language: language)
-            } else if let menuService {
-                LioMenuOrderView.inTools(self, service: menuService)
-            } else {
-                Text(language.text("Menu helper is not available in this build.", "当前版本暂未开启点餐识别。"))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .padding(LioTheme.Spacing.md)
-            }
-        case "shop", "ask", nil:
-            translationPage()
-        default:
-            translationPage()
+    @ViewBuilder fileprivate func scanPage(route: LioRoute) -> some View {
+        if !aiProcessingAllowed {
+            LioAIOffNotice(language: language)
+        } else {
+            LioScanHostView(
+                language: language,
+                initialMode: LioToolRegistry.scanInitialMode(for: route),
+                menuService: menuService,
+                translationRelay: translationRelay,
+                translationHistory: translationHistory,
+                aiProcessingAllowed: aiProcessingAllowed,
+                isCurrent: {
+                    UIApplication.shared.applicationState != .background && sessionIsCurrent()
+                }
+            )
         }
     }
 
-    @ViewBuilder fileprivate func picksBridgePage(route: LioRoute) -> some View {
-        switch route["category"]?.lowercased() {
-        case "hotels":
+    @ViewBuilder fileprivate func picksPage(route: LioRoute) -> some View {
+        let destination = LioToolRegistry.picksDestination(for: route)
+        if destination.category == .hotels && !LioPlaceToolsFeature.enabledInBuild {
             hotelPage(route: route)
-        case "food", "sights":
-            if nearbyService != nil {
-                nearbyCatalogPage()
-            } else {
-                Text(language.text("Picks for this category are not available in this build.", "当前版本暂未开启该精选分类。"))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .padding(LioTheme.Spacing.md)
-            }
-        case "for-you", nil:
-            if nearbyService != nil, LioPlaceToolsFeature.nearbyCatalogEnabled {
-                nearbyCatalogPage()
-            } else if LioPlaceToolsFeature.enabledInBuild {
-                hotelPage(route: route)
-            } else if nearbyService != nil {
-                nearbyCatalogPage()
-            } else {
-                LioToolHubView(language: language, title: LioTool.picks.name(language),
-                               rows: LioToolHubView.rows([.hotels, .eatPlay], in: self))
-            }
-        default:
-            LioToolHubView(language: language, title: LioTool.picks.name(language),
-                           rows: LioToolHubView.rows([.hotels, .eatPlay], in: self))
+        } else {
+            LioPicksView(
+                language: language,
+                initialCategory: destination.category,
+                initialCity: destination.city,
+                catalog: .current
+            )
         }
+    }
+}
+
+/// Stateful host for `LioScanView` so parent SwiftUI re-renders never recreate `LioScanSession`
+/// and drop the selected photo, crop region, drafts, or in-flight request token.
+private struct LioScanHostView: View {
+    @MainActor private final class Gate {
+        var aiProcessingAllowed: Bool
+        var isCurrent: () -> Bool
+        var relayOriginals = LioRelayOriginalRequests()
+
+        init(aiProcessingAllowed: Bool, isCurrent: @escaping @MainActor () -> Bool) {
+            self.aiProcessingAllowed = aiProcessingAllowed
+            self.isCurrent = isCurrent
+        }
+
+        func isAllowed() -> Bool {
+            aiProcessingAllowed && isCurrent()
+        }
+    }
+
+    let language: LioLanguage
+    let menuService: LioMenuService?
+    let translationRelay: LioRelayTranslationClient?
+    let translationHistory: LioTranslationHistory?
+    let aiProcessingAllowed: Bool
+    let isCurrent: @MainActor () -> Bool
+    @State private var session: LioScanSession
+    @State private var gate: Gate
+
+    init(
+        language: LioLanguage,
+        initialMode: LioScanMode,
+        menuService: LioMenuService?,
+        translationRelay: LioRelayTranslationClient?,
+        translationHistory: LioTranslationHistory?,
+        aiProcessingAllowed: Bool,
+        isCurrent: @escaping @MainActor () -> Bool
+    ) {
+        self.language = language
+        self.menuService = menuService
+        self.translationRelay = translationRelay
+        self.translationHistory = translationHistory
+        self.aiProcessingAllowed = aiProcessingAllowed
+        self.isCurrent = isCurrent
+        _session = State(initialValue: LioScanSession(initialMode: initialMode))
+        _gate = State(initialValue: Gate(aiProcessingAllowed: aiProcessingAllowed, isCurrent: isCurrent))
+    }
+
+    private var dependencies: LioScanDependencies {
+        let gate = gate
+        let askHandler: (@MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult)? =
+            translationRelay.map { relay in
+                let history = translationHistory
+                let source: LioTranslationLanguage = language == .chinese ? .english : .chinese
+                let target: LioTranslationLanguage = language == .chinese ? .chinese : .english
+                return { submission in
+                    guard gate.isAllowed() else { throw LioScanFailure.aiProcessingNotAllowed }
+                    guard !relay.requiresOriginalStore || history != nil else {
+                        throw LioScanFailure.serviceUnavailable
+                    }
+                    let original: LioRelayTranslationRequest
+                    do {
+                        original = try gate.relayOriginals.request(
+                            source: source,
+                            target: target,
+                            payload: .jpeg(submission.asset.jpegData),
+                            storage: history,
+                            prefersImageLayout: false
+                        )
+                    } catch LioRelayTranslationFailure.invalidInput {
+                        throw LioScanFailure.unreadableImage
+                    } catch {
+                        throw LioScanFailure.serviceUnavailable
+                    }
+                    let reply: LioRelayTranslationResponse
+                    do {
+                        reply = try await relay.translate(original)
+                    } catch is CancellationError {
+                        throw CancellationError()
+                    } catch LioRelayTranslationFailure.alreadyAccepted {
+                        guard gate.isAllowed() else { throw CancellationError() }
+                        try? gate.relayOriginals.accept(original, storage: history)
+                        throw LioScanFailure.serviceUnavailable
+                    } catch LioRelayTranslationFailure.signInRequired {
+                        throw LioScanFailure.signInRequired
+                    } catch LioRelayTranslationFailure.invalidInput {
+                        throw LioScanFailure.unreadableImage
+                    } catch LioTranslationFailure.quota {
+                        throw LioScanFailure.quota
+                    } catch LioTranslationFailure.timedOut {
+                        throw LioScanFailure.timedOut
+                    } catch LioTranslationFailure.network {
+                        throw LioScanFailure.offline
+                    } catch {
+                        throw LioScanFailure.serviceUnavailable
+                    }
+                    guard gate.isAllowed() else { throw CancellationError() }
+                    guard !reply.items.isEmpty else {
+                        try? gate.relayOriginals.accept(original, storage: history)
+                        throw LioScanFailure.noText
+                    }
+                    let lines = reply.items.enumerated().map { index, item in
+                        LioScanTextLine(id: index, original: item.sourceText, translated: item.translatedText)
+                    }
+                    let entry = LioRecentTranslation(
+                        source: source,
+                        target: target,
+                        input: reply.items.map(\.sourceText).joined(separator: "\n"),
+                        output: reply.items.map(\.translatedText).joined(separator: "\n"),
+                        offline: false
+                    )
+                    _ = try? gate.relayOriginals.deliver(original, entry: entry, storage: history)
+                    let summary = lines.map(\.translated).joined(separator: "\n")
+                    return .ask(LioScanAskResult(summary: summary, lines: lines, question: submission.askQuestion))
+                }
+            }
+        return LioScanDependencies.localOnly(
+            aiProcessingAllowed: { gate.isAllowed() },
+            menuService: menuService,
+            askHandler: askHandler
+        )
+    }
+
+    var body: some View {
+        let _ = {
+            gate.aiProcessingAllowed = aiProcessingAllowed
+            gate.isCurrent = isCurrent
+        }()
+        LioScanView(
+            language: language,
+            session: session,
+            dependencies: dependencies,
+            isCurrent: isCurrent
+        )
     }
 }
 #endif

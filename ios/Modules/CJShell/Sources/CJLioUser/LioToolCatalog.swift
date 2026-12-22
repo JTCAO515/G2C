@@ -82,16 +82,21 @@ enum LioToolCatalog {
     }
 
     /// The cards of the grouped layout: the grid's cards, then each `groupedOnlyCards` tool this build can open.
+    /// `standaloneStayCard` defaults to `LioPlaceToolsFeature.standaloneStayCardShown` (DEC-01: hidden in favor of `Lio's Picks → Hotels`).
     static func groupedCards(_ cards: [LioTool], visible: [LioTool],
-                             standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> [LioTool] {
-        cards + groupedOnlyCards(standaloneReturnHotel: standaloneReturnHotel)
-            .filter { visible.contains($0) && !cards.contains($0) }
+                             standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown,
+                             standaloneStayCard: Bool = LioPlaceToolsFeature.standaloneStayCardShown) -> [LioTool] {
+        let base = standaloneStayCard ? cards : cards.filter { $0 != .hotels }
+        return base + groupedOnlyCards(standaloneReturnHotel: standaloneReturnHotel)
+            .filter { visible.contains($0) && !base.contains($0) }
     }
 
     /// Move cards, rather than duplicating them under their original headings.
     static func home(cards: [LioTool], visible: [LioTool],
-                     standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> (quick: [LioTool], sections: [GroupedTools]) {
-        let shown = groupedCards(cards, visible: visible, standaloneReturnHotel: standaloneReturnHotel)
+                     standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown,
+                     standaloneStayCard: Bool = LioPlaceToolsFeature.standaloneStayCardShown) -> (quick: [LioTool], sections: [GroupedTools]) {
+        let shown = groupedCards(cards, visible: visible, standaloneReturnHotel: standaloneReturnHotel,
+                                 standaloneStayCard: standaloneStayCard)
         let quickCandidates: [LioTool] = standaloneReturnHotel
             ? [.translation, .showCards, .returnHotel]
             : [.translation, .showCards]
@@ -130,9 +135,14 @@ enum LioToolCatalog {
         entries.filter { isShown($0, availability, entries: entries) }.map(\.tool)
     }
 
-    /// The cards on the Tools tab (#1980): the available tools that are cards, in registry order.
-    static func cards(_ availability: Availability, entries: [LioToolEntry] = LioToolRegistry.entries) -> [LioTool] {
-        entries.filter { $0.placement == .card && isShown($0, availability, entries: entries) }.map(\.tool)
+    /// The cards on the Tools tab (#1980, DEC-01): the available tools that are cards, in registry order.
+    /// Passing `standaloneStayCard: true` keeps the legacy standalone `.hotels` card for regression tests.
+    static func cards(_ availability: Availability, entries: [LioToolEntry] = LioToolRegistry.entries,
+                      standaloneStayCard: Bool = LioPlaceToolsFeature.standaloneStayCardShown) -> [LioTool] {
+        entries.filter {
+            ($0.placement == .card || (standaloneStayCard && $0.tool == .hotels))
+                && isShown($0, availability, entries: entries)
+        }.map(\.tool)
     }
 
     private static func isShown(_ entry: LioToolEntry, _ availability: Availability, entries: [LioToolEntry]) -> Bool {

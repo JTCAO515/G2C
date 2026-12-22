@@ -10,11 +10,17 @@ struct LioToolsNineTests {
         attractionBooking: true, menuOrder: true, returnHotel: true, convenience: true)
 
     @Test func nineCardsInTheOrderJTGave() {
-        #expect(LioToolCatalog.cards(Self.everything) == [.showCards, .translation, .taxi, .metro, .transport, .hotels,
+        #expect(LioToolCatalog.cards(Self.everything) == [.showCards, .translation, .taxi, .metro, .transport,
                                                           .eatPlay, .convenience, .money])
-        #expect(LioToolCatalog.cards(Self.everything).count == 9)
+        #expect(LioToolCatalog.cards(Self.everything).count == 8)
         let names = LioToolCatalog.cards(Self.everything).map { $0.name(.chinese) }
-        #expect(names == ["出示卡", "翻译", "打车", "地铁", "大交通", "住", "吃喝玩", "附近便利", "钱"])
+        #expect(names == ["出示卡", "翻译", "打车", "地铁", "大交通", "吃喝玩", "附近便利", "钱"])
+
+        let legacyCards = LioToolCatalog.cards(Self.everything, standaloneStayCard: true)
+        #expect(legacyCards == [.showCards, .translation, .taxi, .metro, .transport, .hotels,
+                                .eatPlay, .convenience, .money])
+        #expect(legacyCards.count == 9)
+        #expect(legacyCards.map { $0.name(.chinese) } == ["出示卡", "翻译", "打车", "地铁", "大交通", "住", "吃喝玩", "附近便利", "钱"])
     }
 
     @Test func everyToolThatLeftTheGridStillOpensByRoute() {
@@ -68,8 +74,11 @@ struct LioToolsNineTests {
     @Test func loneCardFillsRowOnlyWhenGrouped() {
         let cards = LioToolCatalog.cards(Self.everything)
         let lastRow = cards.count % 2 == 0 ? 2 : 1
-        #expect(lastRow == 1)
-        #expect(!LioToolCatalog.cardSpansRow(cardsInRow: lastRow, grouped: false))
+        #expect(lastRow == 2)
+        let legacyCards = LioToolCatalog.cards(Self.everything, standaloneStayCard: true)
+        let legacyLastRow = legacyCards.count % 2 == 0 ? 2 : 1
+        #expect(legacyLastRow == 1)
+        #expect(!LioToolCatalog.cardSpansRow(cardsInRow: legacyLastRow, grouped: false))
         #expect(LioToolCatalog.cardSpansRow(cardsInRow: 1, grouped: true))
         #expect(!LioToolCatalog.cardSpansRow(cardsInRow: 2, grouped: true))
     }

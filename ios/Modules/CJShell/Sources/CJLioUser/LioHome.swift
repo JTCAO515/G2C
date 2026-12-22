@@ -68,6 +68,46 @@ struct LioSelectedTripRead {
     }
 }
 
+/// Shared phrase-save action wiring for `save_phrase_hint` cards.
+/// Saves strictly to the account's on-device `LioMyCardsStore` (never long-term memory),
+/// stays disabled while `G2CMyCardsEnabled` is off, re-checks session validity before and during writes,
+/// and refuses to overwrite corrupt, unreadable, or newer-version archives.
+@MainActor enum LioMyCardsPhraseSaver {
+    static func action(
+        featureEnabled: Bool,
+        messageDirectory: URL?,
+        hostHandler: LioSavePhraseAction?,
+        isSessionValid: @escaping @MainActor () -> Bool
+    ) -> LioSavePhraseAction? {
+        if let hostHandler {
+            return LioSavePhraseAction.guarded(isSessionValid: isSessionValid, handler: hostHandler)
+        }
+        guard featureEnabled, let messageDirectory else { return nil }
+        let store = LioMyCardsStore(
+            directory: LioMyCardsStore.storageDirectory(inMessageDirectory: messageDirectory),
+            isCurrent: isSessionValid
+        )
+        return LioSavePhraseAction.guarded(isSessionValid: isSessionValid, handler: LioSavePhraseAction { request in
+            guard isSessionValid() else { return false }
+            // Refuse to overwrite unreadable, corrupt, or higher-version archives.
+            guard (try? store.load(requiresReadableArchive: true)) != nil else { return false }
+            guard let card = LioMyPhraseCard(
+                titleEN: request.phraseKind == .inquiry ? "Question to ask" : "Useful phrase",
+                titleZH: request.phraseKind == .inquiry ? "询问短句" : "常用短句",
+                chinese: request.zh,
+                english: request.gloss
+            ) else { return false }
+            do {
+                guard isSessionValid() else { return false }
+                _ = try store.upsertPhrase(card)
+                return true
+            } catch {
+                return false
+            }
+        })
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -505,6 +545,8 @@ public struct LioHome<MenuContent: View>: View {
             LioMeView(language: language,
                       memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
                       pages: hostPages)
+                .environment(\.lioRoadbookDirectory, roadbookDirectory)
+                .environment(\.lioMyCardsSources, currentMyCardsSources)
         }
         .environment(meProfile)
         .environment(\.lioMeSession, session)
@@ -1483,10 +1525,41 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
+    private var currentTripCity: String? {
+        let snapshot = (tripHomeStore?.current == true) ? (try? tripHomeStore?.load()) : nil
+        let profile = LioTravelProfile.aggregate(
+            tripHome: snapshot,
+            plans: tripHomePlans,
+            nationality: nil,
+            hotel: nil,
+            showCard: nil,
+            today: LioTripDay(date: .now)
+        )
+        return profile.city?.nameEN ?? profile.city?.id
+    }
+
+    private var currentMyCardsSources: LioMyCardsSources? {
+        guard session?.available != false, toolsSessionIsCurrent() else { return nil }
+        guard let owner = hostPages?.profile?.owner else { return nil }
+        let ownerKey = "\(owner.environment.uuidString)/\(owner.account.uuidString)"
+        let resolvedRoadbook = roadbookDirectory ?? messageDirectory.map {
+            LioAccountFolders.roadbooks(inMessageDirectory: $0)
+        }
+        return LioMyCardsSources.resolve(
+            explicit: nil,
+            roadbookDirectory: resolvedRoadbook,
+            ownerKey: ownerKey,
+            currentCity: currentTripCity,
+            isCurrent: toolsSessionIsCurrent
+        )
+    }
+
     private var savePhraseHandler: LioSavePhraseAction? {
-        LioSavePhraseAction.guarded(
-            isSessionValid: { session?.available != false && toolsSessionIsCurrent() },
-            handler: hostSavePhrase
+        LioMyCardsPhraseSaver.action(
+            featureEnabled: LioMyCardsFeature.enabledInBuild,
+            messageDirectory: messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory),
+            hostHandler: hostSavePhrase,
+            isSessionValid: { session?.available != false && toolsSessionIsCurrent() }
         )
     }
 

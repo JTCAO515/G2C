@@ -1123,6 +1123,7 @@ struct LioMeSettingsPage: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
+    @Environment(\.lioToolServices) private var toolServices
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -1140,6 +1141,16 @@ struct LioMeSettingsPage: View {
             .lioRow()
             LioChatArchiveLink(archive: archive, language: language)
             Section {
+                if LioReminderFeature.enabledInBuild {
+                    NavigationLink {
+                        LioRemindersView(language: language, profile: {
+                            toolServices.get(LioTravelProfileSource.self)?.read(LioTripDay(date: .now)) ?? LioTravelProfile()
+                        })
+                    } label: {
+                        LioMeRowLabel(language: language, symbol: "bell.badge", en: "Reminders", zh: "提醒")
+                    }
+                    .accessibilityIdentifier("lio.me.reminders")
+                }
                 Button {
                     if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
                 } label: {

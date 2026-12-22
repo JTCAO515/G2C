@@ -28,11 +28,15 @@ struct LioToolCatalogTests {
         #expect(none == [.showCards, .translation, .metro, .money])
         #expect(!none.contains(.taxi) && !none.contains(.hotels) && !none.contains(.eatPlay))
 
-        // #1980: the full set is nine cards; the other tools are reached through them, or by route.
-        let all = LioToolCatalog.cards(.init(taxi: true, currency: true, hotels: true, nearby: true, transport: true,
-                                             convenience: true))
-        #expect(all == [.showCards, .translation, .taxi, .metro, .transport, .hotels, .eatPlay, .convenience, .money])
-        #expect(all.count == 9)
+        // #1980 / DEC-01: Stay moved into Lio's Picks → Hotels, leaving eight default cards; `standaloneStayCard: true` preserves the legacy nine-card grid.
+        let availability = LioToolCatalog.Availability(taxi: true, currency: true, hotels: true, nearby: true, transport: true,
+                                                       convenience: true)
+        let all = LioToolCatalog.cards(availability)
+        #expect(all == [.showCards, .translation, .taxi, .metro, .transport, .eatPlay, .convenience, .money])
+        #expect(all.count == 8)
+        let legacyAll = LioToolCatalog.cards(availability, standaloneStayCard: true)
+        #expect(legacyAll == [.showCards, .translation, .taxi, .metro, .transport, .hotels, .eatPlay, .convenience, .money])
+        #expect(legacyAll.count == 9)
 
         #expect(!none.contains(.transport))
         let transport = LioToolCatalog.cards(.init(taxi: true, roadbook: true, transport: true))
@@ -66,7 +70,7 @@ struct LioToolCatalogTests {
         // Nearby Essentials (.convenience) stays independent from place catalog availability.
         let convenienceOnly = LioToolCatalog.cards(.init(nearby: false, convenience: true))
         #expect(convenienceOnly.contains(.convenience))
-        #expect(LioPlaceToolsFeature.standaloneStayCardShown)
+        #expect(!LioPlaceToolsFeature.standaloneStayCardShown)
         #expect(!LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: true))
         #expect(LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: false))
     }
