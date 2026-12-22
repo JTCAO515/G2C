@@ -59,8 +59,8 @@ def exercise(auth, conninfo):
     assert {r.path for r in app.routes if r.path.startswith('/v1/journey')} == {
         '/v1/journey', '/v1/journey/ensure', '/v1/journey/ops', '/v1/journey/proposals/confirmation',
         '/v1/journey/proposals/accept', '/v1/journey/proposals/decline', '/v1/journey/undo', '/v1/journey/end',
-        '/v1/journey/actions'}
-    print('PASS CJ_JOURNEY off (absent, ON, 1, empty) registers no route; on registers the nine JOURNEY@1 routes')
+        '/v1/journey/actions', '/v1/journey/device-import'}
+    print('PASS CJ_JOURNEY off (absent, ON, 1, empty) registers no route; on registers the ten JOURNEY@1 routes')
 
     token = dev_auth.token(auth, SUBJECT, 30)
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream'}
@@ -156,6 +156,68 @@ def exercise(auth, conninfo):
             assert answer.status_code == 200 and answer.json()['state'] == 'unknown', (kind, answer.text)
             assert answer.json()['action_id'] == 'app-h-late'
         print('PASS a write error with commit_possible (Denied or ValueError) is state unknown with the original id')
+
+        # --- device import consent (4.5) and field-level clearing (ADR-0014 §8) -------------------------------
+        missing = dict(state='missing')
+        empty_event = dict(date=missing, time=missing, timezone=missing, place=missing)
+        arrival = dict(date=dict(state='known', value='2027-03-01'), time=missing, timezone=missing, place=missing)
+        flight = dict(item_id='flight-1', kind='transport', description='CA1234', applies_to=['party'],
+                      locked=dict(state='known', value=True), start=arrival, end=empty_event,
+                      booking_status=dict(state='known', value='booked'))
+        hotel = dict(item_id='hotel-1', kind='hotel', description='Sample Hotel', applies_to=['party'],
+                     locked=dict(state='known', value=True), start=arrival, end=empty_event,
+                     booking_status=dict(state='known', value='booked'))
+        imp_ops = [dict(op='set_fact', field='arrival', value=arrival),
+                   dict(op='set_fact', field='party_size', value=dict(state='known', value=3)),
+                   dict(op='fixed_item_upsert', item=flight),
+                   dict(op='fixed_item_upsert', item=hotel)]
+        imp = dict(client_action_id='app-imp-1', journey_id=jid, consent=True, expected_needs_version=1, ops=imp_ops)
+        assert api.post('/v1/journey/device-import', content=b'{}').status_code == 401
+        assert api.post('/v1/journey/device-import', content=b'{}',
+                        headers={'Authorization': 'Bearer nope', 'Content-Type': 'application/octet-stream'}
+                        ).status_code == 400
+        assert post(api, '/v1/journey/device-import', imp,
+                    {'Authorization': 'Bearer nope', 'Content-Type': 'application/octet-stream'}
+                    ).status_code == 403
+        assert post(api, '/v1/journey/device-import', dict(imp, consent=False)).status_code == 400
+        assert post(api, '/v1/journey/device-import', dict(imp, client_action_id='x-imp-1')).status_code == 400
+        assert api.post('/v1/journey/device-import', content=json.dumps(imp).encode(),
+                        headers=dict(headers, **{'Content-Type': 'application/json'})).status_code == 415
+        assert post(api, '/v1/journey/device-import',
+                    dict(imp, client_action_id='app-imp-bad', ops=[dict(op='wish_add', text='nope')])
+                    ).json()['reason'] == 'invalid'
+        assert post(api, '/v1/journey/device-import', dict(imp, client_action_id='app-imp-stale', expected_needs_version=0)
+                    ).json()['reason'] == 'version'
+        assert post(api, '/v1/journey/device-import', imp, other).json()['reason'] == 'journey'
+        imported = post(api, '/v1/journey/device-import', imp)
+        assert imported.status_code == 200 and imported.headers['cache-control'] == 'no-store'
+        imp_body = imported.json()
+        assert imp_body['state'] == 'saved' and imp_body['needs_version'] == 2, imp_body
+        assert imp_body['device_import_at'].endswith('Z'), imp_body
+        assert post(api, '/v1/journey/device-import', imp).json() == imp_body
+        assert post(api, '/v1/journey/device-import', dict(imp, ops=[]) | {'expected_needs_version': 1}
+                    ).json()['reason'] == 'invalid'
+        assert post(api, '/v1/journey/device-import', dict(client_action_id='app-imp-1', journey_id=jid, consent=True,
+                                                           ops=[])).json()['reason'] == 'id_reused'
+        conflict = post(api, '/v1/journey/device-import', dict(imp, client_action_id='app-imp-2'))
+        assert conflict.status_code == 409 and conflict.json() == {'failure': 'already_imported'}, conflict.text
+        assert api.get('/v1/journey/actions?id=app-imp-1', headers=headers).json()['needs_version'] == 2
+        wish_id = api.get('/v1/journey', headers=headers).json()['wishes'][0]['wish_id']
+        cleared = post(api, '/v1/journey/ops', dict(
+            client_action_id='app-clear-1', journey_id=jid, trip_id=None, expected_version=0,
+            expected_needs_version=2, ops=[
+                dict(op='set_fact', field='arrival', value=empty_event),
+                dict(op='set_fact', field='party_size', value=missing),
+                dict(op='fixed_item_remove', item_id='flight-1'),
+                dict(op='fixed_item_remove', item_id='hotel-1'),
+                dict(op='wish_remove', wish=wish_id)])).json()
+        assert cleared['state'] == 'saved' and cleared['needs_version'] == 3, cleared
+        after_clear = api.get('/v1/journey', headers=headers).json()
+        assert after_clear['facts']['fields']['arrival'] == empty_event
+        assert after_clear['facts']['fields']['party_size'] == missing
+        assert after_clear['facts']['fields']['fixed_items'] == []
+        assert [w['text'] for w in after_clear['wishes']] == ['北海']
+        print('PASS device-import enforces consent/auth/RLS/write-once 409/idempotency; ops clear facts, fixed items, and wishes')
 
         # --- undo, end ----------------------------------------------------------------------------------------
         assert post(api, '/v1/journey/undo', dict(client_action_id='app-h-7', journey_id=jid, trip_id=None,
