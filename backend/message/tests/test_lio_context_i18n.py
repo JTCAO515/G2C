@@ -42,6 +42,58 @@ class DetectLocaleTest(unittest.TestCase):
             ('中国旅行新幹線予約できますか', 'zh', 'ja'),
             ('ｱｲｳｴｵ', 'en', 'ja'),
             ('こんにちは', 'en', 'ja'),
+            ('ラーメン', 'en', 'ja'),
+            ('コーヒー', 'zh', 'ja'),
+            ('서울에서 北京까지 어떻게 가요?', None, 'ko'),
+        )
+        for text, preferred, expected in cases:
+            with self.subTest(text=text, preferred=preferred):
+                self.assertEqual(
+                    detect_locale(text, preferred_language=preferred, enabled_locales=SUPPORTED_LOCALES),
+                    expected,
+                )
+
+    def test_kana_punctuation_does_not_misclassify_as_japanese(self):
+        cases = (
+            ('北京・上海', 'zh', 'zh'),
+            ('北京・上海', None, 'zh'),
+            ('约翰・史密斯', 'en', 'zh'),
+            ('哈利・波特', None, 'zh'),
+            ('a・b', 'en', 'en'),
+            ('aーb', 'en', 'en'),
+            ('a゠b', 'en', 'en'),
+            ('a･b', 'en', 'en'),
+            ('aｰb', 'en', 'en'),
+            ('咖啡ー', None, 'zh'),
+        )
+        for text, preferred, expected in cases:
+            with self.subTest(text=text, preferred=preferred):
+                self.assertEqual(
+                    detect_locale(text, preferred_language=preferred, enabled_locales=SUPPORTED_LOCALES),
+                    expected,
+                )
+
+    def test_embedded_foreign_word_does_not_hijack_matrix_language(self):
+        cases = (
+            ('请问怎么去Москва？', 'zh', 'zh'),
+            ('请问怎么去Москва？', None, 'zh'),
+            ('请问怎么去Москва？', 'ru', 'zh'),
+            ('我想去Москва玩三天', 'zh', 'zh'),
+            ('我想去Москва玩三天', None, 'zh'),
+            ('How do I get to Пушкин?', 'en', 'en'),
+            ('How do I get to Пушкин?', None, 'en'),
+            ('What does Привет mean?', 'en', 'en'),
+            ('What does Привет mean?', None, 'en'),
+            ('Comment aller à 서울?', 'fr', 'fr'),
+            ('Comment aller à 서울?', None, 'fr'),
+            ('What does 안녕하세요 mean?', 'en', 'en'),
+            ('What does 안녕하세요 mean?', None, 'en'),
+            ('How do I say こんにちは in English?', 'en', 'en'),
+            ('How do I say こんにちは in English?', None, 'en'),
+            ('¿Cómo se dice こんにちは en español?', 'es', 'es'),
+            ('请问 こんにちは 是什么意思？', 'zh', 'zh'),
+            ('Where is Санкт-Петербург?', 'en', 'en'),
+            ('请问怎么去Санкт-Петербург？', 'zh', 'zh'),
         )
         for text, preferred, expected in cases:
             with self.subTest(text=text, preferred=preferred):
@@ -52,10 +104,14 @@ class DetectLocaleTest(unittest.TestCase):
 
     def test_pure_han_disambiguates_with_preferred_japanese(self):
         self.assertEqual(detect_locale('東京', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'ja')
+        self.assertEqual(detect_locale('渋谷', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'ja')
         self.assertEqual(detect_locale('故宮博物院', preferred_language='ja-JP', enabled_locales=SUPPORTED_LOCALES), 'ja')
         self.assertEqual(detect_locale('東京', preferred_language='en', enabled_locales=SUPPORTED_LOCALES), 'zh')
         self.assertEqual(detect_locale('東京', preferred_language=None, enabled_locales=SUPPORTED_LOCALES), 'zh')
         self.assertEqual(detect_locale('故宫怎么买票？', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'zh')
+        self.assertEqual(detect_locale('如何去北京', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'zh')
+        self.assertEqual(detect_locale('你好', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'zh')
+        self.assertEqual(detect_locale('谢谢', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'zh')
         self.assertEqual(detect_locale('你好', preferred_language='fr', enabled_locales=SUPPORTED_LOCALES), 'zh')
 
     def test_mixed_han_and_latin(self):
@@ -66,6 +122,11 @@ class DetectLocaleTest(unittest.TestCase):
             ('¿Cómo llego a 故宫?', 'en', 'es'),
             ('Suica 東京', 'ja', 'ja'),
             ('Forbidden City 故宫', 'en', 'en'),
+            ('北京 the best', 'zh', 'zh'),
+            ('我想去你好 this', 'zh', 'zh'),
+            ('Hello 你好', 'zh', 'zh'),
+            ('Hello 你好', 'en', 'en'),
+            ('故宫 comment aller ?', 'zh', 'fr'),
         )
         for text, preferred, expected in cases:
             with self.subTest(text=text, preferred=preferred):
@@ -126,6 +187,11 @@ class DetectLocaleTest(unittest.TestCase):
             self.assertEqual(detect_locale('東京', preferred_language='en'), 'zh')
             self.assertEqual(detect_locale('東京'), 'zh')
             self.assertEqual(detect_locale('你好', preferred_language='en'), 'zh')
+            self.assertEqual(detect_locale('请问怎么去Москва？', preferred_language='ru'), 'zh')
+            self.assertEqual(detect_locale('How do I get to Пушкин?', preferred_language='ru'), 'en')
+            self.assertEqual(detect_locale('Comment aller à 서울?', preferred_language='fr'), 'en')
+            self.assertEqual(detect_locale('北京・上海', preferred_language='en'), 'zh')
+            self.assertEqual(detect_locale('约翰・史密斯', preferred_language='en'), 'zh')
 
         env = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
         with patch.dict(os.environ, env, clear=True):

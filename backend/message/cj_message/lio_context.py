@@ -65,9 +65,27 @@ def answer_locale(question, default):
 
 _CYRILLIC_TEXT = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
 _HANGUL_TEXT = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
-_KANA_TEXT = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u31f0-\u31ff]')
+_KANA_CORE = r'\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff'
+_KANA_TEXT = re.compile(rf'[{_KANA_CORE}]|(?<=[{_KANA_CORE}])\u30fc|\u30fc(?=[{_KANA_CORE}])')
 _DETECT_LATIN_TEXT = re.compile(r'[A-Za-z\u00c0-\u024f\u1e00-\u1eff]')
-_ZH_ONLY_QUESTION = re.compile(r'请问|怎么|怎样|哪里|哪儿|多久|能否|是否|吗|呢|什么|哪个|哪些')
+_ZH_ONLY_QUESTION = re.compile(r'请问|怎么|怎样|如何|哪里|哪儿|多久|能否|是否|吗|呢|什么|哪个|哪些|你好|谢谢')
+
+_CYRILLIC_WORDS = re.compile(r'[\u0400-\u04ff\u0500-\u052f]+(?:-[\u0400-\u04ff\u0500-\u052f]+)*')
+_HANGUL_WORDS = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]+')
+_KANA_WORDS = re.compile(rf'(?:[{_KANA_CORE}]|\u30fc)+')
+_HAN_SEGMENTS = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]+')
+_LATIN_WORDS = re.compile(r"[A-Za-z\u00c0-\u024f\u1e00-\u1eff]+(?:['’-][A-Za-z\u00c0-\u024f\u1e00-\u1eff]+)*")
+
+_RU_STRONG_WORDS = re.compile(
+    r'\b(?:как|что|где|куда|откуда|когда|сколько|почему|зачем|кто|какой|какая|какие|'
+    r'можно|нужно|хочу|подскажите|скажите|привет|здравствуйте|спасибо|пожалуйста|'
+    r'доехать|добраться|попасть|найти|купить|извините|это|мне|нам|до|из|на|по|от|для|без|не|ли)\b',
+    re.I,
+)
+_KO_STRONG_WORDS = re.compile(
+    r'어떻게|어디|언제|얼마|무엇|뭐|왜|누구|안녕|감사|주세요|있어요|없어요|써요|가요|돼요|할까요|입니까|입니다|에서|으로|부터|까지'
+)
+_JA_STRONG_WORDS = re.compile(r'です|ます|でした|ません|ですか|ますか|から|まで|(?<=[\u3400-\u9fff])[でをはがにへの]|(?<=[\u3041-\u3096])[かは]')
 
 _ES_PUNCT = re.compile(r'[¿¡]')
 _ES_STRONG_WORDS = re.compile(
@@ -142,6 +160,109 @@ def _detect_latin(normalized, preferred, allowed, default_locale):
     return default_locale
 
 
+def _detect_han_and_latin(normalized, han, latin, preferred, raw_preferred, allowed, pick):
+    if _CHINESE_QUESTION_WORD.search(normalized):
+        return pick('zh')
+    latin_guess = _detect_latin(normalized, preferred, allowed, None)
+    if latin_guess is not None:
+        scores = _latin_scores(normalized.lower())
+        strong, total = scores[latin_guess]
+        han_count = len(_HAN_TEXT.findall(normalized))
+        lat_count = len(_DETECT_LATIN_TEXT.findall(normalized))
+        lat_tokens = _LATIN_WORDS.findall(normalized)
+        if raw_preferred == 'zh':
+            override = strong >= 4 or (
+                strong >= 2 and total >= 3 and lat_count >= han_count * 2 and len(lat_tokens) >= 2
+            )
+        else:
+            override = strong >= 4 or total >= 3 or lat_count >= han_count * 2
+        if override:
+            return pick(latin_guess)
+    if han.start() < latin.start():
+        if raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
+            return pick('ja')
+        return pick('zh')
+    return pick(preferred if preferred is not None else 'en')
+
+
+def _score_multi_script(normalized, cy, ko, ja, han, latin, raw_preferred):
+    starts = {
+        name: match.start()
+        for name, match in (('ru', cy), ('ko', ko), ('ja', ja), ('zh', han), ('latin', latin))
+        if match is not None
+    }
+    ja_with_han = (
+        ja is not None
+        and han is not None
+        and not (_ZH_ONLY_QUESTION.search(normalized) and len(_HAN_TEXT.findall(normalized)) >= len(_KANA_TEXT.findall(normalized)))
+    )
+    if ja_with_han:
+        starts['ja'] = min(ja.start(), han.start())
+        del starts['zh']
+    first_script = min(starts, key=starts.get)
+    scores = {}
+    if 'ru' in starts:
+        cy_n = len(_CYRILLIC_TEXT.findall(normalized))
+        cy_tok = len(_CYRILLIC_WORDS.findall(normalized))
+        ru_gram = len(_RU_STRONG_WORDS.findall(normalized))
+        scores['ru'] = (
+            cy_n
+            + 2 * max(0, cy_tok - 1)
+            + 3 * min(3, ru_gram)
+            + (3 if first_script == 'ru' else 0)
+            + (2 if raw_preferred == 'ru' else 0)
+        )
+    if 'ko' in starts:
+        ko_n = len(_HANGUL_TEXT.findall(normalized))
+        ko_tok = len(_HANGUL_WORDS.findall(normalized))
+        ko_gram = len(_KO_STRONG_WORDS.findall(normalized))
+        scores['ko'] = (
+            ko_n * 1.5
+            + 2 * max(0, ko_tok - 1)
+            + 3 * min(3, ko_gram)
+            + (3 if first_script == 'ko' else 0)
+            + (2 if raw_preferred == 'ko' else 0)
+        )
+    if 'ja' in starts:
+        ja_n = len(_KANA_TEXT.findall(normalized))
+        ja_han_n = len(_HAN_TEXT.findall(normalized)) if ja_with_han else 0
+        ja_tok = len(_KANA_WORDS.findall(normalized))
+        ja_gram = 1 if _JA_STRONG_WORDS.search(normalized) else 0
+        scores['ja'] = (
+            ja_n * 1.5
+            + ja_han_n * 2
+            + 2 * max(0, ja_tok - 1)
+            + 3 * ja_gram
+            + (3 if first_script == 'ja' else 0)
+            + (2 if raw_preferred == 'ja' else 0)
+        )
+    if 'zh' in starts:
+        han_n = len(_HAN_TEXT.findall(normalized))
+        han_segs = len(_HAN_SEGMENTS.findall(normalized))
+        zh_gram = 1 if (_CHINESE_QUESTION_WORD.search(normalized) or _ZH_ONLY_QUESTION.search(normalized)) else 0
+        scores['zh'] = (
+            han_n * 2
+            + 2 * max(0, han_segs - 1)
+            + 6 * zh_gram
+            + (3 if first_script == 'zh' else 0)
+            + (2 if raw_preferred == 'zh' else 0)
+        )
+    if 'latin' in starts:
+        lat_n = len(_DETECT_LATIN_TEXT.findall(normalized))
+        lat_tok = len(_LATIN_WORDS.findall(normalized))
+        lat_scores = _latin_scores(normalized.lower())
+        lat_strong = max(strong for strong, _ in lat_scores.values())
+        lat_total = max(total for _, total in lat_scores.values())
+        scores['latin'] = (
+            lat_n
+            + 1.5 * max(0, lat_tok - 1)
+            + min(8, lat_total)
+            + ((3 + (4 if lat_strong >= 2 else 0)) if first_script == 'latin' else 0)
+            + (2 if raw_preferred in ('en', 'fr', 'es') else 0)
+        )
+    return max(scores, key=lambda key: (scores[key], -starts[key]))
+
+
 def detect_locale(text, *, preferred_language=None, enabled_locales=None):
     """Detect the reply locale across all 7 supported scripts (zh, en, fr, ja, ru, es, ko).
 
@@ -175,33 +296,36 @@ def detect_locale(text, *, preferred_language=None, enabled_locales=None):
     def pick(locale):
         return locale if locale in allowed else FALLBACK_LOCALE
 
-    if _CYRILLIC_TEXT.search(normalized):
-        return pick('ru')
-    if _HANGUL_TEXT.search(normalized):
-        return pick('ko')
-    if _KANA_TEXT.search(normalized):
-        return pick('ja')
-
+    cy = _CYRILLIC_TEXT.search(normalized)
+    ko = _HANGUL_TEXT.search(normalized)
+    ja = _KANA_TEXT.search(normalized)
     han = _HAN_TEXT.search(normalized)
     latin = _DETECT_LATIN_TEXT.search(normalized)
-    if han is not None and latin is None:
-        if raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
-            return pick('ja')
-        return pick('zh')
-    if han is not None and latin is not None:
-        if _CHINESE_QUESTION_WORD.search(normalized):
-            return pick('zh')
-        latin_guess = _detect_latin(normalized, preferred, allowed, None)
-        if latin_guess is not None:
-            return pick(latin_guess)
-        if han.start() < latin.start():
+
+    if cy is None and ko is None and ja is None:
+        if han is not None and latin is None:
             if raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
                 return pick('ja')
             return pick('zh')
+        if han is not None and latin is not None:
+            return _detect_han_and_latin(normalized, han, latin, preferred, raw_preferred, allowed, pick)
+        if latin is not None:
+            return _detect_latin(normalized, preferred, allowed, FALLBACK_LOCALE)
         return pick(preferred if preferred is not None else FALLBACK_LOCALE)
-    if latin is not None:
+
+    if cy is not None and ko is None and ja is None and han is None and latin is None:
+        return pick('ru')
+    if ko is not None and cy is None and ja is None and han is None and latin is None:
+        return pick('ko')
+    if ja is not None and cy is None and ko is None and han is None and latin is None:
+        return pick('ja')
+
+    winner = _score_multi_script(normalized, cy, ko, ja, han, latin, raw_preferred)
+    if winner == 'latin':
         return _detect_latin(normalized, preferred, allowed, FALLBACK_LOCALE)
-    return pick(preferred if preferred is not None else FALLBACK_LOCALE)
+    if winner == 'zh' and raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
+        return pick('ja')
+    return pick(winner)
 
 
 _BARE_GREETING = re.compile(r'\s*(?:(?:你好|您好|嗨|哈喽)(?:呀|啊)?|hello|hi(?: there)?|hey(?: there)?)[!！。.~～?？,，\s]*', re.I)
