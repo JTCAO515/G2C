@@ -22,7 +22,7 @@ The turn is never thrown away and the RUN never fails because of a draft.
 from dataclasses import dataclass
 
 from .contracts import CONTRACTS, TIERS, cell
-from .data import ShowCard
+from .data import ShowCard, pick_localized
 from ..text_numbers import fold_numbers
 
 MAX_RETRIES = 1
@@ -72,6 +72,60 @@ CARD_GLOSS = {
     'zh': '把这张卡给工作人员或身边的人看。',
     'en': 'Show this card to staff or someone nearby. It asks them, in Chinese, to help with your question below.',
 }
+# Per I18N-03, the 5 new-locale fallback templates carry explicit review status 'ai_draft'.
+# Keep the base {'zh', 'en'} dicts untouched for existing contract/card assertions and binary off-mode parity.
+FALLBACK_REVIEW_STATUS = {
+    'zh': 'reviewed',
+    'en': 'reviewed',
+    'fr': 'ai_draft',
+    'ja': 'ai_draft',
+    'ru': 'ai_draft',
+    'es': 'ai_draft',
+    'ko': 'ai_draft',
+}
+CONSERVATIVE_I18N = {
+    'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Essayez de reformuler la question ou '
+          'indiquez-moi l’étape que vous souhaitez régler en premier.',
+    'ja': '現在、この質問には確実な回答ができません。言い方を変えてもう一度尋ねるか、最初に解決したいことを教えてください。',
+    'ru': 'Сейчас я не могу дать надёжный ответ на этот вопрос. Попробуйте переформулировать его или скажите, '
+          'какой шаг вы хотите решить сначала.',
+    'es': 'No puedo darte una respuesta fiable en este momento. Intenta plantearlo de otra manera o dime qué '
+          'paso quieres resolver primero.',
+    'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 다른 표현으로 다시 묻거나 먼저 해결하고 싶은 단계를 알려 주세요.',
+}
+TRIMMED_NOTE_I18N = {
+    'fr': 'J’ai omis certains détails que je n’ai pas pu vérifier.',
+    'ja': '確認できなかった一部の詳細は省きました。',
+    'ru': 'Я опустил некоторые детали, которые не удалось подтвердить.',
+    'es': 'Omití algunos detalles que no pude confirmar.',
+    'ko': '확인할 수 없는 일부 세부 정보는 생략했습니다.',
+}
+ASK_LEAD_I18N = {
+    'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Le plus simple est de demander au personnel '
+          'ou à une personne à proximité : nommez le lieu ou ce dont vous avez besoin ; quelques mots simples, '
+          'des gestes ou montrer du doigt suffisent.',
+    'ja': '現在、この質問には確実な回答ができません。近くのスタッフや周りの人に尋ねるのがいちばんです。行き先や探しているものを伝えれば、簡単な言葉や身振り、指差しでも通じます。',
+    'ru': 'Сейчас я не могу дать надёжный ответ на этот вопрос. Лучше спросить у сотрудников или прохожих рядом: '
+          'назовите место или то, что вам нужно; подойдут простые слова, жесты или можно просто показать.',
+    'es': 'No puedo darte una respuesta fiable en este momento. Lo mejor es preguntar al personal o a alguien cercano: '
+          'di el lugar o lo que necesitas; unas palabras sencillas, gestos o señalar funcionan.',
+    'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 가까운 직원이나 주변 사람에게 직접 물어보는 것이 가장 좋습니다. '
+          '가려는 곳이나 필요한 것을 말하면 간단한 단어, 몸짓, 가리키기로도 충분합니다.',
+}
+OFFICIAL_LEAD_I18N = {
+    'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Veuillez consulter la source officielle :',
+    'ja': '現在、この質問には確実な回答ができません。公式チャネルをご確認ください：',
+    'ru': 'Сейчас я не могу дать надёжный ответ на этот вопрос. Пожалуйста, проверьте официальный канал:',
+    'es': 'No puedo darte una respuesta fiable en este momento. Por favor, consulta el canal oficial:',
+    'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 공식 채널을 확인해 주세요:',
+}
+CARD_GLOSS_I18N = {
+    'fr': 'Montrez ceci au personnel ou à quelqu’un à proximité. Le texte en chinois demande de l’aide pour votre question.',
+    'ja': 'これをスタッフや周りの人に見せてください。質問について中国語で助けをお願いする案内です。',
+    'ru': 'Покажите это сотрудникам или людям рядом. Текст на китайском просит помочь с вашим вопросом.',
+    'es': 'Muestra esto al personal o a alguien cercano. Pide en chino ayuda con tu pregunta.',
+    'ko': '이 내용을 직원이나 주변 사람에게 보여 주세요. 질문에 대해 중국어로 도움을 요청하는 안내입니다.',
+}
 
 
 @dataclass(frozen=True)
@@ -107,8 +161,29 @@ def _language(request):
     return 'zh' if request.locale == 'zh' else 'en'
 
 
-def conservative_text(request):
-    return CONSERVATIVE[_language(request)]
+HIGH_RISK_CONTRACTS = frozenset(('fixed_safety', 'policy'))
+
+
+def is_high_risk_route(route):
+    """Whether a route carries safety/policy obligations requiring reviewed fallback copy (I18N-03)."""
+    intent = getattr(route, 'intent', None)
+    if intent is None:
+        return True
+    return intent.contract in HIGH_RISK_CONTRACTS or intent.channel == 'fixed_only'
+
+
+def _pick_fallback(base, extra, locale, *, high_risk=False):
+    if high_risk:
+        from ..i18n_locales import i18n_7lang_enabled, normalize_locale
+        if i18n_7lang_enabled():
+            code = normalize_locale(locale)
+            if FALLBACK_REVIEW_STATUS.get(code) != 'reviewed':
+                return base['en']
+    return pick_localized(base, extra, locale)
+
+
+def conservative_text(request, *, high_risk=False):
+    return _pick_fallback(CONSERVATIVE, CONSERVATIVE_I18N, request.locale, high_risk=high_risk)
 
 
 SENTENCE_ENDS = '。！？!?.'
@@ -271,7 +346,8 @@ def _whole(text):
 
 
 def ask_card(request, route):
-    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(_whole(request.text).strip()))
+    return ShowCard('ask', CARD_ZH[route.intent.key], pick_localized(CARD_GLOSS, CARD_GLOSS_I18N, request.locale),
+                    masked(_whole(request.text).strip()))
 
 
 def fallback(route):
@@ -283,12 +359,14 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
     """The conservative answer for a turn whose retries ran out: the first tier of `fallback(route)` whose conditions
     hold. `recheck(text)` runs the enforced checks on a trimmed text and returns its problems. `shows_cards` is the
     host's `Ports.shows_cards`: without it the ask card tier is skipped."""
-    language = _language(request)
+    high_risk = is_high_risk_route(route)
     for tier in fallback(route):
         if tier == 'trimmed':
             trimmed = trim(draft.text, problems)
             if trimmed and not recheck(trimmed):
-                return Conservative(trimmed + '\n\n' + TRIMMED_NOTE[language], 'trimmed', sources=draft.sources)
+                return Conservative(trimmed + '\n\n' + _pick_fallback(TRIMMED_NOTE, TRIMMED_NOTE_I18N, request.locale,
+                                                                      high_risk=high_risk),
+                                    'trimmed', sources=draft.sources)
         elif tier == 'ask_card':
             # A message the provider's moderation refused is not put on a card for someone else to read.
             refused = any(problem.code == 'content_filter' for problem in problems)
@@ -297,7 +375,8 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
                 card = ask_card(request, route)
                 # The card is read by someone else: one that would carry private details is not offered (#2656).
                 if not share_leaks(card, request, state):
-                    return Conservative(ASK_LEAD[language], 'ask_card', cards=(card,))
+                    return Conservative(_pick_fallback(ASK_LEAD, ASK_LEAD_I18N, request.locale, high_risk=high_risk),
+                                        'ask_card', cards=(card,))
         elif tier == 'official':
             seen, channels = set(), []
             for source in (source for card in fact_cards for source in card.sources):
@@ -305,10 +384,11 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
                     seen.add(source.url)
                     channels.append(f'{source.title} {source.url}')
             if channels:
-                return Conservative(OFFICIAL_LEAD[language] + '\n' + '\n'.join('- ' + line for line in channels),
-                                    'official')
+                return Conservative(_pick_fallback(OFFICIAL_LEAD, OFFICIAL_LEAD_I18N, request.locale,
+                                                   high_risk=high_risk)
+                                    + '\n' + '\n'.join('- ' + line for line in channels), 'official')
         elif tier == 'plain':
-            return Conservative(CONSERVATIVE[language], 'plain')
+            return Conservative(conservative_text(request, high_risk=high_risk), 'plain')
     raise AssertionError('a traveler fallback without plain: ' + route.intent.contract)  # ruled out at import
 
 

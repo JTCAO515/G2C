@@ -22,7 +22,7 @@ from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
 from .switch import decision_enabled, safety_profile_enabled
-from .data import Reply, TurnResult
+from .data import Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
 
@@ -40,6 +40,16 @@ BUILT_IN_PROGRAMS = {'about_lio': _about_lio}
 NO_DRIVER_CARD = {'zh': '（这次没能附上给司机看的卡片，请直接把目的地的名称和地址拿给司机确认。）',
                   'en': '(I could not attach the driver card this time. Please show the driver the destination’s name '
                         'and address directly.)'}
+NO_DRIVER_CARD_I18N = {
+    'fr': '(Je n’ai pas pu joindre la fiche chauffeur cette fois-ci. Veuillez montrer directement le nom et '
+          'l’adresse de la destination au chauffeur.)',
+    'ja': '（今回は運転手に見せる案内を付けられませんでした。目的地の名称と住所を直接運転手に見せて確認してください。）',
+    'ru': '(В этот раз не удалось прикрепить подсказку для водителя. Пожалуйста, покажите водителю название и '
+          'адрес пункта назначения напрямую.)',
+    'es': '(Esta vez no pude adjuntar la guía para el conductor. Muestra directamente al conductor el nombre y '
+          'la dirección del destino.)',
+    'ko': '(이번에는 기사님께 보여 줄 안내를 첨부하지 못했습니다. 목적지 이름과 주소를 기사님께 직접 보여 주고 확인해 주세요.)',
+}
 
 
 def _trace(request, gate, route):
@@ -96,7 +106,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     if channel == 'fixed_only':
         # No model call. Without a reviewed sentence the traveler still gets an answer, the conservative one.
         lines = fixed_lines(request, gate)
-        reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request), conservative=True)
+        reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request, high_risk=True), conservative=True)
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else noticed
@@ -154,7 +164,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 text, show = with_source(text, cards, request.locale)
                 show = (*show, *draft.show)
             elif any(card.kind == 'driver' for card in made) and text.strip():
-                text = text.rstrip() + '\n\n' + NO_DRIVER_CARD['zh' if request.locale == 'zh' else 'en']
+                text = text.rstrip() + '\n\n' + pick_localized(NO_DRIVER_CARD, NO_DRIVER_CARD_I18N, request.locale)
             reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break

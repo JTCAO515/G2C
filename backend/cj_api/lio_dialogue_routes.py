@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from cj_message.demo_dialogue import LIO_CHAT_PATTERN, LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, message_id
-from cj_message.domain import InvalidInput
+from cj_message.domain import InvalidInput, unique_fields
 from cj_message.lio_context import FOLLOWUPS_EFFECT, LAYOUT_EFFECT, SOURCE_EFFECT, TOOL_EFFECT, UNSETTLED_VISIBLE_ANSWER, UNSAVED_PLAN_ANSWER, answer_locale, display_answer, self_description
 from cj_message.lio_plan_needs import BOUND_EFFECT, EDIT_BOUND_EFFECT
 from cj_run.core import Binding
@@ -58,9 +58,75 @@ def _failure(status):
     return _json({'failure': 'quota' if status == 429 else 'unavailable'}, status)
 
 
+WEATHER_REF_TITLE_I18N = {
+    'fr': 'Weather China · Prévisions actuelles pour {name} (référence)',
+    'ja': '中国天気網・{name}の現在の予報（参考）',
+    'ru': 'Weather China · Текущий прогноз: {name} (справка)',
+    'es': 'Weather China · Pronóstico actual de {name} (referencia)',
+    'ko': '중국기상망 · {name} 현재 예보(참고)',
+}
+
+
+def _message_locale(text, stored_locale):
+    """Detect across 7 scripts when CJ_I18N_7LANG is on; byte-identical answer_locale() when off."""
+    from .i18n_locales import i18n_7lang_enabled
+    if not i18n_7lang_enabled():
+        return answer_locale(text, stored_locale)
+    from cj_message.lio_locale_detect import detect_locale
+    return detect_locale(text, preferred_language=stored_locale)
+
+
+def _weather_ref_title(name, locale):
+    from .i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return ('中国天气网 · ' + name + '当前预报（参考）' if locale == 'zh'
+                else 'Weather China · Current ' + name + ' forecast (reference)')
+    code = normalize_locale(locale)
+    if code == 'zh':
+        return '中国天气网 · ' + name + '当前预报（参考）'
+    template = WEATHER_REF_TITLE_I18N.get(code)
+    return template.format(name=name) if template else 'Weather China · Current ' + name + ' forecast (reference)'
+
+
+def _send_locale_allowed(raw):
+    """Gate send body `locale` against enabled_locales() when on, or DEFAULT_LOCALES when off.
+
+    Uses strict duplicate-key rejection matching `DialogueMessage.parse` (`unique_fields`).
+    Never mutates `raw` (preserves input_sha256). Non-JSON or missing `locale` passes through so
+    the boundary's own validation produces its exact 400 response.
+    """
+    from .i18n_locales import DEFAULT_LOCALES, enabled_locales, i18n_7lang_enabled
+    try:
+        payload = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_fields)
+    except InvalidInput:
+        return False
+    except (UnicodeError, ValueError):
+        return True
+    if type(payload) is not dict or 'locale' not in payload:
+        return True
+    allowed = enabled_locales() if i18n_7lang_enabled() else DEFAULT_LOCALES
+    return payload['locale'] in allowed
+
+
+def _receive_lio_i18n(selected, token, raw, *, prepare_scope, version, muted):
+    """Enforce enabled_locales() after auth/admission when CJ_I18N_7LANG=on.
+
+    C0-frozen `demo_dialogue.DialogueMessage.parse()` still restricts `locale` to ('zh', 'en')
+    (fail-closed HTTP 400) until coordinated with migration 0077; this gate keeps auth failures
+    returning 401/403 ahead of locale validation and rejects unsupported/duplicate-key payloads.
+    """
+    service_fn = getattr(selected, '_service', None)
+    if callable(service_fn):
+        service_fn(token)
+    if not _send_locale_allowed(raw):
+        raise InvalidInput('unsupported dialogue locale')
+    return selected.receive_lio(token, raw, prepare_scope=prepare_scope,
+                                version=version, **({'muted': muted} if muted else {}))
+
+
 def _message(item, state, *, expired=False, trip=None, memory=None, identity=True, declared=False, receipt=None, prompt_open=None, used_titles=None):
     failure = None
-    locale = answer_locale(item.text, item.locale)
+    locale = _message_locale(item.text, item.locale)
     if trip is not None:
         status = 'completed'
     elif expired:
@@ -126,8 +192,7 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
         url = BEIJING_PUBLIC_FORECAST if weather_city is None else city_weather_reference(weather_city['adcode'])
         if url is not None:
             name = ('北京' if locale == 'zh' else 'Beijing') if weather_city is None else weather_city['name']
-            title = ('中国天气网 · '+name+'当前预报（参考）' if locale == 'zh'
-                     else 'Weather China · Current '+name+' forecast (reference)')
+            title = _weather_ref_title(name, locale)
             sources.append(dict(title=title,url=url,observed_at=None))
     # Failed streams can leave provisional text in the original RUN. Keep
     # those bytes for diagnosis without returning them as a terminal answer.
@@ -369,7 +434,7 @@ def _itinerary_preview(boundary, resolve_runs, token, conversation_id, mid):
         binding = Binding(context.scope, conversation_id, receipt.generation, mid, receipt.run_id, receipt.sequence)
         (state, expired), = resolve_runs(context.scope).lio_timeline([binding])
         text = json.loads(original.raw)['text']
-        locale = answer_locale(text, 'en')
+        locale = _message_locale(text, 'en')
         preview = (read_itinerary_preview(state, locale)
                    if not expired and self_description(text, locale) is None else None)
         current = context.query_lio_receipt(mid)
@@ -395,8 +460,15 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             raw = await _read_body(request, 16384)
             selected = calendar_boundary if version == LIO_VERSION_V3 else boundary
             muted = lio_muted_reminders.from_request(request)
-            receipt = await run_in_threadpool(selected.receive_lio, token, raw, prepare_scope=prepare_scope,
-                                              version=version, **({'muted': muted} if muted else {}))
+            from .i18n_locales import i18n_7lang_enabled
+            if i18n_7lang_enabled():
+                receipt = await run_in_threadpool(_receive_lio_i18n, selected, token, raw,
+                                                  prepare_scope=prepare_scope, version=version, muted=muted)
+            else:
+                # Off mode skips _send_locale_allowed entirely to preserve auth -> rate-limit -> parse
+                # order and byte-identical 401/403/503/400 responses from origin/main.
+                receipt = await run_in_threadpool(selected.receive_lio, token, raw, prepare_scope=prepare_scope,
+                                                  version=version, **({'muted': muted} if muted else {}))
         except BodyError as exc:
             return _failure(exc.status)
         except UserBusy:

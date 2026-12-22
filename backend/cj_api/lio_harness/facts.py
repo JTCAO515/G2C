@@ -82,6 +82,14 @@ def _domain(block, catalogue):
     return None if card is None else card.domain
 
 
+def _fact_locale(request):
+    """Fact cards stay authoritative in zh/en; new or unknown locales fall back safely to 'en'."""
+    from ..i18n_locales import i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return request.locale if request.locale == 'zh' else 'en'
+    return 'zh' if normalize_locale(request.locale) == 'zh' else 'en'
+
+
 def collect_cards_and_dropped(request, state, route, *, without_domains=()):
     """(cards, dropped keys): the cards for this turn within the injection limits, and the keys left out.
 
@@ -89,7 +97,7 @@ def collect_cards_and_dropped(request, state, route, *, without_domains=()):
     matched by its words) leaves out keyword-matched cards of those domains before the limits, so they take no room
     and are not "dropped". When a block's domain cannot be told (the catalogue could not be read) it is left out too.
     Cards an intent row names, and the entry-rules card of the entry_policy row, are never left out."""
-    locale = request.locale if request.locale == 'zh' else 'en'
+    locale = _fact_locale(request)
     catalogue = None
     # Cards the intent row names come first, so the per-turn limit never drops them.
     if getattr(route.intent, 'cards', ()):

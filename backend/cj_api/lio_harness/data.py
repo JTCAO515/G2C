@@ -24,7 +24,7 @@ class TurnRequest:
     account: str  # the account scope; opaque here, state is always read for this account only
     message_id: str
     text: str
-    locale: str  # answer language chosen by the host ('zh', 'en', later more)
+    locale: str  # answer language chosen by the host ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')
     today: date  # China calendar day of the question
     entry: str | None = None  # an intent key named by the entry point (a tool page or card action)
     muted: tuple = ()  # reminder kinds the traveler has turned off (cj_message.lio_muted_reminders, #2852)
@@ -324,6 +324,21 @@ class TurnResult:
     @property
     def handled(self):
         return self.kind == 'reply'
+
+
+def pick_localized(base, extra, locale):
+    """Pick a string by locale, gated by CJ_I18N_7LANG / CJ_I18N_ENABLED_LOCALES.
+
+    When off (default), keeps the exact binary choice ('zh' if locale == 'zh' else 'en').
+    When on, maps to an enabled canonical locale from `base` then `extra`, falling back safely to 'en' (never 'zh').
+    """
+    from ..i18n_locales import FALLBACK_LOCALE, i18n_7lang_enabled, normalize_locale
+    if not i18n_7lang_enabled():
+        return base['zh' if locale == 'zh' else FALLBACK_LOCALE]
+    code = normalize_locale(locale)
+    if code in base:
+        return base[code]
+    return extra.get(code, base[FALLBACK_LOCALE])
 
 
 def write_action(request, kind, label, target, payload):
