@@ -578,6 +578,59 @@ class PlanningConsult(unittest.TestCase):
                 continue  # main answers it too (#3299, not changed here)
             self.assertFalse(plain_fact_question(text), text)
 
+    def test_question_form_plan_edits_and_decisions_stay_in_the_plan_flow(self):
+        """#2807: tightened fence blocks question-form plan edits, timing/meal/hotel decisions and compound visits."""
+        from cj_api.lio_planning_consult import plain_fact_question
+        zh_stays = (
+            '可以把熊猫基地挪到早上吗？', '能不能多玩一天？', '可以去掉故宫吗？',
+            '明天几点去故宫？', '几点去熊猫基地？', '晚上吃什么？', '去哪家餐厅吃饭？',
+            '能不能换家餐厅？', '可以订这家餐厅吗？', '能预约周二的故宫吗？', '预约上午的场次行吗？',
+            '要买两天的门票吗？', '门口集合行吗？', '下雨还去长城吗？', '闭馆的话去哪里？',
+            '开门就进去吗？', '能带行李去公园玩吗？', '可以带相机去逛动物园吗？',
+            '太贵了能去免费的景点吗？', '下雨的话能改室内的景点吗？', '春熙路附近有哪些便宜的酒店？',
+            '怎么去动物园最快？', '门票要排队吗，要排队的话能跳过吗？', '故宫怎么去比较省时间？',
+        )
+        en_stays = (
+            'Can we move the pandas to the morning?', 'Could we stay one more day?', 'Should we skip the museum?',
+            'Where should I eat dinner?', 'What should I eat for lunch?', 'Which hotel should I book?',
+            'What time should I arrive?', 'What time should I go to the zoo?', 'Can I book a different hotel?',
+            'Can I eat at another restaurant?', 'Can I eat at the night market?',
+            'Can I go to the Forbidden City before closing?', 'Can I go to the zoo when it opens?',
+            'Can I visit the zoo after it opens?', 'Should I book the 9am train?', 'Can I book two days?',
+            'What if it rains?', 'What if the museum is closed?', 'Where is a good place to eat?',
+            'What is a cheap restaurant nearby?', 'Can I spend 3 hours at the zoo?',
+            'Can I pay by card and go to the park?', 'Can I bring my luggage and visit the zoo?',
+            'Can I leave my luggage at the hotel and go to the park?',
+            'Can I take the bus to go to the zoo?', 'Can I take a taxi to eat dinner?',
+            'Can I take a taxi to the hotel?', 'Do I need a reservation? Can I book for 10am?',
+            'Are tickets expensive, or is there a free park?', 'Can I visit the museum and then eat hotpot?',
+        )
+        factual = (
+            '故宫需要提前预约吗？', '熊猫基地几点开门？', '成都有什么好吃的？', '熊猫基地里面有吃饭的地方吗？',
+            '熊猫基地适合带小孩去吗？', '火锅辣不辣？', '门票能改在网上买吗？', '地铁太慢的话打车多少钱？',
+            'What should I wear in December?', 'Can I take the bus or should I pay cash?',
+            'Can I leave luggage before opening?', 'Can I visit the museum for free before closing?',
+            'Can I visit without a reservation before closing?', 'Can I visit the museum and use cash in place of Alipay?',
+            "Can I take a plane to Xi'an?", 'Is the metro safe at night?', 'How many hours does it take to visit?',
+        )
+        self.assertEqual([text for text in zh_stays + en_stays if plain_fact_question(text)], [])
+        self.assertEqual([text for text in factual if not plain_fact_question(text)], [])
+        os.environ[SWITCH] = '1'
+        for current, locale in (
+                ('可以把熊猫基地挪到早上吗？', 'zh'), ('能不能多玩一天？', 'zh'), ('可以去掉故宫吗？', 'zh'),
+                ('明天几点去故宫？', 'zh'), ('能不能换家餐厅？', 'zh'),
+                ('Can we move the pandas to the morning?', 'en'), ('Could we stay one more day?', 'en'),
+                ('Should we skip the museum?', 'en'), ('Where should I eat dinner?', 'en'),
+                ('Can I go to the Forbidden City before closing?', 'en')):
+            first, city = ('去成都玩三天', '成都') if locale == 'zh' else ('Chengdu for three days', 'Chengdu')
+            for intent in ('consult', 'plan'):
+                with self.subTest(current=current, intent=intent):
+                    stored = preview(first, city, locale)
+                    _, events, _, result, _ = followup(first, stored, current, locale, intent=intent)
+                    self.assertIsNotNone(result)
+                    self.assertEqual(context(events)['status'], 'plan_preview')
+                    self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
+
 
 if __name__ == '__main__':
     unittest.main()
