@@ -234,6 +234,15 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     answer_lang = _answer_language_note(request.locale)
     if answer_lang:
         lines.append(answer_lang)
+    from .safety_profile import profile as safety_profile_for, safety_line
+    prof = safety_profile_for(
+        getattr(request, 'text', ''),
+        getattr(state, 'history', ()),
+        getattr(getattr(state, 'traveler', None), 'entries', ()),
+    )
+    line = safety_line(prof, locale=getattr(request, 'locale', 'zh'))
+    if line:
+        lines.append(line)
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)

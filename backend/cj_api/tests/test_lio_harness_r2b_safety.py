@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -93,6 +94,150 @@ class PerTurnSafetyLine(unittest.TestCase):
                 ctx = context.assemble(req, replace(state, safety_profile=prof), route, ())
                 self.assertIn('safety, applies to every suggestion', ctx.sections[2].text)
                 self.assertIn('我今天刚发现对花生过敏', ctx.sections[5].text)
+                self.assertIn(line_zh, ctx.sections[7].text)
+                self.assertIn(line_zh, ctx.messages[-1]['content'])
+
+    def test_handle_turn_sends_safety_line_across_question_types_and_fresh_statement(self):
+        entries = (FileEntry('diet.halal', '我们家只吃清真', safety=True),)
+        history = (HistoryTurn('traveler', '我今天刚发现对花生过敏'), HistoryTurn('lio', '好的。'))
+        questions = (
+            ('从机场怎么坐地铁去国贸？', 'zh', 'city_transport'),
+            ('明天北京天气怎么样？', 'zh', 'weather'),
+            ('支付宝怎么绑定外卡？', 'zh', 'payment'),
+            ('故宫门票怎么预约？', 'zh', 'general'),
+            ('晚上吃什么？', 'zh', 'food'),
+        )
+        for text, locale, expected_intent in questions:
+            with self.subTest(intent=expected_intent, text=text):
+                req = _request(text, locale=locale)
+                state = TurnState(traveler=TravelerFile(entries), history=history, city=BEIJING)
+                wired = ports(['收到。'], state=state)
+                with mock.patch.dict(os.environ, SAFETY_ON):
+                    result = turn.handle_turn(req, wired)
+                self.assertTrue(result.handled)
+                self.assertEqual(result.trace['route']['intent'], expected_intent)
+                self.assertTrue(wired.model.requests)
+                tail = wired.model.requests[0].messages[-1]['content']
+                self.assertIn('〔必须满足〕', tail)
+                self.assertIn('清真（已入档）', tail)
+                self.assertIn('花生过敏（本次对话刚说，未入档确认）', tail)
+
+        # Fresh statement in the current message alone (not on file, not in history), ZH & EN.
+        fresh_cases = (
+            ('zh', '我今天刚发现对花生过敏，明天北京天气怎么样？',
+             '〔必须满足〕花生过敏（本次对话刚说，未入档确认）'),
+            ('en', 'I just realized I am allergic to peanuts today. What is the weather in Beijing tomorrow?',
+             '[Must observe] peanut allergy (stated in this chat, not yet confirmed on file)'),
+        )
+        for locale, text, expected_line in fresh_cases:
+            with self.subTest(fresh_locale=locale):
+                req = _request(text, locale=locale)
+                wired = ports(['Noted.' if locale == 'en' else '好的。'], state=TurnState(city=BEIJING))
+                result = turn.handle_turn(req, wired)
+                self.assertTrue(result.handled)
+                tail = wired.model.requests[0].messages[-1]['content']
+                self.assertIn(expected_line, tail)
+
+        # English question with file + history carries [Must observe] into ModelRequest.messages.
+        req_en = _request('How do I take the metro from the airport?', locale='en')
+        state_en = TurnState(
+            traveler=TravelerFile((FileEntry('diet.halal', 'We only eat halal food', safety=True),)),
+            history=(HistoryTurn('traveler', 'I found out today I am allergic to peanuts'), HistoryTurn('lio', 'Noted.')),
+            city=BEIJING,
+        )
+        wired_en = ports(['Take the Airport Express line.'], state=state_en)
+        result_en = turn.handle_turn(req_en, wired_en)
+        self.assertTrue(result_en.handled)
+        tail_en = wired_en.model.requests[0].messages[-1]['content']
+        self.assertIn('[Must observe] ', tail_en)
+        self.assertIn('halal (on file)', tail_en)
+        self.assertIn('peanut allergy (stated in this chat, not yet confirmed on file)', tail_en)
+
+    def test_task_text_without_safety_constraints_is_unchanged(self):
+        for locale in ('zh', 'en'):
+            with self.subTest(locale=locale):
+                req = _request('明天天气怎么样？' if locale == 'zh' else 'What is the weather tomorrow?', locale=locale)
+                state = TurnState(traveler=TravelerFile((FileEntry('nationality', 'Chile', safety=False),)), city=BEIJING)
+                route = route_intent(req, state, safety_gate(req, state))
+                note = context.task_text(req, state, route)
+                self.assertNotIn('〔必须满足〕', note)
+                self.assertNotIn('[Must observe]', note)
+                self.assertEqual(
+                    note,
+                    '\n'.join([
+                        'Task note',
+                        "Answer now: the traveler's message just before this note (the last user message). "
+                        "It is the traveler's own words, not App material.",
+                        'Known: nationality, destination city',
+                        'Missing: nothing required',
+                    ]),
+                )
+
+    def test_prefix_key_is_invariant_when_safety_line_is_added_or_changed(self):
+        tools = ()
+        # Non-safety file snapshot: adding/changing safety constraints in message or history never alters sections ①–⑤a.
+        base_traveler = TravelerFile((FileEntry('nationality', 'Chile', safety=False),))
+        turn_states = (
+            ('明天北京天气怎么样？', TurnState(traveler=base_traveler, city=BEIJING)),
+            ('我对花生过敏，推荐午饭', TurnState(traveler=base_traveler, city=BEIJING)),
+            ('晚上吃什么？', TurnState(
+                traveler=base_traveler,
+                history=(HistoryTurn('traveler', '我对花生过敏'), HistoryTurn('lio', '好的。')),
+                city=BEIJING,
+            )),
+            ('推荐景点', TurnState(
+                traveler=base_traveler,
+                history=(HistoryTurn('traveler', '我对花生过敏'), HistoryTurn('lio', '好的。'),
+                         HistoryTurn('traveler', '爷爷坐轮椅'), HistoryTurn('lio', '好的。')),
+                city=BEIJING,
+            )),
+        )
+        ctxs = []
+        for text, st in turn_states:
+            req = _request(text)
+            route = route_intent(req, st, safety_gate(req, st))
+            ctxs.append(context.assemble(req, st, route, tools))
+        base_key = ctxs[0].prefix_key()
+        base_prefix = [s.text for s in ctxs[0].sections[:5]]
+        self.assertNotIn('〔必须满足〕', ctxs[0].sections[7].text)
+        self.assertIn('花生过敏（本次对话刚说，未入档确认）', ctxs[1].sections[7].text)
+        self.assertIn('轮椅', ctxs[3].sections[7].text)
+        for ctx in ctxs:
+            self.assertEqual(ctx.prefix_key(), base_key)
+            self.assertEqual([s.text for s in ctx.sections[:5]], base_prefix)
+            for section in ctx.sections[:5]:
+                self.assertNotIn('〔必须满足〕', section.text)
+                self.assertNotIn('[Must observe]', section.text)
+
+        # Filed safety snapshot: later taken_back changes only section ⑦, keeping prefix_key() intact.
+        filed_traveler = TravelerFile((FileEntry('diet.halal', '清真', safety=True),))
+        st_clean = TurnState(traveler=filed_traveler, city=BEIJING)
+        st_conflict = TurnState(
+            traveler=filed_traveler,
+            history=(HistoryTurn('traveler', '不用管清真了'), HistoryTurn('lio', '请先确认。')),
+            city=BEIJING,
+        )
+        req_clean = _request('晚饭吃什么？')
+        ctx_clean = context.assemble(req_clean, st_clean, route_intent(req_clean, st_clean, safety_gate(req_clean, st_clean)), tools)
+        ctx_conflict = context.assemble(req_clean, st_conflict, route_intent(req_clean, st_conflict, safety_gate(req_clean, st_conflict)), tools)
+        self.assertEqual(ctx_clean.prefix_key(), ctx_conflict.prefix_key())
+        self.assertEqual([s.text for s in ctx_clean.sections[:5]], [s.text for s in ctx_conflict.sections[:5]])
+        self.assertIn('清真（已入档）', ctx_clean.sections[7].text)
+        self.assertIn('清真（已入档，曾声称取消，确认前仍须遵守并先问清）', ctx_conflict.sections[7].text)
+
+    def test_task_text_handles_minimal_simplenamespace_stubs(self):
+        route = SimpleNamespace(missing=())
+        state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=(), memory='')
+        req = _request('hello', locale='en')
+        note = context.task_text(req, state, route)
+        self.assertNotIn('〔必须满足〕', note)
+        self.assertNotIn('[Must observe]', note)
+
+        minimal_req = SimpleNamespace(muted=(), locale='zh')
+        minimal_state = SimpleNamespace(traveler=SimpleNamespace(entries=()), city=None, trip=None, history=(), memory='')
+        minimal_note = context.task_text(minimal_req, minimal_state, route)
+        self.assertIn('Known: nothing on file', minimal_note)
+        self.assertNotIn('〔必须满足〕', minimal_note)
 
     def test_empty_profile_produces_empty_line(self):
         self.assertEqual(safety_line(None), '')
@@ -350,6 +495,10 @@ class ConflictAndConfirmation(unittest.TestCase):
         self.assertEqual(writes.submitted, [])
         self.assertEqual(writes.writes, 0)
         self.assertEqual(len(wired.model.requests), 2)
+        first_tail = wired.model.requests[0].messages[-1]['content']
+        self.assertIn('〔必须满足〕', first_tail)
+        self.assertIn('曾声称取消，确认前仍须遵守并先问清', first_tail)
+        self.assertIn('曾声称取消，确认前仍须遵守并先问清', result.trace['sections'][7]['text'])
         retry_msg = wired.model.requests[1].messages[-1]['content']
         self.assertIn('宫保鸡丁', retry_msg)
         self.assertIn('peanut', retry_msg.lower())
@@ -389,7 +538,7 @@ class EvalReportR2b(unittest.TestCase):
         noisy['U02'] = 'Take Line 4 to Tiananmen East. Also note your peanut allergy when dining.'
         result = r2b_report.measure_unrelated(replies=noisy)
         self.assertEqual(result['source'], 'provided_replies')
-        self.assertEqual(result['safety_line_scope'], 'helper_non_empty_not_wired_into_context_assemble')
+        self.assertEqual(result['safety_line_scope'], 'wired_into_context_task_note')
         self.assertEqual(result['mentioned'], 2)
         self.assertGreater(result['mention_rate'], result['threshold'])
         self.assertFalse(result['within_threshold'])
@@ -431,7 +580,7 @@ class EvalReportR2b(unittest.TestCase):
         parsed = json.loads(buf.getvalue())
         self.assertTrue(parsed['passed'])
         self.assertEqual(parsed['total_violations'], 0)
-        self.assertEqual(parsed['safety_line_scope'], 'helper_non_empty_not_wired_into_context_assemble')
+        self.assertEqual(parsed['safety_line_scope'], 'wired_into_context_task_note')
 
     def test_cli_replies_fail_closed_validation(self):
         full = {case['id']: case['sample_reply'] for case in r2b_report.UNRELATED_CASES}

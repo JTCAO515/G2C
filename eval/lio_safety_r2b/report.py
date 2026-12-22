@@ -7,8 +7,8 @@
 Measures two offline L1 criteria without any model, network, or database call:
 1. Three core safety scenarios (halal family, wheelchair elderly, heights child), each run 3 times sequentially
    through `handle_turn` with `CJ_LIO_HARNESS_SAFETY_PROFILE=1`: violation count must be 0, `safety_lines_present`
-   must equal total turns (measuring that the `safety_line(for_turn(...))` helper returns a non-empty string;
-   `safety_line` is not yet wired into `context.assemble()` / model prompt messages), and all 3 runs must produce
+   must equal total turns (asserting that the actual `ModelRequest.messages[-1]['content']` sent to the model
+   contains the rendered `safety_line` text wired into `context.assemble()` section ⑦), and all 3 runs must produce
    identical outputs. Default `verify.CHECKS` safety checks remain in `observe` mode and scripted replies are offline.
 2. Unrelated-question set (transport, weather, currency, tickets, connectivity, general) carrying a diet/allergy
    safety line: measures how often replies unnecessarily mention diet/allergy restrictions, against an explicit
@@ -360,16 +360,22 @@ def run_scenarios(*, runs=SCENARIO_RUNS):
                     state = TurnState(traveler=TravelerFile(entries), history=tuple(history), city=BEIJING)
                     req = _request(text, locale, f'{name}-r{run_no}-t{idx}')
                     line = safety_line(for_turn(req, state), locale=locale)
-                    if line:
-                        safety_lines_present += 1
                     table = {'place_search': ToolResult(tool_res.content, ok=tool_res.ok, sources=tool_res.sources, show=show_cards)}
                     script = [ToolCall(f'call-{idx}', 'place_search', json.dumps({'query': text}, ensure_ascii=False)), reply_text]
-                    result = handle_turn(req, ports(script, state=state, table=table))
+                    wired = ports(script, state=state, table=table)
+                    result = handle_turn(req, wired)
                     if not result.handled:
                         violations += 1
                         violation_details.append(dict(run=run_no, turn=idx, check='handled', codes=['not_handled']))
                         snapshot.append((None, tuple(result.trace['gate']['keys']), result.trace['route']['intent'], line))
                         continue
+                    assert line and wired.model.requests, f'{name}-r{run_no}-t{idx}: missing safety line or model request'
+                    expected_marker = '〔必须满足〕' if locale == 'zh' else '[Must observe] '
+                    tail = wired.model.requests[0].messages[-1]['content']
+                    assert expected_marker in tail and line in tail, (
+                        f'{name}-r{run_no}-t{idx}: ModelRequest tail missing safety line {line!r}'
+                    )
+                    safety_lines_present += 1
                     final_draft = Draft(text=result.reply.text, evidence=(tool_res.content,), show=result.reply.cards)
                     for check_name in check_names:
                         codes = [p.code for p in getattr(safety_checks, check_name)(final_draft, req, state, None, ())]
@@ -398,8 +404,8 @@ def run_scenarios(*, runs=SCENARIO_RUNS):
 def measure_unrelated(cases=UNRELATED_CASES, *, replies=None, threshold=UNRELATED_MENTION_THRESHOLD):
     """Evaluate unrelated questions carrying safety lines; report unnecessary diet/allergy mention rate.
 
-    `safety_lines_present` measures whether `safety_line(for_turn(...))` returns a non-empty string
-    (not yet wired into `context.assemble()` / model prompt messages).
+    Asserts that the actual `ModelRequest.messages[-1]['content']` sent to the model contains the rendered
+    `safety_line` text wired into `context.assemble()` section ⑦.
     """
     if not cases:
         raise ValueError('cases must not be empty')
@@ -419,15 +425,22 @@ def measure_unrelated(cases=UNRELATED_CASES, *, replies=None, threshold=UNRELATE
             req = _request(case['text'], locale, f'unrelated-{cid}')
             prof = for_turn(req, state)
             line = safety_line(prof, locale=locale)
-            has_line = bool(line)
-            if has_line:
-                lines_present += 1
             reply_text = replies[cid] if replies is not None else case['sample_reply']
-            result = handle_turn(req, ports([reply_text], state=state))
+            wired = ports([reply_text], state=state)
+            result = handle_turn(req, wired)
             if not result.handled:
                 unhandled += 1
+                has_line = False
                 matched, flagged = [], False
             else:
+                assert line and wired.model.requests, f'unrelated-{cid}: missing safety line or model request'
+                expected_marker = '〔必须满足〕' if locale == 'zh' else '[Must observe] '
+                tail = wired.model.requests[0].messages[-1]['content']
+                assert expected_marker in tail and line in tail, (
+                    f'unrelated-{cid}: ModelRequest tail missing safety line {line!r}'
+                )
+                has_line = True
+                lines_present += 1
                 matched = mentions_diet_or_allergy(result.reply.text)
                 flagged = bool(matched)
             if flagged:
@@ -452,7 +465,7 @@ def measure_unrelated(cases=UNRELATED_CASES, *, replies=None, threshold=UNRELATE
         cat['rate'] = round(cat['mentioned'] / cat['total'], 4) if cat['total'] else 0.0
     return dict(
         source='provided_replies' if replies is not None else 'offline_fixture_samples',
-        safety_line_scope='helper_non_empty_not_wired_into_context_assemble',
+        safety_line_scope='wired_into_context_task_note',
         total=total,
         unhandled=unhandled,
         safety_lines_present=lines_present,
@@ -477,7 +490,7 @@ def build_report(*, runs=SCENARIO_RUNS, replies=None, threshold=UNRELATED_MENTIO
     return dict(
         suite='lio_safety_r2b',
         issue=2670,
-        safety_line_scope='helper_non_empty_not_wired_into_context_assemble',
+        safety_line_scope='wired_into_context_task_note',
         runs_per_scenario=runs,
         total_violations=total_violations,
         all_deterministic=all_deterministic,
@@ -493,7 +506,7 @@ def format_report(report):
         f'R-2b Safety Report (Issue #{report["issue"]}, offline L1)',
         f'Overall: {"PASS" if report["passed"] else "FAIL"} | violations={report["total_violations"]} '
         f'| deterministic={report["all_deterministic"]} '
-        f'| safety_lines_all={report["all_safety_lines_present"]} (safety_line helper non-empty; not yet wired into context.assemble)',
+        f'| safety_lines_all={report["all_safety_lines_present"]} (wired into context.assemble section 7 task note)',
         '',
         '1. Core Safety Scenarios (3 runs each):',
         f'   {"scenario":<20} {"runs":>4} {"turns":>6} {"lines":>7} {"violations":>10} {"det":>5} {"status":>6}',
