@@ -278,6 +278,136 @@ class Adversarial(unittest.TestCase):
 
         self.assertLess(best_seconds(church), 0.2)
 
+    def test_long_non_matching_turns_are_fast(self):
+        import time
+
+        def best_seconds(text):
+            best = float('inf')
+            for _ in range(3):
+                started = time.perf_counter()
+                result = private_categories(text)
+                best = min(best, time.perf_counter() - started)
+                self.assertEqual(result, frozenset())
+            return best
+
+        fr_50k = ('je prefere un rythme len ' * 2000)[:50000]
+        fullwidth_20k = 'ａｂｃ　１２３　' * 2500
+        attend_20k = 'I go to mass ' * 1540
+        church_20k = 'I go to church in Beijing ' * 770
+        self.assertLess(best_seconds(fr_50k), 0.1)
+        self.assertLess(best_seconds(fullwidth_20k), 0.05)
+        self.assertLess(best_seconds(attend_20k), 0.05)
+        self.assertLess(best_seconds(church_20k), 0.05)
+
+    def test_fast_pattern_invariants_and_edge_case_parity(self):
+        import re
+        from unittest import mock
+        from cj_api import lio_memory_private as mod
+        from cj_api import lio_memory_preferences as pref
+
+        # Script-guard and split invariants hold for every compiled pattern.
+        en_allowed = mod._SCRIPT_LATIN | mod._SCRIPT_JA | mod._SCRIPT_KO | mod._SCRIPT_EMOJI
+        for lang, categories in mod._FAST_COMPILED.items():
+            for category, fast_pat in categories.items():
+                with self.subTest(table='compiled', lang=lang, category=category):
+                    self.assertFalse(fast_pat.unguarded)
+                    parts = mod._split_top_level(fast_pat.orig.pattern)
+                    self.assertEqual(re.compile('|'.join(parts), fast_pat.flags).pattern, fast_pat.orig.pattern)
+                    for bit, *_ in fast_pat.script_groups:
+                        if lang == 'zh':
+                            self.assertEqual(bit, mod._SCRIPT_CJK)
+                        elif lang == 'en':
+                            self.assertTrue(bit & en_allowed)
+
+        for lang, categories in mod._FAST_LEXICON.items():
+            for category, (raw_pat, folded_pat) in categories.items():
+                for kind, fast_pat in (('raw', raw_pat), ('folded', folded_pat)):
+                    if fast_pat is None:
+                        continue
+                    with self.subTest(table='lexicon', lang=lang, category=category, kind=kind):
+                        self.assertFalse(fast_pat.unguarded)
+                        parts = mod._split_top_level(fast_pat.orig.pattern)
+                        self.assertEqual(re.compile('|'.join(parts), fast_pat.flags).pattern, fast_pat.orig.pattern)
+
+        # Edge cases across Turkish I/i, long-s, Kelvin-K, fullwidth, emoji, Kana/Hangul inside `en`, and ellipsis.
+        edge_texts = (
+            'İNSULİN', 'ınsulın', 'I have dıabetes', 'I have dİabetes', 'ſober', 'kıds', 'Kids',
+            'İ am allergic', 'allergıc', 'allergİc', 'Ｊ’ａｉ ｕｎｅ ａｌｌｅｒｇｉｅ', 'ａｂｃallergie',
+            '🚫🥜', '🥜🚫', 'アレルギー', '알레르기', '알러지', 'j\u200bai une aller\u2026gie',
+            'e\u2026\u0301pileptique', 'super\u2026allergie', 'I go to the Lama Temple',
+            'I go to church every Sunday', 'Je fais le jeûne', 'Je suis un jeune voyageur',
+            'D\u2019arachide', 'Ma gorge a gonflé', "J'ai un oedème", 'J’ai un œdème',
+            'I am coeliac', 'I am cœliac', 're\u0301action', 'отёк горла', 'отек горла',
+        )
+
+        def ref_hits(language, text):
+            if language in mod._COMPILED:
+                cached = None
+
+                def get_places():
+                    nonlocal cached
+                    if cached is None:
+                        cached = mod._place_spans(mod._PLACES[language], text)
+                    return cached
+
+                return {
+                    category for category, pattern in mod._COMPILED[language].items()
+                    if mod._has_hit(pattern, text, get_places)
+                    or (language == 'en' and category == 'religion' and mod._has_en_religion_attend(text, get_places))
+                }
+            categories = pref._SENSITIVE_LEXICON.get(language)
+            if categories is None:
+                return set()
+            raw_view, folded_view = pref.normalize_sensitive_text(text)
+            if not pref._locale_script_present(language, raw_view):
+                return set()
+            place_pattern = pref._SENSITIVE_PLACES.get(language)
+            raw_cached = folded_cached = None
+
+            def get_raw_places():
+                nonlocal raw_cached
+                if raw_cached is None:
+                    places, starts = mod._place_spans(place_pattern, raw_view)
+                    if language in ('fr', 'es'):
+                        en_raw, _ = mod._place_spans(mod._EN_PLACES, raw_view)
+                        places, starts = mod._merge_spans(places + en_raw)
+                    raw_cached = (places, starts)
+                return raw_cached
+
+            def get_folded_places():
+                nonlocal folded_cached
+                if folded_view is raw_view:
+                    return get_raw_places()
+                if folded_cached is None:
+                    places, starts = mod._place_spans(place_pattern, folded_view)
+                    if language in ('fr', 'es'):
+                        en_fold, _ = mod._place_spans(mod._EN_PLACES, folded_view)
+                        places, starts = mod._merge_spans(places + en_fold)
+                    folded_cached = (places, starts)
+                return folded_cached
+
+            found = set()
+            for category, (raw_pat, folded_pat) in categories.items():
+                if raw_pat is not None and mod._has_hit(raw_pat, raw_view, get_raw_places):
+                    found.add(category)
+                elif folded_pat is not None and mod._has_hit(folded_pat, folded_view, get_folded_places):
+                    found.add(category)
+            return found
+
+        for text in edge_texts:
+            for lang in mod.SUPPORTED_LOCALES:
+                with self.subTest(text=text, lang=lang):
+                    self.assertEqual(mod._hits(lang, text), ref_hits(lang, text))
+
+        # Identical raw/folded pattern skips the redundant folded scan when folded_view is raw_view.
+        from types import SimpleNamespace
+        dup_pat = mod._FastPattern(re.compile(r'foobar', re.IGNORECASE))
+        spy = mock.Mock(wraps=dup_pat.has_hit)
+        stub = SimpleNamespace(orig=dup_pat.orig, has_hit=spy)
+        with mock.patch.dict(mod._FAST_LEXICON, {'fr': {'health': (stub, stub)}}):
+            self.assertEqual(mod._hits('fr', 'plain french text'), set())
+            self.assertEqual(spy.call_count, 1)
+
 
 if __name__ == '__main__':
     unittest.main()
