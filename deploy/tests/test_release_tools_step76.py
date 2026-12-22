@@ -11,8 +11,21 @@ from deploy.tests import test_release_tools_step72 as s25
 
 
 TOOLS = s25.ROOT / 'deploy/release-tools'
-GATE = (TOOLS / 'step-gate.sh').read_text()
-PROGRAM = s25.PROGRAM_PATH.read_text()
+# S27 replaced the entry points. Run the unmodified S26 assertions on the
+# exact, released 72 -> 76 implementation rather than teaching them a new target.
+S26_SOURCE = '4b313afe6edf6641d4b04208b70b9e613057a077'
+
+
+def at_s26(name):
+    return subprocess.check_output(['git', 'show', S26_SOURCE + ':' + name], cwd=s25.ROOT, text=True)
+
+
+def at_s26_bytes(name):
+    return subprocess.check_output(['git', 'show', S26_SOURCE + ':' + name], cwd=s25.ROOT)
+
+
+GATE = at_s26('deploy/release-tools/step-gate.sh')
+PROGRAM = at_s26('deploy/release-tools/step-release-program.py')
 DIRECTORY = 'probes/step76-release-20261221'
 AUDIT = dict(reviews='synthetic', hk_verify='synthetic', range_check='synthetic',
              source_ci='s54-release-verify.py local release-20261119-aaaaaaaa-evidence.json sha256=' + '0' * 64)
@@ -48,7 +61,7 @@ def test_all_original_readbacks_and_the_exact_three_changes():
 
 def test_source_and_operator_are_pinned_before_any_stop():
     m = program()
-    manifest = (s25.ROOT / 'backend/migrations/manifest.json').read_bytes()
+    manifest = at_s26_bytes('backend/migrations/manifest.json')
     assert hashlib.sha256(manifest).hexdigest() == m['MANIFEST_SHA256']
     migrations = json.loads(manifest)['migrations']
     assert [entry['version'] for entry in migrations] == list(range(1, 77))
@@ -56,7 +69,7 @@ def test_source_and_operator_are_pinned_before_any_stop():
             for k, digest in [('file', 'sha256'), ('down', 'down_sha256')]}
     assert len(pins) == 8 and m['MIGRATION_SHA256'] == pins
     for name, digest in pins.items():
-        assert hashlib.sha256((s25.ROOT / name).read_bytes()).hexdigest() == digest
+        assert hashlib.sha256(at_s26_bytes(name)).hexdigest() == digest
     assert m['MANIFEST_SHA256'] in m['MIGRATION_PROGRAM'] and 'migrate.load()' in m['MIGRATION_PROGRAM']
     assert m['CHAIN_EXPECTED'] == [72, [73, 74, 75, 76]]
     assert 'schema_chain.signed_anchors(76)==[60,61,62,63,67,71,72,76]' in m['QUALIFY']
@@ -126,6 +139,10 @@ class Docker(s25.Docker):
 
 def start(tmp_path, *, answers=None, apply=True, **fields):
     m = program()
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    path = tmp_path / 'step-release-program.py'
+    path.write_text(PROGRAM)
+    m['__file__'] = str(path)
     root, gate = s25.host(tmp_path, m, DIRECTORY, **dict({'audit': AUDIT}, **fields))
     default = dict(CHAIN_PROGRAM=b'[72,[73,74,75,76]]', versions=b'76', QUALIFY=b'SCHEMA76_QUALIFIED\n')
     docker = Docker(m, (20, 20, 20), {**default, **(answers or {})})

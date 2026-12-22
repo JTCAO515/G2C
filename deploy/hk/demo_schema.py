@@ -275,6 +275,9 @@ ROLLBACK_RETAINED={
         _retained_column('cj_traveler_profile', 'updated_at', missing=True)),
     76:(_retained_column('cj_memory_scope', 'memory_updated_at'),
         _retained_column('cj_memory_item', 'me_changed_at')),
+    77:(_retained_column('cj_traveler_profile', 'preferred_language'),
+        _retained_rows('cj_message_receipt[demo_dialogue_locale non-zh/en]', 'cj_message_receipt',
+                       "demo_dialogue_locale IS NOT NULL AND demo_dialogue_locale NOT IN ('zh','en')")),
 }
 
 

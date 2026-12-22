@@ -21,14 +21,21 @@ GATE = (ROOT / 'deploy/release-tools/step-gate.sh').read_text()
 
 
 S25_SOURCE = '9401dbb74d9da97b340c000a3f8b04d43176c64c'
+S26_SOURCE = '4b313afe6edf6641d4b04208b70b9e613057a077'
 
 
 def at_s25(name):
     return subprocess.check_output(['git', 'show', S25_SOURCE + ':' + name], cwd=ROOT, text=True)
 
 
+def at_s26(name):
+    return subprocess.check_output(['git', 'show', S26_SOURCE + ':' + name], cwd=ROOT, text=True)
+
+
 S25_PROGRAM = at_s25('deploy/release-tools/step-release-program.py')
 S25_GATE = at_s25('deploy/release-tools/step-gate.sh')
+S26_PROGRAM = at_s26('deploy/release-tools/step-release-program.py')
+S26_GATE = at_s26('deploy/release-tools/step-gate.sh')
 
 
 def constant(name, program=PROGRAM):
@@ -204,7 +211,7 @@ def test_check_rollback_71_reads_the_rows_0071_down_refuses():
                       'superseded_by_sha256 IS NOT NULL'):
         assert condition in down and condition in retained['cj_memory_item[new format]'], condition
     assert "origin_kind<>'job'" in down and "origin_kind<>'job'" in retained['cj_memory_history_origin[card]']
-    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76}
+    assert set(demo_schema.ROLLBACK_RETAINED) == {71, 73, 74, 75, 76, 77}
 
 
 @pytest.mark.parametrize('version,columns', [
@@ -612,7 +619,7 @@ def test_s26_six_blockers_share_one_statement_snapshot():
 
 
 def test_s26_source_chain_and_gate_must_ship_together():
-    module = program_module()
+    module = program_module(S26_PROGRAM)
     assert (module['FROM'], module['TARGET']) == (72, 76)
     assert module['CHAIN_EXPECTED'] == [72, [73, 74, 75, 76]]
     assert 'schema_chain.chain_versions(76)' in module['CHAIN_PROGRAM']
@@ -623,11 +630,11 @@ def test_s26_source_chain_and_gate_must_ship_together():
     chain = ROOT / 'deploy/hk/schema_chain.py'
     blob = subprocess.check_output(['git', 'hash-object', str(chain)], cwd=ROOT, text=True).strip()
     line = next(l for l in chain.read_text().splitlines() if l.startswith('CHAIN_FROM='))
-    assert f"grep -qx '{line}'" in GATE and '76:72' in line
-    assert f'CHAIN_BLOB={blob}\n' in GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in GATE
-    assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in GATE
-    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in GATE
-    assert 'CONTENT_B' not in GATE and 'content_b' not in GATE
+    assert f"grep -qx '{line}'" in S26_GATE and '76:72' in line
+    assert f'CHAIN_BLOB={blob}\n' in S26_GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in S26_GATE
+    assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in S26_GATE
+    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in S26_GATE
+    assert 'CONTENT_B' not in S26_GATE and 'content_b' not in S26_GATE
 
 
 def test_s26_daily_backup_requires_the_original_chain_start(tmp_path, monkeypatch):

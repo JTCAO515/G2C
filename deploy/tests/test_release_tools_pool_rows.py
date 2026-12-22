@@ -19,20 +19,22 @@ SOURCE, OLD, OLD_OPERATOR = 'a' * 40, 'b' * 40, 'c' * 40
 IMAGES = dict(image_id='sha256:' + '1' * 64, operator_image_id='sha256:' + '2' * 64,
               previous_image_id='sha256:' + '3' * 64, previous_operator_image_id='sha256:' + '4' * 64)
 S25_SOURCE = '9401dbb74d9da97b340c000a3f8b04d43176c64c'
-DIRECTORY = {72: 'step72-release-20261216', 76: 'step76-release-20261221'}
+S26_SOURCE = '4b313afe6edf6641d4b04208b70b9e613057a077'
+DIRECTORY = {72: 'step72-release-20261216', 76: 'step76-release-20261221', 77: 'step77-release-20261223'}
 
 
-@pytest.fixture(params=[72, 76])
+@pytest.fixture(params=[72, 76, 77])
 def program(request, tmp_path):
     path = PROGRAM_PATH
-    if request.param == 72:
+    if request.param in (72, 76):
+        source = {72: S25_SOURCE, 76: S26_SOURCE}[request.param]
         path = tmp_path / PROGRAM_PATH.name
         path.write_bytes(subprocess.check_output(
-            ['git', 'show', S25_SOURCE + ':deploy/release-tools/step-release-program.py'], cwd=ROOT))
+            ['git', 'show', source + ':deploy/release-tools/step-release-program.py'], cwd=ROOT))
     namespace = {'__name__': 'step_release_program', '__file__': str(path)}
     exec(compile(path.read_text(), str(path), 'exec'), namespace)
     assert namespace['TARGET'] == request.param
-    assert namespace['FROM'] == {72: 71, 76: 72}[request.param]
+    assert namespace['FROM'] == {72: 71, 76: 72, 77: 76}[request.param]
     return namespace
 
 
@@ -57,7 +59,7 @@ def host(tmp_path, module):
                 configuration_sha256={n: hashlib.sha256((root / n).read_bytes()).hexdigest() for n in module['FILES']},
                 selector_sha256=hashlib.sha256((root / 'compose.env').read_bytes()).hexdigest(),
                 ledger=dict(count=1, sha256='0' * 64), **IMAGES)
-    if module['TARGET'] == 76:
+    if module['TARGET'] in (76, 77):
         gate['audit'] = dict(reviews='synthetic', hk_verify='synthetic', range_check='synthetic',
                              source_ci=f's54-release-verify.py local release-20261119-{SOURCE[:8]}-evidence.json sha256=' + '0'*64)
     (directory / 'gate.json').write_text(json.dumps(gate))
@@ -103,7 +105,7 @@ class Docker:
         if program == m['MIGRATION_PROGRAM']:
             return json.dumps(m['MIGRATION_SHA256']).encode()
         if program == m['CHAIN_PROGRAM']:
-            return b'[null, [72]]\n' if m['TARGET'] == 72 else b'[72, [73, 74, 75, 76]]\n'
+            return {72: b'[null, [72]]\n', 76: b'[72, [73, 74, 75, 76]]\n', 77: b'[null, [77]]\n'}[m['TARGET']]
         if program == m['QUALIFY_NAMES_PROGRAM']:
             return b'[]\n'
         if program == m['QUALIFY']:

@@ -156,7 +156,17 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 `deploy/hk/demo_schema.upgrade` 要求镜像的迁移正好是 `1..target`，库里是 `_previous(target)`：一般是 `1..target-1`，所以一个镜像只带一个新迁移、每升一级单独发一次。例外是 `deploy/hk/schema_chain.py` 的 `CHAIN_FROM` 里审过的链：`{59:55, 67:63, 71:67, 76:72}`。67 这条链（总控 12-08 方案 b）让库在 63 的香港用一个镜像、一次停服把 0064–0067 一起升上去，只写一个锚点 `demo-schema67.json`（`from_version: 63`）。64、65、66 不是香港可能的 schema：没有自己的锚点，`demo_schema --target 64/65/66`、`--check-rollback 64/65/66` 都拒绝，最新迁移落在 64–66 的镜像在香港启动时拒启（`entrypoint._runtime_gate` 按 `schema_chain.signed_anchors` 只查 60–63 和 67）。中途失败的恢复和单级一样：同一个镜像跑 `--resume-schema67`。71 这条链（S24）同理：库在 67 的香港一个镜像、一次停服升上 0068–0071，只写 `demo-schema71.json`（`from_version: 67`）；68、69、70 没有锚点、不能作命令目标，最新迁移落在 68–70 的镜像拒启；中途失败用同一镜像跑 `--resume-schema71`。0068–0070 只建新表；0071（#3278）还给 `cj_memory_item` 加 9 列（含一个生成列）、给 `cj_memory_history_origin` 加 `origin_kind`，并为旧行填值。step 程序比对原有行时剔除这些列（`ADDED_COLUMNS`），再按 0071 的旧数据映射逐行核对填进去的值。0071 进源前曾按 70:67 审过一版，那一版从没在香港用过，这次直接改成 71:67。回滚 71→67：先 `--check-rollback 71`，它查 0071–0068 要删的表全空，并按 0071 down 自己的条件查新格式记忆行和 card 来源（`demo_schema.ROLLBACK_RETAINED`）；查过再按 0071→0068 的顺序跑 down，换回旧镜像。
 
-### S26 使用 step76
+### S27 使用 step77（76 → 77 单步，0077_i18n_7lang）
+
+从已核实的 76 单步应用 `0077_i18n_7lang`（Refs #1702），写独立签名锚点 `demo-schema77`（`77` 不在 `CHAIN_FROM` 中，`schema_chain.py` blob 保持 `b3fe42e9c70f38b9114c9ee620ec7ee6ac4418dc`）。`step-release-program.py` 保留 S26 全部 44 条读回（更新 `PROFILE_COLUMNS`、`PROFILE_CHECKS`，新增 7 语种 `cj_demo_dialogue_origin` 读回与 5 条 S27 专项读回，共 50 条），并校验 `cj_traveler_profile.preferred_language IS NULL`。
+
+- 不带 `--apply` 是只读 preflight，期望输出 `STEP77_PREFLIGHT_PASS`。
+- 带 `--apply` 才切换，期望输出 `STEP77_CUTOVER_PASS`，同样不能重跑。
+- 发布目录为 `probes/step77-release-2026MMDD`；`SOURCE_CONTAINS` 含 12 项合并。
+- 回滚：先 `--check-rollback 77`（同一 READ COMMITTED 快照下核对 `cj_traveler_profile.preferred_language IS NOT NULL` 与 `cj_message_receipt.demo_dialogue_locale` 非 `zh`/`en` 均为 0），先关闭 7 语种开关，再跑锁定版 `0077` down 回到 76 并恢复旧镜像、`backup.image.before`；有任一保留数据时停下并前向修复。
+- ABI 策略换代：`make-abi-policy.py` 未在本 PR 修改；上线前先确认香港现役策略摘要，再单独生成并安装 S27 策略副本。
+
+### S26 历史记录（step76）
 
 从已核实的 72 一次应用 0073 到 0076，仅写一个 demo-schema76 签名锚点。当前脚本和验证项见下文 S26 模板及 ABI 策略。API 开关和来源核验入口禁止 Python 优化模式。
 
