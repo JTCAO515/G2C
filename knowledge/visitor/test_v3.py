@@ -8,10 +8,10 @@ import unittest
 
 from review_due import FORMATS, expiring_entries
 from test_content import latest_review_day
-from validate import CITIES, TOPICS, validate_entry
+from validate import CITIES, TOPICS, load_records, validate_entry
 from validate_names import validate_name
 from validate_v2 import validate_entry_v2
-from validate_v3 import V3_CITIES, load_entries_v3, validate_entry_v3
+from validate_v3 import V3_CITIES, validate_entry_v3
 
 ROOT = Path(__file__).resolve().parent
 TODAY = date(2026, 11, 20)
@@ -20,8 +20,15 @@ TODAY = date(2026, 11, 20)
 class NineCityContentTests(unittest.TestCase):
     def setUp(self):
         # Observe the real catalog on its latest review day, not the wall clock (#1717, as #1806).
+        # Validate each real entry on its own checked_on day so un-renewed upstream-403 entries
+        # stay honestly expired (reported by review_due.py and validate_v3.py) without hiding
+        # schema, host-scope, or duplicate errors.
         self.observed_on = latest_review_day('entries-v3')
-        self.records = load_entries_v3(sorted((ROOT / 'entries-v3').glob('*.json')), as_of=self.observed_on)
+        paths = sorted((ROOT / 'entries-v3').glob('*.json'))
+        self.records = load_records(
+            paths,
+            validate_record=lambda entry: validate_entry_v3(entry, as_of=date.fromisoformat(entry['checked_on'])),
+        )
         self.entry = deepcopy(self.records[0])
         # Boundary probes retain their fixed clock; the real catalog is checked above.
         self.entry.update(checked_on=TODAY.isoformat(), expires_on='2026-12-16')
@@ -92,7 +99,10 @@ class NineCityContentTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
         expected = expiring_entries(self.records, as_of=self.observed_on)
+        expired = [e['id'] for e in self.records if date.fromisoformat(e['expires_on']) <= self.observed_on]
         self.assertEqual(report['count'], len(expected))
+        self.assertEqual(report['expired_count'], len(expired))
+        self.assertEqual({e['id'] for e in report['expired']}, set(expired))
         for value in report['entries']:
             original = next(e for e in expected if e['id'] == value['id'])
             self.assertEqual(value, {k: original[k] for k in FORMATS['v3'][1]})

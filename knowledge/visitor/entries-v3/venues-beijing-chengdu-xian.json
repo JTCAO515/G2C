@@ -3,8 +3,8 @@
     "format_version": "visitor-entry.3",
     "entry_kind": "fact",
     "topic": "passport_booking",
-    "checked_on": "2026-12-07",
-    "expires_on": "2026-12-21",
+    "checked_on": "2026-12-23",
+    "expires_on": "2027-01-06",
     "id": "visitor.v3.chengdu.du-fu-thatched-cottage",
     "cities": [
       "chengdu"
@@ -46,21 +46,19 @@
     },
     "conditions": {
       "reservation_required": null,
-      "closed_weekdays": [
-        1
-      ],
-      "closed_weekdays_public_holiday_exception": true,
+      "closed_weekdays": null,
+      "closed_weekdays_public_holiday_exception": null,
       "advance_booking_days": null,
       "advance_booking_rule": null
     },
-    "text_zh": "成都熊猫基地的6号大熊猫别墅区域正在试行周一轮休，国家法定节假日除外。本条仅指这个子设施，不表示整个基地周一闭园；临时调整查基地公告。本设施是否另需预约及提前窗口尚未单独核定，不能把unknown当作免预约。",
-    "text_en": "No.6 Giant Panda Villa Area inside Chengdu Panda Base has a trial Monday rest closure, except on statutory public holidays. This applies only to the named facility, not the whole Base. Check Base notices for temporary changes. Any separate facility reservation requirement and advance window are unconfirmed here; unknown does not mean reservation-free.",
+    "text_zh": "成都熊猫基地现行官网《游客须知》（2026-12-23 核对）已不再点名“6号大熊猫别墅区域”，改为对常年游客量较大的部分活动场区域探索试行每周一暂停开放轮休（国家法定节假日除外）。因此本条暂不核定6号别墅区域的固定周一闭馆状态，出发前请查看基地最新公告或现场指引；是否另需预约及提前窗口亦未核定。",
+    "text_en": "As checked on 2026-12-23, the Chengdu Panda Base official Visitor’s Info pages no longer name the No. 6 Giant Panda Villa Area explicitly; they state that some high-traffic enclosure areas are piloting Monday closures under an animal rotational rest system, except on national statutory holidays. This entry therefore does not confirm a fixed Monday closure specifically for No. 6 Villa Area; check current Base notices or on-site guidance before visiting. Any separate reservation requirement and advance window remain unconfirmed.",
     "source_urls": [
       "https://www.panda.org.cn/cn/service/notice/",
       "https://www.panda.org.cn/en/service/notice/"
     ],
-    "checked_on": "2026-12-07",
-    "expires_on": "2026-12-21"
+    "checked_on": "2026-12-23",
+    "expires_on": "2027-01-06"
   },
   {
     "format_version": "visitor-entry.3",
@@ -91,7 +89,7 @@
       "https://www.panda.org.cn/cn/service/notice/",
       "https://www.panda.org.cn/en/service/notice/"
     ],
-    "checked_on": "2026-12-07",
-    "expires_on": "2026-12-21"
+    "checked_on": "2026-12-23",
+    "expires_on": "2027-01-06"
   }
 ]
