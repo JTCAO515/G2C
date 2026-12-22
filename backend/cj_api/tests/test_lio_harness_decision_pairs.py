@@ -541,6 +541,19 @@ class DecisionSwitchAndPrefixInvariantTest(unittest.TestCase):
         self.assertEqual(res_on.trace['sections'][:7], res_off_cmp.trace['sections'][:7])
         self.assertNotIn('posture', res_off_cmp.trace['route'])
 
+    def test_task_text_accepts_route_stub_without_posture_attribute(self):
+        from types import SimpleNamespace
+
+        request = TurnRequest('run-1', 'acc-1', 'msg-1', 'Hello', 'en', date(2026, 12, 22))
+        state = TurnState()
+        stub_route = SimpleNamespace(missing=())
+        with mock.patch.dict(os.environ, {switch.DECISION: '0'}, clear=False):
+            note_off = context_module.task_text(request, state, stub_route)
+        with mock.patch.dict(os.environ, {switch.DECISION: '1'}, clear=False):
+            note_on = context_module.task_text(request, state, stub_route)
+        self.assertEqual(note_off, note_on)
+        self.assertNotIn('Response posture:', note_on)
+
 
 if __name__ == '__main__':
     unittest.main()
