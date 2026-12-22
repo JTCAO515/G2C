@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
-from cj_message.lio_context import answer_locale, detect_locale
+from cj_message.lio_context import _KANA_WORDS, answer_locale, detect_locale
 
 ALL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
 
@@ -64,6 +64,8 @@ class DetectLocaleTest(unittest.TestCase):
             ('a゠b', 'en', 'en'),
             ('a･b', 'en', 'en'),
             ('aｰb', 'en', 'en'),
+            ('fooーーbar', 'en', 'en'),
+            ('北京ーー上海', 'zh', 'zh'),
             ('咖啡ー', None, 'zh'),
         )
         for text, preferred, expected in cases:
@@ -72,6 +74,12 @@ class DetectLocaleTest(unittest.TestCase):
                     detect_locale(text, preferred_language=preferred, enabled_locales=SUPPORTED_LOCALES),
                     expected,
                 )
+        self.assertEqual(_KANA_WORDS.findall('北京ー上海 ラーメン'), ['ラーメン'])
+        self.assertEqual(_KANA_WORDS.findall('ー'), [])
+        self.assertEqual(_KANA_WORDS.findall('ーー'), [])
+        self.assertEqual(_KANA_WORDS.findall('ーア'), ['ーア'])
+        self.assertEqual(_KANA_WORDS.findall('アーー'), ['アーー'])
+        self.assertEqual(_KANA_WORDS.findall('あ　ー　い'), ['あ', 'い'])
 
     def test_embedded_foreign_word_does_not_hijack_matrix_language(self):
         cases = (
@@ -102,6 +110,38 @@ class DetectLocaleTest(unittest.TestCase):
                     expected,
                 )
 
+    def test_short_zh_with_embedded_kana_stays_zh(self):
+        zh_cases = (
+            '如何去スカイツリー？',
+            '怎么去スカイツリー？',
+            '请问スカイツリー在哪？',
+            '这是ラーメン吗？',
+            '请问ラーメン吗？',
+            '怎么买ラーメン？',
+            '请问こんにちは吗？',
+            '你好 こんにちは',
+        )
+        for enabled in (SUPPORTED_LOCALES, ('zh', 'en')):
+            for preferred in ('zh', None):
+                for text in zh_cases:
+                    with self.subTest(text=text, preferred=preferred, enabled=enabled):
+                        self.assertEqual(
+                            detect_locale(text, preferred_language=preferred, enabled_locales=enabled),
+                            'zh',
+                        )
+        ja_cases = (
+            ('请问どうすればいいですか？', 'zh'),
+            ('请问どうすればいいですか？', None),
+            ('東京駅でSuicaを買えますか？', None),
+            ('中国旅行新幹線予約できますか', 'zh'),
+        )
+        for text, preferred in ja_cases:
+            with self.subTest(text=text, preferred=preferred, enabled=SUPPORTED_LOCALES):
+                self.assertEqual(
+                    detect_locale(text, preferred_language=preferred, enabled_locales=SUPPORTED_LOCALES),
+                    'ja',
+                )
+
     def test_pure_han_disambiguates_with_preferred_japanese(self):
         self.assertEqual(detect_locale('東京', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'ja')
         self.assertEqual(detect_locale('渋谷', preferred_language='ja', enabled_locales=SUPPORTED_LOCALES), 'ja')
@@ -127,6 +167,14 @@ class DetectLocaleTest(unittest.TestCase):
             ('Hello 你好', 'zh', 'zh'),
             ('Hello 你好', 'en', 'en'),
             ('故宫 comment aller ?', 'zh', 'fr'),
+            ('我想去 Forbidden City', 'en', 'zh'),
+            ('去 Tiananmen Square', 'en', 'zh'),
+            ('明天去 Summer Palace', 'en', 'zh'),
+            ('我想去 Forbidden City', 'fr', 'zh'),
+            ('我想去 Forbidden City', None, 'zh'),
+            ('故宫 the palace museum', 'en', 'en'),
+            ('故宫 le palais impérial', 'fr', 'fr'),
+            ('故宫 el palacio imperial', 'es', 'es'),
         )
         for text, preferred, expected in cases:
             with self.subTest(text=text, preferred=preferred):

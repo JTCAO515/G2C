@@ -72,7 +72,7 @@ _ZH_ONLY_QUESTION = re.compile(r'请问|怎么|怎样|如何|哪里|哪儿|多�
 
 _CYRILLIC_WORDS = re.compile(r'[\u0400-\u04ff\u0500-\u052f]+(?:-[\u0400-\u04ff\u0500-\u052f]+)*')
 _HANGUL_WORDS = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]+')
-_KANA_WORDS = re.compile(rf'(?:[{_KANA_CORE}]|\u30fc)+')
+_KANA_WORDS = re.compile(rf'\u30fc*[{_KANA_CORE}](?:[{_KANA_CORE}]|\u30fc)*')
 _HAN_SEGMENTS = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]+')
 _LATIN_WORDS = re.compile(r"[A-Za-z\u00c0-\u024f\u1e00-\u1eff]+(?:['’-][A-Za-z\u00c0-\u024f\u1e00-\u1eff]+)*")
 
@@ -175,7 +175,7 @@ def _detect_han_and_latin(normalized, han, latin, preferred, raw_preferred, allo
                 strong >= 2 and total >= 3 and lat_count >= han_count * 2 and len(lat_tokens) >= 2
             )
         else:
-            override = strong >= 4 or total >= 3 or lat_count >= han_count * 2
+            override = strong >= 4 or total >= 3 or (total >= 1 and lat_count >= han_count * 2)
         if override:
             return pick(latin_guess)
     if han.start() < latin.start():
@@ -194,7 +194,7 @@ def _score_multi_script(normalized, cy, ko, ja, han, latin, raw_preferred):
     ja_with_han = (
         ja is not None
         and han is not None
-        and not (_ZH_ONLY_QUESTION.search(normalized) and len(_HAN_TEXT.findall(normalized)) >= len(_KANA_TEXT.findall(normalized)))
+        and not _ZH_ONLY_QUESTION.search(normalized)
     )
     if ja_with_han:
         starts['ja'] = min(ja.start(), han.start())
