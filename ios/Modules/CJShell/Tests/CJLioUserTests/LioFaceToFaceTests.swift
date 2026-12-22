@@ -136,4 +136,80 @@ struct LioFaceToFaceTests {
             trimmedText: "你好", enabled: true, busy: false, hasRelay: true, isCurrent: true, oppositeRecording: true
         ))
     }
+
+    @Test func allSixNonChineseLanguagesPairBidirectionallyWithChineseAndSwapPreservesPair() {
+        let nonChinese: [(LioLanguage, LioTranslationLanguage)] = [
+            (.english, .english),
+            (.french, .french),
+            (.japanese, .japanese),
+            (.russian, .russian),
+            (.spanish, .spanish),
+            (.korean, .korean),
+        ]
+        for (appLang, spoken) in nonChinese {
+            var conversation = LioFaceToFaceConversation(appLanguage: appLang)
+            #expect(conversation.language(of: .me) == spoken)
+            #expect(conversation.language(of: .other) == .chinese)
+            #expect(conversation.route(for: .me) == (source: spoken, target: .chinese))
+            #expect(conversation.route(for: .other) == (source: .chinese, target: spoken))
+
+            conversation.add(speaker: .me, original: "orig", translated: "译文")
+            conversation.swapLanguages()
+            #expect(conversation.turns.isEmpty)
+            #expect(conversation.language(of: .me) == .chinese)
+            #expect(conversation.language(of: .other) == spoken)
+            #expect(conversation.route(for: .me) == (source: .chinese, target: spoken))
+            #expect(conversation.route(for: .other) == (source: spoken, target: .chinese))
+
+            conversation.swapLanguages()
+            #expect(conversation.language(of: .me) == spoken)
+            #expect(conversation.language(of: .other) == .chinese)
+        }
+
+        var chinese = LioFaceToFaceConversation(appLanguage: .chinese)
+        #expect(chinese.language(of: .me) == .chinese)
+        #expect(chinese.language(of: .other) == .english)
+        chinese.swapLanguages()
+        #expect(chinese.language(of: .me) == .english)
+        #expect(chinese.language(of: .other) == .chinese)
+    }
+
+    @Test func faceToFaceCopyCoversAllSevenLanguagesWithoutChineseFallback() {
+        let failures: [LioTranslationFailure] = [
+            .network, .quota, .service, .timedOut, .signInRequired, .accessDenied,
+            .alreadyAccepted, .noRecognizedText(.speech), .invalidRecording, .unreadableImage, .tooLong,
+        ]
+        for appLang in LioLanguage.allCases {
+            let spoken = LioTranslationLanguage(appLanguage: appLang)
+            #expect(!LioFaceToFaceCopy.title(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.summary(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.holdToTalk(spoken, appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.holdToTalkInOwnLanguage(spoken).isEmpty)
+            #expect(!LioFaceToFaceCopy.waitingForYou(appLang, spoken: spoken).isEmpty)
+            #expect(!LioFaceToFaceCopy.waiting(spoken).isEmpty)
+            #expect(!LioFaceToFaceCopy.listen(spoken).isEmpty)
+            #expect(!LioFaceToFaceCopy.translating(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.sameDirection(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.faceEachOther(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.readingAloudOn(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.readingAloudOff(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.transcript(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.typePlaceholder(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.cancel(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.swapLanguages(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.typeInstead(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.transcriptEmpty(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.you(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.otherPerson(appLang).isEmpty)
+            #expect(!LioFaceToFaceCopy.clear(appLang).isEmpty)
+            for failure in failures {
+                #expect(!LioFaceToFaceCopy.problem(failure, appLang).isEmpty)
+            }
+            if appLang != .chinese {
+                #expect(LioFaceToFaceCopy.title(appLang) != LioFaceToFaceCopy.title(.chinese))
+                #expect(LioFaceToFaceCopy.holdToTalkInOwnLanguage(spoken) != LioFaceToFaceCopy.holdToTalkInOwnLanguage(.chinese))
+                #expect(LioFaceToFaceCopy.problem(.network, appLang) != LioFaceToFaceCopy.problem(.network, .chinese))
+            }
+        }
+    }
 }

@@ -134,21 +134,21 @@ struct LioFaceToFaceView: View {
             Image(systemName: facing ? "arrow.up.and.down.righttriangle.up.righttriangle.down" : "rectangle.split.1x2")
                 .frame(minWidth: 44, minHeight: 44)
         }
-        .accessibilityLabel(facing ? language.text("Same direction", "同一方向")
-                                   : language.text("Face each other", "面对面"))
+        .accessibilityLabel(facing ? LioFaceToFaceCopy.sameDirection(language)
+                                   : LioFaceToFaceCopy.faceEachOther(language))
         .accessibilityIdentifier("lio.face.facing")
         Button { readsAloud.toggle(); if !readsAloud { speaker.stopSpeaking(at: .immediate) } } label: {
             Image(systemName: readsAloud ? "speaker.wave.2.fill" : "speaker.slash")
                 .frame(minWidth: 44, minHeight: 44)
         }
-        .accessibilityLabel(readsAloud ? language.text("Reading aloud is on", "朗读已开")
-                                       : language.text("Reading aloud is off", "朗读已关"))
+        .accessibilityLabel(readsAloud ? LioFaceToFaceCopy.readingAloudOn(language)
+                                       : LioFaceToFaceCopy.readingAloudOff(language))
         .accessibilityIdentifier("lio.face.reads-aloud")
         Button { showsTranscript = true } label: {
             Image(systemName: "text.bubble")
                 .frame(minWidth: 44, minHeight: 44)
         }
-        .accessibilityLabel(language.text("Transcript", "对话记录"))
+        .accessibilityLabel(LioFaceToFaceCopy.transcript(language))
         .accessibilityIdentifier("lio.face.transcript")
     }
 
@@ -166,11 +166,11 @@ struct LioFaceToFaceView: View {
 
     private func typedInputSheet(for target: TypingTarget) -> some View {
         let spoken = conversation.language(of: target.side)
-        let spokenLanguage: LioLanguage = spoken == .chinese ? .chinese : .english
+        let spokenLanguage = spoken.appLanguage
         return NavigationStack {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 TextField(
-                    spokenLanguage.text("Type your message", "输入要翻译的内容"),
+                    LioFaceToFaceCopy.typePlaceholder(spokenLanguage),
                     text: $typedDraft,
                     axis: .vertical
                 )
@@ -178,7 +178,7 @@ struct LioFaceToFaceView: View {
                 .padding(LioTheme.Spacing.sm)
                 .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                 .accessibilityIdentifier("lio.face.\(target.side == .me ? "me" : "other").type-input")
-                Button(spokenLanguage.text("Translate", "翻译")) {
+                Button(LioTranslationCopy.translateTab(spokenLanguage)) {
                     let trimmed = typedDraft.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard LioFaceToFaceValidation.canSendTypedInput(
                         trimmedText: trimmed,
@@ -213,7 +213,7 @@ struct LioFaceToFaceView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(spokenLanguage.text("Cancel", "取消")) {
+                    Button(LioFaceToFaceCopy.cancel(spokenLanguage)) {
                         typingSide = nil
                         typedDraft = ""
                     }
@@ -230,7 +230,7 @@ struct LioFaceToFaceView: View {
         let latest = conversation.latest
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             HStack {
-                Text(LioFaceToFaceCopy.languageName(spoken, mine ? language : (spoken == .chinese ? .chinese : .english)))
+                Text(LioFaceToFaceCopy.languageName(spoken, mine ? language : spoken.appLanguage))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
                 Spacer(minLength: 8)
@@ -243,7 +243,7 @@ struct LioFaceToFaceView: View {
                 }
                 if mine {
                     Button { swapLanguages() } label: {
-                        Label(language.text("Swap languages", "对调语言"), systemImage: "arrow.left.arrow.right")
+                        Label(LioFaceToFaceCopy.swapLanguages(language), systemImage: "arrow.left.arrow.right")
                             .labelStyle(.iconOnly)
                             .frame(minWidth: 44, minHeight: 44)
                     }
@@ -276,7 +276,7 @@ struct LioFaceToFaceView: View {
     }
 
     @ViewBuilder private func status(for side: Side) -> some View {
-        let spokenLanguage: LioLanguage = conversation.language(of: side) == .chinese ? .chinese : .english
+        let spokenLanguage = conversation.language(of: side).appLanguage
         if let attempt, attempt.speaker.opposite == side {
             ProgressView(LioFaceToFaceCopy.translating(spokenLanguage))
                 .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").busy")
@@ -288,7 +288,7 @@ struct LioFaceToFaceView: View {
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                 if notice.opensSettings {
-                    Button(spokenLanguage.text("Open Settings", "打开设置")) {
+                    Button(LioTranslationCopy.openSettings(spokenLanguage)) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                     .font(.footnote.weight(.semibold))
@@ -309,7 +309,7 @@ struct LioFaceToFaceView: View {
     }
 
     private func talkButton(_ side: Side, spoken: LioTranslationLanguage) -> some View {
-        let spokenLanguage: LioLanguage = spoken == .chinese ? .chinese : .english
+        let spokenLanguage = spoken.appLanguage
         let title = side == .me ? LioFaceToFaceCopy.holdToTalk(spoken, language)
                                 : LioFaceToFaceCopy.holdToTalkInOwnLanguage(spoken)
         return HStack(spacing: LioTheme.Spacing.xs) {
@@ -338,7 +338,7 @@ struct LioFaceToFaceView: View {
             }
             .buttonStyle(.plain)
             .disabled(!enabled || busy || prompts[side.opposite] != nil || relay == nil)
-            .accessibilityLabel(spokenLanguage.text("Type instead", "改为打字"))
+            .accessibilityLabel(LioFaceToFaceCopy.typeInstead(spokenLanguage))
             .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").type")
         }
     }
@@ -357,12 +357,12 @@ struct LioFaceToFaceView: View {
         NavigationStack {
             List {
                 if conversation.turns.isEmpty {
-                    Text(language.text("Nothing said yet.", "还没有对话。"))
+                    Text(LioFaceToFaceCopy.transcriptEmpty(language))
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
                 ForEach(conversation.turns.reversed()) { turn in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(turn.speaker == .me ? language.text("You", "你") : language.text("Other person", "对方"))
+                        Text(turn.speaker == .me ? LioFaceToFaceCopy.you(language) : LioFaceToFaceCopy.otherPerson(language))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(turn.original).font(.body)
@@ -372,16 +372,16 @@ struct LioFaceToFaceView: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            .navigationTitle(language.text("Transcript", "对话记录"))
+            .navigationTitle(LioFaceToFaceCopy.transcript(language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(language.text("Clear", "清空")) { conversation.clear(); showsTranscript = false }
+                    Button(LioFaceToFaceCopy.clear(language)) { conversation.clear(); showsTranscript = false }
                         .disabled(conversation.turns.isEmpty)
                         .accessibilityIdentifier("lio.face.clear")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(language.text("Done", "完成")) { showsTranscript = false }
+                    Button(LioTranslationCopy.done(language)) { showsTranscript = false }
                 }
             }
         }
@@ -398,7 +398,7 @@ struct LioFaceToFaceView: View {
     private func speak(_ text: String, as spoken: LioTranslationLanguage) {
         speaker.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: spoken.rawValue)
+        utterance.voice = AVSpeechSynthesisVoice(language: spoken.speechSynthesisLanguage)
         speaker.speak(utterance)
     }
 

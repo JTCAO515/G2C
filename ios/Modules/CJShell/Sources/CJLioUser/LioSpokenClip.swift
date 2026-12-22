@@ -1,9 +1,18 @@
 import Foundation
 
 @MainActor final class LioSpokenClip {
-    struct Phrase: Hashable {
+    struct Phrase: Hashable, Sendable {
         let language: LioTranslationLanguage
         let text: String
+
+        /// Canonical BCP-47 tag reused from `LioLanguage`.
+        var bcp47: String { language.bcp47 }
+
+        /// BCP-47 tag for speech synthesis voice selection.
+        var speechSynthesisLanguage: String { language.speechSynthesisLanguage }
+
+        /// Short wire code for backend TTS endpoints.
+        var wireCode: String { language.wireCode }
     }
 
     typealias Load = @MainActor (Phrase, UUID) async throws -> Data

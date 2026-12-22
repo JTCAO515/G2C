@@ -31,6 +31,9 @@ struct LioRelayVoiceInput: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// BCP-47 speech recognition tag aligned with `source`.
+    var recognitionLanguage: String { source.speechRecognitionLanguage }
+
     private var cancelling: Bool { LioHoldToTalk.isCancelling(dragHeight: dragHeight) }
 
     private var active: Bool { pressed || recorder.isBusy }
@@ -63,9 +66,9 @@ struct LioRelayVoiceInput: View {
             .opacity(enabled ? 1 : 0.5)
             .gesture(holdGesture, including: enabled ? .all : .none)
             .accessibilityElement()
-            .accessibilityLabel(recorder.isBusy ? language.text("Stop and translate", "停止并翻译")
+            .accessibilityLabel(recorder.isBusy ? LioVoiceInputCopy.stopAndTranslate(language)
                                                 : accessibilityTitle)
-            .accessibilityHint(language.text("Release to translate.", "松开即翻译。"))
+            .accessibilityHint(LioVoiceInputCopy.releaseHint(language))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { toggleForAccessibility() }
             .accessibilityIdentifier(identifier)
@@ -75,7 +78,7 @@ struct LioRelayVoiceInput: View {
                 guard let failure else { return }
                 notice = failure == .microphoneDenied
                     ? deniedNotice
-                    : .init(text: language.text("Couldn’t record speech. Try again.", "暂时无法录音，请再试一次。"))
+                    : .init(text: LioVoiceInputCopy.recordFailed(language))
             }
             .onChange(of: enabled) { _, available in
                 if !available { retire() }
@@ -89,7 +92,7 @@ struct LioRelayVoiceInput: View {
 
     private var accessibilityTitle: String {
         if case .panel(let title) = appearance { return title }
-        return language.text("Hold to talk", "按住说话")
+        return LioVoiceInputCopy.holdToTalk(language)
     }
 
     private var holdGesture: some Gesture {
@@ -124,7 +127,7 @@ struct LioRelayVoiceInput: View {
     }
 
     private var deniedNotice: LioTranslationInputNotice {
-        .init(text: language.text("Allow microphone access in Settings to use voice input.", "请在设置中允许使用麦克风。"),
+        .init(text: LioVoiceInputCopy.micDenied(language),
               opensSettings: true)
     }
 
