@@ -297,4 +297,128 @@ struct LioCatalogCardsTests {
         ]
         #expect(LioCatalogCard.cards(list).map(\.kind) == [.pickChoice, .savePhraseHint, .steps])
     }
+
+    /// W1-6 / REV-3463 P2-1: Swift `singleLine` matches `cards._line_problem` / `cards._bad_char` on
+    /// subdivision flags, noncharacters, and invisible/no-visible-LNPS strings.
+    @Test func singleLineMatchesServerBadCharRules() {
+        // Allowed subdivision flags (England, Scotland, Wales).
+        let englandFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}"
+        let scotlandFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"
+        let walesFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}"
+        #expect(LioCatalogCard.singleLine(englandFlag, maxChars: 80) == englandFlag)
+        #expect(LioCatalogCard.singleLine("Visit \(scotlandFlag) & \(walesFlag)", maxChars: 80) != nil)
+
+        // Rejected invalid tag sequence or missing cancel tag.
+        let badFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0078}\u{E0078}\u{E0078}\u{E007F}"
+        let openFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}"
+        #expect(LioCatalogCard.singleLine(badFlag, maxChars: 80) == nil)
+        #expect(LioCatalogCard.singleLine(openFlag, maxChars: 80) == nil)
+
+        // Rejected noncharacters.
+        for code: UInt32 in [0xFFFE, 0xFDD0, 0x1FFFF] {
+            let text = "a" + String(Unicode.Scalar(code)!)
+            #expect(LioCatalogCard.singleLine(text, maxChars: 80) == nil)
+        }
+
+        // Rejected invisible fillers / strings with no visible L/N/P/S scalar.
+        for invisible in ["\u{3164}", "\u{2800}", "\u{200D}", "\u{FE0F}", "\u{0301}", "\u{E0100}", "\u{115F}", "\u{180B}"] {
+            #expect(LioCatalogCard.singleLine(invisible, maxChars: 80) == nil, "should reject \(invisible.debugDescription)")
+        }
+
+        // Standard ZWJ emoji sequence with visible symbol passes.
+        let emoji = "👨\u{200D}👩\u{200D}👧"
+        #expect(LioCatalogCard.singleLine("Family \(emoji)", maxChars: 80) != nil)
+    }
+
+    /// W1-6: `pick_choice` resolves bilingual names from the catalog, degrades safely when missing, and enforces
+    /// three distinct verification badge states without ever fabricating verification.
+    @Test func pickChoicePresentationResolvesCatalogFallsBackSafelyAndSeparatesBadgeStates() throws {
+        let catalogData = Data("""
+        {
+          "places": [
+            { "id": "pl_bj_sample_a", "city": "beijing", "category": "hotel", "name_zh": "示例酒店甲", "name_en": "Sample Hotel A" },
+            { "id": "pl_bj_sample_b", "city": "beijing", "category": "hotel", "name_zh": "示例酒店乙", "name_en": "Sample Hotel B" }
+          ]
+        }
+        """.utf8)
+        let catalog = LioPlaceCatalog(library: catalogData)
+
+        let resolvedEN = LioPickChoicePresentation(
+            primaryID: "pl_bj_sample_a",
+            primaryReasonKeys: ["english_front_desk", "near_metro_line_2"],
+            tradeoff: "Smaller lobby.",
+            altID: "pl_bj_sample_b",
+            altWhen: "If you prefer quieter rooms.",
+            verifiedStatus: .verified,
+            language: .english,
+            catalog: catalog
+        )
+        #expect(resolvedEN.primary.isResolved)
+        #expect(resolvedEN.primary.title == "Sample Hotel A")
+        #expect(resolvedEN.primary.subtitle == "示例酒店甲")
+        #expect(resolvedEN.alternative?.title == "Sample Hotel B")
+        #expect(resolvedEN.alternative?.subtitle == "示例酒店乙")
+        #expect(resolvedEN.reasons == ["English front desk", "Near metro line 2"])
+        #expect(resolvedEN.badge.isVerified)
+        #expect(!resolvedEN.badge.needsReview)
+        #expect(resolvedEN.badge.label == "Verified")
+
+        let resolvedZH = LioPickChoicePresentation(
+            primaryID: "pl_bj_sample_a",
+            primaryReasonKeys: ["english_front_desk", "custom reviewed sentence"],
+            tradeoff: "大堂偏小。",
+            altID: nil,
+            altWhen: nil,
+            verifiedStatus: .stale,
+            language: .chinese,
+            catalog: catalog
+        )
+        #expect(resolvedZH.primary.title == "示例酒店甲")
+        #expect(resolvedZH.primary.subtitle == "Sample Hotel A")
+        #expect(resolvedZH.reasons == ["英语前台", "custom reviewed sentence"])
+        #expect(!resolvedZH.badge.isVerified)
+        #expect(resolvedZH.badge.needsReview)
+        #expect(resolvedZH.badge.label == "需复核")
+        #expect(!resolvedZH.badge.symbol.contains("seal"))
+
+        let missing = LioPickChoicePresentation(
+            primaryID: "pl_gz_missing_place",
+            primaryReasonKeys: ["step_free_entry"],
+            tradeoff: "Not yet checked.",
+            altID: "pl_gz_missing_alt",
+            altWhen: "When arriving late.",
+            verifiedStatus: .unknown,
+            language: .chinese,
+            catalog: catalog
+        )
+        #expect(!missing.primary.isResolved)
+        #expect(missing.primary.title == "推荐地点")
+        #expect(missing.primary.subtitle == "当前版本暂无此地点详情")
+        #expect(missing.alternative?.isResolved == false)
+        #expect(!missing.badge.isVerified)
+        #expect(!missing.badge.needsReview)
+        #expect(missing.badge.label == "未核对")
+        #expect(!missing.badge.symbol.contains("seal"))
+        #expect(!missing.badge.symbol.contains("checkmark"))
+    }
+
+    /// W1-6: `save_phrase_hint` builds full-screen `LioShowCardContent` on demand without changing `faceContent == nil`,
+    /// and `renderableCards` preserves every supported card for non-empty mounting (REV-3463 P2-4).
+    @Test func savePhraseHintBuildsShowSheetContentSeparatelyFromFaceContent() {
+        let card = LioCatalogCard.savePhraseHint(
+            zh: "请不要放香菜，谢谢。",
+            gloss: "No cilantro, please.",
+            phraseKind: .customPhrase
+        )
+        #expect(card.faceContent == nil)
+        let sheet = LioCatalogCard.phraseShowCardContent(zh: "请不要放香菜，谢谢。", gloss: "No cilantro, please.")
+        #expect(sheet.mainZH == "请不要放香菜，谢谢。")
+        #expect(sheet.english == ["No cilantro, please."])
+        #expect(LioCatalogCardCopy.phraseTitle(.customPhrase, .english) == "Useful phrase")
+        #expect(LioCatalogCardCopy.phraseTitle(.inquiry, .chinese) == "询问短句")
+        #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.english).contains("not be added to Lio’s memory"))
+        #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.chinese).contains("不会写入 Lio 的长期记忆"))
+        #expect(LioCatalogCard.renderableCards([card]).count == 1)
+        #expect(LioCatalogCard.renderableCards([]).isEmpty)
+    }
 }

@@ -1,0 +1,314 @@
+import Foundation
+import Observation
+
+/// Minimal, explicit, removable object reference shown above the Lio composer for a single turn.
+///
+/// Privacy & trust-boundary invariants:
+/// - Contains only kind, opaque/library id, bilingual display labels, and `ownerAccountID`.
+/// - Never captures screen contents, room numbers, phone numbers, addresses, or private notes.
+/// - Never persists to disk or writes to long-term memory.
+/// - Never renders or attaches to an outgoing message unless `ownerAccountID` matches the active account.
+struct LioComposerContextChip: Equatable, Identifiable, Sendable {
+    enum Kind: String, CaseIterable, Equatable, Sendable {
+        case place
+        case hotel
+        case tripStop
+        case scanAsset
+
+        var symbol: String {
+            switch self {
+            case .place: "mappin.and.ellipse"
+            case .hotel: "bed.double"
+            case .tripStop: "flag"
+            case .scanAsset: "viewfinder"
+            }
+        }
+
+        func title(_ language: LioLanguage) -> String {
+            switch self {
+            case .place: language.text("Place", "地点")
+            case .hotel: language.text("Hotel", "酒店")
+            case .tripStop: language.text("Trip stop", "行程站")
+            case .scanAsset: language.text("Scan", "扫描")
+            }
+        }
+    }
+
+    /// Minimal explicit payload derived from an owned chip. Deliberately excludes `ownerAccountID`,
+    /// room numbers, private notes, addresses, and any long-term memory directive.
+    struct ExplicitReference: Equatable, Sendable {
+        let kind: Kind
+        let id: String
+        let labelZH: String
+        let labelEN: String
+    }
+
+    static let maxIDLength = 128
+    static let maxLabelLength = 80
+    static let maxOwnerIDLength = 128
+
+    let kind: Kind
+    let id: String
+    let labelZH: String
+    let labelEN: String
+    let ownerAccountID: String
+
+    init?(kind: Kind, id: String, labelZH: String, labelEN: String, ownerAccountID: String) {
+        guard let cleanID = Self.cleanIdentifier(id, maxLength: Self.maxIDLength),
+              let cleanOwner = Self.cleanIdentifier(ownerAccountID, maxLength: Self.maxOwnerIDLength)
+        else { return nil }
+        let cleanZH = Self.cleanLabel(labelZH)
+        let cleanEN = Self.cleanLabel(labelEN)
+        guard cleanZH != nil || cleanEN != nil else { return nil }
+        self.kind = kind
+        self.id = cleanID
+        self.labelZH = cleanZH ?? cleanEN!
+        self.labelEN = cleanEN ?? cleanZH!
+        self.ownerAccountID = cleanOwner
+    }
+
+    /// Builds a minimal place reference from the place library without addresses, tips, or coordinates.
+    static func place(_ place: LioPlace, ownerAccountID: String) -> LioComposerContextChip? {
+        LioComposerContextChip(
+            kind: .place,
+            id: place.id,
+            labelZH: place.nameZH,
+            labelEN: place.nameEN,
+            ownerAccountID: ownerAccountID
+        )
+    }
+
+    /// Builds a minimal hotel reference from `LioStayHotel`.
+    /// Deliberately excludes `roomNumber`, `phone`, `addressZH`, `addressEN`, and coordinates.
+    static func hotel(_ hotel: LioStayHotel, ownerAccountID: String) -> LioComposerContextChip? {
+        let raw = "\(hotel.place.nameZH)|\(hotel.place.coordinate.latitude)|\(hotel.place.coordinate.longitude)"
+        return LioComposerContextChip(
+            kind: .hotel,
+            id: "hotel-\(opaqueHash(raw))",
+            labelZH: hotel.place.nameZH,
+            labelEN: hotel.place.nameEN,
+            ownerAccountID: ownerAccountID
+        )
+    }
+
+    func label(_ language: LioLanguage) -> String {
+        language == .chinese ? labelZH : labelEN
+    }
+
+    func kindTitle(_ language: LioLanguage) -> String {
+        kind.title(language)
+    }
+
+    /// Strict ownership check: `nil` or empty account IDs never match.
+    func isOwned(by currentAccountID: String?) -> Bool {
+        guard let currentAccountID, !currentAccountID.isEmpty, !ownerAccountID.isEmpty else { return false }
+        return ownerAccountID == currentAccountID
+    }
+
+    /// Returns the minimal explicit reference only when owned by `currentAccountID`.
+    func explicitReference(forAccountID currentAccountID: String?) -> ExplicitReference? {
+        guard isOwned(by: currentAccountID) else { return nil }
+        return ExplicitReference(kind: kind, id: id, labelZH: labelZH, labelEN: labelEN)
+    }
+
+    /// Single-line visible prefix included in the current turn's outgoing message when the traveler sends.
+    func promptReference(for language: LioLanguage) -> String {
+        switch language {
+        case .english: "[About \(kindTitle(.english)): \(label(.english))]"
+        case .chinese: "【当前引用 · \(kindTitle(.chinese))：\(label(.chinese))】"
+        }
+    }
+
+    /// Prepends the minimal explicit reference to a non-empty draft only when owned by `currentAccountID`.
+    func composedMessage(draft: String, language: LioLanguage, currentAccountID: String?) -> String {
+        guard isOwned(by: currentAccountID) else { return draft }
+        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return draft }
+        let prefix = promptReference(for: language)
+        if trimmed.hasPrefix(prefix) { return trimmed }
+        return "\(prefix)\n\(trimmed)"
+    }
+
+    private static func cleanIdentifier(_ raw: String, maxLength: Int) -> String? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              trimmed.unicodeScalars.count <= maxLength,
+              trimmed.unicodeScalars.allSatisfy({ scalar in
+                  let cat = scalar.properties.generalCategory
+                  return cat != .control && cat != .lineSeparator && cat != .paragraphSeparator
+                      && cat != .format && cat != .surrogate && cat != .privateUse && cat != .spaceSeparator
+              })
+        else { return nil }
+        return trimmed
+    }
+
+    private static func cleanLabel(_ raw: String) -> String? {
+        let collapsed = raw
+            .unicodeScalars
+            .filter { scalar in
+                let cat = scalar.properties.generalCategory
+                return cat != .control && cat != .lineSeparator && cat != .paragraphSeparator
+                    && cat != .format && cat != .surrogate && cat != .privateUse
+            }
+            .reduce(into: "") { $0.unicodeScalars.append($1) }
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !collapsed.isEmpty else { return nil }
+        if collapsed.unicodeScalars.count <= maxLabelLength {
+            return collapsed
+        }
+        return String(collapsed.unicodeScalars.prefix(maxLabelLength))
+    }
+
+    private static func opaqueHash(_ value: String) -> String {
+        var hash: UInt64 = 14695981039346656037
+        for byte in value.utf8 {
+            hash ^= UInt64(byte)
+            hash &*= 1099511628211
+        }
+        return String(hash, radix: 16)
+    }
+}
+
+/// Ephemeral in-memory holder for the single active `LioComposerContextChip`.
+/// Never writes to disk, `UserDefaults`, or long-term memory.
+@MainActor @Observable
+final class LioComposerContextChipStore {
+    private(set) var chip: LioComposerContextChip?
+    private(set) var boundAccountID: String?
+    private var hadActiveTrip: Bool?
+    private var knownEndedPlanIDs: Set<String> = []
+
+    init() {}
+
+    /// Replaces the current chip when `chip.ownerAccountID` matches a non-empty `currentAccountID`.
+    /// Cross-account or signed-out attachments are rejected without mutating visible context.
+    @discardableResult
+    func attach(_ next: LioComposerContextChip, currentAccountID: String?) -> Bool {
+        syncAccount(to: currentAccountID)
+        guard let currentAccountID, !currentAccountID.isEmpty, next.isOwned(by: currentAccountID) else {
+            return false
+        }
+        chip = next
+        return true
+    }
+
+    /// Returns the active chip only if its owner matches `currentAccountID`.
+    func visibleChip(forAccountID currentAccountID: String?) -> LioComposerContextChip? {
+        guard let chip, chip.isOwned(by: currentAccountID) else { return nil }
+        return chip
+    }
+
+    /// Returns the minimal explicit reference only if owned by `currentAccountID`.
+    func explicitReference(forAccountID currentAccountID: String?) -> LioComposerContextChip.ExplicitReference? {
+        visibleChip(forAccountID: currentAccountID)?.explicitReference(forAccountID: currentAccountID)
+    }
+
+    /// Composes the single-turn outgoing message with the minimal explicit reference when owned.
+    func composedMessage(draft: String, language: LioLanguage, currentAccountID: String?) -> String {
+        guard let visible = visibleChip(forAccountID: currentAccountID) else { return draft }
+        return visible.composedMessage(draft: draft, language: language, currentAccountID: currentAccountID)
+    }
+
+    /// Manual dismiss (tapping `×`) or post-send cleanup.
+    func remove() {
+        chip = nil
+    }
+
+    /// Clears immediately when a trip ends.
+    func endTrip() {
+        chip = nil
+    }
+
+    /// Clears immediately on account switch or sign-out (`nextAccountID == nil` or empty).
+    func syncAccount(to nextAccountID: String?) {
+        let normalized = nextAccountID?.isEmpty == false ? nextAccountID : nil
+        if normalized == nil {
+            chip = nil
+            boundAccountID = nil
+            hadActiveTrip = nil
+            knownEndedPlanIDs = []
+            return
+        }
+        if boundAccountID != normalized {
+            chip = nil
+            boundAccountID = normalized
+            hadActiveTrip = nil
+            knownEndedPlanIDs = []
+            return
+        }
+        if let chip, !chip.isOwned(by: normalized) {
+            self.chip = nil
+        }
+    }
+
+    /// Convenience for explicit sign-out paths.
+    func signOut() {
+        syncAccount(to: nil)
+    }
+
+    /// Clears the chip when an active trip transitions to ended or a newly ended plan ID appears.
+    func syncTripState(hasActiveTrip: Bool, endedPlanIDs: Set<String>) {
+        if let previous = hadActiveTrip, previous && !hasActiveTrip {
+            endTrip()
+        } else if !endedPlanIDs.isSubset(of: knownEndedPlanIDs) {
+            endTrip()
+        }
+        hadActiveTrip = hasActiveTrip
+        knownEndedPlanIDs = endedPlanIDs
+    }
+}
+
+#if os(iOS)
+import SwiftUI
+
+extension EnvironmentValues {
+    /// Cross-page entry for attaching a minimal, removable `LioComposerContextChip` above the composer.
+    /// The host validates `ownerAccountID` against the active account before displaying or sending.
+    @Entry var lioAttachComposerChip: ((LioComposerContextChip) -> Void)? = nil
+}
+
+/// Removable single-turn reference chip rendered directly above the composer capsule.
+struct LioComposerContextChipBar: View {
+    let chip: LioComposerContextChip
+    let language: LioLanguage
+    let onRemove: () -> Void
+
+    var body: some View {
+        HStack(spacing: LioTheme.Spacing.xs) {
+            HStack(spacing: 6) {
+                Image(systemName: chip.kind.symbol)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.selected)
+                    .accessibilityHidden(true)
+                Text("\(chip.kindTitle(language)) · \(chip.label(language))")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(LioTheme.ink)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .environment(\.locale, Locale(identifier: language == .chinese ? "zh-Hans" : "en"))
+            }
+            .padding(.leading, LioTheme.Spacing.sm)
+            .accessibilityLabel("\(chip.kindTitle(language)), \(chip.label(language))")
+            .accessibilityHint(language.text(
+                "Sent with this message only. Never saved to memory.",
+                "仅随本条消息发送，不会写入长期记忆。"
+            ))
+
+            Button(action: onRemove) {
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.muted)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(language.text("Remove attached reference", "移除当前引用"))
+            .accessibilityIdentifier("lio.composer.chip.remove")
+        }
+        .frame(minHeight: 44)
+        .lioFloatingSurface(Capsule(), style: .clear)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.composer.chip")
+    }
+}
+#endif
