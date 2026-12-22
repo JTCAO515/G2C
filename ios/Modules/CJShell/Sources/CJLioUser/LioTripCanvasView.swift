@@ -41,8 +41,9 @@ struct LioTripCanvasScreen: View {
     var showsChangeSection = true
     /// False when the host provides its own top-level `Today / Itinerary / Map` switcher.
     var showsModePicker = true
-    /// Optional observer so the host's Map tab projects the live canvas state.
-    var onCanvasChange: ((LioTripCanvas) -> Void)? = nil
+    /// Optional observer so the host's Map tab projects the map-safe canvas (`model.mapCanvas`),
+    /// or `nil` when the canvas is unavailable in this session.
+    var onCanvasChange: ((LioTripCanvas?) -> Void)? = nil
     @State private var model: LioTripCanvasModel?
     /// U-4 (#2839): the change cards of the journey's pending proposals; nil while the journey is off.
     @State private var changes: LioTripChangeBoard?
@@ -81,11 +82,15 @@ struct LioTripCanvasScreen: View {
         journey?.visibleSnapshot?.proposals.map(\.proposalRef) ?? []
     }
 
+    private func publishMapCanvas() {
+        onCanvasChange?(LioTripsEmbeddedCanvasGate.mapCanvas(for: model, journey: journey, storeCurrent: store?.current))
+    }
+
     private func handleInitialTask() {
         if model == nil { model = makeModel() }
         model?.receive(plan, missingDetails: missingDetails)
-        if let model { onCanvasChange?(model.canvas) }
-        if externalChanges == nil, changes == nil,
+        publishMapCanvas()
+        if showsChangeSection, externalChanges == nil, changes == nil,
            let board = LioTripChangeBoard.make(journey: journey, language: language) {
             board.receive(journey?.visibleSnapshot?.proposals ?? [])
             changes = board
@@ -93,7 +98,7 @@ struct LioTripCanvasScreen: View {
     }
 
     private func handleProposalsChange() {
-        guard externalChanges == nil else { return }
+        guard showsChangeSection, externalChanges == nil else { return }
         changes?.receive(journey?.visibleSnapshot?.proposals ?? [])
     }
 
@@ -102,19 +107,28 @@ struct LioTripCanvasScreen: View {
         let fresh = makeModel()
         model = fresh
         fresh.receive(plan, missingDetails: missingDetails)
-        onCanvasChange?(fresh.canvas)
+        publishMapCanvas()
     }
 
-    private func handleCanvasChange(_ updated: LioTripCanvas?) {
-        if let updated { onCanvasChange?(updated) }
+    private func handleSourceChange() {
+        model?.receive(plan, missingDetails: missingDetails)
+        publishMapCanvas()
     }
 
-    var body: some View {
+    private func handleJourneyKeyChange() {
+        model?.receiveJourney()
+        publishMapCanvas()
+    }
+
+    private var screenContent: some View {
         Group {
             if let model, !model.follows(journey) || (!model.isJourney && (!model.sessionIsCurrent || store?.current == false)) {
                 Text(language.text("This trip is unavailable in this session.", "当前会话无法查看这趟行程。"))
+                    .onAppear { publishMapCanvas() }
             } else if let model {
-                let effectiveChanges = externalChanges ?? LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney)
+                let effectiveChanges = showsChangeSection
+                    ? (externalChanges ?? LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney))
+                    : externalChanges
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
                                   templateCity: plan?.templateCityID,
@@ -129,17 +143,30 @@ struct LioTripCanvasScreen: View {
                 LioPageCanvas()
             }
         }
-        .task { handleInitialTask() }
-        .onChange(of: language) { changes?.use(language) }
-        .onChange(of: model?.canvas) { _, updated in handleCanvasChange(updated) }
-        // U-4 (#2839): proposals arriving or leaving with the journey's reads.
-        .onChange(of: proposalRefs) { handleProposalsChange() }
-        // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
-        .onChange(of: journeyKey) { model?.receiveJourney() }
-        // #1723: checked places can change even when the trip version stays the same.
-        .onChange(of: plan?.tripID) { _, newID in handlePlanIDChange(newID) }
-        .onChange(of: plan) { model?.receive(plan, missingDetails: missingDetails) }
-        .onChange(of: missingDetails) { model?.receive(plan, missingDetails: missingDetails) }
+    }
+
+    private var mapObservedContent: some View {
+        screenContent
+            .task { handleInitialTask() }
+            .onChange(of: language) {
+                if showsChangeSection { changes?.use(language) }
+            }
+            .onChange(of: model?.mapCanvas) { publishMapCanvas() }
+            .onChange(of: model?.sourceUnavailable) { publishMapCanvas() }
+            .onChange(of: journey.map(ObjectIdentifier.init)) { publishMapCanvas() }
+            .onChange(of: journey?.accessRefused) { publishMapCanvas() }
+    }
+
+    var body: some View {
+        mapObservedContent
+            // U-4 (#2839): proposals arriving or leaving with the journey's reads.
+            .onChange(of: proposalRefs) { handleProposalsChange() }
+            // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
+            .onChange(of: journeyKey) { handleJourneyKeyChange() }
+            // #1723: checked places can change even when the trip version stays the same.
+            .onChange(of: plan?.tripID) { _, newID in handlePlanIDChange(newID) }
+            .onChange(of: plan) { handleSourceChange() }
+            .onChange(of: missingDetails) { handleSourceChange() }
     }
 }
 

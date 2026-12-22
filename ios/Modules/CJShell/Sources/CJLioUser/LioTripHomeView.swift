@@ -47,13 +47,14 @@ struct LioTripHome: View {
     @Environment(\.lioReminderBoard) private var reminderBoard
     @Environment(\.lioReminderScope) private var reminderScope
     @Environment(\.lioJourneyStore) private var journey
+    @Environment(\.lioMissingTripDetails) private var missingDetails
     /// The reminder card a notification opened (its `dedupe_key`).
     @State private var openedReminder: String?
     /// Fixed three-view state (`Today / Itinerary / Map`) kept across refreshes for the current trip & account.
     @State private var tabSession = LioTripsTabSession()
     /// Journey proposal change cards surfaced at the top level of `Itinerary`.
     @State private var changeBoard: LioTripChangeBoard?
-    @State private var changeBoardJourneyID: ObjectIdentifier?
+    @State private var changeBoardScope: LioTripsBoardScope?
     /// Live canvas snapshot reported by the embedded `Itinerary` canvas so `Map` stays in sync.
     @State private var embeddedCanvas: LioTripCanvas?
     @State private var selectedMapPointID: String?
@@ -84,7 +85,11 @@ struct LioTripHome: View {
         return journey.visibleSnapshot?.proposals.map(\.proposalRef) ?? []
     }
 
-    enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
+    private var currentBoardScope: LioTripsBoardScope? {
+        LioTripsBoardScope.current(journey: journey, storeID: model.storeID)
+    }
+
+    enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String) }
     private enum Sheet: String, Identifiable {
         case edit, taxi, driver, arrivalDriver, passport, arrival, stay
         var id: Self { self }
@@ -178,7 +183,10 @@ struct LioTripHome: View {
             reminderBoard?.wake()
             await readTools()
         }
-        .task(id: journey.map(ObjectIdentifier.init)) {
+        .task(id: currentBoardScope) {
+            syncChangeBoard()
+        }
+        .onChange(of: currentBoardScope) {
             syncChangeBoard()
         }
         .onChange(of: language) { changeBoard?.use(language) }
@@ -224,27 +232,20 @@ struct LioTripHome: View {
     }
 
     private func syncChangeBoard() {
-        guard let journey else {
-            changeBoard = nil
-            changeBoardJourneyID = nil
-            return
-        }
-        let id = ObjectIdentifier(journey)
-        let board: LioTripChangeBoard?
-        if changeBoardJourneyID == id, let existing = changeBoard {
-            board = existing
-        } else {
-            board = LioTripChangeBoard.make(journey: journey, language: language)
-            changeBoardJourneyID = id
-        }
-        board?.use(language)
-        board?.receive(journey.visibleSnapshot?.proposals ?? [])
-        changeBoard = board
+        let result = LioTripChangeBoardGate.sync(
+            existing: changeBoard,
+            existingScope: changeBoardScope,
+            journey: journey,
+            storeID: model.storeID,
+            language: language
+        )
+        changeBoard = result.board
+        changeBoardScope = result.scope
     }
 
     private func isJourneyTrip(_ list: LioTripChecklist) -> Bool {
-        guard let journey else { return false }
-        let journeyTripID = journey.visibleSnapshot?.trip?.tripID
+        guard LioTripChangeBoardGate.allowsJourney(journey) else { return false }
+        let journeyTripID = journey?.visibleSnapshot?.trip?.tripID
         let planTripID = list.plan?.tripID
         return planTripID == nil || planTripID == journeyTripID
     }
@@ -254,17 +255,19 @@ struct LioTripHome: View {
     }
 
     private func activeEmbeddedCanvas(for list: LioTripChecklist) -> LioTripCanvas? {
-        guard canvasEnabled, let canvas = embeddedCanvas else { return nil }
-        if let planID = list.plan?.tripID {
-            return canvas.tripID == planID ? canvas : nil
-        }
-        if let journeyTripID = journey?.visibleSnapshot?.trip?.tripID {
-            return canvas.tripID == journeyTripID ? canvas : nil
-        }
-        return canvas
+        LioTripsEmbeddedCanvasGate.activeCanvas(
+            embeddedCanvas,
+            canvasEnabled: canvasEnabled,
+            planTripID: list.plan?.tripID,
+            journeyTripID: journey?.visibleSnapshot?.trip?.tripID
+        )
     }
 
     private func mapProjection(for list: LioTripChecklist) -> LioTripsMapProjection {
+        if let activeTripID = list.plan?.tripID ?? journey?.visibleSnapshot?.trip?.tripID,
+           missingDetails.contains(activeTripID) {
+            return LioTripsMapProjection(plan: nil, language: language)
+        }
         let city = currentCityName()
         if let canvas = activeEmbeddedCanvas(for: list) {
             return LioTripsMapProjection(canvas: canvas, defaultCity: city, language: language)
@@ -384,7 +387,13 @@ struct LioTripHome: View {
 
     @ViewBuilder private func itineraryContent(list: LioTripChecklist) -> some View {
         let journeyActive = isJourneyTrip(list)
-        let activeBoard = LioTripChangeBoard.shown(changeBoard, onJourneyCanvas: journeyActive)
+        let activeBoard = LioTripChangeBoardGate.activeBoard(
+            changeBoard,
+            boardScope: changeBoardScope,
+            journey: journey,
+            storeID: model.storeID,
+            journeyActive: journeyActive
+        )
         let overview = LioTripsOverviewSummary.make(
             plan: list.plan,
             canvas: activeEmbeddedCanvas(for: list),
@@ -416,7 +425,9 @@ struct LioTripHome: View {
                 externalChanges: activeBoard,
                 showsChangeSection: false,
                 showsModePicker: false,
-                onCanvasChange: { embeddedCanvas = $0 }
+                onCanvasChange: { next in
+                    if embeddedCanvas != next { embeddedCanvas = next }
+                }
             )
             .id(canvasKey)
             .environment(\.lioSavedPlans, savedPlans)
@@ -1427,14 +1438,6 @@ struct LioTripHome: View {
                 ContentUnavailableView(language.text("This is no longer on your list", "这件事已经不在清单上了"),
                                        systemImage: "calendar")
             }
-        case .todayMap:
-            #if os(iOS)
-            if let map = LioTodayMap(list: checklist(at: now), language: language) {
-                LioTodayMapScreen(map: map, language: language)
-            } else {
-                ContentUnavailableView(language.text("No map for today", "今天没有地图"), systemImage: "map")
-            }
-            #endif
         case .roadbook:
             LioRoadbookLibraryView(language: language, store: tools.roadbookStore,
                                    candidates: plans.map { LioRoadbook(savedPlan: $0) },

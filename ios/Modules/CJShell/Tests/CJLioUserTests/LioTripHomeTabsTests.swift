@@ -383,4 +383,409 @@ struct LioTripHomeTabsTests {
         #expect(summary.summaryLine(.english).contains("2 want to go"))
         #expect(summary.summaryLine(.english).contains("1 booked"))
     }
+
+    @Test func fixedItemsStrictJSONFiltersCancelledAndMalformedEntries() throws {
+        let factsJSON = """
+        {
+          "fixed_items": [
+            {
+              "item_id": "hotel-c",
+              "kind": "hotel",
+              "description": "Old Hotel",
+              "applies_to": ["self"],
+              "locked": {"state": "known", "value": false},
+              "booking_status": {"state": "known", "value": "cancelled"}
+            },
+            {
+              "item_id": "bad-status",
+              "kind": "hotel",
+              "description": "Unknown Status",
+              "booking_status": {"state": "known", "value": "pending"}
+            },
+            {
+              "item_id": "",
+              "kind": "hotel",
+              "description": "Empty ID",
+              "booking_status": {"state": "known", "value": "booked"}
+            },
+            {
+              "item_id": 123,
+              "kind": "hotel",
+              "description": "Non-string ID",
+              "booking_status": {"state": "known", "value": "booked"}
+            },
+            {
+              "item_id": "bad-state",
+              "kind": "hotel",
+              "description": "Uncertain Status",
+              "booking_status": {"state": "uncertain", "note": "maybe"}
+            }
+          ]
+        }
+        """
+        let snap = try snapshot(factsJSON: factsJSON)
+        let items = LioTripsFactsProjection.fixedItems(from: snap)
+        #expect(items.count == 1)
+        #expect(items[0].id == "hotel-c")
+        #expect(items[0].bookingStatus == .cancelled)
+        #expect(items[0].bookingStatus.label(.chinese) == "已取消")
+    }
+
+    // MARK: - Change board isolation & embedded map canvas withdrawal boundaries
+
+    private static var repoRoot: URL {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<6 { root.deleteLastPathComponent() }
+        return root
+    }
+
+    private static func journeyJSON(
+        journeyID: String = "j-1",
+        tripID: String? = "trip-j-1",
+        proposalRef: String? = "p-1"
+    ) throws -> String {
+        let tripObject: Any
+        if let tripID {
+            let data = try Data(contentsOf: repoRoot.appendingPathComponent("contracts/trip/structured-examples.4.json"))
+            let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            let cases = try #require(file["cases"] as? [String: [String: Any]])
+            let content = try #require(cases["matched"]?["content"] as? [String: Any])
+            let contentData = try JSONSerialization.data(withJSONObject: content, options: [.sortedKeys, .withoutEscapingSlashes])
+            let hash = try RichStructuredTripDocument.decode(contentData).contentSHA256
+            tripObject = [
+                "trip_id": tripID,
+                "version": 1,
+                "content_sha256": hash,
+                "content": content,
+                "origins": [String: Any](),
+            ] as [String: Any]
+        } else {
+            tripObject = NSNull()
+        }
+        let proposalObject: Any
+        if let proposalRef {
+            proposalObject = [[
+                "proposal_ref": proposalRef,
+                "base_version": 1,
+                "expires_at": "2026-12-09T04:00:00Z",
+                "summary": "加天坛",
+                "ops": [[
+                    "op": 0,
+                    "depends_on": [Int](),
+                    "diff": [[
+                        "op": 0,
+                        "kind": "add_item",
+                        "item": "n1",
+                        "before": NSNull(),
+                        "after": ["day": 1, "time": NSNull(), "name": "天坛 / Temple of Heaven"],
+                        "time_cleared": false,
+                    ] as [String: Any]],
+                ] as [String: Any]],
+            ] as [String: Any]]
+        } else {
+            proposalObject = [Any]()
+        }
+        let root: [String: Any] = [
+            "version": "journey.1",
+            "journey": [
+                "journey_id": journeyID,
+                "state": "active",
+                "origin": "user",
+                "created_at": "2026-12-01T09:00:00Z",
+                "last_active_at": "2026-12-01T09:00:00Z",
+            ],
+            "trip": tripObject,
+            "facts": ["needs_version": 1, "fields": [String: Any]()],
+            "wishes": [Any](),
+            "proposals": proposalObject,
+        ]
+        let jsonData = try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys, .withoutEscapingSlashes])
+        return String(decoding: jsonData, as: UTF8.self)
+    }
+
+    @MainActor
+    private func makeJourneyStore(_ server: LioJourneyStoreTests.Server) -> LioJourneyStore {
+        let client = LioJourneyClient(
+            baseURL: URL(string: "https://fixture.invalid")!,
+            isCurrent: { true },
+            bearer: { "synthetic" },
+            exchange: server.exchange
+        )
+        return LioJourneyStore(client: client, pause: { _ in })
+    }
+
+    private func chatPlan(
+        tripID: String = "trip-chat-1",
+        version: Int64 = 1,
+        point: (Double, Double)? = (39.9163, 116.3972),
+        address: String? = "景山前街4号"
+    ) -> LioPlanSummary {
+        let chatStop = LioRichItinerary.Stop(
+            id: "s1",
+            kind: .sight,
+            text: "",
+            time: "09:00",
+            place: .init(
+                nameZH: "故宫博物院",
+                nameEN: "Palace Museum",
+                address: address,
+                matched: point != nil,
+                point: point.map { LioItinerary.Point(latitude: $0.0, longitude: $0.1) }
+            ),
+            note: nil,
+            tip: nil,
+            fixed: nil
+        )
+        let day = LioRichItinerary.Day(number: 1, date: "2026-12-08", theme: "Centre", area: "Beijing", stops: [chatStop], legs: [])
+        return LioPlanSummary(
+            tripID: tripID,
+            tripVersion: version,
+            source: .chat,
+            startDate: "2026-12-08",
+            itinerary: LioRichItinerary(title: "Beijing", undated: false, days: [day], lodgingArea: "", hotels: [])
+        )
+    }
+
+    @MainActor @Test func changeBoardGateDropsActedOnCardOnAccessRefusalAndRestoresFresh() async throws {
+        for refusalStatus in [401, 403] {
+            let server = LioJourneyStoreTests.Server()
+            let owner = UUID()
+            let store = makeJourneyStore(server)
+            let storeID = UUID()
+            server.script = [
+                .json(try Self.journeyJSON(journeyID: "j-1", proposalRef: "p-1")),
+                .json(#"{"action_id":"a-1","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#),
+                .json(try Self.journeyJSON(journeyID: "j-1", proposalRef: nil)),
+                .status(refusalStatus, "{}"),
+                .json(try Self.journeyJSON(journeyID: "j-1", proposalRef: "p-1")),
+            ]
+            #expect(await store.refresh(owner: owner))
+
+            let initial = LioTripChangeBoardGate.sync(
+                existing: nil,
+                existingScope: nil,
+                journey: store,
+                storeID: storeID,
+                language: .chinese
+            )
+            let board = try #require(initial.board)
+            let flow = try #require(board.flows.first)
+            #expect(LioTripChangeBoardGate.activeBoard(board, boardScope: initial.scope, journey: store, storeID: storeID, journeyActive: true) === board)
+
+            // Decline so retainForSnapshot(nil) would normally keep the card visible.
+            await flow.declineAll()
+            #expect(flow.status == .declined)
+            #expect(flow.retainForSnapshot(nil))
+
+            // 401/403 triggers accessRefused and visibleSnapshot == nil.
+            _ = await store.refresh(owner: owner)
+            #expect(store.accessRefused)
+            #expect(store.visibleSnapshot == nil)
+            #expect(!LioTripChangeBoardGate.allowsJourney(store))
+
+            // Synchronously hidden BEFORE sync runs (no one-frame flash).
+            #expect(LioTripChangeBoardGate.activeBoard(board, boardScope: initial.scope, journey: store, storeID: storeID, journeyActive: true) == nil)
+
+            // Sync discards the old board and all of its flows completely.
+            let refusedSync = LioTripChangeBoardGate.sync(
+                existing: board,
+                existingScope: initial.scope,
+                journey: store,
+                storeID: storeID,
+                language: .chinese
+            )
+            #expect(refusedSync.board == nil)
+            #expect(refusedSync.scope == nil)
+
+            // Later recovery on the same journey ID creates a brand-new board and fresh undecided flow.
+            #expect(await store.refresh(owner: owner))
+            let recovered = LioTripChangeBoardGate.sync(
+                existing: refusedSync.board,
+                existingScope: refusedSync.scope,
+                journey: store,
+                storeID: storeID,
+                language: .chinese
+            )
+            let freshBoard = try #require(recovered.board)
+            #expect(freshBoard !== board)
+            #expect(freshBoard.flows.first?.status == nil)
+        }
+    }
+
+    @MainActor @Test func changeBoardGateIsolatesStoreOwnerStoreIDJourneyIDAndInstance() async throws {
+        let server = LioJourneyStoreTests.Server()
+        let ownerA = UUID()
+        let ownerB = UUID()
+        let storeA = makeJourneyStore(server)
+        let storeID1 = UUID()
+        let storeID2 = UUID()
+
+        server.script = [
+            .json(try Self.journeyJSON(journeyID: "j-1", proposalRef: "p-1")),
+            .json(#"{"action_id":"a-1","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#),
+            .json(try Self.journeyJSON(journeyID: "j-1", proposalRef: nil)),
+            .json(try Self.journeyJSON(journeyID: "j-2", proposalRef: "p-1")),
+            .offline,
+            .json(try Self.journeyJSON(journeyID: "j-2", proposalRef: "p-1")),
+        ]
+        #expect(await storeA.refresh(owner: ownerA))
+
+        let syncedA = LioTripChangeBoardGate.sync(
+            existing: nil,
+            existingScope: nil,
+            journey: storeA,
+            storeID: storeID1,
+            language: .english
+        )
+        let boardA = try #require(syncedA.board)
+        await boardA.flows[0].declineAll()
+        #expect(boardA.flows[0].status == .declined)
+
+        // Switching local storeID hides boardA immediately and forces a fresh board.
+        #expect(LioTripChangeBoardGate.activeBoard(boardA, boardScope: syncedA.scope, journey: storeA, storeID: storeID2, journeyActive: true) == nil)
+        let syncedStoreID2 = LioTripChangeBoardGate.sync(
+            existing: boardA,
+            existingScope: syncedA.scope,
+            journey: storeA,
+            storeID: storeID2,
+            language: .english
+        )
+        let boardStoreID2 = try #require(syncedStoreID2.board)
+        #expect(boardStoreID2 !== boardA)
+        #expect(boardStoreID2.flows.first?.status == nil)
+
+        // Switching journeyID on the same store instance hides the old board synchronously and discards it.
+        #expect(await storeA.refresh(owner: ownerA))
+        #expect(storeA.visibleSnapshot?.journey?.journeyID == "j-2")
+        #expect(LioTripChangeBoardGate.activeBoard(boardStoreID2, boardScope: syncedStoreID2.scope, journey: storeA, storeID: storeID2, journeyActive: true) == nil)
+        let syncedJ2 = LioTripChangeBoardGate.sync(
+            existing: boardStoreID2,
+            existingScope: syncedStoreID2.scope,
+            journey: storeA,
+            storeID: storeID2,
+            language: .english
+        )
+        let boardJ2 = try #require(syncedJ2.board)
+        #expect(boardJ2 !== boardStoreID2)
+        #expect(boardJ2.flows.first?.status == nil)
+
+        // Switching owner on the same LioJourneyStore instance drops the previous owner's snapshot and board.
+        let ownerBOffline = await storeA.refresh(owner: ownerB)
+        #expect(!ownerBOffline)
+        #expect(storeA.visibleSnapshot == nil)
+        #expect(LioTripChangeBoardGate.activeBoard(boardJ2, boardScope: syncedJ2.scope, journey: storeA, storeID: storeID2, journeyActive: true) == nil)
+        let syncedOwnerB = LioTripChangeBoardGate.sync(
+            existing: boardJ2,
+            existingScope: syncedJ2.scope,
+            journey: storeA,
+            storeID: storeID2,
+            language: .english
+        )
+        #expect(syncedOwnerB.board == nil)
+        #expect(syncedOwnerB.scope == nil)
+        #expect(await storeA.refresh(owner: ownerB))
+        let syncedOwnerBLoaded = LioTripChangeBoardGate.sync(
+            existing: syncedOwnerB.board,
+            existingScope: syncedOwnerB.scope,
+            journey: storeA,
+            storeID: storeID2,
+            language: .english
+        )
+        let boardOwnerB = try #require(syncedOwnerBLoaded.board)
+        #expect(boardOwnerB !== boardJ2)
+        #expect(boardOwnerB.flows.first?.status == nil)
+
+        // Switching LioJourneyStore instance (different ObjectIdentifier) with identical storeID & journeyID.
+        let otherServer = LioJourneyStoreTests.Server()
+        otherServer.script = [.json(try Self.journeyJSON(journeyID: "j-1", proposalRef: "p-1"))]
+        let storeB = makeJourneyStore(otherServer)
+        #expect(await storeB.refresh(owner: ownerB))
+        #expect(LioTripChangeBoardGate.activeBoard(boardA, boardScope: syncedA.scope, journey: storeB, storeID: storeID1, journeyActive: true) == nil)
+        let syncedB = LioTripChangeBoardGate.sync(
+            existing: boardA,
+            existingScope: syncedA.scope,
+            journey: storeB,
+            storeID: storeID1,
+            language: .english
+        )
+        let boardB = try #require(syncedB.board)
+        #expect(boardB !== boardA)
+        #expect(boardB.flows.first?.status == nil)
+
+        // Non-journey canvas hides even a matching board.
+        #expect(LioTripChangeBoardGate.activeBoard(boardB, boardScope: syncedB.scope, journey: storeB, storeID: storeID1, journeyActive: false) == nil)
+    }
+
+    @MainActor @Test func embeddedCanvasGateHidesWithdrawnSupersededUnavailableAndRefusedCoordinates() async throws {
+        // 1. Chat plan withdrawn via missingDetails: raw model.canvas keeps coords, gate publishes mapCanvas with coords/address stripped.
+        let initialChat = chatPlan(tripID: "trip-chat-1", version: 1, point: (39.9163, 116.3972), address: "景山前街4号")
+        let chatModel = LioTripCanvasModel(plan: initialChat, store: nil)
+        let healthy = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: chatModel, journey: nil, storeCurrent: nil))
+        #expect(LioTripsMapProjection(canvas: healthy, language: .english).hasCoordinates(for: .wholeTrip, language: .english))
+
+        chatModel.receive(initialChat, missingDetails: ["trip-chat-1"])
+        #expect(chatModel.sourceUnavailable)
+        #expect(chatModel.canvas.point("s1")?.coordinate != nil) // raw canvas untouched
+        let withdrawn = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: chatModel, journey: nil, storeCurrent: nil))
+        #expect(withdrawn.point("s1")?.coordinate == nil)
+        #expect(withdrawn.point("s1")?.address == nil)
+        #expect(!LioTripsMapProjection(canvas: withdrawn, language: .english).hasCoordinates(for: .wholeTrip, language: .english))
+
+        // 2. Chat plan withdrawn via plan == nil keeps coordinates hidden on mapCanvas.
+        let nilModel = LioTripCanvasModel(plan: initialChat, store: nil)
+        nilModel.receive(nil)
+        #expect(nilModel.sourceUnavailable)
+        let nilWithdrawn = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: nilModel, journey: nil, storeCurrent: nil))
+        #expect(nilWithdrawn.point("s1")?.coordinate == nil)
+        #expect(nilWithdrawn.point("s1")?.address == nil)
+
+        // 3. Conflicting/superseded local edit hides replaced stop coordinates on mapCanvas while keeping raw canvas.
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("w1-trips-fix-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let localStore = LioTripCanvasStore(directory: dir, isCurrent: { true })
+        let editedModel = LioTripCanvasModel(plan: initialChat, store: localStore)
+        editedModel.addWish("胡同")
+        let updatedChat = chatPlan(tripID: "trip-chat-1", version: 2, point: (31.2400, 121.4900), address: "另一条路")
+        editedModel.receive(updatedChat)
+        #expect(editedModel.canvas.point("s1")?.coordinate?.latitude == 39.9163) // raw canvas keeps old point
+        let conflictMap = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: editedModel, journey: nil, storeCurrent: nil))
+        #expect(conflictMap.point("s1")?.coordinate == nil)
+        #expect(conflictMap.point("s1")?.address == nil)
+        #expect(!LioTripsMapProjection(canvas: conflictMap, language: .english).hasCoordinates(for: .wholeTrip, language: .english))
+
+        // 4. Stale store clears host cache immediately.
+        #expect(LioTripsEmbeddedCanvasGate.mapCanvas(for: editedModel, journey: nil, storeCurrent: false) == nil)
+
+        // 5. Unavailable template plan publishes empty canvas (no stops or pins).
+        let template = multiCityPlan()
+        let templateModel = LioTripCanvasModel(plan: template, store: nil)
+        templateModel.receive(template, missingDetails: [template.tripID])
+        #expect(templateModel.sourceUnavailable)
+        let templateMap = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: templateModel, journey: nil, storeCurrent: nil))
+        #expect(templateMap.days.isEmpty)
+        #expect(!LioTripsMapProjection(canvas: templateMap, language: .english).hasCoordinates(for: .wholeTrip, language: .english))
+
+        // 6. Journey canvas clears host cache to nil on accessRefused.
+        let server = LioJourneyStoreTests.Server()
+        let owner = UUID()
+        let journeyStore = makeJourneyStore(server)
+        server.script = [
+            .json(try Self.journeyJSON(journeyID: "j-1", tripID: "trip-j-1", proposalRef: nil)),
+            .status(403, "{}"),
+        ]
+        #expect(await journeyStore.refresh(owner: owner))
+        let journeyModel = LioTripCanvasModel(journey: journeyStore)
+        #expect(LioTripsEmbeddedCanvasGate.mapCanvas(for: journeyModel, journey: journeyStore, storeCurrent: nil)?.days.isEmpty == false)
+        _ = await journeyStore.refresh(owner: owner)
+        #expect(journeyStore.accessRefused)
+        #expect(LioTripsEmbeddedCanvasGate.mapCanvas(for: journeyModel, journey: journeyStore, storeCurrent: nil) == nil)
+
+        // 7. activeCanvas never returns dangling cache when both trip IDs are nil or mismatched.
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: nil) == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: "other", journeyTripID: nil) == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: "other") == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: false, planTripID: healthy.tripID, journeyTripID: nil) == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: healthy.tripID, journeyTripID: nil) == healthy)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: healthy.tripID) == healthy)
+    }
 }

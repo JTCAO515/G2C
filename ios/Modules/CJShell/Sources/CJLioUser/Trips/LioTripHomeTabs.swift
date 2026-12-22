@@ -286,21 +286,22 @@ struct LioTripsFixedItemStatus: Identifiable, Equatable, Sendable {
 enum LioTripsFactsProjection {
     static func fixedItems(from snapshot: JourneyV1.Snapshot?) -> [LioTripsFixedItemStatus] {
         guard let data = snapshot?.facts?.fieldsJSON,
-              let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let items = root["fixed_items"] as? [[String: Any]] else {
+              case .object(let root)? = try? JourneyV1.Value.json(data),
+              case .array(let items)? = root["fixed_items"] else {
             return []
         }
-        return items.compactMap { item in
-            guard let id = item["item_id"] as? String, !id.isEmpty,
-                  let rawDescription = item["description"] as? String else {
+        return items.compactMap { entry in
+            guard case .object(let item) = entry,
+                  case .string(let id)? = item["item_id"], !id.isEmpty,
+                  case .string(let rawDescription)? = item["description"] else {
                 return nil
             }
             let description = rawDescription.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !description.isEmpty, LioTripDisplayText.permits(description),
-                  let kind = item["kind"] as? String,
-                  let statusObject = item["booking_status"] as? [String: Any],
-                  statusObject["state"] as? String == "known",
-                  let value = statusObject["value"] as? String else {
+                  case .string(let kind)? = item["kind"],
+                  case .object(let statusObject)? = item["booking_status"],
+                  case .string("known")? = statusObject["state"],
+                  case .string(let value)? = statusObject["value"] else {
                 return nil
             }
             let claim: LioTripsBookingClaim
@@ -312,6 +313,126 @@ enum LioTripsFactsProjection {
             }
             return LioTripsFixedItemStatus(id: id, description: description, kind: kind, bookingStatus: claim)
         }
+    }
+}
+
+/// Ownership and visibility scope for `LioTripHome`'s top-level `LioTripChangeBoard`.
+/// Any change in journey store instance, local trip-home store ID, journey ID,
+/// or access-refusal state invalidates the cached board and all of its flows.
+struct LioTripsBoardScope: Equatable, Sendable {
+    let journeyObjectID: ObjectIdentifier
+    let storeID: UUID?
+    let journeyID: String?
+    let accessRefused: Bool
+
+    @MainActor
+    static func current(journey: LioJourneyStore?, storeID: UUID?) -> LioTripsBoardScope? {
+        guard let journey else { return nil }
+        return LioTripsBoardScope(
+            journeyObjectID: ObjectIdentifier(journey),
+            storeID: storeID,
+            journeyID: journey.visibleSnapshot?.journey?.journeyID,
+            accessRefused: journey.accessRefused
+        )
+    }
+}
+
+/// Gate controlling lifecycle and synchronous visibility of `LioTripHome`'s top-level
+/// `LioTripChangeBoard`, keeping it within the same `visibleSnapshot != nil` /
+/// `!accessRefused` boundary as `LioTripCanvasScreen`.
+@MainActor
+enum LioTripChangeBoardGate {
+    struct SyncResult {
+        let board: LioTripChangeBoard?
+        let scope: LioTripsBoardScope?
+    }
+
+    static func allowsJourney(_ journey: LioJourneyStore?) -> Bool {
+        guard let journey else { return false }
+        return !journey.accessRefused && journey.visibleSnapshot != nil
+    }
+
+    /// Returns the board allowed to render synchronously on the current frame.
+    /// Rejects stale boards (before `.task` / `.onChange` runs), refused access, and empty snapshots.
+    static func activeBoard(
+        _ board: LioTripChangeBoard?,
+        boardScope: LioTripsBoardScope?,
+        journey: LioJourneyStore?,
+        storeID: UUID?,
+        journeyActive: Bool
+    ) -> LioTripChangeBoard? {
+        guard journeyActive,
+              allowsJourney(journey),
+              let expectedScope = LioTripsBoardScope.current(journey: journey, storeID: storeID),
+              boardScope == expectedScope else {
+            return nil
+        }
+        return LioTripChangeBoard.shown(board, onJourneyCanvas: journeyActive)
+    }
+
+    /// Synchronizes the cached board with the current ownership scope and visible proposals.
+    /// Discards the previous board (and all acted-on/pending flows) whenever the scope changes,
+    /// access is refused, or `visibleSnapshot` becomes `nil`.
+    static func sync(
+        existing: LioTripChangeBoard?,
+        existingScope: LioTripsBoardScope?,
+        journey: LioJourneyStore?,
+        storeID: UUID?,
+        language: LioLanguage
+    ) -> SyncResult {
+        guard let journey,
+              allowsJourney(journey),
+              let nextScope = LioTripsBoardScope.current(journey: journey, storeID: storeID) else {
+            return SyncResult(board: nil, scope: nil)
+        }
+        let board: LioTripChangeBoard?
+        if existingScope == nextScope, let existing {
+            board = existing
+        } else {
+            board = LioTripChangeBoard.make(journey: journey, language: language)
+        }
+        board?.use(language)
+        board?.receive(journey.visibleSnapshot?.proposals ?? [])
+        return SyncResult(board: board, scope: board == nil ? nil : nextScope)
+    }
+}
+
+/// Gate controlling which canvas state `LioTripCanvasScreen` may report to the host's Map tab
+/// and whether the host may reuse a cached embedded canvas.
+@MainActor
+enum LioTripsEmbeddedCanvasGate {
+    /// Always publishes `model.mapCanvas` (never raw `model.canvas`) so withdrawn/superseded
+    /// coordinates and addresses stay hidden. Returns `nil` when the model is absent, no longer
+    /// follows `journey`, or its local session/store is no longer current.
+    static func mapCanvas(
+        for model: LioTripCanvasModel?,
+        journey: LioJourneyStore?,
+        storeCurrent: Bool?
+    ) -> LioTripCanvas? {
+        guard let model else { return nil }
+        guard model.follows(journey),
+              model.isJourney || (model.sessionIsCurrent && storeCurrent != false) else {
+            return nil
+        }
+        return model.mapCanvas
+    }
+
+    /// Returns the cached canvas only when it matches the active plan or journey trip ID.
+    /// Never reuses a dangling cache when both trip IDs are `nil`.
+    static func activeCanvas(
+        _ cached: LioTripCanvas?,
+        canvasEnabled: Bool,
+        planTripID: String?,
+        journeyTripID: String?
+    ) -> LioTripCanvas? {
+        guard canvasEnabled, let canvas = cached else { return nil }
+        if let planTripID {
+            return canvas.tripID == planTripID ? canvas : nil
+        }
+        if let journeyTripID {
+            return canvas.tripID == journeyTripID ? canvas : nil
+        }
+        return nil
     }
 }
 
