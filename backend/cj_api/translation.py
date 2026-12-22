@@ -17,6 +17,14 @@ import wave
 from PIL import Image
 
 from cj_auth.interfaces import AdmissionReason, AdmissionStatus
+from cj_api.i18n_locales import (
+    DEFAULT_LOCALES,
+    MODES as I18N_MODES,
+    SUPPORTED_LOCALES,
+    SWITCH_7LANG,
+    SWITCH_ENABLED_LOCALES,
+    enabled_locales,
+)
 from cj_strict_json import reject_duplicates
 from cj_usage.translation_budget import IMAGE_MODEL, SPEECH_MODEL, TEXT_MODEL, TTS_MODEL
 
@@ -44,12 +52,67 @@ MAX_LAYOUT_DIMENSION = 4096
 MAX_SPEECH = 60
 SAMPLE_RATE = 16_000
 LANGUAGES = {'zh': 'Chinese', 'en': 'English'}
+ALL_LANGUAGES = {
+    'zh': 'Chinese',
+    'en': 'English',
+    'fr': 'French',
+    'ja': 'Japanese',
+    'ru': 'Russian',
+    'es': 'Spanish',
+    'ko': 'Korean',
+}
+# Cloud TTS (qwen3-tts-flash) remains restricted to live-verified locales until supplier smoke signs off.
+TTS_VERIFIED_LANGUAGES = frozenset({'zh', 'en'})
+TTS_VOICE_BY_LANGUAGE = {'zh': 'Cherry', 'en': 'Cherry'}
 DASHSCOPE = 'dashscope.aliyuncs.com'
 CHAT = '/compatible-mode/v1/chat/completions'
 MULTIMODAL = '/api/v1/services/aigc/multimodal-generation/generation'
 MAX_PROVIDER_RESPONSE = 256 * 1024
 SUPPLIER_ID = re.compile(r'[a-zA-Z0-9_-]{1,128}')
 _LOGGER = logging.getLogger(__name__)
+_AUDIT_LOGGER = logging.getLogger('cj_usage.audit')
+
+
+def _enabled_locales_from(environ):
+    master = environ.get(SWITCH_7LANG, 'off')
+    if type(master) is not str or master not in I18N_MODES:
+        _AUDIT_LOGGER.warning('I18N_7LANG_SWITCH_INVALID value_length=%d mode=off',
+                              len(master) if type(master) is str else 0)
+        return DEFAULT_LOCALES
+    if master != 'on':
+        return DEFAULT_LOCALES
+    raw = environ.get(SWITCH_ENABLED_LOCALES)
+    if raw is None:
+        return DEFAULT_LOCALES
+    if type(raw) is not str:
+        _AUDIT_LOGGER.warning('I18N_ENABLED_LOCALES_INVALID value_length=0 mode=default')
+        return DEFAULT_LOCALES
+    stripped = raw.strip()
+    if not stripped:
+        _AUDIT_LOGGER.warning('I18N_ENABLED_LOCALES_INVALID value_length=%d mode=default', len(raw))
+        return DEFAULT_LOCALES
+    tokens = [part.strip() for part in stripped.split(',')]
+    if any(not token or token not in SUPPORTED_LOCALES for token in tokens):
+        _AUDIT_LOGGER.warning('I18N_ENABLED_LOCALES_INVALID value_length=%d count=%d mode=default',
+                              len(raw), len(tokens))
+        return DEFAULT_LOCALES
+    selected = set(tokens) | set(DEFAULT_LOCALES)
+    return tuple(locale for locale in SUPPORTED_LOCALES if locale in selected)
+
+
+def accepted_languages(*, environ=None):
+    """Return active translation language mapping gated by CJ_I18N_7LANG / CJ_I18N_ENABLED_LOCALES."""
+    active = enabled_locales() if environ is None else _enabled_locales_from(environ)
+    return {code: ALL_LANGUAGES[code] for code in active if code in ALL_LANGUAGES}
+
+
+def accepted_tts_languages(*, environ=None):
+    """Return active cloud TTS.1 language mapping (enabled AND voice-verified)."""
+    return {
+        code: name
+        for code, name in accepted_languages(environ=environ).items()
+        if code in TTS_VERIFIED_LANGUAGES and code in TTS_VOICE_BY_LANGUAGE
+    }
 
 
 class TranslationError(Exception):
@@ -168,15 +231,17 @@ class TranslationInput:
     image_size: tuple[int, int] | None = None
 
     @classmethod
-    def read(cls, raw, *, layout=False):
+    def read(cls, raw, *, layout=False, environ=None):
         try:
             value = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate translation field'))
             version = IMAGE_LAYOUT_VERSION if layout else VERSION
             if type(value) is not dict or value.get('version') != version:
                 raise invalid()
             kind, source, target = (value[key] for key in ('kind', 'source_lang', 'target_lang'))
+            allowed = accepted_languages(environ=environ)
             if (kind not in ('text', 'speech', 'image') or (layout and kind != 'image')
-                    or source not in LANGUAGES or target not in LANGUAGES or source == target):
+                    or type(source) is not str or type(target) is not str
+                    or source not in allowed or target not in allowed or source == target):
                 raise invalid()
             content = 'text' if kind == 'text' else 'media'
             if set(value) != {'version', 'request_id', 'kind', 'source_lang', 'target_lang', content}:
@@ -232,11 +297,13 @@ class TtsInput:
     text: str
 
     @classmethod
-    def read(cls, raw):
+    def read(cls, raw, *, environ=None):
         try:
             body = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate TTS field'))
+            allowed = accepted_tts_languages(environ=environ)
             if (type(body) is not dict or set(body) != {'version', 'request_id', 'language', 'text'}
-                    or body['version'] != TTS_VERSION or body['language'] not in LANGUAGES):
+                    or body['version'] != TTS_VERSION
+                    or type(body['language']) is not str or body['language'] not in allowed):
                 raise invalid()
             reference, text = body['request_id'], body['text']
             if (type(reference) is not str or len(reference) != 36 or type(text) is not str
@@ -311,13 +378,20 @@ class DashScopeTranslation:
                 'parameters': {'ocr_options': {'task': 'text_recognition'}, 'max_tokens': 4096},
             }, deadline, authorize)
         else:
-            options = ({'asr_options': {'language': source}}
-                       if model == SPEECH_MODEL else {
-                           'translation_options': {'source_lang': LANGUAGES[source],
-                                                   'target_lang': LANGUAGES[target]},
-                           'max_tokens': 2048})
-            content = ([{'type': 'input_audio', 'input_audio': {'data': item, 'format': 'wav'}}]
-                       if model == SPEECH_MODEL else item)
+            if model == SPEECH_MODEL:
+                if source not in ALL_LANGUAGES:
+                    raise invalid()
+                options = {'asr_options': {'language': source}}
+                content = [{'type': 'input_audio', 'input_audio': {'data': item, 'format': 'wav'}}]
+            else:
+                if source not in ALL_LANGUAGES or target not in ALL_LANGUAGES or source == target:
+                    raise invalid()
+                options = {
+                    'translation_options': {'source_lang': ALL_LANGUAGES[source],
+                                            'target_lang': ALL_LANGUAGES[target]},
+                    'max_tokens': 2048,
+                }
+                content = item
             response = self._post(CHAT, dict(model=model, stream=False,
                 messages=[dict(role='user', content=content)], **options), deadline, authorize)
         try:
@@ -376,9 +450,12 @@ class DashScopeTranslation:
             raise supplier_unavailable()
 
     def synthesize(self, request, deadline, authorize):
+        voice = TTS_VOICE_BY_LANGUAGE.get(request.language)
+        if request.language not in TTS_VERIFIED_LANGUAGES or not voice:
+            raise invalid()
         result = self._post(MULTIMODAL, {
             'model': TTS_MODEL, 'input': {
-                'text': request.text, 'voice': 'Cherry', 'language_type': LANGUAGES[request.language],
+                'text': request.text, 'voice': voice, 'language_type': ALL_LANGUAGES[request.language],
             },
         }, deadline, authorize, empty_success_code=True)
         try:
@@ -535,6 +612,8 @@ class TranslationRelay:
         return dict(version=VERSION, kind=request.kind, items=pairs)
 
     def synthesize(self, token, request, owner):
+        if request.language not in TTS_VERIFIED_LANGUAGES or request.language not in TTS_VOICE_BY_LANGUAGE:
+            raise invalid()
         operation = self.budget.operation(owner, request.request_id, 'tts', 1)
         deadline = time.monotonic() + 45
         self.budget.begin(operation, 0, TTS_MODEL)
