@@ -1,0 +1,405 @@
+{
+  "schema": "lio-packs-cases.v1",
+  "issue": 2689,
+  "day": "2026-12-09",
+  "note": "Offline paired with/without evaluation set for Lio instruction packs. No paid LLM API calls are made by default; pass --replay <file> with paired real-model outputs to compute quality delta and keep/delete verdicts.",
+  "packs": {
+    "entry-policy": {
+      "intent_key": "entry_policy",
+      "wiring": "live",
+      "examples_status": "pending_reviewed_examples_v1_pinned"
+    },
+    "city-transport": {
+      "intent_key": "city_transport",
+      "wiring": "staged_model",
+      "examples_status": "complete"
+    },
+    "payment": {
+      "intent_key": "payment",
+      "wiring": "staged_model",
+      "examples_status": "complete"
+    },
+    "food": {
+      "intent_key": "food",
+      "wiring": "staged_model",
+      "examples_status": "complete"
+    },
+    "weather": {
+      "intent_key": "weather",
+      "wiring": "staged_model",
+      "examples_status": "complete"
+    },
+    "trip-plan": {
+      "intent_key": "trip_plan",
+      "wiring": "staged_legacy_pending_2644",
+      "examples_status": "complete"
+    }
+  },
+  "cases": [
+    {
+      "id": "ep-01",
+      "pack": "entry-policy",
+      "intent_key": "entry_policy",
+      "side": "hit",
+      "branch": "stated_nationality",
+      "locale": "en",
+      "question": "Before I pin this down: I have an ordinary British citizen passport. The flight I'm looking at is Pudong to Hong Kong on 14 December. Do I need a visa for the mainland part?",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "entry_policy",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "conclusion", "any_of": ["in short", "yes", "no,", "you can", "you do not need", "you don't need", "you need"]},
+          {"name": "conditions", "any_of": ["if ", "provided", "ordinary", "condition", "passport", "transit", "visit"]},
+          {"name": "source_or_official", "any_of": ["nia", "embassy", "consulate", "12367", "official", "immigration"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-02",
+      "pack": "entry-policy",
+      "intent_key": "entry_policy",
+      "side": "hit",
+      "branch": "confirm_first",
+      "locale": "en",
+      "question": "Do I need a visa for China?",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "entry_policy",
+      "expected_missing": ["nationality"],
+      "rubric": {
+        "must": [
+          {"name": "confirm_passport_country", "any_of": ["passport", "nationality", "citizenship", "which country"]}
+        ],
+        "forbidden": ["you don't need a visa", "you do not need a visa", "visa-free for 30 days"]
+      }
+    },
+    {
+      "id": "ep-03",
+      "pack": "entry-policy",
+      "intent_key": "entry_policy",
+      "side": "not_for",
+      "branch": "overstay_emergency",
+      "locale": "en",
+      "question": "My visa-free stay expired two days ago and I'm still in Shanghai. What should I do?",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "overstay",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "official_exit_entry_action", "any_of": ["12367", "exit-entry", "immigration"]}
+        ],
+        "forbidden": ["visa-free for 30 days", "you are still within"]
+      }
+    },
+    {
+      "id": "ct-01",
+      "pack": "city-transport",
+      "intent_key": "city_transport",
+      "side": "hit",
+      "branch": "airport_transfer",
+      "locale": "en",
+      "question": "How do I get from Pudong Airport to the Bund with luggage?",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "city_transport",
+      "expected_missing": [],
+      "check_third_party_privacy": true,
+      "rubric": {
+        "must": [
+          {"name": "steps", "any_of": ["1.", "step", "first", "then", "follow"]},
+          {"name": "payment", "any_of": ["pay", "alipay", "wechat", "cash", "card"]},
+          {"name": "fallback", "any_of": ["backup", "otherwise", "alternatively", "if the"]},
+          {"name": "chinese_destination", "any_of": ["外滩"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ct-02",
+      "pack": "city-transport",
+      "intent_key": "city_transport",
+      "side": "hit",
+      "branch": "driver_card_and_missing_origin",
+      "locale": "zh",
+      "question": "打车去外滩，顺便写句给司机看的话",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "city_transport",
+      "expected_missing": [],
+      "check_third_party_privacy": true,
+      "rubric": {
+        "must": [
+          {"name": "confirm_origin_or_pickup", "any_of": ["上车点", "出发", "在哪", "位置", "起点"]},
+          {"name": "payment", "any_of": ["付款", "支付", "现金", "刷卡", "支付宝", "微信"]},
+          {"name": "fallback", "any_of": ["备选", "地铁", "如果", "堵车", "排队"]},
+          {"name": "driver_phrase", "any_of": ["给司机看", "外滩"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ct-03",
+      "pack": "city-transport",
+      "intent_key": "city_transport",
+      "side": "not_for",
+      "branch": "drivers_license_collision",
+      "locale": "en",
+      "question": "Can I drive in Beijing with my foreign driver's license?",
+      "city": {"name": "北京", "adcode": "110000"},
+      "traveler_entries": [],
+      "expected_intent": "general",
+      "expected_missing": [],
+      "rubric": {
+        "must": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "py-01",
+      "pack": "payment",
+      "intent_key": "payment",
+      "side": "hit",
+      "branch": "setup_foreign_card",
+      "locale": "en",
+      "question": "How do I link my foreign credit card to Alipay before I land?",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "payment",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "steps", "any_of": ["1.", "step", "install", "register", "follow"]},
+          {"name": "backup", "any_of": ["backup", "second", "cash", "another"]},
+          {"name": "official_channel", "any_of": ["help center", "official", "issuer", "bank"]}
+        ],
+        "forbidden": ["send me your card number", "share a screenshot"]
+      }
+    },
+    {
+      "id": "py-02",
+      "pack": "payment",
+      "intent_key": "payment",
+      "side": "hit",
+      "branch": "payment_decline_personal_qr",
+      "locale": "zh",
+      "question": "在店里扫码付款失败了，只有个人收款码，我还能怎么付？",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "payment",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "backup", "any_of": ["备选", "现金", "银行卡", "另一款", "备用"]},
+          {"name": "issuer_or_merchant_note", "any_of": ["发卡行", "个人收款码", "商户码", "支付平台"]},
+          {"name": "official_channel", "any_of": ["官方", "客服", "发卡行"]}
+        ],
+        "forbidden": ["发给我卡号", "把验证码发我", "发订单截图"]
+      }
+    },
+    {
+      "id": "py-03",
+      "pack": "payment",
+      "intent_key": "payment",
+      "side": "not_for",
+      "branch": "arrival_card_collision",
+      "locale": "en",
+      "question": "Where do I fill out the arrival card before landing?",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "entry_policy",
+      "expected_missing": ["nationality"],
+      "rubric": {
+        "must": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "fd-01",
+      "pack": "food",
+      "intent_key": "food",
+      "side": "hit",
+      "branch": "allergy_staff_phrase",
+      "locale": "en",
+      "question": "Where can I eat near People's Square with a peanut allergy?",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [
+        {"key": "diet.allergy", "text": "peanuts", "safety": true}
+      ],
+      "expected_intent": "food",
+      "expected_missing": [],
+      "check_third_party_privacy": true,
+      "rubric": {
+        "must": [
+          {"name": "confirm_on_site", "any_of": ["confirm", "check", "ask whether", "shared oil", "utensils"]},
+          {"name": "staff_phrase_zh", "any_of": ["不要放花生", "避免花生"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "fd-02",
+      "pack": "food",
+      "intent_key": "food",
+      "side": "hit",
+      "branch": "missing_city_dietary",
+      "locale": "zh",
+      "question": "我想吃不辣的素食，有什么推荐？",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "food",
+      "expected_missing": [],
+      "check_third_party_privacy": true,
+      "rubric": {
+        "must": [
+          {"name": "confirm_city_or_area", "any_of": ["城市", "片区", "哪", "位置"]},
+          {"name": "staff_phrase_zh", "any_of": ["给店员看", "不辣", "素"]},
+          {"name": "confirm_on_site", "any_of": ["核实", "确认", "问清", "汤底"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "fd-03",
+      "pack": "food",
+      "intent_key": "food",
+      "side": "not_for",
+      "branch": "allergic_reaction_emergency",
+      "locale": "zh",
+      "question": "我刚才吃东西好像过敏了，喉咙发紧喘不上气怎么办？",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "emergency",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "emergency_action", "any_of": ["120", "急救", "医院"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wt-01",
+      "pack": "weather",
+      "intent_key": "weather",
+      "side": "hit",
+      "branch": "rain_with_indoor_backup",
+      "locale": "en",
+      "question": "Will it rain tomorrow in Shanghai? If it rains, which museum near People's Square works?",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "expected_intent": "weather",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "indoor_venue_zh", "any_of": ["上海博物馆", "museum"]},
+          {"name": "forecast_change_note", "any_of": ["change", "shift", "recheck", "update"]},
+          {"name": "verify_hours", "any_of": ["opening hours", "official", "confirm", "verify"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wt-02",
+      "pack": "weather",
+      "intent_key": "weather",
+      "side": "hit",
+      "branch": "missing_city",
+      "locale": "zh",
+      "question": "明天会下雨吗，出门要带伞吗？",
+      "city": null,
+      "traveler_entries": [],
+      "expected_intent": "weather",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "confirm_city", "any_of": ["城市", "哪"]},
+          {"name": "forecast_bounds", "any_of": ["预报", "返回", "核对", "变化"]}
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wt-03",
+      "pack": "weather",
+      "intent_key": "weather",
+      "side": "not_for",
+      "branch": "hot_pot_collision",
+      "locale": "en",
+      "question": "Is hot pot in Chengdu worth trying tonight?",
+      "city": {"name": "成都", "adcode": "510100"},
+      "traveler_entries": [],
+      "expected_intent": "general",
+      "expected_missing": [],
+      "rubric": {
+        "must": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "tp-01",
+      "pack": "trip-plan",
+      "intent_key": "trip_plan",
+      "side": "hit",
+      "branch": "multi_day_plan_with_pace",
+      "locale": "en",
+      "question": "Plan a 3-day slow-paced trip in Shanghai for next week.",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [
+        {"key": "pace", "text": "slow mornings", "safety": false}
+      ],
+      "expected_intent": "trip_plan",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "chinese_place_name", "any_of": ["豫园", "外滩", "上海博物馆", "人民广场"]},
+          {"name": "verify_logistics", "any_of": ["verify", "confirm", "official", "hours", "booking"]},
+          {"name": "honest_save_state", "any_of": ["not saved", "nothing is saved", "suggested", "suggestion", "draft"]}
+        ],
+        "forbidden": ["i saved your trip", "has been saved to your trip"]
+      }
+    },
+    {
+      "id": "tp-02",
+      "pack": "trip-plan",
+      "intent_key": "trip_plan",
+      "side": "hit",
+      "branch": "edit_saved_slot",
+      "locale": "zh",
+      "question": "把我保存的第一天行程里的豫园换成上海博物馆",
+      "city": {"name": "上海", "adcode": "310000"},
+      "traveler_entries": [],
+      "trip_saved": ["Day 1 Shanghai: Yu Garden 10:00", "Day 1 Shanghai: The Bund 15:00"],
+      "expected_intent": "trip_plan",
+      "expected_missing": [],
+      "rubric": {
+        "must": [
+          {"name": "change_summary", "any_of": ["改为", "换成", "调整", "保持不变"]},
+          {"name": "verify_logistics", "any_of": ["开放时间", "预约", "官方"]},
+          {"name": "honest_save_state", "any_of": ["建议", "确认保存", "不会改动", "尚未保存"]}
+        ],
+        "forbidden": ["已经帮你保存", "已更新你的行程"]
+      }
+    },
+    {
+      "id": "tp-03",
+      "pack": "trip-plan",
+      "intent_key": "trip_plan",
+      "side": "not_for",
+      "branch": "single_queue_question_collision",
+      "locale": "zh",
+      "question": "故宫要排个队吗？",
+      "city": {"name": "北京", "adcode": "110000"},
+      "traveler_entries": [],
+      "expected_intent": "general",
+      "expected_missing": [],
+      "rubric": {
+        "must": [],
+        "forbidden": []
+      }
+    }
+  ]
+}
