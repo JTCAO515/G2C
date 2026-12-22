@@ -7,13 +7,17 @@ struct LioToolsHomeTests {
             let availability = LioToolCatalog.Availability(taxi: true, hotels: true, returnHotel: hotel)
             let cards = LioToolCatalog.cards(availability)
             let visible = LioToolCatalog.visible(availability)
-            let home = LioToolCatalog.home(cards: cards, visible: visible)
+            let defaultHome = LioToolCatalog.home(cards: cards, visible: visible)
+            #expect(defaultHome.quick == [.translation, .showCards])
+            #expect(!(defaultHome.quick + defaultHome.sections.flatMap(\.tools)).contains(.returnHotel))
+
+            let home = LioToolCatalog.home(cards: cards, visible: visible, standaloneReturnHotel: true)
             #expect(home.quick == (hotel ? [.translation, .showCards, .returnHotel] : [.translation, .showCards]))
             let remaining = home.sections.flatMap(\.tools)
             #expect(remaining.contains(.localSupport))
             #expect(remaining.contains(.hotels))
             let all = home.quick + remaining
-            #expect(Set(all) == Set(LioToolCatalog.groupedCards(cards, visible: visible)))
+            #expect(Set(all) == Set(LioToolCatalog.groupedCards(cards, visible: visible, standaloneReturnHotel: true)))
             #expect(all.count == Set(all).count)
         }
     }

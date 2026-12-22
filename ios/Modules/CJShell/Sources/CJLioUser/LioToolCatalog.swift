@@ -53,8 +53,9 @@ enum LioToolCatalog {
         .taxi: .transit, .metro: .transit, .transport: .transit, .returnHotel: .transit, .roadbook: .transit,
         .reminders: .transit,
         .hotels: .eatStay, .arrival: .eatStay, .eatPlay: .eatStay, .nearby: .eatStay, .menuOrder: .eatStay,
-        .attractionBooking: .eatStay,
+        .attractionBooking: .eatStay, .picks: .eatStay,
         .translation: .talkPay, .faceToFace: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
+        .scan: .talkPay,
         .convenience: .help, .localSupport: .help
     ]
 
@@ -64,7 +65,8 @@ enum LioToolCatalog {
         .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行", .reminders: "行",
         .hotels: "住", .arrival: "住",
         .eatPlay: "食", .nearby: "食", .menuOrder: "食", .attractionBooking: "食",
-        .translation: "话", .faceToFace: "话", .showCards: "话",
+        .picks: "游",
+        .translation: "话", .faceToFace: "话", .showCards: "话", .scan: "话",
         .money: "钱", .payment: "钱", .currency: "钱",
         .convenience: "急", .localSupport: "急"
     ]
@@ -72,17 +74,28 @@ enum LioToolCatalog {
     /// The tools that have no card of their own on the plain grid but get one in the grouped layout: Local Support
     /// (#2311), so "Help" holds more than one card and it stays reachable from SOS as before; and Back to Hotel
     /// (#2348, JT 2026-12-03), which closes "Getting around" instead of being found only through suggestions.
+    /// In Wave 1 (`PR-W1-1`), `.returnHotel` is gated by `LioReturnHotelTools.standaloneEntryShown` (`false` by default).
     static let groupedOnlyCards: [LioTool] = [.returnHotel, .localSupport]
 
+    static func groupedOnlyCards(standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> [LioTool] {
+        standaloneReturnHotel ? groupedOnlyCards : groupedOnlyCards.filter { $0 != .returnHotel }
+    }
+
     /// The cards of the grouped layout: the grid's cards, then each `groupedOnlyCards` tool this build can open.
-    static func groupedCards(_ cards: [LioTool], visible: [LioTool]) -> [LioTool] {
-        cards + groupedOnlyCards.filter { visible.contains($0) && !cards.contains($0) }
+    static func groupedCards(_ cards: [LioTool], visible: [LioTool],
+                             standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> [LioTool] {
+        cards + groupedOnlyCards(standaloneReturnHotel: standaloneReturnHotel)
+            .filter { visible.contains($0) && !cards.contains($0) }
     }
 
     /// Move cards, rather than duplicating them under their original headings.
-    static func home(cards: [LioTool], visible: [LioTool]) -> (quick: [LioTool], sections: [GroupedTools]) {
-        let shown = groupedCards(cards, visible: visible)
-        let quick = [LioTool.translation, .showCards, .returnHotel].filter(shown.contains)
+    static func home(cards: [LioTool], visible: [LioTool],
+                     standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> (quick: [LioTool], sections: [GroupedTools]) {
+        let shown = groupedCards(cards, visible: visible, standaloneReturnHotel: standaloneReturnHotel)
+        let quickCandidates: [LioTool] = standaloneReturnHotel
+            ? [.translation, .showCards, .returnHotel]
+            : [.translation, .showCards]
+        let quick = quickCandidates.filter(shown.contains)
         return (quick, grouped(shown.filter { !quick.contains($0) }))
     }
 

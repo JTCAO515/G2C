@@ -51,8 +51,8 @@ extension LioTripHomeArrival {
     static func fromBuild(messageDirectory: URL?, isCurrent: @escaping @MainActor () -> Bool,
                           arrival: LioTripHomeArrival?, reminderScope: LioAttractionReminderScope) -> Self {
         let info = { (key: String) in Bundle.main.object(forInfoDictionaryKey: key) }
-        // Back to Hotel's own switch (#1632): `G2CShowCardEnabled`, or its Debug preview argument.
-        let showCards = LioReturnHotelTools.shownInTools
+        // Stay-hotel storage access (#1632, decoupled from standalone entry visibility in PR-W1-1).
+        let showCards = LioReturnHotelTools.storageAccessEnabled
         let roadbooks = LioRoadbookFeature.enabled(infoValue: info("G2CRoadbookEnabled"))
         let hotelStore = showCards ? messageDirectory.map {
             LioReturnHotelStore(directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: $0), isCurrent: isCurrent)

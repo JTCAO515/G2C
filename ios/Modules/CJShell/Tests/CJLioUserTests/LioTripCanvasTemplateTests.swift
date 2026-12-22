@@ -303,6 +303,18 @@ import Testing
         #expect(!LioRoadbookFeature.shownInTools(roadbookInfo: nil, canvasInfo: "YES"))
     }
 
+    @Test func roadbookQuickAccessIgnoresTripCanvasFlagAndKeepsRoadbookName() {
+        #expect(LioRoadbookFeature.shownInQuickAccess(roadbookInfo: "YES"))
+        for value: Any? in [nil, "", "NO", "yes", "$(G2CRoadbookEnabled)", true] {
+            #expect(!LioRoadbookFeature.shownInQuickAccess(roadbookInfo: value), "\(String(describing: value))")
+        }
+        // `shownInTools` keeps its legacy suppression while `shownInQuickAccess` is decoupled from the canvas switch.
+        #expect(!LioRoadbookFeature.shownInTools(roadbookInfo: "YES", canvasInfo: "YES"))
+        #expect(LioRoadbookFeature.shownInQuickAccess(roadbookInfo: "YES"))
+        #expect(LioTool.roadbook.name(.english) == "Roadbook")
+        #expect(LioTool.roadbook.name(.chinese) == "路书")
+    }
+
     @Test func savingARouteAsATripStillWritesOnlyTheSavedPlan() throws {
         // The old path (and the canvas path's first step): "Use as my trip" saves the plan and touches no canvas file.
         let directory = folder()

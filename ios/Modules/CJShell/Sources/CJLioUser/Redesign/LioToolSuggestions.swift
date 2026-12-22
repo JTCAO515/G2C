@@ -20,7 +20,8 @@ enum LioToolSuggestions {
 
     static let currencySymbol = "arrow.left.arrow.right"
 
-    static func pick(stage: LioTripStage, hour: Int, available: Set<LioTool>) -> [LioTool] {
+    static func pick(stage: LioTripStage, hour: Int, available: Set<LioTool>,
+                     standaloneReturnHotel: Bool = LioReturnHotelTools.standaloneEntryShown) -> [LioTool] {
         let candidates: [LioTool]
         switch stage {
         case .beforeTrip:
@@ -34,7 +35,9 @@ enum LioToolSuggestions {
         case .inChina where (14...16).contains(hour):
             candidates = [.translation, .metro, .nearby, .currency]
         case .inChina:
-            candidates = [.returnHotel, .taxi, .showCards, .translation]
+            candidates = standaloneReturnHotel
+                ? [.returnHotel, .taxi, .showCards, .translation]
+                : [.showCards, .taxi, .translation]
         case .departure:
             candidates = []
         }

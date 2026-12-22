@@ -24,7 +24,15 @@ struct LioToolGroupsTests {
             taxi: true, currency: true, hotels: true, nearby: true, roadbook: true, transport: true, arrival: true,
             attractionBooking: true, menuOrder: true, returnHotel: true, convenience: true)
         let cards = LioToolCatalog.cards(availability)
-        let shown = LioToolCatalog.groupedCards(cards, visible: LioToolCatalog.visible(availability))
+        let visible = LioToolCatalog.visible(availability)
+        // Wave 1 (PR-W1-1): default hides standalone Back to Hotel while keeping the route available.
+        let defaultShown = LioToolCatalog.groupedCards(cards, visible: visible)
+        #expect(defaultShown.count == 10)
+        #expect(!defaultShown.contains(.returnHotel))
+        #expect(LioToolCatalog.grouped(defaultShown).map(\.tools) == [[.taxi, .metro, .transport], [.hotels, .eatPlay],
+                                                                      [.showCards, .translation, .money], [.convenience, .localSupport]])
+
+        let shown = LioToolCatalog.groupedCards(cards, visible: visible, standaloneReturnHotel: true)
         let sections = LioToolCatalog.grouped(shown)
         #expect(cards.count == 9, "the plain grid keeps its nine cards")
         #expect(shown.count == 11)
@@ -45,13 +53,15 @@ struct LioToolGroupsTests {
         #expect(LioToolCatalog.badgeKeyByTool[.hotels] == "住")
     }
 
-    /// #2348 (JT 2026-12-03): Back to Hotel has a card in the grouped layout only, and only when the build opens it.
+    /// #2348 (JT 2026-12-03): Back to Hotel has a grouped card only when both standalone entry and build gate are on.
     @Test func backToHotelHasAGroupedCardOnlyWhenTheBuildHasIt() {
         for on in [true, false] {
             let availability = LioToolCatalog.Availability(taxi: true, returnHotel: on)
             let cards = LioToolCatalog.cards(availability)
             #expect(!cards.contains(.returnHotel), "the plain grid is unchanged")
-            let shown = LioToolCatalog.groupedCards(cards, visible: LioToolCatalog.visible(availability))
+            let visible = LioToolCatalog.visible(availability)
+            #expect(!LioToolCatalog.groupedCards(cards, visible: visible).contains(.returnHotel))
+            let shown = LioToolCatalog.groupedCards(cards, visible: visible, standaloneReturnHotel: true)
             #expect(shown.contains(.returnHotel) == on)
             #expect(shown.filter { $0 == .returnHotel }.count <= 1)
         }

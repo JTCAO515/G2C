@@ -13,8 +13,8 @@ struct LioToolSuggestionsTests {
         (.inChina, 16, [.translation, .metro, .nearby, .currency]),
         (.inChina, 17, [.menuOrder, .showCards, .translation, .nearby]),
         (.inChina, 19, [.menuOrder, .showCards, .translation, .nearby]),
-        (.inChina, 20, [.returnHotel, .taxi, .showCards, .translation]),
-        (.inChina, 5, [.returnHotel, .taxi, .showCards, .translation]),
+        (.inChina, 20, [.showCards, .taxi, .translation]),
+        (.inChina, 5, [.showCards, .taxi, .translation]),
         (.departure, 12, [])
     ])
     func ruleTable(stage: LioTripStage, hour: Int, expected: [LioTool]) {
@@ -45,5 +45,12 @@ struct LioToolSuggestionsTests {
         #expect(LioToolSuggestions.route(for: .showCards, stage: .inChina, hour: 17)?[LioShowCardSection.routeKey]
                 == LioToolSuggestions.restaurantSection)
         #expect(LioToolSuggestions.route(for: .showCards, stage: .inChina, hour: 20)?.parameters.isEmpty == true)
+    }
+
+    @Test func eveningSuggestionsRestoreReturnHotelOnlyWhenStandaloneEntryIsEnabled() {
+        let all = Set(LioTool.allCases)
+        #expect(LioToolSuggestions.pick(stage: .inChina, hour: 20, available: all) == [.showCards, .taxi, .translation])
+        #expect(LioToolSuggestions.pick(stage: .inChina, hour: 20, available: all, standaloneReturnHotel: true)
+                == [.returnHotel, .taxi, .showCards, .translation])
     }
 }

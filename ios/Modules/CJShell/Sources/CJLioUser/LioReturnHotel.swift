@@ -201,6 +201,25 @@ enum LioShowCardFeature {
 
 /// What the Tools tab needs for Back to Hotel (#1574), so its entry stays a few lines.
 @MainActor enum LioReturnHotelTools {
+    /// Whether Toolkit displays a standalone Back to Hotel card, quick tile, or evening suggestion (`PR-W1-1`).
+    /// Orthogonal to `storageAccessEnabled`: hiding the standalone entry keeps hotel/details store access and
+    /// the `.routeOnly` `go2china://tool/return-hotel` route working.
+    nonisolated static let standaloneEntryShown = false
+
+    /// Whether this build may read and write the on-device stay hotel and show-card details stores.
+    /// Driven solely by `G2CShowCardEnabled` (or the iOS Debug preview argument).
+    static var storageAccessEnabled: Bool {
+        #if DEBUG && os(iOS)
+        if LioReturnHotelPreview.requested { return true }
+        #endif
+        return LioShowCardFeature.enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: "G2CShowCardEnabled"))
+    }
+
+    /// Pure gate helper for tests evaluating `storageAccessEnabled` from Info.plist and preview inputs.
+    nonisolated static func storageAccessEnabled(infoValue: Any?, previewRequested: Bool = false) -> Bool {
+        previewRequested || LioShowCardFeature.enabled(infoValue: infoValue)
+    }
+
     /// The account's message folder is the parent of its roadbook folder (`LioAccountFolders.roadbooks`).
     /// Sign-out keeps this folder (its local-data step clears only the medical card and the help draft); the device cleanup for
     /// account deletion and for an invalid session erases it (`LioReturnHotelCleanup`, `LioShowCardDetailsCleanup`;

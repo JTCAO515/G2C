@@ -38,6 +38,9 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let eatPlay = LioTool("eat-play")
     static let convenience = LioTool("convenience")
     static let money = LioTool("money")
+    // Wave 1 (PR-W1-1): registered as `.routeOnly` with bridge views until PR-W1-3 / PR-W1-5 ship dedicated screens.
+    static let scan = LioTool("scan")
+    static let picks = LioTool("picks")
 
     private var entry: LioToolEntry? { LioToolRegistry.entry(for: self) }
 
@@ -46,7 +49,6 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     func name(_ language: LioLanguage) -> String {
         switch self {
         case .arrival: return LioNaming.arrivalDay.text(language)
-        case .roadbook: return LioNaming.popularRoutes.text(language)
         default: return entry.map { language.text($0.name.en, $0.name.zh) } ?? rawValue
         }
     }
@@ -205,14 +207,7 @@ enum LioToolRegistry {
         LioToolEntry(.translation, symbol: "bubble.left.and.text.bubble.right",
                      name: ("Translation", "翻译"), summary: ("Type, speak or snap a photo", "打字、说话或拍照翻译")) { context, _ in
             #if os(iOS)
-            if context.aiProcessingAllowed {
-                LioTextTranslationView(language: context.language, history: context.translationHistory,
-                                       enabled: context.enabled, isCurrent: {
-                    UIApplication.shared.applicationState != .background && context.sessionIsCurrent()
-                }, relay: context.translationRelay)
-            } else {
-                LioAIOffNotice(language: context.language)
-            }
+            context.translationPage()
             #endif
         },
         // #1796: two people, one phone, each hearing the other in their own language.
@@ -273,21 +268,7 @@ enum LioToolRegistry {
                      name: ("Stay", "住"), summary: ("Find hotels by city and dates", "按城市和日期找酒店"),
                      gate: .availability { $0.hotels }, parameters: ["city"]) { context, route in
             #if os(iOS)
-            if LioPlaceToolsFeature.enabledInBuild {
-                // #2004: only the hotels we have collected; the old search stays behind the switch being off.
-                LioStayView(language: context.language)
-            } else if let finder = context.hotelSearch {
-                let (profile, today) = context.travelProfile()
-                let search = profile.hotelSearch(routeCity: route["city"], today: today)
-                LioHotelOffersView(language: context.language, finder: finder, city: search.city,
-                                   checkIn: search.checkIn, nights: search.nights)
-                    // "Set as my hotel" saves to Back to Hotel only while that tool is shown.
-                    .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
-                        shown: LioReturnHotelTools.shownInTools, roadbookDirectory: context.roadbookDirectory,
-                        isCurrent: context.sessionIsCurrent))
-            } else {
-                context.hotelLinks
-            }
+            context.hotelPage(route: route)
             #endif
         },
         // #1980: eat, drink and play in one card: nearby places, sight bookings and the menu helper.
@@ -326,13 +307,7 @@ enum LioToolRegistry {
                      name: ("Nearby", "附近"), summary: ("Food, sights and shops around you", "身边的美食和景点"),
                      gate: .availability { $0.nearby }, placement: .routeOnly) { context, _ in
             #if os(iOS)
-            if let nearbyService = context.nearbyService, LioPlaceToolsFeature.enabledInBuild {
-                // #2005: nearby places that are also in our place library; booking and menus open from there.
-                LioExploreView(language: context.language, service: nearbyService)
-            } else if let nearbyService = context.nearbyService {
-                // Essentials have their own card (#1980); this one is food, sights and shops.
-                LioNearbyView(language: context.language, service: nearbyService, group: LioNearbyPlace.essentialsEnabled ? .leisure : .all)
-            }
+            context.nearbyCatalogPage()
             #endif
         },
         LioToolEntry(.attractionBooking, symbol: "ticket",
@@ -393,9 +368,9 @@ enum LioToolRegistry {
             #if os(iOS)
             let trip = context.arrivalTrip
             LioArrivalView(language: context.language, hotels: trip?.hotels ?? [], arrival: trip?.arrival)
-                // #1741: the taxi step goes to Back to Hotel's "my hotel", read only, while that tool is shown.
+                // #1741: the taxi step reads Back to Hotel's "my hotel" whenever stay-hotel storage access is enabled.
                 .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
-                    shown: LioReturnHotelTools.shownInTools, roadbookDirectory: context.roadbookDirectory,
+                    shown: LioReturnHotelTools.storageAccessEnabled, roadbookDirectory: context.roadbookDirectory,
                     isCurrent: context.sessionIsCurrent))
             #endif
         },
@@ -430,6 +405,23 @@ enum LioToolRegistry {
             LioLocalSupportView(language: context.language, directory: try? LocalSupportDirectory.bundled())
             #endif
         },
+        // Wave 1 (PR-W1-1): bridge routes for Scan and Lio's Picks; PR-W1-3 and PR-W1-5 replace these views.
+        LioToolEntry(.scan, symbol: "viewfinder",
+                     name: ("Scan", "扫一扫"),
+                     summary: ("Ask, read menus, or check items", "拍菜单、识商品或提问"),
+                     placement: .routeOnly, parameters: ["mode"]) { context, route in
+            #if os(iOS)
+            context.scanBridgePage(route: route)
+            #endif
+        },
+        LioToolEntry(.picks, symbol: "sparkles",
+                     name: ("Lio's Picks", "Lio 精选"),
+                     summary: ("Curated hotels, food and sights", "精选酒店、美食与景点"),
+                     placement: .routeOnly, parameters: ["category", "city"]) { context, route in
+            #if os(iOS)
+            context.picksBridgePage(route: route)
+            #endif
+        },
     ]
 }
 
@@ -438,6 +430,7 @@ extension LioToolContext {
     /// `.build` entry's own Info.plist key and services.
     func availability(entries: [LioToolEntry] = LioToolRegistry.entries) -> LioToolCatalog.Availability {
         var available = LioToolCatalog.Availability()
+        available.roadbook = LioRoadbookFeature.shownInQuickAccess(roadbookInfo: info("G2CRoadbookEnabled"))
         #if os(iOS)
         available.taxi = taxiEntry != nil
         available.currency = currencyRelay != nil
@@ -445,11 +438,9 @@ extension LioToolContext {
         available.convenience = nearbyService != nil && LioNearbyPlace.essentialsEnabled
         // The place library's Stay page (#2004) needs no search service, so its card shows when the switch is on.
         available.hotels = hotelSearch != nil || LioPlaceToolsFeature.enabledInBuild
-        available.roadbook = LioRoadbookFeature.shownInTools(roadbookInfo: info("G2CRoadbookEnabled"),
-                                                             canvasInfo: info(LioTripCanvasFeature.infoKey))
         available.transport = LioTransportService.fromBuild() != nil
         available.menuOrder = menuService != nil
-        available.returnHotel = LioReturnHotelTools.shownInTools
+        available.returnHotel = LioReturnHotelTools.storageAccessEnabled
         available.arrival = LioArrivalFeature.enabled(infoValue: info(LioArrivalFeature.infoKey))
         available.attractionBooking = LioAttractionBookingFeature.enabled(infoValue: info(LioAttractionBookingFeature.infoKey))
         #if DEBUG
@@ -521,6 +512,94 @@ extension LioToolContext {
         #else
         EmptyView()
         #endif
+    }
+
+    @ViewBuilder fileprivate func translationPage() -> some View {
+        if aiProcessingAllowed {
+            LioTextTranslationView(language: language, history: translationHistory,
+                                   enabled: enabled, isCurrent: {
+                UIApplication.shared.applicationState != .background && sessionIsCurrent()
+            }, relay: translationRelay)
+        } else {
+            LioAIOffNotice(language: language)
+        }
+    }
+
+    @ViewBuilder fileprivate func hotelPage(route: LioRoute) -> some View {
+        if LioPlaceToolsFeature.enabledInBuild {
+            // #2004: only the hotels we have collected; the old search stays behind the switch being off.
+            LioStayView(language: language)
+        } else if let finder = hotelSearch {
+            let (profile, today) = travelProfile()
+            let search = profile.hotelSearch(routeCity: route["city"], today: today)
+            LioHotelOffersView(language: language, finder: finder, city: search.city,
+                               checkIn: search.checkIn, nights: search.nights)
+                // "Set as my hotel" saves whenever stay-hotel storage access is enabled (decoupled from entry visibility).
+                .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
+                    shown: LioReturnHotelTools.storageAccessEnabled, roadbookDirectory: roadbookDirectory,
+                    isCurrent: sessionIsCurrent))
+        } else {
+            hotelLinks
+        }
+    }
+
+    @ViewBuilder fileprivate func nearbyCatalogPage() -> some View {
+        if let nearbyService, LioPlaceToolsFeature.nearbyCatalogEnabled {
+            // #2005: nearby places that are also in our place library; booking and menus open from there.
+            LioExploreView(language: language, service: nearbyService)
+        } else if let nearbyService {
+            // Essentials have their own card (#1980); this one is food, sights and shops.
+            LioNearbyView(language: language, service: nearbyService,
+                          group: LioNearbyPlace.essentialsEnabled ? .leisure : .all)
+        }
+    }
+
+    @ViewBuilder fileprivate func scanBridgePage(route: LioRoute) -> some View {
+        switch route["mode"]?.lowercased() {
+        case "menu":
+            if !aiProcessingAllowed {
+                LioAIOffNotice(language: language)
+            } else if let menuService {
+                LioMenuOrderView.inTools(self, service: menuService)
+            } else {
+                Text(language.text("Menu helper is not available in this build.", "当前版本暂未开启点餐识别。"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .padding(LioTheme.Spacing.md)
+            }
+        case "shop", "ask", nil:
+            translationPage()
+        default:
+            translationPage()
+        }
+    }
+
+    @ViewBuilder fileprivate func picksBridgePage(route: LioRoute) -> some View {
+        switch route["category"]?.lowercased() {
+        case "hotels":
+            hotelPage(route: route)
+        case "food", "sights":
+            if nearbyService != nil {
+                nearbyCatalogPage()
+            } else {
+                Text(language.text("Picks for this category are not available in this build.", "当前版本暂未开启该精选分类。"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .padding(LioTheme.Spacing.md)
+            }
+        case "for-you", nil:
+            if nearbyService != nil, LioPlaceToolsFeature.nearbyCatalogEnabled {
+                nearbyCatalogPage()
+            } else if LioPlaceToolsFeature.enabledInBuild {
+                hotelPage(route: route)
+            } else if nearbyService != nil {
+                nearbyCatalogPage()
+            } else {
+                LioToolHubView(language: language, title: LioTool.picks.name(language),
+                               rows: LioToolHubView.rows([.hotels, .eatPlay], in: self))
+            }
+        default:
+            LioToolHubView(language: language, title: LioTool.picks.name(language),
+                           rows: LioToolHubView.rows([.hotels, .eatPlay], in: self))
+        }
     }
 }
 #endif
