@@ -174,7 +174,8 @@ struct LioCopyTests {
                 let object = try JSONSerialization.jsonObject(with: Data(text.utf8))
                 let strings = file.lastPathComponent.hasPrefix("LioMetroMap.") ? metroMapStrings(object) : resourceStrings(object)
                 return strings.filter { value in
-                    let shown = file.lastPathComponent == Self.todoContentFile ? withoutTodoContentPhrases(value) : value
+                    let todoCleared = file.lastPathComponent == Self.todoContentFile ? withoutTodoContentPhrases(value) : value
+                    let shown = withoutPlacesI18nJAPhrases(todoCleared, in: file.lastPathComponent)
                     return vocabulary.firstMatch(in: shown, range: NSRange(shown.startIndex..., in: shown)) != nil
                 }.map { "\(file.lastPathComponent): \($0)" }
             }
@@ -209,5 +210,40 @@ struct LioCopyTests {
         #expect(pages.contains("\"What Lio knows about you\""))
         let paths = try String(contentsOf: userSources.appendingPathComponent("LioPrivacyPaths.swift"), encoding: .utf8)
         #expect(paths.contains("Me → What Lio knows about you"))
+    }
+
+    /// Two Japanese proper/nature words in `LioPlacesI18n.ja.v1.json` contain the kanji 原 (not Chinese 原操作):
+    /// 周口店北京**原人**遺跡 (Peking Man) and 葦**原** (reed marsh in Xixi Wetland). Only these exact phrases are
+    /// set aside, only in that file, and only while each appears its exact count.
+    private static let placesI18nJAFile = "LioPlacesI18n.ja.v1.json"
+    private static let placesI18nJAPhrases = [
+        "北京原人": 1,
+        "葦原": 1,
+    ]
+
+    private func withoutPlacesI18nJAPhrases(_ text: String, in fileName: String) -> String {
+        guard fileName == Self.placesI18nJAFile else { return text }
+        return Self.placesI18nJAPhrases.keys.reduce(text) { $0.replacingOccurrences(of: $1, with: " ") }
+    }
+
+    @Test func placesI18nJASetsAsideOnlyItsTwoPhrases() throws {
+        let vocabulary = try NSRegularExpression(pattern: banned, options: [.caseInsensitive])
+        func flagged(_ text: String, in fileName: String = Self.placesI18nJAFile) -> Bool {
+            let shown = withoutPlacesI18nJAPhrases(text, in: fileName)
+            return vocabulary.firstMatch(in: shown, range: NSRange(shown.startIndex..., in: shown)) != nil
+        }
+        let file = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/Resources/I18n/" + Self.placesI18nJAFile)
+        let strings = resourceStrings(try JSONSerialization.jsonObject(with: Data(contentsOf: file)))
+        let joined = strings.joined(separator: "\n")
+        #expect(Self.placesI18nJAPhrases.count == 2)
+        for (phrase, count) in Self.placesI18nJAPhrases {
+            #expect(joined.components(separatedBy: phrase).count - 1 == count, "\(phrase) count changed")
+            #expect(!flagged(phrase))
+            #expect(flagged(phrase, in: "LioPlacesI18n.fr.v1.json"), "\(phrase)")
+            #expect(flagged(phrase + "查询结果"), "\(phrase)")
+        }
+        #expect(strings.filter { flagged($0) }.isEmpty)
     }
 }
