@@ -199,6 +199,111 @@ def test_travel_terms_are_not_skin_reactions(ordinary):
     assert turn_may_be_stored(ordinary)
 
 
+TRADITIONAL_MEDICAL = (
+    '我每天都要吃藥',
+    '我隨身攜帶處方藥物',
+    '我懷孕三個月了',
+    '同行有一位孕婦',
+    '我有癲癇病史',
+    '醫生交代不能太累',
+    '醫師建議先去醫院檢查',
+    '我需要找附近的診所就醫',
+    '需要醫療協助並開立診斷證明',
+    '上個月剛做完手術正在康復',
+    '目前還在做復健',
+    '正在接受癌症化療',
+    '我有糖尿病需要打胰島素',
+    '我有高血壓跟心臟病',
+    '我裝過心臟支架',
+    '我有抑鬱症，正在服藥',
+    '我有憂鬱傾向和嚴重焦慮',
+    '我有焦慮症，在吃精神類藥物',
+    '我需要坐輪椅，希望有無障礙通道',
+    '同行長輩行動不便、腿腳不便',
+    '我家人有殘疾，行動困難',
+    '我是視障人士，近視也很深',
+    '我有聽障和耳聾，聽力不好',
+    '朋友是聾啞或失聰人士',
+    '我對麩質不耐受',
+    '我腸胃不好容易得腸炎和潰瘍',
+    '我有痛風跟關節炎',
+    '我經常頭痛和頭疼',
+    '我會暈車和暈船',
+    '最近身體不太好',
+    '我膝蓋有問題，腰也疼，腿腳不好',
+    '孩子有自閉症和多動症',
+    '家人每週需要洗腎三次',
+    '上週剛住院，還需要去急診或門診追蹤',
+    '我有高原反應和貧血',
+    '我昨天崴腳了，也有椎間盤突出',
+    '我有幽閉恐懼症',
+    '醫生說我需要無糖飲食',
+    '我腿受傷了',
+)
+
+ORDINARY_TRADITIONAL_TRAVEL = (
+    '我喜歡慢節奏的旅行',
+    '我喜歡逛博物館和美術館',
+    '我想住安靜的精品酒店',
+    '我們旅行預算每天五百元',
+    '我平常喜歡吃辣和川菜',
+    '想從比較安靜的入口進景點',
+    '我想去故宮看歷史建築',
+    '預約高鐵車票和機場接送',
+    '想看維多利亞港夜景和當地美食',
+    '我喜歡攝影和城市漫步',
+    '我喜歡看蜂巢和穿防磨衣衝浪',
+    '這家餐廳有當地特色點心嗎',
+    '明天要去風景區逛一逛',
+    '想買一些當地特產帶回家',
+    '我想體驗當地的夜間市集',
+)
+
+
+@pytest.mark.parametrize('medical', TRADITIONAL_MEDICAL)
+def test_traditional_medical_wordings_are_filtered_in_both_chains_and_storage(medical):
+    from cj_api.lio_harness_host import answer_memory
+    from cj_api.lio_memory_preferences import sensitive
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    ordinary = '我喜歡慢節奏的旅行'
+    run = Run((ordinary, medical))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == [ordinary]
+    assert used == [dict(item_ids=['mem-0'], total=1)]
+    worker = RunWorker(scope='scope', messages=Messages('推荐酒店', TICKETS), runs=Service(MemoryRepository(), lambda _: True),
+                       provider=None, tools=Recording(), drafts=Drafts(), memory=Memory(run))
+    worker.memory_run = run
+    messages, status = answer_memory(worker, Binding('scope', 'chat', 'g', 'm', 'r', 1), '推荐酒店')
+    assert status == 'given' and memory_texts(messages) == [ordinary]
+    assert sensitive(medical)
+    assert not turn_may_be_stored(medical)
+    categories = private_categories(medical)
+    assert 'health' in categories and 'religion' not in categories
+
+
+@pytest.mark.parametrize('ordinary', ORDINARY_TRADITIONAL_TRAVEL)
+def test_ordinary_traditional_travel_terms_are_not_filtered(ordinary):
+    from cj_api.lio_harness_host import answer_memory
+    from cj_api.lio_memory_preferences import sensitive
+    from cj_api.lio_memory_private import private_categories
+    from cj_api.lio_memory_v3 import turn_may_be_stored
+
+    run = Run((ordinary,))
+    inputs, used = answer({'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}, run=run)
+    assert memory_texts(inputs) == [ordinary]
+    assert used == [dict(item_ids=['mem-0'], total=1)]
+    worker = RunWorker(scope='scope', messages=Messages('推荐酒店', TICKETS), runs=Service(MemoryRepository(), lambda _: True),
+                       provider=None, tools=Recording(), drafts=Drafts(), memory=Memory(run))
+    worker.memory_run = run
+    messages, status = answer_memory(worker, Binding('scope', 'chat', 'g', 'm', 'r', 1), '推荐酒店')
+    assert status == 'given' and memory_texts(messages) == [ordinary]
+    assert not sensitive(ordinary)
+    assert turn_may_be_stored(ordinary)
+    assert 'health' not in private_categories(ordinary)
+
+
 def test_on_a_withdrawn_account_gets_no_memory_and_no_label():
     env = {'CJ_LIO_MEMORY_USED': 'on', 'CJ_LIO_MEMORY_GUARD': 'on', 'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}
     for lio_memory in (Consent(False), Consent(None), None):
