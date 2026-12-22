@@ -56,16 +56,40 @@ class PaginationNavigationTests(unittest.TestCase):
         self.assertEqual(timing['first_body_ms'], 1000)
         self.assertEqual(timing['complete_ms'], 2000)
 
-    def test_unknown_history_candidate_cannot_be_ignored_to_claim_a_unique_match(self):
+    def test_single_conversation_cannot_switch_chats_and_rejects_incomplete_archive(self):
         capture = object.__new__(PagedCapture)
         target = [dict(question='Q', answer='A', visible_failure=False)]
-        capture.ready = lambda **kwargs: ({}, dict(transcript=[], body_complete=False))
-        capture.history = lambda count: dict(rows=[dict(row_key='a'), dict(row_key='b')],
-            opened=[dict(transcript=target, body_complete=True, errors=[]),
-                    dict(transcript=[], body_complete=False, errors=[])])
-        capture.history_rows = lambda: ({}, [dict(row_key='a'), dict(row_key='b')])
-        capture.action = lambda *args, **kwargs: self.fail('Do not choose among incompletely read candidates')
-        with self.assertRaises(EvidenceUnknown): capture.select_transcript(target, 2)
+        capture.ready = lambda **kwargs: ({}, dict(transcript=[], body_complete=True, errors=[]))
+        capture.action = lambda *args, **kwargs: self.fail('Do not tap archive rows to switch active chats')
+        with self.assertRaises(EvidenceUnknown):
+            capture.select_transcript(target)
+
+        archive_capture = object.__new__(PagedCapture)
+        with patch('lio_basic_smoke_capture.Capture.history', return_value=dict(
+            mode='settings_archive_read_only',
+            empty=False,
+            rows=[dict(row_key='row-0', label='Past 1'), dict(row_key='row-1', label='Past 2')],
+            opened=[
+                dict(row_key='row-0', label='Past 1', transcript=target, body_complete=True, errors=[], read_only=True),
+                dict(row_key='row-1', label='Past 2', transcript=[], body_complete=False, errors=[], read_only=True),
+            ],
+            read_only=True,
+        )):
+            with self.assertRaises(EvidenceUnknown):
+                archive_capture.history(2)
+
+        writable_capture = object.__new__(PagedCapture)
+        with patch('lio_basic_smoke_capture.Capture.history', return_value=dict(
+            mode='settings_archive_read_only',
+            empty=False,
+            rows=[dict(row_key='row-0', label='Past 1')],
+            opened=[
+                dict(row_key='row-0', label='Past 1', transcript=target, body_complete=True, errors=[], read_only=False),
+            ],
+            read_only=True,
+        )):
+            with self.assertRaises(EvidenceUnknown):
+                writable_capture.history(1)
 
     def test_immediate_snapshot_never_uses_the_previous_complete_census(self):
         from lio_history_projection import HistoryProjection
@@ -75,12 +99,23 @@ class PaginationNavigationTests(unittest.TestCase):
         capture.projection.ingest(row(0, 1))
         nodes = row(0, 1, answer='Partial', complete=False) + [
             dict(identifier='lio.composer', value='draft', label='', enabled=True, depth=0, progress_indicator=False),
-            dict(identifier='lio.menu', value='', label='', enabled=True, depth=0, progress_indicator=False)]
+            dict(identifier='lio.send', value='', label='', enabled=True, depth=0, progress_indicator=False),
+            dict(identifier='lio.chat.settings', value='', label='', enabled=True, depth=0, progress_indicator=False)]
         capture.raw = lambda: dict(nodes=nodes)
         capture.action = lambda *args, **kwargs: self.fail('Immediate observation must not navigate')
         _, view = capture.immediate(timeout=0)
         self.assertFalse(view['body_complete'])
         self.assertEqual(view['transcript'], [])
+
+    def test_verify_empty_chat_resets_projection_and_rejects_existing_turns(self):
+        from lio_history_projection import HistoryProjection
+        capture = object.__new__(PagedCapture)
+        capture.projection = HistoryProjection()
+        capture.projection.count = 1
+        capture.ready = lambda **kwargs: ({}, dict(transcript=[dict(question='Q', answer='A')], errors=[], body_complete=True))
+        with self.assertRaises(EvidenceUnknown):
+            capture.verify_empty_chat()
+        self.assertIsNone(capture.projection.count)
 
 
 if __name__ == '__main__': unittest.main()

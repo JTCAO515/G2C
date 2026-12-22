@@ -12,7 +12,7 @@ class EvidenceUnknown(ValueError):
 ERROR_IDENTIFIERS = frozenset({
     'lio.failure', 'lio.read.failure', 'lio.chat.recovery', 'lio.reply.unavailable',
     'lio.position.notice', 'lio.session.notice', 'lio.read.retry', 'lio.chat.unconfirmed-draft',
-    'lio.unsent.message', 'lio.consent.ai-off',
+    'lio.unsent.message', 'lio.consent.ai-off', 'lio.archive.failure',
 })
 # Waiting is not a failure, but the chat cannot respond until the action it waits on finishes.
 WAITING_IDENTIFIERS = frozenset({'lio.memory.waiting'})
@@ -91,7 +91,7 @@ def project(nodes):
         elif identifier == 'lio.opening':
             greetings += 1
             loaded_empty_content = True
-        elif identifier.startswith('lio.example.'):
+        elif identifier == 'lio.chat-home' or identifier.startswith('lio.example.'):
             loaded_empty_content = True
         if identifier in ERROR_IDENTIFIERS or node['label'] in HISTORY_ERRORS:
             errors.append(text)
