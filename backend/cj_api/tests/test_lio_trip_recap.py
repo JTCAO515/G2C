@@ -167,6 +167,28 @@ class TripRecapRecomputableL1_1(unittest.TestCase):
         self.assertEqual((by_type['afternoons_unscheduled'].numerator, by_type['afternoons_unscheduled'].denominator), (1, 1))
         self.assertTrue(recompute_and_verify(recap, base_events + leak_events).ok)
 
+        # R2 review regression: full `_detection_views` coverage in recap privacy gate
+        det_view_cases = (
+            'traveling with my\u200bkids',
+            'my\u200bson is coming',
+            'a b.a.r c.r.a.w.l',
+            'a p.u.b c.r.a.w.l',
+            't-r-a-v-e-l-i-n-g w-i-t-h m-y k-i-d-s',
+        )
+        for sample in det_view_cases:
+            with self.subTest(det_view_case=sample):
+                self.assertTrue(_is_private_text(sample), f'failed to block: {sample!r}')
+        det_events = [
+            RecapEvent(f'dv-{i}', 'meal', category='local_spot', metadata={'note': txt}, trip_id='t1')
+            for i, txt in enumerate(det_view_cases)
+        ]
+        det_recap = build_trip_recap('t1', base_events + det_events)
+        self.assertEqual(det_recap.excluded_private_count, len(det_view_cases))
+        det_by_type = {i.fact_type: i for i in det_recap.items}
+        self.assertEqual((det_by_type['meals_local_spot'].numerator, det_by_type['meals_local_spot'].denominator), (1, 1))
+        self.assertEqual((det_by_type['afternoons_unscheduled'].numerator, det_by_type['afternoons_unscheduled'].denominator), (1, 1))
+        self.assertTrue(recompute_and_verify(det_recap, base_events + det_events).ok)
+
         # Extra P1 bypasses & 20k mass latency check
         for sample in ('don’t\u200beat\u200bpork', 'aaalllerrrgggy', '無辣不歡', 'qīngzhēn', 'I go to mass'):
             with self.subTest(sample=sample):

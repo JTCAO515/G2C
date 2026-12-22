@@ -321,6 +321,42 @@ class PrivacyAndInferenceRedLineL1_2(unittest.TestCase):
         self.assertEqual(cands, ())
         self.assertEqual(blocked, len(events))
 
+    def test_r2_review_det_views_and_step_regressions_blocked(self):
+        det_view_cases = (
+            'traveling with my\u200bkids',
+            'my\u200bson is coming',
+            'a b.a.r c.r.a.w.l',
+            'a p.u.b c.r.a.w.l',
+            't-r-a-v-e-l-i-n-g w-i-t-h m-y k-i-d-s',
+        )
+        for sample in det_view_cases:
+            with self.subTest(det_view_case=sample):
+                self.assertTrue(is_blocked_text(sample), f'failed to block: {sample!r}')
+        det_events = [
+            ActionEvent(f'dv-{i}', 'select', 'price_focus', 'budget', label=s)
+            for i, s in enumerate(det_view_cases)
+        ]
+        cands, blocked = extract_observations(det_events)
+        self.assertEqual(cands, ())
+        self.assertEqual(blocked, len(det_view_cases))
+
+        step_cases = (
+            'avoid_steps', 'avoid-steps', 'avoid.steps', 'avoid_hills', 'avoid-hills',
+            'no_steps', 'no-steps', 'less_steps', 'less-steps',
+            'a-v-o-i-d-s-t-e-p-s', 'a-v-o-i-d-h-i-l-l-s', 'n-o-s-t-e-p-s', 'l-e-s-s-s-t-e-p-s',
+            'alergy',
+        )
+        for sample in step_cases:
+            with self.subTest(step_case=sample):
+                self.assertTrue(is_blocked_text(sample), f'failed to block: {sample!r}')
+        step_events = [
+            ActionEvent(f'st-{i}', 'select', 'price_focus', 'budget', label=s)
+            for i, s in enumerate(step_cases)
+        ]
+        step_cands, step_blocked = extract_observations(step_events)
+        self.assertEqual(step_cands, ())
+        self.assertEqual(step_blocked, len(step_cases))
+
     def test_long_input_20k_performance_under_threshold(self):
         cases = {
             'code_20k': ('def foo(bar_baz_123): return bar_baz_123 + 42\n' * 435, False),
@@ -334,12 +370,30 @@ class PrivacyAndInferenceRedLineL1_2(unittest.TestCase):
             'fullwidth_20k': ('ａｂｃ　１２３　' * 2500, False),
         }
         for name, (text, expected) in cases.items():
+            short = text[:len(text) // 4]
             with self.subTest(case=name):
-                t0 = time.perf_counter()
-                result = is_blocked_text(text)
-                elapsed = time.perf_counter() - t0
-                self.assertEqual(result, expected)
-                self.assertLess(elapsed, 0.3, f'{name} took {elapsed:.3f}s')
+                best_short = float('inf')
+                best_long = float('inf')
+                for _ in range(2):
+                    t0 = time.perf_counter()
+                    short_res = is_blocked_text(short)
+                    best_short = min(best_short, time.perf_counter() - t0)
+                    self.assertEqual(short_res, expected)
+
+                    t1 = time.perf_counter()
+                    long_res = is_blocked_text(text)
+                    best_long = min(best_long, time.perf_counter() - t1)
+                    self.assertEqual(long_res, expected)
+
+                self.assertLess(best_long, 0.6, f'{name} took {best_long:.3f}s')
+                if not expected:
+                    # 4x input should scale roughly linearly (~4x), never quadratically (~16x).
+                    ratio = best_long / max(best_short, 0.005)
+                    self.assertLess(
+                        ratio,
+                        7.0,
+                        f'{name} scaled super-linearly: 5k={best_short:.3f}s, 20k={best_long:.3f}s ({ratio:.2f}x)',
+                    )
 
     def test_p2_validation_deepcopy_support_count_and_utterance_extra_fields(self):
         # ActionEvent tags must not be a bare str

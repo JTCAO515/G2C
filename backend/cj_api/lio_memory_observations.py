@@ -123,8 +123,8 @@ _BLOCKED_ASCII_BODY = (
     r'pregnan\w*|postpartum|breastfeed\w*|maternity|menstruat\w*|period\s*pain|cramps?|'
     r'disabilit\w*|disabled|handicap\w*|amput\w*|wheelchair\w*|crutch\w*|rollator|walker|'
     r'step[\s\-_.]*free|barrier[\s\-_.]*free|accessibility|accessible\s*(?:route|path|entrance|toilet|room)|'
-    r'less[\s\-_.]*walk\w*|low[\s\-_.]*walk\w*|slow[\s\-_.]*walk\w*|fewer\s*steps?|avoid\s*(?:stairs?|steps?|hills?)|'
-    r'no\s*(?:stairs?|steps?)|'
+    r'less[\s\-_.]*walk\w*|low[\s\-_.]*walk\w*|slow[\s\-_.]*walk\w*|fewer\s*steps?|less[\s\-_.]*steps?|'
+    r'avoid[\s\-_.]*(?:stairs?|steps?|hills?)|no[\s\-_.]*(?:stairs?|steps?)|'
     r'low[\s\-_.]*stamina|(?:get[\s\-_.]*)?tired[\s\-_.]*easily|'
     r'(?:don[\'’‘ʼ′＇]?t|doesn[\'’‘ʼ′＇]?t|do[\s\-_.]*not|does[\s\-_.]*not|can[\'’‘ʼ′＇]?t|cannot|won[\'’‘ʼ′＇]?t|never)[\s\-_.]*(?:'
     r'climb(?:[\s\-_.]*(?:stairs?|steps?|hills?))?|walk(?:[\s\-_.]*(?:far|long|much))?|'
@@ -229,7 +229,7 @@ _COMPACT_ASCII_BODY = (
     r'migraine|vertigo|arthritis|eczema|psoriasis|dermatitis|rhinitis|thyroid|anemia|disease|illness|'
     r'medication|medicine|prescription|surgery|hospital|clinic|diagnosis|bloodtype|vaccine|'
     r'pregnant|pregnancy|postpartum|breastfeed|menstruat|disability|disabled|wheelchair|crutch|'
-    r'stepfree|barrierfree|lesswalking|lowwalk|slowwalk|fewersteps|avoidstairs|nostairs|'
+    r'stepfree|barrierfree|lesswalking|lowwalk|slowwalk|fewersteps|lesssteps|avoidstairs|avoidsteps|avoidhills|nostairs|nosteps|'
     r'lowstamina|gettiredeasily|tiredeasily|'
     r'dontclimbstairs|dontclimbsteps|doesntclimbstairs|cantclimb|cannotclimb|cantwalk|cannotwalk|'
     r'badknee|badback|badheart|badstomach|heartproblem|heartissue|heartcondition|heartattack|heartfailure|'
@@ -409,7 +409,8 @@ def is_blocked_text(text):
 
     Fails closed on non-strings. Short-circuits on fast local regexes before calling upstream
     `private_categories()` (avoiding upstream quadratic backtracking on inputs containing `mass`,
-    `church`, `mosque`, or `synagogue`) and limits upstream checks to at most 2 deduplicated core views.
+    `church`, `mosque`, or `synagogue`) and then runs upstream checks across every deduplicated view
+    from `_detection_views(text)`.
     """
     if type(text) is not str:
         return True
@@ -422,16 +423,6 @@ def is_blocked_text(text):
         return True
 
     det_views = _detection_views(text)
-    # Core views for upstream checks: folded + spelled-joined (at most 2 unique views).
-    # `_detection_views` returns (raw, folded, joined, joined_lead, joined_tight) deduplicated.
-    # NFKC/invisible-folded view (`folded`) is strictly cleaner and faster than raw fullwidth text
-    # while never weakening `sensitive()`, `private_categories()`, or `has_identifier()`.
-    if len(det_views) >= 3:
-        core_views = (det_views[1], det_views[2])
-    elif len(det_views) == 2:
-        core_views = (det_views[1],)
-    else:
-        core_views = (det_views[0],)
 
     # Collect unique lowercased text views (including NFD diacritic-folded variants) and scan fast regexes first.
     seen_lower = {raw_lower}
@@ -480,20 +471,24 @@ def is_blocked_text(text):
                         if _matches_compact_lower(v_compact):
                             return True
     for compact in compact_bases:
-        for repl in (r'\1', r'\1\1'):
-            destretched = _REPEAT_CHARS.sub(repl, compact)
-            if destretched and destretched not in seen_compact:
-                seen_compact.add(destretched)
-                if _matches_compact_lower(destretched):
-                    return True
-        squeezed = _ALL_REPEAT_CHARS.sub(r'\1', compact)
+        if _ALL_REPEAT_CHARS.search(compact):
+            if _REPEAT_CHARS.search(compact):
+                for repl in (r'\1', r'\1\1'):
+                    destretched = _REPEAT_CHARS.sub(repl, compact)
+                    if destretched and destretched != compact and destretched not in seen_compact:
+                        seen_compact.add(destretched)
+                        if _matches_compact_lower(destretched):
+                            return True
+            squeezed = _ALL_REPEAT_CHARS.sub(r'\1', compact)
+        else:
+            squeezed = compact
         if squeezed and squeezed not in seen_squeezed:
             seen_squeezed.add(squeezed)
             if _SQUEEZED_ASCII_LOWER_RE.search(squeezed):
                 return True
 
-    # 3) Run upstream sensitive / private_categories / has_identifier on at most 2 deduplicated core views.
-    for view in core_views:
+    # 3) Run upstream sensitive / private_categories / has_identifier across all deduplicated detection views.
+    for view in det_views:
         langs = ('en',) if (view.isascii() or not _CJK_RE.search(view)) else ('zh', 'en')
         if sensitive(view) or private_categories(view, languages=langs) or has_identifier(view):
             return True
