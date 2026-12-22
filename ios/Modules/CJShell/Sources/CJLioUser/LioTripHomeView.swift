@@ -46,8 +46,19 @@ struct LioTripHome: View {
     /// A-8 (#2852): the server's reminder records; nil while the build's reminders are off.
     @Environment(\.lioReminderBoard) private var reminderBoard
     @Environment(\.lioReminderScope) private var reminderScope
+    @Environment(\.lioJourneyStore) private var journey
     /// The reminder card a notification opened (its `dedupe_key`).
     @State private var openedReminder: String?
+    /// Fixed three-view state (`Today / Itinerary / Map`) kept across refreshes for the current trip & account.
+    @State private var tabSession = LioTripsTabSession()
+    /// Journey proposal change cards surfaced at the top level of `Itinerary`.
+    @State private var changeBoard: LioTripChangeBoard?
+    @State private var changeBoardJourneyID: ObjectIdentifier?
+    /// Live canvas snapshot reported by the embedded `Itinerary` canvas so `Map` stays in sync.
+    @State private var embeddedCanvas: LioTripCanvas?
+    @State private var selectedMapPointID: String?
+    @State private var mapFullScreen = false
+    @State private var showsLaterStages = false
     @State private var path: [Page] = []
     @State private var refresh = 0
     @State private var hotel: LioStayHotel?
@@ -55,18 +66,22 @@ struct LioTripHome: View {
     @State private var sheet: Sheet?
     @State private var showsMedicalCard = false
     @State private var confirmsEnd = false
-    /// #2871: the today map's full-screen sheet (#2826) is up; it covers the home without changing `path`.
-    @State private var todayMapFullScreen = false
     @State private var shownDone: Set<LioTripStage> = []
     @State private var showsPast = false
     /// The step rows whose words are open (#1979).
     @State private var expandedSteps: Set<String> = []
     /// What to do once the sheet that asked a question has closed (#1979).
     @State private var after: After?
+    @ScaledMetric(relativeTo: .body) private var todayMapCardHeight: CGFloat = 168
 
-    /// Whether the today map card is on the home (#2871): the same test as where it is drawn.
-    private func todayMapShown(_ list: LioTripChecklist) -> Bool {
-        LioRedesignFlags.current[.todayMap] && LioTodayMap(list: list, language: language) != nil
+    private struct TabIdentity: Equatable {
+        let tripID: String?
+        let accountKey: String?
+    }
+
+    private var journeyProposalKey: [String] {
+        guard let journey else { return [] }
+        return journey.visibleSnapshot?.proposals.map(\.proposalRef) ?? []
     }
 
     enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
@@ -104,75 +119,54 @@ struct LioTripHome: View {
             TimelineView(.everyMinute) { context in
                 let nowDate = fixedNow ?? context.date
                 let list = checklist(at: nowDate)
-                ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                        if plansUnreadable { newerPlansNotice }
-                        if LioRedesignFlags.current[.tripHome] {
-                            LioTripHeroPresentation(language: language, list: list, model: model,
-                                                    phaseSymbol: phaseSymbol(list.phase), photoOnTop: !plansUnreadable,
-                                                    isHomeVisible: LioTripHomeVisibility.isVisible(
-                                                        pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
-                                                        confirmsEnd: confirmsEnd,
-                                                        todayMapFullScreen: todayMapFullScreen && todayMapShown(list))) {
-                                header(list)
-                            } nowCard: {
-                                if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                let identity = tabIdentity(for: list)
+                let activeSegment = tabSession.activeSegment(phase: list.phase, hasTrip: list.hasTrip)
+                let segmentBinding = Binding<LioTripsSegment>(
+                    get: { activeSegment },
+                    set: { tabSession.select($0) }
+                )
+                VStack(spacing: 0) {
+                    LioTripsSegmentPicker(language: language, selection: segmentBinding)
+                        .padding(.horizontal, LioTheme.Spacing.md)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .background(LioTheme.paper)
+                    Divider().overlay(LioTheme.hairline)
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
+                                if plansUnreadable { newerPlansNotice }
+                                switch activeSegment {
+                                case .today:
+                                    todayContent(list: list, nowDate: nowDate)
+                                case .itinerary:
+                                    itineraryContent(list: list)
+                                case .map:
+                                    mapContent(list: list)
+                                }
+                                if activeSegment != .map, model.saveFailed {
+                                    Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
+                                          systemImage: "exclamationmark.triangle")
+                                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                                        .accessibilityIdentifier("lio.trip-home.save-failed")
+                                }
                             }
-                            LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
-                        } else {
-                            header(list)
-                            if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                            .padding(LioTheme.Spacing.md)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        // A-8 (#2852): the reminder proposal cards, under "Now".
-                        LioReminderCards(language: language, highlighted: openedReminder)
-                        #if os(iOS)
-                        // #2691: today's stops on a map, right under "Now".
-                        if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                            LioTodayMapCard(map: map, language: language, fullScreen: $todayMapFullScreen) { path.append(.todayMap) }
-                                .environment(\.lioSavedPlans, savedPlans)
-                                .environment(\.lioMapTemplateID, list.plan.flatMap { $0.source == .template ? $0.tripID : nil })
-                        }
-                        #endif
-                        if LioRedesignFlags.current[.share] {
-                            LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
-                        }
-                        // JT 2026-11-25: in China, today's plan sits right under "Now".
-                        if list.showsScheduleFirst { schedule(list) }
-                        ForEach(LioTripStage.allCases.filter { $0 >= list.phase.stage }, id: \.self) { stage in
-                            taskGroup(stage, list)
-                        }
-                        if !list.showsScheduleFirst { schedule(list) }
-                        shortcuts
-                        pastStages(list)
-                        if model.saveFailed {
-                            Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
-                                  systemImage: "exclamationmark.triangle")
-                                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                                .accessibilityIdentifier("lio.trip-home.save-failed")
+                        .accessibilityIdentifier("lio.trip-home")
+                        .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
+                                                  records: reminderBoard?.records.count ?? 0)) {
+                            openReminder(proxy)
                         }
                     }
-                    .padding(LioTheme.Spacing.md)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    // #2871: the sheet hangs on the card. If the card leaves the home while the map is up (today has no
-                    // stops any more), SwiftUI takes the sheet down without writing back; clear it, or the home would
-                    // count as covered and the map would pop up again when the card comes back.
-                    .onChange(of: todayMapShown(list)) { _, shown in
-                        if !shown { todayMapFullScreen = false }
-                    }
                 }
-                .accessibilityIdentifier("lio.trip-home")
-                .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
-                                          records: reminderBoard?.records.count ?? 0)) {
-                    openReminder(proxy)
-                }
-                }
+                .onAppear { syncTabSession(identity) }
+                .onChange(of: identity) { _, next in syncTabSession(next) }
             }
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
             .navigationBarTitleDisplayMode(.inline)
-            // #2693: with the city photo on top, the bar is clear until the page scrolls under it.
-            .lioNavigationBarBackground(alwaysVisible: !(LioRedesignFlags.current[.tripHome] && !plansUnreadable))
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar { toolbar }
             .navigationDestination(for: Page.self) { page in destination(page) }
@@ -184,8 +178,14 @@ struct LioTripHome: View {
             reminderBoard?.wake()
             await readTools()
         }
+        .task(id: journey.map(ObjectIdentifier.init)) {
+            syncChangeBoard()
+        }
+        .onChange(of: language) { changeBoard?.use(language) }
+        .onChange(of: journeyProposalKey) { syncChangeBoard() }
         .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
+        .onChange(of: tabSession.mapScope) { selectedMapPointID = nil }
         .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
         .fullScreenCover(isPresented: $showsMedicalCard, onDismiss: { refresh += 1 }) {
             if let medicalCard {
@@ -197,12 +197,498 @@ struct LioTripHome: View {
                 model.end(plan: checklist(at: fixedNow ?? .now).plan?.tripID)
                 // #1741: a new trip starts with Arrival Mode's checklist unticked.
                 tools.arrival?.clearProgress()
+                tabSession.reset()
+                embeddedCanvas = nil
+                selectedMapPointID = nil
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
         } message: {
             Text(language.text("This clears the trip’s dates, city and ticks on this phone. Saved plans and what you keep in the tools stay.",
                                "会清掉这趟旅行在手机上的日期、城市和勾选。已保存的行程和各工具里的内容都保留。"))
         }
+    }
+
+    // MARK: - Segment helpers
+
+    private func tabIdentity(for list: LioTripChecklist) -> TabIdentity {
+        let tripID = list.plan?.tripID ?? journey?.visibleSnapshot?.journey?.journeyID
+        return TabIdentity(tripID: tripID, accountKey: model.storeID?.uuidString)
+    }
+
+    private func syncTabSession(_ identity: TabIdentity) {
+        if tabSession.sync(tripID: identity.tripID, accountKey: identity.accountKey) {
+            embeddedCanvas = nil
+            selectedMapPointID = nil
+            mapFullScreen = false
+        }
+    }
+
+    private func syncChangeBoard() {
+        guard let journey else {
+            changeBoard = nil
+            changeBoardJourneyID = nil
+            return
+        }
+        let id = ObjectIdentifier(journey)
+        let board: LioTripChangeBoard?
+        if changeBoardJourneyID == id, let existing = changeBoard {
+            board = existing
+        } else {
+            board = LioTripChangeBoard.make(journey: journey, language: language)
+            changeBoardJourneyID = id
+        }
+        board?.use(language)
+        board?.receive(journey.visibleSnapshot?.proposals ?? [])
+        changeBoard = board
+    }
+
+    private func isJourneyTrip(_ list: LioTripChecklist) -> Bool {
+        guard let journey else { return false }
+        let journeyTripID = journey.visibleSnapshot?.trip?.tripID
+        let planTripID = list.plan?.tripID
+        return planTripID == nil || planTripID == journeyTripID
+    }
+
+    private func currentCityName() -> String? {
+        model.profile?.cityID.flatMap(LioMetroCity.named)?.name(in: language)
+    }
+
+    private func activeEmbeddedCanvas(for list: LioTripChecklist) -> LioTripCanvas? {
+        guard canvasEnabled, let canvas = embeddedCanvas else { return nil }
+        if let planID = list.plan?.tripID {
+            return canvas.tripID == planID ? canvas : nil
+        }
+        if let journeyTripID = journey?.visibleSnapshot?.trip?.tripID {
+            return canvas.tripID == journeyTripID ? canvas : nil
+        }
+        return canvas
+    }
+
+    private func mapProjection(for list: LioTripChecklist) -> LioTripsMapProjection {
+        let city = currentCityName()
+        if let canvas = activeEmbeddedCanvas(for: list) {
+            return LioTripsMapProjection(canvas: canvas, defaultCity: city, language: language)
+        }
+        return LioTripsMapProjection(checklist: list, journeySnapshot: journey?.visibleSnapshot,
+                                     defaultCity: city, language: language)
+    }
+
+    // MARK: - Today
+
+    @ViewBuilder private func todayContent(list: LioTripChecklist, nowDate: Date) -> some View {
+        if LioRedesignFlags.current[.tripHome] {
+            LioTripHeroPresentation(language: language, list: list, model: model,
+                                    phaseSymbol: phaseSymbol(list.phase), photoOnTop: false,
+                                    isHomeVisible: LioTripHomeVisibility.isVisible(
+                                        pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
+                                        confirmsEnd: confirmsEnd, todayMapFullScreen: mapFullScreen)) {
+                header(list)
+            } nowCard: {
+                if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+            }
+        } else {
+            header(list)
+            if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+        }
+        // A-8 (#2852): the reminder proposal cards, under "Now".
+        LioReminderCards(language: language, highlighted: openedReminder)
+        #if os(iOS)
+        // Small Today map jumps directly to the top-level Map segment locked to this day.
+        if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
+            todayMapCard(map)
+        }
+        #endif
+        if LioRedesignFlags.current[.tripHome] {
+            LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
+        }
+        if LioRedesignFlags.current[.share] {
+            LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
+        }
+        taskGroup(list.phase.stage, list)
+        laterStages(list)
+        shortcuts
+        pastStages(list)
+    }
+
+    private func todayMapCard(_ map: LioTodayMap) -> some View {
+        Button {
+            tabSession.openMap(day: map.dayNumber)
+            selectedMapPointID = nil
+        } label: {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(map.title(language))
+                        .lioTypeface(.cardTitle)
+                        .foregroundStyle(LioTheme.ink)
+                    Spacer(minLength: LioTheme.Spacing.sm)
+                    Text(language.text("Map", "地图"))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.vermilion)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
+                }
+                LioMapKitTripLayer()
+                    .content(scene: LioTripMapScene(map.today, language: language), selectedID: nil) { _ in }
+                    .frame(height: min(todayMapCardHeight, 220))
+                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(map.accessibilityLabel(language))
+        .accessibilityHint(language.text("Switches to the Map view for this day.", "切换到地图视图并定位到这一天。"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("lio.trip-home.today-map")
+    }
+
+    @ViewBuilder private func laterStages(_ list: LioTripChecklist) -> some View {
+        let later = LioTripStage.allCases.filter { $0 > list.phase.stage && !list.tasks(in: $0).isEmpty }
+        if !later.isEmpty {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                Button { showsLaterStages.toggle() } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                        Text(language.text("Later stages", "后续阶段"))
+                            .font(.headline).foregroundStyle(LioTheme.ink)
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                        Image(systemName: showsLaterStages ? "chevron.up" : "chevron.down")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                }
+                .buttonStyle(.plain)
+                .accessibilityValue(showsLaterStages ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+                .accessibilityIdentifier("lio.trip-home.later")
+                if showsLaterStages {
+                    ForEach(later, id: \.self) { stage in
+                        taskGroup(stage, list)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Itinerary (absorbs Overview)
+
+    @ViewBuilder private func itineraryContent(list: LioTripChecklist) -> some View {
+        let journeyActive = isJourneyTrip(list)
+        let activeBoard = LioTripChangeBoard.shown(changeBoard, onJourneyCanvas: journeyActive)
+        let overview = LioTripsOverviewSummary.make(
+            plan: list.plan,
+            canvas: activeEmbeddedCanvas(for: list),
+            journeySnapshot: journeyActive ? journey?.visibleSnapshot : nil,
+            defaultCity: currentCityName(),
+            language: language
+        )
+        let fixedItems = journeyActive ? LioTripsFactsProjection.fixedItems(from: journey?.visibleSnapshot) : []
+
+        itineraryOverviewCard(list: list, overview: overview)
+
+        if let activeBoard {
+            LioTripChangeSection(board: activeBoard, tripTitle: title(list), language: language)
+        }
+
+        if !fixedItems.isEmpty {
+            fixedItemsSection(fixedItems)
+        }
+
+        if canvasEnabled {
+            let canvasKey = list.plan?.tripID ?? journey?.visibleSnapshot?.journey?.journeyID ?? "local"
+            LioTripCanvasScreen(
+                language: language,
+                plan: list.plan,
+                store: canvasStore,
+                openChat: openChat,
+                map: canvasMap,
+                embedded: true,
+                externalChanges: activeBoard,
+                showsChangeSection: false,
+                showsModePicker: false,
+                onCanvasChange: { embeddedCanvas = $0 }
+            )
+            .id(canvasKey)
+            .environment(\.lioSavedPlans, savedPlans)
+        } else {
+            legacyItinerarySection(list: list, journeyActive: journeyActive)
+        }
+    }
+
+    private func itineraryOverviewCard(list: LioTripChecklist, overview: LioTripsOverviewSummary) -> some View {
+        let summary = overview.summaryLine(language)
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                Text(title(list))
+                    .font(LioTheme.display(.title2).weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text(LioTripHomeCopy.dates(arrival: list.arrival, lastDay: list.lastDay, language))
+                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                if !summary.isEmpty {
+                    Text(summary)
+                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            LioChipFlow(spacing: LioTheme.Spacing.xs) {
+                overviewAction(language.text("All trips", "所有行程"), symbol: "list.bullet",
+                               identifier: "lio.trips.overview.all-trips", action: showAllTrips)
+                if model.profile != nil {
+                    overviewAction(language.text("Edit dates and city", "修改日期和城市"), symbol: "calendar",
+                                   identifier: "lio.trips.overview.edit") { sheet = .edit }
+                    overviewAction(language.text("End this trip", "结束这趟旅行"), symbol: "flag.checkered",
+                                   role: .destructive, identifier: "lio.trips.overview.end") { confirmsEnd = true }
+                }
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.trips.itinerary.overview")
+    }
+
+    private func overviewAction(_ title: String, symbol: String, role: ButtonRole? = nil,
+                                identifier: String, action: @escaping () -> Void) -> some View {
+        Button(role: role, action: action) {
+            Label(title, systemImage: symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(role == .destructive ? LioTheme.vermilion : LioTheme.ink)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .frame(minHeight: 44)
+                .background(LioTheme.surfaceSunken, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func fixedItemsSection(_ items: [LioTripsFixedItemStatus]) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("Bookings you noted", "你标记的预订"))
+                .font(.headline).foregroundStyle(LioTheme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text(LioStatusCopy.detail(.ticketPending, language))
+                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(items) { item in
+                HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+                    Text(item.description)
+                        .font(.subheadline).foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Text(item.bookingStatus.label(language))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(item.bookingStatus == .booked ? LioTheme.jade : LioTheme.inkSecondary)
+                        .padding(.horizontal, LioTheme.Spacing.xs)
+                        .padding(.vertical, 4)
+                        .background(LioTheme.surfaceSunken, in: Capsule())
+                        .accessibilityIdentifier("lio.trips.itinerary.booking.\(item.id)")
+                }
+                .padding(.vertical, LioTheme.Spacing.xxs)
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.trips.itinerary.booked")
+    }
+
+    @ViewBuilder private func legacyItinerarySection(list: LioTripChecklist, journeyActive: Bool) -> some View {
+        if let plan = list.plan {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                ForEach(plan.itinerary.days) { day in
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        let headingParts = [
+                            language.text("Day \(day.number)", "第 \(day.number) 天"),
+                            day.date.flatMap(LioTripDay.init).map { LioTripHomeCopy.dayText($0, language) },
+                            day.area.isEmpty ? nil : day.area,
+                        ].compactMap { $0 }
+                        Text(headingParts.joined(separator: " · "))
+                            .font(.headline).foregroundStyle(LioTheme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        if !day.theme.isEmpty {
+                            Text(day.theme).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        }
+                        if day.stops.isEmpty {
+                            Text(language.text("Nothing planned yet.", "这一天还没有安排。"))
+                                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        } else {
+                            ForEach(day.stops) { stop in
+                                HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
+                                    Text(stop.time ?? "—")
+                                        .font(.footnote.monospacedDigit())
+                                        .foregroundStyle(LioTheme.inkSecondary)
+                                        .frame(minWidth: 44, alignment: .leading)
+                                    Text(stop.place.displayName(language))
+                                        .font(.body).foregroundStyle(LioTheme.ink)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Spacer(minLength: 0)
+                                }
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                    }
+                    .padding(LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                }
+                secondary(LioNaming.showAllDays(plan.days.count, language), "lio.trip-home.schedule.all") {
+                    path.append(.schedule)
+                }
+            }
+            .accessibilityIdentifier("lio.trips.itinerary.timeline")
+        } else {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(language.text("No itinerary yet", "还没有行程安排"))
+                    .font(.headline).foregroundStyle(LioTheme.ink)
+                Text(language.text("Plan a trip with Lio and save it to see your days here.",
+                                   "和 Lio 规划行程并保存后，每一天都会显示在这里。"))
+                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                primary(language.text("Plan with Lio", "和 Lio 规划"), "lio.trips.itinerary.chat") { openChat() }
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .accessibilityIdentifier("lio.trips.itinerary.empty")
+        }
+        if journeyActive,
+           let wishes = journey?.visibleSnapshot?.wishes.filter({ LioTripDisplayText.permits($0.text) }),
+           !wishes.isEmpty {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Label(language.text("Want to go", "想去"), systemImage: "heart")
+                    .font(.headline).foregroundStyle(LioTheme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(wishes, id: \.wishID) { wish in
+                    Text(wish.text)
+                        .font(.subheadline).foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .accessibilityIdentifier("lio.trips.itinerary.wishes")
+        }
+    }
+
+    // MARK: - Map
+
+    @ViewBuilder private func mapContent(list: LioTripChecklist) -> some View {
+        let projection = mapProjection(for: list)
+        let activeFilter = projection.resolvedScope(tabSession.mapScope)
+        let filteredPlaces = projection.places(for: activeFilter)
+        let isSingleDay: Bool = { if case .day = activeFilter { return true } else { return false } }()
+        let input = projection.displayInput(for: activeFilter, isAccessibilitySize: typeSize.isAccessibilitySize)
+
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            mapFilterBar(projection: projection, selected: activeFilter)
+            LioTripMapView(
+                input: input,
+                language: language,
+                selectedPointID: selectedMapPointID,
+                layer: LioMapKitTripLayer(),
+                mapHeight: 380,
+                showsLegend: !isSingleDay,
+                places: filteredPlaces
+            ) { pointID in
+                selectedMapPointID = pointID
+            }
+            if let selectedID = selectedMapPointID,
+               let place = filteredPlaces.first(where: { $0.id == selectedID }) {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    Text(place.position(language)).lioTypeface(.kicker).foregroundStyle(LioTheme.vermilion)
+                    Text(language == .chinese ? place.nameZH : (place.secondName ?? place.nameZH))
+                        .font(.headline).foregroundStyle(LioTheme.ink)
+                    if let address = place.address {
+                        Text(address).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                }
+                .padding(LioTheme.Spacing.sm)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                .accessibilityIdentifier("lio.trips.map.selected")
+            }
+            if LioRedesignFlags.current[.tripMapSheet], !filteredPlaces.isEmpty,
+               projection.hasCoordinates(for: activeFilter, language: language) {
+                secondary(language.text("Full map", "全屏查看"), "lio.trips.map.full") { mapFullScreen = true }
+            }
+        }
+        .accessibilityIdentifier("lio.trips.map")
+        .fullScreenCover(isPresented: $mapFullScreen) {
+            let initialDay: Int? = { if case .day(let day) = activeFilter { return day } else { return nil } }()
+            LioTripMapFullScreen(
+                input: projection.wholeTrip,
+                places: projection.places,
+                language: language,
+                layer: LioMapKitTripLayer(),
+                initialDay: initialDay,
+                initialSelection: selectedMapPointID
+            )
+            .environment(\.lioSavedPlans, savedPlans)
+            .environment(\.lioMapTemplateID, list.plan.flatMap { $0.source == .template ? $0.tripID : nil })
+        }
+    }
+
+    private func mapFilterBar(projection: LioTripsMapProjection, selected: LioTripsMapScope) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                mapFilterChip(
+                    language.text("Whole trip", "整趟行程"),
+                    isSelected: selected == .wholeTrip,
+                    identifier: "lio.trips.map.whole"
+                ) { tabSession.selectMapScope(.wholeTrip) }
+                ForEach(Array(projection.cities.enumerated()), id: \.element) { index, city in
+                    mapFilterChip(
+                        city,
+                        isSelected: selected == .city(city),
+                        identifier: "lio.trips.map.city.\(index)"
+                    ) { tabSession.selectMapScope(.city(city)) }
+                }
+                ForEach(projection.dayNumbers, id: \.self) { day in
+                    mapFilterChip(
+                        language.text("Day \(day)", "第 \(day) 天"),
+                        isSelected: selected == .day(day),
+                        identifier: "lio.trips.map.day.\(day)"
+                    ) { tabSession.selectMapScope(.day(day)) }
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        .accessibilityIdentifier("lio.trips.map.filters")
+    }
+
+    private func mapFilterChip(_ title: String, isSelected: Bool, identifier: String,
+                               action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                .foregroundStyle(isSelected ? LioTheme.onVermilion : LioTheme.ink)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .frame(minHeight: 44)
+                .background(isSelected ? LioTheme.vermilion : LioTheme.surface, in: Capsule())
+                .overlay {
+                    Capsule().stroke(isSelected ? Color.clear : LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+        .accessibilityIdentifier(identifier)
     }
 
     /// The saved trips need a newer app; they stay on this phone untouched.
@@ -233,6 +719,7 @@ struct LioTripHome: View {
         if let card = reminderBoard.card(for: id, scope: scope) {
             _ = route.take()
             path = []
+            tabSession.select(.today)
             openedReminder = card.dedupeKey
             withAnimation { proxy.scrollTo(card.dedupeKey, anchor: .top) }
             let key = card.dedupeKey
@@ -839,79 +1326,6 @@ struct LioTripHome: View {
                 .accessibilityIdentifier("lio.trip-home.steps.chip.\(key).\(index)")
             }
         }
-    }
-
-    // MARK: - Day by day
-
-    @ViewBuilder private func schedule(_ list: LioTripChecklist) -> some View {
-        if list.phase != .ended {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(LioNaming.dayByDay.text(language))
-                    .font(LioTheme.display(.title3).weight(.semibold))
-                    .foregroundStyle(LioTheme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                if let plan = list.plan {
-                    Text(plan.title).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-                    ForEach(list.schedule) { day in scheduleDay(day, today: list.today, plan: plan) }
-                    secondary(LioNaming.showAllDays(plan.days.count, language),
-                              "lio.trip-home.schedule.all") { path.append(.schedule) }
-                } else {
-                    Text(language.text("No day-by-day plan yet. Lio can plan it with you.", "还没有按天的安排，可以请 Lio 一起排。"))
-                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    secondary(language.text("Plan with Lio", "和 Lio 规划"), "lio.trip-home.schedule.chat") { openChat() }
-                }
-            }
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-            .accessibilityIdentifier("lio.trip-home.schedule")
-        }
-    }
-
-    private func scheduleDay(_ day: LioTripScheduleDay, today: LioTripDay, plan: LioPlanSummary) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            HStack(spacing: LioTheme.Spacing.xs) {
-                Text([LioNaming.scheduleDay(day, today: today, language),
-                      day.date.map { LioTripHomeCopy.dayText($0, language) }].compactMap { $0 }.joined(separator: " · "))
-                    .font(.headline).foregroundStyle(LioTheme.ink)
-                if day.isToday && !LioRedesignFlags.current[.naming] {
-                    Text(language.text("Today", "今天"))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(LioTheme.onVermilion)
-                        .padding(.horizontal, LioTheme.Spacing.xs)
-                        .padding(.vertical, 2)
-                        .background(LioTheme.vermilion, in: Capsule())
-                }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            if day.stops.isEmpty {
-                Text(language.text("Nothing planned yet.", "这一天还没有安排。")).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-            }
-            if LioRedesignFlags.current[.tripHome],
-               let points = LioTripHomeTypeRoles.points(plan: plan, number: day.number, stops: day.stops) {
-                // #2692: the trip canvas's row (time, kind glyph, name, English meta).
-                LioTripHomeScheduleRows(points: points, limit: 4, language: language)
-            } else {
-                ForEach(Array(day.stops.prefix(4).enumerated()), id: \.offset) { _, stop in
-                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
-                        Text(stop.time ?? "—")
-                            .font(.footnote.monospacedDigit())
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .frame(minWidth: 44, alignment: .leading)
-                        Text(stop.name(language)).font(.body).foregroundStyle(LioTheme.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-            }
-            if day.stops.count > 4 {
-                Text(language.text("\(day.stops.count - 4) more", "还有 \(day.stops.count - 4) 个地点"))
-                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-            }
-        }
-        .accessibilityIdentifier("lio.trip-home.schedule.day.\(day.number)")
     }
 
     // MARK: - Tools for this trip
