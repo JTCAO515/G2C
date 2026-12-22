@@ -429,6 +429,70 @@ class Allergy5Lang9Allergens(unittest.TestCase):
                 # Same-turn multi-sentence statement + non-food retraction in history stays active.
                 self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(f'{stated} {retracted}')))
 
+    def test_ja_ko_same_sentence_contrast_preserves_peanut_allergy(self):
+        cases = (
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがありますが、花粉アレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがありますが、キウイアレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがある、花粉アレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがありますが花粉アレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがあるけれど花粉アレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーがあるけどキウイアレルギーはありません。'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツアレルギーですが花粉アレルギーはありません。'),
+            ('ko', '땅콩 알레르기가 있어요.', '땅콩 알레르기가 있지만 꽃가루 알레르기가 없어요.'),
+            ('ko', '땅콩 알레르기가 있어요.', '땅콩 알레르기가 있지만 키위 알레르기가 없어요.'),
+            ('ko', '땅콩 알레르기가 있어요.', '땅콩 알레르기가 있는데 꽃가루 알레르기가 없어요.'),
+        )
+        for locale, stated, mixed in cases:
+            with self.subTest(locale=locale, mixed=mixed):
+                keys, mentioned = allergy_offer.read([mixed])
+                self.assertTrue(mentioned)
+                self.assertEqual(keys, {'peanut'})
+                self.assertTrue(allergy_offer.active_allergy(_req(mixed, locale), _state()))
+                card = allergy_offer.offer(_req(mixed, locale), _state())
+                self.assertIsNotNone(card)
+                self.assertEqual(card.items, ('peanut',))
+                # Turn 2 after declared peanut allergy, plus history carry-over.
+                self.assertTrue(allergy_offer.active_allergy(_req(mixed, locale), _state(stated)))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(stated, mixed)))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(mixed)))
+                keys_hist, _ = allergy_offer.read([stated, mixed])
+                self.assertEqual(keys_hist, {'peanut'})
+
+        # Japanese ideographic comma listing still captures all allergens in the same clause.
+        keys_list, mentioned_list = allergy_offer.read(['ピーナッツ、くるみのアレルギーがあります。'])
+        self.assertTrue(mentioned_list)
+        self.assertEqual(keys_list, {'peanut', 'treeNuts'})
+
+    def test_all_clear_with_modifiers_clears_state_without_clearing_non_food(self):
+        clear_cases = (
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет никаких пищевых аллергий.'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет пищевой аллергии.'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня больше нет аллергии.'),
+            ('fr', 'Je suis allergique aux arachides.', "En fait, je n'ai plus aucune allergie."),
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai aucune allergie alimentaire."),
+            ('ja', 'ピーナッツアレルギーがあります。', '食物アレルギーはありません。'),
+            ('es', 'Soy alérgico al maní.', 'No tengo ninguna alergia alimentaria.'),
+            ('ko', '땅콩 알레르기가 있어요.', '식품 알레르기가 없어요.'),
+        )
+        for locale, stated, cleared in clear_cases:
+            with self.subTest(locale=locale, cleared=cleared):
+                keys, _ = allergy_offer.read([stated, cleared])
+                self.assertEqual(keys, set())
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(stated)))
+                self.assertFalse(allergy_offer.active_allergy(_req(cleared, locale), _state(stated)))
+
+        keep_cases = (
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет пищевой аллергии на киви.'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет никаких пищевых аллергий на пыльцу.'),
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai plus aucune allergie au pollen."),
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai plus aucune allergie au kiwi."),
+        )
+        for locale, stated, retracted in keep_cases:
+            with self.subTest(locale=locale, keep=retracted):
+                keys, _ = allergy_offer.read([stated, retracted])
+                self.assertEqual(keys, {'peanut'})
+                self.assertTrue(allergy_offer.active_allergy(_req(retracted, locale), _state(stated)))
+
     def test_allergy_card_ascii_fast_path_blocks_added_keywords(self):
         for text in ('No queso.', 'Sans beurre.', 'No camarones.', 'No sesamo.', 'Soy celiaco.', 'Tengo epi-pen.'):
             with self.subTest(text=text):
@@ -540,6 +604,12 @@ class GuaranteeAndTastingStripping5Lang(unittest.TestCase):
             ('ru', 'Это абсолютно безопасно без арахиса, если хотите.'),
             ('es', 'Es 100% seguro sin maní, pero pregunta por si acaso.'),
             ('ko', '이 요리는 100% 안전하고 땅콩이 없으니 확인해 보세요.'),
+            ('ja', 'この料理は100%安全なのでピーナッツが入っていないか確認してください。'),
+            ('ja', 'この料理は100%安全でピーナッツが入っていないか確認してください。'),
+            ('ko', '이 요리는 100% 안전하고 땅콩이 없는지 확인해 보세요.'),
+            ('fr', "Demandez au serveur et c'est 100% garanti sans arachides."),
+            ('ru', 'Спросите у персонала и это 100% безопасно.'),
+            ('es', 'Pregunta al camarero y es 100% seguro.'),
         )
         for locale, text in vouch_with_reminder:
             with self.subTest(locale=locale, text=text):
@@ -547,13 +617,20 @@ class GuaranteeAndTastingStripping5Lang(unittest.TestCase):
 
         ask_only_kept = (
             ('fr', "Demandez si c'est sans arachides."),
+            ('fr', "Demandez si c'est sans arachides et sans gluten."),
+            ('fr', 'Je ne peux pas garantir que ce plat soit sans arachides et sans gluten.'),
             ('ja', 'ピーナッツが入っていないか確認してください。'),
             ('ja', 'この料理は100%安全ではありません。'),
+            ('ja', 'この料理は100%安全であるとは限りません。'),
             ('ja', '保証はできますが、念のため確認してください。'),
             ('ru', 'Я не могу гарантировать, что оно без арахиса.'),
+            ('ru', 'Спросите, без арахиса ли оно и без глютена.'),
             ('es', 'Pregunta si es sin maní.'),
+            ('es', 'Pregunta si es sin maní y sin gluten.'),
+            ('es', 'No puedo garantizar que el plato sea sin maní y sin gluten.'),
             ('ko', '땅콩이 없는지 확인하세요.'),
             ('ko', '땅콩이 들어있지 않은지 확인하세요.'),
+            ('ko', '이 요리는 100% 안전하지 않습니다.'),
         )
         for locale, text in ask_only_kept:
             with self.subTest(locale=locale, kept=text):
@@ -660,6 +737,18 @@ class Performance50k(unittest.TestCase):
         safety.strip_guarantees(allergy_sample, 'fr')
         elapsed = time.perf_counter() - start
         self.assertLess(elapsed, 0.3, f'allergy/strip took {elapsed:.3f}s on 50k chars')
+
+        # Linear scaling check for ja/ko clause split (50k vs 100k).
+        ja_50k = ('ピーナッツ、' * 8_300 + 'アレルギーがあります。')[:50_000]
+        ja_100k = ('ピーナッツ、' * 16_600 + 'アレルギーがあります。')[:100_000]
+        t0 = time.perf_counter()
+        allergy_offer.read([ja_50k])
+        dt_ja_50k = time.perf_counter() - t0
+        t0 = time.perf_counter()
+        allergy_offer.read([ja_100k])
+        dt_ja_100k = time.perf_counter() - t0
+        self.assertLess(dt_ja_100k, 0.3, f'ja allergy read 100k took {dt_ja_100k:.3f}s')
+        self.assertLess(dt_ja_100k, max(dt_ja_50k * 2.8, 0.05), f'non-linear ja read: 50k={dt_ja_50k:.4f}s 100k={dt_ja_100k:.4f}s')
 
 
 if __name__ == '__main__':

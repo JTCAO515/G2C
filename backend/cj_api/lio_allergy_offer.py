@@ -62,7 +62,7 @@ _SIMPLE = str.maketrans('過對沒問題說錯現經後還點會體鮮這個們�
 _RU_COCONUT = re.compile(r'(?<![а-я])кокосов\w*\s+орех\w*')
 _RU_WALNUT = re.compile(r'(?<![а-я])грецк\w*\s+орех\w*')
 _I18N_ALL_CLEAR_CLAUSE = re.compile(
-    r'^(?:en fait[ ,]+)?(?:je )?n[\'’]?ai (?:plus |pas |aucune )?(?:d[\'’]?)?allergies?(?: alimentaires?)?$'
+    r'^(?:en fait[ ,]+)?(?:je )?n[\'’]?ai (?:plus (?:aucune )?|pas |aucune )?(?:d[\'’]?)?allergies?(?: alimentaires?)?$'
     r'|^(?:en fait[ ,]+)?(?:je )?ne suis (?:plus|pas) allergique(?: du tout)?$'
     r'|^(?:実は[、, ]*)?(?:私は|わたしは)?(?:もう)?(?:食物)?アレルギー(?:は|が)?(?:ありません|ない|治りました|治った)$'
     r'|^(?:на самом деле[ ,]+)?(?:у меня|у нас) (?:больше )?(?:нет|нету) (?:никак\w+ )?(?:пищев\w+ )?аллерги\w*$'
@@ -76,7 +76,7 @@ _I18N_FR_SPECIFIC = re.compile(
     r"|\ballergie (?:aux?|a la|a l['’]|severe|alimentaire)\b"
     r"|\ballergique (?:aux?|a la|a l['’])\b"
     r"|\bne suis (?:plus|pas) allergique\b"
-    r"|\bn['’]?ai (?:plus|pas|aucune) (?:d['’]?)?allergies?\b"
+    r"|\bn['’]?ai (?:plus(?: aucune)?|pas|aucune) (?:d['’]?)?allergies?\b"
     r"|\baucune allergie\b|\bplus d['’]?allergie\b"
 )
 _I18N_ES_SPECIFIC = re.compile(r'\balerg\w*|\banafilax\w*|\banafilact\w*|\bceliac\w*')
@@ -84,7 +84,9 @@ _I18N_QUESTION_DOUBT = re.compile(
     r"\bqu['’]?est-ce qu['’]?une allergie\b|\best-ce que je suis allergique\b|\bque es una alergia\b|\bsoy alergic[oa]\s*\?"
     r'|アレルギーとは|アレルギーですか|что такое аллергия|есть ли у меня аллергия|알레르기가? ?뭐예요|알레르기인가요'
 )
-_I18N_CLAUSE_SPLIT = re.compile(r'[,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|하지만|그런데')
+_I18N_CLAUSE_SPLIT = re.compile(
+    r'([,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
+)
 
 
 @lru_cache(maxsize=1)
@@ -167,20 +169,33 @@ def _i18n_read_sentence(raw_sentence):
             continue
         if _I18N_QUESTION_DOUBT.search(folded):
             continue
-        for clause in _I18N_CLAUSE_SPLIT.split(folded):
-            clause = clause.strip()
-            if not clause:
+        pending_parts = []
+        pos = 0
+        for edge in (*_I18N_CLAUSE_SPLIT.finditer(folded), None):
+            end = edge.start() if edge is not None else len(folded)
+            part = folded[pos:end].strip()
+            pos = edge.end() if edge is not None else len(folded)
+            is_ja_comma = edge is not None and edge.group(2) is not None
+            if not part:
+                if not is_ja_comma:
+                    pending_parts.clear()
                 continue
             has_trigger = (
-                any(pat.search(clause) for pat in lex['triggers'][locale])
+                any(pat.search(part) for pat in lex['triggers'][locale])
                 if locale != 'fr'
-                else bool(_I18N_FR_SPECIFIC.search(clause))
+                else bool(_I18N_FR_SPECIFIC.search(part))
             )
-            has_reaction = any(pat.search(clause) for pat in lex['reactions'][locale])
-            has_affirm = any(pat.search(clause) for pat in lex['affirmations'][locale])
-            has_retract = any(pat.search(clause) for pat in lex['retractions'][locale])
+            has_reaction = any(pat.search(part) for pat in lex['reactions'][locale])
+            has_affirm = any(pat.search(part) for pat in lex['affirmations'][locale])
+            has_retract = any(pat.search(part) for pat in lex['retractions'][locale])
             if not (has_trigger or has_reaction or has_affirm or has_retract):
+                if is_ja_comma:
+                    pending_parts.append(part)
+                else:
+                    pending_parts.clear()
                 continue
+            clause = '、'.join((*pending_parts, part)) if pending_parts else part
+            pending_parts.clear()
             names = _i18n_named(clause, locale)
             if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
                 continue

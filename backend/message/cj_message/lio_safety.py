@@ -579,10 +579,10 @@ _VOUCHES_I18N = {
 }
 _VOUCH_CLAUSE_I18N = {
     'fr': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bmais\b'),
-    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|でも'),
+    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|でも|ので|(?<=安全)で(?!は|も|す|あ|し|な|い|き|く)'),
     'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
     'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
-    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나'),
+    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)고'),
 }
 _NOT_VOUCHED_I18N = {
     'fr': re.compile(
@@ -614,6 +614,11 @@ _PRE_ASK_I18N = {
     'ru': re.compile(r'(?<![а-я])(?:спросите|уточните|проверьте|убедитесь|если)(?![а-я])'),
     'es': re.compile(r'\b(?:pregunta|pregunte|preguntar|confirma|confirme|confirmar|verifica|verifique|verificar|asegurate|asegurese|si es|si esta|si contiene)\b'),
     'ko': re.compile(r'(?!x)x'),
+}
+_PRE_ASK_END_I18N = {
+    'fr': re.compile(r"\bet\s+(?:c['’]|il\s+est|elle\s+est|ce\s+plat|garanti\w*|100\s*%|totalement|completement|absolument)"),
+    'ru': re.compile(r'(?<![а-я])и\s+(?:это|оно|она|блюдо|гарантир\w*|100\s*%|абсолютно|полностью)(?![а-я])'),
+    'es': re.compile(r'\by\s+(?:es\b|esta\b|son\b|el\s+plato|garantiz\w*|100\s*%|totalmente|completamente)'),
 }
 _URGENT_I18N = re.compile(
     r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia)\b'
@@ -648,11 +653,18 @@ def _vouches_i18n(sentence, locale):
         if index not in clause_neg:
             clause_neg[index] = bool(neg.search(folded, start, end))
             found_ask = pre_ask.search(folded, start, end)
-            clause_ask[index] = found_ask.end() if found_ask else None
+            if found_ask:
+                stop_pat = _PRE_ASK_END_I18N.get(locale)
+                stop = stop_pat.search(folded, found_ask.end(), end) if stop_pat else None
+                clause_ask[index] = (found_ask.end(), stop.start() if stop else end)
+            else:
+                clause_ask[index] = None
         if clause_neg[index]:
             continue
-        if clause_ask[index] is not None and clause_ask[index] <= match.start():
-            continue
+        if clause_ask[index] is not None:
+            ask_start, ask_end = clause_ask[index]
+            if ask_start <= match.start() < ask_end:
+                continue
         return True
     return False
 
