@@ -20,7 +20,7 @@ import XCTest
                                    "UICTContentSizeCategoryL"]
             app.launch()
             defer { app.terminate() }
-            let tools = app.tabBars.buttons[english ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[english ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             app.buttons["lio.tools.metro-guide"].tap()

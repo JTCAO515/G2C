@@ -129,7 +129,7 @@ import XCTest
                                "-cj.ui.language.v1", "en", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -155,7 +155,7 @@ import XCTest
                                "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -194,7 +194,7 @@ import XCTest
                                "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -225,7 +225,7 @@ import XCTest
                                "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -251,7 +251,7 @@ import XCTest
                                "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -278,7 +278,7 @@ import XCTest
                                "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -305,7 +305,7 @@ import XCTest
                                "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -334,7 +334,7 @@ import XCTest
                                "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -362,7 +362,7 @@ import XCTest
                                "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -390,7 +390,7 @@ import XCTest
         for (input, message, canRetry) in cases {
             app.launch()
             defer { app.terminate() }
-            let tools = app.tabBars.buttons["Tools"]
+            let tools = app.tabBars.buttons["Toolkit"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             app.buttons["lio.tools.translation"].tap()

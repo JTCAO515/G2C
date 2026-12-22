@@ -59,4 +59,91 @@ struct LioChatHomeTests {
         #expect(copy.leading.hasPrefix("第 2 天 · "))
         #expect(copy.next == "下一站：豫园")
     }
+
+    @Test func nowStripArrivalNeverClaimsLandedAndDepartureAddsLiveCheckNote() throws {
+        let arrival = try #require(LioTripDay("2026-03-10"))
+        let profile = LioTripProfile(arrival: arrival, stayDays: 3, cityID: "shanghai", startedAt: arrival.start(in: zone))
+        let arrivalList = LioTripChecklist(.init(now: arrival.start(in: zone), timeZone: zone, profile: profile))
+        let arrivalEN = try #require(LioNowStripCopy(checklist: arrivalList, city: "Shanghai",
+                                                     now: arrival.start(in: zone), timeZone: zone, language: .english))
+        let arrivalZH = try #require(LioNowStripCopy(checklist: arrivalList, city: "上海",
+                                                     now: arrival.start(in: zone), timeZone: zone, language: .chinese))
+        #expect(!arrivalEN.leading.localizedStandardContains("landed"))
+        #expect(!arrivalZH.leading.contains("已落地"))
+        #expect(arrivalEN.note != nil && arrivalZH.note != nil)
+
+        let departureNow = arrival.adding(days: 2).start(in: zone).addingTimeInterval(8 * 3_600)
+        let depList = LioTripChecklist(.init(now: departureNow, timeZone: zone, profile: profile))
+        let depEN = try #require(LioNowStripCopy(checklist: depList, city: "Shanghai",
+                                                 now: departureNow, timeZone: zone, language: .english))
+        let depZH = try #require(LioNowStripCopy(checklist: depList, city: "上海",
+                                                 now: departureNow, timeZone: zone, language: .chinese))
+        #expect(depEN.note?.localizedStandardContains("live status") == true)
+        #expect(depZH.note?.contains("实时") == true)
+    }
+
+    @Test func tabBarOrderIdentifiersAndBilingualRefresh() {
+        #expect(LioTabCopy.displayOrder == [.trips, .tools, .me, .chat])
+        #expect(LioTabCopy.displayOrder.map(LioTabCopy.identifier) == [
+            "lio.tab.trips", "lio.tab.tools", "lio.tab.me", "lio.tab.chat"
+        ])
+        #expect(LioTabCopy.displayOrder.map { LioTabCopy.title($0, language: .english) } == [
+            "Trips", "Toolkit", "Me", "Lio"
+        ])
+        #expect(LioTabCopy.displayOrder.map { LioTabCopy.title($0, language: .chinese) } == [
+            "行程", "工具箱", "我的", "Lio"
+        ])
+    }
+
+    @Test func toolkitSixQuickSlotsPicksAndCategoryIsolation() {
+        #expect(LioToolkitLayout.QuickSlot.allCases.map { $0.title(.english) } == [
+            "Scan", "Translate", "Ride", "Transport", "Roadbook", "Nearby"
+        ])
+        #expect(LioToolkitLayout.QuickSlot.allCases.map { $0.title(.chinese) } == [
+            "扫一扫", "翻译", "打车", "交通", "路书", "附近"
+        ])
+
+        let withoutTransport: Set<LioTool> = [.scan, .translation, .taxi, .metro, .roadbook, .nearby]
+        #expect(LioToolkitLayout.QuickSlot.transport.tool(visible: withoutTransport) == .metro)
+        #expect(LioToolkitLayout.QuickSlot.scan.route(visible: withoutTransport)?.tool == .scan)
+        #expect(LioToolkitLayout.QuickSlot.translate.route(visible: withoutTransport)?.tool == .translation)
+        #expect(LioToolkitLayout.QuickSlot.ride.route(visible: withoutTransport)?.tool == .taxi)
+        #expect(LioToolkitLayout.QuickSlot.roadbook.route(visible: withoutTransport)?.tool == .roadbook)
+        #expect(LioToolkitLayout.QuickSlot.nearby.route(visible: withoutTransport)?.tool == .nearby)
+
+        let withTransport = withoutTransport.union([.transport])
+        #expect(LioToolkitLayout.QuickSlot.transport.tool(visible: withTransport) == .transport)
+
+        #expect(LioToolkitLayout.PicksSlot.allCases.map(\.category) == ["hotels", "food", "sights", "for-you"])
+        for slot in LioToolkitLayout.PicksSlot.allCases {
+            #expect(slot.route?.tool == .picks)
+            #expect(slot.route?["category"] == slot.category)
+        }
+
+        let visible: [LioTool] = [
+            .showCards, .translation, .faceToFace, .taxi, .metro, .transport, .hotels, .nearby,
+            .convenience, .money, .payment, .currency, .returnHotel, .roadbook, .localSupport, .scan, .picks
+        ]
+        let sections = LioToolkitLayout.sections(visible: visible)
+        let money = sections.first { $0.id == .money }
+        #expect(money?.tools == [.payment, .currency])
+        let help = sections.first { $0.id == .help }
+        #expect(help?.tools == [.convenience, .localSupport])
+        let allSectionTools = sections.flatMap(\.tools)
+        #expect(!allSectionTools.contains(.returnHotel))
+        #expect(!allSectionTools.contains(.hotels))
+        #expect(allSectionTools.contains(.metro), "Metro remains directly accessible when Transport occupies the quick slot")
+    }
+
+    @Test func welcomeEntriesAreSkippableAndHiddenOnRestoredHistory() {
+        #expect(LioWelcomeEntry.allCases.count == 3)
+        #expect(LioWelcomeEntry.shouldShow(hasRestoredHistory: false, hasTrip: false, dismissed: false))
+        #expect(!LioWelcomeEntry.shouldShow(hasRestoredHistory: true, hasTrip: false, dismissed: false))
+        #expect(!LioWelcomeEntry.shouldShow(hasRestoredHistory: false, hasTrip: true, dismissed: false))
+        #expect(!LioWelcomeEntry.shouldShow(hasRestoredHistory: false, hasTrip: false, dismissed: true))
+        for entry in LioWelcomeEntry.allCases {
+            #expect(!entry.title(.english).isEmpty && !entry.title(.chinese).isEmpty)
+            #expect(!entry.starterDraft(.english).isEmpty && !entry.starterDraft(.chinese).isEmpty)
+        }
+    }
 }

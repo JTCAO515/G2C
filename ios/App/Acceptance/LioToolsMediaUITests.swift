@@ -9,7 +9,7 @@ import XCTest
                                "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         app.buttons["lio.tools.translation"].tap()
@@ -32,7 +32,7 @@ import XCTest
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
             app.launchArguments = ["--lio-preview", "--lio-tools-preview", "-cj.ui.language.v1", language]
             app.launch()
-            app.tabBars.buttons[language == "en" ? "Tools" : "工具"].tap()
+            app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"].tap()
             app.buttons["lio.tools.translation"].tap()
             app.buttons["lio.translation.camera-menu"].tap()
             let camera = app.buttons["lio.translation.camera"]

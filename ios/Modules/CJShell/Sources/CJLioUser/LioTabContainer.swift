@@ -2,7 +2,7 @@
 import SwiftUI
 import UIKit
 
-/// The tabs (#1724; floating bar 2026-12-07): Trip, Tools (when the build shows it), Me and Ask Lio. It owns nothing
+/// The tabs (#1724; floating bar 2026-12-07; Wave 1 order): Trips, Toolkit (when the build shows it), Me and Lio. It owns nothing
 /// but the tabs; the chat, the trip pages and the tool pages are passed in, and `router` says which tab is selected.
 /// The router is put in the environment, so any page can open a tool with `LioRouter.open(_:)`.
 ///

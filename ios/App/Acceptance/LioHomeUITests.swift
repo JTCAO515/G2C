@@ -13,7 +13,7 @@ import CryptoKit
                                        "UICTContentSizeCategoryL"]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 app.buttons["lio.tools.payment-guide"].tap()
@@ -95,7 +95,7 @@ import CryptoKit
                                    "UICTContentSizeCategoryL"]
             app.launch()
             defer { app.terminate() }
-            let tools = app.tabBars.buttons[english ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[english ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             let entry = app.buttons["lio.tools.nearby"].exists ? app.buttons["lio.tools.nearby"] : app.buttons["lio.tools.convenience"]
@@ -130,7 +130,7 @@ import CryptoKit
             app.launch()
             defer { app.terminate() }
             let english = language == "en"
-            let tools = app.tabBars.buttons[english ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[english ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             app.buttons["lio.tools.metro-guide"].tap()
@@ -189,7 +189,7 @@ import CryptoKit
             app.launch()
             defer { app.terminate() }
             let english = language == "en"
-            let tools = app.tabBars.buttons[english ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[english ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             let metro = app.buttons["lio.tools.metro-guide"]
@@ -234,7 +234,7 @@ import CryptoKit
                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
         defer { app.terminate() }
-        let tools = app.tabBars.buttons["Tools"]
+        let tools = app.tabBars.buttons["Toolkit"]
         XCTAssertTrue(tools.waitForExistence(timeout: 8))
         tools.tap()
         let metro = app.buttons["lio.tools.metro-guide"]
@@ -276,7 +276,7 @@ import CryptoKit
                     defer { app.terminate() }
                     let english = language == "en"
                     let label = "\(language)-\(appearance)-\(size.hasSuffix("XXXL") ? "ax5" : "default")"
-                    let tools = app.tabBars.buttons[english ? "Tools" : "工具"]
+                    let tools = app.tabBars.buttons[english ? "Toolkit" : "工具箱"]
                     XCTAssertTrue(tools.waitForExistence(timeout: 8))
                     tools.tap()
                     app.buttons["lio.tools.metro-guide"].tap()
@@ -350,7 +350,7 @@ import CryptoKit
                                        "UICTContentSizeCategoryL"]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 app.buttons["lio.tools.metro-guide"].tap()
@@ -424,7 +424,7 @@ import CryptoKit
                                        "UICTContentSizeCategoryL"]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 // #1742: phrases are part of Show Cards, which took over the Phrase Cards card.
@@ -472,7 +472,7 @@ import CryptoKit
                                        "-lio.ui.appearance.v1", appearance, "-UIPreferredContentSizeCategoryName", size]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[en ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[en ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 let support = app.buttons["lio.tools.local-support"]
@@ -560,7 +560,7 @@ import CryptoKit
                                        "UICTContentSizeCategoryL"]
                 app.launch()
                 defer { app.terminate() }
-                let tools = app.tabBars.buttons[en ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[en ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 app.buttons["lio.tools.show-cards"].tap()
@@ -608,7 +608,7 @@ import CryptoKit
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
             app.launch()
             defer { app.terminate() }
-            let tools = app.tabBars.buttons[en ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[en ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 8))
             tools.tap()
             app.buttons["lio.tools.show-cards"].tap()
@@ -672,7 +672,7 @@ import CryptoKit
         app.launchArguments = ["--lio-preview", "--lio-tools-preview", "-cj.ui.language.v1", "en"]
         app.launch()
         defer { app.terminate() }
-        app.tabBars.buttons["Tools"].tap()
+        app.tabBars.buttons["Toolkit"].tap()
         app.buttons["lio.tools.translation"].tap()
         let editor = app.textViews["lio.translation.input"]
         XCTAssertTrue(editor.waitForExistence(timeout: 6))
@@ -693,7 +693,7 @@ import CryptoKit
                 app.launchArguments = ["--lio-preview", "--lio-tools-preview", "-cj.ui.language.v1", language,
                                        "-lio.ui.appearance.v1", appearance]
                 app.launch()
-                let tools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+                let tools = app.tabBars.buttons[language == "en" ? "Toolkit" : "工具箱"]
                 XCTAssertTrue(tools.waitForExistence(timeout: 8))
                 tools.tap()
                 let translation = app.buttons["lio.tools.translation"]
@@ -708,7 +708,7 @@ import CryptoKit
                 screenshot.name = "translation-\(language)-\(appearance)"
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
-                app.tabBars.buttons[language == "en" ? "Ask Lio" : "问 Lio"].tap()
+                app.tabBars.buttons["Lio"].tap()
                 XCTAssertTrue(lioComposerReady(app, timeout: 6, greeting: true), app.debugDescription)
                 app.terminate()
             }
@@ -1646,8 +1646,8 @@ import CryptoKit
 
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
         let send = app.buttons["lio.send"]
-        let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
+        let chat = app.tabBars.buttons["Lio"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
         func reply(_ text: String) {
             XCTAssertTrue(app.staticTexts[text].waitForExistence(timeout: 10), app.debugDescription)
         }
@@ -1823,8 +1823,8 @@ import CryptoKit
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
             app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language]
             app.launch()
-            XCTAssertTrue(app.tabBars.buttons[chinese ? "行程" : "Trip"].waitForExistence(timeout: 12))
-            app.tabBars.buttons[chinese ? "行程" : "Trip"].tap()
+            XCTAssertTrue(app.tabBars.buttons[chinese ? "行程" : "Trips"].waitForExistence(timeout: 12))
+            app.tabBars.buttons[chinese ? "行程" : "Trips"].tap()
             XCTAssertTrue(app.staticTexts[chinese ? "还没有行程" : "No trips yet"].waitForExistence(timeout: 8))
             let chat = app.buttons[chinese ? "和 Lio 聊聊" : "Chat with Lio"]
             XCTAssertTrue(chat.isHittable)
@@ -1860,7 +1860,7 @@ import CryptoKit
                                        "-lio.ui.appearance.v1", appearance]
                 app.launchEnvironment = ["G2C_LIO_PREVIEW_TRIP": "__LIO_RECORDED_TRIP_FIXTURE__"]
                 app.launch()
-                let tab = app.tabBars.buttons[language == "en" ? "Trip" : "行程"]
+                let tab = app.tabBars.buttons[language == "en" ? "Trips" : "行程"]
                 XCTAssertTrue(tab.waitForExistence(timeout: 12))
                 tab.tap()
                 let card = app.buttons["Draft"]
@@ -2159,8 +2159,8 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        XCTAssertTrue(app.tabBars.buttons["Trip"].waitForExistence(timeout: 12))
-        app.tabBars.buttons["Trip"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Trips"].waitForExistence(timeout: 12))
+        app.tabBars.buttons["Trips"].tap()
         let trip = app.buttons["Draft"]
         XCTAssertTrue(trip.waitForExistence(timeout: 8), app.debugDescription)
         trip.tap()
@@ -2199,7 +2199,7 @@ import CryptoKit
         XCTAssertFalse(app.staticTexts["Earlier plan"].exists)
         XCTAssertFalse(app.staticTexts["Earlier stop"].exists)
 
-        app.tabBars.buttons["Ask Lio"].tap()
+        app.tabBars.buttons["Lio"].tap()
         XCTAssertTrue(viewTrip.waitForExistence(timeout: 8))
         viewTrip.tap()
         XCTAssertTrue(app.staticTexts["Trip unavailable"].waitForExistence(timeout: 8), app.debugDescription)
@@ -2536,10 +2536,10 @@ import CryptoKit
             XCTAssertEqual(app.staticTexts["lio.name"].frame.midX, window.midX, accuracy: 2)
             XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
 
-            // Composer and tab bar: same outer edges, 12pt apart, tab order Trip, Tools, Me, Ask Lio.
+            // Composer and tab bar: same outer edges, 12pt apart, tab order Trips, Toolkit, Me, Lio.
             let bar = app.tabBars.firstMatch
             XCTAssertTrue(bar.exists, app.debugDescription)
-            let labels = en ? ["Trip", "Tools", "Me", "Ask Lio"] : ["行程", "工具", "我的", "问 Lio"]
+            let labels = en ? ["Trips", "Toolkit", "Me", "Lio"] : ["行程", "工具箱", "我的", "Lio"]
             let tabs = labels.map { bar.buttons[$0] }
             for tab in tabs { XCTAssertTrue(tab.exists, tab.debugDescription) }
             for pair in zip(tabs, tabs.dropFirst()) { XCTAssertLessThan(pair.0.frame.midX, pair.1.frame.midX) }
@@ -3045,7 +3045,7 @@ import CryptoKit
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 4))
             app.alerts.firstMatch.buttons[en ? "Cancel" : "取消"].tap()
             XCTAssertEqual(toggle.label, en ? "Turn off AI processing" : "关闭 AI 处理", "cancel keeps it on")
-            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
+            app.tabBars.buttons["Lio"].tap()
             XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 6))
             XCTAssertFalse(app.descendants(matching: .any)["lio.consent.ai-off"].exists, "the notice is gone")
 
@@ -3067,7 +3067,7 @@ import CryptoKit
             offAlert.buttons[en ? "Turn off AI processing" : "关闭 AI 处理"].tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Turn on" : "开启"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
-            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
+            app.tabBars.buttons["Lio"].tap()
             XCTAssertTrue(off.waitForExistence(timeout: 6), "the notice is back after withdrawing")
             XCTAssertFalse(app.buttons["lio.voice"].isEnabled, "Voice is stopped again")
             let withdrawn = XCTAttachment(screenshot: app.screenshot()); withdrawn.name = "ai-withdrawn-\(language)"
@@ -3079,7 +3079,7 @@ import CryptoKit
             app.alerts.firstMatch.buttons[en ? "Turn on" : "开启"].tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Turn off AI processing" : "关闭 AI 处理"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
-            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
+            app.tabBars.buttons["Lio"].tap()
             XCTAssertTrue(app.buttons["lio.chat.settings"].waitForExistence(timeout: 6))
             XCTAssertFalse(off.exists, "on again: the notice is gone")
         }
@@ -3135,7 +3135,7 @@ import CryptoKit
                 }
                 payment.tap()
                 if toolsShown {
-                    let tools = app.tabBars.buttons[en ? "Tools" : "工具"]
+                    let tools = app.tabBars.buttons[en ? "Toolkit" : "工具箱"]
                     XCTAssertTrue(tools.waitForExistence(timeout: 6))
                     XCTAssertTrue(tools.isSelected, "the button opened its tool")
                 } else {
@@ -3220,7 +3220,7 @@ import CryptoKit
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "tool-cards-\(language)"; shot.lifetime = .keepAlways; add(shot)
             metro.tap()
-            let tools = app.tabBars.buttons[en ? "Tools" : "工具"]
+            let tools = app.tabBars.buttons[en ? "Toolkit" : "工具箱"]
             XCTAssertTrue(tools.waitForExistence(timeout: 6) && tools.isSelected, "the card opened its tool")
         }
     }
@@ -3388,7 +3388,7 @@ import CryptoKit
                        : "你好，我是 Lio。告诉我城市、天数和喜好，我帮你排好每天去哪、怎么走。这次想去哪儿？")
         XCTAssertFalse(app.textViews["lio.question"].exists)
         XCTAssertFalse(app.navigationBars.firstMatch.exists)
-        XCTAssertTrue(app.tabBars.buttons[language == "en" ? "Trip" : "行程"].exists)
+        XCTAssertTrue(app.tabBars.buttons[language == "en" ? "Trips" : "行程"].exists)
         XCTAssertFalse(app.buttons["lio.send"].exists)
         XCTAssertTrue(app.buttons["lio.voice"].exists)
 
@@ -3825,7 +3825,7 @@ import CryptoKit
             XCTAssertEqual(composer.value as? String,
                            chinese ? "调整「北京三日行」第 1 天：" : "Change day 1 of “Three days in Beijing”: ")
 
-            showLioTab(app, ["Trip", "行程"])
+            showLioTab(app, ["Trips", "行程"])
             let row = element("lio.plan.saved-row")
             XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
             row.tap()
@@ -3840,7 +3840,7 @@ import CryptoKit
             XCTAssertTrue(element("lio.plan.saved").waitForNonExistence(timeout: 5))
             XCTAssertEqual(composer.value as? String,
                            chinese ? "调整「北京三日行」第 1 天：" : "Change day 1 of “Three days in Beijing”: ")
-            showLioTab(app, ["Trip", "行程"])
+            showLioTab(app, ["Trips", "行程"])
             XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
             row.press(forDuration: 1.2)
             let remove = app.buttons[chinese ? "从行程中移除" : "Remove from Trips"]
@@ -4308,7 +4308,7 @@ import CryptoKit
    }
   }
   let pending = app.staticTexts[chinese ? "出发日期待定":"Start date not set"]
-  let chat = app.tabBars.buttons[chinese ? "问 Lio":"Ask Lio"]
+  let chat = app.tabBars.buttons["Lio"]
   ask("Plan three days, dates not set")
   XCTAssertTrue(pending.waitForExistence(timeout:12),app.debugDescription)
   captureCalendarWire(app,"calendar-http-card-before-audit",chinese)
@@ -4381,7 +4381,7 @@ import CryptoKit
 @MainActor private func showLioSettings(_ app: XCUIApplication) {
     let entry = app.buttons["lio.chat.settings"]
     if !(entry.exists && entry.isHittable) {
-        let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Ask Lio", "问 Lio"])).firstMatch
+        let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Lio"])).firstMatch
         XCTAssertTrue(chat.waitForExistence(timeout: 12), app.debugDescription)
         chat.tap()
     }

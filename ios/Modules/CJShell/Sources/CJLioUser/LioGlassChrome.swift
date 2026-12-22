@@ -19,7 +19,8 @@ enum LioGlassPalette {
     static let ring = dynamic(light: 0x6A5869, dark: 0xCDBDD2, alpha: 0.42)
     /// The plus ring's fill while the attachment menu is open.
     static let ringActive = dynamic(light: 0xB9A2D0, dark: 0x8A73A0, alpha: 0.32)
-    /// The selected-tab short line: white, edged with a hairline of grey-purple so it stays visible on light glass.
+    /// The selected-tab short line and subtle pill wash for clearer hierarchy on the thinner glass bar.
+    static let selectedFill = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF, alpha: 0.52, darkAlpha: 0.14)
     static let marker = Color.white
     static let markerEdge = dynamic(light: 0x6A5869, dark: 0x2A2030, alpha: 0.35)
 
@@ -61,11 +62,11 @@ enum LioGlassMetrics {
     static let maxBarWidth: CGFloat = 560
     static let headerCircle: CGFloat = 48
     static let portrait: CGFloat = 64
-    static let tabHeight: CGFloat = 56
-    static let askWidth: CGFloat = 72
-    static let tabGap: CGFloat = 13
-    /// The tab bar sits this far into the home-indicator area, as in the design (bottom edge 21pt above the screen's).
-    static let tabIntoHomeArea: CGFloat = 13
+    static let tabHeight: CGFloat = 52
+    static let askWidth: CGFloat = 64
+    static let tabGap: CGFloat = 10
+    /// The tab bar sits this far into the home-indicator area while keeping ≥44pt comfortable touch height.
+    static let tabIntoHomeArea: CGFloat = 15
     static let composerHeight: CGFloat = 44
     static let composerToTabs: CGFloat = 12
     static let ring: CGFloat = 31
@@ -443,8 +444,8 @@ struct LioTabBarHost: UIViewRepresentable {
     }
 }
 
-/// Trip, Tools and Me in one glass pill, Ask Lio in a shorter pill. Both are 56pt high with the same 28pt
-/// curve; the router's selected tab drives the look.
+/// Trips, Toolkit and Me in one slim glass pill, Lio in a companion pill on the right. Both are 52pt high
+/// (≥44pt touch target); the router's selected tab drives the look and labels refresh immediately on language switch.
 struct LioFloatingTabBar: View {
     let language: LioLanguage
     let toolsShown: Bool
@@ -457,18 +458,19 @@ struct LioFloatingTabBar: View {
 
     var body: some View {
         HStack(spacing: LioGlassMetrics.tabGap) {
-            HStack(spacing: 0) {
-                item(.trips, title: language.text("Trip", "行程"), symbol: "calendar")
+            HStack(spacing: 2) {
+                item(.trips, title: LioTabCopy.title(.trips, language: language), symbol: LioTabCopy.symbol(.trips))
                 if toolsShown {
-                    item(.tools, title: LioToolCatalog.title(language), symbol: "circle.grid.2x2")
+                    item(.tools, title: LioTabCopy.title(.tools, language: language), symbol: LioTabCopy.symbol(.tools))
                 }
-                item(.me, title: language.text("Me", "我的"), symbol: "person.crop.circle")
+                item(.me, title: LioTabCopy.title(.me, language: language), symbol: LioTabCopy.symbol(.me))
             }
+            .padding(.horizontal, 4)
             .frame(maxWidth: .infinity)
             .frame(height: LioGlassMetrics.tabHeight)
             .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
             .lioHandoffEntrance(.tabBar)
-            askLio
+            lioPill
                 .frame(width: LioGlassMetrics.askWidth, height: LioGlassMetrics.tabHeight)
                 .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
                 .lioHandoffEntrance(.askLio)
@@ -489,64 +491,70 @@ struct LioFloatingTabBar: View {
         return Button { select(tab) } label: {
             VStack(spacing: 0) {
                 Image(systemName: symbol)
-                    .font(.system(size: 22, weight: selected ? .semibold : .regular))
+                    .font(.system(size: 19, weight: selected ? .semibold : .regular))
                     .accessibilityHidden(true)
-                    .frame(height: 26)
-                    .padding(.top, 4)
+                    .frame(height: 22)
+                    .padding(.top, 5)
                 LioTabCaption(title: title, selected: selected, color: color)
                     .padding(.top, 1)
                 Capsule()
                     .fill(LioGlassPalette.marker)
                     .overlay { Capsule().stroke(LioGlassPalette.markerEdge, lineWidth: 0.5) }
-                    .frame(width: 19, height: 1.7)
-                    .padding(.top, 3)
+                    .frame(width: 16, height: 1.7)
+                    .padding(.top, 2)
                     .opacity(selected ? 1 : 0)
                 Spacer(minLength: 0)
             }
             .foregroundStyle(color)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+            .background {
+                if selected {
+                    Capsule()
+                        .fill(LioGlassPalette.selectedFill)
+                        .padding(.vertical, 4)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
-        .accessibilityIdentifier("lio.tab.\(identifier(tab))")
+        .accessibilityIdentifier(LioTabCopy.identifier(tab))
     }
 
-    private var askLio: some View {
+    private var lioPill: some View {
         let selected = selection == .chat
-        let title = language.text("Ask Lio", "问 Lio")
+        let title = LioTabCopy.title(.chat, language: language)
         return Button { select(.chat) } label: {
             VStack(spacing: 0) {
-                LioPortrait(size: 32)
+                LioPortrait(size: 28)
                     .overlay { Circle().stroke(Color.white, lineWidth: 2).opacity(selected ? 1 : 0) }
                     .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: LioGlassMetrics.portraitShadowBlur, y: 1)
-                    .frame(height: 32)
-                    .padding(.top, 2)
+                    .frame(height: 28)
+                    .padding(.top, 4)
                 LioTabCaption(title: title, selected: selected,
                               color: selected ? LioGlassPalette.selected : LioGlassPalette.muted)
                     .padding(.top, 1)
                 Spacer(minLength: 0)
             }
             .foregroundStyle(selected ? LioGlassPalette.selected : LioGlassPalette.muted)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+            .background {
+                if selected {
+                    Capsule()
+                        .fill(LioGlassPalette.selectedFill)
+                        .padding(.vertical, 4)
+                        .padding(.horizontal, 4)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer()
-        .accessibilityIdentifier("lio.tab.chat")
-    }
-
-    private func identifier(_ tab: LioTab) -> String {
-        switch tab {
-        case .chat: "chat"
-        case .trips: "trips"
-        case .tools: "tools"
-        case .me: "me"
-        }
+        .accessibilityIdentifier(LioTabCopy.identifier(.chat))
     }
 }
 #endif

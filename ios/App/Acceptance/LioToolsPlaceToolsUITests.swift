@@ -33,24 +33,42 @@ import XCTest
         app.terminate()
 
         let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment", "3", "12"]
+        let quickIDs = ["scan", "translation", "taxi", "metro-guide", "roadbook", "nearby"]
+        let picksIDs = ["hotels", "food", "sights", "all"]
+        let sectionIDs = ["payment-guide", "show-cards", "convenience", "local-support"]
         for language in ["en", "zh-Hans"] {
             for appearance in ["light", "dark"] {
                 launch(enabled + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance])
-                // #2311: the grouped layout has the same cards plus Local Support, in four groups.
-                XCTAssertEqual(Set(cards()), Set(original + ["lio.tools.local-support"]))
-                for group in ["transit", "eatStay", "talkPay", "help"] {
+                // Wave 1 Toolkit: fixed 6 quick slots, Lio's Picks, and categorized sections without standalone hotels/returnHotel.
+                XCTAssertTrue(app.staticTexts["lio.tools.quick.title"].exists)
+                XCTAssertTrue(app.staticTexts["lio.tools.picks.title"].exists)
+                XCTAssertFalse(app.staticTexts["lio.tools.suggestions.title"].exists)
+                for id in quickIDs {
+                    XCTAssertTrue(app.buttons["lio.tools." + id].exists, id)
+                }
+                for id in picksIDs {
+                    XCTAssertTrue(app.buttons["lio.tools.picks." + id].exists, id)
+                }
+                for group in ["money", "talk", "help"] {
                     XCTAssertTrue(app.staticTexts["lio.tools.group." + group].exists, group)
                 }
+                for id in sectionIDs {
+                    XCTAssertTrue(app.buttons["lio.tools." + id].exists, id)
+                }
+                XCTAssertFalse(app.buttons["lio.tools.hotels"].exists)
+                XCTAssertFalse(app.buttons["lio.tools.return-hotel"].exists)
                 capture("ru-1-\(language)-\(appearance)")
                 if language == "en", appearance == "light" {
-                    for id in ids + ["local-support"] {
-                        let card = app.buttons["lio.tools." + id]
+                    let routes = (quickIDs + sectionIDs).map { "lio.tools." + $0 }
+                        + picksIDs.map { "lio.tools.picks." + $0 }
+                    for identifier in routes {
+                        let card = app.buttons[identifier]
                         for _ in 0..<8 where !card.isHittable { app.swipeUp() }
                         for _ in 0..<8 where !card.isHittable { app.swipeDown() }
-                        XCTAssertTrue(card.isHittable, id)
+                        XCTAssertTrue(card.isHittable, identifier)
                         card.tap()
                         let back = app.navigationBars.firstMatch.buttons.firstMatch
-                        XCTAssertTrue(back.waitForExistence(timeout: 6), id)
+                        XCTAssertTrue(back.waitForExistence(timeout: 6), identifier)
                         back.tap()
                     }
                 }
@@ -70,8 +88,12 @@ import XCTest
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools"]
-        let heading = app.staticTexts["lio.tools.suggestions.title"]
+        let legacyHeading = app.staticTexts["lio.tools.suggestions.title"]
+        let quickHeading = app.staticTexts["lio.tools.quick.title"]
+        let picksHeading = app.staticTexts["lio.tools.picks.title"]
         let suggested = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.suggestion.'"))
+        let quickIDs = ["scan", "translation", "taxi", "metro-guide", "roadbook", "nearby"]
+        let picksIDs = ["hotels", "food", "sights", "all"]
         func launch(_ arguments: [String], language: String = "en", appearance: String = "light") {
             app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance] + arguments
             app.launch()
@@ -83,50 +105,72 @@ import XCTest
             attachment.lifetime = .keepAlways
             add(attachment)
         }
-        func checkOrder(_ expected: String...) {
-            XCTAssertEqual(suggested.allElementsBoundByIndex.map(\.identifier),
-                           expected.map { "lio.tools.suggestion." + $0 })
+        func assertToolkitSurface() {
+            XCTAssertFalse(legacyHeading.exists)
+            XCTAssertEqual(suggested.count, 0)
+            XCTAssertTrue(quickHeading.exists)
+            XCTAssertTrue(picksHeading.exists)
+            for id in quickIDs {
+                XCTAssertTrue(app.buttons["lio.tools." + id].exists, id)
+            }
+            for id in picksIDs {
+                XCTAssertTrue(app.buttons["lio.tools.picks." + id].exists, id)
+            }
         }
         launch([])
-        XCTAssertFalse(heading.exists)
-        checkOrder()
+        XCTAssertFalse(legacyHeading.exists)
+        XCTAssertFalse(quickHeading.exists)
+        XCTAssertFalse(picksHeading.exists)
+        XCTAssertFalse(app.buttons["lio.tools.arrival-banner"].exists)
+        XCTAssertEqual(suggested.count, 0)
         capture("ru-2-off")
         app.terminate()
 
         let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment"]
         launch(enabled + ["0", "12"])
-        XCTAssertTrue(heading.exists)
-        checkOrder("payment-guide", "metro-guide", "translation")
+        assertToolkitSurface()
+        XCTAssertFalse(app.buttons["lio.tools.arrival-banner"].exists)
         capture("ru-2-before-trip")
         app.terminate()
 
+        launch(enabled + ["1", "12"])
+        assertToolkitSurface()
+        // Without G2CArrivalModeEnabled, the arrival banner stays gated off even on arrival day.
+        XCTAssertFalse(app.buttons["lio.tools.arrival-banner"].exists)
+        app.terminate()
+
         launch(enabled + ["2", "11"])
-        checkOrder("show-cards", "translation")
+        assertToolkitSurface()
         capture("ru-2-lunch")
-        app.buttons["lio.tools.suggestion.show-cards"].tap()
+        let showCards = app.buttons["lio.tools.show-cards"]
+        for _ in 0..<8 where !showCards.isHittable { app.swipeUp() }
+        showCards.tap()
+        let dining = app.buttons["lio.phrases.category.dining"]
+        XCTAssertTrue(dining.waitForExistence(timeout: 6))
+        dining.tap()
         XCTAssertTrue(app.buttons["lio.phrases.card.dining-menu"].waitForExistence(timeout: 6))
         app.terminate()
 
         launch(enabled + ["2", "15"])
-        checkOrder("translation", "metro-guide")
+        assertToolkitSurface()
         app.terminate()
 
         launch(enabled + ["3", "12"])
-        XCTAssertFalse(heading.exists)
-        checkOrder()
+        assertToolkitSurface()
         app.terminate()
 
         for (language, appearance) in [("en", "light"), ("en", "dark"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
             launch(enabled + ["0", "12"], language: language, appearance: appearance)
-            XCTAssertTrue(heading.exists)
-            checkOrder("payment-guide", "metro-guide", "translation")
+            assertToolkitSurface()
             capture("ru-2-\(language)-\(appearance)")
             app.terminate()
         }
 
         launch(enabled + ["0", "12", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
-        let first = app.buttons["lio.tools.suggestion.payment-guide"]
-        XCTAssertTrue(first.exists && first.frame.height >= 44)
+        for id in ["lio.tools.scan", "lio.tools.picks.hotels", "lio.tools.picks.all"] {
+            let control = app.buttons[id]
+            XCTAssertTrue(control.exists && control.frame.height >= 44, id)
+        }
         capture("ru-2-accessibility")
     }
 
@@ -238,8 +282,8 @@ import XCTest
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
             app.launchArguments = base + extra
             app.launch()
-            XCTAssertTrue(app.tabBars.buttons["Tools"].waitForExistence(timeout: 8))
-            app.tabBars.buttons["Tools"].tap()
+            XCTAssertTrue(app.tabBars.buttons["Toolkit"].waitForExistence(timeout: 8))
+            app.tabBars.buttons["Toolkit"].tap()
             return app
         }
         let on = launch(["--lio-place-tools-preview"])

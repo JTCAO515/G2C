@@ -24,6 +24,21 @@ struct LioToolsView: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     /// Pages open when no router is present (previews).
     @State private var localPath: [LioRoute] = []
+    @AppStorage(LioArrivalProgress.storageKey) private var storedArrivalProgress = ""
+    @State private var dismissedArrivalScope = ""
+    @State private var dismissedArrivalKeys: Set<String> = []
+    @State private var manuallyExpandedArrival = false
+
+    private var arrivalDismissScope: String {
+        LioStageBannerDismissals.scope(for: roadbookDirectory)
+    }
+
+    private var activeDismissedArrivalKeys: Set<String> {
+        let scope = arrivalDismissScope
+        return dismissedArrivalScope == scope
+            ? dismissedArrivalKeys
+            : LioArrivalBannerDismissal.dismissedKeys(scope: scope)
+    }
 
     private var context: LioToolContext {
         var context = LioToolContext(language: language)
@@ -65,46 +80,6 @@ struct LioToolsView: View {
         return LioRedesignFlags.current[.toolsGroups]
     }
 
-    private func suggestions(_ context: LioToolContext, visible: [LioTool]) -> some View {
-        TimelineView(.everyMinute) { clock in
-            let (stage, hour) = suggestionMoment(context, now: clock.date)
-            let tools = LioToolSuggestions.pick(stage: stage, hour: hour, available: Set(visible))
-            if !tools.isEmpty {
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    heading(language.text("Useful right now", "此刻用得上"))
-                        .accessibilityIdentifier("lio.tools.suggestions.title")
-                    toolButtons(tools) { tool in
-                        if let route = LioToolSuggestions.route(for: tool, stage: stage, hour: hour) {
-                            Button {
-                                path.wrappedValue.append(route)
-                            } label: {
-                                toolTitle(tool)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(tool.name(language))
-                            .accessibilityIdentifier("lio.tools.suggestion." + tool.rawValue)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private func suggestionMoment(_ context: LioToolContext, now: Date) -> (LioTripStage, Int) {
-        #if DEBUG
-        let arguments = context.arguments
-        if let index = arguments.firstIndex(of: "--lio-rd-suggestion-moment"), arguments.count > index + 2,
-           let rawStage = Int(arguments[index + 1]), let stage = LioTripStage(rawValue: rawStage),
-           let hour = Int(arguments[index + 2]), (0...23).contains(hour) {
-            return (stage, hour)
-        }
-        #endif
-        let (profile, today) = context.travelProfile(now: now)
-        let phase = profile.tripPhase
-            ?? LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
-        return (phase.stage, Calendar.autoupdatingCurrent.component(.hour, from: now))
-    }
-
     private var columnCount: Int { typeSize.isAccessibilitySize ? 1 : 2 }
 
     /// The cards in rows of `columns`.
@@ -112,34 +87,110 @@ struct LioToolsView: View {
         stride(from: 0, to: tools.count, by: columns).map { Array(tools[$0..<min($0 + columns, tools.count)]) }
     }
 
+    private func arrivalBannerSection(_ context: LioToolContext, visible: [LioTool]) -> some View {
+        TimelineView(.everyMinute) { clock in
+            let (profile, today) = context.travelProfile(now: clock.date)
+            let phase = profile.tripPhase
+                ?? LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
+            let tripKey = LioArrivalBannerDismissal.tripKey(tripID: profile.currentTrip?.id, arrival: profile.arrival)
+            let arrivalAvailable = visible.contains(.arrival)
+            let stage = forcedSuggestionStage(context) ?? phase.stage
+            let progress = LioArrivalProgress(stored: storedArrivalProgress)
+            let scope = arrivalDismissScope
+            let currentDismissed = activeDismissedArrivalKeys
+            let manual = (dismissedArrivalScope == scope && manuallyExpandedArrival) || debugForcesArrivalBanner(context)
+            if LioArrivalBannerDismissal.shouldShow(stage: stage,
+                                                  arrivalToolAvailable: arrivalAvailable,
+                                                  tripKey: tripKey,
+                                                  dismissedKeys: currentDismissed,
+                                                  manuallyExpanded: manual),
+               let route = LioRoute(tool: .arrival) {
+                LioArrivalBannerView(
+                    language: language,
+                    doneCount: progress.doneCount,
+                    totalCount: LioArrivalStep.allCases.count,
+                    open: { path.wrappedValue.append(route) },
+                    dismiss: {
+                        LioArrivalBannerDismissal.dismiss(tripKey, scope: scope)
+                        var updated = currentDismissed
+                        updated.insert(tripKey)
+                        dismissedArrivalScope = scope
+                        dismissedArrivalKeys = updated
+                        manuallyExpandedArrival = false
+                    }
+                )
+            } else if LioArrivalBannerDismissal.canRestore(stage: stage,
+                                                           arrivalToolAvailable: arrivalAvailable,
+                                                           tripKey: tripKey,
+                                                           dismissedKeys: currentDismissed,
+                                                           manuallyExpanded: manual) {
+                Button {
+                    dismissedArrivalScope = scope
+                    manuallyExpandedArrival = true
+                } label: {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Image(systemName: "airplane.arrival")
+                            .font(.footnote.weight(.semibold))
+                            .accessibilityHidden(true)
+                        Text(language.text("Show arrival checklist (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                                           "展开落地清单（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）"))
+                            .font(.footnote.weight(.medium))
+                    }
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .padding(.horizontal, LioTheme.Spacing.sm)
+                    .frame(minHeight: 44)
+                    .lioCard(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.tools.arrival.restore")
+            }
+        }
+    }
+
+    private func forcedSuggestionStage(_ context: LioToolContext) -> LioTripStage? {
+        #if DEBUG
+        let arguments = context.arguments
+        if let index = arguments.firstIndex(of: "--lio-rd-suggestion-moment"), arguments.count > index + 1,
+           let rawStage = Int(arguments[index + 1]), let stage = LioTripStage(rawValue: rawStage) {
+            return stage
+        }
+        #endif
+        return nil
+    }
+
+    private func debugForcesArrivalBanner(_ context: LioToolContext) -> Bool {
+        #if DEBUG
+        return context.arguments.contains("--lio-toolkit-show-arrival")
+        #else
+        return false
+        #endif
+    }
+
     var body: some View {
         let context = context
         let availability = context.availability()
         // Cards are the nine tools of #1980; a route also opens a tool that has no card of its own.
         let visible = LioToolCatalog.visible(availability)
+        let visibleSet = Set(visible)
         let cards = shownCards(availability, visible: visible, context: context)
+        let pageTitle = LioTabCopy.title(.tools, language: language)
         NavigationStack(path: path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                    Text(LioToolCatalog.title(language))
+                    Text(pageTitle)
                         .font(LioTheme.display(.largeTitle).bold())
                         .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityAddTraits(.isHeader)
                     if redesignGroups {
-                        let home = LioToolCatalog.home(cards: cards, visible: visible)
-                        if !home.quick.isEmpty {
-                            quickAccess(home.quick)
-                        }
-                        suggestions(context, visible: visible)
-                        ForEach(home.sections) { section in
+                        arrivalBannerSection(context, visible: visible)
+                        toolkitQuickGrid(visible: visibleSet)
+                        picksSection
+                        ForEach(LioToolkitLayout.sections(visible: visible)) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                                heading(section.group.title(language))
-                                    .accessibilityIdentifier("lio.tools.group." + section.group.rawValue)
+                                heading(section.id.title(language))
+                                    .accessibilityIdentifier("lio.tools.group." + section.id.rawValue)
                                 grid(section.tools, grouped: true)
-                                ForEach(LioToolCatalog.shortcuts(in: section, visible: visible), id: \.self) { tool in
-                                    shortcut(tool)
-                                }
                             }
                         }
                     } else {
@@ -161,7 +212,7 @@ struct LioToolsView: View {
                     LioAskLioBar(context: "", language: language)
                 }
             }
-            .navigationTitle(LioToolCatalog.title(language))
+            .navigationTitle(pageTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: LioRoute.self) { route in
@@ -170,6 +221,135 @@ struct LioToolsView: View {
             }
         }
         .tint(LioTheme.vermilion)
+        .onAppear {
+            let scope = arrivalDismissScope
+            dismissedArrivalScope = scope
+            dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: scope)
+        }
+        .onChange(of: arrivalDismissScope) { _, newScope in
+            dismissedArrivalScope = newScope
+            dismissedArrivalKeys = LioArrivalBannerDismissal.dismissedKeys(scope: newScope)
+            manuallyExpandedArrival = false
+        }
+    }
+
+    private func toolkitQuickGrid(visible: Set<LioTool>) -> some View {
+        let slots = LioToolkitLayout.QuickSlot.allCases
+        let columns = typeSize.isAccessibilitySize ? 1 : (typeSize >= .xxLarge ? 2 : 3)
+        let rows = stride(from: 0, to: slots.count, by: columns).map {
+            Array(slots[$0..<min($0 + columns, slots.count)])
+        }
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            heading(language.text("Quick access", "快捷工具"))
+                .accessibilityIdentifier("lio.tools.quick.title")
+            Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
+                ForEach(rows, id: \.first?.id) { row in
+                    GridRow {
+                        ForEach(row) { slot in
+                            quickTile(slot, visible: visible)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func quickTile(_ slot: LioToolkitLayout.QuickSlot, visible: Set<LioTool>) -> some View {
+        let tool = slot.tool(visible: visible)
+        let isAvailable = visible.contains(tool)
+        if let route = slot.route(visible: visible) {
+            let label = slot.title(language)
+            let subtitle = slot.subtitle(language)
+            let hint = isAvailable
+                ? subtitle
+                : language.text("Not available in this version", "当前版本暂未开启")
+            routeLink(route,
+                      identifier: tool.identifier,
+                      accessibilityLabel: "\(label), \(hint)") {
+                VStack(spacing: 6) {
+                    Image(systemName: slot.symbol)
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(isAvailable ? LioGlassPalette.ink : LioTheme.inkSecondary)
+                        .frame(height: 24)
+                        .accessibilityHidden(true)
+                    Text(label)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isAvailable ? LioTheme.ink : LioTheme.inkSecondary)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, 6)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, minHeight: 74, maxHeight: .infinity)
+                .opacity(isAvailable ? 1 : 0.65)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                .contentShape(Rectangle())
+            }
+        }
+    }
+
+    private var picksSection: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            HStack(alignment: .center) {
+                heading(LioToolkitLayout.picksTitle(language))
+                    .accessibilityIdentifier("lio.tools.picks.title")
+                Spacer(minLength: 8)
+                if let route = LioToolkitLayout.PicksSlot.all.route {
+                    routeLink(route,
+                              identifier: LioToolkitLayout.PicksSlot.all.identifier,
+                              accessibilityLabel: "\(LioToolkitLayout.picksTitle(language)), \(LioToolkitLayout.PicksSlot.all.title(language))") {
+                        HStack(spacing: 4) {
+                            Text(LioToolkitLayout.PicksSlot.all.title(language))
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(LioTheme.vermilion)
+                            Image(systemName: "chevron.right")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                }
+            }
+            let cards = LioToolkitLayout.PicksSlot.primaryCards
+            let columns = typeSize.isAccessibilitySize ? 1 : 3
+            let rows = stride(from: 0, to: cards.count, by: columns).map {
+                Array(cards[$0..<min($0 + columns, cards.count)])
+            }
+            Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
+                ForEach(rows, id: \.first?.id) { row in
+                    GridRow {
+                        ForEach(row) { slot in
+                            if let route = slot.route {
+                                routeLink(route,
+                                          identifier: slot.identifier,
+                                          accessibilityLabel: "\(LioToolkitLayout.picksTitle(language)), \(slot.title(language))") {
+                                    VStack(spacing: 5) {
+                                        Image(systemName: slot.symbol)
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundStyle(LioGlassPalette.ink)
+                                            .frame(height: 22)
+                                            .accessibilityHidden(true)
+                                        Text(slot.title(language))
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(LioTheme.ink)
+                                            .multilineTextAlignment(.center)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 10)
+                                    .frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity)
+                                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                                    .contentShape(Rectangle())
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private func heading(_ title: String) -> some View {
@@ -178,58 +358,6 @@ struct LioToolsView: View {
             .foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
-    }
-
-    private func quickAccess(_ tools: [LioTool]) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            heading(language.text("Quick access", "常用工具"))
-            toolButtons(tools) { tool in
-                link(tool, identifier: tool.identifier) {
-                    toolTitle(tool)
-                }
-            }
-        }
-    }
-
-    private func toolButtons<Content: View>(_ tools: [LioTool],
-                                             @ViewBuilder button: @escaping (LioTool) -> Content) -> some View {
-        let columns = typeSize >= .xxLarge ? 1 : (tools.count == 3 ? 3 : 2)
-        return Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
-            ForEach(rows(tools, columns: columns), id: \.self) { row in
-                GridRow {
-                    ForEach(row, id: \.self) { tool in button(tool) }
-                }
-            }
-        }
-    }
-
-    private func toolTitle(_ tool: LioTool) -> some View {
-        Text(tool.name(language))
-            .font(.subheadline.bold())
-            .foregroundStyle(LioTheme.ink)
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(LioTheme.Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-            .contentShape(Rectangle())
-    }
-
-    private func shortcut(_ tool: LioTool) -> some View {
-        link(tool, identifier: "lio.shortcut." + tool.rawValue) {
-            HStack {
-                Text(tool.name(language))
-                    .font(.body)
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote)
-            }
-            .padding(.horizontal, LioTheme.Spacing.md)
-            .padding(.vertical, LioTheme.Spacing.xs)
-            .frame(minHeight: 44)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-        }
     }
 
     /// An eager grid preserves offscreen cards for the Dynamic Type audit (#1742).
@@ -261,14 +389,19 @@ struct LioToolsView: View {
     @ViewBuilder private func link<Content: View>(_ tool: LioTool, identifier: String,
                                                   @ViewBuilder label: () -> Content) -> some View {
         if let route = LioRoute(tool: tool) {
-            NavigationLink(value: route, label: label)
-                .contentShape(Rectangle())
-                .buttonStyle(LioToolCardStyle())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(tool.accessibilityLabel(language))
-                .accessibilityAddTraits(.isButton)
-                .accessibilityIdentifier(identifier)
+            routeLink(route, identifier: identifier, accessibilityLabel: tool.accessibilityLabel(language), label: label)
         }
+    }
+
+    private func routeLink<Content: View>(_ route: LioRoute, identifier: String, accessibilityLabel: String,
+                                          @ViewBuilder label: () -> Content) -> some View {
+        NavigationLink(value: route, label: label)
+            .contentShape(Rectangle())
+            .buttonStyle(LioToolCardStyle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityLabel)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier(identifier)
     }
 
     /// The route's page; a tool this build does not show opens a short notice instead.
