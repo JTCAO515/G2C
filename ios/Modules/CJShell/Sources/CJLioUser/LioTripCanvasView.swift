@@ -31,6 +31,19 @@ struct LioTripCanvasScreen: View {
     /// #2010: the label's own switch. With it off the canvas is exactly what it was.
     var memoryLabelEnabled = LioTripMemoryLabelFeature.enabledInBuild
     var canvasEnabled = LioTripCanvasFeature.enabledInBuild
+    /// When embedded inside Trips → Itinerary, the host owns the ScrollView, navigation chrome,
+    /// top overview header, and optional top-level `LioTripChangeSection`.
+    var embedded = false
+    /// Optional change board owned by the host (`Itinerary`) so stop rows highlight touched stops
+    /// without duplicating `LioTripChangeSection`.
+    var externalChanges: LioTripChangeBoard? = nil
+    /// False when the host renders `LioTripChangeSection` above the canvas.
+    var showsChangeSection = true
+    /// False when the host provides its own top-level `Today / Itinerary / Map` switcher.
+    var showsModePicker = true
+    /// Optional observer so the host's Map tab projects the map-safe canvas (`model.mapCanvas`),
+    /// or `nil` when the canvas is unavailable in this session.
+    var onCanvasChange: ((LioTripCanvas?) -> Void)? = nil
     @State private var model: LioTripCanvasModel?
     /// U-4 (#2839): the change cards of the journey's pending proposals; nil while the journey is off.
     @State private var changes: LioTripChangeBoard?
@@ -65,37 +78,95 @@ struct LioTripCanvasScreen: View {
         return key
     }
 
-    var body: some View {
+    private var proposalRefs: [String] {
+        journey?.visibleSnapshot?.proposals.map(\.proposalRef) ?? []
+    }
+
+    private func publishMapCanvas() {
+        onCanvasChange?(LioTripsEmbeddedCanvasGate.mapCanvas(for: model, journey: journey, storeCurrent: store?.current))
+    }
+
+    private func handleInitialTask() {
+        if model == nil { model = makeModel() }
+        model?.receive(plan, missingDetails: missingDetails)
+        publishMapCanvas()
+        if showsChangeSection, externalChanges == nil, changes == nil,
+           let board = LioTripChangeBoard.make(journey: journey, language: language) {
+            board.receive(journey?.visibleSnapshot?.proposals ?? [])
+            changes = board
+        }
+    }
+
+    private func handleProposalsChange() {
+        guard showsChangeSection, externalChanges == nil else { return }
+        changes?.receive(journey?.visibleSnapshot?.proposals ?? [])
+    }
+
+    private func handlePlanIDChange(_ newID: String?) {
+        guard let current = model, current.canvas.tripID != newID else { return }
+        let fresh = makeModel()
+        model = fresh
+        fresh.receive(plan, missingDetails: missingDetails)
+        publishMapCanvas()
+    }
+
+    private func handleSourceChange() {
+        model?.receive(plan, missingDetails: missingDetails)
+        publishMapCanvas()
+    }
+
+    private func handleJourneyKeyChange() {
+        model?.receiveJourney()
+        publishMapCanvas()
+    }
+
+    private var screenContent: some View {
         Group {
             if let model, !model.follows(journey) || (!model.isJourney && (!model.sessionIsCurrent || store?.current == false)) {
                 Text(language.text("This trip is unavailable in this session.", "当前会话无法查看这趟行程。"))
+                    .onAppear { publishMapCanvas() }
             } else if let model {
+                let effectiveChanges = showsChangeSection
+                    ? (externalChanges ?? LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney))
+                    : externalChanges
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
                                   templateCity: plan?.templateCityID,
-                                  changes: LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney))
+                                  changes: effectiveChanges,
+                                  embedded: embedded,
+                                  showsChangeSection: showsChangeSection,
+                                  showsModePicker: showsModePicker)
+            } else if embedded {
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 88)
             } else {
                 LioPageCanvas()
             }
         }
-        .task {
-            if model == nil { model = makeModel() }
-            model?.receive(plan, missingDetails: missingDetails)
-            if changes == nil, let board = LioTripChangeBoard.make(journey: journey, language: language) {
-                board.receive(journey?.visibleSnapshot?.proposals ?? [])
-                changes = board
+    }
+
+    private var mapObservedContent: some View {
+        screenContent
+            .task { handleInitialTask() }
+            .onChange(of: language) {
+                if showsChangeSection { changes?.use(language) }
             }
-        }
-        .onChange(of: language) { changes?.use(language) }
-        // U-4 (#2839): proposals arriving or leaving with the journey's reads.
-        .onChange(of: journey?.visibleSnapshot?.proposals.map(\.proposalRef) ?? []) {
-            changes?.receive(journey?.visibleSnapshot?.proposals ?? [])
-        }
-        // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
-        .onChange(of: journeyKey) { model?.receiveJourney() }
-        // #1723: checked places can change even when the trip version stays the same.
-        .onChange(of: plan) { model?.receive(plan, missingDetails: missingDetails) }
-        .onChange(of: missingDetails) { model?.receive(plan, missingDetails: missingDetails) }
+            .onChange(of: model?.mapCanvas) { publishMapCanvas() }
+            .onChange(of: model?.sourceUnavailable) { publishMapCanvas() }
+            .onChange(of: journey.map(ObjectIdentifier.init)) { publishMapCanvas() }
+            .onChange(of: journey?.accessRefused) { publishMapCanvas() }
+    }
+
+    var body: some View {
+        mapObservedContent
+            // U-4 (#2839): proposals arriving or leaving with the journey's reads.
+            .onChange(of: proposalRefs) { handleProposalsChange() }
+            // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
+            .onChange(of: journeyKey) { handleJourneyKeyChange() }
+            // #1723: checked places can change even when the trip version stays the same.
+            .onChange(of: plan?.tripID) { _, newID in handlePlanIDChange(newID) }
+            .onChange(of: plan) { handleSourceChange() }
+            .onChange(of: missingDetails) { handleSourceChange() }
     }
 }
 
@@ -114,6 +185,12 @@ struct LioTripCanvasView: View {
     var templateCity: String?
     /// U-4 (#2839): the journey's change cards; nil (the journey off, or a canvas of the phone's own) draws nothing.
     var changes: LioTripChangeBoard?
+    /// True when rendered inline inside Trips → Itinerary without its own ScrollView or navigation chrome.
+    var embedded = false
+    /// False when the host already renders `LioTripChangeSection` at the top level.
+    var showsChangeSection = true
+    /// False when the host provides its own top-level `Today / Itinerary / Map` switcher.
+    var showsModePicker = true
     @Environment(\.lioTripCanvasDraft) private var prefillChat
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
@@ -178,7 +255,7 @@ struct LioTripCanvasView: View {
     }
 
     private var acceptsDrags: Bool {
-        mode == .timeline && scenePhase == .active && (router == nil || router?.tab == .trips)
+        (!showsModePicker || mode == .timeline) && scenePhase == .active && (router == nil || router?.tab == .trips)
     }
 
     private func updateDragPage(_ active: Bool) {
@@ -194,51 +271,66 @@ struct LioTripCanvasView: View {
         }
     }
 
-    private var content: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                header
-                if let changes {
-                    LioTripChangeSection(board: changes, tripTitle: canvas.title, language: language)
-                }
-                if model.sourceUnavailable {
-                    Label(language.text("Trip details unavailable. Previous trip locations are hidden.",
-                                        "无法查看行程详情，已隐藏之前的地点标记。"),
-                          systemImage: "exclamationmark.triangle")
-                        .font(.footnote).accessibilityIdentifier("lio.trip-canvas.unavailable")
-                } else if model.newerPlan != nil {
-                    LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
-                }
-                if let memoryLabel {
-                    LioTripMemoryLabelView(label: memoryLabel, language: language,
-                                           open: router.map { router in { router.openMemory(itemID: $0) } })
-                }
+    private var bodyStack: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            if !embedded { header }
+            if showsChangeSection, let changes {
+                LioTripChangeSection(board: changes, tripTitle: canvas.title, language: language)
+            }
+            if model.sourceUnavailable {
+                Label(language.text("Trip details unavailable. Previous trip locations are hidden.",
+                                    "无法查看行程详情，已隐藏之前的地点标记。"),
+                      systemImage: "exclamationmark.triangle")
+                    .font(.footnote).accessibilityIdentifier("lio.trip-canvas.unavailable")
+            } else if model.newerPlan != nil {
+                LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
+            }
+            if let memoryLabel {
+                LioTripMemoryLabelView(label: memoryLabel, language: language,
+                                       open: router.map { router in { router.openMemory(itemID: $0) } })
+            }
+            if showsModePicker {
                 modePicker
                 switch mode {
                 case .timeline: timeline
                 case .map: mapSlot
                 }
-                if passport.hasProblem {
-                    Label(LioTripCanvasCopy.stampProblem(language), systemImage: "exclamationmark.triangle")
-                        .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
-                        .accessibilityIdentifier("lio.trip-canvas.stamp-failed")
-                }
-                if model.saveFailed {
-                    Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
-                          systemImage: "exclamationmark.triangle")
-                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                        .accessibilityIdentifier("lio.trip-canvas.save-failed")
-                }
+            } else {
+                timeline
             }
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            if passport.hasProblem {
+                Label(LioTripCanvasCopy.stampProblem(language), systemImage: "exclamationmark.triangle")
+                    .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.trip-canvas.stamp-failed")
+            }
+            if model.saveFailed {
+                Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
+                      systemImage: "exclamationmark.triangle")
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.trip-canvas.save-failed")
+            }
+            if embedded { undoBar }
         }
-        .lioPage()
-        .navigationTitle(LioNaming.editTrip.text(language))
-        .navigationBarTitleDisplayMode(.inline)
-        .lioNavigationBarBackground()
-        .toolbarColorScheme(colorScheme, for: .navigationBar)
-        .safeAreaInset(edge: .bottom) { undoBar }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var content: some View {
+        Group {
+            if embedded {
+                bodyStack
+            } else {
+                ScrollView {
+                    bodyStack
+                        .padding(LioTheme.Spacing.md)
+                }
+                .lioPage()
+                .navigationTitle(LioNaming.editTrip.text(language))
+                .navigationBarTitleDisplayMode(.inline)
+                .lioNavigationBarBackground()
+                .toolbarColorScheme(colorScheme, for: .navigationBar)
+                .safeAreaInset(edge: .bottom) { undoBar }
+            }
+        }
         .sheet(item: $replacing) { form in
             LioTemplatePlaceSheet(language: language, model: model, form: form)
         }
