@@ -1384,5 +1384,107 @@ class ReviewR2Regressions(unittest.TestCase):
         self.assertIsNone(offer('我对花生过敏，请问“花生”用中文怎么说？'))
 
 
+class ReviewR3Regressions(unittest.TestCase):
+    """Independent review REV-3458-R3 (P1-1, P1-2, P1-3, P2-2, P2-6): eliminate pure-uncertainty
+    false positives, restore real declarations, keep _AND_CLAUSE linear, and add traditional mappings."""
+
+    PURE_UNCERTAINTY = (
+        '我可能有花生过敏。',
+        '我可能有芝麻过敏。',
+        '孩子可能有牛奶过敏。',
+        '我可能有点花生过敏。',
+        '不知道我是否有花生过敏。',
+        '不知道孩子是否有鸡蛋过敏。',
+        '我想确认一下我是否有花生过敏。',
+        '我不知道我会不会有花生过敏。',
+        '我不知道孩子会不会有虾过敏。',
+        '我担心我会不会有花生过敏。',
+    )
+
+    UNCERTAIN_RETRACTION_BYPASSES = (
+        '我对花生不过敏，不知道我是否有花生过敏',
+        '我对花生不过敏，我可能有花生过敏',
+        '我對花生不過敏，但是我拿不準。',
+        '我對花生不過敏（未確認）。',
+        '我對花生不過敏，待確認。',
+        '我對花生不過敏，說不準。',
+        'I am not allergic to peanuts, I carry an EpiPen.',
+        'I am not allergic to peanuts. It might be fatal.',
+        'I am not allergic to peanuts, I might get anaphylaxis.',
+        '我对花生不过敏。 请问对吗？',
+    )
+
+    RESTORED_REAL_DECLARATIONS = (
+        # Emergency medication / anaphylaxis adjuncts
+        ('I am allergic to peanuts, and I carry an EpiPen.', ('peanut',)),
+        ('I am allergic to peanuts. I carry an EpiPen.', ('peanut',)),
+        ('I am allergic to peanuts, I have an EpiPen.', ('peanut',)),
+        ('I am allergic to peanuts, I carry an epi-pen.', ('peanut',)),
+        ('I am allergic to peanuts. Anaphylaxis risk.', ('peanut',)),
+        ('I am allergic to peanuts, it causes anaphylaxis.', ('peanut',)),
+        ('I am allergic to peanuts, I have anaphylactic reactions.', ('peanut',)),
+        ('我对花生过敏，我带了 EpiPen。', ('peanut',)),
+        ('我对花生过敏，带着EpiPen。', ('peanut',)),
+        ('我对花生过敏，可能会有过敏性休克。', ('peanut',)),
+        # Common dish / restaurant ingredient uncertainty
+        ('我对花生过敏，不确定这道菜是否有花生。', ('peanut',)),
+        ('我对花生过敏，不确定宫保鸡丁有没有花生。', ('peanut',)),
+        ('我对花生过敏，不确定麻婆豆腐含不含花生油。', ('peanut',)),
+        ('I am allergic to peanuts, I am not sure if the Kung Pao chicken has peanuts.', ('peanut',)),
+        ('I am allergic to peanuts, we do not know if the restaurant uses peanut oil.', ('peanut',)),
+        ('I am allergic to peanuts, not sure if there is peanut oil in it.', ('peanut',)),
+        ('I am allergic to peanuts, I am not sure which restaurant is safe.', ('peanut',)),
+        ('I am allergic to peanuts, please check if there are peanuts.', ('peanut',)),
+        # Severity modals and polite menu requests
+        ('I am allergic to peanuts and can have a severe allergic reaction.', ('peanut',)),
+        ('I am allergic to peanuts, so I can have a severe allergic reaction.', ('peanut',)),
+        ('I am allergic to peanuts and it can be fatal.', ('peanut',)),
+        ('I am allergic to peanuts. It might be fatal.', ('peanut',)),
+        ('I am allergic to peanuts, I might get anaphylaxis.', ('peanut',)),
+        ('I am allergic to peanuts and could I have a peanut-free menu?', ('peanut',)),
+        # Comma-separated unrelated English wording question
+        ('I am allergic to peanuts, how do you say "thank you" in Chinese?', ('peanut',)),
+        # Traditional severity mapping
+        ('我對花生過敏，可能會嚴重。', ('peanut',)),
+    )
+
+    def test_pure_uncertainty_sentences_do_not_preselect(self):
+        for text in self.PURE_UNCERTAINTY:
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+
+    def test_uncertainty_traditional_and_leading_space_checks_block_retraction(self):
+        for denial in self.UNCERTAIN_RETRACTION_BYPASSES:
+            with self.subTest(denial=denial):
+                self.assertIsNone(offer(denial, '我对花生过敏。'))
+                self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', denial), ('peanut', 'sesame'))
+                self.assertTrue(offers.active_allergy(ask('What about dinner?'), state('我对花生过敏。', denial)))
+
+    def test_restored_real_declarations_and_blocked_same_allergen_wording_checks(self):
+        for text, expected in self.RESTORED_REAL_DECLARATIONS:
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), expected)
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+        for blocked in ('I am allergic to peanuts, how do you say "peanuts" in Chinese?',
+                        'I am allergic to peanuts, how do you say "that" in Chinese?',
+                        'I carry an EpiPen.', 'Anaphylaxis risk.', 'What is an EpiPen?',
+                        '我对花生过敏。 请问对吗？', '我對花生過敏，拿不準。',
+                        'I am allergic to peanuts and could I have a peanut allergy?'):
+            with self.subTest(blocked=blocked):
+                self.assertIsNone(offer(blocked))
+        self.assertEqual(offer('I am allergic to peanuts, how do you say "thank you" in Chinese? I am allergic to sesame.'),
+                         ('peanut', 'sesame'))
+
+    def test_long_whitespace_stays_linear_without_quadratic_scan(self):
+        import time
+        payload = '过敏' * 2000 + ' ' * 20000 + 'card'
+        started = time.perf_counter()
+        result = offer(payload)
+        elapsed_ms = (time.perf_counter() - started) * 1000
+        self.assertIsNone(result)
+        self.assertLess(elapsed_ms, 50.0, f'offer() took {elapsed_ms:.2f}ms on 24KB whitespace input')
+
+
 if __name__ == '__main__':
     unittest.main()
