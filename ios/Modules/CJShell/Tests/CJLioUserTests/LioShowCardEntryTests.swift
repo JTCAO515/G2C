@@ -39,4 +39,34 @@ struct LioShowCardEntryTests {
         #expect(!(try String(contentsOf: project, encoding: .utf8)).contains("G2C_SHOW_CARD_ENABLED"),
                 "the flag stays off: no build configuration sets it")
     }
+
+    @Test func standaloneEntryIsDecoupledFromStorageAccessAndHidesRoomNumber() {
+        #expect(!LioReturnHotelTools.standaloneEntryShown)
+        #expect(LioReturnHotelTools.storageAccessEnabled(infoValue: "YES"))
+        #expect(!LioReturnHotelTools.storageAccessEnabled(infoValue: "NO"))
+        #expect(!LioReturnHotelTools.storageAccessEnabled(infoValue: nil))
+        #expect(LioReturnHotelTools.storageAccessEnabled(infoValue: nil, previewRequested: true))
+
+        // Driver/show-card projection keeps name and address only; room number stays private.
+        let place = LioTaxiPlace(nameZH: "北京王府井希尔顿酒店", nameEN: "Hilton Beijing Wangfujing",
+                                 addressZH: "北京市东城区王府井东街8号", addressEN: "8 Wangfujing East St",
+                                 coordinate: .init(latitude: 39.9139, longitude: 116.4143, referenceSystem: .gcj02))
+        let stay = LioStayHotel(place: place, roomNumber: "1208", phone: "+86 10 5812 8888", source: .hotelSearch)
+        #expect(stay.showCardHotel.nameZH == place.nameZH)
+        #expect(stay.showCardHotel.addressZH == place.addressZH)
+        let reflected = Mirror(reflecting: stay.showCardHotel).children.map { $0.label ?? "" }
+        #expect(!reflected.contains("roomNumber") && !reflected.contains("phone"))
+
+        // Default catalog hides standalone `.returnHotel` while keeping its route available.
+        let availability = LioToolCatalog.Availability(taxi: true, returnHotel: true)
+        let cards = LioToolCatalog.cards(availability)
+        let visible = LioToolCatalog.visible(availability)
+        #expect(visible.contains(.returnHotel))
+        #expect(!cards.contains(.returnHotel))
+        #expect(!LioToolCatalog.groupedCards(cards, visible: visible).contains(.returnHotel))
+        let home = LioToolCatalog.home(cards: cards, visible: visible)
+        #expect(!home.quick.contains(.returnHotel))
+        #expect(!home.sections.flatMap(\.tools).contains(.returnHotel))
+        #expect(LioRoute(tool: .returnHotel)?.tool == .returnHotel)
+    }
 }

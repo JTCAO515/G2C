@@ -65,4 +65,57 @@ struct LioLandingTripTests {
         #expect(LioLandingTab.initial(trip: .init(phase: checklist.phase, hasTrip: checklist.hasTrip),
                                       flags: flags(.landingTrip), arguments: []) == .trips)
     }
+
+    @Test func preferChatAlwaysOpensChatOnColdLaunchWithoutReadingTheTrip() {
+        func unexpectedRead() -> LioLandingTab.Trip? {
+            Issue.record("preferChat should not read trip state on cold launch")
+            return nil
+        }
+        for flagSet in [flags(), flags(.landingTab), flags(.landingTrip), flags(.landingTrip, .landingTab)] {
+            #expect(LioLandingTab.initial(trip: unexpectedRead(), flags: flagSet, arguments: [], policy: .preferChat) == .chat)
+            for phase in phases {
+                #expect(LioLandingTab.initial(trip: .init(phase: phase, hasTrip: true), flags: flagSet,
+                                              arguments: [], policy: .preferChat) == .chat)
+                #expect(LioLandingTab.initial(trip: .init(phase: phase, hasTrip: false), flags: flagSet,
+                                              arguments: [], policy: .preferChat) == .chat)
+            }
+            #expect(LioLandingTab.initial(trip: nil, flags: flagSet, arguments: [], policy: .preferChat) == .chat)
+        }
+    }
+
+    @Test func legacyTripFirstMatchesPreviousOverload() {
+        let on = flags(.landingTrip, .landingTab)
+        for phase in phases {
+            for hasTrip in [true, false] {
+                let trip = LioLandingTab.Trip(phase: phase, hasTrip: hasTrip)
+                #expect(LioLandingTab.initial(trip: trip, flags: on, arguments: [], policy: .legacyTripFirst)
+                        == LioLandingTab.initial(trip: trip, flags: on, arguments: []))
+            }
+        }
+    }
+
+    #if DEBUG
+    @Test func preferChatKeepsDebugInitialTabOverride() {
+        let trip = LioLandingTab.Trip(phase: .inChina(day: 2), hasTrip: true)
+        let on = flags(.landingTrip, .landingTab)
+        #expect(LioLandingTab.initial(trip: trip, flags: on, arguments: ["--lio-initial-tab", "trips"],
+                                      policy: .preferChat) == .trips)
+        #expect(LioLandingTab.initial(trip: trip, flags: on, arguments: ["--lio-initial-tab", "tools"],
+                                      policy: .preferChat) == .tools)
+        #expect(LioLandingTab.initial(trip: trip, flags: on, arguments: ["--lio-initial-tab", "memory"],
+                                      policy: .preferChat) == .me)
+    }
+    #endif
+
+    @Test func launchReasonRoutesWarmResumeNotificationAndDeepLink() throws {
+        let trip = LioLandingTab.Trip(phase: .inChina(day: 2), hasTrip: true)
+        let route = try #require(LioRoute(tool: .currency))
+        let on = flags(.landingTrip)
+        #expect(LioLandingTab.target(reason: .coldStart, trip: trip, flags: on, arguments: []) == .chat)
+        #expect(LioLandingTab.target(reason: .coldStart, trip: trip, flags: on, arguments: [],
+                                     policy: .legacyTripFirst) == .trips)
+        #expect(LioLandingTab.target(reason: .warmResume(lastTab: .me), trip: trip, flags: on, arguments: []) == .me)
+        #expect(LioLandingTab.target(reason: .notification(.trips), trip: trip, flags: on, arguments: []) == .trips)
+        #expect(LioLandingTab.target(reason: .deepLink(route), trip: trip, flags: on, arguments: []) == .tools)
+    }
 }

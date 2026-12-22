@@ -168,6 +168,12 @@ enum LioRoadbookFeature {
     static func shownInTools(roadbookInfo: Any?, canvasInfo: Any?) -> Bool {
         enabled(infoValue: roadbookInfo) && !LioTripCanvasFeature.enabled(infoValue: canvasInfo)
     }
+
+    /// Decoupled quick-access gate (`PR-W1-1`): Toolkit's Roadbook entry depends only on `G2CRoadbookEnabled`
+    /// and is no longer hidden when `G2C_TRIP_CANVAS_ENABLED` is YES.
+    static func shownInQuickAccess(roadbookInfo: Any?) -> Bool {
+        enabled(infoValue: roadbookInfo)
+    }
 }
 
 extension LioRoadbook {

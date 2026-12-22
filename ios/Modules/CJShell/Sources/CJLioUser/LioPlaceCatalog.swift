@@ -150,6 +150,29 @@ enum LioPlaceToolsFeature {
         #endif
     }
 
+    /// Decoupled Nearby catalog gate (`PR-W1-1`): drives `.nearby` (`LioExploreView` / `LioNearbyView`)
+    /// without affecting `.convenience` (Nearby Essentials, gated only by `LioNearbyPlace.essentialsEnabled`).
+    static var nearbyCatalogEnabled: Bool { enabledInBuild }
+
+    /// Evaluates the Nearby catalog gate from explicit build info and debug arguments.
+    static func nearbyCatalogEnabled(infoValue: Any?, arguments: [String] = []) -> Bool {
+        if enabled(infoValue: infoValue) { return true }
+        #if DEBUG
+        return arguments.contains(LioDevPlacesPack.argument)
+            || arguments.contains("--lio-place-tools-preview")
+        #else
+        return false
+        #endif
+    }
+
+    /// Decoupled Stay card visibility (`PR-W1-1`): remains `true` until `Lio's Picks` ships in Toolkit (`PR-W1-2`/`PR-W1-5`),
+    /// after which Stay moves into `Lio's Picks → Hotels` while `go2china://tool/hotels?city=...` stays routable.
+    static let standaloneStayCardShown = true
+
+    static func standaloneStayCardShown(picksInToolkit: Bool) -> Bool {
+        !picksInToolkit
+    }
+
     /// JT-20261217-001 items 08-09: Stay and Nearby filter drawers, the Lio Recommended seal and Stay dates.
     /// Off unless the build turns it on; with it off the earlier chips and pages are unchanged.
     static let drawersInfoKey = "G2CPlaceDrawersEnabled"

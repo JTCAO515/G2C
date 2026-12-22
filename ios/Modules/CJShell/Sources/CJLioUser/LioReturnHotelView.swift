@@ -265,7 +265,7 @@ private struct LioReturnHotelStoreKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// The account's stay hotel store (#1573), set by the Tools tab only when `G2CShowCardEnabled` is on.
+    /// The account's stay hotel store (#1573), set only when `G2CShowCardEnabled` enables storage access.
     var lioReturnHotelStore: LioReturnHotelStore? {
         get { self[LioReturnHotelStoreKey.self] }
         set { self[LioReturnHotelStoreKey.self] = newValue }
@@ -388,7 +388,7 @@ extension LioReturnHotelTools {
         #endif
     }
 
-    /// The store hotel search uses for "Set as my hotel": only while Back to Hotel is shown.
+    /// The store hotel search uses for "Set as my hotel": only while hotel storage access is enabled.
     static func storeForHotelSearch(shown: Bool, roadbookDirectory: URL?,
                                     isCurrent: @escaping @MainActor () -> Bool) -> LioReturnHotelStore? {
         #if DEBUG
@@ -397,13 +397,9 @@ extension LioReturnHotelTools {
         return shown ? hotelStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent) : nil
     }
 
-    /// Whether the Tools tab shows Back to Hotel: `G2CShowCardEnabled = YES`, or the Debug preview.
-    static var shownInTools: Bool {
-        #if DEBUG
-        if LioReturnHotelPreview.requested { return true }
-        #endif
-        return LioShowCardFeature.enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: "G2CShowCardEnabled"))
-    }
+    /// Deprecated transition alias for `storageAccessEnabled` (`PR-W1-1`).
+    @available(*, deprecated, renamed: "storageAccessEnabled")
+    static var shownInTools: Bool { storageAccessEnabled }
 }
 #endif
 

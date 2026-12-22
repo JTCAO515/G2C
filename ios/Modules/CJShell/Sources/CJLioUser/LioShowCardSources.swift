@@ -24,7 +24,7 @@ import SwiftUI
     @ViewBuilder private static func built(language: LioLanguage, roadbookDirectory: URL?,
                                            isCurrent: @escaping @MainActor () -> Bool,
                                            section: LioShowCardSection?) -> some View {
-        if LioReturnHotelTools.shownInTools {
+        if LioReturnHotelTools.storageAccessEnabled {
             let store = LioReturnHotelTools.hotelStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent)
             // A damaged hotel file reads as no hotel, as on Back to Hotel itself.
             LioShowCardsView(language: language, hotel: (try? store?.load()) ?? nil,

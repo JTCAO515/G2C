@@ -23,16 +23,17 @@ struct LioToolRegistryTests {
     @Test func registryKeepsTheCardOrderAndNamesFromBeforeTheRegistry() {
         #expect(LioTool.allCases == [.showCards, .translation, .faceToFace, .taxi, .metro, .transport, .hotels, .eatPlay,
                                      .convenience, .money, .nearby, .attractionBooking, .menuOrder, .payment,
-                                     .currency, .returnHotel, .arrival, .reminders, .roadbook, .localSupport])
+                                     .currency, .returnHotel, .arrival, .reminders, .roadbook, .localSupport,
+                                     .scan, .picks])
         #expect(Set(LioTool.allCases.map(\.rawValue)).count == LioTool.allCases.count)
         #expect(LioTool.metro.name(.chinese) == "地铁")
         #expect(LioTool.transport.summary(.english) == "Flights, trains, airports and stations")
         #expect(LioTool.hotels.symbol == "bed.double")
     }
 
-    @Test func onlyTaxiHotelsTransportBookingAndShowCardsTakeParametersSoFar() {
+    @Test func onlyTaxiHotelsTransportBookingShowCardsScanAndPicksTakeParametersSoFar() {
         let taking = LioToolRegistry.entries.filter { !$0.parameters.isEmpty }
-        #expect(taking.map(\.tool) == [.showCards, .taxi, .transport, .hotels, .attractionBooking])
+        #expect(taking.map(\.tool) == [.showCards, .taxi, .transport, .hotels, .attractionBooking, .scan, .picks])
         // #1765: the trip home's meeting item lands on Show Cards' Business section.
         #expect(LioToolRegistry.entry(for: .showCards)?.parameters == ["section"])
         // #1740: a trip place opens the taxi with its destination and the booking tool with its sight.
@@ -40,6 +41,39 @@ struct LioToolRegistryTests {
         #expect(LioToolRegistry.entry(for: .attractionBooking)?.parameters == ["sight"])
         #expect(LioToolRegistry.entry(for: .transport)?.parameters == ["from", "to", "tab", "flight", "train"])
         #expect(LioToolRegistry.entry(for: .hotels)?.parameters == ["city"])
+        #expect(LioToolRegistry.entry(for: .scan)?.parameters == ["mode"])
+        #expect(LioToolRegistry.entry(for: .picks)?.parameters == ["category", "city"])
+    }
+
+    @Test func scanAndPicksAreRouteOnlyAndAcceptOnlyDeclaredParameters() throws {
+        let availability = LioToolCatalog.Availability(taxi: true, currency: true, hotels: true, nearby: true,
+                                                       roadbook: true, transport: true, returnHotel: true,
+                                                       convenience: true)
+        let visible = LioToolCatalog.visible(availability)
+        let cards = LioToolCatalog.cards(availability)
+        #expect(visible.contains(.scan) && visible.contains(.picks))
+        #expect(!cards.contains(.scan) && !cards.contains(.picks))
+        #expect(visible.contains(.returnHotel) && !cards.contains(.returnHotel))
+
+        let scanURL = try #require(URL(string: "go2china://tool/scan?mode=menu&extra=1"))
+        let scan = try #require(LioRoute(url: scanURL))
+        #expect(scan.tool == .scan && scan.parameters == ["mode": "menu"])
+        let picksURL = try #require(URL(string: "go2china://tool/picks?category=hotels&city=beijing&x=y"))
+        let picks = try #require(LioRoute(url: picksURL))
+        #expect(picks.tool == .picks && picks.parameters == ["category": "hotels", "city": "beijing"])
+        let legacyHotelURL = try #require(URL(string: "go2china://tool/hotels?city=shanghai"))
+        let legacyHotel = try #require(LioRoute(url: legacyHotelURL))
+        #expect(legacyHotel.tool == .hotels && legacyHotel.parameters == ["city": "shanghai"])
+        let legacyReturnURL = try #require(URL(string: "go2china://tool/return-hotel"))
+        let legacyReturn = try #require(LioRoute(url: legacyReturnURL))
+        #expect(legacyReturn.tool == .returnHotel && legacyReturn.parameters.isEmpty)
+    }
+
+    @Test func availabilityDecouplesRoadbookFromTripCanvas() {
+        let ctx = context(info: ["G2CRoadbookEnabled": "YES", LioTripCanvasFeature.infoKey: "YES"])
+        #expect(ctx.availability().roadbook)
+        let off = context(info: ["G2CRoadbookEnabled": "NO", LioTripCanvasFeature.infoKey: "YES"])
+        #expect(!off.availability().roadbook)
     }
 
     @Test func aNewToolDeclaredOnceIsHiddenUntilItsBuildKeySaysYes() {

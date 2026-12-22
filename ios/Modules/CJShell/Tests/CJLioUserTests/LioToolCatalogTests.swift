@@ -55,4 +55,19 @@ struct LioToolCatalogTests {
         #expect(LioTool.taxi.accessibilityLabel(.chinese) == "打车，" + LioTool.taxi.summary(.chinese))
         #expect(LioTool.taxi.accessibilityLabel(.english) == "Taxi, " + LioTool.taxi.summary(.english))
     }
+
+    @Test func placeToolsExposeSeparateNearbyAndStaySemantics() {
+        #expect(LioPlaceToolsFeature.nearbyCatalogEnabled(infoValue: "YES"))
+        #expect(!LioPlaceToolsFeature.nearbyCatalogEnabled(infoValue: "NO"))
+        #expect(!LioPlaceToolsFeature.nearbyCatalogEnabled(infoValue: nil))
+        #if DEBUG
+        #expect(LioPlaceToolsFeature.nearbyCatalogEnabled(infoValue: nil, arguments: ["--lio-place-tools-preview"]))
+        #endif
+        // Nearby Essentials (.convenience) stays independent from place catalog availability.
+        let convenienceOnly = LioToolCatalog.cards(.init(nearby: false, convenience: true))
+        #expect(convenienceOnly.contains(.convenience))
+        #expect(LioPlaceToolsFeature.standaloneStayCardShown)
+        #expect(!LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: true))
+        #expect(LioPlaceToolsFeature.standaloneStayCardShown(picksInToolkit: false))
+    }
 }
