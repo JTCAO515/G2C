@@ -72,4 +72,15 @@ struct LioFaceToFaceTests {
         #expect(LioToolCatalog.cards(on).contains(.faceToFace))
         #expect(LioTool.faceToFace.name(.chinese) == "面对面翻译")
     }
+
+    @Test func clearingTranscriptEmptiesTurnsWithoutChangingLanguages() {
+        var conversation = LioFaceToFaceConversation(appLanguage: .english)
+        conversation.add(speaker: .me, original: "Where is the exit?", translated: "出口在哪里？")
+        conversation.add(speaker: .other, original: "向前走。", translated: "Walk straight ahead.")
+        conversation.clear()
+        #expect(conversation.turns.isEmpty)
+        #expect(conversation.latest == nil)
+        #expect(conversation.language(of: .me) == .english)
+        #expect(conversation.language(of: .other) == .chinese)
+    }
 }

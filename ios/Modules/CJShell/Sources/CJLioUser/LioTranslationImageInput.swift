@@ -27,26 +27,19 @@ struct LioTranslationImageInput: View {
         let source: Source
     }
     @State private var failure: LioTranslationMediaFailure?
+    @State private var cameraPermission: LioScanPermissionState?
     /// Shown above the input bar; `opensSettings` adds an "Open Settings" action.
     @Binding var notice: LioTranslationInputNotice?
 
     var body: some View {
         Menu {
-            Button {
-                requestCamera()
-            } label: {
-                Label(language.text("Take photo", "拍照"), systemImage: "camera")
+            if cameraPermission?.prioritizesPhotoLibrary == true {
+                libraryMenuButton
+                cameraMenuButton
+            } else {
+                cameraMenuButton
+                libraryMenuButton
             }
-            .disabled(cameraRequest != nil)
-            .accessibilityIdentifier("lio.translation.camera")
-            Button {
-                guard enabled, isCurrent() else { return }
-                photoRequest = UUID()
-                photoPickerPresented = true
-            } label: {
-                Label(language.text("Choose from library", "从相册选"), systemImage: "photo.on.rectangle")
-            }
-            .accessibilityIdentifier("lio.translation.photo")
         } label: {
             Image(systemName: "camera")
                 .font(.title3.weight(.semibold))
@@ -59,9 +52,8 @@ struct LioTranslationImageInput: View {
         .disabled(!enabled)
         .accessibilityLabel(language.text("Translate a photo", "拍照或选图翻译"))
         .accessibilityIdentifier("lio.translation.camera-menu")
-        .onChange(of: failure) { _, value in
-            notice = value.map { LioTranslationInputNotice(text: message($0), opensSettings: $0 == .cameraDenied) }
-        }
+        .onChange(of: failure) { _, _ in syncNotice() }
+        .onChange(of: cameraPermission) { _, _ in syncNotice() }
         .photosPicker(isPresented: $photoPickerPresented, selection: selection(for: photoRequest), matching: .images)
         .sheet(item: $camera) { presented in
             LioTranslationCamera(isCurrent: { camera?.id == presented.id && isCurrent() }) { data in
@@ -110,6 +102,37 @@ struct LioTranslationImageInput: View {
         })
     }
 
+    private var cameraMenuButton: some View {
+        Button {
+            requestCamera()
+        } label: {
+            Label(language.text("Take photo", "拍照"), systemImage: "camera")
+        }
+        .disabled(cameraRequest != nil || cameraPermission?.isUnavailable == true)
+        .accessibilityIdentifier("lio.translation.camera")
+    }
+
+    private var libraryMenuButton: some View {
+        Button {
+            guard enabled, isCurrent() else { return }
+            photoRequest = UUID()
+            photoPickerPresented = true
+        } label: {
+            Label(language.text("Choose from library", "从相册选"), systemImage: "photo.on.rectangle")
+        }
+        .accessibilityIdentifier("lio.translation.photo")
+    }
+
+    private func syncNotice() {
+        if let cameraPermission, let permissionNotice = cameraPermission.inputNotice(language) {
+            notice = permissionNotice
+        } else if let failure {
+            notice = LioTranslationInputNotice(text: message(failure), opensSettings: failure == .cameraDenied)
+        } else {
+            notice = nil
+        }
+    }
+
     private func retireInput() {
         cameraRequest = nil
         camera = nil
@@ -117,6 +140,7 @@ struct LioTranslationImageInput: View {
         photoPickerPresented = false
         input = nil
         failure = nil
+        cameraPermission = nil
     }
 
     private func requestCamera() {
@@ -130,36 +154,52 @@ struct LioTranslationImageInput: View {
         guard cameraRequest == request else { return }
         defer { if cameraRequest == request { cameraRequest = nil } }
         guard isCurrent() else { return }
-        guard UIImagePickerController.isSourceTypeAvailable(.camera),
-              Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil else {
-            failure = .cameraUnavailable
-            return
-        }
+        let initial = LioScanPermissionState.resolve(
+            hasCameraHardware: UIImagePickerController.isSourceTypeAvailable(.camera),
+            hasUsageDescription: Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil,
+            authorization: Self.mapAuthorization(AVCaptureDevice.authorizationStatus(for: .video))
+        )
         failure = nil
-        let gate = LioMediaPermissionGate(isCurrent: { cameraRequest == request && isCurrent() })
-        do {
-            let granted = try await gate.request {
-                switch AVCaptureDevice.authorizationStatus(for: .video) {
-                case .authorized: return true
-                case .notDetermined: return await AVCaptureDevice.requestAccess(for: .video)
-                default: return false
+        switch initial {
+        case .authorized:
+            cameraPermission = .authorized
+            camera = Camera(id: request)
+        case .cameraDenied, .cameraRestricted, .hardwareUnavailable:
+            cameraPermission = initial
+        case .notDetermined:
+            let gate = LioMediaPermissionGate(isCurrent: { cameraRequest == request && isCurrent() })
+            do {
+                let granted = try await gate.request {
+                    await AVCaptureDevice.requestAccess(for: .video)
                 }
+                guard cameraRequest == request, isCurrent() else { return }
+                let updated = Self.mapAuthorization(AVCaptureDevice.authorizationStatus(for: .video))
+                let resolved = LioScanPermissionState.afterRequest(granted: granted, updatedAuthorization: updated)
+                cameraPermission = resolved
+                if resolved == .authorized { camera = Camera(id: request) }
+            } catch is CancellationError {
+                return
+            } catch {
+                cameraPermission = .hardwareUnavailable
             }
-            guard cameraRequest == request, isCurrent() else { return }
-            if granted { camera = Camera(id: request) }
-            else { failure = .cameraDenied }
-        } catch is CancellationError {
-            return
-        } catch {
-            failure = .cameraUnavailable
+        }
+    }
+
+    private static func mapAuthorization(_ status: AVAuthorizationStatus) -> LioScanPermissionState.RawAuthorization {
+        switch status {
+        case .notDetermined: .notDetermined
+        case .authorized: .authorized
+        case .denied: .denied
+        case .restricted: .restricted
+        @unknown default: .unknown
         }
     }
 
     private func message(_ failure: LioTranslationMediaFailure) -> String {
         switch failure {
         case .noText: language.text("No text was found in this photo.", "这张图片里没有识别到文字。")
-        case .cameraDenied: language.text("Allow camera access in Settings to take a photo.", "如需拍照，请在设置中允许使用相机。")
-        case .cameraUnavailable: language.text("This device can’t take photos here. Choose a photo instead.", "此设备暂时无法拍照，可以从相册选图。")
+        case .cameraDenied: LioScanPermissionState.cameraDenied.noticeText(language) ?? ""
+        case .cameraUnavailable: LioScanPermissionState.hardwareUnavailable.noticeText(language) ?? ""
         default: language.text("Couldn’t read this photo. Try another image.", "暂时无法识别这张图片，请换一张。")
         }
     }

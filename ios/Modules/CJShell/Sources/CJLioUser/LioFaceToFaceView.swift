@@ -11,6 +11,8 @@ struct LioFaceToFaceView: View {
     let enabled: Bool
     let isCurrent: @MainActor () -> Bool
     let relay: LioRelayTranslationClient?
+    /// When embedded inside `LioTextTranslationView`, controls sit inline instead of overriding the host toolbar.
+    let embedded: Bool
 
     @State private var conversation: LioFaceToFaceConversation
     @State private var relayOriginals = LioRelayOriginalRequests()
@@ -21,6 +23,8 @@ struct LioFaceToFaceView: View {
     @State private var facing = true
     @State private var readsAloud = true
     @State private var showsTranscript = false
+    @State private var typingSide: Side?
+    @State private var typedDraft = ""
     @State private var problemSide: Side = .other
     @State private var speaker = AVSpeechSynthesizer()
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -29,18 +33,24 @@ struct LioFaceToFaceView: View {
     private typealias Side = LioFaceToFaceSide
 
     private struct Attempt: Identifiable {
+        enum Input {
+            case recording(LioTranslationRecording)
+            case text(String)
+        }
         let id = UUID()
         let speaker: Side
-        let recording: LioTranslationRecording
+        let input: Input
     }
 
     init(language: LioLanguage, history: LioTranslationHistory?, enabled: Bool,
-         isCurrent: @escaping @MainActor () -> Bool, relay: LioRelayTranslationClient?) {
+         isCurrent: @escaping @MainActor () -> Bool, relay: LioRelayTranslationClient?,
+         embedded: Bool = false) {
         self.language = language
         self.history = history
         self.enabled = enabled
         self.isCurrent = isCurrent
         self.relay = relay
+        self.embedded = embedded
         var start = LioFaceToFaceConversation(appLanguage: language)
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--lio-face-to-face-sample") {
@@ -57,34 +67,17 @@ struct LioFaceToFaceView: View {
     private var busy: Bool { attempt != nil }
 
     var body: some View {
-        VStack(spacing: 0) {
+        let content = VStack(spacing: 0) {
             panel(.other)
                 .rotationEffect(.degrees(facing ? 180 : 0))
-            Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth).accessibilityHidden(true)
+            if embedded {
+                embeddedControlsBar
+            } else {
+                Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth).accessibilityHidden(true)
+            }
             panel(.me)
         }
         .background(LioTheme.paper)
-        .navigationTitle(LioFaceToFaceCopy.title(language))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button { facing.toggle() } label: {
-                    Image(systemName: facing ? "arrow.up.and.down.righttriangle.up.righttriangle.down" : "rectangle.split.1x2")
-                }
-                .accessibilityLabel(facing ? language.text("Same direction", "同一方向")
-                                           : language.text("Face each other", "面对面"))
-                .accessibilityIdentifier("lio.face.facing")
-                Button { readsAloud.toggle(); if !readsAloud { speaker.stopSpeaking(at: .immediate) } } label: {
-                    Image(systemName: readsAloud ? "speaker.wave.2.fill" : "speaker.slash")
-                }
-                .accessibilityLabel(readsAloud ? language.text("Reading aloud is on", "朗读已开")
-                                               : language.text("Reading aloud is off", "朗读已关"))
-                .accessibilityIdentifier("lio.face.reads-aloud")
-                Button { showsTranscript = true } label: { Image(systemName: "text.bubble") }
-                    .accessibilityLabel(language.text("Transcript", "对话记录"))
-                    .accessibilityIdentifier("lio.face.transcript")
-            }
-        }
         .task(id: attempt?.id) {
             guard let attempt, let relay else { return }
             await translate(attempt, using: relay)
@@ -96,8 +89,119 @@ struct LioFaceToFaceView: View {
         .onDisappear {
             speaker.stopSpeaking(at: .immediate)
             attempt = nil
+            typingSide = nil
+            typedDraft = ""
         }
         .sheet(isPresented: $showsTranscript) { transcript }
+        .sheet(item: typingBinding) { side in typedInputSheet(for: side) }
+
+        if embedded {
+            content
+        } else {
+            content
+                .navigationTitle(LioFaceToFaceCopy.title(language))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        controlButtons
+                    }
+                }
+        }
+    }
+
+    private var embeddedControlsBar: some View {
+        HStack(spacing: LioTheme.Spacing.sm) {
+            Spacer(minLength: 0)
+            controlButtons
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 4)
+        .background(LioTheme.surfaceSunken.opacity(0.6))
+        .overlay(alignment: .top) {
+            Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth).accessibilityHidden(true)
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth).accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private var controlButtons: some View {
+        Button { facing.toggle() } label: {
+            Image(systemName: facing ? "arrow.up.and.down.righttriangle.up.righttriangle.down" : "rectangle.split.1x2")
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel(facing ? language.text("Same direction", "同一方向")
+                                   : language.text("Face each other", "面对面"))
+        .accessibilityIdentifier("lio.face.facing")
+        Button { readsAloud.toggle(); if !readsAloud { speaker.stopSpeaking(at: .immediate) } } label: {
+            Image(systemName: readsAloud ? "speaker.wave.2.fill" : "speaker.slash")
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel(readsAloud ? language.text("Reading aloud is on", "朗读已开")
+                                       : language.text("Reading aloud is off", "朗读已关"))
+        .accessibilityIdentifier("lio.face.reads-aloud")
+        Button { showsTranscript = true } label: {
+            Image(systemName: "text.bubble")
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel(language.text("Transcript", "对话记录"))
+        .accessibilityIdentifier("lio.face.transcript")
+    }
+
+    private struct TypingTarget: Identifiable {
+        let side: Side
+        var id: Side { side }
+    }
+
+    private var typingBinding: Binding<TypingTarget?> {
+        Binding(
+            get: { typingSide.map { TypingTarget(side: $0) } },
+            set: { typingSide = $0?.side }
+        )
+    }
+
+    private func typedInputSheet(for target: TypingTarget) -> some View {
+        let spoken = conversation.language(of: target.side)
+        let spokenLanguage: LioLanguage = spoken == .chinese ? .chinese : .english
+        return NavigationStack {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                TextField(
+                    spokenLanguage.text("Type your message", "输入要翻译的内容"),
+                    text: $typedDraft,
+                    axis: .vertical
+                )
+                .lineLimit(2...6)
+                .padding(LioTheme.Spacing.sm)
+                .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                .accessibilityIdentifier("lio.face.\(target.side == .me ? "me" : "other").type-input")
+                Button(spokenLanguage.text("Translate", "翻译")) {
+                    let trimmed = typedDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !trimmed.isEmpty, isCurrent() else { return }
+                    typingSide = nil
+                    typedDraft = ""
+                    problem = nil
+                    problemSide = target.side.opposite
+                    speaker.stopSpeaking(at: .immediate)
+                    attempt = Attempt(speaker: target.side, input: .text(trimmed))
+                }
+                .buttonStyle(LioPrimaryButtonStyle())
+                .disabled(typedDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || busy || relay == nil || !enabled)
+                .accessibilityIdentifier("lio.face.\(target.side == .me ? "me" : "other").type-send")
+                Spacer()
+            }
+            .padding(LioTheme.Spacing.md)
+            .background(LioTheme.paper)
+            .navigationTitle(LioFaceToFaceCopy.languageName(spoken, spokenLanguage))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(spokenLanguage.text("Cancel", "取消")) {
+                        typingSide = nil
+                        typedDraft = ""
+                    }
+                }
+            }
+        }
     }
 
     // MARK: panels
@@ -187,21 +291,38 @@ struct LioFaceToFaceView: View {
     }
 
     private func talkButton(_ side: Side, spoken: LioTranslationLanguage) -> some View {
+        let spokenLanguage: LioLanguage = spoken == .chinese ? .chinese : .english
         let title = side == .me ? LioFaceToFaceCopy.holdToTalk(spoken, language)
                                 : LioFaceToFaceCopy.holdToTalkInOwnLanguage(spoken)
-        return LioRelayVoiceInput(
-            language: spoken == .chinese ? .chinese : .english, source: spoken,
-            enabled: enabled && !busy && prompts[side.opposite] == nil && relay != nil,
-            isCurrent: isCurrent,
-            onRecording: { recording in
-                guard isCurrent() else { return }
-                problem = nil
-                problemSide = side.opposite
-                speaker.stopSpeaking(at: .immediate)
-                attempt = Attempt(speaker: side, recording: recording)
-            },
-            prompt: promptBinding(side), notice: noticeBinding(side),
-            appearance: .panel(title: title), identifier: "lio.face.\(side == .me ? "me" : "other").voice")
+        return HStack(spacing: LioTheme.Spacing.xs) {
+            LioRelayVoiceInput(
+                language: spokenLanguage, source: spoken,
+                enabled: enabled && !busy && prompts[side.opposite] == nil && relay != nil,
+                isCurrent: isCurrent,
+                onRecording: { recording in
+                    guard isCurrent() else { return }
+                    problem = nil
+                    problemSide = side.opposite
+                    speaker.stopSpeaking(at: .immediate)
+                    attempt = Attempt(speaker: side, input: .recording(recording))
+                },
+                prompt: promptBinding(side), notice: noticeBinding(side),
+                appearance: .panel(title: title), identifier: "lio.face.\(side == .me ? "me" : "other").voice")
+            Button {
+                typedDraft = ""
+                typingSide = side
+            } label: {
+                Image(systemName: "keyboard")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(width: 48, height: 48)
+                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            }
+            .buttonStyle(.plain)
+            .disabled(!enabled || busy || relay == nil)
+            .accessibilityLabel(spokenLanguage.text("Type instead", "改为打字"))
+            .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").type")
+        }
     }
 
     private func promptBinding(_ side: Side) -> Binding<LioVoicePrompt?> {
@@ -266,7 +387,16 @@ struct LioFaceToFaceView: View {
     private func translate(_ attempt: Attempt, using relay: LioRelayTranslationClient) async {
         let route = conversation.route(for: attempt.speaker)
         do {
-            let payload = LioRelayTranslationRequest.Payload.wav(try attempt.recording.wireWAV())
+            let payload: LioRelayTranslationRequest.Payload
+            let isSpeech: Bool
+            switch attempt.input {
+            case .recording(let recording):
+                payload = .wav(try recording.wireWAV())
+                isSpeech = true
+            case .text(let value):
+                payload = .text(value)
+                isSpeech = false
+            }
             try Task.checkCancellation()
             guard !relay.requiresOriginalStore || history != nil else { throw LioRelayTranslationFailure.originalUnavailable }
             let original = try relayOriginals.request(source: route.source, target: route.target, payload: payload,
@@ -286,7 +416,7 @@ struct LioFaceToFaceView: View {
             guard isCurrent() else { finish(attempt.id, problem: nil); return }
             guard let line = reply.items.first else {
                 try relayOriginals.accept(original, storage: history)
-                finish(attempt.id, problem: .noRecognizedText(.speech))
+                finish(attempt.id, problem: isSpeech ? .noRecognizedText(.speech) : .service)
                 return
             }
             let entry = LioRecentTranslation(source: route.source, target: route.target, input: line.sourceText,
@@ -305,7 +435,8 @@ struct LioFaceToFaceView: View {
         } catch LioRelayTranslationFailure.alreadyAccepted {
             finish(attempt.id, problem: .alreadyAccepted)
         } catch LioRelayTranslationFailure.invalidInput, LioRelayTranslationFailure.invalidAudio {
-            finish(attempt.id, problem: .invalidRecording)
+            if case .text = attempt.input { finish(attempt.id, problem: .tooLong) }
+            else { finish(attempt.id, problem: .invalidRecording) }
         } catch let error as LioTranslationFailure {
             finish(attempt.id, problem: error)
         } catch {
