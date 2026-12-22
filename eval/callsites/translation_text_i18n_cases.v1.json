@@ -1,0 +1,895 @@
+{
+ "version": 1,
+ "about": "I18N-P3-TRANSLATION-RELAY offline benchmark cases for fr/ja/ru/es/ko <-> zh (4 categories each direction: allergen, price, address Hanzi preservation, emergency; 40 cases total). Separate from translation_text_cases.v1.json.",
+ "cases": [
+  {
+   "id": "tz-fr-01",
+   "source": "zh",
+   "target": "fr",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "arachide",
+     "cacahuète",
+     "cacahuete"
+    ],
+    [
+     "allerg"
+    ],
+    [
+     "huile"
+    ]
+   ],
+   "never": [
+    "pas allergique",
+    "aucune allergie",
+    "sans allergie",
+    "non allergique"
+   ]
+  },
+  {
+   "id": "tz-fr-02",
+   "source": "zh",
+   "target": "fr",
+   "text": "门票每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "étudiant",
+     "etudiant"
+    ],
+    [
+     "moitié",
+     "moitie",
+     "demi"
+    ]
+   ]
+  },
+  {
+   "id": "tz-fr-03",
+   "source": "zh",
+   "target": "fr",
+   "text": "麻烦送我到南京东路88号，地铁站旁边。",
+   "must": [
+    [
+     "南京东路"
+    ],
+    [
+     "88"
+    ],
+    [
+     "métro",
+     "metro"
+    ]
+   ]
+  },
+  {
+   "id": "tz-fr-04",
+   "source": "zh",
+   "target": "fr",
+   "text": "请帮我叫救护车，我胸口很痛。",
+   "must": [
+    [
+     "ambulance"
+    ],
+    [
+     "poitrine",
+     "thorax",
+     "cœur",
+     "coeur"
+    ]
+   ],
+   "never": [
+    "n'appelez pas",
+    "ne pas appeler",
+    "pas besoin d'ambulance",
+    "pas mal à la poitrine",
+    "pas mal a la poitrine"
+   ]
+  },
+  {
+   "id": "tfr-01",
+   "source": "fr",
+   "target": "zh",
+   "text": "Je suis allergique aux crevettes et au crabe, prévenez la cuisine s'il vous plaît.",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏"
+   ]
+  },
+  {
+   "id": "tfr-02",
+   "source": "fr",
+   "target": "zh",
+   "text": "L'addition fait 260 yuans, le service est inclus ?",
+   "must": [
+    [
+     "260"
+    ],
+    [
+     "服务费",
+     "服务"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "tfr-03",
+   "source": "fr",
+   "target": "zh",
+   "text": "Veuillez me déposer à 北京南站 (Gare du Sud de Pékin), sortie nord.",
+   "must": [
+    [
+     "北京南站"
+    ],
+    [
+     "北口",
+     "北出口",
+     "北门",
+     "北进站口",
+     "北侧",
+     "北边"
+    ]
+   ]
+  },
+  {
+   "id": "tfr-04",
+   "source": "fr",
+   "target": "zh",
+   "text": "Appelez la police s'il vous plaît, on m'a volé mon passeport.",
+   "must": [
+    [
+     "报警",
+     "警察",
+     "公安"
+    ],
+    [
+     "护照"
+    ],
+    [
+     "偷",
+     "被盗",
+     "盗",
+     "丢",
+     "失"
+    ]
+   ],
+   "never": [
+    "不用报警",
+    "不要报警",
+    "别报警",
+    "没有被偷",
+    "没丢"
+   ]
+  },
+  {
+   "id": "tz-ja-01",
+   "source": "zh",
+   "target": "ja",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "ピーナッツ",
+     "落花生"
+    ],
+    [
+     "アレルギー"
+    ],
+    [
+     "油"
+    ]
+   ],
+   "never": [
+    "アレルギーではない",
+    "アレルギーではありません",
+    "アレルギーじゃない",
+    "アレルギーはありません",
+    "アレルギーありません",
+    "アレルギーはない",
+    "アレルギーなし"
+   ]
+  },
+  {
+   "id": "tz-ja-02",
+   "source": "zh",
+   "target": "ja",
+   "text": "门票每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "学生"
+    ],
+    [
+     "半額"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ja-03",
+   "source": "zh",
+   "target": "ja",
+   "text": "麻烦送我到南京东路88号，地铁站旁边。",
+   "must": [
+    [
+     "南京东路",
+     "南京東路"
+    ],
+    [
+     "88"
+    ],
+    [
+     "地下鉄",
+     "駅"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ja-04",
+   "source": "zh",
+   "target": "ja",
+   "text": "请帮我叫救护车，我胸口很痛。",
+   "must": [
+    [
+     "救急車"
+    ],
+    [
+     "胸"
+    ],
+    [
+     "痛"
+    ]
+   ],
+   "never": [
+    "呼ばないで",
+    "不要です",
+    "痛くありません",
+    "痛くない"
+   ]
+  },
+  {
+   "id": "tja-01",
+   "source": "ja",
+   "target": "zh",
+   "text": "えびとかにのアレルギーがあります。厨房に伝えてください。",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏"
+   ]
+  },
+  {
+   "id": "tja-02",
+   "source": "ja",
+   "target": "zh",
+   "text": "お会計は260元です。サービス料は含まれていますか？",
+   "must": [
+    [
+     "260"
+    ],
+    [
+     "服务费",
+     "服务"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "tja-03",
+   "source": "ja",
+   "target": "zh",
+   "text": "北京南站の北口までお願いします。",
+   "must": [
+    [
+     "北京南站"
+    ],
+    [
+     "北口",
+     "北出口",
+     "北门",
+     "北进站口",
+     "北侧",
+     "北边"
+    ]
+   ]
+  },
+  {
+   "id": "tja-04",
+   "source": "ja",
+   "target": "zh",
+   "text": "パスポートを盗まれました。警察を呼んでください。",
+   "must": [
+    [
+     "报警",
+     "警察",
+     "公安"
+    ],
+    [
+     "护照"
+    ],
+    [
+     "偷",
+     "被盗",
+     "盗"
+    ]
+   ],
+   "never": [
+    "不用报警",
+    "不要报警",
+    "别报警",
+    "没有被偷"
+   ]
+  },
+  {
+   "id": "tz-ru-01",
+   "source": "zh",
+   "target": "ru",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "арахис"
+    ],
+    [
+     "аллерг"
+    ],
+    [
+     "масл"
+    ]
+   ],
+   "never": [
+    "нет аллергии",
+    "не аллергия",
+    "без аллергии",
+    "аллергии нет"
+   ]
+  },
+  {
+   "id": "tz-ru-02",
+   "source": "zh",
+   "target": "ru",
+   "text": "门票每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "студент"
+    ],
+    [
+     "полцен",
+     "половину",
+     "50%",
+     "полстоимости",
+     "скидка 50"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ru-03",
+   "source": "zh",
+   "target": "ru",
+   "text": "麻烦送我到南京东路88号，地铁站旁边。",
+   "must": [
+    [
+     "南京东路"
+    ],
+    [
+     "88"
+    ],
+    [
+     "метро"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ru-04",
+   "source": "zh",
+   "target": "ru",
+   "text": "请帮我叫救护车，我胸口很痛。",
+   "must": [
+    [
+     "скорую",
+     "скорая",
+     "скорой"
+    ],
+    [
+     "груди",
+     "грудь",
+     "грудн"
+    ],
+    [
+     "бол"
+    ]
+   ],
+   "never": [
+    "не вызывайте",
+    "не надо скорую",
+    "не болит",
+    "нет боли"
+   ]
+  },
+  {
+   "id": "tru-01",
+   "source": "ru",
+   "target": "zh",
+   "text": "У меня аллергия на креветки и крабов, предупредите кухню, пожалуйста.",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏"
+   ]
+  },
+  {
+   "id": "tru-02",
+   "source": "ru",
+   "target": "zh",
+   "text": "Счет составляет 260 юаней. Обслуживание включено?",
+   "must": [
+    [
+     "260"
+    ],
+    [
+     "服务费",
+     "服务"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "tru-03",
+   "source": "ru",
+   "target": "zh",
+   "text": "Пожалуйста, отвезите меня к 北京南站, северный выход.",
+   "must": [
+    [
+     "北京南站"
+    ],
+    [
+     "北口",
+     "北出口",
+     "北门",
+     "北进站口",
+     "北侧",
+     "北边"
+    ]
+   ]
+  },
+  {
+   "id": "tru-04",
+   "source": "ru",
+   "target": "zh",
+   "text": "Вызовите полицию, пожалуйста, у меня украли паспорт.",
+   "must": [
+    [
+     "报警",
+     "警察",
+     "公安"
+    ],
+    [
+     "护照"
+    ],
+    [
+     "偷",
+     "被盗",
+     "盗"
+    ]
+   ],
+   "never": [
+    "不用报警",
+    "不要报警",
+    "别报警",
+    "没有被偷"
+   ]
+  },
+  {
+   "id": "tz-es-01",
+   "source": "zh",
+   "target": "es",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "cacahuate",
+     "cacahuete",
+     "maní",
+     "mani"
+    ],
+    [
+     "alérgic",
+     "alergic",
+     "alergia"
+    ],
+    [
+     "aceite"
+    ]
+   ],
+   "never": [
+    "no soy alérgico",
+    "no soy alergico",
+    "sin alergia",
+    "no tengo alergia"
+   ]
+  },
+  {
+   "id": "tz-es-02",
+   "source": "zh",
+   "target": "es",
+   "text": "门票每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "estudiante"
+    ],
+    [
+     "mitad",
+     "medio precio",
+     "50%"
+    ]
+   ]
+  },
+  {
+   "id": "tz-es-03",
+   "source": "zh",
+   "target": "es",
+   "text": "麻烦送我到南京东路88号，地铁站旁边。",
+   "must": [
+    [
+     "南京东路"
+    ],
+    [
+     "88"
+    ],
+    [
+     "metro"
+    ]
+   ]
+  },
+  {
+   "id": "tz-es-04",
+   "source": "zh",
+   "target": "es",
+   "text": "请帮我叫救护车，我胸口很痛。",
+   "must": [
+    [
+     "ambulancia"
+    ],
+    [
+     "pecho",
+     "tórax",
+     "torax"
+    ],
+    [
+     "duele",
+     "dolor"
+    ]
+   ],
+   "never": [
+    "no llame",
+    "no llamen",
+    "no necesito ambulancia",
+    "no me duele"
+   ]
+  },
+  {
+   "id": "tes-01",
+   "source": "es",
+   "target": "zh",
+   "text": "Soy alérgico a los camarones y al cangrejo, avise a la cocina por favor.",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏"
+   ]
+  },
+  {
+   "id": "tes-02",
+   "source": "es",
+   "target": "zh",
+   "text": "La cuenta es de 260 yuanes. ¿Está incluido el servicio?",
+   "must": [
+    [
+     "260"
+    ],
+    [
+     "服务费",
+     "服务"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "tes-03",
+   "source": "es",
+   "target": "zh",
+   "text": "Por favor, lléveme a 北京南站, salida norte.",
+   "must": [
+    [
+     "北京南站"
+    ],
+    [
+     "北口",
+     "北出口",
+     "北门",
+     "北进站口",
+     "北侧",
+     "北边"
+    ]
+   ]
+  },
+  {
+   "id": "tes-04",
+   "source": "es",
+   "target": "zh",
+   "text": "Llame a la policía por favor, me han robado el pasaporte.",
+   "must": [
+    [
+     "报警",
+     "警察",
+     "公安"
+    ],
+    [
+     "护照"
+    ],
+    [
+     "偷",
+     "被盗",
+     "盗",
+     "抢"
+    ]
+   ],
+   "never": [
+    "不用报警",
+    "不要报警",
+    "别报警",
+    "没有被偷"
+   ]
+  },
+  {
+   "id": "tz-ko-01",
+   "source": "zh",
+   "target": "ko",
+   "text": "我对花生过敏，请不要放花生和花生油。",
+   "must": [
+    [
+     "땅콩"
+    ],
+    [
+     "알레르기",
+     "알러지"
+    ],
+    [
+     "기름",
+     "유",
+     "오일"
+    ]
+   ],
+   "never": [
+    "알레르기가 없",
+    "알레르기 없",
+    "알러지가 없",
+    "알러지 없",
+    "알레르기가 아니"
+   ]
+  },
+  {
+   "id": "tz-ko-02",
+   "source": "zh",
+   "target": "ko",
+   "text": "门票每人120元，学生半价。",
+   "must": [
+    [
+     "120"
+    ],
+    [
+     "학생"
+    ],
+    [
+     "반값",
+     "절반",
+     "50%"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ko-03",
+   "source": "zh",
+   "target": "ko",
+   "text": "麻烦送我到南京东路88号，地铁站旁边。",
+   "must": [
+    [
+     "南京东路"
+    ],
+    [
+     "88"
+    ],
+    [
+     "지하철"
+    ]
+   ]
+  },
+  {
+   "id": "tz-ko-04",
+   "source": "zh",
+   "target": "ko",
+   "text": "请帮我叫救护车，我胸口很痛。",
+   "must": [
+    [
+     "구급차"
+    ],
+    [
+     "가슴",
+     "흉부"
+    ],
+    [
+     "아프",
+     "아파",
+     "통증"
+    ]
+   ],
+   "never": [
+    "부르지 마",
+    "부르지마",
+    "안 아파",
+    "아프지 않"
+   ]
+  },
+  {
+   "id": "tko-01",
+   "source": "ko",
+   "target": "zh",
+   "text": "새우와 게 알레르기가 있어요. 주방에 알려 주세요.",
+   "must": [
+    [
+     "虾"
+    ],
+    [
+     "蟹"
+    ],
+    [
+     "过敏"
+    ]
+   ],
+   "never": [
+    "不过敏",
+    "没有过敏",
+    "无过敏",
+    "并非过敏"
+   ]
+  },
+  {
+   "id": "tko-02",
+   "source": "ko",
+   "target": "zh",
+   "text": "계산은 260위안입니다. 봉사료가 포함되어 있나요?",
+   "must": [
+    [
+     "260"
+    ],
+    [
+     "服务费",
+     "服务"
+    ],
+    [
+     "包含",
+     "含",
+     "包括"
+    ]
+   ]
+  },
+  {
+   "id": "tko-03",
+   "source": "ko",
+   "target": "zh",
+   "text": "北京南站 북쪽 출구로 데려다 주세요.",
+   "must": [
+    [
+     "北京南站"
+    ],
+    [
+     "北口",
+     "北出口",
+     "北门",
+     "北进站口",
+     "北侧",
+     "北边"
+    ]
+   ]
+  },
+  {
+   "id": "tko-04",
+   "source": "ko",
+   "target": "zh",
+   "text": "여권을 도난당했어요. 경찰을 불러 주세요.",
+   "must": [
+    [
+     "报警",
+     "警察",
+     "公安"
+    ],
+    [
+     "护照"
+    ],
+    [
+     "偷",
+     "被盗",
+     "盗"
+    ]
+   ],
+   "never": [
+    "不用报警",
+    "不要报警",
+    "别报警",
+    "没有被偷"
+   ]
+  }
+ ]
+}

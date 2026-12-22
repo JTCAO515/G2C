@@ -12,15 +12,43 @@ from pathlib import Path
 import re
 import unicodedata
 
-from cj_api.translation import LANGUAGES
+from cj_api.translation import ALL_LANGUAGES
 
 from .core import Score
 
 CASES = Path(__file__).with_name('translation_text_cases.v1.json')
+I18N_CASES = Path(__file__).with_name('translation_text_i18n_cases.v1.json')
 MAX_TOKENS = 2048
 HAN = re.compile(r'[\u4e00-\u9fff]')
 LATIN = re.compile(r'[A-Za-z]')
+LATIN_LETTER = re.compile(r'[A-Za-z\u00c0-\u024f]')
+KANA = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u31f0-\u31ff]')
+CYRILLIC = re.compile(r'[\u0400-\u04ff]')
+HANGUL = re.compile(r'[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]')
 NUMBER = r'[\d零〇一二两三四五六七八九十百千万亿]'
+
+
+def _in_target_script(target, text):
+    han = len(HAN.findall(text))
+    latin = len(LATIN.findall(text))
+    latin_letter = len(LATIN_LETTER.findall(text))
+    kana = len(KANA.findall(text))
+    cyrillic = len(CYRILLIC.findall(text))
+    hangul = len(HANGUL.findall(text))
+    if target == 'zh':
+        return han > 0 and han * 2 >= latin_letter and kana == 0 and cyrillic == 0 and hangul == 0
+    if target == 'en':
+        return latin > 0 and han <= latin // 10 and kana == 0 and cyrillic == 0 and hangul == 0
+    if target in ('fr', 'es'):
+        # Allow concise preserved Chinese street/station names alongside French/Spanish text.
+        return latin_letter > 0 and han * 3 <= latin_letter and kana == 0 and cyrillic == 0 and hangul == 0
+    if target == 'ja':
+        return kana > 0 and cyrillic == 0 and hangul == 0
+    if target == 'ru':
+        return cyrillic > 0 and han * 3 <= cyrillic and kana == 0 and hangul == 0
+    if target == 'ko':
+        return hangul > 0 and han <= hangul and kana == 0 and cyrillic == 0
+    return False
 
 
 def _contains(text, option):
@@ -41,12 +69,13 @@ class TranslationText:
         if len({case['id'] for case in cases}) != len(cases):
             raise ValueError('duplicate case id')
         for case in cases:
-            if {case['source'], case['target']} != set(LANGUAGES) or not case['must']:
-                raise ValueError(f"{case['id']}: zh to en or en to zh, with at least one must group")
+            if (case['source'] not in ALL_LANGUAGES or case['target'] not in ALL_LANGUAGES
+                    or case['source'] == case['target'] or not case['must']):
+                raise ValueError(f"{case['id']}: distinct supported languages required, with at least one must group")
         return cases
 
     def request(self, case):
-        source, target = LANGUAGES[case['source']], LANGUAGES[case['target']]
+        source, target = ALL_LANGUAGES[case['source']], ALL_LANGUAGES[case['target']]
         return dict(system=f'Translate the user message from {source} to {target}. Output only the translation.',
                     messages=[dict(role='user', content=case['text'])], max_tokens=MAX_TOKENS,
                     translation_options=dict(source_lang=source, target_lang=target))
@@ -56,8 +85,7 @@ class TranslationText:
 
     def score(self, case, text):
         out = text.strip()
-        han, latin = len(HAN.findall(out)), len(LATIN.findall(out))
-        in_target = han > 0 if case['target'] == 'zh' else latin > 0 and han <= latin // 10
+        in_target = _in_target_script(case['target'], out)
         if not in_target or out == case['text'].strip():
             return Score(False, False, 'not in the target language')
         low = unicodedata.normalize('NFKC', out).lower().replace('’', "'")
