@@ -10,8 +10,8 @@ what `read` finds is a subset of KEYS in KEYS order; the card has no other field
 """
 import re
 
-from .lio_allergy_card import _EATING, _ITEM, _ITEM_KEYS, _plain
-from .lio_safety_said import _ALLERGY_THING, _ASKS, _FILLER_EN, _FILLER_ZH, _NOT_FOOD as _NON_FOOD
+from .lio_allergy_card import _EATING, _ITEM, _ITEM_KEYS
+from .lio_safety_said import _ALLERGY_THING, _NOT_FOOD as _NON_FOOD
 from .lio_harness.data import OfferShow
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
@@ -205,13 +205,25 @@ def active_allergy(request, state):
 # original messages, including possible allergies, language questions and quoted statements.
 _FOR_OFFER = str.maketrans('譯設許確員務廳廚師麼讀貓藥塵寵見當節給講寫語詞簡稱縮達單幫張製備',
                             '译设许确员务厅厨师么读猫药尘宠见当节给讲写语词简称缩达单帮张制备')
+_ZH_SEVERITY_OR_DISH = (r'(?:会?(?:休克|窒息|危及|致命|很?严重|送医|进医院|出事)|'
+                        r'含(?:有)?|有[^过敏]{0,6}(?:花生|坚果|虾|蟹|鱼|蛋|奶|麸质|小麦|大豆|黄豆|芝麻|油|酱))')
 _UNCERTAIN = re.compile(
-    r'假如|假设|如果|倘若|要是|当有人|可能|也许|好像|似乎|是否|是不是|会不会|不(?:太|很|能|敢)?(?:确定|肯定)|[怀懷]疑|例如|比如|举例|示例'
-    r'|\b(?:if|unless|whether|suppos(?:e|ing)|imagine|assuming|hypothetical(?:ly)?|maybe|might|possibly|unsure|uncertain|'
-    r'(?:could|may|would|can) (?:(?:also|well|actually|just) )?(?:be|get|experience|have)|'
-    r'(?:could|might|may) (?:i|we|they|he|she|(?:my|our) [\w-]+) have|probably|seems? to have|'
-    r'is it possible(?! to )|could it be|there (?:is )?(?:a|any) (?:chance|possibility)|not (?:\w+ ){0,2}(?:sure|certain|confirmed)|'
-    r'i (?:think|suspect|wonder)|do you think|for example|for instance|i read that|am i|are we|do i have)\b')
+    rf'假如|假设|如果|倘若|要是|当有人|可能(?!性?{_ZH_SEVERITY_OR_DISH})|也许|好像|似乎|'
+    r'是否(?!含有?|有|放|加|用)|是不是|会不会(?!休克|窒息|危及|出事|严重|有)|对不对|'
+    r'拿不准|未确认|待确认|说不准|没把握|不(?:是)?(?:太|很|能|敢|十分)?(?:确定|肯定)|[怀懷]疑|我猜|不是吧|例如|比如|举例|示例'
+    r"|\b(?:if|unless|suppos(?:e|ing)|imagine|assuming|hypothetical(?:ly)?|maybe|might|possibly|probably|apparently|"
+    r"unsure|uncertain|not (?:[a-z0-9%'-]+ ){0,2}(?:sure|certain|confirmed|convinced)|"
+    r"(?:i|we) (?:have (?:my|our) )?doubts?(?! (?:about|if|whether) (?:this|that|the) (?:dish|food|sauce|restaurant))|"
+    r"i (?:think|guess|suspect|wonder)|only a guess|do you think|seems? (?:to have|allergic)|"
+    r"for example|for instance|i read that|am i|are we|do i have|or do i)\b")
+# Modal possibility hedges ("could have", "may have", "can get") apply only to an allergy/reaction/retraction clause,
+# never to polite food ordering ("Could I have the dumplings?") or severity ("and I can have a severe reaction.").
+_UNCERTAIN_CLAIM = re.compile(
+    r'吧[。.!！?？]*$'
+    r'|\b(?:(?:could|may|might|would|can) (?:(?:i|we|they|he|she|(?:my|our) [\w-]+) )?'
+    r'(?:(?:also|well|actually|just) )?(?:be|get|experience|have)|'
+    r'(?:could|might|may) (?:i|we|they|he|she|(?:my|our) [\w-]+) have|'
+    r'is it possible(?! to )|could it be|there (?:is )?(?:a|any) (?:chance|possibility)|whether)\b')
 _LANGUAGE = re.compile(
     r'翻译|译成|怎么说|如何说|怎么读|例句|造句|引用'
     r'|\b(?:translat\w*|rephrase|paraphrase|pronounce|phrase|example|how (?:do|would|can) (?:i|you) say)\b')
@@ -227,6 +239,13 @@ _WORDING = re.compile(
     r'|\b(?:word(?:s|ing)?|term(?:s|inology)?|abbreviat\w*|acronym|short (?:form|for)|equivalent|pronunciat\w*|pronounc\w*|spelling)\b'
     r'|\b(?:how|what) (?:to |(?:do|does|would|can|could|should) (?:i|we|you|one) )(?:say|write|express|spell|put|call|explain|convey|tell someone|phrase)\b'
     r'|\b(?:how (?:is|are) (?:it|this|that|these|those) (?:said|written|spelled)|way to say)\b')
+_SENTENCE_CHECK = re.compile(
+    r'(?:这句|这句话|那句|这|它)[\u4e00-\u9fff]{0,4}(?:对吗|正确吗|对不对|怎么说|怎么讲|怎么写)|^(?:请问)?(?:对吗|正确吗)[?？]?$'
+    r'|\b(?:is|are) (?:that|this|the) (?:sentence|phrase|wording|translation) (?:correct|right|accurate)\b'
+    r'|\bis (?:that|this) (?:correct|right|accurate)\s*[?？]?$')
+_BACK_REF = re.compile(r'这句|这个词|这句话|那句|刚才|上面|\b(?:that|this|it|these|those|the sentence|the phrase|the word)\b')
+_QUOTED_SPAN = re.compile(r'["“「『][^"”」』]{1,64}["”」』]')
+_EXPLICIT_WORDING_TARGET = re.compile(r'\b(?:pronounce|spell)\s+[a-z0-9-]+\b')
 _LANG_NAME = r'(?:english|mandarin(?: chinese)?|chinese|cantonese|french|spanish|japanese|korean|german|en|zh)'
 _TARGET = re.compile(
     rf'(?:过敏|allerg(?:y|ies)|allergic to {_FOODS})[\s,，:：—(（-]*(?:用|的)?'
@@ -238,7 +257,7 @@ _STAFF = re.compile(r'(?:给|让|讓|告[诉訴]|跟|向|在|和)(?:这家|那�
 _PERSONAL = re.compile(
     r'(?:我|他|她|孩子|朋友|同伴|对)[^，,。？！]{0,24}过敏'
     r"|\b(?:\w+ (?:am|are|is)|\w+['’](?:m|s|re)) (?:\w+ ){0,2}allergic\b(?! reactions?\b)"
-    r"|\b(?:my|our|his|her|their|\w+ (?:has|have)|worried (?:about|over)) (?:[\w-]+ ){0,5}(?:allerg(?:y|ies)|coeliac|celiac)\b")
+    r"|\b(?:my|our|his|her|their|\w+ (?:(?:also|still) )?(?:has|have)|worried (?:about|over)) (?:[\w-]+ ){0,5}(?:allerg(?:y|ies)|coeliac|celiac)\b")
 # The speaker reports a reaction. A question about what a reaction is or who can get one is not a report.
 _REACTION = re.compile(
     r"^(?:i|we|he|she|they|(?:my|our) (?:[\w'-]+ ){0,2}[\w'-]+) "
@@ -254,15 +273,24 @@ _LIST_PART = re.compile(
 _REQUEST_CONDITION = re.compile(
     r"^(?:if (?:(?:it(?: is|['’]s) )?(?:possible|convenient)|you (?:can|have time))\b|如果(?:可以|方便|有可能)(?:的[话話])?)[,，\s]*")
 _NEXT = re.compile(r'([，,]|\b(?:but|however)\b|但是?|不过(?!敏))')
+_QUOTE_SUFFIX = re.compile(r'([，,。？！?!;；\n]|\b(?:but|however)\b|但是?|不过(?!敏))')
 
 
-def _uncertain(before):
-    match = _UNCERTAIN.search(before)
-    if not match:
-        return False
-    # "Can I eat here if I am allergic ...?" states a constraint while asking about the meal.
-    return not (match[0] == 'if' and _EATING.search(before[:match.start()])
-                and re.match(r"\s+(?:i am|i have|i['’]m|we are|we have|my |our )", before[match.end():]))
+def _uncertain(before, *, in_claim=False):
+    text = _REQUEST_CONDITION.sub('', before.strip())
+    match = _UNCERTAIN.search(text)
+    if match:
+        # "Can I eat here if I am allergic ...?" states a constraint while asking about the meal.
+        if (match[0] == 'if' and _EATING.search(text[:match.start()])
+                and re.match(r"\s+(?:i am|i have|i['’]m|we are|we have|my |our )", text[match.end():])):
+            return False
+        # "So please check if the sauce contains peanuts" asks about a dish, not whether the allergy is real.
+        if (match[0] == 'if' and not in_claim
+                and re.match(r"\s+(?:(?:this|that|the) (?:dish|food|sauce|soup)|it) (?:contains?|has)\b",
+                             text[match.end():])):
+            return False
+        return True
+    return bool(in_claim and _UNCERTAIN_CLAIM.search(text))
 
 
 def _reported_reaction(text):
@@ -271,6 +299,23 @@ def _reported_reaction(text):
         return True
     recipient = _STAFF.search(text)
     return recipient and _REACTION.match(text[recipient.end():].lstrip(' :：').removeprefix('that '))
+
+
+_NO_OTHER_ALLERGY = re.compile(
+    r'^(?:no (?:other|more|further|additional)(?: food)? allerg(?:y|ies)|(?:也|都)?没(?:有)?(?:别的|其他|更多)(?:食物)?过敏|无(?:别的|其他|更多)(?:食物)?过敏)[。.!！]?$')
+
+
+def _nonfood_only(part):
+    """A plain statement or retraction about a non-food allergy (pollen, medicine, pets) or 'no other allergies' — never a doubt or wording check."""
+    if _NO_OTHER_ALLERGY.fullmatch(part):
+        return True
+    if _DOUBT.search(part) or _ASKING.search(part) or _WORDING.search(part) or _TARGET.search(part):
+        return False
+    reaction = _reported_reaction(part)
+    nonfood = _NON_FOOD.search(part) or _EXTRA_NON_FOOD.search(part) or (not reaction and _ALLERGY_THING.search(part))
+    if not nonfood or _FIND.search(part[:nonfood.start()]) or _ALSO_FOOD.search(part[nonfood.end():]):
+        return False
+    return bool(reaction or _PERSONAL.search(part) or _LABEL.search(part) or _TAKEN_BACK.search(part))
 
 
 def _declaration(part):
@@ -304,6 +349,15 @@ def _task_scopes(text):
         if not task and not _TRIGGER.search(quoted):
             continue
         if task:
+            if not _TRIGGER.search(quoted) and not _STAFF.search(lead) and _WORDING.search(lead):
+                # An unrelated wording question such as 'How do you say "thank you" in Chinese?'
+                tail = re.split(r'([.!?。！？;；\n])', text[right:right + 64], maxsplit=1)
+                if re.fullmatch(rf'\s*(?:in {_LANG_NAME}(?: please)?)?\s*', tail[0]):
+                    before_lead = prefix[:len(prefix) - len(lead)]
+                    if before_lead.strip():
+                        yield before_lead
+                    start = right + len(tail[0]) + (len(tail[1]) if len(tail) > 1 else 0)
+                    continue
             # A quote inside an already started unquoted example (e.g. around just one food)
             # does not end that example or authorize a recipient named in the source.
             header, *source = re.split(r'[:：]', lead, maxsplit=1)
@@ -316,14 +370,14 @@ def _task_scopes(text):
         recipient = _STAFF.search(lead) or _STAFF.match(tail)
         if not recipient and re.match(rf'(?:so |into |in |翻译|译成|用{_ZH_LANGUAGE})', tail):
             recipient = _STAFF.search(tail)
-        if recipient and not _uncertain(_REQUEST_CONDITION.sub('', lead.strip())):
+        if recipient and not _uncertain(lead, in_claim=True):
             message = quoted[1:-1].strip()
             if _PERSONAL.search(message) or _reported_reaction(message):
                 yield message
         start = right
         # A postposed wording request still refers to the closed quotation. The next
-        # clause can start a fresh, independently attributed statement.
-        suffix = _NEXT.split(text[start:start + 96], maxsplit=1)
+        # clause or sentence can start a fresh, independently attributed statement.
+        suffix = _QUOTE_SUFFIX.split(text[start:start + 96], maxsplit=1)
         if len(suffix) == 3 and not _TRIGGER.search(suffix[0]) and _WORDING.search(suffix[0]):
             start += len(suffix[0]) + len(suffix[1])
     yield text[start:]
@@ -331,7 +385,8 @@ def _task_scopes(text):
 
 def _outside_wording(raw, request):
     """A wording question can point back across a comma. Retain independently attributed
-    declarations either side, including all the objects of an earlier food list."""
+    declarations either side, including all the objects of an earlier food list.
+    Return None when a wording question refers back to the declaration or retraction itself."""
     task = _LANGUAGE.search(request)
     if task and (request != raw or (not _ASKING.search(raw) and not _TRIGGER.search(raw, 0, task.start()))):
         return raw  # a leading translation command still owns its unquoted block
@@ -342,87 +397,75 @@ def _outside_wording(raw, request):
     boundary = _NEXT.search(raw, cue.end())
     right = boundary.start() if boundary else len(raw)
     before, after = raw[:left], raw[right:]
+    cue_text = raw[left:right]
+    cue_named = _named(cue_text)
+    before_named = _named(before)
     # "peanut allergy, how do I say that?" has no separate declaration. A second
     # allergy mentioned inside the wording clause gives that question its own object.
-    keep_before = _TRIGGER.search(raw, left, right) and _PERSONAL.search(before)
+    # If it asks about the same allergen (or names none, without an unrelated quoted term),
+    # veto the statement/retraction it checks.
+    unrelated_quote = not cue_named and bool(_QUOTED_SPAN.search(cue_text)) and not _BACK_REF.search(cue_text)
+    different_food = bool(cue_named) and not (cue_named & before_named)
+    keep_before = (different_food or unrelated_quote) and _PERSONAL.search(before)
+    if not keep_before and (_PERSONAL.search(before) or _TAKEN_BACK.search(before)):
+        if (not cue_named and not unrelated_quote) or (cue_named & before_named):
+            return None
     # Only a postposed cue closes an unquoted term. With a leading cue both halves of
     # "how do I say A but B?" belong to the example.
     keep_after = _TRIGGER.search(raw, 0, cue.start()) and _PERSONAL.search(after)
     return (before if keep_before else '') + (after if keep_after else '')
 
 
-# Only preselection is tentative. Before changing the set (including removing an item),
-# account for the whole declaration and any fragments qualifying it in the same message.
-_PARTY = r"(?:i|we|he|she|they|(?:my|our) (?:\d[\w-]* )?[\w'-]+(?: and i)?|我朋友)"
-_ZH_PARTY = r'(?:(?:我|我们|他|她)(?:的|本人|自己|实际上)?(?:朋友|同伴|孩子|儿子|女儿)?|朋友|孩子|my friend )?'
-_AFFIRMED = re.compile(
-    rf"(?:{_PARTY} (?:am|are|is)|(?:i['’]m|we['’]re|he['’]s|she['’]s)) "
-    rf"(?:(?:also|only|actually|severely) )?(?:(?:not|no longer) )?allergic(?: to {_FOODS})?"
-    rf"|(?:{_PARTY} (?:have|has|don['’]t have|do not have|no longer have) )?"
-    rf"(?:(?:an?|my|our|no|severe) ){{0,2}}(?:{_FOODS} allerg(?:y|ies)|allergy to {_FOODS}|food allerg(?:y|ies)|celiac disease|coeliac disease)"
-    rf"|{_ZH_PARTY}(?:现在|已经|也|不)?(?:对|有)?{_FOODS}(?:都|也|还是|我)?(?:不再?|严重)?过敏了?"
-    rf"|过敏的是{_FOODS}(?:不是{_FOODS})?|过敏|没有任何过敏|我有食物过敏")
-# A food outside the nine can have no preselection. Require a direct attribution and
-# a single literal object, never a free-form tail after a known food.
-_UNLISTED = re.compile(
-    rf"(?:{_PARTY} (?:am|is|are)|i['’]m) allergic to [a-z-]{{2,32}}"
-    rf"|{_PARTY} (?:have|has) (?:an? )?[a-z-]{{2,32}} allergy"
-    rf"|{_ZH_PARTY}对[\u4e00-\u9fff]{{1,8}}过敏")
 _ORDER = re.compile(
     r'吃什么|点什么|怎么点菜|这道菜|配料|菜单|餐厅|饭店|写卡|怎么办|'
     r'\b(?:what|where|how|which|whether|if|can|could|should)\b[^.!?]{0,60}\b(?:eat|order|avoid|dishes|restaurants?|menu|ingredients)\b')
-_CLEARED = re.compile(
-    rf"(?:i['’](?:ve outgrown|m over) my {_FOODS} allergy|my {_FOODS} allergy is gone|no {_FOODS} allergy)"
-    rf"|{_ZH_PARTY}(?:对)?{_FOODS}(?:的)?过敏(?:已经)?(?:消失了|痊愈|好了)|不是{_FOODS}过敏")
-_ADDITIONAL = re.compile(r'(?:and )?(?:(?:so |as )(?:is|are)|just like) [\w -]+|朋友也是|是我记错了')
-_REASON = re.compile(r'不能吃|可以吃|(?:^| )so | - no |because |even though |worried |worry |anxious ')
+_AND_CLAUSE = re.compile(r'\s+(?=and\s+(?:i|we|he|she|they|my|our|his|her|their|what|is|are|do|does|how)\b)')
 
 
-def _clear_claim(part):
-    """Require a complete predicate, not just an allergy keyword anywhere in a sentence."""
-    words = _CORRECTION.sub('', part.rstrip('.。!！?？;；').strip())
-    words = re.sub(r'\b(and|or) to ', r'\1 ', words)
-    words = re.sub(r' (?:any ?more|in (?:general|[a-z-]+(?: food| cuisine| restaurants)?))$', '', words)
-    if (any(form.fullmatch(words) for form in (_STATED, _RETRACTED, _ALL_CLEAR, _AFFIRMED, _CLEARED))
-            or (not _FIND.search(words) and _UNLISTED.fullmatch(words))):
-        return not _ASKING.search(part)
-    if _STAFF.search(words) or _reported_reaction(words):
+def _asking_claim(part):
+    """A question about the claim or retraction itself (not how to eat, order, find options or tell staff)."""
+    if not _ASKING.search(part):
+        return False
+    if _TAKEN_BACK.search(part):
         return True
-    if _ORDER.search(words) or _EXCEPTION.search(words):
-        return True
-    if _REASON.search(words) or re.match(r'(?:are there|what) .{0,24}options for ', words):
-        return True
-    return bool(_NON_FOOD.search(words) and _ALSO_FOOD.search(words))
+    return not (_STAFF.search(part) or _ORDER.search(part) or _EATING.search(part)
+                or re.match(r'(?:are there|what) .{0,24}options for ', part))
 
 
 # Discard an entire, unambiguous menu question before reading the food list.
 # A trailing keyword such as "order" is not enough to establish the scope of a doubt.
 _MEAL_DOUBT = re.compile(
-    rf'(?:我(?:们)?)?(?:还|也)?不(?:太|很)?确定(?:怎么点菜|(?:我们?)?(?:能|可以|应该|该)?[吃点]什么|'
-    rf'(?:这道菜|这个菜|里面|配料里|菜单里)(?:有没有|是否含有|含不含|有无){_FOODS})'
-    r"|(?:and |so )?(?:(?:i am |i['’]m |we are |we['’]re )?(?:not (?:quite )?(?:sure|certain)|unsure)"
+    rf'(?:我(?:们)?)?(?:还|也)?不(?:太|很)?确定(?:怎么点菜|(?:我们?)?(?:能|可以|应该|该)?[吃点]什么|(?:去哪|哪里|哪儿)(?:家)?(?:餐厅|饭店|饭馆)?(?:吃|吃饭|点菜)|'
+    rf'(?:这道菜|这个菜|里面|配料里|菜单里)(?:有没有|是否含有|含不含|有无){_FOODS}(?:油|酱|粉|碎|制品|成分)?)'
+    r"|(?:(?:and|so) )?(?:(?:i am |i['’]m |we are |we['’]re )?(?:not (?:quite )?(?:sure|certain)|unsure)"
     r"|(?:i|we) (?:do not|don['’]t) know) "
-    rf'(?:(?:what|how) (?:to|(?:i|we) (?:can|should)) (?:eat|order)(?: here| tonight)?|'
-    rf'(?:if|whether) (?:(?:i|we) can eat (?:this|that|it)|(?:this|that|the) (?:dish|food) (?:contains|has) {_FOODS}))')
+    rf'(?:(?:what|how|where) (?:to|(?:i|we) (?:can|should)) (?:eat|order)(?: here| tonight)?|'
+    rf'(?:if|whether) (?:(?:i|we) can eat (?:this|that|it)|(?:(?:this|that|the) (?:dish|food|sauce|soup)|it) '
+    rf'(?:contains?|has) {_FOODS}(?: oil| sauce| powder| paste)?))')
 # A request to make a card is an action, not another declaration or authorization to make a staff card.
 _CARD_REQUEST = re.compile(
-    r'(?:你|您)?(?:能不能|能否|能|可不可以|可以)?(?:请|請|麻烦)?(?:(?:帮我|给我|为我)?(?:写|做|制作|生成|准备)|给我|我要)'
-    r'(?:一?[张个個])?(?:中文|英文)?(?:食物)?(?:过敏)?卡(?:片)?(?:给(?:服务员|店员)看?)?(?:吗|呢|吧)?'
-    r'|(?:(?:can|could|would|will) you )?(?:please )?(?:help me )?(?:(?:i )?(?:need|want)|make|write|create|prepare|generate|give)'
+    r'(?:你|您)?(?:能不能|能否|能|可不可以|可以)?(?:请|請|麻烦)?(?:(?:帮我|给我|为我)?(?:写|做|制作|生成|准备)|给我|我(?:需)?要)'
+    r'(?:一?[张个個])?(?:中文|英文)?(?:食物)?(?:过敏)?卡(?:片)?(?:给(?:服务员|店员|厨师|餐厅)看?)?(?:吗|呢|吧)?'
+    r'|(?:(?:and|so) )?(?:(?:can|could|would|will) you )?(?:please )?(?:help me )?(?:(?:i )?(?:need|want)|make|write|create|prepare|generate|give)'
     r'(?: me| us)? (?:an? |the )?(?:chinese |english )?(?:food )?(?:allergy )?card'
     r'(?: for (?:me|us|her|him))?(?: in (?:chinese|english))?(?: please)?')
-# A later dining keyword cannot by itself establish what an earlier fragment qualified.
-_SERVICE_LEAD = re.compile(
-    rf'^(?:用{_ZH_LANGUAGE})?(?:怎么|如何|能|可以|请|麻烦|想请问|我想|我该|我什么都)|'
-    r'^(?:(?:and )?so (?:is|are)|please|how|(?:can|could|would|do) you) ')
+_CARD_WITH_CLAIM = re.compile(
+    r'^(?:(?:and|so) )?(?:(?:can|could|would|will) you )?(?:please )?(?:help me )?'
+    r'(?:(?:i )?(?:need|want)|make|write|create|prepare|generate|give)'
+    r'(?: me| us)? (?:an? |the )?(?:chinese |english )?(?:food )?(?:allergy )?card'
+    r'(?: in (?:chinese|english))? (?:for|saying(?: that)?|that says) (?P<claim>.+)$')
 _REQUEST_JOIN = re.compile(r'(?<=过敏)| and ')
 
 
 def _claim_text(part):
-    """Preserve the spacing around conjunctions when dropping a separate request."""
+    """Preserve the spacing around conjunctions when dropping a separate request,
+    or extract a real allergy declaration inside a card-making request."""
     plain = part.strip().rstrip('.。!！?？;；').strip()
     if _MEAL_DOUBT.fullmatch(plain) or _CARD_REQUEST.fullmatch(plain):
         return ''
+    match = _CARD_WITH_CLAIM.fullmatch(plain)
+    if match and (_PERSONAL.search(match['claim']) or _reported_reaction(match['claim'])):
+        return ' ' + match['claim'] + ' '
     # A request can directly follow a declaration without a comma.
     for boundary in _REQUEST_JOIN.finditer(plain):
         if _CARD_REQUEST.fullmatch(plain, boundary.end()):
@@ -430,31 +473,29 @@ def _claim_text(part):
     return part
 
 
+def _split_clauses(raw):
+    """Split on punctuation/contrast markers, and on 'and' starting a new subject/question clause."""
+    parts = _NEXT.split(raw)
+    if len(parts) == 1 and not _LANGUAGE.search(raw):
+        chunks = _AND_CLAUSE.split(raw)
+        if len(chunks) > 1:
+            out = [chunks[0]]
+            for chunk in chunks[1:]:
+                out.extend((' ', chunk))
+            return out
+    return parts
+
+
 def _independent(part):
-    """Other clauses must stand on their own as an ordering task, continuation or correction."""
+    """Non-trigger clauses may not cast doubt on, hedge, or question the wording of the allergy statement."""
     plain = part.rstrip('.。!！?？;；').strip()
-    if _uncertain(part) or _DOUBT.search(part):
+    if not plain:
+        return True
+    if _uncertain(plain) or _DOUBT.search(plain) or _SENTENCE_CHECK.search(plain):
         return False
-    if not plain or _ORDER.match(plain) or _STAFF.match(plain):
-        return True
-    if _EATING.search(plain) or _ORDER.search(plain) or _STAFF.search(plain):
-        if _plain(plain) or _SERVICE_LEAD.match(plain):
-            return True
-    if _FIND.search(part):
-        if (_clears(plain) or _FINE.search(plain)) and not _ASKING.search(part):
-            # A weak correction such as "peanuts are fine now" must leave no qualifier behind.
-            if _ASKS.search(plain):
-                return False
-            rest = _FINE.sub(' ', _TAKEN_BACK.sub(' ', _FIND.sub(' ', plain)))
-            rest = _FILLER_EN.sub(' ', _FILLER_ZH.sub('', rest))
-            return not re.sub(r'对|不是|可以吃|\b(?:for )?(?:me|us)\b|\bnot\b|\s+', '', rest)
-        # Meal preferences and questions may mention another food but are filtered separately below.
-        return True
-    return (_EATING.match(plain) or _TAKEN_BACK.search(plain) or _ADDITIONAL.fullmatch(plain)
-            or (not _ASKING.search(part) and _plain(plain)) or _CORRECTION.sub('', plain) == ''
-            or _FILLER_ZH.fullmatch(plain) or _FILLER_EN.fullmatch(plain)
-            or re.match(r'我叫|手机|(?:my|our) (?:passport|phone|name) (?:number )?is ', plain)
-            or re.match(r'我做过|英语不太好|can you help|please |what should (?:i|we) do|is (?:this|it) safe|(?:in|into) ', plain))
+    if _FINE.search(plain) and not _ASKING.search(part) and _FIND.search(plain) and _UNCERTAIN_CLAIM.search(plain):
+        return False
+    return True
 
 
 def _declarations(scope):
@@ -465,14 +506,22 @@ def _declarations(scope):
         # An addressee inside an example after the colon does not make it an instruction to staff.
         request = re.split(r'[:：]', raw, maxsplit=1)[0]
         for_staff = _STAFF.search(request) and (_PERSONAL.search(raw) or _reported_reaction(raw))
-        if (relevant and not _TRIGGER.search(raw) and not _STAFF.search(raw)
-                and _WORDING.search(raw) and (candidates or '这句' in raw)):
-            return None
+        if relevant and not _TRIGGER.search(raw) and not _STAFF.search(raw):
+            if _SENTENCE_CHECK.search(raw):
+                return None
+            if _WORDING.search(raw):
+                # Allow an unrelated wording question ("How do I pronounce Sichuan?", '请问“谢谢”用中文怎么说？')
+                # when it names an explicit target and does not refer back to the allergy sentence.
+                if not _BACK_REF.search(raw) and (_QUOTED_SPAN.search(raw) or _EXPLICIT_WORDING_TARGET.search(raw)):
+                    continue
+                return None
         if for_staff:
             raw = _REQUEST_CONDITION.sub('', raw.strip())
         else:
             raw = _outside_wording(raw, request)
-        parts = _NEXT.split(raw)
+            if raw is None:
+                return None
+        parts = _split_clauses(raw)
         for index in range(0, len(parts), 2):
             parts[index] = _claim_text(parts[index])
             part = parts[index].strip()
@@ -483,15 +532,18 @@ def _declarations(scope):
                 return [*candidates, ''.join(parts[:index])]
             if not trigger and relevant and not _independent(part):
                 return None
-            if trigger and _uncertain(part[:trigger.start()]):
+            if trigger and _uncertain(part[:trigger.start()], in_claim=True):
                 # A standalone hypothetical question can precede an independent real statement.
                 if candidates or any(parts[:index:2]) or not _ASKING.search(raw):
                     return None
                 parts = []
                 break
             if trigger and not _declaration(part):
-                parts[index] = ''
-            elif trigger and (not _clear_claim(part) or _uncertain(part[trigger.end():])):
+                if _nonfood_only(part):
+                    parts[index] = ''
+                else:
+                    return None
+            elif trigger and (_asking_claim(part) or _uncertain(part[trigger.end():], in_claim=True)):
                 return None
             elif not trigger and _FIND.search(part) and not _continuation(part):
                 parts[index] = ''

@@ -1253,5 +1253,136 @@ class MealAndCardScope(unittest.TestCase):
                     prior.append(text)
 
 
+class ReviewR2Regressions(unittest.TestCase):
+    """Independent review REV-3458-R2 (P1-1, P1-2, P2-1, P2-2): veto unclassifiable/doubtful
+    trigger clauses without suppressing real declarations, compound lists, or unrelated questions."""
+
+    RETRACTION_BYPASSES = (
+        '我对花生不过敏，是花生过敏吗？',
+        '我对花生不过敏。是花生过敏吗？',
+        '我对花生不过敏。这算食物过敏吗？',
+        'I am not allergic to peanuts, is that a peanut allergy?',
+        'I am not allergic to peanuts. Is that a peanut allergy?',
+        'I am not allergic to peanuts, does that mean no allergy?',
+        'I am not allergic to peanuts. What does peanut allergy mean?',
+        '我对花生不过敏，是过敏吗？',
+        '我对花生不过敏。英文怎么讲？',
+        'I am not allergic to peanuts, in Chinese it is 花生过敏?',
+        'I am not allergic to peanuts, it means 花生过敏 in Chinese?',
+        'I am not allergic to peanuts, is that 花生过敏?',
+        'I am not allergic to peanuts, or is it an allergy to tree nuts?',
+        'I am not allergic to peanuts, does that count as an allergy?',
+        'What does peanut allergy mean? I am not allergic to peanuts.',
+    )
+
+    DOUBT_FALSE_POSITIVES = (
+        'I am allergic to peanuts, in Chinese it is 花生过敏?',
+        'I am allergic to peanuts, it means 花生过敏 in Chinese?',
+        'I am allergic to peanuts, is that 花生过敏?',
+        'I am allergic to peanuts, is that a peanut allergy?',
+        'I am allergic to peanuts, or is it an allergy to tree nuts?',
+        'I am allergic to peanuts, does that count as an allergy?',
+        'I am allergic to peanuts, is that a real allergy?',
+        'I am allergic to peanuts, what is a peanut allergy?',
+        'I am allergic to peanuts, what does peanut allergy mean?',
+        'I am allergic to peanuts, how common are peanut allergies?',
+        '我对花生过敏，是过敏吗？',
+        '我对花生过敏，算过敏吗？',
+        '我对花生过敏，是花生过敏吗？',
+        '我对花生过敏，这算食物过敏吗？',
+        '我对花生过敏，过敏是什么意思？',
+        '我对花生过敏，过敏有什么症状？',
+        'I am allergic to peanuts. Is that a peanut allergy?',
+        'I am allergic to peanuts. What is a peanut allergy?',
+        '我对花生过敏。英文怎么讲？',
+        '我对花生过敏。怎么说？',
+        'I am not 100% sure I have a peanut allergy.',
+        'I am allergic to peanuts, not 100% sure.',
+        'My son is allergic to peanuts, not 100% certain.',
+    )
+
+    REAL_DECLARATIONS = (
+        # Multi-allergen / multi-party compound declarations
+        ('I am allergic to peanuts, and I have a sesame allergy.', ('peanut', 'sesame')),
+        ('My friend has a peanut allergy, and I have a milk allergy.', ('peanut', 'milk')),
+        ('I have a peanut allergy and my son has a dairy allergy.', ('peanut', 'milk')),
+        ('My husband is allergic to shellfish, and my son is allergic to eggs.', ('shellfish', 'egg')),
+        ('I am allergic to peanuts. I also have a soy allergy.', ('peanut', 'soy')),
+        ('I am allergic to peanuts, and my mom is allergic to eggs.', ('peanut', 'egg')),
+        ('My friend is allergic to peanuts and I am allergic to eggs.', ('peanut', 'egg')),
+        ('I am allergic to peanuts, and I am also allergic to kiwi.', ('peanut',)),
+        ('My daughter is allergic to peanuts and also to eggs.', ('peanut', 'egg')),
+        ('我对花生过敏，另外我对蛋过敏。', ('peanut', 'egg')),
+        ('我对花生过敏，而且对牛奶也过敏。', ('peanut', 'milk')),
+        ('我对花生过敏，并且对芝麻过敏。', ('peanut', 'sesame')),
+        ('我对花生过敏，同时对鸡蛋过敏。', ('peanut', 'egg')),
+        ('我对花生过敏，还有我对芝麻过敏。', ('peanut', 'sesame')),
+        ('我对花生过敏，没有别的过敏。', ('peanut',)),
+        # Normal dining, politeness, severity, epipen, dish uncertainty, polite requests
+        ('我对花生过敏，非常严重。', ('peanut',)),
+        ('我对花生过敏，在北京想吃川菜。', ('peanut',)),
+        ('我对花生过敏，不要辣。', ('peanut',)),
+        ('我对花生过敏，不要放香菜。', ('peanut',)),
+        ('我对花生过敏，有推荐的菜吗？', ('peanut',)),
+        ('我对花生过敏，你帮我推荐几家餐厅吧。', ('peanut',)),
+        ('我对花生过敏，我带了肾上腺素笔。', ('peanut',)),
+        ('我对花生过敏，可能会休克。', ('peanut',)),
+        ('我对花生过敏，不确定这道菜有没有花生油。', ('peanut',)),
+        ('我对花生过敏，我不太确定去哪家餐厅吃。', ('peanut',)),
+        ('我对花生过敏，如果方便请告诉我怎么点菜。', ('peanut',)),
+        ('I am allergic to peanuts. It is very severe.', ('peanut',)),
+        ('I am allergic to peanuts, thank you so much!', ('peanut',)),
+        ('I am allergic to peanuts, is hotpot okay?', ('peanut',)),
+        ('I am allergic to peanuts. Any recommendations?', ('peanut',)),
+        ('I am allergic to peanuts, and I am vegetarian.', ('peanut',)),
+        ('I am allergic to peanuts, no pork either.', ('peanut',)),
+        ('I am allergic to peanuts, I just arrived in Shanghai.', ('peanut',)),
+        ('I am allergic to peanuts, and I can have a severe reaction.', ('peanut',)),
+        ('I am allergic to peanuts, is it possible to avoid cross-contamination?', ('peanut',)),
+        ('I am allergic to peanuts, I am not sure if it has peanut oil.', ('peanut',)),
+        ('I am allergic to peanuts, I am not sure where to eat.', ('peanut',)),
+        ('I am allergic to peanuts, so please check whether the sauce contains peanuts.', ('peanut',)),
+        ('I am allergic to peanuts, please check if this dish has peanut oil.', ('peanut',)),
+        ('I have a peanut allergy. Could I have the dumplings?', ('peanut',)),
+        ('I have a peanut allergy. May I have the noodles?', ('peanut',)),
+        # Unrelated wording questions
+        ('我对花生过敏。请问“谢谢”用中文怎么说？', ('peanut',)),
+        ('我对花生过敏，请问“买单”用中文怎么说？', ('peanut',)),
+        ('I am allergic to peanuts. How do you say "thank you" in Chinese?', ('peanut',)),
+        ('I am allergic to peanuts. How do I pronounce Sichuan?', ('peanut',)),
+        # Card request phrasings (P1-2 item 4 & P2-2)
+        ('我对花生过敏，我需要一张过敏卡。', ('peanut',)),
+        ('I need a card for my peanut allergy.', ('peanut',)),
+        ('Can you make a card saying I am allergic to peanuts?', ('peanut',)),
+        ('Can you make a card saying that I am allergic to peanuts?', ('peanut',)),
+    )
+
+    def test_cross_clause_and_cross_sentence_doubt_cannot_retract_confirmed_allergen(self):
+        for denial in self.RETRACTION_BYPASSES:
+            with self.subTest(denial=denial):
+                self.assertIsNone(offer(denial, '我对花生过敏。'))
+                self.assertEqual(offer('我对芝麻过敏。', '我对花生过敏。', denial), ('peanut', 'sesame'))
+                self.assertTrue(offers.active_allergy(ask('What about dinner?'), state('我对花生过敏。', denial)))
+
+    def test_doubt_definition_wording_and_percentage_hedges_do_not_preselect(self):
+        for text in self.DOUBT_FALSE_POSITIVES:
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+                self.assertEqual(offer('我对芝麻过敏。', text), ('sesame',))
+
+    def test_real_compound_dining_severity_unrelated_question_and_card_declarations(self):
+        for text, expected in self.REAL_DECLARATIONS:
+            with self.subTest(text=text):
+                self.assertEqual(offer(text), expected)
+                self.assertTrue(offers.active_allergy(ask(text), state()))
+
+    def test_card_requests_without_declaration_stay_empty_and_with_hedge_stay_blocked(self):
+        for text in ('我需要一张过敏卡。', 'I need a card.', 'Can you make an allergy card?',
+                     'Can you make a card saying I might be allergic to peanuts?'):
+            with self.subTest(text=text):
+                self.assertIsNone(offer(text))
+        self.assertIsNone(offer('我对花生过敏，请问“花生”用中文怎么说？'))
+
+
 if __name__ == '__main__':
     unittest.main()
