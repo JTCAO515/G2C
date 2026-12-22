@@ -196,4 +196,105 @@ struct LioCatalogCardsTests {
         #expect(LioCatalogCardCopy.checked("2025-03-09", language: .english, now: now) == "Checked on 9 Mar 2025")
         #expect(LioCatalogCardCopy.checked("2025-03-09", language: .chinese, now: now) == "核对于 2025年3月9日")
     }
+
+    /// W1-0: every pick_choice and save_phrase_hint invalid example in the shared catalogue file is rejected.
+    @Test func everyW1InvalidExampleIsLeftOut() throws {
+        let invalid = try Self.examples().invalid.filter {
+            let kind = $0.card["kind"] as? String
+            return kind == "pick_choice" || kind == "save_phrase_hint"
+        }
+        #expect(invalid.count == 20)
+        for example in invalid {
+            #expect(LioCatalogCard(example.card) == nil, "\(example.id) (\(example.code ?? ""))")
+        }
+    }
+
+    /// W1-0: pick_choice and save_phrase_hint decode exact fields, keep unknown/invalid cards isolated, and never
+    /// produce full-screen show-the-staff face content.
+    @Test func pickChoiceAndSavePhraseHintDecodeStrictlyAndStayIsolated() throws {
+        let pickFull = try #require(LioCatalogCard([
+            "kind": "pick_choice",
+            "primary_id": "pl_bj_sample_stay_a",
+            "primary_reason_keys": ["english_front_desk", "near_metro_line_2"],
+            "tradeoff": "Older bathroom than newer business hotels nearby.",
+            "alt_id": "pl_bj_sample_stay_b",
+            "alt_when": "Choose this if you prefer a quieter courtyard room.",
+            "verified_status": "verified",
+        ]))
+        #expect(pickFull == .pickChoice(
+            primaryID: "pl_bj_sample_stay_a",
+            primaryReasonKeys: ["english_front_desk", "near_metro_line_2"],
+            tradeoff: "Older bathroom than newer business hotels nearby.",
+            altID: "pl_bj_sample_stay_b",
+            altWhen: "Choose this if you prefer a quieter courtyard room.",
+            verifiedStatus: .verified
+        ))
+        #expect(pickFull.faceContent == nil)
+
+        // alt_id without alt_when is valid; alt_when without alt_id or blank/invalid optional fields are rejected.
+        let pickAltIDOnly = try #require(LioCatalogCard([
+            "kind": "pick_choice",
+            "primary_id": "pl_sh_a1",
+            "primary_reason_keys": ["near_metro"],
+            "tradeoff": "Busy at lunch.",
+            "alt_id": "pl_sh_b2",
+            "verified_status": "stale",
+        ]))
+        #expect(pickAltIDOnly == .pickChoice(
+            primaryID: "pl_sh_a1",
+            primaryReasonKeys: ["near_metro"],
+            tradeoff: "Busy at lunch.",
+            altID: "pl_sh_b2",
+            altWhen: nil,
+            verifiedStatus: .stale
+        ))
+        #expect(LioCatalogCard([
+            "kind": "pick_choice",
+            "primary_id": "pl_sh_a1",
+            "primary_reason_keys": ["near_metro"],
+            "tradeoff": "Busy at lunch.",
+            "alt_id": "",
+            "verified_status": "unknown",
+        ]) == nil)
+        #expect(LioCatalogCard([
+            "kind": "pick_choice",
+            "primary_id": "pl_sh_a1",
+            "primary_reason_keys": ["near_metro"],
+            "tradeoff": "Busy at lunch.",
+            "alt_id": "pl_sh_b2",
+            "alt_when": "",
+            "verified_status": "unknown",
+        ]) == nil)
+
+        let phrase = try #require(LioCatalogCard([
+            "kind": "save_phrase_hint",
+            "zh": "请不要放香菜，谢谢。",
+            "gloss": "No cilantro, please.",
+            "phrase_kind": "custom_phrase",
+        ]))
+        #expect(phrase == .savePhraseHint(zh: "请不要放香菜，谢谢。", gloss: "No cilantro, please.", phraseKind: .customPhrase))
+        #expect(phrase.faceContent == nil)
+
+        // Place ID bounds.
+        #expect(LioCatalogCard.placeID("pl_bj_" + String(repeating: "a", count: 58)))
+        #expect(!LioCatalogCard.placeID("pl_bj_" + String(repeating: "a", count: 59)))
+        #expect(!LioCatalogCard.placeID("pl_b1_a"))
+        #expect(!LioCatalogCard.placeID("pl_bj_a_"))
+        #expect(!LioCatalogCard.placeID("pl_bj_a-b"))
+        #expect(!LioCatalogCard.placeID("pl_bj_故宫"))
+
+        // Bad/unknown cards are dropped singly without breaking valid cards in the same list.
+        let list: [Any] = [
+            ["kind": "unknown_future", "foo": "bar"],
+            ["kind": "pick_choice", "primary_id": "pl_bj_a", "primary_reason_keys": ["r"], "tradeoff": "t",
+             "verified_status": "verified", "price": "¥500"],
+            ["kind": "pick_choice", "primary_id": "pl_bj_a", "primary_reason_keys": ["r"], "tradeoff": "t",
+             "verified_status": "verified"],
+            ["kind": "save_phrase_hint", "zh": "你好", "gloss": "Hi", "phrase_kind": "inquiry", "save_to_memory": true],
+            ["kind": "save_phrase_hint", "zh": "你好", "gloss": "Hi", "phrase_kind": "inquiry"],
+            ["kind": "save_phrase_hint", "zh": "重复", "gloss": "Dup", "phrase_kind": "custom_phrase"],
+            ["kind": "steps", "steps": ["第一步", "第二步"]],
+        ]
+        #expect(LioCatalogCard.cards(list).map(\.kind) == [.pickChoice, .savePhraseHint, .steps])
+    }
 }
