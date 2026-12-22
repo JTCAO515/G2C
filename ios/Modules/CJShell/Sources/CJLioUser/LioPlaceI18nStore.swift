@@ -165,15 +165,24 @@ struct LioPlaceI18nStore: Equatable, Sendable {
         return LioPlaceI18nStore(sidecars: decoded, enabledLanguages: enabledLanguages)
     }
 
+    static let sidecarSubdirectory = "I18n"
+
     /// Loads any bundled `LioPlacesI18n.<lang>.v1.json` sidecars from `bundle`, ignoring missing/corrupted files.
+    /// Defaults `subdirectory` to `nil` to preserve legacy flat-root bundle lookup until existing test
+    /// expectations switch to `sidecarSubdirectory` (`"I18n"`).
     static func bundled(
         bundle: Bundle = .module,
         languages: [SidecarLanguage] = SidecarLanguage.allCases,
-        enabledLanguages: Set<SidecarLanguage> = Set(SidecarLanguage.allCases)
+        enabledLanguages: Set<SidecarLanguage> = Set(SidecarLanguage.allCases),
+        subdirectory: String? = nil
     ) -> LioPlaceI18nStore {
         var loaded: [SidecarLanguage: Sidecar] = [:]
         for language in languages {
-            guard let url = bundle.url(forResource: resourceName(for: language), withExtension: "json"),
+            guard let url = bundle.url(
+                      forResource: resourceName(for: language),
+                      withExtension: "json",
+                      subdirectory: subdirectory
+                  ),
                   let data = try? Data(contentsOf: url),
                   let sidecar = loadSidecar(from: data, expectedLanguage: language) else {
                 continue
