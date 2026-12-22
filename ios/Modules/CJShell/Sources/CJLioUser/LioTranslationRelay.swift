@@ -95,10 +95,7 @@ struct LioRelayTranslationRequest: Encodable {
     }
 
     private func wireLanguage(_ language: LioTranslationLanguage) -> String {
-        switch language {
-        case .chinese: "zh"
-        case .english: "en"
-        }
+        language.wireCode
     }
 
     private func encodeMedia(_ data: Data, prefix: [UInt8],

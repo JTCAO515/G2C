@@ -30,20 +30,28 @@ struct LioFaceToFaceConversation: Equatable, Sendable {
     static let maximumTurns = 40
 
     private(set) var turns: [LioFaceToFaceTurn] = []
-    /// The language the person holding the phone speaks. The other person speaks the other one.
+    /// The language the person holding the phone speaks.
     private(set) var meLanguage: LioTranslationLanguage
+    /// The other person's language: always paired as `zh <-> travellerLanguage` (`zh` defaults to `en`).
+    private(set) var otherLanguage: LioTranslationLanguage
 
-    init(meLanguage: LioTranslationLanguage) {
+    init(meLanguage: LioTranslationLanguage, otherLanguage: LioTranslationLanguage? = nil) {
         self.meLanguage = meLanguage
+        if let otherLanguage, otherLanguage != meLanguage {
+            self.otherLanguage = otherLanguage
+        } else {
+            self.otherLanguage = Self.counterpart(of: meLanguage)
+        }
     }
 
-    /// The traveller speaks the app's language; the person across speaks the other of the two.
+    /// The traveller speaks the app's language; every non-Chinese language pairs with Chinese (`zh`),
+    /// and a Chinese traveller defaults to pairing with English (`en`).
     init(appLanguage: LioLanguage) {
-        self.init(meLanguage: appLanguage == .chinese ? .chinese : .english)
+        self.init(meLanguage: LioTranslationLanguage(appLanguage: appLanguage))
     }
 
     func language(of side: LioFaceToFaceSide) -> LioTranslationLanguage {
-        side == .me ? meLanguage : Self.counterpart(of: meLanguage)
+        side == .me ? meLanguage : otherLanguage
     }
 
     /// What a turn by `speaker` is translated from and into.
@@ -61,91 +69,262 @@ struct LioFaceToFaceConversation: Equatable, Sendable {
         return turn
     }
 
-    /// Swaps who speaks which language. The turns so far are cleared: they would no longer read the right way round.
+    /// Swaps who speaks which language while preserving the active pair. The turns so far are cleared:
+    /// they would no longer read the right way round.
     mutating func swapLanguages() {
-        meLanguage = Self.counterpart(of: meLanguage)
+        let previousMe = meLanguage
+        meLanguage = otherLanguage
+        otherLanguage = previousMe
         turns.removeAll()
     }
 
     mutating func clear() { turns.removeAll() }
 
     static func counterpart(of language: LioTranslationLanguage) -> LioTranslationLanguage {
-        language == .english ? .chinese : .english
+        language == .chinese ? .english : .chinese
     }
 }
 
 enum LioFaceToFaceCopy {
-    static func title(_ language: LioLanguage) -> String { language.text("Face to Face", "面对面翻译") }
+    static func title(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Face to Face"
+        case .chinese: "面对面翻译"
+        case .french: "Face à face"
+        case .japanese: "対面翻訳"
+        case .russian: "Лицом к лицу"
+        case .spanish: "Cara a cara"
+        case .korean: "대면 번역"
+        }
+    }
 
     static func summary(_ language: LioLanguage) -> String {
-        language.text("Take turns; each hears their own language", "轮流说话，各听各的语言")
+        switch language {
+        case .english: "Take turns; each hears their own language"
+        case .chinese: "轮流说话，各听各的语言"
+        case .french: "Parlez chacun votre tour dans votre langue"
+        case .japanese: "交互に話して、それぞれの言語で聞く"
+        case .russian: "Говорите по очереди на своём языке"
+        case .spanish: "Hablen por turnos; cada uno escucha su idioma"
+        case .korean: "번갈아 말하고 각자의 언어로 들으세요"
+        }
     }
 
     /// Shown on a side's talk button.
     static func holdToTalk(_ spoken: LioTranslationLanguage, _ language: LioLanguage) -> String {
-        switch spoken {
-        case .english: language.text("Hold to speak English", "按住说英文")
-        case .chinese: language.text("Hold to speak Chinese", "按住说中文")
+        let name = spoken.sentenceName(in: language)
+        return switch language {
+        case .english: "Hold to speak \(name)"
+        case .chinese: "按住说\(name)"
+        case .french: "Maintenez pour parler \(name)"
+        case .japanese: "長押しして\(name)で話す"
+        case .russian: "Удерживайте, чтобы говорить \(name)"
+        case .spanish: "Mantén presionado para hablar \(name)"
+        case .korean: "길게 눌러 \(name)로 말하기"
         }
     }
 
     /// The same, in the words of the language that side speaks, so the person across can read their own button.
     static func holdToTalkInOwnLanguage(_ spoken: LioTranslationLanguage) -> String {
-        switch spoken {
-        case .english: "Hold to speak"
-        case .chinese: "按住说话"
-        }
+        LioVoiceInputCopy.holdToTalk(spoken.appLanguage)
     }
 
     static func languageName(_ spoken: LioTranslationLanguage, _ language: LioLanguage) -> String {
-        switch spoken {
-        case .english: language.text("English", "英文")
-        case .chinese: language.text("Chinese", "中文")
-        }
+        spoken.displayName(in: language)
     }
 
     /// The hint in the traveller's own panel, in the app's language.
     static func waitingForYou(_ language: LioLanguage, spoken: LioTranslationLanguage) -> String {
-        language.text("Hold the button and speak \(languageName(spoken, .english)). The other person’s words appear here.",
-                      "按住按钮说\(languageName(spoken, .chinese))，对方的话会显示在这里。")
+        let name = spoken.sentenceName(in: language)
+        return switch language {
+        case .english: "Hold the button and speak \(name). The other person’s words appear here."
+        case .chinese: "按住按钮说\(name)，对方的话会显示在这里。"
+        case .french: "Maintenez le bouton et parlez \(name). Les paroles de l’autre personne s’afficheront ici."
+        case .japanese: "ボタンを押しながら\(name)で話してください。相手の言葉がここに表示されます。"
+        case .russian: "Удерживайте кнопку и говорите \(name). Здесь появится перевод слов собеседника."
+        case .spanish: "Mantén presionado el botón y habla \(name). Lo que diga la otra persona aparecerá aquí."
+        case .korean: "버튼을 길게 누르고 \(name)로 말하세요. 상대방의 말이 여기에 표시됩니다."
+        }
     }
 
     static func listen(_ spoken: LioTranslationLanguage) -> String {
-        spoken == .chinese ? "朗读" : "Listen"
+        LioTranslationCopy.listen(spoken.appLanguage)
     }
 
     static func translating(_ language: LioLanguage) -> String {
-        language.text("Translating…", "正在翻译…")
+        LioTranslationCopy.translating(language)
     }
 
     static func waiting(_ spoken: LioTranslationLanguage) -> String {
         switch spoken {
         case .english: "Hold the button and speak. The other person’s words appear here."
         case .chinese: "按住按钮说话，对方的话会显示在这里。"
+        case .french: "Maintenez le bouton et parlez. Les paroles de l’autre personne s’afficheront ici."
+        case .japanese: "ボタンを押しながら話してください。相手の言葉がここに表示されます。"
+        case .russian: "Удерживайте кнопку и говорите. Здесь появится перевод слов собеседника."
+        case .spanish: "Mantén presionado el botón y habla. Lo que diga la otra persona aparecerá aquí."
+        case .korean: "버튼을 길게 누르고 말하세요. 상대방의 말이 여기에 표시됩니다."
+        }
+    }
+
+    static func sameDirection(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Same direction"
+        case .chinese: "同一方向"
+        case .french: "Même sens"
+        case .japanese: "同じ向き"
+        case .russian: "В одну сторону"
+        case .spanish: "Misma dirección"
+        case .korean: "같은 방향"
+        }
+    }
+
+    static func faceEachOther(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Face each other"
+        case .chinese: "面对面"
+        case .french: "Face à face"
+        case .japanese: "向かい合わせ"
+        case .russian: "Лицом к лицу"
+        case .spanish: "Frente a frente"
+        case .korean: "마주 보기"
+        }
+    }
+
+    static func readingAloudOn(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Reading aloud is on"
+        case .chinese: "朗读已开"
+        case .french: "Lecture vocale activée"
+        case .japanese: "読み上げオン"
+        case .russian: "Озвучивание включено"
+        case .spanish: "Lectura en voz alta activada"
+        case .korean: "읽어주기 켜짐"
+        }
+    }
+
+    static func readingAloudOff(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Reading aloud is off"
+        case .chinese: "朗读已关"
+        case .french: "Lecture vocale désactivée"
+        case .japanese: "読み上げオフ"
+        case .russian: "Озвучивание выключено"
+        case .spanish: "Lectura en voz alta desactivada"
+        case .korean: "읽어주기 꺼짐"
+        }
+    }
+
+    static func transcript(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Transcript"
+        case .chinese: "对话记录"
+        case .french: "Historique"
+        case .japanese: "会話履歴"
+        case .russian: "История диалога"
+        case .spanish: "Transcripción"
+        case .korean: "대화 기록"
+        }
+    }
+
+    static func typePlaceholder(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Type your message"
+        case .chinese: "输入要翻译的内容"
+        case .french: "Saisissez votre message"
+        case .japanese: "メッセージを入力"
+        case .russian: "Введите сообщение"
+        case .spanish: "Escribe tu mensaje"
+        case .korean: "메시지를 입력하세요"
+        }
+    }
+
+    static func cancel(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Cancel"
+        case .chinese: "取消"
+        case .french: "Annuler"
+        case .japanese: "キャンセル"
+        case .russian: "Отмена"
+        case .spanish: "Cancelar"
+        case .korean: "취소"
+        }
+    }
+
+    static func swapLanguages(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Swap languages"
+        case .chinese: "对调语言"
+        case .french: "Inverser les langues"
+        case .japanese: "言語を入れ替え"
+        case .russian: "Поменять языки местами"
+        case .spanish: "Intercambiar idiomas"
+        case .korean: "언어 바꾸기"
+        }
+    }
+
+    static func typeInstead(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Type instead"
+        case .chinese: "改为打字"
+        case .french: "Saisir au clavier"
+        case .japanese: "入力に切り替える"
+        case .russian: "Ввести текстом"
+        case .spanish: "Escribir en su lugar"
+        case .korean: "직접 입력"
+        }
+    }
+
+    static func transcriptEmpty(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Nothing said yet."
+        case .chinese: "还没有对话。"
+        case .french: "Aucun échange pour le moment."
+        case .japanese: "まだ会話はありません。"
+        case .russian: "Диалог пока пуст."
+        case .spanish: "Aún no hay conversación."
+        case .korean: "아직 대화가 없습니다."
+        }
+    }
+
+    static func you(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "You"
+        case .chinese: "你"
+        case .french: "Vous"
+        case .japanese: "あなた"
+        case .russian: "Вы"
+        case .spanish: "Tú"
+        case .korean: "나"
+        }
+    }
+
+    static func otherPerson(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Other person"
+        case .chinese: "对方"
+        case .french: "Interlocuteur"
+        case .japanese: "相手"
+        case .russian: "Собеседник"
+        case .spanish: "Otra persona"
+        case .korean: "상대방"
+        }
+    }
+
+    static func clear(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Clear"
+        case .chinese: "清空"
+        case .french: "Effacer"
+        case .japanese: "消去"
+        case .russian: "Очистить"
+        case .spanish: "Borrar"
+        case .korean: "지우기"
         }
     }
 
     static func problem(_ failure: LioTranslationFailure, _ language: LioLanguage) -> String {
-        switch failure {
-        case .signInRequired:
-            language.text("Sign in again to use online translation.", "请重新登录后使用在线翻译。")
-        case .accessDenied:
-            language.text("Online translation isn’t available for this account.", "此账号暂未开通在线翻译。")
-        case .alreadyAccepted:
-            language.text("This translation was already sent.", "这次翻译已发送。")
-        case .noRecognizedText:
-            language.text("Didn't catch that. Please try again.", "没有听清，请再说一遍")
-        case .invalidRecording:
-            language.text("Couldn’t use this recording. Try recording again.", "无法使用这段录音，请重新录制。")
-        case .service, .unreadableImage, .tooLong:
-            language.text("Translation is temporarily unavailable. Try again.", "翻译暂时不可用，请重试。")
-        case .network:
-            language.text("You're offline. Connect to the internet to translate.", "网络不可用，翻译需要联网。")
-        case .quota:
-            language.text("Translation limit reached. Try again later.", "翻译额度已用完，请稍后重试。")
-        case .timedOut:
-            language.text("Translation timed out. Try again.", "翻译超时，请重试。")
-        }
+        LioTranslationCopy.problem(failure, language)
     }
 }
 

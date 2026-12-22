@@ -35,8 +35,8 @@ struct LioTextTranslationView: View {
     var onPhoneOnly = false
     /// Default-off build switch (`G2CFaceToFaceEnabled`), overridable for tests.
     var faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
-    @State private var source: LioTranslationLanguage = .english
-    @State private var target: LioTranslationLanguage = .chinese
+    @State private var source: LioTranslationLanguage
+    @State private var target: LioTranslationLanguage
     @State private var input = ""
     @FocusState private var editingText: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -57,6 +57,8 @@ struct LioTextTranslationView: View {
     @State private var problem: LioTranslationFailure?
     /// #2854: a problem with translation on this phone (no connection, offline switch on).
     @State private var localProblem: LioLocalTranslationFailure?
+    @State private var localProblemPair: (LioTranslationLanguage, LioTranslationLanguage)?
+    @State private var localAvailability: LioLocalTranslationAvailability?
     /// #2854 (E1): with AI processing turned off, translation stops on this phone too, as the privacy policy says.
     @Environment(\.lioConsent) private var consent
     @State private var speaker = AVSpeechSynthesizer()
@@ -65,8 +67,29 @@ struct LioTextTranslationView: View {
     @State private var historyError = false
     @State private var relayOriginals = LioRelayOriginalRequests()
 
-    private var translationTitle: String { language.text("Translation", "翻译") }
-    private var historyTitle: String { language.text("Recent translations", "最近翻译") }
+    init(
+        language: LioLanguage,
+        history: LioTranslationHistory?,
+        enabled: Bool,
+        isCurrent: @escaping @MainActor () -> Bool,
+        relay: LioRelayTranslationClient?,
+        onPhoneOnly: Bool = false,
+        faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
+    ) {
+        self.language = language
+        self.history = history
+        self.enabled = enabled
+        self.isCurrent = isCurrent
+        self.relay = relay
+        self.onPhoneOnly = onPhoneOnly
+        self.faceToFaceEnabled = faceToFaceEnabled
+        let pair = LioTranslationLanguage.defaultPair(for: language)
+        _source = State(initialValue: pair.source)
+        _target = State(initialValue: pair.target)
+    }
+
+    private var translationTitle: String { LioTranslationCopy.title(language) }
+    private var historyTitle: String { LioTranslationCopy.historyTitle(language) }
     private var historyPresented: Binding<Bool> {
         Binding(get: { presentation.isHistoryOpen }, set: { presentation.setHistoryOpen($0) })
     }
@@ -146,7 +169,7 @@ struct LioTextTranslationView: View {
             if activeSurfaceMode == .translate {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editingText {
-                        Button(language.text("Done", "完成")) { editingText = false }
+                        Button(LioTranslationCopy.done(language)) { editingText = false }
                             // R1 (#2782): ink like the history button; vermilion stays on the mic.
                             .tint(LioTheme.ink)
                             .accessibilityIdentifier("lio.translation.keyboard-done")
@@ -196,6 +219,13 @@ struct LioTextTranslationView: View {
         }
         .onDisappear { resetResult() }
         .task { reloadHistory() }
+        .task(id: localAvailabilityTaskID) {
+            guard translatesOnPhone else {
+                localAvailability = nil
+                return
+            }
+            localAvailability = await LioSystemTranslator.availability(from: source, to: target)
+        }
         .task(id: attempt?.id) {
             guard let attempt, isCurrent() else { return }
             if attempt.onPhone {
@@ -211,9 +241,13 @@ struct LioTextTranslationView: View {
         }
     }
 
+    private var localAvailabilityTaskID: String {
+        "\(translatesOnPhone):\(source.rawValue):\(target.rawValue)"
+    }
+
     private var surfaceSwitcher: some View {
-        Picker(language.text("Translation mode", "翻译模式"), selection: $surfaceMode) {
-            Text(language.text("Translate", "翻译")).tag(LioTranslationSurfaceMode.translate)
+        Picker(LioTranslationCopy.surfaceMode(language), selection: $surfaceMode) {
+            Text(LioTranslationCopy.translateTab(language)).tag(LioTranslationSurfaceMode.translate)
             Text(LioFaceToFaceCopy.title(language)).tag(LioTranslationSurfaceMode.faceToFace)
         }
         .pickerStyle(.segmented)
@@ -245,7 +279,7 @@ struct LioTextTranslationView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if result != nil, !editingText {
                 let original = spokenText ?? (imageLines.isEmpty ? input : imageLines.map(\.original).joined(separator: "\n"))
-                LioAskLioBar(context: language.text("About this translation: ", "这句翻译：") + original,
+                LioAskLioBar(context: LioTranslationCopy.askLioPrefix(language) + original,
                              language: language)
             }
         }
@@ -257,7 +291,7 @@ struct LioTextTranslationView: View {
         let stacked = typeSize.isAccessibilitySize
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
         return layout {
-            languagePicker(language.text("From", "源语言"), selection: $source, other: $target)
+            languagePicker(LioTranslationCopy.from(language), selection: $source, other: $target)
             Button {
                 withAnimation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)) {
                     let previous = source
@@ -273,9 +307,9 @@ struct LioTextTranslationView: View {
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(language.text("Swap languages", "互换语言"))
+            .accessibilityLabel(LioTranslationCopy.swapLanguages(language))
             .accessibilityIdentifier("lio.translation.swap")
-            languagePicker(language.text("To", "目标语言"), selection: $target, other: $source)
+            languagePicker(LioTranslationCopy.to(language), selection: $target, other: $source)
         }
         .padding(5)
         .background {
@@ -329,7 +363,7 @@ struct LioTextTranslationView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     if inputNotice.opensSettings {
-                        Button(language.text("Open Settings", "打开设置")) {
+                        Button(LioTranslationCopy.openSettings(language)) {
                             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                         }
                         .font(.subheadline.weight(.semibold))
@@ -348,7 +382,7 @@ struct LioTextTranslationView: View {
                     guard captureIsCurrent() else { return }
                     begin(.photo(data))
                 }, notice: $inputNotice)
-                TextField(language.text("Type, or hold the mic to talk", "输入文字，或按住麦克风说话"),
+                TextField(LioTranslationCopy.inputPlaceholder(language),
                           text: $input, axis: .vertical)
                     .lineLimit(1...5)
                     .focused($editingText)
@@ -365,7 +399,7 @@ struct LioTextTranslationView: View {
                     // R1 (#2782): the whole rounded field focuses the text, not only the line of text inside its padding.
                     .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                     .simultaneousGesture(TapGesture().onEnded { editingText = true })
-                    .accessibilityLabel(language.text("Text to translate", "要翻译的文本"))
+                    .accessibilityLabel(LioTranslationCopy.inputAccessibilityLabel(language))
                     .accessibilityIdentifier("lio.translation.input")
                 if hasTypedText {
                     Button(action: start) {
@@ -379,7 +413,7 @@ struct LioTextTranslationView: View {
                     .buttonStyle(.plain)
                     .disabled(attempt != nil || problem == .alreadyAccepted)
                     .opacity(attempt != nil || problem == .alreadyAccepted ? 0.5 : 1)
-                    .accessibilityLabel(language.text("Translate", "翻译"))
+                    .accessibilityLabel(LioTranslationCopy.translateTab(language))
                     .accessibilityIdentifier("lio.translation.submit")
                 } else {
                     LioRelayVoiceInput(language: language, source: source, enabled: captureEnabled,
@@ -425,7 +459,7 @@ struct LioTextTranslationView: View {
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .textSelection(.enabled)
-                        .accessibilityLabel(language.text("You said: ", "你说的：") + original)
+                        .accessibilityLabel(LioTranslationCopy.youSaidPrefix(language) + original)
                         .accessibilityIdentifier("lio.translation.transcript")
                 }
                 resultContent(result)
@@ -442,22 +476,28 @@ struct LioTextTranslationView: View {
                 }
             }
             if let localProblem {
+                let localMessage = localProblem.message(language, source: localProblemPair?.0, target: localProblemPair?.1)
                 if LioStateKind.redesignEnabled {
-                    LioStateView(kind: localProblem == .noText ? .empty : .offline, title: localProblem.message(language),
+                    LioStateView(kind: localProblem == .noText ? .empty : .offline, title: localMessage,
                                  identifier: "lio.translation.local-problem")
                 } else {
-                    Text(localProblem.message(language))
+                    Text(localMessage)
                         .foregroundStyle(LioTheme.ink)
                         .accessibilityIdentifier("lio.translation.local-problem")
                 }
             }
             if attempt == nil, result == nil, problem == nil, localProblem == nil {
                 if translatesOnPhone {
-                    Text(language.text("No connection: text and photos are translated on this phone.",
-                                       "没有网络：文字和拍照翻译会在本机完成。"))
+                    Text(LioTranslationCopy.onPhoneNotice(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.translation.on-phone")
+                    if let availabilityHint = localAvailability?.hint(source: source, target: target, language: language) {
+                        Text(availabilityHint)
+                            .font(.footnote)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityIdentifier("lio.translation.local-availability")
+                    }
                 }
                 emptyState
             }
@@ -483,7 +523,7 @@ struct LioTextTranslationView: View {
 
     @ViewBuilder private func retryButton() -> some View {
         if let retryAttempt {
-            Button(language.text("Retry", "重试")) {
+            Button(LioTranslationCopy.retry(language)) {
                 begin(retryAttempt.input, text: retryAttempt.request.text,
                       preparedPayload: retryAttempt.preparedPayload)
             }
@@ -494,7 +534,7 @@ struct LioTextTranslationView: View {
     }
 
     @ViewBuilder private var emptyState: some View {
-        let title = language.text("Translations appear here", "译文会显示在这里")
+        let title = LioTranslationCopy.emptyTitle(language)
         if LioStateKind.redesignEnabled {
             LioStateView(kind: .empty, title: title, identifier: "lio.translation.empty",
                          // Centred like the title above them (#2678), not a left-aligned block under a centred title.
@@ -513,9 +553,9 @@ struct LioTextTranslationView: View {
     }
 
     @ViewBuilder private func emptyInstructions(showIcons: Bool) -> some View {
-        emptyRow("keyboard", language.text("Type below and tap the arrow", "在下方输入文字，点箭头翻译"), showIcon: showIcons)
-        emptyRow("mic.fill", language.text("Hold the mic, speak, then release", "按住麦克风说话，松开即翻译"), showIcon: showIcons)
-        emptyRow("camera", language.text("Tap the camera to take or choose a photo", "点相机，拍照或从相册选图"), showIcon: showIcons)
+        emptyRow("keyboard", LioTranslationCopy.emptyTypeHint(language), showIcon: showIcons)
+        emptyRow("mic.fill", LioTranslationCopy.emptyVoiceHint(language), showIcon: showIcons)
+        emptyRow("camera", LioTranslationCopy.emptyPhotoHint(language), showIcon: showIcons)
     }
 
     private func emptyRow(_ symbol: String, _ text: String, showIcon: Bool) -> some View {
@@ -551,11 +591,11 @@ struct LioTextTranslationView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     if historyError {
-                        Text(language.text("Translation history is temporarily unavailable.", "暂时无法访问翻译记录。"))
+                        Text(LioTranslationCopy.historyUnavailable(language))
                         if recent.isEmpty { clearHistoryButton }
                     }
                     if !recent.isEmpty { recentTranslations }
-                    if recent.isEmpty && !historyError { Text(language.text("No recent translations.", "暂无翻译记录。")) }
+                    if recent.isEmpty && !historyError { Text(LioTranslationCopy.historyEmpty(language)) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
@@ -570,13 +610,13 @@ struct LioTextTranslationView: View {
                         Image(systemName: "xmark")
                             .frame(minWidth: 44, minHeight: 44)
                     }
-                    .accessibilityLabel(language.text("Close history", "关闭翻译记录"))
+                    .accessibilityLabel(LioTranslationCopy.closeHistory(language))
                     .accessibilityIdentifier("lio.translation.history-close")
                 }
             }
-            .confirmationDialog(language.text("Clear recent translations?", "清除最近翻译？"),
+            .confirmationDialog(LioTranslationCopy.clearHistoryPrompt(language),
                                 isPresented: $confirmsClearHistory, titleVisibility: .visible) {
-                Button(language.text("Clear history", "清除记录"), role: .destructive, action: clearHistory)
+                Button(LioTranslationCopy.clearHistory(language), role: .destructive, action: clearHistory)
             }
         }
         .tint(LioTheme.vermilion)
@@ -610,10 +650,7 @@ struct LioTextTranslationView: View {
     }
 
     private func name(_ value: LioTranslationLanguage) -> String {
-        switch value {
-        case .english: language.text("English", "英文")
-        case .chinese: language.text("Chinese", "中文")
-        }
+        value.displayName(in: language)
     }
 
     private func resultContent(_ value: LioTranslationResult) -> some View {
@@ -631,9 +668,9 @@ struct LioTextTranslationView: View {
             } else {
                 if let positionedPhoto {
                     HStack(spacing: 6) {
-                        photoDisplayButton(.translated, title: language.text("Translated", "译图"))
-                        photoDisplayButton(.photo, title: language.text("Photo", "照片"))
-                        photoDisplayButton(.lines, title: language.text("Lines", "逐行"))
+                        photoDisplayButton(.translated, title: LioTranslationCopy.photoTranslated(language))
+                        photoDisplayButton(.photo, title: LioTranslationCopy.photoOriginal(language))
+                        photoDisplayButton(.lines, title: LioTranslationCopy.photoLines(language))
                     }
                     switch photoDisplay {
                     case .translated, .photo:
@@ -647,11 +684,11 @@ struct LioTextTranslationView: View {
                 }
             }
             actions {
-                Button(language.text("Copy", "复制")) { UIPasteboard.general.string = translated }
-                Button(language.text("Listen", "朗读")) {
+                Button(LioTranslationCopy.copy(language)) { UIPasteboard.general.string = translated }
+                Button(LioTranslationCopy.listen(language)) {
                     speaker.stopSpeaking(at: .immediate)
                     let utterance = AVSpeechUtterance(string: translated)
-                    utterance.voice = AVSpeechSynthesisVoice(language: target.rawValue)
+                    utterance.voice = AVSpeechSynthesisVoice(language: target.speechSynthesisLanguage)
                     speaker.speak(utterance)
                 }
             }
@@ -676,7 +713,7 @@ struct LioTextTranslationView: View {
 
     private var lineComparison: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(language.text("Line by line", "逐行对照"), systemImage: "list.bullet")
+            Label(LioTranslationCopy.lineByLine(language), systemImage: "list.bullet")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(LioTheme.inkSecondary)
             ForEach(imageLines) { line in
@@ -694,7 +731,7 @@ struct LioTextTranslationView: View {
     }
 
     private var clearHistoryButton: some View {
-        Button(language.text("Clear history", "清除记录")) { confirmsClearHistory = true }
+        Button(LioTranslationCopy.clearHistory(language)) { confirmsClearHistory = true }
             .frame(minHeight: 44)
     }
 
@@ -742,13 +779,14 @@ struct LioTextTranslationView: View {
         spokenText = nil
         problem = nil
         localProblem = nil
+        localProblemPair = nil
         speaker.stopSpeaking(at: .immediate)
     }
 
     private func start() { begin(.text, text: [input]) }
 
     private func progress(for attempt: Attempt) -> String {
-        guard attempt.hasMedia else { return language.text("Translating…", "正在翻译…") }
+        guard attempt.hasMedia else { return LioTranslationCopy.translating(language) }
         return LioMediaTranslationProgress(payloadPrepared: attempt.preparedPayload != nil,
                                            bodySent: attempt.uploadSent).label(language)
     }
@@ -794,6 +832,7 @@ struct LioTextTranslationView: View {
             guard self.attempt?.id == attempt.id, isCurrent() else { return }
             self.attempt = nil
             localProblem = error as? LioLocalTranslationFailure ?? .failed
+            localProblemPair = (attempt.request.source, attempt.request.target)
         }
     }
 
@@ -906,30 +945,7 @@ struct LioTextTranslationView: View {
     }
 
     private func message(for failure: LioTranslationFailure) -> String {
-        switch failure {
-        case .signInRequired:
-            language.text("Sign in again to use online translation.", "请重新登录后使用在线翻译。")
-        case .accessDenied:
-            language.text("Online translation isn’t available for this account.", "此账号暂未开通在线翻译。")
-        case .alreadyAccepted:
-            language.text("This translation was already sent.", "这次翻译已发送。")
-        case .noRecognizedText(let media):
-            media.recoveryText(language)
-        case .invalidRecording:
-            language.text("Couldn’t use this recording. Try recording again.", "无法使用这段录音，请重新录制。")
-        case .unreadableImage:
-            language.text("Couldn’t read this photo. Try another image.", "暂时无法识别这张图片，请换一张。")
-        case .tooLong:
-            language.text("Use up to 4,000 characters at a time.", "每次最多翻译 4000 字。")
-        case .service:
-            language.text("Translation is temporarily unavailable. Try again.", "翻译暂时不可用，请重试。")
-        case .network:
-            language.text("You're offline. Connect to the internet to translate.", "网络不可用，翻译需要联网。")
-        case .quota:
-            language.text("Translation limit reached. Try again later.", "翻译额度已用完，请稍后重试。")
-        case .timedOut:
-            language.text("Translation timed out. Try again.", "翻译超时，请重试。")
-        }
+        LioTranslationCopy.problem(failure, language)
     }
 }
 

@@ -72,4 +72,43 @@ struct LioTranslationTests {
         #expect(throws: CancellationError.self) { try history.clear() }
         #expect(try FileManager.default.contentsOfDirectory(atPath: directory.path).isEmpty)
     }
+
+    @Test func recentTranslationsDecodeLegacyEnglishChineseArchivesAndAllSevenLanguages() throws {
+        let legacyJSON = Data("""
+        [
+          {
+            "id": "00000000-0000-0000-0000-000000000001",
+            "source": "en-US",
+            "target": "zh-CN",
+            "input": "Hello",
+            "output": "你好",
+            "offline": true
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "source": "zh-CN",
+            "target": "en-US",
+            "input": "茶",
+            "output": "Tea",
+            "offline": false
+          }
+        ]
+        """.utf8)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try legacyJSON.write(to: directory.appendingPathComponent(LioTranslationHistory.fileName))
+
+        let loaded = try LioTranslationHistory(directory: directory).load()
+        #expect(loaded.count == 2)
+        #expect(loaded[0].source == .english && loaded[0].target == .chinese && loaded[0].offline)
+        #expect(loaded[1].source == .chinese && loaded[1].target == .english && !loaded[1].offline)
+
+        let sevenEntries = LioTranslationLanguage.allCases.filter { $0 != .chinese }.map { traveller in
+            LioRecentTranslation(source: traveller, target: .chinese, input: "hi-\(traveller.wireCode)",
+                                 output: "你好", offline: false)
+        }
+        try LioTranslationHistory(directory: directory).save(sevenEntries)
+        #expect(try LioTranslationHistory(directory: directory).load() == sevenEntries)
+    }
 }
