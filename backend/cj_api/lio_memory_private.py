@@ -223,6 +223,21 @@ def _place_spans(place_pattern, text):
     return places, tuple(start for start, _ in places)
 
 
+def _merge_spans(spans):
+    if len(spans) <= 1:
+        return tuple(spans), tuple(start for start, _ in spans)
+    ordered = sorted(spans)
+    merged = [ordered[0]]
+    for start, end in ordered[1:]:
+        prev_start, prev_end = merged[-1]
+        if start <= prev_end:
+            if end > prev_end:
+                merged[-1] = (prev_start, end)
+        else:
+            merged.append((start, end))
+    return tuple(merged), tuple(start for start, _ in merged)
+
+
 def _hits(language, text, views=None):
     """Categories whose words appear in `text` outside every place name of that language."""
     if language in _COMPILED:
@@ -239,12 +254,10 @@ def _hits(language, text, views=None):
     raw_places, raw_starts = _place_spans(place_pattern, raw_view)
     folded_places, folded_starts = _place_spans(place_pattern, folded_view)
     if language in ('fr', 'es'):
-        en_raw, en_raw_starts = _place_spans(_EN_PLACES, raw_view)
-        en_fold, en_fold_starts = _place_spans(_EN_PLACES, folded_view)
-        raw_places = tuple(sorted(raw_places + en_raw))
-        raw_starts = tuple(start for start, _ in raw_places)
-        folded_places = tuple(sorted(folded_places + en_fold))
-        folded_starts = tuple(start for start, _ in folded_places)
+        en_raw, _ = _place_spans(_EN_PLACES, raw_view)
+        en_fold, _ = _place_spans(_EN_PLACES, folded_view)
+        raw_places, raw_starts = _merge_spans(raw_places + en_raw)
+        folded_places, folded_starts = _merge_spans(folded_places + en_fold)
     found = set()
     for category, (raw_pat, folded_pat) in categories.items():
         if raw_pat is not None and _matched_outside_places(raw_pat, raw_view, raw_places, raw_starts):
@@ -261,8 +274,12 @@ def private_categories(text, languages=SUPPORTED_LOCALES):
         return frozenset(CATEGORIES)
     if not text.strip():
         return frozenset()
-    views = normalize_sensitive_text(text) if any(lang in _SENSITIVE_LEXICON for lang in languages) else None
+    has_i18n = any(lang in _SENSITIVE_LEXICON for lang in languages)
+    views = normalize_sensitive_text(text) if has_i18n else None
+    space_views = normalize_sensitive_text(text.replace('\u2026', ' ')) if has_i18n and '\u2026' in text else None
     found = set()
     for language in languages:
         found |= _hits(language, text, views)
+        if space_views is not None and language in _SENSITIVE_LEXICON:
+            found |= _hits(language, text, space_views)
     return frozenset(found)

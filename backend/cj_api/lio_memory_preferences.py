@@ -125,7 +125,8 @@ _SENSITIVE = re.compile(
 
 
 _FORMAT_CHARS_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe0e\ufe0f\ufeff]')
-_LATIN_EXT_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1effœæ]')
+_LATIN_EXT_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
+_APOS_MAP = str.maketrans({'\u2019': "'", '\u2018': "'", '\u02bc': "'", '\u2032': "'"})
 
 
 def _strip_format_chars(text):
@@ -142,21 +143,32 @@ def _fold_latin_accents(text):
     if _LATIN_EXT_RE.search(text) is None:
         return text
     out = []
+    in_latin = False
     for ch in text:
         code = ord(ch)
-        if 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+        if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+            out.append(ch)
+            in_latin = True
+        elif 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
             for part in unicodedata.normalize('NFD', ch):
                 if unicodedata.category(part) != 'Mn':
                     out.append(part)
+            in_latin = True
+        elif in_latin and unicodedata.category(ch) == 'Mn':
+            continue
         else:
             out.append(ch)
+            in_latin = False
     return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
 
 
 def normalize_sensitive_text(text):
-    """Return (raw_view, folded_view) for multi-script sensitive matching (NFKC, strip Cf/fillers, casefold, ё->е)."""
-    nfkc = unicodedata.normalize('NFKC', text)
-    raw_view = _strip_format_chars(nfkc).casefold().replace('’', "'").replace('ё', 'е')
+    """Return (raw_view, folded_view) for multi-script sensitive matching (strip Cf/fillers/ellipsis, NFKC, casefold, ё->е)."""
+    stripped = _strip_format_chars(text)
+    if '\u2026' in stripped:
+        stripped = stripped.replace('\u2026', '')
+    nfkc = unicodedata.normalize('NFKC', stripped)
+    raw_view = nfkc.casefold().translate(_APOS_MAP).replace('ё', 'е')
     return raw_view, _fold_latin_accents(raw_view)
 
 
@@ -211,13 +223,8 @@ def _locale_script_present(locale, text):
 _SENSITIVE_I18N_BY_LOCALE, _SENSITIVE_LEXICON, _SENSITIVE_PLACES = _compile_lexicon()
 
 
-def sensitive(text):
-    """True when text mentions health or religion (see above)."""
-    if type(text) is not str:
-        return True
-    if _SENSITIVE.search(text) is not None:
-        return True
-    raw_view, folded_view = normalize_sensitive_text(text)
+def _sensitive_i18n(views):
+    raw_view, folded_view = views
     for locale, (raw_pat, folded_pat) in _SENSITIVE_I18N_BY_LOCALE.items():
         if not _locale_script_present(locale, raw_view):
             continue
@@ -225,6 +232,19 @@ def sensitive(text):
             return True
         if folded_pat is not None and folded_pat.search(folded_view) is not None:
             return True
+    return False
+
+
+def sensitive(text):
+    """True when text mentions health or religion (see above)."""
+    if type(text) is not str:
+        return True
+    if _SENSITIVE.search(text) is not None:
+        return True
+    if _sensitive_i18n(normalize_sensitive_text(text)):
+        return True
+    if '\u2026' in text:
+        return _sensitive_i18n(normalize_sensitive_text(text.replace('\u2026', ' ')))
     return False
 
 

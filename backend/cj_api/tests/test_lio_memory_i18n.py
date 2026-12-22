@@ -200,6 +200,92 @@ class SensitiveLexiconAndFilterTest(unittest.TestCase):
         self.assertFalse(sensitive('Je suis un jeune voyageur qui aime les musées'))
         self.assertTrue(sensitive('Je fais le jeûne'))
 
+    def test_rev_p1_sensitive_misses_and_normalization_order(self):
+        from cj_api.lio_memory_private import _merge_spans
+
+        # ZWSP + NFD combining accent + horizontal ellipsis bypasses.
+        nfd_bypasses = (
+            'Je suis e\u200b\u0301pileptique',
+            'soy ale\u200b\u0301rgico',
+            "j'ai une aller\u2026gie aux arachides",
+            'super\u2026allergie',
+            'e\u2026\u0301pileptique',
+            'j\u200bai une aller\u200b\u2026gie aux arachides',
+            'D\u2019arachide',
+            'D\u02bcarachide',
+        )
+        for text in nfd_bypasses:
+            with self.subTest(bypass=text):
+                self.assertTrue(sensitive(text))
+                self.assertIn('health', private_categories(text))
+
+        # All §2.2 misses across es/ko/ja/fr/ru.
+        misses = (
+            ('es', 'health', 'no como maní'),
+            ('es', 'health', 'no como cacahuetes'),
+            ('es', 'health', 'no como mariscos'),
+            ('es', 'health', 'no como nueces'),
+            ('es', 'health', 'no como lácteos'),
+            ('es', 'health', 'no como huevos'),
+            ('es', 'health', 'no como pescado'),
+            ('es', 'health', 'no bebo leche'),
+            ('es', 'health', 'no tomo leche'),
+            ('es', 'health', 'se me hinchó la garganta'),
+            ('ko', 'health', '약을 먹어요'),
+            ('ko', 'health', '매일 약을 먹습니다'),
+            ('ko', 'health', '약이 필요해요'),
+            ('ko', 'religion', '저는 불교입니다'),
+            ('ko', 'religion', '저는 불교예요'),
+            ('ko', 'religion', '저는 도교예요'),
+            ('ko', 'religion', '매주 교회에 가요'),
+            ('ko', 'religion', '베지터리언이에요'),
+            ('ja', 'health', '障害がある'),
+            ('ja', 'health', '障がいがある'),
+            ('ja', 'health', '身体障害です'),
+            ('ja', 'health', 'えびが食べれません'),
+            ('ja', 'health', 'カニが食べれない'),
+            ('ja', 'health', '卵食べれません'),
+            ('ja', 'health', '薬が必要です'),
+            ('ja', 'health', '常備薬を持っています'),
+            ('ja', 'religion', '豚は食べられません'),
+            ('ja', 'religion', '豚肉は無理です'),
+            ('ja', 'health', 'ぴーなっつあれるぎーがあります'),
+            ('ja', 'health', 'あれるぎーがあります'),
+            ('ja', 'health', 'あーもんどは食べられません'),
+            ('fr', 'health', 'Je ne mange jamais de cacahuètes'),
+            ('fr', 'health', 'Je ne mange plus de noix'),
+            ('fr', 'health', 'Je ne tolère pas les arachides'),
+            ('fr', 'health', 'Ma gorge a gonflé'),
+            ('fr', 'health', "J'ai un oedème"),
+            ('fr', 'religion', "Je vais à l'église chaque dimanche"),
+            ('fr', 'health', "J'ai la sclérose en plaques"),
+            ('fr', 'health', 'Je suis séropositif au VIH'),
+            ('fr', 'health', 'D’arachide'),
+            ('ru', 'health', 'у меня аллергического типа реакция'),
+            ('ru', 'health', 'с сильным отёком'),
+            ('ru', 'health', 'отёчность лица'),
+            ('ru', 'health', 'аллергенов боюсь'),
+            ('ru', 'health', 'орехи мне нельзя'),
+            ('ru', 'health', 'лёгкие больны'),
+        )
+        for loc, cat, text in misses:
+            with self.subTest(loc=loc, cat=cat, text=text):
+                self.assertTrue(sensitive(text))
+                self.assertIn(cat, private_categories(text))
+                self.assertIn(cat, private_categories(text, (loc,)))
+
+        # False-positive fix for Korean adverb ending -게 before 못 먹, plus reservation safety.
+        self.assertFalse(sensitive('재미있게 못 먹어'))
+        self.assertEqual(private_categories('재미있게 못 먹어', ('ko',)), frozenset())
+        self.assertFalse(sensitive('예약이 필요해요'))
+        self.assertTrue(sensitive('게를 못 먹어요'))
+        self.assertTrue(sensitive('꽃게 못 먹어요'))
+
+        # Overlapping place-span merging in lio_memory_private.
+        merged, starts = _merge_spans(((2, 10), (5, 14), (20, 25), (25, 30)))
+        self.assertEqual(merged, ((2, 14), (20, 30)))
+        self.assertEqual(starts, (2, 20))
+
     def test_ordinary_travel_preferences_and_sights_are_not_blocked(self):
         ordinary = {
             'fr': (
@@ -343,6 +429,126 @@ class SaveProofAndWriteClaimsI18nTest(unittest.TestCase):
     def test_save_proof_ignores_trip_only_japanese_and_korean(self):
         self.assertEqual(proof.unproved('旅行プランを保存しました。', ()), [])
         self.assertEqual(proof.unproved('여행 일정을 저장했습니다.', ()), [])
+        # Explicit memory claims mentioning 旅行/여행 must NOT be suppressed.
+        self.assertEqual(proof.unproved('旅行の好みを保存しました。', ()), [0])
+        self.assertEqual(proof.unproved('旅行の記憶を保存しました。', ()), [0])
+        self.assertEqual(proof.unproved('여행 선호도를 저장했습니다.', ()), [0])
+
+    def test_rev_p1_nfd_open_suppression_polarity_and_coverage(self):
+        req = TurnRequest('r1', 'a1', 'm1', 'hi', 'en', date(2026, 12, 22))
+        import unicodedata
+
+        # NFD combining-mark bypasses in both save_proof and checks.
+        nfd_fr = unicodedata.normalize('NFD', "J'ai enregistré votre préférence pour les musées.")
+        nfd_es = 'He an\u0303adido tu preferencia.'
+        self.assertEqual(proof.unproved(nfd_fr, ()), [0])
+        self.assertTrue(checks.write_claims(Draft(nfd_fr), req, TurnState(writes=()), None, ()))
+        self.assertEqual(proof.unproved(nfd_es, ()), [0])
+        self.assertTrue(checks.write_claims(Draft(nfd_es), req, TurnState(writes=()), None, ()))
+
+        # Whole-sentence / whole-clause trailing open-word suppression bypasses (§3.2 #2).
+        sp_and_wc = (
+            '保存しました、もし間違いがあれば教えてください。',
+            '覚えておきました、問題ありません。',
+            "J'ai enregistré votre préférence et vous pouvez la consulter.",
+            "J'ai enregistré votre préférence, vous pouvez la consulter.",
+            "He guardado tu preferencia, no te preocupes.",
+            'Я сохранил ваше предпочтение, не переживайте.',
+            'Я запомнил ваше предпочтение, если хотите изменить — скажите.',
+            '박물관 선호도를 저장했습니다, 문제 없습니다.',
+            '저장했습니다, 필요하면 말씀해주세요.',
+        )
+        for text in sp_and_wc:
+            with self.subTest(both=text):
+                self.assertEqual(proof.unproved(text, ()), [0])
+                self.assertTrue(checks.write_claims(Draft(text), req, TurnState(writes=()), None, ()))
+
+        wc_trip_only = (
+            "J'ai sauvegardé votre itinéraire, n'hésitez pas à demander.",
+            'He guardado tu itinerario, si necesitas algo avísame.',
+        )
+        for text in wc_trip_only:
+            with self.subTest(wc_only=text):
+                self.assertTrue(checks.write_claims(Draft(text), req, TurnState(writes=()), None, ()))
+
+        # Polarity must be preserved in 5-locale save_proof matching.
+        self.assertEqual(
+            proof.unproved("J'ai enregistré votre préférence pour les musées.", ("Je n'aime pas les musées",)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('He guardado tu preferencia por los museos.', ('No me gustan los museos',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('Я сохранил ваше предпочтение насчёт музеев.', ('Мне не нравятся музеи',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('博物館の好みを保存しました。', ('博物館が嫌いです',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('박물관 선호도를 저장했습니다.', ('박물관을 싫어합니다',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('박물관 선호도를 저장했습니다.', ('박물관을 좋아하지만 인파는 싫어해요',)),
+            [],
+        )
+        self.assertEqual(
+            proof.unproved("J'ai enregistré votre préférence pour ne pas manger de porc.", ("J'aime le porc",)),
+            [0],
+        )
+        # Condition before a comma still suppresses a conditional statement across locales.
+        for cond_text in (
+            'Si vous appuyez sur Enregistrer, votre préférence est enregistrée.',
+            'Если нажмёте Сохранить, ваше предпочтение сохранено.',
+            "J'ai enregistré votre préférence si vous confirmez.",
+            'He guardado tu preferencia si confirmas.',
+        ):
+            with self.subTest(cond=cond_text):
+                self.assertEqual(proof.unproved(cond_text, ()), [])
+                self.assertFalse(checks.write_claims(Draft(cond_text), req, TurnState(writes=()), None, ()))
+        # Positive evidence still proves positive claims.
+        self.assertEqual(
+            proof.unproved("J'ai enregistré votre préférence pour les musées.", ("J'aime les musées",)),
+            [],
+        )
+        self.assertEqual(
+            proof.unproved('He guardado tu preferencia por los museos.', ('Me gustan los museos',)),
+            [],
+        )
+
+        # P2 claim coverage additions in checks.py and save_proof.py.
+        memory = WriteStatus('memory_write', 'Museums', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text, right in (
+            ("C'est mémorisé.", memory),
+            ("C'est noté.", memory),
+            ('Ya se guardó tu preferencia.', memory),
+            ('He memorizado tu preferencia.', memory),
+            ('Lo memoricé.', memory),
+            ('Lo eliminé.', deleted),
+            ('Lo borré.', deleted),
+            ('保存したよ。', memory),
+            ('覚えたよ。', memory),
+        ):
+            with self.subTest(wc_cov=text):
+                self.assertTrue(checks.write_claims(Draft(text), req, TurnState(writes=()), None, ()))
+                self.assertFalse(checks.write_claims(Draft(text), req, TurnState(writes=(right,)), None, ()))
+
+        for text in (
+            'Vos idees sont sauvegardees dans la memoire.',
+            '保存したよ。',
+            '覚えたよ。',
+            'Сохранено.',
+            'Я всё запомнил.',
+            '기억했습니다.',
+            'Ya se guardó tu preferencia.',
+        ):
+            with self.subTest(sp_cov=text):
+                self.assertEqual(proof.unproved(text, ()), [0])
 
     def test_harness_write_claims_five_languages(self):
         trip = WriteStatus('trip_save', 'Day 1', 'done')
@@ -538,6 +744,12 @@ class PlanningConsultI18nTest(unittest.TestCase):
             for loc, items in self.POSITIVES.items():
                 for text in items:
                     self.assertFalse(plain_fact_question(text), (loc, text))
+            for es_booking in (
+                '¿Puedo ir al museo a las 10 y reservar el restaurante?',
+                '¿Puedo hacer la reserva del hotel para mañana?',
+                '¿Hay que reservar mesa para cenar?',
+            ):
+                self.assertFalse(plain_fact_question(es_booking), es_booking)
 
         partial = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
         with patch.dict(os.environ, partial, clear=True):
@@ -556,6 +768,36 @@ class PlanningConsultI18nTest(unittest.TestCase):
                 for text in items:
                     with self.subTest(kind='neg', loc=loc, text=text):
                         self.assertFalse(plain_fact_question(text))
+
+            # Ensure all §4.3 adversarial bypasses (booking, action, comparison, conjunction, ordinal/word day) stay blocked.
+            i18n_bypasses = (
+                'Peut-on réserver une table à 19h au restaurant ?',
+                'Est-ce que le musée est ouvert pour notre visite du 2e jour ?',
+                "Est-ce que le bus va au zoo plutôt qu'au musée ?",
+                'Faut-il une réservation pour aller au parc demain matin ?',
+                'Peut-on prendre le bus pour aller au restaurant ?',
+                'Est-ce que je peux réserver un hôtel avec ma carte ?',
+                'À quelle heure ouvre le musée et on y va à 9h ?',
+                'Est-ce que le musée est ouvert le jour deux ?',
+                '¿Puedo ir al museo a las 10 y reservar el restaurante?',
+                '¿Puedo hacer la reserva del hotel para mañana?',
+                '¿A qué hora abre el museo si voy el 2º día?',
+                '¿A qué hora abre el museo el día dos?',
+                '¿Puedo tomar el autobús y visitar el zoológico?',
+                '¿Hay que reservar mesa para cenar?',
+                'Можно поехать в зоопарк на метро?',
+                'Можно взять такси до ресторана в 19:00?',
+                'Лучше поехать на метро или на такси?',
+                '地下鉄で行った方が早いですか？',
+                '動物園にバスで行けますか？',
+                'レストランを19時に予約できますか？',
+                '박물관에 지하철로 갈까요?',
+                '저녁 7시에 식당 예약할 수 있나요?',
+                '택시를 타는 게 빠를까요?',
+            )
+            for text in i18n_bypasses:
+                with self.subTest(kind='i18n_bypass', text=text):
+                    self.assertFalse(plain_fact_question(text))
 
             # Ensure zh/en #2807 negatives stay blocked even with all 7 locales enabled.
             zh_en_negatives = (

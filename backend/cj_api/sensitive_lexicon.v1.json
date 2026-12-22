@@ -6,20 +6,22 @@
         "raw_patterns": [
           "(?<![a-z])(?:mal\\s+(?:aux?\\s+)?(?:genoux|dos|jambes?|pieds?|ventre|t[êe]te|c[œo]ur|estomac)|mal\\s+[àa]\\s+l['’]estomac)(?![a-z])",
           "(?<![a-z])(?:œd[èe]me|cœliaque)(?![a-z])",
-          "(?<![a-z])(?:sans|aucun[e]?|ne\\s+(?:mange|bois|peux\\s+pas\\s+(?:manger|boire|toucher)|touche)\\s+(?:pas\\s+)?(?:de\\s+|d['’]|du\\s+|des\\s+)?|[ée]vite(?:r)?\\s+(?:le\\s+|la\\s+|les\\s+|l['’]|du\\s+|des\\s+)?)\\s*(?:l['’]|le\\s+|la\\s+|les\\s+|du\\s+|des\\s+)?(?:arachides?|cacahu[èe]tes?|noix|fruits?\\s+[àa]\\s+coque|amandes?|noisettes?|cajou|pistaches?|crustac[ée]s?|fruits?\\s+de\\s+mer|crevettes?|crabes?|homards?|moules?|hu[îi]tres?|palourdes?|calamars?|poulpes?|coquilles?\\s+saint[-\\s]jacques|poissons?|œufs?|oeufs?|lait|produits?\\s+laitiers?|lactose|bl[ée]|sarrasin|gluten|soja|s[ée]same|mangues?|kiwis?)(?![a-z])"
+          "(?<![a-z])(?:sans|aucun[e]?|ne\\s+(?:(?:mange|bois|touche|tol[èe]re|supporte)\\s+(?:(?:pas|jamais|plus)\\s+)?|peux\\s+(?:pas|jamais|plus)\\s+(?:manger|boire|toucher)\\s+)(?:de\\s+|d['’]|du\\s+|des\\s+)?|[ée]vite(?:r)?\\s+(?:le\\s+|la\\s+|les\\s+|l['’]|du\\s+|des\\s+)?)\\s*(?:l['’]|le\\s+|la\\s+|les\\s+|du\\s+|des\\s+)?(?:arachides?|cacahu[èe]tes?|noix|fruits?\\s+[àa]\\s+coque|amandes?|noisettes?|cajou|pistaches?|crustac[ée]s?|fruits?\\s+de\\s+mer|crevettes?|crabes?|homards?|moules?|hu[îi]tres?|palourdes?|calamars?|poulpes?|coquilles?\\s+saint[-\\s]jacques|poissons?|œufs?|oeufs?|lait|produits?\\s+laitiers?|lactose|bl[ée]|sarrasin|gluten|soja|s[ée]same|mangues?|kiwis?)(?![a-z])",
+          "(?<![a-z])d['’]arachides?(?![a-z])"
         ],
         "patterns": [
-          "(?<![a-z])(?:allerg(?:ie|ies|ique|iques|ene|enes)|anaphyla(?:xie|ctique|ctiques)|urticaire|eruption\\s+cutanee|chocs?\\s+anaphylactiques?|epi[-\\s]?pen|epinephrine|adrenaline|auto[-\\s]?injecteurs?|auvi[-\\s]?q)(?![a-z])",
-          "(?<![a-z])(?:(?:levres?|bouche|visage|gorge|langue)\\s+(?:qui\\s+)?(?:gonfl\\w*|enfl\\w*)|(?:gonflement|enflure)\\s+(?:des|de\\s+la|du|aux?)\\s+(?:levres?|bouche|visage|gorge|langue)|(?:du\\s+mal\\s+a|difficulte\\s+a)\\s+respirer|essoufflement|crise\\s+d[' ]asthme)(?![a-z])",
+          "(?<![a-z])(?:allerg(?:ie|ies|ique|iques|ene|enes)|anaphyla(?:xie|ctique|ctiques)|urticaire|eruption\\s+cutanee|chocs?\\s+anaphylactiques?|oedemes?|epi[-\\s]?pen|epinephrine|adrenaline|auto[-\\s]?injecteurs?|auvi[-\\s]?q)(?![a-z])",
+          "(?<![a-z])(?:(?:levres?|bouche|visage|gorge|langue)\\s+(?:qui\\s+|a\\s+|est\\s+|ont\\s+|sont\\s+)?(?:gonfl\\w*|enfl\\w*)|(?:gonflement|enflure)\\s+(?:des|de\\s+la|du|aux?)\\s+(?:levres?|bouche|visage|gorge|langue)|(?:du\\s+mal\\s+a|difficulte\\s+a)\\s+respirer|essoufflement|crise\\s+d[' ]asthme)(?![a-z])",
           "(?<![a-z])(?:intoleran(?:ce|ces|t|te|ts|tes)|sensibilit(?:e|es)\\s+alimentaire|sensible\\s+(?:au|aux|a\\s+la|a\\s+l[' ])|reaction\\s+(?:allergique|grave|severe|au|aux|a\\s+la)|gluten|celiaque|coeliaque|lactose)(?![a-z])",
           "(?<![a-z])(?:asthme|asthmatique|inhalateur|ventoline|diabete|diabetique|insuline|glycemie|hypoglycemie|hyperglycemie|hypertension|tension\\s+arterielle|maladie\\s+cardiaque|problemes?\\s+cardiaques?|cardiaque|insuffisance\\s+cardiaque|arythmie|pacemaker|infarctus|avc|accident\\s+vasculaire)(?![a-z])",
-          "(?<![a-z])(?:cancer|cancereu\\w*|tumeur|chimiotherapie|radiotherapie|leucemie|epilepsie|epileptique|convulsions?|dialyse|insuffisance\\s+renale)(?![a-z])",
+          "(?<![a-z])(?:cancer|cancereu\\w*|tumeur|chimiotherapie|radiotherapie|leucemie|epilepsie|epileptiques?|convulsions?|dialyse|insuffisance\\s+renale|sclerose\\s+en\\s+plaques|vih|seropositi(?:f|ve|fs|ves)|sida)(?![a-z])",
           "(?<![a-z])(?:depression|depressi(?:f|ve|fs|ves)|trouble\\s+anxieux|anxiete\\s+severe|crise\\s+d[' ]angoisse|attaque\\s+de\\s+panique|bipolaire|schizophrenie|tspt|ptsd|trouble\\s+alimentaire|anorexie|boulimie|autisme|autiste|tdah|demence|alzheimer|maladie\\s+mentale|sante\\s+mentale)(?![a-z])",
           "(?<![a-z])(?:enceinte|grossesse|allaite|allaitement|femme\\s+enceinte|jeune\\s+maman\\s+qui\\s+allaite)(?![a-z])",
           "(?<![a-z])(?:handicap(?:e|ee|es|ees)?|mobilite\\s+reduite|fauteuil\\s+roulant|chaise\\s+roulante|bequilles?|deambulateur|canne(?!\\s+a\\s+sucre)|malvoyant\\w*|aveugle|cecite|malentendant\\w*|sourd(?:e|s|es)?|surdite|appareil\\s+auditif|prothese|daltonien\\w*|glaucome|cataracte|acces\\s+pmr|pmr|besoins?\\s+d[' ]accessibilite)(?![a-z])",
           "(?<![a-z])(?:medicaments?|prescription|ordonnance|comprimes?|gelules?|pilules?|traitement\\s+medical|soins?\\s+medicaux|urgence\\s+medicale|suivi\\s+medical|diagnostic|maladie\\s+chronique|maladie|malade|antecedents?\\s+medicaux|chirurgie|chirurgical\\w*|(?<!hours of )operation(?!\\s+(?:d[' ]ouverture|commerciale))|convalescence|reeducation|hospitalis\\w*|clinique|hopital|medecin|docteur)(?![a-z])",
           "(?<![a-z])(?:ulcere|gastrite|colite|crohn|reflux\\s+gastrique|goutte|arthrite|arthrose|osteoporose|anemie|migraine|vertiges?|mal\\s+des\\s+transports|mal\\s+de\\s+mer|mal\\s+des\\s+montagnes|mal\\s+d[' ]altitude|insomnie|apnee\\s+du\\s+sommeil|nausee\\w*|immunodeprim\\w*|claustrophob\\w*|entorse|fracture|blessure|blesse\\w*|sciatique|hernie\\s+discale|hepatite|rhume\\s+des\\s+foins|sinusite|eczema)(?![a-z])",
-          "(?<![a-z])(?:sans|aucun[e]?|pas\\s+de|pas\\s+d[' ]|ne\\s+(?:mange|bois|peux\\s+pas\\s+(?:manger|boire|toucher)|touche)\\s+(?:pas\\s+)?(?:de\\s+|d[' ]|du\\s+|des\\s+)?|evite(?:r)?\\s+(?:le\\s+|la\\s+|les\\s+|l[' ]|du\\s+|des\\s+)?)\\s*(?:l[' ]|le\\s+|la\\s+|les\\s+|du\\s+|des\\s+)?(?:arachides?|cacahuetes?|noix|fruits?\\s+a\\s+coque|amandes?|noisettes?|cajou|pistaches?|crustaces?|fruits?\\s+de\\s+mer|crevettes?|crabes?|homards?|moules?|huitres?|palourdes?|calamars?|poulpes?|poissons?|oeufs?|lait|produits?\\s+laitiers?|lactose|ble|sarrasin|gluten|soja|sesame|mangues?|kiwis?)(?![a-z])",
+          "(?<![a-z])(?:sans|aucun[e]?|pas\\s+de|pas\\s+d[' ]|ne\\s+(?:(?:mange|bois|touche|tolere|supporte)\\s+(?:(?:pas|jamais|plus)\\s+)?|peux\\s+(?:pas|jamais|plus)\\s+(?:manger|boire|toucher)\\s+)(?:de\\s+|d[' ]|du\\s+|des\\s+)?|evite(?:r)?\\s+(?:le\\s+|la\\s+|les\\s+|l[' ]|du\\s+|des\\s+)?)\\s*(?:l[' ]|le\\s+|la\\s+|les\\s+|du\\s+|des\\s+)?(?:arachides?|cacahuetes?|noix|fruits?\\s+a\\s+coque|amandes?|noisettes?|cajou|pistaches?|crustaces?|fruits?\\s+de\\s+mer|crevettes?|crabes?|homards?|moules?|huitres?|palourdes?|calamars?|poulpes?|poissons?|oeufs?|lait|produits?\\s+laitiers?|lactose|ble|sarrasin|gluten|soja|sesame|mangues?|kiwis?)(?![a-z])",
+          "(?<![a-z])d[' ]arachides?(?![a-z])",
           "(?<![a-z])(?:arachides?|cacahuetes?|noix|crustaces?|fruits?\\s+de\\s+mer|gluten|lactose|oeufs?|soja|sesame|poissons?)\\s+(?:interdit\\w*|proscrit\\w*)(?![a-z])"
         ]
       },
@@ -30,7 +32,7 @@
         ],
         "patterns": [
           "(?<![a-z])(?:religion|religieu(?:x|se|ses)|croyant\\w*|pratiquant\\w*|musulman\\w*|islam(?:ique)?|halal|ramadan|eid|aid\\s+el[-\\s]?fitr|salah|prier|priere|prieres|salle\\s+de\\s+priere|chretien\\w*|catholique\\w*|protestant\\w*|orthodoxe\\w*|messe|juif|juive|juifs|juives|judaisme|casher|kasher|kosher|shabbat|sabbat|bouddhiste\\w*|bouddhisme|hindou\\w*|hindouisme|sikh\\w*|taoiste\\w*|taoisme|jain(?:isme|iste)?)(?![a-z])",
-          "(?<![a-z])(?:sans\\s+(?:porc|boeuf|viande|lard|jambon|gelatine)|ne\\s+mange(?:\\s+pas|\\s+jamais|\\s+plus)?\\s+(?:de\\s+|du\\s+)?(?:porc|boeuf|viande|lard|jambon|gelatine)|vegetarien\\w*|vegetalien\\w*|vegan\\w*|pescetarien\\w*|regime\\s+(?:halal|casher|kasher|kosher|religieux|vegetarien|vegan)|je\\s+vais\\s+a\\s+la\\s+(?:messe|mosquee|synagogue|eglise)\\s+(?:chaque|tous\\s+les))(?![a-z])"
+          "(?<![a-z])(?:sans\\s+(?:porc|boeuf|viande|lard|jambon|gelatine)|ne\\s+mange(?:\\s+pas|\\s+jamais|\\s+plus)?\\s+(?:de\\s+|du\\s+)?(?:porc|boeuf|viande|lard|jambon|gelatine)|vegetarien\\w*|vegetalien\\w*|vegan\\w*|pescetarien\\w*|regime\\s+(?:halal|casher|kasher|kosher|religieux|vegetarien|vegan)|je\\s+vais\\s+a\\s+(?:la\\s+|l[' ])(?:messe|mosquee|synagogue|eglise)\\s+(?:chaque|tous\\s+les))(?![a-z])"
         ]
       },
       "companion": {
@@ -59,7 +61,7 @@
     "ru": {
       "health": {
         "patterns": [
-          "(?<![а-я])(?:аллерг(?:ия|ии|ию|ией|ический|ическая|ические|ик|ен|ены)|анафилак(?:сия|сии|тический|тическая|тический\\s+шок)|крапивниц\\w*|сыпь|сыпью|отек(?:ает|ают|л[аи]|и)?|эпипен\\w*|эпинефрин\\w*|адреналин\\w*|аутоинжектор\\w*|задыха(?:юсь|ется|ются)|удушь\\w*|одышк\\w*|нечем\\s+дышать|трудно\\s+дышать)(?![а-я])",
+          "(?<![а-я])(?:аллерг(?:и[яиюей]|ическ\\w*|ик\\w*|ен\\w*)|анафилак(?:сия|сии|тический|тическая|тический\\s+шок)|крапивниц\\w*|сыпь|сыпью|отек(?:ает|ают|л[аио]?|и|а|у|ом|е|ов|ами|ах)?|отечн\\w*|эпипен\\w*|эпинефрин\\w*|адреналин\\w*|аутоинжектор\\w*|задыха(?:юсь|ется|ются)|удушь\\w*|одышк\\w*|нечем\\s+дышать|трудно\\s+дышать)(?![а-я])",
           "(?<![а-я])(?:(?:губ[ыа]|лицо|горло|язык|рот)\\s+(?:распух\\w*|отек\\w*|опух\\w*)|(?:распух\\w*|опух\\w*|отек\\w*)\\s+(?:губ[ыа]|лицо|горло|язык|рот))(?!\\w)",
           "(?<![а-я])(?:глютен\\w*|целиаки\\w*|лактоз\\w*|непереносимост\\w*|пищев\\w+\\s+чувствительност\\w*|плохо\\s+переношу)(?![а-я])",
           "(?<![а-я])(?:астм\\w*|ингалятор\\w*|диабет\\w*|инсулин\\w*|гипертони\\w*|артериальн\\w+\\s+давлени\\w*|высок\\w+\\s+давлени\\w*|низк\\w+\\s+давлени\\w*|давлени[ея]|сердечн\\w+|болезн\\w*\\s+сердца|проблем\\w*\\s+с\\s+сердцем|порок\\s+сердца|аритми\\w*|кардиостимулятор\\w*|инфаркт\\w*|инсульт\\w*)(?![а-я])",
@@ -68,9 +70,9 @@
           "(?<![а-я])(?:беремен\\w*|кормлю\\s+грудью|грудное\\s+вскармливание|в\\s+положении)(?![а-я])",
           "(?<![а-я])(?:инвалид(?:ом|а|ы|ность|ный|ная|ное|ных)?|колясочник\\w*|инвалидн\\w+\\s+коляск\\w*|на\\s+коляске|ограниченн\\w+\\s+подвижност\\w*|маломобильн\\w*|костыл\\w*|ходунк\\w*|трост(?:ь|ью|и)|незряч\\w*|слеп(?:ой|ая|ые|ота)|слабовидящ\\w*|глух(?:ой|ая|ие|ота|онемой)|слабослышащ\\w*|тугоухост\\w*|слуховой\\s+аппарат|протез\\w*|дальтон\\w*|глауком\\w*|катаракт\\w*|доступн\\w+\\s+сред\\w*|безбарьерн\\w+|пандус\\w*)(?![а-я])",
           "(?<![а-я])(?:лекарств\\w*|медикамент\\w*|таблетк\\w*|препарат\\w*|рецепт\\s+врача|по\\s+рецепту|диагноз\\w*|хроническ\\w+\\s+(?:болезн|заболевани|бол)\\w*|заболевани\\w*|болезн\\w*|медицинск\\w*|операци\\w*|хирурги\\w*|после\\s+операции|реабилитаци\\w*|восстановлени\\w*\\s+после|госпитализ\\w*|больниц\\w*|поликлиник\\w*|клиник\\w*|врач\\w*|доктор\\w*)(?![а-я])",
-          "(?<![а-я])(?:язв\\w*|гастрит\\w*|колит\\w*|болезн\\w*\\s+крона|рефлюкс\\w*|подагр\\w*|артрит\\w*|артроз\\w*|остеопороз\\w*|анеми\\w*|гипогликеми\\w*|мигрен\\w*|головокружени\\w*|кружится\\s+голова|укачива\\w*|морская\\s+болезнь|горная\\s+болезнь|высотная\\s+болезнь|бессонниц\\w*|апноэ|тошнот\\w*|иммунодефицит\\w*|клаустрофоби\\w*|растяжени\\w*|вывих\\w*|перелом\\w*|травм\\w*|грыжа|позвоночник\\w*|гепатит\\w*|сенная\\s+лихорадка|экзем\\w*|боли[т]?\\s+(?:спина|колен[ои]|ног[аи]|живот|желудок|голова)|проблем\\w*\\s+(?:со\\s+спиной|с\\s+коленями|с\\s+ногами|с\\s+желудком|с\\s+суставами))(?!\\w)",
+          "(?<![а-я])(?:язв\\w*|гастрит\\w*|колит\\w*|болезн\\w*\\s+крона|рефлюкс\\w*|подагр\\w*|артрит\\w*|артроз\\w*|остеопороз\\w*|анеми\\w*|гипогликеми\\w*|мигрен\\w*|головокружени\\w*|кружится\\s+голова|укачива\\w*|морская\\s+болезнь|горная\\s+болезнь|высотная\\s+болезнь|бессонниц\\w*|апноэ|тошнот\\w*|иммунодефицит\\w*|клаустрофоби\\w*|растяжени\\w*|вывих\\w*|перелом\\w*|травм\\w*|грыжа|позвоночник\\w*|гепатит\\w*|сенная\\s+лихорадка|экзем\\w*|боли[т]?\\s+(?:спина|колен[ои]|ног[аи]|живот|желудок|голова)|проблем\\w*\\s+(?:со\\s+спиной|с\\s+коленями|с\\s+ногами|с\\s+желудком|с\\s+суставами)|легки[ех]\\s+(?:больн\\w*|слаб\\w*)|больн\\w+\\s+(?:легки[ех]|сердц\\w*|почк\\w*|печен\\w*|желуд\\w*|спин\\w*|сустав\\w*))(?!\\w)",
           "(?<![а-я])(?:без|не\\s+(?:ем|пью|могу\\s+(?:есть|пить|трогать)|переношу|употребляю)|избегаю|аллергия\\s+на)\\s+(?:любо[йе]\\s+|всяк\\w*\\s+)?(?:арахис\\w*|орех\\w*|грецк\\w+\\s+орех\\w*|миндал\\w*|кешью|фундук\\w*|фисташ\\w*|морепродукт\\w*|креветк\\w*|креветок|краб\\w*|омар\\w*|лобстер\\w*|миди\\w*|устриц\\w*|кальмар\\w*|осьминог\\w*|гребешк\\w*|моллюск\\w*|рыб[ауые]|яйц[ао]|яиц|молочн\\w+|молок[ао]|лактоз\\w*|пшениц\\w*|глютен\\w*|гречк\\w*|со[ияюе]\\w*|кунжут\\w*|манго|киви)(?![а-я])",
-          "(?<![а-я])(?:арахис\\w*|орех\\w*|морепродукт\\w*|креветк\\w*|рыб[ауые]|яйц[ао]|молок[ао]|глютен\\w*|лактоз\\w*|со[ияюе]|кунжут\\w*)\\s+нельзя(?![а-я])"
+          "(?<![а-я])(?:арахис\\w*|орех\\w*|морепродукт\\w*|креветк\\w*|рыб[ауые]|яйц[ао]|молок[ао]|глютен\\w*|лактоз\\w*|со[ияюе]|кунжут\\w*)(?:\\s+(?:мне|нам|ему|ей|совсем|вообще|категорически)){0,2}\\s+нельзя(?![а-я])"
         ]
       },
       "religion": {
@@ -106,24 +108,24 @@
     "ja": {
       "health": {
         "patterns": [
-          "アレルギー|アナフィラキシー|じんましん|蕁麻疹|発疹|エピペン|アドレナリン|エピネフリン|自己注射|喘息|ぜんそく|吸入器|呼吸困難|息苦し",
+          "アレルギー|あれるぎー|アナフィラキシー|あなふぃらきしー|じんましん|蕁麻疹|発疹|エピペン|えぴぺん|アドレナリン|エピネフリン|自己注射|喘息|ぜんそく|吸入器|呼吸困難|息苦し",
           "(?:唇|口|顔|喉|舌)[^。！？、，,]{0,6}(?:腫れ|はれ|むくみ)",
           "糖尿病|インスリン|低血糖|高血糖|高血圧|血圧|心臓病|心疾患|心臓(?:が悪い|に問題)|不整脈|ペースメーカー|心筋梗塞|脳卒中|脳梗塞",
           "がん(?![ばべぼこ])|癌|腫瘍|抗がん剤|化学療法|白血病|てんかん|癲癇|発作|透析|腎不全",
           "うつ病|鬱病|抑うつ|不安障害|パニック発作|パニック障害|双極性|統合失調症|ptsd|発達障害|自閉|adhd|認知症|精神疾患|メンタルヘルス|摂食障害",
           "妊娠|妊婦|授乳中|授乳",
-          "障害(?:者|があり|を持)|障がい(?:者|があり|を持)|車椅子|車いす|松葉杖|歩行器|視覚障害|聴覚障害|全盲|盲人|難聴|補聴器|耳が遠|目が悪|色覚|緑内障|白内障|バリアフリー|階段(?:が登れない|は無理|が大変|NG|ng)|歩けない|足腰が悪",
-          "持病|病気|疾患|病歴|診断|手術|術後|リハビリ|入院|通院|処方薬?|服薬|投薬|お薬|薬を飲|医療|病院|クリニック|医師|医者",
+          "障害(?:者|児|が|を|です|だ|の|手帳|年金|認定)|障がい(?:者|児|が|を|です|だ|の|手帳|年金|認定)|(?:身体|知的|精神|発達|視覚|聴覚|言語|肢体)(?:障害|障がい)|車椅子|車いす|松葉杖|歩行器|視覚障害|聴覚障害|全盲|盲人|難聴|補聴器|耳が遠|目が悪|色覚|緑内障|白内障|バリアフリー|階段(?:が登れない|は無理|が大変|NG|ng)|歩けない|足腰が悪",
+          "持病|病気|疾患|病歴|診断|手術|術後|リハビリ|入院|通院|処方薬?|服薬|投薬|お薬|薬を飲|薬が(?:必要|要り|要る|ない|切れ)|常備薬|市販薬|飲み薬|塗り薬|目薬|薬を持|医療|病院|クリニック|医師|医者",
           "グルテン|セリアック|乳糖不耐|乳糖|食物過敏|花粉症|偏頭痛|片頭痛|めまい|車酔い|船酔い|高山病|不眠症|睡眠時無呼吸|胃潰瘍|胃炎|腸炎|クローン病|逆流性食道炎|痛風|関節炎|骨粗しょう症|貧血|免疫不全|閉所恐怖症|肝炎|捻挫|骨折|怪我|けが|腰痛|膝痛|膝が悪い|腰が悪い",
-          "(?:ピーナッツ|落花生|ナッツ|くるみ|クルミ|アーモンド|カシューナッツ|ピスタチオ|ヘーゼルナッツ|エビ|えび|海老|カニ|かに|蟹|甲殻類|貝類?|牡蠣|かき|ホタテ|イカ|タコ|魚介類|シーフード|魚|さかな|卵|たまご|乳製品|牛乳|ミルク|小麦|そば|蕎麦|大豆|ごま|ゴマ|胡麻|マンゴー|キウイ)(?:類)?(?:が|は|も|を)?(?:アレルギー|ダメ|だめ|不可|ng|NG|抜き|なし|無し|食べられ(?:な|ません)|飲め(?:な|ません)|食べ(?:ない|ません)|飲ま(?:ない|ません)|避け|禁止|苦手)",
-          "(?:ピーナッツ|ナッツ|えび|エビ|かに|カニ|卵|乳|牛乳|小麦|そば|蕎麦|大豆|ごま|ゴマ|魚|シーフード|グルテン|乳糖)(?:アレルギー|フリー|抜き|不耐)",
-          "(?:食べ|飲)[めま](?:ない|ません)[^。！？、，,]{0,4}(?:ピーナッツ|落花生|ナッツ|エビ|カニ|甲殻類|魚|卵|牛乳|乳製品|小麦|そば|大豆|ごま|マンゴー)"
+          "(?:ピーナッツ|ぴーなっつ|落花生|ナッツ|なっつ|くるみ|クルミ|アーモンド|あーもんど|カシューナッツ|ピスタチオ|ヘーゼルナッツ|エビ|えび|海老|カニ|かに|蟹|甲殻類|貝類?|牡蠣|かき|ホタテ|イカ|タコ|魚介類|シーフード|魚|さかな|卵|たまご|乳製品|牛乳|ぎゅうにゅう|ミルク|小麦|こむぎ|そば|蕎麦|大豆|だいず|ごま|ゴマ|胡麻|マンゴー|まんごー|キウイ|きうい)(?:類)?(?:が|は|も|を)?(?:アレルギー|あれるぎー|ダメ|だめ|不可|ng|NG|抜き|なし|無し|無理|むり|食べ(?:られ|れ)(?:な|ません)|飲め(?:な|ません)|食べ(?:ない|ません)|飲ま(?:ない|ません)|避け|禁止|苦手)",
+          "(?:ピーナッツ|ぴーなっつ|ナッツ|なっつ|あーもんど|えび|エビ|かに|カニ|卵|乳|牛乳|小麦|そば|蕎麦|大豆|ごま|ゴマ|魚|シーフード|グルテン|乳糖)(?:アレルギー|あれるぎー|フリー|抜き|不耐)",
+          "(?:食べ(?:られ|れ)?|飲[めま])(?:ない|ません)[^。！？、，,]{0,4}(?:ピーナッツ|ぴーなっつ|落花生|ナッツ|なっつ|あーもんど|エビ|カニ|甲殻類|魚|卵|牛乳|乳製品|小麦|そば|大豆|ごま|マンゴー)"
         ]
       },
       "religion": {
         "patterns": [
           "宗教|信仰|ムスリム|イスラム教?|イスラーム|ハラール|ハラル|ラマダン|断食|礼拝|お祈り|礼拝室|キリスト教|クリスチャン|カトリック|プロテスタント|ユダヤ教?|コーシャ|シャバット|安息日|仏教徒?|ヒンドゥー教?|シク教?|道教徒?|ジャイナ教?",
-          "豚肉(?:が|は|を)?(?:食べられ(?:な|ません)|食べ(?:ない|ません)|ダメ|だめ|不可|ng|NG|抜き|なし|無し|禁止)|牛肉(?:が|は|を)?(?:食べられ(?:な|ません)|食べ(?:ない|ません)|ダメ|だめ|不可|ng|NG|抜き|禁止)|ベジタリアン|ヴィーガン|ビーガン|菜食(?:主義)?|ペスカタリアン|精進料理(?:のみ|だけ)"
+          "豚肉?(?:が|は|を)?(?:食べ(?:られ|れ)(?:な|ません)|食べ(?:ない|ません)|ダメ|だめ|不可|ng|NG|抜き|なし|無し|無理|むり|禁止)|牛肉?(?:が|は|を)?(?:食べ(?:られ|れ)(?:な|ません)|食べ(?:ない|ません)|ダメ|だめ|不可|ng|NG|抜き|なし|無し|無理|むり|禁止)|ベジタリアン|ヴィーガン|ビーガン|菜食(?:主義)?|ペスカタリアン|精進料理(?:のみ|だけ)"
         ]
       },
       "companion": {
@@ -153,11 +155,11 @@
       "health": {
         "raw_patterns": [
           "(?<![a-z])(?:al[ée]rgic[oa]s?|alergias?|al[ée]rgenos?|hipertensi[óo]n|card[íi]ac[oa]s?|c[áa]ncer|depresi[óo]n|cel[íi]ac[oa]s?|di[áa]lisis|cirug[íi]a|f[áa]rmacos?|diagn[óo]stico|cr[óo]nic[oa]s?|migra[ñn]as?|v[ée]rtigo)(?![a-z])",
-          "(?<![a-z])(?:no\\s+(?:puedo\\s+)?(?:comer|tomar|beber)|evito|sin)\\s+(?:los?\\s+|las?\\s+|el\\s+|la\\s+)?(?:man[íi]|cacahuetes?|cacahuates?|nueces|frutos\\s+secos|almendras?|avellanas?|anacardos?|mariscos?|camar[óo]n(?:es)?|gambas?|langostas?|cangrejos?|almejas?|mejillones?|ostras?|calamares?|pulpo|vieiras?|pescados?|huevos?|leche|l[áa]cteos?|lactosa|trigo|trigo\\s+sarraceno|gluten|soja|soya|s[ée]samo|ajonjol[íi]|mango|kiwis?)(?![a-z])"
+          "(?<![a-z])(?:no\\s+(?:(?:puedo\\s+)?(?:comer|tomar|beber)|como|tomo|bebo)|evito|sin)\\s+(?:los?\\s+|las?\\s+|el\\s+|la\\s+)?(?:man[íi]|cacahuetes?|cacahuates?|nueces|frutos\\s+secos|almendras?|avellanas?|anacardos?|mariscos?|camar[óo]n(?:es)?|gambas?|langostas?|cangrejos?|almejas?|mejillones?|ostras?|calamares?|pulpo|vieiras?|pescados?|huevos?|leche|l[áa]cteos?|lactosa|trigo|trigo\\s+sarraceno|gluten|soja|soya|s[ée]samo|ajonjol[íi]|mango|kiwis?)(?![a-z])"
         ],
         "patterns": [
           "(?<![a-z])(?:alergias?|alergic[oa]s?|alergenos?|anafilaxia|anafilactic[oa]s?|urticaria|sarpullido|erupcion\\s+cutanea|epi[-\\s]?pen|epinefrina|adrenalina|autoinyector\\w*|auvi[-\\s]?q)(?![a-z])",
-          "(?<![a-z])(?:(?:labios?|boca|cara|garganta|lengua)\\s+(?:se\\s+)?(?:hinch\\w*)|(?:hinchazon|inflamacion)\\s+(?:en|de)\\s+(?:los\\s+|la\\s+)?(?:labios?|boca|cara|garganta|lengua)|dificultad\\s+para\\s+respirar|falta\\s+de\\s+aire)(?![a-z])",
+          "(?<![a-z])(?:(?:labios?|boca|cara|garganta|lengua)\\s+(?:se\\s+)?(?:hinch\\w*)|(?:(?:se\\s+)?(?:me\\s+|le\\s+|nos\\s+)?hinch\\w*|hinchad[oa]s?|inflam\\w*)\\s+(?:(?:los|las|el|la)\\s+)?(?:labios?|boca|cara|garganta|lengua)|(?:hinchazon|inflamacion)\\s+(?:en|de)\\s+(?:los\\s+|la\\s+)?(?:labios?|boca|cara|garganta|lengua)|dificultad\\s+para\\s+respirar|falta\\s+de\\s+aire)(?![a-z])",
           "(?<![a-z])(?:intolerancia|intolerante|sensibilidad\\s+alimentaria|sensible\\s+(?:al|a\\s+la|a\\s+los|a\\s+las)|reaccion\\s+(?:alergica|grave|fuerte|al|a\\s+la)|gluten|celiac[oa]s?|lactosa)(?![a-z])",
           "(?<![a-z])(?:asma|asmatic[oa]s?|inhalador|diabetes|diabetic[oa]s?|insulina|glucemia|hipoglucemia|hiperglucemia|hipertension|presion\\s+arterial|cardiopatia|enfermedad\\s+del\\s+corazon|problemas?\\s+de(?:l)?\\s+corazon|cardiac[oa]s?|arritmia|marcapasos|infarto|derrame\\s+cerebral)(?![a-z])",
           "(?<![a-z])(?:cancer|tumor|quimioterapia|radioterapia|leucemia|epilepsia|epileptic[oa]s?|convulsiones?|dialisis|insuficiencia\\s+renal)(?![a-z])",
@@ -166,7 +168,7 @@
           "(?<![a-z])(?:discapacidad|discapacitad[oa]s?|minusvalid[oa]s?|movilidad\\s+reducida|silla\\s+de\\s+ruedas|muletas?|andador|baston|cieg[oa]s?|invidente|ceguera|discapacidad\\s+visual|sord[oa]s?|sordera|perdida\\s+auditiva|audifono|protesis|daltonic[oa]s?|glaucoma|cataratas?|necesidades?\\s+de\\s+accesibilidad)(?![a-z])",
           "(?<![a-z])(?:medicamentos?|medicinas?(?!\\s+tradicional\\s+museo)|receta\\s+medica|farmacos?|pastillas?|tratamiento\\s+medico|atencion\\s+medica|diagnostico|enfermedad\\s+cronica|enfermedad|dolencia|cirugia|quirurgic[oa]s?|operacion(?!\\s+de\\s+cambio)|recuperacion\\s+(?:medica|de\\s+la\\s+operacion)|hospitaliz\\w*|hospital|clinica|medico|doctor)(?![a-z])",
           "(?<![a-z])(?:ulcera|gastritis|colitis|crohn|reflujo|gota|artritis|artrosis|osteoporosis|anemia|migranas?|vertigo|mareos?|mareo\\s+en\\s+(?:auto|coche|bus|barco)|mal\\s+de\\s+altura|soroche|insomnio|apnea\\s+del\\s+sueno|nauseas?|inmunodeprimid[oa]s?|claustrofob\\w*|esguince|fractura|lesion\\w*|ciatica|hernia\\s+discal|hepatitis|dolor\\s+de\\s+(?:espalda|rodilla|pierna|estomago|cabeza)|problemas?\\s+de\\s+(?:espalda|rodilla|piernas?|estomago))(?!\\w)",
-          "(?<![a-z])(?:no\\s+(?:puedo\\s+)?(?:comer|tomar|beber)|evito|sin|libre\\s+de)\\s+(?:los?\\s+|las?\\s+|el\\s+|la\\s+)?(?:mani|cacahuetes?|cacahuates?|nueces|frutos\\s+secos|almendras?|avellanas?|anacardos?|mariscos?|camaron(?:es)?|gambas?|langostas?|cangrejos?|almejas?|mejillones?|ostras?|calamares?|pulpo|pescados?|huevos?|leche|lacteos?|lactosa|trigo|gluten|soja|soya|sesamo|ajonjoli|mango|kiwis?)(?![a-z])",
+          "(?<![a-z])(?:no\\s+(?:(?:puedo\\s+)?(?:comer|tomar|beber)|como|tomo|bebo)|evito|sin|libre\\s+de)\\s+(?:los?\\s+|las?\\s+|el\\s+|la\\s+)?(?:mani|cacahuetes?|cacahuates?|nueces|frutos\\s+secos|almendras?|avellanas?|anacardos?|mariscos?|camaron(?:es)?|gambas?|langostas?|cangrejos?|almejas?|mejillones?|ostras?|calamares?|pulpo|pescados?|huevos?|leche|lacteos?|lactosa|trigo|gluten|soja|soya|sesamo|ajonjoli|mango|kiwis?)(?![a-z])",
           "(?<![a-z])(?:alergia|alergic[oa]s?)\\s+(?:a\\s+la\\s+|a\\s+los\\s+|a\\s+las\\s+|al\\s+|a\\s+)(?:mani|cacahuetes?|cacahuates?|nueces|frutos\\s+secos|almendras?|mariscos?|camaron(?:es)?|gambas?|langostas?|cangrejos?|pescados?|huevos?|leche|lacteos?|trigo|gluten|soja|soya|sesamo|ajonjoli|mango|kiwis?|polen|penicilina)(?![a-z])"
         ]
       },
@@ -209,16 +211,16 @@
           "우울증|불안\\s*장애|공황\\s*(?:발작|장애)|조울증|양극성|조현병|외상\\s*후\\s*스트레스|ptsd|섭식\\s*장애|거식증|폭식증|자폐|adhd|치매|정신\\s*(?:질환|건강)",
           "임신|임산부|임부|수유\\s*중|모유\\s*수유",
           "장애(?:인|가)?|휠체어|목발|보행기|지팡이|시각\\s*장애|청각\\s*장애|맹인|실명|난청|보청기|거동이?\\s*불편|무장애|계단(?:을\\s*못|이\\s*힘들|이\\s*어렵)|걷기\\s*힘들|무릎이?\\s*(?:안\\s*좋|아프|아파)|허리가?\\s*(?:안\\s*좋|아프|아파)",
-          "지병|질병|병력|진단|수술|재활|입원|통원|처방\\s*약?|복용|약\\s*먹|의료|병원|클리닉|의사|만성\\s*질환",
+          "지병|질병|병력|진단|수술|재활|입원|통원|처방\\s*약?|복용|(?<![가-힣])약(?:을|를)?\\s*먹|(?<![가-힣])약(?:이|은|을|도)?\\s*필요|상비약|의료|병원|클리닉|의사|만성\\s*질환",
           "글루텐|셀리악|유당\\s*불내|유당|불내증|음식\\s*민감|꽃가루\\s*알|편두통|어지러|어지럼|멀미|고산병|불면증|수면\\s*무호흡|위궤양|위염|장염|크론병|역류성|통풍|관절염|골다공증|빈혈|면역\\s*저하|폐소\\s*공포|간염|염좌|골절|부상|다쳤",
-          "(?:땅콩|견과류?|호두|아몬드|캐슈넛|피스타치오|헤이즐넛|갑각류|해산물|새우|게|랍스터|조개|굴|홍합|전복|오징어|문어|생선|달걀|계란|우유|유제품|유당|밀가루|밀|메밀|글루텐|대두|콩|참깨|들깨|망고|키위)\\s*(?:이|가|은|는|을|를|에)?\\s*(?:알레르기|알러지|불내증|못\\s*먹|안\\s*먹|먹으면\\s*안|피하|금지|빼\\s*주|없이|제외)",
+          "(?:땅콩|견과류?|호두|아몬드|캐슈넛|피스타치오|헤이즐넛|갑각류|해산물|새우|꽃게|대게|홍게|왕게|랍스터|조개|홍합|전복|오징어|문어|생선|달걀|계란|우유|유제품|유당|밀가루|메밀|글루텐|대두|참깨|들깨|망고|키위|(?<![가-힣])(?:게|굴|밀|콩))\\s*(?:이|가|은|는|을|를|에)?\\s*(?:알레르기|알러지|불내증|못\\s*먹|안\\s*먹|먹으면\\s*안|피하|금지|빼\\s*주|없이|제외)",
           "(?:알레르기|알러지)\\s*(?:있|반응|심하|주의)"
         ]
       },
       "religion": {
         "patterns": [
-          "종교|신앙|무슬림|이슬람(?:교)?|할랄|라마단|금식|단식|예배|기도|기도실|기독교|크리스천|천주교|가톨릭|개신교|미사|유대교|유대인|코셔|안식일|불교\\s*신자|힌두교|시크교|도교\\s*신자|자이나교",
-          "돼지고기\\s*(?:를|을|는|가)?\\s*(?:안\\s*먹|못\\s*먹|피하|금지|빼|없이)|소고기\\s*(?:를|을|는|가)?\\s*(?:안\\s*먹|못\\s*먹|피하|금지)|채식(?:주의|자)?|베지테리언|비건|페스카테리언"
+          "종교|신앙|무슬림|이슬람(?:교)?|할랄|라마단|금식|단식|예배|기도|기도실|기독교|크리스천|천주교|가톨릭|개신교|교회|미사|유대교|유대인|코셔|안식일|불교|힌두교|시크교|도교|자이나교",
+          "돼지고기\\s*(?:를|을|는|가)?\\s*(?:안\\s*먹|못\\s*먹|피하|금지|빼|없이)|소고기\\s*(?:를|을|는|가)?\\s*(?:안\\s*먹|못\\s*먹|피하|금지)|채식(?:주의|자)?|베지[테터]리언|비건|페스카[테터]리언"
         ]
       },
       "companion": {
@@ -259,7 +261,7 @@
       "(?<![a-z])(?:gran\\s+mezquita|mezquita\\s+de|barrio\\s+musulman|templo\\s+del\\s+cielo|templo\\s+budista|iglesia\\s+de\\s+san|catedral|sinagoga\\s+museo|monasterio|pagoda|santuario)(?![a-z])"
     ],
     "ko": [
-      "모스크\\s*건축|이슬람\\s*사원\\s*구경|회민가|천단|옹화궁|사찰|불교\\s*사원|대성당|성당\\s*건축|신사|수도원|탑"
+      "모스크\\s*건축|이슬람\\s*사원\\s*구경|회민가|천단|옹화궁|사찰|불교\\s*사원|도교\\s*사원|대성당|성당\\s*건축|교회\\s*(?:건축|구경|견학|투어)|신사|수도원|탑"
     ]
   }
 }
