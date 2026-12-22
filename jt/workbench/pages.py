@@ -15,6 +15,7 @@ from .store import AuditAction, AuditEvent, AuditResult, Role, Session
 STYLE = Path(__file__).with_name("workbench.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("content_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("app_review.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("picks_console.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
     f"default-src 'none'; style-src 'sha256-{STYLE_HASH}'; "
@@ -74,6 +75,7 @@ def page(
         if session.role == Role.ADMIN:
             sections = ('<a href="/admin/accounts">员工账号</a><a href="/admin/beta-users">外测用户</a>'
                         '<a href="/admin/server-switches">服务器功能开关</a>'
+                        '<a href="/admin/picks">门店核实</a>'
                         '<a href="/admin/audit">审计日志</a>')
         nav = (
             f'<nav aria-label="工作台导航"><a href="/">首页</a>{sections}</nav>'
@@ -112,7 +114,8 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
 def home_page(session: Session, *, content_desk=False, review_desk=False, hk_release=False) -> HTMLResponse:
     links = ""
     if session.role == Role.ADMIN:
-        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据")]
+        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据"),
+                 ("/admin/picks", "门店核实", "分店推荐、客观事实核实与纠错撤章")]
         if hk_release:
             items.append(("/admin/hk-release", "香港 Beta 申请与回执", "内部 103 · 展示开关与北京内容"))
         if content_desk:

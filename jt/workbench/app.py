@@ -27,6 +27,8 @@ from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, Authentic
 from .cases import CaseWorkspace, workbench_audit
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
+from .picks_console import register_picks_console
+from .picks_store import PicksStore
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
 from .server_switch_review import DECISION_FIELDS, PREVIEW_FIELDS, SUBMIT_FIELDS, ReviewInbox, active_admin
@@ -178,7 +180,7 @@ def create_app(
     signin_admin: SigninAdminClient | None = None, signin_admin_rate: StaffRateLimit | None = None,
     switch_reviews: ReviewInbox | None = None, content_actors: tuple[str, str] | None = None,
     review_rehearsal: bool = False, review_materials: Path | None = None,
-    hk_release: bool = False,
+    hk_release: bool = False, picks: PicksStore | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -207,6 +209,9 @@ def create_app(
     work_queue = MemoryQueue(signals) if queue is None else queue
     workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
     ops = DemoOperations() if operations is None else operations
+    picks_store = PicksStore() if picks is None else picks
+    app.state.picks = picks_store
+    register_picks_console(app, auth, origin, picks_store)
     signin_rate = signin_admin_rate if signin_admin_rate is not None else StaffRateLimit(*SIGNIN_ADMIN_RATE)
     # Enrollment lists need the sign-in projection either way; the snapshot only fed the old roster view.
     beta_configured = beta_snapshot is not None or signin_admin is not None
