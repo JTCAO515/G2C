@@ -40,6 +40,12 @@ struct LioPicksCatalog: Sendable {
 
     var isOverlayEmpty: Bool { overlay.entries.isEmpty }
 
+    /// Resolves any verified, non-expired city overlays from `store` on top of the current overlay.
+    @MainActor func resolved(using store: LioPicksOverlayStore?, city: String? = nil, asOf date: Date? = nil) -> LioPicksCatalog {
+        guard let store else { return self }
+        return LioPicksCatalog(base: base, overlay: store.mergedOverlay(with: overlay, city: city, asOf: date))
+    }
+
     /// Never fabricates star ratings: returns `false` whenever all hotels have `star == nil`.
     var offersStars: Bool { LioStayFilter.offersStars(in: base) }
 
