@@ -337,12 +337,26 @@ def _sentences(text, constraints, places):
         yield scoped._replace(text=sentence.text), omitted
 
 
+def _is_followup_reminder(current, nxt, plain):
+    """True when `nxt` continues `current` as a reminder rather than opening a new recommendation."""
+    from ..lio_safety_recommended import _line_start, _recommending
+    if nxt is None:
+        return False
+    if not nxt.recommends:
+        return True
+    # On the same bullet line ("- 甲园。无障碍设施未核实…"), sentences() marks later sentences recommending
+    # because they inherit the list item; without their own recommending verb they still belong to `current`.
+    return _line_start(plain, nxt.start) == _line_start(plain, current.start) and not _recommending(nxt.text)
+
+
 def _items(draft, constraints):
     """The items this answer recommends, as safety_items.Item, in the answer's order; the first restaurant and the first
     place or restaurant are the main ones (lead)."""
+    from ..lio_safety_constraints import normalize
     from ..lio_safety_recommended import absent, find
     from .safety_items import Item
     asked = any(card.kind == 'ask' for card in draft.show)
+    plain = normalize(draft.text)
     places = _places(draft.evidence)
     told = list(_sentences(draft.text, constraints, places))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
@@ -353,7 +367,9 @@ def _items(draft, constraints):
         if not sentence.recommends:
             continue
         # the reminder may follow in the next sentence ("可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。")
-        following = told[index + 1][0] if index + 1 < len(told) else None
+        # or on the same bullet line ("- 甲园。无障碍设施未核实…"), never from a separate recommendation sentence.
+        next_sentence = told[index + 1][0] if index + 1 < len(told) else None
+        following = next_sentence if _is_followup_reminder(sentence, next_sentence, plain) else None
         checked = asked and (food[index] or (following is not None and food[index + 1]))
         access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []
