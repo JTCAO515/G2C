@@ -25,9 +25,9 @@ struct LioMotionPortraitTests {
         return turn
     }
 
-    // MARK: - Flag registration (default OFF, not in release.on)
+    // MARK: - Flag registration (default OFF, enabled for Build 104 in release.on)
 
-    @Test func flagDefaultsOffAndIsNotInReleaseOn() throws {
+    @Test func flagDefaultsOffAndIsOnForRelease() throws {
         #expect(!LioRedesignFlags(info: [:])[.motionPortrait])
         for off: Any in ["", "NO", "yes", " YES", "YES ", true, 1] {
             #expect(!LioRedesignFlags(info: ["G2CRDMotionPortraitEnabled": off])[.motionPortrait])
@@ -43,7 +43,8 @@ struct LioMotionPortraitTests {
         let release = manifest?["release"] as? [String: Any]
         let releaseOn = release?["on"] as? [String] ?? []
         #expect(flags.contains { $0["setting"] == "G2C_RD_MOTION_PORTRAIT_ENABLED" && $0["plist"] == "G2CRDMotionPortraitEnabled" })
-        #expect(!releaseOn.contains("G2C_RD_MOTION_PORTRAIT_ENABLED"))
+        // Build 104 turns G2C_RD_MOTION_PORTRAIT_ENABLED on in release.on (#2640, #3444); default remains off unless set to "YES".
+        #expect(releaseOn.contains("G2C_RD_MOTION_PORTRAIT_ENABLED"))
     }
 
     // MARK: - Exact 4-state mapping from real events
