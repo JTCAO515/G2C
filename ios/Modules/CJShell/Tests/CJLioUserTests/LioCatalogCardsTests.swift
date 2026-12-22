@@ -297,4 +297,220 @@ struct LioCatalogCardsTests {
         ]
         #expect(LioCatalogCard.cards(list).map(\.kind) == [.pickChoice, .savePhraseHint, .steps])
     }
+
+    /// W1-6 / REV-3463 P2-1: Swift `singleLine` matches `cards._line_problem` / `cards._bad_char` on
+    /// subdivision flags, noncharacters, and invisible/no-visible-LNPS strings.
+    @Test func singleLineMatchesServerBadCharRules() {
+        // Allowed subdivision flags (England, Scotland, Wales).
+        let englandFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}"
+        let scotlandFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"
+        let walesFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}"
+        #expect(LioCatalogCard.singleLine(englandFlag, maxChars: 80) == englandFlag)
+        #expect(LioCatalogCard.singleLine("Visit \(scotlandFlag) & \(walesFlag)", maxChars: 80) != nil)
+
+        // Rejected invalid tag sequence or missing cancel tag.
+        let badFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0078}\u{E0078}\u{E0078}\u{E007F}"
+        let openFlag = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}"
+        #expect(LioCatalogCard.singleLine(badFlag, maxChars: 80) == nil)
+        #expect(LioCatalogCard.singleLine(openFlag, maxChars: 80) == nil)
+
+        // Rejected noncharacters.
+        for code: UInt32 in [0xFFFE, 0xFDD0, 0x1FFFF] {
+            let text = "a" + String(Unicode.Scalar(code)!)
+            #expect(LioCatalogCard.singleLine(text, maxChars: 80) == nil)
+        }
+
+        // Rejected invisible fillers / strings with no visible L/N/P/S scalar.
+        for invisible in ["\u{3164}", "\u{2800}", "\u{200D}", "\u{FE0F}", "\u{0301}", "\u{E0100}", "\u{115F}", "\u{180B}"] {
+            #expect(LioCatalogCard.singleLine(invisible, maxChars: 80) == nil, "should reject \(invisible.debugDescription)")
+        }
+
+        // Standard ZWJ emoji sequence with visible symbol passes.
+        let emoji = "👨\u{200D}👩\u{200D}👧"
+        #expect(LioCatalogCard.singleLine("Family \(emoji)", maxChars: 80) != nil)
+    }
+
+    /// W1-6: `pick_choice` resolves bilingual names from the catalog, degrades safely when missing, and enforces
+    /// three distinct verification badge states without ever fabricating verification.
+    @Test func pickChoicePresentationResolvesCatalogFallsBackSafelyAndSeparatesBadgeStates() throws {
+        let catalogData = Data("""
+        {
+          "places": [
+            { "id": "pl_bj_sample_a", "city": "beijing", "category": "hotel", "name_zh": "示例酒店甲", "name_en": "Sample Hotel A" },
+            { "id": "pl_bj_sample_b", "city": "beijing", "category": "hotel", "name_zh": "示例酒店乙", "name_en": "Sample Hotel B" }
+          ]
+        }
+        """.utf8)
+        let catalog = LioPlaceCatalog(library: catalogData)
+
+        let resolvedEN = LioPickChoicePresentation(
+            primaryID: "pl_bj_sample_a",
+            primaryReasonKeys: ["english_front_desk", "near_metro_line_2"],
+            tradeoff: "Smaller lobby.",
+            altID: "pl_bj_sample_b",
+            altWhen: "If you prefer quieter rooms.",
+            verifiedStatus: .verified,
+            language: .english,
+            catalog: catalog
+        )
+        #expect(resolvedEN.primary.isResolved)
+        #expect(resolvedEN.primary.title == "Sample Hotel A")
+        #expect(resolvedEN.primary.subtitle == "示例酒店甲")
+        #expect(resolvedEN.alternative?.title == "Sample Hotel B")
+        #expect(resolvedEN.alternative?.subtitle == "示例酒店乙")
+        #expect(resolvedEN.reasons == ["English front desk", "Near metro line 2"])
+        #expect(resolvedEN.badge.isVerified)
+        #expect(!resolvedEN.badge.needsReview)
+        #expect(resolvedEN.badge.label == "Verified")
+
+        let resolvedZH = LioPickChoicePresentation(
+            primaryID: "pl_bj_sample_a",
+            primaryReasonKeys: ["english_front_desk", "custom reviewed sentence"],
+            tradeoff: "大堂偏小。",
+            altID: nil,
+            altWhen: nil,
+            verifiedStatus: .stale,
+            language: .chinese,
+            catalog: catalog
+        )
+        #expect(resolvedZH.primary.title == "示例酒店甲")
+        #expect(resolvedZH.primary.subtitle == "Sample Hotel A")
+        #expect(resolvedZH.reasons == ["英语前台", "custom reviewed sentence"])
+        #expect(!resolvedZH.badge.isVerified)
+        #expect(resolvedZH.badge.needsReview)
+        #expect(resolvedZH.badge.label == "需复核")
+        #expect(!resolvedZH.badge.symbol.contains("seal"))
+
+        let missing = LioPickChoicePresentation(
+            primaryID: "pl_gz_missing_place",
+            primaryReasonKeys: ["step_free_entry"],
+            tradeoff: "Not yet checked.",
+            altID: "pl_gz_missing_alt",
+            altWhen: "When arriving late.",
+            verifiedStatus: .unknown,
+            language: .chinese,
+            catalog: catalog
+        )
+        #expect(!missing.primary.isResolved)
+        #expect(missing.primary.title == "推荐地点")
+        #expect(missing.primary.subtitle == "当前版本暂无此地点详情")
+        #expect(missing.alternative?.isResolved == false)
+        #expect(!missing.badge.isVerified)
+        #expect(!missing.badge.needsReview)
+        #expect(missing.badge.label == "未核对")
+        #expect(!missing.badge.symbol.contains("seal"))
+        #expect(!missing.badge.symbol.contains("checkmark"))
+    }
+
+    /// W1-6: `save_phrase_hint` builds full-screen `LioShowCardContent` on demand without changing `faceContent == nil`,
+    /// and `renderableCards` preserves every supported card for non-empty mounting (REV-3463 P2-4).
+    @Test func savePhraseHintBuildsShowSheetContentSeparatelyFromFaceContent() {
+        let card = LioCatalogCard.savePhraseHint(
+            zh: "请不要放香菜，谢谢。",
+            gloss: "No cilantro, please.",
+            phraseKind: .customPhrase
+        )
+        #expect(card.faceContent == nil)
+        let sheet = LioCatalogCard.phraseShowCardContent(zh: "请不要放香菜，谢谢。", gloss: "No cilantro, please.")
+        #expect(sheet.mainZH == "请不要放香菜，谢谢。")
+        #expect(sheet.english == ["No cilantro, please."])
+        #expect(LioCatalogCardCopy.phraseTitle(.customPhrase, .english) == "Useful phrase")
+        #expect(LioCatalogCardCopy.phraseTitle(.inquiry, .chinese) == "询问短句")
+        #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.english).contains("not be added to Lio’s memory"))
+        #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.chinese).contains("不会写入 Lio 的长期记忆"))
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.english) == "Not saved to My Cards. Please try again.")
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.chinese) == "未能存到「我的卡片」，请重试。")
+        #expect(LioCatalogCard.renderableCards([card]).count == 1)
+        #expect(LioCatalogCard.renderableCards([]).isEmpty)
+    }
+
+    /// W1-6-FIX / P1-1: `save_phrase_hint` never marks saved when the session is invalid, the host handler is
+    /// missing, or the host returns `false`; retry stays enabled until the host explicitly returns `true`.
+    @MainActor
+    @Test func savePhraseActionAndStateNeverFakeSuccessAndAllowRetry() throws {
+        let request = LioSavePhraseRequest(
+            zh: "请问洗手间在哪里？",
+            gloss: "Where is the restroom?",
+            phraseKind: .inquiry
+        )
+        let other = LioSavePhraseRequest(
+            zh: "谢谢。",
+            gloss: "Thank you.",
+            phraseKind: .customPhrase
+        )
+
+        // No host handler -> guarded action is nil (button stays hidden), and state still fails closed.
+        #expect(LioSavePhraseAction.guarded(isSessionValid: { true }, handler: nil) == nil)
+        var nilState = LioSavePhraseState()
+        let nilSaved = nilState.confirmSave(request, using: nil)
+        #expect(!nilSaved)
+        #expect(!nilState.isSaved(request))
+        #expect(nilState.didFail(request))
+
+        // Session invalid -> returns false without invoking host, never marks saved, allows retry after recovery.
+        @MainActor final class SaveSpy {
+            var sessionValid = false
+            var hostCalls = 0
+            var hostResult = false
+        }
+        let spy = SaveSpy()
+        let hostAction = LioSavePhraseAction { _ in
+            spy.hostCalls += 1
+            return spy.hostResult
+        }
+        let maybeGuarded = LioSavePhraseAction.guarded(
+            isSessionValid: { spy.sessionValid },
+            handler: hostAction
+        )
+        let guarded = try #require(maybeGuarded)
+
+        var state = LioSavePhraseState()
+        let savedWhileInvalid = state.confirmSave(request, using: guarded)
+        #expect(!savedWhileInvalid)
+        #expect(spy.hostCalls == 0)
+        #expect(!state.isSaved(request))
+        #expect(state.didFail(request))
+
+        // Session recovers, but host persistence returns false -> still unsaved and retry remains enabled.
+        spy.sessionValid = true
+        let savedWhenHostFails = state.confirmSave(request, using: guarded)
+        #expect(!savedWhenHostFails)
+        #expect(spy.hostCalls == 1)
+        #expect(!state.isSaved(request))
+        #expect(state.didFail(request))
+        #expect(!state.didFail(other))
+
+        // Retry succeeds -> marked saved, failure clears, and another request stays unaffected.
+        spy.hostResult = true
+        let savedOnRetry = state.confirmSave(request, using: guarded)
+        #expect(savedOnRetry)
+        #expect(spy.hostCalls == 2)
+        #expect(state.isSaved(request))
+        #expect(!state.didFail(request))
+        #expect(!state.isSaved(other))
+
+        // Re-confirming an already saved request is a no-op and does not invoke the host again.
+        let savedAgain = state.confirmSave(request, using: guarded)
+        #expect(savedAgain)
+        #expect(spy.hostCalls == 2)
+
+        // Equatable wrapper identity keeps the same action equal without closure comparison.
+        #expect(hostAction == hostAction)
+        #expect(hostAction != LioSavePhraseAction { _ in true })
+    }
+
+    /// W1-6-FIX / P1-1 & P2-5: content-derived card identities stay stable when cards are inserted or removed.
+    @Test func catalogCardIdentitiesStayStableAcrossInsertionsAndRemovals() {
+        let phrase = LioCatalogCard.savePhraseHint(zh: "请结账。", gloss: "Check, please.", phraseKind: .customPhrase)
+        let steps = LioCatalogCard.steps(["进站", "安检"], destinationZH: "地铁")
+        let duplicatePhrase = LioCatalogCard.savePhraseHint(zh: "请结账。", gloss: "Check, please.", phraseKind: .customPhrase)
+
+        let original = LioCatalogCard.identify([phrase, duplicatePhrase])
+        let shifted = LioCatalogCard.identify([steps, phrase, duplicatePhrase])
+
+        #expect(original.count == 2)
+        #expect(original[0].id != original[1].id)
+        #expect(shifted[1].id == original[0].id)
+        #expect(shifted[2].id == original[1].id)
+    }
 }

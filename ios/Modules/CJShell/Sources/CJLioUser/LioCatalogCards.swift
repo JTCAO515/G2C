@@ -4,7 +4,7 @@ import Foundation
 /// it in code and checks it before it leaves, so the app only draws it. Reading is still a trust boundary: a card the
 /// app cannot read whole (an unknown kind, a required field missing or the wrong type, a link that is not https) is
 /// left out on its own, and the answer's text and other cards stay (catalogue §1.4).
-enum LioCatalogCard: Equatable, Sendable {
+enum LioCatalogCard: Hashable, Sendable {
     /// Ask someone nearby: the Chinese request large for them, the traveler's own gloss and words small for the traveler.
     case ask(zh: String, gloss: String, original: String?)
     /// Show the driver.
@@ -199,21 +199,117 @@ enum LioCatalogCard: Equatable, Sendable {
         }
     }
 
-    /// Bounded single-line text matching `cards._line_problem` (trimmed, no control/format/separator characters).
-    private static func singleLine(_ value: String, maxChars: Int) -> String? {
-        guard !value.isEmpty,
-              value.unicodeScalars.count <= maxChars,
-              value == value.trimmingCharacters(in: .whitespacesAndNewlines),
-              value.unicodeScalars.allSatisfy({ scalar in
-                  if scalar.value == 0x20 || scalar.value == 0x200D || scalar.value == 0xFE0E || scalar.value == 0xFE0F {
-                      return true
-                  }
-                  let cat = scalar.properties.generalCategory
-                  return cat != .control && cat != .lineSeparator && cat != .paragraphSeparator
-                      && cat != .format && cat != .surrogate && cat != .privateUse && cat != .spaceSeparator
-              })
+    /// Bounded single-line text matching `cards._line_problem` and `cards._bad_char`.
+    static func singleLine(_ value: String, maxChars: Int) -> String? {
+        let scalars = Array(value.unicodeScalars)
+        guard !scalars.isEmpty,
+              scalars.count <= maxChars,
+              value == value.trimmingCharacters(in: .whitespacesAndNewlines)
         else { return nil }
+        var index = 0
+        while index < scalars.count {
+            let scalar = scalars[index]
+            let code = scalar.value
+            if code == subdivisionFlag, index + 1 < scalars.count, tagRange.contains(scalars[index + 1].value) {
+                var end = index + 1
+                while end < scalars.count, tagRange.contains(scalars[end].value) {
+                    end += 1
+                }
+                let sequence = scalars[(index + 1)..<end].map(\.value)
+                guard end < scalars.count,
+                      scalars[end].value == cancelTag,
+                      allowedSubdivisionTagSequences.contains(sequence)
+                else { return nil }
+                index = end + 1
+                continue
+            }
+            if isNoncharacter(code) { return nil }
+            if code != 0x20 && code != 0x200D && code != 0xFE0E && code != 0xFE0F {
+                let cat = scalar.properties.generalCategory
+                if cat == .control || cat == .lineSeparator || cat == .paragraphSeparator
+                    || cat == .format || cat == .surrogate || cat == .privateUse || cat == .spaceSeparator {
+                    return nil
+                }
+            }
+            index += 1
+        }
+        guard scalars.contains(where: isVisibleLNPS) else { return nil }
         return value
+    }
+
+    private static let subdivisionFlag: UInt32 = 0x1F3F4
+    private static let tagRange: ClosedRange<UInt32> = 0xE0020...0xE007E
+    private static let cancelTag: UInt32 = 0xE007F
+    private static let allowedSubdivisionTagSequences: Set<[UInt32]> = Set(
+        ["gbeng", "gbsct", "gbwls"].map { name in name.unicodeScalars.map { 0xE0000 + $0.value } }
+    )
+
+    private static func isNoncharacter(_ code: UInt32) -> Bool {
+        (0xFDD0...0xFDEF).contains(code) || (code & 0xFFFE) == 0xFFFE
+    }
+
+    private static func isInvisible(_ code: UInt32) -> Bool {
+        switch code {
+        case 0x3164, 0x115F, 0x1160, 0xFFA0, 0x2800, 0x034F, 0x17B4, 0x17B5,
+             0x180B...0x180F, 0xFE00...0xFE0F, 0xE0100...0xE01EF:
+            true
+        default:
+            false
+        }
+    }
+
+    private static func isVisibleLNPS(_ scalar: Unicode.Scalar) -> Bool {
+        guard !isInvisible(scalar.value) else { return false }
+        switch scalar.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+             .decimalNumber, .letterNumber, .otherNumber,
+             .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation,
+             .initialPunctuation, .finalPunctuation, .otherPunctuation,
+             .mathSymbol, .currencySymbol, .modifierSymbol, .otherSymbol:
+            return true
+        default:
+            return false
+        }
+    }
+
+    /// Whether this card currently has a native inline view in `LioCatalogCards`.
+    var isRenderable: Bool {
+        switch self {
+        case .ask, .driver, .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint:
+            true
+        }
+    }
+
+    /// Stable content-derived identity for rendering a card list without offset-based `@State` drift.
+    struct Identified: Identifiable, Equatable, Sendable {
+        struct ID: Hashable, Sendable {
+            let card: LioCatalogCard
+            let occurrence: Int
+        }
+
+        let id: ID
+        let card: LioCatalogCard
+    }
+
+    /// Assigns each card a content-derived identity (disambiguating identical duplicates by occurrence count).
+    static func identify(_ cards: [LioCatalogCard]) -> [Identified] {
+        var counts: [LioCatalogCard: Int] = [:]
+        return cards.map { card in
+            let occurrence = counts[card, default: 0]
+            counts[card] = occurrence + 1
+            return Identified(id: Identified.ID(card: card, occurrence: occurrence), card: card)
+        }
+    }
+
+    /// Filters a list down to cards that produce visible UI so empty containers are never mounted (REV-3463 P2-4).
+    static func renderableCards(_ cards: [LioCatalogCard]) -> [LioCatalogCard] {
+        cards.filter(\.isRenderable)
+    }
+
+    /// Full-screen `LioShowCardSheet` content for a `save_phrase_hint` card when the traveler taps `Show / 出示`.
+    /// Kept separate from `faceContent` so the W1-0 `faceContent == nil` wire contract remains unchanged.
+    static func phraseShowCardContent(zh: String, gloss: String) -> LioShowCardContent {
+        LioShowCardContent(mainZH: zh, english: [gloss])
     }
 
     /// The server's rule for a source link (`cards._https`): https to a named host, no user or password, ASCII with no
@@ -292,6 +388,176 @@ enum LioLocalHelpDial {
     }
 }
 
+/// Request passed to the host when the traveler explicitly confirms saving a `save_phrase_hint` card to `My Cards`.
+struct LioSavePhraseRequest: Hashable, Sendable {
+    let zh: String
+    let gloss: String
+    let phraseKind: LioCatalogCard.PhraseKind
+}
+
+/// Equatable action wrapper invoked only after the traveler explicitly confirms saving a `save_phrase_hint` card
+/// to per-account on-device `My Cards` (never long-term memory).
+/// Returns `true` only when the write actually succeeded for the active account.
+/// Wrapping the closure avoids SwiftUI `@Entry` closure comparison warnings.
+struct LioSavePhraseAction: Equatable {
+    private let id: UUID
+    private let handler: @MainActor (LioSavePhraseRequest) -> Bool
+
+    init(id: UUID = UUID(), _ handler: @escaping @MainActor (LioSavePhraseRequest) -> Bool) {
+        self.id = id
+        self.handler = handler
+    }
+
+    @MainActor
+    func callAsFunction(_ request: LioSavePhraseRequest) -> Bool {
+        handler(request)
+    }
+
+    /// Returns `nil` when no host handler is installed so the Save button stays hidden.
+    /// When installed, gates every invocation on `isSessionValid()` and returns `false` without calling the host if stale.
+    static func guarded(
+        isSessionValid: @escaping @MainActor () -> Bool,
+        handler: LioSavePhraseAction?
+    ) -> LioSavePhraseAction? {
+        guard let handler else { return nil }
+        return LioSavePhraseAction { request in
+            guard isSessionValid() else { return false }
+            return handler(request)
+        }
+    }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id == rhs.id
+    }
+}
+
+/// Pure, macOS-testable per-phrase save state for `save_phrase_hint` cards.
+/// Never marks a phrase as saved unless the host action explicitly returns `true`;
+/// keeps retry enabled after a rejected or failed save and binds state to the exact phrase request.
+struct LioSavePhraseState: Equatable, Sendable {
+    private(set) var savedRequests: Set<LioSavePhraseRequest> = []
+    private(set) var failedRequests: Set<LioSavePhraseRequest> = []
+
+    init() {}
+
+    func isSaved(_ request: LioSavePhraseRequest) -> Bool {
+        savedRequests.contains(request)
+    }
+
+    func didFail(_ request: LioSavePhraseRequest) -> Bool {
+        !isSaved(request) && failedRequests.contains(request)
+    }
+
+    /// Invokes `action` only if `request` has not already been saved.
+    /// Marks saved strictly when `action` returns `true`; otherwise keeps retry enabled and records failure.
+    @MainActor
+    @discardableResult
+    mutating func confirmSave(
+        _ request: LioSavePhraseRequest,
+        using action: LioSavePhraseAction?
+    ) -> Bool {
+        guard !isSaved(request) else { return true }
+        guard let action, action(request) else {
+            failedRequests.insert(request)
+            return false
+        }
+        failedRequests.remove(request)
+        savedRequests.insert(request)
+        return true
+    }
+}
+
+/// Pure, macOS-testable presentation model for a `pick_choice` card.
+/// Resolves place names from `LioPlaceCatalog` without inventing missing names, prices, addresses, or verification flags.
+struct LioPickChoicePresentation: Equatable, Sendable {
+    struct PlaceDisplay: Equatable, Sendable {
+        let id: String
+        let title: String
+        let subtitle: String?
+        let isResolved: Bool
+    }
+
+    struct Badge: Equatable, Sendable {
+        let status: LioCatalogCard.VerifiedStatus
+        let label: String
+        let symbol: String
+        let isVerified: Bool
+        let needsReview: Bool
+    }
+
+    let primary: PlaceDisplay
+    let reasons: [String]
+    let tradeoff: String
+    let alternative: PlaceDisplay?
+    let altWhen: String?
+    let badge: Badge
+
+    init(
+        primaryID: String,
+        primaryReasonKeys: [String],
+        tradeoff: String,
+        altID: String?,
+        altWhen: String?,
+        verifiedStatus: LioCatalogCard.VerifiedStatus,
+        language: LioLanguage,
+        catalog: LioPlaceCatalog = .current
+    ) {
+        self.primary = Self.resolve(id: primaryID, language: language, catalog: catalog)
+        self.reasons = primaryReasonKeys.map { LioCatalogCardCopy.reasonLabel($0, language) }
+        self.tradeoff = tradeoff
+        self.alternative = altID.map { Self.resolve(id: $0, language: language, catalog: catalog) }
+        self.altWhen = altID == nil ? nil : altWhen
+        self.badge = Self.badge(for: verifiedStatus, language: language)
+    }
+
+    private static func resolve(id: String, language: LioLanguage, catalog: LioPlaceCatalog) -> PlaceDisplay {
+        if let place = catalog.entry(id: id)?.place {
+            return PlaceDisplay(
+                id: id,
+                title: place.name(language),
+                subtitle: place.secondaryName(language),
+                isResolved: true
+            )
+        }
+        return PlaceDisplay(
+            id: id,
+            title: language.text("Recommended place", "推荐地点"),
+            subtitle: language.text("Place details unavailable in this version", "当前版本暂无此地点详情"),
+            isResolved: false
+        )
+    }
+
+    /// Strict three-state verification badge: only `.verified` is ever marked verified.
+    static func badge(for status: LioCatalogCard.VerifiedStatus, language: LioLanguage) -> Badge {
+        switch status {
+        case .verified:
+            Badge(
+                status: .verified,
+                label: language.text("Verified", "已核对"),
+                symbol: "checkmark.seal.fill",
+                isVerified: true,
+                needsReview: false
+            )
+        case .stale:
+            Badge(
+                status: .stale,
+                label: language.text("Due for recheck", "需复核"),
+                symbol: "exclamationmark.triangle",
+                isVerified: false,
+                needsReview: true
+            )
+        case .unknown:
+            Badge(
+                status: .unknown,
+                label: language.text("Unverified", "未核对"),
+                symbol: "questionmark.circle",
+                isVerified: false,
+                needsReview: false
+            )
+        }
+    }
+}
+
 /// The words the catalogue cards add around the server's text.
 enum LioCatalogCardCopy {
     static func call(_ number: String, _ language: LioLanguage) -> String {
@@ -311,6 +577,56 @@ enum LioCatalogCardCopy {
     static func stepsTitle(_ language: LioLanguage) -> String { language.text("How to get there", "怎么去") }
     static func sourceKicker(_ language: LioLanguage) -> String { language.text("Official source", "官方来源") }
     static func localHelpTitle(_ language: LioLanguage) -> String { language.text("Local help", "当地求助") }
+    static func pickChoiceTitle(_ language: LioLanguage) -> String { language.text("Top pick", "首选推荐") }
+    static func pickTradeoffTitle(_ language: LioLanguage) -> String { language.text("Keep in mind", "短板提示") }
+    static func pickAltTitle(_ language: LioLanguage) -> String { language.text("Alternative", "备选") }
+    static func phraseTitle(_ kind: LioCatalogCard.PhraseKind, _ language: LioLanguage) -> String {
+        switch kind {
+        case .customPhrase: language.text("Useful phrase", "常用短句")
+        case .inquiry: language.text("Question to ask", "询问短句")
+        }
+    }
+    static func showAction(_ language: LioLanguage) -> String { language.text("Show", "出示") }
+    static func saveToMyCards(_ language: LioLanguage) -> String { language.text("Save to My Cards", "存到我的卡片") }
+    static func savedToMyCards(_ language: LioLanguage) -> String { language.text("Saved to My Cards", "已存到我的卡片") }
+    static func savePhraseFailedNotice(_ language: LioLanguage) -> String {
+        language.text(
+            "Not saved to My Cards. Please try again.",
+            "未能存到「我的卡片」，请重试。"
+        )
+    }
+    static func savePhraseConfirmTitle(_ language: LioLanguage) -> String { language.text("Save to My Cards?", "存到「我的卡片」？") }
+    static func savePhraseConfirmMessage(_ language: LioLanguage) -> String {
+        language.text(
+            "Saves this phrase on this device only. It will not be added to Lio’s memory.",
+            "仅保存在本机「我的卡片」，不会写入 Lio 的长期记忆。"
+        )
+    }
+    static func savePhraseConfirmAction(_ language: LioLanguage) -> String { language.text("Save", "确认保存") }
+    static func cancel(_ language: LioLanguage) -> String { language.text("Cancel", "取消") }
+
+    /// Formats a `pick_choice` reason key without inventing claims.
+    /// Known structured keys get concise bilingual labels; other snake_case keys are humanized in English only.
+    static func reasonLabel(_ key: String, _ language: LioLanguage) -> String {
+        switch key {
+        case "english_front_desk":
+            return language.text("English front desk", "英语前台")
+        case "english_menu":
+            return language.text("English menu", "英文菜单")
+        case "step_free_entry":
+            return language.text("Step-free entry", "无障碍入口")
+        case "near_metro":
+            return language.text("Near metro", "近地铁")
+        default:
+            guard language == .english,
+                  !key.contains(" "),
+                  key.unicodeScalars.allSatisfy({ $0.isASCII && ($0.value == 0x5F || (0x61...0x7A).contains($0.value) || (0x30...0x39).contains($0.value)) })
+            else { return key }
+            let spaced = key.split(separator: "_").joined(separator: " ")
+            guard let first = spaced.first else { return key }
+            return String(first).uppercased() + spaced.dropFirst()
+        }
+    }
 
     /// How long a check of an official source stays fresh: the entry rules' own review period (`review_every_days`,
     /// `arrival_rules.v1.json`). A card kept in the history is read again long after the answer was written, so the
@@ -361,17 +677,32 @@ enum LioCatalogCardCopy {
 #if os(iOS)
 import SwiftUI
 
+extension EnvironmentValues {
+    /// Host action invoked only after the traveler explicitly confirms saving a `save_phrase_hint` card
+    /// to per-account on-device `My Cards` (never long-term memory).
+    /// Must return `true` only when the write actually succeeded for the active account.
+    @Entry var lioSavePhraseToMyCards: LioSavePhraseAction? = nil
+}
+
 /// The catalogue cards under an answer (#2836): one native view per kind, in the order they came. Identifiers are
 /// `lio.catalog-card.<kind>`.
 struct LioCatalogCards: View {
     let cards: [LioCatalogCard]
     let language: LioLanguage
+    var placeCatalog: LioPlaceCatalog = .current
+    var onSavePhrase: LioSavePhraseAction? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            ForEach(Array(cards.enumerated()), id: \.offset) { _, card in
-                if card.kind != .pickChoice && card.kind != .savePhraseHint {
-                    LioCatalogCardView(card: card, language: language)
+        let visible = LioCatalogCard.identify(LioCatalogCard.renderableCards(cards))
+        if !visible.isEmpty {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                ForEach(visible) { item in
+                    LioCatalogCardView(
+                        card: item.card,
+                        language: language,
+                        placeCatalog: placeCatalog,
+                        onSavePhrase: onSavePhrase
+                    )
                 }
             }
         }
@@ -385,38 +716,67 @@ struct LioCatalogCardView: View {
     var now: Date = .now
     @State private var showsFull = false
     @State private var showsAllergy = false
+    @State private var confirmsSavePhrase = false
+    @State private var savePhraseState = LioSavePhraseState()
 
     var body: some View {
-        switch card {
-        case .pickChoice, .savePhraseHint:
-            EmptyView()
-        default:
-            content
-                .padding(LioTheme.Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
-                .fullScreenCover(isPresented: $showsFull) {
-                    if let face = card.faceContent {
-                        LioShowCardSheet(language: language, content: face, title: faceTitle,
-                                         identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
-                    }
+        content
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
+            .fullScreenCover(isPresented: $showsFull) {
+                if let sheetContent = showSheetContent {
+                    LioShowCardSheet(language: language, content: sheetContent, title: faceTitle,
+                                     identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
                 }
-                .sheet(isPresented: $showsAllergy) {
-                    if case let .allergyOffer(items) = card {
-                        NavigationStack { LioAllergyOfferSheet(language: language, offered: items) }
-                    }
+            }
+            .sheet(isPresented: $showsAllergy) {
+                if case let .allergyOffer(items) = card {
+                    NavigationStack { LioAllergyOfferSheet(language: language, offered: items) }
                 }
+            }
+            .confirmationDialog(
+                LioCatalogCardCopy.savePhraseConfirmTitle(language),
+                isPresented: $confirmsSavePhrase,
+                titleVisibility: .visible
+            ) {
+                if case let .savePhraseHint(zh, gloss, phraseKind) = card, let onSavePhrase {
+                    Button(LioCatalogCardCopy.savePhraseConfirmAction(language)) {
+                        let request = LioSavePhraseRequest(zh: zh, gloss: gloss, phraseKind: phraseKind)
+                        savePhraseState.confirmSave(request, using: onSavePhrase)
+                    }
+                    .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.confirm-save")
+                }
+                Button(LioCatalogCardCopy.cancel(language), role: .cancel) {}
+            } message: {
+                Text(LioCatalogCardCopy.savePhraseConfirmMessage(language))
+            }
+    }
+
+    private var showSheetContent: LioShowCardContent? {
+        if case let .savePhraseHint(zh, gloss, _) = card {
+            return LioCatalogCard.phraseShowCardContent(zh: zh, gloss: gloss)
         }
+        return card.faceContent
     }
 
     private var faceTitle: String {
-        card.kind == .driver ? LioCatalogCardCopy.driverTitle(language) : LioCatalogCardCopy.askTitle(language)
+        switch card {
+        case .driver:
+            LioCatalogCardCopy.driverTitle(language)
+        case let .savePhraseHint(_, _, phraseKind):
+            LioCatalogCardCopy.phraseTitle(phraseKind, language)
+        default:
+            LioCatalogCardCopy.askTitle(language)
+        }
     }
 
     /// Whether a local help card offers its numbers as call buttons; tests draw both ways.
     var dials = LioLocalHelpDial.enabledInBuild
+    var placeCatalog: LioPlaceCatalog = .current
+    var onSavePhrase: LioSavePhraseAction? = nil
 
     @ViewBuilder private var content: some View {
         switch card {
@@ -529,8 +889,143 @@ struct LioCatalogCardView: View {
                 .tint(LioTheme.vermilion)
                 .accessibilityIdentifier("lio.catalog-card.allergy_offer.open")
             }
-        case .pickChoice, .savePhraseHint:
-            EmptyView()
+        case let .pickChoice(primaryID, primaryReasonKeys, tradeoff, altID, altWhen, verifiedStatus):
+            let model = LioPickChoicePresentation(
+                primaryID: primaryID,
+                primaryReasonKeys: primaryReasonKeys,
+                tradeoff: tradeoff,
+                altID: altID,
+                altWhen: altWhen,
+                verifiedStatus: verifiedStatus,
+                language: language,
+                catalog: placeCatalog
+            )
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+                    kicker(LioCatalogCardCopy.pickChoiceTitle(language), symbol: "star.circle")
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    verificationBadge(model.badge)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: model.primary.title)
+                        .font(LioTheme.display(.title3).weight(.bold))
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("lio.catalog-card.pick_choice.primary")
+                    if let subtitle = model.primary.subtitle {
+                        Text(verbatim: subtitle)
+                            .font(.subheadline)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    ForEach(Array(model.reasons.enumerated()), id: \.offset) { _, reason in
+                        HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                            Image(systemName: "circle.fill")
+                                .font(.system(size: 5))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .accessibilityHidden(true)
+                            Text(verbatim: reason)
+                                .font(.subheadline)
+                                .foregroundStyle(LioTheme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .accessibilityIdentifier("lio.catalog-card.pick_choice.reasons")
+                HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                    Text(LioCatalogCardCopy.pickTradeoffTitle(language))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                    Text(verbatim: model.tradeoff)
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("lio.catalog-card.pick_choice.tradeoff")
+                if let alt = model.alternative {
+                    Divider()
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(LioCatalogCardCopy.pickAltTitle(language))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(verbatim: alt.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let subtitle = alt.subtitle {
+                            Text(verbatim: subtitle)
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let altWhen = model.altWhen {
+                            Text(verbatim: altWhen)
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("lio.catalog-card.pick_choice.alt")
+                }
+            }
+        case let .savePhraseHint(zh, gloss, phraseKind):
+            let request = LioSavePhraseRequest(zh: zh, gloss: gloss, phraseKind: phraseKind)
+            let isSaved = savePhraseState.isSaved(request)
+            let didFail = savePhraseState.didFail(request)
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                kicker(LioCatalogCardCopy.phraseTitle(phraseKind, language),
+                       symbol: phraseKind == .inquiry ? "questionmark.bubble" : "text.bubble")
+                Text(verbatim: zh)
+                    .lioTypeface(.showCardAddr, text: zh)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, Locale(identifier: "zh-Hans"))
+                    .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.zh")
+                Text(verbatim: gloss)
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.gloss")
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Button { showsFull = true } label: {
+                        Label(LioCatalogCardCopy.showAction(language), systemImage: "arrow.up.left.and.arrow.down.right")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(LioTheme.vermilion)
+                    .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.show")
+
+                    if onSavePhrase != nil {
+                        Button { confirmsSavePhrase = true } label: {
+                            Label(
+                                isSaved
+                                    ? LioCatalogCardCopy.savedToMyCards(language)
+                                    : LioCatalogCardCopy.saveToMyCards(language),
+                                systemImage: isSaved ? "checkmark" : "square.and.arrow.down"
+                            )
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(isSaved ? LioTheme.jade : LioTheme.ink)
+                        .disabled(isSaved)
+                        .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.save")
+                    }
+                }
+                if didFail && onSavePhrase != nil {
+                    Text(LioCatalogCardCopy.savePhraseFailedNotice(language))
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(LioTheme.vermilion)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.save-failed")
+                }
+            }
         case let .steps(steps, destination):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.stepsTitle(language), symbol: "figure.walk")
@@ -550,6 +1045,21 @@ struct LioCatalogCardView: View {
                 }
             }
         }
+    }
+
+    private func verificationBadge(_ badge: LioPickChoicePresentation.Badge) -> some View {
+        let tint: Color = switch badge.status {
+        case .verified: LioTheme.jade
+        case .stale: LioTheme.gold
+        case .unknown: LioTheme.inkSecondary
+        }
+        return Label(badge.label, systemImage: badge.symbol)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(tint)
+            .padding(.horizontal, LioTheme.Spacing.xs)
+            .padding(.vertical, 4)
+            .background(LioTheme.surfaceSunken, in: Capsule())
+            .accessibilityIdentifier("lio.catalog-card.pick_choice.status.\(badge.status.rawValue)")
     }
 
     private func kicker(_ text: String, symbol: String) -> some View {

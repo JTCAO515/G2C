@@ -139,6 +139,8 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
     @State private var draft = ""
+    @State private var contextChipStore = LioComposerContextChipStore()
+    @Environment(\.lioSavePhraseToMyCards) private var hostSavePhrase
     @State private var focusesAskedDraft = false
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
@@ -507,6 +509,7 @@ public struct LioHome<MenuContent: View>: View {
         .environment(meProfile)
         .environment(\.lioMeSession, session)
         .environment(\.lioAskLioDraft, askDraftHandler)
+        .environment(\.lioAttachComposerChip, attachComposerChipHandler)
         // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
         // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
         // the journey included).
@@ -1461,65 +1464,145 @@ public struct LioHome<MenuContent: View>: View {
         .padding(.bottom, 8)
     }
 
+    private var currentComposerAccountID: String? {
+        guard session?.available != false, toolsSessionIsCurrent() else { return nil }
+        if let messageDirectory {
+            return LioStageBannerDismissals.scope(for: messageDirectory)
+        }
+        if let tripHomeStore {
+            return tripHomeStore.id.uuidString
+        }
+        return session?.revision.uuidString
+    }
+
+    private var attachComposerChipHandler: LioAttachContextChipAction {
+        LioAttachContextChipAction { chip in
+            guard contextChipStore.attach(chip, currentAccountID: currentComposerAccountID) else { return }
+            focusesAskedDraft = true
+            tab = .chat
+        }
+    }
+
+    private var savePhraseHandler: LioSavePhraseAction? {
+        LioSavePhraseAction.guarded(
+            isSessionValid: { session?.available != false && toolsSessionIsCurrent() },
+            handler: hostSavePhrase
+        )
+    }
+
+    private struct ComposerTripSyncKey: Equatable {
+        let accountID: String?
+        let storeID: UUID?
+        let tab: LioTab
+        let active: Bool
+        let planIDs: [String]
+    }
+
+    private func syncComposerTripState() {
+        contextChipStore.syncAccount(to: currentComposerAccountID)
+        guard let tripHomeStore else {
+            contextChipStore.syncTripState(hasActiveTrip: !savedPlans.plans.isEmpty, endedPlanIDs: [])
+            return
+        }
+        guard tripHomeStore.current, let snapshot = try? tripHomeStore.load() else { return }
+        let ended = Set(snapshot.endedPlanIDs ?? [])
+        let activePlans = savedPlans.plans.filter { !ended.contains($0.tripID) }
+        contextChipStore.syncTripState(hasActiveTrip: snapshot.profile != nil || !activePlans.isEmpty, endedPlanIDs: ended)
+    }
+
     /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
     private var composer: some View {
         let owner = conversation
+        let activeAccountID = currentComposerAccountID
+        let visibleChip = contextChipStore.visibleChip(forAccountID: activeAccountID)
         let placeholder = language.text("Ask Lio…", "问 Lio…")
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let canSend = !selectedBlank && !empty && conversation.pending == nil && !settingsOpen && consent.allowsAIProcessing
         let arrowColor: Color = colorScheme == .dark ? .black : .white
         let showsJump = !followsAnswer && !conversation.turns.isEmpty
-        return HStack(alignment: .bottom, spacing: 0) {
-            TextField(placeholder, text: Binding(get: { draft }, set: {
-                if conversation === owner { setDraft($0) }
-            }),
-                      prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
-                .font(.body)
-                .foregroundStyle(LioTheme.ink)
-                .tint(LioGlassPalette.selected)
-                // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
-                .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
-                .padding(.vertical, 8)
-                .frame(minHeight: 44)
-                .padding(.leading, 16)
-                .padding(.trailing, 4)
-                .contentShape(Rectangle())
-                .focused($typing)
-                .task(id: focusesAskedDraft) {
-                    guard focusesAskedDraft, tab == .chat, scenePhase == .active else { return }
-                    await Task.yield()
-                    guard !Task.isCancelled, tab == .chat, scenePhase == .active else { return }
-                    typing = true
-                    focusesAskedDraft = false
+        let tripSyncKey = ComposerTripSyncKey(
+            accountID: activeAccountID,
+            storeID: tripHomeStore?.id,
+            tab: tab,
+            active: scenePhase == .active,
+            planIDs: savedPlans.plans.map(\.tripID)
+        )
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if let visibleChip {
+                LioComposerContextChipBar(chip: visibleChip, language: language) {
+                    contextChipStore.remove()
                 }
-                .accessibilityIdentifier("lio.composer")
-            if empty {
-                keyboardButton
-            } else {
-                Button {
-                    if let continuity = chatLibrary?.continuity {
-                        continuity.withPositionChange {
-                            if sendQuestion(draft) { setDraft("") }
-                        }
-                    } else if sendQuestion(draft) { setDraft("") }
-                } label: {
-                    composerRing(filled: canSend) {
-                        Image(systemName: "arrow.up")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(canSend ? arrowColor : LioGlassPalette.muted)
-                    }
-                }
-                .disabled(!canSend)
-                .buttonStyle(ComposerSendStyle())
-                .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
-                .accessibilityLabel(language.text("Send", "发送"))
-                .accessibilityIdentifier("lio.send")
+                .transition(.opacity)
             }
+            HStack(alignment: .bottom, spacing: 0) {
+                TextField(placeholder, text: Binding(get: { draft }, set: {
+                    if conversation === owner { setDraft($0) }
+                }),
+                          prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
+                    .font(.body)
+                    .foregroundStyle(LioTheme.ink)
+                    .tint(LioGlassPalette.selected)
+                    // Scroll longer drafts inside the field when the keyboard leaves little vertical space.
+                    .lineLimit(1...(typing && (dynamicTypeSize.isAccessibilitySize || verticalSize == .compact) ? 2 : 5))
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 44)
+                    .padding(.leading, 16)
+                    .padding(.trailing, 4)
+                    .contentShape(Rectangle())
+                    .focused($typing)
+                    .task(id: focusesAskedDraft) {
+                        guard focusesAskedDraft, tab == .chat, scenePhase == .active else { return }
+                        await Task.yield()
+                        guard !Task.isCancelled, tab == .chat, scenePhase == .active else { return }
+                        typing = true
+                        focusesAskedDraft = false
+                    }
+                    .accessibilityIdentifier("lio.composer")
+                if empty {
+                    keyboardButton
+                } else {
+                    Button {
+                        let outgoing = contextChipStore.composedMessage(
+                            draft: draft,
+                            language: language,
+                            currentAccountID: currentComposerAccountID
+                        )
+                        if let continuity = chatLibrary?.continuity {
+                            continuity.withPositionChange {
+                                if sendQuestion(outgoing) {
+                                    setDraft("")
+                                    contextChipStore.remove()
+                                }
+                            }
+                        } else if sendQuestion(outgoing) {
+                            setDraft("")
+                            contextChipStore.remove()
+                        }
+                    } label: {
+                        composerRing(filled: canSend) {
+                            Image(systemName: "arrow.up")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(canSend ? arrowColor : LioGlassPalette.muted)
+                        }
+                    }
+                    .disabled(!canSend)
+                    .buttonStyle(ComposerSendStyle())
+                    .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
+                    .accessibilityLabel(language.text("Send", "发送"))
+                    .accessibilityIdentifier("lio.send")
+                }
+            }
+            .padding(.horizontal, LioGlassMetrics.ringInset - 22)
+            .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
+            .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
+                                style: .clear)
         }
-        .padding(.horizontal, LioGlassMetrics.ringInset - 22)
-        .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
-        .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
-                            style: .clear)
+        .onChange(of: activeAccountID, initial: true) { _, next in
+            contextChipStore.syncAccount(to: next)
+        }
+        .task(id: tripSyncKey) {
+            syncComposerTripState()
+        }
         .overlay(alignment: .top) {
             if showsJump {
                 Button { jumpRequest += 1 } label: { controlIcon("arrow.down") }
@@ -1754,8 +1837,8 @@ public struct LioHome<MenuContent: View>: View {
                                    open: { openCard($0) })
                 }
                 // #2836: the new chain's catalogue cards.
-                if answerRichOn, turn.status == .finished, !turn.showCards.isEmpty {
-                    LioCatalogCards(cards: turn.showCards, language: language)
+                if answerRichOn, turn.status == .finished, !LioCatalogCard.renderableCards(turn.showCards).isEmpty {
+                    LioCatalogCards(cards: turn.showCards, language: language, onSavePhrase: savePhraseHandler)
                 }
                 if turn.status == .finished, let note = turn.memoryNote {
                     LioMemoryNoteLine(note: note, language: language,
