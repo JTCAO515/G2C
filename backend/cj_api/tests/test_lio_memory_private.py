@@ -131,6 +131,8 @@ ADVERSARIAL_CAUGHT = (
     ('晚上想去清吧坐坐', 'alcohol'), ('I am in recovery', 'alcohol'), ('I avoid alcohol', 'alcohol'),
     ('I am a big wine lover', 'alcohol'), ("let's grab a beer", 'alcohol'), ('I enjoy a glass of wine', 'alcohol'),
     ('I stopped drinking last year', 'alcohol'),
+    ('我每天都要吃藥', 'health'), ('我懷孕了', 'health'), ('我有癲癇', 'health'), ('醫生說不能走太多路', 'health'),
+    ('我腿受傷了', 'health'), ('坐輪椅不能上臺階', 'health'), ('我需要胰島素', 'health'),
 )
 ADVERSARIAL_ORDINARY = (
     '怕高铁晚点', '我怕高铁票买不到', '怕高温', '怕高峰期堵车', '怕高速堵车', '我不敢坐高铁', '不敢上高速',
@@ -153,6 +155,7 @@ ADVERSARIAL_ORDINARY = (
     'Buddhist caves at Longmen', 'Buddhist statues', 'the Buddhist grottoes', 'Shanghai Jewish Ghetto',
     'Jewish history in Shanghai', 'is the temple accessible by subway', 'hours of operation', 'is it open on fridays',
     '好的拜拜', '下礼拜去北京', '礼拜五下午开门吗', 'traffic is a chronic problem', '米酒汤圆好吃吗',
+    '有無糖可樂嗎', '這條路容易受傷嗎',
 )
 # Deliberate (the cost the plan accepts: a card that may be one too many): asking about a child ticket or a hotel bar
 # says something about the party, so it counts.
