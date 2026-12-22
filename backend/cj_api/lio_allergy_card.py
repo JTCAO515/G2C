@@ -54,7 +54,7 @@ def _i18n_card_blockers():
 
 def _has_i18n_allergy_blocker(text):
     _, folded = normalize_safety_forms(text)
-    if folded.isascii() and not any(w in folded for w in ('allergie', 'allergique', 'coeliaque', 'celiaque', 'anaphylaxie', 'oedeme', 'urticaire', 'alerg', 'anafil', 'arachid', 'cacahu', 'noix', 'crustac', 'crevett', 'poisson', 'oeuf', 'lait', 'soja', 'mani', 'marisc', 'pescad', 'huevo', 'leche', 'trigo')):
+    if folded.isascii() and not any(w in folded for w in ('allergie', 'allergique', 'coeliaque', 'celiaque', 'anaphylaxie', 'oedeme', 'urticaire', 'alerg', 'anafil', 'arachid', 'cacahu', 'noix', 'crustac', 'crevett', 'poisson', 'oeuf', 'lait', 'soja', 'mani', 'marisc', 'pescad', 'huevo', 'leche', 'trigo', 'sesamo', 'camaron', 'beurre', 'queso', 'celiac', 'epi-pen')):
         return False
     return any(pat.search(folded) for pat in _i18n_card_blockers())
 

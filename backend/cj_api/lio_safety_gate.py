@@ -1387,7 +1387,7 @@ def _kinds(norm, plain, low, *, acute):
         if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):
             keys.discard('medical')
     # 5-locale externalized lexicon (fr/ja/ru/es/ko) on Latin-accent-folded text (preserving й/dakuten/Hangul, ё->е).
-    if len(keys) < len(LEAD_KEYS):
+    if not LEAD_KEYS.issubset(keys):
         folded = fold_latin_accents(plain)
         keys.update(_lexicon_match_kinds(folded, keys))
     return keys, added

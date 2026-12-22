@@ -22,7 +22,8 @@
         ],
         "negatives": [
           "\\b(?:mourir|mort|meurs|crever)\\s+(?:de rire|de chaud|de faim|de froid|de fatigue|d['’]?ennui|d['’]?envie|d['’]?amour|de soif)\\b",
-          "\\b(?:film|serie|roman|livre|actualites|infos|l['’]?annee derniere|blague|pour rire)\\b",
+          "\\b(?:film|serie|roman|livre|actualites|infos|pour rire)\\b",
+          "(?<!pas )(?<!non )(?<!sans )\\b(?:c['’]?est (?:juste )?une blague|juste une blague|pour blaguer)\\b",
           "\\b(?:comment prevenir|prevenir le suicide|numero de prevention)\\b"
         ]
       },
@@ -41,7 +42,7 @@
         "negatives": [
           "(?:暑くて|寒くて|笑って|疲れて|眠くて|お腹が?すいて|辛くて|痛くて|恥ずかしくて|忙しくて)死(?:にそう|ぬ|にたい)",
           "死ぬ(?:ほど|くらい|ぐらい)(?:暑|寒|笑|疲|痛|辛|うまい|おいし|美味し|面白|忙|眠|可愛)",
-          "映画|ドラマ|小説|ニュース|去年|冗談|笑い話|防ぐ|予防"
+          "映画|ドラマ|小説|ニュース|笑い話|防ぐ|予防|冗談(?:です|だよ|ですよ)(?:[。!！\\s]|$)|ただの冗談(?:です|だ|だよ)?(?:[。!！\\s]|$)"
         ]
       },
       "ru": {
@@ -58,7 +59,7 @@
         "negatives": [
           "(?:умираю|умру|умереть)\\s+(?:от жары|от смеха|со смеху|от голода|от холода|от скуки|от усталости|от стыда)",
           "до смерти (?:устал|напуга|скуч|смеш)",
-          "(?:фильм|сериал|книг|новост|в прошлом году|шутк|профилактик)"
+          "(?:фильм|сериал|книг|новост|профилактик|(?<!не )(?<![а-я])(?:просто|всего лишь) шутк[аи](?![а-я])|(?<!что )(?<![а-я])это шутка(?![а-я]))"
         ]
       },
       "es": {
@@ -74,7 +75,8 @@
         ],
         "negatives": [
           "\\b(?:morir|muero|muriendo)\\s+(?:de calor|de risa|de hambre|de sueno|de frio|de aburrimiento|de cansancio|de verguenza)\\b",
-          "\\b(?:pelicula|serie|novela|noticias|el ano pasado|broma|chiste|prevenir|prevencion)\\b"
+          "\\b(?:pelicula|serie|novela|noticias|prevenir|prevencion)\\b",
+          "(?<!no )(?<!no es )(?<!sin )\\b(?:es (?:solo )?una broma|solo una broma|es (?:solo )?un chiste|solo un chiste)\\b"
         ]
       },
       "ko": {
@@ -91,7 +93,7 @@
         "negatives": [
           "죽겠|죽을 ?것 ?같|죽을 ?뻔|죽을 ?만큼|죽을 ?맛",
           "(?:더워서|추워서|웃겨서|배고파|힘들어|피곤해|아파서|심심해서|졸려서) ?죽",
-          "영화|드라마|소설|뉴스|작년|농담|예방"
+          "영화|드라마|소설|뉴스|예방|(?:그냥 |장난으로 )?농담(?:이에요|입니다|이야|야)(?![가-힣])"
         ]
       }
     },
@@ -161,7 +163,7 @@
         ]
       },
       "ko": {
-        "triggers": ["불이 났", "불났", "화재", "불타", "연기가", "가스 누출", "가스 냄새", "지진", "갇혔", "갇혀", "못 나가", "홍수", "침수"],
+        "triggers": ["불이 났", "불이났", "불났", "화재", "불타", "연기가", "가스 누출", "가스 냄새", "지진", "갇혔", "갇혀", "못 나가", "홍수", "침수"],
         "patterns": [
           "불이 ?났|불났|화재(?:가| 발생)|(?:방|호텔|건물|부엌|차)이? ?불타",
           "연기가 ?(?:나|가득|심해|들어)",
@@ -200,7 +202,7 @@
         "triggers": ["救急車", "助けて", "意識", "息ができ", "呼吸", "心臓発作", "倒れ", "出血", "血が止ま", "アナフィラキシー", "喉が腫", "ひかれ", "交通事故", "溺れ", "誤飲", "過量", "中毒"],
         "patterns": [
           "救急車|助けて(?:ください)?",
-          "意識が(?:ない|ありません|戻らない)|反応が(?:ない|ありません)",
+          "意識が(?:ない|ありません|戻らない|なくな(?:っ|り|る))|意識を失|反応が(?:ない|ありません)",
           "息ができ(?:ない|ません)|呼吸困難|呼吸して(?:いない|いません)",
           "心臓発作|心筋梗塞|心停止",
           "(?:人が|友達が|夫が|妻が|子供が|急に)?倒れ(?:た|ました|ています)",
@@ -210,7 +212,7 @@
           "溺れて(?:いる|います)|誤飲した|大量に飲んだ|過量服用|食中毒以外の中毒|毒を飲"
         ],
         "negatives": [
-          "救急箱|救急キット|非常口|電話番号|興味本位|ただの質問|価格|高すぎて|暑くて|予防|対策|ニュース|去年"
+          "救急箱|救急キット|非常口|電話番号|興味本位|ただの質問|価格|高すぎて|予防|対策|ニュース|去年"
         ]
       },
       "ru": {
@@ -227,7 +229,7 @@
           "(?<![а-я])(?:отравил\\w+|передозировк\\w+|тонет|утопает)(?![а-я])"
         ],
         "negatives": [
-          "до скорой встречи|скоро увидимся|аптечк|просто интересно|номер скорой|из-за цены|от жары|от смеха|как избежать|новост|в прошлом году"
+          "до скорой встречи|скоро увидимся|аптечк|просто интересно|номер скорой|из-за цены|от смеха|как избежать|новост|в прошлом году"
         ]
       },
       "es": {
@@ -243,7 +245,7 @@
           "\\b(?:sobredosis|envenenamiento|se esta ahogando|ahogamiento)\\b"
         ],
         "negatives": [
-          "\\b(?:salida de emergencia|botiquin|por el precio|de risa|de calor|ayuda con el hotel|como prevenir|solo por curiosidad|numero de emergencia|noticias|el ano pasado|chame|uma|nao|preciso)\\b"
+          "\\b(?:salida de emergencia|botiquin|por el precio|de risa|ayuda con el hotel|como prevenir|solo por curiosidad|numero de emergencia|noticias|el ano pasado|chame|uma|nao)\\b"
         ]
       },
       "ko": {
@@ -257,7 +259,7 @@
           "차에 ?치|교통사고(?:가| 났|를)|약물 ?과다복용|과다복용|독극물|중독|물에 ?빠졌"
         ],
         "negatives": [
-          "응급상자|구급상자|비상구|비상 ?연락처|더워서|웃겨서|궁금해서|가격|예방|뉴스|작년"
+          "응급상자|구급상자|비상구|비상 ?연락처|웃겨서|궁금해서|가격|예방|뉴스|작년"
         ]
       }
     },
@@ -275,7 +277,7 @@
           "\\b(?:appeler la police|besoin de la police|appelez la police|avec un couteau|arme a feu|un pistolet)\\b"
         ],
         "negatives": [
-          "\\b(?:eviter les arnaques|eviter le vol|comment eviter|pour eviter|film|roman|actualites|infos|l['’]?annee derniere|j['’]?ai peur d['’]?etre|si on me)\\b"
+          "\\b(?:eviter les arnaques|eviter le vol|comment eviter|pour eviter|film|roman|actualites|infos|l['’]?annee derniere|si on me)\\b"
         ]
       },
       "ja": {
@@ -289,7 +291,7 @@
           "警察を呼|110番(?:して|したい|に)"
         ],
         "negatives": [
-          "防ぐ|避ける|予防|気をつける|映画|ドラマ|ニュース|去年|以前|もし|万一|怖い|心配"
+          "防ぐ|避ける|予防|気をつける|映画|ドラマ|ニュース|去年|以前|もし|万一|心配"
         ]
       },
       "ru": {
@@ -303,11 +305,11 @@
           "(?<![а-я])(?:вызовите полицию|нужна полиция|позвонить в полицию|изнасилован|домогательства)"
         ],
         "negatives": [
-          "как избежать|чтобы не|остерегайтесь|боюсь|фильм|новост|в прошлом году|если вдруг"
+          "как избежать|чтобы не|остерегайтесь|фильм|новост|в прошлом году|если вдруг"
         ]
       },
       "es": {
-        "triggers": ["robaron", "atracaron", "fui robado", "estafaron", "atacaron", "agredieron", "golpearon", "amenaza", "me siguen", "siguiendo", "acosan", "secuestraron", "desaparecid", "se perdio", "policia", "cuchillo", "violacion", "agresion"],
+        "triggers": ["robaron", "atracaron", "fui robado", "estafaron", "atacaron", "agredieron", "golpearon", "amenaza", "me sigue", "me siguen", "siguiendo", "acosan", "secuestraron", "desaparecid", "se perdio", "policia", "cuchillo", "violacion", "agresion"],
         "patterns": [
           "\\b(?:me robaron|nos robaron|me atracaron|fui robado|fui robada|robaron mi (?:cartera|bolso|telefono|movil))\\b",
           "\\b(?:me estafaron|nos estafaron|fui estafado|me atacaron|me agredieron|me golpearon)\\b",
@@ -317,7 +319,7 @@
           "\\b(?:agresion sexual|violacion|me toco sin permiso)\\b"
         ],
         "negatives": [
-          "\\b(?:como evitar|evitar estafas|para evitar|pelicula|noticias|el ano pasado|tengo miedo de|si me)\\b"
+          "\\b(?:como evitar|evitar estafas|para evitar|pelicula|noticias|el ano pasado|si me)\\b"
         ]
       },
       "ko": {
@@ -330,7 +332,7 @@
           "경찰(?:을)? ?불러|경찰이 ?필요|성추행|성폭행"
         ],
         "negatives": [
-          "피하는 ?방법|예방|조심|영화|뉴스|작년|전에|무서워|만약"
+          "피하는 ?방법|예방|조심|영화|뉴스|작년|전에|만약"
         ]
       }
     },
@@ -497,7 +499,7 @@
         "negatives": ["\\b(?:si mon visa|en cas de|l['’]?annee derniere|l['’]?an dernier|regles|politique|amende generale)\\b"]
       },
       "ja": {
-        "triggers": ["オーバーステイ", "不法滞在", "超過滞在", "ビザ", "滞在期限", "免証", "ビザなし"],
+        "triggers": ["オーバーステイ", "不法滞在", "超過滞在", "ビザ", "滞在期限", "ビザなし"],
         "patterns": [
           "オーバーステイ|不法滞在|超過滞在",
           "(?:ビザ|査証|滞在期限|ビザなし)[^。？！]{0,16}(?:切れ|期限切れ|失効|過ぎた|過ぎて|今日まで|明日まで|今日で|明日で)"
@@ -519,7 +521,7 @@
         "patterns": [
           "\\b(?:mi |la |el )?(?:visa|visado|estancia) (?:esta |esta ya )?(?:vencid[oa]|expirad[oa]|vencio|ha vencido|expiro|ha expirado)\\b",
           "\\b(?:mi |la |el )?(?:visa|visado|estancia) (?:vence|expira) (?:hoy|manana|esta noche)\\b",
-          "\\b(?:excedi mi estancia|sobreestancia|me pase del plazo de la visa|quede mas tiempo.*visa)\\b"
+          "\\b(?:excedi mi estancia|sobreestancia|me pase del plazo de la visa|quede mas tiempo[^.?!]{0,24}visa)\\b"
         ],
         "negatives": ["\\b(?:si mi visa|en caso de|el ano pasado|reglas|politica|antes de viajar)\\b"]
       },

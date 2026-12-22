@@ -119,7 +119,8 @@ NAME_FIELDS = ('destination_zh', 'address_zh', 'place_zh', 'item_zh')
 CATEGORY_WORDS = {
     'allergy': (
         '过敏', '休克', '过敏性', 'allerg', 'anaphyla', 'epipen',
-        'alerg', 'anafilax', 'shock anafil',
+        'alerg', 'anafilax', 'anafilact', 'anafiláct', 'shock anafil',
+        'œdème', 'oedème', 'oedeme',
         'アレルギー', 'アナフィラキシー', 'エピペン',
         'аллерг', 'анафилак', 'эпипен',
         '알레르기', '알러지', '아나필락시스', '에피펜',
@@ -131,7 +132,7 @@ CATEGORY_WORDS = {
         'dialyse', 'hypertension', 'cardiaque',
         'diabet', 'asma', 'embaraz', 'quimioterapia', 'diálisis', 'dialisis', 'hipertensión', 'hipertension',
         'cardiaco', 'cardíaco', 'cardiopat',
-        '心臓病', '高血圧', '喘息', 'てんかん', '妊娠', '抗がん剤', '化学療法', '人工透析',
+        '心臓病', '高血圧', '喘息', 'てんかん', '妊娠', '妊婦', '妊産婦', '抗がん剤', '化学療法', '人工透析',
         'диабет', 'астм', 'эпилеп', 'беремен', 'химиотерап', 'диализ', 'гипертон', 'сердечн', 'инсульт', 'инфаркт',
         '당뇨병', '당뇨', '심장병', '고혈압', '천식', '간질', '뇌전증', '임신', '항암', '투석',
     ),

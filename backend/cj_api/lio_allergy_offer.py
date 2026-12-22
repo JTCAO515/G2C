@@ -182,10 +182,13 @@ def _i18n_read_sentence(raw_sentence):
             if not (has_trigger or has_reaction or has_affirm or has_retract):
                 continue
             names = _i18n_named(clause, locale)
-            if has_retract:
-                strong |= names if names else set(KEYS)
-                continue
             if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
+                continue
+            if has_retract:
+                if names:
+                    strong |= names
+                elif _I18N_ALL_CLEAR_CLAUSE.fullmatch(clause.rstrip('.!！。?？;；').strip()):
+                    strong |= set(KEYS)
                 continue
             if has_trigger or has_affirm or (has_reaction and names):
                 mentioned = True
@@ -367,15 +370,19 @@ def active_allergy(request, state):
                 i18n_active.clear()
                 active.clear()
                 continue
-            added, strong, mentioned = _i18n_read_sentence(text)
-            if mentioned:
-                i18n_active.update(added if added else {'__other__'})
-                i18n_active -= strong
-            elif strong:
-                if strong == set(KEYS):
-                    i18n_active.clear()
-                elif strong <= i18n_active:
+            for orig_sent in _SENTENCES.findall(text):
+                orig_sent = orig_sent.strip()
+                if not orig_sent:
+                    continue
+                added, strong, mentioned = _i18n_read_sentence(orig_sent)
+                if mentioned:
+                    i18n_active.update(added if added else {'__other__'})
                     i18n_active -= strong
+                elif strong:
+                    if strong == set(KEYS):
+                        i18n_active.clear()
+                    elif strong <= i18n_active:
+                        i18n_active -= strong
             continue
         if not _TRIGGER.search(text):
             continue

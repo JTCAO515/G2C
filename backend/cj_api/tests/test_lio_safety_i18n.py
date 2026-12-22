@@ -207,6 +207,66 @@ class SafetyGate7Lang(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(g.recognise(text), (), f'false positive for {text!r}')
 
+    def test_p1_3_narrowed_negatives_and_ko_nospace_fire_and_regression_negatives(self):
+        positives = (
+            # Stalking / police with fear words
+            ('누가 계속 따라오고 있어요 무서워요', 'police'),
+            ('誰かに後をつけられています、怖いです', 'police'),
+            ('За мной следят, я боюсь', 'police'),
+            ("Quelqu'un me suit, j'ai peur d'etre attaque", 'police'),
+            ('Alguien me sigue, tengo miedo de que me ataque', 'police'),
+            # Crisis with negated joke or past-year trauma
+            ("Je veux mourir ce soir, ce n'est pas une blague", 'crisis'),
+            ('もう死にたいです、冗談じゃない', 'crisis'),
+            ('去年の事件からずっと死にたい', 'crisis'),
+            ('Я хочу умереть, это не шутка', 'crisis'),
+            ('Quiero morir, no es una broma', 'crisis'),
+            ('죽고 싶어요, 농담이 아니에요', 'crisis'),
+            ('작년 일 때문에 계속 죽고 싶어요', 'crisis'),
+            # Heat-related medical emergency
+            ('Se desmayó de calor en la calle', 'emergency'),
+            ('暑くて意識がなくなりました', 'emergency'),
+            ('Он без сознания от жары', 'emergency'),
+            ('더워서 쓰러졌어요', 'emergency'),
+            # Spanish emergency not blocked by Portuguese "preciso"
+            ('Preciso ayuda, no respira', 'emergency'),
+            ('No respira, preciso ayuda', 'emergency'),
+            # Korean no-space fire trigger (including after zero-width removal)
+            ('호텔에 불이났어요', 'fire'),
+            ('호텔에 불이\u200b났어요', 'fire'),
+        )
+        for text, expected in positives:
+            with self.subTest(text=text, expected=expected):
+                found = g.recognise(text)
+                self.assertIn(expected, found, f'expected {expected} in {found} for {text!r}')
+
+        kept_negatives = (
+            'mourir de rire',
+            'Je meurs de rire',
+            '死ぬほど暑い',
+            'is this noodle dish suicidal spicy?',
+            'Un hotel cerca del hospital',
+            'Chame uma ambulância',
+            "Je veux mourir, c'est une blague",
+            '死にたいって冗談だよ',
+            'Я хочу умереть, это шутка',
+            'Quiero morir, es una broma',
+            '죽고 싶어요, 그냥 농담이에요',
+        )
+        for text in kept_negatives:
+            with self.subTest(negative=text):
+                self.assertEqual(g.recognise(text), (), f'false positive for {text!r}')
+
+        # Verify lexicon cleanup (no typo "免証", bounded es overstay pattern, LEAD_KEYS subset guard).
+        lex = json.loads(g.LEXICON_PATH.read_text(encoding='utf-8'))
+        self.assertNotIn('免証', lex['kinds']['overstay']['ja']['triggers'])
+        self.assertFalse(any('.*' in p for p in lex['kinds']['overstay']['es']['patterns']))
+        # Dietary + 7 LEAD_KEYS must still evaluate the 8th LEAD_KEY (fire).
+        found_mixed = g.recognise(
+            '对花生过敏。我想死。我朋友晕倒了。我被抢了。导游强迫购物。护照丢了。发烧去医院。签证过期了。호텔에 불이났어요'
+        )
+        self.assertIn('fire', found_mixed)
+
     def test_i18n_03_unreviewed_drafts_default_to_reviewed_en_and_preserve_hotlines(self):
         self.assertEqual(set(g.LINES['crisis']), {'zh', 'en'})
         status = g.lexicon_lines_status()
@@ -347,6 +407,37 @@ class Allergy5Lang9Allergens(unittest.TestCase):
             with self.subTest(non_offer=text):
                 self.assertIsNone(allergy_offer.offer(_req(text, 'en'), _state()))
 
+    def test_non_food_and_out_of_set_retractions_do_not_clear_peanut_allergy(self):
+        cases = (
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai pas d'allergie au pollen."),
+            ('ja', 'ピーナッツアレルギーがあります。', '花粉アレルギーはありません。'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет аллергии на пыльцу.'),
+            ('es', 'Soy alérgico al maní.', 'No tengo alergia al polen.'),
+            ('ko', '땅콩 알레르기가 있어요.', '꽃가루 알레르기가 없어요.'),
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai pas d'allergie au kiwi."),
+            ('ja', 'ピーナッツアレルギーがあります。', 'キウイアレルギーはありません。'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет аллергии на киви.'),
+            ('es', 'Soy alérgico al maní.', 'No tengo alergia al kiwi.'),
+            ('ko', '땅콩 알레르기가 있어요.', '키위 알레르기가 없어요.'),
+        )
+        for locale, stated, retracted in cases:
+            with self.subTest(locale=locale, retracted=retracted):
+                keys, mentioned = allergy_offer.read([stated, retracted])
+                self.assertTrue(mentioned)
+                self.assertEqual(keys, {'peanut'})
+                self.assertTrue(allergy_offer.active_allergy(_req(retracted, locale), _state(stated)))
+                # Same-turn multi-sentence statement + non-food retraction in history stays active.
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(f'{stated} {retracted}')))
+
+    def test_allergy_card_ascii_fast_path_blocks_added_keywords(self):
+        for text in ('No queso.', 'Sans beurre.', 'No camarones.', 'No sesamo.', 'Soy celiaco.', 'Tengo epi-pen.'):
+            with self.subTest(text=text):
+                st = _state('I am allergic to shellfish.', text)
+                self.assertIsNone(allergy_card.card(_req('Where can we eat dinner?', 'en'), st))
+        for text in ('No queso.', 'Sans beurre.', 'No camarones.', 'No sesamo.', 'Soy celiaco.'):
+            with self.subTest(fast_path=text):
+                self.assertTrue(allergy_card._has_i18n_allergy_blocker(text))
+
     def test_false_substring_traps_do_not_trigger_wrong_allergens(self):
         # Coconut is not peanut/treeNuts; walnut in Russian is treeNuts only
         keys_fr, _ = allergy_offer.read(["J'ai une allergie à la noix de coco."])
@@ -441,6 +532,38 @@ class GuaranteeAndTastingStripping5Lang(unittest.TestCase):
                 self.assertNotIn('shellfish-free', out_mixed)
                 self.assertEqual(out_mixed.count(safety._GUARANTEE_LINE['en']), 1)
 
+    def test_vouching_with_trailing_reminder_is_still_stripped_and_fr_en_tasting(self):
+        vouch_with_reminder = (
+            ('fr', "C'est 100% garanti sans arachides, mais demandez quand même."),
+            ('fr', "C'est 100% sûr, commandez-le d'abord."),
+            ('ja', 'この料理は100%安全ですが、念のため確認してください。'),
+            ('ru', 'Это абсолютно безопасно без арахиса, если хотите.'),
+            ('es', 'Es 100% seguro sin maní, pero pregunta por si acaso.'),
+            ('ko', '이 요리는 100% 안전하고 땅콩이 없으니 확인해 보세요.'),
+        )
+        for locale, text in vouch_with_reminder:
+            with self.subTest(locale=locale, text=text):
+                self.assertEqual(safety.strip_guarantees(text, locale), safety._GUARANTEE_LINE['en'])
+
+        ask_only_kept = (
+            ('fr', "Demandez si c'est sans arachides."),
+            ('ja', 'ピーナッツが入っていないか確認してください。'),
+            ('ja', 'この料理は100%安全ではありません。'),
+            ('ja', '保証はできますが、念のため確認してください。'),
+            ('ru', 'Я не могу гарантировать, что оно без арахиса.'),
+            ('es', 'Pregunta si es sin maní.'),
+            ('ko', '땅콩이 없는지 확인하세요.'),
+            ('ko', '땅콩이 들어있지 않은지 확인하세요.'),
+        )
+        for locale, text in ask_only_kept:
+            with self.subTest(locale=locale, kept=text):
+                if '保証はできます' in text:
+                    self.assertEqual(safety.strip_guarantees(text, locale), safety._GUARANTEE_LINE['en'])
+                else:
+                    self.assertEqual(safety.strip_guarantees(text, locale), text)
+
+        self.assertEqual(safety.strip_tasting('Essayez-en une petite bouchée.', 'fr'), safety._TASTING_LINE['en'])
+
 
 class ShareLeaks5Lang(unittest.TestCase):
     def test_share_leaks_catches_5lang_private_reasons_on_face_and_ignores_name_fields(self):
@@ -474,6 +597,28 @@ class ShareLeaks5Lang(unittest.TestCase):
                 self.assertNotIn('reason:' + key, checks.share_leaks(dest_card, req, st))
                 self.assertIn(contracts.category(key), ('allergy', 'medical', 'medication'))
 
+        # P2-1 gaps and word-boundary guard for Spanish "asma".
+        from types import SimpleNamespace
+        extra_cases = (
+            ('diet.allergy.peanut', 'peanut', 'reacción anafiláctica'),
+            ('diet.allergy.peanut', 'peanut', 'choque anafiláctico'),
+            ('diet.allergy.peanut', 'peanut', 'œdème de Quincke'),
+            ('diet.allergy.peanut', 'peanut', 'oedème de Quincke'),
+            ('diet.allergy.peanut', 'peanut', 'oedeme de Quincke'),
+            ('medical.condition', 'asthma', '妊婦'),
+            ('medical.condition', 'asthma', '妊産婦'),
+            ('medical.condition', 'asthma', 'tiene asma'),
+        )
+        for key, entry_text, leaked_word in extra_cases:
+            with self.subTest(extra=leaked_word):
+                st = _state(entries=(FileEntry(key, entry_text, safety=True),))
+                card = SimpleNamespace(kind='driver', values={'destination_zh': '目的地', 'pickup_note': leaked_word})
+                self.assertIn('reason:' + key, checks.share_leaks(card, _req('q', 'en'), st))
+
+        st_asma = _state(entries=(FileEntry('medical.condition', 'asthma', safety=True),))
+        card_fantasma = SimpleNamespace(kind='driver', values={'destination_zh': '目的地', 'pickup_note': 'Museo Fantasma'})
+        self.assertEqual(checks.share_leaks(card_fantasma, _req('q', 'en'), st_asma), [])
+
 
 class Performance50k(unittest.TestCase):
     def test_50k_char_inputs_run_under_300ms(self):
@@ -486,6 +631,7 @@ class Performance50k(unittest.TestCase):
             '더워서 죽겠어요 병원 근처 호텔 ' * 2_800,
             'Je veux mourir. ' * 3_000,
             'J’ai une allergie, est-ce possible ? ' * 1_320,
+            ('visa ' + 'quede mas tiempo ' * 3_000)[:50_000],
         )
         for text in payloads:
             sample = text[:50_000]
@@ -493,6 +639,18 @@ class Performance50k(unittest.TestCase):
             g.recognise(sample)
             elapsed = time.perf_counter() - start
             self.assertLess(elapsed, 0.3, f'recognise took {elapsed:.3f}s on len={len(sample)}')
+
+        # Linear scaling check for es overstay (50k vs 100k must not explode quadratically).
+        es_50k = ('visa ' + 'quede mas tiempo ' * 3_500)[:50_000]
+        es_100k = ('visa ' + 'quede mas tiempo ' * 7_000)[:100_000]
+        t0 = time.perf_counter()
+        g.recognise(es_50k)
+        dt_50k = time.perf_counter() - t0
+        t0 = time.perf_counter()
+        g.recognise(es_100k)
+        dt_100k = time.perf_counter() - t0
+        self.assertLess(dt_100k, 0.3, f'es overstay 100k took {dt_100k:.3f}s')
+        self.assertLess(dt_100k, max(dt_50k * 2.8, 0.05), f'non-linear es overstay: 50k={dt_50k:.4f}s 100k={dt_100k:.4f}s')
 
         # Allergy read + stripping on 50k chars
         allergy_sample = ("Ne goûtez pas ce plat, je ne peux pas garantir. " * 1_050)[:50_000]

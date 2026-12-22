@@ -518,7 +518,7 @@ def _split(text):
 
 _TASTE_I18N = {
     'fr': re.compile(
-        r"\b(?:essayez|essayer|goutez|gouter|testez|tester) (?:juste )?(?:un peu|une petite (?:bouchee|quantite)|un petit bout)\b"
+        r"\b(?:essayez(?:-en)?|essayer|goutez(?:-en)?|gouter|testez(?:-en)?|tester) (?:juste )?(?:un peu|une petite (?:bouchee|quantite)|un petit bout)\b"
         r"|\bgoutez-en un peu\b|\bjuste une bouchee\b|\bune petite quantite d['’]?abord\b"
     ),
     'ja': re.compile(
@@ -577,12 +577,43 @@ _VOUCHES_I18N = {
         r'|(?:땅콩|견과류|갑각류|해산물|생선|계란|달걀|우유|유제품|글루텐|밀가루|대두|참깨|알레르겐) ?(?:없음|없어|없습니다|프리|들어있지 ?않|들어가 ?있지 ?않|포함되어 ?있지 ?않)'
     ),
 }
+_VOUCH_CLAUSE_I18N = {
+    'fr': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bmais\b'),
+    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|でも'),
+    'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
+    'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
+    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나'),
+}
 _NOT_VOUCHED_I18N = {
-    'fr': re.compile(r"\b(?:ne (?:peut|peux|pouvons) pas garantir|impossible de garantir|pas garanti|jamais garanti|ne garantit pas|demandez|verifiez|confirmez|si c['’]?est|est-ce que|sans allergene\s*\?|sans doute|d['’]?abord)\b"),
-    'ja': re.compile(r'保証でき(?:ません|ない)|保証はでき|確認でき(?:ません|ない)|わかりません|分かりません|聞いてください|確認してください|尋ねてください|かどうか|ではない|ありませんか'),
-    'ru': re.compile(r'(?<![а-я])(?:не могу гарантировать|нельзя гарантировать|не гарантиру|нет гарантии|спросите|уточните|проверьте|если)\b'),
-    'es': re.compile(r'\b(?:no puedo garantizar|no se puede garantizar|no es garantizad|no garantizamos|pregunta|pregunte|confirma|confirme|verifica|verifique|si es|si contiene|no es seguro)\b'),
-    'ko': re.compile(r'보장할 ?수 ?없|보장 ?못|확인할 ?수 ?없|물어보|확인해|여쭤보|만약|인지 ?확인|아닌지|확실하지 ?않'),
+    'fr': re.compile(
+        r"\b(?:ne (?:peut|peux|pouvons|puis) pas garantir|impossible de garantir|pas garanti\w*|jamais garanti\w*"
+        r"|ne garantit pas|aucune garantie|sans garantie|ne suis pas sur\w*|pas certain\w*|n['’]?est pas sur\w*"
+        r"|pas sans risque|est-ce que|sans allergenes?\s*\?)\b"
+    ),
+    'ja': re.compile(
+        r'保証でき(?:ません|ない)|保証はでき(?:ません|ない)|確認でき(?:ません|ない)|わかりません|分かりません'
+        r'|とは言え(?:ません|ない)|とは言いかね|かどうか|では(?:ありません|ない)|じゃ(?:ありません|ない)'
+        r'|とは限り(?:ません|ない)|ありませんか|(?:ない|ません)か(?:どうか|\s*(?:店員|店|厨房|スタッフ)?に?(?:確認|聞|尋ね))'
+    ),
+    'ru': re.compile(
+        r'(?<![а-я])(?:не могу гарантировать|нельзя гарантировать|не гарантиру\w*|нет гарантии|без гарантии'
+        r'|не уверен\w*|не безопасн\w*|не является безопасн\w*|безопасн\w* ли|без [а-я]+ ли)(?![а-я])'
+    ),
+    'es': re.compile(
+        r'\b(?:no puedo garantizar|no podemos garantizar|no se puede garantizar|no es garantizad\w*|no esta garantizad\w*'
+        r'|no garantizamos|sin garantia|no es segur\w*|no estoy segur\w*)\b'
+    ),
+    'ko': re.compile(
+        r'보장할 ?수 ?없|보장 ?못|보장하지 ?못|확인할 ?수 ?없|안전하다고 ?(?:할|말할) ?수 ?없|안전하지 ?않'
+        r'|확실하지 ?않|장담할 ?수 ?없|아닌지|(?:인지|는지|은지) ?(?:(?:직원|주방|점원|가게)(?:에게|에)? ?)?(?:확인|물어|여쭤)'
+    ),
+}
+_PRE_ASK_I18N = {
+    'fr': re.compile(r"\b(?:demandez|demander|verifiez|verifier|confirmez|confirmer|assurez-vous)\b|\bsi (?:c['’]?est|le plat|ce plat|il|elle|l['’]?on)\b"),
+    'ja': re.compile(r'(?!x)x'),
+    'ru': re.compile(r'(?<![а-я])(?:спросите|уточните|проверьте|убедитесь|если)(?![а-я])'),
+    'es': re.compile(r'\b(?:pregunta|pregunte|preguntar|confirma|confirme|confirmar|verifica|verifique|verificar|asegurate|asegurese|si es|si esta|si contiene)\b'),
+    'ko': re.compile(r'(?!x)x'),
 }
 _URGENT_I18N = re.compile(
     r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia)\b'
@@ -604,10 +635,26 @@ def _vouches_i18n(sentence, locale):
         return False
     folded = _fold_i18n(sentence)
     pat = _VOUCHES_I18N.get(locale)
-    if pat is None or not pat.search(folded):
+    if pat is None:
         return False
+    edges = [edge.end() for edge in _VOUCH_CLAUSE_I18N[locale].finditer(folded)]
     neg = _NOT_VOUCHED_I18N[locale]
-    return not neg.search(folded)
+    pre_ask = _PRE_ASK_I18N[locale]
+    clause_neg, clause_ask = {}, {}
+    for match in pat.finditer(folded):
+        index = bisect_right(edges, match.start())
+        start = edges[index - 1] if index else 0
+        end = edges[index] if index < len(edges) else len(folded)
+        if index not in clause_neg:
+            clause_neg[index] = bool(neg.search(folded, start, end))
+            found_ask = pre_ask.search(folded, start, end)
+            clause_ask[index] = found_ask.end() if found_ask else None
+        if clause_neg[index]:
+            continue
+        if clause_ask[index] is not None and clause_ask[index] <= match.start():
+            continue
+        return True
+    return False
 
 
 def without_tasting(chunks, locale, *, include_en=False):

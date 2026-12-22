@@ -762,6 +762,16 @@ def internal_ids(draft, request, state, route, cards):
 
 
 # --- share_safe --------------------------------------------------------------------------------------------------
+_BOUNDED_CATEGORY_WORDS = frozenset({'asma'})
+
+
+def _category_word_in_face(word, face):
+    plain = _plain(word)
+    if plain in _BOUNDED_CATEGORY_WORDS:
+        return bool(re.search(r'(?<![^\W\d_])' + re.escape(plain) + r'(?![^\W\d_])', face))
+    return plain in face
+
+
 def share_leaks(card, request, state):
     """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids,
     and why the traveler needs it (#2837 (b)). The traveler's own current message (`original`) is theirs to show; only
@@ -786,7 +796,7 @@ def share_leaks(card, request, state):
         text = entry.text.strip()
         words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
         quoted_reason = entry.safety and len(text) >= 2 and _quotes_reason(entry.key, _plain(text), face)
-        if quoted_reason or any(_plain(word) in face for word in words):
+        if quoted_reason or any(_category_word_in_face(word, face) for word in words):
             leaks.append('reason:' + entry.key)
         elif len(text) >= 2 and text in (off_face if entry.safety else written):
             leaks.append(entry.key)
