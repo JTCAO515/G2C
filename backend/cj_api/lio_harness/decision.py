@@ -11,6 +11,7 @@ import heapq
 
 POSTURES = ('plan', 'decide', 'do', 'explain', 'troubleshoot')
 CONSTRAINT_RESULTS = ('satisfied', 'unsatisfied', 'unknown')
+_RESULT_SEVERITY = {'satisfied': 0, 'unknown': 1, 'unsatisfied': 2}
 DECISION_STATUSES = ('decided', 'needs_question', 'indeterminate', 'no_match')
 CONSTRAINT_OPS = ('truthy', 'max', 'min', 'equals', 'covers_time')
 
@@ -318,6 +319,8 @@ def evaluate_constraint(fact, constraint, *, as_of):
         return ('satisfied' if val >= target else 'unsatisfied', False)
 
     if op == 'equals':
+        if isinstance(fact.value, bool) != isinstance(constraint.target, bool):
+            return ('unsatisfied', False)
         return ('satisfied' if fact.value == constraint.target else 'unsatisfied', False)
 
     return ('unknown', False)
@@ -375,10 +378,11 @@ def _probe_targets(candidates, constraint, as_of_day):
             if not (fresh and fact is not None and fact.status == 'satisfied' and fact.value is not None):
                 continue
             val = fact.value
+            dedup_key = (isinstance(val, bool), val)
             try:
-                if val in seen_hashable:
+                if dedup_key in seen_hashable:
                     continue
-                seen_hashable.add(val)
+                seen_hashable.add(dedup_key)
             except TypeError:
                 if val in unhashable:
                     continue
@@ -485,9 +489,10 @@ def _would_flip_equals(survivors, key, probes, as_of_day):
         if not (fresh and fact is not None and fact.status == 'satisfied' and fact.value is not None):
             continue
         val = fact.value
+        dedup_key = (isinstance(val, bool), val)
         try:
-            if val not in best_hashable:
-                best_hashable[val] = candidate.id
+            if dedup_key not in best_hashable:
+                best_hashable[dedup_key] = candidate.id
         except TypeError:
             if not any(existing == val for existing, _ in best_unhashable):
                 best_unhashable.append((val, candidate.id))
@@ -501,40 +506,36 @@ def _would_flip_equals(survivors, key, probes, as_of_day):
     return len(winner_ids) > 1
 
 
-def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None):
+def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None, missing_idx=None):
     """True when supplying different valid values for `missing_constraint.target` changes the winning candidate ID."""
     if order is None:
         order = sorted(candidates, key=lambda c: (c.rank, c.id))
+    if missing_idx is None:
+        missing_idx = next((i for i, hc in enumerate(constraints) if hc is missing_constraint), None)
+        if missing_idx is None:
+            missing_idx = next((i for i, hc in enumerate(constraints) if hc == missing_constraint), None)
     key = missing_constraint.key
-    other_constraints = tuple(hc for hc in constraints if hc.key != key)
+    siblings = tuple(hc for i, hc in enumerate(constraints) if i != missing_idx)
     if matrix is None:
         survivors = [
             c for c in order
-            if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in other_constraints)
+            if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in siblings)
         ]
     else:
-        survivors = [c for c in order if all(matrix[c.id][hc.key] == 'satisfied' for hc in other_constraints)]
+        other_keys = tuple(dict.fromkeys(hc.key for hc in siblings if hc.key != key))
+        same_key_siblings = tuple(hc for hc in siblings if hc.key == key)
+        if same_key_siblings:
+            survivors = [
+                c for c in order
+                if all(matrix[c.id][k] == 'satisfied' for k in other_keys)
+                and all(evaluate_constraint(c.facts.get(key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in same_key_siblings)
+            ]
+        else:
+            survivors = [c for c in order if all(matrix[c.id][k] == 'satisfied' for k in other_keys)]
     if not survivors:
         return False
 
     op = missing_constraint.op
-    matching = tuple(hc for hc in constraints if hc.key == key)
-    if len(matching) > 1 and any(hc.op != op for hc in matching):
-        probes = _probe_targets(candidates, missing_constraint, as_of_day)
-        if len(probes) < 2:
-            return False
-        winners = set()
-        for probe in probes:
-            probed = tuple(HardConstraint(hc.key, hc.op, probe, hc.question_key) for hc in matching)
-            winner = next(
-                (c.id for c in survivors if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in probed)),
-                None,
-            )
-            winners.add(winner)
-            if len(winners) > 1:
-                return True
-        return False
-
     if op == 'covers_time':
         probe_points = _probe_minutes(candidates, missing_constraint, as_of_day)
         if len(probe_points) < 2:
@@ -583,16 +584,18 @@ def evaluate_candidates(candidates, hard_constraints, *, as_of):
         row = {}
         for constraint in constraints:
             result, stale = evaluate_constraint(candidate.facts.get(constraint.key), constraint, as_of=as_of_day)
-            row[constraint.key] = result
+            prev = row.get(constraint.key)
+            if prev is None or _RESULT_SEVERITY[result] > _RESULT_SEVERITY[prev]:
+                row[constraint.key] = result
             if stale and constraint.key not in stale_keys:
                 stale_keys.append(constraint.key)
         matrix[candidate.id] = row
 
     order = sorted(candidates, key=lambda c: (c.rank, c.id))
     # Check whether any missing traveler target could flip the winner before settling on a pick or fallback.
-    for constraint in constraints:
+    for idx, constraint in enumerate(constraints):
         if constraint.op in ('covers_time', 'max', 'min', 'equals') and constraint.target is None:
-            if _would_flip(candidates, constraints, constraint, as_of_day, matrix=matrix, order=order):
+            if _would_flip(candidates, constraints, constraint, as_of_day, matrix=matrix, order=order, missing_idx=idx):
                 q_key = constraint.question_key or constraint.key
                 return DecisionOutcome(
                     status='needs_question',

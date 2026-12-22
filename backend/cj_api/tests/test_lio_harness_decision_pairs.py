@@ -351,6 +351,134 @@ class ThreeStateConstraintInvariantsTest(unittest.TestCase):
             'needs_question',
         )
 
+    def test_same_key_range_constraints_merge_by_severity_and_reject_over_budget(self):
+        as_of = date(2026, 12, 22)
+        over = (decision.Candidate('pl_bj_a', {'price': decision.FactValue(900, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 'over budget'),)
+        for hc in (
+            (decision.HardConstraint('price', 'max', 500), decision.HardConstraint('price', 'min', 100)),
+            (decision.HardConstraint('price', 'min', 100), decision.HardConstraint('price', 'max', 500)),
+        ):
+            with self.subTest(hc=hc):
+                out = decision.evaluate_candidates(over, hc, as_of=as_of)
+                self.assertEqual(out.status, 'no_match')
+                self.assertEqual(out.matrix, {'pl_bj_a': {'price': 'unsatisfied'}})
+                self.assertIsNone(out.primary_id)
+                self.assertIsNone(out.to_pick_choice())
+
+        in_range = (decision.Candidate('pl_bj_a', {'price': decision.FactValue(300, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 'fits'),)
+        decided = decision.evaluate_candidates(
+            in_range,
+            (decision.HardConstraint('price', 'max', 500), decision.HardConstraint('price', 'min', 100)),
+            as_of=as_of,
+        )
+        self.assertEqual(decided.status, 'decided')
+        self.assertEqual(decided.primary_id, 'pl_bj_a')
+        self.assertEqual(decided.verified_status, 'verified')
+
+        # Over-budget candidate must fail sibling max=500 before probing min=None.
+        mixed_no_match = decision.evaluate_candidates(
+            over,
+            (decision.HardConstraint('price', 'max', 500), decision.HardConstraint('price', 'min', None, 'min_budget')),
+            as_of=as_of,
+        )
+        self.assertEqual(mixed_no_match.status, 'no_match')
+        self.assertEqual(mixed_no_match.matrix, {'pl_bj_a': {'price': 'unsatisfied'}})
+
+        # When multiple survivors exist within max=500, missing min=None asks discriminating question.
+        mixed_cands = (
+            decision.Candidate('pl_bj_over', {'price': decision.FactValue(900, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=0),
+            decision.Candidate('pl_bj_low', {'price': decision.FactValue(200, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=1),
+            decision.Candidate('pl_bj_mid', {'price': decision.FactValue(400, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=2),
+        )
+        mixed_q = decision.evaluate_candidates(
+            mixed_cands,
+            (decision.HardConstraint('price', 'max', 500), decision.HardConstraint('price', 'min', None, 'min_budget')),
+            as_of=as_of,
+        )
+        self.assertEqual(mixed_q.status, 'needs_question')
+        self.assertEqual(mixed_q.discriminating_question, 'min_budget')
+
+    def test_same_key_same_op_sibling_filters_survivors_without_false_needs_question(self):
+        as_of = date(2026, 12, 22)
+        over = (decision.Candidate('pl_bj_a', {'price': decision.FactValue(600, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 'over budget'),)
+        hc = (
+            decision.HardConstraint('price', 'max', 500, 'budget_cap'),
+            decision.HardConstraint('price', 'max', None, 'budget_alt'),
+        )
+        out = decision.evaluate_candidates(over, hc, as_of=as_of)
+        self.assertEqual(out.status, 'no_match')
+        self.assertEqual(out.matrix, {'pl_bj_a': {'price': 'unsatisfied'}})
+        self.assertIsNone(out.discriminating_question)
+
+        both_missing = decision.evaluate_candidates(
+            over,
+            (decision.HardConstraint('price', 'max', None), decision.HardConstraint('price', 'min', None)),
+            as_of=as_of,
+        )
+        self.assertEqual(both_missing.status, 'indeterminate')
+
+    def test_same_key_n500_would_flip_scales_under_50ms(self):
+        n = 500
+        cands = tuple(
+            decision.Candidate(
+                id=f'pl_bj_{i:04d}',
+                rank=i,
+                facts={'price_cny': decision.FactValue(500 + i, 'satisfied', '2026-12-01', '2027-01-01')},
+                reason_keys=('r1',),
+                tradeoff='t',
+            )
+            for i in range(n)
+        )
+        scenarios = (
+            (
+                'mixed_max_min',
+                (decision.HardConstraint('price_cny', 'max', 750), decision.HardConstraint('price_cny', 'min', None, 'min_budget')),
+                'needs_question',
+            ),
+            (
+                'same_op_max_max',
+                (decision.HardConstraint('price_cny', 'max', 750), decision.HardConstraint('price_cny', 'max', None, 'max_budget')),
+                'needs_question',
+            ),
+            (
+                'both_none',
+                (decision.HardConstraint('price_cny', 'max', None), decision.HardConstraint('price_cny', 'min', None)),
+                'indeterminate',
+            ),
+        )
+        for label, hc, expected_status in scenarios:
+            with self.subTest(label=label):
+                start = time.perf_counter()
+                out = decision.evaluate_candidates(cands, hc, as_of='2026-12-22')
+                elapsed_ms = (time.perf_counter() - start) * 1000.0
+                self.assertEqual(out.status, expected_status)
+                self.assertLess(elapsed_ms, 50.0, f'{label} N=500 took {elapsed_ms:.2f}ms')
+
+    def test_equals_distinguishes_bool_and_int(self):
+        as_of = date(2026, 12, 22)
+        for fact_val, target, expected in (
+            (True, 1, 'unsatisfied'),
+            (False, 0, 'unsatisfied'),
+            (1, True, 'unsatisfied'),
+            (0, False, 'unsatisfied'),
+            (True, True, 'satisfied'),
+            (False, False, 'satisfied'),
+            (1, 1, 'satisfied'),
+            (0, 0, 'satisfied'),
+        ):
+            with self.subTest(fact_val=fact_val, target=target):
+                fact = decision.FactValue(fact_val, 'satisfied', '2026-12-01', '2027-01-01')
+                hc = decision.HardConstraint('flag', 'equals', target)
+                self.assertEqual(decision.evaluate_constraint(fact, hc, as_of=as_of), (expected, False))
+
+        cand_true = decision.Candidate('pl_bj_true', {'flag': decision.FactValue(True, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=0)
+        cand_one = decision.Candidate('pl_bj_one', {'flag': decision.FactValue(1, 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=1)
+        mismatch = decision.evaluate_candidates((cand_true,), (decision.HardConstraint('flag', 'equals', 1),), as_of=as_of)
+        self.assertEqual(mismatch.status, 'no_match')
+        flip = decision.evaluate_candidates((cand_true, cand_one), (decision.HardConstraint('flag', 'equals', None, 'flag_q'),), as_of=as_of)
+        self.assertEqual(flip.status, 'needs_question')
+        self.assertEqual(flip.discriminating_question, 'flag_q')
+
 
 class DecisionSwitchAndPrefixInvariantTest(unittest.TestCase):
     def test_switch_defaults_off_and_rejects_invalid_values(self):

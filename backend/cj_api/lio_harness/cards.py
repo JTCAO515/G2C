@@ -128,8 +128,8 @@ _FORBIDDEN_SHOP_CLAIMS = (
     '假货', '赝品', '高仿', '山寨', '诈骗', '骗局', '骗子', '黑店', '欺诈', '坑人', '宰客',
     '正品保证', '保证正品', '一定是正品', '绝对正品', '肯定是真', '一定是真', '绝对真品',
     '鉴定为真', '鉴定为假', '真伪鉴定', '保真', '假一赔',
-    'fake', 'fakes', 'counterfeit', 'knockoff', 'knock-off', 'replica', 'scam', 'scams', 'scammer',
-    'fraud', 'fraudulent', 'rip-off', 'ripoff', 'cheat', 'cheated', 'swindle', 'forgery', 'forged',
+    'fake', 'fakes', 'counterfeit', 'knockoff', 'knock-off', 'knock off', 'replica', 'scam', 'scams', 'scammer',
+    'fraud', 'fraudulent', 'rip-off', 'rip off', 'ripoff', 'cheat', 'cheated', 'swindle', 'forgery', 'forged',
     'authentic guaranteed', 'guaranteed authentic', 'guaranteed genuine', 'guaranteed real',
     '100% authentic', '100% genuine', '100% real',
     'definitely authentic', 'definitely genuine', 'definitely real',
@@ -378,28 +378,35 @@ def _price_cny(value):
     return True
 
 
-def _has_forbidden_shop_claim(text):
-    normalized = unicodedata.normalize('NFKC', text)
-    lowered = ''.join(ch for ch in normalized if ch not in _EMOJI_PARTS).casefold()
-    end_limit = len(lowered)
+def _matches_forbidden_phrase(text_lower):
+    end_limit = len(text_lower)
     for phrase in _FORBIDDEN_SHOP_CLAIMS:
         if not phrase.isascii():
-            if phrase in lowered:
+            if phrase in text_lower:
                 return True
             continue
         start = 0
         plen = len(phrase)
         while True:
-            idx = lowered.find(phrase, start)
+            idx = text_lower.find(phrase, start)
             if idx == -1:
                 break
-            before_ok = idx == 0 or lowered[idx - 1] not in _SHOP_TOKEN_CHARS
+            before_ok = idx == 0 or text_lower[idx - 1] not in _SHOP_TOKEN_CHARS
             after_pos = idx + plen
-            after_ok = after_pos >= end_limit or lowered[after_pos] not in _SHOP_TOKEN_CHARS
+            after_ok = after_pos >= end_limit or text_lower[after_pos] not in _SHOP_TOKEN_CHARS
             if before_ok and after_ok:
                 return True
             start = idx + 1
     return False
+
+
+def _has_forbidden_shop_claim(text):
+    normalized = unicodedata.normalize('NFKC', text)
+    stripped = ''.join(ch for ch in normalized if ch not in _EMOJI_PARTS).casefold()
+    if _matches_forbidden_phrase(stripped):
+        return True
+    spaced = ' '.join(''.join(' ' if ch in _EMOJI_PARTS or ch == '_' else ch for ch in normalized).split()).casefold()
+    return spaced != stripped and _matches_forbidden_phrase(spaced)
 
 
 def _shop_assist_problems(values):

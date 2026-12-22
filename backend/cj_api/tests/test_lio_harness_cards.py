@@ -519,6 +519,11 @@ class AdditiveCardsTest(unittest.TestCase):
         for bad_claim in (
             '假货茶叶', '疑似诈骗', '正品保证', 'fake bag', 'total scam', 'guaranteed authentic',
             'f\u200dake bag', '假\u200d货', '正\ufe0f品保证', 'is_fake', 'tea_scam', 'fake_bag',
+            'fake\u200dbag', 'tea\u200dfake', 'fake\ufe0fbag',
+            'guaranteed_authentic', 'guaranteed__authentic', 'guaranteed_genuine',
+            '100%_authentic', '100%_genuine', '100%_real',
+            'knock_off', 'rip_off', 'knock\u200doff', 'rip\u200doff',
+            'definitely_authentic', 'definitely_real', 'verified_authentic', 'certified_authentic',
             'ｆ\u200dａｋｅ', 'fakes', 'scams', 'scammer',
             '100% genuine', '100% real', 'guaranteed genuine', 'guaranteed real',
             'definitely authentic', 'certified authentic',
@@ -526,6 +531,13 @@ class AdditiveCardsTest(unittest.TestCase):
             self.assertEqual(cards.check('shop_assist', dict(
                 item_label=bad_claim, price_verdict_scope='sample_compared', spec_checks=['brand:unknown'])),
                 ('card:forbidden_claim:item_label',), bad_claim)
+        for ok_claim in (
+            'Jasmine Tea Tin 100g', 'tea_house_gift_box', '100%_cotton_tote',
+            '茶\u200d叶', '茶\ufe0f叶', 'authentic_craft_tea', 'real_silk_scarf',
+        ):
+            self.assertEqual(cards.check('shop_assist', dict(
+                item_label=ok_claim, price_verdict_scope='sample_compared', spec_checks=['brand:unknown'])),
+                (), ok_claim)
         with self.assertRaises(ValueError):
             cards.ShopAssistCard(item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'], kind='ask')
 
