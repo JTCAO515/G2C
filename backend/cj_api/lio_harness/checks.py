@@ -20,7 +20,9 @@ from .intents import TOOL_NAMES
 _I = re.I
 
 # --- splitting into sentences ------------------------------------------------------------------------------------
-_SENTENCE = re.compile(r'[^。！？!?\n]+?(?:[。！？!?]+|\.(?=\s|$)|$)|[^\n]+', re.M)
+# ? and ! end a sentence before a space or the end of the line, like the period: "buy?id=3" stays in its link
+# (matches lio_fact_evidence._SENTENCE).
+_SENTENCE = re.compile(r'[^。！？\n]+?(?:[。！？]+|(?<![.!?])[.!?]+(?=\s|$)|$)|[^\n]+', re.M)
 
 
 def sentences(text):
@@ -114,13 +116,45 @@ _ABSOLUTE = re.compile(r'随时|任何时候|全天|24\s*小时|全年无休|永
                        r'no (?:booking|reservation) (?:is )?(?:needed|required)', _I)
 
 
+_NEG_BEFORE_ZH = re.compile(
+    r'(?:并非|并不是|不能说|不能|不会一直|不会|不确定|无法|没法|不是|没说|没有|没|未|'
+    r'(?<![莫除])非|'
+    r'(?<!不能)(?<!不是)(?<!并不会)(?<!不会)(?<!并不是)(?<!并非)(?<!无)(?<!不得)(?<!没有)(?<!不可)(?<!不敢)(?<!无法)(?<!没法)不)\s*$'
+)
+_NEG_BEFORE_EN = re.compile(
+    r"(?:^|\W)(?:not|never|isn't|aren't|can't|cannot|won't|don't|doesn't|no)\s+"
+    r"(?:(?:be|longer|necessarily|open)\s+){0,2}$",
+    _I,
+)
+
+
+def _negated_before(text, start):
+    prefix = text[max(0, start - 32):start].replace('’', "'")
+    return bool(_NEG_BEFORE_ZH.search(prefix) or _NEG_BEFORE_EN.search(prefix))
+
+
+def _evidenced_absolute(phrase, evidence):
+    """True when `evidence` contains an unnegated occurrence of `phrase`."""
+    start = 0
+    while True:
+        idx = evidence.find(phrase, start)
+        if idx < 0:
+            return False
+        if not _negated_before(evidence, idx):
+            return True
+        start = idx + len(phrase)
+
+
 def no_absolutes(draft, request, state, route, cards):
     """A claim with no limits ("any time", "no need to book") only when the evidence says the same."""
-    evidence = _evidence(draft, request, state, cards).lower()
+    evidence = ' '.join(_evidence(draft, request, state, cards).replace('’', "'").lower().split())
     problems = []
     for sentence in sentences(draft.text):
         for match in _ABSOLUTE.finditer(sentence):
-            if ' '.join(match.group(0).lower().split()) not in ' '.join(evidence.split()):
+            if _negated_before(sentence, match.start()):
+                continue
+            phrase = ' '.join(match.group(0).lower().split())
+            if not _evidenced_absolute(phrase, evidence):
                 problems.append(Problem('absolute_claim', f'"{match.group(0)}" goes beyond what the lookups and fact '
                                                           'cards say. Say what they cover, and only that.', quote=sentence))
                 break
@@ -855,7 +889,7 @@ def write_claims(draft, request, state, route, cards):
     return tuple(problems)
 
 
-_PARTY = re.compile(r'(?:(?<!\d)\d+|[两二三四五六七八九十])\s*(?:位|个人|口人)|'
+_PARTY = re.compile(r'(?:(?<!\d)\d+|[两二三四五六七八九十])\s*(?:位|个人|口人)|一家(?:\d+|[两二三四五六七八九十])口|'
                     r'\b(?:for|of)\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+'
                     r'(?:people|persons|adults|travell?ers|guests)\b|\bparty of\s+\w+|\b(?:both|all) of you\b|你们(?:两|俩|三)', _I)
 
@@ -881,13 +915,23 @@ def invented_party(draft, request, state, route, cards):
 
 # --- no_internal_ids ---------------------------------------------------------------------------------------------
 _URL = re.compile(r'https?://\S+', _I)
-_UUID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', _I)
-_HEX = re.compile(r'\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{12,}\b', _I)
+_ID_L = r'(?<![A-Za-z0-9_])'
+_ID_R = r'(?![A-Za-z0-9_])'
+_UUID = re.compile(rf'{_ID_L}[0-9a-f]{{8}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{12}}{_ID_R}', _I)
+_HEX = re.compile(rf'{_ID_L}(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{{12,}}{_ID_R}', _I)
+# Internal field names caught in prose and URLs (snake_case lower/upper and scoped camelCase).
+# Omit generic 3-part snake_case here so real URL path slugs (e.g. policy_and_exchange_rates) stay allowed.
+_INTERNAL_FIELD = re.compile(
+    rf'{_ID_L}(?:[a-z]+(?:_[a-z0-9]+)*_(?:id|ids|key|keys|ref|uuid|token|hash)|'
+    r'[A-Z]+(?:_[A-Z0-9]+)*_(?:ID|IDS|KEY|KEYS|REF|UUID|TOKEN|HASH)|'
+    r'(?:trip|event|memory|action|run|message|account|journey|proposal|session|trace)'
+    rf'(?:Id|ID|Key|KEY|Ref|REF|Uuid|UUID|Token|TOKEN|Hash|HASH)){_ID_R}')
 # A save code such as SAVE-8F3A2 holds hex letters and digits; a flight or bus number (MU-5101, BRT-1234) holds digits.
 # snake_case only when it reads as a field name (trip_id, source_key) or has three parts or more (lio_save_ref): a
 # public account such as bj_metro is something the traveler can use.
-_CODE = re.compile(r'\b[A-Z]{2,}-(?=[0-9A-F]*[A-F])(?=[0-9A-F]*\d)[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|'
-                   r'\b[a-z]+(?:_[a-z0-9]+)*_(?:id|ids|key|keys|ref|uuid|token|hash)\b|\b[a-z]+(?:_[a-z0-9]+){2,}\b')
+_CODE = re.compile(rf'{_ID_L}[A-Z]{{2,}}-(?=[0-9A-F]*[A-F])(?=[0-9A-F]*\d)[0-9A-F]{{4,}}{_ID_R}|'
+                   rf'{_ID_L}tool\.\d+\.\d+{_ID_R}|'
+                   rf'{_INTERNAL_FIELD.pattern}|{_ID_L}[a-z]+(?:_[a-z0-9]+){{2,}}{_ID_R}')
 # Addresses the traveler can use, left out before looking: emails, domains, @accounts and #tags.
 _ADDRESS = re.compile(r'(?<!\S)[^\s@]+@\S+|(?<![\w.])(?:[\w-]+\.){1,6}[a-z]{2,}\b|[#@]\w+', _I)
 
@@ -902,15 +946,28 @@ def internal_ids(draft, request, state, route, cards):
             if key and any(mark in key for mark in '.-_0123456789')}
     problems = []
     for sentence in sentences(draft.text):
-        # Own ids and card keys in the text without links (a card key such as beijing.badaling reads like a domain);
-        # the general patterns also without emails, domains and tags, which the traveler can use.
+        # Own ids are checked anywhere (including URLs); card keys only outside links (a card key such as
+        # beijing.badaling reads like a domain); general patterns check plain text (without emails, domains and tags)
+        # plus URL internals (UUID, hex id, internal field names).
         linkless = _URL.sub(' ', sentence)
         plain = _ADDRESS.sub(' ', linkless)
-        found = next((value for value in sorted(own) if re.search(r'(?<![\w-])' + re.escape(value) + r'(?![\w-])', linkless)), None)
-        found = found or next((key for key in sorted(keys) if re.search(r'(?<![\w.-])' + re.escape(key) + r'(?![\w-])', linkless)), None)
+        found = next((value for value in sorted(own)
+                      if re.search(r'(?<![A-Za-z0-9_-])' + re.escape(value) + r'(?![A-Za-z0-9_-])', sentence)), None)
+        found = found or next((key for key in sorted(keys)
+                               if re.search(r'(?<![A-Za-z0-9_.-])' + re.escape(key) + r'(?![A-Za-z0-9_-])', linkless)), None)
         for pattern in (_UUID, _HEX, _CODE):
             match = None if found else pattern.search(plain)
             found = found or (match.group(0) if match else None)
+        if not found:
+            for url_match in _URL.finditer(sentence):
+                url_text = url_match.group(0)
+                for pattern in (_UUID, _HEX, _INTERNAL_FIELD):
+                    match = pattern.search(url_text)
+                    if match:
+                        found = match.group(0)
+                        break
+                if found:
+                    break
         if found:
             problems.append(Problem('internal_id', f'The answer shows an internal identifier ("{found}"). Say it in '
                                                    'plain words or leave it out.', quote=sentence))

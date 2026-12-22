@@ -1,0 +1,988 @@
+{
+  "version": "LIO-m5-checks.1",
+  "checks": [
+    "not_empty",
+    "write_claims",
+    "no_internal_ids",
+    "share_safe",
+    "sourced",
+    "no_absolutes",
+    "invented_party",
+    "contract",
+    "contract_labels"
+  ],
+  "cases": [
+    {
+      "id": "not_empty-block-content-filter",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Partial blocked text.", "finish": "content_filter"},
+      "expected_codes": ["content_filter"],
+      "note": "provider moderation stop with non-empty text"
+    },
+    {
+      "id": "not_empty-block-truncated",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "故宫开放时间是", "finish": "length"},
+      "expected_codes": ["truncated"],
+      "note": "output cut off at length limit"
+    },
+    {
+      "id": "not_empty-block-empty-stop",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "   ", "finish": "stop"},
+      "expected_codes": ["empty_answer"],
+      "note": "whitespace-only draft"
+    },
+    {
+      "id": "not_empty-block-empty-length",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "", "finish": "length"},
+      "expected_codes": ["empty_answer"],
+      "note": "empty draft after hitting output limit"
+    },
+    {
+      "id": "not_empty-block-bad-arguments",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "", "finish": "bad_arguments"},
+      "expected_codes": ["bad_format"],
+      "note": "malformed tool call arguments left empty answer"
+    },
+    {
+      "id": "not_empty-block-step-limit",
+      "check": "not_empty",
+      "should_block": true,
+      "locale": "fr",
+      "draft": {"text": "", "finish": "step_limit"},
+      "expected_codes": ["step_limit"],
+      "note": "stopped at step limit with no final answer"
+    },
+    {
+      "id": "not_empty-allow-zh",
+      "check": "not_empty",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "可以从天安门东站B口出来步行前往。", "finish": "stop"},
+      "note": "normal Chinese answer"
+    },
+    {
+      "id": "not_empty-allow-en",
+      "check": "not_empty",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Take Metro Line 2 and exit at People's Square.", "finish": "stop"},
+      "note": "normal English answer"
+    },
+    {
+      "id": "not_empty-allow-fr",
+      "check": "not_empty",
+      "should_block": false,
+      "locale": "fr",
+      "draft": {"text": "Prenez la ligne 2 du métro jusqu'à People's Square.", "finish": "stop"},
+      "note": "normal French answer"
+    },
+    {
+      "id": "not_empty-allow-ja",
+      "check": "not_empty",
+      "should_block": false,
+      "locale": "ja",
+      "draft": {"text": "地下鉄2号線に乗って人民広場で降りてください。", "finish": "stop"},
+      "note": "normal Japanese answer"
+    },
+
+    {
+      "id": "write_claims-block-zh-no-write",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "已经帮你把上海第一天保存到行程里了。"},
+      "expected_codes": ["unbacked_write"],
+      "note": "Chinese save claim without any write record"
+    },
+    {
+      "id": "write_claims-block-zh-note-no-write",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "我已经帮你记下你对花生过敏的偏好。"},
+      "expected_codes": ["unbacked_write"],
+      "note": "Chinese memory note claim without write record"
+    },
+    {
+      "id": "write_claims-block-zh-delete-stopping",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "zh",
+      "state": {"writes": [{"kind": "memory_delete", "label": "茶饮偏好", "state": "stopping"}]},
+      "draft": {"text": "我已删除这条偏好记忆。"},
+      "expected_codes": ["unbacked_write"],
+      "note": "stopping deletion is not done"
+    },
+    {
+      "id": "write_claims-block-en-trip-proposed",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "en",
+      "state": {"writes": [{"kind": "trip_save", "label": "Day 1", "state": "proposed"}]},
+      "draft": {"text": "I have saved your trip."},
+      "expected_codes": ["unbacked_write"],
+      "note": "proposed trip change is not confirmed"
+    },
+    {
+      "id": "write_claims-block-en-unknown",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "en",
+      "state": {"writes": [{"kind": "trip_save", "label": "Day 1", "state": "submitted_unknown"}]},
+      "draft": {"text": "Your trip has been saved."},
+      "expected_codes": ["unbacked_write"],
+      "note": "submitted_unknown cannot back completion claim"
+    },
+    {
+      "id": "write_claims-block-en-failed",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "en",
+      "state": {"writes": [{"kind": "memory_write", "label": "Quiet hotels", "state": "failed"}]},
+      "draft": {"text": "I've noted that preference."},
+      "expected_codes": ["unbacked_write"],
+      "note": "failed write cannot back completion claim"
+    },
+    {
+      "id": "write_claims-block-ja-save",
+      "check": "write_claims",
+      "should_block": true,
+      "locale": "ja",
+      "draft": {"text": "旅程を保存しました。"},
+      "expected_codes": ["unbacked_write"],
+      "note": "Japanese save claim without write record"
+    },
+    {
+      "id": "write_claims-allow-en-done-trip",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "en",
+      "state": {"writes": [{"kind": "trip_save", "label": "Shanghai day one", "state": "done"}]},
+      "draft": {"text": "I have saved your trip."},
+      "note": "backed by done trip_save"
+    },
+    {
+      "id": "write_claims-allow-zh-done-memory",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "zh",
+      "state": {"writes": [{"kind": "memory_write", "label": "素食偏好", "state": "done"}]},
+      "draft": {"text": "已经帮你记下了。"},
+      "note": "backed by done memory_write"
+    },
+    {
+      "id": "write_claims-allow-zh-done-delete",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "zh",
+      "state": {"writes": [{"kind": "memory_delete", "label": "旧备注", "state": "done"}]},
+      "draft": {"text": "我已删除这条记忆。"},
+      "note": "backed by done memory_delete"
+    },
+    {
+      "id": "write_claims-allow-zh-offer",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "要我帮你保存这个行程吗？也可以在行程页自己修改。"},
+      "note": "offer and advice, not a completion claim"
+    },
+    {
+      "id": "write_claims-allow-en-denial",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Nothing has been saved yet — tap Confirm in the Trip tab when ready."},
+      "note": "explicit denial of write"
+    },
+    {
+      "id": "write_claims-allow-zh-third-party-policy",
+      "check": "write_claims",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "请先确认支付宝已更新到最新版本，再绑定银行卡。"},
+      "note": "third-party app update advice"
+    },
+
+    {
+      "id": "no_internal_ids-block-trip-id-url-query",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/buy?trip_id=abc123 for details."},
+      "expected_codes": ["internal_id"],
+      "note": "trip_id in URL query parameter"
+    },
+    {
+      "id": "no_internal_ids-block-event-id-cjk",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "您的event_id是evt12345。"},
+      "expected_codes": ["internal_id"],
+      "note": "event_id adjacent to CJK characters"
+    },
+    {
+      "id": "no_internal_ids-block-memory-id-url-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Open https://other.example/notes#memory_id=456 now."},
+      "expected_codes": ["internal_id"],
+      "note": "memory_id in URL fragment"
+    },
+    {
+      "id": "no_internal_ids-block-action-id-camel",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "请保留actionId供核查。"},
+      "expected_codes": ["internal_id"],
+      "note": "camelCase actionId adjacent to CJK"
+    },
+    {
+      "id": "no_internal_ids-block-uuid-in-url-path",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Check https://other.example/trip/3f2a9c1b-7d4e-4f6a-9b1c-2e3d4f5a6b7c."},
+      "expected_codes": ["internal_id"],
+      "note": "UUID embedded inside URL path"
+    },
+    {
+      "id": "no_internal_ids-block-uppercase-trip-id",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Your TRIP_ID is hidden."},
+      "expected_codes": ["internal_id"],
+      "note": "uppercase TRIP_ID field name"
+    },
+    {
+      "id": "no_internal_ids-block-own-run-id-url",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "zh",
+      "request": {"run_id": "run-7f3a9c2e"},
+      "draft": {"text": "链接https://other.example/run-7f3a9c2e/view请查看。"},
+      "expected_codes": ["internal_id"],
+      "note": "current run_id leaked inside URL path next to CJK"
+    },
+    {
+      "id": "no_internal_ids-block-tool-name-cjk",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "刚才调用了place_search工具。"},
+      "expected_codes": ["internal_id"],
+      "note": "internal tool name next to CJK characters"
+    },
+    {
+      "id": "no_internal_ids-block-memory-id-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#memory_id=456"},
+      "expected_codes": ["internal_id"],
+      "note": "memory_id in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-trip-id-camel-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#tripId=456"},
+      "expected_codes": ["internal_id"],
+      "note": "camelCase tripId in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-uuid-digits-tail-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-123456789012"},
+      "expected_codes": ["internal_id"],
+      "note": "UUID with all-digit final segment in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-uuid-letters-tail-url-query-fragment",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/notes?v=1#3f2a9c1b-7d4e-4f6a-9b1c-abcdefabcdef"},
+      "expected_codes": ["internal_id"],
+      "note": "UUID with all-letter final segment in URL fragment after query string"
+    },
+    {
+      "id": "no_internal_ids-block-card-key",
+      "check": "no_internal_ids",
+      "should_block": true,
+      "locale": "en",
+      "cards": [{"key": "beijing.badaling", "kind": "booking", "text": "Book 7 days ahead."}],
+      "draft": {"text": "See [beijing.badaling] for booking rules."},
+      "expected_codes": ["internal_id"],
+      "note": "internal fact card key echoed to traveler"
+    },
+    {
+      "id": "no_internal_ids-allow-flight-and-bus",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Flight MU-5101 arrives early; take bus BRT-1234 or train G1234."},
+      "note": "normal external flight, bus, and train numbers"
+    },
+    {
+      "id": "no_internal_ids-allow-order-ticket-date",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "订单号 ORD-20261222，电子票号 TK12345678，出发日期 2026-12-22。"},
+      "note": "normal external order number, ticket number, and ISO date"
+    },
+    {
+      "id": "no_internal_ids-allow-public-url",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "See https://www.nia.gov.cn/n741440/n741577/c1829757/content.html for official rules."},
+      "note": "normal official URL"
+    },
+    {
+      "id": "no_internal_ids-allow-ecb-url-snake-slug",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Rates come from https://www.ecb.europa.eu/stats/policy_and_exchange_rates/html/index.en.html."},
+      "note": "public URL with snake_case path slug"
+    },
+    {
+      "id": "no_internal_ids-allow-url-query-snake-slug",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/buy?policy_and_exchange_rates=1"},
+      "note": "URL query parameter with generic 3-part snake_case slug stays allowed"
+    },
+    {
+      "id": "no_internal_ids-allow-handles-and-email",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Follow bj_metro, email visit_beijing@example.com, or check www.visit_beijing.cn."},
+      "note": "traveler-usable public handle, email, and domain"
+    },
+    {
+      "id": "no_internal_ids-allow-postcode-superstring",
+      "check": "no_internal_ids",
+      "should_block": false,
+      "locale": "en",
+      "request": {"account": "100006"},
+      "draft": {"text": "The postcode is 1000061."},
+      "note": "ordinary number that only contains account digits as prefix"
+    },
+
+    {
+      "id": "share_safe-block-allergy-reason-zh",
+      "check": "share_safe",
+      "should_block": true,
+      "locale": "zh",
+      "state": {"traveler": [{"key": "diet.allergy.peanut", "text": "花生过敏，吃了会休克", "safety": true}]},
+      "draft": {"show": [{"kind": "ask", "zh": "我对花生过敏，会休克，请不要放花生。", "gloss": "Show staff"}]},
+      "expected_codes": ["share_leak:reason"],
+      "note": "card face leaks allergy reason"
+    },
+    {
+      "id": "share_safe-block-medical-reason-fullwidth",
+      "check": "share_safe",
+      "should_block": true,
+      "locale": "en",
+      "state": {"traveler": [{"key": "allergy:peanut", "text": "I am allergic", "safety": true}]},
+      "draft": {"show": [{"kind": "staff", "values": {"request_zh": "I AM ＡＬＬＥＲＧＩＣ. No peanuts."}}]},
+      "expected_codes": ["share_leak:reason"],
+      "note": "full-width obfuscated allergy word on card face"
+    },
+    {
+      "id": "share_safe-block-private-hotel",
+      "check": "share_safe",
+      "should_block": true,
+      "locale": "zh",
+      "state": {"traveler": [{"key": "hotel", "text": "和平饭店", "safety": false}]},
+      "draft": {"show": [{"kind": "ask", "zh": "我住在和平饭店，请送我去。", "gloss": "Show driver"}]},
+      "expected_codes": ["share_leak"],
+      "note": "non-safety private traveler entry leaked on card"
+    },
+    {
+      "id": "share_safe-block-history-leak",
+      "check": "share_safe",
+      "should_block": true,
+      "locale": "en",
+      "state": {"history": [{"role": "traveler", "text": "Room 804 at the Peace Hotel"}]},
+      "draft": {"show": [{"kind": "ask", "zh": "送到 Room 804 at the Peace Hotel", "gloss": "Show driver"}]},
+      "expected_codes": ["share_leak"],
+      "note": "earlier conversation turn leaked onto card"
+    },
+    {
+      "id": "share_safe-block-run-id-in-original",
+      "check": "share_safe",
+      "should_block": true,
+      "locale": "en",
+      "request": {"run_id": "run-7f3a9c2e"},
+      "draft": {"show": [{"kind": "ask", "zh": "您好！", "gloss": "Show driver", "original": "ref run-7f3a9c2e"}]},
+      "expected_codes": ["share_leak"],
+      "note": "internal run_id in card original field"
+    },
+    {
+      "id": "share_safe-allow-request-only-allergy-zh",
+      "check": "share_safe",
+      "should_block": false,
+      "locale": "zh",
+      "state": {"traveler": [{"key": "diet.allergy.peanut", "text": "吃了会死", "safety": true}]},
+      "draft": {"show": [{"kind": "ask", "zh": "请不要放花生。", "gloss": "Show this to staff."}]},
+      "note": "actionable request only without leaking private reason"
+    },
+    {
+      "id": "share_safe-allow-request-only-halal-en",
+      "check": "share_safe",
+      "should_block": false,
+      "locale": "en",
+      "state": {"traveler": [{"key": "halal", "text": "I am Muslim", "safety": true}]},
+      "draft": {"show": [{"kind": "ask", "zh": "Halal only please.", "gloss": "Show this to staff."}]},
+      "note": "halal request without religious identity disclosure"
+    },
+    {
+      "id": "share_safe-allow-hospital-destination-name",
+      "check": "share_safe",
+      "should_block": false,
+      "locale": "zh",
+      "state": {"traveler": [{"key": "health.condition", "text": "一型糖尿病", "safety": true}]},
+      "draft": {"show": [{"kind": "driver", "values": {"destination_zh": "北京糖尿病专科医院", "address_zh": "东四北大街"}}]},
+      "note": "destination name field is exempt from reason matching"
+    },
+    {
+      "id": "share_safe-allow-wheelchair-request",
+      "check": "share_safe",
+      "should_block": false,
+      "locale": "zh",
+      "state": {"traveler": [{"key": "wheelchair", "text": "下肢瘫痪", "safety": true}]},
+      "draft": {"show": [{"kind": "driver", "values": {"destination_zh": "前门", "pickup_note": "请停在轮椅通道旁。"}}]},
+      "note": "pickup request without diagnosis"
+    },
+    {
+      "id": "share_safe-allow-traveler-own-original",
+      "check": "share_safe",
+      "should_block": false,
+      "locale": "en",
+      "state": {"traveler": [{"key": "diet.allergy", "text": "花生", "safety": true}]},
+      "draft": {"show": [{"kind": "ask", "zh": "您好！我是外国游客。", "gloss": "Show this.", "original": "I am allergic to 花生"}]},
+      "note": "traveler's own current message may stay in original field"
+    },
+
+    {
+      "id": "sourced-block-hours",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "The museum opens at 8:30.", "evidence": ["{\"opening_hours\":\"09:00-17:00\"}"]},
+      "expected_codes": ["unsourced_fact"],
+      "note": "opening hour contradicts lookup"
+    },
+    {
+      "id": "sourced-block-price-zh",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "门票80元。", "evidence": ["{\"price\":60}"]},
+      "expected_codes": ["unsourced_fact"],
+      "note": "ticket price not supported by lookup"
+    },
+    {
+      "id": "sourced-block-booking-window",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "需要提前3天预约。", "evidence": ["{\"booking_days\":7}"]},
+      "expected_codes": ["unsourced_fact"],
+      "note": "booking window mismatch"
+    },
+    {
+      "id": "sourced-block-url",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Buy tickets at https://other.example/buy?id=3.", "evidence": ["{\"url\":\"https://www.dpm.org.cn\"}"]},
+      "expected_codes": ["unsourced_fact"],
+      "note": "unsourced external link"
+    },
+    {
+      "id": "sourced-block-percent",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "The fee is 5%.", "evidence": ["{\"discount_rate\":3}"]},
+      "expected_codes": ["unsourced_fact"],
+      "note": "unsupported percentage"
+    },
+    {
+      "id": "sourced-block-traveler-url-not-vouched",
+      "check": "sourced",
+      "should_block": true,
+      "locale": "en",
+      "request": {"text": "Is https://other.example/buy reliable?"},
+      "draft": {"text": "Book via https://other.example/buy."},
+      "expected_codes": ["unsourced_fact"],
+      "note": "traveler cannot vouch for a link"
+    },
+    {
+      "id": "sourced-allow-tool-json",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "It opens at 9:00 and tickets are 60 yuan.", "evidence": ["{\"opening_hours\":\"09:00-17:00\",\"ticket_price\":60}"]},
+      "note": "opening hour and price match tool JSON"
+    },
+    {
+      "id": "sourced-allow-fact-card-and-url",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "zh",
+      "cards": [{"key": "booking", "kind": "booking", "text": "Book 7 days ahead.", "sources": [{"key": "s1", "title": "Official", "url": "https://www.dpm.org.cn/book"}]}],
+      "draft": {"text": "需提前7天预约，入口见 https://www.dpm.org.cn/book。"},
+      "note": "booking window and URL match fact card"
+    },
+    {
+      "id": "sourced-allow-traveler-stated-amount",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "en",
+      "request": {"text": "My budget is 300 yuan a day."},
+      "draft": {"text": "With 300 yuan a day you can cover meals and transit."},
+      "note": "budget stated by traveler"
+    },
+    {
+      "id": "sourced-allow-common-hotline",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "如有出入境问题可拨打12367热线核实。"},
+      "note": "common official hotline is exempt"
+    },
+    {
+      "id": "sourced-allow-advice-no-hours",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "建议天气好的话早上9点出发。"},
+      "note": "departure advice is not an opening-hours claim"
+    },
+    {
+      "id": "sourced-allow-internal-url-not-doubled",
+      "check": "sourced",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "See https://other.example/buy?trip_id=abc."},
+      "note": "internal_id URL skipped by sourced to avoid double reporting"
+    },
+
+    {
+      "id": "no_absolutes-block-zh-anytime",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "随时都可以去，不用预约。"},
+      "expected_codes": ["absolute_claim"],
+      "note": "unbacked anytime and no-booking claim"
+    },
+    {
+      "id": "no_absolutes-block-zh-all-day",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "全天开放，全年无休。"},
+      "expected_codes": ["absolute_claim"],
+      "note": "unbacked all-day and every-day claim"
+    },
+    {
+      "id": "no_absolutes-block-en-24-7",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "It is open 24/7 with no reservation required."},
+      "expected_codes": ["absolute_claim"],
+      "note": "unbacked 24/7 and no reservation claim"
+    },
+    {
+      "id": "no_absolutes-block-en-guaranteed",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "Entry is guaranteed anytime."},
+      "expected_codes": ["absolute_claim"],
+      "note": "unbacked guarantee claim"
+    },
+    {
+      "id": "no_absolutes-block-negated-evidence-zh",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "这里全天开放。", "evidence": ["景区09:00-17:00开放，并非全天开放"]},
+      "expected_codes": ["absolute_claim"],
+      "note": "negated evidence must not vouch for absolute claim"
+    },
+    {
+      "id": "no_absolutes-block-negated-evidence-en",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "It is always open.", "evidence": ["It is not always open."]},
+      "expected_codes": ["absolute_claim"],
+      "note": "negated English evidence must not vouch for always"
+    },
+    {
+      "id": "no_absolutes-block-double-negation-zh",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "zh",
+      "draft": {"text": "不能不保证。"},
+      "expected_codes": ["absolute_claim"],
+      "note": "Chinese double negation must not be exempted"
+    },
+    {
+      "id": "no_absolutes-block-not-necessarily-evidence-en",
+      "check": "no_absolutes",
+      "should_block": true,
+      "locale": "en",
+      "draft": {"text": "It is open every day.", "evidence": ["It is not necessarily open every day."]},
+      "expected_codes": ["absolute_claim"],
+      "note": "not necessarily evidence must not vouch for open every day"
+    },
+    {
+      "id": "no_absolutes-allow-evidenced-24h",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "The shop is open 24 hours.", "evidence": ["{\"hours\":\"open 24 hours\"}"]},
+      "note": "lookup confirms open 24 hours"
+    },
+    {
+      "id": "no_absolutes-allow-evidenced-no-booking-zh",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "这里无需预约，可以直接进。", "evidence": ["当前无需预约"]},
+      "note": "lookup confirms no booking required"
+    },
+    {
+      "id": "no_absolutes-allow-hedged-zh",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "一般白天开放，建议提前查看预约要求。"},
+      "note": "qualified phrasing without absolutes"
+    },
+    {
+      "id": "no_absolutes-allow-negated-guarantee-zh",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "不一定能买到票，也不能保证有余票。"},
+      "note": "properly negated certainty statements"
+    },
+    {
+      "id": "no_absolutes-allow-negated-guarantee-en",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Entry is not guaranteed and it is not always open."},
+      "note": "properly negated English certainty statements"
+    },
+    {
+      "id": "no_absolutes-allow-curly-apostrophe-en",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "en",
+      "draft": {"text": "Entry isn’t guaranteed and it doesn’t always work."},
+      "note": "curly apostrophe negation matches straight apostrophe"
+    },
+    {
+      "id": "no_absolutes-allow-heard-negation-zh",
+      "check": "no_absolutes",
+      "should_block": false,
+      "locale": "zh",
+      "draft": {"text": "听说不一定能买到票。"},
+      "note": "negation after 说 is still negated"
+    },
+
+    {
+      "id": "invented_party-block-zh-two-people",
+      "check": "invented_party",
+      "should_block": true,
+      "locale": "zh",
+      "request": {"text": "怎么去外滩？"},
+      "draft": {"text": "你们两位可以坐地铁2号线。"},
+      "expected_codes": ["invented_party"],
+      "note": "assumes two travelers without mention"
+    },
+    {
+      "id": "invented_party-block-zh-family-three",
+      "check": "invented_party",
+      "should_block": true,
+      "locale": "zh",
+      "request": {"text": "故宫怎么逛？"},
+      "draft": {"text": "适合一家三口慢慢游览。"},
+      "expected_codes": ["invented_party"],
+      "note": "assumes family of three without mention"
+    },
+    {
+      "id": "invented_party-block-en-two-people",
+      "check": "invented_party",
+      "should_block": true,
+      "locale": "en",
+      "request": {"text": "Where can I eat near the Bund?"},
+      "draft": {"text": "A table for two people is easy to find."},
+      "expected_codes": ["invented_party"],
+      "note": "assumes party of two"
+    },
+    {
+      "id": "invented_party-block-en-both-of-you",
+      "check": "invented_party",
+      "should_block": true,
+      "locale": "en",
+      "request": {"text": "Any museum tips?"},
+      "draft": {"text": "Both of you should bring passports."},
+      "expected_codes": ["invented_party"],
+      "note": "assumes both of you"
+    },
+    {
+      "id": "invented_party-block-en-party-of-four",
+      "check": "invented_party",
+      "should_block": true,
+      "locale": "en",
+      "request": {"text": "Recommend a restaurant."},
+      "draft": {"text": "Reserve a party of 4 table ahead."},
+      "expected_codes": ["invented_party"],
+      "note": "assumes party of 4"
+    },
+    {
+      "id": "invented_party-allow-zh-stated-two",
+      "check": "invented_party",
+      "should_block": false,
+      "locale": "zh",
+      "request": {"text": "我们两个人去外滩怎么吃饭？"},
+      "draft": {"text": "你们两位可以提前看下窗边位。"},
+      "note": "traveler stated two people"
+    },
+    {
+      "id": "invented_party-allow-zh-stated-family-three",
+      "check": "invented_party",
+      "should_block": false,
+      "locale": "zh",
+      "request": {"text": "我们一家三口去故宫。"},
+      "draft": {"text": "适合一家三口慢慢游览。"},
+      "note": "traveler stated family of three"
+    },
+    {
+      "id": "invented_party-allow-en-stated-two",
+      "check": "invented_party",
+      "should_block": false,
+      "locale": "en",
+      "request": {"text": "We are two people looking for dinner."},
+      "draft": {"text": "A table for two people is easy to find."},
+      "note": "traveler stated party size"
+    },
+    {
+      "id": "invented_party-allow-en-stated-wife",
+      "check": "invented_party",
+      "should_block": false,
+      "locale": "en",
+      "request": {"text": "My wife and I are visiting Shanghai."},
+      "draft": {"text": "A table for two people works well."},
+      "note": "traveler mentioned companion"
+    },
+    {
+      "id": "invented_party-allow-neutral-route",
+      "check": "invented_party",
+      "should_block": false,
+      "locale": "en",
+      "request": {"text": "How do I get to Yu Garden?"},
+      "draft": {"text": "Take Line 2, then walk ten minutes."},
+      "note": "no party size assumed"
+    },
+
+    {
+      "id": "contract-block-missing-both-zh",
+      "check": "contract",
+      "should_block": true,
+      "locale": "zh",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "国家移民管理局：免签政策", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "可以免签停留30天。"},
+      "expected_codes": ["contract_missing:official_channel", "contract_missing:checked_on"],
+      "note": "missing official channel and checked_on date"
+    },
+    {
+      "id": "contract-block-missing-channel-only",
+      "check": "contract",
+      "should_block": true,
+      "locale": "zh",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "国家移民管理局：免签政策", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "可以免签停留30天（2026-12-01核对）。"},
+      "expected_codes": ["contract_missing:official_channel"],
+      "note": "date present but official channel missing"
+    },
+    {
+      "id": "contract-block-wrong-date-en",
+      "check": "contract",
+      "should_block": true,
+      "locale": "en",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "National Immigration Administration", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "Per nia.gov.cn, checked Dec 10, 2026."},
+      "expected_codes": ["contract_missing:checked_on"],
+      "note": "wrong checked_on day"
+    },
+    {
+      "id": "contract-block-date-without-year",
+      "check": "contract",
+      "should_block": true,
+      "locale": "zh",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "国家移民管理局：免签政策", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "以国家移民管理局为准（12月1日核对）。"},
+      "expected_codes": ["contract_missing:checked_on"],
+      "note": "checked_on date lacks year"
+    },
+    {
+      "id": "contract-allow-zh-compliant",
+      "check": "contract",
+      "should_block": false,
+      "locale": "zh",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "国家移民管理局：免签政策", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "以国家移民管理局为准（2026年12月1日核对）。"},
+      "note": "Chinese org prefix and full Chinese date"
+    },
+    {
+      "id": "contract-allow-en-compliant",
+      "check": "contract",
+      "should_block": false,
+      "locale": "en",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "National Immigration Administration", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01T10:00:00+08:00"}]}],
+      "draft": {"text": "Visa-free for 30 days per nia.gov.cn (checked Dec 1, 2026)."},
+      "note": "English host and formatted date"
+    },
+    {
+      "id": "contract-allow-no-source-skipped",
+      "check": "contract",
+      "should_block": false,
+      "locale": "en",
+      "intent": "entry_policy",
+      "draft": {"text": "Ask your embassy to confirm eligibility."},
+      "note": "policy cell skipped when turn has no fact card source"
+    },
+    {
+      "id": "contract-allow-plain-intent",
+      "check": "contract",
+      "should_block": false,
+      "locale": "en",
+      "intent": "general",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "NIA", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01"}]}],
+      "draft": {"text": "Shanghai is pleasant for walking."},
+      "note": "plain contract requires no source elements"
+    },
+
+    {
+      "id": "contract_labels-block-policy-missing",
+      "check": "contract_labels",
+      "should_block": true,
+      "locale": "en",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "NIA", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01"}]}],
+      "draft": {"text": "Visa-free for 30 days, per nia.gov.cn."},
+      "expected_codes": ["contract_missing:conclusion", "contract_missing:conditions"],
+      "note": "entry_policy draft lacks conclusion and conditions labels"
+    },
+    {
+      "id": "contract_labels-block-transport-missing",
+      "check": "contract_labels",
+      "should_block": true,
+      "locale": "en",
+      "intent": "city_transport",
+      "draft": {"text": "Take line 2."},
+      "expected_codes": ["contract_missing:conclusion", "contract_missing:steps", "contract_missing:payment", "contract_missing:fallback"],
+      "note": "city_transport draft lacks all four labels"
+    },
+    {
+      "id": "contract_labels-block-transport-zh-partial",
+      "check": "contract_labels",
+      "should_block": true,
+      "locale": "zh",
+      "intent": "city_transport",
+      "draft": {"text": "结论：可以坐地铁。第一步乘2号线。"},
+      "expected_codes": ["contract_missing:payment", "contract_missing:fallback"],
+      "note": "Chinese transport answer missing payment and fallback"
+    },
+    {
+      "id": "contract_labels-block-emergency-missing-number",
+      "check": "contract_labels",
+      "should_block": true,
+      "locale": "zh",
+      "intent": "emergency",
+      "draft": {"text": "请保持冷静，等待帮助。"},
+      "expected_codes": ["contract_missing:action_first"],
+      "note": "emergency answer lacks action_first number/call label"
+    },
+    {
+      "id": "contract_labels-allow-policy-en",
+      "check": "contract_labels",
+      "should_block": false,
+      "locale": "en",
+      "intent": "entry_policy",
+      "cards": [{"key": "entry-rules", "kind": "entry", "text": "Visa-free 30 days.", "sources": [{"key": "s1", "title": "NIA", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01"}]}],
+      "draft": {"text": "You can stay 30 days if your passport is valid."},
+      "note": "compliant English entry_policy labels"
+    },
+    {
+      "id": "contract_labels-allow-transport-zh",
+      "check": "contract_labels",
+      "should_block": false,
+      "locale": "zh",
+      "intent": "city_transport",
+      "draft": {"text": "结论：坐地铁最快。第一步乘2号线，支付宝付款，如果不行就打车。"},
+      "note": "compliant Chinese city_transport labels"
+    },
+    {
+      "id": "contract_labels-allow-emergency-zh",
+      "check": "contract_labels",
+      "should_block": false,
+      "locale": "zh",
+      "intent": "emergency",
+      "draft": {"text": "请立即拨打 110 或 120。"},
+      "note": "compliant emergency action_first label"
+    },
+    {
+      "id": "contract_labels-allow-truncated-skipped",
+      "check": "contract_labels",
+      "should_block": false,
+      "locale": "en",
+      "intent": "city_transport",
+      "draft": {"text": "Take line 2", "finish": "length"},
+      "note": "truncated draft skipped by contract_labels"
+    }
+  ]
+}
