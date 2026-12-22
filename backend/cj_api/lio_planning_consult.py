@@ -40,6 +40,10 @@ _PLAN_WORDS = re.compile(
     re.I)
 
 
+_ZH_FOOD_PLACE = r'(?:餐厅|饭店|火锅店|餐馆|馆子)'
+_ZH_STAY_PLACE = r'(?:酒店|宾馆|民宿)'
+_ZH_VISIT_PLACE = r'(?:景点|地方|公园|博物馆|景区|动物园)'
+
 # #2807: what lets a turn through. A request form anywhere keeps it in the plan flow, even with a question word.
 # English words are delimited by (?<![a-z]) / (?![a-z]) rather than \b, so they also count next to Chinese characters
 # (\b does not fire between a Chinese character and a Latin letter). Curly apostrophes are straightened first.
@@ -49,11 +53,53 @@ _REQUEST = re.compile(
     r'能不能别|可不可以不|可以不去|能不去|帮我|给我|砍|删|替换|保留|缩短|压缩|延长|合并|改天|推迟|延后|提前出发|顺路|'
     r'比较好|更好|更值得|值得加|有没有必要|有没有可能|有没有办法|哪天|哪一天|出发|'
     r'再来|再去|还有别的|别的景点|其他景点|推荐|建议|怎么玩|玩几天|待几天|呆几天|几天合适|先去|后去|最后|第一站|'
+    r'比较(?:省时间|快|好|方便|合适)|最快|最省时间|最方便|跳过|'
+    r'几点(?:去|到(?!几点|站)|进|入|回|吃|逛|爬|玩|看|排|集合)|'
+    r'去哪(?:家|里(?!买|订|购|取|换|寄|存|办|坐|乘|打|找|看病|上|充|退)|'
+    r'儿(?!买|订|购|取|换|寄|存|办|坐|乘|打|找|看病|上|充|退)|'
+    r'(?!买|订|购|取|换|寄|存|办|坐|乘|打|找|看病|上|充|退|里|儿))|'
+    rf'(?:找|挑|选)(?:一?家|个).{{0,6}}(?:{_ZH_FOOD_PLACE}|{_ZH_STAY_PLACE}|景点)|'
+    rf'(?:哪家|哪个)(?:{_ZH_FOOD_PLACE}|{_ZH_STAY_PLACE})|'
+    rf'(?:去|看|逛|换).{{0,4}}(?:别的|其他).{{0,4}}(?:{_ZH_VISIT_PLACE}|{_ZH_FOOD_PLACE}|{_ZH_STAY_PLACE})|'
+    rf'(?:去|逛|换|改去|换成).{{0,4}}免费的?{_ZH_VISIT_PLACE}|'
+    rf'(?:有哪些|有什么|推荐).{{0,6}}(?:便宜的?|性价比高|好玩|值得去|不错).{{0,4}}(?:{_ZH_STAY_PLACE}|{_ZH_FOOD_PLACE}|{_ZH_VISIT_PLACE})|'
+    r'(?:附近|这里|哪里).{0,6}(?:好吃又便宜|便宜又好吃)|'
+    r'(?:住|订|定)(?:哪|这家|那家)|'
+    r'(?:早饭|早餐|午饭|午餐|中饭|晚饭|晚餐|夜宵|早上|中午|晚上|今晚)吃(?:什么|啥)|'
+    r'(?:先|再|改|换|不如)(?:去|吃)(?:餐厅|吃饭|火锅|川菜|早饭|午饭|晚饭)|'
+    r'(?:去逛|逛(?!.{0,8}(?:需要|要|多少|门票|预约|排队|开门|开放|关门|闭馆)))(?:动物园|公园|博物馆|景点|景区)|'
+    r'去(?:动物园|公园|博物馆)玩(?!.{0,8}(?:需要|要|多少|门票|预约|排队|开门|开放|关门|闭馆))|'
+    r'吃辣的还是|还是(?:去|吃|坐|打车|住|订|选)|'
+    r'还(?:去|逛|玩|爬)|去不去|不用去|就不去|'
+    r'(?:如果|要是|.{1,8}的话)(?!.{0,12}(?:怎么去|多少钱|要多久|多久|需要|要带|带什么|开门|开放|关门|闭馆|安全|冷不冷|热不热))'
+    r'.{0,12}(?:(?<!怎么)去|逛|玩|换|改|算了|不去)|'
+    r'(?:一?开门|开馆|关门|闭馆).{0,4}(?:就|的时候).{0,6}(?:去|进|逛|玩)|'
+    r'(?:玩|逛).{0,4}(?:[一二两三四五六七八九十\d]+个?小时)|'
+    r'(?:预约|订|定)(?:周[一二三四五六日天]|明天|后天|上午|下午|晚上|.{0,4}场次|这家|那家)|'
+    r'(?:门口|几点|在哪|哪里).{0,4}集合|集合(?:行吗|行不行|好吗|好不好|吗)|'
+    r'要买(?:[两三四五六七八九十\d]+天)|'
     r"(?<![a-z])(?:let'?s|let us|we|we'd|we'll|we're|us|our|ours|i'd|i want|i would|prefer\w*|as well|also|too|"
     r'shorten\w*|lengthen\w*|leave out|stay(?:ing)? longer|start (?:later|earlier)|first|last|next|recommend\w*|suggest\w*|'
     r'please|make it|put|more|less|possible|ok|okay|alright|have to|has to|need to go|any way|anyway|room for|which day|'
     r'better|best|worth|ditch|switch|postpone|delay|enough|both|order|sleep in|on the way|have time|time for|full day|'
-    r'half day|make sense|instead|rather|skip|cut|squeeze|fit)(?![a-z])|'
+    r'half day|make sense|instead|rather|skip|cut|squeeze|fit|'
+    r'(?:expensive|cost too much|visit|go to|do)\b.{0,24}free (?:park|museum|zoo|attraction|temple|place)|free and fun|'
+    r"(?:where|what)(?:'s| is) a (?:good|cheap) (?:place|area|hotel|restaurant)|(?:good|cheap) (?:place|area) to (?:eat|stay)|"
+    r'what if (?:it rains|it snows|the weather|(?:it|they|the [\w -]{1,24}) (?:is|are) closed)|'
+    r'how many (?:days|nights|hours) (?:do|should|will) (?:i|we) (?:need|stay|spend)|'
+    r'(?:stay|spend) (?:for )?(?:\d+|a|one|two|three|four|five|six|seven) (?:hours?|days?|nights?)|'
+    r'(?:go to|visit) .{1,40} for (?:\d+|one|two|three|four|five|six|seven) hours?|'
+    r'(?:book|reserve) (?:(?:\d+|two|three|four|five|six|seven) (?:days?|nights?|hours?)|'
+    r'(?:a |the )?(?:(?:different|another|this|that) (?:hotel|room|restaurant|table)|'
+    r'\d{1,2}(?::\d{2})?\s*(?:am|pm)\s+(?:table|room|hotel|flight|train\b(?! ticket))|flight|train\b(?! ticket))|'
+    r'for (?:\d|tomorrow|tonight|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening|two|three|four))|'
+    r'(?:eat (?:lunch|dinner|breakfast|supper|hotpot)|(?:can|could|should|may|where should) (?:i|we) '
+    r'(?:have (?:lunch|dinner|breakfast|supper|hotpot)|eat at)|(?:stay|eat|dine|sleep) (?:at )?(?:another|a different))|'
+    r'(?:what time|when) should i|where should i (?:eat|go|stay|visit|book|dine|sleep)|'
+    r'which (?:hotel|restaurant|place|attraction|museum|park|zoo|day|one|city|area|time|slot|train|flight)\b[^?]{0,24} should i|'
+    r'what should i (?:eat|do|visit|see|book|pick|choose|skip)|'
+    r'should i (?:go|visit|eat|have|stay|spend|arrive|depart|leave|start|do|see|choose|pick|'
+    r'(?:book|reserve) (?:a |the )?(?:hotel|room|table|restaurant|flight|train\b(?! ticket)|this|that|another|different|for )))(?![a-z])|'
     r'(?<![a-z])(?:can|could|would|shall|should|will) (?:we|you|it be)(?![a-z])',
     re.I)
 _FACT_QUESTION = re.compile(
@@ -95,7 +141,8 @@ _TRANSIT = re.compile(
 _TRANSIT_DETAIL = re.compile(
     r'多久|多长时间|几号线|有没有|有(?:地铁|公交|高铁|火车|大巴|缆车|索道)吗|哪里|哪儿|'
     r'\b(?:how long|how far|how do i get|when|where|is there|are there|available|fare|runs?|running|stops?)\b', re.I)
-_DIRECT_CONNECTION = re.compile(r'can i take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway) to .+', re.I)
+_DIRECT_CONNECTION = re.compile(
+    r'can i take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway) to (?P<dest>.+)', re.I)
 _MODE_EDIT = re.compile(r'改\s*(?:乘|坐|搭|骑|用|打|开)|换\s*(?:坐|搭|用)')
 
 # Both halves must describe payment. Never drop an arbitrary "or ..." clause.
@@ -120,11 +167,15 @@ _VISIT_EDIT = re.compile(
     rf'改\s*去|改在{_HOURS_ANCHOR}(?![^？?。！!，,]{{0,8}}(?:买|订|购|预约|取|换票))|(?:改在|调到|推后).{{0,24}}(?:去|参观|到达|入园)|'
     rf'{_HOURS_ANCHOR}(?:[半一二两三四五六七八九十\d]+(?:个?小时|分钟))?'
     r'(?:再|就|才)?(?:过去|去|到达?|参观|入园)(?:可以|行不行|行|好)?[吗呢吧]?$|'
-    rf'\b(?:can|could|should|may) i (?:visit (?!(?:free of charge|for free)\b)(?:{_EN_OBJECT})?|(?:arrive|depart|go|come|leave) )'
-    r'(?:just |(?:an?|one|two|\d+) (?:hours?|minutes?) )?(?:before|after) (?:opening|closing)(?: time)?$', re.I)
+    rf'\b(?:can|could|should|may) i (?:visit (?!(?:free of charge|for free)\b)(?:{_EN_OBJECT})?|'
+    rf'(?:arrive|depart|go|come|leave) (?:(?:to|at) (?:the )?(?:[\w\'-]+ ){{1,4}}|there )?)'
+    rf'(?:(?:just |(?:an?|one|two|\d+) (?:hours?|minutes?) )?(?:before|after) (?:opening|closing)(?: time)?|'
+    rf'(?:when|after|before) (?:it|they|the [\w -]{{1,24}}) (?:opens?|closes?))$', re.I)
 _VISIT_TIME_EDIT = re.compile(r'(?:参观|游览|到访|入园|游玩)时间[^？?。！!，,]{0,6}(?:改在|改到|调到|调整到|推后|提前|换到)')
 # Replacing where to eat or stay is a change to the plan, even next to a price question.
-_SWAP_PLACE = re.compile(r'(?:换|改)(?:成|到|去)?(?:这家|那家|另一家|别的|其他|个)?(?:餐厅|饭店|酒店|宾馆|景点|地方)')
+_SWAP_PLACE = re.compile(
+    rf'(?:换|改)(?:成|到|去)?(?:[这那哪]?[一家]?|另一家?|别的|其他|室内的?|个)?'
+    rf'(?:{_ZH_FOOD_PLACE}|{_ZH_STAY_PLACE}|景点|地方)')
 # "and then" is one connective: split on "and" and "then" apart and an empty clause is left between them.
 _JOIN = re.compile(r'\b(?:and (?:then|still)|but still|or (?:should|can|could|may) i|and|or|but|then)\b|另外|并且|以及', re.I)
 
@@ -198,6 +249,17 @@ _PAY_OR = re.compile(rf'\b({_PAY_HOW})\s+(?:or|and)\s+(?=(?:{_PAY_PREP} )?{_PAY_
 _VENUE = re.compile(r'(?:景点|景区|公园|博物馆|餐厅|\b(?:museum|park|zoo|restaurant|attraction))$', re.I)
 
 
+_SECOND_VISIT = re.compile(r"(?:(?:can|could|may|should) i )?(?:go to|visit) .+", re.I)
+
+
+def _direct_connection(part):
+    match = _DIRECT_CONNECTION.fullmatch(part)
+    if not match:
+        return False
+    dest = match['dest'].strip()
+    return _named(dest) or dest.casefold().removeprefix('the ') == 'airport'
+
+
 def _changes_visit(part):
     if _VISIT_TIME_EDIT.search(part) or _SWAP_PLACE.search(part):
         return True
@@ -205,6 +267,8 @@ def _changes_visit(part):
     actions = [action.strip() for action in _JOIN.split(part) if action.strip()]
     for index, action in enumerate(actions):
         if _VISIT_EDIT.search(action):
+            return True
+        if len(actions) > 1 and index > 0 and _SECOND_VISIT.fullmatch(action):
             return True
         # A leading ride can share a subject with a fare or access condition.
         # Require evidence in each continuation; a new ride is its own request.
@@ -310,7 +374,7 @@ def plain_fact_question(text):
             continue
         if not transit:
             return False
-        if not _TRANSIT_DETAIL.search(part) and not (len(clauses) == 1 and _DIRECT_CONNECTION.fullmatch(part)):
+        if not _TRANSIT_DETAIL.search(part) and not (len(clauses) == 1 and _direct_connection(part)):
             return False
     return bool(clauses)
 
