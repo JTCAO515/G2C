@@ -9,6 +9,7 @@ export function tripStarter() {
 }
 
 export function mountProviders({ root, methods, providers, locale, onLink }) {
+  // Other site languages (fr/ja/ru/es/ko/ar) safely fall back to en until provider-login supports 7 languages.
   const chinese = locale() === 'zh';
   const trip = tripStarter();
   const unavailable = [];

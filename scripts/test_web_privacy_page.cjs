@@ -268,7 +268,7 @@ test("anchor problems are reported clearly", () => {
 
 test("a link to an anchor lands on the text in the language shown, Chinese or English", () => {
   const html = build(FIXTURE).html;
-  for (const [lang, article] of [["zh", "zh"], ["en", "en"], ["ar", "en"]]) {
+  for (const [lang, article] of [["zh", "zh"], ["en", "en"], ["ar", "en"], ["ja", "en"], ["ko", "en"], ["fr", "en"], ["ru", "en"], ["es", "en"]]) {
     for (const anchor of REQUIRED_ANCHORS) {
       const { nodes, articles, scrolled } = openPage(html, lang, `#${anchor}`);
       assert.equal(scrolled.length, 1, `${lang} #${anchor}`);
@@ -319,6 +319,14 @@ test("the page is in Chinese and English only; other languages fall back to Engl
       assert.ok(d.privacyPage.fallback.trim(), `${lang} explains the fallback to English`);
       assert.equal(note.textContent, d.privacyPage.fallback);
       assert.equal(note.hidden, false, lang);
+      if (lang === "ja") {
+        assert.match(d.privacyPage.fallback, /中国語.*優先/);
+        assert.match(d.privacyPage.fallback, /英語/);
+      }
+      if (lang === "ko") {
+        assert.match(d.privacyPage.fallback, /중국어.*우선/);
+        assert.match(d.privacyPage.fallback, /영어/);
+      }
     }
   }
 });

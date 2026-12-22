@@ -20,6 +20,14 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="travel-tools.css">
+  <style>
+    :lang(ja) { --font: "Onest", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", system-ui, sans-serif; }
+    :lang(ko) { --font: "Onest", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+    :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { letter-spacing: 0; line-height: 1.24; }
+    :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { word-break: keep-all; overflow-wrap: anywhere; }
+    .hero:lang(ja) h1, .hero:lang(ko) h1 { font-size: clamp(44px, 5vw, 72px); line-height: 1.2; letter-spacing: 0; }
+    @media (max-width: 720px) { .hero:lang(ja) h1, .hero:lang(ko) h1 { font-size: clamp(32px, 9.5vw, 50px); } }
+  </style>
 </head>
 <body class="landing">
   <header class="top">
@@ -44,9 +52,10 @@
         <div class="languages">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
           <select class="lang" id="lang-select">
-            <option value="en">English</option><option value="zh">简体中文</option>
-            <option value="ru">Русский</option><option value="es">Español</option>
-            <option value="ar">العربية</option><option value="fr">Français</option>
+            <option value="en" lang="en">English</option><option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ru" lang="ru">Русский</option><option value="es" lang="es">Español</option>
+            <option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">Français</option>
+            <option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option>
           </select>
         </div>
         <a class="btn sign-in" href="/login" target="_blank" rel="noopener">
