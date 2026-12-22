@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 import psycopg
 
@@ -17,6 +17,10 @@ from cj_api.lio_harness.router import Route
 from cj_api.lio_harness.testing import TableTools
 import cj_api.lio_memory_write_port as port_module
 from cj_api.lio_memory_write_port import MemoryWritePort
+from cj_cleanup.postgres import (
+    CommitUnknown as CleanupCommitUnknown,
+    Unavailable as CleanupUnavailable,
+)
 from cj_memory.domain import (
     CommitUnknown as MemoryCommitUnknown,
     Conflict as MemoryConflict,
@@ -25,6 +29,7 @@ from cj_memory.domain import (
     Unavailable as MemoryUnavailable,
 )
 from cj_memory.operation import OperationWithheld as MemoryOperationWithheld
+from cj_memory.runtime import RuntimeUnknown
 from cj_memory_jobs.codec import (
     CommitUnknown as JobCommitUnknown,
     Conflict as JobConflict,
@@ -38,21 +43,27 @@ from cj_strict_json import compact
 from cj_trip.domain import CommitUnknown as TripCommitUnknown, Denied
 
 
-def _receipt(operation_id, item_id='item-uuid-12345678', version=1, status='active'):
-    return Receipt(operation_id, item_id, version, status, hashlib.sha256(operation_id.encode()).hexdigest())
+def _receipt(operation_id, item_id='item-uuid-12345678', version=1, status='active', *,
+             raw=None, input_sha256=None):
+    digest = (input_sha256 if input_sha256 is not None
+              else hashlib.sha256(raw if raw is not None else operation_id.encode()).hexdigest())
+    return Receipt(operation_id, item_id, version, status, digest)
 
 
-def _erasure_bytes(action_id, item_id='item-uuid-12345678', online_status='in_progress', stop_use='stopped'):
-    return compact(dict(
+def _erasure_bytes(action_id, item_id='item-uuid-12345678', online_status='in_progress', stop_use='stopped', *,
+                   operation_id=None, item_version=2, scope_epoch=5, steps=None, include_item_id=True):
+    payload = dict(
         action_id=action_id,
-        operation_id='memory-erasure-v1:' + 'a' * 64,
-        item_id=item_id,
-        item_version=2,
-        scope_epoch=5,
+        operation_id='memory-erasure-v1:' + 'a' * 64 if operation_id is None else operation_id,
+        item_version=item_version,
+        scope_epoch=scope_epoch,
         stop_use=stop_use,
         online_status=online_status,
-        steps=[],
-    ))
+        steps=[] if steps is None else steps,
+    )
+    if include_item_id:
+        payload['item_id'] = item_id
+    return compact(payload)
 
 
 def _operational_error(sqlstate):
@@ -172,12 +183,12 @@ class MemoryWritePortTests(unittest.TestCase):
         self._scan_sections_and_claims(status, self.write_action)
 
     def test_duplicate_submit_with_new_run_and_changed_or_malformed_payload_writes_once(self):
-        saved = _receipt(self.write_id, self.item_id, version=1, status='active')
         store = {}
 
         def save(raw):
             doc = json.loads(raw.decode('utf-8'))
             self.assertNotIn(doc['operation_id'], store)
+            saved = _receipt(doc['operation_id'], self.item_id, version=1, status='active', raw=raw)
             store[doc['operation_id']] = saved
             return saved
 
@@ -237,6 +248,8 @@ class MemoryWritePortTests(unittest.TestCase):
             JobCommitUnknown('u'),
             MessageCommitUnknown('u'),
             TripCommitUnknown('u'),
+            CleanupCommitUnknown('u'),
+            RuntimeUnknown('u'),
             ActionUnknown(self.write_id),
             MemoryOperationWithheld('precommit', self.write_id, True),
             JobOperationWithheld(self.write_id),
@@ -263,8 +276,8 @@ class MemoryWritePortTests(unittest.TestCase):
                 self._scan_sections_and_claims(status, self.write_action)
 
     def test_lookup_failure_never_permits_write_or_delete(self):
-        for err in (TimeoutError(), MemoryUnavailable('db down'), MemoryOperationWithheld('tx', None, True),
-                    _operational_error('08006')):
+        for err in (TimeoutError(), MemoryUnavailable('db down'), CleanupUnavailable('cleanup down'),
+                    MemoryOperationWithheld('tx', None, True), _operational_error('08006')):
             with self.subTest(kind='memory_write', err=repr(err)):
                 self.memory.reset_mock()
                 self.memory.query.side_effect = err
@@ -314,13 +327,82 @@ class MemoryWritePortTests(unittest.TestCase):
             (MemoryInvalidInput('bad input'), 'failed'),
             (MemoryUnavailable('unavailable'), 'failed'),
             (JobUnavailable('unavailable'), 'failed'),
+            (CleanupUnavailable('unavailable'), 'failed'),
             (MemoryOperationWithheld('late', self.write_id, True), 'submitted_unknown'),
+            (CleanupCommitUnknown('cleanup unknown'), 'submitted_unknown'),
+            (RuntimeUnknown('runtime unknown'), 'submitted_unknown'),
         ):
-            with self.subTest(cause=repr(cause)):
+            with self.subTest(cause=repr(cause), winner=False):
+                self.memory.reset_mock()
+                self.memory.query.side_effect = None
+                self.memory.query.return_value = None
                 self.memory.save_manual.side_effect = NotApplied(cause)
                 status = self.port.submit(self.write_action)
                 self.assertEqual(status.state, expected)
                 self._scan_sections_and_claims(status, self.write_action)
+
+        # P1-1: NotApplied must re-read the original action_id and honor a concurrent winner or id-conflict fallback.
+        winner = _receipt(self.write_id, self.item_id, 1, 'candidate')
+        for cause in (
+            MemoryConflict('action bytes differ'),
+            JobConflict('original delete action bytes differ'),
+        ):
+            with self.subTest(cause=repr(cause), winner=True):
+                self.memory.reset_mock()
+                self.memory.query.side_effect = [None, winner]
+                self.memory.save_manual.side_effect = NotApplied(cause)
+                status = self.port.submit(self.write_action)
+                self.assertEqual(status.state, 'proposed')
+                self.assertEqual(self.memory.query.call_args_list, [call(self.write_id)] * 2)
+                self._scan_sections_and_claims(status, self.write_action)
+            with self.subTest(cause=repr(cause), winner=False):
+                self.memory.reset_mock()
+                self.memory.query.side_effect = [None, None]
+                self.memory.save_manual.side_effect = NotApplied(cause)
+                status = self.port.submit(self.write_action)
+                self.assertEqual(status.state, 'submitted_unknown')
+                self.assertEqual(self.memory.query.call_args_list, [call(self.write_id)] * 2)
+                self._scan_sections_and_claims(status, self.write_action)
+
+        active_winner = _receipt(self.write_id, self.item_id, 1, 'active')
+        for cause in (
+            MemoryConflict('item version changed'),
+            MemoryInvalidInput('bad input'),
+            MemoryUnavailable('unavailable'),
+            JobUnavailable('unavailable'),
+            CleanupUnavailable('unavailable'),
+        ):
+            with self.subTest(cause=repr(cause), winner=True):
+                self.memory.reset_mock()
+                self.memory.query.side_effect = [None, active_winner]
+                self.memory.save_manual.side_effect = NotApplied(cause)
+                status = self.port.submit(self.write_action)
+                self.assertEqual(status.state, 'done')
+                self.assertEqual(self.memory.query.call_args_list, [call(self.write_id)] * 2)
+                self._scan_sections_and_claims(status, self.write_action)
+
+        # Management edit path: NotApplied(Conflict('action bytes differ')) also re-reads and prefers winner.
+        edit_action = write_action(self.request, 'memory_write', '修改', 'memory:diet.spicy', self.edit_payload)
+        edit_id = 'mem-write-' + edit_action.key[:32]
+        edit_winner = _receipt(edit_id, self.item_id, 2, 'active')
+        self.memory.reset_mock()
+        self.memory.query.side_effect = None
+        self.memory.query.return_value = None
+        self.management.reset_mock()
+        self.management.query.side_effect = [None, edit_winner]
+        self.management.apply.side_effect = NotApplied(MemoryConflict('action bytes differ'))
+        self.assertEqual(self.port.submit(edit_action).state, 'done')
+        self.assertEqual(self.management.query.call_args_list, [call(edit_id)] * 2)
+        self.management.query.side_effect = [None, None]
+        self.assertEqual(self.port.submit(edit_action).state, 'submitted_unknown')
+
+        # Authorization error during NotApplied conflict re-read propagates unchanged.
+        self.management.query.side_effect = None
+        self.management.query.return_value = None
+        self.memory.query.side_effect = [None, Denied('revoked during reread')]
+        self.memory.save_manual.side_effect = NotApplied(MemoryConflict('action bytes differ'))
+        with self.assertRaises(Denied):
+            self.port.submit(self.write_action)
 
     def test_authorization_and_program_errors_propagate_including_after_conflict(self):
         for err in (Denied('denied'), psycopg.errors.InsufficientPrivilege(),
@@ -383,15 +465,63 @@ class MemoryWritePortTests(unittest.TestCase):
         self.erasure.delete.assert_not_called()
 
         # Corrupt / mismatched erasure response stays submitted_unknown.
-        for bad in (b'not-json', 'not-bytes', _erasure_bytes('other-id', self.item_id, 'complete'),
-                    _erasure_bytes(self.delete_id, self.item_id, 'complete', stop_use='active')):
-            self.erasure.progress.return_value = bad
-            self.assertEqual(self.port.query(self.delete_action).state, 'submitted_unknown')
+        for bad in (
+            b'not-json',
+            'not-bytes',
+            _erasure_bytes('other-id', self.item_id, 'complete'),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', stop_use='active'),
+            _erasure_bytes(self.delete_id, '', 'complete'),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', operation_id=''),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', item_version=0),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', scope_epoch=-1),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', scope_epoch=True),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete',
+                           steps=[{'target': 'business/message', 'state': 'confirmed'},
+                                  {'target': 'checkpoints/run', 'state': 'pending'}]),
+            _erasure_bytes(self.delete_id, self.item_id, 'complete', steps=[{'target': 'business/message'}]),
+            compact(dict(action_id=self.delete_id, operation_id='memory-erasure-v1:' + 'a' * 64,
+                         item_version=2, scope_epoch=5, stop_use='stopped', online_status='complete', steps='bad')),
+        ):
+            with self.subTest(bad=bad):
+                self.erasure.progress.return_value = bad
+                self.assertEqual(self.port.query(self.delete_action).state, 'submitted_unknown')
+
+        # Real ErasureService.progress() format omits item_id (from cj_memory_erasure_fence).
+        all_confirmed = [
+            {'target': 'business/message', 'state': 'confirmed'},
+            {'target': 'checkpoints/run', 'state': 'confirmed'},
+        ]
+        self.erasure.progress.return_value = _erasure_bytes(
+            self.delete_id, online_status='complete', include_item_id=False, steps=all_confirmed)
+        self.assertEqual(self.port.query(self.delete_action).state, 'done')
+        self.erasure.progress.return_value = _erasure_bytes(
+            self.delete_id, online_status='in_progress', include_item_id=False,
+            steps=[{'target': 'business/message', 'state': 'in_progress'}])
+        self.assertEqual(self.port.query(self.delete_action).state, 'stopping')
+
+        # Erasure delete() returns item_id; progress() readback without item_id still checks operation/version/epoch.
+        self.erasure.reset_mock()
+        self.erasure.delete.side_effect = None
+        self.erasure.delete.return_value = _erasure_bytes(self.delete_id, self.item_id, 'in_progress')
+        self.erasure.progress.side_effect = [
+            None,
+            _erasure_bytes(self.delete_id, online_status='complete', include_item_id=False, steps=all_confirmed),
+        ]
+        self.assertEqual(self.port.submit(self.delete_action).state, 'done')
+
+        # Erasure delete() itself still requires item_id.
+        self.erasure.reset_mock()
+        self.erasure.delete.side_effect = None
+        self.erasure.delete.return_value = _erasure_bytes(self.delete_id, online_status='complete',
+                                                          include_item_id=False, steps=all_confirmed)
+        self.erasure.progress.side_effect = [None]
+        self.assertEqual(self.port.submit(self.delete_action).state, 'submitted_unknown')
 
     def test_delete_stop_use_is_stopping_never_done_and_idempotent(self):
         stop_action = write_action(self.request, 'memory_delete', '停用', 'memory:diet.spicy', self.stop_use_payload)
         stop_id = 'mem-del-' + stop_action.key[:32]
-        withdrawn = _receipt(stop_id, self.item_id, 2, 'withdrawn')
+        _, stop_raw = port_module._prepare_delete(stop_action.payload, stop_id)
+        withdrawn = _receipt(stop_id, self.item_id, 2, 'withdrawn', raw=stop_raw)
         self.management.query.side_effect = [None, withdrawn]
         self.management.apply.return_value = withdrawn
         status = perform(self.port, stop_action)
@@ -413,7 +543,8 @@ class MemoryWritePortTests(unittest.TestCase):
     def test_edit_uses_management_and_writes_disabled_item_as_done(self):
         edit_action = write_action(self.request, 'memory_write', '修改', 'memory:diet.spicy', self.edit_payload)
         edit_id = 'mem-write-' + edit_action.key[:32]
-        receipt = _receipt(edit_id, self.item_id, 2, 'disabled')
+        _, edit_raw = port_module._prepare_write(edit_action.payload, edit_id)
+        receipt = _receipt(edit_id, self.item_id, 2, 'disabled', raw=edit_raw)
         self.management.query.side_effect = [None, receipt]
         self.management.apply.return_value = receipt
         status = perform(self.port, edit_action)
@@ -424,27 +555,55 @@ class MemoryWritePortTests(unittest.TestCase):
         self._scan_sections_and_claims(status, edit_action)
 
     def test_mismatched_receipt_or_missing_post_write_readback_is_unknown(self):
-        self.memory.save_manual.return_value = _receipt('wrong-id', self.item_id, 1, 'active')
+        _, write_raw = port_module._prepare_write(self.write_action.payload, self.write_id)
+        valid_receipt = _receipt(self.write_id, self.item_id, 1, 'active', raw=write_raw)
+        self.memory.save_manual.return_value = _receipt('wrong-id', self.item_id, 1, 'active', raw=write_raw)
         self.assertEqual(self.port.submit(self.write_action).state, 'submitted_unknown')
-        self.memory.save_manual.return_value = _receipt(self.write_id, self.item_id, 1, 'active')
+        # Invalid or mismatched input_sha256 from writer -> submitted_unknown without accepting write.
+        for bad_sha in ('not-hex', 'A' * 64, '0' * 64, None):
+            with self.subTest(bad_sha=bad_sha):
+                self.memory.query.side_effect = [None]
+                self.memory.save_manual.return_value = _receipt(
+                    self.write_id, self.item_id, 1, 'active', input_sha256=bad_sha)
+                self.assertEqual(self.port.submit(self.write_action).state, 'submitted_unknown')
+        # Pure query rejects malformed input_sha256.
+        self.memory.query.side_effect = None
+        for bad_sha in ('not-hex', 'A' * 64, ''):
+            self.memory.query.return_value = _receipt(self.write_id, self.item_id, 1, 'active', input_sha256=bad_sha)
+            self.assertEqual(self.port.query(self.write_action).state, 'submitted_unknown')
+        self.memory.save_manual.return_value = valid_receipt
         # Post-write read returns None (lag/disappeared row) -> submitted_unknown, never None.
         self.memory.query.side_effect = [None, None]
         status = self.port.submit(self.write_action)
         self.assertIsNotNone(status)
         self.assertEqual(status.state, 'submitted_unknown')
-        # Post-write read disagrees on version -> submitted_unknown.
-        self.memory.query.side_effect = [None, _receipt(self.write_id, self.item_id, 2, 'active')]
+        # Post-write read disagrees on version or input_sha256 -> submitted_unknown.
+        self.memory.query.side_effect = [None, _receipt(self.write_id, self.item_id, 2, 'active', raw=write_raw)]
         self.assertEqual(self.port.submit(self.write_action).state, 'submitted_unknown')
-        # Erasure post-write read disagrees on item_id -> submitted_unknown.
+        self.memory.query.side_effect = [None, _receipt(self.write_id, self.item_id, 1, 'active',
+                                                         input_sha256='0' * 64)]
+        self.assertEqual(self.port.submit(self.write_action).state, 'submitted_unknown')
+        # Erasure post-write read disagrees on item_id / operation_id / item_version / scope_epoch -> submitted_unknown.
         self.erasure.delete.return_value = _erasure_bytes(self.delete_id, self.item_id, 'in_progress')
-        self.erasure.progress.side_effect = [None, _erasure_bytes(self.delete_id, 'other-item', 'in_progress')]
-        self.assertEqual(self.port.submit(self.delete_action).state, 'submitted_unknown')
+        for bad_readback in (
+            _erasure_bytes(self.delete_id, 'other-item', 'in_progress'),
+            _erasure_bytes(self.delete_id, self.item_id, 'in_progress', operation_id='memory-erasure-v1:' + 'f' * 64),
+            _erasure_bytes(self.delete_id, self.item_id, 'in_progress', item_version=3),
+            _erasure_bytes(self.delete_id, self.item_id, 'in_progress', scope_epoch=6),
+        ):
+            with self.subTest(bad_readback=bad_readback):
+                self.erasure.progress.side_effect = [None, bad_readback]
+                self.assertEqual(self.port.submit(self.delete_action).state, 'submitted_unknown')
 
     def test_cross_account_message_kind_target_and_scope_are_denied_before_access(self):
         with self.assertRaises(Denied):
             replace(self.port, request=replace(self.request, account='owner-b'))
         with self.assertRaises(Denied):
             replace(self.port, request=replace(self.request, account=''))
+        for bad_message_id in ('', '   ', None):
+            with self.subTest(bad_message_id=bad_message_id):
+                with self.assertRaises(Denied):
+                    replace(self.port, request=replace(self.request, message_id=bad_message_id))
         with self.assertRaises(Denied):
             MemoryWritePort(self.request, memory=Mock(repository=SimpleNamespace(scope='owner-b')))
         with self.assertRaises(Denied):
@@ -519,6 +678,14 @@ class MemoryWritePortTests(unittest.TestCase):
                 self.assertEqual(status.state, 'failed')
                 self._scan_sections_and_claims(status, self.delete_action)
 
+        self.memory.save_manual.assert_not_called()
+        self.management.apply.assert_not_called()
+        self.erasure.delete.assert_not_called()
+
+        # compact() RecursionError maps cleanly to failed without writing.
+        with patch.object(port_module, 'compact', side_effect=RecursionError('too deep')):
+            self.assertEqual(self.port.submit(self.write_action).state, 'failed')
+            self.assertEqual(self.port.submit(self.delete_action).state, 'failed')
         self.memory.save_manual.assert_not_called()
         self.management.apply.assert_not_called()
         self.erasure.delete.assert_not_called()

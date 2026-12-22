@@ -7,22 +7,34 @@ The host supplies its scope-bound memory services for `request.account`:
 - `erasure`: optional single-item erasure adapter (`scope`, `delete(raw) -> bytes`, `progress(action_id) -> bytes | None`)
   for `memory_delete` (`MEMORY-ERASURE@1`). `progress(action_id)` may return `None` only when the lookup succeeded and
   confirmed no fence row exists; raising `Unavailable` is treated as `submitted_unknown` and never authorizes a write.
+  Real `ErasureService.progress()` queries `cj_memory_erasure_fence` (which has no `item_id` column) and returns
+  `{action_id, operation_id, item_version, scope_epoch, stop_use, online_status, steps}` without `item_id`. Adapters may
+  either project `item_id` from `cj_memory_erasure_manifest` or pass through raw `progress()` bytes: pure queries
+  (`expected_erasure is None`) validate `action_id`, `operation_id`, `item_version`, `scope_epoch`,
+  `stop_use == 'stopped'`, and `steps` (accepting omitted `item_id`), while `delete()` requires `item_id` and
+  post-write readback checks `operation_id`, `item_version`, `scope_epoch` (plus `item_id` whenever returned).
 
 Outcome mapping onto `lio_harness.data.WRITE_STATES` (docs/design/lio-harness-interfaces.md §3):
 - done (active write / edit, or erasure `online_status == 'complete'`) -> `done`
 - proposed (`candidate` write waiting for traveler confirmation) -> `proposed`
 - stopping (stop-use `withdrawn`, or erasure stopped with cleanup not yet `complete`) -> `stopping`
 - refused / not_saved (invalid format, conflict without winning receipt, unavailable policy/source) -> `failed` + reason
-- unknown (lost reply, timeout, uncertain OperationalError, `CommitUnknown`, any `commit_possible=True`) -> `submitted_unknown`
+- unknown (lost reply, timeout, uncertain OperationalError, `CommitUnknown` / `RuntimeUnknown`, any `commit_possible=True`) -> `submitted_unknown`
 
 Authorization and programming errors (without `commit_possible=True`) propagate unchanged. Neither `action.label`,
 `action.target`, `action.key`, `action_id`, `item_id`, `payload` nor raw exception text ever enters `WriteStatus`.
 """
 from dataclasses import dataclass
+import hashlib
 import json
+import re
 
 from psycopg import OperationalError
 
+from cj_cleanup.postgres import (
+    CommitUnknown as CleanupCommitUnknown,
+    Unavailable as CleanupUnavailable,
+)
 from cj_memory.domain import (
     CommitUnknown as MemoryCommitUnknown,
     Conflict as MemoryConflict,
@@ -32,6 +44,7 @@ from cj_memory.domain import (
     unique_fields,
 )
 from cj_memory.manual import parse_manual
+from cj_memory.runtime import RuntimeUnknown
 from cj_memory_jobs.codec import (
     CommitUnknown as JobCommitUnknown,
     Conflict as JobConflict,
@@ -78,9 +91,17 @@ _ACTION_ID_FIELDS = frozenset({'operation_id', 'action_id'})
 
 _CONFLICT_ERRORS = (MemoryConflict, JobConflict)
 _INVALID_ERRORS = (MemoryInvalidInput, JobInvalidInput)
-_UNAVAILABLE_ERRORS = (MemoryUnavailable, JobUnavailable)
-_COMMIT_UNKNOWN_ERRORS = (MemoryCommitUnknown, JobCommitUnknown, MessageCommitUnknown, TripCommitUnknown)
+_UNAVAILABLE_ERRORS = (MemoryUnavailable, JobUnavailable, CleanupUnavailable)
+_COMMIT_UNKNOWN_ERRORS = (
+    MemoryCommitUnknown,
+    JobCommitUnknown,
+    MessageCommitUnknown,
+    TripCommitUnknown,
+    CleanupCommitUnknown,
+    RuntimeUnknown,
+)
 _UNCERTAIN_SQLSTATES = frozenset({'55P03', '57014', '57P01', '57P02'})
+_SHA256_HEX = re.compile(r'[0-9a-f]{64}\Z')
 _UNSET = object()
 
 
@@ -118,22 +139,27 @@ def _scope_of(service, *, prefer_repository: bool) -> str:
     return scope
 
 
-def _valid_receipt(receipt, action_id: str, expected_receipt=None) -> bool:
+def _valid_receipt(receipt, action_id: str, expected_receipt=None, *, expected_sha256: str | None = None) -> bool:
     if receipt is None:
         return False
     operation_id = getattr(receipt, 'operation_id', None)
     item_id = getattr(receipt, 'item_id', None)
     version = getattr(receipt, 'version', None)
     status = getattr(receipt, 'status', None)
+    input_sha256 = getattr(receipt, 'input_sha256', None)
     if (operation_id != action_id
             or type(item_id) is not str or not item_id.strip()
             or type(version) is not int or version < 1
-            or type(status) is not str):
+            or type(status) is not str
+            or type(input_sha256) is not str or _SHA256_HEX.fullmatch(input_sha256) is None):
+        return False
+    if expected_sha256 is not None and input_sha256 != expected_sha256:
         return False
     if expected_receipt is not None and (
         item_id != expected_receipt.item_id
         or version != expected_receipt.version
         or status != expected_receipt.status
+        or input_sha256 != expected_receipt.input_sha256
     ):
         return False
     return True
@@ -159,24 +185,48 @@ def _decode_stop_use_receipt(receipt, action_id: str, *, expected_receipt=None) 
     return _unknown('memory_delete')
 
 
-def _parse_erasure_doc(raw: bytes, action_id: str, expected_item_id: str | None = None):
+def _valid_erasure_steps(online_status, steps, *, has_steps: bool) -> bool:
+    if online_status != 'complete' or not has_steps:
+        return True
+    if type(steps) is not list:
+        return False
+    return all(type(step) is dict and step.get('state') == 'confirmed' for step in steps)
+
+
+def _parse_erasure_doc(raw: bytes, action_id: str, expected_doc: dict | None = None, *, require_item_id: bool = False):
     try:
         doc = strict_object(raw)
     except (MemoryInvalidInput, ValueError, TypeError, RecursionError):
         return None
     if type(doc) is not dict:
         return None
-    item_id = doc.get('item_id')
+    operation_id = doc.get('operation_id')
+    item_version = doc.get('item_version')
+    scope_epoch = doc.get('scope_epoch')
     if (doc.get('action_id') != action_id
-            or type(item_id) is not str or not item_id.strip()
-            or (expected_item_id is not None and item_id != expected_item_id)
+            or type(operation_id) is not str or not operation_id.strip()
+            or type(item_version) is not int or item_version < 1
+            or type(scope_epoch) is not int or scope_epoch < 0
             or doc.get('stop_use') != 'stopped'):
+        return None
+    has_item_id = 'item_id' in doc
+    item_id = doc.get('item_id')
+    if (has_item_id or require_item_id) and (type(item_id) is not str or not item_id.strip()):
+        return None
+    if expected_doc is not None:
+        if (operation_id != expected_doc['operation_id']
+                or item_version != expected_doc['item_version']
+                or scope_epoch != expected_doc['scope_epoch']):
+            return None
+        if has_item_id and item_id != expected_doc['item_id']:
+            return None
+    if not _valid_erasure_steps(doc.get('online_status'), doc.get('steps'), has_steps='steps' in doc):
         return None
     return doc
 
 
-def _decode_erasure_response(raw: bytes, action_id: str, expected_item_id: str | None = None) -> WriteStatus:
-    doc = _parse_erasure_doc(raw, action_id, expected_item_id)
+def _decode_erasure_response(raw: bytes, action_id: str, expected_doc: dict | None = None) -> WriteStatus:
+    doc = _parse_erasure_doc(raw, action_id, expected_doc)
     if doc is None:
         return _unknown('memory_delete')
     online_status = doc.get('online_status')
@@ -257,8 +307,11 @@ class MemoryWritePort:
 
     def __post_init__(self):
         owner = self.request.account
+        message_id = self.request.message_id
         if type(owner) is not str or not owner.strip():
             raise Denied('memory scope mismatch')
+        if type(message_id) is not str or not message_id.strip():
+            raise Denied('memory message_id required')
         for backend, name, prefer_repository in (
             (self.memory, 'memory_write', True),
             (self.management, 'memory_manage', True),
@@ -302,7 +355,7 @@ class MemoryWritePort:
             return _failed('memory_write', _REASON_UNSUPPORTED_WRITE)
         try:
             mode, raw = _prepare_write(action.payload, action_id)
-        except (ValueError, MemoryInvalidInput, UnicodeError):
+        except (ValueError, MemoryInvalidInput, UnicodeError, RecursionError):
             return _failed('memory_write', _REASON_FORMAT)
         if mode == 'manual':
             if self.memory is None:
@@ -316,7 +369,7 @@ class MemoryWritePort:
             receipt = writer(raw)
         except Exception as error:
             return self._handle_write_error('memory_write', action_id, error)
-        if not _valid_receipt(receipt, action_id):
+        if not _valid_receipt(receipt, action_id, expected_sha256=hashlib.sha256(raw).hexdigest()):
             return _unknown('memory_write')
         return self._read('memory_write', action_id, expected_receipt=receipt)
 
@@ -325,7 +378,7 @@ class MemoryWritePort:
             return _failed('memory_delete', _REASON_UNSUPPORTED_DELETE)
         try:
             mode, raw = _prepare_delete(action.payload, action_id)
-        except (ValueError, MemoryInvalidInput, UnicodeError):
+        except (ValueError, MemoryInvalidInput, UnicodeError, RecursionError):
             return _failed('memory_delete', _REASON_FORMAT)
         if mode == 'erasure':
             if self.erasure is None:
@@ -334,17 +387,17 @@ class MemoryWritePort:
                 response = self.erasure.delete(raw)
             except Exception as error:
                 return self._handle_write_error('memory_delete', action_id, error)
-            doc = _parse_erasure_doc(response, action_id)
+            doc = _parse_erasure_doc(response, action_id, require_item_id=True)
             if doc is None:
                 return _unknown('memory_delete')
-            return self._read('memory_delete', action_id, expected_item_id=doc['item_id'])
+            return self._read('memory_delete', action_id, expected_erasure=doc)
         if self.management is None:
             return _failed('memory_delete', _REASON_UNSUPPORTED_DELETE)
         try:
             receipt = self.management.apply(raw)
         except Exception as error:
             return self._handle_write_error('memory_delete', action_id, error)
-        if not _valid_receipt(receipt, action_id):
+        if not _valid_receipt(receipt, action_id, expected_sha256=hashlib.sha256(raw).hexdigest()):
             return _unknown('memory_delete')
         return self._read('memory_delete', action_id, expected_receipt=receipt)
 
@@ -352,7 +405,7 @@ class MemoryWritePort:
         if _uncertain(error):
             return _unknown(kind)
         if isinstance(error, NotApplied):
-            return self._handle_not_applied(kind, error)
+            return self._handle_not_applied(kind, action_id, error)
         if isinstance(error, _CONFLICT_ERRORS):
             fallback = _unknown(kind) if _is_id_conflict(error) else _failed(kind, _REASON_CONFLICT)
             return self._read(kind, action_id, missing=fallback)
@@ -362,19 +415,20 @@ class MemoryWritePort:
             return self._read(kind, action_id, missing=_failed(kind, _REASON_UNAVAILABLE))
         raise error
 
-    def _handle_not_applied(self, kind: str, error: NotApplied) -> WriteStatus:
+    def _handle_not_applied(self, kind: str, action_id: str, error: NotApplied) -> WriteStatus:
         cause = error.cause
         if _uncertain(cause):
             return _unknown(kind)
         if isinstance(cause, _CONFLICT_ERRORS):
-            return _failed(kind, _REASON_CONFLICT)
+            fallback = _unknown(kind) if _is_id_conflict(cause) else _failed(kind, _REASON_CONFLICT)
+            return self._read(kind, action_id, missing=fallback)
         if isinstance(cause, _INVALID_ERRORS):
-            return _failed(kind, _REASON_FORMAT)
+            return self._read(kind, action_id, missing=_failed(kind, _REASON_FORMAT))
         if isinstance(cause, _UNAVAILABLE_ERRORS):
-            return _failed(kind, _REASON_UNAVAILABLE)
+            return self._read(kind, action_id, missing=_failed(kind, _REASON_UNAVAILABLE))
         raise cause
 
-    def _read(self, kind: str, action_id: str, expected_receipt=None, expected_item_id: str | None = None,
+    def _read(self, kind: str, action_id: str, expected_receipt=None, expected_erasure: dict | None = None,
               *, missing=_UNSET) -> WriteStatus | None:
         fallback = _unknown(kind) if missing is _UNSET else missing
         if kind == 'memory_write':
@@ -407,7 +461,7 @@ class MemoryWritePort:
                     return _unknown(kind)
                 raise
             if found is not None:
-                return _decode_erasure_response(found, action_id, expected_item_id=expected_item_id)
+                return _decode_erasure_response(found, action_id, expected_doc=expected_erasure)
         if self.management is not None:
             try:
                 found = self.management.query(action_id)
