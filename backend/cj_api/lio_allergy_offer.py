@@ -87,6 +87,13 @@ _I18N_QUESTION_DOUBT = re.compile(
 _I18N_CLAUSE_SPLIT = re.compile(
     r'([,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
 )
+_I18N_EXCEPTION = {
+    'fr': re.compile(r"\b(?:sauf|hormis|excepte|a l['’]?exception|a part)\b|\bhors\b(?!\s*d['’]?oeuvre)"),
+    'ja': re.compile(r'以外|を除[くき]|除い[てた]'),
+    'ru': re.compile(r'(?<![а-я])(?:кроме|за исключением|помимо|исключая)(?![а-я])'),
+    'es': re.compile(r'\b(?:excepto|aparte de|con excepcion de)\b|(?<!\ba )\bsalvo\b'),
+    'ko': re.compile(r'외(?:에|의)|제외|빼고|(?<![가-힣])외(?![가-힣])'),
+}
 
 
 @lru_cache(maxsize=1)
@@ -169,6 +176,7 @@ def _i18n_read_sentence(raw_sentence):
             continue
         if _I18N_QUESTION_DOUBT.search(folded):
             continue
+        has_exception = bool(_I18N_EXCEPTION[locale].search(folded))
         pending_parts = []
         pos = 0
         for edge in (*_I18N_CLAUSE_SPLIT.finditer(folded), None):
@@ -200,14 +208,20 @@ def _i18n_read_sentence(raw_sentence):
             if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
                 continue
             if has_retract:
-                if names:
-                    strong |= names
-                elif _I18N_ALL_CLEAR_CLAUSE.fullmatch(clause.rstrip('.!！。?？;；').strip()):
-                    strong |= set(KEYS)
+                if not has_exception:
+                    if names:
+                        strong |= names
+                    elif _I18N_ALL_CLEAR_CLAUSE.fullmatch(clause.rstrip('.!！。?？;；').strip()):
+                        strong |= set(KEYS)
                 continue
             if has_trigger or has_affirm or (has_reaction and names):
                 mentioned = True
                 added |= names
+        if has_exception:
+            exception_names = _i18n_named(folded, locale)
+            if exception_names:
+                mentioned = True
+                added |= exception_names
     return added, strong, mentioned
 
 
@@ -392,7 +406,8 @@ def active_allergy(request, state):
                 added, strong, mentioned = _i18n_read_sentence(orig_sent)
                 if mentioned:
                     i18n_active.update(added if added else {'__other__'})
-                    i18n_active -= strong
+                    if strong != set(KEYS):
+                        i18n_active -= strong
                 elif strong:
                     if strong == set(KEYS):
                         i18n_active.clear()

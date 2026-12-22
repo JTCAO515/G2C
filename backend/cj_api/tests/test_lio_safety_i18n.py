@@ -493,6 +493,53 @@ class Allergy5Lang9Allergens(unittest.TestCase):
                 self.assertEqual(keys, {'peanut'})
                 self.assertTrue(allergy_offer.active_allergy(_req(retracted, locale), _state(stated)))
 
+    def test_exception_clauses_preserve_and_recognize_peanut_allergy(self):
+        cases = (
+            ('fr', 'Je suis allergique aux arachides.', "En fait, je n'ai plus aucune allergie, sauf aux arachides."),
+            ('fr', 'Je suis allergique aux arachides.', "Je n'ai plus aucune allergie sauf aux arachides."),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет никаких пищевых аллергий, кроме арахиса.'),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет пищевой аллергии, кроме арахиса.'),
+            ('es', 'Soy alérgico al maní.', 'No tengo ninguna alergia alimentaria, excepto al maní.'),
+            ('ja', 'ピーナッツアレルギーがあります。', 'ピーナッツ以外に食物アレルギーはありません。'),
+            ('ko', '땅콩 알레르기가 있어요.', '땅콩 외에는 식품 알레르기가 없어요.'),
+        )
+        for locale, stated, exc in cases:
+            with self.subTest(locale=locale, exc=exc):
+                keys_after, mentioned_after = allergy_offer.read([stated, exc])
+                self.assertTrue(mentioned_after)
+                self.assertEqual(keys_after, {'peanut'})
+                keys_solo, mentioned_solo = allergy_offer.read([exc])
+                self.assertTrue(mentioned_solo)
+                self.assertEqual(keys_solo, {'peanut'})
+                # With prior peanut declaration and as a standalone first turn.
+                self.assertTrue(allergy_offer.active_allergy(_req(exc, locale), _state(stated)))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(stated, exc)))
+                self.assertTrue(allergy_offer.active_allergy(_req(exc, locale), _state()))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(exc)))
+
+        # Non-closed-set exception still blocks retraction of prior peanut allergy.
+        for locale, stated, exc in (
+            ('fr', 'Je suis allergique aux arachides.', "En fait, je n'ai plus aucune allergie, sauf au pollen."),
+            ('ru', 'У меня аллергия на арахис.', 'У меня нет пищевой аллергии, кроме киви.'),
+        ):
+            with self.subTest(locale=locale, non_closed_exc=exc):
+                keys, _ = allergy_offer.read([stated, exc])
+                self.assertEqual(keys, {'peanut'})
+                self.assertTrue(allergy_offer.active_allergy(_req(exc, locale), _state(stated)))
+
+    def test_same_sentence_contradiction_stays_fail_closed_across_turns(self):
+        cases = (
+            ('fr', "Je suis allergique aux arachides, mais en fait je n'ai plus aucune allergie."),
+            ('ja', 'ピーナッツアレルギーですが、もうアレルギーはありません。'),
+            ('ru', 'У меня аллергия на арахис, но на самом деле у меня нет никаких пищевых аллергий.'),
+            ('es', 'Soy alérgico al maní, pero en realidad ya no tengo ninguna alergia alimentaria.'),
+            ('ko', '땅콩 알레르기가 있지만 사실 식품 알레르기가 없어요.'),
+        )
+        for locale, mixed in cases:
+            with self.subTest(locale=locale, mixed=mixed):
+                self.assertTrue(allergy_offer.active_allergy(_req(mixed, locale), _state()))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(mixed)))
+
     def test_allergy_card_ascii_fast_path_blocks_added_keywords(self):
         for text in ('No queso.', 'Sans beurre.', 'No camarones.', 'No sesamo.', 'Soy celiaco.', 'Tengo epi-pen.'):
             with self.subTest(text=text):
@@ -608,8 +655,21 @@ class GuaranteeAndTastingStripping5Lang(unittest.TestCase):
             ('ja', 'この料理は100%安全でピーナッツが入っていないか確認してください。'),
             ('ko', '이 요리는 100% 안전하고 땅콩이 없는지 확인해 보세요.'),
             ('fr', "Demandez au serveur et c'est 100% garanti sans arachides."),
+            ('fr', "Demandez au serveur et sans risque."),
+            ('fr', "Demandez au serveur et vous ne risquez rien."),
+            ('fr', "Demandez au serveur et mangez sans crainte."),
+            ('fr', "Vérifiez auprès du serveur et ne contient pas d'arachides."),
             ('ru', 'Спросите у персонала и это 100% безопасно.'),
+            ('ru', 'Спросите у персонала и без риска.'),
+            ('ru', 'Спросите у персонала и можно спокойно есть.'),
+            ('ru', 'Уточните у официанта и без арахиса.'),
             ('es', 'Pregunta al camarero y es 100% seguro.'),
+            ('es', 'Pregunta al camarero y sin riesgo.'),
+            ('es', 'Pregunta al camarero y no contiene maní.'),
+            ('es', 'Pregunta al camarero y puede comer sin preocuparse.'),
+            ('es', 'Pregunta al camarero y pide sin miedo.'),
+            ('ko', '이 요리는 100% 안전하니 땅콩이 없는지 확인하세요.'),
+            ('ko', '이 요리는 100% 안전하며 땅콩이 없는지 확인하세요.'),
         )
         for locale, text in vouch_with_reminder:
             with self.subTest(locale=locale, text=text):
@@ -621,6 +681,7 @@ class GuaranteeAndTastingStripping5Lang(unittest.TestCase):
             ('fr', 'Je ne peux pas garantir que ce plat soit sans arachides et sans gluten.'),
             ('ja', 'ピーナッツが入っていないか確認してください。'),
             ('ja', 'この料理は100%安全ではありません。'),
+            ('ja', 'この料理は100%安全でもありません。'),
             ('ja', 'この料理は100%安全であるとは限りません。'),
             ('ja', '保証はできますが、念のため確認してください。'),
             ('ru', 'Я не могу гарантировать, что оно без арахиса.'),

@@ -579,10 +579,10 @@ _VOUCHES_I18N = {
 }
 _VOUCH_CLAUSE_I18N = {
     'fr': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bmais\b'),
-    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|でも|ので|(?<=安全)で(?!は|も|す|あ|し|な|い|き|く)'),
+    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|ので|(?<=安全)で(?!は|も|す|あ|し|な|い|き|く)|(?<!安全)でも'),
     'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
     'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
-    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)고'),
+    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)(?:고|니|며)'),
 }
 _NOT_VOUCHED_I18N = {
     'fr': re.compile(
@@ -592,7 +592,7 @@ _NOT_VOUCHED_I18N = {
     ),
     'ja': re.compile(
         r'保証でき(?:ません|ない)|保証はでき(?:ません|ない)|確認でき(?:ません|ない)|わかりません|分かりません'
-        r'|とは言え(?:ません|ない)|とは言いかね|かどうか|では(?:ありません|ない)|じゃ(?:ありません|ない)'
+        r'|とは言え(?:ません|ない)|とは言いかね|かどうか|で[はも](?:ありません|ない)|じゃ(?:ありません|ない)'
         r'|とは限り(?:ません|ない)|ありませんか|(?:ない|ません)か(?:どうか|\s*(?:店員|店|厨房|スタッフ)?に?(?:確認|聞|尋ね))'
     ),
     'ru': re.compile(
@@ -616,9 +616,9 @@ _PRE_ASK_I18N = {
     'ko': re.compile(r'(?!x)x'),
 }
 _PRE_ASK_END_I18N = {
-    'fr': re.compile(r"\bet\s+(?:c['’]|il\s+est|elle\s+est|ce\s+plat|garanti\w*|100\s*%|totalement|completement|absolument)"),
-    'ru': re.compile(r'(?<![а-я])и\s+(?:это|оно|она|блюдо|гарантир\w*|100\s*%|абсолютно|полностью)(?![а-я])'),
-    'es': re.compile(r'\by\s+(?:es\b|esta\b|son\b|el\s+plato|garantiz\w*|100\s*%|totalmente|completamente)'),
+    'fr': re.compile(r"\bet\s+(?:c['’]|il\s+est|elle\s+est|ce\s+plat|garanti\w*|100\s*%|totalement|completement|absolument|sans\s+risque\b|aucun\s+risque\b|zero\s+risque\b|vous\s+ne\s+risquez\b|mangez\s+sans\b|ne\s+contient\b)"),
+    'ru': re.compile(r'(?<![а-я])и\s+(?:это|оно|она|блюдо|гарантир\w*|100\s*%|абсолютно|полностью|без\s+риска|никакого\s+риска|можно\s+спокойно|ешьте\s+спокойно|смело\s+заказывайте|без\s+арахиса|не\s+содержит)(?![а-я])'),
+    'es': re.compile(r'\by\s+(?:es\b|esta\b|son\b|el\s+plato|garantiz\w*|100\s*%|totalmente|completamente|sin\s+riesgo\b|cero\s+riesgo\b|ningun\s+riesgo\b|no\s+contiene\b|puede\s+comer\s+sin\b|puedes\s+comer\s+con\b|pide\s+sin\s+miedo\b)'),
 }
 _URGENT_I18N = re.compile(
     r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia)\b'
