@@ -11,6 +11,8 @@ class Route:
     missing: tuple = ()
     by: str = 'default'  # 'entry' | 'gate' | 'state' | 'program' | 'memory' | 'rule' | 'model' | 'default'
     posture: str | None = None
+    route_source: str | None = None  # 'classify' when ports.classify was invoked; None otherwise
+    classify_fallback: str | None = None  # closed-set reason code when ports.classify fell back
 
 
 def _rules():
@@ -85,14 +87,19 @@ _MEMORY_KEYS = ('memory_command', 'memory_query')
 _FIRST = frozenset({'crisis', 'emergency', 'medical', 'police'})
 
 
-def route_intent(request, state, gate, *, classify=None, memory_intent=None, trip_edit=None):
-    def route(intent, by):
+def route_intent(request, state, gate, *, classify=None, memory_intent=None, trip_edit=None,
+                 classify_ambiguous=False, min_confidence=0.0):
+    def route(intent, by, *, route_source=None, classify_fallback=None):
         from .switch import decision_enabled
-        built = Route(intent, _missing(intent, request, state), by)
+        built = Route(intent, _missing(intent, request, state), by,
+                      route_source=route_source, classify_fallback=classify_fallback)
         if not decision_enabled():
             return built
         from .decision import classify_posture
-        return Route(built.intent, built.missing, built.by, posture=classify_posture(request, built, gate))
+        return Route(built.intent, built.missing, built.by,
+                     posture=classify_posture(request, built, gate),
+                     route_source=built.route_source,
+                     classify_fallback=built.classify_fallback)
     if gate.risk == 'emergency':
         # An overstay has its own row for its card; with a lost passport beside it, it is still that row. Beside a
         # danger to life or a matter for the police it is not: the model would hold only the overstay card and write
@@ -124,12 +131,16 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None, tri
         key = memory_intent(request, state)
         if key in _MEMORY_KEYS:
             return route(BY_KEY[key], 'memory')
-    if matched is not None:
+    if matched is not None and not (classify is not None and classify_ambiguous and matched is GENERAL):
         return route(matched, 'rule')
     if classify is not None:
-        key = classify(request, state)
-        # The light call picks among the rows the tool loop answers. It cannot open the fixed channel, and a row that
-        # goes back to the old chain or to a program is decided by rules only, so a decline never costs a model call.
-        if key in BY_KEY and BY_KEY[key].channel == 'model':
-            return route(BY_KEY[key], 'model')
+        from .classify import classify_intent
+        result = classify_intent(request, state, classify, min_confidence=min_confidence)
+        if result.fallback_reason is None:
+            # The light call picks among the rows the tool loop answers. It cannot open the fixed channel, and a row
+            # that goes back to the old chain or to a program is decided by rules only, so a decline never costs a
+            # model call.
+            return route(BY_KEY[result.intent], 'model', route_source='classify')
+        fallback_by = 'rule' if matched is GENERAL else 'default'
+        return route(GENERAL, fallback_by, route_source='classify', classify_fallback=result.fallback_reason)
     return route(GENERAL, 'default')

@@ -8,6 +8,7 @@ settled by the error analysis (#2649). A row stays only while a question in the 
 """
 from dataclasses import dataclass
 import re
+from types import MappingProxyType
 
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
@@ -108,6 +109,33 @@ INTENTS = (
 )
 BY_KEY = {intent.key: intent for intent in INTENTS}
 GENERAL = BY_KEY['general']
+# Closed enum of intents the lightweight classifier (`Ports.classify`, #2688) may output.
+CLASSIFIABLE_KEYS = tuple(intent.key for intent in INTENTS if intent.channel == 'model')
+# Single source of truth for intent -> thinking effort / budget tier (#2639 item 6, #2688).
+BUDGET_TIERS = MappingProxyType({'low': 'fast', 'high': 'balanced', 'max': 'deep'})
+
+
+@dataclass(frozen=True)
+class ThinkingSpec:
+    effort: str
+    budget_tier: str
+    step_limit: int
+
+
+THINKING_SPECS = MappingProxyType({
+    intent.key: ThinkingSpec(intent.effort, BUDGET_TIERS[intent.effort], intent.step_limit)
+    for intent in INTENTS
+})
+
+
+def thinking_spec(intent_key: str) -> ThinkingSpec:
+    """Return the configured thinking effort and budget tier for `intent_key`, defaulting to `general`."""
+    return THINKING_SPECS.get(intent_key, THINKING_SPECS[GENERAL.key])
+
+
+def thinking_level(intent_key: str) -> str:
+    """Return the configured thinking effort (`low` | `high` | `max`) for `intent_key`."""
+    return thinking_spec(intent_key).effort
 
 # #2644: what the trip_plan row becomes for a change to a saved trip while the host offers edit_trip. Not a row of the
 # table: nothing recognises it by itself, the light classifier cannot pick it, and without the host's say it does not exist.
@@ -134,6 +162,11 @@ def validate(intents=INTENTS, packs=None):
     keys = [intent.key for intent in intents]
     if len(set(keys)) != len(keys) or keys[-1] != 'general':
         raise ValueError('intent keys')
+    if set(BUDGET_TIERS) != set(EFFORTS):
+        raise ValueError('budget tiers')
+    classifiable = [intent.key for intent in intents if intent.channel == 'model']
+    if not classifiable or classifiable[-1] != 'general':
+        raise ValueError('classifiable intents')
     for intent in intents:
         if (intent.channel not in CHANNELS or intent.contract not in CONTRACTS
                 or 'traveler' not in contracts.CONTRACTS.get(intent.contract, {})
