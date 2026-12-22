@@ -16,7 +16,7 @@ recorded in the trace.
 import logging
 
 from .data import FactCard, Source
-from .policy_source import entry_fact
+from .policy_source import NON_ENTRY_POLICY_DOMAINS, entry_fact, missing_source_fields, policy_fact
 
 _audit = logging.getLogger('cj_usage.audit')
 MAX_CARDS = 4
@@ -45,8 +45,36 @@ def _rendered(card, kind, locale, today):
     from cj_fact.card_lookup import checked_title
     rendered = render(card, locale, today)
     checked = card.verified_on.isoformat()
-    return FactCard(card.key, kind, rendered.text,
-                    tuple(Source(key, checked_title(title, checked, locale), url) for key, title, url in rendered.citations))
+    sources = tuple(Source(key, checked_title(title, checked, locale), url) for key, title, url in rendered.citations)
+    if card.domain in NON_ENTRY_POLICY_DOMAINS:
+        return policy_fact(card, kind, rendered.text, sources, locale, today)
+    return FactCard(card.key, kind, rendered.text, sources)
+
+
+def policy_source_field_gaps(cards=None, *, locale='en', today=None):
+    """Deterministic inventory of non-entry policy fact cards missing any source-card field (4 source fields or title)."""
+    if today is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo('Asia/Shanghai')).date()
+    rows = _fact_cards().values() if cards is None else cards
+    gaps = []
+    for card in sorted(rows, key=lambda item: item.key):
+        if card.domain not in NON_ENTRY_POLICY_DOMAINS:
+            continue
+        missing = missing_source_fields(card, locale, today)
+        if not missing:
+            continue
+        gaps.append({
+            'key': card.key,
+            'source_id': card.source_id,
+            'domain': card.domain,
+            'missing_fields': missing,
+            'verified_on': card.verified_on.isoformat(),
+            'review_on': card.review_on.isoformat(),
+            'url': card.sources[0].url if card.sources else None,
+        })
+    return tuple(gaps)
 
 
 def _block_card(block, catalogue, locale, today):
