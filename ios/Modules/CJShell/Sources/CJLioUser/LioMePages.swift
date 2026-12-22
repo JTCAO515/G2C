@@ -885,6 +885,7 @@ public struct LioIcpFilingRow: View {
             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
             .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(LioIcpFiling.line(language))
         .accessibilityAddTraits(.isLink)
@@ -2264,6 +2265,7 @@ struct LioMeSettingsPage: View {
                     LioMeRowLabel(language: language, symbol: "doc.text", copy: LioMePagesCopy.privacyPolicy,
                                   trailingSymbol: "arrow.up.right.square")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.me.privacy-policy")
                 LioSettingsRowDivider()
                 NavigationLink {

@@ -1262,7 +1262,6 @@ public struct LioHome<MenuContent: View>: View {
                         menu
                     }
                 }
-                .buttonStyle(.plain)
                 if let archive {
                     LioSettingsGroupCard {
                         LioChatArchiveLink(archive: archive, language: language)
