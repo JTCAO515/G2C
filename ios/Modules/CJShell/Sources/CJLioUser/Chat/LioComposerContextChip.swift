@@ -26,10 +26,46 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .place: language.text("Place", "地点")
-            case .hotel: language.text("Hotel", "酒店")
-            case .tripStop: language.text("Trip stop", "行程站")
-            case .scanAsset: language.text("Scan", "扫描")
+            case .place:
+                switch language {
+                case .english: "Place"
+                case .chinese: "地点"
+                case .french: "Lieu"
+                case .japanese: "場所"
+                case .russian: "Место"
+                case .spanish: "Lugar"
+                case .korean: "장소"
+                }
+            case .hotel:
+                switch language {
+                case .english: "Hotel"
+                case .chinese: "酒店"
+                case .french: "Hôtel"
+                case .japanese: "ホテル"
+                case .russian: "Отель"
+                case .spanish: "Hotel"
+                case .korean: "호텔"
+                }
+            case .tripStop:
+                switch language {
+                case .english: "Trip stop"
+                case .chinese: "行程站"
+                case .french: "Étape"
+                case .japanese: "立ち寄り先"
+                case .russian: "Пункт маршрута"
+                case .spanish: "Parada"
+                case .korean: "경유지"
+                }
+            case .scanAsset:
+                switch language {
+                case .english: "Scan"
+                case .chinese: "扫描"
+                case .french: "Scan"
+                case .japanese: "スキャン"
+                case .russian: "Скан"
+                case .spanish: "Escaneo"
+                case .korean: "스캔"
+                }
             }
         }
     }
@@ -116,6 +152,35 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         switch language {
         case .english: "[About \(kindTitle(.english)): \(label(.english))]"
         case .chinese: "【当前引用 · \(kindTitle(.chinese))：\(label(.chinese))】"
+        case .french: "[À propos · \(kindTitle(.french)) : \(label(.french))]"
+        case .japanese: "【参照 · \(kindTitle(.japanese))：\(label(.japanese))】"
+        case .russian: "[Тема · \(kindTitle(.russian)): \(label(.russian))]"
+        case .spanish: "[Sobre · \(kindTitle(.spanish)): \(label(.spanish))]"
+        case .korean: "[관련 \(kindTitle(.korean)): \(label(.korean))]"
+        }
+    }
+
+    static func accessibilityHint(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Sent with this message only. Never saved to memory."
+        case .chinese: "仅随本条消息发送，不会写入长期记忆。"
+        case .french: "Envoyé uniquement avec ce message. Jamais enregistré dans la mémoire."
+        case .japanese: "このメッセージにのみ添付して送信され、長期記憶には保存されません。"
+        case .russian: "Отправляется только с этим сообщением. Не сохраняется в памяти."
+        case .spanish: "Se envía solo con este mensaje. Nunca se guarda en la memoria."
+        case .korean: "이 메시지와 함께만 전송되며 장기 기억에 저장되지 않습니다."
+        }
+    }
+
+    static func removeAccessibilityLabel(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Remove attached reference"
+        case .chinese: "移除当前引用"
+        case .french: "Supprimer la référence jointe"
+        case .japanese: "添付した参照を削除"
+        case .russian: "Удалить прикреплённую ссылку"
+        case .spanish: "Eliminar referencia adjunta"
+        case .korean: "첨부된 참조 제거"
         }
     }
 
@@ -312,14 +377,11 @@ struct LioComposerContextChipBar: View {
                     .foregroundStyle(LioTheme.ink)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .environment(\.locale, Locale(identifier: language == .chinese ? "zh-Hans" : "en"))
+                    .environment(\.locale, language.locale)
             }
             .padding(.leading, LioTheme.Spacing.sm)
             .accessibilityLabel("\(chip.kindTitle(language)), \(chip.label(language))")
-            .accessibilityHint(language.text(
-                "Sent with this message only. Never saved to memory.",
-                "仅随本条消息发送，不会写入长期记忆。"
-            ))
+            .accessibilityHint(LioComposerContextChip.accessibilityHint(language))
 
             Button(action: onRemove) {
                 Image(systemName: "xmark")
@@ -329,7 +391,7 @@ struct LioComposerContextChipBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(language.text("Remove attached reference", "移除当前引用"))
+            .accessibilityLabel(LioComposerContextChip.removeAccessibilityLabel(language))
             .accessibilityIdentifier("lio.composer.chip.remove")
         }
         .frame(minHeight: 44)
