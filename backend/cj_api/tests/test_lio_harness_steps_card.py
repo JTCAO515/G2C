@@ -1,5 +1,6 @@
 """Unit and integration tests for deterministic `steps` card production (#2836, U-1)."""
 from datetime import date
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -111,8 +112,14 @@ class StepsFromTransitTest(unittest.TestCase):
         # 2 rides with no exit and no destination => 2 steps (valid)
         two = cards.steps_from_route({'rides': [dict(RIDE, exit=None)] * 2}, locale='zh')
         self.assertEqual(len(two.steps), 2)
-        # Empty / missing fields => rejected
+        # Empty / missing fields / explicit non-ok outcome => rejected
         self.assertIsNone(cards.steps_from_route({'rides': []}, destination_zh='箭楼'))
+        for bad_outcome in ('binding_mismatch', 'no_results', None):
+            self.assertIsNone(cards.steps_from_route({'outcome': bad_outcome, 'rides': [RIDE]}, destination_zh='箭楼'))
+        self.assertEqual(
+            cards.steps_from_route({'outcome': 'ok', 'rides': [RIDE]}, destination_zh='箭楼', locale='zh'),
+            StepsCard(('在积水潭乘地铁2号线，到前门下车', '从C口出站，前往箭楼'), '箭楼'),
+        )
         for field in ('line', 'board', 'alight'):
             self.assertIsNone(cards.steps_from_route({'rides': [dict(RIDE, **{field: ''})]}, destination_zh='箭楼'))
             self.assertIsNone(cards.steps_from_route({'rides': [dict(RIDE, **{field: None})]}, destination_zh='箭楼'))
@@ -136,7 +143,15 @@ class StepsFromPlaceRouteTest(unittest.TestCase):
         self.assertEqual(dur_only.steps[0], 'Start from 豫园, walk about 1 min')
         no_metrics = cards.steps_from_route(_place_route_result(distance=None, duration=None), locale='zh', places=PLACES)
         self.assertEqual(no_metrics, StepsCard(('从豫园出发，步行', '前往外滩（查询时估算）'), '外滩'))
-        for card in (walk_zh, drive_en, dist_only, dur_only, no_metrics):
+        round_up_zh = cards.steps_from_route(_place_route_result(distance='999.6', duration=None), locale='zh', places=PLACES)
+        self.assertEqual(round_up_zh.steps[0], '从豫园出发，步行约1.0公里')
+        round_up_en = cards.steps_from_route(_place_route_result(distance='999.6', duration=None), locale='en', places=PLACES)
+        self.assertEqual(round_up_en.steps[0], 'Start from 豫园, walk about 1.0 km')
+        self.assertEqual(cards._format_distance(Decimal('999.6'), True), '1.0公里')
+        self.assertEqual(cards._format_distance(Decimal('999.6'), False), '1.0 km')
+        self.assertEqual(cards._format_distance(Decimal('999.4'), True), '999米')
+        self.assertEqual(cards._format_distance(Decimal('999.4'), False), '999 m')
+        for card in (walk_zh, drive_en, dist_only, dur_only, no_metrics, round_up_zh, round_up_en):
             wire = cards.wire(cards.effect((card,)))
             self.assertEqual(list(validator.iter_errors(wire['cards'][0])), [])
 
@@ -153,6 +168,38 @@ class StepsFromPlaceRouteTest(unittest.TestCase):
         mismatch = _place_route_result()
         mismatch['query'] = dict(mismatch['query'], mode='driving')
         self.assertIsNone(cards.steps_from_route(mismatch, places=PLACES))
+        # Corrupt non-dict or None query in routes[0] or top-level result must not be silently skipped
+        for bad_query in ('corrupt', None):
+            corrupt_route = _place_route_result()
+            corrupt_route['routes'][0]['query'] = bad_query
+            self.assertIsNone(cards.steps_from_route(corrupt_route, places=PLACES))
+            corrupt_top = _place_route_result()
+            corrupt_top['query'] = bad_query
+            self.assertIsNone(cards.steps_from_route(corrupt_top, places=PLACES))
+        # Mismatched endpoint coordinate or coordinate_role between top_query and route_query
+        for end in ('origin', 'destination'):
+            bad_role = _place_route_result()
+            bad_role['routes'][0]['query'] = dict(
+                bad_role['routes'][0]['query'],
+                **{end: dict(bad_role['routes'][0]['query'][end], coordinate_role='exit')},
+            )
+            self.assertIsNone(cards.steps_from_route(bad_role, places=PLACES))
+            bad_coord = _place_route_result()
+            bad_coord['routes'][0]['query'] = dict(
+                bad_coord['routes'][0]['query'],
+                **{end: dict(bad_coord['routes'][0]['query'][end], coordinate={'raw': '121.500000,31.250000'})},
+            )
+            self.assertIsNone(cards.steps_from_route(bad_coord, places=PLACES))
+        # Non-estimate time_semantics or future_guaranteed not strictly False
+        for target_top in (False, True):
+            for bad_sem in ('guaranteed', 'provider_route_at_query_time', None):
+                bad_ts = _place_route_result()
+                (bad_ts if target_top else bad_ts['routes'][0])['time_semantics'] = bad_sem
+                self.assertIsNone(cards.steps_from_route(bad_ts, places=PLACES))
+            for bad_fg in (True, 0, None, 'false'):
+                bad_fg_res = _place_route_result()
+                (bad_fg_res if target_top else bad_fg_res['routes'][0])['future_guaranteed'] = bad_fg
+                self.assertIsNone(cards.steps_from_route(bad_fg_res, places=PLACES))
         # Negative or wrong-unit quantity
         bad_unit = _place_route_result()
         bad_unit['routes'][0]['distance'] = {'state': 'present', 'value': {'raw': '100', 'value': '100', 'unit': 's'}}
@@ -161,6 +208,24 @@ class StepsFromPlaceRouteTest(unittest.TestCase):
         # Non-route / empty inputs
         for junk in (None, '', [], {}, {'outcome': 'ok', 'routes': 'bad'}):
             self.assertIsNone(cards.steps_from_route(junk, places=PLACES))
+
+    def test_wrapped_transit_survives_subsequent_place_binding_mismatch(self):
+        transit_card = StepsCard(('在积水潭乘地铁2号线，到前门下车', '从C口出站，前往箭楼'), '箭楼')
+        wrapped_keep = {'results': [
+            {'name': 'transit_route', 'tool': 'transit.1', 'result': {'rides': [RIDE]}},
+            {'name': 'place_route', 'tool': 'place', 'result': _place_route_result(outcome='binding_mismatch', routes_override=[])},
+        ]}
+        self.assertEqual(cards.steps_from_route(wrapped_keep, destination_zh='箭楼', locale='zh', places=PLACES), transit_card)
+        wrapped_clear = {'results': [
+            {'name': 'place_route', 'tool': 'place', 'result': _place_route_result()},
+            {'name': 'place_route', 'tool': 'place', 'result': _place_route_result(outcome='binding_mismatch', routes_override=[])},
+        ]}
+        self.assertIsNone(cards.steps_from_route(wrapped_clear, locale='zh', places=PLACES))
+        wrapped_prefer = {'results': [
+            {'name': 'transit_route', 'tool': 'transit.1', 'result': {'rides': [RIDE]}},
+            {'name': 'place_route', 'tool': 'place', 'result': _place_route_result()},
+        ]}
+        self.assertEqual(cards.steps_from_route(wrapped_prefer, destination_zh='箭楼', locale='zh', places=PLACES), transit_card)
 
     def test_exact_length_boundaries_and_rejection(self):
         # Exact 80-char step line passes; 81 fails
@@ -193,6 +258,11 @@ class StepsForbiddenContentTest(unittest.TestCase):
     def test_rejects_internal_ids_coordinates_and_unverified_fares(self):
         bad_values = (
             '前往B0FFFAB6J2',
+            'b0fffab6j2',
+            'B0fffab6j2',
+            'B0FFFAB6J2_exit',
+            'exit_b0fffab6j2',
+            'B0FFFAB6J2-exit',
             'go to B00155LJ6V',
             'op-58cf2af709a06046',
             'pl_bj_sample_stay_a',
@@ -202,14 +272,34 @@ class StepsForbiddenContentTest(unittest.TestCase):
             '１２１．４９２１５６，３１．２２７２５２',
             '39.9080, 116.3970',
             'gcj-02 point',
+            'bd-09 point',
+            'wgs-84 point',
+            'lat: 31.22',
+            'lat:31.22',
+            'lon: 121.49',
+            'lng: 121.49',
+            'latitude: 31.22',
+            'longitude: 121.49',
             '票价5元',
             '约15元',
             '4.5 元',
             '¥30',
             '￥30',
             'CNY 50',
+            'CNY50',
+            '50CNY',
+            'ＣＮＹ５０',
+            'RMB15',
+            '15RMB',
+            'USD20',
+            '20USD',
+            'EUR10',
+            'fare12',
+            '12fare',
+            'fares10',
             'fare: 12',
             'ticket price 10',
+            'ticket price10',
         )
         for text in bad_values:
             with self.subTest(text=text):
@@ -219,9 +309,13 @@ class StepsForbiddenContentTest(unittest.TestCase):
                 self.assertIsNone(cards.steps_from_route(_place_route_result(), origin_name=text, places=PLACES))
 
     def test_allows_legitimate_station_and_line_names(self):
-        for name in ('三元桥', '元大都城垣遗址公园', 'Bus B10', 'B01路', 'M100', 'Farewell Park', 'Ticket Hall Exit B'):
+        for name in (
+            '三元桥', '元大都城垣遗址公园', 'Bus B10', 'B01路', 'Exit B01', 'M100',
+            'Farewell Park', 'Ticket Hall Exit B', 'Europe Square', 'Flat: 3', 'Salon: Exit B',
+        ):
             with self.subTest(name=name):
                 self.assertEqual(cards.check('steps', {'steps': [f'从{name}出发', '前往外滩']}), ())
+                self.assertEqual(cards.check('steps', {'steps': [name, '前往外滩']}), ())
 
     def test_bad_steps_card_dropped_alone_and_preserves_text(self):
         good_driver = DriverCard('外滩', '中山东一路')
@@ -317,6 +411,9 @@ class StepsTurnIntegrationTest(unittest.TestCase):
         good_ev = _wrap('place_route', 'place', _place_route_result())
         bad_ev = _wrap('place_route', 'place', _place_route_result(outcome='binding_mismatch', routes_override=[]))
         self.assertIsNone(cards.steps_from_evidence((search_ev, good_ev, bad_ev), locale='zh'))
+        # Explicit non-ok outcome on transit_route is rejected in steps_from_evidence too
+        bad_transit_ev = _wrap('transit_route', 'transit.1', {'outcome': 'binding_mismatch', 'rides': [RIDE]})
+        self.assertIsNone(cards.steps_from_evidence((bad_transit_ev,), locale='zh'))
 
     def test_conflicting_place_labels_do_not_build_steps_card(self):
         search_a = _place_search_evidence([

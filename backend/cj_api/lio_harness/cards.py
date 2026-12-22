@@ -141,15 +141,17 @@ _FORBIDDEN_SHOP_CLAIMS = (
     'proven fake', 'is fake', 'is a fake', 'is scam', 'is a scam',
 )
 _SHOP_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789')
+_ASCII_LETTERS = frozenset('abcdefghijklmnopqrstuvwxyz')
 _FORBIDDEN_STEPS_SUBSTRINGS = (
     'provider_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
     'raw_response_sha256', 'source_sha256', 'http://', 'https://',
-    'gcj-02', 'gcj02', 'wgs84', 'bd09', 'lat:', 'lng:', 'lon:',
+    'gcj-02', 'gcj02', 'wgs84', 'wgs-84', 'bd09', 'bd-09',
     '¥', '￥', '$', '€', '£', '₩', '₽',
     '票价', '车费', '打车费', '起步价', '单价', '块钱', '人民币',
 )
 _FORBIDDEN_STEPS_TOKENS = (
     'rmb', 'cny', 'usd', 'eur', 'fare', 'fares', 'ticket price',
+    'lat:', 'lng:', 'lon:', 'latitude:', 'longitude:',
 )
 MIN_STEPS, MAX_STEPS = 2, 6
 
@@ -302,18 +304,20 @@ def check(kind, values):
     return tuple(problems)
 
 
-def _has_token_phrase(text_lower, phrases):
+def _has_token_phrase(text_lower, phrases, token_chars=_SHOP_TOKEN_CHARS):
     end_limit = len(text_lower)
     for phrase in phrases:
         start = 0
         plen = len(phrase)
+        check_before = phrase[0] in token_chars
+        check_after = phrase[-1] in token_chars
         while True:
             idx = text_lower.find(phrase, start)
             if idx == -1:
                 break
-            before_ok = idx == 0 or text_lower[idx - 1] not in _SHOP_TOKEN_CHARS
+            before_ok = not check_before or idx == 0 or text_lower[idx - 1] not in token_chars
             after_pos = idx + plen
-            after_ok = after_pos >= end_limit or text_lower[after_pos] not in _SHOP_TOKEN_CHARS
+            after_ok = not check_after or after_pos >= end_limit or text_lower[after_pos] not in token_chars
             if before_ok and after_ok:
                 return True
             start = idx + 1
@@ -365,13 +369,14 @@ def _has_internal_id_token(text):
                 j += 1
             token = text[i:j]
             low = token.casefold()
-            if (len(token) >= 8 and len(token) <= 16 and token.startswith('B0')
-                    and token.isupper() and _ascii_alnum(token)):
-                return True
             if low.startswith('op-') and len(low) >= 6:
                 return True
             if _place_id(low):
                 return True
+            for part in token.replace('-', '_').split('_'):
+                if (8 <= len(part) <= 16 and part.casefold().startswith('b0')
+                        and _ascii_alnum(part) and any('0' <= c <= '9' for c in part)):
+                    return True
             i = j
         else:
             i += 1
@@ -398,7 +403,7 @@ def _has_forbidden_steps_content(text):
     lowered = normalized.casefold()
     if any(marker in lowered for marker in _FORBIDDEN_STEPS_SUBSTRINGS):
         return True
-    if _has_token_phrase(lowered, _FORBIDDEN_STEPS_TOKENS):
+    if _has_token_phrase(lowered, _FORBIDDEN_STEPS_TOKENS, _ASCII_LETTERS):
         return True
     if _has_coordinate_pair(normalized) or _has_internal_id_token(normalized) or _has_digit_yuan(normalized):
         return True
@@ -462,7 +467,9 @@ def _format_distance(meters, chinese):
         return None
     if meters < 1000:
         whole = int(meters.to_integral_value(rounding=ROUND_HALF_UP))
-        return f'{whole}米' if chinese else f'{whole} m'
+        if whole < 1000:
+            return f'{whole}米' if chinese else f'{whole} m'
+        return '1.0公里' if chinese else '1.0 km'
     km = (meters / Decimal('1000')).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
     km_text = str(km)[:-2] if str(km).endswith('.0') else str(km)
     return f'{km_text}公里' if chinese else f'{km_text} km'
@@ -501,6 +508,8 @@ def _checked_steps_card(lines, destination_zh):
 
 
 def _steps_from_transit(result, chinese, destination_zh):
+    if 'outcome' in result and result['outcome'] != 'ok':
+        return None
     rides = result.get('rides')
     if not isinstance(rides, (list, tuple)) or not rides:
         return None
@@ -540,19 +549,30 @@ def _steps_from_place_route(result, chinese, origin_name, destination_zh, places
     routes = result.get('routes')
     if not isinstance(routes, (list, tuple)) or not routes or not isinstance(routes[0], dict):
         return None
-    top_query = result.get('query') if isinstance(result.get('query'), dict) else None
-    route_query = routes[0].get('query') if isinstance(routes[0].get('query'), dict) else None
+    for container in (result, routes[0]):
+        if 'time_semantics' in container and container['time_semantics'] != 'provider_estimate_at_query_time':
+            return None
+        if 'future_guaranteed' in container and container['future_guaranteed'] is not False:
+            return None
+    top_raw = result.get('query')
+    if 'query' in result and not isinstance(top_raw, dict):
+        return None
+    route_raw = routes[0].get('query')
+    if 'query' in routes[0] and not isinstance(route_raw, dict):
+        return None
+    top_query = top_raw if isinstance(top_raw, dict) else None
+    route_query = route_raw if isinstance(route_raw, dict) else None
     if top_query is not None and route_query is not None:
-        for key in ('mode',):
-            if top_query.get(key) != route_query.get(key):
-                return None
+        if top_query.get('mode') != route_query.get('mode'):
+            return None
         for end in ('origin', 'destination'):
             top_end, route_end = top_query.get(end), route_query.get(end)
             if not isinstance(top_end, dict) or not isinstance(route_end, dict):
                 return None
-            if top_end.get('provider_id') != route_end.get('provider_id'):
-                return None
-    query = route_query or top_query
+            for field in ('provider_id', 'coordinate_role', 'coordinate'):
+                if top_end.get(field) != route_end.get(field):
+                    return None
+    query = route_query if route_query is not None else top_query
     if not isinstance(query, dict):
         return None
     mode = query.get('mode')
@@ -601,7 +621,8 @@ def steps_from_route(route, *, locale='zh', origin_name=None, destination_zh=Non
         return None
     chinese = _is_chinese(locale)
     if 'results' in route and isinstance(route['results'], list):
-        chosen = None
+        latest_transit = None
+        latest_place = None
         for entry in route['results']:
             if not isinstance(entry, dict):
                 continue
@@ -610,10 +631,17 @@ def steps_from_route(route, *, locale='zh', origin_name=None, destination_zh=Non
             if not isinstance(payload, dict):
                 continue
             if name == 'transit_route' and tool in (None, 'transit.1'):
-                chosen = _steps_from_transit(payload, chinese, destination_zh)
+                card = _steps_from_transit(payload, chinese, destination_zh)
+                if card is not None:
+                    latest_transit = card
             elif name == 'place_route' and tool in (None, 'place'):
-                chosen = _steps_from_place_route(payload, chinese, origin_name, destination_zh, places)
-        return chosen
+                if payload.get('outcome') == 'binding_mismatch':
+                    latest_place = None
+                else:
+                    card = _steps_from_place_route(payload, chinese, origin_name, destination_zh, places)
+                    if card is not None:
+                        latest_place = card
+        return latest_transit if latest_transit is not None else latest_place
     if 'rides' in route:
         return _steps_from_transit(route, chinese, destination_zh)
     if 'routes' in route:
