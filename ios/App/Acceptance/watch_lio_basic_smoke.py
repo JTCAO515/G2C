@@ -96,6 +96,13 @@ def lifecycle_snapshot(action, view):
                 draft=view['draft'], errors=list(view['errors']), body_complete=view['body_complete'])
 
 
+def _first_non_none(*values):
+    for value in values:
+        if value is not None:
+            return value
+    return None
+
+
 class Coordinator:
     def __init__(self, config, plan_directory, output):
         self.config, self.root, self.output = config, Path(plan_directory), Path(output)
@@ -162,13 +169,19 @@ class Coordinator:
         # Single continuous conversation + Settings read-only archive (#3400/#3430):
         # the active conversation is excluded from Settings -> Past chats.
         if 'archived_conversations' in instruction:
-            archive_count = len(instruction['archived_conversations'])
+            archived = instruction['archived_conversations']
+            if not isinstance(archived, (list, dict)):
+                raise EvidenceUnknown('Invalid archived_conversations census type')
+            archive_count = len(archived)
         else:
-            archive_count = max(0, len(instruction['accepted_conversations']) - 1)
+            accepted = instruction['accepted_conversations']
+            if not isinstance(accepted, (list, dict)):
+                raise EvidenceUnknown('Invalid accepted_conversations census type')
+            archive_count = max(0, len(accepted) - 1)
         if step['new_conversation']:
             capture.verify_empty_chat()
         elif step['gate_id'] in ('SM01', 'SM04'):
-            target = targets.get('active') or targets.get('old')
+            target = _first_non_none(targets.get('active'), targets.get('old'))
             if target is None:
                 raise EvidenceUnknown('No previously observed active conversation; standard-run selection is not implemented')
             capture.verify_active_transcript(target)
@@ -203,7 +216,6 @@ class Coordinator:
             if after['body_complete'] and not after['errors']:
                 targets['active'] = after['transcript']
                 if step['gate_id'] == 'SEED2': targets['old'] = after['transcript']
-                if step['gate_id'] == 'SM02': targets['qa'] = after['transcript']
         elif step['gate_id'] == 'SM03':
             history = capture.history(archive_count)
             actions = ['history']
@@ -218,7 +230,7 @@ class Coordinator:
             # Keep the immediate cold result immutable. Under the single continuous
             # conversation protocol, verify the active transcript directly without archive switching.
             if after['body_complete'] and not after['errors']:
-                expected_target = targets.get('active') or targets.get('old') or before['transcript']
+                expected_target = _first_non_none(targets.get('active'), targets.get('old'), before['transcript'])
                 _, after = capture.verify_active_transcript(expected_target)
         elif step['gate_id'] == 'SM04':
             action = step['action']

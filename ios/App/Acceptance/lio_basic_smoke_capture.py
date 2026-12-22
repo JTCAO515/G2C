@@ -83,13 +83,15 @@ class Capture:
 
     def verify_empty_chat(self):
         raw, view = self.ready()
-        if view['transcript'] or view['errors'] or not view['body_complete']:
+        has_empty_proof = any(
+            node['identifier'] == 'lio.chat-home' or node['identifier'].startswith('lio.example.')
+            for node in raw.get('nodes', [])
+        )
+        if view['transcript'] or view['errors'] or not view['body_complete'] or not has_empty_proof:
             raise EvidenceUnknown('Single continuous conversation is not empty')
         return raw, view
 
-    def open_archive(self, *, timeout=20):
-        self.action('tap', identifier='lio.chat.settings')
-        self.action('tap', identifier='lio.archive')
+    def _wait_archive_index(self, *, timeout=20):
         deadline = time.monotonic() + timeout
         while True:
             raw = self.raw()
@@ -103,6 +105,11 @@ class Capture:
             if time.monotonic() >= deadline:
                 raise EvidenceUnknown('The complete Settings read-only archive list is unavailable')
             time.sleep(.2)
+
+    def open_archive(self, *, timeout=20):
+        self.action('tap', identifier='lio.chat.settings')
+        self.action('tap', identifier='lio.archive')
+        return self._wait_archive_index(timeout=timeout)
 
     def read_archive_detail(self, *, timeout=20):
         deadline = time.monotonic() + timeout
@@ -137,8 +144,8 @@ class Capture:
         opened = []
         for index, row in enumerate(rows):
             if index:
-                current = project_archive_index(self.raw()['nodes'])
-                if current['errors'] or not current['body_complete'] or current['rows'] != rows:
+                _, current = self._wait_archive_index()
+                if current['rows'] != rows:
                     raise EvidenceUnknown('Actual archive order changed between selections')
             self.action('tap_archive_row', index=index, label=row['label'])
             _, detail = self.read_archive_detail()

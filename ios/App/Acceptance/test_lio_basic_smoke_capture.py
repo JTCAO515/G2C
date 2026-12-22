@@ -64,6 +64,16 @@ class SingleConversationAndArchiveCaptureTests(unittest.TestCase):
         with self.assertRaises(EvidenceUnknown):
             capture2.verify_empty_chat()
 
+        opening_only = dict(nodes=[
+            node('lio.chat.settings', elem_type=9),
+            node('lio.composer', value='问 Lio…'),
+            node('lio.voice', elem_type=9),
+            node('lio.opening', 'Hello'),
+        ])
+        capture3, _ = self.make_capture([opening_only])
+        with self.assertRaises(EvidenceUnknown):
+            capture3.verify_empty_chat()
+
     def test_empty_archive_opens_settings_archive_and_returns_to_active_chat(self):
         archive_empty = dict(nodes=[
             node(label='旧对话'),
@@ -157,6 +167,31 @@ class SingleConversationAndArchiveCaptureTests(unittest.TestCase):
         capture2, _ = self.make_capture([index1, detail1, index2_changed])
         with self.assertRaises(EvidenceUnknown):
             capture2.archive(2)
+
+        # Transient spinner after nav_back polls until index settles, then opens row 2.
+        index_loading = dict(nodes=[node(progress=True)])
+        detail2 = dict(nodes=[
+            node(label='Read only · Text messages only'),
+            node(label='You'),
+            node(label='Q'),
+            node(label='Lio'),
+            node(label='A'),
+        ])
+        capture3, _ = self.make_capture([index1, detail1, index_loading, index1, detail2, self.empty_home_snapshot()])
+        polled = capture3.archive(2)
+        self.assertEqual(len(polled['opened']), 2)
+        self.assertEqual(polled['opened'][1]['transcript'], [dict(question='Q', answer='A', visible_failure=False)])
+
+        # Writable control appearing after nav_back reports the writable-control reason, not order change.
+        index2_writable = dict(nodes=[
+            node(label='Row 1', elem_type=9),
+            node(label='Row 2', elem_type=9),
+            node('lio.archive.notice', 'Notice'),
+            node('lio.composer', value=''),
+        ])
+        capture4, _ = self.make_capture([index1, detail1, index2_writable])
+        with self.assertRaisesRegex(EvidenceUnknown, 'writable chat controls'):
+            capture4.archive(2)
 
     def test_verify_active_transcript_fails_closed_without_switching(self):
         active = dict(nodes=[

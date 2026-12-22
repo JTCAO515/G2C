@@ -187,5 +187,62 @@ class SettingsArchiveProjectionTests(unittest.TestCase):
         self.assertTrue(empty['body_complete'])
         self.assertEqual(empty['transcript'], [])
 
+    def test_archive_rejects_disallowed_controls_and_empty_row_conflicts(self):
+        empty_index = [self.txt('Past chats'), self.txt('No past chats found on this device.', identifier='lio.archive.empty')]
+        conflict = empty_index + [self.btn('Unexpected row')]
+        conflict_view = project_archive_index(conflict)
+        self.assertFalse(conflict_view['empty'])
+        self.assertFalse(conflict_view['body_complete'])
+
+        valid_index = [self.btn('Past A'), self.txt('Notice', identifier='lio.archive.notice')]
+        valid_detail = [self.txt('Read only · Text messages only'), self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('A')]
+        for control in ('lio.composer', 'lio.send', 'lio.resend', 'lio.voice', 'lio.chat.new', 'lio.chat.resume', 'lio.earlier'):
+            with self.subTest(control=control):
+                idx_view = project_archive_index(valid_index + [self.btn('X', identifier=control)])
+                self.assertFalse(idx_view['read_only'])
+                self.assertFalse(idx_view['body_complete'])
+                det_view = project_archive_detail(valid_detail + [self.btn('X', identifier=control)])
+                self.assertFalse(det_view['read_only'])
+                self.assertFalse(det_view['body_complete'])
+
+    def test_archive_detail_fails_closed_on_multinode_status_withheld_and_unparsed_text(self):
+        banner = self.txt('Read only · Text messages only')
+        zh_banner = self.txt('只读 · 仅显示文字消息')
+        cases = [
+            ('multi_node_reply', [banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('Part 1'), self.txt('Part 2')]),
+            ('status_with_extra_en', [banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('No text reply.'), self.txt('extra')]),
+            ('status_with_extra_zh', [zh_banner, self.txt('你'), self.txt('问'), self.txt('Lio'), self.txt('没有文字回复。'), self.txt('额外')]),
+            ('unavailable_with_extra', [banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('Reply unavailable.'), self.txt('extra')]),
+            ('withheld_answer_en', [banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('Text unavailable.')]),
+            ('withheld_answer_zh', [zh_banner, self.txt('你'), self.txt('问'), self.txt('Lio'), self.txt('这段文字无法显示。')]),
+            ('withheld_question_en', [banner, self.txt('You'), self.txt('Text unavailable.'), self.txt('Lio'), self.txt('A')]),
+            ('withheld_question_unavailable', [zh_banner, self.txt('你'), self.txt('这段文字无法显示。'), self.txt('Lio'), self.txt('未能取得回复。')]),
+            ('stray_prefix_text', [banner, self.txt('Unexpected status'), self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('A')]),
+        ]
+        for name, nodes in cases:
+            with self.subTest(name=name):
+                view = project_archive_detail(nodes)
+                self.assertFalse(view['body_complete'])
+
+        # Partial answer + Reply unavailable. remains a valid visible failure.
+        partial_fail = project_archive_detail([
+            banner, self.txt('You'), self.txt('Q'), self.txt('Lio'), self.txt('Partial'), self.txt('Reply unavailable.'),
+        ])
+        self.assertTrue(partial_fail['body_complete'])
+        self.assertEqual(partial_fail['transcript'], [
+            dict(question='Q', answer=None, visible_failure=True, failure_label='Reply unavailable.'),
+        ])
+
+        # Nodes missing 'type' do not default into staticText or button simultaneously.
+        typeless = [
+            banner,
+            dict(identifier='', label='Earlier messages', value='', enabled=True, progress_indicator=False),
+            self.txt('You'), self.txt('Q'), self.txt('Lio'),
+            dict(identifier='', label='Typeless', value='', enabled=True, progress_indicator=False),
+        ]
+        typeless_view = project_archive_detail(typeless)
+        self.assertFalse(typeless_view['earlier_available'])
+        self.assertFalse(typeless_view['body_complete'])
+
 
 if __name__ == '__main__': unittest.main()
