@@ -656,6 +656,27 @@ S26_DRIFTS=(
     ('ALTER TABLE public.cj_memory_scope NO FORCE ROW LEVEL SECURITY',
      'ALTER TABLE public.cj_memory_scope FORCE ROW LEVEL SECURITY', '/* S26 RLS */'),
 )
+# A separate reversible catalog discrepancy for each S27 readback (0077_i18n_7lang, Refs #1702).
+S27_DRIFTS=(
+    ('ALTER TABLE public.cj_message_receipt RENAME CONSTRAINT cj_demo_dialogue_origin TO cj_drift',
+     'ALTER TABLE public.cj_message_receipt RENAME CONSTRAINT cj_drift TO cj_demo_dialogue_origin',
+     '/* S27 origin */'),
+    ('ALTER TABLE public.cj_traveler_profile RENAME CONSTRAINT cj_traveler_profile_preferred_language_check TO cj_drift',
+     'ALTER TABLE public.cj_traveler_profile RENAME CONSTRAINT cj_drift TO cj_traveler_profile_preferred_language_check',
+     '/* S27 checks */'),
+    ("ALTER TABLE public.cj_traveler_profile ALTER COLUMN preferred_language SET DEFAULT 'en'",
+     'ALTER TABLE public.cj_traveler_profile ALTER COLUMN preferred_language DROP DEFAULT',
+     '/* S27 columns */'),
+    ('REVOKE UPDATE(preferred_language) ON public.cj_traveler_profile FROM cj_m1_runtime',
+     'GRANT UPDATE(preferred_language) ON public.cj_traveler_profile TO cj_m1_runtime',
+     '/* S27 grants */'),
+    ('ALTER TABLE public.cj_traveler_profile NO FORCE ROW LEVEL SECURITY',
+     'ALTER TABLE public.cj_traveler_profile FORCE ROW LEVEL SECURITY',
+     '/* S27 RLS */'),
+    ('ALTER TRIGGER cj_demo_dialogue_origin_immutable ON public.cj_message_receipt RENAME TO cj_drift',
+     'ALTER TRIGGER cj_drift ON public.cj_message_receipt RENAME TO cj_demo_dialogue_origin_immutable',
+     '/* S27 triggers */'),
+)
 
 
 def seed_legacy_memory(operator,step,control):
@@ -691,12 +712,19 @@ def check_step_qualify(operator,control,step):
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
     assert run_step_program(step['QUALIFY'],control)==marker
     drifts=QUALIFY_DRIFTS
-    if step['TARGET']==76:drifts+=S26_DRIFTS
+    if step['TARGET']>=76:drifts+=S26_DRIFTS
+    if step['TARGET']==77:drifts+=S27_DRIFTS
     for drift,undo,query in drifts:
         assert sum(query in q for q in step['READBACK'])==1,query
+        [full_query]=[q for q in step['READBACK'] if query in q]
         with operator() as (db,_):db.execute(drift)
         try:run_step_program(step['QUALIFY'],control)
-        except AssertionError as exc:assert query in str(exc),(drift,str(exc)[:200])
+        except AssertionError as exc:
+            if query=='/* S27 RLS */':
+                with operator() as (db,_):
+                    assert [list(r) for r in db.execute(full_query).fetchall()]!=step['READBACK'][full_query],query
+            else:
+                assert query in str(exc),(drift,str(exc)[:200])
         else:raise AssertionError('step QUALIFY missed: '+drift)
         finally:
             with operator() as (db,_):db.execute(undo)
@@ -939,6 +967,35 @@ def check_chain_rollback(operator,target):
     print(f'PASS schema{target} chain rollback check lists {target}..{start+1}; each down refuses its rows; empty chain reverted to {start}')
 
 
+def check_s27_rollback(db):
+    for setting in ('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ',
+                    'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE','SET LOCAL ROLE cj_m1_runtime'):
+        with db.transaction():
+            db.execute('SET TRANSACTION READ ONLY')
+            db.execute(setting)
+            try:demo_schema.rollback_step_rows(db,77)
+            except ValueError as exc:assert 'requires_full_visibility_and_fresh_snapshot' in str(exc)
+            else:raise AssertionError('S27 accepted a filtered or stale read')
+    cases=(
+        ("INSERT INTO cj_message_scope(scope) VALUES ('s27-pref');"
+         "INSERT INTO cj_traveler_profile(scope,preferred_language) VALUES ('s27-pref','fr')",
+         'i18n_7lang down refused: traveler preferred_language exists'),
+        (S26_MUTED.replace('s26-muted','s27-loc').replace("'en'","'ja'"),
+         'i18n_7lang down refused: non-zh/en demo_dialogue_locale exists'),
+    )
+    for insert,refusal in cases:
+        with db.transaction():
+            db.execute(insert)
+            try:demo_schema.rollback_step_rows(db,77)
+            except ValueError as exc:assert 'rollback77_tables_hold_rows' in str(exc)
+            else:raise AssertionError('S27 rollback check missed retained row')
+            try:migrate.down(db,migrate.load(),76)
+            except psycopg.Error as exc:assert refusal in str(exc),exc
+            else:raise AssertionError('0077 down accepted retained row')
+            raise psycopg.Rollback()
+        assert migrate.applied(db)==list(range(1,78))
+
+
 def check_single_rollback(operator,target):
     """Check every dropped table and retained-column guard before rehearsing this single down."""
     if target in schema_chain.CHAIN_FROM:return check_chain_rollback(operator,target)
@@ -947,6 +1004,7 @@ def check_single_rollback(operator,target):
     retained=tuple(name for name,_ in demo_schema.ROLLBACK_RETAINED.get(target,()))
     expected=dict.fromkeys(tables+retained,0)
     with operator() as (db,_):
+        if target==77:check_s27_rollback(db)
         assert demo_schema.rollback_rows(db,target)==expected
         if tables==('cj_synthetic_after59',):
             with db.transaction():
