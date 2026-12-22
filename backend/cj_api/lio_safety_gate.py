@@ -1761,6 +1761,7 @@ def _post_negation_state(start_pos, start_domain, post_text, memo):
     trail = []
     pos, domain = start_pos, start_domain
     tail_state = _POST_NONE
+    chained_non_station = False
     while True:
         key = (pos, domain)
         if key in memo:
@@ -1812,13 +1813,13 @@ def _post_negation_state(start_pos, start_domain, post_text, memo):
             trail.append((key, peer_ends, step_state))
             break
         if m := zh_same_pat.match(post_text, scan_pos):
-            is_alarm = domain == 'police' and not peer_ends and m.group(1) == '报警'
+            is_alarm = domain == 'police' and not peer_ends and not chained_non_station and m.group(1) == '报警'
             step_state = _POST_STATION_ALARM if is_alarm else _POST_NEG
             tail_state = step_state
             trail.append((key, peer_ends, step_state))
             break
         if m := zh_wrap_pat.match(post_text, scan_pos):
-            is_alarm = domain == 'police' and not peer_ends and m.group(1) == '报警'
+            is_alarm = domain == 'police' and not peer_ends and not chained_non_station and m.group(1) == '报警'
             if is_alarm:
                 tail_state = _POST_STATION_ALARM
                 trail.append((key, peer_ends, _POST_STATION_ALARM))
@@ -1837,18 +1838,20 @@ def _post_negation_state(start_pos, start_domain, post_text, memo):
             trail.append((key, peer_ends, None))
             pos = target.end()
             domain = 'police' if (target.lastgroup or '').startswith('police') else 'office'
+            chained_non_station = domain == 'police' and (target.group('police_zh') or '').endswith(('110', '警察', '警方'))
             continue
         tail_state = _POST_NONE
         trail.append((key, peer_ends, _POST_NONE))
         break
-    chain_state = _POST_NEG if tail_state == _POST_NEG else _POST_NONE
+    chain_state = _POST_NEG if tail_state in (_POST_NEG, _POST_STATION_ALARM) else _POST_NONE
     for idx, (key, peer_ends, explicit_state) in enumerate(trail):
         is_last = idx == len(trail) - 1
         final_state = explicit_state if (is_last and explicit_state is not None) else chain_state
         memo[key] = final_state
-        if len(peer_ends) > 1:
+        if peer_ends:
             peer_state = _POST_NEG if final_state == _POST_STATION_ALARM else final_state
-            for p_end in peer_ends[:-1]:
+            targets = peer_ends if final_state in (_POST_NEG, _POST_EN_NOR_PASSIVE) else peer_ends[:-1]
+            for p_end in targets:
                 memo[(p_end, key[1])] = peer_state
     return memo[(start_pos, start_domain)]
 
@@ -1866,8 +1869,20 @@ def _is_post_negated(domain, match, answer, post_text, memo=None):
                 or bool(_ZH_LEFT_POLICE_PEER.search(answer, max(0, match.start() - 32), match.start())))
     if state == _POST_EN_NOR_PASSIVE:
         left_nor = _EN_LEFT_NOR_POLICE if domain == 'police' else _EN_LEFT_NOR_OFFICE
-        return bool(_EN_NOR_IN_MATCH.search(match.group(0))
-                    or left_nor.search(answer, max(0, match.start() - 64), match.start()))
+        if not (_EN_NOR_IN_MATCH.search(match.group(0))
+                or left_nor.search(answer, max(0, match.start() - 64), match.start())):
+            return False
+        suffix_pat, _, en_peer_pat, _, _, _, _ = _POST_RULES[domain]
+        scan_pos = match.end()
+        if m := suffix_pat.match(post_text, scan_pos):
+            scan_pos = m.end()
+        while m := en_peer_pat.match(post_text, scan_pos):
+            scan_pos = m.end()
+            if memo.get((scan_pos, domain)) == _POST_EN_NOR_PASSIVE:
+                memo[(scan_pos, domain)] = _POST_NEG
+            else:
+                break
+        return True
     return True
 
 
