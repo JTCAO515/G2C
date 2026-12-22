@@ -27,19 +27,78 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
 
     func name(_ language: LioLanguage) -> String {
         switch self {
-        case .rail: language.text("Train", "火车")
-        case .flight: language.text("Flight", "飞机")
-        case .bus: language.text("Bus", "大巴")
+        case .rail:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Train",
+                zh: "火车",
+                fr: "Train",
+                ja: "列車",
+                ru: "Поезд",
+                es: "Tren",
+                ko: "기차"
+            )
+        case .flight:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Flight",
+                zh: "飞机",
+                fr: "Vol",
+                ja: "飛行機",
+                ru: "Авиарейс",
+                es: "Vuelo",
+                ko: "항공"
+            )
+        case .bus:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Bus",
+                zh: "大巴",
+                fr: "Bus",
+                ja: "長距離バス",
+                ru: "Автобус",
+                es: "Autobús",
+                ko: "버스"
+            )
         }
     }
 
     /// What we can and cannot promise about seats and prices; we never show live availability.
     func availabilityNote(_ language: LioLanguage) -> String {
         switch self {
-        case .rail: language.text("Some trains only. Seats and the full timetable: check on 12306",
-                                  "只列部分车次，余票和完整时刻以 12306 为准")
-        case .flight: language.text("Prices change often; check the final price when booking", "价格随时变动，以订票页为准")
-        case .bus: language.text("Times and fares: check at the bus station", "班次和票价以车站为准")
+        case .rail:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Some trains only. Seats and the full timetable: check on 12306",
+                zh: "只列部分车次，余票和完整时刻以 12306 为准",
+                fr: "Quelques trains seulement. Places et horaires complets : vérifier sur 12306",
+                ja: "一部列車のみの表示です。空席と全時刻表は 12306 で確認してください",
+                ru: "Показаны не все поезда. Места и полное расписание: проверяйте на 12306",
+                es: "Solo algunos trenes. Plazas y horarios completos: consulta 12306",
+                ko: "일부 열차만 표시됩니다. 잔여석과 전체 시간표는 12306에서 확인하세요"
+            )
+        case .flight:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Prices change often; check the final price when booking",
+                zh: "价格随时变动，以订票页为准",
+                fr: "Les tarifs évoluent souvent ; vérifiez le prix final lors de la réservation",
+                ja: "運賃は変動します。予約画面で最終金額を確認してください",
+                ru: "Цены часто меняются; проверяйте итоговую стоимость при бронировании",
+                es: "Los precios cambian con frecuencia; confirma el importe final al reservar",
+                ko: "운임은 수시로 변동되므로 예약 페이지에서 최종 금액을 확인하세요"
+            )
+        case .bus:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Times and fares: check at the bus station",
+                zh: "班次和票价以车站为准",
+                fr: "Horaires et tarifs : vérifier à la gare routière",
+                ja: "時刻と運賃はバスターミナルで確認してください",
+                ru: "Расписание и цены уточняйте на автовокзале",
+                es: "Horarios y tarifas: consulta en la estación de autobuses",
+                ko: "운행 시간과 요금은 터미널에서 확인하세요"
+            )
         }
     }
 }
@@ -77,7 +136,7 @@ struct LioTransportHub: Equatable, Hashable, Sendable {
     }
 
     func secondaryName(in language: LioLanguage) -> String? {
-        language == .english ? nameZH : nil
+        language != .chinese ? nameZH : nil
     }
 
     func with(coordinate: LioTaxiPlace.Coordinate) -> Self {
@@ -222,15 +281,60 @@ struct LioTransportQuery: Equatable, Sendable {
         func message(_ language: LioLanguage) -> String {
             switch self {
             case .unknownFrom:
-                language.text("Choose a departure city from the list, e.g. Shanghai.", "请从列表选择出发城市，例如上海。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Choose a departure city from the list, e.g. Shanghai.",
+                    zh: "请从列表选择出发城市，例如上海。",
+                    fr: "Choisissez une ville de départ dans la liste, par ex. Shanghai.",
+                    ja: "リストから出発都市を選んでください（例：上海）。",
+                    ru: "Выберите город отправления из списка, например Шанхай.",
+                    es: "Elige una ciudad de salida de la lista, p. ej., Shanghái.",
+                    ko: "목록에서 출발 도시를 선택하세요(예: 상하이)."
+                )
             case .unknownTo:
-                language.text("Choose a destination city from the list, e.g. Beijing.", "请从列表选择到达城市，例如北京。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Choose a destination city from the list, e.g. Beijing.",
+                    zh: "请从列表选择到达城市，例如北京。",
+                    fr: "Choisissez une ville d’arrivée dans la liste, par ex. Pékin.",
+                    ja: "リストから到着都市を選んでください（例：北京）。",
+                    ru: "Выберите город назначения из списка, например Пекин.",
+                    es: "Elige una ciudad de destino de la lista, p. ej., Pekín.",
+                    ko: "목록에서 도착 도시를 선택하세요(예: 베이징)."
+                )
             case .sameCity:
-                language.text("Departure and destination are the same city.", "出发和到达是同一个城市。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Departure and destination are the same city.",
+                    zh: "出发和到达是同一个城市。",
+                    fr: "Le départ et l’arrivée sont dans la même ville.",
+                    ja: "出発都市と到着都市が同じです。",
+                    ru: "Город отправления и город назначения совпадают.",
+                    es: "La salida y el destino son la misma ciudad.",
+                    ko: "출발 도시와 도착 도시가 같습니다."
+                )
             case .pastDate:
-                language.text("Choose today or a later date.", "请选择今天或以后的日期。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Choose today or a later date.",
+                    zh: "请选择今天或以后的日期。",
+                    fr: "Choisissez aujourd’hui ou une date ultérieure.",
+                    ja: "本日以降の日付を選んでください。",
+                    ru: "Выберите сегодняшнюю или более позднюю дату.",
+                    es: "Elige hoy o una fecha posterior.",
+                    ko: "오늘 이후 날짜를 선택하세요."
+                )
             case .tooFarAhead:
-                language.text("Choose a date within the next 60 days.", "请选择 60 天以内的日期。")
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Choose a date within the next 60 days.",
+                    zh: "请选择 60 天以内的日期。",
+                    fr: "Choisissez une date dans les 60 prochains jours.",
+                    ja: "60日以内の日付を選んでください。",
+                    ru: "Выберите дату в ближайшие 60 дней.",
+                    es: "Elige una fecha dentro de los próximos 60 días.",
+                    ko: "60일 이내의 날짜를 선택하세요."
+                )
             }
         }
     }
@@ -388,7 +492,17 @@ struct LioTransportBookingLink: Equatable, Sendable {
 
         func label(_ language: LioLanguage) -> String {
             switch self {
-            case .railway12306: language.text("12306 (China Railway)", "12306 铁路官网")
+            case .railway12306:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "12306 (China Railway)",
+                    zh: "12306 铁路官网",
+                    fr: "12306 (Chemins de fer chinois)",
+                    ja: "12306（中国鉄道公式）",
+                    ru: "12306 (Железные дороги Китая)",
+                    es: "12306 (Ferrocarriles de China)",
+                    ko: "12306(중국 철도 공식)"
+                )
             case .tripCom: "Trip.com"
             }
         }
@@ -410,9 +524,15 @@ struct LioTransportBookingLink: Equatable, Sendable {
 /// Booking copy (#225, wording confirmed by JT 2026-11-25; same as Hotels).
 enum LioTransportCopy {
     static func disclosure(_ language: LioLanguage) -> String {
-        language.text(
-            "Some links are affiliate links. If you book through them, Go2China may earn a commission at no extra cost to you.",
-            "部分链接为推广链接，你通过它预订时，Go2China 可能获得佣金，价格不受影响。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Some links are affiliate links. If you book through them, Go2China may earn a commission at no extra cost to you.",
+            zh: "部分链接为推广链接，你通过它预订时，Go2China 可能获得佣金，价格不受影响。",
+            fr: "Certains liens sont des liens affiliés. Si vous réservez par leur intermédiaire, Go2China peut percevoir une commission sans frais supplémentaires pour vous.",
+            ja: "一部のリンクは提携リンクです。経由して予約された場合、追加料金なしで Go2China が手数料を受け取ることがあります。",
+            ru: "Некоторые ссылки — партнёрские. Если вы бронируете через них, Go2China может получить комиссию без доплаты для вас.",
+            es: "Algunos enlaces son de afiliados. Si reservas a través de ellos, Go2China puede recibir una comisión sin coste adicional para ti.",
+            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다."
         )
     }
 
@@ -425,17 +545,49 @@ enum LioTransportCopy {
     static func footer(_ mode: LioTransportMode?, _ language: LioLanguage) -> String {
         switch mode {
         case .rail:
-            language.text("Booking and payment happen on 12306 or Trip.com, not in Go2China.",
-                          "预订和付款在 12306 或 Trip.com 完成，不在 Go2China 内进行。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Booking and payment happen on 12306 or Trip.com, not in Go2China.",
+                zh: "预订和付款在 12306 或 Trip.com 完成，不在 Go2China 内进行。",
+                fr: "La réservation et le paiement se font sur 12306 ou Trip.com, pas dans Go2China.",
+                ja: "予約と支払いは 12306 または Trip.com で行います（Go2China 内では行いません）。",
+                ru: "Бронирование и оплата проходят на 12306 или Trip.com, не в Go2China.",
+                es: "La reserva y el pago se realizan en 12306 o Trip.com, no en Go2China.",
+                ko: "예약과 결제는 Go2China가 아닌 12306 또는 Trip.com에서 진행됩니다."
+            )
         case .flight:
-            language.text("Booking and payment happen on Trip.com, not in Go2China.",
-                          "预订和付款在 Trip.com 完成，不在 Go2China 内进行。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Booking and payment happen on Trip.com, not in Go2China.",
+                zh: "预订和付款在 Trip.com 完成，不在 Go2China 内进行。",
+                fr: "La réservation et le paiement se font sur Trip.com, pas dans Go2China.",
+                ja: "予約と支払いは Trip.com で行います（Go2China 内では行いません）。",
+                ru: "Бронирование и оплата проходят на Trip.com, не в Go2China.",
+                es: "La reserva y el pago se realizan en Trip.com, no en Go2China.",
+                ko: "예약과 결제는 Go2China가 아닌 Trip.com에서 진행됩니다."
+            )
         case .bus:
-            language.text("Tickets are bought and paid for at the bus station, not in Go2China.",
-                          "购票和付款在客运站完成，不在 Go2China 内进行。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Tickets are bought and paid for at the bus station, not in Go2China.",
+                zh: "购票和付款在客运站完成，不在 Go2China 内进行。",
+                fr: "Les billets s’achètent et se paient à la gare routière, pas dans Go2China.",
+                ja: "乗車券の購入と支払いはバスターミナルで行います（Go2China 内では行いません）。",
+                ru: "Билеты покупаются и оплачиваются на автовокзале, не в Go2China.",
+                es: "Los billetes se compran y se pagan en la estación de autobuses, no en Go2China.",
+                ko: "승차권 구매와 결제는 Go2China가 아닌 버스 터미널에서 진행됩니다."
+            )
         case nil:
-            language.text("Booking and payment happen on 12306, Trip.com or at the station, not in Go2China.",
-                          "预订和付款在 12306、Trip.com 或车站完成，不在 Go2China 内进行。")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Booking and payment happen on 12306, Trip.com or at the station, not in Go2China.",
+                zh: "预订和付款在 12306、Trip.com 或车站完成，不在 Go2China 内进行。",
+                fr: "La réservation et le paiement se font sur 12306, Trip.com ou en gare, pas dans Go2China.",
+                ja: "予約と支払いは 12306・Trip.com または駅で行います（Go2China 内では行いません）。",
+                ru: "Бронирование и оплата проходят на 12306, Trip.com или на вокзале, не в Go2China.",
+                es: "La reserva y el pago se realizan en 12306, Trip.com o en la estación, no en Go2China.",
+                ko: "예약과 결제는 Go2China가 아닌 12306, Trip.com 또는 역에서 진행됩니다."
+            )
         }
     }
 }
@@ -473,9 +625,39 @@ enum LioTransportFormat {
         let hours = minutes / 60
         let rest = minutes % 60
         switch (hours, rest) {
-        case (0, _): return language.text("\(rest)m", "\(rest)分")
-        case (_, 0): return language.text("\(hours)h", "\(hours)小时")
-        default: return language.text("\(hours)h \(rest)m", "\(hours)小时\(rest)分")
+        case (0, _):
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "\(rest)m",
+                zh: "\(rest)分",
+                fr: "\(rest) min",
+                ja: "\(rest)分",
+                ru: "\(rest) мин",
+                es: "\(rest) min",
+                ko: "\(rest)분"
+            )
+        case (_, 0):
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "\(hours)h",
+                zh: "\(hours)小时",
+                fr: "\(hours) h",
+                ja: "\(hours)時間",
+                ru: "\(hours) ч",
+                es: "\(hours) h",
+                ko: "\(hours)시간"
+            )
+        default:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "\(hours)h \(rest)m",
+                zh: "\(hours)小时\(rest)分",
+                fr: "\(hours) h \(rest) min",
+                ja: "\(hours)時間\(rest)分",
+                ru: "\(hours) ч \(rest) мин",
+                es: "\(hours) h \(rest) min",
+                ko: "\(hours)시간 \(rest)분"
+            )
         }
     }
 
@@ -496,14 +678,55 @@ enum LioTransportFormat {
     static func arrivalSpoken(_ option: LioTransportOption, _ language: LioLanguage) -> String {
         let time = option.arriveTime
         switch option.arrivalDayOffset {
-        case 0: return language.text("Arrives \(time)", "\(time) 到达")
-        case 1: return language.text("Arrives \(time) the next day", "次日 \(time) 到达")
-        case let days: return language.text("Arrives \(time), \(days) days later", "\(days) 天后 \(time) 到达")
+        case 0:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Arrives \(time)",
+                zh: "\(time) 到达",
+                fr: "Arrivée à \(time)",
+                ja: "\(time) 着",
+                ru: "Прибытие в \(time)",
+                es: "Llega a las \(time)",
+                ko: "\(time) 도착"
+            )
+        case 1:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Arrives \(time) the next day",
+                zh: "次日 \(time) 到达",
+                fr: "Arrivée à \(time) le lendemain",
+                ja: "翌日 \(time) 着",
+                ru: "Прибытие в \(time) на следующий день",
+                es: "Llega a las \(time) del día siguiente",
+                ko: "다음 날 \(time) 도착"
+            )
+        case let days:
+            let span = LioTripLocaleCopy.days(days, language)
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Arrives \(time), \(span) later",
+                zh: "\(days) 天后 \(time) 到达",
+                fr: "Arrivée à \(time), \(span) plus tard",
+                ja: "\(span)後 \(time) 着",
+                ru: "Прибытие в \(time), через \(span)",
+                es: "Llega a las \(time), \(span) después",
+                ko: "\(span) 뒤 \(time) 도착"
+            )
         }
     }
 
     static func from(_ minor: Int, _ language: LioLanguage) -> String {
-        language.text("from \(price(minor))", "\(price(minor)) 起")
+        let formatted = price(minor)
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "from \(formatted)",
+            zh: "\(formatted) 起",
+            fr: "dès \(formatted)",
+            ja: "\(formatted)〜",
+            ru: "от \(formatted)",
+            es: "desde \(formatted)",
+            ko: "\(formatted)부터"
+        )
     }
 }
 

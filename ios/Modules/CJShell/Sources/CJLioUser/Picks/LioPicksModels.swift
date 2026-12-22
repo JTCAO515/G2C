@@ -19,10 +19,50 @@ enum LioPicksCategory: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .forYou: language.text("For you", "为你推荐")
-        case .hotels: language.text("Hotels", "酒店")
-        case .food: language.text("Food", "美食")
-        case .sights: language.text("Sights", "景点")
+        case .forYou:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "For you",
+                zh: "为你推荐",
+                fr: "Pour vous",
+                ja: "おすすめ",
+                ru: "Для вас",
+                es: "Para ti",
+                ko: "추천"
+            )
+        case .hotels:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Hotels",
+                zh: "酒店",
+                fr: "Hôtels",
+                ja: "ホテル",
+                ru: "Отели",
+                es: "Hoteles",
+                ko: "호텔"
+            )
+        case .food:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Food",
+                zh: "美食",
+                fr: "Restaurants",
+                ja: "グルメ",
+                ru: "Еда",
+                es: "Gastronomía",
+                ko: "맛집"
+            )
+        case .sights:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Sights",
+                zh: "景点",
+                fr: "Lieux à voir",
+                ja: "観光地",
+                ru: "Места",
+                es: "Lugares",
+                ko: "명소"
+            )
         }
     }
 
@@ -138,12 +178,72 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .englishFrontDesk: language.text("English front desk", "英语前台")
-        case .englishMenu: language.text("English / picture menu", "外语或图片菜单")
-        case .humanOrdering: language.text("Staff ordering", "人工点单")
-        case .localPhoneRequired: language.text("Local phone required", "是否需本地手机号")
-        case .bookingRule: language.text("Reservation rule", "预约规则")
-        case .noiseLevel: language.text("Room noise", "房间噪声")
+        case .englishFrontDesk:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "English front desk",
+                zh: "英语前台",
+                fr: "Réception anglophone",
+                ja: "英語対応フロント",
+                ru: "Англоязычная стойка",
+                es: "Recepción en inglés",
+                ko: "영어 가능 프런트"
+            )
+        case .englishMenu:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "English / picture menu",
+                zh: "外语或图片菜单",
+                fr: "Menu en anglais / avec photos",
+                ja: "外国語・写真付きメニュー",
+                ru: "Меню на английском / с фото",
+                es: "Menú en inglés / con fotos",
+                ko: "외국어 또는 사진 메뉴"
+            )
+        case .humanOrdering:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Staff ordering",
+                zh: "人工点单",
+                fr: "Commande auprès du personnel",
+                ja: "店員による注文対応",
+                ru: "Заказ через персонал",
+                es: "Pedido con el personal",
+                ko: "직원 주문 가능"
+            )
+        case .localPhoneRequired:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Local phone required",
+                zh: "是否需本地手机号",
+                fr: "Numéro local requis",
+                ja: "現地電話番号の要否",
+                ru: "Нужен местный номер",
+                es: "Requiere teléfono local",
+                ko: "현지 전화번호 필요 여부"
+            )
+        case .bookingRule:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Reservation rule",
+                zh: "预约规则",
+                fr: "Règle de réservation",
+                ja: "予約ルール",
+                ru: "Правила бронирования",
+                es: "Regla de reserva",
+                ko: "예약 규정"
+            )
+        case .noiseLevel:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Room noise",
+                zh: "房间噪声",
+                fr: "Niveau sonore",
+                ja: "客室の静かさ",
+                ru: "Уровень шума в номере",
+                es: "Ruido en la habitación",
+                ko: "객실 소음"
+            )
         }
     }
 

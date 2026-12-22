@@ -11,7 +11,7 @@ struct LioNowStripCopy: Equatable {
         case .ended:
             return nil
         case .beforeTrip(let days?):
-            let countdown = language.text("\(days) \(days == 1 ? "day" : "days") to go", "还有 \(days) 天")
+            let countdown = LioTripLocaleCopy.daysToGo(days, language)
             leading = "\(city) · \(countdown)"
             note = nil
         case .beforeTrip(nil):
@@ -19,36 +19,114 @@ struct LioNowStripCopy: Equatable {
             note = nil
         case .arrivalDay:
             // Do not claim the traveller has landed based only on a planned date.
-            leading = language.text("Scheduled arrival · \(city)", "计划抵达日 · \(city)")
-            note = language.text("Confirm once you arrive", "请以实际抵达为准")
+            leading = LioTripLocaleCopy.pick(
+                language,
+                en: "Scheduled arrival · \(city)",
+                zh: "计划抵达日 · \(city)",
+                fr: "Arrivée prévue · \(city)",
+                ja: "到着予定日 · \(city)",
+                ru: "Плановое прибытие · \(city)",
+                es: "Llegada prevista · \(city)",
+                ko: "도착 예정일 · \(city)"
+            )
+            note = LioTripLocaleCopy.pick(
+                language,
+                en: "Confirm once you arrive",
+                zh: "请以实际抵达为准",
+                fr: "À confirmer à votre arrivée",
+                ja: "実際の到着に合わせてご確認ください",
+                ru: "Подтвердите после прибытия",
+                es: "Confirma al llegar",
+                ko: "실제 도착 후 확인해 주세요"
+            )
         case .inChina(let day):
-            var format = Date.FormatStyle(date: .omitted, time: .shortened,
-                                          locale: Locale(identifier: language == .chinese ? "zh-CN" : "en"))
-            format.timeZone = timeZone
-            let time = format.format(now)
-            leading = language.text("Day \(day) · \(time)", "第 \(day) 天 · \(time)")
+            let time = LioTripLocaleCopy.shortTime(now, language: language, timeZone: timeZone)
+            leading = LioTripLocaleCopy.pick(
+                language,
+                en: "Day \(day) · \(time)",
+                zh: "第 \(day) 天 · \(time)",
+                fr: "Jour \(day) · \(time)",
+                ja: "\(day)日目 · \(time)",
+                ru: "День \(day) · \(time)",
+                es: "Día \(day) · \(time)",
+                ko: "\(day)일차 · \(time)"
+            )
             note = nil
         case .departureDay(let day):
-            var format = Date.FormatStyle(date: .omitted, time: .shortened,
-                                          locale: Locale(identifier: language == .chinese ? "zh-CN" : "en"))
-            format.timeZone = timeZone
-            let time = format.format(now)
-            leading = language.text("Day \(day) · \(time)", "第 \(day) 天 · \(time)")
-            note = language.text("Planned schedule — check live status", "计划时间，请核对实时动态")
+            let time = LioTripLocaleCopy.shortTime(now, language: language, timeZone: timeZone)
+            leading = LioTripLocaleCopy.pick(
+                language,
+                en: "Day \(day) · \(time)",
+                zh: "第 \(day) 天 · \(time)",
+                fr: "Jour \(day) · \(time)",
+                ja: "\(day)日目 · \(time)",
+                ru: "День \(day) · \(time)",
+                es: "Día \(day) · \(time)",
+                ko: "\(day)일차 · \(time)"
+            )
+            note = LioTripLocaleCopy.pick(
+                language,
+                en: "Planned schedule — check live status",
+                zh: "计划时间，请核对实时动态",
+                fr: "Horaire prévu — vérifiez le statut en direct",
+                ja: "予定時刻です。最新状況をご確認ください",
+                ru: "Плановое время — проверьте актуальный статус",
+                es: "Horario previsto — revisa el estado en directo",
+                ko: "예정 시각입니다. 실시간 현황을 확인하세요"
+            )
         }
 
         switch checklist.now {
         case .prepare(_, _, let task), .landingTasks(_, _, let task):
             next = task.map { task in
                 let title = LioTripHomeCopy.title(task, language)
-                return language.text("Next: \(title)", "下一步：\(title)")
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "Next: \(title)",
+                    zh: "下一步：\(title)",
+                    fr: "Ensuite : \(title)",
+                    ja: "次へ：\(title)",
+                    ru: "Далее: \(title)",
+                    es: "Siguiente: \(title)",
+                    ko: "다음: \(title)"
+                )
             }
         case .landing:
-            next = language.text("Next: Arrival checklist", "下一步：落地清单")
+            next = LioTripLocaleCopy.pick(
+                language,
+                en: "Next: Arrival checklist",
+                zh: "下一步：落地清单",
+                fr: "Ensuite : liste d’arrivée",
+                ja: "次へ：到着チェックリスト",
+                ru: "Далее: список прибытия",
+                es: "Siguiente: lista de llegada",
+                ko: "다음: 도착 체크리스트"
+            )
         case .today(_, let stop, _):
-            next = stop.map { language.text("Next stop: \($0.name(language))", "下一站：\($0.name(language))") }
+            next = stop.map {
+                let stopName = $0.name(language)
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "Next stop: \(stopName)",
+                    zh: "下一站：\(stopName)",
+                    fr: "Prochaine étape : \(stopName)",
+                    ja: "次のスポット：\(stopName)",
+                    ru: "Следующая точка: \(stopName)",
+                    es: "Siguiente parada: \(stopName)",
+                    ko: "다음 장소: \(stopName)"
+                )
+            }
         case .backToHotel:
-            next = language.text("Optional: hotel card", "需要时出示酒店卡")
+            next = LioTripLocaleCopy.pick(
+                language,
+                en: "Optional: hotel card",
+                zh: "需要时出示酒店卡",
+                fr: "En option : carte d’hôtel",
+                ja: "必要時：ホテルカード",
+                ru: "По желанию: карточка отеля",
+                es: "Opcional: tarjeta del hotel",
+                ko: "선택: 호텔 카드"
+            )
         case .ready, .ended, nil:
             next = nil
         }

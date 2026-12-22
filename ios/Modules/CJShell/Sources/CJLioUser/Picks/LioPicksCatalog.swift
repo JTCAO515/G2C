@@ -7,8 +7,28 @@ enum LioPicksSort: String, CaseIterable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .smart: language.text("Smart sort", "智能排序")
-        case .name: language.text("Name", "名称")
+        case .smart:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Smart sort",
+                zh: "智能排序",
+                fr: "Tri intelligent",
+                ja: "おすすめ順",
+                ru: "Умная сортировка",
+                es: "Orden inteligente",
+                ko: "추천순"
+            )
+        case .name:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Name",
+                zh: "名称",
+                fr: "Nom",
+                ja: "名前順",
+                ru: "По названию",
+                es: "Nombre",
+                ko: "이름순"
+            )
         }
     }
 }
@@ -169,8 +189,14 @@ struct LioPicksCatalog: Sendable {
     ) -> [LioPickItem] {
         switch sort {
         case .name:
+            let locale = Locale(identifier: language.bcp47)
             return items.sorted { lhs, rhs in
-                let cmp = lhs.place.name(language).localizedStandardCompare(rhs.place.name(language))
+                let cmp = lhs.place.name(language).compare(
+                    rhs.place.name(language),
+                    options: [.numeric, .caseInsensitive],
+                    range: nil,
+                    locale: locale
+                )
                 if cmp != .orderedSame { return cmp == .orderedAscending }
                 return lhs.id < rhs.id
             }

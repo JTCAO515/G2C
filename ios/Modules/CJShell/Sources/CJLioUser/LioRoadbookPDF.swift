@@ -18,7 +18,11 @@ enum LioRoadbookPDF {
         let info = [kCGPDFContextTitle as String: roadbook.itinerary.title, kCGPDFContextCreator as String: "Go2China"]
         guard let consumer = CGDataConsumer(data: output as CFMutableData),
               let context = CGContext(consumer: consumer, mediaBox: &box, info as CFDictionary) else { return Data() }
-        var writer = Writer(context: context, footer: roadbook.coverTitle(language) + " · " + LioRoadbook.officialNotice(language))
+        var writer = Writer(
+            context: context,
+            footer: roadbook.coverTitle(language) + " · " + LioRoadbook.officialNotice(language),
+            language: language
+        )
         writer.chapter(cover(roadbook, language), accent: true)
         for day in roadbook.itinerary.days {
             writer.chapter(dayPages(roadbook, day, language, bookingDate: bookingRules ? today : nil))
@@ -36,8 +40,29 @@ enum LioRoadbookPDF {
             else if !name.isEmpty, name.last != "-" { name.append("-") }
         }
         while name.last == "-" { name.removeLast() }
-        if name.isEmpty { name = language.text("Trip", "行程") }
-        return name + language.text("-roadbook.pdf", "-路书.pdf")
+        if name.isEmpty {
+            name = LioTripLocaleCopy.pick(
+                language,
+                en: "Trip",
+                zh: "行程",
+                fr: "Voyage",
+                ja: "旅行",
+                ru: "Поездка",
+                es: "Viaje",
+                ko: "여행"
+            )
+        }
+        let suffix = LioTripLocaleCopy.pick(
+            language,
+            en: "-roadbook.pdf",
+            zh: "-路书.pdf",
+            fr: "-carnet.pdf",
+            ja: "-ロードブック.pdf",
+            ru: "-маршрут.pdf",
+            es: "-guia.pdf",
+            ko: "-로드북.pdf"
+        )
+        return name + suffix
     }
 
     /// The one folder exports go to: the app's temporary folder, never the account's roadbook folder
@@ -69,12 +94,21 @@ enum LioRoadbookPDF {
     // MARK: content
 
     private static func placeName(_ place: LioRichItinerary.Place, _ language: LioLanguage) -> String {
-        language == .english && place.nameEN != place.nameZH ? "\(place.nameEN)  \(place.nameZH)" : place.nameZH
+        language != .chinese && place.nameEN != place.nameZH ? "\(place.nameEN)  \(place.nameZH)" : place.nameZH
     }
 
     private static func cover(_ roadbook: LioRoadbook, _ language: LioLanguage) -> NSAttributedString {
-        let text = Text()
-        text.add(language.text("Travel roadbook", "自由行路书"), .accent)
+        let text = Text(language: language)
+        text.add(LioTripLocaleCopy.pick(
+            language,
+            en: "Travel roadbook",
+            zh: "自由行路书",
+            fr: "Carnet de voyage",
+            ja: "旅のロードブック",
+            ru: "Путевой маршрут",
+            es: "Guía de viaje",
+            ko: "여행 로드북"
+        ), .accent)
         text.add(roadbook.coverTitle(language), .cover)
         if roadbook.city != nil { text.add(roadbook.itinerary.title, .subheading) }
         text.add(roadbook.coverLine(language), .secondary)
@@ -84,18 +118,38 @@ enum LioRoadbookPDF {
         }
         text.add(" ", .body)
         text.add(LioRoadbook.officialNotice(language), .caption)
-        text.add(language.text("Made on this phone by Go2China. Works offline.", "由 Go2China 在本机生成，可离线查看。"), .caption)
+        text.add(LioTripLocaleCopy.pick(
+            language,
+            en: "Made on this phone by Go2China. Works offline.",
+            zh: "由 Go2China 在本机生成，可离线查看。",
+            fr: "Créé sur ce téléphone par Go2China. Fonctionne hors ligne.",
+            ja: "Go2China によりこの端末で作成されました。オフラインで閲覧できます。",
+            ru: "Создано на этом телефоне в Go2China. Работает без сети.",
+            es: "Generado en este teléfono por Go2China. Funciona sin conexión.",
+            ko: "Go2China에서 이 기기에 생성했으며 오프라인으로 볼 수 있습니다."
+        ), .caption)
         return text.value
     }
 
     private static func dayPages(_ roadbook: LioRoadbook, _ day: LioRichItinerary.Day, _ language: LioLanguage,
                                  bookingDate: Date?) -> NSAttributedString {
-        let text = Text()
+        let text = Text(language: language)
         text.add(roadbook.dayTitle(day, language), .title)
         let summary = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
         if !summary.isEmpty { text.add(summary, .secondary) }
         let segments = LioRoadbook.segments(day)
-        if segments.isEmpty { text.add(language.text("No activities planned for this day yet.", "这一天还没有安排。"), .body) }
+        if segments.isEmpty {
+            text.add(LioTripLocaleCopy.pick(
+                language,
+                en: "No activities planned for this day yet.",
+                zh: "这一天还没有安排。",
+                fr: "Aucune activité prévue pour cette journée.",
+                ja: "この日の予定はまだありません。",
+                ru: "На этот день пока ничего не запланировано.",
+                es: "Todavía no hay actividades previstas para este día.",
+                ko: "아직 이 날짜의 일정이 없습니다."
+            ), .body)
+        }
         for segment in segments {
             text.add(segment.period.title(language), .heading)
             for entry in segment.entries {
@@ -105,24 +159,75 @@ enum LioRoadbookPDF {
                 text.add(meta.joined(separator: " · "), .secondary)
                 if !stop.text.isEmpty { text.add(stop.text, .body) }
                 if let address = LioRoadbook.driverAddress(stop.place) {
-                    text.add(language.text("Address: ", "地址：") + address, .body)
+                    // Driver address itself stays pure Chinese for local drivers.
+                    let label = LioTripLocaleCopy.pick(
+                        language,
+                        en: "Address: ",
+                        zh: "地址：",
+                        fr: "Adresse : ",
+                        ja: "住所：",
+                        ru: "Адрес: ",
+                        es: "Dirección: ",
+                        ko: "주소: "
+                    )
+                    text.add(label + address, .body)
                 } else {
-                    text.add(language.text("Suggested place — check the address before you go.", "地点建议，出发前请再确认地址。"), .caption)
+                    text.add(LioTripLocaleCopy.pick(
+                        language,
+                        en: "Suggested place — check the address before you go.",
+                        zh: "地点建议，出发前请再确认地址。",
+                        fr: "Lieu suggéré — vérifiez l’adresse avant de partir.",
+                        ja: "候補スポットです。出発前に住所をご確認ください。",
+                        ru: "Рекомендуемое место — уточните адрес перед выездом.",
+                        es: "Lugar sugerido — comprueba la dirección antes de salir.",
+                        ko: "추천 장소입니다. 출발 전 주소를 다시 확인하세요."
+                    ), .caption)
                 }
                 if let tip = stop.tip, !tip.isEmpty {
-                    text.add(language.text("Reminder: ", "提醒：") + tip + language.text(" (check official sources)", "（以官方为准）"), .accentBody)
+                    let prefix = LioTripLocaleCopy.pick(
+                        language,
+                        en: "Reminder: ",
+                        zh: "提醒：",
+                        fr: "Rappel : ",
+                        ja: "メモ：",
+                        ru: "Напоминание: ",
+                        es: "Recordatorio: ",
+                        ko: "참고: "
+                    )
+                    let official = LioTripLocaleCopy.pick(
+                        language,
+                        en: " (check official sources)",
+                        zh: "（以官方为准）",
+                        fr: " (vérifier les sources officielles)",
+                        ja: "（公式情報をご確認ください）",
+                        ru: " (проверьте официальные источники)",
+                        es: " (consulta fuentes oficiales)",
+                        ko: " (공식 정보 기준)"
+                    )
+                    text.add(prefix + tip + official, .accentBody)
                 }
                 if let bookingDate, let line = LioAttractionBookingRule.roadbookLine(for: stop.place, language: language,
                                                                                     on: bookingDate) {
                     text.add(line, .accentBody)
                 }
                 if let detail = roadbook.details[stop.id] {
+                    let colon = LioTripLocaleCopy.pick(language, en: ": ", zh: "：", fr: " : ", ja: "：", ru: ": ", es: ": ", ko: ": ")
                     for field in LioRoadbookDetail.Field.allCases {
-                        text.add(field.title(language) + language.text(": ", "：") + detail.field(field, language), .body)
+                        text.add(field.title(language) + colon + detail.field(field, language), .body)
                     }
                     if !detail.metro.isEmpty {
-                        text.add(language.text("Metro nearby: ", "附近地铁：")
-                                 + detail.metro.map { $0.text(language) }.joined(separator: language.text("; ", "；")), .secondary)
+                        let metroLabel = LioTripLocaleCopy.pick(
+                            language,
+                            en: "Metro nearby: ",
+                            zh: "附近地铁：",
+                            fr: "Métro à proximité : ",
+                            ja: "最寄り地下鉄：",
+                            ru: "Метро рядом: ",
+                            es: "Metro cercano: ",
+                            ko: "인근 지하철: "
+                        )
+                        let sep = LioTripLocaleCopy.pick(language, en: "; ", zh: "；", fr: " ; ", ja: "、", ru: "; ", es: "; ", ko: "; ")
+                        text.add(metroLabel + detail.metro.map { $0.text(language) }.joined(separator: sep), .secondary)
                     }
                     for restaurant in detail.restaurants {
                         text.add(restaurant.nameZH + "  " + restaurant.addressZH, .secondary)
@@ -135,10 +240,19 @@ enum LioRoadbookPDF {
     }
 
     private static func backMatter(_ roadbook: LioRoadbook, _ language: LioLanguage) -> NSAttributedString {
-        let text = Text()
+        let text = Text(language: language)
         let itinerary = roadbook.itinerary
         if !itinerary.lodgingArea.isEmpty || !itinerary.hotels.isEmpty {
-            text.add(language.text("Where to stay", "住宿区域"), .title)
+            text.add(LioTripLocaleCopy.pick(
+                language,
+                en: "Where to stay",
+                zh: "住宿区域",
+                fr: "Où séjourner",
+                ja: "宿泊エリア",
+                ru: "Где остановиться",
+                es: "Dónde alojarse",
+                ko: "숙박 지역"
+            ), .title)
             if !itinerary.lodgingArea.isEmpty { text.add(itinerary.lodgingArea, .body) }
             for hotel in itinerary.hotels {
                 text.add(placeName(hotel.place, language), .subheading)
@@ -150,7 +264,7 @@ enum LioRoadbookPDF {
             for item in section.items {
                 let phone = item.phone.map { "  " + $0 } ?? ""
                 text.add(item.title + phone, .subheading)
-                if language == .english, let chinese = item.chinese, chinese != item.title { text.add(chinese, .body) }
+                if language != .chinese, let chinese = item.chinese, chinese != item.title { text.add(chinese, .body) }
                 if let detail = item.detail { text.add(detail, .secondary) }
             }
         }
@@ -192,12 +306,63 @@ enum LioRoadbookPDF {
         var spacingAfter: CGFloat { self == .cover || self == .title ? 10 : 3 }
     }
 
+    /// Font family selection tailored to the roadbook language while keeping Simplified Chinese fallback
+    /// so pure Chinese driver addresses never render missing glyphs in any script (Latin / Cyrillic / CJK).
+    static func fontCascadeNames(for language: LioLanguage, bold: Bool) -> [String] {
+        let chinese = bold ? "PingFangSC-Semibold" : "PingFangSC-Regular"
+        let latin = bold ? "HelveticaNeue-Bold" : "HelveticaNeue"
+        switch language {
+        case .chinese:
+            return [chinese]
+        case .japanese:
+            return [bold ? "HiraginoSans-W6" : "HiraginoSans-W3", chinese]
+        case .korean:
+            return [bold ? "AppleSDGothicNeo-SemiBold" : "AppleSDGothicNeo-Regular", chinese]
+        case .russian, .english, .french, .spanish:
+            return [latin, chinese]
+        }
+    }
+
+    static func font(for language: LioLanguage, size: CGFloat, bold: Bool) -> CTFont {
+        let chineseFallback = bold ? "PingFangSC-Semibold" : "PingFangSC-Regular"
+        switch language {
+        case .japanese:
+            let base = CTFontCreateWithName((bold ? "HiraginoSans-W6" : "HiraginoSans-W3") as CFString, size, nil)
+            let fallback = CTFontDescriptorCreateWithNameAndSize(chineseFallback as CFString, size)
+            let descriptor = CTFontDescriptorCreateCopyWithAttributes(
+                CTFontCopyFontDescriptor(base),
+                [kCTFontCascadeListAttribute: [fallback]] as CFDictionary
+            )
+            return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+        case .korean:
+            let base = CTFontCreateWithName((bold ? "AppleSDGothicNeo-SemiBold" : "AppleSDGothicNeo-Regular") as CFString, size, nil)
+            let fallback = CTFontDescriptorCreateWithNameAndSize(chineseFallback as CFString, size)
+            let descriptor = CTFontDescriptorCreateCopyWithAttributes(
+                CTFontCopyFontDescriptor(base),
+                [kCTFontCascadeListAttribute: [fallback]] as CFDictionary
+            )
+            return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+        case .chinese, .russian, .english, .french, .spanish:
+            if let uiFont = CTFontCreateUIFontForLanguage(bold ? .emphasizedSystem : .system, size, language.bcp47 as CFString) {
+                return uiFont
+            }
+            let base = CTFontCreateWithName((language == .chinese ? chineseFallback : (bold ? "HelveticaNeue-Bold" : "HelveticaNeue")) as CFString, size, nil)
+            guard language != .chinese else { return base }
+            let fallback = CTFontDescriptorCreateWithNameAndSize(chineseFallback as CFString, size)
+            let descriptor = CTFontDescriptorCreateCopyWithAttributes(
+                CTFontCopyFontDescriptor(base),
+                [kCTFontCascadeListAttribute: [fallback]] as CFDictionary
+            )
+            return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+        }
+    }
+
     private struct Text {
+        let language: LioLanguage
         let value = NSMutableAttributedString()
 
         func add(_ string: String, _ style: Style) {
-            let font = CTFontCreateUIFontForLanguage(style.bold ? .emphasizedSystem : .system, style.size, "zh-Hans" as CFString)
-                ?? CTFontCreateWithName("Helvetica" as CFString, style.size, nil)
+            let font = LioRoadbookPDF.font(for: language, size: style.size, bold: style.bold)
             var attributes: [NSAttributedString.Key: Any] = [
                 NSAttributedString.Key(kCTFontAttributeName as String): font,
                 NSAttributedString.Key(kCTForegroundColorAttributeName as String): LioRoadbookPDF.colour(style.colour),
@@ -234,11 +399,13 @@ enum LioRoadbookPDF {
     private struct Writer {
         let context: CGContext
         let footer: String
+        let language: LioLanguage
         var page = 0
 
-        init(context: CGContext, footer: String) {
+        init(context: CGContext, footer: String, language: LioLanguage) {
             self.context = context
             self.footer = footer
+            self.language = language
         }
 
         /// Starts on a new page and keeps adding pages until every character has been drawn.
@@ -271,7 +438,7 @@ enum LioRoadbookPDF {
             context.setFillColor(LioRoadbookPDF.colour("hairline"))
             context.fill(CGRect(x: LioRoadbookPDF.margin, y: LioRoadbookPDF.margin + 18,
                                 width: size.width - 2 * LioRoadbookPDF.margin, height: 0.5))
-            let footer = Text()
+            let footer = Text(language: language)
             footer.add("\(self.footer)   \(page)", .caption)
             let line = CTLineCreateWithAttributedString(footer.value)
             context.textPosition = CGPoint(x: LioRoadbookPDF.margin, y: LioRoadbookPDF.margin)
