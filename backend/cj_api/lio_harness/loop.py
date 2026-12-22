@@ -3,6 +3,7 @@ which tools this intent may use, and what a failed call tells the model (#2655: 
 import json
 
 from .data import Draft, ModelRequest, ToolResult
+from .failure import diagnose_model_turn, downgrade_reason_for_transition
 from .intents import EDIT_TRIP, TOOL_NAMES
 from .switch import tool_enabled
 from .tools import F3_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
@@ -29,10 +30,15 @@ MAX_CALLS_PER_TURN = 8
 MAX_CALLS_PER_STEP = 4
 
 
+def _reject_json_constant(token):
+    raise ValueError(f'non-JSON constant: {token}')
+
+
 def query_of(call):
     """What a lookup asks, whatever order the model wrote its arguments in."""
     try:
-        return call.name, json.dumps(json.loads(call.arguments), sort_keys=True, ensure_ascii=False)
+        parsed = json.loads(call.arguments or '{}', parse_constant=_reject_json_constant)
+        return call.name, json.dumps(parsed, sort_keys=True, ensure_ascii=False)
     except (TypeError, ValueError):  # cut off, empty or missing: `malformed` answers those; here they are just themselves
         return call.name, call.arguments
 
@@ -69,7 +75,8 @@ def malformed(call):
     """BAD_ARGUMENTS when the model's arguments are not one JSON object (a cut-off or garbled tool round), else None.
     The old chain marked the whole round unknown here (#2655)."""
     try:
-        return None if isinstance(json.loads(call.arguments or '{}'), dict) else BAD_ARGUMENTS
+        parsed = json.loads(call.arguments or '{}', parse_constant=_reject_json_constant)
+        return None if isinstance(parsed, dict) else BAD_ARGUMENTS
     except (TypeError, ValueError):
         return BAD_ARGUMENTS
 
@@ -89,15 +96,36 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         last = step == route.intent.step_limit - 1
         asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last, step=step)
         turn = ports.model.complete(asked)
+        empty_reason = diagnose_model_turn(turn)
+        draft_finish = ('content_filter' if turn.finish == 'content_filter'
+                        else (turn.finish if not turn.tool_calls or not last else 'step_limit'))
+        step_limit_hit = bool(last and turn.tool_calls and turn.finish != 'content_filter')
         if calls is not None:
-            calls.append(dict(kind='model', step=step, effort=effort, allow_tools=not last, messages=list(messages),
-                              text=turn.text, tool_calls=[dict(name=c.name, arguments=c.arguments) for c in turn.tool_calls],
-                              finish=turn.finish, prompt_tokens=turn.usage.prompt_tokens,
-                              completion_tokens=turn.usage.completion_tokens, cache_hit_tokens=turn.usage.cache_hit_tokens,
-                              cache_miss_tokens=turn.usage.cache_miss_tokens))
+            entry = dict(kind='model', step=step, effort=effort, allow_tools=not last, messages=list(messages),
+                         text=turn.text, tool_calls=[dict(name=c.name, arguments=c.arguments) for c in turn.tool_calls],
+                         finish=turn.finish, prompt_tokens=turn.usage.prompt_tokens,
+                         completion_tokens=turn.usage.completion_tokens, cache_hit_tokens=turn.usage.cache_hit_tokens,
+                         cache_miss_tokens=turn.usage.cache_miss_tokens)
+            if step == 0:
+                prev_model = next((item for item in reversed(calls) if item.get('kind') == 'model'), None)
+                if prev_model is not None:
+                    prev_effort = prev_model.get('effort')
+                    entry['retry'] = True
+                    entry['retry_from_effort'] = prev_effort
+                    reason = downgrade_reason_for_transition(prev_model.get('empty_reason'), prev_effort, effort)
+                    if reason is not None:
+                        entry['downgrade_reason'] = reason
+            if empty_reason is not None:
+                entry['empty_reason'] = empty_reason
+                if empty_reason == 'thinking_exhausted':
+                    entry['thinking_exhausted'] = True
+            if step_limit_hit:
+                entry['step_limit'] = True
+                entry['draft_finish'] = draft_finish
+            calls.append(entry)
         if not turn.tool_calls or last:
             return Draft(turn.text if not turn.tool_calls else '', tuple(sources), step + 1,
-                         turn.finish if not turn.tool_calls else 'step_limit', tuple(names),
+                         draft_finish, tuple(names),
                          tuple(messages[len(context.messages):]), tuple(found), tuple(show))
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
@@ -109,7 +137,9 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 try:
                     result = ports.tools.call(call, request, state)
                 except ToolFailed as failure:
-                    result = ToolResult(str(failure) or TOOL_FAILED, ok=False)
+                    result = ToolResult(str(failure).strip() or TOOL_FAILED, ok=False)
+                if not result.ok and not (result.content or '').strip():
+                    result = ToolResult(TOOL_FAILED, ok=False, sources=result.sources, show=result.show, sent=result.sent)
             else:
                 result = ToolResult(withheld, ok=False)
             if withheld is None and not result.ok:

@@ -30,6 +30,9 @@ MAX_RETRIES = 1
 # so today a retry of an empty answer runs at the same level; giving that retry a larger output allowance is for the
 # real model port (#2687).
 LOWER = {'max': 'high', 'high': 'low', 'low': 'low'}
+# Problems that step thinking effort down one level even if a caller omitted `effort='down'`.
+DOWNGRADE_CODES = frozenset({'empty_answer', 'truncated'})
+EMPTY_REASONS = frozenset({'thinking_exhausted', 'output_limit_empty', 'truncated', 'empty_answer'})
 # Problems whose quoted sentence can simply be left out of the answer.
 TRIMMABLE = frozenset({'unsourced_fact', 'absolute_claim'})
 # Questions that staff or someone nearby can usually answer, once the traveler is in a confirmed city: the intents
@@ -147,14 +150,81 @@ class Conservative:
     sources: tuple = ()  # Source kept from the trimmed draft (the fact cards' sources are added by the caller)
 
 
+def has_reasoning_content(turn):
+    """Whether a ModelTurn carries non-empty DeepSeek-style `reasoning_content`."""
+    message = getattr(turn, 'message', None)
+    if not isinstance(message, dict):
+        return False
+    reasoning = message.get('reasoning_content')
+    return isinstance(reasoning, str) and bool(reasoning.strip())
+
+
+def diagnose_model_turn(turn):
+    """Classify an unusable or truncated ModelTurn for retry/trace diagnostics, or None when usable."""
+    finish = getattr(turn, 'finish', 'stop')
+    if finish == 'content_filter':
+        return 'content_filter'
+    if getattr(turn, 'tool_calls', ()):
+        return None
+    text = getattr(turn, 'text', '') or ''
+    if not text.strip():
+        usage = getattr(turn, 'usage', None)
+        completion_tokens = getattr(usage, 'completion_tokens', 0) or 0
+        if has_reasoning_content(turn) or (finish in ('length', 'stop') and completion_tokens > 0):
+            return 'thinking_exhausted'
+        if finish == 'length':
+            return 'output_limit_empty'
+        if finish == 'bad_arguments':
+            return 'bad_arguments'
+        if finish == 'step_limit':
+            return 'step_limit'
+        return 'empty_answer'
+    if finish == 'length':
+        return 'truncated'
+    return None
+
+
+def downgrade_reason(problems, effort='low'):
+    """Explicit reason when retry lowers thinking effort (empty, truncated, or DeepSeek thinking exhaustion)."""
+    wanted = [problem.effort for problem in problems if problem.effort]
+    codes = [problem.code for problem in problems if problem.code in DOWNGRADE_CODES]
+    if 'down' not in wanted and not (not wanted and codes):
+        return None
+    target = LOWER.get(effort, 'low')
+    tag = codes[0] if codes else 'effort_down'
+    if effort == 'low' and target == 'low':
+        return f'{tag}:floor_low'
+    return f'{tag}:{effort}->{target}'
+
+
+def downgrade_reason_for_transition(prev_empty_reason, prev_effort, next_effort):
+    """Trace label describing why a retry kept or lowered thinking effort relative to the previous model call."""
+    if prev_empty_reason in EMPTY_REASONS:
+        if prev_effort == 'low' and next_effort == 'low':
+            return f'{prev_empty_reason}:floor_low'
+        if prev_effort != next_effort:
+            return f'{prev_empty_reason}:{prev_effort}->{next_effort}'
+        return f'{prev_empty_reason}:stay_{next_effort}'
+    if prev_effort != next_effort:
+        return f'effort_change:{prev_effort}->{next_effort}'
+    return None
+
+
 def decide(attempt, problems, *, max_retries=MAX_RETRIES, effort='low'):
-    """`effort` is the level the failed attempt ran at. A problem asking for 'down' gets one level lower; one naming
-    a level gets that level."""
+    """`effort` is the level the failed attempt ran at. A problem asking for 'down' (or an empty/truncated answer
+    without an explicit effort) gets one level lower; one naming a valid level gets that level."""
     if attempt >= max_retries or any(problem.severity == 'block' for problem in problems):
         return GiveConservative()
     wanted = [problem.effort for problem in problems if problem.effort]
-    level = (LOWER.get(effort, 'low') if 'down' in wanted else wanted[0]) if wanted else None
-    return Retry(' '.join(problem.message for problem in problems), level)
+    if 'down' in wanted:
+        level = LOWER.get(effort, 'low')
+    elif wanted:
+        level = next((item for item in wanted if item in LOWER), None)
+    elif any(problem.code in DOWNGRADE_CODES for problem in problems):
+        level = LOWER.get(effort, 'low')
+    else:
+        level = None
+    return Retry(' '.join(problem.message for problem in problems if problem.message), level)
 
 
 def _language(request):
@@ -169,7 +239,13 @@ def is_high_risk_route(route):
     intent = getattr(route, 'intent', None)
     if intent is None:
         return True
-    return intent.contract in HIGH_RISK_CONTRACTS or intent.channel == 'fixed_only'
+    contract = getattr(intent, 'contract', None)
+    channel = getattr(intent, 'channel', None)
+    if contract in HIGH_RISK_CONTRACTS or channel == 'fixed_only':
+        return True
+    if contract is None or channel is None:
+        return True
+    return False
 
 
 def _pick_fallback(base, extra, locale, *, high_risk=False):
@@ -346,7 +422,8 @@ def _whole(text):
 
 
 def ask_card(request, route):
-    return ShowCard('ask', CARD_ZH[route.intent.key], pick_localized(CARD_GLOSS, CARD_GLOSS_I18N, request.locale),
+    return ShowCard('ask', CARD_ZH[route.intent.key],
+                    _pick_fallback(CARD_GLOSS, CARD_GLOSS_I18N, request.locale, high_risk=is_high_risk_route(route)),
                     masked(_whole(request.text).strip()))
 
 
@@ -380,9 +457,10 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
         elif tier == 'official':
             seen, channels = set(), []
             for source in (source for card in fact_cards for source in card.sources):
-                if source.url and source.url not in seen:
-                    seen.add(source.url)
-                    channels.append(f'{source.title} {source.url}')
+                url = source.url.strip() if isinstance(source.url, str) else ''
+                if url and url not in seen:
+                    seen.add(url)
+                    channels.append(f'{source.title} {url}'.strip())
             if channels:
                 return Conservative(_pick_fallback(OFFICIAL_LEAD, OFFICIAL_LEAD_I18N, request.locale,
                                                    high_risk=high_risk)
@@ -393,13 +471,28 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
 
 
 def _validate():
-    """Checked once at import: every tier of the contracts is one this module answers with, and every traveler cell
-    ends with `plain`, so `conservative` always has an answer."""
+    """Checked once at import: every tier of the contracts is one this module answers with, every traveler cell
+    ends with `plain`, and every fallback template covers all 7 locales by review status."""
     if HANDLED != TIERS:
         raise ValueError('failure.HANDLED differs from contracts.TIERS')
     for key, cells in CONTRACTS.items():
         if cells['traveler'].fallback[-1] != 'plain':
             raise ValueError('a traveler fallback must end with plain: ' + key)
+    reviewed = {code for code, status in FALLBACK_REVIEW_STATUS.items() if status == 'reviewed'}
+    ai_draft = {code for code, status in FALLBACK_REVIEW_STATUS.items() if status == 'ai_draft'}
+    for name, base, extra in (
+        ('CONSERVATIVE', CONSERVATIVE, CONSERVATIVE_I18N),
+        ('TRIMMED_NOTE', TRIMMED_NOTE, TRIMMED_NOTE_I18N),
+        ('ASK_LEAD', ASK_LEAD, ASK_LEAD_I18N),
+        ('OFFICIAL_LEAD', OFFICIAL_LEAD, OFFICIAL_LEAD_I18N),
+        ('CARD_GLOSS', CARD_GLOSS, CARD_GLOSS_I18N),
+    ):
+        for code in reviewed:
+            if not isinstance(base.get(code), str) or not base[code].strip():
+                raise ValueError(f'{name} missing reviewed locale: {code}')
+        for code in ai_draft:
+            if not isinstance(extra.get(code), str) or not extra[code].strip():
+                raise ValueError(f'{name}_I18N missing ai_draft locale: {code}')
 
 
 _validate()
