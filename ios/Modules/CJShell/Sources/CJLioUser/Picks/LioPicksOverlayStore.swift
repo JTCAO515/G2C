@@ -451,7 +451,7 @@ final class LioPicksOverlayStore {
         do {
             try ensureExistingDirectoriesNotSymlinks(for: dir)
             guard let floor = try readFloor(in: dir) else {
-                if try readRegularFile(dir.appending(path: Self.envelopeFilename), limit: Self.maxEnvelopeBytes) != nil {
+                if lstatState(dir.appending(path: Self.envelopeFilename)) != .missing {
                     managedCities.insert(city)
                     throw Failure.storage
                 }
@@ -509,6 +509,10 @@ final class LioPicksOverlayStore {
         let currentFloor = try readFloor(in: dir)
         if currentFloor != nil {
             managedCities.insert(city)
+        } else if lstatState(dir.appending(path: Self.envelopeFilename)) != .missing {
+            managedCities.insert(city)
+            installed.removeValue(forKey: city)
+            throw Failure.storage
         }
         let activeRevision = installed[city]?.manifest.revision ?? 0
         let minRevision = max(1, max(currentFloor?.revision ?? 0, activeRevision))

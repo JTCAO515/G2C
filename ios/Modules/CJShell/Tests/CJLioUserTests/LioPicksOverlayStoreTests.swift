@@ -628,6 +628,92 @@ struct LioPicksOverlayStoreTests {
         }
     }
 
+    @Test @MainActor func rejectsMissingFloorWithRemainingZeroByteOrSymlinkEnvelopeWithoutDowngradeOrBadgeRevival() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = sampleCatalog()
+        let now = Date(timeIntervalSince1970: TimeInterval(Self.baseTime))
+        let badgeDate = dayDate(2026, 12, 22)
+        let baseData = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON()),\"sh_h1\":\(verifiedEntryJSON())}")
+        let baseOverlay = try LioPicksOverlay.decode(from: baseData)
+        let rev5Data = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON(hours: "07:00-22:00"))}")
+        let rev5Env = try signEnvelope(privateKey: key, revision: 5, overlayData: rev5Data)
+        let rev2Data = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON(hours: "08:00-20:00"))}")
+        let rev2Env = try signEnvelope(privateKey: key, revision: 2, overlayData: rev2Data)
+
+        enum EnvelopeVariant {
+            case preservedRev5
+            case zeroByte
+            case danglingSymlink
+        }
+
+        for variant in [EnvelopeVariant.preservedRev5, .zeroByte, .danglingSymlink] {
+            let dir = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(try store.install(rev5Env, city: "beijing") == .adopted(5))
+
+            let cityDir = store.cacheDirectory(for: "beijing")
+            let floorURL = cityDir.appending(path: "floor.json")
+            let envURL = cityDir.appending(path: "envelope.json")
+            try FileManager.default.removeItem(at: floorURL)
+
+            switch variant {
+            case .preservedRev5:
+                break
+            case .zeroByte:
+                try FileManager.default.removeItem(at: envURL)
+                #expect(FileManager.default.createFile(atPath: envURL.path, contents: Data()))
+            case .danglingSymlink:
+                try FileManager.default.removeItem(at: envURL)
+                try FileManager.default.createSymbolicLink(
+                    atPath: envURL.path,
+                    withDestinationPath: dir.appending(path: "nonexistent-envelope").path
+                )
+            }
+
+            let reloaded = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try reloaded.restore(city: "beijing")
+            }
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try reloaded.install(rev2Env, city: "beijing")
+            }
+            #expect(!FileManager.default.fileExists(atPath: floorURL.path))
+            #expect(reloaded.verifiedOverlay(for: "beijing") == nil)
+            #expect(reloaded.revision(for: "beijing") == nil)
+
+            switch variant {
+            case .preservedRev5:
+                #expect(try Data(contentsOf: envURL) == rev5Env)
+            case .zeroByte:
+                #expect(try Data(contentsOf: envURL).isEmpty)
+            case .danglingSymlink:
+                var info = stat()
+                #expect(lstat(envURL.path, &info) == 0)
+                #expect((info.st_mode & S_IFMT) == S_IFLNK)
+            }
+
+            for cityArg in [Optional("beijing"), nil] {
+                let resolved = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: reloaded, city: cityArg, asOf: now)
+                let bjItem = try #require(resolved.item(id: "bj_h1"))
+                #expect(!bjItem.editorialRecommended)
+                #expect(!bjItem.hasVerifiedBadge(asOf: badgeDate))
+                #expect(resolved.item(id: "sh_h1")?.editorialRecommended == true)
+            }
+
+            // Same-instance install after floor.json removal also fails closed and clears active memory.
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try store.install(rev2Env, city: "beijing")
+            }
+            #expect(!FileManager.default.fileExists(atPath: floorURL.path))
+            #expect(store.verifiedOverlay(for: "beijing") == nil)
+            #expect(store.revision(for: "beijing") == nil)
+            let sameStoreResolved = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: "beijing", asOf: now)
+            #expect(sameStoreResolved.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(sameStoreResolved.item(id: "bj_h1")?.hasVerifiedBadge(asOf: badgeDate) == false)
+        }
+    }
+
     @Test @MainActor func revokedCityNeverFallsBackToBaseOverlayAfterExpiryRecheckOrCorruption() throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
