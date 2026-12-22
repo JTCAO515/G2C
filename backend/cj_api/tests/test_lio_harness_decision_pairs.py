@@ -1,9 +1,10 @@
 """W2-1 paired regression set, posture routing, switch isolation, and three-state decision invariants."""
-from datetime import date
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
 import sys
+import time
 import unittest
 from unittest import mock
 
@@ -213,6 +214,143 @@ class ThreeStateConstraintInvariantsTest(unittest.TestCase):
         hc_day = decision.HardConstraint('desk', 'covers_time', '12:00')
         self.assertEqual(decision.evaluate_constraint(fact, hc_day, as_of='2026-12-22'), ('unsatisfied', False))
 
+    def test_zero_window_matches_midnight_only_not_full_day(self):
+        fact = decision.FactValue('00:00', 'satisfied', '2026-12-01', '2027-01-01')
+        self.assertEqual(
+            decision.evaluate_constraint(fact, decision.HardConstraint('desk', 'covers_time', '00:00'), as_of='2026-12-22'),
+            ('satisfied', False),
+        )
+        for target in ('00:01', '12:00', '22:00', '23:30'):
+            with self.subTest(target=target):
+                self.assertEqual(
+                    decision.evaluate_constraint(fact, decision.HardConstraint('desk', 'covers_time', target), as_of='2026-12-22'),
+                    ('unsatisfied', False),
+                )
+
+    def test_non_truthy_ops_strictly_respect_fact_status(self):
+        cases = (
+            (decision.HardConstraint('price', 'max', 850), 780),
+            (decision.HardConstraint('score', 'min', 4.0), 4.8),
+            (decision.HardConstraint('tier', 'equals', 'quiet'), 'quiet'),
+            (decision.HardConstraint('desk', 'covers_time', '20:00'), '24h'),
+        )
+        for hc, value in cases:
+            for status in ('unknown', 'unsatisfied'):
+                with self.subTest(op=hc.op, status=status):
+                    fact = decision.FactValue(value=value, status=status, verified_on='2026-12-01', review_due_on='2027-01-01')
+                    self.assertEqual(decision.evaluate_constraint(fact, hc, as_of='2026-12-22'), (status, False))
+
+    def test_datetime_subclass_is_rejected_without_type_error(self):
+        hc = decision.HardConstraint('english_front_desk', 'truthy', True)
+        dt = datetime(2026, 12, 1, 12, 0)
+        fact_bad_verified = decision.FactValue(True, 'satisfied', verified_on=dt, review_due_on='2027-01-01')
+        fact_bad_due = decision.FactValue(True, 'satisfied', verified_on='2026-12-01', review_due_on=dt)
+        self.assertEqual(decision.evaluate_constraint(fact_bad_verified, hc, as_of='2026-12-22'), ('unknown', False))
+        self.assertEqual(decision.evaluate_constraint(fact_bad_due, hc, as_of='2026-12-22'), ('unknown', False))
+        good_fact = decision.FactValue(True, 'satisfied', verified_on='2026-12-01', review_due_on='2027-01-01')
+        with self.assertRaises(ValueError):
+            decision.evaluate_constraint(good_fact, hc, as_of=dt)
+
+    def test_empty_constraints_return_indeterminate_not_verified(self):
+        cand = decision.Candidate(
+            id='pl_bj_a',
+            facts={'price_cny': decision.FactValue(500, 'satisfied', '2026-12-01', '2027-01-01')},
+            reason_keys=('r1',),
+            tradeoff='No constraints supplied.',
+        )
+        outcome = decision.evaluate_candidates((cand,), (), as_of='2026-12-22')
+        self.assertEqual(outcome.status, 'indeterminate')
+        self.assertEqual(outcome.verified_status, 'unknown')
+        self.assertEqual(outcome.fallback, 'ask')
+        self.assertIsNone(outcome.primary_id)
+        self.assertIsNone(outcome.to_pick_choice())
+
+    def test_would_flip_scales_linearly_for_500_candidates(self):
+        n = 500
+        # Worst-case no-flip with 0 survivors on dual constraints (previously ~858ms O(N^2)).
+        cands_no_survivor = tuple(
+            decision.Candidate(
+                id=f'pl_bj_{i:04d}',
+                rank=i,
+                facts={
+                    'price_cny': decision.FactValue(500 + i, 'satisfied', '2026-12-01', '2027-01-01'),
+                    'ok': decision.FactValue(False, 'unsatisfied', '2026-12-01', '2027-01-01'),
+                },
+                reason_keys=('r1',),
+                tradeoff='t',
+            )
+            for i in range(n)
+        )
+        constraints_max = (
+            decision.HardConstraint('price_cny', 'max', None, 'budget_cny'),
+            decision.HardConstraint('ok', 'truthy', True, 'ok'),
+        )
+        # Hardest covers_time no-flip: all 500 survive, winner 0 is 24h while 1..499 have distinct windows.
+        cands_time = tuple(
+            decision.Candidate(
+                id=f'pl_sh_{i:04d}',
+                rank=i,
+                facts={
+                    'desk': decision.FactValue(
+                        '24h' if i == 0 else f'{(i % 20):02d}:{(i % 60):02d}',
+                        'satisfied',
+                        '2026-12-01',
+                        '2027-01-01',
+                    ),
+                    'ok': decision.FactValue(True, 'satisfied', '2026-12-01', '2027-01-01'),
+                },
+                reason_keys=('r1',),
+                tradeoff='t',
+            )
+            for i in range(n)
+        )
+        constraints_time = (
+            decision.HardConstraint('desk', 'covers_time', None, 'arrival_time'),
+            decision.HardConstraint('ok', 'truthy', True, 'ok'),
+        )
+        start = time.perf_counter()
+        out_max = decision.evaluate_candidates(cands_no_survivor, constraints_max, as_of='2026-12-22')
+        elapsed_max_ms = (time.perf_counter() - start) * 1000.0
+        start = time.perf_counter()
+        out_time = decision.evaluate_candidates(cands_time, constraints_time, as_of='2026-12-22')
+        elapsed_time_ms = (time.perf_counter() - start) * 1000.0
+
+        self.assertEqual(out_max.status, 'indeterminate')
+        self.assertEqual(out_time.status, 'decided')
+        self.assertEqual(out_time.primary_id, 'pl_sh_0000')
+        self.assertLess(elapsed_max_ms, 50.0, f'max N=500 took {elapsed_max_ms:.2f}ms')
+        self.assertLess(elapsed_time_ms, 50.0, f'covers_time N=500 took {elapsed_time_ms:.2f}ms')
+
+    def test_would_flip_helpers_match_exact_semantics_across_ops(self):
+        as_of = date(2026, 12, 22)
+        # Single survivor still flips between winner and None on max/min.
+        only = (
+            decision.Candidate(
+                id='pl_bj_only',
+                facts={'price': decision.FactValue(500, 'satisfied', '2026-12-01', '2027-01-01')},
+                reason_keys=('r1',),
+                tradeoff='t',
+            ),
+        )
+        self.assertTrue(decision._would_flip(only, (decision.HardConstraint('price', 'max', None),), decision.HardConstraint('price', 'max', None), as_of))
+        self.assertTrue(decision._would_flip(only, (decision.HardConstraint('price', 'min', None),), decision.HardConstraint('price', 'min', None), as_of))
+        # equals with distinct survivor values flips; single distinct value does not.
+        eq_cands = (
+            decision.Candidate('pl_bj_a', {'tag': decision.FactValue('x', 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=0),
+            decision.Candidate('pl_bj_b', {'tag': decision.FactValue('y', 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=1),
+        )
+        eq_hc = (decision.HardConstraint('tag', 'equals', None),)
+        self.assertEqual(decision.evaluate_candidates(eq_cands, eq_hc, as_of=as_of).status, 'needs_question')
+        # Zero-window covers_time flips between midnight and other minutes.
+        zero_cands = (
+            decision.Candidate('pl_bj_a', {'desk': decision.FactValue('00:00', 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=0),
+            decision.Candidate('pl_bj_b', {'desk': decision.FactValue('24h', 'satisfied', '2026-12-01', '2027-01-01')}, ('r1',), 't', rank=1),
+        )
+        self.assertEqual(
+            decision.evaluate_candidates(zero_cands, (decision.HardConstraint('desk', 'covers_time', None, 'arrival_time'),), as_of=as_of).status,
+            'needs_question',
+        )
+
 
 class DecisionSwitchAndPrefixInvariantTest(unittest.TestCase):
     def test_switch_defaults_off_and_rejects_invalid_values(self):
@@ -241,6 +379,10 @@ class DecisionSwitchAndPrefixInvariantTest(unittest.TestCase):
         self.assertEqual(ctx_off, manual_posture_off)
         self.assertNotIn('Response posture:', ctx_off.sections[7].text)
         self.assertNotIn('posture', res_off.trace['route'])
+        from cj_api.lio_harness.turn import _trace
+        with mock.patch.dict(os.environ, {switch.DECISION: '0'}, clear=False):
+            manual_trace = _trace(request, gate, router.Route(route_off.intent, route_off.missing, route_off.by, posture='decide'))
+        self.assertNotIn('posture', manual_trace['route'])
 
     def test_on_injects_posture_only_in_section_7_and_keeps_prefix_key_identical(self):
         request = TurnRequest('run-1', 'acc-1', 'msg-1', 'Which hotel should I choose, A or B?', 'en', date(2026, 12, 22))

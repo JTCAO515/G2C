@@ -128,13 +128,16 @@ _FORBIDDEN_SHOP_CLAIMS = (
     '假货', '赝品', '高仿', '山寨', '诈骗', '骗局', '骗子', '黑店', '欺诈', '坑人', '宰客',
     '正品保证', '保证正品', '一定是正品', '绝对正品', '肯定是真', '一定是真', '绝对真品',
     '鉴定为真', '鉴定为假', '真伪鉴定', '保真', '假一赔',
-    'fake', 'counterfeit', 'knockoff', 'knock-off', 'replica', 'scam', 'fraud', 'fraudulent',
-    'rip-off', 'ripoff', 'cheat', 'cheated', 'swindle', 'forgery', 'forged',
-    'authentic guaranteed', 'guaranteed authentic', '100% authentic',
-    'definitely genuine', 'definitely real', 'verified authentic', 'verified real',
-    'certified real', 'proven fake', 'is fake', 'is a fake', 'is scam', 'is a scam',
+    'fake', 'fakes', 'counterfeit', 'knockoff', 'knock-off', 'replica', 'scam', 'scams', 'scammer',
+    'fraud', 'fraudulent', 'rip-off', 'ripoff', 'cheat', 'cheated', 'swindle', 'forgery', 'forged',
+    'authentic guaranteed', 'guaranteed authentic', 'guaranteed genuine', 'guaranteed real',
+    '100% authentic', '100% genuine', '100% real',
+    'definitely authentic', 'definitely genuine', 'definitely real',
+    'verified authentic', 'verified real',
+    'certified authentic', 'certified real',
+    'proven fake', 'is fake', 'is a fake', 'is scam', 'is a scam',
 )
-_SHOP_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789_')
+_SHOP_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789')
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
@@ -361,9 +364,12 @@ def _ascii_alnum(value):
 
 
 def _price_cny(value):
-    """Canonical non-negative decimal string (0, 12, 199.5, 199.50); no leading zeros like 007, max 2 decimals."""
+    """Canonical non-negative decimal string (0, 12, 199.5, 199.50); up to 13 integer digits, max 2 decimals.
+
+    Matches `lio_card_catalog.schema.v1.json`: `^(0|[1-9][0-9]{0,12})(\\.[0-9]{1,2})?$`.
+    """
     whole, dot, frac = value.partition('.')
-    if not whole or not (whole.isascii() and whole.isdigit()):
+    if not whole or len(whole) > 13 or not (whole.isascii() and whole.isdigit()):
         return False
     if len(whole) > 1 and whole[0] == '0':
         return False
@@ -373,7 +379,8 @@ def _price_cny(value):
 
 
 def _has_forbidden_shop_claim(text):
-    lowered = text.casefold()
+    normalized = unicodedata.normalize('NFKC', text)
+    lowered = ''.join(ch for ch in normalized if ch not in _EMOJI_PARTS).casefold()
     end_limit = len(lowered)
     for phrase in _FORBIDDEN_SHOP_CLAIMS:
         if not phrase.isascii():

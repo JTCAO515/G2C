@@ -21,7 +21,7 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
-from .switch import safety_profile_enabled
+from .switch import decision_enabled, safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
@@ -47,7 +47,7 @@ def _trace(request, gate, route):
     route_trace = dict(intent=route.intent.key, channel=route.intent.channel, by=route.by, missing=list(route.missing),
                        packs={key: PACKS[key].version for key in packs}, step_limit=route.intent.step_limit,
                        effort=route.intent.effort, contract=route.intent.contract)
-    if getattr(route, 'posture', None) is not None:
+    if route.posture is not None and decision_enabled():
         route_trace['posture'] = route.posture
     return dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
                 message_id=request.message_id, locale=request.locale,

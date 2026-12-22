@@ -144,13 +144,36 @@ class SchemaFollowsCodeTest(unittest.TestCase):
                            dict(kind='steps', steps=['坐地铁', word]), dict(kind='driver', destination_zh=word)]
         candidates += [dict(kind='source', title='t', url=url, observed_at=date, publisher='p', published_on=date)
                        for url in urls for date in dates]
+        prices = ['0', '0.5', '0.05', '10', '199.5', '199.50', '1234567890123', '1234567890123.45',
+                  '12345678901234', '12345678901234.5', '1234567890123456', '00', '01', '1.', '.5', '1.234', '１０']
+        barcodes = ['0', '6901234567890', 'AbC0123456789' + 'X' * 19, 'A' * 33, '690-123', '690 123', '６９０', 'abc_123', '']
+        spec_lists = [
+            ['brand:match'],
+            ['brand:match', 'model:mismatch', 'variant:unknown', 'qty:match', 'warranty:unknown'],
+            ['brand:match', 'brand:mismatch'],
+            ['other:match'],
+            ['brand:ok'],
+            ['brand:match:extra'],
+            [],
+            ['brand:match'] * 6,
+        ]
+        shop_words = ['Tea', '茶\u200d叶', '茶\ufe0f叶', 'f\u200dake bag', '假\u200d货', '正\ufe0f品保证', '👨\u200d👩\u200d👧']
+        candidates += [dict(kind='shop_assist', item_label='Tea', price_verdict_scope='sample_compared',
+                            spec_checks=['brand:match'], quoted_price_cny=price) for price in prices]
+        candidates += [dict(kind='shop_assist', item_label='Tea', price_verdict_scope='local_only',
+                            spec_checks=['brand:match'], barcode=barcode) for barcode in barcodes]
+        candidates += [dict(kind='shop_assist', item_label='Tea', price_verdict_scope='unverified',
+                            spec_checks=specs) for specs in spec_lists]
+        candidates += [dict(kind='shop_assist', item_label=text, price_verdict_scope='sample_compared',
+                            spec_checks=['brand:unknown'], search_keywords_zh=[text], inquiry_zh=text)
+                       for text in shop_words]
         passed = 0
         for card in candidates:
             if cards.check(card['kind'], _values(card)) == ():
                 passed += 1
                 with self.subTest(card=card):
                     self.assertEqual(list(validator.iter_errors(card)), [])
-        self.assertGreater(passed, 10)
+        self.assertGreater(passed, 20)
 
 
 class KeepTest(unittest.TestCase):
@@ -478,15 +501,28 @@ class AdditiveCardsTest(unittest.TestCase):
         self.assertEqual(wire['version'], 'cards.1')
         self.assertEqual(list(validator.iter_errors(wire['cards'][0])), [])
 
-        for bad_price in ('-1', '+1', '00', '007', '10.', '.5', '10.123', '¥10', 'abc'):
-            self.assertEqual(cards.check('shop_assist', dict(
-                item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'],
-                quoted_price_cny=bad_price)), ('card:not_allowed:quoted_price_cny',), bad_price)
+        for ok_price in ('1234567890123', '1234567890123.45'):
+            sample = dict(kind='shop_assist', item_label='Tea', price_verdict_scope='local_only',
+                          spec_checks=['brand:match'], quoted_price_cny=ok_price)
+            self.assertEqual(cards.check('shop_assist', _values(sample)), (), ok_price)
+            self.assertEqual(list(validator.iter_errors(sample)), [], ok_price)
+        for bad_price in ('-1', '+1', '00', '007', '10.', '.5', '10.123', '¥10', 'abc',
+                          '12345678901234', '12345678901234.5', '1234567890123456'):
+            sample = dict(kind='shop_assist', item_label='Tea', price_verdict_scope='local_only',
+                          spec_checks=['brand:match'], quoted_price_cny=bad_price)
+            self.assertEqual(cards.check('shop_assist', _values(sample)), ('card:not_allowed:quoted_price_cny',), bad_price)
+            self.assertNotEqual(list(validator.iter_errors(sample)), [], bad_price)
         for bad_key in ('url', 'is_fake', 'is_scam', 'authenticity'):
             self.assertEqual(cards.check('shop_assist', dict(
                 item_label='Tea', price_verdict_scope='local_only', spec_checks=['brand:match'],
                 **{bad_key: 'x'})), (f'card:unknown_field:{bad_key}',), bad_key)
-        for bad_claim in ('假货茶叶', '疑似诈骗', '正品保证', 'fake bag', 'total scam', 'guaranteed authentic'):
+        for bad_claim in (
+            '假货茶叶', '疑似诈骗', '正品保证', 'fake bag', 'total scam', 'guaranteed authentic',
+            'f\u200dake bag', '假\u200d货', '正\ufe0f品保证', 'is_fake', 'tea_scam', 'fake_bag',
+            'ｆ\u200dａｋｅ', 'fakes', 'scams', 'scammer',
+            '100% genuine', '100% real', 'guaranteed genuine', 'guaranteed real',
+            'definitely authentic', 'certified authentic',
+        ):
             self.assertEqual(cards.check('shop_assist', dict(
                 item_label=bad_claim, price_verdict_scope='sample_compared', spec_checks=['brand:unknown'])),
                 ('card:forbidden_claim:item_label',), bad_claim)

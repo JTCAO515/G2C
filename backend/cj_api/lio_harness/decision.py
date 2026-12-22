@@ -7,6 +7,7 @@ stay byte-for-byte unchanged. When `'1'`, posture instructions enter section ⑦
 """
 from dataclasses import dataclass
 from datetime import date
+import heapq
 
 POSTURES = ('plan', 'decide', 'do', 'explain', 'troubleshoot')
 CONSTRAINT_RESULTS = ('satisfied', 'unsatisfied', 'unknown')
@@ -106,7 +107,7 @@ def classify_posture(request, route, gate):
 
 
 def _parse_day(value):
-    if isinstance(value, date):
+    if type(value) is date:
         return value
     if not isinstance(value, str) or len(value) != 10 or value[4] != '-' or value[7] != '-':
         return None
@@ -137,8 +138,9 @@ def _parse_window(value):
     """Return `(start_min, end_min, always_open)` or `None` when malformed.
 
     - `'24h'` -> `(0, 1440, True)`
-    - `'HH:MM'` -> `(0, end_min, False)` (available until `HH:MM`)
-    - `'HH:MM-HH:MM'` -> `(start_min, end_min, full_day)`; overnight windows have `start_min > end_min`.
+    - `'HH:MM'` -> `(0, end_min, end_min == 1440)` (available until `HH:MM`; `'00:00'` matches `'00:00'` only)
+    - `'HH:MM-HH:MM'` -> `(start_min, end_min, full_day)`; equal start/end (e.g. `'10:00-10:00'`) means 24h full day,
+      and overnight windows have `start_min > end_min`.
     """
     if not isinstance(value, str):
         return None
@@ -170,7 +172,9 @@ def _covers_minute(window, minute):
         return True
     if start_min < end_min:
         return start_min <= minute <= end_min
-    return minute >= start_min or minute <= end_min
+    if start_min > end_min:
+        return minute >= start_min or minute <= end_min
+    return minute == start_min
 
 
 def _number(value):
@@ -278,12 +282,14 @@ def evaluate_constraint(fact, constraint, *, as_of):
     fresh, stale = _fact_freshness(fact, as_of_day)
     if not fresh:
         return ('unknown', stale)
+    if fact.status == 'unknown':
+        return ('unknown', False)
+    if fact.status == 'unsatisfied':
+        return ('unsatisfied', False)
 
     op = constraint.op
     if op == 'truthy':
-        if fact.status == 'unknown':
-            return ('unknown', False)
-        return (fact.status, False)
+        return ('satisfied', False)
 
     if op == 'covers_time':
         window = _parse_window(fact.value)
@@ -322,43 +328,62 @@ def _format_minute(minute):
     return f'{bounded // 60:02d}:{bounded % 60:02d}'
 
 
+_UNSET = object()
+
+
+def _probe_minutes(candidates, constraint, as_of_day):
+    """Sorted distinct minute probe points in `[0, 1439]` for `covers_time`."""
+    points = {0, 720, 1200, 1410}  # 00:00, 12:00, 20:00, 23:30
+    for candidate in candidates:
+        fact = candidate.facts.get(constraint.key)
+        fresh, _ = _fact_freshness(fact, as_of_day)
+        if not fresh or fact is None or fact.status != 'satisfied':
+            continue
+        window = _parse_window(fact.value)
+        if window is None or window[2]:
+            continue
+        start_min, end_min, _ = window
+        for boundary in (start_min, end_min):
+            points.update(((boundary - 1) % 1440, boundary % 1440, (boundary + 1) % 1440))
+    return tuple(sorted(points))
+
+
 def _probe_targets(candidates, constraint, as_of_day):
     """Build deterministic probe values to test whether a missing traveler target flips the winner."""
     op = constraint.op
     if op == 'covers_time':
-        points = {0, 720, 1200, 1410}  # 00:00, 12:00, 20:00, 23:30
-        for candidate in candidates:
-            fact = candidate.facts.get(constraint.key)
-            fresh, _ = _fact_freshness(fact, as_of_day)
-            if not fresh:
-                continue
-            window = _parse_window(fact.value)
-            if window is None or window[2]:
-                continue
-            start_min, end_min, _ = window
-            for boundary in (start_min, end_min):
-                points.update(((boundary - 1) % 1440, boundary % 1440, (boundary + 1) % 1440))
-        return tuple(_format_minute(p) for p in sorted(points))
+        return tuple(_format_minute(p) for p in _probe_minutes(candidates, constraint, as_of_day))
     if op in ('max', 'min'):
         vals = []
         for candidate in candidates:
             fact = candidate.facts.get(constraint.key)
             fresh, _ = _fact_freshness(fact, as_of_day)
-            num = _number(fact.value) if fresh and fact is not None else None
+            num = _number(fact.value) if fresh and fact is not None and fact.status == 'satisfied' else None
             if num is not None:
                 vals.append(num)
         if not vals:
             return ()
         distinct = sorted(set(vals))
-        probes = [distinct[0] - 1.0, *distinct, distinct[-1] + 1.0]
-        return tuple(probes)
+        return (distinct[0] - 1.0, *distinct, distinct[-1] + 1.0)
     if op == 'equals':
+        seen_hashable = set()
+        unhashable = []
         vals = []
         for candidate in candidates:
             fact = candidate.facts.get(constraint.key)
             fresh, _ = _fact_freshness(fact, as_of_day)
-            if fresh and fact is not None and fact.value is not None and fact.value not in vals:
-                vals.append(fact.value)
+            if not (fresh and fact is not None and fact.status == 'satisfied' and fact.value is not None):
+                continue
+            val = fact.value
+            try:
+                if val in seen_hashable:
+                    continue
+                seen_hashable.add(val)
+            except TypeError:
+                if val in unhashable:
+                    continue
+                unhashable.append(val)
+            vals.append(val)
         return tuple(vals)
     return ()
 
@@ -369,25 +394,159 @@ def _rank_candidates(candidates, matrix, constraints):
     return satisfied
 
 
-def _would_flip(candidates, constraints, missing_constraint, as_of_day):
+def _would_flip_max_min(survivors, key, op, probes, as_of_day):
+    items = []
+    for rank_idx, candidate in enumerate(survivors):
+        fact = candidate.facts.get(key)
+        fresh, _ = _fact_freshness(fact, as_of_day)
+        if not fresh or fact is None or fact.status != 'satisfied':
+            continue
+        num = _number(fact.value)
+        if num is not None:
+            items.append((num, rank_idx))
+    if not items:
+        return False
+    descending = op == 'min'
+    items.sort(reverse=descending)
+    probe_seq = reversed(probes) if descending else probes
+    j = 0
+    count = len(items)
+    best = None
+    seen = _UNSET
+    for probe in probe_seq:
+        if descending:
+            while j < count and items[j][0] >= probe:
+                rank_idx = items[j][1]
+                if best is None or rank_idx < best:
+                    best = rank_idx
+                j += 1
+        else:
+            while j < count and items[j][0] <= probe:
+                rank_idx = items[j][1]
+                if best is None or rank_idx < best:
+                    best = rank_idx
+                j += 1
+        winner = survivors[best].id if best is not None else None
+        if seen is _UNSET:
+            seen = winner
+        elif winner != seen:
+            return True
+    return False
+
+
+def _would_flip_covers_time(survivors, key, probe_points, as_of_day):
+    intervals = []
+    for rank_idx, candidate in enumerate(survivors):
+        fact = candidate.facts.get(key)
+        fresh, _ = _fact_freshness(fact, as_of_day)
+        if not fresh or fact is None or fact.status != 'satisfied':
+            continue
+        window = _parse_window(fact.value)
+        if window is None:
+            continue
+        start_min, end_min, always_open = window
+        if always_open:
+            intervals.append((0, 1439, rank_idx))
+        elif start_min < end_min:
+            intervals.append((start_min, min(end_min, 1439), rank_idx))
+        elif start_min > end_min:
+            intervals.append((start_min, 1439, rank_idx))
+            intervals.append((0, min(end_min, 1439), rank_idx))
+        else:
+            intervals.append((start_min, start_min, rank_idx))
+    if not intervals:
+        return False
+    intervals.sort()
+    heap = []
+    j = 0
+    count = len(intervals)
+    seen = _UNSET
+    for minute in probe_points:
+        while j < count and intervals[j][0] <= minute:
+            _, hi, rank_idx = intervals[j]
+            heapq.heappush(heap, (rank_idx, hi))
+            j += 1
+        while heap and heap[0][1] < minute:
+            heapq.heappop(heap)
+        winner = survivors[heap[0][0]].id if heap else None
+        if seen is _UNSET:
+            seen = winner
+        elif winner != seen:
+            return True
+    return False
+
+
+def _would_flip_equals(survivors, key, probes, as_of_day):
+    best_hashable = {}
+    best_unhashable = []
+    for candidate in survivors:
+        fact = candidate.facts.get(key)
+        fresh, _ = _fact_freshness(fact, as_of_day)
+        if not (fresh and fact is not None and fact.status == 'satisfied' and fact.value is not None):
+            continue
+        val = fact.value
+        try:
+            if val not in best_hashable:
+                best_hashable[val] = candidate.id
+        except TypeError:
+            if not any(existing == val for existing, _ in best_unhashable):
+                best_unhashable.append((val, candidate.id))
+    matched_count = len(best_hashable) + len(best_unhashable)
+    if matched_count == 0:
+        return False
+    if matched_count < len(probes):
+        return True
+    winner_ids = set(best_hashable.values())
+    winner_ids.update(cid for _, cid in best_unhashable)
+    return len(winner_ids) > 1
+
+
+def _would_flip(candidates, constraints, missing_constraint, as_of_day, *, matrix=None, order=None):
     """True when supplying different valid values for `missing_constraint.target` changes the winning candidate ID."""
+    if order is None:
+        order = sorted(candidates, key=lambda c: (c.rank, c.id))
+    key = missing_constraint.key
+    other_constraints = tuple(hc for hc in constraints if hc.key != key)
+    if matrix is None:
+        survivors = [
+            c for c in order
+            if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in other_constraints)
+        ]
+    else:
+        survivors = [c for c in order if all(matrix[c.id][hc.key] == 'satisfied' for hc in other_constraints)]
+    if not survivors:
+        return False
+
+    op = missing_constraint.op
+    matching = tuple(hc for hc in constraints if hc.key == key)
+    if len(matching) > 1 and any(hc.op != op for hc in matching):
+        probes = _probe_targets(candidates, missing_constraint, as_of_day)
+        if len(probes) < 2:
+            return False
+        winners = set()
+        for probe in probes:
+            probed = tuple(HardConstraint(hc.key, hc.op, probe, hc.question_key) for hc in matching)
+            winner = next(
+                (c.id for c in survivors if all(evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] == 'satisfied' for hc in probed)),
+                None,
+            )
+            winners.add(winner)
+            if len(winners) > 1:
+                return True
+        return False
+
+    if op == 'covers_time':
+        probe_points = _probe_minutes(candidates, missing_constraint, as_of_day)
+        if len(probe_points) < 2:
+            return False
+        return _would_flip_covers_time(survivors, key, probe_points, as_of_day)
     probes = _probe_targets(candidates, missing_constraint, as_of_day)
     if len(probes) < 2:
         return False
-    winners = set()
-    for probe in probes:
-        probed_constraints = tuple(
-            HardConstraint(hc.key, hc.op, probe, hc.question_key) if hc.key == missing_constraint.key else hc
-            for hc in constraints
-        )
-        probed_matrix = {
-            c.id: {hc.key: evaluate_constraint(c.facts.get(hc.key), hc, as_of=as_of_day)[0] for hc in probed_constraints}
-            for c in candidates
-        }
-        satisfied = _rank_candidates(candidates, probed_matrix, probed_constraints)
-        winners.add(satisfied[0].id if satisfied else None)
-        if len(winners) > 1:
-            return True
+    if op in ('max', 'min'):
+        return _would_flip_max_min(survivors, key, op, probes, as_of_day)
+    if op == 'equals':
+        return _would_flip_equals(survivors, key, probes, as_of_day)
     return False
 
 
@@ -410,8 +569,13 @@ def evaluate_candidates(candidates, hard_constraints, *, as_of):
 
     candidates = tuple(candidates)
     constraints = tuple(hard_constraints)
-    if not candidates:
-        return DecisionOutcome(status='indeterminate', matrix={}, verified_status='unknown', fallback='ask')
+    if not candidates or not constraints:
+        return DecisionOutcome(
+            status='indeterminate',
+            matrix={c.id: {} for c in candidates},
+            verified_status='unknown',
+            fallback='ask',
+        )
 
     matrix = {}
     stale_keys = []
@@ -424,10 +588,11 @@ def evaluate_candidates(candidates, hard_constraints, *, as_of):
                 stale_keys.append(constraint.key)
         matrix[candidate.id] = row
 
+    order = sorted(candidates, key=lambda c: (c.rank, c.id))
     # Check whether any missing traveler target could flip the winner before settling on a pick or fallback.
     for constraint in constraints:
         if constraint.op in ('covers_time', 'max', 'min', 'equals') and constraint.target is None:
-            if _would_flip(candidates, constraints, constraint, as_of_day):
+            if _would_flip(candidates, constraints, constraint, as_of_day, matrix=matrix, order=order):
                 q_key = constraint.question_key or constraint.key
                 return DecisionOutcome(
                     status='needs_question',
