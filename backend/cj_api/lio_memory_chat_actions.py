@@ -345,7 +345,7 @@ def _corroborated_sentence(locale, count):
 
 
 def _encode_effect(*, action_id, operation, outcome, status, item_sha256=None, candidates=(), pending_op=None,
-                   corroborations=0, notice=(), ref_action_id=None):
+                   corroborations=0, notice=(), ref_action_id=None, ref_outcome=None):
     value = dict(
         version=1,
         action_id=action_id,
@@ -358,6 +358,7 @@ def _encode_effect(*, action_id, operation, outcome, status, item_sha256=None, c
         corroborations=corroborations,
         notice=list(notice),
         ref_action_id=ref_action_id,
+        ref_outcome=ref_outcome,
     )
     return ACTION_EFFECT + json.dumps(value, separators=(',', ':'), sort_keys=True)
 
@@ -487,10 +488,16 @@ def _find_by_digest(memory, target_sha, statuses):
 
 
 def _replay_outcome(memory, existing, done):
-    if existing.status == 'withdrawn':
-        return 'cleaning' if _item_is_cleaning(memory, existing.item_id) else 'stopped'
+    from cj_message.lio_plan_memory import kept_item
+    item = memory.detail(existing.item_id)
+    if item is None or not kept_item(item.command):
+        return 'none'
+    if item.status == 'withdrawn' or existing.status == 'withdrawn':
+        return 'cleaning' if (item.status == 'withdrawn' and _item_is_cleaning(memory, existing.item_id)) else 'stopped'
     if existing.status == 'disabled':
         return 'stopped'
+    if done == 'changed' and item.command.slot in MULTI_VALUE_SLOTS:
+        return 'appended'
     return done
 
 
@@ -512,10 +519,11 @@ def _apply_tx_action(memory, action_id, operation, item, new, candidates, princi
 
 def _run_owned(binding, host, work, reached):
     from cj_memory.domain import CommitUnknown, Conflict, InvalidInput, Unavailable
+    from cj_message.domain import CommitUnknown as MessageCommitUnknown
     token = host.credential()
     try:
         return host._owned(token, lambda context: work(context, token))
-    except CommitUnknown:
+    except (CommitUnknown, MessageCommitUnknown):
         return 'unknown', None, (), ()
     except (Conflict, Unavailable, InvalidInput) as error:
         _AUDIT.info('LIO_MEMORY_CHAT_ACTION_REFUSED run_id=%s error=%s', binding.run_id, type(error).__name__)
@@ -547,7 +555,8 @@ def _apply(worker, binding, operation, slots, new, *, corroborate_only=False, ta
             memory.lock_scope()
             existing = query_in_transaction(memory, action_id)
             if existing is not None and not corroborate_only:
-                return _replay_outcome(memory, existing, done), _item_sha(existing.item_id), (), ()
+                outcome = _replay_outcome(memory, existing, done)
+                return outcome, (None if outcome == 'none' else _item_sha(existing.item_id)), (), ()
             if target_sha is not None:
                 found = _find_by_digest(memory, target_sha, ('active', 'withdrawn'))
                 if found is None or not kept_item(found.command):
@@ -624,7 +633,8 @@ def _apply_undo(worker, binding, ref_action_id, target_sha):
             memory.lock_scope()
             existing = query_in_transaction(memory, action_id)
             if existing is not None:
-                return _replay_outcome(memory, existing, 'undone'), _item_sha(existing.item_id), (), ()
+                outcome = _replay_outcome(memory, existing, 'undone')
+                return outcome, (None if outcome == 'none' else _item_sha(existing.item_id)), (), ()
             cur = getattr(memory, 'cur', None)
             if cur is None:
                 return 'failed', None, (), ()
@@ -698,7 +708,7 @@ def _recapture(worker, binding, outcome):
 
 
 def _build_result(worker, binding, command_locale, operation, outcome, item_sha, titles, candidate_shas, *,
-                  pending_op=None, corroborations=0, ref_action_id=None, notice=None):
+                  pending_op=None, corroborations=0, ref_action_id=None, ref_outcome=None, notice=None):
     action_id = _action_id(binding.run_id)
     if titles:
         from cj_message.lio_plan_memory import _consent_state
@@ -738,6 +748,7 @@ def _build_result(worker, binding, command_locale, operation, outcome, item_sha,
         corroborations=corroborations if outcome == 'corroborated' else 0,
         notice=notice,
         ref_action_id=ref_action_id,
+        ref_outcome=ref_outcome,
     )
     return ChatActionResult(
         sentence=sentence,
@@ -774,7 +785,7 @@ def execute(worker, binding, command, text):
             return None
         count = _prior_corroborations(worker.lio_memory, binding, item_sha) + 1
         return _build_result(worker, binding, command.locale, 'corroborate', 'corroborated', item_sha, titles,
-                             candidate_shas, corroborations=count)
+                             candidate_shas, corroborations=count, ref_outcome='corroborated')
     parsed = parse(command.kind, text)
     if parsed is None:
         return None
@@ -788,9 +799,10 @@ def execute(worker, binding, command, text):
              if outcome == 'corroborated' and item_sha else 0)
     pending_op = operation if outcome == 'several' and candidate_shas else None
     ref_action_id = _action_id(binding.run_id) if outcome in ('changed', 'appended', 'stopped') else None
+    ref_outcome = outcome if outcome in ('corroborated', 'changed', 'appended', 'stopped') else None
     return _build_result(worker, binding, command.locale, 'corroborate' if outcome == 'corroborated' else operation,
                          outcome, item_sha, titles, candidate_shas, pending_op=pending_op, corroborations=count,
-                         ref_action_id=ref_action_id)
+                         ref_action_id=ref_action_id, ref_outcome=ref_outcome)
 
 
 def follow_up(worker, binding, text, locale, earlier):
@@ -800,17 +812,20 @@ def follow_up(worker, binding, text, locale, earlier):
     parsed = parse_follow_up(text)
     if parsed is None:
         return None
+    seq = getattr(binding, 'message_sequence', None)
+    if seq is None:
+        return None
     latest = _latest_action_event(worker.lio_memory, binding)
     if latest is None:
         return None
     last_seq, event = latest
+    if last_seq != seq - 1:
+        return None
     kind, value = parsed
     lang = 'en' if locale == 'en' else 'zh'
     if kind == 'pick':
-        seq = getattr(binding, 'message_sequence', None)
-        if (seq is None or event.get('outcome') != 'several' or not event.get('candidates')
-                or event.get('pending_op') not in ('pause', 'edit')
-                or last_seq != seq - 1):
+        if (event.get('outcome') != 'several' or not event.get('candidates')
+                or event.get('pending_op') not in ('pause', 'edit')):
             return None
         candidates = tuple(event['candidates'])
         if not (1 <= value <= len(candidates)):
@@ -831,17 +846,21 @@ def follow_up(worker, binding, text, locale, earlier):
         count = (_prior_corroborations(worker.lio_memory, binding, item_sha) + 1
                  if outcome == 'corroborated' and item_sha else 0)
         ref_action_id = _action_id(binding.run_id) if outcome in ('changed', 'appended', 'stopped') else None
+        ref_outcome = outcome if outcome in ('corroborated', 'changed', 'appended', 'stopped') else None
         return _build_result(worker, binding, lang, 'corroborate' if outcome == 'corroborated' else pending_op,
                              outcome, item_sha, titles, candidate_shas, corroborations=count,
-                             ref_action_id=ref_action_id)
+                             ref_action_id=ref_action_id, ref_outcome=ref_outcome)
     notice = tuple(event.get('notice') or ())
     notice_key = 'edit' if kind == 'prompt_edit' else kind
     if notice_key not in notice:
         return None
     item_sha = event.get('item_sha256')
     ref_action_id = event.get('ref_action_id')
+    ref_outcome = event.get('ref_outcome') or (
+        event.get('outcome') if event.get('outcome') in ('corroborated', 'changed', 'appended', 'stopped') else None
+    )
     if kind == 'undo':
-        if event.get('outcome') == 'corroborated':
+        if ref_outcome == 'corroborated':
             return _build_result(worker, binding, lang, 'undo', 'undone_corroboration', item_sha, (), ())
         from cj_message.lio_plan_memory import _consent_state
         if not ref_action_id or not item_sha or _consent_state(worker, binding) is not True:
@@ -849,16 +868,24 @@ def follow_up(worker, binding, text, locale, earlier):
         outcome, res_sha, _, _ = _apply_undo(worker, binding, ref_action_id, item_sha)
         return _build_result(worker, binding, lang, 'undo', outcome, res_sha, (), ())
     if kind == 'keep_long_term':
+        from cj_message.lio_plan_memory import _consent_state
+        if _consent_state(worker, binding) is not True:
+            return None
         if not item_sha:
             return _build_result(worker, binding, lang, 'keep_long_term', 'none', None, (), ())
         outcome, res_sha, _, _ = _check_kept_long_term(worker, binding, item_sha)
         kept_notice = tuple(n for n in notice if n != 'keep_long_term') if outcome == 'kept_long_term' else ()
+        kept_ref_action = ref_action_id if outcome == 'kept_long_term' else None
+        kept_ref_outcome = ref_outcome if outcome == 'kept_long_term' else None
         return _build_result(worker, binding, lang, 'keep_long_term', outcome, res_sha, (), (),
-                             ref_action_id=ref_action_id, notice=kept_notice)
+                             ref_action_id=kept_ref_action, ref_outcome=kept_ref_outcome, notice=kept_notice)
     if kind == 'prompt_edit':
+        from cj_message.lio_plan_memory import _consent_state
+        if _consent_state(worker, binding) is not True:
+            return None
         kept_notice = tuple(n for n in notice if n != 'edit')
         return _build_result(worker, binding, lang, 'prompt_edit', 'prompt_edit', item_sha, (), (),
-                             ref_action_id=ref_action_id, notice=kept_notice)
+                             ref_action_id=ref_action_id, ref_outcome=ref_outcome, notice=kept_notice)
     return None
 
 

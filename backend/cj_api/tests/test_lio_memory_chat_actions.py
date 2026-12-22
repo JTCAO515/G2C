@@ -10,6 +10,7 @@ from cj_api import lio_memory_chat_actions as actions
 from cj_api import lio_memory_command_run as command_run
 from cj_memory.domain import CommitUnknown, Conflict, Receipt
 from cj_memory.given import item_digest
+from cj_message.domain import CommitUnknown as MessageCommitUnknown
 from cj_message.lio_context import display_answer
 from cj_message.lio_memory_commands import classify
 
@@ -372,10 +373,65 @@ class FourStatuses(unittest.TestCase):
     def test_replay_withdrawn_receipt_reports_cleaning_when_manifest_exists(self):
         withdrawn = _make_item('h1', 'lodging.style', '我喜欢豪华酒店', status='withdrawn')
         receipt = Receipt('lio-chat:x', 'h1', 2, 'withdrawn', '0' * 64)
-        res, applied, _ = self._run([], cur=FakeCursor(cleaning_rows=[_row_from_item(withdrawn)]),
+        res, applied, _ = self._run([withdrawn], cur=FakeCursor(cleaning_rows=[_row_from_item(withdrawn)]),
                                     existing_receipt=receipt)
         self.assertEqual((res.outcome, res.status), ('cleaning', actions.STATUS_CLEANING))
         self.assertEqual(applied, [])
+
+        # Real PG shape: pause receipt stores status='disabled', while item is now withdrawn + in manifest.
+        disabled_receipt = Receipt('lio-chat:x', 'h1', 2, 'disabled', '0' * 64)
+        res_pg, applied_pg, _ = self._run([withdrawn], cur=FakeCursor(cleaning_rows=[_row_from_item(withdrawn)]),
+                                          existing_receipt=disabled_receipt)
+        self.assertEqual((res_pg.outcome, res_pg.status), ('cleaning', actions.STATUS_CLEANING))
+        self.assertEqual(applied_pg, [])
+
+    def test_replay_guarded_withdrawn_never_leaks_cleaning_or_digest(self):
+        guarded = _make_item('h1', 'lodging.style', 'guarded', status='withdrawn', visible=False)
+        for status in ('withdrawn', 'disabled'):
+            with self.subTest(receipt_status=status):
+                receipt = Receipt('lio-chat:x', 'h1', 2, status, '0' * 64)
+                res, applied, _ = self._run([guarded], cur=FakeCursor(cleaning_rows=[_row_from_item(guarded)]),
+                                            existing_receipt=receipt)
+                self.assertEqual((res.outcome, res.status), ('none', actions.STATUS_COMPLETED))
+                self.assertIsNone(actions.parse_effect(res.effect)['item_sha256'])
+                self.assertEqual(applied, [])
+
+    def test_replay_missing_item_with_withdrawn_receipt_returns_none(self):
+        withdrawn = _make_item('h1', 'lodging.style', '我喜欢豪华酒店', status='withdrawn')
+        receipt = Receipt('lio-chat:x', 'h1', 2, 'withdrawn', '0' * 64)
+        res, applied, _ = self._run([], cur=FakeCursor(cleaning_rows=[_row_from_item(withdrawn)]),
+                                    existing_receipt=receipt)
+        self.assertEqual((res.outcome, res.status), ('none', actions.STATUS_COMPLETED))
+        self.assertIsNone(actions.parse_effect(res.effect)['item_sha256'])
+        self.assertEqual(applied, [])
+
+    def test_replay_multi_value_edit_reports_appended(self):
+        interest = _make_item('i1', 'travel.interests', '我喜欢自然风景和博物馆', version=2)
+        receipt = Receipt('lio-chat:x', 'i1', 2, 'active', '0' * 64)
+        res, applied, _ = Counting().run_cmd(
+            [interest], 'change', '把我的兴趣偏好改成我喜欢博物馆', existing_receipt=receipt)
+        self.assertEqual((res.outcome, res.status), ('appended', actions.STATUS_COMPLETED))
+        self.assertEqual(applied, [])
+
+    def test_message_commit_unknown_maps_to_unknown_not_failed(self):
+        item = _make_item('h1', 'lodging.style', '我喜欢豪华酒店')
+        worker, applied, recaptured, fake_apply = _worker_and_tx([item])
+
+        def boom(_token, _work):
+            raise MessageCommitUnknown('message boundary commit lost')
+
+        worker.lio_memory._owned = boom
+        with mock.patch.dict(os.environ, {actions.SWITCH: 'on'}), \
+                mock.patch('cj_memory_management.service.query_in_transaction', return_value=None), \
+                mock.patch('cj_memory_management.service.apply_in_transaction', side_effect=fake_apply), \
+                mock.patch('cj_message.lio_plan_memory.kept_item', return_value=True), \
+                mock.patch('cj_message.lio_plan_memory._consent_state', return_value=True):
+            res = actions.execute(worker, N(run_id='run', scope='s', message_sequence=2),
+                                  N(kind='forget', locale='zh'), '别再用我的住宿偏好')
+        self.assertEqual((res.outcome, res.status), ('unknown', actions.STATUS_UNKNOWN))
+        self.assertEqual(res.notice, ())
+        self.assertEqual(applied, [])
+        self.assertEqual(recaptured, ['run'])
 
 
 class Corroboration(unittest.TestCase):
@@ -511,6 +567,91 @@ class NoticeAndFollowUp(unittest.TestCase):
         self.assertEqual((res_edit.outcome, res_edit.status), ('prompt_edit', actions.STATUS_COMPLETED))
         self.assertEqual(applied_edit, [])
         self.assertIn('undo', res_edit.notice)
+        parsed_edit = actions.parse_effect(res_edit.effect)
+        self.assertEqual(parsed_edit['ref_action_id'], 'lio-chat:' + '4' * 64)
+        self.assertEqual(parsed_edit['ref_outcome'], 'changed')
+
+    def test_non_adjacent_notice_actions_and_missing_seq_never_hijack_chat(self):
+        item = _make_item('h1', 'lodging.style', '我喜欢精品酒店', version=2)
+        prev_bytes = json.dumps(dict(
+            version='MEMORY-command.2', operation_id='op0', item_id='h1', subject='self', slot='lodging.style',
+            kind='preference', text='我喜欢豪华酒店', extent='long_term', context_kind='legacy', context_id=None,
+            context_version=None, source_id='s0', source_version=1, occurred_at='date unknown',
+        )).encode('utf-8')
+        event = actions._encode_effect(
+            action_id='lio-chat:' + '1' * 64, operation='edit', outcome='changed', status=actions.STATUS_COMPLETED,
+            item_sha256=item_digest('h1'), notice=('edit', 'undo', 'keep_long_term'), ref_action_id='lio-chat:' + '1' * 64,
+        )
+        cur = FakeCursor(digest_rows=[_row_from_item(item)], undo_row=('h1', 'edit', 2, 'active', prev_bytes))
+        for text, last_seq, seq in (
+                ('撤销', 2, 51), ('修改', 2, 52), ('以后都这样', 2, 53),
+                ('undo', 2, 4), ('edit', 2, 4), ('keep always', 2, 4),
+                ('撤销', 2, None), ('修改', 2, None), ('以后都这样', 2, None)):
+            with self.subTest(text=text, last_seq=last_seq, seq=seq):
+                res, applied, recaptured = self._follow(text, event, last_seq=last_seq, seq=seq, items=[item], cur=cur)
+                self.assertIsNone(res)
+                self.assertEqual(applied, [])
+                self.assertEqual(recaptured, [])
+
+    def test_keep_long_term_and_prompt_edit_refuse_without_consent(self):
+        item = _make_item('h1', 'lodging.style', '我喜欢精品酒店')
+        event = actions._encode_effect(
+            action_id='lio-chat:' + '4' * 64, operation='edit', outcome='changed', status=actions.STATUS_COMPLETED,
+            item_sha256=item_digest('h1'), notice=('edit', 'undo', 'keep_long_term'), ref_action_id='lio-chat:' + '4' * 64,
+        )
+        for consent in (False, None):
+            for text in ('以后都这样', 'keep always', '改', 'edit'):
+                with self.subTest(consent=consent, text=text):
+                    worker, applied, recaptured, fake_apply = _worker_and_tx(
+                        [item], cur=FakeCursor(digest_rows=[_row_from_item(item)]),
+                        db=FakeDatabase(latest_row=(1, event)),
+                    )
+
+                    def forbid_owned(*_args):
+                        raise AssertionError('memory store must not be read without consent')
+
+                    worker.lio_memory._owned = forbid_owned
+                    with mock.patch.dict(os.environ, {actions.SWITCH: 'on'}), \
+                            mock.patch('cj_memory_management.service.query_in_transaction', return_value=None), \
+                            mock.patch('cj_memory_management.service.apply_in_transaction', side_effect=fake_apply), \
+                            mock.patch('cj_message.lio_plan_memory.kept_item', return_value=True), \
+                            mock.patch('cj_message.lio_plan_memory._consent_state', return_value=consent):
+                        res = actions.follow_up(
+                            worker,
+                            N(run_id='run-fu', scope='s', conversation_id='c', generation='g', message_sequence=2),
+                            text, 'en' if text.isascii() else 'zh', (),
+                        )
+                    self.assertIsNone(res)
+                    self.assertEqual(applied, [])
+                    self.assertEqual(recaptured, [])
+
+    def test_corroborated_through_keep_and_prompt_edit_keeps_undo_corroboration(self):
+        item = _make_item('h1', 'lodging.style', '我喜欢精品酒店')
+        # Also covers legacy corroborated event without ref_outcome key.
+        legacy_corr = actions.ACTION_EFFECT + json.dumps(dict(
+            version=1, action_id='lio-chat:' + '5' * 64, operation='corroborate', outcome='corroborated',
+            status=actions.STATUS_COMPLETED, item_sha256=item_digest('h1'), candidates=[], pending_op=None,
+            corroborations=1, notice=['edit', 'undo', 'keep_long_term'], ref_action_id=None,
+        ), separators=(',', ':'), sort_keys=True)
+        cur = FakeCursor(digest_rows=[_row_from_item(item)])
+
+        res_keep, applied_keep, _ = self._follow('以后都这样', legacy_corr, last_seq=1, seq=2, items=[item], cur=cur)
+        self.assertEqual((res_keep.outcome, res_keep.status), ('kept_long_term', actions.STATUS_COMPLETED))
+        self.assertEqual(actions.parse_effect(res_keep.effect)['ref_outcome'], 'corroborated')
+        self.assertEqual(applied_keep, [])
+
+        res_undo1, applied_undo1, _ = self._follow('撤销', res_keep.effect, last_seq=2, seq=3, items=[item], cur=cur)
+        self.assertEqual((res_undo1.outcome, res_undo1.status), ('undone_corroboration', actions.STATUS_COMPLETED))
+        self.assertEqual(applied_undo1, [])
+
+        res_edit, applied_edit, _ = self._follow('改', res_keep.effect, last_seq=2, seq=3, items=[item], cur=cur)
+        self.assertEqual((res_edit.outcome, res_edit.status), ('prompt_edit', actions.STATUS_COMPLETED))
+        self.assertEqual(actions.parse_effect(res_edit.effect)['ref_outcome'], 'corroborated')
+        self.assertEqual(applied_edit, [])
+
+        res_undo2, applied_undo2, _ = self._follow('撤销', res_edit.effect, last_seq=3, seq=4, items=[item], cur=cur)
+        self.assertEqual((res_undo2.outcome, res_undo2.status), ('undone_corroboration', actions.STATUS_COMPLETED))
+        self.assertEqual(applied_undo2, [])
 
 
 class DisplayAndCommandRun(unittest.TestCase):

@@ -33,7 +33,7 @@ def check_chat_actions(send, items, extraction_calls, model_inputs, database, sc
                                  (scope,)).fetchall()
         return rows, [row[0] for row in actions]
 
-    def chat_effect(mid):
+    def chat_effect_or_none(mid):
         with database.connect(scope) as db:
             row = db.execute(
                 "SELECT e.value FROM cj_message_receipt r JOIN cj_run_event e ON (e.scope,e.run_id)=(r.scope,r.run_id) "
@@ -41,11 +41,17 @@ def check_chat_actions(send, items, extraction_calls, model_inputs, database, sc
                 "ORDER BY e.sequence DESC LIMIT 1",
                 (scope, mid, ACTION_EFFECT),
             ).fetchone()
-        assert row is not None, mid
+        if row is None:
+            return None
         parsed = parse_effect(row[0])
         assert parsed is not None, row[0]
         for secret in ('精品', 'boutique', '豪华', 'luxury', '安静', 'quiet'):
             assert secret not in row[0].lower(), row[0]
+        return parsed
+
+    def chat_effect(mid):
+        parsed = chat_effect_or_none(mid)
+        assert parsed is not None, mid
         return parsed
 
     def memory_packets(since):
@@ -87,10 +93,14 @@ def check_chat_actions(send, items, extraction_calls, model_inputs, database, sc
         assert stored() == ([(new, 'active', version + 1)], ['edit']), stored()
         assert items() == kept_items, (items(), kept_items)
 
-        # Notice bar actions: keep long-term (no-op), edit prompt, change -> undo edit (back to boutique).
+        # Notice bar actions: corroborated -> keep long-term -> edit prompt -> undo corroboration (no write), then change -> undo edit.
         assert send('r1c-keep', '以后都这样' if zh else 'keep always') == SAID['kept_long_term'][locale]
+        assert chat_effect('r1c-keep')['ref_outcome'] == 'corroborated'
         assert stored() == ([(new, 'active', version + 1)], ['edit']), stored()
         assert send('r1c-edit-hint', '改' if zh else 'edit') == SAID['prompt_edit'][locale]
+        assert chat_effect('r1c-edit-hint')['ref_outcome'] == 'corroborated'
+        assert send('r1c-undo-corr', '撤销' if zh else 'undo') == SAID['undone_corroboration'][locale]
+        assert stored() == ([(new, 'active', version + 1)], ['edit']), stored()
         assert send('r1c-change-2', change_quiet) == SAID['changed'][locale]
         assert stored() == ([(quiet, 'active', version + 2)], ['edit', 'edit']), stored()
         assert send('r1c-undo-edit', '撤销' if zh else 'undo') == SAID['undone'][locale]
@@ -106,21 +116,49 @@ def check_chat_actions(send, items, extraction_calls, model_inputs, database, sc
         assert stored() == ([(new, 'disabled', version + 6)], ['edit', 'edit', 'edit', 'pause', 'resume', 'pause']), stored()
         assert len(model_inputs) == before, 'a chat memory action reached a model'
 
-        # Acceptance 1: recall after pause vs after undo-to-boutique (original luxury was checked by caller).
-        before_recall = len(model_inputs)
-        send('r1c-recall-stopped', recall_q)
-        assert all(item['slot'] != 'lodging.style' for pkt in memory_packets(before_recall) for item in pkt['items'])
+        # P1-1: adjacent undo right after r1c-stop-2 restores active recall.
         assert send('r1c-undo-stop-recall', '撤销' if zh else 'undo') == SAID['undone'][locale]
         before_recall = len(model_inputs)
         send('r1c-recall-changed', recall_q)
         assert any(item['slot'] == 'lodging.style' and item['text'] == new
                    for pkt in memory_packets(before_recall) for item in pkt['items'])
+
+        # P1-1: non-adjacent plain-text follow-ups after a `change` + ordinary turn must never hijack chat.
+        assert send('r1c-change-adj', change_quiet) == SAID['changed'][locale]
+        assert stored() == ([(quiet, 'active', version + 8)],
+                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'edit']), stored()
+        before_gap = len(model_inputs)
+        send('r1c-gap-chat', recall_q)
+        assert len(model_inputs) > before_gap
+        for mid, word, refused in (
+                ('r1c-non-adj-undo', '撤销' if zh else 'undo', SAID['undone'][locale]),
+                ('r1c-non-adj-edit', '修改' if zh else 'edit', SAID['prompt_edit'][locale]),
+                ('r1c-non-adj-keep', '以后都这样' if zh else 'keep always', SAID['kept_long_term'][locale])):
+            before_word = len(model_inputs)
+            ans = send(mid, word)
+            assert ans != refused, (mid, ans)
+            assert len(model_inputs) > before_word, (mid, 'non-adjacent word was hijacked before the model')
+            assert chat_effect_or_none(mid) is None, (mid, 'unexpected chat action effect')
+        assert stored() == ([(quiet, 'active', version + 8)],
+                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'edit']), stored()
+
+        # Acceptance 1: recall after pause omits lodging.style; non-adjacent undo after pause is also not hijacked.
         assert send('r1c-stop-final', stop) == SAID['stopped'][locale]
-        assert stored() == ([(new, 'disabled', version + 8)],
-                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'pause']), stored()
+        assert stored() == ([(quiet, 'disabled', version + 9)],
+                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'edit', 'pause']), stored()
+        before_recall = len(model_inputs)
+        send('r1c-recall-stopped', recall_q)
+        assert all(item['slot'] != 'lodging.style' for pkt in memory_packets(before_recall) for item in pkt['items'])
+        before_word = len(model_inputs)
+        ans_undo_after_pause = send('r1c-non-adj-undo-pause', '撤销' if zh else 'undo')
+        assert ans_undo_after_pause != SAID['undone'][locale], ans_undo_after_pause
+        assert len(model_inputs) > before_word, 'non-adjacent undo after pause was hijacked'
+        assert chat_effect_or_none('r1c-non-adj-undo-pause') is None
+        assert stored() == ([(quiet, 'disabled', version + 9)],
+                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'edit', 'pause']), stored()
         assert send('r1c-again', stop) == SAID['none'][locale]
-        assert stored() == ([(new, 'disabled', version + 8)],
-                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'pause']), stored()
+        assert stored() == ([(quiet, 'disabled', version + 9)],
+                            ['edit', 'edit', 'edit', 'pause', 'resume', 'pause', 'resume', 'edit', 'pause']), stored()
 
         # Acceptance 2: nothing said while paused is kept, over several turns and several kinds of preference.
         before, kept = len(model_inputs), items()
