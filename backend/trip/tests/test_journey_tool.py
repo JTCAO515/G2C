@@ -68,9 +68,21 @@ def test_the_schema_takes_good_ops_and_refuses_bad_ones():
 
 def test_arguments_are_exactly_an_ops_list():
     assert parse_arguments('{"ops": [{"op": "rename_trip", "title": "x"}]}') == [dict(op='rename_trip', title='x')]
-    for raw in ('[]', '{"ops": {}}', '{"ops": [], "x": 1}', '{}', 'nope'):
+    for raw in ('[]', '{"ops": {}}', '{"ops": [], "x": 1}', '{}', 'nope',
+                '{"ops": [], "ask_to_replace_confirmed": true}'):
         with pytest.raises(ValueError):
             parse_arguments(raw)
+
+
+def test_tool_schema_allows_optional_boolean_ask_to_replace_confirmed():
+    schema = EDIT_TRIP_TOOL['function']['parameters']
+    assert schema['required'] == ['ops'] and schema['additionalProperties'] is False
+    op = [dict(op='rename_trip', title='x')]
+    jsonschema.validate(dict(ops=op, ask_to_replace_confirmed=True), schema)
+    jsonschema.validate(dict(ops=op, ask_to_replace_confirmed=False), schema)
+    for bad in (1, 'true', None):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(dict(ops=op, ask_to_replace_confirmed=bad), schema)
 
 
 def test_the_model_gets_state_words_and_code_lines_but_no_reference_or_id():
