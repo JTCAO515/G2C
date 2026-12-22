@@ -631,6 +631,54 @@ class PlanningConsult(unittest.TestCase):
                     self.assertEqual(context(events)['status'], 'plan_preview')
                     self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
 
+    def test_review_p1_regressions_strictly_monotonic_and_zero_fact_false_positives(self):
+        """#2807 review P1-1 & P1-2: keep baseline False cases False and never block factual queries with bare nouns."""
+        from cj_api.lio_planning_consult import plain_fact_question
+        baseline_false_stays = (
+            'Can I visit zoo free of charge before closing?',
+            'Can I visit museum free of charge before closing?',
+            'Can I visit park free of charge after opening?',
+            'Can I visit museum free of charge 2 hours before closing?',
+            'Should we stay at another hotel?',
+            'Should we eat dinner earlier?',
+            'Should we switch to the museum?',
+            'Can we replace the zoo with the park?',
+            'Can I stay at another hotel?',
+            'Can I book this restaurant?',
+        )
+        factual_queries = (
+            # English hotel / restaurant / meal / attraction / modal questions
+            'Can I pay by card at the hotel?', 'Does the hotel have wifi?', 'Is the hotel safe at night?',
+            'Do hotels take credit cards?', 'How do I get to the hotel?', 'Where is the hotel entrance?',
+            'Is wifi free at the hostel?', 'Do restaurants accept cash?', 'Can I use cash at restaurants?',
+            'Are there toilets at the restaurant?', 'Does the restaurant have an English menu?',
+            'What time does the restaurant close?', 'Can I ask for an English menu at restaurants?',
+            'Is breakfast free?', 'What is the price of lunch?', 'How much is breakfast at the hotel?',
+            'How much is dinner in Chengdu?', 'Does the hotel have free breakfast?',
+            'Is there a free museum?', 'Are attractions open on Mondays?',
+            'Is there another entrance to the museum?', 'Is there a different entrance for online tickets?',
+            'Can I leave my luggage at the hotel?',
+            'What if I lose my passport?', 'What should I bring to the Forbidden City?',
+            'What should I pay for tickets?', 'What should I tip at a restaurant?',
+            'Should I bring cash to Chengdu?', 'What else should I bring?',
+            'What other payment methods are accepted?', 'Should I book in advance?',
+            'Should I take cash?', 'Do I need to book a table in advance?',
+            'Is there a place to eat at the zoo?', 'Is there anything else I need to bring?',
+            'Where should I buy tickets?', 'Which card should I use?',
+            # Chinese hours / payment / practical / venue / family questions
+            '熊猫基地几点到几点开放？', '故宫几点到几点开门？', '几点到几点营业？', '末班车几点到站？',
+            '刷卡行吗？', '用现金行不行？', '支付宝好吗？', '用微信好不好？',
+            '去哪里买票？', '去哪里寄存行李？', '去哪换钱？',
+            '免费景点有哪些？', '免费的博物馆需要预约吗？', '免费的公园开门吗？',
+            '住酒店要带护照吗？', '住附近安全吗？', '订酒店要护照吗？', '附近酒店安全吗？',
+            '吃火锅可以刷卡吗？', '吃火锅多少钱？', '吃川菜辣不辣？', '去吃饭方便吗？',
+            '逛动物园需要门票吗？', '逛公园要预约吗？', '逛博物馆要多少钱？',
+            '下雨的话怎么去？', '如果下雨怎么去？',
+            '带爸妈去需要预约吗？', '和老人去门票有优惠吗？', '和家人去要带护照吗？',
+        )
+        self.assertEqual([text for text in baseline_false_stays if plain_fact_question(text)], [])
+        self.assertEqual([text for text in factual_queries if not plain_fact_question(text)], [])
+
 
 if __name__ == '__main__':
     unittest.main()
