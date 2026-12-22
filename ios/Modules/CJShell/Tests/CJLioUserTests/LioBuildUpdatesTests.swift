@@ -5,25 +5,26 @@ import Testing
 struct LioBuildUpdatesTests {
     @Test func bundledBookKeepsOnlyCurrentAndPreviousAndBothLanguages() throws {
         let book = try LioBuildUpdates.bundled.get()
-        #expect(book.currentBuild == 102)
-        #expect(book.releases.map(\.build) == [102, 101])
-        let current = try book.release(for: 102)
-        let previous = try book.release(for: 101)
-        #expect(current.previousBuild == 101)
+        #expect(book.currentBuild == 103)
+        #expect(book.releases.map(\.build) == [103, 102])
+        let current = try book.release(for: 103)
+        let previous = try book.release(for: 102)
+        #expect(current.previousBuild == 102)
         #expect(current.sections.map(\.id) == [.changes, .comparison, .testing, .known, .service])
-        #expect(current.whatToTest(.chinese).contains("102（内部测试组）"))
-        #expect(current.whatToTest(.english).contains("102 (internal testing group)"))
+        #expect(current.whatToTest(.chinese).contains("103（内部测试组）"))
+        #expect(current.whatToTest(.english).contains("103 (internal testing group)"))
         #expect(current.whatToTest(.chinese).contains("明信片"))
         #expect(current.whatToTest(.english).contains("postcard"))
         #expect(current.whatToTest(.chinese).contains("不发外部测试员"))
         #expect(current.whatToTest(.english).contains("not to external testers"))
-        #expect(previous.previousBuild == 100)
-        #expect(previous.whatToTest(.chinese).contains("101（内部测试组）"))
-        #expect(previous.whatToTest(.english).contains("101 (internal testing group)"))
-        #expect(previous.whatToTest(.chinese).contains("Apple、Google"))
-        #expect(previous.whatToTest(.english).contains("Apple or Google sign-in"))
+        #expect(previous.previousBuild == 101)
+        #expect(previous.whatToTest(.chinese).contains("102（内部测试组）"))
+        #expect(previous.whatToTest(.english).contains("102 (internal testing group)"))
+        #expect(previous.whatToTest(.chinese).contains("Apple 地图"))
+        #expect(previous.whatToTest(.english).contains("Apple Maps"))
         #expect(previous.whatToTest(.chinese).contains("不发外部测试员"))
         #expect(previous.whatToTest(.english).contains("not to external testers"))
+        #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 101) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 100) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 61) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 60) }
