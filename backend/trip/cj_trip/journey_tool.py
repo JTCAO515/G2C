@@ -25,7 +25,9 @@ _DESCRIPTION = (
     'day numbers from 1. A place found with place_search is given by its provider id; otherwise leave place out '
     'and the name stays unconfirmed. One call is one atomic proposal of 1-50 operations. Nothing is saved: the '
     'result "proposed" means the traveler must confirm it in the app, so say it is a suggestion waiting for their '
-    'confirmation and never that the trip was changed.')
+    'confirmation and never that the trip was changed. When the traveler explicitly asks to replace or replan the '
+    'whole trip including stops they already confirmed, set ask_to_replace_confirmed to true to create a pending '
+    'proposal listing every confirmed stop to be replaced for one-time app confirmation.')
 
 _TEXT = {'type': 'string', 'minLength': 1, 'maxLength': 500}
 _NULLABLE = lambda schema: {'anyOf': [schema, {'type': 'null'}]}
@@ -121,9 +123,20 @@ EDIT_TRIP_TOOL = {
         'description': _DESCRIPTION,
         'parameters': {
             'type': 'object',
-            'properties': {'ops': {'type': 'array', 'minItems': 1, 'maxItems': MAX_OPS,
-                                   'description': 'Operations in order; applied together or not at all.',
-                                   'items': {'oneOf': op_branches()}}},
+            'properties': {
+                'ops': {'type': 'array', 'minItems': 1, 'maxItems': MAX_OPS,
+                        'description': 'Operations in order; applied together or not at all.',
+                        'items': {'oneOf': op_branches()}},
+                'ask_to_replace_confirmed': {
+                    'type': 'boolean',
+                    'description': (
+                        'Set to true only when the traveler explicitly asked to replace or replan the whole trip '
+                        '(including stops they already confirmed). It never changes the trip directly: it creates a '
+                        'pending proposal listing every confirmed stop that would be replaced, for the traveler to '
+                        'confirm once in the app.'
+                    ),
+                },
+            },
             'required': ['ops'],
             'additionalProperties': False,
         },

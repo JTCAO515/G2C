@@ -845,7 +845,7 @@ class HarnessDispatch:
             city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
-        edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen)) if editing else None
+        edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen, mask=self._mask)) if editing else None
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
                       tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools, edit=edit),
                       trip_edit=trip_edit,

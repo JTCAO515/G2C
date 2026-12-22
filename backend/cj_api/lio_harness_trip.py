@@ -10,7 +10,7 @@ import logging
 from .lio_harness.data import ToolResult, TripFile, WriteStatus, write_action
 from .lio_harness.ports import perform
 from .lio_harness.switch import trip_edit_enabled, trip_read_enabled
-from .lio_harness.trip_edit import ACCEPTED, EDIT_TARGET, NOT_SAVED, PROPOSED, UNAVAILABLE, UNKNOWN
+from .lio_harness.trip_edit import ACCEPTED, EDIT_TARGET, NOT_SAVED, PROPOSED, UNAVAILABLE, UNKNOWN, proposed_replacing
 
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -79,29 +79,88 @@ KEEP = ('这份改动会删掉或换掉几项旅客自己定的安排，而旅�
         '不确定要换哪几项，就问旅客一句。')
 
 
-def _drops_unnamed(journeys, ops, request, state):
-    """#2426: a re-plan keeps what the traveler settled. True when one proposal would remove or replace two or more items
-    of theirs (origin `user`: edited by them or confirmed by them) that their message does not name. A single item may be
-    pointed at without its name ("the second one"); the traveler sees it in the diff before anything changes."""
+_MAX_ITEM_NAME = 60
+
+
+def _display_name(raw, mask=None):
+    parts = raw.split(' / ')
+    if len(parts) == 2 and parts[0] == parts[1]:
+        raw = parts[0]
+    text = ' '.join((raw if mask is None else mask(raw)).split())
+    return text if len(text) <= _MAX_ITEM_NAME else text[:_MAX_ITEM_NAME - 1] + '…'
+
+
+def _parse_edit_call(raw):
+    """(ops, ask_to_replace_confirmed) from the model's edit_trip arguments; ValueError on anything else."""
+    import json
+    from cj_trip.journey_tool import parse_arguments
+    value = json.loads(raw)
+    if type(value) is not dict or 'ops' not in value or not set(value) <= {'ops', 'ask_to_replace_confirmed'}:
+        raise ValueError('edit_trip takes ops and optional boolean ask_to_replace_confirmed')
+    ask_replace = value.get('ask_to_replace_confirmed', False)
+    if type(ask_replace) is not bool:
+        raise ValueError('ask_to_replace_confirmed must be a boolean')
+    return parse_arguments({'ops': value['ops']}), ask_replace
+
+
+def _unnamed_user_items(journeys, ops, request, state):
+    """#2426: distinct origin='user' item ids that this proposal would remove or replace without being named in the
+    traveler's message. Empty when fewer than two remove/replace ops exist or no snapshot is available."""
     handles_of = [op.get('item') for op in ops if type(op) is dict and op.get('op') in ('remove_item', 'replace_item')]
     if len(handles_of) < 2:
-        return False
+        return ()
     from cj_trip.journey import handles
     snapshot = journeys.store.read_snapshot(as_of=state.stretch.started_at)
     if snapshot is None or snapshot.document is None:
-        return False
+        return ()
     mapping, items = handles(snapshot), {item['id']: item for item in snapshot.document['items']}
     said = request.text.casefold()
-    unnamed = set()
+    unnamed = []
+    seen = set()
     for handle in handles_of:
         item = items.get(mapping.get(handle)) if type(handle) is str else None
-        if item is None or snapshot.origins.get(item['id'], 'user') != 'user':
+        if item is None or item['id'] in seen or snapshot.origins.get(item['id'], 'user') != 'user':
             continue
         place = item.get('place')
         names = [item['text']] + ([place.get('name_zh'), place.get('name_en')] if type(place) is dict else [])
         if not any(type(name) is str and name.strip() and name.casefold() in said for name in names):
-            unnamed.add(item['id'])
-    return len(unnamed) >= 2
+            seen.add(item['id'])
+            unnamed.append(item['id'])
+    return tuple(unnamed)
+
+
+def _drops_unnamed(journeys, ops, request, state):
+    """#2426: a re-plan keeps what the traveler settled. True when one proposal would remove or replace two or more items
+    of theirs (origin `user`: edited by them or confirmed by them) that their message does not name. A single item may be
+    pointed at without its name ("the second one"); the traveler sees it in the diff before anything changes."""
+    return len(_unnamed_user_items(journeys, ops, request, state)) >= 2
+
+
+def _replaced_user_items(journeys, action_id, *, mask=None):
+    """Display names of origin='user' items that the stored pending proposal would remove or replace."""
+    original = journeys.query(action_id)
+    if (original is None or original.action_id != action_id or original.state != 'proposed'
+            or original.detail.get('status') != 'pending'):
+        return ()
+    names, seen = [], set()
+    for entry in original.diff:
+        if entry.get('kind') not in ('remove_item', 'replace_item'):
+            continue
+        if 'user' not in (entry.get('marks') or ()):
+            continue
+        item_id = entry.get('replaced') or entry.get('item')
+        if item_id in seen:
+            continue
+        before = entry.get('before')
+        raw = before.get('name') if type(before) is dict else None
+        if type(raw) is not str or not raw.strip():
+            continue
+        label = _display_name(raw, mask)
+        if not label:
+            continue
+        seen.add(item_id)
+        names.append(label)
+    return tuple(names)
 
 
 def edit_tool():
@@ -109,17 +168,19 @@ def edit_tool():
     return EDIT_TRIP_TOOL
 
 
-def edit_trip(database, run, call, request, state, *, ops=_ops):
+def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
     """One edit_trip call of the model: a pending proposal through TripSavePort (#2690), never a change to the Trip. The
     handles are read on the snapshot section 4 showed. What the model gets back is fixed text and P4's reasons in words:
-    no proposal reference, action id or item id."""
-    import json
-    from cj_trip.journey_tool import parse_arguments
+    no proposal reference, action id or item id.
+
+    #3414: when ask_to_replace_confirmed is true on a call that would replace or remove two or more unnamed
+    origin='user' items, this submits only a pending proposal (still never modifying the Trip) and reports the exact
+    confirmed items from the stored proposal diff for one-time confirmation in the App.
+    """
     from .composition import CompositionUnavailable
     from .lio_trip_save import TripSavePort
     try:
-        arguments = json.loads(call.arguments)
-        proposed = parse_arguments(arguments)
+        proposed, ask_replace = _parse_edit_call(call.arguments)
     except (TypeError, ValueError):
         return ToolResult(NOT_AN_EDIT, ok=False)
     if state.stretch is None:
@@ -127,8 +188,9 @@ def edit_trip(database, run, call, request, state, *, ops=_ops):
     try:
         journeys = ops(database, request.account)
         port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
-        action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, arguments)
-        if _drops_unnamed(journeys, proposed, request, state):
+        action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, {'ops': proposed})
+        unnamed = _unnamed_user_items(journeys, proposed, request, state)
+        if len(unnamed) >= 2 and not ask_replace:
             # Refuse a new destructive edit, but report the original outcome on a retry.
             status = port.existing(action)
             if status is None:
@@ -137,6 +199,10 @@ def edit_trip(database, run, call, request, state, *, ops=_ops):
             # Once submitted the turn must never fall back to the old chain.
             run.begun += 1
             status = perform(port, action)
+        if status.state == 'proposed' and (ask_replace or len(unnamed) >= 2):
+            replaced = _replaced_user_items(journeys, 'trip-ops-' + action.key[:32], mask=mask)
+            if len(replaced) >= 2:
+                return ToolResult(proposed_replacing(replaced))
     except CompositionUnavailable as error:
         _failed('edit', error)   # raised before anything is stored (0073 not applied)
         return ToolResult(UNAVAILABLE, ok=False)
