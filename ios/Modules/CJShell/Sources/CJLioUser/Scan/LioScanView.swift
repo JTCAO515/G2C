@@ -19,7 +19,9 @@ struct LioScanView: View {
     @State private var cameraRequest: UUID?
     @State private var adoptionState = LioScanMediaAdoptionState()
     @State private var mediaError: LioScanFailure?
-    @State private var showsOrderCard = false
+    @State private var sheetState = LioScanSheetState()
+    @State private var shopOCRGate = LioShopOCRRequestGate()
+    @State private var attemptedShopOCRAssetID: UUID?
 
     init(
         language: LioLanguage,
@@ -63,15 +65,39 @@ struct LioScanView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             refreshPermissionState()
-            if !consent.allowsAIProcessing {
+            if !consent.allowsAIProcessing || !isCurrent() {
                 revokeAndClear()
+            } else {
+                ensureShopOCRIfNeeded()
             }
         }
         .onChange(of: consent.allowsAIProcessing) { _, allowed in
             if !allowed { revokeAndClear() }
         }
+        .onChange(of: session.mode) { _, nextMode in
+            if nextMode == .shop {
+                ensureShopOCRIfNeeded()
+            }
+        }
+        .onChange(of: session.asset?.id) { _, newID in
+            shopOCRGate.cancel()
+            attemptedShopOCRAssetID = nil
+            sheetState.handleAssetChange(newAssetID: newID)
+            guard newID != nil else { return }
+            let lines = session.asset?.recognizedTextLines ?? []
+            session.updateDraft(for: .shop) {
+                $0.shopDraft.ocrLines = LioShopOCR.classifyLines(lines)
+            }
+            if !lines.isEmpty {
+                attemptedShopOCRAssetID = newID
+            }
+        }
         .onDisappear {
             cameraRequest = nil
+            if shopOCRGate.isScanning {
+                attemptedShopOCRAssetID = nil
+            }
+            shopOCRGate.cancel()
             adoptionState.cancel()
         }
         .photosPicker(isPresented: $photoPickerPresented, selection: $pickerItem, matching: .images)
@@ -91,13 +117,25 @@ struct LioScanView: View {
             }
             .ignoresSafeArea()
         }
-        .sheet(isPresented: $showsOrderCard) {
+        .sheet(isPresented: $sheetState.showsOrderCard) {
             if case .ready(_, .menu(let reading)) = session.states[.menu] {
                 LioShowCardSheet(
                     language: language,
                     content: session.draft(for: .menu).menuOrder.card(in: reading).showCard,
                     title: language.text("Order card", "点餐卡"),
                     identifierPrefix: "lio.scan.menu.card"
+                )
+            }
+        }
+        .sheet(isPresented: $sheetState.showsShopInquiryCard) {
+            if let asset = session.asset {
+                let shop = session.draft(for: .shop)
+                LioShopInquirySheet(
+                    language: language,
+                    spec: shop.shopDraft.spec,
+                    quotedPriceCNY: shop.shopQuotedPriceCNY,
+                    barcodes: asset.detectedBarcodes,
+                    canOpenFaceToFace: dependencies.canOpenFaceToFace
                 )
             }
         }
@@ -235,7 +273,11 @@ struct LioScanView: View {
 
                 Button(language.text("Replace", "重选")) {
                     adoptionState.cancel()
+                    shopOCRGate.cancel()
+                    attemptedShopOCRAssetID = nil
+                    sheetState.dismissAll()
                     mediaError = nil
+                    session.updateDraft(for: .shop) { $0.shopDraft.ocrLines = [] }
                     session.setAsset(nil)
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
@@ -259,8 +301,10 @@ struct LioScanView: View {
             case .shop:
                 shopWorkspace(asset)
             }
-            submitButton
-            resultSection
+            if session.mode != .shop || session.draft(for: .shop).shopDraft.activeSubpanel != .gift {
+                submitButton
+                resultSection
+            }
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -292,41 +336,46 @@ struct LioScanView: View {
     }
 
     private func shopWorkspace(_ asset: LioScanAsset) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            if !asset.detectedBarcodes.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(language.text("Detected barcodes (on device)", "本机识别到的条码"))
-                        .font(.subheadline.weight(.semibold))
-                    ForEach(asset.detectedBarcodes, id: \.self) { code in
-                        Text(code)
-                            .font(.callout.monospaced())
-                            .textSelection(.enabled)
-                    }
+        let subpanelBinding = Binding(
+            get: { session.draft(for: .shop).shopDraft.activeSubpanel },
+            set: { next in session.updateDraft(for: .shop) { $0.shopDraft.activeSubpanel = next } }
+        )
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Picker(language.text("Shop tools", "购物辅助"), selection: subpanelBinding) {
+                ForEach(LioShopSubpanel.allCases) { panel in
+                    Text(panel.title(language)).tag(panel)
                 }
-            } else {
-                Text(language.text("No barcode found on device. You can still record the quoted price below.",
-                                   "本机未识别到条码，仍可在下方记录店内报价。"))
-                    .font(.footnote)
-                    .foregroundStyle(LioTheme.inkSecondary)
             }
-            TextField(
-                language.text("Store quote in CNY (e.g. ¥128)", "店内报价（元，如 ¥128）"),
-                text: draftBinding(\.shopQuotedPriceText, for: .shop)
-            )
-            .keyboardType(.decimalPad)
-            .padding(LioTheme.Spacing.sm)
-            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-            .accessibilityIdentifier("lio.scan.shop.price")
-            TextField(
-                language.text("Notes (model, size, accessories)", "备注（型号、容量、配件）"),
-                text: draftBinding(\.shopNote, for: .shop),
-                axis: .vertical
-            )
-            .lineLimit(1...3)
-            .padding(LioTheme.Spacing.sm)
-            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-            .accessibilityIdentifier("lio.scan.shop.note")
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("lio.scan.shop.subpanel")
+
+            if session.draft(for: .shop).shopDraft.activeSubpanel == .gift {
+                LioShopGiftView(language: language, draft: shopDraftBinding)
+            } else {
+                LioShopCompareView(
+                    language: language,
+                    primaryAsset: asset,
+                    crop: session.crop,
+                    quotedPriceText: draftBinding(\.shopQuotedPriceText, for: .shop),
+                    noteText: draftBinding(\.shopNote, for: .shop),
+                    draft: shopDraftBinding,
+                    currencyRates: dependencies.currencyRates,
+                    departureDay: dependencies.departureDay,
+                    isCurrent: isCurrent,
+                    allowsAIProcessing: consent.allowsAIProcessing,
+                    isScanningOCR: shopOCRGate.isScanning,
+                    onRescanOCR: { rescanShopOCR(for: asset) },
+                    onShowInquiryCard: { sheetState.showsShopInquiryCard = true }
+                )
+            }
         }
+    }
+
+    private var shopDraftBinding: Binding<LioShopDraft> {
+        Binding(
+            get: { session.draft(for: .shop).shopDraft },
+            set: { next in session.updateDraft(for: .shop) { $0.shopDraft = next } }
+        )
     }
 
     private var submitButton: some View {
@@ -442,7 +491,7 @@ struct LioScanView: View {
                             .accessibilityIdentifier("lio.scan.menu.subtotal")
                     }
                     Spacer(minLength: 8)
-                    Button(language.text("Show staff", "给店员看")) { showsOrderCard = true }
+                    Button(language.text("Show staff", "给店员看")) { sheetState.showsOrderCard = true }
                         .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                         .accessibilityIdentifier("lio.scan.menu.show-card")
                 }
@@ -493,9 +542,11 @@ struct LioScanView: View {
     private func revokeAndClear() {
         cameraPresented = false
         photoPickerPresented = false
-        showsOrderCard = false
+        sheetState.dismissAll()
         pickerItem = nil
         cameraRequest = nil
+        shopOCRGate.cancel()
+        attemptedShopOCRAssetID = nil
         adoptionState.retireAll(in: session)
         mediaError = nil
     }
@@ -567,8 +618,28 @@ struct LioScanView: View {
                 return
             }
             let size = UIImage(data: jpeg)?.size ?? .zero
-            let barcodes = await dependencies.detectBarcodes(jpeg)
-            let asset = LioScanAsset(source: source, jpegData: jpeg, pixelSize: size, detectedBarcodes: barcodes)
+            let barcodes: [String]
+            let recognizedLines: [String]
+            if session.mode == .shop {
+                let scanned = await LioShopOCR.scanLocally(
+                    in: jpeg,
+                    crop: nil,
+                    detectBarcodes: dependencies.detectBarcodes,
+                    recognizeText: dependencies.recognizeShopText
+                )
+                barcodes = scanned.barcodes
+                recognizedLines = scanned.lines
+            } else {
+                barcodes = await dependencies.detectBarcodes(jpeg)
+                recognizedLines = []
+            }
+            let asset = LioScanAsset(
+                source: source,
+                jpegData: jpeg,
+                pixelSize: size,
+                detectedBarcodes: barcodes,
+                recognizedTextLines: recognizedLines
+            )
             guard adoptionState.commit(
                 request,
                 asset: asset,
@@ -584,6 +655,47 @@ struct LioScanView: View {
                 return
             }
             mediaError = .unreadableImage
+        }
+    }
+
+    private func ensureShopOCRIfNeeded() {
+        guard isCurrent(),
+              consent.allowsAIProcessing,
+              session.mode == .shop,
+              let asset = session.asset,
+              session.draft(for: .shop).shopDraft.ocrLines.isEmpty else {
+            return
+        }
+        if !asset.recognizedTextLines.isEmpty {
+            attemptedShopOCRAssetID = asset.id
+            session.updateDraft(for: .shop) {
+                $0.shopDraft.ocrLines = LioShopOCR.classifyLines(asset.recognizedTextLines)
+            }
+        } else if attemptedShopOCRAssetID != asset.id, !shopOCRGate.isScanning {
+            attemptedShopOCRAssetID = asset.id
+            rescanShopOCR(for: asset)
+        }
+    }
+
+    private func rescanShopOCR(for asset: LioScanAsset) {
+        guard isCurrent(), consent.allowsAIProcessing, session.asset?.id == asset.id else { return }
+        let expectedCrop = session.crop
+        let request = shopOCRGate.begin()
+        Task {
+            let lines = await dependencies.recognizeShopText(asset.jpegData, expectedCrop)
+            guard shopOCRGate.shouldCommit(
+                request,
+                isCurrent: isCurrent(),
+                allowsAIProcessing: consent.allowsAIProcessing,
+                assetMatches: session.asset?.id == asset.id,
+                cropMatches: session.crop == expectedCrop
+            ) else {
+                return
+            }
+            attemptedShopOCRAssetID = asset.id
+            session.updateDraft(for: .shop) {
+                $0.shopDraft.ocrLines = LioShopOCR.classifyLines(lines)
+            }
         }
     }
 

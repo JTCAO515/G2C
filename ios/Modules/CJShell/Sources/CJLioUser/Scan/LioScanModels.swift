@@ -202,13 +202,16 @@ struct LioScanAsset: Equatable, Sendable {
     let pixelSize: CGSize
     /// Barcodes read on this device via Vision; never sent to third-party commerce APIs.
     let detectedBarcodes: [String]
+    /// Text lines read on this device via Vision (`zh-Hans` + `en-US`); unconfirmed hints only.
+    let recognizedTextLines: [String]
 
     init(
         id: UUID = UUID(),
         source: Source,
         jpegData: Data,
         pixelSize: CGSize,
-        detectedBarcodes: [String] = []
+        detectedBarcodes: [String] = [],
+        recognizedTextLines: [String] = []
     ) {
         self.id = id
         self.source = source
@@ -220,6 +223,7 @@ struct LioScanAsset: Equatable, Sendable {
             guard !trimmed.isEmpty, seen.insert(trimmed).inserted else { return nil }
             return trimmed
         }
+        self.recognizedTextLines = LioShopOCR.sanitizeLines(recognizedTextLines)
     }
 }
 
@@ -234,6 +238,8 @@ struct LioScanModeDraft: Equatable, Sendable {
         }
     }
     var shopNote: String = ""
+    /// In-memory Shop with Lio workspace (specs, OCR hints, reference screenshot, gift state). Zero persistence.
+    var shopDraft: LioShopDraft = .init()
 
     var shopQuotedPriceCNY: Decimal? {
         LioMenuSubtotal.parseCNYPrice(shopQuotedPriceText)
@@ -285,6 +291,23 @@ struct LioScanMediaAdoptionState: Equatable, Sendable {
     mutating func retireAll(in session: LioScanSession) {
         adoptRequest = nil
         session.reset()
+    }
+}
+
+/// Modal sheet presentation flags reconciled whenever `session.asset?.id` changes
+/// (external `retireAll(in:)` / `session.reset()`, Replace, or adopting a new main photo).
+struct LioScanSheetState: Equatable, Sendable {
+    var showsOrderCard = false
+    var showsShopInquiryCard = false
+
+    mutating func dismissAll() {
+        showsOrderCard = false
+        showsShopInquiryCard = false
+    }
+
+    mutating func handleAssetChange(newAssetID: UUID?) {
+        _ = newAssetID
+        dismissAll()
     }
 }
 
@@ -402,51 +425,76 @@ struct LioScanDependencies: Sendable {
     let aiProcessingAllowed: @MainActor @Sendable () -> Bool
     let submit: @MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult
     let detectBarcodes: @Sendable (Data) async -> [String]
+    let recognizeShopText: @Sendable (Data, LioScanCrop?) async -> [String]
+    /// Live gate check before jumping from the Shop inquiry card to Face to Face.
+    let canOpenFaceToFace: @MainActor @Sendable () -> Bool
+    /// Optional ECB rate snapshot supplied by the caller; Shop never fetches rates on its own.
+    let currencyRates: LioCurrencyRates?
+    /// Optional read-only departure date supplied by the trip context for arrival timing checks.
+    let departureDay: LioArrivalDay?
 
     init(
         aiProcessingAllowed: @escaping @MainActor @Sendable () -> Bool,
         submit: @escaping @MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult,
-        detectBarcodes: @escaping @Sendable (Data) async -> [String] = LioScanLocalBarcodeDetector.detect
+        detectBarcodes: @escaping @Sendable (Data) async -> [String] = LioScanLocalBarcodeDetector.detect,
+        recognizeShopText: @escaping @Sendable (Data, LioScanCrop?) async -> [String] = LioShopOCR.recognizeLines,
+        canOpenFaceToFace: @escaping @MainActor @Sendable () -> Bool = { LioFaceToFaceFeature.enabledInBuild },
+        currencyRates: LioCurrencyRates? = nil,
+        departureDay: LioArrivalDay? = nil
     ) {
         self.aiProcessingAllowed = aiProcessingAllowed
         self.submit = submit
         self.detectBarcodes = detectBarcodes
+        self.recognizeShopText = recognizeShopText
+        self.canOpenFaceToFace = canOpenFaceToFace
+        self.currencyRates = currencyRates
+        self.departureDay = departureDay
     }
 
     static func localOnly(
         aiProcessingAllowed: @escaping @MainActor @Sendable () -> Bool,
         menuService: LioMenuService? = nil,
+        canOpenFaceToFace: @escaping @MainActor @Sendable () -> Bool = { LioFaceToFaceFeature.enabledInBuild },
+        currencyRates: LioCurrencyRates? = nil,
+        departureDay: LioArrivalDay? = nil,
         askHandler: (@MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult)? = nil
     ) -> LioScanDependencies {
-        LioScanDependencies(aiProcessingAllowed: aiProcessingAllowed) { submission in
-            switch submission.mode {
-            case .shop:
-                return .shop(LioScanShopSummary(
-                    barcodes: submission.asset.detectedBarcodes,
-                    quotedPriceCNY: submission.shopQuotedPriceCNY,
-                    note: submission.shopNote.trimmingCharacters(in: .whitespacesAndNewlines)
-                ))
-            case .menu:
-                guard let menuService else { throw LioScanFailure.serviceUnavailable }
-                do {
-                    return .menu(try await menuService.read(submission.asset.jpegData))
-                } catch let failure as LioMenuFailure {
-                    switch failure {
-                    case .signInRequired: throw LioScanFailure.signInRequired
-                    case .quota: throw LioScanFailure.quota
-                    case .timedOut: throw LioScanFailure.timedOut
-                    case .offline: throw LioScanFailure.offline
-                    case .unreadablePhoto: throw LioScanFailure.unreadableImage
-                    case .notEnabled, .alreadyUsed, .unavailable: throw LioScanFailure.serviceUnavailable
+        LioScanDependencies(
+            aiProcessingAllowed: aiProcessingAllowed,
+            submit: { submission in
+                switch submission.mode {
+                case .shop:
+                    return .shop(LioScanShopSummary(
+                        barcodes: submission.asset.detectedBarcodes,
+                        quotedPriceCNY: submission.shopQuotedPriceCNY,
+                        note: submission.shopNote.trimmingCharacters(in: .whitespacesAndNewlines),
+                        recognizedText: submission.asset.recognizedTextLines.joined(separator: "\n")
+                    ))
+                case .menu:
+                    guard let menuService else { throw LioScanFailure.serviceUnavailable }
+                    do {
+                        return .menu(try await menuService.read(submission.asset.jpegData))
+                    } catch let failure as LioMenuFailure {
+                        switch failure {
+                        case .signInRequired: throw LioScanFailure.signInRequired
+                        case .quota: throw LioScanFailure.quota
+                        case .timedOut: throw LioScanFailure.timedOut
+                        case .offline: throw LioScanFailure.offline
+                        case .unreadablePhoto: throw LioScanFailure.unreadableImage
+                        case .notEnabled, .alreadyUsed, .unavailable: throw LioScanFailure.serviceUnavailable
+                        }
                     }
+                case .askLio:
+                    if let askHandler {
+                        return try await askHandler(submission)
+                    }
+                    throw LioScanFailure.serviceUnavailable
                 }
-            case .askLio:
-                if let askHandler {
-                    return try await askHandler(submission)
-                }
-                throw LioScanFailure.serviceUnavailable
-            }
-        }
+            },
+            canOpenFaceToFace: canOpenFaceToFace,
+            currencyRates: currencyRates,
+            departureDay: departureDay
+        )
     }
 }
 
