@@ -438,13 +438,20 @@ class SaveProofAndWriteClaimsI18nTest(unittest.TestCase):
         req = TurnRequest('r1', 'a1', 'm1', 'hi', 'en', date(2026, 12, 22))
         import unicodedata
 
-        # NFD combining-mark bypasses in both save_proof and checks.
+        # NFD combining-mark and ZWSP+combining-mark bypasses in both save_proof and checks.
         nfd_fr = unicodedata.normalize('NFD', "J'ai enregistré votre préférence pour les musées.")
         nfd_es = 'He an\u0303adido tu preferencia.'
+        nfd_zwsp_es = 'He an\u200b\u0303adido tu preferencia.'
+        nfd_zwsp_fr = "C'est me\u200b\u0301morise\u200b\u0301."
         self.assertEqual(proof.unproved(nfd_fr, ()), [0])
         self.assertTrue(checks.write_claims(Draft(nfd_fr), req, TurnState(writes=()), None, ()))
         self.assertEqual(proof.unproved(nfd_es, ()), [0])
         self.assertTrue(checks.write_claims(Draft(nfd_es), req, TurnState(writes=()), None, ()))
+        self.assertEqual(proof.unproved(nfd_zwsp_es, ()), [0])
+        self.assertTrue(checks.write_claims(Draft(nfd_zwsp_es), req, TurnState(writes=()), None, ()))
+        self.assertTrue(checks.write_claims(Draft(nfd_zwsp_fr), req, TurnState(writes=()), None, ()))
+        self.assertEqual(checks._fold_latin_check('an\u200b\u0303adido'), 'anadido')
+        self.assertEqual(checks._fold_latin_check('me\u200b\u0301morise\u200b\u0301'), 'memorise')
 
         # Whole-sentence / whole-clause trailing open-word suppression bypasses (§3.2 #2).
         sp_and_wc = (
@@ -499,6 +506,31 @@ class SaveProofAndWriteClaimsI18nTest(unittest.TestCase):
         self.assertEqual(
             proof.unproved("J'ai enregistré votre préférence pour ne pas manger de porc.", ("J'aime le porc",)),
             [0],
+        )
+        # R2 §3.2 #2 polarity / prepositionless false-proof regressions.
+        self.assertEqual(
+            proof.unproved('Я сохранил ваше предпочтение не есть мясо.', ('Я люблю мясо',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('Я сохранил ваше предпочтение не есть мясо.', ('Я не ем мясо',)),
+            [],
+        )
+        self.assertEqual(
+            proof.unproved('He guardado tu preferencia por los hoteles tranquilos.', ('Prefiero evitar los hoteles tranquilos',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('He guardado tu preferencia de evitar los hoteles tranquilos.', ('Prefiero evitar los hoteles tranquilos',)),
+            [],
+        )
+        self.assertEqual(
+            proof.unproved('Я сохранил ваше предпочтение насчёт музеев.', ('Без музеев',)),
+            [0],
+        )
+        self.assertEqual(
+            proof.unproved('Я сохранил ваше предпочтение без музеев.', ('Без музеев',)),
+            [],
         )
         # Condition before a comma still suppresses a conditional statement across locales.
         for cond_text in (
@@ -798,6 +830,67 @@ class PlanningConsultI18nTest(unittest.TestCase):
             for text in i18n_bypasses:
                 with self.subTest(kind='i18n_bypass', text=text):
                     self.assertFalse(plain_fact_question(text))
+
+            # Ensure all R2 §4.2 (23 standard + 2 ASCII variants) pure-fact guard bypasses stay blocked.
+            r2_bypasses = (
+                # ja (5)
+                '予約を取ることができますか？',
+                '予約をお願いできますか？',
+                'レストランの予約をお願いしますか？',
+                'タクシーで行くべきですか？',
+                '美術館までバスで行きますか？',
+                # ko (4)
+                '식당 예약 좀 해줄 수 있나요?',
+                '식당 예약 해줄 수 있나요?',
+                '예약 부탁해도 될까요?',
+                '식당 예약 도와주실 수 있나요?',
+                # fr (6 + 1 ASCII)
+                'Est-ce que le musée accepte les cartes et réservez une table ?',
+                'Est-ce que le musée accepte les cartes et réserve un hôtel ?',
+                'Est-ce que le musée est ouvert le huitième jour ?',
+                'Est-ce que le métro vaut mieux que le bus ?',
+                'Est-ce que le bus va au zoo ou au musée ?',
+                'Faut-il aller en métro ou en bus ?',
+                'Est-ce que le musee accepte les cartes et reservez une table?',
+                # es (5 + 1 ASCII)
+                '¿Cuánto cuesta la entrada y reservamos para las 19:00?',
+                '¿Cuánto cuesta la entrada y reserve una mesa?',
+                '¿Puedo pagar con tarjeta en el hotel y tomar un taxi?',
+                '¿A qué hora abre el museo el 3.er día?',
+                '¿A qué hora abre el museo el día once?',
+                'Cuanto cuesta la entrada y reservamos una mesa?',
+                # ru (3)
+                'Сколько стоит вход и возьмём такси?',
+                'Можно доехать до зоопарка на автобусе?',
+                'Во сколько открывается музей в восьмой день?',
+            )
+            for text in r2_bypasses:
+                with self.subTest(kind='r2_bypass', text=text):
+                    self.assertFalse(plain_fact_question(text))
+
+            # Additional strict pure-fact whitelist positives (hours, price, address, ticket buying, metro line, visa-free days, card).
+            extra_positives = (
+                '¿Se necesita reserva para el museo?',
+                'Quelle est l’adresse du musée ?',
+                'Quelle ligne de métro dessert le musée ?',
+                'Combien de jours sans visa ?',
+                '¿Cuál es la dirección del museo?',
+                '¿Cuántos días sin visa?',
+                'Какая линия метро идёт до музея?',
+                'Сколько дней без визы?',
+                '故宮の住所はどこですか？',
+                '地下鉄は何号線ですか？',
+                'ビザなしで何日間滞在できますか？',
+                '박물관 주소가 어디인가요?',
+                '지하철 몇 호선인가요?',
+                '무비자로 며칠 체류할 수 있나요?',
+                'Est-ce que le musée accepte les cartes ?',
+                '¿Puedo pagar con tarjeta ?',
+                'Combien coûte le billet du musée ? À quelle heure ouvre le musée ?',
+            )
+            for text in extra_positives:
+                with self.subTest(kind='extra_pos', text=text):
+                    self.assertTrue(plain_fact_question(text))
 
             # Ensure zh/en #2807 negatives stay blocked even with all 7 locales enabled.
             zh_en_negatives = (

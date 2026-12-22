@@ -668,10 +668,13 @@ _I18N_CLAIM_SPECS = {
     },
 }
 
+_CHECK_CF_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
 _CHECK_NEEDS_FOLD_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
 
 
 def _fold_latin_check(text):
+    if _CHECK_CF_RE.search(text) is not None:
+        text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
     text = unicodedata.normalize('NFKC', text)
     if _CHECK_NEEDS_FOLD_RE.search(text) is None:
         return text
@@ -819,7 +822,8 @@ def normalise_markup(text):
     separator ("·"), so "Please check 👍 your trip is saved." is still not "Please check your trip is saved."."""
     text = re.sub(rf'</?(?:{_HTML_TAGS})(?:\s+[A-Za-z_:][-A-Za-z0-9_:.]*=(?:"[^"<>]*"|\'[^\'<>]*\'|[\w.#%-]+))*\s*/?>', '\x01', text, flags=re.I)
     text = ''.join('\x01' if char == '`' else '\x00' if unicodedata.category(char) in ('So', 'Sk')
-                   else '\x01' if unicodedata.category(char) in ('Cf', 'Cc') and char not in '\t\n'
+                   else '' if unicodedata.category(char) == 'Cf' or char in ('\u180e', '\u034f')
+                   else '\x01' if unicodedata.category(char) == 'Cc' and char not in '\t\n'
                    else char for char in text)
     text = re.sub(r'[*_]+', '\x01', text)
     # Dressing between two Chinese characters, or touching one, vanishes; elsewhere it is a space or a separator.

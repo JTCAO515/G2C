@@ -343,144 +343,323 @@ _I18N_KANA = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\
 _I18N_CYRILLIC = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
 _I18N_HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
 _I18N_CLAUSE_SPLIT = re.compile(r'[？?。！!；;\r\n—…]+|,(?!\d{3}(?!\d))|、|，')
+_I18N_CF_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
+_I18N_NEEDS_FOLD_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
+_I18N_MAX_TURN_LEN = 300
+_I18N_MAX_CLAUSE_LEN = 160
+_I18N_MAX_CLAUSES = 4
+
+# Strict pure-fact whitelist per locale (#2807 fail-closed architecture):
+# every clause must fullmatch a closed static-attribute question template
+# (hours, price/free, reservation requirement, how to buy tickets, payment,
+# address/location, facilities, weather/safety, visa-free days, or static
+# transit attributes) AND pass the whole-turn veto fence. Anything ambiguous,
+# action-oriented, comparative, day-indexed, or booking-related returns False.
+_JA_PLACE = r'[^\s、,，。！？!?：:;；「」『』()（）0-9０-９]{1,18}'
+_JA_PAY = r'(?:クレジット(?:カード)?|カード|現金|アリペイ|alipay|wechat|微信(?:ペイ|決済)?|電子マネー|qrコード|スマホ決済|タッチ決済|visa|mastercard|unionpay|銀聯)'
+_JA_PAY_OPT = rf'{_JA_PAY}(?:や{_JA_PAY})?'
+_JA_WHEN = r'(?:(?:月|火|水|木|金|土|日)曜日?|週末|祝日|夜|夕方|冬|夏|春|秋|今日)?(?:は|も|に)?'
+
+_RU_W = r'(?!(?:и|или|но|а|что|если|где|когда|как|для|при)(?![а-я]))[а-я][а-я-]*'
+_RU_PLACE = rf'{_RU_W}(?:\s+{_RU_W}){{0,2}}'
+_RU_PAY = r'(?:наличными|картой|банковской\s+картой|кредитной\s+картой|карты|alipay|wechat(?:\s+pay)?|алипей|виза|visa|mastercard|unionpay|бесконтактно|телефоном)'
+_RU_PAY_OPT = rf'{_RU_PAY}(?:\s+(?:и|или)\s+{_RU_PAY})?'
+_RU_WHEN = r'(?:\s+(?:в\s+(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье|выходные|будни|праздники)|по\s+(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям|выходным|будням)|зимой|летом|весной|осенью|ночью|вечером|сегодня))?'
+
+_KO_PLACE = r'[가-힣a-z]+(?:\s+[가-힣a-z]+){0,2}'
+_KO_PAY = r'(?:신용\s*카드|체크\s*카드|해외\s*카드|카드|현금|알리페이|위챗(?:\s*페이)?|alipay|wechat|모바일\s*결제|비자|visa|mastercard|유니온페이|unionpay)'
+_KO_PAY_OPT = rf'{_KO_PAY}(?:\s*(?:이나|나|또는|와|과)\s*{_KO_PAY})?'
+_KO_WHEN = r'(?:\s*(?:월|화|수|목|금|토|일)요일(?:에|에도|은|는)?|\s*주말(?:에|에도|은|는)?|\s*공휴일(?:에|은|는)?|\s*오늘(?:은|는)?)?'
+
+_FR_W = r"(?!(?:et|ou|mais|puis|si|pour|avec|sans|donc|car|que|qui|quand|comment)\b)[a-z][a-z'-]*"
+_FR_PLACE = rf"(?:(?:le|la|l'|les)\s+)?(?:{_FR_W}(?:\s+(?:de\s+(?:la\s+|l')?|du\s+|des\s+|d')?{_FR_W}){{0,3}})"
+_FR_PAY = r'(?:par\s+|en\s+|les\s+|la\s+|le\s+)?(?:cartes?(?:\s+bancaires?|\s+de\s+credit|\s+de\s+debit|\s+etrangeres?)?|especes|liquide|alipay|wechat(?:\s+pay)?|paiement\s+mobile|telephone|apple\s+pay|google\s+pay|sans\s+contact|visa|mastercard|unionpay)'
+_FR_PAY_OPT = rf'{_FR_PAY}(?:\s+(?:et|ou)\s+{_FR_PAY})?'
+_FR_WHEN = r"(?:\s+(?:(?:le\s+)?(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|week-?end)|les\s+week-?ends|le\s+soir|la\s+nuit|en\s+(?:hiver|ete|printemps|automne)|aujourd'hui))?"
+
+_ES_W = r"(?!(?:y|o|ni|pero|si|para|con|sin|que|quien|cuando|como|en|a|al)\b)[a-z][a-z'-]*"
+_ES_PLACE = rf"(?:(?:el|la|los|las)\s+)?(?:{_ES_W}(?:\s+(?:de\s+(?:la\s+|las\s+|los\s+)?|del\s+)?{_ES_W}){{0,3}})"
+_ES_PAY = r'(?:con\s+|en\s+|la\s+|las\s+|el\s+|los\s+)?(?:tarjetas?(?:\s+de\s+credito|\s+de\s+debito|\s+extranjeras?|\s+bancarias?)?|efectivo|alipay|wechat(?:\s+pay)?|pago\s+movil|apple\s+pay|google\s+pay|sin\s+contacto|visa|mastercard|unionpay)'
+_ES_PAY_OPT = rf'{_ES_PAY}(?:\s+(?:y|o)\s+{_ES_PAY})?'
+_ES_WHEN = r'(?:\s+(?:(?:los|el)\s+)?(?:lunes|martes|miercoles|jueves|viernes|sabados?|domingos?|fin\s+de\s+semana|fines\s+de\s+semana|feriados?|festivos?|por\s+la\s+noche|por\s+la\s+tarde|en\s+(?:invierno|verano|primavera|otono)|hoy))?'
 
 _I18N_CONSULT_RULES = {
     'ja': {
-        'greeting': re.compile(r'^\s*(?:こんにちは|こんばんは|おはようございます|すみません|質問ですが)[、,，:：\s]*'),
-        'conj_split': re.compile(r'(?:そして|それから|あと|また)'),
-        'request': re.compile(
-            r'旅程|行程|プラン|スケジュール|[0-9０-９一二三四五六七八九十百]+日目|初日|最終日|'
-            r'変更|変え(?:て|たい|られ)|入れ替え|追加|加え(?:て|たい)|削除|外し(?:て|たい)|省(?:いて|く)|スキップ|キャンセル|保存|続け|'
-            r'代わりに|もっと(?:ゆっくり|少なく|長く)|歩くの(?:を|が)少な|疲れる|詰め込|遅く出発|早く出発|延ばし|短縮|'
-            r'おすすめ(?:の)?(?:レストラン|ホテル|宿|場所|店)|夕食(?:は|に)?何|ランチ(?:は|に)?何|どこで食べ|どこに泊|'
-            r'もし雨|雨が降ったら|閉まってたら|行けるかな|行った方がいい|どっちがいい|何時に行く|何時に出発|何日間|'
-            r'予約(?:でき|し(?:て|たい|ます|よう|ませんか)?|取れ|とり|お願|頼|する)|'
-            r'(?:レストラン|ホテル|宿|席|テーブル|チケット)を.{0,10}(?:予約|確保|取)|'
-            r'方が(?:早|速|安|良|い|楽|便利|近|遠|おすすめ)|どちらが|どっちが|それとも|より(?:早|安|良|便利)|'
-            r'(?:で|に)?行(?:けます|けま|こう|きましょ|きたい|って)|(?:乗|使)って行|乗れます|乗ろう|乗るべき|'
-            r'タクシー(?:を)?(?:呼|捕|拾|乗|使)(?:え|い|お|っ)'
+        'greeting': re.compile(r'^\s*(?:こんにちは|こんばんは|おはようございます|すみません|質問ですが|お伺いしますが)[、,，:：\s]*'),
+        'veto': re.compile(
+            r'旅程|行程|プラン|スケジュール|[0-9０-９一二三四五六七八九十百千万]+日目|初日|最終日|明日|明後日|今夜|今朝|'
+            r'変更|変え(?:て|たい|られ|よう)|入れ替え|追加|加え(?:て|たい)|削除|外し(?:て|たい)|省(?:いて|く)|スキップ|キャンセル|保存|続け|'
+            r'代わりに|もっと(?:ゆっくり|少なく|長く)|歩くの|疲れる|詰め込|遅く出発|早く出発|延ばし|短縮|'
+            r'おすすめ|夕食|ランチ|朝食|どこで食べ|どこに泊|もし雨|雨が降ったら|閉まってたら|行けるかな|'
+            r'行った方|行くべき|乗るべき|するべき|どっち|どちら|それとも|方が(?:早|速|安|良|い|楽|便利|近|遠)|より(?:早|安|良|便利)|'
+            r'予約(?:を|は\s*取|が\s*取|でき|し|取|お願|頼|する|して|したい|しよう|しません)|確保|お願|頼[むみめ]|手伝|'
+            r'行(?:きます|けます|こう|きましょ|きたい|って|く(?:か|の|べき))|乗(?:り|れ|ろ|っ)|使って行|'
+            r'タクシー(?:を)?(?:呼|捕|拾)|レストランの予約|ホテルの予約|席|テーブル|(?<!ビザなしで)(?<!ノービザで)(?<!免税で)何日間|何時に行く|何時に出発|'
+            r'そして|それから|あと|また'
         ),
-        'question': re.compile(r'(?:ですか|ますか|でしょうか|いくら|何時|いつ|どこ|どうやって|どう行|どのくらい|必要|ありますか|できますか|使えますか|開いて|営業|閉館|閉まり|かかりますか)[？?。!！\s]*$|[？?]\s*$'),
-        'topic': re.compile(
-            r'何時|営業時間?|開(?:館|園|店|いて)|閉(?:館|園|店|まり)|休館|定休日|料金|チケット|入場料|いくら|無料|'
-            r'予約|並(?:ぶ|び)|混雑|天気|気温|寒|暑|雨|雪|服装|安全|治安|支払い?|現金|カード|クレジット|アリペイ|alipay|wechat|微信|'
-            r'パスポート|ビザ|身分証|wifi|wi-fi|sim|通信|ネット|トイレ|荷物|ロッカー|両替|為替|チップ|コンセント|充電|'
-            r'写真|撮影|英語|メニュー|音声ガイド|車椅子|車いす|バリアフリー|地下鉄|バス|タクシー|電車|新幹線|空港|所要時間|乗り換え|直通|終電|始発|辛い'
+        'interrogative': re.compile(r'(?:ですか|ますか|でしょうか|かな|ありますか|できますか|使えますか|かかりますか|いられますか|買えますか)$'),
+        'facts': (
+            re.compile(rf'(?:{_JA_PLACE}(?:は|の))?{_JA_WHEN}何時に(?:開館|開園|開店|営業開始|閉館|閉園|閉店|始まり|終わり)(?:しますか|ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:は|の))?{_JA_WHEN}(?:営業時間|開館時間|開園時間|定休日|休館日)は(?:何時から何時まで|いつ|何曜日)?(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}は)?{_JA_WHEN}(?:開いて|営業して)(?:いますか|ますか)|(?:{_JA_PLACE}は)?{_JA_WHEN}(?:閉まって|休み|休館)(?:いますか|ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}の)?(?:チケット|入場料|入園料|料金|拝観料|運賃)(?:代|は)?(?:いくら|どのくらい|何円)(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}は)?(?:無料|有料)(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:は|の))?(?:事前)?予約(?:は|が)(?:必要|いり|要り)(?:ですか|ますか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}は)?(?:事前)?予約(?:なし|無し)(?:で|でも)(?:入れますか|入場できますか|利用できますか)'),
+            re.compile(rf'(?:{_JA_PLACE}の)?チケット(?:は|の)(?:どこで|どうやって|オンラインで)(?:買えますか|購入できますか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:は|では|で))?{_JA_PAY_OPT}(?:は|が|も|で)?(?:使えますか|利用できますか|対応していますか|支払えますか|払えますか|必要ですか|okですか)', re.I),
+            re.compile(rf'(?:{_JA_PLACE}の)?支払い(?:方法)?は{_JA_PAY_OPT}(?:ですか|でしょうか)', re.I),
+            re.compile(rf'(?:{_JA_PLACE}の)?(?:住所|場所|所在地|アクセス|最寄り駅|出口|入口)は(?:どこ|何)?(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:に|には))?(?:wifi|wi-fi|トイレ|ロッカー|荷物預かり|音声ガイド|英語メニュー|バリアフリー|車椅子対応|atm|コンセント|両替所)(?:は|が)?ありますか', re.I),
+            re.compile(rf'(?:{_JA_PLACE}(?:内|で|では))?(?:写真|撮影)(?:は|が)?(?:ok|大丈夫|可能|禁止)(?:ですか|でしょうか)', re.I),
+            re.compile(rf'(?:{_JA_PLACE}の)?(?:天気|気温|服装|治安)(?:は|はどう)(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}は)?(?:安全|寒い|暑い)(?:ですか|でしょうか)'),
+            re.compile(r'(?:ビザなし|ノービザ|免税|免簽)(?:で)?何日間(?:滞在できますか|いられますか)'),
+            re.compile(r'(?:パスポート|ビザ|身分証)(?:は|が)?必要ですか'),
+            re.compile(rf'(?:{_JA_PLACE}(?:までは|まで|への|の))?地下鉄(?:は)?何号線(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:までは|まで))?(?:始発|終電)(?:は)?何時(?:ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:までは|まで))?(?:所要時間|どのくらい時間|何分くらい)(?:は)?(?:かかりますか|ですか|でしょうか)'),
+            re.compile(rf'(?:{_JA_PLACE}(?:までは|まで))?(?:直通|乗り換え)(?:は)?(?:ありますか|必要ですか|ですか|でしょうか)'),
+            re.compile(r'(?:地下鉄|バス|タクシー|電車)(?:代|料金|運賃)(?:は)?いくら(?:ですか|でしょうか)'),
         ),
     },
     'ru': {
-        'greeting': re.compile(r'^\s*(?:привет|здравствуйте|извините|подскажите|скажите)[,،:：\s]*', re.I),
-        'conj_split': re.compile(r'(?<![а-я])(?:и|но|а)\s+(?=(?:можно|могу|можем|мы|я|давай|заброн|замен|поед|пойд|возьм|взять|посет|откро|сколько|во\s+сколько|где|нужн)(?![а-я]))', re.I),
-        'request': re.compile(
-            r'(?<![а-я])(?:маршрут\w*|план\w*|расписани\w*|день\s*(?:\d+|один|два|три|четыре|пять|шесть|семь)|'
-            r'\d+\s*[-–]?\s*[йм]?\s*(?:день|дн[яюем])|(?:перв|втор|трет|четверт|пят|шест|седьм|последн)\w*\s+(?:день|дн[яюем])|'
+        'greeting': re.compile(r'^\s*(?:привет|здравствуйте|извините|подскажите|скажите|пожалуйста)[,،:：\s!.]*', re.I),
+        'veto': re.compile(
+            r'(?<![а-я])(?:маршрут\w*|план\w*|расписани\w*|'
+            r'день\s*(?:\d+|[а-я]+)|\d+\s*[-–]?\s*[ймя]?\s*(?:день|дн[яюем])|'
+            r'(?:перв|втор|трет|четверт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат|тринадцат|двадцат|последн|следующ)\w*\s+(?:день|дн[яюем])|'
+            r'в\s+[а-я]+(?:ой|ий|ый)\s+день|завтра|послезавтра|сегодня\s+вечером|'
             r'измен\w*|помен\w*|замен\w*|перенес\w*|добав\w*|убер\w*|удал\w*|пропуст\w*|отмен\w*|сохран\w*|продолж\w*|'
-            r'вместо|помедленн\w*|меньше\s+ходить|поменьше|побольше|продл\w*|сократ\w*|попозже|пораньше|'
-            r'хочу|хотим|предпочита\w*|давай(?:те)?|посоветуй\w*|порекомендуй\w*|куда\s+пойти|где\s+поесть|где\s+остановиться|'
-            r'что\s+поесть|какой\s+отель|если\s+(?:пойдет\s+дождь|закрыт\w*)|на\s+ужин|на\s+обед|сколько\s+дней|'
-            r'забронир\w*|бронироват\w*|сделать\s+бронь|заказать\s+(?:столик|номер|отель|такси)|'
-            r'можно\s+(?:ли\s+)?(?:забронир|заказ|поехать|пойти|съездить|заехать|посетить|взять\s+такси|сесть\s+на|доехать\s+на)|'
-            r'мог(?:у|ем)\s+(?:ли\s+)?(?:поехать|пойти|взять\s+такси|забронир)|'
-            r'поехать\s+(?:в|на|до)|взять\s+такси|пойти\s+в\s+|посетить\s+|'
-            r'лучше|быстрее|дешевле|удобнее|предпочтительн\w*|или\s+(?:лучше|на\s+|в\s+|поехать|пойти|взять))(?![а-я])', re.I
+            r'забронир\w*|бронироват\w*|сделать\s+бронь|заказ\w*|возьм\w*|взять|поед\w*|поехать|пойд\w*|пойти|'
+            r'съезд\w*|заех\w*|доехать|сесть\s+на|посетить|хочу|хотим|предпочита\w*|давай(?:те)?|помоги(?:те)?|'
+            r'посоветуй\w*|порекомендуй\w*|вместо|помедленн\w*|меньше\s+ходить|поменьше|побольше|продл\w*|сократ\w*|'
+            r'попозже|пораньше|лучше|быстрее|дешевле|удобнее|предпочтительн\w*|куда\s+пойти|где\s+поесть|'
+            r'где\s+остановиться|что\s+поесть|какой\s+отель|какой\s+ресторан|если|на\s+ужин|на\s+обед|на\s+завтрак|'
+            r'сколько\s+дней(?!\s+без\s+визы)|столик|номер|но|а)(?![а-я])',
+            re.I,
         ),
-        'question': re.compile(r'(?:\?$|(?<![а-я])(?:сколько|во\s+сколько|когда|где|как|нужн[аоы]?|можно|есть\s+ли|принимают\s+ли|работает\s+ли|открыт\w*|закрыт\w*|безопасн\w*|ли)(?![а-я]))', re.I),
-        'topic': re.compile(
-            r'(?<![а-я])(?:открыт\w*|открыва\w*|закрыт\w*|закрыва\w*|час\w*\s+работ\w*|время\s+работ\w*|работает|билет\w*|цен\w*|стоит|стоимост\w*|бесплатн\w*|'
-            r'брон\w*|очеред\w*|погод\w*|холодн\w*|жарк\w*|дожд\w*|снег\w*|надеть|безопасн\w*|'
-            r'оплат\w*|платить|наличн\w*|карт\w*|alipay|wechat|алипей|паспорт\w*|виз\w*|'
-            r'wifi|wi-fi|вайфай|сим|интернет|туалет\w*|багаж\w*|камер\w*\s+хранени\w*|обмен|валют\w*|чаев\w*|розетк\w*|зарядк\w*|'
-            r'фото|снимать|английск\w*|меню|аудиогид\w*|инвалидн\w+\s+коляск\w*|метро|автобус\w*|такси|поезд\w*|аэропорт\w*|пересадк\w*|прямой|остр\w*)(?![а-я])', re.I
+        'interrogative': re.compile(r'(?<![а-я])(?:сколько|во\s+сколько|какие|какой|какая|где|как|нужн[аоы]?|требуется|можно|принимают|возможна|есть|холодно|жарко|безопасно|ли)(?![а-я])', re.I),
+        'facts': (
+            re.compile(rf'во сколько (?:открывается|закрывается|открываются|закрываются) {_RU_PLACE}{_RU_WHEN}', re.I),
+            re.compile(rf'(?:какие|какой) (?:часы работы|график работы|время работы)(?: (?:у|в|для)?\s*{_RU_PLACE})?{_RU_WHEN}', re.I),
+            re.compile(rf'(?:открыт[аоы]?|закрыт[аоы]?|работает) ли {_RU_PLACE}{_RU_WHEN}', re.I),
+            re.compile(rf'{_RU_PLACE} (?:открыт[аоы]?|работает){_RU_WHEN}', re.I),
+            re.compile(rf'сколько стоит (?:билет|вход|посещение|входной билет|билеты)(?: (?:в|на|до|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:какая )?(?:цена|стоимость) (?:билета|входа|билетов)(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:вход |посещение )?(?:бесплатн\w*|платн\w*)(?: ли)?(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'{_RU_PLACE} бесплатн\w*', re.I),
+            re.compile(rf'нужн[аоы]? ли (?:предварительная |заранее )?(?:бронь|резервация|запись|регистрация)(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'требуется ли (?:предварительная )?(?:бронь|запись|регистрация)(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'нужно ли покупать билет(?:ы)?(?: заранее| онлайн)?(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:как|где) (?:можно )?купить билет(?:ы)?(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:можно ли |принимают ли |возможна ли )(?:оплатить|оплата|платить|расплатиться)\s+{_RU_PAY_OPT}(?: (?:в|на)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'принимают ли (?:к оплате )?{_RU_PAY_OPT}(?: (?:в|на)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:нужны ли |нужна ли )?{_RU_PAY_OPT}(?: (?:в|на)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:какой адрес|где находится|где расположен[аоы]?)(?: (?:у|в)?\s*{_RU_PLACE})?', re.I),
+            re.compile(rf'есть ли (?:вайфай|wifi|wi-fi|туалет|туалеты|камера хранения|аудиогид|меню на английском|розетки|банкомат|лифт|пандус)(?: (?:в|на|у)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'можно ли (?:фотографировать|снимать)(?: (?:в|на)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'(?:какая погода|какая температура|холодно ли|жарко ли|безопасно ли)(?: (?:в|на)\s+{_RU_PLACE})?{_RU_WHEN}', re.I),
+            re.compile(rf'сколько дней без визы(?: можно)?(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'нуж(?:на|ен|ны) ли (?:виза|паспорт|документы)(?: (?:в|на|для)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'какая линия метро (?:идет |ведет )?(?:до|к|в)\s+{_RU_PLACE}', re.I),
+            re.compile(r'во сколько (?:первый|последний) (?:метро|автобус|поезд)', re.I),
+            re.compile(rf'сколько (?:по времени |времени )?(?:едет|идет|занимает) (?:метро|автобус|поезд|дорога)(?: (?:до|к|в)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'есть ли (?:прямой )?(?:метро|автобус|поезд|пересадка)(?: (?:до|к|в)\s+{_RU_PLACE})?', re.I),
+            re.compile(rf'нужна ли пересадка(?: (?:до|к|в)\s+{_RU_PLACE})?', re.I),
+            re.compile(r'сколько стоит (?:метро|автобус|такси|проезд|билет на (?:метро|автобус|поезд))', re.I),
         ),
     },
     'ko': {
-        'greeting': re.compile(r'^\s*(?:안녕하세요|안녕|저기요|실례지만|궁금한\s*게\s*있어요)[,，:：\s]*'),
-        'conj_split': re.compile(r'(?:\s+(?:그리고|또는|아니면|그런데)\s+)'),
-        'request': re.compile(
-            r'일정|여행\s*계획|스케줄|[0-9]+\s*일\s*차|[일이삼사오육칠팔구십]+\s*일\s*차|첫(?:째)?\s*날|둘째\s*날|셋째\s*날|넷째\s*날|다섯째\s*날|마지막\s*날|'
-            r'바꿔|바꾸|변경|옮겨|추가|넣어|빼줘|삭제|제외|건너뛰|취소|저장|계속|'
-            r'대신|천천히|덜\s*걷|줄여|늘려|늦게\s*출발|일찍\s*출발|'
-            r'추천|어디서\s*먹|뭐\s*먹|어느\s*호텔|어느\s*식당|비가\s*오면|닫으면|몇\s*일|가는\s*게\s*좋|'
-            r'예약(?:할|해|하|하죠|합시다|하겠|되나|될까|가능|좀|을\s*해|을\s*할)|예매(?:할|해|하|하죠|합시다)|'
-            r'(?:더\s*)?(?:빠를까|빠른가|좋을까|좋은가|나을까|나은가|편할까|편한가|쌀까|싼가)|'
-            r'(?:타는|가는|먹는|하는)\s*게\s*(?:빠|좋|나|편|싸|괜찮)|어느\s*쪽이|어떤\s*게\s*(?:더\s*)?(?:좋|빠|나|편)|'
-            r'갈까요|가볼까요|가도\s*될까|가면\s*될까|갈\s*수\s*있|탈까요|탈\s*수\s*있|타고\s*갈|먹을까요|들를까요|볼까요|할까요|할까\s*해요'
+        'greeting': re.compile(r'^\s*(?:안녕하세요|안녕|저기요|실례지만|궁금한\s*게\s*있어요|질문이\s*있는데요)[,，:：\s]*'),
+        'veto': re.compile(
+            r'일정|여행\s*계획|스케줄|[0-9]+\s*일\s*차|[일이삼사오육칠팔구십]+\s*일\s*차|'
+            r'(?:첫|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열|마지막)(?:째)?\s*날|내일|모레|오늘\s*저녁|'
+            r'바꿔|바꾸|변경|옮겨|추가|넣어|빼\s*줘|삭제|제외|건너뛰|취소|저장|계속|'
+            r'대신|천천히|덜\s*걷|줄여|늘려|늦게\s*출발|일찍\s*출발|추천|어디서\s*먹|뭐\s*먹|'
+            r'어느\s*호텔|어느\s*식당|비가\s*오면|닫으면|몇\s*일|'
+            r'(?:가는|타는|먹는|하는)\s*게|어느\s*쪽|어떤\s*게|'
+            r'빠를까|빠른가|좋을까|좋은가|나을까|나은가|편할까|편한가|쌀까|싼가|'
+            r'갈까요|가볼까요|가도\s*될까|가면\s*될까|갈\s*수\s*있|탈까요|탈\s*수\s*있|타고\s*갈|'
+            r'먹을까요|들를까요|볼까요|할까요|할까\s*해요|'
+            r'예약\s*(?:좀|해\s*줄|해\s*주|해주|도와|부탁|할|해|하죠|합시다|하겠|되나|될까|가능|을\s*해|을\s*할|을\s*부탁|을\s*도와)|'
+            r'예매\s*(?:좀|해\s*줄|해주|도와|부탁|할|해|하죠|합시다)|'
+            r'부탁|도와\s*주|도와주|식당\s*예약|호텔\s*예약|테이블|그리고|또는|아니면|그런데'
         ),
-        'question': re.compile(r'(?:인가요|나요|가요|까요|해요|돼요|되나요|있나요|있어요|필요한가요|필요해요|얼마|몇\s*시|언제|어디|어떻게|왜|가능한가요|받나요|열어요|닫아요)[?？。!\s]*$|[?？]\s*$'),
-        'topic': re.compile(
-            r'몇\s*시|운영\s*시간|영업\s*시간|열(?:어|리|나요)|닫(?:아|히|나요)|휴무|휴관|티켓|입장료|가격|얼마|요금|무료|'
-            r'예약|예매|줄|대기|혼잡|날씨|기온|춥|더|비|눈|옷차림|안전|치안|'
-            r'결제|지불|현금|카드|신용카드|알리페이|위챗|alipay|wechat|여권|비자|신분증|'
-            r'와이파이|wifi|유심|sim|인터넷|화장실|짐|보관|락커|환전|환율|팁|콘센트|충전|'
-            r'사진|촬영|영어|메뉴|오디오\s*가이드|휠체어|지하철|버스|택시|기차|고속철|공항|환승|직통|막차|첫차|매운|맵'
+        'interrogative': re.compile(r'(?:인가요|나요|가요|까요|예요|이에요|합니까|습니까|될까요|되나요|있나요|열어요|여나요|닫아요|닫나요|받나요|얼마죠)$'),
+        'facts': (
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는|이|가)?\s*)?{_KO_WHEN}\s*몇\s*시에\s*(?:열어요|여나요|오픈해요|오픈하나요|닫아요|닫나요|문을\s*열어요|문을\s*닫아요|영업\s*시작해요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는|의)?\s*)?{_KO_WHEN}\s*(?:운영\s*시간|영업\s*시간|개관\s*시간|휴무일|휴관일)(?:이|가|은|는)?\s*(?:어떻게\s*되나요|언제인가요|몇\s*시인가요|며칠인가요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는|이|가)?\s*)?{_KO_WHEN}\s*(?:열려|영업)(?:있나요|있어요|하나요|해요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:의|\s+))?(?:입장료|티켓|입장권|요금|가격)(?:이|가|은|는)?\s*(?:얼마인가요|얼마예요|얼마나\s*하나요|얼마죠)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는|이|가)?\s*)?무료(?:인가요|예요|입니까)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는)?\s*)?(?:사전\s*)?예약(?:이|가|은|는)?\s*필요(?:한가요|해요|합니까|하나요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는)?\s*)?(?:사전\s*)?예약\s*없이(?:도)?\s*(?:입장|이용)(?:이\s*)?(?:가능한가요|되나요|할\s*수\s*있나요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:의|\s+))?(?:티켓|입장권)(?:은|는|을|를)?\s*(?:어디서|어떻게|온라인으로)\s*(?:사나요|구매하나요|구매할\s*수\s*있나요|살\s*수\s*있나요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:에서|에서는|은|는)?\s*)?{_KO_PAY_OPT}\s*(?:결제가|결제는|사용이|사용은|이|가|은|는|도)?\s*(?:가능한가요|되나요|돼요|받나요|쓸\s*수\s*있나요|사용할\s*수\s*있나요|필요한가요)', re.I),
+            re.compile(rf'(?:{_KO_PLACE}(?:의|\s+))?(?:주소|위치|입구|출구)(?:가|이|은|는)?\s*(?:어디인가요|어디예요|어디에\s*있나요|어떻게\s*되나요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:에|에는)?\s*)?(?:와이파이|wifi|wi-fi|화장실|짐\s*보관|락커|오디오\s*가이드|영어\s*메뉴|휠체어\s*접근|콘센트|환전소|atm)(?:이|가|은|는)?\s*(?:있나요|있어요|가능한가요)', re.I),
+            re.compile(rf'(?:{_KO_PLACE}(?:에서|에서는)?\s*)?(?:사진|촬영)(?:이|가|은|는)?\s*(?:가능한가요|되나요|돼요|금지인가요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:의|\s+))?(?:날씨|기온|치안|옷차림)(?:가|이|은|는)?\s*(?:어때요|어떤가요|안전한가요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:은|는)?\s*)?(?:안전한가요|추운가요|더운가요)'),
+            re.compile(r'무비자(?:로)?\s*며칠(?:이나)?\s*(?:체류할\s*수\s*있나요|가능한가요|있을\s*수\s*있나요)'),
+            re.compile(r'(?:여권|비자|신분증)(?:이|가|은|는)?\s*필요(?:한가요|해요|합니까)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:까지|에\s*가는)?\s*)?지하철(?:이|은|는)?\s*몇\s*호선(?:인가요|예요|타면\s*되나요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:까지|행)?\s*)?(?:첫차|막차)(?:가|이|은|는)?\s*몇\s*시(?:인가요|예요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:까지)?\s*)?(?:시간이\s*얼마나|몇\s*분\s*정도|얼마나)\s*(?:걸리나요|걸려요)'),
+            re.compile(rf'(?:{_KO_PLACE}(?:까지)?\s*)?(?:직통|환승)(?:이|가|은|는)?\s*(?:있나요|필요한가요|되나요)'),
+            re.compile(r'(?:지하철|버스|택시|기차)\s*(?:요금|가격)(?:이|가|은|는)?\s*(?:얼마인가요|얼마예요)'),
         ),
     },
     'fr': {
-        'cue': re.compile(r"(?<![a-z])(?:est-ce|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|accepte[nt]?|ouvert\w*|ouvr\w*|ferm\w*|billets?|horaires?|reservation|especes|carte\s+bancaire|aeroport|cite\s+interdite|musee)(?![a-z])", re.I),
-        'greeting': re.compile(r'^\s*(?:bonjour|bonsoir|salut|excusez-moi|pardon)[,\s:]*', re.I),
-        'conj_split': re.compile(r"(?<![a-z])(?:et|mais|puis)\s+(?=(?:on|nous|je|tu|il|elle|vous|ils|elles|peut-on|puis-je|est-ce|faut-il|dois-je|combien|a\s+quelle|ou|y\s+a-t-il)(?![a-z]))", re.I),
-        'request': re.compile(
-            r"(?<![a-z])(?:itineraire|programme|plan|planning|"
-            r"jour\s*(?:\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)|"
-            r"(?:\d+\s*(?:er|e|eme)|premier|premiere|deuxieme|troisieme|quatrieme|cinquieme|sixieme|septieme|dernier|derniere)\s+jour|"
-            r"changer|change|remplacer|remplace|deplacer|deplace|ajouter|ajoute|enlever|enleve|retirer|supprimer|sauter|annuler|enregistrer|sauvegarder|continuer|"
-            r"au\s+lieu|plutot\s+qu|mieux\s+de|meilleur\w*|plus\s+lent|moins\s+de\s+marche|raccourcir|prolonger|partir\s+plus\s+tard|partir\s+plus\s+tot|"
-            r"plus\s+(?:rapide|pratique|simple|cher|economique)\s+(?:de|que|d')|"
-            r"on\s+(?:va|y\s+va|peut|pourrait|devrait)|nous\s+(?:voulons|voudrions|preferons)|je\s+(?:veux|voudrais|prefere)|"
-            r"reserver|faire\s+(?:une|la)\s+reservation|prendre\s+(?:une|la)\s+reservation|"
-            r"aller\s+(?:au|a\s+la|a\s+l'|aux)\s+(?:parc|musee|zoo|restaurant|hotel|plage|centre|quartier|temple)|"
-            r"prendre\s+(?:le|la|un|une)\s+(?:bus|metro|taxi|train|tram)|visiter\b|notre\s+visite|ma\s+visite|"
-            r"recommand\w*|conseill\w*|ou\s+(?:manger|diner|dejeuner|dormir)|quel\s+hotel|quel\s+restaurant|s[' ]il\s+pleut|si\s+c[' ]est\s+ferme|combien\s+de\s+jours)(?![a-z])", re.I
+        'cue': re.compile(r"(?<![a-z])(?:est-ce|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|accepte[nt]?|ouvert\w*|ouvr\w*|ferm\w*|billets?|horaires?|reservation|adresse|ligne\s+de\s+metro|sans\s+visa|especes|carte\s+bancaire|aeroport|cite\s+interdite|musee)(?![a-z])", re.I),
+        'greeting': re.compile(r"^\s*(?:bonjour|bonsoir|salut|excusez-moi|pardon|svp|s'il vous plait)[,\s:!.]*", re.I),
+        'veto': re.compile(
+            r"(?<![a-z])(?:itineraire|programme|plan|planning|agenda|notre\s+visite|ma\s+visite|mon\s+sejour|notre\s+sejour|"
+            r"jour\s*(?:\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt\w*|trente\w*)|"
+            r"\d+\s*(?:er|ere|re|e|eme|iemes?|ieme)\s+jour|[a-z]+(?:iemes?|ieme)\s+jour|"
+            r"(?:premier|premiere|second|seconde|dernier|derniere|prochain|prochaine)\s+jour|"
+            r"demain|apres-demain|ce\s+soir|ce\s+matin|cet\s+apres-midi|"
+            r"changer|change[zr]?|remplac\w*|deplac\w*|ajout\w*|enlev\w*|retir\w*|supprim\w*|saut\w*|annul\w*|enregistr\w*|sauvegard\w*|continu\w*|"
+            r"reserver|reserve[zr]?|reservons|prendre\s+(?:un|une|le|la)|aller\s+(?:au|a|en|y)|vais|allons|"
+            r"on\s+(?:va|y\s+va|peut|pourrait|devrait|reserve)|nous\s+(?:voulons|voudrions|preferons|reservons|allons)|"
+            r"je\s+(?:veux|voudrais|prefere|reserve|vais)|vous\s+pouvez|pouvez-vous|pourriez-vous|aidez|aide-moi|m'aider|"
+            r"pour\s+moi|pour\s+nous|au\s+lieu|plutot|mieux|meilleur\w*|moins\s+cher|"
+            r"plus\s+(?:rapide|pratique|simple|cher|economique|lent|tot|tard)|moins\s+de\s+marche|raccourcir|prolonger|"
+            r"recommand\w*|conseill\w*|s'il\s+pleut|si\s+c'est\s+ferme|combien\s+de\s+jours(?!\s+(?:d'exemption\s+de\s+visa|sans\s+visa|de\s+transit\s+sans\s+visa))|"
+            r"diner|dejeuner|manger|dormir|table|chambre|quel\s+hotel|quel\s+restaurant|mais|puis)(?![a-z])",
+            re.I,
         ),
-        'question': re.compile(r"(?:\?$|(?<![a-z])(?:est-ce\s+que|combien|faut-il|dois-je|peut-on|puis-je|a\s+quelle\s+heure|ou\s+est|ou\s+sont|y\s+a-t-il|accepte-t-on|est-il|est-elle|sont-ils)(?![a-z]))", re.I),
-        'topic': re.compile(
-            r"(?<![a-z])(?:ouvert\w*|ouvr\w*|ferm\w*|horaires?|heures?\s+d[' ]ouverture|billet\w*|tarif\w*|prix|cout\w*|combien|gratuit\w*|"
-            r"reserv\w*|file\s+d[' ]attente|meteo|temps|froid|chaud|pluie|neige|porter|vetements?|securite|sur\w*|"
-            r"pay\w*|especes|carte\w*|alipay|wechat|passeport|visa|identite|"
-            r"wifi|sim|internet|toilettes?|bagages?|consigne|change|devise|pourboire|prise|chargeur|"
-            r"photo\w*|anglais|menu|audio[- ]?guide|fauteuil\s+roulant|pmr|metro|bus|taxi|train|aeroport|correspondance|direct|epice)(?![a-z])", re.I
+        'interrogative': re.compile(r"(?<![a-z])(?:est-ce|combien|faut-il|a-t-on|peut-on|puis-je|a\s+quelle\s+heure|quels?|quelles?|comment|ou\s+(?:est|sont|se\s+trouve|acheter|obtenir)|y\s+a-t-il|accepte-t-on|est-il|est-elle|sont-ils|sont-elles|fait-il)(?![a-z])", re.I),
+        'facts': (
+            re.compile(rf"a quelle heure (?:ouvre|ferme|est ouvert|est ferme|commence|finit) {_FR_PLACE}{_FR_WHEN}", re.I),
+            re.compile(rf"{_FR_PLACE} (?:ouvre|ferme) a quelle heure{_FR_WHEN}", re.I),
+            re.compile(rf"est-ce que {_FR_PLACE} est (?:ouvert|ferme|accessible)(?: aujourd'hui)?{_FR_WHEN}", re.I),
+            re.compile(rf"(?:quels? sont les |quelle est l')?(?:horaires?|heures? d'ouverture)(?: d'| de | du | des | pour )?{_FR_PLACE}{_FR_WHEN}", re.I),
+            re.compile(rf"est-ce ouvert{_FR_WHEN}", re.I),
+            re.compile(rf"combien coute(?:nt)? (?:le |la |les |l'|un |une )?(?:billets?|entrees?|tickets?|tarifs?|prix|visite|acces)(?: (?:d'|de |du |des |pour |a |au |aux ){_FR_PLACE})?", re.I),
+            re.compile(rf"(?:quel|quelle) est (?:le (?:prix|tarif)|la valeur)(?: (?:du |de la |de l'|des |d'|pour ){_FR_PLACE})?", re.I),
+            re.compile(rf"est-ce que (?:c'est|{_FR_PLACE} est) (?:gratuit|payant)", re.I),
+            re.compile(rf"{_FR_PLACE} est(?:-il|-elle) (?:gratuit|gratuite|payant|payante)", re.I),
+            re.compile(rf"est-ce que {_FR_PLACE} necessite une reservation", re.I),
+            re.compile(rf"(?:est-ce qu'il )?faut-il (?:une )?reservation(?: (?:pour|a|au|aux|de|du|d') {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:a-t-on|est-ce qu'on a) besoin d'une reservation(?: (?:pour|a|au|aux|de|du|d') {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:la )?reservation est-elle (?:obligatoire|necessaire|requise|payante|gratuite)(?: (?:pour|a|au|aux) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce qu'il )?faut-il acheter (?:le |un |des |les )?billets?(?: a l'avance| en ligne)?(?: (?:pour|a|au|aux) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:comment|ou) (?:acheter|obtenir) (?:un |des |les |le )?(?:billets?|tickets?)(?: (?:pour|a|au|aux) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce que je peux|puis-je|peut-on) (?:payer|regler) {_FR_PAY_OPT}(?: (?:a|au|aux|dans|en|pour) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce que {_FR_PLACE} )?accepte(?:-t-on|-t-il|-t-elle|nt)? {_FR_PAY_OPT}", re.I),
+            re.compile(rf"{_FR_PAY_OPT} (?:est-il|est-elle|sont-ils|sont-elles) accepte(?:e|s|es)?(?: (?:a|au|aux|dans) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce qu'il )?faut-il (?:payer en |avoir du |de l')?{_FR_PAY_OPT}", re.I),
+            re.compile(rf"(?:quelle est l'adresse|ou est|ou se trouve|ou sont)(?: (?:de |du |de la |de l'|des |d'))?{_FR_PLACE}", re.I),
+            re.compile(rf"(?:y a-t-il|est-ce qu'il y a) (?:du wifi|un audioguide|des audioguides|des toilettes|une consigne|un parking|un acces pmr|un acces fauteuil roulant|des casiers|des prises|un menu en anglais|un distributeur|un atm)(?: (?:a|au|aux|dans) {_FR_PLACE})?", re.I),
+            re.compile(r"(?:est-ce que )?(?:les photos sont|la photo est|c'est|le quartier est) (?:autorise(?:e|es|s)?|permis|permise|sur|securise|calme|bonde|accessible|adapte)", re.I),
+            re.compile(rf"(?:quelle est la|quel est le) (?:meteo|temperature|climat|monnaie|devise|langue)(?: (?:a|au|aux|en|pour) {_FR_PLACE})?", re.I),
+            re.compile(r"(?:est-ce qu'il fait|fait-il) (?:froid|chaud|beau|mauvais)(?: en (?:hiver|ete|printemps|automne))?", re.I),
+            re.compile(rf"(?:combien de jours|quelle est la duree) (?:d'exemption de visa|sans visa|de transit sans visa)(?: (?:en|a|pour) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce qu'il )?faut-il (?:un visa|un passeport|une piece d'identite)(?: (?:pour|en|a) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce que )?{_FR_PLACE} est(?:-il|-elle) (?:sur|securise|accessible|ouvert|ferme|gratuit|climatise|bonde)", re.I),
+            re.compile(rf"quelle ligne de (?:metro|bus|tram|train) (?:dessert|va a|va au|va aux) {_FR_PLACE}", re.I),
+            re.compile(r'a quelle heure est le (?:premier|dernier) (?:metro|bus|train|tram)', re.I),
+            re.compile(rf"combien de temps (?:dure|prend) (?:le trajet|le metro|le bus|le train|le vol)(?: (?:pour|vers|jusqu'a|jusqu'au) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:est-ce que )?(?:le metro|le bus|le train) est(?:-il)? direct(?: (?:pour|vers|jusqu'a|jusqu'au) {_FR_PLACE})?", re.I),
+            re.compile(rf"(?:y a-t-il|est-ce qu'il y a) (?:un metro|un bus|un train|une correspondance|un direct)(?: (?:pour|vers|jusqu'a|jusqu'au) {_FR_PLACE})?", re.I),
+            re.compile(r"quel est le prix (?:du|d'un) (?:metro|bus|train|taxi|billet de metro|billet de bus|ticket de metro|ticket de bus)", re.I),
+            re.compile(rf"(?:est-ce que )?{_FR_PLACE} est(?:-il|-elle) accessible en (?:metro|bus|tram|train|fauteuil roulant)", re.I),
         ),
     },
     'es': {
-        'cue': re.compile(r"(?:[¿]|(?<![a-z])(?:cuanto|cuando|donde|necesito|puedo|hay\s+que|a\s+que\s+hora|aceptan|abiert\w*|cerrad\w*|entrada\w*|horario\w*|reserva|efectivo|tarjeta|aeropuerto|museo)(?![a-z]))", re.I),
-        'greeting': re.compile(r'^\s*(?:hola|buenos\s+dias|buenas\s+tardes|disculpe|perdona)[,\s:]*', re.I),
-        'conj_split': re.compile(r"(?<![a-z])(?:y|pero|luego)\s+(?=(?:puedo|podemos|vamos|voy|hay|reserv|visit|tom|cambi|ir|abre|cierra|cuanto|aceptan|hacemos|hago)(?![a-z]))", re.I),
-        'request': re.compile(
-            r"(?<![a-z])(?:itinerario|plan|agenda|"
-            r"dia\s*(?:\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)|"
-            r"(?:\d+\s*[ºªoa°]?|primer|primero|primera|segundo|segunda|tercer|tercero|tercera|cuarto|cuarta|quinto|quinta|sexto|sexta|septimo|septima|ultimo|ultima)\s+dia|"
-            r"cambi\w*|reemplaz\w*|mov(?:er|amos)|mueve|anad\w*|agreg\w*|quit\w*|elimin\w*|salt\w*|cancel\w*|guard\w*|continu\w*|"
-            r"en\s+lugar\s+de|en\s+vez\s+de|mas\s+lento|menos\s+caminar|acortar|alargar|salir\s+mas\s+tarde|salir\s+mas\s+temprano|"
-            r"mejor\s+(?:ir|tomar|coger|viajar|en)|mas\s+(?:rapido|barato|conveniente|practico)\s+(?:ir|tomar|en|que)|o\s+mejor|"
-            r"reservar|hacer\s+(?:una|la)\s+reserva|sacar\s+(?:una|la)\s+reserva|pedir\s+(?:una|la)\s+reserva|reserva\s+del?\s+hotel|para\s+(?:cenar|almorzar|desayunar)|"
-            r"(?:puedo|podemos|se\s+puede|debo|deberia)\s+(?:ir|visitar|tomar|coger|agarrar|hacer\s+la\s+reserva|reservar|cenar|almorzar|comer|quedarme|quedarnos)|"
-            r"ir\s+al?\s+(?:museo|parque|zoo|zoologico|restaurante|hotel|centro|templo)|tomar\s+el\s+(?:autobus|bus|metro|taxi|tren)|visitar\s+el\s+|si\s+(?:voy|vamos|tomo|tomamos|llegamos)|"
-            r"podemos|deberiamos|quiero|queremos|prefiero|preferimos|vamos\s+a|recomiend\w*|sugier\w*|"
-            r"donde\s+(?:comer|cenar|almorzar|dormir)|que\s+hotel|que\s+restaurante|si\s+llueve|si\s+esta\s+cerrado|cuantos\s+dias)(?![a-z])", re.I
+        'cue': re.compile(r"(?:[¿]|(?<![a-z])(?:cuanto|cuando|donde|necesito|puedo|hay\s+que|se\s+necesita|a\s+que\s+hora|aceptan|abiert\w*|cerrad\w*|entrada\w*|horario\w*|reserva|direccion|linea\s+de\s+metro|sin\s+visa|efectivo|tarjeta|aeropuerto|museo)(?![a-z]))", re.I),
+        'greeting': re.compile(r'^\s*(?:hola|buenos\s+dias|buenas\s+tardes|buenas\s+noches|disculpe|disculpa|perdona|por\s+favor)[,\s:!.]*', re.I),
+        'veto': re.compile(
+            r'(?<![a-z])(?:itinerario|plan|agenda|programa|'
+            r'dia\s*(?:\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci\w*|veint\w*|treint\w*|primer\w*|segund\w*|tercer\w*|cuart\w*|quint\w*|sext\w*|septim\w*|octav\w*|noven\w*|decim\w*|ultim\w*|siguient\w*)|'
+            r'\d+\.?\s*(?:er|ra|ro|º|ª|°|o|a)?\s*dia|'
+            r'(?:primer\w*|segund\w*|tercer\w*|cuart\w*|quint\w*|sext\w*|septim\w*|octav\w*|noven\w*|decim\w*|undecim\w*|duodecim\w*|ultim\w*|proximo|proxima)\s+dia|'
+            r'manana|pasado\s+manana|esta\s+noche|esta\s+tarde|'
+            r'cambi\w*|reemplaz\w*|mov(?:er|amos)|mueve|anad\w*|agreg\w*|quit\w*|elimin\w*|salt\w*|cancel\w*|guard\w*|continu\w*|'
+            r'reservar|reservamos|reserve[ns]?|reservo|'
+            r'reserva(?:s|n)?\s+(?:de|del|un|una|la|el)\s+(?:hotel|mesa|restaurante|habitacion|vuelo)|'
+            r'hacer\s+(?:una|la)\s+reserva|sacar\s+(?:una|la)\s+reserva|pedir\s+(?:una|la)\s+reserva|'
+            r'tomar\s+(?:un|una|el|la)\s+(?:bus|autobus|metro|taxi|tren)|coger|agarrar|'
+            r'voy\s+a|vamos\s+a|iremos|ir\s+al?\s+|visitar\b|'
+            r'podemos|deberiamos|debo|deberia|quiero|queremos|prefiero|preferimos|ayudame|ayudanos|para\s+mi|para\s+nosotros|'
+            r'en\s+lugar|en\s+vez|mejor|mas\s+(?:rapido|barato|conveniente|practico|lento|tarde|temprano)|'
+            r'menos\s+caminar|acortar|alargar|recomiend\w*|sugier\w*|'
+            r'donde\s+(?:comer|cenar|almorzar|dormir)|que\s+hotel|que\s+restaurante|'
+            r'si\s+(?:llueve|esta\s+cerrado|voy|vamos|tomo|tomamos|llegamos)|cuantos\s+dias(?!\s+(?:sin\s+visa|de\s+exencion\s+de\s+visa|de\s+transito\s+sin\s+visa))|'
+            r'cenar|almorzar|desayunar|mesa|habitacion|pero|sino|aunque|luego)(?![a-z])',
+            re.I,
         ),
-        'question': re.compile(r"(?:\?$|(?<![a-z])(?:cuanto|cuando|donde|como|necesito|puedo|se\s+puede|hay\s+que|a\s+que\s+hora|aceptan|esta\s+abiert\w*|abre|cierra)(?![a-z]))", re.I),
-        'topic': re.compile(
-            r"(?<![a-z])(?:abiert\w*|cerrad\w*|abre|cierra|horario\w*|entrada\w*|boleto\w*|precio\w*|cuesta|cuanto|gratis|gratuit\w*|"
-            r"reserv\w*|fila|cola|clima|tiempo|frio|calor|lluvia|nieve|ropa|segur\w*|"
-            r"pagar|pago|efectivo|tarjeta\w*|alipay|wechat|pasaporte|visa|identificacion|"
-            r"wifi|sim|internet|bano\w*|equipaje|consigna|cambio|moneda|propina|enchufe|cargador|"
-            r"foto\w*|ingles|menu|audioguia|silla\s+de\s+ruedas|metro|autobus|bus|taxi|tren|aeropuerto|transbordo|directo|picante)(?![a-z])", re.I
+        'interrogative': re.compile(r"(?:[¿]|(?<![a-z])(?:cuanto\w*|cual\w*|que|donde|como|necesito|puedo|se\s+necesita|se\s+puede|hay\s+que|hay|tiene[n]?|hace|a\s+que\s+hora|aceptan|acepta|admiten|admite|esta|estan|es|son)(?![a-z]))", re.I),
+        'facts': (
+            re.compile(rf'a que hora (?:abre|cierra|abren|cierran) {_ES_PLACE}{_ES_WHEN}', re.I),
+            re.compile(rf'(?:cual es el |que )?horario (?:tiene |de |del |de la |de los |de las )?{_ES_PLACE}{_ES_WHEN}', re.I),
+            re.compile(rf'(?:esta|estan) (?:abiert[oa]s?|cerrad[oa]s?) {_ES_PLACE}{_ES_WHEN}', re.I),
+            re.compile(rf'{_ES_PLACE} (?:esta|estan) (?:abiert[oa]s?|cerrad[oa]s?){_ES_WHEN}', re.I),
+            re.compile(rf'(?:esta )?abiert[oa]{_ES_WHEN}', re.I),
+            re.compile(rf'cuanto cuesta(?:n)? (?:la |el |las |los |un |una )?(?:entradas?|boletos?|tickets?|billetes?|precio|acceso|visita)(?: (?:a |al |de |del |para ){_ES_PLACE})?', re.I),
+            re.compile(rf'(?:cual es el |que )?precio(?: tiene)?(?: (?:la entrada|el boleto|de |del |para ){_ES_PLACE})?', re.I),
+            re.compile(rf'(?:es |son )?(?:gratis|gratuit[oa]s?)(?: (?:la entrada|el boleto|el acceso|en |para )?{_ES_PLACE})?', re.I),
+            re.compile(rf'{_ES_PLACE} es (?:gratis|gratuit[oa]|de pago)', re.I),
+            re.compile(rf'se necesita (?:una )?reserva(?:cion)?(?: (?:previa|anticipada))?(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:necesito|hace falta) (?:una )?reserva(?:cion)?(?: (?:previa|anticipada))?(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'es (?:necesari[oa]|obligatori[oa]) (?:una )?reserva(?:cion)?(?: (?:previa|anticipada))?(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'hay que comprar (?:una |un |la |el )?(?:entradas?|boletos?|tickets?|billetes?)(?: (?:por adelantado|antes|en linea|online))?(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:necesito|se necesita) comprar (?:una |un |la |el )?(?:entradas?|boletos?|tickets?|billetes?)(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:como|donde) (?:se compra[n]?|puedo comprar|comprar) (?:una |un |la |el |las |los )?(?:entradas?|boletos?|tickets?|billetes?)(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:aceptan|acepta|admiten|admite|se acepta[n]?) {_ES_PAY_OPT}(?: (?:en|para) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:puedo|se puede) pagar {_ES_PAY_OPT}(?: (?:en|para) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:necesito|hace falta) (?:llevar )?{_ES_PAY_OPT}(?: (?:en|para) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:cual es la direccion|donde esta[n]?|donde queda[n]?)(?: (?:de |del |de la ))?{_ES_PLACE}', re.I),
+            re.compile(rf'(?:hay|tiene[n]?) (?:wifi|audioguia|banos?|consigna|taquillas?|estacionamiento|parking|acceso para silla de ruedas|enchufes?|menu en ingles|cajero|atm)(?: (?:en|para) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:se puede[n]?|esta permitido) (?:tomar fotos|hacer fotos|fotografiar|grabar)(?: (?:en|dentro de) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:cual es el |que )?(?:clima|tiempo|temperatura|moneda|idioma)(?: (?:hace|hay))?(?: (?:en|de) {_ES_PLACE})?', re.I),
+            re.compile(r'hace (?:frio|calor|lluvia)(?: en (?:invierno|verano|primavera|otono))?', re.I),
+            re.compile(rf'cuantos dias (?:sin visa|de exencion de visa|de transito sin visa)(?: (?:en|para) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:necesito|se necesita|hace falta) (?:visa|visado|pasaporte|identificacion)(?: (?:para|en) {_ES_PLACE})?', re.I),
+            re.compile(rf'es segur[oa](?: {_ES_PLACE})?', re.I),
+            re.compile(rf'que linea de (?:metro|bus|autobus|tren) (?:va|llega|sirve)(?: (?:a|al|hasta) {_ES_PLACE})?', re.I),
+            re.compile(r'a que hora (?:sale|pasa) el (?:primer|ultimo) (?:metro|bus|autobus|tren)', re.I),
+            re.compile(rf'cuanto (?:tarda|dura) (?:el viaje|el trayecto|el metro|el bus|el autobus|el tren)(?: (?:a|al|hasta) {_ES_PLACE})?', re.I),
+            re.compile(rf'(?:el metro|el bus|el autobus|el tren) es directo(?: (?:a|al|hasta) {_ES_PLACE})?', re.I),
+            re.compile(rf'hay (?:metro|bus|autobus|tren)(?: directo)?(?: (?:a|al|hasta) {_ES_PLACE})?', re.I),
+            re.compile(r'cuanto cuesta el (?:metro|bus|autobus|taxi|tren|boleto de metro|boleto de autobus)', re.I),
         ),
     },
 }
 
 
 def _fold_latin_consult(text):
+    if _I18N_CF_RE.search(text) is not None:
+        text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
+    text = unicodedata.normalize('NFKC', text)
+    if _I18N_NEEDS_FOLD_RE.search(text) is None:
+        return text
     out = []
+    in_latin = False
     for ch in text:
         code = ord(ch)
-        if code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+        if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+            out.append(ch)
+            in_latin = True
+        elif 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
             for part in unicodedata.normalize('NFD', ch):
                 if unicodedata.category(part) != 'Mn':
                     out.append(part)
+            in_latin = True
+        elif in_latin and unicodedata.category(ch) == 'Mn':
+            continue
         else:
             out.append(ch)
+            in_latin = False
     return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def _strip_cf_consult(text):
+    if _I18N_CF_RE.search(text) is not None:
+        return ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
+    return text
 
 
 def _i18n_plain_fact_question(straight):
@@ -490,14 +669,15 @@ def _i18n_plain_fact_question(straight):
         return False
     if _PLAN_WORDS.search(straight) or _REQUEST.search(straight):
         return False
-    if _I18N_KANA.search(straight):
-        lang, norm = 'ja', unicodedata.normalize('NFKC', straight)
-    elif _I18N_CYRILLIC.search(straight):
-        lang, norm = 'ru', unicodedata.normalize('NFKC', straight).casefold().replace('ё', 'е')
-    elif _I18N_HANGUL.search(straight):
-        lang, norm = 'ko', unicodedata.normalize('NFKC', straight)
+    cleaned = _strip_cf_consult(straight)
+    if _I18N_KANA.search(cleaned):
+        lang, norm = 'ja', unicodedata.normalize('NFKC', cleaned)
+    elif _I18N_CYRILLIC.search(cleaned):
+        lang, norm = 'ru', unicodedata.normalize('NFKC', cleaned).casefold().replace('ё', 'е')
+    elif _I18N_HANGUL.search(cleaned):
+        lang, norm = 'ko', unicodedata.normalize('NFKC', cleaned)
     else:
-        folded = _fold_latin_consult(unicodedata.normalize('NFKC', straight).casefold())
+        folded = _fold_latin_consult(cleaned.casefold())
         fr_hit = 'fr' in allowed_extra and _I18N_CONSULT_RULES['fr']['cue'].search(folded) is not None
         es_hit = 'es' in allowed_extra and _I18N_CONSULT_RULES['es']['cue'].search(folded) is not None
         if fr_hit and not es_hit:
@@ -509,37 +689,33 @@ def _i18n_plain_fact_question(straight):
     if lang not in allowed_extra:
         return False
     rule = _I18N_CONSULT_RULES[lang]
-    if rule['request'].search(norm):
-        return False
     question = rule['greeting'].sub('', norm).strip()
-    conj_split = rule.get('conj_split')
+    if not question or len(question) > _I18N_MAX_TURN_LEN:
+        return False
+    if rule['veto'].search(question):
+        return False
     clauses = []
-    for part in _I18N_CLAUSE_SPLIT.split(question):
-        subparts = conj_split.split(part) if conj_split is not None else (part,)
-        for sub in subparts:
-            sub = sub.strip()
-            if sub:
-                clauses.append(sub)
-    if not clauses:
+    for raw in _I18N_CLAUSE_SPLIT.split(question):
+        part = ' '.join(raw.lstrip('¿').rstrip('?？。！!').split())
+        if part:
+            clauses.append(part)
+    if not clauses or len(clauses) > _I18N_MAX_CLAUSES:
         return False
-    # Require an explicit interrogative marker (never a bare English question with a stray loanword).
-    if lang in ('fr', 'es') and not any(rule['question'].search(part) for part in clauses):
-        return False
-    has_question = ('?' in straight or '？' in straight) or any(rule['question'].search(part) for part in clauses)
-    if not has_question:
-        return False
+    has_qmark = '?' in straight or '？' in straight or (lang == 'es' and '¿' in straight)
     for part in clauses:
-        if len(clauses) > 1 and not rule['question'].search(part):
+        if len(part) > _I18N_MAX_CLAUSE_LEN:
             return False
-        if not rule['topic'].search(part):
+        if not has_qmark and not rule['interrogative'].search(part):
+            return False
+        if not any(pat.fullmatch(part) for pat in rule['facts']):
             return False
     return True
 
 
 _NON_ZH_EN_CONSULT_RE = re.compile(
     r'[¿\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff\u0400-\u04ff\u0500-\u052f\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]|'
-    r"(?<![a-z])(?:est-ce|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|reserver|plutot\s+qu|notre\s+visite|musee|billet\w*|horaire\w*|aeroport|"
-    r"puedo|podemos|hay\s+que|reservar|reserva|cuanto|a\s+que\s+hora|aceptan|museo|entrada\w*|boleto\w*|abiert\w*|cerrad\w*|zoologico|autobus|dia\s+dos|jour\s+deux)(?![a-z])",
+    r"(?<![a-z])(?:est-ce|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|reserver|plutot\s+qu|notre\s+visite|musee|billet\w*|horaire\w*|aeroport|adresse|ligne\s+de\s+metro|sans\s+visa|"
+    r"puedo|podemos|hay\s+que|se\s+necesita|reservar|reserva|cuanto|a\s+que\s+hora|aceptan|museo|entrada\w*|boleto\w*|abiert\w*|cerrad\w*|zoologico|autobus|direccion|linea\s+de\s+metro|sin\s+visa|dia\s+dos|jour\s+deux)(?![a-z])",
     re.I,
 )
 
