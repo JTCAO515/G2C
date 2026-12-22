@@ -1475,20 +1475,19 @@ public struct LioHome<MenuContent: View>: View {
         return session?.revision.uuidString
     }
 
-    private var attachComposerChipHandler: (LioComposerContextChip) -> Void {
-        { chip in
+    private var attachComposerChipHandler: LioAttachContextChipAction {
+        LioAttachContextChipAction { chip in
             guard contextChipStore.attach(chip, currentAccountID: currentComposerAccountID) else { return }
             focusesAskedDraft = true
             tab = .chat
         }
     }
 
-    private var savePhraseHandler: ((LioSavePhraseRequest) -> Void)? {
-        guard let hostSavePhrase else { return nil }
-        return { request in
-            guard session?.available != false, toolsSessionIsCurrent() else { return }
-            hostSavePhrase(request)
-        }
+    private var savePhraseHandler: LioSavePhraseAction? {
+        LioSavePhraseAction.guarded(
+            isSessionValid: { session?.available != false && toolsSessionIsCurrent() },
+            handler: hostSavePhrase
+        )
     }
 
     private struct ComposerTripSyncKey: Equatable {

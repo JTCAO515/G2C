@@ -418,7 +418,99 @@ struct LioCatalogCardsTests {
         #expect(LioCatalogCardCopy.phraseTitle(.inquiry, .chinese) == "询问短句")
         #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.english).contains("not be added to Lio’s memory"))
         #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.chinese).contains("不会写入 Lio 的长期记忆"))
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.english) == "Not saved to My Cards. Please try again.")
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.chinese) == "未能存到「我的卡片」，请重试。")
         #expect(LioCatalogCard.renderableCards([card]).count == 1)
         #expect(LioCatalogCard.renderableCards([]).isEmpty)
+    }
+
+    /// W1-6-FIX / P1-1: `save_phrase_hint` never marks saved when the session is invalid, the host handler is
+    /// missing, or the host returns `false`; retry stays enabled until the host explicitly returns `true`.
+    @MainActor
+    @Test func savePhraseActionAndStateNeverFakeSuccessAndAllowRetry() throws {
+        let request = LioSavePhraseRequest(
+            zh: "请问洗手间在哪里？",
+            gloss: "Where is the restroom?",
+            phraseKind: .inquiry
+        )
+        let other = LioSavePhraseRequest(
+            zh: "谢谢。",
+            gloss: "Thank you.",
+            phraseKind: .customPhrase
+        )
+
+        // No host handler -> guarded action is nil (button stays hidden), and state still fails closed.
+        #expect(LioSavePhraseAction.guarded(isSessionValid: { true }, handler: nil) == nil)
+        var nilState = LioSavePhraseState()
+        let nilSaved = nilState.confirmSave(request, using: nil)
+        #expect(!nilSaved)
+        #expect(!nilState.isSaved(request))
+        #expect(nilState.didFail(request))
+
+        // Session invalid -> returns false without invoking host, never marks saved, allows retry after recovery.
+        @MainActor final class SaveSpy {
+            var sessionValid = false
+            var hostCalls = 0
+            var hostResult = false
+        }
+        let spy = SaveSpy()
+        let hostAction = LioSavePhraseAction { _ in
+            spy.hostCalls += 1
+            return spy.hostResult
+        }
+        let maybeGuarded = LioSavePhraseAction.guarded(
+            isSessionValid: { spy.sessionValid },
+            handler: hostAction
+        )
+        let guarded = try #require(maybeGuarded)
+
+        var state = LioSavePhraseState()
+        let savedWhileInvalid = state.confirmSave(request, using: guarded)
+        #expect(!savedWhileInvalid)
+        #expect(spy.hostCalls == 0)
+        #expect(!state.isSaved(request))
+        #expect(state.didFail(request))
+
+        // Session recovers, but host persistence returns false -> still unsaved and retry remains enabled.
+        spy.sessionValid = true
+        let savedWhenHostFails = state.confirmSave(request, using: guarded)
+        #expect(!savedWhenHostFails)
+        #expect(spy.hostCalls == 1)
+        #expect(!state.isSaved(request))
+        #expect(state.didFail(request))
+        #expect(!state.didFail(other))
+
+        // Retry succeeds -> marked saved, failure clears, and another request stays unaffected.
+        spy.hostResult = true
+        let savedOnRetry = state.confirmSave(request, using: guarded)
+        #expect(savedOnRetry)
+        #expect(spy.hostCalls == 2)
+        #expect(state.isSaved(request))
+        #expect(!state.didFail(request))
+        #expect(!state.isSaved(other))
+
+        // Re-confirming an already saved request is a no-op and does not invoke the host again.
+        let savedAgain = state.confirmSave(request, using: guarded)
+        #expect(savedAgain)
+        #expect(spy.hostCalls == 2)
+
+        // Equatable wrapper identity keeps the same action equal without closure comparison.
+        #expect(hostAction == hostAction)
+        #expect(hostAction != LioSavePhraseAction { _ in true })
+    }
+
+    /// W1-6-FIX / P1-1 & P2-5: content-derived card identities stay stable when cards are inserted or removed.
+    @Test func catalogCardIdentitiesStayStableAcrossInsertionsAndRemovals() {
+        let phrase = LioCatalogCard.savePhraseHint(zh: "请结账。", gloss: "Check, please.", phraseKind: .customPhrase)
+        let steps = LioCatalogCard.steps(["进站", "安检"], destinationZH: "地铁")
+        let duplicatePhrase = LioCatalogCard.savePhraseHint(zh: "请结账。", gloss: "Check, please.", phraseKind: .customPhrase)
+
+        let original = LioCatalogCard.identify([phrase, duplicatePhrase])
+        let shifted = LioCatalogCard.identify([steps, phrase, duplicatePhrase])
+
+        #expect(original.count == 2)
+        #expect(original[0].id != original[1].id)
+        #expect(shifted[1].id == original[0].id)
+        #expect(shifted[2].id == original[1].id)
     }
 }

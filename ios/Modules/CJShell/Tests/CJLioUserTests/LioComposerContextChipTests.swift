@@ -95,6 +95,34 @@ struct LioComposerContextChipTests {
         #expect(store.visibleChip(forAccountID: nil) == nil)
     }
 
+    @Test func syncAccountAndAttachTrimWhitespaceConsistentlyWithInit() throws {
+        let store = LioComposerContextChipStore()
+        let chipA = try #require(LioComposerContextChip(
+            kind: .place,
+            id: "pl_bj_sample_trim",
+            labelZH: "示例地点",
+            labelEN: "Sample Place",
+            ownerAccountID: "  acct-a \n"
+        ))
+        #expect(chipA.ownerAccountID == "acct-a")
+
+        // Leading/trailing whitespace matches the normalized account ID.
+        #expect(store.attach(chipA, currentAccountID: "  acct-a\t"))
+        store.syncAccount(to: "\nacct-a  ")
+        #expect(store.visibleChip(forAccountID: "acct-a") == chipA)
+
+        // Whitespace-only account ID clears state just like signed-out `nil`.
+        store.syncAccount(to: "   \t\n")
+        #expect(store.visibleChip(forAccountID: "acct-a") == nil)
+        #expect(store.boundAccountID == nil)
+
+        // Embedded newline/control fails closed and clears state.
+        #expect(store.attach(chipA, currentAccountID: "acct-a"))
+        store.syncAccount(to: "acct-a\nspoof")
+        #expect(store.visibleChip(forAccountID: "acct-a") == nil)
+        #expect(store.boundAccountID == nil)
+    }
+
     @Test func mismatchedOwnerNeverAttachesRendersOrComposesIntoSend() throws {
         let store = LioComposerContextChipStore()
         let chipA = try #require(LioComposerContextChip(

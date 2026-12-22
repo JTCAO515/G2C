@@ -4,7 +4,7 @@ import Foundation
 /// it in code and checks it before it leaves, so the app only draws it. Reading is still a trust boundary: a card the
 /// app cannot read whole (an unknown kind, a required field missing or the wrong type, a link that is not https) is
 /// left out on its own, and the answer's text and other cards stay (catalogue §1.4).
-enum LioCatalogCard: Equatable, Sendable {
+enum LioCatalogCard: Hashable, Sendable {
     /// Ask someone nearby: the Chinese request large for them, the traveler's own gloss and words small for the traveler.
     case ask(zh: String, gloss: String, original: String?)
     /// Show the driver.
@@ -280,6 +280,27 @@ enum LioCatalogCard: Equatable, Sendable {
         }
     }
 
+    /// Stable content-derived identity for rendering a card list without offset-based `@State` drift.
+    struct Identified: Identifiable, Equatable, Sendable {
+        struct ID: Hashable, Sendable {
+            let card: LioCatalogCard
+            let occurrence: Int
+        }
+
+        let id: ID
+        let card: LioCatalogCard
+    }
+
+    /// Assigns each card a content-derived identity (disambiguating identical duplicates by occurrence count).
+    static func identify(_ cards: [LioCatalogCard]) -> [Identified] {
+        var counts: [LioCatalogCard: Int] = [:]
+        return cards.map { card in
+            let occurrence = counts[card, default: 0]
+            counts[card] = occurrence + 1
+            return Identified(id: Identified.ID(card: card, occurrence: occurrence), card: card)
+        }
+    }
+
     /// Filters a list down to cards that produce visible UI so empty containers are never mounted (REV-3463 P2-4).
     static func renderableCards(_ cards: [LioCatalogCard]) -> [LioCatalogCard] {
         cards.filter(\.isRenderable)
@@ -368,10 +389,82 @@ enum LioLocalHelpDial {
 }
 
 /// Request passed to the host when the traveler explicitly confirms saving a `save_phrase_hint` card to `My Cards`.
-struct LioSavePhraseRequest: Equatable, Sendable {
+struct LioSavePhraseRequest: Hashable, Sendable {
     let zh: String
     let gloss: String
     let phraseKind: LioCatalogCard.PhraseKind
+}
+
+/// Equatable action wrapper invoked only after the traveler explicitly confirms saving a `save_phrase_hint` card
+/// to per-account on-device `My Cards` (never long-term memory).
+/// Returns `true` only when the write actually succeeded for the active account.
+/// Wrapping the closure avoids SwiftUI `@Entry` closure comparison warnings.
+struct LioSavePhraseAction: Equatable {
+    private let id: UUID
+    private let handler: @MainActor (LioSavePhraseRequest) -> Bool
+
+    init(id: UUID = UUID(), _ handler: @escaping @MainActor (LioSavePhraseRequest) -> Bool) {
+        self.id = id
+        self.handler = handler
+    }
+
+    @MainActor
+    func callAsFunction(_ request: LioSavePhraseRequest) -> Bool {
+        handler(request)
+    }
+
+    /// Returns `nil` when no host handler is installed so the Save button stays hidden.
+    /// When installed, gates every invocation on `isSessionValid()` and returns `false` without calling the host if stale.
+    static func guarded(
+        isSessionValid: @escaping @MainActor () -> Bool,
+        handler: LioSavePhraseAction?
+    ) -> LioSavePhraseAction? {
+        guard let handler else { return nil }
+        return LioSavePhraseAction { request in
+            guard isSessionValid() else { return false }
+            return handler(request)
+        }
+    }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id == rhs.id
+    }
+}
+
+/// Pure, macOS-testable per-phrase save state for `save_phrase_hint` cards.
+/// Never marks a phrase as saved unless the host action explicitly returns `true`;
+/// keeps retry enabled after a rejected or failed save and binds state to the exact phrase request.
+struct LioSavePhraseState: Equatable, Sendable {
+    private(set) var savedRequests: Set<LioSavePhraseRequest> = []
+    private(set) var failedRequests: Set<LioSavePhraseRequest> = []
+
+    init() {}
+
+    func isSaved(_ request: LioSavePhraseRequest) -> Bool {
+        savedRequests.contains(request)
+    }
+
+    func didFail(_ request: LioSavePhraseRequest) -> Bool {
+        !isSaved(request) && failedRequests.contains(request)
+    }
+
+    /// Invokes `action` only if `request` has not already been saved.
+    /// Marks saved strictly when `action` returns `true`; otherwise keeps retry enabled and records failure.
+    @MainActor
+    @discardableResult
+    mutating func confirmSave(
+        _ request: LioSavePhraseRequest,
+        using action: LioSavePhraseAction?
+    ) -> Bool {
+        guard !isSaved(request) else { return true }
+        guard let action, action(request) else {
+            failedRequests.insert(request)
+            return false
+        }
+        failedRequests.remove(request)
+        savedRequests.insert(request)
+        return true
+    }
 }
 
 /// Pure, macOS-testable presentation model for a `pick_choice` card.
@@ -496,6 +589,12 @@ enum LioCatalogCardCopy {
     static func showAction(_ language: LioLanguage) -> String { language.text("Show", "出示") }
     static func saveToMyCards(_ language: LioLanguage) -> String { language.text("Save to My Cards", "存到我的卡片") }
     static func savedToMyCards(_ language: LioLanguage) -> String { language.text("Saved to My Cards", "已存到我的卡片") }
+    static func savePhraseFailedNotice(_ language: LioLanguage) -> String {
+        language.text(
+            "Not saved to My Cards. Please try again.",
+            "未能存到「我的卡片」，请重试。"
+        )
+    }
     static func savePhraseConfirmTitle(_ language: LioLanguage) -> String { language.text("Save to My Cards?", "存到「我的卡片」？") }
     static func savePhraseConfirmMessage(_ language: LioLanguage) -> String {
         language.text(
@@ -579,9 +678,10 @@ enum LioCatalogCardCopy {
 import SwiftUI
 
 extension EnvironmentValues {
-    /// Host callback invoked only after the traveler explicitly confirms saving a `save_phrase_hint` card
+    /// Host action invoked only after the traveler explicitly confirms saving a `save_phrase_hint` card
     /// to per-account on-device `My Cards` (never long-term memory).
-    @Entry var lioSavePhraseToMyCards: ((LioSavePhraseRequest) -> Void)? = nil
+    /// Must return `true` only when the write actually succeeded for the active account.
+    @Entry var lioSavePhraseToMyCards: LioSavePhraseAction? = nil
 }
 
 /// The catalogue cards under an answer (#2836): one native view per kind, in the order they came. Identifiers are
@@ -590,15 +690,15 @@ struct LioCatalogCards: View {
     let cards: [LioCatalogCard]
     let language: LioLanguage
     var placeCatalog: LioPlaceCatalog = .current
-    var onSavePhrase: ((LioSavePhraseRequest) -> Void)? = nil
+    var onSavePhrase: LioSavePhraseAction? = nil
 
     var body: some View {
-        let visible = LioCatalogCard.renderableCards(cards)
+        let visible = LioCatalogCard.identify(LioCatalogCard.renderableCards(cards))
         if !visible.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                ForEach(Array(visible.enumerated()), id: \.offset) { _, card in
+                ForEach(visible) { item in
                     LioCatalogCardView(
-                        card: card,
+                        card: item.card,
                         language: language,
                         placeCatalog: placeCatalog,
                         onSavePhrase: onSavePhrase
@@ -617,7 +717,7 @@ struct LioCatalogCardView: View {
     @State private var showsFull = false
     @State private var showsAllergy = false
     @State private var confirmsSavePhrase = false
-    @State private var savedPhrase = false
+    @State private var savePhraseState = LioSavePhraseState()
 
     var body: some View {
         content
@@ -644,9 +744,8 @@ struct LioCatalogCardView: View {
             ) {
                 if case let .savePhraseHint(zh, gloss, phraseKind) = card, let onSavePhrase {
                     Button(LioCatalogCardCopy.savePhraseConfirmAction(language)) {
-                        guard !savedPhrase else { return }
-                        onSavePhrase(LioSavePhraseRequest(zh: zh, gloss: gloss, phraseKind: phraseKind))
-                        savedPhrase = true
+                        let request = LioSavePhraseRequest(zh: zh, gloss: gloss, phraseKind: phraseKind)
+                        savePhraseState.confirmSave(request, using: onSavePhrase)
                     }
                     .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.confirm-save")
                 }
@@ -677,7 +776,7 @@ struct LioCatalogCardView: View {
     /// Whether a local help card offers its numbers as call buttons; tests draw both ways.
     var dials = LioLocalHelpDial.enabledInBuild
     var placeCatalog: LioPlaceCatalog = .current
-    var onSavePhrase: ((LioSavePhraseRequest) -> Void)? = nil
+    var onSavePhrase: LioSavePhraseAction? = nil
 
     @ViewBuilder private var content: some View {
         switch card {
@@ -875,6 +974,9 @@ struct LioCatalogCardView: View {
                 }
             }
         case let .savePhraseHint(zh, gloss, phraseKind):
+            let request = LioSavePhraseRequest(zh: zh, gloss: gloss, phraseKind: phraseKind)
+            let isSaved = savePhraseState.isSaved(request)
+            let didFail = savePhraseState.didFail(request)
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.phraseTitle(phraseKind, language),
                        symbol: phraseKind == .inquiry ? "questionmark.bubble" : "text.bubble")
@@ -902,19 +1004,26 @@ struct LioCatalogCardView: View {
                     if onSavePhrase != nil {
                         Button { confirmsSavePhrase = true } label: {
                             Label(
-                                savedPhrase
+                                isSaved
                                     ? LioCatalogCardCopy.savedToMyCards(language)
                                     : LioCatalogCardCopy.saveToMyCards(language),
-                                systemImage: savedPhrase ? "checkmark" : "square.and.arrow.down"
+                                systemImage: isSaved ? "checkmark" : "square.and.arrow.down"
                             )
                             .font(.subheadline.weight(.semibold))
                             .frame(minHeight: 44)
                         }
                         .buttonStyle(.bordered)
-                        .tint(savedPhrase ? LioTheme.jade : LioTheme.ink)
-                        .disabled(savedPhrase)
+                        .tint(isSaved ? LioTheme.jade : LioTheme.ink)
+                        .disabled(isSaved)
                         .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.save")
                     }
+                }
+                if didFail && onSavePhrase != nil {
+                    Text(LioCatalogCardCopy.savePhraseFailedNotice(language))
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(LioTheme.vermilion)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.save-failed")
                 }
             }
         case let .steps(steps, destination):

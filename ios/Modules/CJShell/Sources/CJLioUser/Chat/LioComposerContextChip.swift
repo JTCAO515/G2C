@@ -129,6 +129,10 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         return "\(prefix)\n\(trimmed)"
     }
 
+    static func normalizedAccountID(_ raw: String?) -> String? {
+        raw.flatMap { cleanIdentifier($0, maxLength: maxOwnerIDLength) }
+    }
+
     private static func cleanIdentifier(_ raw: String, maxLength: Int) -> String? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty,
@@ -185,7 +189,8 @@ final class LioComposerContextChipStore {
     @discardableResult
     func attach(_ next: LioComposerContextChip, currentAccountID: String?) -> Bool {
         syncAccount(to: currentAccountID)
-        guard let currentAccountID, !currentAccountID.isEmpty, next.isOwned(by: currentAccountID) else {
+        guard let normalized = LioComposerContextChip.normalizedAccountID(currentAccountID),
+              next.isOwned(by: normalized) else {
             return false
         }
         chip = next
@@ -219,9 +224,10 @@ final class LioComposerContextChipStore {
         chip = nil
     }
 
-    /// Clears immediately on account switch or sign-out (`nextAccountID == nil` or empty).
+    /// Clears immediately on account switch or sign-out (`nextAccountID == nil`, blank, or invalid).
+    /// Applies the same identifier trim and character validation as `LioComposerContextChip.init?`.
     func syncAccount(to nextAccountID: String?) {
-        let normalized = nextAccountID?.isEmpty == false ? nextAccountID : nil
+        let normalized = LioComposerContextChip.normalizedAccountID(nextAccountID)
         if normalized == nil {
             chip = nil
             boundAccountID = nil
@@ -261,10 +267,31 @@ final class LioComposerContextChipStore {
 #if os(iOS)
 import SwiftUI
 
+/// Equatable action wrapper for attaching a minimal, removable `LioComposerContextChip` above the composer.
+/// Wrapping the closure avoids SwiftUI `@Entry` closure comparison warnings.
+struct LioAttachContextChipAction: Equatable {
+    private let id: UUID
+    private let handler: @MainActor (LioComposerContextChip) -> Void
+
+    init(id: UUID = UUID(), _ handler: @escaping @MainActor (LioComposerContextChip) -> Void) {
+        self.id = id
+        self.handler = handler
+    }
+
+    @MainActor
+    func callAsFunction(_ chip: LioComposerContextChip) {
+        handler(chip)
+    }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id == rhs.id
+    }
+}
+
 extension EnvironmentValues {
     /// Cross-page entry for attaching a minimal, removable `LioComposerContextChip` above the composer.
     /// The host validates `ownerAccountID` against the active account before displaying or sending.
-    @Entry var lioAttachComposerChip: ((LioComposerContextChip) -> Void)? = nil
+    @Entry var lioAttachComposerChip: LioAttachContextChipAction? = nil
 }
 
 /// Removable single-turn reference chip rendered directly above the composer capsule.
