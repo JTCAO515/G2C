@@ -308,4 +308,29 @@ struct LioMenuSubtotalTests {
         #expect(subtotal.unknownPriceCount == 2)
         #expect(subtotal.hasUnpricedItems)
     }
+
+    @Test func priceParserRejectsAdditionalEdgeCasesAndOverlongInput() {
+        #expect(LioMenuSubtotal.parseCNYPrice("¥0.00") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("-¥12") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("HK$10") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("€10") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("¥38~58") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("¥38/两") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice("¥12.345") == nil)
+        #expect(LioMenuSubtotal.parseCNYPrice(String(repeating: "9", count: LioMenuSubtotal.maxPriceTextLength + 1)) == nil)
+    }
+
+    @Test func decimalSubtotalAvoidsBinaryFloatingPointErrorForPointOnePlusPointTwo() {
+        let d1 = dish(id: "d1", nameZH: "小菜一", priceText: "¥0.10")
+        let d2 = dish(id: "d2", nameZH: "小菜二", priceText: "¥0.20")
+        let reading = LioMenuReading(dishes: [d1, d2])
+        var order = LioMenuOrder()
+        order.add(d1)
+        order.add(d2)
+        let subtotal = order.subtotal(in: reading)
+        #expect(subtotal.knownTotal == Decimal(string: "0.30"))
+        #expect(subtotal.unknownPriceCount == 0)
+        #expect(subtotal.formattedSummary(.english) == "¥0.30")
+        #expect(subtotal.formattedSummary(.chinese) == "¥0.30")
+    }
 }

@@ -286,4 +286,84 @@ struct LioScanSessionTests {
         #expect(subtotal?.unknownPriceCount == 1)
         #expect(subtotal?.hasUnpricedItems == true)
     }
+
+    @Test func mediaAdoptionRejectsStaleRequestAfterReplaceOrNewSelection() {
+        let session = LioScanSession(initialMode: .askLio)
+        var adoption = LioScanMediaAdoptionState()
+        let firstAsset = sampleAsset(barcodes: ["111"])
+        let secondAsset = sampleAsset(barcodes: ["222"])
+
+        let afterReplace = adoption.begin()
+        adoption.cancel()
+        let committedAfterReplace = adoption.commit(
+            afterReplace, asset: firstAsset, to: session, isCurrent: true, allowsAIProcessing: true
+        )
+        #expect(!committedAfterReplace)
+        #expect(session.asset == nil)
+        #expect(adoption.adoptRequest == nil)
+
+        let first = adoption.begin()
+        let second = adoption.begin()
+        let committedFirst = adoption.commit(
+            first, asset: firstAsset, to: session, isCurrent: true, allowsAIProcessing: true
+        )
+        #expect(!committedFirst)
+        #expect(session.asset == nil)
+        #expect(adoption.adoptRequest == second)
+
+        adoption.complete(first)
+        #expect(adoption.adoptRequest == second)
+
+        let committedSecond = adoption.commit(
+            second, asset: secondAsset, to: session, isCurrent: true, allowsAIProcessing: true
+        )
+        #expect(committedSecond)
+        #expect(session.asset == secondAsset)
+        #expect(adoption.adoptRequest == nil)
+    }
+
+    @Test func mediaAdoptionRejectsLateAssetAfterRevokeOrDisappear() {
+        let session = LioScanSession(initialMode: .askLio)
+        session.setAsset(sampleAsset(barcodes: ["existing"]))
+        session.updateDraft(for: .askLio) { $0.askQuestion = "Old question" }
+
+        var adoption = LioScanMediaAdoptionState()
+        let revoked = adoption.begin()
+        adoption.retireAll(in: session)
+        #expect(session.asset == nil)
+        #expect(session.draft(for: .askLio) == LioScanModeDraft())
+        #expect(adoption.adoptRequest == nil)
+        // Even if consent were flipped back on before the stale decode returned, its token is gone.
+        let committedAfterRevoke = adoption.commit(
+            revoked, asset: sampleAsset(barcodes: ["late"]), to: session, isCurrent: true, allowsAIProcessing: true
+        )
+        #expect(!committedAfterRevoke)
+        #expect(session.asset == nil)
+
+        let pending = adoption.begin()
+        let committedWithoutConsent = adoption.commit(
+            pending, asset: sampleAsset(), to: session, isCurrent: true, allowsAIProcessing: false
+        )
+        let committedNotCurrent = adoption.commit(
+            pending, asset: sampleAsset(), to: session, isCurrent: false, allowsAIProcessing: true
+        )
+        #expect(!committedWithoutConsent)
+        #expect(!committedNotCurrent)
+        #expect(session.asset == nil)
+
+        adoption.cancel()
+        let committedAfterDisappear = adoption.commit(
+            pending, asset: sampleAsset(), to: session, isCurrent: true, allowsAIProcessing: true
+        )
+        #expect(!committedAfterDisappear)
+        #expect(session.asset == nil)
+    }
+
+    @Test func shopQuotedPriceTextClampsToMaximumLength() {
+        let session = LioScanSession(initialMode: .shop)
+        session.updateDraft(for: .shop) {
+            $0.shopQuotedPriceText = String(repeating: "9", count: LioMenuSubtotal.maxPriceTextLength + 20)
+        }
+        #expect(session.draft(for: .shop).shopQuotedPriceText.count == LioMenuSubtotal.maxPriceTextLength)
+    }
 }

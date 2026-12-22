@@ -226,11 +226,65 @@ struct LioScanAsset: Equatable, Sendable {
 struct LioScanModeDraft: Equatable, Sendable {
     var askQuestion: String = ""
     var menuOrder: LioMenuOrder = .init()
-    var shopQuotedPriceText: String = ""
+    var shopQuotedPriceText: String = "" {
+        didSet {
+            if shopQuotedPriceText.count > LioMenuSubtotal.maxPriceTextLength {
+                shopQuotedPriceText = String(shopQuotedPriceText.prefix(LioMenuSubtotal.maxPriceTextLength))
+            }
+        }
+    }
     var shopNote: String = ""
 
     var shopQuotedPriceCNY: Decimal? {
         LioMenuSubtotal.parseCNYPrice(shopQuotedPriceText)
+    }
+}
+
+/// Request token gate for asynchronous media adoption (`loadTransferable`, JPEG encode, barcode scan).
+/// Prevents stale completions from resurrecting or overwriting `session.asset` after Replace, a newer pick,
+/// `onDisappear`, or consent revocation.
+struct LioScanMediaAdoptionState: Equatable, Sendable {
+    private(set) var adoptRequest: UUID?
+
+    mutating func begin(id: UUID = UUID()) -> UUID {
+        adoptRequest = id
+        return id
+    }
+
+    mutating func cancel() {
+        adoptRequest = nil
+    }
+
+    func accepts(_ request: UUID, isCurrent: Bool, allowsAIProcessing: Bool) -> Bool {
+        adoptRequest == request && isCurrent && allowsAIProcessing
+    }
+
+    mutating func complete(_ request: UUID) {
+        if adoptRequest == request {
+            adoptRequest = nil
+        }
+    }
+
+    @MainActor
+    mutating func commit(
+        _ request: UUID,
+        asset: LioScanAsset,
+        to session: LioScanSession,
+        isCurrent: Bool,
+        allowsAIProcessing: Bool
+    ) -> Bool {
+        guard accepts(request, isCurrent: isCurrent, allowsAIProcessing: allowsAIProcessing) else {
+            return false
+        }
+        adoptRequest = nil
+        session.setAsset(asset)
+        return true
+    }
+
+    @MainActor
+    mutating func retireAll(in session: LioScanSession) {
+        adoptRequest = nil
+        session.reset()
     }
 }
 

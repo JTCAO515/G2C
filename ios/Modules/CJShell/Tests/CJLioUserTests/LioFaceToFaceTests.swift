@@ -83,4 +83,57 @@ struct LioFaceToFaceTests {
         #expect(conversation.language(of: .me) == .english)
         #expect(conversation.language(of: .other) == .chinese)
     }
+
+    @Test func translateSurfaceHidesFaceToFaceUnlessFlagAndRelayAreActive() {
+        #expect(!LioFaceToFaceFeature.enabled(infoValue: nil))
+        #expect(!LioFaceToFaceFeature.enabled(infoValue: "NO"))
+        #expect(!LioFaceToFaceFeature.enabled(infoValue: "$(G2C_FACE_TO_FACE_ENABLED)"))
+        #expect(LioFaceToFaceFeature.enabled(infoValue: "YES"))
+
+        // Switch off with a valid relay stays strictly on Translate.
+        #expect(!LioTranslationSurfaceGate.showsFaceToFace(flagEnabled: false, hasRelay: true, onPhoneOnly: false))
+        #expect(LioTranslationSurfaceGate.effectiveMode(.faceToFace, flagEnabled: false, hasRelay: true, onPhoneOnly: false) == .translate)
+
+        // Switch on with relay == nil stays strictly on Translate.
+        #expect(!LioTranslationSurfaceGate.showsFaceToFace(flagEnabled: true, hasRelay: false, onPhoneOnly: false))
+        #expect(LioTranslationSurfaceGate.effectiveMode(.faceToFace, flagEnabled: true, hasRelay: false, onPhoneOnly: false) == .translate)
+
+        // Offline / on-phone-only stays strictly on Translate even when flag and relay are present.
+        #expect(!LioTranslationSurfaceGate.showsFaceToFace(flagEnabled: true, hasRelay: true, onPhoneOnly: true))
+        #expect(LioTranslationSurfaceGate.effectiveMode(.faceToFace, flagEnabled: true, hasRelay: true, onPhoneOnly: true) == .translate)
+
+        // Switch on with a valid relay enables switching while keeping Translate reachable.
+        #expect(LioTranslationSurfaceGate.showsFaceToFace(flagEnabled: true, hasRelay: true, onPhoneOnly: false))
+        #expect(LioTranslationSurfaceGate.effectiveMode(.faceToFace, flagEnabled: true, hasRelay: true, onPhoneOnly: false) == .faceToFace)
+        #expect(LioTranslationSurfaceGate.effectiveMode(.translate, flagEnabled: true, hasRelay: true, onPhoneOnly: false) == .translate)
+    }
+
+    @Test func typedInputValidationAndSourceEchoChecksMatchContract() {
+        #expect(LioFaceToFaceValidation.echoesSource(expected: "Hello", actual: "Hello"))
+        #expect(!LioFaceToFaceValidation.echoesSource(expected: "Hello", actual: "Hello "))
+        #expect(!LioFaceToFaceValidation.echoesSource(expected: "Hello", actual: nil))
+        #expect(!LioFaceToFaceValidation.echoesSource(expected: "e\u{0301}", actual: "\u{00e9}"))
+
+        #expect(LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: true, busy: false, hasRelay: true, isCurrent: true
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "", enabled: true, busy: false, hasRelay: true, isCurrent: true
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: false, busy: false, hasRelay: true, isCurrent: true
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: true, busy: true, hasRelay: true, isCurrent: true
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: true, busy: false, hasRelay: false, isCurrent: true
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: true, busy: false, hasRelay: true, isCurrent: false
+        ))
+        #expect(!LioFaceToFaceValidation.canSendTypedInput(
+            trimmedText: "你好", enabled: true, busy: false, hasRelay: true, isCurrent: true, oppositeRecording: true
+        ))
+    }
 }

@@ -1,3 +1,4 @@
+import Foundation
 #if os(iOS)
 import AVFoundation
 import CJRunClient
@@ -24,10 +25,6 @@ struct LioTranslationActionStyle: ButtonStyle {
 
 struct LioTextTranslationView: View {
     private typealias Mode = LioTranslationPresentation.Mode
-    private enum SurfaceMode: String, CaseIterable, Identifiable {
-        case translate, faceToFace
-        var id: String { rawValue }
-    }
     let language: LioLanguage
     let history: LioTranslationHistory?
     let enabled: Bool
@@ -36,6 +33,8 @@ struct LioTextTranslationView: View {
     /// #2854: the offline view, where the server cannot be reached even when the phone is online, translates on the
     /// phone only and never asks the relay.
     var onPhoneOnly = false
+    /// Default-off build switch (`G2CFaceToFaceEnabled`), overridable for tests.
+    var faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
     @State private var source: LioTranslationLanguage = .english
     @State private var target: LioTranslationLanguage = .chinese
     @State private var input = ""
@@ -44,7 +43,7 @@ struct LioTextTranslationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.self) private var environment
     @State private var presentation = LioTranslationPresentation()
-    @State private var surfaceMode: SurfaceMode = .translate
+    @State private var surfaceMode: LioTranslationSurfaceMode = .translate
     @State private var voicePrompt: LioVoicePrompt?
     @State private var inputNotice: LioTranslationInputNotice?
     @Environment(\.openURL) private var openURL
@@ -107,12 +106,29 @@ struct LioTextTranslationView: View {
         }
     }
 
+    private var showsFaceToFace: Bool {
+        LioTranslationSurfaceGate.showsFaceToFace(
+            flagEnabled: faceToFaceEnabled,
+            hasRelay: relay != nil,
+            onPhoneOnly: onPhoneOnly
+        )
+    }
+
+    private var activeSurfaceMode: LioTranslationSurfaceMode {
+        LioTranslationSurfaceGate.effectiveMode(
+            surfaceMode,
+            flagEnabled: faceToFaceEnabled,
+            hasRelay: relay != nil,
+            onPhoneOnly: onPhoneOnly
+        )
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            if !onPhoneOnly {
+            if showsFaceToFace {
                 surfaceSwitcher
             }
-            if surfaceMode == .faceToFace, !onPhoneOnly {
+            if activeSurfaceMode == .faceToFace {
                 LioFaceToFaceView(language: language, history: history, enabled: enabled,
                                   isCurrent: isCurrent, relay: relay, embedded: true)
             } else {
@@ -121,13 +137,13 @@ struct LioTextTranslationView: View {
         }
         // R1 (#2678): the same canvas as the Tools tab the page opens from.
         .lioPageCanvas()
-        .navigationTitle(surfaceMode == .faceToFace && !onPhoneOnly ? LioFaceToFaceCopy.title(language) : translationTitle)
+        .navigationTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                toolbarTitle(surfaceMode == .faceToFace && !onPhoneOnly ? LioFaceToFaceCopy.title(language) : translationTitle)
+                toolbarTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
             }
-            if surfaceMode == .translate || onPhoneOnly {
+            if activeSurfaceMode == .translate {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editingText {
                         Button(language.text("Done", "完成")) { editingText = false }
@@ -149,8 +165,17 @@ struct LioTextTranslationView: View {
         }
         .onChange(of: surfaceMode) { _, next in
             if next == .faceToFace {
+                guard showsFaceToFace else {
+                    surfaceMode = .translate
+                    return
+                }
                 editingText = false
                 resetResult()
+            }
+        }
+        .onChange(of: showsFaceToFace) { _, available in
+            if !available {
+                surfaceMode = .translate
             }
         }
         .sheet(isPresented: historyPresented) { historySheet }
@@ -188,8 +213,8 @@ struct LioTextTranslationView: View {
 
     private var surfaceSwitcher: some View {
         Picker(language.text("Translation mode", "翻译模式"), selection: $surfaceMode) {
-            Text(language.text("Translate", "翻译")).tag(SurfaceMode.translate)
-            Text(LioFaceToFaceCopy.title(language)).tag(SurfaceMode.faceToFace)
+            Text(language.text("Translate", "翻译")).tag(LioTranslationSurfaceMode.translate)
+            Text(LioFaceToFaceCopy.title(language)).tag(LioTranslationSurfaceMode.faceToFace)
         }
         .pickerStyle(.segmented)
         .padding(.horizontal, 18)
@@ -960,3 +985,33 @@ private struct LioKeyboardScrollObserver: UIViewRepresentable {
     }
 }
 #endif
+
+extension LioFaceToFaceFeature {
+    static var enabledInBuild: Bool {
+        enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey))
+    }
+
+    static func enabled(infoValue: Any?) -> Bool {
+        (infoValue as? String) == "YES"
+    }
+}
+
+enum LioTranslationSurfaceMode: String, CaseIterable, Identifiable, Sendable {
+    case translate, faceToFace
+    var id: String { rawValue }
+}
+
+enum LioTranslationSurfaceGate {
+    static func showsFaceToFace(flagEnabled: Bool, hasRelay: Bool, onPhoneOnly: Bool) -> Bool {
+        flagEnabled && hasRelay && !onPhoneOnly
+    }
+
+    static func effectiveMode(
+        _ requested: LioTranslationSurfaceMode,
+        flagEnabled: Bool,
+        hasRelay: Bool,
+        onPhoneOnly: Bool
+    ) -> LioTranslationSurfaceMode {
+        showsFaceToFace(flagEnabled: flagEnabled, hasRelay: hasRelay, onPhoneOnly: onPhoneOnly) ? requested : .translate
+    }
+}

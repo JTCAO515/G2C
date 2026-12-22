@@ -124,10 +124,10 @@ struct LioTranslationImageInput: View {
     }
 
     private func syncNotice() {
-        if let cameraPermission, let permissionNotice = cameraPermission.inputNotice(language) {
-            notice = permissionNotice
-        } else if let failure {
+        if let failure {
             notice = LioTranslationInputNotice(text: message(failure), opensSettings: failure == .cameraDenied)
+        } else if let cameraPermission, let permissionNotice = cameraPermission.inputNotice(language) {
+            notice = permissionNotice
         } else {
             notice = nil
         }

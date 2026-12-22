@@ -1,3 +1,4 @@
+import Foundation
 #if os(iOS)
 import AVFoundation
 import SwiftUI
@@ -83,7 +84,10 @@ struct LioFaceToFaceView: View {
             await translate(attempt, using: relay)
         }
         .onChange(of: language) { _, newLanguage in
+            speaker.stopSpeaking(at: .immediate)
             attempt = nil
+            typingSide = nil
+            typedDraft = ""
             conversation = LioFaceToFaceConversation(appLanguage: newLanguage)
         }
         .onDisappear {
@@ -176,7 +180,14 @@ struct LioFaceToFaceView: View {
                 .accessibilityIdentifier("lio.face.\(target.side == .me ? "me" : "other").type-input")
                 Button(spokenLanguage.text("Translate", "翻译")) {
                     let trimmed = typedDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !trimmed.isEmpty, isCurrent() else { return }
+                    guard LioFaceToFaceValidation.canSendTypedInput(
+                        trimmedText: trimmed,
+                        enabled: enabled,
+                        busy: busy,
+                        hasRelay: relay != nil,
+                        isCurrent: isCurrent(),
+                        oppositeRecording: prompts[target.side.opposite] != nil
+                    ) else { return }
                     typingSide = nil
                     typedDraft = ""
                     problem = nil
@@ -185,7 +196,14 @@ struct LioFaceToFaceView: View {
                     attempt = Attempt(speaker: target.side, input: .text(trimmed))
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
-                .disabled(typedDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || busy || relay == nil || !enabled)
+                .disabled(!LioFaceToFaceValidation.canSendTypedInput(
+                    trimmedText: typedDraft.trimmingCharacters(in: .whitespacesAndNewlines),
+                    enabled: enabled,
+                    busy: busy,
+                    hasRelay: relay != nil,
+                    isCurrent: true,
+                    oppositeRecording: prompts[target.side.opposite] != nil
+                ))
                 .accessibilityIdentifier("lio.face.\(target.side == .me ? "me" : "other").type-send")
                 Spacer()
             }
@@ -319,7 +337,7 @@ struct LioFaceToFaceView: View {
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
             }
             .buttonStyle(.plain)
-            .disabled(!enabled || busy || relay == nil)
+            .disabled(!enabled || busy || prompts[side.opposite] != nil || relay == nil)
             .accessibilityLabel(spokenLanguage.text("Type instead", "改为打字"))
             .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").type")
         }
@@ -414,6 +432,11 @@ struct LioFaceToFaceView: View {
             // The app went to the background or the session ended while the answer was on its way: drop it, and
             // free both buttons instead of leaving "translating" on screen.
             guard isCurrent() else { finish(attempt.id, problem: nil); return }
+            if case .text(let source) = payload {
+                guard LioFaceToFaceValidation.echoesSource(expected: source, actual: reply.items.first?.sourceText) else {
+                    throw LioTranslationFailure.service
+                }
+            }
             guard let line = reply.items.first else {
                 try relayOriginals.accept(original, storage: history)
                 finish(attempt.id, problem: isSpeech ? .noRecognizedText(.speech) : .service)
@@ -446,9 +469,14 @@ struct LioFaceToFaceView: View {
 
     private func finish(_ id: UUID, problem failure: LioTranslationFailure?) {
         guard attempt?.id == id else { return }
-        // A recording that held no speech is the speaker's to fix; any other problem is shown to the listener.
-        let ownRecording: Bool = { if case .noRecognizedText = failure { return true }; if case .invalidRecording = failure { return true }; return false }()
-        if let who = attempt?.speaker { problemSide = ownRecording ? who : who.opposite }
+        // A recording that held no speech or an invalid/overlong input belongs to the speaker to fix; other errors go to the listener.
+        let ownInput: Bool = {
+            switch failure {
+            case .noRecognizedText, .invalidRecording, .tooLong: true
+            default: false
+            }
+        }()
+        if let who = attempt?.speaker { problemSide = ownInput ? who : who.opposite }
         attempt = nil
         problem = failure
         // An old hint on that side (a press that was too short, say) would sit in front of the new problem.
@@ -456,3 +484,21 @@ struct LioFaceToFaceView: View {
     }
 }
 #endif
+
+enum LioFaceToFaceValidation {
+    static func echoesSource(expected: String, actual: String?) -> Bool {
+        guard let actual else { return false }
+        return actual.utf8.elementsEqual(expected.utf8)
+    }
+
+    static func canSendTypedInput(
+        trimmedText: String,
+        enabled: Bool,
+        busy: Bool,
+        hasRelay: Bool,
+        isCurrent: Bool,
+        oppositeRecording: Bool = false
+    ) -> Bool {
+        !trimmedText.isEmpty && enabled && !busy && hasRelay && isCurrent && !oppositeRecording
+    }
+}

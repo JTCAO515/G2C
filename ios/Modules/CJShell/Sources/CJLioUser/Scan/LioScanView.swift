@@ -17,6 +17,7 @@ struct LioScanView: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var cameraPresented = false
     @State private var cameraRequest: UUID?
+    @State private var adoptionState = LioScanMediaAdoptionState()
     @State private var mediaError: LioScanFailure?
     @State private var showsOrderCard = false
 
@@ -60,22 +61,33 @@ struct LioScanView: View {
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Scan", "扫描"))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { refreshPermissionState() }
+        .onAppear {
+            refreshPermissionState()
+            if !consent.allowsAIProcessing {
+                revokeAndClear()
+            }
+        }
         .onChange(of: consent.allowsAIProcessing) { _, allowed in
-            if !allowed { session.reset() }
+            if !allowed { revokeAndClear() }
+        }
+        .onDisappear {
+            cameraRequest = nil
+            adoptionState.cancel()
         }
         .photosPicker(isPresented: $photoPickerPresented, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
             pickerItem = nil
-            Task { await loadLibraryItem(item) }
+            guard isCurrent(), consent.allowsAIProcessing else { return }
+            let request = adoptionState.begin()
+            Task { await loadLibraryItem(item, request: request) }
         }
         .sheet(isPresented: $cameraPresented) {
-            LioScanCameraPicker(isCurrent: { cameraPresented && isCurrent() }) { data in
+            LioScanCameraPicker(isCurrent: { cameraPresented && isCurrent() && consent.allowsAIProcessing }) { data in
                 cameraPresented = false
-                if let data {
-                    Task { await adoptImageData(data, source: .camera) }
-                }
+                guard let data, isCurrent(), consent.allowsAIProcessing else { return }
+                let request = adoptionState.begin()
+                Task { await adoptImageData(data, source: .camera, request: request) }
             }
             .ignoresSafeArea()
         }
@@ -163,7 +175,7 @@ struct LioScanView: View {
     @ViewBuilder
     private func libraryButton(primary: Bool) -> some View {
         let button = Button {
-            guard isCurrent() else { return }
+            guard isCurrent(), consent.allowsAIProcessing else { return }
             mediaError = nil
             photoPickerPresented = true
         } label: {
@@ -222,6 +234,8 @@ struct LioScanView: View {
                 Spacer(minLength: 0)
 
                 Button(language.text("Replace", "重选")) {
+                    adoptionState.cancel()
+                    mediaError = nil
                     session.setAsset(nil)
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
@@ -476,8 +490,18 @@ struct LioScanView: View {
         session.updatePermissionState(state)
     }
 
+    private func revokeAndClear() {
+        cameraPresented = false
+        photoPickerPresented = false
+        showsOrderCard = false
+        pickerItem = nil
+        cameraRequest = nil
+        adoptionState.retireAll(in: session)
+        mediaError = nil
+    }
+
     private func requestCamera() {
-        guard cameraRequest == nil, isCurrent() else { return }
+        guard cameraRequest == nil, isCurrent(), consent.allowsAIProcessing else { return }
         refreshPermissionState()
         switch session.permissionState {
         case .authorized:
@@ -489,12 +513,14 @@ struct LioScanView: View {
             mediaError = nil
             Task {
                 defer { if cameraRequest == request { cameraRequest = nil } }
-                let gate = LioMediaPermissionGate(isCurrent: { cameraRequest == request && isCurrent() })
+                let gate = LioMediaPermissionGate(isCurrent: {
+                    cameraRequest == request && isCurrent() && consent.allowsAIProcessing
+                })
                 do {
                     let granted = try await gate.request {
                         await AVCaptureDevice.requestAccess(for: .video)
                     }
-                    guard cameraRequest == request, isCurrent() else { return }
+                    guard cameraRequest == request, isCurrent(), consent.allowsAIProcessing else { return }
                     let updated = Self.mapAuthorization(AVCaptureDevice.authorizationStatus(for: .video))
                     let resolved = LioScanPermissionState.afterRequest(granted: granted, updatedAuthorization: updated)
                     session.updatePermissionState(resolved)
@@ -504,6 +530,7 @@ struct LioScanView: View {
                 } catch is CancellationError {
                     return
                 } catch {
+                    guard cameraRequest == request, isCurrent() else { return }
                     session.updatePermissionState(.hardwareUnavailable)
                 }
             }
@@ -512,28 +539,50 @@ struct LioScanView: View {
         }
     }
 
-    private func loadLibraryItem(_ item: PhotosPickerItem) async {
+    private func loadLibraryItem(_ item: PhotosPickerItem, request: UUID) async {
         do {
             guard let data = try await item.loadTransferable(type: Data.self) else {
+                defer { adoptionState.complete(request) }
+                guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                    return
+                }
                 mediaError = .unreadableImage
                 return
             }
-            await adoptImageData(data, source: .photoLibrary)
+            await adoptImageData(data, source: .photoLibrary, request: request)
         } catch {
+            defer { adoptionState.complete(request) }
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
             mediaError = .unreadableImage
         }
     }
 
-    private func adoptImageData(_ rawData: Data, source: LioScanAsset.Source) async {
+    private func adoptImageData(_ rawData: Data, source: LioScanAsset.Source, request: UUID) async {
+        defer { adoptionState.complete(request) }
         do {
             let jpeg = try await LioTranslationImageEncoder.jpeg(from: rawData)
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
             let size = UIImage(data: jpeg)?.size ?? .zero
             let barcodes = await dependencies.detectBarcodes(jpeg)
-            guard isCurrent() else { return }
+            let asset = LioScanAsset(source: source, jpegData: jpeg, pixelSize: size, detectedBarcodes: barcodes)
+            guard adoptionState.commit(
+                request,
+                asset: asset,
+                to: session,
+                isCurrent: isCurrent(),
+                allowsAIProcessing: consent.allowsAIProcessing
+            ) else {
+                return
+            }
             mediaError = nil
-            session.setAsset(LioScanAsset(source: source, jpegData: jpeg, pixelSize: size, detectedBarcodes: barcodes))
         } catch {
-            guard isCurrent() else { return }
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
             mediaError = .unreadableImage
         }
     }

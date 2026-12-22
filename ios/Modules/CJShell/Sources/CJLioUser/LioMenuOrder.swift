@@ -320,7 +320,12 @@ struct LioMenuOrder: Equatable, Sendable {
                 continue
             }
             let lineTotal = unitPrice * Decimal(quantity)
-            knownTotal = (knownTotal ?? .zero) + lineTotal
+            let nextTotal = (knownTotal ?? .zero) + lineTotal
+            guard !lineTotal.isNaN, !nextTotal.isNaN else {
+                unknownPriceCount += quantity
+                continue
+            }
+            knownTotal = nextTotal
         }
         return LioMenuSubtotal(knownTotal: knownTotal, unknownPriceCount: unknownPriceCount)
     }
@@ -329,6 +334,9 @@ struct LioMenuOrder: Equatable, Sendable {
 /// Confirmable subtotal for selected menu dishes. Items with missing, ambiguous, range, or by-weight prices
 /// are never counted as 0 CNY; they are tracked separately via `unknownPriceCount`.
 struct LioMenuSubtotal: Equatable, Sendable {
+    /// Bounds manual quote and menu price strings to prevent pathological `Decimal` parsing/overflow.
+    static let maxPriceTextLength = 32
+
     /// Sum of ordered portions with a verified single CNY price, or `nil` if no ordered item has a known price.
     let knownTotal: Decimal?
     /// Number of ordered portions whose unit price could not be confirmed.
@@ -376,11 +384,14 @@ struct LioMenuSubtotal: Equatable, Sendable {
     /// Parses only unambiguous single-amount positive CNY prices (e.g. `¥38`, `￥12.50`, `CNY 28`, `38元`).
     /// Uncertain (`¥4?`), range (`¥38-58`), by-weight (`¥38/斤`), non-CNY (`$10`), zero, and negative values return `nil`.
     static func parseCNYPrice(_ raw: String?) -> Decimal? {
-        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !trimmed.isEmpty,
+              trimmed.count <= Self.maxPriceTextLength else {
             return nil
         }
         guard let match = trimmed.wholeMatch(of: #/(?i)(?:[¥￥]|(?:RMB|CNY)\s*)?(\d+(?:\.\d{1,2})?)\s*元?/#),
               let value = Decimal(string: String(match.1), locale: Locale(identifier: "en_US_POSIX")),
+              !value.isNaN,
               value > 0 else {
             return nil
         }
