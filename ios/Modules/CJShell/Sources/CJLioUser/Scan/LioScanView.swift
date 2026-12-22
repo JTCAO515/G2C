@@ -1,0 +1,640 @@
+#if os(iOS)
+import AVFoundation
+import PhotosUI
+import SwiftUI
+import UIKit
+
+/// Unified Scan view supporting `.askLio`, `.menu`, and `.shop` modes over one shared photo and crop.
+struct LioScanView: View {
+    let language: LioLanguage
+    let dependencies: LioScanDependencies
+    @Bindable var session: LioScanSession
+    var isCurrent: @MainActor () -> Bool = { true }
+
+    @Environment(\.lioConsent) private var consent
+    @Environment(\.openURL) private var openURL
+    @State private var photoPickerPresented = false
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var cameraPresented = false
+    @State private var cameraRequest: UUID?
+    @State private var adoptionState = LioScanMediaAdoptionState()
+    @State private var mediaError: LioScanFailure?
+    @State private var showsOrderCard = false
+
+    init(
+        language: LioLanguage,
+        session: LioScanSession,
+        dependencies: LioScanDependencies,
+        isCurrent: @escaping @MainActor () -> Bool = { true }
+    ) {
+        self.language = language
+        self.session = session
+        self.dependencies = dependencies
+        self.isCurrent = isCurrent
+    }
+
+    private var modeBinding: Binding<LioScanMode> {
+        Binding(
+            get: { session.mode },
+            set: { session.switchMode(to: $0) }
+        )
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                modePicker
+                if let asset = session.asset {
+                    previewCard(asset)
+                    modeWorkspace(asset)
+                } else {
+                    captureCard
+                }
+                if let notice = session.lastNotice ?? mediaError {
+                    noticeBanner(notice.message(language), opensSettings: false)
+                }
+            }
+            .padding(LioTheme.Spacing.md)
+        }
+        .foregroundStyle(LioTheme.ink)
+        .lioPageCanvas()
+        .tint(LioTheme.vermilion)
+        .navigationTitle(language.text("Scan", "扫描"))
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            refreshPermissionState()
+            if !consent.allowsAIProcessing {
+                revokeAndClear()
+            }
+        }
+        .onChange(of: consent.allowsAIProcessing) { _, allowed in
+            if !allowed { revokeAndClear() }
+        }
+        .onDisappear {
+            cameraRequest = nil
+            adoptionState.cancel()
+        }
+        .photosPicker(isPresented: $photoPickerPresented, selection: $pickerItem, matching: .images)
+        .onChange(of: pickerItem) { _, item in
+            guard let item else { return }
+            pickerItem = nil
+            guard isCurrent(), consent.allowsAIProcessing else { return }
+            let request = adoptionState.begin()
+            Task { await loadLibraryItem(item, request: request) }
+        }
+        .sheet(isPresented: $cameraPresented) {
+            LioScanCameraPicker(isCurrent: { cameraPresented && isCurrent() && consent.allowsAIProcessing }) { data in
+                cameraPresented = false
+                guard let data, isCurrent(), consent.allowsAIProcessing else { return }
+                let request = adoptionState.begin()
+                Task { await adoptImageData(data, source: .camera, request: request) }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showsOrderCard) {
+            if case .ready(_, .menu(let reading)) = session.states[.menu] {
+                LioShowCardSheet(
+                    language: language,
+                    content: session.draft(for: .menu).menuOrder.card(in: reading).showCard,
+                    title: language.text("Order card", "点餐卡"),
+                    identifierPrefix: "lio.scan.menu.card"
+                )
+            }
+        }
+    }
+
+    // MARK: - Mode picker
+
+    private var modePicker: some View {
+        Picker(language.text("Scan mode", "扫描模式"), selection: modeBinding) {
+            ForEach(LioScanMode.allCases) { mode in
+                Text(mode.title(language)).tag(mode)
+            }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("lio.scan.mode")
+    }
+
+    // MARK: - Pre-capture
+
+    private var captureCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            Label(session.mode.title(language), systemImage: session.mode.symbolName)
+                .font(.headline)
+                .foregroundStyle(LioTheme.ink)
+            Text(session.mode.preCaptureHint(language))
+                .font(.subheadline)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if let text = session.permissionState.noticeText(language) {
+                noticeBanner(text, opensSettings: session.permissionState.opensSettings)
+            }
+
+            captureButtons
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    @ViewBuilder
+    private var captureButtons: some View {
+        let libraryFirst = session.permissionState.prioritizesPhotoLibrary
+        let cameraUnavailable = session.permissionState.isUnavailable
+        VStack(spacing: LioTheme.Spacing.sm) {
+            if libraryFirst {
+                libraryButton(primary: true)
+                if !cameraUnavailable {
+                    cameraButton(primary: false)
+                }
+            } else {
+                cameraButton(primary: true)
+                libraryButton(primary: false)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func cameraButton(primary: Bool) -> some View {
+        let button = Button {
+            requestCamera()
+        } label: {
+            Label(language.text("Take photo", "拍照"), systemImage: "camera")
+                .frame(maxWidth: .infinity)
+        }
+        .disabled(cameraRequest != nil || session.permissionState.isUnavailable)
+        .accessibilityIdentifier("lio.scan.camera")
+        if primary {
+            button.buttonStyle(LioPrimaryButtonStyle())
+        } else {
+            button.buttonStyle(LioSecondaryButtonStyle())
+        }
+    }
+
+    @ViewBuilder
+    private func libraryButton(primary: Bool) -> some View {
+        let button = Button {
+            guard isCurrent(), consent.allowsAIProcessing else { return }
+            mediaError = nil
+            photoPickerPresented = true
+        } label: {
+            Label(language.text("Choose from library", "从相册选图"), systemImage: "photo.on.rectangle")
+                .frame(maxWidth: .infinity)
+        }
+        .accessibilityIdentifier("lio.scan.library")
+        if primary {
+            button.buttonStyle(LioPrimaryButtonStyle())
+        } else {
+            button.buttonStyle(LioSecondaryButtonStyle())
+        }
+    }
+
+    // MARK: - Preview & Crop
+
+    private func previewCard(_ asset: LioScanAsset) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            if let image = UIImage(data: asset.jpegData) {
+                GeometryReader { proxy in
+                    ZStack {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                        if let crop = session.crop {
+                            Rectangle()
+                                .stroke(LioTheme.vermilion, lineWidth: 2)
+                                .background(LioTheme.vermilion.opacity(0.08))
+                                .frame(
+                                    width: proxy.size.width * crop.rect.width,
+                                    height: proxy.size.height * crop.rect.height
+                                )
+                                .position(
+                                    x: proxy.size.width * crop.rect.midX,
+                                    y: proxy.size.height * crop.rect.midY
+                                )
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                }
+                .frame(height: 220)
+                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            }
+
+            HStack(spacing: LioTheme.Spacing.xs) {
+                Button(session.crop == nil
+                       ? language.text("Select center", "框选中心")
+                       : language.text("Use full photo", "使用全图")) {
+                    session.setCrop(session.crop == nil ? .centerFocus : nil)
+                }
+                .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                .accessibilityIdentifier("lio.scan.crop-toggle")
+
+                Spacer(minLength: 0)
+
+                Button(language.text("Replace", "重选")) {
+                    adoptionState.cancel()
+                    mediaError = nil
+                    session.setAsset(nil)
+                }
+                .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                .accessibilityIdentifier("lio.scan.replace")
+            }
+        }
+        .padding(LioTheme.Spacing.sm)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    // MARK: - Mode workspace
+
+    @ViewBuilder
+    private func modeWorkspace(_ asset: LioScanAsset) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            switch session.mode {
+            case .askLio:
+                askWorkspace
+            case .menu:
+                menuWorkspace
+            case .shop:
+                shopWorkspace(asset)
+            }
+            submitButton
+            resultSection
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private var askWorkspace: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("Question (optional)", "想问什么（可选）"))
+                .font(.subheadline.weight(.semibold))
+            TextField(
+                language.text("Explain this sign or translate the selection", "解释这块牌子，或翻译选区文字"),
+                text: draftBinding(\.askQuestion, for: .askLio),
+                axis: .vertical
+            )
+            .lineLimit(1...4)
+            .padding(LioTheme.Spacing.sm)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .accessibilityIdentifier("lio.scan.ask.input")
+        }
+    }
+
+    private var menuWorkspace: some View {
+        Text(language.text("Tap “Read menu” to extract dishes. Mode switching never uploads automatically.",
+                           "点击“识别菜单”后才会发送图片。切换模式不会自动上传。"))
+            .font(.subheadline)
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func shopWorkspace(_ asset: LioScanAsset) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            if !asset.detectedBarcodes.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(language.text("Detected barcodes (on device)", "本机识别到的条码"))
+                        .font(.subheadline.weight(.semibold))
+                    ForEach(asset.detectedBarcodes, id: \.self) { code in
+                        Text(code)
+                            .font(.callout.monospaced())
+                            .textSelection(.enabled)
+                    }
+                }
+            } else {
+                Text(language.text("No barcode found on device. You can still record the quoted price below.",
+                                   "本机未识别到条码，仍可在下方记录店内报价。"))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            TextField(
+                language.text("Store quote in CNY (e.g. ¥128)", "店内报价（元，如 ¥128）"),
+                text: draftBinding(\.shopQuotedPriceText, for: .shop)
+            )
+            .keyboardType(.decimalPad)
+            .padding(LioTheme.Spacing.sm)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .accessibilityIdentifier("lio.scan.shop.price")
+            TextField(
+                language.text("Notes (model, size, accessories)", "备注（型号、容量、配件）"),
+                text: draftBinding(\.shopNote, for: .shop),
+                axis: .vertical
+            )
+            .lineLimit(1...3)
+            .padding(LioTheme.Spacing.sm)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .accessibilityIdentifier("lio.scan.shop.note")
+        }
+    }
+
+    private var submitButton: some View {
+        let loading: Bool = {
+            if case .loading = session.currentState { return true }
+            return false
+        }()
+        return Button {
+            Task { await session.submitCurrent(using: dependencies) }
+        } label: {
+            if loading {
+                ProgressView()
+                    .tint(LioTheme.onVermilion)
+                    .frame(maxWidth: .infinity)
+            } else {
+                Text(session.mode.primaryActionTitle(language))
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .buttonStyle(LioPrimaryButtonStyle())
+        .disabled(loading)
+        .accessibilityIdentifier("lio.scan.submit")
+    }
+
+    @ViewBuilder
+    private var resultSection: some View {
+        switch session.currentState {
+        case .idle, .loading:
+            EmptyView()
+        case .failed(_, let failure):
+            noticeBanner(failure.message(language), opensSettings: false)
+        case .ready(_, .ask(let result)):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(result.summary)
+                    .font(.body)
+                    .textSelection(.enabled)
+                ForEach(result.lines) { line in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(line.original).font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                        Text(line.translated).font(.subheadline.weight(.medium))
+                    }
+                }
+            }
+            .accessibilityIdentifier("lio.scan.ask.result")
+        case .ready(_, .menu(let reading)):
+            menuResultSection(reading)
+        case .ready(_, .shop(let summary)):
+            VStack(alignment: .leading, spacing: 6) {
+                if let quoted = summary.quotedPriceCNY {
+                    Text(language.text("Recorded quote: \(LioMenuSubtotal.formatCNY(quoted))",
+                                       "已记录报价：\(LioMenuSubtotal.formatCNY(quoted))"))
+                        .font(.subheadline.weight(.semibold))
+                }
+                if !summary.barcodes.isEmpty {
+                    Text(language.text("Barcodes: \(summary.barcodes.joined(separator: ", "))",
+                                       "条码：\(summary.barcodes.joined(separator: ", "))"))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                }
+                if !summary.note.isEmpty {
+                    Text(summary.note).font(.subheadline)
+                }
+                Text(language.text("Local note only — no live third-party shopping prices connected.",
+                                   "仅本机记录，当前未接入第三方实时商品比价。"))
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            .accessibilityIdentifier("lio.scan.shop.result")
+        }
+    }
+
+    private func menuResultSection(_ reading: LioMenuReading) -> some View {
+        let order = session.draft(for: .menu).menuOrder
+        let subtotal = order.subtotal(in: reading)
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            ForEach(reading.dishes) { dish in
+                HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(dish.nameZH ?? language.text("Unreadable dish", "未识别菜名"))
+                            .font(.subheadline.weight(.semibold))
+                        if !dish.nameEN.isEmpty {
+                            Text(dish.nameEN).font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                        }
+                        Text(dish.priceText ?? language.text("Price to confirm", "价格待确认"))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    Spacer(minLength: 8)
+                    if dish.isLegible {
+                        HStack(spacing: 6) {
+                            Button("-") { session.mutateMenuOrder { $0.remove(dish) } }
+                                .frame(minWidth: 36, minHeight: 36)
+                                .disabled(order.quantity(of: dish) == 0)
+                            Text("\(order.quantity(of: dish))")
+                                .font(.subheadline.monospacedDigit())
+                            Button("+") { session.mutateMenuOrder { $0.add(dish) } }
+                                .frame(minWidth: 36, minHeight: 36)
+                                .disabled(order.quantity(of: dish) >= LioMenuOrder.maximumQuantity)
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+            }
+            if !order.isEmpty {
+                Divider()
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(language.text("Confirmable subtotal", "可确认小计"))
+                            .font(.caption)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(subtotal.formattedSummary(language))
+                            .font(.subheadline.weight(.semibold))
+                            .accessibilityIdentifier("lio.scan.menu.subtotal")
+                    }
+                    Spacer(minLength: 8)
+                    Button(language.text("Show staff", "给店员看")) { showsOrderCard = true }
+                        .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                        .accessibilityIdentifier("lio.scan.menu.show-card")
+                }
+            }
+        }
+    }
+
+    private func noticeBanner(_ text: String, opensSettings: Bool) -> some View {
+        HStack(spacing: LioTheme.Spacing.xs) {
+            Text(text)
+                .font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 8)
+            if opensSettings {
+                Button(language.text("Open Settings", "打开设置")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+                .font(.footnote.weight(.semibold))
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.scan.open-settings")
+            }
+        }
+        .padding(LioTheme.Spacing.sm)
+        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+    }
+
+    private func draftBinding(_ keyPath: WritableKeyPath<LioScanModeDraft, String>, for target: LioScanMode) -> Binding<String> {
+        Binding(
+            get: { session.draft(for: target)[keyPath: keyPath] },
+            set: { value in session.updateDraft(for: target) { $0[keyPath: keyPath] = value } }
+        )
+    }
+
+    // MARK: - Permissions & Media
+
+    private func refreshPermissionState() {
+        let raw = Self.mapAuthorization(AVCaptureDevice.authorizationStatus(for: .video))
+        let state = LioScanPermissionState.resolve(
+            hasCameraHardware: UIImagePickerController.isSourceTypeAvailable(.camera),
+            hasUsageDescription: Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil,
+            authorization: raw
+        )
+        session.updatePermissionState(state)
+    }
+
+    private func revokeAndClear() {
+        cameraPresented = false
+        photoPickerPresented = false
+        showsOrderCard = false
+        pickerItem = nil
+        cameraRequest = nil
+        adoptionState.retireAll(in: session)
+        mediaError = nil
+    }
+
+    private func requestCamera() {
+        guard cameraRequest == nil, isCurrent(), consent.allowsAIProcessing else { return }
+        refreshPermissionState()
+        switch session.permissionState {
+        case .authorized:
+            mediaError = nil
+            cameraPresented = true
+        case .notDetermined:
+            let request = UUID()
+            cameraRequest = request
+            mediaError = nil
+            Task {
+                defer { if cameraRequest == request { cameraRequest = nil } }
+                let gate = LioMediaPermissionGate(isCurrent: {
+                    cameraRequest == request && isCurrent() && consent.allowsAIProcessing
+                })
+                do {
+                    let granted = try await gate.request {
+                        await AVCaptureDevice.requestAccess(for: .video)
+                    }
+                    guard cameraRequest == request, isCurrent(), consent.allowsAIProcessing else { return }
+                    let updated = Self.mapAuthorization(AVCaptureDevice.authorizationStatus(for: .video))
+                    let resolved = LioScanPermissionState.afterRequest(granted: granted, updatedAuthorization: updated)
+                    session.updatePermissionState(resolved)
+                    if resolved == .authorized {
+                        cameraPresented = true
+                    }
+                } catch is CancellationError {
+                    return
+                } catch {
+                    guard cameraRequest == request, isCurrent() else { return }
+                    session.updatePermissionState(.hardwareUnavailable)
+                }
+            }
+        case .cameraDenied, .cameraRestricted, .hardwareUnavailable:
+            return
+        }
+    }
+
+    private func loadLibraryItem(_ item: PhotosPickerItem, request: UUID) async {
+        do {
+            guard let data = try await item.loadTransferable(type: Data.self) else {
+                defer { adoptionState.complete(request) }
+                guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                    return
+                }
+                mediaError = .unreadableImage
+                return
+            }
+            await adoptImageData(data, source: .photoLibrary, request: request)
+        } catch {
+            defer { adoptionState.complete(request) }
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
+            mediaError = .unreadableImage
+        }
+    }
+
+    private func adoptImageData(_ rawData: Data, source: LioScanAsset.Source, request: UUID) async {
+        defer { adoptionState.complete(request) }
+        do {
+            let jpeg = try await LioTranslationImageEncoder.jpeg(from: rawData)
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
+            let size = UIImage(data: jpeg)?.size ?? .zero
+            let barcodes = await dependencies.detectBarcodes(jpeg)
+            let asset = LioScanAsset(source: source, jpegData: jpeg, pixelSize: size, detectedBarcodes: barcodes)
+            guard adoptionState.commit(
+                request,
+                asset: asset,
+                to: session,
+                isCurrent: isCurrent(),
+                allowsAIProcessing: consent.allowsAIProcessing
+            ) else {
+                return
+            }
+            mediaError = nil
+        } catch {
+            guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
+                return
+            }
+            mediaError = .unreadableImage
+        }
+    }
+
+    private static func mapAuthorization(_ status: AVAuthorizationStatus) -> LioScanPermissionState.RawAuthorization {
+        switch status {
+        case .notDetermined: .notDetermined
+        case .authorized: .authorized
+        case .denied: .denied
+        case .restricted: .restricted
+        @unknown default: .unknown
+        }
+    }
+}
+
+private struct LioScanCameraPicker: UIViewControllerRepresentable {
+    let isCurrent: @MainActor () -> Bool
+    let onCapture: (Data?) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(isCurrent: isCurrent, onCapture: onCapture)
+    }
+
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let picker = UIImagePickerController()
+        picker.sourceType = .camera
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
+
+    @MainActor final class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
+        let isCurrent: @MainActor () -> Bool
+        let onCapture: (Data?) -> Void
+
+        init(isCurrent: @escaping @MainActor () -> Bool, onCapture: @escaping (Data?) -> Void) {
+            self.isCurrent = isCurrent
+            self.onCapture = onCapture
+        }
+
+        func imagePickerController(
+            _ picker: UIImagePickerController,
+            didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
+        ) {
+            guard isCurrent() else { return }
+            onCapture((info[.originalImage] as? UIImage)?.jpegData(compressionQuality: 0.95))
+        }
+
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+            if isCurrent() { onCapture(nil) }
+        }
+    }
+}
+#endif

@@ -1,3 +1,4 @@
+import Foundation
 #if os(iOS)
 import AVFoundation
 import CJRunClient
@@ -32,6 +33,8 @@ struct LioTextTranslationView: View {
     /// #2854: the offline view, where the server cannot be reached even when the phone is online, translates on the
     /// phone only and never asks the relay.
     var onPhoneOnly = false
+    /// Default-off build switch (`G2CFaceToFaceEnabled`), overridable for tests.
+    var faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
     @State private var source: LioTranslationLanguage = .english
     @State private var target: LioTranslationLanguage = .chinese
     @State private var input = ""
@@ -40,6 +43,7 @@ struct LioTextTranslationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.self) private var environment
     @State private var presentation = LioTranslationPresentation()
+    @State private var surfaceMode: LioTranslationSurfaceMode = .translate
     @State private var voicePrompt: LioVoicePrompt?
     @State private var inputNotice: LioTranslationInputNotice?
     @Environment(\.openURL) private var openURL
@@ -102,55 +106,76 @@ struct LioTextTranslationView: View {
         }
     }
 
+    private var showsFaceToFace: Bool {
+        LioTranslationSurfaceGate.showsFaceToFace(
+            flagEnabled: faceToFaceEnabled,
+            hasRelay: relay != nil,
+            onPhoneOnly: onPhoneOnly
+        )
+    }
+
+    private var activeSurfaceMode: LioTranslationSurfaceMode {
+        LioTranslationSurfaceGate.effectiveMode(
+            surfaceMode,
+            flagEnabled: faceToFaceEnabled,
+            hasRelay: relay != nil,
+            onPhoneOnly: onPhoneOnly
+        )
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                languages
-                resultArea
+        VStack(spacing: 0) {
+            if showsFaceToFace {
+                surfaceSwitcher
             }
-            .padding(18)
-            .background {
-                ZStack {
-                    keyboardDismissArea
-                    LioKeyboardScrollObserver(enabled: editingText) { editingText = false }
-                        .allowsHitTesting(false)
-                }
-                .accessibilityHidden(true)
+            if activeSurfaceMode == .faceToFace {
+                LioFaceToFaceView(language: language, history: history, enabled: enabled,
+                                  isCurrent: isCurrent, relay: relay, embedded: true)
+            } else {
+                translateContent
             }
         }
-        .accessibilityIdentifier("lio.translation.scroll")
-        .scrollDismissesKeyboard(.interactively)
-        .scrollBounceBehavior(editingText ? .always : .automatic, axes: .vertical)
         // R1 (#2678): the same canvas as the Tools tab the page opens from.
         .lioPageCanvas()
-        .navigationTitle(translationTitle)
+        .navigationTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if result != nil, !editingText {
-                let original = spokenText ?? (imageLines.isEmpty ? input : imageLines.map(\.original).joined(separator: "\n"))
-                LioAskLioBar(context: language.text("About this translation: ", "这句翻译：") + original,
-                             language: language)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                toolbarTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
+            }
+            if activeSurfaceMode == .translate {
+                ToolbarItem(placement: .topBarTrailing) {
+                    if editingText {
+                        Button(language.text("Done", "完成")) { editingText = false }
+                            // R1 (#2782): ink like the history button; vermilion stays on the mic.
+                            .tint(LioTheme.ink)
+                            .accessibilityIdentifier("lio.translation.keyboard-done")
+                    } else {
+                        Button { presentation.setHistoryOpen(true) } label: {
+                            // R1 (#2678): vermilion stays on the one main action (the mic); the toolbar button is ink.
+                            Image(systemName: "clock")
+                                .foregroundStyle(LioTheme.ink)
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel(historyTitle)
+                        .accessibilityIdentifier("lio.translation.history")
+                    }
+                }
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { inputBar }
-        .toolbar {
-            ToolbarItem(placement: .principal) { toolbarTitle(translationTitle) }
-            ToolbarItem(placement: .topBarTrailing) {
-                if editingText {
-                    Button(language.text("Done", "完成")) { editingText = false }
-                        // R1 (#2782): ink like the history button; vermilion stays on the mic.
-                        .tint(LioTheme.ink)
-                        .accessibilityIdentifier("lio.translation.keyboard-done")
-                } else {
-                    Button { presentation.setHistoryOpen(true) } label: {
-                        // R1 (#2678): vermilion stays on the one main action (the mic); the toolbar button is ink.
-                        Image(systemName: "clock")
-                            .foregroundStyle(LioTheme.ink)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel(historyTitle)
-                    .accessibilityIdentifier("lio.translation.history")
+        .onChange(of: surfaceMode) { _, next in
+            if next == .faceToFace {
+                guard showsFaceToFace else {
+                    surfaceMode = .translate
+                    return
                 }
+                editingText = false
+                resetResult()
+            }
+        }
+        .onChange(of: showsFaceToFace) { _, available in
+            if !available {
+                surfaceMode = .translate
             }
         }
         .sheet(isPresented: historyPresented) { historySheet }
@@ -184,6 +209,47 @@ struct LioTextTranslationView: View {
             }
             await translateWithRelay(attempt, using: relay)
         }
+    }
+
+    private var surfaceSwitcher: some View {
+        Picker(language.text("Translation mode", "翻译模式"), selection: $surfaceMode) {
+            Text(language.text("Translate", "翻译")).tag(LioTranslationSurfaceMode.translate)
+            Text(LioFaceToFaceCopy.title(language)).tag(LioTranslationSurfaceMode.faceToFace)
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 8)
+        .background(LioTheme.paper.opacity(0.96))
+        .accessibilityIdentifier("lio.translation.surface-mode")
+    }
+
+    private var translateContent: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                languages
+                resultArea
+            }
+            .padding(18)
+            .background {
+                ZStack {
+                    keyboardDismissArea
+                    LioKeyboardScrollObserver(enabled: editingText) { editingText = false }
+                        .allowsHitTesting(false)
+                }
+                .accessibilityHidden(true)
+            }
+        }
+        .accessibilityIdentifier("lio.translation.scroll")
+        .scrollDismissesKeyboard(.interactively)
+        .scrollBounceBehavior(editingText ? .always : .automatic, axes: .vertical)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if result != nil, !editingText {
+                let original = spokenText ?? (imageLines.isEmpty ? input : imageLines.map(\.original).joined(separator: "\n"))
+                LioAskLioBar(context: language.text("About this translation: ", "这句翻译：") + original,
+                             language: language)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { inputBar }
     }
 
     private var languages: some View {
@@ -919,3 +985,33 @@ private struct LioKeyboardScrollObserver: UIViewRepresentable {
     }
 }
 #endif
+
+extension LioFaceToFaceFeature {
+    static var enabledInBuild: Bool {
+        enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey))
+    }
+
+    static func enabled(infoValue: Any?) -> Bool {
+        (infoValue as? String) == "YES"
+    }
+}
+
+enum LioTranslationSurfaceMode: String, CaseIterable, Identifiable, Sendable {
+    case translate, faceToFace
+    var id: String { rawValue }
+}
+
+enum LioTranslationSurfaceGate {
+    static func showsFaceToFace(flagEnabled: Bool, hasRelay: Bool, onPhoneOnly: Bool) -> Bool {
+        flagEnabled && hasRelay && !onPhoneOnly
+    }
+
+    static func effectiveMode(
+        _ requested: LioTranslationSurfaceMode,
+        flagEnabled: Bool,
+        hasRelay: Bool,
+        onPhoneOnly: Bool
+    ) -> LioTranslationSurfaceMode {
+        showsFaceToFace(flagEnabled: flagEnabled, hasRelay: hasRelay, onPhoneOnly: onPhoneOnly) ? requested : .translate
+    }
+}
