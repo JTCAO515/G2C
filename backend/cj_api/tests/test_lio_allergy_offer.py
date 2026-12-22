@@ -1478,12 +1478,30 @@ class ReviewR3Regressions(unittest.TestCase):
 
     def test_long_whitespace_stays_linear_without_quadratic_scan(self):
         import time
-        payload = '过敏' * 2000 + ' ' * 20000 + 'card'
-        started = time.perf_counter()
-        result = offer(payload)
-        elapsed_ms = (time.perf_counter() - started) * 1000
+        self.assertIn('(?<!\\s)', offers._AND_CLAUSE.pattern)
+
+        def measure_ms(repeat_count, trials=5):
+            payload = '过敏' * repeat_count + ' ' * (10 * repeat_count) + 'card'
+            best_ms = None
+            last_result = None
+            for _ in range(trials):
+                started = time.perf_counter()
+                last_result = offer(payload)
+                elapsed_ms = (time.perf_counter() - started) * 1000
+                self.assertIsNone(last_result)
+                best_ms = elapsed_ms if best_ms is None else min(best_ms, elapsed_ms)
+            return last_result, best_ms
+
+        self.assertIsNone(offer('过敏' * 20 + ' ' * 200 + 'card'))
+        _, small_ms = measure_ms(500)
+        result, large_ms = measure_ms(2000)
         self.assertIsNone(result)
-        self.assertLess(elapsed_ms, 50.0, f'offer() took {elapsed_ms:.2f}ms on 24KB whitespace input')
+        self.assertLess(large_ms, 500.0, f'offer() took {large_ms:.2f}ms on 24KB whitespace input')
+        self.assertLess(
+            large_ms / max(small_ms, 1.0),
+            9.0,
+            f'offer() scaled super-linearly: 6KB={small_ms:.2f}ms vs 24KB={large_ms:.2f}ms',
+        )
 
 
 class ReviewR4Regressions(unittest.TestCase):
