@@ -11,6 +11,18 @@ api-beta.go2china.space {
 			dir https://acme-v02.api.letsencrypt.org/directory
 		}
 	}
+	# Select public signed data for the supported build. No account access.
+	@content103 {
+		method GET
+		header X-G2C-Content internal-103
+		path_regexp content103 ^/v1/app-content/(beijing[.]json|assets/[a-f0-9]{64}[.]png)$
+	}
+	handle @content103 {
+		root * /config/approved-content-103
+		header Cache-Control no-store
+		header X-Content-Type-Options nosniff
+		file_server
+	}
 	reverse_proxy api:8765 {
 		flush_interval -1
 	}

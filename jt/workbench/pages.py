@@ -13,6 +13,8 @@ from .store import AuditAction, AuditEvent, AuditResult, Role, Session
 
 
 STYLE = Path(__file__).with_name("workbench.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("content_console.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("app_review.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
     f"default-src 'none'; style-src 'sha256-{STYLE_HASH}'; "
@@ -71,6 +73,7 @@ def page(
             sections += '<a href="/cases">案件</a><a href="/operations">运营台</a>'
         if session.role == Role.ADMIN:
             sections = ('<a href="/admin/accounts">员工账号</a><a href="/admin/beta-users">外测用户</a>'
+                        '<a href="/admin/server-switches">服务器功能开关</a>'
                         '<a href="/admin/audit">审计日志</a>')
         nav = (
             f'<nav aria-label="工作台导航"><a href="/">首页</a>{sections}</nav>'
@@ -106,12 +109,25 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
     ''', login=True, status=401 if failed else 200)
 
 
-def home_page(session: Session) -> HTMLResponse:
+def home_page(session: Session, *, content_desk=False, review_desk=False, hk_release=False) -> HTMLResponse:
+    links = ""
+    if session.role == Role.ADMIN:
+        items = [("/admin/server-switches", "服务器功能开关", "查找配置、依赖与生效证据")]
+        if hk_release:
+            items.append(("/admin/hk-release", "香港 Beta 申请与回执", "内部 103 · 展示开关与北京内容"))
+        if content_desk:
+            items.append(("/admin/content", "内容发布", "预览地铁、酒店与推荐排序的版本差异"))
+        if review_desk:
+            items.append(("/admin/app-review", "上架准备", "首发范围、材料、验收证据与放行回执"))
+        links = '<div class="cr-columns cr-home">' + ''.join(
+            f'<a class="panel" href="{url}"><strong>{title} →</strong><span>{note}</span></a>'
+            for url, title, note in items) + '</div>'
     return page("首页", f'''
         <section class="panel">
           <h1>工作台首页</h1>
           <p>当前角色 <strong>{ROLE_LABELS[session.role]}</strong></p>
         </section>
+        {links}
     ''', session=session)
 
 
@@ -216,7 +232,13 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
         target = escape(event.staff_target) if event.staff_target is not None else '—'
         action = ACTION_LABELS[event.action]
         detail = event.case_detail
-        if detail is not None:
+        if detail and detail.step_id and detail.step_id.startswith("hk103:"):
+            label = "提交申请" if detail.action == "advance" else "申请预览"
+            if detail.step_id == "hk103:snapshot":
+                label = "回执检查点"
+            action = (f'香港 Beta {label} · 快照 {detail.revision}<br><code>{escape(detail.step_id)}</code>'
+                      f'<br><code>{escape(detail.reason or "")}</code>')
+        elif detail is not None:
             step = f' · <code>{escape(detail.step_id)}</code>' if detail.step_id else ''
             revision = f' · 版本 {detail.revision}' if detail.revision is not None else ''
             reason = f'<br>{CASE_DENIAL_LABELS.get(detail.reason, "操作被拒绝。")}' if detail.reason else ''

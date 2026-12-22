@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import SwiftUI
 import Testing
 import Vision
 @testable import CJLioUser
@@ -19,6 +20,70 @@ import Vision
         request.symbologies = [.qr]
         try VNImageRequestHandler(cgImage: image).perform([request])
         return request.results?.map(\.payloadStringValue) ?? []
+    }
+
+    @Test func mePreviewHasOnlyTheWebsiteQR() throws {
+        for language in [LioLanguage.english, .chinese] {
+            let qr = try #require(PostcardDestination.current.qr())
+            let card = LioMePostcard(language: language, draft: LioMeInvitationDraft(),
+                                     illustration: Image(decorative: solid(), scale: 1), stamp: solid(),
+                                     qr: qr, signature: nil)
+            let preview = try #require(card.rendered())
+            #expect(preview.width == 1200 && preview.height == 1040)
+            #expect(try decode(preview) == [LioShareRenderer.siteURL])
+        }
+    }
+
+    @Test func sourceStaysWithTheDraftAndCannotSignIn() throws {
+        var draft = LioMeInvitationDraft()
+        let source = draft.source
+        #expect(source.wholeMatch(of: /SRC-[0-9A-F]{12}/) != nil)
+        #expect(!LioInvitationInput.accepts(source))
+        draft.city = PostcardStamp(id: "shanghai")
+        draft.signed = true
+        #expect(draft.source == source)
+        #expect(LioMeInvitationDraft().source != source)
+        for language in [LioLanguage.english, .chinese] {
+            let card = LioMePostcard(language: language, draft: draft,
+                                     illustration: Image(decorative: solid(), scale: 1), stamp: solid(),
+                                     qr: try #require(PostcardDestination.current.qr()), signature: "Preview")
+            let preview = PostcardExport(image: try #require(card.rendered()))
+            #expect(try decode(preview.image) == [LioShareRenderer.siteURL])
+        }
+    }
+
+    @Test func meShareRequiresBothBuildFlags() {
+        for share in ["YES", "NO"] {
+            for postcard in ["YES", "NO"] {
+                let flags = LioRedesignFlags(info: ["G2CRDShareEnabled": share, "G2CRDPostcardEnabled": postcard])
+                #expect(LioMeInvitationDraft.sharingEnabled(flags) == (share == "YES" && postcard == "YES"))
+            }
+        }
+        #expect(!LioMeInvitationDraft.sharingEnabled(.init(info: [:])))
+    }
+
+    @Test func changesOfAccountSessionAndConsentInvalidateTheDraft() throws {
+        let owner = LioProfileSetupClient.Owner(environment: UUID(), account: UUID())
+        let other = LioProfileSetupClient.Owner(environment: owner.environment, account: UUID())
+        let consent = LioConsent.forSignedIn(store: nil)
+        let session = LioSessionAvailability(revision: UUID(), available: true)
+        func scope(_ account: LioProfileSetupClient.Owner, _ runtime: LioSessionAvailability?,
+                   current: Bool = true) -> LioMeInvitationScope? {
+            LioMeInvitationScope(owner: account, session: runtime, consent: consent, current: current, preview: false)
+        }
+        let original = try #require(scope(owner, session))
+        #expect(scope(owner, session) == original)
+        #expect(scope(other, session) != original)
+        #expect(scope(owner, .init(revision: UUID(), available: true)) != original)
+        #expect(scope(owner, .init(revision: session.revision, available: false)) == nil)
+        #expect(scope(owner, session, current: false) == nil)
+        #expect(scope(owner, nil) == nil)
+        #expect(LioMeInvitationScope(owner: owner, session: session, consent: nil, current: true, preview: false) == nil)
+        #expect(consent.setMemory(true))
+        let beforeWithdrawal = try #require(scope(owner, session))
+        #expect(beforeWithdrawal != original)
+        #expect(consent.setMemory(false))
+        #expect(scope(owner, session) != beforeWithdrawal)
     }
 
     @Test func postcardFlagIsOffUnlessExplicitlyYes() {

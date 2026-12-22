@@ -22,15 +22,17 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, case_pages, operations_pages, pages, queue_pages
+from . import beta_user_pages, beta_users, case_pages, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
+from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
+from .server_switch_review import DECISION_FIELDS, PREVIEW_FIELDS, SUBMIT_FIELDS, ReviewInbox, active_admin
 from .signin_admin import ACCOUNT as SIGNIN_ACCOUNT
 from .signin_admin import InvalidEmail, SigninAdminClient, SigninAdminUnavailable
-from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, OperationsAuditDetail, Role, Session
+from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, MemoryStore, OperationsAuditDetail, Role, Session
 
 if TYPE_CHECKING:
     from cj_auth.beta_roster import BetaSnapshot
@@ -174,12 +176,33 @@ def create_app(
     cases: CaseWorkspace | None = None, operations: OperationsSource | None = None,
     beta_snapshot: Path | None = None, beta_frontend_origin: str | None = None,
     signin_admin: SigninAdminClient | None = None, signin_admin_rate: StaffRateLimit | None = None,
+    switch_reviews: ReviewInbox | None = None, content_actors: tuple[str, str] | None = None,
+    review_rehearsal: bool = False, review_materials: Path | None = None,
+    hk_release: bool = False,
 ) -> FastAPI:
+    if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
+        raise ValueError("HK requests cannot share a rehearsal")
+    if switch_reviews is not None and (proxy is not None or not isinstance(auth.store, MemoryStore)):
+        raise ValueError("switch review rehearsal requires the local in-memory workbench")
     host = proxy.host if proxy else f"127.0.0.1:{port}"
     origin = f"https://{host}"
     if beta_frontend_origin is not None:
         beta_frontend_origin = beta_users.validate_frontend_origin(beta_frontend_origin, origin)
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
+    review_visible = None
+    if review_materials is not None and not review_rehearsal:
+        raise ValueError("review materials require explicit local rehearsal")
+    if review_rehearsal:
+        if proxy is not None or type(auth.store) is not MemoryStore:
+            raise ValueError("review rehearsal requires a local in-memory workbench")
+        from .app_review import register_app_review
+        review_visible = register_app_review(app, auth, origin, directory=review_materials)
+    if content_actors is not None:
+        if proxy is not None or type(auth.store) is not MemoryStore:
+            raise ValueError("content rehearsal requires a local in-memory workbench")
+        from .content_console import register_content_console
+        app.state.content_feed, app.state.content_public_key = register_content_console(
+            app, auth, origin, *content_actors)
     signals = generate_dataset().signals
     work_queue = MemoryQueue(signals) if queue is None else queue
     workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
@@ -264,7 +287,9 @@ def create_app(
 
     @app.get("/")
     def home(request: Request) -> Response:
-        return pages.home_page(auth.require_session(session_token(request)))
+        session = auth.require_session(session_token(request))
+        return pages.home_page(session, content_desk=content_actors is not None and session.username in content_actors,
+                              review_desk=review_visible is not None and review_visible(session), hk_release=hk_release)
 
     @app.post("/logout")
     async def leave(request: Request) -> Response:
@@ -277,6 +302,109 @@ def create_app(
     @app.get("/admin/accounts")
     def accounts(request: Request) -> Response:
         return pages.accounts_page(*auth.inspect_accounts(session_token(request)))
+
+    @app.get(server_switches.PATH)
+    def switches(request: Request) -> Response:
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), role=Role.ADMIN)
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            if hk_release and not active_admin(auth.store, session.username):
+                raise AccessDenied
+            hk = Desk.read(auth.store, now, session.username) if hk_release else None
+            member = (content_actors is not None and session.username in content_actors
+                      and active_admin(auth.store, session.username))
+        return server_switches.catalogue_page(session, request.query_params, now,
+                                              switch_reviews if member else None, hk=hk,
+                                              applicant=content_actors is not None and session.username == content_actors[0])
+
+    if hk_release:
+        def release_action(token: str, fields: dict[str, str] | None = None) -> Response:
+            with auth.store.locked():
+                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"] if fields else None)
+                actor = session.username
+                if not active_admin(auth.store, actor):
+                    raise AccessDenied
+                now = auth.clock()
+                desk = Desk.read(auth.store, now, actor)
+                if fields is None:
+                    auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, actor))
+                    return hk_desk_pages.desk_page(session, desk)
+                try:
+                    if "key" in fields:
+                        draft = desk.preview(auth.store, actor, now, fields)
+                        return hk_desk_pages.preview_page(session, draft)
+                    desk.submit(auth.store, actor, now, fields)
+                except HTTPException as error:
+                    auth.store.append_audit(AuditEvent(now, AuditAction.DECIDE, actor, result=AuditResult.DENIED))
+                    return pages.page("申请未受理", '<p class="error">申请条件已变化或不在批准范围，请核对原单。</p>'
+                                      f'<a href="{hk_desk_pages.PATH}">刷新回执</a>',
+                                      session=session, status=error.status_code)
+                return RedirectResponse(hk_desk_pages.PATH + "#requests", status_code=303)
+
+        @app.get(hk_desk_pages.PATH)
+        def release_desk(request: Request) -> Response:
+            return release_action(session_token(request))
+
+        @app.post(hk_desk_pages.PATH + "/preview")
+        async def preview_release(request: Request) -> Response:
+            fields = await read_form(request, origin, PREVIEW)
+            return await to_thread(release_action, session_token(request), fields)
+
+        @app.post(hk_desk_pages.PATH + "/requests")
+        async def request_release(request: Request) -> Response:
+            fields = await read_form(request, origin, SUBMIT)
+            return await to_thread(release_action, session_token(request), fields)
+
+    if switch_reviews is not None and content_actors is not None:
+        @app.get(server_switches.REVIEWS)
+        def switch_history(request: Request) -> Response:
+            with auth.store.locked():
+                session = auth.require_session(session_token(request), role=Role.ADMIN)
+                if session.username not in content_actors or not active_admin(auth.store, session.username):
+                    raise AccessDenied
+                now = auth.clock()
+                auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+                return server_switches.review_page(session, content_actors, switch_reviews, now, auth.store)
+
+        def review_switch(token: str, fields: dict[str, str]) -> Response:
+            with auth.store.locked():
+                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                now = auth.clock()
+                if "action" in fields:
+                    try:
+                        switch_reviews.decide(session, content_actors, fields, now, cast(MemoryStore, auth.store))
+                    except HTTPException as error:
+                        if error.status_code != 409:
+                            raise
+                        return pages.page("审批冲突", '<p class="error" role="alert">申请、授权或回执已变化。'
+                                          '请重新查看当前状态。</p>'
+                                          f'<a href="{server_switches.REVIEWS}">刷新审批待办</a>',
+                                          session=session, status=409)
+                    return RedirectResponse(server_switches.REVIEWS, status_code=303)
+                if session.username != content_actors[0] or not active_admin(auth.store, session.username):
+                    raise AccessDenied
+                if "preview" in fields:
+                    result = switch_reviews.submit(session, fields["preview"], now, cast(MemoryStore, auth.store))
+                    return RedirectResponse(server_switches.detail_url(result.before.key), status_code=303)
+                draft = switch_reviews.preview(session, fields, now)
+                auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+                return server_switches.preview_page(session, draft)
+
+        @app.post(server_switches.PATH + "/preview")
+        async def preview_switch(request: Request) -> Response:
+            fields = await read_form(request, origin, PREVIEW_FIELDS)
+            return await to_thread(review_switch, session_token(request), fields)
+
+        @app.post(server_switches.PATH + "/requests")
+        async def submit_switch(request: Request) -> Response:
+            fields = await read_form(request, origin, SUBMIT_FIELDS)
+            return await to_thread(review_switch, session_token(request), fields)
+
+        @app.post(server_switches.REVIEWS)
+        async def decide_switch(request: Request) -> Response:
+            fields = await read_form(request, origin, DECISION_FIELDS)
+            return await to_thread(review_switch, session_token(request), fields)
 
     def beta_state(now: datetime) -> tuple["BetaSnapshot | None", bool]:
         """The snapshot if it is readable and current at `now`, else None and whether it was refused as expired.

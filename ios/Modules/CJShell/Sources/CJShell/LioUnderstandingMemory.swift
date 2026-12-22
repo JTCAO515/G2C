@@ -76,7 +76,8 @@ import Observation
                     category: LioMemoryCategory(slot: value.command.slot).title(language),
                     recordedAt: value.recorded_at, deactivated: value.status == .disabled,
                     source: LioMemoryCopy.summary(recordedAt: value.recorded_at, longTerm: read.item.scope == .longTerm,
-                                                  language: language))
+                                                  language: language),
+                    personalLongTerm: value.command.subject == "self" && read.item.scope == .longTerm)
             }
             // The card has stopped reading. No saved item in this prefix does not mean an empty list.
             if items.isEmpty, stoppedAtPageLimit, host.hasMore { return .failed }

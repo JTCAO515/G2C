@@ -104,12 +104,13 @@ struct LioStayView: View {
 
     @Environment(\.lioAddPlaceToTrip) private var addToTrip
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(LioAppContent.self) private var appContent: LioAppContent?
     @State private var selection = LioStaySelection()
     @State private var opened: LioPlaceCatalog.Entry?
 
     /// Drawers, seal and dates are one default-off switch; off keeps the earlier chips (JT-20261217-001 08).
     private var drawers: Bool { LioPlaceToolsFeature.drawersInBuild }
-    private var results: [LioPlaceCatalog.Entry] { selection.results(in: catalog, language: language) }
+    private var results: [LioPlaceCatalog.Entry] { selection.results(in: catalog, language: language, content: appContent) }
 
     var body: some View {
         ScrollView {
@@ -314,9 +315,14 @@ struct LioStayView: View {
                     if let line = facts(entry) {
                         Text(line).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
                     }
-                    if let intro = place.introShort(language) {
-                        Text(intro).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    let update = entry.isDevelopment ? nil : appContent?.intro(for: place)
+                    if let intro = update?.text(language) ?? place.introShort(language) {
+                        Text(verbatim: intro).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                             .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let update {
+                        Text(verbatim: language.text("Source · ", "来源 · ") + update.source)
+                            .font(.caption).foregroundStyle(LioTheme.inkSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

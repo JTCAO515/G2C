@@ -1,0 +1,45 @@
+/* Internal iOS release desk. Reuses the workbench's type and colour tokens. */
+.cr { max-width: 1160px; margin-inline: auto; }
+.cr-heading, .cr-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.cr-heading { justify-content: space-between; margin: 12px 0 32px; }
+.cr-heading h1 { font-size: clamp(28px, 3.5vw, 38px); margin: 5px 0 0; }
+.cr-heading p, .cr-empty, .cr small { color: var(--muted); }
+.cr-heading p { margin: 5px 0 0; }
+.cr-kicker { font-size: 13px; color: var(--accent); letter-spacing: .12em; font-weight: 700; }
+.cr-local { font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid #9bbdb5;
+  background: #e0efe9; color: #145447; border-radius: 4px; }
+.cr h2 { margin: 0 0 16px; font-size: 20px; }
+.cr h2:not(:first-child) { padding-top: 22px; border-top: 1px solid var(--line); margin-top: 24px; }
+.cr .panel { min-width: 0; }
+.cr .muted { font-size: 14px; margin-top: 12px; }
+.cr-empty { padding: 19px 23px; background: #fff; border-left: 4px solid #688694; }
+.cr-editor, .cr-columns, .cr-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cr-editor { grid-template-columns: minmax(0, 2fr) minmax(272px, 1fr); align-items: start; margin: 26px 0; }
+.cr-editor aside { border-top: 4px solid var(--accent); }
+.cr-editor aside button { width: 100%; }
+.cr textarea { resize: vertical; }
+.cr-photos label { border-radius: 7px; border: 1px solid var(--line); overflow: hidden; margin: 0; cursor: pointer; }
+.cr-photos label:has(:checked) { box-shadow: 0 0 0 2px var(--accent); }
+.cr-photos img, .cr-tile { width: 100%; display: block; aspect-ratio: 2.2; object-fit: cover; }
+.cr-photos span { display: flex; align-items: center; gap: 9px; padding: 11px 14px; }
+.cr-photos input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--accent); }
+.cr-review { margin: 23px 0; }
+.cr-review section:last-child { border-top: 4px solid var(--accent); }
+.cr-review p, .cr-info, .cr small { overflow-wrap: anywhere; }
+.cr-review small { display: block; margin-bottom: 22px; }
+.cr-actions { align-items: end; margin-bottom: 24px; }
+.cr-actions form { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.cr-actions label { margin: 0; }
+@media (max-width: 795px) {
+  .cr-editor, .cr-columns { grid-template-columns: 1fr; }
+  .cr-photos span { padding: 8px; font-size: 13px; }
+  .cr .panel:not(.table-panel) { padding: 18px; }
+  .cr-photos img { aspect-ratio: 1.6; }
+  .cr-heading { margin-bottom: 18px; }
+}
+
+.cr-home { margin-top: 20px; }
+.cr-home a { display: grid; gap: 10px; text-decoration: none; color: var(--ink); }
+.cr-home strong { font-size: 20px; color: var(--accent); }
+.cr-home a:hover { border-color: var(--accent); }
+.cr-home span { color: var(--muted); }
