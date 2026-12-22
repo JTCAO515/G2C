@@ -3,6 +3,25 @@ import Foundation
 import Observation
 import SwiftUI
 
+/// Feature gate for the on-device My Cards wallet under Me V2.
+/// Off by default unless `G2CMyCardsEnabled` is set to `"YES"` in Info.plist or explicitly overridden for previews/tests.
+enum LioMyCardsFeature {
+    static let infoKey = "G2CMyCardsEnabled"
+
+    static func enabled(infoValue: Any?) -> Bool {
+        infoValue as? String == "YES"
+    }
+
+    static var enabledInBuild: Bool {
+        enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey))
+    }
+
+    static func isEnabled(infoValue: Any? = Bundle.main.object(forInfoDictionaryKey: infoKey),
+                          override: Bool? = nil) -> Bool {
+        override ?? enabled(infoValue: infoValue)
+    }
+}
+
 /// Explicit food avoidances a traveller can confirm for an on-device My Cards entry.
 /// Kept strictly on this device; never inferred automatically or uploaded.
 enum LioMyCardFoodAvoidance: String, CaseIterable, Codable, Identifiable, Sendable {
@@ -156,8 +175,20 @@ struct LioMyAllergyCard: Codable, Equatable, Identifiable, Sendable {
         let rawAvoidances = try container.decodeIfPresent([String].self, forKey: .avoidances) ?? []
         let confirmed = try container.decodeIfPresent(Bool.self, forKey: .confirmedByTraveller) ?? false
         let updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? .distantPast
-        let parsedAllergens = rawAllergens.compactMap(LioFoodAllergen.init(rawValue:))
-        let parsedAvoidances = rawAvoidances.compactMap(LioMyCardFoodAvoidance.init(rawValue:))
+        let parsedAllergens = try rawAllergens.map { raw in
+            guard let allergen = LioFoodAllergen(rawValue: raw) else {
+                throw DecodingError.dataCorruptedError(forKey: .allergens, in: container,
+                                                       debugDescription: "Unsupported food allergen value.")
+            }
+            return allergen
+        }
+        let parsedAvoidances = try rawAvoidances.map { raw in
+            guard let avoidance = LioMyCardFoodAvoidance(rawValue: raw) else {
+                throw DecodingError.dataCorruptedError(forKey: .avoidances, in: container,
+                                                       debugDescription: "Unsupported food avoidance value.")
+            }
+            return avoidance
+        }
         guard let validated = Self(id: id, label: label, allergens: parsedAllergens, avoidances: parsedAvoidances,
                                    confirmedByTraveller: confirmed, updatedAt: updatedAt) else {
             throw DecodingError.dataCorruptedError(forKey: .confirmedByTraveller, in: container,
@@ -204,6 +235,17 @@ struct LioMyAllergyCard: Codable, Equatable, Identifiable, Sendable {
         card.noteZH = Self.safetyNoteZH
         card.noteEN = Self.safetyNoteEN
         return card
+    }
+
+    /// Full read-aloud text covering the main sentence, every additional avoidance sentence, and the safety note.
+    var speechText: (zh: String, en: String)? {
+        guard let content = showCardContent else { return nil }
+        let zhParts = [content.mainZH] + content.detailsZH + [content.noteZH].compactMap { $0 }
+        let enParts = content.english + [content.noteEN].compactMap { $0 }
+        return (
+            zh: zhParts.filter { !$0.isEmpty }.joined(separator: " "),
+            en: enParts.filter { !$0.isEmpty }.joined(separator: " ")
+        )
     }
 
     private static func cleanLabel(_ value: String) -> String {
@@ -286,19 +328,12 @@ struct LioMyCardsArchive: Codable, Equatable, Sendable {
 
     init(version: Int = currentVersion, phrases: [LioMyPhraseCard] = [], allergies: [LioMyAllergyCard] = []) {
         self.version = version
-        self.phrases = Array(phrases.prefix(Self.maximumPhrases))
-        self.allergies = Array(allergies.filter(\.confirmedByTraveller).prefix(Self.maximumAllergies))
+        self.phrases = phrases
+        self.allergies = allergies
     }
 
     private enum CodingKeys: String, CodingKey {
         case version, phrases, allergies
-    }
-
-    private struct LossyItem<Value: Decodable>: Decodable {
-        let value: Value?
-        init(from decoder: Decoder) throws {
-            value = try? Value(from: decoder)
-        }
     }
 
     init(from decoder: Decoder) throws {
@@ -308,11 +343,17 @@ struct LioMyCardsArchive: Codable, Equatable, Sendable {
             throw DecodingError.dataCorruptedError(forKey: .version, in: container,
                                                    debugDescription: "Unsupported My Cards archive version.")
         }
-        let decodedPhrases = try container.decodeIfPresent([LossyItem<LioMyPhraseCard>].self, forKey: .phrases) ?? []
-        let decodedAllergies = try container.decodeIfPresent([LossyItem<LioMyAllergyCard>].self, forKey: .allergies) ?? []
-        self.init(version: version,
-                  phrases: decodedPhrases.compactMap(\.value),
-                  allergies: decodedAllergies.compactMap(\.value))
+        let decodedPhrases = try container.decodeIfPresent([LioMyPhraseCard].self, forKey: .phrases) ?? []
+        let decodedAllergies = try container.decodeIfPresent([LioMyAllergyCard].self, forKey: .allergies) ?? []
+        guard decodedPhrases.count <= Self.maximumPhrases else {
+            throw DecodingError.dataCorruptedError(forKey: .phrases, in: container,
+                                                   debugDescription: "My Cards archive exceeds maximum phrase count.")
+        }
+        guard decodedAllergies.count <= Self.maximumAllergies else {
+            throw DecodingError.dataCorruptedError(forKey: .allergies, in: container,
+                                                   debugDescription: "My Cards archive exceeds maximum allergy count.")
+        }
+        self.init(version: version, phrases: decodedPhrases, allergies: decodedAllergies)
     }
 }
 
@@ -390,12 +431,31 @@ enum LioMyCardsError: Error, Equatable, Sendable {
 
     func save(_ archive: LioMyCardsArchive) throws {
         guard isCurrent() else { throw CancellationError() }
+        guard archive.version == LioMyCardsArchive.currentVersion else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        guard archive.phrases.count <= LioMyCardsArchive.maximumPhrases,
+              archive.allergies.count <= LioMyCardsArchive.maximumAllergies else {
+            throw LioMyCardsError.limitReached
+        }
+        guard archive.allergies.allSatisfy(\.confirmedByTraveller) else {
+            throw LioMyCardsError.confirmationRequired
+        }
         let sanitized = LioMyCardsArchive(version: LioMyCardsArchive.currentVersion,
                                           phrases: archive.phrases,
-                                          allergies: archive.allergies.filter(\.confirmedByTraveller))
+                                          allergies: archive.allergies)
         if sanitized.isEmpty {
             try clear()
             return
+        }
+        let parent = directory.deletingLastPathComponent()
+        let parentName = parent.lastPathComponent
+        let isAccountSlot = parentName == Self.guestDirectoryName
+            || (parentName.hasPrefix("acct-") && parentName.count == 69
+                && parentName.dropFirst(5).allSatisfy(\.isHexDigit))
+        if isAccountSlot, !FileManager.default.fileExists(atPath: parent.path) {
+            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
+                                                    attributes: [.posixPermissions: 0o700])
         }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
@@ -497,11 +557,21 @@ struct LioMyCardsSources {
     }
 }
 
+private struct LioMyCardsEnabledKey: EnvironmentKey {
+    static var defaultValue: Bool? { nil }
+}
+
 private struct LioMyCardsSourcesKey: EnvironmentKey {
     static var defaultValue: LioMyCardsSources? { nil }
 }
 
 extension EnvironmentValues {
+    /// Explicit feature-gate override for previews and tests. Defaults to `nil` (reads `G2CMyCardsEnabled`, off by default).
+    var lioMyCardsEnabled: Bool? {
+        get { self[LioMyCardsEnabledKey.self] }
+        set { self[LioMyCardsEnabledKey.self] = newValue }
+    }
+
     var lioMyCardsSources: LioMyCardsSources? {
         get { self[LioMyCardsSourcesKey.self] }
         set { self[LioMyCardsSourcesKey.self] = newValue }
@@ -675,7 +745,10 @@ extension EnvironmentValues {
 
     @discardableResult
     func clearAll() -> Bool {
-        guard let store else { return false }
+        guard let store, !readFailed else {
+            saveFailed = true
+            return false
+        }
         do {
             try store.clear()
             archive = LioMyCardsArchive()

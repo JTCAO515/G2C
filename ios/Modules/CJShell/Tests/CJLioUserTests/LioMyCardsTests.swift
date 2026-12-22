@@ -117,9 +117,43 @@ import Testing
         try Data(tamperedJSON.utf8).write(to: directory.appendingPathComponent(LioMyCardsStore.fileName))
 
         let reloaded = try store.load()
-        #expect(reloaded.allergies.count == 1)
-        #expect(reloaded.allergies.first?.id == confirmed.id)
-        #expect(!reloaded.allergies.contains(where: { $0.id == unconfirmedID }))
+        #expect(reloaded.isEmpty, "strict decoding rejects archives containing unconfirmed entries")
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertAllergy(confirmed) }
+        #expect(try Data(contentsOf: directory.appendingPathComponent(LioMyCardsStore.fileName)) == Data(tamperedJSON.utf8))
+    }
+
+    @Test func allergySpeechIncludesAllAvoidancesAndSafetyNote() throws {
+        let combined = try #require(LioMyAllergyCard(
+            label: "Dinner",
+            allergens: [.peanut],
+            avoidances: [.halal, .noAlcohol],
+            confirmedByTraveller: true
+        ))
+        let combinedSpeech = try #require(combined.speechText)
+        let peanutZH = try #require(LioAllergyStaffCard.chinese([.peanut]))
+        let peanutEN = try #require(LioAllergyStaffCard.english([.peanut]))
+        #expect(combinedSpeech.zh.contains(peanutZH))
+        #expect(combinedSpeech.zh.contains(LioMyCardFoodAvoidance.halal.staffSentenceZH))
+        #expect(combinedSpeech.zh.contains(LioMyCardFoodAvoidance.noAlcohol.staffSentenceZH))
+        #expect(combinedSpeech.zh.contains(LioMyAllergyCard.safetyNoteZH))
+        #expect(combinedSpeech.en.contains(peanutEN))
+        #expect(combinedSpeech.en.contains(LioMyCardFoodAvoidance.halal.staffSentenceEN))
+        #expect(combinedSpeech.en.contains(LioMyCardFoodAvoidance.noAlcohol.staffSentenceEN))
+        #expect(combinedSpeech.en.contains(LioMyAllergyCard.safetyNoteEN))
+
+        let avoidancesOnly = try #require(LioMyAllergyCard(
+            allergens: [],
+            avoidances: [.vegetarian, .noSpicy],
+            confirmedByTraveller: true
+        ))
+        let avoidanceSpeech = try #require(avoidancesOnly.speechText)
+        #expect(avoidanceSpeech.zh.contains(LioMyCardFoodAvoidance.vegetarian.staffSentenceZH))
+        #expect(avoidanceSpeech.zh.contains(LioMyCardFoodAvoidance.noSpicy.staffSentenceZH))
+        #expect(avoidanceSpeech.zh.contains(LioMyAllergyCard.safetyNoteZH))
+        #expect(avoidanceSpeech.en.contains(LioMyCardFoodAvoidance.vegetarian.staffSentenceEN))
+        #expect(avoidanceSpeech.en.contains(LioMyCardFoodAvoidance.noSpicy.staffSentenceEN))
+        #expect(avoidanceSpeech.en.contains(LioMyAllergyCard.safetyNoteEN))
     }
 
     @Test func hotelDriverCardNeverIncludesRoomPhoneOrPrivateDetailsAndChecksCityMismatch() throws {
@@ -239,6 +273,125 @@ import Testing
         try Data(#"{"version":99}"#.utf8).write(to: file)
         #expect(try store.load().isEmpty)
         #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+
+        // Single corrupt phrase alongside a valid phrase must throw and keep the original file intact.
+        let validPhraseID = UUID()
+        let partialCorruptPhrase = Data("""
+        {
+          "version": 1,
+          "phrases": [
+            {"id": "\(validPhraseID.uuidString)", "chinese": "不要冰"},
+            {"id": "\(UUID().uuidString)", "chinese": "   "}
+          ],
+          "allergies": []
+        }
+        """.utf8)
+        try partialCorruptPhrase.write(to: file)
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertPhrase(phrase) }
+        #expect(try Data(contentsOf: file) == partialCorruptPhrase)
+
+        // Unknown allergen / avoidance rawValue must throw and never be silently stripped or overwritten.
+        let unknownAllergen = Data("""
+        {
+          "version": 1,
+          "phrases": [],
+          "allergies": [
+            {
+              "id": "\(UUID().uuidString)",
+              "allergens": ["peanut", "future_allergen"],
+              "avoidances": [],
+              "confirmedByTraveller": true
+            }
+          ]
+        }
+        """.utf8)
+        try unknownAllergen.write(to: file)
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertPhrase(phrase) }
+        #expect(try Data(contentsOf: file) == unknownAllergen)
+
+        let unknownAvoidance = Data("""
+        {
+          "version": 1,
+          "phrases": [],
+          "allergies": [
+            {
+              "id": "\(UUID().uuidString)",
+              "allergens": [],
+              "avoidances": ["halal", "future_limit"],
+              "confirmedByTraveller": true
+            }
+          ]
+        }
+        """.utf8)
+        try unknownAvoidance.write(to: file)
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertPhrase(phrase) }
+        #expect(try Data(contentsOf: file) == unknownAvoidance)
+
+        // Over-limit phrase and allergy arrays must throw instead of silently truncating.
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        let tooManyPhrases = (0...LioMyCardsArchive.maximumPhrases).compactMap {
+            LioMyPhraseCard(chinese: "短句\($0)")
+        }
+        let overPhraseData = try encoder.encode(LioMyCardsArchive(phrases: tooManyPhrases))
+        try overPhraseData.write(to: file)
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertPhrase(phrase) }
+        #expect(try Data(contentsOf: file) == overPhraseData)
+
+        let tooManyAllergies = (0...LioMyCardsArchive.maximumAllergies).compactMap {
+            LioMyAllergyCard(label: "卡\($0)", allergens: [.peanut], confirmedByTraveller: true)
+        }
+        let overAllergyData = try encoder.encode(LioMyCardsArchive(allergies: tooManyAllergies))
+        try overAllergyData.write(to: file)
+        #expect(throws: CocoaError.self) { try store.load(requiresReadableArchive: true) }
+        #expect(throws: CocoaError.self) { try store.upsertPhrase(phrase) }
+        #expect(try Data(contentsOf: file) == overAllergyData)
+
+        // Model clearAll() must refuse to delete an unreadable archive when readFailed is true.
+        let model = LioMyCardsModel()
+        model.bind(sources: LioMyCardsSources(store: store, ownerKey: "env/corrupt"))
+        model.reload()
+        #expect(model.readFailed)
+        #expect(!model.clearAll())
+        #expect(FileManager.default.fileExists(atPath: file.path))
+        #expect(try Data(contentsOf: file) == overAllergyData)
+    }
+
+    @Test func storageDirectorySetsPrivatePermissionsAndExcludesFromBackup() throws {
+        let base = try temporaryDirectory("my-cards-perms")
+        defer { try? FileManager.default.removeItem(at: base) }
+        let directory = LioMyCardsStore.storageDirectory(baseDirectory: base, accountID: "account-secure")
+        let store = LioMyCardsStore(directory: directory, isCurrent: { true })
+        let phrase = try #require(LioMyPhraseCard(chinese: "少盐", english: "Less salt"))
+        try store.upsertPhrase(phrase)
+
+        let cardAttrs = try FileManager.default.attributesOfItem(atPath: directory.path)
+        let cardMode = (cardAttrs[.posixPermissions] as? NSNumber)?.intValue
+        #expect(cardMode == 0o700)
+
+        let slotDirectory = directory.deletingLastPathComponent()
+        let slotAttrs = try FileManager.default.attributesOfItem(atPath: slotDirectory.path)
+        let slotMode = (slotAttrs[.posixPermissions] as? NSNumber)?.intValue
+        #expect(slotMode == 0o700)
+
+        let values = try directory.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        #expect(values.isExcludedFromBackup == true)
+    }
+
+    @Test func featureGateDefaultsToOffAndHonorsExplicitOverride() {
+        #expect(!LioMyCardsFeature.enabled(infoValue: nil))
+        #expect(!LioMyCardsFeature.enabled(infoValue: ""))
+        #expect(!LioMyCardsFeature.enabled(infoValue: "NO"))
+        #expect(!LioMyCardsFeature.enabled(infoValue: "true"))
+        #expect(!LioMyCardsFeature.enabled(infoValue: true))
+        #expect(LioMyCardsFeature.enabled(infoValue: "YES"))
+        #expect(!LioMyCardsFeature.isEnabled(infoValue: nil, override: nil))
+        #expect(LioMyCardsFeature.isEnabled(infoValue: nil, override: true))
+        #expect(!LioMyCardsFeature.isEnabled(infoValue: "YES", override: false))
     }
 
     @Test func myCardsSourcesStayOfflineWithoutChatLogsOrRestrictedDietTokens() throws {

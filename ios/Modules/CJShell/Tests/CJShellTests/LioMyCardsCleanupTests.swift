@@ -27,7 +27,7 @@ import Testing
         #expect(try Data(contentsOf: cardsFile(in: adjacent)) == Data([2]))
     }
 
-    @Test func signOutClearsSelectedAccountsWalletAndLeavesOthersIntact() throws {
+    @Test func accountCleanupErasesSavedStoreWalletAndLeavesOtherAccountsIntact() throws {
         let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let selected = try accountDirectory("selected", at: root)
@@ -45,8 +45,11 @@ import Testing
         try selectedStore.upsertPhrase(phrase)
         try adjacentStore.upsertPhrase(phrase)
 
+        // Plan A: before account_cleanup/session_invalid, the per-account file stays recoverable.
+        #expect(try selectedStore.load(requiresReadableArchive: true).phrases == [phrase])
+
         let captured = try DeviceCleanupDirectory(existingPrivateDirectory: selected)
-        try LioMyCardsCleanup.clearOnSignOut(in: captured)
+        try LioMyCardsCleanup.erase(in: captured)
         try captured.requireEmpty()
 
         #expect(try selectedStore.load().isEmpty)

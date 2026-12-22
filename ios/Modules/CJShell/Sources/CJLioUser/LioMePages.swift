@@ -224,6 +224,7 @@ struct LioMeHomePage: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioConsent) private var consent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.lioMyCardsEnabled) private var myCardsEnabledOverride
     @Environment(\.lioMyCardsSources) private var explicitMyCardsSources
     @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.scenePhase) private var phase
@@ -256,12 +257,15 @@ struct LioMeHomePage: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.understanding.open")
-                    NavigationLink {
-                        LioMyCardsView(language: language, model: myCardsModel, sources: resolvedMyCardsSources)
-                    } label: {
-                        LioMyCardsEntryTile(language: language, badgeText: myCardsBadgeText)
+                    if myCardsEnabled {
+                        NavigationLink {
+                            LioMyCardsView(language: language, model: myCardsModel, sources: resolvedMyCardsSources)
+                        } label: {
+                            LioMyCardsEntryTile(language: language, badgeText: myCardsBadgeText,
+                                                enabled: myCardsEnabled)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                     if LioMeInvitationDraft.sharingEnabled(.current) || LioMePreview.enabled {
                         NavigationLink {
                             LioMeInvitePage(language: language, signature: name, owner: pages.profile?.owner)
@@ -305,11 +309,13 @@ struct LioMeHomePage: View {
             if next?.available == false { myCardsModel.clearMemoryState() }
         }
         .onChange(of: phase) { _, next in
-            if next == .background { myCardsModel.clearMemoryState() }
+            if next != .active { myCardsModel.clearMemoryState() }
         }
         .task(id: myCardsReloadKey) {
-            guard visible, session?.available != false, phase == .active else {
-                if session?.available == false || phase == .background { myCardsModel.clearMemoryState() }
+            guard myCardsEnabled, visible, session?.available != false, phase == .active else {
+                if !myCardsEnabled || session?.available == false || phase != .active {
+                    myCardsModel.clearMemoryState()
+                }
                 return
             }
             myCardsModel.bind(sources: resolvedMyCardsSources)
@@ -382,6 +388,20 @@ struct LioMeHomePage: View {
         LioMeReadKey(owner: pages.profile?.owner, session: session, active: active)
     }
 
+    private struct MyCardsReloadKey: Equatable {
+        let enabled: Bool
+        let owner: String?
+        let directory: URL?
+        let sessionRevision: UUID?
+        let visible: Bool
+        let sessionAvailable: Bool
+        let active: Bool
+    }
+
+    private var myCardsEnabled: Bool {
+        LioMyCardsFeature.isEnabled(override: myCardsEnabledOverride)
+    }
+
     private var myCardsOwnerKey: String? {
         pages.profile?.owner.map { "\($0.environment.uuidString)/\($0.account.uuidString)" }
     }
@@ -391,11 +411,16 @@ struct LioMeHomePage: View {
                                   ownerKey: myCardsOwnerKey, isCurrent: sessionIsCurrent)
     }
 
-    private var myCardsReloadKey: String {
-        let owner = myCardsOwnerKey ?? ""
-        let path = resolvedMyCardsSources?.store?.directory.path ?? ""
-        let rev = session?.revision.uuidString ?? ""
-        return "\(owner)|\(path)|\(rev)|\(visible)|\(session?.available != false)|\(phase == .active)"
+    private var myCardsReloadKey: MyCardsReloadKey {
+        MyCardsReloadKey(
+            enabled: myCardsEnabled,
+            owner: myCardsOwnerKey,
+            directory: resolvedMyCardsSources?.store?.directory.standardizedFileURL,
+            sessionRevision: session?.revision,
+            visible: visible,
+            sessionAvailable: session?.available != false,
+            active: phase == .active
+        )
     }
 
     private var myCardsBadgeText: String? {

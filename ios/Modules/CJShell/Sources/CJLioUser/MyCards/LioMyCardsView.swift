@@ -6,34 +6,42 @@ import SwiftUI
 struct LioMyCardsEntryTile: View {
     let language: LioLanguage
     let badgeText: String?
+    var enabled: Bool = LioMyCardsFeature.enabledInBuild
+    @Environment(\.lioMyCardsEnabled) private var enabledOverride
+
+    private var isEnabled: Bool {
+        enabledOverride ?? enabled
+    }
 
     var body: some View {
-        HStack(spacing: LioTheme.Spacing.sm) {
-            LioMeRowIcon("person.text.rectangle")
-            LioMeBilingual(language, "My Cards", "我的卡片", font: .headline)
-            Spacer(minLength: LioTheme.Spacing.xs)
-            if let badgeText {
-                Text(verbatim: badgeText)
-                    .font(.subheadline.weight(.medium))
-                    .monospacedDigit()
+        if isEnabled {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                LioMeRowIcon("person.text.rectangle")
+                LioMeBilingual(language, "My Cards", "我的卡片", font: .headline)
+                Spacer(minLength: LioTheme.Spacing.xs)
+                if let badgeText {
+                    Text(verbatim: badgeText)
+                        .font(.subheadline.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .accessibilityIdentifier("lio.me.my-cards.count")
+                }
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioGlassPalette.muted)
-                    .accessibilityIdentifier("lio.me.my-cards.count")
+                    .accessibilityHidden(true)
             }
-            Image(systemName: "chevron.forward")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(LioGlassPalette.muted)
-                .accessibilityHidden(true)
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+            .meGlassCard()
+            .contentShape(Rectangle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(language.text("My Cards", "我的卡片"))
+            .accessibilityValue(badgeText ?? "")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("lio.me.my-cards")
         }
-        .padding(.horizontal, LioTheme.Spacing.md)
-        .padding(.vertical, LioTheme.Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
-        .meGlassCard()
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(language.text("My Cards", "我的卡片"))
-        .accessibilityValue(badgeText ?? "")
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("lio.me.my-cards")
     }
 }
 
@@ -49,7 +57,19 @@ struct LioMyCardsView: View {
     @State private var shownCard: PresentedCard?
     @State private var editor: EditorSheet?
     @State private var pendingDelete: PendingDelete?
-    @State private var confirmingClearAll = false
+    @State private var clearAllScope: CardScope?
+
+    private struct CardScope: Equatable {
+        let ownerKey: String?
+        let directory: URL?
+    }
+
+    private struct ReloadKey: Equatable {
+        let scope: CardScope
+        let city: String?
+        let sessionRevision: UUID?
+        let active: Bool
+    }
 
     private struct PresentedCard: Identifiable {
         let id = UUID()
@@ -59,7 +79,7 @@ struct LioMyCardsView: View {
         let speech: (zh: String, en: String)?
     }
 
-    private enum EditorSheet: Identifiable {
+    private enum EditorAction {
         case newPhrase
         case editPhrase(LioMyPhraseCard)
         case newAllergy
@@ -75,28 +95,41 @@ struct LioMyCardsView: View {
         }
     }
 
-    private enum PendingDelete: Identifiable {
+    private struct EditorSheet: Identifiable {
+        let id = UUID()
+        let action: EditorAction
+        let openedScope: CardScope
+    }
+
+    private enum DeleteTarget {
         case phrase(LioMyPhraseCard)
         case allergy(LioMyAllergyCard)
+    }
 
-        var id: String {
-            switch self {
-            case .phrase(let card): "phrase.\(card.id.uuidString)"
-            case .allergy(let card): "allergy.\(card.id.uuidString)"
-            }
-        }
+    private struct PendingDelete: Identifiable {
+        let id = UUID()
+        let target: DeleteTarget
+        let openedScope: CardScope
     }
 
     private var activeSessionAvailable: Bool {
         session?.available != false && scenePhase == .active
     }
 
-    private var reloadKey: String {
-        let owner = sources?.ownerKey ?? ""
-        let path = sources?.store?.directory.path ?? ""
-        let city = sources?.currentCity ?? ""
-        let rev = session?.revision.uuidString ?? ""
-        return "\(owner)|\(path)|\(city)|\(rev)|\(activeSessionAvailable)"
+    private var currentScope: CardScope {
+        CardScope(
+            ownerKey: sources?.ownerKey,
+            directory: sources?.store?.directory.standardizedFileURL
+        )
+    }
+
+    private var reloadKey: ReloadKey {
+        ReloadKey(
+            scope: currentScope,
+            city: sources?.currentCity,
+            sessionRevision: session?.revision,
+            active: activeSessionAvailable
+        )
     }
 
     var body: some View {
@@ -139,7 +172,7 @@ struct LioMyCardsView: View {
                 hotelSection
                 allergySection
                 phrasesSection
-                if model.hasStore && !model.archive.isEmpty {
+                if model.hasStore && !model.readFailed && !model.archive.isEmpty {
                     clearAllButton
                 }
             }
@@ -152,6 +185,14 @@ struct LioMyCardsView: View {
         .foregroundStyle(LioTheme.ink)
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()
+        .onChange(of: reloadKey) { old, next in
+            if old.scope != next.scope || old.sessionRevision != next.sessionRevision || !next.active {
+                dismissTransientUI()
+            }
+            if old.scope != next.scope || !next.active {
+                model.clearMemoryState()
+            }
+        }
         .task(id: reloadKey) {
             guard activeSessionAvailable else {
                 dismissTransientUI()
@@ -168,7 +209,7 @@ struct LioMyCardsView: View {
             }
         }
         .onChange(of: scenePhase) { _, next in
-            if next == .background {
+            if next != .active {
                 dismissTransientUI()
                 model.clearMemoryState()
             }
@@ -183,26 +224,26 @@ struct LioMyCardsView: View {
             }
         }
         .sheet(item: $editor) { target in
-            switch target {
+            switch target.action {
             case .newPhrase:
                 LioMyPhraseCardEditor(language: language, existing: nil) { card in
-                    model.savePhrase(card)
+                    commitIfCurrent(openedScope: target.openedScope) { model.savePhrase(card) }
                 } onDelete: { _ in false }
             case .editPhrase(let existing):
                 LioMyPhraseCardEditor(language: language, existing: existing) { card in
-                    model.savePhrase(card)
+                    commitIfCurrent(openedScope: target.openedScope) { model.savePhrase(card) }
                 } onDelete: { id in
-                    model.deletePhrase(id: id)
+                    commitIfCurrent(openedScope: target.openedScope) { model.deletePhrase(id: id) }
                 }
             case .newAllergy:
                 LioMyAllergyCardEditor(language: language, existing: nil) { card in
-                    model.saveAllergy(card)
+                    commitIfCurrent(openedScope: target.openedScope) { model.saveAllergy(card) }
                 } onDelete: { _ in false }
             case .editAllergy(let existing):
                 LioMyAllergyCardEditor(language: language, existing: existing) { card in
-                    model.saveAllergy(card)
+                    commitIfCurrent(openedScope: target.openedScope) { model.saveAllergy(card) }
                 } onDelete: { id in
-                    model.deleteAllergy(id: id)
+                    commitIfCurrent(openedScope: target.openedScope) { model.deleteAllergy(id: id) }
                 }
             }
         }
@@ -210,9 +251,11 @@ struct LioMyCardsView: View {
                isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                presenting: pendingDelete) { pending in
             Button(language.text("Delete", "删除"), role: .destructive) {
-                switch pending {
-                case .phrase(let card): model.deletePhrase(id: card.id)
-                case .allergy(let card): model.deleteAllergy(id: card.id)
+                _ = commitIfCurrent(openedScope: pending.openedScope) {
+                    switch pending.target {
+                    case .phrase(let card): model.deletePhrase(id: card.id)
+                    case .allergy(let card): model.deleteAllergy(id: card.id)
+                    }
                 }
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
@@ -220,22 +263,55 @@ struct LioMyCardsView: View {
             Text(language.text("This removes the card from this device.", "这会把该卡片从这台手机上移除。"))
         }
         .alert(language.text("Clear all saved cards?", "清空全部已保存的卡片？"),
-               isPresented: $confirmingClearAll) {
+               isPresented: Binding(get: { clearAllScope != nil }, set: { if !$0 { clearAllScope = nil } }),
+               presenting: clearAllScope) { scope in
             Button(language.text("Clear all", "全部清空"), role: .destructive) {
-                model.clearAll()
+                _ = commitIfCurrent(openedScope: scope) { model.clearAll() }
             }
             Button(language.text("Cancel", "取消"), role: .cancel) {}
-        } message: {
+        } message: { _ in
             Text(language.text("Your saved phrase and allergy cards are removed from this device. Your saved hotel stays.",
                                "已保存的短句卡和过敏卡会从这台手机上删除，已保存酒店不受影响。"))
         }
+    }
+
+    private func canCommit(openedScope: CardScope) -> Bool {
+        guard activeSessionAvailable,
+              let openedDirectory = openedScope.directory,
+              currentScope == openedScope,
+              model.ownerKey == openedScope.ownerKey,
+              model.store?.directory.standardizedFileURL == openedDirectory,
+              !model.readFailed else {
+            return false
+        }
+        return true
+    }
+
+    private func commitIfCurrent(openedScope: CardScope, action: () -> Bool) -> Bool {
+        guard canCommit(openedScope: openedScope) else {
+            dismissTransientUI()
+            return false
+        }
+        return action()
+    }
+
+    private func openEditor(_ action: EditorAction) {
+        let scope = currentScope
+        guard canCommit(openedScope: scope) else { return }
+        editor = EditorSheet(action: action, openedScope: scope)
+    }
+
+    private func requestDelete(_ target: DeleteTarget) {
+        let scope = currentScope
+        guard canCommit(openedScope: scope) else { return }
+        pendingDelete = PendingDelete(target: target, openedScope: scope)
     }
 
     private func dismissTransientUI() {
         shownCard = nil
         editor = nil
         pendingDelete = nil
-        confirmingClearAll = false
+        clearAllScope = nil
     }
 
     private var header: some View {
@@ -251,13 +327,13 @@ struct LioMyCardsView: View {
             if model.hasStore && !model.readFailed {
                 Menu {
                     Button {
-                        editor = .newPhrase
+                        openEditor(.newPhrase)
                     } label: {
                         Label(language.text("New phrase card", "新建短句卡"), systemImage: "text.bubble")
                     }
                     .accessibilityIdentifier("lio.my-cards.add.phrase")
                     Button {
-                        editor = .newAllergy
+                        openEditor(.newAllergy)
                     } label: {
                         Label(language.text("New allergy or food card", "新建过敏/忌口卡"), systemImage: "allergens")
                     }
@@ -391,7 +467,7 @@ struct LioMyCardsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if model.hasStore && !model.readFailed {
                         Button {
-                            editor = .newAllergy
+                            openEditor(.newAllergy)
                         } label: {
                             Label(language.text("Add allergy or food card", "添加过敏/忌口卡"), systemImage: "plus.circle")
                                 .font(.subheadline.weight(.semibold))
@@ -431,17 +507,17 @@ struct LioMyCardsView: View {
                 cardActions(
                     editID: "lio.my-cards.allergy.edit.\(card.id.uuidString)",
                     deleteID: "lio.my-cards.allergy.delete.\(card.id.uuidString)",
-                    onEdit: { editor = .editAllergy(card) },
-                    onDelete: { pendingDelete = .allergy(card) }
+                    onEdit: { openEditor(.editAllergy(card)) },
+                    onDelete: { requestDelete(.allergy(card)) }
                 )
             }
-            if let content = card.showCardContent {
+            if let content = card.showCardContent, let speech = card.speechText {
                 Button {
                     shownCard = PresentedCard(
                         title: card.displayTitle(language),
                         content: content,
                         identifierPrefix: "lio.my-cards.allergy.sheet",
-                        speech: (zh: content.mainZH, en: content.english.first ?? "")
+                        speech: speech
                     )
                 } label: {
                     Label(language.text("Show full screen", "全屏出示"), systemImage: "arrow.up.left.and.arrow.down.right")
@@ -471,7 +547,7 @@ struct LioMyCardsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if model.hasStore && !model.readFailed {
                         Button {
-                            editor = .newPhrase
+                            openEditor(.newPhrase)
                         } label: {
                             Text(language.text("Add your first phrase", "添加第一条短句卡"))
                                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -516,8 +592,8 @@ struct LioMyCardsView: View {
                 cardActions(
                     editID: "lio.my-cards.phrase.edit.\(card.id.uuidString)",
                     deleteID: "lio.my-cards.phrase.delete.\(card.id.uuidString)",
-                    onEdit: { editor = .editPhrase(card) },
-                    onDelete: { pendingDelete = .phrase(card) }
+                    onEdit: { openEditor(.editPhrase(card)) },
+                    onDelete: { requestDelete(.phrase(card)) }
                 )
             }
             Button {
@@ -569,7 +645,9 @@ struct LioMyCardsView: View {
 
     private var clearAllButton: some View {
         Button(role: .destructive) {
-            confirmingClearAll = true
+            let scope = currentScope
+            guard canCommit(openedScope: scope) else { return }
+            clearAllScope = scope
         } label: {
             Text(language.text("Clear all saved cards", "清空全部已保存的卡片"))
                 .font(.subheadline.weight(.semibold))
