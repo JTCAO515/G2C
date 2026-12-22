@@ -10,7 +10,7 @@ struct LioPicksView: View {
     let initialCategory: LioPicksCategory
     let initialCity: String?
     let catalog: LioPicksCatalog
-    var asOf: Date = .now
+    var asOf: Date? = nil
     var personalMatches: [String: LioPersonalMatch] = [:]
     var overlayStore: LioPicksOverlayStore? = nil
 
@@ -27,7 +27,7 @@ struct LioPicksView: View {
         initialCategory: LioPicksCategory = .forYou,
         initialCity: String? = nil,
         catalog: LioPicksCatalog = .current,
-        asOf: Date = .now,
+        asOf: Date? = nil,
         personalMatches: [String: LioPersonalMatch] = [:],
         overlayStore: LioPicksOverlayStore? = nil
     ) {
@@ -43,8 +43,16 @@ struct LioPicksView: View {
         _selectedCity = State(initialValue: (normalized?.isEmpty == false) ? normalized : nil)
     }
 
+    private var activeOverlayStore: LioPicksOverlayStore? {
+        overlayStore ?? environmentOverlayStore
+    }
+
+    private var effectiveDate: Date {
+        asOf ?? activeOverlayStore?.currentDate ?? .now
+    }
+
     private var effectiveCatalog: LioPicksCatalog {
-        catalog.resolved(using: overlayStore ?? environmentOverlayStore, asOf: asOf)
+        catalog.resolved(using: activeOverlayStore, asOf: effectiveDate)
     }
 
     var body: some View {
@@ -99,23 +107,24 @@ struct LioPicksView: View {
     }
 
     @ViewBuilder private var categoryContent: some View {
+        let checkDate = effectiveDate
+        let resolvedCatalog = catalog.resolved(using: activeOverlayStore, asOf: checkDate)
         if category == .hotels {
             LioStayBrowseContent(
                 language: language,
-                catalog: effectiveCatalog.base,
-                overlay: effectiveCatalog.overlay,
-                asOf: asOf,
+                catalog: resolvedCatalog.base,
+                overlay: resolvedCatalog.overlay,
+                asOf: checkDate,
                 forcesDrawers: true,
                 personalMatches: personalMatches,
                 selectedCity: $selectedCity
             )
         } else {
-            generalContent
+            generalContent(resolvedCatalog: resolvedCatalog, checkDate: checkDate)
         }
     }
 
-    @ViewBuilder private var generalContent: some View {
-        let resolvedCatalog = effectiveCatalog
+    @ViewBuilder private func generalContent(resolvedCatalog: LioPicksCatalog, checkDate: Date) -> some View {
         if resolvedCatalog.base.isDevelopment {
             LioDevelopmentDataBanner(language: language)
         }
@@ -126,7 +135,7 @@ struct LioPicksView: View {
             city: selectedCity,
             sort: sort,
             language: language,
-            asOf: asOf,
+            asOf: checkDate,
             personalMatches: personalMatches
         )
         if shown.isEmpty {
@@ -150,7 +159,7 @@ struct LioPicksView: View {
                 LioPickCard(
                     item: item,
                     language: language,
-                    asOf: asOf,
+                    asOf: checkDate,
                     onOpen: { opened = item.entry },
                     onAddToTrip: placePageAction.map { action in
                         { @MainActor in action(item.place) }

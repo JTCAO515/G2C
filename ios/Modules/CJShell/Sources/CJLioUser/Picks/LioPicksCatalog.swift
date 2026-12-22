@@ -40,36 +40,6 @@ struct LioPicksCatalog: Sendable {
 
     var isOverlayEmpty: Bool { overlay.entries.isEmpty }
 
-    /// Returns a copy replacing the active overlay while preserving the base place catalog.
-    func withOverlay(_ overlay: LioPicksOverlay) -> LioPicksCatalog {
-        LioPicksCatalog(base: base, overlay: overlay)
-    }
-
-    /// Replaces one city's overlay slice atomically so signed updates and revocations take effect immediately.
-    func merging(cityOverlay: LioPicksOverlay, for city: String) -> LioPicksCatalog {
-        let normalizedCity = city.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let cityIDs = Set(base.entries.compactMap { entry -> String? in
-            guard !entry.isDevelopment, entry.place.city?.lowercased() == normalizedCity else { return nil }
-            return entry.id
-        })
-        guard !cityIDs.isEmpty else { return self }
-        var mergedEntries = overlay.entries
-        for id in cityIDs {
-            mergedEntries.removeValue(forKey: id)
-        }
-        for (placeID, entry) in cityOverlay.entries where cityIDs.contains(placeID) {
-            mergedEntries[placeID] = entry
-        }
-        let generatedOn: LioCalendarDay?
-        switch (overlay.generatedOn, cityOverlay.generatedOn) {
-        case let (lhs?, rhs?): generatedOn = max(lhs, rhs)
-        case let (lhs?, nil): generatedOn = lhs
-        case let (nil, rhs?): generatedOn = rhs
-        case (nil, nil): generatedOn = nil
-        }
-        return LioPicksCatalog(base: base, overlay: LioPicksOverlay(generatedOn: generatedOn, entries: mergedEntries))
-    }
-
     /// Resolves any verified, non-expired city overlays from `store` on top of the current overlay.
     @MainActor func resolved(using store: LioPicksOverlayStore?, city: String? = nil, asOf date: Date? = nil) -> LioPicksCatalog {
         guard let store else { return self }

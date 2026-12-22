@@ -2,6 +2,11 @@ import CJStrictJSON
 import CryptoKit
 import Foundation
 import Observation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 
 /// Independent Build >= 105 signed city feed store (`g2c.content.picks.1`).
 ///
@@ -163,10 +168,12 @@ final class LioPicksOverlayStore {
     private let fetch: Fetch?
     private let clock: () -> Date
     private var installed: [String: VerifiedEnvelope] = [:]
+    private var managedCities: Set<String> = []
 
     var isConfigured: Bool { disabledReason == nil && signingKey != nil }
     var canRefresh: Bool { isConfigured && origin != nil && fetch != nil }
     var configurationFailure: Failure? { disabledReason }
+    var currentDate: Date { clock() }
 
     nonisolated static var defaultDirectory: URL {
         URL.applicationSupportDirectory.appending(path: cacheFolderName, directoryHint: .isDirectory)
@@ -222,10 +229,12 @@ final class LioPicksOverlayStore {
             return
         }
         do {
-            self.signingKey = try Self.validatedPublicKey(publicKey)
+            let key = try Self.validatedPublicKey(publicKey)
             if let origin, !Self.isAllowedOrigin(origin) {
+                self.signingKey = nil
                 self.disabledReason = .invalidOrigin
             } else {
+                self.signingKey = key
                 self.disabledReason = nil
             }
         } catch let failure as Failure {
@@ -370,6 +379,9 @@ final class LioPicksOverlayStore {
 
     /// Merges currently installed, verified, non-expired city overlay(s) onto `base`.
     /// Entries belonging to an active city are replaced as a whole so revocations take effect immediately.
+    /// Once a city has been taken over by the signed feed (in memory or via on-disk cache traces),
+    /// missing, expired, corrupted, or `recheck()`-dropped snapshots strip that city's entries from
+    /// `base` rather than falling back and resurrecting revoked badges.
     func mergedOverlay(with base: LioPicksOverlay, city: String? = nil, asOf date: Date? = nil) -> LioPicksOverlay {
         guard isConfigured else { return base }
         let checkDate = date ?? clock()
@@ -377,28 +389,41 @@ final class LioPicksOverlayStore {
         if let city {
             cities = [city]
         } else {
-            cities = installed.keys.sorted()
+            cities = Array(managedCities.union(installed.keys).union(diskManagedCities())).sorted()
         }
         var mergedEntries = base.entries
         var latestDay = base.generatedOn
         var changed = false
         for targetCity in cities {
-            guard let snapshot = installed[targetCity], snapshot.manifest.isValid(at: checkDate),
-                  let cityIDs = try? Self.validateCity(targetCity, in: baseCatalog) else {
+            guard let cityIDs = try? Self.validateCity(targetCity, in: baseCatalog) else {
                 continue
             }
-            changed = true
-            for id in cityIDs {
-                mergedEntries.removeValue(forKey: id)
-            }
-            for (placeID, entry) in snapshot.overlay.entries where cityIDs.contains(placeID) {
-                mergedEntries[placeID] = entry
-            }
-            if let day = snapshot.overlay.generatedOn {
-                if let current = latestDay {
-                    latestDay = max(current, day)
-                } else {
-                    latestDay = day
+            if let snapshot = installed[targetCity], snapshot.manifest.isValid(at: checkDate) {
+                changed = true
+                for id in cityIDs {
+                    mergedEntries.removeValue(forKey: id)
+                }
+                for (placeID, entry) in snapshot.overlay.entries where cityIDs.contains(placeID) {
+                    mergedEntries[placeID] = entry
+                }
+                if let day = snapshot.overlay.generatedOn {
+                    if let current = latestDay {
+                        latestDay = max(current, day)
+                    } else {
+                        latestDay = day
+                    }
+                }
+            } else if managedCities.contains(targetCity)
+                || installed[targetCity] != nil
+                || hasSignedCacheTrace(for: targetCity) {
+                var removedAny = false
+                for id in cityIDs {
+                    if mergedEntries.removeValue(forKey: id) != nil {
+                        removedAny = true
+                    }
+                }
+                if removedAny {
+                    changed = true
                 }
             }
         }
@@ -413,30 +438,27 @@ final class LioPicksOverlayStore {
     }
 
     /// Restores and re-verifies the cached envelope for `(build, city)`.
-    /// On missing cache returns `nil`; on corruption, expiry, rollback, or disabled store clears memory and throws.
+    /// On missing cache returns `nil`; on corruption, missing floor alongside envelope, symlink,
+    /// expiry, rollback, or disabled store clears memory and throws.
     @discardableResult
     func restore(city: String) throws -> Int? {
         guard let key = try requireActiveKey() else { throw Failure.notConfigured }
         _ = try Self.validateCity(city, in: baseCatalog)
         let dir = cacheDirectory(for: city)
+        if hasSignedCacheTrace(for: city) {
+            managedCities.insert(city)
+        }
         do {
+            try ensureExistingDirectoriesNotSymlinks(for: dir)
             guard let floor = try readFloor(in: dir) else {
-                if let raw = try readRegularFile(dir.appending(path: Self.envelopeFilename), limit: Self.maxEnvelopeBytes) {
-                    let verified = try Self.verifyEnvelope(
-                        raw,
-                        signingKey: key,
-                        city: city,
-                        build: build,
-                        now: clock(),
-                        minRevision: 1,
-                        catalog: baseCatalog
-                    )
-                    installed[city] = verified
-                    return verified.manifest.revision
+                if try readRegularFile(dir.appending(path: Self.envelopeFilename), limit: Self.maxEnvelopeBytes) != nil {
+                    managedCities.insert(city)
+                    throw Failure.storage
                 }
                 installed.removeValue(forKey: city)
                 return nil
             }
+            managedCities.insert(city)
             guard let raw = try readRegularFile(dir.appending(path: Self.envelopeFilename), limit: Self.maxEnvelopeBytes) else {
                 installed.removeValue(forKey: city)
                 return nil
@@ -480,7 +502,14 @@ final class LioPicksOverlayStore {
         guard let key = try requireActiveKey() else { throw Failure.notConfigured }
         _ = try Self.validateCity(city, in: baseCatalog)
         let dir = cacheDirectory(for: city)
+        if hasSignedCacheTrace(for: city) {
+            managedCities.insert(city)
+        }
+        try ensureExistingDirectoriesNotSymlinks(for: dir)
         let currentFloor = try readFloor(in: dir)
+        if currentFloor != nil {
+            managedCities.insert(city)
+        }
         let activeRevision = installed[city]?.manifest.revision ?? 0
         let minRevision = max(1, max(currentFloor?.revision ?? 0, activeRevision))
 
@@ -517,10 +546,19 @@ final class LioPicksOverlayStore {
         }
 
         try ensureDirectory(dir)
+        // Persist the monotonic floor watermark before writing envelope.json so a crash between
+        // the two writes never leaves a newer envelope ahead of an older floor. If a prior crash
+        // persisted floor.json at (revision, sha256) before envelope.json was written or loaded,
+        // retrying the same (revision, sha256) repairs envelope.json and populates installed[city]
+        // while preserving the idempotent `.unchanged(revision)` return value.
+        if !isSameAsFloor {
+            let nextFloor = FloorRecord(revision: verified.manifest.revision, sha256: verified.manifest.payloadSHA256)
+            try writeProtectedFile(nextFloor.encoded(), to: dir.appending(path: Self.floorFilename))
+            managedCities.insert(city)
+        }
         try writeProtectedFile(envelopeData, to: dir.appending(path: Self.envelopeFilename))
-        let nextFloor = FloorRecord(revision: verified.manifest.revision, sha256: verified.manifest.payloadSHA256)
-        try writeProtectedFile(nextFloor.encoded(), to: dir.appending(path: Self.floorFilename))
         installed[city] = verified
+        managedCities.insert(city)
         return isSameAsFloor ? .unchanged(verified.manifest.revision) : .adopted(verified.manifest.revision)
     }
 
@@ -562,37 +600,220 @@ final class LioPicksOverlayStore {
 
     private func ensureDirectory(_ directory: URL) throws {
         guard rootDirectory.isFileURL else { throw Failure.storage }
-        let manager = FileManager.default
         let buildDir = rootDirectory.appending(path: "b\(build)", directoryHint: .isDirectory)
+        let rootParent = rootDirectory.deletingLastPathComponent()
         do {
-            try manager.createDirectory(
-                at: directory,
-                withIntermediateDirectories: true,
-                attributes: [.posixPermissions: 0o700]
-            )
-            for target in [buildDir, directory] {
-                try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: target.path)
-                var resourceValues = URLResourceValues()
-                resourceValues.isExcludedFromBackup = true
-                var mutableURL = target
-                try mutableURL.setResourceValues(resourceValues)
+            try FileManager.default.createDirectory(at: rootParent, withIntermediateDirectories: true)
+        } catch {
+            throw Failure.storage
+        }
+        for target in [rootDirectory, buildDir, directory] {
+            try ensureProtectedDirectory(target)
+        }
+    }
+
+    private func ensureProtectedDirectory(_ target: URL) throws {
+        guard target.isFileURL else { throw Failure.storage }
+        let createResult: Int32 = target.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            var info = stat()
+            if lstat(path, &info) == 0 {
+                return (info.st_mode & S_IFMT) == S_IFDIR ? 0 : -1
             }
+            guard errno == ENOENT else { return -1 }
+            if mkdir(path, 0o700) == 0 {
+                return 0
+            }
+            if errno == EEXIST {
+                return lstat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFDIR ? 0 : -1
+            }
+            return -1
+        }
+        guard createResult == 0 else { throw Failure.storage }
+
+        let fd: Int32 = target.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            return open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        }
+        guard fd >= 0 else { throw Failure.storage }
+        defer { _ = close(fd) }
+        guard fchmod(fd, 0o700) == 0 else { throw Failure.storage }
+        do {
+            var resourceValues = URLResourceValues()
+            resourceValues.isExcludedFromBackup = true
+            var mutableURL = target
+            try mutableURL.setResourceValues(resourceValues)
         } catch {
             throw Failure.storage
         }
     }
 
+    private func ensureExistingDirectoriesNotSymlinks(for cityDir: URL) throws {
+        guard rootDirectory.isFileURL else { throw Failure.storage }
+        let buildDir = rootDirectory.appending(path: "b\(build)", directoryHint: .isDirectory)
+        for target in [rootDirectory, buildDir, cityDir] {
+            let status: Int32 = target.withUnsafeFileSystemRepresentation { path in
+                guard let path else { return -1 }
+                var info = stat()
+                if lstat(path, &info) == 0 {
+                    return (info.st_mode & S_IFMT) == S_IFDIR ? 0 : -1
+                }
+                return errno == ENOENT ? 1 : -1
+            }
+            if status == 1 { return }
+            if status != 0 { throw Failure.storage }
+        }
+    }
+
+    private func allCatalogCities() -> Set<String> {
+        Set(baseCatalog.entries.compactMap { entry -> String? in
+            guard !entry.isDevelopment, let city = entry.place.city,
+                  city.wholeMatch(of: /[a-z0-9_-]{1,64}/) != nil else {
+                return nil
+            }
+            return city
+        })
+    }
+
+    private func hasSignedCacheTrace(for city: String) -> Bool {
+        guard rootDirectory.isFileURL else { return false }
+        let buildDir = rootDirectory.appending(path: "b\(build)", directoryHint: .isDirectory)
+        let cityDir = cacheDirectory(for: city)
+        for target in [rootDirectory, buildDir] {
+            let state = lstatState(target)
+            switch state {
+            case .missing: return false
+            case .directory: continue
+            case .otherOrError: return true
+            }
+        }
+        return lstatState(cityDir) != .missing
+    }
+
+    private func diskManagedCities() -> Set<String> {
+        guard rootDirectory.isFileURL else { return [] }
+        switch lstatState(rootDirectory) {
+        case .missing: return []
+        case .directory: break
+        case .otherOrError: return allCatalogCities()
+        }
+        let buildDir = rootDirectory.appending(path: "b\(build)", directoryHint: .isDirectory)
+        switch lstatState(buildDir) {
+        case .missing: return []
+        case .directory: break
+        case .otherOrError: return allCatalogCities()
+        }
+        let fd: Int32 = buildDir.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            return open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        }
+        guard fd >= 0 else { return allCatalogCities() }
+        defer { _ = close(fd) }
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: buildDir.path) else {
+            return allCatalogCities()
+        }
+        var found: Set<String> = []
+        for name in names where (try? Self.validateCity(name, in: baseCatalog)) != nil {
+            found.insert(name)
+        }
+        return found
+    }
+
+    private enum LstatState {
+        case missing
+        case directory
+        case otherOrError
+    }
+
+    private func lstatState(_ url: URL) -> LstatState {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return .otherOrError }
+            var info = stat()
+            if lstat(path, &info) == 0 {
+                return (info.st_mode & S_IFMT) == S_IFDIR ? .directory : .otherOrError
+            }
+            return errno == ENOENT ? .missing : .otherOrError
+        }
+    }
+
     private func writeProtectedFile(_ data: Data, to destination: URL) throws {
+        guard destination.isFileURL else { throw Failure.storage }
+        let parent = destination.deletingLastPathComponent()
+        let tempURL = parent.appending(path: ".\(destination.lastPathComponent).tmp.\(UUID().uuidString)")
+
+        let fd: Int32 = tempURL.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            return open(path, O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW | O_CLOEXEC, 0o600)
+        }
+        guard fd >= 0 else { throw Failure.storage }
+        var fdClosed = false
+        var shouldUnlink = true
+        defer {
+            if !fdClosed { _ = close(fd) }
+            if shouldUnlink {
+                _ = tempURL.withUnsafeFileSystemRepresentation { path -> Int32 in
+                    guard let path else { return -1 }
+                    return unlink(path)
+                }
+            }
+        }
+
+        guard fchmod(fd, 0o600) == 0 else { throw Failure.storage }
+        let wroteAll = data.withUnsafeBytes { rawBuffer -> Bool in
+            guard let base = rawBuffer.baseAddress else { return rawBuffer.isEmpty }
+            var offset = 0
+            while offset < rawBuffer.count {
+                let written = write(fd, base.advanced(by: offset), rawBuffer.count - offset)
+                if written < 0 {
+                    if errno == EINTR { continue }
+                    return false
+                }
+                if written == 0 { return false }
+                offset += written
+            }
+            return true
+        }
+        guard wroteAll else { throw Failure.storage }
+        guard fsync(fd) == 0 else { throw Failure.storage }
+        fdClosed = true
+        guard close(fd) == 0 else { throw Failure.storage }
+
         do {
-            try data.write(to: destination, options: .atomic)
-            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: destination.path)
             var resourceValues = URLResourceValues()
             resourceValues.isExcludedFromBackup = true
-            var mutableURL = destination
-            try mutableURL.setResourceValues(resourceValues)
+            var mutableTemp = tempURL
+            try mutableTemp.setResourceValues(resourceValues)
         } catch {
             throw Failure.storage
         }
+
+        let destIsSafe: Bool = destination.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return false }
+            var info = stat()
+            if lstat(path, &info) == 0 {
+                return (info.st_mode & S_IFMT) == S_IFREG
+            }
+            return errno == ENOENT
+        }
+        guard destIsSafe else { throw Failure.storage }
+
+        let renamed: Int32 = tempURL.withUnsafeFileSystemRepresentation { src in
+            guard let src else { return -1 }
+            return destination.withUnsafeFileSystemRepresentation { dst in
+                guard let dst else { return -1 }
+                return rename(src, dst)
+            }
+        }
+        guard renamed == 0 else { throw Failure.storage }
+        shouldUnlink = false
+
+        let dirFD: Int32 = parent.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            return open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        }
+        guard dirFD >= 0 else { throw Failure.storage }
+        defer { _ = close(dirFD) }
+        guard fsync(dirFD) == 0 else { throw Failure.storage }
     }
 
     private func readFloor(in directory: URL) throws -> FloorRecord? {
@@ -603,24 +824,52 @@ final class LioPicksOverlayStore {
     }
 
     private func readRegularFile(_ url: URL, limit: Int) throws -> Data? {
-        let manager = FileManager.default
-        guard manager.fileExists(atPath: url.path) else { return nil }
-        do {
-            let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
-            guard values.isSymbolicLink != true, values.isRegularFile == true else { throw Failure.storage }
-            let handle = try FileHandle(forReadingFrom: url)
-            defer { try? handle.close() }
-            guard let data = try handle.read(upToCount: limit + 1), !data.isEmpty, data.count <= limit else {
-                throw Failure.storage
+        guard url.isFileURL else { throw Failure.storage }
+        var openError: Int32 = 0
+        let fd: Int32 = url.withUnsafeFileSystemRepresentation { path in
+            guard let path else {
+                openError = EINVAL
+                return -1
             }
-            return data
-        } catch let failure as Failure {
-            throw failure
-        } catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile {
-            return nil
-        } catch {
+            let handle = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+            if handle < 0 { openError = errno }
+            return handle
+        }
+        if fd < 0 {
+            if openError == ENOENT { return nil }
             throw Failure.storage
         }
+        defer { _ = close(fd) }
+
+        var info = stat()
+        guard fstat(fd, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG else {
+            throw Failure.storage
+        }
+        guard info.st_size > 0, info.st_size <= Int64(limit) else {
+            throw Failure.storage
+        }
+
+        let maxBytes = limit + 1
+        var data = Data()
+        data.reserveCapacity(min(Int(info.st_size), limit))
+        var chunk = [UInt8](repeating: 0, count: min(maxBytes, 16_384))
+        while data.count < maxBytes {
+            let want = min(chunk.count, maxBytes - data.count)
+            let count = chunk.withUnsafeMutableBytes { buffer -> Int in
+                guard let base = buffer.baseAddress else { return -1 }
+                return read(fd, base, want)
+            }
+            if count < 0 {
+                if errno == EINTR { continue }
+                throw Failure.storage
+            }
+            if count == 0 { break }
+            data.append(contentsOf: chunk[0..<count])
+        }
+        guard !data.isEmpty, data.count <= limit else {
+            throw Failure.storage
+        }
+        return data
     }
 
     nonisolated private static func parseManifest(

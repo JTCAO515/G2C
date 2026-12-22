@@ -165,15 +165,22 @@ struct LioPicksOverlayStoreTests {
         #expect(try reloaded.restore(city: "beijing") == 3)
         #expect(reloaded.verifiedOverlay(for: "beijing", asOf: now)?.entry(for: "bj_h1")?.editorialRecommended == true)
 
-        // Check directory permissions (0o700), file permissions (0o600), and backup exclusion.
+        // Check directory permissions (0o700), file permissions (0o600), and backup exclusion across all cache levels.
+        let buildDir = dir.appending(path: "b105", directoryHint: .isDirectory)
         let cityDir = store.cacheDirectory(for: "beijing")
-        let dirAttrs = try FileManager.default.attributesOfItem(atPath: cityDir.path)
-        #expect((dirAttrs[.posixPermissions] as? Int) == 0o700)
-        let dirValues = try cityDir.resourceValues(forKeys: [.isExcludedFromBackupKey])
-        #expect(dirValues.isExcludedFromBackup == true)
-        let envURL = cityDir.appending(path: "envelope.json")
-        let fileAttrs = try FileManager.default.attributesOfItem(atPath: envURL.path)
-        #expect((fileAttrs[.posixPermissions] as? Int) == 0o600)
+        for targetDir in [dir, buildDir, cityDir] {
+            let dirAttrs = try FileManager.default.attributesOfItem(atPath: targetDir.path)
+            #expect((dirAttrs[.posixPermissions] as? Int) == 0o700)
+            let dirValues = try targetDir.resourceValues(forKeys: [.isExcludedFromBackupKey])
+            #expect(dirValues.isExcludedFromBackup == true)
+        }
+        for filename in ["envelope.json", "floor.json"] {
+            let fileURL = cityDir.appending(path: filename)
+            let fileAttrs = try FileManager.default.attributesOfItem(atPath: fileURL.path)
+            #expect((fileAttrs[.posixPermissions] as? Int) == 0o600)
+            let fileValues = try fileURL.resourceValues(forKeys: [.isExcludedFromBackupKey])
+            #expect(fileValues.isExcludedFromBackup == true)
+        }
     }
 
     @Test func rejectsTamperedPayloadManifestSignatureAndStrictJSONViolations() throws {
@@ -194,7 +201,7 @@ struct LioPicksOverlayStoreTests {
             try LioPicksOverlayStore.verifyEnvelope(badPayload, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
         }
 
-        // Tampered manifest field (digest replaced without re-signing, matching tampered payload) fails signature check.
+        // Tampered manifest field (revision replaced without re-signing) fails signature check.
         let badManifest = try signEnvelope(
             privateKey: key,
             revision: 1,
@@ -498,5 +505,330 @@ struct LioPicksOverlayStoreTests {
             try await noKeyStore.refresh(city: "beijing")
         }
         #expect(!called.withLock { $0 })
+
+        // Invalid origin leaves store disabled with nil signingKey and never calls fetch.
+        let badOriginStore = LioPicksOverlayStore(
+            build: 105,
+            publicKey: Curve25519.Signing.PrivateKey().publicKey.rawRepresentation,
+            origin: URL(string: "http://example.com"),
+            fetch: { _, _ in
+                called.withLock { $0 = true }
+                return Data()
+            }
+        )
+        #expect(!badOriginStore.isConfigured)
+        #expect(!badOriginStore.canRefresh)
+        #expect(badOriginStore.configurationFailure == .invalidOrigin)
+        await #expect(throws: LioPicksOverlayStore.Failure.invalidOrigin) {
+            try await badOriginStore.refresh(city: "beijing")
+        }
+        #expect(!called.withLock { $0 })
+    }
+
+    @Test @MainActor func rejectsDanglingSymlinksMissingFloorAndRepairsFloorFirstCrash() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = sampleCatalog()
+        let now = Date(timeIntervalSince1970: TimeInterval(Self.baseTime))
+        let baseData = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON()),\"sh_h1\":\(verifiedEntryJSON())}")
+        let baseOverlay = try LioPicksOverlay.decode(from: baseData)
+        let rev3Data = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON())}")
+        let rev3Env = try signEnvelope(privateKey: key, revision: 3, overlayData: rev3Data)
+        let rev2Env = try signEnvelope(privateKey: key, revision: 2, overlayData: rev3Data)
+
+        // 1. Dangling symlink floor.json fails closed in restore, install, and mergedOverlay.
+        do {
+            let dir = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            let cityDir = store.cacheDirectory(for: "beijing")
+            try FileManager.default.createDirectory(at: cityDir, withIntermediateDirectories: true)
+            try FileManager.default.createSymbolicLink(
+                atPath: cityDir.appending(path: "floor.json").path,
+                withDestinationPath: dir.appending(path: "nonexistent-floor").path
+            )
+            // Fresh store without calling restore must still refuse to fall back to baseOverlay.
+            let preRestore = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: "beijing", asOf: now)
+            #expect(preRestore.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(preRestore.item(id: "sh_h1")?.editorialRecommended == true)
+
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try store.restore(city: "beijing")
+            }
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try store.install(rev3Env, city: "beijing")
+            }
+            let afterRestore = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: nil, asOf: now)
+            #expect(afterRestore.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(afterRestore.item(id: "sh_h1")?.editorialRecommended == true)
+        }
+
+        // 2. Dangling symlink envelope.json fails closed in restore and mergedOverlay (with or without floor.json).
+        do {
+            let dir = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(try store.install(rev3Env, city: "beijing") == .adopted(3))
+            let envURL = store.cacheDirectory(for: "beijing").appending(path: "envelope.json")
+            try FileManager.default.removeItem(at: envURL)
+            try FileManager.default.createSymbolicLink(
+                atPath: envURL.path,
+                withDestinationPath: dir.appending(path: "nonexistent-envelope").path
+            )
+            let reloaded = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try reloaded.restore(city: "beijing")
+            }
+            #expect(reloaded.verifiedOverlay(for: "beijing") == nil)
+            let resolved = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: reloaded, city: "beijing", asOf: now)
+            #expect(resolved.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(resolved.item(id: "sh_h1")?.editorialRecommended == true)
+        }
+
+        // 3. envelope.json present while floor.json is missing fails closed (never falls back to minRevision 1).
+        do {
+            let dir = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(try store.install(rev3Env, city: "beijing") == .adopted(3))
+            try FileManager.default.removeItem(at: store.cacheDirectory(for: "beijing").appending(path: "floor.json"))
+
+            let reloaded = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(throws: LioPicksOverlayStore.Failure.storage) {
+                try reloaded.restore(city: "beijing")
+            }
+            #expect(reloaded.verifiedOverlay(for: "beijing") == nil)
+            #expect(reloaded.revision(for: "beijing") == nil)
+            let resolved = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: reloaded, city: "beijing", asOf: now)
+            #expect(resolved.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(resolved.item(id: "sh_h1")?.editorialRecommended == true)
+        }
+
+        // 4. Crash after floor.json write leaves floor ahead of missing envelope.json;
+        // rollback is blocked and retrying the same (rev, sha256) repairs envelope.json idempotently.
+        do {
+            let dir = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(try store.install(rev3Env, city: "beijing") == .adopted(3))
+            let envURL = store.cacheDirectory(for: "beijing").appending(path: "envelope.json")
+            try FileManager.default.removeItem(at: envURL)
+
+            let reloaded = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+            #expect(try reloaded.restore(city: "beijing") == nil)
+            let whileMissing = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: reloaded, city: nil, asOf: now)
+            #expect(whileMissing.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(whileMissing.item(id: "sh_h1")?.editorialRecommended == true)
+
+            #expect(throws: LioPicksOverlayStore.Failure.revisionRollback) {
+                try reloaded.install(rev2Env, city: "beijing")
+            }
+            #expect(try reloaded.install(rev3Env, city: "beijing") == .unchanged(3))
+            #expect(reloaded.revision(for: "beijing") == 3)
+            #expect(FileManager.default.fileExists(atPath: envURL.path))
+        }
+    }
+
+    @Test @MainActor func revokedCityNeverFallsBackToBaseOverlayAfterExpiryRecheckOrCorruption() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = sampleCatalog()
+        let issued = Self.baseTime
+        let expires = Self.baseTime + 3_600
+        var clockNow = Date(timeIntervalSince1970: TimeInterval(issued + 10))
+
+        let baseData = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON()),\"sh_h1\":\(verifiedEntryJSON())}")
+        let baseOverlay = try LioPicksOverlay.decode(from: baseData)
+        let revokedData = makeOverlayData(
+            generatedOn: "2026-12-23",
+            entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON(recommended: false, reason: nil, status: "unknown", hours: nil, verifiedOn: nil, reviewDueOn: nil))}"
+        )
+        let revokedEnv = try signEnvelope(
+            privateKey: key,
+            revision: 6,
+            issuedAt: issued,
+            expiresAt: expires,
+            overlayData: revokedData
+        )
+
+        let store = LioPicksOverlayStore(
+            directory: dir,
+            build: 105,
+            publicKey: key.publicKey.rawRepresentation,
+            baseCatalog: catalog,
+            clock: { clockNow }
+        )
+        #expect(try store.install(revokedEnv, city: "beijing") == .adopted(6))
+
+        // While valid: Beijing is revoked, Shanghai from baseOverlay stays intact.
+        let activeMerged = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: nil, asOf: clockNow)
+        #expect(activeMerged.item(id: "bj_h1")?.editorialRecommended == false)
+        #expect(activeMerged.item(id: "bj_h1")?.hasVerifiedBadge(asOf: dayDate(2026, 12, 23)) == false)
+        #expect(activeMerged.item(id: "sh_h1")?.editorialRecommended == true)
+
+        // After expiry: Beijing must NOT resurrect from baseOverlay (single-city or multi-city merge).
+        clockNow = Date(timeIntervalSince1970: TimeInterval(expires))
+        for cityArg in [Optional("beijing"), nil] {
+            let expiredMerged = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: cityArg, asOf: clockNow)
+            #expect(expiredMerged.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(expiredMerged.item(id: "bj_h1")?.hasVerifiedBadge(asOf: dayDate(2026, 12, 23)) == false)
+            #expect(expiredMerged.item(id: "sh_h1")?.editorialRecommended == true)
+        }
+
+        // After recheck() drops the expired in-memory snapshot: still never resurrects from baseOverlay.
+        store.recheck()
+        #expect(store.verifiedOverlay(for: "beijing") == nil)
+        for cityArg in [Optional("beijing"), nil] {
+            let afterRecheck = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: store, city: cityArg, asOf: clockNow)
+            #expect(afterRecheck.item(id: "bj_h1")?.editorialRecommended == false)
+            #expect(afterRecheck.item(id: "bj_h1")?.hasVerifiedBadge(asOf: dayDate(2026, 12, 23)) == false)
+            #expect(afterRecheck.item(id: "sh_h1")?.editorialRecommended == true)
+        }
+
+        // Fresh store with corrupted envelope.json: never resurrects from baseOverlay (before or after restoreOverlay).
+        let envURL = store.cacheDirectory(for: "beijing").appending(path: "envelope.json")
+        try Data("corrupted".utf8).write(to: envURL, options: .atomic)
+        let corruptStore = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { clockNow })
+        let beforeRestore = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: corruptStore, city: nil, asOf: clockNow)
+        #expect(beforeRestore.item(id: "bj_h1")?.editorialRecommended == false)
+        #expect(beforeRestore.item(id: "sh_h1")?.editorialRecommended == true)
+        #expect(corruptStore.restoreOverlay(for: "beijing") == .empty)
+        let afterRestore = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: corruptStore, city: "beijing", asOf: clockNow)
+        #expect(afterRestore.item(id: "bj_h1")?.editorialRecommended == false)
+        #expect(afterRestore.item(id: "sh_h1")?.editorialRecommended == true)
+
+        // Corrupted floor.json: restore throws storage and mergedOverlay still strips Beijing from baseOverlay.
+        let floorURL = store.cacheDirectory(for: "beijing").appending(path: "floor.json")
+        try Data("{bad".utf8).write(to: floorURL, options: .atomic)
+        let corruptFloorStore = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { clockNow })
+        #expect(throws: LioPicksOverlayStore.Failure.storage) {
+            try corruptFloorStore.restore(city: "beijing")
+        }
+        let afterCorruptFloor = LioPicksCatalog(base: catalog, overlay: baseOverlay).resolved(using: corruptFloorStore, city: "beijing", asOf: clockNow)
+        #expect(afterCorruptFloor.item(id: "bj_h1")?.editorialRecommended == false)
+        #expect(afterCorruptFloor.item(id: "sh_h1")?.editorialRecommended == true)
+    }
+
+    @Test @MainActor func mergesMultipleCitiesViaNilCitySelector() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = sampleCatalog()
+        let now = Date(timeIntervalSince1970: TimeInterval(Self.baseTime))
+        let store = LioPicksOverlayStore(directory: dir, build: 105, publicKey: key.publicKey.rawRepresentation, baseCatalog: catalog, clock: { now })
+
+        let bjRevoked = makeOverlayData(
+            generatedOn: "2026-12-23",
+            entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON(recommended: false, reason: nil, status: "unknown", hours: nil, verifiedOn: nil, reviewDueOn: nil))}"
+        )
+        let shActive = makeOverlayData(
+            generatedOn: "2026-12-24",
+            entriesJSON: "{\"sh_h1\":\(verifiedEntryJSON(reason: "Bund view"))}"
+        )
+        let bjEnv = try signEnvelope(privateKey: key, city: "beijing", revision: 2, overlayData: bjRevoked)
+        let shEnv = try signEnvelope(privateKey: key, city: "shanghai", revision: 3, overlayData: shActive)
+        #expect(try store.install(bjEnv, city: "beijing") == .adopted(2))
+        #expect(try store.install(shEnv, city: "shanghai") == .adopted(3))
+
+        let baseOverlay = try LioPicksOverlay.decode(from: makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON())}"))
+        let merged = store.mergedOverlay(with: baseOverlay, city: nil, asOf: now)
+        let resolved = LioPicksCatalog(base: catalog, overlay: merged)
+        #expect(resolved.item(id: "bj_h1")?.editorialRecommended == false)
+        #expect(resolved.item(id: "sh_h1")?.editorialRecommended == true)
+        #expect(resolved.item(id: "sh_h1")?.editorial.reason == "Bund view")
+        #expect(merged.generatedOn?.description == "2026-12-24")
+    }
+
+    @Test func rejectsInvalidNumericTypesLimitsBase64SignaturesHexAndLifetime() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = sampleCatalog()
+        let now = Date(timeIntervalSince1970: TimeInterval(Self.baseTime))
+        let overlayData = makeOverlayData(entriesJSON: "{\"bj_h1\":\(verifiedEntryJSON())}")
+        let validEnv = try signEnvelope(privateKey: key, overlayData: overlayData)
+        let validText = String(decoding: validEnv, as: UTF8.self)
+
+        // Non-integer manifest numbers (float, scientific, negative, string, bool, zero).
+        let badRevisions = ["1.0", "1e5", "-1", "\"1\"", "true", "0"]
+        for bad in badRevisions {
+            let patched = Data(validText.replacingOccurrences(of: "\"revision\":1", with: "\"revision\":\(bad)").utf8)
+            #expect(throws: LioPicksOverlayStore.Failure.invalidRevision) {
+                try LioPicksOverlayStore.verifyEnvelope(patched, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+            }
+        }
+        let badMinBuild = Data(validText.replacingOccurrences(of: "\"min_build\":105", with: "\"min_build\":105.0").utf8)
+        #expect(throws: LioPicksOverlayStore.Failure.invalidMinBuild) {
+            try LioPicksOverlayStore.verifyEnvelope(badMinBuild, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+        let badIssuedAt = Data(validText.replacingOccurrences(of: "\"issued_at\":\(Self.baseTime - 60)", with: "\"issued_at\":\(Self.baseTime - 60).5").utf8)
+        #expect(throws: LioPicksOverlayStore.Failure.invalidLifetime) {
+            try LioPicksOverlayStore.verifyEnvelope(badIssuedAt, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+
+        // Empty and oversized envelopes.
+        #expect(throws: LioPicksOverlayStore.Failure.tooLarge) {
+            try LioPicksOverlayStore.verifyEnvelope(Data(), publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+        #expect(throws: LioPicksOverlayStore.Failure.tooLarge) {
+            try LioPicksOverlayStore.verifyEnvelope(
+                Data(repeating: 0x20, count: LioPicksOverlayStore.maxEnvelopeBytes + 1),
+                publicKey: key.publicKey.rawRepresentation,
+                city: "beijing",
+                build: 105,
+                now: now,
+                catalog: catalog
+            )
+        }
+
+        // Oversized decoded payload (> 1_048_576 bytes) inside an envelope under maxEnvelopeBytes.
+        let oversizedPayload = Data(repeating: 0x61, count: LioPicksOverlayStore.maxOverlayBytes + 1)
+        let oversizedPayloadEnv = try signEnvelope(privateKey: key, overlayData: oversizedPayload)
+        #expect(oversizedPayloadEnv.count <= LioPicksOverlayStore.maxEnvelopeBytes)
+        #expect(throws: LioPicksOverlayStore.Failure.tooLarge) {
+            try LioPicksOverlayStore.verifyEnvelope(oversizedPayloadEnv, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+
+        // Non-canonical Base64 (whitespace and non-zero unused padding bits).
+        let payloadB64 = overlayData.base64EncodedString()
+        let spacedPayload = Data(validText.replacingOccurrences(of: "\"payload\":\"\(payloadB64)\"", with: "\"payload\":\"\(payloadB64)\\n\"").utf8)
+        #expect(throws: LioPicksOverlayStore.Failure.invalidBase64) {
+            try LioPicksOverlayStore.verifyEnvelope(spacedPayload, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+        let nonCanonicalBytes = Data([0x7b, 0x7d]) // "{}" -> base64 "e30=", unused pad bits make "e31=" non-canonical
+        let nonCanonicalEnv = try signEnvelope(privateKey: key, overlayData: nonCanonicalBytes)
+        let nonCanonicalText = String(decoding: nonCanonicalEnv, as: UTF8.self)
+            .replacingOccurrences(of: "\"payload\":\"e30=\"", with: "\"payload\":\"e31=\"")
+        #expect(throws: LioPicksOverlayStore.Failure.invalidBase64) {
+            try LioPicksOverlayStore.verifyEnvelope(Data(nonCanonicalText.utf8), publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+
+        // 63-byte and 65-byte signatures rejected.
+        for length in [63, 65] {
+            let wrongLenSigEnv = try signEnvelope(privateKey: key, overlayData: overlayData, signatureOverride: Data(repeating: 0x01, count: length))
+            #expect(throws: LioPicksOverlayStore.Failure.invalidSignature) {
+                try LioPicksOverlayStore.verifyEnvelope(wrongLenSigEnv, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+            }
+        }
+
+        // Uppercase hex payload_sha256 rejected even when properly signed.
+        let upperDigest = LioPicksOverlayStore.sha256Hex(overlayData).uppercased()
+        let upperDigestEnv = try signEnvelope(privateKey: key, overlayData: overlayData, digestOverride: upperDigest)
+        #expect(throws: LioPicksOverlayStore.Failure.invalidDigest) {
+            try LioPicksOverlayStore.verifyEnvelope(upperDigestEnv, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+        }
+
+        // Invalid lifetimes: expires_at <= issued_at and > 30 days.
+        for badExpiry in [Self.baseTime - 60, Self.baseTime - 61, (Self.baseTime - 60) + LioPicksOverlayStore.maxLifetimeSeconds + 1] {
+            let badLifeEnv = try signEnvelope(privateKey: key, issuedAt: Self.baseTime - 60, expiresAt: badExpiry, overlayData: overlayData)
+            #expect(throws: LioPicksOverlayStore.Failure.invalidLifetime) {
+                try LioPicksOverlayStore.verifyEnvelope(badLifeEnv, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog)
+            }
+        }
+        let maxLifeEnv = try signEnvelope(
+            privateKey: key,
+            issuedAt: Self.baseTime - 60,
+            expiresAt: (Self.baseTime - 60) + LioPicksOverlayStore.maxLifetimeSeconds,
+            overlayData: overlayData
+        )
+        #expect(try LioPicksOverlayStore.verifyEnvelope(maxLifeEnv, publicKey: key.publicKey.rawRepresentation, city: "beijing", build: 105, now: now, catalog: catalog).manifest.revision == 1)
     }
 }
