@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import logging
 import re
+import unicodedata
 from zoneinfo import ZoneInfo
 
 from cj_agent.lio_intake_optional_schema import SYSTEM as FACTS_SYSTEM,OptionalIntake
@@ -165,9 +166,15 @@ _WRITE=re.compile(SAVE_LANGUAGE.pattern+r'|存(?:下|到|档)?',re.I)
 # closed benign non-write clause. No blacklist fall-through can authorize a write.
 _WRITE_TRIGGER=re.compile(
     _WRITE.pattern
-    +r'|\brecord(?:s|ed|ing)?\b'
-    +r'|(?:加|添|放)(?:入|到)[^。！？.!?]{0,16}行程'
-    +r'|\badd(?:s|ed|ing)?\s+(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))\s+to\b',re.I)
+    +r'|\b(?:record|bookmark)(?:s|ed|ing)?\b'
+    +r'|\b(?:archiv|fil)(?:e|es|ed|ing)\b'
+    +r'|\bcommit(?:s|ted|ting)?\b'
+    +r'|\bpin(?:s|ned|ning)?\b'
+    +r'|\blog(?:s|ged|ging)?\b'
+    +r'|\badd(?:s|ed|ing)?\s+(?:(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))\s+)?to\b',re.I)
+_ZH_WRITE_INTO=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|存|写)(?:入|到|进)')
+_ZH_WRITE_TARGET=re.compile(r'行程|日程|账户|账号|云端|计划|trips?',re.I)
+_ZH_WRITE_SENT_BREAK=re.compile(r'[。！？.!?\n;；]')
 _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不",re.I)
 _APPROVAL=re.compile(r'\b(?:permission|consent(?:ed)?|agreed?|authori[sz](?:ation|ed?)|approval|approved?|confirm(?:ed|ation)?)\b|授权|同意|许可|确认|批准|允许|确定(?=[^。！？,，；;]{0,16}(?:行程|计划))',re.I)
 _ASK_USER=re.compile(r'\b(?:ask(?:ing)?|check(?:ing)? with|consult(?:ing)?)\s+(?:me|us)\b|(?:询问|问问?|征询)(?:一下|过)?我(?:们)?',re.I)
@@ -177,9 +184,78 @@ _MEDIA_OBJECT=re.compile(
 _NON_COMMAND_WRITE=re.compile(
     r'\b(?:apple|grocery|book|department|convenience)\s+store\b'
     r'|\bstore\s+(?:luggage|bags?|suitcases?)\b'
-    r'|\bsaved\s+(?:trips?|itinerar(?:y|ies)|plans?|maps?|places?)\b'
-    r'|已保存的[\u4e00-\u9fff]{1,6}'
+    r'|(?P<saved_en>\bsaved\s+(?:trips?|itinerar(?:y|ies)|plans?|maps?|places?)\b)'
+    r'|(?P<saved_zh>已保存的[\u4e00-\u9fff]{1,6})'
     r'|(?<!保)存(?='+_MEDIA_OBJECT.pattern+r')',re.I)
+_EN_PUT_VERB=re.compile(
+    r'\b(?:add|bookmark|insert|append|attach|record|upload|sync)(?:s|ed|ing)?\b'
+    r'|\b(?:plac|archiv|fil|includ|mov|stor|writ)(?:e|es|ed|ing)\b'
+    r'|\bsav(?:e|es|ing)\b'
+    r'|\b(?:put(?:s|ting)?|keep(?:s|ing)?|kept|stick(?:s|ing)?|drop(?:s|ped|ping)?|push(?:es|ed|ing)?|wrote|written)\b'
+    r'|\b(?:commit(?:s|ted|ting)?|pin(?:s|ned|ning)?|log(?:s|ged|ging)?)\b'
+    r'|\bcop(?:y|ies|ied|ying)\b',re.I)
+_ZH_PUT_VERB=re.compile(r'(?:加|添|放|记|收藏|收录|同步|上传|登记|移|移动|复制|插入|存|写)(?:入|到|进|至|于|在)')
+_MASK_SENT_BREAK=re.compile(r'[。！？.!?;；\n]')
+_QUOTE_CLOSE={'“':'”','「':'」','『':'』','‘':'’','"':'"',"'":"'"}
+
+
+def _has_zh_write_into_target(text):
+    if _ZH_WRITE_INTO.search(text) is None:return False
+    for sent in _ZH_WRITE_SENT_BREAK.split(text):
+        found=_ZH_WRITE_INTO.search(sent)
+        if found is not None and _ZH_WRITE_TARGET.search(sent,found.end()) is not None:
+            return True
+    return False
+
+
+def _has_write_trigger(text):
+    return _WRITE_TRIGGER.search(text) is not None or _has_zh_write_into_target(text)
+
+
+def _is_closed_quote_span(text,start,end):
+    if end-start<2 or text[start] not in _QUOTE_CLOSE:return False
+    stack=[]
+    for idx in range(start,end):
+        ch=text[idx]
+        if ch in ("'",'’') and idx>0 and idx+1<len(text) and text[idx-1].isalnum() and text[idx+1].isalnum():continue
+        if idx>0 and text[idx-1]=='\\' and ch in ('"',"'",'“','”','「','」','『','』','‘','’'):continue
+        if stack and ch==stack[-1]:
+            stack.pop()
+            if not stack:
+                return idx==end-1
+        elif ch in _QUOTE_CLOSE:
+            stack.append(_QUOTE_CLOSE[ch])
+    return False
+
+
+def _mask_non_command_write(text):
+    out=[]
+    pos=0
+    en_write_seen=False
+    zh_write_seen=False
+    for match in _NON_COMMAND_WRITE.finditer(text):
+        start,end=match.span()
+        chunk=text[pos:start]
+        if chunk:
+            breaks=_MASK_SENT_BREAK.split(chunk)
+            if len(breaks)>1:
+                en_write_seen=False
+                zh_write_seen=False
+                tail=breaks[-1]
+            else:
+                tail=chunk
+            if not en_write_seen and _EN_PUT_VERB.search(tail):
+                en_write_seen=True
+            if not zh_write_seen and _ZH_PUT_VERB.search(tail):
+                zh_write_seen=True
+            out.append(chunk)
+        if (match.group('saved_en') and en_write_seen) or (match.group('saved_zh') and zh_write_seen):
+            out.append(match[0])
+        else:
+            out.append(' '*(end-start))
+        pos=end
+    out.append(text[pos:])
+    return ''.join(out)
 
 _EN_OTHER_HEAD=(r'(?:hotels?|rooms?|accommodation|reservations?|bookings?|flights?|trains?|tickets?|visas?|orders?|'
                 r'payments?|charges?|ferr(?:y|ies)|airport transfers?|bus(?:es)?|shuttles?)')
@@ -199,19 +275,17 @@ _EN_CONSTRAINT_NOUN=(r'(?:museums?|temples?|parks?|shopping|crowds?|queues?|subw
                      r'too\s+early|too\s+late|photos?|far|long)')
 _ZH_CONSTRAINT_ITEM=(r'(?:去博物馆|坐地铁|安排地铁|参观|太早出门|早起|走太远|爬楼梯|吃辣|吃肉|吃海鲜|喝酒|拍照)')
 
-# Paired aside patterns: innermost first so nested interruptions are inspected independently.
+# Paired aside patterns: single-pass stack parser scans only delimiters and sentence breaks.
 _SENTENCE_SPLIT=re.compile(r'[。！!\n;；]|(?<!\.)\.(?!\.)')
-_PAIRED_ASIDE=re.compile(
-    r'\(([^()]*)\)|（([^（）]*)）|——([^—\n。！!？?;；]+)——|—([^—\n。！!？?;；]+)—'
-    r'|––([^–\n。！!？?;；]+)––|–([^–\n。！!？?;；]+)–')
+_ASIDE_TOKEN=re.compile(r'——|––|[()（）—–\n。！!？?;；]')
 _BENIGN_ASIDE=re.compile(
     r'\s*(?:still|as\s+yet|early|return|please|more\s+importantly|the\s+return\s+leg|'
     rf'(?:or|and)\s+{_EN_OTHER_NP}|'
     rf'或(?:者)?\s*{_ZH_OTHER_NP}|明早的|明晚的预订|明日抵达|明天抵达|坦白说)\s*',re.I)
 
-# Unconditional bare save commands (fullmatch only; zero unknown trailing/leading words).
+# Unconditional bare save commands (fullmatch only; zero unknown trailing/leading words or modifiers).
 _EN_SAVE_CORE=(
-    r'(?:save|store)\s+(?:it|this|(?:this|the|my)\s+(?:(?!(?:later|tomorrow|next|draft|unsaved|pending|tentative|proposed|approved|unconfirmed|cancelled|canceled|other|second|wait|hold|first)\b)[a-z]+\s+)?(?:trip|plan|itinerary))'
+    r'(?:save|store)\s+(?:it|this|(?:this|the|my)\s+(?:trip|plan|itinerary))'
     r'(?:\s+(?:to|in)\s+(?:my\s+account|my\s+trips|the\s+trips\s+tab|(?:my\s+|the\s+)?(?:trips?|itinerary)(?:\s+tab)?))?'
     r'|(?:save|store)\s+(?:it\s+|this\s+)?(?:to|in)\s+(?:my\s+|the\s+)?(?:trips?|itinerary)(?:\s+tab)?')
 _EN_SAVE_TAIL=r'(?:\s+(?:for\s+me|for\s+us|please|now|right\s+now|immediately|anyway|too))*'
@@ -223,10 +297,9 @@ _EN_BARE_SAVE=re.compile(
     rf'(?:\s+on\s+(?:usd|rmb|cny|eur|gbp)\s+\d+\s+a\s+day)?{_EN_SAVE_TAIL}'
     rf"|don't\s+forget\s+to\s+(?:{_EN_SAVE_CORE}){_EN_SAVE_TAIL}",re.I)
 
-_ZH_CITY_MOD=r'(?:(?!(?:明天|今天|稍后|晚点|回头|暂缓|待定|草稿|取消|未定|确认|同意|授权|许可|批准|不|别|没|未))[\u4e00-\u9fff]){2,6}'
 _ZH_SAVE_CORE=(
-    rf'(?:把(?:这份|这个|我的)?(?:{_ZH_CITY_MOD})?行程)?'
-    rf'保存(?:这份行程|这个行程|(?:{_ZH_CITY_MOD})?行程|到(?:我的)?\s*(?:行程|trips?)(?:页|里)?)?(?:一下|吧)?')
+    r'(?:把(?:这份|这个|我的)?行程)?'
+    r'保存(?:这份行程|这个行程|行程|到(?:我的)?\s*(?:行程|trips?)(?:页|里)?)?(?:一下|吧)?')
 _ZH_SAVE_LEAD=r'(?:(?:请|麻烦|现在|直接|立即|马上|就|那就|并|并且|然后)\s*)*'
 _ZH_TRIP_TARGET=r'(?:(?:不去|不坐|不要安排)[\u4e00-\u9fff]{1,6}的?)?[\u4e00-\u9fff]{0,8}(?:(?:一|1)[日天]游|行程|旅行|旅游|攻略)'
 _ZH_BARE_SAVE=re.compile(
@@ -342,12 +415,33 @@ _EXPLICIT_SAVED_ASSENT=re.compile(r'我(?:已经|已)(?:明确)?(?:同意|确认
 
 _CLAUSE_SPLIT=re.compile(
     r'[,，:：—–]|\s+(?:but|however|then)\s+'
-    r'|(?<!\bplan)\s+and\s+(?=[^,，]*\b(?:save|store|i|we|this|the\s+(?:plan|itinerary)|my\s+(?:hotel|payment|visa|ticket)|no\s+subway|check|visit|book|buy|collect|apply|issue|pay)\b)'
     r'|\s+(?=nor\s+(?:do|have|is|are)\b)'
     r'|但是|不过'
     r'|(?<=.)\s*(?=(?:并|并且|然后)(?:请|直接|立即|把|保存(?:$|[^一-龥]|这份|这个|行程|一下|吧|到)))',re.I)
+_AND_SPLIT=re.compile(r'(?<!\bplan)\s+and\s+',re.I)
+_AND_CLAUSE_TRIGGER=re.compile(
+    r'\b(?:save|store|i|we|this|the\s+(?:plan|itinerary)|my\s+(?:hotel|payment|visa|ticket)|no\s+subway|check|visit|book|buy|collect|apply|issue|pay)\b',re.I)
 _EDGE_JOIN=re.compile(r'^(?:(?:and|but|however|then|so|also)\s+|(?:并|并且|然后|但是|不过|而且)\s*)+',re.I)
 _TRAILING_JOIN=re.compile(r'\s+(?:and|then)$',re.I)
+_TRAILING_AND=re.compile(r'\s+and$',re.I)
+_EN_OTHER_TAIL_RE=re.compile(rf'{_EN_OTHER_NP}$',re.I)
+_ZH_OTHER_TAIL_RE=re.compile(rf'{_ZH_OTHER_NP}$',re.I)
+_EN_OTHER_NP_RE=re.compile(_EN_OTHER_NP,re.I)
+_ZH_OTHER_NP_RE=re.compile(_ZH_OTHER_NP)
+_EN_OTHER_ITEM_FULL=re.compile(rf'(?:(?:or|and|nor)\s+)?{_EN_OTHER_NP}(?:\s+yet)?',re.I)
+_ZH_OTHER_ITEM_FULL=re.compile(rf'(?:[或和与及]\s*)?{_ZH_OTHER_NP}',re.I)
+_EN_AFTER_MEAL=re.compile(r'after\s+(?:breakfast|lunch|dinner)',re.I)
+_EN_AS_YET=re.compile(r'as\s+yet',re.I)
+_EN_HAVE_NOT=re.compile(r'(?:i|we)\s+have\s+not',re.I)
+_EN_HAVE_NOT_PART=re.compile(r'(?:confirmed|approved|authori[sz]ed)\s+'+_EN_OTHER_NP+r'(?:\s+yet)?',re.I)
+_ZH_HAVE_NOT=re.compile(r'我(?:们)?(?:还没|还没有|尚未|暂未|不)')
+_ZH_HAVE_NOT_PART=re.compile(r'(?:确认|同意|批准)'+_ZH_OTHER_NP)
+_EN_WAIT_TAIL=re.compile(r'(?:for\s+my\s+confirmation|until\s+i\s+approve)\s+before\s+checking\s+in',re.I)
+_EN_PLEASE_WAIT=re.compile(r'(?:please\s+)?wait',re.I)
+_EN_CONSTRAINT_CUE=re.compile(r'\b(?:without|with\s+no)\b',re.I)
+_ZH_SAME_SENT_COND_LEAD=re.compile(r'^(?:等|等到|只有)')
+_ZH_SELF_APPROVAL_LEAD=re.compile(r'^我(?:明确)?(?:同意|确认|批准|授权)')
+_ZH_CHAR_RE=re.compile(r'[\u4e00-\u9fff]')
 
 
 def _collapse_cjk_spaces(text):
@@ -358,44 +452,155 @@ def _is_bare_save_clause(clause):
     return _EN_BARE_SAVE.fullmatch(clause) is not None or _ZH_BARE_SAVE.fullmatch(clause) is not None
 
 
+def _split_and_segment(seg):
+    matches=list(_AND_SPLIT.finditer(seg))
+    if not matches:
+        return [seg]
+    pieces=[]
+    start=0
+    for m in matches:
+        pieces.append(seg[start:m.start()])
+        start=m.end()
+    pieces.append(seg[start:])
+    # Single right-to-left pass: split at `and` iff any later piece in this comma-free
+    # segment contains a clause-trigger word (strict O(n) replacement for unbounded lookahead).
+    split_after=[False]*(len(pieces)-1)
+    seen_trigger=False
+    for i in range(len(pieces)-1,0,-1):
+        if not seen_trigger and _AND_CLAUSE_TRIGGER.search(pieces[i]):
+            seen_trigger=True
+        split_after[i-1]=seen_trigger
+    result=[]
+    buf_start=0
+    for i,do_split in enumerate(split_after):
+        if do_split:
+            result.append(seg[buf_start:matches[i].start()])
+            buf_start=matches[i].end()
+    result.append(seg[buf_start:])
+    return result
+
+
 def _split_top_clauses(sentence):
     # Split clauses while keeping coordinated other-matter noun lists intact
     # ("my flight, my room, or the ferry", "hotel and flight", "酒店、车票和航班")
-    # and dropping only exact non-trailing benign interjections ("more importantly", "as yet", "坦白说", "after lunch").
-    split_parts=[part.strip() for part in _CLAUSE_SPLIT.split(sentence) if part.strip()]
-    raw=[_TRAILING_JOIN.sub('',part) if idx+1<len(split_parts) else part for idx,part in enumerate(split_parts)]
-    merged=[]
+    # and dropping only exact benign interjections inside their narrow grammatical frames.
+    split_parts=[]
+    for seg in _CLAUSE_SPLIT.split(sentence):
+        if not seg:continue
+        if 'and' in seg.lower():
+            for sub in _split_and_segment(seg):
+                stripped=sub.strip()
+                if stripped:
+                    split_parts.append(stripped)
+        else:
+            stripped=seg.strip()
+            if stripped:
+                split_parts.append(stripped)
+    raw=[]
+    raw_had_and=[]
+    n_split=len(split_parts)
+    for idx,part in enumerate(split_parts):
+        if idx+1<n_split:
+            had_and=_TRAILING_AND.search(part) is not None
+            raw.append(_TRAILING_JOIN.sub('',part))
+            raw_had_and.append(had_and)
+        else:
+            raw.append(part)
+            raw_had_and.append(False)
+    merged_parts=[]
+    prev_tail_en_other=False
+    prev_tail_zh_other=False
+    prev_has_write=False
+    prev_last_part=''
+    prev_had_and=False
     for idx,part in enumerate(raw):
         if not part:continue
-        if (merged and idx+1<len(raw)
-                and re.fullmatch(r'(?:more\s+importantly|as\s+yet|坦白说|after\s+(?:breakfast|lunch|dinner))',part,re.I)):
+        if merged_parts and idx+1<len(raw):
+            nxt=raw[idx+1]
+            if (_EN_AFTER_MEAL.fullmatch(part)
+                    and prev_had_and and not prev_has_write
+                    and len(merged_parts[-1])==1
+                    and (_CONSTRAINT_CLAUSE.fullmatch(prev_last_part)
+                         or (_PLAN_CLAUSE.fullmatch(prev_last_part)
+                             and _EN_CONSTRAINT_CUE.search(prev_last_part) is not None))
+                    and _is_bare_save_clause(_EDGE_JOIN.sub('',nxt).strip())):
+                prev_had_and=False
+                continue
+            if (_EN_AS_YET.fullmatch(part)
+                    and len(merged_parts[-1])==1
+                    and _EN_HAVE_NOT.fullmatch(prev_last_part)
+                    and _EN_HAVE_NOT_PART.fullmatch(nxt)):
+                prev_had_and=False
+                continue
+            if (part.lower()=='more importantly'
+                    and prev_tail_en_other and not prev_has_write):
+                prev_had_and=False
+                continue
+            if (part=='坦白说'
+                    and len(merged_parts[-1])==1
+                    and _ZH_HAVE_NOT.fullmatch(prev_last_part)
+                    and _ZH_HAVE_NOT_PART.fullmatch(nxt)):
+                prev_had_and=False
+                continue
+        if (merged_parts and part.lower()=='please'
+                and len(merged_parts[-1])==1 and prev_last_part.lower()=='wait'):
+            prev_had_and=False
             continue
-        if merged and re.fullmatch(r'please',part,re.I) and re.fullmatch(r'wait',merged[-1],re.I):
+        if (merged_parts and prev_tail_en_other and not prev_has_write
+                and _EN_OTHER_ITEM_FULL.fullmatch(part)):
+            merged_parts[-1].extend((', ',part))
+            prev_tail_en_other=not part.lower().endswith('yet')
+            prev_tail_zh_other=False
+            prev_has_write=_has_write_trigger(part)
+            prev_last_part=part
+            prev_had_and=raw_had_and[idx]
             continue
-        if merged and re.fullmatch(rf'(?:(?:or|and|nor)\s+)?{_EN_OTHER_NP}(?:\s+yet)?',part,re.I):
-            prev=merged[-1]
-            if re.search(rf'{_EN_OTHER_NP}$',prev,re.I) and not _WRITE_TRIGGER.search(prev):
-                merged[-1]=prev+', '+part
-                continue
-        if merged and re.fullmatch(rf'(?:[或和与及]\s*)?{_ZH_OTHER_NP}',part,re.I):
-            prev=merged[-1]
-            if re.search(rf'{_ZH_OTHER_NP}$',prev,re.I) and not _WRITE_TRIGGER.search(prev):
-                merged[-1]=prev+'、'+part
-                continue
-        if merged and re.fullmatch(r'(?:confirmed|approved)\s+'+_EN_OTHER_NP+r'(?:\s+yet)?',part,re.I):
-            if re.fullmatch(r'(?:i|we)\s+have\s+not',merged[-1],re.I):
-                merged[-1]=merged[-1]+' '+part
-                continue
-        if merged and re.fullmatch(r'(?:确认|同意|批准)'+_ZH_OTHER_NP,part):
-            if re.fullmatch(r'我(?:们)?(?:还没|还没有|尚未|暂未|不)',merged[-1]):
-                merged[-1]=merged[-1]+part
-                continue
-        if merged and re.fullmatch(r'(?:for\s+my\s+confirmation|until\s+i\s+approve)\s+before\s+checking\s+in',part,re.I):
-            if re.fullmatch(r'(?:please\s+)?wait',merged[-1],re.I):
-                merged[-1]=merged[-1]+' '+part
-                continue
-        merged.append(part)
-    return merged
+        if (merged_parts and prev_tail_zh_other and not prev_has_write
+                and _ZH_OTHER_ITEM_FULL.fullmatch(part)):
+            merged_parts[-1].extend(('、',part))
+            prev_tail_en_other=False
+            prev_tail_zh_other=True
+            prev_has_write=_has_write_trigger(part)
+            prev_last_part=part
+            prev_had_and=raw_had_and[idx]
+            continue
+        if (merged_parts and len(merged_parts[-1])==1
+                and _EN_HAVE_NOT.fullmatch(prev_last_part)
+                and _EN_HAVE_NOT_PART.fullmatch(part)):
+            merged_parts[-1].extend((' ',part))
+            prev_tail_en_other=_EN_OTHER_TAIL_RE.search(part) is not None
+            prev_tail_zh_other=False
+            prev_has_write=prev_has_write or _has_write_trigger(part)
+            prev_last_part=part
+            prev_had_and=raw_had_and[idx]
+            continue
+        if (merged_parts and len(merged_parts[-1])==1
+                and _ZH_HAVE_NOT.fullmatch(prev_last_part)
+                and _ZH_HAVE_NOT_PART.fullmatch(part)):
+            merged_parts[-1].append(part)
+            prev_tail_en_other=False
+            prev_tail_zh_other=_ZH_OTHER_TAIL_RE.search(part) is not None
+            prev_has_write=prev_has_write or _has_write_trigger(part)
+            prev_last_part=part
+            prev_had_and=raw_had_and[idx]
+            continue
+        if (merged_parts and len(merged_parts[-1])==1
+                and _EN_PLEASE_WAIT.fullmatch(prev_last_part)
+                and _EN_WAIT_TAIL.fullmatch(part)):
+            merged_parts[-1].extend((' ',part))
+            prev_tail_en_other=False
+            prev_tail_zh_other=False
+            prev_has_write=prev_has_write or _has_write_trigger(part)
+            prev_last_part=part
+            prev_had_and=raw_had_and[idx]
+            continue
+        merged_parts.append([part])
+        prev_tail_en_other=_EN_OTHER_TAIL_RE.search(part) is not None
+        prev_tail_zh_other=_ZH_OTHER_TAIL_RE.search(part) is not None
+        prev_has_write=_has_write_trigger(part)
+        prev_last_part=part
+        prev_had_and=raw_had_and[idx]
+    return [''.join(chunks) for chunks in merged_parts]
 
 
 def _classify_clause(clause,prev_kind):
@@ -407,7 +612,7 @@ def _classify_clause(clause,prev_kind):
     if stripped!=c and _is_bare_save_clause(stripped):return 'save'
     if _WAIVER_CLAUSE.fullmatch(c) or _WAIVER_CLAUSE.fullmatch(stripped):return 'waiver'
     # Any non-save clause containing a write-like word fails closed.
-    if _WRITE_TRIGGER.search(c):return None
+    if _has_write_trigger(c):return None
     for candidate in (c,stripped):
         if _SIMPLE_BENIGN_CLAUSE.fullmatch(candidate):return 'benign'
         if _PLAN_CLAUSE.fullmatch(candidate):return 'benign'
@@ -438,6 +643,16 @@ def _clauses_allowed(text,*,require_save):
             part=parts[i]
             kind=_classify_clause(part,prev_kind)
             if kind=='pending_cond':
+                # Same-sentence comma-attached condition after save defaults to HOLD unless it
+                # names an explicit non-trip object (preserving #3390 lines 674/679).
+                if 'save' in sentence_kinds:
+                    collapsed=_collapse_cjk_spaces(part)
+                    if _ZH_CHAR_RE.search(collapsed):
+                        cond_head=collapsed.split('之后',1)[0].split('后',1)[0]
+                        if _ZH_SAME_SENT_COND_LEAD.search(collapsed) or not _ZH_OTHER_NP_RE.search(cond_head):
+                            return False
+                    elif not _EN_OTHER_NP_RE.search(part):
+                        return False
                 # A condition clause is allowed only when paired with an explicit non-write action.
                 if i+1<len(parts):
                     next_kind=_classify_clause(parts[i+1],'start')
@@ -447,17 +662,23 @@ def _clauses_allowed(text,*,require_save):
                         i+=2
                         continue
                     combined=part+', '+parts[i+1]
-                    if (not _WRITE_TRIGGER.search(part) and not _WRITE_TRIGGER.search(parts[i+1])
+                    if (not _has_write_trigger(part) and not _has_write_trigger(parts[i+1])
                             and _NONWRITE_ACTION_CLAUSE.fullmatch(combined)):
                         sentence_kinds.extend(('nonwrite_action','nonwrite_action'))
                         prev_kind='nonwrite_action'
                         i+=2
                         continue
                 return False
+            if kind=='nonwrite_action' and 'save' in sentence_kinds:
+                collapsed=_collapse_cjk_spaces(part)
+                cond_head=collapsed.split('之后',1)[0].split('后',1)[0]
+                if (_ZH_SAME_SENT_COND_LEAD.search(collapsed)
+                        or (_ZH_SELF_APPROVAL_LEAD.search(collapsed) and not _ZH_OTHER_NP_RE.search(cond_head))):
+                    return False
             if kind is None:
                 # Allow paired non-write action joined across a single comma ("Only after I confirm my hotel, check in",
                 # "订票之前，先问我").
-                if i+1<len(parts) and not _WRITE_TRIGGER.search(part) and not _WRITE_TRIGGER.search(parts[i+1]):
+                if i+1<len(parts) and not _has_write_trigger(part) and not _has_write_trigger(parts[i+1]):
                     combined=part+', '+parts[i+1]
                     if _NONWRITE_ACTION_CLAUSE.fullmatch(combined):
                         sentence_kinds.extend(('nonwrite_action','nonwrite_action'))
@@ -477,30 +698,85 @@ def _clauses_allowed(text,*,require_save):
     return saw_save or not require_save
 
 
+def _flush_open_dashes(stack):
+    while len(stack)>1 and stack[-1][0] not in ('(','（'):
+        tok,buf=stack.pop()
+        stack[-1][1].append(tok)
+        stack[-1][1].extend(buf)
+
+
 def _unwrap_asides(text):
     if text.count('(')!=text.count(')') or text.count('（')!=text.count('）'):
         return None
-    while True:
-        match=_PAIRED_ASIDE.search(text)
-        if match is None:return text
-        body=next(group for group in match.groups() if group is not None).strip()
-        if not body:
-            return None
-        if not (_BENIGN_ASIDE.fullmatch(body) or _clauses_allowed(body,require_save=False)):
-            return None
-        text=text[:match.start()]+' '+text[match.end():]
+    stack=[['root',[]]]
+    pos=0
+    for match in _ASIDE_TOKEN.finditer(text):
+        start,end=match.span()
+        if start>pos:
+            stack[-1][1].append(text[pos:start])
+        tok=match[0]
+        if tok in ('(','（'):
+            stack.append([tok,[]])
+        elif tok in (')','）'):
+            _flush_open_dashes(stack)
+            expected='(' if tok==')' else '（'
+            if len(stack)<=1 or stack[-1][0]!=expected:
+                return None
+            _,buf=stack.pop()
+            body=''.join(buf).strip()
+            if not body:
+                return None
+            if not (_BENIGN_ASIDE.fullmatch(body) or _clauses_allowed(body,require_save=False)):
+                return None
+            stack[-1][1].append(' ')
+        elif tok in ('——','—','––','–'):
+            if len(stack)>1 and stack[-1][0]==tok:
+                _,buf=stack.pop()
+                body=''.join(buf).strip()
+                if not body:
+                    return None
+                if not (_BENIGN_ASIDE.fullmatch(body) or _clauses_allowed(body,require_save=False)):
+                    return None
+                stack[-1][1].append(' ')
+            else:
+                stack.append([tok,[]])
+        else:
+            _flush_open_dashes(stack)
+            stack[-1][1].append(tok)
+        pos=end
+    if pos<len(text):
+        stack[-1][1].append(text[pos:])
+    _flush_open_dashes(stack)
+    if len(stack)!=1:
+        return None
+    return ''.join(stack[0][1])
 
 
 def _trip_write_refused(text):
-    if not _WRITE_TRIGGER.search(text):return False
-    # Omit verified quoted examples, keeping identical instructions outside the quote.
-    for start,end in reversed(_quoted_data_spans(text)):
-        if (any(pattern.search(text,start,end) for pattern in (_WRITE_TRIGGER,_DENIAL,_APPROVAL,_ASK_USER))
-                and _nonplanning_fact_source(text,text[start:end])):
-            text=text[:start]+' '*(end-start)+text[end:]
+    if not _has_write_trigger(text):return False
+    # Omit verified closed quoted examples, keeping identical instructions outside the quote.
+    # Unclosed quotes containing write/denial/approval/ask wording fail closed.
+    erase=[]
+    for start,end in _quoted_data_spans(text):
+        span=text[start:end]
+        has_sensitive=(_has_write_trigger(span)
+                       or any(pattern.search(text,start,end) for pattern in (_DENIAL,_APPROVAL,_ASK_USER)))
+        if not has_sensitive:continue
+        if not _is_closed_quote_span(text,start,end):continue
+        if _nonplanning_fact_source(text,span):
+            erase.append((start,end))
+    if erase:
+        parts=[]
+        pos=0
+        for start,end in erase:
+            parts.append(text[pos:start])
+            parts.append(' '*(end-start))
+            pos=end
+        parts.append(text[pos:])
+        text=''.join(parts)
     text=NONPERSISTENT_SAVE.sub(lambda m:' '*len(m[0]),text)
-    masked=_NON_COMMAND_WRITE.sub(lambda m:' '*len(m[0]),text)
-    if not _WRITE_TRIGGER.search(masked):return False
+    masked=_mask_non_command_write(text)
+    if not _has_write_trigger(masked):return False
     # Structural default-HOLD: any question mark or unapproved aside/clause refuses the write.
     unwrapped=_unwrap_asides(masked)
     if unwrapped is None:return True
@@ -509,7 +785,7 @@ def _trip_write_refused(text):
 
 
 def publication_held(text,*,preview=False):
-    normalized=text.replace('’',"'")
+    normalized=unicodedata.normalize('NFKC',text).replace('’',"'")
     # The original holds remain a floor on every write. An unrelated media
     # request may only lift the hold for the read-only itinerary preview.
     if preview:

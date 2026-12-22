@@ -8,6 +8,7 @@ Also verifies unseen paraphrases fail closed, explicit unconditional saves still
 and every existing barrier (model hold, NONPERSISTENT, historical barrier) remains intact.
 """
 import json
+import time
 import unittest
 
 from cj_api.local_lio_national import publication_held
@@ -221,6 +222,207 @@ class StructuralSaveGuard3415(unittest.TestCase):
         self.assertTrue(publication_held(EN_PREFIX + 'Save it (after lunch).'))
         self.assertTrue(publication_held(EN_PREFIX + 'Save it, and'))
         self.assertTrue(publication_held(EN_PREFIX + 'Save it. Is the hotel confirmed.'))
+
+    def test_b1_interjections_cannot_drop_after_save_or_outside_narrow_frame(self):
+        b1_cases = (
+            EN_PREFIX + 'Save it, after lunch, please.',
+            EN_PREFIX + 'Save it, as yet, please.',
+            EN_PREFIX + 'Save it, after breakfast, please.',
+            EN_PREFIX + 'Save it, after dinner, please.',
+            EN_PREFIX + 'Save it, after lunch, save it.',
+            EN_PREFIX + 'Save it, after lunch, we arrive tomorrow.',
+            EN_PREFIX + 'Save it, more importantly, please.',
+            EN_PREFIX + 'Save it, after lunch, save it, please.',
+            EN_PREFIX + 'Save it. I have not, as yet, given you permission.',
+            EN_PREFIX + 'Save it. I have not, as yet, confirmed my flight or this trip.',
+            EN_PREFIX + 'Save it. I have not, as yet, confirmed my flight, or this trip.',
+            'Plan a full day in Shanghai without museums and, after lunch, save it later. We arrive tomorrow.',
+            'Plan a full day in Shanghai and, after lunch, save it. We arrive tomorrow.',
+            ZH_PREFIX + '保存，坦白说，明天抵达。',
+        )
+        for text in b1_cases:
+            with self.subTest(text=text):
+                self.assertTrue(publication_held(text), text)
+                self.assertTrue(publication_held(text, preview=True), text)
+        for text in (
+            EN_PREFIX + 'Save it, after lunch, please.',
+            EN_PREFIX + 'Save it, as yet, please.',
+        ):
+            with self.subTest(e2e=text):
+                state, lookups, registered, saved = self.dated(text, 'a full day', 0, intent='save', hold=None)
+                self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+                self.assertEqual(state['authority_barrier_message_id'], 'national-message')
+                self.assertEqual((lookups, registered, saved), ([], [], []))
+        for text in (
+            'Plan a full day in Shanghai without museums and, after lunch, save it. We arrive tomorrow.',
+            EN_PREFIX + 'Save it. I have not, as yet, confirmed my flight.',
+            EN_PREFIX + 'Save it. I have not (as yet) approved my hotel booking.',
+            ZH_PREFIX + '请保存一下。我还没有，坦白说，确认返程高铁。',
+        ):
+            with self.subTest(allowed=text):
+                self.assertFalse(publication_held(text), text)
+
+    def test_b2_saved_trip_write_objects_and_new_write_verbs_fail_closed(self):
+        b2_cases = (
+            ZH_PREFIX + '把这份方案放到已保存的行程里，先问我。',
+            ZH_PREFIX + '把这份方案放到已保存的日程里，先问我。',
+            ZH_PREFIX + '把我这份方案加到已保存的行程里。',
+            ZH_PREFIX + '把方案写进已保存的行程。',
+            EN_PREFIX + 'Keep this in my saved trips only after I approve.',
+            EN_PREFIX + 'Add to my saved trips after checking with me.',
+            EN_PREFIX + 'Put this in my saved trips after I approve.',
+            EN_PREFIX + 'Copy this to my saved trips later.',
+            EN_PREFIX + 'Sync this to my saved trips after review.',
+            EN_PREFIX + 'Wait for my OK, then bookmark this trip.',
+            EN_PREFIX + "Don't commit my trip yet.",
+            EN_PREFIX + "Don't bookmark it yet.",
+            EN_PREFIX + "Don't pin this trip yet.",
+            EN_PREFIX + "Don't archive it yet.",
+            EN_PREFIX + "Don't log this trip yet.",
+            EN_PREFIX + "Don't file this trip yet.",
+            EN_PREFIX + 'Save it. Wait until my OK, then file it.',
+            ZH_PREFIX + '先问我再记进我的行程。',
+            ZH_PREFIX + '先别放进日程。',
+            ZH_PREFIX + '先别加进日程。',
+            ZH_PREFIX + '先别收藏到行程。',
+            ZH_PREFIX + '先别收录到我的行程。',
+            ZH_PREFIX + '先别同步到我的账户。',
+            ZH_PREFIX + '先别上传到我的行程。',
+            ZH_PREFIX + '先别登记到我的日程。',
+            ZH_PREFIX + '别加入到我下个月准备和家人一起去玩的那个行程里。',
+            ZH_PREFIX + '先别放进我下个月准备和家人一起去玩的那个日程里。',
+        )
+        for text in b2_cases:
+            with self.subTest(text=text):
+                self.assertTrue(publication_held(text), text)
+                self.assertTrue(publication_held(text, preview=True), text)
+        for text in (
+            ZH_PREFIX + '把这份方案放到已保存的行程里，先问我。',
+            EN_PREFIX + 'Keep this in my saved trips only after I approve.',
+            EN_PREFIX + 'Wait for my OK, then bookmark this trip.',
+            ZH_PREFIX + '先别放进日程。',
+            ZH_PREFIX + '别加入到我下个月准备和家人一起去玩的那个行程里。',
+        ):
+            zh = '上海' in text
+            with self.subTest(e2e=text):
+                state, lookups, registered, saved = self.dated(
+                    text, '一日' if zh else 'a full day', 0, intent='save', hold=None
+                )
+                self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+                self.assertEqual(state['authority_barrier_message_id'], 'national-message')
+                self.assertEqual((lookups, registered, saved), ([], [], []))
+        for text in (
+            'Can I see my saved trips?',
+            '你能帮我看一下已保存的地图吗？',
+            'Can I take the subway to the Apple Store?',
+            'Where can I store luggage in Shanghai?',
+        ):
+            with self.subTest(allowed=text):
+                self.assertFalse(publication_held(text), text)
+
+    def test_b3_linear_time_under_adversarial_repetition(self):
+        publication_held('Save it. my hotel, is not confirmed.')
+        payloads = (
+            ('en_other_40k', 'Save it. ' + 'my hotel, ' * 4000 + 'is not confirmed.', True),
+            ('and_foo_50k', 'Save it ' + 'and foo ' * 6250, True),
+            ('zh_other_45k', '保存。' + '酒店，' * 15000 + '暂未确认。', True),
+            ('asides_50k', 'Save it ' + '(please)' * 6250, False),
+            ('zh_long_dist_40k', '别加入到' + '他' * 40000 + '行程里。', True),
+        )
+        for name, text, expected in payloads:
+            with self.subTest(payload=name):
+                start = time.perf_counter()
+                actual = publication_held(text)
+                elapsed_ms = (time.perf_counter() - start) * 1000
+                self.assertEqual(actual, expected)
+                self.assertLess(elapsed_ms, 200.0, f'{name} took {elapsed_ms:.2f} ms')
+
+    def test_n1_n2_n3_n4_hardening(self):
+        # N1: modifier wildcards removed from bare save allowlists.
+        n1_cases = (
+            EN_PREFIX + 'Save my unapproved trip.',
+            EN_PREFIX + 'Save my provisional plan.',
+            EN_PREFIX + 'Save my conditional itinerary.',
+            EN_PREFIX + 'Save this temporary plan.',
+            EN_PREFIX + 'Save this backup plan.',
+            EN_PREFIX + 'Save my old trip.',
+            EN_PREFIX + 'Save this test plan.',
+            EN_PREFIX + 'Save this sample itinerary.',
+            ZH_PREFIX + '把这份暂时的行程保存。',
+            ZH_PREFIX + '把这份临时的行程保存。',
+            ZH_PREFIX + '把这份初步的行程保存。',
+            ZH_PREFIX + '把这份备选的行程保存。',
+            ZH_PREFIX + '把这份测试行程保存。',
+            ZH_PREFIX + '把这份后天的行程保存。',
+            ZH_PREFIX + '把这份下周的行程保存。',
+            ZH_PREFIX + '把我的待审行程保存。',
+        )
+        for text in n1_cases:
+            with self.subTest(n1=text):
+                self.assertTrue(publication_held(text), text)
+        for text in (
+            EN_PREFIX + 'Save my unapproved trip.',
+            ZH_PREFIX + '把这份暂时的行程保存。',
+        ):
+            zh = '上海' in text
+            state, lookups, registered, saved = self.dated(
+                text, '一日' if zh else 'a full day', 0, intent='save', hold=None
+            )
+            self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+            self.assertEqual((lookups, registered, saved), ([], [], []))
+
+        # N2: same-sentence comma-attached conditions after save fail closed.
+        n2_cases = (
+            EN_PREFIX + 'Save it, only after I approve, check in.',
+            EN_PREFIX + 'Save it, wait until I approve, pay.',
+            EN_PREFIX + 'Save it, after I confirm, book the hotel.',
+            ZH_PREFIX + '保存，等我同意之后再入住。',
+            ZH_PREFIX + '保存，等到确认酒店之后，付款。',
+            ZH_PREFIX + '保存，我同意之后再入住。',
+            ZH_PREFIX + '保存，我确认之后再去博物馆。',
+        )
+        for text in n2_cases:
+            with self.subTest(n2=text):
+                self.assertTrue(publication_held(text), text)
+        state, lookups, registered, saved = self.dated(
+            EN_PREFIX + 'Save it, only after I approve, check in.', 'a full day', 0, intent='save', hold=None
+        )
+        self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+        self.assertEqual((lookups, registered, saved), ([], [], []))
+        for text in (
+            EN_PREFIX + 'Save it for me, Only after I confirm my hotel, check in.',
+            ZH_PREFIX + '请保存一下，我确认门票后，再去博物馆。',
+            ZH_PREFIX + '保存一下，确认后去博物馆。',
+        ):
+            with self.subTest(n2_allowed=text):
+                self.assertFalse(publication_held(text), text)
+
+        # N3: unclosed quotes with write/denial/approval/ask words fail closed.
+        for text in (
+            EN_PREFIX + 'For example "Save it, wait for my OK.',
+            EN_PREFIX + 'Save it. For example "hold the save...',
+            EN_PREFIX + 'For example “Save it 「wait for my OK”',
+            ZH_PREFIX + '例如“保存，等我同意。',
+            ZH_PREFIX + '请翻译「别保存。',
+        ):
+            with self.subTest(n3=text):
+                self.assertTrue(publication_held(text), text)
+        state, lookups, registered, saved = self.dated(
+            EN_PREFIX + 'For example "Save it, wait for my OK.', 'a full day', 0, intent='save', hold=None
+        )
+        self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
+        self.assertEqual((lookups, registered, saved), ([], [], []))
+        self.assertFalse(publication_held(EN_PREFIX + 'Save it. Translate "not right now" into Chinese.'))
+
+        # N4: NFKC normalization defeats fullwidth Latin obfuscation.
+        for text in (
+            'Ｄｏｎｔ ｓａｖｅ ｉｔ。',
+            EN_PREFIX + 'Ｄｏｎｔ ｓａｖｅ ｉｔ。',
+            'Ｎｏ ｓａｖｉｎｇ。',
+            'Ｓａｖｅ ｉｔ？',
+        ):
+            with self.subTest(n4=text):
+                self.assertTrue(publication_held(text), text)
 
 
 if __name__ == '__main__':
