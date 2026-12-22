@@ -314,7 +314,15 @@ def test_device_import_atomic_idempotent_conflict_and_auth():
     with _make_app({'tok-a': (ops_a, 'owner-a'), 'tok-b': (ops_b, 'owner-b')}) as (app, _), TestClient(app) as client:
         post = lambda body, h=headers_a: client.post('/v1/journey/device-import', content=json.dumps(body).encode(), headers=h)
         assert client.post('/v1/journey/device-import', content=b'{}').status_code == 401
+        assert client.post('/v1/journey/device-import', content=b'{}',
+                           headers={'Authorization': 'Bearer bad', 'Content-Type': 'application/octet-stream'}).status_code == 400
+        assert client.post('/v1/journey/ops', content=b'{}',
+                           headers={'Authorization': 'Bearer bad', 'Content-Type': 'application/octet-stream'}).status_code == 400
+        assert client.post('/v1/journey/device-import', content=json.dumps(req).encode(),
+                           headers={'Authorization': 'Bearer bad', 'Content-Type': 'application/json'}).status_code == 415
         assert post(req, {'Authorization': 'Bearer bad', 'Content-Type': 'application/octet-stream'}).status_code == 403
+        assert post(dict(client_action_id='app-imp-0', journey_id=j_a.journey_id, consent=True, ops=[]),
+                    {'Authorization': 'Bearer bad', 'Content-Type': 'application/octet-stream'}).status_code == 403
         assert post(dict(req, consent=False)).status_code == 400
         assert post(dict(req, consent=1)).status_code == 400
         assert post(dict(req, client_action_id='other-1')).status_code == 400

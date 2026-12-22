@@ -175,7 +175,10 @@ def exercise(auth, conninfo):
         assert api.post('/v1/journey/device-import', content=b'{}').status_code == 401
         assert api.post('/v1/journey/device-import', content=b'{}',
                         headers={'Authorization': 'Bearer nope', 'Content-Type': 'application/octet-stream'}
-                        ).status_code == 403
+                        ).status_code == 400
+        assert post(api, '/v1/journey/device-import', imp,
+                    {'Authorization': 'Bearer nope', 'Content-Type': 'application/octet-stream'}
+                    ).status_code == 403
         assert post(api, '/v1/journey/device-import', dict(imp, consent=False)).status_code == 400
         assert post(api, '/v1/journey/device-import', dict(imp, client_action_id='x-imp-1')).status_code == 400
         assert api.post('/v1/journey/device-import', content=json.dumps(imp).encode(),
