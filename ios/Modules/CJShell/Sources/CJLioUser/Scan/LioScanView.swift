@@ -19,10 +19,9 @@ struct LioScanView: View {
     @State private var cameraRequest: UUID?
     @State private var adoptionState = LioScanMediaAdoptionState()
     @State private var mediaError: LioScanFailure?
-    @State private var showsOrderCard = false
-    @State private var showsShopInquiryCard = false
-    @State private var shopOCRRequest: UUID?
-    @State private var isScanningShopOCR = false
+    @State private var sheetState = LioScanSheetState()
+    @State private var shopOCRGate = LioShopOCRRequestGate()
+    @State private var attemptedShopOCRAssetID: UUID?
 
     init(
         language: LioLanguage,
@@ -68,28 +67,37 @@ struct LioScanView: View {
             refreshPermissionState()
             if !consent.allowsAIProcessing || !isCurrent() {
                 revokeAndClear()
-            } else if let asset = session.asset, session.draft(for: .shop).shopDraft.ocrLines.isEmpty,
-                      !asset.recognizedTextLines.isEmpty {
-                session.updateDraft(for: .shop) {
-                    $0.shopDraft.ocrLines = LioShopOCR.classifyLines(asset.recognizedTextLines)
-                }
+            } else {
+                ensureShopOCRIfNeeded()
             }
         }
         .onChange(of: consent.allowsAIProcessing) { _, allowed in
             if !allowed { revokeAndClear() }
         }
-        .onChange(of: session.asset?.id) { _, _ in
-            shopOCRRequest = nil
-            isScanningShopOCR = false
+        .onChange(of: session.mode) { _, nextMode in
+            if nextMode == .shop {
+                ensureShopOCRIfNeeded()
+            }
+        }
+        .onChange(of: session.asset?.id) { _, newID in
+            shopOCRGate.cancel()
+            attemptedShopOCRAssetID = nil
+            sheetState.handleAssetChange(newAssetID: newID)
+            guard newID != nil else { return }
             let lines = session.asset?.recognizedTextLines ?? []
             session.updateDraft(for: .shop) {
                 $0.shopDraft.ocrLines = LioShopOCR.classifyLines(lines)
             }
+            if !lines.isEmpty {
+                attemptedShopOCRAssetID = newID
+            }
         }
         .onDisappear {
             cameraRequest = nil
-            shopOCRRequest = nil
-            isScanningShopOCR = false
+            if shopOCRGate.isScanning {
+                attemptedShopOCRAssetID = nil
+            }
+            shopOCRGate.cancel()
             adoptionState.cancel()
         }
         .photosPicker(isPresented: $photoPickerPresented, selection: $pickerItem, matching: .images)
@@ -109,7 +117,7 @@ struct LioScanView: View {
             }
             .ignoresSafeArea()
         }
-        .sheet(isPresented: $showsOrderCard) {
+        .sheet(isPresented: $sheetState.showsOrderCard) {
             if case .ready(_, .menu(let reading)) = session.states[.menu] {
                 LioShowCardSheet(
                     language: language,
@@ -119,14 +127,17 @@ struct LioScanView: View {
                 )
             }
         }
-        .sheet(isPresented: $showsShopInquiryCard) {
-            let shop = session.draft(for: .shop)
-            LioShopInquirySheet(
-                language: language,
-                spec: shop.shopDraft.spec,
-                quotedPriceCNY: shop.shopQuotedPriceCNY,
-                barcodes: session.asset?.detectedBarcodes ?? []
-            )
+        .sheet(isPresented: $sheetState.showsShopInquiryCard) {
+            if let asset = session.asset {
+                let shop = session.draft(for: .shop)
+                LioShopInquirySheet(
+                    language: language,
+                    spec: shop.shopDraft.spec,
+                    quotedPriceCNY: shop.shopQuotedPriceCNY,
+                    barcodes: asset.detectedBarcodes,
+                    canOpenFaceToFace: dependencies.canOpenFaceToFace
+                )
+            }
         }
     }
 
@@ -262,8 +273,9 @@ struct LioScanView: View {
 
                 Button(language.text("Replace", "重选")) {
                     adoptionState.cancel()
-                    shopOCRRequest = nil
-                    isScanningShopOCR = false
+                    shopOCRGate.cancel()
+                    attemptedShopOCRAssetID = nil
+                    sheetState.dismissAll()
                     mediaError = nil
                     session.updateDraft(for: .shop) { $0.shopDraft.ocrLines = [] }
                     session.setAsset(nil)
@@ -351,9 +363,9 @@ struct LioScanView: View {
                     departureDay: dependencies.departureDay,
                     isCurrent: isCurrent,
                     allowsAIProcessing: consent.allowsAIProcessing,
-                    isScanningOCR: isScanningShopOCR,
+                    isScanningOCR: shopOCRGate.isScanning,
                     onRescanOCR: { rescanShopOCR(for: asset) },
-                    onShowInquiryCard: { showsShopInquiryCard = true }
+                    onShowInquiryCard: { sheetState.showsShopInquiryCard = true }
                 )
             }
         }
@@ -479,7 +491,7 @@ struct LioScanView: View {
                             .accessibilityIdentifier("lio.scan.menu.subtotal")
                     }
                     Spacer(minLength: 8)
-                    Button(language.text("Show staff", "给店员看")) { showsOrderCard = true }
+                    Button(language.text("Show staff", "给店员看")) { sheetState.showsOrderCard = true }
                         .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                         .accessibilityIdentifier("lio.scan.menu.show-card")
                 }
@@ -530,12 +542,11 @@ struct LioScanView: View {
     private func revokeAndClear() {
         cameraPresented = false
         photoPickerPresented = false
-        showsOrderCard = false
-        showsShopInquiryCard = false
+        sheetState.dismissAll()
         pickerItem = nil
         cameraRequest = nil
-        shopOCRRequest = nil
-        isScanningShopOCR = false
+        shopOCRGate.cancel()
+        attemptedShopOCRAssetID = nil
         adoptionState.retireAll(in: session)
         mediaError = nil
     }
@@ -607,18 +618,27 @@ struct LioScanView: View {
                 return
             }
             let size = UIImage(data: jpeg)?.size ?? .zero
-            let scanned = await LioShopOCR.scanLocally(
-                in: jpeg,
-                crop: nil,
-                detectBarcodes: dependencies.detectBarcodes,
-                recognizeText: dependencies.recognizeShopText
-            )
+            let barcodes: [String]
+            let recognizedLines: [String]
+            if session.mode == .shop {
+                let scanned = await LioShopOCR.scanLocally(
+                    in: jpeg,
+                    crop: nil,
+                    detectBarcodes: dependencies.detectBarcodes,
+                    recognizeText: dependencies.recognizeShopText
+                )
+                barcodes = scanned.barcodes
+                recognizedLines = scanned.lines
+            } else {
+                barcodes = await dependencies.detectBarcodes(jpeg)
+                recognizedLines = []
+            }
             let asset = LioScanAsset(
                 source: source,
                 jpegData: jpeg,
                 pixelSize: size,
-                detectedBarcodes: scanned.barcodes,
-                recognizedTextLines: scanned.lines
+                detectedBarcodes: barcodes,
+                recognizedTextLines: recognizedLines
             )
             guard adoptionState.commit(
                 request,
@@ -629,9 +649,6 @@ struct LioScanView: View {
             ) else {
                 return
             }
-            session.updateDraft(for: .shop) {
-                $0.shopDraft.ocrLines = LioShopOCR.classifyLines(scanned.lines)
-            }
             mediaError = nil
         } catch {
             guard adoptionState.accepts(request, isCurrent: isCurrent(), allowsAIProcessing: consent.allowsAIProcessing) else {
@@ -641,24 +658,41 @@ struct LioScanView: View {
         }
     }
 
+    private func ensureShopOCRIfNeeded() {
+        guard isCurrent(),
+              consent.allowsAIProcessing,
+              session.mode == .shop,
+              let asset = session.asset,
+              session.draft(for: .shop).shopDraft.ocrLines.isEmpty else {
+            return
+        }
+        if !asset.recognizedTextLines.isEmpty {
+            attemptedShopOCRAssetID = asset.id
+            session.updateDraft(for: .shop) {
+                $0.shopDraft.ocrLines = LioShopOCR.classifyLines(asset.recognizedTextLines)
+            }
+        } else if attemptedShopOCRAssetID != asset.id, !shopOCRGate.isScanning {
+            attemptedShopOCRAssetID = asset.id
+            rescanShopOCR(for: asset)
+        }
+    }
+
     private func rescanShopOCR(for asset: LioScanAsset) {
         guard isCurrent(), consent.allowsAIProcessing, session.asset?.id == asset.id else { return }
         let expectedCrop = session.crop
-        let request = UUID()
-        shopOCRRequest = request
-        isScanningShopOCR = true
+        let request = shopOCRGate.begin()
         Task {
             let lines = await dependencies.recognizeShopText(asset.jpegData, expectedCrop)
-            if shopOCRRequest == request {
-                shopOCRRequest = nil
-                isScanningShopOCR = false
-            }
-            guard isCurrent(),
-                  consent.allowsAIProcessing,
-                  session.asset?.id == asset.id,
-                  session.crop == expectedCrop else {
+            guard shopOCRGate.shouldCommit(
+                request,
+                isCurrent: isCurrent(),
+                allowsAIProcessing: consent.allowsAIProcessing,
+                assetMatches: session.asset?.id == asset.id,
+                cropMatches: session.crop == expectedCrop
+            ) else {
                 return
             }
+            attemptedShopOCRAssetID = asset.id
             session.updateDraft(for: .shop) {
                 $0.shopDraft.ocrLines = LioShopOCR.classifyLines(lines)
             }

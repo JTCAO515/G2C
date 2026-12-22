@@ -214,7 +214,7 @@ struct LioShopCompareView: View {
                         key.placeholder(language),
                         text: Binding(
                             get: { draft.spec.value(for: key) },
-                            set: { draft.spec.setValue($0, for: key) }
+                            set: { draft.spec.setValue($0, for: key, trimWhitespace: false) }
                         )
                     )
                     .padding(LioTheme.Spacing.xs)
@@ -288,7 +288,7 @@ struct LioShopCompareView: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             } else {
-                ForEach(keywords, id: \.self) { keyword in
+                ForEach(Array(keywords.enumerated()), id: \.element) { index, keyword in
                     HStack(spacing: LioTheme.Spacing.xs) {
                         Text(keyword)
                             .font(.subheadline)
@@ -308,7 +308,7 @@ struct LioShopCompareView: View {
                             .font(.caption.weight(.semibold))
                         }
                         .buttonStyle(.bordered)
-                        .accessibilityIdentifier("lio.scan.shop.keyword-copy")
+                        .accessibilityIdentifier("lio.scan.shop.keyword-copy.\(index)")
                     }
                     .padding(LioTheme.Spacing.xs)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
@@ -434,7 +434,7 @@ struct LioShopCompareView: View {
                     HStack {
                         Text(key.title(language))
                             .font(.caption.weight(.semibold))
-                        let current = draft.spec.value(for: key)
+                        let current = LioShopKeywords.sanitizeField(draft.spec.value(for: key), maxLength: 64)
                         if !current.isEmpty {
                             Text("· \(current)")
                                 .font(.caption)
@@ -647,6 +647,8 @@ struct LioShopInquirySheet: View {
     let spec: LioShopItemSpec
     let quotedPriceCNY: Decimal?
     let barcodes: [String]
+    var canOpenFaceToFace: @MainActor () -> Bool = { LioFaceToFaceFeature.enabledInBuild }
+    var onOpenFaceToFace: (@MainActor () -> Bool)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(LioRouter.self) private var router: LioRouter?
@@ -685,10 +687,20 @@ struct LioShopInquirySheet: View {
     }
 
     private func openFaceToFace() {
-        guard let router, let route = LioRoute(tool: .faceToFace), router.open(route) else {
+        let opened = LioShopFaceToFaceAction.perform(canOpen: canOpenFaceToFace) {
+            if let onOpenFaceToFace {
+                return onOpenFaceToFace()
+            }
+            guard let router, let route = LioRoute(tool: .faceToFace) else {
+                return false
+            }
+            return router.open(route)
+        }
+        guard opened else {
             faceToFaceUnavailable = true
             return
         }
+        faceToFaceUnavailable = false
         dismiss()
     }
 }

@@ -4,6 +4,38 @@ import Foundation
 import Vision
 #endif
 
+/// Request token gate for async on-device Shop OCR completions.
+/// Prevents late OCR responses from overwriting `shopDraft.ocrLines` after `onDisappear`,
+/// asset/crop changes, consent revocation, or a newer rescan request.
+struct LioShopOCRRequestGate: Equatable, Sendable {
+    private(set) var activeRequest: UUID?
+    private(set) var isScanning: Bool = false
+
+    mutating func begin(id: UUID = UUID()) -> UUID {
+        activeRequest = id
+        isScanning = true
+        return id
+    }
+
+    mutating func cancel() {
+        activeRequest = nil
+        isScanning = false
+    }
+
+    mutating func shouldCommit(
+        _ request: UUID,
+        isCurrent: Bool,
+        allowsAIProcessing: Bool,
+        assetMatches: Bool,
+        cropMatches: Bool
+    ) -> Bool {
+        guard activeRequest == request else { return false }
+        activeRequest = nil
+        isScanning = false
+        return isCurrent && allowsAIProcessing && assetMatches && cropMatches
+    }
+}
+
 /// On-device Vision OCR (`zh-Hans` + `en-US`, zero network) for Shop with Lio.
 /// Extracted lines are always marked unconfirmed until the traveller taps to apply or edit them.
 enum LioShopOCR {

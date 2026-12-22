@@ -9,8 +9,13 @@ enum LioShopKeywords {
     static let maxFieldLength = 32
 
     /// Strips control, format (bidi overrides, zero-width spaces), and line-separator characters,
-    /// collapses whitespace runs into single spaces, trims, and caps length.
-    static func sanitizeField(_ raw: String, maxLength: Int = maxFieldLength) -> String {
+    /// collapses whitespace runs into single spaces, caps length, and optionally trims boundary spaces.
+    /// Pass `trimWhitespace: false` during live `TextField` editing so trailing spaces are preserved mid-input.
+    static func sanitizeField(
+        _ raw: String,
+        maxLength: Int = maxFieldLength,
+        trimWhitespace: Bool = true
+    ) -> String {
         guard maxLength > 0, !raw.isEmpty else { return "" }
         var cleaned = ""
         cleaned.reserveCapacity(min(raw.count, maxLength))
@@ -32,6 +37,14 @@ enum LioShopKeywords {
                 pendingSpace = false
             }
             cleaned.unicodeScalars.append(scalar)
+        }
+
+        if !trimWhitespace {
+            if pendingSpace && cleaned.count < maxLength {
+                cleaned.append(" ")
+            }
+            guard cleaned.count > maxLength else { return cleaned }
+            return String(cleaned.prefix(maxLength))
         }
 
         let trimmed = cleaned.trimmingCharacters(in: .whitespacesAndNewlines)

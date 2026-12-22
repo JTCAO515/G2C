@@ -299,8 +299,8 @@ struct LioShopItemSpec: Equatable, Sendable {
         }
     }
 
-    mutating func setValue(_ raw: String, for key: LioShopSpecKey) {
-        let clamped = LioShopKeywords.sanitizeField(raw, maxLength: 64)
+    mutating func setValue(_ raw: String, for key: LioShopSpecKey, trimWhitespace: Bool = true) {
+        let clamped = LioShopKeywords.sanitizeField(raw, maxLength: 64, trimWhitespace: trimWhitespace)
         switch key {
         case .brand: brand = clamped
         case .model: modelOrSKU = clamped
@@ -416,7 +416,7 @@ struct LioShopCompareOutcome: Equatable, Sendable {
         var mismatched: [LioShopSpecKey] = []
 
         for key in LioShopSpecKey.requiredForSameSpec {
-            let text = spec.value(for: key).trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = LioShopKeywords.sanitizeField(spec.value(for: key), maxLength: 64)
             let match = spec.match(for: key)
             if match == .mismatched {
                 mismatched.append(key)
@@ -508,6 +508,19 @@ struct LioShopCompareOutcome: Equatable, Sendable {
         reminders.append(departureCheck.message(language))
         reminders.append(contentsOf: authenticityCheckpoints(language))
         return reminders
+    }
+}
+
+/// Gate helper for jumping from the Shop staff inquiry card to Face to Face.
+/// Only returns `true` (allowing the caller to dismiss the inquiry sheet) when the feature gate allows opening
+/// AND the router accepts the route.
+enum LioShopFaceToFaceAction {
+    static func perform(
+        canOpen: () -> Bool,
+        openRoute: () -> Bool
+    ) -> Bool {
+        guard canOpen() else { return false }
+        return openRoute()
     }
 }
 

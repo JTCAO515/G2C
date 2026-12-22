@@ -56,6 +56,23 @@ struct LioShopTests {
             #expect(outcome.missingOrUnconfirmedSpecs == [key])
         }
 
+        // Direct property assignment of zero-width / format / control chars bypassing setValue must never pass
+        for payload in ["\u{200B}", "\u{202E}", "\u{200B}\u{FEFF}\u{0000} \t\n"] {
+            for key in LioShopSpecKey.requiredForSameSpec {
+                var spec = fullMatchedSpec()
+                switch key {
+                case .brand: spec.brand = payload
+                case .model: spec.modelOrSKU = payload
+                case .variant: spec.variantOrRegion = payload
+                case .capacity: spec.capacityOrQty = payload
+                case .accessories: spec.accessories = payload
+                }
+                let outcome = LioShopCompareOutcome.evaluate(spec, quotedPriceCNY: Decimal(2299), departureDay: departure, today: today)
+                #expect(outcome.verdict == .insufficientInfo, "Expected insufficientInfo for invisible \(key.rawValue) payload")
+                #expect(outcome.missingOrUnconfirmedSpecs == [key])
+            }
+        }
+
         // Mismatch on any key spec or accessories -> .similarOnly
         for key in LioShopSpecKey.allCases {
             var spec = fullMatchedSpec()
@@ -196,6 +213,21 @@ struct LioShopTests {
 
         // Completely empty
         #expect(LioShopKeywords.generate(from: LioShopItemSpec(), barcodes: []).isEmpty)
+
+        // Live editing preserves a single trailing space for multi-word typing while stripping control/format chars
+        var live = LioShopItemSpec()
+        live.setValue("Apple ", for: .brand, trimWhitespace: false)
+        #expect(live.brand == "Apple ")
+        live.setValue("Apple Watch", for: .brand, trimWhitespace: false)
+        #expect(live.brand == "Apple Watch")
+        live.setValue("La  Mer\u{200B} ", for: .model, trimWhitespace: false)
+        #expect(live.modelOrSKU == "La Mer ")
+        live.setValue("HK\nedition ", for: .variant, trimWhitespace: false)
+        #expect(live.variantOrRegion == "HK edition ")
+        live.setValue("   \u{200B}", for: .capacity, trimWhitespace: false)
+        #expect(live.capacityOrQty.isEmpty)
+        #expect(live.itemDisplayLabel == "Apple Watch La Mer HK edition")
+        #expect(LioShopKeywords.generate(from: live).first == "Apple Watch La Mer HK edition")
     }
 
     // MARK: - On-device OCR classification & ROI conversion
@@ -344,15 +376,116 @@ struct LioShopTests {
         #expect(session.asset == nil)
     }
 
+    // MARK: - P1 regression gates (OCR token race, Face to Face gate, external reset sheet dismissal)
+
+    @Test func ocrRequestGateRejectsStaleAndCancelledCompletions() {
+        var gate = LioShopOCRRequestGate()
+
+        // Request A cancelled by onDisappear / asset change must never commit
+        let requestA = gate.begin()
+        #expect(gate.isScanning)
+        gate.cancel()
+        #expect(!gate.isScanning)
+        let commitCancelled = gate.shouldCommit(requestA, isCurrent: true, allowsAIProcessing: true, assetMatches: true, cropMatches: true)
+        #expect(!commitCancelled)
+
+        // Request A arriving late after Request B starts must neither commit nor clear B's loading state
+        let stale = gate.begin()
+        let latest = gate.begin()
+        let commitStale = gate.shouldCommit(stale, isCurrent: true, allowsAIProcessing: true, assetMatches: true, cropMatches: true)
+        #expect(!commitStale)
+        #expect(gate.isScanning)
+        #expect(gate.activeRequest == latest)
+
+        // Matching latest token commits and clears loading state
+        let commitLatest = gate.shouldCommit(latest, isCurrent: true, allowsAIProcessing: true, assetMatches: true, cropMatches: true)
+        #expect(commitLatest)
+        #expect(!gate.isScanning)
+        #expect(gate.activeRequest == nil)
+
+        // Crop/asset/consent mismatch rejects latest token and stops scanning
+        let mismatched = gate.begin()
+        let commitMismatched = gate.shouldCommit(mismatched, isCurrent: true, allowsAIProcessing: true, assetMatches: true, cropMatches: false)
+        #expect(!commitMismatched)
+        #expect(!gate.isScanning)
+        #expect(gate.activeRequest == nil)
+    }
+
+    @Test func faceToFaceGateBlocksDismissAndRouteOpenWhenUnavailable() {
+        var routeOpened = false
+        let blocked = LioShopFaceToFaceAction.perform(canOpen: { false }) {
+            routeOpened = true
+            return true
+        }
+        #expect(!blocked)
+        #expect(!routeOpened)
+
+        let routerDeclined = LioShopFaceToFaceAction.perform(canOpen: { true }) {
+            false
+        }
+        #expect(!routerDeclined)
+
+        let allowed = LioShopFaceToFaceAction.perform(canOpen: { true }) {
+            routeOpened = true
+            return true
+        }
+        #expect(allowed)
+        #expect(routeOpened)
+
+        #expect(!LioFaceToFaceFeature.enabled(infoValue: nil))
+        #expect(!LioFaceToFaceFeature.enabled(infoValue: "NO"))
+        #expect(LioFaceToFaceFeature.enabled(infoValue: "YES"))
+        #expect(!LioScanDependencies.localOnly(aiProcessingAllowed: { true }).canOpenFaceToFace())
+    }
+
+    @Test func externalResetAndAssetReplacementDismissOpenScanSheets() {
+        let session = LioScanSession(initialMode: .shop)
+        let first = LioScanAsset(source: .photoLibrary, jpegData: Data([0xff, 0xd8]), pixelSize: CGSize(width: 100, height: 100))
+        let second = LioScanAsset(source: .photoLibrary, jpegData: Data([0xff, 0xd9]), pixelSize: CGSize(width: 100, height: 100))
+        session.setAsset(first)
+
+        var sheets = LioScanSheetState(showsOrderCard: true, showsShopInquiryCard: true)
+        var adoption = LioScanMediaAdoptionState()
+        adoption.retireAll(in: session)
+        sheets.handleAssetChange(newAssetID: session.asset?.id)
+        #expect(session.asset == nil)
+        #expect(!sheets.showsOrderCard)
+        #expect(!sheets.showsShopInquiryCard)
+
+        // Direct session.reset() path also clears both sheets
+        session.setAsset(first)
+        sheets = LioScanSheetState(showsOrderCard: true, showsShopInquiryCard: true)
+        session.reset()
+        sheets.handleAssetChange(newAssetID: session.asset?.id)
+        #expect(!sheets.showsOrderCard)
+        #expect(!sheets.showsShopInquiryCard)
+
+        // Replacing photo A with photo B clears stale sheets from photo A
+        session.setAsset(first)
+        sheets = LioScanSheetState(showsOrderCard: true, showsShopInquiryCard: true)
+        session.setAsset(second)
+        sheets.handleAssetChange(newAssetID: session.asset?.id)
+        #expect(!sheets.showsOrderCard)
+        #expect(!sheets.showsShopInquiryCard)
+    }
+
     // MARK: - Zero memory writes, zero persistence, zero third-party network calls
 
-    @Test func shopModuleContainsZeroPersistenceMemoryOrNetworkCalls() throws {
-        let shopDir = URL(fileURLWithPath: #filePath)
+    @Test func shopAndScanModulesContainZeroPersistenceMemoryOrNetworkCalls() throws {
+        let sourcesRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Sources/CJLioUser/Shop")
-        let files = try FileManager.default.contentsOfDirectory(at: shopDir, includingPropertiesForKeys: nil)
-            .filter { $0.pathExtension == "swift" }
-        #expect(files.count == 5)
+            .appendingPathComponent("Sources/CJLioUser")
+        let shopFiles = try FileManager.default.contentsOfDirectory(
+            at: sourcesRoot.appendingPathComponent("Shop"),
+            includingPropertiesForKeys: nil
+        ).filter { $0.pathExtension == "swift" }
+        #expect(shopFiles.count == 5)
+
+        let scanFiles = try FileManager.default.contentsOfDirectory(
+            at: sourcesRoot.appendingPathComponent("Scan"),
+            includingPropertiesForKeys: nil
+        ).filter { $0.pathExtension == "swift" }
+        #expect(scanFiles.count == 3)
 
         let forbiddenTokens = [
             "CJMemoryClient",
@@ -363,14 +496,29 @@ struct LioShopTests {
             "LioMyCardsStore",
             "UserDefaults",
             "FileManager",
+            "Keychain",
+            "SecItem",
             "URLSession",
+            "URLRequest",
+            "WKWebView",
+            "SFSafariViewController",
+            "Link(",
             ".write(to:",
-            "openURL(",
         ]
-        for file in files {
+        for file in shopFiles {
+            let source = try String(contentsOf: file, encoding: .utf8)
+            for token in forbiddenTokens + ["openURL("] {
+                #expect(!source.contains(token), "\(file.lastPathComponent) must not reference \(token)")
+            }
+        }
+        for file in scanFiles {
             let source = try String(contentsOf: file, encoding: .utf8)
             for token in forbiddenTokens {
                 #expect(!source.contains(token), "\(file.lastPathComponent) must not reference \(token)")
+            }
+            if source.contains("openURL(") {
+                #expect(file.lastPathComponent == "LioScanView.swift")
+                #expect(source.contains("UIApplication.openSettingsURLString"))
             }
         }
     }

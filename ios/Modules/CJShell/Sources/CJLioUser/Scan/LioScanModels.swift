@@ -294,6 +294,23 @@ struct LioScanMediaAdoptionState: Equatable, Sendable {
     }
 }
 
+/// Modal sheet presentation flags reconciled whenever `session.asset?.id` changes
+/// (external `retireAll(in:)` / `session.reset()`, Replace, or adopting a new main photo).
+struct LioScanSheetState: Equatable, Sendable {
+    var showsOrderCard = false
+    var showsShopInquiryCard = false
+
+    mutating func dismissAll() {
+        showsOrderCard = false
+        showsShopInquiryCard = false
+    }
+
+    mutating func handleAssetChange(newAssetID: UUID?) {
+        _ = newAssetID
+        dismissAll()
+    }
+}
+
 struct LioScanJobToken: Equatable, Sendable {
     let assetID: UUID
     let crop: LioScanCrop?
@@ -409,6 +426,8 @@ struct LioScanDependencies: Sendable {
     let submit: @MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult
     let detectBarcodes: @Sendable (Data) async -> [String]
     let recognizeShopText: @Sendable (Data, LioScanCrop?) async -> [String]
+    /// Live gate check before jumping from the Shop inquiry card to Face to Face.
+    let canOpenFaceToFace: @MainActor @Sendable () -> Bool
     /// Optional ECB rate snapshot supplied by the caller; Shop never fetches rates on its own.
     let currencyRates: LioCurrencyRates?
     /// Optional read-only departure date supplied by the trip context for arrival timing checks.
@@ -419,6 +438,7 @@ struct LioScanDependencies: Sendable {
         submit: @escaping @MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult,
         detectBarcodes: @escaping @Sendable (Data) async -> [String] = LioScanLocalBarcodeDetector.detect,
         recognizeShopText: @escaping @Sendable (Data, LioScanCrop?) async -> [String] = LioShopOCR.recognizeLines,
+        canOpenFaceToFace: @escaping @MainActor @Sendable () -> Bool = { LioFaceToFaceFeature.enabledInBuild },
         currencyRates: LioCurrencyRates? = nil,
         departureDay: LioArrivalDay? = nil
     ) {
@@ -426,6 +446,7 @@ struct LioScanDependencies: Sendable {
         self.submit = submit
         self.detectBarcodes = detectBarcodes
         self.recognizeShopText = recognizeShopText
+        self.canOpenFaceToFace = canOpenFaceToFace
         self.currencyRates = currencyRates
         self.departureDay = departureDay
     }
@@ -433,6 +454,7 @@ struct LioScanDependencies: Sendable {
     static func localOnly(
         aiProcessingAllowed: @escaping @MainActor @Sendable () -> Bool,
         menuService: LioMenuService? = nil,
+        canOpenFaceToFace: @escaping @MainActor @Sendable () -> Bool = { LioFaceToFaceFeature.enabledInBuild },
         currencyRates: LioCurrencyRates? = nil,
         departureDay: LioArrivalDay? = nil,
         askHandler: (@MainActor @Sendable (LioScanSubmission) async throws -> LioScanResult)? = nil
@@ -469,6 +491,7 @@ struct LioScanDependencies: Sendable {
                     throw LioScanFailure.serviceUnavailable
                 }
             },
+            canOpenFaceToFace: canOpenFaceToFace,
             currencyRates: currencyRates,
             departureDay: departureDay
         )
