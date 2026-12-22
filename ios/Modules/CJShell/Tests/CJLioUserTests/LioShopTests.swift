@@ -522,4 +522,184 @@ struct LioShopTests {
             }
         }
     }
+
+    // MARK: - 7-language coverage & pure-Chinese show card invariant
+
+    @Test func shopCopyAndModelsCoverAllSevenLanguages() {
+        let today = LioArrivalDay("2026-12-22")!
+        let departure = LioArrivalDay("2026-12-28")!
+        var higherSpec = fullMatchedSpec()
+        higherSpec.referencePriceText = "¥1999"
+        let higherOutcome = LioShopCompareOutcome.evaluate(higherSpec, quotedPriceCNY: Decimal(2499), departureDay: departure, today: today)
+        var diffSpec = fullMatchedSpec()
+        diffSpec.setMatch(.mismatched, for: .variant)
+        diffSpec.setMatch(.mismatched, for: .capacity)
+        let diffOutcome = LioShopCompareOutcome.evaluate(diffSpec, quotedPriceCNY: Decimal(2499), departureDay: departure, today: today)
+        let emptyOutcome = LioShopCompareOutcome.evaluate(LioShopItemSpec(), quotedPriceCNY: nil, departureDay: nil, today: today)
+
+        for language in LioLanguage.allCases {
+            for category in LioShopCategory.allCases {
+                #expect(!category.title(language).isEmpty)
+                let checkpoints = category.objectiveCheckpoints(language)
+                let body = category.isAuthenticityRestricted ? Array(checkpoints.dropLast()) : checkpoints
+                for checkpoint in body {
+                    #expect(!checkpoint.isEmpty)
+                    for banned in forbiddenFraudOrAuthWords {
+                        #expect(!checkpoint.lowercased().contains(banned), "Forbidden '\(banned)' in \(language.bcp47): \(checkpoint)")
+                    }
+                }
+                if category.isAuthenticityRestricted, let disclaimer = checkpoints.last {
+                    #expect(!disclaimer.isEmpty)
+                    for forbiddenClaim in ["scam", "fraud", "fake", "counterfeit", "guaranteed real", "保真", "鉴定为真", "欺诈", "假货"] {
+                        #expect(!disclaimer.lowercased().contains(forbiddenClaim), "Forbidden claim '\(forbiddenClaim)' in \(language.bcp47): \(disclaimer)")
+                    }
+                }
+            }
+            for key in LioShopSpecKey.allCases {
+                #expect(!key.title(language).isEmpty)
+                #expect(!key.placeholder(language).isEmpty)
+            }
+            for match in LioShopSpecMatch.allCases { #expect(!match.title(language).isEmpty) }
+            for tri in LioShopTriState.allCases { #expect(!tri.title(language).isEmpty) }
+            for panel in LioShopSubpanel.allCases { #expect(!panel.title(language).isEmpty) }
+
+            for outcome in [higherOutcome, diffOutcome, emptyOutcome] {
+                #expect(!outcome.verdictTitle(language).isEmpty)
+                #expect(!outcome.verdictSummary(language).isEmpty)
+                for reminder in outcome.reviewReminders(language) {
+                    #expect(!reminder.isEmpty)
+                    for banned in forbiddenFraudOrAuthWords {
+                        #expect(!reminder.lowercased().contains(banned), "Forbidden '\(banned)' in \(language.bcp47): \(reminder)")
+                    }
+                }
+            }
+            #expect(higherOutcome.priceComparison?.message(language).contains("¥500") == true)
+            #expect(!LioShopKeywords.usageHint(language).isEmpty)
+            #expect(!LioShopGiftPlan.privacyNotice(language).isEmpty)
+
+            for relation in LioShopGiftRequest.RecipientRelation.allCases {
+                #expect(!relation.title(language).isEmpty)
+                for budget in LioShopGiftRequest.BudgetBand.allCases {
+                    #expect(!budget.title(language).isEmpty)
+                    let plan = LioShopGiftRecommender.suggest(
+                        for: LioShopGiftRequest(relation: relation, budget: budget, constraints: [.checkedBagAllowed])
+                    )
+                    for option in [plan.primary, plan.alternative] {
+                        #expect(!option.title(language).isEmpty)
+                        #expect(!option.why(language).isEmpty)
+                        #expect(!option.tradeoff(language).isEmpty)
+                        #expect(!option.packingNote(language).isEmpty)
+                        #expect(!option.budgetHint(language).isEmpty)
+                        if language != .english && language != .chinese {
+                            #expect(option.title(language) != option.titleEN)
+                            #expect(option.why(language) != option.whyEN)
+                        }
+                    }
+                }
+            }
+            for limit in LioShopGiftRequest.LuggageConstraint.allCases { #expect(!limit.title(language).isEmpty) }
+
+            let uiStrings = [
+                LioShopCopy.detectedBarcodesTitle(language),
+                LioShopCopy.noBarcodeFound(language),
+                LioShopCopy.detectedTextLinesTitle(language),
+                LioShopCopy.rescanText(language),
+                LioShopCopy.scanSelection(language),
+                LioShopCopy.noTextLinesDetected(language),
+                LioShopCopy.tapOCRLineHint(language),
+                LioShopCopy.applied(language),
+                LioShopCopy.itemCategory(language),
+                LioShopCopy.storeQuoteCNY(language),
+                LioShopCopy.storeQuotePlaceholder(language),
+                LioShopCopy.referenceCurrency(language),
+                LioShopCopy.convertedQuote("USD 10.00", date: "2026-12-22", language: language),
+                LioShopCopy.noOfflineRates(language),
+                LioShopCopy.chineseSearchPhrases(language),
+                LioShopCopy.emptyKeywordsHint(language),
+                LioShopCopy.copied(language),
+                LioShopCopy.copy(language),
+                LioShopCopy.notesPlaceholder(language),
+                LioShopCopy.referenceSectionTitle(language),
+                LioShopCopy.referenceSectionHint(language),
+                LioShopCopy.inStoreLabel(language),
+                LioShopCopy.referenceLabel(language),
+                LioShopCopy.addReferenceScreenshot(language),
+                LioShopCopy.changeScreenshot(language),
+                LioShopCopy.remove(language),
+                LioShopCopy.referencePricePlaceholder(language),
+                LioShopCopy.noneSelected(language),
+                LioShopCopy.specChecklistTitle(language),
+                LioShopCopy.termsAndTimingTitle(language),
+                LioShopCopy.taxIncluded(language),
+                LioShopCopy.internationalWarranty(language),
+                LioShopCopy.officialInvoice(language),
+                LioShopCopy.departureDateReadOnly(language),
+                LioShopCopy.notSet(language),
+                LioShopCopy.checkArrivalToggle(language),
+                LioShopCopy.estimatedArrival(language),
+                LioShopCopy.objectiveCheckpoints(language),
+                LioShopCopy.showInquiryCard(language),
+                LioShopCopy.referenceLoadError(language),
+                LioShopCopy.inquirySheetTitle(language),
+                LioShopCopy.openFaceToFace(language),
+                LioShopCopy.faceToFaceUnavailable(language),
+                LioShopCopy.giftWhoFor(language),
+                LioShopCopy.giftBudget(language),
+                LioShopCopy.giftPackingLimits(language),
+                LioShopCopy.giftSuggestButton(language),
+                LioShopCopy.giftClear(language),
+                LioShopCopy.giftPrimaryPick(language),
+                LioShopCopy.giftAlternativePick(language),
+                LioShopCopy.giftTradeoffLine("x", language: language),
+                LioShopCopy.giftPackingLine("y", language: language),
+            ]
+            for value in uiStrings {
+                #expect(!value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "empty shop copy for \(language.bcp47)")
+            }
+        }
+
+        // CLDR plural checks for departure timing
+        #expect(LioShopDepartureCheck.fitsBeforeDeparture(daysBuffer: 1).message(.russian).contains("1 день"))
+        #expect(LioShopDepartureCheck.fitsBeforeDeparture(daysBuffer: 2).message(.russian).contains("2 дня"))
+        #expect(LioShopDepartureCheck.fitsBeforeDeparture(daysBuffer: 5).message(.russian).contains("5 дней"))
+        #expect(LioShopDepartureCheck.fitsBeforeDeparture(daysBuffer: 21).message(.russian).contains("21 день"))
+        #expect(LioShopDepartureCheck.afterDeparture(daysLate: 1).message(.french).contains("1 jour"))
+        #expect(LioShopDepartureCheck.afterDeparture(daysLate: 3).message(.french).contains("3 jours"))
+        #expect(LioShopDepartureCheck.afterDeparture(daysLate: 1).message(.spanish).contains("1 día"))
+        #expect(LioShopDepartureCheck.afterDeparture(daysLate: 3).message(.spanish).contains("3 días"))
+    }
+
+    @Test func shopInquiryCardBrightFaceStaysPureChineseAcrossAllSevenLanguages() {
+        let emptySpec = LioShopItemSpec()
+        let baselineEmpty = LioShopInquiryCard.content(spec: emptySpec, quotedPriceCNY: nil, barcodes: [])
+        let specWithQuote = fullMatchedSpec()
+        let baselineQuote = LioShopInquiryCard.content(spec: specWithQuote, quotedPriceCNY: Decimal(2299), barcodes: ["6901234567890"])
+
+        for language in LioLanguage.allCases {
+            let emptyCard = LioShopInquiryCard.content(spec: emptySpec, quotedPriceCNY: nil, barcodes: [], language: language)
+            #expect(emptyCard.leadZH == "您好，我想确认这件商品：")
+            #expect(emptyCard.mainZH == "请问以下四项怎么算？")
+            #expect(emptyCard.detailsZH == baselineEmpty.detailsZH)
+            #expect(emptyCard.noteZH == "仅供现场沟通确认，不含真伪判断或估价信息。")
+
+            let quoteCard = LioShopInquiryCard.content(spec: specWithQuote, quotedPriceCNY: Decimal(2299), barcodes: ["6901234567890"], language: language)
+            #expect(quoteCard.leadZH == baselineQuote.leadZH)
+            #expect(quoteCard.mainZH == baselineQuote.mainZH)
+            #expect(quoteCard.detailsZH == baselineQuote.detailsZH)
+            #expect(quoteCard.noteZH == baselineQuote.noteZH)
+
+            if language == .english || language == .chinese {
+                #expect(quoteCard.english == baselineQuote.english)
+                #expect(quoteCard.noteEN == baselineQuote.noteEN)
+            } else {
+                #expect(quoteCard.english.count == 4)
+                #expect(quoteCard.english != baselineQuote.english)
+                #expect(quoteCard.noteEN != baselineQuote.noteEN)
+                let chineseFace = ([quoteCard.leadZH, quoteCard.mainZH, quoteCard.noteZH].compactMap { $0 } + quoteCard.detailsZH).joined(separator: "\n")
+                for line in quoteCard.english + [quoteCard.noteEN ?? ""] {
+                    #expect(!chineseFace.contains(line), "Foreign gloss leaked into Chinese face for \(language.bcp47): \(line)")
+                }
+            }
+        }
+    }
 }

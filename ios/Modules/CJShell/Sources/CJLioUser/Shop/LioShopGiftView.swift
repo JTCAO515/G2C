@@ -18,7 +18,7 @@ struct LioShopGiftView: View {
                 .accessibilityIdentifier("lio.scan.shop.gift.privacy")
 
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("Who is it for?", "送给谁"))
+                Text(LioShopCopy.giftWhoFor(language))
                     .font(.subheadline.weight(.semibold))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
                     ForEach(LioShopGiftRequest.RecipientRelation.allCases) { relation in
@@ -34,7 +34,7 @@ struct LioShopGiftView: View {
             }
 
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("Budget", "预算档位"))
+                Text(LioShopCopy.giftBudget(language))
                     .font(.subheadline.weight(.semibold))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], spacing: 8) {
                     ForEach(LioShopGiftRequest.BudgetBand.allCases) { band in
@@ -50,7 +50,7 @@ struct LioShopGiftView: View {
             }
 
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("Packing limits", "携带限制"))
+                Text(LioShopCopy.giftPackingLimits(language))
                     .font(.subheadline.weight(.semibold))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 8)], spacing: 8) {
                     ForEach(LioShopGiftRequest.LuggageConstraint.allCases) { limit in
@@ -74,14 +74,14 @@ struct LioShopGiftView: View {
                 Button {
                     draft.giftPlan = LioShopGiftRecommender.suggest(for: draft.giftRequest)
                 } label: {
-                    Text(language.text("Suggest 2 options", "生成首选与备选"))
+                    Text(LioShopCopy.giftSuggestButton(language))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .accessibilityIdentifier("lio.scan.shop.gift.generate")
 
                 if draft.giftPlan != nil {
-                    Button(language.text("Clear", "清空")) {
+                    Button(LioShopCopy.giftClear(language)) {
                         draft.giftPlan = nil
                     }
                     .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
@@ -91,13 +91,13 @@ struct LioShopGiftView: View {
 
             if let plan = draft.giftPlan {
                 suggestionCard(
-                    badge: language.text("Primary pick", "首选"),
+                    badge: LioShopCopy.giftPrimaryPick(language),
                     accent: LioTheme.jade,
                     suggestion: plan.primary,
                     identifier: "lio.scan.shop.gift.primary"
                 )
                 suggestionCard(
-                    badge: language.text("Alternative (different tradeoff)", "备选（不同取舍）"),
+                    badge: LioShopCopy.giftAlternativePick(language),
                     accent: LioTheme.porcelain,
                     suggestion: plan.alternative,
                     identifier: "lio.scan.shop.gift.alternative"
@@ -152,11 +152,11 @@ struct LioShopGiftView: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(language.text("Tradeoff: \(suggestion.tradeoff(language))", "取舍：\(suggestion.tradeoff(language))"))
+            Text(LioShopCopy.giftTradeoffLine(suggestion.tradeoff(language), language: language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(language.text("Packing: \(suggestion.packingNote(language))", "携带提示：\(suggestion.packingNote(language))"))
+            Text(LioShopCopy.giftPackingLine(suggestion.packingNote(language), language: language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)

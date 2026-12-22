@@ -61,7 +61,7 @@ struct LioScanView: View {
         .foregroundStyle(LioTheme.ink)
         .lioPageCanvas()
         .tint(LioTheme.vermilion)
-        .navigationTitle(language.text("Scan", "扫描"))
+        .navigationTitle(LioScanCopy.navigationTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             refreshPermissionState()
@@ -121,8 +121,8 @@ struct LioScanView: View {
             if case .ready(_, .menu(let reading)) = session.states[.menu] {
                 LioShowCardSheet(
                     language: language,
-                    content: session.draft(for: .menu).menuOrder.card(in: reading).showCard,
-                    title: language.text("Order card", "点餐卡"),
+                    content: session.draft(for: .menu).menuOrder.card(in: reading, language: language).showCard,
+                    title: LioScanCopy.orderCardTitle(language),
                     identifierPrefix: "lio.scan.menu.card"
                 )
             }
@@ -144,7 +144,7 @@ struct LioScanView: View {
     // MARK: - Mode picker
 
     private var modePicker: some View {
-        Picker(language.text("Scan mode", "扫描模式"), selection: modeBinding) {
+        Picker(LioScanCopy.modePickerLabel(language), selection: modeBinding) {
             ForEach(LioScanMode.allCases) { mode in
                 Text(mode.title(language)).tag(mode)
             }
@@ -198,7 +198,7 @@ struct LioScanView: View {
         let button = Button {
             requestCamera()
         } label: {
-            Label(language.text("Take photo", "拍照"), systemImage: "camera")
+            Label(LioScanCopy.takePhoto(language), systemImage: "camera")
                 .frame(maxWidth: .infinity)
         }
         .disabled(cameraRequest != nil || session.permissionState.isUnavailable)
@@ -217,7 +217,7 @@ struct LioScanView: View {
             mediaError = nil
             photoPickerPresented = true
         } label: {
-            Label(language.text("Choose from library", "从相册选图"), systemImage: "photo.on.rectangle")
+            Label(LioScanCopy.chooseFromLibrary(language), systemImage: "photo.on.rectangle")
                 .frame(maxWidth: .infinity)
         }
         .accessibilityIdentifier("lio.scan.library")
@@ -262,8 +262,8 @@ struct LioScanView: View {
 
             HStack(spacing: LioTheme.Spacing.xs) {
                 Button(session.crop == nil
-                       ? language.text("Select center", "框选中心")
-                       : language.text("Use full photo", "使用全图")) {
+                       ? LioScanCopy.selectCenter(language)
+                       : LioScanCopy.useFullPhoto(language)) {
                     session.setCrop(session.crop == nil ? .centerFocus : nil)
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
@@ -271,7 +271,7 @@ struct LioScanView: View {
 
                 Spacer(minLength: 0)
 
-                Button(language.text("Replace", "重选")) {
+                Button(LioScanCopy.replace(language)) {
                     adoptionState.cancel()
                     shopOCRGate.cancel()
                     attemptedShopOCRAssetID = nil
@@ -313,10 +313,10 @@ struct LioScanView: View {
 
     private var askWorkspace: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Question (optional)", "想问什么（可选）"))
+            Text(LioScanCopy.askQuestionLabel(language))
                 .font(.subheadline.weight(.semibold))
             TextField(
-                language.text("Explain this sign or translate the selection", "解释这块牌子，或翻译选区文字"),
+                LioScanCopy.askQuestionPlaceholder(language),
                 text: draftBinding(\.askQuestion, for: .askLio),
                 axis: .vertical
             )
@@ -328,8 +328,7 @@ struct LioScanView: View {
     }
 
     private var menuWorkspace: some View {
-        Text(language.text("Tap “Read menu” to extract dishes. Mode switching never uploads automatically.",
-                           "点击“识别菜单”后才会发送图片。切换模式不会自动上传。"))
+        Text(LioScanCopy.menuModeHint(language))
             .font(.subheadline)
             .foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -341,7 +340,7 @@ struct LioScanView: View {
             set: { next in session.updateDraft(for: .shop) { $0.shopDraft.activeSubpanel = next } }
         )
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Picker(language.text("Shop tools", "购物辅助"), selection: subpanelBinding) {
+            Picker(LioScanCopy.shopToolsLabel(language), selection: subpanelBinding) {
                 ForEach(LioShopSubpanel.allCases) { panel in
                     Text(panel.title(language)).tag(panel)
                 }
@@ -425,21 +424,18 @@ struct LioScanView: View {
         case .ready(_, .shop(let summary)):
             VStack(alignment: .leading, spacing: 6) {
                 if let quoted = summary.quotedPriceCNY {
-                    Text(language.text("Recorded quote: \(LioMenuSubtotal.formatCNY(quoted))",
-                                       "已记录报价：\(LioMenuSubtotal.formatCNY(quoted))"))
+                    Text(LioScanCopy.recordedQuote(LioMenuSubtotal.formatCNY(quoted), language: language))
                         .font(.subheadline.weight(.semibold))
                 }
                 if !summary.barcodes.isEmpty {
-                    Text(language.text("Barcodes: \(summary.barcodes.joined(separator: ", "))",
-                                       "条码：\(summary.barcodes.joined(separator: ", "))"))
+                    Text(LioScanCopy.barcodes(summary.barcodes.joined(separator: ", "), language: language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
                 if !summary.note.isEmpty {
                     Text(summary.note).font(.subheadline)
                 }
-                Text(language.text("Local note only — no live third-party shopping prices connected.",
-                                   "仅本机记录，当前未接入第三方实时商品比价。"))
+                Text(LioScanCopy.shopLocalNoteOnly(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
             }
@@ -454,12 +450,13 @@ struct LioScanView: View {
             ForEach(reading.dishes) { dish in
                 HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(dish.nameZH ?? language.text("Unreadable dish", "未识别菜名"))
+                        Text(dish.nameZH ?? LioScanCopy.unreadableDish(language))
                             .font(.subheadline.weight(.semibold))
-                        if !dish.nameEN.isEmpty {
-                            Text(dish.nameEN).font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                        let subtitle = language == .chinese ? dish.nameEN : dish.localizedName(language)
+                        if !subtitle.isEmpty {
+                            Text(subtitle).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                         }
-                        Text(dish.priceText ?? language.text("Price to confirm", "价格待确认"))
+                        Text(dish.priceText ?? LioScanCopy.priceToConfirm(language))
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(LioTheme.inkSecondary)
                     }
@@ -483,7 +480,7 @@ struct LioScanView: View {
                 Divider()
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(language.text("Confirmable subtotal", "可确认小计"))
+                        Text(LioScanCopy.confirmableSubtotal(language))
                             .font(.caption)
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(subtotal.formattedSummary(language))
@@ -491,7 +488,7 @@ struct LioScanView: View {
                             .accessibilityIdentifier("lio.scan.menu.subtotal")
                     }
                     Spacer(minLength: 8)
-                    Button(language.text("Show staff", "给店员看")) { sheetState.showsOrderCard = true }
+                    Button(LioScanCopy.showStaff(language)) { sheetState.showsOrderCard = true }
                         .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                         .accessibilityIdentifier("lio.scan.menu.show-card")
                 }
@@ -506,7 +503,7 @@ struct LioScanView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 8)
             if opensSettings {
-                Button(language.text("Open Settings", "打开设置")) {
+                Button(LioScanCopy.openSettings(language)) {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         openURL(url)
                     }

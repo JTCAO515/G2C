@@ -92,12 +92,12 @@ struct LioMenuOrderView: View {
         .foregroundStyle(LioTheme.ink)
         .lioPageCanvas()
         .tint(LioTheme.vermilion)
-        .navigationTitle(language.text("Menu Helper", "点餐"))
+        .navigationTitle(LioMenuCopy.navigationTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if reading != nil {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(language.text("New menu", "换一份")) {
+                    Button(LioMenuCopy.newMenu(language)) {
                         reading = nil
                         order = LioMenuOrder()
                     }
@@ -111,7 +111,7 @@ struct LioMenuOrderView: View {
                     for note in LioMenuNote.suggested(for: needs) where !order.has(note) { order.toggle(note) }
                     showsCard = true
                 } label: {
-                    Text(language.text("Show staff my order (\(order.count))", "给服务员看（\(order.count) 份）"))
+                    Text(LioMenuCopy.showStaffOrder(order.count, language: language))
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .padding(.horizontal, 18)
@@ -173,7 +173,7 @@ struct LioMenuOrderView: View {
     private var status: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             if photo != nil {
-                ProgressView(language.text("Reading the menu…", "正在识别菜单…"))
+                ProgressView(LioMenuCopy.readingMenu(language))
                     .frame(maxWidth: .infinity)
                     .accessibilityIdentifier("lio.menu.reading")
             }
@@ -188,18 +188,7 @@ struct LioMenuOrderView: View {
     }
 
     private func message(_ failure: LioMenuFailure) -> String {
-        switch failure {
-        case .signInRequired: language.text("Sign in to read menus.", "登录后才能识别菜单。")
-        case .notEnabled: language.text("Menu reading isn't available for this account yet.", "这个账号暂时还不能识别菜单。")
-        case .quota: language.text("Menu reading has reached its limit for now. Try again later.",
-                                    "菜单识别暂时达到上限，请稍后再试。")
-        case .timedOut: language.text("That took too long. Try again.", "识别超时了，请再试一次。")
-        case .offline: language.text("No connection. Check your network and try again.", "没有网络，请检查网络后再试。")
-        case .unreadablePhoto: language.text("Couldn't open this photo. Try another one.", "这张照片打不开，请换一张。")
-        case .alreadyUsed, .unavailable:
-            language.text("Couldn't read this menu right now. Try again, or take a clearer, flatter photo.",
-                          "暂时无法识别这份菜单。请再试一次，或换一张更清楚、更平整的照片。")
-        }
+        LioMenuCopy.failureMessage(failure, language: language)
     }
 
     private var inputs: some View {
@@ -207,13 +196,13 @@ struct LioMenuOrderView: View {
             Button {
                 Task { await openCamera() }
             } label: {
-                Label(language.text("Photograph menu", "拍菜单"), systemImage: "camera")
+                Label(LioMenuCopy.photographMenu(language), systemImage: "camera")
             }
             // R1 (#2778): the one vermilion action on the page; choosing a photo is the secondary one.
             .buttonStyle(LioPrimaryButtonStyle())
             .accessibilityIdentifier("lio.menu.camera")
             PhotosPicker(selection: $pickerItem, matching: .images) {
-                Label(language.text("Choose photo", "从相册选"), systemImage: "photo.on.rectangle")
+                Label(LioMenuCopy.choosePhoto(language), systemImage: "photo.on.rectangle")
             }
             .buttonStyle(LioSecondaryButtonStyle())
             .accessibilityIdentifier("lio.menu.photo")
@@ -225,8 +214,7 @@ struct LioMenuOrderView: View {
         cameraProblem = nil
         guard UIImagePickerController.isSourceTypeAvailable(.camera),
               Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil else {
-            cameraProblem = language.text("This device can't take photos here. Choose a photo instead.",
-                                          "此设备暂时无法拍照，可以从相册选图。")
+            cameraProblem = LioMenuCopy.cameraUnavailable(language)
             return
         }
         let granted: Bool
@@ -236,7 +224,7 @@ struct LioMenuOrderView: View {
         default: granted = false
         }
         if granted { showsCamera = true } else {
-            cameraProblem = language.text("Allow camera access in Settings to take a photo.", "如需拍照，请在设置中允许使用相机。")
+            cameraProblem = LioMenuCopy.cameraPermissionDenied(language)
         }
     }
 }
@@ -256,38 +244,34 @@ struct LioMenuIntro<Actions: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("Photograph a Chinese menu", "拍一张中文菜单"))
+                Text(LioMenuCopy.introTitle(language))
                     .font(.title2.weight(.bold))
-                Text(language.text("Lio explains each dish, marks ones that may not suit you, and makes a card in Chinese to show staff.",
-                                   "Lio 会解释每道菜，标出可能不适合你的菜，再生成一张给服务员看的中文点单卡。"))
+                Text(LioMenuCopy.introSubtitle(language))
                     .foregroundStyle(LioTheme.inkSecondary)
             }
             // R1 (#2778): the photo actions sit above the dietary choices so they are on the first screen.
             actions
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(language.text("What do you avoid?", "你有哪些忌口？"))
+                Text(LioMenuCopy.whatDoYouAvoid(language))
                     .font(.headline)
-                group(language.text("Diet", "饮食"), LioDietaryNeed.preferences)
+                group(LioMenuCopy.dietGroup(language), LioDietaryNeed.preferences)
                 if let spicyMemory, needs.contains(.noSpicy) {
-                    Text(language.text("No spicy food is ticked from your memory: \(spicyMemory)",
-                                       "「不吃辣」来自「我的记忆」：\(spicyMemory)"))
+                    Text(LioMenuCopy.spicyMemoryNote(spicyMemory, language: language))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.menu.memory")
                 }
-                group(language.text("Allergies", "过敏"), LioDietaryNeed.allergies)
+                group(LioMenuCopy.allergiesGroup(language), LioDietaryNeed.allergies)
             }
             .padding(LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-            Text(language.text("The menu photo is sent only to our authorised model service to read it, and is not kept. What you tick here stays on this phone.",
-                               "菜单照片只发给已授权的模型服务识别，不保存；你勾选的忌口只在本机比对，不上传。"))
+            Text(LioMenuCopy.privacyNotice(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.menu.privacy")
             if keepsTicks {
                 // #2853: wording JT approved 2026-12-10.
-                Text(language.text("Diets and allergies you tick are also kept on this phone for your show cards.",
-                                   "勾选的饮食和过敏也会记在这台手机上，出示卡里会用到。"))
+                Text(LioMenuCopy.keptTicksNotice(language))
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.menu.kept")
@@ -310,7 +294,7 @@ struct LioMenuIntro<Actions: View>: View {
         return Button {
             if on { needs.removeAll { $0 == need } } else { needs.append(need) }
         } label: {
-            Label(need.text(language), systemImage: on ? "checkmark.circle.fill" : "circle")
+            Label(LioMenuCopy.dietaryNeed(need, language), systemImage: on ? "checkmark.circle.fill" : "circle")
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.ink)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -342,20 +326,18 @@ struct LioMenuResults: View {
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             if reading.isSample {
-                Text(language.text("Sample menu for testing — not your photo.", "示例菜单，仅供测试，不是你拍的照片。"))
+                Text(LioMenuCopy.sampleNotice(language))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.vermilion)
                     .accessibilityIdentifier("lio.menu.sample")
             }
             if reading.truncated {
-                Text(language.text("This menu is long: only the first part was read. Photograph the rest separately.",
-                                   "菜单较长，只识别了前一部分，其余可以分开再拍。"))
+                Text(LioMenuCopy.truncatedNotice(language))
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.menu.truncated")
             }
-            Text(language.text("\(reading.dishes.count) dishes. Tap + to add to your order.",
-                               "识别到 \(reading.dishes.count) 道菜，点「+」加入点单。"))
+            Text(LioMenuCopy.dishCountSummary(reading.dishes.count, language: language))
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
             ForEach(reading.dishes) { dish in
@@ -364,8 +346,7 @@ struct LioMenuResults: View {
                                 quantity: order.quantity(of: dish),
                                 add: { order.add(dish) }, remove: { order.remove(dish) })
             }
-            Text(language.text("Explanations describe how the dish is usually made. Kitchens differ: for allergies, always confirm with staff.",
-                               "解释按常见做法写，各店做法不同；有过敏请务必向服务员确认。"))
+            Text(LioMenuCopy.resultsFooter(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.menu.footer")
@@ -385,11 +366,12 @@ struct LioMenuDishCard: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(dish.nameZH ?? language.text("Unreadable dish", "看不清的菜"))
+                    Text(dish.nameZH ?? LioMenuCopy.unreadableDish(language))
                         .font(.title3.weight(.bold))
                         .foregroundStyle(dish.isLegible ? LioTheme.ink : LioTheme.inkSecondary)
                     if dish.isLegible {
-                        Text(dish.nameEN).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        let subtitle = language == .chinese ? dish.nameEN : dish.localizedName(language)
+                        Text(subtitle).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     }
                 }
                 Spacer(minLength: LioTheme.Spacing.xs)
@@ -401,13 +383,13 @@ struct LioMenuDishCard: View {
                 LioMenuFlagBadge(language: language, flag: flag)
             }
             if dish.isLegible {
-                Text(language.text(dish.summaryEN, dish.summaryZH))
-                detail(language.text("Main ingredients", "主要食材"), language.text(dish.ingredientsEN, dish.ingredientsZH))
+                Text(dish.localizedSummary(language))
+                detail(LioMenuCopy.mainIngredients(language), dish.localizedIngredients(language))
                 HStack(spacing: LioTheme.Spacing.md) {
                     spice
-                    detail(language.text("Method", "做法"), language.text(dish.methodEN, dish.methodZH))
+                    detail(LioMenuCopy.method(language), dish.localizedMethod(language))
                 }
-                detail(language.text("Portion", "分量"), language.text(dish.portionEN, dish.portionZH))
+                detail(LioMenuCopy.portion(language), dish.localizedPortion(language))
                 stepper
             }
         }
@@ -418,7 +400,7 @@ struct LioMenuDishCard: View {
     }
 
     private func detail(_ title: String, _ value: String) -> some View {
-        (Text(title + language.text(": ", "：")).foregroundStyle(LioTheme.inkSecondary) + Text(value))
+        (Text(title + LioMenuCopy.colonSeparator(language)).foregroundStyle(LioTheme.inkSecondary) + Text(value))
             .font(.subheadline)
     }
 
@@ -433,7 +415,7 @@ struct LioMenuDishCard: View {
             .font(.subheadline)
             .foregroundStyle(level == .notSpicy ? LioTheme.jade : LioTheme.vermilion)
         } else {
-            Text(language.text("Spice level not clear", "辣度不确定")).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            Text(LioMenuCopy.spiceUnclear(language)).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
         }
     }
 
@@ -446,7 +428,7 @@ struct LioMenuDishCard: View {
                         .frame(width: 44, height: 44)
                         .background(LioTheme.surfaceSunken, in: Circle())
                 }
-                    .accessibilityLabel(language.text("Remove one", "减一份"))
+                    .accessibilityLabel(LioMenuCopy.removeOne(language))
                     .accessibilityIdentifier("lio.menu.remove.\(dish.id)")
                 Text("\(quantity)").font(.headline.monospacedDigit()).frame(minWidth: 24)
             }
@@ -456,7 +438,7 @@ struct LioMenuDishCard: View {
                     .background(LioTheme.vermilion, in: Circle())
             }
             .disabled(quantity >= LioMenuOrder.maximumQuantity)
-            .accessibilityLabel(language.text("Add one", "加一份"))
+            .accessibilityLabel(LioMenuCopy.addOne(language))
             .accessibilityIdentifier("lio.menu.add.\(dish.id)")
         }
     }
@@ -503,8 +485,8 @@ struct LioMenuCardSheet: View {
     @Binding var order: LioMenuOrder
 
     var body: some View {
-        LioShowCardSheet(language: language, content: order.card(in: reading).showCard,
-                         title: language.text("Show staff", "给服务员看"), identifierPrefix: "lio.menu.card") {
+        LioShowCardSheet(language: language, content: order.card(in: reading, language: language).showCard,
+                         title: LioMenuCopy.showStaff(language), identifierPrefix: "lio.menu.card") {
             LioMenuNoteToggles(language: language, order: $order)
         }
     }
@@ -516,7 +498,7 @@ struct LioMenuNoteToggles: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Add a note for staff", "加备注")).font(.headline)
+            Text(LioMenuCopy.addNoteForStaff(language)).font(.headline)
             ForEach(notes, id: \.id) { note in
                 Button { order.toggle(note) } label: {
                     HStack {
@@ -524,8 +506,8 @@ struct LioMenuNoteToggles: View {
                             .foregroundStyle(order.has(note) ? LioTheme.vermilion : LioTheme.inkSecondary)
                         VStack(alignment: .leading, spacing: 0) {
                             Text(note.chinese)
-                            if language == .english {
-                                Text(note.english).font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                            if language != .chinese {
+                                Text(note.text(language)).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                             }
                         }
                         Spacer()
