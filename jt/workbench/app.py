@@ -27,6 +27,7 @@ from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, Authentic
 from .cases import CaseWorkspace, workbench_audit
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
+from .picks_store import PicksStore
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
 from .server_switch_review import DECISION_FIELDS, PREVIEW_FIELDS, SUBMIT_FIELDS, ReviewInbox, active_admin
@@ -178,9 +179,9 @@ def create_app(
     signin_admin: SigninAdminClient | None = None, signin_admin_rate: StaffRateLimit | None = None,
     switch_reviews: ReviewInbox | None = None, content_actors: tuple[str, str] | None = None,
     review_rehearsal: bool = False, review_materials: Path | None = None,
-    hk_release: bool = False,
+    hk_release: bool = False, picks: PicksStore | None = None,
 ) -> FastAPI:
-    if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
+    if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal or picks is not None):
         raise ValueError("HK requests cannot share a rehearsal")
     if switch_reviews is not None and (proxy is not None or not isinstance(auth.store, MemoryStore)):
         raise ValueError("switch review rehearsal requires the local in-memory workbench")
@@ -207,6 +208,12 @@ def create_app(
     work_queue = MemoryQueue(signals) if queue is None else queue
     workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
     ops = DemoOperations() if operations is None else operations
+    if picks is not None:
+        if proxy is not None or type(auth.store) is not MemoryStore:
+            raise ValueError("picks desk requires a local in-memory workbench")
+        from .picks_console import register_picks_console
+        app.state.picks = picks
+        register_picks_console(app, auth, origin, picks)
     signin_rate = signin_admin_rate if signin_admin_rate is not None else StaffRateLimit(*SIGNIN_ADMIN_RATE)
     # Enrollment lists need the sign-in projection either way; the snapshot only fed the old roster view.
     beta_configured = beta_snapshot is not None or signin_admin is not None
@@ -289,7 +296,8 @@ def create_app(
     def home(request: Request) -> Response:
         session = auth.require_session(session_token(request))
         return pages.home_page(session, content_desk=content_actors is not None and session.username in content_actors,
-                              review_desk=review_visible is not None and review_visible(session), hk_release=hk_release)
+                              review_desk=review_visible is not None and review_visible(session), hk_release=hk_release,
+                              picks_desk=picks is not None)
 
     @app.post("/logout")
     async def leave(request: Request) -> Response:
