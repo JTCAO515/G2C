@@ -20,7 +20,9 @@ spaces says nothing, and gives no categories.
 import bisect
 import re
 
-from .lio_memory_preferences import _SENSITIVE
+from .i18n_locales import SUPPORTED_LOCALES
+from .lio_memory_preferences import (_SENSITIVE, _SENSITIVE_LEXICON, _SENSITIVE_PLACES,
+                                      _locale_script_present, normalize_sensitive_text)
 
 _FAITH = re.compile(r'宗教|信|教|穆斯林|回教|伊斯兰|清真|斋|礼拜|祷告|祈祷|佛|基督|天主|耶稣|犹太|锡克|猪|牛|荤|素|洁食|经|拜|安息|耆那|'
                     r'周五|religio|faith|muslim|islam|halal|ramadan|fasting|pray|church|mosque|synagogue|buddhis|christian|'
@@ -206,28 +208,116 @@ _COMPILED = {language: {category: re.compile('|'.join(filter(None, [pattern, *_O
 _PLACES = {'zh': _ZH_PLACES, 'en': _EN_PLACES}
 
 
-def _hits(language, text):
+def _matched_outside_places(pattern, text, places, starts):
+    for match in pattern.finditer(text):
+        index = bisect.bisect_right(starts, match.start()) - 1
+        if index < 0 or places[index][1] < match.end():
+            return True
+    return False
+
+
+def _place_spans(place_pattern, text):
+    if place_pattern is None:
+        return (), ()
+    places = tuple(match.span() for match in place_pattern.finditer(text))
+    return places, tuple(start for start, _ in places)
+
+
+def _merge_spans(spans):
+    if len(spans) <= 1:
+        return tuple(spans), tuple(start for start, _ in spans)
+    ordered = sorted(spans)
+    merged = [ordered[0]]
+    for start, end in ordered[1:]:
+        prev_start, prev_end = merged[-1]
+        if start <= prev_end:
+            if end > prev_end:
+                merged[-1] = (prev_start, end)
+        else:
+            merged.append((start, end))
+    return tuple(merged), tuple(start for start, _ in merged)
+
+
+def _has_hit(pattern, text, get_places):
+    first = pattern.search(text)
+    if first is None:
+        return False
+    places, starts = get_places()
+    if not places:
+        return True
+    index = bisect.bisect_right(starts, first.start()) - 1
+    if index < 0 or places[index][1] < first.end():
+        return True
+    return _matched_outside_places(pattern, text, places, starts)
+
+
+def _hits(language, text, views=None):
     """Categories whose words appear in `text` outside every place name of that language."""
-    places = [match.span() for match in _PLACES[language].finditer(text)]   # in order, never overlapping
-    starts = [start for start, _ in places]
+    if language in _COMPILED:
+        cached = None
+
+        def get_places():
+            nonlocal cached
+            if cached is None:
+                cached = _place_spans(_PLACES[language], text)
+            return cached
+
+        return {category for category, pattern in _COMPILED[language].items()
+                if _has_hit(pattern, text, get_places)}
+    categories = _SENSITIVE_LEXICON.get(language)
+    if categories is None:
+        return set()
+    raw_view, folded_view = views if views is not None else normalize_sensitive_text(text)
+    if not _locale_script_present(language, raw_view):
+        return set()
+    place_pattern = _SENSITIVE_PLACES.get(language)
+    raw_cached = None
+    folded_cached = None
+
+    def get_raw_places():
+        nonlocal raw_cached
+        if raw_cached is None:
+            places, starts = _place_spans(place_pattern, raw_view)
+            if language in ('fr', 'es'):
+                en_raw, _ = _place_spans(_EN_PLACES, raw_view)
+                places, starts = _merge_spans(places + en_raw)
+            raw_cached = (places, starts)
+        return raw_cached
+
+    def get_folded_places():
+        nonlocal folded_cached
+        if folded_view is raw_view:
+            return get_raw_places()
+        if folded_cached is None:
+            places, starts = _place_spans(place_pattern, folded_view)
+            if language in ('fr', 'es'):
+                en_fold, _ = _place_spans(_EN_PLACES, folded_view)
+                places, starts = _merge_spans(places + en_fold)
+            folded_cached = (places, starts)
+        return folded_cached
+
     found = set()
-    for category, pattern in _COMPILED[language].items():
-        for match in pattern.finditer(text):
-            index = bisect.bisect_right(starts, match.start()) - 1
-            if index < 0 or places[index][1] < match.end():
-                found.add(category)
-                break
+    for category, (raw_pat, folded_pat) in categories.items():
+        if raw_pat is not None and _has_hit(raw_pat, raw_view, get_raw_places):
+            found.add(category)
+        elif folded_pat is not None and _has_hit(folded_pat, folded_view, get_folded_places):
+            found.add(category)
     return found
 
 
-def private_categories(text, languages=('zh', 'en')):
+def private_categories(text, languages=SUPPORTED_LOCALES):
     """The private categories `text` speaks of, using the word list of each language in `languages`; every category
     when `text` is not a str (fails closed, as `sensitive(None)` does)."""
     if type(text) is not str:
         return frozenset(CATEGORIES)
     if not text.strip():
         return frozenset()
+    has_i18n = any(lang in _SENSITIVE_LEXICON for lang in languages)
+    views = normalize_sensitive_text(text) if has_i18n else None
+    space_views = normalize_sensitive_text(text.replace('\u2026', ' ')) if has_i18n and '\u2026' in text else None
     found = set()
     for language in languages:
-        found |= _hits(language, text)
+        found |= _hits(language, text, views)
+        if space_views is not None and language in _SENSITIVE_LEXICON:
+            found |= _hits(language, text, space_views)
     return frozenset(found)

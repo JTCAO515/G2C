@@ -62,6 +62,11 @@ from cj_message.lio_context_given import CONTEXT_EFFECT, ContextGiven, message_d
 PLACEHOLDER = {
     'zh': '（这条消息里有你已停用或删除的记忆内容，这里不再显示）',
     'en': '(This message held memory you stopped or deleted; it is not shown here.)',
+    'fr': '(Ce message contenait une mémoire que vous avez désactivée ou supprimée ; elle n’est plus affichée ici.)',
+    'ja': '（このメッセージには、停止または削除した記憶の内容が含まれているため表示されません）',
+    'ru': '(Это сообщение содержало отключённую или удалённую память; оно здесь не отображается.)',
+    'es': '(Este mensaje contenía una memoria que desactivaste o eliminaste; no se muestra aquí.)',
+    'ko': '(이 메시지에는 중지하거나 삭제한 기억 내용이 포함되어 있어 표시되지 않습니다.)',
 }
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -113,16 +118,42 @@ def _union(records, message_id, value):
 # history filter only. It neither executes a command nor changes the erasure association.
 _REMOVE = re.compile(
     r"\b(?:delete|erase|forget|remove|clear|wipe|stop using|don['’]t use|do not use)\b|"
-    r"删除|删掉|删了|清除|清空|忘掉|忘记|去掉|停用|取消|别再用|不要再用", re.I)
-_NEGATED = re.compile(r"(?:\b(?:not|never|don['’]?t)|不要|别|不用|不必|不想|不能|勿)\s*$", re.I)
-_KEEP = re.compile(r"\b(?:but|except|keep|retain|instead of|rather than|not(?! too\b))\b|但|保留|留下|别删|不要删", re.I)
-_JOIN = re.compile(r"\b(?:and|or|plus|as well as)\b|以及|还有|或者|[和与及或、，,&/]", re.I)
-_DETERMINER = re.compile(r"^(?:(?:all(?: of)?|both(?: of)?|my|your|that|this|the|those|these|saved|stored)\s+)+"
-                         r"|^(?:我的?|你的?|那个|那条|所有|全部)", re.I)
-_MEMORY = re.compile(r"\b(?:preferences?|memor(?:y|ies)|prefer(?:red)?|remember(?:ed)?)\b|记忆|偏好|喜好|习惯|记录|记住|喜欢", re.I)
+    r"删除|删掉|删了|清除|清空|忘掉|忘记|去掉|停用|取消|别再用|不要再用|"
+    r"(?<![a-z])(?:supprimer|supprimez?|effacer|effacez?|oublier|oubliez?|retirer|retirez?|enlever|enl[eè]vez?|"
+    r"arr[eê]te[rz]? d['’]utiliser|n['’]utilise[zr]? plus|ne plus utiliser)(?![a-z])|"
+    r"削除|消去|忘れ(?:て|る|ろ)?|消して|消す|クリア|停止|使わないで|外して|"
+    r"(?<![а-я])(?:удал(?:ить|ите|и)|сотр(?:ите|и)|стереть|заб(?:удьте|удь|ыть)|очист(?:ить|ите|и)|"
+    r"убер(?:ите|и)|убрать|переста(?:ньте|нь) использовать|не использ(?:уйте|уй))(?![а-я])|"
+    r"(?<![a-z])(?:eliminar|elimine|elimina|borrar|borre|borra|olvidar|olvide|olvida|quitar|quite|quita|"
+    r"deja(?:r)? de usar|no uses? m[aá]s)(?![a-z])|"
+    r"삭제|지워|지우|잊어|잊으|제거|초기화|중지|사용하지\s*마|쓰지\s*마", re.I)
+_NEGATED = re.compile(r"(?:\b(?:not|never|don['’]?t|ne|no)|(?<![а-я])не|不要|别|不用|不必|不想|不能|勿)\s*$", re.I)
+_NEGATED_AFTER_CJK = re.compile(r"^\s*(?:しないで|しません|しない|ないで|ません|ない|하지\s*마|마세요)")
+_KEEP = re.compile(
+    r"\b(?:but|except|keep|retain|instead of|rather than|not(?! too\b)|mais|sauf|garder|garde|conserver|"
+    r"pero|excepto|mantener|mant[eé]n|guardar|guarda)\b|"
+    r"(?<![а-я])(?:но|кроме|оставь|сохрани)(?![а-я])|"
+    r"但|保留|留下|别删|不要删|しかし|ただし|残して|残す|하지만|그러나|제외|남겨|유지", re.I)
+_JOIN = re.compile(
+    r"\b(?:and|or|plus|as well as|et|ou|y|o)\b|(?<![а-я])(?:и|или)(?![а-я])|"
+    r"以及|还有|或者|[和与及或、，,&/]|と|や|および|그리고|및", re.I)
+_DETERMINER = re.compile(
+    r"^(?:(?:all(?: of)?|both(?: of)?|my|your|that|this|the|those|these|saved|stored|"
+    r"toutes?|tous|mes|ma|mon|vos|les?|la|des?|todas?|todos|mis|mi|tus|los|las|el|"
+    r"все|мои|мою|мое|мой|эти|это|내|나의|모든|그)\s+)+|"
+    r"^(?:我的?|你的?|那个|那条|所有|全部|私の|すべての|全部の|その)", re.I)
+_MEMORY = re.compile(
+    r"\b(?:preferences?|memor(?:y|ies)|prefer(?:red)?|remember(?:ed)?|"
+    r"pr[eé]f[eé]rences?|m[eé]moires?|souvenirs?|preferencias?|memorias?|recuerdos?)\b|"
+    r"(?<![а-я])(?:памят\w*|предпочтени\w*|заметк\w*)(?![а-я])|"
+    r"记忆|偏好|喜好|习惯|记录|记住|喜欢|記憶|メモリ|メモリー|好み|嗜好|設定|기억|선호(?:도)?|취향|메모", re.I)
 _OBJECT_EDGES = " \t,，、:：~～…—–‘’“”「」『』《》'\""
 _COURTESY = re.compile(
-    r"(?:\b(?:please|(?:thanks|thank you)(?: a lot| very much| so much)?)|谢谢[你您]?[啊呀啦]?|多谢|麻烦了|辛苦了|好吗|可以吗)$", re.I)
+    r"(?:\b(?:please|(?:thanks|thank you)(?: a lot| very much| so much)?|s['’]il vous pla[iî]t|merci|por favor|gracias)|"
+    r"(?<![а-я])(?:пожалуйста|спасибо)(?![а-я])|"
+    r"谢谢[你您]?[啊呀啦]?|多谢|麻烦了|辛苦了|好吗|可以吗|お願いします|ください|제발|부탁해|감사)$", re.I)
+_CJK_ONLY_VERB = re.compile(r'[\u4e00-\u9fff]')
+_KANA_CORE_MASK = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
 
 
 def _slots(text, forms):
@@ -148,14 +179,20 @@ def _removal_targets(clause, forms):
         left = verbs[index - 1].end() if index else 0
         right = verbs[index + 1].start() if index + 1 < len(verbs) else len(clause)
         before = clause[left:verb.start()]
-        front = re.search(r'[把将]([^把将]+)$', before) if not verb[0].isascii() else None
+        is_zh_verb = _CJK_ONLY_VERB.search(verb[0]) is not None and _KANA_CORE_MASK.search(clause) is None
+        front = re.search(r'[把将]([^把将]+)$', before) if is_zh_verb else None
         if _NEGATED.search(before[:front.start()] if front else before):
+            continue
+        if not verb[0].isascii() and not is_zh_verb and _NEGATED_AFTER_CJK.search(clause[verb.end():right]):
             continue
         # The object is before the verb with 把/将, otherwise after it. A keep clause
         # is not a removal target. "Do not use" is a removal verb, unlike "do not delete".
         obj = front[1].removesuffix('给') if front else _KEEP.split(clause[verb.end():right], 1)[0]
         obj = _COURTESY.sub('', obj.strip(_OBJECT_EDGES)).rstrip(_OBJECT_EDGES).removesuffix('吧')
-        if not obj and not verb[0].isascii() and _MEMORY.search(before):
+        if (not verb[0].isascii() and not is_zh_verb and _MEMORY.search(before)
+                and not _MEMORY.search(obj)):
+            obj = before
+        elif not obj and not verb[0].isascii() and _MEMORY.search(before):
             obj = before
         obj = _DETERMINER.sub('', obj.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
         # Exclude descriptions and itinerary edits before interpreting a list. In
@@ -278,10 +315,11 @@ def _removal_mentions(db, binding, stopped, ids, *, incomplete_sources, within=F
             # A bare source such as "quiet hotel" could be repeated verbatim inside
             # the booking. Require every source to be a whole first-person statement.
             booking_safe = booking_safe and _stated_any(text)
-        elif _REMOVE.search(text):
+        elif _REMOVE.search(text.replace('ё', 'е').replace('Ё', 'Е')):
             if booking_safe and _booking_only(text):
                 bookings.add(mid)
-            for clause in re.split(r'[.!?。！？;；\n]', text):
+            normalized = text.replace('ё', 'е').replace('Ё', 'Е')
+            for clause in re.split(r'[.!?。！？;；\n]', normalized):
                 for targets in _removal_targets(clause, forms):
                     if not targets:
                         hidden.add(mid)
@@ -620,7 +658,8 @@ def still_current(database, binding, mask):
 
 def apply_to_originals(mask, texts, refs, locale):
     """(texts, refs) with dropped originals left out and masked ones replaced; the current text (last) is unchanged."""
-    language = 'zh' if locale == 'zh' else 'en'
+    from .i18n_locales import normalize_locale
+    language = normalize_locale(locale, enabled=PLACEHOLDER)
     prior, current = texts[:-1], texts[-1]
     kept_texts, kept_refs = [], []
     for text, ref in zip(prior, refs):

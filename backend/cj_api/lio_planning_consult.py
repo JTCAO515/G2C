@@ -19,6 +19,7 @@ question about something else qualifies; anything that could touch the plan stay
 """
 import os
 import re
+import unicodedata
 
 from .lio_practical_question import _LANDMARKS, _named
 
@@ -337,9 +338,62 @@ _WHOLE_FACT = re.compile(
     r"what(?:'s| is) the best way to get to (?-i:[A-Z][a-z]*)\??", re.I)
 
 
+# Non-zh/en turns fail closed (return False, keeping the turn in the plan flow) regardless of CJ_I18N_7LANG.
+# Per I18N-7LANG-ARCH §2.5, pure-fact routing for fr/ja/ru/es/ko is deferred to #2688 (ports.classify)
+# rather than open-slot regex templates.
+_I18N_CF_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
+_I18N_NEEDS_FOLD_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
+
+
+def _fold_latin_consult(text):
+    if _I18N_CF_RE.search(text) is not None:
+        text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
+    text = unicodedata.normalize('NFKC', text)
+    if _I18N_NEEDS_FOLD_RE.search(text) is None:
+        return text
+    out = []
+    in_latin = False
+    for ch in text:
+        code = ord(ch)
+        if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+            out.append(ch)
+            in_latin = True
+        elif 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+            in_latin = True
+        elif in_latin and unicodedata.category(ch) == 'Mn':
+            continue
+        else:
+            out.append(ch)
+            in_latin = False
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+_NON_ZH_EN_CONSULT_RE = re.compile(
+    r'[¿\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff\u0400-\u04ff\u0500-\u052f\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]|'
+    r"(?<![a-z])(?:est-ce|est-elle|est-il|combien|faut-il|peut-on|puis-je|a\s+quelle\s+heure|ou\s+(?:est|sont|puis)|y\s+a-t-il|"
+    r"reserver|reservez|reservons|reserve\s+(?:un|une|la|le)|(?:une|la)\s+reservation|svp|plutot\s+qu|notre\s+visite|musee|billet\w*|horaire\w*|aeroport|adresse|ligne\s+de\s+metro|sans\s+visa|"
+    r"puedo|podemos|hay\s+que|se\s+necesita|reservar|reservamos|reserva|cuanto|a\s+que\s+hora|aceptan|museo|entrada\w*|boleto\w*|abiert\w*|cerrad\w*|zoologico|autobus|direccion|linea\s+de\s+metro|sin\s+visa|dia\s+dos|jour\s+deux)(?![a-z])",
+    re.I,
+)
+
+
 def plain_fact_question(text):
-    """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
+    """True when the words are clearly a question about a fact and not a request about the plan (#2807).
+
+    Non-zh/en turns fail closed (return False, keeping the turn in the plan flow) regardless of CJ_I18N_7LANG.
+    Per I18N-7LANG-ARCH §2.5, fr/ja/ru/es/ko pure-fact classification is deferred to #2688 (ports.classify).
+    """
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
+    folded = _fold_latin_consult(unicodedata.normalize('NFKC', straight).casefold())
+    if _NON_ZH_EN_CONSULT_RE.search(folded):
+        return False
+    return _plain_fact_question_zh_en(straight, text)
+
+
+def _plain_fact_question_zh_en(straight, text):
     if _WHOLE_FACT.fullmatch(straight.strip()):
         return True
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):

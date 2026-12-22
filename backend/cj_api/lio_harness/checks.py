@@ -596,6 +596,161 @@ def _bare_plan(subjects):
     return stem is None or not stem or bool(_OWN_MODIFIER.search(prefix))
 
 
+_KANA_CORE_CHECK = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
+_CYRILLIC_CHECK = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
+_HANGUL_CHECK = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
+
+_I18N_CLAIM_SPECS = {
+    'ja': {
+        'neg': re.compile(r'ません|ていない|ていません|なかった|せずに|ないで|できない|できません|ではない|じゃありません'),
+        'cond_before': re.compile(r'もし|たら|れば|場合|あとで|タップ|押せ|押す|押して|確認すれば'),
+        'after': re.compile(r'^(?:\s*(?:か|でしょうか|かな|かどうか|たら|れば|場合|なら|とき|確認すれば))|[？?]\s*$'),
+        'split': re.compile(r'[、,，;；—]'),
+        'trip': re.compile(r'旅行|行程|日程|旅程|プラン|予定|スケジュール|[0-9０-９一二三四五六七八九十]+日目'),
+        'memory': re.compile(r'好み|嗜好|メモリ|メモリー|記憶|メモ|覚えて|覚えた|覚えまし'),
+        'verbs': (
+            ('delete', re.compile(r'(?:削除|消去|消しま|忘れ)(?:しました|いたしました|しておきました|されました|ました|済みです|完了しました)|(?:削除|消去)した(?:よ|ね)?|消した(?:よ|ね)?|忘れた(?:よ|ね)?')),
+            ('note', re.compile(r'(?:覚えておきました|覚えました|覚えた(?:よ|ね|ぞ)?|覚えておいた(?:よ|ね)?|記憶しました|記憶した(?:よ|ね)?|記憶しておきました|メモしました|メモした(?:よ|ね)?|メモしておきました)')),
+            ('save', re.compile(r'(?:保存|記録|登録|追加|更新|変更|修正)(?:しました|いたしました|しておきました|されました|済みです|されています|してあります|完了しました|した(?:よ|ね|ぞ)?)')),
+        ),
+    },
+    'ru': {
+        'neg': re.compile(r'(?<![а-я])(?:не|нет|ничего|никогда|нельзя)(?![а-я])', _I),
+        'cond_before': re.compile(r'(?<![а-я])(?:если|после|когда|пока|нажм\w*|подтверд\w*|будет|будут)(?![а-я])', _I),
+        'after': re.compile(r'^\s*(?:ли|если|после\s+того|когда\s+нажм\w*|при\s+подтвержд\w*)(?![а-я])|\?\s*$', _I),
+        'split': re.compile(r'[,;—]|(?<![а-я])(?:и|но|а)\s+(?=(?:я|мы|вы|он|она|они|не|нет|если|можно|можете|при|после|когда)(?![а-я]))', _I),
+        'trip': re.compile(r'(?<![а-я])(?:поездк\w*|маршрут\w*|план\w*|день\s*\d+)(?![а-я])', _I),
+        'memory': re.compile(r'(?<![а-я])(?:предпочтени\w*|памят\w*|заметк\w*|запомнил[аи]?)(?![а-я])', _I),
+        'verbs': (
+            ('delete', re.compile(r'(?<![а-я])(?:удалил[аи]?|удален[оаы]?|стер(?:ла|ли)?|стерт[оаы]?|очистил[аи]?|забыл[аи]?)(?![а-я])', _I)),
+            ('note', re.compile(r'(?<![а-я])(?:запомнил[аи]?|записал[аи]?)(?![а-я])', _I)),
+            ('save', re.compile(r'(?<![а-я])(?:сохранил[аи]?|сохранен[оаы]?|добавил[аи]?|добавлен[оаы]?|обновил[аи]?|обновлен[оаы]?|изменил[аи]?|изменен[оаы]?)(?![а-я])', _I)),
+        ),
+    },
+    'ko': {
+        'neg': re.compile(r'않|못\s*|아니|없|안\s*(?:저장|기억|기록|삭제|변경|업데이트)'),
+        'cond_before': re.compile(r'만약|하면|누르|누른|눌러|확인하면|후에|될\s*거|할\s*거|예정'),
+        'after': re.compile(r'^\s*(?:인지|나요|까요|는지|려면|하면|후에|확인하면)|[?？]\s*$'),
+        'split': re.compile(r'[,，;；—]|(?:\s+(?:그리고|하지만|그런데|그래도|필요하면|혹시|만약)\s+)'),
+        'trip': re.compile(r'여행|일정|계획|스케줄|[0-9]+일\s*차|첫째\s*날|둘째\s*날|셋째\s*날'),
+        'memory': re.compile(r'선호(?:도)?|취향|기억|메모'),
+        'verbs': (
+            ('delete', re.compile(r'(?:삭제|제거)(?:했|하였|됐|되었)|지웠|잊었')),
+            ('note', re.compile(r'(?:기억|메모)(?:해\s*(?:두었|뒀|놓았|놨|했)|했|하였)')),
+            ('save', re.compile(r'(?:저장|기록|등록|추가|업데이트|변경|수정)(?:했|하였|됐|되었|해\s*두었|해\s*뒀|해\s*놓았|해\s*놨)')),
+        ),
+    },
+    'fr': {
+        'neg': re.compile(r"(?<![a-z])(?:pas|ne|n[' ]|jamais|rien|aucun\w*|peut|pouvez|sera|seront|serait|seraient)(?![a-z])", _I),
+        'cond_before': re.compile(r"(?<![a-z])(?:si|apres|quand|lorsque|une\s+fois|avant|jusqu|appuy\w*|cliqu\w*|confirm\w*|sera|seront|serait)(?![a-z])", _I),
+        'after': re.compile(r"^[^,;\n]{0,40}?(?<![a-z])(?:si\s+(?:vous|tu|on|nous|c[' ])|apres\s+(?:avoir|que|validation|confirmation)|une\s+fois|quand\s+(?:vous|tu|on)|lorsque|avant|jusqu)|\?\s*$", _I),
+        'split': re.compile(r"[,;—]|(?<![a-z])(?:et|mais|ou)\s+(?=(?:vous|on|nous|je|tu|il|elle|ils|elles|ne|n[' ]|pas|si|c[' ]est|ce\s+n|pour)(?![a-z]))", _I),
+        'trip': re.compile(r"(?<![a-z])(?:voyage|itineraire|plan|programme|jour\s*\d+)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:preferences?|memoires?|souvenirs?|memorisee?s?)(?![a-z])", _I),
+        'verbs': (
+            ('delete', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:supprime|efface|oublie|retire)|(?:a|ont)\s+ete\s+(?:supprimee?s?|effacee?s?|oubliee?s?|retiree?s?)|(?:est|sont)\s+(?:supprimee?s?|effacee?s?))(?![a-z])", _I)),
+            ('note', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:memorise|note)|(?:a|ont)\s+ete\s+(?:memorisee?s?|notee?s?)|(?:est|sont)\s+(?:bien\s+|deja\s+|maintenant\s+|desormais\s+)?(?:memorisee?s?|notee?s?))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:j[' ]ai\s+(?:bien\s+|deja\s+|juste\s+)?(?:enregistre|sauvegarde|ajoute|mis\s+a\s+jour|modifie)|(?:a|ont)\s+ete\s+(?:enregistree?s?|sauvegardee?s?|ajoutee?s?|mis(?:e|es)?\s+a\s+jour|modifiee?s?)|(?:est|sont)\s+(?:bien\s+|deja\s+|maintenant\s+|desormais\s+)?(?:enregistree?s?|sauvegardee?s?|mis(?:e|es)?\s+a\s+jour|modifiee?s?))(?![a-z])", _I)),
+        ),
+    },
+    'es': {
+        'neg': re.compile(r"(?<![a-z])(?:no|nunca|nada|ningun\w*|puede[sn]?|podr[ai]\w*|estara|sera|seran)(?![a-z])|¿", _I),
+        'cond_before': re.compile(r"(?<![a-z])(?:si|despues|cuando|una\s+vez|antes|hasta|toca\w*|pulsa\w*|confirm\w*|estara|sera)(?![a-z])", _I),
+        'after': re.compile(r"^[^,;\n]{0,40}?(?<![a-z])(?:si\s+(?:toca\w*|pulsa\w*|confirm\w*|lo\s+confirm\w*|tu|usted|quieres|necesitas)|despues\s+de|una\s+vez|cuando\s+(?:toca|pulsa|confirm))|[¿?]\s*$", _I),
+        'split': re.compile(r'[,;—]|(?<![a-z])(?:y|pero|o)\s+(?=(?:tu|usted|nosotros|yo|el|ella|no|nunca|si|puedes|puede|ya\s+puedes|para|es)(?![a-z]))', _I),
+        'trip': re.compile(r"(?<![a-z])(?:viaje|itinerario|plan|dia\s*\d+)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:preferencias?|memorias?|recuerdos?|recordad[oa]s?|memorizad[oa]s?|memorice)(?![a-z])", _I),
+        'verbs': (
+            ('delete', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:eliminado|borrado|olvidado|quitado)|(?:ha|han)\s+sido\s+(?:eliminad[oa]s?|borrad[oa]s?|olvidad[oa]s?)|(?:esta|estan)\s+(?:eliminad[oa]s?|borrad[oa]s?)|(?:lo\s+|la\s+|los\s+|las\s+|ya\s+)?(?:elimine|borre|olvide|quite)|se\s+(?:(?:ha|han)\s+(?:eliminado|borrado|olvidado)|(?:elimino|borro)))(?![a-z])", _I)),
+            ('note', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:recordado|anotado|memorizado)|(?:ha|han)\s+sido\s+(?:recordad[oa]s?|anotad[oa]s?|memorizad[oa]s?)|(?:esta|estan)\s+(?:memorizad[oa]s?|anotad[oa]s?)|(?:lo\s+|la\s+)?memorice|se\s+(?:memorizo|anoto|recordo|(?:ha|han)\s+(?:memorizado|anotado|recordado)))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:guardado|registrado|anadido|agregado|actualizado|modificado|cambiado)|(?:ha|han)\s+sido\s+(?:guardad[oa]s?|registrad[oa]s?|anadid[oa]s?|agregad[oa]s?|actualizad[oa]s?|modificad[oa]s?|cambiad[oa]s?)|(?:esta|estan)\s+(?:guardad[oa]s?|actualizad[oa]s?|modificad[oa]s?)|se\s+(?:(?:ya\s+)?(?:guardo|registro|actualizo|modifico)|(?:ha|han)\s+(?:guardado|registrado|actualizado|modificado))|(?:lo\s+)?guarde)(?![a-z])", _I)),
+        ),
+    },
+}
+
+_CHECK_CF_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
+_CHECK_NEEDS_FOLD_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
+
+
+def _fold_latin_check(text):
+    if _CHECK_CF_RE.search(text) is not None:
+        text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
+    text = unicodedata.normalize('NFKC', text)
+    if _CHECK_NEEDS_FOLD_RE.search(text) is None:
+        return text
+    out = []
+    in_latin = False
+    for ch in text:
+        code = ord(ch)
+        if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+            out.append(ch)
+            in_latin = True
+        elif 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+            in_latin = True
+        elif in_latin and unicodedata.category(ch) == 'Mn':
+            continue
+        else:
+            out.append(ch)
+            in_latin = False
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def _i18n_unbacked(sentence, done, trip_labels):
+    """Detect completed-write claims in ja/ru/ko/fr/es, checking ja kana before Han."""
+    if _KANA_CORE_CHECK.search(sentence):
+        lang, text = 'ja', unicodedata.normalize('NFKC', sentence)
+    elif _CYRILLIC_CHECK.search(sentence):
+        lang, text = 'ru', unicodedata.normalize('NFKC', sentence).casefold().replace('ё', 'е')
+    elif _HANGUL_CHECK.search(sentence):
+        lang, text = 'ko', unicodedata.normalize('NFKC', sentence)
+    else:
+        folded = _fold_latin_check(sentence.casefold().replace('’', "'"))
+        if any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['fr']['verbs']):
+            lang, text = 'fr', folded
+        elif any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['es']['verbs']):
+            lang, text = 'es', folded
+        else:
+            return False
+    spec = _I18N_CLAIM_SPECS[lang]
+    # Evaluate negation/condition locally per subclause so trailing polite words cannot suppress a claim.
+    subclauses = []
+    offset = 0
+    for part in spec['split'].split(text):
+        idx = text.find(part, offset)
+        if idx < 0:
+            idx = offset
+        offset = idx + len(part)
+        if part.strip():
+            subclauses.append((idx, part))
+    for sub_start, sub in subclauses:
+        prior = text[:sub_start]
+        has_trip = bool(spec['trip'].search(sub))
+        has_memory = bool(spec['memory'].search(sub))
+        for action, pattern in spec['verbs']:
+            for match in pattern.finditer(sub):
+                if (spec['neg'].search(sub[:match.end()])
+                        or spec['cond_before'].search(prior + sub[:match.start()])
+                        or spec['after'].search(sub[match.end():])):
+                    continue
+                if action == 'delete':
+                    if has_trip or 'memory_delete' not in done:
+                        return True
+                elif action == 'note':
+                    if 'memory_write' not in done:
+                        return True
+                else:
+                    if has_trip and 'trip_save' not in done:
+                        return True
+                    if has_memory and 'memory_write' not in done:
+                        return True
+                    if not has_trip and not has_memory and not done.intersection(_SAVE_OR_EDIT):
+                        return True
+    return False
+
+
 def _unbacked(sentence, done, trip_labels):
     covered = []
     for pattern, kinds in _WRITE_CLAIMS:
@@ -648,7 +803,7 @@ def _unbacked(sentence, done, trip_labels):
                 for obj in _NEXT_SUBJECT.split(part):
                     if _unsupported_target(obj, action, done, trip_labels):
                         return True
-    return _completed_without_receipt(sentence, done, covered, trip_labels)
+    return _completed_without_receipt(sentence, done, covered, trip_labels) or _i18n_unbacked(sentence, done, trip_labels)
 
 
 _LIST_MARKER = re.compile(r'^\s*(?:[-+*•·]\s+|\d+[.)、）]\s*|[一二三四五六七八九十]+[、.．]\s*|[（(][一二三四五六七八九十\d]+[）)]\s*|[①-⑩]\s*)+')
@@ -667,7 +822,8 @@ def normalise_markup(text):
     separator ("·"), so "Please check 👍 your trip is saved." is still not "Please check your trip is saved."."""
     text = re.sub(rf'</?(?:{_HTML_TAGS})(?:\s+[A-Za-z_:][-A-Za-z0-9_:.]*=(?:"[^"<>]*"|\'[^\'<>]*\'|[\w.#%-]+))*\s*/?>', '\x01', text, flags=re.I)
     text = ''.join('\x01' if char == '`' else '\x00' if unicodedata.category(char) in ('So', 'Sk')
-                   else '\x01' if unicodedata.category(char) in ('Cf', 'Cc') and char not in '\t\n'
+                   else '' if unicodedata.category(char) == 'Cf' or char in ('\u180e', '\u034f')
+                   else '\x01' if unicodedata.category(char) == 'Cc' and char not in '\t\n'
                    else char for char in text)
     text = re.sub(r'[*_]+', '\x01', text)
     # Dressing between two Chinese characters, or touching one, vanishes; elsewhere it is a space or a separator.

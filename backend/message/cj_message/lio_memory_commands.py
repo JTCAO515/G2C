@@ -135,10 +135,107 @@ _RESUME = (
 )
 
 _HAN = re.compile(r'[㐀-鿿]')
+_KANA_CORE_CMD = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
+_CYRILLIC_CMD = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
+_HANGUL_CMD = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
+_EXTRA_LOCALES = frozenset(('fr', 'ja', 'ru', 'es', 'ko'))
+_LIO_I18N = r'(?:lio[,\s、，:]*)?'
+_END_I18N = r'[.!?。！？～~\s]*'
+_I18N_COMMANDS = (
+    ('fr', (
+        ('pause', (
+            re.compile(_LIO_I18N + r"(?:s['’]il te pla[iî]t[,\s]+|s['’]il vous pla[iî]t[,\s]+)?(?:ne (?:retiens|m[eé]morise|enregistre|sauvegarde|note) (?:rien|pas (?:ceci|ça|ca|cela))(?: pour l['’]instant| dans ce chat)?|mets (?:la )?m[eé]moire en pause|arr[eê]te de (?:m[eé]moriser|retenir|enregistrer))" + _END_I18N, re.I),
+        )),
+        ('resume', (
+            re.compile(_LIO_I18N + r"(?:reprends la m[eé]moire|tu peux (?:re)?m[eé]moriser(?: [àa] nouveau)?|reprendre la m[eé]moire)" + _END_I18N, re.I),
+        )),
+        ('list', (
+            re.compile(_LIO_I18N + r"(?:que (?:sais-tu|retiens-tu|te souviens-tu|as-tu enregistr[eé]|as-tu sauvegard[eé]) (?:sur|de|[àa] propos de) moi|montre(?:-moi)? mes pr[eé]f[eé]rences(?: enregistr[eé]es)?|qu['’]est-ce qu['’]il y a dans ma m[eé]moire|liste mes (?:pr[eé]f[eé]rences|m[eé]moires))" + _END_I18N, re.I),
+        )),
+        ('forget', (
+            re.compile(_LIO_I18N + r"(?:(?:oublie|supprime|efface|retire|enl[eè]ve) (?:toutes? )?(?:mes |ma |les )?(?:pr[eé]f[eé]rences(?: enregistr[eé]es)?|m[eé]moires?(?: enregistr[eé]es)?|tout ce que tu (?:sais|retiens|as enregistr[eé]) sur moi)|arr[eê]te d['’]utiliser mes (?:pr[eé]f[eé]rences|m[eé]moires)|n['’]utilise plus mes (?:pr[eé]f[eé]rences|m[eé]moires))" + _END_I18N, re.I),
+        )),
+    )),
+    ('ja', (
+        ('pause', (
+            re.compile(_LIO_I18N + r'(?:今回は|ここでは|今は)?(?:何も|これを|この話は)?(?:覚え|記憶し|保存し|記録し)ないで(?:ください)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'(?:記憶|メモリ|メモリー)(?:を)?一時停止(?:して(?:ください)?)?' + _END_I18N),
+        )),
+        ('resume', (
+            re.compile(_LIO_I18N + r'(?:記憶|メモリ|メモリー)(?:を)?再開(?:して(?:ください)?)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'また(?:覚えて|記憶して)(?:いいよ|大丈夫です|ください)' + _END_I18N),
+        )),
+        ('list', (
+            re.compile(_LIO_I18N + r'(?:私の)?(?:記憶|メモリ|メモリー|好み|設定)(?:には|に)?(?:何|なに)が(?:保存|記録|登録)され?ていますか' + _END_I18N),
+            re.compile(_LIO_I18N + r'私について(?:何|なに)を(?:覚えて|知って|保存して)いますか' + _END_I18N),
+            re.compile(_LIO_I18N + r'(?:私の)?(?:保存した)?(?:記憶|メモリ|メモリー|好み)(?:を)?(?:見せて|教えて|一覧|表示して)(?:ください)?' + _END_I18N),
+        )),
+        ('forget', (
+            re.compile(_LIO_I18N + r'(?:私の)?(?:すべての?|全部の?)?(?:記憶|メモリ|メモリー|好み|設定)(?:を)?(?:全部|すべて)?(?:忘れ|削除し|消去し|消し|クリアし|停止し|使わないで)(?:て(?:ください)?|ろ|ください)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'もう(?:私の)?(?:好み|記憶|メモリ|メモリー)(?:を)?使わないで(?:ください)?' + _END_I18N),
+        )),
+    )),
+    ('ru', (
+        ('pause', (
+            re.compile(_LIO_I18N + r'(?:(?:не запоминай|не сохраняй|не записывай) (?:это|ничего)(?: пока| сейчас| в этом чате)?|приостанови память|поставь память на паузу)' + _END_I18N, re.I),
+        )),
+        ('resume', (
+            re.compile(_LIO_I18N + r'(?:возобнови память|(?:можешь|можно) снова запоминать)' + _END_I18N, re.I),
+        )),
+        ('list', (
+            re.compile(_LIO_I18N + r'(?:что ты (?:помнишь|знаешь|сохранил[а]?|запомнил[а]?) обо мне|покажи (?:мои |мою )?(?:сохран[её]нные )?(?:предпочтения|память)|что (?:есть |сохранено )?в моей памяти|список моих предпочтений)' + _END_I18N, re.I),
+        )),
+        ('forget', (
+            re.compile(_LIO_I18N + r'(?:(?:забудь|удали|сотри|очисти|убери) (?:все )?(?:мои |мою )?(?:сохран[её]нные )?(?:предпочтения|память|вс[её] обо мне|вс[её],? что ты (?:помнишь|знаешь|сохранил[а]?) обо мне)|(?:перестань|не) использовать мои предпочтения|больше не используй мои предпочтения)' + _END_I18N, re.I),
+        )),
+    )),
+    ('es', (
+        ('pause', (
+            re.compile(r'[¡¿]?' + _LIO_I18N + r'(?:(?:por favor[,\s]+)?no (?:recuerdes|guardes|anotes|memorices) (?:esto|nada)(?: por ahora| en este chat)?|pausa la memoria|deja de recordar(?: cosas)?)' + _END_I18N, re.I),
+        )),
+        ('resume', (
+            re.compile(r'[¡¿]?' + _LIO_I18N + r'(?:reanuda la memoria|puedes volver a recordar)' + _END_I18N, re.I),
+        )),
+        ('list', (
+            re.compile(r'[¡¿]?' + _LIO_I18N + r'(?:qu[eé] (?:recuerdas|sabes|has guardado|guardaste) (?:sobre|de) m[ií]|mu[eé]strame mis preferencias(?: guardadas)?|qu[eé] hay en mi memoria|lista mis preferencias)' + _END_I18N, re.I),
+        )),
+        ('forget', (
+            re.compile(r'[¡¿]?' + _LIO_I18N + r'(?:(?:olvida|elimina|borra|quita) (?:todas? )?(?:mis |mi )?(?:preferencias(?: guardadas)?|memorias?|todo lo que (?:sabes|recuerdas|has guardado) (?:sobre|de) m[ií])|deja de usar mis preferencias|no uses m[aá]s mis preferencias)' + _END_I18N, re.I),
+        )),
+    )),
+    ('ko', (
+        ('pause', (
+            re.compile(_LIO_I18N + r'(?:이건 |이것은 |이번에는 |아무것도 )?(?:기억하지|저장하지|기록하지) ?(?:마|말아줘|말아주세요|마세요)' + _END_I18N),
+            re.compile(_LIO_I18N + r'(?:기억|메모리) ?(?:일시\s*)?(?:중지|정지)(?:해|해줘|해주세요)?' + _END_I18N),
+        )),
+        ('resume', (
+            re.compile(_LIO_I18N + r'(?:기억|메모리) ?(?:다시 )?(?:재개|시작)(?:해|해줘|해주세요)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'다시 기억해도 돼(?:요)?' + _END_I18N),
+        )),
+        ('list', (
+            re.compile(_LIO_I18N + r'나에 대해 (?:뭐|무엇)(?:를|을)? (?:기억해|기억하고 있어|알고 있어|저장했어)(?:요)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'내 (?:기억|선호(?:도)?|취향|저장된 선호)(?:에)? (?:뭐가 있어|무엇이 있어|보여줘|보여주세요|알려줘|알려주세요|목록)' + _END_I18N),
+        )),
+        ('forget', (
+            re.compile(_LIO_I18N + r'(?:내 |나의 )?(?:모든 )?(?:기억|선호(?:도)?|취향|저장된 선호(?:도)?)(?:를|을)? ?(?:다 |모두 )?(?:잊어|잊어줘|삭제해|삭제해줘|지워|지워줘|중지해|중지해줘|사용하지 마|쓰지 마)(?:요|주세요)?' + _END_I18N),
+            re.compile(_LIO_I18N + r'나에 대한 (?:모든 )?(?:기억|것)(?:을|를)? ?(?:잊어|삭제해|지워)(?:줘|주세요|요)?' + _END_I18N),
+        )),
+    )),
+)
 
 
 def _locale(text, fallback):
+    if _KANA_CORE_CMD.search(text):
+        return 'ja'
+    if _CYRILLIC_CMD.search(text):
+        return 'ru'
+    if _HANGUL_CMD.search(text):
+        return 'ko'
     return 'zh' if _HAN.search(text) else 'en' if re.search(r'[A-Za-z]', text) else fallback
+
+
+def _reply_lang(locale):
+    return 'en' if locale == 'en' or locale in _EXTRA_LOCALES else 'zh'
 
 
 def _whole_statement(body):
@@ -174,6 +271,10 @@ def _classify(text, locale):
     if not text or len(text) > 200 or '\n' in text:
         return None
     lang = _locale(text, locale)
+    for i18n_locale, groups in _I18N_COMMANDS:
+        for kind, patterns in groups:
+            if any(pattern.fullmatch(text) for pattern in patterns):
+                return Command(kind, i18n_locale)
     for kind, patterns in (('pause', _PAUSE), ('resume', _RESUME), ('list', _LIST), ('forget', _FORGET), ('change', _CHANGE)):
         if any(pattern.fullmatch(text) for pattern in patterns):
             return Command(kind, lang)
@@ -225,7 +326,7 @@ REPLIES = {
 
 def reply(kind, locale, outcome=None, titles=()):
     """The fixed sentence for a command and its real outcome. `titles` only for a saved list."""
-    lang = 'en' if locale == 'en' else 'zh'
+    lang = _reply_lang(locale)
     if kind == 'list' and outcome == 'saved':
         head = '我目前保存了这些偏好：' if lang == 'zh' else 'These are the preferences I have saved:'
         return '\n'.join((head, *('- ' + title for title in titles), _MEMORY_PAGE[lang]))
@@ -271,7 +372,7 @@ def first_person_constraint(text):
 def unsaved_note(text, locale, outcome):
     """The one program line for an ordinary answer whose turn stated something that will not be saved, or None.
     `outcome` is this turn's extraction outcome (`cj_api.local_lio_memory.LioMemoryExtraction.extract_outcome`)."""
-    lang = 'en' if locale == 'en' else 'zh'
+    lang = _reply_lang(locale)
     if outcome in ('rejected', 'not_granted_cue') or first_person_constraint(text):
         return NOTE[lang]
     return None
@@ -301,4 +402,4 @@ def constraint_hint(text, locale, earlier):
         return None
     if any(eat_or_play(previous) or _constraint(previous) for previous in earlier):
         return None
-    return HINT['en' if locale == 'en' else 'zh']
+    return HINT[_reply_lang(locale)]
