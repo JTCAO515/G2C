@@ -214,7 +214,7 @@ def call(name, arguments, ctx):
         run.page_unreadable = True
         return ToolResult(tools.PAGE_UNREADABLE, ok=False)
     if registration == 'lookup_fact' and not data['ok']:
-        return ToolResult(tools.fact_not_answered(data['content'].get('error', 'the call did not fit the topic.')), ok=False)
+        return ToolResult(tools.fact_not_answered(_fact_error_detail(data['content'])), ok=False)
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     if registration == 'place':
         if (name in ('place_detail', 'place_route') and data['outcome'] == 'binding_mismatch'
@@ -238,7 +238,7 @@ def query(name, arguments, ctx):
     differ only in how the model wrote the same lookup give the same value, so the loop meters them once. None when
     `call` would send nothing: no confirmed city for a city tool, or arguments the codec refuses."""
     from cj_agent.provider import ProviderUnknown
-    if name in tools.CITY_TOOLS and ctx.city is None:
+    if name in tools.CITY_TOOLS + tools.TRANSIT_NAMES and ctx.city is None:
         return None
     if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES and not tool_enabled(name):
         return None
@@ -251,6 +251,36 @@ def query(name, arguments, ctx):
     return registration, json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)
 
 
+_CURRENCY_FIELDS = ('status', 'source', 'rate_date', 'source_url', 'retrieved_at',
+                    'amount', 'from_currency', 'to_currency', 'rate', 'converted', 'note')
+_RIDE_FIELDS = ('line', 'board', 'alight', 'exit')
+
+
+def _fact_error_detail(content):
+    """Keep the card lookup's actionable error message and public topic/city lists."""
+    detail = content.get('error', 'the call did not fit the topic.')
+    extras = []
+    for field, label in (('cities', 'Cities'), ('topics', 'Topics')):
+        items = content.get(field)
+        if isinstance(items, list):
+            names = [item for item in items if type(item) is str and item]
+            if names:
+                extras.append(label + ': ' + ', '.join(names) + '.')
+    return ' '.join((detail, *extras))
+
+
+def _fact_content(content):
+    """Project lookup_fact content without internal card keys or unexpected fields."""
+    out = {field: content[field] for field in ('status', 'text', 'more') if field in content}
+    cards = content.get('cards')
+    if isinstance(cards, list):
+        out['cards'] = [
+            {field: card[field] for field in ('state', 'checked_on', 'text') if field in card}
+            for card in cards if isinstance(card, dict)
+        ]
+    return out
+
+
 def _project(key, name, data, arguments, chinese):
     """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
     from urllib.parse import urlencode
@@ -260,14 +290,16 @@ def _project(key, name, data, arguments, chinese):
             return dict(status=data['status'], source=data['source'], rate_date=data['rate_date']), ()
         label = ('欧洲央行参考汇率（' + data['rate_date'] + '）' if chinese else
                  'ECB reference rate (' + data['rate_date'] + ')')
-        return data, (Source(key, label, data['source_url'], data['retrieved_at']),)
+        return ({field: data[field] for field in _CURRENCY_FIELDS if field in data},
+                (Source(key, label, data['source_url'], data['retrieved_at']),))
     if name == 'transit.1':
         if not data['rides']:
             return dict(rides=[]), ()
-        return (dict(rides=data['rides'], time_semantics='provider_route_at_query_time'),
+        rides = [{field: ride[field] for field in _RIDE_FIELDS if field in ride} for ride in data['rides']]
+        return (dict(rides=rides, time_semantics='provider_route_at_query_time'),
                 (Source(key, '高德地图公交路线' if chinese else 'Amap transit directions', None, data['retrieved_at']),))
     if name == 'lookup_fact':
-        return data['content'], tuple(Source(key + ':' + ref, title, url) for ref, title, url in data['sources'])
+        return _fact_content(data['content']), tuple(Source(key + ':' + ref, title, url) for ref, title, url in data['sources'])
     if name == 'visitor_fact':
         sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
                                                        'Travel guidance (checked ' + entry['checked_on'] + ')'),
