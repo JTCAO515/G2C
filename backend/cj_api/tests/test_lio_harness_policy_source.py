@@ -202,3 +202,311 @@ class PolicyAnswerSource(unittest.TestCase):
         fact = entry_fact('x', (Source('entry-official:0', 'NIA', 'https://www.nia.gov.cn/'),), rules, 'en', DAY)
         self.assertNotIsInstance(fact, type(None))
         self.assertEqual(with_source('x', (fact,), 'en'), ('x', ()))
+
+
+def _synthetic_policy_card(base_card, *, publisher=None, published=None, url=None, verified_on=None, review_on=None,
+                           hard_deadline=None, title=None, official=None):
+    """Clone a real F-1 FactCard with test-only metadata overrides (never persisted to knowledge/)."""
+    from dataclasses import replace
+    from cj_fact.card import CardSource
+    source0 = base_card.sources[0]
+    new_source = CardSource(
+        source0.url if url is None else url,
+        publisher=source0.publisher if publisher is None else publisher,
+        published=source0.published if published is None else published,
+    )
+    overrides = {'sources': (new_source, *base_card.sources[1:])}
+    if verified_on is not None:
+        overrides['verified_on'] = verified_on
+    if review_on is not None:
+        overrides['review_on'] = review_on
+    if hard_deadline is not None:
+        overrides['hard_deadline'] = hard_deadline
+    if title is not None:
+        overrides['title'] = title
+    if official is not None:
+        overrides['official'] = official
+    return replace(base_card, **overrides)
+
+
+class NonEntryPolicySource(unittest.TestCase):
+    """#2838: payment, departure tax refund, and booking policy cards carry four-field source cards or fall back."""
+
+    @classmethod
+    def setUpClass(cls):
+        from cj_fact.card_adapters import all_cards
+        cls.by_key = {card.key: card for card in all_cards()}
+        cls.samples = (
+            ('payment', 'payment.mainland-payment-options',
+             {'zh': '测试支付发布方', 'en': 'Test Payment Publisher'}, date(2026, 12, 1)),
+            ('tax_refund', 'payment.departure_tax_refund.departure-tax-refund',
+             {'zh': '测试税务发布方', 'en': 'Test Tax Publisher'}, date(2026, 12, 2)),
+            ('passport_booking', 'booking.passport_booking.beijing-badaling-passport',
+             {'zh': '测试预约发布方', 'en': 'Test Booking Publisher'}, date(2026, 12, 3)),
+            ('attraction_booking', 'attraction.booking.beijing-palace-museum',
+             {'zh': '测试场馆发布方', 'en': 'Test Venue Publisher'}, date(2026, 12, 4)),
+        )
+
+    def test_source_card_schema_fields_are_unchanged(self):
+        from dataclasses import fields
+        from cj_api.lio_harness.policy_source import SourceCard
+        self.assertEqual(tuple(f.name for f in cards.KINDS['source'].fields),
+                         ('title', 'url', 'observed_at', 'publisher', 'published_on'))
+        self.assertEqual(tuple(f.name for f in fields(SourceCard)),
+                         ('title', 'publisher', 'url', 'published_on', 'observed_at', 'kind'))
+
+    def test_complete_four_fields_emit_cards1_valid_source_card_for_payment_tax_and_booking(self):
+        from cj_api.lio_harness.facts import _rendered
+        from cj_api.lio_harness.policy_source import PolicyCardFact, visitor_policy_source
+        for label, key, publisher, published in self.samples:
+            base = self.by_key[key]
+            day = base.verified_on
+            card = _synthetic_policy_card(base, publisher=publisher, published=published)
+            for locale in ('zh', 'en'):
+                with self.subTest(label=label, locale=locale):
+                    page = visitor_policy_source(card, locale, day)
+                    self.assertIsNotNone(page)
+                    self.assertEqual(cards.check('source', cards.values_of(page)), ())
+                    self.assertEqual(page.title, card.title[locale])
+                    self.assertEqual(page.publisher, publisher[locale])
+                    self.assertEqual(page.url, card.sources[0].url)
+                    self.assertEqual(page.published_on, published.isoformat())
+                    self.assertEqual(page.observed_at, card.verified_on.isoformat())
+                    fact = _rendered(card, card.domain, locale, day)
+                    self.assertIsInstance(fact, PolicyCardFact)
+                    self.assertEqual(fact.missing_fields, ())
+                    self.assertFalse(fact.overdue)
+                    text, shown = with_source(fact.summary, (fact,), locale)
+                    self.assertEqual(text, fact.summary)
+                    self.assertEqual(shown, (page,))
+                    effect = cards.effect(shown)
+                    self.assertIsNotNone(effect)
+                    expected = dict(kind='source', title=page.title, publisher=page.publisher, url=page.url,
+                                    published_on=page.published_on, observed_at=page.observed_at)
+                    self.assertEqual(cards.wire(effect), dict(version='cards.1', cards=[expected]))
+                    with patch.dict('os.environ', CJ_LIO_ANSWER_RICH='on'):
+                        self.assertEqual(row('rich2', effect, text=text)['rich']['show'],
+                                         dict(version='cards.1', cards=[expected]))
+
+    def test_missing_or_invalid_any_of_four_fields_withholds_card_and_appends_official_note(self):
+        from dataclasses import replace
+        from cj_api.lio_harness.policy_source import (
+            CHECK_OFFICIAL_NOTE,
+            missing_source_fields,
+            policy_fact,
+            visitor_policy_source,
+        )
+        from cj_fact.card import CardSource
+        base = self.by_key['payment.departure_tax_refund.departure-tax-refund']
+        complete = _synthetic_policy_card(
+            base,
+            publisher={'zh': '测试发布方', 'en': 'Test Publisher'},
+            published=date(2026, 12, 1),
+        )
+        day = complete.verified_on
+        from types import SimpleNamespace
+        cases = (
+            ('missing_publisher', replace(complete, sources=(CardSource(complete.sources[0].url, None, date(2026, 12, 1)),)), ('publisher',)),
+            ('blank_publisher', _synthetic_policy_card(complete, publisher={'zh': '   ', 'en': '   '}), ('publisher',)),
+            ('long_publisher', _synthetic_policy_card(complete, publisher={'zh': '机' * 61, 'en': 'P' * 61}), ('publisher',)),
+            ('missing_published', replace(complete, sources=(CardSource(complete.sources[0].url, {'zh': '测试发布方', 'en': 'Test Publisher'}, None),)), ('published_on',)),
+            ('future_published', _synthetic_policy_card(complete, published=date(2099, 1, 1)), ('published_on',)),
+            ('invalid_published_str', _synthetic_policy_card(complete, published='2026-02-30'), ('published_on',)),
+            ('future_observed', _synthetic_policy_card(complete, verified_on=date(2099, 1, 1), review_on=date(2099, 2, 1), hard_deadline=date(2099, 2, 1)), ('observed_at',)),
+            ('http_url', _synthetic_policy_card(complete, url='http://fgk.chinatax.gov.cn/a'), ('url',)),
+            ('credential_url', _synthetic_policy_card(complete, url='https://user:pass@fgk.chinatax.gov.cn/a'), ('url',)),
+            ('empty_sources', SimpleNamespace(key=complete.key, title=complete.title, conclusion=complete.conclusion,
+                                              sources=(), verified_on=day, review_on=complete.review_on),
+             ('publisher', 'published_on', 'observed_at', 'url')),
+        )
+        for name, card, expected_missing in cases:
+            for locale in ('zh', 'en'):
+                with self.subTest(case=name, locale=locale):
+                    self.assertEqual(missing_source_fields(card, locale, day), expected_missing)
+                    self.assertIsNone(visitor_policy_source(card, locale, day))
+                    fact = policy_fact(card, 'payment', card.conclusion[locale],
+                                       (Source('k:0', 't', complete.sources[0].url),), locale, day)
+                    self.assertIsNone(fact.page)
+                    text, shown = with_source(fact.summary, (fact,), locale)
+                    self.assertEqual(shown, ())
+                    self.assertTrue(text.endswith(CHECK_OFFICIAL_NOTE[locale]))
+
+    def test_blank_or_overlong_title_withholds_card(self):
+        from types import SimpleNamespace
+        from cj_api.lio_harness.policy_source import visitor_policy_source
+        from cj_fact.card import CardSource
+        base = self.by_key['payment.mainland-payment-options']
+        blank_stub = SimpleNamespace(
+            title={'zh': '  ', 'en': '  '},
+            sources=(CardSource(base.sources[0].url, {'zh': '测试发布方', 'en': 'Test Publisher'}, date(2026, 12, 1)),),
+            verified_on=base.verified_on,
+        )
+        overlong = _synthetic_policy_card(
+            base,
+            title={'zh': '题' * 81, 'en': 'T' * 81},
+            publisher={'zh': '测试发布方', 'en': 'Test Publisher'},
+            published=date(2026, 12, 1),
+        )
+        for name, card in (('blank', blank_stub), ('overlong', overlong)):
+            for locale in ('zh', 'en'):
+                with self.subTest(case=name, locale=locale):
+                    self.assertIsNone(visitor_policy_source(card, locale, base.verified_on))
+
+    def test_official_note_is_not_duplicated_and_rewritten_answer_gets_nothing(self):
+        from cj_api.lio_harness.policy_source import CHECK_OFFICIAL_NOTE, policy_fact
+        base = self.by_key['payment.mainland-payment-options']
+        for locale, note in CHECK_OFFICIAL_NOTE.items():
+            fact = policy_fact(base, 'payment', base.conclusion[locale] + ' ' + note,
+                               (Source('k:0', 't', base.sources[0].url),), locale, base.verified_on)
+            text, shown = with_source(fact.text, (fact,), locale)
+            self.assertEqual((text, shown), (fact.text, ()))
+            self.assertEqual(with_source('模型改写的回答', (fact,), locale), ('模型改写的回答', ()))
+        complete = _synthetic_policy_card(
+            base, publisher={'zh': '测试发布方', 'en': 'Test Publisher'}, published=date(2026, 12, 1))
+        fact = policy_fact(complete, 'payment', 'rendered',
+                           (Source('k:0', 't', 'https://other.example.com/page'),), 'zh', complete.verified_on)
+        self.assertIsNone(fact.page)
+
+    def test_overdue_reminder_triggers_at_review_due_and_not_before(self):
+        from datetime import timedelta
+        from cj_api.lio_harness.facts import _rendered
+        from cj_api.lio_harness.policy_source import REVIEW_OVERDUE_NOTE, is_review_overdue
+        from cj_fact.card import CardSource
+        base = self.by_key['attraction.booking.beijing-palace-museum']
+        card = _synthetic_policy_card(
+            base,
+            publisher={'zh': '测试场馆发布方', 'en': 'Test Venue Publisher'},
+            published=date(2026, 12, 1),
+        )
+        before = card.review_on - timedelta(days=1)
+        due = card.review_on
+        hard = card.hard_deadline
+        self.assertFalse(is_review_overdue(card.review_on, before))
+        self.assertTrue(is_review_overdue(card.review_on.isoformat(), due))
+        self.assertFalse(is_review_overdue(None, due))
+        self.assertFalse(is_review_overdue('not-a-date', due))
+        for locale in ('zh', 'en'):
+            with self.subTest(locale=locale, state='before_review'):
+                fact = _rendered(card, card.domain, locale, before)
+                self.assertFalse(fact.overdue)
+                self.assertIsNotNone(fact.page)
+                text, shown = with_source(fact.summary, (fact,), locale)
+                self.assertEqual(text, fact.summary)
+                self.assertEqual(shown, (fact.page,))
+                self.assertNotIn(REVIEW_OVERDUE_NOTE[locale], text)
+            with self.subTest(locale=locale, state='review_due'):
+                fact = _rendered(card, card.domain, locale, due)
+                self.assertTrue(fact.overdue)
+                self.assertIsNotNone(fact.page)
+                text, shown = with_source(fact.summary, (fact,), locale)
+                self.assertEqual(shown, (fact.page,))
+                self.assertTrue(text.endswith(REVIEW_OVERDUE_NOTE[locale]))
+                self.assertEqual(cards.check('source', cards.values_of(shown[0])), ())
+            with self.subTest(locale=locale, state='expired_different_official'):
+                different = _synthetic_policy_card(
+                    card, official=(CardSource('https://www.dpm.org.cn/Visit.html', {'zh': '故宫', 'en': 'PM'}),))
+                fact = _rendered(different, different.domain, locale, hard)
+                self.assertTrue(fact.overdue)
+                self.assertIsNone(fact.page)
+                text, shown = with_source(fact.text, (fact,), locale)
+                self.assertEqual(shown, ())
+                self.assertEqual(text, fact.text)
+            with self.subTest(locale=locale, state='missing_fields_and_overdue'):
+                fact = _rendered(base, base.domain, locale, due)
+                self.assertTrue(fact.overdue)
+                self.assertIsNone(fact.page)
+                text, shown = with_source(fact.summary, (fact,), locale)
+                self.assertEqual(shown, ())
+                self.assertTrue(text.endswith(REVIEW_OVERDUE_NOTE[locale]))
+
+    def test_non_entry_policy_source_notes_support_7_locales(self):
+        from cj_api.lio_harness import facts
+        from cj_api.lio_harness.policy_source import (
+            CHECK_OFFICIAL_NOTE,
+            CHECK_OFFICIAL_NOTE_I18N,
+            REVIEW_OVERDUE_NOTE,
+            REVIEW_OVERDUE_NOTE_I18N,
+            visitor_policy_source,
+        )
+        base = self.by_key['payment.departure_tax_refund.departure-tax-refund']
+        complete = _synthetic_policy_card(
+            base, publisher={'zh': '测试税务发布方', 'en': 'Test Tax Publisher'}, published=date(2026, 12, 1))
+        from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
+        all_env = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
+        with patch.dict('os.environ', all_env, clear=True):
+            for locale in ('fr', 'ja', 'ru', 'es', 'ko'):
+                with self.subTest(locale=locale, enabled=True):
+                    fact_locale = facts._fact_locale(TurnRequest('r', 's', 'm', 'tax refund', locale, base.verified_on))
+                    self.assertEqual(fact_locale, 'en')
+                    missing_fact = facts._rendered(base, base.domain, fact_locale, base.verified_on)
+                    text, shown = with_source(missing_fact.summary, (missing_fact,), locale)
+                    self.assertEqual(shown, ())
+                    self.assertTrue(text.endswith(CHECK_OFFICIAL_NOTE_I18N[locale]))
+
+                    direct_page = visitor_policy_source(complete, locale, complete.verified_on)
+                    self.assertIsNotNone(direct_page)
+                    self.assertEqual(direct_page.publisher, 'Test Tax Publisher')
+
+                    overdue_fact = facts._rendered(complete, complete.domain, fact_locale, complete.review_on)
+                    text, shown = with_source(overdue_fact.summary, (overdue_fact,), locale)
+                    self.assertEqual(len(shown), 1)
+                    self.assertEqual(shown[0].publisher, 'Test Tax Publisher')
+                    self.assertTrue(text.endswith(REVIEW_OVERDUE_NOTE_I18N[locale]))
+        with patch.dict('os.environ', {}, clear=True):
+            fact_locale = facts._fact_locale(TurnRequest('r', 's', 'm', 'tax refund', 'ja', base.verified_on))
+            missing_fact = facts._rendered(base, base.domain, fact_locale, base.verified_on)
+            text, _ = with_source(missing_fact.summary, (missing_fact,), 'ja')
+            self.assertTrue(text.endswith(CHECK_OFFICIAL_NOTE['en']))
+            overdue_fact = facts._rendered(complete, complete.domain, fact_locale, complete.review_on)
+            text, _ = with_source(overdue_fact.summary, (overdue_fact,), 'ja')
+            self.assertTrue(text.endswith(REVIEW_OVERDUE_NOTE['en']))
+
+    def test_real_catalogue_integrates_with_facts_and_reports_field_gaps(self):
+        from cj_api.lio_harness import TurnState, facts, router
+        from cj_api.lio_harness.gate import safety_gate
+        from cj_api.lio_harness.policy_source import PolicyCardFact
+        tax_req = TurnRequest('r', 's', 'm', '离境退税怎么办理', 'zh', DAY)
+        tax_route = router.route_intent(tax_req, TurnState(), safety_gate(tax_req, TurnState()))
+        tax_cards, _ = facts.collect_cards_and_dropped(tax_req, TurnState(), tax_route)
+        self.assertTrue(tax_cards)
+        self.assertIsInstance(tax_cards[0], PolicyCardFact)
+        self.assertIsNone(tax_cards[0].page)
+        self.assertIn('publisher', tax_cards[0].missing_fields)
+        self.assertIn('published_on', tax_cards[0].missing_fields)
+
+        gaps = {row['key']: row for row in facts.policy_source_field_gaps(today=DAY)}
+        self.assertIn('payment.mainland-payment-options', gaps)
+        self.assertIn('payment.departure_tax_refund.departure-tax-refund', gaps)
+        self.assertIn('booking.passport_booking.beijing-badaling-passport', gaps)
+        self.assertIn('attraction.booking.beijing-palace-museum', gaps)
+        self.assertEqual(gaps['attraction.booking.xian-beilin-museum']['missing_fields'],
+                         ('publisher', 'published_on', 'url'))
+
+        complete = _synthetic_policy_card(
+            self.by_key['payment.mainland-payment-options'],
+            publisher={'zh': '测试发布方', 'en': 'Test Publisher'},
+            published=date(2026, 12, 1),
+        )
+        self.assertEqual(facts.policy_source_field_gaps([complete], today=complete.verified_on), ())
+
+    def test_handle_turn_attaches_source_card_for_reviewed_tax_refund_policy(self):
+        import cj_fact.card_adapters
+        from cj_fact.card_adapters import all_cards
+        base_cards = all_cards()
+        tax_card = _synthetic_policy_card(
+            self.by_key['payment.departure_tax_refund.departure-tax-refund'],
+            publisher={'zh': '测试税务发布方', 'en': 'Test Tax Publisher'},
+            published=date(2026, 12, 1),
+        )
+        patched = [tax_card if item.key == tax_card.key else item for item in base_cards]
+        request = TurnRequest('run', 'scope', 'msg', '离境退税怎么办理', 'zh', DAY)
+        with patch.object(cj_fact.card_adapters, 'all_cards', return_value=patched):
+            reply = handle_turn(request, ports([tax_card.conclusion['zh']] * 4, shows_cards=True)).reply
+        self.assertEqual(len(reply.cards), 1)
+        effect = cards.effect(reply.cards)
+        expected = dict(kind='source', title=tax_card.title['zh'], publisher='测试税务发布方',
+                        url=tax_card.sources[0].url, published_on='2026-12-01',
+                        observed_at=tax_card.verified_on.isoformat())
+        with patch.dict('os.environ', CJ_LIO_ANSWER_RICH='on'):
+            self.assertEqual(row('rich2', effect, text=reply.text)['rich']['show'],
+                             dict(version='cards.1', cards=[expected]))
