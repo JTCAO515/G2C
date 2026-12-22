@@ -185,7 +185,11 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 
+// Other site languages (fr/ja/ru/es/ko/ar) safely fall back to en until Ask Lio adds 7-lang UI and wire support.
+const resolveLang = (lang) => (Object.hasOwn(labels, lang) ? lang : 'en');
+
 async function accountCard(trip, lang) {
+  const resolved = resolveLang(lang);
   const doc = trip.content;
   if (!['structured.3', 'structured.4'].includes(doc?.content_version))
     throw new Error('Unsupported journey content');
@@ -198,7 +202,7 @@ async function accountCard(trip, lang) {
     const day = days[start.day_index - 1];
     if (day?.day_index !== start.day_index) throw new Error('Invalid itinerary');
     const suggested = item.place?.state === 'unconfirmed';
-    const prefix = suggested ? (lang === 'zh' ? '待核实地点 · ' : 'Unconfirmed place · ') : '';
+    const prefix = suggested ? (resolved === 'zh' ? '待核实地点 · ' : 'Unconfirmed place · ') : '';
     if (typeof item.text !== 'string') throw new Error('Invalid stop');
     day.items.push({
       label: prefix + item.text,
@@ -245,13 +249,14 @@ export async function readProposals(data, lang) {
 }
 
 function dayLabel(n, lang) {
-  return lang === 'zh' ? '第' + n + '天' : 'Day ' + n;
+  return resolveLang(lang) === 'zh' ? '第' + n + '天' : 'Day ' + n;
 }
 
 // Unsupported mutations are left to the app. Never accept an operation whose
 // signed review cannot be explained in full to the traveler.
 export function describeDiff(diff, lang) {
-  const base = labels[lang];
+  const resolved = resolveLang(lang);
+  const base = labels[resolved];
   if (!Object.hasOwn(kinds, diff.kind)) throw new Error('Unsupported change');
   if (
     Object.keys(diff).some(
@@ -274,14 +279,14 @@ export function describeDiff(diff, lang) {
       Object.keys(value).some((key) => !['name', 'day', 'time'].includes(key))
     )
       throw new Error('Unsupported detail');
-    return [dayLabel(value.day, lang), value.time, value.name].filter(Boolean).join(' · ');
+    return [dayLabel(value.day, resolved), value.time, value.name].filter(Boolean).join(' · ');
   };
   const before = side(diff.before),
     after = side(diff.after);
-  let title = kinds[diff.kind][lang === 'zh' ? 1 : 0];
+  let title = kinds[diff.kind][resolved === 'zh' ? 1 : 0];
   if (['add_day', 'remove_day'].includes(diff.kind)) {
     if (!Number.isSafeInteger(diff.day) || diff.day < 1) throw new Error('Missing day');
-    title += ' · ' + dayLabel(diff.day, lang);
+    title += ' · ' + dayLabel(diff.day, resolved);
   } else if (!before && !after) throw new Error('Missing change details');
   const notes = [];
   if (diff.time_cleared) notes.push(base.timeCleared);
@@ -305,7 +310,7 @@ export function readConfirmation(reply, proposal, lang) {
   const ids = new Set(reply.diff.map((d) => d.op));
   if (ids.size !== proposal.ids.length || !proposal.ids.every((id) => ids.has(id)))
     throw new Error('Partial confirmation');
-  reply.diff.forEach((d) => describeDiff(d, lang));
+  reply.diff.forEach((d) => describeDiff(d, resolveLang(lang)));
   return reply;
 }
 
@@ -324,7 +329,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
     notice = '',
     pending = null;
   const expiredSession = (e) => e?.status === 401 || e?.data?.error === 'stale_session';
-  const lang = () => (locale() === 'zh' ? 'zh' : 'en');
+  const lang = () => resolveLang(locale());
   try {
     pending = sessionStorage.getItem(pendingKey);
   } catch {

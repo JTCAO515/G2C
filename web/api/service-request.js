@@ -22,7 +22,7 @@ const SERVICE_REQUEST_ENABLED = false;
 // The only service and city the form offers. The server sets the city itself; the browser cannot change it.
 const SERVICE = "English–Chinese business companion";
 const CITY = "Guangzhou";
-const LANGUAGES = ["en", "zh", "ru", "es", "fr", "ar"];
+const LANGUAGES = ["en", "zh", "ru", "es", "fr", "ar", "ja", "ko"];
 const LIMITS = { name: 100, note: 1000 };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 24 * 60 * 60 * 1000;

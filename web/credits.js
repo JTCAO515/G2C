@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const { T } = window.G2C;
-  const browser = navigator.language.toLowerCase().split("-")[0];
+  const browser = (navigator.language || "en").toLowerCase().split("-")[0];
   let lang = Object.hasOwn(T, browser) ? browser : "en";
   try {
     const saved = localStorage.getItem("g2c-lang");
@@ -12,6 +12,17 @@
   const { credits, photoGuide } = T[lang];
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  if (lang === "ja") {
+    document.documentElement.style.setProperty(
+      "--font",
+      '"Onest", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", system-ui, sans-serif'
+    );
+  } else if (lang === "ko") {
+    document.documentElement.style.setProperty(
+      "--font",
+      '"Onest", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif'
+    );
+  }
   document.title = credits + " — go2china.space";
   document.querySelector("#heading").textContent = credits;
   document.querySelector("#intro").textContent = photoGuide.intro;
