@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 103,
+  "currentBuild": 104,
   "releases": [
+    {
+      "build": 104,
+      "previousBuild": 103,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "104（内部测试组）将底部四栏导航升级为「行程 / 工具箱 / 我的 / Lio」顺序，并精简外观与文案，切换更直接。",
+              "「行程」开启云端行程能力，并提供「今天 / 行程 / 地图」三视图，方便查看当天安排、完整行程与地图路线。",
+              "「工具箱」整合常用工具与精选 Picks 布局；「我的」新增「我的卡包」（My Cards）与设置页优化，卡包按账号保存在本机，不写入长期记忆。",
+              "「Lio」对话顶部新增动态头像（随真实回复状态切换），并持续改进对话安全提示与卡片体验。"
+            ],
+            "en": [
+              "104 (internal testing group) updates the four-tab bottom bar to the Trips, Toolkit, Me, and Lio order with streamlined styling and labels for more direct switching.",
+              "Trips turns on cloud journeys and offers Today, Itinerary, and Map views for checking today's plan, the full itinerary, and map routes.",
+              "Toolkit brings everyday tools together with the curated Picks layout; Me adds My Cards and refreshed settings pages, with cards stored locally per account and never written to long-term memory.",
+              "Lio adds a motion portrait in the chat header that follows real reply states, along with continued conversation safety and card experience upgrades."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "与 103 相比，底部四栏导航升级为「行程 / 工具箱 / 我的 / Lio」顺序并精简外观与文案，新增「我的卡包」，默认开启云端行程能力与 Lio 动态头像。",
+              "103 专用的 HK Beta 远程内容通道仍仅绑定 103，104 使用 App 内置资料；其他多语言扩展开关保持关闭。"
+            ],
+            "en": [
+              "Compared with 103, the four-tab bottom bar updates to the Trips, Toolkit, Me, and Lio order with streamlined styling and labels, adds My Cards, and turns on cloud journeys and the Lio motion portrait.",
+              "The build 103 HK Beta remote content channel stays locked to 103, so 104 uses bundled content. Additional language expansion flags remain off."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在底部四栏「行程 / 工具箱 / 我的 / Lio」之间切换，检查「行程」的「今天 / 行程 / 地图」三视图及「工具箱」与精选 Picks 显示是否正常。",
+              "在「我的」中打开「我的卡包」（My Cards），保存一张测试卡片；切换账号看不到其他账号卡片，退出登录清空当前界面，重新登录同一账号仍可恢复已保存的卡片（注销账号时从本机删除）。",
+              "在「行程」中体验云端行程能力，切换「今天 / 行程 / 地图」三视图，检查行程内容加载、刷新及断网恢复是否正常。",
+              "在「Lio」发一条测试消息，观察顶部动态头像随思考、搜索、回复与结束状态切换，并检查安全提示与卡片排版。"
+            ],
+            "en": [
+              "Switch across the four bottom tabs (Trips, Toolkit, Me, Lio), then check Today / Itinerary / Map inside Trips and the Toolkit plus curated Picks layout.",
+              "Open My Cards inside Me and save a test card: switching accounts hides other accounts' cards, signing out clears the current screen while signing back into the same account restores your saved cards, and deleting your account removes them from this device.",
+              "Try cloud journeys in Trips, switch between Today, Itinerary, and Map, and check that trip details load, refresh, and recover after going offline.",
+              "Send a test message in Lio, watch the header portrait follow thinking, searching, speaking, and idle states, and check safety lines and card formatting."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请用测试资料，不要在卡包或对话中保存真实证件号码或个人住址。",
+              "103 专用远程内容通道不对 104 开放；其他语言开关暂未放开，请主要用中英文测试。"
+            ],
+            "en": [
+              "This build goes to the internal group, not to external testers. Use test details and avoid storing real ID documents or home addresses in My Cards or chat.",
+              "The build 103 remote content channel is not active in 104, and additional language flags are not yet enabled; test mainly in English and Chinese."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "线上服务继续使用现有内测环境。云端行程功能取决于服务端可用性，未联网或服务暂不可用时无法更新云端行程。",
+              "「我的卡包」仅保存在本机并按账号隔离，不会同步到云端或写入长期记忆。"
+            ],
+            "en": [
+              "The app uses the existing beta service. Cloud journeys depend on service availability and cannot refresh when you are offline or the service is unavailable.",
+              "My Cards is stored only on device, isolated per account, and is neither synced to the cloud nor written to long-term memory."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 103,
       "previousBuild": 102,
@@ -90,111 +189,6 @@
             "en": [
               "This round covers Beijing only. Other cities keep the information included in the app.",
               "If nothing has changed yet, keep this installation and wait for the next test notice."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 102,
-      "previousBuild": 101,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "102（内部测试组）：打开「问 Lio」就能接着聊。点左上角的设置按钮，可以查看以往对话，也可以调整语言、外观和隐私选项。",
-              "「我的」把你填写的资料和 Lio 记住的内容分开列在一张卡上。邀请朋友时，可以选邮票、换留言、加署名，做一张明信片。",
-              "地铁城市卡换上当地风景插画。行程中需要再次核对的信息有了提示。",
-              "在「打车」里选好两地后，可以选择把起点和终点坐标交给 Apple 地图预览路线。手动选点也会先询问，跳过仍可手动叫车。",
-              "点「没帮上」可以反馈回答中的问题。每次发送、补充说明或重试前都会询问你。",
-              "如果 Lio 提议制作过敏卡，请自己核对并勾选，确认后再出示。卡片不能保证食物安全。"
-            ],
-            "en": [
-              "102 (internal testing group): continue your conversation in Ask Lio. Open Settings at the top left to read past chats and change language, appearance or privacy options.",
-              "Me separates the details you entered from what Lio remembers on one card. To invite a friend, pick a stamp, choose a message and sign your postcard.",
-              "Metro city cards have new local illustrations. Trip details that need another look are flagged for review.",
-              "In Ride, choose whether to send both coordinates to Apple Maps for a route preview. You get the same choice for typed places. You can skip the preview and still use Ride.",
-              "You can flag an unhelpful answer. You’ll be asked before sending feedback, adding details or trying again.",
-              "If Lio suggests an allergy card, review and select the items yourself before confirming and showing it. A card cannot guarantee that food is safe."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "从 101 升级后，首页不再显示四个快捷按钮。已有对话保留，旧对话可以查看，不会并到当前对话。"
-            ],
-            "en": [
-              "After upgrading from 101, the four shortcuts are gone from the home screen. Past chats remain available to read and stay separate from the current conversation."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "用现有测试账号登录，强退后重新打开，检查登录状态和当前对话。",
-              "输入一段草稿，进入设置查看以往对话，再返回。确认草稿还在，且没有自动发送。",
-              "在「我的」核对资料与记忆分区，再到「邀请」预览明信片。用中英文和大字号各试一次。",
-              "在「打车」中跳过路线预览，检查手动操作是否仍可用。请勿为测试实际下单。"
-            ],
-            "en": [
-              "Sign in with your test account. Force-quit and reopen the app, then check your sign-in state and current chat.",
-              "Type a draft, read a past chat in Settings and return. Check that your draft is still there and nothing was sent.",
-              "Check both sections in Me, then preview a postcard in Invitation. Try English and Chinese with larger text.",
-              "Skip the Ride preview and check that manual entry still works. Do not book a ride just to test the app."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "仅限内部测试，不发外部测试员。请勿为测试拨打求助电话或注销常用账号。",
-              "明信片上的二维码目前打开官网。酒店暂不支持直接预订。",
-              "头像功能分批开放。看到入口后，可在「我的」里更换或移除头像。"
-            ],
-            "en": [
-              "This build goes to internal testers only, not to external testers. Do not call help numbers or delete your regular account just to test the app.",
-              "The postcard QR code opens the website. Direct hotel booking is unavailable.",
-              "Avatars are rolling out in stages. Once available, you can change or remove yours in Me."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "线上服务仍使用现有内测环境。提醒取决于行程内容和已开启的服务，通知还需要系统许可。",
-              "资料时间和记忆时间分别来自服务器。服务暂未提供记忆更新时间时，只显示可确认的资料时间。",
-              "「提醒」里可以选择是否与 Lio 分享已关闭的类别，默认不分享。关闭 AI 处理也会停止分享。"
-            ],
-            "en": [
-              "The app uses the existing beta service. Reminders depend on trip details and service availability. Notifications also need permission on your device.",
-              "Profile and memory dates come from the server. If the service has no memory update date, only the available profile date is shown.",
-              "In Reminders, sharing muted categories with Lio is off by default. Turning off AI processing also stops sharing."
             ]
           }
         }

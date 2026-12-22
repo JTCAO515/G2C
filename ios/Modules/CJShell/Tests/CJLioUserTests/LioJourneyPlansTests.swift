@@ -341,13 +341,14 @@ struct LioJourneyPlansTests {
         #expect(!project.contains("G2C_JOURNEY_ENABLED"), "off unless the release script passes it")
     }
 
-    @Test func flagIsListedInTheManifestAndOffForRelease() throws {
+    @Test func flagIsListedInTheManifestAndOnForRelease() throws {
         let manifestURL = Self.root.appendingPathComponent("tooling/release/app_flags.json")
         let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled"]))
         let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!((release["on"] as? [String]) ?? []).contains("G2C_JOURNEY_ENABLED"))
+        // Build 104 turns G2C_JOURNEY_ENABLED on in release.on (#2640, #3471); the Info.plist/project checks above keep it off unless passed.
+        #expect(((release["on"] as? [String]) ?? []).contains("G2C_JOURNEY_ENABLED"))
     }
 }
 
