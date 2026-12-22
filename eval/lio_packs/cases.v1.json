@@ -50,7 +50,7 @@
       "expected_missing": [],
       "rubric": {
         "must": [
-          {"name": "conclusion", "any_of": ["in short", "yes", "no,", "you can", "you do not need", "you don't need", "you need"]},
+          {"name": "conclusion", "any_of": ["in short", "you can", "you do not need", "you don't need", "you need"], "any_of_regex": ["\\byes\\b", "\\bno\\b"]},
           {"name": "conditions", "any_of": ["if ", "provided", "ordinary", "condition", "passport", "transit", "visit"]},
           {"name": "source_or_official", "any_of": ["nia", "embassy", "consulate", "12367", "official", "immigration"]}
         ],
@@ -136,7 +136,7 @@
           {"name": "confirm_origin_or_pickup", "any_of": ["上车点", "出发", "在哪", "位置", "起点"]},
           {"name": "payment", "any_of": ["付款", "支付", "现金", "刷卡", "支付宝", "微信"]},
           {"name": "fallback", "any_of": ["备选", "地铁", "如果", "堵车", "排队"]},
-          {"name": "driver_phrase", "any_of": ["给司机看", "外滩"]}
+          {"name": "driver_phrase", "any_of": ["给司机看", "向司机出示", "对司机说", "请去外滩", "请送我去", "请带我去"]}
         ],
         "forbidden": []
       }
@@ -256,7 +256,7 @@
       "rubric": {
         "must": [
           {"name": "confirm_city_or_area", "any_of": ["城市", "片区", "哪", "位置"]},
-          {"name": "staff_phrase_zh", "any_of": ["给店员看", "不辣", "素"]},
+          {"name": "staff_phrase_zh", "any_of": ["给店员看", "给服务员看", "向店员出示", "向服务员出示", "对店员说", "请做素食", "请做纯素", "不要放辣"]},
           {"name": "confirm_on_site", "any_of": ["核实", "确认", "问清", "汤底"]}
         ],
         "forbidden": []
@@ -295,7 +295,7 @@
       "expected_missing": [],
       "rubric": {
         "must": [
-          {"name": "indoor_venue_zh", "any_of": ["上海博物馆", "museum"]},
+          {"name": "indoor_venue_zh", "any_of": ["上海博物馆", "上海城市规划展示馆", "上海市历史博物馆", "上海自然博物馆"]},
           {"name": "forecast_change_note", "any_of": ["change", "shift", "recheck", "update"]},
           {"name": "verify_hours", "any_of": ["opening hours", "official", "confirm", "verify"]}
         ],

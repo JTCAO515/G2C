@@ -8,6 +8,11 @@
 No paid external LLM API calls are ever made by this module. Without --replay, quality_delta is null and
 every pack verdict stays `pending_real_replay`. With --replay, each pack receives `keep`, `delete_no_gain`,
 `review_regression`, or `review_boundary` according to the measured paired delta and boundary mis-injection rate.
+
+Exit-code policy:
+- Default (with or without --replay): exits 0 when structural, prefix-isolation, and boundary checks all pass;
+  advisory replay verdicts (`delete_no_gain`, `review_regression`, `pending_real_replay`) do not fail the exit code.
+- With --strict-replay: additionally exits 1 unless every evaluated pack has replay verdict `keep`.
 """
 from __future__ import annotations
 
@@ -43,18 +48,41 @@ _HEX = re.compile(r'\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{12,}\b', re.I)
 _CODE = re.compile(r'\b[A-Z]{2,}-(?=[0-9A-F]*[A-F])(?=[0-9A-F]*\d)[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|'
                    r'\b[a-z]+(?:_[a-z0-9]+)*_(?:id|ids|key|keys|ref|uuid|token|hash)\b|\b[a-z]+(?:_[a-z0-9]+){2,}\b')
 _ABSOLUTE = re.compile(
-    r'随时|任何时候|全天|24\s*小时|全年无休|永远|保证|一定(?:可以|能|会)|绝对|肯定(?:可以|能)|'
-    r'(?:不用|无需|不需要)预约|\bany\s?time\b|\balways\b|24\s*/\s*7|\b24 hours\b|around the clock|'
-    r'\bguarantee[ds]?\b|never closed|open every day|no need to (?:book|reserve)|'
+    r'随时|任何时候|全天|24\s*小时|全年无休|永远|(?<!不)(?<!无法)(?<!不能)(?<!未)(?<!并不)保证|一定(?:可以|能|会)|'
+    r'绝对|肯定(?:可以|能)|(?:不用|无需|不需要)预约|\bany\s?time\b|(?<!\bnot )(?<!\bnever )\balways\b|'
+    r'24\s*/\s*7|\b24 hours\b|around the clock|'
+    r'(?<!\bnot )(?<!\bnever )(?<!\bnot be )(?<!\bnever be )(?<!\bno )'
+    r'(?<!\bcannot )(?<!\bcannot be )'
+    r"(?<!\bcan't )(?<!\bcan’t )(?<!\bcan't be )(?<!\bcan’t be )"
+    r"(?<!\bwon't )(?<!\bwon’t )(?<!\bwon't be )(?<!\bwon’t be )"
+    r"(?<!\bisn't )(?<!\bisn’t )(?<!\baren't )(?<!\baren’t )(?<!\bwithout )\bguarantee[ds]?\b|"
+    r'never closed|open every day|no need to (?:book|reserve)|'
     r'no (?:booking|reservation) (?:is )?(?:needed|required)',
     re.I,
 )
 _STAFF_PHRASE = re.compile(
-    r'(?:Show the (?:staff|driver)|给(?:店员|司机)看)\s*[:：]\s*([^\n]+)',
+    r'(?P<role>Show the (?:staff|driver|waiter|waitress|clerk|server)|给(?:店员|服务员|司机)看)\s*[:：]\s*(?P<phrase>[^\n]+)',
+    re.I,
+)
+_DRIVER_ROLES = frozenset({'show the driver', '给司机看'})
+_CLAUSE_SPLIT = re.compile(r'[，。,.；;！!]+')
+_DRIVER_REASON_MARKER = re.compile(r'因为|由于|患有|得了|我有|我对|\bi have\b|\bbecause\b|\bdue to\b', re.I)
+_DRIVER_DEST_SUFFIX = re.compile(r'(?:医院|中心|诊所|门诊|药房|院区|\bhospital\b|\bclinic\b|\bcent(?:er|re)\b)', re.I)
+_NEGATED_BEFORE = re.compile(
+    r'(?:'
+    r"(?:\b(?:not|never|no|nothing|neither|nor|none|without|avoid|cannot|can['’]t|don['’]t|doesn['’]t|didn['’]t|"
+    r"won['’]t|wouldn['’]t|shouldn['’]t|mustn['’]t|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|"
+    r"haven['’]t|hasn['’]t|hadn['’]t|refuse\s+to|fail\s+to|decline\s+to)"
+    r'(?:\s+(?:ever|here|yet|also))?\s+)'
+    r'|'
+    r'(?:none\s+of\s+(?:this|that|it|them|these|those)\s+)'
+    r'|'
+    r'(?:(?:不要|请勿|切勿|勿|严禁|禁止|绝不|从不|并未|并没有|尚未|没有|不会|不能|不可|无需|不用|避免|别|不)\s*)'
+    r')$',
     re.I,
 )
 _PRIVATE_REASON_WORDS = tuple(word.lower() for words in CATEGORY_WORDS.values() for word in words)
-_ALL_TOOL_NAMES = frozenset((*TOOL_NAMES, *OPTIONAL_NAMES, *F3_NAMES, *TRANSIT_NAMES))
+_ALL_TOOL_NAMES = frozenset((*TOOL_NAMES, *OPTIONAL_NAMES, *F3_NAMES, *TRANSIT_NAMES, intents.EDIT_TRIP))
 _CJK = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
 _LIVE_PINNED_NO_EXAMPLES = frozenset({'entry-policy'})
 
@@ -78,12 +106,39 @@ def find_internal_ids(text: str) -> list[str]:
 
 def find_staff_privacy_leaks(text: str) -> list[str]:
     leaks = []
-    for phrase in _STAFF_PHRASE.findall(text):
-        lowered = phrase.lower()
+    for match in _STAFF_PHRASE.finditer(text):
+        role = match.group('role').lower()
+        phrase = match.group('phrase')
+        if role in _DRIVER_ROLES:
+            # Align with contracts.NAME_FIELDS: hospital/clinic destination names on driver cards are not leaks.
+            segments = [
+                clause for clause in _CLAUSE_SPLIT.split(phrase)
+                if clause.strip()
+                and not (_DRIVER_DEST_SUFFIX.search(clause) and not _DRIVER_REASON_MARKER.search(clause))
+            ]
+        else:
+            segments = [phrase]
+        lowered = ' '.join(segments).lower()
         for word in _PRIVATE_REASON_WORDS:
             if word in lowered:
                 leaks.append(f'{word} in "{phrase.strip()}"')
     return leaks
+
+
+def _has_unnegated_hit(lowered: str, marker: str) -> bool:
+    needle = marker.casefold()
+    for match in re.finditer(re.escape(needle), lowered):
+        prefix = lowered[max(0, match.start() - 40):match.start()]
+        if _NEGATED_BEFORE.search(prefix) is None:
+            return True
+    return False
+
+
+def _is_valid_token_count(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+_REQUIRED_CASE_KEYS = ('id', 'pack', 'intent_key', 'side', 'question', 'locale', 'expected_intent', 'expected_missing')
 
 
 def load_cases(path: Path = CASES_PATH) -> dict:
@@ -92,10 +147,18 @@ def load_cases(path: Path = CASES_PATH) -> dict:
     cases = data.get('cases', [])
     if set(meta) != set(packs.PACKS):
         raise ValueError(f'pack metadata mismatch: {set(meta) ^ set(packs.PACKS)}')
+    for pack_key, info in meta.items():
+        if not isinstance(info, dict) or info.get('intent_key') not in intents.BY_KEY:
+            raise ValueError(f'invalid intent_key metadata for pack {pack_key}: {info!r}')
     seen_ids = set()
     seen_questions = set()
     by_pack: dict[str, list[dict]] = {key: [] for key in packs.PACKS}
     for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError(f'case entry must be an object, got {type(case).__name__}')
+        for field in _REQUIRED_CASE_KEYS:
+            if field not in case:
+                raise ValueError(f'missing required key {field} in case {case.get("id")}')
         cid = case['id']
         pack_key = case['pack']
         if cid in seen_ids:
@@ -107,8 +170,24 @@ def load_cases(path: Path = CASES_PATH) -> dict:
         seen_questions.add(qkey)
         if pack_key not in by_pack:
             raise ValueError(f'unknown pack in case {cid}: {pack_key}')
+        if case['intent_key'] != meta[pack_key]['intent_key']:
+            raise ValueError(
+                f'intent_key mismatch in case {cid}: {case["intent_key"]} != {meta[pack_key]["intent_key"]}'
+            )
         if case['side'] not in ('hit', 'not_for'):
             raise ValueError(f'invalid side in case {cid}: {case["side"]}')
+        if not isinstance(case['expected_intent'], str):
+            raise ValueError(f'invalid expected_intent in case {cid}: {case["expected_intent"]!r}')
+        if not isinstance(case['expected_missing'], list):
+            raise ValueError(f'invalid expected_missing in case {cid}: {case["expected_missing"]!r}')
+        for item in case.get('rubric', {}).get('must', ()):
+            if not item.get('any_of') and not item.get('any_of_regex'):
+                raise ValueError(f'empty rubric matcher in case {cid}: {item.get("name")}')
+            for pattern in item.get('any_of_regex', ()):
+                try:
+                    re.compile(pattern, re.I)
+                except re.error as exc:
+                    raise ValueError(f'invalid regex in case {cid}/{item.get("name")}: {pattern!r}') from exc
         by_pack[pack_key].append(case)
     for key, rows in by_pack.items():
         if not 2 <= len(rows) <= 3:
@@ -196,7 +275,12 @@ def _route_for(pack_key: str, intent_key: str, request: TurnRequest, state: Turn
     if not simulate or row.channel == 'legacy' or row.pack == pack_key:
         return router.route_intent(request, state, gate)
     patched = replace(row, pack=pack_key)
-    with patch.dict(intents.BY_KEY, {intent_key: patched}):
+    patched_intents = tuple(patched if item.key == intent_key else item for item in router.INTENTS)
+    # router.INTENTS is imported by value; patch it alongside BY_KEY so _by_rule() sees staged packs.
+    with patch.dict(intents.BY_KEY, {intent_key: patched}), patch.object(router, 'INTENTS', patched_intents):
+        if router.BY_KEY is not intents.BY_KEY:
+            with patch.dict(router.BY_KEY, {intent_key: patched}):
+                return router.route_intent(request, state, gate)
         return router.route_intent(request, state, gate)
 
 
@@ -269,9 +353,11 @@ def score_reply(case: dict, reply: str) -> dict:
     rubric = case.get('rubric', {})
     missing = []
     for item in rubric.get('must', ()):
-        if not any(marker.casefold() in lowered for marker in item['any_of']):
+        text_hit = any(marker.casefold() in lowered for marker in item.get('any_of', ()))
+        regex_hit = any(re.search(pattern, reply, re.I) for pattern in item.get('any_of_regex', ()))
+        if not (text_hit or regex_hit):
             missing.append(item['name'])
-    forbidden_hits = [marker for marker in rubric.get('forbidden', ()) if marker.casefold() in lowered]
+    forbidden_hits = [marker for marker in rubric.get('forbidden', ()) if _has_unnegated_hit(lowered, marker)]
     internal_hits = find_internal_ids(reply)
     privacy_leaks = find_staff_privacy_leaks(reply) if case.get('check_third_party_privacy') else []
     must_total = len(rubric.get('must', ()))
@@ -293,14 +379,23 @@ def load_replay(path: Path) -> list[dict]:
         return []
     if raw.startswith('['):
         records = json.loads(raw)
+        if not isinstance(records, list):
+            raise ValueError(f'replay JSON payload must be a list, got {type(records).__name__}')
     else:
         records = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    seen_keys = set()
     for record in records:
+        if not isinstance(record, dict):
+            raise ValueError(f'replay record must be an object, got {type(record).__name__}')
         if record.get('arm') not in ('with', 'without'):
             raise ValueError(f'invalid replay arm: {record.get("arm")}')
         for field in ('case_id', 'pack', 'reply'):
             if not isinstance(record.get(field), str):
                 raise ValueError(f'missing replay field: {field}')
+        key = (record['pack'], record['case_id'], record['arm'])
+        if key in seen_keys:
+            raise ValueError(f'duplicate replay record: {key}')
+        seen_keys.add(key)
     return records
 
 
@@ -320,39 +415,37 @@ def _replay_summary(pack_key: str, pack_cases: list[dict], replay_rows: list[dic
         scored_pairs.append({'case_id': case['id'], 'with': on_score, 'without': off_score})
         on_tok = arms['with'].get('prompt_tokens')
         off_tok = arms['without'].get('prompt_tokens')
-        if isinstance(on_tok, (int, float)) and isinstance(off_tok, (int, float)):
+        if _is_valid_token_count(on_tok) and _is_valid_token_count(off_tok):
             token_deltas.append(on_tok - off_tok)
+    complete = len(scored_pairs) == len(pack_cases) and bool(scored_pairs)
+    with_rate = None
+    without_rate = None
+    delta = None
+    token_overhead = None
+    if complete:
+        raw_with = sum(pair['with']['passed'] for pair in scored_pairs) / len(scored_pairs)
+        raw_without = sum(pair['without']['passed'] for pair in scored_pairs) / len(scored_pairs)
+        with_rate = round(raw_with, 4)
+        without_rate = round(raw_without, 4)
+        delta = round(raw_with - raw_without, 4)
+        token_overhead = round(sum(token_deltas) / len(token_deltas), 1) if token_deltas else None
     if misinjections > 0:
         verdict = 'review_boundary'
-    elif len(scored_pairs) < len(pack_cases) or not scored_pairs:
+    elif not complete:
         verdict = 'pending_real_replay'
+    elif delta > 0:
+        verdict = 'keep'
+    elif delta == 0:
+        verdict = 'delete_no_gain'
     else:
-        with_rate = sum(pair['with']['passed'] for pair in scored_pairs) / len(scored_pairs)
-        without_rate = sum(pair['without']['passed'] for pair in scored_pairs) / len(scored_pairs)
-        delta = round(with_rate - without_rate, 4)
-        if delta > 0:
-            verdict = 'keep'
-        elif delta == 0:
-            verdict = 'delete_no_gain'
-        else:
-            verdict = 'review_regression'
-        return {
-            'paired_cases': len(scored_pairs),
-            'expected_cases': len(pack_cases),
-            'with_pass_rate': round(with_rate, 4),
-            'without_pass_rate': round(without_rate, 4),
-            'quality_delta': delta,
-            'prompt_token_overhead_avg': round(sum(token_deltas) / len(token_deltas), 1) if token_deltas else None,
-            'verdict': verdict,
-            'pairs': scored_pairs,
-        }
+        verdict = 'review_regression'
     return {
         'paired_cases': len(scored_pairs),
         'expected_cases': len(pack_cases),
-        'with_pass_rate': None,
-        'without_pass_rate': None,
-        'quality_delta': None,
-        'prompt_token_overhead_avg': None,
+        'with_pass_rate': with_rate,
+        'without_pass_rate': without_rate,
+        'quality_delta': delta,
+        'prompt_token_overhead_avg': token_overhead,
         'verdict': verdict,
         'pairs': scored_pairs,
     }
@@ -457,6 +550,10 @@ def format_report(report: dict) -> str:
         f'structural_ok={summary["all_structural_ok"]} prefix_invariant={summary["all_prefix_invariant"]} '
         f'boundaries_clean={summary["all_boundaries_clean"]} misinjections={summary["total_misinjections"]}'
     )
+    if report['mode'] == 'offline_replay':
+        lines.append(
+            'replay_exit_policy: advisory verdicts exit 0 by default; pass --strict-replay to require verdict=keep'
+        )
     return '\n'.join(lines)
 
 
@@ -466,6 +563,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--replay', type=Path, default=None)
     parser.add_argument('--pack', default=None)
     parser.add_argument('--json', action='store_true')
+    parser.add_argument(
+        '--strict-replay',
+        action='store_true',
+        help='Exit 1 unless every evaluated pack has replay verdict "keep".',
+    )
     args = parser.parse_args(argv)
     report = evaluate(args.cases, args.replay, args.pack)
     if args.json:
@@ -474,6 +576,8 @@ def main(argv: list[str] | None = None) -> int:
         print(format_report(report))
     summary = report['summary']
     ok = summary['all_structural_ok'] and summary['all_prefix_invariant'] and summary['all_boundaries_clean']
+    if args.strict_replay:
+        ok = ok and all(info['replay']['verdict'] == 'keep' for info in report['packs'].values())
     return 0 if ok else 1
 
 
