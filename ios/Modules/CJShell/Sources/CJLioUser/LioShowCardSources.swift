@@ -53,7 +53,7 @@ struct LioShowCardPhraseList: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(phrase.text(in: language))
                                 .foregroundStyle(LioTheme.ink)
-                            Text(language == .english ? phrase.chinese : phrase.english)
+                            Text(language == .chinese ? phrase.english : phrase.chinese)
                                 .font(.subheadline)
                                 .foregroundStyle(LioTheme.inkSecondary)
                         }
@@ -92,15 +92,23 @@ struct LioShowCardHelpView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                Text(language.text("Pick what you need, then turn the screen towards the other person.",
-                                   "选你需要的那张，再把屏幕转给对方看。"))
+                Text(LioShowCardI18n.text(
+                    language,
+                    en: "Pick what you need, then turn the screen towards the other person.",
+                    zh: "选你需要的那张，再把屏幕转给对方看。",
+                    fr: "Choisissez la carte nécessaire, puis tournez l'écran vers votre interlocuteur.",
+                    ja: "必要なカードを選び、画面を相手に見せてください。",
+                    ru: "Выберите нужную карточку и поверните экран к собеседнику.",
+                    es: "Elija lo que necesite y gire la pantalla hacia la otra persona.",
+                    ko: "필요한 카드를 선택한 뒤 화면을 상대방에게 보여주세요."
+                ))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
                 if let medicalCard, medicalCard.isCurrent() {
                     Button {
                         showsMedicalCard = true
                     } label: {
-                        Label(language.text("Medical card", "医疗卡"), systemImage: "cross.case")
+                        Label(LioShowCardI18n.text(language, en: "Medical card", zh: "医疗卡", fr: "Carte médicale", ja: "医療カード", ru: "Медицинская карта", es: "Tarjeta médica", ko: "의료 카드"), systemImage: "cross.case")
                             .frame(minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -127,11 +135,11 @@ struct LioShowCardHelpView: View {
         }
         .foregroundStyle(LioTheme.ink)
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Show a Local", "给当地人看"))
+        .navigationTitle(LioShowCardI18n.text(language, en: "Show a Local", zh: "给当地人看", fr: "Montrer à un habitant", ja: "現地の人に見せる", ru: "Показать местным", es: "Mostrar a alguien local", ko: "현지인에게 보여주기"))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
         .fullScreenCover(item: $showing) { help in
-            LioShowCardSheet(language: language, content: help.content, title: help.title(language),
+            LioShowCardSheet(language: language, content: help.content(for: language), title: help.title(language),
                              identifierPrefix: "lio.support.help-card")
         }
         .fullScreenCover(isPresented: $showsMedicalCard) {
@@ -179,19 +187,29 @@ struct LioShowCardRow: View {
     }
 }
 
-/// Read-aloud under a card (`LioShowCardSheet`'s accessory): the Chinese and the English, with the system voice.
+/// Read-aloud under a card (`LioShowCardSheet`'s accessory): Chinese (`zh-CN`) for the local listener, plus the
+/// traveler's own language BCP-47 voice (or `en-US` fallback when no localized text is provided).
 struct LioShowCardSpeech: View {
     let language: LioLanguage
     let chinese: String
     let english: String
-    /// Buttons are `<prefix>.read.zh-CN` and `<prefix>.read.en-US`.
+    /// Optional traveler-language text when it differs from `english`; when nil, `fr/ja/ru/es/ko` fall back to `en-US`.
+    var localized: String? = nil
+    /// Buttons are `<prefix>.read.<locale>` (always including `.read.zh-CN`).
     var identifierPrefix: String
     @State private var speaker = AVSpeechSynthesizer()
 
     var body: some View {
+        let buttons = LioShowCardSpeechPlan.buttons(
+            language: language,
+            chinese: chinese,
+            english: english,
+            localized: localized
+        )
         VStack(alignment: .leading, spacing: 12) {
-            read(language.text("Read Chinese", "朗读中文"), chinese, locale: "zh-CN")
-            read(language.text("Read English", "朗读英文"), english, locale: "en-US")
+            ForEach(Array(buttons.enumerated()), id: \.offset) { _, button in
+                read(button.title, button.text, locale: button.locale)
+            }
         }
         .buttonStyle(.bordered)
         .onDisappear { speaker.stopSpeaking(at: .immediate) }
