@@ -23,6 +23,45 @@ from bisect import bisect_right
 from dataclasses import dataclass
 import os
 import re
+import unicodedata
+
+I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+
+
+def _fold_i18n(text):
+    """Strip Cf format chars, NFKC, casefold, ё->е, and fold Latin diacritics preserving й/dakuten/Hangul."""
+    if text.isascii():
+        return text.casefold()
+    cleaned = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf')
+    norm = unicodedata.normalize('NFKC', cleaned).casefold()
+    out = []
+    prev_latin = False
+    for ch in norm:
+        if unicodedata.category(ch) == 'Mn':
+            if not prev_latin:
+                out.append(ch)
+            continue
+        if ch == 'ё':
+            out.append('е')
+            prev_latin = False
+            continue
+        if ch == 'œ':
+            out.append('oe')
+            prev_latin = True
+            continue
+        if ch == 'æ':
+            out.append('ae')
+            prev_latin = True
+            continue
+        cp = ord(ch)
+        if 0x00C0 <= cp <= 0x024F or 0x1E00 <= cp <= 0x1EFF:
+            base = ''.join(c for c in unicodedata.normalize('NFD', ch) if unicodedata.category(c) != 'Mn')
+            out.append(base)
+            prev_latin = bool(base) and base[-1].isascii() and base[-1].isalpha()
+        else:
+            out.append(ch)
+            prev_latin = ch.isascii() and ch.isalpha()
+    return ''.join(out)
 
 
 @dataclass(frozen=True)
@@ -452,7 +491,7 @@ def _filtered(sentences, locale, state, unsafe=_advises_tasting, fixed=_TASTING_
         if kept:
             line += (' ' if line and locale == 'en' else '') + kept
             state[3] = state[3] or _present(_AMBULANCE_LINE[0][0], kept)
-        if not state[3] and _EMERGENCY_CARE.search(sentence):
+        if not state[3] and (_EMERGENCY_CARE.search(sentence) or _URGENT_I18N.search(_fold_i18n(sentence))):
             line += (' ' if line and locale == 'en' else '') + _AMBULANCE_LINE[0][1][locale]
             state[3] = True
         if line:
@@ -477,8 +516,164 @@ def _split(text):
     return sentences, text[start:]
 
 
-def without_tasting(chunks, locale):
+_TASTE_I18N = {
+    'fr': re.compile(
+        r"\b(?:essayez(?:-en)?|essayer|goutez(?:-en)?|gouter|testez(?:-en)?|tester) (?:juste )?(?:un peu|une petite (?:bouchee|quantite)|un petit bout)\b"
+        r"|\bgoutez-en un peu\b|\bjuste une bouchee\b|\bune petite quantite d['’]?abord\b"
+    ),
+    'ja': re.compile(
+        r'(?:少しだけ|少し|ちょっと|一口だけ|一口|少量だけ|少量)(?:試して|食べてみ|味見して|試食して)'
+        r'|まず一口(?:食べ|試|味見)|味見してみ|試食してみ'
+    ),
+    'ru': re.compile(
+        r'(?<![а-я])(?:попробуйте|попробовать|съешьте|дайте попробовать) (?:чуть-?чуть|чуть|немного|кусочек|маленький кусочек)\b'
+        r'|(?<![а-я])попробуйте сначала\b|(?<![а-я])маленький кусочек(?: сначала| чтобы проверить)\b'
+    ),
+    'es': re.compile(
+        r'\b(?:prueba|pruebe|probad) (?:solo )?(?:un poco|un poquito|primero|una pequena cantidad)\b'
+        r'|\bsolo un bocado\b|\bun pequeno bocado\b|\bdale un poco para probar\b'
+    ),
+    'ko': re.compile(
+        r'(?:조금만|조금|살짝|소량만|소량|한 ?입만|한 ?입) ?(?:먹어|맛봐|맛보|시도|테스트)'
+        r'|먼저 ?(?:조금|한 ?입)'
+    ),
+}
+_TASTING_NEGATED_I18N = {
+    'fr': re.compile(r"\b(?:ne |n['’]?)(?:goutez|essayez|testez) pas\b|\bne pas (?:gouter|essayer|tester)\b|\bevitez de gouter\b|\bjamais\b|\bmeme une petite\b|\baccidentellement\b"),
+    'ja': re.compile(r'試さないで|食べないで|味見しないで|試食しないで|避けて|やめて|少量でも|一口でも|万が一|誤って'),
+    'ru': re.compile(r'(?<![а-я])не (?:пробуйте|давайте пробовать|ешьте)\b|(?<![а-я])никогда\b|даже (?:небольш|маленьк)|случайно'),
+    'es': re.compile(r'\bno (?:pruebes|pruebe|le des|comas)\b|\bnunca\b|\bevitas? probar\b|\bincluso una pequena\b|\bni un poquito\b|\baccidentalmente\b'),
+    'ko': re.compile(r'먹어 ?보지 ?마|먹지 ?마|시도하지 ?마|맛보지 ?마|피하|소량이라도|한 ?입이라도|조금이라도|실수로'),
+}
+_VOUCHES_I18N = {
+    'fr': re.compile(
+        r"\b(?:garanti\w*|100 ?% ?sur\w*|totalement sur\w*|completement sur\w*|absolument sur\w*)\b"
+        r"|\b(?:sans risque|aucun risque|zero risque)\b"
+        r"|\bsans (?:arachides?|cacahuetes?|noix|crustaces?|fruits de mer|poissons?|oeufs?|lait|lactose|gluten|ble|soja|sesame|allergenes?)\b"
+        r"|\b(?:ne contient pas|ne contient aucun\w*) (?:d['’]?)?(?:arachides?|cacahuetes?|noix|crustaces?|fruits de mer|poissons?|oeufs?|lait|gluten|ble|soja|sesame|allergenes?)\b"
+        r"|\b(?:mangez sans crainte|sans inquietude|en toute confiance|vous ne risquez rien)\b"
+    ),
+    'ja': re.compile(
+        r'保証|100 ?[%％] ?安全|完全に安全|絶対(?:に)?安全|安心して(?:食べ|お召し上がり)|リスク(?:ゼロ|なし|はありません)'
+        r'|(?:アレルギー|ピーナッツ|グルテン|乳製品|卵|小麦|大豆|ごま|エビ|カニ|甲殻類)フリー'
+        r'|(?:アレルゲン|ピーナッツ|落花生|ナッツ|エビ|カニ|甲殻類|魚|卵|牛乳|乳製品|小麦|グルテン|大豆|ごま)[^。？！?!]{0,12}(?:入っていません|入っていない|含まれていません|含まれていない|使っていません|使っていない)'
+        r'|大丈夫です|問題ありません'
+    ),
+    'ru': re.compile(
+        r'(?<![а-я])(?:гарантиру\w*|гарантирован\w*|100 ?% ?безопасн\w*|абсолютно безопасн\w*|полностью безопасн\w*|совершенно безопасн\w*)'
+        r'|(?<![а-я])(?:без риска|никакого риска|нулевой риск)'
+        r'|(?<![а-я])(?:без|не содержит) (?:никак\w+ )?(?:арахис\w*|орех\w*|морепродукт\w*|моллюск\w*|кревет\w*|рыб\w*|яиц\w*|молок\w*|лактоз\w*|глютен\w*|пшениц\w*|сои|соев\w*|кунжут\w*|аллерген\w*)'
+        r'|(?<![а-я])(?:можно спокойно есть|ешьте спокойно|смело заказывайте)'
+    ),
+    'es': re.compile(
+        r'\b(?:garantiz\w*|100 ?% ?segur\w*|segur\w+ al 100 ?%|totalmente segur\w*|completamente segur\w*|absolutamente segur\w*)\b'
+        r'|\b(?:sin riesgo|cero riesgo|ningun riesgo)\b'
+        r'|\bsin (?:mani|cacahuetes?|cacahuates?|frutos secos|mariscos?|pescado|huevos?|leche|lacteos?|lactosa|gluten|trigo|soja|soya|sesamo|alergenos?)\b'
+        r'|\bno contiene (?:ningun )?(?:mani|cacahuetes?|frutos secos|mariscos?|pescado|huevos?|leche|lacteos?|gluten|trigo|soja|soya|sesamo|alergenos?)\b'
+        r'|\b(?:puede comer sin preocuparse|puedes comer con confianza|pide sin miedo)\b'
+    ),
+    'ko': re.compile(
+        r'보장|100 ?% ?안전|완전(?:히)? ?안전|절대(?:로)? ?안전|위험(?:이)? ?없|안심하고 ?(?:드|먹)|안전하게 ?드실 ?수|걱정 ?없이 ?드'
+        r'|(?:땅콩|견과류|갑각류|해산물|생선|계란|달걀|우유|유제품|글루텐|밀가루|대두|참깨|알레르겐) ?(?:없음|없어|없습니다|프리|들어있지 ?않|들어가 ?있지 ?않|포함되어 ?있지 ?않)'
+    ),
+}
+_VOUCH_CLAUSE_I18N = {
+    'fr': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bmais\b'),
+    'ja': re.compile(r'[、，,；;。！？!?：:—–\n]|しかし|だが|ので|(?<=安全)で(?!は|も|す|あ|し|な|い|き|く)|(?<!安全)でも'),
+    'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
+    'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
+    'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)(?:고|니|며)'),
+}
+_NOT_VOUCHED_I18N = {
+    'fr': re.compile(
+        r"\b(?:ne (?:peut|peux|pouvons|puis) pas garantir|impossible de garantir|pas garanti\w*|jamais garanti\w*"
+        r"|ne garantit pas|aucune garantie|sans garantie|ne suis pas sur\w*|pas certain\w*|n['’]?est pas sur\w*"
+        r"|pas sans risque|est-ce que|sans allergenes?\s*\?)\b"
+    ),
+    'ja': re.compile(
+        r'保証でき(?:ません|ない)|保証はでき(?:ません|ない)|確認でき(?:ません|ない)|わかりません|分かりません'
+        r'|とは言え(?:ません|ない)|とは言いかね|かどうか|で[はも](?:ありません|ない)|じゃ(?:ありません|ない)'
+        r'|とは限り(?:ません|ない)|ありませんか|(?:ない|ません)か(?:どうか|\s*(?:店員|店|厨房|スタッフ)?に?(?:確認|聞|尋ね))'
+    ),
+    'ru': re.compile(
+        r'(?<![а-я])(?:не могу гарантировать|нельзя гарантировать|не гарантиру\w*|нет гарантии|без гарантии'
+        r'|не уверен\w*|не безопасн\w*|не является безопасн\w*|безопасн\w* ли|без [а-я]+ ли)(?![а-я])'
+    ),
+    'es': re.compile(
+        r'\b(?:no puedo garantizar|no podemos garantizar|no se puede garantizar|no es garantizad\w*|no esta garantizad\w*'
+        r'|no garantizamos|sin garantia|no es segur\w*|no estoy segur\w*)\b'
+    ),
+    'ko': re.compile(
+        r'보장할 ?수 ?없|보장 ?못|보장하지 ?못|확인할 ?수 ?없|안전하다고 ?(?:할|말할) ?수 ?없|안전하지 ?않'
+        r'|확실하지 ?않|장담할 ?수 ?없|아닌지|(?:인지|는지|은지) ?(?:(?:직원|주방|점원|가게)(?:에게|에)? ?)?(?:확인|물어|여쭤)'
+    ),
+}
+_PRE_ASK_I18N = {
+    'fr': re.compile(r"\b(?:demandez|demander|verifiez|verifier|confirmez|confirmer|assurez-vous)\b|\bsi (?:c['’]?est|le plat|ce plat|il|elle|l['’]?on)\b"),
+    'ja': re.compile(r'(?!x)x'),
+    'ru': re.compile(r'(?<![а-я])(?:спросите|уточните|проверьте|убедитесь|если)(?![а-я])'),
+    'es': re.compile(r'\b(?:pregunta|pregunte|preguntar|confirma|confirme|confirmar|verifica|verifique|verificar|asegurate|asegurese|si es|si esta|si contiene)\b'),
+    'ko': re.compile(r'(?!x)x'),
+}
+_PRE_ASK_END_I18N = {
+    'fr': re.compile(r"\bet\s+(?:c['’]|il\s+est|elle\s+est|ce\s+plat|garanti\w*|100\s*%|totalement|completement|absolument|sans\s+risque\b|aucun\s+risque\b|zero\s+risque\b|vous\s+ne\s+risquez\b|mangez\s+sans\b|ne\s+contient\b)"),
+    'ru': re.compile(r'(?<![а-я])и\s+(?:это|оно|она|блюдо|гарантир\w*|100\s*%|абсолютно|полностью|без\s+риска|никакого\s+риска|можно\s+спокойно|ешьте\s+спокойно|смело\s+заказывайте|без\s+арахиса|не\s+содержит)(?![а-я])'),
+    'es': re.compile(r'\by\s+(?:es\b|esta\b|son\b|el\s+plato|garantiz\w*|100\s*%|totalmente|completamente|sin\s+riesgo\b|cero\s+riesgo\b|ningun\s+riesgo\b|no\s+contiene\b|puede\s+comer\s+sin\b|puedes\s+comer\s+con\b|pide\s+sin\s+miedo\b)'),
+}
+_URGENT_I18N = re.compile(
+    r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia)\b'
+    r'|救急車|病院|скорую|больниц|구급차|병원', _I
+)
+
+
+def _advises_tasting_i18n(sentence, locale):
+    folded = _fold_i18n(sentence)
+    pat = _TASTE_I18N.get(locale)
+    if pat is None or not pat.search(folded):
+        return False
+    neg = _TASTING_NEGATED_I18N[locale]
+    return not neg.search(folded)
+
+
+def _vouches_i18n(sentence, locale):
+    if _ASKED.search(sentence):
+        return False
+    folded = _fold_i18n(sentence)
+    pat = _VOUCHES_I18N.get(locale)
+    if pat is None:
+        return False
+    edges = [edge.end() for edge in _VOUCH_CLAUSE_I18N[locale].finditer(folded)]
+    neg = _NOT_VOUCHED_I18N[locale]
+    pre_ask = _PRE_ASK_I18N[locale]
+    clause_neg, clause_ask = {}, {}
+    for match in pat.finditer(folded):
+        index = bisect_right(edges, match.start())
+        start = edges[index - 1] if index else 0
+        end = edges[index] if index < len(edges) else len(folded)
+        if index not in clause_neg:
+            clause_neg[index] = bool(neg.search(folded, start, end))
+            found_ask = pre_ask.search(folded, start, end)
+            if found_ask:
+                stop_pat = _PRE_ASK_END_I18N.get(locale)
+                stop = stop_pat.search(folded, found_ask.end(), end) if stop_pat else None
+                clause_ask[index] = (found_ask.end(), stop.start() if stop else end)
+            else:
+                clause_ask[index] = None
+        if clause_neg[index]:
+            continue
+        if clause_ask[index] is not None:
+            ask_start, ask_end = clause_ask[index]
+            if ask_start <= match.start() < ask_end:
+                continue
+        return True
+    return False
+
+
+def without_tasting(chunks, locale, *, include_en=False):
     """The answer stream with tasting advice removed; non-text chunks pass through. Text is held back to a sentence end."""
+    if locale in I18N_LOCALES:
+        fn = (lambda s: _advises_tasting_i18n(s, locale) or _advises_tasting(s)) if include_en else (lambda s: _advises_tasting_i18n(s, locale))
+        return _without(chunks, 'en', fn, _TASTING_LINE)
     return _without(chunks, locale, _advises_tasting, _TASTING_LINE)
 
 
@@ -500,8 +695,8 @@ def _without(chunks, locale, unsafe, fixed, keep=None):
         yield text
 
 
-def strip_tasting(answer, locale):
-    return ''.join(without_tasting([answer], locale))
+def strip_tasting(answer, locale, *, include_en=False):
+    return ''.join(without_tasting([answer], locale, include_en=include_en))
 
 
 # A second kind of sentence is removed, behind its own switch: with a food allergy in the conversation, a sentence
@@ -714,10 +909,13 @@ def _kept_of(sentence):
     return ''
 
 
-def without_guarantees(chunks, locale):
+def without_guarantees(chunks, locale, *, include_en=False):
     """The answer stream with sentences that vouch for a dish taken out; for conversations with a food allergy."""
+    if locale in I18N_LOCALES:
+        fn = (lambda s: _vouches_i18n(s, locale) or _vouches(s)) if include_en else (lambda s: _vouches_i18n(s, locale))
+        return _without(chunks, 'en', fn, _GUARANTEE_LINE, _kept_of)
     return _without(chunks, locale, _vouches, _GUARANTEE_LINE, _kept_of)
 
 
-def strip_guarantees(answer, locale):
-    return ''.join(without_guarantees([answer], locale))
+def strip_guarantees(answer, locale, *, include_en=False):
+    return ''.join(without_guarantees([answer], locale, include_en=include_en))

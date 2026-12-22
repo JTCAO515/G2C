@@ -76,7 +76,7 @@ def _actions():
         if not pair['zh'] or not pair['en']:
             raise ConstraintsError('empty action list: ' + key)
         if key in ('postfix', 'reject_item'):
-            actions[key] = frozenset(pair['zh'] + pair['en'])
+            actions[key] = frozenset(word for words in pair.values() for word in words)
     return actions
 
 
@@ -87,8 +87,8 @@ def _spans(text, pair):
             start = text.find(word)
             while start >= 0:
                 end = start + len(word)
-                if language == 'zh' or ((not start or text[start - 1] not in ascii_lowercase)
-                                        and (end == len(text) or text[end] not in ascii_lowercase)):
+                if language in ('zh', 'ja') or ((not start or text[start - 1] not in ascii_lowercase)
+                                                and (end == len(text) or text[end] not in ascii_lowercase)):
                     yield start, end
                 start = text.find(word, end)
 

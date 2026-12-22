@@ -127,21 +127,35 @@ def _allergy_rewrite(gate):
 
 def strip_unsafe(text, request, gate, *, active_allergy=False):
     """Take tasting advice out before verification and the conservative tiers, including when the conversation
-    names an allergy the profile misses."""
-    from cj_message.lio_safety import strip_tasting
+    names an allergy the profile misses. For active allergies in non-zh/en locales, deterministically append the
+    reviewed English reminder at the tail (I18N-03)."""
+    from cj_message.lio_safety import I18N_LOCALES, strip_tasting
     if not active_allergy and not _allergy_rewrite(gate):
         return text
-    return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
+    if request.locale in I18N_LOCALES:
+        out = strip_tasting(text, request.locale, include_en=True)
+    else:
+        out = strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
+    if active_allergy and request.locale not in ('zh', 'en'):
+        out = keep_reminder(out, request)
+    return out
 
 
 def strip_vouching(text, request, gate, *, active_allergy=False):
-    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, remove guarantees for food allergies in the profile or conversation."""
-    from cj_message.lio_safety import no_guarantee_enabled, strip_guarantees
+    """With CJ_LIO_ALLERGY_NO_GUARANTEE=1, remove guarantees for food allergies in the profile or conversation.
+    For active allergies in non-zh/en locales, deterministically append the reviewed English reminder at the tail."""
+    from cj_message.lio_safety import I18N_LOCALES, no_guarantee_enabled, strip_guarantees
     if not no_guarantee_enabled():
         return text
     if not active_allergy and not (_allergy_rewrite(gate) and getattr(gate, 'food_allergy', True)):
         return text
-    return strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
+    if request.locale in I18N_LOCALES:
+        out = strip_guarantees(text, request.locale, include_en=True)
+    else:
+        out = strip_guarantees(text, 'zh' if request.locale == 'zh' else 'en')
+    if active_allergy and request.locale not in ('zh', 'en'):
+        out = keep_vouching_reminder(out, request)
+    return out
 
 
 def keep_vouching_reminder(text, request):
