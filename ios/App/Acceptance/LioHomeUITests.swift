@@ -2279,6 +2279,8 @@ import CryptoKit
                 if tripTitle.exists && tripTitle.frame.minY >= navBottom { break }
                 app.swipeDown()
             }
+            XCTAssertTrue(tripTitle.exists, app.debugDescription)
+            XCTAssertGreaterThanOrEqual(tripTitle.frame.minY, navBottom, app.debugDescription)
             waitForStillScreen(app)
             try app.auditOnceSettled(for: .all, exemptContrastUnderTabBarEdge: true)
             let topAttachment = XCTAttachment(screenshot: app.screenshot())
@@ -4531,7 +4533,7 @@ extension XCUIApplication {
     ///
     /// `exemptContrastUnderTabBarEdge` / `exemptContrastAboveNavigationBar` (one helper only, `exerciseTrip` when
     /// a tall AX5 timeline must be audited in top and bottom viewports): the top pass sets aside contrast on elements
-    /// crossing the translucent tab bar's top edge (which the bottom pass then audits in full), and the bottom pass
+    /// crossing or below the translucent tab bar's top edge (which the bottom pass then audits in full), and the bottom pass
     /// sets aside contrast on elements already scrolled completely above the navigation bar (which the top pass
     /// already audited in full). Both retain evidence; thresholds and every other issue are unchanged.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
@@ -4593,7 +4595,8 @@ extension XCUIApplication {
         // edge is blurred by the bar there, and the audit samples it unsteadily (a heading on a page scrolled to its end,
         // or text the audit's own text-size pass left scrolled up). Only an element that crosses that edge is set aside;
         // one that starts at the edge or below it is audited as usual. The evidence is kept for review.
-        let barBottoms = navigationBars.allElementsBoundByIndex.filter(\.exists).map(\.frame.maxY)
+        let existingNavigationBars = navigationBars.allElementsBoundByIndex.filter(\.exists)
+        let barBottoms = existingNavigationBars.map(\.frame.maxY)
         let touchesNavigationBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
             guard let element = issue.element, element.exists else { return false }
             let frame = element.frame
@@ -4623,9 +4626,11 @@ extension XCUIApplication {
             confirmed = confirmed.filter { issue in !underBarEdge.contains { $0 === issue } }
         }
         if exemptAboveNavigationBar, let maxBarBottom = barBottoms.max() {
+            let navButtonFrames = existingNavigationBars.flatMap { $0.buttons.allElementsBoundByIndex.map(\.frame) }
             let aboveBar = confirmed.filter { issue in
                 guard let element = issue.element, element.exists else { return false }
-                return element.frame.maxY <= maxBarBottom
+                let frame = element.frame
+                return frame.maxY <= maxBarBottom && !navButtonFrames.contains(frame)
             }
             if !aboveBar.isEmpty { Self.keepEvidence(aboveBar, of: self, name: "contrast-above-navigation-bar-exempt") }
             confirmed = confirmed.filter { issue in !aboveBar.contains { $0 === issue } }
