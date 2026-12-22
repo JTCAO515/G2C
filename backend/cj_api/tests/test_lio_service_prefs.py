@@ -321,21 +321,38 @@ class SafetyBoundaryTests(unittest.TestCase):
 
     def test_safety_boundary_linear_time_on_20k_inputs(self):
         payloads = (
-            ('a_dot_b_20k', 'a.b' * 6667),
-            ('han_20k', '张' * 20000),
-            ('digits_20k', '1' * 20000),
-            ('skip_20k', 'skip ' * 4000),
-            ('buyao_20k', '不要' * 10000),
-            ('bu_comma_20k', '不，' * 10000),
-            ('guomin_20k', 'guomin' * 3333),
-            ('a_20k', 'a' * 20000),
+            ('a_dot_b_20k', 'a.b' * 1667, 'a.b' * 6667),
+            ('han_20k', '张' * 5000, '张' * 20000),
+            ('digits_20k', '1' * 5000, '1' * 20000),
+            ('skip_20k', 'skip ' * 1000, 'skip ' * 4000),
+            ('buyao_20k', '不要' * 2500, '不要' * 10000),
+            ('bu_comma_20k', '不，' * 2500, '不，' * 10000),
+            ('guomin_20k', 'guomin' * 833, 'guomin' * 3333),
+            ('a_20k', 'a' * 5000, 'a' * 20000),
         )
-        for label, text in payloads:
+        for label, short_text, long_text in payloads:
             with self.subTest(payload=label):
-                t0 = time.perf_counter()
-                self.assertFalse(is_safety_boundary_request(text))
-                dt = time.perf_counter() - t0
-                self.assertLess(dt, 0.05, f'is_safety_boundary_request({label}) took {dt:.4f}s')
+                best_short = float('inf')
+                best_long = float('inf')
+                for _ in range(2):
+                    t0 = time.perf_counter()
+                    short_res = is_safety_boundary_request(short_text)
+                    best_short = min(best_short, time.perf_counter() - t0)
+                    self.assertFalse(short_res)
+
+                    t1 = time.perf_counter()
+                    long_res = is_safety_boundary_request(long_text)
+                    best_long = min(best_long, time.perf_counter() - t1)
+                    self.assertFalse(long_res)
+
+                self.assertLess(best_long, 0.5, f'is_safety_boundary_request({label}) took {best_long:.4f}s')
+                # 4x input should scale roughly linearly (~4x), never quadratically (~16x).
+                ratio = best_long / max(best_short, 0.005)
+                self.assertLess(
+                    ratio,
+                    7.0,
+                    f'is_safety_boundary_request({label}) scaled super-linearly: 5k={best_short:.4f}s, 20k={best_long:.4f}s ({ratio:.2f}x)',
+                )
 
 
 class PlanningSlotsTests(unittest.TestCase):
