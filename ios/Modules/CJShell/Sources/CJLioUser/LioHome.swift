@@ -262,6 +262,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var seenMemoryTags: Set<LioMemoryWire.Tag> = []
     @State private var savedCelebrations = 0
     @State private var timing = LioTimingLog()
+    @State private var motionPortraitController = LioMotionPortraitController()
     private struct Observation: Equatable {
         let active: Bool
         let request: Int
@@ -1099,6 +1100,20 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var redesignLaunch: Bool { LioRedesignFlags.current[.launch] }
+    private var motionPortraitEnabled: Bool { LioRedesignFlags.current[.motionPortrait] }
+    private var motionPortraitSuspended: Bool {
+        conversation.sessionSuspended || session?.available == false || restoringChat
+    }
+    private var motionPortraitState: LioMotionPortraitState {
+        LioMotionPortraitState.resolveState(
+            pendingID: conversation.pending?.id,
+            turns: conversation.turns,
+            pausedIDs: conversation.pausedIDs,
+            timelineFailure: conversation.timelineFailure,
+            timelineUnavailable: conversation.timelineUnavailable,
+            sessionSuspended: motionPortraitSuspended
+        )
+    }
 
     private var chat: some View {
         let pending = conversation.pending
@@ -1315,9 +1330,24 @@ public struct LioHome<MenuContent: View>: View {
     private var floatingControls: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
-                lioLaunchPortrait(redesigned: redesignLaunch)
+                if motionPortraitEnabled {
+                    LioMotionPortraitView(
+                        state: motionPortraitState,
+                        size: LioGlassMetrics.portrait,
+                        controller: motionPortraitController,
+                        isSceneActive: scenePhase == .active,
+                        settingsOpen: settingsOpen,
+                        sessionSuspended: motionPortraitSuspended,
+                        isChatTabVisible: tab == .chat,
+                        enabled: motionPortraitEnabled
+                    )
                     // SPEC §10: where the sign-in avatar lands after signing in.
                     .lioHandoffTarget()
+                } else {
+                    lioLaunchPortrait(redesigned: redesignLaunch)
+                        // SPEC §10: where the sign-in avatar lands after signing in.
+                        .lioHandoffTarget()
+                }
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
                 Text("Lio")
                     .lioScaledFont(18.5, weight: .semibold, relativeTo: .headline)
