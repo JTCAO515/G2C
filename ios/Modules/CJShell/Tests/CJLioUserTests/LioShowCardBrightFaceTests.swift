@@ -65,4 +65,68 @@ struct LioShowCardBrightFaceTests {
         let driver = LioShowCardContent(leadZH: "您好，请送我到", mainZH: "北京南站", presentation: .driver)
         #expect(driver.brightFace.greeting == "师傅您好，请送我到：")
     }
+
+    /// Dual-track invariant (I18N-01..05): across all 5 newly supported languages (`fr/ja/ru/es/ko`),
+    /// the bright face rendered for local Chinese staff/drivers contains strictly the Simplified Chinese
+    /// fields with zero non-Chinese traveler gloss or localized notes leaking onto it.
+    @Test func brightFaceRemainsStrictlySimplifiedChineseAcrossFiveNewLanguages() {
+        let newLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean]
+        var input = LioShowCardInput(
+            hotel: .init(nameZH: "北京王府井希尔顿酒店", addressZH: "北京市东城区王府井东街8号"),
+            nights: 2,
+            destinationZH: "北京南站"
+        )
+        input.bookingName = "DUPONT MARIE"
+        input.roomNumber = "808"
+        input.pickUpTime = "17:30"
+        input.symptoms = [.fever]
+        input.symptomDays = .today
+        input.conditions = [.pregnant]
+        input.medicineName = "Paracetamol"
+        input.drugAllergies = [.penicillin]
+        input.foodAllergies = [.peanut, .sesame]
+        input.wallet = .alipay
+        input.placeZH = "故宫博物院"
+        input.nearest = .metro
+        input.amount = "200"
+        input.currency = .eur
+        input.atmLocation = "王府井"
+
+        for language in newLanguages {
+            for kind in LioShowCardKind.allCases {
+                let base = kind.content(input)
+                let localized = kind.content(input, language: language, allowUnreviewedMedicalCopy: true)
+                let rendered = ([localized.brightFace.greeting, localized.leadZH, localized.brightFace.main,
+                                 localized.noteZH, localized.brightFaceClosing].compactMap { $0 }
+                                + localized.detailsZH)
+                let baseRendered = ([base.brightFace.greeting, base.leadZH, base.brightFace.main,
+                                     base.noteZH, base.brightFaceClosing].compactMap { $0 }
+                                    + base.detailsZH)
+                #expect(rendered == baseRendered, "\(kind) \(language)")
+                let joined = rendered.joined(separator: "\n")
+                for line in localized.gloss where !line.isEmpty && !base.detailsZH.contains(line) {
+                    #expect(!joined.contains(line), "gloss leaked on bright face for \(kind) \(language): \(line)")
+                }
+                if let noteLocalized = localized.noteLocalized, !noteLocalized.isEmpty {
+                    #expect(!joined.contains(noteLocalized), "noteLocalized leaked on bright face for \(kind) \(language)")
+                }
+                // Verify no Kana, Hangul, or Cyrillic leaked onto bright face.
+                let leakedForeignScript = joined.unicodeScalars.contains { s in
+                    let v = s.value
+                    return (0x3040...0x30FF).contains(v)
+                        || (0xAC00...0xD7AF).contains(v)
+                        || (0x0400...0x052F).contains(v)
+                }
+                #expect(!leakedForeignScript, "foreign script leaked on bright face for \(kind) \(language)")
+            }
+
+            // Allergy staff card bright face must stay verbatim JT Chinese with no gloss leakage.
+            let allergyBase = LioAllergyStaffCard.content([.peanut, .sesame])!
+            let allergyLoc = LioAllergyStaffCard.content([.peanut, .sesame], language: language, allowUnreviewed: true)!
+            #expect(allergyLoc.brightFace.greeting == nil)
+            #expect(allergyLoc.brightFaceClosing == nil)
+            #expect(allergyLoc.brightFace.main == allergyBase.brightFace.main)
+            #expect(allergyLoc.leadZH == nil && allergyLoc.detailsZH.isEmpty && allergyLoc.noteZH == nil)
+        }
+    }
 }

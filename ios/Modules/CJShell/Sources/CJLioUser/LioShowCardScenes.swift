@@ -1,6 +1,137 @@
 import Foundation
 
-/// What a show card says (#1572): Chinese for the person being shown, English so the traveller knows what it says.
+/// Exhaustive 7-language selector helper used by Show Card, Allergy, Catalog Card, and Business Card layers.
+/// No `default:` branch, so adding a language forces compile-time coverage.
+enum LioShowCardI18n {
+    static func text(
+        _ language: LioLanguage,
+        en: String,
+        zh: String,
+        fr: String,
+        ja: String,
+        ru: String,
+        es: String,
+        ko: String
+    ) -> String {
+        switch language {
+        case .english: en
+        case .chinese: zh
+        case .french: fr
+        case .japanese: ja
+        case .russian: ru
+        case .spanish: es
+        case .korean: ko
+        }
+    }
+}
+
+/// Pure, macOS-testable voice selection plan for `LioShowCardSpeech`.
+/// Keeps `zh-CN` for the local listener and maps the traveler's own button to BCP-47.
+enum LioShowCardSpeechPlan {
+    struct ButtonSpec: Equatable, Sendable {
+        let title: String
+        let text: String
+        let locale: String
+    }
+
+    /// BCP-47 speech tag for each language's traveler-side button.
+    /// Chinese users keep `en-US` as the second button so the two buttons never duplicate `zh-CN`.
+    static func travelerSpeechLocale(for language: LioLanguage) -> String {
+        switch language {
+        case .english: "en-US"
+        case .chinese: "en-US"
+        case .french: "fr-FR"
+        case .japanese: "ja-JP"
+        case .russian: "ru-RU"
+        case .spanish: "es-ES"
+        case .korean: "ko-KR"
+        }
+    }
+
+    static func readChineseTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Read Chinese",
+            zh: "朗读中文",
+            fr: "Lire en chinois",
+            ja: "中国語で読み上げ",
+            ru: "Озвучить по-китайски",
+            es: "Leer en chino",
+            ko: "중국어로 읽기"
+        )
+    }
+
+    static func readEnglishTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Read English",
+            zh: "朗读英文",
+            fr: "Lire en anglais",
+            ja: "英語で読み上げ",
+            ru: "Озвучить по-английски",
+            es: "Leer en inglés",
+            ko: "영어로 읽기"
+        )
+    }
+
+    static func readTravelerTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: "Read English",
+            zh: "朗读英文",
+            fr: "Lire en français",
+            ja: "日本語で読み上げ",
+            ru: "Озвучить по-русски",
+            es: "Leer en español",
+            ko: "한국어로 읽기"
+        )
+    }
+
+    /// Emits the local `zh-CN` button first and one non-duplicate button for the traveler.
+    /// When `localized` is nil/blank for `fr/ja/ru/es/ko`, falls back to `english` with `en-US`
+    /// so English text is never read by a non-English TTS voice.
+    static func buttons(
+        language: LioLanguage,
+        chinese: String,
+        english: String,
+        localized: String? = nil
+    ) -> [ButtonSpec] {
+        let local = ButtonSpec(title: readChineseTitle(language), text: chinese, locale: "zh-CN")
+        let trimmed = localized?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasLocalized = (trimmed?.isEmpty == false)
+        let secondary: ButtonSpec
+        switch language {
+        case .chinese:
+            secondary = ButtonSpec(title: readEnglishTitle(.chinese), text: english, locale: "en-US")
+        case .english:
+            secondary = ButtonSpec(
+                title: readEnglishTitle(.english),
+                text: hasLocalized ? trimmed! : english,
+                locale: "en-US"
+            )
+        case .french, .japanese, .russian, .spanish, .korean:
+            if hasLocalized, let text = trimmed {
+                secondary = ButtonSpec(
+                    title: readTravelerTitle(language),
+                    text: text,
+                    locale: travelerSpeechLocale(for: language)
+                )
+            } else {
+                secondary = ButtonSpec(title: readEnglishTitle(language), text: english, locale: "en-US")
+            }
+        }
+        return [local, secondary]
+    }
+}
+
+/// Review metadata for traveler-facing safety/medical disclaimers (I18N-03).
+struct LioLocalizedSafetyCopy: Equatable, Sendable {
+    let language: LioLanguage
+    let text: String
+    let nativeReviewed: Bool
+}
+
+/// What a show card says (#1572): Chinese for the person being shown, English/localized gloss so the traveller knows what it says.
 /// The driver sign (#1550) is one kind of show card.
 struct LioShowCardContent: Equatable, Sendable {
     enum Presentation: Equatable, Sendable {
@@ -32,6 +163,50 @@ struct LioShowCardContent: Equatable, Sendable {
     var noteZH: String?
     var noteEN: String?
     var presentation: Presentation = .general
+    /// Optional localized gloss lines for the traveller (dual-track: never rendered on the bright Chinese face).
+    var gloss: [String] = []
+    /// Language of `gloss` / `noteLocalized` (defaults to `.english` for backward compatibility).
+    var glossLanguage: LioLanguage = .english
+    /// Optional localized note for the traveller (dual-track: never rendered on the bright Chinese face).
+    var noteLocalized: String? = nil
+
+    /// Traveler-side gloss lines: returns `gloss` when populated, otherwise falls back safely to `english`.
+    var travelerGloss: [String] { gloss.isEmpty ? english : gloss }
+    /// Language of `travelerGloss` for VoiceOver/layout locale.
+    var travelerGlossLanguage: LioLanguage { gloss.isEmpty ? .english : glossLanguage }
+    /// Traveler-side note: returns `noteLocalized` when non-empty, otherwise falls back safely to `noteEN`.
+    var travelerNote: String? {
+        guard let noteLocalized, !noteLocalized.isEmpty else { return noteEN }
+        return noteLocalized
+    }
+    /// Language of `travelerNote` for VoiceOver/layout locale.
+    var travelerNoteLanguage: LioLanguage {
+        guard let noteLocalized, !noteLocalized.isEmpty else { return .english }
+        return glossLanguage
+    }
+
+    /// I18N-03: pharmacy disclaimer review status. New 5 languages remain `nativeReviewed = false` and fall back to reviewed `en` by default.
+    static func pharmacyNoteDraft(_ language: LioLanguage) -> LioLocalizedSafetyCopy {
+        let reviewed = (language == .english || language == .chinese)
+        let text = LioShowCardI18n.text(
+            language,
+            en: "This card only describes my symptoms and what I am looking for; it is not a diagnosis. Please follow your doctor's advice and ask the pharmacist.",
+            zh: "本卡只说明症状和需求，不是诊断。用药请遵医嘱、咨询药师。",
+            fr: "Cette carte décrit uniquement mes symptômes et ce que je recherche ; ce n'est pas un diagnostic. Veuillez suivre l'avis de votre médecin et demander conseil au pharmacien.",
+            ja: "このカードは症状と希望を伝えるもので、診断ではありません。医師の指示に従い、薬剤師にご相談ください。",
+            ru: "Эта карточка описывает только симптомы и запрос; это не диагноз. Следуйте рекомендациям врача и проконсультируйтесь с фармацевтом.",
+            es: "Esta tarjeta solo describe mis síntomas y lo que busco; no es un diagnóstico. Siga las indicaciones de su médico y consulte al farmacéutico.",
+            ko: "이 카드는 증상과 요청 사항만 설명하며 진단이 아닙니다. 의사의 지시를 따르고 약사와 상담하세요."
+        )
+        return LioLocalizedSafetyCopy(language: language, text: text, nativeReviewed: reviewed)
+    }
+
+    /// Returns the traveler-side pharmacy note; unreviewed languages fall back to reviewed `en` unless `allowUnreviewed` is true.
+    static func pharmacyNote(for language: LioLanguage, allowUnreviewed: Bool = false) -> String {
+        let draft = pharmacyNoteDraft(language)
+        if draft.nativeReviewed || allowUnreviewed { return draft.text }
+        return pharmacyNoteDraft(.english).text
+    }
 
     /// The opening line and the main sentence on the visitor-facing side (R1 §7.12), so the card never greets twice
     /// (#2676). A lead line that already opens with 您好 (the meeting and menu cards) takes the opening line's place. A main
@@ -71,10 +246,14 @@ enum LioShowCardHelp: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .assistance: language.text("General help", "一般求助")
-        case .interpreter: language.text("Language help", "语言协助")
-        case .medical: language.text("Medical help", "就医求助")
-        case .police: language.text("Police help", "警方协助")
+        case .assistance:
+            LioShowCardI18n.text(language, en: "General help", zh: "一般求助", fr: "Aide générale", ja: "一般的な助け", ru: "Общая помощь", es: "Ayuda general", ko: "일반 도움")
+        case .interpreter:
+            LioShowCardI18n.text(language, en: "Language help", zh: "语言协助", fr: "Aide linguistique", ja: "言葉のサポート", ru: "Языковая помощь", es: "Ayuda con el idioma", ko: "언어 도움")
+        case .medical:
+            LioShowCardI18n.text(language, en: "Medical help", zh: "就医求助", fr: "Aide médicale", ja: "医療の助け", ru: "Медицинская помощь", es: "Ayuda médica", ko: "의료 도움")
+        case .police:
+            LioShowCardI18n.text(language, en: "Police help", zh: "警方协助", fr: "Aide de la police", ja: "警察への相談", ru: "Помощь полиции", es: "Ayuda de la policía", ko: "경찰 도움")
         }
     }
 
@@ -91,6 +270,65 @@ enum LioShowCardHelp: String, CaseIterable, Identifiable, Sendable {
         case .police:
             LioShowCardContent(mainZH: "我需要帮助，可以帮我联系警方吗？",
                                english: ["I need help. Could you contact the police for me?"])
+        }
+    }
+
+    /// Dual-track content: keeps `mainZH` and `english` intact while adding traveler-side `gloss` for `fr/ja/ru/es/ko`.
+    func content(for language: LioLanguage) -> LioShowCardContent {
+        var card = content
+        switch language {
+        case .english, .chinese:
+            return card
+        case .french, .japanese, .russian, .spanish, .korean:
+            let line: String = switch self {
+            case .assistance:
+                LioShowCardI18n.text(
+                    language,
+                    en: "I need help. Could you assist me, please?",
+                    zh: "我需要帮助，可以帮我一下吗？",
+                    fr: "J'ai besoin d'aide. Pouvez-vous m'aider, s'il vous plaît ?",
+                    ja: "助けが必要です。手伝っていただけますか？",
+                    ru: "Мне нужна помощь. Не могли бы вы мне помочь?",
+                    es: "Necesito ayuda. ¿Podría ayudarme, por favor?",
+                    ko: "도움이 필요합니다. 도와주실 수 있나요?"
+                )
+            case .interpreter:
+                LioShowCardI18n.text(
+                    language,
+                    en: "I don't speak Chinese. Could you help me find someone who speaks English?",
+                    zh: "我不会说中文，可以帮我找一位会说英语的人吗？",
+                    fr: "Je ne parle pas chinois. Pouvez-vous m'aider à trouver quelqu'un qui parle anglais ?",
+                    ja: "中国語が話せません。英語を話せる方を探していただけますか？",
+                    ru: "Я не говорю по-китайски. Помогите, пожалуйста, найти кого-нибудь, кто говорит по-английски.",
+                    es: "No hablo chino. ¿Podría ayudarme a encontrar a alguien que hable inglés?",
+                    ko: "중국어를 못합니다. 영어를 할 수 있는 분을 찾아주실 수 있나요?"
+                )
+            case .medical:
+                LioShowCardI18n.text(
+                    language,
+                    en: "I need to see a doctor. Could you show me where to go?",
+                    zh: "我需要看医生，可以告诉我该去哪里吗？",
+                    fr: "J'ai besoin de voir un médecin. Pouvez-vous m'indiquer où aller ?",
+                    ja: "医者に診てもらいたいです。どこへ行けばよいか教えていただけますか？",
+                    ru: "Мне нужно к врачу. Подскажите, пожалуйста, куда обратиться.",
+                    es: "Necesito ver a un médico. ¿Podría indicarme adónde ir?",
+                    ko: "의사를 봐야 합니다. 어디로 가야 하는지 알려주실 수 있나요?"
+                )
+            case .police:
+                LioShowCardI18n.text(
+                    language,
+                    en: "I need help. Could you contact the police for me?",
+                    zh: "我需要帮助，可以帮我联系警方吗？",
+                    fr: "J'ai besoin d'aide. Pouvez-vous contacter la police pour moi ?",
+                    ja: "助けが必要です。警察に連絡していただけますか？",
+                    ru: "Мне нужна помощь. Не могли бы вы связаться с полицией?",
+                    es: "Necesito ayuda. ¿Podría contactar a la policía por mí?",
+                    ko: "도움이 필요합니다. 경찰에 연락해 주실 수 있나요?"
+                )
+            }
+            card.gloss = [line]
+            card.glossLanguage = language
+            return card
         }
     }
 }
@@ -114,12 +352,18 @@ enum LioShowCardScene: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .hotel: language.text("Hotel front desk", "酒店前台")
-        case .pharmacy: language.text("Pharmacy", "药店")
-        case .restaurant: language.text("Restaurant", "餐厅")
-        case .payment: language.text("Paying", "付款")
-        case .directions: language.text("Asking the way", "问路")
-        case .bank: language.text("Bank and money exchange", "银行与换汇")
+        case .hotel:
+            LioShowCardI18n.text(language, en: "Hotel front desk", zh: "酒店前台", fr: "Réception de l'hôtel", ja: "ホテルのフロント", ru: "Стойка регистрации", es: "Recepción del hotel", ko: "호텔 프런트")
+        case .pharmacy:
+            LioShowCardI18n.text(language, en: "Pharmacy", zh: "药店", fr: "Pharmacie", ja: "薬局", ru: "Аптека", es: "Farmacia", ko: "약국")
+        case .restaurant:
+            LioShowCardI18n.text(language, en: "Restaurant", zh: "餐厅", fr: "Restaurant", ja: "レストラン", ru: "Ресторан", es: "Restaurante", ko: "식당")
+        case .payment:
+            LioShowCardI18n.text(language, en: "Paying", zh: "付款", fr: "Paiement", ja: "支払い", ru: "Оплата", es: "Pago", ko: "결제")
+        case .directions:
+            LioShowCardI18n.text(language, en: "Asking the way", zh: "问路", fr: "Demander son chemin", ja: "道を聞く", ru: "Как пройти", es: "Cómo llegar", ko: "길 묻기")
+        case .bank:
+            LioShowCardI18n.text(language, en: "Bank and money exchange", zh: "银行与换汇", fr: "Banque et change", ja: "銀行・両替", ru: "Банк и обмен валют", es: "Banco y cambio", ko: "은행 및 환전")
         }
     }
 
@@ -213,27 +457,48 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .checkIn: language.text("Check in", "办理入住")
-        case .extendStay: language.text("Extend my stay", "续住")
-        case .luggage: language.text("Leave my luggage", "寄存行李")
-        case .callTaxi: language.text("Call me a taxi", "帮我叫出租车")
-        case .symptoms: language.text("My symptoms", "我的症状")
-        case .sameMedicine: language.text("A medicine I use", "找我常用的药")
-        case .drugAllergy: language.text("Medicine allergies", "药物过敏")
-        case .noChilli: language.text("No chilli", "不要辣")
-        case .foodAllergy: language.text("Food allergies", "食物过敏")
-        case .halal: language.text("Halal", "清真")
-        case .vegetarian: language.text("Vegetarian", "素食")
-        case .payCash: language.text("Can I pay cash?", "可以付现金吗")
-        case .payForeignCard: language.text("Can I pay by card?", "可以刷外国卡吗")
-        case .scanMyCode: language.text("Scan my payment code", "扫我的付款码")
-        case .paymentFailed: language.text("My payment failed", "付款没成功")
-        case .howToGet: language.text("How do I get there?", "去这里怎么走")
-        case .nearest: language.text("Where is the nearest…", "最近的……在哪")
-        case .lost: language.text("I'm lost", "我迷路了")
-        case .exchange: language.text("Exchange money", "换人民币")
-        case .atmCard: language.text("ATM kept my card", "ATM 吞卡")
-        case .foreignCardATM: language.text("Foreign cards at the ATM", "ATM 能否用外国卡")
+        case .checkIn:
+            LioShowCardI18n.text(language, en: "Check in", zh: "办理入住", fr: "Enregistrement", ja: "チェックイン", ru: "Заселение", es: "Registrarse", ko: "체크인")
+        case .extendStay:
+            LioShowCardI18n.text(language, en: "Extend my stay", zh: "续住", fr: "Prolonger le séjour", ja: "延泊", ru: "Продлить проживание", es: "Ampliar la estancia", ko: "연박")
+        case .luggage:
+            LioShowCardI18n.text(language, en: "Leave my luggage", zh: "寄存行李", fr: "Déposer mes bagages", ja: "荷物を預ける", ru: "Оставить багаж", es: "Guardar el equipaje", ko: "짐 보관")
+        case .callTaxi:
+            LioShowCardI18n.text(language, en: "Call me a taxi", zh: "帮我叫出租车", fr: "Appeler un taxi", ja: "タクシーを呼ぶ", ru: "Вызвать такси", es: "Pedir un taxi", ko: "택시 호출")
+        case .symptoms:
+            LioShowCardI18n.text(language, en: "My symptoms", zh: "我的症状", fr: "Mes symptômes", ja: "症状", ru: "Мои симптомы", es: "Mis síntomas", ko: "증상")
+        case .sameMedicine:
+            LioShowCardI18n.text(language, en: "A medicine I use", zh: "找我常用的药", fr: "Un médicament habituel", ja: "普段使う薬", ru: "Лекарство, которое я принимаю", es: "Un medicamento que uso", ko: "평소 복용하는 약")
+        case .drugAllergy:
+            LioShowCardI18n.text(language, en: "Medicine allergies", zh: "药物过敏", fr: "Allergies médicamenteuses", ja: "薬のアレルギー", ru: "Аллергия на лекарства", es: "Alergias a medicamentos", ko: "약물 알레르기")
+        case .noChilli:
+            LioShowCardI18n.text(language, en: "No chilli", zh: "不要辣", fr: "Sans piment", ja: "辛さなし", ru: "Без острого", es: "Sin picante", ko: "맵지 않게")
+        case .foodAllergy:
+            LioShowCardI18n.text(language, en: "Food allergies", zh: "食物过敏", fr: "Allergies alimentaires", ja: "食物アレルギー", ru: "Пищевая аллергия", es: "Alergias alimentarias", ko: "음식 알레르기")
+        case .halal:
+            LioShowCardI18n.text(language, en: "Halal", zh: "清真", fr: "Halal", ja: "ハラール", ru: "Халяль", es: "Halal", ko: "할랄")
+        case .vegetarian:
+            LioShowCardI18n.text(language, en: "Vegetarian", zh: "素食", fr: "Végétarien", ja: "ベジタリアン", ru: "Вегетарианское", es: "Vegetariano", ko: "채식")
+        case .payCash:
+            LioShowCardI18n.text(language, en: "Can I pay cash?", zh: "可以付现金吗", fr: "Puis-je payer en espèces ?", ja: "現金で払えますか", ru: "Можно оплатить наличными?", es: "¿Puedo pagar en efectivo?", ko: "현금 결제 가능한가요?")
+        case .payForeignCard:
+            LioShowCardI18n.text(language, en: "Can I pay by card?", zh: "可以刷外国卡吗", fr: "Puis-je payer par carte ?", ja: "海外カードで払えますか", ru: "Можно оплатить иностранной картой?", es: "¿Puedo pagar con tarjeta?", ko: "해외 카드로 결제 가능한가요?")
+        case .scanMyCode:
+            LioShowCardI18n.text(language, en: "Scan my payment code", zh: "扫我的付款码", fr: "Scanner mon code de paiement", ja: "決済コードをスキャン", ru: "Отсканируйте код оплаты", es: "Escanear mi código de pago", ko: "결제 코드 스캔")
+        case .paymentFailed:
+            LioShowCardI18n.text(language, en: "My payment failed", zh: "付款没成功", fr: "Mon paiement a échoué", ja: "支払いが失敗しました", ru: "Платёж не прошёл", es: "Mi pago falló", ko: "결제 실패")
+        case .howToGet:
+            LioShowCardI18n.text(language, en: "How do I get there?", zh: "去这里怎么走", fr: "Comment y aller ?", ja: "ここへの行き方", ru: "Как туда добраться?", es: "¿Cómo llego allí?", ko: "가는 길 묻기")
+        case .nearest:
+            LioShowCardI18n.text(language, en: "Where is the nearest…", zh: "最近的……在哪", fr: "Où est le plus proche…", ja: "最寄りの…はどこ", ru: "Где ближайший…", es: "¿Dónde está el más cercano…?", ko: "가장 가까운 곳은 어디")
+        case .lost:
+            LioShowCardI18n.text(language, en: "I'm lost", zh: "我迷路了", fr: "Je suis perdu", ja: "道に迷いました", ru: "Я заблудился", es: "Estoy perdido", ko: "길을 잃었어요")
+        case .exchange:
+            LioShowCardI18n.text(language, en: "Exchange money", zh: "换人民币", fr: "Changer de l'argent", ja: "両替", ru: "Обменять деньги", es: "Cambiar dinero", ko: "환전")
+        case .atmCard:
+            LioShowCardI18n.text(language, en: "ATM kept my card", zh: "ATM 吞卡", fr: "Le distributeur a avalé ma carte", ja: "ATMにカードが吸い込まれた", ru: "Банкомат забрал карту", es: "El cajero retuvo mi tarjeta", ko: "ATM에 카드가 삼켜짐")
+        case .foreignCardATM:
+            LioShowCardI18n.text(language, en: "Foreign cards at the ATM", zh: "ATM 能否用外国卡", fr: "Cartes étrangères au distributeur", ja: "ATMで海外カード利用", ru: "Иностранные карты в банкомате", es: "Tarjetas extranjeras en cajero", ko: "ATM 해외 카드 사용")
         }
     }
 
@@ -265,6 +530,636 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
         var card = cardContent(input)
         if scene == .hotel { card.presentation = .frontDesk }
         return card
+    }
+
+    /// Dual-track content for traveler preview/sheet: Chinese fields remain untouched while `gloss` carries
+    /// the traveler's language (I18N-03: unreviewed medical/allergy disclaimers fall back to reviewed `en` unless opted in).
+    func content(
+        _ input: LioShowCardInput,
+        language: LioLanguage,
+        allowUnreviewedMedicalCopy: Bool = false
+    ) -> LioShowCardContent {
+        switch language {
+        case .english, .chinese:
+            return content(input)
+        case .french, .japanese, .russian, .spanish, .korean:
+            if self == .foodAllergy {
+                return LioAllergyStaffCard.content(
+                    input.foodAllergies,
+                    language: language,
+                    allowUnreviewed: allowUnreviewedMedicalCopy
+                ) ?? .noFace
+            }
+            var card = content(input)
+            card.gloss = localizedGloss(input, language: language)
+            card.glossLanguage = language
+            if scene == .pharmacy {
+                if allowUnreviewedMedicalCopy {
+                    card.noteLocalized = LioShowCardContent.pharmacyNote(for: language, allowUnreviewed: true)
+                } else {
+                    card.noteLocalized = nil
+                }
+            }
+            return card
+        }
+    }
+
+    // swiftlint:disable:next cyclomatic_complexity function_body_length
+    private func localizedGloss(_ input: LioShowCardInput, language: LioLanguage) -> [String] {
+        switch self {
+        case .checkIn:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, I have a reservation and would like to check in.",
+                zh: "您好，我有预订，想办理入住。",
+                fr: "Bonjour, j'ai une réservation et je souhaite m'enregistrer.",
+                ja: "こんにちは。予約があるのでチェックインしたいです。",
+                ru: "Здравствуйте, у меня бронь, хочу заселиться.",
+                es: "Hola, tengo una reserva y quisiera registrarme.",
+                ko: "안녕하세요, 예약이 있어 체크인하고 싶습니다."
+            )]
+            if let name = input.cleanBookingName {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "Reservation name: \(name)",
+                    zh: "预订姓名：\(name)",
+                    fr: "Nom de la réservation : \(name)",
+                    ja: "予約名：\(name)",
+                    ru: "Имя бронирования: \(name)",
+                    es: "Nombre de la reserva: \(name)",
+                    ko: "예약자 이름: \(name)"
+                ))
+            }
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Here is my passport.",
+                zh: "这是我的护照。",
+                fr: "Voici mon passeport.",
+                ja: "パスポートはこちらです。",
+                ru: "Вот мой паспорт.",
+                es: "Aquí tiene mi pasaporte.",
+                ko: "여권 여기 있습니다."
+            ))
+            return lines
+        case .extendStay:
+            let nights = max(1, min(input.nights, 30))
+            let nText = LioLocalizedFormat.integer(nights, language: language)
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, I'd like to extend my stay by \(nights) \(nights == 1 ? "night" : "nights").",
+                zh: "您好，我想续住 \(nights) 晚。",
+                fr: "Bonjour, je souhaite prolonger mon séjour de \(nText) \(nights <= 1 ? "nuit" : "nuits").",
+                ja: "こんにちは。\(nText)泊延泊したいです。",
+                ru: "Здравствуйте, хочу продлить проживание на \(nText) \(LioPluralCategory.integer(nights, for: .russian) == .one ? "ночь" : (LioPluralCategory.integer(nights, for: .russian) == .few ? "ночи" : "ночей")).",
+                es: "Hola, quisiera ampliar mi estancia \(nText) \(nights == 1 ? "noche" : "noches").",
+                ko: "안녕하세요, \(nText)박 연박하고 싶습니다."
+            )]
+            if let room = input.cleanRoomNumber {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "Room number: \(room)",
+                    zh: "房间号：\(room)",
+                    fr: "Numéro de chambre : \(room)",
+                    ja: "部屋番号：\(room)",
+                    ru: "Номер комнаты: \(room)",
+                    es: "Número de habitación: \(room)",
+                    ko: "객실 번호: \(room)"
+                ))
+            }
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Is that possible?",
+                zh: "请问可以吗？",
+                fr: "Est-ce possible ?",
+                ja: "可能でしょうか？",
+                ru: "Это возможно?",
+                es: "¿Es posible?",
+                ko: "가능할까요?"
+            ))
+            return lines
+        case .luggage:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, may I leave my luggage here?",
+                zh: "您好，我想寄存行李，可以吗？",
+                fr: "Bonjour, puis-je laisser mes bagages ici ?",
+                ja: "こんにちは。荷物を預かっていただけますか？",
+                ru: "Здравствуйте, можно оставить багаж здесь?",
+                es: "Hola, ¿puedo dejar mi equipaje aquí?",
+                ko: "안녕하세요, 짐을 맡겨도 될까요?"
+            )]
+            if let room = input.cleanRoomNumber {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "Room number: \(room)",
+                    zh: "房间号：\(room)",
+                    fr: "Numéro de chambre : \(room)",
+                    ja: "部屋番号：\(room)",
+                    ru: "Номер комнаты: \(room)",
+                    es: "Número de habitación: \(room)",
+                    ko: "객실 번호: \(room)"
+                ))
+            }
+            if let time = input.cleanPickUpTime {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "I'll come back for it at about \(time).",
+                    zh: "我大约 \(time) 回来取。",
+                    fr: "Je reviendrai les chercher vers \(time).",
+                    ja: "\(time)頃に受け取りに戻ります。",
+                    ru: "Я заберу его примерно в \(time).",
+                    es: "Volveré a recogerlo sobre las \(time).",
+                    ko: "\(time)쯤 찾으러 오겠습니다."
+                ))
+            }
+            return lines
+        case .callTaxi:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, could you call a taxi for me, please?",
+                zh: "您好，可以帮我叫一辆出租车吗？",
+                fr: "Bonjour, pouvez-vous m'appeler un taxi, s'il vous plaît ?",
+                ja: "こんにちは。タクシーを呼んでいただけますか？",
+                ru: "Здравствуйте, не могли бы вы вызвать мне такси?",
+                es: "Hola, ¿podría pedirme un taxi, por favor?",
+                ko: "안녕하세요, 택시를 불러주실 수 있나요?"
+            )]
+            if let destination = input.cleanDestination {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "Destination: \(destination)",
+                    zh: "目的地：\(destination)",
+                    fr: "Destination : \(destination)",
+                    ja: "目的地：\(destination)",
+                    ru: "Пункт назначения: \(destination)",
+                    es: "Destino: \(destination)",
+                    ko: "목적지: \(destination)"
+                ))
+            }
+            return lines
+        case .symptoms:
+            let symptoms = LioSymptom.allCases.filter(input.symptoms.contains)
+            var lines = [symptoms.isEmpty
+                ? LioShowCardI18n.text(
+                    language,
+                    en: "Hello, I'm not feeling well.",
+                    zh: "您好，我身体不太舒服。",
+                    fr: "Bonjour, je ne me sens pas bien.",
+                    ja: "こんにちは。体調があまりよくありません。",
+                    ru: "Здравствуйте, я плохо себя чувствую.",
+                    es: "Hola, no me encuentro bien.",
+                    ko: "안녕하세요, 몸이 좀 안 좋습니다."
+                )
+                : LioShowCardI18n.text(
+                    language,
+                    en: "Hello, I have these symptoms:",
+                    zh: "您好，我有以下症状：",
+                    fr: "Bonjour, j'ai les symptômes suivants :",
+                    ja: "こんにちは。以下の症状があります：",
+                    ru: "Здравствуйте, у меня следующие симптомы:",
+                    es: "Hola, tengo estos síntomas:",
+                    ko: "안녕하세요, 다음 증상이 있습니다:"
+                )]
+            lines += symptoms.map { $0.title(language) }
+            if let days = input.symptomDays { lines.append(days.title(language)) }
+            lines += localizedConditions(input, language: language)
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Is there an over-the-counter product that might help?",
+                zh: "请问有适合的非处方药吗？",
+                fr: "Avez-vous un médicament sans ordonnance qui pourrait aider ?",
+                ja: "市販薬で合いそうなものはありますか？",
+                ru: "Есть ли безрецептурное средство, которое может помочь?",
+                es: "¿Hay algún medicamento sin receta que pueda ayudar?",
+                ko: "도움이 될 만한 일반 의약품이 있을까요?"
+            ))
+            return lines
+        case .sameMedicine:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, this is a medicine I normally use. Do you have one with the same active ingredient?",
+                zh: "您好，这是我平时用的药。请问有相同成分的吗？",
+                fr: "Bonjour, voici un médicament que j'utilise habituellement. Avez-vous un équivalent avec le même principe actif ?",
+                ja: "こんにちは。普段使っている薬です。同じ成分のものはありますか？",
+                ru: "Здравствуйте, это лекарство, которое я обычно принимаю. Есть ли аналог с тем же действующим веществом?",
+                es: "Hola, este es un medicamento que uso normalmente. ¿Tiene uno con el mismo principio activo?",
+                ko: "안녕하세요, 평소 먹는 약입니다. 같은 성분의 약이 있을까요?"
+            )]
+            if let name = input.cleanMedicineName {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "Name or ingredient: \(name)",
+                    zh: "药名或成分：\(name)",
+                    fr: "Nom ou ingrédient : \(name)",
+                    ja: "薬名または成分：\(name)",
+                    ru: "Название или вещество: \(name)",
+                    es: "Nombre o ingrediente: \(name)",
+                    ko: "약 이름 또는 성분: \(name)"
+                ))
+            }
+            lines += localizedConditions(input, language: language)
+            return lines
+        case .drugAllergy:
+            let allergies = LioDrugAllergen.allCases.filter(input.drugAllergies.contains)
+            guard !allergies.isEmpty else {
+                return [
+                    LioShowCardI18n.text(
+                        language,
+                        en: "I'm allergic to some medicines.",
+                        zh: "我对某些药物过敏。",
+                        fr: "Je suis allergique à certains médicaments.",
+                        ja: "いくつかの薬にアレルギーがあります。",
+                        ru: "У меня аллергия на некоторые лекарства.",
+                        es: "Soy alérgico a algunos medicamentos.",
+                        ko: "일부 약물에 알레르기가 있습니다."
+                    ),
+                    LioShowCardI18n.text(
+                        language,
+                        en: "Please check the ingredients with me before giving me any medicine.",
+                        zh: "给我药之前，请先跟我确认成分。",
+                        fr: "Veuillez vérifier les ingrédients avec moi avant de me donner un médicament.",
+                        ja: "薬を出す前に、成分を一緒に確認してください。",
+                        ru: "Пожалуйста, проверьте состав со мной, прежде чем давать лекарство.",
+                        es: "Por favor, revise los ingredientes conmigo antes de darme cualquier medicamento.",
+                        ko: "약을 주시기 전에 성분을 먼저 확인해 주세요."
+                    ),
+                ]
+            }
+            return [LioShowCardI18n.text(
+                language,
+                en: "I'm allergic to these medicines. Please help me avoid them:",
+                zh: "我对以下药物过敏，请帮我避开：",
+                fr: "Je suis allergique à ces médicaments. Merci de m'aider à les éviter :",
+                ja: "以下の薬にアレルギーがあります。避けてください：",
+                ru: "У меня аллергия на эти лекарства. Помогите их избежать:",
+                es: "Soy alérgico a estos medicamentos. Ayúdeme a evitarlos:",
+                ko: "다음 약물에 알레르기가 있습니다. 피해 주세요:"
+            )] + allergies.map { $0.title(language) }
+        case .noChilli:
+            switch input.spice {
+            case .none:
+                return [LioShowCardI18n.text(
+                    language,
+                    en: "No chilli at all, please. Thank you!",
+                    zh: "请不要放辣椒，一点辣都不要。谢谢！",
+                    fr: "Sans piment du tout, s'il vous plaît. Merci !",
+                    ja: "唐辛子は一切入れないでください。ありがとうございます。",
+                    ru: "Пожалуйста, совсем без острого. Спасибо!",
+                    es: "Sin picante en absoluto, por favor. ¡Gracias!",
+                    ko: "매운 양념은 전혀 넣지 말아 주세요. 감사합니다!"
+                )]
+            case .mild:
+                return [LioShowCardI18n.text(
+                    language,
+                    en: "Only a little chilli, please. Thank you!",
+                    zh: "请少放辣椒，只要一点点辣。谢谢！",
+                    fr: "Très peu de piment, s'il vous plaît. Merci !",
+                    ja: "辛さはごく控えめにしてください。ありがとうございます。",
+                    ru: "Пожалуйста, совсем чуть-чуть острого. Спасибо!",
+                    es: "Solo un poco de picante, por favor. ¡Gracias!",
+                    ko: "조금만 맵게 해 주세요. 감사합니다!"
+                )]
+            }
+        case .halal:
+            return [LioShowCardI18n.text(
+                language,
+                en: "I only eat halal food: no pork, lard or alcohol, please. Thank you!",
+                zh: "我只吃清真食品，请不要放猪肉和酒，也请不要用猪油。谢谢！",
+                fr: "Je mange uniquement halal : sans porc, sans saindoux ni alcool, s'il vous plaît. Merci !",
+                ja: "ハラールのみ食べます。豚肉・ラード・アルコールは入れないでください。ありがとうございます。",
+                ru: "Я ем только халяль: без свинины, свиного жира и алкоголя. Спасибо!",
+                es: "Solo como comida halal: sin cerdo, manteca ni alcohol, por favor. ¡Gracias!",
+                ko: "할랄 음식만 먹습니다. 돼지고기, 라드, 술을 넣지 말아 주세요. 감사합니다!"
+            )]
+        case .vegetarian:
+            return [LioShowCardI18n.text(
+                language,
+                en: "I'm vegetarian: no meat, fish, seafood, meat broth or lard, please. Thank you!",
+                zh: "我吃素，请不要放肉、鱼和海鲜，也不要用肉汤和猪油。谢谢！",
+                fr: "Je suis végétarien : sans viande, poisson, fruits de mer, bouillon de viande ni saindoux. Merci !",
+                ja: "ベジタリアンです。肉・魚・魚介類・肉だし・ラードは使わないでください。ありがとうございます。",
+                ru: "Я вегетарианец: без мяса, рыбы, морепродуктов, мясного бульона и свиного жира. Спасибо!",
+                es: "Soy vegetariano: sin carne, pescado, mariscos, caldo de carne ni manteca. ¡Gracias!",
+                ko: "채식주의자입니다. 고기, 생선, 해산물, 육수, 라드는 빼 주세요. 감사합니다!"
+            )]
+        case .foodAllergy:
+            return []
+        case .payCash:
+            return [LioShowCardI18n.text(
+                language,
+                en: "Hello, can I pay in cash?",
+                zh: "您好，请问可以付现金吗？",
+                fr: "Bonjour, puis-je payer en espèces ?",
+                ja: "こんにちは。現金で支払えますか？",
+                ru: "Здравствуйте, можно оплатить наличными?",
+                es: "Hola, ¿puedo pagar en efectivo?",
+                ko: "안녕하세요, 현금으로 결제할 수 있나요?"
+            )]
+        case .payForeignCard:
+            return [
+                LioShowCardI18n.text(
+                    language,
+                    en: "Hello, can I pay with a foreign bank card?",
+                    zh: "您好，请问可以刷外国银行卡吗？",
+                    fr: "Bonjour, puis-je payer avec une carte bancaire étrangère ?",
+                    ja: "こんにちは。海外のカードで支払えますか？",
+                    ru: "Здравствуйте, можно оплатить иностранной банковской картой?",
+                    es: "Hola, ¿puedo pagar con una tarjeta bancaria extranjera?",
+                    ko: "안녕하세요, 해외 카드로 결제할 수 있나요?"
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "For example Visa or Mastercard.",
+                    zh: "比如 Visa 或 Mastercard。",
+                    fr: "Par exemple Visa ou Mastercard.",
+                    ja: "例：Visa や Mastercard。",
+                    ru: "Например, Visa или Mastercard.",
+                    es: "Por ejemplo, Visa o Mastercard.",
+                    ko: "예: Visa 또는 Mastercard."
+                ),
+            ]
+        case .scanMyCode:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, could you scan my payment code, please?",
+                zh: "您好，请帮我扫一下我的付款码。",
+                fr: "Bonjour, pouvez-vous scanner mon code de paiement ?",
+                ja: "こんにちは。支払いコードをスキャンしてください。",
+                ru: "Здравствуйте, отсканируйте, пожалуйста, мой код оплаты.",
+                es: "Hola, ¿podría escanear mi código de pago?",
+                ko: "안녕하세요, 결제 코드를 스캔해 주시겠어요?"
+            )]
+            if let wallet = input.wallet {
+                let w = wallet.title(language)
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "I'm using \(w).",
+                    zh: "我用的是\(w)。",
+                    fr: "J'utilise \(w).",
+                    ja: "\(w)を使っています。",
+                    ru: "Я использую \(w).",
+                    es: "Estoy usando \(w).",
+                    ko: "\(w)를 사용합니다."
+                ))
+            }
+            return lines
+        case .paymentFailed:
+            return [
+                LioShowCardI18n.text(
+                    language,
+                    en: "Sorry, my payment didn't go through.",
+                    zh: "不好意思，我的付款没有成功。",
+                    fr: "Désolé, mon paiement n'a pas abouti.",
+                    ja: "すみません、支払いがうまくいきませんでした。",
+                    ru: "Извините, мой платёж не прошёл.",
+                    es: "Disculpe, mi pago no se realizó.",
+                    ko: "죄송합니다, 결제가 완료되지 않았습니다."
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "Could you first check whether you received it, so I don't pay twice?",
+                    zh: "请先帮我看一下您那边有没有收到款，以免重复付款。",
+                    fr: "Pouvez-vous d'abord vérifier si vous l'avez reçu pour éviter un double paiement ?",
+                    ja: "二重払いにならないよう、先に着金を確認していただけますか？",
+                    ru: "Проверьте, пожалуйста, поступил ли платёж, чтобы я не заплатил дважды.",
+                    es: "¿Puede comprobar primero si lo recibió para no pagar dos veces?",
+                    ko: "중복 결제가 되지 않도록 입금 여부를 먼저 확인해 주실 수 있나요?"
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "Could I pay another way? For example cash, a card, or you scan my payment code.",
+                    zh: "可以换一种方式付吗？比如现金、刷卡，或者您扫我的付款码。",
+                    fr: "Puis-je payer autrement ? Par exemple en espèces, par carte ou en scannant mon code.",
+                    ja: "別の方法（現金・カード・コードスキャン）で払えますか？",
+                    ru: "Можно оплатить иначе? Например, наличными, картой или по моему коду.",
+                    es: "¿Puedo pagar de otra forma? Por ejemplo, en efectivo, tarjeta o escaneando mi código.",
+                    ko: "현금, 카드, 결제 코드 스캔 등 다른 방법으로 결제할 수 있을까요?"
+                ),
+            ]
+        case .howToGet:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, how do I get here?",
+                zh: "您好，请问去这里怎么走？",
+                fr: "Bonjour, comment puis-je me rendre ici ?",
+                ja: "こんにちは。ここへはどう行けばよいですか？",
+                ru: "Здравствуйте, как добраться до этого места?",
+                es: "Hola, ¿cómo puedo llegar aquí?",
+                ko: "안녕하세요, 여기로 가려면 어떻게 가야 하나요?"
+            )]
+            if let place = input.cleanPlace { lines.append(place) }
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Could you show me on a map?",
+                zh: "可以在地图上指给我看吗？",
+                fr: "Pouvez-vous me montrer sur la carte ?",
+                ja: "地図で指さして教えていただけますか？",
+                ru: "Можете показать на карте?",
+                es: "¿Podría indicármelo en el mapa?",
+                ko: "지도에서 가리켜 주실 수 있나요?"
+            ))
+            return lines
+        case .nearest:
+            let place = input.nearest.title(language)
+            return [
+                LioShowCardI18n.text(
+                    language,
+                    en: "Hello, where is the nearest \(place)?",
+                    zh: "您好，请问最近的\(place)在哪里？",
+                    fr: "Bonjour, où se trouve : \(place) (le plus proche) ?",
+                    ja: "こんにちは。最寄りの\(place)はどこですか？",
+                    ru: "Здравствуйте, где находится ближайший объект: \(place)?",
+                    es: "Hola, ¿dónde está el lugar más cercano: \(place)?",
+                    ko: "안녕하세요, 가장 가까운 \(place)이(가) 어디에 있나요?"
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "Could you point me in the right direction?",
+                    zh: "可以给我指一下方向吗？",
+                    fr: "Pouvez-vous m'indiquer la direction ?",
+                    ja: "方向を教えていただけますか？",
+                    ru: "Подскажите, пожалуйста, направление.",
+                    es: "¿Podría indicarme la dirección?",
+                    ko: "방향을 알려주실 수 있나요?"
+                ),
+            ]
+        case .lost:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, I'm lost and need to get back to my hotel.",
+                zh: "您好，我迷路了，想回我住的酒店。",
+                fr: "Bonjour, je suis perdu et je dois retourner à mon hôtel.",
+                ja: "こんにちは。道に迷いました。ホテルに戻りたいです。",
+                ru: "Здравствуйте, я заблудился и хочу вернуться в отель.",
+                es: "Hola, estoy perdido y necesito volver a mi hotel.",
+                ko: "안녕하세요, 길을 잃었습니다. 호텔로 돌아가고 싶습니다."
+            )]
+            if input.hotel != nil {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "My hotel is shown above in Chinese.",
+                    zh: "酒店地址见上方中文。",
+                    fr: "Mon hôtel est indiqué ci-dessus en chinois.",
+                    ja: "ホテルの情報は上の中国語に表示されています。",
+                    ru: "Название и адрес отеля указаны выше на китайском.",
+                    es: "Mi hotel aparece arriba en chino.",
+                    ko: "호텔 정보가 위에 중국어로 표시되어 있습니다."
+                ))
+            }
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Could you tell me how to get there, or help me get a taxi?",
+                zh: "可以告诉我怎么走，或者帮我叫一辆出租车吗？",
+                fr: "Pouvez-vous m'indiquer le chemin ou m'aider à prendre un taxi ?",
+                ja: "行き方を教えていただくか、タクシーを呼んでいただけますか？",
+                ru: "Подскажите, как туда добраться, или помогите вызвать такси.",
+                es: "¿Puede decirme cómo llegar o ayudarme a pedir un taxi?",
+                ko: "가는 길을 알려주시거나 택시를 불러주실 수 있나요?"
+            ))
+            return lines
+        case .exchange:
+            let c = input.currency.title(language)
+            if let amount = input.cleanAmount {
+                return [
+                    LioShowCardI18n.text(
+                        language,
+                        en: "Hello, I'd like to exchange \(amount) \(input.currency.english(amount: amount)) for Chinese yuan.",
+                        zh: "您好，我想把 \(amount) \(c)换成人民币。",
+                        fr: "Bonjour, je souhaite changer \(amount) \(c) en yuans chinois.",
+                        ja: "こんにちは。\(amount) \(c)を人民元に両替したいです。",
+                        ru: "Здравствуйте, хочу обменять \(amount) \(c) на китайские юани.",
+                        es: "Hola, quisiera cambiar \(amount) \(c) por yuanes chinos.",
+                        ko: "안녕하세요, \(amount) \(c)를 위안화로 환전하고 싶습니다."
+                    ),
+                    LioShowCardI18n.text(
+                        language,
+                        en: "Here is my passport.",
+                        zh: "这是我的护照。",
+                        fr: "Voici mon passeport.",
+                        ja: "パスポートはこちらです。",
+                        ru: "Вот мой паспорт.",
+                        es: "Aquí tiene mi pasaporte.",
+                        ko: "여권 여기 있습니다."
+                    ),
+                ]
+            }
+            return [
+                LioShowCardI18n.text(
+                    language,
+                    en: "Hello, I'd like to exchange \(c) for Chinese yuan.",
+                    zh: "您好，我想把\(c)换成人民币。",
+                    fr: "Bonjour, je souhaite changer des \(c) en yuans chinois.",
+                    ja: "こんにちは。\(c)を人民元に両替したいです。",
+                    ru: "Здравствуйте, хочу обменять \(c) на китайские юани.",
+                    es: "Hola, quisiera cambiar \(c) por yuanes chinos.",
+                    ko: "안녕하세요, \(c)를 위안화로 환전하고 싶습니다."
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "Here is my passport.",
+                    zh: "这是我的护照。",
+                    fr: "Voici mon passeport.",
+                    ja: "パスポートはこちらです。",
+                    ru: "Вот мой паспорт.",
+                    es: "Aquí tiene mi pasaporte.",
+                    ko: "여권 여기 있습니다."
+                ),
+            ]
+        case .atmCard:
+            var lines = [LioShowCardI18n.text(
+                language,
+                en: "Hello, the ATM kept my bank card. Could you help me, please?",
+                zh: "您好，ATM 把我的银行卡吞了，请帮我处理。",
+                fr: "Bonjour, le distributeur a retenu ma carte bancaire. Pouvez-vous m'aider ?",
+                ja: "こんにちは。ATMにカードが吸い込まれました。助けていただけますか？",
+                ru: "Здравствуйте, банкомат забрал мою карту. Помогите, пожалуйста.",
+                es: "Hola, el cajero automático retuvo mi tarjeta. ¿Puede ayudarme?",
+                ko: "안녕하세요, ATM에서 카드가 반환되지 않습니다. 도와주실 수 있나요?"
+            )]
+            if let location = input.cleanATMLocation {
+                lines.append(LioShowCardI18n.text(
+                    language,
+                    en: "ATM location: \(location)",
+                    zh: "ATM 位置：\(location)",
+                    fr: "Emplacement du distributeur : \(location)",
+                    ja: "ATMの場所：\(location)",
+                    ru: "Расположение банкомата: \(location)",
+                    es: "Ubicación del cajero: \(location)",
+                    ko: "ATM 위치: \(location)"
+                ))
+            }
+            lines.append(LioShowCardI18n.text(
+                language,
+                en: "Here is my passport.",
+                zh: "这是我的护照。",
+                fr: "Voici mon passeport.",
+                ja: "パスポートはこちらです。",
+                ru: "Вот мой паспорт.",
+                es: "Aquí tiene mi pasaporte.",
+                ko: "여권 여기 있습니다."
+            ))
+            return lines
+        case .foreignCardATM:
+            return [
+                LioShowCardI18n.text(
+                    language,
+                    en: "Hello, can I withdraw Chinese yuan with a foreign bank card at this ATM?",
+                    zh: "您好，请问这里的 ATM 可以用外国银行卡取人民币吗？",
+                    fr: "Bonjour, puis-je retirer des yuans chinois avec une carte étrangère à ce distributeur ?",
+                    ja: "こんにちは。このATMで海外カードから人民元を引き出せますか？",
+                    ru: "Здравствуйте, можно снять юани в этом банкомате с иностранной карты?",
+                    es: "Hola, ¿puedo retirar yuanes con una tarjeta extranjera en este cajero?",
+                    ko: "안녕하세요, 이 ATM에서 해외 카드로 위안화를 인출할 수 있나요?"
+                ),
+                LioShowCardI18n.text(
+                    language,
+                    en: "My card is from a foreign bank (for example Visa or Mastercard).",
+                    zh: "我的卡是外国银行卡（比如 Visa、Mastercard）。",
+                    fr: "Ma carte est émise par une banque étrangère (ex. Visa ou Mastercard).",
+                    ja: "海外発行のカードです（例：Visa、Mastercard）。",
+                    ru: "Моя карта выпущена иностранным банком (например, Visa или Mastercard).",
+                    es: "Mi tarjeta es de un banco extranjero (por ejemplo, Visa o Mastercard).",
+                    ko: "해외 은행 카드입니다(예: Visa, Mastercard)."
+                ),
+            ]
+        }
+    }
+
+    private func localizedConditions(_ input: LioShowCardInput, language: LioLanguage) -> [String] {
+        var lines: [String] = []
+        for condition in LioPharmacyCondition.allCases where input.conditions.contains(condition) {
+            switch condition {
+            case .pregnant:
+                lines.append(condition.title(language))
+            case .breastfeeding:
+                lines.append(condition.title(language))
+            case .forChild:
+                if let age = input.cleanChildAge {
+                    lines.append(LioShowCardI18n.text(
+                        language,
+                        en: "This is for a child aged \(age).",
+                        zh: "这是给孩子用的，孩子 \(age) 岁。",
+                        fr: "C'est pour un enfant de \(age) ans.",
+                        ja: "子ども用です（\(age)歳）。",
+                        ru: "Это для ребёнка, возраст: \(age).",
+                        es: "Es para un niño de \(age) años.",
+                        ko: "어린이용입니다(\(age)세)."
+                    ))
+                } else {
+                    lines.append(LioShowCardI18n.text(
+                        language,
+                        en: "This is for a child.",
+                        zh: "这是给孩子用的。",
+                        fr: "C'est pour un enfant.",
+                        ja: "子ども用です。",
+                        ru: "Это для ребёнка.",
+                        es: "Es para un niño.",
+                        ko: "어린이용입니다."
+                    ))
+                }
+            }
+        }
+        return lines
     }
 
     // swiftlint:disable:next cyclomatic_complexity function_body_length
@@ -582,6 +1477,34 @@ enum LioSymptom: String, CaseIterable, Identifiable, Sendable {
         case .smallCut: "A small cut or graze"
         }
     }
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .fever:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Fièvre", ja: "発熱", ru: "Температура", es: "Fiebre", ko: "발열")
+        case .headache:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Mal de tête", ja: "頭痛", ru: "Головная боль", es: "Dolor de cabeza", ko: "두통")
+        case .cough:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Toux", ja: "咳", ru: "Кашель", es: "Tos", ko: "기침")
+        case .soreThroat:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Mal de gorge", ja: "のどの痛み", ru: "Боль в горле", es: "Dolor de garganta", ko: "인후통")
+        case .runnyNose:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Nez qui coule ou bouché", ja: "鼻水・鼻づまり", ru: "Насморк или заложенность", es: "Congestión o secreción nasal", ko: "콧물·코막힘")
+        case .diarrhoea:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Diarrhée", ja: "下痢", ru: "Диарея", es: "Diarrea", ko: "설사")
+        case .stomachAche:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Maux d'estomac", ja: "腹痛・胃痛", ru: "Боль в животе", es: "Dolor de estómago", ko: "복통·위통")
+        case .nausea:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Nausées ou mal des transports", ja: "吐き気・乗り物酔い", ru: "Тошнота или укачивание", es: "Náuseas o mareo", ko: "메스꺼움·멀미")
+        case .rash:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Démangeaisons ou éruption", ja: "かゆみ・発疹", ru: "Зуд или сыпь", es: "Picor o sarpullido", ko: "가려움·발진")
+        case .insectBites:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Piqûres d'insectes", ja: "虫刺され", ru: "Укусы насекомых", es: "Picaduras de insectos", ko: "벌레 물림")
+        case .sunburn:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Coup de soleil", ja: "日焼け", ru: "Солнечный ожог", es: "Quemadura solar", ko: "햇빛 화상")
+        case .smallCut:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Petite coupure ou éraflure", ja: "小さな切り傷・すり傷", ru: "Небольшой порез или ссадина", es: "Corte o raspadura leve", ko: "작은 상처·찰과상")
+        }
+    }
 }
 
 enum LioSymptomDays: String, CaseIterable, Identifiable, Sendable {
@@ -601,6 +1524,16 @@ enum LioSymptomDays: String, CaseIterable, Identifiable, Sendable {
         case .moreThanThree: "For more than 3 days"
         }
     }
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .today:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Commencé aujourd'hui", ja: "今日から", ru: "Началось сегодня", es: "Empezó hoy", ko: "오늘 시작됨")
+        case .twoToThree:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Depuis 2 à 3 jours", ja: "2〜3日間", ru: "2–3 дня", es: "Desde hace 2–3 días", ko: "2~3일째")
+        case .moreThanThree:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Depuis plus de 3 jours", ja: "3日以上", ru: "Более 3 дней", es: "Más de 3 días", ko: "3일 이상")
+        }
+    }
 }
 
 enum LioPharmacyCondition: String, CaseIterable, Codable, Identifiable, Sendable {
@@ -608,9 +1541,12 @@ enum LioPharmacyCondition: String, CaseIterable, Codable, Identifiable, Sendable
     var id: Self { self }
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .pregnant: language.text("I'm pregnant", "我怀孕了")
-        case .breastfeeding: language.text("I'm breastfeeding", "我在哺乳期")
-        case .forChild: language.text("It's for a child", "给孩子用")
+        case .pregnant:
+            LioShowCardI18n.text(language, en: "I'm pregnant", zh: "我怀孕了", fr: "Je suis enceinte", ja: "妊娠中です", ru: "Я беременна", es: "Estoy embarazada", ko: "임신 중입니다")
+        case .breastfeeding:
+            LioShowCardI18n.text(language, en: "I'm breastfeeding", zh: "我在哺乳期", fr: "J'allaite", ja: "授乳中です", ru: "Я кормлю грудью", es: "Estoy dando el pecho", ko: "수유 중입니다")
+        case .forChild:
+            LioShowCardI18n.text(language, en: "It's for a child", zh: "给孩子用", fr: "C'est pour un enfant", ja: "子ども用です", ru: "Для ребёнка", es: "Es para un niño", ko: "어린이용")
         }
     }
 }
@@ -638,6 +1574,22 @@ enum LioDrugAllergen: String, CaseIterable, Codable, Identifiable, Sendable {
         case .codeine: "Codeine"
         }
     }
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .penicillin:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Pénicilline", ja: "ペニシリン", ru: "Пенициллин", es: "Penicilina", ko: "페니실린")
+        case .cephalosporins:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Céphalosporines", ja: "セフェム系（セファロスポリン）", ru: "Цефалоспорины", es: "Cefalosporinas", ko: "세팔로스포린계")
+        case .sulfa:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Sulfamides", ja: "サルファ剤", ru: "Сульфаниламиды", es: "Sulfamidas", ko: "설파제")
+        case .aspirin:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Aspirine", ja: "アスピリン", ru: "Аспирин", es: "Aspirina", ko: "아스피린")
+        case .ibuprofen:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Ibuprofène", ja: "イブプロフェン", ru: "Ибупрофен", es: "Ibuprofeno", ko: "이부프로펜")
+        case .codeine:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Codéine", ja: "コデイン", ru: "Кодеин", es: "Codeína", ko: "코데인")
+        }
+    }
 }
 
 enum LioSpiceLevel: String, CaseIterable, Codable, Identifiable, Sendable {
@@ -645,8 +1597,10 @@ enum LioSpiceLevel: String, CaseIterable, Codable, Identifiable, Sendable {
     var id: Self { self }
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .none: language.text("Not spicy at all", "完全不辣")
-        case .mild: language.text("A little spicy", "微辣")
+        case .none:
+            LioShowCardI18n.text(language, en: "Not spicy at all", zh: "完全不辣", fr: "Pas épicé du tout", ja: "辛さなし", ru: "Совсем не острое", es: "Nada picante", ko: "전혀 안 맵게")
+        case .mild:
+            LioShowCardI18n.text(language, en: "A little spicy", zh: "微辣", fr: "Légèrement épicé", ja: "少し辛い", ru: "Слегка острое", es: "Poco picante", ko: "약간 맵게")
         }
     }
 }
@@ -679,6 +1633,29 @@ enum LioFoodAllergen: String, CaseIterable, Codable, Identifiable, Sendable {
         case .wheat: "Wheat (flour, noodles, soy sauce)"
         case .soy: "Soy"
         case .sesame: "Sesame"
+        }
+    }
+    /// All 9 allergen names across all 7 traveler languages (keeps `chinese` and `english` verbatim).
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .peanut:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Arachides", ja: "ピーナッツ（落花生）", ru: "Арахис", es: "Cacahuetes", ko: "땅콩")
+        case .treeNuts:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Fruits à coque (noix, amandes, cajou…)", ja: "ナッツ類（くるみ・アーモンド・カシューなど）", ru: "Орехи (грецкие, миндаль, кешью…)", es: "Frutos secos (nueces, almendras, anacardos…)", ko: "견과류(호두, 아몬드, 캐슈넛 등)")
+        case .shellfish:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Crustacés et mollusques", ja: "甲殻類・貝類", ru: "Моллюски и ракообразные", es: "Mariscos", ko: "갑각류·조개류")
+        case .fish:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Poisson", ja: "魚", ru: "Рыба", es: "Pescado", ko: "생선")
+        case .egg:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Œufs", ja: "卵", ru: "Яйца", es: "Huevos", ko: "달걀")
+        case .milk:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Lait et produits laitiers", ja: "牛乳・乳製品", ru: "Молоко и молочные продукты", es: "Leche y lácteos", ko: "우유 및 유제품")
+        case .wheat:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Blé (farine, nouilles, sauce soja)", ja: "小麦（小麦粉・麺・醤油）", ru: "Пшеница (мука, лапша, соевый соус)", es: "Trigo (harina, fideos, salsa de soja)", ko: "밀(밀가루, 면, 간장)")
+        case .soy:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Soja", ja: "大豆・大豆製品", ru: "Соя", es: "Soja", ko: "대두 및 콩 제품")
+        case .sesame:
+            LioShowCardI18n.text(language, en: english, zh: chinese, fr: "Sésame", ja: "ごま", ru: "Кунжут", es: "Sésamo", ko: "참깨")
         }
     }
 }
@@ -715,10 +1692,20 @@ enum LioNearestPlace: String, CaseIterable, Identifiable, Sendable {
         }
     }
     func title(_ language: LioLanguage) -> String {
-        guard language == .english else { return chinese }
+        let en = self == .atm ? "ATM" : english.prefix(1).uppercased() + english.dropFirst()
         switch self {
-        case .atm: return "ATM"
-        default: return english.prefix(1).uppercased() + english.dropFirst()
+        case .metro:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Station de métro", ja: "地下鉄の駅", ru: "Станция метро", es: "Estación de metro", ko: "지하철역")
+        case .toilet:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Toilettes", ja: "トイレ", ru: "Туалет", es: "Aseo", ko: "화장실")
+        case .atm:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Distributeur (ATM)", ja: "ATM", ru: "Банкомат (ATM)", es: "Cajero (ATM)", ko: "ATM")
+        case .pharmacy:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Pharmacie", ja: "薬局", ru: "Аптека", es: "Farmacia", ko: "약국")
+        case .hospital:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Hôpital", ja: "病院", ru: "Больница", es: "Hospital", ko: "병원")
+        case .convenienceStore:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Supérette", ja: "コンビニ", ru: "Круглосуточный магазин", es: "Tienda de conveniencia", ko: "편의점")
         }
     }
 }
@@ -753,7 +1740,27 @@ enum LioExchangeCurrency: String, CaseIterable, Codable, Identifiable, Sendable 
         }
     }
     func title(_ language: LioLanguage) -> String {
-        language == .english ? english.prefix(1).uppercased() + english.dropFirst() : chinese
+        let en = english.prefix(1).uppercased() + english.dropFirst()
+        switch self {
+        case .usd:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Dollars US", ja: "米ドル", ru: "Доллары США", es: "Dólares estadounidenses", ko: "미국 달러")
+        case .eur:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Euros", ja: "ユーロ", ru: "Евро", es: "Euros", ko: "유로")
+        case .gbp:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Livres sterling", ja: "英ポンド", ru: "Фунты стерлингов", es: "Libras esterlinas", ko: "영국 파운드")
+        case .jpy:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Yens japonais", ja: "日本円", ru: "Японские иены", es: "Yenes japoneses", ko: "일본 엔")
+        case .krw:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Wons coréens", ja: "韓国ウォン", ru: "Корейские воны", es: "Wones coreanos", ko: "대한민국 원")
+        case .hkd:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Dollars de Hong Kong", ja: "香港ドル", ru: "Гонконгские доллары", es: "Dólares de Hong Kong", ko: "홍콩 달러")
+        case .aud:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Dollars australiens", ja: "豪ドル", ru: "Австралийские доллары", es: "Dólares australianos", ko: "호주 달러")
+        case .cad:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Dollars canadiens", ja: "カナダドル", ru: "Канадские доллары", es: "Dólares canadienses", ko: "캐나다 달러")
+        case .sgd:
+            return LioShowCardI18n.text(language, en: en, zh: chinese, fr: "Dollars de Singapour", ja: "シンガポールドル", ru: "Сингапурские доллары", es: "Dólares de Singapur", ko: "싱가포르 달러")
+        }
     }
     /// "1 US dollar", "2 US dollars"; yen and won stay the same.
     func english(amount: String) -> String {

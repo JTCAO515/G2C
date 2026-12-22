@@ -22,45 +22,133 @@ enum LioAllergyOfferFeature {
 
 /// What the offer card, the choosing page and the staff card say.
 enum LioAllergyOfferCopy {
+    /// I18N-03: only English and Simplified Chinese safety copy have completed native review.
+    static func isNativeReviewed(_ language: LioLanguage) -> Bool {
+        language == .english || language == .chinese
+    }
+
     /// JT-approved titles for the offer card, 2026-12-18.
     static func title(_ language: LioLanguage) -> String {
-        language.text("Make an allergy card to show restaurant staff?", "要做一张给店员看的过敏卡吗？")
+        LioShowCardI18n.text(
+            language,
+            en: "Make an allergy card to show restaurant staff?",
+            zh: "要做一张给店员看的过敏卡吗？",
+            fr: "Créer une carte d'allergies à montrer au restaurant ?",
+            ja: "レストランの店員に見せるアレルギーカードを作りますか？",
+            ru: "Создать карточку аллергии для показа персоналу ресторана?",
+            es: "¿Crear una tarjeta de alergias para mostrar al personal del restaurante?",
+            ko: "식당 직원에게 보여줄 알레르기 카드를 만들까요?"
+        )
     }
 
     static func button(_ language: LioLanguage) -> String {
-        language.text("Make the allergy card", "做一张给店员看的过敏卡")
+        LioShowCardI18n.text(
+            language,
+            en: "Make the allergy card",
+            zh: "做一张给店员看的过敏卡",
+            fr: "Créer la carte d'allergies",
+            ja: "アレルギーカードを作る",
+            ru: "Создать карточку аллергии",
+            es: "Crear la tarjeta de alergias",
+            ko: "알레르기 카드 만들기"
+        )
     }
 
-    static func pageTitle(_ language: LioLanguage) -> String { language.text("Allergy card", "过敏卡") }
-    static func listTitle(_ language: LioLanguage) -> String { language.text("Allergic to", "过敏的食物") }
-    static func confirm(_ language: LioLanguage) -> String { language.text("Confirm", "确认") }
-    static func close(_ language: LioLanguage) -> String { language.text("Close", "关闭") }
-    static func showFull(_ language: LioLanguage) -> String { language.text("Show full screen", "全屏出示") }
-    static func selected(_ language: LioLanguage) -> String { language.text("Selected", "已选") }
-    static func notSelected(_ language: LioLanguage) -> String { language.text("Not selected", "未选") }
+    static func pageTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Allergy card", zh: "过敏卡", fr: "Carte d'allergies", ja: "アレルギーカード", ru: "Карточка аллергии", es: "Tarjeta de alergias", ko: "알레르기 카드")
+    }
+    static func listTitle(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Allergic to", zh: "过敏的食物", fr: "Allergique à", ja: "アレルギー食材", ru: "Аллергия на", es: "Alergia a", ko: "알레르기 항목")
+    }
+    static func confirm(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Confirm", zh: "确认", fr: "Confirmer", ja: "確認", ru: "Подтвердить", es: "Confirmar", ko: "확인")
+    }
+    static func close(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기")
+    }
+    static func showFull(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기")
+    }
+    static func selected(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Selected", zh: "已选", fr: "Sélectionné", ja: "選択済み", ru: "Выбрано", es: "Seleccionado", ko: "선택됨")
+    }
+    static func notSelected(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(language, en: "Not selected", zh: "未选", fr: "Non sélectionné", ja: "未選択", ru: "Не выбрано", es: "No seleccionado", ko: "선택 안 됨")
+    }
+
+    /// I18N-03 draft disclaimer record: new 5 languages carry `nativeReviewed = false`.
+    static func outsideTheListDraft(_ language: LioLanguage) -> LioLocalizedSafetyCopy {
+        let text = LioShowCardI18n.text(
+            language,
+            en: "For any allergy that is not on this list, please tell the staff directly.",
+            zh: "清单以外的过敏请直接告诉店员。",
+            fr: "Pour toute allergie ne figurant pas dans cette liste, veuillez le signaler directement au personnel.",
+            ja: "この一覧にないアレルギーについては、店員に直接お伝えください。",
+            ru: "О любой аллергии, не указанной в этом списке, сообщите персоналу напрямую.",
+            es: "Para cualquier alergia que no esté en esta lista, avise directamente al personal.",
+            ko: "이 목록에 없는 알레르기는 직원에게 직접 말씀해 주세요."
+        )
+        return LioLocalizedSafetyCopy(language: language, text: text, nativeReviewed: isNativeReviewed(language))
+    }
 
     /// Shown to the traveller under the list only, never on the card. Chinese wording approved 2026-12-18.
-    static func outsideTheList(_ language: LioLanguage) -> String {
-        language.text("For any allergy that is not on this list, please tell the staff directly.",
-                      "清单以外的过敏请直接告诉店员。")
+    /// I18N-03: defaults to reviewed English for unreviewed `fr/ja/ru/es/ko` unless `allowUnreviewed` is explicitly true.
+    static func outsideTheList(_ language: LioLanguage, allowUnreviewed: Bool = false) -> String {
+        let draft = outsideTheListDraft(language)
+        if draft.nativeReviewed || allowUnreviewed { return draft.text }
+        return outsideTheListDraft(.english).text
     }
 
     static func needsConfirm(_ language: LioLanguage) -> String {
-        language.text("The card changes only when you tap Confirm.", "点「确认」后，卡片才会更新。")
+        LioShowCardI18n.text(
+            language,
+            en: "The card changes only when you tap Confirm.",
+            zh: "点「确认」后，卡片才会更新。",
+            fr: "La carte ne change qu'après avoir appuyé sur Confirmer.",
+            ja: "「確認」をタップするとカードが更新されます。",
+            ru: "Карточка обновится только после нажатия «Подтвердить».",
+            es: "La tarjeta solo cambia cuando pulsa Confirmar.",
+            ko: "「확인」을 눌러야 카드가 업데이트됩니다."
+        )
     }
 
     static func pickOne(_ language: LioLanguage) -> String {
-        language.text("Choose at least one to make the card.", "至少选一项，才能做卡。")
+        LioShowCardI18n.text(
+            language,
+            en: "Choose at least one to make the card.",
+            zh: "至少选一项，才能做卡。",
+            fr: "Sélectionnez au moins un élément pour créer la carte.",
+            ja: "カードを作るには少なくとも1つ選択してください。",
+            ru: "Выберите хотя бы один пункт, чтобы создать карточку.",
+            es: "Elija al menos una opción para crear la tarjeta.",
+            ko: "카드를 만들려면 최소 한 가지를 선택하세요."
+        )
     }
 
     static func notKept(_ language: LioLanguage) -> String {
-        language.text("This could not be kept on this phone, but you can still show the card.",
-                      "没能记在这部手机上，但仍可以出示这张卡。")
+        LioShowCardI18n.text(
+            language,
+            en: "This could not be kept on this phone, but you can still show the card.",
+            zh: "没能记在这部手机上，但仍可以出示这张卡。",
+            fr: "Impossible d'enregistrer sur ce téléphone, mais vous pouvez toujours montrer la carte.",
+            ja: "この端末に保存できませんでしたが、カードはそのまま表示できます。",
+            ru: "Не удалось сохранить на этом телефоне, но карточку всё равно можно показать.",
+            es: "No se pudo guardar en este teléfono, pero aún puede mostrar la tarjeta.",
+            ko: "이 휴대폰에 저장하지 못했지만 카드는 계속 보여줄 수 있습니다."
+        )
     }
 
     static func readFailed(_ language: LioLanguage) -> String {
-        language.text("Your saved details are unavailable. You can show this card, but changes won’t be saved. Reopen the list to try again.",
-                      "暂时打不开已存资料。你可以出示卡片，这次的改动不会保存。请重新打开清单再试。")
+        LioShowCardI18n.text(
+            language,
+            en: "Your saved details are unavailable. You can show this card, but changes won’t be saved. Reopen the list to try again.",
+            zh: "暂时打不开已存资料。你可以出示卡片，这次的改动不会保存。请重新打开清单再试。",
+            fr: "Vos informations enregistrées sont indisponibles. Vous pouvez montrer cette carte, mais les modifications ne seront pas enregistrées. Rouvrez la liste pour réessayer.",
+            ja: "保存済みの情報を開けません。カードは表示できますが、今回の変更は保存されません。一覧を開き直してお試しください。",
+            ru: "Сохранённые данные недоступны. Карточку можно показать, но изменения не сохранятся. Откройте список заново, чтобы повторить.",
+            es: "Sus datos guardados no están disponibles. Puede mostrar esta tarjeta, pero los cambios no se guardarán. Vuelva a abrir la lista para intentarlo de nuevo.",
+            ko: "저장된 정보를 열 수 없습니다. 카드는 보여줄 수 있지만 이번 변경 사항은 저장되지 않습니다. 목록을 다시 열어 시도해 주세요."
+        )
     }
 }
 
@@ -72,14 +160,54 @@ enum LioAllergyStaffCard {
     static let englishTemplate = "Someone at our table is allergic to {}. Please leave it out, including in seasonings, sauces and stock, and please don't cook our food in a shared wok or shared oil. If you're not sure, please tell us."
     static let chineseSeparator = "、"
 
+    /// I18N-03: only English and Simplified Chinese templates are natively reviewed.
+    static func isNativeReviewed(_ language: LioLanguage) -> Bool {
+        language == .english || language == .chinese
+    }
+
+    /// Formats a list of allergen display names using Foundation `ListFormatStyle` bound to `language.bcp47`.
+    static func localizedNames(_ names: [String], language: LioLanguage) -> String {
+        guard !names.isEmpty else { return "" }
+        if names.count == 1 { return names[0] }
+        return names.formatted(
+            .list(type: .and, width: .standard)
+                .locale(Locale(identifier: language.bcp47))
+        )
+    }
+
+    /// Formats confirmed allergens in fixed declaration order using `chineseSeparator` for Chinese and
+    /// `ListFormatStyle` + `Locale(identifier: language.bcp47)` for all other languages.
+    static func localizedAllergenList(
+        _ allergens: some Collection<LioFoodAllergen>,
+        language: LioLanguage
+    ) -> String {
+        let list = ordered(allergens)
+        guard !list.isEmpty else { return "" }
+        if language == .chinese {
+            return list.map(\.chinese).joined(separator: chineseSeparator)
+        }
+        return localizedNames(list.map { $0.title(language) }, language: language)
+    }
+
+    /// I18N-03 draft traveler-side template; new 5 languages carry `nativeReviewed = false`.
+    static func travelerTemplateDraft(_ language: LioLanguage) -> LioLocalizedSafetyCopy {
+        let text = LioShowCardI18n.text(
+            language,
+            en: englishTemplate,
+            zh: chineseTemplate,
+            fr: "Une personne à notre table est allergique à {}. Merci de ne pas en utiliser, y compris dans les assaisonnements, sauces et bouillons, et de ne pas cuisiner nos plats dans un wok ou une huile partagés. En cas de doute, merci de nous le dire.",
+            ja: "私たちのテーブルに{}アレルギーの人がいます。調味料・ソース・だしを含めて使わず、同じ鍋や油での調理も避けてください。不明な場合は教えてください。",
+            ru: "У кого-то за нашим столиком аллергия на {}. Пожалуйста, исключите это, включая приправы, соусы и бульоны, и не готовьте нашу еду в общей посуде или на общем масле. Если вы не уверены, сообщите нам.",
+            es: "Alguien en nuestra mesa es alérgico a {}. Por favor, evítelo, incluidos condimentos, salsas y caldos, y no cocine nuestra comida en el mismo wok ni aceite compartido. Si no está seguro, díganoslo.",
+            ko: "저희 테이블에 {} 알레르기가 있는 사람이 있습니다. 양념, 소스, 육수를 포함해 빼 주시고, 같은 팬이나 기름으로 조리하지 말아 주세요. 확실하지 않으면 말씀해 주세요."
+        )
+        return LioLocalizedSafetyCopy(language: language, text: text, nativeReviewed: isNativeReviewed(language))
+    }
+
     /// English names, JT 2026-12-18: one name alone; two joined by " and " with no comma; three or more with commas
     /// and "and" before the last, the comma before it included (Peanuts, Tree nuts (…), and Sesame).
     static func englishNames(_ names: [String]) -> String {
-        switch names.count {
-        case 0, 1: return names.first ?? ""
-        case 2: return "\(names[0]) and \(names[1])"
-        default: return names.dropLast().joined(separator: ", ") + ", and " + names[names.count - 1]
-        }
+        localizedNames(names, language: .english)
     }
 
     /// The allergens in the list's own order, once each.
@@ -100,9 +228,45 @@ enum LioAllergyStaffCard {
         return englishTemplate.replacingOccurrences(of: "{}", with: englishNames(list.map(\.english)))
     }
 
+    /// Traveler-side confirmation sentence. Defaults to reviewed English for unreviewed `fr/ja/ru/es/ko` (I18N-03).
+    static func travelerText(
+        _ allergens: some Collection<LioFoodAllergen>,
+        language: LioLanguage,
+        allowUnreviewed: Bool = false
+    ) -> String? {
+        let list = ordered(allergens)
+        guard !list.isEmpty else { return nil }
+        if language == .chinese { return chinese(list) }
+        if language == .english { return english(list) }
+        guard allowUnreviewed else { return english(list) }
+        let draft = travelerTemplateDraft(language)
+        return draft.text.replacingOccurrences(of: "{}", with: localizedAllergenList(list, language: language))
+    }
+
     /// The card, or nil when nothing is confirmed: an empty card is never made.
     static func content(_ allergens: some Collection<LioFoodAllergen>) -> LioShowCardContent? {
         guard let zh = chinese(allergens), let en = english(allergens) else { return nil }
+        return LioShowCardContent(mainZH: zh, english: [en], presentation: .allergy)
+    }
+
+    /// Dual-track card for a specific traveler language. `mainZH` is always JT's exact Chinese template.
+    /// I18N-03: unreviewed `fr/ja/ru/es/ko` fall back to reviewed `english` unless `allowUnreviewed` is explicitly true.
+    static func content(
+        _ allergens: some Collection<LioFoodAllergen>,
+        language: LioLanguage,
+        allowUnreviewed: Bool = false
+    ) -> LioShowCardContent? {
+        guard let zh = chinese(allergens), let en = english(allergens) else { return nil }
+        if allowUnreviewed, !isNativeReviewed(language),
+           let localized = travelerText(allergens, language: language, allowUnreviewed: true) {
+            return LioShowCardContent(
+                mainZH: zh,
+                english: [en],
+                presentation: .allergy,
+                gloss: [localized],
+                glossLanguage: language
+            )
+        }
         return LioShowCardContent(mainZH: zh, english: [en], presentation: .allergy)
     }
 
@@ -267,6 +431,14 @@ struct LioAllergyConfirmContent: View {
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            if !state.selected.isEmpty {
+                Text(LioAllergyStaffCard.localizedAllergenList(state.selected, language: language))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, language.locale)
+                    .accessibilityIdentifier("lio.allergy.selected-summary")
+            }
             Text(LioAllergyOfferCopy.outsideTheList(language)).font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -318,7 +490,7 @@ struct LioAllergyConfirmContent: View {
         let on = state.isSelected(allergen)
         return Button { state.toggle(allergen) } label: {
             HStack(spacing: LioTheme.Spacing.sm) {
-                Text(language == .chinese ? allergen.chinese : allergen.english)
+                Text(allergen.title(language))
                     .foregroundStyle(LioTheme.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -333,7 +505,7 @@ struct LioAllergyConfirmContent: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(language == .chinese ? allergen.chinese : allergen.english)
+        .accessibilityLabel(allergen.title(language))
         .accessibilityValue(on ? LioAllergyOfferCopy.selected(language) : LioAllergyOfferCopy.notSelected(language))
         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("lio.allergy.option.\(allergen.rawValue)")
