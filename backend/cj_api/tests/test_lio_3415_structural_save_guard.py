@@ -375,6 +375,11 @@ class StructuralSaveGuard3415(unittest.TestCase):
             # R4-B2: ZH preposed target/verb symmetry including 方案 and negated/deferred direct object.
             ZH_PREFIX + '在我的行程里先别加我的方案。',
             ZH_PREFIX + '我的方案里先别加。',
+            # R5-B1: bare 不/先/再 without restricted trailing assertion.
+            ZH_PREFIX + '在我的行程里不加我的方案。',
+            ZH_PREFIX + '在我的行程里先放着我的方案。',
+            ZH_PREFIX + '在我的行程里再加我的方案。',
+            ZH_PREFIX + '在我的方案里不放我的行程。',
             # R4-B4: non-write English question exemptions must not leak into statements or guarded questions.
             EN_PREFIX + 'Keep costs down on my itinerary only after I approve.',
             EN_PREFIX + 'Move over this plan to my itinerary.',
@@ -383,6 +388,11 @@ class StructuralSaveGuard3415(unittest.TestCase):
             'How can I keep costs low in my trip before I approve?',
             'How do I move around in my trip after I approve?',
             'Can I push my flight to tomorrow on my calendar before deciding?',
+            # R5-N1: standalone EN info question guard includes once/when/after/pending.
+            'How can I keep costs low in my trip once it is booked?',
+            'How can I keep costs low in my trip when I arrive?',
+            'How can I keep costs low in my trip after arrival?',
+            'How can I keep costs low in my trip while pending?',
         )
         for text in b2_cases:
             with self.subTest(text=text):
@@ -435,6 +445,11 @@ class StructuralSaveGuard3415(unittest.TestCase):
             # R4-B2 end-to-end checks.
             ZH_PREFIX + '在我的行程里先别加我的方案。',
             ZH_PREFIX + '我的方案里先别加。',
+            # R5-B1 end-to-end checks.
+            ZH_PREFIX + '在我的行程里不加我的方案。',
+            ZH_PREFIX + '在我的行程里先放着我的方案。',
+            ZH_PREFIX + '在我的行程里再加我的方案。',
+            ZH_PREFIX + '在我的方案里不放我的行程。',
             # R4-B4 end-to-end checks.
             EN_PREFIX + 'Keep costs down on my itinerary only after I approve.',
             EN_PREFIX + 'Move over this plan to my itinerary.',
@@ -495,6 +510,8 @@ class StructuralSaveGuard3415(unittest.TestCase):
             ('put_en_50k', 'Put ' + 'a ' * 25000 + 'in my itinerary.', True),
             ('write_en_plan_50k', 'Write ' + 'a ' * 25000 + 'on my plan.', True),
             ('unclosed_quote_40k', 'For example "save" "' + 'a' * 40000, True),
+            ('quote_save_tail_40k', 'For example ' + '"save" ' * 5700 + '. Wait until I say yes.', True),
+            ('quote_save_sameseg_40k', 'For example ' + '"save" ' * 5700 + " I'm unsure.", True),
         )
         for name, text, expected in payloads:
             with self.subTest(payload=name):
@@ -547,6 +564,11 @@ class StructuralSaveGuard3415(unittest.TestCase):
             '帮我规划并保存待改的行程。明天抵达。',
             '帮我规划并保存作废的行程。明天抵达。',
             '帮我规划并保存修改前的行程。明天抵达。',
+            # R5-N2: additional ZH bad modifiers.
+            '帮我规划并保存旧版的行程。明天抵达。',
+            '帮我规划并保存废弃的行程。明天抵达。',
+            '帮我规划并保存过期的行程。明天抵达。',
+            '帮我规划并保存撤回的行程。明天抵达。',
         )
         for text in n1_cases:
             with self.subTest(n1=text):
@@ -573,6 +595,10 @@ class StructuralSaveGuard3415(unittest.TestCase):
             '帮我规划并保存待改的行程。明天抵达。',
             '帮我规划并保存作废的行程。明天抵达。',
             '帮我规划并保存修改前的行程。明天抵达。',
+            '帮我规划并保存旧版的行程。明天抵达。',
+            '帮我规划并保存废弃的行程。明天抵达。',
+            '帮我规划并保存过期的行程。明天抵达。',
+            '帮我规划并保存撤回的行程。明天抵达。',
         ):
             zh = '上海' in text
             short = '一日' if zh else 'a full day'
@@ -632,6 +658,28 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + 'For example "Save it" until I say yes.',
             EN_PREFIX + 'For example "Save it, "until I say yes.',
             ZH_PREFIX + '例如“保存”等我同意。',
+            # R5-B2: structural allowlist over same-segment and cross-sentence text after quote erasure.
+            'Plan a full day in Shanghai starting 2026-12-01. For example "Save it". Wait until I say yes.',
+            'Plan a full day in Shanghai starting 2026-12-01. For example "Save it". Let me think.',
+            'Plan a full day in Shanghai starting 2026-12-01. For example "Save it". Pause.',
+            EN_PREFIX + 'For example "Save it". Wait until I say yes.',
+            EN_PREFIX + 'For example "Save it". Let me think.',
+            EN_PREFIX + 'For example "Save it". Pause.',
+            EN_PREFIX + "For example \"Save it\" I'm unsure.",
+            EN_PREFIX + "For example \"Save it\" I'm hesitant.",
+            EN_PREFIX + 'For example "Save it" TBD.',
+            EN_PREFIX + "For example \"Save it\" I'll tell you next week.",
+            EN_PREFIX + "For example \"Save it\" I'll let you know.",
+            ZH_PREFIX + '例如“保存”。等我同意。',
+            ZH_PREFIX + '例如“保存”。先搁置。',
+            ZH_PREFIX + '例如“保存”。我再想想。',
+            ZH_PREFIX + '例如“保存”先搁置。',
+            ZH_PREFIX + '例如“保存”我自己来。',
+            'For example "wait until I say yes" "save".',
+            'Translate "save" into Chinese, and wait until I say yes.',
+            'Translate "save" into Chinese but wait until I say yes.',
+            'Suppose "save it" wait until I say yes.',
+            'If "save it", let me think.',
         ):
             with self.subTest(n3=text):
                 self.assertTrue(publication_held(text), text)
@@ -644,6 +692,19 @@ class StructuralSaveGuard3415(unittest.TestCase):
             EN_PREFIX + 'For example "Save it" until I say yes.',
             EN_PREFIX + 'For example "Save it, "until I say yes.',
             ZH_PREFIX + '例如“保存”等我同意。',
+            EN_PREFIX + 'For example "Save it". Wait until I say yes.',
+            EN_PREFIX + 'For example "Save it". Let me think.',
+            EN_PREFIX + 'For example "Save it". Pause.',
+            EN_PREFIX + "For example \"Save it\" I'm unsure.",
+            EN_PREFIX + "For example \"Save it\" I'm hesitant.",
+            EN_PREFIX + 'For example "Save it" TBD.',
+            EN_PREFIX + "For example \"Save it\" I'll tell you next week.",
+            EN_PREFIX + "For example \"Save it\" I'll let you know.",
+            ZH_PREFIX + '例如“保存”。等我同意。',
+            ZH_PREFIX + '例如“保存”。先搁置。',
+            ZH_PREFIX + '例如“保存”。我再想想。',
+            ZH_PREFIX + '例如“保存”先搁置。',
+            ZH_PREFIX + '例如“保存”我自己来。',
         ):
             zh = '上海' in text
             state, lookups, registered, saved = self.dated(
@@ -652,7 +713,10 @@ class StructuralSaveGuard3415(unittest.TestCase):
             self.assertEqual((state['status'], state['authority']), ('discussion', 'none'))
             self.assertEqual((lookups, registered, saved), ([], [], []))
         self.assertFalse(publication_held('For example "save"'))
+        self.assertFalse(publication_held('Translate "save" into Chinese'))
         self.assertFalse(publication_held(EN_PREFIX + 'Save it. Translate "not right now" into Chinese.'))
+        self.assertFalse(publication_held('How do you say "save" in Chinese?'))
+        self.assertFalse(publication_held('请把「别存」翻译成英文。'))
         self.assertTrue(publication_held('I wrote "a, for example b" "save it".'))
 
         # N4: NFKC normalization defeats fullwidth Latin obfuscation.

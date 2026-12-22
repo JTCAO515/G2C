@@ -188,8 +188,8 @@ _ZH_PREPOSED_BODY=(
     r'(?<!参)加|添|(?<!开)(?<!播)放|记|写|存|移|(?<!出)发|贴|塞)'
     r'(?:上去|进去|进来|出来|下来|过去|过来|上|下|入|进|到|至|在|着|掉|好|完|了|吧|一下|过)?')
 _ZH_PREPOSED_VERB=re.compile(
-    rf'(?:(?:先别|先不(?:要|用|必)?|别|不要|暂不(?:要)?|不用|暂缓){_ZH_PREPOSED_BODY}'
-    rf'|(?:不|先|再|就|给我|帮我)?{_ZH_PREPOSED_BODY}'
+    rf'(?:(?:先别|先不(?:要|用|必)?|别|不要|暂不(?:要)?|不用|暂缓|不|先|再){_ZH_PREPOSED_BODY}'
+    rf'|(?:就|给我|帮我)?{_ZH_PREPOSED_BODY}'
     r'(?=$|[，,。！？.!?\s这那它吗呢吧啊了]|一下))')
 _ZH_WRITE_SENT_BREAK=re.compile(r'[。！？.!?\n;；]')
 _DENIAL=re.compile(r"\b(?:no|not|never|without)\b|n't\b|不要|不用|不必|无需|不想|不可|不能|别|勿|禁止|不|没|未",re.I)
@@ -231,7 +231,7 @@ _STANDALONE_EN_NONWRITE_QUESTION=re.compile(
     r'(?:on|in)\s+(?:(?:my|our|the)\s+)?calendar[?？]\s*',re.I)
 _STANDALONE_EN_INFO_GUARD=re.compile(
     r'\b(?:until|unless|wait(?:ing)?|hold|later|tomorrow|yet|only|defer(?:red|ring)?|skip|avoid|refrain|'
-    r'before|approv(?:e|ed|al)|after\s+(?:i|we))\b',re.I)
+    r'before|approv(?:e|ed|al)|once|when|after|pending)\b',re.I)
 _READONLY_SAVED_QUERY=re.compile(
     r'\s*(?:(?:can|could|may)\s+(?:i|we)\s+(?:see|view|check|look\s+at|open|show|find|read)\s+(?:my|our|the)\s+'
     r'saved\s+(?:trips?|itinerar(?:y|ies)|plans?|maps?|places?)'
@@ -520,9 +520,9 @@ def _collapse_cjk_spaces(text):
 _ZH_BAD_TRIP_MOD=re.compile(
     r'暂时|临时|暂定|暂缓|备选|备用|替代|草稿|草案|草拟|试用|试行|测试|示例|样例|练习|模拟|虚构|假想|预演|演练|演示|'
     r'非正式|不正式|不确定|不完整|不成熟|拟定|暂估|预估|预计|'
-    r'待确认|待审|待定|待批|待核实|待商议|待改|作废|修改前|未确认|未批准|未经|未同意|未授权|未审核|未决定|未定|未核实|未定稿|未最终|'
+    r'待确认|待审|待定|待批|待核实|待商议|待改|作废|废弃|过期|撤回|修改前|未确认|未批准|未经|未同意|未授权|未审核|未决定|未定|未核实|未定稿|未最终|'
     r'还没|没(?:有)?(?:批准|确认|同意|授权|审核|决定|定|核实|定稿|想好|过目|敲定)|尚未|暂未|'
-    r'初步|假设|假如|旧(?:的|行程|计划|方案|攻略)|上次|以前|之前|昨天|后天|下周|下个月|'
+    r'初步|假设|假如|旧(?:版|的|行程|计划|方案|攻略)|上次|以前|之前|昨天|后天|下周|下个月|'
     r'再说|条件|可能|未必|先不|别(?!忘)|不要(?!安排(?!的|(?=$|[，,。！？.!?\s])))|不用')
 _EN_BAD_TRIP_DEST=re.compile(
     r'\b(?:to|in)\s+(?:unapproved|provisional|conditional|temporary|temp|draft|backup|test|testing|'
@@ -881,11 +881,41 @@ def _meta_suffix_at(text,start,seg_end):
     return _META_REQUEST.match(tail) is not None or _META_SUFFIX.match(tail) is not None
 
 
+_EN_META_VERB=r'(?:translate|rephrase|paraphrase|repeat|quote)'
+_EN_META_LEAD=r'(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?(?:help(?:\s+(?:me|us))?(?:\s+to)?\s+)?'
+_EN_META_OBJ=r'(?:\s+(?:this|that|it|the\s+(?:phrase|sentence|word|quote)))?'
+_EN_META_TARGET=r'(?:\s+(?:into|to|in)\s+(?:chinese|english|japanese|korean|french|spanish|german))?'
+_EN_META_FOR=r'(?:\s+for\s+(?:me|us))?'
+_ZH_META_VERB=r'(?:翻译|复述|改写|引用)'
+_ZH_META_OBJ=r'(?:(?:下面)?(?:这(?:句|段)(?:话|内容)?|该句))?'
+_ZH_META_TARGET=r'(?:成(?:中文|英文|英语|汉语|日语|韩语|法语|西班牙语|德语))?'
+_PURE_META_FRAME=re.compile(
+    r'for\s+example'
+    rf'|{_EN_META_LEAD}{_EN_META_VERB}{_EN_META_OBJ}{_EN_META_TARGET}{_EN_META_FOR}'
+    rf'|how\s+(?:do|would)\s+(?:you|i)\s+say{_EN_META_TARGET}'
+    r'|例如|示例|举例'
+    rf'|(?:(?:请|麻烦)(?:帮我|给我)?|帮我|给我)?(?:把|将)?{_ZH_META_OBJ}{_ZH_META_VERB}{_ZH_META_OBJ}{_ZH_META_TARGET}(?:一下)?'
+    rf'|{_ZH_META_OBJ}(?:怎么|如何|怎样){_ZH_META_VERB}',re.I)
+_PURE_META_QUESTION=re.compile(
+    r'(?:can|could|would)\s+you\b|how\s+(?:do|would)\s+(?:you|i)\s+say\b|(?:怎么|如何|怎样)(?:翻译|复述|改写|引用)',re.I)
+
+
+def _blank_spans(text,spans):
+    parts=[]
+    pos=0
+    for start,end in spans:
+        parts.append(text[pos:start])
+        parts.append(' '*(end-start))
+        pos=end
+    parts.append(text[pos:])
+    return ''.join(parts)
+
+
 def _nonplanning_erase_spans(text):
-    """Single-pass O(n) quote classification; returns None to fail closed on sensitive unclosed quotes."""
+    """Single-pass O(n) quote classification; returns None to fail closed unless each erased segment is a pure meta frame."""
     spans=_quoted_data_spans(text)
     if not spans:
-        return ()
+        return (),()
     sensitive=[]
     for start,end in spans:
         span=text[start:end]
@@ -900,10 +930,10 @@ def _nonplanning_erase_spans(text):
         if has_sensitive:
             sensitive.append((start,end))
     if not sensitive:
-        return ()
+        return (),()
     stripped=text.strip().rstrip('。.!！').strip()
     if any(text[start:end]==stripped for start,end in spans):
-        return sensitive
+        return sensitive,()
     breaks=[]
     si=0
     n_spans=len(spans)
@@ -915,6 +945,7 @@ def _nonplanning_erase_spans(text):
             continue
         breaks.append((p_start,part.end()))
     erase=[]
+    meta_segs=[]
     bi=0
     n_breaks=len(breaks)
     sp_i=0
@@ -957,36 +988,37 @@ def _nonplanning_erase_spans(text):
                 rem_parts.append(' '*(e_right-e_left))
                 rem_pos=e_right
             rem_parts.append(text[rem_pos:seg_end])
-            remaining=''.join(rem_parts)
-            if (_DENIAL.search(remaining) is not None
-                    or _APPROVAL.search(remaining) is not None
-                    or _ASK_USER.search(remaining) is not None
-                    or _UNCLOSED_QUOTE_CUE.search(remaining) is not None
-                    or _MASK_DEFER_CUE.search(remaining) is not None):
+            norm_rem=_collapse_cjk_spaces(''.join(rem_parts)).strip(' ,，:：')
+            if _PURE_META_FRAME.fullmatch(norm_rem) is None:
                 return None
+            strip_end=seg_end
+            if (strip_end<len(text) and text[strip_end] in '?？'
+                    and _PURE_META_QUESTION.search(norm_rem) is not None):
+                strip_end+=1
+            meta_segs.append((seg_start,strip_end))
         idx=group_end
-    return erase
+    return erase,meta_segs
 
 
 def _trip_write_refused(text):
     if not _has_write_trigger(text):return False
-    # Omit verified closed quoted examples, keeping identical instructions outside the quote.
-    # Any unclosed quote containing write/denial/approval/ask/defer wording fails closed
-    # before any closed quote is erased.
-    erase=_nonplanning_erase_spans(text)
-    if erase is None:return True
+    # Omit verified closed quoted examples inside pure meta frames, keeping identical instructions
+    # outside the quote. Any unclosed sensitive quote or non-allowlisted segment text fails closed.
+    result=_nonplanning_erase_spans(text)
+    if result is None:return True
+    erase,meta_segs=result
     if erase:
-        parts=[]
-        pos=0
-        for start,end in erase:
-            parts.append(text[pos:start])
-            parts.append(' '*(end-start))
-            pos=end
-        parts.append(text[pos:])
-        text=''.join(parts)
+        text=_blank_spans(text,erase)
     text=NONPERSISTENT_SAVE.sub(lambda m:' '*len(m[0]),text)
     masked=_mask_non_command_write(text)
-    if not _has_write_trigger(masked):return False
+    if not _has_write_trigger(masked):
+        if not erase:
+            return False
+        stripped_meta=_blank_spans(masked,meta_segs) if meta_segs else masked
+        unwrapped=_unwrap_asides(stripped_meta)
+        if unwrapped is None:return True
+        if '?' in unwrapped or '？' in unwrapped:return True
+        return not _clauses_allowed(unwrapped,require_save=False)
     # Structural default-HOLD: any question mark or unapproved aside/clause refuses the write.
     unwrapped=_unwrap_asides(masked)
     if unwrapped is None:return True
