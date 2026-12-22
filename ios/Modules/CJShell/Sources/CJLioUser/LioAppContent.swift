@@ -3,7 +3,7 @@ import Foundation
 import ImageIO
 import Observation
 
-/// One per installation, supplied by the local/internal host. No key or origin ships in the app.
+/// The host selects a trusted content scope. Loopback callers cannot select the signed Beta scope.
 /// The transport receives only a fixed public resource URL and its maximum byte count.
 @MainActor @Observable
 public final class LioAppContent {
@@ -15,7 +15,7 @@ public final class LioAppContent {
     }
     public typealias Fetch = @Sendable (URL, Int) async throws -> Data
 
-    struct Snapshot {
+    struct Snapshot: Sendable {
         let manifest: LioContentManifest
         let image: CGImage?
     }
@@ -39,6 +39,7 @@ public final class LioAppContent {
     }
 
     private let directory: URL
+    private let target: LioContentTarget
     private let origin: URL
     private let build: Int
     private let key: Curve25519.Signing.PublicKey
@@ -55,22 +56,19 @@ public final class LioAppContent {
                       fetch: fetch, clock: Date.init, draw: { Int.random(in: 0..<10_000) })
     }
 
-    init(directory root: URL, build: Int, publicKey: Data, origin: URL, fetch: @escaping Fetch,
-         clock: @escaping () -> Date, draw: () -> Int) throws {
-        guard build == 103, root.isFileURL, let parts = URLComponents(url: origin, resolvingAgainstBaseURL: false),
-              ["localhost", "127.0.0.1", "[::1]"].contains(parts.host),
-              parts.scheme == "https" || parts.scheme == "http",
-              parts.user == nil, parts.password == nil, parts.query == nil, parts.fragment == nil,
-              parts.path.isEmpty || parts.path == "/" else { throw Failure.target }
+    init(directory root: URL, build: Int, publicKey: Data, origin: URL, target: LioContentTarget = .local,
+         fetch: @escaping Fetch, clock: @escaping () -> Date, draw: () -> Int) throws {
+        guard build == 103, root.isFileURL, target.accepts(origin) else { throw Failure.target }
+        self.target = target
         self.key = try Curve25519.Signing.PublicKey(rawRepresentation: publicKey)
         self.clock = clock
         self.origin = origin
         self.build = build
         self.fetch = fetch
-        let scope = Data("g2c.content.1/local/internal/\(build)/\(origin.absoluteString)".utf8) + publicKey
+        let scope = Data("g2c.content.1/\(target.rawValue)/internal/\(build)/\(origin.absoluteString)".utf8) + publicKey
         directory = root.appendingPathComponent(LioContentManifest.digest(scope), isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let bucketFile = root.appendingPathComponent("bucket")
+        let bucketFile = root.appendingPathComponent(target == .local ? "bucket" : "hk-beta-bucket")
         if let bytes = try Self.bytes(bucketFile, limit: 4) {
             guard let value = Int(String(decoding: bytes, as: UTF8.self)), (0..<10_000).contains(value),
                   Data(String(value).utf8) == bytes else { throw Failure.storage }
@@ -82,7 +80,7 @@ public final class LioAppContent {
         observed = 0
     }
 
-    private static func bytes(_ url: URL, limit: Int) throws -> Data? {
+    nonisolated private static func bytes(_ url: URL, limit: Int) throws -> Data? {
         let file: FileHandle
         do { file = try FileHandle(forReadingFrom: url) }
         catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile { return nil }
@@ -186,35 +184,49 @@ public final class LioAppContent {
         return value
     }
 
-    private func readTile(_ tile: LioContentManifest.Tile) throws -> CGImage {
+    nonisolated private static func readTile(_ tile: LioContentManifest.Tile, in directory: URL) throws -> CGImage {
         let file = directory.appendingPathComponent(tile.digest + ".png")
         guard let data = try Self.bytes(file, limit: tile.bytes) else { throw Failure.image }
         return try tile.decode(data)
     }
 
-    /// No network. Revalidate the signature, cohort and entire picture before publishing to either page.
-    @discardableResult
-    public func restore(city: String) throws -> Int? {
+    /// Revalidate the whole envelope and the bound image before either surface can see the snapshot.
+    private func cachedSnapshot(city: String) throws -> (@Sendable () throws -> Snapshot?) {
         let file = try pointer(city)
         try checkTime()
-        do {
-            let record = try record(file)
+        let record = try record(file)
+        let time = observed
+        return { [directory, key, build, target, bucket] in
             guard (record?.active == nil) == (record?.adopted == nil) else { throw Failure.storage }
-            guard let stored = record, let raw = stored.active else {
-                installed[city] = nil
-                return nil
-            }
+            guard let stored = record, let raw = stored.active else { return nil }
             let value = try LioContentManifest(envelope: raw, key: key, build: build, city: city)
+            guard value.target == target else { throw Failure.target }
             guard stored.adopted == AdoptionID(value), value.revision <= stored.latest, bucket < value.rollout,
                   value.revision != stored.latest || value.payloadDigest == stored.payloadDigest
             else { throw Failure.storage }
-            guard value.issuedAt <= observed, observed < value.expiresAt else { throw Failure.expired }
-            installed[city] = Snapshot(manifest: value, image: try value.tile.map(readTile))
-            return value.revision
+            guard value.issuedAt <= time, time < value.expiresAt else { throw Failure.expired }
+            return Snapshot(manifest: value, image: try value.tile.map { try Self.readTile($0, in: directory) })
+        }
+    }
+
+    @discardableResult
+    public func restore(city: String) throws -> Int? {
+        do {
+            installed[city] = try cachedSnapshot(city: city)()
+            return revision(for: city)
         } catch {
             installed[city] = nil
             throw error
         }
+    }
+
+    /// Only the first, single-flight check of a newly created Beta client calls this.
+    func restoreForDisplay(city: String) async throws {
+        let load = try cachedSnapshot(city: city)
+        let snapshot = try await Task.detached(priority: .utility, operation: load).value
+        try Task.checkCancellation()
+        try checkTime()
+        installed[city] = snapshot
     }
 
     @discardableResult
@@ -223,7 +235,10 @@ public final class LioAppContent {
         try checkTime()
         let base = origin.appending(path: "v1/app-content")
         let raw = try await fetch(base.appending(path: city + ".json"), LioContentManifest.limit)
-        let manifest = try LioContentManifest(envelope: raw, key: key, build: build, city: city)
+        let manifest = try await Task.detached(priority: .utility) { [key, build] in
+            try LioContentManifest(envelope: raw, key: key, build: build, city: city)
+        }.value
+        guard manifest.target == target else { throw Failure.target }
         let digest = manifest.payloadDigest
         func previous() throws -> Record? {
             try Task.checkCancellation()
@@ -246,19 +261,27 @@ public final class LioAppContent {
         let image: CGImage?
         var downloaded: (bytes: Data, file: URL)?
         if let tile = manifest.tile {
-            do { image = try readTile(tile) }
-            catch {
+            do {
+                image = try await Task.detached(priority: .utility) { [directory] in
+                    try Self.readTile(tile, in: directory)
+                }.value
+            } catch {
+                try Task.checkCancellation()
                 // Missing or damaged cached bytes are never rendered. A verified download repairs the cache.
                 let png = try await fetch(base.appending(path: "assets/" + tile.digest + ".png"), tile.bytes)
-                image = try tile.decode(png)
+                image = try await Task.detached(priority: .utility) { try tile.decode(png) }.value
                 downloaded = (png, directory.appendingPathComponent(tile.digest + ".png"))
             }
         } else { image = nil }
+        if let downloaded {
+            // Only the verified, digest-addressed blob can be staged off the main actor.
+            try Task.checkCancellation()
+            try await Task.detached(priority: .utility) {
+                try downloaded.bytes.write(to: downloaded.file, options: .atomic)
+            }.value
+        }
         // Another response can win while a tile is in flight. No suspension between this check and adoption.
         let latest = try previous()
-        if let downloaded {
-            try downloaded.bytes.write(to: downloaded.file, options: .atomic)
-        }
         if latest?.latest == manifest.revision, revision(for: city) == manifest.revision {
             return .unchanged(manifest.revision)
         }

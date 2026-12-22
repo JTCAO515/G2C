@@ -8,6 +8,7 @@ struct DemoBetaRootView: View {
     let root: DevelopmentAccountRoot
     @Environment(\.scenePhase) private var phase
     @State private var draftClearFailed = false
+    @State private var contentUpdates: LioBetaContent?
     @State private var medicalCardCleanupFailure: DevelopmentAccountRoot.LocalSupportSignOutFailure?
     /// "Lio comes home" (SPEC §10, #2552): keeps the sign-in page over the new Chat while it hands over.
     @State private var handoff = LioSignInHandoff()
@@ -67,7 +68,10 @@ struct DemoBetaRootView: View {
                             deletion: AnyView(LioAccountDeletion(shell: shell, root: root)), signOut: signOut,
                             profile: trip.lioProfileSetup?.meProfileSource,
                             general: { LioMenuSettings(shell: shell, part: .general) },
-                            about: { LioMenuSettings(shell: shell, part: .about) })
+                            about: {
+                                LioMenuSettings(shell: shell, part: .about)
+                                LioBetaContentRow(language: shell.language.lio)
+                            })
                 .lioCanvasSession(root: trip.messages.lioMessageDirectory, home: trip.messages.lioTripHomeStore,
                                   plans: trip.messages.lioSavedPlans, isCurrent: {
                     guard case .signedIn = root.accounts.state else { return false }
@@ -143,6 +147,15 @@ struct DemoBetaRootView: View {
         .onChange(of: root.lioOfflineAccount() == nil) { _, gone in
             // Back online and checked, refused, or signed out: the offline view closes.
             if gone { showsOffline = false }
+        }
+        .lioBetaContent(contentUpdates)
+        .task(id: phase) {
+            guard phase == .active, Bundle.main.bundleIdentifier == DemoBetaConfiguration.bundleID,
+                  (try? DevelopmentKeychainIdentity.read()) != nil else { return }
+            if contentUpdates == nil {
+                contentUpdates = LioBetaContent.signedBeta(origin: DemoBetaConfiguration.endpoint)
+            }
+            await contentUpdates?.check()
         }
         .lioScenePrivacy()
         // SPEC §9: splash E plays only when the process opens on the sign-in page; after any other first screen a

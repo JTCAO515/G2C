@@ -3,11 +3,12 @@ import CryptoKit
 import Foundation
 import ImageIO
 
-/// Only the signed, local/internal g2c.content.1 vocabulary is understood by this build.
+/// Only the signed, environment-bound internal g2c.content.1 vocabulary is understood by this build.
 struct LioContentManifest: Sendable {
     static let limit = 65_536
     let revision, issuedAt, expiresAt, rollout: Int
     let payloadDigest: String
+    let target: LioContentTarget
     let tile: Tile?
     let hotels: [String: Intro]
     let order: [String]
@@ -111,12 +112,14 @@ struct LioContentManifest: Sendable {
             "schema", "environment", "channel", "min_build", "max_build", "city", "capabilities",
             "revision", "issued_at", "expires_at", "rollout_bps", "metro_tile", "hotels", "stay_order"
         ])
-        guard case .string("g2c.content.1") = fields["schema"], case .string("local") = fields["environment"],
+        guard case .string("g2c.content.1") = fields["schema"], case .string(let environment) = fields["environment"],
+              let target = LioContentTarget(rawValue: environment),
               case .string("internal") = fields["channel"], case .string(city) = fields["city"],
               try Self.integer(fields["min_build"]) == build,
               try Self.integer(fields["max_build"]) == build,
               case let .array(capabilities) = fields["capabilities"],
               try capabilities.map(Self.code) == ["metro_tile", "hotel_intro", "stay_order"] else { throw Failure.target }
+        self.target = target
         revision = try Self.integer(fields["revision"], in: 1...2_147_483_647)
         issuedAt = try Self.integer(fields["issued_at"])
         expiresAt = try Self.integer(fields["expires_at"])
