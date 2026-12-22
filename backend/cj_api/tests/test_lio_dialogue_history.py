@@ -107,8 +107,10 @@ class Alternation(unittest.TestCase):
 
 
 class Reader(unittest.TestCase):
-    def database(self, *, withdrawn=False, erased=False, paused=False, paused_during_read=False, memory_fails=False, runs_fail=False, calls=None):
+    def database(self, *, withdrawn=False, erased=False, paused=False, paused_during_read=False, memory_fails=False,
+                 runs_fail=False, calls=None, text_rows=None, verdicts=()):
         calls = [] if calls is None else calls
+        text_rows = [('m1', '你好，'), ('m1', '成都'), ('m2', '  ')] if text_rows is None else text_rows
 
         class Connection:
             def __enter__(self): return self
@@ -126,7 +128,9 @@ class Reader(unittest.TestCase):
                 if sql.startswith('SELECT m.message_id,CASE WHEN'):
                     if paused_during_read:
                         return SimpleNamespace(fetchall=lambda: [('m1', None)])
-                    return SimpleNamespace(fetchall=lambda: [('m1', '你好，'), ('m1', '成都'), ('m2', '  ')])
+                    return SimpleNamespace(fetchall=lambda: list(text_rows))
+                if sql.startswith('WITH verdicts'):
+                    return SimpleNamespace(fetchall=lambda: list(verdicts))
                 return SimpleNamespace(fetchall=lambda: [('m1',)])
 
         class Database:
@@ -140,7 +144,7 @@ class Reader(unittest.TestCase):
         calls = []
         replies, answered = read_answers(self.database(calls=calls), self.binding, ['m1', 'm2'])
         self.assertEqual((replies, answered), ({'m1': '你好，成都'}, set()))   # blank text counts as no answer
-        sql, params = calls[-1]
+        sql, params = [call for call in calls if call[0].startswith('SELECT m.message_id,CASE WHEN')][0]
         for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%(conversation)s', 'm.generation=%(generation)s',
                        'm.sequence<%(sequence)s', 'm.message_id=ANY(%(ids)s)', 'ORDER BY m.sequence,e.sequence'):
             self.assertIn(clause, sql)
@@ -172,6 +176,40 @@ class Reader(unittest.TestCase):
 
     def test_pause_committed_during_text_read_preserves_answered_placeholder(self):
         self.assertEqual(read_answers(self.database(paused_during_read=True), self.binding, ['m1']), (None, {'m1'}))
+
+    def test_save_proof_on_old_chain_matches_api_display_before_and_after_switch_off(self):
+        from hashlib import sha256
+        from cj_api.lio_dialogue_routes import _message
+        from cj_message import lio_memory_save_proof as proof
+        question = '我的博物馆偏好存了吗'
+        raw_reply = '好的。博物馆偏好已保存。推荐首都博物馆。'
+        body = json.dumps(dict(version='MESSAGE-draft.1', conversation_id='c', message_id='m1', text=question,
+                               trip_id=None, creation_intent='none')).encode()
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': 'on'}):
+            effect = proof.unproved_effect(raw_reply, 'saved', ())
+        self.assertEqual(effect, 'lio_memory_save_unproved.1:1')
+        expected = _message(SimpleNamespace(message_id='m1', text=question, locale='zh'),
+                            SimpleNamespace(status='completed', text=raw_reply, effects=(effect,),
+                                            draft_outcome=None))['answer']
+        self.assertNotIn('博物馆偏好已保存', expected)
+        verdict = ('m1', 'c', sha256(body).hexdigest(), body, 'zh', effect)
+
+        # L0: switch off or on without effect leaves read_answers byte-for-byte identical.
+        for switch in ('off', 'on'):
+            with self.subTest(no_effect=switch), patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                replies, answered = read_answers(self.database(text_rows=[('m1', '  查询核实。  ')]),
+                                                 self.binding, ['m1'])
+                self.assertEqual((replies, answered), ({'m1': '  查询核实。  '}, set()))
+
+        # L1: switch on with effect, and switch turned off after the effect was recorded.
+        for switch in ('on', 'off'):
+            with self.subTest(with_effect=switch), patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                db = self.database(text_rows=[('m1', raw_reply)], verdicts=[verdict])
+                replies, answered = read_answers(db, self.binding, ['m1'])
+                self.assertEqual((replies, answered), ({'m1': expected}, set()))
+                messages = answer_context(db, self.binding, [], (question, '接下来去哪？'), (ref('m1'),), '接下来去哪？')
+                self.assertEqual(messages[1], dict(role='assistant', content=expected))
+                self.assertNotIn('博物馆偏好已保存', messages[1]['content'])
 
     def setUp(self):
         self.addCleanup(patch.stopall)

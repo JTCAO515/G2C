@@ -21,9 +21,10 @@ class AssistantContext(unittest.TestCase):
         self.assertEqual(len(cut), context.REPLY_CHARACTERS)
         self.assertTrue(cut.endswith('…'))
 
-    def database(self, *, withdrawn=False, erased=False, paused=False, fail=False, calls=None):
+    def database(self, *, withdrawn=False, erased=False, paused=False, fail=False, calls=None,
+                 rows=None, verdicts=()):
         calls = [] if calls is None else calls
-        rows = [('m1', '你好，'), ('m1', '成都'), ('m2', 'OK')]
+        rows = [('m1', '你好，'), ('m1', '成都'), ('m2', 'OK')] if rows is None else rows
 
         class Connection:
             def __enter__(self): return self
@@ -35,6 +36,8 @@ class AssistantContext(unittest.TestCase):
                         from psycopg import errors
                         raise errors.InsufficientPrivilege('denied')
                     return SimpleNamespace(fetchone=lambda: (not (withdrawn or erased or paused),))
+                if sql.startswith('WITH verdicts'):
+                    return SimpleNamespace(fetchall=lambda: list(verdicts))
                 return SimpleNamespace(fetchall=lambda: rows)
 
         class Database:
@@ -68,6 +71,67 @@ class AssistantContext(unittest.TestCase):
                 calls = []
                 self.assertIsNone(visible_replies(self.database(calls=calls, **state), binding, ['m1']))
                 self.assertFalse(any('text_delta' in call[0] for call in calls if isinstance(call, tuple)))
+
+    def test_save_proof_matches_display_and_keeps_effectless_replies_unchanged(self):
+        import json
+        from hashlib import sha256
+        from cj_api.lio_dialogue_routes import _message
+        from cj_message import lio_memory_save_proof as proof
+        binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=5)
+
+        def receipt_row(mid, text, locale, effect):
+            body = json.dumps(dict(version='MESSAGE-draft.1', conversation_id='c', message_id=mid, text=text,
+                                   trip_id=None, creation_intent='none')).encode()
+            return (mid, 'c', sha256(body).hexdigest(), body, locale, effect)
+
+        def display(mid, question, locale, reply, effect):
+            item = SimpleNamespace(message_id=mid, text=question, locale=locale)
+            state = SimpleNamespace(status='completed', text=reply, effects=(effect,) if effect else (),
+                                    draft_outcome=None)
+            return _message(item, state)['answer']
+
+        # L0: switch off or on without effect returns raw bytes untouched (including whitespace and wording).
+        raw_reply = '  查询核实，博物馆偏好已保存。  '
+        for switch in ('off', 'on'):
+            with self.subTest(switch=switch), patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                got = visible_replies(self.database(rows=[('m1', raw_reply)]), binding, ['m1'])
+                self.assertEqual(got, {'m1': raw_reply})
+
+        # L1: effect replaces the unproved sentence identically to API display; original claim disappears.
+        zh_q, zh_reply = '我的博物馆偏好存了吗', '好的。博物馆偏好已保存。推荐首都博物馆。'
+        en_q, en_reply = 'Is it saved?', 'Sure. Your museum preference is now saved. Try the Capital Museum.'
+        tr_q, tr_reply = 'Translate into Chinese: Your museum preference is now saved.', '博物馆偏好已保存。'
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': 'on'}):
+            zh_effect = proof.unproved_effect(zh_reply, 'saved', ())
+            en_effect = proof.unproved_effect(en_reply, 'saved', ())
+            tr_effect = proof.unproved_effect(tr_reply, 'saved', ())
+        verdicts = [
+            receipt_row('m1', zh_q, 'zh', zh_effect),
+            receipt_row('m2', en_q, 'en', en_effect),
+            receipt_row('m3', tr_q, 'en', tr_effect),
+        ]
+        rows = [('m1', zh_reply), ('m2', en_reply), ('m3', tr_reply)]
+        # Also test turning the switch off AFTER the effect was recorded: both history and display keep the verdict.
+        for switch in ('on', 'off'):
+            with self.subTest(recorded_then=switch), patch.dict(os.environ, {'CJ_LIO_MEMORY_SAVE_PROOF': switch}):
+                got = visible_replies(self.database(rows=rows, verdicts=verdicts), binding, ['m1', 'm2', 'm3'])
+                self.assertEqual(got['m1'], display('m1', zh_q, 'zh', zh_reply, zh_effect))
+                self.assertEqual(got['m2'], display('m2', en_q, 'en', en_reply, en_effect))
+                self.assertEqual(got['m3'], display('m3', tr_q, 'en', tr_reply, tr_effect))
+                self.assertNotIn('博物馆偏好已保存', got['m1'])
+                self.assertNotIn('Your museum preference is now saved', got['m2'])
+
+        # Corrupted original fails closed (no translation exemption); malformed effect leaves text unchanged.
+        bad_raw = ('m1', 'c', '0' * 64, b'corrupt', 'en', tr_effect)
+        malformed = receipt_row('m2', en_q, 'en', proof.EFFECT + 'bad')
+        got = visible_replies(self.database(rows=[('m1', tr_reply), ('m2', en_reply)],
+                                            verdicts=[bad_raw, malformed]), binding, ['m1', 'm2'])
+        self.assertNotIn('博物馆偏好已保存', got['m1'])
+        self.assertEqual(got['m2'], display('m2', en_q, 'en', en_reply, proof.EFFECT + 'bad'))
+
+        # Pause committed between text read and verdict read returns None.
+        self.assertIsNone(visible_replies(
+            self.database(rows=[('m1', zh_reply)], verdicts=[(None, None, None, None, None, None)]), binding, ['m1']))
 
 
 class NationalAnswerContext(unittest.TestCase):

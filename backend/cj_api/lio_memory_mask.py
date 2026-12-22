@@ -638,11 +638,12 @@ def log(binding, mask, replies):
                 len(mask.dropped), len(mask.masked), len(mask.withheld), replies)
 
 
-def completed_replies(database, binding, message_ids):
+def completed_replies(database, binding, message_ids, *, skip=()):
     """{message_id: visible text} of the completed RUNs, with text, of these earlier originals in this conversation. No
     Memory rule is applied here: the caller withholds by `Mask.withheld` and then checks `still_current`."""
     if not message_ids:
         return {}
+    from .lio_assistant_context import _unproved_saves, apply_save_proof
     with database.connect(binding.scope) as db:
         rows = db.execute(
             'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
@@ -651,10 +652,16 @@ def completed_replies(database, binding, message_ids):
             'ORDER BY m.sequence,e.sequence',
             (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
              list(message_ids))).fetchall()
-    replies = {}
-    for message_id, value in rows:
-        replies[message_id] = replies.get(message_id, '') + value
-    return {mid: text for mid, text in replies.items() if text.strip()}
+        replies = {}
+        for message_id, value in rows:
+            replies[message_id] = replies.get(message_id, '') + value
+        replies = {mid: text for mid, text in replies.items() if text.strip()}
+        check_ids = [mid for mid in replies if mid not in skip]
+        if check_ids:
+            verdicts = _unproved_saves(db, binding, check_ids)
+            for mid, (effect, question, demo_locale) in verdicts.items():
+                replies[mid] = apply_save_proof(replies[mid], effect, question, demo_locale)
+    return replies
 
 
 def masked_replies(database, binding, mask, message_ids):
@@ -662,7 +669,7 @@ def masked_replies(database, binding, mask, message_ids):
     replies cannot be read or a Memory change committed meanwhile (the caller keeps the old rule)."""
     from psycopg import Error as DatabaseError
     try:
-        texts = completed_replies(database, binding, message_ids)
+        texts = completed_replies(database, binding, message_ids, skip=mask.withheld)
     except DatabaseError:
         return None
     if not still_current(database, binding, mask):
