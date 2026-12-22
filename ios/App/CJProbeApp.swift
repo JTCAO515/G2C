@@ -556,15 +556,20 @@ private struct LioMenuAboutRows: View {
         Button { information.isPresented = true } label: {
             HStack(spacing: 12) {
                 LioMeRowIcon("info.circle")
-                Text(shell.language.text("Internal demo information", "内部演示说明")).foregroundStyle(LioTheme.ink)
+                Text(shell.language.text("Internal demo information", "内部演示说明"))
+                    .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .frame(minHeight: 44, alignment: .leading)
         .accessibilityLabel(shell.language.text("Internal demo information", "内部演示说明"))
         .accessibilityIdentifier("lio.information")
         // #1880: the privacy summary (policy 1.0), reachable from Me in every Lio build.
@@ -574,9 +579,19 @@ private struct LioMenuAboutRows: View {
             HStack(spacing: 12) {
                 LioMeRowIcon("hand.raised")
                 Text(PrivacySummary.title(shell.language))
+                    .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
             }
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
-        .frame(minHeight: 44, alignment: .leading)
+        .buttonStyle(.plain)
         .accessibilityIdentifier("lio.privacy-summary")
     }
 }

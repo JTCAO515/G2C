@@ -1235,25 +1235,42 @@ public struct LioHome<MenuContent: View>: View {
             LioMeSettingsPage(language: language, pages: pages, isDemo: isDemo, archive: archive)
         } else {
             // Keep the legacy privacy and location controls in Me while its redesign is disabled.
-            List {
-                if isDemo { Text(language.text("Sample replies only", "仅提供演示回答")).lioRow() }
-                Section {
+            // Eager ScrollView + VStack avoids lazy List unmounting lower rows during AX5 Dynamic Type audits (#3441).
+            LioSettingsScrollPage {
+                if isDemo {
+                    LioSettingsGroupCard {
+                        Text(language.text("Sample replies only", "仅提供演示回答"))
+                            .foregroundStyle(LioTheme.ink)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                LioSettingsGroupCard {
                     if let hostPages {
                         if hostPages.deletion != nil || hostPages.signOut != nil {
                             LioMeAccountLink(language: language, pages: hostPages)
+                            LioSettingsRowDivider()
                         }
                         hostPages.general
+                        LioSettingsRowDivider()
                         hostPages.about
+                        LioSettingsRowDivider()
                         // #3433: a filing number is a legal display, so it does not depend on the rebuilt Me page's switch.
                         LioIcpFilingRow(language: language)
                     } else {
                         menu
                     }
                 }
-                .lioRow()
-                LioChatArchiveLink(archive: archive, language: language)
+                if let archive {
+                    LioSettingsGroupCard {
+                        LioChatArchiveLink(archive: archive, language: language)
+                            .labelStyle(LioSettingsArchiveLabelStyle())
+                            .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
             }
-            .lioPage()
             .navigationTitle(language.text("Settings", "设置"))
             .navigationBarTitleDisplayMode(.inline)
         }

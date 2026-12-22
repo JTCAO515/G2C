@@ -25,25 +25,55 @@ public enum LioAppearance: String, CaseIterable, Sendable {
 public struct LioAppearancePicker: View {
     private let language: LioLanguage
     @AppStorage(LioAppearance.preferenceKey) private var appearance = LioAppearance.system
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(language: LioLanguage) {
         self.language = language
     }
 
     public var body: some View {
-        Picker(selection: $appearance) {
-            ForEach(LioAppearance.allCases, id: \.self) { choice in
-                Text(choice.title(language)).tag(choice)
+        let title = language.text("Appearance", "外观")
+        let selected = appearance.title(language)
+        Menu {
+            Picker(title, selection: $appearance) {
+                ForEach(LioAppearance.allCases, id: \.self) { choice in
+                    Text(choice.title(language)).tag(choice)
+                }
             }
         } label: {
-            HStack(spacing: 12) {
-                LioMeRowIcon("circle.lefthalf.filled")
-                Text(language.text("Appearance", "外观"))
+            let stacked = typeSize.isAccessibilitySize
+            let layout = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                HStack(spacing: 12) {
+                    LioMeRowIcon("circle.lefthalf.filled")
+                    Text(title)
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !stacked { Spacer(minLength: 8) }
+                HStack(spacing: 12) {
+                    Text(selected)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .multilineTextAlignment(stacked ? .leading : .trailing)
+                        .fixedSize(horizontal: !stacked, vertical: true)
+                    if stacked { Spacer(minLength: 8) }
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
+                }
             }
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
-        .pickerStyle(.menu)
         // #2683: the chosen value in secondary ink, like Language beside it; not the inherited vermilion.
         .tint(LioTheme.inkSecondary)
+        // Keep the selected choice inside the accessibility label so UI tests checking `appearance.label.contains(...)` keep passing.
+        .accessibilityLabel("\(title), \(selected)")
         .accessibilityIdentifier("lio.appearance")
     }
 }

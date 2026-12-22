@@ -15,9 +15,21 @@ public struct LioBetaContentRow: View {
                 HStack(spacing: 12) {
                     LioMeRowIcon("arrow.triangle.2.circlepath")
                     Text(language.text("Beijing content", "北京内容"))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
                 }
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .frame(minHeight: 44, alignment: .leading)
+            .buttonStyle(.plain)
             .accessibilityIdentifier("lio.content.beijing")
         }
     }
