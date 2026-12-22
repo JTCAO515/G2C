@@ -519,7 +519,27 @@ class StructuralSaveGuard3415(unittest.TestCase):
                 actual = publication_held(text)
                 elapsed_ms = (time.perf_counter() - start) * 1000
                 self.assertEqual(actual, expected)
-                self.assertLess(elapsed_ms, 100.0, f'{name} took {elapsed_ms:.2f} ms')
+                # Shared CI vCPUs run ~2x slower than local dev (~119 ms on 40k linear inputs),
+                # while quadratic regressions take >500-19,000 ms.
+                self.assertLess(elapsed_ms, 350.0, f'{name} took {elapsed_ms:.2f} ms')
+
+        # Hardware-independent O(n) scaling check: 4x input size must scale well below quadratic (16x).
+        scaling_cases = (
+            ('dash_dot_scale', lambda k: 'Save it. ' + '—a–a' * k + '.', 2500, 10000, True),
+            ('quote_save_scale', lambda k: 'For example ' + '"save" ' * k, 1425, 5700, False),
+            ('zh_preposed_xianbie_scale', lambda k: '在我的行程里' + '先别' * k + '加我的方案。', 5000, 20000, True),
+        )
+        for name, build, small_k, large_k, expected in scaling_cases:
+            with self.subTest(payload=name):
+                small_text, large_text = build(small_k), build(large_k)
+                t0 = time.perf_counter()
+                self.assertEqual(publication_held(small_text), expected)
+                small_ms = (time.perf_counter() - t0) * 1000
+                t1 = time.perf_counter()
+                self.assertEqual(publication_held(large_text), expected)
+                large_ms = (time.perf_counter() - t1) * 1000
+                ratio = large_ms / max(small_ms, 1.0)
+                self.assertLess(ratio, 8.0, f'{name} 4x scaling ratio {ratio:.2f}x ({small_ms:.2f} ms -> {large_ms:.2f} ms)')
 
     def test_n1_n2_n3_n4_hardening(self):
         # N1: modifier wildcards removed from bare save allowlists.
