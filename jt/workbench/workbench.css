@@ -249,3 +249,9 @@ code, time { font-family: ui-monospace, monospace; }
 @media (max-width: 800px) {
   .switch-history time, .switch-history li > div:last-child code { float: none; display: block; }
 }
+
+.hk-targets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); }
+.hk-targets .switch-detail { display: flex; flex-direction: column; }
+.hk-targets form { margin-top: auto; }
+.hk-targets code { font-size: 13px; color: var(--muted); }
+.hk-targets button { width: 100%; }

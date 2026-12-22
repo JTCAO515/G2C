@@ -192,6 +192,23 @@ class KeepTest(unittest.TestCase):
         finally:
             cards.MAX_CARDS = saved
 
+    def test_existing_six_kinds_regression_limits_and_version(self):
+        self.assertEqual(cards.VERSION, 'cards.1')
+        self.assertEqual(cards.MAX_CARDS, 4)
+        self.assertEqual(cards.MAX_EFFECT_BYTES, 8192)
+        expected_fields = {
+            'ask': ('zh', 'gloss', 'original'),
+            'driver': ('destination_zh', 'address_zh', 'landmark', 'pickup_note'),
+            'source': ('title', 'url', 'observed_at', 'publisher', 'published_on'),
+            'steps': ('steps', 'destination_zh'),
+            'local_help': ('channels', 'numbers'),
+            'allergy_offer': ('items',),
+        }
+        for key, names in expected_fields.items():
+            self.assertEqual(tuple(field.name for field in cards.KINDS[key].fields), names)
+        self.assertEqual(cards.KINDS['pick_choice'].produced_by, '')
+        self.assertEqual(cards.KINDS['save_phrase_hint'].produced_by, '')
+
     def test_an_unreadable_card_is_dropped(self):
         kept, dropped = cards.keep((object(),))
         self.assertEqual((kept, dropped[0][1]), ((), ('card:unreadable',)))
@@ -263,7 +280,9 @@ class WireTest(unittest.TestCase):
             # #3326 (stop 6, coordinator 12-18): `allergy_offer` is left out for the same kind of reason. Its list holds only the
             # App's nine keys (any other word fails `card:not_allowed:items`), and `lio_allergy_offer.offer` is dropped from a
             # reply that already has four cards, so it is never the fifth. The other four are compared exactly as before.
-            if kind.key in ('local_help', 'allergy_offer'):
+            # W1-0: `pick_choice` and `save_phrase_hint` are additive cards.1 contracts with no producer yet; MAX_CARDS stays 4,
+            # and dedicated tests below check their worst-case UTF-8 byte budgets within MAX_EFFECT_BYTES.
+            if kind.key in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint'):
                 continue
             values = {}
             for field in kind.fields:
@@ -281,7 +300,7 @@ class WireTest(unittest.TestCase):
         value = cards.effect(longest)
         self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
         shown = cards.wire(value)
-        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key not in ('local_help', 'allergy_offer')])
+        self.assertEqual([card['kind'] for card in shown['cards']], [key for key in cards.KINDS if key not in ('local_help', 'allergy_offer', 'pick_choice', 'save_phrase_hint')])
         self.assertNotIn('original', shown['cards'][0])
         short = cards.wire(cards.effect((ShowCard('ask', '您好', 'g', '好' * 200),)))
         self.assertEqual(short['cards'][0]['original'], '好' * 200)  # kept while it fits
@@ -337,6 +356,111 @@ class WireTest(unittest.TestCase):
         finally:
             cards.MAX_CARDS = saved
         self.assertEqual([card['kind'] for card in shown['cards']], ['ask', 'steps', 'source'])
+
+
+class AdditiveCardsTest(unittest.TestCase):
+    """W1-0 additive cards.1 contracts: pick_choice and save_phrase_hint (no turn.py producer yet)."""
+
+    def test_pick_choice_boundaries_enums_and_forbidden_fields(self):
+        validator = Draft202012Validator(SCHEMA)
+        primary_max = 'pl_bj_' + 'a' * (64 - len('pl_bj_'))
+        alt_max = 'pl_sh_' + 'b' * (64 - len('pl_sh_'))
+        card = cards.PickChoiceCard(
+            primary_id=primary_max,
+            primary_reason_keys=('😀' * 80, 'r' * 80),
+            tradeoff='😀' * 80,
+            alt_id=alt_max,
+            alt_when='😀' * 80,
+            verified_status='verified',
+        )
+        wire = cards.wire(cards.effect((card,)))
+        self.assertEqual(wire['version'], 'cards.1')
+        self.assertEqual(wire['cards'][0]['primary_id'], primary_max)
+        self.assertEqual(list(validator.iter_errors(wire['cards'][0])), [])
+
+        for status in ('verified', 'stale', 'unknown'):
+            built = cards.PickChoiceCard(primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t', verified_status=status)
+            self.assertEqual(cards.check('pick_choice', cards.values_of(built)), ())
+
+        self.assertEqual(cards.check('pick_choice', dict(
+            primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t', verified_status='verified', alt_id='pl_sh_b')), ())
+        for bad_id in ('pl_bj_a' + 'x' * 60, 'pl_BJ_a', 'pl_b_a', 'pl_bj_', 'pl_bj_a__b', 'pl_bj_a-b', 'bad'):
+            code = 'card:too_long:primary_id' if len(bad_id) > 64 else 'card:not_allowed:primary_id'
+            self.assertEqual(cards.check('pick_choice', dict(
+                primary_id=bad_id, primary_reason_keys=['ok'], tradeoff='t', verified_status='unknown')), (code,))
+        self.assertEqual(cards.check('pick_choice', dict(
+            primary_id='pl_bj_a', primary_reason_keys=['a' * 81], tradeoff='t', verified_status='unknown')),
+            ('card:too_long:primary_reason_keys',))
+        self.assertEqual(cards.check('pick_choice', dict(
+            primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t', verified_status='unverified')),
+            ('card:not_allowed:verified_status',))
+        self.assertEqual(cards.check('pick_choice', dict(
+            primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t', verified_status='verified',
+            price='¥480', address_zh='北京市', verified=True)),
+            ('card:unknown_field:address_zh', 'card:unknown_field:price', 'card:unknown_field:verified'))
+        with self.assertRaises(ValueError):
+            cards.PickChoiceCard(primary_id='pl_bj_a', primary_reason_keys='ok', tradeoff='t', verified_status='verified')
+        with self.assertRaises(ValueError):
+            cards.PickChoiceCard(primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t',
+                                 alt_id='pl_bj_a', alt_when='same', verified_status='verified')
+        with self.assertRaises(ValueError):
+            cards.PickChoiceCard(primary_id='pl_bj_a', primary_reason_keys=['ok'], tradeoff='t',
+                                 verified_status='verified', kind='driver')
+
+    def test_save_phrase_hint_boundaries_enums_and_extra_fields(self):
+        validator = Draft202012Validator(SCHEMA)
+        for kind in ('custom_phrase', 'inquiry'):
+            card = cards.SavePhraseHintCard(zh='😀' * 120, gloss='😀' * 160, phrase_kind=kind)
+            wire = cards.wire(cards.effect((card,)))
+            self.assertEqual(wire['version'], 'cards.1')
+            self.assertEqual(wire['cards'][0]['phrase_kind'], kind)
+            self.assertEqual(list(validator.iter_errors(wire['cards'][0])), [])
+        self.assertEqual(cards.check('save_phrase_hint', dict(zh='好' * 121, gloss='g', phrase_kind='inquiry')),
+                         ('card:too_long:zh',))
+        self.assertEqual(cards.check('save_phrase_hint', dict(zh='好', gloss='g' * 161, phrase_kind='inquiry')),
+                         ('card:too_long:gloss',))
+        self.assertEqual(cards.check('save_phrase_hint', dict(zh='好', gloss='g', phrase_kind='other')),
+                         ('card:not_allowed:phrase_kind',))
+        self.assertEqual(cards.check('save_phrase_hint', dict(zh='好', gloss='g', phrase_kind='inquiry', memory=True)),
+                         ('card:unknown_field:memory',))
+        self.assertEqual(cards.check('save_phrase_hint', dict(zh='好', gloss='g', phrase_kind='inquiry', kind='inquiry')),
+                         ('card:unknown_field:kind',))
+        with self.assertRaises(ValueError):
+            cards.SavePhraseHintCard(zh='', gloss='g', phrase_kind='inquiry')
+        with self.assertRaises(ValueError):
+            cards.SavePhraseHintCard(zh='好', gloss='g', phrase_kind='bad')
+        with self.assertRaises(ValueError):
+            cards.SavePhraseHintCard(zh='好', gloss='g', phrase_kind='inquiry', kind='ask')
+
+    def test_four_card_effect_with_new_kinds_stays_within_byte_limit(self):
+        pick = cards.PickChoiceCard(
+            primary_id='pl_bj_' + 'a' * 58,
+            primary_reason_keys=('😀' * 80, '😁' * 80),
+            tradeoff='😀' * 80,
+            alt_id='pl_sh_' + 'b' * 58,
+            alt_when='😀' * 80,
+            verified_status='verified',
+        )
+        phrase = cards.SavePhraseHintCard(zh='😀' * 120, gloss='😀' * 160, phrase_kind='custom_phrase')
+        driver = _Card('driver', dict(destination_zh='😀' * 40, address_zh='😀' * 80, landmark='😀' * 40, pickup_note='😀' * 60))
+        source = _Card('source', dict(title='😀' * 80, url='https://a.cn/' + 'x' * (500 - len('https://a.cn/')),
+                                      observed_at='2026-12-01', publisher='😀' * 60, published_on='2026-12-01'))
+        value = cards.effect((pick, phrase, driver, source))
+        self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
+        shown = cards.wire(value)
+        self.assertEqual([c['kind'] for c in shown['cards']], ['pick_choice', 'save_phrase_hint', 'driver', 'source'])
+        self.assertEqual(len(cards.keep((pick, phrase, driver, source, _Card('steps', dict(steps=['a', 'b']))))[1]), 1)
+
+    def test_older_reader_skips_new_kinds_without_dropping_existing_cards(self):
+        from unittest import mock
+        stored = cards.PREFIX + json.dumps({'version': 'cards.1', 'cards': [
+            _example('pick-choice-full'),
+            _example('save-phrase-custom'),
+            _example('driver-destination-only'),
+        ]}, ensure_ascii=False)
+        older = {key: kind for key, kind in cards.KINDS.items() if key not in ('pick_choice', 'save_phrase_hint')}
+        with mock.patch.object(cards, 'KINDS', older):
+            self.assertEqual([c['kind'] for c in cards.wire(stored)['cards']], ['driver'])
 
 
 if __name__ == '__main__':

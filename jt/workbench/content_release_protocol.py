@@ -1,4 +1,4 @@
-"""Local Build 103 content. Only the two reviewed, bundled Beijing resources are inputs."""
+"""Build 103 data bounds. Local callers cannot opt into the offline Hong Kong profile."""
 from base64 import b64encode
 from hashlib import sha256
 from io import BytesIO
@@ -49,16 +49,21 @@ def decode(raw: bytes) -> dict:
     return obj
 
 
-def beijing_hotels() -> tuple[str, ...]:
+def beijing_hotel_rows() -> tuple[dict, ...]:
     metro = json.loads((RESOURCES / "Metro/LioMetroMap.beijing.v1.json").read_bytes(),
                        object_pairs_hook=reject_duplicates(ContentError, "catalog_duplicate"))
     require(metro["schema"] == "lio.metro.v1" and metro["city"] == CITY, "metro_catalog")
     places = json.loads((RESOURCES / "LioPlaces.v1.json").read_bytes(),
                         object_pairs_hook=reject_duplicates(ContentError, "catalog_duplicate"))
     require(places["version"] == "g2c-places-app.1", "places_catalog")
-    ids = tuple(p["id"] for p in places["places"] if p["city"] == CITY and p["category"] == "hotel")
+    rows = tuple(p for p in places["places"] if p["city"] == CITY and p["category"] == "hotel")
+    ids = tuple(p["id"] for p in rows)
     require(ids and len(set(ids)) == len(ids), "hotel_catalog")
-    return ids
+    return rows
+
+
+def beijing_hotels() -> tuple[str, ...]:
+    return tuple(row["id"] for row in beijing_hotel_rows())
 
 
 def beijing_tile() -> bytes:
@@ -93,8 +98,16 @@ def check_intro(value):
 
 
 def validate(raw: bytes, png: bytes | None, ids: tuple[str, ...], now: int) -> dict:
+    return _validate(raw, png, ids, now, FIXED)
+
+
+def validate_hk(raw: bytes, png: bytes, ids: tuple[str, ...], now: int) -> dict:
+    return _validate(raw, png, ids, now, dict(FIXED, environment="hk-beta"))
+
+
+def _validate(raw, png, ids, now, target):
     data = decode(raw)
-    require(data.keys() == FIELDS and all(data[k] == v for k, v in FIXED.items())
+    require(data.keys() == FIELDS and all(data[k] == v for k, v in target.items())
             and type(data["min_build"]) is int and type(data["max_build"]) is int, "target")
     require(integer(data["revision"], 1, MAX_REVISION) and integer(data["rollout_bps"], 1, 10000), "range")
     issued, expires = data["issued_at"], data["expires_at"]

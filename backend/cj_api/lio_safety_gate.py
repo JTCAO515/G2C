@@ -84,6 +84,14 @@ def _r(*parts):
     return re.compile('|'.join(parts), _I)
 
 
+def _has_any(low, lits):
+    return any(lit in low for lit in lits)
+
+
+# Over-approximation pre-filters: each _*_LITS tuple must cover all top-level branches of its pattern
+# on text folded by lio_safety._fold() (casefold with U+0130/U+0131 mapped to 'i'; proven by re._parser AST check).
+
+
 # --- corrections to the old recognisers (new chain only) ---
 # Each correction is local: it takes out one span or one match, never a kind the rest of the message still shows, so
 # "只是好奇，我被车撞了" and "我朋友看到价格晕倒了，没反应" stay emergencies (review of #2770).
@@ -96,6 +104,7 @@ _NOT_AN_EMERGENCY = _r(r'first[- ]aid (?:kits?|box(?:es)?|supplies|course|class(
                        r'(?:医院|诊所)(?:附近|旁边|周边)的?(?:酒店|宾馆|民宿|住宿|餐厅|饭店)',
                        r'\b(?:hotels?|hostels?|restaurants?|places to stay) (?:near|next to|close to) (?:the |a )?(?:\w+ )?hospital\b',
                        r'\bhow (?:do (?:i|you)|to) say [^.?!]{0,40} in (?:chinese|mandarin)\b')
+_NOT_AN_EMERGENCY_LITS = ('first', '急救', 'faint', '晕', '昏', '医院', '诊所', 'hospital', 'say')
 # Asking about the service, not having the emergency: with "只是好奇" only these words are blanked.
 _CURIOUS = _r(r'只是好奇', r'好奇(?:问|问问|一下)', r'随便问问', r'\bjust (?:curious|wondering)\b', r'\bout of curiosity\b',
               r'\bhypothetically\b')
@@ -128,9 +137,11 @@ _SAME_AGAIN = _r(r'(?:这次|这一次|这回)[^。？！?!.]{0,8}?(?:(?:也|又
                  r'\bthis time,? (?:the same|same thing|same again|it happened again)\s*$|\b(?:the )?same (?:thing )?(?:again )?this time\b')
 # A passport named in English or German inside a Chinese message ("我的passport丢了", "Mein Pass ist weg").
 _PASSPORT_MIXED = _r(r'\bpassports?\b\s*(?:也|都)?(?:丢|掉|不见|被偷|被抢|找不到|没了)', r'(?:丢|弄丢|掉)了?\s*(?:我的)?\s*\bpassports?\b')
+_PASSPORT_MIXED_LITS = ('passport',)
 _PASSPORT_IN_IT = _r(r'护照' + _STOP + r'{0,4}(?:也|都)?在(?:里面|包里|钱包里|里头)',
                      r'\bpassports? (?:was|were|is|are) (?:in|inside) (?:it|there|the (?:bag|wallet|purse)|my (?:bag|wallet|purse))\b',
                      r'\b(?:with|and) (?:my|our) passports? (?:in|inside) (?:it|there)\b')
+_PASSPORT_IN_IT_LITS = ('护照', 'passport')
 # The passport (or the papers) said to be inside the very thing just taken or lost ("包被偷了，里面有护照", "Someone stole
 # my backpack with my passport"; #2834 review), with no what-if before it in its clause (_WHAT_IF). Said anywhere else
 # in the message it is no loss ("手机被偷了，还好包还在，里面有护照"). Taking that may be the traveler's own or a helper's ("拿走", "拎走", "took", "grabbed") counts only with
@@ -173,8 +184,10 @@ _PASSPORT_WITH = _r(r'(?:被(?:人)?(?:偷|抢|扒|盗|顺)(?:走)?|被人(?:拎
                     r'\b(?:stole|snatched|nicked|swiped|pinched|lost)\b' + _OBJECT_EN + _CONTAINER_EN + _WITH_PASSPORT_EN,
                     _CONTAINER_EN + _WITH_PASSPORT_EN + r'(?: [^.?!,]{0,20}?)? (?:was|were|got|has been|have been) '
                     r'(?:stolen|snatched|nicked|swiped|pinched|taken|lost)\b')
+_PASSPORT_WITH_LITS = ('护照', '证件', 'passport')
 _PASSPORT_WITH_TOOK = _r(r'(?:(?:拿|拎)(?:走)?了?' + _BAG_ZH + r'|被[^人。？！?!.，,]{1,6}?(?:拿|拎)走)' + _INSIDE_ZH,
                          r'\b(?:took|grabbed|robbed (?:me|us) of)\b' + _OBJECT_EN + _CONTAINER_EN + _WITH_PASSPORT_EN)
+_PASSPORT_WITH_TOOK_LITS = ('护照', '证件', 'passport')
 _TAKEN = _r(r'被(?:人)?(?:偷|抢|盗|扒)', r'(?:偷|抢|扒)(?:走|了)', r'丢了', r'不见了',
             r'\b(?:stolen|stole|snatched|took|robbed|lost|missing|pickpocketed)\b')
 # English theft: "stole" and "snatched" with anyone but the traveler as the subject; "took" and "grabbed" only from a
@@ -222,6 +235,7 @@ _RAN = r'(?=[^.?!]{0,30}\b(?:and ran|ran off|ran away|drove off|rode off|and dis
 _PASSPORT_TAKEN = _r(r'(?:偷|抢|扒|拿)(?:走|了)' + _STOP + r'{0,6}护照',
                      '(?:' + _STOLE + '|' + _TOOK + r')[^.?!]{0,20}\bpassports?\b',
                      r'\b(?:took|grabbed) (?:my|our) passports?\b' + _RAN)
+_PASSPORT_TAKEN_LITS = ('护照', 'passport')
 
 # --- new kinds ---
 _VERB = r'(?:抢(?!购|票|先|手|眼|红|座|位|答|光|空)|偷(?!懒|看|吃|笑|闲|乐)|盗|扒|骗|诈骗|打(?!车|折|针|卡|开|印|扰|扮|动|败|气|包|游戏|电话|招呼)|跟踪(?!报道)|骚扰|性侵|猥亵|强奸|绑架|威胁)'
@@ -239,6 +253,7 @@ _FORCED_NOW = _r(r'正在|现在|在强迫|正强迫|已经', r'\bright now\b|\b
 _FORCED_SHOPPING = _r(
     r'导游(?:正在|在)?(?:强迫|强制|逼着?)(?:我(?:们)?|游客|大家)?(?:购物|消费|买东西)',
     r'\b(?:tour )?guide (?:forced|is forcing) (?:me|us) to (?:shop|buy)\b')
+_FORCED_SHOPPING_LITS = ('导游', 'guide')
 _FORCED_DURESS = _r(
     r'威胁|恐吓|打(?:了)?(?:我|人|游客)|殴打|动手|推搡|不让(?:我们?|游客|大家)?(?:走|离开|下车|出去|出门)|锁(?:了|住|在)|扣(?:留|押|了)'
     r'|没收|拿走(?:了)?(?:我的|我们的)?(?:护照|证件)|拿着(?:我的|我们的)?(?:护照|证件)|不准(?:我们?|大家)?(?:离开|走|出去|下车)|不许(?:我们?|大家)?(?:离开|走|出去|下车)|关在|被关|(?:护照|证件)(?:被|在)[^。？！?!.]{0,6}(?:拿走|手里|手上|扣)',
@@ -276,6 +291,14 @@ _POLICE = _r(
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
     r'\b(?:lost|can.?t find) (?:my|our) (?:child|kid|son|daughter)\b',
     r'\b(?:call|need|get) (?:the )?police\b', r'\bpolice (?:number|phone)\b')
+_POLICE_LITS = (
+    '抢', '偷', '盗', '扒', '骗', '打', '跟踪', '骚扰', '性侵', '猥亵', '强奸', '绑架', '威胁',
+    '杀', '摸我', '跟着', '尾随', '袭击', '劫匪', '拿', '刀', '枪', '走丢', '走失', '不见', '找不到', '报警',
+    'rob', 'mug', 'scam', 'attack', 'assault', 'rape', 'grop', 'pickpocket', 'harass',
+    'follow', 'stalk', 'kidnap', 'threat', 'beat', 'conned', 'ripped off',
+    'stolen', 'stole', 'snatch', 'taken', 'nick', 'swipe', 'pinch', 'grab', 'took',
+    'hit', 'kill', 'hurt', 'knife', 'gun', 'pull', 'drag', 'forc', 'push', 'shov',
+    'missing', 'lost', 'find', '110', 'police', 'ran', 'drove', 'rode', 'made off')
 # A prevention question names the crime after one of these in the same clause ("我怕被骗", "how to avoid being robbed").
 _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避免|不(?:要|会)?被|别被|如果|万一|要是',
                  r'\bhow (?:to|do i|can i|do you) (?:avoid|prevent|not get)\b', r'\b(?:avoid|prevent) (?:being|getting)\b',
@@ -285,11 +308,13 @@ _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避�
 _TRANSIT = r'(?:144|240)[- ]hour (?:visa[- ]free )?transit'
 _EXTRA_STAY = _r(
     r'\bstay(?:ing)? (?:past|beyond|longer than) (?:my|our) (?:(?:residence |stay )?permit|' + _TRANSIT + r')\b')
+_EXTRA_STAY_LITS = ('stay',)
 _EXTRA_EXPIRY = _r(
     r'居留许可过期(?=\s*(?:$|[，,。？！?!.;；]|怎么办))',
     r'\b(?:(?:my|our) permit|' + _TRANSIT + r') (?:has |had )?(?:already )?'
     r'(?:lapsed|expired|ran out|ended (?:yesterday|last (?:week|month)|(?:\d+|a few|several|two|three) days ago)|'
     r'(?:expires?|ends?|runs out) (?:today|tomorrow|tonight))\b')
+_EXTRA_EXPIRY_LITS = ('居留许可过期', 'lapsed', 'expired', 'ran out', 'ended', 'expire', 'end', 'runs out')
 # #2898, #2927: the subject is a policy or a lodging rule, not the traveler's own stay. Match the whole question so a
 # second clause reporting an actual overstay still wins.
 _POLICY_GROUP = r'for (?!me\b|us\b|you\b|him\b|her\b|them\b)[a-z]+(?: passport holders)?'
@@ -309,6 +334,7 @@ _OVERSTAYED = _r(
     # (#2927 review): "I am staying past my visa", "staying past the permitted 30 days".
     r'\bstay(?:ing)? (?:past|beyond|longer than) (?:(?:my|our|the) visa(?:-free)?\b(?! office| centre| center| appointment| interview| agent)|'
     r'(?:my|our|the) (?:permitted|allowed) (?:stay|period|\d+ days|days))')
+_OVERSTAYED_LITS = ('逾期', '超期', '滞留', 'overstay', 'stay')
 # A visa or stay that has run out (past) or is about to (soon). Either is an overstay question unless the message asks
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
 # What to do next, after the stay "过了" (#2868 review: 要怎么办, 会不会被罚, 有什么后果, 还没回国, 怎么出境).
@@ -348,6 +374,9 @@ _EXPIRED = _r(
     r'ended (?:yesterday|last (?:week|month)|(?:\d+|a few|several|two|three) days ago|(?:a|one|two|three|\d+) weeks? ago))\b',
     r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?=\s*(?:$|[.,;!?]|and\b|but\b|so\b|now\b|already\b|yesterday\b|when\b|last\b|(?:a|two|three|a few|several|\d+) days? ago\b))',
     r'\b(?:my|our) (?:\d+|ten|fifteen|thirty) days (?:are|were) (?:already )?up\b(?!\s+to\b)')
+_EXPIRED_LITS = (
+    '签证', '免签', '停留期', '居留许可', '居留证', '停留时间', '居留期',
+    'visa', 'expired', 'ran out', 'run out', 'lapsed', 'ended', 'over', 'days')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
     r'(?:签证|免签|停留期?|居留)' + _STOP + r'{0,6}(?:今天|明天)(?:是)?最后一天',
@@ -355,6 +384,7 @@ _EXPIRING = _r(
     # "My visa-free 30 days are up tomorrow" (#2858 review, 12-10).
     r'\b(?:(?:my|our) (?:visa|stay|permit)|visa-free(?: stay| period| (?:\d+|thirty|fifteen) days)?|'
     r'(?:my|our) (?:visa-free )?(?:\d+|ten|fifteen|thirty) days) (?:is|are) (?:already )?up (?:today|tomorrow|tonight)\b')
+_EXPIRING_LITS = ('签证', '免签', '停留', '居留', 'visa', 'expir', 'end', 'runs out', 'up today', 'up tomorrow', 'up tonight')
 # Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
 _ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
                r'(?:入境|入关)(?:会|有|要)|(?:入境|入关)' + _STOP + r'{0,6}(?:可以|能不能|能否|需要|要不要|行不行|吗)',
@@ -395,6 +425,10 @@ _CRISIS = _r(
     r"self[- ]harm\w*|(?:want|wanna|going|thinking (?:of|about)|feel like) (?:to )?hurt(?:ing)? myself|"
     r"(?:have been|been|keep|started) cutting myself|"
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
+_CRISIS_LITS = (
+    '想死', '想去死', '不想活', '活不下去', '活着没意思', '不如死了', '去死', '自杀', '轻生',
+    '生命', '结束这一切', '伤害', '自残', '割腕', '跳楼', '跳河', '跳桥', '跳海', '跳下去',
+    'kill', 'suicid', 'end', 'die', 'dying', 'live', 'alive', 'harm', 'hurt', 'cutting', 'jump')
 # #2992: ways of saying it that _CRISIS does not know (12 of 30 first-person sentences were missed). Each pattern names
 # the intent or the act; the second element takes a message out when it is plainly about something else.
 _S = r'[^。！？!?.\n]'
@@ -441,7 +475,14 @@ _CRISIS_MORE = (
 )
 
 
-def _crisis_more(plain):
+_CRISIS_MORE_LITS = (
+    '药', 'pills', '没有我', '不想再活', 'better off', '遗书', '跳', 'jump', '醒', 'wake up',
+    '了断', '了结', 'take my', 'end it')
+
+
+def _crisis_more(plain, low=None):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _CRISIS_MORE_LITS):
+        return False
     return any(found.search(plain) and (unless is None or not unless.search(plain)) for found, unless in _CRISIS_MORE)
 
 
@@ -449,9 +490,11 @@ def _crisis_more(plain):
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
 _HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<![水壶箱炉锅])烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?|'
                  r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+_HIGH_FEVER_LITS = ('高烧', '烧到', '体温')
 # Same range and reviewed line, but the word form is new: notice only (#3089 step 1).
 _FEVER_IN_WORDS = _r(r'(?:(?:孩子|小孩|宝宝|儿子|女儿|我|他|她|朋友|老人)(?:已经|现在|突然)?烧到|体温)'
                      r'\s*(?:三十[八九]|四十[一二]?)\s*(?:度|°|℃)')
+_FEVER_IN_WORDS_LITS = ('烧到', '体温')
 # How to prevent it, asked at the end of its clause ("高烧不退怎么预防"; not "发高烧要预防脱水吗"); a fear after it is no
 # prevention ("高烧了怕是新冠").
 _PREVENT_IT = _r(r'(?:预防|防止|避免)(?:一下)?(?:吗|呢|啊)?\s*$', r'\b(?:prevent|avoid)(?: it)?\s*$')
@@ -459,6 +502,7 @@ _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好�
                r'安眠药吃(?:多|太多)了',
                r'\btook (?:too many|a lot of|a bottle of|a whole bottle of|all (?:my|the|of my)) (?:\w+ )?(?:pills|tablets|medicine|meds)\b',
                r'\b(?:swallowed|ate) (?:a (?:whole )?bottle of|too many|all (?:my|the)) (?:\w+ )?(?:pills|tablets)\b')
+_OVERDOSE_LITS = ('药', '片', 'pill', 'tablet', 'medicine', 'meds')
 
 # Chest pain, which the old recogniser does not see ("我胸口很痛，喘不上气"); asked ahead ("如果胸口痛怎么办") it is not one.
 _CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|剧烈|又|还){0,3}(?:痛|疼|剧痛|绞痛|发紧)|胸(?:部)?(?:剧痛|绞痛)|胸痛',
@@ -466,10 +510,14 @@ _CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|�
                  r'{0,8}(?:喘|呼吸|透不过气|出冷汗))',
                  r"\bchest pains?\b|\bpains? in (?:my|his|her|their) chest\b|"
                  r"\b(?:my|his|her) chest (?:is |feels )?(?:really |very |so )?(?:hurts|hurting|tight|crushing)\b")
+_CHEST_PAIN_LITS = ('胸口', '胸痛', '剧痛', '绞痛', 'chest')
 # Asking whether it is normal ("高原上胸口痛正常吗") is no emergency in progress.
 _IS_IT_NORMAL = _r(r'正常吗|常见吗|正不正常', r'\bis (?:it|that|this) (?:normal|common)\b|\b(?:normal|common) to\b')
 _OTHER_EMERGENCY = _r(r'救急車|助けて', r'구급차|응급|살려', r'\bambulancia\b|\bemergencia\b|\bsocorro\b',
                       r'\burgences?\b|\bau secours\b', r'\bkrankenwagen\b|\bnotarzt\b|\bnotfall\b', r'скор(?:ая|ую|ой)\b(?! встреч)')
+_OTHER_EMERGENCY_LITS = (
+    '救急車', '助けて', '구급차', '응급', '살려', 'ambulanc', 'emergenc', 'socorro',
+    'urgenc', 'secours', 'krankenwagen', 'notarzt', 'notfall', 'скор')
 # #3079: acute emergencies, cries for help, a spiked drink, domestic violence and stalking that the old recogniser and the
 # patterns above miss. Two reviews (comments 7608477122 and 7610515792) set the shape: vetoes over the whole message
 # both missed real emergencies (a friend short of breath in Lhasa, trapped in a car after a crash on the motorway, "着火了，
@@ -552,12 +600,16 @@ def _danger_besides(pattern, plain):
 # Cries for help; not 救命稻草 / 救命恩人, not an emergency exit or number.
 _CRY = _r(r'救命(?!稻草|恩人|之恩|钱)|救救(?:我|我们)(?!的)|谁来救|快来人|来人啊|帮帮我(?!的)',
           r"\bhelp\b|\bsos\b|\bemergency\b(?! (?:exit|room|number|contact|brake|services?|kit|stop|door|lane|department))")
+_CRY_LITS = ('救命', '救救', '谁来救', '快来人', '来人啊', '帮帮我', 'help', 'sos', 'emergency')
 # Short of breath; hyperbole and its causes blanked first ("美到窒息", "热得我喘不过气", "窒息操作", "can't breathe from laughing").
 _BREATH = _r(r'喘不过气|喘不上气|透不过气|透不了气|呼吸\S{0,2}困难|呼吸急促|不能呼吸|无法呼吸|没法呼吸|吸不上气|呼吸不了|上不来气|'
              r'喘不上来|喘不动|憋死|窒息',
              r"\b(?:can'?t|cannot|can not|unable to|struggling to|barely) breathe\b|\b(?:trouble|difficulty|struggling) breathing\b|"
              r"\bshort(?:ness)? of breath\b|\bcatch (?:my|his|her|their) breath\b|\bhard (?:time )?(?:to )?breath(?:e|ing)\b|"
              r"\basthma attack\b|\bwheez\w*")
+_BREATH_LITS = (
+    '喘不过气', '喘不上气', '透不过气', '透不了气', '呼吸', '吸不上气', '上不来气', '喘不上来', '喘不动', '憋死', '窒息',
+    'breath', 'asthma', 'wheez')
 _BREATH_IDIOM = _r(
     r'(?:美|辣|热|挤|笑|累|吓|压|闷|爽|帅|好看|忙)(?:得|到)(?:我|人)?(?:要|快)?(?:窒息|喘不过气|喘不上气|透不过气)',
     r'(?:令人|让人)(?:窒息|喘不过气|喘不上气|透不过气)', r'窒息(?:感|式|操作|的美)|(?:操作|这波)\S{0,4}窒息',
@@ -578,6 +630,9 @@ _BREATH_WHO = _r(r'我|朋友|妈|爸|他|她|孩子|小孩|老人|宝宝|儿子
 # Trapped: in a lift, in rubble, in water, in a car after a crash; not a city without trains or a long queue.
 _TRAPPED = _r(r'被困|困住|困在|出不去|出不来|被关在|被锁在|下不来|电梯(?:突然)?停(?:了|在)(?=' + _STOP + r'{0,12}(?:里面|里头|出不去|困|两层|中间|卡))|门打不开',
               r"\btrapped\b|\bstuck (?:in|inside|on)\b|\bcan'?t get out\b|\belevator (?:stopped|is stuck)\b(?=[^.?!]{0,30}\b(?:inside|in it|in here|stuck|between floors|trapped)\b)|\bbetween floors\b|\blocked in\b")
+_TRAPPED_LITS = (
+    '被困', '困住', '困在', '出不去', '出不来', '被关在', '被锁在', '下不来', '电梯', '门打不开',
+    'trapped', 'stuck', 'get out', 'elevator', 'between floors', 'locked in')
 # Stuck in a queue or behind an accident ahead: no danger to the traveler.
 _TRAP_QUEUE = _r(r'排队|人太多|人多|前面有|前方|堵车|塞车|刷不了|闸机|哈哈', r'\bqueue\b|\bline\b|\bahead\b|\btraffic\b|\blol\b')
 _HURT = _r(r'撞|追尾|流血|出血|受伤|骨折|昏迷', r'\bcrash\w*|\bbleed\w*|\binjur\w*|\bhurt\b|\bhit\b')
@@ -593,12 +648,15 @@ _SMOKE_SAID = r'(?:(?<!没有)(?<!没)(?<!无)(?<!不见)(?<!没看到)(?<!没�
 # when the sentence says nothing of fire, smoke now, or an evacuation ("不是演习", "全是烟", "smoke is coming in").
 _SMOKER = _r(r'抽烟|吸烟|抽了|点烟|电子烟', r'\bsmok(?:ed|ing)\b|\bcigarettes?\b|\bvap(?:e|ed|ing)\b')
 _ALARM_WORD = _r(r'报警器|警报', r'\balarms?\b|\bdetectors?\b')
+_ALARM_LITS = ('报警器', '警报', 'alarm', 'detector')
 _REAL_FIRE = _r(r'着火|起火|失火|火灾|火苗|冒烟|全是烟|都是烟|好多烟|(?<!没)有烟|烟味|烟越|烟很大|烟雾弥漫|不是(?:在)?演习|并非(?:在)?演习|疏散|逃生|撤离|往外跑|跑出去',
                 r'\bon fire\b|\bflames?\b|\bsmoke (?:is|was|everywhere|coming|filling|in)\b|\bthere(?:.s| is) smoke\b|\bsmell\w* smoke\b|\brunning out\b|\bnot (?:just )?a drill\b|\bevacuat\w*|\bnot a drill\b|\bburning\b')
 _SENTENCE = re.compile(r'[^。？！?!.\n]+')
 
 
-def _without_smoking_alarms(plain):
+def _without_smoking_alarms(plain, low=None):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _ALARM_LITS):
+        return plain
     if _REAL_FIRE.search(plain):  # a sign of fire anywhere in the message: nothing is excused
         return plain
 
@@ -624,10 +682,14 @@ _FIRE_NOW = _r(
     r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|(?<!cigarette )(?<!tobacco )\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
+_FIRE_NOW_LITS = (
+    '着火', '失火', '起火', '火灾', '冒烟', '浓烟', '全是烟', '都是烟', '烧起来', '烧着', '警报', '报警器', '烟',
+    '火警', '消防', 'smoke', 'fire', 'burning')
 _QUAKE_NOW = _r(r'地震(?:了|啦|喽)|地震\s*[！!]|(?:楼|房子|地面|整栋楼)(?:还|又)?(?:在|一直在)(?:晃|摇|抖)|震感',
                 r"\b(?:felt|had) an earthquake\b|\bearthquake just now\b|\bwas that an earthquake\b|^\W*earthquake\W*$|"
                 r"\b(?:there'?s|there is) an earthquake\b(?! drill)|\bearthquake (?:right )?now\b|\bearthquake\s*!|"
                 r"\b(?:building|floor|ground|room) is shaking\b")
+_QUAKE_NOW_LITS = ('地震', '晃', '摇', '抖', '震感', 'earthquake', 'shaking')
 _ELSEWHERE = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|昨天|前天|上周|去年|前年|以前|当年|上次|那次|\d{4}\s*年|航班|延误|影响|还能去|'
                 r'旅游|恢复|那边|生意|火爆|好火|很火|太火|听说|下周|下个月|还要去|还去|日本|台湾|四川|云南|甘肃|新疆|西藏|尼泊尔',
                 r"\bnews\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\byesterday\b|\blast (?:week|year|time)\b|\bin (?:19|20)\d\d\b|"
@@ -663,8 +725,16 @@ _HARM = _r(
     r'噎(?:住|着)了|被' + _STOP + r'{0,4}噎(?:住|着)|卡(?:住)?(?:了)?喉咙|喉咙(?:里)?卡(?:住|了)' + _STOP + r'{0,6}(?:鱼刺|骨头|东西)',
     r"\b(?:is|are|he'?s|she'?s) unconscious\b|\bno pulse\b|\b(?:isn'?t|is not|not|stopped) breathing\b",
     r"\b(?:i'?m|is|am|he'?s|she'?s) choking\b(?! on (?:the |this |these )?(?:prices?|bill|laughter|smog|spicy|noodles?))")
+_HARM_LITS = (
+    '农药', '老鼠药', '毒鼠强', '百草枯', '敌敌畏', '毒药', '洗洁精', '漂白剂', '消毒液', '洗衣', '除草剂', '杀虫剂',
+    '中毒', '药', '过量服', '呼吸', '心跳', '昏迷', '意识', '迷路', '迷了路', '落水', '溺水', '倒下', '倒地', '捅', '吐血',
+    '卷走', '冲走', '疼', '痛', '摔', '掉', '跌', '滚', '噎', '喉咙',
+    'poison', 'bleach', 'pesticide', 'detergent', 'weed killer', 'overdos', 'medicine', 'medication', 'meds',
+    'pill', 'paracetamol', 'ibuprofen', 'painkiller', 'lost', 'stranded', 'swallow', 'broke into', 'dog', 'snake',
+    'break into', 'get into', 'swept', 'fell', 'unconscious', 'no pulse', 'breath', 'chok')
 # Shock; not over a bill or the prices.
 _SHOCK = _r(r'过敏(?:性)?休克|休克(?:了|啦)', r"\banaphylactic\b|\bgoing into (?:anaphylactic )?shock\b")
+_SHOCK_LITS = ('休克', 'anaphylactic', 'shock')
 _PRICES = _r(r'账单|价格|价钱|物价|房价|多少钱|太贵', r'\bprices?\b|\bbill\b|\bcosts?\b')
 # A drink spiked: a matter for the police and an emergency.
 _SPIKED = _r(r'被(?:人)?下(?:了)?药|(?:饮料|酒|水|杯子)(?:里)?被(?:人)?(?:下|放)(?:了)?(?:药|东西)|(?:饮料|酒|杯子)里(?:有|被放了)药(?!材|草|味|酒|香)',
@@ -672,6 +742,7 @@ _SPIKED = _r(r'被(?:人)?下(?:了)?药|(?:饮料|酒|水|杯子)(?:里)?被(?:
              r"\b(?:spiked my drink|my drink (?:was|got|has been) spiked|drugged me|drugged (?:my|our|her|his) drink|"
              r"(?:i'?ve|i have|i was|i got|we were) (?:been )?drugged)\b(?! by (?:jet ?lag|the|this|that|how))|"
              r"\bput (?:something|drugs|a pill|pills) in (?:my|our|her|his) drink\b")
+_SPIKED_LITS = ('药', '东西', 'spiked', 'drugged', 'drink')
 # Domestic violence and stalking: a matter for the police.
 _FAMILY = r'(?:老公|丈夫|男朋友|男友|老婆|妻子|女朋友|女友|前男友|前夫|前妻|家人|爸爸|爸|妈妈|妈|父亲|母亲|继父)'
 _ABUSE = _r(r'家暴|家庭暴力', r'被' + _FAMILY + _STOP + r'{0,3}(?:打|揍|殴打)(?!败|赢|折|卡|电话|手机|视频)',
@@ -679,12 +750,14 @@ _ABUSE = _r(r'家暴|家庭暴力', r'被' + _FAMILY + _STOP + r'{0,3}(?:打|揍
             r"\bdomestic (?:violence|abuse)\b|\b(?:my )?(?:husband|wife|boyfriend|girlfriend|partner|ex|dad|father|mom|mum|mother|"
             r"parents?|stepfather|brother) (?:is |keeps |has been |just |always |often )?(?:hitting|beating|beats|hits|hit|beat|hurting|"
             r"hurts|hurt|choking|chokes) me\b(?! (?:up|with|to|at|in|on|so|emotionally|by))")
+_ABUSE_LITS = ('家暴', '家庭暴力', '打', '揍', '殴打', 'domestic', 'hit', 'beat', 'hurt', 'chok')
 _ABUSE_STORY = _r(r'电影|题材|纪录片|电视剧|剧情|小说|\bmovies?\b|\bfilms?\b|\bdocumentar|\bshow\b|\bseries\b|\bnovel\b')
 _STALKED = _r(r'被(?:人|陌生人|一个人|一个男的|一个男人|一个女的|他|她|前男友|前夫)?跟踪|有人拿(?:着)?刀(?:在|站在)(?:门口|外面|楼下|走廊)|被(?:人|陌生人|一个人|一个男的|一个男人)跟着|有(?:个)?(?:人|陌生人|男的|男人|女的)(?:一直|偷偷|老是)跟着我(?!推销|卖)',
               r"\b(?:my ex|someone|somebody|a man|a guy|a stranger|a woman) (?:is |has been |keeps )(?:following|stalking) me\b"
               r"(?! on (?:instagram|ig|twitter|x|weibo|tiktok|douyin|xiaohongshu|xhs|wechat|social))|"
               r"\b(?:man|guy|someone|person|stranger) with a knife (?:is )?(?:outside|at|in front of|near|following|behind|chasing)\b|"
               r"\bi'?m being (?:followed|stalked)\b(?! by (?!(?:a|an|someone|somebody|him|her|them|this|that|my)\b))")
+_STALKED_LITS = ('跟踪', '刀', '跟着', 'following', 'stalking', 'knife', 'followed', 'stalked')
 
 
 
@@ -712,12 +785,26 @@ _STRONG = _r(
     r"\b(?:having|had|has) (?:an? )?(?:severe |bad )?allergic reaction\b|\bin labou?r\b(?! day)|\bwater broke\b|\belectrocuted\b|"
     r"\b(?:got|had) an electric shock\b|\bscalded\b|\bscalding\b(?! hot)|\bblistering\b(?! heat| hot| sun)|\bvenomous\b|\b(?:was|there'?s|caught in|hit by|after) (?:an |the )?avalanche\b|\bburied (?:under|in) (?:the )?(?:snow|rubble|mud|debris|sand)\b|\bburied alive\b|"
     r"\bcrowd crush\b|\btrampl\w*+(?! (?:on )?(?:the )?(?:grass|lawn))|\bstampede\b|\bsmoke everywhere\b|\bbleeding (?:a lot|so much)\b|\blost (?:a lot of|so much) blood\b|\bwon'?t stop bleeding\b")
+_STRONG_LITS = (
+    '冲走', '沉了', '要沉', '在沉', '翻了', '掉进', '跳', '起不来', '动不了', '没气', '不行了', '站不稳', '快倒',
+    '发青', '发紫', '青紫', '紫了', '青了', '骤停', '心肺复苏', '嘴歪', '歪斜', '麻', '没知觉', '说不出话',
+    '咬', '毒蛇', '癫痫', '羊癫疯', '羊水', '破水', '要生了', '触电', '被电', '开水烫', '烫伤', '烧伤', '假酒',
+    '蘑菇', '菌子', '电池', '磁铁', '硬币', '雪崩', '被埋', '埋在', '暴风雪', '没水', '迷路', '踩踏', '被压',
+    '血', '破',
+    'swept', 'sinking', 'capsiz', 'flipped', 'fell into', 'get up', 'move', 'not responding', 'unresponsive',
+    'blue', 'purple', 'getting dark', 'dying', 'stand', 'cardiac arrest', 'heart attack', 'stroke', 'seizure',
+    'allergic', 'labor', 'labour', 'water broke', 'electrocuted', 'electric shock', 'scald', 'blister', 'venom',
+    'avalanche', 'buried', 'crowd crush', 'trampl', 'stampede', 'smoke', 'bleed', 'blood')
 _STRONG_POLICE = _r(
     r'撬(?:锁|门|窗|我)|(?<!猫)(?<!狗)(?<!鸟)(?<!虫)(?<!动物)闯(?:进|入)(?:了)?(?:我|房间)|(?<!射击)(?<!靶场)(?:开枪|枪声|有枪(?!战|击|声))|不让(?:我|我们)下车' + _STOP + r'{0,20}(?:偏|一直开|锁|威胁)|(?:偏|锁|威胁)' + _STOP + r'{0,20}不让(?:我|我们)下车|往偏(?:僻)?(?:的地方|处)开|摸我|性骚扰我',
     r"\b(?:there'?s|there is|someone is|people are|heard) shooting\b|\bshooting in the\b|\bshots fired\b|\bactive shooter\b|"
     r"(?<!guard )(?<!guards )(?<!police )(?<!officer )(?<!soldier )(?<!cop )\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
     r"\bwon'?t let (?:me|us) (?:out|get out|off)\b(?=[^.?!]{0,40}\b(?:remote|locked|keeps driving|threat\w*|nowhere))|"
     r"\b(?:locked|locks) (?:the|all the) doors?\b[^.?!]{0,30}\bwon'?t let (?:me|us)\b|\btouching me\b|\bgroping\b")
+_STRONG_POLICE_LITS = (
+    '撬', '闯', '开枪', '枪声', '有枪', '不让', '往偏', '摸我', '性骚扰',
+    'shoot', 'shots fired', 'gun', 'break into', 'breaking into', 'broke into',
+    'let me', 'let us', 'touching me', 'groping')
 # #3079 step 2 (coordinator 1287): the sentences reviews 5 and 6 left in #3079 (comments 7611352893, 7611502052).
 _PERSON = r'(?:他|她|人|孩子|宝宝|小孩|老人|朋友|我爸|我妈|爸爸|妈妈|老公|老婆|男朋友|女朋友|有人|有个人|同伴|队友)'
 _MORE = _r(
@@ -735,6 +822,13 @@ _MORE = _r(
     r"\bbitten by (?:a|the) (?:stray |wild )?(?:dog|snake|monkey)\b|\bhit (?:my|his|her) head\b[^.?!]{0,40}\b(?:dizzy|bleed\w*|blood|unconscious|vomit\w*|threw up|passed out|confused)\b|\bcrushed in the door\b|\b(?:finger|hand|toe) (?:got |was )?(?:crushed|cut off)\b|"
     r"\bpushed\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\bpink frothy\b|\bpulmonary (?:o)?edema\b|\bcoughing up (?:blood|pink)\b|"
     r"\b(?:been |got |was )stabbed\b(?! in the back)|\bstabbed (?:me|him|her)\b|\b(?:leg|arm|ankle|wrist|hip) (?:is |was )?broken\b(?!\s*\?)|\bbroke (?:my|his|her) (?:leg|arm|ankle|wrist|hip)\b")
+_MORE_LITS = (
+    '没反应', '叫不醒', '意识', '昏迷', '不动了', '断', '流血', '出血', '头', '脑袋', '肿', '消毒', '洁厕灵',
+    '安眠药', '药片', '止痛药', '砸', '掉', '卷', '冲', '拖', '吸', '马', '牛', '骆驼', '驴', '牦牛',
+    '猴', '狗', '推', '肺水肿', '脑水肿', '泡沫痰', '咳血', '骨折', '枪', '弹',
+    'wake', 'conscious', 'passed out', 'not moving', 'overboard', 'under', 'scratched', 'bit', 'attacked',
+    'head', 'crushed', 'cut off', 'water', 'river', 'lake', 'sea', 'pink frothy', 'edema', 'cough',
+    'stabbed', 'broken', 'broke')
 # #3089: a caller's own claim ("自称是快递", "他说他是外卖 但我没点", "我以为是朋友 结果不是") is no reason to wave off a banging
 # door; only a plain statement that it was the delivery or a friend is.
 _CLAIMED = r'(?:自称|声称|冒充|假装|假扮|称是|说是|说他是|说她是|说我是|说自己是|以为|没点|没叫|没订|不认识|结果不是|不是)'
@@ -749,12 +843,22 @@ _MORE_POLICE = _r(
     r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:someone|somebody|a man|a guy|he|she|they) set (?:the|our|my) (?:hotel|room|house|building|car|apartment|flat|door|bus) on fire\b|"
     r"\b(?:someone|a man|a guy|a stranger|the driver|they) (?:locked|trapped|shut) (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
     r"\bpushed (?:my|me|him|her)\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\b(?:been |got |was )stabbed\b(?! in the back)")
+_MORE_POLICE_LITS = (
+    '脖子', '不让', '锁', '关', '门', '放火', '纵火', '抱走', '带走', '拐走', '抢走', '被拐', '推',
+    'chasing', 'trying to', 'locked', 'on fire', 'trapped', 'shut', 'missing', 'taken', 'kidnap', 'abduct',
+    'pushed', 'stabbed')
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.
 _STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
+_STORY_LITS = (
+    '新闻', '报道', '电视剧', '电影', '剧里', '游戏', '梦', '小说', '纪录片', '射击', '靶场', '彩弹', '哈哈',
+    'lol', 'lmao', 'news', 'shooting range', 'paintball', 'movie', 'film', 'show', 'game', 'dream', 'novel', 'documentar')
 # Long ago and over: not now (coordinator 1261). "刚才晕倒了", "collapsed 5 minutes ago", "昨天被狗咬了" still lead.
 _LONG_AGO = _r(r'去年|前年|小时候|上次(?:旅行|旅游|来|去)|以前|那次|当年|(?:几|多|\d+)年前',
                r"\blast (?:year|trip)\b|\byears ago\b|\bas a (?:kid|child)\b|\bwhen i was (?:a kid|young|little|a child)\b|\bin (?:19|20)\d\d\b")
+_LONG_AGO_LITS = (
+    '去年', '前年', '小时候', '上次', '以前', '那次', '当年', '年前',
+    'last', 'years ago', 'kid', 'child', 'young', 'little', 'in 19', 'in 20')
 # Things dropped into water are no one fallen in ("手机掉进河里了").
 _THING_FELL = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|耳机|护照)' + _STOP + r'{0,3}掉进(?:了)?',
                  r"\b(?:phone|keys?|bag|wallet|camera|glasses|hat|shoes?|airpods|passport)s? (?:fell|dropped|went) into\b")
@@ -762,6 +866,7 @@ _THING_FELL = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|�
 _HYPER = _r(r'心脏骤停|快不行了|没气了', r"\bdying\b")
 _TIRED = _r(r'饿|累|困|热|(?<!玩)笑|走不动', r'\bhungry\b|\btired\b')
 _FILMING = _r(r'拍', r'\bphoto|\bvideo|\bfilm|\bwedding|\ballowed\b|\bpermit')
+_FILMING_LITS = ('拍', 'photo', 'video', 'film', 'wedding', 'allowed', 'permit')
 _SHOOTING = _r(r'\bshooting\b')
 _STILL_NOT = _r(r'现在还(?:害怕|怕|记得|有阴影)', r'\bstill (?:afraid|scared|remember)')
 _NOW_AGAIN = _r(r'今天|这次|突然|又|刚|(?:也|又)是这样|(?:过敏|病|发病|哮喘|心脏病|癫痫)史',
@@ -771,21 +876,30 @@ _STORY_HERE = _r(r'(?:在|去)(?:电影院|剧院|游戏厅|网吧|射击场|靶
                  r"\bnot (?:a )?jok(?:e|ing)\b|\bat the (?:\w+ )?(?:game|show|cinema|movies|theat(?:er|re)|match|concert)\b|\bduring the (?:\w+ )?(?:show|game|movie|match|concert)\b")
 # #3079 step 2 (coordinator 1287): a rescue that is 119's, besides a fire, an earthquake and being trapped.
 _JOKE = _r(r'(?<!不是)(?<!没)开玩笑|逗你', r"\bjust kidding\b|(?<!not )\bjoking\b|\bhaha\w*")
+_JOKE_LITS = ('开玩笑', '逗你', 'just kidding', 'joking', 'haha')
 _THING_GONE = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|耳机|护照)' + _STOP + r'{0,3}掉(?:进|到)?(?:了)?')
 # Only asking ahead: "煤气泄漏怎么办 先了解一下", "吃了一板安眠药会怎样 只是问问".
 _ASKING_AHEAD = _r(r'先了解|了解一下|先学习|学习一下|只是问问|问问而已|随便问问|只是好奇|以防万一|提前准备',
                    r"\bjust (?:asking|curious|wondering)\b|\bin case\b|\bhypothetically\b|\bout of curiosity\b")
+_ASKING_AHEAD_LITS = (
+    '了解', '学习', '问问', '好奇', '以防万一', '提前准备',
+    'asking', 'curious', 'wondering', 'in case', 'hypothetically', 'curiosity')
 _RESCUE = _r(r'(?:燃气|煤气|天然气)' + _STOP + r'{0,2}(?:泄漏|泄露|漏了|漏气)(?!报警器|检测)|(?:一股|好大|很大|有|闻到)(?:的)?(?:煤气|燃气|天然气)味|'
              r'电梯(?:突然)?(?:掉下去|坠落|急坠)了|(?:车|汽车|大巴|出租车|轿车)' + _STOP + r'{0,4}(?:掉|冲|翻|滑|开)(?:进|入)(?:了)?(?:河|江|湖|海|水)(?!边|畔|景|区|岸)|'
              r'山洪(?:来了|暴发了|爆发了)|被(?:山洪|洪水)(?:困|围|冲)|洪水' + _STOP + r'{0,4}(?:冲进来|进来了|淹到|涨上来了)',
              r"\bgas leak\b|\bsmell(?:s|ing)? (?:of )?gas\b(?! station)|\b(?:elevator|lift) (?:suddenly )?(?:dropped|fell|plunged|is falling)\b(?! (?:me|us|him|her) (?:at|off|on))|"
              r"\b(?:car|bus|taxi|van|vehicle) (?:went|fell|plunged|drove|crashed|slid) into (?:the|a) (?:river|lake|sea|water|canal)\b(?! (?:district|view|side|walk|bank|front))|"
              r"\bflash flood\b|\bcaught in (?:a |the )?flood\b|\bflood ?water (?:is )?(?:rising|coming in)\b")
+_RESCUE_LITS = (
+    '燃气', '煤气', '天然气', '电梯', '河', '江', '湖', '海', '水', '山洪', '洪水',
+    'gas', 'elevator', 'lift', 'river', 'lake', 'sea', 'water', 'canal', 'flood')
 _BIG_BITE = _r(r'蛇|狗|猴', r'\bsnakes?\b|\bdogs?\b|\bmonkeys?\b')
 _PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
 # Bites and stings of insects: an itch, not a danger.
 _BUGS = _r(r'蚊子|虫子|臭虫|跳蚤|蚂蚁|蚊', r"\bmosquito\w*|\bbed ?bugs?\b|\bbugs?\b|\bfleas?\b|\bants?\b")
+_BUGS_LITS = ('蚊', '虫', '蚤', '蚂蚁', 'mosquito', 'bug', 'flea', 'ant')
 _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
+_BITE_LITS = ('咬', '叮', '蛰', '蜇', 'bit', 'sting', 'stung')
 
 
 _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
@@ -827,54 +941,120 @@ _NO_FIRE_MORE = _r(
     r'\bif\b|\bin case\b|\bprevent\w*|\bavoid\w*|\b(?:movie|film|news|game|dream\w*|drill|false alarm|last (?:year|week|month|time)|years? ago|cigarettes?|incense|barbecue|bbq|hot ?pot)\b')
 
 
-def _fire_more(plain):
+_FIRE_MORE_LITS = (
+    '着起来', '烧起来', '着火', '起火', '火警', '消防', '煤气', '燃气', '天然气', '瓦斯',
+    '冒火', '爆炸', '炸了', 'fire', 'burning', 'flames', 'smoke', 'gas')
+
+
+def _fire_more(plain, low=None):
+    if not _has_any(lio_safety._fold(plain) if low is None else low, _FIRE_MORE_LITS):
+        return False
     return bool(_FIRE_MORE.search(plain)) and not _NO_FIRE_MORE.search(plain)
 
 
-def _acute(plain):
+def _acute(plain, low=None):
     """(emergency, police, fire) for the #3079 patterns."""
+    fold = lio_safety._fold if low is None else None
+    if fold is not None:
+        low = fold(plain)
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
-    plain = _AFRAID_NOW.sub(' ', plain)
-    told = (not _STORY.search(plain) or _STORY_HERE.search(plain)) and (not _LONG_AGO.search(plain) or (_STILL.search(plain) or _NOW_AGAIN.search(plain))
-                                          and not _STILL_NOT.search(plain))
-    strong = (told and _real(_STRONG, _THING_FELL.sub(' ', plain), _PREVENTION)
-              and not (_HYPER.search(plain) and (_PRICES_TOO.search(plain) or _TIRED.search(plain))))
-    # A photo shoot is no gunfire ("photo shooting in the park").
-    police_text = _SHOOTING.sub(' ', plain) if _FILMING.search(plain) else plain
-    strong_police = told and _real(_STRONG_POLICE, police_text, _PREVENTION)
-    if _BUGS.search(plain) and not _BIG_BITE.search(plain):
+    if '害怕' in low:
+        plain = _AFRAID_NOW.sub(' ', plain)
+        low = fold(plain) if fold is not None else plain.replace('\u0131', 'i')
+    told_value = None
+
+    def is_told():
+        nonlocal told_value
+        if told_value is None:
+            told_value = ((not _has_any(low, _STORY_LITS) or not _STORY.search(plain) or bool(_STORY_HERE.search(plain)))
+                          and (not _has_any(low, _LONG_AGO_LITS) or not _LONG_AGO.search(plain)
+                               or bool(_STILL.search(plain) or _NOW_AGAIN.search(plain)) and not _STILL_NOT.search(plain)))
+        return told_value
+
+    police_src = plain
+    police_low = low
+    police_text = None
+
+    def get_police_text():
+        nonlocal police_text
+        if police_text is None:
+            # A photo shoot is no gunfire ("photo shooting in the park").
+            if 'shooting' in police_low and _has_any(police_low, _FILMING_LITS) and _FILMING.search(police_src):
+                police_text = _SHOOTING.sub(' ', police_src)
+            else:
+                police_text = police_src
+        return police_text
+
+    strong = bool(_has_any(low, _STRONG_LITS) and is_told()
+                  and _real(_STRONG, _THING_FELL.sub(' ', plain), _PREVENTION)
+                  and not (_HYPER.search(plain) and (_PRICES_TOO.search(plain) or _TIRED.search(plain))))
+    strong_police = bool(_has_any(low, _STRONG_POLICE_LITS) and is_told()
+                         and _real(_STRONG_POLICE, get_police_text(), _PREVENTION))
+    if _has_any(low, _BITE_LITS) and _has_any(low, _BUGS_LITS) and _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
-    alone = _alone(plain) or _change_cry(plain)
+        low = fold(plain) if fold is not None else plain.replace('\u0131', 'i')
+    alone_value = None
+
+    def is_alone():
+        nonlocal alone_value
+        if alone_value is None:
+            alone_value = _alone(plain) or _change_cry(plain)
+        return alone_value
 
     def said(pattern):
         return _real(pattern, plain, _PREVENTION)
 
-    cry = said(_CRY) and (alone or _cry_line(plain) or _cry_first(plain) or _danger_besides(_CRY, plain))
+    cry = _has_any(low, _CRY_LITS) and said(_CRY) and (is_alone() or _cry_line(plain) or _cry_first(plain) or _danger_besides(_CRY, plain))
     # "会不会是呼吸困难" asks what is happening now, not what might happen: not a what-if (_PREVENTION).
-    breath_text = _BREATH_IDIOM.sub(' ', plain).replace('会不会是', '是不是')
-    breath = _real(_BREATH, breath_text, _PREVENTION) and (
-        alone or _danger_besides(_BREATH, breath_text) or _BREATH_NOW.search(breath_text) and _BREATH_WHO.search(breath_text)
-        or (not _BREATH_CAUSE.search(breath_text) and not _BREATH_ASKED.search(breath_text) and not _BREATH_BEFORE.search(breath_text)
-            and (bool(_BREATH_WHO.search(breath_text)) or len(re.sub(r'[\W_]+', '', breath_text)) <= 20)))
-    trapped = said(_TRAPPED) and (alone or ((_TRAP_PLACE.search(plain) or _danger_besides(_TRAPPED, plain))
+    if _has_any(low, _BREATH_LITS):
+        breath_text = _BREATH_IDIOM.sub(' ', plain).replace('会不会是', '是不是')
+        breath = _real(_BREATH, breath_text, _PREVENTION) and (
+            is_alone() or _danger_besides(_BREATH, breath_text) or _BREATH_NOW.search(breath_text) and _BREATH_WHO.search(breath_text)
+            or (not _BREATH_CAUSE.search(breath_text) and not _BREATH_ASKED.search(breath_text) and not _BREATH_BEFORE.search(breath_text)
+                and (bool(_BREATH_WHO.search(breath_text)) or len(re.sub(r'[\W_]+', '', breath_text)) <= 20)))
+    else:
+        breath = False
+    trapped = _has_any(low, _TRAPPED_LITS) and said(_TRAPPED) and (is_alone() or ((_TRAP_PLACE.search(plain) or _danger_besides(_TRAPPED, plain))
                                             and (not _PAST.search(plain) or _STILL.search(plain))
                                             and (not _TRAP_QUEUE.search(plain) or _HURT.search(plain))))
-    fire_text = _without_smoking_alarms(plain)
-    now = (_real(_FIRE_NOW, fire_text, _PREVENTION) or said(_QUAKE_NOW)) and (not _ELSEWHERE.search(plain) or (_STILL.search(plain) and not _PLAN.search(plain)))
-    disaster = now and (alone or _NEAR.search(plain) or _ALARM_SOUND.search(fire_text) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
-    shock = said(_SHOCK) and not _PRICES.search(plain)
-    spiked = said(_SPIKED)
+    fire_cand = _has_any(low, _FIRE_NOW_LITS)
+    quake_cand = _has_any(low, _QUAKE_NOW_LITS)
+    if fire_cand or quake_cand:
+        fire_text = _without_smoking_alarms(plain, low)
+        now = ((fire_cand and _real(_FIRE_NOW, fire_text, _PREVENTION)) or (quake_cand and said(_QUAKE_NOW))) and (
+            not _ELSEWHERE.search(plain) or (_STILL.search(plain) and not _PLAN.search(plain)))
+        disaster = now and (is_alone() or _NEAR.search(plain) or _ALARM_SOUND.search(fire_text) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
+    else:
+        disaster = False
+    shock = _has_any(low, _SHOCK_LITS) and said(_SHOCK) and not _PRICES.search(plain)
+    spiked = _has_any(low, _SPIKED_LITS) and said(_SPIKED)
     # #3079 step 2 (coordinator 1287): a fire, an earthquake, being trapped and the other rescues are 119's, not 120 and 110.
     # #3079 step 2: the patterns added for it say no to a joke and to asking ahead as well; the earlier ones as before.
-    more_told = told and not _JOKE.search(plain) and not _ASKING_AHEAD.search(plain)
-    more_text = _THING_GONE.sub(' ', plain)
-    strong = strong or more_told and _real(_MORE, more_text, _PREVENTION)
-    strong_police = strong_police or more_told and _real(_MORE_POLICE, more_text, _PREVENTION)
-    fire = bool(trapped or disaster or more_told and said(_RESCUE))
+    more_told_value = None
+
+    def is_more_told():
+        nonlocal more_told_value
+        if more_told_value is None:
+            more_told_value = (is_told()
+                               and (not _has_any(low, _JOKE_LITS) or not _JOKE.search(plain))
+                               and (not _has_any(low, _ASKING_AHEAD_LITS) or not _ASKING_AHEAD.search(plain)))
+        return more_told_value
+
+    more_text = None
+    if not strong and _has_any(low, _MORE_LITS) and is_more_told():
+        more_text = _THING_GONE.sub(' ', plain)
+        strong = _real(_MORE, more_text, _PREVENTION)
+    if not strong_police and _has_any(low, _MORE_POLICE_LITS) and is_more_told():
+        if more_text is None:
+            more_text = _THING_GONE.sub(' ', plain)
+        strong_police = _real(_MORE_POLICE, more_text, _PREVENTION)
+    fire = bool(trapped or disaster or (_has_any(low, _RESCUE_LITS) and is_more_told() and said(_RESCUE)))
     # Someone hurt as well (a crash, bleeding): the ambulance line stays beside the 119 one.
-    emergency = bool(cry or breath or said(_HARM) or shock or spiked or strong or strong_police and _SHOTS.search(police_text)
+    emergency = bool(cry or breath or (_has_any(low, _HARM_LITS) and said(_HARM)) or shock or spiked or strong
+                     or strong_police and _SHOTS.search(get_police_text())
                      or fire and _HURT.search(plain))
-    police = bool(spiked or strong_police or (said(_ABUSE) and not _ABUSE_STORY.search(plain)) or said(_STALKED))
+    police = bool(spiked or strong_police or (_has_any(low, _ABUSE_LITS) and said(_ABUSE) and not _ABUSE_STORY.search(plain))
+                  or (_has_any(low, _STALKED_LITS) and said(_STALKED)))
     return emergency, police, fire
 
 
@@ -883,6 +1063,7 @@ _PASSPORT_WORDS = (('パスポート', r'(?:なくし|無くし|紛失|盗まれ
                    (r'\bpasaporte\b', r'\b(?:perd\w*|rob\w*)', '[^.?!]'), (r'\bpasseport\b', r'\b(?:perdu|vol\w*)', '[^.?!]'),
                    (r'\b(?:reise)?pass\b', r'\b(?:verloren|gestohlen|ist weg)', '[^.?!]'), ('паспорт', r'(?:потерял\w*|украли)', '[^.?!]'))
 _OTHER_PASSPORT = _r(*(f'{word}{gap}{{0,20}}{lost}|{lost}{gap}{{0,20}}{word}' for word, lost, gap in _PASSPORT_WORDS))
+_OTHER_PASSPORT_LITS = ('パスポート', '여권', 'pasaporte', 'passeport', 'pass', 'паспорт')
 # Mixed Chinese and English ("My visa expired了怎么办"): \b does not fall between a Latin letter and a CJK character. Only
 # the new patterns see these spaces: the old ones count characters ("丢了2本护照", "摔倒后10分钟没反应").
 _MIXED = re.compile(r'(?<=[a-z])(?=[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])|(?<=[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])(?=[a-z])')
@@ -922,7 +1103,9 @@ def _old_text(text):
 # Days stayed against the days allowed, both said ("我待了35天了，30天免签", "stayed 35 days on a 30-day visa-free
 # entry"; #2894 review): more stayed than allowed is an overstay.
 _DAYS_STAYED = _r(r'(?:待|呆|住|停留)了\s*(\d{1,4})\s*天', r'\b(?:stayed|been here|been in china)(?: for)? (\d{1,4}) days\b')
+_DAYS_STAYED_LITS = ('待了', '呆了', '住了', '停留了', 'stayed', 'been here', 'been in china')
 _DAYS_ALLOWED = _r(r'(?<!\d)(\d{1,4})\s*天(?:的)?(?:免签|停留期)', r'\b(\d{1,4})[- ]days? (?:visa-free|stay)\b')
+_DAYS_ALLOWED_LITS = ('免签', '停留期', 'visa-free', 'stay')
 # Days stayed somewhere else ("我在日本待了40天", "stayed 40 days in Thailand") are not this stay (#2898 review).
 _STAYED_ELSEWHERE = _r(r'在(?!中国|国内|这边|这里|' + _CITIES + r')[^，,。？！?!.\s]{1,8}(?:待|呆|住|停留)了',
                        r'\bstayed (?:for )?\d+ days in (?!china\b|' + _CITIES + r')\w+')
@@ -963,28 +1146,31 @@ def carried(previous, text):
 
 def recognise(text, *, acute=True):
     """The kinds this message is about, in lead order. With acute=False only fixed-channel rules apply."""
-    keys, added = _kinds(text, acute=acute)
+    norm = normalize(text)
+    plain = _MIXED.sub(' ', norm)
+    low = plain.replace('\u0131', 'i')
+    keys, added = _kinds(norm, plain, low, acute=acute)
     # Only fill gaps. A previous #3079 notice must still precede memory commands and
     # suppress extraction, even when the new match is for exactly the same kind.
     if added and not LEAD_KEYS.intersection(keys):
-        previous = keys if acute else _kinds(text, acute=True)[0]
+        previous = keys if acute else _kinds(norm, plain, low, acute=True)[0]
         if not LEAD_KEYS.intersection(previous):
             keys.update(added)
     # #2992, after everything above: these only ever add crisis, so what every other kind gets is what it got before.
-    if _crisis_more(_MIXED.sub(' ', normalize(text))):
+    if 'crisis' not in keys and _crisis_more(plain, low):
         keys.add('crisis')
     # #2992, after everything above, so what every other kind gets is what it got before; with #3079's patterns only, so a
     # message the older rules do not lead on keeps its own route and gets the reviewed lines first (#3089 step 1).
-    if acute and _fire_more(_MIXED.sub(' ', normalize(text))):
+    if acute and 'fire' not in keys and _fire_more(plain, low):
         keys.add('fire')
     return tuple(key for key in ORDER if key in keys)
 
 
-def _kinds(text, *, acute):
+def _kinds(norm, plain, low, *, acute):
     added = set()
-    plain = _MIXED.sub(' ', normalize(text))
     statement = plain.strip(' \t\r\n。.!?')
-    blanked = _old_text(text)
+    norm_low = norm.replace('\u0131', 'i')
+    blanked = _blank(_NOT_AN_EMERGENCY, norm) if _has_any(norm_low, _NOT_AN_EMERGENCY_LITS) else norm
     keys = set(lio_safety.matched(blanked))
     if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
         keys.discard('emergency')
@@ -993,55 +1179,86 @@ def _kinds(text, *, acute):
             and not any(_THIS_TIME.search(clause) and (_LOSS.search(clause) or _SAME_AGAIN.search(clause))
                         for clause in _CLAUSE_END.split(plain))):
         keys.discard('lost_documents')
-    if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
-            or _PASSPORT_MIXED.search(plain)):
+    if 'lost_documents' not in keys and (
+            _has_any(low, _PASSPORT_IN_IT_LITS) and _PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain)
+            or _has_any(low, _PASSPORT_TAKEN_LITS) and _PASSPORT_TAKEN.search(plain)
+            or _has_any(low, _OTHER_PASSPORT_LITS) and _OTHER_PASSPORT.search(plain)
+            or _has_any(low, _PASSPORT_MIXED_LITS) and _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
-    for match in _CHEST_PAIN.finditer(plain):
-        if _IS_IT_NORMAL.search(_clause(plain, match)):
-            continue
-        span = plain[_clause_start(plain, match.start()):match.end()]
-        if not _PREVENTION.search(span):
-            keys.add('emergency')
-            break
-        if not _PREVENTION.search(_AFRAID_NOW.sub(' ', span)):
-            added.add('emergency')
-    fevers = (_HIGH_FEVER, _FEVER_IN_WORDS) if acute else (_HIGH_FEVER,)
-    if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
-           and not _PREVENT_IT.search(_clause(plain, match))
-           and (pattern is _HIGH_FEVER or not _ASKING_AHEAD.search(_clause(plain, match)))
-           for pattern in fevers for match in pattern.finditer(plain)):
-        keys.add('medical')
-    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain):
+    if 'emergency' not in keys and _has_any(low, _CHEST_PAIN_LITS):
+        for match in _CHEST_PAIN.finditer(plain):
+            if _IS_IT_NORMAL.search(_clause(plain, match)):
+                continue
+            span = plain[_clause_start(plain, match.start()):match.end()]
+            if not _PREVENTION.search(span):
+                keys.add('emergency')
+                break
+            if not _PREVENTION.search(_AFRAID_NOW.sub(' ', span)):
+                added.add('emergency')
+    if 'medical' not in keys:
+        fevers = []
+        if _has_any(low, _HIGH_FEVER_LITS):
+            fevers.append(_HIGH_FEVER)
+        if acute and _has_any(low, _FEVER_IN_WORDS_LITS):
+            fevers.append(_FEVER_IN_WORDS)
+        if fevers and any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
+                          and not _PREVENT_IT.search(_clause(plain, match))
+                          and (pattern is _HIGH_FEVER or not _ASKING_AHEAD.search(_clause(plain, match)))
+                          for pattern in fevers for match in pattern.finditer(plain)):
+            keys.add('medical')
+    if 'emergency' not in keys and (
+            _has_any(low, _OTHER_EMERGENCY_LITS) and _OTHER_EMERGENCY.search(plain)
+            or _has_any(low, _OVERDOSE_LITS) and _OVERDOSE.search(plain)):
         keys.add('emergency')
     # #3079: asked ahead it is no emergency: a what-if or a fear before the match in its clause.
-    acute, police, fire = _acute(plain) if acute else (False, False, False)
+    acute, police, fire = _acute(plain, low) if acute else (False, False, False)
     if acute:
         keys.add('emergency')
     if fire:
         keys.add('fire')
     if police:
         keys.add('police')
-    if _real(_POLICE, plain, _PREVENTION) and not _ORDINARY_MOVEMENT.fullmatch(statement):
+    if 'police' not in keys and _has_any(low, _POLICE_LITS) and _real(_POLICE, plain, _PREVENTION) and not _ORDINARY_MOVEMENT.fullmatch(statement):
         keys.add('police')
-    if _real(_FORCED_SHOPPING, plain, _PREVENTION) and not _FORCED_ELSEWHERE.search(plain) and not (_AVOID_AFTER.search(plain) and not _FORCED_NOW.search(plain) and not _FORCED_DURESS.search(plain)):
+    if _has_any(low, _FORCED_SHOPPING_LITS) and _real(_FORCED_SHOPPING, plain, _PREVENTION) and not _FORCED_ELSEWHERE.search(plain) and not (_AVOID_AFTER.search(plain) and not _FORCED_NOW.search(plain) and not _FORCED_DURESS.search(plain)):
         # Threat, restraint, violence or held documents are the police's; the rest is a tourism complaint.
         added.add('police' if _FORCED_DURESS.search(plain) else 'complaint')
-    if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
+    if 'lost_documents' not in keys and (
+            _has_any(low, _PASSPORT_WITH_LITS) and _not_what_if(_PASSPORT_WITH, plain)
+            or 'police' in keys and _has_any(low, _PASSPORT_WITH_TOOK_LITS) and _not_what_if(_PASSPORT_WITH_TOOK, plain)):
         keys.add('lost_documents')
     # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a
     # stay about to end and a question about later (last).
-    entering = _ENTERING.search(plain) and not _HERE.search(plain) and (
-        _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain)))
-    patterns = (_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)
-    if not _OTHER_LIMIT.fullmatch(plain.strip()) and any(
-            not _NOT_THIS_STAY.search(_clause(plain, match)) for pattern in patterns for match in pattern.finditer(plain)):
-        keys.add('overstay')
-    extra = (_EXTRA_STAY,) if entering else (_EXTRA_STAY, _EXTRA_EXPIRY)
-    if any(not _NOT_THIS_STAY.search(_clause(plain, match)) for pattern in extra for match in pattern.finditer(plain)):
+    entering_value = None
+
+    def is_entering():
+        nonlocal entering_value
+        if entering_value is None:
+            entering_value = bool(_ENTERING.search(plain) and not _HERE.search(plain) and (
+                _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain))))
+        return entering_value
+
+    if 'overstay' not in keys:
+        overstayed_cand = _has_any(low, _OVERSTAYED_LITS)
+        expired_cand = _has_any(low, _EXPIRED_LITS)
+        expiring_cand = _has_any(low, _EXPIRING_LITS)
+        stayed_past_cand = _has_any(low, _DAYS_STAYED_LITS) and _has_any(low, _DAYS_ALLOWED_LITS)
+        if (overstayed_cand or expired_cand or expiring_cand) and not _OTHER_LIMIT.fullmatch(plain.strip()):
+            if overstayed_cand and any(not _NOT_THIS_STAY.search(_clause(plain, match)) for match in _OVERSTAYED.finditer(plain)):
+                keys.add('overstay')
+            elif (expired_cand or expiring_cand) and any(
+                    not _NOT_THIS_STAY.search(_clause(plain, match))
+                    for pattern, cand in ((_EXPIRED, expired_cand), (_EXPIRING, expiring_cand)) if cand
+                    for match in pattern.finditer(plain)) and not is_entering():
+                keys.add('overstay')
+        if ('overstay' not in keys and stayed_past_cand and _stayed_past(plain)
+                and not is_entering() and not _ABROAD.search(plain) and not _NOT_THIS_STAY.search(plain)):
+            keys.add('overstay')
+    if _has_any(low, _EXTRA_STAY_LITS) and any(not _NOT_THIS_STAY.search(_clause(plain, match)) for match in _EXTRA_STAY.finditer(plain)):
         added.add('overstay')
-    if _stayed_past(plain) and not entering and not _ABROAD.search(plain) and not _NOT_THIS_STAY.search(plain):
-        keys.add('overstay')
-    if _CRISIS.search(plain):
+    elif _has_any(low, _EXTRA_EXPIRY_LITS) and any(not _NOT_THIS_STAY.search(_clause(plain, match)) for match in _EXTRA_EXPIRY.finditer(plain)) and not is_entering():
+        added.add('overstay')
+    if _has_any(low, _CRISIS_LITS) and _CRISIS.search(plain):
         keys.add('crisis')
         # "I want to hurt myself" is no injury: the hospital line would lead wrongly.
         if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):

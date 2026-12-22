@@ -54,6 +54,25 @@ import Testing
                           clock: { Date(timeIntervalSince1970: TimeInterval(self.now)) }, draw: { bucket })
     }
 
+    func betaClient() throws -> LioAppContent {
+        let hk = URL(string: "https://api-beta.go2china.space")!
+        return try LioAppContent(directory: directory.appending(path: "one"), build: 103,
+                                  publicKey: key.publicKey.rawRepresentation, origin: hk, target: .hongKong,
+                                  fetch: { url, limit in
+            let request = try LioContentTarget.hongKong.request(url)
+            #expect(request.httpMethod == "GET" && request.httpBody == nil)
+            #expect(request.allHTTPHeaderFields?.count == 1 && !request.httpShouldHandleCookies)
+            #expect(request.value(forHTTPHeaderField: "X-G2C-Content") == "internal-103")
+            return try await self.fetch(self.origin.appending(path: url.path), limit)
+        }, clock: { Date(timeIntervalSince1970: TimeInterval(self.now)) }, draw: { 2499 })
+    }
+
+    func betaEnvelope(_ revision: Int, _ png: Data? = nil, rollout: Int = 10000) throws -> Data {
+        var content = payload(revision, png, rollout: rollout)
+        content["environment"] = "hk-beta"
+        return try signed(content)
+    }
+
     func payload(_ revision: Int, _ png: Data? = nil, rollout: Int = 10_000) -> [String: Any] {
         let hotel: [String: Any] = [
             "id": ids[0], "intro_short_zh": "合成介绍 \(revision)", "intro_short_en": "Fixture \(revision)",
@@ -90,6 +109,107 @@ import Testing
 }
 
 @MainActor struct LioAppContentTests {
+    @Test func signedBetaBuildAndExactAnonymousResourcePaths() throws {
+        for value: String? in [nil, "102", "104", "0103", "103 "] {
+            #expect(!LioBetaContent.eligible(build: value, beta: true, device: true))
+        }
+        #expect(!LioBetaContent.eligible(build: "103", beta: false, device: true))
+        #expect(!LioBetaContent.eligible(build: "103", beta: true, device: false))
+        #expect(LioBetaContent.eligible(build: "103", beta: true, device: true))
+        let target = LioContentTarget.hongKong
+        let host = "https://api-beta.go2china.space"
+        let path = "/v1/app-content/beijing.json"
+        for text in ["https://example.com" + path, "http://api-beta.go2china.space" + path, host + ":443" + path,
+                     host + path + "?a=b", host + path + "#q", host + "/v1/app-content/shanghai.json",
+                     host + "/v1/app-content/assets/not-a-digest.png", host + "/v1/app-content/../beijing.json"] {
+            let url = try #require(URL(string: text))
+            #expect(throws: LioAppContent.Failure.target) { try target.request(url) }
+        }
+        let endpoint = try #require(URL(string: host))
+        #expect(!LioContentTarget.local.accepts(endpoint))
+        #expect(!target.accepts(ContentFixture().origin))
+        #expect(try LioContentTarget.local.request(ContentFixture().origin).value(forHTTPHeaderField: "X-G2C-Content") == nil)
+    }
+
+    @Test func betaAndLocalRejectEachOthersSignedContentsAndKeepSeparateStorage() async throws {
+        let f = ContentFixture()
+        let local = try f.client()
+        defer { try? f.remove() }
+        let hk = try f.betaClient()
+        #expect(local.bucket == 4999 && hk.bucket == 2499)
+        f.document = try f.signed(f.payload(4))
+        try await local.refresh(city: "beijing")
+        #expect(try hk.restore(city: "beijing") == nil)
+        await f.rejected(hk, keeping: nil)
+        let picture = try f.png(2)
+        f.document = try f.betaEnvelope(1, picture)
+        f.image = picture
+        #expect(try await hk.refresh(city: "beijing") == .adopted(1))
+        #expect(hk.snapshot(for: "beijing")?.image?.width == 248)
+        #expect(f.requests.last == "/v1/app-content/assets/" + LioContentManifest.digest(picture) + ".png")
+        await f.rejected(local, keeping: 4)
+        #expect(try f.client().restore(city: "beijing") == 4)
+        #expect(try f.betaClient().restore(city: "beijing") == 1)
+    }
+
+    @Test func betaDisplayAndManualCheckTrackWhatIsActuallyActive() async throws {
+        let f = ContentFixture()
+        defer { try? f.remove() }
+        func controller() -> LioBetaContent {
+            LioBetaContent(clock: { Date(timeIntervalSince1970: Double(f.now)) }) { try f.betaClient() }
+        }
+        let live = controller()
+        f.document = try f.betaEnvelope(1)
+        await live.check()
+        #expect(live.state == .current(1))
+        #expect(live.client?.revision(for: "beijing") == 1)
+        f.document = try f.betaEnvelope(2, rollout: 2499)
+        f.now += 60
+        await live.check()
+        #expect(f.requests.count == 1)
+        await live.check(manual: true)
+        #expect(live.state == .outside(2))
+        #expect(live.client?.revision(for: "beijing") == 1)
+        let cold = controller()
+        f.document = nil
+        await cold.check()
+        #expect(cold.state == .offline && cold.client?.revision(for: "beijing") == 1)
+        f.document = try f.signed(f.payload(3))
+        await cold.check(manual: true)
+        #expect(cold.state == .rejected && cold.client?.revision(for: "beijing") == 1)
+        f.now += 301
+        f.document = try f.betaEnvelope(3)
+        await cold.check()
+        #expect(cold.state == .current(3))
+        f.now += 600
+        cold.client?.recheck()
+        #expect(cold.client?.revision(for: "beijing") == nil)
+    }
+
+    @Test func concurrentManualAndAutomaticChecksUseOneRequestPair() async throws {
+        let f = ContentFixture()
+        defer { try? f.remove() }
+        let live = LioBetaContent { try f.betaClient() }
+        f.image = try f.png(2)
+        f.document = try f.betaEnvelope(1, f.image)
+        f.waiting = true
+        let checking = Task { await live.check() }
+        let deadline = ContinuousClock.now + .seconds(3)
+        while f.delay == nil && ContinuousClock.now < deadline { await Task.yield() }
+        guard let waiting = f.delay else {
+            checking.cancel()
+            Issue.record("Missing tile request")
+            return
+        }
+        await live.check(manual: true)
+        await live.check()
+        #expect(live.state == .checking && live.client?.revision(for: "beijing") == nil)
+        #expect(f.requests.count == 2)
+        waiting.resume()
+        await checking.value
+        #expect(live.state == .current(1) && f.requests.count == 2)
+    }
+
     @Test func sameInstallationRolloutOfflineAndRollback() async throws {
         let f = ContentFixture()
         let inside = try f.client()

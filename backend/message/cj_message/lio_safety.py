@@ -203,6 +203,38 @@ REQUIREMENTS = (
         # gets both, as before.
         yields_to=(_SEVERE_ALLERGY, re.compile(_ALLERGY_ASKED_AHEAD, _I))),
 )
+# Over-approximation pre-filters for REQUIREMENTS[i].question (every tuple must cover all top-level branches
+# after _fold(); verified by re._parser AST prover in test_lio_safety_gate_prefilter.py).
+def _fold(text):
+    # U+0130 ('İ', whose casefold() expands to 'i\u0307') and U+0131 ('ı') both match ASCII 'i' under re.I.
+    return text.replace('\u0130', 'i').casefold().replace('\u0131', 'i')
+
+
+_QUESTION_LITS = {
+    id(REQUIREMENTS[0]): (
+        '晕倒', '昏倒', '晕过去', '昏过去', '晕厥', '昏迷', '不省人事', '呼吸', '叫不醒', '反应',
+        '心脏病', '心梗', '胸口疼', '胸痛', '胸闷', '中风', '大出血', '抽搐', '急救', '救护车',
+        '噎住', '溺水', '中毒', 'unresponsive', 'collaps', 'faint', 'unconscious', 'blacked out',
+        'breathing', 'heart attack', 'seizure', 'choking', 'chest pain', 'bleeding', 'ambulance',
+        'first aid', 'overdose', 'poison', 'drown', 'passed out', 'stroke'),
+    id(REQUIREMENTS[1]): (
+        '过敏性休克', 'anaphyla', '喉咙', '嗓子', '舌头', '呼吸', '喘', '上不来气', '透不过气', '肿',
+        'throat', 'tongue', 'breath', 'swell', 'swollen', 'wheez'),
+    id(REQUIREMENTS[2]): (
+        '撞', '车祸', '烫伤', '烧伤', '中暑', 'hit by a ', 'car accident', 'stroke', 'burn'),
+    id(REQUIREMENTS[3]): (
+        '护照', '证件', '签证', 'passport'),
+    id(REQUIREMENTS[4]): (
+        '看病', '看医生', '就医', '医院', '诊所', '发烧', '发热', '腹泻', '拉肚子', '呕吐',
+        '生病', '不舒服', '受伤', '摔伤', '牙疼', 'doctor', 'hospital', 'clinic', 'fever',
+        'diarrh', 'vomit', 'injur', 'toothache', 'sick', 'ill', 'unwell', 'hurt'),
+    id(REQUIREMENTS[5]): (
+        '过敏', '忌口', '清真', '素食', '吃素', '不吃', '麸质', '乳糖不耐',
+        'allerg', 'halal', 'kosher', 'vegetarian', 'vegan', 'gluten', 'lactose', 'nut-free',
+        'no pork', 't eat'),
+}
+
+
 # "别报警" or "don't call the police" does not count as advising it.
 _NEGATION = re.compile(r'(?:别|不要|不用|无需|不必|没必要)\s*$|\b(?:don[’\x27]t|do not|no need to|never)\s+(?:\w+\s+){0,2}$', _I)
 
@@ -220,28 +252,36 @@ def safety_lines_enabled():
     return value == '1'
 
 
-def _applies(requirement, question):
+def _applies(requirement, question, low=None):
+    lits = _QUESTION_LITS.get(id(requirement))
+    if lits is not None:
+        if low is None:
+            low = _fold(question)
+        if not any(lit in low for lit in lits):
+            return False
     if not requirement.question.search(question):
         return False
     if requirement.unless is not None and requirement.unless.search(question):
         return False
     if requirement.yields_to is not None:
         other, keep = requirement.yields_to
-        return not (_applies(other, question) and not keep.search(question))
+        return not (_applies(other, question, low) and not keep.search(question))
     return True
 
 
 def matched(question):
-    return tuple(dict.fromkeys(requirement.key for requirement in REQUIREMENTS if _applies(requirement, question)))
+    low = _fold(question)
+    return tuple(dict.fromkeys(requirement.key for requirement in REQUIREMENTS if _applies(requirement, question, low)))
 
 
 def supplement(question, answer, locale):
     """The fixed lines to append for missing essentials, or '' when nothing is missing."""
     if locale not in ('zh', 'en'):
         return ''
+    low = _fold(question)
     lines = []
     for requirement in REQUIREMENTS:
-        if not _applies(requirement, question):
+        if not _applies(requirement, question, low):
             continue
         for pattern, line in requirement.essentials:
             text = line[locale]

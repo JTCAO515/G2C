@@ -11,7 +11,8 @@ from fastapi import HTTPException
 from fastapi.responses import HTMLResponse
 from starlette.datastructures import QueryParams
 
-from . import pages
+from . import hk_desk_pages, pages
+from .hk_desk_requests import Desk
 from .server_switch_review import REASONS, TARGETS, Application, Decision, Receipt, ReviewInbox, State
 from .store import Session, Store
 
@@ -98,7 +99,7 @@ def _detail(item: Entry, status: str, evidence: str, actions: str) -> str:
 
 
 def catalogue_page(session: Session, params: QueryParams, now: float,
-                   inbox: ReviewInbox | None, *, applicant: bool) -> HTMLResponse:
+                   inbox: ReviewInbox | None, *, applicant: bool, hk: Desk | None = None) -> HTMLResponse:
     filters = {name: params.get(name, "").strip() for name in (*FILTERS, "q")}
     raw_page = params.get("page", "1")
     if (len(params.multi_items()) != len(params) or set(params) - {*filters, "page", "key"}
@@ -113,6 +114,8 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
     for item in ENTRIES:
         receipt = receipts.get(item.key)
         status = receipt.current(now) if receipt else State.UNKNOWN
+        if hk and item.key in hk_desk_pages.ROLES:
+            status, _ = hk_desk_pages.reading(hk, item.key)
         if (item.matches(filters["q"])
                 and filters["environment"] in ("", item.environment)
                 and filters["module"] in ("", item.module)
@@ -145,6 +148,10 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
             receipt = receipts.get(item.key)
             evidence = receipt.evidence(now) if receipt else "尚未接入"
             actions = _review_controls(session, inbox if applicant else None, receipt, requests.get(item.key), status)
+            if hk and item.key in hk_desk_pages.ROLES:
+                _, evidence = hk_desk_pages.reading(hk, item.key)
+                if item.key in TARGETS:
+                    actions = f'<a href="{hk_desk_pages.PATH}">查看香港 Beta 申请与回执</a>'
             detail = _detail(item, status, evidence, actions)
     links = []
     if number > 1:
@@ -156,6 +163,8 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
         rows.append(f'<p class="switch-empty">没有匹配的开关。<a href="{PATH}">清除筛选</a></p>')
     count_ios = sum(item.source == "iOS" for item in ENTRIES)
     banner = ""
+    if hk:
+        banner = f'<p class="notice"><a href="{hk_desk_pages.PATH}">香港 Beta 申请与回执 →</a>　{hk.problem}</p>'
     if inbox:
         pending = sum(item.decision == Decision.PENDING for item in requests.values())
         banner = f"""
