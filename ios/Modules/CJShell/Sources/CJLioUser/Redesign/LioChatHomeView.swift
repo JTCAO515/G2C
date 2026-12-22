@@ -23,6 +23,12 @@ struct LioChatHomeView: View {
     let useDraft: (String) -> Void
     /// #3432 (`G2C_RD_NO_HOME_PILLS_ENABLED`): off removes the Eat/Go/See/Stay row; the input asks the same questions.
     var showsShortcuts = LioRedesignFlags.current.showsChatHomeShortcuts
+    /// True when opening an existing conversation or restoring history (never repeat the welcome card).
+    var hasRestoredHistory = false
+    /// Suppresses daytime recommendation banners while the traveller is handling an urgent issue.
+    var urgentActive = false
+    /// Account-scoped key namespace for local banner/welcome dismissals.
+    var dismissScope = "local"
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -35,6 +41,8 @@ struct LioChatHomeView: View {
     /// #2328: the lion's pose; a shortcut tap changes it and makes the lion hop.
     @State private var pose: LioChatHomePose = .hello
     @State private var hops = 0
+    @State private var dismissedBannerKeys: Set<String> = []
+    @State private var welcomeDismissed = false
 
     private struct TripRead {
         let model: LioTripHomeModel
@@ -60,9 +68,40 @@ struct LioChatHomeView: View {
     var body: some View {
         TimelineView(.everyMinute) { clock in
             let context = tripDisplay(at: clock.date)
+            let showWelcome = context.map {
+                LioWelcomeEntry.shouldShow(
+                    hasRestoredHistory: hasRestoredHistory,
+                    hasTrip: $0.hasTrip,
+                    dismissed: welcomeDismissed || LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
+                )
+            } ?? false
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                if let now = context?.now {
-                    LioNowStrip(copy: now, action: openTrip)
+                if let banner = context?.banner,
+                   banner.situation != .firstUse,
+                   !dismissedBannerKeys.contains(banner.dismissalKey.rawValue),
+                   !LioStageBannerDismissals.isDismissed(banner.dismissalKey, scope: dismissScope) {
+                    LioStageBannerView(
+                        copy: banner,
+                        language: language,
+                        open: { if banner.actionOpensTrips { openTrip() } },
+                        dismiss: {
+                            LioStageBannerDismissals.dismiss(banner.dismissalKey, scope: dismissScope)
+                            dismissedBannerKeys.insert(banner.dismissalKey.rawValue)
+                        }
+                    )
+                } else if showWelcome {
+                    LioWelcomeEntryCard(
+                        language: language,
+                        select: { entry in
+                            LioStageBannerDismissals.dismissWelcome(scope: dismissScope)
+                            welcomeDismissed = true
+                            useDraft(entry.starterDraft(language))
+                        },
+                        skip: {
+                            LioStageBannerDismissals.dismissWelcome(scope: dismissScope)
+                            welcomeDismissed = true
+                        }
+                    )
                 }
                 // SPEC §10: after signing in, the lion with the greeting rows, then the shortcuts.
                 // Only the shortcut row changes the pose, so without it the lion keeps its greeting.
@@ -70,7 +109,7 @@ struct LioChatHomeView: View {
                     .lioHandoffEntrance(.greetingRow)
                     .lioHandoffFocus()
                 Group {
-                    if showsShortcuts {
+                    if showsShortcuts && !showWelcome {
                         shortcuts
                     }
                     if let context {
@@ -82,6 +121,7 @@ struct LioChatHomeView: View {
         }
         .task(id: Refresh(store: tripStore?.id, tab: router?.tab, active: scenePhase == .active, language: language)) {
             guard scenePhase == .active, router?.tab == .chat || router == nil else { return }
+            welcomeDismissed = LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
             let model = LioTripHomeModel(store: tripStore)
             let tools = LioTripHomeTools.fromBuild(messageDirectory: messageDirectory, isCurrent: sessionIsCurrent,
                 arrival: LioTripHomeArrival.fromBuild(language: language),
@@ -92,7 +132,7 @@ struct LioChatHomeView: View {
         .accessibilityIdentifier("lio.chat-home")
     }
 
-    private func tripDisplay(at date: Date) -> (now: LioNowStripCopy?, ideaCity: String?)? {
+    private func tripDisplay(at date: Date) -> (hasTrip: Bool, banner: LioStageBannerCopy?, ideaCity: String?)? {
         guard let trip, trip.model.storeID == tripStore?.id else { return nil }
         let profile = trip.model.profile
         let timeZone = TimeZone.current
@@ -105,8 +145,17 @@ struct LioChatHomeView: View {
             business: trip.tools.business, routableTools: routableTools))
         let city = profile?.cityID.flatMap(LioMetroCity.named)
         let label = city?.name(in: language) ?? checklist.plan?.title ?? language.text("Your China trip", "这趟中国之行")
-        let now = LioNowStripCopy(checklist: checklist, city: label, now: date, timeZone: timeZone, language: language)
-        return (now, now == nil ? "beijing" : city?.id)
+        let banner = LioStageBannerCopy.resolve(
+            hasRestoredHistory: hasRestoredHistory,
+            checklist: checklist,
+            city: label,
+            now: date,
+            timeZone: timeZone,
+            language: language,
+            hotelSaved: trip.hasHotel == true,
+            urgentActive: urgentActive
+        )
+        return (checklist.hasTrip, banner, checklist.hasTrip ? city?.id : "beijing")
     }
 
     @ViewBuilder private func ideas(city: String?) -> some View {

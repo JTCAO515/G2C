@@ -346,7 +346,10 @@ public struct LioHome<MenuContent: View>: View {
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }))
         let savedPlansModel = LioSavedPlansModel(store: plans)
         _savedPlans = State(initialValue: savedPlansModel)
-        let initialTab = LioLandingTab.initial(trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans))
+        let initialTab = LioLandingTab.initial(
+            trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans),
+            policy: .preferChat
+        )
         _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: showsTools))
         self.toolsSessionIsCurrent = toolsSessionIsCurrent
         self.answerFeedback = LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil
@@ -1006,7 +1009,10 @@ public struct LioHome<MenuContent: View>: View {
                                     useDraft: {
                                         setDraft($0)
                                         typing = true
-                                    })
+                                    },
+                                    hasRestoredHistory: selectedChat != nil || conversation.nextBefore != nil || opening != .beforeNext,
+                                    urgentActive: showsEmergencySupport,
+                                    dismissScope: LioStageBannerDismissals.scope(for: messageDirectory))
                         .id(tripHomeStore?.id)
                 } else {
                     if opening == .beforeNext { openingMessage }
