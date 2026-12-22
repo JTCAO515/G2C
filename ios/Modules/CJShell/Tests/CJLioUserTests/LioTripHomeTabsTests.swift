@@ -442,6 +442,8 @@ struct LioTripHomeTabsTests {
     private static func journeyJSON(
         journeyID: String = "j-1",
         tripID: String? = "trip-j-1",
+        tripVersion: Int = 1,
+        tripTitleSuffix: String = "",
         proposalRef: String? = "p-1"
     ) throws -> String {
         let tripObject: Any
@@ -449,12 +451,15 @@ struct LioTripHomeTabsTests {
             let data = try Data(contentsOf: repoRoot.appendingPathComponent("contracts/trip/structured-examples.4.json"))
             let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
             let cases = try #require(file["cases"] as? [String: [String: Any]])
-            let content = try #require(cases["matched"]?["content"] as? [String: Any])
+            var content = try #require(cases["matched"]?["content"] as? [String: Any])
+            if !tripTitleSuffix.isEmpty, let title = content["title"] as? String {
+                content["title"] = title + tripTitleSuffix
+            }
             let contentData = try JSONSerialization.data(withJSONObject: content, options: [.sortedKeys, .withoutEscapingSlashes])
             let hash = try RichStructuredTripDocument.decode(contentData).contentSHA256
             tripObject = [
                 "trip_id": tripID,
-                "version": 1,
+                "version": tripVersion,
                 "content_sha256": hash,
                 "content": content,
                 "origins": [String: Any](),
@@ -781,11 +786,50 @@ struct LioTripHomeTabsTests {
         #expect(LioTripsEmbeddedCanvasGate.mapCanvas(for: journeyModel, journey: journeyStore, storeCurrent: nil) == nil)
 
         // 7. activeCanvas never returns dangling cache when both trip IDs are nil or mismatched.
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: nil) == nil)
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: "other", journeyTripID: nil) == nil)
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: "other") == nil)
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: false, planTripID: healthy.tripID, journeyTripID: nil) == nil)
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: healthy.tripID, journeyTripID: nil) == healthy)
-        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(healthy, canvasEnabled: true, planTripID: nil, journeyTripID: healthy.tripID) == healthy)
+        let cachedChat = LioTripsEmbeddedCanvasGate.CachedCanvas(canvas: healthy, plan: initialChat, journeyIdentity: nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: nil, journeyIdentity: nil, storeCurrent: nil) == nil)
+        let otherPlan = chatPlan(tripID: "other", version: 1)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: otherPlan, journeyIdentity: nil, storeCurrent: nil) == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: false, plan: initialChat, journeyIdentity: nil, storeCurrent: nil) == nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: initialChat, journeyIdentity: nil, storeCurrent: nil) == healthy)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: initialChat, journeyIdentity: nil, storeCurrent: true) == healthy)
+
+        // 8. activeCanvas rejects stale cache on storeCurrent == false, same-tripID version advance (v1->v2),
+        //    and same-version place detail changes (#1723).
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: initialChat, journeyIdentity: nil, storeCurrent: false) == nil)
+        let bumpedChat = chatPlan(tripID: "trip-chat-1", version: 2, point: (31.2400, 121.4900), address: "外滩")
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: bumpedChat, journeyIdentity: nil, storeCurrent: nil) == nil)
+        let detailChangedSameVersionChat = chatPlan(tripID: "trip-chat-1", version: 1, point: nil, address: nil)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedChat, canvasEnabled: true, plan: detailChangedSameVersionChat, journeyIdentity: nil, storeCurrent: nil) == nil)
+
+        // 9. Journey-backed cache validates DisplayIdentity (version & contentSHA256) and storeCurrent.
+        let jServer = LioJourneyStoreTests.Server()
+        let jOwner = UUID()
+        let jStore = makeJourneyStore(jServer)
+        jServer.script = [
+            .json(try Self.journeyJSON(journeyID: "j-1", tripID: "trip-j-1", tripVersion: 1, proposalRef: nil)),
+            .json(try Self.journeyJSON(journeyID: "j-1", tripID: "trip-j-1", tripVersion: 1, tripTitleSuffix: " (rev)", proposalRef: nil)),
+            .json(try Self.journeyJSON(journeyID: "j-1", tripID: "trip-j-1", tripVersion: 2, tripTitleSuffix: " (rev)", proposalRef: nil)),
+        ]
+        #expect(await jStore.refresh(owner: jOwner))
+        let jModel = LioTripCanvasModel(journey: jStore)
+        let jCanvasV1 = try #require(LioTripsEmbeddedCanvasGate.mapCanvas(for: jModel, journey: jStore, storeCurrent: nil))
+        let jIdentityV1 = try #require(jStore.displayIdentity)
+        let cachedJourney = LioTripsEmbeddedCanvasGate.CachedCanvas(canvas: jCanvasV1, plan: nil, journeyIdentity: jIdentityV1)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedJourney, canvasEnabled: true, plan: nil, journeyIdentity: jIdentityV1, storeCurrent: nil) == jCanvasV1)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedJourney, canvasEnabled: true, plan: nil, journeyIdentity: jIdentityV1, storeCurrent: false) == nil)
+
+        // Same version with updated contentSHA256 (#1723 / content refresh) rejects old cache.
+        #expect(await jStore.refresh(owner: jOwner))
+        let jIdentityV1Rev = try #require(jStore.displayIdentity)
+        #expect(jIdentityV1Rev.trip?.version == 1)
+        #expect(jIdentityV1Rev != jIdentityV1)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedJourney, canvasEnabled: true, plan: nil, journeyIdentity: jIdentityV1Rev, storeCurrent: nil) == nil)
+
+        // Version advance (v1 -> v2) on the same tripID rejects old cache.
+        #expect(await jStore.refresh(owner: jOwner))
+        let jIdentityV2 = try #require(jStore.displayIdentity)
+        #expect(jIdentityV2.trip?.version == 2)
+        #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedJourney, canvasEnabled: true, plan: nil, journeyIdentity: jIdentityV2, storeCurrent: nil) == nil)
     }
 }

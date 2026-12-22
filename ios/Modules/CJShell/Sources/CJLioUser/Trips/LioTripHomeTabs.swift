@@ -401,6 +401,13 @@ enum LioTripChangeBoardGate {
 /// and whether the host may reuse a cached embedded canvas.
 @MainActor
 enum LioTripsEmbeddedCanvasGate {
+    /// Cached embedded canvas paired with the source fingerprint that produced it.
+    struct CachedCanvas: Equatable {
+        let canvas: LioTripCanvas
+        let plan: LioPlanSummary?
+        let journeyIdentity: LioJourneyStore.DisplayIdentity?
+    }
+
     /// Always publishes `model.mapCanvas` (never raw `model.canvas`) so withdrawn/superseded
     /// coordinates and addresses stay hidden. Returns `nil` when the model is absent, no longer
     /// follows `journey`, or its local session/store is no longer current.
@@ -417,20 +424,24 @@ enum LioTripsEmbeddedCanvasGate {
         return model.mapCanvas
     }
 
-    /// Returns the cached canvas only when it matches the active plan or journey trip ID.
-    /// Never reuses a dangling cache when both trip IDs are `nil`.
+    /// Returns the cached canvas only when the store is current, its source fingerprint
+    /// (`plan` and `journeyIdentity`) matches the current authoritative sources, and an active
+    /// plan or journey trip ID matches `canvas.tripID`. Never reuses a dangling cache when both
+    /// trip IDs are `nil`.
     static func activeCanvas(
-        _ cached: LioTripCanvas?,
+        _ cached: CachedCanvas?,
         canvasEnabled: Bool,
-        planTripID: String?,
-        journeyTripID: String?
+        plan: LioPlanSummary?,
+        journeyIdentity: LioJourneyStore.DisplayIdentity?,
+        storeCurrent: Bool?
     ) -> LioTripCanvas? {
-        guard canvasEnabled, let canvas = cached else { return nil }
-        if let planTripID {
-            return canvas.tripID == planTripID ? canvas : nil
+        guard canvasEnabled, storeCurrent != false, let cached else { return nil }
+        guard cached.plan == plan, cached.journeyIdentity == journeyIdentity else { return nil }
+        if let planTripID = plan?.tripID {
+            return cached.canvas.tripID == planTripID ? cached.canvas : nil
         }
-        if let journeyTripID {
-            return canvas.tripID == journeyTripID ? canvas : nil
+        if let journeyTripID = journeyIdentity?.trip?.tripID {
+            return cached.canvas.tripID == journeyTripID ? cached.canvas : nil
         }
         return nil
     }

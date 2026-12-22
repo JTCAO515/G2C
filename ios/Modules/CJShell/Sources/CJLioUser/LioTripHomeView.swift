@@ -56,7 +56,7 @@ struct LioTripHome: View {
     @State private var changeBoard: LioTripChangeBoard?
     @State private var changeBoardScope: LioTripsBoardScope?
     /// Live canvas snapshot reported by the embedded `Itinerary` canvas so `Map` stays in sync.
-    @State private var embeddedCanvas: LioTripCanvas?
+    @State private var embeddedCanvas: LioTripsEmbeddedCanvasGate.CachedCanvas?
     @State private var selectedMapPointID: String?
     @State private var mapFullScreen = false
     @State private var showsLaterStages = false
@@ -186,9 +186,6 @@ struct LioTripHome: View {
         .task(id: currentBoardScope) {
             syncChangeBoard()
         }
-        .onChange(of: currentBoardScope) {
-            syncChangeBoard()
-        }
         .onChange(of: language) { changeBoard?.use(language) }
         .onChange(of: journeyProposalKey) { syncChangeBoard() }
         .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
@@ -258,8 +255,9 @@ struct LioTripHome: View {
         LioTripsEmbeddedCanvasGate.activeCanvas(
             embeddedCanvas,
             canvasEnabled: canvasEnabled,
-            planTripID: list.plan?.tripID,
-            journeyTripID: journey?.visibleSnapshot?.trip?.tripID
+            plan: list.plan,
+            journeyIdentity: journey?.displayIdentity,
+            storeCurrent: canvasStore?.current
         )
     }
 
@@ -407,6 +405,7 @@ struct LioTripHome: View {
 
         if let activeBoard {
             LioTripChangeSection(board: activeBoard, tripTitle: title(list), language: language)
+                .id(ObjectIdentifier(activeBoard))
         }
 
         if !fixedItems.isEmpty {
@@ -426,7 +425,14 @@ struct LioTripHome: View {
                 showsChangeSection: false,
                 showsModePicker: false,
                 onCanvasChange: { next in
-                    if embeddedCanvas != next { embeddedCanvas = next }
+                    let cached = next.map {
+                        LioTripsEmbeddedCanvasGate.CachedCanvas(
+                            canvas: $0,
+                            plan: list.plan,
+                            journeyIdentity: journey?.displayIdentity
+                        )
+                    }
+                    if embeddedCanvas != cached { embeddedCanvas = cached }
                 }
             )
             .id(canvasKey)
