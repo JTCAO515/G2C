@@ -224,8 +224,12 @@ struct LioMeHomePage: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioConsent) private var consent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.lioMyCardsEnabled) private var myCardsEnabledOverride
+    @Environment(\.lioMyCardsSources) private var explicitMyCardsSources
+    @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var myCardsModel = LioMyCardsModel()
 
     private struct DeletionSheet: Identifiable {
         let id = UUID()
@@ -253,6 +257,15 @@ struct LioMeHomePage: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.understanding.open")
+                    if myCardsEnabled {
+                        NavigationLink {
+                            LioMyCardsView(language: language, model: myCardsModel, sources: resolvedMyCardsSources)
+                        } label: {
+                            LioMyCardsEntryTile(language: language, badgeText: myCardsBadgeText,
+                                                enabled: myCardsEnabled)
+                        }
+                        .buttonStyle(.plain)
+                    }
                     if LioMeInvitationDraft.sharingEnabled(.current) || LioMePreview.enabled {
                         NavigationLink {
                             LioMeInvitePage(language: language, signature: name, owner: pages.profile?.owner)
@@ -291,7 +304,23 @@ struct LioMeHomePage: View {
                   initial: true) { _, action in
             if let action, pages.memory?.settleClear(action) == true { clearReview = nil }
         }
-        .onChange(of: session) { _, _ in clearTask?.cancel() }
+        .onChange(of: session) { _, next in
+            clearTask?.cancel()
+            if next?.available == false { myCardsModel.clearMemoryState() }
+        }
+        .onChange(of: phase) { _, next in
+            if next != .active { myCardsModel.clearMemoryState() }
+        }
+        .task(id: myCardsReloadKey) {
+            guard myCardsEnabled, visible, session?.available != false, phase == .active else {
+                if !myCardsEnabled || session?.available == false || phase != .active {
+                    myCardsModel.clearMemoryState()
+                }
+                return
+            }
+            myCardsModel.bind(sources: resolvedMyCardsSources)
+            myCardsModel.reload()
+        }
         .onChange(of: visible) { _, shown in
             guard !shown else { return }
             // Deleting stops when the traveller leaves Me: another memory page may need the same host.
@@ -357,6 +386,46 @@ struct LioMeHomePage: View {
 
     private func readKey(active: Bool) -> LioMeReadKey {
         LioMeReadKey(owner: pages.profile?.owner, session: session, active: active)
+    }
+
+    private struct MyCardsReloadKey: Equatable {
+        let enabled: Bool
+        let owner: String?
+        let directory: URL?
+        let sessionRevision: UUID?
+        let visible: Bool
+        let sessionAvailable: Bool
+        let active: Bool
+    }
+
+    private var myCardsEnabled: Bool {
+        LioMyCardsFeature.isEnabled(override: myCardsEnabledOverride)
+    }
+
+    private var myCardsOwnerKey: String? {
+        pages.profile?.owner.map { "\($0.environment.uuidString)/\($0.account.uuidString)" }
+    }
+
+    private var resolvedMyCardsSources: LioMyCardsSources? {
+        LioMyCardsSources.resolve(explicit: explicitMyCardsSources, roadbookDirectory: roadbookDirectory,
+                                  ownerKey: myCardsOwnerKey, isCurrent: sessionIsCurrent)
+    }
+
+    private var myCardsReloadKey: MyCardsReloadKey {
+        MyCardsReloadKey(
+            enabled: myCardsEnabled,
+            owner: myCardsOwnerKey,
+            directory: resolvedMyCardsSources?.store?.directory.standardizedFileURL,
+            sessionRevision: session?.revision,
+            visible: visible,
+            sessionAvailable: session?.available != false,
+            active: phase == .active
+        )
+    }
+
+    private var myCardsBadgeText: String? {
+        let available = session?.available != false && phase == .active && myCardsModel.canShowCountBadge
+        return LioMyCardsModel.badgeText(count: myCardsModel.cardCount, available: available, language: language)
     }
 
     private func readMemories(_ memory: any LioUnderstandingMemoryControlling) async {
