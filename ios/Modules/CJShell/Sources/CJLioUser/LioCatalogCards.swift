@@ -31,6 +31,17 @@ enum LioCatalogCard: Hashable, Sendable {
     )
     /// Bilingual phrase hint offered for traveler-confirmed local saving to per-account `My Cards` (W1-0, `cards.1` additive).
     case savePhraseHint(zh: String, gloss: String, phraseKind: PhraseKind)
+    /// Neutral shopping verification card (W2-1, `cards.1` additive). Strictly no `url`, `is_fake`, `is_scam`,
+    /// or `authenticity` fields; rejects absolute fraud/authenticity claims.
+    case shopAssist(
+        itemLabel: String,
+        priceVerdictScope: PriceVerdictScope,
+        specChecks: [SpecCheck],
+        barcode: String?,
+        quotedPriceCNY: String?,
+        searchKeywordsZH: [String]?,
+        inquiryZH: String?
+    )
 
     /// Verification status of a `pick_choice` place recommendation (`cards.VERIFIED_STATUSES`).
     enum VerifiedStatus: String, Sendable {
@@ -43,6 +54,39 @@ enum LioCatalogCard: Hashable, Sendable {
         case inquiry
     }
 
+    /// Price comparison scope of a `shop_assist` card (`cards.PRICE_VERDICT_SCOPES`).
+    enum PriceVerdictScope: String, Sendable {
+        case localOnly = "local_only"
+        case sampleCompared = "sample_compared"
+        case unverified
+    }
+
+    /// Specification check key of a `shop_assist` card (`cards.SPEC_CHECK_KEYS`).
+    enum SpecCheckKey: String, Sendable {
+        case brand, model, variant, qty, warranty
+    }
+
+    /// Specification check outcome of a `shop_assist` card (`cards.SPEC_CHECK_STATUSES`).
+    enum SpecCheckStatus: String, Sendable {
+        case match, mismatch, unknown
+    }
+
+    /// One `<key>:<status>` specification check entry in a `shop_assist` card.
+    struct SpecCheck: Hashable, Sendable {
+        let key: SpecCheckKey
+        let status: SpecCheckStatus
+    }
+
+    private enum ShopAssistField: String, CaseIterable {
+        case item_label
+        case price_verdict_scope
+        case spec_checks
+        case barcode
+        case quoted_price_cny
+        case search_keywords_zh
+        case inquiry_zh
+    }
+
     /// The catalogue's kinds, in the wire's own words.
     enum Kind: String, CaseIterable, Sendable {
         case ask, driver, source, steps
@@ -50,6 +94,7 @@ enum LioCatalogCard: Hashable, Sendable {
         case allergyOffer = "allergy_offer"
         case pickChoice = "pick_choice"
         case savePhraseHint = "save_phrase_hint"
+        case shopAssist = "shop_assist"
 
         /// The fields the catalogue has for this kind, `kind` included.
         var fields: Set<String> {
@@ -62,6 +107,7 @@ enum LioCatalogCard: Hashable, Sendable {
             case .allergyOffer: ["kind", "items"]
             case .pickChoice: ["kind", "primary_id", "primary_reason_keys", "tradeoff", "alt_id", "alt_when", "verified_status"]
             case .savePhraseHint: ["kind", "zh", "gloss", "phrase_kind"]
+            case .shopAssist: Set(["kind"] + ShopAssistField.allCases.map(\.rawValue))
             }
         }
     }
@@ -76,6 +122,7 @@ enum LioCatalogCard: Hashable, Sendable {
         case .allergyOffer: .allergyOffer
         case .pickChoice: .pickChoice
         case .savePhraseHint: .savePhraseHint
+        case .shopAssist: .shopAssist
         }
     }
 
@@ -182,7 +229,182 @@ enum LioCatalogCard: Hashable, Sendable {
                   let phraseKind = PhraseKind(rawValue: rawPhraseKind)
             else { return nil }
             self = .savePhraseHint(zh: zh, gloss: gloss, phraseKind: phraseKind)
+        case .shopAssist:
+            guard let rawLabel = object[ShopAssistField.item_label.rawValue] as? String,
+                  let itemLabel = Self.singleLine(rawLabel, maxChars: 80),
+                  !Self.hasForbiddenShopClaim(itemLabel),
+                  let rawScope = object[ShopAssistField.price_verdict_scope.rawValue] as? String,
+                  let priceVerdictScope = PriceVerdictScope(rawValue: rawScope),
+                  let rawChecks = object[ShopAssistField.spec_checks.rawValue] as? [Any],
+                  (1...5).contains(rawChecks.count)
+            else { return nil }
+            var specChecks: [SpecCheck] = []
+            var seenSpecKeys = Set<SpecCheckKey>()
+            for entry in rawChecks {
+                guard let text = entry as? String,
+                      Self.singleLine(text, maxChars: 80) != nil else { return nil }
+                let parts = text.split(separator: ":", omittingEmptySubsequences: false)
+                guard parts.count == 2,
+                      let key = SpecCheckKey(rawValue: String(parts[0])),
+                      let status = SpecCheckStatus(rawValue: String(parts[1])),
+                      seenSpecKeys.insert(key).inserted
+                else { return nil }
+                specChecks.append(SpecCheck(key: key, status: status))
+            }
+            let barcode: String?
+            if let value = object[ShopAssistField.barcode.rawValue], !(value is NSNull) {
+                guard let rawBarcode = value as? String,
+                      Self.singleLine(rawBarcode, maxChars: 32) != nil,
+                      Self.isASCIIAlnum(rawBarcode)
+                else { return nil }
+                barcode = rawBarcode
+            } else {
+                barcode = nil
+            }
+            let quotedPriceCNY: String?
+            if let value = object[ShopAssistField.quoted_price_cny.rawValue], !(value is NSNull) {
+                guard let rawPrice = value as? String,
+                      Self.singleLine(rawPrice, maxChars: 16) != nil,
+                      Self.isQuotedPriceCNY(rawPrice)
+                else { return nil }
+                quotedPriceCNY = rawPrice
+            } else {
+                quotedPriceCNY = nil
+            }
+            let searchKeywordsZH: [String]?
+            if let value = object[ShopAssistField.search_keywords_zh.rawValue], !(value is NSNull) {
+                guard let rawKeywords = value as? [Any], (1...4).contains(rawKeywords.count) else { return nil }
+                var keywords: [String] = []
+                var seenKeywords = Set<[UInt32]>()
+                for item in rawKeywords {
+                    guard let rawKeyword = item as? String,
+                          let clean = Self.singleLine(rawKeyword, maxChars: 40),
+                          seenKeywords.insert(clean.unicodeScalars.map(\.value)).inserted,
+                          !Self.hasForbiddenShopClaim(clean)
+                    else { return nil }
+                    keywords.append(clean)
+                }
+                searchKeywordsZH = keywords
+            } else {
+                searchKeywordsZH = nil
+            }
+            let inquiryZH: String?
+            if let value = object[ShopAssistField.inquiry_zh.rawValue], !(value is NSNull) {
+                guard let rawInquiry = value as? String,
+                      let clean = Self.singleLine(rawInquiry, maxChars: 120),
+                      !Self.hasForbiddenShopClaim(clean)
+                else { return nil }
+                inquiryZH = clean
+            } else {
+                inquiryZH = nil
+            }
+            self = .shopAssist(
+                itemLabel: itemLabel,
+                priceVerdictScope: priceVerdictScope,
+                specChecks: specChecks,
+                barcode: barcode,
+                quotedPriceCNY: quotedPriceCNY,
+                searchKeywordsZH: searchKeywordsZH,
+                inquiryZH: inquiryZH
+            )
         }
+    }
+
+    /// Matches `cards._ascii_alnum` and the schema's `^[A-Za-z0-9]{1,32}$` rule.
+    static func isASCIIAlnum(_ value: String) -> Bool {
+        let scalars = value.unicodeScalars
+        guard !scalars.isEmpty, scalars.count <= 32 else { return false }
+        return scalars.allSatisfy {
+            (0x30...0x39).contains($0.value) || (0x41...0x5A).contains($0.value) || (0x61...0x7A).contains($0.value)
+        }
+    }
+
+    /// Matches `cards._price_cny` and the schema's `^(0|[1-9][0-9]{0,12})(\.[0-9]{1,2})?$` rule.
+    static func isQuotedPriceCNY(_ value: String) -> Bool {
+        let scalars = value.unicodeScalars
+        guard !scalars.isEmpty, scalars.count <= 16 else { return false }
+        let parts = value.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 1 || parts.count == 2 else { return false }
+        let whole = Array(parts[0].unicodeScalars)
+        guard !whole.isEmpty, whole.count <= 13,
+              whole.allSatisfy({ (0x30...0x39).contains($0.value) }),
+              whole.count == 1 || whole[0].value != 0x30
+        else { return false }
+        if parts.count == 2 {
+            let frac = Array(parts[1].unicodeScalars)
+            guard (1...2).contains(frac.count),
+                  frac.allSatisfy({ (0x30...0x39).contains($0.value) })
+            else { return false }
+        }
+        return true
+    }
+
+    /// Matches `cards._has_forbidden_shop_claim` and `cards._FORBIDDEN_SHOP_CLAIMS` scalar-for-scalar.
+    static func hasForbiddenShopClaim(_ text: String) -> Bool {
+        let normalized = text.precomposedStringWithCompatibilityMapping
+        let stripped = String(String.UnicodeScalarView(
+            normalized.unicodeScalars.filter { !emojiParts.contains($0.value) }
+        )).lowercased()
+        let strippedScalars = stripped.unicodeScalars.map(\.value)
+        if matchesForbiddenPhrase(strippedScalars) {
+            return true
+        }
+        let replaced = String(String.UnicodeScalarView(
+            normalized.unicodeScalars.map { scalar -> Unicode.Scalar in
+                (emojiParts.contains(scalar.value) || scalar.value == 0x5F) ? " " : scalar
+            }
+        ))
+        let spaced = replaced.split(whereSeparator: \.isWhitespace).joined(separator: " ").lowercased()
+        guard spaced != stripped else { return false }
+        return matchesForbiddenPhrase(spaced.unicodeScalars.map(\.value))
+    }
+
+    private static let emojiParts: Set<UInt32> = [0x200D, 0xFE0E, 0xFE0F]
+
+    private static let forbiddenShopClaims: [(isASCII: Bool, scalars: [UInt32])] = [
+        "假货", "赝品", "高仿", "山寨", "诈骗", "骗局", "骗子", "黑店", "欺诈", "坑人", "宰客",
+        "正品保证", "保证正品", "一定是正品", "绝对正品", "肯定是真", "一定是真", "绝对真品",
+        "鉴定为真", "鉴定为假", "真伪鉴定", "保真", "假一赔",
+        "fake", "fakes", "counterfeit", "knockoff", "knock-off", "knock off", "replica", "scam", "scams", "scammer",
+        "fraud", "fraudulent", "rip-off", "rip off", "ripoff", "cheat", "cheated", "swindle", "forgery", "forged",
+        "authentic guaranteed", "guaranteed authentic", "guaranteed genuine", "guaranteed real",
+        "100% authentic", "100% genuine", "100% real",
+        "definitely authentic", "definitely genuine", "definitely real",
+        "verified authentic", "verified real",
+        "certified authentic", "certified real",
+        "proven fake", "is fake", "is a fake", "is scam", "is a scam",
+    ].map { phrase in
+        (phrase.allSatisfy(\.isASCII), phrase.unicodeScalars.map(\.value))
+    }
+
+    private static func isShopTokenScalar(_ value: UInt32) -> Bool {
+        (0x61...0x7A).contains(value) || (0x30...0x39).contains(value)
+    }
+
+    private static func matchesForbiddenPhrase(_ text: [UInt32]) -> Bool {
+        let total = text.count
+        for claim in forbiddenShopClaims {
+            let needle = claim.scalars
+            let length = needle.count
+            guard length > 0, length <= total else { continue }
+            var index = 0
+            while index <= total - length {
+                var matched = true
+                for offset in 0..<length where text[index + offset] != needle[offset] {
+                    matched = false
+                    break
+                }
+                if matched {
+                    if !claim.isASCII { return true }
+                    let beforeOK = index == 0 || !isShopTokenScalar(text[index - 1])
+                    let afterIndex = index + length
+                    let afterOK = afterIndex >= total || !isShopTokenScalar(text[afterIndex])
+                    if beforeOK && afterOK { return true }
+                }
+                index += 1
+            }
+        }
+        return false
     }
 
     /// Matches the server's place ID rule (`cards._place_id`): ASCII `^pl_[a-z]{2}_[a-z0-9]+(_[a-z0-9]+)*$`, ≤64 chars.
@@ -275,7 +497,7 @@ enum LioCatalogCard: Hashable, Sendable {
     /// Whether this card currently has a native inline view in `LioCatalogCards`.
     var isRenderable: Bool {
         switch self {
-        case .ask, .driver, .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint:
+        case .ask, .driver, .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint, .shopAssist:
             true
         }
     }
@@ -312,6 +534,12 @@ enum LioCatalogCard: Hashable, Sendable {
         LioShowCardContent(mainZH: zh, english: [gloss])
     }
 
+    /// Full-screen `LioShowCardSheet` content for a `shop_assist` card when the traveler taps `Show inquiry / 出示询价`.
+    /// Pure Chinese inquiry text only; kept separate from `faceContent` so `faceContent == nil` remains unchanged.
+    static func shopAssistShowCardContent(inquiryZH: String) -> LioShowCardContent {
+        LioShowCardContent(mainZH: inquiryZH)
+    }
+
     /// The server's rule for a source link (`cards._https`): https to a named host, no user or password, ASCII with no
     /// spaces; labels of letters, digits and inner dashes, the last letters only (no bare IP); an optional port
     /// 1–65535; then nothing or a path.
@@ -343,7 +571,7 @@ enum LioCatalogCard: Hashable, Sendable {
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)
-        case .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint: nil
+        case .source, .steps, .localHelp, .allergyOffer, .pickChoice, .savePhraseHint, .shopAssist: nil
         }
     }
 
@@ -605,6 +833,78 @@ enum LioCatalogCardCopy {
     static func savePhraseConfirmAction(_ language: LioLanguage) -> String { language.text("Save", "确认保存") }
     static func cancel(_ language: LioLanguage) -> String { language.text("Cancel", "取消") }
 
+    struct StatusBadge: Equatable, Sendable {
+        let label: String
+        let symbol: String
+    }
+
+    static func shopAssistTitle(_ language: LioLanguage) -> String {
+        language.text("Shopping check", "购物核对")
+    }
+
+    static func shopPriceBasisBadge(_ basis: LioCatalogCard.PriceVerdictScope, _ language: LioLanguage) -> StatusBadge {
+        switch basis {
+        case .localOnly:
+            StatusBadge(label: language.text("Local price only", "仅店内报价"), symbol: "storefront")
+        case .sampleCompared:
+            StatusBadge(label: language.text("Sample compared", "已作样本对照"), symbol: "arrow.left.arrow.right")
+        case .unverified:
+            StatusBadge(label: language.text("Price unchecked", "价格未核对"), symbol: "questionmark.circle")
+        }
+    }
+
+    static func shopQuotedPriceTitle(_ language: LioLanguage) -> String {
+        language.text("Quoted price", "店内报价")
+    }
+
+    static func shopBarcodeTitle(_ language: LioLanguage) -> String {
+        language.text("Barcode", "条码")
+    }
+
+    static func shopSpecChecksTitle(_ language: LioLanguage) -> String {
+        language.text("Specs to check", "规格核对")
+    }
+
+    static func shopSpecKeyLabel(_ key: LioCatalogCard.SpecCheckKey, _ language: LioLanguage) -> String {
+        switch key {
+        case .brand: language.text("Brand", "品牌")
+        case .model: language.text("Model", "型号")
+        case .variant: language.text("Variant", "规格")
+        case .qty: language.text("Quantity", "数量")
+        case .warranty: language.text("Warranty", "保修")
+        }
+    }
+
+    static func shopSpecStatus(_ status: LioCatalogCard.SpecCheckStatus, _ language: LioLanguage) -> StatusBadge {
+        switch status {
+        case .match:
+            StatusBadge(label: language.text("Matches", "一致"), symbol: "checkmark.circle")
+        case .mismatch:
+            StatusBadge(label: language.text("Differs", "不一致"), symbol: "exclamationmark.circle")
+        case .unknown:
+            StatusBadge(label: language.text("Not confirmed", "未确认"), symbol: "questionmark.circle")
+        }
+    }
+
+    static func shopKeywordsTitle(_ language: LioLanguage) -> String {
+        language.text("Search terms", "检索词")
+    }
+
+    static func shopInquiryTitle(_ language: LioLanguage) -> String {
+        language.text("Question for staff", "询价用语")
+    }
+
+    static func shopShowInquiryAction(_ language: LioLanguage) -> String {
+        language.text("Show inquiry", "出示询价")
+    }
+
+    static func shopNeutralNote(_ language: LioLanguage) -> String {
+        language.text(
+            "For checking specs and prices only. Does not judge authenticity.",
+            "仅供规格与价格对照，不作真假鉴定。"
+        )
+    }
+
     /// Formats a `pick_choice` reason key without inventing claims.
     /// Known structured keys get concise bilingual labels; other snake_case keys are humanized in English only.
     static func reasonLabel(_ key: String, _ language: LioLanguage) -> String {
@@ -756,10 +1056,14 @@ struct LioCatalogCardView: View {
     }
 
     private var showSheetContent: LioShowCardContent? {
-        if case let .savePhraseHint(zh, gloss, _) = card {
-            return LioCatalogCard.phraseShowCardContent(zh: zh, gloss: gloss)
+        switch card {
+        case let .savePhraseHint(zh, gloss, _):
+            LioCatalogCard.phraseShowCardContent(zh: zh, gloss: gloss)
+        case let .shopAssist(_, _, _, _, _, _, inquiryZH):
+            inquiryZH.map(LioCatalogCard.shopAssistShowCardContent(inquiryZH:))
+        default:
+            card.faceContent
         }
-        return card.faceContent
     }
 
     private var faceTitle: String {
@@ -768,6 +1072,8 @@ struct LioCatalogCardView: View {
             LioCatalogCardCopy.driverTitle(language)
         case let .savePhraseHint(_, _, phraseKind):
             LioCatalogCardCopy.phraseTitle(phraseKind, language)
+        case .shopAssist:
+            LioCatalogCardCopy.shopAssistTitle(language)
         default:
             LioCatalogCardCopy.askTitle(language)
         }
@@ -1026,6 +1332,119 @@ struct LioCatalogCardView: View {
                         .accessibilityIdentifier("lio.catalog-card.save_phrase_hint.save-failed")
                 }
             }
+        case let .shopAssist(itemLabel, priceVerdictScope, specChecks, barcode, quotedPriceCNY, searchKeywordsZH, inquiryZH):
+            let priceBadge = LioCatalogCardCopy.shopPriceBasisBadge(priceVerdictScope, language)
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+                    kicker(LioCatalogCardCopy.shopAssistTitle(language), symbol: "bag")
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    shopPriceBasisBadge(priceBadge, basis: priceVerdictScope)
+                }
+                Text(verbatim: itemLabel)
+                    .font(LioTheme.display(.title3).weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("lio.catalog-card.shop_assist.item")
+                if let quotedPriceCNY {
+                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                        Text(LioCatalogCardCopy.shopQuotedPriceTitle(language))
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(verbatim: "¥\(quotedPriceCNY)")
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(LioTheme.ink)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("lio.catalog-card.shop_assist.price")
+                }
+                if let barcode {
+                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                        Text(LioCatalogCardCopy.shopBarcodeTitle(language))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(verbatim: barcode)
+                            .font(.footnote.monospaced())
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .textSelection(.enabled)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("lio.catalog-card.shop_assist.barcode")
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    Text(LioCatalogCardCopy.shopSpecChecksTitle(language))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                    ForEach(specChecks, id: \.key) { check in
+                        let statusBadge = LioCatalogCardCopy.shopSpecStatus(check.status, language)
+                        let tint = shopSpecTint(check.status)
+                        HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                            Image(systemName: statusBadge.symbol)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(tint)
+                                .accessibilityHidden(true)
+                            Text(LioCatalogCardCopy.shopSpecKeyLabel(check.key, language))
+                                .font(.subheadline)
+                                .foregroundStyle(LioTheme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: LioTheme.Spacing.xs)
+                            Text(statusBadge.label)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(tint)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("lio.catalog-card.shop_assist.spec.\(check.key.rawValue)")
+                    }
+                }
+                .accessibilityIdentifier("lio.catalog-card.shop_assist.specs")
+                if let searchKeywordsZH {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                        Text(LioCatalogCardCopy.shopKeywordsTitle(language))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        ForEach(searchKeywordsZH, id: \.self) { keyword in
+                            Text(verbatim: keyword)
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.ink)
+                                .padding(.horizontal, LioTheme.Spacing.xs)
+                                .padding(.vertical, 4)
+                                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                                .textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .environment(\.locale, Locale(identifier: "zh-Hans"))
+                        }
+                    }
+                    .accessibilityIdentifier("lio.catalog-card.shop_assist.keywords")
+                }
+                if let inquiryZH {
+                    Divider()
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        Text(LioCatalogCardCopy.shopInquiryTitle(language))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(verbatim: inquiryZH)
+                            .lioTypeface(.showCardAddr, text: inquiryZH)
+                            .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .environment(\.locale, Locale(identifier: "zh-Hans"))
+                            .accessibilityIdentifier("lio.catalog-card.shop_assist.inquiry")
+                        Button { showsFull = true } label: {
+                            Label(LioCatalogCardCopy.shopShowInquiryAction(language), systemImage: "arrow.up.left.and.arrow.down.right")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(LioTheme.vermilion)
+                        .accessibilityIdentifier("lio.catalog-card.shop_assist.show")
+                    }
+                }
+                Text(LioCatalogCardCopy.shopNeutralNote(language))
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.catalog-card.shop_assist.note")
+            }
         case let .steps(steps, destination):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 kicker(LioCatalogCardCopy.stepsTitle(language), symbol: "figure.walk")
@@ -1044,6 +1463,29 @@ struct LioCatalogCardView: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+        }
+    }
+
+    private func shopPriceBasisBadge(_ badge: LioCatalogCardCopy.StatusBadge, basis: LioCatalogCard.PriceVerdictScope) -> some View {
+        let tint: Color = switch basis {
+        case .localOnly: LioTheme.inkSecondary
+        case .sampleCompared: LioTheme.porcelain
+        case .unverified: LioTheme.gold
+        }
+        return Label(badge.label, systemImage: badge.symbol)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(tint)
+            .padding(.horizontal, LioTheme.Spacing.xs)
+            .padding(.vertical, 4)
+            .background(LioTheme.surfaceSunken, in: Capsule())
+            .accessibilityIdentifier("lio.catalog-card.shop_assist.price-basis.\(basis.rawValue)")
+    }
+
+    private func shopSpecTint(_ status: LioCatalogCard.SpecCheckStatus) -> Color {
+        switch status {
+        case .match: LioTheme.jade
+        case .mismatch: LioTheme.gold
+        case .unknown: LioTheme.inkSecondary
         }
     }
 
