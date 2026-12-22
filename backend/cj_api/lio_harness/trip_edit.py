@@ -10,6 +10,11 @@ from .intents import EDIT_TRIP, TRIP_EDIT
 # What edit_trip tells the model (lio_harness_trip.edit_trip), and what `settle` reads back.
 EDIT_TARGET = 'trip:edit'
 PROPOSED = '已生成修改建议，等旅客在 App 里确认；还没有改行程，不能说已经改好。'
+PROPOSED_REPLACING = ('已生成整体重排修改建议，会替换或删掉以下旅客已确认的安排，等旅客在 App 里确认一次；'
+                      '还没有改行程，不能说已经改好。')
+_MORE_PREFIX = '另外还有 '
+_MORE_SUFFIX = ' 项。'
+MAX_LISTED_ITEMS = 20
 ACCEPTED = '这次的修改建议旅客已经在 App 里确认过。不要再提交一次。'
 UNKNOWN = '提交结果未知，不要重发，也不要说已经改好。'
 NOT_SAVED = '没有生成修改建议，行程没有变。'
@@ -57,11 +62,41 @@ def _only_a_question(words):
     return folded.startswith(_STARTS_EN)
 
 
+def proposed_replacing(names):
+    """Code-written tool result for a pending proposal that would replace or remove traveler-confirmed stops."""
+    shown = tuple(names[:MAX_LISTED_ITEMS])
+    lines = [PROPOSED_REPLACING, *(f'- {name}' for name in shown)]
+    rest = len(names) - len(shown)
+    if rest > 0:
+        lines.append(f'{_MORE_PREFIX}{rest}{_MORE_SUFFIX}')
+    return '\n'.join(lines)
+
+
+def _replacing_items(calls):
+    for call in calls:
+        if call.get('kind') != 'tool' or call.get('name') != EDIT_TRIP or call.get('withheld'):
+            continue
+        content = call.get('content', '')
+        if not content.startswith(PROPOSED_REPLACING + '\n'):
+            continue
+        lines = content.split('\n')[1:]
+        names = tuple(line[2:] for line in lines if line.startswith('- ') and line[2:])
+        more = 0
+        for line in lines:
+            if line.startswith(_MORE_PREFIX) and line.endswith(_MORE_SUFFIX):
+                digits = line[len(_MORE_PREFIX):-len(_MORE_SUFFIX)]
+                if digits.isdigit():
+                    more = int(digits)
+        if names:
+            return names, more
+    return None
+
+
 def outcome(calls):
     """The strongest thing the turn's edit_trip calls came to: a proposal that may exist outranks a later refusal."""
     seen = {call['content'] for call in calls
             if call.get('kind') == 'tool' and call.get('name') == EDIT_TRIP and not call.get('withheld')}
-    if PROPOSED in seen:
+    if PROPOSED in seen or any(content.startswith(PROPOSED_REPLACING + '\n') for content in seen):
         return 'proposed'
     if ACCEPTED in seen:
         return 'accepted'
@@ -74,10 +109,22 @@ def settle(text, calls, request):
     """The text of a trip_edit turn: code's sentence for what happened, or the model's one clarifying question."""
     came_to = outcome(calls)
     asked = any(call.get('kind') == 'tool' and call.get('name') == EDIT_TRIP for call in calls)
+    chinese = request.locale == 'zh' if request.locale else any('\u4e00' <= letter <= '\u9fff' for letter in request.text)
+    if came_to == 'proposed':
+        replacing = _replacing_items(calls)
+        if replacing is not None:
+            names, more = replacing
+            if chinese:
+                listed = '、'.join(names) + (f'等共 {len(names) + more} 项' if more else '')
+                return (f'我准备了一份修改建议，会替换或删掉你已确认的安排：{listed}。'
+                        '请在 App 的行程页里查看并确认一次；你确认之前，行程不会变。')
+            listed = ', '.join(names) + (f' (and {more} more)' if more else '')
+            return ('There is a suggested change to your trip that would replace or remove stops you already '
+                    f'confirmed: {listed}. Please review and confirm it once in the Trip tab. '
+                    'Your trip stays as it is until you confirm it there.')
     words = text.strip()
     if came_to == 'not_proposed' and not asked and _only_a_question(words):
         return words
-    chinese = request.locale == 'zh' if request.locale else any('\u4e00' <= letter <= '\u9fff' for letter in request.text)
     return REPLIES[came_to][0 if chinese else 1]
 
 

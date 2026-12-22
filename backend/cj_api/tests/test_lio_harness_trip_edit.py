@@ -479,6 +479,296 @@ class WhatTheTravelerReads(unittest.TestCase):
         self.assertEqual(self.turn('你想把长城挪到第几天？', trip.PROPOSED), REPLIES['proposed'][0])
 
 
+class _FakeJourneys:
+    """In-memory JourneyOps stand-in modeling origin='user' snapshots, pending proposals, App accept/decline."""
+
+    def __init__(self, items, scope):
+        from cj_agent.draft import trip_scope_for
+        self.scope = trip_scope_for(scope)
+        self.needs_scope = None
+        self.version = 1
+        self.items = [dict(id=f'item-{i}', text=name, schedule=dict(start=dict(day_index=1)))
+                      for i, name in enumerate(items, 1)]
+        self.origins = {item['id']: 'user' for item in self.items}
+        self.proposals = {}
+        self.store = self
+        self.calls = []
+        self._seq = 0
+
+    def _snapshot(self):
+        from cj_trip.journey import PendingProposal
+        live = tuple(PendingProposal(p['proposal_ref'], p['base_version'], p['ops'], p['diff'], T)
+                     for p in self.proposals.values() if p['status'] == 'pending')
+        return SimpleNamespace(document=dict(items=[dict(item) for item in self.items]),
+                               origins=dict(self.origins), wishes=(), proposals=live)
+
+    def read_snapshot(self, *, as_of=None):
+        return self._snapshot()
+
+    def _diff_for(self, ops):
+        from cj_trip.journey import handles
+        mapping = handles(self._snapshot())
+        by_id = {item['id']: item for item in self.items}
+        diff = []
+        for idx, op in enumerate(ops):
+            kind = op['op']
+            if kind in ('replace_item', 'remove_item'):
+                old_id = mapping[op['item']]
+                old = by_id[old_id]
+                marks = ['user'] if self.origins.get(old_id, 'user') == 'user' else []
+                after = None if kind == 'remove_item' else dict(day=1, time=None, name=op['text'])
+                diff.append(dict(op=idx, kind=kind, item=f'new-{idx}' if kind == 'replace_item' else old_id,
+                                 replaced=old_id if kind == 'replace_item' else None,
+                                 before=dict(day=1, time=None, name=old['text']), after=after, marks=marks))
+            elif kind == 'add_item':
+                diff.append(dict(op=idx, kind='add_item', item=f'add-{idx}', before=None,
+                                 after=dict(day=op['day'], time=None, name=op['text']), marks=[]))
+        return diff
+
+    def query(self, action_id):
+        from cj_trip.journey_ops import WriteResult
+        row = self.proposals.get(action_id)
+        if row is None:
+            return None
+        return WriteResult(action_id, 'proposed', proposal_ref=row['proposal_ref'],
+                           diff=tuple(row['diff']), detail=dict(status=row['status']))
+
+    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None, action_id=None, require_shown_trip=False):
+        from cj_trip.journey_ops import WriteResult
+        self.calls.append((action_id, ops))
+        if action_id in self.proposals:
+            row = self.proposals[action_id]
+            return WriteResult(action_id, 'proposed', proposal_ref=row['proposal_ref'], diff=tuple(row['diff']))
+        self._seq += 1
+        ref = f'p-{self._seq:032x}'
+        diff = self._diff_for(ops)
+        row = dict(proposal_ref=ref, base_version=self.version, ops=ops, diff=diff, status='pending')
+        self.proposals[action_id] = row
+        return WriteResult(action_id, 'proposed', proposal_ref=ref, diff=tuple(diff))
+
+    def app_accept(self, action_id):
+        row = self.proposals[action_id]
+        assert row['status'] == 'pending'
+        row['status'] = 'accepted'
+        for entry in row['diff']:
+            if entry['kind'] == 'replace_item':
+                for item in self.items:
+                    if item['id'] == entry['replaced']:
+                        item['id'] = entry['item']
+                        item['text'] = entry['after']['name']
+                        self.origins.pop(entry['replaced'], None)
+                        self.origins[entry['item']] = 'user'
+                        break
+            elif entry['kind'] == 'remove_item':
+                self.items = [item for item in self.items if item['id'] != entry['item']]
+                self.origins.pop(entry['item'], None)
+            elif entry['kind'] == 'add_item':
+                self.items.append(dict(id=entry['item'], text=entry['after']['name'], schedule=dict(start=dict(day_index=1))))
+                self.origins[entry['item']] = 'user'
+        self.version += 1
+
+    def app_decline(self, action_id):
+        row = self.proposals[action_id]
+        assert row['status'] == 'pending'
+        row['status'] = 'declined'
+
+    def names(self):
+        return [item['text'] for item in self.items]
+
+
+class ReplanConfirmedReplace(unittest.TestCase):
+    """#3414: whole replanning may replace origin='user' items only via one-time App confirmation, never via keywords."""
+
+    def setUp(self):
+        self.journeys = _FakeJourneys(['故宫', '景山', '北海'], SCOPE)
+        self.replace_all = [dict(op='replace_item', item='d1.1', text='天坛'),
+                            dict(op='replace_item', item='d1.2', text='前门'),
+                            dict(op='replace_item', item='d1.3', text='什刹海')]
+
+    def call_edit(self, message_id, text, payload, *, run_id='run-1', mask=None):
+        run = SimpleNamespace(begun=0)
+        request = TurnRequest(run_id, SCOPE, message_id, text, 'zh', DAY)
+        result = trip.edit_trip(object(), run, ToolCall('c', EDIT_TRIP, json.dumps(payload)),
+                                request, SAVED, ops=lambda db, scope: self.journeys, mask=mask)
+        return run.begun, result, request
+
+    def action_id(self, request):
+        from cj_api.lio_harness.data import write_action
+        return 'trip-ops-' + write_action(request, 'trip_save', '', trip.EDIT_TARGET, {}).key[:32]
+
+    def test_negative_no_confirmation_never_replaces_confirmed_items(self):
+        # Default call (no ask_to_replace_confirmed) still refuses and creates zero proposals.
+        begun, refused, _ = self.call_edit('m1', '重新出一版行程', dict(ops=self.replace_all))
+        self.assertEqual((begun, refused.ok, refused.content), (0, False, trip.NOT_SAVED + trip.KEEP))
+        self.assertEqual(self.journeys.proposals, {})
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+
+        # With ask_to_replace_confirmed=True: only a pending proposal is created; Trip items stay untouched until App confirms.
+        begun, pending, request = self.call_edit(
+            'm2', '全部都换', dict(ops=self.replace_all, ask_to_replace_confirmed=True), run_id='run-2')
+        self.assertEqual(begun, 1)
+        self.assertTrue(pending.ok)
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+        aid = self.action_id(request)
+        self.assertEqual(self.journeys.proposals[aid]['status'], 'pending')
+        self.assertEqual(self.journeys.proposals[aid]['ops'], self.replace_all)
+        self.assertEqual(pending.content.split('\n')[1:], ['- 故宫', '- 景山', '- 北海'])
+        # The flag never leaks into TripSavePort / JourneyOps.
+        self.assertEqual(self.journeys.calls, [(aid, self.replace_all)])
+
+        # Retry of the same whole-replan message without the flag reports the stored pending proposal and its exact items.
+        begun_retry, retried, _ = self.call_edit('m2', '全部都换', dict(ops=self.replace_all), run_id='run-2b')
+        self.assertEqual((begun_retry, retried.ok, retried.content), (0, True, pending.content))
+
+    def test_negative_decline_preserves_original_items(self):
+        _, pending, request = self.call_edit(
+            'm1', '重新出一版', dict(ops=self.replace_all, ask_to_replace_confirmed=True))
+        self.assertTrue(pending.ok)
+        aid = self.action_id(request)
+        self.journeys.app_decline(aid)
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+        self.assertEqual(self.journeys.version, 1)
+
+        _, again, _ = self.call_edit('m1', '重新出一版', dict(ops=self.replace_all, ask_to_replace_confirmed=True))
+        self.assertFalse(again.ok)
+        self.assertEqual(again.content, trip.NOT_SAVED + '旅客已拒绝这份建议。')
+        self.assertEqual(len(self.journeys.proposals), 1)
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+
+    def test_positive_then_negative_individual_edit_keeps_other_confirmed_items(self):
+        # Turn 1: without the flag, blocked. Turn 2: traveler answers "全部都换" -> pending proposal (no loop!).
+        _, blocked, _ = self.call_edit('m1', '重新出一版', dict(ops=self.replace_all))
+        self.assertEqual((blocked.ok, len(self.journeys.proposals)), (False, 0))
+        _, pending, replan_req = self.call_edit(
+            'm2', '全部都换', dict(ops=self.replace_all, ask_to_replace_confirmed=True), run_id='run-2')
+        self.assertTrue(pending.ok)
+        aid = self.action_id(replan_req)
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+
+        # App confirms once: all three confirmed items are replaced together in v2.
+        self.journeys.app_accept(aid)
+        self.assertEqual(self.journeys.version, 2)
+        self.assertEqual(self.journeys.names(), ['天坛', '前门', '什刹海'])
+        _, replayed, _ = self.call_edit(
+            'm2', '全部都换', dict(ops=self.replace_all, ask_to_replace_confirmed=True), run_id='run-2')
+        self.assertEqual((replayed.ok, replayed.content), (True, trip.ACCEPTED))
+
+        # Negative case 3: after whole-replan confirmation, protection is immediately back on.
+        # A subsequent individual-edit message naming only 天坛 cannot drop 前门 and 什刹海.
+        overbroad = [dict(op='replace_item', item='d1.1', text='颐和园'),
+                     dict(op='replace_item', item='d1.2', text='故宫'),
+                     dict(op='replace_item', item='d1.3', text='景山')]
+        begun, refused, _ = self.call_edit('m3', '把天坛换成颐和园', dict(ops=overbroad), run_id='run-3')
+        self.assertEqual((begun, refused.ok, refused.content), (0, False, trip.NOT_SAVED + trip.KEEP))
+        self.assertEqual(self.journeys.names(), ['天坛', '前门', '什刹海'])
+        self.assertEqual(len(self.journeys.proposals), 1)
+
+        # Changing only the named item succeeds and leaves the other confirmed items untouched.
+        single = [dict(op='replace_item', item='d1.1', text='颐和园')]
+        begun, one_ok, one_req = self.call_edit('m4', '把天坛换成颐和园', dict(ops=single), run_id='run-4')
+        self.assertEqual((begun, one_ok.ok, one_ok.content), (1, True, trip.PROPOSED))
+        self.journeys.app_accept(self.action_id(one_req))
+        self.assertEqual(self.journeys.names(), ['颐和园', '前门', '什刹海'])
+
+    def test_invalid_flag_values_write_nothing(self):
+        for payload in (dict(ops=self.replace_all, ask_to_replace_confirmed=1),
+                        dict(ops=self.replace_all, ask_to_replace_confirmed=0),
+                        dict(ops=self.replace_all, ask_to_replace_confirmed='true'),
+                        dict(ops=self.replace_all, ask_to_replace_confirmed=None),
+                        dict(ops=self.replace_all, ask_to_replace_confirmed=True, extra=1)):
+            begun, result, _ = self.call_edit('m1', '全部都换', payload)
+            self.assertEqual((begun, result.ok, result.content), (0, False, trip.NOT_AN_EDIT), payload)
+        self.assertEqual(self.journeys.proposals, {})
+
+    def test_replay_over_non_replacing_proposal_never_lists_unreplaced_items(self):
+        add_op = [dict(op='add_item', day=1, text='钟鼓楼')]
+        _, first, _ = self.call_edit('m1', '加一个钟鼓楼', dict(ops=add_op))
+        self.assertEqual((first.ok, first.content), (True, trip.PROPOSED))
+        _, replay, _ = self.call_edit('m1', '加一个钟鼓楼', dict(ops=self.replace_all, ask_to_replace_confirmed=True))
+        self.assertEqual((replay.ok, replay.content), (True, trip.PROPOSED))
+
+    def test_settle_lists_masked_flattened_capped_items_and_ignores_withheld(self):
+        from cj_api.lio_harness.trip_edit import PROPOSED_REPLACING, outcome, proposed_replacing, settle
+        messy = _FakeJourneys(['故宫\nE12345678', '景山 / 景山', '故宫博物院 / Palace Museum'], SCOPE)
+        self.journeys = messy
+        _, pending, _ = self.call_edit(
+            'm1', '全部都换', dict(ops=self.replace_all, ask_to_replace_confirmed=True),
+            mask=lambda s: s.replace('E12345678', '[id]'))
+        self.assertNotIn('E12345678', pending.content)
+        self.assertNotIn('\u2028', pending.content)
+        listed = pending.content.split('\n')[1:]
+        self.assertEqual(listed, ['- 故宫 [id]', '- 景山', '- 故宫博物院 / Palace Museum'])
+        self.assertEqual(trip._display_name('景山\u2028公园'), '景山 公园')
+        self.assertTrue(trip._display_name('北' * 70).endswith('…'))
+        self.assertEqual(len(trip._display_name('北' * 70)), 60)
+
+        calls = [dict(kind='tool', name=EDIT_TRIP, withheld=False, content=pending.content)]
+        self.assertEqual(outcome(calls), 'proposed')
+        zh = settle('已经全部换好了！', calls, ask('全部都换'))
+        self.assertIn('故宫 [id]、景山、故宫博物院 / Palace Museum', zh)
+        self.assertIn('确认一次', zh)
+        self.assertNotIn('已经全部换好了', zh)
+        en = settle('All swapped!', calls, replace(ask('Replace all'), locale='en'))
+        self.assertIn('故宫 [id], 景山, 故宫博物院 / Palace Museum', en)
+        self.assertIn('confirm it once', en)
+        self.assertNotIn('All swapped', en)
+
+        # Over 20 items are capped cleanly.
+        many = proposed_replacing([f'点{i}' for i in range(22)])
+        many_calls = [dict(kind='tool', name=EDIT_TRIP, withheld=False, content=many)]
+        self.assertIn('等共 22 项', settle('done', many_calls, ask('全部都换')))
+        self.assertIn('(and 2 more)', settle('done', many_calls, replace(ask('Replace all'), locale='en')))
+
+        # Withheld tool call is ignored.
+        withheld = [dict(kind='tool', name=EDIT_TRIP, withheld=True, content=pending.content)]
+        self.assertEqual(outcome(withheld), 'not_proposed')
+        # Malformed header with no item lines falls back to generic proposed sentence.
+        empty = [dict(kind='tool', name=EDIT_TRIP, withheld=False, content=PROPOSED_REPLACING + '\n')]
+        self.assertEqual(outcome(empty), 'proposed')
+        from cj_api.lio_harness.trip_edit import REPLIES
+        self.assertEqual(settle('done', empty, ask('全部都换')), REPLIES['proposed'][0])
+
+    def test_full_handle_turn_step0_refused_then_step1_proposes_confirmed_list(self):
+        from cj_api.lio_harness import handle_turn
+        from cj_api.lio_harness.data import ModelTurn
+        turns = [
+            ModelTurn(message=dict(role='assistant', content=None),
+                      tool_calls=(ToolCall('c1', EDIT_TRIP, json.dumps(dict(ops=self.replace_all))),)),
+            ModelTurn(message=dict(role='assistant', content=None),
+                      tool_calls=(ToolCall('c2', EDIT_TRIP,
+                                           json.dumps(dict(ops=self.replace_all, ask_to_replace_confirmed=True))),)),
+            ModelTurn('我已经全部换好了！'),
+        ]
+        run = SimpleNamespace(begun=0)
+
+        class Model:
+            def complete(self, request):
+                return turns.pop(0)
+
+        class Tools:
+            def definitions(self):
+                return ()
+
+            def call(inner, call, request, state):
+                return trip.edit_trip(object(), run, call, request, state, ops=lambda db, scope: self.journeys)
+
+        class Store:
+            def load(self, request):
+                return SAVED
+
+            def commit(self, request, result):
+                pass
+
+        done = handle_turn(TurnRequest('run-1', SCOPE, 'm1', '重新帮我出一版行程', 'zh', DAY),
+                           Ports(state=Store(), model=Model(), tools=Tools(), trip_edit=editable))
+        self.assertTrue(done.handled)
+        self.assertEqual(done.trace['trip_edit'], 'proposed')
+        self.assertIn('故宫、景山、北海', done.reply.text)
+        self.assertIn('确认一次', done.reply.text)
+        self.assertNotIn('我已经全部换好了', done.reply.text)
+        self.assertEqual(self.journeys.names(), ['故宫', '景山', '北海'])
+
+
 SYSTEM_PROMPT_SHA256 = '037229d880a129c1815f0c59fe81d370dcb6028c88b8c5665636e9e9c6fa69d6'
 
 
