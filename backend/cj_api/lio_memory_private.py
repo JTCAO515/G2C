@@ -168,7 +168,6 @@ _EN = {
                r"had a stroke|inhaler"),
     'religion': (r"\breligio|\bmy faith\b|\bmuslim\b|\bislam(?:ic)? (?:diet|rules|law)|\bhalal\b|ramadan|\bfasting\b|"
                  r"\b(?:i|we) (?:pray|am praying|are praying)\b|\bpray(?:ers?)? (?:five times|daily|every|on fridays?|at)\b|friday prayers?|\bneed (?:a |the )?(?:prayer (?:room|space|mat)|place to pray)\b|"
-                 r"\b(?:i|we) (?:go|attend|need to (?:go|find)) (?:to )?(?:a |the )?(?:church|mass|mosque|synagogue)\b(?=.*\b(?:every|on (?:sundays?|fridays?|saturdays?)|weekly|for (?:mass|prayers?|service)))|"
                  r"\bsunday service\b|\bsalah\b|\bnamaz\b|\bfast on (?:fridays?|wednesdays?)\b|"
                  r"\battend(?:ing)? mass\b|\bbuddhist\b|\bchristian\b|\bcatholic\b|\bjewish\b|\bkosher\b|\bhindu\b|"
                  r"\bsikh\b|\bjain\b|shabbat|sabbath|no pork|(?:don.?t|do not|never|can.?t|cannot) eat (?:pork|beef|meat)|"
@@ -205,6 +204,15 @@ _EN = {
 _COMPILED = {language: {category: re.compile('|'.join(filter(None, [pattern, *_OLD.get((language, category), [])])), re.IGNORECASE)
                          for category, pattern in lists.items()}
              for language, lists in (('zh', _ZH), ('en', _EN))}
+# Split out from `_EN['religion']` so the former `(?=.*...)` lookahead cannot backtrack quadratically on long turns.
+_EN_RELIGION_ATTEND = re.compile(
+    r"\b(?:i|we) (?:go|attend|need to (?:go|find)) (?:to )?(?:a |the )?(?:church|mass|mosque|synagogue)\b",
+    re.IGNORECASE,
+)
+_EN_RELIGION_ATTEND_MOD = re.compile(
+    r"\b(?:every|on (?:sundays?|fridays?|saturdays?)|weekly|for (?:mass|prayers?|service))",
+    re.IGNORECASE,
+)
 _PLACES = {'zh': _ZH_PLACES, 'en': _EN_PLACES}
 
 
@@ -251,6 +259,36 @@ def _has_hit(pattern, text, get_places):
     return _matched_outside_places(pattern, text, places, starts)
 
 
+def _has_en_religion_attend(text, get_places):
+    """Linear equivalent of `_EN_RELIGION_ATTEND(?=.*_EN_RELIGION_ATTEND_MOD)` on the same line, outside place names."""
+    pos = 0
+    length = len(text)
+    line_end = -1
+    mod_match = None
+    while pos < length:
+        match = _EN_RELIGION_ATTEND.search(text, pos)
+        if match is None:
+            return False
+        if match.end() > line_end:
+            line_end = text.find('\n', match.end())
+            if line_end == -1:
+                line_end = length
+            mod_match = _EN_RELIGION_ATTEND_MOD.search(text, match.end(), line_end) if match.end() < line_end else None
+        elif mod_match.start() < match.end():
+            mod_match = _EN_RELIGION_ATTEND_MOD.search(text, match.end(), line_end) if match.end() < line_end else None
+        if mod_match is None:
+            pos = line_end + 1
+            continue
+        places, starts = get_places()
+        if not places:
+            return True
+        index = bisect.bisect_right(starts, match.start()) - 1
+        if index < 0 or places[index][1] < match.end():
+            return True
+        pos = match.end()
+    return False
+
+
 def _hits(language, text, views=None):
     """Categories whose words appear in `text` outside every place name of that language."""
     if language in _COMPILED:
@@ -263,7 +301,8 @@ def _hits(language, text, views=None):
             return cached
 
         return {category for category, pattern in _COMPILED[language].items()
-                if _has_hit(pattern, text, get_places)}
+                if _has_hit(pattern, text, get_places)
+                or (language == 'en' and category == 'religion' and _has_en_religion_attend(text, get_places))}
     categories = _SENSITIVE_LEXICON.get(language)
     if categories is None:
         return set()

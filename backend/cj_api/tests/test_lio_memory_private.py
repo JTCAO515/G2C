@@ -207,6 +207,77 @@ class Adversarial(unittest.TestCase):
         private_categories('孕妇进寺庙' * 20000)
         self.assertLess(time.perf_counter() - started, 5)
 
+    def test_en_religion_attend_modifier_equivalence(self):
+        positives = (
+            'I go to church every Sunday',
+            'we attend a mosque on Fridays',
+            'I need to find a synagogue on Saturdays',
+            'I go to mass weekly',
+            'I go to church for mass',
+            'we go to the mosque for prayers',
+            'I go to mass for prayer',
+            'I need to go to a church for service',
+            'we need to find the church on sunday',
+            'I attend church on Saturday',
+            'I go to synagogue on friday',
+            'I go to mass, then lunch, every week',
+            'I go to the church for services',
+            'I go to church everyweek',
+            'I go to church\rweekly',
+            'I go to mass\nI go to mass every Sunday',
+            "I go to the mosque in Xi'an every Friday",
+            'I go to church and I go to mass weekly',
+        )
+        negatives = (
+            'I go to mass',
+            'I go to mass ',
+            'I go to church in Beijing',
+            'we go to the mosque to take photos',
+            'I need to find a synagogue near the hotel',
+            'I go to church on Mondays',
+            'every day I go to mass',
+            'weekly I go to church',
+            'for prayers I go to the mosque',
+            'I go to mass\nevery Sunday',
+            'I go to church\nweekly',
+            'we go to church in the morning\nfor service',
+            'aI go to mass every Sunday',
+        )
+        for text in positives:
+            with self.subTest(kind='positive', text=text):
+                self.assertIn('religion', private_categories(text))
+        for text in negatives:
+            with self.subTest(kind='negative', text=text):
+                self.assertEqual(private_categories(text), frozenset())
+
+    def test_en_religion_attend_long_text_is_linear(self):
+        import time
+
+        def best_seconds(text, languages=None):
+            best = float('inf')
+            for _ in range(3):
+                started = time.perf_counter()
+                result = private_categories(text) if languages is None else private_categories(text, languages)
+                best = min(best, time.perf_counter() - started)
+                self.assertEqual(result, frozenset())
+            return best
+
+        short = 'I go to mass ' * 385    # 5,005 chars
+        long = 'I go to mass ' * 1540    # 20,020 chars (exact 4x)
+        church = 'I go to church in Beijing ' * 770  # 20,020 chars
+
+        t_short_all = best_seconds(short)
+        t_long_all = best_seconds(long)
+        self.assertLess(t_long_all, 0.2)
+        self.assertLess(t_long_all / max(t_short_all, 1e-6), 7.0)
+
+        t_short_en = best_seconds(short, ('en',))
+        t_long_en = best_seconds(long, ('en',))
+        self.assertLess(t_long_en, 0.2)
+        self.assertLess(t_long_en / max(t_short_en, 1e-6), 7.0)
+
+        self.assertLess(best_seconds(church), 0.2)
+
 
 if __name__ == '__main__':
     unittest.main()
