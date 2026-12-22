@@ -63,6 +63,147 @@ def answer_locale(question, default):
     return default
 
 
+_CYRILLIC_TEXT = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
+_HANGUL_TEXT = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
+_KANA_TEXT = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u31f0-\u31ff]')
+_DETECT_LATIN_TEXT = re.compile(r'[A-Za-z\u00c0-\u024f\u1e00-\u1eff]')
+_ZH_ONLY_QUESTION = re.compile(r'请问|怎么|怎样|哪里|哪儿|多久|能否|是否|吗|呢|什么|哪个|哪些')
+
+_ES_PUNCT = re.compile(r'[¿¡]')
+_ES_STRONG_WORDS = re.compile(
+    r'\b(?:hola|gracias|buenos|buenas|dónde|donde|cómo|como|cuándo|cuando|cuánto|cuanto|'
+    r'cuántos|cuántas|qué|quién|necesito|quiero|puedo|puede|podría|puedes|estoy|estamos|'
+    r'están|está|hay|tengo|tiene|tienen|pero|porque|para|desde|hasta|sobre|entre|usted|'
+    r'ustedes|nosotros|español|baño|mañana|señor|señora|ayuda|también|muy|aquí|allí|'
+    r'estación|aeropuerto|billete|boleto|habla)\b'
+)
+_ES_WEAK_WORDS = re.compile(r'\b(?:el|la|los|las|un|una|unos|unas|del|al|con|sin|por)\b')
+_ES_DIACRITICS = re.compile(r'[ñáíóú]')
+
+_FR_CONTRACTIONS = re.compile(r"(?:^|\W)(?:c|d|j|l|m|n|qu|s|t)'[a-zàâçéèêëîïôùûüœ]+")
+_FR_STRONG_WORDS = re.compile(
+    r'\b(?:bonjour|bonsoir|salut|merci|comment|combien|pourquoi|quand|avec|pour|dans|chez|'
+    r'depuis|vers|mais|aussi|vous|nous|suis|sommes|êtes|avoir|pouvez|puis|veux|voudrais|'
+    r'besoin|aide|allez|aller|trouver|cette|ces|aux|des|une|votre|notre|leur|gare|métro|'
+    r'billet|carte|où|hôtel|aéroport|toilettes|plaît|plait|est-ce)\b'
+)
+_FR_WEAK_WORDS = re.compile(r'\b(?:le|la|les|un|des|du|au|est|et|ou|ne|pas)\b')
+_FR_DIACRITICS = re.compile(r'[àâçèêëîïôùûœ]')
+
+_EN_STRONG_WORDS = re.compile(
+    r"\b(?:how|what|where|when|why|which|who|could|should|would|does|did|the|this|that|"
+    r"these|those|from|with|please|thanks|thank|hello|hey|your|they|have|need|want|help|"
+    r"can't|don't|doesn't|i'm|it's|where's|what's|how's)\b"
+)
+_EN_WEAK_WORDS = re.compile(r'\b(?:can|do|is|are|was|were|you|my|we|to|for|of|and)\b')
+
+
+def _latin_scores(lowered):
+    text = lowered.replace('’', "'")
+    es_strong = len(_ES_PUNCT.findall(text)) * 3 + len(_ES_STRONG_WORDS.findall(text)) * 2
+    es_total = es_strong + len(_ES_WEAK_WORDS.findall(text)) + min(2, len(_ES_DIACRITICS.findall(text)))
+
+    fr_strong = len(_FR_CONTRACTIONS.findall(text)) * 2 + len(_FR_STRONG_WORDS.findall(text)) * 2
+    fr_total = fr_strong + len(_FR_WEAK_WORDS.findall(text)) + min(2, len(_FR_DIACRITICS.findall(text)))
+
+    en_strong = len(_EN_STRONG_WORDS.findall(text)) * 2
+    en_total = en_strong + len(_EN_WEAK_WORDS.findall(text))
+    return {
+        'en': (en_strong, en_total),
+        'fr': (fr_strong, fr_total),
+        'es': (es_strong, es_total),
+    }
+
+
+def _detect_latin(normalized, preferred, allowed, default_locale):
+    scores = _latin_scores(normalized.lower())
+    base = preferred if preferred in ('en', 'fr', 'es') and preferred in allowed else default_locale
+    if base in scores:
+        base_score = scores[base][1]
+        rivals = [
+            (total, loc)
+            for loc, (strong, total) in scores.items()
+            if loc != base and loc in allowed and strong >= 2 and total >= base_score + 2
+        ]
+        if rivals:
+            rivals.sort(reverse=True)
+            if len(rivals) == 1 or rivals[0][0] > rivals[1][0]:
+                return rivals[0][1]
+        return base if base in allowed else default_locale
+    candidates = [
+        (total, loc)
+        for loc, (strong, total) in scores.items()
+        if loc in allowed and strong >= 2
+    ]
+    if candidates:
+        candidates.sort(reverse=True)
+        if len(candidates) == 1 or candidates[0][0] > candidates[1][0]:
+            return candidates[0][1]
+    return default_locale
+
+
+def detect_locale(text, *, preferred_language=None, enabled_locales=None):
+    """Detect the reply locale across all 7 supported scripts (zh, en, fr, ja, ru, es, ko).
+
+    Leaves answer_locale() untouched. When enabled_locales is None, consults
+    cj_api.i18n_locales.enabled_locales() (which stays ('zh', 'en') while CJ_I18N_7LANG is off).
+    Any disabled or unknown locale falls back safely to 'en'.
+    """
+    from cj_api.i18n_locales import (
+        FALLBACK_LOCALE,
+        SUPPORTED_LOCALES,
+        enabled_locales as _enabled_locales,
+        normalize_locale,
+    )
+    allowed = (
+        set(_enabled_locales())
+        if enabled_locales is None
+        else {item for item in enabled_locales if item in SUPPORTED_LOCALES}
+    )
+    preferred = (
+        None
+        if preferred_language is None
+        else normalize_locale(preferred_language, enabled=allowed)
+    )
+    raw_preferred = (
+        None
+        if preferred_language is None
+        else normalize_locale(preferred_language, enabled=SUPPORTED_LOCALES)
+    )
+    normalized = unicodedata.normalize('NFKC', text) if type(text) is str else ''
+
+    def pick(locale):
+        return locale if locale in allowed else FALLBACK_LOCALE
+
+    if _CYRILLIC_TEXT.search(normalized):
+        return pick('ru')
+    if _HANGUL_TEXT.search(normalized):
+        return pick('ko')
+    if _KANA_TEXT.search(normalized):
+        return pick('ja')
+
+    han = _HAN_TEXT.search(normalized)
+    latin = _DETECT_LATIN_TEXT.search(normalized)
+    if han is not None and latin is None:
+        if raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
+            return pick('ja')
+        return pick('zh')
+    if han is not None and latin is not None:
+        if _CHINESE_QUESTION_WORD.search(normalized):
+            return pick('zh')
+        latin_guess = _detect_latin(normalized, preferred, allowed, None)
+        if latin_guess is not None:
+            return pick(latin_guess)
+        if han.start() < latin.start():
+            if raw_preferred == 'ja' and not _ZH_ONLY_QUESTION.search(normalized):
+                return pick('ja')
+            return pick('zh')
+        return pick(preferred if preferred is not None else FALLBACK_LOCALE)
+    if latin is not None:
+        return _detect_latin(normalized, preferred, allowed, FALLBACK_LOCALE)
+    return pick(preferred if preferred is not None else FALLBACK_LOCALE)
+
+
 _BARE_GREETING = re.compile(r'\s*(?:(?:你好|您好|嗨|哈喽)(?:呀|啊)?|hello|hi(?: there)?|hey(?: there)?)[!！。.~～?？,，\s]*', re.I)
 GREETING_REPLY = {'zh': '你好！准备去哪儿玩？', 'en': 'Hey! Where are you off to?'}
 
