@@ -334,6 +334,21 @@ class SensitiveLexiconAndFilterTest(unittest.TestCase):
                     self.assertFalse(sensitive(text))
                     self.assertEqual(private_categories(text, (loc,)), frozenset())
 
+    def test_french_slow_pace_does_not_hide_sensitive_terms(self):
+        for text in ('Je préfère un rythme lent', 'Une allure lent', 'Un tempo lent'):
+            with self.subTest(safe=text):
+                self.assertFalse(sensitive(text))
+        for text in (
+            'Je veux un rythme lent, mais allergie aux arachides',
+            'Observing Lent',
+            'Un rythme lent et Observing Lent',
+            'I lent him my book',
+            'rythme lent Lent',
+            'Un rythme\nlent',
+        ):
+            with self.subTest(sensitive=text):
+                self.assertTrue(sensitive(text))
+
     def test_private_categories_companion_minor_heights_alcohol(self):
         cases = (
             ('Je voyage avec ma femme', 'companion'),

@@ -77,7 +77,7 @@ _SENSITIVE = re.compile(
     r'透析|手术|康复|医疗|医生|就医|诊断|低糖|无糖|忌口|'
     r'宗教|信仰|信教|教徒|穆斯林|回教|伊斯兰|清真|斋月|开斋|礼拜|祷告|祈祷|佛教|佛祖|拜佛|信佛|基督|天主|耶稣|教会|犹太|印度教|锡克|道教|'
     r'不吃猪|不吃牛|不吃荤|吃素|素食|斋戒|洁食|'
-    r'(?:吃|守|持)斋|斋饭|斋期|视力|听力|晕车|晕船|近视|散光|\boperations?\b|recover(?:ing|y)|(?<!rythme )(?<!allure )(?<!tempo )\blent\b|\bcane\b|(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b|\bfasting\b|'
+    r'(?:吃|守|持)斋|斋饭|斋期|视力|听力|晕车|晕船|近视|散光|\boperations?\b|recover(?:ing|y)|\blent\b|\bcane\b|(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b|\bfasting\b|'
     r'有孕|孕在身|身体不好|身体不太好|腿(?:脚)?(?:不好|不便|疼|痛|有问题)|膝(?:盖)?(?:不好|疼|痛|有问题)|腰(?:不好|疼|痛|有问题)|关节|痛风|溃疡|高血糖|心脏|化疗|头疼|头痛|耳聋|聋哑|失聪|失明|全盲|盲童|无障碍|自闭|多动症|'
     r'念经|诵经|礼佛|佛门|拜拜(?!肉)|安息日|耆那|周五不吃肉|斋日|'
     r'chemo|arthritis|\bdeaf\b|\bblind\b(?! (?:tasting|date|box))|\bautis|\badhd\b|accessib(?!le (?:price|pric|cost|fare))|\bbad (?:back|knee|knees|leg|legs)\b|can.?t (?:climb|walk)|shabbat|\bjain\b|pescatarian|on fridays|\bkosher\b|'
@@ -235,11 +235,14 @@ def _sensitive_i18n(views):
     return False
 
 
+_FR_SLOW_PACE_RE = re.compile(r'(\b(?:rythme|allure|tempo)[ \t\u00a0]+)lent\b', re.IGNORECASE)
+
+
 def sensitive(text):
     """True when text mentions health or religion (see above)."""
     if type(text) is not str:
         return True
-    if _SENSITIVE.search(text) is not None:
+    if _SENSITIVE.search(_FR_SLOW_PACE_RE.sub(r'\1    ', text)) is not None:
         return True
     if _sensitive_i18n(normalize_sensitive_text(text)):
         return True
