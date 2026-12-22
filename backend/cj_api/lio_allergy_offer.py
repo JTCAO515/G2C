@@ -91,7 +91,7 @@ _I18N_EXCEPTION = {
     'fr': re.compile(r"\b(?:sauf|hormis|excepte|a l['’]?exception|a part)\b|\bhors\b(?!\s*d['’]?oeuvre)"),
     'ja': re.compile(r'以外|を除[くき]|除い[てた]'),
     'ru': re.compile(r'(?<![а-я])(?:кроме|за исключением|помимо|исключая)(?![а-я])'),
-    'es': re.compile(r'\b(?:excepto|aparte de|con excepcion de)\b|(?<!\ba )\bsalvo\b'),
+    'es': re.compile(r'\b(?:excepto|aparte del?|con excepcion del?)\b|(?<!\ba )\bsalvo\b'),
     'ko': re.compile(r'외(?:에|의)|제외|빼고|(?<![가-힣])외(?![가-힣])'),
 }
 

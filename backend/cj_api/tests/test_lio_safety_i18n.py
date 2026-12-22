@@ -517,6 +517,26 @@ class Allergy5Lang9Allergens(unittest.TestCase):
                 self.assertTrue(allergy_offer.active_allergy(_req(exc, locale), _state()))
                 self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', locale), _state(exc)))
 
+        # Spanish mandatory contraction `del` (de + el) before masculine singular allergens.
+        for stated, exc, expected_key in (
+            ('Soy alérgico al maní.', 'No tengo ninguna alergia alimentaria, aparte del maní.', 'peanut'),
+            ('Soy alérgico al maní.', 'No tengo ninguna alergia alimentaria, con excepción del maní.', 'peanut'),
+            ('Tengo alergia al pescado.', 'No tengo ninguna alergia alimentaria, aparte del pescado.', 'fish'),
+            ('Soy alérgico al trigo.', 'No tengo ninguna alergia alimentaria, con excepción del trigo.', 'wheat'),
+            ('Soy alérgico al gluten.', 'No tengo ninguna alergia alimentaria, aparte del gluten.', 'wheat'),
+        ):
+            with self.subTest(locale='es', exc=exc, expected_key=expected_key):
+                keys_after, mentioned_after = allergy_offer.read([stated, exc])
+                self.assertTrue(mentioned_after)
+                self.assertEqual(keys_after, {expected_key})
+                keys_solo, mentioned_solo = allergy_offer.read([exc])
+                self.assertTrue(mentioned_solo)
+                self.assertEqual(keys_solo, {expected_key})
+                self.assertTrue(allergy_offer.active_allergy(_req(exc, 'es'), _state(stated)))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', 'es'), _state(stated, exc)))
+                self.assertTrue(allergy_offer.active_allergy(_req(exc, 'es'), _state()))
+                self.assertTrue(allergy_offer.active_allergy(_req('Where to eat?', 'es'), _state(exc)))
+
         # Non-closed-set exception still blocks retraction of prior peanut allergy.
         for locale, stated, exc in (
             ('fr', 'Je suis allergique aux arachides.', "En fait, je n'ai plus aucune allergie, sauf au pollen."),
