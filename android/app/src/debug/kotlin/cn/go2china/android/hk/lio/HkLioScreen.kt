@@ -1,5 +1,6 @@
 package cn.go2china.android.hk.lio
 
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -9,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
@@ -16,6 +18,7 @@ import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
 import cn.go2china.android.hk.lio.LioChat.Notice
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 import java.io.IOException
 
 @Composable
@@ -36,9 +39,28 @@ private fun LioConversation(client: HkClient, language: String) {
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
     var notice by remember { mutableStateOf(Notice.Ready) }
     var draft by remember { mutableStateOf("") }
+    var revealLatest by remember { mutableStateOf(false) }
     val page = snapshot
     val pending = page?.messages?.any { it.pending } == true
     fun tr(zh: String, en: String) = if (language == "zh") zh else en
+
+    val ime = WindowInsets.ime
+    val density = LocalDensity.current
+    LaunchedEffect(page, revealLatest) {
+        val messages = page?.messages.orEmpty()
+        if (!revealLatest || messages.isEmpty()) return@LaunchedEffect
+        // A fast reply can arrive while the old page is still measured behind the keyboard.
+        snapshotFlow {
+            val layout = list.layoutInfo
+            ime.getBottom(density) == 0 && layout.viewportSize.height > 0 && layout.totalItemsCount == messages.size
+        }.first { it }
+        withFrameNanos { }
+        list.scrollToItem(messages.lastIndex)
+        val layout = list.layoutInfo
+        val latest = layout.visibleItemsInfo.lastOrNull { it.key == messages.last().messageId } ?: return@LaunchedEffect
+        val overflow = latest.offset + latest.size - layout.viewportEndOffset
+        if (overflow > 0) list.scrollBy(overflow.toFloat())
+    }
 
     fun fetch(older: Boolean = false, sending: Boolean = false, probe: Boolean = false) {
         if (busy || !client.isCurrent()) return
@@ -81,12 +103,10 @@ private fun LioConversation(client: HkClient, language: String) {
             }
             if (!client.isCurrent()) return@launch
             notice = result.notice
+            // Leave a single opening prompt at its beginning and preserve the anchor when prepending history.
+            revealLatest = !older && (sending || page != null || (result.page?.messages?.size ?: 0) > 1)
             snapshot = result.page
             if (sending && draft == text && result.notice !in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) draft = ""
-            if (!older) result.page?.messages?.takeIf { it.isNotEmpty() }?.let {
-                // Position the new turn when the updated list is measured, not against the old item count.
-                list.requestScrollToItem(it.lastIndex)
-            }
         }
     }
 
