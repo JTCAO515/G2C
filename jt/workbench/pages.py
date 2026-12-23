@@ -16,9 +16,12 @@ from .rbac import (
     ADMIN_ONLY,
     AUDIT_READ_ROLES,
     BETA_READ_ROLES,
+    BILLING_READ_ROLES,
+    CONCIERGE_READ_ROLES,
     EARLY_ACCESS_READ_ROLES,
     FACTS_READ_ROLES,
     FEEDBACK_READ_ROLES,
+    GROWTH_READ_ROLES,
     OPS_DEMO_ROLES,
     PICKS_READ_ROLES,
     QUEUE_READ_ROLES,
@@ -83,6 +86,16 @@ ACTION_LABELS = {
     AuditAction.SWITCH_REQUEST_CANCEL: "热开关 · 撤销变更申请",
     AuditAction.SWITCH_APPLY: "热开关 · 原子写入与读回校验",
     AuditAction.SWITCH_KILL: "热开关 · 紧急熔断（Kill Switch）",
+    AuditAction.CONCIERGE_VIEW: "礼宾履约 · 查看",
+    AuditAction.CONCIERGE_ADVANCE: "礼宾履约 · 推进状态",
+    AuditAction.CONCIERGE_CLEAR_NOTE: "礼宾履约 · 清空内部备注",
+    AuditAction.GROWTH_SNAPSHOT_IMPORT: "增长归因 · 导入快照/绑定明信片码",
+    AuditAction.BILLING_QUERY: "商业化 · 只读查询订阅",
+    AuditAction.BILLING_PROMO_CREATE: "商业化 · 登记兑换码批次",
+    AuditAction.BILLING_PROMO_DISABLE: "商业化 · 停用兑换码批次",
+    AuditAction.BILLING_REFUND_CREATE: "商业化 · 新建退款核验工单",
+    AuditAction.BILLING_REFUND_APPROVE: "商业化 · 四眼核准退款核验单",
+    AuditAction.BILLING_REFUND_REJECT: "商业化 · 四眼驳回退款核验单",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -104,6 +117,9 @@ class NavContext:
     facts_desk: bool = True
     early_access_desk: bool = False
     feedback_desk: bool = False
+    concierge_desk: bool = False
+    growth_desk: bool = False
+    billing_desk: bool = False
     hk_release: bool = False
     content_actors: tuple[str, str] | None = None
     review_visible: Callable[[Session], bool] | None = None
@@ -153,10 +169,21 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
     if cms_items:
         groups.append(("内容与事实", cms_items))
 
+    ops_items: list[tuple[str, str, str]] = []
     if ctx.feedback_desk and role in FEEDBACK_READ_ROLES:
-        groups.append(("反馈与排障", [
-            ("/admin/feedback", "用户反馈与 bad-case", "严格校验 0070 授权脱敏边界，单向导出评测病例至 Lio Lab 2.0"),
-        ]))
+        ops_items.append(("/admin/feedback", "用户反馈与 bad-case", "严格校验 0070 授权脱敏边界，单向导出评测病例至 Lio Lab 2.0"))
+    if ctx.concierge_desk and role in CONCIERGE_READ_ROLES:
+        ops_items.append(("/admin/concierge", "人工礼宾履约台", "接通 SERVICE-REQUEST@1 受控履约、报价、派单与异常对账"))
+    if ops_items:
+        groups.append(("反馈与人工履约", ops_items))
+
+    growth_items: list[tuple[str, str, str]] = []
+    if ctx.growth_desk and role in GROWTH_READ_ROLES:
+        growth_items.append(("/admin/growth", "增长与归因看板", "Early Access 9 渠道漏斗、明信片 SRC-... 与官网 2.0 聚合快照"))
+    if ctx.billing_desk and role in BILLING_READ_ROLES:
+        growth_items.append(("/admin/billing", "商业化与售后", "Apple IAP 订阅查询、兑换码哈希登记与四眼退款核验"))
+    if growth_items:
+        groups.append(("增长与商业化", growth_items))
 
     release_items: list[tuple[str, str, str]] = []
     if role in SWITCH_CATALOGUE_ROLES:
@@ -205,6 +232,9 @@ def page(
             facts_desk=base_ctx.facts_desk,
             early_access_desk=base_ctx.early_access_desk,
             feedback_desk=base_ctx.feedback_desk,
+            concierge_desk=base_ctx.concierge_desk,
+            growth_desk=base_ctx.growth_desk,
+            billing_desk=base_ctx.billing_desk,
             hk_release=base_ctx.hk_release,
             content_actors=base_ctx.content_actors,
             review_visible=base_ctx.review_visible,
@@ -454,6 +484,16 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
             target = f'热开关 <code>{escape(event.switch_key)}</code>'
         if event.switch_reason is not None:
             action = f'{action}<br>原因：{escape(event.switch_reason)}'
+        if event.concierge_ref is not None:
+            target = f'礼宾工单 <code>{escape(event.concierge_ref)}</code>'
+        if event.concierge_reason is not None:
+            action = f'{action}<br>原因：{escape(event.concierge_reason)}'
+        if event.growth_ref is not None:
+            target = f'增长归因 <code>{escape(event.growth_ref)}</code>'
+        if event.billing_ref is not None:
+            target = f'商业化 <code>{escape(event.billing_ref)}</code>'
+        if event.billing_reason is not None:
+            action = f'{action}<br>原因：{escape(event.billing_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''

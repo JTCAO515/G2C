@@ -23,11 +23,14 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, case_pages, dashboard, early_access, facts_console, feedback_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, billing_console, case_pages, concierge_console, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
+from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
+from .concierge_client import ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessDispatcher, EarlyAccessStore
 from .feedback_client import FeedbackAuditStore, FeedbackClient
+from .growth_console import GrowthStore
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .hot_switch_client import (
     HotSwitchClient,
@@ -217,6 +220,11 @@ def create_app(
     feedback_audit_store: FeedbackAuditStore | None = None,
     hot_switch_client: HotSwitchClient | None = None,
     hot_switch_store: HotSwitchStore | None = None,
+    concierge_client: ConciergeClient | None = None,
+    concierge_audit_store: ConciergeAuditStore | None = None,
+    growth_store: GrowthStore | None = None,
+    billing_client: BillingClient | None = None,
+    billing_store: BillingStore | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -271,6 +279,22 @@ def create_app(
         )
     if hot_switch_store is not None:
         app.state.hot_switches = hot_switch_store
+    concierge_desk_on = concierge_audit_store is not None
+    if concierge_audit_store is not None:
+        app.state.concierge_audit = concierge_audit_store
+        concierge_console.register_concierge_console(
+            app, auth, origin, client=concierge_client, audit_store=concierge_audit_store,
+        )
+    growth_desk_on = growth_store is not None
+    if growth_store is not None:
+        app.state.growth = growth_store
+        growth_console.register_growth_console(app, auth, origin, store=growth_store)
+    billing_desk_on = billing_store is not None
+    if billing_store is not None:
+        app.state.billing = billing_store
+        billing_console.register_billing_console(
+            app, auth, origin, client=billing_client, store=billing_store,
+        )
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -297,6 +321,9 @@ def create_app(
             facts_desk=facts_desk,
             early_access_desk=early_access_store is not None,
             feedback_desk=feedback_desk_on,
+            concierge_desk=concierge_desk_on,
+            growth_desk=growth_desk_on,
+            billing_desk=billing_desk_on,
             hk_release=hk_release,
             content_actors=content_actors,
             review_visible=review_visible,

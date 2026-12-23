@@ -358,3 +358,11 @@ code, time { font-family: ui-monospace, monospace; }
 .sw-inline-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sw-inline-form input { width: auto; min-width: 140px; min-height: 34px; margin: 0; padding: 4px 8px; font-size: 13px; }
 .sw-inline-form button { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+
+/* OW4 Concierge Fulfillment, Growth Attribution & Apple IAP Billing Console */
+.cg-row-reconcile { background: #fff3f1; }
+.cg-row-overdue { background: #fffaf0; }
+.cg-pre { margin: 6px 0 12px; padding: 10px 12px; background: #f3f6f8; border-radius: 4px; overflow: auto; font-size: 12px; }
+.cg-action-panel, .cg-clear-note, .cg-history, .cg-audit, .gr-panel, .bl-section, .bl-audit { margin-top: 16px; }
+.cg-fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 0 0 14px; }
+.cg-fieldset legend { padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }

@@ -22,6 +22,7 @@ from datetime import UTC, datetime, timedelta
 import hashlib
 import hmac
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -205,6 +206,7 @@ def test_ops_metrics_socket_protocol_privacy_pricing_and_health(tmp_path):
 
     bkp_file = tmp_path / "daily.json"
     bkp_file.write_text(json.dumps({"version": "g2c-beta-daily.1", "day": "20261223", "state": "COMPLETE"}))
+    os.utime(bkp_file, (NOW.timestamp(), NOW.timestamp()))
 
     pricing = ops_metrics_socket.parse_pricing(json.dumps({
         "claude-sonnet-4-5": {"input_per_1m_usd": 3.0, "output_per_1m_usd": 15.0, "cached_per_1m_usd": 0.3},

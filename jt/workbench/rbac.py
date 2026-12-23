@@ -57,6 +57,17 @@ FEEDBACK_EXPORT_ROLES = frozenset({Role.ADMIN, Role.OPS})
 SWITCH_REQUEST_ROLES = frozenset({Role.ADMIN})
 SWITCH_KILL_ROLES = frozenset({Role.ADMIN, Role.OPS})
 
+CONCIERGE_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT, Role.AUDITOR})
+CONCIERGE_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT})
+
+GROWTH_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.AUDITOR})
+GROWTH_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
+BILLING_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT, Role.AUDITOR})
+BILLING_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+BILLING_TICKET_CREATE_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT})
+BILLING_APPROVE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
 # Local synthetic rehearsal routes only (hidden in production mode).
 QUEUE_READ_ROLES = frozenset({Role.OPERATOR, Role.REVIEWER, Role.OPS, Role.SUPPORT})
 QUEUE_REVIEW_ROLES = frozenset({Role.REVIEWER})
