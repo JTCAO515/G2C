@@ -2,8 +2,10 @@ package cn.go2china.android
 
 import cn.go2china.android.hk.core.*
 import cn.go2china.android.hk.me.ConsentKind
+import cn.go2china.android.hk.tools.ToolkitArrival
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
+import java.io.File
 import java.time.Instant
 import java.util.UUID
 
@@ -19,14 +21,24 @@ internal fun probeExample(name: String): JsonObject =
 internal enum class ProbeMode(val zh: String, val en: String) {
     Today("北京 · 今天", "Beijing today"), Empty("空账号", "No trip"),
     Upcoming("北京与上海 · 行前", "Beijing & Shanghai"), Completed("已结束的北京行程", "Past trip to Beijing"),
-    Beijing("北京 · 调整行程", "Change a Beijing stop"), Legacy("旧版消息预览", "Older chat preview")
+    Beijing("北京 · 调整行程", "Change a Beijing stop"), Legacy("旧版消息预览", "Older chat preview"),
+    Receipt("Lio · 回执中断", "Lio · Lost receipt"),
+    Arrived("北京 · 今日抵达", "Beijing · Arrived today"),
+    PreArrival("北京 · 明日抵达", "Beijing · Arriving tomorrow"),
 }
 
-/** No transport fallback. All simulated actions are confined to this one in-memory session. */
+/** No transport fallback. Only the dedicated receipt scenario keeps a synthetic lookup across restarts. */
 internal class ProbeClient(
     private val mode: ProbeMode = ProbeMode.Empty,
     override val scope: String = UUID.randomUUID().toString(),
+    privateDir: File? = null,
 ) : HkClient {
+    val recovery = if (mode == ProbeMode.Receipt) ReceiptScenario(requireNotNull(privateDir), scope) else null
+    fun arrival(tripId: String) = if (isCurrent() && mode == ProbeMode.Arrived) {
+        trips.arrival?.takeIf { it.tripId == tripId }?.let {
+            ToolkitArrival(this, it.tripId, it.day, it.verifiedAt, it.expiresAt, probeOnly = true)
+        }
+    } else null
     @Volatile private var active = true
     override fun isCurrent() = active
     fun close() { active = false }
@@ -45,6 +57,7 @@ internal class ProbeClient(
         val result = try {
             val kind = ConsentKind.entries.singleOrNull { it.path == request.path }
             val answer = when {
+                recovery != null && request.path.startsWith("/v4/lio/") -> recovery.exchange(request)
                 kind != null -> consent(kind, request)
                 mode != ProbeMode.Empty && mode != ProbeMode.Legacy -> trips.reply(request) ?: messages.reply(request)
                 else -> messages.reply(request)

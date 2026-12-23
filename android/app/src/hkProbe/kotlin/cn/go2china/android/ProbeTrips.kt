@@ -6,12 +6,20 @@ import cn.go2china.android.journey.*
 import com.google.gson.*
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import cn.go2china.android.hk.lio.digest
 import java.util.Base64
 
+internal data class ProbeArrival(val tripId: String, val day: LocalDate, val verifiedAt: Instant, val expiresAt: Instant)
+
 // Each instance belongs to one offline login. No reads from, or writes to, a real account.
 internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
-    private val dated = if (mode in listOf(ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.Completed)) datedJourney(mode) else null
+    private val dated = when (mode) {
+        ProbeMode.Today, ProbeMode.Upcoming, ProbeMode.Completed, ProbeMode.Arrived, ProbeMode.PreArrival -> datedJourney(mode)
+        else -> null
+    }
+    var arrival: ProbeArrival? = null
+        private set
     private val example = probeExample("journey.json")
     private val expiry = Instant.ofEpochSecond(Instant.now().epochSecond + 1800)
     private val active = example["current"].asJsonObject
@@ -32,7 +40,19 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
         val route = request.method + " " + path
         return when {
             path.startsWith("/v1/needs") -> manual.reply(request)
-            route == "GET /v1/journey" -> probeReply(current)
+            route == "GET /v1/journey" -> {
+                // Only the explicit arrived fixture certifies presence. A dated trip alone is not evidence.
+                if (mode == ProbeMode.Arrived && arrival == null) {
+                    val event = current["facts"].obj()["fields"].obj()["arrival"].obj()
+                    val day = LocalDate.parse(event["date"].obj().text("value"))
+                    val zone = ZoneId.systemDefault()
+                    val verified = Instant.now()
+                    if (day == verified.atZone(zone).toLocalDate() && event["place"].obj().text("state") == "known") {
+                        arrival = ProbeArrival(trip.text("trip_id"), day, verified, day.plusDays(1).atStartOfDay(zone).toInstant())
+                    }
+                }
+                probeReply(current)
+            }
             dated != null && route.startsWith("POST /v1/journey/") -> null
             dated != null && route.startsWith("GET /v1/trip-reminders?trip_id=${trip.text("trip_id")}&") ->
                 reminders(path)
@@ -244,8 +264,14 @@ private fun datedJourney(mode: ProbeMode): JsonObject {
         ProbeMode.Today -> -1L
         ProbeMode.Upcoming -> 10L
         ProbeMode.Completed -> -10L
+        ProbeMode.Arrived -> 0L
+        ProbeMode.PreArrival -> 1L
         else -> error("Not a dated scene")
     })
+    if (mode == ProbeMode.Arrived || mode == ProbeMode.PreArrival) {
+        val event = probeJson("""{"date":{"state":"known","value":"$first"},"time":{"state":"known","value":"00:00"},"timezone":{"state":"known","value":"Asia/Shanghai"},"place":{"state":"known","value":"北京首都国际机场"}}""")
+        root["facts"].obj()["fields"].obj().add("arrival", event)
+    }
     content["calendar"].obj().addProperty("start_date", first.toString())
     content["days"].asJsonArray.forEachIndexed { index, d ->
         d.obj().addProperty("date", first.plusDays(index.toLong()).toString())

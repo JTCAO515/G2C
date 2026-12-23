@@ -21,6 +21,7 @@ import cn.go2china.android.hk.me.HkMeScreen
 import cn.go2china.android.hk.me.walletKey
 import cn.go2china.android.hk.tools.picks.PickWishes
 import cn.go2china.android.hk.tools.HkToolsScreen
+import cn.go2china.android.hk.tools.ToolkitArrival
 import cn.go2china.android.hk.trips.HkTripsScreen
 import cn.go2china.android.hk.trips.TripFailure
 import cn.go2china.android.hk.trips.TripTimeline
@@ -60,6 +61,8 @@ internal fun HkShell(
     changeLanguage: () -> Unit,
     signOut: () -> Unit,
     catalogId: (JsonObject) -> String? = { null },
+    arrivalForTrip: (String) -> ToolkitArrival? = { null },
+    extraHeader: @Composable () -> Unit = {},
     account: @Composable (done: () -> Unit) -> Unit,
 ) {
     key(client) {
@@ -109,6 +112,7 @@ internal fun HkShell(
                         probeLabel != null -> DemoLabel(probeLabel, Modifier.align(Alignment.CenterHorizontally))
                     }
                 }
+                if (route == AppDestination.Lio && !keyboard && !fullScreen && nav.isProbe) extraHeader()
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     key(route, rootKey) {
                         when (route) {
@@ -117,8 +121,14 @@ internal fun HkShell(
                             AppDestination.Trips -> HkTripsScreen(checkNotNull(journey), language) { tripTimeline(journey, it) }
                             AppDestination.Settings, AppDestination.Toolkit -> {
                                 PickWishes(checkNotNull(client), checkNotNull(journey).target, ::walletKey) {
-                                    if (route == AppDestination.Toolkit) HkToolsScreen(client, language)
-                                    else SettingsScreen(zh, nav, client, probeLabel)
+                                    if (route == AppDestination.Toolkit) {
+                                        // No trusted live source has been integrated. Do not infer arrival from a date.
+                                        val target = journey.target
+                                        val arrival = remember(client, target) {
+                                            if (nav.isProbe) target?.tripId?.let(arrivalForTrip) else null
+                                        }
+                                        HkToolsScreen(client, language, arrival = arrival)
+                                    } else SettingsScreen(zh, nav, client, probeLabel)
                                 }
                             }
                             AppDestination.Me -> HkMeScreen(checkNotNull(client), language) {

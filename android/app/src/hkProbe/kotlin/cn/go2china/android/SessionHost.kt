@@ -26,7 +26,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     var mode by remember {
         mutableStateOf(ProbeMode.entries.firstOrNull { it.name == prefs.getString("scene", "Today") })
     }
-    val client = remember(mode) { mode?.let { ProbeClient(it, "tf105-offline-" + it.name) } }
+    val client = remember(mode) { mode?.let { ProbeClient(it, "tf105-offline-" + it.name, context.noBackupFilesDir) } }
     DisposableEffect(client) { onDispose { client?.close() } }
     fun select(next: ProbeMode?) {
         if (next == mode) return
@@ -41,10 +41,15 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ProbeMode.Completed -> "D"
         ProbeMode.Beijing -> "E"
         ProbeMode.Legacy -> "F"
+        ProbeMode.Receipt -> "G"
+        ProbeMode.Arrived -> "H"
+        ProbeMode.PreArrival -> "I"
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
-    HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId) { done ->
+    HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
+        arrivalForTrip = { id -> client?.arrival(id) },
+        extraHeader = { client?.recovery?.let { ReceiptHeader(it, zh) } }) { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
         var notice by remember { mutableStateOf(false) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
@@ -72,8 +77,8 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                         Option(zh.copy("退出当前演示", "Leave this demo")) { select(null) }
                     }
                 }
-                Text(zh.copy("每个情境的路书和草稿相互独立。模拟回复和资料更改只保留到切换情境。",
-                    "Each scene has its own roadbook and drafts. Sample replies and profile edits reset when you switch."),
+                Text(zh.copy("各情境相互独立。G 仅接收 dinner、help、晚餐或求助，模拟回执可跨重启查回。H 和 I 先在行程读取当前出行，再看工具箱。",
+                    "G keeps receipts across restarts for dinner, help, 晚餐 or 求助 only. In H and I, load Trips before opening Toolkit."),
                     style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -93,4 +98,33 @@ internal fun probeCatalogId(item: JsonObject): String? {
     if (source == null || !source.isJsonObject) return null
     val reference = source.asJsonObject.get("reference")?.takeIf { it.isJsonPrimitive }?.asString ?: return null
     return reference.takeIf { it.startsWith("synthetic:catalog:pl_") }?.removePrefix("synthetic:catalog:")
+}
+
+@Composable
+private fun ReceiptHeader(service: ReceiptScenario, zh: Boolean) {
+    var opened by remember { mutableStateOf(false) }
+    val evidence = service.evidence
+    TextButton(onClick = { opened = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)) {
+        val count = evidence?.reads
+        Text(when (count) {
+            null -> zh.copy("试发 dinner 或 help · 查看说明", "Send dinner or help · Details")
+            else -> zh.copy("回执演练 · 已核对 $count/3 次", "Receipt demo · Checked $count/3")
+        })
+    }
+    if (opened) AlertDialog(
+        onDismissRequest = { opened = false },
+        title = { Text(zh.copy("本机回执演练", "Offline receipt demo")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(zh.copy("只发 dinner、help、晚餐或求助。发出后模拟丢回执。第一次查询失败，第二次尚不可见，第三次返回原回执。重新进入也会查询一次。",
+                    "Send dinner, help, 晚餐 or 求助. The reply is lost. The first check fails, the second finds no receipt and the third returns the original. Reopening also checks once."))
+                if (evidence != null) {
+                    Text("ID  " + evidence.id)
+                    Text("SHA-256  " + evidence.hash, style = MaterialTheme.typography.bodySmall)
+                    Text(zh.copy("模拟服务端保留的不同消息数", "Distinct messages in this demo") + " · " + evidence.accepted)
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { opened = false }) { Text(zh.copy("关闭", "Close")) } },
+    )
 }
