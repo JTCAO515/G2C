@@ -83,6 +83,9 @@ private class Client(private val store: LocalStore) {
 
     init { reload() }
 
+    fun send(owner: Owner, text: String, language: Language, lose: Boolean) =
+        execute { store.send(owner, text, language, lose) }
+    fun checkMessage(owner: Owner, id: String) = execute { store.checkMessage(owner, id) }
     fun exercise(step: DemoStep) = execute { store.exercise(step) }
     fun reload() = execute { store.open() }
     fun select(owner: Owner, language: Language) = execute { store.switchTo(owner, language) }
@@ -138,12 +141,32 @@ private fun Home(session: Session, client: Client) {
             }
             Text(l("离线模拟 · 账号 $owner", "Offline demo · $owner"), Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge, color = Muted)
+            if (page == Page.Lio && account.message == null) {
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { menu = true }, enabled = !client.busy) {
+                        Icon(Icons.Default.MoreVert, l("消息演练", "Message demo"))
+                    }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        for (lose in listOf(false, true)) {
+                            DropdownMenuItem(text = {
+                                Text(if (lose) l("示例提问 · 模拟丢回执", "Sample · lose reply")
+                                    else l("发送示例提问", "Send sample question"))
+                            }, onClick = {
+                                menu = false
+                                client.send(owner, l.sampleQuestion(), l, lose)
+                            })
+                        }
+                    }
+                }
+            }
             TextButton(onClick = { client.select(owner, if (l == Language.ZH) Language.EN else Language.ZH) },
                 enabled = !client.busy) { Text(l("English", "中文")) }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (page) {
-                Page.Lio -> Chat(account, l, draft, { draft = it }, client.busy, typing, edit, navigate)
+                Page.Lio -> Chat(account, l, draft, { draft = it }, client.busy, typing, edit, navigate, session.missingReceipt,
+                    { client.send(owner, it, l, false) }, { client.checkMessage(owner, it) })
                 Page.Trips -> Itinerary(account.journey, l, edit, navigate)
                 Page.Toolkit -> Toolkit(account.journey, l, edit, navigate)
                 Page.Me -> Settings(owner, l, !client.busy, { client.exercise(DemoStep.Open) }) {

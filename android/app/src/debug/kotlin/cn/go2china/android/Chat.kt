@@ -32,22 +32,24 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, busy: Boolean,
-         typing: Boolean, edit: Edit, navigate: (Page) -> Unit) {
+         typing: Boolean, edit: Edit, navigate: (Page) -> Unit,
+         missing: Boolean, submit: (String) -> Unit, check: (String) -> Unit) {
     val j = account.journey
     val focus = LocalFocusManager.current
     fun send(question: String) {
         if (busy || question.isBlank()) return
         focus.clearFocus()
         if (question == draft) type("")
-        edit { it.ask(question, l, System.currentTimeMillis()) }
+        submit(question)
     }
     val list = rememberLazyListState()
     val compact = LocalConfiguration.current.screenHeightDp < 640
-    val hasAction = j?.proposal != null || j?.unknown != null
+    val pending = account.message
+    val hasAction = pending != null || j?.proposal != null || j?.unknown != null
     val latestFirst = account.turns.isNotEmpty() || hasAction || typing
     var scenario by remember(j?.proposal?.ref) { mutableStateOf(Scenario.Normal) }
     // An action card sits below the latest answer. Keep that answer above the IME.
-    LaunchedEffect(account.turns, j?.proposal, j?.unknown, typing) {
+    LaunchedEffect(account.turns, j?.proposal, j?.unknown, typing, pending?.id) {
         list.scrollToItem(if (typing && hasAction) 1 else 0)
     }
     Column {
@@ -56,8 +58,21 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = if (compact) 6.dp else 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
         ) {
-            if (j?.unknown != null) item { Unknown(j.unknown, l, edit) }
-            if (j?.proposal != null) item { Change(j.proposal, l, busy, edit, scenario) { scenario = it } }
+            if (pending != null) item {
+                Column(Modifier.fillMaxWidth().background(Tint, RoundedCornerShape(18.dp)).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text(l("消息回执未知 · 不会重发", "Receipt unknown · no resend"), fontWeight = FontWeight.Bold)
+                    Text("ID  " + pending.id, style = MaterialTheme.typography.bodySmall)
+                    Text("SHA-256  " + pending.digest, style = MaterialTheme.typography.bodySmall)
+                    if (missing) Text(l("未查到回执，结果仍未知。", "No receipt yet. Result still unknown."))
+                    Button(onClick = { check(pending.id) }, enabled = !busy) {
+                        Text(l("核对原消息", "Check original message"))
+                    }
+                }
+            } else {
+                if (j?.unknown != null) item { Unknown(j.unknown, l, edit) }
+                if (j?.proposal != null) item { Change(j.proposal, l, busy, edit, scenario) { scenario = it } }
+            }
             items(account.turns.asReversed()) { turn ->
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (turn.question.isNotEmpty()) Text(turn.question, Modifier.align(Alignment.End)
@@ -88,6 +103,7 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
                 }
             }
         }
+        if (pending != null) return@Column
         if (!typing && j != null && j.unknown == null) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -107,7 +123,7 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
             .padding(start = 17.dp, end = 3.dp, top = 3.dp, bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
-                value = draft, onValueChange = { if (it.length <= MAX_QUESTION) type(it) },
+                value = draft, onValueChange = { if (it.length <= MAX_QUESTION && '\u0000' !in it) type(it) },
                 modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = Ink),
                 cursorBrush = SolidColor(Plum), maxLines = if (typing && compact) 2 else 3,

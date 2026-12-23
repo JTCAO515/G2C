@@ -10,7 +10,7 @@ data class Trip(val version: Int = 1, val indoors: Boolean = false, val renamed:
 
 data class Proposal(val ref: String, val base: Trip, val expires: Long)
 data class Receipt(val actionId: String, val committed: Trip)
-data class Turn(val question: String, val answer: String)
+data class Turn(val question: String, val answer: String, val mid: String? = null)
 
 data class Journey(
     val trip: Trip = Trip(),
@@ -31,6 +31,7 @@ data class Account(
     val owner: Owner,
     val journey: Journey? = if (owner == Owner.A) Journey() else null,
     val turns: List<Turn> = emptyList(),
+    val message: PendingMessage? = null,
 ) {
     private fun record(question: String, answer: String, state: Journey? = journey) =
         copy(journey = state, turns = (turns + Turn(question, answer)).takeLast(HISTORY_LIMIT))

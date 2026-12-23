@@ -11,7 +11,7 @@ import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.security.MessageDigest
 import java.util.UUID
 
-data class Session(val account: Account, val language: Language, val demo: DemoView? = null)
+data class Session(val account: Account, val language: Language, val demo: DemoView? = null, val missingReceipt: Boolean = false)
 
 // One process, serialized commands. The selector contains no history. A switch only
 // publishes the destination after its own file has been read and validated.
@@ -76,11 +76,23 @@ class LocalStore(private val directory: File, private val initialLanguage: Langu
             writeUTF(j.receipt?.actionId.orEmpty())
             j.receipt?.let { writeTrip(it.committed) }
         }
+        // Trailing extension keeps pre-message sandbox files readable.
+        writeUTF("lio.4")
+        next.turns.forEach { writeUTF(it.mid.orEmpty()) }
+        writeBoolean(next.message != null)
+        next.message?.let { pending ->
+            writeUTF(pending.id)
+            writeUTF(pending.body)
+            writeUTF(pending.digest)
+            writeUTF(pending.answer.orEmpty())
+            writeUTF(pending.proposal?.ref.orEmpty())
+            pending.proposal?.let { writeLong(it.expires) }
+        }
     }
 
     private fun readAccount(owner: Owner) = file(owner).decode {
         require(readUTF() == owner.name)
-        val turns = List(readInt().also { require(it in 0..HISTORY_LIMIT) }) {
+        val turns = MutableList(readInt().also { require(it in 0..HISTORY_LIMIT) }) {
             Turn(readUTF(), readUTF()).also { require(it.question.length <= MAX_QUESTION && it.answer.isNotBlank()) }
         }
         val journey = if (owner == Owner.B) null else {
@@ -101,7 +113,29 @@ class LocalStore(private val directory: File, private val initialLanguage: Langu
             }
             Journey(trip, proposal, unknown, receipt, savedAt)
         }
-        Account(owner, journey, turns)
+        if (available() == 0) return@decode Account(owner, journey, turns)
+        require(readUTF() == "lio.4")
+        val ids = mutableSetOf<String>()
+        for (i in turns.indices) {
+            val mid = readUTF()
+            if (mid.isEmpty()) continue
+            require(UUID.fromString(mid).toString() == mid && ids.add(mid))
+            turns[i] = turns[i].copy(mid = mid)
+        }
+        val message = if (readBoolean()) {
+            val id = readUTF()
+            require(UUID.fromString(id).toString() == id && id !in ids)
+            val body = readUTF()
+            val digest = readUTF()
+            val answer = readUTF().takeIf { it.isNotEmpty() }
+            val proposal = readUTF().takeIf { it.isNotEmpty() }?.let {
+                require(UUID.fromString(it).toString() == it && journey != null &&
+                    journey.proposal == null && journey.unknown == null && answer != null)
+                Proposal(it, journey.trip, readLong().also { expires -> require(expires > 0) })
+            }
+            PendingMessage(id, body, digest, answer, proposal).also { it.original() }
+        } else null
+        Account(owner, journey, turns, message)
     }
 
     private fun DataOutputStream.writeTrip(trip: Trip) {
