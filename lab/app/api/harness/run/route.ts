@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic';
 
 async function handle() {
   if (!(await isCronOrSignedIn())) return Response.json({ error: 'unauthorized' }, { status: 401 });
+  if (process.env.LAB_CRON_PAUSED === '1') return Response.json({ ok: true, paused: true });
   try {
     return Response.json({ result: await harnessRun(await getSettings()) });
   } catch (error) {

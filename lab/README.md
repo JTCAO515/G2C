@@ -91,8 +91,8 @@ LAB_FAKE_MODELS=1 npm run dev
 ## 部署到 Vercel
 
 1. 新建 Vercel 项目，连这个仓库，Root Directory 设为 `lab`，Framework 选 Next.js。
-2. Storage → 加一个 Postgres（例如 Marketplace 里的 Neon），它会写入 `DATABASE_URL`。表在第一次访问时自动建好并灌入题库。
-3. Environment Variables：`LAB_PASSWORD`、`CRON_SECRET`、`DEEPSEEK_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`。不在仓库内保存实际值。
+2. Storage → 连接标准 PostgreSQL 或 Supabase Pooler（写入 `DATABASE_URL`；如需独立 schema 可选设 `LAB_DB_SCHEMA`，远程 TLS 校验可通过 `LAB_DB_SSL_REJECT_UNAUTHORIZED` 控制）。表在第一次访问时自动建好并灌入题库。
+3. Environment Variables：`LAB_PASSWORD`、`CRON_SECRET`、`DEEPSEEK_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`（需要临时静音 Cron 时设 `LAB_CRON_PAUSED=1`）。不在仓库内保存实际值。
 4. 部署。`vercel.json` 里的 Cron 每 5 分钟分别调一次 `/api/tick`、`/api/harness/run`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
 
@@ -120,7 +120,7 @@ LAB_FAKE_MODELS=1 npm run dev
 | `lib/prompts.ts` | 裁判、出题、反思模型的提示词原文（评分标准页原样显示） |
 | `lib/checks.ts` | 代码检查 |
 | `lib/models.ts` | 模型调用、每日上限、失败熔断 |
-| `lib/db.ts` | 表结构、首次灌数据（Neon 或本机 PGlite） |
+| `lib/db.ts` | 表结构、首次灌数据（标准 Postgres / Supabase Pooler 或本机 PGlite） |
 | `lib/fake.ts` | 假模型 |
 | `app/(lab)/` | 页面：总览、抽查、题库与出题、选手与提示词、模型选型、Harness 诊断、评分标准、设置 |
 
