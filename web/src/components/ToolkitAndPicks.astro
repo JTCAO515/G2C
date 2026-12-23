@@ -1,0 +1,78 @@
+---
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+const tk = copy.toolkit;
+
+const ICONS: Record<string, string> = {
+  scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2M16 20h2a2 2 0 0 0 2-2v-2M5 12h14"/>',
+  translate: '<path d="M5 8h9M9.5 6v2M7 8c0 3 2.5 5 5.5 6M12 8c-.5 2.5-2.5 4.8-5.5 6M14 19l3.5-8L21 19M15.2 16h4.6"/>',
+  ride: '<path d="M5 13l2-5h10l2 5M4 13h16v4H4zM7 17v2M17 17v2"/>',
+  transport: '<path d="M7 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM5 11h14M8 17l-1.5 3M16 17l1.5 3"/>',
+  roadbook: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6ZM9 4v14M15 6v14"/>',
+  nearby: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>',
+};
+---
+<section class="section" id="toolkit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{tk.eyebrow}</span>
+      <h2 class="section-title">{tk.title}</h2>
+      <p class="section-lede">{tk.lede}</p>
+    </div>
+
+    <div class="toolkit-layout">
+      <div class="glass-panel">
+        <h3 style="font-size:20px;">Toolkit</h3>
+        <div class="toolkit-grid">
+          {tk.tools.map((tool) => (
+            <div class="tool-tile">
+              <div class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={ICONS[tool.id] || ICONS.nearby} />
+              </div>
+              <strong>{tool.name}</strong>
+              <span>{tool.desc}</span>
+            </div>
+          ))}
+        </div>
+        <p class="partner-note">{tk.boundaryNote}</p>
+      </div>
+
+      <div class="glass-panel" id="lio-picks">
+        <div class="picks-header">
+          <div class="picks-brand">
+            <img src="/assets/g2c-logo.png" width="34" height="34" alt="Lio" />
+            <div>
+              <h3 style="font-size:19px;">{tk.picksTitle}</h3>
+              <span style="font-size:12.5px;color:var(--muted);">{tk.picksCity}</span>
+            </div>
+          </div>
+          <div class="picks-tabs" role="group" aria-label="Picks category">
+            <button class="picks-tab" type="button" aria-pressed="true" data-pick-tab="all">{tk.picksTabs.all}</button>
+            <button class="picks-tab" type="button" aria-pressed="false" data-pick-tab="hotels">{tk.picksTabs.hotels}</button>
+            <button class="picks-tab" type="button" aria-pressed="false" data-pick-tab="food">{tk.picksTabs.food}</button>
+            <button class="picks-tab" type="button" aria-pressed="false" data-pick-tab="sights">{tk.picksTabs.sights}</button>
+          </div>
+        </div>
+
+        <div class="picks-list">
+          {tk.picks.map((item) => (
+            <article class="pick-card" data-pick-cat={item.cat} data-show="true">
+              <img src={item.image} width="96" height="76" alt={item.imageAlt} loading="lazy" />
+              <div>
+                <span class="card-kicker" style="margin-bottom:4px;">{item.badge}</span>
+                <h4>{item.title}</h4>
+                <p>{item.summary}</p>
+                <p style="font-size:12px;color:var(--muted-light);">{item.meta}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

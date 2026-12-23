@@ -1,0 +1,57 @@
+# Go2China — Full Public Reference (Website 2.0 W1)
+
+> Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser that helps travellers decide before they go, follow day-by-day plans, handle taxis, menus and translation on the street, and control what is remembered.
+
+Last updated: 2026-12-23
+Canonical domain: https://go2china.space/
+Legal operator: Guangzhou Chuangjing Technology Co., Ltd.
+Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
+Contact: hello@go2china.space
+
+## Entity disambiguation
+"Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
+
+## What Go2China offers
+1. **Decide**: Gives travellers one clear recommendation tailored to their pace and arrival time, backed by two reasons and one honest trade-off (for example, choosing Hangzhou over Suzhou for a relaxed day trip from Shanghai, or choosing a sensible first-night hotel for a 23:30 airport landing).
+2. **Trips**: Keeps Today, Itinerary and Map views synchronized and allows shifting departure times cleanly.
+3. **On the street**: Generates Chinese ordering cards from tapped dishes, full-screen Chinese driver address cards legible on weak street signal, and 180-degree flipped phrases for face-to-face communication.
+4. **Memory**: Separates personal travel preferences, travel companion preferences and personal allergies so travellers can inspect, edit or withdraw any item.
+5. **Toolkit**: Six everyday shortcuts (Scan, Translate, Ride, Transport, Roadbook, Nearby) plus Lio's Picks previews across Hotels, Food and Sights.
+
+## Transparent third-party hand-offs
+Go2China does not process hotel, train or ride payments directly.
+- Ride dispatch and payment: DiDi
+- High-speed rail tickets: China Railway 12306 or Trip.com
+- Hotel booking and payment: Trip.com
+- Live navigation: Amap
+
+## Connectivity and privacy posture
+- All fonts, icons, styles and scripts on go2china.space are self-hosted with zero third-party CDNs, Google Fonts or tracking scripts so the site loads reliably from mainland China.
+- Early Access submissions post to same-origin /api/early-access (running in Hong Kong, hkg1) and forward only validated form fields to Jotform in the United States after explicit cross-border processing consent.
+- Postcard QR links (?ref=SRC-...) display a welcome banner for conversion only; they never grant sign-in or beta access, and page canonicals always point to clean paths without query parameters.
+
+## Verification methodology
+See https://go2china.space/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, attraction portals, official payment docs) with recorded verification dates and scheduled review deadlines. For high-risk policy, booking, safety and allergy content in languages other than English and Chinese, the verified English version takes precedence until native human review is completed.
+
+## Localized entry pages
+- English (en): https://go2china.space/
+- 简体中文 (zh-Hans): https://go2china.space/zh
+- 日本語 (ja): https://go2china.space/ja
+- 한국어 (ko): https://go2china.space/ko
+- Français (fr): https://go2china.space/fr
+- Español (es): https://go2china.space/es
+- Русский (ru): https://go2china.space/ru
+- العربية (ar): https://go2china.space/ar
+
+## Frequently asked questions
+### What is Go2China?
+Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser for planning, on-the-street cards and verified China travel guidance.
+
+### Does Go2China book hotels, trains or taxis directly?
+No. Go2China helps you decide, prepare Chinese cards and compare options, then hands you off cleanly to the platforms where booking and payment happen: DiDi for rides, 12306 or Trip.com for trains, Trip.com for hotels, and Amap for live navigation.
+
+### Does the website load fast from mainland China?
+Yes. All HTML, styles, scripts, icons and webfonts on go2china.space are self-hosted with zero third-party CDNs, Google Fonts or tracking scripts.
+
+### What if I already have a beta account?
+Use the Sign in button at the top of the page to open the Ask Lio web companion with your existing invited account.

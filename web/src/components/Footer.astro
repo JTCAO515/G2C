@@ -1,0 +1,39 @@
+---
+import { LOCALES, LOCALE_CODES } from '../data/seo';
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="/assets/g2c-logo.png" width="42" height="42" alt="" loading="lazy" />
+      <div>
+        <strong>go2china.space</strong>
+        <span data-i18n="footTag">{copy.footer.tagline}</span>
+      </div>
+    </div>
+    <address>
+      <strong data-i18n="companyName">{copy.footer.companyName}</strong>
+      <span data-i18n="companyAddress">{copy.footer.companyAddress}</span>
+      <a href="mailto:hello@go2china.space">hello@go2china.space</a>
+    </address>
+    <nav class="foot-langs" aria-label={copy.footer.langsLabel}>
+      {LOCALE_CODES.map((code) => (
+        <a
+          href={LOCALES[code].path}
+          hreflang={LOCALES[code].hreflang}
+          lang={LOCALES[code].htmlLang}
+          aria-current={code === copy.code ? 'page' : undefined}
+        >
+          {LOCALES[code].nativeLabel}
+        </a>
+      ))}
+    </nav>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+  </div>
+</footer>

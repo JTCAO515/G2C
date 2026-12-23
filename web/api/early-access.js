@@ -15,6 +15,9 @@ const DEFAULT_FORM_ID = "263094082842055";
 const JOTFORM_API_BASES = new Set([
   "https://api.jotform.com", "https://eu-api.jotform.com", "https://hipaa-api.jotform.com"
 ]);
+const REF_CHANNELS = new Set([
+  "google", "bing", "chatgpt", "perplexity", "claude", "reddit", "social", "postcard", "direct"
+]);
 
 // Jotform question ids (qid) of the early access form, and the option values the form accepts.
 const QID = { name: 11, email: 3, source: 4, country: 5, when: 6, dest: 7, needs: 8, note: 9 };
@@ -102,6 +105,8 @@ async function handler(req, res) {
       console.error("early-access: Jotform rejected the submission", r.status);
       return send(res, 502, { ok: false, error: "upstream" });
     }
+    const channel = REF_CHANNELS.has(body.refChannel) ? body.refChannel : "direct";
+    console.info("early-access: accepted", JSON.stringify({ channel }));
     return send(res, 200, { ok: true });
   } catch (_) {
     console.error("early-access: Jotform request failed");

@@ -1,0 +1,280 @@
+export const SITE_URL = 'https://go2china.space';
+export const BRAND_NAME = 'Go2China';
+export const ASSISTANT_NAME = 'Lio';
+
+export const LOCALE_CODES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
+export type LocaleCode = (typeof LOCALE_CODES)[number];
+
+export interface LocaleMeta {
+  code: LocaleCode;
+  htmlLang: string;
+  hreflang: string;
+  ogLocale: string;
+  nativeLabel: string;
+  path: string;
+  dir: 'ltr' | 'rtl';
+}
+
+export const LOCALES: Record<LocaleCode, LocaleMeta> = {
+  en: {
+    code: 'en',
+    htmlLang: 'en',
+    hreflang: 'en',
+    ogLocale: 'en_US',
+    nativeLabel: 'English',
+    path: '/',
+    dir: 'ltr',
+  },
+  zh: {
+    code: 'zh',
+    htmlLang: 'zh-CN',
+    hreflang: 'zh-Hans',
+    ogLocale: 'zh_CN',
+    nativeLabel: '简体中文',
+    path: '/zh',
+    dir: 'ltr',
+  },
+  ja: {
+    code: 'ja',
+    htmlLang: 'ja',
+    hreflang: 'ja',
+    ogLocale: 'ja_JP',
+    nativeLabel: '日本語',
+    path: '/ja',
+    dir: 'ltr',
+  },
+  ko: {
+    code: 'ko',
+    htmlLang: 'ko',
+    hreflang: 'ko',
+    ogLocale: 'ko_KR',
+    nativeLabel: '한국어',
+    path: '/ko',
+    dir: 'ltr',
+  },
+  fr: {
+    code: 'fr',
+    htmlLang: 'fr',
+    hreflang: 'fr',
+    ogLocale: 'fr_FR',
+    nativeLabel: 'Français',
+    path: '/fr',
+    dir: 'ltr',
+  },
+  es: {
+    code: 'es',
+    htmlLang: 'es',
+    hreflang: 'es',
+    ogLocale: 'es_ES',
+    nativeLabel: 'Español',
+    path: '/es',
+    dir: 'ltr',
+  },
+  ru: {
+    code: 'ru',
+    htmlLang: 'ru',
+    hreflang: 'ru',
+    ogLocale: 'ru_RU',
+    nativeLabel: 'Русский',
+    path: '/ru',
+    dir: 'ltr',
+  },
+  ar: {
+    code: 'ar',
+    htmlLang: 'ar',
+    hreflang: 'ar',
+    ogLocale: 'ar',
+    nativeLabel: 'العربية',
+    path: '/ar',
+    dir: 'rtl',
+  },
+};
+
+// Keep select option order aligned with the existing web/i18n.js test expectations.
+export const SELECT_LOCALE_ORDER: LocaleCode[] = ['en', 'zh', 'ru', 'es', 'ar', 'fr', 'ja', 'ko'];
+
+// Consistent entity disambiguation sentence used across HTML, JSON-LD and llms.txt.
+export const ENTITY_DEFINITION_EN =
+  'Go2China (go2china.space) is a travel companion app and web service for international visitors to mainland China, featuring Lio, an AI travel adviser that helps travellers decide before they go, follow day-by-day plans, handle taxis, menus and translation on the street, and control what is remembered.';
+
+export function canonicalUrl(pathname: string): string {
+  if (pathname === '/' || pathname === '') return `${SITE_URL}/`;
+  const clean = pathname.replace(/\?.*$/, '').replace(/#.*$/, '').replace(/\/+$/, '');
+  return `${SITE_URL}${clean.startsWith('/') ? clean : `/${clean}`}`;
+}
+
+export function alternateLinksForHome() {
+  return [
+    ...LOCALE_CODES.map((code) => ({
+      hreflang: LOCALES[code].hreflang,
+      href: canonicalUrl(LOCALES[code].path),
+    })),
+    { hreflang: 'x-default', href: canonicalUrl('/') },
+  ];
+}
+
+export function buildHomeJsonLd(params: {
+  locale: LocaleCode;
+  title: string;
+  description: string;
+  faqs: Array<{ q: string; a: string }>;
+}) {
+  const meta = LOCALES[params.locale];
+  const pageUrl = canonicalUrl(meta.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Go2China',
+        legalName: 'Guangzhou Chuangjing Technology Co., Ltd.',
+        url: `${SITE_URL}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/assets/g2c-logo.png`,
+          width: 192,
+          height: 192,
+        },
+        email: 'hello@go2china.space',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District',
+          addressLocality: 'Guangzhou',
+          addressRegion: 'Guangdong',
+          addressCountry: 'CN',
+        },
+        description: ENTITY_DEFINITION_EN,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: 'hello@go2china.space',
+          contactType: 'customer support',
+          availableLanguage: LOCALE_CODES.map((c) => LOCALES[c].htmlLang),
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Go2China',
+        alternateName: 'go2china.space',
+        description: ENTITY_DEFINITION_EN,
+        inLanguage: LOCALE_CODES.map((c) => LOCALES[c].htmlLang),
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE_URL}/#app`,
+        name: 'Go2China',
+        alternateName: 'Go2China app with Lio',
+        applicationCategory: 'TravelApplication',
+        operatingSystem: 'iOS, Web',
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/assets/og.jpg`,
+        description: ENTITY_DEFINITION_EN,
+        inLanguage: ['en', 'zh-Hans', 'ja', 'ko', 'fr', 'es', 'ru'],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        featureList: [
+          'Decision cards with one recommendation, two reasons and one trade-off',
+          'Trip planner with Today, Itinerary and Map views',
+          'Chinese driver address cards and menu ordering cards',
+          'Translation and scanning tools',
+          'User-controlled travel memory separating personal allergies and companion preferences',
+          'Links to DiDi, Amap, 12306 and Trip.com where bookings and payments happen',
+        ],
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/PreOrder',
+          url: `${SITE_URL}/#early-access`,
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: params.title,
+        description: params.description,
+        inLanguage: meta.htmlLang,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#app` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Go2China',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: meta.htmlLang,
+        isPartOf: { '@id': `${pageUrl}#webpage` },
+        mainEntity: params.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildMethodologyJsonLd(params: { title: string; description: string; dateModified: string }) {
+  const pageUrl = canonicalUrl('/methodology');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Go2China',
+        url: `${SITE_URL}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/assets/g2c-logo.png`,
+          width: 192,
+          height: 192,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Go2China',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'TechArticle',
+        '@id': `${pageUrl}#article`,
+        url: pageUrl,
+        headline: params.title,
+        description: params.description,
+        inLanguage: 'en',
+        dateModified: params.dateModified,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Verification methodology', item: pageUrl },
+        ],
+      },
+    ],
+  };
+}

@@ -1,0 +1,50 @@
+---
+import { LOCALES, SELECT_LOCALE_ORDER } from '../data/seo';
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+  homeHref?: string;
+}
+
+const { copy, homeHref = LOCALES[copy.code].path } = Astro.props;
+const anchorBase = homeHref === '/' ? '' : homeHref;
+---
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href={homeHref} aria-label="Go2China home">
+      <img src="/assets/g2c-logo.png" width="34" height="34" alt="Go2China Lio logo" />
+      <span>go2china<span class="space">.space</span></span>
+    </a>
+    <button class="menu" type="button" aria-controls="sections" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <span class="sr">{copy.nav.menu}</span>
+    </button>
+    <nav class="links" id="sections" aria-label="Primary">
+      <a href={`${anchorBase}#workbench`}>{copy.nav.tour}</a>
+      <a href={`${anchorBase}#toolkit`}>{copy.nav.toolkit}</a>
+      <a href={`${anchorBase}#trust`}>{copy.nav.trust}</a>
+      <a href="/methodology">{copy.nav.methodology}</a>
+      <a href={`${anchorBase}#faq`}>{copy.nav.faq}</a>
+      <a class="mobile-only-nav" href="/login">{copy.nav.signIn}</a>
+    </nav>
+    <div class="top-actions">
+      <label class="sr" for="lang-select">Language / 语言</label>
+      <div class="languages">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+          <path d="M3 12h18" />
+        </svg>
+        <select class="lang" id="lang-select">
+          {SELECT_LOCALE_ORDER.map((code) => (
+            <option value={code} lang={LOCALES[code].htmlLang}>{LOCALES[code].nativeLabel}</option>
+          ))}
+        </select>
+      </div>
+      <a class="btn btn-glass btn-sm sign-in" href="/login" data-resume-label={copy.nav.resumeChat}>
+        <span>{copy.nav.signIn}</span>
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,71 @@
+---
+import type { LocaleCopy } from '../data/types';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{copy.hero.eyebrow}</span>
+      <h1 class="hero-title">{copy.hero.title}</h1>
+      <p class="hero-lede">{copy.hero.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#early-access">
+          <span>{copy.hero.primaryCta}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+        <a class="btn btn-glass" href="/login">{copy.hero.secondaryCta}</a>
+      </div>
+      <p class="hero-note"><span class="dot-ok" aria-hidden="true"></span>{copy.hero.note}</p>
+      <div class="hero-brand-line">
+        <img src="/assets/logo.webp" width="44" height="44" alt="Lio the lion-dance mascot for Go2China" />
+        <span>{copy.hero.definition}</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-phone" aria-label="Interactive product preview">
+        <div class="hero-stage-bar">
+          <div class="hero-stage-pills" role="tablist" aria-label="Preview mode">
+            <button class="hero-pill" type="button" role="tab" aria-selected="true" data-hero-tab="0">{copy.hero.tabDecide}</button>
+            <button class="hero-pill" type="button" role="tab" aria-selected="false" data-hero-tab="1">{copy.hero.tabDriver}</button>
+          </div>
+          <img class="hero-lio-avatar" src="/assets/g2c-logo.png" width="34" height="34" alt="Lio" />
+        </div>
+
+        <article class="hero-card" role="tabpanel" data-hero-panel="0">
+          <img class="hero-card-art" src="/assets/v2/westlake-art.jpg" width="640" height="480" alt="Hangzhou West Lake watercolor illustration" fetchpriority="high" />
+          <span class="card-kicker">{copy.hero.decideKicker}</span>
+          <h3>{copy.hero.decideTitle}</h3>
+          <p>{copy.hero.decideSummary}</p>
+          <ul class="reason-list">
+            {copy.hero.decideReasons.map((reason) => (
+              <li><span class="ic" aria-hidden="true">✓</span><span>{reason}</span></li>
+            ))}
+          </ul>
+          <div class="tradeoff-box">{copy.hero.decideTradeoff}</div>
+          <div class="hero-card-footer">
+            <span>{copy.hero.decideMeta}</span>
+          </div>
+        </article>
+
+        <article class="hero-card" role="tabpanel" data-hero-panel="1" hidden>
+          <div class="driver-preview-zh" lang="zh-CN">
+            <div class="driver-preview-label">{copy.hero.driverLabel}</div>
+            <p class="driver-preview-big">{copy.hero.driverBig}</p>
+            <p class="driver-preview-addr">{copy.hero.driverAddr}</p>
+            <div class="driver-preview-en" lang="en">{copy.hero.driverEn}</div>
+          </div>
+          <div class="hero-card-footer">
+            <span>{copy.hero.driverMeta}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
