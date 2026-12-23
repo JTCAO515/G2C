@@ -26,6 +26,7 @@ androidComponents {
 }
 
 dependencies {
+    implementation("com.google.code.gson:gson:2.11.0")
     debugImplementation(platform("androidx.compose:compose-bom:2025.05.01"))
     debugImplementation("androidx.activity:activity-compose:1.10.1")
     debugImplementation("androidx.compose.material3:material3")
