@@ -236,6 +236,12 @@ LIO_SWITCHES=frozenset({
     # W2-1: classify response posture (plan/decide/do/explain/troubleshoot) into section 7 task_text only
     # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
     'CJ_LIO_HARNESS_DECISION',
+    # #3587 Milestone A: promote diet_allergy, halal, mobility, and lost_passport_steps from observe to enforce
+    # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
+    'CJ_LIO_HARNESS_SAFETY_ENFORCE',
+    # #3587 Milestone A: route new trip_plan turns into trip_compare_decide / trip_draft_plan on the new harness
+    # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
+    'CJ_LIO_HARNESS_TRIP_PLAN',
     # #1702: 7-locale i18n rollout switches (cj_api.i18n_locales; CJ_I18N_7LANG 'off'/'on' and
     # CJ_I18N_ENABLED_LOCALES subset of zh,en,fr,ja,ru,es,ko read by api and worker; CJ_I18N_PIVOT_SAFETY
     # 'off'/'observe'/'on' read by worker). Registered only: absent stays off (('zh', 'en') / 'off').

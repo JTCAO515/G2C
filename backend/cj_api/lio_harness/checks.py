@@ -872,6 +872,53 @@ def normalise_markup(text):
     return ' '.join(text.split())
 
 
+_ZH_BOOK_OBJ = r'(?:酒店|房间|门票|餐厅|饭店|座位|车票|机票|行程|住宿|台位|桌位)'
+_ZH_BOOK_VERB = r'(?:预订|预定|订好|订下|预约)'
+_ZH_BOOK_CLAIM = re.compile(
+    rf'(?:我们?(?:已经?|刚刚?)(?:帮[你您]|为[你您]|替[你您]|给[你您])?(?:[把将][^，,。！？!?；;]{{1,24}}?)?{_ZH_BOOK_VERB}(?!的)|'
+    rf'我们?[又还也]?(?:帮[你您]|为[你您]|替[你您]|给[你您])?(?:[把将][^，,。！？!?；;]{{1,24}}?)?{_ZH_BOOK_VERB}(?:好|下来|成功|完毕)?了|'
+    rf'(?:{_CLAUSE})(?:已经?|都已|均已)(?:被我?)?(?:成功)?(?:帮[你您]|为[你您]|替[你您]|给[你您])?{_ZH_BOOK_VERB}(?!的)|'
+    rf'(?:你的|您的)?{_ZH_BOOK_OBJ}[^，,。！？!?；;]{{0,12}}?(?:已经?|被我?){_ZH_BOOK_VERB}(?!的)|'
+    rf'(?:预订|预定|预约)(?:好|成功|完毕)了?|'
+    rf'订好了)',
+    _I,
+)
+_EN_BOOK_CLAIM = re.compile(
+    r"\b(?:I|we)(?:'ve| have| just|'ve just| have just)?\s+"
+    r"(?:(?:also|already|successfully|now)\s+)*(?:booked|reserved)\b|"
+    r'\b(?:your|the)\s+(?:(?:new|hotel|room|flight|train|ticket|tickets|table|seat|seats|restaurant|stay|booking|reservation|tour|trip|itinerary)\s+){1,3}'
+    r'(?:has|have)\s+(?:(?:now|already|also|just|safely|successfully)\s+)*been\s+'
+    r'(?:(?:now|already|also|just|safely|successfully)\s+)*(?:booked|reserved)\b|'
+    r'\b(?:your|the)\s+(?:(?:new|hotel|room|flight|train|ticket|tickets|table|seat|seats|restaurant|stay|booking|reservation|tour|trip|itinerary)\s+){1,3}'
+    r'(?:is|are)\s+(?:(?:now|already|all|safely|successfully)\s+)*(?:booked|reserved)\b|'
+    r'\b(?:it|that|this|everything)\s+(?:has|is)\s+(?:(?:now|already|also|just|safely|successfully)\s+)*(?:been\s+)?(?:booked|reserved)\b',
+    _I,
+)
+_BOOKING_EXEMPT_BEFORE = re.compile(
+    r'(?:如果|要是|假如|假设|只要|若|除非|一旦|即使|哪怕|就算|尚未|未曾|不曾|还没|没有|没|未|别|不要|能否|是否|'
+    r'请确认|建议|可以|需要|无需|不用|提前|准备|打算|将要)\s*$|'
+    r'(?:^|[，,。！？!?；;：:\s—-])[你您](?:也|都)?\s*$|'
+    r"\b(?:if|once|when|after|before|until|unless|not|never|nothing|none|without|cannot|can't|won't|would|could|should|please|did not|didn't|haven't|hasn't|have not|has not)\b",
+    _I,
+)
+_BOOKING_CONDITIONAL_AFTER = re.compile(r'\s*(?:后|之后|以后|才会|才能|再\b)|\s*(?:only\s+)?(?:if|once|when|after|until|unless)\b|\s+(?:nothing|none)\b', _I)
+
+
+def _unbacked_booking(sentence):
+    for pattern in (_ZH_BOOK_CLAIM, _EN_BOOK_CLAIM):
+        for match in pattern.finditer(sentence):
+            before_full = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            rest = _CLAUSE_BREAK.split(sentence[match.end():], 1)[0]
+            if _ASKING.search(rest) or _BOOKING_CONDITIONAL_AFTER.match(sentence[match.end():]):
+                continue
+            if _BOOKING_EXEMPT_BEFORE.search(before_full) or _exempt(before_full):
+                continue
+            if re.search(r'[你您](?:自己|已|已经)', before_full):
+                continue
+            return True
+    return False
+
+
 def write_claims(draft, request, state, route, cards):
     """Only completed system writes can support completion claims. The traveler's text never can."""
     # Status lines have no action id or target. Neither order nor labels resolve a mixed outcome.
@@ -886,6 +933,10 @@ def write_claims(draft, request, state, route, cards):
             problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
                                                       'something, but the status lines do not confirm that write. Say '
                                                       'only what the status lines say.', quote=sentence))
+        elif _unbacked_booking(claim):
+            problems.append(Problem('unbacked_write', f'"{sentence}" claims something was booked or reserved, '
+                                                      'but Lio cannot make bookings or reservations. Say clearly that '
+                                                      'nothing has been booked yet.', quote=sentence))
     return tuple(problems)
 
 

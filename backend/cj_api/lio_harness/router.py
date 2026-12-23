@@ -2,7 +2,7 @@
 before the rules; one light model call (ports.classify) only for a message no rule recognised."""
 from dataclasses import dataclass
 
-from .intents import BY_KEY, GENERAL, INTENTS, TRIP_EDIT, Intent
+from .intents import BY_KEY, GENERAL, HARNESS_TRIP_BY_KEY, INTENTS, TRIP_EDIT, Intent, trip_plan_route_key
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ def _nationality_known(request, state):
 # What an intent may need before answering, and how code tells whether it is already known.
 SLOTS = {
     'nationality': _nationality_known,
-    'city': lambda request, state: state.city is not None,
+    'city': lambda request, state: state.city is not None or bool(getattr(request, 'journey_city', None)),
 }
 
 
@@ -88,13 +88,21 @@ _FIRST = frozenset({'crisis', 'emergency', 'medical', 'police'})
 
 
 def route_intent(request, state, gate, *, classify=None, memory_intent=None, trip_edit=None,
-                 classify_ambiguous=False, min_confidence=0.0):
-    def route(intent, by, *, route_source=None, classify_fallback=None):
+                 classify_ambiguous=False, min_confidence=0.0, trip_harness=None):
+    from .switch import trip_plan_enabled
+    use_trip_harness = trip_plan_enabled() if trip_harness is None else bool(trip_harness)
+
+    def route(intent, by, *, route_source=None, classify_fallback=None, posture_override=None):
         from .switch import decision_enabled
         built = Route(intent, _missing(intent, request, state), by,
                       route_source=route_source, classify_fallback=classify_fallback)
         if not decision_enabled():
             return built
+        if posture_override is not None:
+            return Route(built.intent, built.missing, built.by,
+                         posture=posture_override,
+                         route_source=built.route_source,
+                         classify_fallback=built.classify_fallback)
         from .decision import classify_posture
         return Route(built.intent, built.missing, built.by,
                      posture=classify_posture(request, built, gate),
@@ -109,8 +117,9 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None, tri
     if gate.risk == 'decline':
         return route(BY_KEY['decline'], 'gate')
     # An entry point may name any row but the fixed channels: only the gate opens those.
-    if request.entry is not None and request.entry in BY_KEY and BY_KEY[request.entry].channel not in ('fixed', 'fixed_only'):
-        return route(BY_KEY[request.entry], 'entry')
+    entry_table = {**BY_KEY, **(HARNESS_TRIP_BY_KEY if use_trip_harness else {})}
+    if request.entry is not None and request.entry in entry_table and entry_table[request.entry].channel not in ('fixed', 'fixed_only'):
+        return route(entry_table[request.entry], 'entry')
     if state.legacy_planning_open:
         return route(BY_KEY['trip_plan'], 'state')
     if _is_about_lio(request):
@@ -126,6 +135,8 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None, tri
         # sent back above and never gets here.
         if matched.key == 'trip_plan' and trip_edit is not None and trip_edit(request, state, gate):
             return route(TRIP_EDIT, 'rule')
+        if matched.key == 'trip_plan' and use_trip_harness:
+            return route(HARNESS_TRIP_BY_KEY[trip_plan_route_key(request.text)], 'rule')
         return route(matched, 'rule')
     if memory_intent is not None:
         key = memory_intent(request, state)
@@ -135,12 +146,14 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None, tri
         return route(matched, 'rule')
     if classify is not None:
         from .classify import classify_intent
-        result = classify_intent(request, state, classify, min_confidence=min_confidence)
+        result = classify_intent(request, state, classify, min_confidence=min_confidence,
+                                 allow_trip_harness=use_trip_harness)
         if result.fallback_reason is None:
             # The light call picks among the rows the tool loop answers. It cannot open the fixed channel, and a row
             # that goes back to the old chain or to a program is decided by rules only, so a decline never costs a
             # model call.
-            return route(BY_KEY[result.intent], 'model', route_source='classify')
+            return route(entry_table[result.intent], 'model', route_source='classify',
+                         posture_override=result.posture)
         fallback_by = 'rule' if matched is GENERAL else 'default'
         return route(GENERAL, fallback_by, route_source='classify', classify_fallback=result.fallback_reason)
     return route(GENERAL, 'default')

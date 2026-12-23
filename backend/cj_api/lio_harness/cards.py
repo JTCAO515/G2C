@@ -77,7 +77,7 @@ KINDS = {kind.key: kind for kind in (
     Kind('ask', (Field('zh', True, 160), Field('gloss', True, 320), Field('original', False, 0, 'masked')),
          'failure.ask_card'),
     Kind('driver', (Field('destination_zh', True, 40), Field('address_zh', False, 80), Field('landmark', False, 40),
-                    Field('pickup_note', False, 60)), ''),
+                    Field('pickup_note', False, 60)), 'cards.driver_from_evidence'),
     Kind('source', (Field('title', True, 80), Field('url', True, 500, 'https'), Field('observed_at', True, 10, 'date'),
                     Field('publisher', True, 60), Field('published_on', True, 10, 'date')),
          ''),
@@ -91,7 +91,7 @@ KINDS = {kind.key: kind for kind in (
     # words and none of the model's; the App writes every word on its own page. Zero keys is a real card (an allergy was
     # brought up and none of the nine was named), so this is the one kind whose list may be empty.
     Kind('allergy_offer', (Field('items', True, 16, 'lines', 0, 9),), 'lio_allergy_offer.offer'),
-    # W1-0 (cards.1 additive, no producer yet): code-filled place recommendation from the place library / verified overlay.
+    # W1-0 / #3587 Milestone A: code-filled place recommendation from decision.py + place library / verified overlay.
     # No model-invented prices, addresses or verification flags; extra fields are rejected. MAX_CARDS stays 4.
     Kind('pick_choice', (
         Field('primary_id', True, 64),
@@ -100,15 +100,15 @@ KINDS = {kind.key: kind for kind in (
         Field('alt_id', False, 64),
         Field('alt_when', False, 80),
         Field('verified_status', True, 16),
-    ), ''),
-    # W1-0 (cards.1 additive, no producer yet): bilingual phrase hint for traveler-confirmed local saving (My Cards).
+    ), 'cards.pick_choice_from_decision'),
+    # W1-0 / #3587 Milestone A: bilingual phrase hint for traveler-confirmed local saving (My Cards).
     # Named `phrase_kind` because top-level `kind` is the cards.1 card-type discriminator. Never written to memory and
     # never mounted alongside `ask` in turn.py.
     Kind('save_phrase_hint', (
         Field('zh', True, 120),
         Field('gloss', True, 160),
         Field('phrase_kind', True, 16),
-    ), ''),
+    ), 'cards.save_phrase_hint_from_evidence'),
     # W2-1 (cards.1 additive, no producer yet): neutral shopping verification card. Strictly no url, is_fake, is_scam,
     # or authenticity fields; rejects absolute fraud/authenticity claims. MAX_CARDS stays 4.
     Kind('shop_assist', (
@@ -1013,6 +1013,153 @@ def wire(value):
     if not kept:
         return None
     return {'version': VERSION, 'cards': [_plain(card) for card in kept]}
+
+
+def _observed_str(value):
+    if isinstance(value, dict):
+        if value.get('state') not in (None, 'present'):
+            return None
+        value = value.get('value')
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+_DRIVER_ENTITY_KINDS = frozenset(('place', 'hotel', 'tripStop'))
+
+
+def driver_from_evidence(evidence=(), *, target_provider_id=None, target_name=None, attached_entity=None):
+    """Build a validated `DriverCard` deterministically from trusted place results or an attached entity chip.
+
+    Never reads model free text. Drops optional fields that fail catalogue checks; drops the whole card if
+    `destination_zh` is missing or fails validation.
+    """
+    from .data import DriverCard
+    candidates = []
+    for raw in evidence or ():
+        if not isinstance(raw, str):
+            continue
+        try:
+            payload = json.loads(raw)
+        except ValueError:
+            continue
+        results = payload.get('results') if isinstance(payload, dict) else None
+        for entry in results if isinstance(results, list) else ():
+            if not isinstance(entry, dict) or entry.get('name') not in ('place_search', 'place_detail'):
+                continue
+            body = entry.get('result')
+            if not isinstance(body, dict) or body.get('outcome') != 'ok':
+                continue
+            for place in body.get('places') if isinstance(body.get('places'), list) else ():
+                if isinstance(place, dict):
+                    candidates.append(place)
+    chosen = None
+    if target_provider_id is not None:
+        chosen = next((p for p in candidates if p.get('provider_id') == target_provider_id), None)
+    elif target_name is not None:
+        chosen = next((p for p in candidates if _observed_str(p.get('name_zh')) == target_name), None)
+    elif candidates:
+        chosen = candidates[-1]
+    if chosen is not None:
+        dest = _observed_str(chosen.get('name_zh'))
+        addr = _observed_str(chosen.get('address_zh'))
+        if dest is not None:
+            full = DriverCard(dest, addr)
+            if check(full.kind, values_of(full)) == ():
+                return full
+            minimal = DriverCard(dest)
+            if check(minimal.kind, values_of(minimal)) == ():
+                return minimal
+            return None
+    if attached_entity is not None and getattr(attached_entity, 'kind', None) in _DRIVER_ENTITY_KINDS:
+        dest = _observed_str(getattr(attached_entity, 'label_zh', None))
+        addr = _observed_str(getattr(attached_entity, 'address_zh', None))
+        if dest is not None:
+            full = DriverCard(dest, addr)
+            if check(full.kind, values_of(full)) == ():
+                return full
+            minimal = DriverCard(dest)
+            if check(minimal.kind, values_of(minimal)) == ():
+                return minimal
+    return None
+
+
+def pick_choice_from_decision(outcome):
+    """Build a validated `PickChoiceCard` strictly from a `decided` `DecisionOutcome`, else `None`."""
+    if outcome is None:
+        return None
+    card = outcome.to_pick_choice()
+    if card is None:
+        return None
+    return card if check(card.kind, values_of(card)) == () else None
+
+
+def pick_choice_from_evidence(evidence, hard_constraints, *, as_of, overlay=None):
+    """Run deterministic candidate evaluation over tool evidence + overlay and return `PickChoiceCard | None`."""
+    from .decision import decide_from_evidence
+    return pick_choice_from_decision(decide_from_evidence(evidence, hard_constraints, as_of=as_of, overlay=overlay))
+
+
+_INQUIRY_TEMPLATES = {
+    'english_front_desk': (
+        '请问今晚晚点到店的话，有会英语的前台吗？',
+        'Ask if English-speaking front desk staff are available for late check-in.',
+    ),
+    'step_free_entry': (
+        '请问这里有没有无障碍电梯或坡道？',
+        'Ask whether there is step-free access, an elevator, or a ramp.',
+    ),
+    'price_cny': (
+        '请问含税和手续费的总价是多少？',
+        'Ask the total price including taxes and any fees.',
+    ),
+    'allergen_safe': (
+        '请问这道菜是否含有花生、坚果或海鲜？',
+        'Ask whether this dish contains peanuts, nuts, or shellfish.',
+    ),
+    'halal': (
+        '请问这家店是清真餐厅吗？',
+        'Ask whether this restaurant is halal.',
+    ),
+    'default': (
+        '请问这个信息现在还准确吗？谢谢。',
+        'Ask staff to confirm whether this detail is still current.',
+    ),
+}
+
+
+def save_phrase_hint_from_evidence(evidence=(), *, outcome=None, phrase_kind='inquiry', locale='en',
+                                   zh=None, gloss=None, topic=None):
+    """Build a validated `SavePhraseHintCard` deterministically (local My Cards only; never written to memory).
+
+    Never reads model free text. Falls back to reviewed inquiry templates keyed by stale/unknown decision constraints.
+    """
+    del evidence  # Reserved for future structured overlay phrases; never scrapes raw model text.
+    if phrase_kind not in PHRASE_KINDS:
+        return None
+    if zh is None or gloss is None:
+        key = topic
+        if key is None and outcome is not None:
+            stale = getattr(outcome, 'stale_keys', ()) or ()
+            if stale:
+                key = stale[0]
+            else:
+                q = getattr(outcome, 'discriminating_question', None)
+                if isinstance(q, str) and q in _INQUIRY_TEMPLATES:
+                    key = q
+                else:
+                    for row in getattr(outcome, 'matrix', {}).values():
+                        unknown_key = next((k for k, v in row.items() if v == 'unknown'), None)
+                        if unknown_key in _INQUIRY_TEMPLATES:
+                            key = unknown_key
+                            break
+        pair = _INQUIRY_TEMPLATES.get(key) or _INQUIRY_TEMPLATES['default']
+        zh = pair[0] if zh is None else zh
+        gloss = pair[1] if gloss is None else gloss
+    if not isinstance(zh, str) or not isinstance(gloss, str):
+        return None
+    card_values = {'zh': zh.strip(), 'gloss': gloss.strip(), 'phrase_kind': phrase_kind}
+    if check('save_phrase_hint', card_values) != ():
+        return None
+    return SavePhraseHintCard(zh=card_values['zh'], gloss=card_values['gloss'], phrase_kind=phrase_kind)
 
 
 def validate():

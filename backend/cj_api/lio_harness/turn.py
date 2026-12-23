@@ -7,7 +7,7 @@ any model call, and the host hands the same message to the old chain unchanged.
 import hashlib
 
 from . import VERSION
-from .cards import steps_from_evidence
+from .cards import driver_from_evidence, pick_choice_from_decision, save_phrase_hint_from_evidence, steps_from_evidence
 from .compose import compose
 from .context import assemble
 from .facts import collect_cards_and_dropped
@@ -89,7 +89,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         state = replace(state, safety_profile=profile)
     gate = safety_gate(request, state, profile)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent,
-                         trip_edit=ports.trip_edit)
+                         trip_edit=ports.trip_edit,
+                         classify_ambiguous=bool(getattr(ports, 'classify_ambiguous', False)))
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     if profile is not None:
         # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
@@ -124,14 +125,35 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                                         if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
                       if card is not None)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
-    memory_prose = None
-    from ..lio_memory_prose import prose_enabled, render_memory_prose
-    if prose_enabled() and state.memory == 'given':
-        items = getattr(state, 'memory_items', ())
-        if items:
-            memory_prose = render_memory_prose(items, today=request.today, locale=request.locale)
+    if route.intent.key == 'trip_draft_plan':
+        trace['trip_draft'] = dict(adr='ADR-0014', persisted=False)
+    from .ports import UNSET_PROSE
+    pre_resolved = getattr(ports, 'memory_prose', UNSET_PROSE)
+    if pre_resolved is UNSET_PROSE:
+        from ..lio_memory_prose import prose_enabled, render_memory_prose
+        resolved_prose = None
+        if prose_enabled() and state.memory == 'given':
+            items = getattr(state, 'memory_items', ())
+            if items:
+                resolved_prose = render_memory_prose(
+                    items,
+                    service_prefs=getattr(state, 'service_prefs', None),
+                    planning_slots=getattr(state, 'planning_slots', None),
+                    today=request.today,
+                    locale=request.locale,
+                )
+    else:
+        resolved_prose = pre_resolved
     context = assemble(request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
-                       memory_prose=memory_prose)
+                       memory_prose=resolved_prose)
+    if resolved_prose is not None:
+        from ..lio_memory_prose import PROSE_VERSION
+        trace['memory_prose'] = dict(
+            version=PROSE_VERSION,
+            prefix_sha256=resolved_prose.prefix_sha256,
+            has_recent=resolved_prose.recent_message is not None,
+            sources_count=len(resolved_prose.sources),
+        )
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
@@ -143,6 +165,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
+    pending_phrase_hint = None
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
@@ -180,6 +203,37 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                     steps_card = steps_from_evidence(draft.evidence, locale=request.locale)
                     if steps_card is not None:
                         turn_show.append(steps_card)
+                if decision_enabled():
+                    constraints = getattr(state, 'decision_constraints', ()) or ()
+                    if (route.posture == 'decide' or route.intent.key == 'trip_compare_decide') and constraints:
+                        from .decision import decide_from_evidence
+                        outcome = decide_from_evidence(
+                            draft.evidence, constraints, as_of=request.today,
+                            overlay=getattr(state, 'decision_overlay', None),
+                        )
+                        trace['decision'] = dict(
+                            status=outcome.status,
+                            verified_status=outcome.verified_status,
+                            discriminating_question=outcome.discriminating_question,
+                            fallback=outcome.fallback,
+                            stale_keys=list(outcome.stale_keys),
+                        )
+                        if outcome.status == 'decided' and not any(getattr(c, 'kind', None) == 'pick_choice' for c in turn_show):
+                            pick_card = pick_choice_from_decision(outcome)
+                            if pick_card is not None:
+                                turn_show.append(pick_card)
+                        elif outcome.status in ('indeterminate', 'no_match'):
+                            pending_phrase_hint = save_phrase_hint_from_evidence(
+                                draft.evidence, outcome=outcome, phrase_kind='inquiry', locale=request.locale,
+                            )
+                    if ((request.entry == 'make_show_card' or route.intent.key == 'make_show_card')
+                            and route.intent.key != 'trip_edit'
+                            and not any(getattr(c, 'kind', None) == 'driver' for c in turn_show)):
+                        driver_card = driver_from_evidence(
+                            draft.evidence, attached_entity=getattr(request, 'attached_entity', None),
+                        )
+                        if driver_card is not None:
+                            turn_show.append(driver_card)
                 show = (*show, *turn_show)
             elif any(card.kind == 'driver' for card in made) and text.strip():
                 text = text.rstrip() + '\n\n' + pick_localized(NO_DRIVER_CARD, NO_DRIVER_CARD_I18N, request.locale)
@@ -221,6 +275,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     reply = _with_allergy_card(reply, request, state, ports, gate, lead, trace)
     offer = _allergy_offer(request, state, ports, gate, lead)
     reply = _with_allergy_offer(reply, offer, trace)
+    reply = _with_save_phrase_hint(reply, pending_phrase_hint, trace)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
 
 
@@ -269,4 +324,16 @@ def _with_allergy_offer(reply, card, trace):
     if len(reply.cards) >= MAX_CARDS or any(existing.kind in ('allergy_offer', 'ask') for existing in reply.cards):
         return reply
     trace['allergy_offer'] = True
+    return replace(reply, cards=(*reply.cards, card))
+
+
+def _with_save_phrase_hint(reply, card, trace):
+    """Attach a low-priority save_phrase_hint last: never beside `ask`, never on a provider refusal."""
+    from .cards import MAX_CARDS
+    if card is None or any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
+                           for call in trace.get('calls', ())):
+        return reply
+    if len(reply.cards) >= MAX_CARDS or any(existing.kind in ('ask', 'save_phrase_hint') for existing in reply.cards):
+        return reply
+    trace['save_phrase_hint'] = True
     return replace(reply, cards=(*reply.cards, card))
