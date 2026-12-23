@@ -1,0 +1,247 @@
+# Phase 2 (Plan B, Refs #3573): build go2china (web/) in GitHub Actions and upload prebuilt
+# artifacts with `vercel deploy --prebuilt`. Commands MUST run from the repository root because
+# the Vercel project has Root Directory set to `web`; running inside `web/` fails with
+# BUILD_ROOT_DIRECTORY_NOT_FOUND (`web/web`).
+# Until VERCEL_TOKEN is configured in repository Actions secrets, jobs notice and skip cleanly.
+# Do NOT disable web/vercel.json Git integration until prebuilt deploys are verified green.
+name: deploy-web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'backend/fact/cj_fact/**'
+      - '.github/workflows/deploy-web.yml'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'web/**'
+      - 'backend/fact/cj_fact/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target Vercel deployment environment'
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - production
+
+permissions: {}
+
+env:
+  VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID || 'team_vLT8SL2mQJJSnXbD9GzVLP4K' }}
+  VERCEL_PROJECT_ID: ${{ vars.VERCEL_WEB_PROJECT_ID || 'prj_FrwJTY713VvcDKvk6J7QrBgpsbn2' }}
+
+jobs:
+  deploy-production:
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && inputs.environment == 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-web-production
+      cancel-in-progress: false
+    steps:
+      - name: Require main branch for production deploys
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TARGET_REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$TARGET_REF" != "refs/heads/main" ]; then
+            echo "::error::Production deploys may only run from refs/heads/main (got $TARGET_REF)."
+            exit 1
+          fi
+
+      - name: Check VERCEL_TOKEN configuration
+        id: token
+        env:
+          VERCEL_TOKEN_SET: ${{ secrets.VERCEL_TOKEN != '' }}
+        run: |
+          if [ "$VERCEL_TOKEN_SET" != "true" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_TOKEN is not configured in repository Actions secrets; skipping Vercel prebuilt production deploy."
+            echo "Skipping Vercel deploy: configure VERCEL_TOKEN in repository Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          echo "has_token=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Verify fact snapshots match canonical sources
+        if: steps.token.outputs.has_token == 'true'
+        run: node web/scripts/sync-facts.mjs --check
+
+      - name: Install pinned Vercel CLI
+        if: steps.token.outputs.has_token == 'true'
+        run: npm install --global vercel@68.9.0
+
+      - name: Pull Vercel production settings and environment
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --non-interactive --environment=production
+
+      - name: Build production artifact from repository root
+        if: steps.token.outputs.has_token == 'true'
+        run: vercel build --prod --yes --non-interactive
+
+      - name: Deploy prebuilt production artifact
+        id: deploy
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          raw_url="$(vercel deploy --prebuilt --prod --yes --non-interactive --no-color)"
+          deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
+          if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
+            exit 1
+          fi
+          echo "url=$deploy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### go2china production deploy"
+            echo "- URL: $deploy_url"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-preview:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && inputs.environment == 'preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: deploy-web-preview-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Check VERCEL_TOKEN configuration
+        id: token
+        env:
+          VERCEL_TOKEN_SET: ${{ secrets.VERCEL_TOKEN != '' }}
+        run: |
+          if [ "$VERCEL_TOKEN_SET" != "true" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_TOKEN is not configured in repository Actions secrets; skipping Vercel prebuilt preview deploy."
+            echo "Skipping Vercel deploy: configure VERCEL_TOKEN in repository Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          echo "has_token=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Verify fact snapshots match canonical sources
+        if: steps.token.outputs.has_token == 'true'
+        run: node web/scripts/sync-facts.mjs --check
+
+      - name: Install pinned Vercel CLI
+        if: steps.token.outputs.has_token == 'true'
+        run: npm install --global vercel@68.9.0
+
+      - name: Pull Vercel preview settings and environment
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          GIT_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: vercel pull --yes --non-interactive --environment=preview --git-branch="$GIT_BRANCH"
+
+      - name: Build preview artifact from repository root
+        if: steps.token.outputs.has_token == 'true'
+        run: vercel build --yes --non-interactive
+
+      - name: Deploy prebuilt preview artifact
+        id: deploy
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          raw_url="$(vercel deploy --prebuilt --yes --non-interactive --no-color)"
+          deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
+          if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
+            exit 1
+          fi
+          echo "url=$deploy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### go2china preview deploy"
+            echo "- URL: $deploy_url"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment preview URL on pull request
+        if: steps.token.outputs.has_token == 'true' && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- vercel-prebuilt-preview:go2china -->';
+            const deployUrl = (process.env.DEPLOY_URL || '').trim();
+            const parsed = new URL(deployUrl);
+            if (parsed.protocol !== 'https:') {
+              throw new Error(`Refusing to comment non-HTTPS preview URL: ${parsed.protocol}`);
+            }
+            const shortSha = (process.env.COMMIT_SHA || '').slice(0, 7);
+            const body = [
+              marker,
+              '### go2china preview deployment',
+              `- Preview URL: ${parsed.toString()}`,
+              `- Commit: \`${shortSha}\``,
+            ].join('\n');
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const existing = comments.find(
+              (c) => c.user?.login === 'github-actions[bot]' && (c.body || '').includes(marker),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
