@@ -5,14 +5,17 @@ the exact committed schema first, then the current full canonical data/fences;
 an older archive is an authenticated anchor, never released as current data.
 """
 import base64
+from collections import OrderedDict
 from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
+import threading
 import time
 
 from cryptography.exceptions import InvalidSignature
@@ -35,15 +38,47 @@ def envelope(value):
     return dict(value=value,signature=Ed25519PrivateKey.from_private_bytes(decoded('CJ_BETA_RECOVERY_PRIVATE_B64',length=32)).sign(canonical(value)).hex())
 
 
+VERIFIED_TTL_SECONDS=5.0
+_VERIFIED_MAX=64
+APPLIED_TTL_SECONDS=5.0
+_APPLIED_MAX=32
+_CACHE_LOCK=threading.Lock()
+_VERIFIED_CACHE=OrderedDict()
+_APPLIED_CACHE=OrderedDict()
+
+
 def verified(path):
-    raw=Path(path).read_bytes()
-    if len(raw)>1048576:raise ValueError('bounded_checkpoint_manifest_required')
-    value=json.loads(raw,object_pairs_hook=reject_duplicates(ValueError,'duplicate_checkpoint_field'))
-    if (type(value) is not dict or set(value)!={'value','signature'}
-            or type(value['value']) is not dict or type(value['signature']) is not str):raise ValueError('signed_checkpoint_required')
-    try:Ed25519PublicKey.from_public_bytes(decoded('CJ_BETA_RECOVERY_PUBLIC_B64',length=32)).verify(bytes.fromhex(value['signature']),canonical(value['value']))
-    except (InvalidSignature,ValueError):raise ValueError('checkpoint_signature_invalid') from None
-    return value['value']
+    path=Path(path)
+    cache_key=str(path.resolve())
+    try:
+        pubkey=decoded('CJ_BETA_RECOVERY_PUBLIC_B64',length=32)
+        with path.open('rb') as handle:
+            meta=os.fstat(handle.fileno())
+            if not stat.S_ISREG(meta.st_mode):raise ValueError('signed_checkpoint_required')
+            raw=handle.read(1048577)
+        if len(raw)>1048576:raise ValueError('bounded_checkpoint_manifest_required')
+        fingerprint=(meta.st_dev,meta.st_ino,meta.st_mtime_ns,meta.st_size,hashlib.sha256(raw).digest(),pubkey)
+        now=time.monotonic()
+        with _CACHE_LOCK:
+            cached=_VERIFIED_CACHE.get(cache_key)
+            if cached is not None and cached[0]==fingerprint and 0<=now-cached[1]<VERIFIED_TTL_SECONDS:
+                _VERIFIED_CACHE.move_to_end(cache_key)
+                return json.loads(cached[2])
+        value=json.loads(raw,object_pairs_hook=reject_duplicates(ValueError,'duplicate_checkpoint_field'))
+        if (type(value) is not dict or set(value)!={'value','signature'}
+                or type(value['value']) is not dict or type(value['signature']) is not str):raise ValueError('signed_checkpoint_required')
+        encoded=canonical(value['value'])
+        try:Ed25519PublicKey.from_public_bytes(pubkey).verify(bytes.fromhex(value['signature']),encoded)
+        except (InvalidSignature,ValueError):raise ValueError('checkpoint_signature_invalid') from None
+        payload=encoded.decode()
+        with _CACHE_LOCK:
+            _VERIFIED_CACHE[cache_key]=(fingerprint,now,payload)
+            _VERIFIED_CACHE.move_to_end(cache_key)
+            while len(_VERIFIED_CACHE)>_VERIFIED_MAX:_VERIFIED_CACHE.popitem(last=False)
+        return json.loads(payload)
+    except BaseException:
+        with _CACHE_LOCK:_VERIFIED_CACHE.pop(cache_key,None)
+        raise
 
 
 def atomic(path,value,*,public=False):
@@ -113,11 +148,48 @@ def runtime_transaction(cursor,control):
     require_release(cursor.connection,control)
 
 
-def require_release(connection,control):
+def _db_key(connection):
+    info=getattr(connection,'info',None)
+    if info is None:return None
+    try:key=(info.host,info.port,info.dbname)
+    except Exception:return None
+    if not all(isinstance(part,(str,int,type(None))) for part in key):return None
+    return key
+
+
+def _applied_matches(connection,control,current,expected,*,fresh=False):
+    expected_key=tuple(expected)
+    db_key=_db_key(connection)
+    cache_key=(migrate.applied,db_key,str(Path(control).resolve()),current[0],current[1],expected_key)
+    now=time.monotonic()
+    if db_key is not None and not fresh:
+        with _CACHE_LOCK:
+            verified_at=_APPLIED_CACHE.get(cache_key)
+            if verified_at is not None and 0<=now-verified_at<APPLIED_TTL_SECONDS:
+                _APPLIED_CACHE.move_to_end(cache_key)
+                return True
+    try:ok=migrate.applied(connection)==list(expected_key)
+    except BaseException:
+        if db_key is not None:
+            with _CACHE_LOCK:_APPLIED_CACHE.pop(cache_key,None)
+        raise
+    if db_key is not None:
+        with _CACHE_LOCK:
+            if ok:
+                _APPLIED_CACHE[cache_key]=now
+                _APPLIED_CACHE.move_to_end(cache_key)
+                while len(_APPLIED_CACHE)>_APPLIED_MAX:_APPLIED_CACHE.popitem(last=False)
+            else:
+                _APPLIED_CACHE.pop(cache_key,None)
+    return ok
+
+
+def require_release(connection,control,*,fresh=False):
     authorization();release=verified(Path(control)/'release.json')
     current=identity(connection)
     if (release.get('version')!='g2c-beta-release.1' or release.get('instance')!=current[0]
-            or release.get('lineage')!=current[1] or migrate.applied(connection)!=versions()):
+            or release.get('lineage')!=current[1]
+            or not _applied_matches(connection,control,current,versions(),fresh=fresh)):
         raise ValueError('beta_database_not_released')
     return release
 
@@ -125,7 +197,7 @@ def require_release(connection,control):
 def bootstrap(control,initialize):
     with lock(control),operator() as (connection,_):
         release=Path(control)/'release.json'
-        if release.exists():require_release(connection,control);return
+        if release.exists():require_release(connection,control,fresh=True);return
         if (Path(control)/'latest.json').exists():raise ValueError('existing_control_not_resettable')
         if migrate.applied(connection)!=versions():raise ValueError('exact_schema_required')
         for table in migrate.inventory(connection):
@@ -195,7 +267,7 @@ def export(destination,control,*,base=None,schema_root=None):
     destination=Path(destination);control=Path(control)
     schema_root=Path(schema_root) if schema_root is not None else Path(__file__).parent/'schema'
     with lock(control),operator() as (connection,_):
-        require_release(connection,control);destination.mkdir(mode=0o700)
+        require_release(connection,control,fresh=True);destination.mkdir(mode=0o700)
         prior=verified(Path(base)/'manifest.json') if base is not None else None
         with connection.transaction():
             connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
@@ -233,7 +305,7 @@ def export_online(destination,control,*,base=None,schema_root=None):
     destination=Path(destination);control=Path(control)
     schema_root=Path(schema_root) if schema_root is not None else Path(__file__).parent/'schema'
     with lock(control),operator() as (connection,_):
-        require_release(connection,control)
+        require_release(connection,control,fresh=True)
         prior=verified(Path(base)/'manifest.json') if base is not None else None
         with staging.cluster() as stage:
             staging.prepare(stage,schema_root)
@@ -298,7 +370,7 @@ def restore(target,base,safety,source_control,target_control,*,schema_root=None)
         # The source remains behind the exclusive release barrier until the
         # isolated target is released. A later deletion/write invalidates this
         # safety archive rather than resurrecting its older content.
-        require_release(source,source_control)
+        require_release(source,source_control,fresh=True)
         source.execute("SET TIME ZONE 'UTC'")
         for table in latest['tables']:
             source.execute(sql.SQL('LOCK TABLE {} IN SHARE MODE').format(sql.Identifier(*table.split('.'))))
@@ -365,7 +437,7 @@ def finish_rehearsal(target,source_control,target_control):
         with psycopg.connect(**target) as isolated:
             staging.require_isolated(isolated,target)
             isolated.execute('SELECT pg_advisory_xact_lock(%s)',(RELEASE_LOCK,))
-            require_release(isolated,target_control)
+            require_release(isolated,target_control,fresh=True)
             if identity(isolated)!=(record['target_instance'],record['lineage']):
                 raise ValueError('original_isolation_target_required')
             isolated.execute("SET TIME ZONE 'UTC'")

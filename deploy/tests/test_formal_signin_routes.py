@@ -208,6 +208,13 @@ def test_refusals_carry_no_detail(world,outcome,status,code):
     assert response.headers['cache-control']=='no-store' and 'pool' not in response.text
 
 
+def test_replayed_nonce_denied_spends_budget_unlike_unavailable(world):
+    world.core.next=core.Denied('nonce')
+    answers=[post(world.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='apple',nonce_id=NONCE_ID,
+                                                        nonce=NONCE,id_token=TOKEN)).status_code for _ in range(7)]
+    assert answers[:5]==[401]*5 and answers[5:]==[503,503]
+
+
 def test_demo_row_missing_or_revoked_gives_no_session(world):
     world.database.row=None
     response=post(world.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='email',challenge_id=CHALLENGE,code='000000'))
