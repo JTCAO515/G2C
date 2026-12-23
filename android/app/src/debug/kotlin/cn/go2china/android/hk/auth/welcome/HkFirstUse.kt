@@ -19,8 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class Step { LOAD, NAME, BIRTH, HELP }
-private val helpOptions = mapOf(
+internal enum class Step { LOAD, NAME, BIRTH, HELP }
+internal val helpOptions = mapOf(
     "plan_trip" to ("Plan my trip" to "规划行程"),
     "translate" to ("Translate and talk" to "翻译沟通"),
     "pay_transport" to ("Paying and getting around" to "支付与交通"),
@@ -68,6 +68,21 @@ internal class FirstUse(private val api: MeApi) {
 internal fun HkFirstUse(client: HkClient, language: String, onDone: () -> Unit) = key(client) {
     fun t(en: String, zh: String) = language.copyFor(en, zh)
     val api = remember { MeApi(client) }
+    val practice = LocalProfilePractice.current
+    if (practice != null) {
+        if (practice.owner === client && api.current()) {
+            PracticeFirstUse(api, practice, language, onDone)
+        } else {
+            Text(t("This session has ended.", "此会话已结束。"))
+        }
+    } else {
+        ProfileSetup(api, language, onDone)
+    }
+}
+
+@Composable
+private fun ProfileSetup(api: MeApi, language: String, onDone: () -> Unit) {
+    fun t(en: String, zh: String) = language.copyFor(en, zh)
     val setup = remember { FirstUse(api) }
     val scope = rememberCoroutineScope()
     var step by remember { mutableStateOf(Step.LOAD) }
@@ -117,12 +132,6 @@ internal fun HkFirstUse(client: HkClient, language: String, onDone: () -> Unit) 
         }
     }
 
-    val top = when (step) {
-        Step.LOAD -> "Set up my profile" to "完善个人资料"
-        Step.NAME -> "What should Lio call you?" to "Lio 该怎么称呼你？"
-        Step.BIRTH -> "Your birth month and year" to "你的出生年月"
-        Step.HELP -> "What do you most often need help with?" to "你最常需要哪些帮助？"
-    }
     val trimmed = name.trim()
     val changed = when (step) {
         Step.NAME -> trimmed != setup.profile?.name
@@ -131,12 +140,7 @@ internal fun HkFirstUse(client: HkClient, language: String, onDone: () -> Unit) 
     }
     Column(Modifier.fillMaxSize().verticalScroll(key(step) { rememberScrollState() }).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        if (step != Step.LOAD) {
-            Text("${step.ordinal} / 3", color = MaterialTheme.colorScheme.primary)
-            LinearProgressIndicator(progress = { step.ordinal / 3f }, modifier = Modifier.fillMaxWidth())
-        } else SignInLion(100.dp)
-        Text(t(top.first, top.second), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text(t(top.second, top.first), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SetupHeading(step, language)
         when (step) {
             Step.LOAD -> Text(t("Check your current profile before choosing a name or topics. Your answers are saved only when you tap Save.",
                 "先查看当前资料，再选择昵称和需要的帮助。只有点保存才会更新资料。"))
@@ -203,4 +207,21 @@ internal fun HkFirstUse(client: HkClient, language: String, onDone: () -> Unit) 
             }
         }
     }
+}
+
+@Composable
+internal fun SetupHeading(step: Step, language: String) {
+    fun t(en: String, zh: String) = language.copyFor(en, zh)
+    val top = when (step) {
+        Step.LOAD -> "Set up my profile" to "完善个人资料"
+        Step.NAME -> "What should Lio call you?" to "Lio 该怎么称呼你？"
+        Step.BIRTH -> "Your birth month and year" to "你的出生年月"
+        Step.HELP -> "What do you most often need help with?" to "你最常需要哪些帮助？"
+    }
+    if (step != Step.LOAD) {
+        Text("${step.ordinal} / 3", color = MaterialTheme.colorScheme.primary)
+        LinearProgressIndicator(progress = { step.ordinal / 3f }, modifier = Modifier.fillMaxWidth())
+    } else SignInLion(100.dp)
+    Text(t(top.first, top.second), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+    Text(t(top.second, top.first), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
