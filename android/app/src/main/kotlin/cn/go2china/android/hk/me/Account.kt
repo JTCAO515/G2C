@@ -13,18 +13,28 @@ internal fun JsonObject.capability(key: String) = str(key).also { require(it.all
 
 internal class AccountStatus(val status: String, val online: String?, val revoked: Boolean)
 internal class Preparation(private val binding: Binding) {
-    private val action = id()
+    private val host = binding.host
+    private val action = host?.action(Record.PREPARATION) ?: id()
+    private val body = bytes("version" to ACCOUNT,"action_id" to action,"binding_id" to binding.id)
     private var original: Prepared? = null
-    fun prepare() = binding.api.send(HkRequest("POST",OPERATIONS,bytes("version" to ACCOUNT,"action_id" to action,
-        "binding_id" to binding.id)),action) { j ->
-        j.one("version",ACCOUNT); j.one("confirmation","DELETE_ACCOUNT")
-        decode(j,true)
+    // Review only. The operation and its frozen registry are chosen by the server.
+    fun prepare(): Prepared {
+        host?.requireBinding(binding)
+        val request = HkRequest("POST",OPERATIONS,body.copyOf())
+        return binding.api.send(request,action,recorded = host?.stage(Record.PREPARATION,request)) { j ->
+            j.one("version",ACCOUNT); j.one("confirmation","DELETE_ACCOUNT")
+            decode(j,true)
+        }
     }
 
-    fun original() = binding.api.send(HkRequest("GET","/v1/account-cleanup-preparations?action_id=$action")) { j ->
-        val raw = j.envelope(ACCOUNT,"preparation")
-        if (raw.isJsonNull) throw MeFailure(Issue.PENDING)
-        decode(raw.obj(),false)
+    fun original(): Prepared {
+        host?.requireBinding(binding)
+        host?.verifyOriginal(Record.PREPARATION,body)
+        return binding.api.send(HkRequest("GET","/v1/account-cleanup-preparations?action_id=$action")) { j ->
+            val raw = j.envelope(ACCOUNT,"preparation")
+            if (raw.isJsonNull) throw MeFailure(Issue.PENDING)
+            decode(raw.obj(),false)
+        }
     }
 
     private fun decode(j: JsonObject, direct: Boolean): Prepared {
@@ -37,22 +47,18 @@ internal class Preparation(private val binding: Binding) {
         val revision = j.number("revision",0)
         val phase = j.one("phase","prepared","confirmed")
         original?.let { require(it.operation == op && it.registry == registry && it.plan == plan && it.revision <= revision) }
-        return Prepared(binding.api,op,registry,plan,revision,phase,j.capability("progress_token")).also { original = it }
+        return Prepared(binding.api,op,registry,plan,revision,phase,j.capability("progress_token"),host).also { host?.keep(it); original = it }
     }
 }
 
-internal class Prepared(private val api: MeApi, val operation: String, val registry: String, val plan: String,
-                        val revision: Long, private val phase: String, private val token: String) {
-    fun confirm(confirmation: String): AccountStatus {
-        require(phase == "prepared" && confirmation == "DELETE_ACCOUNT")
-        val body = bytes("confirmation" to confirmation,"registry_digest" to registry,"version" to ACCOUNT)
-        return api.send(HkRequest("POST","$OPERATIONS/$operation/confirmation",body),
-            "confirm-$operation",retire = true,decode = ::decode)
+internal class Prepared(internal val api: MeApi, val operation: String, val registry: String, val plan: String,
+                        val revision: Long, internal val phase: String, internal val token: String, private val host: DeviceHost? = null) {
+    fun progress(): AccountStatus {
+        host?.verify()
+        return api.send(HkRequest("GET","$OPERATIONS/$operation",auth = HkAuth.Cleanup(token)),decode = ::decode)
     }
 
-    fun progress() = api.send(HkRequest("GET","$OPERATIONS/$operation",auth = HkAuth.Cleanup(token)),decode = ::decode)
-
-    private fun decode(j: JsonObject): AccountStatus = with(j) {
+    internal fun decode(j: JsonObject): AccountStatus = with(j) {
         one("version",ACCOUNT); one("operation_id",operation)
         val steps = steps()
         val common = setOf("version","request_id","operation_id","phase","status","steps")

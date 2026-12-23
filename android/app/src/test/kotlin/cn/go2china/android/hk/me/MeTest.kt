@@ -16,6 +16,8 @@ internal fun issue(expected: Issue, call: () -> Unit) {
     assertEquals(expected,assertThrows(MeFailure::class.java) { call() }.issue)
 }
 internal class Fixture : IsolatedMeClient {
+    override fun withdrawal(version: Int, body: ByteArray) =
+        HkRequest("POST","/v$version/memory-withdrawal-actions",body)
     override var scope = "fixture"
     var active = true
     val requests = mutableListOf<HkRequest>()

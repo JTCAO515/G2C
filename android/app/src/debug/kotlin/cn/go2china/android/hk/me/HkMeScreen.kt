@@ -21,24 +21,21 @@ internal fun HkMeScreen(client: HkClient, language: String, onSignedOut: () -> U
         var result by remember { mutableStateOf("") }
         var busy by remember { mutableStateOf(false) }
         var error by remember { mutableStateOf<Issue?>(null) }
-        var page by remember { mutableStateOf<MemoryPage?>(null) }
         var editing by remember { mutableStateOf<Editor?>(null) }
         var attempt by remember { mutableStateOf("") }
 
-        fun load(editor: Editor? = null, block: () -> Pair<String,MemoryPage?>) {
+        fun load(editor: Editor? = null, block: () -> String) {
             if (busy) return
             editing = null
             busy = true
             result = ""
-            page = null
             error = null
             scope.launch {
                 try {
-                    val (answer, rows) = withContext(Dispatchers.IO) { block() }
+                    val answer = withContext(Dispatchers.IO) { block() }
                     if (api.current()) {
                         editing = editor
                         result = answer
-                        page = rows
                     } else error = Issue.SESSION
                 } catch (e: MeFailure) {
                     error = e.issue
@@ -47,20 +44,7 @@ internal fun HkMeScreen(client: HkClient, language: String, onSignedOut: () -> U
                 }
             }
         }
-        fun show(block: () -> String) = load { block() to null }
-        fun consentText(state: Consent) = when {
-            state.outdated -> t("Review the updated consent before use.", "同意文本已更新，需重新确认。")
-            state.granted -> t("Allowed", "已同意")
-            state.recorded -> t("Withdrawn", "已撤回")
-            else -> t("No consent recorded", "暂无同意记录")
-        }
-        fun memories(after: String? = null) = load {
-            val consent = api.consent(ConsentKind.MEMORY)
-            val list = if (consent.granted) api.memories(after = after) else null
-            val heading = t("Lio memory · ", "Lio 记忆 · ") + consentText(consent)
-            (if (list?.rows?.isEmpty() == true) heading + t("\nNo entries here.", "\n本页没有记忆。") else heading) to list
-        }
-
+        fun show(block: () -> String) = load { block() }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(t("Me","我的"), style = MaterialTheme.typography.headlineLarge)
@@ -73,10 +57,10 @@ internal fun HkMeScreen(client: HkClient, language: String, onSignedOut: () -> U
                     listOf(p.name ?: none, t("Birth month","出生年月") + " · " + (p.birth ?: none),
                         t("Help with","需要帮助") + " · " + p.help.joinToString().ifEmpty { none },
                         t("Travel needs","旅行需求") + " · " + (p.needs + listOfNotNull(p.other)).joinToString().ifEmpty { none })
-                        .joinToString("\n") to null
+                        .joinToString("\n")
                 } }) { Text(t("Profile","个人资料")) }
                 OutlinedButton(enabled = !busy,onClick = { load(Editor.AVATAR) {
-                    (t("Avatar · ","头像 · ") + (api.avatar() ?: t("None","无"))) to null
+                    (t("Avatar · ","头像 · ") + (api.avatar() ?: t("None","无")))
                 } }) { Text(t("Avatar","头像")) }
             }
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -92,34 +76,12 @@ internal fun HkMeScreen(client: HkClient, language: String, onSignedOut: () -> U
                     editing?.let { editor ->
                         EditPanel(editor,api,language) { result = it }
                     }
-                    page?.let { data ->
-                        data.rows.forEach { row ->
-                            OutlinedButton(onClick = { show {
-                                api.consent(ConsentKind.MEMORY)
-                                val detail = api.detail(row.id) ?: throw MeFailure(Issue.STALE)
-                                detail.text + "\n" + detail.recorded
-                            } },modifier = Modifier.fillMaxWidth()) {
-                                Text((row.title ?: row.text) + when (row.status) {
-                                    "disabled" -> t(" · Paused"," · 已停用")
-                                    "candidate" -> t(" · Suggested"," · 待确认")
-                                    else -> ""
-                                })
-                            }
-                        }
-                        data.next?.let { next -> TextButton(onClick = { memories(next) }) { Text(t("Next","下一页")) } }
-                    }
-                    TextButton(onClick = { result = ""; page = null; editing = null }) { Text(t("Hide details","隐藏详情")) }
+                    TextButton(onClick = { result = ""; editing = null }) { Text(t("Hide details","隐藏详情")) }
                 }
             }
             HorizontalDivider()
             Text(t("Privacy","隐私"),style = MaterialTheme.typography.titleMedium)
-            OutlinedButton(enabled = !busy,onClick = { memories() }) { Text(t("Memory","记忆")) }
-            OutlinedButton(enabled = !busy,onClick = { show {
-                api.memoryUpdate()?.toString() ?: t("No update time recorded.","暂无更新时间记录。")
-            } }) { Text(t("Last memory update","记忆更新时间")) }
-            OutlinedButton(enabled = !busy,onClick = { show {
-                t("Chat review · ","对话审阅 · ") + consentText(api.consent(ConsentKind.REVIEW))
-            } }) { Text(t("Chat review","对话审阅")) }
+            PrivacyPanel(api,language)
             HorizontalDivider()
             Text(t("Usage","用量"),style = MaterialTheme.typography.titleMedium)
             Text(t("Look up one request. This won’t show your remaining allowance.","仅查询单次请求，不显示剩余额度。"))
@@ -138,8 +100,8 @@ internal fun HkMeScreen(client: HkClient, language: String, onSignedOut: () -> U
             HorizontalDivider()
             Text(t("Feedback","反馈"),style = MaterialTheme.typography.titleMedium)
             EditPanel(Editor.FEEDBACK,api,language)
-            Text(t("Consent changes, device cleanup and account deletion are unavailable here.",
-                "此处未开放修改同意设置、设备清理和注销账号。"),style = MaterialTheme.typography.bodySmall)
+            Text(t("Device cleanup and account deletion are unavailable here.",
+                "此处未开放设备清理和注销账号。"),style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = onSignedOut, enabled = !busy) { Text(t("Sign out on this device","退出本机登录")) }
         }
     }

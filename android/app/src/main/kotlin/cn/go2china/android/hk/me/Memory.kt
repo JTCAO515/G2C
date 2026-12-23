@@ -10,7 +10,7 @@ internal enum class MemoryRead(val n: Int, val version: String?) {
 internal class MemoryItem(
     val api: MeApi, val generation: Long, val legacy: Boolean, val id: String, val source: String, val version: Long, val sourceVersion: Long,
     val status: String, val kind: String, val text: String, val title: String?, val recorded: Instant,
-    val context: String?, val travelVersion: Long?,
+    val context: String?, val travelVersion: Long?, val subject: String, val slot: String,
 )
 internal class MemoryPage(val rows: List<MemoryItem>, val next: String?)
 internal class Group(val subject: String, val status: String, val count: Long)
@@ -23,8 +23,9 @@ private fun MeApi.item(row: JsonObject, read: MemoryRead): MemoryItem {
     val c = row.field("command").obj()
     val contextKey = if (legacy) "context_id" else "context"
     c.exact("operation_id","item_id","subject","slot","text","source_id","occurred_at","kind","extent","source_version",contextKey)
-    c.str("operation_id"); c.str("subject"); c.str("slot")
-    require(c.stamp("occurred_at") != null)
+    c.str("operation_id")
+    // The producer also uses approximate times such as "date unknown".
+    require(c.str("occurred_at").length <= 4096)
     val current = c.one("extent","current","long_term") == "current"
     require(current == !c.field(contextKey).isJsonNull)
     var travelVersion: Long? = null
@@ -41,7 +42,7 @@ private fun MeApi.item(row: JsonObject, read: MemoryRead): MemoryItem {
     if (status == "withdrawn" || !visible(c.str("item_id"))) throw MeFailure(Issue.STALE)
     return MemoryItem(this, requireMemory(), legacy, c.str("item_id"), c.str("source_id"), row.number("version"), c.number("source_version"),
         status, c.one("kind","fact","preference","experience","inference"), c.str("text"),
-        if (titled) row.optional("title") else null, requireNotNull(row.stamp("recorded_at")), context, travelVersion)
+        if (titled) row.optional("title") else null, requireNotNull(row.stamp("recorded_at")), context, travelVersion, c.str("subject"), c.str("slot"))
 }
 
 internal fun MeApi.memories(read: MemoryRead = MemoryRead.TITLED, after: String? = null): MemoryPage {
@@ -74,29 +75,17 @@ internal fun MeApi.groups() = send(HkRequest("GET","/v1/memory-groups"), usesMem
 
 internal enum class Change { PAUSE, RESUME, EDIT, WITHDRAW }
 
-// An immutable action owns the original bytes. The only follow-up is a read by the original ID.
-internal class MemoryAction private constructor(
-    private val api: MeApi, private val generation: Long, private val action: String, private val itemId: String, private val body: ByteArray,
-    private val legacy: Boolean, private val expected: String, private val version: Long, private val change: Change?,
-) {
+internal sealed interface MemoryProof {
+    fun read(api: MeApi): String
+}
+
+private class ItemProof(
+    private val action: String, private val itemId: String, private val hash: String, private val legacy: Boolean,
+    private val expected: String, private val version: Long, private val change: Change?,
+) : MemoryProof {
     private val n = if (legacy) 1 else 2
     private val key = if (change == null) "operation_id" else "action_id"
-    private val hash = body.sha()
-    init { require(body.size <= 32768) }
-
-    fun submit(): String {
-        val route = when (change) {
-            null -> "memories"
-            Change.WITHDRAW -> "memory-withdrawal-actions"
-            Change.EDIT -> if (legacy) "memory-edit-actions" else "memory-management-actions"
-            else -> "memory-management-actions"
-        }
-        return api.send(HkRequest("POST", "/v$n/$route", body.copyOf()), action,
-            usesMemory = change != Change.WITHDRAW, generation = generation, itemId = itemId,
-            stop = itemId.takeIf { change == Change.WITHDRAW }) { receipt(it, false) }
-    }
-
-    fun original(): String {
+    override fun read(api: MeApi): String {
         val route = when {
             change == null -> "memory-receipts"
             change == Change.WITHDRAW && legacy -> "memory-withdrawal-receipts"
@@ -105,7 +94,7 @@ internal class MemoryAction private constructor(
         return api.send(HkRequest("GET","/v$n/$route?$key=$action")) { receipt(it, true) }
     }
 
-    private fun receipt(j: JsonObject, read: Boolean): String {
+    fun receipt(j: JsonObject, read: Boolean): String {
         val raw = j.envelope(if (legacy) null else "MEMORY-result.2", "receipt")
         if (read && raw.isJsonNull) throw MeFailure(Issue.PENDING)
         return with(raw.obj().exact(key,"item_id","version","status","input_sha256")) {
@@ -115,11 +104,41 @@ internal class MemoryAction private constructor(
         }
     }
 
+}
+
+// An immutable action owns the original bytes. The only follow-up is a read by the original ID.
+internal class MemoryAction private constructor(
+    private val api: MeApi, private val generation: Long, private val action: String, private val itemId: String, private val body: ByteArray,
+    private val legacy: Boolean, private val expected: String, private val version: Long, private val change: Change?,
+) {
+    private val n = if (legacy) 1 else 2
+    private val proof = ItemProof(action,itemId,body.sha(),legacy,expected,version,change)
+    init { require(body.size <= 32768) }
+
+    fun submit(): String {
+        val request = if (change == Change.WITHDRAW) {
+            val harness = api.client as? IsolatedMeClient ?: throw MeFailure(Issue.ISOLATED_ONLY)
+            harness.withdrawal(n,body.copyOf())
+        } else {
+            val route = when {
+                change == null -> "memories"
+                change == Change.EDIT && legacy -> "memory-edit-actions"
+                else -> "memory-management-actions"
+            }
+            HkRequest("POST","/v$n/$route",body.copyOf())
+        }
+        return api.send(request, action,
+            usesMemory = change != Change.WITHDRAW, generation = generation, itemId = itemId,
+            proof = proof, stop = itemId.takeIf { change == Change.WITHDRAW }) { proof.receipt(it, false) }
+    }
+
+    fun original(): String = api.readOriginal(proof)
+
     companion object {
         fun save(api: MeApi, subject: String, slot: String, text: String, kind: String,
                  occurred: Instant, legacy: Boolean = false): MemoryAction {
             val generation = api.requireMemory()
-            require(listOf(subject,slot,text).all { it.isNotBlank() && '\u0000' !in it })
+            require(listOf(subject,slot,text).all { it.length <= 4096 && it.isNotBlank() && '\u0000' !in it })
             require(kind in setOf("fact","experience","preference","inference"))
             val action = id()
             val item = id()
@@ -144,7 +163,7 @@ internal class MemoryAction private constructor(
                 Change.RESUME -> { require(row.status == "disabled"); "active" }
                 Change.EDIT -> {
                     require(row.kind != "inference" && row.status in setOf("active","disabled"))
-                    require(!text.isNullOrBlank() && '\u0000' !in text)
+                    require(!text.isNullOrBlank() && text.length <= 4096 && '\u0000' !in text)
                     fields += "text" to text
                     if (row.legacy) fields += "version" to "MEMORY-MANAGEMENT-EDIT@1"
                     else fields += "context" to row.context?.let {
@@ -161,24 +180,5 @@ internal class MemoryAction private constructor(
             if (!row.legacy && change != Change.WITHDRAW) fields += "version" to "MEMORY-management.2"
             return MemoryAction(row.api, row.generation, action, row.id, bytes(*fields.toTypedArray()), row.legacy, expected, row.version+1, change)
         }
-    }
-}
-
-internal class Suggestion(private val api: MeApi, target: String, private val remember: Boolean) {
-    private val action = id()
-    private val generation = api.requireMemory()
-    private val body = bytes("version" to "LIO-memory-action.1", "action_id" to action,
-        "operation" to if (remember) "remember" else "dismiss", "target" to target)
-    init {
-        require(target.length in 1..262144 && target.matches(Regex("[A-Za-z0-9_-]+")))
-    }
-    fun submit() = api.send(HkRequest("POST","/v1/lio/memory/actions",body.copyOf()), action, usesMemory = true, generation = generation, decode = ::decode)
-    fun original() = api.send(HkRequest("POST","/v1/lio/memory/receipt",body.copyOf()), usesMemory = true, generation = generation, decode = ::decode)
-    private fun decode(j: JsonObject): String {
-        j.exact("version","action_id","status").one("version","LIO-memory-action-receipt.1")
-        j.one("action_id", action)
-        val status = j.one("status","pending",if (remember) "remembered" else "dismissed")
-        if (status == "pending") throw MeFailure(Issue.PENDING)
-        return status
     }
 }

@@ -104,12 +104,18 @@ internal enum class ConsentKind(val path: String, val version: String, val copy:
     MEMORY("/v1/lio/memory/consent", "LIO-memory-consent.1", "memory-2026-11"),
     REVIEW("/v1/lio/chat-review/consent", "LIO-chat-review-consent.1", "chat-review-2026-12")
 }
-internal class ConsentChoice(val api: MeApi, val kind: ConsentKind, val grant: Boolean) {
+internal enum class PrivacyDecision { AGREE, WITHDRAW }
+internal class ConsentChoice(val api: MeApi, val kind: ConsentKind, val grant: Boolean, val reviewed: Consent? = null) {
     val action = id()
     val body get() = bytes("version" to kind.version, "state" to if (grant) "granted" else "withdrawn",
         "consent_text_version" to kind.copy, "request_id" to action)
 }
-internal class Consent(val recorded: Boolean, val granted: Boolean, val outdated: Boolean)
+internal class Consent(val recorded: Boolean, val granted: Boolean, val outdated: Boolean, val changed: Instant?)
+internal fun MeApi.choose(kind: ConsentKind, reviewed: Consent, decision: PrivacyDecision): Consent {
+    val grant = decision == PrivacyDecision.AGREE
+    if (grant == reviewed.granted && !(reviewed.outdated && !grant)) throw MeFailure(Issue.STALE)
+    return consent(kind,ConsentChoice(this,kind,grant,reviewed))
+}
 internal fun decodeConsent(j: JsonObject, kind: ConsentKind, choice: ConsentChoice?): Consent = with(j) {
     exact("version", "state", "recorded", "changed_at", "consent_text_version")
     one("version", kind.version)
@@ -119,5 +125,7 @@ internal fun decodeConsent(j: JsonObject, kind: ConsentKind, choice: ConsentChoi
     require(recorded == (stamp("changed_at") != null) && recorded == (copy != null))
     require((!grant || recorded) && (copy == null || copy.matches(textVersion)))
     if (choice != null) require(recorded && grant == choice.grant && (!grant || copy == kind.copy))
-    Consent(recorded, grant && copy == kind.copy, grant && copy != kind.copy)
+    val changed = stamp("changed_at")
+    choice?.reviewed?.changed?.let { require(changed != null && changed >= it) }
+    Consent(recorded, grant && copy == kind.copy, grant && copy != kind.copy, changed)
 }

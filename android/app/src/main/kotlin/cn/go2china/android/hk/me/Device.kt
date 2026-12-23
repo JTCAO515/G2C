@@ -18,7 +18,7 @@ internal fun deviceTargets(n: Int, offline: Boolean): List<String> {
     }
     return names.map { "device-cache/$it" }
 }
-internal class Binding(val api: MeApi, val n: Int, val id: String, val scope: String, val ref: String, val auth: HkAuth.Device) {
+internal class Binding(val api: MeApi, val n: Int, val id: String, val scope: String, val ref: String, val auth: HkAuth.Device, val host: DeviceHost? = null) {
     val version = "CLEANUP-DEVICE@$n"
 }
 
@@ -30,19 +30,26 @@ private fun JsonObject.recovered(version: String, action: String, hash: String, 
 }
 
 internal class Registration(private val api: MeApi, private val device: String, private val ref: String,
-                            private val scope: String, private val n: Int = 4) {
+                            private val scope: String, private val n: Int = 4, private val host: DeviceHost? = null) {
+    constructor(host: DeviceHost) : this(host.api,host.device,host.ref,host.scope,4,host)
     init {
+        if (!api.isolated && (host == null || host.api !== api || n != 4 || device != host.device ||
+            ref != host.ref || scope != host.scope)) throw MeFailure(Issue.ISOLATED_ONLY)
         require(n in 1..4 && digest.matches(ref) && digest.matches(scope))
         require(device.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,159}")))
     }
     private val version = "CLEANUP-DEVICE@$n"
-    private val action = id()
+    private val action = host?.action(Record.REGISTRATION) ?: id()
     private val body = bytes("version" to version,"action_id" to action,"device_id" to device,"state_ref" to ref)
     private var binding: String? = null
 
-    fun register() = api.send(HkRequest("POST","/v$n/cleanup-devices",body.copyOf()),action) { decode(it,true) }
+    fun register(): Binding {
+        val request = HkRequest("POST","/v$n/cleanup-devices",body.copyOf())
+        return api.send(request,action,recorded = host?.stage(Record.REGISTRATION,request)) { decode(it,true) }
+    }
     fun original(): Binding {
         require(n >= 3)
+        host?.verifyOriginal(Record.REGISTRATION,body)
         val path = "/v$n/cleanup-device-registrations?action_id=$action&input_sha256=${body.sha()}"
         return api.send(HkRequest("GET",path)) { decode(it.recovered(version,action,body.sha(),"registration"),false) }
     }
@@ -53,7 +60,7 @@ internal class Registration(private val api: MeApi, private val device: String, 
         one("business_access","not_granted"); number("server_time")
         val id = safeId("binding_id")
         require(binding == null || binding == id)
-        Binding(api,n,id,scope,ref,HkAuth.Device(capability("device_token"))).also { binding = id }
+        Binding(api,n,id,scope,ref,HkAuth.Device(capability("device_token")),host).also { host?.keep(it); binding = id }
     }
 }
 
@@ -66,7 +73,11 @@ private fun JsonObject.receipt(state: String): String? = optional("receipt_diges
 
 internal class DeviceCall(private val binding: Binding, offline: Boolean) {
     private val n = binding.n
-    private val action = id()
+    private val host = binding.host
+    init {
+        if (!binding.api.isolated && (host == null || !offline || n != 4)) throw MeFailure(Issue.DENIED)
+    }
+    private val action = host?.action(Record.EXPIRY) ?: id()
     private val reason = if (offline) "offline_expired" else "session_invalid"
     private val path = "/v$n/cleanup-device-calls"
     private val body = if (n >= 3) bytes("version" to binding.version,"action_id" to action,
@@ -75,11 +86,18 @@ internal class DeviceCall(private val binding: Binding, offline: Boolean) {
     private var original: Invocation? = null
     private var reportHash: String? = null
 
-    fun create() = binding.api.send(HkRequest("POST",path,body.copyOf(),auth = binding.auth),action) {
-        if (n >= 3) recovered(it) else decode(it,true)
+    fun create(): Invocation {
+        host?.requireBinding(binding)
+        host?.verifyExpiry()
+        val request = HkRequest("POST",path,body.copyOf(),auth = binding.auth)
+        return binding.api.send(request,action,recorded = host?.stage(Record.EXPIRY,request)) {
+            if (n >= 3) recovered(it) else decode(it,true)
+        }
     }
     fun original(): Invocation {
         require(n >= 3)
+        host?.requireBinding(binding)
+        host?.verifyOriginal(Record.EXPIRY,body)
         val route = "/v$n/cleanup-device-call-actions?action_id=$action&input_sha256=${body.sha()}"
         return binding.api.send(HkRequest("GET",route,auth = binding.auth),decode = ::recovered)
     }
@@ -105,26 +123,39 @@ internal class DeviceCall(private val binding: Binding, offline: Boolean) {
             require(it.hash == hash && it.invocation == invocation && it.operation == operation)
             if (it.state in setOf("confirmed","failed")) require(it.receipt == receipt && it.state == state)
         }
+        if (host != null) reportHash = host.savedReport(binding,invocation,hash)
         if (reportHash != null) require(receipt == reportHash)
         return Invocation(operation,invocation,hash,actual,state,receipt,HkAuth.Cleanup(j.capability("receipt_token")))
-            .also { original = it }
+            .also { host?.keep(it); original = it }
     }
 
     fun query(): Invocation {
         val call = requireNotNull(original)
+        host?.requireBinding(binding)
         return binding.api.send(HkRequest("GET","$path/${call.invocation}",auth = binding.auth)) { decode(it,true) }
     }
 
-    // Only the isolated native harness supplies an outcome. No local cleanup implementation is inferred.
+    // A native result must already exist for the exact invocation and every target.
+    fun reportVerified(): Invocation {
+        val evidence = requireNotNull(host).verifiedOutcome(binding,requireNotNull(original))
+        return sendReport(evidence)
+    }
+
     fun report(outcome: String): Invocation {
+        if (!binding.api.isolated) throw MeFailure(Issue.ISOLATED_ONLY)
+        return sendReport(outcome)
+    }
+
+    private fun sendReport(outcome: String): Invocation {
         val call = requireNotNull(original)
         require(call.state == "pending" && outcome in setOf("unknown","failed","confirmed"))
         val raw = bytes("version" to binding.version,"action_id" to id(),"operation_id" to call.operation,
             "invocation_id" to call.invocation,"binding_id" to binding.id,"request_digest" to call.hash,"outcome" to outcome)
         if (reportHash != null) throw MeFailure(Issue.STALE)
+        val request = HkRequest("POST","/v$n/cleanup-device-receipts",raw,auth = call.auth)
+        val record = host?.stage(Record.REPORT,request)
         reportHash = raw.sha()
-        return binding.api.send(HkRequest("POST","/v$n/cleanup-device-receipts",raw,auth = call.auth),
-            "report-${call.invocation}") { j ->
+        return binding.api.send(request,"report-${call.invocation}",recorded = record) { j ->
             j.one("state",outcome)
             decode(j,true)
         }
@@ -133,6 +164,7 @@ internal class DeviceCall(private val binding: Binding, offline: Boolean) {
     fun completion(): Completion {
         require(n >= 3)
         val call = requireNotNull(original)
+        host?.requireBinding(binding)
         val route = "/v${n-2}/cleanup-device-completions/${call.invocation}?request_digest=${call.hash}"
         return binding.api.send(HkRequest("GET",route,auth = binding.auth,maxResponseBytes = 4096)) { j ->
             with(j) {

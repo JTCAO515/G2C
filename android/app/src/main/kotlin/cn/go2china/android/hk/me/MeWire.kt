@@ -9,9 +9,12 @@ import java.security.MessageDigest
 import java.time.Instant
 import java.time.format.DateTimeParseException
 import java.util.UUID
+import java.util.WeakHashMap
 
-// No implementation in the app. Sensitive changes are available to an isolated test transport only.
-internal interface IsolatedMeClient : HkClient
+// Legacy and irreversible simulations have no implementation or controls in the app.
+internal interface IsolatedMeClient : HkClient {
+    fun withdrawal(version: Int, body: ByteArray): HkRequest
+}
 
 internal enum class Issue {
     SESSION, ISOLATED_ONLY, NOT_OPEN, INVALID, DENIED, CONFLICT, LIMIT, UNDER_AGE,
@@ -63,14 +66,23 @@ internal fun JsonObject.envelope(version: String?, field: String): JsonElement {
     return field(field)
 }
 
+// A new screen may be created for the same login. Never reset the privacy fence on tab changes.
+// No state below references the key client, so signing out releases this in-memory session.
+private val sessions = WeakHashMap<HkClient, PrivacyState>()
+private class PrivacyState {
+    val sent = mutableSetOf<String>()
+    var memoryAllowed = false
+    val withdrawals = mutableSetOf<ConsentKind>()
+    val observed = mutableMapOf<ConsentKind,Consent>()
+    var memoryGeneration = 0L
+    val stopped = mutableSetOf<String>()
+    var retired = false
+    @Volatile var pending: MemoryProof? = null
+}
+
 internal class MeApi(internal val client: HkClient) {
     private val owner = client.scope
-    private val sent = mutableSetOf<String>()
-    private var memoryAllowed = false
-    private val withdrawals = mutableSetOf<ConsentKind>()
-    private var memoryGeneration = 0L
-    private val stopped = mutableSetOf<String>()
-    private var retired = false
+    private val session = synchronized(sessions) { sessions.getOrPut(client) { PrivacyState() } }
 
     fun current() = owner.isNotBlank() && owner == client.scope && client.isCurrent()
     val isolated get() = client is IsolatedMeClient
@@ -81,67 +93,76 @@ internal class MeApi(internal val client: HkClient) {
 
     // Serialize the permission read and every related dispatch on this session. A stale GET
     // after an uncertain withdrawal must never re-enable memory, even if the server says granted.
-    @Synchronized
-    fun consent(kind: ConsentKind, change: ConsentChoice? = null): Consent {
+    fun consent(kind: ConsentKind, change: ConsentChoice? = null): Consent = synchronized(session) {
         val memory = kind == ConsentKind.MEMORY
         if (change != null) {
             checkOwner(change.api)
             require(change.kind == kind)
-            if (!isolated) throw MeFailure(Issue.ISOLATED_ONLY)
+            if (change.reviewed == null && !isolated) throw MeFailure(Issue.ISOLATED_ONLY)
+            if (change.reviewed != null && session.observed[kind] !== change.reviewed) throw MeFailure(Issue.STALE)
         }
+        session.observed.remove(kind)
         if (memory) {
-            memoryAllowed = false
-            if (change?.grant == false) memoryGeneration++
+            session.memoryAllowed = false
+            if (change?.grant == false) session.memoryGeneration++
         }
-        if (change?.grant == false) withdrawals.add(kind)
+        if (change?.grant == false) {
+            session.withdrawals.add(kind)
+            if (memory && session.pending is TagProof) session.pending = null
+        }
         val state = send(
             if (change == null) HkRequest("GET", kind.path)
             else HkRequest("PUT", kind.path, change.body), change?.action
         ) { decodeConsent(it, kind, change) }
-        if (change?.grant == true) withdrawals.remove(kind)
-        if (state.granted && kind in withdrawals) throw MeFailure(Issue.UNKNOWN)
+        if (change?.grant == true) session.withdrawals.remove(kind)
+        if (state.granted && kind in session.withdrawals) throw MeFailure(Issue.UNKNOWN)
         if (memory) {
-            if (!state.granted) memoryGeneration++
-            memoryAllowed = state.granted
+            if (!state.granted) session.memoryGeneration++
+            session.memoryAllowed = state.granted
         }
+        session.observed[kind] = state
         return state
     }
 
-    @Synchronized
-    fun requireMemory(): Long {
+    fun requireMemory(): Long = synchronized(session) {
         checkOwner(this)
-        if (!memoryAllowed) throw MeFailure(Issue.CONSENT)
-        return memoryGeneration
+        if (!session.memoryAllowed) throw MeFailure(Issue.CONSENT)
+        return session.memoryGeneration
     }
 
-    @Synchronized
-    fun visible(item: String) = item !in stopped
+    fun visible(item: String) = synchronized(session) { item !in session.stopped }
 
-    @Synchronized
     fun <T> send(
         request: HkRequest, action: String? = null, usesMemory: Boolean = false,
         stop: String? = null, retire: Boolean = false, generation: Long? = null, itemId: String? = null,
-        decode: (JsonObject) -> T,
-    ): T {
+        proof: MemoryProof? = null, recorded: RecordedRequest? = null, decode: (JsonObject) -> T,
+    ): T = synchronized(session) {
         checkOwner(this)
         val write = action != null
+        recorded?.verify(this,request)
         if (!isolated && request.method != "GET") {
             val allowed = when (request.method) {
-                "PUT" -> request.path in setOf("/v4/me/profile","/v4/me/avatar") && write
-                "POST" -> (request.path == "/v1/feedback" && write) ||
-                    (request.path == "/v1/lio/memory/receipt" && !write)
+                "PUT" -> write && (request.path in setOf("/v4/me/profile","/v4/me/avatar") ||
+                    ConsentKind.entries.any { it.path == request.path })
+                "POST" -> (write && recorded != null) || (request.path == "/v1/feedback" && write) ||
+                    (request.path == "/v1/lio/memory/receipt" && !write) ||
+                    (write && proof != null && request.path in setOf("/v2/memories","/v2/memory-management-actions",
+                        "/v1/lio/memory/actions"))
                 else -> false
             }
             if (!allowed) throw MeFailure(Issue.ISOLATED_ONLY)
         }
-        if (retired && request.auth == HkAuth.Session) throw MeFailure(Issue.STALE)
+        if (session.retired && request.auth == HkAuth.Session) throw MeFailure(Issue.STALE)
         if (usesMemory) requireMemory()
-        if (generation != null && generation != memoryGeneration || itemId in stopped) throw MeFailure(Issue.STALE)
+        if ((generation != null && generation != session.memoryGeneration) || itemId in session.stopped) throw MeFailure(Issue.STALE)
+        if (action in session.sent) throw MeFailure(Issue.STALE)
+        if (proof != null && session.pending != null) throw MeFailure(Issue.PENDING)
         if (action != null) {
-            if (!sent.add(action)) throw MeFailure(Issue.STALE)
-            if (stop != null) stopped.add(stop)
-            if (retire) retired = true
+            session.sent.add(action)
+            if (stop != null) session.stopped.add(stop)
+            if (retire) session.retired = true
         }
+        if (proof != null) session.pending = proof
         val bad = if (write) Issue.UNKNOWN else Issue.INVALID_REPLY
         val reply = try {
             client.execute(request)
@@ -149,15 +170,19 @@ internal class MeApi(internal val client: HkClient) {
             throw MeFailure(if (write) Issue.UNKNOWN else if (current()) Issue.UNAVAILABLE else Issue.SESSION)
         }
         if (!current()) throw MeFailure(if (write) Issue.UNKNOWN else Issue.SESSION)
-        if (reply.status != 200) throw MeFailure(when (reply.status) {
-            400, 413, 415 -> Issue.INVALID
-            401, 403 -> if (write) Issue.UNKNOWN else Issue.DENIED
-            404 -> Issue.NOT_OPEN
-            409 -> Issue.CONFLICT
-            422 -> if (request.path == "/v4/me/profile" && write && underAge(reply.body)) Issue.UNDER_AGE else bad
-            429 -> Issue.LIMIT
-            else -> if (write) Issue.UNKNOWN else Issue.UNAVAILABLE
-        })
+        if (reply.status != 200) {
+            val issue = when (reply.status) {
+                400, 413, 415 -> Issue.INVALID
+                401, 403 -> if (write) Issue.UNKNOWN else Issue.DENIED
+                404 -> Issue.NOT_OPEN
+                409 -> Issue.CONFLICT
+                422 -> if (request.path == "/v4/me/profile" && write && underAge(reply.body)) Issue.UNDER_AGE else bad
+                429 -> Issue.LIMIT
+                else -> if (write) Issue.UNKNOWN else Issue.UNAVAILABLE
+            }
+            if (proof != null && issue != Issue.UNKNOWN) session.pending = null
+            throw MeFailure(issue)
+        }
         val result = try {
             require(reply.header("Content-Type")?.substringBefore(';')?.trim().equals("application/json",true))
             val json = response(reply.body)
@@ -171,7 +196,20 @@ internal class MeApi(internal val client: HkClient) {
             throw MeFailure(bad)
         }
         if (!current()) throw MeFailure(if (write) Issue.UNKNOWN else Issue.SESSION)
+        if (proof != null) session.pending = null
         return result
+    }
+
+    fun hasPendingMemory() = session.pending != null
+
+    fun checkMemoryReceipt(): String = synchronized(session) {
+        readOriginal(session.pending ?: throw MeFailure(Issue.STALE))
+    }
+
+    fun readOriginal(proof: MemoryProof): String = synchronized(session) {
+        val receipt = proof.read(this)
+        if (session.pending === proof) session.pending = null
+        receipt
     }
 
     private fun underAge(raw: ByteArray) = try {
