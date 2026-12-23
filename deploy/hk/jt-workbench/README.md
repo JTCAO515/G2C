@@ -1,8 +1,8 @@
 # 香港员工工作台上线（#1886 Part 2）
 
-上线源须为已审合并提交，同时记录 SHA、CI、同机 CJ 就绪证据与现场负责人。将该提交的 `git archive` 和 SHA-256 通过既有验签 SSH 送至只含本次资源的 0700 暂存目录。归档只需 `jt/`、本工作台部署目录、`deploy/hk/Caddyfile` 和存储登记。验证 SHA-256 后，在该私有目录中用 `tar --extract --gzip --file=source.tar.gz --same-permissions --no-same-owner` 解包，保留 Git 文件读取权限。这样构建时的容器 UID 10031 才能读取 `jt/`。先核对实际主机文件、现役镜像和维护状态，再在主机用 `bash <源码>/deploy/hk/jt-workbench/install.sh <源码> <提交 SHA>`。使用已有镜像和锁定依赖，在无构建网络的条件下构建独立工作台镜像。脚本持有 CJ 既有部署锁，若备份运行、资源不足或 Caddy 现役不是预期基线则停在公网站点切换之前。
+上线源须为已审合并提交，同时记录 SHA、CI、同机 CJ 就绪证据与现场负责人。将该提交的 `git archive` 和 SHA-256 通过既有验签 SSH 送至只含本次资源的 0700 暂存目录。归档必须包含 `jt/`、本工作台部署目录、`deploy/hk/Caddyfile`、`backend/storage-registry.json`、`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`、`backend/fact/cj_fact/` 和 `knowledge/visitor/entries/`（`jt/workbench/Dockerfile` 构建期烟测也会校验门店目录与官方事实规则集齐备）。验证 SHA-256 后，在该私有目录中用 `tar --extract --gzip --file=source.tar.gz --same-permissions --no-same-owner` 解包，保留 Git 文件读取权限。这样构建时的容器 UID 10031 才能读取 `jt/`。先核对实际主机文件、现役镜像和维护状态，再在主机用 `bash <源码>/deploy/hk/jt-workbench/install.sh <源码> <提交 SHA>`。使用已有镜像和锁定依赖，在无构建网络的条件下构建独立工作台镜像。脚本持有 CJ 既有部署锁，若备份运行、资源不足或 Caddy 现役不是预期基线则停在公网站点切换之前。
 
-PostgreSQL 沿用服务器上的现有实例。现有套接字权限、CJ 的 HBA 行及角色保持原样。systemd 的 Unix 代理只打开独立的组控套接字。工作台两个登录仅限专用数据库和 SCRAM，应用只能挂运行角色连接文件。迁移角色单独执行，连接文件为各目标容器 UID 600。工作台容器没有网络或公开端口。Caddy 沿用现有 `/config` 绑定，在专用子目录仅具组读与查找权限，只有工作台 UID 能更改目录。服务器原有配置原地追加新域名，Caddy 2.11 SIGUSR1 热重载保留旧监听。接下来从公网用有效证书访问 `/login`，检查 `/queue`、`/cases` 与 `/operations` 未登录重定向，同时复查既有 CJ `/health/ready`。
+PostgreSQL 沿用服务器上的现有实例。现有套接字权限、CJ 的 HBA 行及角色保持原样。systemd 的 Unix 代理只打开独立的组控套接字。工作台两个登录仅限专用数据库和 SCRAM，应用只能挂运行角色连接文件。迁移角色单独执行，连接文件为各目标容器 UID 600。工作台容器没有网络或公开端口。Caddy 沿用现有 `/config` 绑定，在专用子目录仅具组读与查找权限，只有工作台 UID 能更改目录。服务器原有配置原地追加新域名，Caddy 2.11 SIGUSR1 热重载保留旧监听。接下来从公网用有效证书访问 `/login`，检查 `/`、`/admin/picks`、`/admin/facts`、`/admin/early-access` 未登录重定向（同时确认旧合成演练入口 `/queue`、`/cases`、`/operations` 在生产模式返回 404），并复查既有 CJ `/health/ready`。
 
 现有每日备份完成后，systemd 独立启动工作台 PostgreSQL 导出。工作台备份容器只挂专用库连接、私有工作台备份目录和只读备份程序。它没有网络、CJ 凭据或现有 OSS 账本访问权。工作台首轮使用现有服务器上的私有目录，已验证档案与 SHA-256；工作台异地备份待单独落实，不占现有 CJ 的 OSS 日备额度。恢复前关闭入口，验证对应工作台备份清单和 SHA-256，向隔离库恢复。重新开入口前，停工作台容器，将最新有效名单写入仅工作台 UID 可读的 `recovery-roster.json`（员工名映射到当前角色，只列归档中仍启用的人员）。使用下方受控恢复入口清空归档里的全部旧密码和会话，并由被指定的恢复管理员本人在终端输入新密码。管理员登录后，在「员工账号」页为名单中的其他员工逐一重设密码。工作台存储及其离职清理入口在 `backend/storage-registry.json` 的 `staff_stores` 中登记。CJ 注销流程只读取同一文件的 `stores`，员工标识不映射到 CJ 用户。
 
@@ -80,7 +80,23 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 
 上线前确认同机 CJ 的维护窗口与快测资格，保留切换前 API/worker 版本、公开健康返回和备份服务状态。切换后先读回工作台 HTTPS 登录页（只有账号和密码两项）、三条匿名重定向以及 CJ 现役版本和健康返回，再按 [CJ API 快速冒烟](../SERVER-SMOKE.md) 用获准合成会话执行问答、文字翻译、滴滴链接。保留原回执。快测 `FAIL` 即执行回滚，`HOLD` 或 `UNRUN` 保持为待验收。
 
-工作台端由 JT 运行上面的首管理员命令并登录，再在「员工账号」建一个独立的测试员工，验证队列、案件和运营台。用该可停用的测试账号验证错误密码与连续失败锁定，用复核员会话验证运营写操作拒绝，用非管理员会话验证「员工账号」被拒绝。验收记录只留状态和脱敏截图。备份读回检查同一每日任务的实际工作台 `pg_dump`、归档清单以及哈希。
+工作台端由 JT 运行上面的首管理员命令并登录，再在「员工账号」建一个独立的测试员工，验证首页驾驶舱 `/`、门店核实 `/admin/picks`、官方事实保鲜 `/admin/facts` 与 Early Access 审批队列 `/admin/early-access`（并确认 `/queue`、`/cases`、`/operations` 返回 404）。用该可停用的测试账号验证错误密码与连续失败锁定，用 `content` / `auditor` / `support` 会话验证越权写操作拒绝，用非管理员会话验证「员工账号」被拒绝。验收记录只留状态和脱敏截图。备份读回检查同一每日任务的实际工作台 `pg_dump`、归档清单以及哈希。
+
+## 迁移 008 与 OW2 只读指标 / Early Access 通道（#3566）
+
+- 迁移 `008`（schema 版本 8，版本标记表 `workbench_v2_ow2_version`）：
+  1. 吸收 OW1 R2 加固：收紧 `picks_audit.action` 为 14 项封闭枚举 CHECK，并将 `jt_workbench_runtime` 在 `picks_change_requests` / `picks_correction_tickets` 上的 `UPDATE` 权限收窄至列级可变状态列。
+  2. 新增 `early_access_requests`（不落明文邮箱，仅存脱敏掩码 `email_mask` 与 keyed `email_hmac`，强制 `consent_abroad IS TRUE` 与 9 项 `ref_channel` 枚举；列级 `UPDATE` 权限）与只追加 `early_access_audit`（仅 `SELECT, INSERT`）。
+  3. 审计表 `jt_workbench.audit` 扩充 `early_access_*` 动作及 `early_access_ref`（正则禁用 `@`）/ `early_access_reason` 列。
+- 回滚：审计或 Early Access 表已有数据时 `down --steps 1` 拒绝回滚；空库回滚自动恢复到 schema 版本 7。
+- 香港只读经营与 AI Token 成本通道（默认关闭，不触碰 `SIGNIN-ADMIN.1`）：
+  - 宿主机独立进程 `deploy/hk/ops_metrics_socket.py serve` 仅在 `CJ_OPS_METRICS_ENABLED=1` 时启用，需显式配置只读数据库 URI `CJ_OPS_METRICS_URI`；可选挂载 `CJ_OPS_METRICS_ACCESS_LOG_DIR`（只读）、`CJ_OPS_METRICS_BACKUP_STATUS_FILE`（只读）及 `CJ_OPS_METRICS_MODEL_PRICING_JSON`。
+  - **RLS 前置条件**：`public.cj_signin_pool`（迁移 `0063`）、`public.cj_message_receipt`（迁移 `0011`）、`public.cj_lio_turn_trace`（迁移 `0069`）与 `public.cj_lio_chat_review_consent`（迁移 `0070`）均已开启 `FORCE ROW LEVEL SECURITY`。配置 `CJ_OPS_METRICS_URI` 只读角色前，须另立 CJ 数据库迁移创建专用只读角色（`NOINHERIT` / `NOBYPASSRLS`，参考 `backend/migrations/0066_signin_admin.sql`）、授予列级 `SELECT`（对 `cj_lio_turn_trace` 仅授 `scope`、`kind`、`name`、`created_at`、`input_tokens`、`output_tokens`、`cached_tokens` 等数值/元信息列，严禁授 `input`、`output`、`meta`）及对应 `FOR SELECT USING (true)` RLS 策略。
+  - 工作台侧通过可选 overlay `deploy/hk/jt-workbench/compose.ops-metrics.yaml`（设置 `JT_WORKBENCH_OPS_METRICS_SOCKET=/run/g2c-ops-metrics/metrics.sock`）接入；未配置时 `/` 首页诚实显示“香港只读指标通道未接入”。
+- Early Access 入队与批准投递通道（默认关闭）：
+  - `JT_WORKBENCH_EARLY_ACCESS_HMAC_KEY`（>=32 字节）启用 JSON 导入、Webhook 与 HMAC 反查；
+  - `JT_WORKBENCH_EARLY_ACCESS_WEBHOOK_SECRET`（>=32 字节）启用 `POST /webhooks/early-access`（`X-G2C-Timestamp` ±300s + `X-G2C-Signature: sha256=<hex>`）；
+  - `JT_WORKBENCH_EARLY_ACCESS_DISPATCH_SOCKET`（绝对路径 `.../early-access.sock`）对接外部受控 `EARLY-ACCESS-DISPATCH.1` 代理执行白名单写入与欢迎邀请邮件投递；**幂等契约**：该代理必须按 `request_id` 严格幂等（并发或重试相同 `request_id` 不得重复写入白名单或重复发信）；未配置时点击「批准」fail-closed 拒绝并保持待审状态。
 
 故障时持既有部署锁，读回当前站点、应用和备份状态。在原 inode 恢复 `jt-workbench/Caddyfile.before` 后发 SIGUSR1，确认 CJ 就绪并复测失败项。停工作台 app、工作台备份与转发 socket，撤下工作台的每日备份 drop-in，重载 systemd 并读回 CJ 原日备配置和工作台路由已下线。保留工作台数据、审计及备份，以便原地恢复。实存数据库、角色和备份的进一步删除另由 JT 授权。
 

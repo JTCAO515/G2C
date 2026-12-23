@@ -13,7 +13,7 @@ COPY backend/fact/cj_fact/arrival_rules.v1.json backend/fact/cj_fact/attraction_
 COPY knowledge/visitor/entries/*.json ./knowledge/visitor/entries/
 ENV PYTHONPATH=/workbench:/workbench/backend/fact PYTHONDONTWRITEBYTECODE=1
 USER 10031:10031
-RUN python -B -c "import jt.workbench.production"
+RUN python -B -c "from datetime import date; import jt.workbench.production; from jt.workbench.picks_protocol import load_places_catalog; from jt.workbench.facts_console import load_facts_snapshot; assert load_places_catalog(); assert load_facts_snapshot(date.today()).rows"
 ENTRYPOINT ["python", "-B", "-m", "jt.workbench.production"]
 CMD ["serve"]
 HEALTHCHECK --start-period=10s --interval=15s --timeout=5s CMD ["python", "-B", "-m", "jt.workbench.production", "healthcheck"]

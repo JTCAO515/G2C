@@ -478,13 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
-    # Steps count from the newest migration: 007, 006 first, then 005. The batch runs in one transaction.
+    # Steps count from the newest migration: 008, 007, 006 first, then 005. The batch runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=3)
+        migrate(owner, down=True, steps=4)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=3)
+    migrate(owner, down=True, steps=4)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -506,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 007, 006, 005, then 004. They run in one transaction.
+    # Steps count from the newest migration: 008, 007, 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=4)
+        migrate(owner, down=True, steps=5)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=4)
+    migrate(owner, down=True, steps=5)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -555,11 +555,11 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
     with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
-    migrate(owner, down=True, steps=2)
+    migrate(owner, down=True, steps=3)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -599,8 +599,8 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
             PostgresStore(runtime).check_ready()
         db.execute("REVOKE UPDATE (note) ON jt_workbench.picks_audit FROM jt_workbench_runtime")
 
-    # Empty v7 rollback and idempotent reapply.
-    migrate(owner, down=True, steps=1)
+    # Empty v8 + v7 rollback and idempotent reapply.
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -701,4 +701,233 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
 
     # Rollback refuses while OW1 roles and Picks rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW1 role"):
+        migrate(owner, down=True, steps=2)
+
+
+def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
+    from jt.workbench import early_access
+
+    store, runtime = prepare(database)
+    owner, _ = database
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.workbench_v2_ow2_version").fetchall() == [(8,)]
+        # Closed picks_audit.action CHECK rejects unknown actions.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.picks_audit (timestamp, actor, action, city) "
+                "VALUES (0, %s, 'bogus_action', 'beijing')",
+                (ADMIN,),
+            )
+        # Runtime cannot update immutable columns on Picks workflow tables.
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("UPDATE jt_workbench.picks_change_requests SET author = 'evil'")
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("UPDATE jt_workbench.picks_correction_tickets SET summary = 'tampered'")
+        # Early Access audit is strictly append-only.
+        for stmt in (
+            "UPDATE jt_workbench.early_access_audit SET outcome = 'denied'",
+            "DELETE FROM jt_workbench.early_access_audit",
+            "TRUNCATE jt_workbench.early_access_audit",
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(stmt)
+        # Early Access requests disallow updating immutable PII-adjacent columns.
+        for col in ("email_mask", "email_hmac", "applicant_name", "consent_abroad"):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"UPDATE jt_workbench.early_access_requests SET {col} = {col}")
+        # Check constraints reject plaintext email mask, consent=false, bad ref_channel, fake approval.
+        base = (
+            "INSERT INTO jt_workbench.early_access_requests "
+            "(request_id, email_mask, email_hmac, applicant_name, source_label, ref_channel, "
+            "consent_abroad, status, created_at, reviewed_by, reviewed_at, allowlist_ref, invite_status) "
+            "VALUES (%s, %s, %s, 'A', 'Search', %s, %s, %s, 1, %s, %s, %s, %s)"
+        )
+        for vals in (
+            ("1" * 32, "alice@example.com", "a" * 64, "google", True, "pending", None, None, None, "not_sent"),
+            ("2" * 32, "a***@example.com", "b" * 64, "google", False, "pending", None, None, None, "not_sent"),
+            ("3" * 32, "a***@example.com", "c" * 64, "tiktok", True, "pending", None, None, None, "not_sent"),
+            ("4" * 32, "a***@example.com", "d" * 64, "google", True, "approved", ADMIN, 2, None, "sent"),
+        ):
+            with pytest.raises(psycopg.errors.CheckViolation):
+                db.execute(base, vals)
+        # Global audit rejects '@' in early_access_ref and reasonless reject.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.audit (timestamp, action, result, early_access_ref) "
+                "VALUES (0, 'early_access_enqueue', 'success', 'alice@example.com')"
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.audit (timestamp, action, result, early_access_ref, early_access_reason) "
+                "VALUES (0, 'early_access_reject', 'success', %s, NULL)",
+                ("5" * 32,),
+            )
+
+    # check_ready catches unsafe grants on early_access_audit or picks_change_requests.
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("GRANT UPDATE (note) ON jt_workbench.early_access_audit TO jt_workbench_runtime")
+        with pytest.raises(RuntimeError, match="append-only grants"):
+            PostgresStore(runtime).check_ready()
+        db.execute("REVOKE UPDATE (note) ON jt_workbench.early_access_audit FROM jt_workbench_runtime")
+        db.execute("GRANT UPDATE (author) ON jt_workbench.picks_change_requests TO jt_workbench_runtime")
+        with pytest.raises(RuntimeError, match="workflow column grants"):
+            PostgresStore(runtime).check_ready()
+        db.execute("REVOKE UPDATE (author) ON jt_workbench.picks_change_requests FROM jt_workbench_runtime")
+
+    # Empty v8 rollback to v7 and idempotent reapply.
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+
+    # Full PG Early Access lifecycle persists across reopen with zero plaintext email.
+    auth = account_auth(store, 1_798_000_000)
+    ea_store = early_access.EarlyAccessStore(pg=store)
+    key = b"k" * 32
+    lead = early_access.validate_lead({
+        "name": "Carol",
+        "email": "Carol@Example.Net",
+        "source": "Reddit",
+        "refChannel": "chatgpt",
+        "country": "Canada",
+        "when": "3–6 months",
+        "dest": ["Beijing"],
+        "needs": ["Payments"],
+        "consentAbroad": True,
+    }, key)
+    rec, created = ea_store.enqueue(auth, lead, actor=None)
+    assert created is True
+    rec_dup, created_dup = ea_store.enqueue(auth, lead, actor=None)
+    assert created_dup is False and rec_dup.request_id == rec.request_id
+
+    ea_store.reject(auth, ADMIN, rec.request_id, "duplicate of dave@example.net")
+    reopened = early_access.EarlyAccessStore(pg=PostgresStore(runtime))
+    with store.locked():
+        pass
+    reopened_store = PostgresStore(runtime)
+    reopened_ea = early_access.EarlyAccessStore(pg=reopened_store)
+    with reopened_store.locked():
+        fetched = reopened_ea.get(rec.request_id)
+        events = reopened_store.audit_events()
+    assert fetched is not None and fetched.status == "rejected"
+    assert fetched.email_mask == "c***@example.net"
+    assert "carol@example.net" not in repr(fetched).lower()
+    assert "dave@example.net" not in repr(fetched).lower()
+    assert "dave@example.net" not in repr(events).lower()
+    assert any(ev.action is AuditAction.EARLY_ACCESS_REJECT for ev in events)
+    del reopened
+
+    # Rollback refuses while Early Access rows exist.
+    with pytest.raises(psycopg.errors.RaiseException, match="Early Access"):
         migrate(owner, down=True, steps=1)
+
+
+def test_ow2_early_access_denial_audits_persist_in_postgres(database):
+    from jt.workbench import early_access
+
+    store, runtime = prepare(database)
+    auth = account_auth(store, 1_798_000_000)
+    ea_store = early_access.EarlyAccessStore(pg=store)
+    key = b"r" * 32
+
+    lead1 = early_access.validate_lead({
+        "name": "Dana",
+        "email": "dana@example.org",
+        "source": "Search",
+        "refChannel": "google",
+        "consentAbroad": True,
+    }, key)
+    rec1, created1 = ea_store.enqueue(auth, lead1, actor=None)
+    assert created1 is True
+
+    # 1. dispatcher=None approve raises and commits DENIED + dispatch_failed audits.
+    with pytest.raises(early_access.EarlyAccessUnavailable, match="dispatch_channel_not_configured"):
+        ea_store.approve(auth, ADMIN, rec1.request_id, "no socket", dispatcher=None)
+
+    reopened = PostgresStore(runtime)
+    reopened_ea = early_access.EarlyAccessStore(pg=reopened)
+    with reopened.locked():
+        assert reopened_ea.get(rec1.request_id).status == "pending"
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "dispatch_channel_not_configured"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "dispatch_failed" and ev.outcome == "unavailable" and ev.request_id == rec1.request_id
+        for ev in ea_audits
+    )
+
+    # 2. First reject succeeds; duplicate reject and approve-after-reject raise AND commit denial audits.
+    ea_store.reject(auth, ADMIN, rec1.request_id, "not eligible")
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.reject(auth, ADMIN, rec1.request_id, "duplicate reject")
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.approve(auth, ADMIN, rec1.request_id, "approve after reject", dispatcher=None)
+
+    with reopened.locked():
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_REJECT and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "reject" and ev.outcome == "denied"
+        and ev.request_id == rec1.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec1.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "approve" and ev.outcome == "denied"
+        and ev.request_id == rec1.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )
+
+    # 3. Phase-3 conflict during approve persists DENIED audit in both tables without overwriting decision.
+    lead2 = early_access.validate_lead({
+        "name": "Eli",
+        "email": "eli@example.org",
+        "source": "Reddit",
+        "refChannel": "reddit",
+        "consentAbroad": True,
+    }, key)
+    rec2, created2 = ea_store.enqueue(auth, lead2, actor=None)
+    assert created2 is True
+
+    class _RacingDispatcher:
+        def approve(self, record, _staff):
+            ea_store.reject(auth, ADMIN, record.request_id, "decided concurrently")
+            return early_access.DispatchResult(allowlist_ref="wl-race-001", invite_status="sent")
+
+    with pytest.raises(early_access.EarlyAccessConflict, match="already_reviewed"):
+        ea_store.approve(auth, ADMIN, rec2.request_id, "race", dispatcher=_RacingDispatcher())
+
+    with reopened.locked():
+        fetched2 = reopened_ea.get(rec2.request_id)
+        wb_audits = reopened.audit_events()
+        ea_audits = reopened_ea.recent_audit(limit=50)
+    assert fetched2 is not None and fetched2.status == "rejected"
+    assert any(
+        ev.action is AuditAction.EARLY_ACCESS_APPROVE and ev.result is AuditResult.DENIED
+        and ev.early_access_ref == rec2.request_id
+        and ev.early_access_reason == "already_decided"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "approve" and ev.outcome == "denied"
+        and ev.request_id == rec2.request_id and ev.note == "already_decided"
+        for ev in ea_audits
+    )

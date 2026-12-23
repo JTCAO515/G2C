@@ -16,6 +16,7 @@ from .rbac import (
     ADMIN_ONLY,
     AUDIT_READ_ROLES,
     BETA_READ_ROLES,
+    EARLY_ACCESS_READ_ROLES,
     FACTS_READ_ROLES,
     OPS_DEMO_ROLES,
     PICKS_READ_ROLES,
@@ -68,6 +69,11 @@ ACTION_LABELS = {
     AuditAction.PICKS_TICKET_CREATE: "门店核实 · 新建纠错工单",
     AuditAction.PICKS_TICKET_DISMISS: "门店核实 · 驳回纠错工单",
     AuditAction.PICKS_EXPORT: "门店核实 · 导出未签名载荷",
+    AuditAction.EARLY_ACCESS_ENQUEUE: "Early Access · 线索入队",
+    AuditAction.EARLY_ACCESS_IMPORT: "Early Access · 批量导入",
+    AuditAction.EARLY_ACCESS_APPROVE: "Early Access · 批准入池",
+    AuditAction.EARLY_ACCESS_REJECT: "Early Access · 驳回申请",
+    AuditAction.EARLY_ACCESS_LOOKUP: "Early Access · HMAC 反查",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -87,6 +93,7 @@ class NavContext:
     demo_routes: bool = True
     picks_desk: bool = False
     facts_desk: bool = True
+    early_access_desk: bool = False
     hk_release: bool = False
     content_actors: tuple[str, str] | None = None
     review_visible: Callable[[Session], bool] | None = None
@@ -122,7 +129,9 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
     ]
     user_items: list[tuple[str, str, str]] = []
     if role in BETA_READ_ROLES:
-        user_items.append(("/admin/beta-users", "外测与账号池", "查看账号池状态；授权角色可查 ID、录入名单与管理账号"))
+        user_items.append(("/admin/beta-users", "外测与账号池", "查看账号池与用户 360° 脱敏视图；授权角色可查 ID 与管理账号"))
+    if ctx.early_access_desk and role in EARLY_ACCESS_READ_ROLES:
+        user_items.append(("/admin/early-access", "Early Access 审批", "官网 2.0 线索队列、脱敏审核与受控入池邀请"))
     if user_items:
         groups.append(("用户与准入", user_items))
 
@@ -179,6 +188,7 @@ def page(
             demo_routes=base_ctx.demo_routes,
             picks_desk=base_ctx.picks_desk or picks_desk,
             facts_desk=base_ctx.facts_desk,
+            early_access_desk=base_ctx.early_access_desk,
             hk_release=base_ctx.hk_release,
             content_actors=base_ctx.content_actors,
             review_visible=base_ctx.review_visible,
@@ -416,6 +426,10 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
             target = f'门店核实 <code>{escape(event.picks_ref)}</code>'
         if event.picks_reason is not None:
             action = f'{action}<br>原因：{escape(event.picks_reason)}'
+        if event.early_access_ref is not None:
+            target = f'Early Access <code>{escape(event.early_access_ref)}</code>'
+        if event.early_access_reason is not None:
+            action = f'{action}<br>原因：{escape(event.early_access_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''

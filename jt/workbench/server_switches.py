@@ -197,7 +197,7 @@ def detail_url(key: str) -> str:
 def _review_controls(session: Session, inbox: ReviewInbox | None, receipt: Receipt | None,
                      latest: Application | None, state: State) -> str:
     if inbox is None or receipt is None or not inbox.allowed(session.username, receipt.key):
-        return '<p class="muted">管理员只读 · 变更须经原审批流程</p>'
+        return '<p class="muted">当前角色只读 · 变更须经原审批流程</p>'
     progress = '<h3>本地申请演练</h3>'
     if latest:
         progress += f"""

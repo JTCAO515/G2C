@@ -23,7 +23,7 @@ from .store import Account, AuditAction, AuditEvent, AuditResult, CaseAuditDetai
 DATABASE_VARIABLE = "JT_WORKBENCH_DATABASE_URL"
 MIGRATION_ROLE = "jt_workbench_owner"
 RUNTIME_ROLE = "jt_workbench_runtime"
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 LOCK_ID = 0x4A54574F524B
 ACCOUNT_COLUMNS = "username, role, password_salt, password_digest, enabled"
 
@@ -48,7 +48,7 @@ def _installed_versions(db: Connection) -> list[int]:
     versions = [version for version, in db.execute("SELECT version FROM jt_workbench.schema_version ORDER BY version")]
     for table, number in (("case_audit_version", 2), ("operations_audit_version", 3), ("password_auth_version", 4),
                           ("beta_roster_audit_version", 5), ("signin_admin_audit_version", 6),
-                          ("workbench_v2_ow1_version", 7)):
+                          ("workbench_v2_ow1_version", 7), ("workbench_v2_ow2_version", 8)):
         qualified = f"jt_workbench.{table}"
         has_extension, = db.execute("SELECT to_regclass(%s) IS NOT NULL", (qualified,)).fetchone()
         if has_extension:
@@ -121,6 +121,10 @@ class PostgresStore:
         """Return the active transaction connection for repository collaborators (caller holds `locked()`)."""
         return self._transaction.get()
 
+    def early_access_connection(self) -> Connection:
+        """Return the active transaction connection for Early Access storage (caller holds `locked()`)."""
+        return self._transaction.get()
+
     def check_ready(self) -> None:
         with self.locked():
             db = self._db()
@@ -136,15 +140,29 @@ class PostgresStore:
             if not allowed or can_modify or is_owner_member:
                 raise RuntimeError("workbench audit grants are not safe")
             _check_version(db)
-            for table in ("jt_workbench.picks_snapshots", "jt_workbench.picks_audit"):
-                picks_ok, picks_unsafe = db.execute("""
+            for table in ("jt_workbench.picks_snapshots", "jt_workbench.picks_audit",
+                          "jt_workbench.early_access_audit"):
+                append_ok, append_unsafe = db.execute("""
                     SELECT has_table_privilege(%s, 'SELECT')
                            AND has_table_privilege(%s, 'INSERT'),
                            has_any_column_privilege(%s, 'UPDATE')
                            OR has_table_privilege(%s, 'DELETE, TRUNCATE')
                 """, (table, table, table, table)).fetchone()
-                if not picks_ok or picks_unsafe:
+                if not append_ok or append_unsafe:
                     raise RuntimeError("workbench picks append-only grants are not safe")
+            for table, forbidden_cols in (
+                ("jt_workbench.picks_change_requests", ("request_id", "city", "place_id", "kind", "author", "digest", "data")),
+                ("jt_workbench.picks_correction_tickets", ("ticket_id", "city", "place_id", "fact_key", "author", "summary")),
+                ("jt_workbench.early_access_requests", ("request_id", "email_mask", "email_hmac", "applicant_name", "consent_abroad")),
+            ):
+                bad_grant, = db.execute("""
+                    SELECT EXISTS (
+                        SELECT 1 FROM unnest(%s::text[]) AS col
+                        WHERE has_column_privilege(current_user, %s, col, 'UPDATE')
+                    ) OR has_table_privilege(%s, 'DELETE, TRUNCATE')
+                """, (list(forbidden_cols), table, table)).fetchone()
+                if bad_grant:
+                    raise RuntimeError("workbench workflow column grants are not safe")
 
     def clock(self) -> float:
         value, = self._db().execute("SELECT extract(epoch FROM clock_timestamp())::double precision").fetchone()
@@ -223,20 +241,23 @@ class PostgresStore:
             INSERT INTO jt_workbench.audit (
                 timestamp, action, actor, case_id, result, staff_target, signal_reference,
                 case_action, case_step, case_revision, case_reason, operations_action, operations_reference,
-                signin_account, signin_reason, picks_ref, picks_reason
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                signin_account, signin_reason, picks_ref, picks_reason,
+                early_access_ref, early_access_reason
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """, (event.timestamp, event.action, event.actor, event.case_id, event.result, event.staff_target,
               event.signal_reference, detail.action if detail else None, detail.step_id if detail else None,
               detail.revision if detail else None, detail.reason if detail else None,
               operations.action if operations else None, operations.reference if operations else None,
-              event.signin_account, event.signin_reason, event.picks_ref, event.picks_reason))
+              event.signin_account, event.signin_reason, event.picks_ref, event.picks_reason,
+              event.early_access_ref, event.early_access_reason))
 
     def audit_events(self) -> tuple[AuditEvent, ...]:
         events = []
         for row in self._db().execute("""
             SELECT timestamp, action, actor, case_id, result, staff_target, signal_reference,
                    case_action, case_step, case_revision, case_reason, operations_action, operations_reference,
-                   signin_account, signin_reason, picks_ref, picks_reason
+                   signin_account, signin_reason, picks_ref, picks_reason,
+                   early_access_ref, early_access_reason
             FROM jt_workbench.audit ORDER BY id
         """):
             timestamp, action, actor, case_id, result, staff_target, reference, *fields = row
@@ -244,7 +265,7 @@ class PostgresStore:
             operations = OperationsAuditDetail(*fields[4:6]) if fields[4] else None
             events.append(AuditEvent(timestamp, AuditAction(action), actor, str(case_id) if case_id else None,
                                      AuditResult(result), staff_target, reference, detail, operations,
-                                     fields[6], fields[7], fields[8], fields[9]))
+                                     fields[6], fields[7], fields[8], fields[9], fields[10], fields[11]))
         return tuple(events)
 
     def seed(self, signals: tuple[Signal, ...]) -> None:
