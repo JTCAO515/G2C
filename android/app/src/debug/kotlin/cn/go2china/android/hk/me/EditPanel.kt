@@ -93,7 +93,8 @@ internal fun StoryText(profile: Profile?,error: Issue?,story: Story?,language: S
 }
 
 @Composable
-internal fun ProfilePanel(api: MeApi,language: String,profile: Profile,update: (Profile) -> Unit) {
+internal fun ProfilePanel(api: MeApi,language: String,profile: Profile,
+                          invitationSource: (Profile?) -> Unit,update: (Profile) -> Unit) {
     val zh = language == "zh"
     fun t(en: String,ch: String) = if (zh) ch else en
     val work = rememberCoroutineScope()
@@ -106,11 +107,14 @@ internal fun ProfilePanel(api: MeApi,language: String,profile: Profile,update: (
         if (busy) return
         busy = true
         val compare = pending
+        // Withhold the old public signature even if this write loses its ACK or the editor closes.
+        invitationSource(null)
         work.launch {
             try {
                 val p = withContext(Dispatchers.IO) { api.profile(edit) }
                 if (api.current()) {
                     update(p)
+                    if (edit == null) invitationSource(p)
                     pending = edit
                     val matches = when (compare) {
                         is ProfileEdit.Name -> p.name == compare.value

@@ -83,6 +83,11 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
     var page by remember { mutableStateOf(Page.HOME) }
     var cardCount by remember { mutableStateOf<Int?>(null) }
     var profile by remember { mutableStateOf<Profile?>(null) }
+    var nickname by remember(api) { mutableStateOf<InvitationNickname?>(null) }
+    fun invitationSource(verified: Profile?) {
+        nickname?.revoke()
+        nickname = verified?.let { InvitationNickname.fromRequestedProfile(api,it) }
+    }
     var avatar by remember { mutableStateOf<String?>(null) }
     var mid by remember { mutableStateOf<String?>(null) }
     var fromStory by remember { mutableStateOf(false) }
@@ -123,8 +128,18 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
         try {
             if (probe || page == Page.PROFILE || page == Page.UNDERSTANDING) {
                 profileError = null
-                try { profile = withContext(Dispatchers.IO) { api.profile() } }
-                catch (e: MeFailure) { profile = null; profileError = e.issue }
+                if (!probe) invitationSource(null)
+                try {
+                    val read = withContext(Dispatchers.IO) { api.profile() }
+                    profile = read
+                    // Probe preloading may invalidate an earlier choice, never create one.
+                    if (!probe) invitationSource(read)
+                    else if (nickname?.matches(read,api) == false) invitationSource(null)
+                } catch (e: MeFailure) {
+                    invitationSource(null)
+                    profile = null
+                    profileError = e.issue
+                }
             }
             if (probe || page == Page.AVATAR) {
                 avatarError = null
@@ -196,7 +211,7 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                 TextButton(onClick = onSignedOut) { Text(t("Sign out on this device","退出本机登录")) }
             }
             Page.CARDS -> WalletPage(api,language,store,{ cardCount = it },::back)
-            Page.INVITE -> MeDetail(t("Invitation","邀请"),language,::back) { InvitationPage(api,language,picker) }
+            Page.INVITE -> MeDetail(t("Invitation","邀请"),language,::back) { key(nickname) { InvitationPage(api,language,nickname,picker) } }
             Page.UNDERSTANDING -> MeDetail(t("Me","我的"),language,::back) {
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 MeSurface { StoryText(profile,profileError,story,language,false) }
@@ -215,7 +230,7 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                             OutlinedButton(onClick = { refresh++ }) { Text(t("Reload","重新读取")) }
                         }
                         picture -> AvatarPanel(api,language,avatar) { avatar = it }
-                        else -> profile?.let { current -> ProfilePanel(api,language,current) { profile = it } }
+                        else -> profile?.let { current -> ProfilePanel(api,language,current,::invitationSource) { profile = it } }
                     }
                 }
             }
