@@ -344,11 +344,28 @@ code, time { font-family: ui-monospace, monospace; }
 /* OW3 Feedback & Bad-Case Export + Live Hot-Switch / Kill-Switch Console */
 .fb-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 14px 18px; margin-bottom: 16px; }
 .fb-filters label { margin: 0; min-width: 190px; }
+.fb-count-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.fb-cleanup-form { margin: 0; }
+.fb-cleanup-form button { min-height: 34px; padding: 5px 12px; font-size: 13px; }
 .fb-summary { max-width: 420px; overflow-wrap: anywhere; }
 .fb-quote { margin: 6px 0 12px; padding: 10px 12px; background: #f3f6f8; border-left: 3px solid var(--accent); white-space: pre-wrap; overflow-wrap: anywhere; }
 .fb-trace, .fb-export, .fb-audit { margin-top: 16px; }
+.fb-export-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .fb-confirm { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .fb-confirm input[type="checkbox"] { width: auto; min-height: auto; margin: 0; }
+.dq-section { margin: 16px 0 18px; }
+.dq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+.dq-card { padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.dq-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.dq-card-head h3 { margin: 0; font-size: 16px; color: var(--ink); }
+.dq-nia { padding: 10px 12px; background: #f5f8f9; border-radius: 6px; font-size: 13px; }
+.dq-nia-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.sw-lifecycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.sw-lifecycle-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 6px 0 0; }
+.sw-stage { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #f8fafb; display: grid; gap: 4px; justify-items: start; }
+.sw-lifecycle-compact .sw-stage { padding: 4px 6px; gap: 2px; }
+.sw-stage-title { font-size: 12px; font-weight: 650; color: var(--ink); }
+.sw-lifecycle-compact .sw-stage-title { font-size: 11px; }
 .sw-live-banner { margin-bottom: 16px; }
 .sw-live-banner p { margin: 6px 0 0; }
 .sw-live-form, .sw-kill-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }

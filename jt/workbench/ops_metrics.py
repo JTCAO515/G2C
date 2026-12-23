@@ -73,6 +73,7 @@ class OverviewSnapshot:
     backup_last_day: str | None
     backup_last_updated_at: datetime | None
     backup_state: str | None
+    daily_questions: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -146,7 +147,8 @@ def _opt_day(val: object) -> str | None:
 
 def _parse_overview(doc: object) -> OverviewSnapshot:
     expected = {"generated_at", "active_users", "funnel", "dialogues", "llm_usage", "api_health", "backup_health"}
-    if type(doc) is not dict or set(doc) != expected:
+    optional = {"daily_questions"}
+    if type(doc) is not dict or not (expected <= set(doc) <= expected | optional):
         raise OpsMetricsUnavailable("bad snapshot shape")
     gen = _opt_instant(doc["generated_at"])
     if gen is None:
@@ -228,6 +230,9 @@ def _parse_overview(doc: object) -> OverviewSnapshot:
     if bkp_state is not None and (type(bkp_state) is not str or not re.fullmatch(r"[A-Z_]{1,32}", bkp_state)):
         raise OpsMetricsUnavailable("bad backup state")
 
+    daily_q = doc.get("daily_questions")
+    if daily_q is not None and type(daily_q) is not dict:
+        raise OpsMetricsUnavailable("bad daily_questions")
     return OverviewSnapshot(
         generated_at=gen,
         dau_24h=_opt_int(active["dau_24h"]),
@@ -255,6 +260,7 @@ def _parse_overview(doc: object) -> OverviewSnapshot:
         backup_last_day=_opt_day(bkp["last_day"]),
         backup_last_updated_at=_opt_instant(bkp["last_updated_at"]),
         backup_state=bkp_state,
+        daily_questions=daily_q,
     )
 
 
