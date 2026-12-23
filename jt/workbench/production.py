@@ -16,10 +16,12 @@ import uvicorn
 
 from .__main__ import bootstrap_admin
 from .early_access import EarlyAccessStore, load_env_config as load_early_access_env
+from .feedback_client import SOCKET_VARIABLE as FEEDBACK_SOCKET, FeedbackAuditStore, FeedbackClient
 from .hk_desk import STATUS
 from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
 from .beta_users import FRONTEND_ORIGIN, SNAPSHOT_FILE
+from .hot_switch_client import SOCKET_VARIABLE as HOT_SWITCH_SOCKET, HotSwitchClient, HotSwitchStore
 from .ops_metrics import SOCKET_VARIABLE as OPS_METRICS_SOCKET, OpsMetricsClient
 from .picks_store import PicksStore
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
@@ -91,6 +93,13 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     ops_metrics = OpsMetricsClient(Path(metrics_socket)) if metrics_socket else None
     ea_hmac_key, ea_webhook_secret, ea_dispatcher = load_early_access_env()
     early_access_store = EarlyAccessStore(pg=store)
+    # OW3 (#3567): optional read-only feedback socket & controlled hot-switch agent (both default off).
+    fb_socket = os.environ.get(FEEDBACK_SOCKET)
+    feedback_client = FeedbackClient(Path(fb_socket)) if fb_socket else None
+    feedback_audit_store = FeedbackAuditStore(pg=store)
+    sw_socket = os.environ.get(HOT_SWITCH_SOCKET)
+    hot_switch_client = HotSwitchClient(Path(sw_socket)) if sw_socket else None
+    hot_switch_store = HotSwitchStore(pg=store)
     # OW1 (#3565): production hides synthetic demo routes (/queue, /cases, /operations),
     # mounts PostgreSQL-persisted Lio's Picks CMS (/admin/picks) and read-only /admin/facts.
     picks = PicksStore(pg=store)
@@ -109,6 +118,10 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
         early_access_hmac_key=ea_hmac_key,
         early_access_webhook_secret=ea_webhook_secret,
         early_access_dispatcher=ea_dispatcher,
+        feedback_client=feedback_client,
+        feedback_audit_store=feedback_audit_store,
+        hot_switch_client=hot_switch_client,
+        hot_switch_store=hot_switch_store,
     )
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:

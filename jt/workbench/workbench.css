@@ -340,3 +340,21 @@ code, time { font-family: ui-monospace, monospace; }
   .u360-dl { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
   .u360-dl dd { margin-bottom: 8px; }
 }
+
+/* OW3 Feedback & Bad-Case Export + Live Hot-Switch / Kill-Switch Console */
+.fb-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 14px 18px; margin-bottom: 16px; }
+.fb-filters label { margin: 0; min-width: 190px; }
+.fb-summary { max-width: 420px; overflow-wrap: anywhere; }
+.fb-quote { margin: 6px 0 12px; padding: 10px 12px; background: #f3f6f8; border-left: 3px solid var(--accent); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-trace, .fb-export, .fb-audit { margin-top: 16px; }
+.fb-confirm { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.fb-confirm input[type="checkbox"] { width: auto; min-height: auto; margin: 0; }
+.sw-live-banner { margin-bottom: 16px; }
+.sw-live-banner p { margin: 6px 0 0; }
+.sw-live-form, .sw-kill-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sw-kill-form { background: #fff8f6; border: 1px solid #ebc2b8; border-radius: 6px; padding: 14px; }
+.sw-kill-form h3 { color: #8d251d; margin-top: 0; }
+.sw-live-panel { margin-top: 18px; }
+.sw-inline-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sw-inline-form input { width: auto; min-width: 140px; min-height: 34px; margin: 0; padding: 4px 8px; font-size: 13px; }
+.sw-inline-form button { min-height: 34px; padding: 5px 10px; font-size: 13px; }

@@ -18,6 +18,7 @@ from .rbac import (
     BETA_READ_ROLES,
     EARLY_ACCESS_READ_ROLES,
     FACTS_READ_ROLES,
+    FEEDBACK_READ_ROLES,
     OPS_DEMO_ROLES,
     PICKS_READ_ROLES,
     QUEUE_READ_ROLES,
@@ -74,6 +75,14 @@ ACTION_LABELS = {
     AuditAction.EARLY_ACCESS_APPROVE: "Early Access · 批准入池",
     AuditAction.EARLY_ACCESS_REJECT: "Early Access · 驳回申请",
     AuditAction.EARLY_ACCESS_LOOKUP: "Early Access · HMAC 反查",
+    AuditAction.FEEDBACK_VIEW: "用户反馈 · 查看",
+    AuditAction.FEEDBACK_EXPORT: "用户反馈 · 导出坏案例至 Lio Lab",
+    AuditAction.SWITCH_REQUEST_CREATE: "热开关 · 提交变更申请",
+    AuditAction.SWITCH_REQUEST_APPROVE: "热开关 · 双人复核批准",
+    AuditAction.SWITCH_REQUEST_REJECT: "热开关 · 双人复核驳回",
+    AuditAction.SWITCH_REQUEST_CANCEL: "热开关 · 撤销变更申请",
+    AuditAction.SWITCH_APPLY: "热开关 · 原子写入与读回校验",
+    AuditAction.SWITCH_KILL: "热开关 · 紧急熔断（Kill Switch）",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -94,6 +103,7 @@ class NavContext:
     picks_desk: bool = False
     facts_desk: bool = True
     early_access_desk: bool = False
+    feedback_desk: bool = False
     hk_release: bool = False
     content_actors: tuple[str, str] | None = None
     review_visible: Callable[[Session], bool] | None = None
@@ -143,6 +153,11 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
     if cms_items:
         groups.append(("内容与事实", cms_items))
 
+    if ctx.feedback_desk and role in FEEDBACK_READ_ROLES:
+        groups.append(("反馈与排障", [
+            ("/admin/feedback", "用户反馈与 bad-case", "严格校验 0070 授权脱敏边界，单向导出评测病例至 Lio Lab 2.0"),
+        ]))
+
     release_items: list[tuple[str, str, str]] = []
     if role in SWITCH_CATALOGUE_ROLES:
         release_items.append(("/admin/server-switches", "服务器功能开关", "查找配置目录、依赖关系与回退方式"))
@@ -189,6 +204,7 @@ def page(
             picks_desk=base_ctx.picks_desk or picks_desk,
             facts_desk=base_ctx.facts_desk,
             early_access_desk=base_ctx.early_access_desk,
+            feedback_desk=base_ctx.feedback_desk,
             hk_release=base_ctx.hk_release,
             content_actors=base_ctx.content_actors,
             review_visible=base_ctx.review_visible,
@@ -430,6 +446,14 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
             target = f'Early Access <code>{escape(event.early_access_ref)}</code>'
         if event.early_access_reason is not None:
             action = f'{action}<br>原因：{escape(event.early_access_reason)}'
+        if event.feedback_ref is not None:
+            target = f'反馈 <code>{escape(event.feedback_ref)}</code>'
+        if event.feedback_reason is not None:
+            action = f'{action}<br>原因：{escape(event.feedback_reason)}'
+        if event.switch_key is not None:
+            target = f'热开关 <code>{escape(event.switch_key)}</code>'
+        if event.switch_reason is not None:
+            action = f'{action}<br>原因：{escape(event.switch_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''

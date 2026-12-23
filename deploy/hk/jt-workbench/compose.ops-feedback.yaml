@@ -1,0 +1,14 @@
+# Optional OW3 read-only feedback & 0070-gated trace socket overlay (default off).
+# Mount only after the host prepares /srv/g2c-beta/ops-feedback-socket (mode 2750, group 10031)
+# and runs deploy/hk/ops_feedback_socket.py with CJ_OPS_FEEDBACK_ENABLED=1.
+services:
+  app:
+    environment:
+      JT_WORKBENCH_FEEDBACK_SOCKET: /run/g2c-ops-feedback/feedback.sock
+    volumes:
+      - type: bind
+        source: /srv/g2c-beta/ops-feedback-socket
+        target: /run/g2c-ops-feedback
+        read_only: true
+        bind:
+          create_host_path: false

@@ -51,6 +51,12 @@ EARLY_ACCESS_LOOKUP_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT})
 EARLY_ACCESS_MANAGE_ROLES = frozenset({Role.ADMIN, Role.OPS})
 EARLY_ACCESS_IMPORT_ROLES = frozenset({Role.ADMIN, Role.OPS})
 
+FEEDBACK_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT, Role.AUDITOR})
+FEEDBACK_EXPORT_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
+SWITCH_REQUEST_ROLES = frozenset({Role.ADMIN})
+SWITCH_KILL_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
 # Local synthetic rehearsal routes only (hidden in production mode).
 QUEUE_READ_ROLES = frozenset({Role.OPERATOR, Role.REVIEWER, Role.OPS, Role.SUPPORT})
 QUEUE_REVIEW_ROLES = frozenset({Role.REVIEWER})
