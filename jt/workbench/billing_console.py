@@ -903,10 +903,10 @@ def _render_billing_page(
         audit_html = f'''
           <section class="panel table-panel bl-audit">
             <div class="fc-count"><strong>商业化与售后审计日志</strong>（只追加不可篡改，零明文兑换码与邮箱）</div>
-            <table><thead><tr>
+            <div class="wb-table-scroll"><table><thead><tr>
               <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
               <th scope="col">目标引用</th><th scope="col">结果</th><th scope="col">理由 / 备注</th>
-            </tr></thead><tbody>{a_rows}</tbody></table>
+            </tr></thead><tbody>{a_rows}</tbody></table></div>
           </section>'''
 
     return pages.page(
@@ -929,18 +929,18 @@ def _render_billing_page(
             <label>退款工单状态<select name="ticket_state">{pages.select_options({"all": "全部状态", **REFUND_STATE_LABELS}, ticket_filter)}</select></label>
             <button type="submit">筛选</button>
           </form>
-          <table><thead><tr>
+          <div class="wb-table-scroll"><table><thead><tr>
             <th scope="col">掩码 / 哈希摘要</th><th scope="col">活动</th><th scope="col">档位</th>
             <th scope="col">核销进度</th><th scope="col">状态</th><th scope="col">创建人</th><th scope="col">操作</th>
-          </tr></thead><tbody>{promo_tbody}</tbody></table>
+          </tr></thead><tbody>{promo_tbody}</tbody></table></div>
         </section>
         <section class="panel table-panel bl-section">
           <div class="fc-count"><strong>Apple IAP 客诉与退款核验工单</strong>（四眼原则）</div>
-          <table><thead><tr>
+          <div class="wb-table-scroll"><table><thead><tr>
             <th scope="col">工单 ID</th><th scope="col">账号 ID</th><th scope="col">订单参考</th>
             <th scope="col">档位</th><th scope="col">理由</th><th scope="col">创建人</th>
             <th scope="col">状态</th><th scope="col">复核操作 / 备注</th>
-          </tr></thead><tbody>{ticket_tbody}</tbody></table>
+          </tr></thead><tbody>{ticket_tbody}</tbody></table></div>
         </section>
         <div class="ea-tools-grid">{promo_create_html}{ticket_create_html}</div>
         {audit_html}

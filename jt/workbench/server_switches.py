@@ -341,18 +341,18 @@ def _live_requests_panel(
     return f'''
       <section class="panel table-panel sw-live-panel" aria-label="热开关双人复核变更单">
         <div class="fc-count"><strong>在线灰度双人复核队列</strong>（强制 <code>author != reviewer</code>，基线 SHA-256 锁定 + 原子写入 + 自动读回）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">单号</th><th scope="col">开关</th><th scope="col">变更</th>
           <th scope="col">申请人 / 复核人</th><th scope="col">状态</th><th scope="col">理由</th><th scope="col">操作</th>
-        </tr></thead><tbody>{"".join(req_rows) or '<tr><td colspan="7">暂无在线变更申请。</td></tr>'}</tbody></table>
+        </tr></thead><tbody>{"".join(req_rows) or '<tr><td colspan="7">暂无在线变更申请。</td></tr>'}</tbody></table></div>
       </section>
       <section class="panel table-panel sw-live-panel" aria-label="热开关执行与熔断审计">
         <div class="fc-count"><strong>热开关变更与紧急熔断审计</strong>（只追加不可篡改）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
           <th scope="col">开关</th><th scope="col">目标值</th><th scope="col">读回校验</th>
           <th scope="col">结果</th><th scope="col">理由</th>
-        </tr></thead><tbody>{audit_rows or '<tr><td colspan="8">暂无执行或熔断审计记录。</td></tr>'}</tbody></table>
+        </tr></thead><tbody>{audit_rows or '<tr><td colspan="8">暂无执行或熔断审计记录。</td></tr>'}</tbody></table></div>
       </section>'''
 
 

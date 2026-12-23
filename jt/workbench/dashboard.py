@@ -169,11 +169,11 @@ def render_dashboard_page(
                 llm_table = f'''
                   <div class="panel table-panel dash-model-table">
                     <div class="fc-count"><strong>各模型 Token 消耗与估算成本</strong>（仅聚合数值列，零聊天明文）</div>
-                    <table><thead><tr>
+                    <div class="wb-table-scroll"><table><thead><tr>
                       <th scope="col">模型</th><th scope="col">调用数（24h / 7d）</th>
                       <th scope="col">24h Token</th><th scope="col">7d Token</th>
                       <th scope="col">24h 估算成本</th><th scope="col">7d 估算成本</th>
-                    </tr></thead><tbody>{model_rows}</tbody></table>
+                    </tr></thead><tbody>{model_rows}</tbody></table></div>
                   </div>'''
             else:
                 llm_table = '<div class="panel"><p class="muted"><code>cj_lio_turn_trace</code> 暂不可用，未显示 Token 明细。</p></div>'

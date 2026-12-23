@@ -24,14 +24,17 @@
 .app-review .ar-item select { margin: 0; align-self: center; }
 .app-review .ar-item small { display: block; }
 .app-review .ar-doc p { white-space: pre-line; }
-.app-review .ar-table { overflow-x: auto; margin-bottom: 18px; }
-.app-review .ar-table td { min-width: 150px; vertical-align: top; }
+.app-review .ar-table { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin-bottom: 18px; }
+.app-review .ar-table td { min-width: 120px; vertical-align: top; }
 .app-review .ar-table th { white-space: normal; }
 .app-review .ar-history { list-style: none; margin: 0; padding: 0; }
 .app-review .ar-history li { padding: 14px 0; border-top: 1px solid var(--line); }
 .app-review .ar-history p { margin: 4px 0; }
-@media (max-width: 620px) {
-  .app-review .ar-item label { grid-template-columns: 1fr; }
+@media (max-width: 680px) {
+  .app-review nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .app-review summary { min-height: 44px; padding: 10px 0; }
+  .app-review .ar-item label { grid-template-columns: minmax(0, 1fr); }
   .app-review .ar-line > * { width: 100%; }
+  .app-review .ar-copy button { margin-left: 0; margin-top: 8px; width: 100%; min-height: 44px; font-size: 15px; }
   .app-review .ar-body { padding: 16px; }
 }

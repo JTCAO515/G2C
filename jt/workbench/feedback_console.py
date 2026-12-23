@@ -126,11 +126,11 @@ def _render_audit_table(entries: tuple[FeedbackAuditEntry, ...]) -> str:
     return f'''
       <section class="panel table-panel fb-audit">
         <div class="fc-count"><strong>最近反馈访问与 Bad-Case 导出审计</strong>（只追加不可篡改，零明文 PII）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
           <th scope="col">反馈引用</th><th scope="col">0070 授权</th>
           <th scope="col">标签</th><th scope="col">结果</th><th scope="col">备注</th>
-        </tr></thead><tbody>{rows}</tbody></table>
+        </tr></thead><tbody>{rows}</tbody></table></div>
       </section>'''
 
 
@@ -220,11 +220,11 @@ def _list_page(
               <span>共 <strong>{len(result.items)}</strong> 条记录（快照时间：{_fmt_dt(result.generated_at)}{expired_note}）</span>
               {cleanup_html}
             </div>
-            <table><thead><tr>
+            <div class="wb-table-scroll"><table><thead><tr>
               <th scope="col">提交时间（BJ）</th><th scope="col">过期时间（≤30d BJ）</th><th scope="col">账号摘要</th>
               <th scope="col">0070 授权 / 留存</th><th scope="col">类别</th>
               <th scope="col">运行状态</th><th scope="col">脱敏摘要</th><th scope="col">操作</th>
-            </tr></thead><tbody>{table_body}</tbody></table>
+            </tr></thead><tbody>{table_body}</tbody></table></div>
           </section>'''
 
     dq_html = (

@@ -465,11 +465,11 @@ def _render_growth_page(
         channel_section = f'''
           <section class="panel table-panel gr-panel">
             <div class="fc-count"><strong>真实入库转化漏斗：Early Access 9 渠道归因</strong>（实时聚合 <code>early_access_requests</code>，零 PII）</div>
-            <table><thead><tr>
+            <div class="wb-table-scroll"><table><thead><tr>
               <th scope="col">渠道（ref_channel）</th><th scope="col">申请</th><th scope="col">待审</th>
               <th scope="col">批准</th><th scope="col">已发邀请</th><th scope="col">驳回</th>
               <th scope="col">批准率</th><th scope="col">邀请率</th>
-            </tr></thead><tbody>{ch_rows}</tbody></table>
+            </tr></thead><tbody>{ch_rows}</tbody></table></div>
           </section>'''
 
     pc_rows = "".join(
@@ -513,11 +513,11 @@ def _render_growth_page(
         snap_body = f'''
           <section class="panel table-panel gr-panel">
             <div class="fc-count"><strong>已导入官网 2.0 粗粒度聚合快照</strong>（曝光 {total_imp:,} · 点击 {total_clk:,} · 转化 {total_cv:,} · CTR {_pct(total_clk, total_imp)} · CVR {_pct(total_cv, total_clk)}）</div>
-            <table><thead><tr>
+            <div class="wb-table-scroll"><table><thead><tr>
               <th scope="col">日期</th><th scope="col">渠道</th><th scope="col">页面组</th><th scope="col">Slug</th>
               <th scope="col">明信片码</th><th scope="col">曝光</th><th scope="col">点击</th><th scope="col">转化</th>
               <th scope="col">CTR</th><th scope="col">CVR</th><th scope="col">来源标记</th>
-            </tr></thead><tbody>{s_rows}</tbody></table>
+            </tr></thead><tbody>{s_rows}</tbody></table></div>
           </section>'''
 
     tools_chip = "".join(f'<span class="ea-channel-chip"><code>{escape(t)}</code></span>' for t in MICRO_TOOLS)
@@ -564,10 +564,10 @@ def _render_growth_page(
         {channel_section}
         <section class="panel table-panel gr-panel">
           <div class="fc-count"><strong>明信片二维码（<code>SRC-...</code>）真实转化漏斗</strong></div>
-          <table><thead><tr>
+          <div class="wb-table-scroll"><table><thead><tr>
             <th scope="col">明信片码</th><th scope="col">申请</th><th scope="col">待审</th>
             <th scope="col">批准</th><th scope="col">已发邀请</th><th scope="col">驳回</th><th scope="col">批准率</th>
-          </tr></thead><tbody>{pc_rows}</tbody></table>
+          </tr></thead><tbody>{pc_rows}</tbody></table></div>
         </section>
         <section class="panel ea-channels">
           <strong>4 个免费微工具：</strong>{tools_chip}
