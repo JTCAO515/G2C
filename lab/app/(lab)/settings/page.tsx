@@ -1,16 +1,18 @@
+import { SKIP_REASON_LABELS } from '@/lib/billing';
 import { getSettings, q, sourceCommit } from '@/lib/db';
 import { LIVE_ID, callLimit } from '@/lib/config';
 import { canAnswer, canJudge, REPORT_REVIEWERS } from '@/lib/model-policy';
 import { MODEL_CATALOG, catalogModelStatus } from '@/lib/model-catalog';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { splitModel, thinkingMode, type Depth } from '@/lib/providers';
-import { keyStatus } from '@/lib/models';
-import { updateSettings } from '../../actions';
+import { keyStatus, skippedProviders } from '@/lib/models';
+import { resetProviderCooldown, updateSettings } from '../../actions';
+import { SkippedProvidersBanner } from '../../skipped-providers-banner';
 import { when } from '../../ui';
 
 export default async function SettingsPage() {
   const keys = keyStatus();
-  const [settings, usage, health, active, contestants] = await Promise.all([
+  const [settings, usage, health, active, contestants, skipped] = await Promise.all([
     getSettings(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
     `select model, calls, failures, input_tokens, output_tokens from usage
@@ -20,7 +22,9 @@ export default async function SettingsPage() {
     runtimeStatus(),
     q<{ id: string; model: string; grp: string; thinking: boolean; depth: Depth | null }>(
       `select id, model, grp, thinking, depth from contestants where enabled and grp <> 'matrix'`),
+    skippedProviders(),
   ]);
+  const skippedByProvider = new Map(skipped.map((entry) => [entry.provider, entry]));
   const roles = [
     ['裁判', settings.judges], ['出题', settings.generators], ['提示词反思', settings.reflectors],
     ['Harness 分析', settings.analysts], ['报告汇总', settings.synthesizers],
@@ -33,28 +37,45 @@ export default async function SettingsPage() {
   return (
     <>
       <h1>设置</h1>
-      <h2>供应商连接</h2>
-      <p className="small muted">在 Vercel 项目 Settings → Environment Variables 里按下表的变量名填写（Production 和 Preview 都勾上），保存后重新部署才生效。没填密钥的供应商，它的选手和裁判自动跳过，不算失败。</p>
+      <SkippedProvidersBanner items={skipped} />
+      <h2>供应商连接（5 家白名单）</h2>
+      <p className="small muted">仅允许运行时调用 OpenAI、Google、DashScope、DeepSeek、腾讯混元 5 家供应商；Anthropic / 火山 / 智谱 / 月之暗面仅保留历史只读记录。任一 Key 余额不足、配额耗尽或无效时，仅自动跳过该供应商 6 小时（不暂停整个 Lab、不写入 0 分或残缺结果）。</p>
+      <div className="v2-table-scroll">
       <table>
         <thead><tr><th>供应商</th><th>密钥变量</th><th>状态</th><th>接口地址（可用对应的 _BASE_URL 变量改）</th></tr></thead>
         <tbody>
-          {keys.providers.map((p) => (
-            <tr key={p.id}>
-              <td>{p.name}<div className="small muted">模型写成 {p.id}/…</div></td>
-              <td className="small"><code>{p.keyEnv}</code></td>
-              <td>{p.ready ? <span className="tag good">已配置</span> : <span className="tag">未配置</span>}</td>
-              <td className="small muted">{p.base}<div><a href={p.console} target="_blank" rel="noreferrer">去控制台拿密钥</a></div></td>
-            </tr>
-          ))}
+          {keys.providers.map((p) => {
+            const skipInfo = skippedByProvider.get(p.id);
+            return (
+              <tr key={p.id}>
+                <td>{p.name}<div className="small muted">模型写成 {p.id}/…</div></td>
+                <td className="small"><code>{p.keyEnv}</code></td>
+                <td>
+                  {skipInfo ? (
+                    <div className="grid" style={{ gap: 6 }}>
+                      <span className="tag warn">{SKIP_REASON_LABELS[skipInfo.reason]} · 已自动跳过</span>
+                      <span className="small muted">冷却至 {when(skipInfo.disabled_until)}</span>
+                      <form action={resetProviderCooldown} className="inline">
+                        <input type="hidden" name="provider" value={p.id} />
+                        <button type="submit">已充值，重新启用</button>
+                      </form>
+                    </div>
+                  ) : p.ready ? <span className="tag good">已配置</span> : <span className="tag">未配置</span>}
+                </td>
+                <td className="small muted">{p.base}<div><a href={p.console} target="_blank" rel="noreferrer">去控制台拿密钥</a></div></td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
+      </div>
       <div className="small muted" style={{ marginTop: 8 }}>
         {keys.fake && <span className="tag warn" style={{ marginRight: 6 }}>假模型模式</span>}
         密钥只在环境变量里，页面上不显示也不能修改。现役提示词来自仓库提交 {sourceCommit.slice(0, 8)}。
       </div>
 
       <h2>模型目录与运行名单</h2>
-      <p className="small muted">只有三个模型会被调用：DeepSeek Flash 答题；Claude Opus 5.5 和 GPT-6.3 Astra 当评委；Claude Opus 5.5 出题、改提示词和写 Harness 报告。阿里云（千问）12-11 起不再调用（余额和现网共用）；其他厂商的历史数据保留，但不再调用。</p>
+      <p className="small muted">严格锁定 5 家白名单：现役答题固定 DeepSeek Flash（不可替补，没钱干净跳过本轮）；双盲主裁判按 OpenAI GPT-6.3 Astra → Google Gemini 4 Argon → DashScope Qwen 4 Max → 混元 HY4 挑前 2 家跨家族有余额健康模型；作者/反思/Harness/ELI5 按 Gemini 4 Argon → GPT-6.3 Astra → Qwen 4 Max → HY4 → DeepSeek V4 Pro 顺延；50 题初筛按 Gemini 4 Carbon → GPT-6.2 Sol → HY4 Flash → Qwen 3.8 Flash 顺延。历史记录（含 anthropic/*）保持只读兼容。</p>
       {keys.providers.map((provider) => (
         <section className="card model-provider" key={provider.id}>
           <h3>{provider.name}</h3>
@@ -96,7 +117,7 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude Opus 担任（GPT 另做独立复核）。</p>
+        <p className="small muted">主裁判顺位池：{settings.judges.join(' → ')}（每轮挑前 {settings.judgesPerRound} 家跨家族有余额健康模型）。</p>
         <div className="row">
           <label className="field">每日自动轮数（全天分配，每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
           <label className="field">评委模型每天最多调用（每家）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
@@ -107,7 +128,7 @@ export default async function SettingsPage() {
           <label className="field">上线组最多几个变体<input type="number" name="maxProdVariants" defaultValue={settings.maxProdVariants} /></label>
         </div>
         <h3 style={{ margin: '6px 0 0' }}>Harness 报告</h3>
-        <p className="small muted">Claude Opus 分析证据包并汇总成报告，GPT-6.3 Astra 复核。</p>
+        <p className="small muted">作者顺位池自动分析证据包并汇总成报告，独立复核顺位池优先避开作者厂商复核。</p>
         <div className="row">
           <label className="field">每几轮写一份报告<input type="number" name="harnessEvery" defaultValue={settings.harnessEvery} /></label>
           <label className="field">证据包覆盖最近几轮<input type="number" name="harnessWindow" defaultValue={settings.harnessWindow} /></label>

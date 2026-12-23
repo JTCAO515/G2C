@@ -3,17 +3,18 @@ import { LIVE_ID } from './config';
 import { complete, fallbackArms, sameConstraints, scenarioResults, summarize, type Arm, type Observation, type Sample } from './focus-design';
 import { REWRITE_EVERY } from './focus-series';
 import type { Focus } from './focus';
-import { CLAUDE_OPUS, GPT_ASTRA_63 } from './model-policy';
-import { callModel, fakeMode, type CallResult } from './models';
+import { AUTHOR_MODELS, REPORT_REVIEWERS, vendorOfModel } from './model-policy';
+import { callWithFallback, fakeMode, type CallResult } from './models';
 import { ANSWER_EVIDENCE, type AnswerEvidence } from './score-review';
 
-type Receipt = Pick<CallResult, 'finishReason' | 'text'>;
+type Receipt = Pick<CallResult, 'finishReason' | 'text'> & { model?: string };
 /** Each model step's reply, kept so a resumed generation change never pays twice: the proposal, one retry when it was
  * cut off or malformed, the review, one revision of the rejected arms and its review (JT 12-15). */
 export type LearningReceipts = { draft?: Receipt; fix?: Receipt; review?: Receipt; revise?: Receipt; review2?: Receipt };
 
-function readObject(receipt: Receipt, expected: string) {
-  if (receipt.finishReason !== expected) return null;
+function readObject(receipt: Receipt, expected: string | readonly string[]) {
+  const allowed = Array.isArray(expected) ? expected : [expected];
+  if (!receipt.finishReason || !allowed.includes(receipt.finishReason)) return null;
   try {
     const keys: Set<string>[] = [];
     for (const token of receipt.text.matchAll(/("(?:\\[\s\S]|[^"\\])*")(\s*:)?|[{}]/g)) {
@@ -100,25 +101,43 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
     !!draft && Object.keys(draft).sort().join(',') === 'arms,rewrites' && Array.isArray(draft.arms)
     && (vacancies === 0 || draft.arms.length === vacancies) && Array.isArray(draft.rewrites) && draft.rewrites.length === originals.length;
   const budget = rewrite ? 20000 : 12000;
+  let draftModel = receipts.fix?.model ?? receipts.draft?.model ?? AUTHOR_MODELS[0];
+  const reviewersFor = (authorModel: string) => {
+    const authorVendor = vendorOfModel(authorModel);
+    return [...REPORT_REVIEWERS.filter((m) => vendorOfModel(m) !== authorVendor),
+      ...REPORT_REVIEWERS.filter((m) => vendorOfModel(m) === authorVendor)];
+  };
   if (!receipts.draft) {
     await checkBudget();
-    const reply = await callModel({ model: CLAUDE_OPUS, purpose: 'reflect', system: instruction,
-      messages: [{ role: 'user', content: JSON.stringify(feedback) }], maxOutputTokens: budget, timeoutMs: 240000 });
-    receipts.draft = { finishReason: reply.finishReason, text: reply.text };
+    const { model, result: reply } = await callWithFallback(
+      AUTHOR_MODELS,
+      (candidate) => ({ model: candidate, purpose: 'reflect', system: instruction,
+        messages: [{ role: 'user', content: JSON.stringify(feedback) }], maxOutputTokens: budget, timeoutMs: 240000 }),
+      'author',
+    );
+    draftModel = model;
+    receipts.draft = { finishReason: reply.finishReason, text: reply.text, model };
     await checkpoint();
   }
-  let draft = readObject(receipts.draft, 'end_turn');
+  let draft = readObject(receipts.draft, ['stop', 'end_turn']);
   // One retry when the proposal was cut off or malformed, so a long answer does not lose the whole generation's ideas.
   if (!draftOk(draft)) {
     if (!receipts.fix) {
       await checkBudget();
-      const reply = await callModel({ model: CLAUDE_OPUS, purpose: 'reflect', system: instruction + '\n上一次输出' +
-        (receipts.draft.finishReason === 'length' ? '超出长度被截断' : '不是要求的 JSON 格式') + '。这次请写得更紧凑，只输出完整合法的 JSON。',
-        messages: [{ role: 'user', content: JSON.stringify(feedback) }], maxOutputTokens: budget, timeoutMs: 240000 });
-      receipts.fix = { finishReason: reply.finishReason, text: reply.text };
+      const { model, result: reply } = await callWithFallback(
+        AUTHOR_MODELS,
+        (candidate) => ({ model: candidate, purpose: 'reflect', system: instruction + '\n上一次输出' +
+          (receipts.draft?.finishReason === 'length' ? '超出长度被截断' : '不是要求的 JSON 格式') + '。这次请写得更紧凑，只输出完整合法的 JSON。',
+          messages: [{ role: 'user', content: JSON.stringify(feedback) }], maxOutputTokens: budget, timeoutMs: 240000 }),
+        'author',
+      );
+      draftModel = model;
+      receipts.fix = { finishReason: reply.finishReason, text: reply.text, model };
       await checkpoint();
+    } else if (receipts.fix.model) {
+      draftModel = receipts.fix.model;
     }
-    draft = readObject(receipts.fix, 'end_turn');
+    draft = readObject(receipts.fix, ['stop', 'end_turn']);
   }
   if (!draftOk(draft)) return unapproved('提案两次都截断或格式不完整');
   const reviewSystem = [
@@ -130,8 +149,12 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
   ].join('\n');
   if (!receipts.review) {
     await checkBudget();
-    const audit = await callModel({ model: GPT_ASTRA_63, purpose: 'report_review', thinking: false, system: reviewSystem,
-      messages: [{ role: 'user', content: JSON.stringify({ originals, draft }) }], maxOutputTokens: 3000 });
+    const { result: audit } = await callWithFallback(
+      reviewersFor(draftModel),
+      (candidate) => ({ model: candidate, purpose: 'report_review', thinking: false, system: reviewSystem,
+        messages: [{ role: 'user', content: JSON.stringify({ originals, draft }) }], maxOutputTokens: 3000 }),
+      'report_review',
+    );
     receipts.review = { finishReason: audit.finishReason, text: audit.text };
     await checkpoint();
   }
@@ -156,24 +179,35 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
   if (rejected.length) {
     if (!receipts.revise) {
       await checkBudget();
-      const reply = await callModel({ model: CLAUDE_OPUS, purpose: 'reflect', system: [
-        // The proposal's own rules, without its slot count and output format, which the lines below replace.
-        instruction.split('\n').filter(line => !['另按', '本代仅用原文', '只输出'].some(start => line.startsWith(start)))
-          .map(line => line.replace(/^设计 \d+ 个新的挑战方案，arms 数组正好 \d+ 项。/, '')).join('\n'),
-        '下面 rejected 里的方案没有通过：why 说明是被独立审核否决（看 review_note），还是本地校验未过。请重写正好 ' + rejected.length + ' 个方案替换它们：保留可取的改进思路，去掉审核指出的问题（具体题目内容、地名、品牌、数字、答案线索、一次改动太多等），并且不要与 kept、tried 重复。',
-        '只输出 JSON {"arms":[{"text":"...","reason":"...","keywords":[]}]}',
-      ].join('\n'), messages: [{ role: 'user', content: JSON.stringify({ rejected: rejected.map(index => ({ ...draft.arms[index],
-        why: approval.arms[index] ? '本地校验未过：与已有或试过的方案重复，或含不允许的字符、超长、关键词不合规' : '被独立审核否决' })),
-        review_note: approval.note, outcomes: feedback.outcomes, kept, tried: feedback.tried }) }], maxOutputTokens: 12000, timeoutMs: 240000 });
-      receipts.revise = { finishReason: reply.finishReason, text: reply.text };
+      const { model, result: reply } = await callWithFallback(
+        AUTHOR_MODELS,
+        (candidate) => ({ model: candidate, purpose: 'reflect', system: [
+          // The proposal's own rules, without its slot count and output format, which the lines below replace.
+          instruction.split('\n').filter(line => !['另按', '本代仅用原文', '只输出'].some(start => line.startsWith(start)))
+            .map(line => line.replace(/^设计 \d+ 个新的挑战方案，arms 数组正好 \d+ 项。/, '')).join('\n'),
+          '下面 rejected 里的方案没有通过：why 说明是被独立审核否决（看 review_note），还是本地校验未过。请重写正好 ' + rejected.length + ' 个方案替换它们：保留可取的改进思路，去掉审核指出的问题（具体题目内容、地名、品牌、数字、答案线索、一次改动太多等），并且不要与 kept、tried 重复。',
+          '只输出 JSON {"arms":[{"text":"...","reason":"...","keywords":[]}]}',
+        ].join('\n'), messages: [{ role: 'user', content: JSON.stringify({ rejected: rejected.map(index => ({ ...draft.arms[index],
+          why: approval.arms[index] ? '本地校验未过：与已有或试过的方案重复，或含不允许的字符、超长、关键词不合规' : '被独立审核否决' })),
+          review_note: approval.note, outcomes: feedback.outcomes, kept, tried: feedback.tried }) }], maxOutputTokens: 12000, timeoutMs: 240000 }),
+        'author',
+      );
+      draftModel = model;
+      receipts.revise = { finishReason: reply.finishReason, text: reply.text, model };
       await checkpoint();
+    } else if (receipts.revise.model) {
+      draftModel = receipts.revise.model;
     }
-    const revised = readObject(receipts.revise, 'end_turn');
+    const revised = readObject(receipts.revise, ['stop', 'end_turn']);
     if (revised && Object.keys(revised).join(',') === 'arms' && Array.isArray(revised.arms) && revised.arms.length === rejected.length) {
       if (!receipts.review2) {
         await checkBudget();
-        const audit = await callModel({ model: GPT_ASTRA_63, purpose: 'report_review', thinking: false, system: reviewSystem,
-          messages: [{ role: 'user', content: JSON.stringify({ originals: [], draft: { arms: revised.arms, rewrites: [] } }) }], maxOutputTokens: 3000 });
+        const { result: audit } = await callWithFallback(
+          reviewersFor(draftModel),
+          (candidate) => ({ model: candidate, purpose: 'report_review', thinking: false, system: reviewSystem,
+            messages: [{ role: 'user', content: JSON.stringify({ originals: [], draft: { arms: revised.arms, rewrites: [] } }) }], maxOutputTokens: 3000 }),
+          'report_review',
+        );
         receipts.review2 = { finishReason: audit.finishReason, text: audit.text };
         await checkpoint();
       }

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { loadV2Overview } from '@/lib/v2/repository';
+import { skippedProviders } from '@/lib/models';
+import { SkippedProvidersBanner } from '@/app/skipped-providers-banner';
 import {
   COUNTERFACTUAL_RELATION_LABELS,
   CRITICAL_ERROR_LABELS,
@@ -32,7 +34,7 @@ function renderBadgeLabel(prefix: string, label: string) {
 }
 
 export async function V2OverviewView() {
-  const {
+  const [{
     runsSource,
     paretoSource,
     holdoutSource,
@@ -44,7 +46,7 @@ export async function V2OverviewView() {
     holdoutGates,
     calibrationMeta,
     primaryRun,
-  } = await loadV2Overview();
+  }, skipped] = await Promise.all([loadV2Overview(), skippedProviders()]);
   const runsBadge = formatSourceBadge(runsSource, dbSchema);
   const paretoBadge = formatSourceBadge(paretoSource, dbSchema);
   const holdoutBadge = formatSourceBadge(holdoutSource, dbSchema);
@@ -118,6 +120,8 @@ export async function V2OverviewView() {
           <div><dt>1.0 历史兼容</dt><dd><Link href="/v1">1.0 总览 / 归档 →</Link></dd></div>
         </dl>
       </section>
+
+      {skipped.length > 0 && <SkippedProvidersBanner items={skipped} />}
 
       {!calibrated && (
         <section className="card notice v2-hero-notice" role="status" style={{ marginBottom: 16 }}>

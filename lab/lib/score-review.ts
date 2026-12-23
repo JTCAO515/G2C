@@ -12,7 +12,7 @@ const REFRESHED = `exists (
   select 1 from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
   where r.question_id = mq.id and r.data_mode = $1 and r.status = 'done' and ${SINCE_MODEL} and ${ORIGINAL_WORDING}
     and a.error is null and btrim(a.final_text) <> '')`;
-const ATTEMPTS = `(select count(*) from rounds r where r.question_id = mq.id and r.data_mode = $1 and ${SINCE_MODEL})`;
+const ATTEMPTS = `(select count(*) from rounds r where r.question_id = mq.id and r.data_mode = $1 and r.status <> 'skipped_no_credit' and ${SINCE_MODEL})`;
 /** Most new-model rounds one question gets before the refresh leaves it to the normal mix (it may keep failing). */
 export const REFRESH_ATTEMPTS = 3;
 

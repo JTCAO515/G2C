@@ -1559,10 +1559,14 @@ test('R2 regressions: PR #3601 DB upgrade migration, source fail-closed, Judgy N
         assert.equal(loadedOldPass?.gate_passed, false);
         assert.equal(loadedOldPass?.gate_status, 'non_promotable_stub_only');
 
-        // Upgraded gate_status CHECK now accepts non_promotable_stub_only.
+        // Upgraded gate_status CHECK now accepts non_promotable_stub_only and skipped_no_credit.
         await db.q(
           `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed)
            values ('mig-ok', 'r1', 'c1', 'non_promotable_stub_only', false)`,
+        );
+        await db.q(
+          `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed)
+           values ('mig-skip-ok', 'r1', 'c1', 'skipped_no_credit', false)`,
         );
         // Upgraded compound CHECK blocks dishonest gate_passed=true on stub_only / regression / non-promotable.
         await assert.rejects(db.q(

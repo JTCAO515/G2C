@@ -29,7 +29,7 @@ export default async function FocusCase({ params, searchParams }: {
     <div className="card"><Turns turns={current.turns} />
       <Link href={`/rounds/${current.round_id}?reveal=1`}>选题时的原答 · {fmt(current.score, 1)} 分</Link>
     </div>
-    <p className="muted small">同一代的几个回答并排显示：同一道题、同一轮，各方案各答一次，评委盲评（单评初筛代只有 Claude，复核代 Claude 与 GPT 都评）。单题领先要求无底线违规且准确性不降，不代表整体最优。</p>
+    <p className="muted small">同一代的几个回答并排显示：同一道题、同一轮，各方案各答一次，评委盲评（单评初筛代 1 位初筛评委，复核代 2 家跨家族主评委）。单题领先要求无底线违规且准确性不降，不代表整体最优。</p>
     {history.map(({ generation, sample, result, best, arms }) => <section className="card focus-history" key={generation}>
       <div className="review-heading">
         <Link href={`/focus?series=${seriesNo}&generation=${generation}`}>第 {generation} 代 · {sample.rewritten ? '改述' : '原题'}</Link>

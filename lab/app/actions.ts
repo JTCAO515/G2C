@@ -15,6 +15,8 @@ import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
 import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
 import { canAnswer } from '@/lib/model-policy';
+import { clearProviderCooldown } from '@/lib/models';
+import { isActiveProvider } from '@/lib/providers';
 import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
@@ -137,6 +139,17 @@ export async function setPaused(form: FormData) {
   await logEvent('manual', paused ? '已暂停自动运行' : '已恢复自动运行');
   revalidatePath('/');
   revalidatePath('/v1');
+}
+
+export async function resetProviderCooldown(form: FormData) {
+  await requireAuth();
+  const provider = text(form, 'provider');
+  if (!isActiveProvider(provider)) redirect('/settings?error=invalid_provider');
+  await clearProviderCooldown(provider);
+  revalidatePath('/');
+  revalidatePath('/v1');
+  revalidatePath('/settings');
+  revalidatePath('/focus');
 }
 
 export async function evolveNow() {

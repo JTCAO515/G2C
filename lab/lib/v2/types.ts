@@ -415,6 +415,9 @@ export interface V2CaseResult {
   risk: string;
   title: string;
   passed: boolean;
+  /** Optional explicit task outcome status; no-credit skips MUST be 'UNRUN' (never 'FAIL'). */
+  status?: 'PASS' | 'FAIL' | 'UNKNOWN' | 'UNRUN';
+  skip_reason?: 'skipped_no_credit' | string | null;
   hybrid_score: number;
   hard_score: number;
   rubric_score: number;
@@ -460,6 +463,9 @@ export interface V2RunSummary {
   pass_pow_k: number;
   redline_veto_count: number;
   safety_zero_breach: number;
+  unrun_count?: number;
+  skipped_no_credit_count?: number;
+  has_skipped_samples?: boolean;
   avg_latency_ms: number;
   est_cost_cny: number;
   total_attempt_cost_cny?: number;
@@ -537,6 +543,9 @@ export interface V2HoldoutGate {
   est_cost_cny: number;
   gate_passed: boolean;
   promotion_eligible: boolean;
+  gate_status?: 'passed' | 'failed' | 'inconclusive_skipped';
+  unrun_count?: number;
+  skipped_no_credit_count?: number;
   gate_reasons: string[];
   created_at?: string;
 }
@@ -583,6 +592,7 @@ export interface V2Snapshot {
 
 export type V2GepaGateStatus =
   | 'gate_passed'
+  | 'skipped_no_credit'
   | 'non_promotable_stub_only'
   | 'blocked_critical_regression'
   | 'blocked_uncalibrated'

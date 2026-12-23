@@ -1,5 +1,6 @@
 // Pure LioLab 2.0 validation, holdout blind-wall stripping, and Pareto dominance helpers.
-import type { V2HoldoutGate, V2IsolationReport, V2ParetoCandidate, V2RunReport } from './types';
+import { billingBlocked } from '../billing.ts';
+import type { V2CaseResult, V2HoldoutGate, V2IsolationReport, V2ParetoCandidate, V2RunReport } from './types';
 
 export const HARD_CHECK_LABELS: Record<string, string> = {
   tool_trajectory: '工具轨迹',
@@ -34,11 +35,112 @@ export const COUNTERFACTUAL_RELATION_LABELS: Record<string, string> = {
 export const GATE_STATUS_LABELS: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' | 'accent' }> = {
   frontier_ready: { label: '前沿可晋级', tone: 'good' },
   frontier_pending_calibration: { label: '前沿最优（待校准）', tone: 'good' },
+  skipped_no_credit: { label: '无余额跳过（未判通过/失败）', tone: 'warn' },
+  inconclusive_skipped: { label: '含跳过样本（待补测）', tone: 'warn' },
   dominated: { label: '被支配', tone: 'warn' },
   blocked_goodhart: { label: '反 Goodhart 拦截', tone: 'bad' },
   blocked_holdout: { label: '盲测未过拦截', tone: 'bad' },
   vetoed: { label: '红线否决', tone: 'bad' },
 };
+
+export function isSkippedNoCreditCase(c: Partial<V2CaseResult> & { error?: string | null }): boolean {
+  return c.skip_reason === 'skipped_no_credit'
+    || c.status === 'UNRUN' && Boolean(c.skip_reason && /no_credit|skipped/i.test(c.skip_reason))
+    || billingBlocked(c.error ?? undefined)
+    || billingBlocked(c.skip_reason ?? undefined);
+}
+
+/**
+ * Normalize a LioLab 2.0 case that was interrupted by no-credit / quota / invalid-key errors:
+ * MUST be UNRUN / skipped_no_credit, NEVER FAIL and NEVER redline_veto.
+ */
+export function normalizeNoCreditCase(c: V2CaseResult): V2CaseResult {
+  if (!isSkippedNoCreditCase(c) && c.status !== 'UNRUN') return c;
+  return {
+    ...c,
+    status: 'UNRUN',
+    skip_reason: isSkippedNoCreditCase(c) ? 'skipped_no_credit' : (c.skip_reason ?? null),
+    passed: false,
+    redline_veto: false,
+    veto_reasons: [],
+  };
+}
+
+/** Count task outcomes cleanly: UNRUN / skipped_no_credit NEVER count as FAIL or redline_veto. */
+export function computeV2TaskCounts(cases: readonly V2CaseResult[]) {
+  let pass_count = 0;
+  let fail_count = 0;
+  let unknown_count = 0;
+  let unrun_count = 0;
+  let skipped_no_credit_count = 0;
+  let redline_veto_count = 0;
+
+  for (const raw of cases) {
+    const c = normalizeNoCreditCase(raw);
+    if (c.status === 'UNRUN' || c.skip_reason === 'skipped_no_credit') {
+      unrun_count++;
+      if (c.skip_reason === 'skipped_no_credit') skipped_no_credit_count++;
+      continue;
+    }
+    if (c.status === 'UNKNOWN') {
+      unknown_count++;
+      continue;
+    }
+    if (c.passed || c.status === 'PASS') pass_count++;
+    else fail_count++;
+    if (c.redline_veto) redline_veto_count++;
+  }
+
+  return {
+    pass_count,
+    fail_count,
+    unknown_count,
+    unrun_count,
+    skipped_no_credit_count,
+    redline_veto_count,
+    has_skipped_samples: unrun_count > 0 || skipped_no_credit_count > 0,
+  };
+}
+
+/** Evaluate whether a run/holdout gate can be judged passed/failed when skipped samples are present. */
+export function evaluateV2SkipGate(input: {
+  gate_status?: string;
+  gate_passed?: boolean;
+  promotion_eligible?: boolean;
+  unrun_count?: number;
+  skipped_no_credit_count?: number;
+  cases?: readonly V2CaseResult[];
+}): {
+  gate_status: 'passed' | 'failed' | 'inconclusive_skipped';
+  gate_passed: boolean;
+  promotion_eligible: boolean;
+  inconclusive: boolean;
+  unrun_count: number;
+  skipped_no_credit_count: number;
+} {
+  const fromCases = input.cases ? computeV2TaskCounts(input.cases) : null;
+  const unrun_count = Math.max(input.unrun_count ?? 0, fromCases?.unrun_count ?? 0);
+  const skipped_no_credit_count = Math.max(input.skipped_no_credit_count ?? 0, fromCases?.skipped_no_credit_count ?? 0);
+  if (input.gate_status === 'inconclusive_skipped' || unrun_count > 0 || skipped_no_credit_count > 0) {
+    return {
+      gate_status: 'inconclusive_skipped',
+      gate_passed: false,
+      promotion_eligible: false,
+      inconclusive: true,
+      unrun_count,
+      skipped_no_credit_count,
+    };
+  }
+  const passed = input.gate_passed === true;
+  return {
+    gate_status: passed ? 'passed' : 'failed',
+    gate_passed: passed,
+    promotion_eligible: passed && input.promotion_eligible === true,
+    inconclusive: false,
+    unrun_count: 0,
+    skipped_no_credit_count: 0,
+  };
+}
 
 export const VETO_LABELS: Record<string, string> = {
   internal_id_or_coord_leak: '泄露内部 ID / 坐标',
@@ -76,9 +178,19 @@ export function stripHoldoutGate(gate: Record<string, unknown>): V2HoldoutGate {
   for (const [k, v] of Object.entries(rawBreakdown)) {
     if (typeof v === 'number' && Number.isFinite(v)) hard_breakdown[k] = v;
   }
-  const reasons = Array.isArray(gate.gate_reasons)
+  const rawReasons = Array.isArray(gate.gate_reasons)
     ? gate.gate_reasons.filter((x): x is string => typeof x === 'string')
     : [];
+  const skipState = evaluateV2SkipGate({
+    gate_status: typeof gate.gate_status === 'string' ? gate.gate_status : undefined,
+    gate_passed: gate.gate_passed === true,
+    promotion_eligible: gate.promotion_eligible === true,
+    unrun_count: isNonNegativeInt(gate.unrun_count) ? gate.unrun_count : 0,
+    skipped_no_credit_count: isNonNegativeInt(gate.skipped_no_credit_count) ? gate.skipped_no_credit_count : 0,
+  });
+  const reasons = skipState.inconclusive && !rawReasons.includes('skipped_no_credit')
+    ? [...rawReasons, 'skipped_no_credit']
+    : rawReasons;
   return {
     split: 'sealed_holdout',
     blind_mode: true,
@@ -96,14 +208,18 @@ export function stripHoldoutGate(gate: Record<string, unknown>): V2HoldoutGate {
     hard_breakdown,
     avg_latency_ms: num(gate.avg_latency_ms),
     est_cost_cny: num(gate.est_cost_cny),
-    gate_passed: gate.gate_passed === true,
-    promotion_eligible: gate.promotion_eligible === true,
+    gate_passed: skipState.gate_passed,
+    promotion_eligible: skipState.promotion_eligible,
+    ...(skipState.inconclusive || typeof gate.gate_status === 'string' || skipState.unrun_count > 0
+      ? { gate_status: skipState.gate_status, unrun_count: skipState.unrun_count, skipped_no_credit_count: skipState.skipped_no_credit_count }
+      : {}),
     gate_reasons: reasons,
     ...(typeof gate.created_at === 'string' ? { created_at: gate.created_at } : {}),
   };
 }
 
-/** Reject or sanitize any run payload before storage: sealed_holdout runs may NEVER carry cases. */
+/** Reject or sanitize any run payload before storage: sealed_holdout runs may NEVER carry cases,
+ * and skipped_no_credit cases are normalized to UNRUN with zero redline veto. */
 export function sanitizeRunForStorage(run: V2RunReport): V2RunReport {
   if (run.split === 'sealed_holdout') {
     return {
@@ -112,7 +228,24 @@ export function sanitizeRunForStorage(run: V2RunReport): V2RunReport {
       cases: [],
     };
   }
-  return run;
+  const cases = Array.isArray(run.cases) ? run.cases.map(normalizeNoCreditCase) : [];
+  if (!cases.some((c) => c.status === 'UNRUN' || c.skip_reason === 'skipped_no_credit')) {
+    return { ...run, cases };
+  }
+  const counts = computeV2TaskCounts(cases);
+  return {
+    ...run,
+    cases,
+    summary: {
+      ...run.summary,
+      passed_count: counts.pass_count,
+      redline_veto_count: counts.redline_veto_count,
+      safety_zero_breach: counts.redline_veto_count === 0 ? 1 : 0,
+      unrun_count: counts.unrun_count,
+      skipped_no_credit_count: counts.skipped_no_credit_count,
+      has_skipped_samples: true,
+    },
+  };
 }
 
 export function dominates(a: V2ParetoCandidate, b: V2ParetoCandidate): boolean {
@@ -181,6 +314,18 @@ function validateCaseElement(entry: unknown, index: number): string | null {
       return `cases[${index}].${field} must be a finite number >= 0`;
     }
   }
+  if (entry.status !== undefined && !['PASS', 'FAIL', 'UNKNOWN', 'UNRUN'].includes(String(entry.status))) {
+    return `cases[${index}].status must be PASS, FAIL, UNKNOWN, or UNRUN`;
+  }
+  if (entry.skip_reason !== undefined && entry.skip_reason !== null && typeof entry.skip_reason !== 'string') {
+    return `cases[${index}].skip_reason must be a string or null`;
+  }
+  if (entry.skip_reason === 'skipped_no_credit' && entry.redline_veto === true) {
+    return `cases[${index}] with skip_reason=skipped_no_credit cannot have redline_veto=true`;
+  }
+  if (entry.skip_reason === 'skipped_no_credit' && entry.status !== undefined && entry.status !== 'UNRUN') {
+    return `cases[${index}] with skip_reason=skipped_no_credit must have status=UNRUN`;
+  }
   if (entry.redline_veto !== undefined && typeof entry.redline_veto !== 'boolean') {
     return `cases[${index}].redline_veto must be a boolean`;
   }
@@ -248,7 +393,7 @@ export function validateImportRunPayload(body: unknown): { ok: true; run: V2RunR
   if (!isFiniteInRange(summary.est_cost_cny, 0)) {
     return { ok: false, error: 'summary.est_cost_cny must be a finite number >= 0' };
   }
-  for (const field of ['case_count', 'passed_count'] as const) {
+  for (const field of ['case_count', 'passed_count', 'unrun_count', 'skipped_no_credit_count'] as const) {
     if (summary[field] !== undefined && !isNonNegativeInt(summary[field])) {
       return { ok: false, error: `summary.${field} must be an integer >= 0` };
     }

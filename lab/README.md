@@ -30,14 +30,14 @@
 
 每次 tick（Vercel Cron 每 5 分钟一次，或页面上的按钮）：
 
-1. 出题保有量为 0 时不自动写题；否则在本次任务成功开跑一轮后，按题池与出题间隔由 Opus 补题。剩余调用不足时优先选能完整答完的短题，无可答题则跳过。
+1. 出题保有量为 0 时不自动写题；否则在本次任务成功开跑一轮后，按题池与出题间隔由作者顺位池补题。剩余调用不足时优先选能完整答完的短题，无可答题则跳过。
 2. 选一道题：你出的、还没答过的题最先；其余在“现役得分最低”和“跑得最少”之间随机。
 3. 每个启用的选手作答（多轮题逐轮对话）。
-4. 代码检查（规则移植自 `eval/lio_answer_quality.py`）+ Claude Opus 5.5、GPT-6.3 Astra 盲评（不给同厂商打分）。回答质量分为完整六维裁判量表加权 80% 与代码检查 20%，泄露内部信息时最高 30 分。
+4. 代码检查（规则移植自 `eval/lio_answer_quality.py`）+ 主裁判顺位池（GPT-6.3 Astra → Gemini 4 Argon → Qwen 4 Max → 混元 HY4）中前 2 家跨家族有余额健康模型盲评（不给同厂商打分）。回答质量分为完整六维裁判量表加权 80% 与代码检查 20%，泄露内部信息时最高 30 分。
 5. 裁判分歧大、你出的题、有人出错的轮次进抽查队列。
-6. 每隔设定轮数，Opus 根据低分原始对话、实际注入、双评建议和已结束的实验提案。只用最近 60 轮里同题、同基准版本、两位现任评委都交齐六维评分的结果。先逐题平均，达到不同题目数下限后，只有比现役有提升、准确性不降且无底线失败和回答错误的变体能作为下一轮起点，否则从现役继续。证据不足或变体上限为 0 跳过。保留底线句、长度限制和调用上限，禁止自动发布。
+6. 每隔设定轮数，作者顺位池根据低分原始对话、实际注入、双评建议和已结束的实验提案。只用最近 60 轮里同题、同基准版本、两位现任评委都交齐六维评分的结果。先逐题平均，达到不同题目数下限后，只有比现役有提升、准确性不降且无底线失败和回答错误的变体能作为下一轮起点，否则从现役继续。证据不足或变体上限为 0 跳过。保留底线句、长度限制和调用上限，禁止自动发布。
 
-启用的型号为 `deepseek/deepseek-flash`（现役 low 作答）、`anthropic/claude-opus-5-5`（评分、出题、反思和报告）、`openai/gpt-6.3-astra`（评分、独立复核）。仅一名评委可用时只跑现役，单评不计 RSI 配对。旧模型仅保留历史，不回退调用。
+启用的 5 家供应商白名单为 `openai`、`google`、`dashscope`、`deepseek`、`hunyuan`（已彻底移除 Anthropic 运行时依赖）。现役答题固定 `deepseek/deepseek-flash`（low，不可替补）；主裁判顺位池 `openai/gpt-6.3-astra` → `google/gemini-4-argon` → `dashscope/qwen4-max` → `hunyuan/hy4`（挑前 2 家跨家族有余额健康模型）；作者/反思/Harness/ELI5 顺位池 `google/gemini-4-argon` → `openai/gpt-6.3-astra` → `dashscope/qwen4-max` → `hunyuan/hy4` → `deepseek/deepseek-v4-pro`；50 题初筛顺位池 `google/gemini-4-carbon` → `openai/gpt-6.2-sol` → `hunyuan/hy4-flash` → `dashscope/qwen3.8-flash`。任一 Key 余额不足、配额耗尽或 401 无效时自动冷却跳过该供应商 6 小时，不暂停整个 Lab、不写入 0 分或残缺结果。历史记录（含 `anthropic/*`）保持只读兼容。
 
 历史模型评分卡按题型、语言和单轮或多轮筛选，可换同题对照模型。综合分由回答质量 65%、成功率 20%、响应 14%、估算费用 1% 组成。独立题、共同裁判或计量覆盖不足时，评分卡显示原始数据，综合分留空。
 
@@ -92,7 +92,7 @@ LAB_FAKE_MODELS=1 npm run dev
 
 1. 新建 Vercel 项目，连这个仓库，Root Directory 设为 `lab`，Framework 选 Next.js。
 2. Storage → 连接标准 PostgreSQL 或 Supabase Pooler（写入 `DATABASE_URL`；如需独立 schema 可选设 `LAB_DB_SCHEMA`，远程 TLS 校验可通过 `LAB_DB_SSL_REJECT_UNAUTHORIZED` 控制）。表在第一次访问时自动建好并灌入题库。
-3. Environment Variables：`LAB_PASSWORD`、`CRON_SECRET`、`DEEPSEEK_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`（需要临时静音 Cron 时设 `LAB_CRON_PAUSED=1`）。不在仓库内保存实际值。
+3. Environment Variables：`LAB_PASSWORD`、`CRON_SECRET`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY`（或 `GEMINI_API_KEY`）、`DASHSCOPE_API_KEY`、`DEEPSEEK_API_KEY`、`HUNYUAN_API_KEY`（需要临时静音 Cron 时设 `LAB_CRON_PAUSED=1`）。不在仓库内保存实际值。
 4. 部署。`vercel.json` 里的 Cron 每 5 分钟分别调一次 `/api/tick`、`/api/harness/run`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
 

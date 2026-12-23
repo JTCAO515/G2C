@@ -1,5 +1,6 @@
 // Called by Vercel Cron every few minutes (GET) and by the loop script on a laptop. One call = one tick.
 import { isCronOrSignedIn } from '@/lib/auth';
+import { isSkippedNoCredit } from '@/lib/billing';
 import { dispatchRound } from '@/lib/focus';
 
 export const maxDuration = 800;
@@ -9,8 +10,15 @@ async function handle(request: Request) {
   if (!(await isCronOrSignedIn())) return Response.json({ error: 'unauthorized' }, { status: 401 });
   if (process.env.LAB_CRON_PAUSED === '1') return Response.json({ ok: true, paused: true });
   const url = new URL(request.url);
-  const report = await dispatchRound({ questionId: url.searchParams.get('question') ?? undefined });
-  return Response.json(report);
+  try {
+    const report = await dispatchRound({ questionId: url.searchParams.get('question') ?? undefined });
+    return Response.json(report);
+  } catch (error) {
+    if (isSkippedNoCredit(error)) {
+      return Response.json({ skipped: true, reason: 'no_credit', skipped_models: error.models });
+    }
+    throw error;
+  }
 }
 
 export const GET = handle;

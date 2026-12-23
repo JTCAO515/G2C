@@ -45,7 +45,7 @@ test('Qwen 3.8 Flash has no default Lab daily cap, with a model-specific finite 
   assert.equal(callLimit(PRODUCTION_MODEL, settings), 5000);
 });
 
-test('the live Lio is DeepSeek Flash at thinking low, the only model that answers; Claude and Qwen judge', async () => {
+test('the live Lio is DeepSeek Flash at thinking low, the only model that answers; 5-provider pools judge and author', async () => {
   const { isLive, DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID } = await import('../lib/config.ts');
   assert.ok(isLive({ model: 'deepseek/deepseek-flash', depth: 'low' }));
   assert.ok(!isLive({ model: 'deepseek/deepseek-flash', depth: null }));
@@ -53,9 +53,18 @@ test('the live Lio is DeepSeek Flash at thinking low, the only model that answer
   const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
   assert.ok(live && isLive(live) && live.thinking);
   assert.deepEqual(DEFAULT_CONTESTANTS.map((c) => c.model), ['deepseek/deepseek-flash']);
-  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-opus-5-5', 'openai/gpt-6.3-astra']);
+  assert.deepEqual([...DEFAULT_SETTINGS.judges], [
+    'openai/gpt-6.3-astra', 'google/gemini-4-argon', 'dashscope/qwen4-max', 'hunyuan/hy4',
+  ]);
   assert.equal(DEFAULT_SETTINGS.judgesPerRound, 2);
-  const all = [DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
-  assert.ok(all.every((m) => m === 'anthropic/claude-opus-5-5'), all.join(','));
+  const expectedAuthors = [
+    'google/gemini-4-argon', 'openai/gpt-6.3-astra', 'dashscope/qwen4-max', 'hunyuan/hy4', 'deepseek/deepseek-v4-pro',
+  ];
+  for (const list of [DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers]) {
+    assert.deepEqual([...list], expectedAuthors);
+  }
   assert.equal(DEFAULT_SETTINGS.dailyRounds, 100);
+  // Historical Anthropic prices stay readable for old DB records.
+  assert.ok(priceFor('anthropic/claude-opus-5-5'));
+  assert.ok(priceFor('anthropic/claude-sonnet-5-5'));
 });

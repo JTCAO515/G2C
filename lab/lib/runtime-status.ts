@@ -1,4 +1,5 @@
 import { json, one, q } from './db';
+import { skippedProviders, type SkippedProvider } from './models';
 import { costCny } from './pricing';
 
 export type RuntimeStage = 'preparing' | 'writing' | 'answering' | 'judging';
@@ -12,6 +13,7 @@ export type RuntimeStatus = {
   pricedCalls: number;
   totalCalls: number;
   paused: boolean;
+  skippedProviders: SkippedProvider[];
 };
 
 const activeKey = 'runtime:active';
@@ -41,13 +43,14 @@ export async function finishWork(started: number) {
 }
 
 export async function runtimeStatus(): Promise<RuntimeStatus> {
-  const [active, work, last, state, usage] = await Promise.all([
+  const [active, work, last, state, usage, skipped] = await Promise.all([
     one<{ value: ActiveWork }>(`select value from settings where key = $1`, [activeKey]),
     one<{ value: number }>(`select value from settings where key = $1`, [workKey()]),
     one<{ value: number }>(`select value from settings where key = $1`, [lastKey]),
     one<{ value: boolean | null }>(`select (value->>'paused')::boolean as value from settings where key = 'main'`),
     q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
+    skippedProviders(),
   ]);
   let cost = 0;
   let pricedCalls = 0;
@@ -69,5 +72,6 @@ export async function runtimeStatus(): Promise<RuntimeStatus> {
     pricedCalls,
     totalCalls,
     paused: state?.value ?? false,
+    skippedProviders: skipped,
   };
 }

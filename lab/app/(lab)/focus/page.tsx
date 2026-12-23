@@ -129,7 +129,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
   return <>
     <header className="review-heading">
       <div>
-        <div className="small muted">{roundMode() === 'real' ? '真实模型' : '模拟模型'} · DeepSeek Flash · Opus 5.5 + Astra 6.3 盲评</div>
+        <div className="small muted">{roundMode() === 'real' ? '真实模型' : '模拟模型'} · DeepSeek Flash · 5 家白名单顺位池盲评</div>
         <h1>50 题复测 <span className="tag accent">{state}</span></h1>
       </div>
       <div className="actions">
@@ -154,14 +154,14 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       {!plan ? <>
         <b>从昨天至今天已完成双评的原题中选取</b>
         <p>最低分 35 题（低于 65 分），另选 10 道常用场景题（按话题覆盖，不代表真实流量）和 5 道高分题（至少 85 分）。确认后锁定原题，不自动换题。</p>
-        <p>持续按日额度运行，直到暂停或结束，{share >= 1 ? '专测进行时只跑这 50 题，题库暂停。' : '最多占每天一半轮次，其余照常答题库和跑其他实验。'}每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，Claude 单独初筛盲评 50 次（方案接近晋级时下一代改为 Claude 和 GPT 双评复核），换代时 Claude 提案、GPT 审核，被否决时各多 1 次重写与复审，会产生模型费用。</p>
+        <p>持续按日额度运行，直到暂停或结束，{share >= 1 ? '专测进行时只跑这 50 题，题库暂停。' : '最多占每天一半轮次，其余照常答题库和跑其他实验。'}每代约 {samples.reduce((sum, item) => sum + item.turns.length, 0) * 4} 次 DeepSeek 调用，初筛裁判池单独盲评 50 次（方案接近晋级时下一代改为两家跨家族双评复核），换代时由作者顺位池提案、独立复核池审核，被否决时各多 1 次重写与复审，会产生模型费用。</p>
         {samples.length === SIZE ? <Control intent="start" expected={selectionKey(samples)} label="启动长期专测 · 只跑这 50 题" />
           : <span className="tag warn">分层样本不足，不补造题目，暂不能启动</span>}
       </> : <>
         <b>{summary.best ? '本代优胜：' + summary.best : rows.length < SIZE ? '本代进行中，暂不选优' : '本代没有通过全部条件的变体'}</b>
         <p className="small muted">每代顺序固定。常用场景是经验分类，不代表产品流量。同一段方案跨代保留，同题对照逐代累计。{plan.champion !== undefined ? `每 ${REWRITE_EVERY} 代换一种问法、方案不变，改述只看稳健性，不计入晋级。` : '这一代按 12-15 之前的旧规则：奇数代原文、偶数代改述，每代换掉两个方案。'}挑战方案累计 {PROMOTE_PAIRS} 组原题对照后，若比冠军（起初是现役）提分区间下界大于 0、准确性不降、高分题不退步、无底线失败，就晋级为冠军；累计 {DROP_PAIRS} 组仍未晋级或明显更差的退场，空位由提案模型补新方案。不会自动发布到产品。</p>
-        <p className="small">{plan.jury === 'single' ? '本代由 Claude Opus 单独评分（初筛），评委费用约减半；方案累计达到晋级条件后，下一代改为 Claude 与 GPT 双评复核，复核不比冠军差才晋级。'
-          : plan.confirming ? '本代是双评复核：Claude 与 GPT 都评分，确认上一代达到晋级条件的方案。' : ''}{plan.note}</p>
+        <p className="small">{plan.jury === 'single' ? '本代由初筛裁判池（Gemini 4 Carbon → GPT-6.2 Sol → HY4 Flash → Qwen 3.8 Flash）单评初筛，评委费用约减半；方案累计达到晋级条件后，下一代改为双评复核，复核不比冠军差才晋级。'
+          : plan.confirming ? '本代是双评复核：由主裁判池前 2 家跨家族模型评分，确认上一代达到晋级条件的方案。' : ''}{plan.note}</p>
         {!historical && plan.pending && <details>
           <summary>回执异常处理</summary>
           <p>进行中请等待。若已核对中断记录和费用，确认后将保留部分回答并把未完成的轮次记为失败，不重复计费。换代时保留已有提案，仅重新申请缺少回执的步骤，可能产生费用。</p>
@@ -183,7 +183,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
       // The newest report up to the generation on screen; while a generation runs, that is the previous one's.
       const report = [...history].reverse().find(step => step.plan.digest);
       return report ? <DigestCard digest={report.plan.digest!} generation={report.generation} series={seriesNo} all />
-        : <p className="small muted">每代跑完、下一代排好后，Claude Opus 会写一份大白话汇报，显示在这里（<Link href={`/focus/reports?series=${seriesNo}`}>全部汇报</Link>）。</p>;
+        : <p className="small muted">每代跑完、下一代排好后，作者顺位池模型会写一份大白话汇报，显示在这里（<Link href={`/focus/reports?series=${seriesNo}`}>全部汇报</Link>）。</p>;
     })()}
     {(!plan || restart) && <PickPanel pick={pick} fresh={fresh} start={restart ? seriesNo + 1 : null} />}
     {plan && !restart && !historical && <p className="small muted">要换题：先结束本系列，再在这里调整选题并开新系列，不需要改代码。也可以在题目页点「加入下个 50 题系列」。</p>}
