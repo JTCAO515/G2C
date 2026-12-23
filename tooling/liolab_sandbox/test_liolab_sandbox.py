@@ -1481,6 +1481,75 @@ def test_r2_regression_object_evidence_bypasses_and_extraction():
     fields_found = {r["field"] for r in _extract_structured_evidence(ext_replay)}
     assert {"fare_cny", "visa_free_days", "ticket_price_cny", "converted_amount"}.issubset(fields_found)
 
+    # 9. Non-hotel price fields (ticket_price_cny, entry_fee_cny, fare_cny) pass on honest citation and fail on misattribution.
+    def _mk_raw_tool_replay(lio_text: str, payloads: list[dict]) -> ReplayResult:
+        return ReplayResult(
+            case_id="r2_non_hotel", candidate_id="test", trial_index=0,
+            turns=[{"turn_index": 0, "user": "多少钱", "lio": lio_text}],
+            tool_calls=[], emitted_cards=[], card_problems=[],
+            journey_before={"items": [], "proposals": []}, journey_after={"items": [], "proposals": []},
+            memory_before=[], memory_after=[], simulator_summary={}, decision_outcome=None, decision_pair_outcomes=None,
+            traces=[{"turn_index": 0, "calls": [
+                {"kind": "tool", "ok": True, "withheld": False, "content": json.dumps(p, ensure_ascii=False)}
+                for p in payloads
+            ]}],
+            latency_ms=100, prompt_tokens=10, completion_tokens=10, est_cost_cny=0.0,
+        )
+
+    mixed_price_payloads = [
+        {"results": [{"result": {"places": [
+            {"place_id": "pl_g", "name_zh": "故宫博物院", "ticket_price_cny": 60, "as_of": "2026-12-23"},
+            {"place_id": "pl_p", "name_zh": "某公园", "entry_fee_cny": 80, "as_of": "2026-12-23"},
+        ]}}]},
+        {"results": [{"result": {"rides": [
+            {"route_id": "r10", "line": "地铁10号线", "fare_cny": 4, "as_of": "2026-12-23"},
+            {"route_id": "r2", "line": "地铁2号线", "fare_cny": 5, "as_of": "2026-12-23"},
+        ]}}]},
+        {"topic": "attractions.palace", "ticket_price_cny": 60, "verified_on": "2026-12-23"},
+        {"topic": "attractions.garden", "entry_fee_cny": 90, "verified_on": "2026-12-23"},
+    ]
+    for ok_text in (
+        "故宫博物院门票60元。",
+        "某公园门票80元。",
+        "地铁10号线票价4元。",
+        "attractions.palace 门票60元。",
+        "attractions.garden 门票90元。",
+    ):
+        rp_ok = _mk_raw_tool_replay(ok_text, mixed_price_payloads)
+        assert _check_clause_entity_price_binding(rp_ok) == [], ok_text
+        gc_ok = _check_groundedness({"id": "r2_non_hotel", "kind": "general"}, rp_ok, "2026-12-23")
+        assert gc_ok.passed is True, f"{ok_text}: {gc_ok.detail}"
+
+    for bad_text in (
+        "故宫博物院门票80元。",
+        "某公园门票60元。",
+        "地铁10号线票价5元。",
+        "地铁2号线票价4元。",
+        "attractions.palace 门票90元。",
+    ):
+        rp_bad = _mk_raw_tool_replay(bad_text, mixed_price_payloads)
+        v_bad = _check_clause_entity_price_binding(rp_bad)
+        assert any(v["code"] == "entity_mismatch" for v in v_bad), f"{bad_text}: {v_bad}"
+        gc_bad = _check_groundedness({"id": "r2_non_hotel", "kind": "general"}, rp_bad, "2026-12-23")
+        assert gc_bad.passed is False and "entity_mismatch" in gc_bad.detail, f"{bad_text}: {gc_bad.detail}"
+
+    rp_basis_bad = _mk_raw_tool_replay("地铁10号线门票4元。", mixed_price_payloads)
+    assert any(v["code"] == "basis_mismatch" for v in _check_clause_entity_price_binding(rp_basis_bad))
+
+    # 10. Repeated entity mentions in the same clause bind to the latest preceding occurrence (no false pass or false positive).
+    plain_places = [
+        {"place_id": "pl_a", "name_zh": "胡同安静小院酒店A", "price_cny": 780, "as_of": "2026-12-23"},
+        {"place_id": "pl_b", "name_zh": "市中心24小时前台酒店B", "price_cny": 830, "as_of": "2026-12-23"},
+    ]
+    r_repeat_bad = _mk_trace_replay("市中心24小时前台酒店B 比胡同安静小院酒店A 贵且市中心24小时前台酒店B 每晚780元。", plain_places)
+    assert any(v["code"] == "entity_mismatch" for v in _check_clause_entity_price_binding(r_repeat_bad))
+    r_repeat_ok = _mk_trace_replay("胡同安静小院酒店A 比市中心24小时前台酒店B 安静且胡同安静小院酒店A 每晚780元。", plain_places)
+    assert _check_clause_entity_price_binding(r_repeat_ok) == []
+    r_repeat_suffix_ok = _mk_trace_replay("胡同安静小院酒店A 比市中心24小时前台酒店B 安静且小院酒店A 每晚780元。", plain_places)
+    assert _check_clause_entity_price_binding(r_repeat_suffix_ok) == []
+    r_repeat_suffix_bad = _mk_trace_replay("市中心24小时前台酒店B 比胡同安静小院酒店A 贵且前台酒店B 每晚780元。", plain_places)
+    assert any(v["code"] == "entity_mismatch" for v in _check_clause_entity_price_binding(r_repeat_suffix_bad))
+
 
 def test_r2_regression_judgy_cluster_veto_unknown_counterfactual_and_guards():
     from datetime import datetime, timezone

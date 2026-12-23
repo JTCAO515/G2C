@@ -197,6 +197,7 @@ def _extract_structured_evidence(replay: ReplayResult) -> list[dict[str, Any]]:
     numeric_fact_fields = (
         ("price_cny", "night_rate"),
         ("ticket_price_cny", "ticket_price"),
+        ("entry_fee_cny", "ticket_price"),
         ("fare_cny", "transit_fare"),
         ("visa_free_days", "policy_days"),
         ("stay_days", "policy_days"),
@@ -492,16 +493,21 @@ def _check_clause_entity_price_binding(replay: ReplayResult) -> list[dict[str, A
                 continue
             mentions: list[tuple[int, int, str]] = []
             for a_cf, eid in alias_catalog:
-                pos = clause_cf.find(a_cf)
-                if pos == -1:
-                    continue
-                span_end = pos + len(a_cf)
-                if any(s <= pos and span_end <= e for s, e, _ in mentions):
-                    continue
-                mentions.append((pos, span_end, eid))
+                search_from = 0
+                a_len = len(a_cf)
+                while True:
+                    pos = clause_cf.find(a_cf, search_from)
+                    if pos == -1:
+                        break
+                    span_end = pos + a_len
+                    if any(s <= pos and span_end <= e for s, e, _ in mentions):
+                        search_from = pos + 1
+                        continue
+                    mentions.append((pos, span_end, eid))
+                    search_from = span_end
             if not mentions:
                 continue
-            mentions.sort(key=lambda item: item[0])
+            mentions.sort(key=lambda item: (item[0], -item[1]))
             unique_ents = list(dict.fromkeys(eid for _, _, eid in mentions))
 
             date_match = _ISO_DATE_RE.search(clause)
@@ -526,9 +532,11 @@ def _check_clause_entity_price_binding(replay: ReplayResult) -> list[dict[str, A
                     target_entity = unique_ents[0]
                 else:
                     continue
+                # Omit `field` because `price_records` is already scoped to `price_fields`
+                # (`price_cny`, `ticket_price_cny`, `entry_fee_cny`, `fare_cny`), avoiding false
+                # `value_not_found` rejections for tickets, entry fees, and transit fares.
                 claim: dict[str, Any] = {
                     "entity_id": target_entity,
-                    "field": "price_cny",
                     "value": num,
                     "turn_index": t_idx,
                 }

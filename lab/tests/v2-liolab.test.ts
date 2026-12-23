@@ -1506,6 +1506,11 @@ test('R2 regressions: PR #3601 DB upgrade migration, source fail-closed, Judgy N
         manifest jsonb not null default '{}'::jsonb,
         created_at timestamptz not null default now()
       );
+      -- Pre-existing PR #3601 rows: legacy gate_passed=true must be safely demoted, while non-passed row stays intact.
+      insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed)
+      values
+        ('old-pass', 'r0', 'c0', 'gate_passed', true),
+        ('old-blocked', 'r0', 'c0', 'blocked_uncalibrated', false);
     `);
     await pre.close();
 
@@ -1524,6 +1529,35 @@ test('R2 regressions: PR #3601 DB upgrade migration, source fail-closed, Judgy N
         delete g.__labTxLock;
         const db = await import('../lib/db.ts');
         const repo = await import('../lib/v2/repository.ts');
+
+        const oldPass = await db.one<{
+          gate_passed: boolean;
+          gate_status: string;
+          execution_mode: string;
+          promotable_pr_draft: boolean;
+          promotability_tag: string;
+          gate_reasons: string[];
+        }>(
+          `select gate_passed, gate_status, execution_mode, promotable_pr_draft, promotability_tag, gate_reasons
+           from lab_v2_gepa_proposals where proposal_id = 'old-pass'`,
+        );
+        assert.equal(oldPass?.gate_passed, false);
+        assert.equal(oldPass?.gate_status, 'non_promotable_stub_only');
+        assert.equal(oldPass?.execution_mode, 'stub_only');
+        assert.equal(oldPass?.promotable_pr_draft, false);
+        assert.equal(oldPass?.promotability_tag, 'non_promotable_stub_only');
+        assert.ok(oldPass?.gate_reasons?.includes('non_promotable_stub_only'));
+
+        const oldBlocked = await db.one<{ gate_passed: boolean; gate_status: string }>(
+          `select gate_passed, gate_status from lab_v2_gepa_proposals where proposal_id = 'old-blocked'`,
+        );
+        assert.equal(oldBlocked?.gate_passed, false);
+        assert.equal(oldBlocked?.gate_status, 'blocked_uncalibrated');
+
+        const loadedAfterMig = await repo.loadV2Gepa();
+        const loadedOldPass = loadedAfterMig.proposals.find((p) => p.proposal_id === 'old-pass');
+        assert.equal(loadedOldPass?.gate_passed, false);
+        assert.equal(loadedOldPass?.gate_status, 'non_promotable_stub_only');
 
         // Upgraded gate_status CHECK now accepts non_promotable_stub_only.
         await db.q(

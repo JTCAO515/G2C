@@ -364,6 +364,47 @@ const SCHEMA = [
           execute format('alter table %s drop constraint if exists %I', tbl, con.conname);
         end if;
       end loop;
+      -- Demote legacy PR #3601 gate_passed=true rows lacking real-model verification before adding the composite CHECK.
+      execute format(
+        'update %s
+         set gate_passed = false,
+             gate_status = case
+               when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then ''blocked_critical_regression''
+               when execution_mode = ''real_model_mock_transport'' then ''blocked_uncalibrated''
+               else ''non_promotable_stub_only''
+             end,
+             promotable_pr_draft = false,
+             promotability_tag = case
+               when execution_mode = ''real_model_mock_transport'' then ''real_model_blocked''
+               else ''non_promotable_stub_only''
+             end,
+             gate_reasons = case
+               when jsonb_typeof(gate_reasons) = ''array'' then
+                 case
+                   when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then
+                     case when gate_reasons ? ''blocked_critical_regression'' then gate_reasons else gate_reasons || ''["blocked_critical_regression"]''::jsonb end
+                   when execution_mode = ''real_model_mock_transport'' then
+                     case when gate_reasons ? ''legacy_missing_real_model_evidence'' then gate_reasons else gate_reasons || ''["legacy_missing_real_model_evidence"]''::jsonb end
+                   else
+                     case when gate_reasons ? ''non_promotable_stub_only'' then gate_reasons else gate_reasons || ''["non_promotable_stub_only"]''::jsonb end
+                 end
+               else
+                 case
+                   when execution_mode = ''real_model_mock_transport'' and critical_scenario_regressions > 0 then ''["blocked_critical_regression"]''::jsonb
+                   when execution_mode = ''real_model_mock_transport'' then ''["legacy_missing_real_model_evidence"]''::jsonb
+                   else ''["non_promotable_stub_only"]''::jsonb
+                 end
+             end
+         where gate_passed = true
+           and (
+             gate_status <> ''gate_passed''
+             or execution_mode <> ''real_model_mock_transport''
+             or critical_scenario_regressions is distinct from 0
+             or promotable_pr_draft is distinct from true
+             or promotability_tag <> ''real_model_verified''
+           )',
+        tbl
+      );
       execute format(
         'alter table %s add constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in (''gate_passed'',''non_promotable_stub_only'',''blocked_critical_regression'',''blocked_uncalibrated'',''blocked_goodhart'',''blocked_holdout'',''vetoed'',''dominated''))',
         tbl
