@@ -1,16 +1,26 @@
 // LioLab 2.0 repository: reads from LAB_DB_SCHEMA v2 tables when populated, with honest per-module
 // fallback to the real Python-generated deterministic snapshot (`lab/data/liolab-v2-snapshot.json`).
+import { randomUUID } from 'node:crypto';
 import rawSnapshot from '../../data/liolab-v2-snapshot.json';
 import { json, q, resolveDbSchema, withTransaction } from '../db';
+import { computeCalibrationMetrics } from './calibration';
 import { computeParetoFrontier, sanitizeRunForStorage, stripHoldoutGate } from './scoring';
+import { buildPromotedCaseDraft, computeCaseTextHash, type PromotedDraftInput } from './triage';
 import type {
+  V2BadcaseNormalized,
+  V2CalibrationLabel,
+  V2CalibrationMeta,
+  V2CalibrationSnapshot,
   V2CaseResult,
   V2DataSource,
   V2HoldoutGate,
   V2ModuleSource,
   V2ParetoCandidate,
+  V2PromotedCase,
   V2RunReport,
   V2Snapshot,
+  V2TriageDecision,
+  V2TriageReport,
 } from './types';
 
 export const V2_DAILY_IMPORT_LIMIT = Math.max(1, Number(process.env.LAB_V2_DAILY_IMPORT_LIMIT || 20));
@@ -103,30 +113,91 @@ async function readDbHoldoutGates(): Promise<V2HoldoutGate[] | null> {
   }
 }
 
+async function readDbCalibrationLabels(): Promise<V2CalibrationLabel[] | null> {
+  if (process.env.LAB_CRON_PAUSED === '1') return null;
+  try {
+    const rows = await q<Record<string, any>>(
+      `select * from lab_v2_calibration_labels where split in ('dev', 'val') order by updated_at desc limit 300`,
+    );
+    if (!rows.length) return null;
+    return rows.map((r) => ({
+      label_id: String(r.label_id),
+      case_id: String(r.case_id),
+      split: r.split as 'dev' | 'val',
+      rule_key: String(r.rule_key),
+      judge_id: String(r.judge_id),
+      jt_pass: Boolean(r.jt_pass),
+      judge_pass: Boolean(r.judge_pass),
+      expected_note: String(r.expected_note ?? ''),
+      sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
+      source_ref: r.source_ref ? String(r.source_ref) : null,
+      created_at: r.created_at ? String(r.created_at) : undefined,
+      updated_at: r.updated_at ? String(r.updated_at) : undefined,
+    }));
+  } catch {
+    return null;
+  }
+}
+
+async function readDbCalibrationSnapshots(): Promise<V2CalibrationSnapshot[]> {
+  if (process.env.LAB_CRON_PAUSED === '1') return [];
+  try {
+    const rows = await q<Record<string, any>>(
+      `select * from lab_v2_calibration_snapshots order by created_at desc limit 20`,
+    );
+    return rows.map((r) => ({
+      snapshot_id: String(r.snapshot_id),
+      judge_id: String(r.judge_id),
+      sample_size: Number(r.sample_size ?? 0),
+      signed_sample_size: Number(r.signed_sample_size ?? 0),
+      demo_sample_size: Number(r.demo_sample_size ?? 0),
+      tpr: r.tpr === null || r.tpr === undefined ? null : Number(r.tpr),
+      tnr: r.tnr === null || r.tnr === undefined ? null : Number(r.tnr),
+      balanced_accuracy: r.balanced_accuracy === null || r.balanced_accuracy === undefined ? null : Number(r.balanced_accuracy),
+      cohens_kappa: r.cohens_kappa === null || r.cohens_kappa === undefined ? null : Number(r.cohens_kappa),
+      calibrated: Boolean(r.calibrated),
+      promotion_eligible: Boolean(r.promotion_eligible),
+      blocking_reasons: Array.isArray(r.blocking_reasons) ? r.blocking_reasons : [],
+      per_rule: r.per_rule ?? {},
+      created_at: r.created_at ? String(r.created_at) : undefined,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 export async function loadV2Overview(): Promise<{
   dataSource: V2DataSource;
   runsSource: V2ModuleSource;
   paretoSource: V2ModuleSource;
   holdoutSource: V2ModuleSource;
+  calibrationSource: V2ModuleSource;
+  ablationSource: V2ModuleSource;
   dbSchema: string | null;
   snapshot: V2Snapshot;
   runs: V2RunReport[];
   pareto: V2ParetoCandidate[];
   holdoutGates: V2HoldoutGate[];
+  calibrationMeta: V2CalibrationMeta;
   primaryRun: V2RunReport;
 }> {
   const dbSchema = resolveDbSchema();
-  const [dbRuns, dbPareto, dbHoldout] = await Promise.all([
+  const [dbRuns, dbPareto, dbHoldout, dbCalLabels] = await Promise.all([
     readDbRuns(),
     readDbPareto(),
     readDbHoldoutGates(),
+    readDbCalibrationLabels(),
   ]);
 
   const runsSource: V2ModuleSource = dbRuns && dbRuns.length > 0 ? 'db' : 'snapshot';
   const paretoSource: V2ModuleSource = dbPareto && dbPareto.length > 0 ? 'db' : 'snapshot';
   const holdoutSource: V2ModuleSource = dbHoldout && dbHoldout.length > 0 ? 'db' : 'snapshot';
+  const calibrationSource: V2ModuleSource = dbCalLabels && dbCalLabels.length > 0 ? 'db' : 'snapshot';
+  const ablationSource: V2ModuleSource = 'snapshot';
   const dataSource: V2DataSource =
-    runsSource === 'db' && paretoSource === 'db' && holdoutSource === 'db' ? 'db' : 'snapshot';
+    runsSource === 'db' && paretoSource === 'db' && holdoutSource === 'db' && calibrationSource === 'db'
+      ? 'db'
+      : 'snapshot';
 
   const runs = runsSource === 'db'
     ? dbRuns!
@@ -135,6 +206,9 @@ export async function loadV2Overview(): Promise<{
   const holdoutGates = holdoutSource === 'db'
     ? dbHoldout!
     : BUNDLED_SNAPSHOT.holdout_gates.map((g) => stripHoldoutGate(g as unknown as Record<string, unknown>));
+  const calibrationMeta = calibrationSource === 'db'
+    ? computeCalibrationMetrics(dbCalLabels!)
+    : (BUNDLED_SNAPSHOT.calibration?.summary ?? BUNDLED_SNAPSHOT.rubric_meta);
 
   const primaryRun = runs.find((r) => r.split === 'val' && r.candidate_id === BUNDLED_SNAPSHOT.primary_candidate_id)
     ?? runs.find((r) => r.split === 'dev' && r.candidate_id === BUNDLED_SNAPSHOT.primary_candidate_id)
@@ -145,11 +219,14 @@ export async function loadV2Overview(): Promise<{
     runsSource,
     paretoSource,
     holdoutSource,
+    calibrationSource,
+    ablationSource,
     dbSchema,
-    snapshot: { ...BUNDLED_SNAPSHOT, source: dataSource },
+    snapshot: { ...BUNDLED_SNAPSHOT, source: dataSource, rubric_meta: calibrationMeta },
     runs,
     pareto,
     holdoutGates,
+    calibrationMeta,
     primaryRun,
   };
 }
@@ -334,5 +411,441 @@ export async function importV2Run(input: V2RunReport): Promise<{ ok: true; run_i
       }
     }
     return { ok: true, run_id: run.run_id, stored_cases: storedCases };
+  });
+}
+
+// ---------- W2 (#3585): Golden Calibration Set ----------
+
+export async function loadV2Calibration(): Promise<{
+  source: V2ModuleSource;
+  dbSchema: string | null;
+  meta: V2CalibrationMeta;
+  labels: V2CalibrationLabel[];
+  snapshots: V2CalibrationSnapshot[];
+}> {
+  const dbSchema = resolveDbSchema();
+  const [dbLabels, dbSnapshots] = await Promise.all([
+    readDbCalibrationLabels(),
+    readDbCalibrationSnapshots(),
+  ]);
+  if (dbLabels && dbLabels.length > 0) {
+    return {
+      source: 'db',
+      dbSchema,
+      meta: computeCalibrationMetrics(dbLabels),
+      labels: dbLabels,
+      snapshots: dbSnapshots,
+    };
+  }
+  const demoLabels = (BUNDLED_SNAPSHOT.calibration?.demo_labels ?? []) as V2CalibrationLabel[];
+  const demoMeta = demoLabels.length > 0
+    ? computeCalibrationMetrics(demoLabels)
+    : BUNDLED_SNAPSHOT.rubric_meta;
+  return {
+    source: 'snapshot',
+    dbSchema,
+    meta: demoMeta,
+    labels: demoLabels,
+    snapshots: dbSnapshots,
+  };
+}
+
+async function persistCalibrationSnapshotTx(
+  tx: <R = Record<string, any>>(text: string, params?: unknown[]) => Promise<R[]>,
+  judgeId: string,
+): Promise<{ meta: V2CalibrationMeta; snapshotId: string }> {
+  const rows = await tx<Record<string, any>>(
+    `select * from lab_v2_calibration_labels where split in ('dev', 'val') order by updated_at desc`,
+  );
+  const labels: V2CalibrationLabel[] = rows.map((r) => ({
+    label_id: String(r.label_id),
+    case_id: String(r.case_id),
+    split: r.split as 'dev' | 'val',
+    rule_key: String(r.rule_key),
+    judge_id: String(r.judge_id),
+    jt_pass: Boolean(r.jt_pass),
+    judge_pass: Boolean(r.judge_pass),
+    expected_note: String(r.expected_note ?? ''),
+    sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
+    source_ref: r.source_ref ? String(r.source_ref) : null,
+  }));
+  const meta = computeCalibrationMetrics(labels, { judgeId });
+  const snapshotId = `csnap-${randomUUID().slice(0, 12)}`;
+  await tx(
+    `insert into lab_v2_calibration_snapshots (
+      snapshot_id, judge_id, sample_size, signed_sample_size, demo_sample_size,
+      tpr, tnr, balanced_accuracy, cohens_kappa, calibrated, promotion_eligible,
+      blocking_reasons, per_rule, meta
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,$14::jsonb)`,
+    [
+      snapshotId,
+      meta.judge_id,
+      meta.sample_size,
+      meta.signed_sample_size ?? 0,
+      meta.demo_sample_size ?? 0,
+      meta.tpr,
+      meta.tnr,
+      meta.balanced_accuracy ?? null,
+      meta.cohens_kappa ?? null,
+      meta.calibrated,
+      Boolean(meta.promotion_eligible),
+      json(meta.blocking_reasons ?? []),
+      json(meta.per_rule ?? {}),
+      json(meta),
+    ],
+  );
+  return { meta, snapshotId };
+}
+
+export async function saveCalibrationLabel(
+  label: V2CalibrationLabel,
+): Promise<{ ok: true; label: V2CalibrationLabel; meta: V2CalibrationMeta; snapshot_id: string }> {
+  return withTransaction(async (tx) => {
+    await tx(
+      `insert into lab_v2_calibration_labels (
+        label_id, case_id, split, rule_key, judge_id, jt_pass, judge_pass,
+        expected_note, sample_origin, source_ref, updated_at
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,now())
+      on conflict (case_id, rule_key, judge_id) do update set
+        split = excluded.split,
+        jt_pass = excluded.jt_pass,
+        judge_pass = excluded.judge_pass,
+        expected_note = excluded.expected_note,
+        sample_origin = excluded.sample_origin,
+        source_ref = excluded.source_ref,
+        updated_at = now()`,
+      [
+        label.label_id,
+        label.case_id,
+        label.split,
+        label.rule_key,
+        label.judge_id,
+        label.jt_pass,
+        label.judge_pass,
+        label.expected_note,
+        label.sample_origin,
+        label.source_ref ?? null,
+      ],
+    );
+    const { meta, snapshotId } = await persistCalibrationSnapshotTx(tx, label.judge_id);
+    return { ok: true, label, meta, snapshot_id: snapshotId };
+  });
+}
+
+// ---------- W2 (#3585): Weekly Triage & Promoted Regression Cases ----------
+
+function collectBundledCaseHashes(): Set<string> {
+  const hashes = new Set<string>();
+  for (const run of BUNDLED_SNAPSHOT.runs) {
+    if (run.split === 'sealed_holdout') continue;
+    for (const c of run.cases ?? []) {
+      const firstUser = c.transcript?.[0]?.user;
+      if (typeof firstUser === 'string' && firstUser.trim()) {
+        hashes.add(computeCaseTextHash([firstUser]));
+      }
+    }
+  }
+  return hashes;
+}
+
+export async function loadV2Triage(): Promise<{
+  triageSource: V2ModuleSource;
+  decisionsSource: V2ModuleSource;
+  promotedSource: V2ModuleSource;
+  dbSchema: string | null;
+  report: V2TriageReport;
+  decisions: V2TriageDecision[];
+  promotedCases: V2PromotedCase[];
+}> {
+  const dbSchema = resolveDbSchema();
+  const report: V2TriageReport = BUNDLED_SNAPSHOT.triage ?? {
+    version: 'liolab-triage.1',
+    total_failures: 0,
+    cluster_count: 0,
+    clusters: [],
+    note: '暂无失败聚类记录。',
+  };
+
+  let decisions: V2TriageDecision[] = [];
+  let promotedCases: V2PromotedCase[] = [];
+  let decisionsSource: V2ModuleSource = 'snapshot';
+  let promotedSource: V2ModuleSource = 'snapshot';
+
+  if (process.env.LAB_CRON_PAUSED !== '1') {
+    try {
+      const dRows = await q<Record<string, any>>(
+        `select * from lab_v2_triage_decisions where split in ('dev', 'val') order by updated_at desc limit 200`,
+      );
+      if (dRows.length > 0) {
+        decisionsSource = 'db';
+        decisions = dRows.map((r) => ({
+          decision_id: String(r.decision_id),
+          case_id: String(r.case_id),
+          split: r.split as 'dev' | 'val',
+          candidate_id: String(r.candidate_id ?? ''),
+          failure_tag: String(r.failure_tag ?? ''),
+          jt_pass: Boolean(r.jt_pass),
+          expected_note: String(r.expected_note ?? ''),
+          rule_key: String(r.rule_key ?? '__overall__'),
+          judge_pass: r.judge_pass === null || r.judge_pass === undefined ? null : Boolean(r.judge_pass),
+          source_origin: r.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox',
+          synced_calibration_label_id: r.synced_calibration_label_id ? String(r.synced_calibration_label_id) : null,
+          created_at: r.created_at ? String(r.created_at) : undefined,
+          updated_at: r.updated_at ? String(r.updated_at) : undefined,
+        }));
+      }
+    } catch {
+      decisions = [];
+    }
+    try {
+      const pRows = await q<Record<string, any>>(
+        `select * from lab_v2_promoted_cases where target_split in ('dev', 'val') order by created_at desc limit 200`,
+      );
+      if (pRows.length > 0) {
+        promotedSource = 'db';
+        promotedCases = pRows.map((r) => ({
+          case_id: String(r.case_id),
+          target_split: r.target_split as 'dev' | 'val',
+          source_kind: r.source_kind === 'badcase_import' ? 'badcase_import' : 'triage_promoted',
+          source_ref: String(r.source_ref ?? ''),
+          failure_tag: String(r.failure_tag ?? ''),
+          scenario: String(r.scenario ?? 'general'),
+          locale: String(r.locale ?? 'zh'),
+          risk: r.risk === 'high' ? 'high' : 'normal',
+          title: String(r.title ?? ''),
+          text_sha256: String(r.text_sha256 ?? ''),
+          draft_json: (r.draft_json ?? {}) as Record<string, unknown>,
+          expected_note: String(r.expected_note ?? ''),
+          source_consent_verified: Boolean(r.source_consent_verified),
+          created_at: r.created_at ? String(r.created_at) : undefined,
+        }));
+      }
+    } catch {
+      promotedCases = [];
+    }
+  }
+
+  return {
+    triageSource: 'snapshot',
+    decisionsSource,
+    promotedSource,
+    dbSchema,
+    report,
+    decisions,
+    promotedCases,
+  };
+}
+
+export async function saveTriageDecision(
+  input: Omit<V2TriageDecision, 'decision_id'>,
+  syncToCalibration: boolean,
+): Promise<{
+  ok: true;
+  decision_id: string;
+  synced_calibration_label_id: string | null;
+  calibration_meta: V2CalibrationMeta | null;
+}> {
+  return withTransaction(async (tx) => {
+    const decisionId = `tri-${randomUUID().slice(0, 12)}`;
+    let syncedLabelId: string | null = null;
+    let calMeta: V2CalibrationMeta | null = null;
+
+    if (syncToCalibration && input.judge_pass !== null) {
+      const candidateLabelId = `cal-${decisionId.slice(4)}`;
+      const upserted = await tx<{ label_id: string }>(
+        `insert into lab_v2_calibration_labels (
+          label_id, case_id, split, rule_key, judge_id, jt_pass, judge_pass,
+          expected_note, sample_origin, source_ref, updated_at
+        ) values ($1,$2,$3,$4,'deterministic-rubric-contract-v1',$5,$6,$7,'jt_signed',$8,now())
+        on conflict (case_id, rule_key, judge_id) do update set
+          split = excluded.split,
+          jt_pass = excluded.jt_pass,
+          judge_pass = excluded.judge_pass,
+          expected_note = excluded.expected_note,
+          sample_origin = 'jt_signed',
+          source_ref = excluded.source_ref,
+          updated_at = now()
+        returning label_id`,
+        [
+          candidateLabelId,
+          input.case_id,
+          input.split,
+          input.rule_key,
+          input.jt_pass,
+          input.judge_pass,
+          input.expected_note,
+          `triage:${decisionId}`,
+        ],
+      );
+      syncedLabelId = upserted[0]?.label_id ?? candidateLabelId;
+      const { meta } = await persistCalibrationSnapshotTx(tx, 'deterministic-rubric-contract-v1');
+      calMeta = meta;
+    }
+
+    await tx(
+      `insert into lab_v2_triage_decisions (
+        decision_id, case_id, split, candidate_id, failure_tag, jt_pass,
+        expected_note, rule_key, judge_pass, source_origin, synced_calibration_label_id, updated_at
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,now())`,
+      [
+        decisionId,
+        input.case_id,
+        input.split,
+        input.candidate_id,
+        input.failure_tag,
+        input.jt_pass,
+        input.expected_note,
+        input.rule_key,
+        input.judge_pass,
+        input.source_origin,
+        syncedLabelId,
+      ],
+    );
+
+    return {
+      ok: true,
+      decision_id: decisionId,
+      synced_calibration_label_id: syncedLabelId,
+      calibration_meta: calMeta,
+    };
+  });
+}
+
+export async function promoteTriageCase(
+  input: PromotedDraftInput,
+): Promise<{ ok: true; case: V2PromotedCase } | { ok: false; error: string; status: number }> {
+  const draft = buildPromotedCaseDraft(input);
+  const bundledHashes = collectBundledCaseHashes();
+  if (bundledHashes.has(draft.text_sha256)) {
+    return { ok: false, error: `duplicate_case_contamination:${draft.text_sha256.slice(0, 12)}`, status: 409 };
+  }
+  return withTransaction(async (tx) => {
+    const existing = await tx<{ case_id: string }>(
+      `select case_id from lab_v2_promoted_cases where text_sha256 = $1 or case_id = $2 limit 1`,
+      [draft.text_sha256, draft.case_id],
+    );
+    if (existing.length > 0) {
+      return { ok: false, error: `duplicate_case_contamination:${existing[0].case_id}`, status: 409 };
+    }
+    await tx(
+      `insert into lab_v2_promoted_cases (
+        case_id, target_split, source_kind, source_ref, failure_tag, scenario,
+        locale, risk, title, text_sha256, draft_json, expected_note, source_consent_verified
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,true)`,
+      [
+        draft.case_id,
+        input.target_split,
+        input.source_kind,
+        input.source_ref,
+        input.failure_tag,
+        input.scenario,
+        input.locale,
+        input.risk,
+        input.title,
+        draft.text_sha256,
+        json(draft.draft_json),
+        input.expected_note,
+      ],
+    );
+    return {
+      ok: true,
+      case: {
+        case_id: draft.case_id,
+        target_split: input.target_split,
+        source_kind: input.source_kind,
+        source_ref: input.source_ref,
+        failure_tag: input.failure_tag,
+        scenario: input.scenario,
+        locale: input.locale,
+        risk: input.risk,
+        title: input.title,
+        text_sha256: draft.text_sha256,
+        draft_json: draft.draft_json,
+        expected_note: input.expected_note,
+        source_consent_verified: true,
+      },
+    };
+  });
+}
+
+export async function importBadcaseToTriage(
+  badcase: V2BadcaseNormalized,
+): Promise<{ ok: true; promoted: V2PromotedCase; decision_id: string } | { ok: false; error: string; status: number }> {
+  const bundledHashes = collectBundledCaseHashes();
+  if (bundledHashes.has(badcase.text_sha256)) {
+    return { ok: false, error: `duplicate_case_contamination:${badcase.text_sha256.slice(0, 12)}`, status: 409 };
+  }
+  const draft = buildPromotedCaseDraft({
+    target_split: badcase.target_split,
+    source_kind: 'badcase_import',
+    source_ref: badcase.badcase_id,
+    failure_tag: badcase.failure_tag,
+    scenario: badcase.scenario,
+    locale: badcase.locale,
+    risk: badcase.risk,
+    title: badcase.title,
+    turns: badcase.turns,
+    expected_note: badcase.expected_note,
+  });
+  return withTransaction(async (tx) => {
+    const existing = await tx<{ case_id: string }>(
+      `select case_id from lab_v2_promoted_cases where text_sha256 = $1 or case_id = $2 limit 1`,
+      [draft.text_sha256, draft.case_id],
+    );
+    if (existing.length > 0) {
+      return { ok: false, error: `duplicate_case_contamination:${existing[0].case_id}`, status: 409 };
+    }
+    await tx(
+      `insert into lab_v2_promoted_cases (
+        case_id, target_split, source_kind, source_ref, failure_tag, scenario,
+        locale, risk, title, text_sha256, draft_json, expected_note, source_consent_verified
+      ) values ($1,$2,'badcase_import',$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,true)`,
+      [
+        draft.case_id,
+        badcase.target_split,
+        badcase.badcase_id,
+        badcase.failure_tag,
+        badcase.scenario,
+        badcase.locale,
+        badcase.risk,
+        badcase.title,
+        draft.text_sha256,
+        json(draft.draft_json),
+        badcase.expected_note,
+      ],
+    );
+    const decisionId = `tri-bc-${randomUUID().slice(0, 10)}`;
+    await tx(
+      `insert into lab_v2_triage_decisions (
+        decision_id, case_id, split, candidate_id, failure_tag, jt_pass,
+        expected_note, rule_key, judge_pass, source_origin, updated_at
+      ) values ($1,$2,$3,'ow3-live',$4,false,$5,'__overall__',null,'badcase_import',now())`,
+      [
+        decisionId,
+        draft.case_id,
+        badcase.target_split,
+        badcase.failure_tag,
+        badcase.expected_note,
+      ],
+    );
+    return {
+      ok: true,
+      decision_id: decisionId,
+      promoted: {
+        case_id: draft.case_id,
+        target_split: badcase.target_split,
+        source_kind: 'badcase_import',
+        source_ref: badcase.badcase_id,
+        failure_tag: badcase.failure_tag,
+        scenario: badcase.scenario,
+        locale: badcase.locale,
+        risk: badcase.risk,
+        title: badcase.title,
+        text_sha256: draft.text_sha256,
+        draft_json: draft.draft_json,
+        expected_note: badcase.expected_note,
+        source_consent_verified: true,
+      },
+    };
   });
 }

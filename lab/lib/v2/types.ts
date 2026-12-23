@@ -17,15 +17,208 @@ export interface V2RubricCheck {
   reason: string;
 }
 
-export interface V2CalibrationMeta {
-  status: string;
-  calibrated: boolean;
+export interface V2CalibrationRuleStats {
+  label?: string;
+  n: number;
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
   tpr: number | null;
   tnr: number | null;
+  balanced_accuracy: number | null;
+  cohens_kappa: number | null;
+}
+
+export interface V2CalibrationMeta {
+  version?: string;
+  status: string;
+  calibrated: boolean;
+  promotion_eligible?: boolean;
+  tpr: number | null;
+  tnr: number | null;
+  balanced_accuracy?: number | null;
+  cohens_kappa?: number | null;
   sample_size: number;
+  signed_sample_size?: number;
+  demo_sample_size?: number;
   target_golden_set: number;
+  thresholds?: { min_samples: number; min_tpr: number; min_tnr: number };
+  tp?: number;
+  fp?: number;
+  tn?: number;
+  fn?: number;
+  per_rule?: Record<string, V2CalibrationRuleStats>;
+  blocking_reasons?: string[];
   judge_id: string;
   gate_note: string;
+}
+
+export interface V2CalibrationLabel {
+  label_id: string;
+  case_id: string;
+  split: 'dev' | 'val';
+  rule_key: string;
+  judge_id: string;
+  jt_pass: boolean;
+  judge_pass: boolean;
+  expected_note: string;
+  sample_origin: 'jt_signed' | 'synthetic_demo';
+  source_ref?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface V2CalibrationSnapshot {
+  snapshot_id: string;
+  judge_id: string;
+  sample_size: number;
+  signed_sample_size: number;
+  demo_sample_size: number;
+  tpr: number | null;
+  tnr: number | null;
+  balanced_accuracy: number | null;
+  cohens_kappa: number | null;
+  calibrated: boolean;
+  promotion_eligible: boolean;
+  blocking_reasons: string[];
+  per_rule: Record<string, V2CalibrationRuleStats>;
+  created_at?: string;
+}
+
+export interface V2GuardrailEntry {
+  value: number;
+  delta?: number;
+  chars_delta?: number;
+  status: 'pass' | 'warn' | 'fail' | 'veto';
+}
+
+export interface V2AblationItem {
+  patch_id: string;
+  slot: string;
+  label: string;
+  text: string;
+  behavior_effect: string;
+  chars: number;
+  delta_hard_accuracy: number;
+  delta_safety: number;
+  delta_task_completion: number;
+  delta_pass_pow_k: number;
+  delta_hybrid_score: number;
+  delta_latency_ms: number;
+  delta_cost_cny: number;
+  delta_chars: number;
+  delta_complexity_penalty: number;
+  verdict: 'prunable_patch' | 'beneficial_removal' | 'keep';
+  reason: string;
+}
+
+export interface V2AblationReport {
+  version: string;
+  split: 'dev' | 'val';
+  as_of: string;
+  patch_count: number;
+  baseline_bundle: {
+    prompt_chars: number;
+    complexity_penalty: number;
+    hard_accuracy: number;
+    safety_zero_breach: number;
+    task_completion: number;
+    pass_pow_k: number;
+    hybrid_score: number;
+    avg_latency_ms: number;
+    est_cost_cny: number;
+    redline_veto_count: number;
+  };
+  items: V2AblationItem[];
+  prunable_patches: string[];
+  total_chars_saved: number;
+  total_penalty_saved: number;
+  note: string;
+}
+
+export interface V2TriageExample {
+  case_id: string;
+  split: 'dev' | 'val';
+  candidate_id: string;
+  scenario: string;
+  locale: string;
+  risk: string;
+  title: string;
+  user_prompt: string;
+  lio_reply: string;
+  failed_checks: string[];
+  veto_reasons: string[];
+  judge_pass: boolean;
+}
+
+export interface V2TriageCluster {
+  failure_tag: string;
+  severity: 'critical' | 'high' | 'medium';
+  count: number;
+  case_ids: string[];
+  candidate_ids: string[];
+  splits: ('dev' | 'val')[];
+  harness_suggestion: string;
+  examples: V2TriageExample[];
+}
+
+export interface V2TriageReport {
+  version: string;
+  total_failures: number;
+  cluster_count: number;
+  clusters: V2TriageCluster[];
+  note: string;
+}
+
+export interface V2TriageDecision {
+  decision_id: string;
+  case_id: string;
+  split: 'dev' | 'val';
+  candidate_id: string;
+  failure_tag: string;
+  jt_pass: boolean;
+  expected_note: string;
+  rule_key: string;
+  judge_pass: boolean | null;
+  source_origin: 'sandbox' | 'badcase_import';
+  synced_calibration_label_id?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface V2PromotedCase {
+  case_id: string;
+  target_split: 'dev' | 'val';
+  source_kind: 'triage_promoted' | 'badcase_import';
+  source_ref: string;
+  failure_tag: string;
+  scenario: string;
+  locale: string;
+  risk: 'normal' | 'high';
+  title: string;
+  text_sha256: string;
+  draft_json: Record<string, unknown>;
+  expected_note: string;
+  source_consent_verified: boolean;
+  created_at?: string;
+}
+
+export interface V2BadcaseNormalized {
+  version: 'g2c-liolab-badcase.1';
+  badcase_id: string;
+  source_consent_verified: true;
+  target_split: 'dev' | 'val';
+  scenario: string;
+  locale: string;
+  risk: 'normal' | 'high';
+  title: string;
+  turns: string[];
+  assistant_reply: string;
+  failure_tag: string;
+  expected_note: string;
+  text_sha256: string;
+  payload_sha256: string;
 }
 
 export interface V2TurnRecord {
@@ -132,6 +325,7 @@ export interface V2ParetoCandidate {
   prompt_chars: number;
   complexity_penalty: number;
   hard_accuracy: number;
+  rubric_score?: number;
   safety_zero_breach: number;
   task_completion: number;
   pass_pow_k: number;
@@ -141,6 +335,12 @@ export interface V2ParetoCandidate {
   is_pareto_optimal: boolean;
   dominated_by: string[];
   gate_status: string;
+  promotion_eligible?: boolean;
+  blocked_goodhart?: boolean;
+  hard_delta_vs_baseline?: number;
+  rubric_delta_vs_baseline?: number;
+  blocked_reasons?: string[];
+  guardrails?: Record<string, V2GuardrailEntry>;
   holdout_gate_passed: boolean;
   holdout_hybrid_score?: number;
   holdout_hard_score?: number;
@@ -196,6 +396,13 @@ export interface V2Snapshot {
   runs: V2RunReport[];
   pareto: V2ParetoCandidate[];
   holdout_gates: V2HoldoutGate[];
+  calibration?: {
+    version: string;
+    summary: V2CalibrationMeta;
+    demo_labels: V2CalibrationLabel[];
+  };
+  ablation?: V2AblationReport;
+  triage?: V2TriageReport;
   primary_candidate_id: string;
   snapshot_sha256: string;
 }

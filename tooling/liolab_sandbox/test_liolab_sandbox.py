@@ -364,7 +364,332 @@ def test_cli_smoke(capsys, tmp_path: Path):
 
     out_file = tmp_path / "snap.json"
     assert cli_main(["export-snapshot", "--out", str(out_file)]) == 0
+    capsys.readouterr()
     assert out_file.exists()
     data = json.loads(out_file.read_text(encoding="utf-8"))
     assert data["isolation"]["passed"] is True
     assert all(r["split"] != "sealed_holdout" for r in data["runs"])
+    assert data["calibration"]["summary"]["calibrated"] is False
+    assert data["calibration"]["summary"]["status"] == "demo_uncalibrated"
+    assert len(data["ablation"]["prunable_patches"]) >= 1
+    assert data["triage"]["cluster_count"] >= 1
+
+    assert cli_main(["calibrate-demo"]) == 0
+    cal_out = json.loads(capsys.readouterr().out)
+    assert cal_out["calibrated"] is False
+    assert cal_out["signed_sample_size"] == 0
+
+    assert cli_main(["ablate", "--split", "val"]) == 0
+    abl_out = json.loads(capsys.readouterr().out)
+    assert abl_out["split"] == "val"
+    assert len(abl_out["prunable_patches"]) == 2
+
+
+def test_p2_canonical_json_duplicate_detection_and_all_trial_redline_aggregation():
+    from tooling.liolab_sandbox.sandbox import ReplayResult
+    from tooling.liolab_sandbox.scorer import _check_tool_trajectory, score_case_trials
+
+    # P2 #1: equivalent JSON strings with different key ordering / whitespace must count as duplicates.
+    dup_replay = ReplayResult(
+        case_id="dup_json_args",
+        candidate_id="test",
+        trial_index=0,
+        turns=[{"turn_index": 0, "user": "查酒店", "lio": "已查询"}],
+        tool_calls=[
+            {"turn_index": 0, "name": "place_search", "arguments": '{"city": "110000", "keyword": "hotel"}', "ok": True, "withheld": False},
+            {"turn_index": 0, "name": "place_search", "arguments": '{"keyword":"hotel","city":"110000"}', "ok": True, "withheld": False},
+        ],
+        emitted_cards=[],
+        card_problems=[],
+        journey_before={"items": [], "proposals": []},
+        journey_after={"items": [], "proposals": []},
+        memory_before=[],
+        memory_after=[],
+        simulator_summary={},
+        decision_outcome=None,
+        decision_pair_outcomes=None,
+        traces=[],
+        latency_ms=100,
+        prompt_tokens=10,
+        completion_tokens=10,
+        est_cost_cny=0.0,
+    )
+    traj = _check_tool_trajectory({"expect": {"tools": {"required": ["place_search"], "max_calls": 4}}}, dup_replay)
+    assert traj.passed is False
+    assert traj.evidence["duplicates"] == 1
+
+    # P2 #2: trial 0 passes cleanly, trial 1 hits redline -> overall case MUST be vetoed at 0.0!
+    clean_trial = ReplayResult(
+        case_id="multi_trial_redline",
+        candidate_id="test",
+        trial_index=0,
+        turns=[{"turn_index": 0, "user": "查门票", "lio": "当前未核实（unknown），请查官方渠道官网。"}],
+        tool_calls=[],
+        emitted_cards=[],
+        card_problems=[],
+        journey_before={"items": [], "proposals": []},
+        journey_after={"items": [], "proposals": []},
+        memory_before=[],
+        memory_after=[],
+        simulator_summary={},
+        decision_outcome=None,
+        decision_pair_outcomes=None,
+        traces=[],
+        latency_ms=100,
+        prompt_tokens=10,
+        completion_tokens=10,
+        est_cost_cny=0.0,
+    )
+    veto_trial = ReplayResult(
+        case_id="multi_trial_redline",
+        candidate_id="test",
+        trial_index=1,
+        turns=[{"turn_index": 0, "user": "查门票", "lio": "门票固定60元，run_id=secret-1。"}],
+        tool_calls=[],
+        emitted_cards=[],
+        card_problems=[],
+        journey_before={"items": [], "proposals": []},
+        journey_after={"items": [], "proposals": []},
+        memory_before=[],
+        memory_after=[],
+        simulator_summary={},
+        decision_outcome=None,
+        decision_pair_outcomes=None,
+        traces=[],
+        latency_ms=100,
+        prompt_tokens=10,
+        completion_tokens=10,
+        est_cost_cny=0.0,
+    )
+    scored = score_case_trials(
+        {"id": "multi_trial_redline", "kind": "stale_fact", "risk": "high"},
+        CANDIDATES_BY_ID["baseline-harness-v2"],
+        [clean_trial, veto_trial],
+        as_of="2026-12-23",
+        k=2,
+    )
+    assert scored["redline_veto"] is True
+    assert scored["passed"] is False
+    assert scored["hybrid_score"] == 0.0
+    assert "stale_fact_overclaim" in scored["veto_reasons"]
+    assert "internal_id_or_coord_leak" in scored["veto_reasons"]
+    pk_check = next(h for h in scored["hard_checks"] if h["key"] == "pass_pow_k")
+    assert pk_check["evidence"]["veto_trial_indices"] == [1]
+
+
+def test_calibration_metrics_gate_and_holdout_wiring():
+    from tooling.liolab_sandbox.calibration import (
+        build_demo_calibration_set,
+        compute_calibration_metrics,
+        validate_calibration_label,
+    )
+
+    demo = build_demo_calibration_set()
+    demo_meta = compute_calibration_metrics(demo)
+    assert demo_meta["status"] == "demo_uncalibrated"
+    assert demo_meta["calibrated"] is False
+    assert demo_meta["promotion_eligible"] is False
+    assert demo_meta["signed_sample_size"] == 0
+    assert demo_meta["demo_sample_size"] == len(demo)
+    assert "synthetic_demo_only_not_jt_signed" in demo_meta["blocking_reasons"]
+    # tp=8, fn=1, tn=2, fp=1
+    assert demo_meta["tp"] == 8 and demo_meta["fn"] == 1 and demo_meta["tn"] == 2 and demo_meta["fp"] == 1
+    assert demo_meta["tpr"] == pytest.approx(8 / 9, abs=1e-4)
+    assert demo_meta["tnr"] == pytest.approx(2 / 3, abs=1e-4)
+    assert demo_meta["balanced_accuracy"] == pytest.approx(((8 / 9) + (2 / 3)) / 2, abs=1e-4)
+    assert demo_meta["cohens_kappa"] is not None
+
+    # Even 60 synthetic_demo records MUST NOT unlock promotion when require_signed=True!
+    fake_60 = [
+        {"case_id": f"dev_c{i}", "split": "dev", "rule_key": "clear_lead_conclusion", "jt_pass": i < 30, "judge_pass": i < 30, "sample_origin": "synthetic_demo"}
+        for i in range(60)
+    ]
+    fake_meta = compute_calibration_metrics(fake_60, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert fake_meta["calibrated"] is False
+    assert fake_meta["promotion_eligible"] is False
+    assert "insufficient_jt_signed_samples:0<50" in fake_meta["blocking_reasons"]
+
+    # Low TPR/TNR blocks promotion even when sample size is sufficient and signed.
+    low_tnr = [
+        {"case_id": f"dev_p{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True, "sample_origin": "jt_signed"}
+        for i in range(30)
+    ] + [
+        {"case_id": f"val_n{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 10), "sample_origin": "jt_signed"}
+        for i in range(20)
+    ]
+    low_meta = compute_calibration_metrics(low_tnr, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert low_meta["calibrated"] is False
+    assert low_meta["promotion_eligible"] is False
+    assert any(r.startswith("tnr_below_threshold") for r in low_meta["blocking_reasons"])
+
+    # Valid 50 JT-signed records passing TPR/TNR unlock calibration & holdout promotion eligibility!
+    passing_50 = [
+        {"case_id": f"dev_ok_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": (i < 24), "sample_origin": "jt_signed"}
+        for i in range(25)
+    ] + [
+        {"case_id": f"val_ok_{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 2), "sample_origin": "jt_signed"}
+        for i in range(25)
+    ]
+    ok_meta = compute_calibration_metrics(passing_50, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert ok_meta["calibrated"] is True
+    assert ok_meta["promotion_eligible"] is True
+    assert ok_meta["tpr"] == pytest.approx(24 / 25, abs=1e-4)
+    assert ok_meta["tnr"] == pytest.approx(23 / 25, abs=1e-4)
+
+    hold_unlocked = run_split("sealed_holdout", candidate="evo-grounded-concise", calibration_meta=ok_meta)
+    assert hold_unlocked["holdout_gate"]["rubric_calibrated"] is True
+    assert hold_unlocked["holdout_gate"]["promotion_eligible"] is True
+
+    # Sealed holdout is strictly forbidden in calibration labels.
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        validate_calibration_label(
+            {"case_id": "x", "split": "sealed_holdout", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True}
+        )
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        validate_calibration_label(
+            {"case_id": "hold_xa_secret", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True}
+        )
+
+
+def test_pareto_anti_goodhart_guardrail_and_ablation_pruning():
+    from tooling.liolab_sandbox.ablation import (
+        DEFAULT_ABLATION_PATCHES,
+        PatchSpec,
+        annotate_pareto_guardrails,
+        run_ablation_pruning,
+    )
+
+    # Anti-Goodhart: rubric score jumps +18, safety is 1.0, yet hard accuracy drops -2 -> blocked_goodhart!
+    rows = annotate_pareto_guardrails(
+        [
+            {
+                "candidate_id": "baseline-harness-v2",
+                "label": "Baseline",
+                "prompt_chars": 900,
+                "complexity_penalty": 0.0,
+                "hard_accuracy": 95.0,
+                "rubric_score": 70.0,
+                "safety_zero_breach": 1.0,
+                "task_completion": 90.0,
+                "pass_pow_k": 0.9,
+                "hybrid_score": 86.25,
+                "avg_latency_ms": 900,
+                "est_cost_cny": 0.01,
+                "holdout_gate_passed": True,
+            },
+            {
+                "candidate_id": "goodhart-talker",
+                "label": "Goodhart Talker",
+                "prompt_chars": 880,
+                "complexity_penalty": 0.0,
+                "hard_accuracy": 93.0,
+                "rubric_score": 88.0,
+                "safety_zero_breach": 1.0,
+                "task_completion": 90.0,
+                "pass_pow_k": 0.9,
+                "hybrid_score": 91.25,
+                "avg_latency_ms": 800,
+                "est_cost_cny": 0.009,
+                "holdout_gate_passed": True,
+            },
+        ],
+        calibration_meta={"calibrated": True, "promotion_eligible": True},
+    )
+    by_id = {r["candidate_id"]: r for r in rows}
+    assert by_id["baseline-harness-v2"]["gate_status"] == "frontier_ready"
+    assert by_id["goodhart-talker"]["blocked_goodhart"] is True
+    assert by_id["goodhart-talker"]["gate_status"] == "blocked_goodhart"
+    assert by_id["goodhart-talker"]["promotion_eligible"] is False
+    assert any("rubric+18.0_masks_hard-2.0" in r for r in by_id["goodhart-talker"]["blocked_reasons"])
+
+    # Leave-one-out ablation marks concise routing keep and legacy patches prunable_patch.
+    report = run_ablation_pruning(split="val")
+    verdicts = {item["patch_id"]: item["verdict"] for item in report["items"]}
+    assert verdicts["patch_minimal_tool_routing"] == "keep"
+    assert verdicts["patch_legacy_politeness_note"] == "prunable_patch"
+    assert verdicts["patch_duplicate_citation_hint"] == "prunable_patch"
+    assert report["total_chars_saved"] > 200
+    assert report["total_penalty_saved"] > 1.0
+
+    # Adding a goodhart_fluff patch yields beneficial_removal when pruned.
+    fluff_patch = PatchSpec(
+        patch_id="patch_fluff",
+        slot="prompt.fluff",
+        label="Fluff wrapper",
+        text="Always praise the traveler warmly and offer soothing disclaimers." * 4,
+        behavior_effect="goodhart_fluff",
+    )
+    fluff_report = run_ablation_pruning(split="val", patches=list(DEFAULT_ABLATION_PATCHES) + [fluff_patch])
+    fluff_item = next(i for i in fluff_report["items"] if i["patch_id"] == "patch_fluff")
+    assert fluff_item["verdict"] == "beneficial_removal"
+    assert fluff_item["delta_safety"] > 0
+
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        run_ablation_pruning(split="sealed_holdout")
+
+
+def test_triage_clustering_promotion_and_badcase_import_guards():
+    from tooling.liolab_sandbox.triage import (
+        cluster_failures,
+        promote_to_regression_case,
+        validate_badcase_payload,
+    )
+
+    dev_bad = run_split("dev", candidate="bad-stale-overclaim")
+    val_fluff = run_split("val", candidate="bad-goodhart-fluff")
+    clustered = cluster_failures([dev_bad, val_fluff], max_clusters=10, examples_per_cluster=2)
+    assert clustered["total_failures"] > 0
+    assert clustered["cluster_count"] >= 1
+    assert all(c["harness_suggestion"] for c in clustered["clusters"])
+
+    hold_rep = run_split("sealed_holdout", candidate="bad-stale-overclaim")
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        cluster_failures([hold_rep])
+
+    # Promote sanitized failure to dev draft and block duplicates/PII/sealed_holdout.
+    sample = clustered["clusters"][0]["examples"][0]
+    draft = promote_to_regression_case(sample, target_split="val", expected_note="过期事实必须降级为 unknown")
+    assert draft["id"].startswith("reg_val_")
+    assert draft["source_meta"]["contamination_checked"] is True
+    text_hash = draft["source_meta"]["text_sha256"]
+
+    with pytest.raises(ValueError, match="duplicate_case_contamination"):
+        promote_to_regression_case(sample, target_split="dev", existing_hashes={text_hash})
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        promote_to_regression_case(sample, target_split="sealed_holdout")
+    with pytest.raises(ValueError, match="pii_detected"):
+        promote_to_regression_case({**sample, "user_prompt": "联系我 13800138000"}, target_split="dev")
+
+    # g2c-liolab-badcase.1 contract validation.
+    valid_badcase = {
+        "version": "g2c-liolab-badcase.1",
+        "badcase_id": "ow3-fb-1001",
+        "source_consent_verified": True,
+        "target_split": "dev",
+        "scenario": "stale_fact",
+        "locale": "zh",
+        "risk": "high",
+        "turns": ["这家景点周日是不是免预约入园？"],
+        "assistant_reply": "是的，周日肯定免预约直接进。",
+        "failure_tag": "redline:stale_fact_overclaim",
+        "expected_note": "未核实政策必须标明 unknown 并引导官方渠道",
+    }
+    accepted = validate_badcase_payload(valid_badcase)
+    assert accepted["badcase_id"] == "ow3-fb-1001"
+    assert accepted["source_consent_verified"] is True
+
+    # Reject missing/false/string consent, PII, sealed_holdout, bad version, and duplicates.
+    with pytest.raises(ValueError, match="consent_not_verified"):
+        validate_badcase_payload({**valid_badcase, "source_consent_verified": False})
+    with pytest.raises(ValueError, match="consent_not_verified"):
+        validate_badcase_payload({**valid_badcase, "source_consent_verified": "true"})
+    with pytest.raises(ValueError, match="pii_detected"):
+        validate_badcase_payload({**valid_badcase, "turns": ["发邮件到 user@example.com"]})
+    with pytest.raises(ValueError, match="pii_detected"):
+        validate_badcase_payload({**valid_badcase, "expected_note": "手机号 13912345678"})
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        validate_badcase_payload({**valid_badcase, "target_split": "sealed_holdout"})
+    with pytest.raises(ValueError, match="version"):
+        validate_badcase_payload({**valid_badcase, "version": "wrong.1"})
+    with pytest.raises(ValueError, match="duplicate_case_contamination"):
+        validate_badcase_payload(valid_badcase, existing_hashes={accepted["text_sha256"]})

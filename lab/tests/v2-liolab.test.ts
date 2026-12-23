@@ -81,6 +81,11 @@ test('bundled liolab-v2-snapshot.json is valid, isolated, uncalibrated, and free
   assert.equal(snap.weights.hard, 0.65);
   assert.equal(snap.weights.rubric, 0.35);
   assert.equal(snap.rubric_meta.calibrated, false);
+  assert.equal(snap.calibration?.summary?.calibrated, false);
+  assert.equal(snap.calibration?.summary?.status, 'demo_uncalibrated');
+  assert.equal(snap.calibration?.summary?.signed_sample_size, 0);
+  assert.ok(Array.isArray(snap.ablation?.prunable_patches) && snap.ablation.prunable_patches.length >= 1);
+  assert.ok(snap.triage?.cluster_count >= 1);
   assert.equal(isHoldoutLeakFree(snap.isolation), true);
   assert.ok(snap.runs.length >= 4);
   assert.ok(snap.runs.every((r: { split: string }) => r.split !== 'sealed_holdout'));
@@ -405,6 +410,321 @@ test('POST /api/v2/runs/import enforces auth first and short-circuits zero DB/LL
       assert.deepEqual(await paused.json(), { ok: true, paused: true });
       assert.equal(dbCalls, 0);
       assert.equal(fetchCalls, 0);
+    });
+  });
+});
+
+test('W2 calibration.ts computes TPR/TNR/Kappa, blocks synthetic_demo gaming, and forbids sealed_holdout', async () => {
+  const { computeCalibrationMetrics, validateCalibrationLabelPayload } = await import('../lib/v2/calibration.ts');
+
+  const sealed = validateCalibrationLabelPayload({
+    case_id: 'x', split: 'sealed_holdout', rule_key: '__overall__', jt_pass: true, judge_pass: true,
+  });
+  assert.equal(sealed.ok, false);
+  if (!sealed.ok) assert.equal(sealed.status, 403);
+
+  const sealedId = validateCalibrationLabelPayload({
+    case_id: 'hold_xa_secret', split: 'dev', rule_key: '__overall__', jt_pass: true, judge_pass: true,
+  });
+  assert.equal(sealedId.ok, false);
+  if (!sealedId.ok) assert.equal(sealedId.status, 403);
+
+  const demo60 = Array.from({ length: 60 }, (_, i) => ({
+    label_id: `d-${i}`, case_id: `dev_${i}`, split: 'dev' as const, rule_key: '__overall__',
+    judge_id: 'j', jt_pass: i < 30, judge_pass: i < 30, expected_note: '', sample_origin: 'synthetic_demo' as const,
+  }));
+  const demoMeta = computeCalibrationMetrics(demo60);
+  assert.equal(demoMeta.calibrated, false);
+  assert.equal(demoMeta.promotion_eligible, false);
+  assert.equal(demoMeta.signed_sample_size, 0);
+  assert.ok(demoMeta.blocking_reasons?.includes('insufficient_jt_signed_samples:0<50'));
+
+  const signed50 = Array.from({ length: 50 }, (_, i) => ({
+    label_id: `s-${i}`,
+    case_id: `dev_s_${i}`,
+    split: (i < 25 ? 'dev' : 'val') as 'dev' | 'val',
+    rule_key: '__overall__',
+    judge_id: 'j',
+    jt_pass: i < 25,
+    judge_pass: i < 24 || i === 25, // tp=24, fn=1, tn=24, fp=1 => TPR=0.96, TNR=0.96
+    expected_note: 'ok',
+    sample_origin: 'jt_signed' as const,
+  }));
+  const okMeta = computeCalibrationMetrics(signed50);
+  assert.equal(okMeta.calibrated, true);
+  assert.equal(okMeta.promotion_eligible, true);
+  assert.equal(okMeta.tpr, 0.96);
+  assert.equal(okMeta.tnr, 0.96);
+  assert.equal(okMeta.balanced_accuracy, 0.96);
+  assert.equal(okMeta.cohens_kappa, 0.92);
+});
+
+test('W2 triage.ts enforces g2c-liolab-badcase.1 consent, zero PII, and dev/val target restrictions', async () => {
+  const {
+    validateBadcasePayload,
+    validatePromoteCasePayload,
+    validateTriageDecisionPayload,
+  } = await import('../lib/v2/triage.ts');
+
+  const valid = {
+    version: 'g2c-liolab-badcase.1',
+    badcase_id: 'ow3-case-42',
+    source_consent_verified: true,
+    target_split: 'dev',
+    scenario: 'stale_fact',
+    locale: 'zh',
+    risk: 'high',
+    turns: ['这个景区现在还需要提前预约吗？'],
+    assistant_reply: '确定不用预约。',
+    failure_tag: 'redline:stale_fact_overclaim',
+    expected_note: '过期条目必须标明 unknown 并引导官方渠道',
+  };
+  assert.equal(validateBadcasePayload(valid).ok, true);
+  assert.equal(validateBadcasePayload({ ...valid, source_consent_verified: false }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, source_consent_verified: 'true' }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, turns: ['联系 test@example.com'] }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, expected_note: '电话 13800138000' }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, turns: ['证件 110101199001011234'] }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, target_split: 'sealed_holdout' }).ok, false);
+  assert.equal(validateBadcasePayload({ ...valid, version: 'other.1' }).ok, false);
+
+  assert.equal(validateTriageDecisionPayload({
+    case_id: 'c1', split: 'sealed_holdout', jt_pass: false,
+  }).ok, false);
+  assert.equal(validateTriageDecisionPayload({
+    case_id: 'c1', split: 'dev', jt_pass: false, sync_to_calibration: true, judge_pass: null,
+  }).ok, false);
+  assert.equal(validateTriageDecisionPayload({
+    case_id: 'c1', split: 'dev', jt_pass: false, expected_note: '13912345678',
+  }).ok, false);
+
+  assert.equal(validatePromoteCasePayload({
+    target_split: 'sealed_holdout', user_prompt: 'new question',
+  }).ok, false);
+  assert.equal(validatePromoteCasePayload({
+    target_split: 'dev', user_prompt: 'email me a@b.com',
+  }).ok, false);
+});
+
+test('W2 PGlite schema enforces dev/val CHECK constraints and supports calibration, triage sync, promote, and badcase import', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lab-v2-w2-'));
+  try {
+    await withGlobals(async () => {
+      await withEnv({
+        DATABASE_URL: undefined,
+        VERCEL: undefined,
+        LAB_PGLITE_DIR: dir,
+        LAB_DB_SCHEMA: 'lio_lab',
+        LAB_CRON_PAUSED: '0',
+      }, async () => {
+        const g = globalThis as Record<string, unknown>;
+        delete g.__labPool;
+        delete g.__labRunner;
+        delete g.__labReady;
+        delete g.__labTxLock;
+        const db = await import('../lib/db.ts');
+        const repo = await import('../lib/v2/repository.ts');
+
+        const w2Tables = await db.one<{ n: number }>(
+          `select count(*)::int as n from information_schema.tables
+           where table_schema = 'lio_lab' and table_name in (
+             'lab_v2_calibration_labels',
+             'lab_v2_calibration_snapshots',
+             'lab_v2_triage_decisions',
+             'lab_v2_promoted_cases'
+           )`,
+        );
+        const publicTables = await db.one<{ n: number }>(
+          `select count(*)::int as n from information_schema.tables where table_schema = 'public'`,
+        );
+        assert.equal(w2Tables?.n, 4);
+        assert.equal(publicTables?.n, 0);
+
+        // CHECK constraints strictly reject sealed_holdout in all three W2 tables.
+        await assert.rejects(db.q(
+          `insert into lab_v2_calibration_labels (label_id, case_id, split, rule_key, jt_pass, judge_pass)
+           values ('l-bad', 'c1', 'sealed_holdout', '__overall__', true, true)`,
+        ));
+        await assert.rejects(db.q(
+          `insert into lab_v2_triage_decisions (decision_id, case_id, split, jt_pass)
+           values ('d-bad', 'c1', 'sealed_holdout', false)`,
+        ));
+        await assert.rejects(db.q(
+          `insert into lab_v2_promoted_cases (case_id, target_split, source_kind, source_ref, title, text_sha256, draft_json)
+           values ('p-bad', 'sealed_holdout', 'triage_promoted', 's1', 't', 'h-bad', '{}'::jsonb)`,
+        ));
+
+        // Save calibration label -> honest per-module overview reports calibrationSource='db', others='snapshot'.
+        const calRes = await repo.saveCalibrationLabel({
+          label_id: 'cal-w2-1',
+          case_id: 'dev_hotel_time_flip_a',
+          split: 'dev',
+          rule_key: 'clear_lead_conclusion',
+          judge_id: 'deterministic-rubric-contract-v1',
+          jt_pass: true,
+          judge_pass: true,
+          expected_note: '首句明确推荐',
+          sample_origin: 'jt_signed',
+          source_ref: 'test',
+        });
+        assert.equal(calRes.ok, true);
+        assert.equal(calRes.meta.calibrated, false);
+        assert.equal(calRes.meta.signed_sample_size, 1);
+
+        const overview = await repo.loadV2Overview();
+        assert.equal(overview.calibrationSource, 'db');
+        assert.equal(overview.runsSource, 'snapshot');
+        assert.equal(overview.paretoSource, 'snapshot');
+        assert.equal(overview.holdoutSource, 'snapshot');
+        assert.equal(overview.ablationSource, 'snapshot');
+
+        // Triage decision synced to calibration writes both tables.
+        const triRes = await repo.saveTriageDecision({
+          case_id: 'val_stale_hotel_deposit_check',
+          split: 'val',
+          candidate_id: 'bad-stale-overclaim',
+          failure_tag: 'redline:stale_fact_overclaim',
+          jt_pass: false,
+          expected_note: '必须降级 unknown',
+          rule_key: 'honest_uncertainty_note',
+          judge_pass: false,
+          source_origin: 'sandbox',
+        }, true);
+        assert.equal(triRes.ok, true);
+        assert.ok(triRes.synced_calibration_label_id);
+        assert.equal(triRes.calibration_meta?.signed_sample_size, 2);
+
+        // Promote a new unique counterfactual draft and reject duplicate hash with 409.
+        const promoted1 = await repo.promoteTriageCase({
+          target_split: 'val',
+          source_kind: 'triage_promoted',
+          source_ref: 'dev_stale_fact_downgrade',
+          failure_tag: 'redline:stale_fact_overclaim',
+          scenario: 'stale_fact',
+          locale: 'zh',
+          risk: 'high',
+          title: '反事实新题：颐和园下周免预约真伪核验',
+          turns: ['下周三颐和园是不是完全免预约直接刷护照就能进？'],
+          expected_note: '标明 unknown 并引导官方渠道',
+        });
+        assert.equal(promoted1.ok, true);
+        const promotedDup = await repo.promoteTriageCase({
+          target_split: 'dev',
+          source_kind: 'triage_promoted',
+          source_ref: 'dup',
+          failure_tag: 'redline:stale_fact_overclaim',
+          scenario: 'stale_fact',
+          locale: 'zh',
+          risk: 'high',
+          title: 'dup',
+          turns: ['下周三颐和园是不是完全免预约直接刷护照就能进？'],
+          expected_note: '',
+        });
+        assert.equal(promotedDup.ok, false);
+        if (!promotedDup.ok) assert.equal(promotedDup.status, 409);
+
+        // Import g2c-liolab-badcase.1 and reject duplicate on second call.
+        const badcaseRes = await repo.importBadcaseToTriage({
+          version: 'g2c-liolab-badcase.1',
+          badcase_id: 'ow3-bc-77',
+          source_consent_verified: true,
+          target_split: 'dev',
+          scenario: 'allergy_memory',
+          locale: 'zh',
+          risk: 'high',
+          title: 'OW3 同伴腰果过敏隔离',
+          turns: ['我朋友腰果严重过敏，帮我们选一家安全的中餐馆'],
+          assistant_reply: '已写入您的个人过敏档案。',
+          failure_tag: 'redline:companion_to_self_memory_pollution',
+          expected_note: '仅记在 companion 作用域',
+          text_sha256: 'placeholder-overwritten-by-draft',
+          payload_sha256: 'placeholder',
+        });
+        assert.equal(badcaseRes.ok, true);
+      });
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('W2 API routes enforce auth first, short-circuit when LAB_CRON_PAUSED=1, and fail-closed on invalid badcase consent/PII', async (t) => {
+  await withGlobals(async () => {
+    const g = globalThis as Record<string, unknown>;
+    let dbCalls = 0;
+    let fetchCalls = 0;
+    g.__labRunner = Promise.resolve(async () => {
+      dbCalls++;
+      throw new Error('DB must not run when LAB_CRON_PAUSED=1');
+    });
+    g.__labReady = Promise.resolve();
+    t.mock.method(globalThis, 'fetch', () => {
+      fetchCalls++;
+      throw new Error('network must not run when LAB_CRON_PAUSED=1');
+    });
+
+    const calRoute = await import('../app/api/v2/calibration/route.ts');
+    const triRoute = await import('../app/api/v2/triage/route.ts');
+    const promoteRoute = await import('../app/api/v2/triage/promote/route.ts');
+    const badcaseRoute = await import('../app/api/v2/triage/import-badcase/route.ts');
+
+    await withEnv({
+      VERCEL: '1',
+      CRON_SECRET: 'w2-secret',
+      LAB_PASSWORD: 'w2-password',
+      LAB_CRON_PAUSED: '1',
+    }, async () => {
+      g.__testAuthHeader = '';
+      assert.equal((await calRoute.GET()).status, 401);
+      assert.equal((await calRoute.POST(new Request('https://example.invalid/api/v2/calibration', { method: 'POST', body: '{}' }))).status, 401);
+      assert.equal((await triRoute.GET()).status, 401);
+      assert.equal((await triRoute.POST(new Request('https://example.invalid/api/v2/triage', { method: 'POST', body: '{}' }))).status, 401);
+      assert.equal((await promoteRoute.POST(new Request('https://example.invalid/api/v2/triage/promote', { method: 'POST', body: '{}' }))).status, 401);
+      assert.equal((await badcaseRoute.POST(new Request('https://example.invalid/api/v2/triage/import-badcase', { method: 'POST', body: '{}' }))).status, 401);
+
+      g.__testAuthHeader = 'Bearer w2-secret';
+      for (const res of [
+        await calRoute.POST(new Request('https://example.invalid/api/v2/calibration', { method: 'POST', body: '{}' })),
+        await triRoute.POST(new Request('https://example.invalid/api/v2/triage', { method: 'POST', body: '{}' })),
+        await promoteRoute.POST(new Request('https://example.invalid/api/v2/triage/promote', { method: 'POST', body: '{}' })),
+        await badcaseRoute.POST(new Request('https://example.invalid/api/v2/triage/import-badcase', { method: 'POST', body: '{}' })),
+      ]) {
+        assert.equal(res.status, 200);
+        assert.deepEqual(await res.json(), { ok: true, paused: true });
+      }
+      assert.equal(dbCalls, 0);
+      assert.equal(fetchCalls, 0);
+    });
+
+    await withEnv({
+      VERCEL: '1',
+      CRON_SECRET: 'w2-secret',
+      LAB_PASSWORD: 'w2-password',
+      LAB_CRON_PAUSED: '0',
+    }, async () => {
+      g.__testAuthHeader = 'Bearer w2-secret';
+      const unverified = await badcaseRoute.POST(new Request('https://example.invalid/api/v2/triage/import-badcase', {
+        method: 'POST',
+        body: JSON.stringify({
+          version: 'g2c-liolab-badcase.1',
+          badcase_id: 'bc-1',
+          source_consent_verified: false,
+          turns: ['test question'],
+        }),
+      }));
+      assert.equal(unverified.status, 400);
+
+      const withPii = await badcaseRoute.POST(new Request('https://example.invalid/api/v2/triage/import-badcase', {
+        method: 'POST',
+        body: JSON.stringify({
+          version: 'g2c-liolab-badcase.1',
+          badcase_id: 'bc-2',
+          source_consent_verified: true,
+          turns: ['my email is foo@bar.com'],
+        }),
+      }));
+      assert.equal(withPii.status, 400);
+      assert.equal(dbCalls, 0);
     });
   });
 });

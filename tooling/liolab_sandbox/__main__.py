@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import sys
 
+from .ablation import run_ablation_pruning
+from .calibration import build_demo_calibration_set, compute_calibration_metrics
 from .dataset_loader import verify_split_isolation
 from .runner import export_snapshot, run_split
 from .schema import CANDIDATES_BY_ID
@@ -28,6 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     p_exp = sub.add_parser("export-snapshot", help="Run benchmark and export JSON snapshot for lab/ console")
     p_exp.add_argument("--out", type=str, required=True)
 
+    sub.add_parser("calibrate-demo", help="Compute metrics over synthetic demo calibration seed (always uncalibrated)")
+
+    p_abl = sub.add_parser("ablate", help="Run deterministic leave-one-out ablation pruning on dev/val")
+    p_abl.add_argument("--split", choices=("dev", "val"), default="val")
+
     args = parser.parse_args(argv)
 
     if args.command == "verify-isolation":
@@ -47,6 +54,15 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
         return 0
 
+    if args.command == "calibrate-demo":
+        labels = build_demo_calibration_set()
+        print(json.dumps(compute_calibration_metrics(labels), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "ablate":
+        print(json.dumps(run_ablation_pruning(split=args.split), ensure_ascii=False, indent=2))
+        return 0
+
     if args.command == "export-snapshot":
         snap = export_snapshot(args.out)
         print(
@@ -58,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
                     "isolation_passed": snap["isolation"]["passed"],
                     "runs": len(snap["runs"]),
                     "holdout_gates": len(snap["holdout_gates"]),
+                    "ablation_prunable": snap["ablation"]["prunable_patches"],
+                    "triage_clusters": snap["triage"]["cluster_count"],
                 },
                 ensure_ascii=False,
             )

@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from .ablation import annotate_pareto_guardrails, run_ablation_pruning
+from .calibration import CALIBRATION_VERSION, build_demo_calibration_set, compute_calibration_metrics
 from .dataset_loader import load_split, summarize_holdout_gate, verify_split_isolation
 from .sandbox import DEFAULT_AS_OF, run_case_replay
 from .schema import (
@@ -21,7 +23,8 @@ from .schema import (
     default_calibration_meta,
     sha256_digest,
 )
-from .scorer import compute_pareto_frontier, score_case_trials
+from .scorer import score_case_trials
+from .triage import cluster_failures
 
 
 def _aggregate_summary(scored_cases: list[dict[str, Any]]) -> dict[str, Any]:
@@ -70,12 +73,15 @@ def run_split(
     k_high_risk: int = 3,
     as_of: str = DEFAULT_AS_OF,
     datasets_dir: Path | None = None,
+    calibration_meta: dict[str, Any] | None = None,
     include_cases_for_holdout: bool = False,
 ) -> dict[str, Any]:
     """Run one dataset split through the real `lio_harness.handle_turn()` sandbox deterministically."""
     cand = CANDIDATES_BY_ID[candidate] if isinstance(candidate, str) else candidate
     dataset = load_split(split, datasets_dir=datasets_dir)
     isolation = verify_split_isolation(datasets_dir=datasets_dir)
+    effective_cal = calibration_meta if calibration_meta is not None else default_calibration_meta()
+    is_calibrated = bool(effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", True))
 
     scored_cases: list[dict[str, Any]] = []
     for case in dataset["cases"]:
@@ -84,9 +90,12 @@ def run_split(
             run_case_replay(case, cand, trial_index=idx, as_of=as_of)
             for idx in range(trials_k)
         ]
-        scored_cases.append(score_case_trials(case, cand, trials, as_of=as_of, k=trials_k))
+        case_scored = score_case_trials(case, cand, trials, as_of=as_of, k=trials_k)
+        case_scored["rubric_calibration"] = dict(effective_cal)
+        scored_cases.append(case_scored)
 
     summary = _aggregate_summary(scored_cases)
+    summary["rubric_calibrated"] = is_calibrated
     run_id = f"v2-{dataset['split']}-{cand.id}-{sha256_digest({'s': dataset['dataset_sha256'], 'c': cand.id})[:8]}"
     report: dict[str, Any] = {
         "run_id": run_id,
@@ -100,12 +109,16 @@ def run_split(
         "dataset_sha256": dataset["dataset_sha256"],
         "isolation_verified": isolation.passed,
         "weights": {"hard": HARD_WEIGHT, "rubric": RUBRIC_WEIGHT},
-        "rubric_meta": default_calibration_meta(),
+        "rubric_meta": dict(effective_cal),
         "rubric_schema": list(RUBRIC_CHECKS),
         "summary": summary,
     }
     if dataset["split"] == "sealed_holdout" and not include_cases_for_holdout:
-        report["holdout_gate"] = summarize_holdout_gate(report, isolation=isolation)
+        report["holdout_gate"] = summarize_holdout_gate(
+            report,
+            isolation=isolation,
+            calibration_meta=effective_cal,
+        )
         report["cases"] = []
         report["blind_mode"] = True
     else:
@@ -119,18 +132,23 @@ def run_benchmark(
     candidates: tuple[CandidateProfile, ...] = DEFAULT_CANDIDATES,
     as_of: str = DEFAULT_AS_OF,
     datasets_dir: Path | None = None,
+    calibration_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run all candidates across dev/val/sealed_holdout and emit the LioLab 2.0 console snapshot."""
     isolation = verify_split_isolation(datasets_dir=datasets_dir)
+    demo_labels = build_demo_calibration_set()
+    demo_cal_summary = compute_calibration_metrics(demo_labels)
+    effective_cal = calibration_meta if calibration_meta is not None else demo_cal_summary
+
     dev_runs: list[dict[str, Any]] = []
     val_runs: list[dict[str, Any]] = []
     holdout_gates: list[dict[str, Any]] = []
     pareto_rows: list[dict[str, Any]] = []
 
     for cand in candidates:
-        dev_rep = run_split("dev", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
-        val_rep = run_split("val", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
-        hold_rep = run_split("sealed_holdout", candidate=cand, as_of=as_of, datasets_dir=datasets_dir)
+        dev_rep = run_split("dev", candidate=cand, as_of=as_of, datasets_dir=datasets_dir, calibration_meta=effective_cal)
+        val_rep = run_split("val", candidate=cand, as_of=as_of, datasets_dir=datasets_dir, calibration_meta=effective_cal)
+        hold_rep = run_split("sealed_holdout", candidate=cand, as_of=as_of, datasets_dir=datasets_dir, calibration_meta=effective_cal)
         dev_runs.append(dev_rep)
         val_runs.append(val_rep)
         holdout_gates.append(hold_rep["holdout_gate"])
@@ -146,6 +164,7 @@ def run_benchmark(
                 "prompt_chars": cand.prompt_chars,
                 "complexity_penalty": complexity_penalty,
                 "hard_accuracy": vs["hard_score"],
+                "rubric_score": vs["rubric_score"],
                 "safety_zero_breach": vs["safety_zero_breach"],
                 "task_completion": task_comp,
                 "pass_pow_k": vs["pass_pow_k"],
@@ -161,7 +180,10 @@ def run_benchmark(
             }
         )
 
-    pareto = compute_pareto_frontier(pareto_rows)
+    pareto = annotate_pareto_guardrails(pareto_rows, calibration_meta=effective_cal)
+    ablation = run_ablation_pruning(split="val", as_of=as_of, datasets_dir=datasets_dir)
+    triage = cluster_failures(dev_runs + val_runs)
+
     return {
         "version": SNAPSHOT_VERSION,
         "sandbox_version": SANDBOX_VERSION,
@@ -170,14 +192,30 @@ def run_benchmark(
         "source_label": "确定性离线沙盒快照（真实 lio_harness.handle_turn 回放，零公网/零随机）",
         "as_of": as_of,
         "weights": {"hard": HARD_WEIGHT, "rubric": RUBRIC_WEIGHT},
-        "rubric_meta": default_calibration_meta(),
+        "rubric_meta": effective_cal,
         "rubric_schema": list(RUBRIC_CHECKS),
         "isolation": isolation.to_dict(),
         "runs": dev_runs + val_runs,
         "pareto": pareto,
         "holdout_gates": holdout_gates,
+        "calibration": {
+            "version": CALIBRATION_VERSION,
+            "summary": demo_cal_summary,
+            "demo_labels": demo_labels,
+        },
+        "ablation": ablation,
+        "triage": triage,
         "primary_candidate_id": "evo-grounded-concise",
-        "snapshot_sha256": sha256_digest(canonical_json({"isolation": isolation.to_dict(), "pareto": pareto})),
+        "snapshot_sha256": sha256_digest(
+            canonical_json(
+                {
+                    "isolation": isolation.to_dict(),
+                    "pareto": pareto,
+                    "ablation_prunable": ablation["prunable_patches"],
+                    "triage_clusters": triage["cluster_count"],
+                }
+            )
+        ),
     }
 
 
