@@ -377,31 +377,7 @@ struct LioShopCompareView: View {
     }
 
     private func comparisonThumb(data: Data?, label: String) -> some View {
-        VStack(spacing: 4) {
-            Group {
-                if let data, let image = UIImage(data: data) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                } else {
-                    VStack(spacing: 4) {
-                        Image(systemName: "photo")
-                            .foregroundStyle(LioTheme.inkSecondary)
-                        Text(LioShopCopy.noneSelected(language))
-                            .font(.caption2)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 110)
-            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-            .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(LioTheme.inkSecondary)
-        }
+        LioShopComparisonThumb(data: data, label: label, language: language)
     }
 
     private var specChecklistSection: some View {
@@ -616,6 +592,49 @@ struct LioShopCompareView: View {
                     referenceError = LioShopCopy.referenceLoadError(language)
                 }
             }
+        }
+    }
+}
+
+/// Decodes thumbnail previews off the main thread and caches them across unrelated form edits.
+private struct LioShopComparisonThumb: View {
+    let data: Data?
+    let label: String
+    let language: LioLanguage
+    @State private var decoded: UIImage?
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Group {
+                if data != nil, let image = decoded {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                } else {
+                    VStack(spacing: 4) {
+                        Image(systemName: "photo")
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(LioShopCopy.noneSelected(language))
+                            .font(.caption2)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 110)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(LioTheme.inkSecondary)
+        }
+        .task(id: data) {
+            decoded = nil
+            guard let data else { return }
+            let image = await LioAsyncImageDecode.decode(data, maxPixelSize: 720)
+            guard !Task.isCancelled else { return }
+            decoded = image
         }
     }
 }

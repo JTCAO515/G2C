@@ -52,4 +52,15 @@ struct LioTranslatedPhotoTests {
         try #require(CGImageDestinationFinalize(destination))
         return data as Data
     }
+
+    @Test func asyncImageDecodeReadsHeaderDimensionsWithout2048Cap() throws {
+        let normal = try image(width: 48, height: 24)
+        let rotated = try image(width: 24, height: 48, orientation: 6)
+        let large = try image(width: 2200, height: 12)
+        #expect(LioAsyncImageDecode.pixelSize(of: normal) == CGSize(width: 48, height: 24))
+        #expect(LioAsyncImageDecode.pixelSize(of: rotated) == CGSize(width: 48, height: 24))
+        #expect(LioAsyncImageDecode.pixelSize(of: large) == CGSize(width: 2200, height: 12))
+        #expect(LioAsyncImageDecode.pixelSize(of: Data()) == nil)
+        #expect(LioAsyncImageDecode.pixelSize(of: Data("not an image".utf8)) == nil)
+    }
 }

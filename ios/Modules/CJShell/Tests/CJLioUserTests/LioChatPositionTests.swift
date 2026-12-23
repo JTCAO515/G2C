@@ -107,4 +107,120 @@ import Testing
         #expect(throws: RecoveryError.invalidSnapshot) { try current.restorePosition(JSONSerialization.data(withJSONObject: value)) }
         #expect(current.draft == "Keep this draft")
     }
+
+    @Test func updateDraftDebouncesRapidTypingAndWritesFinalSnapshotOnce() async throws {
+        let chatID = Data("synthetic-debounce".utf8)
+        let position = LioChatContinuity(draftDebounce: .milliseconds(60))
+        position.selectedID = chatID
+        var saved: [Data] = []
+        position.bindPositionWriter { saved.append($0) }
+
+        position.updateDraft("h", for: chatID)
+        position.updateDraft("he", for: chatID)
+        position.updateDraft("hello", for: chatID)
+        #expect(position.draft == "hello")
+        #expect(position.drafts[chatID] == "hello")
+        #expect(saved.isEmpty)
+
+        // Repeating the identical text does not trigger an extra write.
+        position.updateDraft("hello", for: chatID)
+        await position.awaitPendingDraftFlush()
+        #expect(saved.count == 1)
+        let reopened = LioChatContinuity()
+        try reopened.restorePosition(try #require(saved.last))
+        #expect(reopened.draft == "hello")
+        #expect(reopened.drafts[chatID] == "hello")
+    }
+
+    @Test func flushPositionAndSwitchChatPersistImmediatelyWithoutDuplicateWrites() async throws {
+        let a = Data("synthetic-A".utf8), b = Data("synthetic-B".utf8)
+        let position = LioChatContinuity(draftDebounce: .milliseconds(120))
+        position.selectedID = a
+        var saved: [Data] = []
+        position.bindPositionWriter { saved.append($0) }
+
+        position.updateDraft("draft A", for: a)
+        #expect(saved.isEmpty)
+        position.flushPosition()
+        #expect(saved.count == 1)
+        let afterFlush = LioChatContinuity()
+        try afterFlush.restorePosition(try #require(saved.last))
+        #expect(afterFlush.draft == "draft A")
+
+        // Repeated flush with no pending draft write is a no-op.
+        position.flushPosition()
+        #expect(saved.count == 1)
+
+        // Switch immediately flushes pending draft together with the new selection.
+        position.updateDraft("draft A edited", for: a)
+        #expect(saved.count == 1)
+        _ = position.switchChat(to: b, leaving: a, currentDraft: position.draft)
+        #expect(saved.count == 2)
+        let afterSwitch = LioChatContinuity()
+        try afterSwitch.restorePosition(try #require(saved.last))
+        #expect(afterSwitch.selectedID == b)
+        #expect(afterSwitch.draft == "")
+        #expect(afterSwitch.drafts[a] == "draft A edited")
+
+        // Pending timer was cancelled so waiting yields no extra write.
+        await position.awaitPendingDraftFlush()
+        try await Task.sleep(for: .milliseconds(180))
+        #expect(saved.count == 2)
+    }
+
+    @Test func sendBatchWritesOnceAndCancelsPendingDraftFlush() async throws {
+        let chatID = Data("synthetic-send".utf8)
+        let position = LioChatContinuity(draftDebounce: .milliseconds(120))
+        position.selectedID = chatID
+        var saved: [Data] = []
+        position.bindPositionWriter { saved.append($0) }
+
+        position.updateDraft("send me", for: chatID)
+        #expect(saved.isEmpty)
+
+        position.withPositionChange {
+            // Mirrors sendQuestion calling flushPosition() inside the Send button batch.
+            position.flushPosition()
+            position.updateDraft("", for: chatID)
+        }
+        #expect(saved.count == 1)
+        let afterSend = LioChatContinuity()
+        try afterSend.restorePosition(try #require(saved.last))
+        #expect(afterSend.draft == "")
+        #expect(afterSend.drafts[chatID] == nil)
+
+        await position.awaitPendingDraftFlush()
+        try await Task.sleep(for: .milliseconds(180))
+        #expect(saved.count == 1)
+    }
+
+    @Test func debouncedDraftFailureSetsPositionIssueAndRetrySavesIt() async throws {
+        @MainActor final class Flag {
+            var value = true
+        }
+
+        let chatID = Data("synthetic-fail".utf8)
+        let position = LioChatContinuity(draftDebounce: .milliseconds(40))
+        position.selectedID = chatID
+        let failing = Flag()
+        var saved: [Data] = []
+        position.bindPositionWriter { bytes in
+            if failing.value { throw RecoveryError.persistenceUnknown }
+            saved.append(bytes)
+        }
+
+        position.updateDraft("unsaved", for: chatID)
+        await position.awaitPendingDraftFlush()
+        #expect(position.positionIssue != nil)
+        #expect(position.draft == "unsaved")
+        #expect(saved.isEmpty)
+
+        failing.value = false
+        position.retryKeepingPosition()
+        #expect(position.positionIssue == nil)
+        #expect(saved.count == 1)
+        let reopened = LioChatContinuity()
+        try reopened.restorePosition(try #require(saved.last))
+        #expect(reopened.draft == "unsaved")
+    }
 }

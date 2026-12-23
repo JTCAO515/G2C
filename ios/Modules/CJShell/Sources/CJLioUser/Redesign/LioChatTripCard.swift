@@ -46,6 +46,7 @@ struct LioChatTripCard<Content: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             .lioPress(trigger: press, element: .hostCard)
             .onChange(of: saveState, initial: true) { _, state in
@@ -76,6 +77,7 @@ struct LioChatTripCard<Content: View>: View {
                     image.resizable().scaledToFill()
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .clipped()
+                        .contentShape(Rectangle())
                         .overlay(alignment: .bottom) {
                             LioTheme.photoScrim.frame(height: geometry.size.height * LioTheme.photoScrimHeightRatio)
                         }
@@ -84,6 +86,7 @@ struct LioChatTripCard<Content: View>: View {
                     LioTheme.surfaceSunken
                 }
             }
+            .allowsHitTesting(false)
         }
         .accessibilityIdentifier("lio.redesign.trip.cover")
     }

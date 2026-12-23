@@ -41,21 +41,64 @@ final class LioChatTrips {
     var localIDs: [Data: String] = [:] { didSet { positionChanged() } }
     var blankIDs: Set<Data> = [] { didSet { positionChanged() } }
     private(set) var positionIssue: LioPositionSaveIssue?
+    static let draftDebounceDuration: Duration = .milliseconds(300)
     @ObservationIgnored private var positionWriter: (@MainActor (Data) throws -> Void)?
     @ObservationIgnored private var replacingPosition = false
+    @ObservationIgnored private let draftDebounce: Duration
+    @ObservationIgnored private var draftFlushTask: Task<Void, Never>?
+    @ObservationIgnored private var hasPendingDraftWrite = false
 
-    public init() {}
+    public init() {
+        self.draftDebounce = Self.draftDebounceDuration
+    }
+
+    init(draftDebounce: Duration) {
+        self.draftDebounce = draftDebounce
+    }
 
     /// The authenticated App root supplies the existing owner-bound encrypted store.
     public func bindPositionWriter(_ writer: @escaping @MainActor (Data) throws -> Void) { positionWriter = writer }
 
+    public func flushPosition() {
+        guard !replacingPosition, hasPendingDraftWrite else { return }
+        retryKeepingPosition()
+    }
+
+    /// Awaits any currently scheduled draft debounce write (used by deterministic tests).
+    func awaitPendingDraftFlush() async {
+        await draftFlushTask?.value
+    }
+
     public func retryKeepingPosition() {
+        cancelPendingDraftFlush()
+        hasPendingDraftWrite = false
         guard let positionWriter else { return }
         do {
             try positionWriter(encodedPosition())
             positionIssue = nil
         } catch {
             positionIssue = .init(problem: LioRequestProblem(error, stage: .localRecord), at: Date())
+        }
+    }
+
+    private func cancelPendingDraftFlush() {
+        draftFlushTask?.cancel()
+        draftFlushTask = nil
+    }
+
+    private func scheduleDraftFlush() {
+        hasPendingDraftWrite = true
+        cancelPendingDraftFlush()
+        guard positionWriter != nil else { return }
+        let delay = draftDebounce
+        draftFlushTask = Task { @MainActor [weak self] in
+            do {
+                try await Task.sleep(for: delay)
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, let self, self.hasPendingDraftWrite else { return }
+            self.flushPosition()
         }
     }
 
@@ -74,12 +117,20 @@ final class LioChatTrips {
     func updateDraft(_ value: String, for id: Data?) {
         let known = id.flatMap { drafts[$0] } ?? ""
         guard !draft.utf8.elementsEqual(value.utf8) || (id != nil && !known.utf8.elementsEqual(value.utf8)) else { return }
-        withPositionChange {
-            draft = value
-            if let id {
-                if value.isEmpty { drafts.removeValue(forKey: id) }
-                else { drafts[id] = value }
-            }
+        let previous = replacingPosition
+        replacingPosition = true
+        draft = value
+        if let id {
+            if value.isEmpty { drafts.removeValue(forKey: id) }
+            else { drafts[id] = value }
+        }
+        replacingPosition = previous
+        if previous {
+            // Inside an atomic batch (send, restore, switch), the enclosing write flushes synchronously.
+            cancelPendingDraftFlush()
+            hasPendingDraftWrite = false
+        } else {
+            scheduleDraftFlush()
         }
     }
 

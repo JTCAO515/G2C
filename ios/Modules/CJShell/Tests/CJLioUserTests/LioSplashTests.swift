@@ -240,4 +240,73 @@ import Testing
         let package = try String(contentsOf: Self.shell.appendingPathComponent("Package.swift"), encoding: .utf8)
         #expect(package.contains(#".copy("Resources/Splash/LioSplash.mov")"#))
     }
+
+    @Test func splashResourcesRemoveObserversAndCancelTasksOnDeinit() async throws {
+        final class Counter: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value = 0
+            func increment() { lock.withLock { value += 1 } }
+            var count: Int { lock.withLock { value } }
+        }
+
+        let centre = NotificationCenter()
+        let name = Notification.Name("cj.lio.splash.resources.test")
+        let notifications = Counter()
+        let taskRan = Counter()
+
+        let task: Task<Void, Never>
+        do {
+            let resources = LioSplashResources(centre: centre)
+            resources.addObserver(centre.addObserver(forName: name, object: nil, queue: nil) { _ in
+                notifications.increment()
+            })
+            let id = UUID()
+            let created = Task {
+                do {
+                    try await Task.sleep(for: .seconds(5))
+                    taskRan.increment()
+                } catch {
+                    return
+                }
+            }
+            resources.addTask(created, for: id)
+            task = created
+            centre.post(name: name, object: nil)
+            #expect(notifications.count == 1)
+            #expect(!task.isCancelled)
+        }
+
+        #expect(task.isCancelled)
+        await task.value
+        centre.post(name: name, object: nil)
+        #expect(notifications.count == 1)
+        #expect(taskRan.count == 0)
+    }
+
+    @Test func splashResourcesClearIsIdempotentAndCancelsTasks() async {
+        final class Counter: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value = 0
+            func increment() { lock.withLock { value += 1 } }
+            var count: Int { lock.withLock { value } }
+        }
+
+        let centre = NotificationCenter()
+        let name = Notification.Name("cj.lio.splash.resources.clear.test")
+        let hits = Counter()
+        let resources = LioSplashResources(centre: centre)
+        resources.addObserver(centre.addObserver(forName: name, object: nil, queue: nil) { _ in
+            hits.increment()
+        })
+        let task = Task<Void, Never> {
+            _ = try? await Task.sleep(for: .seconds(5))
+        }
+        resources.addTask(task, for: UUID())
+        resources.clear()
+        resources.clear()
+        #expect(task.isCancelled)
+        centre.post(name: name, object: nil)
+        #expect(hits.count == 0)
+        await task.value
+    }
 }
