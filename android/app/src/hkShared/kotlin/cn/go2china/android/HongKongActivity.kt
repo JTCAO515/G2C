@@ -67,6 +67,7 @@ internal fun HkShell(
     catalogId: (JsonObject) -> String? = { null },
     arrivalForTrip: (String) -> ToolkitArrival? = { null },
     extraHeader: @Composable () -> Unit = {},
+    accountHelp: (() -> Unit)? = null,
     account: @Composable (done: () -> Unit) -> Unit,
 ) {
     key(client) {
@@ -89,7 +90,9 @@ internal fun HkShell(
         val nav = remember {
             AppNavigation(probeLabel != null) { destination ->
                 focus.clearFocus()
-                if (destination != path.last()) {
+                if (destination == AppDestination.Help && path.last() == AppDestination.Account && accountHelp != null) {
+                    accountHelp()
+                } else if (destination != path.last()) {
                     val index = path.indexOf(destination)
                     path = if (index >= 0) path.take(index + 1) else path + destination
                 }

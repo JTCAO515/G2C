@@ -1,7 +1,9 @@
 package cn.go2china.android
 
 import android.view.Window
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,6 +12,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkWelcome
 import cn.go2china.android.hk.me.LocalProfilePractice
@@ -18,6 +24,22 @@ import com.google.gson.JsonObject
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
 
 private val ProbeMode.sampleScope get() = "tf105-offline-$name"
+
+// Only L survives Activity recreation. No Activity, draft, saved state or profile goes to disk.
+internal class PracticeSession : ViewModel() {
+    private var current: ProbeClient? = null
+
+    fun enter(): ProbeClient = current?.takeIf { it.isCurrent() }
+        ?: ProbeClient(ProbeMode.FirstUse, ProbeMode.FirstUse.sampleScope).also { current = it }
+
+    fun leave(client: ProbeClient) {
+        if (current !== client) return
+        current = null
+        client.close()
+    }
+
+    override fun onCleared() { current?.let(::leave) }
+}
 
 private enum class Preview { Scenes, Intro, Welcome, Setup }
 
@@ -30,14 +52,25 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         mutableStateOf(ProbeMode.entries.firstOrNull { it.name == prefs.getString("scene", "Today") })
     }
     val history = remember { HistorySample(ProbeMode.History.sampleScope) }
-    val client = remember(mode) { mode?.let {
-        ProbeClient(it, it.sampleScope, context.noBackupFilesDir,
-            if (it == ProbeMode.History) history else null)
-    } }
-    DisposableEffect(client) { onDispose { client?.close() } }
+    val activity = LocalActivity.current as ComponentActivity
+    val session = remember(activity) { ViewModelProvider(activity)[PracticeSession::class.java] }
+    val client = remember(mode, session) {
+        when (val scene = mode) {
+            null -> null
+            ProbeMode.FirstUse -> session.enter()
+            else -> ProbeClient(scene, scene.sampleScope, context.noBackupFilesDir,
+                if (scene == ProbeMode.History) history else null)
+        }
+    }
+    fun leave() {
+        if (client?.practice != null) session.leave(client) else client?.close()
+    }
+    DisposableEffect(client, activity) {
+        onDispose { if (client?.practice == null || !activity.isChangingConfigurations) leave() }
+    }
     fun select(next: ProbeMode?) {
         if (next == mode) return
-        client?.close()
+        leave()
         prefs.edit().putString("scene", next?.name ?: "SignedOut").apply()
         mode = next
     }
@@ -71,8 +104,8 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Text(zh.copy("仅使用本机示例。请勿输入个人信息。", "Local samples only. Please keep personal details out."),
                     style = MaterialTheme.typography.bodyMedium)
                 if (client?.practice != null) {
-                    Text(zh.copy("L 只用虚构选项，换账号或重启后清空。模拟时间为 2026 年 12 月，2007-01 用于演练暂不可用。",
-                        "L uses fictional choices and resets on account change or restart. The sample month is Dec 2026. Pick 2007-01 for a temporary error."),
+                    Text(zh.copy("L 只用虚构选项。调整屏幕大小会保留已确认的资料。切换账号、退出演示或重启应用后清空。演练月份为 2026 年 12 月，选 2007-01 可模拟暂不可用。",
+                        "L uses fictional choices. Confirmed details survive resizing. Switching accounts, leaving the demo or restarting the app clears them. The sample month is Dec 2026. Pick 2007-01 for a temporary error."),
                         style = MaterialTheme.typography.bodySmall)
                     Group { Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup } }
                 }
@@ -110,13 +143,30 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             confirmButton = { TextButton(onClick = { notice = false }) { Text(zh.copy("知道了", "OK")) } },
         )
     }
+    var help by remember(client) { mutableStateOf(false) }
     CompositionLocalProvider(LocalProfilePractice provides client?.practice) {
         HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
             arrivalForTrip = { id -> client?.arrival(id) },
             extraHeader = {
                 client?.recovery?.let { ReceiptHeader(it, zh) }
                 if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
-            }, account = accountContent)
+            },
+            accountHelp = if (client?.practice != null) ({ help = true }) else null,
+            account = accountContent)
+        // Keep the active setup in composition. The modal owns Back while SOS is open.
+        if (help && client?.practice != null) {
+            val dismiss = { help = false }
+            Dialog(onDismissRequest = dismiss,
+                properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+                Surface(Modifier.fillMaxSize()) {
+                    TravelCanvas()
+                    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
+                        PageHeader(cn.go2china.android.shell.AppDestination.Help, zh, label, dismiss)
+                        SupportScreen(zh, probe = true)
+                    }
+                }
+            }
+        }
     }
 }
 
