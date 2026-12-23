@@ -360,10 +360,11 @@ def parse(call):
 # Internal / verbose metadata keys stripped from `model_summary` in DualFormResult (#3588 Milestone B).
 # Note: `provider_id` is intentionally retained because `place_detail` / `place_route` require copying the RUN-local label.
 _INTERNAL_SUMMARY_KEYS = frozenset((
-    'place_id', 'pl_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
+    'place_id', 'placeId', 'pl_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
     'raw_response_sha256', 'source_sha256', 'image_key', 'media_key', 'thumb_key',
     'internal_id', 'owner_account_id', 'account_id', 'trace_id', 'request_id',
-    'run_id', 'message_id', 'raw_headers', 'debug', 'meta_blob',
+    'run_id', 'message_id', 'trip_id', 'op_id', 'operation_id',
+    'coordinate', 'latitude', 'longitude', 'raw_headers', 'debug', 'meta_blob',
 ))
 
 

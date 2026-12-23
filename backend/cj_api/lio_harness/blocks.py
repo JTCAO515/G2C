@@ -94,7 +94,9 @@ def _is_safe_media_key(value):
         return False
     if '://' in value or '..' in value or value.startswith('/') or value.endswith('/'):
         return False
-    return all(ch in _SAFE_KEY_CHARS for ch in value)
+    if not all(ch in _SAFE_KEY_CHARS for ch in value):
+        return False
+    return all(part and part not in ('.', '..') for part in value.split('/'))
 
 
 def _line_ok(value, max_chars):
@@ -132,7 +134,7 @@ def _decimal_or_none(value):
         return None
 
 
-def _check_entity_refs(refs):
+def _check_entity_refs(refs, body_len=None):
     if refs is None:
         return ()
     if not isinstance(refs, (list, tuple)):
@@ -145,6 +147,8 @@ def _check_entity_refs(refs):
             return ('block:not_allowed:entity_refs',)
         start, end, place_id = ref['start'], ref['end'], ref['place_id']
         if type(start) is not int or type(end) is not int or start < prev_end or end <= start:
+            return ('block:not_allowed:entity_refs',)
+        if body_len is not None and end > body_len:
             return ('block:not_allowed:entity_refs',)
         if not isinstance(place_id, str) or not catalogue._place_id(place_id):
             return ('block:not_allowed:entity_refs',)
@@ -329,7 +333,8 @@ def check_block(block, *, evidence_store=None):
         lead = values.get('lead')
         if lead is not None and not _line_ok(lead, MAX_LEAD_CHARS):
             problems.append('block:not_allowed:lead')
-        problems.extend(_check_entity_refs(values.get('entity_refs')))
+        body_len = len(body) if isinstance(body, str) else None
+        problems.extend(_check_entity_refs(values.get('entity_refs'), body_len=body_len))
         return tuple(problems)
 
     if btype == 'media_pick_card':

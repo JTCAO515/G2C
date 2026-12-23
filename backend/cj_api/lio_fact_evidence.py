@@ -373,9 +373,16 @@ _RAIL_EXPLICIT = re.compile(r'(?<![A-Za-z0-9])([GDCZTKY]\d{1,4})\s*次')
 _RAIL_TOKEN = re.compile(r'(?<![A-Za-z0-9])([GDCZTKY]\d{1,4})(?![A-Za-z0-9]|航站楼)')
 _TRAIN_FLIGHT_CUE = re.compile(
     r'高铁|动车|列车|火车|车次|搭乘|乘坐|班次|航班|直飞|转机|起飞|降落|'
-    r'\b(?:train|rail|high-speed|flight|fly|depart(?:s|ing)?|board|take)\b', _I
+    r'\b(?:train|rail|high-speed|flight|fly|depart(?:s|ing)?)\b', _I
 )
+_BARE_TERMINAL_CODE = re.compile(r'^T[1-9]$')
 _TERMINAL_AFTER = re.compile(r'^\s*(?:航站楼|terminal\b)', _I)
+_TERMINAL_BEFORE = re.compile(
+    r'(?:(?:航站楼|机场)(?:\s*[(\uff08])?|\b(?:airport|terminal)(?:\s+\d+)?(?:\s*[(\uff08])?)\s*$', _I
+)
+_TERMINAL_CLAUSE = re.compile(
+    r'机场|航站楼|航班|地铁|\b(?:airport|terminal|flight|fly|shuttle|metro|gate)\b', _I
+)
 _NOT_TRAIN_CODES = frozenset(('G20', 'C919', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'))
 
 
@@ -397,9 +404,13 @@ def _train_flights(text, *, require_cue=True):
         code = match.group(1).upper()
         if code in _NOT_TRAIN_CODES:
             continue
-        if _TERMINAL_AFTER.match(text, match.end()):
+        if (_TERMINAL_AFTER.match(text, match.end())
+                or _TERMINAL_BEFORE.search(text[max(0, match.start() - 32):match.start()])):
             continue
-        if not require_cue or _TRAIN_FLIGHT_CUE.search(_clause(text, match)):
+        clause = _clause(text, match)
+        if _BARE_TERMINAL_CODE.match(code) and _TERMINAL_CLAUSE.search(clause):
+            continue
+        if not require_cue or _TRAIN_FLIGHT_CUE.search(clause):
             found.append((match, code))
             taken.add(match)
     return found

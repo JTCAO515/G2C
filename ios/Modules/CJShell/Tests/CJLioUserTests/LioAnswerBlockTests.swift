@@ -181,5 +181,94 @@ struct LioAnswerBlockTests {
             "sample_min_cny": "300",
             "sample_max_cny": "200",
         ]) == nil)
+        for badMediaKey in ["thumbs//yu_garden", "./yu_garden", "thumbs/./yu_garden", "thumbs/.", "."] {
+            #expect(LioAnswerBlock([
+                "type": "driver_action_card",
+                "destination_zh": "豫园",
+                "primary_action": "show_fullscreen",
+                "media_key": badMediaKey,
+            ]) == nil)
+        }
+        #expect(LioAnswerBlock([
+            "type": "text",
+            "body": "Yu Garden",
+            "entity_refs": [["start": 0, "end": 10, "place_id": "pl_sh_yu_garden"]],
+        ]) == nil)
+        #expect(LioAnswerBlock([
+            "type": "text",
+            "body": "Yu Garden",
+            "entity_refs": [["start": 0, "end": 9, "place_id": "pl_sh_yu_garden"]],
+        ]) != nil)
+    }
+
+    @Test func rejectsMissingOrInvalidRequiredEnumsAndExplicitNullSizeUnconfirmed() throws {
+        // driver_action_card.primary_action must be present and a valid enum String.
+        let badValues: [Any] = [NSNull(), 123, true, ["show_fullscreen"], ["a": "b"], "invalid_action"]
+        #expect(LioAnswerBlock([
+            "type": "driver_action_card",
+            "destination_zh": "豫园",
+        ]) == nil)
+        for bad in badValues {
+            #expect(LioAnswerBlock([
+                "type": "driver_action_card",
+                "destination_zh": "豫园",
+                "primary_action": bad,
+            ]) == nil)
+        }
+
+        // trip_diff_card.status must be present and a valid enum String.
+        let changes: [[String: Any]] = [["op": "add", "label": "Yu Garden"]]
+        #expect(LioAnswerBlock([
+            "type": "trip_diff_card",
+            "summary": "Add Yu Garden",
+            "changes": changes,
+        ]) == nil)
+        for bad in [NSNull(), 123, false, ["proposed"], ["a": "b"], "booked"] as [Any] {
+            #expect(LioAnswerBlock([
+                "type": "trip_diff_card",
+                "summary": "Add Yu Garden",
+                "changes": changes,
+                "status": bad,
+            ]) == nil)
+        }
+
+        // shop_card.size_unconfirmed rejects explicit null and non-Bool values; omitted defaults to false.
+        let omittedShop = LioAnswerBlock([
+            "type": "shop_card",
+            "mode": "similar_items",
+            "item_label": "Tea set",
+            "price_verdict_scope": "local_only",
+            "spec_checks": ["brand:unknown"],
+        ])
+        if case let .shopCard(card) = omittedShop {
+            #expect(card.sizeUnconfirmed == false)
+        } else {
+            Issue.record("Expected valid shop_card when size_unconfirmed is omitted")
+        }
+        for bad in [NSNull(), 1, "true", [], ["a": 1]] as [Any] {
+            #expect(LioAnswerBlock([
+                "type": "shop_card",
+                "mode": "similar_items",
+                "item_label": "Tea set",
+                "price_verdict_scope": "local_only",
+                "spec_checks": ["brand:unknown"],
+                "size_unconfirmed": bad,
+            ]) == nil)
+        }
+
+        // Verify JSONDecoder drops blocks with explicit null for primary_action, status, and size_unconfirmed.
+        let json = """
+        {
+          "version": "blocks.1",
+          "blocks": [
+            {"type": "driver_action_card", "destination_zh": "豫园", "primary_action": null},
+            {"type": "trip_diff_card", "summary": "Add Yu Garden", "changes": [{"op": "add", "label": "Yu Garden"}], "status": null},
+            {"type": "shop_card", "mode": "similar_items", "item_label": "Tea set", "price_verdict_scope": "local_only", "spec_checks": ["brand:unknown"], "size_unconfirmed": null},
+            {"type": "text", "body": "Only valid sibling stays."}
+          ]
+        }
+        """
+        let decoded = try JSONDecoder().decode(LioAnswerBlocksPayload.self, from: Data(json.utf8))
+        #expect(decoded.blocks.map(\.typeName) == ["text"])
     }
 }

@@ -204,9 +204,11 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
     private static func isSafeMediaKey(_ value: String) -> Bool {
         guard !value.isEmpty, value.unicodeScalars.count <= 128, value.allSatisfy(\.isASCII),
               !value.contains("://"), !value.contains(".."),
-              !value.hasPrefix("/"), !value.hasSuffix("/")
+              !value.hasPrefix("/"), !value.hasSuffix("/"),
+              value.unicodeScalars.allSatisfy({ safeMediaKeyChars.contains($0) })
         else { return false }
-        return value.unicodeScalars.allSatisfy { safeMediaKeyChars.contains($0) }
+        return value.split(separator: "/", omittingEmptySubsequences: false)
+            .allSatisfy { !$0.isEmpty && $0 != "." && $0 != ".." }
     }
 
     private static func decodeOptionalLine(_ object: [String: Any], key: String, maxChars: Int) -> String?? {
@@ -256,6 +258,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
                   rawBody.unicodeScalars.count <= 4000,
                   let lead = Self.decodeOptionalLine(object, key: "lead", maxChars: 160)
             else { return nil }
+            let bodyLength = rawBody.unicodeScalars.count
             let refs: [EntityRef]?
             if let rawRefs = object["entity_refs"], !(rawRefs is NSNull) {
                 guard let array = rawRefs as? [Any], array.count <= 32 else { return nil }
@@ -266,7 +269,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
                           Set(dict.keys) == ["start", "end", "place_id"],
                           let start = dict["start"] as? Int, !(dict["start"] is Bool),
                           let end = dict["end"] as? Int, !(dict["end"] is Bool),
-                          start >= prevEnd, end > start,
+                          start >= prevEnd, end > start, end <= bodyLength,
                           let placeID = dict["place_id"] as? String,
                           LioCatalogCard.placeID(placeID)
                     else { return nil }
@@ -340,8 +343,9 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
                   let mediaKey = Self.decodeOptionalMediaKey(object),
                   let secondary: [DriverSecondaryAction] = Self.decodeEnumList(object["secondary_actions"], allowedCount: 2)
             else { return nil }
-            let primaryRaw = (object["primary_action"] as? String) ?? DriverPrimaryAction.showFullscreen.rawValue
-            guard let primary = DriverPrimaryAction(rawValue: primaryRaw) else { return nil }
+            guard let primaryRaw = object["primary_action"] as? String,
+                  let primary = DriverPrimaryAction(rawValue: primaryRaw)
+            else { return nil }
             self = .driverActionCard(DriverActionCard(
                 destinationZH: dest, addressZH: address, landmark: landmark, pickupNote: pickup,
                 gloss: gloss, eyebrow: eyebrow, mediaKey: mediaKey,
@@ -431,7 +435,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
             guard let inquiry = Self.decodeOptionalLine(object, key: "inquiry_zh", maxChars: 120) else { return nil }
             if let inquiry, LioCatalogCard.hasForbiddenShopClaim(inquiry) { return nil }
             let sizeUnconfirmed: Bool
-            if let value = object["size_unconfirmed"], !(value is NSNull) {
+            if let value = object["size_unconfirmed"] {
                 guard let boolVal = value as? Bool else { return nil }
                 sizeUnconfirmed = boolVal
             } else {
@@ -451,8 +455,9 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
                   let rawChanges = object["changes"] as? [Any], (1...8).contains(rawChanges.count),
                   let actions: [TripDiffAction] = Self.decodeEnumList(object["actions"], allowedCount: 3)
             else { return nil }
-            let statusRaw = (object["status"] as? String) ?? TripDiffStatus.proposed.rawValue
-            guard let status = TripDiffStatus(rawValue: statusRaw) else { return nil }
+            guard let statusRaw = object["status"] as? String,
+                  let status = TripDiffStatus(rawValue: statusRaw)
+            else { return nil }
             var changes: [TripDiffChange] = []
             for entry in rawChanges {
                 guard let dict = entry as? [String: Any],

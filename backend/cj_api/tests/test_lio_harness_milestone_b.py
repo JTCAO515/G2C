@@ -166,6 +166,21 @@ class BlocksProtocolTests(unittest.TestCase):
         self.assertIn('block:not_allowed:media_key', blocks.check_block({
             'type': 'driver_action_card', 'destination_zh': '豫园', 'media_key': '../secret/x',
         }))
+        for bad_media_key in ('thumbs//yu_garden', './yu_garden', 'thumbs/./yu_garden', 'thumbs/.', '.'):
+            self.assertIn('block:not_allowed:media_key', blocks.check_block({
+                'type': 'driver_action_card', 'destination_zh': '豫园', 'media_key': bad_media_key,
+            }))
+        # text.entity_refs end must be <= len(body)
+        self.assertIn('block:not_allowed:entity_refs', blocks.check_block({
+            'type': 'text',
+            'body': 'Yu Garden',
+            'entity_refs': [{'start': 0, 'end': 10, 'place_id': 'pl_sh_yu_garden'}],
+        }))
+        self.assertEqual(blocks.check_block({
+            'type': 'text',
+            'body': 'Yu Garden',
+            'entity_refs': [{'start': 0, 'end': 9, 'place_id': 'pl_sh_yu_garden'}],
+        }), ())
         # Unsourced verified badge rejected against EvidenceStore
         pick = blocks.MediaPickCardBlock(
             subject_kind='place',
@@ -293,6 +308,108 @@ class StreamingPolicyAndEventsTests(unittest.TestCase):
         self.assertEqual(events[1].payload['block']['type'], 'driver_action_card')
         self.assertEqual(events[3].payload['policy'], streaming.STREAM_TEXT)
 
+    def test_stream_text_two_tools_two_cards_respects_single_primary_and_matches_reply_blocks(self):
+        events = []
+        driver_old = DriverCard('外滩', '中山东一路')
+        driver_new = DriverCard('豫园', '福佑路168号')
+        shop = cards.ShopAssistCard('Green tea', 'local_only', ('brand:match',))
+        state = TurnState(city=City('上海', '310000'))
+        # Same-kind replacement (driver_old -> driver_new) plus competing primary kind (shop).
+        search_results = iter((
+            ToolResult('{"ok":true}', show=(driver_old,)),
+            ToolResult('{"ok":true}', show=(driver_new,)),
+        ))
+
+        class _TwoCardTools:
+            def definitions(self):
+                return tools.TOOLS
+
+            def call(self, call, request, state):
+                if call.name == 'place_search':
+                    return next(search_results)
+                return ToolResult('{"ok":true}', show=(shop,))
+
+        p = Ports(
+            state=FixedState(state),
+            model=ScriptedModel([
+                (_call('place_search', {'keyword': 'Bund'}, 'c1'),
+                 _call('place_detail', {'provider_id': 'Bund (1)'}, 'c2'),
+                 _call('place_search', {'keyword': 'Yu Garden'}, 'c3')),
+                'Yu Garden is near Yuyuan Bazaar.',
+            ]),
+            tools=_TwoCardTools(),
+            trace=ListTrace(),
+            shows_cards=True,
+            emit_event=events.append,
+        )
+        res = handle_turn(_ask('Compare places near the Bund and Yu Garden.'), p)
+        self.assertEqual(res.trace['streaming_policy'], streaming.STREAM_TEXT)
+        block_events = [e.payload['block'] for e in events if e.kind == 'block_ready']
+        expected_blocks = [blocks.block_to_dict(b) for b in res.reply.blocks if b.type != 'text']
+        self.assertEqual(block_events, expected_blocks)
+        primary_events = [b for b in block_events if b['type'] in blocks.PRIMARY_VISUAL_TYPES]
+        self.assertEqual(len(primary_events), blocks.MAX_PRIMARY_CARDS)
+        self.assertEqual(primary_events[0]['type'], 'shop_card')
+        self.assertEqual(res.trace['blocks_dropped'], [{'type': 'driver_action_card', 'codes': ['block:too_many_primary']}])
+
+        # Same-kind replacement alone (driver_old -> driver_new) must never emit driver_old early.
+        events_replace = []
+        replace_results = iter((
+            ToolResult('{"ok":true}', show=(driver_old,)),
+            ToolResult('{"ok":true}', show=(driver_new,)),
+        ))
+
+        class _ReplaceTools:
+            def definitions(self):
+                return tools.TOOLS
+
+            def call(self, call, request, state):
+                return next(replace_results)
+
+        p_replace = Ports(
+            state=FixedState(state),
+            model=ScriptedModel([
+                (_call('place_search', {'keyword': 'Bund'}, 'r1'),
+                 _call('place_search', {'keyword': 'Yu Garden'}, 'r2')),
+                'Yu Garden is near Yuyuan Bazaar.',
+            ]),
+            tools=_ReplaceTools(),
+            trace=ListTrace(),
+            shows_cards=True,
+            emit_event=events_replace.append,
+        )
+        res_replace = handle_turn(_ask('Actually show Yu Garden instead of the Bund.'), p_replace)
+        replace_events = [e.payload['block'] for e in events_replace if e.kind == 'block_ready']
+        self.assertEqual(replace_events, [blocks.block_to_dict(b) for b in res_replace.reply.blocks if b.type != 'text'])
+        self.assertEqual(len(replace_events), 1)
+        self.assertEqual(replace_events[0]['destination_zh'], '豫园')
+
+    def test_stream_text_conservative_fallback_emits_no_orphan_block_ready_events(self):
+        events = []
+        driver = DriverCard('豫园', '福佑路168号')
+        state = TurnState(city=City('上海', '310000'))
+        with mock.patch.dict(os.environ, {switch.SOURCED_ENFORCE: '1'}):
+            p = Ports(
+                state=FixedState(state),
+                model=ScriptedModel([
+                    _call('place_search', {'keyword': 'Yu Garden'}),
+                    'Take flight MU5101.',
+                    'Take flight MU5102.',
+                ]),
+                tools=TableTools(table={'place_search': ToolResult('{"ok":true}', show=(driver,))}),
+                trace=ListTrace(),
+                shows_cards=True,
+                emit_event=events.append,
+            )
+            res = handle_turn(_ask('Tell me about Yu Garden.'), p)
+        self.assertEqual(res.trace['streaming_policy'], streaming.STREAM_TEXT)
+        self.assertEqual(res.trace['outcome'], 'conservative')
+        self.assertTrue(res.reply.conservative)
+        block_events = [e.payload['block'] for e in events if e.kind == 'block_ready']
+        expected_blocks = [blocks.block_to_dict(b) for b in res.reply.blocks if b.type != 'text']
+        self.assertEqual(block_events, expected_blocks)
+        self.assertEqual([b for b in block_events if b['type'] in blocks.PRIMARY_VISUAL_TYPES], [])
+
     def test_verify_before_emit_holds_block_ready_until_verification_passes(self):
         events = []
         driver = DriverCard('豫园', '福佑路168号')
@@ -341,6 +458,7 @@ class DualFormAndSourcedEnforceTests(unittest.TestCase):
     def test_dual_form_result_separates_evidence_store_from_compact_model_summary(self):
         raw_payload = {
             'place_id': 'pl_sh_yu_garden',
+            'placeId': 'pl_sh_yu_garden',
             'provider_id': 'Yu Garden (1)',
             'name_en': 'Yu Garden',
             'name_zh': '豫园',
@@ -349,16 +467,23 @@ class DualFormAndSourcedEnforceTests(unittest.TestCase):
             'verified_status': 'verified',
             'binding_digest': 'deadbeef123456',
             'parent_id': 'internal-parent-99',
+            'trip_id': 'trip-42',
+            'op_id': 'op-99',
+            'operation_id': 'operation-99',
+            'coordinate': '121.492156,31.227252',
+            'latitude': 31.227252,
+            'longitude': 121.492156,
             'debug': {'raw_headers': 'secret'},
         }
         dual = tools.dual_form('place_detail', raw_payload)
         self.assertIsInstance(dual, DualFormResult)
         # Compact summary strips internal IDs & metadata, while keeping RUN-local provider_id label.
-        self.assertNotIn('pl_sh_yu_garden', dual.model_summary)
-        self.assertNotIn('binding_digest', dual.model_summary)
-        self.assertNotIn('parent_id', dual.model_summary)
-        self.assertNotIn('debug', dual.model_summary)
-        self.assertNotIn('media_key', dual.model_summary)
+        for stripped_key in (
+            'pl_sh_yu_garden', 'placeId', 'binding_digest', 'parent_id',
+            'trip_id', 'op_id', 'operation_id', 'coordinate', 'latitude', 'longitude',
+            'debug', 'media_key',
+        ):
+            self.assertNotIn(stripped_key, dual.model_summary)
         self.assertIn('Yu Garden (1)', dual.model_summary)
         self.assertLess(len(dual.model_summary), len(json.dumps(raw_payload)))
 
@@ -402,6 +527,7 @@ class DualFormAndSourcedEnforceTests(unittest.TestCase):
             'Take high-speed train G9988 or flight CA9988.',
         )
         self.assertEqual(set(evidence.HARD_FACT_KINDS), {'money', 'phone', 'url', 'time', 'days', 'train_flight'})
+        self.assertEqual(checks.HARD_FACT_KINDS, frozenset(evidence.HARD_FACT_KINDS))
         for text in negatives:
             with self.subTest(text=text):
                 res = verify.verify(Draft(text), _ask('Any details?'), TurnState(), Route(intents.GENERAL),
@@ -441,6 +567,30 @@ class DualFormAndSourcedEnforceTests(unittest.TestCase):
                                               kinds=evidence.HARD_FACT_KINDS), ())
         self.assertEqual(checks.classify_sourced_kind('train_flight'), 'hard')
         self.assertEqual(checks.classify_sourced_kind('percent'), 'soft')
+
+    def test_train_flight_terminal_and_generic_verb_regressions_zero_false_positives(self):
+        positives = (
+            'Take line 2 to G1.',
+            'Take bus T3 to the gate.',
+            'Board at T2.',
+            'Take the airport express to T3.',
+            'Your flight lands at Terminal 2 (T2).',
+            'Take the metro Line 2 from Hongqiao Airport T2.',
+            '从虹桥机场T2坐地铁2号线。',
+            '航班降落在2号航站楼（T2），随后坐机场大巴到T3。',
+        )
+        with mock.patch.dict(os.environ, {switch.SOURCED_ENFORCE: '1'}):
+            for text in positives:
+                with self.subTest(text=text):
+                    res = verify.verify(Draft(text), _ask('How do I get there?'), TurnState(), Route(intents.GENERAL))
+                    self.assertEqual(verify.enforced(res), [], f'unexpected false positive for: {text}')
+
+        # Real explicit train codes (T1次-T4次) and multi-digit train numbers must still be enforced.
+        for negative in ('搭乘T1次列车去北京。', '从地铁站换乘T4次列车。', 'Take train T14 to Beijing.'):
+            with self.subTest(negative=negative):
+                res = verify.verify(Draft(negative), _ask('How do I get there?'), TurnState(), Route(intents.GENERAL),
+                                    enforce_sourced=True)
+                self.assertTrue(verify.enforced(res), f'expected enforce failure for: {negative}')
 
 
 if __name__ == '__main__':

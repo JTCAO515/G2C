@@ -2,11 +2,10 @@
 which tools this intent may use, and what a failed call tells the model (#2655: a tool error never voids the turn)."""
 import json
 
-from . import blocks as blocks_module
 from .data import Draft, DualFormResult, EvidenceStore, ModelRequest, ToolResult
 from .failure import diagnose_model_turn, downgrade_reason_for_transition
 from .intents import EDIT_TRIP, TOOL_NAMES
-from .streaming import block_ready_event, emit, status_event
+from .streaming import emit, status_event
 from .switch import tool_enabled
 from .tools import F3_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
 from .ports import ToolFailed
@@ -84,7 +83,7 @@ def malformed(call):
 
 
 def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None,
-             evidence_store=None, stream_blocks=False, emitted_blocks=None):
+             evidence_store=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
     already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
     `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence).
@@ -141,7 +140,8 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 withheld = malformed(call)
             if withheld is None:
                 ran.append(query(call))
-                emit(ports, status_event(call.name, locale=request.locale, stage='lookup'))
+                if getattr(ports, 'emit_event', None) is not None:
+                    emit(ports, status_event(call.name, locale=getattr(request, 'locale', 'en'), stage='lookup'))
                 try:
                     result = ports.tools.call(call, request, state)
                 except ToolFailed as failure:
@@ -165,15 +165,6 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 else:
                     store.add(call.name, result.content, sources=result.sources)
                     found.append(result.content)
-                if stream_blocks and result.show:
-                    for card in result.show:
-                        blk = blocks_module.from_card(card, evidence_store=store)
-                        if blk is not None:
-                            evt = block_ready_event(blk, evidence_store=store)
-                            if evt is not None:
-                                emit(ports, evt)
-                                if emitted_blocks is not None:
-                                    emitted_blocks.add(json.dumps(evt.payload['block'], ensure_ascii=False, sort_keys=True))
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,
                                   withheld=withheld is not None, content=result.content, sent=result.sent))

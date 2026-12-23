@@ -24,7 +24,7 @@ from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
-from .streaming import (STREAM_TEXT, block_ready_event, done_event, emit, streaming_policy, text_delta_event)
+from .streaming import (block_ready_event, done_event, emit, streaming_policy, text_delta_event)
 from .switch import decision_enabled, safety_profile_enabled
 from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
@@ -174,13 +174,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     protect = no_guarantee_enabled() and active_allergy(request, state)
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     evidence_store = EvidenceStore()
-    emitted_blocks = set()
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
     pending_phrase_hint = None
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
-                         failed=failed, found=found, evidence_store=evidence_store,
-                         stream_blocks=(policy == STREAM_TEXT), emitted_blocks=emitted_blocks)
+                         failed=failed, found=found, evidence_store=evidence_store)
         # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
         stripped = strip_unsafe(draft.text, request, gate, active_allergy=protect)
         if stripped != draft.text:
@@ -296,7 +294,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         prefer_trip_diff=(route.intent.key in ('trip_edit', 'trip_draft_plan')),
     )
     _emit_final(ports, reply, policy=policy, outcome=trace.get('outcome', 'answered'),
-                evidence_store=evidence_store, emitted_blocks=emitted_blocks)
+                evidence_store=evidence_store)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
 
 
@@ -314,10 +312,10 @@ def _with_blocks(reply, *, evidence_store=None, trace=None, trip_diff=None, inli
     return replace(reply, blocks=composed)
 
 
-def _emit_final(ports, reply, *, policy, outcome, evidence_store=None, emitted_blocks=None):
+def _emit_final(ports, reply, *, policy, outcome, evidence_store=None):
     if getattr(ports, 'emit_event', None) is None:
         return
-    seen = set() if emitted_blocks is None else emitted_blocks
+    seen = set()
     for block in getattr(reply, 'blocks', ()):
         if getattr(block, 'type', None) == 'text':
             continue
