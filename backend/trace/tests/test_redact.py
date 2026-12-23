@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from cj_trace.redact import VERSION, Counts, redact_bytes, redact_text, redact_value
+from cj_trace.redact import VERSION, Counts, _locale_script_present, redact_bytes, redact_text, redact_value
 
 
 def masked(text):
@@ -321,3 +321,110 @@ def test_five_new_locales_hostile_input_is_linear():
         started = time.monotonic()
         redact_text(sample)
         assert time.monotonic() - started < 1.0
+
+
+@pytest.mark.parametrize('locale,text,expected', [
+    ('ja', 'my wife is a traveler', False),
+    ('ko', 'my wife is a traveler', False),
+    ('ru', 'my wife is a traveler', False),
+    ('ja', 'アレルギー', True),
+    ('ja', '癌', True),
+    ('ko', '알레르기', True),
+    ('ru', 'диабет', True),
+    ('fr', 'allergie', True),
+    ('es', 'alergia', True),
+])
+def test_locale_script_present_avoids_latin_scans_for_ja_and_ko(locale, text, expected):
+    assert _locale_script_present(locale, text) is expected
+
+
+@pytest.mark.parametrize('text,kind', [
+    ('sansarachides', 'health'),
+    ('aucunegluten', 'health'),
+    ('1allergie', 'health'),
+    ('allergie1', 'health'),
+    ('_allergie_', 'health'),
+    ('éallergie', 'health'),
+    ('allergieé', 'health'),
+    ('cancereu123', 'health'),
+    ('1рак', 'health'),
+    ('рак123', 'health'),
+    ('mal aux genoux', 'health'),
+    ("mal à l'estomac", 'health'),
+    ("mal a l'estomac", 'health'),
+    ('œdème', 'health'),
+    ('cœliaque', 'health'),
+    ("d'arachides", 'health'),
+    ('sans\u2026arachides', 'health'),
+    ('mal\u2026aux genoux', 'health'),
+    ('Ｊ’ａｉ ｍａｌ ａｕｘ ｇｅｎｏｕｘ', 'health'),
+    ('se me hin\u200bchó la boca', 'health'),
+    ('diabé\u2026tique', 'health'),
+    ('allergi\u200be', 'health'),
+    ('j\u2019ai une allergıe aux arachıdes', 'health'),
+    ('soy alérgıco', 'health'),
+    ('je fais le jeûne', 'religion'),
+    ("j'observe le carême", 'religion'),
+    ('I am muslım', 'religion'),
+    ('I am muſlim', 'religion'),
+    ('İ am Muslim', 'religion'),
+    ('we Keep Kosher', 'religion'),
+    ('café I am Muslim', 'religion'),
+    ('xhalal only', 'religion'),
+    ('only eat halalx', 'religion'),
+    ('i eat halalx', 'religion'),
+    ('we eat kosherx', 'religion'),
+    ('xfasting for ramadan', 'religion'),
+    ('i am fastingx', 'religion'),
+    ('I am an orthodox Jew', 'religion'),
+    ('I am orthodox jews', 'religion'),
+    ('allerg', 'health'),
+])
+def test_optimized_boundary_and_unicode_matches_are_preserved(text, kind):
+    value, counts = masked(text)
+    assert value == f'[{kind}]' and counts == {kind: 1}, (text, value, counts)
+
+
+@pytest.mark.parametrize('text', [
+    'je fais le jeune',
+    'sansboeuf',
+    'sinmaní',
+    'безарахиса',
+    'безсвинины',
+    'se\u200bme\u200bhinchó la boca',
+    'mal',
+    'sans',
+    'no',
+    'evito',
+    'aller',
+    'halal',
+    'muslim_x',
+    'без',
+    'не',
+    'café',
+    'am I muslim',
+])
+def test_optimized_near_misses_and_separator_boundaries_are_kept(text):
+    assert masked(text) == (text, {})
+
+
+@pytest.mark.parametrize('text', [
+    pytest.param('mal ' * 50000, id='fr-mal'),
+    pytest.param('sans ' * 50000, id='fr-sans'),
+    pytest.param('no ' * 50000, id='es-no'),
+    pytest.param('evito ' * 50000, id='es-evito'),
+    pytest.param('allerg' * 50000, id='allerg-repeat'),
+    pytest.param('halal ' * 50000, id='en-halal'),
+    pytest.param('muslim_x ' * 20000, id='en-muslim-x'),
+    pytest.param('без ' * 50000, id='ru-bez'),
+    pytest.param('а ' * 50000, id='ru-a'),
+    pytest.param('あ ' * 50000, id='ja-a'),
+    pytest.param('가 ' * 50000, id='ko-ga'),
+    pytest.param('é ' * 50000, id='fr-accent'),
+    pytest.param('ı ' * 30000, id='dotless-i'),
+    pytest.param('my wife is a a a a café ' * 10000, id='mixed-en-fr'),
+])
+def test_extended_i18n_hostile_inputs_stay_fast(text):
+    started = time.monotonic()
+    redact_text(text)
+    assert time.monotonic() - started < 1.0
