@@ -49,7 +49,10 @@ internal fun JsonObject.receipt(action: String): JsonObject {
 }
 
 internal class Needs(val owner: Trips, val key: String, val version: Long, val fields: JsonObject,
-                     val hash: String, val historical: Boolean)
+                     val hash: String, val historical: Boolean, val manualRevision: Boolean) {
+    private val count = fields.party()
+    fun party() = count
+}
 
 private fun needsId(key: String) = id(key).also { require(it.length <= 96) }
 
@@ -61,17 +64,27 @@ internal fun Trips.needs(key: String, revision: Long? = null): Needs? {
     row.expect("needs_id", key)
     row.expect("source_kind", "user_provided")
     val version = row.num("version")
+    var changes: JsonObject? = null
     if (revision != null) {
         require(version == revision)
         val command = response(row.raw("original_input_utf8_base64"))
         command.expect("action_id", row.text("action_id"))
         command.expect("needs_id", key)
+        // A revision can be inspected without a full input, but it cannot authorize the manual editor.
+        if (command.has("source") && command.has("changes")) {
+            val origin = command.field("source").obj()
+            origin.text("text")
+            if (origin.text("kind") == "manual") changes = command.field("changes").obj()
+        }
         require(command.num("expected_version", 0) == revision - 1)
     }
     val raw = row.raw("content_utf8_base64")
     val fields = response(raw)
     require(raw.size <= 131072 && fields == row.field("fields"))
-    return Needs(this, key, version, fields, raw.sha(), revision != null)
+    val manual = changes != null && changes.size() > 0 && changes.entrySet().all { (name, value) ->
+        fields.get(name)?.toString() == value.toString()
+    }
+    return Needs(this, key, version, fields, raw.sha(), revision != null, manual)
 }
 
 internal fun Trips.partySize(key: String, prior: Needs?, count: Int, source: String): Decision<Long> {

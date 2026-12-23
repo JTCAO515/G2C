@@ -13,10 +13,15 @@ import kotlinx.coroutines.*
 import java.io.IOException
 import java.time.DateTimeException
 
-private class Prompt(val title: String, val description: String, val apply: () -> String)
+internal class Prompt(
+    val title: String, val description: String, val accept: String? = null,
+    val updateJourney: Boolean = true, val apply: () -> String,
+)
 
 @Composable
-internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
+internal fun HkTripsScreen(
+    client: HkClient, language: String, timeline: ((Int) -> TripTimeline)? = null,
+) = key(client) {
     val api = remember { Trips(client) }
     val journey = remember { Journey(api) }
     val scope = rememberCoroutineScope()
@@ -69,12 +74,18 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
                 message = when (error.status) {
                     401, 403 -> t("当前账号无法访问。", "Access denied.")
                     404 -> t("此功能未开放或未找到记录。", "Feature unavailable or record not found.")
-                    409 -> t("版本冲突，请重新读取。", "Conflict. Read again.")
+                    409 -> if (error.alreadyImported)
+                        t("这趟出行已导入过，请重新读取。", "Already imported for this journey. Read again.")
+                    else t("版本冲突，请重新读取。", "Conflict. Read again.")
                     else -> t("暂时无法核对。", "Unable to check right now.") + " HTTP ${error.status}"
                 }
             } catch (error: NotSaved) {
-                message = if (error.reason == "busy") t("服务繁忙，未保存。", "Busy. Not saved.")
-                    else t("未保存，请重新读取。", "Not saved. Read again.")
+                message = when (error.reason) {
+                    "busy" -> t("服务繁忙，未保存。", "Busy. Not saved.")
+                    else -> t("未保存，请重新读取。", "Not saved. Read again.")
+                }
+            } catch (error: Unresolved) {
+                message = unknown
             } catch (error: IOException) {
                 message = t("连接中断，未能核实结果。", "Connection lost. Result unverified.")
             } catch (error: IllegalArgumentException) {
@@ -90,24 +101,23 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
         }
     }
 
+    fun read(block: () -> String) = runTask(block = block)
     @Composable fun action(label: String, click: () -> Unit) {
         OutlinedButton(click, Modifier.fillMaxWidth(), enabled = !busy) { Text(label) }
     }
     fun location(value: Location) = t("第 ${value.day} 天", "Day ${value.day}") + " · " +
         (value.time ?: t("时间待定", "Time TBD")) + "\n" + value.name
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    TripPage(message, busy) {
         Text(t("行程", "Trips"), style = MaterialTheme.typography.headlineMedium)
-        if (message.isNotEmpty()) Text(message, color = MaterialTheme.colorScheme.primary)
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (unresolved) {
             Text(t("有一笔操作待核对，不会自动重发。", "An action needs verification. It will not be resent."))
             action(t("核对原动作和当前版本", "Check original action and current version")) {
                 runTask(true) {
                     if (api.scope in api.journal.pending.keys) {
-                        api.recover()
-                        t("原操作已核对，请重新读取。", "Original action verified. Read again.")
+                        val recovered = api.recover()
+                        if (recovered is Long) t("已核对原回执 · 第 $recovered 版", "Original receipt verified · v$recovered")
+                        else t("原操作已核对，请重新读取。", "Original action verified. Read again.")
                     } else status(journey.refresh())
                 }
             }
@@ -159,6 +169,7 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
                                 runTask(true) { status(journey.preview(offer)) }
                             }
                         }
+                        JourneyExtras(journey, shown, language == "zh", busy, ::read) { prompt = it }
                         if (trip != null) {
                             OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), enabled = !busy,
                                 label = { Text(t("新行程名称", "New title")) }, singleLine = true)
@@ -187,6 +198,11 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
                     }
                 }
             }
+        }
+        if (!unresolved && review == null) {
+            HorizontalDivider()
+            ManualNeedsPanel(api, language == "zh", busy, ::read) { prompt = it }
+            if (timeline != null) ConversationPanel(api, timeline, language == "zh", busy, ::read)
         }
         HorizontalDivider()
         fun load(after: String?) {
@@ -217,6 +233,7 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
         detail?.let { saved ->
             Text(saved.title, style = MaterialTheme.typography.titleLarge)
             saved.items.forEach { Text(it) }
+            PlacePanel(saved, language == "zh", busy, ::read) { api.placeChecks(saved).forItems(saved.labels) }
             action(t("查看闭馆和放票提醒", "Check closures and ticket releases")) {
                 reminders = null
                 runTask {
@@ -252,7 +269,18 @@ internal fun HkTripsScreen(client: HkClient, language: String) = key(client) {
     prompt?.let { decision ->
         AlertDialog(onDismissRequest = { prompt = null }, title = { Text(decision.title) },
             text = { Text(decision.description) },
-            confirmButton = { Button({ runTask(true, decision.apply) }) { Text(t("确认", "Confirm")) } },
+            confirmButton = { Button({ runTask(decision.updateJourney, decision.apply) }) { Text(decision.accept ?: t("确认", "Confirm")) } },
             dismissButton = { TextButton({ prompt = null }) { Text(t("取消", "Cancel")) } })
+    }
+}
+
+@Composable
+private fun TripPage(message: String, busy: Boolean, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            color = MaterialTheme.colorScheme.primary)
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }

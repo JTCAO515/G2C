@@ -37,7 +37,9 @@ internal fun String.param() = URLEncoder.encode(this, "UTF-8").replace("+", "%20
 internal fun JsonObject.expect(key: String, expected: String) { require(text(key) == expected) }
 internal fun JsonObject.wire(version: String) = expect("version", version)
 
-internal class TripFailure(val status: Int, val checkOriginal: Boolean = false) : IOException()
+internal class TripFailure(
+    val status: Int, val checkOriginal: Boolean = false, val alreadyImported: Boolean = false,
+) : IOException()
 internal class Unresolved : IOException()
 internal class NotSaved(val reason: String) : IOException()
 
@@ -62,6 +64,10 @@ internal class Trips(
         val reply = client.execute(request)
         active()
         if (reply.status != 200) {
+            if (reply.status == 409 && request.path == "/v1/journey/device-import") {
+                response(reply.body).expect("failure", "already_imported")
+                throw TripFailure(reply.status, alreadyImported = true)
+            }
             // A TRAVEL_CONTEXT_CONFLICT specifically requires original-action lookup, even on 409.
             val conflict = reply.status == 409 && request.path == "/v1/travel-context-actions"
             throw TripFailure(reply.status, conflict)
@@ -101,6 +107,12 @@ internal class Decision<T>(
 ) {
     private val original = Lookup(HkRequest("GET", lookup), decode)
     private var used = false
+    private var acknowledged = false
+
+    @Synchronized fun verifyReceipt(): T {
+        check(acknowledged)
+        return original.decode(api.call(original.get))
+    }
 
     @Synchronized fun confirm(): T {
         api.active()
@@ -112,7 +124,7 @@ internal class Decision<T>(
         }
         used = true
         return try {
-            api.resolve(original, post)
+            api.resolve(original, post).also { acknowledged = true }
         } catch (error: NotSaved) {
             // Only the exact same decision can retry a definite JOURNEY busy refusal.
             if (error.reason == "busy") used = false

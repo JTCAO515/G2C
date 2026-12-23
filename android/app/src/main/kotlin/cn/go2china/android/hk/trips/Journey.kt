@@ -13,6 +13,10 @@ internal class Journey(private val api: Trips) {
     var review: Review? = null
         private set
     private var facts: Long? = null
+    var partySize: Int? = null
+        private set
+    var canImport = false
+        private set
     private fun boundProtocol() = JourneyProtocol(api.clock).apply { bind(api.scope) }
     private var latest = boundProtocol()
 
@@ -48,7 +52,11 @@ internal class Journey(private val api: Trips) {
     private fun send(request: Request): Outcome {
         review = null
         view = null
-        if (request.path == ROOT) facts = null
+        if (request.path == ROOT) {
+            facts = null
+            canImport = false
+            partySize = null
+        }
         val reply = try {
             api.client.execute(HkRequest(request.method, request.path, request.body, request.contentType,
                 maxRequestBytes = 262144, maxResponseBytes = 2_000_000))
@@ -69,7 +77,12 @@ internal class Journey(private val api: Trips) {
         when (result) {
             Outcome.Loaded, Outcome.Verified, Outcome.Superseded -> {
                 val root = response(reply.body)
-                facts = root.optional("facts")?.obj()?.num("needs_version", 0)
+                val details = root.optional("facts")?.obj()
+                facts = details?.num("needs_version", 0)
+                val party = details?.field("fields")?.obj()?.get("party_size")?.obj()
+                val state = party?.text("state")
+                canImport = details != null && (state == null || state == "missing")
+                if (state == "known") partySize = party.knownCount()
                 view = latest.current
                 api.journal.journeys.remove(api.scope, latest)
             }
@@ -78,6 +91,11 @@ internal class Journey(private val api: Trips) {
             else -> Unit
         }
         return result
+    }
+
+    fun placeChecks(shown: Itinerary): List<Pair<String, String?>> {
+        require(view?.trip === shown)
+        return api.checkedPlaces(shown.revision).forItems(shown.stops.associate { it.id to it.text })
     }
 
     fun ensure(): Decision<Current> {

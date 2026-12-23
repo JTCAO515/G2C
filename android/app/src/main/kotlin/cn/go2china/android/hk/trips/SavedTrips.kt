@@ -11,7 +11,8 @@ internal enum class Edition(val wire: Int, val maxContent: Int) {
 }
 
 internal class SavedTrip(val owner: Trips, val revision: Revision, val edition: Edition,
-                         val title: String, val contentVersion: String, val items: List<String> = emptyList())
+                         val title: String, val contentVersion: String, val items: List<String> = emptyList(),
+                         val labels: Map<String, String> = emptyMap())
 internal class Page<T>(val rows: List<T>, val next: String?)
 
 private fun JsonObject.structure(edition: Edition): String = text("content_version").also {
@@ -45,7 +46,9 @@ internal fun Trips.detail(row: SavedTrip): SavedTrip? {
     val content = saved.field("content").obj()
     require(content.bytes().sha() == revision.sha256 && content.structure(row.edition) == row.contentVersion)
     content.expect("title", row.title)
-    return SavedTrip(this, revision, row.edition, row.title, row.contentVersion, content.itemLabels())
+    val labels = content.itemLabels()
+    val keys = content.list("items").map { id(it.text("id")) }
+    return SavedTrip(this, revision, row.edition, row.title, row.contentVersion, labels, keys.zip(labels).toMap())
 }
 
 internal fun JsonObject.itemLabels(): List<String> {
@@ -108,17 +111,36 @@ internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: Strin
 
 internal fun Trips.placeChecks(row: SavedTrip): Map<String, String?> {
     require(row.owner === this)
-    val ref = row.revision
+    return checkedPlaces(row.revision)
+}
+
+internal fun Map<String, String?>.forItems(labels: Map<String, String>) =
+    mapNotNull { (item, name) -> labels[item]?.let { label -> label to name } }
+
+internal fun Trips.checkedPlaces(ref: Revision): Map<String, String?> {
     val reply = read("/v4/lio/trip/place-checks?trip_id=${ref.tripId.param()}")
     reply.wire("LIO-place-check.1")
     reply.expect("trip_id", ref.tripId)
     val checks = reply.list("checks")
     require(checks.distinctBy { it.text("item_id") }.size == checks.size)
     require(reply.optional("trip_version")?.let { reply.num("trip_version") } == checks.maxOfOrNull { it.num("trip_version") })
+    require(checks.size <= 20 * 60)
     return checks.filter { it.num("trip_version") == ref.version }.associate {
         val place = it.field("place_check").obj()
         it.text("item_id") to when (place.text("state")) {
-            "matched" -> place.text("name")
+            "matched" -> {
+                place.expect("provider", "amap")
+                require(place.text("amap_id").matches(Regex("[A-Za-z0-9_-]{1,200}")))
+                val checked = place.text("checked_at")
+                require(java.time.Instant.parse(checked).toString() == checked)
+                val point = place.field("coordinate").obj()
+                point.expect("crs", "GCJ-02")
+                val lon = point.text("longitude")
+                val lat = point.text("latitude")
+                point.expect("raw", "$lon,$lat")
+                require(lon.toDouble() in -180.0..180.0 && lat.toDouble() in -90.0..90.0)
+                place.text("name").also { name -> require(name.length <= 500) }
+            }
             "unverified" -> null
             else -> throw IllegalArgumentException()
         }

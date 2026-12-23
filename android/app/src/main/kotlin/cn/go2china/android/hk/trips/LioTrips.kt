@@ -8,7 +8,7 @@ import java.util.Base64
 private fun conversation(value: String) = value.also { require(it.matches(Regex("lio-dialogue-[a-f0-9]{32}"))) }
 
 internal class HistoryCard(val tripId: String, val title: String, val revision: Revision?, val content: String?,
-                           val days: List<List<String>>)
+                           val days: List<List<String>>, val labels: Map<String, String>)
 internal class History(val current: HistoryCard?, val prior: List<HistoryCard>, val before: Long?,
                        val undo: Decision<Boolean>?)
 
@@ -20,8 +20,15 @@ private fun JsonObject.card(version: Int): HistoryCard {
         wire(if (content == "structured.4") "LIO-trip-card.3" else "LIO-trip-card.2")
         Revision(trip, num("trip_version"), digest("content_sha256"))
     }
-    val days = list("days").map { day -> day.list("items").map { it.text("label") } }
-    return HistoryCard(trip, text("title"), revision, content, days)
+    val labels = mutableMapOf<String, String>()
+    val days = list("days").map { day ->
+        day.list("items").map { item ->
+            val label = item.text("label")
+            if (version == 4) require(labels.put(id(item.text("item_id")), label) == null)
+            label
+        }
+    }
+    return HistoryCard(trip, text("title"), revision, content, days, labels)
 }
 
 internal fun Trips.history(version: Int, cid: String? = null, before: Long? = null): History {
@@ -89,13 +96,18 @@ private fun Trips.undoDecision(version: Int, cid: String?, target: String): Deci
 }
 
 internal fun Trips.itineraryPreview(cid: String, message: String): List<List<String>>? {
-    require(message.isNotBlank())
+    require(message.isNotBlank() && message.encodeToByteArray().size <= 256 && '\u0000' !in message)
     val reply = read("/v2/lio/itinerary-preview?conversation_id=${conversation(cid)}&message_id=${message.param()}")
     reply.wire("LIO-itinerary-preview.1")
     reply.expect("conversation_id", cid)
     reply.expect("message_id", message)
-    return reply.optional("preview")?.obj()?.list("days")?.mapIndexed { index, day ->
+    val days = reply.optional("preview")?.obj()?.list("days") ?: return null
+    require(days.size in 1..366)
+    return days.mapIndexed { index, day ->
         require(day.num("day_index") == index + 1L)
-        day.list("activities").map { require(!it.flag("cancelled")); it.text("place_name") }
+        day.list("activities").also { require(it.size in 1..8) }.map {
+            require(!it.flag("cancelled"))
+            it.text("place_name").also { label -> require(label.encodeToByteArray().size <= 240) }
+        }
     }
 }
