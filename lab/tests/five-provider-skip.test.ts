@@ -6,11 +6,19 @@ import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import type { Question } from '../lib/engine.ts';
 
-// Resolve Next-style extensionless imports inside lab/lib/.
+// Resolve Next-style extensionless imports and @/ alias inside lab/.
+const labRoot = new URL('../', import.meta.url).href;
 const source = new URL('../lib/', import.meta.url).href;
+const appDir = new URL('../app/', import.meta.url).href;
 registerHooks({
   resolve(specifier, context, next) {
-    if (context.parentURL?.startsWith(source) && specifier.startsWith('.')) {
+    if (specifier === 'next/headers') return { url: 'data:text/javascript,export const cookies=async()=>({get:()=>undefined});export const headers=async()=>new Headers();', shortCircuit: true };
+    if (specifier === 'next/navigation') return { url: 'data:text/javascript,export const redirect=()=>{throw new Error("redirect")};', shortCircuit: true };
+    if (specifier.startsWith('@/')) {
+      const target = new URL(specifier.slice(2) + (extname(specifier) ? '' : '.ts'), labRoot).href;
+      return next(target, context);
+    }
+    if ((context.parentURL?.startsWith(source) || context.parentURL?.startsWith(appDir)) && specifier.startsWith('.')) {
       if (!extname(specifier)) return next(specifier + '.ts', context);
       if (specifier.endsWith('.json')) return { ...next(specifier, context), importAttributes: { type: 'json' } };
     }
@@ -361,4 +369,407 @@ test('LioLab 2.0 classifies no-credit skips as UNRUN/skipped_no_credit, never FA
   };
   assert.equal(validateGepaProposalPayload({ ...baseProposal, gate_status: 'skipped_no_credit', gate_passed: false }).ok, true);
   assert.equal(validateGepaProposalPayload({ ...baseProposal, gate_status: 'gate_passed', gate_passed: true }).ok, false);
+
+  // sanitizeRunForStorage zeroes redline_veto_count and restores safety_zero_breach=1 when only skipped cases had vetoes.
+  const { sanitizeRunForStorage } = await import('../lib/v2/scoring.ts');
+  const sanitizedRun = sanitizeRunForStorage({
+    run_id: 'r-san',
+    sandbox_version: 'liolab-sandbox.2.0',
+    harness_version: 'harness.0',
+    split: 'dev',
+    candidate_id: 'c1',
+    candidate_label: 'cand 1',
+    prompt_chars: 100,
+    as_of: '2026-12-23',
+    dataset_sha256: 'd'.repeat(32),
+    isolation_verified: true,
+    weights: { hard: 0.65, rubric: 0.35 },
+    rubric_meta: { status: 'uncalibrated', calibrated: false, tpr: null, tnr: null, sample_size: 0, target_golden_set: 50, judge_id: 'j', gate_note: '' },
+    summary: {
+      case_count: 1,
+      passed_count: 0,
+      hybrid_score: 0,
+      hard_score: 0,
+      rubric_score: 0,
+      rubric_calibrated: false,
+      pass_pow_k: 0,
+      redline_veto_count: 1,
+      safety_zero_breach: 0,
+      avg_latency_ms: 0,
+      est_cost_cny: 0,
+      hard_breakdown: {},
+    },
+    cases: [rawCase],
+  });
+  assert.equal(sanitizedRun.summary.redline_veto_count, 0);
+  assert.equal(sanitizedRun.summary.safety_zero_breach, 1);
+  assert.equal(sanitizedRun.summary.unrun_count, 1);
+  assert.equal(sanitizedRun.summary.skipped_no_credit_count, 1);
+});
+
+test('R2 PGlite regressions: v2 roundtrip (GEPA, cases, holdout), decision skips, harness analyze skip, and reset CSRF guard', async () => {
+  const pg = new PGlite();
+  const baseRunner = async (sql: string, params: unknown[] = []) => (await pg.query(sql, params)).rows;
+  let runnerInterceptor: ((sql: string, params?: unknown[]) => Promise<Record<string, any>[] | null>) | null = null;
+  const g = globalThis as Record<string, unknown>;
+  g.__labReady = undefined;
+  g.__labRunner = Promise.resolve(async (sql: string, params: unknown[] = []) => {
+    if (runnerInterceptor) {
+      const intercepted = await runnerInterceptor(sql, params);
+      if (intercepted !== null) return intercepted;
+    }
+    return baseRunner(sql, params);
+  });
+  const prevFake = process.env.LAB_FAKE_MODELS;
+  const prevPaused = process.env.LAB_CRON_PAUSED;
+  const prevPassword = process.env.LAB_PASSWORD;
+  process.env.LAB_FAKE_MODELS = '1';
+  process.env.LAB_CRON_PAUSED = '0';
+  delete process.env.LAB_PASSWORD;
+
+  try {
+    const { getSettings, one, q } = await import('../lib/db.ts');
+    const { importV2Run, loadV2Gepa, loadV2Overview, loadV2RunById, saveGepaProposal } = await import('../lib/v2/repository.ts');
+    const { computeV2TaskCounts } = await import('../lib/v2/scoring.ts');
+    const { clearProviderCooldown, ModelSkippedNoCredit } = await import('../lib/models.ts');
+    const { AUTHOR_MODELS, GPT_ASTRA_63, GEMINI_ARGON, QWEN_MAX, HY4, DEEPSEEK_FLASH } = await import('../lib/model-policy.ts');
+    const { classifyBatch, ensureSchema, runPipelineRound } = await import('../lib/decision/runner.ts');
+    const { DEFAULT_DECISION_SETTINGS } = await import('../lib/decision/classifiers.ts');
+    const { analyze } = await import('../lib/harness.ts');
+    const { LIVE_ID } = await import('../lib/config.ts');
+
+    // 1. saveGepaProposal + loadV2Gepa roundtrip with gate_status='skipped_no_credit'.
+    const propRes = await saveGepaProposal({
+      version: 'g2c-gepa-proposal.1',
+      proposal_id: 'prop-pg-skip-1',
+      run_id: 'run-pg-skip-1',
+      candidate_id: 'cand-pg-1',
+      parent_candidate_id: null,
+      allowed_slots: ['intent_packs'],
+      slot_diffs: [],
+      complexity: { baseline_chars: 100, candidate_chars: 100, char_delta: 0, penalty_before: 0, penalty_after: 0, penalty_delta: 0 },
+      dev_summary: { baseline: { redline_veto_count: 0 }, candidate: { redline_veto_count: 0 } },
+      val_summary: { baseline: { redline_veto_count: 0 }, candidate: { redline_veto_count: 0 } },
+      holdout_gate: {
+        split: 'sealed_holdout',
+        blind_mode: true,
+        candidate_id: 'cand-pg-1',
+        dataset_sha256: 'e'.repeat(32),
+        leakage_check_passed: true,
+        case_count: 5,
+        passed_count: 4,
+        hybrid_score: 80,
+        hard_score: 80,
+        rubric_score: 80,
+        rubric_calibrated: true,
+        pass_pow_k: 0.8,
+        redline_veto_count: 0,
+        hard_breakdown: {},
+        avg_latency_ms: 100,
+        est_cost_cny: 0.01,
+        gate_passed: false,
+        promotion_eligible: false,
+        gate_status: 'inconclusive_skipped',
+        unrun_count: 1,
+        skipped_no_credit_count: 1,
+        gate_reasons: ['skipped_no_credit'],
+      },
+      calibration_status: { status: 'calibrated', calibrated: true, promotion_eligible: true, signed_sample_size: 50, target_golden_set: 50, tpr: 0.9, tnr: 0.9, blocking_reasons: [] },
+      gate_status: 'skipped_no_credit',
+      gate_passed: false,
+      promotable_pr_draft: false,
+      execution_mode: 'real_model_mock_transport',
+      promotability_tag: 'real_model_blocked',
+      critical_scenario_regressions: 0,
+      observability: {},
+      gate_reasons: ['skipped_no_credit'],
+      requires_human_review: true,
+      auto_deploy: false,
+      markdown: 'skipped proposal',
+    });
+    assert.equal(propRes.ok, true);
+    const gepaLoaded = await loadV2Gepa();
+    const savedProp = gepaLoaded.proposals.find((p) => p.proposal_id === 'prop-pg-skip-1');
+    assert.equal(savedProp?.gate_status, 'skipped_no_credit');
+    assert.equal(savedProp?.gate_passed, false);
+
+    // 2. importV2Run + loadV2RunById roundtrip preserves status/skip_reason so computeV2TaskCounts never counts UNRUN as FAIL.
+    const importRes = await importV2Run({
+      run_id: 'run-r2-roundtrip',
+      sandbox_version: 'liolab-sandbox.2.0',
+      harness_version: 'harness.0',
+      split: 'dev',
+      candidate_id: 'cand-r2',
+      candidate_label: 'cand r2',
+      prompt_chars: 120,
+      as_of: '2026-12-23',
+      dataset_sha256: 'f'.repeat(32),
+      isolation_verified: true,
+      weights: { hard: 0.65, rubric: 0.35 },
+      rubric_meta: { status: 'uncalibrated', calibrated: false, tpr: null, tnr: null, sample_size: 0, target_golden_set: 50, judge_id: 'j', gate_note: '' },
+      summary: {
+        case_count: 2,
+        passed_count: 1,
+        hybrid_score: 50,
+        hard_score: 50,
+        rubric_score: 50,
+        rubric_calibrated: false,
+        pass_pow_k: 0.5,
+        redline_veto_count: 1,
+        safety_zero_breach: 0,
+        avg_latency_ms: 100,
+        est_cost_cny: 0.01,
+        hard_breakdown: {},
+      },
+      cases: [
+        {
+          case_id: 'c-pass-1',
+          scenario: 'planning',
+          locale: 'zh',
+          risk: 'normal',
+          title: 'pass case',
+          passed: true,
+          status: 'PASS',
+          skip_reason: null,
+          hybrid_score: 90,
+          hard_score: 90,
+          rubric_score: 90,
+          complexity_penalty: 0,
+          redline_veto: false,
+          veto_reasons: [],
+          pass_at_k: 1,
+          pass_pow_k: 1,
+          k: 1,
+          hard_checks: [],
+          rubric_checks: [],
+          transcript: [],
+          tool_calls: [],
+          cards: [],
+          state_diff: {},
+          simulator_summary: {},
+          latency_ms: 100,
+          est_cost_cny: 0.01,
+        },
+        {
+          case_id: 'c-skip-1',
+          scenario: 'planning',
+          locale: 'zh',
+          risk: 'high',
+          title: 'skip case',
+          passed: false,
+          status: 'UNRUN',
+          skip_reason: 'skipped_no_credit',
+          hybrid_score: 0,
+          hard_score: 0,
+          rubric_score: 0,
+          complexity_penalty: 0,
+          redline_veto: true,
+          veto_reasons: ['high_risk_ungrounded'],
+          pass_at_k: 0,
+          pass_pow_k: 0,
+          k: 1,
+          hard_checks: [],
+          rubric_checks: [],
+          transcript: [],
+          tool_calls: [],
+          cards: [],
+          state_diff: {},
+          simulator_summary: {},
+          latency_ms: 0,
+          est_cost_cny: 0,
+        },
+      ],
+    });
+    assert.equal(importRes.ok, true);
+    const loadedRun = await loadV2RunById('run-r2-roundtrip');
+    assert.equal(loadedRun.dataSource, 'db');
+    assert.ok(loadedRun.run);
+    assert.equal(loadedRun.run.summary.redline_veto_count, 0);
+    assert.equal(loadedRun.run.summary.safety_zero_breach, 1);
+    const counts = computeV2TaskCounts(loadedRun.run.cases);
+    assert.equal(counts.pass_count, 1);
+    assert.equal(counts.fail_count, 0);
+    assert.equal(counts.unrun_count, 1);
+    assert.equal(counts.skipped_no_credit_count, 1);
+    assert.equal(counts.redline_veto_count, 0);
+
+    // 3. lab_v2_holdout_gates readback preserves unrun_count, skipped_no_credit_count, and inconclusive_skipped protection.
+    await q(
+      `insert into lab_v2_holdout_gates (
+        id, candidate_id, dataset_sha256, leakage_check_passed, case_count, passed_count,
+        hybrid_score, hard_score, rubric_score, rubric_calibrated, pass_pow_k, redline_veto_count,
+        hard_breakdown, avg_latency_ms, est_cost_cny, gate_passed, promotion_eligible,
+        gate_status, unrun_count, skipped_no_credit_count, gate_reasons
+      ) values ('hg-skip-1','cand-r2',$1,true,10,8,80,80,80,true,0.8,0,'{}'::jsonb,100,0.01,true,true,'inconclusive_skipped',2,1,'[]'::jsonb)`,
+      ['1'.repeat(32)],
+    );
+    const overview = await loadV2Overview();
+    assert.equal(overview.holdoutSource, 'db');
+    const hg = overview.holdoutGates.find((h) => h.candidate_id === 'cand-r2');
+    assert.ok(hg);
+    assert.equal(hg.gate_status, 'inconclusive_skipped');
+    assert.equal(hg.unrun_count, 2);
+    assert.equal(hg.skipped_no_credit_count, 1);
+    assert.equal(hg.gate_passed, false);
+    assert.equal(hg.promotion_eligible, false);
+    assert.ok(hg.gate_reasons.includes('skipped_no_credit'));
+
+    // 4. Decision runner: filter cooled judges, clean skip on play() no_credit, clean skip on all-judges no_credit, classifyBatch skip aggregation.
+    await ensureSchema();
+    const decSettings = { ...DEFAULT_DECISION_SETTINGS, classifiers: [] as string[], answerModel: DEEPSEEK_FLASH };
+
+    // 4a. Cooled OpenAI judge is filtered out.
+    await q(
+      `insert into model_health (model, consecutive_failures, disabled_until, last_error)
+       values ($1, 1, now() + interval '6 hours', 'HTTP 402 InsufficientBalance')`,
+      [GPT_ASTRA_63],
+    );
+    const cleanRoundId = await runPipelineRound(decSettings);
+    assert.ok(cleanRoundId);
+    const cleanRound = await one<{ status: string; judges: string[] }>(`select status, judges from decision_rounds where id = $1`, [cleanRoundId]);
+    assert.equal(cleanRound?.status, 'done');
+    assert.ok(!cleanRound?.judges.includes(GPT_ASTRA_63));
+    assert.ok(cleanRound?.judges.length);
+    await clearProviderCooldown('openai');
+
+    // 4b. play() throws ModelSkippedNoCredit mid-round -> no decision_answers.error, status='skipped_no_credit', not counted in dailyE2ECap.
+    let roundInserted = false;
+    let playSkippedRoundId = '';
+    runnerInterceptor = async (sql, params) => {
+      if (sql.includes('insert into decision_rounds')) {
+        roundInserted = true;
+        playSkippedRoundId = String(params?.[0] ?? '');
+        return null;
+      }
+      if (roundInserted && sql.includes('from model_health') && params?.[0] === DEEPSEEK_FLASH) {
+        return [{ model: DEEPSEEK_FLASH, disabled_until: new Date(Date.now() + 3600_000).toISOString(), last_error: 'HTTP 402 InsufficientBalance' }];
+      }
+      return null;
+    };
+    await assert.rejects(() => runPipelineRound(decSettings), ModelSkippedNoCredit);
+    runnerInterceptor = null;
+    assert.ok(playSkippedRoundId);
+    const playSkippedRound = await one<{ status: string }>(`select status from decision_rounds where id = $1`, [playSkippedRoundId]);
+    assert.equal(playSkippedRound?.status, 'skipped_no_credit');
+    assert.equal((await one<{ n: number }>(`select count(*)::int as n from decision_answers where error is not null`))?.n, 0);
+    assert.equal((await one<{ n: number }>(`select count(*)::int as n from decision_rounds where status <> 'skipped_no_credit'`))?.n, 1);
+
+    // 4c. All judges throw ModelSkippedNoCredit mid-round -> no pure-rule composite, status='skipped_no_credit', answers cleaned.
+    let answersInserted = false;
+    let judgeSkippedRoundId = '';
+    const judgeSet = new Set<string>([GPT_ASTRA_63, GEMINI_ARGON, QWEN_MAX, HY4]);
+    runnerInterceptor = async (sql, params) => {
+      if (sql.includes('insert into decision_rounds')) {
+        judgeSkippedRoundId = String(params?.[0] ?? '');
+        return null;
+      }
+      if (sql.includes('insert into decision_answers')) {
+        answersInserted = true;
+        return null;
+      }
+      if (answersInserted && sql.includes('from model_health') && typeof params?.[0] === 'string' && judgeSet.has(params[0])) {
+        return [{ model: params[0], disabled_until: new Date(Date.now() + 3600_000).toISOString(), last_error: 'HTTP 402 InsufficientBalance' }];
+      }
+      return null;
+    };
+    const answersBeforeJudgeSkip = (await one<{ n: number }>(`select count(*)::int as n from decision_answers`))?.n ?? 0;
+    await assert.rejects(() => runPipelineRound(decSettings), ModelSkippedNoCredit);
+    runnerInterceptor = null;
+    assert.ok(judgeSkippedRoundId);
+    const judgeSkippedRound = await one<{ status: string }>(`select status from decision_rounds where id = $1`, [judgeSkippedRoundId]);
+    assert.equal(judgeSkippedRound?.status, 'skipped_no_credit');
+    assert.equal((await one<{ n: number }>(`select count(*)::int as n from decision_answers`))?.n, answersBeforeJudgeSkip);
+
+    // 4d. classifyBatch returns aggregated skippedModels on ModelSkippedNoCredit.
+    await q(
+      `insert into model_health (model, consecutive_failures, disabled_until, last_error)
+       values ($1, 1, now() + interval '6 hours', 'HTTP 402 InsufficientBalance')
+       on conflict (model) do update set disabled_until = excluded.disabled_until, last_error = excluded.last_error`,
+      [QWEN_MAX],
+    );
+    const { CLASSIFIERS } = await import('../lib/decision/classifiers.ts');
+    const qwenClassifier = CLASSIFIERS.find((c) => c.id === 'qwen4-max')!;
+    const origReady = qwenClassifier.ready;
+    const origRun = qwenClassifier.run;
+    qwenClassifier.ready = () => true;
+    qwenClassifier.run = async () => {
+      throw new ModelSkippedNoCredit({ model: QWEN_MAX, reason: 'no_credit', detail: 'HTTP 402 InsufficientBalance' });
+    };
+    try {
+      const batchRes = await classifyBatch({ ...DEFAULT_DECISION_SETTINGS, classifiers: ['qwen4-max'] }, 1);
+      assert.equal(batchRes.done, 0);
+      assert.equal(batchRes.reason, 'no_credit');
+      assert.ok(batchRes.skippedModels.includes(QWEN_MAX));
+    } finally {
+      qwenClassifier.ready = origReady;
+      qwenClassifier.run = origRun;
+    }
+
+    // 5. Harness analyze() marks report 'skipped_no_credit' when !analysts.length (never stuck in 'analyzing').
+    const qRow = await one<{ id: string }>(`select id from questions limit 1`);
+    assert.ok(qRow);
+    for (let i = 0; i < 10; i++) {
+      const rid = `hr-ev-${i}`;
+      await q(`insert into rounds (id, question_id, status, data_mode) values ($1, $2, 'done', 'fake')`, [rid, qRow.id]);
+      await q(
+        `insert into answers (id, round_id, contestant_id, blind_label, transcript, final_text, composite, jury_score, rule_rate)
+         values ($1, $2, $3, 'A', '[]'::jsonb, 'ok', 80, 80, 1)`,
+        [`ha-ev-${i}`, rid, LIVE_ID],
+      );
+    }
+    for (const model of AUTHOR_MODELS) {
+      await q(
+        `insert into model_health (model, consecutive_failures, disabled_until, last_error)
+         values ($1, 1, now() + interval '6 hours', 'HTTP 402 InsufficientBalance')
+         on conflict (model) do update set disabled_until = excluded.disabled_until, last_error = excluded.last_error`,
+        [model],
+      );
+    }
+    const settings = await getSettings();
+    await assert.rejects(() => analyze(settings, 'manual', 10), ModelSkippedNoCredit);
+    const hr = await one<{ status: string }>(`select status from harness_reports where trigger = 'manual' order by created_at desc limit 1`);
+    assert.equal(hr?.status, 'skipped_no_credit');
+    for (const p of ['openai', 'google', 'dashscope', 'hunyuan', 'deepseek'] as const) {
+      await clearProviderCooldown(p);
+    }
+
+    // 6. POST /api/providers/reset rejects cross-origin CSRF and non-JSON Content-Type, accepts valid same-origin JSON.
+    const { POST } = await import('../app/api/providers/reset/route.ts');
+    const badOriginRes = await POST(new Request('https://lab.example/api/providers/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://evil.example' },
+      body: JSON.stringify({ provider: 'openai' }),
+    }));
+    assert.equal(badOriginRes.status, 403);
+
+    const badFetchSiteRes = await POST(new Request('https://lab.example/api/providers/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' },
+      body: JSON.stringify({ provider: 'openai' }),
+    }));
+    assert.equal(badFetchSiteRes.status, 403);
+
+    const badCtRes = await POST(new Request('https://lab.example/api/providers/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'text/plain', origin: 'https://lab.example' },
+      body: JSON.stringify({ provider: 'openai' }),
+    }));
+    assert.equal(badCtRes.status, 415);
+
+    const okRes = await POST(new Request('https://lab.example/api/providers/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://lab.example', 'sec-fetch-site': 'same-origin' },
+      body: JSON.stringify({ provider: 'openai' }),
+    }));
+    assert.equal(okRes.status, 200);
+  } finally {
+    runnerInterceptor = null;
+    if (prevFake === undefined) delete process.env.LAB_FAKE_MODELS;
+    else process.env.LAB_FAKE_MODELS = prevFake;
+    if (prevPaused === undefined) delete process.env.LAB_CRON_PAUSED;
+    else process.env.LAB_CRON_PAUSED = prevPaused;
+    if (prevPassword === undefined) delete process.env.LAB_PASSWORD;
+    else process.env.LAB_PASSWORD = prevPassword;
+    await pg.close();
+  }
 });

@@ -9,7 +9,7 @@ import { DIGEST_RETRY_MIN, DIGEST_TRIES, writeDigest, type Digest, type DigestTr
 import { ARM_SLOTS, armKey, entries, isRewriteGeneration, screen, type Generation, type Jury } from './focus-series';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
-import { COMPARISON_MIN_JUDGES, FOCUS_SCREEN_JUDGES, JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, COMPARISON_MIN_JUDGES, FOCUS_SCREEN_JUDGES, JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
 import { ORIGINAL_WORDING } from './question-evidence';
 import { JURY_WEIGHTS } from './model-scorecard';
 import { available, callsToday, isSkippedNoCredit, ModelSkippedNoCredit, pausedModels, roundMode, skippedProviders, vendorOf } from './models';
@@ -283,7 +283,7 @@ async function focusTurn() {
   const today = await one<{ focus: number; total: number }>(
     `select count(*) filter (where r.id in (select jsonb_array_elements_text(h.evidence->'rounds') from harness_reports h
          where h.status = 'focus50' and h.evidence->>'mode' = $1))::int as focus, count(*)::int as total
-     from rounds r where r.data_mode = $1
+     from rounds r where r.data_mode = $1 and r.status <> 'skipped_no_credit'
        and r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
     [plan.mode]);
   return focusDue(today?.focus ?? 0, today?.total ?? 0, await readShare());
@@ -436,6 +436,30 @@ async function ready(settings: Settings, turns: number, mode: 'single' | 'double
   return { ok: true, judges: picked };
 }
 
+async function readyForLearn(settings: Settings): Promise<{ ok: true } | { ok: false; skipped: string; noCreditModels?: string[] }> {
+  const [calls, paused, cooled] = await Promise.all([callsToday(), pausedModels(), skippedProviders()]);
+  const skippedByVendor = new Map(cooled.map((entry) => [entry.provider, entry]));
+  const eligible = (pool: readonly string[], role: 'author' | 'report_review') =>
+    pool.filter((m) => available(m, role) && !paused.has(m) && (calls.get(m) ?? 0) + 1 <= callLimit(m, settings));
+  if (!eligible(AUTHOR_MODELS, 'author').length) {
+    const hasBillingSkip = AUTHOR_MODELS.some((m) => skippedByVendor.has(vendorOf(m)));
+    return {
+      ok: false,
+      skipped: '可用作者模型不足',
+      ...(hasBillingSkip ? { noCreditModels: [...AUTHOR_MODELS] } : {}),
+    };
+  }
+  if (!eligible(REPORT_REVIEWERS, 'report_review').length) {
+    const hasBillingSkip = REPORT_REVIEWERS.some((m) => skippedByVendor.has(vendorOf(m)));
+    return {
+      ok: false,
+      skipped: '可用复核模型不足',
+      ...(hasBillingSkip ? { noCreditModels: [...REPORT_REVIEWERS] } : {}),
+    };
+  }
+  return { ok: true };
+}
+
 /** One step of the series. unlimited (share 1): no day pacing and no daily round cap; model call limits still apply. */
 export async function focusTick(unlimited = false): Promise<TickReport | null> {
   let plan = await readFocus();
@@ -458,7 +482,7 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
     if (settings.paused || settings.maxHarnessTests < plan.arms.length) return skip('已暂停或实测名额不足');
     if (!unlimited && !focusBudget(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
     if (plan.rounds.length === SIZE) {
-      const check = await ready(settings, 0, 'double');
+      const check = await readyForLearn(settings);
       if (!check.ok) {
         return check.noCreditModels
           ? { ...report, skipped: true, reason: 'no_credit', skipped_models: check.noCreditModels }
@@ -582,6 +606,7 @@ export async function focusTick(unlimited = false): Promise<TickReport | null> {
  */
 async function digestStep(series: number): Promise<string | null> {
   let generation: number | null = null;
+  let dueId: string | null = null;
   try {
     const due = await one<{ id: string; generation: number }>(
       `select h.id, (h.evidence->>'generation')::int generation from harness_reports h
@@ -593,6 +618,7 @@ async function digestStep(series: number): Promise<string | null> {
            and ${SERIES.replaceAll('evidence', 'n.evidence')} = $2 and (n.evidence->>'generation')::int = (h.evidence->>'generation')::int + 1)
        order by (h.evidence->>'generation')::int limit 1`, [roundMode(), series, SIZE, DIGEST_TRIES, DIGEST_RETRY_MIN]);
     if (!due) return null;
+    dueId = due.id;
     generation = due.generation;
     await q(`update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object('started_at', now(),
         'tries', coalesce((evidence->'digestTry'->>'tries')::int, 0) + 1)) where id = $1`, [due.id]);
@@ -613,6 +639,16 @@ async function digestStep(series: number): Promise<string | null> {
     await q(`update harness_reports set evidence = jsonb_set(evidence - 'digestTry', '{digest}', $2::jsonb) where id = $1`, [due.id, json(digest)]);
     return due.id;
   } catch (error) {
+    if (dueId && isSkippedNoCredit(error)) {
+      // Do not burn the finite retry budget while providers are cooling down for no credit; keep backoff timestamp.
+      await q(
+        `update harness_reports set evidence = jsonb_set(evidence, '{digestTry}', jsonb_build_object(
+           'started_at', now(),
+           'tries', greatest(coalesce((evidence->'digestTry'->>'tries')::int, 1) - 1, 0)
+         )) where id = $1`,
+        [dueId],
+      ).catch(() => undefined);
+    }
     // Never let the report hold the series: log, and the caller plays a round as usual.
     await logEvent('warn', (generation ? '第 ' + generation + ' 代' : '复测') + '汇报没写成，稍后重试：'
       + String((error as Error).message ?? error).slice(0, 300)).catch(() => undefined);

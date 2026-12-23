@@ -176,8 +176,12 @@ const SCHEMA = [
     simulator_summary jsonb not null default '{}'::jsonb,
     latency_ms int not null default 0,
     est_cost_cny double precision not null default 0,
+    status text check (status is null or status in ('PASS', 'FAIL', 'UNKNOWN', 'UNRUN')),
+    skip_reason text,
     created_at timestamptz not null default now(),
     primary key (run_id, case_id))`,
+  `alter table if exists lab_v2_case_results add column if not exists status text`,
+  `alter table if exists lab_v2_case_results add column if not exists skip_reason text`,
   `create index if not exists lab_v2_case_results_split_idx on lab_v2_case_results (split, passed)`,
   `create table if not exists lab_v2_pareto_candidates (
     snapshot_sha256 text not null,
@@ -218,8 +222,14 @@ const SCHEMA = [
     est_cost_cny double precision not null default 0,
     gate_passed boolean not null default false,
     promotion_eligible boolean not null default false,
+    gate_status text,
+    unrun_count int not null default 0,
+    skipped_no_credit_count int not null default 0,
     gate_reasons jsonb not null default '[]'::jsonb,
     created_at timestamptz not null default now())`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists gate_status text`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists unrun_count int not null default 0`,
+  `alter table if exists lab_v2_holdout_gates add column if not exists skipped_no_credit_count int not null default 0`,
   `create index if not exists lab_v2_holdout_gates_created_idx on lab_v2_holdout_gates (created_at desc)`,
   // LioLab 2.0 W2 (#3585): golden calibration loop, weekly triage decisions, and promoted dev/val cases.
   // All split/target_split columns enforce CHECK (... in ('dev', 'val')) so sealed_holdout can never enter.
@@ -296,7 +306,7 @@ const SCHEMA = [
     candidate_id text not null,
     parent_candidate_id text,
     version text not null default 'g2c-gepa-proposal.1',
-    gate_status text not null constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in ('gate_passed','non_promotable_stub_only','blocked_critical_regression','blocked_uncalibrated','blocked_goodhart','blocked_holdout','vetoed','dominated')),
+    gate_status text not null constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in ('gate_passed','skipped_no_credit','non_promotable_stub_only','blocked_critical_regression','blocked_uncalibrated','blocked_goodhart','blocked_holdout','vetoed','dominated')),
     gate_passed boolean not null default false,
     promotable_pr_draft boolean not null default false,
     execution_mode text not null default 'stub_only' constraint lab_v2_gepa_proposals_execution_mode_check check (execution_mode in ('stub_only', 'real_model_mock_transport')),
@@ -406,7 +416,7 @@ const SCHEMA = [
         tbl
       );
       execute format(
-        'alter table %s add constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in (''gate_passed'',''non_promotable_stub_only'',''blocked_critical_regression'',''blocked_uncalibrated'',''blocked_goodhart'',''blocked_holdout'',''vetoed'',''dominated''))',
+        'alter table %s add constraint lab_v2_gepa_proposals_gate_status_check check (gate_status in (''gate_passed'',''skipped_no_credit'',''non_promotable_stub_only'',''blocked_critical_regression'',''blocked_uncalibrated'',''blocked_goodhart'',''blocked_holdout'',''vetoed'',''dominated''))',
         tbl
       );
       execute format(

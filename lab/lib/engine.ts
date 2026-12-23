@@ -123,10 +123,18 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
     if (!opts.questionId && opts.matrixId) {
       const matrix = await readMatrix(opts.matrixId);
       if (matrix) {
-        const outcome = await runMatrixRound(matrix, settings);
-        if ('round' in outcome) report.rounds.push(outcome.round);
-        else report.skipped = outcome.message;
-        return report;
+        try {
+          const outcome = await runMatrixRound(matrix, settings);
+          if ('round' in outcome) report.rounds.push(outcome.round);
+          else report.skipped = outcome.message;
+          return report;
+        } catch (error) {
+          if (isSkippedNoCredit(error)) {
+            await logEvent('warn', `对照实验因余额/配额/密钥不可用已干净跳过：${error.models.join('、')}`).catch(() => undefined);
+            return skippedReport(report, error);
+          }
+          throw error;
+        }
       }
       return { ...report, skipped: '找不到对照实验' };
     }
@@ -505,6 +513,16 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
       await saveMatrix(plan);
       return { round: last! };
     }
+    if (recovered?.status === 'skipped_no_credit') {
+      const message = '上一轮因余额/配额/密钥不可用已跳过，已回退等待重跑。';
+      await saveMatrix({
+        ...plan,
+        rounds: plan.rounds.slice(0, -1),
+        state: plan.suite ? 'queued' : 'blocked',
+        message,
+      });
+      return { message };
+    }
     const message = '上一轮已提交但没有完成回执，保留记录。请新建实验复测。';
     await saveMatrix({ ...plan, state: 'unknown', message });
     return { message };
@@ -545,6 +563,14 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   try {
     await playEvaluationRound(question, settings, contestants, judges, round, plan);
   } catch (error) {
+    if (isSkippedNoCredit(error)) {
+      await saveMatrix({
+        ...plan,
+        state: plan.suite ? 'queued' : 'blocked',
+        message: error.message.slice(0, 300),
+      });
+      throw error;
+    }
     const state = await one<{ status: string }>(`select status from rounds where id = $1`, [round]);
     if (state?.status !== 'matrix_failed') throw error;
   }

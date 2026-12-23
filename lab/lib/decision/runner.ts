@@ -11,7 +11,7 @@ import type { ModelMessage } from 'ai';
 import cases from '../../data/decision-cases.json';
 import { runChecks, ruleRate, type QuestionChecks } from '../checks';
 import { acquire, getSettings, json, logEvent, newId, one, q, release } from '../db';
-import { available, callModel, chinaDates, fakeMode, isSkippedNoCredit, parseJsonObject, vendorOf } from '../models';
+import { available, callModel, chinaDates, fakeMode, isSkippedNoCredit, ModelSkippedNoCredit, parseJsonObject, pausedModels, skippedProviders, vendorOf } from '../models';
 import { contestantSystem, judgeSystem, judgeUser, scoreDims } from '../prompts';
 import { CLASSIFIERS, classifier, DEFAULT_DECISION_SETTINGS, type DecisionSettings, type Intent, priceOf, type Turn } from './classifiers';
 
@@ -94,9 +94,11 @@ export function readyClassifiers(settings: DecisionSettings) {
 }
 
 // ---------- part 1: gate test ----------
-export async function classifyBatch(settings: DecisionSettings, limit: number): Promise<number> {
+export type ClassifyBatchResult = { done: number; skippedModels: string[]; reason?: 'no_credit' };
+
+export async function classifyBatch(settings: DecisionSettings, limit: number): Promise<ClassifyBatchResult> {
   const active = readyClassifiers(settings);
-  if (!active.length || limit <= 0) return 0;
+  if (!active.length || limit <= 0) return { done: 0, skippedModels: [] };
   const counts = await q<{ case_id: string; classifier: string; n: number }>(
     `select case_id, classifier, count(*)::int as n from decision_results where error is null group by case_id, classifier`);
   const seen = new Map(counts.map((c) => [`${c.case_id}|${c.classifier}`, c.n]));
@@ -104,6 +106,7 @@ export async function classifyBatch(settings: DecisionSettings, limit: number): 
     .sort((a, b) => a.n - b.n)
     .slice(0, limit);
   let done = 0;
+  const skippedModels = new Set<string>();
   await pool(pairs, 4, async ({ c, k }) => {
     const id = newId('dr');
     try {
@@ -116,12 +119,19 @@ export async function classifyBatch(settings: DecisionSettings, limit: number): 
       );
       done++;
     } catch (error) {
-      if (isSkippedNoCredit(error)) return;
+      if (isSkippedNoCredit(error)) {
+        for (const model of error.models.length ? error.models : [k.model]) skippedModels.add(model);
+        return;
+      }
       await q(`insert into decision_results (id, case_id, classifier, model, label, error) values ($1,$2,$3,$4,$5,$6)`,
         [id, c.id, k.id, k.model, c.label, String((error as Error).message ?? error).slice(0, 500)]);
     }
   });
-  return done;
+  return {
+    done,
+    skippedModels: [...skippedModels],
+    ...(skippedModels.size ? { reason: 'no_credit' as const } : {}),
+  };
 }
 
 // ---------- part 2: pipeline test ----------
@@ -145,7 +155,14 @@ async function pickQuestion(): Promise<Question | undefined> {
      where qn.status = 'active' group by qn.id order by count(r.id) asc, random() limit 1`);
 }
 
-type Played = { pipeline: string; label: string; transcript: Turn[]; intents: (string | null)[]; classifyMs: number; answerMs: number; cost: number; error?: string };
+type Played = { pipeline: string; label: string; transcript: Turn[]; intents: (string | null)[]; classifyMs: number; answerMs: number; cost: number; error?: string; skipError?: ModelSkippedNoCredit };
+
+async function abortDecisionRoundNoCredit(roundId: string, skipped: ModelSkippedNoCredit) {
+  await q(`delete from decision_scores where answer_id in (select id from decision_answers where round_id = $1)`, [roundId]);
+  await q(`delete from decision_answers where round_id = $1`, [roundId]);
+  await q(`update decision_rounds set status = 'skipped_no_credit', error = $2 where id = $1`, [roundId, skipped.message.slice(0, 500)]);
+  await logEvent('warn', `意图决策轮次 ${roundId} 因余额/配额/密钥不可用已干净跳过（未写入 0 分或残缺答卷）：${skipped.models.join('、')}`, roundId).catch(() => undefined);
+}
 
 async function play(pipeline: string, question: Question, system: string, settings: DecisionSettings): Promise<Omit<Played, 'label'>> {
   const k = pipeline.startsWith('route:') ? classifier(pipeline.slice(6)) : undefined;
@@ -169,6 +186,7 @@ async function play(pipeline: string, question: Question, system: string, settin
     const reply = await callModel({
       model: settings.answerModel, thinking: false, purpose: 'answer', maxOutputTokens: 2048,
       system: system + hint, messages: transcript as ModelMessage[],
+      context: { locale: question.locale, scenario: question.scenario, turns: question.turns, checks: question.checks, model: settings.answerModel },
     });
     transcript.push({ role: 'assistant', content: reply.text });
     answerMs += reply.latencyMs;
@@ -184,12 +202,30 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
   if (!question) return null;
   const routes = readyClassifiers(settings).filter((k) => k.id !== 'qwen-flash').map((k) => `route:${k.id}`);
   const pipelines = ['direct', ...routes];
-  const main = await getSettings();
+  const [main, paused, cooled] = await Promise.all([getSettings(), pausedModels(), skippedProviders()]);
+  const skippedByVendor = new Map(cooled.map((entry) => [entry.provider, entry]));
   const answerVendor = vendorOf(settings.answerModel);
+  const answerSkip = skippedByVendor.get(answerVendor);
+  if (answerSkip) {
+    throw new ModelSkippedNoCredit({ model: settings.answerModel, provider: answerSkip.provider, reason: answerSkip.reason, detail: answerSkip.last_error });
+  }
+  const eligibleJudges = main.judges.filter((m) => available(m, 'judge') && !paused.has(m) && vendorOf(m) !== answerVendor);
   const judges: string[] = [];
-  for (const model of shuffle(main.judges.filter((m) => available(m, 'judge') && vendorOf(m) !== answerVendor))) {
+  for (const model of shuffle(eligibleJudges)) {
     if (judges.length >= 3) break;
     if (!judges.some((j) => vendorOf(j) === vendorOf(model))) judges.push(model);
+  }
+  if (!judges.length) {
+    const skippedJudgeModels = main.judges.filter((m) => vendorOf(m) !== answerVendor && skippedByVendor.has(vendorOf(m)));
+    if (skippedJudgeModels.length) {
+      throw new ModelSkippedNoCredit({
+        models: skippedJudgeModels,
+        providers: [...new Set(skippedJudgeModels.map(vendorOf))],
+        reason: 'no_credit',
+        detail: '意图决策可用跨家族评委均在余额/配额/密钥冷却中，本轮干净跳过',
+      });
+    }
+    return null;
   }
   const roundId = newId('dround');
   await q(`insert into decision_rounds (id, question_id, status, judges) values ($1,$2,'running',$3::jsonb)`, [roundId, question.id, json(judges)]);
@@ -202,9 +238,23 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
     try {
       return { ...(await play(pipeline, question, system, settings)), label: labels[i] };
     } catch (error) {
+      if (isSkippedNoCredit(error)) {
+        return { pipeline, label: labels[i], transcript: [], intents: [], classifyMs: 0, answerMs: 0, cost: 0, skipError: error };
+      }
       return { pipeline, label: labels[i], transcript: [], intents: [], classifyMs: 0, answerMs: 0, cost: 0, error: String((error as Error).message ?? error).slice(0, 500) };
     }
   }));
+  const playSkips = played.filter((p) => p.skipError).map((p) => p.skipError!);
+  if (playSkips.length > 0) {
+    const combined = new ModelSkippedNoCredit({
+      models: playSkips.flatMap((e) => e.models),
+      providers: playSkips.flatMap((e) => e.providers),
+      reason: playSkips[0].reason,
+      detail: playSkips[0].detail,
+    });
+    await abortDecisionRoundNoCredit(roundId, combined);
+    throw combined;
+  }
   const ids = new Map<string, string>();
   for (const p of played) {
     const id = newId('da');
@@ -219,12 +269,20 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
     );
   }
   const answered = played.filter((p) => !p.error && p.transcript.length);
+  if (!answered.length) {
+    await q(`update decision_rounds set status = 'failed', error = '所有做法都没有答出来' where id = $1`, [roundId]);
+    return roundId;
+  }
   const scores = new Map<string, number[]>();
+  const scoringJudges = new Set<string>();
+  const skippedJudgeModels: string[] = [];
+  const skippedJudgeProviders = new Set<string>();
   await Promise.all(judges.map(async (judge) => {
     try {
       const visible = shuffle(answered);
       const reply = await callModel({
         model: judge, purpose: 'judge', maxOutputTokens: 6000, system: judgeSystem(),
+        context: { labels: visible.map((v) => v.label), turns: question.turns },
         messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules: [], reference: question.reference_answer, answers: visible }) }],
       });
       const parsed = parseJsonObject<{ answers: JudgeItem[] }>(reply.text);
@@ -236,12 +294,29 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
         const { dims, overall } = scored;
         await q(`insert into decision_scores (answer_id, judge, overall, dims, verdict, reason) values ($1,$2,$3,$4::jsonb,$5,$6) on conflict do nothing`,
           [answerId, judge, overall, json(dims), item.verdict ?? null, item.reason ?? null]);
+        scoringJudges.add(judge);
         scores.set(answerId, [...(scores.get(answerId) ?? []), overall]);
       }
     } catch (error) {
+      if (isSkippedNoCredit(error)) {
+        skippedJudgeModels.push(judge);
+        skippedJudgeProviders.add(vendorOf(judge));
+        await q(`delete from decision_scores where judge = $1 and answer_id = any($2::text[])`, [judge, [...ids.values()]]);
+        return;
+      }
       await logEvent('decision', `意图决策评审 ${judge} 失败：${String((error as Error).message ?? error).slice(0, 200)}`, roundId);
     }
   }));
+  if (skippedJudgeModels.length > 0 && scoringJudges.size === 0) {
+    const combined = new ModelSkippedNoCredit({
+      models: skippedJudgeModels,
+      providers: [...skippedJudgeProviders],
+      reason: 'no_credit',
+      detail: '意图决策评委全部因余额/配额/密钥不可用中断，本轮干净跳过（未写入纯规则分）',
+    });
+    await abortDecisionRoundNoCredit(roundId, combined);
+    throw combined;
+  }
   // Same composite as the main loop: code checks 25 %, jury 75 %, a red-line failure caps it at 30.
   for (const p of answered) {
     const answerId = ids.get(p.label)!;
@@ -253,8 +328,7 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
     if ((row?.checks ?? []).some((c) => c.redLine && !c.passed)) composite = Math.min(composite, 30);
     await q(`update decision_answers set jury = $2, composite = $3 where id = $1`, [answerId, jury, composite]);
   }
-  await q(`update decision_rounds set status = $2, error = $3 where id = $1`,
-    [roundId, answered.length ? 'done' : 'failed', answered.length ? null : '所有做法都没有答出来']);
+  await q(`update decision_rounds set status = 'done', error = null where id = $1`, [roundId]);
   return roundId;
 }
 
@@ -270,19 +344,16 @@ export async function decisionTick(opts: { force?: boolean; classify?: number; r
   try {
     const today = await one<{ c: number; r: number }>(
       `select (select count(*)::int from decision_results where created_at >= ${CHINA_DAY}) as c,
-              (select count(*)::int from decision_rounds where created_at >= ${CHINA_DAY}) as r`);
+              (select count(*)::int from decision_rounds where created_at >= ${CHINA_DAY} and status <> 'skipped_no_credit') as r`);
     const classifyLeft = Math.max(0, settings.dailyClassifyCap - (today?.c ?? 0));
     const roundsLeft = Math.max(0, settings.dailyE2ECap - (today?.r ?? 0));
-    const [classified, rounds] = await Promise.all([
-      classifyBatch(settings, Math.min(opts.classify ?? settings.classifyPerTick, classifyLeft)).catch((error) => {
+    const [classifyResult, rounds] = await Promise.all([
+      classifyBatch(settings, Math.min(opts.classify ?? settings.classifyPerTick, classifyLeft)).catch((error): ClassifyBatchResult => {
         if (isSkippedNoCredit(error)) {
-          report.skipped = true;
-          report.reason = 'no_credit';
-          report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
-          return 0;
+          return { done: 0, skippedModels: error.models, reason: 'no_credit' };
         }
         report.errors.push(`分类：${String((error as Error).message ?? error)}`);
-        return 0;
+        return { done: 0, skippedModels: [] };
       }),
       (async () => {
         const ids: string[] = [];
@@ -295,7 +366,7 @@ export async function decisionTick(opts: { force?: boolean; classify?: number; r
               report.skipped = true;
               report.reason = 'no_credit';
               report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...error.models])];
-              continue;
+              break;
             }
             report.errors.push(`环节：${String((error as Error).message ?? error)}`);
           }
@@ -303,7 +374,12 @@ export async function decisionTick(opts: { force?: boolean; classify?: number; r
         return ids;
       })(),
     ]);
-    report.classified = classified;
+    report.classified = classifyResult.done;
+    if (classifyResult.skippedModels.length) {
+      report.skipped = true;
+      report.reason = classifyResult.reason ?? 'no_credit';
+      report.skipped_models = [...new Set([...(report.skipped_models ?? []), ...classifyResult.skippedModels])];
+    }
     report.rounds = rounds;
     if (!classifyLeft && !roundsLeft) report.skipped = '今天的额度已用完';
     return report;

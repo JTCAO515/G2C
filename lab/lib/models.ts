@@ -271,9 +271,22 @@ async function record(day: string, model: string, ok: boolean, inputTokens = 0, 
     await q(
       `insert into model_health (model, consecutive_failures, last_error, disabled_until)
        values ($1, 1, $2, case when $3::boolean then now() + make_interval(hours => $4::int) end)
-       on conflict (model) do update set consecutive_failures = model_health.consecutive_failures + 1, last_error = $2,
-         disabled_until = case when $3::boolean or model_health.consecutive_failures + 1 >= 5
-           then now() + make_interval(hours => $4::int) else model_health.disabled_until end`,
+       on conflict (model) do update set
+         consecutive_failures = model_health.consecutive_failures + 1,
+         last_error = case
+           when not $3::boolean and model_health.disabled_until > now() and model_health.last_error is not null
+             then model_health.last_error
+           else $2
+         end,
+         disabled_until = case
+           when $3::boolean or model_health.consecutive_failures + 1 >= 5 then
+             case
+               when model_health.disabled_until > now() + make_interval(hours => $4::int)
+                 then model_health.disabled_until
+               else now() + make_interval(hours => $4::int)
+             end
+           else model_health.disabled_until
+         end`,
       [model, (error ?? '').slice(0, 500), !!skip, cooldownHours],
     );
     if (skip) {

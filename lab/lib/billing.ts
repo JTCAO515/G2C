@@ -20,18 +20,28 @@ export interface BillingSkipInfo {
 const INVALID_KEY_RE =
   /HTTP 401\b|invalid_api_key|API_KEY_INVALID|API key not valid|invalid x-api-key|AuthenticationError|Incorrect API key provided|\bUNAUTHENTICATED\b|invalid[_ ]credential|密钥无效/i;
 
+const TRANSIENT_RATE_LIMIT_RE =
+  /per[- ]minute|\bRPM\b|\bTPM\b|\bQPM\b|\brate[_ ]limit(?:ed|s)?\b|too many requests|requests? per second|\bRPS\b|\bTPS\b/i;
+
+const HARD_QUOTA_SIGNAL_RE =
+  /insufficient_quota|billing_hard_limit_reached|exceeded your current quota|AllocationQuota|billing|free[_ ]tier|per[- ]day|daily|monthly|\bRPD\b|limit:\s*0\b|zero quota|prepaid|spending cap|spend limit|credits?\b|额度|配额/i;
+
 const QUOTA_EXHAUSTED_RE =
   /insufficient_quota|billing_hard_limit_reached|exceeded your current quota|\bRESOURCE_EXHAUSTED\b|Quota exceeded|AllocationQuota|billing account|额度不足|额度耗尽|额度已用完|无可用额度|配额耗尽|配额不足|超出额度/i;
 
 const NO_CREDIT_RE =
-  /no credits remaining|insufficient[_ ]balance|\bResourceInsufficient\b|\bNoBalance\b|\barrearage\b|prepayment|credit balance is too low|account is in good standing|Payment Required|余额不足|欠费|HTTP 402\b/i;
+  /no credits remaining|insufficient[_ ]?balance|\bResourceInsufficient\b|\bNoBalance\b|\barrearage\b|prepayment|credit balance is too low|account is in good standing|Payment Required|余额不足|欠费|HTTP 402\b/i;
 
 /** Detect whether a provider error represents no credit, exhausted quota, or an invalid/revoked API key. */
 export function detectBillingSkip(error: string | undefined): BillingSkipInfo | null {
   if (!error) return null;
   if (INVALID_KEY_RE.test(error)) return { reason: 'invalid_key', label: SKIP_REASON_LABELS.invalid_key };
   if (NO_CREDIT_RE.test(error)) return { reason: 'no_credit', label: SKIP_REASON_LABELS.no_credit };
-  if (QUOTA_EXHAUSTED_RE.test(error)) return { reason: 'quota_exhausted', label: SKIP_REASON_LABELS.quota_exhausted };
+  if (QUOTA_EXHAUSTED_RE.test(error)) {
+    // Pure transient per-minute/per-second RPM/TPM 429s must NOT trigger a 6-hour billing cooldown.
+    if (TRANSIENT_RATE_LIMIT_RE.test(error) && !HARD_QUOTA_SIGNAL_RE.test(error)) return null;
+    return { reason: 'quota_exhausted', label: SKIP_REASON_LABELS.quota_exhausted };
+  }
   return null;
 }
 

@@ -375,11 +375,13 @@ export async function analyze(settings: Settings, trigger: string, roundMark: nu
     const paused = await pausedModels();
     const analysts = pickDistinct(settings.analysts.filter((model) => !paused.has(model)), settings.analystsPerReport);
     if (!analysts.length) {
-      throw new ModelSkippedNoCredit({
+      const skipError = new ModelSkippedNoCredit({
         models: [...AUTHOR_MODELS],
         reason: 'no_credit',
         detail: '没有可用的分析模型（可能余额不足或未配置密钥）',
       });
+      await q(`update harness_reports set status = 'skipped_no_credit', error = $2, finished_at = now() where id = $1`, [id, skipError.message.slice(0, 500)]);
+      throw skipError;
     }
     const drafts: { model: string; text: string; error?: string; skipped?: boolean }[] = await Promise.all(analysts.map(async (model) => {
       try {
@@ -417,7 +419,9 @@ export async function analyze(settings: Settings, trigger: string, roundMark: nu
     await q(`update harness_reports set drafts = $2::jsonb, status = 'synthesizing' where id = $1`, [id, json(drafts.map(({ skipped: _s, ...d }) => d))]);
     await logEvent('harness', `harness 报告 ${id}：${usable.length} 位分析师交了草稿（${usable.map((d) => d.model).join('、')}）`, id);
   } catch (error) {
-    if (!isSkippedNoCredit(error)) {
+    if (isSkippedNoCredit(error)) {
+      await q(`update harness_reports set status = 'skipped_no_credit', error = $2, finished_at = now() where id = $1 and status = 'analyzing'`, [id, error.message.slice(0, 500)]);
+    } else {
       await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, String((error as Error).message ?? error).slice(0, 500)]);
     }
     throw error;

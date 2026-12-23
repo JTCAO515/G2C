@@ -19,6 +19,8 @@ test('all 5 active providers billing, quota, 402 and 401 errors are classified a
     'HTTP 400 Arrearage: Access denied, please make sure your account is in good standing.',
     'HTTP 429 AllocationQuota: free tier exhausted',
     'HTTP 400 InsufficientBalance: 账户余额不足',
+    'HTTP 400 InsufficientBalance',
+    'InsufficientBalance: please top up your account',
     '欠费停服，请先充值',
     '当前额度已用完',
     // DeepSeek
@@ -27,6 +29,10 @@ test('all 5 active providers billing, quota, 402 and 401 errors are classified a
     'HTTP 400 ResourceInsufficient: account resource insufficient',
     'HTTP 400 NoBalance: no balance left',
     'HTTP 400 InsufficientBalance: 额度不足',
+    // Google daily / free tier / limit:0 quota exhaustion
+    'HTTP 429 RESOURCE_EXHAUSTED: Quota exceeded for requests per day (RPD)',
+    'HTTP 429 RESOURCE_EXHAUSTED: free tier quota exhausted',
+    'HTTP 429 RESOURCE_EXHAUSTED: Quota exceeded for quota metric "tokens per minute", limit: 0',
   ];
   for (const error of noCreditCases) {
     assert.equal(billingBlocked(error), true, error);
@@ -46,8 +52,17 @@ test('all 5 active providers billing, quota, 402 and 401 errors are classified a
     assert.equal(detectBillingSkip(error)?.reason, 'invalid_key', error);
   }
 
-  // Transient rate limits, 5xx, empty replies must NOT be misclassified as billing/key skips.
-  for (const error of ['HTTP 429 rate_limit_error: slow down', 'HTTP 500: overloaded', 'empty reply', undefined]) {
+  // Transient rate limits, RPM/TPM RESOURCE_EXHAUSTED 429s, 5xx, empty replies must NOT be misclassified as billing/key skips.
+  for (const error of [
+    'HTTP 429 rate_limit_error: slow down',
+    'HTTP 429 RESOURCE_EXHAUSTED: Quota exceeded for quota metric "Generate Content API requests per minute"',
+    'HTTP 429 RESOURCE_EXHAUSTED: Rate limit exceeded (RPM)',
+    'HTTP 429 RESOURCE_EXHAUSTED: tokens per minute (TPM) limit exceeded',
+    'HTTP 429 RESOURCE_EXHAUSTED: Too many requests per second, please retry later',
+    'HTTP 500: overloaded',
+    'empty reply',
+    undefined,
+  ]) {
     assert.equal(billingBlocked(error), false, String(error));
     assert.equal(detectBillingSkip(error), null, String(error));
   }

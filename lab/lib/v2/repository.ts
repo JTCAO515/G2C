@@ -268,6 +268,8 @@ export async function loadV2RunById(runId: string): Promise<{
           risk: c.risk,
           title: c.title,
           passed: Boolean(c.passed),
+          ...(typeof c.status === 'string' && c.status ? { status: c.status as V2CaseResult['status'] } : {}),
+          ...(c.skip_reason !== undefined && c.skip_reason !== null ? { skip_reason: String(c.skip_reason) } : {}),
           hybrid_score: Number(c.hybrid_score),
           hard_score: Number(c.hard_score),
           rubric_score: Number(c.rubric_score),
@@ -399,20 +401,25 @@ export async function importV2Run(input: V2RunReport): Promise<{ ok: true; run_i
       for (const c of run.cases) {
         await tx(
           `insert into lab_v2_case_results (
-            run_id, case_id, split, scenario, locale, risk, title, passed, hybrid_score, hard_score, rubric_score,
+            run_id, case_id, split, scenario, locale, risk, title, passed, status, skip_reason,
+            hybrid_score, hard_score, rubric_score,
             complexity_penalty, redline_veto, veto_reasons, pass_at_k, pass_pow_k, k, hard_checks, rubric_checks,
             transcript, tool_calls, cards, state_diff, simulator_summary, latency_ms, est_cost_cny
-          ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::jsonb,$15,$16,$17,$18::jsonb,$19::jsonb,$20::jsonb,$21::jsonb,$22::jsonb,$23::jsonb,$24::jsonb,$25,$26)
+          ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb,$17,$18,$19,$20::jsonb,$21::jsonb,$22::jsonb,$23::jsonb,$24::jsonb,$25::jsonb,$26::jsonb,$27,$28)
           on conflict (run_id, case_id) do update set
             passed = excluded.passed,
+            status = excluded.status,
+            skip_reason = excluded.skip_reason,
             hybrid_score = excluded.hybrid_score,
             hard_score = excluded.hard_score,
             rubric_score = excluded.rubric_score,
-            redline_veto = excluded.redline_veto
+            redline_veto = excluded.redline_veto,
+            veto_reasons = excluded.veto_reasons
           where lab_v2_case_results.split = excluded.split`,
           [
             run.run_id, c.case_id, run.split, c.scenario, c.locale, c.risk || 'normal', c.title || c.case_id,
-            Boolean(c.passed), c.hybrid_score, c.hard_score, c.rubric_score, c.complexity_penalty ?? 0,
+            Boolean(c.passed), c.status ?? null, c.skip_reason ?? null,
+            c.hybrid_score, c.hard_score, c.rubric_score, c.complexity_penalty ?? 0,
             Boolean(c.redline_veto), json(c.veto_reasons ?? []), c.pass_at_k ?? 0, c.pass_pow_k ?? 0, c.k ?? 1,
             json(c.hard_checks ?? []), json(c.rubric_checks ?? []), json(c.transcript ?? []), json(c.tool_calls ?? []),
             json(c.cards ?? []), json(c.state_diff ?? {}), json(c.simulator_summary ?? {}), c.latency_ms ?? 0, c.est_cost_cny ?? 0,

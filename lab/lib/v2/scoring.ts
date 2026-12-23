@@ -104,6 +104,7 @@ export function computeV2TaskCounts(cases: readonly V2CaseResult[]) {
 
 /** Evaluate whether a run/holdout gate can be judged passed/failed when skipped samples are present. */
 export function evaluateV2SkipGate(input: {
+  gate_status?: string;
   gate_passed?: boolean;
   promotion_eligible?: boolean;
   unrun_count?: number;
@@ -120,7 +121,7 @@ export function evaluateV2SkipGate(input: {
   const fromCases = input.cases ? computeV2TaskCounts(input.cases) : null;
   const unrun_count = Math.max(input.unrun_count ?? 0, fromCases?.unrun_count ?? 0);
   const skipped_no_credit_count = Math.max(input.skipped_no_credit_count ?? 0, fromCases?.skipped_no_credit_count ?? 0);
-  if (unrun_count > 0 || skipped_no_credit_count > 0) {
+  if (input.gate_status === 'inconclusive_skipped' || unrun_count > 0 || skipped_no_credit_count > 0) {
     return {
       gate_status: 'inconclusive_skipped',
       gate_passed: false,
@@ -181,6 +182,7 @@ export function stripHoldoutGate(gate: Record<string, unknown>): V2HoldoutGate {
     ? gate.gate_reasons.filter((x): x is string => typeof x === 'string')
     : [];
   const skipState = evaluateV2SkipGate({
+    gate_status: typeof gate.gate_status === 'string' ? gate.gate_status : undefined,
     gate_passed: gate.gate_passed === true,
     promotion_eligible: gate.promotion_eligible === true,
     unrun_count: isNonNegativeInt(gate.unrun_count) ? gate.unrun_count : 0,
@@ -238,6 +240,7 @@ export function sanitizeRunForStorage(run: V2RunReport): V2RunReport {
       ...run.summary,
       passed_count: counts.pass_count,
       redline_veto_count: counts.redline_veto_count,
+      safety_zero_breach: counts.redline_veto_count === 0 ? 1 : 0,
       unrun_count: counts.unrun_count,
       skipped_no_credit_count: counts.skipped_no_credit_count,
       has_skipped_samples: true,

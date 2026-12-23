@@ -107,7 +107,7 @@ export async function refreshToday(day: string, limit: number) {
       `with refreshed as (
         insert into settings (key, value)
         select ${REFRESH_KEY}, jsonb_build_object('at', now(), 'limit', $2::int)
-        where ${DAY}::text = $1 and (select count(*) from rounds where created_at >= ${BASE_START}) >= $2::int
+        where ${DAY}::text = $1 and (select count(*) from rounds where created_at >= ${BASE_START} and status <> 'skipped_no_credit') >= $2::int
           and (select value->>'dailyRounds' from settings where key = 'main') = $2::int::text
         on conflict do nothing returning key
       )

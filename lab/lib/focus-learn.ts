@@ -7,7 +7,7 @@ import { AUTHOR_MODELS, REPORT_REVIEWERS, vendorOfModel } from './model-policy';
 import { callWithFallback, fakeMode, type CallResult } from './models';
 import { ANSWER_EVIDENCE, type AnswerEvidence } from './score-review';
 
-type Receipt = Pick<CallResult, 'finishReason' | 'text'>;
+type Receipt = Pick<CallResult, 'finishReason' | 'text'> & { model?: string };
 /** Each model step's reply, kept so a resumed generation change never pays twice: the proposal, one retry when it was
  * cut off or malformed, the review, one revision of the rejected arms and its review (JT 12-15). */
 export type LearningReceipts = { draft?: Receipt; fix?: Receipt; review?: Receipt; revise?: Receipt; review2?: Receipt };
@@ -101,7 +101,7 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
     !!draft && Object.keys(draft).sort().join(',') === 'arms,rewrites' && Array.isArray(draft.arms)
     && (vacancies === 0 || draft.arms.length === vacancies) && Array.isArray(draft.rewrites) && draft.rewrites.length === originals.length;
   const budget = rewrite ? 20000 : 12000;
-  let draftModel = AUTHOR_MODELS[0];
+  let draftModel = receipts.fix?.model ?? receipts.draft?.model ?? AUTHOR_MODELS[0];
   const reviewersFor = (authorModel: string) => {
     const authorVendor = vendorOfModel(authorModel);
     return [...REPORT_REVIEWERS.filter((m) => vendorOfModel(m) !== authorVendor),
@@ -116,7 +116,7 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
       'author',
     );
     draftModel = model;
-    receipts.draft = { finishReason: reply.finishReason, text: reply.text };
+    receipts.draft = { finishReason: reply.finishReason, text: reply.text, model };
     await checkpoint();
   }
   let draft = readObject(receipts.draft, ['stop', 'end_turn']);
@@ -132,8 +132,10 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
         'author',
       );
       draftModel = model;
-      receipts.fix = { finishReason: reply.finishReason, text: reply.text };
+      receipts.fix = { finishReason: reply.finishReason, text: reply.text, model };
       await checkpoint();
+    } else if (receipts.fix.model) {
+      draftModel = receipts.fix.model;
     }
     draft = readObject(receipts.fix, ['stop', 'end_turn']);
   }
@@ -191,8 +193,10 @@ export async function learn(plan: Focus, rows: Observation[], checkpoint: () => 
         'author',
       );
       draftModel = model;
-      receipts.revise = { finishReason: reply.finishReason, text: reply.text };
+      receipts.revise = { finishReason: reply.finishReason, text: reply.text, model };
       await checkpoint();
+    } else if (receipts.revise.model) {
+      draftModel = receipts.revise.model;
     }
     const revised = readObject(receipts.revise, ['stop', 'end_turn']);
     if (revised && Object.keys(revised).join(',') === 'arms' && Array.isArray(revised.arms) && revised.arms.length === rejected.length) {
