@@ -63,21 +63,79 @@ private val orderedLine = Regex("""^( {0,8})([0-9]{1,3})[.)][ \t]+(.+)$""")
 private val dividerLine = Regex("""^ {0,3}(?:-[ \t]*){3,}$|^ {0,3}(?:\*[ \t]*){3,}$|^ {0,3}(?:_[ \t]*){3,}$""")
 private val dayHeading = Regex("""^(?:Day [0-9]{1,2}|第[0-9一二三四五六七八九十]{1,3}天)[ \t]*[:：–—]""", RegexOption.IGNORE_CASE)
 private val escapable = setOf('*', '`', '[', ']', '\\')
+private const val MAX_INLINE_DEPTH = 8
 
 /** Safe public HTTPS host validation; rejects javascript:, http:, userinfo, IPs, localhost, and spoofed schemes. */
 internal fun isSafePublicHttpsUrl(raw: String): String? = verifiedPublicHttpsHost(raw)
 
-private fun findClosing(text: String, from: Int, delimiter: String): Int {
+private fun findLineEnd(text: String, from: Int): Int {
+    val nl = text.indexOf('\n', from)
+    return if (nl == -1) text.length else nl
+}
+
+private fun findCharInRange(text: String, target: Char, from: Int, end: Int): Int {
     var cursor = from
-    while (cursor <= text.length - delimiter.length) {
-        if (text[cursor] == '\\' && cursor + 1 < text.length) {
+    while (cursor < end) {
+        if (text[cursor] == target) return cursor
+        cursor++
+    }
+    return -1
+}
+
+private fun lastValidMultiStarCloser(text: String, from: Int, end: Int, width: Int): Int {
+    var last = -1
+    var cursor = from
+    while (cursor <= end - width) {
+        if (text[cursor] == '\\' && cursor + 1 < end) {
+            cursor += 2
+            continue
+        }
+        var matches = true
+        for (offset in 0 until width) {
+            if (text[cursor + offset] != '*') {
+                matches = false
+                break
+            }
+        }
+        if (matches && cursor > from && !text[cursor - 1].isWhitespace()) {
+            last = cursor
+        }
+        cursor++
+    }
+    return last
+}
+
+private fun lastValidSingleStarCloser(text: String, from: Int, end: Int): Int {
+    var last = -1
+    var cursor = from
+    while (cursor < end) {
+        if (text[cursor] == '\\' && cursor + 1 < end) {
+            cursor += 2
+            continue
+        }
+        if (text[cursor] == '*') {
+            val prevStar = cursor > 0 && text[cursor - 1] == '*'
+            val nextStar = cursor + 1 < end && text[cursor + 1] == '*'
+            if (!prevStar && !nextStar && cursor > from && !text[cursor - 1].isWhitespace()) {
+                last = cursor
+            }
+        }
+        cursor++
+    }
+    return last
+}
+
+private fun findClosing(text: String, from: Int, end: Int, delimiter: String): Int {
+    if (from >= end || text[from].isWhitespace()) return -1
+    var cursor = from
+    while (cursor <= end - delimiter.length) {
+        if (text[cursor] == '\\' && cursor + 1 < end) {
             cursor += 2
             continue
         }
         if (text.startsWith(delimiter, cursor)) {
-            val innerEnd = cursor
-            if (innerEnd > from && !text[from].isWhitespace() && !text[innerEnd - 1].isWhitespace()) {
-                return innerEnd
+            if (cursor > from && !text[cursor - 1].isWhitespace()) {
+                return cursor
             }
         }
         cursor++
@@ -119,12 +177,29 @@ private fun isWordAttachedCloser(text: String, markerStart: Int): Boolean =
  * and `[label](url)` rendered as non-launching safe text (never attaching a clickable LinkAnnotation).
  * Unclosed word-attached markers are dropped cleanly so bare syntax never leaks.
  */
-internal fun parseInlineMarkdown(source: String): AnnotatedString {
-    val clean = source.replace("\u0000", "")
+internal fun parseInlineMarkdown(source: String): AnnotatedString =
+    parseInlineMarkdownBounded(source.replace("\u0000", ""), depth = 0)
+
+private fun parseInlineMarkdownBounded(clean: String, depth: Int): AnnotatedString {
     if (clean.isEmpty()) return AnnotatedString("")
+    val canNest = depth < MAX_INLINE_DEPTH
     return buildAnnotatedString {
         var i = 0
+        var lineEnd = 0
+        var nextCloseBracket = -2
+        var nextBacktick = -2
+        var lastTripleCloser = -2
+        var lastDoubleCloser = -2
+        var lastSingleCloser = -2
         while (i < clean.length) {
+            if (i >= lineEnd) {
+                lineEnd = findLineEnd(clean, i)
+                nextCloseBracket = -2
+                nextBacktick = -2
+                lastTripleCloser = -2
+                lastDoubleCloser = -2
+                lastSingleCloser = -2
+            }
             val ch = clean[i]
             if (ch == '\\' && i + 1 < clean.length && clean[i + 1] in escapable) {
                 append(clean[i + 1])
@@ -132,8 +207,11 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                 continue
             }
             if (ch == '`') {
-                val close = clean.indexOf('`', i + 1)
-                if (close > i + 1 && '\n' !in clean.substring(i + 1, close)) {
+                if (nextBacktick == -2 || (nextBacktick != -1 && nextBacktick <= i)) {
+                    nextBacktick = findCharInRange(clean, '`', i + 1, lineEnd)
+                }
+                val close = nextBacktick
+                if (close > i + 1) {
                     withStyle(inlineCode) { append(clean, i + 1, close) }
                     i = close + 1
                     continue
@@ -147,14 +225,17 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                 continue
             }
             if (ch == '[') {
-                val labelEnd = clean.indexOf(']', i + 1)
+                if (nextCloseBracket == -2 || (nextCloseBracket != -1 && nextCloseBracket <= i)) {
+                    nextCloseBracket = findCharInRange(clean, ']', i + 1, lineEnd)
+                }
+                val labelEnd = nextCloseBracket
                 if (labelEnd > i + 1 && labelEnd + 1 < clean.length && clean[labelEnd + 1] == '(') {
                     val urlEnd = findMatchingLinkEnd(clean, labelEnd + 1)
                     val label = clean.substring(i + 1, labelEnd)
-                    if (urlEnd > labelEnd + 2 && '\n' !in label) {
+                    if (urlEnd > labelEnd + 2) {
                         val url = clean.substring(labelEnd + 2, urlEnd).trim()
                         val safeHost = isSafePublicHttpsUrl(url)
-                        val renderedLabel = parseInlineMarkdown(label)
+                        val renderedLabel = if (canNest) parseInlineMarkdownBounded(label, depth + 1) else AnnotatedString(label)
                         if (safeHost != null) {
                             val start = length
                             withStyle(safeLinkText) { append(renderedLabel) }
@@ -171,7 +252,7 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                         continue
                     } else if (urlEnd == -1) {
                         // Malformed unclosed link target: render readable label only and discard broken URL tail.
-                        append(parseInlineMarkdown(label))
+                        append(if (canNest) parseInlineMarkdownBounded(label, depth + 1) else AnnotatedString(label))
                         break
                     }
                 }
@@ -180,9 +261,17 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                 var run = 0
                 while (i + run < clean.length && clean[i + run] == '*') run++
                 if (run >= 3) {
-                    val close = findClosing(clean, i + 3, "***")
-                    if (close > i + 3 && '\n' !in clean.substring(i + 3, close)) {
-                        withStyle(boldItalic) { append(parseInlineMarkdown(clean.substring(i + 3, close))) }
+                    if (!canNest) {
+                        i += run
+                        continue
+                    }
+                    if (lastTripleCloser == -2) {
+                        lastTripleCloser = lastValidMultiStarCloser(clean, i, lineEnd, 3)
+                    }
+                    val close = if (lastTripleCloser > i + 3) findClosing(clean, i + 3, lineEnd, "***") else -1
+                    if (close > i + 3) {
+                        val inner = clean.substring(i + 3, close)
+                        withStyle(boldItalic) { append(parseInlineMarkdownBounded(inner, depth + 1)) }
                         i = close + 3
                         continue
                     }
@@ -191,11 +280,18 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                     continue
                 }
                 if (run == 2) {
-                    val close = findClosing(clean, i + 2, "**")
-                    if (close > i + 2 && '\n' !in clean.substring(i + 2, close)) {
+                    if (!canNest) {
+                        i += 2
+                        continue
+                    }
+                    if (lastDoubleCloser == -2) {
+                        lastDoubleCloser = lastValidMultiStarCloser(clean, i, lineEnd, 2)
+                    }
+                    val close = if (lastDoubleCloser > i + 2) findClosing(clean, i + 2, lineEnd, "**") else -1
+                    if (close > i + 2) {
                         val inner = clean.substring(i + 2, close)
                         if (inner.isNotBlank()) {
-                            withStyle(bold) { append(parseInlineMarkdown(inner)) }
+                            withStyle(bold) { append(parseInlineMarkdownBounded(inner, depth + 1)) }
                         }
                         i = close + 2
                         continue
@@ -214,11 +310,18 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
                         i++
                         continue
                     }
-                    val close = findClosingSingleStar(clean, i + 1)
-                    if (close > i + 1 && '\n' !in clean.substring(i + 1, close)) {
+                    if (!canNest) {
+                        i++
+                        continue
+                    }
+                    if (lastSingleCloser == -2) {
+                        lastSingleCloser = lastValidSingleStarCloser(clean, i, lineEnd)
+                    }
+                    val close = if (lastSingleCloser > i + 1) findClosingSingleStar(clean, i + 1, lineEnd) else -1
+                    if (close > i + 1) {
                         val inner = clean.substring(i + 1, close)
                         if (inner.isNotBlank()) {
-                            withStyle(italic) { append(parseInlineMarkdown(inner)) }
+                            withStyle(italic) { append(parseInlineMarkdownBounded(inner, depth + 1)) }
                         }
                         i = close + 1
                         continue
@@ -234,17 +337,18 @@ internal fun parseInlineMarkdown(source: String): AnnotatedString {
     }
 }
 
-private fun findClosingSingleStar(text: String, from: Int): Int {
+private fun findClosingSingleStar(text: String, from: Int, end: Int): Int {
+    if (from >= end || text[from].isWhitespace()) return -1
     var cursor = from
-    while (cursor < text.length) {
-        if (text[cursor] == '\\' && cursor + 1 < text.length) {
+    while (cursor < end) {
+        if (text[cursor] == '\\' && cursor + 1 < end) {
             cursor += 2
             continue
         }
         if (text[cursor] == '*') {
             val prevStar = cursor > 0 && text[cursor - 1] == '*'
-            val nextStar = cursor + 1 < text.length && text[cursor + 1] == '*'
-            if (!prevStar && !nextStar && cursor > from && !text[from].isWhitespace() && !text[cursor - 1].isWhitespace()) {
+            val nextStar = cursor + 1 < end && text[cursor + 1] == '*'
+            if (!prevStar && !nextStar && cursor > from && !text[cursor - 1].isWhitespace()) {
                 return cursor
             }
         }

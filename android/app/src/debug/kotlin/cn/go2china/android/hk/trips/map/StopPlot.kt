@@ -47,8 +47,18 @@ internal fun StopNumber(stop: MapStop, selected: Boolean = false, count: Int = 1
 
 // Pure geometry helpers for non-overlapping graticule labels and pin captions.
 internal data class PlotLabelRect(val left: Float, val top: Float, val right: Float, val bottom: Float) {
-    fun overlaps(other: PlotLabelRect): Boolean =
-        left < other.right && right > other.left && top < other.bottom && bottom > other.top
+    fun isFinite(): Boolean =
+        left.isFinite() && top.isFinite() && right.isFinite() && bottom.isFinite()
+
+    fun overlapArea(other: PlotLabelRect): Float {
+        if (!isFinite() || !other.isFinite()) return 0f
+        if (right <= left || bottom <= top || other.right <= other.left || other.bottom <= other.top) return 0f
+        val dx = minOf(right, other.right) - maxOf(left, other.left)
+        val dy = minOf(bottom, other.bottom) - maxOf(top, other.top)
+        return if (dx > 0f && dy > 0f) dx * dy else 0f
+    }
+
+    fun overlaps(other: PlotLabelRect): Boolean = overlapArea(other) > 0f
 }
 
 internal enum class CaptionPlacement { Below, Above, Hidden }
@@ -58,14 +68,28 @@ internal fun shouldShowMeridianLabel(
     canvasWidthPx: Float,
     leftCornerAvoidPx: Float,
     rightMarginPx: Float,
-): Boolean = offsetPx in leftCornerAvoidPx..(canvasWidthPx - rightMarginPx)
+): Boolean {
+    if (!offsetPx.isFinite() || !canvasWidthPx.isFinite() || !leftCornerAvoidPx.isFinite() || !rightMarginPx.isFinite()) {
+        return false
+    }
+    if (canvasWidthPx <= 0f) return false
+    val maxOffset = canvasWidthPx - rightMarginPx
+    return maxOffset >= leftCornerAvoidPx && offsetPx in leftCornerAvoidPx..maxOffset
+}
 
 internal fun shouldShowParallelLabel(
     offsetPx: Float,
     canvasHeightPx: Float,
     topCompassAvoidPx: Float,
     bottomScaleAvoidPx: Float,
-): Boolean = offsetPx in topCompassAvoidPx..(canvasHeightPx - bottomScaleAvoidPx)
+): Boolean {
+    if (!offsetPx.isFinite() || !canvasHeightPx.isFinite() || !topCompassAvoidPx.isFinite() || !bottomScaleAvoidPx.isFinite()) {
+        return false
+    }
+    if (canvasHeightPx <= 0f) return false
+    val maxOffset = canvasHeightPx - bottomScaleAvoidPx
+    return maxOffset >= topCompassAvoidPx && offsetPx in topCompassAvoidPx..maxOffset
+}
 
 internal fun chooseCaptionPlacement(
     centerX: Float,
@@ -78,6 +102,16 @@ internal fun chooseCaptionPlacement(
     occupied: List<PlotLabelRect>,
     required: Boolean,
 ): Pair<CaptionPlacement, PlotLabelRect?> {
+    if (!centerX.isFinite() || !centerY.isFinite() ||
+        !captionWidthPx.isFinite() || !captionHeightPx.isFinite() ||
+        !pinOffsetPx.isFinite() || !canvasWidthPx.isFinite() || !canvasHeightPx.isFinite()
+    ) {
+        return CaptionPlacement.Hidden to null
+    }
+    if (captionWidthPx <= 0f || captionHeightPx <= 0f || canvasWidthPx <= 0f || canvasHeightPx <= 0f) {
+        return CaptionPlacement.Hidden to null
+    }
+    val validOccupied = occupied.filter { it.isFinite() }
     fun rectAt(yOffset: Float): PlotLabelRect {
         val halfW = captionWidthPx / 2f
         val left = (centerX - halfW).coerceIn(2f, (canvasWidthPx - captionWidthPx - 2f).coerceAtLeast(2f))
@@ -85,12 +119,20 @@ internal fun chooseCaptionPlacement(
         return PlotLabelRect(left, top, left + captionWidthPx, top + captionHeightPx)
     }
     val below = rectAt(pinOffsetPx)
-    val belowFits = below.top >= 2f && below.bottom <= canvasHeightPx - 2f && occupied.none { it.overlaps(below) }
-    if (belowFits) return CaptionPlacement.Below to below
+    val belowInBounds = below.top >= 2f && below.bottom <= canvasHeightPx - 2f
+    val belowOverlap = validOccupied.sumOf { it.overlapArea(below).toDouble() }
+    if (belowInBounds && belowOverlap == 0.0) return CaptionPlacement.Below to below
     val above = rectAt(-pinOffsetPx)
-    val aboveFits = above.top >= 2f && above.bottom <= canvasHeightPx - 2f && occupied.none { it.overlaps(above) }
-    if (aboveFits) return CaptionPlacement.Above to above
-    if (required) return CaptionPlacement.Below to below
+    val aboveInBounds = above.top >= 2f && above.bottom <= canvasHeightPx - 2f
+    val aboveOverlap = validOccupied.sumOf { it.overlapArea(above).toDouble() }
+    if (aboveInBounds && aboveOverlap == 0.0) return CaptionPlacement.Above to above
+    if (required) {
+        return if (aboveOverlap < belowOverlap || (!belowInBounds && aboveInBounds)) {
+            CaptionPlacement.Above to above
+        } else {
+            CaptionPlacement.Below to below
+        }
+    }
     return CaptionPlacement.Hidden to null
 }
 
@@ -284,37 +326,48 @@ internal fun StopPlot(
                 }
 
                 // Pre-compute non-overlapping caption placements (active & larger clusters win priority).
-                val captionPlacements = remember(clusters, selected, view, width, height, interactive, placedCount, scaleBar, zh, density) {
+                val captionPlacements = remember(clusters, selected, view, width, height, interactive, placedCount, scaleBar, compactCanvas, zh, density) {
                     if (!interactive) emptyMap() else with(density) {
-                        val occupied = mutableListOf<PlotLabelRect>()
+                        val fixedOccupied = mutableListOf<PlotLabelRect>()
                         // Avoid top-left compass capsule
-                        occupied += PlotLabelRect(0f, 0f, 64.dp.toPx(), 56.dp.toPx())
-                        // Avoid bottom-left scale bar card
+                        fixedOccupied += PlotLabelRect(0f, 0f, 68.dp.toPx(), 60.dp.toPx())
+                        // Avoid bottom-left scale bar card (expanded margin on compact <260dp canvases)
                         if (scaleBar != null) {
-                            val scaleW = maxOf(scaleBar.widthPx + 24.dp.toPx(), 108.dp.toPx())
-                            occupied += PlotLabelRect(0f, height - 52.dp.toPx(), scaleW, height)
+                            val scaleW = maxOf(
+                                scaleBar.widthPx + 32.dp.toPx(),
+                                if (compactCanvas) 144.dp.toPx() else 128.dp.toPx(),
+                            )
+                            val scaleH = if (compactCanvas) 64.dp.toPx() else 58.dp.toPx()
+                            fixedOccupied += PlotLabelRect(0f, height - scaleH, scaleW, height)
                         }
-                        // Avoid overlapping any pin's circular badge
-                        val pinHalfPx = 20.dp.toPx()
-                        for (cluster in clusters) {
+                        // Avoid overlapping any OTHER pin's circular badge (generous 24dp half-width clearance)
+                        val pinHalfPx = 24.dp.toPx()
+                        val pinBadges = clusters.associate { cluster ->
                             val cx = width / 2f + cluster.anchor.x * view.zoom + view.x
                             val cy = height / 2f + cluster.anchor.y * view.zoom + view.y
-                            occupied += PlotLabelRect(cx - pinHalfPx, cy - pinHalfPx, cx + pinHalfPx, cy + pinHalfPx)
+                            cluster.anchor.stop.point.id to PlotLabelRect(
+                                cx - pinHalfPx,
+                                cy - pinHalfPx,
+                                cx + pinHalfPx,
+                                cy + pinHalfPx,
+                            )
                         }
+                        val placedCaptions = mutableListOf<PlotLabelRect>()
                         val ordered = clusters.sortedWith(
                             compareByDescending<PinCluster> {
                                 selected == it.anchor.stop || (it.members.size > 1 && it.members.any { m -> m == selected })
                             }.thenByDescending { it.members.size }
                         )
-                        val captionH = 20.dp.toPx()
-                        val pinOffset = 29.dp.toPx()
+                        val captionH = 22.dp.toPx()
+                        val pinOffset = 34.dp.toPx()
                         val result = mutableMapOf<String, CaptionPlacement>()
                         for (cluster in ordered) {
                             val pin = cluster.anchor
+                            val stopId = pin.stop.point.id
                             val active = selected == pin.stop || (cluster.members.size > 1 && cluster.members.any { it == selected })
                             val eligible = placedCount <= 8 || active
                             if (!eligible) {
-                                result[pin.stop.point.id] = CaptionPlacement.Hidden
+                                result[stopId] = CaptionPlacement.Hidden
                                 continue
                             }
                             val text = if (cluster.members.size > 1) {
@@ -324,6 +377,12 @@ internal fun StopPlot(
                             val estWidth = minOf(152.dp.toPx(), (text.length * 6.5f + 18f).dp.toPx())
                             val cx = width / 2f + pin.x * view.zoom + view.x
                             val cy = height / 2f + pin.y * view.zoom + view.y
+                            val occupiedForCluster = ArrayList<PlotLabelRect>(fixedOccupied.size + placedCaptions.size + pinBadges.size)
+                            occupiedForCluster.addAll(fixedOccupied)
+                            occupiedForCluster.addAll(placedCaptions)
+                            for ((otherId, badgeRect) in pinBadges) {
+                                if (otherId != stopId) occupiedForCluster.add(badgeRect)
+                            }
                             val (placement, rect) = chooseCaptionPlacement(
                                 centerX = cx,
                                 centerY = cy,
@@ -332,12 +391,12 @@ internal fun StopPlot(
                                 pinOffsetPx = pinOffset,
                                 canvasWidthPx = width,
                                 canvasHeightPx = height,
-                                occupied = occupied,
+                                occupied = occupiedForCluster,
                                 required = active,
                             )
-                            result[pin.stop.point.id] = placement
+                            result[stopId] = placement
                             if (rect != null && placement != CaptionPlacement.Hidden) {
-                                occupied += rect
+                                placedCaptions += rect
                             }
                         }
                         result
@@ -395,7 +454,7 @@ internal fun StopPlot(
                             val captionText = if (members.size > 1) {
                                 if (zh) "${members.size} 站 · ${p.name}" else "${members.size} stops · ${p.name}"
                             } else p.name
-                            val yOffset = if (placement == CaptionPlacement.Above) (-29).dp else 29.dp
+                            val yOffset = if (placement == CaptionPlacement.Above) (-34).dp else 34.dp
                             Surface(
                                 modifier = Modifier
                                     .offset(y = yOffset)

@@ -612,4 +612,101 @@ class HkSessionTest {
         assertEquals(ProviderUnavailableReason.DISCOVERY_UNAVAILABLE,
             login.optionsModel.availability(SignInProvider.EMAIL).reason)
     }
+
+    @Test fun persistedOnDeviceReflectsSaveResultAndClearsFailClosedOnFailure() {
+        class ToggleBlobs : AtomicBlobStore {
+            var bytes: ByteArray? = null
+            var failWrite = false
+            override fun read(): ByteArray? = bytes?.copyOf()
+            override fun writeAtomically(bytes: ByteArray) {
+                if (failWrite) throw IOException("Disk full")
+                this.bytes = bytes.copyOf()
+            }
+            override fun clear() { bytes = null }
+        }
+        val blobs = ToggleBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        val s = HkSession(HkTransport { req, authorize -> authorize(); reply(req) }, store, now = { now })
+        assertTrue(s.hasPersistentStore)
+        assertFalse(s.persistedOnDevice)
+
+        blobs.failWrite = true
+        val l1 = s.begin()
+        reply = { methods() }
+        assertEquals(AuthResult.READY, l1.discover())
+        reply = { grant(ttl = 3600) }
+        assertEquals(AuthResult.SIGNED_IN, l1.password(email, "sample"))
+        assertNotNull(s.client)
+        assertFalse(s.persistedOnDevice)
+        assertNull(blobs.bytes)
+        s.signOut()
+
+        blobs.failWrite = false
+        val l2 = s.begin()
+        reply = { methods() }
+        assertEquals(AuthResult.READY, l2.discover())
+        reply = { grant(ttl = 3600) }
+        assertEquals(AuthResult.SIGNED_IN, l2.password(email, "sample"))
+        val c2 = checkNotNull(s.client)
+        assertTrue(s.persistedOnDevice)
+        assertNotNull(blobs.bytes)
+
+        blobs.failWrite = true
+        reply = { grant(ttl = 7200) }
+        assertEquals(AuthResult.RENEWED, s.renew(c2))
+        assertFalse(s.persistedOnDevice)
+        assertNull(blobs.bytes)
+        s.signOut()
+        assertFalse(s.persistedOnDevice)
+    }
+
+    @Test fun asyncIoExecutorOffloadsCleanupAndPreservesNewerLoginCredential() {
+        val blobs = TestBlobs()
+        val store = EncryptedSessionStore(blobs, TestKeys(), { now })
+        val wakeStore = WakeReceiptStore(InMemoryWakeReceiptStorage())
+        val queued = ArrayDeque<() -> Unit>()
+        val s = HkSession(HkTransport { req, _ -> reply(req) }, store, wakeStore, "hk", now = { now })
+        s.ioExecutor = { queued.addLast(it) }
+
+        val l1 = s.begin()
+        reply = { methods() }
+        l1.discover()
+        reply = { grant(owner = subject, ttl = 3600) }
+        assertEquals(AuthResult.SIGNED_IN, l1.password(email, "sample"))
+        val c1 = checkNotNull(s.client)
+        val wake1 = WakeScope("hk", c1.scope)
+        assertTrue(s.completeWake(c1))
+        assertEquals(1, queued.size)
+        queued.removeFirst().invoke()
+        assertTrue(wakeStore.isCompleted(wake1))
+        assertNotNull(blobs.bytes)
+
+        // Sign out detaches memory synchronously and defers disk clear to ioExecutor.
+        s.signOut()
+        assertNull(s.client)
+        assertNotNull(blobs.bytes)
+        assertEquals(1, queued.size)
+        queued.removeFirst().invoke()
+        assertNull(blobs.bytes)
+        wakeStore.requireAbsent(wake1)
+
+        // Stale async cleanup must not erase a newer login saved before the cleanup executes.
+        val l2 = s.begin()
+        reply = { methods() }
+        l2.discover()
+        reply = { grant(owner = subject, ttl = 3600) }
+        l2.password(email, "sample")
+        assertNotNull(blobs.bytes)
+        s.signOut()
+        val staleCleanup = queued.removeFirst()
+
+        val l3 = s.begin()
+        reply = { methods() }
+        l3.discover()
+        reply = { grant(owner = other, ttl = 3600) }
+        l3.password(email, "sample")
+        val savedForNewAccount = checkNotNull(blobs.bytes).copyOf()
+        staleCleanup.invoke()
+        assertArrayEquals(savedForNewAccount, blobs.bytes)
+    }
 }

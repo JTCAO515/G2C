@@ -711,7 +711,7 @@ internal class TripAlerts(
         if (link.isStaleDay(now, zone)) {
             return ReminderRouteResult.Rejected(ReminderRouteRejection.StaleDay)
         }
-        if (link.tripId != guide.revision.tripId || (link.tripVersion != null && link.tripVersion != guide.revision.version)) {
+        if (link.tripId != guide.revision.tripId || link.tripVersion == null || link.tripVersion != guide.revision.version) {
             return ReminderRouteResult.Rejected(ReminderRouteRejection.TripMismatch)
         }
         val day = guide.days.singleOrNull { it.number == link.dayIndex && it.date == link.scheduledDay }

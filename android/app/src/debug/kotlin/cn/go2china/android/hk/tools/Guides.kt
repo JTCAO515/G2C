@@ -8,7 +8,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import android.content.res.AssetManager
 import androidx.compose.ui.platform.LocalContext
+import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.hk.trips.AlertChoices
 import cn.go2china.android.hk.trips.InMemoryReminderScheduler
 import cn.go2china.android.hk.trips.Kind
 import cn.go2china.android.hk.trips.NotificationPermissionState
@@ -18,22 +21,41 @@ import cn.go2china.android.hk.trips.ReminderDeepLink
 import cn.go2china.android.hk.trips.ReminderIds
 import cn.go2china.android.hk.trips.ReminderRouteResult
 import cn.go2china.android.hk.trips.ReminderTargetType
+import cn.go2china.android.hk.trips.Roadbook
 import cn.go2china.android.hk.trips.ScheduleOutcome
 import cn.go2china.android.hk.trips.ScheduledReminder
+import cn.go2china.android.hk.trips.Trips
 import cn.go2china.android.hk.trips.messageText
 import cn.go2china.android.hk.trips.rememberReminderScheduler
 import cn.go2china.android.hk.trips.resolveSightBookingDeepLink
+import cn.go2china.android.hk.trips.roadbookKey
 import cn.go2china.android.hk.trips.statusText
 import cn.go2china.android.shell.AppDestination
 import com.google.gson.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.LocalDateTime
 import java.time.ZoneId
+
+internal fun readAlertChoicesFailClosed(client: HkClient, noBackupFilesDir: File): AlertChoices? = try {
+    Roadbook(Trips(client), File(noBackupFilesDir, "travel-books"), ::roadbookKey).alertChoices()
+} catch (_: Exception) {
+    null
+}
+
+internal fun loadValidSightIds(assets: AssetManager): Set<String> = try {
+    assets.open("tf105d/sights.json").bufferedReader().use { reader ->
+        JsonParser.parseReader(reader).asJsonObject.rows("rules", 64).map { it.text("id") }.toSet()
+    }
+} catch (_: Exception) {
+    emptySet()
+}
 
 /** Read only bundled 105 resources. No fallback to a remote catalogue. */
 @Composable
@@ -259,6 +281,8 @@ private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
 private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long, initialVisitDay: String? = null) {
     val sightId = row.text("id")
     val sightName = row.block("name").text(language)
+    val appContext = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
     val scheduler = rememberReminderScheduler(nav.isProbe)
     LaunchedEffect(client.scope, nav.isProbe) {
         if (nav.isProbe) ProbeReminderRegistry.syncAccount(client.scope)
@@ -268,6 +292,7 @@ private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Lo
     }
     var scheduleTick by remember(sightId, client.scope) { mutableIntStateOf(0) }
     var alertNotice by remember(sightId, visit) { mutableStateOf<String?>(null) }
+    var working by remember(sightId, visit) { mutableStateOf(false) }
     val now = LocalDateTime.now(REMINDER_CHINA_ZONE)
     DateField(t("参观日", "Visit day"), (visit ?: now.toLocalDate()).toString()) {
         visit = LocalDate.parse(it)
@@ -311,25 +336,46 @@ private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Lo
                     Text(t("取消放票提醒", "Cancel release alert"))
                 }
                 if (nav.isProbe) {
-                    TextButton(onClick = {
+                    TextButton(enabled = !working, onClick = {
                         val pendingItem = scheduler.pending(client.scope).singleOrNull { it.id == scheduledId }
                         val raw = pendingItem?.deepLink?.encode()
                         if (raw != null) {
-                            when (val resolved = resolveSightBookingDeepLink(
-                                rawPayload = raw,
-                                currentScope = client.scope,
-                                isCurrent = client::isCurrent,
-                                mutedKinds = emptySet(),
-                                dismissedIds = emptyMap(),
-                                validSightIds = setOf(sightId),
-                                now = Instant.now(),
-                            )) {
-                                is ReminderRouteResult.OpenSightBooking ->
-                                    alertNotice = t("模拟回跳成功：已定位至「$sightName」（${resolved.visitDay}）。",
-                                        "Simulated deep-link ok: opened $sightName (${resolved.visitDay}).")
-                                is ReminderRouteResult.Rejected ->
-                                    alertNotice = if (zh) resolved.detailZh else resolved.detailEn
-                                is ReminderRouteResult.Navigate -> Unit
+                            working = true
+                            scope.launch {
+                                try {
+                                    val choices = withContext(Dispatchers.IO) {
+                                        readAlertChoicesFailClosed(client, appContext.noBackupFilesDir)
+                                    }
+                                    if (!client.isCurrent()) {
+                                        alertNotice = ScheduleOutcome.InvalidSession.messageText(zh)
+                                        return@launch
+                                    }
+                                    if (choices == null) {
+                                        alertNotice = t(
+                                            "无法核对本机提醒静音设置，未模拟跳转。",
+                                            "Could not verify local alert settings. Simulation refused.",
+                                        )
+                                        return@launch
+                                    }
+                                    when (val resolved = resolveSightBookingDeepLink(
+                                        rawPayload = raw,
+                                        currentScope = client.scope,
+                                        isCurrent = client::isCurrent,
+                                        mutedKinds = choices.muted,
+                                        dismissedIds = choices.dismissed,
+                                        validSightIds = setOf(sightId),
+                                        now = Instant.now(),
+                                    )) {
+                                        is ReminderRouteResult.OpenSightBooking ->
+                                            alertNotice = t("模拟回跳成功：已定位至「$sightName」（${resolved.visitDay}）。",
+                                                "Simulated deep-link ok: opened $sightName (${resolved.visitDay}).")
+                                        is ReminderRouteResult.Rejected ->
+                                            alertNotice = if (zh) resolved.detailZh else resolved.detailEn
+                                        is ReminderRouteResult.Navigate -> Unit
+                                    }
+                                } finally {
+                                    working = false
+                                }
                             }
                         }
                     }) {
@@ -337,41 +383,66 @@ private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Lo
                     }
                 }
             } else if (release.checkAt > now) {
-                OutlinedButton(onClick = {
+                OutlinedButton(enabled = !working, onClick = {
                     if (!client.isCurrent() || client.scope.isBlank()) {
                         alertNotice = ScheduleOutcome.InvalidSession.messageText(zh)
                         return@OutlinedButton
                     }
-                    val instantNow = Instant.now()
-                    val triggerAt = release.checkAt.atZone(REMINDER_CHINA_ZONE).toInstant().coerceAtLeast(instantNow)
-                    val expiresAt = date.plusDays(1).atStartOfDay(REMINDER_CHINA_ZONE).toInstant()
-                    val reminderKey = ReminderIds.accountHash("sight/$sightId/$date")
-                    val link = ReminderDeepLink.create(
-                        accountScope = client.scope,
-                        tripId = "sight-booking",
-                        dayIndex = 1,
-                        stopId = sightId,
-                        reminderId = reminderKey,
-                        kind = Kind.booking_release,
-                        scheduledDay = date,
-                        expiresAt = expiresAt,
-                        targetType = ReminderTargetType.SightBooking,
-                    )
-                    val title = if (zh) "放票提醒 · $sightName" else "Tickets opening · $sightName"
-                    val body = if (zh) "参观日 $date，建议查官方放票（北京时间）。" else "Visit $date. Check official release (China time)."
-                    val item = ScheduledReminder(
-                        id = scheduledId,
-                        accountScopeHash = link.accountScopeHash,
-                        kind = Kind.booking_release,
-                        title = title.take(120),
-                        body = body.take(400),
-                        triggerAt = triggerAt,
-                        expiresAt = expiresAt,
-                        deepLink = link,
-                    )
-                    val outcome = scheduler.schedule(item, instantNow, REMINDER_CHINA_ZONE)
-                    scheduleTick++
-                    alertNotice = outcome.messageText(zh)
+                    working = true
+                    scope.launch {
+                        try {
+                            val choices = withContext(Dispatchers.IO) {
+                                readAlertChoicesFailClosed(client, appContext.noBackupFilesDir)
+                            }
+                            if (!client.isCurrent() || client.scope.isBlank()) {
+                                alertNotice = ScheduleOutcome.InvalidSession.messageText(zh)
+                                return@launch
+                            }
+                            if (choices == null) {
+                                alertNotice = t(
+                                    "无法核对本机提醒静音设置，未调度通知。",
+                                    "Could not verify local alert settings. Alert not scheduled.",
+                                )
+                                return@launch
+                            }
+                            if (Kind.booking_release in choices.muted) {
+                                alertNotice = ScheduleOutcome.Muted.messageText(zh)
+                                return@launch
+                            }
+                            val instantNow = Instant.now()
+                            val triggerAt = release.checkAt.atZone(REMINDER_CHINA_ZONE).toInstant().coerceAtLeast(instantNow)
+                            val expiresAt = date.plusDays(1).atStartOfDay(REMINDER_CHINA_ZONE).toInstant()
+                            val reminderKey = ReminderIds.accountHash("sight/$sightId/$date")
+                            val link = ReminderDeepLink.create(
+                                accountScope = client.scope,
+                                tripId = "sight-booking",
+                                dayIndex = 1,
+                                stopId = sightId,
+                                reminderId = reminderKey,
+                                kind = Kind.booking_release,
+                                scheduledDay = date,
+                                expiresAt = expiresAt,
+                                targetType = ReminderTargetType.SightBooking,
+                            )
+                            val title = if (zh) "放票提醒 · $sightName" else "Tickets opening · $sightName"
+                            val body = if (zh) "参观日 $date，建议查官方放票（北京时间）。" else "Visit $date. Check official release (China time)."
+                            val item = ScheduledReminder(
+                                id = scheduledId,
+                                accountScopeHash = link.accountScopeHash,
+                                kind = Kind.booking_release,
+                                title = title.take(120),
+                                body = body.take(400),
+                                triggerAt = triggerAt,
+                                expiresAt = expiresAt,
+                                deepLink = link,
+                            )
+                            val outcome = scheduler.schedule(item, instantNow, REMINDER_CHINA_ZONE)
+                            scheduleTick++
+                            alertNotice = outcome.messageText(zh)
+                        } finally {
+                            working = false
+                        }
+                    }
                 }, modifier = Modifier.fillMaxWidth()) {
                     Text(t("设置本机放票提醒", "Set local release alert"))
                 }

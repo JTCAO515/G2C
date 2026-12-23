@@ -12,9 +12,14 @@ import cn.go2china.android.hk.trips.Trips
 import cn.go2china.android.hk.trips.roadbookKey
 import java.io.File
 import java.lang.ref.WeakReference
+import java.util.concurrent.Executors
 
 internal const val HK_REMINDER_RECEIVER_CLASS = "cn.go2china.android.ReminderNotificationReceiver"
 internal const val HK_REMINDER_ACTIVITY_CLASS = "cn.go2china.android.HongKongActivity"
+
+private val reminderReceiverExecutor = Executors.newSingleThreadExecutor { runnable ->
+    Thread(runnable, "g2c-reminder-receiver").apply { isDaemon = true }
+}
 
 internal fun hkReminderScheduler(context: Context): AndroidReminderNotificationScheduler =
     AndroidReminderNotificationScheduler(
@@ -45,38 +50,53 @@ internal object HkActiveSessionRegistry {
 class ReminderNotificationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ReminderContracts.ACTION_FIRE) return
-        val client = HkActiveSessionRegistry.current()
-        if (client == null) {
-            ReminderFireHandler.onReceive(
-                context = context,
-                intent = intent,
-                currentScope = null,
-                mutedKinds = emptySet(),
-                dismissedIds = emptyMap(),
-                activityClassName = HK_REMINDER_ACTIVITY_CLASS,
-            )
-            return
+        val appContext = context.applicationContext
+        val safeIntent = Intent(intent)
+        val pendingResult = goAsync()
+        try {
+            reminderReceiverExecutor.execute {
+                try {
+                    val client = HkActiveSessionRegistry.current()
+                    if (client == null) {
+                        ReminderFireHandler.onReceive(
+                            context = appContext,
+                            intent = safeIntent,
+                            currentScope = null,
+                            mutedKinds = emptySet(),
+                            dismissedIds = emptyMap(),
+                            activityClassName = HK_REMINDER_ACTIVITY_CLASS,
+                        )
+                        return@execute
+                    }
+                    val choices = try {
+                        val api = Trips(client)
+                        val vault = Roadbook(
+                            api = api,
+                            directory = File(appContext.noBackupFilesDir, "travel-books"),
+                            key = ::roadbookKey,
+                        )
+                        vault.alertChoices()
+                    } catch (_: Exception) {
+                        // Fail closed: unreadable mute/dismiss preferences must never allow delivery.
+                        return@execute
+                    }
+                    if (!client.isCurrent()) return@execute
+                    ReminderFireHandler.onReceive(
+                        context = appContext,
+                        intent = safeIntent,
+                        currentScope = client.scope,
+                        mutedKinds = choices.muted,
+                        dismissedIds = choices.dismissed,
+                        activityClassName = HK_REMINDER_ACTIVITY_CLASS,
+                    )
+                } catch (_: Exception) {
+                    // Fail closed on unexpected receiver failures.
+                } finally {
+                    pendingResult.finish()
+                }
+            }
+        } catch (_: RuntimeException) {
+            pendingResult.finish()
         }
-        val choices = try {
-            val api = Trips(client)
-            val vault = Roadbook(
-                api = api,
-                directory = File(context.applicationContext.noBackupFilesDir, "travel-books"),
-                key = ::roadbookKey,
-            )
-            vault.alertChoices()
-        } catch (_: Exception) {
-            // Fail closed: unreadable mute/dismiss preferences must never allow delivery.
-            return
-        }
-        if (!client.isCurrent()) return
-        ReminderFireHandler.onReceive(
-            context = context,
-            intent = intent,
-            currentScope = client.scope,
-            mutedKinds = choices.muted,
-            dismissedIds = choices.dismissed,
-            activityClassName = HK_REMINDER_ACTIVITY_CLASS,
-        )
     }
 }

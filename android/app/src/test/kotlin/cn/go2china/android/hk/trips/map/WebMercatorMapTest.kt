@@ -250,4 +250,73 @@ class WebMercatorMapTest {
         )
         assertEquals(CaptionPlacement.Below, forced)
     }
+
+    @Test fun geometryHelpersGuardNonFiniteInputsAndPreferLessOverlappingRequiredCaption() {
+        val valid = PlotLabelRect(10f, 10f, 50f, 50f)
+        val nanRect = PlotLabelRect(Float.NaN, 10f, 50f, 50f)
+        val infRect = PlotLabelRect(10f, Float.POSITIVE_INFINITY, 50f, 80f)
+        assertTrue(valid.isFinite())
+        assertFalse(nanRect.isFinite())
+        assertFalse(infRect.isFinite())
+        assertFalse(valid.overlaps(nanRect))
+        assertFalse(infRect.overlaps(valid))
+        assertEquals(0f, nanRect.overlapArea(valid), 0f)
+
+        assertFalse(shouldShowMeridianLabel(Float.NaN, 320f, 68f, 32f))
+        assertFalse(shouldShowMeridianLabel(120f, Float.POSITIVE_INFINITY, 68f, 32f))
+        assertFalse(shouldShowMeridianLabel(120f, 0f, 68f, 32f))
+        assertFalse(shouldShowMeridianLabel(120f, 80f, 68f, 32f))
+
+        assertFalse(shouldShowParallelLabel(Float.NEGATIVE_INFINITY, 220f, 60f, 56f))
+        assertFalse(shouldShowParallelLabel(120f, Float.NaN, 60f, 56f))
+        assertFalse(shouldShowParallelLabel(120f, -10f, 60f, 56f))
+        assertFalse(shouldShowParallelLabel(120f, 100f, 60f, 56f))
+
+        val (hiddenNan, rectNan) = chooseCaptionPlacement(
+            centerX = Float.NaN,
+            centerY = 120f,
+            captionWidthPx = 100f,
+            captionHeightPx = 22f,
+            pinOffsetPx = 34f,
+            canvasWidthPx = 320f,
+            canvasHeightPx = 220f,
+            occupied = listOf(valid),
+            required = true,
+        )
+        assertEquals(CaptionPlacement.Hidden, hiddenNan)
+        assertNull(rectNan)
+
+        // Compact <240dp canvas: scale bar blocks below, required cluster caption flips cleanly above.
+        val compactScaleBar = PlotLabelRect(0f, 156f, 144f, 220f)
+        val (compactPlacement, compactRect) = chooseCaptionPlacement(
+            centerX = 110f,
+            centerY = 140f,
+            captionWidthPx = 136f,
+            captionHeightPx = 22f,
+            pinOffsetPx = 34f,
+            canvasWidthPx = 280f,
+            canvasHeightPx = 220f,
+            occupied = listOf(compactScaleBar, nanRect),
+            required = true,
+        )
+        assertEquals(CaptionPlacement.Above, compactPlacement)
+        assertNotNull(compactRect)
+        assertFalse(compactRect!!.overlaps(compactScaleBar))
+
+        // Required caption prefers the side with smaller overlap when both sides collide.
+        val heavyBelow = PlotLabelRect(60f, 160f, 180f, 210f)
+        val lightAbove = PlotLabelRect(150f, 95f, 180f, 125f)
+        val (preferred, _) = chooseCaptionPlacement(
+            centerX = 120f,
+            centerY = 140f,
+            captionWidthPx = 120f,
+            captionHeightPx = 22f,
+            pinOffsetPx = 34f,
+            canvasWidthPx = 320f,
+            canvasHeightPx = 360f,
+            occupied = listOf(heavyBelow, lightAbove),
+            required = true,
+        )
+        assertEquals(CaptionPlacement.Above, preferred)
+    }
 }

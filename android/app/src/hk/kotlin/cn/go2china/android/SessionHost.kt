@@ -16,11 +16,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import cn.go2china.android.hk.auth.*
 import cn.go2china.android.hk.trips.ReminderRouteQueue
@@ -29,7 +30,6 @@ import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.AppNavigation
 import cn.go2china.android.shell.LocalAppNavigation
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal fun protectSession(window: Window) {
@@ -50,10 +50,22 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
         providerAdapters = emptyMap(),
         enforceAppleWithGoogle = true,
     )
+    private val cleanupExecutor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "g2c-hk-session-io").apply { isDaemon = true }
+    }
     private val restoreStarted = AtomicBoolean(false)
 
     init {
+        session.ioExecutor = ::scheduleIo
         ReminderSchedulerHost.factory = ::hkReminderScheduler
+    }
+
+    fun scheduleIo(task: () -> Unit) {
+        try {
+            cleanupExecutor.execute(task)
+        } catch (_: RejectedExecutionException) {
+            // Holder already cleared; memory is already detached.
+        }
     }
 
     fun claimRestore(): Boolean = restoreStarted.compareAndSet(false, true)
@@ -61,6 +73,7 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
     override fun onCleared() {
         HkActiveSessionRegistry.clear()
         session.releaseMemory()
+        cleanupExecutor.shutdown()
     }
 }
 
@@ -82,24 +95,24 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ViewModelProvider(owner, HkPersistentSessionFactory(appContext))[HkPersistentSessionHolder::class.java]
     }
     val session = holder.session
-    val appScope = rememberCoroutineScope()
     var lastScope by remember { mutableStateOf(session.client?.scope) }
 
-    fun clearAccountArtifacts(oldScope: String?) {
+    fun clearAccountArtifacts(oldScope: String?, ticket: Long? = null) {
         HkActiveSessionRegistry.clear()
         ReminderRouteQueue.shared.clear()
-        if (oldScope != null) {
-            appScope.launch(Dispatchers.IO) {
-                hkReminderScheduler(appContext).cancelAllForAccount(oldScope)
+        if (ticket != null || oldScope != null) {
+            holder.scheduleIo {
+                if (ticket != null) session.clearPersistedForTicket(ticket, oldScope)
+                if (oldScope != null) hkReminderScheduler(appContext).cancelAllForAccount(oldScope)
             }
         }
     }
 
     fun signOutAndCleanup() {
-        val oldScope = session.client?.scope ?: lastScope
-        session.signOut()
+        val (ticket, detachedScope) = session.detachForAsyncSignOut(markExpired = false)
+        val oldScope = detachedScope ?: lastScope
         lastScope = null
-        clearAccountArtifacts(oldScope)
+        clearAccountArtifacts(oldScope, ticket)
     }
 
     // Never run Keystore or disk I/O on the main thread.
@@ -107,7 +120,10 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         if (!holder.claimRestore()) return@LaunchedEffect
         val ticket = session.beginRestore() ?: return@LaunchedEffect
         val restored = withContext(Dispatchers.IO) { holder.sessionStore.restore() }
-        session.completeRestore(ticket, restored)
+        val completed = session.completeRestore(ticket, restored, clearPersistedOnFailure = false)
+        if (!completed && restored is SessionRestoreResult.Restored && session.restoreFailure == SessionRestoreResult.FailureReason.EXPIRED) {
+            holder.scheduleIo { session.clearPersistedIfUnauthenticated(ticket) }
+        }
     }
 
     // Sync active session registry and clean up notifications/routes on any sign-out, 401, or expiry.
@@ -160,11 +176,13 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             }
         },
         onExpired = {
-            val expiredScope = session.client?.scope ?: lastScope
+            val previousScope = lastScope
             lastScope = null
-            clearAccountArtifacts(expiredScope)
             if (!session.expired && session.client != null) {
-                session.signOut()
+                val (ticket, detachedScope) = session.detachForAsyncSignOut(markExpired = true)
+                clearAccountArtifacts(detachedScope ?: previousScope, ticket)
+            } else {
+                clearAccountArtifacts(session.client?.scope ?: previousScope, null)
             }
         },
     ) {
@@ -182,7 +200,13 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             }
         }
         HkShell(activeClient, null, language, changeLanguage, ::signOutAndCleanup) { done ->
-            HkAuthScreen(session, language, onHelp = { help.value = true }, onSignedIn = done)
+            HkAuthScreen(
+                session = session,
+                language = language,
+                onHelp = { help.value = true },
+                onSignedIn = done,
+                onSignOut = ::signOutAndCleanup,
+            )
         }
     }
     if (help.value) SupportOverlay(language == "zh", null) { help.value = false }

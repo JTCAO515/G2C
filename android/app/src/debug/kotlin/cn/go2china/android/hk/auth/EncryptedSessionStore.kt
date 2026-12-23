@@ -8,6 +8,9 @@ import com.google.gson.JsonObject
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.ProviderException
@@ -194,9 +197,26 @@ internal class FileAtomicBlobStore(private val target: File) : AtomicBlobStore {
                 out.write(bytes)
                 out.fd.sync()
             }
-            if (!tmp.renameTo(target)) {
-                if (target.exists() && !target.delete()) throw IOException("Unable to replace session file")
-                if (!tmp.renameTo(target)) throw IOException("Unable to move session file into place")
+            try {
+                Files.move(
+                    tmp.toPath(),
+                    target.toPath(),
+                    StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING,
+                )
+            } catch (_: AtomicMoveNotSupportedException) {
+                try {
+                    Files.move(
+                        tmp.toPath(),
+                        target.toPath(),
+                        StandardCopyOption.REPLACE_EXISTING,
+                    )
+                } catch (_: IOException) {
+                    if (!tmp.renameTo(target)) {
+                        if (target.exists() && !target.delete()) throw IOException("Unable to replace session file")
+                        if (!tmp.renameTo(target)) throw IOException("Unable to move session file into place")
+                    }
+                }
             }
         } catch (error: IOException) {
             tmp.delete()
@@ -382,12 +402,20 @@ internal class EncryptedSessionStore(
 
     @Synchronized
     fun clear() {
-        blobs.clear()
+        try {
+            blobs.clear()
+        } finally {
+            try {
+                keys.deleteKey()
+            } catch (_: Exception) {
+                // Best-effort cryptographic erasure; ciphertext deletion remains authoritative.
+            }
+        }
     }
 
     private fun clearQuietly() {
         try {
-            blobs.clear()
+            clear()
         } catch (_: IOException) {
             // Best-effort fail-closed erase; never fall back to plaintext or return stale grant.
         }

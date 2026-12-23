@@ -354,6 +354,14 @@ class TripSourcesTest {
             ReminderRouteRejection.TripMismatch,
             (board.resolveDeepLink(wrongTrip, guide) as ReminderRouteResult.Rejected).reason,
         )
+        val missingTripVersion = ReminderDeepLink.create(
+            trips.scope, guide.revision.tripId, 2, record.itemId, record.dismissKey,
+            record.kind, record.day, record.expires, tripVersion = null,
+        ).encode()
+        assertEquals(
+            ReminderRouteRejection.TripMismatch,
+            (board.resolveDeepLink(missingTripVersion, guide) as ReminderRouteResult.Rejected).reason,
+        )
         val wrongStop = ReminderDeepLink.create(
             trips.scope, guide.revision.tripId, 2, "missing-stop", record.dismissKey,
             record.kind, record.day, record.expires, guide.revision.version,

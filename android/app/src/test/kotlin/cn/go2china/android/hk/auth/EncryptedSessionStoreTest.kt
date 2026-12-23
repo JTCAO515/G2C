@@ -41,7 +41,9 @@ class EncryptedSessionStoreTest {
     private class MemoryKeys(var key: SecretKey? = generateKey()) : SessionCipherKeyProvider {
         var throwOnExisting = false
         var throwOnCreate = false
+        var throwOnDelete = false
         var created = 0
+        var deleteCalls = 0
 
         override fun getOrCreateKey(): SecretKey {
             if (throwOnCreate) throw GeneralSecurityException("Keystore unavailable")
@@ -54,6 +56,8 @@ class EncryptedSessionStoreTest {
         }
 
         override fun deleteKey() {
+            deleteCalls++
+            if (throwOnDelete) throw GeneralSecurityException("Delete failed")
             key = null
         }
     }
@@ -272,6 +276,41 @@ class EncryptedSessionStoreTest {
         assertEquals(SessionRestoreResult.FailureReason.INVALID_GRANT,
             (store.restore() as SessionRestoreResult.Failed).reason)
         assertNull(blobs.bytes)
+    }
+
+    @Test fun clearPerformsCryptographicKeyErasureAndSwallowsKeyDeletionFailure() {
+        val blobs = MemoryBlobs()
+        val keys = MemoryKeys()
+        val store = EncryptedSessionStore(blobs, keys, { now })
+        val grant = makeGrant()
+        assertTrue(store.save(grant, scopeFor(grant)))
+        assertEquals(0, keys.deleteCalls)
+
+        store.clear()
+        assertNull(blobs.bytes)
+        assertEquals(1, keys.deleteCalls)
+        assertNull(keys.key)
+
+        assertTrue(store.save(grant, scopeFor(grant)))
+        keys.throwOnDelete = true
+        store.clear()
+        assertNull(blobs.bytes)
+        assertEquals(2, keys.deleteCalls)
+    }
+
+    @Test fun fileAtomicStoreOverwritesExistingBlobCleanly() {
+        val dir = Files.createTempDirectory("g2c-session-overwrite").toFile()
+        try {
+            val target = File(dir, "session/session.enc")
+            val temp = File(dir, "session/session.enc.tmp")
+            val store = FileAtomicBlobStore(target)
+            store.writeAtomically(byteArrayOf(1, 2, 3))
+            store.writeAtomically(byteArrayOf(4, 5, 6, 7))
+            assertArrayEquals(byteArrayOf(4, 5, 6, 7), store.read())
+            assertFalse(temp.exists())
+        } finally {
+            dir.deleteRecursively()
+        }
     }
 
     companion object {

@@ -56,9 +56,10 @@ internal fun HkAuthScreen(
     language: String,
     onHelp: (() -> Unit)? = null,
     onSignedIn: () -> Unit,
+    onSignOut: (() -> Unit)? = null,
 ) {
     if (session.client != null) {
-        Account(session, language)
+        Account(session, language, onSignOut)
         return
     }
     if (session.restoring) {
@@ -67,7 +68,7 @@ internal fun HkAuthScreen(
             Spacer(Modifier.height(12.dp))
             Text(language.copyFor("Checking your saved sign-in on this device…", "正在校验本机保存的登录状态…"),
                 color = mist, textAlign = TextAlign.Center)
-            TextButton(onClick = { session.signOut() }) {
+            TextButton(onClick = { onSignOut?.invoke() ?: session.signOut() }) {
                 Text(language.copyFor("Sign out", "退出登录"), color = mist)
             }
         }
@@ -366,7 +367,7 @@ private fun Rules(rules: SetupRules, language: String) {
 }
 
 @Composable
-private fun Account(session: HkSession, language: String) {
+private fun Account(session: HkSession, language: String, onSignOut: (() -> Unit)? = null) {
     val client = session.client ?: return
     val scope = rememberCoroutineScope()
     var setup by remember(client) { mutableStateOf(false) }
@@ -400,8 +401,23 @@ private fun Account(session: HkSession, language: String) {
         Button(onClick = { setup = true }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(t("Set up my profile", "完善个人资料"))
         }
-        Text(t("Your sign-in is kept encrypted on this device and cleared when you sign out. You can renew during the last 24 hours.",
-            "登录状态已在本机加密保存，退出登录时将立即清除。到期前 24 小时内可以续期。"))
+        when {
+            session.persistedOnDevice -> Text(t(
+                "Your sign-in is kept encrypted on this device and cleared when you sign out. You can renew during the last 24 hours.",
+                "登录状态已在本机加密保存，退出登录时将立即清除。到期前 24 小时内可以续期。",
+            ))
+            session.hasPersistentStore -> Text(
+                t(
+                    "Couldn’t save your sign-in in encrypted storage on this device. It stays in memory for this run only; you’ll need to sign in again after closing the app. You can renew during the last 24 hours.",
+                    "未能将登录状态加密保存到本机，当前仅在内存中有效；关闭应用后需重新登录。到期前 24 小时内可以续期。",
+                ),
+                color = MaterialTheme.colorScheme.error,
+            )
+            else -> Text(t(
+                "Your sign-in is kept in memory only and cleared when you sign out. You can renew during the last 24 hours.",
+                "登录状态仅在内存中有效，退出登录时将立即清除。到期前 24 小时内可以续期。",
+            ))
+        }
         OutlinedButton(onClick = {
             if (!busy) {
                 busy = true
@@ -436,7 +452,9 @@ private fun Account(session: HkSession, language: String) {
         text = { Text(t("You’ll need to sign in again. Your account won’t be deleted.",
             "下次使用需要重新登录，你的账号不会被删除。")) },
         confirmButton = { TextButton(onClick = {
-            if (client.isCurrent()) session.signOut()
+            if (client.isCurrent()) {
+                if (onSignOut != null) onSignOut() else session.signOut()
+            }
         }) { Text(t("Sign out", "退出登录")) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(t("Cancel", "取消")) } })
 }

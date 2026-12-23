@@ -10,7 +10,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,7 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import cn.go2china.android.shell.LocalAppNavigation
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.time.Duration
 import java.time.Instant
@@ -315,6 +322,7 @@ internal fun visibleReminders(api: Trips, rows: List<Reminder>): List<Reminder> 
     return visible
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TripReminderPanel(
     api: Trips, journey: Journey, vault: Roadbook, guide: TripGuide?, language: String, busy: Boolean,
@@ -326,11 +334,21 @@ internal fun TripReminderPanel(
 ) {
     val zh = language == "zh"
     val context = LocalContext.current
-    val isProbe = context.packageName.endsWith(".hkprobe")
+    val nav = LocalAppNavigation.current
+    val isProbe = nav.isProbe || context.packageName.endsWith(".hkprobe")
+    val uiScope = rememberCoroutineScope()
     val defaultScheduler = rememberReminderScheduler(isProbe)
     val activeScheduler = scheduler ?: defaultScheduler
+    val cardsViewport = remember { BringIntoViewRequester() }
+    val bannerViewport = remember { BringIntoViewRequester() }
     LaunchedEffect(api.scope, isProbe) {
         if (isProbe) ProbeReminderRegistry.syncAccount(api.scope)
+    }
+
+    fun onMain(update: () -> Unit) {
+        uiScope.launch {
+            withContext(Dispatchers.Main) { update() }
+        }
     }
 
     fun title(kind: Kind) = if (kind == Kind.closed_day) {
@@ -347,6 +365,17 @@ internal fun TripReminderPanel(
         mutableStateOf(activeScheduler.permissionState())
     }
 
+    LaunchedEffect(records) {
+        if (!records.isNullOrEmpty()) {
+            cardsViewport.bringIntoView()
+        }
+    }
+    LaunchedEffect(cardNotice) {
+        if (cardNotice != null) {
+            bannerViewport.bringIntoView()
+        }
+    }
+
     fun handleDeepLink(rawPayload: String, sourceReminderId: String? = null) {
         val currentGuide = guide
         if (currentGuide == null) {
@@ -357,25 +386,23 @@ internal fun TripReminderPanel(
         }
         read {
             when (val result = board.resolveDeepLink(rawPayload, currentGuide)) {
-                is ReminderRouteResult.Navigate -> {
+                is ReminderRouteResult.Navigate -> onMain {
                     notice = null
                     cardNotice = null
-                    jump(result.target)
-                    ""
+                    runCatching { jump(result.target) }
                 }
-                is ReminderRouteResult.OpenSightBooking -> {
+                is ReminderRouteResult.OpenSightBooking -> onMain {
                     val msg = ReminderRouteRejection.UnsupportedKind.let { if (zh) it.zh else it.en }
                     notice = msg
                     if (sourceReminderId != null) cardNotice = Triple(sourceReminderId, msg, true)
-                    ""
                 }
-                is ReminderRouteResult.Rejected -> {
+                is ReminderRouteResult.Rejected -> onMain {
                     val msg = if (zh) result.detailZh else result.detailEn
                     notice = msg
                     if (sourceReminderId != null) cardNotice = Triple(sourceReminderId, msg, true)
-                    ""
                 }
             }
+            ""
         }
     }
 
@@ -388,8 +415,12 @@ internal fun TripReminderPanel(
     }
 
     fun settings() = read {
-        choices = vault.alertChoices()
-        permissionState = activeScheduler.permissionState()
+        val loadedChoices = vault.alertChoices()
+        val loadedPermission = activeScheduler.permissionState()
+        onMain {
+            choices = loadedChoices
+            permissionState = loadedPermission
+        }
         ""
     }
     var attempted by remember(api) { mutableStateOf(false) }
@@ -409,9 +440,12 @@ internal fun TripReminderPanel(
         confirm(Prompt(label, body, if (mute) (if (zh) "静音" else "Mute") else if (zh) "恢复" else "Unmute",
             updateJourney = false) {
             val updated = board.setMuted(kind, mute, record)
-            choices = updated
-            records = if (mute) records?.filter { it.kind != kind } else null
-            scheduleTick++
+            onMain {
+                choices = updated
+                records = if (mute) records?.filter { it.kind != kind } else null
+                cardNotice = null
+                scheduleTick++
+            }
             if (mute) (if (zh) "已静音并取消通知 · $label" else "Muted & cancelled · $label")
             else if (zh) "已恢复 · $label" else "Unmuted · $label"
         })
@@ -458,17 +492,22 @@ internal fun TripReminderPanel(
             PlumButton(if (zh) "查看闭馆和放票提醒" else "Check closures and ticket releases", !busy) {
                 records = null
                 notice = null
+                cardNotice = null
                 read {
                     val found = board.load(guide, language)
                     api.active()
-                    records = found
-                    scheduleTick++
+                    onMain {
+                        records = found
+                        scheduleTick++
+                    }
                     ""
                 }
             }
             records?.let { batch ->
                 val rows = visibleReminders(api, batch)
                 if (rows.isEmpty()) Hint(if (zh) "暂无有效提醒" else "No active reminders")
+                Column(Modifier.fillMaxWidth().bringIntoViewRequester(cardsViewport),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 for (record in rows) {
                     val target = guide.reminderTarget(record) ?: continue
                     val day = target.day.number
@@ -484,16 +523,20 @@ internal fun TripReminderPanel(
                                 read {
                                     if (scheduled) {
                                         board.cancelNotification(record)
-                                        scheduleTick++
                                         val msg = if (zh) "已取消本机通知" else "Local notification cancelled"
-                                        notice = msg
-                                        cardNotice = Triple(record.dismissKey, msg, false)
+                                        onMain {
+                                            scheduleTick++
+                                            notice = msg
+                                            cardNotice = Triple(record.dismissKey, msg, false)
+                                        }
                                     } else {
                                         val outcome = board.scheduleNotification(record, language)
-                                        scheduleTick++
                                         val msg = outcome.messageText(zh)
-                                        notice = msg
-                                        cardNotice = Triple(record.dismissKey, msg, outcome !is ScheduleOutcome.Scheduled)
+                                        onMain {
+                                            scheduleTick++
+                                            notice = msg
+                                            cardNotice = Triple(record.dismissKey, msg, outcome !is ScheduleOutcome.Scheduled)
+                                        }
                                     }
                                     ""
                                 }
@@ -507,7 +550,8 @@ internal fun TripReminderPanel(
                             }
                             TextButton({
                                 read {
-                                    jump(board.target(record))
+                                    val resolvedTarget = board.target(record)
+                                    onMain { runCatching { jump(resolvedTarget) } }
                                     ""
                                 }
                             }, Modifier.weight(1f), enabled = !busy) {
@@ -596,7 +640,7 @@ internal fun TripReminderPanel(
                         }
                         cardNotice?.takeIf { it.first == record.dismissKey }?.let { (_, msg, isError) ->
                             Surface(
-                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).bringIntoViewRequester(bannerViewport),
                                 shape = RoundedCornerShape(10.dp),
                                 color = if (isError) MaterialTheme.colorScheme.errorContainer
                                 else MaterialTheme.colorScheme.secondaryContainer,
@@ -621,9 +665,13 @@ internal fun TripReminderPanel(
                             }
                             if (record.canDismiss) TextButton({
                                 read {
-                                    choices = board.dismiss(record)
-                                    records = batch - record
-                                    scheduleTick++
+                                    val updated = board.dismiss(record)
+                                    onMain {
+                                        choices = updated
+                                        records = batch - record
+                                        cardNotice = null
+                                        scheduleTick++
+                                    }
                                     if (zh) "已收起这条提醒并取消通知" else "Reminder dismissed & alert cancelled"
                                 }
                             }, Modifier.weight(1f), enabled = !busy) {
@@ -635,6 +683,7 @@ internal fun TripReminderPanel(
                             }
                         }
                     }
+                }
                 }
             }
         } else Hint(if (zh) "已静音所有类别" else "All categories muted")

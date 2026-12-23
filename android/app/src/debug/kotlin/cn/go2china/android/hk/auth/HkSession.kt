@@ -46,6 +46,10 @@ internal class HkSession(
     private var login: Login? = null
     private val renewing = AtomicBoolean()
     private val generation = AtomicLong(0L)
+    private val storageGeneration = AtomicLong(0L)
+    private val storeLock = Any()
+    @Volatile var ioExecutor: ((() -> Unit) -> Unit)? = null
+    val hasPersistentStore: Boolean get() = sessionStore != null
     var client: HkClient? by mutableStateOf(null)
         private set
     var expires: Instant? by mutableStateOf(null)
@@ -55,6 +59,8 @@ internal class HkSession(
     var restoring by mutableStateOf(false)
         private set
     var restoreFailure by mutableStateOf<SessionRestoreResult.FailureReason?>(null)
+        private set
+    var persistedOnDevice by mutableStateOf(false)
         private set
 
     internal fun readinessConfig(): ProviderReadinessConfig = ProviderReadinessConfig(
@@ -73,30 +79,74 @@ internal class HkSession(
         expires = null
         client = null
         restoring = false
+        persistedOnDevice = false
     }
 
-    /** Full sign-out / invalidation: atomically erases stored credentials and voids active wake state. */
-    @Synchronized fun signOut() {
+    /** Detaches in-memory state immediately and returns a ticket for serialized off-main-thread erasure. */
+    @Synchronized fun detachForAsyncSignOut(markExpired: Boolean = false): Pair<Long, String?> {
         val previousScope = current?.scope
-        expired = false
+        expired = markExpired
         restoreFailure = null
         releaseMemory()
-        sessionStore?.clear()
-        if (eraseWakeOnSignOut && previousScope != null) {
-            wakeReceiptStore?.erase(WakeScope(wakeEnvironment, previousScope))
+        val ticket = storageGeneration.incrementAndGet()
+        return ticket to previousScope
+    }
+
+    /** Erases persisted credentials and wake receipt only if no newer save superseded [ticket]. */
+    fun clearPersistedForTicket(ticket: Long, previousScope: String?) {
+        synchronized(storeLock) {
+            if (storageGeneration.get() == ticket) {
+                sessionStore?.clear()
+            }
+            if (eraseWakeOnSignOut && previousScope != null) {
+                val activeScope = synchronized(this) { current?.scope }
+                if (activeScope != previousScope) {
+                    wakeReceiptStore?.erase(WakeScope(wakeEnvironment, previousScope))
+                }
+            }
+        }
+    }
+
+    private fun persistIfCurrent(ticket: Long, grant: Grant, scope: String): Boolean =
+        synchronized(storeLock) {
+            if (storageGeneration.get() != ticket) return@synchronized false
+            sessionStore?.save(grant, scope) ?: false
+        }
+
+    /** Full sign-out / invalidation: atomically erases stored credentials and voids active wake state. */
+    fun signOut() {
+        val (ticket, previousScope) = detachForAsyncSignOut(markExpired = false)
+        val runner = ioExecutor
+        if (runner != null) {
+            runner { clearPersistedForTicket(ticket, previousScope) }
+        } else {
+            clearPersistedForTicket(ticket, previousScope)
         }
     }
 
     /** Explicit cleanup helper for account deletion verification. */
     fun eraseWakeReceipt(scope: String) {
-        wakeReceiptStore?.erase(WakeScope(wakeEnvironment, scope))
+        val runner = ioExecutor
+        if (runner != null) {
+            runner { synchronized(storeLock) { wakeReceiptStore?.erase(WakeScope(wakeEnvironment, scope)) } }
+        } else {
+            synchronized(storeLock) { wakeReceiptStore?.erase(WakeScope(wakeEnvironment, scope)) }
+        }
     }
 
-    @Synchronized private fun valid(owner: Bound): Boolean {
-        if (current !== owner) return false
-        if (now() < checkNotNull(material).expires) return true
-        signOut()
-        expired = true
+    private fun valid(owner: Bound): Boolean {
+        val expiredCleanup = synchronized(this) {
+            if (current !== owner) return false
+            if (now() < checkNotNull(material).expires) return true
+            detachForAsyncSignOut(markExpired = true)
+        }
+        val (ticket, previousScope) = expiredCleanup
+        val runner = ioExecutor
+        if (runner != null) {
+            runner { clearPersistedForTicket(ticket, previousScope) }
+        } else {
+            clearPersistedForTicket(ticket, previousScope)
+        }
         return false
     }
 
@@ -112,39 +162,69 @@ internal class HkSession(
      * Completes an earlier restore attempt only if no sign-in, sign-out or newer restore superseded it.
      * Late results from an older generation are discarded fail-closed.
      */
-    @Synchronized fun completeRestore(ticket: Long, result: SessionRestoreResult): Boolean {
-        if (generation.get() != ticket || current != null || login != null) {
-            return false
-        }
-        restoring = false
-        return when (result) {
-            SessionRestoreResult.Empty -> {
-                restoreFailure = null
-                false
+    fun completeRestore(
+        ticket: Long,
+        result: SessionRestoreResult,
+        clearPersistedOnFailure: Boolean = true,
+    ): Boolean {
+        var clearTicket: Long? = null
+        val restoredOk = synchronized(this) {
+            if (generation.get() != ticket || current != null || login != null) {
+                return false
             }
-            is SessionRestoreResult.Failed -> {
-                sessionStore?.clear()
-                restoreFailure = result.reason
-                expired = result.reason == SessionRestoreResult.FailureReason.EXPIRED
-                false
-            }
-            is SessionRestoreResult.Restored -> {
-                if (now() >= result.grant.expires) {
-                    sessionStore?.clear()
-                    restoreFailure = SessionRestoreResult.FailureReason.EXPIRED
-                    expired = true
-                    false
-                } else {
-                    expired = false
+            restoring = false
+            when (result) {
+                SessionRestoreResult.Empty -> {
                     restoreFailure = null
-                    material = result.grant
-                    expires = result.grant.expires
-                    current = Bound(result.scope)
-                    client = current
-                    true
+                    persistedOnDevice = false
+                    false
+                }
+                is SessionRestoreResult.Failed -> {
+                    if (clearPersistedOnFailure) {
+                        clearTicket = storageGeneration.incrementAndGet()
+                    }
+                    restoreFailure = result.reason
+                    expired = result.reason == SessionRestoreResult.FailureReason.EXPIRED
+                    persistedOnDevice = false
+                    false
+                }
+                is SessionRestoreResult.Restored -> {
+                    if (now() >= result.grant.expires) {
+                        if (clearPersistedOnFailure) {
+                            clearTicket = storageGeneration.incrementAndGet()
+                        }
+                        restoreFailure = SessionRestoreResult.FailureReason.EXPIRED
+                        expired = true
+                        persistedOnDevice = false
+                        false
+                    } else {
+                        expired = false
+                        restoreFailure = null
+                        material = result.grant
+                        expires = result.grant.expires
+                        current = Bound(result.scope)
+                        client = current
+                        persistedOnDevice = sessionStore != null
+                        true
+                    }
                 }
             }
         }
+        clearTicket?.let { pendingTicket ->
+            val runner = ioExecutor
+            if (runner != null) runner { clearPersistedForTicket(pendingTicket, null) }
+            else clearPersistedForTicket(pendingTicket, null)
+        }
+        return restoredOk
+    }
+
+    /** Clears persisted credentials only when the session is still unauthenticated at [expectedGeneration]. */
+    fun clearPersistedIfUnauthenticated(expectedGeneration: Long) {
+        val clearTicket = synchronized(this) {
+            if (generation.get() != expectedGeneration || current != null || login != null) return
+            storageGeneration.incrementAndGet()
+        }
+        clearPersistedForTicket(clearTicket, null)
     }
 
     /** Synchronous fail-closed restore from the encrypted credential store. */
@@ -161,10 +241,25 @@ internal class HkSession(
         return wakeReceiptStore?.isCompleted(WakeScope(wakeEnvironment, bound.scope)) == true
     }
 
-    @Synchronized fun completeWake(owner: HkClient): Boolean {
-        val bound = current?.takeIf { it === owner && it.isCurrent() } ?: return false
+    fun completeWake(owner: HkClient): Boolean {
+        val bound = synchronized(this) {
+            current?.takeIf { it === owner && it.isCurrent() }
+        } ?: return false
         val store = wakeReceiptStore ?: return true
-        return store.complete(WakeScope(wakeEnvironment, bound.scope)) { valid(bound) }
+        val scope = WakeScope(wakeEnvironment, bound.scope)
+        val runner = ioExecutor
+        return if (runner != null) {
+            runner {
+                synchronized(storeLock) {
+                    store.complete(scope) { valid(bound) }
+                }
+            }
+            true
+        } else {
+            synchronized(storeLock) {
+                store.complete(scope) { valid(bound) }
+            }
+        }
     }
 
     // A wake sequence belongs to exactly one verified login and survives Activity recreation
@@ -202,12 +297,17 @@ internal class HkSession(
                 } else null
             }
         }
-        synchronized(this) {
+        val expiredCleanup = synchronized(this) {
             if (!valid(owner)) throw HkSessionLost()
             if (reply.status == 401 && sent === material) {
-                signOut()
-                expired = true
-            }
+                detachForAsyncSignOut(markExpired = true)
+            } else null
+        }
+        if (expiredCleanup != null) {
+            val (ticket, previousScope) = expiredCleanup
+            val runner = ioExecutor
+            if (runner != null) runner { clearPersistedForTicket(ticket, previousScope) }
+            else clearPersistedForTicket(ticket, previousScope)
         }
         return reply
     }
@@ -222,11 +322,17 @@ internal class HkSession(
         if (reply.status == 401) return@attempt AuthResult.EXPIRED
         val renewed = reply.answer(RENEW).grant(now(), original.version)
         require(renewed.subject == original.subject && renewed.issued >= original.issued)
-        synchronized(this) {
+        val saveTicket = synchronized(this) {
             if (material !== original || !owner.isCurrent()) throw HkSessionLost()
             material = renewed
             expires = renewed.expires
-            sessionStore?.save(renewed, owner.scope)
+            storageGeneration.incrementAndGet()
+        }
+        val saved = persistIfCurrent(saveTicket, renewed, owner.scope)
+        synchronized(this) {
+            if (current === owner && storageGeneration.get() == saveTicket) {
+                persistedOnDevice = saved
+            }
         }
         if (renewed.expires > original.expires) AuthResult.RENEWED else AuthResult.UNCHANGED
     }
@@ -390,18 +496,27 @@ internal class HkSession(
 
         private fun install(grant: Grant): AuthResult {
             val scope = authSha256("hk/${grant.version}/${grant.subject}")
-            synchronized(this@HkSession) {
+            val (bound, saveTicket) = synchronized(this@HkSession) {
                 active()
                 generation.incrementAndGet()
+                val ticket = storageGeneration.incrementAndGet()
                 login = null
                 expired = false
                 restoring = false
                 restoreFailure = null
                 material = grant
                 expires = grant.expires
-                current = Bound(scope)
-                client = current
-                sessionStore?.save(grant, scope)
+                persistedOnDevice = false
+                val next = Bound(scope)
+                current = next
+                client = next
+                next to ticket
+            }
+            val saved = persistIfCurrent(saveTicket, grant, scope)
+            synchronized(this@HkSession) {
+                if (current === bound && storageGeneration.get() == saveTicket) {
+                    persistedOnDevice = saved
+                }
             }
             return AuthResult.SIGNED_IN
         }

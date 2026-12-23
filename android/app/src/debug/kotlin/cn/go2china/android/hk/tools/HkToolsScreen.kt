@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -22,11 +23,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.tools.picks.LioPicksSection
-import cn.go2china.android.hk.trips.ReminderDeepLink
 import cn.go2china.android.hk.trips.ReminderRouteRejection
-import cn.go2china.android.hk.trips.ReminderTargetType
+import cn.go2china.android.hk.trips.ReminderRouteResult
+import cn.go2china.android.hk.trips.resolveSightBookingDeepLink
 import cn.go2china.android.shell.*
 import java.time.Instant
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 internal enum class Page(val zh: String, val en: String, val hint: String = "", val detail: String = "") {
     Arrival("落地当天要办的事", "Arrival day"),
@@ -128,6 +131,7 @@ internal fun HkToolsScreen(
     onConsumeReminderDeepLink: () -> Unit = {},
 ) {
     val nav = LocalAppNavigation.current
+    val appContext = LocalContext.current.applicationContext
     val kit = remember(client, language, nav) { Toolkit(client, language, nav) }
     var deepLinkError by remember(client) { mutableStateOf<String?>(null) }
     LaunchedEffect(kit, nav.tool) {
@@ -141,22 +145,42 @@ internal fun HkToolsScreen(
     }
     LaunchedEffect(kit, pendingReminderDeepLink) {
         val raw = pendingReminderDeepLink ?: return@LaunchedEffect
-        val link = ReminderDeepLink.decode(raw)
-        val rejection = when {
-            !client.isCurrent() || client.scope.isBlank() -> ReminderRouteRejection.SessionInactive
-            link == null -> ReminderRouteRejection.MalformedPayload
-            !link.matchesAccount(client.scope) -> ReminderRouteRejection.AccountMismatch
-            link.targetType != ReminderTargetType.SightBooking -> ReminderRouteRejection.UnsupportedKind
-            link.isExpired(Instant.now()) -> ReminderRouteRejection.Expired
-            link.isStaleDay(Instant.now()) -> ReminderRouteRejection.StaleDay
-            else -> null
+        if (!client.isCurrent() || client.scope.isBlank()) {
+            deepLinkError = kit.t(ReminderRouteRejection.SessionInactive.zh, ReminderRouteRejection.SessionInactive.en)
+            onConsumeReminderDeepLink()
+            return@LaunchedEffect
         }
-        if (rejection != null) {
-            deepLinkError = kit.t(rejection.zh, rejection.en)
-        } else if (link != null) {
-            deepLinkError = null
-            kit.path.clear()
-            kit.path.add(Route(Page.Sights, sightId = link.stopId, visitDay = link.scheduledDay.toString()))
+        val (choices, validSightIds) = withContext(Dispatchers.IO) {
+            readAlertChoicesFailClosed(client, appContext.noBackupFilesDir) to loadValidSightIds(appContext.assets)
+        }
+        if (choices == null) {
+            deepLinkError = kit.t(
+                "无法核对本机提醒静音设置，未跳转。",
+                "Could not verify local alert settings. Navigation refused.",
+            )
+            onConsumeReminderDeepLink()
+            return@LaunchedEffect
+        }
+        when (val resolved = resolveSightBookingDeepLink(
+            rawPayload = raw,
+            currentScope = client.scope,
+            isCurrent = client::isCurrent,
+            mutedKinds = choices.muted,
+            dismissedIds = choices.dismissed,
+            validSightIds = validSightIds,
+            now = Instant.now(),
+        )) {
+            is ReminderRouteResult.OpenSightBooking -> {
+                deepLinkError = null
+                kit.path.clear()
+                kit.path.add(Route(Page.Sights, sightId = resolved.sightId, visitDay = resolved.visitDay.toString()))
+            }
+            is ReminderRouteResult.Rejected -> {
+                deepLinkError = kit.t(resolved.detailZh, resolved.detailEn)
+            }
+            is ReminderRouteResult.Navigate -> {
+                deepLinkError = kit.t(ReminderRouteRejection.UnsupportedKind.zh, ReminderRouteRejection.UnsupportedKind.en)
+            }
         }
         onConsumeReminderDeepLink()
     }

@@ -5,6 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Only the existing authenticated root may hand a verified owner to this gate. */
 @Composable
@@ -33,7 +35,11 @@ internal fun HkWakeGate(
     }
     if (sequence.turn.step == WakeStep.DONE) {
         LaunchedEffect(client, sequence) {
-            if (client.isCurrent()) session.completeWake(client) else onExpired?.invoke()
+            if (client.isCurrent()) {
+                withContext(Dispatchers.IO) { session.completeWake(client) }
+            } else {
+                onExpired?.invoke()
+            }
         }
         content()
     } else key(client) {

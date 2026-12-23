@@ -150,4 +150,35 @@ class ReplyPresentationTest {
         assertEquals("坏", unclosedOuter.text)
         assertFalse(unclosedOuter.text.contains("javascript"))
     }
+
+    @Test fun inlineMarkdownBoundsNestingDepthAndHandlesLargeMalformedInputsLinearly() {
+        val deepNested = "**".repeat(50) + "核心" + "**".repeat(50)
+        val deepOut = parseInlineMarkdown(deepNested)
+        assertTrue(deepOut.text.contains("核心"))
+        assertTrue(deepOut.getLinkAnnotations(0, deepOut.length).isEmpty())
+
+        val deepUnsafeLink = "**".repeat(20) + "[坏](javascript:alert(1))" + "**".repeat(20)
+        val deepUnsafeOut = parseInlineMarkdown(deepUnsafeLink)
+        assertFalse(deepUnsafeOut.text.contains("javascript"))
+        assertFalse(deepUnsafeOut.text.contains("alert"))
+        assertTrue(deepUnsafeOut.getLinkAnnotations(0, deepUnsafeOut.length).isEmpty())
+
+        val payloads = listOf(
+            "**a ".repeat(4000),
+            "[".repeat(4000) + "]",
+            "*x ".repeat(4000),
+            "`x ".repeat(4000),
+            "[a](https://example.org/".repeat(200),
+            "**a ".repeat(3000) + "z**",
+            "[".repeat(3000) + "a](javascript:alert(1)",
+        )
+        val startNanos = System.nanoTime()
+        for (payload in payloads) {
+            val parsed = parseInlineMarkdown(payload)
+            assertTrue(parsed.getLinkAnnotations(0, parsed.length).isEmpty())
+            assertFalse(parsed.text.contains("javascript:"))
+        }
+        val elapsedMs = (System.nanoTime() - startNanos) / 1_000_000L
+        assertTrue("Expected linear inline markdown scan (<500ms), took ${elapsedMs}ms", elapsedMs < 500L)
+    }
 }
