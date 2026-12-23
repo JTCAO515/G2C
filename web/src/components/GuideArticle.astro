@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import AllergyCardWidget from './AllergyCardWidget.astro';
+import { COPY } from '../data/locales';
+import { GUIDE_UI } from '../data/guides-ui';
+import { getGuides, getGuideVerifiedDate } from '../data/guides';
+import {
+  alternateLinksForSubpath,
+  buildGuideJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { GuideEntry, GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+  guide: GuideEntry;
+}
+
+const { locale, guide } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = GUIDE_UI[locale];
+const lastVerified = getGuideVerifiedDate(guide.slug);
+const subpath = `/guides/${guide.slug}`;
+const pagePath = localizedSubpath(locale, subpath);
+const canonical = canonicalUrl(pagePath);
+const alternates = alternateLinksForSubpath(subpath);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const guidesIndexHref = localizedSubpath(locale, '/guides');
+const mdHref = `${pagePath}.md`;
+const langRoutes = {
+  en: localizedSubpath('en', subpath),
+  ja: localizedSubpath('ja', subpath),
+  ko: localizedSubpath('ko', subpath),
+};
+const otherGuides = getGuides(locale).filter((g) => g.slug !== guide.slug);
+
+const jsonLd = buildGuideJsonLd({
+  locale,
+  slug: guide.slug,
+  title: guide.title,
+  description: guide.seoDescription,
+  dateModified: lastVerified,
+  guidesLabel: ui.guidesLabel,
+  faqs: guide.faqs,
+  sources: guide.sources,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={guide.seoTitle}
+  description={guide.seoDescription}
+  canonical={canonical}
+  ogTitle={guide.title}
+  ogDescription={guide.seoDescription}
+  ogType="article"
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={guidesIndexHref}>{ui.guidesLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{guide.categoryLabel}</span>
+    </nav>
+
+    <article class="doc-card">
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{guide.categoryLabel}</span>
+        <span class="verified-chip">{ui.lastVerifiedLabel}: <time datetime={lastVerified}>{lastVerified}</time></span>
+        <a class="md-chip" href={mdHref}>{ui.mdMirrorLabel}</a>
+      </div>
+
+      <h1>{guide.title}</h1>
+      <p class="doc-lede">{guide.summary}</p>
+
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={localizedSubpath('en', subpath)}>English verified version</a>.
+        </p>
+      )}
+
+      <aside class="verified-summary" aria-labelledby="verified-summary-title">
+        <h2 id="verified-summary-title">{ui.verifiedSummaryHeading}</h2>
+        <p>{guide.verifiedAnswer}</p>
+        <p class="vs-meta"><strong>{ui.appliesToLabel}:</strong> {guide.appliesTo}</p>
+        <div class="vs-sources">
+          <strong>{ui.officialSourcesLabel}:</strong>
+          <ul>
+            {guide.sources.map((src) => (
+              <li>
+                <a href={src.url} rel="noopener noreferrer" target="_blank">{src.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      {guide.embedAllergyWidget && <AllergyCardWidget locale={locale} />}
+
+      {guide.sections.map((section) => (
+        <section class="doc-section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((p) => <p>{p}</p>)}
+          {section.bullets && (
+            <ul class="doc-list">
+              {section.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+          {section.table && (
+            <div class="method-table-wrap">
+              <table class="method-table">
+                {section.table.caption && <caption>{section.table.caption}</caption>}
+                <thead>
+                  <tr>
+                    {section.table.headers.map((h) => <th>{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => <td>{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.subsections && section.subsections.map((sub) => (
+            <div class="doc-subsection">
+              <h3>{sub.heading}</h3>
+              {sub.paragraphs.map((p) => <p>{p}</p>)}
+              {sub.bullets && (
+                <ul class="doc-list">
+                  {sub.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+
+      {guide.relatedTool && (
+        <aside class="tool-callout">
+          <span class="card-kicker verified">{ui.relatedToolLabel}</span>
+          <h2>{guide.relatedTool.label}</h2>
+          <p>{guide.relatedTool.desc}</p>
+          <a class="btn btn-primary btn-sm" href={guide.relatedTool.href}>{guide.relatedTool.label} →</a>
+        </aside>
+      )}
+
+      <section class="doc-section">
+        <h2>{ui.faqHeading}</h2>
+        <div class="faq-list">
+          {guide.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="guide-cta">
+        <div>
+          <h2>{ui.earlyAccessHeading}</h2>
+          <p>{ui.earlyAccessBody}</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary" href={`${homeHref}#early-access`}>{ui.earlyAccessCta}</a>
+          <a class="btn btn-glass btn-sm" href="/methodology">{ui.methodologyLinkLabel}</a>
+        </div>
+      </aside>
+    </article>
+
+    <section class="other-guides" aria-labelledby="other-guides-title">
+      <h2 id="other-guides-title">{ui.otherGuidesHeading}</h2>
+      <div class="guide-grid compact">
+        {otherGuides.map((other) => (
+          <a class="guide-card" href={localizedSubpath(locale, `/guides/${other.slug}`)}>
+            <span class="guide-cat">{other.categoryLabel}</span>
+            <h3>{other.title}</h3>
+            <span class="guide-card-meta">{ui.lastVerifiedLabel}: {getGuideVerifiedDate(other.slug)}</span>
+          </a>
+        ))}
+      </div>
+      <p class="back-link"><a href={guidesIndexHref}>← {ui.backToGuides}</a></p>
+    </section>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import { ALLERGY_OPTIONS, ALLERGY_WIDGET_COPY } from '../data/guides-ui';
+import type { GuideLocale } from '../data/guides-types';
+
+interface Props {
+  locale: GuideLocale;
+}
+
+const { locale } = Astro.props;
+const copy = ALLERGY_WIDGET_COPY[locale];
+---
+<section
+  class="allergy-widget"
+  data-allergy-widget
+  data-header-zh={copy.headerZh}
+  data-prefix-zh={copy.prefixZh}
+  data-warning-zh={copy.warningZh}
+  data-severe-zh={copy.severeZh}
+  data-empty-text={copy.emptyState}
+  aria-labelledby="allergy-widget-heading"
+>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{copy.eyebrow}</span>
+  <h2 id="allergy-widget-heading">{copy.heading}</h2>
+  <p class="allergy-desc">{copy.desc}</p>
+
+  <div class="allergy-chips" role="group" aria-label={copy.heading}>
+    {ALLERGY_OPTIONS.map((opt) => (
+      <button
+        type="button"
+        class="allergy-chip"
+        aria-pressed="false"
+        data-allergen-zh={`${opt.zh}`}
+      >
+        <span>{opt.labels[locale]}</span>
+        <span class="allergy-chip-zh" lang="zh-CN">{opt.zh}</span>
+      </button>
+    ))}
+  </div>
+
+  <label class="allergy-severe-row">
+    <input type="checkbox" data-allergy-severe />
+    <span>{copy.severeToggle}</span>
+  </label>
+
+  <div class="allergy-preview" data-allergy-preview aria-live="polite">
+    <p class="allergy-empty">{copy.emptyState}</p>
+  </div>
+
+  <div class="allergy-actions">
+    <button type="button" class="btn btn-primary" data-allergy-open disabled>
+      {copy.showFullBtn}
+    </button>
+    <button type="button" class="btn btn-glass btn-sm" data-allergy-clear>
+      {copy.clearBtn}
+    </button>
+  </div>
+
+  <p class="allergy-disclaimer">{copy.safetyDisclaimer}</p>
+</section>
+
+<dialog id="allergy-modal" class="driver-modal allergy-modal" aria-label={copy.showFullBtn}>
+  <div class="driver-modal-card allergy-modal-card">
+    <p class="allergy-modal-zh" id="allergy-modal-text" lang="zh-CN"></p>
+    <p class="allergy-modal-sub" id="allergy-modal-sub" lang="zh-CN"></p>
+    <button type="button" class="btn btn-primary" id="allergy-modal-close">{copy.closeBtn}</button>
+  </div>
+</dialog>
+
+<script src="../scripts/tools-and-cards.ts"></script>

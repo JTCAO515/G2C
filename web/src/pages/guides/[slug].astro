@@ -1,0 +1,14 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+import { getGuides } from '../../data/guides';
+
+export function getStaticPaths() {
+  return getGuides('en').map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+<GuideArticle locale="en" guide={guide} />

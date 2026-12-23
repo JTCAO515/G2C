@@ -1,0 +1,93 @@
+{
+  "version": "g2c-travel-knowledge.1",
+  "entries": [
+    {
+      "id": "travel.xwk-co-location",
+      "topic": "cross_border_rail_immigration",
+      "title": {
+        "zh": "乘高铁往返香港：出入境手续在西九龙站办",
+        "en": "High-speed train to and from Hong Kong: immigration is handled at West Kowloon"
+      },
+      "text_zh": "乘广深港高铁往返香港，出入境手续都在香港西九龙站办，不在内地出发站办：站内分内地口岸区和香港口岸区，内地的出境或入境检查在内地口岸区进行，香港的检查在香港口岸区进行。去香港时，到站后先在内地口岸区办完内地出境检查；去内地时，进入内地口岸区后办内地入境检查。香港境内行驶或停靠中的列车车厢也算内地口岸区。无法完成内地出境或香港入境手续时，车站工作人员协助旅客乘就近列车返回内地车站。外国人是否需要签证，以官方渠道为准。",
+      "text_en": "On the Guangzhou–Shenzhen–Hong Kong high-speed train, immigration for both sides is handled at Hong Kong West Kowloon Station, not at the mainland departure station. The station has a Mainland Port Area and a Hong Kong Port Area: mainland exit and entry checks take place in the Mainland Port Area and Hong Kong checks in the Hong Kong Port Area. Going to Hong Kong, you complete mainland exit control in the Mainland Port Area after arriving at West Kowloon; going to the mainland, mainland entry control starts once you enter the Mainland Port Area. Train carriages running or stopped inside Hong Kong also count as part of the Mainland Port Area. If you cannot complete mainland exit or Hong Kong entry, station staff help you take the nearest train back to a mainland station. Whether a foreign visitor needs a visa is a matter for the official channels.",
+      "source_urls": [
+        "https://www.gov.cn/xinwen/2017-12/28/content_5251070.htm",
+        "https://kyfw.12306.cn/otn/gonggao/gsgcc.html"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2027-01-06"
+    },
+    {
+      "id": "travel.departure-tax-refund",
+      "topic": "departure_tax_refund",
+      "title": {
+        "zh": "离境退税：起退金额、时限和办理地点",
+        "en": "Departure tax refund: threshold, time limit and where to claim"
+      },
+      "text_zh": "境外旅客（在中国境内连续居住不超过183天的外国人和港澳台同胞）在备案的退税商店购物，同一天在同一家退税商店购买的退税物品合计达到200元人民币才能申请离境退税（2025年4月26日起；此前是500元）。物品要未启用、未消费，购买日到离境日不超过90天（办“即买即退”的期限更短，见下文），并由本人随身携带或随行托运出境。办理方式：购物时向商店索取退税申请单和发票（2026年7月1日起可无纸化办理）；无论在哪个城市购买，都在实际离境、设有退税代理机构的离境口岸办理。海关验核看实物：2026年7月1日起，退税销售额1万元以下的申请单按一定比例随机抽取验核，1万元及以上的逐单验核；离境时仍要主动到口岸海关的退税验核点申报，是否抽中实物验核由海关确定；向海关出示物品、申请单、发票和本人有效证件，要托运的物品在海关验核完成或确认无需验核之前不要交运。随后到口岸隔离区内的退税代理机构凭护照等本人有效证件、申请单和发票领取退税，代理机构可扣除必要的手续费。退税用人民币：退税额不超过2万元的，可以选现金或银行转账；超过2万元的，整笔用银行转账。部分商店提供“即买即退”（购物现场先领退税款，须办信用卡预授权），要在28天内按协议约定离境（以协议书约定的日期和口岸为准），离境时仍按上述规则验核；超过约定期限或未从约定口岸离境的，退税代理机构会通过信用卡预授权追回已领的款项，等你实际离境时再按普通离境退税规定审核办理；按期离境但不符合退税规定的（例如海关验核不通过），已领款项同样会被追回，这笔不再退税；能否从其他城市的口岸离境，以签的协议和当地公告为准；退税商店和口岸名单以当地税务部门公告为准。",
+      "text_en": "Overseas visitors (foreigners and Hong Kong, Macao and Taiwan compatriots who have lived in mainland China for no more than 183 consecutive days) can claim a departure tax refund on goods bought at a registered tax-refund shop when they spend RMB 200 or more in a single day at the same shop (since 26 April 2025; it was RMB 500 before). Goods must be unused, you must leave within 90 days of purchase (a shorter deadline applies to refund on the spot, see below), and you must carry the goods out yourself or as accompanied baggage. How: ask the shop for a tax-refund application form and an invoice (paperless processing is allowed since 1 July 2026). Wherever you bought, you claim at the port where you actually leave China, provided it has a refund agency. Customs checks the actual goods: since 1 July 2026, applications below RMB 10,000 of refund-eligible sales are sampled at random, and those of RMB 10,000 or more are all checked. At departure you must still go to the Customs tax-refund desk and declare; Customs decides whether your form is picked for a physical check. Show the goods, the form, the invoice and your ID, and do not check in goods until Customs has checked them or confirmed that no check is needed. Then claim the refund from the refund agency inside the port restricted area with your passport or other personal ID, the form and the invoice; the agency may deduct a necessary handling fee. Refunds are paid in RMB: if the refund is RMB 20,000 or less you can choose cash or bank transfer; if it is more than RMB 20,000, the whole amount is paid by bank transfer. Some shops offer refund on the spot at purchase (you need a credit-card pre-authorisation): you must then leave within 28 days, by the date and port agreed, and the same checks apply at departure; if you leave after the agreed deadline or not from the agreed port, the refund agency takes the money back through the card pre-authorisation, and the refund is reviewed under the ordinary rules when you actually leave; if you leave on time but do not meet the refund rules (for example you fail the Customs check), the money is also taken back and no refund is paid for that purchase; whether you may leave from a port in another city depends on your agreement and local notices; the lists of shops and ports are published by local tax authorities.",
+      "source_urls": [
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+        "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+        "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html"
+      ],
+      "checked_on": "2026-12-08",
+      "expires_on": "2027-01-07"
+    },
+    {
+      "id": "travel.rail-luggage",
+      "topic": "rail_luggage",
+      "title": {
+        "zh": "高铁行李：免费重量、尺寸和托运",
+        "en": "High-speed rail luggage: free allowance, size and checked baggage"
+      },
+      "text_zh": "内地动车组：每人免费携带物品重量成人20千克、儿童10千克、外交人员35千克；每件物品长、宽、高之和不超过130厘米，每件重量不超过20千克（普通旅客列车每件不超过160厘米，杆状物品不超过200厘米）。折叠式轮椅和婴儿折叠推车可免费携带，不计入限额。广深港跨境高铁往返香港：同样成人20千克、儿童10千克、外交人员35千克，每件长、宽、高之和不超过130厘米，并且不办理行李托运；超出免费重量的部分按每千克20元收运费。违反规定的物品可能被拒绝进站上车，禁止和限制携带的物品以国家铁路局、公安部公布的目录为准。",
+      "text_en": "Mainland high-speed (EMU) trains: the free carry-on allowance per person is 20 kg for adults, 10 kg for children and 35 kg for diplomats; each item must not exceed 130 cm in length plus width plus height, and 20 kg in weight (on conventional trains each item may be up to 160 cm, rod-shaped items up to 200 cm). Folding wheelchairs and folding baby strollers are carried free and do not count against the allowance. Cross-border high-speed trains to and from Hong Kong: the same 20 kg adult, 10 kg child and 35 kg diplomat allowance and 130 cm per item, with no checked baggage service; weight above the free allowance is charged RMB 20 per kg. Items that break the rules can be refused at the station, and prohibited or restricted items are listed in the notice published by the National Railway Administration and the Ministry of Public Security.",
+      "source_urls": [
+        "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+        "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+        "https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2027-01-06"
+    },
+    {
+      "id": "travel.visa-free-stay-periods",
+      "topic": "visa_free_stay_period",
+      "title": {
+        "zh": "免签停留期怎么算",
+        "en": "How visa-free stay periods are counted"
+      },
+      "text_zh": "本卡只讲两项常用的免签政策，停留期各自计算：单方面免签每次最长30天，自入境次日起算；240小时过境免签最长240小时，自入境次日零时起算，并且只能在规定区域内停留。停留区域限制写在过境免签里，单方面免签的官方通知和常见问题没有写区域限制。240小时过境免签是过境政策：要从中国过境前往第三国或地区，并持240小时内已确定日期及行程的前往第三国或地区的联程客票。离境后再次来华，每次入境都要经出入境边防检查机关依法查验准许（240小时过境免签每次入境都要重新符合过境条件），停留期从该次入境次日起算；单方面免签可多次适用，目前对次数和累计停留天数暂无限制，但不得从事与入境事由不符的活动；不符合条件或有法定不准入境情形的，边检会不准入境。官方文件没有写这两项的天数可以相加，也没有写明禁止，不要自己叠加；官方对同时符合其他免签政策的人只说“可从其规定”。确需超期停留，要事先办理相应签证，或向公安机关出入境管理机构申请停留证件。谁适用、哪些口岸和最新名单，以国家移民管理局公告为准，出发前也可拨打12367咨询。",
+      "text_en": "This card covers two commonly used visa-free policies, and each counts its own stay period: the unilateral visa-free policy allows up to 30 days per entry, counted from the day after entry; the 240-hour visa-free transit policy allows up to 240 hours, counted from 00:00 the day after entry, and only within the designated regions. The designated-region limit belongs to the transit policy; the official notice and FAQ for the unilateral policy state no region limit. The 240-hour policy is a transit policy: you must be transiting China to a third country or region, with a confirmed onward ticket to that third country or region departing within 240 hours. When you come back after leaving, every entry is examined by border inspection under the law (for the 240-hour policy you must meet the transit conditions again each time) and your stay is counted from the day after that entry; the unilateral policy can be used repeatedly with no current limit on the number of entries or total days, but you must not do anything inconsistent with your purpose of entry, and border officers will refuse entry if you do not meet the conditions or fall under a legal bar. Official documents do not say the two periods can be added together, nor do they expressly forbid it, so do not combine them yourself; for people who also qualify for another visa-free policy the official wording is only that they may follow that policy’s rules. If you need to stay longer, get the appropriate visa in advance or apply to the public security exit-entry administration for a stay permit. Who is eligible, the ports and the current list of countries are set out in National Immigration Administration notices, and you can call 12367 before you travel.",
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+        "https://www.gov.cn/zhengce/zhengceku/202511/content_7046910.htm"
+      ],
+      "checked_on": "2026-12-08",
+      "expires_on": "2027-01-07"
+    },
+    {
+      "id": "travel.stay-overstay",
+      "topic": "stay_overstay",
+      "title": {
+        "zh": "停留期快到期或已逾期怎么办",
+        "en": "When your permitted stay is about to end or has ended"
+      },
+      "text_zh": "本卡讲签证、免签的停留期或居留证件的居留期快到期、或者已经逾期时怎么办，不判断免签资格，也不推算还能停留多久。快到期、需要继续停留：持签证的，要向停留地县级以上公安机关出入境管理机构申请延长签证停留期限，法律规定在签证注明的停留期限届满七日前提出（七日只适用于签证，居留证件是三十日）；是否准予延期由公安机关审查决定，不予延长的要按期离境，延长后累计不得超过签证原注明的停留期限。免签入境的，原则上应当在免签停留期届满前出境；需要超过免签期限继续停留的，要在免签停留期届满前向公安机关出入境管理部门申请办理停留手续（外国人停留证件），能否办理由公安机关决定。持居留证件的，要在居留证件有效期届满三十日前向居留地县级以上公安机关出入境管理机构申请延期，不予延长的要按期离境；居留证件登记的事项（如居留事由、护照号码）变了，要在十日内申请变更；证件损毁、遗失或被盗抢的，会被签发机关宣布作废，应向出入境管理部门申请补发。原则上本人到场办理；未满16周岁或已满60周岁、因疾病等原因行动不便、非首次入境且在华停留居留记录良好等情形，可以由邀请单位或个人、申请人的亲属代为申请。要带：本人有效护照或其他国际旅行证件，填写《外国人签证证件申请表》，一张符合要求的照片，以及与申请事由相关的证明材料；具体材料以当地出入境管理部门的要求为准。受理后护照被收存期间，可以凭受理回执合法停留。已经逾期：超过签证、停留居留证件规定的停留居留期限停留居留，或者免签入境超过免签期限停留且没有办理停留居留证件的，属于非法居留。按《出境入境管理法》，非法居留的会被给予警告，情节严重的可能被罚款或拘留，也可能被遣送出境，被遣送出境的在一定年限内不准入境；具体怎么处理由公安机关或出入境边防检查机关依法决定。因监护人未尽监护义务致使未满16周岁的人非法居留的，对监护人给予警告，可以并处罚款。本卡没有、要以当地出入境管理部门答复为准的：能否获准延期或办理停留证件，离届满已不足七日（居留证件为三十日）时能否受理，当地的具体材料清单、办理时长和收费，逾期后的具体处理结果。可拨打国家移民管理局12367服务热线咨询。",
+      "text_en": "What to do when a visa stay, a visa-free stay or a residence permit is about to end or has ended. This card does not judge visa-free eligibility or work out how long anyone may stay. If you need longer. Visa: apply to the public security exit-entry office at or above county level where you are staying, no later than seven days before the stay on the visa ends (seven days is the visa rule only). It may refuse, and then you must leave on time; extensions in total may not exceed the stay originally stated. Visa-free: as a rule leave before the period ends; if you need to stay longer, apply to the exit-entry office for a stay permit before it ends. It may refuse. Residence permit: apply to the exit-entry office at or above county level where you reside to extend it no later than thirty days before it expires; if refused, leave on time. If a detail recorded on it changes (such as your reason for residence or passport number), apply to update it within ten days. If it is damaged, lost or stolen, the issuer declares it void; apply to the office for a replacement. As a rule you apply in person; the inviting organisation or person, or a relative, may apply for you if, for example, you are under 16 or 60 or older, cannot easily get about because of illness, or have entered China before with a good record of stays. Bring: your valid passport or other international travel document, a completed Visa and Residence Permit Application Form for foreigners, one photo that meets the requirements, and documents supporting the reason for your application; the local exit-entry office decides the exact list. While your passport is kept for processing, the acceptance receipt lets you stay legally. Already past the end of your stay: staying beyond the period set by your visa or stay or residence permit, or staying beyond a visa-free period without getting a stay or residence permit, is illegal residence. Under the Exit and Entry Administration Law, illegal residence brings a warning and, in serious cases, a fine or detention, and you may be repatriated; someone repatriated is barred from re-entering for a number of years. The authorities decide each case under the law. If a child under 16 overstays because a guardian failed in their duty, the guardian is warned and may be fined. Not covered here; ask the local exit-entry administration office: whether an extension or stay permit will be granted, whether an application can still be accepted when fewer than seven days (thirty for a residence permit) are left, the exact local document list, processing time and fees, and how a particular overstay will be dealt with. You can call the National Immigration Administration's 12367 service hotline.",
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731181/content.html",
+        "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+        "https://www.nia.gov.cn/n741440/n741547/c1014161/content.html",
+        "https://www.nia.gov.cn/n897453/c1402193/content.html"
+      ],
+      "checked_on": "2026-12-10",
+      "expires_on": "2027-01-09"
+    }
+  ]
+}

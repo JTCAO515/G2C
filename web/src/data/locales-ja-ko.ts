@@ -10,6 +10,8 @@ export const JA_KO: Record<'ja' | 'ko', LocaleCopy> = {
       ogDescription: '出発前に迷わず決め、現地ではタクシーや注文を中国語カードでスムーズに。',
     },
     nav: {
+      guides: 'ガイド',
+      tools: '無料ツール',
       tour: '体験プレビュー',
       toolkit: 'ツール',
       trust: '信頼と範囲',
@@ -318,6 +320,8 @@ export const JA_KO: Record<'ja' | 'ko', LocaleCopy> = {
       ogDescription: '출발 전에는 한 가지 명확한 추천을, 현지에서는 중국어 택시·주문 카드를 바로 꺼내세요.',
     },
     nav: {
+      guides: '가이드',
+      tools: '무료 도구',
       tour: '체험 미리보기',
       toolkit: '툴킷',
       trust: '신뢰 기준',

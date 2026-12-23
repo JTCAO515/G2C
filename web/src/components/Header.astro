@@ -9,6 +9,9 @@ interface Props {
 
 const { copy, homeHref = LOCALES[copy.code].path } = Astro.props;
 const anchorBase = homeHref === '/' ? '' : homeHref;
+const contentPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
+const guidesHref = `${contentPrefix}/guides`;
+const toolsHref = `${contentPrefix}/tools`;
 ---
 <header class="top">
   <div class="top-in">
@@ -22,8 +25,8 @@ const anchorBase = homeHref === '/' ? '' : homeHref;
     </button>
     <nav class="links" id="sections" aria-label="Primary">
       <a href={`${anchorBase}#workbench`}>{copy.nav.tour}</a>
-      <a href={`${anchorBase}#toolkit`}>{copy.nav.toolkit}</a>
-      <a href={`${anchorBase}#trust`}>{copy.nav.trust}</a>
+      <a href={guidesHref}>{copy.nav.guides}</a>
+      <a href={toolsHref}>{copy.nav.tools}</a>
       <a href="/methodology">{copy.nav.methodology}</a>
       <a href={`${anchorBase}#faq`}>{copy.nav.faq}</a>
       <a class="mobile-only-nav" href="/login">{copy.nav.signIn}</a>

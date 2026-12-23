@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { copy } = Astro.props;
+const contentPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
 ---
 <footer class="foot">
   <div class="foot-in">
@@ -34,6 +35,6 @@ const { copy } = Astro.props;
         </a>
       ))}
     </nav>
-    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${contentPrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${contentPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
   </div>
 </footer>

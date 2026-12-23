@@ -1,8 +1,8 @@
 // Post-build bridge between Astro static output (dist/) and Vercel Functions + offline CI checks.
 // 1. Copies retained legacy static pages, assets and scripts into dist/ (never copying api/, src/,
-//    node_modules/, package.json or build configs).
-// 2. Mirrors the generated lightweight HTML and SEO files back into web/ so offline CI tests in
-//    scripts/test.py (which run without node_modules) verify the exact built output.
+//    node_modules/, package.json or build configs). Fails fast if any legacy entry is missing.
+// 2. Mirrors the generated lightweight HTML, Markdown mirrors and SEO files back into web/ so
+//    offline CI tests in scripts/test_*.cjs (which run without node_modules) verify the exact build.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,19 @@ const LEGACY_ENTRIES = [
   'assets',
 ];
 
+const GUIDE_SLUGS = [
+  'alipay-wechat-pay-china',
+  'china-visa-free-240-hour-transit',
+  'book-china-attractions-foreign-passport',
+  'china-high-speed-train-12306',
+  'didi-taxi-metro-china',
+  'china-esim-internet-guide',
+  'china-food-allergy-diet-cards',
+  'china-emergency-numbers-embassies',
+];
+
+const GUIDE_PREFIXES = ['', 'ja/', 'ko/'];
+
 const MIRRORED_FILES = [
   'index.html',
   'zh/index.html',
@@ -33,6 +46,12 @@ const MIRRORED_FILES = [
   'ru/index.html',
   'ar/index.html',
   'methodology/index.html',
+  ...GUIDE_PREFIXES.map((p) => `${p}guides/index.html`),
+  ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}/index.html`)),
+  ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}.md`)),
+  ...GUIDE_PREFIXES.map((p) => `${p}tools/index.html`),
+  ...GUIDE_PREFIXES.map((p) => `${p}tools/visa-free-checker/index.html`),
+  ...GUIDE_PREFIXES.map((p) => `${p}tools/china-ticket-release-calculator/index.html`),
   'sitemap.xml',
   'robots.txt',
   'llms.txt',
@@ -58,9 +77,16 @@ if (!fs.existsSync(DIST)) {
 
 for (const rel of LEGACY_ENTRIES) {
   const src = path.join(WEB, rel);
-  if (fs.existsSync(src)) {
-    copyRecursive(src, path.join(DIST, rel));
+  if (!fs.existsSync(src)) {
+    throw new Error(`Required legacy entry missing from web/: ${rel}`);
   }
+  copyRecursive(src, path.join(DIST, rel));
+}
+
+// Sanity check: single copy of self-hosted fonts must live at dist/assets/fonts/, never duplicated in dist/v2/.
+const distFonts = path.join(DIST, 'assets', 'fonts');
+if (!fs.existsSync(distFonts)) {
+  throw new Error('Expected self-hosted fonts at dist/assets/fonts/ (source: web/public/assets/fonts/)');
 }
 
 for (const rel of MIRRORED_FILES) {
@@ -78,6 +104,10 @@ const distV2 = path.join(DIST, 'v2');
 const webV2 = path.join(WEB, 'v2');
 fs.rmSync(webV2, { recursive: true, force: true });
 if (fs.existsSync(distV2)) {
+  const fontDupes = fs.readdirSync(distV2).filter((f) => /\.(woff2?|ttf|otf)$/i.test(f));
+  if (fontDupes.length) {
+    throw new Error(`Unexpected duplicated fonts inside dist/v2/: ${fontDupes.join(', ')}`);
+  }
   copyRecursive(distV2, webV2);
 }
 

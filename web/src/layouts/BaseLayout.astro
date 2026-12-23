@@ -9,7 +9,9 @@ interface Props {
   canonical: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogType?: 'website' | 'article';
   alternates?: Array<{ hreflang: string; href: string }>;
+  langRoutes?: Partial<Record<LocaleCode, string>>;
   jsonLd?: Record<string, unknown>;
   includeServiceRequestScript?: boolean;
 }
@@ -21,7 +23,9 @@ const {
   canonical,
   ogTitle = title,
   ogDescription = description,
+  ogType = 'website',
   alternates = [],
+  langRoutes,
   jsonLd,
   includeServiceRequestScript = false,
 } = Astro.props;
@@ -36,7 +40,7 @@ const fontPreload = isRtl
     : '/assets/fonts/onest-latin-700-normal.woff2';
 ---
 <!doctype html>
-<html lang={meta.htmlLang} dir={meta.dir} data-locale={locale}>
+<html lang={meta.htmlLang} dir={meta.dir} data-locale={locale} data-lang-routes={langRoutes ? JSON.stringify(langRoutes) : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -49,7 +53,7 @@ const fontPreload = isRtl
     ))}
     <link rel="icon" type="image/png" href="/assets/g2c-logo.png" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Go2China" />
     <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:title" content={ogTitle} />
@@ -78,7 +82,7 @@ const fontPreload = isRtl
     <slot />
     <script src="../scripts/v2-interactive.ts"></script>
     {includeServiceRequestScript && (
-      <script is:inline src="service-request.js" defer></script>
+      <script is:inline src="/service-request.js" defer></script>
     )}
   </body>
 </html>
