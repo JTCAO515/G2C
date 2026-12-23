@@ -832,4 +832,138 @@ struct LioTripHomeTabsTests {
         #expect(jIdentityV2.trip?.version == 2)
         #expect(LioTripsEmbeddedCanvasGate.activeCanvas(cachedJourney, canvasEnabled: true, plan: nil, journeyIdentity: jIdentityV2, storeCurrent: nil) == nil)
     }
+
+    // MARK: - Phase 1 header copy, map scope controls & Today shortcut cleanup
+
+    @Test func headerSubtitleLocalizesAcrossLanguagesWithoutFabricatingMissingFacts() throws {
+        let arrival = try #require(LioTripDay("2026-12-08"))
+        let lastDay = try #require(LioTripDay("2026-12-19"))
+
+        // In China with known city & stayDays -> "Shanghai · Day 3 of 12"
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: "Shanghai",
+            planTitle: nil,
+            phase: .inChina(day: 3),
+            stayDays: 12,
+            arrival: arrival,
+            lastDay: lastDay,
+            planDayCount: 12,
+            language: .english
+        ) == "Shanghai · Day 3 of 12")
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: "上海",
+            planTitle: nil,
+            phase: .inChina(day: 3),
+            stayDays: 12,
+            arrival: arrival,
+            lastDay: lastDay,
+            planDayCount: 12,
+            language: .chinese
+        ) == "上海 · 第 3/12 天")
+
+        // Arrival day and departure day with known total
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: "Beijing",
+            planTitle: nil,
+            phase: .arrivalDay,
+            stayDays: 5,
+            arrival: arrival,
+            lastDay: arrival.adding(days: 4),
+            planDayCount: 5,
+            language: .english
+        ) == "Beijing · Day 1 of 5")
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: "Beijing",
+            planTitle: nil,
+            phase: .departureDay(day: 5),
+            stayDays: 5,
+            arrival: arrival,
+            lastDay: arrival.adding(days: 4),
+            planDayCount: 5,
+            language: .english
+        ) == "Beijing · Day 5 of 5")
+
+        // Missing total days -> honest phase text without inventing "of N"
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: "Chengdu",
+            planTitle: nil,
+            phase: .inChina(day: 2),
+            stayDays: nil,
+            arrival: nil,
+            lastDay: nil,
+            planDayCount: nil,
+            language: .english
+        ) == "Chengdu · Day 2 in China")
+
+        // No dates & no city -> "Dates not set"
+        #expect(LioTripsHeaderCopy.subtitle(
+            city: nil,
+            planTitle: nil,
+            phase: .beforeTrip(daysToGo: nil),
+            stayDays: nil,
+            arrival: nil,
+            lastDay: nil,
+            planDayCount: nil,
+            language: .english
+        ) == "Dates not set")
+
+        // All 7 languages produce non-empty header menu copy
+        for language in LioLanguage.allCases {
+            #expect(!LioTripsHeaderCopy.menuLabel(language).isEmpty)
+            #expect(!LioTripsHeaderCopy.allTrips(language).isEmpty)
+            #expect(!LioTripsHeaderCopy.editDatesAndCity(language).isEmpty)
+            #expect(!LioTripsHeaderCopy.endTrip(language).isEmpty)
+        }
+    }
+
+    @Test func mapScopeCopyStopCounterAndPreferredSelectionStayHonest() {
+        #expect(LioTripsMapScopeCopy.title(for: .wholeTrip, language: .english) == "Whole trip")
+        #expect(LioTripsMapScopeCopy.title(for: .wholeTrip, language: .chinese) == "整趟行程")
+        #expect(LioTripsMapScopeCopy.title(for: .city("Shanghai"), language: .english) == "Shanghai")
+        #expect(LioTripsMapScopeCopy.title(for: .day(3), language: .english) == "Day 3 route")
+        #expect(LioTripsMapScopeCopy.title(for: .day(3), language: .chinese) == "第 3 天路线")
+
+        #expect(LioTripsMapScopeCopy.stopCounter(index: 1, total: 3, time: "10:30 AM", language: .english) == "STOP 1 OF 3 · 10:30 AM")
+        #expect(LioTripsMapScopeCopy.stopCounter(index: 1, total: 3, time: nil, language: .english) == "STOP 1 OF 3")
+        #expect(LioTripsMapScopeCopy.stopCounter(index: 2, total: 4, time: "14:00", language: .chinese) == "第 2/4 站 · 14:00")
+
+        // Preferred selection keeps valid current stop, else chooses first placed pin, else first place
+        let projection = LioTripsMapProjection(plan: multiCityPlan(), language: .english)
+        let wholeScene = LioTripMapScene(projection.input(for: .wholeTrip), language: .english)
+        #expect(LioTripsMapScopeCopy.preferredSelection(current: "2a", places: projection.places, scene: wholeScene) == "2a")
+        #expect(LioTripsMapScopeCopy.preferredSelection(current: "missing", places: projection.places, scene: wholeScene) == "1a")
+        #expect(LioTripsMapScopeCopy.preferredSelection(current: nil, places: projection.places, scene: wholeScene) == "1a")
+
+        let day3Places = projection.places(for: .day(3))
+        let day3Scene = LioTripMapScene(projection.input(for: .day(3)), language: .english)
+        #expect(day3Scene.pins.isEmpty)
+        #expect(LioTripsMapScopeCopy.preferredSelection(current: nil, places: day3Places, scene: day3Scene) == "3a")
+        #expect(LioTripsMapScopeCopy.preferredSelection(current: nil, places: [], scene: day3Scene) == nil)
+
+        // All 7 languages produce non-empty Map control & action copy
+        for language in LioLanguage.allCases {
+            #expect(!LioTripsMapScopeCopy.directions(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.showCard(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.locateLabel(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.scopePickerLabel(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.locationUnavailableTitle(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.locationUnavailableMessage(language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.unplacedCount(1, language: language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.unplacedCount(3, language: language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.toggleStopsList(expanded: false, language: language).isEmpty)
+            #expect(!LioTripsMapScopeCopy.toggleStopsList(expanded: true, language: language).isEmpty)
+        }
+    }
+
+    @Test func todayShortcutsExcludeStandaloneHotelAndDuplicateCanvas() {
+        #expect(LioTripHomeShortcuts.visibleIDs(hasArrival: true, hasRoadbooks: true) == ["arrival", "roadbook"])
+        #expect(LioTripHomeShortcuts.visibleIDs(hasArrival: true, hasRoadbooks: false) == ["arrival"])
+        #expect(LioTripHomeShortcuts.visibleIDs(hasArrival: false, hasRoadbooks: true) == ["roadbook"])
+        #expect(LioTripHomeShortcuts.visibleIDs(hasArrival: false, hasRoadbooks: false).isEmpty)
+
+        let all = Set(LioTripHomeShortcuts.visibleIDs(hasArrival: true, hasRoadbooks: true))
+        #expect(all.isDisjoint(with: LioTripHomeShortcuts.removedIDs))
+        #expect(!all.contains("hotel"))
+        #expect(!all.contains("canvas"))
+    }
 }

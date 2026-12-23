@@ -1,4 +1,5 @@
 #if os(iOS)
+@preconcurrency import CoreLocation
 import MapKit
 import SwiftUI
 
@@ -13,6 +14,27 @@ struct LioMapKitTripLayer: LioTripMapLayer {
     func content(scene: LioTripMapScene, selectedID: String?,
                  select: @escaping @MainActor (String) -> Void) -> some View {
         LioMapKitTripMap(scene: scene, selectedID: selectedID, select: select)
+    }
+
+    /// Full-viewport map mode used by Trips → Map: adds on-device locate support (respecting `locationConsent`
+    /// when configured) and concise stop name pills when the pin count stays readable.
+    func fullViewportContent(
+        scene: LioTripMapScene,
+        selectedID: String?,
+        locateRequest: Int,
+        locationConsent: LioLocationConsent?,
+        onLocationDenied: @escaping @MainActor () -> Void,
+        select: @escaping @MainActor (String) -> Void
+    ) -> some View {
+        LioMapKitTripMap(
+            scene: scene,
+            selectedID: selectedID,
+            fullViewport: true,
+            locateRequest: locateRequest,
+            locationConsent: locationConsent,
+            onLocationDenied: onLocationDenied,
+            select: select
+        )
     }
 }
 
@@ -29,15 +51,84 @@ private extension LioTripMapCoordinate {
     var location: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
 }
 
+/// On-device authorization helper for the Trips Map locate button. No coordinates leave the device.
+@MainActor private final class LioTripMapLocator: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private var pendingAuthorized: (@MainActor () -> Void)?
+    private var pendingDenied: (@MainActor () -> Void)?
+
+    override init() {
+        super.init()
+        manager.delegate = self
+    }
+
+    func request(onAuthorized: @escaping @MainActor () -> Void, onDenied: @escaping @MainActor () -> Void) {
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            pendingAuthorized = nil
+            pendingDenied = nil
+            onAuthorized()
+        case .notDetermined:
+            pendingAuthorized = onAuthorized
+            pendingDenied = onDenied
+            manager.requestWhenInUseAuthorization()
+        case .denied, .restricted:
+            pendingAuthorized = nil
+            pendingDenied = nil
+            onDenied()
+        @unknown default:
+            pendingAuthorized = nil
+            pendingDenied = nil
+            onDenied()
+        }
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let status = self.manager.authorizationStatus
+            guard status != .notDetermined else { return }
+            let authorized = self.pendingAuthorized
+            let denied = self.pendingDenied
+            self.pendingAuthorized = nil
+            self.pendingDenied = nil
+            if status == .authorizedWhenInUse || status == .authorizedAlways {
+                authorized?()
+            } else {
+                denied?()
+            }
+        }
+    }
+}
+
 private struct LioMapKitTripMap: View {
     let scene: LioTripMapScene
     let selectedID: String?
+    var fullViewport = false
+    var locateRequest = 0
+    var locationConsent: LioLocationConsent? = nil
+    var onLocationDenied: (@MainActor () -> Void)? = nil
     let select: @MainActor (String) -> Void
     @State private var position: MapCameraPosition
+    @State private var showsUserLocation = false
+    @State private var locator: LioTripMapLocator?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(scene: LioTripMapScene, selectedID: String?, select: @escaping @MainActor (String) -> Void) {
+    init(
+        scene: LioTripMapScene,
+        selectedID: String?,
+        fullViewport: Bool = false,
+        locateRequest: Int = 0,
+        locationConsent: LioLocationConsent? = nil,
+        onLocationDenied: (@MainActor () -> Void)? = nil,
+        select: @escaping @MainActor (String) -> Void
+    ) {
         self.scene = scene
         self.selectedID = selectedID
+        self.fullViewport = fullViewport
+        self.locateRequest = locateRequest
+        self.locationConsent = locationConsent
+        self.onLocationDenied = onLocationDenied
         self.select = select
         _position = State(initialValue: Self.camera(for: scene))
     }
@@ -49,14 +140,24 @@ private struct LioMapKitTripMap: View {
             span: MKCoordinateSpan(latitudeDelta: fit.latitudeSpan, longitudeDelta: fit.longitudeSpan)))
     }
 
+    private var showsPinCaptions: Bool {
+        fullViewport && !typeSize.isAccessibilitySize
+    }
+
     var body: some View {
         Map(position: $position) {
+            if showsUserLocation {
+                UserAnnotation()
+            }
             ForEach(scene.lines) { line in
                 // A page-coloured casing under the day colour keeps the line readable on any base map.
                 MapPolyline(coordinates: [line.from.location, line.to.location])
-                    .stroke(LioTheme.surface, style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                    .stroke(LioTheme.surface, style: StrokeStyle(lineWidth: fullViewport ? 8 : 7, lineCap: .round))
                 MapPolyline(coordinates: [line.from.location, line.to.location])
-                    .stroke(LioTripMapPalette.color(slot: line.colorSlot), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .stroke(
+                        fullViewport ? LioTripsGlassPalette.plumFill : LioTripMapPalette.color(slot: line.colorSlot),
+                        style: StrokeStyle(lineWidth: 4, lineCap: .round)
+                    )
             }
             ForEach(scene.lines.filter { $0.label != nil }) { line in
                 Annotation("", coordinate: line.midpoint.location, anchor: .center) {
@@ -72,21 +173,63 @@ private struct LioMapKitTripMap: View {
             }
         }
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-        .mapControls { MapCompass(); MapScaleView() }
+        .mapControls {
+            if !fullViewport {
+                MapCompass()
+                MapScaleView()
+            }
+        }
         .onChange(of: scene.fit) { _, _ in position = Self.camera(for: scene) }
+        .onChange(of: locateRequest) { _, next in
+            guard next > 0 else { return }
+            locateUser()
+        }
+    }
+
+    private func locateUser() {
+        if let locationConsent, !locationConsent.allowed {
+            onLocationDenied?()
+            return
+        }
+        let activeLocator = locator ?? LioTripMapLocator()
+        if locator == nil { locator = activeLocator }
+        activeLocator.request {
+            showsUserLocation = true
+            position = .userLocation(fallback: Self.camera(for: scene))
+        } onDenied: {
+            showsUserLocation = false
+            onLocationDenied?()
+        }
     }
 
     private func marker(_ pin: LioTripMapScene.Pin) -> some View {
         let selected = pin.id == selectedID
+        let pinColor = fullViewport ? LioTripsGlassPalette.plumFill : LioTripMapPalette.color(slot: pin.colorSlot)
+        let showCaption = showsPinCaptions && (scene.pins.count <= 8 || selected)
         return Button { select(pin.id) } label: {
             Text("\(pin.number)")
                 .font(.caption.weight(.bold)).minimumScaleFactor(0.7).lineLimit(1)
-                .foregroundStyle(LioTheme.onVermilion)
+                .foregroundStyle(fullViewport ? LioTripsGlassPalette.onPlum : LioTheme.onVermilion)
                 .frame(minWidth: 28, minHeight: 28)
-                .background(LioTripMapPalette.color(slot: pin.colorSlot), in: Circle())
+                .background(pinColor, in: Circle())
                 .overlay(Circle().stroke(selected ? LioTheme.ink : LioTheme.surface, lineWidth: selected ? 3 : 2))
-                .scaleEffect(selected ? 1.25 : 1)
+                .scaleEffect(selected ? 1.2 : 1)
                 .frame(minWidth: 44, minHeight: 44)
+                .overlay(alignment: .bottom) {
+                    if showCaption {
+                        Text(pin.name)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(LioGlassPalette.selected)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(LioTripsGlassPalette.segmentSelectedFill.opacity(0.95), in: Capsule())
+                            .shadow(color: LioGlassPalette.shadow, radius: LioTripsGlassPalette.captionShadowBlur, y: 1)
+                            .offset(y: 16)
+                            .allowsHitTesting(false)
+                    }
+                }
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -100,7 +243,10 @@ private struct LioMapKitTripMap: View {
             .font(.caption2.weight(.medium)).foregroundStyle(LioTheme.ink)
             .padding(.horizontal, 6).padding(.vertical, 3)
             .background(LioTheme.surface, in: Capsule())
-            .overlay(Capsule().stroke(LioTripMapPalette.color(slot: line.colorSlot), lineWidth: 1.5))
+            .overlay(Capsule().stroke(
+                fullViewport ? LioTripsGlassPalette.plumFill : LioTripMapPalette.color(slot: line.colorSlot),
+                lineWidth: 1.5
+            ))
             .allowsHitTesting(false)
             .accessibilityIdentifier("lio.tripmap.segment.\(line.key)")
     }
