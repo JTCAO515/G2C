@@ -1,238 +1,231 @@
 package cn.go2china.android.hk.tools
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.geometry.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.IOException
-import java.time.DateTimeException
+import cn.go2china.android.hk.tools.picks.LioPicksSection
+import cn.go2china.android.shell.*
 
-@Composable
-internal fun HkToolsScreen(client: HkClient, language: String) = key(client, language) {
+internal enum class Page(val zh: String, val en: String, val hint: String = "", val detail: String = "") {
+    Scan("扫一扫", "Scan"),
+    Translate("翻译", "Translate"),
+    Ride("打车", "Ride"),
+    Transport("交通", "Transport"),
+    Roadbook("路书", "Roadbook"),
+    Nearby("附近", "Nearby"),
+    Payment("支付开通指南", "Payment setup guide", "开通支付宝和微信支付", "Set up Alipay and Weixin Pay"),
+    Currency("汇率换算", "Currency Converter", "人民币外币参考换算", "Convert yuan at ECB reference rates"),
+    Metro("地铁", "Metro", "各城市可交互线路图", "Interactive line maps by city"),
+    Reminders("提醒", "Reminders", "该出发了、免签天数", "Time to leave, visa-free days"),
+    Menu("点餐", "Menu Helper", "拍菜单，用中文点菜", "Snap a menu, order in Chinese"),
+    Sights("景点预约", "Sight Bookings", "查询预约规则与官方渠道", "Booking rules and official channels"),
+    Cards("出示卡", "Show Cards", "常用语和求助，给对方看", "Phrases and help cards in large Chinese"),
+    Face("面对面翻译", "Face to Face", "轮流输入，双向翻译", "Take turns in two languages"),
+    Essentials("附近便利", "Nearby Essentials", "取款、药房、厕所、寄存", "ATM, pharmacy, toilets, luggage"),
+    Help("本地协助", "Local Support", "急救、使领馆和求助卡", "Emergency numbers, embassies, help cards"),
+    Hubs("机场车站", "Airports & Stations"),
+    Lookup("航班车次", "Flight / Train"),
+    Shop("购物", "Shop"),
+    Request("", "");
+
+    fun title(zh: Boolean) = if (zh) this.zh else en
+}
+
+internal class Route(val page: Page, val tool: Tool? = null, val initial: Map<Field, String> = emptyMap()) {
+    val scroll = ScrollState(0)
+}
+
+internal class Toolkit(val client: HkClient, val language: String, val nav: AppNavigation) {
     val zh = language == "zh"
-    var selected by remember { mutableStateOf<Tool?>(null) }
-    val taxi = remember { mutableStateMapOf<Field, String>() }
-    val tool = selected
-    if (tool == null) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(if (zh) "旅行工具" else "Toolkit", style = MaterialTheme.typography.headlineMedium)
-            Text(if (zh) "服务按账号开放。请勿输入个人资料。" else "Access depends on your account. Avoid personal data.")
-            Tool.entries.chunked(2).forEach { pair ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    pair.forEach { entry ->
-                        OutlinedButton(onClick = { selected = entry }, modifier = Modifier.weight(1f)) {
-                            Text(if (zh) entry.zh else entry.en)
-                        }
-                    }
-                }
-            }
-            Text(if (zh) "精选和签名内容尚未向 Android 开放。" else "Picks and signed content are unavailable on Android.")
-        }
-    } else key(tool) {
-        BackHandler { selected = null }
-        ToolPage(client, language, tool, taxi) { selected = null }
+    val taxi = mutableStateMapOf<Field, String>()
+    val rootScroll = ScrollState(0)
+    val path = mutableStateListOf<Route>()
+    fun t(zh: String, en: String) = if (this.zh) zh else en
+    fun back() { if (path.isNotEmpty()) path.removeAt(path.lastIndex) }
+    fun open(page: Page) {
+        if (client.isCurrent()) path.add(Route(page))
     }
-}
-
-private fun Tool.notice(zh: Boolean): String {
-    fun say(a: String, b: String) = if (zh) a else b
-    return when (this) {
-        Tool.Currency -> say("仅获取 ECB 汇率，金额留在本机。", "Only ECB rates are requested. The amount stays on device.")
-        Tool.Reverse, Tool.Nearby -> say("只提交手填坐标，保留三位小数。", "Manual coordinates rounded to three decimals.")
-        Tool.Estimate, Tool.TaxiLink -> say("提交高德坐标，保留六位小数。不会叫车。", "Sends GCJ-02 points to six decimals. No ride is ordered.")
-        Tool.TaxiSearch -> say("仅输入公开地点和中文城市名。", "Use public places and Chinese city names only.")
-        Tool.Roadbook -> say("只填中文城市和公开景点，不要填私人地址、行程或备注。", "Enter only a public place and city in Chinese. No personal addresses or notes.")
-        Tool.Menu -> say("仅选菜单，切勿包含人脸、订单或过敏资料。识别和解释分别计次。", "Use a menu without faces, orders or allergy data. OCR and explanations count separately.")
-        Tool.Translate, Tool.Image, Tool.Layout, Tool.Speech -> say("中英互译。请先去除个人信息。媒体识别和逐行翻译均可能计次。", "Chinese ↔ English. Remove personal data. Recognition and each translated line may count.")
-        Tool.Transport -> say("上海时间今天起 60 天内。查询两种方式会分别计次。", "Within 60 days from today in China. Each travel mode can use quota.")
-        Tool.Hotel -> say("仅查酒店，住 1–30 晚。不订房或付款。", "Search only, 1–30 nights. No booking or payment.")
-        Tool.Metro -> say("按车站编号查周边 800 米。", "Search within 800 m using the station ID.")
-        Tool.Speak -> say("最多 280 字，文字会发送给语音服务。", "Up to 280 characters will be sent for speech synthesis.")
-        else -> say("只提交本页查询条件。", "Only the search criteria on this page will be sent.")
+    fun request(tool: Tool, vararg initial: Pair<Field, String>) {
+        if (client.isCurrent()) path.add(Route(Page.Request, tool, initial.toMap()))
     }
 }
 
 @Composable
-private fun ToolPage(
-    client: HkClient, language: String, tool: Tool, taxi: MutableMap<Field, String>, back: () -> Unit,
-) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val zh = language == "zh"
-    fun say(a: String, b: String) = if (zh) a else b
-    val values = remember { tool.fields.map { it to (taxi[it] ?: it.default()) }.toMutableStateMap() }
-    var media by remember { mutableStateOf<Uri?>(null) }
-    var consent by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    var receipt by remember { mutableStateOf<Receipt?>(null) }
-    fun reset() {
-        receipt = null
-        consent = false
+internal fun HkToolsScreen(client: HkClient, language: String) {
+    val nav = LocalAppNavigation.current
+    val kit = remember(client, language, nav) { Toolkit(client, language, nav) }
+    LaunchedEffect(kit, nav.tool) {
+        val target = nav.tool ?: return@LaunchedEffect
+        // The shell routes a saved Roadbook to Trips. Never consume F's pending request.
+        if (target == AppDestination.Roadbook) return@LaunchedEffect
+        val page = quick.firstOrNull { it.name == target.name } ?: return@LaunchedEffect
+        kit.path.clear()
+        kit.open(page)
+        nav.consumeTool()
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) {
-        if (client.isCurrent()) {
-            reset()
-            media = it
-        }
-    }
-    val fileNeeded = tool.usesPhoto || tool == Tool.Speech
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        TextButton(onClick = back) { Text(say("‹ 工具箱", "‹ Toolkit")) }
-        Text(say(tool.zh, tool.en), style = MaterialTheme.typography.headlineSmall)
-        Text(tool.notice(zh))
-        for (field in tool.fields) {
-            if (field == Field.Period && values[Field.Modes] == "flight") continue
-            val label = say(field.zh, field.en)
-            fun edit(value: String) {
-                reset()
-                values[field] = value
-                if (field == Field.Pickup || field == Field.Drop) taxi[field] = value
-            }
-            if (field.options.isEmpty()) {
-                OutlinedTextField(value = values.getValue(field), onValueChange = { edit(it) },
-                    label = { Text(label) }, enabled = !busy, modifier = Modifier.fillMaxWidth(),
-                    singleLine = field != Field.Words)
-            } else {
-                var expanded by remember(field) { mutableStateOf(false) }
-                Box {
-                    OutlinedButton(onClick = { expanded = true }, enabled = !busy) {
-                        Text("$label · ${values[field]} ▾")
+    val route = kit.path.lastOrNull()
+    key(kit, route) {
+        if (route == null) kit.Home() else {
+            ImmersivePage()
+            BackHandler(onBack = kit::back)
+            Column(Modifier.fillMaxSize()) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = kit::back) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, kit.t("返回", "Back"))
                     }
-                    DropdownMenu(expanded, { expanded = false }) {
-                        val choices = if (tool == Tool.Metro && field == Field.Category) field.options.take(4)
-                            else field.options.toList()
-                        for (option in choices) DropdownMenuItem(text = { Text(option) }, onClick = {
-                            expanded = false
-                            edit(option)
-                        })
-                    }
+                    val title = route.tool?.let { kit.t(it.zh, it.en) } ?: route.page.title(kit.zh)
+                    Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 }
-            }
-        }
-        if (fileNeeded) {
-            Text(if (tool.usesPhoto) say("仅 JPEG / PNG，最多 12 MiB，发送前去除元数据。", "JPEG / PNG up to 12 MiB. Metadata removed.")
-                else say("16 kHz 单声道 PCM16 WAV，最多 60 秒。", "16 kHz mono PCM16 WAV, up to 60 s."))
-            OutlinedButton(enabled = !busy, onClick = {
-                try {
-                    picker.launch(if (tool.usesPhoto) "image/*" else "audio/*")
-                } catch (_: ActivityNotFoundException) {
-                    receipt = Receipt(null, null, error = "file_unavailable")
-                }
-            }) { Text(if (media == null) say("选择文件", "Choose file") else say("已选文件，重新选择", "File selected · Change")) }
-        }
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Checkbox(checked = consent, enabled = !busy, onCheckedChange = { consent = it })
-            Text(say("同意本次发送到香港服务及相关供应商，可能占用额度。", "Send once to HK and relevant providers. This may use quota."))
-        }
-        Button(enabled = consent && !busy && (!fileNeeded || media != null), onClick = {
-            if (!busy && consent && client.isCurrent()) {
-                busy = true
-                reset()
-                val snapshot = values.toMap()
-                val uri = media
-                scope.launch {
-                    val result = withContext(Dispatchers.IO) {
-                        val call = try {
-                            ToolCall.prepare(client, readForm(context.contentResolver, tool, language, snapshot, uri))
-                        } catch (_: IllegalArgumentException) {
-                            return@withContext Receipt(null, null, error = "invalid_input")
-                        } catch (_: DateTimeException) {
-                            return@withContext Receipt(null, null, error = "invalid_input")
-                        } catch (_: IOException) {
-                            return@withContext Receipt(null, null, error = "file_unavailable")
-                        } catch (_: SecurityException) {
-                            return@withContext Receipt(null, null, error = "file_unavailable")
+                Column(Modifier.fillMaxSize().verticalScroll(route.scroll).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    with(kit) {
+                        when (route.page) {
+                            Page.Metro -> MetroGuide()
+                            Page.Face -> FaceToFace()
+                            Page.Shop -> ShopNote()
+                            Page.Request -> ToolPage(route.tool!!, route.initial)
+                            Page.Currency -> ToolPage(Tool.Currency)
+                            Page.Menu -> ToolPage(Tool.Menu)
+                            Page.Essentials -> ToolPage(Tool.Nearby, mapOf(Field.Category to "atm"))
+                            Page.Scan, Page.Translate, Page.Nearby, Page.Transport, Page.Ride,
+                            Page.Roadbook, Page.Lookup -> Hub(route.page)
+                            else -> Guide(route.page)
                         }
-                        ensureActive()
-                        call.execute()
                     }
-                    if (client.isCurrent()) receipt = result
-                    busy = false
                 }
             }
-        }) { Text(if (busy) say("查询中…", "Working…") else say("查询", "Run")) }
-        if (busy) Text(say("离开不会撤销已发送的请求。", "Leaving will not undo a sent request."))
-        receipt?.let {
-            val laterTrain = tool == Tool.Transport && values[Field.Modes] != "flight" && values[Field.Period] != "morning"
-            if (client.isCurrent()) ReceiptView(client, it, zh, laterTrain, taxi)
+        }
+    }
+}
+
+private val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport, Page.Roadbook, Page.Nearby)
+
+@Composable
+private fun Toolkit.Home() {
+    val groups = listOf(
+        t("支付与换汇", "Money & Payments") to listOf(Page.Payment, Page.Currency),
+        t("出行", "Getting around") to listOf(Page.Metro, Page.Reminders),
+        t("餐饮与体验", "Dining & experiences") to listOf(Page.Menu, Page.Sights),
+        t("沟通与出示", "Communication") to listOf(Page.Cards, Page.Face),
+        t("帮助与便利", "Help & essentials") to listOf(Page.Essentials, Page.Help),
+    )
+    Column(Modifier.fillMaxSize().verticalScroll(rootScroll).padding(horizontal = 16.dp, vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(t("工具箱", "Toolkit"), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        val scale = LocalDensity.current.fontScale
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Section(t("快捷工具", "Quick access"))
+            Tiles(quick, when { scale >= 1.65f -> 1; scale >= 1.2f -> 2; else -> 3 }, true)
+        }
+        LioPicksSection(language)
+        for ((title, items) in groups) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Section(title)
+            Tiles(items, if (scale >= 1.45f) 1 else 2, false)
         }
     }
 }
 
 @Composable
-private fun ReceiptView(
-    client: HkClient, receipt: Receipt, zh: Boolean, laterTrain: Boolean, taxi: MutableMap<Field, String>,
-) {
-    fun say(a: String, b: String) = if (zh) a else b
-    val context = LocalContext.current
-    receipt.error?.let { code ->
-        val message = when (code) {
-            "invalid_input", "invalid_request" -> if (laterTrain && receipt.status == 400)
-                say("暂时只能查早上的火车。", "Only morning train searches are available right now.")
-                else say("请检查输入格式、日期和文件。", "Check fields, dates and file format.")
-            "out_of_service_area", "coordinate_unverified" -> say("位置无法核实或超出范围。", "Location unverified or outside service area.")
-            "content_too_complex", "request_too_large" -> say("内容过多或文件过大。", "Too much content or file too large.")
-            "file_unavailable" -> say("无法读取文件。", "Cannot read file.")
-            "not_enabled" -> say("此服务未开放。", "Service unavailable for this account.")
-            "quota_exceeded", "rate_limited" -> say("已达额度或触发限流。", "Quota or rate limit reached.")
-            "request_already_used", "already_sent" -> say("此请求已使用，未重发。", "Request already used. No replay.")
-            "sign_in_required", "session_changed" -> say("请重新登录。", "Please sign in again.")
-            "place_not_found", "station_not_found" -> say("找不到地点或车站。", "Place or station not found.")
-            else -> say("未能确认结果，可能已计次。未自动重发。", "Result unconfirmed. Quota may have been used. No retry.")
-        }
-        Text("$message · $code", color = MaterialTheme.colorScheme.error)
-    }
-    receipt.report?.let { report ->
-        report.pcm?.let { PlaySpeech(client, it, zh) }
-        if (report.cards.isEmpty() && report.pcm == null) Text(say("没有结果", "No results"))
-        report.cards.forEach { card ->
-            HorizontalDivider()
-            Text(card.text)
-            card.taxiPoint?.let { point ->
-                Row {
-                    for (field in listOf(Field.Pickup, Field.Drop)) {
-                        val label = if (field == Field.Pickup) say("设为起点", "Pickup") else say("设为终点", "Drop-off")
-                        TextButton(onClick = { if (client.isCurrent()) taxi[field] = point }) {
-                            Text(if (taxi[field] == point) "✓ $label" else label)
-                        }
+internal fun Section(label: String) {
+    Text(label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+internal fun Note(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun Toolkit.Tiles(entries: List<Page>, columns: Int, compact: Boolean) {
+    for (row in entries.chunked(columns)) {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (page in row) {
+                Surface(onClick = { open(page) },
+                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 74.dp),
+                    shape = RoundedCornerShape(18.dp), shadowElevation = 1.dp,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                    if (compact) Column(Modifier.padding(horizontal = 5.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
+                        QuickSymbol(page)
+                        Text(page.title(zh), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.labelLarge)
+                    } else Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(page.title(zh), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Note(t(page.hint, page.detail))
                     }
                 }
-                Text(say("返回工具箱查看估价或获取滴滴链接。", "Return to Toolkit for an estimate or DiDi link."))
             }
-            card.link?.let { link ->
-                var failed by remember(link) { mutableStateOf(false) }
-                OutlinedButton(onClick = {
-                    if (client.isCurrent()) {
-                        try {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)).addCategory(Intent.CATEGORY_BROWSABLE))
-                        } catch (_: ActivityNotFoundException) {
-                            failed = true
-                        } catch (_: SecurityException) {
-                            failed = true
-                        }
+            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+        }
+    }
+}
+
+@Composable
+private fun QuickSymbol(page: Page) {
+    val ink = MaterialTheme.colorScheme.primary
+    val paper = MaterialTheme.colorScheme.surface
+    if (page == Page.Translate) {
+        Box(Modifier.height(24.dp).border(1.6.dp, ink, RoundedCornerShape(6.dp)).padding(horizontal = 4.dp),
+            contentAlignment = Alignment.Center) {
+            Text("文 A", color = ink, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        }
+        return
+    }
+    Canvas(Modifier.size(24.dp)) {
+        val stroke = Stroke(1.9f, cap = StrokeCap.Round)
+        scale(size.width / 24, pivot = Offset.Zero) {
+            fun line(x: Int, y: Int, a: Int, b: Int) = drawLine(ink, Offset(x.toFloat(), y.toFloat()),
+                Offset(a.toFloat(), b.toFloat()), 2f, StrokeCap.Round)
+            when (page) {
+                Page.Scan -> for (x in listOf(2, 22)) for (y in listOf(2, 22)) {
+                    line(x, y, if (x < 12) 8 else 16, y)
+                    line(x, y, x, if (y < 12) 8 else 16)
+                }
+                Page.Ride -> {
+                    drawRoundRect(ink, Offset(1f, 9f), Size(22f, 10f), CornerRadius(3f))
+                    line(4, 9, 6, 4); line(6, 4, 18, 4); line(18, 4, 20, 9)
+                    for (x in listOf(5, 19)) {
+                        drawCircle(paper, 1.6f, Offset(x.toFloat(), 13f))
+                        line(x, 18, x, 20)
                     }
-                }) { Text(say("在外部打开 ", "Open externally · ") + link.label) }
-                if (failed) Text(say("无法打开链接", "Unable to open link"))
+                }
+                Page.Transport -> {
+                    drawRoundRect(ink, Offset(4f, 2f), Size(16f, 17f), CornerRadius(4f))
+                    drawRoundRect(paper, Offset(6f, 5f), Size(12f, 6f), CornerRadius(1f))
+                    for (x in listOf(8f, 16f)) drawCircle(paper, 1.4f, Offset(x, 15f))
+                    line(8, 18, 5, 22); line(16, 18, 19, 22)
+                }
+                Page.Roadbook -> {
+                    drawRoundRect(ink, Offset(4f, 2f), Size(16f, 20f), CornerRadius(3f), style = stroke)
+                    line(5, 17, 19, 17); line(9, 2, 9, 10)
+                }
+                Page.Nearby -> {
+                    drawOval(ink, Offset(2f, 16f), Size(20f, 6f), style = stroke)
+                    drawCircle(ink, 7f, Offset(12f, 8f))
+                    drawPath(Path().apply { moveTo(6f, 11f); lineTo(12f, 19f); lineTo(18f, 11f); close() }, ink)
+                    drawCircle(paper, 2.6f, Offset(12f, 8f))
+                }
+                else -> Unit
             }
         }
     }
-    receipt.requestId?.let { Text("ID · $it", style = MaterialTheme.typography.bodySmall) }
-    receipt.trace?.let { Text("HK · $it", style = MaterialTheme.typography.bodySmall) }
 }

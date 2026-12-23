@@ -91,7 +91,8 @@ internal fun Form.taxi(): Spec {
                 val point = listOf("lat", "lng").joinToString(",") { k ->
                     row.field(k).asDouble.toBigDecimal().setScale(6, java.math.RoundingMode.HALF_EVEN).toPlainString()
                 }
-                Card("$label\nGCJ-02 · $point", taxiPoint = point)
+                Card("$label\nGCJ-02 · $point", taxiPoint = point,
+                    driverAddress = listOfNotNull(row.text("name_zh"), row.optional("address_zh")).joinToString("\n"))
             })
         }
     }

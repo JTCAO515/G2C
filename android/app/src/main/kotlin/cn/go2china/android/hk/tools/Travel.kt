@@ -89,7 +89,7 @@ internal fun Form.transport(): Spec {
         body.block("origin").expect("id", from)
         body.block("destination").expect("id", to)
         if (period != "morning" || body.has("depart_period")) body.expect("depart_period", period)
-        val cards = mutableListOf(Card("$from → $to · $day"))
+        val cards = mutableListOf(Card("${from.cityLabel(language == "zh")} → ${to.cityLabel(language == "zh")} · $day"))
         for (mode in modes) {
             val rail = mode == "rail"
             val section = body.block(mode)
@@ -100,7 +100,7 @@ internal fun Form.transport(): Spec {
             require((status == "ok") == items.isNotEmpty())
             val note = if (rail) say("仅部分车次，余票以 12306 为准", "Selected trains only. Check availability on 12306.")
                 else say("机票价格以订票页为准", "Check fares when booking.")
-            cards.add(Card("${section.text("source")} · $status\n$note"))
+            cards.add(Card("${section.text("source")} · $status\n$note", travelStatus = status))
             cards.addAll(items.map { journey(it, rail) })
         }
         val allowed = mapOf(
@@ -114,7 +114,7 @@ internal fun Form.transport(): Spec {
             val provider = link.text("provider")
             val url = link.text("url")
             require(mode in modes && allowed[mode to provider] == url)
-            cards.add(Card(mode, Link(provider, url)))
+            cards.add(Card(if (mode == "rail") say("铁路", "Rail") else say("航班", "Flights"), Link(provider, url)))
         }
         Report(cards)
     }

@@ -77,7 +77,8 @@ internal fun Form.languageTool(): Spec {
             if (layout) checkBox(row, dimensions!!.first, dimensions.second)
             val original = row.text("source_text", 4000)
             if (kind == "text") require(original == this[Words])
-            Card("$original\n${row.text("translated_text", 16000)}")
+            val output = row.text("translated_text", 16000)
+            Card("$original\n$output", translation = Translation(original, output))
         })
     }
 }
@@ -114,7 +115,8 @@ private fun Form.menu(body: JsonObject): Report {
                 val names = listOf(row.text("name_zh", 60), row.text("name_en", 160))
                 require((names + summary).none { assurance.containsMatchIn(Normalizer.normalize(it, Normalizer.Form.NFKC)) })
                 val contains = if (tags.isEmpty()) null else say("可能含有 ", "May contain ") + tags.joinToString()
-                Card((names + listOfNotNull(summary.takeIf { it.isNotBlank() }, printed, contains)).joinToString("\n"))
+                Card((names + listOfNotNull(summary.takeIf { it.isNotBlank() }, printed, contains)).joinToString("\n"),
+                    dish = Dish(names.first(), printed))
             }
             else -> throw IllegalArgumentException()
         }

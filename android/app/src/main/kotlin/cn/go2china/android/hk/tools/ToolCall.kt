@@ -10,7 +10,11 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal class Link(val label: String, val url: String)
-internal class Card(val text: String, val link: Link? = null, val taxiPoint: String? = null)
+internal class Card(
+    val text: String, val link: Link? = null, val taxiPoint: String? = null,
+    val driverAddress: String? = null, val translation: Translation? = null, val dish: Dish? = null,
+    val travelStatus: String? = null,
+)
 internal class Report(val cards: List<Card>, val pcm: ByteArray? = null)
 internal class Receipt(
     val requestId: String?, val trace: String?, val report: Report? = null,
