@@ -62,6 +62,15 @@ class AuditAction(StrEnum):
     EARLY_ACCESS_APPROVE = "early_access_approve"
     EARLY_ACCESS_REJECT = "early_access_reject"
     EARLY_ACCESS_LOOKUP = "early_access_lookup"
+    # Feedback & Lio Lab 2.0 bad-case export + live hot switches / kill switch (OW3 #3567, migration 009).
+    FEEDBACK_VIEW = "feedback_view"
+    FEEDBACK_EXPORT = "feedback_export"
+    SWITCH_REQUEST_CREATE = "switch_request_create"
+    SWITCH_REQUEST_APPROVE = "switch_request_approve"
+    SWITCH_REQUEST_REJECT = "switch_request_reject"
+    SWITCH_REQUEST_CANCEL = "switch_request_cancel"
+    SWITCH_APPLY = "switch_apply"
+    SWITCH_KILL = "switch_kill"
 
 
 class AuditResult(StrEnum):
@@ -117,6 +126,10 @@ class AuditEvent:
     picks_reason: str | None = None
     early_access_ref: str | None = None
     early_access_reason: str | None = None
+    feedback_ref: str | None = None
+    feedback_reason: str | None = None
+    switch_key: str | None = None
+    switch_reason: str | None = None
 
 
 @dataclass(frozen=True)

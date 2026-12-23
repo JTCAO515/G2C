@@ -77,6 +77,11 @@ def active_admin(store: Store, name: str) -> bool:
     return account is not None and account.enabled and account.role == Role.ADMIN
 
 
+def four_eyes_admin(store: Store, author: str, reviewer: str) -> bool:
+    """Shared OW3 four-eyes predicate: distinct active admins (`author != reviewer`)."""
+    return bool(author) and bool(reviewer) and author != reviewer and active_admin(store, reviewer)
+
+
 @dataclass(frozen=True)
 class Application:
     identifier: UUID

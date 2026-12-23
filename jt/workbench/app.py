@@ -22,11 +22,20 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, case_pages, dashboard, early_access, facts_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, case_pages, dashboard, early_access, facts_console, feedback_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
 from .early_access import EarlyAccessDispatcher, EarlyAccessStore
+from .feedback_client import FeedbackAuditStore, FeedbackClient
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
+from .hot_switch_client import (
+    HotSwitchClient,
+    HotSwitchConflict,
+    HotSwitchRejected,
+    HotSwitchStore,
+    HotSwitchUnavailable,
+    HotSwitchVerifyFailed,
+)
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .ops_metrics import OpsMetricsClient, OpsMetricsUnavailable
 from .picks_store import PicksStore
@@ -40,6 +49,8 @@ from .rbac import (
     QUEUE_READ_ROLES,
     QUEUE_REVIEW_ROLES,
     SWITCH_CATALOGUE_ROLES,
+    SWITCH_KILL_ROLES,
+    SWITCH_REQUEST_ROLES,
 )
 from .security import TOKEN, USERNAME, new_token
 from .server_switch_review import DECISION_FIELDS, PREVIEW_FIELDS, SUBMIT_FIELDS, ReviewInbox, active_admin
@@ -200,6 +211,10 @@ def create_app(
     early_access_hmac_key: bytes | None = None,
     early_access_webhook_secret: bytes | None = None,
     early_access_dispatcher: EarlyAccessDispatcher | None = None,
+    feedback_client: FeedbackClient | None = None,
+    feedback_audit_store: FeedbackAuditStore | None = None,
+    hot_switch_client: HotSwitchClient | None = None,
+    hot_switch_store: HotSwitchStore | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -246,6 +261,14 @@ def create_app(
             webhook_secret=early_access_webhook_secret,
             dispatcher=early_access_dispatcher,
         )
+    feedback_desk_on = feedback_audit_store is not None
+    if feedback_audit_store is not None:
+        app.state.feedback_audit = feedback_audit_store
+        feedback_console.register_feedback_console(
+            app, auth, origin, client=feedback_client, audit_store=feedback_audit_store,
+        )
+    if hot_switch_store is not None:
+        app.state.hot_switches = hot_switch_store
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -271,6 +294,7 @@ def create_app(
             picks_desk=picks is not None,
             facts_desk=facts_desk,
             early_access_desk=early_access_store is not None,
+            feedback_desk=feedback_desk_on,
             hk_release=hk_release,
             content_actors=content_actors,
             review_visible=review_visible,
@@ -404,11 +428,172 @@ def create_app(
                 raise AccessDenied
             hk = Desk.read(auth.store, now, session.username) if (hk_release and is_admin) else None
             member = (content_actors is not None and session.username in content_actors and is_admin)
+            live_reqs = hot_switch_store.list_requests() if hot_switch_store is not None else None
+            live_auds = hot_switch_store.recent_audit() if hot_switch_store is not None else None
+        live_snap = None
+        if hot_switch_client is not None:
+            try:
+                live_snap = hot_switch_client.read_live(session.username)
+            except HotSwitchUnavailable:
+                live_snap = None
         return server_switches.catalogue_page(
             session, request.query_params, now,
             switch_reviews if member else None, hk=hk,
             applicant=content_actors is not None and session.username == content_actors[0] and is_admin,
+            live_configured=hot_switch_client is not None,
+            live=live_snap,
+            live_requests=live_reqs,
+            live_audits=live_auds,
         )
+
+    if hot_switch_store is not None:
+        @app.post(server_switches.LIVE_REQUESTS)
+        async def live_switch_request(request: Request) -> Response:
+            fields = await read_form(request, origin, ("key", "value", "reason", "csrf"))
+            token = session_token(request)
+
+            def execute() -> Response:
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                    if session.role not in SWITCH_REQUEST_ROLES or not active_admin(auth.store, session.username):
+                        now = int(auth.clock())
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.SWITCH_REQUEST_CREATE, session.username,
+                            result=AuditResult.DENIED, switch_key="DENIED_ROLE",
+                            switch_reason="role_not_allowed",
+                        ))
+                        rejection = AccessDenied()
+                if rejection is not None:
+                    raise rejection
+                try:
+                    hot_switch_store.create_request(
+                        auth, session.username,
+                        switch_key=fields["key"].strip(),
+                        target_value=fields["value"].strip(),
+                        reason=fields["reason"],
+                        client=hot_switch_client,
+                    )
+                except HotSwitchUnavailable:
+                    raise HTTPException(503, "热开关代理通道未接入或暂不可用。") from None
+                return RedirectResponse(server_switches.PATH, status_code=303)
+
+            return await to_thread(execute)
+
+        @app.post(server_switches.LIVE_REVIEWS)
+        async def live_switch_review(request: Request) -> Response:
+            fields = await read_form(request, origin, ("request_id", "action", "note", "csrf"))
+            token = session_token(request)
+
+            def execute() -> Response:
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                    if session.role not in SWITCH_REQUEST_ROLES or not active_admin(auth.store, session.username):
+                        now = int(auth.clock())
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.SWITCH_REQUEST_APPROVE, session.username,
+                            result=AuditResult.DENIED, switch_key="DENIED_ROLE",
+                            switch_reason="role_not_allowed",
+                        ))
+                        rejection = AccessDenied()
+                if rejection is not None:
+                    raise rejection
+                try:
+                    hot_switch_store.decide_request(
+                        auth, session.username, fields["request_id"].strip(),
+                        fields["action"].strip(), fields["note"],
+                    )
+                except HotSwitchConflict:
+                    raise HTTPException(409, "申请状态已变化，请刷新列表。") from None
+                return RedirectResponse(server_switches.PATH, status_code=303)
+
+            return await to_thread(execute)
+
+        @app.post(server_switches.LIVE_APPLY)
+        async def live_switch_apply(request: Request) -> Response:
+            fields = await read_form(request, origin, ("request_id", "send_sighup", "csrf"))
+            token = session_token(request)
+
+            def execute() -> Response:
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                    if session.role not in SWITCH_REQUEST_ROLES or not active_admin(auth.store, session.username):
+                        now = int(auth.clock())
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.SWITCH_APPLY, session.username,
+                            result=AuditResult.DENIED, switch_key="DENIED_ROLE",
+                            switch_reason="role_not_allowed",
+                        ))
+                        rejection = AccessDenied()
+                if rejection is not None:
+                    raise rejection
+                try:
+                    hot_switch_store.apply_request(
+                        auth, session.username, fields["request_id"].strip(),
+                        client=hot_switch_client,
+                        send_sighup=fields["send_sighup"] == "1",
+                    )
+                except HotSwitchConflict:
+                    raise HTTPException(409, "基线 SHA-256 或审批状态不符，拒绝执行。") from None
+                except HotSwitchRejected:
+                    raise HTTPException(400, "宿主机代理拒绝该变更参数。") from None
+                except HotSwitchVerifyFailed:
+                    raise HTTPException(502, "写入后自动读回校验失败，请立即人工核查 switches.env。") from None
+                except HotSwitchUnavailable:
+                    raise HTTPException(503, "热开关代理通道未接入或暂不可用。") from None
+                return RedirectResponse(server_switches.PATH, status_code=303)
+
+            return await to_thread(execute)
+
+        @app.post(server_switches.LIVE_KILL)
+        async def live_switch_kill(request: Request) -> Response:
+            fields = await read_form(request, origin, ("key", "reason", "confirm", "csrf"))
+            token = session_token(request)
+
+            def execute() -> Response:
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                    if session.role not in SWITCH_KILL_ROLES:
+                        now = int(auth.clock())
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.SWITCH_KILL, session.username,
+                            result=AuditResult.DENIED, switch_key="DENIED_ROLE",
+                            switch_reason="role_not_allowed",
+                        ))
+                        rejection = AccessDenied()
+                    elif fields["confirm"] != "1":
+                        now = int(auth.clock())
+                        safe_k = fields["key"].strip()
+                        if not re.fullmatch(r"[A-Z][A-Z0-9_]{1,80}", safe_k):
+                            safe_k = "INVALID_KEY"
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.SWITCH_KILL, session.username,
+                            result=AuditResult.DENIED, switch_key=safe_k,
+                            switch_reason="confirmation_required",
+                        ))
+                        rejection = HTTPException(400, "请勾选确认紧急熔断。")
+                if rejection is not None:
+                    raise rejection
+                try:
+                    hot_switch_store.execute_kill_switch(
+                        auth, session.username, session.role,
+                        switch_key=fields["key"].strip(),
+                        reason=fields["reason"],
+                        client=hot_switch_client,
+                        send_sighup=True,
+                    )
+                except HotSwitchRejected:
+                    raise HTTPException(403, "该开关不支持紧急熔断（例如安全/同意护栏）。") from None
+                except HotSwitchVerifyFailed:
+                    raise HTTPException(502, "熔断写入后读回校验失败，请立即人工核查。") from None
+                except HotSwitchUnavailable:
+                    raise HTTPException(503, "热开关代理通道未接入或暂不可用。") from None
+                return RedirectResponse(server_switches.PATH, status_code=303)
+
+            return await to_thread(execute)
 
     if hk_release:
         def release_action(token: str, fields: dict[str, str] | None = None) -> Response:

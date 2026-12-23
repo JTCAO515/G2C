@@ -478,13 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
-    # Steps count from the newest migration: 008, 007, 006 first, then 005. The batch runs in one transaction.
+    # Steps count from the newest migration: 009, 008, 007, 006 first, then 005. The batch runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=4)
+        migrate(owner, down=True, steps=5)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=4)
+    migrate(owner, down=True, steps=5)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -506,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 008, 007, 006, 005, then 004. They run in one transaction.
+    # Steps count from the newest migration: 009, 008, 007, 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=5)
+        migrate(owner, down=True, steps=6)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=5)
+    migrate(owner, down=True, steps=6)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -555,11 +555,11 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
     with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
-        migrate(owner, down=True, steps=3)
+        migrate(owner, down=True, steps=4)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
-    migrate(owner, down=True, steps=3)
+    migrate(owner, down=True, steps=4)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -701,7 +701,7 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
 
     # Rollback refuses while OW1 roles and Picks rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW1 role"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
 
 
 def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
@@ -774,8 +774,8 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
             PostgresStore(runtime).check_ready()
         db.execute("REVOKE UPDATE (author) ON jt_workbench.picks_change_requests FROM jt_workbench_runtime")
 
-    # Empty v8 rollback to v7 and idempotent reapply.
-    migrate(owner, down=True, steps=1)
+    # Empty v9/v8 rollback to v7 and idempotent reapply.
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -821,6 +821,183 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
 
     # Rollback refuses while Early Access rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="Early Access"):
+        migrate(owner, down=True, steps=2)
+
+
+def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
+    from jt.workbench import feedback_client, hot_switch_client
+
+    store, runtime = prepare(database)
+    owner, _ = database
+    second_admin = "second-admin"
+    ops_user = "ops-user"
+    with store.locked():
+        auth = account_auth(store, 1_799_000_000)
+        store.save_account(Account(second_admin, Role.ADMIN, PasswordHash.make(PASSWORD)))
+        store.save_account(Account(ops_user, Role.OPS, PasswordHash.make(PASSWORD)))
+
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.workbench_v2_ow3_version").fetchall() == [(9,)]
+        # Append-only feedback_audit and switch_audit forbid UPDATE/DELETE/TRUNCATE.
+        for tbl, stmt in (
+            ("feedback_audit", "UPDATE jt_workbench.feedback_audit SET outcome = 'denied'"),
+            ("feedback_audit", "DELETE FROM jt_workbench.feedback_audit"),
+            ("feedback_audit", "TRUNCATE jt_workbench.feedback_audit"),
+            ("switch_audit", "UPDATE jt_workbench.switch_audit SET outcome = 'denied'"),
+            ("switch_audit", "DELETE FROM jt_workbench.switch_audit"),
+            ("switch_audit", "TRUNCATE jt_workbench.switch_audit"),
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(stmt)
+        # Runtime cannot update immutable columns on switch_change_requests.
+        for col in ("request_id", "switch_key", "before_value", "target_value", "baseline_sha256", "reason", "author"):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"UPDATE jt_workbench.switch_change_requests SET {col} = {col}")
+        # DB CHECK: successful export_badcase MUST have consent_verified = true.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.feedback_audit "
+                "(timestamp, actor, action, feedback_ref, consent_verified, failure_tag, outcome) "
+                "VALUES (0, %s, 'export_badcase', %s, false, 'hallucination', 'success')",
+                (ADMIN, "a" * 32),
+            )
+        # DB CHECK: feedback_ref rejects '@' (no plaintext email).
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.audit (timestamp, action, actor, result, feedback_ref) "
+                "VALUES (0, 'feedback_view', %s, 'success', 'alice@example.com')",
+                (ADMIN,),
+            )
+        # DB CHECK: switch_change_requests enforces reviewer <> author and readback_verified on applied.
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.switch_change_requests "
+                "(request_id, switch_key, target_value, baseline_sha256, reason, author, created_at, "
+                "state, reviewer, reviewed_at) "
+                "VALUES (%s, 'CJ_LIO_CARDS', 'on', %s, 'test', %s, 1, 'approved', %s, 2)",
+                ("1" * 32, "a" * 64, ADMIN, ADMIN),
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.switch_change_requests "
+                "(request_id, switch_key, target_value, baseline_sha256, reason, author, created_at, "
+                "state, reviewer, reviewed_at, applied_by, applied_at, applied_sha256, readback_verified) "
+                "VALUES (%s, 'CJ_LIO_CARDS', 'on', %s, 'test', %s, 1, 'applied', %s, 2, %s, 3, %s, false)",
+                ("2" * 32, "a" * 64, ADMIN, second_admin, second_admin, "b" * 64),
+            )
+
+    # check_ready catches unsafe grants on feedback_audit, switch_audit, and switch_change_requests.
+    with psycopg.connect(owner, autocommit=True) as db:
+        for grant, revoke, msg in (
+            ("GRANT UPDATE (note) ON jt_workbench.feedback_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (note) ON jt_workbench.feedback_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (reason) ON jt_workbench.switch_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (reason) ON jt_workbench.switch_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (author) ON jt_workbench.switch_change_requests TO jt_workbench_runtime",
+             "REVOKE UPDATE (author) ON jt_workbench.switch_change_requests FROM jt_workbench_runtime",
+             "workflow column grants"),
+        ):
+            db.execute(grant)
+            with pytest.raises(RuntimeError, match=msg):
+                PostgresStore(runtime).check_ready()
+            db.execute(revoke)
+
+    # Empty v9 rollback to v8 and idempotent reapply.
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+
+    # Transaction audit rule verification on REAL PostgreSQL 17:
+    # Denial audits MUST commit before exceptions propagate!
+    auth = account_auth(store, 1_799_000_000)
+    sw_store = hot_switch_client.HotSwitchStore(pg=store)
+    fb_store = feedback_client.FeedbackAuditStore(pg=store)
+
+    # 1. Hot-switch create_request with client=None raises HotSwitchUnavailable AND commits DENIED audit.
+    with pytest.raises(hot_switch_client.HotSwitchUnavailable):
+        sw_store.create_request(
+            auth, ADMIN, switch_key="CJ_LIO_CARDS", target_value="on", reason="pilot test", client=None,
+        )
+    # 2. Hot-switch kill_switch with disallowed role raises AccessDenied AND commits DENIED audit.
+    with store.locked():
+        store.save_account(Account("viewer-x", Role.AUDITOR, PasswordHash.make(PASSWORD)))
+    with pytest.raises(AccessDenied):
+        sw_store.execute_kill_switch(
+            auth, "viewer-x", Role.AUDITOR, switch_key="CJ_LIO_CARDS", reason="bad role", client=None,
+        )
+    # 3. Seed a pending request and prove self-approval (four-eyes) denial commits in PG 17!
+    req_id = "f" * 32
+    with store.locked():
+        store.ow3_connection().execute(
+            "INSERT INTO jt_workbench.switch_change_requests "
+            "(request_id, switch_key, before_value, target_value, baseline_sha256, reason, author, created_at, state) "
+            "VALUES (%s, 'CJ_LIO_CARDS', 'off', 'on', %s, 'rollout', %s, 1799000000, 'pending')",
+            (req_id, "0" * 64, ADMIN),
+        )
+    with pytest.raises(AccessDenied):
+        sw_store.decide_request(auth, ADMIN, req_id, "approve", "trying self approve")
+    # 4. Feedback export denial via HTTP route commits DENIED audit in PG 17!
+    app = create_app(auth, feedback_audit_store=fb_store, hot_switch_store=sw_store, demo_routes=False)
+    with TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}, follow_redirects=False) as client:
+        tok_aud = new_token()
+        csrf_aud = new_token()
+        with store.locked():
+            store.save_account(Account("auditor-pg", Role.AUDITOR, PasswordHash.make(PASSWORD)))
+            store.save_session(token_digest(tok_aud), Session("auditor-pg", Role.AUDITOR, csrf_aud, 1_799_007_200, 1_799_000_900))
+        client.cookies.set(SESSION_COOKIE, tok_aud)
+        res = client.post(
+            f"/admin/feedback/{'c' * 32}/export",
+            data={"failure_tag": "hallucination", "note": "unauthorized attempt", "confirm": "1", "csrf": csrf_aud},
+        )
+        assert res.status_code == 403
+        # Auth-before-path-ID-format check: malformed ID returns 401 when unauthenticated, 400 when authenticated.
+        client.cookies.clear()
+        assert client.get("/admin/feedback/not-a-valid-hex").status_code == 401
+
+    # Reopen fresh runtime connection to prove every denial audit actually committed.
+    reopened = PostgresStore(runtime)
+    reopened_sw = hot_switch_client.HotSwitchStore(pg=reopened)
+    reopened_fb = feedback_client.FeedbackAuditStore(pg=reopened)
+    with reopened.locked():
+        wb_audits = reopened.audit_events()
+        sw_audits = reopened_sw.recent_audit(limit=50)
+        fb_audits = reopened_fb.recent(limit=50)
+    assert any(
+        ev.action is AuditAction.SWITCH_REQUEST_CREATE and ev.result is AuditResult.DENIED
+        and ev.switch_key == "CJ_LIO_CARDS" and ev.switch_reason == "agent_not_configured"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action is AuditAction.SWITCH_REQUEST_APPROVE and ev.result is AuditResult.DENIED
+        and ev.switch_key == "CJ_LIO_CARDS" and ev.switch_reason == "four_eyes_self_review_denied"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "approve" and ev.outcome == "denied" and ev.reason == "four_eyes_self_review_denied"
+        for ev in sw_audits
+    )
+    assert any(
+        ev.action is AuditAction.SWITCH_KILL and ev.result is AuditResult.DENIED
+        and ev.switch_reason == "role_not_allowed"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action is AuditAction.FEEDBACK_EXPORT and ev.result is AuditResult.DENIED
+        and ev.feedback_reason == "role_not_allowed"
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action == "export_badcase" and ev.outcome == "denied" and ev.note == "role_not_allowed"
+        for ev in fb_audits
+    )
+
+    # Rollback refuses while OW3 rows exist.
+    with pytest.raises(psycopg.errors.RaiseException, match="OW3"):
         migrate(owner, down=True, steps=1)
 
 

@@ -13,11 +13,16 @@ from starlette.datastructures import QueryParams
 
 from . import hk_desk_pages, pages
 from .hk_desk_requests import Desk
+from .hot_switch_client import LiveSwitchSnapshot, SwitchAuditEntry, SwitchChangeRequest
 from .server_switch_review import REASONS, TARGETS, Application, Decision, Receipt, ReviewInbox, State
-from .store import Session, Store
+from .store import Role, Session, Store
 
 PATH = "/admin/server-switches"
 REVIEWS = PATH + "/reviews"
+LIVE_REQUESTS = PATH + "/live/requests"
+LIVE_REVIEWS = PATH + "/live/reviews"
+LIVE_APPLY = PATH + "/live/apply"
+LIVE_KILL = PATH + "/live/kill"
 PAGE_SIZE = 12
 
 
@@ -98,8 +103,174 @@ def _detail(item: Entry, status: str, evidence: str, actions: str) -> str:
         </section>"""
 
 
-def catalogue_page(session: Session, params: QueryParams, now: float,
-                   inbox: ReviewInbox | None, *, applicant: bool, hk: Desk | None = None) -> HTMLResponse:
+def _live_banner(
+    *,
+    configured: bool,
+    live: LiveSwitchSnapshot | None,
+) -> str:
+    if not configured:
+        return (
+            '<section class="panel dash-unavailable sw-live-banner" role="status">'
+            '<strong>在线读回通道未接入</strong>'
+            '<p class="muted">当前未配置 <code>JT_WORKBENCH_HOT_SWITCH_SOCKET</code>（默认关闭）。'
+            '保留离线目录审阅功能；接入 <code>HOT-SWITCH-AGENT.1</code> 后展示真实 <code>switches.env</code> 生效值、'
+            'SHA-256 摘要、容器加载时间、双人复核原子热更新与紧急熔断。</p></section>'
+        )
+    if live is None:
+        return (
+            '<section class="panel dash-unavailable dash-unavailable-err sw-live-banner" role="alert">'
+            '<strong>在线读回通道暂不可用（fail-closed）</strong>'
+            '<p class="muted">已配置热开关代理通道但读取超时或被拒绝。请检查宿主机 <code>hot_switch_agent</code> '
+            '状态与目录权限后刷新；当前仅保留离线目录审阅。</p></section>'
+        )
+    api_info = live.containers.get("api")
+    worker_info = live.containers.get("worker")
+    api_ts = api_info.loaded_at if (api_info and api_info.loaded_at) else "未知"
+    worker_ts = worker_info.loaded_at if (worker_info and worker_info.loaded_at) else "未知"
+    return (
+        '<section class="panel sw-live-banner" aria-label="线上热开关实时状态">'
+        f'<div><strong>线上 <code>switches.env</code> 已接入</strong> · '
+        f'文件摘要 <code>{escape(live.sha256[:16])}…</code> · '
+        f'已登记生效键 <strong>{len(live.values)}</strong> 项 · '
+        f'更新时间 <code>{escape(live.updated_at or "文件未创建")}</code></div>'
+        f'<div class="muted">API 容器加载时间 <code>{escape(api_ts)}</code> · '
+        f'Worker 容器加载时间 <code>{escape(worker_ts)}</code> · '
+        f'允许熔断开关 <strong>{len(live.killable)}</strong> 项 · '
+        f'SIGHUP 热重载 {"已启用" if live.reload_enabled else "仅写文件（未启 SIGHUP）"}</div>'
+        '</section>'
+    )
+
+
+def _live_controls(
+    session: Session,
+    item: Entry,
+    *,
+    live_configured: bool,
+    live: LiveSwitchSnapshot | None,
+    can_request: bool,
+    can_kill: bool,
+) -> str:
+    parts: list[str] = []
+    if item.route == "条件热更或重建" and can_request and live_configured and live is not None:
+        current_val = live.values.get(item.key, "")
+        parts.append(f'''
+          <form class="sw-live-form" method="post" action="{LIVE_REQUESTS}">
+            <h3>发起热开关变更申请（需双人复核）</h3>
+            {pages.csrf_field(session.csrf)}
+            <input type="hidden" name="key" value="{escape(item.key)}">
+            <label>目标值（经 <code>hot_switches.py</code> 严格校验）
+              <input name="value" maxlength="4096" required value="{escape(current_val)}" placeholder="例如：on / off / 1 / 0 / JSON 列表">
+            </label>
+            <label>变更理由（必填）
+              <input name="reason" maxlength="200" required placeholder="例如：按灰度计划开启 2 个试点账号">
+            </label>
+            <button type="submit">提交变更申请（待第二人复核）</button>
+          </form>''')
+    if can_kill and live_configured and live is not None and item.key in live.killable:
+        parts.append(f'''
+          <form class="sw-kill-form" method="post" action="{LIVE_KILL}">
+            <h3>紧急熔断（Kill Switch）</h3>
+            <p class="muted">强制将此开关回落至安全关闭态（<code>off</code> / <code>0</code>），写入双边不可篡改审计并自动读回校验。</p>
+            {pages.csrf_field(session.csrf)}
+            <input type="hidden" name="key" value="{escape(item.key)}">
+            <label>熔断原因（必填，严禁填邮箱）
+              <input name="reason" maxlength="200" required placeholder="例如：线上告警激增，立即止血">
+            </label>
+            <label class="fb-confirm">
+              <input type="checkbox" name="confirm" value="1" required> 我确认立即执行紧急熔断回落至安全关闭态。
+            </label>
+            <button type="submit" class="danger">执行紧急熔断</button>
+          </form>''')
+    return "".join(parts)
+
+
+def _live_requests_panel(
+    session: Session,
+    requests: tuple[SwitchChangeRequest, ...],
+    audits: tuple[SwitchAuditEntry, ...],
+    *,
+    live_configured: bool,
+    can_manage: bool,
+) -> str:
+    req_rows = []
+    for req in requests:
+        actions = "—"
+        if can_manage and req.state == "pending":
+            if session.username == req.author:
+                actions = (
+                    f'<form class="sw-inline-form" method="post" action="{LIVE_REVIEWS}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    f'<input type="hidden" name="request_id" value="{escape(req.request_id)}">'
+                    f'<input type="hidden" name="note" value="author_cancelled">'
+                    f'<button type="submit" class="secondary" name="action" value="cancel">撤销</button>'
+                    '</form>'
+                )
+            else:
+                actions = (
+                    f'<form class="sw-inline-form" method="post" action="{LIVE_REVIEWS}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    f'<input type="hidden" name="request_id" value="{escape(req.request_id)}">'
+                    f'<input name="note" maxlength="200" placeholder="复核意见（驳回必填）">'
+                    f'<button type="submit" name="action" value="approve">批准</button>'
+                    f'<button type="submit" class="secondary" name="action" value="reject">驳回</button>'
+                    '</form>'
+                )
+        elif can_manage and req.state == "approved" and session.username != req.author:
+            if live_configured:
+                actions = (
+                    f'<form class="sw-inline-form" method="post" action="{LIVE_APPLY}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    f'<input type="hidden" name="request_id" value="{escape(req.request_id)}">'
+                    f'<label class="fb-confirm"><input type="checkbox" name="send_sighup" value="1" checked> 发送 SIGHUP 热重载</label>'
+                    f'<button type="submit">执行热更新（原子写+读回）</button>'
+                    '</form>'
+                )
+            else:
+                actions = '<span class="muted">代理未接入</span>'
+        req_rows.append(
+            f'<tr><td><code>{escape(req.request_id[:8])}</code></td>'
+            f'<td><code>{escape(req.switch_key)}</code></td>'
+            f'<td><code>{escape(req.before_value or "（未设）")}</code> → <code>{escape(req.target_value)}</code></td>'
+            f'<td><code>{escape(req.author)}</code> / <code>{escape(req.reviewer or "—")}</code></td>'
+            f'<td><code>{escape(req.state)}</code>{" · 已读回" if req.readback_verified else ""}</td>'
+            f'<td>{escape(req.reason)}</td>'
+            f'<td>{actions}</td></tr>'
+        )
+
+    audit_rows = "".join(
+        f'<tr><td>{a.timestamp}</td><td><code>{escape(a.actor)}</code></td>'
+        f'<td><code>{escape(a.action)}</code></td><td><code>{escape(a.switch_key)}</code></td>'
+        f'<td><code>{escape(a.target_value or "—")}</code></td>'
+        f'<td>{"是" if a.readback_verified else "否"}</td>'
+        f'<td><code>{escape(a.outcome)}</code></td><td>{escape(a.reason)}</td></tr>'
+        for a in audits
+    )
+    return f'''
+      <section class="panel table-panel sw-live-panel" aria-label="热开关双人复核变更单">
+        <div class="fc-count"><strong>在线灰度双人复核队列</strong>（强制 <code>author != reviewer</code>，基线 SHA-256 锁定 + 原子写入 + 自动读回）</div>
+        <table><thead><tr>
+          <th scope="col">单号</th><th scope="col">开关</th><th scope="col">变更</th>
+          <th scope="col">申请人 / 复核人</th><th scope="col">状态</th><th scope="col">理由</th><th scope="col">操作</th>
+        </tr></thead><tbody>{"".join(req_rows) or '<tr><td colspan="7">暂无在线变更申请。</td></tr>'}</tbody></table>
+      </section>
+      <section class="panel table-panel sw-live-panel" aria-label="热开关执行与熔断审计">
+        <div class="fc-count"><strong>热开关变更与紧急熔断审计</strong>（只追加不可篡改）</div>
+        <table><thead><tr>
+          <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
+          <th scope="col">开关</th><th scope="col">目标值</th><th scope="col">读回校验</th>
+          <th scope="col">结果</th><th scope="col">理由</th>
+        </tr></thead><tbody>{audit_rows or '<tr><td colspan="8">暂无执行或熔断审计记录。</td></tr>'}</tbody></table>
+      </section>'''
+
+
+def catalogue_page(
+    session: Session, params: QueryParams, now: float,
+    inbox: ReviewInbox | None, *, applicant: bool, hk: Desk | None = None,
+    live_configured: bool = False, live: LiveSwitchSnapshot | None = None,
+    live_requests: tuple[SwitchChangeRequest, ...] | None = None,
+    live_audits: tuple[SwitchAuditEntry, ...] | None = None,
+    live_notice: str = "", live_error: str = "", status_code: int = 200,
+) -> HTMLResponse:
     filters = {name: params.get(name, "").strip() for name in (*FILTERS, "q")}
     raw_page = params.get("page", "1")
     if (len(params.multi_items()) != len(params) or set(params) - {*filters, "page", "key"}
@@ -114,6 +285,14 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
     for item in ENTRIES:
         receipt = receipts.get(item.key)
         status = receipt.current(now) if receipt else State.UNKNOWN
+        if live is not None and item.key in live.values:
+            val = live.values[item.key]
+            if val in ("on", "1"):
+                status = State.ON
+            elif val in ("off", "0"):
+                status = State.OFF
+            else:
+                status = State.PARTIAL
         if hk and item.key in hk_desk_pages.ROLES:
             status, _ = hk_desk_pages.reading(hk, item.key)
         if (item.matches(filters["q"])
@@ -148,11 +327,23 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
             receipt = receipts.get(item.key)
             evidence = receipt.evidence(now) if receipt else "尚未接入"
             actions = _review_controls(session, inbox if applicant else None, receipt, requests.get(item.key), status)
+            if live is not None:
+                if item.key in live.values:
+                    evidence = f"线上 switches.env 生效值 = {live.values[item.key]}（SHA-256 {live.sha256[:12]}…）"
+                elif item.route == "条件热更或重建":
+                    evidence = f"线上 switches.env 未显式设置（SHA-256 {live.sha256[:12]}…）"
             if hk and item.key in hk_desk_pages.ROLES:
                 _, evidence = hk_desk_pages.reading(hk, item.key)
                 if item.key in TARGETS:
                     actions = f'<a href="{hk_desk_pages.PATH}">查看香港 Beta 申请与回执</a>'
-            detail = _detail(item, status, evidence, actions)
+            live_btns = _live_controls(
+                session, item,
+                live_configured=live_configured,
+                live=live,
+                can_request=session.role is Role.ADMIN and live_requests is not None,
+                can_kill=session.role in (Role.ADMIN, Role.OPS) and live_requests is not None,
+            )
+            detail = _detail(item, status, evidence, actions + live_btns)
     links = []
     if number > 1:
         links.append(f'<a href="{_link(filters, number - 1)}">上一页</a>')
@@ -172,13 +363,30 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
             <span>本地合成演练 · 回执与申请仅保留在本次进程。</span>
             <a href="{REVIEWS}">开关审批与历史 · {pending} 项待办 →</a>
           </div>"""
+    live_section = ""
+    if live_requests is not None:
+        live_section = _live_banner(configured=live_configured, live=live)
+    live_bottom = ""
+    if live_requests is not None and live_audits is not None:
+        live_bottom = _live_requests_panel(
+            session, live_requests, live_audits,
+            live_configured=live_configured,
+            can_manage=session.role is Role.ADMIN,
+        )
+    flash = ""
+    if live_notice:
+        flash += f'<p class="notice" role="status">{escape(live_notice)}</p>'
+    if live_error:
+        flash += f'<p class="error" role="alert">{escape(live_error)}</p>'
     mode = " is-selected" if requested or len(matches) == 1 else ""
     return pages.page("服务器功能开关", f"""
       <div class="switch-heading">
         <h1>服务器功能开关</h1>
         <span>服务端及相关控制 {len(ENTRIES) - count_ios}　·　iOS 依赖 {count_ios}</span>
       </div>
+      {flash}
       {banner}
+      {live_section}
       {_form(filters)}
       <div class="switch-layout{mode}">
         <section class="panel switch-list" aria-label="开关目录">
@@ -187,7 +395,8 @@ def catalogue_page(session: Session, params: QueryParams, now: float,
         </section>
         {detail}
       </div>
-    """, session=session)
+      {live_bottom}
+    """, session=session, status=status_code)
 
 
 def detail_url(key: str) -> str:
