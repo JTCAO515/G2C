@@ -49,6 +49,8 @@ export type VisaOutcomeCode =
   | 'visa_free_30d_plus_transit'
   | 'transit_240h'
   | 'transit_conditional'
+  | 'transit_conditional_check_official'
+  | 'transit_roundtrip_check_official'
   | 'visa_required_roundtrip'
   | 'visa_required_long_stay'
   | 'check_official';
@@ -219,8 +221,9 @@ export function evaluateVisaEligibility(
     }
 
     if (onward === 'no') {
+      const checkBilateral = country.otherwise === 'check_official';
       return {
-        code: 'visa_required_roundtrip',
+        code: checkBilateral ? 'transit_roundtrip_check_official' : 'visa_required_roundtrip',
         countryCode: country.code,
         countryNameEn: country.name.en,
         stayDays,
@@ -237,8 +240,9 @@ export function evaluateVisaEligibility(
     }
 
     if (onward === 'unsure') {
+      const checkBilateral = country.otherwise === 'check_official';
       return {
-        code: 'transit_conditional',
+        code: checkBilateral ? 'transit_conditional_check_official' : 'transit_conditional',
         countryCode: country.code,
         countryNameEn: country.name.en,
         stayDays,

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { buildCompareJsonLd, canonicalUrl } from '../../data/seo';
+import {
+  CITY_COMPARISONS,
+  getAttractionsForCity,
+  getCity,
+  getCityMetroNotes,
+} from '../../lib/city-data';
+import { estimateDoorToDoor, formatMinutesRange } from '../../lib/train-vs-flight';
+
+export function getStaticPaths() {
+  return CITY_COMPARISONS.map((cmp) => ({
+    params: { slug: cmp.slug },
+    props: { cmp },
+  }));
+}
+
+const { cmp } = Astro.props;
+const siteCopy = COPY.en;
+const cityA = getCity(cmp.cityA);
+const cityB = getCity(cmp.cityB);
+const ticketsA = getAttractionsForCity(cmp.cityA);
+const ticketsB = getAttractionsForCity(cmp.cityB);
+const metroA = getCityMetroNotes(cmp.cityA)[0];
+const metroB = getCityMetroNotes(cmp.cityB)[0];
+const corridorEst = cmp.corridorId ? estimateDoorToDoor(cmp.corridorId) : null;
+const topA = cityA.places.filter((p) => p.category === 'attraction').slice(0, 3).map((p) => p.name_en).join(', ');
+const topB = cityB.places.filter((p) => p.category === 'attraction').slice(0, 3).map((p) => p.name_en).join(', ');
+
+const canonical = canonicalUrl(`/compare/${cmp.slug}`);
+const jsonLd = buildCompareJsonLd({
+  slug: cmp.slug,
+  title: cmp.title,
+  description: cmp.seoDescription,
+  dateModified: '2026-12-23',
+  faqs: cmp.faqs,
+});
+---
+<BaseLayout
+  locale="en"
+  title={cmp.seoTitle}
+  description={cmp.seoDescription}
+  canonical={canonical}
+  ogTitle={cmp.title}
+  ogDescription={cmp.seoDescription}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <a href="/compare">Compare</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{cityA.name_en} vs {cityB.name_en}</span>
+    </nav>
+
+    <article class="doc-card">
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Lio decision card</span>
+        <span class="verified-chip">Snapshot-verified · 2026-12-23</span>
+      </div>
+
+      <h1>{cmp.title}</h1>
+      <p class="doc-lede">{cmp.summary}</p>
+
+      <aside class="decision-box" aria-labelledby="decision-pick-title">
+        <span class="card-kicker verified">One default pick</span>
+        <h2 id="decision-pick-title">{cmp.defaultPickHeadline}</h2>
+        <ul class="doc-list">
+          {cmp.reasons.map((r) => <li>{r}</li>)}
+        </ul>
+        <p style="margin:6px 0 0;"><strong>Trade-off:</strong> {cmp.tradeoff}</p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>Side-by-side verified snapshot comparison</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>{cityA.name_en} ({cityA.name_zh})</th>
+                <th>{cityB.name_en} ({cityB.name_zh})</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Best fit</td>
+                <td>{cmp.bestForA}</td>
+                <td>{cmp.bestForB}</td>
+              </tr>
+              <tr>
+                <td>Curated places (LioPlaces)</td>
+                <td>{cityA.counts.total}</td>
+                <td>{cityB.counts.total}</td>
+              </tr>
+              <tr>
+                <td>Attractions / Food / Hubs</td>
+                <td>{cityA.counts.attraction} / {cityA.counts.food} / {cityA.counts.hub}</td>
+                <td>{cityB.counts.attraction} / {cityB.counts.food} / {cityB.counts.hub}</td>
+              </tr>
+              <tr>
+                <td>Verified passport ticket rules</td>
+                <td>{ticketsA.length} venues</td>
+                <td>{ticketsB.length} venues</td>
+              </tr>
+              <tr>
+                <td>Featured curated attractions</td>
+                <td>{topA}</td>
+                <td>{topB}</td>
+              </tr>
+              <tr>
+                <td>Verified metro payment rule</td>
+                <td>{metroA ? metroA.text_en : 'Check station counters & displayed logos'}</td>
+                <td>{metroB ? metroB.text_en : 'Check station counters & displayed logos'}</td>
+              </tr>
+              {corridorEst && (
+                <tr>
+                  <td>Door-to-door rail vs flight (est.)</td>
+                  <td colspan="2">
+                    Rail: {formatMinutesRange(corridorEst.railTotalMin)} · Flight: {formatMinutesRange(corridorEst.flightTotalMin)} —{' '}
+                    <a href={`/tools/china-train-vs-flight?pair=${cmp.corridorId}`}>open interactive estimator →</a>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p class="result-meta" style="margin-top:8px;">
+          Note: Ticket prices and hotel rates are intentionally omitted rather than guessed — confirm live pricing on official venue channels, 12306 or Trip.com.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {cmp.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>Next planning steps</h2>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href={`/cities/${cityA.slug}`}>{cityA.name_en} city guide →</a>
+          <a class="btn btn-primary btn-sm" href={`/cities/${cityB.slug}`}>{cityB.name_en} city guide →</a>
+          <a class="btn btn-glass btn-sm" href="/tickets">15 ticket rules</a>
+          <a class="btn btn-glass btn-sm" href="/tools/china-train-vs-flight">Train vs flight</a>
+          <a class="btn btn-glass btn-sm" href="/compare">All comparisons</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

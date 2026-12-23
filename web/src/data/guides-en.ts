@@ -76,6 +76,11 @@ export const GUIDES_EN: GuideEntry[] = [
         },
       },
     ],
+    relatedTool: {
+      href: '/tools/alipay-wechat-fee-calculator',
+      label: 'Try the free Alipay & Weixin Pay Fee Calculator',
+      desc: 'Calculate Tenpay’s verified RMB 200 / 3% rule, run an optional Alipay simulation and check off pre-trip setup steps.',
+    },
     faqs: [
       {
         q: 'Can I use Weixin Pay or Alipay without a Chinese bank account?',
@@ -303,6 +308,11 @@ export const GUIDES_EN: GuideEntry[] = [
         ],
       },
     ],
+    relatedTool: {
+      href: '/tools/china-train-vs-flight',
+      label: 'Compare High-Speed Train vs Flight door-to-door',
+      desc: 'See realistic total travel times across 15 major China corridors (including Guangzhou ↔ Hong Kong West Kowloon).',
+    },
     faqs: [
       {
         q: 'Do I need to print a paper train ticket in mainland China?',

@@ -113,8 +113,11 @@ export function alternateLinksForHome() {
   ];
 }
 
-export const GUIDE_LOCALES = ['en', 'ja', 'ko'] as const;
+export const GUIDE_LOCALES = ['en', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
 export type GuideLocaleCode = (typeof GUIDE_LOCALES)[number];
+
+export const TOOL_LOCALES = ['en', 'ja', 'ko'] as const;
+export type ToolLocaleCode = (typeof TOOL_LOCALES)[number];
 
 export function localizedSubpath(locale: GuideLocaleCode, subpath: string): string {
   const clean = subpath.startsWith('/') ? subpath : `/${subpath}`;
@@ -432,7 +435,7 @@ export function buildGuideIndexJsonLd(params: {
 }
 
 export function buildToolJsonLd(params: {
-  locale: GuideLocaleCode;
+  locale: ToolLocaleCode;
   slug: string;
   title: string;
   description: string;
@@ -495,7 +498,7 @@ export function buildToolJsonLd(params: {
 }
 
 export function buildToolsIndexJsonLd(params: {
-  locale: GuideLocaleCode;
+  locale: ToolLocaleCode;
   title: string;
   description: string;
   toolsLabel: string;
@@ -534,6 +537,194 @@ export function buildToolsIndexJsonLd(params: {
           { '@type': 'ListItem', position: 1, name: 'Go2China', item: homeUrl },
           { '@type': 'ListItem', position: 2, name: params.toolsLabel, item: pageUrl },
         ],
+      },
+    ],
+  };
+}
+
+export function buildCollectionJsonLd(params: {
+  path: string;
+  title: string;
+  description: string;
+  sectionLabel: string;
+  items: Array<{ name: string; url: string }>;
+}) {
+  const pageUrl = canonicalUrl(params.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#collection`,
+        url: pageUrl,
+        name: params.title,
+        description: params.description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: params.items.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.name,
+            url: item.url,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: params.sectionLabel, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildCityJsonLd(params: {
+  slug: string;
+  cityEn: string;
+  cityZh: string;
+  title: string;
+  description: string;
+  attractions: string[];
+}) {
+  const pageUrl = canonicalUrl(`/cities/${params.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'TouristDestination',
+        '@id': `${pageUrl}#destination`,
+        url: pageUrl,
+        name: params.cityEn,
+        alternateName: params.cityZh,
+        description: params.description,
+        containedInPlace: {
+          '@type': 'Country',
+          name: 'China',
+        },
+        touristType: 'International visitors',
+        includesAttraction: params.attractions.slice(0, 12).map((name) => ({
+          '@type': 'TouristAttraction',
+          name,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Cities', item: canonicalUrl('/cities') },
+          { '@type': 'ListItem', position: 3, name: params.cityEn, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildAttractionTicketJsonLd(params: {
+  slug: string;
+  nameEn: string;
+  nameZh: string;
+  cityEn: string;
+  title: string;
+  description: string;
+  dateModified: string;
+  officialUrl: string;
+  faqs: Array<{ q: string; a: string }>;
+}) {
+  const pageUrl = canonicalUrl(`/tickets/${params.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'TouristAttraction',
+        '@id': `${pageUrl}#attraction`,
+        url: pageUrl,
+        name: params.nameEn,
+        alternateName: params.nameZh,
+        description: params.description,
+        sameAs: params.officialUrl,
+        containedInPlace: {
+          '@type': 'City',
+          name: params.cityEn,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tickets', item: canonicalUrl('/tickets') },
+          { '@type': 'ListItem', position: 3, name: params.nameEn, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: 'en',
+        mainEntity: params.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildCompareJsonLd(params: {
+  slug: string;
+  title: string;
+  description: string;
+  dateModified: string;
+  faqs: Array<{ q: string; a: string }>;
+}) {
+  const pageUrl = canonicalUrl(`/compare/${params.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'Article',
+        '@id': `${pageUrl}#article`,
+        url: pageUrl,
+        headline: params.title,
+        description: params.description,
+        inLanguage: 'en',
+        datePublished: '2026-12-23',
+        dateModified: params.dateModified,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntityOfPage: pageUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Compare', item: canonicalUrl('/compare') },
+          { '@type': 'ListItem', position: 3, name: params.title, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${pageUrl}#article` },
+        mainEntity: params.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
       },
     ],
   };

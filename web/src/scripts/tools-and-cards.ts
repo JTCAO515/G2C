@@ -2,6 +2,8 @@
 // 1) Embedded Chinese food allergy & diet card widget
 // 2) China visa-free & 240-hour transit eligibility checker
 // 3) China attraction ticket release countdown & pure frontend .ics export
+// 4) Alipay & Weixin Pay foreign-card fee calculator + pre-trip checklist
+// 5) China 14-city high-speed train vs flight door-to-door estimator
 //
 // Security invariant: ZERO innerHTML / outerHTML / document.write / eval. All DOM writes use
 // textContent and createElement.
@@ -14,6 +16,8 @@ import {
   type AttractionRule,
 } from '../lib/ticket-calculator';
 import { buildTicketReleaseIcs } from '../lib/ics';
+import { calculatePaymentFees } from '../lib/payment-fee';
+import { estimateDoorToDoor, formatMinutesRange, type CorridorHubPair } from '../lib/train-vs-flight';
 
 function clearChildren(el: HTMLElement) {
   while (el.firstChild) {
@@ -251,6 +255,12 @@ function initTicketCalculator() {
     dateEl.value = shiftIsoDate(todayInBeijing(), 10) || todayInBeijing();
   }
 
+  // Support deep links from /tickets/[attraction] -> ?attraction=<ruleId>
+  const requestedAttraction = new URLSearchParams(window.location.search).get('attraction');
+  if (selectEl && requestedAttraction && rules.some((r) => r.id === requestedAttraction)) {
+    selectEl.value = requestedAttraction;
+  }
+
   let currentIcsPayload: { filename: string; content: string } | null = null;
   let timerId: number | null = null;
 
@@ -386,10 +396,229 @@ function initTicketCalculator() {
   }, 60000);
 }
 
+function initFeeCalculator() {
+  const root = document.querySelector<HTMLElement>('[data-fee-tool]');
+  if (!root) return;
+
+  const labelsEl = document.querySelector<HTMLScriptElement>('#fee-labels-data');
+  if (!labelsEl?.textContent) return;
+  const labels = JSON.parse(labelsEl.textContent) as {
+    weixinWaivedLabel: string;
+    weixinChargedLabel: string;
+    weixinSplitBody: string;
+    alipaySimLabel: string;
+    alipayUnverifiedText: string;
+    bankFxResultLabel: string;
+    totalEstimateLabel: string;
+    checklistProgressSuffix: string;
+  };
+
+  const amountInput = root.querySelector<HTMLInputElement>('#fee-amount');
+  const fxInput = root.querySelector<HTMLInputElement>('#fee-bank-fx');
+  const simToggle = root.querySelector<HTMLInputElement>('#fee-sim-toggle');
+  const simFields = root.querySelector<HTMLElement>('#fee-sim-fields');
+  const simThreshold = root.querySelector<HTMLInputElement>('#fee-sim-threshold');
+  const simRate = root.querySelector<HTMLInputElement>('#fee-sim-rate');
+  const calcBtn = root.querySelector<HTMLButtonElement>('#fee-calc-btn');
+  const weixinCard = root.querySelector<HTMLElement>('#fee-weixin-card');
+  const weixinTotal = root.querySelector<HTMLElement>('#fee-weixin-total');
+  const weixinDetail = root.querySelector<HTMLElement>('#fee-weixin-detail');
+  const weixinFx = root.querySelector<HTMLElement>('#fee-weixin-fx');
+  const weixinSplit = root.querySelector<HTMLElement>('#fee-weixin-split');
+  const alipayCard = root.querySelector<HTMLElement>('#fee-alipay-card');
+  const alipayTotal = root.querySelector<HTMLElement>('#fee-alipay-total');
+  const alipayDetail = root.querySelector<HTMLElement>('#fee-alipay-detail');
+
+  const compute = () => {
+    const simOn = Boolean(simToggle?.checked);
+    if (simFields) simFields.hidden = !simOn;
+
+    const res = calculatePaymentFees({
+      amountRmb: Number(amountInput?.value),
+      bankFxRatePct: Number(fxInput?.value),
+      alipayCustomEnabled: simOn,
+      alipayCustomThresholdRmb: Number(simThreshold?.value),
+      alipayCustomRatePct: Number(simRate?.value),
+    });
+
+    if (!res.valid) {
+      if (weixinTotal) weixinTotal.textContent = '—';
+      if (alipayTotal) alipayTotal.textContent = '—';
+      return;
+    }
+
+    if (weixinCard) weixinCard.dataset.tone = res.weixin.waived ? 'ok' : 'warn';
+    if (weixinTotal) weixinTotal.textContent = `${labels.totalEstimateLabel}: ¥${res.weixin.totalRmb.toFixed(2)}`;
+    if (weixinDetail) {
+      weixinDetail.textContent = res.weixin.waived
+        ? `${labels.weixinWaivedLabel}: ¥0.00`
+        : `${labels.weixinChargedLabel}: ¥${res.weixin.appFeeRmb.toFixed(2)}`;
+    }
+    if (weixinFx) {
+      weixinFx.textContent = `${labels.bankFxResultLabel}: ¥${res.bankFxFeeRmb.toFixed(2)}`;
+    }
+    if (weixinSplit) {
+      weixinSplit.textContent = res.weixin.waived
+        ? `1 × ¥${res.amountRmb.toFixed(2)} (¥0.00 fee)`
+        : `${labels.weixinSplitBody} ${res.weixin.splitCount} bills ≤ ¥200 → est. ¥${res.weixin.splitSavingsRmb.toFixed(2)} app fee difference`;
+    }
+
+    if (res.alipaySimulation) {
+      if (alipayCard) alipayCard.dataset.tone = 'info';
+      if (alipayTotal) alipayTotal.textContent = `${labels.totalEstimateLabel}: ¥${res.alipaySimulation.totalRmb.toFixed(2)}`;
+      if (alipayDetail) {
+        alipayDetail.textContent = `${labels.alipaySimLabel} (≤ ¥${res.alipaySimulation.thresholdRmb} waived, else ${res.alipaySimulation.ratePct}%): ¥${res.alipaySimulation.appFeeRmb.toFixed(2)}`;
+      }
+    } else {
+      if (alipayCard) alipayCard.dataset.tone = 'info';
+      if (alipayTotal) alipayTotal.textContent = '—';
+      if (alipayDetail) alipayDetail.textContent = labels.alipayUnverifiedText;
+    }
+  };
+
+  calcBtn?.addEventListener('click', compute);
+  amountInput?.addEventListener('input', compute);
+  fxInput?.addEventListener('input', compute);
+  simToggle?.addEventListener('change', compute);
+  simThreshold?.addEventListener('input', compute);
+  simRate?.addEventListener('input', compute);
+  compute();
+
+  const checklist = root.querySelector<HTMLElement>('[data-payment-checklist]');
+  const progress = root.querySelector<HTMLElement>('#payment-checklist-progress');
+  if (checklist && progress) {
+    const boxes = Array.from(checklist.querySelectorAll<HTMLInputElement>('[data-check-item]'));
+    const updateCount = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      progress.textContent = `${done} / ${boxes.length} ${labels.checklistProgressSuffix}`;
+    };
+    boxes.forEach((b) => b.addEventListener('change', updateCount));
+    updateCount();
+  }
+}
+
+function initTransitEstimator() {
+  const root = document.querySelector<HTMLElement>('[data-transit-tool]');
+  if (!root) return;
+
+  const dataEl = document.querySelector<HTMLScriptElement>('#transit-corridors-data');
+  const labelsEl = document.querySelector<HTMLScriptElement>('#transit-labels-data');
+  if (!dataEl?.textContent || !labelsEl?.textContent) return;
+
+  const corridors = JSON.parse(dataEl.textContent) as CorridorHubPair[];
+  const labels = JSON.parse(labelsEl.textContent) as {
+    pickRailBadge: string;
+    pickFlightBadge: string;
+    pickEitherBadge: string;
+    breakdownToHub: string;
+    breakdownBuffer: string;
+    breakdownInTransit: string;
+    breakdownFromHub: string;
+    hkNote: string;
+    cityGuideLinkPrefix: string;
+  };
+
+  const selectEl = root.querySelector<HTMLSelectElement>('#transit-corridor');
+  const bufferEl = root.querySelector<HTMLSelectElement>('#transit-buffer');
+  const swapBtn = root.querySelector<HTMLButtonElement>('#transit-swap-btn');
+  const dirLabel = root.querySelector<HTMLElement>('#transit-direction-label');
+  const badgeEl = root.querySelector<HTMLElement>('#transit-pick-badge');
+  const railTotal = root.querySelector<HTMLElement>('#transit-rail-total');
+  const railHubs = root.querySelector<HTMLElement>('#transit-rail-hubs');
+  const railBreak = root.querySelector<HTMLElement>('#transit-rail-breakdown');
+  const flightTotal = root.querySelector<HTMLElement>('#transit-flight-total');
+  const flightHubs = root.querySelector<HTMLElement>('#transit-flight-hubs');
+  const flightBreak = root.querySelector<HTMLElement>('#transit-flight-breakdown');
+  const hkNote = root.querySelector<HTMLElement>('#transit-hk-note');
+  const reasonsUl = root.querySelector<HTMLUListElement>('#transit-reasons');
+  const tradeoffEl = root.querySelector<HTMLElement>('#transit-tradeoff');
+  const cityLinks = root.querySelector<HTMLElement>('#transit-city-links');
+
+  const requestedPair = new URLSearchParams(window.location.search).get('pair');
+  if (selectEl && requestedPair && corridors.some((c) => c.id === requestedPair)) {
+    selectEl.value = requestedPair;
+  }
+
+  let reversed = false;
+
+  const render = () => {
+    if (!selectEl) return;
+    const est = estimateDoorToDoor(selectEl.value, {
+      reversed,
+      relaxedBuffer: bufferEl?.value === 'relaxed',
+    });
+    if (!est) return;
+
+    const c = est.corridor;
+    if (dirLabel) dirLabel.textContent = `${est.originName} → ${est.destName}`;
+    if (badgeEl) {
+      badgeEl.textContent =
+        c.defaultPick === 'rail'
+          ? labels.pickRailBadge
+          : c.defaultPick === 'flight'
+            ? labels.pickFlightBadge
+            : labels.pickEitherBadge;
+    }
+    if (railTotal) railTotal.textContent = formatMinutesRange(est.railTotalMin);
+    if (railHubs) {
+      railHubs.textContent = reversed
+        ? `${c.railStationsB} → ${c.railStationsA}`
+        : `${c.railStationsA} → ${c.railStationsB}`;
+    }
+    if (railBreak) {
+      railBreak.textContent = `${labels.breakdownToHub} ${est.railBreakdown.toHub}m · ${labels.breakdownBuffer} ${est.railBreakdown.buffer}m · ${labels.breakdownInTransit} ${formatMinutesRange(est.railBreakdown.transit)} · ${labels.breakdownFromHub} ${est.railBreakdown.fromHub}m`;
+    }
+    if (flightTotal) flightTotal.textContent = formatMinutesRange(est.flightTotalMin);
+    if (flightHubs) {
+      flightHubs.textContent = reversed
+        ? `${c.airportsB} → ${c.airportsA}`
+        : `${c.airportsA} → ${c.airportsB}`;
+    }
+    if (flightBreak) {
+      flightBreak.textContent = `${labels.breakdownToHub} ${est.flightBreakdown.toHub}m · ${labels.breakdownBuffer} ${est.flightBreakdown.buffer}m · ${labels.breakdownInTransit} ${formatMinutesRange(est.flightBreakdown.transit)} · ${labels.breakdownFromHub} ${est.flightBreakdown.fromHub}m`;
+    }
+    if (hkNote) hkNote.hidden = !c.crossBorderHk;
+    if (reasonsUl) {
+      clearChildren(reasonsUl);
+      for (const r of c.reasons) {
+        const li = document.createElement('li');
+        li.textContent = r;
+        reasonsUl.appendChild(li);
+      }
+    }
+    if (tradeoffEl) tradeoffEl.textContent = c.tradeoff;
+    if (cityLinks) {
+      clearChildren(cityLinks);
+      const pairs: Array<[string, string]> = [[c.cityA, c.cityAName]];
+      if (c.cityB !== 'hong-kong') pairs.push([c.cityB, c.cityBName]);
+      for (const [slug, name] of pairs) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-glass btn-sm';
+        a.href = `/cities/${slug}`;
+        a.textContent = `${labels.cityGuideLinkPrefix} ${name} →`;
+        cityLinks.appendChild(a);
+      }
+    }
+  };
+
+  swapBtn?.addEventListener('click', () => {
+    reversed = !reversed;
+    render();
+  });
+  selectEl?.addEventListener('change', () => {
+    reversed = false;
+    render();
+  });
+  bufferEl?.addEventListener('change', render);
+  render();
+}
+
 function initW2Tools() {
   initAllergyWidget();
   initVisaChecker();
   initTicketCalculator();
+  initFeeCalculator();
+  initTransitEstimator();
 }
 
 if (document.readyState === 'loading') {

@@ -1,4 +1,4 @@
-import type { GuideLocale } from './guides-types';
+import type { ToolLocale } from './guides-types';
 
 export interface ToolsUiCopy {
   toolsLabel: string;
@@ -12,6 +12,7 @@ export interface ToolsUiCopy {
   openTool: string;
   roadmapHeading: string;
   roadmapNote: string;
+  allergyCardLinkLabel: string;
   reviewNote: string;
   visa: {
     seoTitle: string;
@@ -82,6 +83,8 @@ export interface ToolsUiCopy {
     daysBeforeSuffix: string;
     notPublished: string;
     noneListed: string;
+    noRegularClosure: string;
+    checkVenueNotice: string;
     weekdayNames: Record<string, string>;
     relatedGuideLabel: string;
     relatedGuideDesc: string;
@@ -89,14 +92,14 @@ export interface ToolsUiCopy {
   };
 }
 
-export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
+export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
   en: {
     toolsLabel: 'Free tools',
     guidesLabel: 'Guides',
     homeLabel: 'Go2China',
     indexSeoTitle: 'Free China Travel Calculators & Checkers — Go2China',
     indexSeoDesc:
-      'Free, zero-tracking tools built from verified official China travel data: visa-free & 240-hour transit checker and attraction ticket release countdown with .ics calendar export.',
+      'Four free, zero-tracking tools built from verified official China travel data: visa-free & 240h transit checker, attraction ticket release countdown, Weixin Pay foreign-card fee calculator and 14-city train vs flight estimator.',
     indexEyebrow: 'Free planning tools',
     indexHeading: 'Practical China trip checkers',
     indexLede:
@@ -105,6 +108,7 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
     roadmapHeading: 'Also included inside verified guides',
     roadmapNote:
       'Need a Chinese food allergy & diet card to show restaurant staff? Open the embedded card builder inside our Food Allergy & Diet Cards guide.',
+    allergyCardLinkLabel: 'China food allergy & diet cards',
     reviewNote: '',
     visa: {
       seoTitle: 'China Visa-Free & 240-Hour Transit Checker (2026) — Go2China',
@@ -172,6 +176,18 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
           title: 'Eligible for 240-hour transit ONLY with a confirmed third-region ticket',
           body: 'This passport is in the 57-country transit list, not the 30-day unilateral list. If you book a direct round-trip back to your departure country/region, you will need a visa beforehand.',
           tone: 'warn',
+        },
+        transit_conditional_check_official: {
+          badge: 'Transit listed · verify round-trip rules',
+          title: '240-hour transit applies with a third-region ticket; verify direct entries officially',
+          body: 'This passport is on the 57-country 240-hour transit list. Our dataset marks non-transit entry as "check official" because bilateral mutual visa-free agreements may apply — confirm with the Chinese embassy/consulate or NIA 12367 before assuming you need a visa.',
+          tone: 'info',
+        },
+        transit_roundtrip_check_official: {
+          badge: 'Check bilateral / official rules',
+          title: 'Direct round-trips do not use 240-hour transit — verify bilateral visa-free status',
+          body: '240-hour transit requires continuing to a third country or region. However, our dataset marks this passport’s non-transit entry as "check official" (for example, some passports such as Singapore, UAE, Qatar, Serbia, Belarus or Bosnia & Herzegovina hold bilateral agreements outside these two notices). Confirm directly with the Chinese embassy/consulate or NIA 12367.',
+          tone: 'info',
         },
         visa_required_roundtrip: {
           badge: 'Visa likely required',
@@ -247,6 +263,8 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
       daysBeforeSuffix: 'days before',
       notPublished: 'Not published',
       noneListed: 'None listed',
+      noRegularClosure: 'No regular weekly closure',
+      checkVenueNotice: 'Check official notice',
       weekdayNames: {
         sunday: 'Sunday',
         monday: 'Monday',
@@ -280,7 +298,7 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
     homeLabel: 'Go2China',
     indexSeoTitle: '中国旅行 無料計算ツール・チェッカー — Go2China',
     indexSeoDesc:
-      'トラッキング無し・ログイン不要で使える中国旅行ツール。ビザ免除＆240時間トランジット判定ツールと、故宮・国博など人気景区のチケット発売カウントダウン（.ics書き出し対応）。',
+      'トラッキング無し・ログイン不要で使える中国旅行ツール4種：ビザ免除＆240時間トランジット判定、景区チケット発売カウントダウン、Weixin Pay外カード手数料計算、14都市「高速鉄道 vs 飛行機」所要時間比較。',
     indexEyebrow: '無料プランニングツール',
     indexHeading: '中国旅行の実用チェッカー',
     indexLede:
@@ -289,6 +307,7 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
     roadmapHeading: 'ガイド内に組み込まれたカード作成機能',
     roadmapNote:
       '飲食店で提示できる中国語アレルギー・食事制限カードは「中国語アレルギー・食事制限カード」ガイドページ内で作成できます。',
+    allergyCardLinkLabel: '中国語アレルギー・食事制限カード',
     reviewNote:
       '本ページの日本語表記はネイティブ担当者による最終校閲前です。出入国やチケット予約などの重要事項は、英語版および各公式機関の最新発表を優先してご確認ください。',
     visa: {
@@ -357,6 +376,18 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
           title: '確定した第三国・地域行きチケットがある場合のみ対象',
           body: 'このパスポートは30日免除ではなく240時間トランジット対象です。単純往復の場合は原則として事前ビザが必要です。',
           tone: 'warn',
+        },
+        transit_conditional_check_official: {
+          badge: 'トランジット対象 · 単純往復は公式確認',
+          title: '第三国行きチケットがあれば240時間免除対象（単純往復は二国間協定を要確認）',
+          body: '本データではこのパスポートは240時間トランジットリストに収録されており、非トランジット入国は「公式確認（check official）」扱いです。二国間の相互ビザ免除協定が適用される場合があるため、中国大使館・領事館または12367でご確認ください。',
+          tone: 'info',
+        },
+        transit_roundtrip_check_official: {
+          badge: '二国間協定・公式確認が必要',
+          title: '単純往復は240時間免除対象外 — 相互免除協定の有無を公式確認してください',
+          body: '240時間トランジット免除は第三国・地域へ向かう旅程が条件です。一方で本データでは、このパスポートの通常入国を「公式確認」としています（例：シンガポール・UAE・カタール・セルビア等は本2通知以外に二国間協定がある場合があります）。中国大使館・領事館またはNIA 12367でご確認ください。',
+          tone: 'info',
         },
         visa_required_roundtrip: {
           badge: '原則ビザが必要',
@@ -432,6 +463,8 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
       daysBeforeSuffix: '日前',
       notPublished: '未公表',
       noneListed: '記載なし',
+      noRegularClosure: '定期休館なし',
+      checkVenueNotice: '公式案内を確認',
       weekdayNames: {
         sunday: '日曜日',
         monday: '月曜日',
@@ -465,7 +498,7 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
     homeLabel: 'Go2China',
     indexSeoTitle: '중국 여행 무료 계산기·체커 — Go2China',
     indexSeoDesc:
-      '로그인·추적 스크립트 없는 중국 여행 무료 도구: 무비자·240시간 경유 자가진단기와 자금성·국박 등 인기 관광지 티켓 오픈 카운트다운(.ics 일정 저장).',
+      '로그인·추적 스크립트 없는 중국 여행 무료 도구 4종: 무비자·240시간 경유 자가진단, 관광지 티켓 오픈 카운트다운, 위챗페이 해외카드 수수료 계산기, 14개 도시 고속철도 vs 항공편 비교기.',
     indexEyebrow: '무료 여행 도구',
     indexHeading: '실용적인 중국 여행 체커',
     indexLede:
@@ -474,6 +507,7 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
     roadmapHeading: '가이드 내장 카드 도구',
     roadmapNote:
       '중국 식당에 보여줄 음식 알레르기·식단 카드는 「중국어 알레르기·식단 카드」 가이드 페이지 안에서 바로 만들 수 있습니다.',
+    allergyCardLinkLabel: '중국어 알레르기·식단 카드',
     reviewNote:
       '본 한국어 페이지는 원어민 담당자의 최종 검수 전입니다. 출입국 및 티켓 예약 등 중요 규정은 영문판과 각 공식 기관의 최신 공지를 기준으로 확인하세요.',
     visa: {
@@ -542,6 +576,18 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
           title: '제3국·지역행 확정 티켓이 있을 때만 경유 무비자 가능',
           body: '이 여권은 30일 일방 무비자 목록이 아닌 240시간 경유 목록에 포함되어 있습니다. 단순 왕복은 사전 비자가 필요합니다.',
           tone: 'warn',
+        },
+        transit_conditional_check_official: {
+          badge: '경유 대상 수록 · 왕복 규정은 공식 확인',
+          title: '제3지역 티켓 시 240시간 경유 가능(단순 왕복은 양자 협정 확인 필요)',
+          body: '이 여권은 240시간 경유 목록에 포함되어 있으며, 비경유 입국은 데이터상 「공식 확인(check official)」으로 표시됩니다. 양국 간 상호 무비자 협정이 별도로 있을 수 있으므로 중국 대사관·영사관 또는 12367에 확인하세요.',
+          tone: 'info',
+        },
+        transit_roundtrip_check_official: {
+          badge: '양자 협정·공식 확인 필요',
+          title: '단순 왕복은 240시간 경유 대상 아님 — 상호 무비자 여부를 공식 확인하세요',
+          body: '240시간 경유 무비자는 제3국·지역으로 이동하는 일정에만 적용됩니다. 다만 본 데이터는 이 여권의 비경유 입국을 「공식 확인」으로 분류합니다(예: 싱가포르·UAE·카타르·세르비아 등 별도 양자 협정 가능). 주재 중국 대사관·영사관 또는 NIA 12367에 확인하세요.',
+          tone: 'info',
         },
         visa_required_roundtrip: {
           badge: '비자 필요 가능성 높음',
@@ -617,6 +663,8 @@ export const TOOLS_UI: Record<GuideLocale, ToolsUiCopy> = {
       daysBeforeSuffix: '일 전',
       notPublished: '미공개',
       noneListed: '기재 없음',
+      noRegularClosure: '정기 휴관 없음',
+      checkVenueNotice: '공식 공지 확인',
       weekdayNames: {
         sunday: '일요일',
         monday: '월요일',

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_UI } from '../data/tools-w3-ui';
+import {
+  INTERCITY_CORRIDORS,
+  estimateDoorToDoor,
+  formatMinutesRange,
+} from '../lib/train-vs-flight';
+import {
+  TOOL_LOCALES,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = TOOLS_UI[locale];
+const t = TOOLS_W3_UI[locale].transit;
+const subpath = '/tools/china-train-vs-flight';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(locale, '/guides/china-high-speed-train-12306');
+const langRoutes = {
+  en: localizedSubpath('en', subpath),
+  ja: localizedSubpath('ja', subpath),
+  ko: localizedSubpath('ko', subpath),
+};
+
+const clientLabels = {
+  pickRailBadge: t.pickRailBadge,
+  pickFlightBadge: t.pickFlightBadge,
+  pickEitherBadge: t.pickEitherBadge,
+  breakdownToHub: t.breakdownToHub,
+  breakdownBuffer: t.breakdownBuffer,
+  breakdownInTransit: t.breakdownInTransit,
+  breakdownFromHub: t.breakdownFromHub,
+  hkNote: t.hkNote,
+  cityGuideLinkPrefix: t.cityGuideLinkPrefix,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-train-vs-flight',
+  title: t.heading,
+  description: t.seoDesc,
+  dateModified: '2026-12-23',
+  toolsLabel: ui.toolsLabel,
+  faqs: t.faqs,
+});
+
+const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-transit-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">15 corridors · 14 cities + HK</span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="transit-corridor">{t.corridorLabel}</label>
+            <select id="transit-corridor" class="tool-input">
+              {INTERCITY_CORRIDORS.map((c) => (
+                <option value={c.id}>{c.cityAName} ↔ {c.cityBName}</option>
+              ))}
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="transit-buffer">{t.bufferLabel}</label>
+            <select id="transit-buffer" class="tool-input">
+              <option value="standard">{t.bufferStandard}</option>
+              <option value="relaxed">{t.bufferRelaxed}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-glass btn-sm" id="transit-swap-btn">⇄ {t.swapBtn}</button>
+          <span class="result-meta" id="transit-direction-label">{defaultEst.originName} → {defaultEst.destName}</span>
+        </div>
+
+        <div id="transit-result" class="tool-result" data-tone="ok" aria-live="polite">
+          <span class="result-badge" id="transit-pick-badge">{t.pickRailBadge}</span>
+          <div class="ticket-times-grid">
+            <div class="time-tile">
+              <span class="time-tile-label">{t.railLabel}</span>
+              <strong id="transit-rail-total">{formatMinutesRange(defaultEst.railTotalMin)}</strong>
+              <span class="result-meta" id="transit-rail-hubs">{defaultEst.corridor.railStationsA} → {defaultEst.corridor.railStationsB}</span>
+              <span class="result-meta" id="transit-rail-breakdown"></span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile-label">{t.flightLabel}</span>
+              <strong id="transit-flight-total">{formatMinutesRange(defaultEst.flightTotalMin)}</strong>
+              <span class="result-meta" id="transit-flight-hubs">{defaultEst.corridor.airportsA} → {defaultEst.corridor.airportsB}</span>
+              <span class="result-meta" id="transit-flight-breakdown"></span>
+            </div>
+          </div>
+          <p id="transit-hk-note" class="closed-banner" data-tone="open" hidden>{t.hkNote}</p>
+          <div class="ticket-lists">
+            <div>
+              <h3>{t.reasonsLabel}</h3>
+              <ul id="transit-reasons">
+                {defaultEst.corridor.reasons.map((r) => <li>{r}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>{t.tradeoffLabel}</h3>
+              <p id="transit-tradeoff" style="margin:0;font-size:14px;">{defaultEst.corridor.tradeoff}</p>
+            </div>
+          </div>
+          <p class="result-meta">{t.faresNote}</p>
+          <div class="guide-cta-actions" id="transit-city-links"></div>
+        </div>
+      </div>
+
+      <aside class="verified-summary warn-box">
+        <p>{t.disclaimerBody}</p>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {INTERCITY_CORRIDORS.map((c) => {
+                const est = estimateDoorToDoor(c.id)!;
+                const pickText =
+                  c.defaultPick === 'rail'
+                    ? 'High-speed rail'
+                    : c.defaultPick === 'flight'
+                      ? 'Flight'
+                      : 'Either';
+                return (
+                  <tr>
+                    <td><strong>{c.cityAName} ↔ {c.cityBName}</strong></td>
+                    <td>{formatMinutesRange(est.railTotalMin)}</td>
+                    <td>{formatMinutesRange(est.flightTotalMin)}</td>
+                    <td>{pickText}</td>
+                    <td>{c.railStationsA} / {c.railStationsB}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{t.relatedGuideLabel}</h2>
+        <p>{t.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} →</a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="transit-corridors-data" type="application/json" set:html={JSON.stringify(INTERCITY_CORRIDORS)} />
+  <script is:inline id="transit-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

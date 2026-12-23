@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COPY } from '../data/locales';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_UI } from '../data/tools-w3-ui';
+import { PAYMENT_CARD_REVIEW_DATE } from '../data/guides-fact-meta';
+import {
+  WEIXIN_REFERENCE_AMOUNTS,
+  calculatePaymentFees,
+} from '../lib/payment-fee';
+import {
+  TOOL_LOCALES,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = COPY[locale];
+const ui = TOOLS_UI[locale];
+const f = TOOLS_W3_UI[locale].fee;
+const subpath = '/tools/alipay-wechat-fee-calculator';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const guideHref = localizedSubpath(locale, '/guides/alipay-wechat-pay-china');
+const langRoutes = {
+  en: localizedSubpath('en', subpath),
+  ja: localizedSubpath('ja', subpath),
+  ko: localizedSubpath('ko', subpath),
+};
+
+const clientLabels = {
+  weixinWaivedLabel: f.weixinWaivedLabel,
+  weixinChargedLabel: f.weixinChargedLabel,
+  weixinSplitBody: f.weixinSplitBody,
+  alipaySimLabel: f.alipaySimLabel,
+  alipayUnverifiedText: f.alipayUnverifiedText,
+  bankFxResultLabel: f.bankFxResultLabel,
+  totalEstimateLabel: f.totalEstimateLabel,
+  checklistProgressSuffix: f.checklistProgressSuffix,
+  waivedBadge: '¥0',
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'alipay-wechat-fee-calculator',
+  title: f.heading,
+  description: f.seoDesc,
+  dateModified: PAYMENT_CARD_REVIEW_DATE,
+  toolsLabel: ui.toolsLabel,
+  faqs: f.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={f.seoTitle}
+  description={f.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{f.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-fee-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{f.eyebrow}</span>
+        <span class="verified-chip">{f.lastVerifiedLabel}: <time datetime={PAYMENT_CARD_REVIEW_DATE}>{PAYMENT_CARD_REVIEW_DATE}</time></span>
+      </div>
+      <h1>{f.heading}</h1>
+      <p class="doc-lede">{f.answerFirst}</p>
+
+      {locale !== 'en' && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>English verified version</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="fee-amount">{f.amountLabel}</label>
+            <input id="fee-amount" class="tool-input" type="number" min="1" step="1" value="350" inputmode="decimal" />
+          </div>
+          <div class="tool-step">
+            <label for="fee-bank-fx">{f.bankFxLabel}</label>
+            <input id="fee-bank-fx" class="tool-input" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal" />
+            <span class="result-meta">{f.bankFxHint}</span>
+          </div>
+        </div>
+
+        <label class="tool-radio">
+          <input type="checkbox" id="fee-sim-toggle" />
+          <span>{f.simToggleLabel}</span>
+        </label>
+
+        <div id="fee-sim-fields" class="tool-two-col" hidden>
+          <div class="tool-step">
+            <label for="fee-sim-threshold">{f.simThresholdLabel}</label>
+            <input id="fee-sim-threshold" class="tool-input" type="number" min="0" step="1" value="200" inputmode="decimal" />
+          </div>
+          <div class="tool-step">
+            <label for="fee-sim-rate">{f.simRateLabel}</label>
+            <input id="fee-sim-rate" class="tool-input" type="number" min="0" max="15" step="0.1" value="3" inputmode="decimal" />
+          </div>
+          <p class="result-meta" style="grid-column: 1 / -1;">{f.simHonestyNote}</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="fee-calc-btn">{f.calcBtn}</button>
+
+        <div id="fee-result" class="ticket-times-grid" aria-live="polite">
+          <div class="tool-result" data-tone="ok" id="fee-weixin-card">
+            <span class="result-badge">{f.weixinHeading}</span>
+            <h2 id="fee-weixin-total">¥360.50</h2>
+            <p id="fee-weixin-detail">{f.weixinChargedLabel}: ¥10.50</p>
+            <p class="result-meta" id="fee-weixin-fx"></p>
+            <p class="result-meta"><strong>{f.weixinSplitHeading}:</strong> <span id="fee-weixin-split"></span></p>
+          </div>
+          <div class="tool-result" id="fee-alipay-card">
+            <span class="result-badge">{f.alipayHeading}</span>
+            <h2 id="fee-alipay-total">—</h2>
+            <p id="fee-alipay-detail">{f.alipayUnverifiedText}</p>
+          </div>
+        </div>
+        <p class="result-meta">{f.weixinSplitWarn}</p>
+      </div>
+
+      <section class="doc-section" data-payment-checklist>
+        <div class="doc-meta-row">
+          <h2>{f.checklistHeading}</h2>
+          <span class="verified-chip" id="payment-checklist-progress">0 / {f.checklistItems.length} {f.checklistProgressSuffix}</span>
+        </div>
+        <p>{f.checklistDesc}</p>
+        <ul class="checklist-list">
+          {f.checklistItems.map((item, idx) => (
+            <li>
+              <label class="tool-radio checklist-item">
+                <input type="checkbox" data-check-item value={String(idx)} />
+                <span>{item}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{f.disclaimerHeading}</h2>
+        <p>{f.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            <li><a href="https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html" rel="noopener noreferrer" target="_blank">Tenpay official international card fee rule (Weixin Pay)</a></li>
+            <li><a href="https://english.www.gov.cn/2025special/bizexpatsinchina2025" rel="noopener noreferrer" target="_blank">China gov.cn: Payment options for foreign visitors</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{f.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {f.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {WEIXIN_REFERENCE_AMOUNTS.map((amt) => {
+                const res = calculatePaymentFees({ amountRmb: amt });
+                const eff = ((res.weixin.appFeeRmb / amt) * 100).toFixed(2);
+                return (
+                  <tr>
+                    <td>¥{amt}</td>
+                    <td>¥{res.weixin.appFeeRmb.toFixed(2)} {res.weixin.waived ? `(${f.weixinWaivedLabel})` : ''}</td>
+                    <td>{eff}%</td>
+                    <td>Unverified here — check Alipay checkout</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="result-meta" style="margin-top:10px;">{f.tableNote}</p>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{f.relatedGuideLabel}</h2>
+        <p>{f.relatedGuideDesc}</p>
+        <a class="btn btn-glass btn-sm" href={guideHref}>{f.relatedGuideLabel} →</a>
+      </aside>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {f.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="fee-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
+  <script src="../scripts/tools-and-cards.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

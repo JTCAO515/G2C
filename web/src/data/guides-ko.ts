@@ -68,6 +68,11 @@ export const GUIDES_KO: GuideEntry[] = [
         },
       },
     ],
+    relatedTool: {
+      href: '/ko/tools/alipay-wechat-fee-calculator',
+      label: '무료 알리페이·위챗페이 수수료 계산기 열기',
+      desc: 'Tenpay 공식 200위안/3% 규정 계산 및 출국 전 결제 준비 체크리스트.',
+    },
     faqs: [
       {
         q: '중국 은행 계좌가 없어도 알리페이·위챗페이를 쓸 수 있나요?',
@@ -285,6 +290,11 @@ export const GUIDES_KO: GuideEntry[] = [
         ],
       },
     ],
+    relatedTool: {
+      href: '/ko/tools/china-train-vs-flight',
+      label: '고속철도 vs 항공편 도어투도어 비교기 열기',
+      desc: '14개 도시 및 홍콩 서구룡 15개 구간의 실제 소요 시간을 비교하세요.',
+    },
     faqs: [
       {
         q: '종이 승차권을 인쇄해야 하나요?',

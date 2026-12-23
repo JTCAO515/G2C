@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { COPY } from '../data/locales';
 import { GUIDE_UI } from '../data/guides-ui';
 import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { getGuides, getGuideVerifiedDate } from '../data/guides';
 import {
   alternateLinksForSubpath,
@@ -12,7 +13,7 @@ import {
   canonicalUrl,
   localizedSubpath,
 } from '../data/seo';
-import type { GuideLocale } from '../data/guides-types';
+import type { GuideLocale, ToolLocale } from '../data/guides-types';
 
 interface Props {
   locale: GuideLocale;
@@ -21,7 +22,9 @@ interface Props {
 const { locale } = Astro.props;
 const siteCopy = COPY[locale];
 const ui = GUIDE_UI[locale];
-const toolsUi = TOOLS_UI[locale];
+const toolLocale: ToolLocale = locale === 'ja' || locale === 'ko' ? locale : 'en';
+const toolsUi = TOOLS_UI[toolLocale];
+const toolsW3 = TOOLS_W3_UI[toolLocale];
 const guides = getGuides(locale);
 const homeHref = locale === 'en' ? '/' : `/${locale}`;
 const canonical = canonicalUrl(localizedSubpath(locale, '/guides'));
@@ -30,6 +33,10 @@ const langRoutes = {
   en: localizedSubpath('en', '/guides'),
   ja: localizedSubpath('ja', '/guides'),
   ko: localizedSubpath('ko', '/guides'),
+  fr: localizedSubpath('fr', '/guides'),
+  es: localizedSubpath('es', '/guides'),
+  ru: localizedSubpath('ru', '/guides'),
+  ar: localizedSubpath('ar', '/guides'),
 };
 
 const jsonLd = buildGuideIndexJsonLd({
@@ -91,18 +98,35 @@ const jsonLd = buildGuideIndexJsonLd({
     <section class="tool-strip" aria-labelledby="tools-strip-title">
       <h2 id="tools-strip-title">{toolsUi.indexHeading}</h2>
       <div class="tool-card-grid">
-        <a class="guide-card tool-card" href={localizedSubpath(locale, '/tools/visa-free-checker')}>
+        <a class="guide-card tool-card" href={localizedSubpath(toolLocale, '/tools/visa-free-checker')}>
           <span class="guide-cat">{toolsUi.visa.eyebrow}</span>
           <h3>{toolsUi.visa.heading}</h3>
           <p>{toolsUi.visa.seoDesc}</p>
           <span class="guide-read">{toolsUi.openTool} →</span>
         </a>
-        <a class="guide-card tool-card" href={localizedSubpath(locale, '/tools/china-ticket-release-calculator')}>
+        <a class="guide-card tool-card" href={localizedSubpath(toolLocale, '/tools/china-ticket-release-calculator')}>
           <span class="guide-cat">{toolsUi.ticket.eyebrow}</span>
           <h3>{toolsUi.ticket.heading}</h3>
           <p>{toolsUi.ticket.seoDesc}</p>
           <span class="guide-read">{toolsUi.openTool} →</span>
         </a>
+        <a class="guide-card tool-card" href={localizedSubpath(toolLocale, '/tools/alipay-wechat-fee-calculator')}>
+          <span class="guide-cat">{toolsW3.fee.eyebrow}</span>
+          <h3>{toolsW3.fee.heading}</h3>
+          <p>{toolsW3.fee.seoDesc}</p>
+          <span class="guide-read">{toolsUi.openTool} →</span>
+        </a>
+        <a class="guide-card tool-card" href={localizedSubpath(toolLocale, '/tools/china-train-vs-flight')}>
+          <span class="guide-cat">{toolsW3.transit.eyebrow}</span>
+          <h3>{toolsW3.transit.heading}</h3>
+          <p>{toolsW3.transit.seoDesc}</p>
+          <span class="guide-read">{toolsUi.openTool} →</span>
+        </a>
+      </div>
+      <div class="guide-cta-actions" style="margin-top:16px;">
+        <a class="btn btn-glass btn-sm" href="/cities">14 China City Guides →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">15 Attraction Ticket Rules →</a>
+        <a class="btn btn-glass btn-sm" href="/compare">City Decision Comparisons →</a>
       </div>
     </section>
   </main>

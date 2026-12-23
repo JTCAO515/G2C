@@ -111,6 +111,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
   </url>
   <url>
@@ -119,6 +123,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
   </url>
   <url>
@@ -127,6 +135,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides" />
   </url>
   <url>
@@ -135,6 +195,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
   </url>
   <url>
@@ -143,6 +207,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
   </url>
   <url>
@@ -151,6 +219,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/alipay-wechat-pay-china</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/alipay-wechat-pay-china</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/alipay-wechat-pay-china</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/alipay-wechat-pay-china</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/alipay-wechat-pay-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/alipay-wechat-pay-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/alipay-wechat-pay-china" />
   </url>
   <url>
@@ -159,6 +279,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
   </url>
   <url>
@@ -167,6 +291,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
   </url>
   <url>
@@ -175,6 +303,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/china-visa-free-240-hour-transit</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/china-visa-free-240-hour-transit</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/china-visa-free-240-hour-transit</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/china-visa-free-240-hour-transit</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-visa-free-240-hour-transit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-visa-free-240-hour-transit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-visa-free-240-hour-transit" />
   </url>
   <url>
@@ -183,6 +363,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
   </url>
   <url>
@@ -191,6 +375,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
   </url>
   <url>
@@ -199,6 +387,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/book-china-attractions-foreign-passport</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/book-china-attractions-foreign-passport</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/book-china-attractions-foreign-passport</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/book-china-attractions-foreign-passport</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/book-china-attractions-foreign-passport" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/book-china-attractions-foreign-passport" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/book-china-attractions-foreign-passport" />
   </url>
   <url>
@@ -207,6 +447,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
   </url>
   <url>
@@ -215,6 +459,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
   </url>
   <url>
@@ -223,6 +471,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/china-high-speed-train-12306</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/china-high-speed-train-12306</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/china-high-speed-train-12306</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/china-high-speed-train-12306</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-high-speed-train-12306" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-high-speed-train-12306" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-high-speed-train-12306" />
   </url>
   <url>
@@ -231,6 +531,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
   </url>
   <url>
@@ -239,6 +543,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
   </url>
   <url>
@@ -247,6 +555,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/didi-taxi-metro-china</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/didi-taxi-metro-china</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/didi-taxi-metro-china</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/didi-taxi-metro-china</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/didi-taxi-metro-china" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/didi-taxi-metro-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/didi-taxi-metro-china" />
   </url>
   <url>
@@ -255,6 +615,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
   </url>
   <url>
@@ -263,6 +627,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
   </url>
   <url>
@@ -271,6 +639,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/china-esim-internet-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/china-esim-internet-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/china-esim-internet-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/china-esim-internet-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-esim-internet-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-esim-internet-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-esim-internet-guide" />
   </url>
   <url>
@@ -279,6 +699,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
   </url>
   <url>
@@ -287,6 +711,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
   </url>
   <url>
@@ -295,6 +723,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/china-food-allergy-diet-cards</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/china-food-allergy-diet-cards</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/china-food-allergy-diet-cards</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/china-food-allergy-diet-cards</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-food-allergy-diet-cards" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-food-allergy-diet-cards" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-food-allergy-diet-cards" />
   </url>
   <url>
@@ -303,6 +783,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
   </url>
   <url>
@@ -311,6 +795,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
   </url>
   <url>
@@ -319,6 +807,58 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+  </url>
+  <url>
+    <loc>https://go2china.space/fr/guides/china-emergency-numbers-embassies</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+  </url>
+  <url>
+    <loc>https://go2china.space/es/guides/china-emergency-numbers-embassies</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ru/guides/china-emergency-numbers-embassies</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ar/guides/china-emergency-numbers-embassies</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://go2china.space/fr/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://go2china.space/es/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://go2china.space/ru/guides/china-emergency-numbers-embassies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://go2china.space/ar/guides/china-emergency-numbers-embassies" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/guides/china-emergency-numbers-embassies" />
   </url>
   <url>
@@ -392,6 +932,198 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/china-ticket-release-calculator" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/china-ticket-release-calculator" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/china-ticket-release-calculator" />
+  </url>
+  <url>
+    <loc>https://go2china.space/tools/alipay-wechat-fee-calculator</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ja/tools/alipay-wechat-fee-calculator</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ko/tools/alipay-wechat-fee-calculator</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/alipay-wechat-fee-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/alipay-wechat-fee-calculator" />
+  </url>
+  <url>
+    <loc>https://go2china.space/tools/china-train-vs-flight</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/china-train-vs-flight" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ja/tools/china-train-vs-flight</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/china-train-vs-flight" />
+  </url>
+  <url>
+    <loc>https://go2china.space/ko/tools/china-train-vs-flight</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://go2china.space/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://go2china.space/ja/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://go2china.space/ko/tools/china-train-vs-flight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://go2china.space/tools/china-train-vs-flight" />
+  </url>
+  <url>
+    <loc>https://go2china.space/cities</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/beijing</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/shanghai</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/guangzhou</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/shenzhen</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/chengdu</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/chongqing</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/xian</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/hangzhou</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/suzhou</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/nanjing</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/xiamen</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/guilin</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/kunming</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/cities/qingdao</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-palace-museum</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-national-museum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-mao-mausoleum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-tiananmen-rostrum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-tiananmen-square</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-prince-gong-mansion</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-mutianyu</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/beijing-badaling</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/xian-qin-mausoleum-museum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/xian-shaanxi-history-museum</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/xian-beilin-museum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/chengdu-panda-base</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/chengdu-museum</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/shanghai-museum-peoples-square</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/tickets/shanghai-museum-east</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/compare</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/compare/hangzhou-vs-suzhou</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/compare/beijing-vs-shanghai</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/compare/chengdu-vs-chongqing</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://go2china.space/compare/beijing-vs-xian</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://go2china.space/methodology</loc>

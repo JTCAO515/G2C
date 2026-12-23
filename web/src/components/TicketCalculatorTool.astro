@@ -7,15 +7,16 @@ import { TOOLS_UI } from '../data/tools-ui';
 import attractionData from '../data/facts/attraction_booking_rules.snapshot.json';
 import { ATTRACTION_RULES_LATEST_CHECKED } from '../data/guides-fact-meta';
 import {
+  TOOL_LOCALES,
   alternateLinksForSubpath,
   buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
 } from '../data/seo';
-import type { GuideLocale } from '../data/guides-types';
+import type { ToolLocale } from '../data/guides-types';
 
 interface Props {
-  locale: GuideLocale;
+  locale: ToolLocale;
 }
 
 const { locale } = Astro.props;
@@ -24,7 +25,7 @@ const ui = TOOLS_UI[locale];
 const t = ui.ticket;
 const subpath = '/tools/china-ticket-release-calculator';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
-const alternates = alternateLinksForSubpath(subpath);
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
 const homeHref = locale === 'en' ? '/' : `/${locale}`;
 const toolsIndexHref = localizedSubpath(locale, '/tools');
 const guideHref = localizedSubpath(locale, '/guides/book-china-attractions-foreign-passport');
@@ -174,9 +175,11 @@ const jsonLd = buildToolJsonLd({
                   <td>{r.window_days !== null ? `${r.window_days} ${t.daysBeforeSuffix}` : t.notPublished}</td>
                   <td>{r.release_time || t.notPublished}</td>
                   <td>
-                    {r.closed_weekdays && r.closed_weekdays.length
-                      ? r.closed_weekdays.map((d) => t.weekdayNames[d] || d).join(', ')
-                      : t.noneListed}
+                    {Array.isArray(r.closed_weekdays)
+                      ? r.closed_weekdays.length
+                        ? r.closed_weekdays.map((d) => t.weekdayNames[d] || d).join(', ')
+                        : t.noRegularClosure
+                      : t.checkVenueNotice}
                   </td>
                   <td>{r.passport === 'accepted' ? t.passportAccepted : t.notPublished}</td>
                 </tr>

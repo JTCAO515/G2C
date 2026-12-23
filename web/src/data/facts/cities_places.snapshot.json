@@ -1,0 +1,4790 @@
+{
+  "source_file": "ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json",
+  "version": "g2c-places-app.1",
+  "city_count": 14,
+  "total_places": 474,
+  "cities": [
+    {
+      "slug": "beijing",
+      "name_en": "Beijing",
+      "name_zh": "北京",
+      "counts": {
+        "total": 66,
+        "attraction": 38,
+        "food": 8,
+        "shopping": 7,
+        "hotel": 3,
+        "hub": 10
+      },
+      "places": [
+        {
+          "id": "pl_bj_haidianyalexuan",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Aloft Beijing, Haidian",
+          "name_zh": "北京海淀雅乐轩酒店",
+          "intro_short_en": "An English-listed, Line 12 option in western Beijing.",
+          "intro_short_zh": "蓝靛厂站接地铁12号线，酒店列有中英文服务。"
+        },
+        {
+          "id": "pl_bj_badachu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Badachu Park",
+          "name_zh": "八大处公园",
+          "intro_short_en": "Temple courtyards sit at different heights on western Beijing's hills",
+          "intro_short_zh": "京西山坡上分布多处寺院"
+        },
+        {
+          "id": "pl_bj_badaling",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Badaling Great Wall",
+          "name_zh": "八达岭长城",
+          "intro_short_en": "Climb the Badaling Great Wall for a view over the pass.",
+          "intro_short_zh": "沿八达岭城墙登高看关口地形"
+        },
+        {
+          "id": "pl_bj_baikuilaohao_jiaodaokou",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Baikuilaohao Restaurant (Jiaodaokou)",
+          "name_zh": "白魁老号饭庄（交道口店）",
+          "intro_short_en": "Try roast mutton at a long-standing halal restaurant in Jiaodaokou.",
+          "intro_short_zh": "交道口的清真老字号，可以尝烧羊肉。"
+        },
+        {
+          "id": "pl_bj_beihai",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Beihai Park",
+          "name_zh": "北海公园",
+          "intro_short_en": "See Beihai's white dagoba above the lake.",
+          "intro_short_zh": "隔湖看北海白塔与琼华岛"
+        },
+        {
+          "id": "pl_bj_haiyangguan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Beijing Aquarium",
+          "name_zh": "北京海洋馆",
+          "intro_short_en": "See fish and other aquatic animals indoors.",
+          "intro_short_zh": "从鱼群到海洋动物安排室内半天"
+        },
+        {
+          "id": "pl_bj_beijing_qiche",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Beijing Auto Museum",
+          "name_zh": "北京汽车博物馆",
+          "intro_short_en": "Vehicles from several eras illustrate changes in design and engineering",
+          "intro_short_zh": "从不同年代的车辆看汽车技术与设计"
+        },
+        {
+          "id": "pl_bj_pek",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Beijing Capital International Airport",
+          "name_zh": "北京首都国际机场"
+        },
+        {
+          "id": "pl_bj_beijingchaoyang",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing Chaoyang Railway Station",
+          "name_zh": "北京朝阳站"
+        },
+        {
+          "id": "pl_bj_pkx",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Beijing Daxing International Airport",
+          "name_zh": "北京大兴国际机场"
+        },
+        {
+          "id": "pl_bj_beijingfengtai",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing Fengtai Railway Station",
+          "name_zh": "北京丰台站"
+        },
+        {
+          "id": "pl_bj_beijingbei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing North Railway Station",
+          "name_zh": "北京北站"
+        },
+        {
+          "id": "pl_bj_aolinpike",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Beijing Olympic Park",
+          "name_zh": "北京奥林匹克公园",
+          "intro_short_en": "See the Bird's Nest and Water Cube from the Olympic Green.",
+          "intro_short_zh": "步行看鸟巢与水立方的外观"
+        },
+        {
+          "id": "pl_bj_tianwenguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Beijing Planetarium",
+          "name_zh": "北京天文馆",
+          "intro_short_en": "Explore space at the Beijing Planetarium.",
+          "intro_short_zh": "在北京天文馆用展项认识星空"
+        },
+        {
+          "id": "pl_bj_beijingzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing Railway Station",
+          "name_zh": "北京站"
+        },
+        {
+          "id": "pl_bj_beijingnan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing South Railway Station",
+          "name_zh": "北京南站"
+        },
+        {
+          "id": "pl_bj_beijingtongzhou",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing Tongzhou Railway Station",
+          "name_zh": "北京通州站"
+        },
+        {
+          "id": "pl_bj_beijingxi",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Beijing West Railway Station",
+          "name_zh": "北京西站"
+        },
+        {
+          "id": "pl_bj_dongwuyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Beijing Zoo",
+          "name_zh": "北京动物园景区",
+          "intro_short_en": "Plan a family route through Beijing Zoo.",
+          "intro_short_zh": "在北京动物园走一段亲子参观路线"
+        },
+        {
+          "id": "pl_bj_bianyifang_xianyukou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Bianyifang Roast Duck (Xianyukou)",
+          "name_zh": "便宜坊烤鸭（鲜鱼口店）",
+          "intro_short_en": "Try closed-oven duck for a different take on Beijing roast duck.",
+          "intro_short_zh": "想比较北京烤鸭做法，可以在这里尝焖炉烤鸭。"
+        },
+        {
+          "id": "pl_bj_shoudu_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Capital Museum",
+          "name_zh": "首都博物馆",
+          "intro_short_en": "Connect Beijing's city history with everyday life.",
+          "intro_short_zh": "用展品了解北京城与地方生活"
+        },
+        {
+          "id": "pl_bj_zhongyang_dianshita",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Central Radio and TV Tower",
+          "name_zh": "中央广播电视塔",
+          "intro_short_en": "Look across western Beijing from the Central Radio and TV Tower.",
+          "intro_short_zh": "从高处找北京西部的城市轮廓"
+        },
+        {
+          "id": "pl_bj_chaoyang_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Chaoyang Park",
+          "name_zh": "朝阳公园",
+          "intro_short_en": "A broad area of waterfront parkland lies in northeastern Beijing",
+          "intro_short_zh": "城区东北一大片水边绿地"
+        },
+        {
+          "id": "pl_bj_cstm",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "China Science and Technology Museum",
+          "name_zh": "中国科学技术馆",
+          "intro_short_en": "Science exhibits and interactive displays make a family stop",
+          "intro_short_zh": "科学展和互动装置可安排亲子半日"
+        },
+        {
+          "id": "pl_bj_china_world_mall",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "China World Mall",
+          "name_zh": "国贸商城",
+          "intro_short_en": "Browse clothes and lifestyle shops using the mall's bilingual directories.",
+          "intro_short_zh": "逛服装和生活品牌时，可用商场的双语导购屏定位。"
+        },
+        {
+          "id": "pl_bj_honglupisa_citywalk",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "CityWalk Red Oven Pizza Bakery",
+          "name_zh": "城市大道红炉披萨烘焙坊",
+          "intro_short_en": "Try Neapolitan-style pizza without entering the theme park.",
+          "intro_short_zh": "逛环球城市大道时可吃那不勒斯式披萨。"
+        },
+        {
+          "id": "pl_bj_kongmiao_guozijian",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Confucius Temple and Guozijian Museum",
+          "name_zh": "孔庙和国子监博物馆",
+          "intro_short_en": "Pair the Confucius Temple with the Imperial College.",
+          "intro_short_zh": "把孔庙和国子监放在一起看"
+        },
+        {
+          "id": "pl_bj_ditan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Ditan Park",
+          "name_zh": "地坛公园",
+          "intro_short_en": "Walk under cypresses at the Temple of Earth's park.",
+          "intro_short_zh": "在地坛看古柏围合的祭地空间"
+        },
+        {
+          "id": "pl_bj_duyichu_qianmen",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Duyichu Shaomai (Qianmen)",
+          "name_zh": "都一处烧麦（前门店）",
+          "intro_short_en": "Try different fillings at this Qianmen shaomai shop.",
+          "intro_short_zh": "前门老店，适合点几款烧麦搭着尝。"
+        },
+        {
+          "id": "pl_bj_shoudujichangwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Beijing Capital Airport",
+          "name_zh": "北京首都机场万枫酒店",
+          "intro_short_en": "A PEK stopover with a complimentary shuttle for terminals 2 and 3.",
+          "intro_short_zh": "首都机场T2和T3有免费接驳，适合早晚班航班。"
+        },
+        {
+          "id": "pl_bj_xiangshan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Fragrant Hills Park",
+          "name_zh": "香山公园",
+          "intro_short_en": "Follow wooded slopes up Fragrant Hills.",
+          "intro_short_zh": "在香山沿山路找近郊视野"
+        },
+        {
+          "id": "pl_bj_hongqiao_market_bj",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Hongqiao Market",
+          "name_zh": "红桥市场",
+          "intro_short_en": "Browse pearl jewelry and crafts after a visit to the Temple of Heaven.",
+          "intro_short_zh": "走完天坛后，能顺路逛珍珠饰品和手工艺品。"
+        },
+        {
+          "id": "pl_bj_huanghuacheng",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Huanghuacheng Lakeside Great Wall",
+          "name_zh": "黄花城水长城旅游区",
+          "intro_short_en": "The Great Wall follows ridges beside a reservoir",
+          "intro_short_zh": "山脊的城墙在水库边折向湖湾"
+        },
+        {
+          "id": "pl_bj_huguosi_huguosijie",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Huguosi Snacks (Huguosi Street)",
+          "name_zh": "护国寺小吃（护国寺街店）",
+          "intro_short_en": "Sample small Beijing snacks and take a first sip of douzhi.",
+          "intro_short_zh": "小份点心适合拼着尝，豆汁可以先试一小口。"
+        },
+        {
+          "id": "pl_bj_jingshan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Jingshan Park",
+          "name_zh": "景山公园",
+          "intro_short_en": "Look down the Forbidden City's roofline from Jingshan.",
+          "intro_short_zh": "登景山俯瞰紫禁城的屋顶中轴"
+        },
+        {
+          "id": "pl_bj_jingzhaoyin_yonghegong",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "King's Joy",
+          "name_zh": "京兆尹（雍和宫店）",
+          "intro_short_en": "Plan a seasonal vegetarian meal near Yonghegong.",
+          "intro_short_zh": "参观雍和宫后，可以安排一顿以时令植物食材为主的正餐。"
+        },
+        {
+          "id": "pl_bj_laoshe_chaguan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Lao She Teahouse",
+          "name_zh": "老舍茶馆",
+          "intro_short_en": "Pair a cup of tea with a performance at Lao She Teahouse.",
+          "intro_short_zh": "用一段茶馆时间体验京味表演"
+        },
+        {
+          "id": "pl_bj_longtan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Longtan Park, Beijing",
+          "name_zh": "龙潭公园",
+          "intro_short_en": "A spacious lake makes for an easy park walk in Dongcheng",
+          "intro_short_zh": "东城水面较开阔的环湖公园"
+        },
+        {
+          "id": "pl_bj_mingchengqiang",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Ming City Wall Ruins Park",
+          "name_zh": "明城墙遗址公园",
+          "intro_short_en": "Trace a surviving stretch of Beijing's Ming city wall.",
+          "intro_short_zh": "沿明城墙遗址看旧城防轮廓"
+        },
+        {
+          "id": "pl_bj_yuanlin_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Museum of Chinese Gardens and Landscape Architecture",
+          "name_zh": "中国园林博物馆",
+          "intro_short_en": "Indoor displays complement outdoor gardens",
+          "intro_short_zh": "室内展陈和室外园子便于对照观看"
+        },
+        {
+          "id": "pl_bj_mutianyu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Mutianyu Great Wall",
+          "name_zh": "慕田峪长城",
+          "intro_short_en": "Follow the Great Wall along wooded ridges at Mutianyu.",
+          "intro_short_zh": "走上山脊城墙，串看敌楼与林海"
+        },
+        {
+          "id": "pl_bj_guojia_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "National Museum of China",
+          "name_zh": "中国国家博物馆",
+          "intro_short_en": "Trace long stretches of Chinese history through objects.",
+          "intro_short_zh": "用文物梳理中国历史的长时段"
+        },
+        {
+          "id": "pl_bj_yuanmingyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Old Summer Palace (Yuanmingyuan)",
+          "name_zh": "圆明园遗址公园",
+          "intro_short_en": "Walk from lakes to palace ruins at the Old Summer Palace.",
+          "intro_short_zh": "在圆明园从湖岸走到宫苑遗址"
+        },
+        {
+          "id": "pl_bj_gongwangfu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Prince Kung's Palace Museum",
+          "name_zh": "恭王府博物馆",
+          "intro_short_en": "Compare a princely residence with its private garden.",
+          "intro_short_zh": "在恭王府看宅邸与后花园的反差"
+        },
+        {
+          "id": "pl_bj_qianmen",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Qianmen Street",
+          "name_zh": "前门大街",
+          "intro_short_en": "Walk Qianmen Street for old shopfronts and Beijing lanes.",
+          "intro_short_zh": "沿前门大街看老字号和街道立面"
+        },
+        {
+          "id": "pl_bj_qinghe",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qinghe Railway Station",
+          "name_zh": "清河站"
+        },
+        {
+          "id": "pl_bj_quanjude_qianmen",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Quanjude (Qianmen)",
+          "name_zh": "全聚德（前门店）",
+          "intro_short_en": "Plan a roast-duck meal while walking along Qianmen Street.",
+          "intro_short_zh": "逛前门时顺路体验北京挂炉烤鸭。"
+        },
+        {
+          "id": "pl_bj_silk_street_market",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Silk Street Market",
+          "name_zh": "秀水街市场",
+          "intro_short_en": "An indoor market for silk, clothing and small gifts.",
+          "intro_short_zh": "室内市场，适合找中国丝绸、服饰和小件礼物。"
+        },
+        {
+          "id": "pl_bj_solana_liangma",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "SOLANA",
+          "name_zh": "蓝色港湾",
+          "intro_short_en": "Shop for clothes and everyday items after a stroll by the Liangma River.",
+          "intro_short_zh": "在亮马河边散步后，可去商场买衣服和生活用品。"
+        },
+        {
+          "id": "pl_bj_yiheyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Summer Palace",
+          "name_zh": "颐和园",
+          "intro_short_en": "Follow Kunming Lake through a former imperial garden.",
+          "intro_short_zh": "沿昆明湖看皇家园林的山水布局"
+        },
+        {
+          "id": "pl_bj_taikoo_li_sanlitun_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Taikoo Li Sanlitun",
+          "name_zh": "三里屯太古里",
+          "intro_short_en": "Open-air lanes with fashion, design shops and coffee stops.",
+          "intro_short_zh": "开敞式店街，适合把时装、设计店和咖啡安排在一起。"
+        },
+        {
+          "id": "pl_bj_taoranting",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Taoranting Park",
+          "name_zh": "陶然亭公园",
+          "intro_short_en": "Pavilions sit between the lake and garden paths",
+          "intro_short_zh": "亭榭布局在湖面和园路之间"
+        },
+        {
+          "id": "pl_bj_tiantan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Temple of Heaven",
+          "name_zh": "天坛公园",
+          "intro_short_en": "See the Temple of Heaven's tiers of blue roof tiles.",
+          "intro_short_zh": "在祈年殿看层层蓝瓦圆顶"
+        },
+        {
+          "id": "pl_bj_gugong",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "The Palace Museum",
+          "name_zh": "故宫博物院",
+          "intro_short_en": "Walk the Forbidden City's axis past red walls and palace halls.",
+          "intro_short_zh": "沿紫禁城中轴看宫殿与红墙"
+        },
+        {
+          "id": "pl_bj_kuqiao_citywalk",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "The Toothsome Chocolate Emporium & Savory Feast Kitchen",
+          "name_zh": "酷巧-巧克力商店和美味盛宴厨房",
+          "intro_short_en": "Stop for a chocolate milkshake and a savory dish at CityWalk.",
+          "intro_short_zh": "看完电影或逛完街，可以点巧克力奶昔，再配一份咸食。"
+        },
+        {
+          "id": "pl_bj_huaerdaofu",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Waldorf Astoria Beijing",
+          "name_zh": "北京华尔道夫酒店",
+          "intro_short_en": "A Jinyu Hutong stay near the Forbidden City and pedestrian shops.",
+          "intro_short_zh": "住金鱼胡同，逛王府井后可在室内泳池歇一歇。"
+        },
+        {
+          "id": "pl_bj_xidan_joy_city",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Xidan Joy City",
+          "name_zh": "西单大悦城",
+          "intro_short_en": "A Xidan mall for contemporary clothes, shoes and bags.",
+          "intro_short_zh": "想挑年轻款式的衣服鞋包，可到西单这家商场。"
+        },
+        {
+          "id": "pl_bj_yuyuantan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Yuyuantan Park",
+          "name_zh": "北京市玉渊潭公园景区",
+          "intro_short_en": "Walk lakeside paths at Yuyuantan Park.",
+          "intro_short_zh": "沿玉渊潭湖岸散步看水面与树影"
+        },
+        {
+          "id": "pl_bj_zhangyiyuan_dashilan_shop",
+          "category": "shopping",
+          "kind": "time_honored_brand",
+          "tier": "main",
+          "name_en": "Zhang Yiyuan Tea Shop, Dashilan Flagship",
+          "name_zh": "张一元茶庄（大栅栏总店）",
+          "intro_short_en": "Ask about small packs and flavor strength at this Dashilan tea shop.",
+          "intro_short_zh": "在大栅栏挑花茶时，可先问小包装和茶叶浓淡。"
+        },
+        {
+          "id": "pl_bj_zhongshan_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Zhongshan Park",
+          "name_zh": "北京市中山公园景区",
+          "intro_short_en": "See old trees and a ritual altar at Zhongshan Park.",
+          "intro_short_zh": "从中山公园古树走到社稷坛"
+        },
+        {
+          "id": "pl_bj_yuanboyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "backup",
+          "name_en": "Beijing Garden Expo Park",
+          "name_zh": "北京园博园",
+          "intro_short_en": "Compare regional garden designs at the Beijing Garden Expo Park.",
+          "intro_short_zh": "在园博园比较不同地方的园林做法"
+        },
+        {
+          "id": "pl_bj_nanhai_elu",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "backup",
+          "name_en": "Beijing Nanhaizi Milu Deer Park Museum",
+          "name_zh": "北京南海子麋鹿苑博物馆",
+          "intro_short_en": "Wetland paths introduce deer conservation in Daxing",
+          "intro_short_zh": "在大兴湿地环境里了解麋鹿保护"
+        },
+        {
+          "id": "pl_bj_dajuesi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Dajue Temple",
+          "name_zh": "大觉寺",
+          "intro_short_en": "Old trees and courtyards frame a temple at the foot of the hills",
+          "intro_short_zh": "京西山脚的古寺以树木和院落见长"
+        },
+        {
+          "id": "pl_bj_zizhuyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "backup",
+          "name_en": "Purple Bamboo Park",
+          "name_zh": "紫竹院公园景区",
+          "intro_short_en": "Follow bamboo-lined paths by the water at Zizhuyuan.",
+          "intro_short_zh": "在紫竹院沿水散步看竹林"
+        },
+        {
+          "id": "pl_bj_simatai",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Simatai Great Wall",
+          "name_zh": "司马台长城",
+          "intro_short_en": "Watch the Simatai Great Wall follow steep ridgelines.",
+          "intro_short_zh": "看司马台城墙贴着陡坡延伸"
+        },
+        {
+          "id": "pl_bj_zhoukoudian",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Zhoukoudian Peking Man Site",
+          "name_zh": "北京市房山区周口店遗址景区",
+          "intro_short_en": "Explore early human history at Zhoukoudian.",
+          "intro_short_zh": "到周口店从遗址认识史前北京"
+        }
+      ]
+    },
+    {
+      "slug": "shanghai",
+      "name_en": "Shanghai",
+      "name_zh": "上海",
+      "counts": {
+        "total": 44,
+        "attraction": 29,
+        "food": 1,
+        "shopping": 5,
+        "hotel": 2,
+        "hub": 7
+      },
+      "places": [
+        {
+          "id": "pl_sh_changfeng_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Changfeng Park",
+          "name_zh": "长风公园",
+          "intro_short_en": "Paths around the water make a relaxed walk in Putuo",
+          "intro_short_zh": "普陀水边园路适合放松散步"
+        },
+        {
+          "id": "pl_sh_puxiwanyi",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Courtyard by Marriott Shanghai Central",
+          "name_zh": "上海浦西万怡酒店",
+          "intro_short_en": "A rail-friendly base between Shanghai Railway Station and Hanzhong Road.",
+          "intro_short_zh": "靠上海站及汉中路换乘，适合火车到上海的游客。"
+        },
+        {
+          "id": "pl_sh_gongqing_senlin",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Gongqing Forest Park",
+          "name_zh": "上海共青森林公园",
+          "intro_short_en": "Trade busy streets for woodland paths at Gongqing Forest Park.",
+          "intro_short_zh": "走进共青森林公园的树林与草地"
+        },
+        {
+          "id": "pl_sh_grand_gateway_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Grand Gateway 66",
+          "name_zh": "港汇恒隆广场",
+          "intro_short_en": "A Xujiahui stop for fashion, beauty products and everyday shopping.",
+          "intro_short_zh": "徐家汇一站式看时装、化妆品和生活用品。"
+        },
+        {
+          "id": "pl_sh_hkri_taikoo_hui",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "HKRI Taikoo Hui",
+          "name_zh": "兴业太古汇",
+          "intro_short_en": "Fashion and lifestyle stores in one stop on West Nanjing Road.",
+          "intro_short_zh": "逛南京西路时，可在这里集中看时装与生活品牌。"
+        },
+        {
+          "id": "pl_sh_legaoleyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "LEGOLAND Shanghai Resort",
+          "name_zh": "上海乐高乐园",
+          "intro_short_en": "See brick-built scenes and rides at LEGOLAND Shanghai.",
+          "intro_short_zh": "在上海乐高乐园看积木场景与亲子项目"
+        },
+        {
+          "id": "pl_sh_long_meishuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Long Museum, West Bund",
+          "name_zh": "龙美术馆（西岸馆）",
+          "intro_short_en": "A concrete museum by the river houses changing exhibitions",
+          "intro_short_zh": "滨江混凝土馆舍承载轮换艺术展"
+        },
+        {
+          "id": "pl_sh_luxun_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Lu Xun Park, Shanghai",
+          "name_zh": "鲁迅公园",
+          "intro_short_en": "Paths beside the water connect areas of greenery in Hongkou",
+          "intro_short_zh": "虹口老公园以环水步道串起绿地"
+        },
+        {
+          "id": "pl_sh_lanxin_jinxian",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Lyceum Restaurant (Jinxian Road)",
+          "name_zh": "兰心餐厅（进贤路）",
+          "intro_short_en": "Try home-style braised pork and look for bamboo shoot soup in spring.",
+          "intro_short_zh": "想尝本帮家常菜，可以点红烧肉，春天有机会吃到腌笃鲜。"
+        },
+        {
+          "id": "pl_sh_moganshan_chuangyi",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "M50 Creative Park",
+          "name_zh": "M50创意园",
+          "intro_short_en": "Browse galleries in former factory buildings at M50.",
+          "intro_short_zh": "在莫干山路旧工业楼里找画廊"
+        },
+        {
+          "id": "pl_sh_putuomoxy",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Moxy Shanghai Putuo",
+          "name_zh": "上海普陀Moxy酒店",
+          "intro_short_en": "A Putuo hotel on Aomen Road, with English on the language list.",
+          "intro_short_zh": "澳门路上的普陀门店，去上海站可先查酒店交通页。"
+        },
+        {
+          "id": "pl_sh_pudong_meishuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Museum of Art Pudong",
+          "name_zh": "浦东美术馆",
+          "intro_short_en": "Pair an exhibition with river views at Museum of Art Pudong.",
+          "intro_short_zh": "在黄浦江边把展览和城市视野串起来"
+        },
+        {
+          "id": "pl_sh_dongfang_mingzhu",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Oriental Pearl Tower",
+          "name_zh": "东方明珠广播电视塔",
+          "intro_short_en": "See Shanghai from the Oriental Pearl Tower's round decks.",
+          "intro_short_zh": "从东方明珠的球形观景层看上海"
+        },
+        {
+          "id": "pl_sh_dangdai_yishu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Power Station of Art",
+          "name_zh": "上海当代艺术博物馆",
+          "intro_short_en": "See contemporary art in a former power station.",
+          "intro_short_zh": "在改造的电厂空间看当代艺术"
+        },
+        {
+          "id": "pl_sh_qibao",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Qibao Ancient Town",
+          "name_zh": "上海七宝古镇",
+          "intro_short_en": "Explore bridges and canal lanes in Qibao Old Town.",
+          "intro_short_zh": "沿七宝老街看河埠、桥和巷道"
+        },
+        {
+          "id": "pl_sh_sheshan_tianwen",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Shanghai Astronomical Museum",
+          "name_zh": "上海天文博物馆",
+          "intro_short_en": "A historic Sheshan observatory presents the history of sky observation",
+          "intro_short_zh": "佘山上的旧天文台展示早期观测历史"
+        },
+        {
+          "id": "pl_sh_shanghai_qiche",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Auto Museum",
+          "name_zh": "上海汽车博物馆",
+          "intro_short_en": "Vehicles from different eras fill a museum in Anting",
+          "intro_short_zh": "安亭的主题展展示不同年代车辆"
+        },
+        {
+          "id": "pl_sh_chenshan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Shanghai Chenshan Botanical Garden",
+          "name_zh": "上海辰山植物园",
+          "intro_short_en": "See how Chenshan Botanical Garden reuses a former quarry.",
+          "intro_short_zh": "在辰山植物园看旧采石地与园景"
+        },
+        {
+          "id": "pl_sh_dianying_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Film Museum",
+          "name_zh": "上海电影博物馆",
+          "intro_short_en": "Costumes, footage and equipment introduce filmmaking",
+          "intro_short_zh": "服装、片段和设备串起电影制作过程"
+        },
+        {
+          "id": "pl_sh_global_harbor_shop",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Shanghai Global Harbor",
+          "name_zh": "上海环球港",
+          "intro_short_en": "A large indoor mall for a rainy-day shopping trip and a meal.",
+          "intro_short_zh": "大型室内商场，适合雨天逛街与安排一顿饭。"
+        },
+        {
+          "id": "pl_sh_shanghai_guanfu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Guanfu Museum",
+          "name_zh": "上海观复博物馆",
+          "intro_short_en": "Traditional crafts and objects are displayed in a tower museum",
+          "intro_short_zh": "高层展馆以传统工艺和器物为主题"
+        },
+        {
+          "id": "pl_sh_shanghai_lishi",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai History Museum",
+          "name_zh": "上海市历史博物馆",
+          "intro_short_en": "A central museum traces how the city developed and changed",
+          "intro_short_zh": "市中心展馆讲述城市形成和生活变化"
+        },
+        {
+          "id": "pl_sh_sha",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Shanghai Hongqiao International Airport",
+          "name_zh": "上海虹桥国际机场"
+        },
+        {
+          "id": "pl_sh_hongqiaozhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shanghai Hongqiao Railway Station",
+          "name_zh": "上海虹桥站"
+        },
+        {
+          "id": "pl_sh_shanghai_ifc_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Shanghai ifc mall",
+          "name_zh": "上海国金中心商场",
+          "intro_short_en": "Browse international fashion and accessories while visiting Lujiazui.",
+          "intro_short_zh": "游览陆家嘴时，可顺路看国际服装和配饰。"
+        },
+        {
+          "id": "pl_sh_shangbo_renmin",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Museum (People's Square)",
+          "name_zh": "上海博物馆人民广场馆",
+          "intro_short_en": "See ancient American civilizations at the People's Square museum.",
+          "intro_short_zh": "到人民广场馆看美洲古代文明展"
+        },
+        {
+          "id": "pl_sh_shangbo_dongguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Museum East",
+          "name_zh": "上海博物馆东馆",
+          "intro_short_en": "See bronzes and other collections at Shanghai Museum East.",
+          "intro_short_zh": "在上博东馆近看青铜器等馆藏"
+        },
+        {
+          "id": "pl_sh_haiyang_shuizuguan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shanghai Ocean Aquarium",
+          "name_zh": "上海海洋水族馆",
+          "intro_short_en": "Walk beneath fish at the Shanghai Ocean Aquarium.",
+          "intro_short_zh": "在陆家嘴看水下隧道和鱼群"
+        },
+        {
+          "id": "pl_sh_youzheng_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Postal Museum",
+          "name_zh": "上海邮政博物馆",
+          "intro_short_en": "A historic post office houses stamps, equipment and exhibitions",
+          "intro_short_zh": "老邮政建筑里有器具、邮票和历史展"
+        },
+        {
+          "id": "pl_sh_pvg",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Shanghai Pudong International Airport",
+          "name_zh": "上海浦东国际机场"
+        },
+        {
+          "id": "pl_sh_shanghaizhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shanghai Railway Station",
+          "name_zh": "上海站"
+        },
+        {
+          "id": "pl_sh_shanghai_keji",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shanghai Science and Technology Museum",
+          "name_zh": "上海科技馆",
+          "intro_short_en": "Several floors of interactive science exhibits fill this Pudong museum",
+          "intro_short_zh": "浦东科技展馆有多层互动展项"
+        },
+        {
+          "id": "pl_sh_songjiang",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shanghai Songjiang Railway Station",
+          "name_zh": "上海松江站"
+        },
+        {
+          "id": "pl_sh_shanghainan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shanghai South Railway Station",
+          "name_zh": "上海南站"
+        },
+        {
+          "id": "pl_sh_chengshi_guihua",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Urban Planning Exhibition Hall",
+          "name_zh": "上海城市规划展示馆",
+          "intro_short_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall.",
+          "intro_short_zh": "用城市模型对照走过的上海街区"
+        },
+        {
+          "id": "pl_sh_shanghaixi",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shanghai West Railway Station",
+          "name_zh": "上海西站"
+        },
+        {
+          "id": "pl_sh_dongwuyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shanghai Zoo",
+          "name_zh": "上海动物园",
+          "intro_short_en": "Choose a few animal habitats at Shanghai Zoo.",
+          "intro_short_zh": "按动物展区规划上海动物园步行"
+        },
+        {
+          "id": "pl_sh_super_brand_mall_pd",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Super Brand Mall",
+          "name_zh": "正大广场",
+          "intro_short_en": "Shops and family activities within walking distance of the Lujiazui riverfront.",
+          "intro_short_zh": "从陆家嘴江岸步行可达，集合日常零售和家庭休闲。"
+        },
+        {
+          "id": "pl_sh_waitan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "The Bund",
+          "name_zh": "外滩",
+          "intro_short_en": "See both sides of the Huangpu River from the Bund.",
+          "intro_short_zh": "沿外滩看浦江两岸的城市轮廓"
+        },
+        {
+          "id": "pl_sh_tianzifang",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Tianzifang",
+          "name_zh": "田子坊",
+          "intro_short_en": "Wander through Tianzifang's small lanes and shops.",
+          "intro_short_zh": "在田子坊从弄堂穿进小店和工作室"
+        },
+        {
+          "id": "pl_sh_yuyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Yu Garden",
+          "name_zh": "上海豫园",
+          "intro_short_en": "Follow winding paths through Yu Garden.",
+          "intro_short_zh": "走进豫园看江南园林的移步换景"
+        },
+        {
+          "id": "pl_sh_hanghai_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "backup",
+          "name_en": "China Maritime Museum",
+          "name_zh": "中国航海博物馆",
+          "intro_short_en": "Explore ships and navigation at the China Maritime Museum.",
+          "intro_short_zh": "从船模和航海器物认识海上交通"
+        },
+        {
+          "id": "pl_sh_fengjing",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Fengjing Ancient Town",
+          "name_zh": "枫泾古镇",
+          "intro_short_en": "Cross stone bridges and explore canalside Fengjing.",
+          "intro_short_zh": "从枫泾石桥走进河边老街"
+        },
+        {
+          "id": "pl_sh_boli_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "backup",
+          "name_en": "Shanghai Museum of Glass",
+          "name_zh": "上海玻璃博物馆",
+          "intro_short_en": "See how glass is shaped and used at the Shanghai Museum of Glass.",
+          "intro_short_zh": "在上海玻璃博物馆看材料怎样成形"
+        }
+      ]
+    },
+    {
+      "slug": "guangzhou",
+      "name_en": "Guangzhou",
+      "name_zh": "广州",
+      "counts": {
+        "total": 55,
+        "attraction": 30,
+        "food": 6,
+        "shopping": 7,
+        "hotel": 5,
+        "hub": 7
+      },
+      "places": [
+        {
+          "id": "pl_gz_daxuechengyuelexuan",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Aloft Guangzhou University Park",
+          "name_zh": "广州大学城雅乐轩酒店",
+          "intro_short_en": "An island stay near Higher Education Mega Center South station.",
+          "intro_short_zh": "小谷围岛上的住宿，可经大学城南站出行。"
+        },
+        {
+          "id": "pl_gz_baomoyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Baomo Garden",
+          "name_zh": "宝墨园",
+          "intro_short_en": "Follow covered walkways and bridges through Baomo Garden.",
+          "intro_short_zh": "在宝墨园看岭南园林、廊桥与水面"
+        },
+        {
+          "id": "pl_gz_beijinglu",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Beijing Road Pedestrian Street",
+          "name_zh": "北京路步行街",
+          "intro_short_en": "See layers of older streets beneath modern Beijing Road.",
+          "intro_short_zh": "从北京路步行街看新店与旧路层"
+        },
+        {
+          "id": "pl_gz_beiyuanjiujia",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Beiyuan Restaurant",
+          "name_zh": "北园酒家",
+          "intro_short_en": "Order small plates in rounds at this traditional Guangzhou teahouse.",
+          "intro_short_zh": "在越秀尝传统广州早茶，可从小份点心轮着点。"
+        },
+        {
+          "id": "pl_gz_yizhen_zhujiangxi",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "Caffe Mondo",
+          "name_zh": "意珍餐厅（珠江西路）",
+          "intro_short_en": "A high-floor Italian restaurant for a meal with river views.",
+          "intro_short_zh": "想安排有江景的意式正餐，可考虑这一家。"
+        },
+        {
+          "id": "pl_gz_guangzhou_ta",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Canton Tower",
+          "name_zh": "广州塔",
+          "intro_short_en": "See Canton Tower's narrow waist above the Pearl River.",
+          "intro_short_zh": "从珠江边看广州塔的收腰轮廓"
+        },
+        {
+          "id": "pl_gz_yueju_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Cantonese Opera Art Museum",
+          "name_zh": "粤剧艺术博物馆",
+          "intro_short_en": "Explore Cantonese opera costumes and stages in Xiguan.",
+          "intro_short_zh": "在园林院落里认识粤剧的舞台和服饰"
+        },
+        {
+          "id": "pl_gz_chenjiaci",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Chen Clan Ancestral Hall",
+          "name_zh": "陈家祠",
+          "intro_short_en": "Look for ceramic figures along the Chen Clan Academy roofs.",
+          "intro_short_zh": "在陈家祠抬头找屋脊上的陶塑"
+        },
+        {
+          "id": "pl_gz_changlong_feiniao",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chimelong Birds Park",
+          "name_zh": "长隆飞鸟乐园",
+          "intro_short_en": "Wetland paths connect several bird-viewing areas",
+          "intro_short_zh": "园内湿地与多处鸟类观察区相连"
+        },
+        {
+          "id": "pl_gz_changlong_huanle",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chimelong Paradise",
+          "name_zh": "长隆欢乐世界",
+          "intro_short_en": "Choose your ride intensity at Chimelong Paradise.",
+          "intro_short_zh": "把长隆欢乐世界的游乐项目按强度安排"
+        },
+        {
+          "id": "pl_gz_changlong_dongwu",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chimelong Safari Park",
+          "name_zh": "长隆野生动物世界",
+          "intro_short_en": "Plan a day of animal habitats at Chimelong Safari Park.",
+          "intro_short_zh": "在长隆野生动物世界看不同动物主题"
+        },
+        {
+          "id": "pl_gz_dafosi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Dafo Temple",
+          "name_zh": "大佛寺",
+          "intro_short_en": "See the stacked roofs of Dafo Temple near Beijing Road.",
+          "intro_short_zh": "在北京路旁看大佛寺的多层殿宇"
+        },
+        {
+          "id": "pl_gz_dongshanhu",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Dongshan Lake Park",
+          "name_zh": "东山湖公园",
+          "intro_short_en": "Shaded paths and bridges cross a small city park",
+          "intro_short_zh": "城区水边有林荫步道与小桥"
+        },
+        {
+          "id": "pl_gz_tianhegongyuanwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Guangzhou Tianhe Park",
+          "name_zh": "广州天河公园万枫酒店",
+          "intro_short_en": "A Tianhe Park area stay with a gym that stays open around the clock.",
+          "intro_short_zh": "天河公园片区的万枫，回店可使用全天健身房。"
+        },
+        {
+          "id": "pl_gz_huacheng_guangchang",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Flower City Square",
+          "name_zh": "花城广场",
+          "intro_short_en": "Walk Flower City Square among Zhujiang New Town's landmarks.",
+          "intro_short_zh": "从花城广场看珠江新城的建筑轴线"
+        },
+        {
+          "id": "pl_gz_baietanfupeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Four Points by Sheraton Guangzhou Bai’e Tan",
+          "name_zh": "广州白鹅潭福朋喜来登酒店",
+          "intro_short_en": "A Fangcun option with Huadiwan station listed on Metro Line 1.",
+          "intro_short_zh": "荔湾芳村的福朋，花地湾可乘地铁1号线。"
+        },
+        {
+          "id": "pl_gz_grandview_retail_gz",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Grandview Mall",
+          "name_zh": "正佳广场",
+          "intro_short_en": "Combine clothes shopping, a meal and indoor family activities.",
+          "intro_short_zh": "适合把买衣服、餐饮和室内亲子活动安排在一起。"
+        },
+        {
+          "id": "pl_gz_guangdong_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Guangdong Museum",
+          "name_zh": "广东省博物馆",
+          "intro_short_en": "Explore Guangdong's history and crafts at the provincial museum.",
+          "intro_short_zh": "在粤博把地方历史与工艺串起来看"
+        },
+        {
+          "id": "pl_gz_guangdong_meishuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Guangdong Museum of Art (Bai'etan)",
+          "name_zh": "广东美术馆（白鹅潭馆区）",
+          "intro_short_en": "See exhibitions at Guangdong Museum of Art in Bai'etan.",
+          "intro_short_zh": "在白鹅潭看广东美术馆的展览"
+        },
+        {
+          "id": "pl_gz_guangzhou_meishuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Guangzhou Art Museum",
+          "name_zh": "广州艺术博物院（广州美术馆）",
+          "intro_short_en": "Pair art exhibitions with a look at the Guangzhou Museum of Art building.",
+          "intro_short_zh": "在广州美术馆把岭南艺术和展馆建筑一起看"
+        },
+        {
+          "id": "pl_gz_can",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Guangzhou Baiyun International Airport",
+          "name_zh": "广州白云国际机场"
+        },
+        {
+          "id": "pl_gz_guangzhoubaiyun",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou Baiyun Railway Station",
+          "name_zh": "广州白云站"
+        },
+        {
+          "id": "pl_gz_guangzhou_book_tianhe_extra",
+          "category": "shopping",
+          "kind": "bookstore",
+          "tier": "main",
+          "name_en": "Guangzhou Book Center (Tianhe Road)",
+          "name_zh": "广州购书中心（天河路）",
+          "intro_short_en": "A large book and culture shopping stop on Tianhe Road.",
+          "intro_short_zh": "天河路的图书和文创零售点。"
+        },
+        {
+          "id": "pl_gz_ertong_gongyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Guangzhou Children's Park",
+          "name_zh": "广州市儿童公园",
+          "intro_short_en": "Public outdoor spaces offer a family stop in Baiyun",
+          "intro_short_zh": "有适合家庭停留的公共户外空间"
+        },
+        {
+          "id": "pl_gz_guangzhou_wenhuaguan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Guangzhou Cultural Center",
+          "name_zh": "广州市文化馆",
+          "intro_short_en": "Walk through garden-like courtyards at Guangzhou Cultural Center.",
+          "intro_short_zh": "在广州文化馆看岭南园林式馆区"
+        },
+        {
+          "id": "pl_gz_guangzhoudong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou East Railway Station",
+          "name_zh": "广州东站"
+        },
+        {
+          "id": "pl_gz_friendship_huanshi_extra",
+          "category": "shopping",
+          "kind": "time_honored_brand",
+          "tier": "main",
+          "name_en": "Guangzhou Friendship Store (Huanshi East Road)",
+          "name_zh": "广州友谊商店（环市东店）",
+          "intro_short_en": "A longstanding Guangzhou department store on Huanshi East Road.",
+          "intro_short_zh": "环市东路的广州老字号百货。"
+        },
+        {
+          "id": "pl_gz_k11_retail_gz",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Guangzhou K11 Art Mall",
+          "name_zh": "广州K11购物艺术中心",
+          "intro_short_en": "Explore shops and art spaces together in Zhujiang New Town.",
+          "intro_short_zh": "在珠江新城体验同一座商场里的零售店与艺术空间。"
+        },
+        {
+          "id": "pl_gz_baiyunwanhao",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Guangzhou Marriott Hotel Baiyun",
+          "name_zh": "广州白云国际会议中心越秀万豪酒店",
+          "intro_short_en": "A Baiyun Culture Square stop with English listed by the hotel.",
+          "intro_short_zh": "在白云文化广场安排地铁出行，酒店支持英文沟通。"
+        },
+        {
+          "id": "pl_gz_tianhewanhao",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Guangzhou Marriott Hotel Tianhe",
+          "name_zh": "广州正佳广场万豪酒店",
+          "intro_short_en": "A shopping-focused Tianhe stay with Line 1 directions on the hotel page.",
+          "intro_short_zh": "天河路228号，体育中心站可接地铁1号线。"
+        },
+        {
+          "id": "pl_gz_guangzhou_ditie",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Guangzhou Metro Museum",
+          "name_zh": "广州地铁博物馆",
+          "intro_short_en": "Models and interactive exhibits explain urban rail",
+          "intro_short_zh": "用模型和互动展示理解轨道交通"
+        },
+        {
+          "id": "pl_gz_guangzhou_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Guangzhou Museum (Zhenhai Tower)",
+          "name_zh": "广州博物馆（镇海楼展区）",
+          "intro_short_en": "Explore city history inside Zhenhai Tower.",
+          "intro_short_zh": "从镇海楼了解广州城的历史"
+        },
+        {
+          "id": "pl_gz_guangzhoubei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou North Railway Station",
+          "name_zh": "广州北站"
+        },
+        {
+          "id": "pl_gz_guangzhou_dajuyuan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Guangzhou Opera House",
+          "name_zh": "广州大剧院",
+          "intro_short_en": "See the angular forms of Guangzhou Opera House.",
+          "intro_short_zh": "在广州大剧院看两组折面的建筑"
+        },
+        {
+          "id": "pl_gz_guangzhouzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou Railway Station",
+          "name_zh": "广州站"
+        },
+        {
+          "id": "pl_gz_guangzhounan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou South Railway Station",
+          "name_zh": "广州南站"
+        },
+        {
+          "id": "pl_gz_xintang",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangzhou Xintang Railway Station",
+          "name_zh": "广州新塘站"
+        },
+        {
+          "id": "pl_gz_guangzhou_dongwuyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Guangzhou Zoo",
+          "name_zh": "广州动物园",
+          "intro_short_en": "Plan a family route through Guangzhou Zoo.",
+          "intro_short_zh": "在广州动物园挑几条亲子观察路线"
+        },
+        {
+          "id": "pl_gz_haixinsha",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Haixinsha Island",
+          "name_zh": "海心沙",
+          "intro_short_en": "See riverside landmarks from Haixinsha.",
+          "intro_short_zh": "在海心沙看珠江和两岸地标"
+        },
+        {
+          "id": "pl_gz_nanyue_wanggong",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanyue King Museum (Palace Exhibition Area)",
+          "name_zh": "南越王博物院（王宫展区）",
+          "intro_short_en": "Explore buried palace garden remains at the Nanyue Palace site.",
+          "intro_short_zh": "在王宫展区看老广州地下的宫苑遗迹"
+        },
+        {
+          "id": "pl_gz_nanyue_wangmu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanyue King Museum (Tomb Exhibition Area)",
+          "name_zh": "南越王博物院（王墓展区）",
+          "intro_short_en": "See finds from the Nanyue king's tomb near the burial site.",
+          "intro_short_zh": "在南越王墓展区结合墓址看出土器物"
+        },
+        {
+          "id": "pl_gz_panxijiujia",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Panxi Restaurant",
+          "name_zh": "泮溪酒家",
+          "intro_short_en": "Plan a Cantonese dim sum meal near Liwan Lake.",
+          "intro_short_zh": "逛荔湾湖一带时，可安排一桌粤式早茶。"
+        },
+        {
+          "id": "pl_gz_parc_central_gz",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Parc Central",
+          "name_zh": "天环广场",
+          "intro_short_en": "Open walkways connect fashion, electronics and dining at Parc Central.",
+          "intro_short_zh": "可沿开放式步道看日常服饰、数码店和餐饮。"
+        },
+        {
+          "id": "pl_gz_patina_zhujiangdong",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "Patina Brasserie & Terrace",
+          "name_zh": "Patina欧式餐厅及露台",
+          "intro_short_en": "An option for European seafood and brasserie dishes.",
+          "intro_short_zh": "逛完高楼景观区，可吃一餐欧式海鲜或简餐。"
+        },
+        {
+          "id": "pl_gz_qiaomei_shamian",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Qiaomei Restaurant (Shamian)",
+          "name_zh": "侨美食家（沙面总店）",
+          "intro_short_en": "Stop for Cantonese dim sum after a walk around Shamian.",
+          "intro_short_zh": "沙面散步后想吃粤式点心，可考虑这一家。"
+        },
+        {
+          "id": "pl_gz_shengxin",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Sacred Heart Cathedral (Shishi)",
+          "name_zh": "圣心大教堂（石室）",
+          "intro_short_en": "Look up at the stone spires of Sacred Heart Cathedral.",
+          "intro_short_zh": "从石室教堂的双塔和石墙看哥特式细节"
+        },
+        {
+          "id": "pl_gz_shamian",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Shamian Island",
+          "name_zh": "沙面岛",
+          "intro_short_en": "Walk shaded streets past historic buildings on Shamian.",
+          "intro_short_zh": "在沙面沿树荫看近代建筑"
+        },
+        {
+          "id": "pl_gz_shangxiajiu",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Shangxiajiu Pedestrian Street",
+          "name_zh": "上下九步行街",
+          "intro_short_en": "Walk beneath the arcades of Shangxiajiu Pedestrian Street.",
+          "intro_short_zh": "走上下九看连排骑楼与老店面"
+        },
+        {
+          "id": "pl_gz_huanan_zhiwuyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "South China Botanical Garden",
+          "name_zh": "华南植物园",
+          "intro_short_en": "Explore subtropical plants at the South China Botanical Garden.",
+          "intro_short_zh": "在华南植物园看亚热带植物和温室"
+        },
+        {
+          "id": "pl_gz_gztkh_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Taikoo Hui Guangzhou",
+          "name_zh": "广州太古汇",
+          "intro_short_en": "Browse fashion, beauty and design shops near Shipaiqiao.",
+          "intro_short_zh": "在石牌桥一带集中逛时装、美妆与设计生活门店。"
+        },
+        {
+          "id": "pl_gz_taotaoju_dishifu",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Taotao Ju (Dishifu Road)",
+          "name_zh": "陶陶居酒家（第十甫路总店）",
+          "intro_short_en": "Start with steamed dim sum at the old Dishifu Road location.",
+          "intro_short_zh": "在第十甫路尝广式点心，可从蒸点开始。"
+        },
+        {
+          "id": "pl_gz_teemall_tianhe",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "TEEMALL",
+          "name_zh": "天河城购物中心",
+          "intro_short_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu.",
+          "intro_short_zh": "体育西路一带可在同一座商场购物、休息与吃饭。"
+        },
+        {
+          "id": "pl_gz_dongshankou",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Xinhepu Historic District, Dongshankou",
+          "name_zh": "新河浦历史文化街区",
+          "intro_short_en": "Red-brick homes and courtyard gates line the old streets of Dongshan",
+          "intro_short_zh": "东山老街的红砖住宅与院门适合步行看"
+        },
+        {
+          "id": "pl_gz_yongqingfang",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Yongqing Fang",
+          "name_zh": "西关永庆坊",
+          "intro_short_en": "Explore narrow lanes and arcades in Guangzhou's old Xiguan area.",
+          "intro_short_zh": "在永庆坊走进西关的窄巷和骑楼"
+        },
+        {
+          "id": "pl_gz_yuexiu",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Yuexiu Park",
+          "name_zh": "越秀公园",
+          "intro_short_en": "Follow park paths to the Five Rams sculpture.",
+          "intro_short_zh": "在越秀公园找五羊雕塑与山路"
+        }
+      ]
+    },
+    {
+      "slug": "shenzhen",
+      "name_en": "Shenzhen",
+      "name_zh": "深圳",
+      "counts": {
+        "total": 57,
+        "attraction": 27,
+        "food": 6,
+        "shopping": 10,
+        "hotel": 6,
+        "hub": 8
+      },
+      "places": [
+        {
+          "id": "pl_sz_bijia_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Bijia Mountain Park",
+          "name_zh": "笔架山公园",
+          "intro_short_en": "Wooded paths sit close to the city skyline",
+          "intro_short_zh": "林地步道与城市楼群相邻"
+        },
+        {
+          "id": "pl_sz_shimin_zhongxin",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Civic Center Square",
+          "name_zh": "深圳市民中心广场",
+          "intro_short_en": "See the wing-shaped roof at Shenzhen's Civic Center.",
+          "intro_short_zh": "在市民中心广场看展翼形屋顶"
+        },
+        {
+          "id": "pl_sz_coastal_city_nanshan",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Coastal City Mall",
+          "name_zh": "海岸城购物中心",
+          "intro_short_en": "An indoor Houhai mall for shopping, a movie or a break.",
+          "intro_short_zh": "在后海有一处可以购物、看电影和歇脚的室内商场。"
+        },
+        {
+          "id": "pl_sz_coco_park_futian",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "COCO Park, Futian",
+          "name_zh": "福田星河COCO Park",
+          "intro_short_en": "Browse fashion and electronics or stop for a meal in central Futian.",
+          "intro_short_zh": "福田中心区可顺路逛服装、数码和休闲餐饮。"
+        },
+        {
+          "id": "pl_sz_shenzhenwanwanyi",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Courtyard by Marriott Shenzhen Bay",
+          "name_zh": "深圳湾万怡酒店",
+          "intro_short_en": "Two metro options for this Courtyard on Keji South Road.",
+          "intro_short_zh": "科技南路的万怡，高新南和高新园都可搭地铁。"
+        },
+        {
+          "id": "pl_sz_dafen",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Dafen Oil Painting Village",
+          "name_zh": "大芬油画村",
+          "intro_short_en": "Walk narrow lanes past painting studios in Dafen.",
+          "intro_short_zh": "沿大芬油画村小巷看画室和画框"
+        },
+        {
+          "id": "pl_sz_dameisha",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Dameisha Beach Park",
+          "name_zh": "大梅沙海滨公园",
+          "intro_short_en": "Walk the beach and mountain-backed bay at Dameisha.",
+          "intro_short_zh": "在大梅沙看海湾、沙滩与山线"
+        },
+        {
+          "id": "pl_sz_dapeng_suocheng",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Dapeng Fortress Cultural Tourism Area",
+          "name_zh": "大鹏所城文化旅游区",
+          "intro_short_en": "Explore a former coastal garrison at Dapeng Fortress.",
+          "intro_short_zh": "从大鹏所城城门走进旧海防聚落"
+        },
+        {
+          "id": "pl_sz_dongmen",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Dongmen Old Street",
+          "name_zh": "东门老街",
+          "intro_short_en": "Explore the shopping lanes of Dongmen Old Street.",
+          "intro_short_zh": "在东门老街看罗湖的步行商圈"
+        },
+        {
+          "id": "pl_sz_ensue_futian",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "Ensue",
+          "name_zh": "Ensue（福田）",
+          "intro_short_en": "Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.",
+          "intro_short_zh": "在福田香格里拉40层尝岭南风味菜单。"
+        },
+        {
+          "id": "pl_sz_qianhaiwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Shenzhen Qianhai",
+          "name_zh": "深圳前海万枫酒店",
+          "intro_short_en": "A Xixiang option with Bihaiwan listed for metro access.",
+          "intro_short_zh": "宝安西乡的万枫，去地铁可看碧海湾站。"
+        },
+        {
+          "id": "pl_sz_xianhu_zhiwuyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Fairylake Botanical Garden",
+          "name_zh": "深圳仙湖植物园",
+          "intro_short_en": "See hillside plant collections and water at Fairylake Botanical Garden.",
+          "intro_short_zh": "沿仙湖植物园的山坡看林木与水面"
+        },
+        {
+          "id": "pl_sz_foo_futian",
+          "category": "food",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "FOO",
+          "name_zh": "馥餐厅",
+          "intro_short_en": "An international buffet in Futian for a sit-down meal.",
+          "intro_short_zh": "福田一处国际风味自助餐厅，可安排一顿较完整的正餐。"
+        },
+        {
+          "id": "pl_sz_guangmingfupeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Four Points by Sheraton Shenzhen Guangming",
+          "name_zh": "深圳光明福朋喜来登酒店",
+          "intro_short_en": "A Guangming hotel with metro and railway arrival options.",
+          "intro_short_zh": "凤凰城站和光明城站可用于光明区抵达。"
+        },
+        {
+          "id": "pl_sz_pingan_yunji",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Free Sky at Ping An Finance Centre",
+          "name_zh": "平安金融中心云际观光层",
+          "intro_short_en": "Look down on Shenzhen's street grid from Ping An Finance Centre.",
+          "intro_short_zh": "到平安金融中心观景层看深圳街网"
+        },
+        {
+          "id": "pl_sz_futian",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Futian Railway Station",
+          "name_zh": "福田站"
+        },
+        {
+          "id": "pl_sz_gankeng",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Gankeng Ancient Town Cultural Tourism Area",
+          "name_zh": "甘坑古镇文化旅游区",
+          "intro_short_en": "Explore Hakka buildings and hillside lanes in Gankeng.",
+          "intro_short_zh": "在甘坑古镇看客家建筑与山地小巷"
+        },
+        {
+          "id": "pl_sz_guanshanyue",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Guan Shanyue Art Museum",
+          "name_zh": "深圳市关山月美术馆",
+          "intro_short_en": "See painting exhibitions at the Guan Shanyue Art Museum.",
+          "intro_short_zh": "在关山月美术馆看绘画与展览"
+        },
+        {
+          "id": "pl_sz_guangmingcheng",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guangmingcheng Railway Station",
+          "name_zh": "光明城站"
+        },
+        {
+          "id": "pl_sz_guanlan_banhua",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Guanlan Printmaking Base",
+          "name_zh": "观澜版画基地",
+          "intro_short_en": "See printmaking spaces and old houses at Guanlan Printmaking Base.",
+          "intro_short_zh": "在观澜版画基地看工作空间和古村"
+        },
+        {
+          "id": "pl_sz_hexiangning",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "He Xiangning Art Museum",
+          "name_zh": "何香凝美术馆",
+          "intro_short_en": "Explore an exhibition at the He Xiangning Art Museum.",
+          "intro_short_zh": "在何香凝美术馆安排一段看展时间"
+        },
+        {
+          "id": "pl_sz_huaqiangbei",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Huaqiangbei Pedestrian Street Scenic Area",
+          "name_zh": "华强北步行街景区",
+          "intro_short_en": "Walk the electronic-market district of Huaqiangbei.",
+          "intro_short_zh": "沿华强北感受电子商圈的街道尺度"
+        },
+        {
+          "id": "pl_sz_k11_ecoast_shekou",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "K11 ECOAST",
+          "name_zh": "K11 ECOAST海滨文化艺术区",
+          "intro_short_en": "Pair waterfront shopping with an exhibition in Prince Bay.",
+          "intro_short_zh": "到太子湾逛海边商铺，也可把展览放进同一次行程。"
+        },
+        {
+          "id": "pl_sz_lianhuashan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Lianhua Mountain Park",
+          "name_zh": "莲花山公园",
+          "intro_short_en": "Look over central Shenzhen from Lianhua Mountain Park.",
+          "intro_short_zh": "从莲花山顶辨认深圳中心区天际线"
+        },
+        {
+          "id": "pl_sz_mixc_world_sz_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "MixC World",
+          "name_zh": "万象天地",
+          "intro_short_en": "Stroll between fashion, design shops and cafés along the pedestrian lanes.",
+          "intro_short_zh": "适合沿步行店街逛潮流服饰、设计商品和咖啡馆。"
+        },
+        {
+          "id": "pl_sz_nantou",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Nantou Ancient City (Xin'an Ancient City)",
+          "name_zh": "南头古城（新安古城）",
+          "intro_short_en": "Enter Nantou Ancient Town through its old gate.",
+          "intro_short_zh": "从南头城门走进老城小巷"
+        },
+        {
+          "id": "pl_sz_huanle_haian",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "OCT Harbour",
+          "name_zh": "欢乐海岸",
+          "intro_short_en": "Public paths follow waterways through this visitor district",
+          "intro_short_zh": "滨水商业街区有涌道和公共步道"
+        },
+        {
+          "id": "pl_sz_huanlegangwan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "OH Bay",
+          "name_zh": "欢乐港湾",
+          "intro_short_en": "See the Ferris wheel and bayfront at OH Bay.",
+          "intro_short_zh": "在欢乐港湾看湾区摩天轮与水岸"
+        },
+        {
+          "id": "pl_sz_one_avenue_sz",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "One Avenue",
+          "name_zh": "卓悦中心",
+          "intro_short_en": "Browse lifestyle shops connected by walkways in central Futian.",
+          "intro_short_zh": "在福田中心区可沿连廊和店街逛生活品牌。"
+        },
+        {
+          "id": "pl_sz_pinghu",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Pinghu Railway Station",
+          "name_zh": "平湖站"
+        },
+        {
+          "id": "pl_sz_haishang_shijie",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Sea World",
+          "name_zh": "蛇口海上世界",
+          "intro_short_en": "See the Minghua ship at Sea World in Shekou.",
+          "intro_short_zh": "到蛇口看明华轮与海上世界广场"
+        },
+        {
+          "id": "pl_sz_haishang_wenhua",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Sea World Culture and Arts Center",
+          "name_zh": "海上世界文化艺术中心",
+          "intro_short_en": "Pair a design exhibition with a waterside walk in Shekou.",
+          "intro_short_zh": "在蛇口的滨海艺术中心看展"
+        },
+        {
+          "id": "pl_sz_seg_electronics_market",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "SEG Electronics Market",
+          "name_zh": "赛格广场电子市场",
+          "intro_short_en": "Compare electronics accessories in Huaqiangbei and check model compatibility.",
+          "intro_short_zh": "在华强北比较电子配件，购买前可先核对型号。"
+        },
+        {
+          "id": "pl_sz_xianggong_luohu",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Shang Palace (Luohu)",
+          "name_zh": "香宫（罗湖）",
+          "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
+          "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。"
+        },
+        {
+          "id": "pl_sz_szx",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Shenzhen Bao'an International Airport",
+          "name_zh": "深圳宝安国际机场"
+        },
+        {
+          "id": "pl_sz_shenzhen_bay_mixc",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Shenzhen Bay MixC",
+          "name_zh": "深圳湾万象城",
+          "intro_short_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops.",
+          "intro_short_zh": "逛过人才公园后，可步行去看时装与生活品牌。"
+        },
+        {
+          "id": "pl_sz_shenzhenwan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Shenzhen Bay Park",
+          "name_zh": "深圳湾公园（滨海休闲带）",
+          "intro_short_en": "Follow the tidal waterfront at Shenzhen Bay Park.",
+          "intro_short_zh": "顺深圳湾水岸看开阔潮面"
+        },
+        {
+          "id": "pl_sz_shenzhendong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shenzhen East Railway Station",
+          "name_zh": "深圳东站"
+        },
+        {
+          "id": "pl_sz_huanlegu",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shenzhen Happy Valley",
+          "name_zh": "深圳欢乐谷",
+          "intro_short_en": "Pick rides for different ages at Shenzhen Happy Valley.",
+          "intro_short_zh": "在深圳欢乐谷按强度选游乐项目"
+        },
+        {
+          "id": "pl_sz_yuanboyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Shenzhen International Garden and Flower Expo Park",
+          "name_zh": "深圳国际园林花卉博览园",
+          "intro_short_en": "Compare gardens at Shenzhen's Garden and Flower Expo Park.",
+          "intro_short_zh": "在深圳园博园看园林手法的变化"
+        },
+        {
+          "id": "pl_sz_nanshanwanhao",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Shenzhen Marriott Hotel Nanshan",
+          "name_zh": "深圳中洲万豪酒店",
+          "intro_short_en": "A Houhai-area hotel with metro directions from the property.",
+          "intro_short_zh": "海德一路的万豪，酒店交通页列后海站。"
+        },
+        {
+          "id": "pl_sz_shenzhen_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shenzhen Museum (Jintian Road Branch · History and Folk Culture)",
+          "name_zh": "深圳博物馆（金田路馆·历史民俗）",
+          "intro_short_en": "Explore Shenzhen's city history and folk culture at the Jintian Road museum.",
+          "intro_short_zh": "在深圳博物馆金田路馆看城市与民俗"
+        },
+        {
+          "id": "pl_sz_dangdai_yishu_guihua",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shenzhen Museum of Contemporary Art and Urban Planning",
+          "name_zh": "深圳市当代艺术与城市规划馆",
+          "intro_short_en": "Pair urban planning with art in a sculptural civic building.",
+          "intro_short_zh": "把城市规划模型和当代艺术展安排在一站"
+        },
+        {
+          "id": "pl_sz_shenzhenbei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shenzhen North Railway Station",
+          "name_zh": "深圳北站"
+        },
+        {
+          "id": "pl_sz_shenzhenpingshan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shenzhen Pingshan Railway Station",
+          "name_zh": "深圳坪山站"
+        },
+        {
+          "id": "pl_sz_shenzhenzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shenzhen Railway Station",
+          "name_zh": "深圳站"
+        },
+        {
+          "id": "pl_sz_sz_keji",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shenzhen Science and Technology Museum",
+          "name_zh": "深圳科学技术馆",
+          "intro_short_en": "Interactive galleries fill a large museum in Guangming",
+          "intro_short_zh": "光明的科技场馆有多层互动展厅"
+        },
+        {
+          "id": "pl_sz_rencai_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Talent Park",
+          "name_zh": "人才公园",
+          "intro_short_en": "Walk around Talent Park with Shenzhen Bay's towers in view.",
+          "intro_short_zh": "在人才公园环湖看深圳湾高楼"
+        },
+        {
+          "id": "pl_sz_dongwan_shenye",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "The Bay by Chef Fei",
+          "name_zh": "东湾·The Bay by Chef Fei",
+          "intro_short_en": "An option for refined Cantonese food in Futian.",
+          "intro_short_zh": "在福田安排精致粤菜的一处选择。"
+        },
+        {
+          "id": "pl_sz_haotang_futian",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "The Glasshouse",
+          "name_zh": "皓堂",
+          "intro_short_en": "Check the English à la carte menu for a Western dinner.",
+          "intro_short_zh": "想安排一顿西式正餐，可先查看英文单点菜单。"
+        },
+        {
+          "id": "pl_sz_luohu_mixc_shop",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "The MixC, Luohu",
+          "name_zh": "深圳万象城（罗湖）",
+          "intro_short_en": "A Luohu stop for fashion, accessories and lifestyle stores.",
+          "intro_short_zh": "在罗湖可集中逛时装、配饰与生活门店。"
+        },
+        {
+          "id": "pl_sz_luohuruiji",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "The St. Regis Shenzhen",
+          "name_zh": "深圳瑞吉酒店",
+          "intro_short_en": "A Luohu stay with English listed and a high-floor pool.",
+          "intro_short_zh": "罗湖深南东路的瑞吉，酒店列有英语服务。"
+        },
+        {
+          "id": "pl_sz_baoanruiji",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "The St. Regis Shenzhen Bao'an",
+          "name_zh": "深圳前海华侨城瑞吉酒店",
+          "intro_short_en": "Two metro options for a Bao'an stay, with English listed by Marriott.",
+          "intro_short_zh": "酒店交通页列宝华站与宝安站，可分别搭5号线和11号线。"
+        },
+        {
+          "id": "pl_sz_qianhai_uniwalk",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Uniwalk, Qianhai",
+          "name_zh": "前海壹方城",
+          "intro_short_en": "Combine family activities, shopping and dining in central Bao'an.",
+          "intro_short_zh": "可在宝安中心地带把家庭休闲、购物和吃饭放在一起。"
+        },
+        {
+          "id": "pl_sz_upperhills_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "UpperHills",
+          "name_zh": "深业上城",
+          "intro_short_en": "Combine indoor shopping and open-air lanes near Lianhua Hill.",
+          "intro_short_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。"
+        },
+        {
+          "id": "pl_sz_shijiezhi_chuang",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Window of the World",
+          "name_zh": "深圳世界之窗",
+          "intro_short_en": "Compare miniature landmarks at Window of the World.",
+          "intro_short_zh": "在世界之窗步行看各地地标的缩景"
+        },
+        {
+          "id": "pl_sz_zhuoyuexuan_futian",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Zhuo Yue Xuan",
+          "name_zh": "卓粤轩",
+          "intro_short_en": "Try Cantonese roast meats or seafood using the English menu.",
+          "intro_short_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。"
+        }
+      ]
+    },
+    {
+      "slug": "chengdu",
+      "name_en": "Chengdu",
+      "name_zh": "成都",
+      "counts": {
+        "total": 48,
+        "attraction": 28,
+        "food": 5,
+        "shopping": 4,
+        "hotel": 5,
+        "hub": 6
+      },
+      "places": [
+        {
+          "id": "pl_cd_anren",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Anren Ancient Town Scenic Area",
+          "name_zh": "安仁古镇景区",
+          "intro_short_en": "Walk old streets past mansion compounds in Anren.",
+          "intro_short_zh": "在安仁看川西老街和公馆建筑"
+        },
+        {
+          "id": "pl_cd_anshun_langqiao",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Anshun Covered Bridge",
+          "name_zh": "安顺廊桥",
+          "intro_short_en": "A covered bridge is visible from the banks of the Jinjiang River",
+          "intro_short_zh": "跨锦江的廊桥入夜可从岸边观看"
+        },
+        {
+          "id": "pl_cd_cd_zhiwuyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Chengdu Botanical Garden",
+          "name_zh": "成都市植物园",
+          "intro_short_en": "Trees and themed plant collections make for an easy outdoor visit",
+          "intro_short_zh": "成片树木与专题植物园区适合慢走"
+        },
+        {
+          "id": "pl_cd_chengdudong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Chengdu East Railway Station",
+          "name_zh": "成都东站"
+        },
+        {
+          "id": "pl_cd_chengdu_huanlegu",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chengdu Happy Valley",
+          "name_zh": "成都欢乐谷",
+          "intro_short_en": "Plan rides for different ages at Chengdu Happy Valley.",
+          "intro_short_zh": "在成都欢乐谷为不同年龄选游乐项目"
+        },
+        {
+          "id": "pl_cd_cd_joy_city_shop",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Chengdu Joy City",
+          "name_zh": "成都大悦城",
+          "intro_short_en": "A southwest Chengdu mall for shopping and time with children.",
+          "intro_short_zh": "城西南的综合商场，适合把逛店和亲子休闲放在一起。"
+        },
+        {
+          "id": "pl_cd_gaoxinwanhao",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Chengdu Marriott Hotel Financial Centre",
+          "name_zh": "成都首座万豪酒店",
+          "intro_short_en": "A south Chengdu hotel with several metro approaches in the Financial City area.",
+          "intro_short_zh": "天府大道北段的万豪，可从金融城站或高新站到店。"
+        },
+        {
+          "id": "pl_cd_chengdu_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Chengdu Museum",
+          "name_zh": "成都博物馆",
+          "intro_short_en": "Explore Chengdu's city history and everyday life at Chengdu Museum.",
+          "intro_short_zh": "用成博的展品串起成都城与市井生活"
+        },
+        {
+          "id": "pl_cd_chengdu_ziran",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Chengdu Natural History Museum",
+          "name_zh": "成都自然博物馆",
+          "intro_short_en": "See a Mamenchisaurus fossil at Chengdu Natural History Museum.",
+          "intro_short_zh": "在成都自然博物馆看马门溪龙化石"
+        },
+        {
+          "id": "pl_cd_renmin_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Chengdu People's Park",
+          "name_zh": "成都市人民公园",
+          "intro_short_en": "Walk past lakefront teahouses in Chengdu People's Park.",
+          "intro_short_zh": "在人民公园沿湖看茶馆与日常生活"
+        },
+        {
+          "id": "pl_cd_daxiongmao_jidi",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chengdu Research Base of Giant Panda Breeding",
+          "name_zh": "成都大熊猫繁育研究基地",
+          "intro_short_en": "Watch giant pandas from paths through a landscaped reserve.",
+          "intro_short_zh": "沿林间步道观察大熊猫"
+        },
+        {
+          "id": "pl_cd_ctu",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Chengdu Shuangliu International Airport",
+          "name_zh": "成都双流国际机场"
+        },
+        {
+          "id": "pl_cd_chengdunan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Chengdu South Railway Station",
+          "name_zh": "成都南站"
+        },
+        {
+          "id": "pl_cd_tfu",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Chengdu Tianfu International Airport",
+          "name_zh": "成都天府国际机场"
+        },
+        {
+          "id": "pl_cd_cd_dongwuyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chengdu Zoo",
+          "name_zh": "成都动物园",
+          "intro_short_en": "Animal habitats offer a family outing in northern Chengdu",
+          "intro_short_zh": "城市北部的动物园有多个展区"
+        },
+        {
+          "id": "pl_cd_chunxilu",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Chunxi Road",
+          "name_zh": "春熙路",
+          "intro_short_en": "Walk Chunxi Road through central Chengdu's shopping district.",
+          "intro_short_zh": "沿春熙路走进成都中心商圈"
+        },
+        {
+          "id": "pl_cd_dacisi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Daci Temple",
+          "name_zh": "大慈寺",
+          "intro_short_en": "Find Daci Temple within a busy modern shopping district.",
+          "intro_short_zh": "在大慈寺看老寺院与新商圈相接"
+        },
+        {
+          "id": "pl_cd_ring_dongda_333",
+          "category": "food",
+          "kind": "local_restaurant",
+          "tier": "main",
+          "name_en": "Dongda 333",
+          "name_zh": "东大333中餐厅",
+          "intro_short_en": "Sichuan cooking with vegetarian options confirmed by Hyatt.",
+          "intro_short_zh": "东大路旁吃川菜，官方确认有素食选项。"
+        },
+        {
+          "id": "pl_cd_dufu_caotang",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Du Fu Thatched Cottage",
+          "name_zh": "成都杜甫草堂博物馆",
+          "intro_short_en": "Walk bamboo-lined paths through Du Fu Thatched Cottage.",
+          "intro_short_zh": "在杜甫草堂从竹径走到诗人纪念院落"
+        },
+        {
+          "id": "pl_cd_dujiangyan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Dujiangyan Irrigation System",
+          "name_zh": "都江堰景区",
+          "intro_short_en": "See how the Dujiangyan system divides the Min River.",
+          "intro_short_zh": "在都江堰看岷江如何被分流"
+        },
+        {
+          "id": "pl_cd_dongjiao_jiyi",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Eastern Suburb Memory",
+          "name_zh": "东郊记忆",
+          "intro_short_en": "Explore cultural spaces in the old factory grounds of Eastern Suburb Memory.",
+          "intro_short_zh": "在东郊记忆看工业厂房变成文化街区"
+        },
+        {
+          "id": "pl_cd_gaoxinwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Chengdu Hi-Tech Zone",
+          "name_zh": "成都高新万豪万枫酒店",
+          "intro_short_en": "A southern Chengdu hotel with Luxiao on Line 6 listed for transport.",
+          "intro_short_zh": "吉龙路的万枫，陆肖站可换乘地铁6号线。"
+        },
+        {
+          "id": "pl_cd_tianfuguangchangwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Chengdu Tianfu Square",
+          "name_zh": "成都天府广场万豪万枫酒店",
+          "intro_short_en": "A Renmin South Road stay with two metro stops in the hotel guide.",
+          "intro_short_zh": "人民南路三段的万枫，可从华西坝或新南门规划抵达。"
+        },
+        {
+          "id": "pl_cd_dongzhanfupeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Four Points by Sheraton Chengdu East Station",
+          "name_zh": "成都东站福朋喜来登酒店",
+          "intro_short_en": "An eastern Chengdu option with Haitong Street listed for metro access.",
+          "intro_short_zh": "百日红西路门店，官网列海桐街地铁站与成都东站。"
+        },
+        {
+          "id": "pl_cd_anrenfupeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Four Points by Sheraton Chengdu, Anren",
+          "name_zh": "成都安仁福朋喜来登酒店",
+          "intro_short_en": "An overnight option on Yingbin Road in Anren.",
+          "intro_short_zh": "安仁镇迎宾路的门店，适合给古镇单独留一晚。"
+        },
+        {
+          "id": "pl_cd_guanxian",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Guanxian Ancient City",
+          "name_zh": "灌县古城",
+          "intro_short_en": "Walk Guanxian's old streets toward the riverside bridge.",
+          "intro_short_zh": "在灌县古城沿老街走到南桥一带"
+        },
+        {
+          "id": "pl_cd_heming_renmin",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Heming Teahouse (People's Park)",
+          "name_zh": "鹤鸣茶社（人民公园）",
+          "intro_short_en": "Take a seat for covered-bowl tea in People's Park.",
+          "intro_short_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。"
+        },
+        {
+          "id": "pl_cd_huanglongxi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Huanglongxi Tourist Area",
+          "name_zh": "成都市双流区黄龙溪旅游区",
+          "intro_short_en": "Explore the waterside lanes of Huanglongxi Ancient Town.",
+          "intro_short_zh": "沿黄龙溪古镇看河道、窄巷和老屋"
+        },
+        {
+          "id": "pl_cd_huanhua_xi",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Huanhuaxi Park",
+          "name_zh": "浣花溪公园",
+          "intro_short_en": "Slow down on the paths of Huanhuaxi Park.",
+          "intro_short_zh": "沿浣花溪用步行串起水岸与林地"
+        },
+        {
+          "id": "pl_cd_jianchuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Jianchuan Museum Cluster",
+          "name_zh": "建川博物馆聚落",
+          "intro_short_en": "Choose a few themed halls at the Jianchuan Museum Cluster.",
+          "intro_short_zh": "在建川博物馆聚落挑专题馆参观"
+        },
+        {
+          "id": "pl_cd_jinli",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Jinli Ancient Street",
+          "name_zh": "锦里",
+          "intro_short_en": "Walk Jinli's narrow lanes past lanterns and shopfronts.",
+          "intro_short_zh": "沿锦里的窄巷看老式店面与灯笼"
+        },
+        {
+          "id": "pl_cd_kuanzhai_xiangzi",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Kuanzhai Alley",
+          "name_zh": "宽窄巷子",
+          "intro_short_en": "Explore old lanes and courtyard entrances in Kuanzhai Alley.",
+          "intro_short_zh": "用宽窄巷子认识成都老城的院门和街巷"
+        },
+        {
+          "id": "pl_cd_mawangzi_jinjiang",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Ma Wang Zi (Jinjiang)",
+          "name_zh": "马旺子（锦江店）",
+          "intro_short_en": "A sit-down Sichuan meal in Jinjiang.",
+          "intro_short_zh": "在锦江可安排一顿更完整的川菜正餐。"
+        },
+        {
+          "id": "pl_cd_mixun_chashi",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Mi Xun Teahouse",
+          "name_zh": "谧寻茶室",
+          "intro_short_en": "Plan a plant-forward Sichuan meal near Daci Temple and Taikoo Li.",
+          "intro_short_zh": "走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。"
+        },
+        {
+          "id": "pl_cd_qingyanggong",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Qingyang Palace",
+          "name_zh": "青羊宫",
+          "intro_short_en": "Explore Taoist temple architecture at Qingyang Palace.",
+          "intro_short_zh": "在青羊宫用庭院和殿宇认识道教场所"
+        },
+        {
+          "id": "pl_cd_raffles_chengdu_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Raffles City Chengdu",
+          "name_zh": "成都来福士广场",
+          "intro_short_en": "An indoor shopping break on Renmin South Road.",
+          "intro_short_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。"
+        },
+        {
+          "id": "pl_cd_shuangliujichangzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shuangliu Airport Railway Station",
+          "name_zh": "双流机场站"
+        },
+        {
+          "id": "pl_cd_shuijingfang",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shuijingfang Museum",
+          "name_zh": "成都水井坊博物馆",
+          "intro_short_en": "See distilling history and workshop remains at Shuijingfang.",
+          "intro_short_zh": "在水井坊看酿酒作坊与出土遗迹"
+        },
+        {
+          "id": "pl_cd_chuancai_bowuguan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Sichuan Cuisine Museum",
+          "name_zh": "成都川菜博物馆",
+          "intro_short_en": "Explore the tools and flavors behind Sichuan cooking.",
+          "intro_short_zh": "从厨具和食材认识川菜的做法"
+        },
+        {
+          "id": "pl_cd_sichuan_bowuyuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Sichuan Museum",
+          "name_zh": "四川博物院",
+          "intro_short_en": "Compare regional artifacts and art at the Sichuan Museum.",
+          "intro_short_zh": "在四川博物院比较巴蜀器物与地方艺术"
+        },
+        {
+          "id": "pl_cd_cd_taikoo_li_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Taikoo Li Chengdu",
+          "name_zh": "成都太古里",
+          "intro_short_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby.",
+          "intro_short_zh": "可把街区逛店、喝咖啡和附近的大慈寺安排在半天。"
+        },
+        {
+          "id": "pl_cd_mixc_chengdu_shop",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "The MixC Chengdu",
+          "name_zh": "成都万象城",
+          "intro_short_en": "Set aside part of the day for shopping, coffee and a meal in Chenghua.",
+          "intro_short_zh": "在成华一带给购物、喝咖啡和吃饭留半天。"
+        },
+        {
+          "id": "pl_cd_tianfujichangzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Tianfu Airport Railway Station",
+          "name_zh": "天府机场站"
+        },
+        {
+          "id": "pl_cd_tianfu_guangchang",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Tianfu Square",
+          "name_zh": "天府广场",
+          "intro_short_en": "Get oriented in central Chengdu at Tianfu Square.",
+          "intro_short_zh": "从天府广场看成都中心区的尺度"
+        },
+        {
+          "id": "pl_cd_tivano_taiguli",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "TIVANO",
+          "name_zh": "TIVANO意大利餐厅",
+          "intro_short_en": "Try house-made pasta at this Italian restaurant near Taikoo Li.",
+          "intro_short_zh": "太古里附近的意式正餐选择，可以点手工意面。"
+        },
+        {
+          "id": "pl_cd_wangjianglou",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Wangjianglou Park",
+          "name_zh": "望江楼公园",
+          "intro_short_en": "Bamboo groves surround historic buildings beside the river",
+          "intro_short_zh": "竹林与江边楼阁在城区相接"
+        },
+        {
+          "id": "pl_cd_wenshuyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Wenshu Monastery",
+          "name_zh": "文殊院",
+          "intro_short_en": "Explore the Buddhist courtyards of Wenshu Monastery.",
+          "intro_short_zh": "从文殊院街巷走进佛寺院落"
+        },
+        {
+          "id": "pl_cd_wuhouci",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Wuhou Shrine Museum",
+          "name_zh": "成都武侯祠博物馆",
+          "intro_short_en": "Follow red walls and Three Kingdoms stories at Wuhou Shrine.",
+          "intro_short_zh": "走武侯祠的红墙小路与三国祠院"
+        }
+      ]
+    },
+    {
+      "slug": "chongqing",
+      "name_en": "Chongqing",
+      "name_zh": "重庆",
+      "counts": {
+        "total": 47,
+        "attraction": 27,
+        "food": 2,
+        "shopping": 5,
+        "hotel": 6,
+        "hub": 7
+      },
+      "places": [
+        {
+          "id": "pl_cq_baiheliang",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Baiheliang Underwater Museum",
+          "name_zh": "白鹤梁水下博物馆",
+          "intro_short_en": "Learn about historic river levels at Baiheliang Underwater Museum.",
+          "intro_short_zh": "在白鹤梁水下博物馆认识古代水位记录"
+        },
+        {
+          "id": "pl_cq_sanxia_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "China Three Gorges Museum",
+          "name_zh": "重庆中国三峡博物馆",
+          "intro_short_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum.",
+          "intro_short_zh": "用三峡博物馆展陈认识长江与重庆"
+        },
+        {
+          "id": "pl_cq_chongqing_meishuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Chongqing Art Museum",
+          "name_zh": "重庆美术馆",
+          "intro_short_en": "See the interlocking red forms of Chongqing Art Museum.",
+          "intro_short_zh": "在解放碑附近看重庆美术馆展览"
+        },
+        {
+          "id": "pl_cq_cq_zhongyang_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Chongqing Central Park",
+          "name_zh": "重庆中央公园",
+          "intro_short_en": "Large lawns and walking paths offer short loops in Yubei",
+          "intro_short_zh": "渝北大型草地和步道方便分段游览"
+        },
+        {
+          "id": "pl_cq_chongqingdong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Chongqing East Railway Station",
+          "name_zh": "重庆东站"
+        },
+        {
+          "id": "pl_cq_cq_dajuyuan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Chongqing Grand Theatre",
+          "name_zh": "重庆大剧院",
+          "intro_short_en": "An angular theatre stands by the river in Jiangbeizui",
+          "intro_short_zh": "江北嘴滨江有外形醒目的剧院建筑"
+        },
+        {
+          "id": "pl_cq_chongqing_huanlegu",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chongqing Happy Valley",
+          "name_zh": "重庆欢乐谷",
+          "intro_short_en": "Choose a mix of rides and shows at Chongqing Happy Valley.",
+          "intro_short_zh": "在重庆欢乐谷按设施强度安排游玩"
+        },
+        {
+          "id": "pl_cq_ifs_chongqing_retail",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Chongqing IFS",
+          "name_zh": "重庆IFS购物中心",
+          "intro_short_en": "An indoor shopping stop for fashion and design in Jiangbeizui.",
+          "intro_short_zh": "江北嘴游览途中，可进室内商场看时装和设计零售。"
+        },
+        {
+          "id": "pl_cq_ckg",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Chongqing Jiangbei International Airport",
+          "name_zh": "重庆江北国际机场"
+        },
+        {
+          "id": "pl_cq_nanbinluwanhao",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Chongqing Marriott Hotel",
+          "name_zh": "重庆万豪酒店",
+          "intro_short_en": "A Nan'an address for a trip focused on Chongqing's south bank.",
+          "intro_short_zh": "南岸烟雨路的万豪，适合把南滨片区排进多日游。"
+        },
+        {
+          "id": "pl_cq_chongqing_ziran",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Chongqing Natural History Museum",
+          "name_zh": "重庆自然博物馆",
+          "intro_short_en": "Explore fossils and natural history at the Beibei museum.",
+          "intro_short_zh": "在北碚从化石展品探索自然史"
+        },
+        {
+          "id": "pl_cq_chongqingbei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Chongqing North Railway Station",
+          "name_zh": "重庆北站"
+        },
+        {
+          "id": "pl_cq_renmin_dalitang",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Chongqing People's Auditorium and People's Square",
+          "name_zh": "重庆人民大礼堂及人民广场",
+          "intro_short_en": "See the tiered roof of Chongqing People's Auditorium.",
+          "intro_short_zh": "在人民广场看大礼堂的层叠圆顶"
+        },
+        {
+          "id": "pl_cq_chongqing_kejiguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Chongqing Science and Technology Museum",
+          "name_zh": "重庆科技馆",
+          "intro_short_en": "Try hands-on family exhibits at Chongqing Science and Technology Museum.",
+          "intro_short_zh": "在重庆科技馆找适合孩子的动手展项"
+        },
+        {
+          "id": "pl_cq_chongqingxi",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Chongqing West Railway Station",
+          "name_zh": "重庆西站"
+        },
+        {
+          "id": "pl_cq_chongqing_dongwuyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Chongqing Zoo",
+          "name_zh": "重庆动物园",
+          "intro_short_en": "Plan a family visit around favorite animals at Chongqing Zoo.",
+          "intro_short_zh": "在重庆动物园按动物主题做亲子路线"
+        },
+        {
+          "id": "pl_cq_ciqikou",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Ciqikou Ancient Town",
+          "name_zh": "重庆磁器口古镇",
+          "intro_short_en": "Explore Ciqikou's old lanes and hillside steps.",
+          "intro_short_zh": "沿磁器口老街看江边山地聚落"
+        },
+        {
+          "id": "pl_cq_danzishi",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Danzishi Old Street",
+          "name_zh": "弹子石老街",
+          "intro_short_en": "Walk between riverside paths and stepped lanes at Danzishi.",
+          "intro_short_zh": "沿弹子石老街在台阶与江景之间漫步"
+        },
+        {
+          "id": "pl_cq_eling_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Eling Park",
+          "name_zh": "鹅岭公园",
+          "intro_short_en": "Find views from high on the Yuzhong Peninsula at Eling Park.",
+          "intro_short_zh": "在鹅岭公园找渝中半岛的高处视野"
+        },
+        {
+          "id": "pl_cq_nananwanfeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Fairfield by Marriott Chongqing Nan’an District",
+          "name_zh": "重庆南岸万豪万枫酒店",
+          "intro_short_en": "A south-bank Fairfield with Gongmao station listed for metro trips.",
+          "intro_short_zh": "南岸江南大道的万枫，官网列出工贸地铁站。"
+        },
+        {
+          "id": "pl_cq_fotuguan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Fotuguan Park",
+          "name_zh": "佛图关公园",
+          "intro_short_en": "Hillside paths connect several levels above the peninsula",
+          "intro_short_zh": "半岛山坡上的园路连接多个高度"
+        },
+        {
+          "id": "pl_cq_beizhanfupeng",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Four Points by Sheraton Chongqing North Railway Station",
+          "name_zh": "重庆北站福朋喜来登酒店",
+          "intro_short_en": "A rail-focused option that lists Chongqing North Railway Station for arrival.",
+          "intro_short_zh": "重庆北站行程可考虑这家，门店列有中英文服务。"
+        },
+        {
+          "id": "pl_cq_guanyinqiao",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Guanyinqiao Shopping District",
+          "name_zh": "观音桥商圈",
+          "intro_short_en": "Explore the Guanyinqiao shopping district on foot.",
+          "intro_short_zh": "在观音桥走一段江北商圈步行街"
+        },
+        {
+          "id": "pl_cq_hongensi",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Hong'en Temple Park",
+          "name_zh": "鸿恩寺公园",
+          "intro_short_en": "Find city views from hillside paths at Hong'en Temple Park.",
+          "intro_short_zh": "沿鸿恩寺公园的坡道找城市远景"
+        },
+        {
+          "id": "pl_cq_hongyadong",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Hongyadong",
+          "name_zh": "洪崖洞民俗风貌区",
+          "intro_short_en": "See Hongyadong's stacked riverside buildings beside the Jialing.",
+          "intro_short_zh": "在嘉陵江边看洪崖洞的层叠吊脚楼"
+        },
+        {
+          "id": "pl_cq_huguang_huiguan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Huguang Guild Hall",
+          "name_zh": "重庆湖广会馆",
+          "intro_short_en": "Explore courtyards and stages at Huguang Guild Hall.",
+          "intro_short_zh": "在湖广会馆看会馆院落与戏台"
+        },
+        {
+          "id": "pl_cq_jiefangbei",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Jiefangbei Monument",
+          "name_zh": "解放碑",
+          "intro_short_en": "Start at the Jiefangbei monument and explore downtown on foot.",
+          "intro_short_zh": "从解放碑沿步行街看重庆市中心"
+        },
+        {
+          "id": "pl_cq_liziba",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Liziba Monorail Viewing Platform",
+          "name_zh": "李子坝轨道穿楼观景平台",
+          "intro_short_en": "Watch the monorail pass through a building at Liziba.",
+          "intro_short_zh": "到李子坝看单轨列车穿过楼体"
+        },
+        {
+          "id": "pl_cq_times_paradise_walk_cq",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Longfor Chongqing Times Paradise Walk",
+          "name_zh": "龙湖重庆时代天街",
+          "intro_short_en": "Leave time to browse fashion and everyday shops across several Daping mall buildings.",
+          "intro_short_zh": "在大坪可用半天逛服饰、生活零售和多栋商场。"
+        },
+        {
+          "id": "pl_cq_longmenhao",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Longmenhao Old Street",
+          "name_zh": "龙门浩老街",
+          "intro_short_en": "Climb Longmenhao's old lanes for views toward central Chongqing.",
+          "intro_short_zh": "从龙门浩老街的坡道回望渝中半岛"
+        },
+        {
+          "id": "pl_cq_luohansi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Luohan Temple, Chongqing",
+          "name_zh": "重庆罗汉寺",
+          "intro_short_en": "Temple courtyards stand amid modern towers",
+          "intro_short_zh": "高楼街区中保留一组寺院院落"
+        },
+        {
+          "id": "pl_cq_shancheng_xiang",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Mountain City Alley",
+          "name_zh": "山城巷",
+          "intro_short_en": "Explore hillside lanes and river views in Mountain City Alley.",
+          "intro_short_zh": "沿山城巷看贴着坡地的街屋"
+        },
+        {
+          "id": "pl_cq_moxyjiudian",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "Moxy Chongqing",
+          "name_zh": "重庆Moxy酒店",
+          "intro_short_en": "A Bayi Road base for exploring Jiefangbei, with English listed by the hotel.",
+          "intro_short_zh": "八一路的Moxy，适合把解放碑和街巷小吃放在一起。"
+        },
+        {
+          "id": "pl_cq_niccolo_kitchen_cq",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "Niccolo Kitchen, Chongqing",
+          "name_zh": "欣厨（重庆）",
+          "intro_short_en": "Tuscan-inspired pizza and pasta in an open-kitchen dining room.",
+          "intro_short_zh": "一道披萨或意面，都能搭成一顿托斯卡纳风味的饭。"
+        },
+        {
+          "id": "pl_cq_cq_hanguo_linzheng",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Provisional Government of Korea Site Museum",
+          "name_zh": "重庆大韩民国临时政府旧址陈列馆",
+          "intro_short_en": "Exhibits in a historic house introduce a chapter of Chinese and Korean history",
+          "intro_short_zh": "老楼里的展陈介绍中韩近代历史"
+        },
+        {
+          "id": "pl_cq_raffles_chongqing_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Raffles City Chongqing",
+          "name_zh": "重庆来福士购物中心",
+          "intro_short_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront.",
+          "intro_short_zh": "游完朝天门两江江岸，可进商场逛店和用餐。"
+        },
+        {
+          "id": "pl_cq_robins_grill_cq",
+          "category": "food",
+          "kind": "western",
+          "tier": "main",
+          "name_en": "Robin's Grill",
+          "name_zh": "罗宾斯牛排馆",
+          "intro_short_en": "A riverfront dining option for steak and teppanyaki.",
+          "intro_short_zh": "喜欢牛排或铁板料理时，可以在江边安排此处用餐。"
+        },
+        {
+          "id": "pl_cq_shapingba",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shapingba Railway Station",
+          "name_zh": "沙坪坝站"
+        },
+        {
+          "id": "pl_cq_sheraton_nanbin_cq_extra",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Sheraton Chongqing Hotel",
+          "name_zh": "重庆喜来登大酒店",
+          "intro_short_en": "A Nanbin Road hotel for a walk along the Yangtze.",
+          "intro_short_zh": "南滨路，可把长江岸线散步排在傍晚。"
+        },
+        {
+          "id": "pl_cq_shibati",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Shibati",
+          "name_zh": "十八梯传统风貌区",
+          "intro_short_en": "Move between levels on the stone steps of Shibati.",
+          "intro_short_zh": "沿十八梯在坡地街道间换高度"
+        },
+        {
+          "id": "pl_cq_sklp_xinguangli_cq",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "SKLP Chongqing",
+          "name_zh": "SKLP（新光里+）",
+          "intro_short_en": "Browse sportswear, design shops and leisure spaces in the Jiazhou area.",
+          "intro_short_zh": "在嘉州一带可逛运动服饰、设计生活店与高层休闲空间。"
+        },
+        {
+          "id": "pl_cq_eling_erchang",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Testbed 2 Arts Center",
+          "name_zh": "鹅岭贰厂",
+          "intro_short_en": "Explore shops and studios in the former Eling printing works.",
+          "intro_short_zh": "在鹅岭贰厂看印刷旧厂与新店共处"
+        },
+        {
+          "id": "pl_cq_the_ring_cq_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "The Ring Chongqing",
+          "name_zh": "重庆光环购物公园",
+          "intro_short_en": "Combine shopping with a look at the mall's indoor planted spaces.",
+          "intro_short_zh": "适合把商场购物和室内绿植空间安排在一起。"
+        },
+        {
+          "id": "pl_cq_jiefangbeiweisiting",
+          "category": "hotel",
+          "kind": "hotel",
+          "tier": "main",
+          "name_en": "The Westin Chongqing Liberation Square",
+          "name_zh": "重庆解放碑威斯汀酒店",
+          "intro_short_en": "A central Yuzhong stay with two subway options listed by Marriott.",
+          "intro_short_zh": "解放碑附近，出行可查小什字或临江门站。"
+        },
+        {
+          "id": "pl_cq_wanzhoubei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Wanzhou North Railway Station",
+          "name_zh": "万州北站"
+        },
+        {
+          "id": "pl_cq_wxn",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Wanzhou Wuqiao Airport",
+          "name_zh": "万州五桥机场"
+        },
+        {
+          "id": "pl_cq_chongqing_yuanboyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Yuanbo Garden",
+          "name_zh": "重庆园博园",
+          "intro_short_en": "Compare different garden styles beside the lake at Chongqing Garden Expo Park.",
+          "intro_short_zh": "在重庆园博园沿湖比较不同园景"
+        }
+      ]
+    },
+    {
+      "slug": "xian",
+      "name_en": "Xi'an",
+      "name_zh": "西安",
+      "counts": {
+        "total": 29,
+        "attraction": 10,
+        "food": 6,
+        "shopping": 2,
+        "hotel": 7,
+        "hub": 4
+      },
+      "places": [
+        {
+          "id": "pl_xa_canopy_qujiang",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Canopy by Hilton Xi'an Qujiang",
+          "name_zh": "西安曲江希尔顿嘉悦里酒店",
+          "intro_short_en": "Base yourself on Yannan First Road for walks around the Qujiang area.",
+          "intro_short_zh": "住雁南一路，方便步行逛曲江的公园与街区。"
+        },
+        {
+          "id": "pl_xa_changan_bridge_grand_hyatt",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Chang’an Bridge, Grand Hyatt Xi’an",
+          "name_zh": "绣桥中餐厅（西安君悦酒店）",
+          "intro_short_en": "Sit down for fruitwood roast duck and Shaanxi chili flavors.",
+          "intro_short_zh": "在锦业路吃果木烤鸭，也可点带油泼辣子的陕味菜。"
+        },
+        {
+          "id": "pl_xa_daminggong",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Daming Palace National Heritage Park",
+          "name_zh": "大明宫国家遗址公园",
+          "intro_short_en": "Get a sense of a Tang palace complex at Daming Palace.",
+          "intro_short_zh": "从丹凤门一带认识唐代宫城尺度"
+        },
+        {
+          "id": "pl_xa_qinshihuang_diling",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "name_zh": "秦始皇帝陵博物院",
+          "intro_short_en": "See rows of terracotta figures in the Qin emperor's burial complex.",
+          "intro_short_zh": "从兵马俑军阵看秦代陶塑的细节"
+        },
+        {
+          "id": "pl_xa_fanji_rjiamo",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Fanji Roujiamo, Zhubashi Street",
+          "name_zh": "樊记腊汁肉夹馍（竹笆市店）",
+          "intro_short_en": "Pick up a warm flatbread with braised pork at Fanji on Zhubashi Street",
+          "intro_short_zh": "在竹笆市街买夹着慢炖猪肉的热馍"
+        },
+        {
+          "id": "pl_xa_datang_buyecheng",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Grand Tang All Day Mall",
+          "name_zh": "大唐不夜城",
+          "intro_short_en": "See Tang-inspired lights and sculptures on a walk along Yanta South Road",
+          "intro_short_zh": "傍晚沿雁塔南路走过唐风街灯和雕塑"
+        },
+        {
+          "id": "pl_xa_hampton_beidajie",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hampton by Hilton Xi'an Bell Tower North Street",
+          "name_zh": "西安钟楼北大街希尔顿欢朋酒店",
+          "intro_short_en": "Stay on North Street near the Bell Tower and the Muslim Quarter.",
+          "intro_short_zh": "住北大街，早餐后可沿街去钟楼和回民街。"
+        },
+        {
+          "id": "pl_xa_hampton_yongxingfang",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hampton by Hilton Xi'an Bell Tower Yongxingfang",
+          "name_zh": "西安钟楼永兴坊希尔顿欢朋酒店",
+          "intro_short_en": "Stay by the eastern city wall for a short trip to Yongxingfang.",
+          "intro_short_zh": "住环城东路，可去永兴坊逛街吃饭。"
+        },
+        {
+          "id": "pl_xa_hampton_south_gate",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hampton by Hilton Xi'an South Gate City Wall",
+          "name_zh": "西安南门城墙希尔顿欢朋酒店",
+          "intro_short_en": "Stay on Huancheng South Road for a walk along the city wall to Yongning Gate.",
+          "intro_short_zh": "环城南路西段的酒店，出门可沿城墙步行去永宁门。"
+        },
+        {
+          "id": "pl_xa_hgi_bell_tower",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hilton Garden Inn Xi'an Bell Tower",
+          "name_zh": "西安钟楼希尔顿花园酒店",
+          "intro_short_en": "Stay on Fenxiang Road within walking distance of the Bell and Drum Towers.",
+          "intro_short_zh": "粉巷的酒店，步行可到钟楼和鼓楼。"
+        },
+        {
+          "id": "pl_xa_hilton_city_wall",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hilton Xi'an City Wall",
+          "name_zh": "西安城墙希尔顿酒店",
+          "intro_short_en": "Stay on Dongxin Street across from the evening food market.",
+          "intro_short_zh": "住东新街，出门可逛对面的夜市。"
+        },
+        {
+          "id": "pl_xa_huaqinggong",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Huaqing Palace",
+          "name_zh": "华清宫",
+          "intro_short_en": "Explore the former hot-spring palace at the foot of Lishan.",
+          "intro_short_zh": "在骊山山脚看昔日温泉宫苑"
+        },
+        {
+          "id": "pl_xa_chenjia_huicai_dongxin",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Lao Chen Jia Stew, Dongxin Street",
+          "name_zh": "老陈家烩菜（东新街）",
+          "intro_short_en": "Order a bowl of Xi’an-style stew at Lao Chen Jia on Dongxin Street",
+          "intro_short_zh": "到东新街的老陈家点一碗西安烩菜"
+        },
+        {
+          "id": "pl_xa_livat_yanta",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "LIVAT Xi’an",
+          "name_zh": "西安荟聚",
+          "intro_short_en": "Shop and find a meal at LIVAT in southern Xi’an",
+          "intro_short_zh": "在西安南边的荟聚逛商店、找餐饮"
+        },
+        {
+          "id": "pl_xa_qujiang_haiyang",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Qujiang Ocean and Polar Park",
+          "name_zh": "曲江海洋极地公园",
+          "intro_short_en": "Plan a family stop around aquatic exhibits in Qujiang.",
+          "intro_short_zh": "在曲江安排一站室内海洋亲子体验"
+        },
+        {
+          "id": "pl_xa_shaanxi_lishi_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shaanxi History Museum (Xiaozhai)",
+          "name_zh": "陕西历史博物馆（小寨馆）",
+          "intro_short_en": "Explore Shaanxi's history through objects at the Xiaozhai museum.",
+          "intro_short_zh": "用不同时代的器物串起陕西历史"
+        },
+        {
+          "id": "pl_xa_datang_furongyuan",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Tang Paradise",
+          "name_zh": "大唐芙蓉园",
+          "intro_short_en": "Walk among Tang-inspired garden buildings at Tang Paradise.",
+          "intro_short_zh": "在湖畔看唐风主题园林的楼阁与桥"
+        },
+        {
+          "id": "pl_xa_tongshengxiang_zhonglou",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Tongshengxiang, Bell Tower Branch",
+          "name_zh": "同盛祥（钟楼店）",
+          "intro_short_en": "Try beef or lamb paomo near the Bell Tower at Tongshengxiang",
+          "intro_short_zh": "到钟楼边的同盛祥吃牛羊肉泡馍"
+        },
+        {
+          "id": "pl_xa_weijia_liangpi_dayanta_south",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Wei Jia Liangpi, Big Wild Goose Pagoda South Plaza",
+          "name_zh": "魏家凉皮（大雁塔南广场店）",
+          "intro_short_en": "Grab a bowl of liangpi at the south plaza of the pagoda.",
+          "intro_short_zh": "逛过大雁塔南广场，可去东南角吃碗凉皮。"
+        },
+        {
+          "id": "pl_xa_banpo",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Xi'an Banpo Museum",
+          "name_zh": "西安半坡博物馆",
+          "intro_short_en": "Read the layout of a prehistoric settlement at Banpo.",
+          "intro_short_zh": "通过遗址展厅看史前聚落如何布局"
+        },
+        {
+          "id": "pl_xa_beilin",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Xi'an Beilin Museum",
+          "name_zh": "西安碑林博物馆",
+          "intro_short_en": "See calligraphy carved in stone at the Beilin Museum",
+          "intro_short_zh": "在三学街看石碑上的书法和石刻"
+        },
+        {
+          "id": "pl_xa_joy_city_dayanta",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Xi’an Joy City",
+          "name_zh": "西安大悦城",
+          "intro_short_en": "An indoor shopping break by the south plaza of the pagoda.",
+          "intro_short_zh": "大雁塔南广场旁，看完景点可进商场休息和购物。"
+        },
+        {
+          "id": "pl_xa_xian_bowuyuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Xi'an Museum and Small Wild Goose Pagoda",
+          "name_zh": "西安博物院",
+          "intro_short_en": "Pair city-history exhibits with the Small Wild Goose Pagoda.",
+          "intro_short_zh": "把城市史展览与小雁塔放在一站"
+        },
+        {
+          "id": "pl_xa_xianbei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xi’an North Railway Station",
+          "name_zh": "西安北站"
+        },
+        {
+          "id": "pl_xa_xianzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xi’an Railway Station",
+          "name_zh": "西安站"
+        },
+        {
+          "id": "pl_xa_xian_fanzhuang_dongdajie",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Xi’an Restaurant, East Street Flagship",
+          "name_zh": "西安饭庄·非遗（东大街总店）",
+          "intro_short_en": "Share a few Shaanxi dishes at Xi’an Restaurant’s East Street flagship",
+          "intro_short_zh": "在东大街总店坐下来分尝几道陕西菜"
+        },
+        {
+          "id": "pl_xa_xianxi",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xi’an West Railway Station",
+          "name_zh": "西安西站"
+        },
+        {
+          "id": "pl_xa_xiandong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xi’andong Railway Station",
+          "name_zh": "西安东站"
+        },
+        {
+          "id": "pl_xa_hgi_boshi",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "backup",
+          "name_en": "Hilton Garden Inn Xi'an High-Tech Zone",
+          "name_zh": "西安高新阳光城希尔顿花园酒店",
+          "intro_short_en": "Stay on Boshi Road beside the Sunshine City shopping centre.",
+          "intro_short_zh": "博士路上的酒店，旁边是阳光天地购物中心。"
+        }
+      ]
+    },
+    {
+      "slug": "hangzhou",
+      "name_en": "Hangzhou",
+      "name_zh": "杭州",
+      "counts": {
+        "total": 19,
+        "attraction": 8,
+        "food": 2,
+        "shopping": 2,
+        "hotel": 1,
+        "hub": 6
+      },
+      "places": [
+        {
+          "id": "pl_hz_liangzhu_yizhi",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Archaeological Ruins of Liangzhu City",
+          "name_zh": "良渚古城遗址公园",
+          "intro_short_en": "An open archaeological park traces the layout of a prehistoric city",
+          "intro_short_zh": "在开阔的遗址公园读懂史前城市"
+        },
+        {
+          "id": "pl_hz_caizhizhai_yanan",
+          "category": "shopping",
+          "kind": "time_honored_brand",
+          "tier": "main",
+          "name_en": "Caizhizhai, Yan’an Road",
+          "name_zh": "采芝斋（延安路）",
+          "intro_short_en": "Find lotus-root starch and traditional sweets at Caizhizhai on Yan’an Road",
+          "intro_short_zh": "在延安路的杭州老字号找藕粉、麻酥糖和糕点"
+        },
+        {
+          "id": "pl_hz_sichou_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "China National Silk Museum",
+          "name_zh": "中国丝绸博物馆",
+          "intro_short_en": "Silk weaving and clothing tell a story of changing design",
+          "intro_short_zh": "从织造技术看到丝绸服装如何变化"
+        },
+        {
+          "id": "pl_hz_chaye_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "China National Tea Museum, Shuangfeng Site",
+          "name_zh": "中国茶叶博物馆双峰馆区",
+          "intro_short_en": "Tea fields surround a museum of utensils and brewing traditions",
+          "intro_short_zh": "在茶园旁看制茶工具和饮茶习惯"
+        },
+        {
+          "id": "pl_hz_greentea_xihu_flagship",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Green Tea Restaurant, West Lake Flagship",
+          "name_zh": "绿茶餐厅（三潭印月·西湖总店）",
+          "intro_short_en": "Find the Green Tea flagship near West Lake Park No. 6 and share a few dishes.",
+          "intro_short_zh": "在西湖六公园附近找绿茶西湖总店，适合几人分着点菜。"
+        },
+        {
+          "id": "pl_hz_hangzhoudong",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Hangzhou East Railway Station",
+          "name_zh": "杭州东站"
+        },
+        {
+          "id": "pl_hz_joycity_gongshu",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Hangzhou Joy City",
+          "name_zh": "杭州大悦城",
+          "intro_short_en": "Find books, clothing and dining floors at Hangzhou Joy City in Gongshu",
+          "intro_short_zh": "在拱墅区的杭州大悦城逛书店、服饰店和餐饮楼层"
+        },
+        {
+          "id": "pl_hz_hangzhou_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Hangzhou Museum",
+          "name_zh": "杭州博物馆",
+          "intro_short_en": "See pottery, coins and jade at this museum near Wushan",
+          "intro_short_zh": "在吴山边看杭州出土的陶器、钱币和玉器"
+        },
+        {
+          "id": "pl_hz_hangzhouzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Hangzhou Railway Station",
+          "name_zh": "杭州站"
+        },
+        {
+          "id": "pl_hz_hangzhounan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Hangzhou South Railway Station",
+          "name_zh": "杭州南站"
+        },
+        {
+          "id": "pl_hz_hangzhouxi",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Hangzhou West Railway Station",
+          "name_zh": "杭州西站"
+        },
+        {
+          "id": "pl_hz_hgh",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Hangzhou Xiaoshan International Airport",
+          "name_zh": "杭州萧山国际机场"
+        },
+        {
+          "id": "pl_hz_kuiyuanguan_jiefang",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Kui Yuan Restaurant, Jiefang Road",
+          "name_zh": "奎元馆（解放路店）",
+          "intro_short_en": "Try Hangzhou-style pian’erchuan noodles at Kui Yuan on Jiefang Road.",
+          "intro_short_zh": "到解放路的奎元馆吃一碗片儿川。"
+        },
+        {
+          "id": "pl_hz_leifengta",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Leifeng Pagoda",
+          "name_zh": "雷峰塔",
+          "intro_short_en": "Look over West Lake from the pagoda on its southern shore",
+          "intro_short_zh": "登夕照山上的雷峰塔，俯瞰西湖南岸"
+        },
+        {
+          "id": "pl_hz_liangzhu_bowuyuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Liangzhu Museum",
+          "name_zh": "良渚博物院",
+          "intro_short_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu",
+          "intro_short_zh": "玉器和考古展把良渚人的生活串起来"
+        },
+        {
+          "id": "pl_hz_midtown_shangrila",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Midtown Shangri-La, Hangzhou",
+          "name_zh": "杭州城中香格里拉",
+          "intro_short_en": "Stay at Kerry Centre for a walk to West Lake or a metro ride from Fengqi Road.",
+          "intro_short_zh": "住杭州嘉里中心，步行到西湖东岸，也可从凤起路坐地铁。"
+        },
+        {
+          "id": "pl_hz_qiandaohuzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qiandaohu Railway Station",
+          "name_zh": "千岛湖站"
+        },
+        {
+          "id": "pl_hz_deshougong",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Southern Song Deshou Palace Ruins Museum",
+          "name_zh": "南宋德寿宫遗址博物馆",
+          "intro_short_en": "Look down through glass at the foundations of a Southern Song palace",
+          "intro_short_zh": "从玻璃步道俯看南宋宫殿的地基和排水遗迹"
+        },
+        {
+          "id": "pl_hz_xixi",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Xixi National Wetland Park",
+          "name_zh": "西溪国家湿地公园",
+          "intro_short_en": "Reed beds, ponds and narrow waterways define this Hangzhou wetland",
+          "intro_short_zh": "苇荡、池塘和水道交织的杭州湿地"
+        }
+      ]
+    },
+    {
+      "slug": "suzhou",
+      "name_en": "Suzhou",
+      "name_zh": "苏州",
+      "counts": {
+        "total": 23,
+        "attraction": 12,
+        "food": 1,
+        "shopping": 3,
+        "hotel": 1,
+        "hub": 6
+      },
+      "places": [
+        {
+          "id": "pl_su_bicester_yangcheng",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Bicester Village Suzhou",
+          "name_zh": "比斯特苏州购物村",
+          "intro_short_en": "Browse outlet shops on the Yangcheng Lake peninsula.",
+          "intro_short_zh": "到阳澄湖半岛的购物村逛奥特莱斯店铺。"
+        },
+        {
+          "id": "pl_su_canglangting",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Canglang Pavilion",
+          "name_zh": "沧浪亭",
+          "intro_short_en": "The wall and corridor of this garden face a quiet canal",
+          "intro_short_zh": "隔着水道先看园墙与长廊，再入园"
+        },
+        {
+          "id": "pl_su_ouyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Couple's Retreat Garden",
+          "name_zh": "耦园",
+          "intro_short_en": "Enter from Xiaoxinqiao Lane and explore the gardens on either side of the old house.",
+          "intro_short_zh": "从小新桥巷进园，看老宅东西两侧的园景。"
+        },
+        {
+          "id": "pl_su_eslite_suzhou_bookstore",
+          "category": "shopping",
+          "kind": "bookstore",
+          "tier": "main",
+          "name_en": "Eslite Spectrum Suzhou",
+          "name_zh": "诚品生活苏州",
+          "intro_short_en": "Browse books and stationery near Jinji Lake at Eslite Spectrum.",
+          "intro_short_zh": "在金鸡湖附近的诚品逛书店和文创店。"
+        },
+        {
+          "id": "pl_su_yipu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Garden of Cultivation",
+          "name_zh": "艺圃",
+          "intro_short_en": "Step off Wenya Lane into a small garden with a Ming-era pond pavilion.",
+          "intro_short_zh": "从文衙弄进小园，在池边看明代乳鱼亭。"
+        },
+        {
+          "id": "pl_su_huixianglou_beiju",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Huixianglou Halal Restaurant",
+          "name_zh": "回香楼清真餐厅",
+          "intro_short_en": "Find this halal restaurant on Beiju Lane 2 near Guanqian.",
+          "intro_short_zh": "在观前商圈北局二弄找这家清真餐厅。"
+        },
+        {
+          "id": "pl_su_zhuozhengyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Humble Administrator's Garden",
+          "name_zh": "拙政园",
+          "intro_short_en": "Water divides the courtyards of Suzhou's best-known classical garden",
+          "intro_short_zh": "以水池分隔院落的苏州名园"
+        },
+        {
+          "id": "pl_su_kunshannan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Kunshan South Railway Station",
+          "name_zh": "昆山南站"
+        },
+        {
+          "id": "pl_su_liuyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Lingering Garden",
+          "name_zh": "留园",
+          "intro_short_en": "Long corridors lead through small courts into an open waterside garden",
+          "intro_short_zh": "长廊穿过小院，再进入开阔水景"
+        },
+        {
+          "id": "pl_su_shizilin",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Lion Grove Garden",
+          "name_zh": "狮子林",
+          "intro_short_en": "Tall limestone rockeries form the focus of this classical garden",
+          "intro_short_zh": "太湖石叠成高低错落的假山"
+        },
+        {
+          "id": "pl_su_wuwenhua_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Museum of Wu",
+          "name_zh": "吴文化博物馆",
+          "intro_short_en": "Explore the archaeology of the Wu region beside Baodai Bridge",
+          "intro_short_zh": "在宝带桥旁看吴地出土的器物"
+        },
+        {
+          "id": "pl_su_shangrila_shishan",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Suzhou",
+          "name_zh": "苏州香格里拉",
+          "intro_short_en": "A Shishan base on Tayuan Road for visiting the Suzhou Museum West branch.",
+          "intro_short_zh": "住狮山塔园路，走访苏州博物馆西馆时可以从这里出发。"
+        },
+        {
+          "id": "pl_su_shuangta_market_shop",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Shuangta Market",
+          "name_zh": "双塔市集",
+          "intro_short_en": "Browse produce, cooked snacks and small shops at Shuangta Market.",
+          "intro_short_zh": "在双塔市集逛菜摊、熟食铺和小店。"
+        },
+        {
+          "id": "pl_su_suzhouyuanqu",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Suzhou Industrial Park Railway Station",
+          "name_zh": "苏州园区站"
+        },
+        {
+          "id": "pl_su_suzhou_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Suzhou Museum, Main Branch",
+          "name_zh": "苏州博物馆本馆",
+          "intro_short_en": "White walls and grey rooflines frame Suzhou artifacts and garden views",
+          "intro_short_zh": "白墙灰线的馆舍里看苏州文物与园景"
+        },
+        {
+          "id": "pl_su_suzhou_bowuguan_xi",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Suzhou Museum, West Branch",
+          "name_zh": "苏州博物馆西馆",
+          "intro_short_en": "The west branch offers large rooms for exhibitions on several themes",
+          "intro_short_zh": "西馆空间宽敞，可看不同主题的展厅"
+        },
+        {
+          "id": "pl_su_suzhouxinqu",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Suzhou New District Railway Station",
+          "name_zh": "苏州新区站"
+        },
+        {
+          "id": "pl_su_suzhoubei",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Suzhou North Railway Station",
+          "name_zh": "苏州北站"
+        },
+        {
+          "id": "pl_su_suzhouzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Suzhou Railway Station",
+          "name_zh": "苏州站"
+        },
+        {
+          "id": "pl_su_suzhounan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Suzhou South Railway Station",
+          "name_zh": "苏州南站"
+        },
+        {
+          "id": "pl_su_huqiu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Tiger Hill Scenic Area",
+          "name_zh": "虎丘山风景名胜区",
+          "intro_short_en": "Follow the path up Tiger Hill past Sword Pool toward Yunyan Temple Pagoda",
+          "intro_short_zh": "沿虎丘山路走向云岩寺塔，途中可看剑池"
+        },
+        {
+          "id": "pl_su_keyuan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Ke Garden",
+          "name_zh": "可园",
+          "intro_short_en": "See the pond and covered walks in a former academy garden near Canglang Pavilion",
+          "intro_short_zh": "在沧浪亭对面的书院园林看池水和廊屋"
+        },
+        {
+          "id": "pl_su_huanxiu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "backup",
+          "name_en": "Mountain Villa with Embracing Beauty",
+          "name_zh": "环秀山庄",
+          "intro_short_en": "See how stone forms a miniature ravine in a small garden on Jingde Road",
+          "intro_short_zh": "在景德路的小园里看石山怎样围出山谷"
+        }
+      ]
+    },
+    {
+      "slug": "nanjing",
+      "name_en": "Nanjing",
+      "name_zh": "南京",
+      "counts": {
+        "total": 21,
+        "attraction": 12,
+        "food": 1,
+        "shopping": 3,
+        "hotel": 1,
+        "hub": 4
+      },
+      "places": [
+        {
+          "id": "pl_nj_deji_plaza",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Deji Plaza",
+          "name_zh": "德基广场",
+          "intro_short_en": "Shop at Deji Plaza in Xinjiekou and consider a stop at its art museum.",
+          "intro_short_zh": "在新街口德基广场逛商店，也可顺路看展。"
+        },
+        {
+          "id": "pl_nj_dabaoensi",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Grand Bao'en Temple Heritage Park",
+          "name_zh": "大报恩寺遗址公园",
+          "intro_short_en": "Explore the remains and glazed-tile displays at Grand Bao’en Temple",
+          "intro_short_zh": "在雨花路看大报恩寺遗址、琉璃构件和塔的展示"
+        },
+        {
+          "id": "pl_nj_jiangning_zhizao",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Jiangning Imperial Silk Museum",
+          "name_zh": "江宁织造博物馆",
+          "intro_short_en": "Explore Qing-era silk production and its links to Nanjing literature",
+          "intro_short_zh": "到长江路看清代织造工艺和南京文学里的江宁织造"
+        },
+        {
+          "id": "pl_nj_meiyuan_jinling_hotel",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Jinling Hotel Meiyuan",
+          "name_zh": "金陵饭店·梅苑",
+          "intro_short_en": "Try Huaiyang dishes at Meiyuan on the second floor of Jinling Hotel.",
+          "intro_short_zh": "到金陵饭店二层吃淮扬菜。"
+        },
+        {
+          "id": "pl_nj_avantgarde_wutaishan",
+          "category": "shopping",
+          "kind": "bookstore",
+          "tier": "main",
+          "name_en": "Librairie Avant-Garde, Wutaishan",
+          "name_zh": "先锋书店（五台山总店）",
+          "intro_short_en": "Browse books and stationery in a former underground garage in Wutaishan.",
+          "intro_short_zh": "在五台山旧车库改造的书店逛书架和文创。"
+        },
+        {
+          "id": "pl_nj_lishui_rail",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Lishui Railway Station",
+          "name_zh": "溧水站"
+        },
+        {
+          "id": "pl_nj_mingxiaoling",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Ming Xiaoling Mausoleum",
+          "name_zh": "明孝陵",
+          "intro_short_en": "An avenue of stone figures leads toward a Ming imperial mausoleum",
+          "intro_short_zh": "沿石象路步行到紫金山下的明代陵园"
+        },
+        {
+          "id": "pl_nj_chengqiang_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanjing City Wall Museum",
+          "name_zh": "南京城墙博物馆",
+          "intro_short_en": "Discover how Nanjing built its city wall through bricks and models",
+          "intro_short_zh": "在中华门旁看城砖铭文和南京城墙的营造模型"
+        },
+        {
+          "id": "pl_nj_nanjing_ifc_mall",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Nanjing ifc Mall",
+          "name_zh": "南京ifc商场（河西）",
+          "intro_short_en": "Shop and eat at Nanjing ifc Mall near Yuantong station in Hexi.",
+          "intro_short_zh": "在河西元通站旁逛国金中心商场。"
+        },
+        {
+          "id": "pl_nj_nkg",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Nanjing Lukou International Airport",
+          "name_zh": "南京禄口国际机场"
+        },
+        {
+          "id": "pl_nj_chaotiangong",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanjing Municipal Museum at Chaotian Palace",
+          "name_zh": "南京市博物馆（朝天宫）",
+          "intro_short_en": "Explore Nanjing’s history inside the courtyards of Chaotian Palace",
+          "intro_short_zh": "走进朝天宫的院落，在古建筑里看南京城史和出土文物"
+        },
+        {
+          "id": "pl_nj_nanjing_bowuyuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanjing Museum",
+          "name_zh": "南京博物院",
+          "intro_short_en": "Galleries cover archaeology, craftsmanship and regional life",
+          "intro_short_zh": "展厅横跨考古、工艺与地方生活"
+        },
+        {
+          "id": "pl_nj_nanjing_gushengwu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Nanjing Museum of Paleontology",
+          "name_zh": "南京古生物博物馆",
+          "intro_short_en": "See fossils of early sea life and birds near Jiming Temple.",
+          "intro_short_zh": "在鸡鸣寺旁从化石看海洋生物与鸟类起源。"
+        },
+        {
+          "id": "pl_nj_nanjingzhan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Nanjing Railway Station",
+          "name_zh": "南京站"
+        },
+        {
+          "id": "pl_nj_nanjingnan",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Nanjing South Railway Station",
+          "name_zh": "南京南站"
+        },
+        {
+          "id": "pl_nj_niushoushan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Niushoushan Cultural Tourism Zone",
+          "name_zh": "牛首山文化旅游区",
+          "intro_short_en": "Walk or take the shuttle up Niushou Mountain to visit Usnisa Palace.",
+          "intro_short_zh": "在牛首山步行或乘区间车参观佛顶宫。"
+        },
+        {
+          "id": "pl_nj_zongtongfu",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Presidential Palace, Nanjing",
+          "name_zh": "南京总统府景区",
+          "intro_short_en": "Courtyards and gardens trace a chapter of modern Chinese history",
+          "intro_short_zh": "院落和花园串起南京一段近代史"
+        },
+        {
+          "id": "pl_nj_shangrila_gulou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Nanjing",
+          "name_zh": "南京香格里拉",
+          "intro_short_en": "Stay on Zhongyang Road for the metro and walks by Xuanwu Lake.",
+          "intro_short_zh": "住鼓楼中央路，步行到地铁或玄武湖。"
+        },
+        {
+          "id": "pl_nj_liuchao",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Six Dynasties Museum",
+          "name_zh": "六朝博物馆",
+          "intro_short_en": "See remains of ancient Jiankang and objects from the Six Dynasties.",
+          "intro_short_zh": "在长江路先看建康城遗址，再看六朝器物。"
+        },
+        {
+          "id": "pl_nj_xuanwuhu",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Xuanwu Lake",
+          "name_zh": "玄武湖景区",
+          "intro_short_en": "Walk from Xuanwu Gate to the islands across the lake’s causeways.",
+          "intro_short_zh": "从玄武门沿湖走，再经堤桥上五洲。"
+        },
+        {
+          "id": "pl_nj_yuhuatai",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Yuhuatai Scenic Area",
+          "name_zh": "雨花台风景区",
+          "intro_short_en": "Wooded grounds and steps connect several memorial spaces",
+          "intro_short_zh": "林地、石阶和纪念空间相连"
+        }
+      ]
+    },
+    {
+      "slug": "xiamen",
+      "name_en": "Xiamen",
+      "name_zh": "厦门",
+      "counts": {
+        "total": 14,
+        "attraction": 7,
+        "food": 1,
+        "shopping": 2,
+        "hotel": 1,
+        "hub": 3
+      },
+      "places": [
+        {
+          "id": "pl_xm_huangzehe_zhongshan",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Huang Zehe Peanut Soup (Zhongshan Road)",
+          "name_zh": "黄则和花生汤（中山路总店）",
+          "intro_short_en": "Try warm peanut soup at this Zhongshan Road classic.",
+          "intro_short_zh": "中山路的老店，招牌是甜花生汤。"
+        },
+        {
+          "id": "pl_xm_hulishan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Hulishan Fortress",
+          "name_zh": "胡里山炮台",
+          "intro_short_en": "Walk the coastal heritage site for views of the Xiamen waterfront.",
+          "intro_short_zh": "走上胡里山的海边旧址，从石墙边看厦门海岸。"
+        },
+        {
+          "id": "pl_xm_gulangyu",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Kulangsu",
+          "name_zh": "鼓浪屿",
+          "intro_short_en": "Take a ferry to Gulangyu for pedestrian lanes, historic buildings and sea views.",
+          "intro_short_zh": "乘轮渡到鼓浪屿，沿步行街巷看老建筑和海边。"
+        },
+        {
+          "id": "pl_xm_huaqiao_bowuyuan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Overseas Chinese Museum",
+          "name_zh": "华侨博物院",
+          "intro_short_en": "Explore overseas Chinese history through old tickets, letters and household objects.",
+          "intro_short_zh": "从老船票、侨批和生活物件了解华侨迁徙史。"
+        },
+        {
+          "id": "pl_xm_shangrila_guanyinshan",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Xiamen",
+          "name_zh": "厦门香格里拉",
+          "intro_short_en": "Stay on Xiamen’s east coast near Guanyinshan Beach",
+          "intro_short_zh": "住在厦门东岸观音山，沿海边可步行到沙滩"
+        },
+        {
+          "id": "pl_xm_shuzhuang",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Shuzhuang Garden",
+          "name_zh": "菽庄花园",
+          "intro_short_en": "Follow low bridges to the sea and stone paths back through the garden.",
+          "intro_short_zh": "沿菽庄花园的低桥走到海边，再回山石小径。"
+        },
+        {
+          "id": "pl_xm_riguangyan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Sunlight Rock",
+          "name_zh": "日光岩",
+          "intro_short_en": "Climb the stone steps for a view of Kulangsu’s roofs and the strait.",
+          "intro_short_zh": "沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。"
+        },
+        {
+          "id": "pl_xm_xiamen_zhiwu",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Xiamen Botanical Garden",
+          "name_zh": "厦门园林植物园",
+          "intro_short_en": "Hillside paths link rainforest plants, rock gardens and other collections",
+          "intro_short_zh": "山地园路串联雨林、岩石与植物专类区"
+        },
+        {
+          "id": "pl_xm_gaoqi_airport",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Xiamen Gaoqi International Airport",
+          "name_zh": "厦门高崎国际机场"
+        },
+        {
+          "id": "pl_xm_k11_select_xm",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Xiamen K11 Select",
+          "name_zh": "厦门 K11 Select",
+          "intro_short_en": "Browse shops and art spaces at K11 Select near Wuyuan Bay Wetland Park",
+          "intro_short_zh": "在五缘湾湿地公园一带逛设有艺术空间的商场"
+        },
+        {
+          "id": "pl_xm_xiamen_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Xiamen Museum",
+          "name_zh": "厦门市博物馆",
+          "intro_short_en": "Artifacts and local exhibitions trace the city's maritime story",
+          "intro_short_zh": "从海港、古物和地方展读厦门历史"
+        },
+        {
+          "id": "pl_xm_xiamen_north_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xiamen North Railway Station",
+          "name_zh": "厦门北站"
+        },
+        {
+          "id": "pl_xm_xiamen_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Xiamen Railway Station",
+          "name_zh": "厦门站"
+        },
+        {
+          "id": "pl_xm_sea_world_dongdu",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Xiamen Sea World",
+          "name_zh": "厦门海上世界购物中心",
+          "intro_short_en": "Browse the waterfront shopping centre by Xiamen’s Dongdu cruise port.",
+          "intro_short_zh": "到东渡邮轮母港边的海上世界购物中心逛店。"
+        }
+      ]
+    },
+    {
+      "slug": "guilin",
+      "name_en": "Guilin",
+      "name_zh": "桂林",
+      "counts": {
+        "total": 12,
+        "attraction": 4,
+        "food": 2,
+        "shopping": 0,
+        "hotel": 1,
+        "hub": 5
+      },
+      "places": [
+        {
+          "id": "pl_gl_baiyun_yangshuo",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Bai Yun at Banyan Tree Yangshuo",
+          "name_zh": "阳朔悦榕庄白云中餐厅",
+          "intro_short_en": "Try Guangxi or Cantonese dishes at Bai Yun in Banyan Tree Yangshuo",
+          "intro_short_zh": "到福利镇悦榕庄的白云餐厅点广西菜或粤菜"
+        },
+        {
+          "id": "pl_gl_xiangbishan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Elephant Trunk Hill",
+          "name_zh": "象鼻山",
+          "intro_short_en": "An arch in the riverside hill resembles an elephant's trunk",
+          "intro_short_zh": "江边岩洞像象鼻搭着水面"
+        },
+        {
+          "id": "pl_gl_fuboshan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Fubo Hill",
+          "name_zh": "伏波山景区",
+          "intro_short_en": "Visit rock inscriptions and Huanzhu Cave by the Li River.",
+          "intro_short_zh": "走访漓江边的伏波山石刻和还珠洞。"
+        },
+        {
+          "id": "pl_gl_liangjiang_airport",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Guilin Liangjiang International Airport",
+          "name_zh": "桂林两江国际机场"
+        },
+        {
+          "id": "pl_gl_guilin_north_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guilin North Railway Station",
+          "name_zh": "桂林北站"
+        },
+        {
+          "id": "pl_gl_guilin_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guilin Railway Station",
+          "name_zh": "桂林站"
+        },
+        {
+          "id": "pl_gl_guilin_west_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Guilin West Railway Station",
+          "name_zh": "桂林西站"
+        },
+        {
+          "id": "pl_gl_minggui_canluan",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Minggui Rice Noodles (Canluan Road)",
+          "name_zh": "明桂米粉（骖鸾总店）",
+          "intro_short_en": "Try Guilin rice noodles with braising sauce on Canluan Road.",
+          "intro_short_zh": "在骖鸾路口吃带卤汁的桂林米粉。"
+        },
+        {
+          "id": "pl_gl_qixing",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Seven Star Scenic Area",
+          "name_zh": "七星景区",
+          "intro_short_en": "Walk past Flower Bridge and Camel Hill in Seven Star Park on the Li River’s east bank.",
+          "intro_short_zh": "到漓江东岸走七星景区，沿步道看花桥和骆驼山。"
+        },
+        {
+          "id": "pl_gl_shangri_la_gl",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Guilin",
+          "name_zh": "桂林香格里拉",
+          "intro_short_en": "Choose a Li River or garden view from this riverside hotel",
+          "intro_short_zh": "住在漓江边，客房可看江景或园景"
+        },
+        {
+          "id": "pl_gl_duxiufeng_wangcheng",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Solitary Beauty Peak and Jingjiang Princes' City",
+          "name_zh": "独秀峰·王城景区",
+          "intro_short_en": "Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.",
+          "intro_short_zh": "从靖江王城的明代王府院落走到独秀峰山脚。"
+        },
+        {
+          "id": "pl_gl_yangshuo_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Yangshuo Railway Station",
+          "name_zh": "阳朔站"
+        }
+      ]
+    },
+    {
+      "slug": "kunming",
+      "name_en": "Kunming",
+      "name_zh": "昆明",
+      "counts": {
+        "total": 16,
+        "attraction": 7,
+        "food": 2,
+        "shopping": 3,
+        "hotel": 0,
+        "hub": 4
+      },
+      "places": [
+        {
+          "id": "pl_km_dianchi_bianshang",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Dianchi Bianshang Yunnan Restaurant",
+          "name_zh": "滇池边上·臻萃云南菜",
+          "intro_short_en": "Try Yunnan cooking and mushroom dishes on Dianchi Road",
+          "intro_short_zh": "在滇池路的餐厅尝云南菜和菌蔬"
+        },
+        {
+          "id": "pl_km_dounan_flower_market",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Dounan Flower Market",
+          "name_zh": "斗南花卉市场",
+          "intro_short_en": "Browse fresh cut flowers and preserved flowers at Dounan.",
+          "intro_short_zh": "到斗南的花档看鲜切花和永生花。"
+        },
+        {
+          "id": "pl_km_cuihu",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Green Lake Park",
+          "name_zh": "翠湖公园",
+          "intro_short_en": "Willows and causeways frame a small lake in the city",
+          "intro_short_zh": "城市小湖有沿岸柳树和跨水步道"
+        },
+        {
+          "id": "pl_km_changshui_airport",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Kunming Changshui International Airport",
+          "name_zh": "昆明长水国际机场"
+        },
+        {
+          "id": "pl_km_mixc_kunming_shops",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Kunming MixC",
+          "name_zh": "昆明万象城",
+          "intro_short_en": "Shop or eat indoors at MixC by Chajie metro station.",
+          "intro_short_zh": "雨天可在岔街站旁的万象城逛店和用餐。"
+        },
+        {
+          "id": "pl_km_kunming_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Kunming Museum",
+          "name_zh": "昆明市博物馆",
+          "intro_short_en": "Archaeology and objects trace the history of Kunming",
+          "intro_short_zh": "用考古与文物展讲昆明地方史"
+        },
+        {
+          "id": "pl_km_kunming_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Kunming Railway Station",
+          "name_zh": "昆明站"
+        },
+        {
+          "id": "pl_km_kunming_south_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Kunming South Railway Station",
+          "name_zh": "昆明南站"
+        },
+        {
+          "id": "pl_km_shilin_west_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Shilin West Railway Station",
+          "name_zh": "石林西站"
+        },
+        {
+          "id": "pl_km_spring_city66_mall",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Spring City 66",
+          "name_zh": "昆明恒隆广场",
+          "intro_short_en": "Shop and eat at Spring City 66 on East Dongfeng Road",
+          "intro_short_zh": "到东风东路的恒隆商场逛店和吃饭"
+        },
+        {
+          "id": "pl_km_xiangyun_courtyard",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Xiangyun Courtyard Restaurant",
+          "name_zh": "祥云荟馆庭院餐厅",
+          "intro_short_en": "Share Yunnan dishes in an old Xiangyun Street courtyard",
+          "intro_short_zh": "在祥云街的老院子里分尝几道滇菜"
+        },
+        {
+          "id": "pl_km_yunnan_meishu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Yunnan Art Museum",
+          "name_zh": "云南美术馆",
+          "intro_short_en": "See exhibitions of Yunnan artists at the art museum on Wuyi Road.",
+          "intro_short_zh": "到五一路的云南美术馆看在地艺术展览。"
+        },
+        {
+          "id": "pl_km_jiangwutang",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Yunnan Military Academy Museum",
+          "name_zh": "云南陆军讲武堂历史博物馆",
+          "intro_short_en": "See the historic school buildings and museum exhibits beside Green Lake.",
+          "intro_short_zh": "在翠湖边看老校舍与讲武堂历史展陈。"
+        },
+        {
+          "id": "pl_km_yunnan_minzu_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Yunnan Nationalities Museum",
+          "name_zh": "云南民族博物馆",
+          "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
+          "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。"
+        },
+        {
+          "id": "pl_km_yunnan_minzucun",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Yunnan Nationalities Village",
+          "name_zh": "云南民族村",
+          "intro_short_en": "Buildings and activities introduce different communities near Dianchi Lake",
+          "intro_short_zh": "滇池边以建筑和活动介绍多种地方文化"
+        },
+        {
+          "id": "pl_km_yunnan_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Yunnan Provincial Museum",
+          "name_zh": "云南省博物馆",
+          "intro_short_en": "Artifacts from ancient Dian and other galleries introduce Yunnan history",
+          "intro_short_zh": "通过古滇器物和展览认识云南历史"
+        }
+      ]
+    },
+    {
+      "slug": "qingdao",
+      "name_en": "Qingdao",
+      "name_zh": "青岛",
+      "counts": {
+        "total": 23,
+        "attraction": 12,
+        "food": 2,
+        "shopping": 2,
+        "hotel": 0,
+        "hub": 7
+      },
+      "places": [
+        {
+          "id": "pl_qd_badaguan",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Badaguan Scenic Area",
+          "name_zh": "八大关风景区",
+          "intro_short_en": "Walk Badaguan’s leafy streets to see villas in different architectural styles.",
+          "intro_short_zh": "沿八大关的武胜关路和韶关路看近代别墅。"
+        },
+        {
+          "id": "pl_qd_baodao_tangchu",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Baodao Tangchu",
+          "name_zh": "鲍岛堂厨",
+          "intro_short_en": "Share Qingdao dishes at Baodao Tangchu in Dabaodao",
+          "intro_short_zh": "到大鲍岛的鲍岛堂厨分尝青岛菜"
+        },
+        {
+          "id": "pl_qd_chunhe_lou_zhongshan",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Chunhe Lou (Zhongshan Road Flagship)",
+          "name_zh": "春和楼（中山路总店）",
+          "intro_short_en": "A Zhongshan Road classic for crisp-skinned chicken and seafood.",
+          "intro_short_zh": "中山路老字号，适合尝香酥鸡和胶东海鲜。"
+        },
+        {
+          "id": "pl_qd_dabaodao",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Dabaodao Cultural District",
+          "name_zh": "大鲍岛文化休闲街区",
+          "intro_short_en": "Explore Qingdao’s old courtyard lanes from Haipo Road",
+          "intro_short_zh": "沿海泊路走进青岛老城的里院与小巷"
+        },
+        {
+          "id": "pl_qd_diguo_zongdu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Former German Governor's Residence Museum",
+          "name_zh": "青岛德国总督楼旧址博物馆",
+          "intro_short_en": "Explore the rooms and architecture of the former governor’s house below Signal Hill",
+          "intro_short_zh": "在信号山脚看德国总督旧邸的室内陈设和建筑"
+        },
+        {
+          "id": "pl_qd_haixin_tansuo",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Hisense Exploration Center",
+          "name_zh": "海信探索中心",
+          "intro_short_en": "Try interactive exhibits about science and everyday technology on Jiangxi Road",
+          "intro_short_zh": "在江西路的科学馆做互动实验，看家用技术怎样工作"
+        },
+        {
+          "id": "pl_qd_hongdao_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Hongdao Railway Station",
+          "name_zh": "红岛站"
+        },
+        {
+          "id": "pl_qd_jiaozhou_north_rail",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Jiaozhou North Railway Station",
+          "name_zh": "胶州北站"
+        },
+        {
+          "id": "pl_qd_xiaoqingdao",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Little Qingdao Park",
+          "name_zh": "小青岛公园",
+          "intro_short_en": "Visit Little Qingdao Park off Qinyu Road for a view of Qingdao Bay.",
+          "intro_short_zh": "到琴屿路的小青岛公园看青岛湾。"
+        },
+        {
+          "id": "pl_qd_luxun_gongyuan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Lu Xun Park",
+          "name_zh": "鲁迅公园",
+          "intro_short_en": "Walk through the pines from Qinyu Road to the rocks on Huiquan Bay.",
+          "intro_short_zh": "从琴屿路走进松林，沿汇泉湾看礁石。"
+        },
+        {
+          "id": "pl_qd_wusi_guangchang",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "May Fourth Square",
+          "name_zh": "五四广场",
+          "intro_short_en": "The May Wind sculpture stands against the waterfront skyline",
+          "intro_short_zh": "“五月的风”雕塑面向新区天际线"
+        },
+        {
+          "id": "pl_qd_poli_fair_qd",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Poli Traditional Market",
+          "name_zh": "泊里大集便民市场",
+          "intro_short_en": "Browse cooked foods and produce at Poli Market on its lunar-calendar market days.",
+          "intro_short_zh": "按农历逢四、逢九去泊里赶集，可找当地熟食和农货。"
+        },
+        {
+          "id": "pl_qd_jiaodong_airport_rail",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qingdao Airport Railway Station",
+          "name_zh": "青岛机场站"
+        },
+        {
+          "id": "pl_qd_haitian_mall_qd",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Qingdao Haitian Mall",
+          "name_zh": "青岛海天MALL",
+          "intro_short_en": "Browse the bookshop and dining options at Haitian Mall on Hong Kong West Road",
+          "intro_short_zh": "到香港西路海天MALL逛书店和餐饮商铺"
+        },
+        {
+          "id": "pl_qd_jiaodong_airport",
+          "category": "hub",
+          "kind": "airport",
+          "tier": "main",
+          "name_en": "Qingdao Jiaodong International Airport",
+          "name_zh": "青岛胶东国际机场"
+        },
+        {
+          "id": "pl_qd_qingdao_bowuguan",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Qingdao Municipal Museum",
+          "name_zh": "青岛市博物馆",
+          "intro_short_en": "Local artifacts and changing exhibitions make an indoor stop",
+          "intro_short_zh": "地方文物和专题展可串成一段室内游览"
+        },
+        {
+          "id": "pl_qd_qingdao_north_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qingdao North Railway Station",
+          "name_zh": "青岛北站"
+        },
+        {
+          "id": "pl_qd_aofan",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Qingdao Olympic Sailing Center",
+          "name_zh": "青岛奥林匹克帆船中心",
+          "intro_short_en": "Walk the shoreline at the Olympic Sailing Center for marina and bay views",
+          "intro_short_zh": "沿奥帆中心的滨海步道看码头和浮山湾"
+        },
+        {
+          "id": "pl_qd_qingdao_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qingdao Railway Station",
+          "name_zh": "青岛站"
+        },
+        {
+          "id": "pl_qd_qingdao_haidishijie",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Qingdao Underwater World",
+          "name_zh": "青岛海底世界",
+          "intro_short_en": "See marine life in large tanks beside No. 1 Bathing Beach.",
+          "intro_short_zh": "在第一海水浴场旁看海洋生物大展缸。"
+        },
+        {
+          "id": "pl_qd_qingdao_west_railway",
+          "category": "hub",
+          "kind": "rail",
+          "tier": "main",
+          "name_en": "Qingdao West Railway Station",
+          "name_zh": "青岛西站"
+        },
+        {
+          "id": "pl_qd_xinhaoshan",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Signal Hill Park",
+          "name_zh": "信号山公园",
+          "intro_short_en": "Climb Signal Hill from Longshan Road for views of the old town and bay.",
+          "intro_short_zh": "从龙山路上信号山，看青岛老城和海湾。"
+        },
+        {
+          "id": "pl_qd_zhanqiao",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Zhanqiao Pier",
+          "name_zh": "青岛栈桥",
+          "intro_short_en": "Walk the open part of Zhanqiao Pier for bay and Huilan Pavilion views.",
+          "intro_short_zh": "沿栈桥开放的前段看海湾与回澜阁。"
+        }
+      ]
+    }
+  ]
+}

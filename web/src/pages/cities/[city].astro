@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { buildCityJsonLd, canonicalUrl } from '../../data/seo';
+import {
+  CITIES_DATA_VERSION,
+  attractionSlugOf,
+  getAllCities,
+  getAttractionsForCity,
+  getCityMetroNotes,
+  getComparisonsForCity,
+} from '../../lib/city-data';
+import { INTERCITY_CORRIDORS, formatMinutesRange, estimateDoorToDoor } from '../../lib/train-vs-flight';
+
+export function getStaticPaths() {
+  return getAllCities().map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const siteCopy = COPY.en;
+const hubs = city.places.filter((p) => p.category === 'hub');
+const attractions = city.places.filter((p) => p.category === 'attraction');
+const food = city.places.filter((p) => p.category === 'food');
+const shopping = city.places.filter((p) => p.category === 'shopping');
+const hotels = city.places.filter((p) => p.category === 'hotel');
+const ticketRules = getAttractionsForCity(city.slug);
+const metroNotes = getCityMetroNotes(city.slug);
+const comparisons = getComparisonsForCity(city.slug);
+const corridors = INTERCITY_CORRIDORS.filter((c) => c.cityA === city.slug || c.cityB === city.slug);
+
+const title = `${city.name_en} (${city.name_zh}) Travel Guide: Hubs, Sights & Transit — Go2China`;
+const description = `Verified ${city.name_en} overview for international visitors: ${city.counts.total} curated bilingual places, ${city.counts.hub} rail/air hubs${ticketRules.length ? `, ${ticketRules.length} passport booking rule cards` : ''}, transit pointers and trip tools.`;
+const canonical = canonicalUrl(`/cities/${city.slug}`);
+const jsonLd = buildCityJsonLd({
+  slug: city.slug,
+  cityEn: city.name_en,
+  cityZh: city.name_zh,
+  title,
+  description,
+  attractions: attractions.map((a) => a.name_en),
+});
+
+function closedText(closed: string[] | null): string {
+  if (!Array.isArray(closed)) return 'Check official notice';
+  if (closed.length === 0) return 'No regular closure';
+  return closed.map((d) => d[0].toUpperCase() + d.slice(1)).join(', ');
+}
+---
+<BaseLayout locale="en" title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <a href="/cities">Cities</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{city.name_en}</span>
+    </nav>
+
+    <article class="doc-card">
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>City guide · {city.name_zh}</span>
+        <span class="verified-chip">Source: {CITIES_DATA_VERSION}</span>
+      </div>
+
+      <h1>{city.name_en} travel guide ({city.name_zh})</h1>
+      <p class="doc-lede">
+        Plan {city.name_en} using Go2China’s curated bilingual catalogue of {city.counts.total} places, including {city.counts.hub} railway and airport hubs for taxi cards and 12306 rail booking.
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-tile"><strong>{city.counts.total}</strong><span>Curated places</span></div>
+        <div class="stat-tile"><strong>{city.counts.attraction}</strong><span>Attractions</span></div>
+        <div class="stat-tile"><strong>{city.counts.hub}</strong><span>Rail / air hubs</span></div>
+        <div class="stat-tile"><strong>{city.counts.food}</strong><span>Food spots</span></div>
+        <div class="stat-tile"><strong>{ticketRules.length}</strong><span>Ticket rules</span></div>
+      </div>
+
+      <aside class="verified-summary" aria-labelledby="city-verified-heading">
+        <h2 id="city-verified-heading">Verified Summary</h2>
+        <p>
+          Go2China’s {city.name_en} dataset tracks {city.counts.attraction} attractions, {city.counts.food} food spots, {city.counts.shopping} shopping areas, {city.counts.hotel} hotels and {city.counts.hub} transport hubs.
+          {metroNotes.length > 0
+            ? ` Official city metro note (${metroNotes[0].checked_on}): ${metroNotes[0].text_en}`
+            : ` No city-specific foreign-card gate-tap notice is verified here yet — buy single-journey metro tickets at station counters or machines and confirm payment logos on-site.`}
+        </p>
+        {metroNotes.length > 0 && (
+          <div class="vs-sources">
+            <strong>Official sources:</strong>
+            <ul>
+              {metroNotes.flatMap((n) => n.source_urls).map((url) => (
+                <li><a href={url} rel="noopener noreferrer" target="_blank">{url}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+
+      {ticketRules.length > 0 && (
+        <section class="doc-section">
+          <h2>Verified foreign-passport ticket booking rules in {city.name_en}</h2>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  <th>Attraction</th>
+                  <th>Advance window</th>
+                  <th>Release (Beijing)</th>
+                  <th>Closed</th>
+                  <th>Passport</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ticketRules.map((r) => (
+                  <tr>
+                    <td><a href={`/tickets/${attractionSlugOf(r.id)}`}><strong>{r.name.en}</strong></a></td>
+                    <td>{r.window_days !== null ? `${r.window_days} days` : 'Not published'}</td>
+                    <td>{r.release_time || 'Not published'}</td>
+                    <td>{closedText(r.closed_weekdays)}</td>
+                    <td>{r.passport === 'accepted' ? 'Accepted' : 'Not stated'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <section class="doc-section">
+        <h2>{city.name_en} rail stations &amp; airports (for 12306 &amp; driver cards)</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                <th>Hub (English)</th>
+                <th>Chinese (show driver)</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hubs.map((h) => (
+                <tr>
+                  <td><strong>{h.name_en}</strong></td>
+                  <td lang="zh-CN">{h.name_zh}</td>
+                  <td>{h.kind}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Curated attractions in {city.name_en} ({attractions.length})</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                <th>Attraction</th>
+                <th>Chinese name</th>
+                <th>Short note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {attractions.slice(0, 20).map((a) => (
+                <tr>
+                  <td><strong>{a.name_en}</strong></td>
+                  <td lang="zh-CN">{a.name_zh}</td>
+                  <td>{a.intro_short_en || 'Curated landmark'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {(food.length > 0 || shopping.length > 0 || hotels.length > 0) && (
+        <section class="doc-section">
+          <h2>Food, shopping &amp; stays in our {city.name_en} catalogue</h2>
+          <div class="ticket-lists">
+            {food.length > 0 && (
+              <div>
+                <h3>Food ({food.length})</h3>
+                <ul>
+                  {food.map((item) => (
+                    <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {shopping.length > 0 && (
+              <div>
+                <h3>Shopping ({shopping.length})</h3>
+                <ul>
+                  {shopping.map((item) => (
+                    <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {hotels.length > 0 && (
+              <div>
+                <h3>Hotels ({hotels.length})</h3>
+                <ul>
+                  {hotels.map((item) => (
+                    <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <p class="result-meta" style="margin-top:10px;">
+            Go2China omits unverified prices, ratings and live opening hours — confirm current rates directly with merchants, Trip.com or official venues.
+          </p>
+        </section>
+      )}
+
+      {corridors.length > 0 && (
+        <section class="doc-section">
+          <h2>Intercity train vs flight links from {city.name_en}</h2>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  <th>Corridor</th>
+                  <th>Rail (door-to-door est.)</th>
+                  <th>Flight (door-to-door est.)</th>
+                  <th>Compare</th>
+                </tr>
+              </thead>
+              <tbody>
+                {corridors.map((c) => {
+                  const est = estimateDoorToDoor(c.id)!;
+                  return (
+                    <tr>
+                      <td>{c.cityAName} ↔ {c.cityBName}</td>
+                      <td>{formatMinutesRange(est.railTotalMin)}</td>
+                      <td>{formatMinutesRange(est.flightTotalMin)}</td>
+                      <td><a href={`/tools/china-train-vs-flight?pair=${c.id}`}>Open estimator →</a></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <aside class="tool-callout">
+        <h2>Essential guides &amp; comparisons for {city.name_en}</h2>
+        <div class="guide-cta-actions">
+          {comparisons.map((cmp) => (
+            <a class="btn btn-primary btn-sm" href={`/compare/${cmp.slug}`}>{cmp.title} →</a>
+          ))}
+          <a class="btn btn-glass btn-sm" href="/guides/alipay-wechat-pay-china">Alipay &amp; Weixin Pay</a>
+          <a class="btn btn-glass btn-sm" href="/guides/didi-taxi-metro-china">DiDi &amp; metro guide</a>
+          <a class="btn btn-glass btn-sm" href="/guides/china-high-speed-train-12306">12306 rail guide</a>
+          <a class="btn btn-glass btn-sm" href="/cities">All 14 cities</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

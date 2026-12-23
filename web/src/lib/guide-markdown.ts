@@ -1,14 +1,14 @@
 // Serializes a verified Go2China guide into a clean, zero-noise plain-text Markdown mirror.
-import type { GuideEntry, GuideUiStrings } from '../data/guides-types';
+import type { GuideEntry, GuideLocale, GuideUiStrings } from '../data/guides-types';
 import { SITE_URL } from '../data/seo';
 
-export function guidePath(locale: 'en' | 'ja' | 'ko', slug: string): string {
+export function guidePath(locale: GuideLocale, slug: string): string {
   return locale === 'en' ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
 }
 
 export function renderGuideMarkdown(params: {
   guide: GuideEntry;
-  locale: 'en' | 'ja' | 'ko';
+  locale: GuideLocale;
   ui: GuideUiStrings;
   lastVerified: string;
   reviewNote?: string;
