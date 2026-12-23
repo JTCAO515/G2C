@@ -69,6 +69,7 @@ internal fun TripMapScreen(
     val selection = stops.preferred(selectedId)
     var expanded by remember(range) { mutableStateOf(false) }
     var center by remember(range) { mutableStateOf(false) }
+    var nearby by remember(range) { mutableStateOf<List<MapStop>?>(null) }
     var help by remember { mutableStateOf(false) }
     fun choose(stop: MapStop, fromList: Boolean) {
         selectedId = stop.point.id
@@ -110,7 +111,13 @@ internal fun TripMapScreen(
                         val hasPins = missing < stops.size
                         if (hasPins) {
                             key(range) {
-                                StopPlot(stops, zh, Modifier.fillMaxWidth().weight(1f), selection, center) { choose(it, false) }
+                                StopPlot(stops, zh, Modifier.fillMaxWidth().weight(1f), selection, center) { members ->
+                                    if (members.size == 1) choose(members.single(), false)
+                                    else {
+                                        center = false
+                                        nearby = members
+                                    }
+                                }
                             }
                         } else {
                             Text(if (zh) "暂无可核实的坐标，请从列表选择地点。" else "No verified coordinates. Select a stop below.",
@@ -146,11 +153,24 @@ internal fun TripMapScreen(
                 }
             }
         }
+        nearby?.let { members ->
+            AlertDialog(
+                onDismissRequest = { nearby = null },
+                title = { Text(if (zh) "选择地点" else "Choose a stop") },
+                text = {
+                    StopList(members, selection, zh, Modifier.heightIn(max = 320.dp)) { stop ->
+                        nearby = null
+                        choose(stop, true)
+                    }
+                },
+                confirmButton = { TextButton({ nearby = null }) { Text(if (zh) "取消" else "Cancel") } },
+            )
+        }
         if (help) AlertDialog(
             onDismissRequest = { help = false },
             title = { Text(if (zh) "手动查看地点" else "Choose a stop manually") },
-            text = { Text(if (zh) "此版本不读取你的位置。点编号或从列表选站，双指缩放，拖动查看其他地点。只有已核实坐标的站点会显示在示意图上。"
-                else "This build does not read your location. Tap a number or choose a stop from the list. Pinch to zoom and drag to pan. Only stops with verified coordinates appear on the diagram.") },
+            text = { Text(if (zh) "此版本不读取你的位置。点编号或从列表选站。× 表示多个地点，点开可选站。双指缩放，拖动查看其他地点。只有已核实坐标的站点会显示在示意图上。"
+                else "This build does not read your location. Tap a number or choose a stop from the list. Tap a × count to choose among grouped stops. Pinch to zoom and drag to pan. Only stops with verified coordinates appear on the diagram.") },
             confirmButton = { TextButton({ help = false }) { Text(if (zh) "知道了" else "Got it") } },
         )
     }
@@ -190,9 +210,10 @@ private fun RangeMenu(map: TripMap, range: MapRange, zh: Boolean, change: (MapRa
 }
 
 @Composable
-private fun StopList(stops: List<MapStop>, selection: MapStop, zh: Boolean, modifier: Modifier, choose: (MapStop) -> Unit) {
-    val state = rememberLazyListState(stops.indexOf(selection))
-    LaunchedEffect(stops, selection) { state.scrollToItem(stops.indexOf(selection)) }
+private fun StopList(stops: List<MapStop>, selection: MapStop?, zh: Boolean, modifier: Modifier, choose: (MapStop) -> Unit) {
+    val index = stops.indexOfFirst { it == selection }.coerceAtLeast(0)
+    val state = rememberLazyListState(index)
+    LaunchedEffect(stops, selection) { state.scrollToItem(index) }
     LazyColumn(modifier.fillMaxWidth(), state) {
         items(stops, key = { it.point.id }) { stop ->
             val active = selection == stop

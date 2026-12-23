@@ -1,5 +1,6 @@
 package cn.go2china.android.hk.trips.map
 
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
 
@@ -64,6 +65,20 @@ internal fun List<MapStop>.preferred(id: String?): MapStop? =
 
 // Screen offsets relative to the centre of the plot. No geocoding, routes or datum changes.
 internal data class Pin(val stop: MapStop, val x: Float, val y: Float)
+
+// Anchor each group at a real stop, preferring the selection. Keep the itinerary order
+// inside the picker even when the selected stop occurs later in the day.
+internal fun groupPins(pins: List<Pin>, selected: MapStop?, spacing: Float): Map<Pin, List<MapStop>> {
+    val groups = linkedMapOf<Pin, MutableList<MapStop>>()
+    pins.firstOrNull { it.stop == selected }?.let { groups[it] = mutableListOf() }
+    for (pin in pins) {
+        val anchor = groups.keys.firstOrNull {
+            abs(pin.x - it.x) < spacing && abs(pin.y - it.y) < spacing
+        } ?: pin
+        groups.getOrPut(anchor) { mutableListOf() }.add(pin.stop)
+    }
+    return groups
+}
 
 internal fun fitPins(stops: List<MapStop>, width: Float, height: Float): List<Pin> {
     val places = stops.mapNotNull { it.position }

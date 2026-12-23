@@ -24,11 +24,11 @@ import kotlin.math.roundToInt
 private val dayColors = listOf(0xFFC0352B, 0xFF2B5EA7, 0xFF145C42, 0xFF8A3F8F, 0xFF866116, 0xFF4F6272)
 
 @Composable
-internal fun StopNumber(stop: MapStop, selected: Boolean = false) {
-    val color = Color(dayColors[(stop.point.day - 1) % dayColors.size])
+internal fun StopNumber(stop: MapStop, selected: Boolean = false, count: Int = 1) {
+    val color = if (count > 1) MaterialTheme.colorScheme.primary else Color(dayColors[(stop.point.day - 1) % dayColors.size])
     val ring = if (selected) Modifier.border(2.dp, color, CircleShape) else Modifier
     Box(ring.padding(4.dp).background(color, CircleShape).size(32.dp), contentAlignment = Alignment.Center) {
-        Text(stop.number.toString(), color = Color.White, fontWeight = FontWeight.Bold,
+        Text(if (count > 1) "×$count" else stop.number.toString(), color = Color.White, fontWeight = FontWeight.Bold,
             fontSize = with(LocalDensity.current) { 14.dp.toSp() })
     }
 }
@@ -36,11 +36,11 @@ internal fun StopNumber(stop: MapStop, selected: Boolean = false) {
 @Composable
 internal fun StopPlot(
     stops: List<MapStop>, zh: Boolean, modifier: Modifier,
-    selected: MapStop? = null, centerSelection: Boolean = false, onSelect: ((MapStop) -> Unit)? = null,
+    selected: MapStop? = null, centerSelection: Boolean = false, onTap: ((List<MapStop>) -> Unit)? = null,
 ) {
     val ink = MaterialTheme.colorScheme.primary
     val density = LocalDensity.current
-    val interactive = onSelect != null
+    val interactive = onTap != null
     Row(modifier.background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = .57f)),
         verticalAlignment = Alignment.CenterVertically) {
         var view by remember(stops) { mutableStateOf(Viewport()) }
@@ -73,22 +73,28 @@ internal fun StopPlot(
                         x += step
                     }
                 }
-                for (pin in pins) key(pin.stop.point.id) {
+                val spacing = with(density) { 48.dp.roundToPx() } / view.zoom
+                val groups = remember(pins, selected, spacing) { groupPins(pins, selected, spacing) }
+                for ((pin, members) in groups) key(pin.stop.point.id) {
                     val active = selected == pin.stop
                     val p = pin.stop.point
-                    val touch = if (onSelect == null) Modifier else Modifier
-                        .clickable(role = Role.Button) { onSelect(pin.stop) }
+                    val touch = if (onTap == null) Modifier else Modifier
+                        .clickable(role = Role.Button) { onTap(members) }
                         .semantics {
                             this.selected = active
-                            contentDescription = if (zh) "第 ${p.day} 天，第 ${pin.stop.number} 站，${p.name}"
-                                else "Day ${p.day}, stop ${pin.stop.number}, ${p.name}"
+                            contentDescription = when {
+                                members.size > 1 && zh -> "${members.size} 个地点，点按选择"
+                                members.size > 1 -> "${members.size} stops, tap to choose"
+                                zh -> "第 ${p.day} 天，第 ${pin.stop.number} 站，${p.name}"
+                                else -> "Day ${p.day}, stop ${pin.stop.number}, ${p.name}"
+                            }
                         }
                     Box(Modifier.offset {
                         IntOffset((pin.x * view.zoom + view.x).roundToInt(), (pin.y * view.zoom + view.y).roundToInt())
                     }.then(if (active) Modifier.zIndex(1f) else Modifier).size(48.dp).then(touch),
                         contentAlignment = Alignment.Center) {
                         Surface(shape = CircleShape, color = Color.White, shadowElevation = if (active) 5.dp else 2.dp) {
-                            StopNumber(pin.stop, active)
+                            StopNumber(pin.stop, active, members.size)
                         }
                     }
                 }

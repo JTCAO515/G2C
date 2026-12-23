@@ -57,6 +57,28 @@ class TripMapTest {
         assertEquals(2, stops.preferred("return")?.number)
     }
 
+    @Test fun denseStopsUseSelectedAnchorWithoutReorderingOrRenumbering() {
+        val stops = TripMap(listOf(first, second, second.copy(id = "return"), third)).inRange(MapRange.Trip)
+        val pins = fitPins(stops, 200f, 300f)
+        val groups = groupPins(pins, stops[2], 48f)
+        assertEquals(2, groups.size)
+        assertEquals(listOf(stops[1], stops[2]), groups[pins[1]])
+        assertEquals(listOf(2, 3), groups.getValue(pins[1]).map { it.number })
+        assertEquals(listOf(stops[3]), groups[pins[2]])
+        assertEquals(groups, groupPins(pins, stops[2], 48f / Viewport.MAX_ZOOM))
+        assertTrue(groupPins(emptyList(), null, 48f).isEmpty())
+    }
+
+    @Test fun touchTargetsSplitOnZoomAndNeverMergeDistantStopsThroughAChain() {
+        val stops = TripMap((1..4).map { second.copy(id = "stop$it") }).inRange(MapRange.Trip)
+        val pins = stops.mapIndexed { i, stop -> Pin(stop, i * 24f, 0f) }
+        val groups = groupPins(pins, null, 48f)
+        assertEquals(listOf(pins[0], pins[2]), groups.keys.toList())
+        assertEquals(stops, groups.values.flatten())
+        assertEquals(listOf(pins[1], pins[3]), groupPins(pins, stops[1], 48f).keys.toList())
+        assertEquals(pins, groupPins(pins, null, 48f / 2).keys.toList())
+    }
+
     @Test fun buttonsRespectFractionalPinchZoomAndCanReturnToFit() {
         val view = Viewport(48f, 12f, -6f)
         assertEquals(Viewport(64f, 16f, -8f), view.zoomBy(2f))
