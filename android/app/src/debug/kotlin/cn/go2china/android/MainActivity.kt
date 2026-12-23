@@ -83,6 +83,7 @@ private class Client(private val store: LocalStore) {
 
     init { reload() }
 
+    fun exercise(step: DemoStep) = execute { store.exercise(step) }
     fun reload() = execute { store.open() }
     fun select(owner: Owner, language: Language) = execute { store.switchTo(owner, language) }
     fun edit(owner: Owner, change: (Account) -> Account) = execute { store.update(owner, change) }
@@ -125,6 +126,10 @@ private fun Home(session: Session, client: Client) {
     }
     val typing = page == Page.Lio && WindowInsets.isImeVisible
     val edit: Edit = { client.edit(owner, it) }
+    if (session.demo != null) {
+        DemoScreen(session.demo, l, client.busy, client::reload, client::exercise)
+        return
+    }
     BackHandler(page != Page.Lio) { navigate(Page.Lio) }
     Column(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
         if (!typing) Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -141,7 +146,7 @@ private fun Home(session: Session, client: Client) {
                 Page.Lio -> Chat(account, l, draft, { draft = it }, client.busy, typing, edit, navigate)
                 Page.Trips -> Itinerary(account.journey, l, edit, navigate)
                 Page.Toolkit -> Toolkit(account.journey, l, edit, navigate)
-                Page.Me -> Settings(owner, l, !client.busy) {
+                Page.Me -> Settings(owner, l, !client.busy, { client.exercise(DemoStep.Open) }) {
                     focus.clearFocus()
                     client.select(if (owner == Owner.A) Owner.B else Owner.A, l)
                 }

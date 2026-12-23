@@ -183,9 +183,14 @@ fun Toolkit(j: Journey?, l: Language, edit: Edit, navigate: (Page) -> Unit) {
 }
 
 @Composable
-fun Settings(owner: Owner, l: Language, enabled: Boolean, switch: () -> Unit) {
+fun Settings(owner: Owner, l: Language, enabled: Boolean, exercise: () -> Unit, switch: () -> Unit) {
     Sheet(l("我的", "Me")) {
-        Lion(68)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Lion(54)
+            if (owner == Owner.A) OutlinedButton(onClick = exercise, enabled = enabled) {
+                Text(l("跨端行程演练 · 离线", "Cross-device trip demo"))
+            }
+        }
         Text(l("模拟账号 $owner", "Demo account $owner"), style = MaterialTheme.typography.titleLarge)
         Text(l("仅在本机体验合成行程与示例问答。没有连接真实账号、预订或在线 Lio，请勿输入个人信息。",
             "Local sample trips and scripted answers only. No live accounts, bookings or online Lio. Please keep personal details out of this demo."),

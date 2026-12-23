@@ -20,9 +20,9 @@
 
 ## JOURNEY@1 离线协议测试
 
-`src/main` 的 `JourneyProtocol` 仅构造请求并处理响应。现有 debug 界面没有接入它。测试样例由仓库的 `apply_ops`、`journey_wire` 和 `WriteResult.wire` 生成，确认引用的签名部分为无效占位值。在仓库根目录用 `python3 -B android/journey_sample.py | cmp - android/app/src/test/resources/journey.json` 核对。在 android 目录用 `gradle --offline :app:testDebugUnitTest` 运行已缓存依赖下的测试。
+`src/main` 的 `JourneyProtocol` 仅构造请求并处理响应。在「我的 → 跨端行程演练」中，账号 A 可通过本地模拟传输查看重算差异。页面展示旧提议 14:00 与当前 v2 的 14:30。先查看重算差异，再取消或明确确认。勾选模拟丢回执后，强停并切回 A，从同一入口按原 ID 核对 v3。此演练独立于原 Trips 和路书，已核实后才可重新演练。测试样例由仓库的 `apply_ops`、`journey_wire` 和 `WriteResult.wire` 生成，确认引用的签名部分为无效占位值。在仓库根目录用 `python3 -B android/journey_sample.py | cmp - android/app/src/debug/resources/journey.json` 核对。在 android 目录用 `gradle --offline :app:testDebugUnitTest` 运行已缓存依赖下的测试。
 
 - 单线程串行调用。登录会话改变时调用 `bind`，作用域由可信认证层提供。请求和响应必须使用同一账号与同一 Request 实例。服务端从认证主体取得账号，响应本身不证明归属。
 - `refresh` 读取当前行程。只提供单项 `replace_item` 的确认入口。展示 `Review.change` 中服务端重新计算的前后内容和标记。只在用户明确同意后把原 Review 交给 `accept`。新读取、换号或过期会使旧卡失效。
 - `receive` 遇到丢回执、未知状态或查不到原动作时，下一次 `refresh` 只查询原 ID。`saved` 之后再读取当前行程。只有 `Verified` 表示对应版本、摘要与替换内容均已核实。`Superseded` 表示当前行程已变化。
-- 范围限纯引擎按 `packed` 编码的 structured.4 子集。旧版本、非规范原始字节或无法复现摘要的编码会拒绝读取。未知字段按契约忽略。未覆盖完整地点、来源、NEEDS 或多操作校验。待核对动作只保留在内存中。真实接入前还需可信账号绑定、进程恢复、传输层与服务端联验。
+- 范围限纯引擎按 `packed` 编码的 structured.4 子集。旧版本、非规范原始字节或无法复现摘要的编码会拒绝读取。未知字段按契约忽略。未覆盖完整地点、来源、NEEDS 或多操作校验。演练在写前保存原 ID 和固定样例摘要，按阶段模拟提交和查回。强停在写前记录与提交之间时查不到回执，保持未知。匹配的 not_saved/busy 仅允许在原确认有效期内由调用方显式 retryBusy，沿用原请求字节和 ID。真实接入前还需可信账号绑定、通用持久化、传输层与服务端联验。

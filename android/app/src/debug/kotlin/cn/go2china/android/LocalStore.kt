@@ -11,11 +11,19 @@ import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.security.MessageDigest
 import java.util.UUID
 
-data class Session(val account: Account, val language: Language)
+data class Session(val account: Account, val language: Language, val demo: DemoView? = null)
 
 // One process, serialized commands. The selector contains no history. A switch only
 // publishes the destination after its own file has been read and validated.
 class LocalStore(private val directory: File, private val initialLanguage: Language) {
+    private val demo by lazy { JourneyDemo(directory) }
+
+    fun exercise(step: DemoStep): Session {
+        val session = open()
+        if (session.account.owner != Owner.A) return session
+        return session.copy(demo = demo.run(step))
+    }
+
     private val selector = File(directory, "active")
     private fun file(owner: Owner) = File(directory, "sandbox-$owner")
 
@@ -31,6 +39,7 @@ class LocalStore(private val directory: File, private val initialLanguage: Langu
 
     fun switchTo(owner: Owner, language: Language): Session {
         readAccount(owner)
+        demo.leave()
         select(owner, language)
         return open()
     }
@@ -104,33 +113,34 @@ class LocalStore(private val directory: File, private val initialLanguage: Langu
     private fun DataInputStream.readTrip() =
         Trip(readInt().also { require(it in 1 until Int.MAX_VALUE) }, readBoolean(), readBoolean())
 
-    private fun File.encode(block: DataOutputStream.() -> Unit) {
-        val bytes = ByteArrayOutputStream()
-        DataOutputStream(bytes).use { it.block() }
-        val body = bytes.toByteArray()
-        val temp = File(directory, "$name.tmp")
-        temp.outputStream().use {
-            it.write(MessageDigest.getInstance("SHA-256").digest(body))
-            it.write(body)
-            it.fd.sync()
-        }
-        Files.move(temp.toPath(), toPath(), ATOMIC_MOVE)
-    }
+}
 
-    private fun <T> File.decode(block: DataInputStream.() -> T): T {
-        try {
-            require(length() in 33..512_000)
-            val bytes = readBytes()
-            val digest = MessageDigest.getInstance("SHA-256")
-            digest.update(bytes, 32, bytes.size - 32)
-            require(digest.digest().contentEquals(bytes.copyOf(32)))
-            return DataInputStream(ByteArrayInputStream(bytes, 32, bytes.size - 32)).use {
-                val value = it.block()
-                require(it.read() == -1)
-                value
-            }
-        } catch (e: IllegalArgumentException) {
-            throw IOException("Invalid sandbox record", e)
+internal fun File.encode(block: DataOutputStream.() -> Unit) {
+    val bytes = ByteArrayOutputStream()
+    DataOutputStream(bytes).use { it.block() }
+    val body = bytes.toByteArray()
+    val temp = File(parentFile, "$name.tmp")
+    temp.outputStream().use {
+        it.write(MessageDigest.getInstance("SHA-256").digest(body))
+        it.write(body)
+        it.fd.sync()
+    }
+    Files.move(temp.toPath(), toPath(), ATOMIC_MOVE)
+}
+
+internal fun <T> File.decode(block: DataInputStream.() -> T): T {
+    try {
+        require(length() in 33..512_000)
+        val bytes = readBytes()
+        val digest = MessageDigest.getInstance("SHA-256")
+        digest.update(bytes, 32, bytes.size - 32)
+        require(digest.digest().contentEquals(bytes.copyOf(32)))
+        return DataInputStream(ByteArrayInputStream(bytes, 32, bytes.size - 32)).use {
+            val value = it.block()
+            require(it.read() == -1)
+            value
         }
+    } catch (e: IllegalArgumentException) {
+        throw IOException("Invalid sandbox record", e)
     }
 }

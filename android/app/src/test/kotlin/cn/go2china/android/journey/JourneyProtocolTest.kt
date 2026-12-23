@@ -165,6 +165,25 @@ class JourneyProtocolTest {
         assertNotEquals(id(first), id(action()))
     }
 
+    @Test fun onlyMatchedDefiniteBusyAllowsIdenticalExplicitRetry() {
+        val write = action()
+        val bytes = write.body!!.copyOf()
+        val busy = JsonParser.parseString("""{"action_id":"${id(write)}","state":"not_saved","reason":"busy","needs_version":null,"trip":null,"diff":[],"summary":""}""").asJsonObject
+        assertEquals(Outcome.Busy, receive(write, busy))
+        client.bind("B")
+        assertThrows(IllegalStateException::class.java) { client.retryBusy() }
+        client.bind("A")
+        val retry = client.retryBusy()
+        assertArrayEquals(bytes, retry.body)
+        assertEquals(Outcome.Ignored, receive(write, busy))
+        assertEquals(Outcome.CheckOriginal, client.receive("A", retry, 503, null))
+        assertThrows(IllegalStateException::class.java) { client.retryBusy() }
+        assertEquals(Outcome.CheckOriginal, receive(client.refresh(), busy))
+        assertThrows(IllegalStateException::class.java) { client.retryBusy() }
+        assertEquals(Outcome.ReadCurrent, receive(client.refresh(), receipt(retry)))
+        assertEquals(Outcome.Verified, read("saved"))
+    }
+
     @Test fun malformedWritesAndWrongReadbacksAreNotSuccess() {
         val write = action()
         val wrong = receipt(write)

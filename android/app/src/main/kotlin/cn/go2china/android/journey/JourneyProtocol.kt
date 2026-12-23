@@ -22,6 +22,7 @@ sealed interface Outcome {
     data object Ignored : Outcome
     data object Loaded : Outcome
     data object ReviewReady : Outcome
+    data object Busy : Outcome
     data object CheckOriginal : Outcome
     data object ReadCurrent : Outcome
     data object Verified : Outcome
@@ -33,7 +34,8 @@ sealed interface Outcome {
 
 private class Action(
     val id: String, val journeyId: String, val base: Revision, val change: Replacement,
-    var committed: Revision? = null,
+    var committed: Revision? = null, var original: ByteArray? = null,
+    val expires: Instant? = null, var busy: Boolean = false,
 )
 
 /** Serialized, in-memory protocol for one foreground session. No network or application state. */
@@ -58,12 +60,23 @@ class JourneyProtocol(private val now: () -> Instant = Instant::now) {
         review = null
     }
 
+    // A validated, owner-scoped journal can restore only a lookup, never an accept.
+    internal fun resumeLookup(scope: String, id: String, base: Current, change: Replacement) {
+        require(scope == owner && pending == null && active == null)
+        require("app-" + UUID.fromString(id.removePrefix("app-")) == id)
+        unresolved[scope] = Action(id, requireNotNull(base.journeyId), requireNotNull(base.trip).revision, change)
+        review = null
+        selected = null
+    }
+
     // A fresh read invalidates older reads and displayed confirmations. After a lost
     // write the only permitted request is the original action lookup, even on rebind.
     fun refresh(): Request {
         check(owner != null)
         selected = null
         review = null
+        // Refresh after a definite refusal abandons that attempt, not an unknown write.
+        if (pending?.busy == true) unresolved.remove(owner)
         val action = pending
         val path = if (action != null && action.committed == null) "$ROOT/actions?id=${action.id}" else ROOT
         return Request(path).also { active = it }
@@ -85,16 +98,25 @@ class JourneyProtocol(private val now: () -> Instant = Instant::now) {
         val view = checkNotNull(current)
         val offer = checkNotNull(selected)
         val action = Action("app-" + UUID.randomUUID(), checkNotNull(view.journeyId),
-            checkNotNull(view.trip).revision, displayed.change)
+            checkNotNull(view.trip).revision, displayed.change, expires = displayed.expires)
         val body = proposalBody(view, offer).apply {
             addProperty("confirmation", displayed.reference)
             addProperty("client_action_id", action.id)
         }
         val request = post("accept", body)
+        action.original = checkNotNull(request.body).copyOf()
         unresolved[checkNotNull(owner)] = action
         review = null
         selected = null
         return request
+    }
+
+    // Explicit caller-controlled retry only after a definite, matching not_saved/busy.
+    fun retryBusy(): Request {
+        val action = checkNotNull(pending)
+        check(active == null && action.busy && now() < checkNotNull(action.expires))
+        action.busy = false
+        return Request("$ROOT/proposals/accept", checkNotNull(action.original).copyOf()).also { active = it }
     }
 
     private fun proposalBody(view: Current, offer: Offer) = JsonObject().apply {
@@ -124,7 +146,7 @@ class JourneyProtocol(private val now: () -> Instant = Instant::now) {
             val json = response(bytes)
             when {
                 request.path == ROOT -> readBack(json.current(now()), action)
-                action != null -> reconcile(json, action)
+                action != null -> reconcile(json, action, request.method == "POST")
                 else -> present(json, checkNotNull(selected))
             }
         } catch (_: IllegalArgumentException) {
@@ -150,12 +172,18 @@ class JourneyProtocol(private val now: () -> Instant = Instant::now) {
         return Outcome.ReviewReady
     }
 
-    private fun reconcile(json: JsonObject, action: Action): Outcome {
+    private fun reconcile(json: JsonObject, action: Action, direct: Boolean): Outcome {
         require(json.text("action_id") == action.id)
         when (json.text("state")) {
             "not_saved" -> {
                 require(json.field("trip").isJsonNull)
                 val reason = json.text("reason")
+                if (reason == "busy") {
+                    require(direct && json.field("needs_version").isJsonNull &&
+                        json.field("diff").let { it.isJsonArray && it.asJsonArray.size() == 0 })
+                    action.busy = true
+                    return Outcome.Busy
+                }
                 unresolved.remove(owner)
                 current = null
                 return Outcome.Rejected(reason)
