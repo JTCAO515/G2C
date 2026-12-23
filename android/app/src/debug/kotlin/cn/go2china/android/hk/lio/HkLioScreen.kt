@@ -9,6 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
@@ -28,6 +30,8 @@ private fun LioConversation(client: HkClient, language: String) {
     val service = remember { LioChat(client, dir) }
     val jobs = rememberCoroutineScope()
     val list = rememberLazyListState()
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     var busy by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
     var notice by remember { mutableStateOf(Notice.Ready) }
@@ -40,6 +44,10 @@ private fun LioConversation(client: HkClient, language: String) {
         if (busy || !client.isCurrent()) return
         busy = true
         val text = draft
+        if (sending) {
+            focus.clearFocus()
+            keyboard?.hide()
+        }
         jobs.launch {
             val result = try {
                 withContext(Dispatchers.IO) {
@@ -74,8 +82,11 @@ private fun LioConversation(client: HkClient, language: String) {
             if (!client.isCurrent()) return@launch
             notice = result.notice
             snapshot = result.page
-            if (sending && result.notice !in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) draft = ""
-            if (!older) result.page?.messages?.takeIf { it.isNotEmpty() }?.let { list.scrollToItem(it.lastIndex) }
+            if (sending && draft == text && result.notice !in setOf(Notice.Refused, Notice.Quota, Notice.InvalidInput)) draft = ""
+            if (!older) result.page?.messages?.takeIf { it.isNotEmpty() }?.let {
+                // Position the new turn when the updated list is measured, not against the old item count.
+                list.requestScrollToItem(it.lastIndex)
+            }
         }
     }
 
