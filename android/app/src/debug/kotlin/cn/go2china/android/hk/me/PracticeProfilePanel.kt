@@ -166,15 +166,28 @@ internal fun PracticeProfilePanel(practice: ProfilePractice,api: MeApi,language:
         result("help")
     }
     review?.let { edit ->
+        val (title, impact) = when {
+            edit is PracticeEdit.Birth ->
+                t("Clear the example birth month and year?","清除示例出生年月？") to
+                    t("Only the birth month and year will be cleared from this offline example.",
+                        "只清除本次无网示例的出生年月，其他资料保持不变。")
+            edit is PracticeEdit.Needs && !edit.help.containsAll(edit.shown.help) ->
+                t("Remove unchecked help topics?","移除未勾选的帮助主题？") to
+                    t("This offline example will keep only the help topics you’ve selected.",
+                        "本次无网示例只保留已勾选的帮助主题，其他资料保持不变。")
+            edit is PracticeEdit.Needs && !edit.values.containsAll(edit.shown.needs) ->
+                t("Remove saved travel needs?","移除已保存的旅行需求？") to
+                    t("Removing a travel need from this offline example also deletes its consent record. Help topics stay unchanged.",
+                        "在本次无网示例中，移除一项旅行需求也会删除该项的同意记录。帮助主题不变。")
+            else ->
+                t("Clear the text under “Other”?","清除「其他」中的文字？") to
+                    t("The text will be cleared from this offline example. “Other” will stay selected.",
+                        "本次无网示例会清除这段文字，仍保留「其他」选项。")
+        }
         AlertDialog(onDismissRequest = { review = null },title = {
-            Text(when (section) {
-                "birth" -> t("Clear the example birth month?","清除示例出生年月？")
-                "help" -> t("Remove the unchecked topics?","移除取消勾选的帮助主题？")
-                else -> t("Remove saved travel needs?","移除已保存的旅行需求？")
-            })
+            Text(title)
         },text = {
-            Text(t("This changes the offline example only. Removed needs also lose their consent records.",
-                "只修改本次无网示例，移除需求会一并移除对应同意记录。"))
+            Text(impact)
         },dismissButton = { TextButton(onClick = { review = null }) { Text(t("Cancel","取消")) } },
             confirmButton = { TextButton(enabled = enabled,onClick = { review = null; save(edit) }) {
                 Text(t("Confirm removal","确认移除"))
