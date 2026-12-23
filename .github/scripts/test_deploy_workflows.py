@@ -22,6 +22,8 @@ EXPECTED_ORG_ID = 'team_vLT8SL2mQJJSnXbD9GzVLP4K'
 EXPECTED_WEB_PROJECT_ID = 'prj_FrwJTY713VvcDKvk6J7QrBgpsbn2'
 EXPECTED_LAB_PROJECT_ID = 'prj_otUqWHKC94n4yNeMdfSx0hegXQe9'
 EXPECTED_CLI_SPEC = 'vercel@68.9.0'
+EXPECTED_NODE_VERSION = '26'
+EXPECTED_WEB_REGION = 'hkg1'
 
 SECRET_PATTERNS = (
     re.compile(r'vcp_[A-Za-z0-9]{16,}'),
@@ -71,7 +73,13 @@ class DeployWorkflowTests(unittest.TestCase):
 
     def test_web_triggers_and_paths(self):
         on = triggers(self.web)
-        expected_paths = ['web/**', 'backend/fact/cj_fact/**', '.github/workflows/deploy-web.yml']
+        expected_paths = [
+            'web/**',
+            'backend/fact/cj_fact/**',
+            'knowledge/visitor/entries/**',
+            'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
+            '.github/workflows/deploy-web.yml',
+        ]
         self.assertEqual(on['push']['branches'], ['main'])
         self.assertEqual(on['push']['paths'], expected_paths)
         self.assertEqual(on['pull_request']['branches'], ['main'])
@@ -176,9 +184,10 @@ class DeployWorkflowTests(unittest.TestCase):
                 [
                     'vercel pull --yes --non-interactive --environment=production',
                     'vercel build --prod --yes --non-interactive',
-                    'vercel deploy --prebuilt --prod --yes --non-interactive',
+                    f'vercel deploy --prebuilt --prod --regions {EXPECTED_WEB_REGION} --yes --non-interactive',
                 ],
                 True,
+                EXPECTED_WEB_REGION,
             ),
             (
                 'deploy-web.yml:deploy-preview',
@@ -186,9 +195,10 @@ class DeployWorkflowTests(unittest.TestCase):
                 [
                     'vercel pull --yes --non-interactive --environment=preview --git-branch="$GIT_BRANCH"',
                     'vercel build --yes --non-interactive',
-                    'vercel deploy --prebuilt --yes --non-interactive',
+                    f'vercel deploy --prebuilt --regions {EXPECTED_WEB_REGION} --yes --non-interactive',
                 ],
                 False,
+                EXPECTED_WEB_REGION,
             ),
             (
                 'deploy-lab.yml:deploy-production',
@@ -199,9 +209,10 @@ class DeployWorkflowTests(unittest.TestCase):
                     'vercel deploy --prebuilt --prod --yes --non-interactive',
                 ],
                 True,
+                None,
             ),
         ]
-        for label, job, expected_cmds, expect_prod in cases:
+        for label, job, expected_cmds, expect_prod, expected_region in cases:
             with self.subTest(job=label):
                 self.assertNotIn('defaults', job)
                 install_steps = [s for s in job['steps'] if 'npm install' in s.get('run', '')]
@@ -226,6 +237,39 @@ class DeployWorkflowTests(unittest.TestCase):
                             self.assertIn('--prod', run_cmd)
                         else:
                             self.assertNotIn('--prod', run_cmd)
+                        if expected_region is not None:
+                            self.assertEqual(run_cmd.count('--regions'), 1)
+                            self.assertRegex(
+                                run_cmd,
+                                rf'(?:^|\s)--regions\s+{re.escape(expected_region)}(?:\s|$)',
+                            )
+
+    def test_web_deploy_pins_hkg1_region(self):
+        for job_id in ('deploy-production', 'deploy-preview'):
+            with self.subTest(job=job_id):
+                deploy_steps = [
+                    s for s in self.web['jobs'][job_id]['steps']
+                    if 'vercel deploy' in s.get('run', '')
+                ]
+                self.assertEqual(len(deploy_steps), 1)
+                run_cmd = deploy_steps[0]['run']
+                self.assertEqual(run_cmd.count('--regions'), 1)
+                self.assertRegex(run_cmd, rf'(?:^|\s)--regions\s+{EXPECTED_WEB_REGION}(?:\s|$)')
+
+    def test_node_version_aligned_with_vercel(self):
+        jobs = [
+            ('deploy-web.yml:deploy-production', self.web['jobs']['deploy-production']),
+            ('deploy-web.yml:deploy-preview', self.web['jobs']['deploy-preview']),
+            ('deploy-lab.yml:deploy-production', self.lab['jobs']['deploy-production']),
+        ]
+        for label, job in jobs:
+            with self.subTest(job=label):
+                setup_steps = [
+                    s for s in job['steps']
+                    if s.get('uses', '').startswith('actions/setup-node@')
+                ]
+                self.assertEqual(len(setup_steps), 1)
+                self.assertEqual(str(setup_steps[0]['with']['node-version']), EXPECTED_NODE_VERSION)
 
     def test_web_fact_sync_check_and_idempotent_pr_comment(self):
         for job_id in ('deploy-production', 'deploy-preview'):

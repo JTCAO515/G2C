@@ -6,11 +6,11 @@
 
 | 工作流 | 项目 / Project ID | 触发事件与 `paths:` | 部署行为 |
 | --- | --- | --- | --- |
-| `.github/workflows/deploy-web.yml` | `go2china`（`prj_FrwJTY713VvcDKvk6J7QrBgpsbn2`，`rootDirectory=web`） | `push: main`、`pull_request: main`（`web/**`、`backend/fact/cj_fact/**`、工作流自身）、`workflow_dispatch`（`preview` / `production`） | 生产 `deploy-production` 与预览 `deploy-preview`（仅同仓 PR，幂等更新一条 PR 评论） |
+| `.github/workflows/deploy-web.yml` | `go2china`（`prj_FrwJTY713VvcDKvk6J7QrBgpsbn2`，`rootDirectory=web`） | `push: main`、`pull_request: main`（`web/**`、`backend/fact/cj_fact/**`、`knowledge/visitor/entries/**`、`ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`、工作流自身）、`workflow_dispatch`（`preview` / `production`） | 生产 `deploy-production` 与预览 `deploy-preview`（仅同仓 PR，幂等更新一条 PR 评论；均显式传 `--regions hkg1`） |
 | `.github/workflows/deploy-lab.yml` | `lio-lab`（`prj_otUqWHKC94n4yNeMdfSx0hegXQe9`，`rootDirectory=lab`） | `push: main`（`lab/**`、工作流自身）、`workflow_dispatch` | 仅生产 `deploy-production`（不打无用 PR preview） |
 
 - Team / Org ID 默认 `team_vLT8SL2mQJJSnXbD9GzVLP4K`，支持通过仓库 Variables `VERCEL_ORG_ID`、`VERCEL_WEB_PROJECT_ID`、`VERCEL_LAB_PROJECT_ID` 覆盖。
-- 固定 Vercel CLI 版本 `vercel@68.9.0`（Node 24）。
+- 固定 Vercel CLI 版本 `vercel@68.9.0`（Node 26，对齐线上 Vercel `go2china` 与 `lio-lab` 项目配置 `Node.js 26.x`；Node 26 Lithium 已为 Active LTS，`actions/node-versions` 清单稳定提供 `26.15.x`）。
 
 ## 关键工程约束
 
@@ -24,7 +24,9 @@
 3. **缺 `VERCEL_TOKEN` 平滑跳过**：
    在 `VERCEL_TOKEN` 尚未写入 GitHub Repository Secrets 前，两个工作流会输出 `::notice::` 提示并正常结束，避免无关 PR 变红。
 4. **事实快照校验**：
-   `deploy-web.yml` 在构建前执行 `node web/scripts/sync-facts.mjs --check`，确保 `backend/fact/cj_fact/**` 变更不会带旧快照上线。
+   `deploy-web.yml` 在构建前执行 `node web/scripts/sync-facts.mjs --check`，并在 `paths:` 中覆盖全部规范数据源（`backend/fact/cj_fact/**`、`knowledge/visitor/entries/**` 与 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`），确保不会带旧快照上线。
+5. **显式钉死香港区域（合规红线）**：
+   `vercel build` 不会把 `web/vercel.json` 的 `regions: ["hkg1"]` 写入 `.vercel/output`，因此 `deploy-web.yml` 的 `deploy-production` 与 `deploy-preview` 两个 `vercel deploy --prebuilt` 命令均显式传递 `--regions hkg1`，防止 `/api/early-access` 等表单路由回退到默认区域 `iad1`。
 
 ## 配置 `VERCEL_TOKEN` 后的验证与切换清单
 

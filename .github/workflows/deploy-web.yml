@@ -12,6 +12,8 @@ on:
     paths:
       - 'web/**'
       - 'backend/fact/cj_fact/**'
+      - 'knowledge/visitor/entries/**'
+      - 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json'
       - '.github/workflows/deploy-web.yml'
   pull_request:
     branches: [main]
@@ -19,6 +21,8 @@ on:
     paths:
       - 'web/**'
       - 'backend/fact/cj_fact/**'
+      - 'knowledge/visitor/entries/**'
+      - 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
     inputs:
@@ -81,7 +85,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.token.outputs.has_token == 'true'
         with:
-          node-version: '24'
+          node-version: '26'
           cache: npm
           cache-dependency-path: web/package-lock.json
 
@@ -110,7 +114,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          raw_url="$(vercel deploy --prebuilt --prod --yes --non-interactive --no-color)"
+          raw_url="$(vercel deploy --prebuilt --prod --regions hkg1 --yes --non-interactive --no-color)"
           deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
           if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
             echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
@@ -157,7 +161,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.token.outputs.has_token == 'true'
         with:
-          node-version: '24'
+          node-version: '26'
           cache: npm
           cache-dependency-path: web/package-lock.json
 
@@ -187,7 +191,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          raw_url="$(vercel deploy --prebuilt --yes --non-interactive --no-color)"
+          raw_url="$(vercel deploy --prebuilt --regions hkg1 --yes --non-interactive --no-color)"
           deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
           if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
             echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
