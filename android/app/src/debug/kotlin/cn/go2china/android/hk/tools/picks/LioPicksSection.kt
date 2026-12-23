@@ -37,6 +37,16 @@ import java.io.IOException
 @Composable
 internal fun LioPicksSection(language: String, modifier: Modifier = Modifier) {
     val zh = language == "zh"
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        WithCatalog(zh) { catalog ->
+            val store = LocalWishes.current
+            key(store) { Showcase(catalog, zh, store?.target?.cityId) }
+        }
+    }
+}
+
+@Composable
+internal fun WithCatalog(zh: Boolean, content: @Composable (List<Pick>) -> Unit) {
     val assets = LocalContext.current.assets
     val places by produceState<List<Pick>?>(null, assets) {
         value = withContext(Dispatchers.IO) {
@@ -51,18 +61,16 @@ internal fun LioPicksSection(language: String, modifier: Modifier = Modifier) {
         }
     }
     val catalog = places
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        when {
-            catalog == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            catalog.isEmpty() -> Text(if (zh) "无法读取随包精选。" else "Couldn’t load the bundled picks.")
-            else -> Showcase(catalog, zh)
-        }
+    when {
+        catalog == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+        catalog.isEmpty() -> Text(if (zh) "无法读取随包精选。" else "Couldn’t load the bundled picks.")
+        else -> content(catalog)
     }
 }
 
 @Composable
-private fun Showcase(places: List<Pick>, zh: Boolean) {
-    var city by remember { mutableStateOf<String?>(null) }
+private fun Showcase(places: List<Pick>, zh: Boolean, initialCity: String?) {
+    var city by remember { mutableStateOf(initialCity) }
     var category by remember { mutableStateOf(Category.Hotels) }
     var browse by remember { mutableStateOf<Selection?>(null) }
     var opened by remember { mutableStateOf<Pick?>(null) }
@@ -115,7 +123,7 @@ private fun Showcase(places: List<Pick>, zh: Boolean) {
     }
     opened?.let { place ->
         PicksPage(if (zh) "地点详情" else "Place details", zh, { opened = null }) {
-            PlaceDetails(place, zh) {
+            PlaceDetails(place, zh, places) {
                 opened = null
                 browse = null
                 nav.ask(place.question(zh))

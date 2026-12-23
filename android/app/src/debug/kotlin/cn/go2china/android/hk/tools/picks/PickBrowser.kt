@@ -158,7 +158,7 @@ private fun Filters(places: List<Pick>, selection: Selection, zh: Boolean, reset
 }
 
 @Composable
-internal fun PlaceDetails(place: Pick, zh: Boolean, ask: () -> Unit) {
+internal fun PlaceDetails(place: Pick, zh: Boolean, catalog: List<Pick>?, ask: () -> Unit) {
     var showing by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -171,7 +171,8 @@ internal fun PlaceDetails(place: Pick, zh: Boolean, ask: () -> Unit) {
             else -> if (zh) "景点资料来自随包指南。出发前请确认开放时间和预约要求。"
                 else "From the bundled guide. Check opening hours and reservation rules before visiting."
         }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Button(onClick = { showing = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        if (catalog != null) WishAction(catalog, place, zh)
+        OutlinedButton(onClick = { showing = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(if (zh) "出示中文地点名" else "Show in Chinese")
         }
         OutlinedButton(onClick = ask, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
