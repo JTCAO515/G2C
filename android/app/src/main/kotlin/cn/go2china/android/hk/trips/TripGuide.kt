@@ -46,7 +46,7 @@ internal class GuideCity(val city: String, val days: List<GuideDay>, val stay: S
 
 internal class TripGuide(
     val owner: Trips, val revision: Revision, val title: String, val days: List<GuideDay>, val sections: List<GuideCity>,
-    val format: String, val document: String,
+    val format: String, val document: String, val needsVersion: Long?,
 ) {
     val start = days.first().date
     val end = days.last().date
@@ -106,7 +106,9 @@ private fun JsonObject.guideStop(rich: Boolean): GuideStop {
 internal fun String.containsHan() = any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
 
 /** Also used for a decrypted snapshot. Only the server's original, hash-bound Trip is projected. */
-internal fun Trips.guideFrom(trip: JsonObject, fields: JsonObject? = null, verified: Revision? = null): TripGuide {
+internal fun Trips.guideFrom(
+    trip: JsonObject, fields: JsonObject? = null, verified: Revision? = null, needsVersion: Long? = null,
+): TripGuide {
     val revision = verified ?: trip.revision()
     val content = trip.field("content").obj()
     if (verified == null) require(content.bytes().sha() == revision.sha256)
@@ -167,5 +169,5 @@ internal fun Trips.guideFrom(trip: JsonObject, fields: JsonObject? = null, verif
     }
     val document = data("trip_id" to revision.tripId.json(), "version" to revision.version.json(),
         "content_sha256" to revision.sha256.json(), "content" to content).toString()
-    return TripGuide(this, revision, title, days, sections, version, document)
+    return TripGuide(this, revision, title, days, sections, version, document, needsVersion)
 }

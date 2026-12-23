@@ -287,7 +287,7 @@ internal fun HkTripsScreen(
                     page == TripPage.Library -> AllTrips(api, language, busy, timeline, ::read) { prompt = it }
                     page == TripPage.Book -> {
                         if (savedHotels.isNotEmpty()) {
-                            SectionTitle(t("本人酒店 · 中文出示", "My hotels · Show in Chinese"))
+                            SectionTitle(t("本人确认的酒店司机卡 · 不含预订状态", "Hotel driver cards · No booking status"))
                             for (card in savedHotels) action(card.name) {
                                 driver = DriverPlace(card.name, card.address, true)
                             }
@@ -296,8 +296,8 @@ internal fun HkTripsScreen(
                         keep = {
                             if (plan != null) prompt = Prompt(
                                 t("保存到本机", "Save on device"),
-                                t("保存行程、地点和备注，替换此账号的旧路书。只在本机保留，酒店卡单独保存。",
-                                    "Save this itinerary, stops and notes on this device, replacing your previous copy. Hotel cards are separate."),
+                                t("保存行程、地点、备注和当时本人标记已订的酒店名，替换本机旧路书。司机卡单独保存。",
+                                    "Replace your local copy with this itinerary, stops, notes and hotel names you marked booked. Driver cards are saved separately."),
                                 updateJourney = false,
                             ) {
                                 val saved = vault.keep(journey, plan)

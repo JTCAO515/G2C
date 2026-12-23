@@ -51,7 +51,7 @@ internal fun HotelDialog(target: HotelTarget, zh: Boolean, dismiss: () -> Unit, 
                 if (LocalAppNavigation.current.isProbe) Text("离线演示 · Offline demo", color = MaterialTheme.colorScheme.error)
                 Text(saved.name, fontSize = 29.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
                 Text(saved.address, fontSize = 21.sp, lineHeight = 30.sp)
-                Hint(if (zh) "本人保存在本机的酒店信息" else "My saved hotel · Please take me back here.")
+                Hint(if (zh) "本人确认的司机卡，不含预订状态" else "My driver card · No booking status")
                 Row {
                     TextButton({ editing = true }) { Text(if (zh) "编辑" else "Edit") }
                     TextButton({ removing = true }) { Text(if (zh) "移除" else "Remove") }
@@ -90,7 +90,7 @@ internal fun BookPage(
         PlumButton(if (zh) "重新打开" else "Try again", !busy, retry)
         return
     }
-    if (latest != null && latest.revision != copy?.guide?.revision) {
+    if (latest != null && copy?.matches(latest) != true) {
         Paper {
             SectionTitle(latest.title)
             Hint(if (zh) "保存当前第 ${latest.revision.version} 版，离线时可查看日程和地址。" else
@@ -111,8 +111,11 @@ internal fun BookPage(
     if (latest != null && latest.revision != guide.revision) {
         Text(if (zh) "此副本和当前行程不同。" else "This copy differs from your current trip.",
             color = MaterialTheme.colorScheme.error)
+    } else if (latest != null && !copy.matches(latest)) {
+        Hint(if (zh) "如需更新住宿信息，请重新保存路书。" else "Save again to refresh the stay details.")
     }
-    ItineraryCanvas(guide, zh, null, java.time.LocalDate.now(), true, { hotel(guide, it) }, { _, stop -> select(stop) })
+    ItineraryCanvas(guide, zh, null, java.time.LocalDate.now(), true, { hotel(guide, it) },
+        { _, stop -> select(stop) }, bookedAtSave = copy.booked)
     TextButton({ remove(copy) }, enabled = !busy) {
         Text(if (zh) "移除此离线副本" else "Remove offline copy", color = MaterialTheme.colorScheme.error)
     }

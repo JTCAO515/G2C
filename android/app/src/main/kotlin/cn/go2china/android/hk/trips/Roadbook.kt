@@ -19,7 +19,18 @@ internal class HotelCard(val name: String, val address: String) {
     }
 }
 
-internal class OfflineCopy(val guide: TripGuide, val saved: Instant)
+// Trip content has no booking authority. Only snapshot the explicit fixed-item mark, never
+// the address, driver card or the rest of NEEDS. The first day binds it to its original segment.
+private fun TripGuide.bookedAtSave(): Map<Int, String> =
+    if (needsVersion == null || needsVersion == 0L) emptyMap()
+    else sections.mapNotNull { city -> city.stay?.takeIf { it.booked }?.let { city.first to it.name } }.toMap()
+
+internal class OfflineCopy(
+    val guide: TripGuide, val saved: Instant, val needsVersion: Long?, val booked: Map<Int, String>,
+) {
+    fun matches(current: TripGuide) = guide.revision == current.revision &&
+        needsVersion == current.needsVersion && booked == current.bookedAtSave()
+}
 
 /** Encrypted private files. A saved copy is display-only, never a Journey or a confirmation source. */
 internal class Roadbook(
@@ -41,17 +52,40 @@ internal class Roadbook(
         if (previous != null && previous.guide.revision.tripId == guide.revision.tripId) {
             require(previous.guide.revision == guide.revision || previous.guide.revision.version < guide.revision.version)
         }
+        if (previous?.guide?.revision == guide.revision && previous.needsVersion != null) {
+            require(previous.matches(guide) || requireNotNull(guide.needsVersion) > previous.needsVersion)
+        }
         val saved = api.clock()
-        write(book, data("saved" to saved.toString().json(), "trip" to response(guide.document.encodeToByteArray())).bytes())
+        val entry = data("saved" to saved.toString().json(), "trip" to response(guide.document.encodeToByteArray()))
+        guide.needsVersion?.let { version ->
+            entry.addProperty("needs_version", version)
+            entry.add("booked_at_save", data().apply {
+                guide.bookedAtSave().forEach { (day, name) -> addProperty(day.toString(), name) }
+            })
+        }
+        write(book, entry.bytes())
         val copy = requireNotNull(open())
-        require(copy.saved == saved && copy.guide.revision == guide.revision)
+        require(copy.saved == saved && copy.matches(guide))
         return copy
     }
 
     fun open(): OfflineCopy? {
         val stored = read(book) ?: return null
         val entry = response(stored)
-        return OfflineCopy(api.guideFrom(entry.field("trip").obj()), Instant.parse(entry.text("saved")))
+        val guide = api.guideFrom(entry.field("trip").obj())
+        val saved = Instant.parse(entry.text("saved"))
+        // Pre-R3 copies have neither field. Do not backfill them from current account state.
+        if (!entry.has("needs_version") && !entry.has("booked_at_save")) {
+            return OfflineCopy(guide, saved, null, emptyMap())
+        }
+        val version = entry.num("needs_version", 0)
+        val rows = entry.field("booked_at_save").obj()
+        val booked = rows.keySet().associate { key ->
+            val city = requireNotNull(guide.sections.singleOrNull { it.first.toString() == key })
+            require(version > 0)
+            city.first to rows.text(key)
+        }
+        return OfflineCopy(guide, saved, version, booked)
     }
 
     fun saveHotel(trip: TripGuide, city: GuideCity, card: HotelCard): HotelCard {
@@ -69,6 +103,7 @@ internal class Roadbook(
     fun removeCopy(shown: OfflineCopy) {
         val actual = requireNotNull(open())
         require(shown.guide.owner === api && shown.guide.revision == actual.guide.revision && shown.saved == actual.saved)
+        require(shown.needsVersion == actual.needsVersion && shown.booked == actual.booked)
         api.active()
         Files.delete(File(directory, book).toPath())
     }

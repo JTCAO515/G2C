@@ -97,7 +97,7 @@ internal class Journey(private val api: Trips) {
                 canImport = details != null && (state == null || state == "missing")
                 if (state == "known") partySize = party.knownCount()
                 display(latest.current?.trip?.let {
-                    api.guideFrom(root.field("trip").obj(), details?.field("fields")?.obj(), it.revision)
+                    api.guideFrom(root.field("trip").obj(), details?.field("fields")?.obj(), it.revision, needsVersion = facts)
                 })
                 view = latest.current
                 api.journal.journeys.remove(api.scope, latest)

@@ -174,6 +174,58 @@ class TripGuideTest {
         assertTrue(book.savedHotels().isEmpty())
     }
 
+    private fun hotelSnapshot(status: String, version: Long): JsonObject {
+        val raw = snapshot { content ->
+            val lodging = content.field("lodging").obj()
+            lodging.addProperty("area", "北京")
+            lodging.list("recommendations").first().field("place").obj().addProperty("name_zh", "北京分店")
+        }
+        raw.field("facts").obj().apply {
+            addProperty("needs_version", version)
+            field("fields").obj().add("fixed_items",
+                response("""{"rows":[{"item_id":"hotel-1","kind":"hotel","description":"北京分店","booking_status":{"state":"known","value":"$status"}}]}""".encodeToByteArray()).field("rows"))
+        }
+        return raw
+    }
+
+    @Test fun oldRoadbookAndSameNameDriverCardNeverSupplyBookingStatus() {
+        val legacy = load(hotelSnapshot("booked", 1).apply { add("facts", com.google.gson.JsonNull.INSTANCE) })
+        val store = vault()
+        store.keep(journey, legacy) // No facts: original encrypted saved + trip shape.
+        store.saveHotel(legacy, legacy.sections.first(), HotelCard("北京分店", "北京示例街"))
+        val live = load(hotelSnapshot("booked", 1))
+        val old = store.open()!!
+        assertNull(old.needsVersion)
+        assertTrue(old.booked.isEmpty())
+        assertFalse(old.matches(live))
+        val city = old.guide.sections.first()
+        assertEquals("北京分店", city.suggestion)
+        assertEquals("住宿建议 · 离线副本不含预订状态", city.stayCaption(true, true, null))
+        assertEquals("北京分店", store.savedHotels().single().name)
+        assertNull(vault(Fake("other").trips()).open())
+    }
+
+    @Test fun offlineMarkBelongsToOriginalCityTimeAndNeedsVersionUntilExplicitResave() {
+        val store = vault()
+        val guide = load(hotelSnapshot("booked", 3))
+        val saved = store.keep(journey, guide)
+        time = time.plusSeconds(120)
+        val cancelled = load(hotelSnapshot("cancelled", 4))
+        val snapshot = vault(Fake().trips()).open()!!
+        assertEquals(saved.saved, snapshot.saved)
+        assertEquals(3L, snapshot.needsVersion)
+        assertEquals(mapOf(1 to "北京分店"), snapshot.booked)
+        assertEquals("保存时本人标记已订", snapshot.guide.sections.first().stayCaption(true, true, snapshot.booked[1]))
+        assertNull(snapshot.guide.sections.first().stay)
+        assertFalse(snapshot.matches(cancelled))
+        assertEquals(saved.guide.revision, cancelled.revision)
+        assertTrue(store.keep(journey, cancelled).booked.isEmpty())
+        val stale = load(hotelSnapshot("booked", 3))
+        assertThrows(IllegalArgumentException::class.java) { store.keep(journey, stale) }
+        val intended = load(hotelSnapshot("intended", 5))
+        assertTrue(store.keep(journey, intended).booked.isEmpty())
+    }
+
     @Test fun remindersOnlyLinkToTheDisplayedDayItemAndVersion() {
         val trip = load()
         val item = trip.days[1].stops.first().id

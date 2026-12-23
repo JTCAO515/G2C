@@ -188,6 +188,7 @@ private fun GuideCity.image() = when (city) {
 internal fun ItineraryCanvas(
     guide: TripGuide, zh: Boolean, focus: Int?, today: LocalDate, offline: Boolean,
     hotel: (GuideCity) -> Unit, select: (GuideDay, GuideStop) -> Unit,
+    bookedAtSave: Map<Int, String> = emptyMap(),
     stamp: ((GuideCity, GuideStop) -> Unit)? = null,
 ) {
     val highlighted = focus ?: guide.today(today)?.number ?: 1
@@ -214,13 +215,9 @@ internal fun ItineraryCanvas(
                 }
                 if (expanded) {
                     val stay = section.stay
-                    val title = stay?.name ?: section.suggestion ?: if (zh) "我的酒店" else "My hotel"
-                    val caption = when {
-                        stay?.booked == true -> if (zh) "住宿 · 本人标记已订" else "Stay · Marked booked by you"
-                        stay != null -> if (zh) "住宿 · 未确认预订" else "Stay · Booking unconfirmed"
-                        section.suggestion != null -> if (zh) "住宿建议 · 非预订" else "Suggested stay · Not a booking"
-                        else -> if (zh) "住宿 · 设置或出示" else "Stay · Set or show"
-                    }
+                    val savedName = bookedAtSave[section.first]
+                    val title = savedName ?: stay?.name ?: section.suggestion ?: if (zh) "我的酒店" else "My hotel"
+                    val caption = section.stayCaption(zh, offline, savedName)
                     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surfaceContainerLow)
                         .clickable(role = Role.Button) { hotel(section) }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -292,4 +289,14 @@ internal fun StopRow(stop: GuideStop, zh: Boolean, details: Boolean, click: () -
         }
         stop.thumbnail()?.let { TripThumb(stop.name(zh), 44, it) }
     }
+}
+
+internal fun GuideCity.stayCaption(zh: Boolean, offline: Boolean, savedName: String?): String = when {
+    offline && savedName != null -> if (zh) "保存时本人标记已订" else "Marked booked by you when saved"
+    offline && suggestion != null -> if (zh) "住宿建议 · 离线副本不含预订状态" else "Suggested stay · No booking status in this copy"
+    offline -> if (zh) "离线副本不含预订状态" else "No booking status in this copy"
+    stay?.booked == true -> if (zh) "住宿 · 本人标记已订" else "Stay · Marked booked by you"
+    stay != null -> if (zh) "住宿 · 预订状态未知" else "Stay · Booking status unknown"
+    suggestion != null -> if (zh) "住宿建议 · 预订状态未知" else "Suggested stay · Booking status unknown"
+    else -> if (zh) "住宿 · 设置或出示" else "Stay · Set or show"
 }
