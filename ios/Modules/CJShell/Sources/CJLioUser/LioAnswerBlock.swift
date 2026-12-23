@@ -23,13 +23,14 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
     case shopCard(ShopCard)
     case tripDiffCard(TripDiffCard)
     case inlineToolAction(InlineToolAction)
+    case memoryToast(MemoryToast)
     case legacyCard(LioCatalogCard)
 
     var isPrimaryVisual: Bool {
         switch self {
         case .mediaPickCard, .driverActionCard, .shopCard, .tripDiffCard:
             true
-        case .text, .inlineToolAction, .legacyCard:
+        case .text, .inlineToolAction, .memoryToast, .legacyCard:
             false
         }
     }
@@ -42,6 +43,7 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
         case .shopCard: "shop_card"
         case .tripDiffCard: "trip_diff_card"
         case .inlineToolAction: "inline_tool_action"
+        case .memoryToast: "memory_toast"
         case .legacyCard: "legacy_card"
         }
     }
@@ -191,6 +193,36 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
         case media_key, search_keywords_zh, inquiry_zh, size_unconfirmed, actions
 
         static let allowedKeys = Set(allCases.map(\.rawValue))
+    }
+
+    private enum MemoryToastField: String, CaseIterable {
+        case type, toast_id, summary, scope, subject, actions
+
+        static let allowedKeys = Set(allCases.map(\.rawValue))
+    }
+
+    enum MemoryToastScope: String, Sendable, Codable {
+        case journey
+        case longTerm = "long_term"
+    }
+
+    enum MemoryToastSubject: String, Sendable, Codable {
+        case selfSubject = "self"
+        case companion
+        case giftRecipient = "gift_recipient"
+    }
+
+    enum MemoryToastAction: String, Sendable, Codable {
+        case undo
+        case dismiss
+    }
+
+    struct MemoryToast: Hashable, Sendable {
+        let toastID: String
+        let summary: String
+        let scope: MemoryToastScope
+        let subject: MemoryToastSubject
+        let actions: [MemoryToastAction]
     }
 
     private static let legacyCardKinds: Set<LioCatalogCard.Kind> = [
@@ -493,6 +525,27 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
             }
             self = .inlineToolAction(InlineToolAction(action: action, label: label, targetID: targetID))
 
+        case "memory_toast":
+            guard Self.hasOnly(object, allowed: MemoryToastField.allowedKeys),
+                  let toastID = object["toast_id"] as? String,
+                  Self.isSafeID(toastID, subjectKind: .city),
+                  let rawSummary = object["summary"] as? String,
+                  let summary = LioCatalogCard.singleLine(rawSummary, maxChars: 120),
+                  let rawScope = object[MemoryToastField.scope.rawValue] as? String,
+                  let scope = MemoryToastScope(rawValue: rawScope),
+                  let rawSubject = object["subject"] as? String,
+                  let subject = MemoryToastSubject(rawValue: rawSubject),
+                  !(scope == .longTerm && subject != .selfSubject),
+                  let actions: [MemoryToastAction] = Self.decodeEnumList(object["actions"], allowedCount: 2)
+            else { return nil }
+            self = .memoryToast(MemoryToast(
+                toastID: toastID,
+                summary: summary,
+                scope: scope,
+                subject: subject,
+                actions: actions
+            ))
+
         case "legacy_card":
             guard Self.hasOnly(object, allowed: ["type", "card"]),
                   let inner = object["card"] as? [String: Any],
@@ -616,6 +669,16 @@ enum LioAnswerBlock: Hashable, Sendable, Codable {
             var dict: [String: Any] = ["type": "inline_tool_action", "action": item.action.rawValue]
             if let label = item.label { dict["label"] = label }
             if let targetID = item.targetID { dict["target_id"] = targetID }
+            return dict
+        case let .memoryToast(toast):
+            var dict: [String: Any] = [
+                "type": "memory_toast",
+                "toast_id": toast.toastID,
+                "summary": toast.summary,
+                MemoryToastField.scope.rawValue: toast.scope.rawValue,
+                "subject": toast.subject.rawValue,
+            ]
+            if !toast.actions.isEmpty { dict["actions"] = toast.actions.map(\.rawValue) }
             return dict
         case let .legacyCard(card):
             return ["type": "legacy_card", "card": Self.encodeLegacyCard(card)]

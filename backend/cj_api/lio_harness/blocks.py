@@ -50,6 +50,9 @@ DRIVER_PRIMARY_ACTIONS = ('show_fullscreen',)
 DRIVER_SECONDARY_ACTIONS = ('play_audio', 'get_a_ride')
 SHOP_ACTIONS = ('compare_prices', 'ask_seller', 'see_similar', 'copy_chinese_name', 'scan_tag')
 TRIP_DIFF_ACTIONS = ('preview_itinerary', 'confirm_change', 'discard_change')
+MEMORY_TOAST_SCOPES = ('journey', 'long_term')
+MEMORY_TOAST_SUBJECTS = ('self', 'companion', 'gift_recipient')
+MEMORY_TOAST_ACTIONS = ('undo', 'dismiss')
 INLINE_TOOL_ACTIONS = (
     'scan_tag',
     'save_to_cards',
@@ -67,6 +70,7 @@ BLOCK_TYPES = (
     'shop_card',
     'trip_diff_card',
     'inline_tool_action',
+    'memory_toast',
     'legacy_card',
 )
 _LEGACY_TOOL_ACTION_MAP = {
@@ -255,6 +259,17 @@ class InlineToolActionBlock:
 
 
 @dataclass(frozen=True)
+class MemoryToastBlock:
+    """Lightweight non-primary in-chat memory update toast with Undo / Dismiss (#3589 Milestone C)."""
+    toast_id: str
+    summary: str
+    scope: str = 'long_term'
+    subject: str = 'self'
+    actions: tuple = ('undo', 'dismiss')
+    type: str = 'memory_toast'
+
+
+@dataclass(frozen=True)
 class LegacyCardBlock:
     card: dict
     type: str = 'legacy_card'
@@ -277,6 +292,7 @@ _BLOCK_FIELDS = {
     )),
     'trip_diff_card': frozenset(('summary', 'changes', 'status', 'actions')),
     'inline_tool_action': frozenset(('action', 'label', 'target_id')),
+    'memory_toast': frozenset(('toast_id', 'summary', 'scope', 'subject', 'actions')),
     'legacy_card': frozenset(('card',)),
 }
 
@@ -452,6 +468,23 @@ def check_block(block, *, evidence_store=None):
             problems.append('block:not_allowed:target_id')
         return tuple(problems)
 
+    if btype == 'memory_toast':
+        toast_id = values.get('toast_id')
+        if not _is_safe_id(toast_id, subject_kind='city'):
+            problems.append('block:not_allowed:toast_id')
+        if not _line_ok(values.get('summary'), 120):
+            problems.append('block:not_allowed:summary')
+        scope = values.get('scope')
+        subject = values.get('subject')
+        if scope not in MEMORY_TOAST_SCOPES:
+            problems.append('block:not_allowed:scope')
+        if subject not in MEMORY_TOAST_SUBJECTS:
+            problems.append('block:not_allowed:subject')
+        if scope == 'long_term' and subject != 'self':
+            problems.append('block:isolation:long_term_non_self')
+        problems.extend(_check_actions(values.get('actions'), MEMORY_TOAST_ACTIONS))
+        return tuple(problems)
+
     if btype == 'legacy_card':
         card = values.get('card')
         if not isinstance(card, dict):
@@ -594,6 +627,7 @@ def compose(
     entities=(),
     trip_diff=None,
     inline_actions=(),
+    memory_toasts=(),
     legacy_tool_cards=(),
     evidence_store=None,
     lead=None,
@@ -608,7 +642,7 @@ def compose(
     """
     candidates = []
     entity_refs = tuple(entities) if entities else None
-    has_structured = bool(cards or trip_diff is not None or inline_actions or legacy_tool_cards)
+    has_structured = bool(cards or trip_diff is not None or inline_actions or memory_toasts or legacy_tool_cards)
     if (text or '').strip():
         chosen_lead, body = (lead, text.strip()) if lead is not None else _split_lead(text, want_lead=has_structured)
         if chosen_lead is not None and not _line_ok(chosen_lead, MAX_LEAD_CHARS):
@@ -643,6 +677,21 @@ def compose(
         if mapped and (mapped, None) not in seen_actions:
             seen_actions.add((mapped, None))
             candidates.append(InlineToolActionBlock(action=mapped))
+
+    seen_toasts = set()
+    for toast in memory_toasts:
+        if isinstance(toast, MemoryToastBlock):
+            if toast.toast_id not in seen_toasts:
+                seen_toasts.add(toast.toast_id)
+                candidates.append(toast)
+        elif isinstance(toast, dict) and toast.get('type') == 'memory_toast':
+            tid = toast.get('toast_id')
+            if isinstance(tid, str):
+                if tid not in seen_toasts:
+                    seen_toasts.add(tid)
+                    candidates.append(toast)
+            else:
+                candidates.append(toast)
 
     kept, dropped = keep(candidates, evidence_store=evidence_store)
     if dropped and trace is not None:
