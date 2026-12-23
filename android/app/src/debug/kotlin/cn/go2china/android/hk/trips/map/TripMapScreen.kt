@@ -60,6 +60,7 @@ internal fun TripMapScreen(
     initialDay: Int? = null, onSelect: (TripMapPoint) -> Unit = {},
 ) = key(points, initialDay) {
     val map = remember { TripMap(points) }
+    val catalog by rememberPublicCatalog()
     val zh = language == "zh"
     val probe = LocalAppNavigation.current.isProbe
     var range by remember { mutableStateOf(map.initial(initialDay)) }
@@ -145,7 +146,7 @@ internal fun TripMapScreen(
                                 }
                                 if (expanded) StopList(stops, selection, zh, Modifier.weight(1f)) { choose(it, true) }
                                 else key(selection) {
-                                    StopDetails(selection, stops.indexOf(selection) + 1, stops.size, missing, zh)
+                                    StopDetails(selection, stops.indexOf(selection) + 1, stops.size, missing, zh, catalog)
                                 }
                             }
                         }
@@ -234,8 +235,11 @@ private fun StopList(stops: List<MapStop>, selection: MapStop?, zh: Boolean, mod
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StopDetails(stop: MapStop, index: Int, total: Int, missing: Int, zh: Boolean) {
+private fun StopDetails(
+    stop: MapStop, index: Int, total: Int, missing: Int, zh: Boolean, catalog: PublicMapSearch.Catalog?,
+) {
     val p = stop.point
     Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -246,11 +250,15 @@ private fun StopDetails(stop: MapStop, index: Int, total: Int, missing: Int, zh:
             StopNumber(stop, true)
             Text(p.name, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleLarge)
         }
-        p.address?.takeIf { it.isNotBlank() }?.let { address ->
-            Text(address, style = MaterialTheme.typography.bodyMedium)
-            if (stop.position != null) {
+        val address = p.address?.takeIf { it.isNotBlank() }
+        val search = catalog?.find(stop)
+        if (stop.position != null) FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (search != null) MapSearchButton(search, zh)
+            if (address != null) {
                 var show by remember { mutableStateOf(false) }
-                FilledTonalButton({ show = true }) { Text(if (zh) "出示卡" else "Show card") }
+                FilledTonalButton({ show = true }, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                    Text(if (zh) "出示卡" else "Show card")
+                }
                 if (show) AlertDialog(
                     onDismissRequest = { show = false },
                     title = {
@@ -267,6 +275,11 @@ private fun StopDetails(stop: MapStop, index: Int, total: Int, missing: Int, zh:
                     confirmButton = { TextButton({ show = false }) { Text(if (zh) "关闭" else "Close") } },
                 )
             }
+        }
+        if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium)
+        if (stop.position != null && search == null) {
+            Text(if (zh) "无法核对公开地点，仅限本地查看。" else "Public listing unconfirmed. Local view only.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val hint = when {
             stop.position == null -> if (zh) "本站暂无坐标" else "No coordinates for this stop"
