@@ -884,6 +884,13 @@ enum LioTripsMapLocationGate {
     static func showsUserDot(requested: Bool, consent: LioLocationConsent?) -> Bool {
         requested && (consent?.allowed ?? true)
     }
+
+    static func shouldCancelPending(pendingToken: Int?, currentRevision: Int?, allowed: Bool) -> Bool {
+        if !allowed { return true }
+        guard let pendingToken else { return false }
+        guard let currentRevision else { return true }
+        return pendingToken != currentRevision
+    }
 }
 
 /// Phase 1 cleanup rule for Today's "For this trip" shortcut grid:

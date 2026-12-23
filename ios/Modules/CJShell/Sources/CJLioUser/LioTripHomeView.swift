@@ -761,7 +761,7 @@ struct LioTripHome: View {
                     .padding(.vertical, LioTheme.Spacing.sm)
                 }
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    mapOverlayControls(projection: projection, selected: activeFilter)
+                    mapOverlayControls(projection: projection, selected: activeFilter, showsLocateButton: false)
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     if !filteredPlaces.isEmpty {
@@ -823,7 +823,11 @@ struct LioTripHome: View {
         return false
     }
 
-    private func mapOverlayControls(projection: LioTripsMapProjection, selected: LioTripsMapScope) -> some View {
+    private func mapOverlayControls(
+        projection: LioTripsMapProjection,
+        selected: LioTripsMapScope,
+        showsLocateButton: Bool = true
+    ) -> some View {
         HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
             Menu {
                 Button {
@@ -897,23 +901,25 @@ struct LioTripHome: View {
 
             Spacer(minLength: LioTheme.Spacing.xs)
 
-            Button {
-                if case .requestConsent = LioTripsMapLocationGate.decide(consent: locationConsent) {
-                    asksMapLocationConsent = true
-                } else {
-                    mapLocateRequest += 1
+            if showsLocateButton {
+                Button {
+                    if case .requestConsent = LioTripsMapLocationGate.decide(consent: locationConsent) {
+                        asksMapLocationConsent = true
+                    } else {
+                        mapLocateRequest += 1
+                    }
+                } label: {
+                    Image(systemName: "location.fill")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(LioGlassPalette.selected)
+                        .frame(width: 44, height: 44)
+                        .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                        .contentShape(Circle())
                 }
-            } label: {
-                Image(systemName: "location.fill")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(LioGlassPalette.selected)
-                    .frame(width: 44, height: 44)
-                    .lioFloatingSurface(Circle(), interactive: true, style: .clear)
-                    .contentShape(Circle())
+                .buttonStyle(.plain)
+                .accessibilityLabel(LioTripsMapScopeCopy.locateLabel(language))
+                .accessibilityIdentifier("lio.trips.map.locate")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(LioTripsMapScopeCopy.locateLabel(language))
-            .accessibilityIdentifier("lio.trips.map.locate")
         }
         .padding(.horizontal, LioTheme.Spacing.md)
         .padding(.top, LioTheme.Spacing.sm)

@@ -56,6 +56,7 @@ private extension LioTripMapCoordinate {
 /// On-device authorization helper for the Trips Map locate button. No coordinates leave the device.
 @MainActor private final class LioTripMapLocator: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
+    private var pendingToken: Int?
     private var pendingAuthorized: (@MainActor () -> Void)?
     private var pendingDenied: (@MainActor () -> Void)?
 
@@ -64,12 +65,17 @@ private extension LioTripMapCoordinate {
         manager.delegate = self
     }
 
-    func request(onAuthorized: @escaping @MainActor () -> Void, onDenied: @escaping @MainActor () -> Void) {
+    func request(
+        token: Int?,
+        onAuthorized: @escaping @MainActor () -> Void,
+        onDenied: @escaping @MainActor () -> Void
+    ) {
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
             cancel()
             onAuthorized()
         case .notDetermined:
+            pendingToken = token
             pendingAuthorized = onAuthorized
             pendingDenied = onDenied
             manager.requestWhenInUseAuthorization()
@@ -82,7 +88,18 @@ private extension LioTripMapCoordinate {
         }
     }
 
+    func cancelIfStale(revision: Int?, allowed: Bool) {
+        if LioTripsMapLocationGate.shouldCancelPending(
+            pendingToken: pendingToken,
+            currentRevision: revision,
+            allowed: allowed
+        ) {
+            cancel()
+        }
+    }
+
     func cancel() {
+        pendingToken = nil
         pendingAuthorized = nil
         pendingDenied = nil
     }
@@ -94,8 +111,7 @@ private extension LioTripMapCoordinate {
             guard status != .notDetermined else { return }
             let authorized = self.pendingAuthorized
             let denied = self.pendingDenied
-            self.pendingAuthorized = nil
-            self.pendingDenied = nil
+            self.cancel()
             if status == .authorizedWhenInUse || status == .authorizedAlways {
                 authorized?()
             } else {
@@ -199,8 +215,8 @@ private struct LioMapKitTripMap: View {
                 position = Self.camera(for: scene)
             }
         }
-        .onChange(of: locationConsent?.revision) { _, _ in
-            locator?.cancel()
+        .onChange(of: locationConsent?.revision) { _, newRevision in
+            locator?.cancelIfStale(revision: newRevision, allowed: locationConsent?.allowed ?? true)
         }
         .onDisappear {
             locator?.cancel()
@@ -220,7 +236,7 @@ private struct LioMapKitTripMap: View {
         }
         let activeLocator = locator ?? LioTripMapLocator()
         if locator == nil { locator = activeLocator }
-        activeLocator.request {
+        activeLocator.request(token: token) {
             guard LioTripsMapLocationGate.admit(consent: locationConsent, token: token) else {
                 showsUserLocation = false
                 return

@@ -996,6 +996,15 @@ struct LioTripHomeTabsTests {
         }
         #expect(secondToken != firstToken)
         #expect(LioTripsMapLocationGate.admit(consent: consent, token: secondToken))
+
+        // Same-frame revision race guard: matching token while allowed must NOT cancel the pending request;
+        // mismatched revision or disallowed state MUST cancel it.
+        #expect(!LioTripsMapLocationGate.shouldCancelPending(pendingToken: secondToken, currentRevision: secondToken, allowed: true))
+        #expect(LioTripsMapLocationGate.shouldCancelPending(pendingToken: firstToken, currentRevision: secondToken, allowed: true))
+        #expect(LioTripsMapLocationGate.shouldCancelPending(pendingToken: secondToken, currentRevision: secondToken, allowed: false))
+        #expect(LioTripsMapLocationGate.shouldCancelPending(pendingToken: secondToken, currentRevision: nil, allowed: true))
+        #expect(!LioTripsMapLocationGate.shouldCancelPending(pendingToken: nil, currentRevision: secondToken, allowed: true))
+        #expect(LioTripsMapLocationGate.shouldCancelPending(pendingToken: nil, currentRevision: secondToken, allowed: false))
     }
 
     @Test func todayShortcutsExcludeStandaloneHotelAndDuplicateCanvas() {
