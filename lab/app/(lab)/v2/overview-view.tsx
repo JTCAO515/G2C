@@ -20,6 +20,17 @@ const HARD_ORDER = [
   'pass_pow_k',
 ];
 
+function renderBadgeLabel(prefix: string, label: string) {
+  const idx = label.indexOf(' · ');
+  if (idx === -1) return `${prefix}：${label}`;
+  return (
+    <>
+      {prefix}：{label.slice(0, idx)}
+      <span className="v2-badge-verbose">{label.slice(idx)}</span>
+    </>
+  );
+}
+
 export async function V2OverviewView() {
   const {
     runsSource,
@@ -75,10 +86,10 @@ export async function V2OverviewView() {
       <section className="v2-hero">
         <div>
           <div className="v2-hero-badges">
-            <span className={`tag ${runsBadge.tone}`}>回放：{runsBadge.label}</span>
-            <span className={`tag ${paretoBadge.tone}`}>前沿：{paretoBadge.label}</span>
-            <span className={`tag ${holdoutBadge.tone}`}>门禁：{holdoutBadge.label}</span>
-            <span className={`tag ${calibrationBadge.tone}`}>校准：{calibrationBadge.label}</span>
+            <span className={`tag ${runsBadge.tone}`}>{renderBadgeLabel('回放', runsBadge.label)}</span>
+            <span className={`tag ${paretoBadge.tone}`}>{renderBadgeLabel('前沿', paretoBadge.label)}</span>
+            <span className={`tag ${holdoutBadge.tone}`}>{renderBadgeLabel('门禁', holdoutBadge.label)}</span>
+            <span className={`tag ${calibrationBadge.tone}`}>{renderBadgeLabel('校准', calibrationBadge.label)}</span>
             <span className="tag accent">真实 {snapshot.harness_version}</span>
             <span className={`tag ${isoOk ? 'good' : 'bad'}`}>
               {isoOk ? '三集零泄露已验证' : '隔离告警'}
@@ -90,7 +101,7 @@ export async function V2OverviewView() {
             严重错误一票否决（区分未测/零错误）、分场景通过率+判定覆盖率、5 项二元人工是非题、首字耗时与成功任务成本。
             原 65/35 综合分仅作为带版本号（<code>{s.legacy_score_version ?? 'liolab-hybrid-65-35.1'}</code>）的历史趋势线保留。
           </p>
-          <div className="actions">
+          <div className="actions v2-hero-actions">
             <Link className="button v2-cta" href={`/v2/runs/${primaryRun.run_id}`}>查看主候选多轮回放 →</Link>
             <Link className="button v2-cta-ghost" href="/v2/calibration">裁判校准</Link>
             <Link className="button v2-cta-ghost" href="/v2/triage">每周抽审</Link>
@@ -109,7 +120,7 @@ export async function V2OverviewView() {
       </section>
 
       {!calibrated && (
-        <section className="card notice" role="status" style={{ marginBottom: 16 }}>
+        <section className="card notice v2-hero-notice" role="status" style={{ marginBottom: 16 }}>
           <b>35% 二元裁判门禁提示：当前状态 {calibrationMeta?.status ?? 'uncalibrated'}</b>
           <div className="small" style={{ marginTop: 4 }}>
             {calibrationMeta?.gate_note}（JT 签字样本：{calibrationMeta?.signed_sample_size ?? 0}/{calibrationMeta?.target_golden_set ?? 50} 条；当前 TPR / TNR：{tprLabel} / {tnrLabel}）。
@@ -196,7 +207,7 @@ export async function V2OverviewView() {
             </div>
           )}
           {scenarioPassRows.length > 0 && (
-            <div className="small" aria-label="分场景通过率与覆盖率">
+            <div className="small v2-table-scroll" aria-label="分场景通过率与覆盖率">
               <table>
                 <thead>
                   <tr>
@@ -292,6 +303,7 @@ export async function V2OverviewView() {
           <h2>候选配置对照（含反 Goodhart 与红线否决样本） <span className={`tag ${paretoBadge.tone}`} style={{ marginLeft: 8 }}>{paretoBadge.label}</span></h2>
           <Link className="small" href="/v2/pareto">展开完整帕累托前沿 →</Link>
         </div>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -334,6 +346,7 @@ export async function V2OverviewView() {
             })}
           </tbody>
         </table>
+        </div>
       </section>
 
       <section className="card" style={{ marginTop: 18 }}>
@@ -341,6 +354,7 @@ export async function V2OverviewView() {
           <h2>沙盒回放记录（仅 Dev / Val） <span className={`tag ${runsBadge.tone}`} style={{ marginLeft: 8 }}>{runsBadge.label}</span></h2>
           <Link className="small" href="/v2/runs">查看全部回放 →</Link>
         </div>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -373,6 +387,7 @@ export async function V2OverviewView() {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
     </div>
   );

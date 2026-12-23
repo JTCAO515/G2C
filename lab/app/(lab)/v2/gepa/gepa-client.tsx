@@ -172,6 +172,7 @@ export function GepaClient({
                 </div>
               </div>
             )}
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr>
@@ -220,6 +221,7 @@ export function GepaClient({
                 })}
               </tbody>
             </table>
+            </div>
           </>
         ) : (
           <p className="small muted">暂无离线 GEPA 进化轮次记录。</p>
@@ -236,7 +238,7 @@ export function GepaClient({
           </div>
         </div>
         {proposals.length > 1 && (
-          <div className="actions" style={{ margin: '8px 0' }}>
+          <div className="actions v2-filter-row" style={{ margin: '8px 0' }}>
             {proposals.map((p, idx) => (
               <button
                 key={p.proposal_id}
@@ -265,7 +267,10 @@ export function GepaClient({
             <p className="small muted" style={{ margin: '0 0 8px' }}>
               仅用于人工审定后新建 PR；本控制台<b>不提供</b>自动推送、自动合入或自动修改线上提示词按钮。
             </p>
-            <pre className="prompt">{activeProposal.markdown}</pre>
+            <details className="v2-json-details" open>
+              <summary>展开 / 折叠 PR 草案 Markdown（{activeProposal.proposal_id}）</summary>
+              <pre className="prompt">{activeProposal.markdown}</pre>
+            </details>
           </>
         ) : (
           <p className="small muted">暂无 PR 草案。</p>
@@ -314,6 +319,7 @@ export function GepaClient({
               掩码规则：<code>system=-100</code> / <code>user=-100</code> / <code>tool=-100</code> / <code>tool_response=-100</code> / <code>assistant=1 (supervised)</code>
             </p>
             {trajectoryPreview.length > 0 && (
+              <div className="v2-table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -354,6 +360,7 @@ export function GepaClient({
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </>
         ) : (

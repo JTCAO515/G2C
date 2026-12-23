@@ -287,7 +287,7 @@ export default async function V1OverviewPage({ searchParams }: { searchParams: P
       <details className="card workbench-diagnostics">
       <summary>调用与费用明细 · 今日 ¥{fmt(spent, 2)}{partialToday && '（部分）'}</summary>
       <RuntimePanel initial={status} fake={fakeMode()} />
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
         <div className="card">
           <div className="small muted">累计（自 {totals?.first ? when(totals.first) : '—'} Lab 设立起）</div>
           <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spentAll, 2)}{partial && "（部分）"}</div>

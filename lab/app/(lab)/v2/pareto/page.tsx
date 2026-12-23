@@ -62,8 +62,8 @@ export default async function V2ParetoPage() {
 
       <section className="card" style={{ marginBlock: 16 }}>
         <h2 style={{ marginTop: 0 }}>硬准确性 (65%) vs 平均延迟 (ms)</h2>
-        <div style={{ overflowX: 'auto' }}>
-          <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ maxWidth: width, display: 'block' }} role="img" aria-label="Pareto frontier scatter plot">
+        <div className="v2-chart-scroll">
+          <svg className="v2-pareto-svg" viewBox={`0 0 ${width} ${height}`} width="100%" style={{ maxWidth: width, display: 'block' }} role="img" aria-label="Pareto frontier scatter plot">
             <rect x={pad.l} y={pad.t} width={width - pad.l - pad.r} height={height - pad.t - pad.b} fill="none" stroke="var(--line)" />
             {[0, 25, 50, 75, 100].map((y) => (
               <g key={y}>
@@ -84,10 +84,17 @@ export default async function V2ParetoPage() {
                 : p.is_pareto_optimal
                   ? '#2f6b14'
                   : '#719ac5';
+              const alignEnd = cx > width - 250;
               return (
                 <g key={p.candidate_id}>
                   <circle cx={cx} cy={cy} r={p.is_pareto_optimal ? 8 : 6} fill={color} opacity="0.9" />
-                  <text x={cx + 10} y={cy + (p.candidate_id === 'baseline-harness-v2' ? 14 : -6)} fontSize="11" fill="var(--text)">
+                  <text
+                    x={alignEnd ? cx - 10 : cx + 10}
+                    y={cy + (p.candidate_id === 'baseline-harness-v2' ? 16 : -6)}
+                    textAnchor={alignEnd ? 'end' : 'start'}
+                    fontSize="11"
+                    fill="var(--text)"
+                  >
                     {p.candidate_id} ({fmt(p.hard_accuracy, 0)}%, {p.avg_latency_ms}ms)
                   </text>
                 </g>
@@ -107,6 +114,7 @@ export default async function V2ParetoPage() {
           <h2 style={{ margin: 0 }}>6 维多目标护栏状态与反 Goodhart 拦截</h2>
           <span className={`tag ${paretoBadge.tone}`}>{paretoBadge.label}</span>
         </div>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -130,7 +138,7 @@ export default async function V2ParetoPage() {
                     <b>{p.label}</b>
                     <div className="small muted">{p.description}</div>
                     {p.blocked_reasons && p.blocked_reasons.length > 0 && (
-                      <div className="small" style={{ color: '#9e2a2b', marginTop: 2 }}>
+                      <div className="small v2-error-text" style={{ marginTop: 2 }}>
                         阻断：{p.blocked_reasons.join(' · ')}
                       </div>
                     )}
@@ -176,6 +184,7 @@ export default async function V2ParetoPage() {
             })}
           </tbody>
         </table>
+        </div>
       </section>
 
       <section className="card" style={{ marginTop: 16 }}>
@@ -189,6 +198,7 @@ export default async function V2ParetoPage() {
               {ablation.note} 评测集：<code>{ablation.split.toUpperCase()}</code> · 完整包 <b>{ablation.baseline_bundle.prompt_chars}</b> 字符（惩罚 -{fmt(ablation.baseline_bundle.complexity_penalty, 2)}）·
               发现可删减冗余补丁 <b>{ablation.prunable_patches.length}</b> 条，预计可减重 <b>{ablation.total_chars_saved}</b> 字符（节省惩罚 <b>-{fmt(ablation.total_penalty_saved, 2)}</b>）。
             </p>
+            <div className="v2-table-scroll">
             <table>
               <thead>
                 <tr>
@@ -224,6 +234,7 @@ export default async function V2ParetoPage() {
                 })}
               </tbody>
             </table>
+            </div>
           </>
         ) : (
           <p className="small muted">暂无离线消融修剪报告。</p>

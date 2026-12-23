@@ -209,7 +209,7 @@ export function CalibrationClient({
 
       <div className="v2-two-col">
         <section className="card">
-          <h2 style={{ marginTop: 0 }}>快速二元签字（快捷键 P / F）</h2>
+          <h2 style={{ marginTop: 0 }}>快速二元签字<span className="v2-kbd-hint">（快捷键 P / F）</span></h2>
           <div className="v2-form-grid">
             <label>
               <span className="small muted">选择病例（仅 Dev / Val）</span>
@@ -253,21 +253,22 @@ export function CalibrationClient({
               />
             </label>
           </div>
-          <div className="actions" style={{ marginTop: 12 }}>
+          <div className="v2-decision-actions" style={{ marginTop: 12 }}>
             <button type="button" className="button v2-btn-pass" disabled={saving} onClick={() => void submitLabel(true)}>
-              ✓ JT 判 Pass (P)
+              ✓ JT 判 Pass<span className="v2-kbd-hint"> (P)</span>
             </button>
             <button type="button" className="button v2-btn-fail" disabled={saving} onClick={() => void submitLabel(false)}>
-              ✗ JT 判 Fail (F)
+              ✗ JT 判 Fail<span className="v2-kbd-hint"> (F)</span>
             </button>
             <span className="small muted">Split: <code>{split}</code></span>
           </div>
-          {statusMsg && <p className="small" style={{ color: 'var(--good)', marginBottom: 0 }}>{statusMsg}</p>}
-          {errorMsg && <p className="small" style={{ color: '#9e2a2b', marginBottom: 0 }}>{errorMsg}</p>}
+          {statusMsg && <p className="small v2-good-text">{statusMsg}</p>}
+          {errorMsg && <p className="small v2-error-text">{errorMsg}</p>}
         </section>
 
         <section className="card">
           <h2 style={{ marginTop: 0 }}>混淆矩阵（JT 真值 × 裁判判定）</h2>
+          <div className="v2-table-scroll">
           <table>
             <thead>
               <tr>
@@ -289,7 +290,9 @@ export function CalibrationClient({
               </tr>
             </tbody>
           </table>
+          </div>
           <h3 style={{ margin: '14px 0 6px', fontSize: 14 }}>分规则 TPR / TNR 明细</h3>
+          <div className="v2-table-scroll">
           <table>
             <thead>
               <tr>
@@ -312,11 +315,13 @@ export function CalibrationClient({
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       </div>
 
       <section className="card" style={{ marginTop: 16 }}>
         <h2 style={{ marginTop: 0 }}>黄金标注记录（{labels.length} 条）</h2>
+        <div className="v2-table-scroll">
         <table>
           <thead>
             <tr>
@@ -347,11 +352,13 @@ export function CalibrationClient({
             ))}
           </tbody>
         </table>
+        </div>
       </section>
 
       {snapshots.length > 0 && (
         <section className="card" style={{ marginTop: 16 }}>
           <h2 style={{ marginTop: 0 }}>历史校准快照（DB 审计轨迹）</h2>
+          <div className="v2-table-scroll">
           <table>
             <thead>
               <tr>
@@ -376,6 +383,7 @@ export function CalibrationClient({
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
     </div>
