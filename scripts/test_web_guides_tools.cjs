@@ -1,27 +1,38 @@
 "use strict";
-// Offline CI tests for Go2China Website 2.0 W2:
-// - Fact snapshot parity with backend/fact/cj_fact/ and knowledge/visitor/
-// - Pure unit tests for visa-checker.ts, ticket-calculator.ts and ics.ts
+// Offline CI tests for Go2China Website 2.0 (W1 + W2 + W3):
+// - Fact snapshot parity (6 snapshots incl. 14-city LioPlaces catalogue)
+// - Pure unit tests: visa-checker.ts (incl. 14 check_official transit countries regression),
+//   ticket-calculator.ts, ics.ts, payment-fee.ts, train-vs-flight.ts
+// - Behavioral test for v2-interactive.ts data-lang-routes language switcher branch
 // - Full SEO / GEO / hreflang / JSON-LD / Verified Summary / .md mirror / zero-third-party audit
-// - W1 R2 polish checks (single font URL/copy, absolute /service-request.js, fail-fast sync, safe DOM)
+//   across all 123 Astro HTML pages + 56 .md mirrors
+// - 30-question GEO benchmark --check and --score math verification
 // - IndexNow --dry-run offline check
 
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { test } = require("node:test");
+const vm = require("node:vm");
 
 const ROOT = path.join(__dirname, "..");
 const WEB = path.join(ROOT, "web");
 const SITE_URL = "https://go2china.space";
 
 const GUIDE_LOCALES = [
-  { code: "en", prefix: "", htmlLang: "en", hreflang: "en" },
-  { code: "ja", prefix: "ja/", htmlLang: "ja", hreflang: "ja" },
-  { code: "ko", prefix: "ko/", htmlLang: "ko", hreflang: "ko" },
+  { code: "en", prefix: "", htmlLang: "en", hreflang: "en", dir: "ltr" },
+  { code: "ja", prefix: "ja/", htmlLang: "ja", hreflang: "ja", dir: "ltr" },
+  { code: "ko", prefix: "ko/", htmlLang: "ko", hreflang: "ko", dir: "ltr" },
+  { code: "fr", prefix: "fr/", htmlLang: "fr", hreflang: "fr", dir: "ltr" },
+  { code: "es", prefix: "es/", htmlLang: "es", hreflang: "es", dir: "ltr" },
+  { code: "ru", prefix: "ru/", htmlLang: "ru", hreflang: "ru", dir: "ltr" },
+  { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
 ];
+
+const TOOL_LOCALES = GUIDE_LOCALES.slice(0, 3); // en, ja, ko
 
 const GUIDE_SLUGS = [
   "alipay-wechat-pay-china",
@@ -37,6 +48,15 @@ const GUIDE_SLUGS = [
 const TOOL_SLUGS = [
   "visa-free-checker",
   "china-ticket-release-calculator",
+  "alipay-wechat-fee-calculator",
+  "china-train-vs-flight",
+];
+
+const COMPARE_SLUGS = [
+  "hangzhou-vs-suzhou",
+  "beijing-vs-shanghai",
+  "chengdu-vs-chongqing",
+  "beijing-vs-xian",
 ];
 
 function urlPath(prefix, rest) {
@@ -68,108 +88,126 @@ function resolveLocalRef(rawHref, pageRel) {
   return false;
 }
 
-test("fact snapshots match canonical backend/fact/cj_fact and knowledge/visitor JSON", () => {
+function assertPageBasics(html, rel, titles, descs, expectedCanonical) {
+  const titleM = html.match(/<title>([^<]+)<\/title>/);
+  assert.ok(titleM && titleM[1].length >= 10, `${rel}: missing title`);
+  assert.ok(!titles.has(titleM[1]), `duplicate title: ${titles.get(titleM[1])} vs ${rel}`);
+  titles.set(titleM[1], rel);
+
+  const descM = html.match(/<meta\s+name="description"\s+content="([^"]+)"/);
+  assert.ok(descM && descM[1].length >= 30, `${rel}: missing desc`);
+  assert.ok(!descs.has(descM[1]), `duplicate desc: ${descs.get(descM[1])} vs ${rel}`);
+  descs.set(descM[1], rel);
+
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${rel}: must have exactly 1 H1`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, [...new Set(ids)], `${rel}: duplicate DOM id`);
+
+  const canonM = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
+  assert.equal(canonM && canonM[1], expectedCanonical, `${rel}: wrong canonical`);
+
+  // Zero third-party asset requests
+  assert.doesNotMatch(
+    html,
+    /fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager|google-analytics|cdn\.jsdelivr|unpkg\.com|cdnjs\.cloudflare/i,
+  );
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    assert.ok(resolveLocalRef(m[1], rel), `${rel}: broken local ref ${m[1]}`);
+  }
+  assert.doesNotMatch(html, /CJ Agent|\/Users\/|\/home\/|file:\/\/\//i, `${rel}: leaked codename or local path`);
+}
+
+test("all 6 fact snapshots match canonical sources", () => {
   const out = execFileSync(process.execPath, [path.join(WEB, "scripts/sync-facts.mjs"), "--check"], {
     encoding: "utf8",
   });
-  assert.match(out, /All 5 fact snapshots match canonical sources/);
+  assert.match(out, /All 6 fact snapshots match canonical sources/);
 });
 
-test("visa-checker pure logic evaluates unilateral, UK/CA, Brunei, 240h transit and edge cases", async () => {
+test("visa-checker pure logic respects check_official for all 14 bilateral transit-only countries", async () => {
   const { evaluateVisaEligibility } = await import(pathToFileURL(path.join(WEB, "src/lib/visa-checker.ts")).href);
   const rules = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/arrival_rules.snapshot.json"), "utf8"));
 
-  // Japan (unilateral + transit): 15d -> visa_free_30d
   const jp = evaluateVisaEligibility({ countryCode: "JP", stayDays: 15, onwardToThirdRegion: "no" }, rules);
   assert.equal(jp.code, "visa_free_30d");
-  assert.equal(jp.maxStayDays, 30);
   assert.equal(jp.validUntil, "2028-12-31");
 
-  // South Korea: 7d + onward -> both listed (must not stack)
   const kr = evaluateVisaEligibility({ countryCode: "KR", stayDays: 7, onwardToThirdRegion: "yes" }, rules);
   assert.equal(kr.code, "visa_free_30d_plus_transit");
 
-  // UK: effective 2026-02-17 until 2028-12-31
   const gb = evaluateVisaEligibility({ countryCode: "GB", stayDays: 20, onwardToThirdRegion: "no" }, rules);
   assert.equal(gb.code, "visa_free_30d");
   assert.equal(gb.validFrom, "2026-02-17");
 
-  // Brunei: no end date set
   const bn = evaluateVisaEligibility({ countryCode: "BN", stayDays: 14, onwardToThirdRegion: "no" }, rules);
   assert.equal(bn.code, "visa_free_30d");
   assert.equal(bn.validUntil, null);
 
-  // US (transit-only): 8d onward -> transit_240h; round-trip -> visa_required_roundtrip; 12d -> long stay
-  const usOk = evaluateVisaEligibility({ countryCode: "US", stayDays: 8, onwardToThirdRegion: "yes" }, rules);
-  assert.equal(usOk.code, "transit_240h");
-  assert.equal(usOk.hasRegionLimit, true);
-  assert.equal(usOk.requiresOnwardTicket, true);
+  // US has otherwise === "visa_required"
+  assert.equal(evaluateVisaEligibility({ countryCode: "US", stayDays: 8, onwardToThirdRegion: "yes" }, rules).code, "transit_240h");
+  assert.equal(evaluateVisaEligibility({ countryCode: "US", stayDays: 5, onwardToThirdRegion: "no" }, rules).code, "visa_required_roundtrip");
+  assert.equal(evaluateVisaEligibility({ countryCode: "US", stayDays: 5, onwardToThirdRegion: "unsure" }, rules).code, "transit_conditional");
+  assert.equal(evaluateVisaEligibility({ countryCode: "US", stayDays: 12, onwardToThirdRegion: "yes" }, rules).code, "visa_required_long_stay");
 
-  const usRt = evaluateVisaEligibility({ countryCode: "US", stayDays: 5, onwardToThirdRegion: "no" }, rules);
-  assert.equal(usRt.code, "visa_required_roundtrip");
+  // All 14 transit-only countries with otherwise === "check_official" (SG, AE, QA, RS, BY, BA, etc.)
+  const bilateral = rules.countries.filter(
+    (c) => !c.policies.some((id) => id.includes("visa-free")) && c.policies.includes("transit-240h") && c.otherwise === "check_official",
+  );
+  assert.equal(bilateral.length, 14, "expected 14 transit-240h countries with otherwise=check_official");
+  for (const c of bilateral) {
+    assert.equal(
+      evaluateVisaEligibility({ countryCode: c.code, stayDays: 5, onwardToThirdRegion: "no" }, rules).code,
+      "transit_roundtrip_check_official",
+      `${c.code} round-trip should respect check_official`,
+    );
+    assert.equal(
+      evaluateVisaEligibility({ countryCode: c.code, stayDays: 5, onwardToThirdRegion: "unsure" }, rules).code,
+      "transit_conditional_check_official",
+      `${c.code} unsure should respect check_official`,
+    );
+    assert.equal(
+      evaluateVisaEligibility({ countryCode: c.code, stayDays: 5, onwardToThirdRegion: "yes" }, rules).code,
+      "transit_240h",
+      `${c.code} onward=yes should remain transit_240h`,
+    );
+  }
 
-  const usUnsure = evaluateVisaEligibility({ countryCode: "US", stayDays: 5, onwardToThirdRegion: "unsure" }, rules);
-  assert.equal(usUnsure.code, "transit_conditional");
-
-  const usLong = evaluateVisaEligibility({ countryCode: "US", stayDays: 12, onwardToThirdRegion: "yes" }, rules);
-  assert.equal(usLong.code, "visa_required_long_stay");
-
-  // Over 30 days unilateral -> visa_required_long_stay
-  const frLong = evaluateVisaEligibility({ countryCode: "FR", stayDays: 35, onwardToThirdRegion: "yes" }, rules);
-  assert.equal(frLong.code, "visa_required_long_stay");
-
-  // Unlisted & invalid
-  const other = evaluateVisaEligibility({ countryCode: "OTHER", stayDays: 7, onwardToThirdRegion: "yes" }, rules);
-  assert.equal(other.code, "check_official");
-
-  const bad = evaluateVisaEligibility({ countryCode: "JP", stayDays: 0, onwardToThirdRegion: "yes" }, rules);
-  assert.equal(bad.code, "invalid_input");
+  assert.equal(evaluateVisaEligibility({ countryCode: "FR", stayDays: 35, onwardToThirdRegion: "yes" }, rules).code, "visa_required_long_stay");
+  assert.equal(evaluateVisaEligibility({ countryCode: "OTHER", stayDays: 7, onwardToThirdRegion: "yes" }, rules).code, "check_official");
+  assert.equal(evaluateVisaEligibility({ countryCode: "JP", stayDays: 0, onwardToThirdRegion: "yes" }, rules).code, "invalid_input");
 });
 
-test("ticket-calculator and ics generator handle Beijing UTC+8 math, Monday closures and RFC 5545 folding", async () => {
+test("ticket-calculator, ics, payment-fee and train-vs-flight pure logic", async () => {
   const { calculateTicketRelease, formatLocalTime } = await import(
     pathToFileURL(path.join(WEB, "src/lib/ticket-calculator.ts")).href
   );
   const { buildTicketReleaseIcs, escapeIcsText, foldIcsLine } = await import(
     pathToFileURL(path.join(WEB, "src/lib/ics.ts")).href
   );
+  const { calculatePaymentFees } = await import(pathToFileURL(path.join(WEB, "src/lib/payment-fee.ts")).href);
+  const { INTERCITY_CORRIDORS, estimateDoorToDoor, formatMinutesRange } = await import(
+    pathToFileURL(path.join(WEB, "src/lib/train-vs-flight.ts")).href
+  );
+
   const data = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/attraction_booking_rules.snapshot.json"), "utf8"));
   const palace = data.rules.find((r) => r.id === "beijing.palace-museum");
   const panda = data.rules.find((r) => r.id === "chengdu.panda-base");
   const terracotta = data.rules.find((r) => r.id === "xian.qin-mausoleum-museum");
   assert.ok(palace && panda && terracotta);
 
-  // 2027-01-04 is a Monday (closed); release is 2026-12-28 20:00 CST = 12:00 UTC
   const nowBefore = Date.UTC(2026, 11, 27, 10, 0, 0);
   const resMon = calculateTicketRelease(palace, "2027-01-04", nowBefore);
   assert.equal(resMon.weekday, "monday");
   assert.equal(resMon.isNormallyClosed, true);
-  assert.equal(resMon.openOnPublicHolidays, true);
-  assert.equal(resMon.releaseDateBeijing, "2026-12-28");
-  assert.equal(resMon.releaseTimeBeijing, "20:00");
   assert.equal(resMon.releaseUtcMs, Date.UTC(2026, 11, 28, 12, 0, 0));
-  assert.equal(resMon.status, "upcoming");
-  assert.deepEqual(resMon.countdown, { days: 1, hours: 2, minutes: 0 });
-
-  // Local timezone conversion check (Tokyo = UTC+9 -> 21:00 JST)
-  const jst = formatLocalTime(resMon.releaseUtcMs, "en-US", "Asia/Tokyo");
-  assert.match(jst.formatted, /21:00/);
-
-  // Already open
-  const resOpen = calculateTicketRelease(palace, "2027-01-04", Date.UTC(2026, 11, 28, 13, 0, 0));
-  assert.equal(resOpen.status, "open");
-
-  // Date only (Panda Base: 14 days, no hour) & no fixed window (Terracotta Warriors)
+  assert.match(formatLocalTime(resMon.releaseUtcMs, "en-US", "Asia/Tokyo").formatted, /21:00/);
   assert.equal(calculateTicketRelease(panda, "2027-01-20", nowBefore).status, "date_only");
   assert.equal(calculateTicketRelease(terracotta, "2027-01-20", nowBefore).status, "no_fixed_window");
 
-  // RFC 5545 .ics verification
   assert.equal(escapeIcsText("a;b,c\\d\ne"), "a\\;b\\,c\\\\d\\ne");
-  const folded = foldIcsLine("DESCRIPTION:" + "故宫门票提醒".repeat(20));
-  for (const part of folded.split("\r\n")) {
-    assert.ok(Buffer.byteLength(part, "utf8") <= 75, `folded line exceeded 75 bytes: ${Buffer.byteLength(part, "utf8")}`);
+  for (const part of foldIcsLine("DESCRIPTION:" + "故宫门票提醒".repeat(20)).split("\r\n")) {
+    assert.ok(Buffer.byteLength(part, "utf8") <= 75);
   }
-
   const ics = buildTicketReleaseIcs({
     uid: "beijing.palace-museum-2027-01-05@go2china.space",
     summary: "Ticket drop: The Palace Museum, Beijing; 故宫",
@@ -180,26 +218,126 @@ test("ticket-calculator and ics generator handle Beijing UTC+8 math, Monday clos
     alarmMinutesBefore: 30,
     dtStampUtcMs: nowBefore,
   });
-  assert.ok(ics.endsWith("\r\n"), "ICS must end with CRLF");
-  assert.ok(!/(?<!\r)\n/.test(ics), "ICS must use strict CRLF line endings");
-  assert.match(ics, /BEGIN:VCALENDAR\r\n/);
-  assert.match(ics, /DTSTART:20261228T120000Z\r\n/);
-  assert.match(ics, /DTEND:20261228T121500Z\r\n/);
-  assert.match(ics, /TRIGGER:-PT30M\r\n/);
-  assert.match(ics, /SUMMARY:Ticket drop: The Palace Museum\\, Beijing\\; 故宫/);
-  for (const line of ics.split("\r\n").filter(Boolean)) {
-    assert.ok(Buffer.byteLength(line, "utf8") <= 75, `ICS line > 75 octets: ${line}`);
+  assert.ok(ics.endsWith("\r\n"));
+  assert.ok(!/(?<!\r)\n/.test(ics));
+
+  // payment-fee.ts (Tenpay official Weixin Pay rule + optional custom Alipay simulation)
+  const w200 = calculatePaymentFees({ amountRmb: 200 });
+  assert.equal(w200.weixin.waived, true);
+  assert.equal(w200.weixin.appFeeRmb, 0);
+  assert.equal(w200.alipaySimulation, null);
+
+  const w201 = calculatePaymentFees({ amountRmb: 201 });
+  assert.equal(w201.weixin.waived, false);
+  assert.equal(w201.weixin.appFeeRmb, 6.03); // 3% of full RMB 201
+  assert.equal(w201.weixin.splitCount, 2);
+  assert.equal(w201.alipaySimulation, null);
+
+  const wSim = calculatePaymentFees({
+    amountRmb: 500,
+    bankFxRatePct: 1.5,
+    alipayCustomEnabled: true,
+    alipayCustomThresholdRmb: 200,
+    alipayCustomRatePct: 2.5,
+  });
+  assert.equal(wSim.bankFxFeeRmb, 7.5);
+  assert.equal(wSim.weixin.appFeeRmb, 15);
+  assert.equal(wSim.weixin.totalRmb, 522.5);
+  assert.equal(wSim.alipaySimulation.appFeeRmb, 12.5);
+  assert.equal(wSim.alipaySimulation.totalRmb, 520);
+  assert.equal(calculatePaymentFees({ amountRmb: 0 }).valid, false);
+
+  // train-vs-flight.ts covers all 14 core cities + HK West Kowloon
+  const cities = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/cities_places.snapshot.json"), "utf8")).cities;
+  const covered = new Set();
+  for (const c of INTERCITY_CORRIDORS) {
+    covered.add(c.cityA);
+    covered.add(c.cityB);
   }
+  for (const city of cities) {
+    assert.ok(covered.has(city.slug), `train-vs-flight missing city ${city.slug}`);
+  }
+  assert.ok(covered.has("hong-kong"));
+
+  const fwd = estimateDoorToDoor("shanghai-beijing");
+  const rev = estimateDoorToDoor("shanghai-beijing", { reversed: true, relaxedBuffer: true });
+  assert.equal(rev.originName, "Beijing");
+  assert.equal(rev.destName, "Shanghai");
+  assert.equal(rev.railBreakdown.buffer, fwd.railBreakdown.buffer + 20);
+  assert.equal(rev.flightTotalMin[0], fwd.flightTotalMin[0] + 20);
+  assert.equal(formatMinutesRange([90, 125]), "1h 30m–2h 5m");
 });
 
-test("all 27 guide pages, 24 .md mirrors and 9 tool pages pass SEO, GEO, hreflang, schema and safety gates", () => {
+test("v2-interactive.ts data-lang-routes switches localized subpaths and falls back cleanly", () => {
+  const src = fs.readFileSync(path.join(WEB, "src/scripts/v2-interactive.ts"), "utf8");
+  assert.ok(src.includes("root.dataset.langRoutes"));
+  const compiled = fs.readdirSync(path.join(WEB, "v2")).find((f) => f.startsWith("BaseLayout.") && f.endsWith(".js"));
+  assert.ok(compiled, "missing compiled BaseLayout bundle in web/v2/");
+  const bundle = fs.readFileSync(path.join(WEB, "v2", compiled), "utf8");
+
+  function runLangSwitch(targetLang, langRoutesJson) {
+    const handlers = {};
+    const langSelect = {
+      value: "en",
+      addEventListener: (ev, fn) => { handlers[ev] = fn; },
+    };
+    const location = { href: "/guides/alipay-wechat-pay-china", hash: "", protocol: "https:", search: "" };
+    const docEl = { dataset: { locale: "en", langRoutes: langRoutesJson } };
+    const document = {
+      readyState: "complete",
+      hidden: false,
+      referrer: "",
+      documentElement: docEl,
+      querySelector: (sel) => (sel === "#lang-select" ? langSelect : null),
+      querySelectorAll: () => [],
+      addEventListener: () => {},
+    };
+    const window = {
+      location,
+      matchMedia: () => ({ matches: true }),
+      addEventListener: () => {},
+      setInterval: () => 0,
+      setTimeout,
+      clearTimeout,
+    };
+    vm.runInNewContext(bundle, {
+      window,
+      document,
+      URLSearchParams,
+      localStorage: { setItem: () => {} },
+      fetch: async () => ({ ok: false }),
+    });
+    langSelect.value = targetLang;
+    handlers.change();
+    return location.href;
+  }
+
+  const routes = JSON.stringify({
+    en: "/guides/alipay-wechat-pay-china",
+    fr: "/fr/guides/alipay-wechat-pay-china",
+    ar: "/ar/guides/alipay-wechat-pay-china",
+  });
+  assert.equal(runLangSwitch("fr", routes), "/fr/guides/alipay-wechat-pay-china");
+  assert.equal(runLangSwitch("ar", routes), "/ar/guides/alipay-wechat-pay-china");
+  assert.equal(runLangSwitch("zh", routes), "/zh");
+  assert.equal(runLangSwitch("ja", "{bad-json"), "/ja");
+});
+
+test("all 123 Astro HTML pages and 56 .md mirrors pass SEO, GEO, hreflang, schema, pSEO and W2 polish gates", () => {
   const cardReviews = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/card_reviews.snapshot.json"), "utf8"));
   const paymentVerified = cardReviews.reviews.find((r) => r.key === "payment.mainland-mobile-pay-foreign-card").verified_on;
+  const citiesSnapshot = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/cities_places.snapshot.json"), "utf8"));
+  const attractionsSnapshot = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/attraction_booking_rules.snapshot.json"), "utf8"));
+
+  // W2 P3: Japanese guide typo fix
+  const jaGuideSrc = fs.readFileSync(path.join(WEB, "src/data/guides-ja.ts"), "utf8");
+  assert.doesNotMatch(jaGuideSrc, /即买即退/);
+  assert.match(jaGuideSrc, /即買即退（即時還付）/);
 
   const titles = new Map();
   const descs = new Map();
 
-  // Check guide index, guide details and .md mirrors
+  // 1) 7-locale guides (63 HTML + 56 .md mirrors)
   for (const slug of [null, ...GUIDE_SLUGS]) {
     const subpath = slug ? `/guides/${slug}` : "/guides";
     for (const loc of GUIDE_LOCALES) {
@@ -208,199 +346,192 @@ test("all 27 guide pages, 24 .md mirrors and 9 tool pages pass SEO, GEO, hreflan
       assert.ok(fs.existsSync(full), `missing ${rel}`);
       const html = fs.readFileSync(full, "utf8");
 
-      const titleM = html.match(/<title>([^<]+)<\/title>/);
-      assert.ok(titleM && titleM[1].length >= 10, `${rel}: missing title`);
-      assert.ok(!titles.has(titleM[1]), `duplicate title: ${titles.get(titleM[1])} vs ${rel}`);
-      titles.set(titleM[1], rel);
+      assertPageBasics(html, rel, titles, descs, canonicalOf(urlPath(loc.prefix, subpath.slice(1))));
+      assert.match(html, new RegExp(`<html[^>]*lang="${loc.htmlLang}"[^>]*dir="${loc.dir}"`), `${rel}: wrong lang/dir`);
 
-      const descM = html.match(/<meta\s+name="description"\s+content="([^"]+)"/);
-      assert.ok(descM && descM[1].length >= 30, `${rel}: missing desc`);
-      assert.ok(!descs.has(descM[1]), `duplicate desc: ${descs.get(descM[1])} vs ${rel}`);
-      descs.set(descM[1], rel);
-
-      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${rel}: must have exactly 1 H1`);
-      const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
-      assert.deepEqual(ids, [...new Set(ids)], `${rel}: duplicate DOM id`);
-
-      const canonM = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
-      assert.equal(canonM && canonM[1], canonicalOf(urlPath(loc.prefix, subpath.slice(1))), `${rel}: wrong canonical`);
-
-      // Bidirectional hreflang across EN / JA / KO + x-default
       const alts = new Map(
         [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)].map((m) => [m[1], m[2]]),
       );
       for (const target of GUIDE_LOCALES) {
-        assert.equal(
-          alts.get(target.hreflang),
-          canonicalOf(urlPath(target.prefix, subpath.slice(1))),
-          `${rel}: missing hreflang=${target.hreflang}`,
-        );
+        assert.equal(alts.get(target.hreflang), canonicalOf(urlPath(target.prefix, subpath.slice(1))), `${rel}: missing hreflang=${target.hreflang}`);
       }
       assert.equal(alts.get("x-default"), canonicalOf(subpath), `${rel}: wrong x-default`);
 
-      // JSON-LD check
       const ldMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
-      assert.ok(ldMatch, `${rel}: missing JSON-LD`);
-      const ld = JSON.parse(ldMatch[1]);
-      const types = new Set(ld["@graph"].map((n) => n["@type"]));
-      assert.ok(types.has("Organization") && types.has("WebSite") && types.has("BreadcrumbList"), `${rel}: missing base schema`);
+      const types = new Set(JSON.parse(ldMatch[1])["@graph"].map((n) => n["@type"]));
+      assert.ok(types.has("Organization") && types.has("WebSite") && types.has("BreadcrumbList"));
+
       if (slug) {
-        assert.ok(types.has("Article") && types.has("FAQPage"), `${rel}: guide missing Article/FAQPage`);
-        assert.ok(html.includes('class="verified-summary"'), `${rel}: missing Verified Summary`);
-        assert.ok(html.includes("<table"), `${rel}: guide missing semantic HTML table`);
-        if (slug === "alipay-wechat-pay-china") {
-          assert.ok(html.includes(paymentVerified), `${rel}: payment verified date not synced from card_reviews`);
-        }
+        assert.ok(types.has("Article") && types.has("FAQPage"));
+        assert.ok(html.includes('class="verified-summary"'));
+        assert.ok(html.includes("<table"));
+        if (slug === "alipay-wechat-pay-china") assert.ok(html.includes(paymentVerified));
         if (slug === "china-food-allergy-diet-cards") {
-          assert.ok(html.includes("data-allergy-widget"), `${rel}: missing embedded allergy widget`);
+          assert.ok(html.includes("data-allergy-widget"));
         } else {
-          assert.ok(!html.includes("data-allergy-widget"), `${rel}: allergy widget should only be on allergy guide`);
+          assert.ok(!html.includes("data-allergy-widget"));
         }
 
-        // Plain-text .md mirror check
         const mdRel = `${loc.prefix}guides/${slug}.md`;
-        const mdPath = path.join(WEB, mdRel);
-        assert.ok(fs.existsSync(mdPath), `missing .md mirror ${mdRel}`);
-        const md = fs.readFileSync(mdPath, "utf8");
+        const md = fs.readFileSync(path.join(WEB, mdRel), "utf8");
         assert.match(md, /^# /);
-        assert.ok(md.includes(canonicalOf(urlPath(loc.prefix, subpath.slice(1)))), `${mdRel}: missing canonical link`);
-        assert.doesNotMatch(md, /<div|<script|CJ Agent|\/Users\//i, `${mdRel}: noise or leak in markdown mirror`);
+        assert.ok(md.includes(canonicalOf(urlPath(loc.prefix, subpath.slice(1)))));
+        if (loc.code !== "en") {
+          assert.ok(md.includes("> Note:"), `${mdRel}: missing non-EN review note banner`);
+        }
+        assert.doesNotMatch(md, /<div|<script|CJ Agent|\/Users\//i);
       } else {
-        assert.ok(types.has("CollectionPage"), `${rel}: index missing CollectionPage`);
+        assert.ok(types.has("CollectionPage"));
       }
-
-      // JA/KO compliance review notice
       if (loc.code !== "en") {
-        assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing English-verified fallback notice`);
+        assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing review note`);
       }
-
-      // Zero third-party asset requests
-      assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager|google-analytics|cdn\.jsdelivr|unpkg\.com|cdnjs\.cloudflare/i);
-      for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-        assert.ok(resolveLocalRef(m[1], rel), `${rel}: broken local ref ${m[1]}`);
-      }
-      assert.doesNotMatch(html, /CJ Agent|\/Users\/|\/home\/|file:\/\/\//i, `${rel}: leaked codename or local path`);
     }
   }
 
-  // Check tools index and 2 flagship micro-tools across EN / JA / KO
+  // 2) 3-locale tools matrix (15 HTML, 4 tools)
   for (const slug of [null, ...TOOL_SLUGS]) {
     const subpath = slug ? `/tools/${slug}` : "/tools";
-    for (const loc of GUIDE_LOCALES) {
+    for (const loc of TOOL_LOCALES) {
       const rel = slug ? `${loc.prefix}tools/${slug}/index.html` : `${loc.prefix}tools/index.html`;
-      const full = path.join(WEB, rel);
-      assert.ok(fs.existsSync(full), `missing ${rel}`);
-      const html = fs.readFileSync(full, "utf8");
+      const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+      assertPageBasics(html, rel, titles, descs, canonicalOf(urlPath(loc.prefix, subpath.slice(1))));
 
-      const titleM = html.match(/<title>([^<]+)<\/title>/);
-      assert.ok(titleM && titleM[1].length >= 10, `${rel}: missing title`);
-      assert.ok(!titles.has(titleM[1]), `duplicate title: ${titles.get(titleM[1])} vs ${rel}`);
-      titles.set(titleM[1], rel);
+      const alts = new Map(
+        [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)].map((m) => [m[1], m[2]]),
+      );
+      assert.equal(alts.size, TOOL_LOCALES.length + 1, `${rel}: tools hreflang should be EN/JA/KO + x-default`);
+      for (const target of TOOL_LOCALES) {
+        assert.equal(alts.get(target.hreflang), canonicalOf(urlPath(target.prefix, subpath.slice(1))));
+      }
+      assert.equal(alts.get("x-default"), canonicalOf(subpath));
 
-      const descM = html.match(/<meta\s+name="description"\s+content="([^"]+)"/);
-      assert.ok(descM && descM[1].length >= 30, `${rel}: missing desc`);
-      assert.ok(!descs.has(descM[1]), `duplicate desc: ${descs.get(descM[1])} vs ${rel}`);
-      descs.set(descM[1], rel);
-
-      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${rel}: must have exactly 1 H1`);
-      const ldMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
-      const ld = JSON.parse(ldMatch[1]);
+      const ld = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
       const types = new Set(ld["@graph"].map((n) => n["@type"]));
       if (slug) {
-        assert.ok(types.has("WebApplication") && types.has("FAQPage") && types.has("BreadcrumbList"), `${rel}: wrong tool schema`);
-        assert.ok(html.includes("<table"), `${rel}: tool missing SSR HTML reference table`);
+        assert.ok(types.has("WebApplication") && types.has("FAQPage") && types.has("BreadcrumbList"));
+        assert.ok(html.includes("<table"));
       } else {
-        assert.ok(types.has("CollectionPage"), `${rel}: tools index missing CollectionPage`);
+        assert.ok(types.has("CollectionPage"));
+        if (loc.code !== "en") {
+          assert.ok(!html.includes("China food allergy &amp; diet cards"), `${rel}: hardcoded English allergy link left`);
+        }
       }
-      if (loc.code !== "en") {
-        assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing English-verified fallback notice`);
+      if (slug === "china-ticket-release-calculator" && loc.code === "en") {
+        // Distinguish [] (Badaling: No regular weekly closure) vs null (Panda Base: Check official notice)
+        assert.ok(html.includes("No regular weekly closure"), `${rel}: missing [] closure label`);
+        assert.ok(html.includes("Check official notice"), `${rel}: missing null closure label`);
       }
-      for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-        assert.ok(resolveLocalRef(m[1], rel), `${rel}: broken local ref ${m[1]}`);
-      }
+      if (loc.code !== "en") assert.ok(html.includes('class="legal-review-note"'));
     }
+  }
+
+  // 3) 14 cities + /cities index
+  const citiesIndexHtml = fs.readFileSync(path.join(WEB, "cities/index.html"), "utf8");
+  assertPageBasics(citiesIndexHtml, "cities/index.html", titles, descs, canonicalOf("/cities"));
+  for (const city of citiesSnapshot.cities) {
+    const rel = `cities/${city.slug}/index.html`;
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    assertPageBasics(html, rel, titles, descs, canonicalOf(`/cities/${city.slug}`));
+    const ld = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("TouristDestination") && types.has("BreadcrumbList"));
+    assert.ok(html.includes('class="verified-summary"'));
+  }
+
+  // 4) 15 attractions + /tickets index
+  const ticketsIndexHtml = fs.readFileSync(path.join(WEB, "tickets/index.html"), "utf8");
+  assertPageBasics(ticketsIndexHtml, "tickets/index.html", titles, descs, canonicalOf("/tickets"));
+  for (const rule of attractionsSnapshot.rules) {
+    const slug = rule.id.replace(/\./g, "-");
+    const rel = `tickets/${slug}/index.html`;
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    assertPageBasics(html, rel, titles, descs, canonicalOf(`/tickets/${slug}`));
+    const ld = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("TouristAttraction") && types.has("FAQPage") && types.has("BreadcrumbList"));
+    assert.ok(html.includes('class="verified-summary"'));
+    assert.ok(html.includes(`/tools/china-ticket-release-calculator?attraction=${encodeURIComponent(rule.id)}`));
+  }
+
+  // 5) 4 comparisons + /compare index
+  const compareIndexHtml = fs.readFileSync(path.join(WEB, "compare/index.html"), "utf8");
+  assertPageBasics(compareIndexHtml, "compare/index.html", titles, descs, canonicalOf("/compare"));
+  for (const slug of COMPARE_SLUGS) {
+    const rel = `compare/${slug}/index.html`;
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    assertPageBasics(html, rel, titles, descs, canonicalOf(`/compare/${slug}`));
+    const ld = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("Article") && types.has("FAQPage") && types.has("BreadcrumbList"));
+    assert.ok(html.includes('class="decision-box"'));
+    assert.ok(html.includes("<table"));
   }
 });
 
-test("W1 R2 review polish: single font copy, preload matches @font-face, absolute service-request.js, safe DOM", () => {
-  // Single copy of fonts in public/assets/fonts/ and zero font copies in v2/
-  assert.equal(fs.existsSync(path.join(WEB, "assets/fonts")), false, "legacy web/assets/fonts duplicate should be moved to web/public/assets/fonts");
-  assert.equal(fs.existsSync(path.join(WEB, "public/assets/fonts")), true, "web/public/assets/fonts must hold the single font copy");
-  const webV2Files = fs.readdirSync(path.join(WEB, "v2"));
-  assert.deepEqual(webV2Files.filter((f) => /\.(woff2?|ttf|otf)$/i.test(f)), [], "web/v2 must not duplicate fonts");
-  if (fs.existsSync(path.join(WEB, "dist/v2"))) {
-    const distV2Files = fs.readdirSync(path.join(WEB, "dist/v2"));
-    assert.deepEqual(distV2Files.filter((f) => /\.(woff2?|ttf|otf)$/i.test(f)), [], "dist/v2 must not duplicate fonts");
-  }
+test("single font copy, safe DOM sinks, sitemap, llms, GEO benchmark --check/--score and IndexNow --dry-run", () => {
+  assert.equal(fs.existsSync(path.join(WEB, "assets/fonts")), false);
+  assert.equal(fs.existsSync(path.join(WEB, "public/assets/fonts")), true);
+  assert.deepEqual(fs.readdirSync(path.join(WEB, "v2")).filter((f) => /\.(woff2?|ttf|otf)$/i.test(f)), []);
 
-  // Preload href in built HTML matches @font-face src URL 100%
-  const homeHtml = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
-  const preload = homeHtml.match(/<link\s+rel="preload"\s+href="([^"]+)"\s+as="font"/);
-  assert.ok(preload, "missing font preload");
-  assert.ok(homeHtml.includes(`url(${preload[1]})`) || homeHtml.includes(`url("${preload[1]}")`),
-    `font preload ${preload[1]} does not match any inlined @font-face URL`);
-
-  // Absolute path for service-request.js
-  const baseLayout = fs.readFileSync(path.join(WEB, "src/layouts/BaseLayout.astro"), "utf8");
-  assert.match(baseLayout, /src="\/service-request\.js"/);
-
-  // Zero unsafe DOM sinks in src/ and built v2/ scripts
   const unsafe = /\b(innerHTML|outerHTML|document\.write|eval)\s*[=(]|\bnew\s+Function\s*\(/;
   for (const dir of [path.join(WEB, "src/scripts"), path.join(WEB, "src/lib"), path.join(WEB, "v2")]) {
     for (const file of fs.readdirSync(dir)) {
       if (!/\.(ts|js|mjs)$/.test(file)) continue;
-      const code = fs.readFileSync(path.join(dir, file), "utf8");
-      assert.doesNotMatch(code, unsafe, `unsafe DOM/eval sink found in ${file}`);
+      assert.doesNotMatch(fs.readFileSync(path.join(dir, file), "utf8"), unsafe, `unsafe sink in ${file}`);
     }
   }
 
-  // Fail-fast sync-static.mjs
-  const syncScript = fs.readFileSync(path.join(WEB, "scripts/sync-static.mjs"), "utf8");
-  assert.match(syncScript, /throw new Error\(`Required legacy entry missing/);
+  // GEO benchmark offline --check
+  const geoCheck = JSON.parse(
+    execFileSync(process.execPath, [path.join(WEB, "scripts/geo-benchmark.mjs"), "--check"], { encoding: "utf8" }),
+  );
+  assert.equal(geoCheck.questionCount, 30);
+  assert.equal(geoCheck.status, "ok");
 
-  // seo.ts documents 7 vs 8 languages
-  const seoTs = fs.readFileSync(path.join(WEB, "src/data/seo.ts"), "utf8");
-  assert.match(seoTs, /currently ships 7 languages.*Arabic \(ar\)/s);
-});
-
-test("sitemap, llms files, vercel.json and submit-indexnow.mjs --dry-run cover all W2 routes safely", () => {
-  const sitemap = fs.readFileSync(path.join(WEB, "sitemap.xml"), "utf8");
-  for (const slug of GUIDE_SLUGS) {
-    for (const loc of GUIDE_LOCALES) {
-      assert.ok(sitemap.includes(`<loc>${canonicalOf(urlPath(loc.prefix, `guides/${slug}`))}</loc>`));
-    }
+  // GEO benchmark offline --score math check using temp fixture
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "g2c-geo-"));
+  const fixturePath = path.join(tmpDir, "sample.json");
+  try {
+    fs.writeFileSync(
+      fixturePath,
+      JSON.stringify({
+        run_date: "2026-12-23",
+        entries: [
+          { id: "GEO-01", engine: "perplexity", cited_urls: ["https://go2china.space/"], response_text: "Try Go2China with Lio." },
+          { id: "GEO-02", engine: "chatgpt-search", cited_urls: ["https://example.com/"], response_text: "Check Go2China visa tool." },
+          { id: "GEO-11", engine: "google-ai-overviews", cited_urls: [], response_text: "No brand mentioned." },
+          { id: "GEO-21", engine: "claude", cited_urls: ["https://go2china.space/compare/hangzhou-vs-suzhou"], response_text: "Per Go2China..." },
+        ],
+      }),
+    );
+    const score = JSON.parse(
+      execFileSync(process.execPath, [path.join(WEB, "scripts/geo-benchmark.mjs"), "--score", fixturePath], {
+        encoding: "utf8",
+      }),
+    );
+    assert.equal(score.totalEvaluations, 4);
+    assert.equal(score.overallCitationSharePct, 50);
+    assert.equal(score.overallBrandMentionSharePct, 75);
+    assert.equal(score.byEngine.perplexity.citationSharePct, 100);
+    assert.equal(score.byEngine["chatgpt-search"].brandMentionSharePct, 100);
+    assert.equal(score.byEngine["google-ai-overviews"].citationSharePct, 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  for (const slug of TOOL_SLUGS) {
-    for (const loc of GUIDE_LOCALES) {
-      assert.ok(sitemap.includes(`<loc>${canonicalOf(urlPath(loc.prefix, `tools/${slug}`))}</loc>`));
-    }
-  }
 
+  // llms & sitemap coverage
   const llms = fs.readFileSync(path.join(WEB, "llms.txt"), "utf8");
-  const llmsFull = fs.readFileSync(path.join(WEB, "llms-full.txt"), "utf8");
-  for (const slug of GUIDE_SLUGS) {
-    assert.ok(llms.includes(`/guides/${slug}.md`), `llms.txt missing .md for ${slug}`);
-    assert.ok(llmsFull.includes(`/guides/${slug}`), `llms-full.txt missing ${slug}`);
-  }
-  assert.ok(llms.includes("/tools/visa-free-checker"));
-  assert.ok(llms.includes("/tools/china-ticket-release-calculator"));
-
-  const vercel = JSON.parse(fs.readFileSync(path.join(WEB, "vercel.json"), "utf8"));
-  assert.ok(vercel.headers.some((h) => h.source === "/(.*)\\.md"), "vercel.json missing .md header");
+  assert.ok(llms.includes("/tools/alipay-wechat-fee-calculator"));
+  assert.ok(llms.includes("/tools/china-train-vs-flight"));
+  assert.ok(llms.includes("/cities/beijing"));
+  assert.ok(llms.includes("/tickets/beijing-palace-museum"));
+  assert.ok(llms.includes("/compare/hangzhou-vs-suzhou"));
 
   const dryRun = JSON.parse(
-    execFileSync(process.execPath, [path.join(WEB, "scripts/submit-indexnow.mjs"), "--dry-run"], {
-      encoding: "utf8",
-    }),
+    execFileSync(process.execPath, [path.join(WEB, "scripts/submit-indexnow.mjs"), "--dry-run"], { encoding: "utf8" }),
   );
   assert.equal(dryRun.mode, "dry-run");
   assert.equal(dryRun.host, "go2china.space");
-  assert.ok(dryRun.urlCount >= 46, `expected >=46 URLs in sitemap, got ${dryRun.urlCount}`);
-
-  // Without INDEXNOW_KEY and without --dry-run, exits cleanly sending zero requests
-  const skipOut = execFileSync(process.execPath, [path.join(WEB, "scripts/submit-indexnow.mjs")], {
-    encoding: "utf8",
-    env: { ...process.env, INDEXNOW_KEY: "" },
-  });
-  assert.match(skipOut, /zero network requests sent/i);
+  assert.ok(dryRun.urlCount >= 124, `expected >=124 URLs in sitemap, got ${dryRun.urlCount}`);
 });

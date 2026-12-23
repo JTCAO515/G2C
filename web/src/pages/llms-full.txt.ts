@@ -2,7 +2,18 @@ import type { APIRoute } from 'astro';
 import { ENTITY_DEFINITION_EN, LOCALES, LOCALE_CODES, SITE_URL, canonicalUrl } from '../data/seo';
 import { COPY } from '../data/locales';
 import { getGuides, getGuideVerifiedDate } from '../data/guides';
-import { ARRIVAL_RULES_CHECKED_AT, ATTRACTION_RULES_LATEST_CHECKED } from '../data/guides-fact-meta';
+import {
+  ARRIVAL_RULES_CHECKED_AT,
+  ATTRACTION_RULES_LATEST_CHECKED,
+  PAYMENT_CARD_REVIEW_DATE,
+} from '../data/guides-fact-meta';
+import {
+  CITIES_TOTAL_PLACES,
+  CITY_COMPARISONS,
+  attractionSlugOf,
+  getAllAttractionRules,
+  getAllCities,
+} from '../lib/city-data';
 
 export const GET: APIRoute = () => {
   const en = COPY.en;
@@ -13,11 +24,23 @@ export const GET: APIRoute = () => {
   const guidesSummary = getGuides('en')
     .map(
       (g) =>
-        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- JA: ${SITE_URL}/ja/guides/${g.slug} | KO: ${SITE_URL}/ko/guides/${g.slug}\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
+        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- Localized: /ja, /ko, /fr, /es, /ru, /ar (all with .md mirrors)\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
     )
     .join('\n\n');
 
-  const body = `# Go2China — Full Public Reference (Website 2.0 W2)
+  const compareSummary = CITY_COMPARISONS.map(
+    (c) => `- ${c.title}: ${SITE_URL}/compare/${c.slug} — ${c.defaultPickHeadline}`,
+  ).join('\n');
+
+  const citySummary = getAllCities()
+    .map((c) => `- ${c.name_en} (${c.name_zh}): ${SITE_URL}/cities/${c.slug} — ${c.counts.total} curated places (${c.counts.attraction} attractions, ${c.counts.hub} hubs)`)
+    .join('\n');
+
+  const ticketSummary = getAllAttractionRules()
+    .map((r) => `- ${r.name.en} (${r.city.en}): ${SITE_URL}/tickets/${attractionSlugOf(r.id)} — window: ${r.window_days ?? 'not published'}, release: ${r.release_time ?? 'not published'}, checked ${r.checked_on}`)
+    .join('\n');
+
+  const body = `# Go2China — Full Public Reference (Website 2.0 W3)
 
 > ${ENTITY_DEFINITION_EN}
 
@@ -30,13 +53,24 @@ Contact: hello@go2china.space
 ## Entity disambiguation
 "Go2China" refers to the Go2China travel companion app and the web service at go2china.space featuring Lio, not the generic English phrase "go to China".
 
-## Free planning tools
+## Free planning tools (EN / JA / KO)
 - Visa-Free & 240-Hour Transit Checker: ${SITE_URL}/tools/visa-free-checker (rules checked ${ARRIVAL_RULES_CHECKED_AT}; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
 - China Attraction Ticket Release Calculator: ${SITE_URL}/tools/china-ticket-release-calculator (latest venue check ${ATTRACTION_RULES_LATEST_CHECKED}; 15 verified venues, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
+- Alipay & Weixin Pay Foreign-Card Fee Calculator: ${SITE_URL}/tools/alipay-wechat-fee-calculator (Weixin Pay Tenpay rule checked ${PAYMENT_CARD_REVIEW_DATE}: ≤ RMB 200 waived, > RMB 200 3% of full amount; Alipay live fee unverified here; optional user-entered simulation & pre-trip checklist)
+- China High-Speed Train vs Flight Estimator: ${SITE_URL}/tools/china-train-vs-flight (15 door-to-door corridors across 14 cities + Hong Kong West Kowloon; zero fabricated fares)
 - Chinese Food Allergy & Diet Card Builder: embedded in ${SITE_URL}/guides/china-food-allergy-diet-cards
 
-## Verified pillar guides (EN / JA / KO)
+## Verified pillar guides (7 locales: EN / JA / KO / FR / ES / RU / AR)
 ${guidesSummary}
+
+## 14 China city guides (${CITIES_TOTAL_PLACES} bilingual curated places)
+${citySummary}
+
+## 15 verified foreign-passport attraction booking cards
+${ticketSummary}
+
+## City decision comparisons
+${compareSummary}
 
 ## Transparent third-party hand-offs
 Go2China does not process hotel, train or ride payments directly.

@@ -9,9 +9,10 @@ interface Props {
 
 const { copy, homeHref = LOCALES[copy.code].path } = Astro.props;
 const anchorBase = homeHref === '/' ? '' : homeHref;
-const contentPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
-const guidesHref = `${contentPrefix}/guides`;
-const toolsHref = `${contentPrefix}/tools`;
+const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
+const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
+const guidesHref = `${guidePrefix}/guides`;
+const toolsHref = `${toolPrefix}/tools`;
 ---
 <header class="top">
   <div class="top-in">

@@ -42,6 +42,10 @@ _Official China Railway luggage limits (checked 2026-12-07)_
 
 On the Guangzhou–Shenzhen–Hong Kong Express Rail Link, BOTH mainland and Hong Kong immigration checks happen at Hong Kong West Kowloon Station — not at the mainland departure station. Inside West Kowloon Station, a Mainland Port Area handles mainland exit/entry and a Hong Kong Port Area handles Hong Kong checks. Running or stopped train carriages inside Hong Kong also count as the Mainland Port Area.
 
+## Free interactive tool
+
+- [Compare High-Speed Train vs Flight door-to-door](https://go2china.space/tools/china-train-vs-flight): See realistic total travel times across 15 major China corridors (including Guangzhou ↔ Hong Kong West Kowloon).
+
 ## Frequently asked questions
 
 ### Do I need to print a paper train ticket in mainland China?

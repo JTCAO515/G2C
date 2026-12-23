@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { buildCollectionJsonLd, canonicalUrl } from '../../data/seo';
+import { CITY_COMPARISONS } from '../../lib/city-data';
+
+const siteCopy = COPY.en;
+const title = 'China City Decision Comparisons — Go2China';
+const description =
+  'Lio decision-framework comparisons for international travellers: Hangzhou vs Suzhou, Beijing vs Shanghai, Chengdu vs Chongqing and Beijing vs Xi’an using verified snapshot facts.';
+const canonical = canonicalUrl('/compare');
+const jsonLd = buildCollectionJsonLd({
+  path: '/compare',
+  title,
+  description,
+  sectionLabel: 'Compare',
+  items: CITY_COMPARISONS.map((c) => ({
+    name: c.title,
+    url: canonicalUrl(`/compare/${c.slug}`),
+  })),
+});
+---
+<BaseLayout locale="en" title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Compare</span>
+    </nav>
+
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Lio decision framework</span>
+      <h1>China city comparisons: one clear default pick</h1>
+      <p class="doc-lede">
+        Every comparison gives you one clear default pick, two grounded reasons from Go2China’s verified snapshots, and one honest trade-off telling you when to pick the other city instead — with zero fabricated ticket prices.
+      </p>
+    </section>
+
+    <section class="guide-grid" aria-label="City comparisons">
+      {CITY_COMPARISONS.map((cmp) => (
+        <a class="guide-card" href={`/compare/${cmp.slug}`}>
+          <span class="guide-cat">Decision guide</span>
+          <h2>{cmp.title}</h2>
+          <p>{cmp.summary}</p>
+          <span class="guide-read">{cmp.defaultPickHeadline} →</span>
+        </a>
+      ))}
+    </section>
+
+    <aside class="tool-callout">
+      <h2>Also compare intercity transport</h2>
+      <div class="guide-cta-actions">
+        <a class="btn btn-primary btn-sm" href="/tools/china-train-vs-flight">Train vs flight estimator →</a>
+        <a class="btn btn-glass btn-sm" href="/cities">All 14 city guides →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">15 ticket rule cards →</a>
+      </div>
+    </aside>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

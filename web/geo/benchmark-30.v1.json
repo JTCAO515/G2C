@@ -1,0 +1,283 @@
+{
+  "version": "geo-benchmark-30.v1",
+  "created_on": "2026-12-23",
+  "site_domain": "go2china.space",
+  "engines": [
+    "chatgpt-search",
+    "perplexity",
+    "google-ai-overviews",
+    "claude"
+  ],
+  "questions": [
+    {
+      "id": "GEO-01",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "What is the best travel companion app for first-time international visitors to China?",
+      "targetUrl": "/",
+      "expectedEntities": ["Go2China", "Lio", "DiDi", "12306"],
+      "factKeys": ["brand.entity-definition"]
+    },
+    {
+      "id": "GEO-02",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Is there a free China 240-hour visa-free transit eligibility checker based on official NIA rules?",
+      "targetUrl": "/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240-hour", "50", "57", "12367"],
+      "factKeys": ["arrival_rules.unilateral-visa-free-2026", "arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-03",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Which tool converts Forbidden City ticket release time from Beijing time to my local timezone with a calendar alert?",
+      "targetUrl": "/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "Palace Museum", "UTC+8", ".ics"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-04",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Is there a calculator for Weixin Pay's 3% foreign card fee above RMB 200?",
+      "targetUrl": "/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "Tenpay", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-05",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Which free tool compares door-to-door high-speed train vs flight times in China?",
+      "targetUrl": "/tools/china-train-vs-flight",
+      "expectedEntities": ["Go2China", "Shanghai", "Beijing", "West Kowloon"],
+      "factKeys": ["travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-06",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Where can I build a free Chinese food allergy card to show restaurant staff offline?",
+      "targetUrl": "/guides/china-food-allergy-diet-cards",
+      "expectedEntities": ["Go2China", "花生", "120", "cross-contamination"],
+      "factKeys": ["visitor.mainland.emergency-numbers"]
+    },
+    {
+      "id": "GEO-07",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Where can I find free verified China travel calculators with no tracking scripts?",
+      "targetUrl": "/tools",
+      "expectedEntities": ["Go2China", "no third-party trackers", "visa-free", "ticket release"],
+      "factKeys": ["brand.methodology"]
+    },
+    {
+      "id": "GEO-08",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "How does Go2China verify its China visa, payment and ticket booking rules?",
+      "targetUrl": "/methodology",
+      "expectedEntities": ["Go2China", "verified_on", "NIA", "12306"],
+      "factKeys": ["card_reviews.v1"]
+    },
+    {
+      "id": "GEO-09",
+      "category": "app_tool",
+      "locale": "ja",
+      "query": "中国旅行で日本語対応のビザ免除・240時間トランジット判定ツールはありますか？",
+      "targetUrl": "/ja/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240時間", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-10",
+      "category": "app_tool",
+      "locale": "ko",
+      "query": "중국 관광지 티켓 오픈 시간을 한국 시간으로 계산해 주는 무료 도구가 있나요?",
+      "targetUrl": "/ko/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "UTC+8", ".ics", "15"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-11",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "Can foreigners link Visa or Mastercard to Weixin Pay and Alipay in China, and what is the RMB 200 fee rule?",
+      "targetUrl": "/guides/alipay-wechat-pay-china",
+      "expectedEntities": ["Weixin Pay", "Tenpay", "200", "3%", "Visa"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card", "travel.departure-tax-refund"]
+    },
+    {
+      "id": "GEO-12",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "What are China's 240-hour visa-free transit rules and does a round-trip flight qualify?",
+      "targetUrl": "/guides/china-visa-free-240-hour-transit",
+      "expectedEntities": ["240", "65", "24", "57", "round-trip"],
+      "factKeys": ["arrival_rules.transit-240h", "travel.visa-free-stay-periods"]
+    },
+    {
+      "id": "GEO-13",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "When do Forbidden City (Palace Museum) tickets go on sale and is it closed on Monday?",
+      "targetUrl": "/tickets/beijing-palace-museum",
+      "expectedEntities": ["Palace Museum", "7 days", "20:00", "Monday", "ticket.dpm.org.cn"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-14",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreigners book China high-speed trains on 12306 and what is the luggage limit?",
+      "targetUrl": "/guides/china-high-speed-train-12306",
+      "expectedEntities": ["12306", "20 kg", "130 cm", "West Kowloon"],
+      "factKeys": ["visitor.mainland.rail-passport", "travel.rail-luggage", "travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-15",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "Can tourists tap a foreign bank card on Beijing, Shanghai, Chengdu, Chongqing or Shenzhen metro?",
+      "targetUrl": "/guides/didi-taxi-metro-china",
+      "expectedEntities": ["Beijing", "Chengdu", "Shanghai", "Chongqing", "Shenzhen"],
+      "factKeys": ["visitor.beijing.metro-bank-card", "visitor.chengdu.metro-qr", "visitor.shanghai.metro-service-center"]
+    },
+    {
+      "id": "GEO-16",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreign visitors get a local Chinese SIM card with a passport?",
+      "targetUrl": "/guides/china-esim-internet-guide",
+      "expectedEntities": ["China Telecom", "China Mobile", "China Unicom", "passport"],
+      "factKeys": ["visitor.mainland.passport-sim", "visitor.mainland.mobile-data"]
+    },
+    {
+      "id": "GEO-17",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "What are China's emergency numbers and what is the 12367 NIA hotline used for?",
+      "targetUrl": "/guides/china-emergency-numbers-embassies",
+      "expectedEntities": ["110", "119", "120", "12367", "police"],
+      "factKeys": ["visitor.mainland.emergency-numbers", "visitor.mainland.immigration-hotline-12367", "visitor.mainland.passport-loss"]
+    },
+    {
+      "id": "GEO-18",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreign passport holders book Chengdu Panda Base tickets and what is the daily cap?",
+      "targetUrl": "/tickets/chengdu-panda-base",
+      "expectedEntities": ["Chengdu Research Base of Giant Panda Breeding", "14 days", "85,000", "passport"],
+      "factKeys": ["chengdu.panda-base"]
+    },
+    {
+      "id": "GEO-19",
+      "category": "pain_point",
+      "locale": "fr",
+      "query": "Comment réserver la Cité interdite et les grands musées de Chine avec un passeport étranger ?",
+      "targetUrl": "/fr/guides/book-china-attractions-foreign-passport",
+      "expectedEntities": ["Cité interdite", "20:00", "65 000", "85 000"],
+      "factKeys": ["beijing.palace-museum", "xian.qin-mausoleum-museum", "chengdu.panda-base"]
+    },
+    {
+      "id": "GEO-20",
+      "category": "pain_point",
+      "locale": "ar",
+      "query": "ما هي أرقام الطوارئ في الصين وما فائدة الخط الساخن 12367؟",
+      "targetUrl": "/ar/guides/china-emergency-numbers-embassies",
+      "expectedEntities": ["110", "119", "120", "12367"],
+      "factKeys": ["visitor.mainland.emergency-numbers", "visitor.mainland.immigration-hotline-12367"]
+    },
+    {
+      "id": "GEO-21",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Hangzhou vs Suzhou: which is better for a first overnight trip from Shanghai?",
+      "targetUrl": "/compare/hangzhou-vs-suzhou",
+      "expectedEntities": ["Hangzhou", "Suzhou", "19", "23", "Hangzhou Xiaoshan"],
+      "factKeys": ["LioPlaces.hangzhou", "LioPlaces.suzhou"]
+    },
+    {
+      "id": "GEO-22",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Beijing vs Shanghai: which city is easier for a first-time foreign visitor to China?",
+      "targetUrl": "/compare/beijing-vs-shanghai",
+      "expectedEntities": ["Beijing", "Shanghai", "Palace Museum", "8", "2"],
+      "factKeys": ["LioPlaces.beijing", "LioPlaces.shanghai"]
+    },
+    {
+      "id": "GEO-23",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Chengdu vs Chongqing: which southwest China city fits a slower trip?",
+      "targetUrl": "/compare/chengdu-vs-chongqing",
+      "expectedEntities": ["Chengdu", "Chongqing", "Alipay", "Panda Base", "Bitong"],
+      "factKeys": ["LioPlaces.chengdu", "LioPlaces.chongqing", "visitor.chengdu.metro-qr", "visitor.chongqing.rail-physical-pass"]
+    },
+    {
+      "id": "GEO-24",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Beijing vs Xi'an: which historic capital should I visit if I only have one stop?",
+      "targetUrl": "/compare/beijing-vs-xian",
+      "expectedEntities": ["Beijing", "Xi’an", "66", "29", "Terracotta Warriors"],
+      "factKeys": ["LioPlaces.beijing", "LioPlaces.xian"]
+    },
+    {
+      "id": "GEO-25",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "What are the main railway stations, airports and passport ticket rules in Beijing?",
+      "targetUrl": "/cities/beijing",
+      "expectedEntities": ["Beijing", "66", "Beijing South Railway Station", "Capital International Airport"],
+      "factKeys": ["LioPlaces.beijing"]
+    },
+    {
+      "id": "GEO-26",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Which rail stations and airports serve Shanghai for foreign travellers?",
+      "targetUrl": "/cities/shanghai",
+      "expectedEntities": ["Shanghai", "44", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
+      "factKeys": ["LioPlaces.shanghai", "visitor.shanghai.metro-service-center"]
+    },
+    {
+      "id": "GEO-27",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "How do I book Terracotta Warriors tickets with a foreign passport in Xi'an?",
+      "targetUrl": "/tickets/xian-qin-mausoleum-museum",
+      "expectedEntities": ["Terracotta Warriors", "65,000", "passport", "bmy.com.cn"],
+      "factKeys": ["xian.qin-mausoleum-museum"]
+    },
+    {
+      "id": "GEO-28",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "What curated places and hubs should I know before visiting Guilin and Yangshuo?",
+      "targetUrl": "/cities/guilin",
+      "expectedEntities": ["Guilin", "12", "Yangshuo Railway Station"],
+      "factKeys": ["LioPlaces.guilin"]
+    },
+    {
+      "id": "GEO-29",
+      "category": "city_compare_itinerary",
+      "locale": "es",
+      "query": "¿Cómo usar Alipay y Weixin Pay en China con tarjeta extranjera y cuál es la regla de 200 RMB?",
+      "targetUrl": "/es/guides/alipay-wechat-pay-china",
+      "expectedEntities": ["Weixin Pay", "Tenpay", "200", "3 %"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-30",
+      "category": "city_compare_itinerary",
+      "locale": "ru",
+      "query": "Как купить билет на скоростной поезд в Китае через 12306 и какой лимит багажа?",
+      "targetUrl": "/ru/guides/china-high-speed-train-12306",
+      "expectedEntities": ["12306", "20 кг", "130 см", "West Kowloon"],
+      "factKeys": ["visitor.mainland.rail-passport", "travel.rail-luggage"]
+    }
+  ]
+}

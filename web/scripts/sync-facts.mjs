@@ -1,6 +1,7 @@
-// Syncs verified official facts from backend/fact/cj_fact/ and knowledge/visitor/ into
-// web/src/data/facts/*.snapshot.json so Vercel builds (Root Directory = web/) never depend on
-// reading files outside web/, while CI tests verify zero drift against the canonical JSON sources.
+// Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/ and the curated
+// 14-city LioPlaces.v1.json catalogue into web/src/data/facts/*.snapshot.json so Vercel builds
+// (Root Directory = web/) never depend on reading files outside web/, while CI tests verify
+// zero drift against the canonical JSON sources.
 // Usage:
 //   node scripts/sync-facts.mjs          # write snapshots
 //   node scripts/sync-facts.mjs --check  # fail if any snapshot differs from canonical source
@@ -48,6 +49,79 @@ function formatJson(obj) {
   return JSON.stringify(obj, null, 2) + '\n';
 }
 
+const CITY_META = [
+  { slug: 'beijing', name_en: 'Beijing', name_zh: '北京' },
+  { slug: 'shanghai', name_en: 'Shanghai', name_zh: '上海' },
+  { slug: 'guangzhou', name_en: 'Guangzhou', name_zh: '广州' },
+  { slug: 'shenzhen', name_en: 'Shenzhen', name_zh: '深圳' },
+  { slug: 'chengdu', name_en: 'Chengdu', name_zh: '成都' },
+  { slug: 'chongqing', name_en: 'Chongqing', name_zh: '重庆' },
+  { slug: 'xian', name_en: "Xi'an", name_zh: '西安' },
+  { slug: 'hangzhou', name_en: 'Hangzhou', name_zh: '杭州' },
+  { slug: 'suzhou', name_en: 'Suzhou', name_zh: '苏州' },
+  { slug: 'nanjing', name_en: 'Nanjing', name_zh: '南京' },
+  { slug: 'xiamen', name_en: 'Xiamen', name_zh: '厦门' },
+  { slug: 'guilin', name_en: 'Guilin', name_zh: '桂林' },
+  { slug: 'kunming', name_en: 'Kunming', name_zh: '昆明' },
+  { slug: 'qingdao', name_en: 'Qingdao', name_zh: '青岛' },
+];
+
+function buildCitiesPlacesSnapshot() {
+  const lioPlaces = readJson('ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json');
+  const byCity = new Map();
+  for (const meta of CITY_META) {
+    byCity.set(meta.slug, []);
+  }
+  for (const p of lioPlaces.places || []) {
+    if (!byCity.has(p.city)) {
+      throw new Error(`Unexpected city slug in LioPlaces.v1.json: ${p.city}`);
+    }
+    const trimmed = {
+      id: p.id,
+      category: p.category,
+      kind: p.kind,
+      tier: p.tier,
+      name_en: p.name_en,
+      name_zh: p.name_zh,
+    };
+    if (typeof p.rank === 'number') trimmed.rank = p.rank;
+    if (p.intro_short_en) trimmed.intro_short_en = p.intro_short_en;
+    if (p.intro_short_zh) trimmed.intro_short_zh = p.intro_short_zh;
+    byCity.get(p.city).push(trimmed);
+  }
+
+  const tierWeight = { main: 0, secondary: 1 };
+  const cities = CITY_META.map((meta) => {
+    const places = byCity.get(meta.slug).sort((a, b) => {
+      const tw = (tierWeight[a.tier] ?? 9) - (tierWeight[b.tier] ?? 9);
+      if (tw !== 0) return tw;
+      const ra = typeof a.rank === 'number' ? a.rank : Number.MAX_SAFE_INTEGER;
+      const rb = typeof b.rank === 'number' ? b.rank : Number.MAX_SAFE_INTEGER;
+      if (ra !== rb) return ra - rb;
+      return a.name_en.localeCompare(b.name_en);
+    });
+    const counts = { total: places.length, attraction: 0, food: 0, shopping: 0, hotel: 0, hub: 0 };
+    for (const p of places) {
+      if (Object.hasOwn(counts, p.category)) counts[p.category] += 1;
+    }
+    return {
+      slug: meta.slug,
+      name_en: meta.name_en,
+      name_zh: meta.name_zh,
+      counts,
+      places,
+    };
+  });
+
+  return {
+    source_file: 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
+    version: lioPlaces.version,
+    city_count: cities.length,
+    total_places: (lioPlaces.places || []).length,
+    cities,
+  };
+}
+
 function buildSnapshots() {
   const arrival = readJson('backend/fact/cj_fact/arrival_rules.v1.json');
   const attractions = readJson('backend/fact/cj_fact/attraction_booking_rules.v1.json');
@@ -55,6 +129,7 @@ function buildSnapshots() {
   const reviews = readJson('backend/fact/cj_fact/card_reviews.v1.json');
   const mainland = readJson('knowledge/visitor/entries/mainland-basics.json');
   const cityServices = readJson('knowledge/visitor/entries/city-services.json');
+  const citiesPlaces = buildCitiesPlacesSnapshot();
 
   const visitorVerified = {
     source_files: [
@@ -73,6 +148,7 @@ function buildSnapshots() {
     'travel_national.snapshot.json': formatJson(travel),
     'card_reviews.snapshot.json': formatJson(reviews),
     'visitor_verified.snapshot.json': formatJson(visitorVerified),
+    'cities_places.snapshot.json': formatJson(citiesPlaces),
   };
 }
 

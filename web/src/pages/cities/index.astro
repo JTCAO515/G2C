@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { buildCollectionJsonLd, canonicalUrl } from '../../data/seo';
+import {
+  CITIES_DATA_VERSION,
+  CITIES_TOTAL_PLACES,
+  getAllCities,
+  getAttractionsForCity,
+  getCityMetroNotes,
+} from '../../lib/city-data';
+
+const siteCopy = COPY.en;
+const cities = getAllCities();
+const title = '14 China City Guides (Curated Places & Transit Hubs) — Go2China';
+const description =
+  'Browse Go2China’s 14 core China city guides built directly from our bilingual LioPlaces catalogue (474 curated entries): rail stations, airports, verified metro rules, attractions and ticket links.';
+const canonical = canonicalUrl('/cities');
+const jsonLd = buildCollectionJsonLd({
+  path: '/cities',
+  title,
+  description,
+  sectionLabel: 'Cities',
+  items: cities.map((c) => ({
+    name: `${c.name_en} (${c.name_zh}) China City Guide`,
+    url: canonicalUrl(`/cities/${c.slug}`),
+  })),
+});
+---
+<BaseLayout locale="en" title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cities</span>
+    </nav>
+
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>14 core destinations · {CITIES_TOTAL_PLACES} bilingual places</span>
+      <h1>China city guides for international visitors</h1>
+      <p class="doc-lede">
+        Every city page is generated directly from Go2China’s curated bilingual catalogue (<code>{CITIES_DATA_VERSION}</code>), paired with official metro payment notices and verified passport booking rules where available — with zero fabricated ratings or ticket prices.
+      </p>
+    </section>
+
+    <section class="guide-grid" aria-label="City guides">
+      {cities.map((c) => {
+        const ticketCount = getAttractionsForCity(c.slug).length;
+        const hasMetro = getCityMetroNotes(c.slug).length > 0;
+        return (
+          <a class="guide-card" href={`/cities/${c.slug}`}>
+            <div class="guide-card-top">
+              <span class="guide-cat">{c.name_zh}</span>
+              <span class="guide-card-date">{c.counts.total} places</span>
+            </div>
+            <h2>{c.name_en}</h2>
+            <p>
+              {c.counts.attraction} attractions · {c.counts.food} food · {c.counts.hub} rail/air hubs
+              {ticketCount > 0 ? ` · ${ticketCount} verified ticket rules` : ''}
+              {hasMetro ? ' · verified metro rule' : ''}
+            </p>
+            <span class="guide-read">Open city guide →</span>
+          </a>
+        );
+      })}
+    </section>
+
+    <section class="doc-section">
+      <h2>14-city catalogue overview</h2>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Chinese</th>
+              <th>Total</th>
+              <th>Attractions</th>
+              <th>Food</th>
+              <th>Shopping</th>
+              <th>Hotels</th>
+              <th>Hubs</th>
+              <th>Ticket rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cities.map((c) => (
+              <tr>
+                <td><a href={`/cities/${c.slug}`}><strong>{c.name_en}</strong></a></td>
+                <td lang="zh-CN">{c.name_zh}</td>
+                <td>{c.counts.total}</td>
+                <td>{c.counts.attraction}</td>
+                <td>{c.counts.food}</td>
+                <td>{c.counts.shopping}</td>
+                <td>{c.counts.hotel}</td>
+                <td>{c.counts.hub}</td>
+                <td>{getAttractionsForCity(c.slug).length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="tool-callout">
+      <h2>Plan across cities</h2>
+      <p>Compare classic pairings side by side, check passport ticket drops, or estimate door-to-door rail vs flight time.</p>
+      <div class="guide-cta-actions">
+        <a class="btn btn-primary btn-sm" href="/compare">City comparisons →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">15 attraction ticket rules →</a>
+        <a class="btn btn-glass btn-sm" href="/tools/china-train-vs-flight">Train vs flight estimator →</a>
+      </div>
+    </aside>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

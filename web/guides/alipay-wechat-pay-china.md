@@ -62,6 +62,10 @@ Overseas visitors who have stayed in mainland China for no more than 183 consecu
 
 _Departure tax refund thresholds (checked 2026-12-08)_
 
+## Free interactive tool
+
+- [Try the free Alipay & Weixin Pay Fee Calculator](https://go2china.space/tools/alipay-wechat-fee-calculator): Calculate Tenpay’s verified RMB 200 / 3% rule, run an optional Alipay simulation and check off pre-trip setup steps.
+
 ## Frequently asked questions
 
 ### Can I use Weixin Pay or Alipay without a Chinese bank account?

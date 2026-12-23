@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { buildCollectionJsonLd, canonicalUrl } from '../../data/seo';
+import { ATTRACTION_RULES_LATEST_CHECKED } from '../../data/guides-fact-meta';
+import { attractionSlugOf, citySlugOfName, getAllAttractionRules } from '../../lib/city-data';
+
+const siteCopy = COPY.en;
+const rules = getAllAttractionRules();
+const title = '15 China Attraction Foreign-Passport Booking Rules (2026) — Go2China';
+const description =
+  'Official-source passport booking cards for 15 top China attractions including the Forbidden City, National Museum, Great Wall, Terracotta Warriors, Chengdu Panda Base and Shanghai Museum.';
+const canonical = canonicalUrl('/tickets');
+const jsonLd = buildCollectionJsonLd({
+  path: '/tickets',
+  title,
+  description,
+  sectionLabel: 'Tickets',
+  items: rules.map((r) => ({
+    name: `${r.name.en} passport booking rules`,
+    url: canonicalUrl(`/tickets/${attractionSlugOf(r.id)}`),
+  })),
+});
+
+function closedText(closed: string[] | null): string {
+  if (!Array.isArray(closed)) return 'Check official notice';
+  if (closed.length === 0) return 'No regular closure';
+  return closed.map((d) => d[0].toUpperCase() + d.slice(1)).join(', ');
+}
+---
+<BaseLayout locale="en" title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Tickets</span>
+    </nav>
+
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>15 verified venues · checked {ATTRACTION_RULES_LATEST_CHECKED}</span>
+      <h1>China attraction foreign-passport booking cards</h1>
+      <p class="doc-lede">
+        Exact advance release windows, Beijing drop times (UTC+8), weekly closure alerts and official booking channels straight from Go2China’s verified attraction rulebook.
+      </p>
+      <div class="guide-cta-actions" style="margin-top:14px;">
+        <a class="btn btn-primary btn-sm" href="/tools/china-ticket-release-calculator">Open ticket release countdown &amp; .ics tool →</a>
+        <a class="btn btn-glass btn-sm" href="/guides/book-china-attractions-foreign-passport">Read full booking guide →</a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>All 15 verified booking rules</h2>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>Attraction</th>
+              <th>City</th>
+              <th>Window</th>
+              <th>Release (Beijing)</th>
+              <th>Closed</th>
+              <th>Passport</th>
+              <th>Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rules.map((r) => (
+              <tr>
+                <td><a href={`/tickets/${attractionSlugOf(r.id)}`}><strong>{r.name.en}</strong></a></td>
+                <td><a href={`/cities/${citySlugOfName(r.city.en)}`}>{r.city.en}</a></td>
+                <td>{r.window_days !== null ? `${r.window_days} days` : 'Not published'}</td>
+                <td>{r.release_time || 'Not published'}</td>
+                <td>{closedText(r.closed_weekdays)}</td>
+                <td>{r.passport === 'accepted' ? 'Accepted' : 'Not stated'}</td>
+                <td>{r.checked_on}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-grid" style="margin-top:28px;" aria-label="Attraction booking cards">
+      {rules.map((r) => (
+        <a class="guide-card" href={`/tickets/${attractionSlugOf(r.id)}`}>
+          <div class="guide-card-top">
+            <span class="guide-cat">{r.city.en}</span>
+            <span class="guide-card-date">{r.checked_on}</span>
+          </div>
+          <h2>{r.name.en}</h2>
+          <p>
+            {r.window_days !== null ? `${r.window_days} days ahead` : 'No fixed advance window'}
+            {r.release_time ? ` · ${r.release_time} Beijing time` : ''}
+            {' · '}
+            {r.passport === 'accepted' ? 'Passport accepted' : 'Passport wording not stated'}
+          </p>
+          <span class="guide-read">View booking card →</span>
+        </a>
+      ))}
+    </section>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

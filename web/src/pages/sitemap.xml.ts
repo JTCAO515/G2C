@@ -3,6 +3,7 @@ import {
   GUIDE_LOCALES,
   LOCALES,
   LOCALE_CODES,
+  TOOL_LOCALES,
   canonicalUrl,
   localizedSubpath,
 } from '../data/seo';
@@ -11,19 +12,30 @@ import {
   ARRIVAL_RULES_CHECKED_AT,
   ATTRACTION_RULES_LATEST_CHECKED,
   GUIDE_LAST_VERIFIED,
+  PAYMENT_CARD_REVIEW_DATE,
 } from '../data/guides-fact-meta';
+import {
+  CITY_COMPARISONS,
+  attractionSlugOf,
+  getAllAttractionRules,
+  getAllCities,
+} from '../lib/city-data';
 
 const LASTMOD = '2026-12-23';
 
-function renderLocalizedGroup(subpath: string, lastmod: string): string[] {
-  const alts = GUIDE_LOCALES.map(
+function renderLocalizedGroup(
+  subpath: string,
+  lastmod: string,
+  locales: readonly (typeof GUIDE_LOCALES)[number][],
+): string[] {
+  const alts = locales.map(
     (code) =>
       `    <xhtml:link rel="alternate" hreflang="${LOCALES[code].hreflang}" href="${canonicalUrl(localizedSubpath(code, subpath))}" />`,
   );
   alts.push(
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${canonicalUrl(localizedSubpath('en', subpath))}" />`,
   );
-  return GUIDE_LOCALES.map(
+  return locales.map(
     (code) => `  <url>
     <loc>${canonicalUrl(localizedSubpath(code, subpath))}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -49,26 +61,47 @@ ${homeAlternates.join('\n')}
   </url>`,
   );
 
-  const guideIndexUrls = renderLocalizedGroup('/guides', LASTMOD);
+  const guideIndexUrls = renderLocalizedGroup('/guides', LASTMOD, GUIDE_LOCALES);
   const guideDetailUrls = GUIDE_SLUGS.flatMap((slug) =>
-    renderLocalizedGroup(`/guides/${slug}`, GUIDE_LAST_VERIFIED[slug]),
+    renderLocalizedGroup(`/guides/${slug}`, GUIDE_LAST_VERIFIED[slug], GUIDE_LOCALES),
   );
-  const toolIndexUrls = renderLocalizedGroup('/tools', LASTMOD);
-  const visaToolUrls = renderLocalizedGroup('/tools/visa-free-checker', ARRIVAL_RULES_CHECKED_AT);
+
+  const toolIndexUrls = renderLocalizedGroup('/tools', LASTMOD, TOOL_LOCALES);
+  const visaToolUrls = renderLocalizedGroup('/tools/visa-free-checker', ARRIVAL_RULES_CHECKED_AT, TOOL_LOCALES);
   const ticketToolUrls = renderLocalizedGroup(
     '/tools/china-ticket-release-calculator',
     ATTRACTION_RULES_LATEST_CHECKED,
+    TOOL_LOCALES,
   );
+  const feeToolUrls = renderLocalizedGroup(
+    '/tools/alipay-wechat-fee-calculator',
+    PAYMENT_CARD_REVIEW_DATE,
+    TOOL_LOCALES,
+  );
+  const transitToolUrls = renderLocalizedGroup('/tools/china-train-vs-flight', LASTMOD, TOOL_LOCALES);
+
+  const singleUrl = (p: string, lastmod: string) => `  <url>
+    <loc>${canonicalUrl(p)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`;
+
+  const cityUrls = [
+    singleUrl('/cities', LASTMOD),
+    ...getAllCities().map((c) => singleUrl(`/cities/${c.slug}`, LASTMOD)),
+  ];
+  const ticketUrls = [
+    singleUrl('/tickets', ATTRACTION_RULES_LATEST_CHECKED),
+    ...getAllAttractionRules().map((r) => singleUrl(`/tickets/${attractionSlugOf(r.id)}`, r.checked_on)),
+  ];
+  const compareUrls = [
+    singleUrl('/compare', LASTMOD),
+    ...CITY_COMPARISONS.map((c) => singleUrl(`/compare/${c.slug}`, LASTMOD)),
+  ];
 
   const extraUrls = [
-    { path: '/methodology', lastmod: LASTMOD },
-    { path: '/privacy', lastmod: '2026-12-21' },
-  ].map(
-    (entry) => `  <url>
-    <loc>${canonicalUrl(entry.path)}</loc>
-    <lastmod>${entry.lastmod}</lastmod>
-  </url>`,
-  );
+    singleUrl('/methodology', LASTMOD),
+    singleUrl('/privacy', '2026-12-21'),
+  ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -79,6 +112,11 @@ ${guideDetailUrls.join('\n')}
 ${toolIndexUrls.join('\n')}
 ${visaToolUrls.join('\n')}
 ${ticketToolUrls.join('\n')}
+${feeToolUrls.join('\n')}
+${transitToolUrls.join('\n')}
+${cityUrls.join('\n')}
+${ticketUrls.join('\n')}
+${compareUrls.join('\n')}
 ${extraUrls.join('\n')}
 </urlset>
 `;

@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { copy } = Astro.props;
-const contentPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
+const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
+const toolPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : '';
 ---
 <footer class="foot">
   <div class="foot-in">
@@ -35,6 +36,6 @@ const contentPrefix = copy.code === 'ja' ? '/ja' : copy.code === 'ko' ? '/ko' : 
         </a>
       ))}
     </nav>
-    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${contentPrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${contentPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/cities">Cities</a> · <a href="/tickets">Tickets</a> · <a href="/compare">Compare</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
   </div>
 </footer>

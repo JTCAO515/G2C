@@ -6,15 +6,16 @@ import { COPY } from '../data/locales';
 import { TOOLS_UI } from '../data/tools-ui';
 import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
 import {
+  TOOL_LOCALES,
   alternateLinksForSubpath,
   buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
 } from '../data/seo';
-import type { GuideLocale } from '../data/guides-types';
+import type { ToolLocale } from '../data/guides-types';
 
 interface Props {
-  locale: GuideLocale;
+  locale: ToolLocale;
 }
 
 const { locale } = Astro.props;
@@ -23,7 +24,7 @@ const ui = TOOLS_UI[locale];
 const v = ui.visa;
 const subpath = '/tools/visa-free-checker';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
-const alternates = alternateLinksForSubpath(subpath);
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
 const homeHref = locale === 'en' ? '/' : `/${locale}`;
 const toolsIndexHref = localizedSubpath(locale, '/tools');
 const guideHref = localizedSubpath(locale, '/guides/china-visa-free-240-hour-transit');

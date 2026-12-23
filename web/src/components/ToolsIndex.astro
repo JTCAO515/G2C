@@ -4,24 +4,27 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { COPY } from '../data/locales';
 import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import {
+  TOOL_LOCALES,
   alternateLinksForSubpath,
   buildToolsIndexJsonLd,
   canonicalUrl,
   localizedSubpath,
 } from '../data/seo';
-import type { GuideLocale } from '../data/guides-types';
+import type { ToolLocale } from '../data/guides-types';
 
 interface Props {
-  locale: GuideLocale;
+  locale: ToolLocale;
 }
 
 const { locale } = Astro.props;
 const siteCopy = COPY[locale];
 const ui = TOOLS_UI[locale];
+const w3 = TOOLS_W3_UI[locale];
 const homeHref = locale === 'en' ? '/' : `/${locale}`;
 const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
-const alternates = alternateLinksForSubpath('/tools');
+const alternates = alternateLinksForSubpath('/tools', TOOL_LOCALES);
 const langRoutes = {
   en: localizedSubpath('en', '/tools'),
   ja: localizedSubpath('ja', '/tools'),
@@ -30,6 +33,8 @@ const langRoutes = {
 
 const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
 const ticketHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
+const feeHref = localizedSubpath(locale, '/tools/alipay-wechat-fee-calculator');
+const transitHref = localizedSubpath(locale, '/tools/china-train-vs-flight');
 const allergyGuideHref = localizedSubpath(locale, '/guides/china-food-allergy-diet-cards');
 
 const jsonLd = buildToolsIndexJsonLd({
@@ -40,6 +45,8 @@ const jsonLd = buildToolsIndexJsonLd({
   items: [
     { name: ui.visa.heading, url: canonicalUrl(visaHref) },
     { name: ui.ticket.heading, url: canonicalUrl(ticketHref) },
+    { name: w3.fee.heading, url: canonicalUrl(feeHref) },
+    { name: w3.transit.heading, url: canonicalUrl(transitHref) },
   ],
 });
 ---
@@ -79,14 +86,29 @@ const jsonLd = buildToolsIndexJsonLd({
         <p>{ui.ticket.seoDesc}</p>
         <a class="btn btn-primary btn-sm" href={ticketHref}>{ui.openTool} →</a>
       </article>
+      <article class="guide-card tool-card">
+        <span class="guide-cat">{w3.fee.eyebrow}</span>
+        <h2><a href={feeHref}>{w3.fee.heading}</a></h2>
+        <p>{w3.fee.seoDesc}</p>
+        <a class="btn btn-primary btn-sm" href={feeHref}>{ui.openTool} →</a>
+      </article>
+      <article class="guide-card tool-card">
+        <span class="guide-cat">{w3.transit.eyebrow}</span>
+        <h2><a href={transitHref}>{w3.transit.heading}</a></h2>
+        <p>{w3.transit.seoDesc}</p>
+        <a class="btn btn-primary btn-sm" href={transitHref}>{ui.openTool} →</a>
+      </article>
     </section>
 
     <aside class="tool-callout">
       <h2>{ui.roadmapHeading}</h2>
       <p>{ui.roadmapNote}</p>
       <div class="guide-cta-actions">
-        <a class="btn btn-glass btn-sm" href={allergyGuideHref}>{ui.guidesLabel}: China food allergy &amp; diet cards →</a>
+        <a class="btn btn-glass btn-sm" href={allergyGuideHref}>{ui.guidesLabel}: {ui.allergyCardLinkLabel} →</a>
         <a class="btn btn-glass btn-sm" href={localizedSubpath(locale, '/guides')}>{ui.guidesLabel} →</a>
+        <a class="btn btn-glass btn-sm" href="/cities">14 City Guides →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">15 Ticket Rules →</a>
+        <a class="btn btn-glass btn-sm" href="/compare">City Comparisons →</a>
       </div>
     </aside>
   </main>

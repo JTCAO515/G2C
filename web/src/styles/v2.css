@@ -2367,6 +2367,73 @@ fieldset.choice legend em {
   border-color: rgba(138, 90, 24, 0.3);
 }
 
+.tool-result[data-tone="info"] {
+  background: var(--surface-tint);
+  border-color: var(--plum-line);
+}
+
+.checklist-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.checklist-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.checklist-item input {
+  margin-top: 3px;
+  accent-color: var(--plum);
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat-tile {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+
+.stat-tile strong {
+  font-size: 20px;
+  color: var(--plum);
+}
+
+.stat-tile span {
+  font-size: 12.5px;
+  color: var(--muted-light);
+}
+
+.decision-box {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fffdfb 0%, #f6eff2 100%);
+  border: 1.5px solid var(--plum-line);
+  margin: 20px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.decision-box h2 {
+  font-size: clamp(20px, 2.5vw, 25px);
+}
+
 .result-badge {
   display: inline-flex;
   align-self: flex-start;

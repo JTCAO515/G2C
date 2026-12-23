@@ -34,7 +34,30 @@ const GUIDE_SLUGS = [
   'china-emergency-numbers-embassies',
 ];
 
-const GUIDE_PREFIXES = ['', 'ja/', 'ko/'];
+const GUIDE_PREFIXES = ['', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'ar/'];
+const TOOL_PREFIXES = ['', 'ja/', 'ko/'];
+const TOOL_SLUGS = [
+  'visa-free-checker',
+  'china-ticket-release-calculator',
+  'alipay-wechat-fee-calculator',
+  'china-train-vs-flight',
+];
+const COMPARE_SLUGS = [
+  'hangzhou-vs-suzhou',
+  'beijing-vs-shanghai',
+  'chengdu-vs-chongqing',
+  'beijing-vs-xian',
+];
+
+const citiesSnapshot = JSON.parse(
+  fs.readFileSync(path.join(WEB, 'src/data/facts/cities_places.snapshot.json'), 'utf8'),
+);
+const attractionsSnapshot = JSON.parse(
+  fs.readFileSync(path.join(WEB, 'src/data/facts/attraction_booking_rules.snapshot.json'), 'utf8'),
+);
+
+const CITY_SLUGS = citiesSnapshot.cities.map((c) => c.slug);
+const ATTRACTION_SLUGS = attractionsSnapshot.rules.map((r) => r.id.replace(/\./g, '-'));
 
 const MIRRORED_FILES = [
   'index.html',
@@ -49,9 +72,14 @@ const MIRRORED_FILES = [
   ...GUIDE_PREFIXES.map((p) => `${p}guides/index.html`),
   ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}/index.html`)),
   ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}.md`)),
-  ...GUIDE_PREFIXES.map((p) => `${p}tools/index.html`),
-  ...GUIDE_PREFIXES.map((p) => `${p}tools/visa-free-checker/index.html`),
-  ...GUIDE_PREFIXES.map((p) => `${p}tools/china-ticket-release-calculator/index.html`),
+  ...TOOL_PREFIXES.map((p) => `${p}tools/index.html`),
+  ...TOOL_PREFIXES.flatMap((p) => TOOL_SLUGS.map((s) => `${p}tools/${s}/index.html`)),
+  'cities/index.html',
+  ...CITY_SLUGS.map((s) => `cities/${s}/index.html`),
+  'tickets/index.html',
+  ...ATTRACTION_SLUGS.map((s) => `tickets/${s}/index.html`),
+  'compare/index.html',
+  ...COMPARE_SLUGS.map((s) => `compare/${s}/index.html`),
   'sitemap.xml',
   'robots.txt',
   'llms.txt',
