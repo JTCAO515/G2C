@@ -1,0 +1,101 @@
+# Phase 2 (Plan B, Refs #3573): build lio-lab (lab/) in GitHub Actions and upload prebuilt
+# artifacts with `vercel deploy --prebuilt --prod`. Production only (no PR previews).
+# Commands MUST run from the repository root because the Vercel project has Root Directory set
+# to `lab`; running inside `lab/` fails with BUILD_ROOT_DIRECTORY_NOT_FOUND (`lab/lab`).
+# Until VERCEL_TOKEN is configured in repository Actions secrets, the job notices and skips cleanly.
+# Do NOT disable lab/vercel.json Git integration until prebuilt deploys are verified green.
+name: deploy-lab
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/**'
+      - '.github/workflows/deploy-lab.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID || 'team_vLT8SL2mQJJSnXbD9GzVLP4K' }}
+  VERCEL_PROJECT_ID: ${{ vars.VERCEL_LAB_PROJECT_ID || 'prj_otUqWHKC94n4yNeMdfSx0hegXQe9' }}
+
+concurrency:
+  group: deploy-lab-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Require main branch for production deploys
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TARGET_REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$TARGET_REF" != "refs/heads/main" ]; then
+            echo "::error::Production deploys may only run from refs/heads/main (got $TARGET_REF)."
+            exit 1
+          fi
+
+      - name: Check VERCEL_TOKEN configuration
+        id: token
+        env:
+          VERCEL_TOKEN_SET: ${{ secrets.VERCEL_TOKEN != '' }}
+        run: |
+          if [ "$VERCEL_TOKEN_SET" != "true" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_TOKEN is not configured in repository Actions secrets; skipping Vercel prebuilt production deploy."
+            echo "Skipping Vercel deploy: configure VERCEL_TOKEN in repository Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          echo "has_token=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.has_token == 'true'
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: lab/package-lock.json
+
+      - name: Install pinned Vercel CLI
+        if: steps.token.outputs.has_token == 'true'
+        run: npm install --global vercel@68.9.0
+
+      - name: Pull Vercel production settings and environment
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --non-interactive --environment=production
+
+      - name: Build production artifact from repository root
+        if: steps.token.outputs.has_token == 'true'
+        run: vercel build --prod --yes --non-interactive
+
+      - name: Deploy prebuilt production artifact
+        id: deploy
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          raw_url="$(vercel deploy --prebuilt --prod --yes --non-interactive --no-color)"
+          deploy_url="$(printf '%s\n' "$raw_url" | tail -n 1 | tr -d '\r')"
+          if [[ ! "$deploy_url" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "::error::Unexpected Vercel deploy output; expected an https:// URL on stdout."
+            exit 1
+          fi
+          echo "url=$deploy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### lio-lab production deploy"
+            echo "- URL: $deploy_url"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
