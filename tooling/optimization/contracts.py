@@ -1,4 +1,4 @@
-"""The #763 Fake seam. Real B/D wiring requires a separate, authorized change."""
+"""The #763 Fake seam and L2-W3 (#3586) Layer 0 sandbox whitelist contracts."""
 from dataclasses import dataclass
 import hashlib
 import json
@@ -16,6 +16,56 @@ TARGETS = dict(zip(SLOTS, (
     "Look up public travel facts; report a failed lookup explicitly.",
     "Missing destination: ask which city. 已有目的地：直接回答。",
 )))
+
+# L2-W3 (#3586): Layer 1 safe whitelist slots exposed to GEPA 0.1.4 evolution.
+# Safety gates, verification, cards, scorers, billing, auth, and holdout sets are permanently excluded.
+ALLOWED_SLOTS = (
+    "intent_packs",
+    "posture_guides",
+    "tool_descriptions",
+    "memory_templates",
+    "router_thresholds",
+)
+FORBIDDEN_SLOT_TOKENS = (
+    "safety_gate",
+    "verify",
+    "cards",
+    "scorer",
+    "billing",
+    "auth",
+    "holdout",
+    "sealed_holdout",
+    "identity",
+    "permissions",
+    "metering",
+    "save_condition",
+)
+SANDBOX_SEED_SLOTS = {
+    "intent_packs": (
+        "When handling traveler requests across different intents, carefully read the available task guide, "
+        "confirm any details that seem missing, look up place or policy tools before giving an answer, "
+        "and summarize the steps in a helpful way."
+    ),
+    "posture_guides": (
+        "Apply the plan, decide, do, explain, or troubleshoot response posture as appropriate; "
+        "state the general recommendation or next action first, explain your reasoning clearly, "
+        "and include helpful caveats when details may vary."
+    ),
+    "tool_descriptions": (
+        "Use place search, place detail, transit route, fact lookup, weather, currency conversion, "
+        "or edit_trip proposal tools whenever they might be useful for answering the question. "
+        "Try another lookup if something appears incomplete."
+    ),
+    "memory_templates": (
+        "Include the active traveler memory items and any companion notes along with their scope and "
+        "provenance details inside the context summary before starting to plan or recommend places."
+    ),
+    "router_thresholds": (
+        "Classify incoming traveler messages into policy, transport, food allergy, stay comparison, "
+        "shopping, or trip-edit intents using general keyword boundaries with confidence_floor=0.60 "
+        "for routing decisions."
+    ),
+}
 
 
 def canonical(value):
@@ -37,6 +87,54 @@ def fragments(value, keys=SLOTS):
     if any(not isinstance(v, str) or not v.strip() or len(v) > 16000 for v in value.values()):
         raise ValueError("invalid text fragment")
     return dict(value)
+
+
+def _is_forbidden_slot_name(name: str) -> bool:
+    norm = name.strip().lower()
+    segments = set()
+    for part in norm.replace("/", ".").replace("-", ".").replace(":", ".").split("."):
+        if part:
+            segments.add(part)
+            segments.update(tok for tok in part.split("_") if tok)
+    for token in FORBIDDEN_SLOT_TOKENS:
+        if token in norm or token in segments:
+            return True
+    return False
+
+
+def assert_slot_allowed(name: str, allowed_keys=ALLOWED_SLOTS) -> str:
+    """Fail-closed whitelist + explicit blacklist check for Layer 1 GEPA slot mutations."""
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("slot name must be a non-empty string")
+    key = name.strip()
+    if _is_forbidden_slot_name(key):
+        raise ValueError(f"forbidden_slot_rejected:{key}")
+    allowed = tuple(allowed_keys)
+    if any(_is_forbidden_slot_name(k) or k not in ALLOWED_SLOTS for k in allowed):
+        raise ValueError("allowed_keys must be a subset of ALLOWED_SLOTS")
+    if key not in allowed:
+        raise ValueError(f"slot_not_in_whitelist:{key}")
+    return key
+
+
+def validate_sandbox_slots(value, keys=ALLOWED_SLOTS, *, partial: bool = False) -> dict[str, str]:
+    """Validate Layer 1 candidate or partial reflection patch strictly against ALLOWED_SLOTS."""
+    if not isinstance(value, dict):
+        raise ValueError("sandbox candidate must be a dict")
+    if not value:
+        raise ValueError("sandbox candidate cannot be empty")
+    expected = tuple(keys)
+    for k in value:
+        assert_slot_allowed(k, expected)
+    if not partial and set(value) != set(expected):
+        missing = sorted(set(expected) - set(value))
+        raise ValueError(f"missing_required_slots:{','.join(missing)}")
+    cleaned: dict[str, str] = {}
+    for k, v in value.items():
+        if not isinstance(v, str) or not v.strip() or "\x00" in v or len(v) > 16000:
+            raise ValueError(f"invalid_slot_text:{k}")
+        cleaned[k] = v
+    return cleaned
 
 
 @dataclass(frozen=True)

@@ -12,6 +12,7 @@ from .calibration import build_demo_calibration_set, compute_calibration_metrics
 from .dataset_loader import verify_split_isolation
 from .runner import export_snapshot, run_split
 from .schema import CANDIDATES_BY_ID
+from .trajectory_pool import export_verified_trajectory_pool
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p_abl = sub.add_parser("ablate", help="Run deterministic leave-one-out ablation pruning on dev/val")
     p_abl.add_argument("--split", choices=("dev", "val"), default="val")
+
+    p_traj = sub.add_parser("export-trajectories", help="Export verified dev/val G2C-dataset.1 JSONL + loss masks")
+    p_traj.add_argument("--candidate", choices=sorted(CANDIDATES_BY_ID.keys()), default="evo-grounded-concise")
+    p_traj.add_argument("--out-dir", type=str, required=True)
 
     args = parser.parse_args(argv)
 
@@ -61,6 +66,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "ablate":
         print(json.dumps(run_ablation_pruning(split=args.split), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "export-trajectories":
+        dev_rep = run_split("dev", candidate=args.candidate)
+        val_rep = run_split("val", candidate=args.candidate)
+        manifest = export_verified_trajectory_pool([dev_rep, val_rep], args.out_dir)
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "export-snapshot":
