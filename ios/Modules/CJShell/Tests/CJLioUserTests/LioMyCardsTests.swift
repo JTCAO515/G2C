@@ -603,6 +603,25 @@ import Testing
         }
     }
 
+    @Test func chineseCardsCopyCoversAllSevenLanguages() {
+        #expect(LioMyCardsCopy.title(.english) == "Chinese Cards")
+        #expect(LioMyCardsCopy.title(.chinese) == "中文出示卡")
+        #expect(LioMyCardsCopy.title(.japanese) == "提示用中国語カード")
+        #expect(LioMyCardsCopy.title(.korean) == "중국어 제시 카드")
+        #expect(LioMyCardsCopy.title(.french) == "Cartes en chinois")
+        #expect(LioMyCardsCopy.title(.spanish) == "Tarjetas en chino")
+        #expect(LioMyCardsCopy.title(.russian) == "Карточки на китайском")
+
+        #expect(LioMyCardsCopy.subtitle(.english) == "Hotel address, allergies & phrases")
+        #expect(LioMyCardsCopy.subtitle(.chinese) == "酒店地址、过敏与常用语")
+        for language in LioLanguage.allCases {
+            #expect(!LioMyCardsCopy.title(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            #expect(!LioMyCardsCopy.subtitle(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }
+        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.title)).count == 7)
+        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.subtitle)).count == 7)
+    }
+
     @Test func accountFoldersRegistersMyCardsDirectoryName() {
         #expect(LioAccountFolders.myCardsDirectoryName == LioMyCardsStore.directoryName)
     }

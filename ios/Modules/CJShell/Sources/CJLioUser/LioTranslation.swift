@@ -492,6 +492,66 @@ enum LioTranslationCopy {
         }
     }
 
+    static func scanTab(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Scan"
+        case .chinese: "扫描"
+        case .french: "Scanner"
+        case .japanese: "スキャン"
+        case .russian: "Скан"
+        case .spanish: "Escanear"
+        case .korean: "스캔"
+        }
+    }
+
+    static func quickPhotoScan(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Photo"
+        case .chinese: "拍照译"
+        case .french: "Photo"
+        case .japanese: "写真"
+        case .russian: "Фото"
+        case .spanish: "Foto"
+        case .korean: "사진"
+        }
+    }
+
+    static func quickLibraryScan(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Library"
+        case .chinese: "相册译"
+        case .french: "Galerie"
+        case .japanese: "写真選ぶ"
+        case .russian: "Галерея"
+        case .spanish: "Galería"
+        case .korean: "앨범"
+        }
+    }
+
+    static func quickMenuScan(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Menu"
+        case .chinese: "扫菜单"
+        case .french: "Menu"
+        case .japanese: "メニュー"
+        case .russian: "Меню"
+        case .spanish: "Menú"
+        case .korean: "메뉴"
+        }
+    }
+
+    static func quickScanHint(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Snap signs, labels or menus"
+        case .chinese: "拍路牌、标签或菜单，图中直译"
+        case .french: "Scannez panneaux, étiquettes ou menus"
+        case .japanese: "看板・ラベル・メニューを撮影して翻訳"
+        case .russian: "Снимайте вывески, этикетки или меню"
+        case .spanish: "Escanea carteles, etiquetas o menús"
+        case .korean: "표지판·라벨·메뉴를 찍어 번역"
+        }
+    }
+
     static func askLioPrefix(_ language: LioLanguage) -> String {
         switch language {
         case .english: "About this translation: "

@@ -939,31 +939,31 @@ enum LioCatalogCardCopy {
         LioShowCardI18n.text(language, en: "Show", zh: "出示", fr: "Montrer", ja: "見せる", ru: "Показать", es: "Mostrar", ko: "보여주기")
     }
     static func saveToMyCards(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Save to My Cards", zh: "存到我的卡片", fr: "Enregistrer dans Mes cartes", ja: "マイカードに保存", ru: "Сохранить в «Мои карточки»", es: "Guardar en Mis tarjetas", ko: "내 카드에 저장")
+        LioShowCardI18n.text(language, en: "Save to Chinese Cards", zh: "存到中文出示卡", fr: "Enregistrer dans Cartes en chinois", ja: "提示用中国語カードに保存", ru: "Сохранить в «Карточки на китайском»", es: "Guardar en Tarjetas en chino", ko: "중국어 제시 카드에 저장")
     }
     static func savedToMyCards(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Saved to My Cards", zh: "已存到我的卡片", fr: "Enregistré dans Mes cartes", ja: "マイカードに保存済み", ru: "Сохранено в «Мои карточки»", es: "Guardado en Mis tarjetas", ko: "내 카드에 저장됨")
+        LioShowCardI18n.text(language, en: "Saved to Chinese Cards", zh: "已存到中文出示卡", fr: "Enregistré dans Cartes en chinois", ja: "提示用中国語カードに保存済み", ru: "Сохранено в «Карточки на китайском»", es: "Guardado en Tarjetas en chino", ko: "중국어 제시 카드에 저장됨")
     }
     static func savePhraseFailedNotice(_ language: LioLanguage) -> String {
         LioShowCardI18n.text(
             language,
-            en: "Not saved to My Cards. Please try again.",
-            zh: "未能存到「我的卡片」，请重试。",
-            fr: "Non enregistré dans Mes cartes. Veuillez réessayer.",
-            ja: "マイカードに保存できませんでした。もう一度お試しください。",
-            ru: "Не сохранено в «Мои карточки». Попробуйте ещё раз.",
-            es: "No se guardó en Mis tarjetas. Inténtelo de nuevo.",
-            ko: "내 카드에 저장되지 않았습니다. 다시 시도해 주세요."
+            en: "Not saved to Chinese Cards. Please try again.",
+            zh: "未能存到「中文出示卡」，请重试。",
+            fr: "Non enregistré dans Cartes en chinois. Veuillez réessayer.",
+            ja: "提示用中国語カードに保存できませんでした。もう一度お試しください。",
+            ru: "Не сохранено в «Карточки на китайском». Попробуйте ещё раз.",
+            es: "No se guardó en Tarjetas en chino. Inténtelo de nuevo.",
+            ko: "중국어 제시 카드에 저장되지 않았습니다. 다시 시도해 주세요."
         )
     }
     static func savePhraseConfirmTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Save to My Cards?", zh: "存到「我的卡片」？", fr: "Enregistrer dans Mes cartes ?", ja: "マイカードに保存しますか？", ru: "Сохранить в «Мои карточки»?", es: "¿Guardar en Mis tarjetas?", ko: "내 카드에 저장할까요?")
+        LioShowCardI18n.text(language, en: "Save to Chinese Cards?", zh: "存到「中文出示卡」？", fr: "Enregistrer dans Cartes en chinois ?", ja: "提示用中国語カードに保存しますか？", ru: "Сохранить в «Карточки на китайском»?", es: "¿Guardar en Tarjetas en chino?", ko: "중국어 제시 카드에 저장할까요?")
     }
     static func savePhraseConfirmMessage(_ language: LioLanguage) -> String {
         LioShowCardI18n.text(
             language,
             en: "Saves this phrase on this device only. It will not be added to Lio’s memory.",
-            zh: "仅保存在本机「我的卡片」，不会写入 Lio 的长期记忆。",
+            zh: "仅保存在本机「中文出示卡」，不会写入 Lio 的长期记忆。",
             fr: "Enregistre cette phrase uniquement sur cet appareil. Elle ne sera pas ajoutée à la mémoire de Lio.",
             ja: "このフレーズはこの端末にのみ保存され、Lioの記憶には追加されません。",
             ru: "Сохраняет фразу только на этом устройстве. Она не добавляется в память Lio.",

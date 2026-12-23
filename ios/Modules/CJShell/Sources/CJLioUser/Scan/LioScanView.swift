@@ -9,6 +9,7 @@ struct LioScanView: View {
     let language: LioLanguage
     let dependencies: LioScanDependencies
     @Bindable var session: LioScanSession
+    var embedded: Bool = false
     var isCurrent: @MainActor () -> Bool = { true }
 
     @Environment(\.lioConsent) private var consent
@@ -25,16 +26,19 @@ struct LioScanView: View {
     @State private var previewImage: UIImage?
     @State private var previewAssetID: UUID?
     @State private var previewDecodeFailed = false
+    @State private var showsGiftWithoutPhoto = false
 
     init(
         language: LioLanguage,
         session: LioScanSession,
         dependencies: LioScanDependencies,
+        embedded: Bool = false,
         isCurrent: @escaping @MainActor () -> Bool = { true }
     ) {
         self.language = language
         self.session = session
         self.dependencies = dependencies
+        self.embedded = embedded
         self.isCurrent = isCurrent
     }
 
@@ -46,6 +50,11 @@ struct LioScanView: View {
     }
 
     var body: some View {
+        scanBodyWithLifecycle
+            .modifier(LioScanChromeModifier(embedded: embedded, title: LioScanCopy.navigationTitle(language)))
+    }
+
+    private var scanBodyWithLifecycle: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 modePicker
@@ -54,6 +63,9 @@ struct LioScanView: View {
                     modeWorkspace(asset)
                 } else {
                     captureCard
+                    if session.mode == .shop {
+                        shopGiftShortcutCard
+                    }
                 }
                 if let notice = session.lastNotice ?? mediaError {
                     noticeBanner(notice.message(language), opensSettings: false)
@@ -62,10 +74,7 @@ struct LioScanView: View {
             .padding(LioTheme.Spacing.md)
         }
         .foregroundStyle(LioTheme.ink)
-        .lioPageCanvas()
         .tint(LioTheme.vermilion)
-        .navigationTitle(LioScanCopy.navigationTitle(language))
-        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             refreshPermissionState()
             if !consent.allowsAIProcessing || !isCurrent() {
@@ -80,12 +89,17 @@ struct LioScanView: View {
         .onChange(of: session.mode) { _, nextMode in
             if nextMode == .shop {
                 ensureShopOCRIfNeeded()
+            } else {
+                showsGiftWithoutPhoto = false
             }
         }
         .onChange(of: session.asset?.id) { _, newID in
             shopOCRGate.cancel()
             attemptedShopOCRAssetID = nil
             sheetState.handleAssetChange(newAssetID: newID)
+            if newID != nil {
+                showsGiftWithoutPhoto = false
+            }
             if newID == nil {
                 previewImage = nil
                 previewAssetID = nil
@@ -571,9 +585,40 @@ struct LioScanView: View {
         session.updatePermissionState(state)
     }
 
+    private var shopGiftShortcutCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Button {
+                showsGiftWithoutPhoto.toggle()
+            } label: {
+                HStack {
+                    Label(LioShopSubpanel.gift.title(language), systemImage: "gift")
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.ink)
+                    Spacer()
+                    Image(systemName: showsGiftWithoutPhoto ? "chevron.up" : "chevron.down")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.scan.shop.gift.shortcut")
+
+            if showsGiftWithoutPhoto {
+                LioShopGiftView(language: language, draft: shopDraftBinding)
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
     private func revokeAndClear() {
         cameraPresented = false
         photoPickerPresented = false
+        showsGiftWithoutPhoto = false
         sheetState.dismissAll()
         pickerItem = nil
         cameraRequest = nil
@@ -741,6 +786,23 @@ struct LioScanView: View {
         case .denied: .denied
         case .restricted: .restricted
         @unknown default: .unknown
+        }
+    }
+}
+
+private struct LioScanChromeModifier: ViewModifier {
+    let embedded: Bool
+    let title: String
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if embedded {
+            content
+        } else {
+            content
+                .lioPageCanvas()
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

@@ -37,6 +37,8 @@ struct LioTextTranslationView: View {
     var faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild
     /// Default-off 7-language rollout gate (`[.english, .chinese]` until enabled).
     var i18nPolicy: LioI18nPolicy = .defaultPolicy
+    /// Optional embedded Scan builder (merged into unified Translate; nil keeps standalone/offline translation).
+    var scanBuilder: (@MainActor (LioScanMode) -> AnyView)? = nil
     @State private var source: LioTranslationLanguage
     @State private var target: LioTranslationLanguage
     @State private var input = ""
@@ -45,7 +47,10 @@ struct LioTextTranslationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.self) private var environment
     @State private var presentation = LioTranslationPresentation()
-    @State private var surfaceMode: LioTranslationSurfaceMode = .translate
+    @State private var activePane: LioTranslationPane = .translate
+    @State private var scanInitialMode: LioScanMode = .askLio
+    @State private var scanLaunchID = UUID()
+    @State private var requestedImageAction: LioTranslationImageAction?
     @State private var voicePrompt: LioVoicePrompt?
     @State private var inputNotice: LioTranslationInputNotice?
     @Environment(\.openURL) private var openURL
@@ -77,7 +82,8 @@ struct LioTextTranslationView: View {
         relay: LioRelayTranslationClient?,
         onPhoneOnly: Bool = false,
         faceToFaceEnabled: Bool = LioFaceToFaceFeature.enabledInBuild,
-        i18nPolicy: LioI18nPolicy = .defaultPolicy
+        i18nPolicy: LioI18nPolicy = .defaultPolicy,
+        scanBuilder: (@MainActor (LioScanMode) -> AnyView)? = nil
     ) {
         self.language = language
         self.history = history
@@ -87,6 +93,7 @@ struct LioTextTranslationView: View {
         self.onPhoneOnly = onPhoneOnly
         self.faceToFaceEnabled = faceToFaceEnabled
         self.i18nPolicy = i18nPolicy
+        self.scanBuilder = scanBuilder
         let pair = LioTranslationLanguage.defaultPair(for: language, policy: i18nPolicy)
         _source = State(initialValue: pair.source)
         _target = State(initialValue: pair.target)
@@ -141,36 +148,53 @@ struct LioTextTranslationView: View {
         )
     }
 
-    private var activeSurfaceMode: LioTranslationSurfaceMode {
-        LioTranslationSurfaceGate.effectiveMode(
-            surfaceMode,
-            flagEnabled: faceToFaceEnabled,
+    private var showsScan: Bool {
+        scanBuilder != nil && !onPhoneOnly
+    }
+
+    private var availablePanes: [LioTranslationPane] {
+        LioUnifiedTranslationPaneGate.availablePanes(
+            faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
-            onPhoneOnly: onPhoneOnly
+            onPhoneOnly: onPhoneOnly,
+            hasScan: scanBuilder != nil
         )
+    }
+
+    private var effectivePane: LioTranslationPane {
+        LioUnifiedTranslationPaneGate.effectivePane(
+            activePane,
+            faceToFaceEnabled: faceToFaceEnabled,
+            hasRelay: relay != nil,
+            onPhoneOnly: onPhoneOnly,
+            hasScan: scanBuilder != nil
+        )
+    }
+
+    private var activeNavigationTitle: String {
+        switch effectivePane {
+        case .translate: translationTitle
+        case .faceToFace: LioFaceToFaceCopy.title(language)
+        case .scan: LioScanCopy.navigationTitle(language)
+        }
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            if showsFaceToFace {
-                surfaceSwitcher
+            if availablePanes.count > 1 {
+                unifiedPaneSwitcher
             }
-            if activeSurfaceMode == .faceToFace {
-                LioFaceToFaceView(language: language, history: history, enabled: enabled,
-                                  isCurrent: isCurrent, relay: relay, embedded: true)
-            } else {
-                translateContent
-            }
+            activePaneContent
         }
         // R1 (#2678): the same canvas as the Tools tab the page opens from.
         .lioPageCanvas()
-        .navigationTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
+        .navigationTitle(activeNavigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                toolbarTitle(activeSurfaceMode == .faceToFace ? LioFaceToFaceCopy.title(language) : translationTitle)
+                toolbarTitle(activeNavigationTitle)
             }
-            if activeSurfaceMode == .translate {
+            if effectivePane == .translate {
                 ToolbarItem(placement: .topBarTrailing) {
                     if editingText {
                         Button(LioTranslationCopy.done(language)) { editingText = false }
@@ -190,19 +214,22 @@ struct LioTextTranslationView: View {
                 }
             }
         }
-        .onChange(of: surfaceMode) { _, next in
-            if next == .faceToFace {
-                guard showsFaceToFace else {
-                    surfaceMode = .translate
-                    return
-                }
-                editingText = false
-                resetResult()
+        .onChange(of: activePane) { _, next in
+            guard next != .translate else { return }
+            if next == .faceToFace && !showsFaceToFace {
+                activePane = .translate
+                return
             }
+            if next == .scan && !showsScan {
+                activePane = .translate
+                return
+            }
+            editingText = false
+            resetResult()
         }
-        .onChange(of: showsFaceToFace) { _, available in
-            if !available {
-                surfaceMode = .translate
+        .onChange(of: availablePanes) { _, panes in
+            if !panes.contains(activePane) {
+                activePane = .translate
             }
         }
         .sheet(isPresented: historyPresented) { historySheet }
@@ -249,10 +276,27 @@ struct LioTextTranslationView: View {
         "\(translatesOnPhone):\(source.rawValue):\(target.rawValue)"
     }
 
-    private var surfaceSwitcher: some View {
-        Picker(LioTranslationCopy.surfaceMode(language), selection: $surfaceMode) {
-            Text(LioTranslationCopy.translateTab(language)).tag(LioTranslationSurfaceMode.translate)
-            Text(LioFaceToFaceCopy.title(language)).tag(LioTranslationSurfaceMode.faceToFace)
+    @ViewBuilder
+    private var activePaneContent: some View {
+        switch effectivePane {
+        case .translate:
+            translateContent
+        case .faceToFace:
+            LioFaceToFaceView(language: language, history: history, enabled: enabled,
+                              isCurrent: isCurrent, relay: relay, embedded: true)
+        case .scan:
+            if let scanBuilder {
+                scanBuilder(scanInitialMode)
+                    .id(scanLaunchID)
+            }
+        }
+    }
+
+    private var unifiedPaneSwitcher: some View {
+        Picker(LioTranslationCopy.surfaceMode(language), selection: $activePane) {
+            ForEach(availablePanes) { pane in
+                Text(paneTitle(pane)).tag(pane)
+            }
         }
         .pickerStyle(.segmented)
         .padding(.horizontal, 18)
@@ -261,10 +305,19 @@ struct LioTextTranslationView: View {
         .accessibilityIdentifier("lio.translation.surface-mode")
     }
 
+    private func paneTitle(_ pane: LioTranslationPane) -> String {
+        switch pane {
+        case .translate: LioTranslationCopy.translateTab(language)
+        case .faceToFace: LioFaceToFaceCopy.title(language)
+        case .scan: LioTranslationCopy.scanTab(language)
+        }
+    }
+
     private var translateContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 languages
+                quickScanBar
                 resultArea
             }
             .padding(18)
@@ -385,7 +438,7 @@ struct LioTextTranslationView: View {
                                          isCurrent: captureIsCurrent, onImage: { data in
                     guard captureIsCurrent() else { return }
                     begin(.photo(data))
-                }, notice: $inputNotice)
+                }, notice: $inputNotice, requestedAction: $requestedImageAction)
                 TextField(LioTranslationCopy.inputPlaceholder(language),
                           text: $input, axis: .vertical)
                     .lineLimit(1...5)
@@ -438,6 +491,73 @@ struct LioTextTranslationView: View {
                 .accessibilityHidden(true)
         }
         .onChange(of: input) { _, _ in inputNotice = nil }
+    }
+
+    private var quickScanBar: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(LioTranslationCopy.quickScanHint(language))
+                .font(.caption)
+                .foregroundStyle(LioTheme.inkSecondary)
+            HStack(spacing: 8) {
+                quickScanButton(
+                    title: LioTranslationCopy.quickPhotoScan(language),
+                    symbol: "camera.fill",
+                    identifier: "lio.translation.quick.photo",
+                    enabled: captureEnabled
+                ) {
+                    editingText = false
+                    requestedImageAction = .camera
+                }
+                quickScanButton(
+                    title: LioTranslationCopy.quickLibraryScan(language),
+                    symbol: "photo.on.rectangle",
+                    identifier: "lio.translation.quick.library",
+                    enabled: captureEnabled
+                ) {
+                    editingText = false
+                    requestedImageAction = .library
+                }
+                if showsScan {
+                    quickScanButton(
+                        title: LioTranslationCopy.quickMenuScan(language),
+                        symbol: "fork.knife",
+                        identifier: "lio.translation.quick.menu",
+                        enabled: enabled
+                    ) {
+                        editingText = false
+                        scanInitialMode = .menu
+                        scanLaunchID = UUID()
+                        activePane = .scan
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("lio.translation.quick-scan")
+    }
+
+    private func quickScanButton(
+        title: String,
+        symbol: String,
+        identifier: String,
+        enabled: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(enabled ? LioGlassPalette.ink : LioTheme.inkSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(LioGlassPalette.tint.opacity(0.95), in: Capsule())
+                .overlay {
+                    Capsule().stroke(LioTheme.hairline, lineWidth: 0.75)
+                }
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.55)
+        .accessibilityIdentifier(identifier)
     }
 
     @ViewBuilder
@@ -1030,6 +1150,49 @@ extension LioFaceToFaceFeature {
 enum LioTranslationSurfaceMode: String, CaseIterable, Identifiable, Sendable {
     case translate, faceToFace
     var id: String { rawValue }
+}
+
+enum LioTranslationPane: String, CaseIterable, Identifiable, Sendable {
+    case translate, faceToFace, scan
+    var id: String { rawValue }
+}
+
+enum LioUnifiedTranslationPaneGate {
+    static func availablePanes(
+        faceToFaceEnabled: Bool,
+        hasRelay: Bool,
+        onPhoneOnly: Bool,
+        hasScan: Bool
+    ) -> [LioTranslationPane] {
+        var panes: [LioTranslationPane] = [.translate]
+        if LioTranslationSurfaceGate.showsFaceToFace(
+            flagEnabled: faceToFaceEnabled,
+            hasRelay: hasRelay,
+            onPhoneOnly: onPhoneOnly
+        ) {
+            panes.append(.faceToFace)
+        }
+        if hasScan && !onPhoneOnly {
+            panes.append(.scan)
+        }
+        return panes
+    }
+
+    static func effectivePane(
+        _ requested: LioTranslationPane,
+        faceToFaceEnabled: Bool,
+        hasRelay: Bool,
+        onPhoneOnly: Bool,
+        hasScan: Bool
+    ) -> LioTranslationPane {
+        let panes = availablePanes(
+            faceToFaceEnabled: faceToFaceEnabled,
+            hasRelay: hasRelay,
+            onPhoneOnly: onPhoneOnly,
+            hasScan: hasScan
+        )
+        return panes.contains(requested) ? requested : .translate
+    }
 }
 
 enum LioTranslationSurfaceGate {

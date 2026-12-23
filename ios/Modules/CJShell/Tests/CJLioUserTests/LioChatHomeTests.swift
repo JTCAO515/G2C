@@ -95,18 +95,21 @@ struct LioChatHomeTests {
         ])
     }
 
-    @Test func toolkitSixQuickSlotsPicksAndCategoryIsolation() {
+    @Test func toolkitSixQuickSlotsPicksAndCompactGridIsolation() {
         #expect(LioToolkitLayout.QuickSlot.allCases.map { $0.title(.english) } == [
-            "Scan", "Translate", "Ride", "Transport", "Roadbook", "Nearby"
+            "Translate", "Shop", "Ride", "Transport", "Roadbook", "Nearby"
         ])
         #expect(LioToolkitLayout.QuickSlot.allCases.map { $0.title(.chinese) } == [
-            "扫一扫", "翻译", "打车", "交通", "路书", "附近"
+            "翻译", "购物", "打车", "交通", "路书", "附近"
         ])
 
         let withoutTransport: Set<LioTool> = [.scan, .translation, .taxi, .metro, .roadbook, .nearby]
         #expect(LioToolkitLayout.QuickSlot.transport.tool(visible: withoutTransport) == .metro)
-        #expect(LioToolkitLayout.QuickSlot.scan.route(visible: withoutTransport)?.tool == .scan)
         #expect(LioToolkitLayout.QuickSlot.translate.route(visible: withoutTransport)?.tool == .translation)
+        let shopRoute = LioToolkitLayout.QuickSlot.shop.route(visible: withoutTransport)
+        #expect(shopRoute?.tool == .scan)
+        #expect(shopRoute?["mode"] == "shop")
+        #expect(LioToolkitLayout.QuickSlot.shop.identifier(visible: withoutTransport) == "lio.tools.shop")
         #expect(LioToolkitLayout.QuickSlot.ride.route(visible: withoutTransport)?.tool == .taxi)
         #expect(LioToolkitLayout.QuickSlot.roadbook.route(visible: withoutTransport)?.tool == .roadbook)
         #expect(LioToolkitLayout.QuickSlot.nearby.route(visible: withoutTransport)?.tool == .nearby)
@@ -122,17 +125,29 @@ struct LioChatHomeTests {
 
         let visible: [LioTool] = [
             .showCards, .translation, .faceToFace, .taxi, .metro, .transport, .hotels, .nearby,
-            .convenience, .money, .payment, .currency, .returnHotel, .roadbook, .localSupport, .scan, .picks
+            .menuOrder, .attractionBooking, .reminders, .convenience, .money, .payment, .currency,
+            .returnHotel, .roadbook, .localSupport, .scan, .picks
         ]
+        let compact = LioToolkitLayout.compactTools(visible: visible)
+        #expect(compact == [
+            .payment, .currency, .menuOrder, .attractionBooking,
+            .showCards, .faceToFace, .reminders, .convenience, .localSupport
+        ])
+        #expect(compact.map { LioToolkitLayout.compactTitle($0, language: .english) } == [
+            "Pay", "FX", "Menu", "Tickets", "Cards", "Face-to-Face", "Reminders", "Essentials", "SOS"
+        ])
+        #expect(!compact.contains(.metro), "Metro is merged into Transport and not duplicated below")
+        #expect(!compact.contains(.returnHotel))
+        #expect(!compact.contains(.hotels))
+        for tool in compact {
+            #expect(!LioToolkitLayout.compactTitle(tool, language: .chinese).isEmpty)
+            #expect(!LioToolkitLayout.compactSymbol(tool).isEmpty)
+        }
         let sections = LioToolkitLayout.sections(visible: visible)
-        let money = sections.first { $0.id == .money }
-        #expect(money?.tools == [.payment, .currency])
-        let help = sections.first { $0.id == .help }
-        #expect(help?.tools == [.convenience, .localSupport])
         let allSectionTools = sections.flatMap(\.tools)
+        #expect(!allSectionTools.contains(.metro))
         #expect(!allSectionTools.contains(.returnHotel))
         #expect(!allSectionTools.contains(.hotels))
-        #expect(allSectionTools.contains(.metro), "Metro remains directly accessible when Transport occupies the quick slot")
     }
 
     @Test func welcomeEntriesAreSkippableAndHiddenOnRestoredHistory() {

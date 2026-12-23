@@ -530,10 +530,37 @@ extension LioToolContext {
 
     @ViewBuilder fileprivate func translationPage() -> some View {
         if aiProcessingAllowed {
-            LioTextTranslationView(language: language, history: translationHistory,
-                                   enabled: enabled, isCurrent: {
-                UIApplication.shared.applicationState != .background && sessionIsCurrent()
-            }, relay: translationRelay)
+            let language = language
+            let menuService = menuService
+            let translationRelay = translationRelay
+            let translationHistory = translationHistory
+            let aiProcessingAllowed = aiProcessingAllowed
+            let sessionIsCurrent = sessionIsCurrent
+            LioTextTranslationView(
+                language: language,
+                history: translationHistory,
+                enabled: enabled,
+                isCurrent: {
+                    UIApplication.shared.applicationState != .background && sessionIsCurrent()
+                },
+                relay: translationRelay,
+                scanBuilder: { mode in
+                    AnyView(
+                        LioScanHostView(
+                            language: language,
+                            initialMode: mode,
+                            menuService: menuService,
+                            translationRelay: translationRelay,
+                            translationHistory: translationHistory,
+                            aiProcessingAllowed: aiProcessingAllowed,
+                            embedded: true,
+                            isCurrent: {
+                                UIApplication.shared.applicationState != .background && sessionIsCurrent()
+                            }
+                        )
+                    )
+                }
+            )
         } else {
             LioAIOffNotice(language: language)
         }
@@ -608,7 +635,7 @@ extension LioToolContext {
 
 /// Stateful host for `LioScanView` so parent SwiftUI re-renders never recreate `LioScanSession`
 /// and drop the selected photo, crop region, drafts, or in-flight request token.
-private struct LioScanHostView: View {
+struct LioScanHostView: View {
     @MainActor private final class Gate {
         var aiProcessingAllowed: Bool
         var isCurrent: () -> Bool
@@ -629,6 +656,7 @@ private struct LioScanHostView: View {
     let translationRelay: LioRelayTranslationClient?
     let translationHistory: LioTranslationHistory?
     let aiProcessingAllowed: Bool
+    let embedded: Bool
     let isCurrent: @MainActor () -> Bool
     @State private var session: LioScanSession
     @State private var gate: Gate
@@ -640,6 +668,7 @@ private struct LioScanHostView: View {
         translationRelay: LioRelayTranslationClient?,
         translationHistory: LioTranslationHistory?,
         aiProcessingAllowed: Bool,
+        embedded: Bool = false,
         isCurrent: @escaping @MainActor () -> Bool
     ) {
         self.language = language
@@ -647,6 +676,7 @@ private struct LioScanHostView: View {
         self.translationRelay = translationRelay
         self.translationHistory = translationHistory
         self.aiProcessingAllowed = aiProcessingAllowed
+        self.embedded = embedded
         self.isCurrent = isCurrent
         _session = State(initialValue: LioScanSession(initialMode: initialMode))
         _gate = State(initialValue: Gate(aiProcessingAllowed: aiProcessingAllowed, isCurrent: isCurrent))
@@ -736,6 +766,7 @@ private struct LioScanHostView: View {
             language: language,
             session: session,
             dependencies: dependencies,
+            embedded: embedded,
             isCurrent: isCurrent
         )
     }

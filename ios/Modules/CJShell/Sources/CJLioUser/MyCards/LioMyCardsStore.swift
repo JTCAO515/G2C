@@ -4,6 +4,36 @@ import Foundation
 import Observation
 import SwiftUI
 
+/// Seven-language display copy for the Chinese Cards wallet (formerly "My Cards").
+/// Keeps storage keys, routes, and accessibility identifiers unchanged for backward compatibility.
+enum LioMyCardsCopy {
+    static let titleCopy = LioMeText(
+        "Chinese Cards", "中文出示卡",
+        fr: "Cartes en chinois",
+        ja: "提示用中国語カード",
+        ru: "Карточки на китайском",
+        es: "Tarjetas en chino",
+        ko: "중국어 제시 카드"
+    )
+
+    static let subtitleCopy = LioMeText(
+        "Hotel address, allergies & phrases", "酒店地址、过敏与常用语",
+        fr: "Adresse d’hôtel, allergies et phrases",
+        ja: "ホテル住所・アレルギー・定型フレーズ",
+        ru: "Адрес отеля, аллергии и фразы",
+        es: "Dirección del hotel, alergias y frases",
+        ko: "호텔 주소, 알레르기 및 자주 쓰는 표현"
+    )
+
+    static func title(_ language: LioLanguage) -> String {
+        titleCopy.value(language)
+    }
+
+    static func subtitle(_ language: LioLanguage) -> String {
+        subtitleCopy.value(language)
+    }
+}
+
 /// Feature gate for the on-device My Cards wallet under Me V2.
 /// Off by default unless `G2CMyCardsEnabled` is set to `"YES"` in Info.plist or explicitly overridden for previews/tests.
 enum LioMyCardsFeature {
