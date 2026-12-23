@@ -4,8 +4,8 @@ import { formatSourceBadge } from '@/lib/v2/scoring';
 import { fmt } from '@/app/ui';
 
 export default async function V2ParetoPage() {
-  const { dataSource, pareto, snapshot } = await loadV2Overview();
-  const badge = formatSourceBadge(dataSource);
+  const { paretoSource, dbSchema, pareto, snapshot } = await loadV2Overview();
+  const badge = formatSourceBadge(paretoSource, dbSchema);
 
   // Pure SVG scatter plot: X = avg_latency_ms (lower better, right -> left or standard left-to-right), Y = hard_accuracy (higher better).
   const width = 640;

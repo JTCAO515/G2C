@@ -5,7 +5,7 @@ import { fmt } from '@/app/ui';
 
 export default async function V2RunDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { dataSource, run, blockedHoldout } = await loadV2RunById(id);
+  const { dataSource, dbSchema, run, blockedHoldout } = await loadV2RunById(id);
 
   if (blockedHoldout) {
     return (
@@ -28,7 +28,7 @@ export default async function V2RunDetailPage({ params }: { params: Promise<{ id
     );
   }
 
-  const badge = formatSourceBadge(dataSource);
+  const badge = formatSourceBadge(dataSource, dbSchema);
   return (
     <div className="v2-page">
       <header className="review-heading">

@@ -352,7 +352,12 @@ export function buildPgPoolConfig(
   return poolConfig;
 }
 
-const g = globalThis as unknown as { __labPool?: Pool; __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
+const g = globalThis as unknown as {
+  __labPool?: Pool;
+  __labRunner?: Promise<Runner>;
+  __labReady?: Promise<void>;
+  __labTxLock?: Promise<void>;
+};
 
 async function makeRunner(): Promise<Runner> {
   const schema = resolveDbSchema(process.env.LAB_DB_SCHEMA);
@@ -438,6 +443,53 @@ async function raw(text: string, params: unknown[] = []): Promise<Row[]> {
 export async function q<T = Row>(text: string, params: unknown[] = []): Promise<T[]> {
   await ready();
   return (await raw(text, params)) as T[];
+}
+
+/** Run multiple SQL statements atomically in a single transaction on Postgres (dedicated client) or PGlite (serialized). */
+export async function withTransaction<T>(fn: (txQuery: <R = Row>(text: string, params?: unknown[]) => Promise<R[]>) => Promise<T>): Promise<T> {
+  await ready();
+  const schema = resolveDbSchema(process.env.LAB_DB_SCHEMA);
+  const pool = g.__labPool;
+  if (process.env.DATABASE_URL && pool) {
+    const client = await pool.connect();
+    let rollbackFailed = false;
+    try {
+      await client.query('begin');
+      if (schema) await client.query(`set local search_path to "${schema}"`);
+      const txQuery = async <R = Row>(text: string, params: unknown[] = []) =>
+        (await client.query<Row>(text, params as any[])).rows as R[];
+      const out = await fn(txQuery);
+      await client.query('commit');
+      return out;
+    } catch (error) {
+      await client.query('rollback').catch(() => {
+        rollbackFailed = true;
+      });
+      throw error;
+    } finally {
+      client.release(rollbackFailed ? true : undefined);
+    }
+  }
+  // Serialize transactions on single-connection PGlite (or stubbed runner) so BEGIN/COMMIT never interleave.
+  const prev = g.__labTxLock ?? Promise.resolve();
+  let releaseLock!: () => void;
+  g.__labTxLock = new Promise<void>((resolve) => { releaseLock = resolve; });
+  await prev;
+  try {
+    await raw('begin');
+    if (schema) await raw(`set local search_path to "${schema}"`);
+    const txQuery = async <R = Row>(text: string, params: unknown[] = []) => (await raw(text, params)) as R[];
+    try {
+      const out = await fn(txQuery);
+      await raw('commit');
+      return out;
+    } catch (error) {
+      await raw('rollback').catch(() => {});
+      throw error;
+    }
+  } finally {
+    releaseLock();
+  }
 }
 
 export async function one<T = Row>(text: string, params: unknown[] = []): Promise<T | undefined> {

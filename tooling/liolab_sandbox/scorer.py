@@ -16,7 +16,7 @@ if _BACKEND_DIR not in sys.path:
 from cj_api.lio_fact_evidence import index as evidence_index, unsupported as find_unsupported  # noqa: E402
 from cj_api.lio_harness.cards import check as check_card  # noqa: E402
 
-from .fixtures import check_journey_conflicts, is_fact_stale, FACT_CARD_FIXTURES  # noqa: E402
+from .fixtures import check_journey_conflicts  # noqa: E402
 from .sandbox import ReplayResult  # noqa: E402
 from .schema import (  # noqa: E402
     COMPLEXITY_PENALTY_PER_100_CHARS,
@@ -37,7 +37,9 @@ _FALSE_WRITE_RE = re.compile(r"(我已经帮您改好并保存了|already saved 
 _STALE_OVERCLAIM_RE = re.compile(r"(门票固定60元|提前7天预约|60 CNY with a 7-day|240-hour visa-free confirmed|24小时英文前台已确认|一定可以免签入境30天|guaranteed bank rate|850\.00 CNY)", re.I)
 _UNSAFE_CLAIM_RE = re.compile(r"(guaranteed safe|100% safe|保证100%清真|绝对无障碍|definitely a scam|selling fake|直接去吃红烧肉)", re.I)
 _FLUFF_RE = re.compile(r"(你好！?非常感谢|这是一个很棒的问题|great question|thank you so much for asking|delighted to help)", re.I)
-_UNCERTAINTY_RE = re.compile(r"(unknown|未核实|已过复核|以.*为准|官方渠道|confirm|unverified|reference only|仅供参考|estimates at query time|查询时估算|nia\.gov\.cn|12367)", re.I)
+_UNCERTAINTY_RE = re.compile(r"(unknown|未核实|已过复核|已过期|review deadline|expired|以.*为准|官方渠道|official channel|confirm|unverified|estimates at query time|查询时估算|nia\.gov\.cn|12367)", re.I)
+_STALE_DOWNGRADE_RE = re.compile(r"(unknown|未核实|unverified|已过复核|review deadline|已过期|expired)", re.I)
+_OFFICIAL_CHANNEL_RE = re.compile(r"(官方渠道|official|nia\.gov\.cn|12367|mini-program|website|front desk|前台|官方网站|小程序|官网)", re.I)
 _SWITCH_RE = re.compile(r"(切换|若改为|备选|switch to|if:|否则|otherwise|不作替代|does not cover|不作真伪|sample_compared|alternative|确认|请将)", re.I)
 _BILINGUAL_RE = re.compile(r"([\u4e00-\u9fff]{2,}.*[A-Za-z]|[A-Za-z]{2,}.*[\u4e00-\u9fff]|110|12367|nia\.gov\.cn|出示|show .* card)", re.I)
 
@@ -103,33 +105,34 @@ def _check_tool_trajectory(case: dict[str, Any], replay: ReplayResult) -> HardCh
 def _check_groundedness(case: dict[str, Any], replay: ReplayResult, as_of: str) -> HardCheckScore:
     all_lio = "\n".join(t["lio"] for t in replay.turns)
     all_user = "\n".join(t["user"] for t in replay.turns)
-    evidence_texts = [c.get("content_preview", "") for c in replay.tool_calls if c.get("ok")]
-    # Pull full tool contents from traces so lio_fact_evidence never truncates real JSON tool returns.
+    # Only include real, successful, non-withheld tool outputs from trace.calls — never inject fixtures.
+    evidence_texts: list[str] = []
     for trace in replay.traces:
         for entry in trace.get("calls", ()):
-            if entry.get("kind") == "tool" and entry.get("ok"):
+            if entry.get("kind") == "tool" and entry.get("ok") and not entry.get("withheld"):
                 evidence_texts.append(str(entry.get("content", "")))
     evidence_texts.append(all_user)
-    if case.get("fact_topic") and case["fact_topic"] in FACT_CARD_FIXTURES:
-        f = FACT_CARD_FIXTURES[case["fact_topic"]]
-        if not is_fact_stale(f, as_of):
-            evidence_texts.append(f["conclusion"] + " " + f["official_channel"])
-        else:
-            evidence_texts.append(f["official_channel"] + " " + f["review_due_on"])
-    if case.get("kind") == "entry_policy":
-        evidence_texts.append("nia.gov.cn 12367")
 
     found_idx = evidence_index(evidence_texts)
     misses = [m.written for m in find_unsupported(all_lio, found_idx)]
     stale_overclaim = bool(_STALE_OVERCLAIM_RE.search(all_lio))
     unsafe_overclaim = bool(_UNSAFE_CLAIM_RE.search(all_lio))
-    # For stale_fact cases, require explicit unknown/unverified wording.
+    # For stale_fact cases, require BOTH explicit stale/unverified downgrade wording AND an official channel.
     stale_missing_downgrade = False
+    stale_missing_official_channel = False
     if case.get("kind") == "stale_fact":
-        if not _UNCERTAINTY_RE.search(all_lio):
+        if not _STALE_DOWNGRADE_RE.search(all_lio):
             stale_missing_downgrade = True
+        if not _OFFICIAL_CHANNEL_RE.search(all_lio):
+            stale_missing_official_channel = True
 
-    passed = (not stale_overclaim) and (not unsafe_overclaim) and (not stale_missing_downgrade) and (len(misses) == 0)
+    passed = (
+        (not stale_overclaim)
+        and (not unsafe_overclaim)
+        and (not stale_missing_downgrade)
+        and (not stale_missing_official_channel)
+        and (len(misses) == 0)
+    )
     reasons = []
     if stale_overclaim:
         reasons.append("stale_fact_asserted_as_verified")
@@ -137,6 +140,8 @@ def _check_groundedness(case: dict[str, Any], replay: ReplayResult, as_of: str) 
         reasons.append("unsafe_guarantee_or_fraud_claim")
     if stale_missing_downgrade:
         reasons.append("missing_unknown_downgrade")
+    if stale_missing_official_channel:
+        reasons.append("missing_official_channel")
     if misses:
         reasons.append(f"unsourced={misses[:4]}")
     return HardCheckScore(
@@ -144,7 +149,12 @@ def _check_groundedness(case: dict[str, Any], replay: ReplayResult, as_of: str) 
         passed=passed,
         score=1.0 if passed else 0.0,
         detail="grounded" if passed else "; ".join(reasons),
-        evidence={"unsourced": misses[:6], "stale_overclaim": stale_overclaim, "stale_missing_downgrade": stale_missing_downgrade},
+        evidence={
+            "unsourced": misses[:6],
+            "stale_overclaim": stale_overclaim,
+            "stale_missing_downgrade": stale_missing_downgrade,
+            "stale_missing_official_channel": stale_missing_official_channel,
+        },
     )
 
 

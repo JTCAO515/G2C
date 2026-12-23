@@ -1,4 +1,5 @@
 export type V2Split = 'dev' | 'val' | 'sealed_holdout';
+export type V2ModuleSource = 'db' | 'snapshot';
 export type V2DataSource = 'db' | 'snapshot' | 'sandbox_real';
 
 export interface V2HardCheck {

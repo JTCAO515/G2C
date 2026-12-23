@@ -9,6 +9,10 @@ export async function GET() {
   return Response.json(
     {
       data_source: data.dataSource,
+      runs_source: data.runsSource,
+      pareto_source: data.paretoSource,
+      holdout_source: data.holdoutSource,
+      db_schema: data.dbSchema,
       sandbox_version: data.snapshot.sandbox_version,
       harness_version: data.snapshot.harness_version,
       as_of: data.snapshot.as_of,

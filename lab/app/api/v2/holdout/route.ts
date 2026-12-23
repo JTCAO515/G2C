@@ -10,7 +10,9 @@ export async function GET() {
   return Response.json(
     {
       blind_mode: true,
-      data_source: data.dataSource,
+      data_source: data.holdoutSource,
+      holdout_source: data.holdoutSource,
+      db_schema: data.dbSchema,
       isolation: data.snapshot.isolation,
       holdout_gates: data.holdoutGates.map((g) => stripHoldoutGate(g as unknown as Record<string, unknown>)),
     },

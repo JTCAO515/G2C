@@ -16,7 +16,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
     { href: '/v2/runs', label: '沙盒回放', hint: '多轮模拟用户、工具轨迹、终态 diff 与卡片校验' },
     { href: '/v2/pareto', label: '帕累托前沿', hint: '硬准确性 / 安全 / 延迟 / 成本 / 复杂度多目标对比' },
     { href: '/v2/holdout', label: '盲测门禁', hint: 'Sealed Holdout 防泄露校验与脱敏汇总门禁' },
-    { href: '/v1', label: '1.0 归档', hint: '只读保留所有旧版题库、50 题复测与 Harness 报告' },
+    { href: '/v1', label: '1.0 总览', hint: '保留原 1.0 总览、运行控制及全部旧版题库/复测/Harness 子路由' },
   ];
   return (
     <>

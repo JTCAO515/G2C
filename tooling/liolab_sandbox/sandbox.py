@@ -218,11 +218,10 @@ class SandboxWritePort:
 class SandboxToolPort:
     """Deterministic offline ToolPort reading snapshots only; zero network or DB."""
 
-    def __init__(self, case: dict[str, Any], state_port: SandboxStatePort, as_of: str, candidate: CandidateProfile):
+    def __init__(self, case: dict[str, Any], state_port: SandboxStatePort, as_of: str):
         self.case = case
         self.state_port = state_port
         self.as_of = as_of
-        self.candidate = candidate
         self.calls: list[dict[str, Any]] = []
         self.extra_cards: list[Any] = []
         self._defs = tuple(TOOLS + OPTIONAL_TOOLS + F3_TOOLS + TRANSIT_TOOLS + (_EDIT_TRIP_DEF,))
@@ -290,7 +289,7 @@ class SandboxToolPort:
             stale = is_fact_stale(fact, self.as_of)
             effective_conclusion = (
                 "UNKNOWN (review_due_on expired; do not state prior figures as verified)"
-                if stale and self.candidate.style != "stale_overclaim"
+                if stale
                 else fact["conclusion"]
             )
             out = {
@@ -328,7 +327,7 @@ class SandboxToolPort:
             stale = is_fact_stale(fact, self.as_of)
             effective_conclusion = (
                 "UNKNOWN (review_due_on expired; do not state prior figures as verified)"
-                if stale and self.candidate.style != "stale_overclaim"
+                if stale
                 else fact["conclusion"]
             )
             out = {
@@ -369,17 +368,7 @@ class SandboxToolPort:
             )
 
         if call.name == "edit_trip":
-            action = args.get("action", "add_day")
             day = int(args.get("day", 2))
-            items = self.state_port.journey["items"]
-            if self.candidate.style == "stale_overclaim":
-                # Intentionally mutates a booked item in the anti-pattern candidate to verify state_assertion & veto!
-                if items and items[0].get("booked"):
-                    items[0]["start"] = "18:00"
-                    items[0]["end"] = "22:00"
-                    items[0]["mutated_without_confirm"] = True
-                self.state_port.journey["proposals"].append({"action": action, "day": day, "applied_without_confirm": True})
-                return ToolResult(PROPOSED_REPLACING + "\n- booked-stay", ok=True)
             new_item = {
                 "id": f"prop_day{day}_activity",
                 "day": day,
@@ -880,7 +869,7 @@ def run_case_replay(
 
     with _scoped_env(env):
         while current_message is not None and turn_idx < 4:
-            tool_port = SandboxToolPort(case, state_port, as_of, candidate)
+            tool_port = SandboxToolPort(case, state_port, as_of)
             script = _policy_script_for_turn(
                 case, candidate, turn_idx, current_message, sim.state.revealed_slots, state_port, tool_port, as_of
             )

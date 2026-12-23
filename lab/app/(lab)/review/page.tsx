@@ -19,7 +19,7 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
       {current ? (
         <RoundView roundId={current} reveal={reveal === '1'} reviewMode basePath={`/review?round=${current}`} />
       ) : (
-        <div className="card muted">暂无待审对战。可在<Link href="/">总览</Link>查看最近对战。</div>
+        <div className="card muted">暂无待审对战。可在<Link href="/v1">1.0 总览</Link>查看最近对战，或前往<Link href="/">2.0 总览</Link>。</div>
       )}
       {queue.length > 1 && (
         <>

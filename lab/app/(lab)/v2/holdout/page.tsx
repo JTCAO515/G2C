@@ -3,8 +3,9 @@ import { HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v
 import { fmt } from '@/app/ui';
 
 export default async function V2HoldoutPage() {
-  const { dataSource, snapshot, holdoutGates } = await loadV2Overview();
-  const badge = formatSourceBadge(dataSource);
+  const { holdoutSource, dbSchema, snapshot, holdoutGates } = await loadV2Overview();
+  const badge = formatSourceBadge(holdoutSource, dbSchema);
+  const primaryGate = holdoutGates.find((g) => g.candidate_id === snapshot.primary_candidate_id) ?? holdoutGates[0];
   const iso = snapshot.isolation;
   const isoOk = isHoldoutLeakFree(iso);
 
@@ -109,8 +110,8 @@ export default async function V2HoldoutPage() {
         </table>
 
         <div className="small muted" style={{ marginTop: 12 }}>
-          聚合硬断言维度（主候选 <code>{holdoutGates[1]?.candidate_id ?? holdoutGates[0]?.candidate_id ?? '—'}</code>）：
-          {' '}{Object.entries((holdoutGates[1] ?? holdoutGates[0])?.hard_breakdown ?? {}).map(([k, v]) => (
+          聚合硬断言维度（主候选 <code>{primaryGate?.candidate_id ?? '—'}</code>）：
+          {' '}{Object.entries(primaryGate?.hard_breakdown ?? {}).map(([k, v]) => (
             <span key={k} style={{ marginRight: 12 }}>{HARD_CHECK_LABELS[k] ?? k}: <b>{fmt(v, 0)}%</b></span>
           ))}
         </div>

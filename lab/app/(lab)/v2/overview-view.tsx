@@ -13,8 +13,10 @@ const HARD_ORDER = [
 ];
 
 export async function V2OverviewView() {
-  const { dataSource, snapshot, runs, pareto, holdoutGates, primaryRun } = await loadV2Overview();
-  const sourceBadge = formatSourceBadge(dataSource);
+  const { runsSource, paretoSource, holdoutSource, dbSchema, snapshot, runs, pareto, holdoutGates, primaryRun } = await loadV2Overview();
+  const runsBadge = formatSourceBadge(runsSource, dbSchema);
+  const paretoBadge = formatSourceBadge(paretoSource, dbSchema);
+  const holdoutBadge = formatSourceBadge(holdoutSource, dbSchema);
   const s = primaryRun.summary;
   const isoOk = isHoldoutLeakFree(snapshot.isolation);
   const primaryGate = holdoutGates.find((g) => g.candidate_id === primaryRun.candidate_id) ?? holdoutGates[0];
@@ -27,7 +29,9 @@ export async function V2OverviewView() {
       <section className="v2-hero">
         <div>
           <div className="v2-hero-badges">
-            <span className={`tag ${sourceBadge.tone}`}>{sourceBadge.label}</span>
+            <span className={`tag ${runsBadge.tone}`}>回放：{runsBadge.label}</span>
+            <span className={`tag ${paretoBadge.tone}`}>前沿：{paretoBadge.label}</span>
+            <span className={`tag ${holdoutBadge.tone}`}>门禁：{holdoutBadge.label}</span>
             <span className="tag accent">真实 {snapshot.harness_version}</span>
             <span className={`tag ${isoOk ? 'good' : 'bad'}`}>
               {isoOk ? '三集零泄露已验证' : '隔离告警'}
@@ -49,7 +53,7 @@ export async function V2OverviewView() {
           <div><dt>沙盒版本</dt><dd className="small">{snapshot.sandbox_version}</dd></div>
           <div><dt>快照日期</dt><dd className="small">{snapshot.as_of}</dd></div>
           <div><dt>帕累托最优 / 否决</dt><dd>{frontierCount} / {vetoedCount}</dd></div>
-          <div><dt>1.0 历史兼容</dt><dd><Link href="/v1">只读归档 →</Link></dd></div>
+          <div><dt>1.0 历史兼容</dt><dd><Link href="/v1">1.0 总览 / 归档 →</Link></dd></div>
         </dl>
       </section>
 
@@ -123,7 +127,7 @@ export async function V2OverviewView() {
 
         <section className="card">
           <div className="workbench-section-heading">
-            <h2>Dev / Val / Sealed Holdout 三集隔离</h2>
+            <h2>Dev / Val / Sealed Holdout 三集隔离 <span className={`tag ${holdoutBadge.tone}`} style={{ marginLeft: 8 }}>{holdoutBadge.label}</span></h2>
             <Link className="small" href="/v2/holdout">盲测门禁 →</Link>
           </div>
           <div className="v2-split-cards">
@@ -163,7 +167,7 @@ export async function V2OverviewView() {
 
       <section className="card" style={{ marginTop: 18 }}>
         <div className="workbench-section-heading">
-          <h2>候选配置对照（含反 Goodhart 与红线否决样本）</h2>
+          <h2>候选配置对照（含反 Goodhart 与红线否决样本） <span className={`tag ${paretoBadge.tone}`} style={{ marginLeft: 8 }}>{paretoBadge.label}</span></h2>
           <Link className="small" href="/v2/pareto">展开完整帕累托前沿 →</Link>
         </div>
         <table>
@@ -213,7 +217,7 @@ export async function V2OverviewView() {
 
       <section className="card" style={{ marginTop: 18 }}>
         <div className="workbench-section-heading">
-          <h2>沙盒回放记录（仅 Dev / Val）</h2>
+          <h2>沙盒回放记录（仅 Dev / Val） <span className={`tag ${runsBadge.tone}`} style={{ marginLeft: 8 }}>{runsBadge.label}</span></h2>
           <Link className="small" href="/v2/runs">查看全部回放 →</Link>
         </div>
         <table>

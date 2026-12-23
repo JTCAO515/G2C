@@ -8,8 +8,8 @@ export default async function V2RunsPage({ searchParams }: { searchParams: Promi
   const splitFilter = params.split === 'dev' || params.split === 'val' ? params.split : 'all';
   const candidateFilter = params.candidate?.trim() || 'all';
 
-  const { dataSource, runs } = await loadV2Overview();
-  const badge = formatSourceBadge(dataSource);
+  const { runsSource, dbSchema, runs } = await loadV2Overview();
+  const badge = formatSourceBadge(runsSource, dbSchema);
   const candidates = [...new Set(runs.map((r) => r.candidate_id))];
   const filtered = runs.filter((r) =>
     r.split !== 'sealed_holdout'

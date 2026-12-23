@@ -31,7 +31,8 @@ export async function refreshDailyRounds(form: FormData) {
   await requireAuth();
   const result = await refreshToday(text(form, 'day'), Number(text(form, 'limit')));
   revalidatePath('/');
-  redirect(`/?refresh=${result}`);
+  revalidatePath('/v1');
+  redirect(`/v1?refresh=${result}`);
 }
 
 export async function logout() {
@@ -53,6 +54,7 @@ export async function changeFocus(form: FormData) {
   await requireAuth();
   const result = await controlFocus(text(form, 'intent'), text(form, 'expected'));
   revalidatePath('/');
+  revalidatePath('/v1');
   revalidatePath('/focus');
   redirect(result === 'ok' ? '/focus' : '/focus?error=' + result);
 }
@@ -68,6 +70,7 @@ export async function changeFocusShare(form: FormData) {
   await requireAuth();
   const ok = await saveShare(Number(text(form, 'share')));
   revalidatePath('/');
+  revalidatePath('/v1');
   revalidatePath('/focus');
   redirect(ok ? '/focus' : '/focus?error=share');
 }
@@ -124,6 +127,7 @@ export async function runNow() {
   background(() => dispatchRound({ force: true }), '手动运行');
   await logEvent('manual', '手动触发了一轮');
   revalidatePath('/');
+  revalidatePath('/v1');
 }
 
 export async function setPaused(form: FormData) {
@@ -132,12 +136,14 @@ export async function setPaused(form: FormData) {
   await saveSettings({ paused, pauseReason: null });
   await logEvent('manual', paused ? '已暂停自动运行' : '已恢复自动运行');
   revalidatePath('/');
+  revalidatePath('/v1');
 }
 
 export async function evolveNow() {
   await requireAuth();
   background(async () => evolve(await getSettings()), '手动进化');
   revalidatePath('/');
+  revalidatePath('/v1');
 }
 
 export async function generateNow() {
