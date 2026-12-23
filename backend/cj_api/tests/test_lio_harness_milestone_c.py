@@ -258,6 +258,102 @@ class ConsolidationAndToastTests(unittest.TestCase):
         self.assertNotIn('p_only', post_active)
         self.assertEqual([r.id for r in post_res.pending_records], ['p_only'])
 
+    def test_consolidation_expired_records_never_resurrect_across_multi_round_replay(self):
+        day_after = date(2026, 12, 25)
+        # 1. post_trip + journey (valid_from=TODAY, expires_at=None) and (valid_from=TODAY, expires_at=TODAY)
+        j_today = mem2.MemoryRecord(
+            'j_today', 's1', 1, 'trip.hotel', '住外滩', 'journey', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TODAY, expires_at=None),
+        )
+        j_exp_today = mem2.MemoryRecord(
+            'j_exp_today', 's2', 1, 'trip.area', '逛静安', 'journey', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TODAY, expires_at=TODAY),
+        )
+        post_round1 = consolidation.consolidate((j_today, j_exp_today), as_of=TODAY, trigger='post_trip')
+        self.assertEqual(post_round1.expired_ids, ('j_exp_today', 'j_today'))
+        self.assertEqual(post_round1.active_records, ())
+        for rec in post_round1.records:
+            self.assertEqual(rec.temporal.valid_from, YESTERDAY)
+            self.assertEqual(rec.temporal.expires_at, YESTERDAY)
+            self.assertTrue(rec.temporal.is_expired(TODAY))
+            self.assertFalse(rec.is_active(TODAY))
+        # Multi-round replay on same day, next day, and across triggers must never resurrect either journey.
+        replayed = post_round1.records
+        for replay_day, replay_trigger in ((TODAY, 'idle'), (TODAY, 'post_trip'), (TOMORROW, 'idle'), (day_after, 'manual')):
+            res = consolidation.consolidate(replayed, as_of=replay_day, trigger=replay_trigger)
+            self.assertEqual(res.active_records, ())
+            self.assertEqual(res.expired_ids, ('j_exp_today', 'j_today'))
+            replayed = res.records
+
+        # 2. idle + day_exception (valid_from=TODAY, expires_at=None) with plain and '明天' text
+        d_today_none = mem2.MemoryRecord(
+            'd_today_none', 's3', 1, 'day.slow', '想慢逛', 'day_exception', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TODAY, expires_at=None),
+        )
+        d_today_tmr_text = mem2.MemoryRecord(
+            'd_today_tmr_text', 's4', 1, 'day.walk', '明天不想走', 'day_exception', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TODAY, expires_at=None),
+        )
+        idle_round1 = consolidation.consolidate((d_today_none, d_today_tmr_text), as_of=TODAY, trigger='idle')
+        self.assertEqual(idle_round1.expired_ids, ('d_today_none', 'd_today_tmr_text'))
+        self.assertEqual(idle_round1.active_records, ())
+        for rec in idle_round1.records:
+            self.assertEqual(rec.temporal.valid_from, YESTERDAY)
+            self.assertEqual(rec.temporal.expires_at, YESTERDAY)
+            self.assertTrue(rec.temporal.is_expired(TODAY))
+            self.assertFalse(rec.is_active(TODAY))
+        replayed = idle_round1.records
+        for replay_day, replay_trigger in ((TODAY, 'idle'), (TODAY, 'manual'), (TOMORROW, 'idle'), (day_after, 'idle')):
+            res = consolidation.consolidate(replayed, as_of=replay_day, trigger=replay_trigger)
+            self.assertEqual(res.active_records, ())
+            self.assertEqual(res.expired_ids, ('d_today_none', 'd_today_tmr_text'))
+            replayed = res.records
+
+        # 3. idle + future day_exception (valid_from=TOMORROW, expires_at=None, text contains '明天')
+        d_tom = mem2.MemoryRecord(
+            'd_tom', 's5', 1, 'day.future', '明天不想走', 'day_exception', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TOMORROW, expires_at=None),
+        )
+        fut_day1 = consolidation.consolidate((d_tom,), as_of=TODAY, trigger='idle')
+        self.assertEqual(fut_day1.expired_ids, ())
+        self.assertEqual(fut_day1.active_records, ())
+        self.assertIsNone(fut_day1.records[0].temporal.expires_at)
+        self.assertFalse(fut_day1.records[0].is_active(TODAY))
+        self.assertFalse(fut_day1.records[0].is_active(TOMORROW))
+        # Replay on TODAY stays clean; arriving at TOMORROW expires terminally and never resurrects.
+        fut_day1_replay = consolidation.consolidate(fut_day1.records, as_of=TODAY, trigger='idle')
+        self.assertEqual(fut_day1_replay.expired_ids, ())
+        self.assertEqual(fut_day1_replay.active_records, ())
+        fut_day2 = consolidation.consolidate(fut_day1_replay.records, as_of=TOMORROW, trigger='idle')
+        self.assertEqual(fut_day2.expired_ids, ('d_tom',))
+        self.assertEqual(fut_day2.active_records, ())
+        self.assertEqual(fut_day2.records[0].temporal.valid_from, TODAY)
+        self.assertEqual(fut_day2.records[0].temporal.expires_at, TODAY)
+        self.assertTrue(fut_day2.records[0].temporal.is_expired(TOMORROW))
+        self.assertFalse(fut_day2.records[0].is_active(TOMORROW))
+        replayed = fut_day2.records
+        for replay_day in (TOMORROW, day_after, date(2026, 12, 26)):
+            res = consolidation.consolidate(replayed, as_of=replay_day, trigger='idle')
+            self.assertEqual(res.active_records, ())
+            self.assertEqual(res.expired_ids, ('d_tom',))
+            replayed = res.records
+
+        # 4. Invariant: post_trip + future journey (valid_from=TOMORROW, expires_at=None) is not falsely expired today.
+        j_tom = mem2.MemoryRecord(
+            'j_tom', 's6', 1, 'trip.next_start', '住西湖', 'journey', 'self', 'user_stated',
+            mem2.TemporalValidity(valid_from=TOMORROW, expires_at=None),
+        )
+        fut_post = consolidation.consolidate((j_tom,), as_of=TODAY, trigger='post_trip')
+        self.assertEqual(fut_post.expired_ids, ())
+        self.assertEqual(fut_post.active_records, ())
+        fut_post_tmr = consolidation.consolidate(fut_post.records, as_of=TOMORROW, trigger='post_trip')
+        self.assertEqual(fut_post_tmr.expired_ids, ('j_tom',))
+        self.assertEqual(fut_post_tmr.active_records, ())
+        self.assertTrue(fut_post_tmr.records[0].temporal.is_expired(TOMORROW))
+        fut_post_replay = consolidation.consolidate(fut_post_tmr.records, as_of=TOMORROW, trigger='idle')
+        self.assertEqual(fut_post_replay.active_records, ())
+        self.assertEqual(fut_post_replay.expired_ids, ('j_tom',))
+
     def test_memory_toast_unhashable_toast_id_dropped_without_type_error(self):
         composed = blocks.compose(
             'Noted.',
