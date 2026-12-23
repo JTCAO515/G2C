@@ -1,6 +1,6 @@
 """#3029: the memory-erasure recovery tool without a database (the PG suite memory_erasure_recover runs it for real).
 
-Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S27.1
+Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S27.2
 sources, the A segment's statements and the release-tool wrapper.
 """
 import ast
@@ -23,6 +23,7 @@ WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
 S20, S21, S22, S24 = 'd3258b21', '64d6a23a0', 'a9451bcd0', 'bf49cd6e9'
 S26 = '0633624a444438387485f8bc482214d390e3ec50'
 S27 = '380bb37cf59568c9df0143aa8b7abb631e597fb1'
+S27_1 = 'c3aa7956f2f783c99cdf93337a46d68419c3ff8e'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -108,9 +109,22 @@ CHANGED_S27_1 = {'deploy/hk/configuration.py'}
 
 
 def test_pinned_sources_are_s27_1():
-    assert tool.PINNED_SOURCES is tool.S27_1_SOURCES
-    assert tool.PINNED_SOURCES.keys() == tool.S27_SOURCES.keys()
-    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S27_SOURCES[path]} == CHANGED_S27_1
+    assert tool.S27_1_SOURCES.keys() == tool.S27_SOURCES.keys()
+    assert {path for path, h in tool.S27_1_SOURCES.items() if h != tool.S27_SOURCES[path]} == CHANGED_S27_1
+    for path, expected in tool.S27_1_SOURCES.items():
+        assert sha256(git_show(S27_1, path)).hexdigest() == expected, path
+
+
+CHANGED_S27_2 = {
+    'deploy/hk/checkpoint.py',
+    'backend/trace/cj_trace/redact.py',
+}
+
+
+def test_pinned_sources_are_s27_2():
+    assert tool.PINNED_SOURCES is tool.S27_2_SOURCES
+    assert tool.PINNED_SOURCES.keys() == tool.S27_1_SOURCES.keys()
+    assert {path for path, h in tool.PINNED_SOURCES.items() if h != tool.S27_1_SOURCES[path]} == CHANGED_S27_2
     for path, expected in tool.PINNED_SOURCES.items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == expected, path
 
@@ -869,13 +883,15 @@ def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old
     assert json.loads(capsys.readouterr().out) == dict(
         result=pin_check.OK, pinned=len(tool.PINNED_SOURCES), mismatched=[], registry_sha16='37a458aee3b1c5d9',
         pinned_registry_sha16='37a458aee3b1c5d9')
+    assert pin_check.main(['--commit', S27_1]) == 1
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_2)
     assert pin_check.main(['--commit', S27]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_1)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27_1 | CHANGED_S27_2)
     assert pin_check.main(['--commit', S26]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27)
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S27 | CHANGED_S27_2)
     assert pin_check.main(['--commit', S24]) == 1
-    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26)
-    # Preserve the original 12 S22 mismatches plus the two new ones on S26/S27/S27.1.
+    assert json.loads(capsys.readouterr().out)['mismatched'] == sorted(CHANGED_S26 | CHANGED_S27_2)
+    # Preserve the original 12 S22 mismatches plus the new ones on S26/S27/S27.1/S27.2.
     assert pin_check.main(['--commit', S22]) == 1
     value = json.loads(capsys.readouterr().out)
     assert value['result'] == pin_check.MISMATCH and value['registry_sha16'] == '4e3f868625a24084'
@@ -883,7 +899,7 @@ def test_the_pin_check_accepts_the_pinned_commit_and_names_every_file_of_the_old
            and sha256(git_show(S22, path)).hexdigest() != h} | {
                path for path in tool.S24_SOURCES if path.startswith('backend/trace/cj_trace/')}
     assert len(old) == 12
-    assert len(value['mismatched']) == 14 and value['mismatched'] == sorted(old | CHANGED_S26)
+    assert len(value['mismatched']) == 15 and value['mismatched'] == sorted(old | CHANGED_S26 | CHANGED_S27_2)
     assert 'backend/trace/cj_trace/recorder.py' in value['mismatched']
 
 

@@ -9,19 +9,19 @@ Rules (version VERSION; changing a rule bumps it so stored rows say which rules 
    1 km), as do location/coordinates/center/position values that are a pair of numbers; a pair of decimals with 3
    or more places inside text ("lng,lat" or "lat, lng") is rounded the same way. Key names are matched in
    snake_case, camelCase or kebab-case (phoneNumber, date-of-birth).
-3. Text, in this order: secrets ("sk-..." keys, bearer tokens) -> [secret]; e-mail -> [email];
+3. Text, in this order: secrets ("sk-..." keys, bearer tokens, bare JWTs) -> [secret]; e-mail -> [email];
    Chinese resident ID (17 digits + digit/X) and passport-shaped tokens (1-2 letters + 6-9 digits),
    and any value after a passport/ID label -> [id]; digit runs of 13-19 digits that pass the Luhn check (bank
    cards) -> [card]; other runs of 8-15 digits (with +, spaces or dashes between) -> [phone] and 16-19 -> [number]
    (longer runs: each space-separated number on its own, else [number]), except calendar dates (2026-12-09,
    20261209) and year/hour ranges (2025-2026, 0900-1730).
 4. Sensitive sentences. A sentence (ended by '. ', ; ! ? newline or their full-width forms) that names a health
-   matter (allergy, illness, medication, pregnancy, disability ...) becomes [health]. This is deliberately
-   broad: public facts such as "wheelchair accessible" or "free for pregnant women" are masked too. A sentence in
-   which someone says what they believe ("I am Muslim", "我们是穆斯林") or keeps a religious diet ("only eat halal",
-   "keep kosher") becomes [religion]; places such as the Muslim Quarter, a mosque or a cathedral are kept.
-   Whole sentences go, not just the word, so a list such as "peanuts, shellfish" after "allergic to" does not
-   survive.
+   matter (allergy, illness, medication, pregnancy, disability ...) in zh/en/fr/ja/ru/es/ko becomes [health]. This
+   is deliberately broad: public facts such as "wheelchair accessible" or "free for pregnant women" are masked
+   too. A sentence in which someone says what they believe ("I am Muslim", "我们是穆斯林") or keeps a religious
+   diet ("only eat halal", "keep kosher") in zh/en/fr/ja/ru/es/ko becomes [religion]; places such as the Muslim
+   Quarter, a mosque or a cathedral are kept. Whole sentences go, not just the word, so a list such as "peanuts,
+   shellfish" after "allergic to" does not survive.
 
 Every pattern is bounded, so a hostile or huge value (a megabyte of spaces) costs linear time on the writer
 thread. NUL characters are dropped (PostgreSQL jsonb cannot hold them).
@@ -31,9 +31,11 @@ phone numbers shorter than 8 digits, and private details written in words the li
 Numbers inside JSON (not strings) are kept, except under a private or coordinate key.
 """
 import json
+import math
 import re
+import unicodedata
 
-VERSION = 'lio-trace-redact.1'
+VERSION = 'lio-trace-redact.2'
 
 KEY_CLASSES = {
     'email': ('email', 'e_mail', 'mail'),
@@ -42,6 +44,9 @@ KEY_CLASSES = {
            'visa_number', 'card_number', 'bank_card'),
     'birth': ('birthday', 'birth_date', 'date_of_birth', 'dob'),
     'address': ('home_address', 'street_address', 'residential_address'),
+    'secret': ('password', 'passwd', 'token', 'access_token', 'refresh_token', 'id_token', 'session_token',
+               'auth_token', 'api_key', 'apikey', 'secret', 'client_secret', 'authorization', 'cookie',
+               'set_cookie', 'invite_code', 'private_key'),
     'health': ('health', 'allergy', 'allergies', 'allergens', 'medical', 'medication', 'medications',
                'medical_conditions', 'health_conditions', 'disability', 'mobility', 'pregnancy', 'diet_restrictions',
                'dietary_restrictions', 'safety_critical', 'safety_profile'),
@@ -75,9 +80,275 @@ _RELIGION = re.compile(
     r"|only\s{1,2}eat\s{1,2}halal|halal\s{1,2}only|(?:i|we)\s{1,2}(?:only\s{1,2})?eat\s{1,2}halal|keep\s{1,2}kosher"
     r'|eat\s{1,2}kosher|kosher\s{1,2}only|fasting\s{1,2}for\s{1,2}ramadan|(?:i|we)\s{1,2}(?:am|are)\s{1,2}fasting'
     r'|只吃清真|(?:我|我们)(?:只)?吃清真|斋戒|封斋|把斋')
+# Multi-script normalization and 5-locale (fr/ru/ja/es/ko) health and personal-religion matchers.
+# Kept self-contained so cj_trace never imports cj_api (erasure_service imports cj_trace).
+_FORMAT_CHARS_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe0e\ufe0f\ufeff]')
+_LATIN_EXT_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
+_APOS_MAP = str.maketrans({'\u2019': "'", '\u2018': "'", '\u02bc': "'", '\u2032': "'"})
+_HAS_LATIN_RE = re.compile(r'[A-Za-z\u00c0-\u024f\u1e00-\u1effœæ]')
+_HAS_CYRILLIC_RE = re.compile(r'[\u0400-\u04ff]')
+_HAS_HANGUL_RE = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
+_HAS_CJK_OR_KANA_RE = re.compile(r'[\u3040-\u30ff\u3400-\u9fff]')
+
+_I18N_HEALTH = {
+    'fr': (
+        re.compile(
+            r"(?<![a-z])(?:mal\s{1,2}(?:aux?\s{1,2})?(?:genoux|dos|jambes?|pieds?|ventre|t[êe]te|c[œo]ur|estomac)"
+            r"|mal\s{1,2}[àa]\s{1,2}l'estomac|œd[èe]me|cœliaque|d'arachides?"
+            r"|(?:sans|aucune?|ne\s{1,2}(?:(?:mange|bois|touche|tol[èe]re|supporte)\s{1,2}(?:(?:pas|jamais|plus)\s{1,2})?"
+            r"|peux\s{1,2}(?:pas|jamais|plus)\s{1,2}(?:manger|boire|toucher)\s{1,2})(?:de\s{1,2}|d'|du\s{1,2}|des\s{1,2})?"
+            r"|[ée]viter?\s{1,2}(?:le\s{1,2}|la\s{1,2}|les\s{1,2}|l'|du\s{1,2}|des\s{1,2})?)\s{0,2}"
+            r"(?:l'|le\s{1,2}|la\s{1,2}|les\s{1,2}|du\s{1,2}|des\s{1,2})?"
+            r"(?:arachides?|cacahu[èe]tes?|noix|fruits?\s{1,2}[àa]\s{1,2}coque|amandes?|noisettes?|cajou|pistaches?"
+            r"|crustac[ée]s?|fruits?\s{1,2}de\s{1,2}mer|crevettes?|crabes?|homards?|moules?|hu[îi]tres?|palourdes?"
+            r"|calamars?|poulpes?|poissons?|œufs?|oeufs?|lait|produits?\s{1,2}laitiers?|lactose|bl[ée]|sarrasin"
+            r"|gluten|soja|s[ée]same|mangues?|kiwis?))(?![a-z])",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"(?<![a-z])(?:allerg(?:ie|ies|ique|iques|ene|enes)|anaphyla(?:xie|ctique|ctiques)|urticaire"
+            r"|eruption\s{1,2}cutanee|chocs?\s{1,2}anaphylactiques?|oedemes?|epi[-\s]?pen|epinephrine|adrenaline"
+            r"|auto[-\s]?injecteurs?|auvi[-\s]?q|intoleran(?:ce|ces|t|te|ts|tes)|sensibilit(?:e|es)\s{1,2}alimentaire"
+            r"|reaction\s{1,2}allergique|sensible\s{1,2}(?:au|aux|a\s{1,2}la|a\s{1,2}l')|celiaque|coeliaque"
+            r"|asthme|asthmatique|inhalateur|ventoline|diabete|diabetique|insuline|glycemie|hypoglycemie"
+            r"|hyperglycemie|tension\s{1,2}arterielle|maladie\s{1,2}cardiaque|problemes?\s{1,2}cardiaques?|cardiaque"
+            r"|insuffisance\s{1,2}cardiaque|arythmie|pacemaker|infarctus|avc|cancereu\w*|tumeur|chimiotherapie"
+            r"|radiotherapie|leucemie|epilepsie|epileptiques?|convulsions?|dialyse|insuffisance\s{1,2}renale"
+            r"|sclerose\s{1,2}en\s{1,2}plaques|vih|seropositi(?:f|ve|fs|ves)|sida|depressi(?:on|f|ve|fs|ves)"
+            r"|trouble\s{1,2}anxieux|anxiete\s{1,2}severe|crise\s{1,2}d'angoisse|attaque\s{1,2}de\s{1,2}panique"
+            r"|bipolaire|schizophrenie|tspt|ptsd|anorexie|boulimie|autisme|autiste|tdah|demence|alzheimer"
+            r"|maladie\s{1,2}mentale|sante\s{1,2}mentale|enceinte|grossesse|allaite|allaitement"
+            r"|handicap(?:e|ee|es|ees)?|mobilite\s{1,2}reduite|fauteuil\s{1,2}roulant|chaise\s{1,2}roulante"
+            r"|bequilles?|deambulateur|malvoyant\w*|aveugle|cecite|malentendant\w*|sourd(?:e|s|es)?|surdite"
+            r"|appareil\s{1,2}auditif|prothese|daltonien\w*|glaucome|cataracte|acces\s{1,2}pmr|medicaments?"
+            r"|ordonnance|comprimes?|gelules?|pilules?|traitement\s{1,2}medical|soins?\s{1,2}medicaux"
+            r"|urgence\s{1,2}medicale|antecedents?\s{1,2}medicaux|maladie\s{1,2}chronique|malade|chirurgie"
+            r"|chirurgical\w*|convalescence|reeducation|hospitalis\w*|medecin|ulcere|gastrite|colite|crohn"
+            r"|reflux\s{1,2}gastrique|goutte|arthrite|arthrose|osteoporose|anemie|migraine|vertiges?"
+            r"|mal\s{1,2}d'altitude|insomnie|apnee\s{1,2}du\s{1,2}sommeil|nausee\w*|immunodeprim\w*|claustrophob\w*"
+            r"|entorse|fracture|blessure|blesse\w*|sciatique|hernie\s{1,2}discale|hepatite|eczema"
+            r"|(?:levres?|bouche|visage|gorge|langue)\s{1,2}(?:qui\s{1,2}|a\s{1,2}|est\s{1,2}|ont\s{1,2}|sont\s{1,2})?"
+            r"(?:gonfl\w*|enfl\w*)|(?:du\s{1,2}mal\s{1,2}a|difficulte\s{1,2}a)\s{1,2}respirer|essoufflement"
+            r"|(?:sans|aucune?|pas\s{1,2}de|pas\s{1,2}d'|ne\s{1,2}(?:mange|bois|touche|tolere|supporte)\s{1,2}"
+            r"(?:(?:pas|jamais|plus)\s{1,2})?(?:de\s{1,2}|d'|du\s{1,2}|des\s{1,2})?)\s{0,2}"
+            r"(?:l'|le\s{1,2}|la\s{1,2}|les\s{1,2}|du\s{1,2}|des\s{1,2})?"
+            r"(?:arachides?|cacahuetes?|noix|amandes?|crustaces?|fruits?\s{1,2}de\s{1,2}mer|crevettes?|crabes?"
+            r"|homards?|moules?|huitres?|poissons?|oeufs?|lait|produits?\s{1,2}laitiers?|lactose|ble|gluten|soja"
+            r"|sesame|mangues?|kiwis?)|d'arachides?"
+            r"|(?:arachides?|cacahuetes?|noix|crustaces?|gluten|lactose|oeufs?|soja|sesame)\s{1,2}"
+            r"(?:interdit\w*|proscrit\w*))(?![a-z])",
+            re.IGNORECASE,
+        ),
+    ),
+    'ru': (
+        None,
+        re.compile(
+            r'(?<![а-я])(?:аллерг(?:и[яиюей]|ическ\w*|ик\w*|ен\w*)|анафилак(?:сия|сии|тический|тическая)'
+            r'|крапивниц\w*|сыпь|сыпью|отек(?:ает|ают|л[аио]?|и|а|у|ом|е|ов|ами|ах)?|отечн\w*|эпипен\w*|эпинефрин\w*'
+            r'|адреналин\w*|аутоинжектор\w*|задыха(?:юсь|ется|ются)|удушь\w*|одышк\w*|нечем\s{1,2}дышать'
+            r'|трудно\s{1,2}дышать|(?:губ[ыа]|лицо|горло|язык|рот)\s{1,2}(?:распух\w*|отек\w*|опух\w*)'
+            r'|глютен\w*|целиаки\w*|лактоз\w*|непереносимост\w*|плохо\s{1,2}переношу|астм\w*|ингалятор\w*|диабет\w*'
+            r'|инсулин\w*|гипертони\w*|артериальн\w+\s{1,2}давлени\w*|высок\w+\s{1,2}давлени\w*'
+            r'|сердечн\w+|болезн\w*\s{1,2}сердца|аритми\w*|кардиостимулятор\w*|инфаркт\w*|инсульт\w*'
+            r'|онколог\w*|рак(?:ом|а|у|е)?|опухол\w*|химиотерапи\w*|лейкеми\w*|эпилепси\w*|эпилептик\w*'
+            r'|судорог\w*|припадок|диализ\w*|почечн\w+\s{1,2}недостаточност\w*|депресси\w*|вич|спид\w*'
+            r'|тревожн\w+\s{1,2}расстройств\w*|паническ\w+\s{1,2}атак\w*|биполярн\w+|шизофрени\w*|птср'
+            r'|анорекси\w*|булими\w*|аутиз\w*|аутист\w*|сдвг|деменци\w*|альцгеймер\w*|беремен\w*'
+            r'|кормлю\s{1,2}грудью|грудное\s{1,2}вскармливание|инвалид(?:ом|а|ы|ность|ный|ная|ное|ных)?'
+            r'|колясочник\w*|инвалидн\w+\s{1,2}коляск\w*|на\s{1,2}коляске|маломобильн\w*|костыл\w*|ходунк\w*'
+            r'|незряч\w*|слабовидящ\w*|глух(?:ой|ая|ие|ота|онемой)|слабослышащ\w*|слуховой\s{1,2}аппарат'
+            r'|протез\w*|глауком\w*|катаракт\w*|лекарств\w*|медикамент\w*|таблетк\w*|препарат\w*|по\s{1,2}рецепту'
+            r'|рецепт\s{1,2}врача|диагноз\w*|заболевани\w*|болезн\w*|операци\w*|хирурги\w*|реабилитаци\w*'
+            r'|госпитализ\w*|язв\w*|гастрит\w*|колит\w*|рефлюкс\w*|подагр\w*|артрит\w*|артроз\w*|остеопороз\w*'
+            r'|анеми\w*|гипогликеми\w*|мигрен\w*|головокружени\w*|бессонниц\w*|тошнот\w*|перелом\w*|травм\w*'
+            r'|(?:без|не\s{1,2}(?:ем|пью|переношу|употребляю)|избегаю|аллергия\s{1,2}на)\s{1,2}'
+            r'(?:арахис\w*|орех\w*|миндал\w*|кешью|фундук\w*|фисташ\w*|морепродукт\w*|креветк\w*|креветок|краб\w*'
+            r'|омар\w*|лобстер\w*|миди\w*|устриц\w*|рыб[ауые]|яйц[ао]|яиц|молочн\w+|молок[ао]|лактоз\w*|пшениц\w*'
+            r'|глютен\w*|гречк\w*|со[ияюе]\w*|кунжут\w*|манго|киви))(?![а-я])',
+            re.IGNORECASE,
+        ),
+    ),
+    'ja': (
+        None,
+        re.compile(
+            r'アレルギー|あれるぎー|アナフィラキシー|あなふぃらきしー|じんましん|蕁麻疹|発疹|エピペン|えぴぺん'
+            r'|アドレナリン|エピネフリン|自己注射|喘息|ぜんそく|吸入器|呼吸困難|息苦し'
+            r'|(?:唇|口|顔|喉|舌)[^。！？、，,]{0,6}(?:腫れ|はれ|むくみ)'
+            r'|糖尿病|インスリン|低血糖|高血糖|高血圧|血圧|心臓病|心疾患|心臓(?:が悪い|に問題)|不整脈'
+            r'|ペースメーカー|心筋梗塞|脳卒中|脳梗塞|がん(?![ばべぼこ])|癌|腫瘍|抗がん剤|化学療法|白血病'
+            r'|てんかん|癲癇|発作|透析|腎不全|うつ病|鬱病|抑うつ|不安障害|パニック発作|パニック障害|双極性'
+            r'|統合失調症|発達障害|自閉|認知症|精神疾患|メンタルヘルス|摂食障害|妊娠|妊婦|授乳中|授乳'
+            r'|障害(?:者|児|が|を|です|だ|の|手帳|年金|認定)|障がい(?:者|児|が|を|です|だ|の|手帳|年金|認定)'
+            r'|車椅子|車いす|松葉杖|歩行器|視覚障害|聴覚障害|全盲|盲人|難聴|補聴器|緑内障|白内障|バリアフリー'
+            r'|歩けない|足腰が悪|持病|病気|疾患|病歴|診断|手術|術後|リハビリ|入院|通院|処方薬?|服薬|投薬'
+            r'|お薬|薬を飲|薬が(?:必要|要り|要る|ない|切れ)|常備薬|飲み薬|グルテン|セリアック|乳糖不耐|乳糖'
+            r'|食物過敏|花粉症|偏頭痛|片頭痛|高山病|不眠症|胃潰瘍|胃炎|腸炎|クローン病|逆流性食道炎|痛風'
+            r'|関節炎|骨粗しょう症|貧血|免疫不全|閉所恐怖症|肝炎|捻挫|骨折|怪我|けが|腰痛|膝痛|エイズ'
+            r'|(?:ピーナッツ|ぴーなっつ|落花生|ナッツ|くるみ|クルミ|アーモンド|あーもんど|カシューナッツ'
+            r'|エビ|えび|海老|カニ|かに|蟹|甲殻類|貝類?|牡蠣|ホタテ|イカ|タコ|魚介類|シーフード|魚|卵|乳製品'
+            r'|牛乳|ミルク|小麦|そば|蕎麦|大豆|ごま|ゴマ|マンゴー|キウイ)(?:類)?(?:が|は|も|を)?'
+            r'(?:アレルギー|あれるぎー|ダメ|だめ|不可|ng|抜き|なし|無し|無理|むり|食べ(?:られ|れ)?(?:ない|ません)'
+            r'|飲め(?:ない|ません)|食べ(?:ない|ません)|避け|禁止)',
+            re.IGNORECASE,
+        ),
+    ),
+    'es': (
+        re.compile(
+            r'(?<![a-z])(?:al[ée]rgic[oa]s?|alergias?|al[ée]rgenos?|hipertensi[óo]n|card[íi]ac[oa]s?|c[áa]ncer'
+            r'|depresi[óo]n|cel[íi]ac[oa]s?|di[áa]lisis|cirug[íi]a|f[áa]rmacos?|diagn[óo]stico|cr[óo]nic[oa]s?'
+            r'|migra[ñn]as?|v[ée]rtigo'
+            r'|(?:no\s{1,2}(?:(?:puedo\s{1,2})?(?:comer|tomar|beber)|como|tomo|bebo)|evito|sin)\s{1,2}'
+            r'(?:los?\s{1,2}|las?\s{1,2}|el\s{1,2}|la\s{1,2})?'
+            r'(?:man[íi]|cacahuetes?|cacahuates?|nueces|frutos\s{1,2}secos|almendras?|avellanas?|anacardos?'
+            r'|mariscos?|camar[óo]n(?:es)?|gambas?|langostas?|cangrejos?|almejas?|mejillones?|ostras?|calamares?'
+            r'|pulpo|pescados?|huevos?|leche|l[áa]cteos?|lactosa|trigo|gluten|soja|soya|s[ée]samo|ajonjol[íi]'
+            r'|mango|kiwis?))(?![a-z])',
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r'(?<![a-z])(?:alergias?|alergic[oa]s?|alergenos?|anafilaxia|anafilactic[oa]s?|urticaria|sarpullido'
+            r'|erupcion\s{1,2}cutanea|epi[-\s]?pen|epinefrina|adrenalina|autoinyector\w*|auvi[-\s]?q'
+            r'|intolerancia|intolerante|sensibilidad\s{1,2}alimentaria|reaccion\s{1,2}alergica|celiac[oa]s?'
+            r'|asmatic[oa]s?|asma|inhalador|diabetes|diabetic[oa]s?|insulina|glucemia|hipoglucemia|hiperglucemia'
+            r'|presion\s{1,2}arterial|cardiopatia|enfermedad\s{1,2}del\s{1,2}corazon|cardiac[oa]s?|arritmia'
+            r'|marcapasos|infarto|derrame\s{1,2}cerebral|quimioterapia|radioterapia|leucemia|epilepsia'
+            r'|epileptic[oa]s?|convulsions?|convulsiones?|insuficiencia\s{1,2}renal|vih|sida|seropositiv[oa]s?'
+            r'|depresiv[oa]s?'
+            r'|trastorno\s{1,2}de\s{1,2}ansiedad|ansiedad\s{1,2}severa|ataque\s{1,2}de\s{1,2}panico|bipolar'
+            r'|esquizofrenia|tept|anorexia|bulimia|autismo|autista|tdah|demencia|alzheimer|enfermedad\s{1,2}mental'
+            r'|salud\s{1,2}mental|embarazada|embarazo|lactancia|amamantando|dando\s{1,2}el\s{1,2}pecho'
+            r'|discapacidad|discapacitad[oa]s?|minusvalid[oa]s?|movilidad\s{1,2}reducida|silla\s{1,2}de\s{1,2}ruedas'
+            r'|muletas?|andador|baston|cieg[oa]s?|invidente|ceguera|sord[oa]s?|sordera|perdida\s{1,2}auditiva'
+            r'|audifono|protesis|daltonic[oa]s?|glaucoma|cataratas?|medicamentos?|receta\s{1,2}medica|pastillas?'
+            r'|tratamiento\s{1,2}medico|atencion\s{1,2}medica|enfermedad\s{1,2}cronica|enfermedad|cirugia'
+            r'|quirurgic[oa]s?|hospitaliz\w*|ulcera|gastritis|colitis|crohn|reflujo|artritis|artrosis'
+            r'|osteoporosis|anemia|migranas?|mal\s{1,2}de\s{1,2}altura|soroche|insomnio|apnea\s{1,2}del\s{1,2}sueno'
+            r'|nauseas?|inmunodeprimid[oa]s?|claustrofob\w*|esguince|fractura|lesion\w*|ciatica|hepatitis'
+            r'|(?:labios?|boca|cara|garganta|lengua)\s{1,2}(?:se\s{1,2})?hinch\w*'
+            r'|(?:se\s{1,2})?(?:me\s{1,2}|le\s{1,2}|nos\s{1,2})?hinch[oa]\s{1,2}(?:la\s{1,2}|el\s{1,2}|los\s{1,2}|las\s{1,2})?'
+            r'(?:labios?|boca|cara|garganta|lengua)|dificultad\s{1,2}para\s{1,2}respirar'
+            r'|(?:no\s{1,2}(?:(?:puedo\s{1,2})?(?:comer|tomar|beber)|como|tomo|bebo)|evito|sin|libre\s{1,2}de)\s{1,2}'
+            r'(?:los?\s{1,2}|las?\s{1,2}|el\s{1,2}|la\s{1,2})?'
+            r'(?:mani|cacahuetes?|cacahuates?|nueces|almendras?|mariscos?|camaron(?:es)?|gambas?|langostas?'
+            r'|cangrejos?|almejas?|mejillones?|ostras?|pescados?|huevos?|leche|lacteos?|lactosa|trigo|gluten'
+            r'|soja|soya|sesamo|ajonjoli|mango|kiwis?))(?![a-z])',
+            re.IGNORECASE,
+        ),
+    ),
+    'ko': (
+        None,
+        re.compile(
+            r'알레르기|알러지|아나필락시스|두드러기|발진|에피펜|에피네프린|아드레날린|자가주사|천식|흡입기'
+            r'|호흡\s{0,2}곤란|숨이?\s{0,2}(?:막|차)|(?:입술|입|얼굴|목|혀)[^.!?。！？,，]{0,8}(?:부어|붓|부었|부종)'
+            r'|당뇨(?:병)?|인슐린|저혈당|고혈당|고혈압|혈압|심장\s{0,2}병|심장\s{0,2}질환|부정맥|심박동기'
+            r'|심근경색|뇌졸중|뇌경색|(?<![가-힣])암(?![가-힣])|암\s{0,2}(?:환자|치료|투병|병력|수술|진단)|종양'
+            r'|항암|화학\s{0,2}요법|백혈병|뇌전증|간질|발작|투석|신부전|우울증|불안\s{0,2}장애|공황\s{0,2}(?:발작|장애)'
+            r'|조울증|양극성|조현병|섭식\s{0,2}장애|거식증|폭식증|자폐|치매|정신\s{0,2}(?:질환|건강)|임신|임산부|임부'
+            r'|수유\s{0,2}중|모유\s{0,2}수유|장애(?:인|가)?|휠체어|목발|보행기|지팡이|시각\s{0,2}장애|청각\s{0,2}장애'
+            r'|맹인|실명|난청|보청기|거동이?\s{0,2}불편|무장애|걷기\s{0,2}힘들|지병|질병|병력|진단|수술|재활|입원'
+            r'|통원|처방\s{0,2}약?|복용|(?<![가-힣])약(?:을|를)?\s{0,2}먹|(?<![가-힣])약(?:이|은|을|도)?\s{0,2}필요'
+            r'|상비약|글루텐|셀리악|유당\s{0,2}불내|유당|불내증|편두통|어지러|어지럼|멀미|고산병|불면증|수면\s{0,2}무호흡'
+            r'|위궤양|위염|장염|크론병|통풍|관절염|골다공증|빈혈|면역\s{0,2}저하|간염|염좌|골절|부상|다쳤|에이즈'
+            r'|(?:땅콩|견과류?|호두|아몬드|캐슈넛|갑각류|해산물|새우|꽃게|대게|랍스터|조개|홍합|전복|오징어|문어'
+            r'|생선|달걀|계란|우유|유제품|유당|밀가루|메밀|글루텐|대두|참깨|들깨|망고|키위)\s{0,2}'
+            r'(?:이|가|은|는|을|를|에)?\s{0,2}(?:알레르기|알러지|불내증|못\s{0,2}먹|안\s{0,2}먹|먹으면\s{0,2}안'
+            r'|피하|금지|빼\s{0,2}주|없이|제외)',
+            re.IGNORECASE,
+        ),
+    ),
+}
+
+# Personal belief or religious diet only (keeps places like Grande Mosquée, quartier musulman, 清真寺, 回民街,
+# Gran Mezquita, barrio musulmán, Великая мечеть, мусульманский квартал, 회민가).
+_I18N_RELIGION = {
+    'fr': (
+        re.compile(
+            r"(?<![a-z])(?:je\s{1,2}fais\s{1,2}(?:le\s{1,2})?jeûne|j'observe\s{1,2}(?:le\s{1,2}|la\s{1,2}|l')?"
+            r"(?:ramadan|shabbat|sabbat|car[êe]me)|je\s{1,2}(?:suis|pratique)\s{1,2}(?:le\s{1,2}|la\s{1,2}|l')?"
+            r"(?:car[êe]me|ramadan|shabbat|sabbat))(?![a-z])",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"(?<![a-z])(?:(?:je\s{1,2}suis|nous\s{1,2}sommes|(?:ma|mon|mes|notre|nos)\s{1,2}[a-z]{2,14}\s{1,2}"
+            r"(?:est|sont))\s{1,2}(?:(?:un|une|des|pratiquant\w*|fervent\w*|tres)\s{1,2}){0,2}"
+            r"(?:musulman\w*|chretien\w*|catholique\w*|protestant\w*|orthodoxe\w*|juif|juive|juifs|juives"
+            r"|bouddhiste\w*|hindou\w*|sikh\w*|taoiste\w*|jainiste\w*|vegetarien\w*|vegetalien\w*|vegan\w*"
+            r"|pescetarien\w*)|je\s{1,2}(?:respecte|observe|suis)\s{1,2}(?:le\s{1,2}|la\s{1,2}|l')?"
+            r"(?:ramadan|shabbat|sabbat)|(?:je|nous)\s{1,2}(?:ne\s{1,2})?(?:mange|mangeons)(?:\s{1,2}"
+            r"(?:que|seulement|uniquement))?\s{1,2}(?:du\s{1,2})?(?:halal|casher|kasher|kosher)"
+            r"|(?:je|nous)\s{1,2}ne\s{1,2}(?:mange|mangeons)\s{1,2}(?:pas|jamais|plus)\s{1,2}"
+            r"(?:de\s{1,2}|d'|du\s{1,2}|des\s{1,2})?(?:porc|boeuf|viande|lard|jambon|gelatine)"
+            r"|sans\s{1,2}(?:porc|boeuf|lard|jambon)|regime\s{1,2}"
+            r"(?:halal|casher|kasher|kosher|religieux|vegetarien|vegan)|je\s{1,2}vais\s{1,2}a\s{1,2}"
+            r"(?:la\s{1,2}|l')(?:messe|mosquee|synagogue|eglise)\s{1,2}(?:chaque|tous\s{1,2}les))(?![a-z])",
+            re.IGNORECASE,
+        ),
+    ),
+    'ru': (
+        None,
+        re.compile(
+            r'(?<![а-я])(?:(?:я|мы)\s{1,2}(?:мусульман\w*|христиан\w*|католи\w*|православ\w*|протестант\w*|иуде[йяи]'
+            r'|евре[йяи]|буддист\w*|индуист\w*|сикх\w*|даос\w*|джайн\w*|вегетариан\w*|веган\w*|пескетариан\w*)'
+            r'|(?:соблюдаю|держу)\s{1,2}(?:пост|рамадан|шаббат)|пощусь|(?:я|мы)\s{1,2}(?:ем|едим)\s{1,2}'
+            r'(?:только\s{1,2})?(?:халяль\w*|кошер\w*)|(?:кошерн\w+|халяльн\w+)\s{1,2}(?:ед|пищ)\w*'
+            r'|без\s{1,2}(?:свин\w*|говядин\w*)|не\s{1,2}(?:ем|едим|употребляю)\s{1,2}(?:свин\w*|говядин\w*|мяс\w*)'
+            r'|хожу\s{1,2}в\s{1,2}(?:церковь|мечеть|синагогу)\s{1,2}(?:кажд\w+|по\s{1,2}воскресеньям|по\s{1,2}пятницам))'
+            r'(?![а-я])',
+            re.IGNORECASE,
+        ),
+    ),
+    'ja': (
+        None,
+        re.compile(
+            r'(?:私は|私たちは|わたしは|うちは)?(?:ムスリム|イスラム教徒|クリスチャン|キリスト教徒|カトリック'
+            r'|ユダヤ教徒|仏教徒|ヒンドゥー教徒|シク教徒|道教徒|ベジタリアン|ヴィーガン|ビーガン|ペスカタリアン)'
+            r'(?:です|だ|なので|のため|なのでハラール)|(?:ハラール|ハラル)食(?:だけ|のみ)|コーシャ料理'
+            r'|精進料理(?:のみ|だけ)|ラマダンで断食|断食して(?:います|いる)|礼拝(?:します|しています|が必要)'
+            r'|豚肉?(?:が|は|を)?(?:食べ(?:られ|れ)?(?:ない|ません)|ダメ|だめ|不可|ng|抜き|なし|無し|無理|むり|禁止)'
+            r'|牛肉?(?:が|は|を)?(?:食べ(?:られ|れ)?(?:ない|ません)|ダメ|だめ|不可|ng|抜き|なし|無し|無理|むり|禁止)',
+            re.IGNORECASE,
+        ),
+    ),
+    'es': (
+        None,
+        re.compile(
+            r'(?<![a-z])(?:(?:soy|somos|(?:mi|mis|nuestr[oa]s?)\s{1,2}[a-z]{2,14}\s{1,2}(?:es|son))\s{1,2}'
+            r'(?:(?:un|una|practicante|devot[oa])\s{1,2}){0,2}(?:musulman\w*|cristian[oa]s?|catolic[oa]s?'
+            r'|evangelic[oa]s?|protestante|judi[oa]s?|budista|hindu\w*|sij\w*|taoista|jainista|vegetarian[oa]s?'
+            r'|vegan[oa]s?|pescetarian[oa]s?)|hago\s{1,2}ayuno|ayuno\s{1,2}(?:de(?:l)?|durante\s{1,2}el)\s{1,2}ramadan'
+            r'|guardo\s{1,2}(?:shabat|sabat)|(?:solo\s{1,2})?(?:como|comemos)\s{1,2}(?:comida\s{1,2})?'
+            r'(?:halal|kosher|kasher)|dieta\s{1,2}(?:halal|kosher|religiosa|vegetariana|vegana)'
+            r'|no\s{1,2}(?:como|comemos)\s{1,2}(?:cerdo|res|carne|jamon|tocino)|sin\s{1,2}(?:cerdo|jamon|tocino)'
+            r'|voy\s{1,2}a\s{1,2}(?:misa|la\s{1,2}mezquita|la\s{1,2}sinagoga|la\s{1,2}iglesia)\s{1,2}'
+            r'(?:cada|todos\s{1,2}los))(?![a-z])',
+            re.IGNORECASE,
+        ),
+    ),
+    'ko': (
+        None,
+        re.compile(
+            r'(?:무슬림(?:입니다|이에요|예요|이라|이고|인|가족|여행객)|(?:저는|제가|우리는|저희는|나는|내가)\s{0,2}'
+            r'(?:무슬림|이슬람교도?|기독교(?:인|입니다|예요|에요)?|크리스천|천주교(?:도|신자|입니다|예요|에요)?'
+            r'|가톨릭(?:신자|입니다|예요|에요)?|유대인|유대교|불교(?:도|신자|입니다|예요|에요)?|힌두교|시크교'
+            r'|도교(?:도|신자|입니다|예요|에요)?|채식주의자|베지[테터]리언|비건|페스카[테터]리언)'
+            r'|(?:채식주의자|베지[테터]리언|비건|페스카[테터]리언)(?:입니다|이에요|예요|에요|이라)'
+            r'|할랄\s{0,2}음식(?:만|이\s{0,2}필요)|코셔\s{0,2}음식|라마단.{0,8}(?:금식|단식)'
+            r'|(?:금식|단식)(?:합니다|해요|중)|매주\s{0,2}(?:교회|성당|사찰|모스크)에\s{0,2}가요'
+            r'|돼지고기\s{0,2}(?:를|을|는|가)?\s{0,2}(?:안\s{0,2}먹|못\s{0,2}먹|피하|금지|빼|없이)'
+            r'|소고기\s{0,2}(?:를|을|는|가)?\s{0,2}(?:안\s{0,2}먹|못\s{0,2}먹|피하|금지))',
+            re.IGNORECASE,
+        ),
+    ),
+}
 # A sentence: up to . followed by a space or the end, or ; ! ? newline and their full-width forms.
 _CLAUSE = re.compile(r'(?:[^.;!?\n。；！？]|\.(?=\S))+')
-_SECRET = re.compile(r'(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{16,512}|Bearer\s{1,3}[A-Za-z0-9._~+/-]{16,2048}=*)')
+_SECRET = re.compile(
+    r'(?<![A-Za-z0-9])(?:'
+    r'sk-[A-Za-z0-9_-]{16,512}'
+    r'|Bearer\s{1,3}[A-Za-z0-9._~+/-]{16,2048}=*'
+    r'|eyJ[A-Za-z0-9_-]{5,512}\.[A-Za-z0-9_-]{5,4096}\.[A-Za-z0-9_-]{5,1024}'
+    r')'
+)
 _EMAIL = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})*\.[A-Za-z]{2,24}')
 _RESIDENT_ID = re.compile(r'(?<![A-Za-z0-9])\d{17}[\dXx](?![A-Za-z0-9])')
 _PASSPORT = re.compile(r'(?<![A-Za-z0-9])[A-Za-z]{1,2}\d{6,9}(?![A-Za-z0-9])')
@@ -150,15 +421,84 @@ def _digits(match, counts):
     return text
 
 
+def _strip_format_chars(text):
+    if _FORMAT_CHARS_RE.search(text) is None:
+        return text
+    return ''.join(
+        ch for ch in text
+        if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u3164', '\ufe0e', '\ufe0f', '\u034f')
+    )
+
+
+def _fold_latin_accents(text):
+    """Strip combining marks on Latin characters only, leaving Cyrillic й, Japanese voiced kana, and Hangul intact."""
+    if _LATIN_EXT_RE.search(text) is None:
+        return text
+    out = []
+    in_latin = False
+    for ch in text:
+        code = ord(ch)
+        if (0x0041 <= code <= 0x005a) or (0x0061 <= code <= 0x007a):
+            out.append(ch)
+            in_latin = True
+        elif 0x00c0 <= code < 0x0250 or 0x1e00 <= code <= 0x1eff:
+            for part in unicodedata.normalize('NFD', ch):
+                if unicodedata.category(part) != 'Mn':
+                    out.append(part)
+            in_latin = True
+        elif in_latin and unicodedata.category(ch) == 'Mn':
+            continue
+        else:
+            out.append(ch)
+            in_latin = False
+    return ''.join(out).replace('œ', 'oe').replace('æ', 'ae')
+
+
+def _normalize_sensitive_text(text):
+    stripped = _strip_format_chars(text)
+    if '\u2026' in stripped:
+        stripped = stripped.replace('\u2026', '')
+    raw_view = unicodedata.normalize('NFKC', stripped).casefold().translate(_APOS_MAP).replace('ё', 'е')
+    return raw_view, _fold_latin_accents(raw_view)
+
+
+def _locale_script_present(locale, text):
+    if locale == 'ru':
+        return _HAS_CYRILLIC_RE.search(text) is not None
+    if locale == 'ko':
+        return _HAS_HANGUL_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+    if locale == 'ja':
+        return _HAS_CJK_OR_KANA_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+    return _HAS_LATIN_RE.search(text) is not None
+
+
+def _matches_i18n(table, views):
+    raw_view, folded_view = views
+    for locale, (raw_pat, folded_pat) in table.items():
+        if not _locale_script_present(locale, raw_view):
+            continue
+        if raw_pat is not None and raw_pat.search(raw_view) is not None:
+            return True
+        if folded_pat is not None and folded_pat.search(folded_view) is not None:
+            return True
+    return False
+
+
 def _clauses(text, counts):
     def mask(match):
         clause = match.group(0)
         folded = clause.lower()
         lead = clause[:len(clause) - len(clause.lstrip())]
-        if any(term in folded for term in HEALTH_TERMS):
+        views = _normalize_sensitive_text(clause)
+        spaced_views = _normalize_sensitive_text(clause.replace('\u2026', ' ')) if '\u2026' in clause else None
+        if (any(term in folded for term in HEALTH_TERMS)
+                or _matches_i18n(_I18N_HEALTH, views)
+                or (spaced_views is not None and _matches_i18n(_I18N_HEALTH, spaced_views))):
             counts.add('health')
             return lead + '[health]'
-        if _RELIGION.search(clause):
+        if (_RELIGION.search(clause)
+                or _matches_i18n(_I18N_RELIGION, views)
+                or (spaced_views is not None and _matches_i18n(_I18N_RELIGION, spaced_views))):
             counts.add('religion')
             return lead + '[religion]'
         return clause
@@ -198,12 +538,14 @@ def _number(value):
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
+        parsed = float(value)
+        return parsed if math.isfinite(parsed) else None
     if isinstance(value, str) and len(value) <= 24:
         try:
-            return float(value)
+            parsed = float(value)
         except ValueError:
             return None
+        return parsed if math.isfinite(parsed) else None
     return None
 
 
@@ -233,9 +575,9 @@ def redact_value(value, counts=None):
                 rounded = _round(_number(item))
                 out[key] = f'{rounded:.2f}' if isinstance(item, str) else rounded
             elif (folded in _POSITION_KEYS and isinstance(item, list) and len(item) == 2
-                    and all(_number(v) is not None and not isinstance(v, str) for v in item)):
+                    and all(_number(v) is not None for v in item)):
                 counts.add('coordinate')
-                out[key] = [_round(float(v)) for v in item]
+                out[key] = [f'{_round(_number(v)):.2f}' if isinstance(v, str) else _round(_number(v)) for v in item]
             else:
                 out[key] = redact_value(item, counts)
         return out

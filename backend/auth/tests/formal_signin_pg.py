@@ -182,14 +182,15 @@ def main(config):
     assert denied(dual.sign_in_token,'google',n_web['nonce_id'],n_web['nonce'],good_web)
     print('PASS native and explicitly registered web clients resolve the same two owner accounts; '
           'wrong/multiple audiences, crossed azp, forged/expired/wrong issuer/nonce and replay denied')
+    before = len(mail.sent)
     try:
         apple(svc, 'apple-2', email='trip@gmail.com')
     except LinkRequired as link:
         pending = link
     else:
         raise AssertionError('verified email held by another account merged silently')
-    assert mail.sent[-1][0] == 'trip@gmail.com'
-    code = mail.sent[-1][1]
+    to, code, _ = mail.wait(before + 1)[-1]
+    assert to == 'trip@gmail.com'
     wrong = '000000' if code != '000000' else '111111'
     assert denied(svc.sign_in_code, 'link', pending.challenge_id, wrong)
     assert svc.sign_in_code('link', pending.challenge_id, code) == b
@@ -374,13 +375,14 @@ def main(config):
     # 11. Erasure racing a link sign-in paused after its identity insert, before consuming the code (P2 review P2-1).
     pool('900000000002', '900000000003')
     c = google(svc, 'g-20', email='race@gmail.com')
+    before = len(mail.sent)
     try:
         apple(svc, 'apple-20', email='race@gmail.com')
     except LinkRequired as link:
         racing_link = link
     else:
         raise AssertionError('held email merged silently')
-    code = mail.sent[-1][1]
+    code = mail.wait(before + 1)[-1][1]
     paused, release = threading.Event(), threading.Event()
     outcome = {}
     signer = threading.Thread(target=lambda: outcome.update(
@@ -410,13 +412,14 @@ def main(config):
     # 11b. Same race, paused earlier: after the unlocked code read, before the identity insert (the old deadlock order).
     pool('900000000007', '900000000008')
     f = google(svc, 'g-21', email='race2@gmail.com')
+    before = len(mail.sent)
     try:
         apple(svc, 'apple-21', email='race2@gmail.com')
     except LinkRequired as link:
         racing_link = link
     else:
         raise AssertionError('held email merged silently')
-    code = mail.sent[-1][1]
+    code = mail.wait(before + 1)[-1][1]
     paused.clear()
     release.clear()
     pause_at[0] = 'INSERT INTO cj_signin_identity'
@@ -461,15 +464,13 @@ def main(config):
     # link codes obey the per-address limits (P2 review P2-5)
     pool('900000000006')
     e = google(svc, 'g-40', email='flood@gmail.com')
-    sends = 0
+    before = len(mail.sent)
     for n in range(7):
-        before = len(mail.sent)
         try:
             apple(svc, f'apple-4{n}', email='flood@gmail.com')
         except LinkRequired:
             pass
-        sends += len(mail.sent) - before
-    assert sends == 5, sends
+    assert len(mail.wait(before + 5)) == before + 5
     assert e.startswith(PREFIX)
     print('PASS retired account: its identities and email are refused and open no second account; link codes are '
           'limited per address like email codes')

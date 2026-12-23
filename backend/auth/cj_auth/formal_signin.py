@@ -350,15 +350,19 @@ class FormalSignin:
             else:  # same answer, no row: the id matches nothing, so any code for it is denied
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
         if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
-            if MAIL_SLOTS.acquire(blocking=False):
-                try:
-                    threading.Thread(target=self._send_slot, args=(normalized, code, language), daemon=True).start()
-                except Exception:  # noqa: BLE001 - never leak a slot
-                    MAIL_SLOTS.release()
-                    self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
-            else:  # bounded: a slow mailer never piles up threads; the code row simply expires unused
-                self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
+            self._queue_send(normalized, code, language)
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
+
+    def _queue_send(self, email, code, language):
+        """Dispatch a code email off the request path and outside SIGNER_LOCK."""
+        if MAIL_SLOTS.acquire(blocking=False):
+            try:
+                threading.Thread(target=self._send_slot, args=(email, code, language), daemon=True).start()
+            except Exception:  # noqa: BLE001 - never leak a slot
+                MAIL_SLOTS.release()
+                self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
+        else:  # bounded: a slow mailer never piles up threads; the code row simply expires unused
+            self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
 
     def _send_slot(self, email, code, language):
         try:
@@ -388,18 +392,20 @@ class FormalSignin:
                 with self._tx() as cur:
                     row = cur.execute(
                         "SELECT secret_digest,expires_at>clock_timestamp() FROM cj_signin_challenge "
-                        "WHERE challenge_id=%s AND kind='nonce' FOR UPDATE", (nonce_id,)).fetchone()
+                        "WHERE challenge_id=%s AND kind='nonce' AND consumed_at IS NULL FOR UPDATE", (nonce_id,)).fetchone()
                     if (row is None or not row[1]
                             or not hmac.compare_digest(row[0], self._secret('nonce', nonce_id, nonce))):
                         raise Denied('nonce')
                     outcome = self._resolve(cur, method, identity, email_digest)
                     # Identity rows (if any) are written; only now touch the challenge.
-                    cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
-                                'WHERE challenge_id=%s', (nonce_id,))
-                if type(outcome) is tuple:  # committed link code: send it to the verified email, then 409
+                    if cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
+                                   'WHERE challenge_id=%s AND consumed_at IS NULL AND expires_at>clock_timestamp()',
+                                   (nonce_id,)).rowcount != 1:
+                        raise Denied('nonce spent')
+                if type(outcome) is tuple:  # committed link code: send off-thread after commit, then 409
                     link, code = outcome
                     if code is not None:
-                        self._send(claims.email, code, 'en')
+                        self._queue_send(claims.email, code, 'en')
                     raise link
                 return outcome
             except psycopg.errors.UniqueViolation:

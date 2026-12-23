@@ -108,7 +108,7 @@ def test_text_that_is_not_json_is_redacted_as_text():
 
 
 def test_version_is_stamped():
-    assert VERSION == 'lio-trace-redact.1'
+    assert VERSION == 'lio-trace-redact.2'
 
 
 @pytest.mark.parametrize('text', [
@@ -177,3 +177,147 @@ def test_the_new_chains_safety_profile_and_constraint_findings_are_masked():
         {'key': 'mobility', 'passed': True, 'codes': []},
         {'key': 'sourced', 'passed': False, 'codes': ['unsourced']}]
     assert counts['health'] == 2
+
+
+def test_string_coordinate_arrays_and_non_finite_values():
+    counts = Counts()
+    value = redact_value({
+        'coordinates': ['116.40742', '39.90421'],
+        'location': ['-73.98574', 40.74844],
+        'center': ['Beijing', 'Shanghai'],
+        'position': ['inf', 'nan'],
+        'lat': 'nan',
+    }, counts)
+    assert value['coordinates'] == ['116.41', '39.90']
+    assert value['location'] == ['-73.99', 40.75]
+    assert value['center'] == ['Beijing', 'Shanghai']
+    assert value['position'] == ['inf', 'nan']
+    assert value['lat'] == 'nan'
+    assert counts == {'coordinate': 2}
+
+
+def test_bare_jwt_and_secret_key_classes_are_masked_without_touching_usage_counts():
+    bare_jwt = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEyMyIsImV4cCI6OTk5OTk5OTk5OX0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+    text, counts = masked(f'failed token {bare_jwt}. retry')
+    assert text == 'failed token [secret]. retry' and counts == {'secret': 1}
+    bearer, bcounts = masked(f'Authorization: Bearer {bare_jwt}')
+    assert bearer == 'Authorization: [secret]' and bcounts == {'secret': 1}
+
+    obj_counts = Counts()
+    value = redact_value({
+        'password': 'synthetic-password-1',
+        'accessToken': 'abc',
+        'refresh_token': 'def',
+        'api_key': 'k',
+        'client_secret': 's',
+        'authorization': 'Bearer xyz',
+        'cookie': 'sid=1',
+        'invite_code': 'D1-0000000000aa.abcdefghijklmnopqrstuv',
+        'token': 'tok',
+        'input_tokens': 120,
+        'output_tokens': 45,
+        'max_tokens': 1536,
+    }, obj_counts)
+    for secret_key in ('password', 'accessToken', 'refresh_token', 'api_key', 'client_secret',
+                       'authorization', 'cookie', 'invite_code', 'token'):
+        assert value[secret_key] == '[secret]', secret_key
+    assert value['input_tokens'] == 120 and value['output_tokens'] == 45 and value['max_tokens'] == 1536
+    assert obj_counts == {'secret': 9}
+
+
+@pytest.mark.parametrize('text', [
+    'Je suis allergique aux arachides',
+    'j\u200bai une al\u200blergie aux arachides',
+    'Ｊ’ａｉ ｕｎｅ ａｌｌｅｒｇｉｅ ａｕｘ ａｒａｃｈｉｄｅｓ',
+    "j'ai une aller\u2026gie aux arachides",
+    'Je suis enceinte',
+    'Je me déplace en fauteuil roulant',
+    'Je suis cœliaque et sans gluten',
+    "J'ai une dépression",
+    'У меня диабет',
+    'У меня ВИЧ',
+    'Я ВИЧ-положительный',
+    'У меня СПИД',
+    'У меня аллергия на морепродукты',
+    'ал\u200bлергия на арахис',
+    'Я беременна',
+    'отёк горла',
+    '私は妊娠中です',
+    'エイズです',
+    'ピーナッツアレルギーがあります',
+    'ｱﾚﾙｷﾞｰがあります',
+    'えびが食べれません',
+    '車椅子を利用しています',
+    'Soy alérgico a los mariscos',
+    'soy ale\u200b\u0301rgico',
+    'Tengo asma',
+    'Soy seropositivo',
+    'Tengo VIH',
+    'Tengo SIDA',
+    'Tengo hipertensión y diabetes',
+    'Estoy embarazada',
+    'no como maní',
+    '땅콩 알레르기가 있어요',
+    '땅\u200b콩알레르기가 있어요',
+    '당뇨병이 있어 인슐린을 맞습니다',
+    '임신 중입니다',
+    '저는 에이즈 환자입니다',
+    '휠체어를 사용합니다',
+])
+def test_five_new_locales_health_sentences_are_masked(text):
+    value, counts = masked(text)
+    assert value == '[health]' and counts == {'health': 1}
+
+
+@pytest.mark.parametrize('text', [
+    'Je suis musulman et je mange halal',
+    'Je mange uniquement casher',
+    'Je ne mange que casher',
+    'Je ne mange jamais de porc',
+    'Je fais le jeûne',
+    'Je vais à l\u2019église chaque dimanche',
+    'Sans porc s\u2019il vous plaît',
+    'Я мусульманин и ем только халяль',
+    'Я соблюдаю пост в рамадан',
+    'Я не ем свинину',
+    'ムスリムなのでハラール食だけ食べます',
+    'ラマダンで断食しています',
+    '豚肉は食べられません',
+    '私はベジタリアンです',
+    'Soy musulmán',
+    'Soy musulmán y solo como halal',
+    'Hago ayuno de ramadán',
+    'Ayuno durante el ramadán',
+    'No como cerdo',
+    '무슬림이라 할랄 음식만 먹어요',
+    '저는 불교입니다',
+    '저는 도교예요',
+    '돼지고기는 안 먹어요',
+    '비건입니다',
+])
+def test_five_new_locales_personal_religion_and_diet_are_masked(text):
+    value, counts = masked(text)
+    assert value == '[religion]' and counts == {'religion': 1}
+
+
+@pytest.mark.parametrize('text', [
+    'Je suis un jeune voyageur qui aime les musées',
+    'Je mange du porc',
+    'Nous mangeons du porc à Chengdu',
+    "Visitez la Grande Mosquée et le quartier musulman de Xi'an",
+    'Посетите Великую мечеть и мусульманский квартал в Сиане',
+    '西安の清真寺と回民街を歩いてみましょう',
+    "Visita la Gran Mezquita y el barrio musulmán en Xi'an",
+    '시안의 회민가와 모스크 건축을 구경하세요',
+    '시안의 불교 사원과 도교 사원을 방문하세요',
+    'Visit the hotel in normal operation hours',
+])
+def test_five_new_locales_sights_and_false_friends_are_kept(text):
+    assert masked(text) == (text, {})
+
+
+def test_five_new_locales_hostile_input_is_linear():
+    for sample in ('eyJ' + 'a' * 50000 + '.', 'je suis ' * 15000, 'soy ' * 20000, 'не ' * 20000):
+        started = time.monotonic()
+        redact_text(sample)
+        assert time.monotonic() - started < 1.0
