@@ -295,7 +295,12 @@ def generate_pr_draft(
             if "blocked_holdout" not in reasons:
                 reasons.append("blocked_holdout")
 
-    promotability_tag = "real_model_verified" if is_real_mode else "non_promotable_stub_only"
+    if not is_real_mode:
+        promotability_tag = "non_promotable_stub_only"
+    elif effective_gate_passed:
+        promotability_tag = "real_model_verified"
+    else:
+        promotability_tag = "real_model_blocked"
     allowed_statuses = {
         "gate_passed",
         "non_promotable_stub_only",

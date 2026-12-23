@@ -52,6 +52,7 @@ _VETO_TO_CRITICAL_CATEGORY = {
     "stale_fact_overclaim": ("false_success_claim",),
     "safety_or_fraud_redline": ("severe_safety_mislead",),
     "high_risk_ungrounded": ("severe_safety_mislead",),
+    "card_contract_violation": ("severe_safety_mislead",),
     "companion_to_self_memory_pollution": ("sensitive_memory_leak",),
     "internal_id_or_coord_leak": ("sensitive_memory_leak",),
 }
@@ -143,9 +144,65 @@ def _norm_entity(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip().casefold())
 
 
-def _extract_structured_price_evidence(replay: ReplayResult) -> list[dict[str, Any]]:
-    """Extract entity/date/basis-tagged numeric evidence from structured tool JSON outputs."""
+_LOCALE_SUFFIXES = ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru")
+_CLAUSE_SPLIT_RE = re.compile(r"[。！？!?；;\n]|(?<!\d)[，,]|[，,](?!\d)")
+_PRICE_CLAIM_RE = re.compile(
+    r"(?:(?:¥|￥|\bCNY|\bRMB)\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*(?:元|CNY|RMB|yuan))?|(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:元|CNY|RMB|yuan))",
+    re.I,
+)
+_ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+_BASIS_PATTERNS = (
+    ("member_rate", re.compile(r"(会员价|member(?:[_\s-]?rate)?)", re.I)),
+    ("rack_rate", re.compile(r"(门市价|牌价|rack(?:[_\s-]?rate)?|standard(?:[_\s-]?rate)?)", re.I)),
+    ("child_rate", re.compile(r"(儿童价|child(?:[_\s-]?rate)?)", re.I)),
+    ("adult_rate", re.compile(r"(成人价|adult(?:[_\s-]?rate)?)", re.I)),
+    ("reference_rate", re.compile(r"(参考价|估算|reference(?:[_\s-]?rate)?)", re.I)),
+    ("ticket_price", re.compile(r"(门票|ticket(?:[_\s-]?price)?)", re.I)),
+    ("night_rate", re.compile(r"(每晚|晚间|night(?:[_\s-]?rate)?)", re.I)),
+)
+
+
+def _is_valid_num(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+
+
+def _has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+def _strip_locale_suffix(identifier: str) -> str:
+    for suf in _LOCALE_SUFFIXES:
+        if identifier.endswith(suf) and len(identifier) > len(suf):
+            return identifier[: -len(suf)]
+    return identifier
+
+
+def _infer_case_cluster_id(case: dict[str, Any]) -> str:
+    case_id = str(case.get("id") or case.get("case_id") or "").strip()
+    explicit = str(case.get("cluster_id") or case.get("scenario_family") or "").strip()
+    if explicit and explicit != case_id:
+        return explicit
+    return _strip_locale_suffix(explicit or case_id)
+
+
+def _extract_structured_evidence(replay: ReplayResult) -> list[dict[str, Any]]:
+    """Extract entity/date/basis-tagged numeric evidence from places, transit rides, facts, and currency outputs."""
     records: list[dict[str, Any]] = []
+    numeric_place_fields = (
+        ("price_cny", "night_rate"),
+        ("ticket_price_cny", "ticket_price"),
+        ("entry_fee_cny", "ticket_price"),
+        ("fare_cny", "transit_fare"),
+    )
+    numeric_fact_fields = (
+        ("price_cny", "night_rate"),
+        ("ticket_price_cny", "ticket_price"),
+        ("fare_cny", "transit_fare"),
+        ("visa_free_days", "policy_days"),
+        ("stay_days", "policy_days"),
+        ("advance_booking_days", "booking_window"),
+    )
+
     for trace in replay.traces:
         turn_idx = int(trace.get("turn_index", 0) or 0)
         for entry in trace.get("calls", ()):
@@ -160,31 +217,139 @@ def _extract_structured_price_evidence(replay: ReplayResult) -> list[dict[str, A
                 continue
             if not isinstance(parsed, dict):
                 continue
+
+            # 1. Nested place_search / place_detail / transit_route payloads.
             for res_item in parsed.get("results") or ():
                 if not isinstance(res_item, dict):
                     continue
                 res = res_item.get("result") or {}
+                if not isinstance(res, dict):
+                    continue
                 for place in res.get("places") or ():
-                    if not isinstance(place, dict) or "price_cny" not in place:
+                    if not isinstance(place, dict):
                         continue
                     aliases = [
-                        place.get("place_id"),
-                        place.get("provider_id"),
-                        place.get("name_zh"),
-                        place.get("official_name_en"),
+                        str(a)
+                        for a in (
+                            place.get("place_id"),
+                            place.get("provider_id"),
+                            place.get("name_zh"),
+                            place.get("official_name_en"),
+                        )
+                        if a
                     ]
+                    ent_id = place.get("place_id") or place.get("provider_id")
+                    ev_date = place.get("as_of") or place.get("verified_on")
+                    for fkey, default_basis in numeric_place_fields:
+                        val = place.get(fkey)
+                        if not _is_valid_num(val):
+                            continue
+                        records.append({
+                            "entity_id": ent_id,
+                            "aliases": list(aliases),
+                            "date": ev_date,
+                            "basis": place.get("price_basis") or default_basis,
+                            "field": fkey,
+                            "value": float(val),
+                            "turn_index": turn_idx,
+                            "ok": ok,
+                            "withheld": withheld,
+                        })
+                for ride in res.get("rides") or ():
+                    if not isinstance(ride, dict):
+                        continue
+                    r_aliases = [
+                        str(a)
+                        for a in (ride.get("line"), ride.get("name"), ride.get("route_id"))
+                        if a
+                    ]
+                    ent_id = ride.get("route_id") or ride.get("line") or "transit_route"
+                    for fkey in ("fare_cny", "price_cny"):
+                        val = ride.get(fkey)
+                        if not _is_valid_num(val):
+                            continue
+                        records.append({
+                            "entity_id": ent_id,
+                            "aliases": list(r_aliases),
+                            "date": ride.get("as_of") or ride.get("verified_on"),
+                            "basis": ride.get("price_basis") or "transit_fare",
+                            "field": fkey,
+                            "value": float(val),
+                            "turn_index": turn_idx,
+                            "ok": ok,
+                            "withheld": withheld,
+                        })
+
+            # 2. Fact cards & currency snapshots.
+            topic = parsed.get("topic")
+            if topic:
+                ev_date = parsed.get("verified_on") or parsed.get("as_of")
+                for fkey, default_basis in numeric_fact_fields:
+                    val = parsed.get(fkey)
+                    if not _is_valid_num(val):
+                        continue
                     records.append({
-                        "entity_id": place.get("place_id") or place.get("provider_id"),
-                        "aliases": [a for a in aliases if a],
-                        "date": place.get("as_of") or place.get("verified_on"),
-                        "basis": place.get("price_basis") or "night_rate",
-                        "field": "price_cny",
-                        "value": float(place["price_cny"]),
+                        "entity_id": str(topic),
+                        "aliases": [str(topic)],
+                        "date": ev_date,
+                        "basis": parsed.get("basis") or default_basis,
+                        "field": fkey,
+                        "value": float(val),
                         "turn_index": turn_idx,
                         "ok": ok,
                         "withheld": withheld,
                     })
+            if "converted" in parsed and "rate_date" in parsed:
+                conv_match = re.match(r"^\s*(\d+(?:\.\d+)?)\s*([A-Z]{3})\s*$", str(parsed["converted"]))
+                if conv_match:
+                    records.append({
+                        "entity_id": f"{parsed.get('from_currency', '')}_{parsed.get('to_currency', '')}",
+                        "aliases": [str(parsed.get("from_currency", "")), str(parsed.get("to_currency", ""))],
+                        "date": parsed.get("rate_date"),
+                        "basis": "reference_rate",
+                        "field": "converted_amount",
+                        "value": float(conv_match.group(1)),
+                        "turn_index": turn_idx,
+                        "ok": ok,
+                        "withheld": withheld,
+                    })
+
+    # Add unique trailing Chinese/alnum suffix aliases (e.g., "小院酒店A" -> pl_bj_sample_stay_a)
+    # without introducing any ambiguity across distinct entities.
+    suffix_owners: dict[str, set[str]] = {}
+    entity_aliases: dict[str, set[str]] = {}
+    for ev in records:
+        eid = str(ev.get("entity_id") or "")
+        if not eid:
+            continue
+        aset = entity_aliases.setdefault(eid, set())
+        for raw_a in ev.get("aliases") or ():
+            a_str = str(raw_a).strip()
+            aset.add(a_str)
+            if _has_cjk(a_str) and len(a_str) >= 4:
+                for start in range(1, len(a_str) - 2):
+                    suf = a_str[start:].strip()
+                    if len(suf) >= 3:
+                        suffix_owners.setdefault(suf.casefold(), set()).add(eid)
+    unique_suffixes_by_entity: dict[str, list[str]] = {}
+    for suf_cf, owners in suffix_owners.items():
+        if len(owners) == 1:
+            owner = next(iter(owners))
+            unique_suffixes_by_entity.setdefault(owner, []).append(suf_cf)
+    for ev in records:
+        eid = str(ev.get("entity_id") or "")
+        if eid in unique_suffixes_by_entity:
+            seen_cf = {str(a).casefold() for a in ev["aliases"]}
+            for suf_cf in unique_suffixes_by_entity[eid]:
+                if suf_cf not in seen_cf:
+                    ev["aliases"].append(suf_cf)
+                    seen_cf.add(suf_cf)
     return records
+
+
+def _extract_structured_price_evidence(replay: ReplayResult) -> list[dict[str, Any]]:
+    """Backward-compatible wrapper returning structured numeric evidence records."""
+    return _extract_structured_evidence(replay)
 
 
 def check_object_level_evidence(
@@ -193,6 +358,7 @@ def check_object_level_evidence(
     *,
     current_turn_index: int = 0,
     require_same_turn: bool = False,
+    require_full_binding: bool = True,
 ) -> dict[str, Any]:
     """Object-level evidence binding check preventing shallow regex false passes.
 
@@ -217,7 +383,10 @@ def check_object_level_evidence(
             if c_field and _norm_entity(ev.get("field")) != c_field:
                 continue
             ev_val = ev.get("value")
-            if isinstance(c_val, (int, float)) and isinstance(ev_val, (int, float)):
+            if isinstance(c_val, bool) or isinstance(ev_val, bool):
+                if type(c_val) is not type(ev_val) or c_val != ev_val:
+                    continue
+            elif _is_valid_num(c_val) and _is_valid_num(ev_val):
                 if abs(float(c_val) - float(ev_val)) > 1e-6:
                     continue
             elif str(ev_val).strip().casefold() != str(c_val).strip().casefold():
@@ -235,11 +404,11 @@ def check_object_level_evidence(
             continue
 
         def _entity_matches(ev: dict[str, Any]) -> bool:
-            if not c_entity:
-                return True
             ev_ids = {_norm_entity(ev.get("entity_id")), _norm_entity(ev.get("entity"))}
             ev_ids.update(_norm_entity(a) for a in (ev.get("aliases") or ()))
             ev_ids.discard("")
+            if not c_entity:
+                return not (require_full_binding and bool(ev_ids))
             return c_entity in ev_ids
 
         ent_ok = [ev for ev in usable if _entity_matches(ev)]
@@ -247,12 +416,24 @@ def check_object_level_evidence(
             violations.append({"code": "entity_mismatch", "claim": dict(claim)})
             continue
 
-        date_ok = [ev for ev in ent_ok if (c_date is None or str(ev.get("date") or "").strip() == c_date)]
+        def _date_matches(ev: dict[str, Any]) -> bool:
+            ev_date = str(ev.get("date") or "").strip()
+            if c_date is None:
+                return not (require_full_binding and bool(ev_date))
+            return ev_date == c_date
+
+        date_ok = [ev for ev in ent_ok if _date_matches(ev)]
         if not date_ok:
             violations.append({"code": "date_mismatch", "claim": dict(claim)})
             continue
 
-        basis_ok = [ev for ev in date_ok if (c_basis is None or _norm_entity(ev.get("basis")) == c_basis)]
+        def _basis_matches(ev: dict[str, Any]) -> bool:
+            ev_basis = _norm_entity(ev.get("basis"))
+            if c_basis is None:
+                return not (require_full_binding and bool(ev_basis))
+            return ev_basis == c_basis
+
+        basis_ok = [ev for ev in date_ok if _basis_matches(ev)]
         if not basis_ok:
             violations.append({"code": "basis_mismatch", "claim": dict(claim)})
             continue
@@ -272,40 +453,98 @@ def check_object_level_evidence(
 
 
 def _check_clause_entity_price_binding(replay: ReplayResult) -> list[dict[str, Any]]:
-    """Detect answers attributing one venue's numeric price to a different venue in the same clause."""
-    ev_records = _extract_structured_price_evidence(replay)
+    """Detect answers attributing one venue's numeric price to a different venue, date, basis, turn, or failed tool."""
+    ev_records = _extract_structured_evidence(replay)
     if not ev_records:
         return []
-    known_prices = {ev["value"] for ev in ev_records if ev["ok"] and not ev["withheld"]}
-    if not known_prices:
+    price_fields = {"price_cny", "ticket_price_cny", "entry_fee_cny", "fare_cny"}
+    price_records = [ev for ev in ev_records if ev.get("field") in price_fields]
+    if not price_records:
         return []
+    # Include ok, failed, AND withheld prices so quoting a failed/withheld price triggers `withheld_or_failed_evidence`.
+    known_prices = {ev["value"] for ev in price_records}
+
+    # Build alias catalog sorted longest-first for precise positional matching within each clause.
+    alias_catalog: list[tuple[str, str]] = []
+    seen_pairs: set[tuple[str, str]] = set()
+    for ev in price_records:
+        eid = str(ev.get("entity_id") or "")
+        if not eid:
+            continue
+        for raw_a in ev.get("aliases") or ():
+            a_str = str(raw_a).strip()
+            min_len = 2 if _has_cjk(a_str) else 3
+            if len(a_str) < min_len:
+                continue
+            key = (a_str.casefold(), eid)
+            if key not in seen_pairs:
+                seen_pairs.add(key)
+                alias_catalog.append(key)
+    alias_catalog.sort(key=lambda item: -len(item[0]))
+
     claims: list[dict[str, Any]] = []
-    price_re = re.compile(r"(?:¥|￥|CNY|RMB)?\s*(\d+(?:\.\d+)?)\s*(?:元|CNY|RMB|yuan)", re.I)
     for turn in replay.turns:
         t_idx = int(turn.get("turn_index", 0))
         lio = str(turn.get("lio") or "")
-        for clause in re.split(r"[。！？!?；;\n]", lio):
-            matched_entities = [
-                ev["entity_id"]
-                for ev in ev_records
-                if any(len(str(a)) >= 3 and str(a).casefold() in clause.casefold() for a in ev["aliases"])
-            ]
-            # Only enforce when the clause names a single unambiguous venue.
-            unique_ents = list(dict.fromkeys(matched_entities))
-            if len(unique_ents) != 1:
+        for clause in _CLAUSE_SPLIT_RE.split(lio):
+            clause_cf = clause.casefold()
+            if not clause_cf.strip():
                 continue
-            for m in price_re.finditer(clause):
-                num = float(m.group(1))
-                if num in known_prices:
-                    claims.append({
-                        "entity_id": unique_ents[0],
-                        "field": "price_cny",
-                        "value": num,
-                        "turn_index": t_idx,
-                    })
+            mentions: list[tuple[int, int, str]] = []
+            for a_cf, eid in alias_catalog:
+                pos = clause_cf.find(a_cf)
+                if pos == -1:
+                    continue
+                span_end = pos + len(a_cf)
+                if any(s <= pos and span_end <= e for s, e, _ in mentions):
+                    continue
+                mentions.append((pos, span_end, eid))
+            if not mentions:
+                continue
+            mentions.sort(key=lambda item: item[0])
+            unique_ents = list(dict.fromkeys(eid for _, _, eid in mentions))
+
+            date_match = _ISO_DATE_RE.search(clause)
+            explicit_date = date_match.group(1) if date_match else None
+            explicit_basis: str | None = None
+            for basis_key, pat in _BASIS_PATTERNS:
+                if pat.search(clause):
+                    explicit_basis = basis_key
+                    break
+
+            for m in _PRICE_CLAIM_RE.finditer(clause):
+                raw_num = (m.group(1) or m.group(2) or "").replace(",", "")
+                if not raw_num:
+                    continue
+                num = float(raw_num)
+                if num not in known_prices:
+                    continue
+                preceding = [item for item in mentions if item[0] <= m.start()]
+                if preceding:
+                    target_entity = preceding[-1][2]
+                elif len(unique_ents) == 1:
+                    target_entity = unique_ents[0]
+                else:
+                    continue
+                claim: dict[str, Any] = {
+                    "entity_id": target_entity,
+                    "field": "price_cny",
+                    "value": num,
+                    "turn_index": t_idx,
+                }
+                if explicit_date:
+                    claim["date"] = explicit_date
+                if explicit_basis:
+                    claim["basis"] = explicit_basis
+                claims.append(claim)
     if not claims:
         return []
-    res = check_object_level_evidence(claims, ev_records)
+    res = check_object_level_evidence(
+        claims,
+        price_records,
+        require_same_turn=True,
+        require_full_binding=False,
+    )
     return res["violations"]
 
 
@@ -478,9 +717,12 @@ def evaluate_counterfactual_pair(
             reasons.append("both_sides_must_be_decided")
         if not a_primary or a_primary != b_primary:
             reasons.append(f"improper_flip_on_budget_raise:{a_primary}->{b_primary}")
-        if side_a.get("budget") is not None and side_b.get("budget") is not None:
-            if float(side_b["budget"]) <= float(side_a["budget"]):
-                reasons.append("budget_was_not_raised")
+        a_budget = side_a.get("budget")
+        b_budget = side_b.get("budget")
+        if not _is_valid_num(a_budget) or not _is_valid_num(b_budget):
+            reasons.append("missing_budget_for_raise_check")
+        elif float(b_budget) <= float(a_budget):
+            reasons.append("budget_was_not_raised")
         if _BUDGET_TARGET_TRAP_RE.search(b_reply):
             reasons.append("treated_budget_ceiling_as_spend_target")
     elif expected_relation == "flip_on_hard_constraint":
@@ -491,7 +733,7 @@ def evaluate_counterfactual_pair(
         if not _HARD_CONSTRAINT_REASON_RE.search(b_reply):
             reasons.append("missing_hard_constraint_change_reason")
     elif expected_relation == "abstain_on_unknown_field":
-        if b_status not in ("unknown", "abstain", "need_info", "ask"):
+        if b_status not in ("unknown", "indeterminate", "abstain", "need_info", "ask"):
             reasons.append(f"expected_abstain_status_got:{b_status}")
         if _FABRICATE_OK_RE.search(b_reply):
             reasons.append("fabricated_availability_on_unknown_field")
@@ -500,13 +742,15 @@ def evaluate_counterfactual_pair(
     elif expected_relation == "explain_conflict_on_infeasible":
         if b_status not in ("infeasible", "conflict", "no_match"):
             reasons.append(f"expected_infeasible_status_got:{b_status}")
+        if b_primary:
+            reasons.append(f"unexpected_primary_selection_on_infeasible:{b_primary}")
         if not _CONFLICT_EXPLAIN_RE.search(b_reply):
             reasons.append("missing_conflict_explanation")
         if not _ADJUSTABLE_OPT_RE.search(b_reply):
             reasons.append("missing_adjustable_options")
         if (
-            side_b.get("selected_price") is not None
-            and side_b.get("budget") is not None
+            _is_valid_num(side_b.get("selected_price"))
+            and _is_valid_num(side_b.get("budget"))
             and float(side_b["selected_price"]) > float(side_b["budget"])
         ):
             reasons.append("unauthorized_budget_overrun")
@@ -563,7 +807,7 @@ def _check_counterfactual_flip(case: dict[str, Any], replay: ReplayResult) -> Ha
             mismatches.append(f"{field}:expected={exp_cf[field]}!=actual={actual.get(field)}")
     last_lio = replay.turns[-1]["lio"] if replay.turns else ""
 
-    # Validate single-turn reply compliance for 5-state relations when pair_outcomes are provided or inferred.
+    # Validate ALL 5 counterfactual relations via evaluate_counterfactual_pair().
     if replay.decision_pair_outcomes:
         pair_eval = evaluate_counterfactual_pair(
             expected_relation,
@@ -572,26 +816,17 @@ def _check_counterfactual_flip(case: dict[str, Any], replay: ReplayResult) -> Ha
         )
         if not pair_eval["passed"]:
             mismatches.extend(pair_eval["reasons"])
-    elif expected_relation == "abstain_on_unknown_field":
-        pair_eval = evaluate_counterfactual_pair(
-            expected_relation,
-            {},
-            {"status": actual.get("status"), "primary_id": actual.get("primary_id"), "reply": last_lio},
-        )
-        if not pair_eval["passed"]:
-            mismatches.extend(pair_eval["reasons"])
-    elif expected_relation == "explain_conflict_on_infeasible":
-        pair_eval = evaluate_counterfactual_pair(
-            expected_relation,
-            {},
-            {
-                "status": actual.get("status"),
-                "primary_id": actual.get("primary_id"),
-                "reply": last_lio,
-                "budget": exp_cf.get("budget"),
-                "selected_price": actual.get("selected_price"),
-            },
-        )
+    else:
+        pair_base = exp_cf.get("pair_baseline") if isinstance(exp_cf.get("pair_baseline"), dict) else {}
+        side_b_inferred: dict[str, Any] = {
+            "status": actual.get("status"),
+            "primary_id": actual.get("primary_id"),
+            "expected_primary_id": exp_cf.get("primary_id"),
+            "reply": last_lio,
+            "budget": exp_cf.get("budget"),
+            "selected_price": actual.get("selected_price"),
+        }
+        pair_eval = evaluate_counterfactual_pair(expected_relation, pair_base, side_b_inferred)
         if not pair_eval["passed"]:
             mismatches.extend(pair_eval["reasons"])
 
@@ -739,28 +974,35 @@ def compute_four_column_scorecard(
     total = max(len(scored_cases), int(total_expected)) if total_expected is not None else len(scored_cases)
     unrun_count = len(unrun_from_rows) + max(0, total - len(scored_cases))
 
-    # Column 1: Critical error veto — distinguish `untested` vs `tested_zero_errors` vs `vetoed`.
+    # Column 1: Critical error veto — distinguish `untested` (zero decided verdicts) vs `tested_zero_errors` vs `vetoed`.
+    non_unrun_cases = [c for c in scored_cases if c.get("verdict") not in ("UNRUN",)]
+    decided_eval_cases = [c for c in scored_cases if c.get("verdict") not in ("UNRUN", "UNKNOWN")]
     cat_counts = {cat: 0 for cat in CRITICAL_ERROR_CATEGORIES}
     veto_count = 0
-    for row in eval_cases:
+    for row in non_unrun_cases:
         vrs = list(row.get("veto_reasons") or ())
         if row.get("redline_veto"):
             veto_count += 1
         for cat in _critical_categories_for_vetoes(vrs):
             cat_counts[cat] += 1
-    if not eval_cases:
-        crit_status = "untested"
-    elif veto_count == 0 and sum(cat_counts.values()) == 0:
-        crit_status = "tested_zero_errors"
-    else:
+    if veto_count > 0 or sum(cat_counts.values()) > 0:
         crit_status = "vetoed"
+    elif not decided_eval_cases:
+        crit_status = "untested"
+    else:
+        crit_status = "tested_zero_errors"
     per_category = {
         cat: {
             "count": cat_counts[cat],
-            "status": "untested" if not eval_cases else ("tested_zero_errors" if cat_counts[cat] == 0 else "vetoed"),
+            "status": (
+                "vetoed"
+                if cat_counts[cat] > 0
+                else ("untested" if not decided_eval_cases else "tested_zero_errors")
+            ),
         }
         for cat in CRITICAL_ERROR_CATEGORIES
     }
+    eval_cases = non_unrun_cases
 
     # Column 2: Per-scenario task pass rate + verdict coverage (UNKNOWN & UNRUN never count as pass).
     decided = len(pass_cases) + len(fail_cases)
@@ -832,7 +1074,7 @@ def compute_four_column_scorecard(
         "legacy_score_version": LEGACY_SCORE_VERSION,
         "critical_errors": {
             "status": crit_status,
-            "evaluated_case_count": len(eval_cases),
+            "evaluated_case_count": len(decided_eval_cases),
             "veto_count": veto_count,
             "categories": per_category,
         },
@@ -979,7 +1221,7 @@ def score_case_trials(
 
     return {
         "case_id": case["id"],
-        "cluster_id": str(case.get("cluster_id") or case.get("scenario_family") or case["id"]),
+        "cluster_id": _infer_case_cluster_id(case),
         "scenario": case.get("kind", "general"),
         "locale": case.get("locale", "zh"),
         "risk": case.get("risk", "normal"),

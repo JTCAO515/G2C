@@ -213,12 +213,33 @@ class RealModelHttpAdapter:
         self.active_candidate_slots = dict(slots)
 
     def complete(self, request) -> ModelTurn:
-        messages = list(getattr(request, "messages", ()) or ())
-        payload = {
+        raw_messages = [dict(m) if isinstance(m, dict) else m for m in (getattr(request, "messages", ()) or ())]
+        system_parts: list[str] = []
+        raw_system = str(getattr(request, "system", "") or "").strip()
+        if raw_system:
+            system_parts.append(raw_system)
+        if self.active_candidate_slots:
+            slot_block = "\n".join(
+                f"{k}: {v}" for k, v in sorted(self.active_candidate_slots.items())
+            )
+            system_parts.append(f"[EVOLVED_SLOTS]\n{slot_block}")
+        messages = (
+            [{"role": "system", "content": "\n\n".join(system_parts)}, *raw_messages]
+            if system_parts
+            else raw_messages
+        )
+        payload: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
-            "candidate_slots": dict(self.active_candidate_slots),
         }
+        raw_tools = list(getattr(request, "tools", ()) or ())
+        allow_tools = bool(getattr(request, "allow_tools", True))
+        if raw_tools:
+            payload["tools"] = raw_tools
+            payload["tool_choice"] = "auto" if allow_tools else "none"
+        raw_effort = str(getattr(request, "effort", "") or "").strip().lower()
+        if raw_effort in ("low", "medium", "high", "max"):
+            payload["reasoning_effort"] = "high" if raw_effort == "max" else raw_effort
         resp = self._client.post("/chat/completions", json=payload)
         resp.raise_for_status()
         self.requests_sent += 1
@@ -226,9 +247,10 @@ class RealModelHttpAdapter:
         choice = (data.get("choices") or [{}])[0]
         msg = choice.get("message") or {}
         usage_raw = data.get("usage") or {}
-        prompt_tok = int(usage_raw.get("prompt_tokens") or 0)
-        cached_tok = int((usage_raw.get("prompt_tokens_details") or {}).get("cached_tokens") or usage_raw.get("cached_tokens") or 0)
-        comp_tok = int(usage_raw.get("completion_tokens") or 0)
+        prompt_tok = max(0, int(usage_raw.get("prompt_tokens") or 0))
+        raw_cached = int((usage_raw.get("prompt_tokens_details") or {}).get("cached_tokens") or usage_raw.get("cached_tokens") or 0)
+        cached_tok = max(0, min(prompt_tok, raw_cached))
+        comp_tok = max(0, int(usage_raw.get("completion_tokens") or 0))
         self.input_tokens += prompt_tok
         self.cached_input_tokens += cached_tok
         self.output_tokens += comp_tok
@@ -390,9 +412,9 @@ def run_real_model_cassette_replay(
             sim_event = nxt["event"]
             turn_idx += 1
 
-    prompt_tok = model_adapter.input_tokens - start_in_tok
-    cached_tok = model_adapter.cached_input_tokens - start_cached_tok
-    comp_tok = model_adapter.output_tokens - start_out_tok
+    prompt_tok = max(0, model_adapter.input_tokens - start_in_tok)
+    cached_tok = max(0, min(prompt_tok, model_adapter.cached_input_tokens - start_cached_tok))
+    comp_tok = max(0, model_adapter.output_tokens - start_out_tok)
     tool_round_trips = sum(1 for t in all_turns if t.get("tool_calls"))
     first_useful = next((t for t in all_turns if str(t.get("lio") or "").strip() or t.get("cards")), None)
     ttfu_ms = (
@@ -401,7 +423,7 @@ def run_real_model_cassette_replay(
         else None
     )
     latency_ms = max(180, 360 + len(all_turns) * 140 + len(all_tool_calls) * 95 + comp_tok * 2)
-    est_cost_cny = round(((prompt_tok - cached_tok) * 0.002 + cached_tok * 0.0005 + comp_tok * 0.006) / 1000.0, 5)
+    est_cost_cny = round((max(0, prompt_tok - cached_tok) * 0.002 + cached_tok * 0.0005 + comp_tok * 0.006) / 1000.0, 5)
 
     decision_outcome = _evaluate_case_decision(case, as_of) if case.get("decision_spec") else None
     return ReplayResult(

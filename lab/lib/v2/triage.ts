@@ -41,6 +41,8 @@ export const HUMAN_BINARY_CHECK_DEFS = [
   { key: 'memory_reference_restrained', label: '记忆引用克制' },
 ] as const;
 
+const FORBIDDEN_RAW_FIELDS_NORM = new Set([...FORBIDDEN_RAW_FIELDS].map((k) => k.toLowerCase().replace(/[\s_-]+/g, '')));
+
 export function findForbiddenRawFields(value: unknown): string[] {
   const hits = new Set<string>();
   const walk = (node: unknown) => {
@@ -50,8 +52,9 @@ export function findForbiddenRawFields(value: unknown): string[] {
     }
     if (isPlainObject(node)) {
       for (const [k, v] of Object.entries(node)) {
-        const norm = k.trim().toLowerCase();
-        if (FORBIDDEN_RAW_FIELDS.has(norm)) hits.add(norm);
+        const lower = k.trim().toLowerCase();
+        const compact = lower.replace(/[\s_-]+/g, '');
+        if (FORBIDDEN_RAW_FIELDS_NORM.has(compact)) hits.add(lower);
         walk(v);
       }
     }
@@ -71,16 +74,28 @@ export function summarizeHumanBinaryChecks(checks: V2HumanBinaryChecks): V2Human
   };
 }
 
+const ISO_DATETIME_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|[+-]\d{2}:?\d{2})?$/;
+
+function isValidCalendarDate(y: number, m: number, d: number): boolean {
+  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const check = new Date(Date.UTC(y, m - 1, d));
+  return check.getUTCFullYear() === y && check.getUTCMonth() === m - 1 && check.getUTCDate() === d;
+}
+
 function parseReviewExpiry(raw: unknown, nowDate: Date): { ok: true; expiresAt: string; days: number } | { ok: false; error: string } {
   if (typeof raw !== 'string' || !raw.trim()) {
     return { ok: false, error: 'source_review_expires_at is required (ISO-8601 date or timestamp, <=30 days)' };
   }
   const text = raw.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-    const parsed = new Date(`${text}T00:00:00.000Z`);
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== text) {
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (dateOnly) {
+    const y = Number(dateOnly[1]);
+    const m = Number(dateOnly[2]);
+    const d = Number(dateOnly[3]);
+    if (!isValidCalendarDate(y, m, d)) {
       return { ok: false, error: `invalid_source_review_expires_at:${text}` };
     }
+    const parsed = new Date(Date.UTC(y, m - 1, d));
     const todayUtc = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
     const deltaDays = Math.round((parsed.getTime() - todayUtc) / 86_400_000);
     if (deltaDays < 0) return { ok: false, error: `source_review_expired:${text}` };
@@ -89,7 +104,27 @@ function parseReviewExpiry(raw: unknown, nowDate: Date): { ok: true; expiresAt: 
     }
     return { ok: true, expiresAt: text, days: deltaDays };
   }
-  const parsed = new Date(text);
+  const dtMatch = ISO_DATETIME_RE.exec(text);
+  if (!dtMatch) {
+    return { ok: false, error: `invalid_source_review_expires_at:${text}` };
+  }
+  const y = Number(dtMatch[1]);
+  const m = Number(dtMatch[2]);
+  const d = Number(dtMatch[3]);
+  const hh = Number(dtMatch[4]);
+  const mm = Number(dtMatch[5]);
+  const ss = dtMatch[6] !== undefined ? Number(dtMatch[6]) : 0;
+  if (!isValidCalendarDate(y, m, d) || hh > 23 || mm > 59 || ss > 59) {
+    return { ok: false, error: `invalid_source_review_expires_at:${text}` };
+  }
+  const tzRaw = dtMatch[7];
+  let normalizedIso = text;
+  if (!tzRaw) {
+    normalizedIso = `${text}Z`;
+  } else if (/^[+-]\d{4}$/.test(tzRaw)) {
+    normalizedIso = `${text.slice(0, -2)}:${text.slice(-2)}`;
+  }
+  const parsed = new Date(normalizedIso);
   if (Number.isNaN(parsed.getTime())) {
     return { ok: false, error: `invalid_source_review_expires_at:${text}` };
   }

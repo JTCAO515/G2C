@@ -68,16 +68,19 @@ def find_pii_kinds(value: Any) -> list[str]:
     return sorted(set(hits))
 
 
+_FORBIDDEN_RAW_FIELDS_NORM = frozenset(re.sub(r"[\s_\-]+", "", k.lower()) for k in FORBIDDEN_RAW_FIELDS)
+
+
 def find_forbidden_raw_fields(value: Any) -> list[str]:
-    """Recursively detect forbidden real-user transcript / saved-memory field names."""
+    """Recursively detect forbidden real-user transcript / saved-memory field names (case/separator insensitive)."""
     hits: set[str] = set()
 
     def _walk(node: Any) -> None:
         if isinstance(node, dict):
             for k, v in node.items():
-                norm = str(k).strip().lower()
-                if norm in FORBIDDEN_RAW_FIELDS:
-                    hits.add(norm)
+                norm = re.sub(r"[\s_\-]+", "", str(k).strip().lower())
+                if norm in _FORBIDDEN_RAW_FIELDS_NORM:
+                    hits.add(str(k).strip().lower())
                 _walk(v)
         elif isinstance(node, list):
             for item in node:

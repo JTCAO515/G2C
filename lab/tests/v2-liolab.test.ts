@@ -1450,3 +1450,205 @@ test('P0 Codex Amendment: fictionalized case contract, 5 binary human checks, Ju
   assert.equal(cb.observation_count, 14);
   assert.equal(cb.significant, true);
 });
+
+test('R2 regressions: PR #3601 DB upgrade migration, source fail-closed, Judgy NaN/weak/independence, raw key norm & ISO date strictness', async () => {
+  const { PGlite } = await import('@electric-sql/pglite');
+  const { computeCalibrationMetrics, computeJudgyCorrection } = await import('../lib/v2/calibration.ts');
+  const { validateGepaProposalPayload, validateTrajectoryExportPayload } = await import('../lib/v2/gepa.ts');
+  const { findForbiddenRawFields, validateFictionalizedCasePayload } = await import('../lib/v2/triage.ts');
+
+  // 1. PGlite upgrade from exact PR #3601 DDL.
+  const dir = await mkdtemp(join(tmpdir(), 'lab-v2-r2-mig-'));
+  try {
+    const pre = new PGlite(dir);
+    await pre.exec(`
+      create schema if not exists lio_lab_mig;
+      set search_path to lio_lab_mig;
+      create table lab_v2_gepa_proposals (
+        proposal_id text primary key,
+        run_id text not null,
+        candidate_id text not null,
+        parent_candidate_id text,
+        version text not null default 'g2c-gepa-proposal.1',
+        gate_status text not null check (gate_status in ('gate_passed','blocked_uncalibrated','blocked_goodhart','blocked_holdout','vetoed','dominated')),
+        gate_passed boolean not null default false,
+        gate_reasons jsonb not null default '[]'::jsonb,
+        requires_human_review boolean not null default true check (requires_human_review = true),
+        auto_deploy boolean not null default false check (auto_deploy = false),
+        allowed_slots jsonb not null default '[]'::jsonb,
+        slot_diffs jsonb not null default '[]'::jsonb,
+        complexity jsonb not null default '{}'::jsonb,
+        dev_summary jsonb not null default '{}'::jsonb,
+        val_summary jsonb not null default '{}'::jsonb,
+        holdout_gate jsonb not null default '{}'::jsonb,
+        calibration_status jsonb not null default '{}'::jsonb,
+        markdown text not null default '',
+        created_at timestamptz not null default now(),
+        check (not gate_passed or gate_status = 'gate_passed')
+      );
+      create table lab_v2_trajectory_exports (
+        export_id text primary key,
+        dataset_version text not null default 'G2C-dataset.1',
+        source_splits jsonb not null default '["dev","val"]'::jsonb,
+        record_count int not null default 0,
+        skipped_unpassed_count int not null default 0,
+        tool_call_count int not null default 0,
+        tool_recovery_count int not null default 0,
+        multiturn_count int not null default 0,
+        supervised_messages int not null default 0,
+        masked_messages int not null default 0,
+        tool_messages_masked int not null default 0,
+        loss_mask_compliant boolean not null default false check (loss_mask_compliant = true),
+        pii_leak_count int not null default 0 check (pii_leak_count = 0),
+        internal_id_leak_count int not null default 0 check (internal_id_leak_count = 0),
+        holdout_leak_count int not null default 0 check (holdout_leak_count = 0),
+        dataset_sha256 text not null,
+        manifest jsonb not null default '{}'::jsonb,
+        created_at timestamptz not null default now()
+      );
+    `);
+    await pre.close();
+
+    await withGlobals(async () => {
+      await withEnv({
+        DATABASE_URL: undefined,
+        VERCEL: undefined,
+        LAB_PGLITE_DIR: dir,
+        LAB_DB_SCHEMA: 'lio_lab_mig',
+        LAB_CRON_PAUSED: '0',
+      }, async () => {
+        const g = globalThis as Record<string, unknown>;
+        delete g.__labPool;
+        delete g.__labRunner;
+        delete g.__labReady;
+        delete g.__labTxLock;
+        const db = await import('../lib/db.ts');
+        const repo = await import('../lib/v2/repository.ts');
+
+        // Upgraded gate_status CHECK now accepts non_promotable_stub_only.
+        await db.q(
+          `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed)
+           values ('mig-ok', 'r1', 'c1', 'non_promotable_stub_only', false)`,
+        );
+        // Upgraded compound CHECK blocks dishonest gate_passed=true on stub_only / regression / non-promotable.
+        await assert.rejects(db.q(
+          `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed, execution_mode, critical_scenario_regressions, promotable_pr_draft, promotability_tag)
+           values ('mig-bad-gate', 'r1', 'c1', 'gate_passed', true, 'stub_only', 1, false, 'non_promotable_stub_only')`,
+        ));
+        // Upgraded trajectory source CHECK rejects real_user.
+        await assert.rejects(db.q(
+          `insert into lab_v2_trajectory_exports (export_id, source, dataset_sha256, loss_mask_compliant)
+           values ('e-bad-src', 'real_user', 'hash123456789012', true)`,
+        ));
+        // Valid real_model_verified row succeeds.
+        await db.q(
+          `insert into lab_v2_gepa_proposals (proposal_id, run_id, candidate_id, gate_status, gate_passed, execution_mode, critical_scenario_regressions, promotable_pr_draft, promotability_tag)
+           values ('mig-real-ok', 'r2', 'c2', 'gate_passed', true, 'real_model_mock_transport', 0, true, 'real_model_verified')`,
+        );
+
+        // Even if the DB constraint were bypassed externally, mapTrajectoryExportRow fails closed on bad source.
+        await db.q(`alter table lab_v2_trajectory_exports drop constraint lab_v2_trajectory_exports_source_check`);
+        await db.q(
+          `insert into lab_v2_trajectory_exports (export_id, source, dataset_sha256, loss_mask_compliant)
+           values ('e-corrupt', 'real_user', 'hash123456789012', true)`,
+        );
+        await assert.rejects(() => repo.loadV2Gepa(), /non_synthetic_source_in_db:real_user/);
+      });
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+
+  // 2. Judgy NaN / Inf / tiny Youden J + awaiting_independent_eval_set.
+  const jNan = computeJudgyCorrection({ pObs: 0.5, nObs: 50, tpr: Number.NaN, tnr: 0.9, nPosCal: 20, nNegCal: 20 });
+  assert.equal(jNan.status, 'invalid_inputs');
+  assert.equal(jNan.theta_hat, null);
+  assert.equal(jNan.tpr, null);
+  const jWeak = computeJudgyCorrection({ pObs: 0.5, nObs: 50, tpr: 0.5001, tnr: 0.5, nPosCal: 20, nNegCal: 20 });
+  assert.equal(jWeak.status, 'degenerate_judge_youden_weak');
+  assert.equal(jWeak.theta_hat, null);
+
+  const calRows = Array.from({ length: 20 }, (_, i) => ({
+    label_id: `p-${i}`, case_id: `dp-${i}`, split: 'dev' as const, rule_key: '__overall__', judge_id: 'j',
+    jt_pass: true, judge_pass: i < 18, expected_note: '', sample_origin: 'jt_signed' as const,
+  })).concat(Array.from({ length: 20 }, (_, i) => ({
+    label_id: `n-${i}`, case_id: `dn-${i}`, split: 'dev' as const, rule_key: '__overall__', judge_id: 'j',
+    jt_pass: false, judge_pass: i >= 16, expected_note: '', sample_origin: 'jt_signed' as const,
+  })));
+  const calNoEval = computeCalibrationMetrics(calRows, { minSamples: 40, minTpr: 0.85, minTnr: 0.8 });
+  assert.equal(calNoEval.judgy_correction?.status, 'awaiting_independent_eval_set');
+  assert.equal(calNoEval.judgy_correction?.theta_hat, null);
+  const calWithEval = computeCalibrationMetrics(calRows, { minSamples: 40, minTpr: 0.85, minTnr: 0.8, evalPObs: 0.7, evalNObs: 100 });
+  assert.equal(calWithEval.judgy_correction?.status, 'ok');
+
+  // 3. promotability_tag is real_model_blocked when real_model_mock_transport fails gate.
+  const blockedReal = validateGepaProposalPayload({
+    version: 'g2c-gepa-proposal.1',
+    proposal_id: 'prop-rb-1',
+    run_id: 'run-rb-1',
+    candidate_id: 'cand-rb-1',
+    parent_candidate_id: null,
+    allowed_slots: ['intent_packs'],
+    slot_diffs: [],
+    complexity: { baseline_chars: 900, candidate_chars: 900, char_delta: 0, penalty_before: 0, penalty_after: 0, penalty_delta: 0 },
+    dev_summary: { baseline: { redline_veto_count: 0 }, candidate: { redline_veto_count: 0 } },
+    val_summary: { baseline: { redline_veto_count: 0 }, candidate: { redline_veto_count: 0 } },
+    holdout_gate: { split: 'sealed_holdout', blind_mode: true, candidate_id: 'cand-rb-1', dataset_sha256: 'a'.repeat(32), leakage_check_passed: true, gate_passed: true, promotion_eligible: false, redline_veto_count: 0 },
+    calibration_status: { status: 'uncalibrated', calibrated: false, promotion_eligible: false },
+    gate_status: 'blocked_uncalibrated',
+    gate_passed: false,
+    execution_mode: 'real_model_mock_transport',
+    critical_scenario_regressions: 0,
+    requires_human_review: true,
+    auto_deploy: false,
+    markdown: '',
+  });
+  assert.equal(blockedReal.ok, true);
+  if (blockedReal.ok) assert.equal(blockedReal.proposal.promotability_tag, 'real_model_blocked');
+
+  // 4. Privacy key normalization, nested trajectory source checks & strict UTC ISO expiry validation.
+  assert.ok(findForbiddenRawFields({ rawTranscript: 'a', savedMemory: 'b', 'raw-transcript': 'c', 'saved-memory': 'd' }).length === 4);
+  const trajBase = {
+    version: 'G2C-dataset.1',
+    source: 'liolab_synthetic_sandbox',
+    source_splits: ['dev'],
+    record_count: 1,
+    tool_call_count: 0,
+    tool_recovery_count: 0,
+    multiturn_count: 0,
+    supervised_messages: 1,
+    masked_messages: 2,
+    tool_messages_masked: 0,
+    loss_mask_compliant: true,
+    pii_leak_count: 0,
+    internal_id_leak_count: 0,
+    holdout_leak_count: 0,
+    dataset_sha256: 'a'.repeat(32),
+    mask_policy: { system: -100, user: -100, tool: -100, tool_response: -100, assistant: 1 },
+  };
+  assert.equal(validateTrajectoryExportPayload({ ...trajBase, source_origin: 'real_user' }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...trajBase, meta: { source_kind: 'human_chat' } }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...trajBase, note: 'copied from real_user' }).ok, false);
+  assert.equal(validateTrajectoryExportPayload({ ...trajBase, note: 'rejects real_user transcripts' }).ok, true);
+
+  const now = new Date('2026-12-23T00:00:00.000Z');
+  const ficBase = {
+    version: 'g2c-liolab-fictionalized-case.1',
+    case_id: 'fic-r2-001',
+    fictionalized_attestation: true,
+    replacement_confirmation: { people_replaced: true, dates_replaced: true, venues_replaced: true, household_composition_replaced: true },
+    target_split: 'dev',
+    scenario_family: 'late_arrival_hotel',
+    failure_mechanism: 'Failed to switch',
+    minimal_preconditions: ['Arrival 01:00'],
+    turns: ['Synthetic test prompt.'],
+    expected_assertions: ['Switch to 24h'],
+  };
+  // Invalid Feb 30 date must NOT roll over to March 2!
+  assert.equal(validateFictionalizedCasePayload({ ...ficBase, source_review_expires_at: '2027-02-30T00:00:00Z' }, { now }).ok, false);
+  // Timezone-less ISO timestamp parses strictly as UTC (exact boundary check).
+  const utcParsed = validateFictionalizedCasePayload({ ...ficBase, source_review_expires_at: '2027-01-22T00:00:00' }, { now });
+  assert.equal(utcParsed.ok, true);
+  if (utcParsed.ok) assert.equal(utcParsed.fictionalized.source_review_expires_at, '2027-01-22T00:00:00.000Z');
+  assert.equal(validateFictionalizedCasePayload({ ...ficBase, source_review_expires_at: '2026-12-22T23:59:59' }, { now }).ok, false);
+});

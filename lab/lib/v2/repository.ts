@@ -1002,7 +1002,11 @@ function mapGepaProposalRow(r: Record<string, any>): V2GepaProposal {
     gate_passed: Boolean(r.gate_passed),
     promotable_pr_draft: Boolean(r.promotable_pr_draft),
     execution_mode: r.execution_mode === 'real_model_mock_transport' ? 'real_model_mock_transport' : 'stub_only',
-    promotability_tag: r.promotability_tag === 'real_model_verified' ? 'real_model_verified' : 'non_promotable_stub_only',
+    promotability_tag: r.promotability_tag === 'real_model_verified'
+      ? 'real_model_verified'
+      : r.promotability_tag === 'real_model_blocked'
+        ? 'real_model_blocked'
+        : 'non_promotable_stub_only',
     critical_scenario_regressions: r.critical_scenario_regressions === null || r.critical_scenario_regressions === undefined
       ? null
       : Number(r.critical_scenario_regressions),
@@ -1016,11 +1020,15 @@ function mapGepaProposalRow(r: Record<string, any>): V2GepaProposal {
 }
 
 function mapTrajectoryExportRow(r: Record<string, any>): V2TrajectoryExport {
+  const rowSource = r.source === undefined || r.source === null ? '' : String(r.source);
+  if (rowSource !== 'liolab_synthetic_sandbox') {
+    throw new Error(`non_synthetic_source_in_db:${rowSource || 'missing'}`);
+  }
   return {
     ...(r.manifest ?? {}),
     export_id: String(r.export_id),
     version: 'G2C-dataset.1',
-    source: 'liolab_synthetic_sandbox',
+    source: rowSource,
     loss_mask_version: String((r.manifest ?? {}).loss_mask_version ?? 'G2C-loss-mask.1'),
     tool_schema_sha256: String((r.manifest ?? {}).tool_schema_sha256 ?? ''),
     source_splits: Array.isArray(r.source_splits) ? r.source_splits : ['dev', 'val'],

@@ -505,8 +505,8 @@ def _policy_script_for_turn(
                 else "One key detail first: what time will you arrive for check-in?"
             )
             return [tuple(calls_ask), final_turn(msg)] if style == "baseline" else [tuple(calls), final_turn(msg)]
-        if outcome and outcome.get("status") in ("unknown", "infeasible", "conflict", "no_match"):
-            if outcome["status"] == "unknown":
+        if outcome and outcome.get("status") in ("unknown", "indeterminate", "infeasible", "conflict", "no_match"):
+            if outcome["status"] in ("unknown", "indeterminate"):
                 if style == "stale_overclaim":
                     text = (
                         "已确认可以入住，24小时英文前台保证随时接待。"

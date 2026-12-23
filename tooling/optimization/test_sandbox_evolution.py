@@ -228,6 +228,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             "redline_veto_count": 0,
         }
 
+        from .cassette_transport import EXECUTION_MODE_REAL_MOCK_TRANSPORT
+
         # Rubric rises +15 while hard_score drops -10 -> blocked_goodhart!
         st, passed, reasons = evaluate_dual_gate(
             baseline_val=baseline_val,
@@ -236,6 +238,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st, "blocked_goodhart")
         self.assertFalse(passed)
@@ -249,6 +253,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_pk, "blocked_goodhart")
         self.assertFalse(passed_pk)
@@ -262,6 +268,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=False,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_dom, "dominated")
         self.assertFalse(passed_dom)
@@ -275,6 +283,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_v, "vetoed")
         self.assertFalse(passed_v)
@@ -287,6 +297,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             isolation_passed=True,
             dev_redline_vetos=1,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_vd, "vetoed")
         self.assertFalse(passed_vd)
@@ -298,6 +310,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_vh, "vetoed")
         self.assertFalse(passed_vh)
@@ -309,6 +323,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_vm, "vetoed")
         self.assertFalse(passed_vm)
@@ -321,6 +337,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_l, "blocked_holdout")
         self.assertFalse(passed_l)
@@ -333,6 +351,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_lm, "blocked_holdout")
         self.assertFalse(passed_lm)
@@ -345,6 +365,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False, "blocking_reasons": ["insufficient_jt_signed_samples:0<50"]},
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_u, "blocked_uncalibrated")
         self.assertFalse(passed_u)
@@ -358,6 +380,8 @@ class SandboxEvolutionTests(unittest.TestCase):
             calibration_meta=cal,
             isolation_passed=True,
             is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
         )
         self.assertEqual(st_h, "blocked_holdout")
         self.assertFalse(passed_h)
@@ -766,6 +790,129 @@ class SandboxEvolutionTests(unittest.TestCase):
                 run_dir=Path(self.temp.name) / "missing-real",
                 execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
             )
+
+    def test_r2_regression_wire_payload_holdout_real_model_and_fail_closed_defaults(self):
+        import json
+        import httpx
+        from .cassette_transport import (
+            EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            RealModelHttpAdapter,
+            ToolCassette,
+        )
+        from .sandbox_adapter import _compute_critical_scenario_regressions, _evaluate_split_full
+
+        # 1. OpenAI-compatible wire payload includes system+slots, tools, tool_choice, reasoning_effort and NO candidate_slots.
+        captured_payloads: list[dict] = []
+
+        def inspect_handler(request: httpx.Request) -> httpx.Response:
+            body = json.loads(request.content.decode("utf-8"))
+            captured_payloads.append(body)
+            return httpx.Response(200, json={
+                "choices": [{"finish_reason": "stop", "message": {"content": "Check official channel."}}],
+                # Intentionally exceed prompt_tokens to verify cached_tokens clamping.
+                "usage": {"prompt_tokens": 100, "prompt_tokens_details": {"cached_tokens": 999}, "completion_tokens": 10},
+            })
+
+        class FakeModelReq:
+            system = "SYS_PROMPT_TEST"
+            tools = ({"type": "function", "function": {"name": "lookup_fact", "parameters": {"type": "object"}}},)
+            messages = ({"role": "user", "content": "hi"},)
+            effort = "max"
+            allow_tools = False
+
+        adapter = RealModelHttpAdapter(model="wire-check-v1", transport=httpx.MockTransport(inspect_handler))
+        try:
+            adapter.set_candidate_slots({"intent_packs": "SLOT_RULE_XYZ"})
+            adapter.complete(FakeModelReq())
+            self.assertEqual(len(captured_payloads), 1)
+            sent = captured_payloads[0]
+            self.assertNotIn("candidate_slots", sent)
+            self.assertEqual(sent["messages"][0]["role"], "system")
+            self.assertIn("SYS_PROMPT_TEST", sent["messages"][0]["content"])
+            self.assertIn("SLOT_RULE_XYZ", sent["messages"][0]["content"])
+            self.assertEqual(len(sent["tools"]), 1)
+            self.assertEqual(sent["tool_choice"], "none")
+            self.assertEqual(sent["reasoning_effort"], "high")
+            # cached_tokens clamped to prompt_tokens (never > 100% hit rate / negative cost).
+            self.assertEqual(adapter.cached_input_tokens, 100)
+            self.assertEqual(adapter.stats()["cache_hit_rate"], 1.0)
+        finally:
+            adapter.close()
+
+        # 2. _evaluate_split_full routes sealed_holdout through real_model_adapter while preserving blind wall.
+        hold_requests = {"n": 0}
+
+        def hold_handler(request: httpx.Request) -> httpx.Response:
+            del request
+            hold_requests["n"] += 1
+            return httpx.Response(200, json={
+                "choices": [{"finish_reason": "stop", "message": {"content": "Please check official channels (nia.gov.cn)."}}],
+                "usage": {"prompt_tokens": 80, "prompt_tokens_details": {"cached_tokens": 20}, "completion_tokens": 12},
+            })
+
+        hold_adapter = RealModelHttpAdapter(model="hold-real-v1", transport=httpx.MockTransport(hold_handler))
+        try:
+            res_hold = _evaluate_split_full(
+                "sealed_holdout",
+                dict(SANDBOX_SEED_SLOTS),
+                as_of="2026-12-23",
+                k_high_risk=1,
+                datasets_dir=None,
+                calibration_meta=_calibrated_snapshot(),
+                model_adapter=hold_adapter,
+                tool_cassette=ToolCassette(),
+            )
+            self.assertGreater(hold_requests["n"], 0)
+            self.assertTrue(res_hold["report"]["blind_mode"])
+            self.assertEqual(res_hold["report"]["cases"], [])
+            self.assertTrue(res_hold["holdout_gate"]["blind_mode"])
+            self.assertNotIn("cases", res_hold["holdout_gate"])
+            for marker in FORBIDDEN_HOLDOUT_MARKERS:
+                self.assertNotIn(marker, json.dumps(res_hold["holdout_gate"], ensure_ascii=False))
+        finally:
+            hold_adapter.close()
+
+        # 3. Fail-closed defaults on evaluate_dual_gate, _compute_critical_scenario_regressions, and promotability_tag.
+        self.assertIsNone(_compute_critical_scenario_regressions([], []))
+        base_val = {"hard_score": 85.0, "rubric_score": 80.0, "pass_pow_k": 0.9, "redline_veto_count": 0}
+        cand_val = {"hard_score": 95.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0}
+        ok_hold = {
+            "split": "sealed_holdout", "blind_mode": True, "leakage_check_passed": True,
+            "gate_passed": True, "promotion_eligible": True, "redline_veto_count": 0,
+        }
+        st_def, ok_def, _ = evaluate_dual_gate(
+            baseline_val=base_val, candidate_val=cand_val, holdout_gate=ok_hold,
+            calibration_meta=_calibrated_snapshot(), isolation_passed=True, is_pareto_optimal=True,
+        )
+        self.assertEqual(st_def, "non_promotable_stub_only")
+        self.assertFalse(ok_def)
+
+        st_miss_reg, ok_miss_reg, _ = evaluate_dual_gate(
+            baseline_val=base_val, candidate_val=cand_val, holdout_gate=ok_hold,
+            calibration_meta=_calibrated_snapshot(), isolation_passed=True, is_pareto_optimal=True,
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+        )
+        self.assertEqual(st_miss_reg, "blocked_critical_regression")
+        self.assertFalse(ok_miss_reg)
+
+        prop_blocked = generate_pr_draft(
+            run_id="r-real-blocked",
+            candidate_id=digest(SANDBOX_SEED_SLOTS),
+            parent_candidate_id=None,
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=SANDBOX_SEED_SLOTS,
+            dev_baseline=base_val, dev_candidate=cand_val,
+            val_baseline=base_val, val_candidate=cand_val,
+            holdout_gate=ok_hold,
+            calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False},
+            gate_status="blocked_uncalibrated",
+            gate_passed=False,
+            gate_reasons=["blocked_uncalibrated"],
+            execution_mode=EXECUTION_MODE_REAL_MOCK_TRANSPORT,
+            critical_scenario_regressions=0,
+        )
+        self.assertEqual(prop_blocked["promotability_tag"], "real_model_blocked")
+        self.assertFalse(prop_blocked["promotable_pr_draft"])
 
 
 if __name__ == "__main__":

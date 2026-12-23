@@ -20,7 +20,60 @@ const FORBIDDEN_REAL_USER_SOURCES = new Set([
   'customer_chat',
   'user_export',
   'real_transcript',
+  'human_chat',
+  'human_transcript',
+  'user_chat',
+  'prod_log',
+  'production_log',
 ]);
+const FORBIDDEN_SOURCE_TOKENS_COMPACT = [...FORBIDDEN_REAL_USER_SOURCES].map((t) => t.replace(/[\s_-]+/g, ''));
+const SOURCE_CONTEXT_KEYS = new Set([
+  'source',
+  'kind',
+  'source_kind',
+  'source_id',
+  'origin',
+  'source_origin',
+  'origin_kind',
+  'dataset_source',
+  'data_source',
+  'provenance',
+]);
+const FREE_TEXT_PROVENANCE_KEYS = new Set(['note', 'notes', 'description', 'about', 'summary']);
+const DERIVED_FROM_REAL_RE = /\b(?:from|copied\s+from|imported\s+from|sourced\s+from|derived\s+from)\s+(?:a\s+|an\s+|the\s+)?(?:real[\s_-]?user|production[\s_-]?transcript|raw[\s_-]?transcript|human[\s_-]?chat|saved[\s_-]?memory|live[\s_-]?user|customer[\s_-]?chat)\b/i;
+
+function findForbiddenSourceTokens(value: unknown): string[] {
+  const hits = new Set<string>();
+  const walk = (node: unknown, keyCtx = '') => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, keyCtx);
+      return;
+    }
+    if (isPlainObject(node)) {
+      for (const [k, v] of Object.entries(node)) {
+        const kRaw = k.trim().toLowerCase();
+        const kCompact = kRaw.replace(/[\s_-]+/g, '');
+        if (FORBIDDEN_SOURCE_TOKENS_COMPACT.includes(kCompact)) hits.add(kRaw);
+        walk(v, kRaw);
+      }
+      return;
+    }
+    if (typeof node === 'string') {
+      const kSnake = keyCtx.replace(/[\s-]+/g, '_');
+      if (SOURCE_CONTEXT_KEYS.has(kSnake)) {
+        const vCompact = node.trim().toLowerCase().replace(/[\s_-]+/g, '');
+        for (const tok of FORBIDDEN_REAL_USER_SOURCES) {
+          if (vCompact.includes(tok.replace(/[\s_-]+/g, ''))) hits.add(tok);
+        }
+      } else if (FREE_TEXT_PROVENANCE_KEYS.has(kSnake)) {
+        const m = DERIVED_FROM_REAL_RE.exec(node);
+        if (m) hits.add(m[0].toLowerCase().replace(/[\s-]+/g, '_'));
+      }
+    }
+  };
+  walk(value);
+  return [...hits].sort();
+}
 
 export const ALLOWED_GEPA_SLOTS = [
   'intent_packs',
@@ -294,7 +347,9 @@ export function validateGepaProposalPayload(
       gate_passed: body.gate_passed,
       promotable_pr_draft: body.gate_passed && executionMode === 'real_model_mock_transport' && critReg === 0,
       execution_mode: executionMode,
-      promotability_tag: executionMode === 'real_model_mock_transport' ? 'real_model_verified' : 'non_promotable_stub_only',
+      promotability_tag: executionMode !== 'real_model_mock_transport'
+        ? 'non_promotable_stub_only'
+        : (body.gate_passed && body.gate_status === 'gate_passed' && critReg === 0 ? 'real_model_verified' : 'real_model_blocked'),
       critical_scenario_regressions: critReg,
       observability: isPlainObject(body.observability) ? (body.observability as V2GepaObservability) : {},
       gate_reasons: Array.isArray(body.gate_reasons) ? (body.gate_reasons as string[]) : [],
@@ -315,6 +370,10 @@ export function validateTrajectoryExportPayload(
   const forbiddenRaw = findForbiddenRawFields(body);
   if (forbiddenRaw.length > 0) {
     return { ok: false, error: `real_user_data_forbidden:${forbiddenRaw.join(',')}`, status: 403 };
+  }
+  const forbiddenSources = findForbiddenSourceTokens(body);
+  if (forbiddenSources.length > 0) {
+    return { ok: false, error: `real_user_source_forbidden:${forbiddenSources.join(',')}`, status: 403 };
   }
   const rawSource = typeof body.source === 'string' ? body.source.trim() : '';
   if (FORBIDDEN_REAL_USER_SOURCES.has(rawSource.toLowerCase())) {

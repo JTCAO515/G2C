@@ -195,7 +195,9 @@ export function CalibrationClient({
           <small>
             {meta.judgy_correction?.status === 'ok'
               ? `95% CI [${pct(meta.judgy_correction.ci_low)}, ${pct(meta.judgy_correction.ci_high)}]`
-              : (meta.judgy_correction?.status ?? 'insufficient_calibration_samples')}
+              : meta.judgy_correction?.status === 'awaiting_independent_eval_set'
+                ? '待传入独立待评集 p_obs（避免同集塌缩）'
+                : (meta.judgy_correction?.status ?? 'insufficient_calibration_samples')}
           </small>
         </div>
         <div className="v2-kpi">

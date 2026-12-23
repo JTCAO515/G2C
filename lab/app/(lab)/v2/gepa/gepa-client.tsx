@@ -138,7 +138,7 @@ export function GepaClient({
           <>
             <p className="small muted" style={{ margin: '6px 0 12px' }}>
               运行 ID：<code>{evolution.run_id}</code> · 执行模式：<code>{evolution.execution_mode ?? 'stub_only'}</code> ·
-              可晋级标签：<span className={`tag ${evolution.promotability_tag === 'real_model_verified' ? 'good' : 'warn'}`}>{evolution.promotability_tag ?? 'non_promotable_stub_only'}</span> ·
+              可晋级标签：<span className={`tag ${evolution.promotability_tag === 'real_model_verified' ? 'good' : evolution.promotability_tag === 'real_model_blocked' ? 'bad' : 'warn'}`}>{evolution.promotability_tag ?? 'non_promotable_stub_only'}</span> ·
               关键场景退步：<b>{evolution.critical_scenario_regressions ?? '—'}</b> ·
               动作记录：task <b>{evolution.attempts.task}</b> / score <b>{evolution.attempts.score}</b> / reflection <b>{evolution.attempts.reflection}</b> ·
               隔离校验：<b>{evolution.isolation_passed ? '通过' : '告警'}</b> ·

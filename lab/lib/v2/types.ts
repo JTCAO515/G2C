@@ -31,7 +31,13 @@ export interface V2CalibrationRuleStats {
 }
 
 export interface V2JudgyCorrection {
-  status: 'ok' | 'insufficient_calibration_samples' | 'degenerate_judge_youden_non_positive';
+  status:
+    | 'ok'
+    | 'awaiting_independent_eval_set'
+    | 'insufficient_calibration_samples'
+    | 'degenerate_judge_youden_non_positive'
+    | 'degenerate_judge_youden_weak'
+    | 'invalid_inputs';
   p_obs: number | null;
   n_obs: number;
   tpr: number | null;
@@ -661,7 +667,7 @@ export interface V2GepaProposal {
   gate_passed: boolean;
   promotable_pr_draft?: boolean;
   execution_mode?: 'stub_only' | 'real_model_mock_transport';
-  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_blocked' | 'real_model_verified';
   critical_scenario_regressions?: number | null;
   observability?: V2GepaObservability;
   gate_reasons: string[];
@@ -688,7 +694,7 @@ export interface V2GepaEvolutionRound {
   gate_passed: boolean;
   promotable_pr_draft?: boolean;
   execution_mode?: 'stub_only' | 'real_model_mock_transport';
-  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_blocked' | 'real_model_verified';
   critical_scenario_regressions?: number | null;
   observability?: V2GepaObservability;
   gate_reasons: string[];
@@ -702,7 +708,7 @@ export interface V2GepaEvolutionSummary {
   gepa_version: string;
   as_of: string;
   execution_mode?: 'stub_only' | 'real_model_mock_transport';
-  promotability_tag?: 'non_promotable_stub_only' | 'real_model_verified';
+  promotability_tag?: 'non_promotable_stub_only' | 'real_model_blocked' | 'real_model_verified';
   promotable_pr_draft?: boolean;
   critical_scenario_regressions?: number | null;
   observability?: V2GepaObservability;

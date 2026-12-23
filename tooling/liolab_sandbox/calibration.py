@@ -15,6 +15,7 @@ DEFAULT_MIN_TPR = 0.85
 DEFAULT_MIN_TNR = 0.85
 DEFAULT_JUDGY_MIN_POS = 10
 DEFAULT_JUDGY_MIN_NEG = 10
+MIN_YOUDEN_J = 0.05
 
 _Z_TABLE = {
     0.90: 1.6448536269514722,
@@ -137,6 +138,21 @@ def _log_binom_prob(n: int, k: int) -> float:
     )
 
 
+def _is_prob(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+        and 0.0 <= float(value) <= 1.0
+    )
+
+
+def _safe_round4(value: Any) -> float | None:
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value)):
+        return round(float(value), 4)
+    return None
+
+
 def judgy_bias_correction(
     p_obs: float | None,
     n_obs: int,
@@ -147,22 +163,22 @@ def judgy_bias_correction(
     *,
     min_pos: int = DEFAULT_JUDGY_MIN_POS,
     min_neg: int = DEFAULT_JUDGY_MIN_NEG,
+    min_youden_j: float = MIN_YOUDEN_J,
     confidence: float = 0.95,
 ) -> dict[str, Any]:
     """Judgy / Rogan-Gladen bias correction: theta_hat = (p_obs + TNR - 1) / (TPR + TNR - 1).
 
-    Gracefully degrades to raw counts + `insufficient_calibration_samples` when calibration
-    positives/negatives are below threshold, or `degenerate_judge_youden_non_positive` when
-    TPR + TNR <= 1. Never emits absurd values or divides by zero.
+    Gracefully degrades when inputs are non-finite / out of [0, 1], calibration positives/negatives
+    are below threshold, or Youden J (TPR + TNR - 1) is non-positive or weakly informative.
     """
     z = _Z_TABLE.get(confidence)
     if z is None:
         raise ValueError(f"Unsupported confidence level {confidence!r}; expected one of {sorted(_Z_TABLE)}")
     raw_counts = {
-        "p_obs": round(float(p_obs), 4) if p_obs is not None else None,
+        "p_obs": _safe_round4(p_obs),
         "n_obs": int(n_obs),
-        "tpr": round(float(tpr), 4) if tpr is not None else None,
-        "tnr": round(float(tnr), 4) if tnr is not None else None,
+        "tpr": _safe_round4(tpr),
+        "tnr": _safe_round4(tnr),
         "n_pos_cal": int(n_pos_cal),
         "n_neg_cal": int(n_neg_cal),
         "min_pos_required": int(min_pos),
@@ -180,8 +196,22 @@ def judgy_bias_correction(
             "ci_high": None,
             "se": None,
         }
-    denom = float(tpr) + float(tnr) - 1.0
-    if denom <= 0.0:
+    if not (_is_prob(p_obs) and _is_prob(tpr) and _is_prob(tnr)):
+        return {
+            **raw_counts,
+            "status": "invalid_inputs",
+            "theta_hat": None,
+            "raw_theta_hat": None,
+            "clipped": False,
+            "ci_low": None,
+            "ci_high": None,
+            "se": None,
+        }
+    p_val = float(p_obs)
+    tpr_val = float(tpr)
+    tnr_val = float(tnr)
+    denom = tpr_val + tnr_val - 1.0
+    if not math.isfinite(denom) or denom <= 0.0:
         return {
             **raw_counts,
             "status": "degenerate_judge_youden_non_positive",
@@ -192,9 +222,17 @@ def judgy_bias_correction(
             "ci_high": None,
             "se": None,
         }
-    p_val = max(0.0, min(1.0, float(p_obs)))
-    tpr_val = max(0.0, min(1.0, float(tpr)))
-    tnr_val = max(0.0, min(1.0, float(tnr)))
+    if denom < min_youden_j:
+        return {
+            **raw_counts,
+            "status": "degenerate_judge_youden_weak",
+            "theta_hat": None,
+            "raw_theta_hat": None,
+            "clipped": False,
+            "ci_low": None,
+            "ci_high": None,
+            "se": None,
+        }
     raw_theta = (p_val + tnr_val - 1.0) / denom
     theta_hat = max(0.0, min(1.0, raw_theta))
     clipped = theta_hat != raw_theta
@@ -374,15 +412,15 @@ def cluster_paired_bootstrap(
 
 
 def _infer_cluster_id(case_row: dict[str, Any]) -> str:
+    cid = str(case_row.get("case_id") or case_row.get("id") or "").strip()
     explicit = str(case_row.get("cluster_id") or case_row.get("scenario_family") or "").strip()
-    if explicit:
-        return explicit
-    cid = str(case_row.get("case_id") or "").strip()
-    # Collapse trailing locale suffixes like _zh/_en/_ja/_ko/_fr/_es/_ru into the same scenario family.
-    for suf in ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru"):
-        if cid.endswith(suf):
-            return cid[: -len(suf)]
-    return cid or str(case_row.get("scenario") or "default")
+    target = explicit if (explicit and explicit != cid) else (explicit or cid)
+    # Collapse trailing locale suffixes like _zh/_en/_ja/_ko/_fr/_es/_ru when explicit is absent or equals case_id.
+    if not explicit or explicit == cid:
+        for suf in ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru"):
+            if target.endswith(suf) and len(target) > len(suf):
+                return target[: -len(suf)]
+    return target or str(case_row.get("scenario") or "default")
 
 
 def compare_runs_paired(
@@ -439,6 +477,8 @@ def compute_calibration_metrics(
     min_tnr: float = DEFAULT_MIN_TNR,
     judge_id: str = DEFAULT_JUDGE_ID,
     require_signed: bool = True,
+    eval_p_obs: float | None = None,
+    eval_n_obs: int | None = None,
 ) -> dict[str, Any]:
     """Compute TPR, TNR, Balanced Accuracy, Cohen's Kappa, and hard promotion gate status."""
     if min_samples < 1:
@@ -462,15 +502,35 @@ def compute_calibration_metrics(
     metrics, raw_tpr, raw_tnr = _confusion_metrics_with_raw(overall_pairs)
     n_pos_cal = metrics["tp"] + metrics["fn"]
     n_neg_cal = metrics["tn"] + metrics["fp"]
-    p_obs = ((metrics["tp"] + metrics["fp"]) / metrics["n"]) if metrics["n"] > 0 else None
-    judgy = judgy_bias_correction(
-        p_obs,
-        metrics["n"],
-        raw_tpr,
-        raw_tnr,
-        n_pos_cal,
-        n_neg_cal,
-    )
+    if eval_p_obs is not None and eval_n_obs is not None and eval_n_obs > 0:
+        judgy = judgy_bias_correction(
+            eval_p_obs,
+            eval_n_obs,
+            raw_tpr,
+            raw_tnr,
+            n_pos_cal,
+            n_neg_cal,
+        )
+    else:
+        # Never plug in-sample calibration p_obs into Judgy (algebraically collapses to n_pos/n and violates independence).
+        judgy = {
+            "p_obs": None,
+            "n_obs": 0,
+            "tpr": _safe_round4(raw_tpr),
+            "tnr": _safe_round4(raw_tnr),
+            "n_pos_cal": int(n_pos_cal),
+            "n_neg_cal": int(n_neg_cal),
+            "min_pos_required": int(DEFAULT_JUDGY_MIN_POS),
+            "min_neg_required": int(DEFAULT_JUDGY_MIN_NEG),
+            "confidence": 0.95,
+            "status": "awaiting_independent_eval_set",
+            "theta_hat": None,
+            "raw_theta_hat": None,
+            "clipped": False,
+            "ci_low": None,
+            "ci_high": None,
+            "se": None,
+        }
 
     per_rule: dict[str, dict[str, Any]] = {}
     for spec in RUBRIC_CHECKS:

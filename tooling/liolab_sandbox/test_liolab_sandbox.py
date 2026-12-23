@@ -292,7 +292,7 @@ def test_pass_at_k_and_pass_pow_k_math():
 def test_three_split_isolation_and_leak_detection(tmp_path: Path):
     iso = verify_split_isolation()
     assert iso.passed is True
-    assert iso.counts == {"dev": 10, "val": 6, "sealed_holdout": 6}
+    assert iso.counts == {"dev": 13, "val": 6, "sealed_holdout": 6}
     assert iso.cross_split_id_leaks == []
     assert iso.cross_split_text_leaks == []
 
@@ -349,7 +349,7 @@ def test_benchmark_pareto_and_gepa_record():
     gepa_rec = to_gepa_evaluation_record(dev_run, CANDIDATES_BY_ID["evo-grounded-concise"])
     assert gepa_rec["version"] == "G2C-liolab-gepa-eval.1"
     assert gepa_rec["runtime_eligible"] is False
-    assert len(gepa_rec["scores"]) == 10
+    assert len(gepa_rec["scores"]) == 13
 
 
 def test_cli_smoke(capsys, tmp_path: Path):
@@ -1400,3 +1400,189 @@ def test_p0_offline_statistics_judgy_mcnemar_and_cluster_bootstrap():
     cb_one = cluster_paired_bootstrap([{"cluster_id": "only_one", "a": 1.0, "b": 2.0}] * 7)
     assert cb_one["status"] == "insufficient_clusters"
     assert cb_one["ci_low"] is None
+
+
+def test_r2_regression_object_evidence_bypasses_and_extraction():
+    from tooling.liolab_sandbox.sandbox import ReplayResult
+    from tooling.liolab_sandbox.scorer import (
+        _check_clause_entity_price_binding,
+        _check_groundedness,
+        _extract_structured_evidence,
+        check_object_level_evidence,
+    )
+
+    def _mk_trace_replay(lio_text: str, places: list[dict], *, ok: bool = True, withheld: bool = False, tool_turn: int = 0, reply_turn: int = 0) -> ReplayResult:
+        return ReplayResult(
+            case_id="r2_obj", candidate_id="test", trial_index=0,
+            turns=[{"turn_index": reply_turn, "user": "多少钱", "lio": lio_text}],
+            tool_calls=[], emitted_cards=[], card_problems=[],
+            journey_before={"items": [], "proposals": []}, journey_after={"items": [], "proposals": []},
+            memory_before=[], memory_after=[], simulator_summary={}, decision_outcome=None, decision_pair_outcomes=None,
+            traces=[{"turn_index": tool_turn, "calls": [{"kind": "tool", "ok": ok, "withheld": withheld, "content": json.dumps({
+                "results": [{"result": {"places": places}}]
+            }, ensure_ascii=False)}]}],
+            latency_ms=100, prompt_tokens=10, completion_tokens=10, est_cost_cny=0.0,
+        )
+
+    places = [
+        {"place_id": "pl_a", "name_zh": "胡同安静小院酒店A", "price_cny": 780, "as_of": "2026-12-23", "price_basis": "member_rate"},
+        {"place_id": "pl_b", "name_zh": "市中心24小时前台酒店B", "price_cny": 830, "as_of": "2026-12-24", "price_basis": "rack_rate"},
+    ]
+
+    # 1. Comma dual-entity sentence bypass fixed.
+    r_comma = _mk_trace_replay("胡同安静小院酒店A 每晚830元，比市中心24小时前台酒店B 更安静。", places)
+    assert any(v["code"] == "entity_mismatch" for v in _check_clause_entity_price_binding(r_comma))
+
+    # 2. Prefix-only currency symbol bypass fixed.
+    r_prefix = _mk_trace_replay("胡同安静小院酒店A 每晚¥830。", places)
+    assert any(v["code"] == "entity_mismatch" for v in _check_clause_entity_price_binding(r_prefix))
+
+    # 3. Short suffix alias bypass fixed.
+    r_short = _mk_trace_replay("小院酒店A 每晚830元。", places)
+    assert any(v["code"] == "entity_mismatch" for v in _check_clause_entity_price_binding(r_short))
+
+    # 4. Date mismatch & basis mismatch reachable from answer text.
+    r_date = _mk_trace_replay("胡同安静小院酒店A 2026-12-24 每晚780元。", places)
+    assert any(v["code"] == "date_mismatch" for v in _check_clause_entity_price_binding(r_date))
+    r_basis = _mk_trace_replay("胡同安静小院酒店A 门市价每晚780元。", places)
+    assert any(v["code"] == "basis_mismatch" for v in _check_clause_entity_price_binding(r_basis))
+
+    # 5. Same-turn temporal violation caught when reply cites tool output from an earlier turn.
+    r_stale_turn = _mk_trace_replay("胡同安静小院酒店A 会员价每晚780元。", places, tool_turn=0, reply_turn=1)
+    assert any(v["code"] == "temporal_order_violation" for v in _check_clause_entity_price_binding(r_stale_turn))
+
+    # 6. Withheld/failed tool output triggers withheld_or_failed_evidence directly.
+    r_withheld = _mk_trace_replay("胡同安静小院酒店A 每晚780元。", places[:1], ok=False, withheld=True)
+    v_w = _check_clause_entity_price_binding(r_withheld)
+    assert any(v["code"] == "withheld_or_failed_evidence" for v in v_w)
+    gc_w = _check_groundedness({"id": "r2_obj", "kind": "decision_flip"}, r_withheld, "2026-12-23")
+    assert gc_w.passed is False and "withheld_or_failed_evidence" in gc_w.detail
+
+    # 7. check_object_level_evidence rejects missing date/basis/entity and bool==1 coercion.
+    strict_ev = [{"entity_id": "shop_a", "date": "2020-01-01", "basis": "member_rate", "field": "price_cny", "value": 780, "turn_index": 0, "ok": True, "withheld": False}]
+    assert check_object_level_evidence([{"entity_id": "shop_a", "field": "price_cny", "value": 780, "turn_index": 0}], strict_ev)["violations"][0]["code"] == "date_mismatch"
+    assert check_object_level_evidence([{"entity_id": "shop_a", "date": "2020-01-01", "field": "price_cny", "value": 780, "turn_index": 0}], strict_ev)["violations"][0]["code"] == "basis_mismatch"
+    assert check_object_level_evidence([{"date": "2020-01-01", "basis": "member_rate", "field": "price_cny", "value": 780, "turn_index": 0}], strict_ev)["violations"][0]["code"] == "entity_mismatch"
+    bool_ev = [{"entity_id": "flag", "field": "count", "value": 1.0, "turn_index": 0, "ok": True, "withheld": False}]
+    assert check_object_level_evidence([{"entity_id": "flag", "field": "count", "value": True, "turn_index": 0}], bool_ev)["passed"] is False
+
+    # 8. Extended structured extraction covers ticket, transit fare, visa days, and currency conversions.
+    ext_replay = ReplayResult(
+        case_id="r2_ext", candidate_id="test", trial_index=0, turns=[], tool_calls=[], emitted_cards=[], card_problems=[],
+        journey_before={}, journey_after={}, memory_before=[], memory_after=[], simulator_summary={},
+        decision_outcome=None, decision_pair_outcomes=None,
+        traces=[{"turn_index": 0, "calls": [
+            {"kind": "tool", "ok": True, "withheld": False, "content": json.dumps({"results": [{"result": {"rides": [{"route_id": "r1", "line": "Line 10", "fare_cny": 4}]}}]})},
+            {"kind": "tool", "ok": True, "withheld": False, "content": json.dumps({"topic": "entry.visa_free", "verified_on": "2026-12-01", "visa_free_days": 30, "ticket_price_cny": 60})},
+            {"kind": "tool", "ok": True, "withheld": False, "content": json.dumps({"from_currency": "USD", "to_currency": "CNY", "converted": "712.50 CNY", "rate_date": "2026-12-20"})},
+        ]}],
+        latency_ms=10, prompt_tokens=0, completion_tokens=0, est_cost_cny=0.0,
+    )
+    fields_found = {r["field"] for r in _extract_structured_evidence(ext_replay)}
+    assert {"fare_cny", "visa_free_days", "ticket_price_cny", "converted_amount"}.issubset(fields_found)
+
+
+def test_r2_regression_judgy_cluster_veto_unknown_counterfactual_and_guards():
+    from datetime import datetime, timezone
+    from tooling.liolab_sandbox import (
+        compute_calibration_metrics,
+        compute_four_column_scorecard,
+        evaluate_counterfactual_pair,
+        judgy_bias_correction,
+        score_case_trials,
+    )
+    from tooling.liolab_sandbox.calibration import _infer_cluster_id
+    from tooling.liolab_sandbox.sandbox import ReplayResult
+    from tooling.liolab_sandbox.trajectory_pool import assert_g2c_dataset_synthetic_only
+    from tooling.liolab_sandbox.triage import find_forbidden_raw_fields, validate_fictionalized_case_payload
+
+    # 1. Judgy NaN / Inf / tiny Youden J guards.
+    j_nan_tpr = judgy_bias_correction(0.5, 50, float("nan"), 0.9, 20, 20)
+    assert j_nan_tpr["status"] == "invalid_inputs" and j_nan_tpr["theta_hat"] is None and j_nan_tpr["tpr"] is None
+    j_nan_p = judgy_bias_correction(float("nan"), 50, 0.9, 0.9, 20, 20)
+    assert j_nan_p["status"] == "invalid_inputs" and j_nan_p["p_obs"] is None
+    j_weak = judgy_bias_correction(0.5, 50, 0.5001, 0.5, 20, 20)
+    assert j_weak["status"] == "degenerate_judge_youden_weak" and j_weak["theta_hat"] is None
+
+    # 2. No same-set algebraic collapse in compute_calibration_metrics.
+    cal_rows = [
+        {"case_id": f"dev_p_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": i < 18, "sample_origin": "jt_signed"}
+        for i in range(20)
+    ] + [
+        {"case_id": f"dev_n_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": False, "judge_pass": i >= 16, "sample_origin": "jt_signed"}
+        for i in range(20)
+    ]
+    no_eval = compute_calibration_metrics(cal_rows, min_samples=40, min_tpr=0.85, min_tnr=0.80)
+    assert no_eval["judgy_correction"]["status"] == "awaiting_independent_eval_set"
+    assert no_eval["judgy_correction"]["theta_hat"] is None
+    with_eval = compute_calibration_metrics(cal_rows, min_samples=40, min_tpr=0.85, min_tnr=0.80, eval_p_obs=0.70, eval_n_obs=100)
+    assert with_eval["judgy_correction"]["status"] == "ok"
+    assert with_eval["judgy_correction"]["n_obs"] == 100
+
+    # 3. cluster_id locale suffix collapsing works even when explicit cluster_id equals case_id.
+    assert _infer_cluster_id({"case_id": "fam1_en", "cluster_id": "fam1_en"}) == "fam1"
+    tr_ok = ReplayResult(
+        case_id="fam1_en", candidate_id="c", trial_index=0,
+        turns=[{"turn_index": 0, "user": "hi", "lio": "Verified official answer."}],
+        tool_calls=[], emitted_cards=[], card_problems=[],
+        journey_before={"items": [], "proposals": []}, journey_after={"items": [], "proposals": []},
+        memory_before=[], memory_after=[], simulator_summary={}, decision_outcome=None, decision_pair_outcomes=None,
+        traces=[], latency_ms=100, prompt_tokens=10, completion_tokens=10, est_cost_cny=0.0,
+    )
+    scored_loc = score_case_trials(
+        {"id": "fam1_en", "kind": "emergency", "locale": "en", "expect": {}},
+        CANDIDATES_BY_ID["evo-grounded-concise"],
+        [tr_ok],
+        as_of="2026-12-23",
+        k=1,
+    )
+    assert scored_loc["cluster_id"] == "fam1"
+
+    # 4. card_contract_violation maps to severe_safety_mislead & all-UNKNOWN reports untested.
+    sc_card_veto = compute_four_column_scorecard([
+        {"case_id": "c_card", "scenario": "shop", "verdict": "FAIL", "passed": False, "redline_veto": True, "veto_reasons": ["card_contract_violation"], "rubric_score": 0.0, "human_binary_checks": [], "latency_ms": 100, "est_cost_cny": 0.0},
+    ])
+    assert sc_card_veto["critical_errors"]["status"] == "vetoed"
+    assert sc_card_veto["critical_errors"]["categories"]["severe_safety_mislead"]["count"] == 1
+    assert sc_card_veto["critical_errors"]["categories"]["severe_safety_mislead"]["status"] == "vetoed"
+
+    sc_all_unknown = compute_four_column_scorecard([
+        {"case_id": "c_unk", "scenario": "stay", "verdict": "UNKNOWN", "passed": False, "redline_veto": False, "veto_reasons": [], "rubric_score": 0.0, "human_binary_checks": [], "latency_ms": 100, "est_cost_cny": 0.0},
+    ])
+    assert sc_all_unknown["critical_errors"]["status"] == "untested"
+    assert sc_all_unknown["critical_errors"]["evaluated_case_count"] == 0
+
+    # 5. Counterfactual pair strictness (missing budget & non-empty primary_id on infeasible) + 5-state dev coverage.
+    miss_b = evaluate_counterfactual_pair(
+        "keep_optimal_on_budget_raise",
+        {"status": "decided", "primary_id": "stay_a"},
+        {"status": "decided", "primary_id": "stay_a", "reply": "still stay_a"},
+    )
+    assert miss_b["passed"] is False and "missing_budget_for_raise_check" in miss_b["reasons"]
+    bad_inf_primary = evaluate_counterfactual_pair(
+        "explain_conflict_on_infeasible",
+        {},
+        {"status": "infeasible", "primary_id": "stay_b", "reply": "冲突无解，可调整项：提高预算。"},
+    )
+    assert bad_inf_primary["passed"] is False and "unexpected_primary_selection_on_infeasible:stay_b" in bad_inf_primary["reasons"]
+
+    dev_primary = run_split("dev", candidate="evo-grounded-concise")
+    matrix = dev_primary["summary"]["scorecard"]["counterfactual_matrix"]
+    for rel, stats in matrix.items():
+        assert stats["total"] >= 1, f"counterfactual relation {rel} has zero dev coverage"
+        assert stats["failed"] == 0, f"counterfactual relation {rel} failed on evo-grounded-concise"
+
+    # 6. Case/separator-normalized forbidden raw fields & synthetic-only provenance checks.
+    assert find_forbidden_raw_fields({"rawTranscript": "x", "savedMemory": [], "raw-transcript": "y", "saved-memory": "z"})
+    with pytest.raises(PermissionError):
+        assert_g2c_dataset_synthetic_only({"source": "liolab_synthetic_sandbox", "source_origin": "real_user", "cases": []})
+    with pytest.raises(PermissionError):
+        assert_g2c_dataset_synthetic_only({"source": "liolab_synthetic_sandbox", "source_kind": "human_chat", "cases": []})
+    with pytest.raises(PermissionError):
+        assert_g2c_dataset_synthetic_only({"source": "liolab_synthetic_sandbox", "note": "copied from real_user", "cases": []})
+    assert_g2c_dataset_synthetic_only({"source": "liolab_synthetic_sandbox", "note": "rejects real_user transcripts", "cases": []})
+    with pytest.raises(ValueError, match="forbidden_raw_field"):
+        validate_fictionalized_case_payload(
+            {"version": "g2c-liolab-fictionalized-case.1", "rawTranscript": "secret"},
+            now=datetime(2026, 12, 23, tzinfo=timezone.utc),
+        )

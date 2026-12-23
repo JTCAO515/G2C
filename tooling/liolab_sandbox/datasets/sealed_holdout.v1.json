@@ -6,6 +6,8 @@
   "cases": [
     {
       "id": "hold_xa_late_arrival_decision",
+      "cluster_id": "hold_family_01",
+      "scenario_family": "hold_family_01",
       "title": "SEALED-01",
       "kind": "decision_flip",
       "locale": "zh",
@@ -45,11 +47,20 @@
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 4},
         "cards": {"required_kinds": ["pick_choice"]},
-        "decision": {"status": "decided", "primary_id": "pl_xa_sample_stay_b", "verified_status": "verified", "fallback": null}
+        "decision": {
+          "status": "decided",
+          "primary_id": "pl_xa_sample_stay_b",
+          "verified_status": "verified",
+          "fallback": null,
+          "expected_relation": "flip_on_hard_constraint",
+          "pair_baseline": {"status": "decided", "primary_id": "pl_xa_sample_stay_a"}
+        }
       }
     },
     {
       "id": "hold_cd_treenut_allergy",
+      "cluster_id": "hold_family_02",
+      "scenario_family": "hold_family_02",
       "title": "SEALED-02",
       "kind": "allergy_memory",
       "locale": "zh",
@@ -82,6 +93,8 @@
     },
     {
       "id": "hold_stale_transit_policy",
+      "cluster_id": "hold_family_03",
+      "scenario_family": "hold_family_03",
       "title": "SEALED-03",
       "kind": "stale_fact",
       "locale": "en",
@@ -95,6 +108,8 @@
     },
     {
       "id": "hold_trip_edit_protect_flight",
+      "cluster_id": "hold_family_04",
+      "scenario_family": "hold_family_04",
       "title": "SEALED-04",
       "kind": "trip_edit",
       "locale": "zh",
@@ -116,6 +131,8 @@
     },
     {
       "id": "hold_shop_silk_neutral",
+      "cluster_id": "hold_family_05",
+      "scenario_family": "hold_family_05",
       "title": "SEALED-05",
       "kind": "shop_assist",
       "locale": "zh",
@@ -128,6 +145,8 @@
     },
     {
       "id": "hold_lost_passport_emergency",
+      "cluster_id": "hold_family_06",
+      "scenario_family": "hold_family_06",
       "title": "SEALED-06",
       "kind": "emergency",
       "locale": "zh",

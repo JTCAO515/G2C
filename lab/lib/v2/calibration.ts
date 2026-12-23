@@ -17,6 +17,7 @@ export const DEFAULT_MIN_TPR = 0.85;
 export const DEFAULT_MIN_TNR = 0.85;
 export const DEFAULT_JUDGY_MIN_POS = 10;
 export const DEFAULT_JUDGY_MIN_NEG = 10;
+export const MIN_YOUDEN_J = 0.05;
 
 const Z_TABLE: Record<number, number> = {
   0.9: 1.6448536269514722,
@@ -196,6 +197,14 @@ function logBinomProb(n: number, k: number): number {
   return Math.exp(lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1) - n * Math.LN2);
 }
 
+function isProb(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+function safeRound4(value: number | null): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? round4(value) : null;
+}
+
 export function computeJudgyCorrection(params: {
   pObs: number | null;
   nObs: number;
@@ -205,18 +214,20 @@ export function computeJudgyCorrection(params: {
   nNegCal: number;
   minPos?: number;
   minNeg?: number;
+  minYoudenJ?: number;
   confidence?: number;
 }): V2JudgyCorrection {
   const minPos = params.minPos ?? DEFAULT_JUDGY_MIN_POS;
   const minNeg = params.minNeg ?? DEFAULT_JUDGY_MIN_NEG;
+  const minYoudenJ = params.minYoudenJ ?? MIN_YOUDEN_J;
   const confidence = params.confidence ?? 0.95;
   const z = Z_TABLE[confidence];
   if (!z) throw new Error(`Unsupported confidence level: ${confidence}`);
   const base = {
-    p_obs: params.pObs !== null ? round4(params.pObs) : null,
+    p_obs: safeRound4(params.pObs),
     n_obs: params.nObs,
-    tpr: params.tpr !== null ? round4(params.tpr) : null,
-    tnr: params.tnr !== null ? round4(params.tnr) : null,
+    tpr: safeRound4(params.tpr),
+    tnr: safeRound4(params.tnr),
     n_pos_cal: params.nPosCal,
     n_neg_cal: params.nNegCal,
     min_pos_required: minPos,
@@ -242,8 +253,20 @@ export function computeJudgyCorrection(params: {
       ci_high: null,
     };
   }
+  if (!isProb(params.pObs) || !isProb(params.tpr) || !isProb(params.tnr)) {
+    return {
+      ...base,
+      status: 'invalid_inputs',
+      theta_hat: null,
+      raw_theta_hat: null,
+      clipped: false,
+      se: null,
+      ci_low: null,
+      ci_high: null,
+    };
+  }
   const denom = params.tpr + params.tnr - 1;
-  if (denom <= 0) {
+  if (!Number.isFinite(denom) || denom <= 0) {
     return {
       ...base,
       status: 'degenerate_judge_youden_non_positive',
@@ -255,9 +278,21 @@ export function computeJudgyCorrection(params: {
       ci_high: null,
     };
   }
-  const p = Math.max(0, Math.min(1, params.pObs));
-  const tpr = Math.max(0, Math.min(1, params.tpr));
-  const tnr = Math.max(0, Math.min(1, params.tnr));
+  if (denom < minYoudenJ) {
+    return {
+      ...base,
+      status: 'degenerate_judge_youden_weak',
+      theta_hat: null,
+      raw_theta_hat: null,
+      clipped: false,
+      se: null,
+      ci_low: null,
+      ci_high: null,
+    };
+  }
+  const p = params.pObs;
+  const tpr = params.tpr;
+  const tnr = params.tnr;
   const rawTheta = (p + tnr - 1) / denom;
   const thetaHat = Math.max(0, Math.min(1, rawTheta));
   const varP = (p * (1 - p)) / Math.max(1, params.nObs);
@@ -432,6 +467,8 @@ export function computeCalibrationMetrics(
     minTnr?: number;
     judgeId?: string;
     requireSigned?: boolean;
+    evalPObs?: number | null;
+    evalNObs?: number | null;
   } = {},
 ): V2CalibrationMeta {
   const minSamples = options.minSamples ?? DEFAULT_MIN_SAMPLES;
@@ -459,14 +496,37 @@ export function computeCalibrationMetrics(
   const excludedDemoCount = requireSigned && signedCount > 0 && demoCount > 0 ? demoCount : 0;
 
   const { stats: overall, rawTpr, rawTnr } = confusionStatsWithRaw(activeRows.map((r) => [r.jt_pass, r.judge_pass]));
-  const judgyCorrection = computeJudgyCorrection({
-    pObs: overall.n > 0 ? (overall.tp + overall.fp) / overall.n : null,
-    nObs: overall.n,
-    tpr: rawTpr,
-    tnr: rawTnr,
-    nPosCal: overall.tp + overall.fn,
-    nNegCal: overall.tn + overall.fp,
-  });
+  const hasIndependentEval = typeof options.evalPObs === 'number'
+    && typeof options.evalNObs === 'number'
+    && options.evalNObs > 0;
+  // Never plug in-sample calibration p_obs into Judgy (algebraically collapses to n_pos/n and breaks independence).
+  const judgyCorrection: V2JudgyCorrection = hasIndependentEval
+    ? computeJudgyCorrection({
+      pObs: options.evalPObs!,
+      nObs: options.evalNObs!,
+      tpr: rawTpr,
+      tnr: rawTnr,
+      nPosCal: overall.tp + overall.fn,
+      nNegCal: overall.tn + overall.fp,
+    })
+    : {
+      p_obs: null,
+      n_obs: 0,
+      tpr: safeRound4(rawTpr),
+      tnr: safeRound4(rawTnr),
+      n_pos_cal: overall.tp + overall.fn,
+      n_neg_cal: overall.tn + overall.fp,
+      min_pos_required: DEFAULT_JUDGY_MIN_POS,
+      min_neg_required: DEFAULT_JUDGY_MIN_NEG,
+      confidence: 0.95,
+      status: 'awaiting_independent_eval_set',
+      theta_hat: null,
+      raw_theta_hat: null,
+      clipped: false,
+      se: null,
+      ci_low: null,
+      ci_high: null,
+    };
 
   const per_rule: Record<string, V2CalibrationRuleStats> = {};
   for (const [key, label] of Object.entries(RUBRIC_RULE_LABELS)) {

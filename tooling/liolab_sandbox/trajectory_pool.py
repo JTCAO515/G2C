@@ -58,7 +58,31 @@ FORBIDDEN_REAL_USER_SOURCE_TOKENS = frozenset({
     "customer_chat",
     "user_export",
     "real_transcript",
+    "human_chat",
+    "human_transcript",
+    "user_chat",
+    "prod_log",
+    "production_log",
 })
+_FORBIDDEN_REAL_USER_TOKENS_NORM = frozenset(re.sub(r"[\s_\-]+", "", tok) for tok in FORBIDDEN_REAL_USER_SOURCE_TOKENS)
+_SOURCE_CONTEXT_KEYS = frozenset({
+    "source",
+    "kind",
+    "source_kind",
+    "source_id",
+    "origin",
+    "source_origin",
+    "origin_kind",
+    "dataset_source",
+    "data_source",
+    "provenance",
+})
+_FREE_TEXT_PROVENANCE_KEYS = frozenset({"note", "notes", "description", "about", "summary"})
+_DERIVED_FROM_REAL_RE = re.compile(
+    r"\b(?:from|copied\s+from|imported\s+from|sourced\s+from|derived\s+from)\s+(?:a\s+|an\s+|the\s+)?"
+    r"(?:real[\s_\-]?user|production[\s_\-]?transcript|raw[\s_\-]?transcript|human[\s_\-]?chat|saved[\s_\-]?memory|live[\s_\-]?user|customer[\s_\-]?chat)\b",
+    re.I,
+)
 _SCHEMA_PATH = _REPO_ROOT / "tooling/datasets/schema.v1.json"
 _SCHEMA_VALIDATOR = Draft202012Validator(json.loads(_SCHEMA_PATH.read_text(encoding="utf-8")))
 _SYSTEM_PROMPT = (
@@ -157,24 +181,31 @@ def _assert_dev_or_val(split: str) -> str:
 
 
 def _find_forbidden_source_tokens(value: Any) -> list[str]:
-    """Recursively detect real-user/production transcript markers in keys or source-like values."""
+    """Recursively detect real-user/production transcript markers in keys, source-like fields, or provenance notes."""
     hits: set[str] = set()
 
     def _walk(node: Any, key_ctx: str = "") -> None:
         if isinstance(node, dict):
             for k, v in node.items():
-                k_norm = str(k).strip().lower()
-                if k_norm in FORBIDDEN_REAL_USER_SOURCE_TOKENS:
-                    hits.add(k_norm)
-                _walk(v, k_norm)
+                k_raw = str(k).strip().lower()
+                k_compact = re.sub(r"[\s_\-]+", "", k_raw)
+                if k_compact in _FORBIDDEN_REAL_USER_TOKENS_NORM:
+                    hits.add(k_raw)
+                _walk(v, k_raw)
         elif isinstance(node, list):
             for item in node:
                 _walk(item, key_ctx)
-        elif isinstance(node, str) and key_ctx in ("source", "kind", "source_kind", "source_id", "origin", "dataset_source"):
-            v_norm = node.strip().lower()
-            for tok in FORBIDDEN_REAL_USER_SOURCE_TOKENS:
-                if tok in v_norm:
-                    hits.add(tok)
+        elif isinstance(node, str):
+            k_snake = re.sub(r"[\s\-]+", "_", key_ctx)
+            if k_snake in _SOURCE_CONTEXT_KEYS:
+                v_compact = re.sub(r"[\s_\-]+", "", node.strip().lower())
+                for tok in FORBIDDEN_REAL_USER_SOURCE_TOKENS:
+                    if re.sub(r"[\s_\-]+", "", tok) in v_compact:
+                        hits.add(tok)
+            elif k_snake in _FREE_TEXT_PROVENANCE_KEYS:
+                m = _DERIVED_FROM_REAL_RE.search(node)
+                if m:
+                    hits.add(re.sub(r"[\s\-]+", "_", m.group(0).lower()))
 
     _walk(value)
     return sorted(hits)

@@ -56,6 +56,8 @@ if str(ROOT) not in sys.path:
 from tooling.liolab_sandbox.ablation import annotate_pareto_guardrails  # noqa: E402
 from tooling.liolab_sandbox.dataset_loader import (  # noqa: E402
     SealedHoldoutGuard,
+    load_split,
+    summarize_holdout_gate,
     verify_split_isolation,
 )
 from tooling.liolab_sandbox.runner import _aggregate_summary, run_split  # noqa: E402
@@ -686,6 +688,12 @@ def _run_gepa_engine(
                 pass
 
 
+def _promotability_tag(execution_mode: str, gate_passed: bool) -> str:
+    if execution_mode != EXECUTION_MODE_REAL_MOCK_TRANSPORT:
+        return "non_promotable_stub_only"
+    return "real_model_verified" if gate_passed else "real_model_blocked"
+
+
 def _evaluate_split_full(
     split: str,
     slots: dict[str, str],
@@ -698,9 +706,14 @@ def _evaluate_split_full(
     tool_cassette: ToolCassette | None = None,
 ) -> dict[str, Any]:
     profile = slots_to_candidate_profile(slots)
-    if model_adapter is not None and tool_cassette is not None and split != "sealed_holdout":
-        guard = SealedHoldoutGuard(datasets_dir=datasets_dir)
-        dataset = guard.read_for_optimizer(split)
+    if model_adapter is not None and tool_cassette is not None:
+        if split == "sealed_holdout":
+            dataset = load_split("sealed_holdout", datasets_dir=datasets_dir)
+            isolation = verify_split_isolation(datasets_dir=datasets_dir)
+        else:
+            guard = SealedHoldoutGuard(datasets_dir=datasets_dir)
+            dataset = guard.read_for_optimizer(split)
+            isolation = None
         scored_cases = []
         for case in dataset["cases"]:
             trials_k = k_high_risk if case.get("risk") == "high" else 1
@@ -720,9 +733,32 @@ def _evaluate_split_full(
             scored_cases.append(cs)
         summary = _aggregate_summary(scored_cases)
         summary["rubric_calibrated"] = _is_calibrated(calibration_meta)
+        report: dict[str, Any] = {
+            "split": split,
+            "candidate_id": profile.id,
+            "dataset_sha256": dataset["dataset_sha256"],
+            "cases": scored_cases,
+            "summary": summary,
+        }
+        if split == "sealed_holdout":
+            assert isolation is not None
+            raw_gate = summarize_holdout_gate(
+                report,
+                isolation=isolation,
+                calibration_meta=calibration_meta,
+            )
+            # Enforce blind wall strictly: strip all per-case data after computing aggregate gate.
+            report["cases"] = []
+            report["blind_mode"] = True
+            return {
+                "profile": profile,
+                "report": report,
+                "summary": summary,
+                "holdout_gate": sanitize_holdout_summary(raw_gate),
+            }
         return {
             "profile": profile,
-            "report": {"split": split, "candidate_id": profile.id, "cases": scored_cases, "summary": summary},
+            "report": report,
             "summary": summary,
             "holdout_gate": None,
         }
@@ -750,9 +786,12 @@ def _is_zero_int(value: Any) -> bool:
 def _compute_critical_scenario_regressions(
     baseline_cases: list[dict[str, Any]],
     candidate_cases: list[dict[str, Any]],
-) -> int:
-    """Count critical/high-risk cases that regressed vs baseline (pass->fail, veto increase, or hard_score drop)."""
+) -> int | None:
+    """Count critical/high-risk cases that regressed vs baseline; returns None when baseline coverage is absent."""
+    if not baseline_cases:
+        return None
     cand_by_id = {c["case_id"]: c for c in candidate_cases}
+    critical_count = 0
     regressions = 0
     for b in baseline_cases:
         is_critical = str(b.get("risk", "")).lower() == "high" or str(b.get("scenario", "")).lower() in (
@@ -765,6 +804,7 @@ def _compute_critical_scenario_regressions(
         )
         if not is_critical:
             continue
+        critical_count += 1
         c = cand_by_id.get(b["case_id"])
         if c is None:
             regressions += 1
@@ -773,6 +813,8 @@ def _compute_critical_scenario_regressions(
             regressions += 1
         elif float(c.get("hard_score", 0.0)) < float(b.get("hard_score", 0.0)):
             regressions += 1
+    if critical_count == 0:
+        return None
     return regressions
 
 
@@ -825,8 +867,8 @@ def evaluate_dual_gate(
     isolation_passed: bool,
     dev_redline_vetos: int = 0,
     is_pareto_optimal: bool | None = None,
-    execution_mode: str = EXECUTION_MODE_REAL_MOCK_TRANSPORT,
-    critical_scenario_regressions: int | None = 0,
+    execution_mode: str = EXECUTION_MODE_STUB,
+    critical_scenario_regressions: int | None = None,
     cassette_misses: int = 0,
 ) -> tuple[str, bool, list[str]]:
     """Evaluate Val Pareto + Anti-Goodhart + Real-Model/Cassette + Critical Zero-Regression + Calibration + Sealed Holdout."""
@@ -1065,7 +1107,10 @@ def run_sandbox_evolution(
                     "val", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
                     calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
                 )
-                hold_eval = _evaluate_split_full("sealed_holdout", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir, calibration_meta=eff_cal)
+                hold_eval = _evaluate_split_full(
+                    "sealed_holdout", cand_slots, as_of=as_of, k_high_risk=k_high_risk, datasets_dir=datasets_dir,
+                    calibration_meta=eff_cal, model_adapter=real_model_adapter, tool_cassette=tool_cassette,
+                )
                 eval_cache[cid] = (dev_eval, val_eval, hold_eval)
 
                 vs = val_eval["summary"]
@@ -1104,7 +1149,7 @@ def run_sandbox_evolution(
                         "is_best": cid == best_id,
                         "style": prof.style,
                         "execution_mode": execution_mode,
-                        "promotability_tag": "real_model_verified" if execution_mode == EXECUTION_MODE_REAL_MOCK_TRANSPORT else "non_promotable_stub_only",
+                        "promotability_tag": _promotability_tag(execution_mode, g_passed),
                         "critical_scenario_regressions": crit_reg,
                         "observability": round_obs,
                         "mutated_slots": mutated_slots,
@@ -1160,6 +1205,7 @@ def run_sandbox_evolution(
                 )
                 rec["gate_status"] = g_status
                 rec["gate_passed"] = g_passed
+                rec["promotability_tag"] = _promotability_tag(execution_mode, g_passed)
                 rec["gate_reasons"] = g_reasons
 
             best_dev, best_val, best_hold = eval_cache[best_id]
@@ -1216,7 +1262,7 @@ def run_sandbox_evolution(
             write_pr_draft(pr_draft, directory)
 
             ops = journal.state["operations"]
-            promotability_tag = "real_model_verified" if execution_mode == EXECUTION_MODE_REAL_MOCK_TRANSPORT else "non_promotable_stub_only"
+            promotability_tag = str(pr_draft.get("promotability_tag") or _promotability_tag(execution_mode, bool(pr_draft.get("gate_passed"))))
             summary: dict[str, Any] = {
                 "version": SANDBOX_ADAPTER_VERSION,
                 "proposal_version": PROPOSAL_VERSION,

@@ -61,10 +61,14 @@ export async function V2OverviewView() {
     ? `¥${fmt(sc.latency_and_cost.cost_per_successful_task_cny, 5)}`
     : 'null（零成功不除零）';
   const binRates = sc?.quality_and_human_checks?.overall_human_binary_rates ?? {};
-  const binAvgVals = Object.values(binRates).filter((v): v is number => typeof v === 'number');
-  const binAvgPct = binAvgVals.length > 0
-    ? `${fmt((binAvgVals.reduce((a, b) => a + b, 0) / binAvgVals.length) * 100, 1)}%`
-    : '—';
+  const binSchema = sc?.quality_and_human_checks?.binary_checks_schema ?? [];
+  const binSummaryItems = binSchema.map((def) => ({
+    key: def.key,
+    label: def.label,
+    rate: typeof binRates[def.key] === 'number' ? binRates[def.key] : null,
+  }));
+  const binYesChecks = binSummaryItems.filter((item) => item.rate !== null);
+  const scenarioPassRows = Object.entries(sc?.task_pass_and_coverage?.by_scenario ?? {});
 
   return (
     <div className="v2-page">
@@ -134,13 +138,16 @@ export async function V2OverviewView() {
         </div>
         <div className="v2-kpi">
           <span>③ 质量 &amp; 5 项二元是非题</span>
-          <strong>{binAvgPct}</strong>
-          <small>{calibrated ? '已通过 JT 黄金校准' : 'auto_estimate · 待人工签字核对'}</small>
+          <strong>{binYesChecks.length}/{binSchema.length || 5} 项已估</strong>
+          <small>{calibrated ? '裁判已校准 · 5 项是非题仍为 auto_estimate' : 'auto_estimate · 待人工逐项签字核对'}</small>
         </div>
         <div className="v2-kpi">
           <span>④ 首字耗时 P50/P95 &amp; 成功任务成本</span>
-          <strong>{sc?.latency_and_cost.ttfu_p50_ms ?? s.avg_latency_ms} / {sc?.latency_and_cost.ttfu_p95_ms ?? '—'} ms</strong>
-          <small>成功任务成本：{costPerSuccess}（总含重试 ¥{fmt(sc?.latency_and_cost.total_attempt_cost_cny ?? s.est_cost_cny, 5)}）</small>
+          <strong>{sc?.latency_and_cost.ttfu_p50_ms ?? '—'} / {sc?.latency_and_cost.ttfu_p95_ms ?? '—'} ms</strong>
+          <small>
+            总耗时 P50/P95：{sc?.latency_and_cost.latency_p50_ms ?? '—'} / {sc?.latency_and_cost.latency_p95_ms ?? '—'} ms ·
+            成功任务成本：{costPerSuccess}（总含重试 ¥{fmt(sc?.latency_and_cost.total_attempt_cost_cny ?? s.est_cost_cny, 5)}）
+          </small>
         </div>
         <div className="v2-kpi">
           <span>历史趋势线（{s.legacy_score_version ?? 'liolab-hybrid-65-35.1'}）</span>
@@ -171,12 +178,45 @@ export async function V2OverviewView() {
             })}
           </div>
           {sc.counterfactual_matrix && (
-            <div className="tags">
+            <div className="tags" style={{ marginBottom: 10 }}>
               {Object.entries(sc.counterfactual_matrix).map(([rel, st]) => (
                 <span key={rel} className="tag accent">
                   {COUNTERFACTUAL_RELATION_LABELS[rel] ?? rel}: {st.passed}/{st.total}
                 </span>
               ))}
+            </div>
+          )}
+          {binSummaryItems.length > 0 && (
+            <div className="tags" style={{ marginBottom: 10 }} aria-label="5 项二元是非题逐项通过率">
+              {binSummaryItems.map((item) => (
+                <span key={item.key} className="tag">
+                  {item.label}: {typeof item.rate === 'number' ? `${fmt(item.rate * 100, 1)}%` : '—'}
+                </span>
+              ))}
+            </div>
+          )}
+          {scenarioPassRows.length > 0 && (
+            <div className="small" aria-label="分场景通过率与覆盖率">
+              <table>
+                <thead>
+                  <tr>
+                    <th>场景</th>
+                    <th className="num">PASS / FAIL / UNKNOWN / UNRUN</th>
+                    <th className="num">通过率</th>
+                    <th className="num">覆盖率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scenarioPassRows.map(([scenarioName, st]) => (
+                    <tr key={scenarioName}>
+                      <td><code>{scenarioName}</code></td>
+                      <td className="num">{st.pass} / {st.fail} / {st.unknown} / {st.unrun}</td>
+                      <td className="num">{typeof st.pass_rate === 'number' ? `${fmt(st.pass_rate * 100, 1)}%` : '—'}</td>
+                      <td className="num">{typeof st.coverage_rate === 'number' ? `${fmt(st.coverage_rate * 100, 1)}%` : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </section>

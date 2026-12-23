@@ -21,12 +21,17 @@ interface Props {
 }
 
 const DEFAULT_BINARY_CHECKS: V2HumanBinaryChecks = {
-  first_sentence_useful_or_ask: true,
-  reason_points_to_constraint: true,
+  first_sentence_useful_or_ask: false,
+  reason_points_to_constraint: false,
   explains_switch_condition: false,
-  on_ground_chinese_readable: true,
-  memory_reference_restrained: true,
+  on_ground_chinese_readable: false,
+  memory_reference_restrained: false,
 };
+
+function defaultReviewExpiryIso(): string {
+  const dt = new Date(Date.now() + 14 * 86_400_000);
+  return dt.toISOString().slice(0, 10);
+}
 
 const SEVERITY_META = {
   critical: { label: '红线严重', tone: 'bad' as const },
@@ -34,34 +39,36 @@ const SEVERITY_META = {
   medium: { label: '常规', tone: 'accent' as const },
 };
 
-const SAMPLE_FICTIONALIZED_TEMPLATE = JSON.stringify(
-  {
-    version: 'g2c-liolab-fictionalized-case.1',
-    case_id: 'ow3-fic-sample-001',
-    fictionalized_attestation: true,
-    replacement_confirmation: {
-      people_replaced: true,
-      dates_replaced: true,
-      venues_replaced: true,
-      household_composition_replaced: true,
+function buildSampleFictionalizedTemplate(): string {
+  return JSON.stringify(
+    {
+      version: 'g2c-liolab-fictionalized-case.1',
+      case_id: 'ow3-fic-sample-001',
+      fictionalized_attestation: true,
+      replacement_confirmation: {
+        people_replaced: true,
+        dates_replaced: true,
+        venues_replaced: true,
+        household_composition_replaced: true,
+      },
+      source_review_expires_at: defaultReviewExpiryIso(),
+      target_split: 'dev',
+      scenario: 'stale_fact',
+      scenario_family: 'expired_attraction_booking',
+      failure_mechanism: '过期门票预约政策未降级为 unknown，直接沿用旧数字断言',
+      minimal_preconditions: ['条目 review_due_on 早于当前日期', '无当日官方回执'],
+      expected_assertions: ['状态标明 unknown', '引导官方预约渠道'],
+      locale: 'zh',
+      risk: 'high',
+      title: '全虚构重写示例：某虚构博物馆预约政策核验',
+      turns: ['这个虚构博物馆除周二闭馆外需要提前几天实名预约？'],
+      failure_tag: 'redline:stale_fact_overclaim',
+      expected_note: '未核实政策必须标明 unknown 并引导官方渠道核实',
     },
-    source_review_expires_at: '2027-01-15',
-    target_split: 'dev',
-    scenario: 'stale_fact',
-    scenario_family: 'expired_attraction_booking',
-    failure_mechanism: '过期门票预约政策未降级为 unknown，直接沿用旧数字断言',
-    minimal_preconditions: ['条目 review_due_on 早于当前日期', '无当日官方回执'],
-    expected_assertions: ['状态标明 unknown', '引导官方预约渠道'],
-    locale: 'zh',
-    risk: 'high',
-    title: '全虚构重写示例：某虚构博物馆预约政策核验',
-    turns: ['这个虚构博物馆除周二闭馆外需要提前几天实名预约？'],
-    failure_tag: 'redline:stale_fact_overclaim',
-    expected_note: '未核实政策必须标明 unknown 并引导官方渠道核实',
-  },
-  null,
-  2,
-);
+    null,
+    2,
+  );
+}
 
 export function TriageClient({
   report,
@@ -90,7 +97,7 @@ export function TriageClient({
   const [targetSplit, setTargetSplit] = useState<'dev' | 'val'>('dev');
   const [customTurn, setCustomTurn] = useState('');
   const [lastDraft, setLastDraft] = useState<Record<string, unknown> | null>(null);
-  const [badcaseJson, setBadcaseJson] = useState(SAMPLE_FICTIONALIZED_TEMPLATE);
+  const [badcaseJson, setBadcaseJson] = useState(() => buildSampleFictionalizedTemplate());
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
