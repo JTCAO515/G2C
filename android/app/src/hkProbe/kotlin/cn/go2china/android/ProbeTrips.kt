@@ -28,11 +28,12 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
         addProperty("expires_at", expiry.toString())
     }
     private val journeyId = active["journey"].obj().text("journey_id")
-    private var saved = false
+    private var advanced = false
+    private var acceptHash: String? = null
     private var imported = false
     private var issued: JsonObject? = null
     private val actions = mutableMapOf<String, JsonObject>()
-    private val current get() = dated ?: if (saved) example["saved"].obj() else active
+    private val current get() = dated ?: if (advanced) example["saved"].obj() else active
     private val trip get() = current["trip"].obj()
     private val manual = ManualRecord()
 
@@ -118,15 +119,28 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
                 probeReply(result)
             }
             route == "POST /v1/journey/proposals/accept" -> {
-                val body = response(requireNotNull(request.body))
+                val raw = requireNotNull(request.body)
+                val body = response(raw)
+                val id = body.text("client_action_id")
+                val hash = digest(raw)
+                actions[id]?.let { prior ->
+                    return if (hash == acceptHash) probeReply(prior) else probeReply(refused(id, "id_reused"))
+                }
                 validateSelection(body)
                 val review = requireNotNull(issued)
                 require(review.expiry() > Instant.now() && body.text("confirmation") == review.text("confirmation"))
-                val id = body.text("client_action_id")
-                require(id !in actions)
-                val receipt = example["receipt"].obj().deepCopy().apply { addProperty("action_id", id) }
+                // Only after explicit confirmation, M simulates a different writer winning
+                // the race. The third revision is the other device's, never our receipt.
+                val conflict = mode == ProbeMode.Conflict
+                if (conflict) {
+                    val other = probeExample("tf105-journey-variants.json")["conflict"].obj()
+                    example["saved"].obj().add("trip", other)
+                }
+                val receipt = if (conflict) refused(id, "stale")
+                    else example["receipt"].obj().deepCopy().apply { addProperty("action_id", id) }
                 actions[id] = receipt
-                saved = true
+                acceptHash = hash
+                advanced = true
                 probeReply(receipt)
             }
             route == "POST /v1/journey/device-import" -> importParty(response(requireNotNull(request.body)))
@@ -134,28 +148,58 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
         }
     }
 
+    private fun refused(id: String, reason: String) =
+        probeJson("""{"state":"not_saved","trip":null,"needs_version":null,"diff":[],"summary":""}""").apply {
+            addProperty("action_id", id)
+            addProperty("reason", reason)
+        }
+
     private fun reminders(path: String): HkResponse? {
-        val query = path.substringAfter('?').split('&').associate { it.substringBefore('=') to it.substringAfter('=') }
+        val entries = path.substringAfter('?').split('&')
+        val query = entries.associate { it.substringBefore('=') to it.substringAfter('=') }
         val locale = query["language"]
-        if (query["version"] != "TRIP-REMINDERS.2" || locale !in setOf("zh", "en") ||
-            "booking_release" !in query["kinds"].orEmpty().split(',')) return null
-        val content = trip["content"].obj()
-        val day = content["days"].asJsonArray[2].obj().text("date")
-        val item = content["items"].asJsonArray.first { it.obj()["schedule"].obj()["start"].obj()["day_index"].asInt == 3 }.obj()
-        val key = item.text("id")
-        val trigger = probeJson("""{"version":"REMINDER-TRIGGER.1","kind":"booking_release","subject":{"trip_id":"${trip.text("trip_id")}","item_id":"$key","key":"$key"},"day":"$day","level":"ask","fire_at":null,"dedupe_key":"booking_release:$key:$day","expires_at":"${day}T23:59:59+08:00"}""")
-        trigger.add("text", JsonObject().apply {
-            addProperty("language", locale)
-            addProperty("by", "template")
-            addProperty("title", if (locale == "zh") "核对长城门票" else "Check Great Wall tickets")
-            addProperty("body", if (locale == "zh") "出发前查看预约要求和余票。" else "Check reservations and availability before leaving.")
-        })
+        val kinds = query["kinds"].orEmpty().split(',')
+        if (entries.size != 4 || query.size != 4 || query["version"] != "TRIP-REMINDERS.2" ||
+            locale !in setOf("zh", "en") || kinds.distinct().size != kinds.size ||
+            kinds.any { it != "booking_release" && it != "closed_day" }) return null
+        val records = JsonArray()
+        if ("booking_release" in kinds) {
+            records.add(booking(3, locale == "zh"))
+            // A's day 1 is over. Keep a second, correctly bound record to test expiry filtering.
+            if (mode == ProbeMode.Today) records.add(booking(1, locale == "zh"))
+        }
         return probeReply(JsonObject().apply {
             addProperty("version", "TRIP-REMINDERS.2")
             add("trip_id", trip["trip_id"])
             add("trip_version", trip["version"])
-            add("triggers", JsonArray().apply { add(trigger) })
+            add("triggers", records)
         })
+    }
+
+    private fun booking(index: Int, zh: Boolean): JsonObject {
+        val content = trip["content"].obj()
+        val day = content["days"].asJsonArray[index - 1].obj().text("date")
+        val item = content["items"].asJsonArray.first {
+            it.obj()["schedule"].obj()["start"].obj()["day_index"].asInt == index
+        }.obj()
+        val key = item.text("id")
+        val release = LocalDate.parse(day).minusDays(14)
+        val trigger = probeJson("""{"version":"REMINDER-TRIGGER.1","kind":"booking_release","subject":{"trip_id":"${trip.text("trip_id")}","item_id":"$key","key":"$key"},"day":"$day","level":"notify","fire_at":null,"facts":{"visit_day":"$day","window_days":14,"first_day":"$release","opens_at":null},"sources":[{"title":"Offline sample / 离线示例","url":"https://example.invalid/booking","checked_at":"$release"}],"proposal":["dismiss","mute_kind"],"dedupe_key":"booking_release:$key:$day","expires_at":"${day}T23:59:59+08:00"}""")
+        trigger.add("text", JsonObject().apply {
+            addProperty("language", if (zh) "zh" else "en")
+            addProperty("by", "template")
+            add("actions", JsonArray().apply {
+                for ((action, label) in listOf("dismiss" to if (zh) "知道了" else "Got it",
+                    "mute_kind" to if (zh) "这类不再提醒" else "Not this kind again")) {
+                    add(JsonObject().apply { addProperty("action", action); addProperty("label", label) })
+                }
+            })
+            addProperty("title", if (index == 3) {
+                if (zh) "核对长城门票" else "Check Great Wall tickets"
+            } else if (zh) "核对故宫门票" else "Check Palace Museum tickets")
+            addProperty("body", if (zh) "出发前查看预约要求和余票。" else "Check reservations and availability before leaving.")
+        })
+        return trigger
     }
 
     private fun structured() = JsonObject().apply {
@@ -164,7 +208,7 @@ internal class ProbeTrips(private val mode: ProbeMode = ProbeMode.Beijing) {
     }
 
     private fun validateSelection(body: JsonObject) {
-        require(!saved && Instant.now() < expiry && body.text("journey_id") == journeyId)
+        require(!advanced && Instant.now() < expiry && body.text("journey_id") == journeyId)
         require(body.text("proposal_ref") == proposal.text("proposal_ref") && body["op_ids"].toString() == "[0]")
     }
 

@@ -31,6 +31,7 @@ internal enum class ProbeMode(val zh: String, val en: String) {
     History("历史消息 · 45 条", "Chat history · 45 messages"),
     Recap("北京回顾 · 到访示例", "Beijing recap · sample visit"),
     FirstUse("初次资料 · 仅虚构选项", "Profile setup · fictional choices"),
+    Conflict("北京 · 另一端已改行程", "Beijing · Conflicting trip edit"),
 }
 
 /** No transport fallback. Only the dedicated receipt scenario keeps a synthetic lookup across restarts. */
@@ -132,7 +133,10 @@ internal class ProbeClient(
                 if (target === profile) profile.addProperty("updated_at", Instant.now().toString())
                 return probeReply(target)
             }
-            "POST /v1/tools/translate", "POST /v1/tools/metro/nearby" -> return probeTool(request)
+            "POST /v1/tools/translate", "POST /v1/tools/translate/image-layout",
+            "POST /v1/tools/metro/nearby", "POST /v1/tools/nearby/search", "POST /v1/tools/nearby/reverse",
+            "POST /v1/tools/taxi/search", "POST /v1/tools/taxi/estimate", "POST /v1/tools/menu/explain",
+            "POST /v1/tools/transport/search", "POST /v1/tools/flights" -> return probeTool(request)
             "GET /v4/me/memory-updates" -> """{"version":"ME-MEMORY-UPDATES.1","request_id":"$PROBE_TRACE","memory_updated_at":null}"""
             "GET /v3/memories?limit=20", "GET /v2/memories?limit=20" -> {
                 if (choices[ConsentKind.MEMORY]?.text("state") != "granted") return probeError(403, "denied")

@@ -19,6 +19,9 @@ import androidx.lifecycle.ViewModelProvider
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkWelcome
 import cn.go2china.android.hk.me.LocalProfilePractice
+import cn.go2china.android.hk.tools.LocalToolSamples
+import cn.go2china.android.shell.AppDestination
+import cn.go2china.android.shell.LocalAppNavigation
 import com.google.gson.JsonObject
 
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
@@ -87,6 +90,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ProbeMode.History -> "J"
         ProbeMode.Recap -> "K"
         ProbeMode.FirstUse -> "L"
+        ProbeMode.Conflict -> "M"
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
@@ -108,6 +112,10 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                         "L uses fictional choices. Confirmed details survive resizing. Switching accounts, leaving the demo or restarting the app clears them. The sample month is Dec 2026. Pick 2007-01 for a temporary error."),
                         style = MaterialTheme.typography.bodySmall)
                     Group { Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup } }
+                }
+                if (client?.mode == ProbeMode.Conflict) {
+                    Text(zh.copy("在行程里核对并确认替换，演练另一端已改计划。重读查看新版，切换情境后重置。",
+                        "Review and confirm the change in Trips. Another device will have changed the plan. Read it again to see the new version. Switch scenes to reset."))
                 }
                 if (client?.mode == ProbeMode.History) Group {
                     Option(zh.copy("J · 仅下次加载更早消息失败", "J · Fail the next earlier page once"),
@@ -144,12 +152,21 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         )
     }
     var help by remember(client) { mutableStateOf(false) }
-    CompositionLocalProvider(LocalProfilePractice provides client?.practice) {
+    CompositionLocalProvider(
+        LocalProfilePractice provides client?.practice,
+        LocalToolSamples provides ProbeToolSamples,
+    ) {
         HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
             arrivalForTrip = { id -> client?.arrival(id) },
             extraHeader = {
                 client?.recovery?.let { ReceiptHeader(it, zh) }
                 if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
+                if (client?.mode == ProbeMode.Conflict) {
+                    val nav = LocalAppNavigation.current
+                    TextButton({ nav.open(AppDestination.Trips) }, Modifier.fillMaxWidth()) {
+                        Text(zh.copy("演练另一端先修改 · 查看行程", "Simulate a conflicting edit · View trips"))
+                    }
+                }
             },
             accountHelp = if (client?.practice != null) ({ help = true }) else null,
             account = accountContent)
@@ -161,7 +178,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Surface(Modifier.fillMaxSize()) {
                     TravelCanvas()
                     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-                        PageHeader(cn.go2china.android.shell.AppDestination.Help, zh, label, dismiss)
+                        PageHeader(AppDestination.Help, zh, label, dismiss)
                         SupportScreen(zh, probe = true)
                     }
                 }

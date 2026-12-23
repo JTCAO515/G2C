@@ -30,7 +30,7 @@ internal class HistorySample(private val owner: String) {
 
 /** A single in-memory default conversation, never a source of credentials or real runs. */
 internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
-    private val cid = "lio-dialogue-" + if (mode == ProbeMode.History) {
+    private val cid = "lio-dialogue-" + if (mode == ProbeMode.History || mode == ProbeMode.Upcoming) {
         digest("lio-default\u0000$scope".encodeToByteArray()).take(32)
     } else "a".repeat(32)
     private val contextId = UUID.randomUUID().toString().replace("-", "")
@@ -49,7 +49,9 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
             record(row)
         } else if (mode == ProbeMode.Upcoming) {
             val page = probeExample("tf105-traveler.json")["datedChat"].obj()
-            require(page.text("conversation_id") == cid)
+            // C and E reuse the upstream placeholder ID but have different revisions.
+            // Validate the fixture before binding its messages to C's own in-memory chat.
+            require(page.text("conversation_id") == "lio-dialogue-" + "a".repeat(32))
             page["messages"].asJsonArray.forEach { record(it.obj()) }
         }
     }
@@ -122,9 +124,15 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
                 add("receipt", lookups[request.path] ?: JsonNull.INSTANCE)
             })
             route == "GET /v4/lio/trip?conversation_id=$cid" && history.isNotEmpty() ->
-                if (mode == ProbeMode.History) probeReply(probeJson(
-                    """{"version":"LIO-trip-history.4","conversation_id":"$cid","current":null,"history":[],"undo_target":null,"next_before":null}"""))
-                else probeReply(probeExample("lio-trip-history-examples.4.json")["mixed_history"].obj())
+                when (mode) {
+                    ProbeMode.Beijing -> probeReply(probeExample("lio-trip-history-examples.4.json")["mixed_history"].obj())
+                    ProbeMode.Upcoming -> upcomingHistory()
+                    else -> tripPage(null)
+                }
+            route == "GET /v4/lio/trip?conversation_id=$cid&before=2" && mode == ProbeMode.Beijing ->
+                tripPage(probeExample("tf105-journey-variants.json")["earliest"].obj())
+            route == "GET /v1/lio/trip" && mode == ProbeMode.Empty -> probeReply(probeJson(
+                """{"version":"LIO-trip-history.1","current":null,"history":[],"undo_target":null,"next_before":null}"""))
             route.startsWith("GET /v4/lio/local-support-action?conversation_id=$cid&message_id=") -> {
                 val mid = route.lastQueryValue()
                 if (mid !in originals) return null
@@ -276,7 +284,38 @@ internal class ProbeMessages(private val mode: ProbeMode, scope: String) {
         return probeReply(reply)
     }
 
+    private fun upcomingHistory(): HkResponse {
+        val current = history.first()["trip"].obj()
+        val prior = probeExample("tf105-journey-variants.json")["upcomingPrior"].obj()
+        val page = JsonObject().apply {
+            addProperty("version", "LIO-trip-history.4")
+            addProperty("conversation_id", cid)
+            add("current", current)
+            add("history", JsonArray().apply { add(prior) })
+            add("next_before", JsonNull.INSTANCE)
+            add("undo_target", JsonObject().apply {
+                add("trip_id", current["trip_id"])
+                add("expected_version", current["trip_version"])
+                add("original_hash", current["content_sha256"])
+                add("content_version", current["content_version"])
+                add("restore_version", prior["trip_version"])
+                add("restore_hash", prior["content_sha256"])
+                add("restore_content_version", prior["content_version"])
+            })
+        }
+        return probeReply(page)
+    }
+
+    // E's mixed_history has exclusive cursor 2. Its last page grants no undo authority.
+    private fun tripPage(earliest: JsonObject?): HkResponse {
+        val page = probeJson("""{"version":"LIO-trip-history.4","conversation_id":"$cid","current":null,"history":[],"undo_target":null,"next_before":null}""")
+        if (earliest != null) page["history"].asJsonArray.add(earliest)
+        return probeReply(page)
+    }
+
     private fun legacy(route: String): HkResponse? = when (route) {
+        "GET /v1/lio/trip" -> probeReply(probeExample("tf105-journey-variants.json")["legacy"].obj())
+        "GET /v1/lio/trip?before=2" -> probeReply(probeExample("tf105-journey-variants.json")["legacyEnd"].obj())
         "GET /v2/lio/timeline" -> probeReply(probeJson(
             """{"version":"LIO-timeline.2","conversation_id":"$OLD_CHAT","messages":[{"message_id":"$OLD_MID","text":"Plan my morning","answer":"Visit Jingshan Park.","status":"completed","failure":null,"activity":null,"sources":[],"trip":null,"memory":null}],"next_before":null}"""))
         "GET /v2/lio/itinerary-preview?conversation_id=$OLD_CHAT&message_id=$OLD_MID" -> probeReply(probeJson(
