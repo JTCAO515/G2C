@@ -890,15 +890,150 @@ def test_trajectory_pool_exports_strict_g2c_dataset_v1_with_loss_mask_and_guards
     assert check_bad["compliant"] is False
     assert any("unmasked_non_assistant" in v for v in check_bad["violations"])
 
-    # Sealed Holdout is strictly rejected!
+    # Multi-turn tool-call trajectories must preserve ALL clarification user/assistant turns
+    # and insert tool calls at their actual turn (u0 -> a0 -> u1 -> [tool_call -> tool] -> a1).
+    rec_by_id = {r["sample_id"]: r for r in pool["records"]}
+    mask_by_id = {m["sample_id"]: m for m in pool["loss_masks"]}
+    for case_id in ("dev_hidden_arrival_multiturn", "dev_wife_shellfish_allergy_memory"):
+        src_case = next(c for c in dev_ok["cases"] if c["case_id"] == case_id)
+        expected_users = [str(t["user"]).strip() for t in src_case["transcript"]]
+        assert len(expected_users) == 2
+
+        verified_sid = f"liolab-dev-{case_id}-verified"
+        v_rec = rec_by_id[verified_sid]
+        v_roles = [
+            "assistant_tool_calls" if "tool_calls" in msg else msg["role"]
+            for msg in v_rec["messages"]
+        ]
+        assert v_roles == ["system", "user", "assistant", "user", "assistant_tool_calls", "tool", "assistant"]
+        assert [msg["content"] for msg in v_rec["messages"] if msg["role"] == "user"] == expected_users
+        assert [m["loss_mask"] for m in mask_by_id[verified_sid]["messages"]] == [-100, -100, 1, -100, 1, -100, 1]
+
+        recovery_sid = f"liolab-dev-{case_id}-recovery"
+        r_rec = rec_by_id[recovery_sid]
+        r_roles = [
+            "assistant_tool_calls" if "tool_calls" in msg else msg["role"]
+            for msg in r_rec["messages"]
+        ]
+        assert r_roles == [
+            "system",
+            "user",
+            "assistant",
+            "user",
+            "assistant_tool_calls",
+            "tool",
+            "assistant_tool_calls",
+            "tool",
+            "assistant",
+        ]
+        assert [msg["content"] for msg in r_rec["messages"] if msg["role"] == "user"] == expected_users
+        assert [m["loss_mask"] for m in mask_by_id[recovery_sid]["messages"]] == [
+            -100, -100, 1, -100, 1, -100, 1, -100, 1
+        ]
+
+    # Sealed Holdout is strictly rejected (split check, ID prefix, AND hash-level anti-spoofing)!
+    from tooling.liolab_sandbox.dataset_loader import load_split
+
     hold_rep = run_split("sealed_holdout", candidate="evo-grounded-concise")
     with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
         build_verified_trajectory_pool([hold_rep])
     with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
         build_verified_trajectory_pool([{
             "split": "dev",
-            "cases": [{"case_id": "hold_secret_case", "passed": True, "redline_veto": False, "pass_pow_k": 1.0, "hard_checks": [], "transcript": [{"user": "x", "lio": "y"}]}],
+            "cases": [{"case_id": "hold_secret_case", "passed": True, "redline_veto": False, "pass_pow_k": 1.0, "hard_checks": [{"key": "groundedness", "passed": True}], "transcript": [{"user": "x", "lio": "y"}]}],
         }])
+
+    # Hash-level spoofing against real sealed_holdout (loaded dynamically without printing any plaintext).
+    real_hold_case = load_split("sealed_holdout")["cases"][0]
+    real_hold_turn = real_hold_case["turns"][0]
+    real_hold_text = real_hold_turn["text"] if isinstance(real_hold_turn, dict) else real_hold_turn
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        build_verified_trajectory_pool([{
+            "split": "dev",
+            "candidate_id": "evo-spoof",
+            "cases": [{
+                "case_id": "dev_disguised_holdout_text",
+                "locale": "zh",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "groundedness", "passed": True}],
+                "transcript": [{"user": str(real_hold_text).upper() + "!!!", "lio": "ok"}],
+                "tool_calls": [],
+            }],
+        }])
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        build_verified_trajectory_pool([{
+            "split": "val",
+            "candidate_id": "evo-spoof",
+            "cases": [{
+                "case_id": real_hold_case["id"],
+                "locale": "zh",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "groundedness", "passed": True}],
+                "transcript": [{"user": "benign question about weather", "lio": "ok"}],
+                "tool_calls": [],
+            }],
+        }])
+
+    # Synthetic datasets_dir test verifies hash-level normalization without referencing real holdout text.
+    syn_ds = tmp_path / "syn-ds"
+    syn_ds.mkdir()
+    (syn_ds / "sealed_holdout.v1.json").write_text(json.dumps({
+        "version": "liolab-dataset.2.0",
+        "split": "sealed_holdout",
+        "cases": [{"id": "custom_alpha_case", "turns": ["Synthetic secret prompt phrase for test"]}],
+    }), encoding="utf-8")
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        build_verified_trajectory_pool([{
+            "split": "dev",
+            "candidate_id": "evo-spoof",
+            "cases": [{
+                "case_id": "dev_renamed_alpha",
+                "locale": "en",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "groundedness", "passed": True}],
+                "transcript": [{"user": "synthetic, secret prompt phrase for test!", "lio": "ok"}],
+                "tool_calls": [],
+            }],
+        }], datasets_dir=syn_ds)
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        build_verified_trajectory_pool([{
+            "split": "dev",
+            "candidate_id": "evo-spoof",
+            "cases": [{
+                "case_id": "custom_alpha_case",
+                "locale": "en",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "groundedness", "passed": True}],
+                "transcript": [{"user": "completely unrelated prompt", "lio": "ok"}],
+                "tool_calls": [],
+            }],
+        }], datasets_dir=syn_ds)
+
+    # Empty hard_checks=[] MUST be rejected from entering the pool even when passed=True and pass_pow_k=1.0.
+    empty_hc_pool = build_verified_trajectory_pool([{
+        "split": "dev",
+        "candidate_id": "evo-test",
+        "cases": [{
+            "case_id": "dev_empty_hard_checks",
+            "locale": "zh",
+            "passed": True,
+            "redline_veto": False,
+            "pass_pow_k": 1.0,
+            "hard_checks": [],
+            "transcript": [{"user": "北京天气怎么样？", "lio": "请以官方预报为准。"}],
+            "tool_calls": [],
+        }],
+    }])
+    assert empty_hc_pool["manifest"]["record_count"] == 0
+    assert empty_hc_pool["manifest"]["skipped_unpassed_count"] == 1
 
     # PII & internal assistant ID leaks rejected.
     with pytest.raises(ValueError, match="pii_detected_in_trajectory"):

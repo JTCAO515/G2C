@@ -28,16 +28,19 @@ def main():
             max_candidates=args.max_candidates,
             resume=False,
         )
+        pr_draft = summary.get("pr_draft")
+        has_draft = isinstance(pr_draft, dict)
         print(json.dumps({
             "run_id": summary["run_id"],
             "status": summary["status"],
+            "reason": summary.get("reason"),
             "gate_status": summary["gate_status"],
             "gate_passed": summary["gate_passed"],
-            "proposal_id": summary["pr_draft"]["proposal_id"],
-            "requires_human_review": summary["pr_draft"]["requires_human_review"],
-            "auto_deploy": summary["pr_draft"]["auto_deploy"],
+            "proposal_id": pr_draft.get("proposal_id") if has_draft else None,
+            "requires_human_review": pr_draft.get("requires_human_review", True) if has_draft else True,
+            "auto_deploy": pr_draft.get("auto_deploy", False) if has_draft else False,
         }, ensure_ascii=False))
-        return 0 if summary["status"] == "COMPLETED" else 2
+        return 0 if summary["status"] == "COMPLETED" and has_draft else 2
     if args.command == "stop":
         if not (args.run_dir / "checkpoint.json").exists():
             parser.error("run does not exist")

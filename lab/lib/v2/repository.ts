@@ -855,6 +855,78 @@ export async function importBadcaseToTriage(
 
 // ---------- W3 (#3586): GEPA 0.1.4 Controlled PR Proposals & G2C-dataset.1 Trajectory Exports ----------
 
+function mapGepaProposalRow(r: Record<string, any>): V2GepaProposal {
+  return {
+    version: 'g2c-gepa-proposal.1',
+    proposal_id: String(r.proposal_id),
+    run_id: String(r.run_id),
+    candidate_id: String(r.candidate_id),
+    parent_candidate_id: r.parent_candidate_id ? String(r.parent_candidate_id) : null,
+    allowed_slots: Array.isArray(r.allowed_slots) ? r.allowed_slots : [],
+    slot_diffs: Array.isArray(r.slot_diffs) ? r.slot_diffs : [],
+    complexity: r.complexity ?? {
+      baseline_chars: 0,
+      candidate_chars: 0,
+      char_delta: 0,
+      penalty_before: 0,
+      penalty_after: 0,
+      penalty_delta: 0,
+    },
+    dev_summary: r.dev_summary ?? { baseline: {}, candidate: {} },
+    val_summary: r.val_summary ?? { baseline: {}, candidate: {} },
+    holdout_gate: stripHoldoutGate((r.holdout_gate ?? {}) as Record<string, unknown>),
+    calibration_status: r.calibration_status ?? {
+      status: 'uncalibrated',
+      calibrated: false,
+      promotion_eligible: false,
+      signed_sample_size: 0,
+      target_golden_set: 50,
+      tpr: null,
+      tnr: null,
+      blocking_reasons: [],
+    },
+    gate_status: r.gate_status as V2GepaGateStatus,
+    gate_passed: Boolean(r.gate_passed),
+    gate_reasons: Array.isArray(r.gate_reasons) ? r.gate_reasons : [],
+    requires_human_review: true,
+    auto_deploy: false,
+    markdown: String(r.markdown ?? ''),
+    created_at: r.created_at ? String(r.created_at) : undefined,
+  };
+}
+
+function mapTrajectoryExportRow(r: Record<string, any>): V2TrajectoryExport {
+  return {
+    ...(r.manifest ?? {}),
+    export_id: String(r.export_id),
+    version: 'G2C-dataset.1',
+    loss_mask_version: String((r.manifest ?? {}).loss_mask_version ?? 'G2C-loss-mask.1'),
+    tool_schema_sha256: String((r.manifest ?? {}).tool_schema_sha256 ?? ''),
+    source_splits: Array.isArray(r.source_splits) ? r.source_splits : ['dev', 'val'],
+    record_count: Number(r.record_count ?? 0),
+    skipped_unpassed_count: Number(r.skipped_unpassed_count ?? 0),
+    tool_call_count: Number(r.tool_call_count ?? 0),
+    tool_recovery_count: Number(r.tool_recovery_count ?? 0),
+    multiturn_count: Number(r.multiturn_count ?? 0),
+    supervised_messages: Number(r.supervised_messages ?? 0),
+    masked_messages: Number(r.masked_messages ?? 0),
+    tool_messages_masked: Number(r.tool_messages_masked ?? 0),
+    loss_mask_compliant: Boolean(r.loss_mask_compliant),
+    pii_leak_count: Number(r.pii_leak_count ?? 0),
+    internal_id_leak_count: Number(r.internal_id_leak_count ?? 0),
+    holdout_leak_count: Number(r.holdout_leak_count ?? 0),
+    dataset_sha256: String(r.dataset_sha256),
+    mask_policy: (r.manifest ?? {}).mask_policy ?? { system: -100, user: -100, tool: -100, tool_response: -100, assistant: 1 },
+    note: String((r.manifest ?? {}).note ?? ''),
+    created_at: r.created_at ? String(r.created_at) : undefined,
+  };
+}
+
+function canonicalSplitList(value: unknown): string {
+  const arr = Array.isArray(value) ? [...new Set(value.map((x) => String(x)))].sort() : [];
+  return JSON.stringify(arr);
+}
+
 export async function loadV2Gepa(): Promise<{
   proposalsSource: V2ModuleSource;
   trajectoriesSource: V2ModuleSource;
@@ -880,43 +952,7 @@ export async function loadV2Gepa(): Promise<{
     );
     if (pRows.length > 0) {
       proposalsSource = 'db';
-      proposals = pRows.map((r) => ({
-        version: 'g2c-gepa-proposal.1',
-        proposal_id: String(r.proposal_id),
-        run_id: String(r.run_id),
-        candidate_id: String(r.candidate_id),
-        parent_candidate_id: r.parent_candidate_id ? String(r.parent_candidate_id) : null,
-        allowed_slots: Array.isArray(r.allowed_slots) ? r.allowed_slots : [],
-        slot_diffs: Array.isArray(r.slot_diffs) ? r.slot_diffs : [],
-        complexity: r.complexity ?? {
-          baseline_chars: 0,
-          candidate_chars: 0,
-          char_delta: 0,
-          penalty_before: 0,
-          penalty_after: 0,
-          penalty_delta: 0,
-        },
-        dev_summary: r.dev_summary ?? { baseline: {}, candidate: {} },
-        val_summary: r.val_summary ?? { baseline: {}, candidate: {} },
-        holdout_gate: stripHoldoutGate((r.holdout_gate ?? {}) as Record<string, unknown>),
-        calibration_status: r.calibration_status ?? {
-          status: 'uncalibrated',
-          calibrated: false,
-          promotion_eligible: false,
-          signed_sample_size: 0,
-          target_golden_set: 50,
-          tpr: null,
-          tnr: null,
-          blocking_reasons: [],
-        },
-        gate_status: r.gate_status as V2GepaGateStatus,
-        gate_passed: Boolean(r.gate_passed),
-        gate_reasons: Array.isArray(r.gate_reasons) ? r.gate_reasons : [],
-        requires_human_review: true,
-        auto_deploy: false,
-        markdown: String(r.markdown ?? ''),
-        created_at: r.created_at ? String(r.created_at) : undefined,
-      }));
+      proposals = pRows.map(mapGepaProposalRow);
     }
 
     const tRows = await q<Record<string, any>>(
@@ -924,30 +960,7 @@ export async function loadV2Gepa(): Promise<{
     );
     if (tRows.length > 0) {
       trajectoriesSource = 'db';
-      trajectoryExports = tRows.map((r) => ({
-        ...(r.manifest ?? {}),
-        export_id: String(r.export_id),
-        version: 'G2C-dataset.1',
-        loss_mask_version: String((r.manifest ?? {}).loss_mask_version ?? 'G2C-loss-mask.1'),
-        tool_schema_sha256: String((r.manifest ?? {}).tool_schema_sha256 ?? ''),
-        source_splits: Array.isArray(r.source_splits) ? r.source_splits : ['dev', 'val'],
-        record_count: Number(r.record_count ?? 0),
-        skipped_unpassed_count: Number(r.skipped_unpassed_count ?? 0),
-        tool_call_count: Number(r.tool_call_count ?? 0),
-        tool_recovery_count: Number(r.tool_recovery_count ?? 0),
-        multiturn_count: Number(r.multiturn_count ?? 0),
-        supervised_messages: Number(r.supervised_messages ?? 0),
-        masked_messages: Number(r.masked_messages ?? 0),
-        tool_messages_masked: Number(r.tool_messages_masked ?? 0),
-        loss_mask_compliant: Boolean(r.loss_mask_compliant),
-        pii_leak_count: Number(r.pii_leak_count ?? 0),
-        internal_id_leak_count: Number(r.internal_id_leak_count ?? 0),
-        holdout_leak_count: Number(r.holdout_leak_count ?? 0),
-        dataset_sha256: String(r.dataset_sha256),
-        mask_policy: (r.manifest ?? {}).mask_policy ?? { system: -100, user: -100, tool: -100, tool_response: -100, assistant: 1 },
-        note: String((r.manifest ?? {}).note ?? ''),
-        created_at: r.created_at ? String(r.created_at) : undefined,
-      }));
+      trajectoryExports = tRows.map(mapTrajectoryExportRow);
     }
   }
 
@@ -987,10 +1000,35 @@ export async function loadV2Gepa(): Promise<{
 
 export async function saveGepaProposal(
   proposal: V2GepaProposal,
-): Promise<{ ok: true; proposal: V2GepaProposal }> {
+): Promise<{ ok: true; proposal: V2GepaProposal } | { ok: false; error: string; status: number }> {
   const cleanHoldout = stripHoldoutGate(proposal.holdout_gate as unknown as Record<string, unknown>);
+  const normParent = proposal.parent_candidate_id ? proposal.parent_candidate_id : null;
   return withTransaction(async (tx) => {
-    await tx(
+    const [existing] = await tx<{
+      run_id: string;
+      candidate_id: string;
+      parent_candidate_id: string | null;
+      version: string;
+    }>(
+      `select run_id, candidate_id, parent_candidate_id, version from lab_v2_gepa_proposals where proposal_id = $1 for update`,
+      [proposal.proposal_id],
+    );
+    if (existing) {
+      const mismatches: string[] = [];
+      if (existing.run_id !== proposal.run_id) mismatches.push('run_id');
+      if (existing.candidate_id !== proposal.candidate_id) mismatches.push('candidate_id');
+      if ((existing.parent_candidate_id || null) !== normParent) mismatches.push('parent_candidate_id');
+      if (existing.version !== proposal.version) mismatches.push('version');
+      if (mismatches.length > 0) {
+        return {
+          ok: false,
+          error: `Conflict: existing proposal_id has different ${mismatches.join(', ')}`,
+          status: 409,
+        };
+      }
+    }
+
+    const upserted = await tx<Record<string, any>>(
       `insert into lab_v2_gepa_proposals (
         proposal_id, run_id, candidate_id, parent_candidate_id, version, gate_status, gate_passed,
         gate_reasons, requires_human_review, auto_deploy, allowed_slots, slot_diffs, complexity,
@@ -1000,14 +1038,26 @@ export async function saveGepaProposal(
         gate_status = excluded.gate_status,
         gate_passed = excluded.gate_passed,
         gate_reasons = excluded.gate_reasons,
+        requires_human_review = true,
+        auto_deploy = false,
+        allowed_slots = excluded.allowed_slots,
+        slot_diffs = excluded.slot_diffs,
+        complexity = excluded.complexity,
+        dev_summary = excluded.dev_summary,
+        val_summary = excluded.val_summary,
         holdout_gate = excluded.holdout_gate,
         calibration_status = excluded.calibration_status,
-        markdown = excluded.markdown`,
+        markdown = excluded.markdown
+      where lab_v2_gepa_proposals.run_id = excluded.run_id
+        and lab_v2_gepa_proposals.candidate_id = excluded.candidate_id
+        and lab_v2_gepa_proposals.parent_candidate_id is not distinct from excluded.parent_candidate_id
+        and lab_v2_gepa_proposals.version = excluded.version
+      returning *`,
       [
         proposal.proposal_id,
         proposal.run_id,
         proposal.candidate_id,
-        proposal.parent_candidate_id,
+        normParent,
         proposal.version,
         proposal.gate_status,
         proposal.gate_passed,
@@ -1022,14 +1072,12 @@ export async function saveGepaProposal(
         proposal.markdown,
       ],
     );
+    if (!upserted.length) {
+      return { ok: false, error: 'Conflict: existing proposal_id does not match incoming metadata', status: 409 };
+    }
     return {
       ok: true,
-      proposal: {
-        ...proposal,
-        holdout_gate: cleanHoldout,
-        requires_human_review: true,
-        auto_deploy: false,
-      },
+      proposal: mapGepaProposalRow(upserted[0]),
     };
   });
 }
@@ -1037,10 +1085,38 @@ export async function saveGepaProposal(
 export async function saveTrajectoryExport(
   manifest: V2TrajectoryExportManifest,
   explicitExportId?: string,
-): Promise<{ ok: true; export: V2TrajectoryExport }> {
+): Promise<{ ok: true; export: V2TrajectoryExport } | { ok: false; error: string; status: number }> {
   const exportId = explicitExportId || `traj-${manifest.dataset_sha256.slice(0, 12)}`;
+  const normSplits = [...new Set(manifest.source_splits)].sort() as ('dev' | 'val')[];
+  const normManifest: V2TrajectoryExportManifest = {
+    ...manifest,
+    source_splits: normSplits,
+    skipped_unpassed_count: manifest.skipped_unpassed_count ?? 0,
+  };
   return withTransaction(async (tx) => {
-    await tx(
+    const [existing] = await tx<{
+      dataset_version: string;
+      dataset_sha256: string;
+      source_splits: unknown;
+    }>(
+      `select dataset_version, dataset_sha256, source_splits from lab_v2_trajectory_exports where export_id = $1 for update`,
+      [exportId],
+    );
+    if (existing) {
+      const mismatches: string[] = [];
+      if (existing.dataset_version !== normManifest.version) mismatches.push('dataset_version');
+      if (existing.dataset_sha256 !== normManifest.dataset_sha256) mismatches.push('dataset_sha256');
+      if (canonicalSplitList(existing.source_splits) !== canonicalSplitList(normSplits)) mismatches.push('source_splits');
+      if (mismatches.length > 0) {
+        return {
+          ok: false,
+          error: `Conflict: existing export_id has different ${mismatches.join(', ')}`,
+          status: 409,
+        };
+      }
+    }
+
+    const upserted = await tx<Record<string, any>>(
       `insert into lab_v2_trajectory_exports (
         export_id, dataset_version, source_splits, record_count, skipped_unpassed_count,
         tool_call_count, tool_recovery_count, multiturn_count, supervised_messages,
@@ -1049,6 +1125,7 @@ export async function saveTrajectoryExport(
       ) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8,$9,$10,$11,$12,0,0,0,$13,$14::jsonb)
       on conflict (export_id) do update set
         record_count = excluded.record_count,
+        skipped_unpassed_count = excluded.skipped_unpassed_count,
         tool_call_count = excluded.tool_call_count,
         tool_recovery_count = excluded.tool_recovery_count,
         multiturn_count = excluded.multiturn_count,
@@ -1056,30 +1133,37 @@ export async function saveTrajectoryExport(
         masked_messages = excluded.masked_messages,
         tool_messages_masked = excluded.tool_messages_masked,
         loss_mask_compliant = excluded.loss_mask_compliant,
-        manifest = excluded.manifest`,
+        pii_leak_count = 0,
+        internal_id_leak_count = 0,
+        holdout_leak_count = 0,
+        manifest = excluded.manifest
+      where lab_v2_trajectory_exports.dataset_version = excluded.dataset_version
+        and lab_v2_trajectory_exports.dataset_sha256 = excluded.dataset_sha256
+        and lab_v2_trajectory_exports.source_splits = excluded.source_splits
+      returning *`,
       [
         exportId,
-        manifest.version,
-        json(manifest.source_splits),
-        manifest.record_count,
-        manifest.skipped_unpassed_count ?? 0,
-        manifest.tool_call_count,
-        manifest.tool_recovery_count,
-        manifest.multiturn_count,
-        manifest.supervised_messages,
-        manifest.masked_messages,
-        manifest.tool_messages_masked,
-        manifest.loss_mask_compliant,
-        manifest.dataset_sha256,
-        json(manifest),
+        normManifest.version,
+        json(normSplits),
+        normManifest.record_count,
+        normManifest.skipped_unpassed_count ?? 0,
+        normManifest.tool_call_count,
+        normManifest.tool_recovery_count,
+        normManifest.multiturn_count,
+        normManifest.supervised_messages,
+        normManifest.masked_messages,
+        normManifest.tool_messages_masked,
+        normManifest.loss_mask_compliant,
+        normManifest.dataset_sha256,
+        json(normManifest),
       ],
     );
+    if (!upserted.length) {
+      return { ok: false, error: 'Conflict: existing export_id does not match incoming metadata', status: 409 };
+    }
     return {
       ok: true,
-      export: {
-        ...manifest,
-        export_id: exportId,
-      },
+      export: mapTrajectoryExportRow(upserted[0]),
     };
   });
 }

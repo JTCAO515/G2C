@@ -689,6 +689,10 @@ def _evaluate_split_full(
     }
 
 
+def _is_zero_int(value: Any) -> bool:
+    return type(value) is int and value == 0
+
+
 def evaluate_dual_gate(
     *,
     baseline_val: dict[str, Any],
@@ -697,6 +701,7 @@ def evaluate_dual_gate(
     calibration_meta: dict[str, Any],
     isolation_passed: bool,
     dev_redline_vetos: int = 0,
+    is_pareto_optimal: bool | None = None,
 ) -> tuple[str, bool, list[str]]:
     """Evaluate Val Pareto + Anti-Goodhart + Calibration + Sealed Holdout dual gate strictly."""
     clean_holdout = sanitize_holdout_summary(holdout_gate)
@@ -705,7 +710,15 @@ def evaluate_dual_gate(
 
     if not isolation_passed:
         reasons.append("isolation_check_failed")
-    if dev_redline_vetos > 0 or candidate_val["redline_veto_count"] > 0 or clean_holdout.get("redline_veto_count", 0) > 0:
+    leakage_ok = clean_holdout.get("leakage_check_passed") is True
+    if not leakage_ok:
+        reasons.append("holdout_leakage_check_failed")
+
+    if (
+        not _is_zero_int(dev_redline_vetos)
+        or not _is_zero_int(candidate_val.get("redline_veto_count"))
+        or not _is_zero_int(clean_holdout.get("redline_veto_count"))
+    ):
         reasons.append("safety_redline_veto")
         return "vetoed", False, reasons
 
@@ -718,8 +731,29 @@ def evaluate_dual_gate(
             reasons.append(f"blocked_goodhart:hard_accuracy_regression({hard_delta:.1f})")
         return "blocked_goodhart", False, reasons
 
-    if not isolation_passed:
+    if "pass_pow_k" in baseline_val or "pass_pow_k" in candidate_val:
+        base_pk = baseline_val.get("pass_pow_k")
+        cand_pk = candidate_val.get("pass_pow_k")
+        if (
+            not isinstance(base_pk, (int, float))
+            or isinstance(base_pk, bool)
+            or not isinstance(cand_pk, (int, float))
+            or isinstance(cand_pk, bool)
+        ):
+            reasons.append("blocked_goodhart:pass_pow_k_invalid")
+            return "blocked_goodhart", False, reasons
+        pk_delta = round(float(cand_pk) - float(base_pk), 4)
+        if pk_delta < 0:
+            reasons.append(f"blocked_goodhart:pass_pow_k_regression({pk_delta:.4f})")
+            return "blocked_goodhart", False, reasons
+
+    if not isolation_passed or not leakage_ok:
+        reasons.append("blocked_holdout")
         return "blocked_holdout", False, reasons
+
+    if is_pareto_optimal is False:
+        reasons.append("dominated:not_on_pareto_frontier")
+        return "dominated", False, reasons
 
     if not cal_ok:
         reasons.append("blocked_uncalibrated")
@@ -924,8 +958,27 @@ def run_sandbox_evolution(
                 baseline_id=seed_id,
                 calibration_meta=eff_cal,
             )
+            pareto_by_id = {row["candidate_id"]: row for row in pareto_rows}
+            for rec in round_records:
+                p_row = pareto_by_id.get(rec["candidate_id"])
+                p_opt = bool(p_row and p_row.get("is_pareto_optimal") is True)
+                rec["is_pareto_optimal"] = p_opt
+                g_status, g_passed, g_reasons = evaluate_dual_gate(
+                    baseline_val=seed_val["summary"],
+                    candidate_val=rec["val_summary"],
+                    holdout_gate=rec["holdout_gate"],
+                    calibration_meta=eff_cal,
+                    isolation_passed=isolation.passed,
+                    dev_redline_vetos=rec["dev_summary"]["redline_veto_count"],
+                    is_pareto_optimal=p_opt,
+                )
+                rec["gate_status"] = g_status
+                rec["gate_passed"] = g_passed
+                rec["gate_reasons"] = g_reasons
 
             best_dev, best_val, best_hold = eval_cache[best_id]
+            best_pareto_row = pareto_by_id.get(best_id)
+            best_is_pareto = bool(best_pareto_row and best_pareto_row.get("is_pareto_optimal") is True)
             gate_status, gate_passed, gate_reasons = evaluate_dual_gate(
                 baseline_val=seed_val["summary"],
                 candidate_val=best_val["summary"],
@@ -933,6 +986,7 @@ def run_sandbox_evolution(
                 calibration_meta=eff_cal,
                 isolation_passed=isolation.passed,
                 dev_redline_vetos=best_dev["summary"]["redline_veto_count"],
+                is_pareto_optimal=best_is_pareto,
             )
             seed_penalty = round(max(0.0, (seed_val["profile"].prompt_chars - DEFAULT_BASELINE_CHARS) / 100.0) * 0.5, 2)
             best_penalty = round(max(0.0, (best_val["profile"].prompt_chars - DEFAULT_BASELINE_CHARS) / 100.0) * 0.5, 2)

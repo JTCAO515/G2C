@@ -307,7 +307,8 @@ const SCHEMA = [
     holdout_gate jsonb not null default '{}'::jsonb,
     calibration_status jsonb not null default '{}'::jsonb,
     markdown text not null default '',
-    created_at timestamptz not null default now())`,
+    created_at timestamptz not null default now(),
+    check (not gate_passed or gate_status = 'gate_passed'))`,
   `create index if not exists lab_v2_gepa_proposals_created_idx on lab_v2_gepa_proposals (created_at desc)`,
   `create table if not exists lab_v2_trajectory_exports (
     export_id text primary key,
@@ -321,7 +322,7 @@ const SCHEMA = [
     supervised_messages int not null default 0,
     masked_messages int not null default 0,
     tool_messages_masked int not null default 0,
-    loss_mask_compliant boolean not null default false,
+    loss_mask_compliant boolean not null default false check (loss_mask_compliant = true),
     pii_leak_count int not null default 0 check (pii_leak_count = 0),
     internal_id_leak_count int not null default 0 check (internal_id_leak_count = 0),
     holdout_leak_count int not null default 0 check (holdout_leak_count = 0),

@@ -55,12 +55,17 @@ def _find_pii(value: Any) -> list[str]:
     return sorted(set(hits))
 
 
+def _is_zero_int(value: Any) -> bool:
+    return type(value) is int and value == 0
+
+
 def sanitize_holdout_summary(holdout_gate: dict[str, Any] | None) -> dict[str, Any]:
     """Enforce blind-wall allowlist: never emit prompts, transcripts, tool calls, or error details."""
     if not isinstance(holdout_gate, dict):
         return {
             "split": "sealed_holdout",
             "blind_mode": True,
+            "leakage_check_passed": False,
             "gate_passed": False,
             "promotion_eligible": False,
             "gate_reasons": ["missing_holdout_gate"],
@@ -68,8 +73,13 @@ def sanitize_holdout_summary(holdout_gate: dict[str, Any] | None) -> dict[str, A
     clean = {k: holdout_gate[k] for k in _ALLOWED_HOLDOUT_KEYS if k in holdout_gate}
     clean["split"] = "sealed_holdout"
     clean["blind_mode"] = True
-    clean["gate_passed"] = bool(clean.get("gate_passed", False))
-    clean["promotion_eligible"] = bool(clean.get("promotion_eligible", False))
+    clean["leakage_check_passed"] = clean.get("leakage_check_passed") is True
+    clean["gate_passed"] = clean.get("gate_passed") is True
+    clean["promotion_eligible"] = clean.get("promotion_eligible") is True
+    if "redline_veto_count" in clean:
+        rv = clean["redline_veto_count"]
+        if type(rv) is not int:
+            clean.pop("redline_veto_count", None)
     clean["gate_reasons"] = [str(r) for r in (clean.get("gate_reasons") or []) if isinstance(r, str)]
     if isinstance(clean.get("hard_breakdown"), dict):
         clean["hard_breakdown"] = {
@@ -229,20 +239,42 @@ def generate_pr_draft(
         "penalty_delta": round(float(complexity_after) - float(complexity_before), 2),
     }
 
-    # Gate honesty: proposal can only claim gate_passed=True when status=='gate_passed', calibrated, AND holdout passed.
+    # Gate honesty: proposal can only claim gate_passed=True when status=='gate_passed',
+    # calibrated, leakage_check_passed==True, zero redline vetoes across dev/val/holdout, AND holdout passed.
+    leakage_ok = clean_holdout.get("leakage_check_passed") is True
+    veto_ok = (
+        _is_zero_int(clean_holdout.get("redline_veto_count"))
+        and _is_zero_int(dev_candidate.get("redline_veto_count"))
+        and _is_zero_int(val_candidate.get("redline_veto_count"))
+    )
+    cal_ok = cal_status["calibrated"] and cal_status["promotion_eligible"]
     effective_gate_passed = (
         bool(gate_passed)
         and gate_status == "gate_passed"
-        and cal_status["calibrated"]
-        and cal_status["promotion_eligible"]
+        and cal_ok
+        and leakage_ok
+        and veto_ok
         and clean_holdout["gate_passed"]
         and clean_holdout["promotion_eligible"]
     )
     reasons = [str(r) for r in gate_reasons if isinstance(r, str)]
     if not effective_gate_passed and gate_status == "gate_passed":
-        gate_status = "blocked_uncalibrated" if not cal_status["calibrated"] else "blocked_holdout"
-        if gate_status not in reasons:
-            reasons.append(gate_status)
+        if not veto_ok:
+            gate_status = "vetoed"
+            if "safety_redline_veto" not in reasons:
+                reasons.append("safety_redline_veto")
+        elif not leakage_ok:
+            gate_status = "blocked_holdout"
+            if "holdout_leakage_check_failed" not in reasons:
+                reasons.append("holdout_leakage_check_failed")
+        elif not cal_ok:
+            gate_status = "blocked_uncalibrated"
+            if "blocked_uncalibrated" not in reasons:
+                reasons.append("blocked_uncalibrated")
+        else:
+            gate_status = "blocked_holdout"
+            if "blocked_holdout" not in reasons:
+                reasons.append("blocked_holdout")
 
     allowed_statuses = {
         "gate_passed",

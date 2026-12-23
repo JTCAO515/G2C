@@ -50,11 +50,13 @@ export async function POST(request: Request) {
       const checked = validateGepaProposalPayload(body.payload);
       if (!checked.ok) return Response.json({ error: checked.error }, { status: checked.status });
       const saved = await saveGepaProposal(checked.proposal);
+      if (!saved.ok) return Response.json({ error: saved.error }, { status: saved.status });
       return Response.json(saved, { status: 201, headers: { 'cache-control': 'no-store' } });
     }
     const checked = validateTrajectoryExportPayload(body.payload);
     if (!checked.ok) return Response.json({ error: checked.error }, { status: checked.status });
     const saved = await saveTrajectoryExport(checked.manifest, checked.exportId);
+    if (!saved.ok) return Response.json({ error: saved.error }, { status: saved.status });
     return Response.json(saved, { status: 201, headers: { 'cache-control': 'no-store' } });
   } catch (error) {
     return Response.json({ error: String((error as Error).message ?? error) }, { status: 500 });

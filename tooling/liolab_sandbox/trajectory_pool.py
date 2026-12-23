@@ -31,6 +31,7 @@ if _BACKEND_DIR not in sys.path:
 from cj_place import ORIGIN, Config, Response, Search, parse_response, prepare  # noqa: E402
 from cj_place.contract_v1 import encode_result  # noqa: E402
 
+from cj_api.real_services import canonical_tool  # noqa: E402
 from tooling.datasets.convert import (  # noqa: E402
     TOOLS_HASH,
     VERSION as DATASET_VERSION,
@@ -40,6 +41,7 @@ from tooling.datasets.convert import (  # noqa: E402
     validate as ds_validate,
 )
 
+from .dataset_loader import case_text_hash, load_split  # noqa: E402
 from .fixtures import PLACES_FIXTURES  # noqa: E402
 from .schema import sha256_digest  # noqa: E402
 from .triage import find_pii_kinds  # noqa: E402
@@ -61,6 +63,75 @@ _MASKED_ROLES = frozenset({"system", "user", "tool", "tool_response"})
 _BEIJING_CITIES = frozenset({"北京", "Beijing", "beijing", "110000"})
 _PLACE_AT = datetime(2026, 12, 23, tzinfo=timezone.utc)
 _PLACE_CFG = Config(ORIGIN, 8192, 65536, 20, 60)
+_NORMALIZE_TEXT_RE = re.compile(r"[^\w\u4e00-\u9fff]+", re.UNICODE)
+_SAFE_ID_RE = re.compile(r"[^A-Za-z0-9_-]+")
+
+
+def _normalize_text(value: Any) -> str:
+    return _NORMALIZE_TEXT_RE.sub(" ", str(value or "").casefold()).strip()
+
+
+def _load_holdout_fingerprints(datasets_dir: Path | None = None) -> tuple[frozenset[str], frozenset[str]]:
+    """Load one-way SHA-256 ID and normalized text fingerprints for sealed_holdout (never emits plaintext)."""
+    holdout = load_split("sealed_holdout", datasets_dir=datasets_dir)
+    id_hashes: set[str] = set()
+    text_hashes: set[str] = set()
+    for case in holdout.get("cases") or ():
+        cid = str(case.get("id") or "").strip().casefold()
+        if cid:
+            id_hashes.add(sha256_digest(cid))
+        text_hashes.add(case_text_hash(case))
+        if case.get("initial_message"):
+            norm = _normalize_text(case["initial_message"])
+            if norm:
+                text_hashes.add(sha256_digest(norm))
+        for turn in case.get("turns") or ():
+            raw = turn.get("text", "") if isinstance(turn, dict) else turn
+            norm = _normalize_text(raw)
+            if norm:
+                text_hashes.add(sha256_digest(norm))
+        sim = case.get("user_simulator") or {}
+        if isinstance(sim, dict):
+            for followup in sim.get("followups") or ():
+                if not isinstance(followup, dict):
+                    continue
+                for key in ("text", "fallback_text"):
+                    norm = _normalize_text(followup.get(key))
+                    if norm:
+                        text_hashes.add(sha256_digest(norm))
+    return frozenset(id_hashes), frozenset(text_hashes)
+
+
+def _assert_not_holdout_spoof(
+    case_res: dict[str, Any],
+    holdout_id_hashes: frozenset[str],
+    holdout_text_hashes: frozenset[str],
+) -> None:
+    """Reject any case disguised as dev/val whose ID or normalized turn text matches sealed_holdout hashes."""
+    cid = str(case_res.get("case_id", ""))
+    cid_norm = cid.strip().casefold()
+    if cid_norm.startswith("hold_") or "sealed_holdout" in cid_norm:
+        raise PermissionError("SealedHoldoutGuard: holdout case ID pattern detected in trajectory pool input.")
+    if cid_norm and sha256_digest(cid_norm) in holdout_id_hashes:
+        raise PermissionError("SealedHoldoutGuard: case ID fingerprint matches sealed_holdout.")
+
+    user_texts: list[str] = []
+    for turn in case_res.get("transcript") or ():
+        if isinstance(turn, dict) and turn.get("user") is not None:
+            user_texts.append(str(turn.get("user", "")))
+    for turn in case_res.get("turns") or ():
+        raw = turn.get("text", "") if isinstance(turn, dict) else turn
+        if raw is not None:
+            user_texts.append(str(raw))
+
+    if user_texts:
+        joined = _normalize_text(" ".join(user_texts))
+        if joined and sha256_digest(joined) in holdout_text_hashes:
+            raise PermissionError("SealedHoldoutGuard: case transcript fingerprint matches sealed_holdout.")
+        for txt in user_texts:
+            norm = _normalize_text(txt)
+            if norm and sha256_digest(norm) in holdout_text_hashes:
+                raise PermissionError("SealedHoldoutGuard: turn text fingerprint matches sealed_holdout.")
 
 
 def _assert_dev_or_val(split: str) -> str:
@@ -253,20 +324,65 @@ def verify_loss_mask_compliance(records: list[dict[str, Any]], loss_masks: list[
     }
 
 
-def _extract_beijing_place_keyword(case_result: dict[str, Any]) -> str | None:
-    for tc in case_result.get("tool_calls") or ():
-        if tc.get("name") != "place_search" or not tc.get("ok"):
-            continue
-        raw_args = tc.get("arguments")
-        try:
-            parsed = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
-        except ValueError:
-            continue
-        if isinstance(parsed, dict) and str(parsed.get("city", "")) in _BEIJING_CITIES:
-            kw = str(parsed.get("keyword") or "").strip()
-            if kw:
-                return kw[:64]
+def _parse_beijing_place_keyword(tc: dict[str, Any]) -> str | None:
+    if not isinstance(tc, dict) or tc.get("name") != "place_search" or not tc.get("ok"):
+        return None
+    raw_args = tc.get("arguments")
+    try:
+        parsed = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+    except ValueError:
+        return None
+    if isinstance(parsed, dict) and str(parsed.get("city", "")) in _BEIJING_CITIES:
+        kw = str(parsed.get("keyword") or "").strip()
+        if kw:
+            return kw[:64]
     return None
+
+
+def _extract_beijing_place_calls_by_turn(
+    case_result: dict[str, Any],
+    transcript: list[dict[str, Any]],
+) -> dict[int, list[str]]:
+    """Map turn index -> unique Beijing place_search keywords, keeping each query at its last actual turn.
+
+    Deduplicating identical canonical queries across clarification turns preserves full
+    `u0 -> a0 -> u1 -> [tool_call -> tool] -> a1` dialogue while satisfying convert.py's
+    `repeated_original_tool_query` invariant.
+    """
+    last_idx = max(0, len(transcript) - 1)
+    raw_by_turn: list[tuple[int, str]] = []
+    has_per_turn_calls = any(isinstance(t, dict) and bool(t.get("tool_calls")) for t in transcript)
+    if has_per_turn_calls:
+        for idx, turn in enumerate(transcript):
+            if not isinstance(turn, dict):
+                continue
+            for tc in turn.get("tool_calls") or ():
+                kw = _parse_beijing_place_keyword(tc)
+                if kw is not None:
+                    raw_by_turn.append((idx, kw))
+    else:
+        for tc in case_result.get("tool_calls") or ():
+            kw = _parse_beijing_place_keyword(tc)
+            if kw is None:
+                continue
+            raw_t = tc.get("turn_index")
+            if isinstance(raw_t, int) and not isinstance(raw_t, bool):
+                t_idx = max(0, min(raw_t, last_idx))
+            else:
+                t_idx = last_idx
+            raw_by_turn.append((t_idx, kw))
+
+    # Keep the latest turn index for each canonical tool query.
+    last_occurrence: dict[tuple[str, str], tuple[int, int, str]] = {}
+    for seq, (t_idx, kw) in enumerate(raw_by_turn):
+        args = {"keyword": kw, "city": "110000", "page": 1, "page_size": 5}
+        canon_key = canonical_tool("place_search", ds_canonical(args))
+        last_occurrence[canon_key] = (t_idx, seq, kw)
+
+    by_turn: dict[int, list[str]] = {}
+    for t_idx, _seq, kw in sorted(last_occurrence.values(), key=lambda item: (item[0], item[1])):
+        by_turn.setdefault(t_idx, []).append(kw)
+    return by_turn
 
 
 def _build_record_from_case(
@@ -287,57 +403,69 @@ def _build_record_from_case(
     sample_id = f"liolab-{split}-{case_id}-{suffix}"
     run_id = f"liolab-pool-run-{split}-{case_id}-{suffix}"
     attempt_id = f"liolab-pool-attempt-{split}-{case_id}-{suffix}"
-    keyword = _extract_beijing_place_keyword(case_result)
+    safe_case_id = _SAFE_ID_RE.sub("_", case_id)[:40]
+
+    calls_by_turn = _extract_beijing_place_calls_by_turn(case_result, transcript)
+    total_ok_calls = sum(len(kws) for kws in calls_by_turn.values())
+    last_tool_turn = max(calls_by_turn) if calls_by_turn else None
 
     messages: list[dict[str, Any]] = [{"role": "system", "content": _SYSTEM_PROMPT}]
     executions: list[dict[str, Any]] = []
-    has_tool_call = False
+    has_tool_call = total_ok_calls > 0
     is_tool_recovery = False
+    round_idx = 0
 
-    if keyword is not None:
-        has_tool_call = True
-        first_user = str(transcript[0]["user"]).strip()
-        messages.append({"role": "user", "content": first_user})
-        round_idx = 0
-        if make_recovery:
-            is_tool_recovery = True
-            tc_empty, tr_empty, ex_empty = _make_place_execution(
+    for turn_idx, turn in enumerate(transcript):
+        u = str(turn.get("user", "")).strip()
+        a = str(turn.get("lio", "")).strip()
+        turn_keywords = calls_by_turn.get(turn_idx) or []
+
+        if u:
+            messages.append({"role": "user", "content": u})
+
+        for kw_pos, keyword in enumerate(turn_keywords):
+            is_last_call = turn_idx == last_tool_turn and kw_pos == len(turn_keywords) - 1
+            if make_recovery and is_last_call:
+                is_tool_recovery = True
+                tc_empty, tr_empty, ex_empty = _make_place_execution(
+                    run_id=run_id,
+                    attempt_id=attempt_id,
+                    call_id=f"call_{safe_case_id}_empty",
+                    round_index=round_idx,
+                    call_index=0,
+                    keyword="nonexistent_exact_match_probe",
+                    city="110000",
+                    empty=True,
+                )
+                messages.extend([tc_empty, tr_empty])
+                executions.append(ex_empty)
+                round_idx += 1
+
+            call_id = (
+                f"call_{safe_case_id}_ok"
+                if total_ok_calls == 1
+                else f"call_{safe_case_id}_t{turn_idx}_{kw_pos}_ok"
+            )
+            tc_ok, tr_ok, ex_ok = _make_place_execution(
                 run_id=run_id,
                 attempt_id=attempt_id,
-                call_id=f"call_{case_id}_empty"[:64].replace(".", "_"),
+                call_id=call_id,
                 round_index=round_idx,
                 call_index=0,
-                keyword="nonexistent_exact_match_probe",
+                keyword=keyword,
                 city="110000",
-                empty=True,
+                empty=False,
             )
-            messages.extend([tc_empty, tr_empty])
-            executions.append(ex_empty)
+            messages.extend([tc_ok, tr_ok])
+            executions.append(ex_ok)
             round_idx += 1
 
-        tc_ok, tr_ok, ex_ok = _make_place_execution(
-            run_id=run_id,
-            attempt_id=attempt_id,
-            call_id=f"call_{case_id}_ok"[:64].replace(".", "_"),
-            round_index=round_idx,
-            call_index=0,
-            keyword=keyword,
-            city="110000",
-            empty=False,
-        )
-        messages.extend([tc_ok, tr_ok])
-        executions.append(ex_ok)
+        if a:
+            messages.append({"role": "assistant", "content": a})
 
-        # Preserve final multi-turn assistant conclusion (and any trailing clarification turns if clean).
-        messages.append({"role": "assistant", "content": str(transcript[-1]["lio"]).strip()})
+    if has_tool_call:
         scenario = "tool_result"
     else:
-        for turn in transcript:
-            u = str(turn.get("user", "")).strip()
-            a = str(turn.get("lio", "")).strip()
-            if u and a:
-                messages.append({"role": "user", "content": u})
-                messages.append({"role": "assistant", "content": a})
         scenario = "clarification" if len(transcript) > 1 else "direct_answer"
 
     record = {
@@ -377,8 +505,10 @@ def build_verified_trajectory_pool(
     run_reports: list[dict[str, Any]],
     *,
     include_tool_recovery: bool = True,
+    datasets_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Filter passing dev/val sandbox trajectories into strict `G2C-dataset.1` + loss-mask sidecars."""
+    holdout_id_hashes, holdout_text_hashes = _load_holdout_fingerprints(datasets_dir=datasets_dir)
     records_with_meta: list[tuple[int, dict[str, Any], dict[str, Any], bool, bool, bool]] = []
     seen_case_ids: set[str] = set()
     skipped_unpassed = 0
@@ -389,9 +519,11 @@ def build_verified_trajectory_pool(
         source_splits_seen.add(split)
         for case_res in report.get("cases") or ():
             cid = str(case_res.get("case_id", ""))
-            if cid.lower().startswith("hold_") or "sealed_holdout" in cid.lower():
-                raise PermissionError(f"SealedHoldoutGuard: holdout case {cid!r} rejected.")
-            all_hard_ok = all(bool(h.get("passed")) for h in (case_res.get("hard_checks") or []))
+            _assert_not_holdout_spoof(case_res, holdout_id_hashes, holdout_text_hashes)
+            hard_checks = case_res.get("hard_checks") or []
+            all_hard_ok = bool(hard_checks) and all(
+                isinstance(h, dict) and bool(h.get("passed")) for h in hard_checks
+            )
             if (
                 not case_res.get("passed")
                 or case_res.get("redline_veto")
@@ -429,7 +561,7 @@ def build_verified_trajectory_pool(
             priority = 1 if has_tool_call else (2 if is_multiturn else 3)
             records_with_meta.append((priority, record, mask, has_tool_call, is_recovery, is_multiturn))
 
-            if include_tool_recovery and has_tool_call and _extract_beijing_place_keyword(case_res) is not None:
+            if include_tool_recovery and has_tool_call:
                 rec_r, tc_r, is_r = _build_record_from_case(
                     split=split,
                     run_report=report,
@@ -518,9 +650,14 @@ def export_verified_trajectory_pool(
     output_dir: str | Path,
     *,
     include_tool_recovery: bool = True,
+    datasets_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Write `trajectories.jsonl` (strict `G2C-dataset.1`), `loss_masks.jsonl`, and `manifest.json`."""
-    pool = build_verified_trajectory_pool(run_reports, include_tool_recovery=include_tool_recovery)
+    pool = build_verified_trajectory_pool(
+        run_reports,
+        include_tool_recovery=include_tool_recovery,
+        datasets_dir=datasets_dir,
+    )
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "trajectories.jsonl").write_text(

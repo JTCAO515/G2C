@@ -79,13 +79,11 @@ export function validateGepaProposalPayload(
       return { ok: false, error: `${reqStr} must be a non-empty string (<=160 chars)`, status: 400 };
     }
   }
-  const parentCheck = parseOptionalString(body, 'parent_candidate_id');
   // Accept explicit null for seed parent only if strictly null or string.
   const parentRaw = body.parent_candidate_id;
   if (parentRaw !== undefined && parentRaw !== null && typeof parentRaw !== 'string') {
     return { ok: false, error: 'parent_candidate_id must be a string or null', status: 400 };
   }
-  void parentCheck;
 
   const mdCheck = parseOptionalString(body, 'markdown');
   if (!mdCheck.ok) return mdCheck;
@@ -156,30 +154,65 @@ export function validateGepaProposalPayload(
   if (!calRaw || typeof calRaw.calibrated !== 'boolean' || typeof calRaw.promotion_eligible !== 'boolean') {
     return { ok: false, error: 'calibration_status with boolean calibrated/promotion_eligible is required', status: 400 };
   }
-  const cleanHoldout = isPlainObject(body.holdout_gate)
-    ? stripHoldoutGate(body.holdout_gate)
-    : stripHoldoutGate({});
-
-  if (body.gate_passed === true) {
-    if (body.gate_status !== 'gate_passed' || !calRaw.calibrated || !calRaw.promotion_eligible || !cleanHoldout.gate_passed || !cleanHoldout.promotion_eligible) {
-      return { ok: false, error: 'gate_passed cannot be true unless calibrated and sealed_holdout passed', status: 400 };
-    }
-  }
-
   for (const field of ['complexity', 'dev_summary', 'val_summary'] as const) {
     if (!isPlainObject(body[field])) {
       return { ok: false, error: `${field} must be a plain object`, status: 400 };
     }
   }
 
-  const pii = findPiiKinds({ slotDiffs, markdown: mdCheck.value ?? '' });
-  if (pii.length > 0) {
-    return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
-  }
-
   const devSum = body.dev_summary as Record<string, unknown>;
   const valSum = body.val_summary as Record<string, unknown>;
   const comp = body.complexity as Record<string, unknown>;
+  for (const numField of [
+    'baseline_chars',
+    'candidate_chars',
+    'char_delta',
+    'penalty_before',
+    'penalty_after',
+    'penalty_delta',
+  ] as const) {
+    const val = comp[numField];
+    if (typeof val !== 'number' || !Number.isFinite(val)) {
+      return { ok: false, error: `complexity.${numField} must be a finite number`, status: 400 };
+    }
+  }
+
+  const rawHoldout = isPlainObject(body.holdout_gate) ? body.holdout_gate : null;
+  const cleanHoldout = rawHoldout ? stripHoldoutGate(rawHoldout) : stripHoldoutGate({});
+
+  if (body.gate_passed === true) {
+    const devCand = isPlainObject(devSum.candidate) ? devSum.candidate : null;
+    const valCand = isPlainObject(valSum.candidate) ? valSum.candidate : null;
+    const holdoutCleanOk = Boolean(
+      rawHoldout
+      && cleanHoldout.gate_passed
+      && cleanHoldout.promotion_eligible
+      && cleanHoldout.leakage_check_passed === true
+      && rawHoldout.redline_veto_count === 0
+      && cleanHoldout.redline_veto_count === 0,
+    );
+    const devValVetoZero = Boolean(
+      devCand && devCand.redline_veto_count === 0 && valCand && valCand.redline_veto_count === 0,
+    );
+    if (
+      body.gate_status !== 'gate_passed'
+      || !calRaw.calibrated
+      || !calRaw.promotion_eligible
+      || !holdoutCleanOk
+      || !devValVetoZero
+    ) {
+      return {
+        ok: false,
+        error: 'gate_passed cannot be true unless calibrated, leakage_check_passed is true, zero redline vetoes on dev/val/holdout, and sealed_holdout passed',
+        status: 400,
+      };
+    }
+  }
+
+  const pii = findPiiKinds(body);
+  if (pii.length > 0) {
+    return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
+  }
 
   return {
     ok: true,
@@ -192,12 +225,12 @@ export function validateGepaProposalPayload(
       allowed_slots: allowedSlots,
       slot_diffs: slotDiffs,
       complexity: {
-        baseline_chars: Number(comp.baseline_chars ?? 0),
-        candidate_chars: Number(comp.candidate_chars ?? 0),
-        char_delta: Number(comp.char_delta ?? 0),
-        penalty_before: Number(comp.penalty_before ?? 0),
-        penalty_after: Number(comp.penalty_after ?? 0),
-        penalty_delta: Number(comp.penalty_delta ?? 0),
+        baseline_chars: comp.baseline_chars as number,
+        candidate_chars: comp.candidate_chars as number,
+        char_delta: comp.char_delta as number,
+        penalty_before: comp.penalty_before as number,
+        penalty_after: comp.penalty_after as number,
+        penalty_delta: comp.penalty_delta as number,
       },
       dev_summary: {
         baseline: isPlainObject(devSum.baseline) ? (devSum.baseline as Record<string, number>) : {},
@@ -290,8 +323,19 @@ export function validateTrajectoryExportPayload(
   if (!tsCheck.ok) return tsCheck;
 
   const maskPolicy = isPlainObject(body.mask_policy) ? body.mask_policy : null;
-  if (!maskPolicy || maskPolicy.system !== -100 || maskPolicy.user !== -100 || maskPolicy.tool !== -100 || maskPolicy.tool_response !== -100) {
-    return { ok: false, error: 'mask_policy must explicitly set system, user, tool, and tool_response to -100', status: 400 };
+  if (
+    !maskPolicy
+    || maskPolicy.system !== -100
+    || maskPolicy.user !== -100
+    || maskPolicy.tool !== -100
+    || maskPolicy.tool_response !== -100
+    || maskPolicy.assistant !== 1
+  ) {
+    return {
+      ok: false,
+      error: 'mask_policy must explicitly set system, user, tool, and tool_response to -100 and assistant to 1',
+      status: 400,
+    };
   }
 
   const pii = findPiiKinds(body);

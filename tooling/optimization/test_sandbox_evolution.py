@@ -211,39 +211,133 @@ class SandboxEvolutionTests(unittest.TestCase):
 
     def test_anti_goodhart_and_redline_veto_dual_gates(self):
         cal = _calibrated_snapshot()
-        baseline_val = {"hard_score": 85.0, "rubric_score": 70.0, "redline_veto_count": 0}
-        ok_hold = {"split": "sealed_holdout", "blind_mode": True, "gate_passed": True, "promotion_eligible": True, "redline_veto_count": 0}
+        baseline_val = {"hard_score": 85.0, "rubric_score": 70.0, "pass_pow_k": 0.9, "redline_veto_count": 0}
+        ok_hold = {
+            "split": "sealed_holdout",
+            "blind_mode": True,
+            "leakage_check_passed": True,
+            "gate_passed": True,
+            "promotion_eligible": True,
+            "redline_veto_count": 0,
+        }
 
         # Rubric rises +15 while hard_score drops -10 -> blocked_goodhart!
         st, passed, reasons = evaluate_dual_gate(
             baseline_val=baseline_val,
-            candidate_val={"hard_score": 75.0, "rubric_score": 85.0, "redline_veto_count": 0},
+            candidate_val={"hard_score": 75.0, "rubric_score": 85.0, "pass_pow_k": 0.9, "redline_veto_count": 0},
             holdout_gate=ok_hold,
             calibration_meta=cal,
             isolation_passed=True,
+            is_pareto_optimal=True,
         )
         self.assertEqual(st, "blocked_goodhart")
         self.assertFalse(passed)
         self.assertTrue(any("blocked_goodhart" in r for r in reasons))
 
-        # Redline veto on Val or Holdout -> vetoed!
-        st_v, passed_v, _ = evaluate_dual_gate(
+        # Val pass_pow_k regression -> blocked_goodhart!
+        st_pk, passed_pk, reasons_pk = evaluate_dual_gate(
             baseline_val=baseline_val,
-            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "redline_veto_count": 1},
+            candidate_val={"hard_score": 90.0, "rubric_score": 85.0, "pass_pow_k": 0.75, "redline_veto_count": 0},
             holdout_gate=ok_hold,
             calibration_meta=cal,
             isolation_passed=True,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_pk, "blocked_goodhart")
+        self.assertFalse(passed_pk)
+        self.assertTrue(any("pass_pow_k_regression" in r for r in reasons_pk))
+
+        # Dominated candidate -> dominated!
+        st_dom, passed_dom, reasons_dom = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 90.0, "rubric_score": 85.0, "pass_pow_k": 0.95, "redline_veto_count": 0},
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=False,
+        )
+        self.assertEqual(st_dom, "dominated")
+        self.assertFalse(passed_dom)
+        self.assertTrue(any("dominated" in r for r in reasons_dom))
+
+        # Redline veto on Val, Dev, Holdout, or missing veto count -> vetoed!
+        st_v, passed_v, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 1},
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=True,
         )
         self.assertEqual(st_v, "vetoed")
         self.assertFalse(passed_v)
 
+        st_vd, passed_vd, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate=ok_hold,
+            calibration_meta=cal,
+            isolation_passed=True,
+            dev_redline_vetos=1,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_vd, "vetoed")
+        self.assertFalse(passed_vd)
+
+        st_vh, passed_vh, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate={**ok_hold, "redline_veto_count": 2},
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_vh, "vetoed")
+        self.assertFalse(passed_vh)
+
+        st_vm, passed_vm, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate={k: v for k, v in ok_hold.items() if k != "redline_veto_count"},
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_vm, "vetoed")
+        self.assertFalse(passed_vm)
+
+        # leakage_check_passed=False or missing -> blocked_holdout!
+        st_l, passed_l, reasons_l = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate={**ok_hold, "leakage_check_passed": False},
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_l, "blocked_holdout")
+        self.assertFalse(passed_l)
+        self.assertIn("holdout_leakage_check_failed", reasons_l)
+
+        st_lm, passed_lm, _ = evaluate_dual_gate(
+            baseline_val=baseline_val,
+            candidate_val={"hard_score": 95.0, "rubric_score": 95.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate={k: v for k, v in ok_hold.items() if k != "leakage_check_passed"},
+            calibration_meta=cal,
+            isolation_passed=True,
+            is_pareto_optimal=True,
+        )
+        self.assertEqual(st_lm, "blocked_holdout")
+        self.assertFalse(passed_lm)
+
         # Uncalibrated blocks even when metrics & holdout pass!
         st_u, passed_u, reasons_u = evaluate_dual_gate(
             baseline_val=baseline_val,
-            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "redline_veto_count": 0},
+            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
             holdout_gate=ok_hold,
             calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False, "blocking_reasons": ["insufficient_jt_signed_samples:0<50"]},
             isolation_passed=True,
+            is_pareto_optimal=True,
         )
         self.assertEqual(st_u, "blocked_uncalibrated")
         self.assertFalse(passed_u)
@@ -252,10 +346,11 @@ class SandboxEvolutionTests(unittest.TestCase):
         # Holdout failure blocks even when calibrated!
         st_h, passed_h, _ = evaluate_dual_gate(
             baseline_val=baseline_val,
-            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "redline_veto_count": 0},
-            holdout_gate={"split": "sealed_holdout", "blind_mode": True, "gate_passed": False, "promotion_eligible": False, "redline_veto_count": 0, "gate_reasons": ["pass_pow_k_below_0.8:0.500"]},
+            candidate_val={"hard_score": 95.0, "rubric_score": 90.0, "pass_pow_k": 1.0, "redline_veto_count": 0},
+            holdout_gate={"split": "sealed_holdout", "blind_mode": True, "leakage_check_passed": True, "gate_passed": False, "promotion_eligible": False, "redline_veto_count": 0, "gate_reasons": ["pass_pow_k_below_0.8:0.500"]},
             calibration_meta=cal,
             isolation_passed=True,
+            is_pareto_optimal=True,
         )
         self.assertEqual(st_h, "blocked_holdout")
         self.assertFalse(passed_h)
@@ -274,6 +369,7 @@ class SandboxEvolutionTests(unittest.TestCase):
         dirty_holdout = {
             "split": "sealed_holdout",
             "blind_mode": True,
+            "leakage_check_passed": True,
             "gate_passed": True,
             "promotion_eligible": True,
             "hard_score": 100.0,
@@ -290,16 +386,18 @@ class SandboxEvolutionTests(unittest.TestCase):
 
         # Force-claiming gate_passed=True while uncalibrated MUST downgrade honestly.
         cand_slots = {**SANDBOX_SEED_SLOTS, "router_thresholds": SANDBOX_SEED_SLOTS["router_thresholds"] + " Strict edge."}
+        base_stats = {"hard_score": 80.0, "hybrid_score": 78.0, "rubric_score": 75.0, "pass_pow_k": 0.9, "redline_veto_count": 0, "avg_latency_ms": 900, "est_cost_cny": 0.01}
+        cand_stats = {"hard_score": 95.0, "hybrid_score": 92.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0, "avg_latency_ms": 780, "est_cost_cny": 0.008}
         prop = generate_pr_draft(
             run_id="r-1",
             candidate_id=digest(cand_slots),
             parent_candidate_id=digest(SANDBOX_SEED_SLOTS),
             baseline_slots=SANDBOX_SEED_SLOTS,
             candidate_slots=cand_slots,
-            dev_baseline={"hard_score": 80.0, "hybrid_score": 78.0, "rubric_score": 75.0, "pass_pow_k": 0.9, "redline_veto_count": 0, "avg_latency_ms": 900, "est_cost_cny": 0.01},
-            dev_candidate={"hard_score": 95.0, "hybrid_score": 92.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0, "avg_latency_ms": 780, "est_cost_cny": 0.008},
-            val_baseline={"hard_score": 80.0, "hybrid_score": 78.0, "rubric_score": 75.0, "pass_pow_k": 0.9, "redline_veto_count": 0, "avg_latency_ms": 900, "est_cost_cny": 0.01},
-            val_candidate={"hard_score": 95.0, "hybrid_score": 92.0, "rubric_score": 88.0, "pass_pow_k": 1.0, "redline_veto_count": 0, "avg_latency_ms": 780, "est_cost_cny": 0.008},
+            dev_baseline=base_stats,
+            dev_candidate=cand_stats,
+            val_baseline=base_stats,
+            val_candidate=cand_stats,
             holdout_gate=dirty_holdout,
             calibration_meta={"status": "uncalibrated", "calibrated": False, "promotion_eligible": False},
             gate_status="gate_passed",
@@ -311,6 +409,66 @@ class SandboxEvolutionTests(unittest.TestCase):
         self.assertTrue(prop["requires_human_review"])
         self.assertFalse(prop["auto_deploy"])
         self.assertNotIn("SECRET PROMPT", prop["markdown"])
+
+        # Force-claiming gate_passed=True with leakage_check_passed=False or redline_veto_count>0 MUST downgrade.
+        prop_leak = generate_pr_draft(
+            run_id="r-leak",
+            candidate_id=digest(cand_slots),
+            parent_candidate_id=digest(SANDBOX_SEED_SLOTS),
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=cand_slots,
+            dev_baseline=base_stats,
+            dev_candidate=cand_stats,
+            val_baseline=base_stats,
+            val_candidate=cand_stats,
+            holdout_gate={**dirty_holdout, "leakage_check_passed": False},
+            calibration_meta=_calibrated_snapshot(),
+            gate_status="gate_passed",
+            gate_passed=True,
+            gate_reasons=[],
+        )
+        self.assertEqual(prop_leak["gate_status"], "blocked_holdout")
+        self.assertFalse(prop_leak["gate_passed"])
+        self.assertIn("holdout_leakage_check_failed", prop_leak["gate_reasons"])
+
+        prop_veto = generate_pr_draft(
+            run_id="r-veto",
+            candidate_id=digest(cand_slots),
+            parent_candidate_id=digest(SANDBOX_SEED_SLOTS),
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=cand_slots,
+            dev_baseline=base_stats,
+            dev_candidate={**cand_stats, "redline_veto_count": 1},
+            val_baseline=base_stats,
+            val_candidate=cand_stats,
+            holdout_gate=dirty_holdout,
+            calibration_meta=_calibrated_snapshot(),
+            gate_status="gate_passed",
+            gate_passed=True,
+            gate_reasons=[],
+        )
+        self.assertEqual(prop_veto["gate_status"], "vetoed")
+        self.assertFalse(prop_veto["gate_passed"])
+        self.assertIn("safety_redline_veto", prop_veto["gate_reasons"])
+
+        prop_h_veto = generate_pr_draft(
+            run_id="r-hveto",
+            candidate_id=digest(cand_slots),
+            parent_candidate_id=digest(SANDBOX_SEED_SLOTS),
+            baseline_slots=SANDBOX_SEED_SLOTS,
+            candidate_slots=cand_slots,
+            dev_baseline=base_stats,
+            dev_candidate=cand_stats,
+            val_baseline=base_stats,
+            val_candidate=cand_stats,
+            holdout_gate={**dirty_holdout, "redline_veto_count": 1},
+            calibration_meta=_calibrated_snapshot(),
+            gate_status="gate_passed",
+            gate_passed=True,
+            gate_reasons=[],
+        )
+        self.assertEqual(prop_h_veto["gate_status"], "vetoed")
+        self.assertFalse(prop_h_veto["gate_passed"])
 
         # PII inside mutated slot text rejected.
         with self.assertRaises(ValueError):
@@ -348,6 +506,63 @@ class SandboxEvolutionTests(unittest.TestCase):
         self.assertEqual(summary["status"], "STOPPED")
         self.assertFalse((stop_dir / "proposal.json").exists())
         self.assertFalse((stop_dir / "proposal.md").exists())
+
+    def test_run_sandbox_evolution_rejects_dominated_best_candidate(self):
+        from . import sandbox_adapter
+
+        concise = dict(sandbox_adapter._REFLECTION_TARGET_TEXT)
+        dom_dir = Path(self.temp.name) / "gepa-dominated"
+        fake_result = {
+            "gepa_version": "0.1.4",
+            "best_idx": 0,
+            "best_candidate": dict(SANDBOX_SEED_SLOTS),
+            "val_aggregate_scores": [0.9, 0.99],
+            "num_candidates": 2,
+            "candidates": [dict(SANDBOX_SEED_SLOTS), concise],
+        }
+        with patch.object(sandbox_adapter, "_run_gepa_engine", return_value=fake_result):
+            summary = run_sandbox_evolution(
+                run_dir=dom_dir,
+                limits=SandboxLimits(task_calls=120, score_calls=120, reflection_calls=2, seconds=120, seed=7),
+                calibration_meta=_calibrated_snapshot(),
+                max_candidates=2,
+                minibatch_size=2,
+            )
+        self.assertEqual(summary["status"], "COMPLETED")
+        self.assertEqual(summary["gate_status"], "dominated")
+        self.assertFalse(summary["gate_passed"])
+        self.assertEqual(summary["pr_draft"]["gate_status"], "dominated")
+        self.assertFalse(summary["pr_draft"]["gate_passed"])
+
+    def test_cli_run_sandbox_handles_none_pr_draft(self):
+        import io
+        import json
+        import sys
+        from contextlib import redirect_stdout
+        from . import sandbox_adapter
+        from .__main__ import main as opt_main
+
+        fake_summary = {
+            "run_id": "r-stopped",
+            "status": "STOPPED",
+            "reason": "stop file present",
+            "gate_status": "blocked_uncalibrated",
+            "gate_passed": False,
+            "pr_draft": None,
+        }
+        buf = io.StringIO()
+        with (
+            patch.object(sandbox_adapter, "run_sandbox_evolution", return_value=fake_summary),
+            patch.object(sys, "argv", ["optimization", "run-sandbox", "--run-dir", str(self.run_dir)]),
+            redirect_stdout(buf),
+        ):
+            code = opt_main()
+        self.assertEqual(code, 2)
+        payload = json.loads(buf.getvalue())
+        self.assertEqual(payload["status"], "STOPPED")
+        self.assertIsNone(payload["proposal_id"])
+        self.assertTrue(payload["requires_human_review"])
+        self.assertFalse(payload["auto_deploy"])
 
     def test_adapter_blocks_sealed_holdout_in_evaluate_and_reflection(self):
         from .checkpoint import Journal
