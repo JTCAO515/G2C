@@ -13,8 +13,8 @@ class CleanupTest {
     private val registry = "c".repeat(64)
     private val account = "CLEANUP-API@1"
 
-    private fun binding(n: Int): Binding {
-        val reg = Registration(f.api,"device",ref,scope,n)
+    private fun binding(n: Int,device: DeviceHost? = null): Binding {
+        val reg = if (device == null) Registration(f.api,"device",ref,scope,n) else Registration(device)
         val fields = mapOf("version" to "CLEANUP-DEVICE@$n","device_id" to "device","binding_id" to "binding",
             "state_ref" to ref,"scope_digest" to scope,"device_token" to "synthetic-device","business_access" to "not_granted",
             "server_time" to 1)
@@ -36,7 +36,7 @@ class CleanupTest {
                 "registration" to fields + ("scope_digest" to registry)) }
             issue(Issue.INVALID_REPLY) { reg.original() }
         }
-        return binding
+        return if (device == null) binding else f.native.latestBinding
     }
 
     @Test fun deviceContracts() {
@@ -100,7 +100,7 @@ class CleanupTest {
     }
 
     @Test fun accountNeverRetriesAfterUnknown() {
-        val prepare = Preparation(binding(4))
+        val prepare = Preparation(binding(4,f.device))
         f.respond = { throw IOException() }
         issue(Issue.UNKNOWN) { prepare.prepare() }
         val request = f.requests.last()

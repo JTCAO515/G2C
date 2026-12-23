@@ -11,10 +11,8 @@ import java.time.format.DateTimeParseException
 import java.util.UUID
 import java.util.WeakHashMap
 
-// Legacy and irreversible simulations have no implementation or controls in the app.
-internal interface IsolatedMeClient : HkClient {
-    fun withdrawal(version: Int, body: ByteArray): HkRequest
-}
+// Only legacy fixtures implement this. Irreversible actions require a separate one-use journal.
+internal interface IsolatedMeClient : HkClient
 
 internal enum class Issue {
     SESSION, ISOLATED_ONLY, NOT_OPEN, INVALID, DENIED, CONFLICT, LIMIT, UNDER_AGE,
@@ -76,6 +74,7 @@ private class PrivacyState {
     val observed = mutableMapOf<ConsentKind,Consent>()
     var memoryGeneration = 0L
     val stopped = mutableSetOf<String>()
+    val viewed = mutableMapOf<String,String>()
     var retired = false
     @Volatile var pending: MemoryProof? = null
 }
@@ -130,21 +129,34 @@ internal class MeApi(internal val client: HkClient) {
         return session.memoryGeneration
     }
 
+    // Only an item matching the last server projection can be reviewed. Never retain its text here.
+    fun observed(row: MemoryItem) = synchronized(session) {
+        session.viewed[row.id.toByteArray().sha()] = row.projectionHash
+    }
+
+    fun requireObserved(row: MemoryItem) = synchronized(session) {
+        checkOwner(row.api)
+        if (session.viewed[row.id.toByteArray().sha()] != row.projectionHash ||
+            row.generation != session.memoryGeneration || row.id in session.stopped) throw MeFailure(Issue.STALE)
+    }
+
     fun visible(item: String) = synchronized(session) { item !in session.stopped }
 
     fun <T> send(
         request: HkRequest, action: String? = null, usesMemory: Boolean = false,
         stop: String? = null, retire: Boolean = false, generation: Long? = null, itemId: String? = null,
-        proof: MemoryProof? = null, recorded: RecordedRequest? = null, decode: (JsonObject) -> T,
+        proof: MemoryProof? = null, recorded: RecordedRequest? = null,
+        approval: ProtectedChange? = null, decode: (JsonObject) -> T,
     ): T = synchronized(session) {
         checkOwner(this)
         val write = action != null
+        if (request.needsDecision() != (approval != null)) throw MeFailure(Issue.DENIED)
         recorded?.verify(this,request)
         if (!isolated && request.method != "GET") {
             val allowed = when (request.method) {
                 "PUT" -> write && (request.path in setOf("/v4/me/profile","/v4/me/avatar") ||
                     ConsentKind.entries.any { it.path == request.path })
-                "POST" -> (write && recorded != null) || (request.path == "/v1/feedback" && write) ||
+                "POST" -> (write && (recorded != null || approval != null)) || (request.path == "/v1/feedback" && write) ||
                     (request.path == "/v1/lio/memory/receipt" && !write) ||
                     (write && proof != null && request.path in setOf("/v2/memories","/v2/memory-management-actions",
                         "/v1/lio/memory/actions"))
@@ -157,6 +169,7 @@ internal class MeApi(internal val client: HkClient) {
         if ((generation != null && generation != session.memoryGeneration) || itemId in session.stopped) throw MeFailure(Issue.STALE)
         if (action in session.sent) throw MeFailure(Issue.STALE)
         if (proof != null && session.pending != null) throw MeFailure(Issue.PENDING)
+        approval?.consume(this,request,action)
         if (action != null) {
             session.sent.add(action)
             if (stop != null) session.stopped.add(stop)

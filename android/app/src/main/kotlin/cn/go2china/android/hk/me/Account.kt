@@ -47,12 +47,22 @@ internal class Preparation(private val binding: Binding) {
         val revision = j.number("revision",0)
         val phase = j.one("phase","prepared","confirmed")
         original?.let { require(it.operation == op && it.registry == registry && it.plan == plan && it.revision <= revision) }
-        return Prepared(binding.api,op,registry,plan,revision,phase,j.capability("progress_token"),host).also { host?.keep(it); original = it }
+        return Prepared(binding,op,registry,plan,revision,phase,j.capability("progress_token"),host).also { host?.keep(it); original = it }
     }
 }
 
-internal class Prepared(internal val api: MeApi, val operation: String, val registry: String, val plan: String,
+internal class Prepared(internal val binding: Binding, val operation: String, val registry: String, val plan: String,
                         val revision: Long, internal val phase: String, internal val token: String, private val host: DeviceHost? = null) {
+    internal val api = binding.api
+    private val body = bytes("confirmation" to "DELETE_ACCOUNT","registry_digest" to registry,"version" to ACCOUNT)
+    val review = Review.Retire(this,body.sha())
+
+    fun confirm(journal: DecisionJournal): AccountStatus {
+        require(phase == "prepared")
+        return api.send(HkRequest("POST","$OPERATIONS/$operation/confirmation",body.copyOf()),
+            "confirm-$operation",retire = true,approval = ProtectedChange(review,journal),decode = ::decode)
+    }
+
     fun progress(): AccountStatus {
         host?.verify()
         return api.send(HkRequest("GET","$OPERATIONS/$operation",auth = HkAuth.Cleanup(token)),decode = ::decode)

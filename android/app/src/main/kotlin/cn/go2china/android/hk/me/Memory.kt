@@ -10,7 +10,7 @@ internal enum class MemoryRead(val n: Int, val version: String?) {
 internal class MemoryItem(
     val api: MeApi, val generation: Long, val legacy: Boolean, val id: String, val source: String, val version: Long, val sourceVersion: Long,
     val status: String, val kind: String, val text: String, val title: String?, val recorded: Instant,
-    val context: String?, val travelVersion: Long?, val subject: String, val slot: String,
+    val context: String?, val travelVersion: Long?, val subject: String, val slot: String, val projectionHash: String,
 )
 internal class MemoryPage(val rows: List<MemoryItem>, val next: String?)
 internal class Group(val subject: String, val status: String, val count: Long)
@@ -42,7 +42,7 @@ private fun MeApi.item(row: JsonObject, read: MemoryRead): MemoryItem {
     if (status == "withdrawn" || !visible(c.str("item_id"))) throw MeFailure(Issue.STALE)
     return MemoryItem(this, requireMemory(), legacy, c.str("item_id"), c.str("source_id"), row.number("version"), c.number("source_version"),
         status, c.one("kind","fact","preference","experience","inference"), c.str("text"),
-        if (titled) row.optional("title") else null, requireNotNull(row.stamp("recorded_at")), context, travelVersion, c.str("subject"), c.str("slot"))
+        if (titled) row.optional("title") else null, requireNotNull(row.stamp("recorded_at")), context, travelVersion, c.str("subject"), c.str("slot"),row.toString().toByteArray().sha())
 }
 
 internal fun MeApi.memories(read: MemoryRead = MemoryRead.TITLED, after: String? = null): MemoryPage {
@@ -56,13 +56,14 @@ internal fun MeApi.memories(read: MemoryRead = MemoryRead.TITLED, after: String?
         require(rows.size <= 20 && rows.map { it.id }.distinct().size == rows.size && rows.none { it.id == after })
         val last = rows.lastOrNull()?.id
         if (read == MemoryRead.LEGACY) require(j.optional("next_after") == last)
+        rows.forEach(::observed)
         MemoryPage(rows, last?.takeIf { rows.size == 20 })
     }
 }
 internal fun MeApi.detail(itemId: String, read: MemoryRead = MemoryRead.TITLED) =
     send(HkRequest("GET","/v${read.n}/memory-items?item_id=${query(itemId)}"), usesMemory = true) {
         it.envelope(read.version, "item").takeUnless { value -> value.isJsonNull }?.let { value ->
-            item(value.obj(), read).also { found -> require(found.id == itemId) }
+            item(value.obj(), read).also { found -> require(found.id == itemId) }.also(::observed)
         }
     }
 
@@ -110,15 +111,18 @@ private class ItemProof(
 internal class MemoryAction private constructor(
     private val api: MeApi, private val generation: Long, private val action: String, private val itemId: String, private val body: ByteArray,
     private val legacy: Boolean, private val expected: String, private val version: Long, private val change: Change?,
+    private val selected: MemoryItem? = null,
 ) {
     private val n = if (legacy) 1 else 2
     private val proof = ItemProof(action,itemId,body.sha(),legacy,expected,version,change)
     init { require(body.size <= 32768) }
 
-    fun submit(): String {
+    val review = selected?.let { Review.Withdraw(it,action,body.sha()) }
+
+    fun submit(journal: DecisionJournal? = null): String {
         val request = if (change == Change.WITHDRAW) {
-            val harness = api.client as? IsolatedMeClient ?: throw MeFailure(Issue.ISOLATED_ONLY)
-            harness.withdrawal(n,body.copyOf())
+            if (journal == null) throw MeFailure(Issue.ISOLATED_ONLY)
+            HkRequest("POST","/v$n/memory-withdrawal-actions",body.copyOf())
         } else {
             val route = when {
                 change == null -> "memories"
@@ -129,6 +133,7 @@ internal class MemoryAction private constructor(
         }
         return api.send(request, action,
             usesMemory = change != Change.WITHDRAW, generation = generation, itemId = itemId,
+            approval = review?.let { ProtectedChange(it,requireNotNull(journal)) },
             proof = proof, stop = itemId.takeIf { change == Change.WITHDRAW }) { proof.receipt(it, false) }
     }
 
@@ -178,7 +183,7 @@ internal class MemoryAction private constructor(
                 }
             }
             if (!row.legacy && change != Change.WITHDRAW) fields += "version" to "MEMORY-management.2"
-            return MemoryAction(row.api, row.generation, action, row.id, bytes(*fields.toTypedArray()), row.legacy, expected, row.version+1, change)
+            return MemoryAction(row.api, row.generation, action, row.id, bytes(*fields.toTypedArray()), row.legacy, expected, row.version+1, change,row.takeIf { change == Change.WITHDRAW })
         }
     }
 }

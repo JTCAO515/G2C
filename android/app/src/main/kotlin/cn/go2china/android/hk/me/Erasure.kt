@@ -22,10 +22,22 @@ internal class ErasureProgress(val online: String, val steps: Map<String,String>
 // The HK item barrier stops use separately from online domain cleanup. No local purge is implied.
 internal class Erasure private constructor(
     internal val api: MeApi, internal val item: String, internal val expected: Long,
-    internal val action: String, private var operation: String?, private var epoch: Long?,
+    internal val action: String, private var operation: String?, private var epoch: Long?, private val row: MemoryItem?,
 ) {
-    constructor(row: MemoryItem) : this(row.api,row.id,row.version,id(),null,null)
+    constructor(row: MemoryItem) : this(row.api,row.id,row.version,id(),null,null,row)
     internal val range = "owned_trip_derived_scope"
+
+    private val original = bytes("version" to "MEMORY-ERASURE@1","action_id" to action,"item_id" to item,
+        "expected_version" to expected,"derived_range" to range)
+    // Restored records are read-only. No fresh decision can turn a progress read into another POST.
+    val review = row?.let { Review.Erase(it,action,range,original.sha()) }
+    fun submit(journal: DecisionJournal): ErasureProgress {
+        val intent = review ?: throw MeFailure(Issue.STALE)
+        require(expected < Long.MAX_VALUE && original.size <= 32768 && item.length <= 4096)
+        return api.send(HkRequest("POST","/v1/memory-erasures",original.copyOf()),action,
+            stop = item,generation = intent.item.generation,itemId = item,
+            approval = ProtectedChange(intent,journal)) { decode(it,true) }
+    }
 
     // Only restore an original from the authenticated host journal. Never ask for an action ID in UI.
     companion object {
@@ -40,7 +52,7 @@ internal class Erasure private constructor(
             require(version < Long.MAX_VALUE && raw.size <= 32768)
             val operation = journal.operation
             require(operation.matches(Regex("memory-erasure-v1:[0-9a-f]{64}")) && journal.epoch > 0)
-            return Erasure(api,j.str("item_id"),version,j.str("action_id"),operation,journal.epoch)
+            return Erasure(api,j.str("item_id"),version,j.str("action_id"),operation,journal.epoch,null)
         }
     }
     fun progress() = api.send(HkRequest("GET","/v1/memory-erasure-progress?action_id=${query(action)}")) { decode(it,false) }

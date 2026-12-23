@@ -37,7 +37,17 @@ internal class DeviceHost(val api: MeApi, private val host: CleanupHost) {
     val device = host.device
     val ref = host.stateRef
     val scope = host.scopeDigest
+    init {
+        require(digest.matches(scope) && digest.matches(ref))
+        require(device.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,159}")))
+    }
     private var enrolled: Binding? = null
+    private var prepared: Prepared? = null
+
+    fun requirePrepared(plan: Prepared) {
+        verify()
+        if (plan !== prepared || plan.binding !== enrolled) throw MeFailure(Issue.STALE)
+    }
 
     fun requireBinding(binding: Binding) {
         verify()
@@ -108,7 +118,11 @@ internal class DeviceHost(val api: MeApi, private val host: CleanupHost) {
         enrolled = binding
     }
     fun keep(invocation: Invocation) = persist { host.keep(invocation) }
-    fun keep(prepared: Prepared) = persist { host.keep(prepared) }
+    fun keep(prepared: Prepared) {
+        requireBinding(prepared.binding)
+        persist { host.keep(prepared) }
+        this.prepared = prepared
+    }
 
     private fun persist(save: () -> Unit) {
         verify()

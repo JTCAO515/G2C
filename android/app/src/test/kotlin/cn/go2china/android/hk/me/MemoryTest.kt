@@ -63,7 +63,7 @@ class MemoryTest {
         for (read in listOf(MemoryRead.LEGACY,MemoryRead.TYPED)) {
             val row = load(read)
             for ((change,expected) in listOf(Change.EDIT to "active",Change.PAUSE to "disabled",Change.WITHDRAW to "withdrawn")) {
-                val write = MemoryAction.manage(row,change,if (change == Change.EDIT) "edited" else null)
+                val write = TestMemorySubmission(MemoryAction.manage(row,change,if (change == Change.EDIT) "edited" else null),f.device)
                 val base = "/v${read.n}/memory-"
                 val legacy = row.legacy
                 val route = when {
@@ -99,7 +99,7 @@ class MemoryTest {
 
     @Test fun unknownWithdrawal() {
         val row = load(MemoryRead.TYPED)
-        val change = MemoryAction.manage(row,Change.WITHDRAW)
+        val change = TestMemorySubmission(MemoryAction.manage(row,Change.WITHDRAW),f.device)
         f.respond = { throw java.io.IOException() }
         issue(Issue.UNKNOWN) { change.submit() }
         assertEquals("/v2/memory-withdrawal-actions",f.requests.last().path)

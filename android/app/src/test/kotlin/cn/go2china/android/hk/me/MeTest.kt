@@ -16,8 +16,6 @@ internal fun issue(expected: Issue, call: () -> Unit) {
     assertEquals(expected,assertThrows(MeFailure::class.java) { call() }.issue)
 }
 internal class Fixture : IsolatedMeClient {
-    override fun withdrawal(version: Int, body: ByteArray) =
-        HkRequest("POST","/v$version/memory-withdrawal-actions",body)
     override var scope = "fixture"
     var active = true
     val requests = mutableListOf<HkRequest>()
@@ -32,6 +30,8 @@ internal class Fixture : IsolatedMeClient {
         return respond(request)
     }
     val api = MeApi(this)
+    val native = TestHost(this)
+    val device by lazy { DeviceHost(api,native) }
     fun grant() {
         respond = { reply(consent(ConsentKind.MEMORY)) }
         assertTrue(api.consent(ConsentKind.MEMORY).granted)
