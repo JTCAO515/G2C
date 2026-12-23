@@ -131,13 +131,16 @@ private fun LioConversation(client: HkClient, language: String) {
                         shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
                         Text(message.text, Modifier.padding(12.dp))
                     }
-                    if (message.status != "failed" && message.answer.isNotEmpty()) Text(message.answer)
+                    if (message.status != "failed" && message.answer.isNotEmpty()) ReplyBody(message)
                     if (message.pending) Text(message.progress ?: tr("正在回答…", "Working on it…"))
                     if (message.failure != null) Text(if (message.failure == "quota")
                         tr("本次回答已达服务限额。", "Service limit reached for this reply.")
                         else tr("暂时无法确认回答。", "This answer is unavailable."))
                     if (message.status == "completed" && message.sources.isNotEmpty()) {
                         Text(message.sources.joinToString(" · "), style = MaterialTheme.typography.labelMedium)
+                    }
+                    key(page) {
+                        LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy)
                     }
                 }
             }
@@ -150,6 +153,28 @@ private fun LioConversation(client: HkClient, language: String) {
                 notice == Notice.Ready && draft.isNotBlank()) {
                 Text(tr("发送", "Send"))
             }
+        }
+    }
+}
+
+@Composable
+private fun ReplyBody(message: LioMessage) {
+    if (message.sections.isEmpty() || message.pending) {
+        Text(message.answer)
+        return
+    }
+    for (section in message.sections) {
+        when (section.kind) {
+            ReplySection.Kind.Body -> Text(section.text)
+            ReplySection.Kind.Emphasis -> Text(section.text, style = MaterialTheme.typography.titleMedium)
+            ReplySection.Kind.Notice -> Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium,
+            ) { Text(section.text, Modifier.padding(12.dp)) }
+            ReplySection.Kind.Question -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(section.text, style = MaterialTheme.typography.titleSmall)
+                for (choice in section.choices) Text("• $choice")
+            }
+            ReplySection.Kind.Exits -> Text(section.text, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

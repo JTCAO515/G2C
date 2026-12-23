@@ -22,6 +22,30 @@ internal class OriginalRun(private val original: Accepted) {
     private var lastStatus: String? = null
     private var streamText = ""
 
+    companion object {
+        // The Lio receipt contains no run ID. Read both sides of the binding under the
+        // same session and check them before allowing any original-run operation.
+        fun fromLio(client: HkClient, page: LioPage, message: LioMessage): Pair<OriginalRun, String> {
+            require(page.session === client && message in page.messages)
+            val conversation = requireNotNull(page.conversationId)
+            val r = client.exchange(HkRequest("GET", query("/v6/run-display", "message_id" to message.messageId),
+                maxResponseBytes = 400000))
+            val ref = r.field("reference").obj()
+            // cj_message.demo_dialogue._receive uses a travel-bound MESSAGE-send.2,
+            // even when the *outer* protocol is LIO-message.4.
+            require(ref.text("message_version") == "MESSAGE-send.2" && ref.text("context_kind") == "travel")
+            require(ref.text("context_id").matches(Regex("[0-9a-f]{32}")))
+            val fields = JsonObject()
+            for (name in ORIGINAL_FIELDS.split(' ')) fields.add(name, ref.field(name))
+            val accepted = Accepted(client, fields, 2)
+            require(accepted.chat == conversation && accepted.message == message.messageId)
+            val run = OriginalRun(accepted)
+            val display = run.decodeDisplay(r, 6, run.epoch.incrementAndGet())
+            require(message.pending || display.status in terminal)
+            return run to display.status
+        }
+    }
+
     private fun read(path: String) = client.exchange(HkRequest("GET",
         query(path, "message_id" to original.message), maxResponseBytes = 400000))
 
@@ -38,7 +62,10 @@ internal class OriginalRun(private val original: Accepted) {
     fun display(humanHistory: Boolean = false): Display {
         val wire = if (humanHistory) 6 else version
         val ticket = epoch.incrementAndGet()
-        val r = read("/v$wire/run-display")
+        return decodeDisplay(read("/v$wire/run-display"), wire, ticket)
+    }
+
+    private fun decodeDisplay(r: JsonObject, wire: Int, ticket: Long): Display {
         val keys = "request_id snapshot"
         r.only(when (wire) {
             1 -> keys
@@ -47,7 +74,7 @@ internal class OriginalRun(private val original: Accepted) {
         })
         val source = if (wire == 1) null else {
             require(r.text("version") == "RUN-display.$wire")
-            original.reference(r, humanHistory)
+            original.reference(r, wire == 6)
         }
         val s = r.field("snapshot").obj().only(
             "conversation_id generation message_id run_id message_sequence status event_highwater text text_state")
@@ -57,6 +84,7 @@ internal class OriginalRun(private val original: Accepted) {
         val text = s.rawString("text")
         require(text.toByteArray().size <= 200000)
         val high = s.numberAt("event_highwater")
+        require(if (status == "queued") high == 0L && text.isEmpty() else high > 0)
         commit(ticket, status, high)
         return Display(status, text, high, source)
     }

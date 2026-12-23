@@ -81,7 +81,7 @@ internal class Recovery(private val client: HkClient, dir: File) {
 
 internal class Probe(val messageId: String, val position: Long, val revision: Long, val settled: Boolean)
 
-internal class LioChat(private val client: HkClient, dir: File) {
+internal class LioChat(private val client: HkClient, private val dir: File) {
     private val recovery = Recovery(client, dir)
     private var previous: Probe? = null
     private var olderCheck: Pair<String, String>? = null
@@ -120,6 +120,16 @@ internal class LioChat(private val client: HkClient, dir: File) {
         val refreshed = refresh()
         previous = latest
         return refreshed
+    }
+
+    fun details(page: LioPage, message: LioMessage): LioRun {
+        val (run, status) = OriginalRun.fromLio(client, page, message)
+        return LioRun(client, run, status, dir, message.messageId)
+    }
+
+    fun supportOffered(page: LioPage, message: LioMessage): Boolean {
+        require(page.session === client && message in page.messages && message.status == "completed")
+        return supportOffered(requireNotNull(page.conversationId), message.messageId)
     }
 
     fun supportOffered(chat: String, message: String): Boolean {

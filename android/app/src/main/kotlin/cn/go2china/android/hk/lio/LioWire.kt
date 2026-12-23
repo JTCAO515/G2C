@@ -92,9 +92,17 @@ internal class LioSend private constructor(
     }
 }
 
+// Only text projected by LIO-timeline.4. No hidden send_text, action, link or memory payload.
+internal class ReplySection(val kind: Kind, val text: String, val choices: List<String> = emptyList()) {
+    enum class Kind { Body, Emphasis, Question, Notice, Exits }
+
+    fun plainText() = if (choices.isEmpty()) text else text + "\n" + choices.joinToString(" / ")
+}
+
 internal class LioMessage(
     val messageId: String, val text: String, val answer: String, val status: String,
     val failure: String?, val progress: String?, val sources: List<String>,
+    val sections: List<ReplySection> = emptyList(),
 ) {
     val pending get() = status == "sending" || status == "answering"
 }
@@ -107,6 +115,7 @@ internal class LioPage(
 }
 
 internal object LioWire {
+    // blocks.1 is a stored effect. rich.3 is reserved, and v4 accepts only conversation_id/before.
     fun timeline(conversationId: String? = null, before: String? = null, version: Int = 4): HkRequest {
         require(version in 1..4)
         return HkRequest("GET", query("/v$version/lio/timeline",
@@ -131,7 +140,7 @@ internal object LioWire {
         return LioPage(chat, messages, cursor, session)
     }
 
-    // Text projection only. Never render memory, trip mutations or executable buttons from a snapshot.
+    // Validate the plain answer against every ordered v4 section before projecting it.
     private fun message(r: JsonObject, version: Int): LioMessage {
         val common = "message_id text answer status failure activity sources trip memory"
         r.only(if (version == 4) "$common segments question_groups profile notices exits progress" else common)
@@ -150,8 +159,8 @@ internal object LioWire {
         val sources = r.rows("sources", 100).map { it.text("title") }
         val answer = r.rawString("answer")
         require('\u0000' !in answer)
+        val sections = if (version == 4) presentation(r, answer) else emptyList()
         val progress = if (version == 4) {
-            presentation(r, answer)
             r.field("progress").takeUnless { it.isJsonNull }?.obj()?.let {
                 require(status == "sending" || status == "answering")
                 when (it.text("kind")) {
@@ -163,21 +172,33 @@ internal object LioWire {
             }
         } else null
         return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer,
-            status, failure, progress, sources)
+            status, failure, progress, sources, sections)
     }
 
-    private fun presentation(r: JsonObject, answer: String) {
+    private fun presentation(r: JsonObject, answer: String): List<ReplySection> {
         r.rows("profile", 100)
-        val parts = r.rows("segments", 32).map { it.text("text") }.toMutableList()
+        val parts = r.rows("segments", 32).map {
+            val kind = when (it.text("purpose")) {
+                "response" -> ReplySection.Kind.Body
+                "summary", "direction" -> ReplySection.Kind.Emphasis
+                "question" -> ReplySection.Kind.Question
+                "notice" -> ReplySection.Kind.Notice
+                else -> throw IllegalArgumentException()
+            }
+            ReplySection(kind, it.text("text"))
+        }.toMutableList()
         for (group in r.rows("question_groups", 4)) {
             val options = group.rows("options", 4)
             require(options.size >= 3)
-            parts += group.text("question") + "\n" + options.joinToString(" / ") { it.text("display_text") }
+            parts += ReplySection(ReplySection.Kind.Question, group.text("question"), options.map { it.text("display_text") })
         }
-        parts += r.rows("notices", 2).map { it.text("text") }
+        parts += r.rows("notices", 2).map { ReplySection(ReplySection.Kind.Notice, it.text("text")) }
         val exits = r.rows("exits", 4)
-        if (exits.isNotEmpty()) parts += exits.joinToString(" / ") { it.text("display_text") }
-        require(parts.isEmpty() || parts.joinToString("\n\n") == answer)
+        if (exits.isNotEmpty()) {
+            parts += ReplySection(ReplySection.Kind.Exits, exits.joinToString(" / ") { it.text("display_text") })
+        }
+        require(parts.isEmpty() || parts.joinToString("\n\n") { it.plainText() } == answer)
+        return parts
     }
 }
 
