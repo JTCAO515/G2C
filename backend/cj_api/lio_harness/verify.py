@@ -53,17 +53,20 @@ def _not_empty(draft, request, state, route, cards):
     return (Problem('empty_answer', 'The answer was empty. Write the answer itself.', effort='down'),)
 
 
-def _sourced(draft, request, state, route, cards):
+def _sourced(draft, request, state, route, cards, *, kinds=None):
     """#2736: keep each tool result intact so a JSON price cannot be confused with a temperature or an id."""
-    lookups = (*draft.evidence, *(card.text for card in cards),
+    store = getattr(draft, 'evidence_store', None)
+    store_texts = store.texts() if store is not None else ()
+    lookups = (*draft.evidence, *store_texts, *(card.text for card in cards),
                *(source.url for source in draft.sources),
                *(source.url for card in cards for source in card.sources))
     found = evidence.index((*lookups, checks._said(request, state)))
     if found.urls:
         # The traveler can supply a time or price, but only a lookup or fact card can vouch for a link.
         found = replace(found, urls=evidence.index(lookups).urls)
+    active_kinds = (*evidence.VOLATILE, 'train_flight') if kinds is None else kinds
     missing = {}
-    for miss in evidence.unsupported(draft.text, found):
+    for miss in evidence.unsupported(draft.text, found, kinds=active_kinds):
         # A query parameter such as ?trip_id=... may already be an enforced identifier violation.
         if miss.kind == 'url' and checks.internal_ids(replace(draft, text=miss.written), request, state, route, cards):
             continue
@@ -72,6 +75,15 @@ def _sourced(draft, request, state, route, cards):
     return tuple(Problem('unsourced_fact', f'Missing from the current lookups and fact cards: {", ".join(values)}. '
                          'Leave these details out, or say they need checking.', quote=sentence)
                  for sentence, values in missing.items())
+
+
+def _sourced_hard(draft, request, state, route, cards):
+    """Strict hard-fact sourcing check used when CJ_LIO_HARNESS_SOURCED_ENFORCE=1 (#3588 Milestone B).
+
+    Enforces only hard facts (`money`, `phone`, `url`, `time`, `days`, `train_flight`), avoiding false positives on
+    ordinary cultural/travel knowledge or soft percentage observations.
+    """
+    return _sourced(draft, request, state, route, cards, kinds=evidence.HARD_FACT_KINDS)
 
 
 CHECKS = (
@@ -92,22 +104,35 @@ CHECKS = (
     Check('mobility', safety_checks.mobility, 'observe'),
 )
 SAFETY_ENFORCE_KEYS = frozenset(('diet_allergy', 'halal', 'mobility', 'lost_passport_steps'))
+SOURCED_ENFORCE_KEYS = frozenset(('sourced',))
 
 
-def effective_checks(*, checks=None, enforce_safety=None):
-    """Return active check list, promoting `SAFETY_ENFORCE_KEYS` to 'enforce' when gated on."""
+def effective_checks(*, checks=None, enforce_safety=None, enforce_sourced=None):
+    """Return active check list, promoting safety redlines and/or hard-fact `_sourced` when gated on."""
     base = CHECKS if checks is None else tuple(checks)
     if enforce_safety is None:
         from .switch import safety_enforce_enabled
         enforce_safety = safety_enforce_enabled()
-    if not enforce_safety:
+    if enforce_sourced is None:
+        from .switch import sourced_enforce_enabled
+        enforce_sourced = sourced_enforce_enabled()
+    if not enforce_safety and not enforce_sourced:
         return base
-    return tuple(replace(check, mode='enforce') if check.key in SAFETY_ENFORCE_KEYS else check for check in base)
+    out = []
+    for check in base:
+        if enforce_safety and check.key in SAFETY_ENFORCE_KEYS:
+            check = replace(check, mode='enforce')
+        if enforce_sourced and check.key in SOURCED_ENFORCE_KEYS:
+            run_fn = _sourced_hard if check.run is _sourced else check.run
+            check = replace(check, run=run_fn, mode='enforce')
+        out.append(check)
+    return tuple(out)
 
 
-def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset(), enforce_safety=None):
+def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset(),
+           enforce_safety=None, enforce_sourced=None):
     # CHECKS is read at call time, so a test or a Lab run can put a list of its own in place.
-    active = effective_checks(checks=checks, enforce_safety=enforce_safety)
+    active = effective_checks(checks=checks, enforce_safety=enforce_safety, enforce_sourced=enforce_sourced)
     return tuple(CheckResult(check.key, tuple(check.run(draft, request, state, route, cards)), check.mode)
                  for check in active if check.key not in disabled)
 

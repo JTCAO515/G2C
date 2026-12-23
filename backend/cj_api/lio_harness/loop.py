@@ -2,9 +2,11 @@
 which tools this intent may use, and what a failed call tells the model (#2655: a tool error never voids the turn)."""
 import json
 
-from .data import Draft, ModelRequest, ToolResult
+from . import blocks as blocks_module
+from .data import Draft, DualFormResult, EvidenceStore, ModelRequest, ToolResult
 from .failure import diagnose_model_turn, downgrade_reason_for_transition
 from .intents import EDIT_TRIP, TOOL_NAMES
+from .streaming import block_ready_event, emit, status_event
 from .switch import tool_enabled
 from .tools import F3_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
 from .ports import ToolFailed
@@ -81,16 +83,20 @@ def malformed(call):
         return BAD_ARGUMENTS
 
 
-def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None):
+def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None,
+             evidence_store=None, stream_blocks=False, emitted_blocks=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
     already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
-    `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence)."""
+    `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence).
+    Supports both `ToolResult` and `DualFormResult` (full structured evidence enters `evidence_store` and `found`,
+    compact `model_summary` enters model context)."""
     messages = list(context.messages)
     effort = effort or route.intent.effort
     sources, names, show = [], [], []
     ran = [] if ran is None else ran
     failed = [] if failed is None else failed  # the lookups of `ran` that failed, kept across a retry the same way
     found = [] if found is None else found
+    store = EvidenceStore() if evidence_store is None else evidence_store
     query = getattr(ports.tools, 'query', None) or query_of
     for step in range(route.intent.step_limit):
         last = step == route.intent.step_limit - 1
@@ -126,7 +132,8 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         if not turn.tool_calls or last:
             return Draft(turn.text if not turn.tool_calls else '', tuple(sources), step + 1,
                          draft_finish, tuple(names),
-                         tuple(messages[len(context.messages):]), tuple(found), tuple(show))
+                         tuple(messages[len(context.messages):]), tuple(found), tuple(show),
+                         evidence_store=store)
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
             withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed, query=query)
@@ -134,6 +141,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 withheld = malformed(call)
             if withheld is None:
                 ran.append(query(call))
+                emit(ports, status_event(call.name, locale=request.locale, stage='lookup'))
                 try:
                     result = ports.tools.call(call, request, state)
                 except ToolFailed as failure:
@@ -151,7 +159,21 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                 # destination under the answer (compose keeps the first card of a kind).
                 kinds = {card.kind for card in result.show}
                 show = [card for card in show if card.kind not in kinds] + list(result.show)
-                found.append(result.content)
+                if isinstance(result, DualFormResult):
+                    store.add(call.name, result.evidence, sources=result.sources)
+                    found.append(result.evidence_text())
+                else:
+                    store.add(call.name, result.content, sources=result.sources)
+                    found.append(result.content)
+                if stream_blocks and result.show:
+                    for card in result.show:
+                        blk = blocks_module.from_card(card, evidence_store=store)
+                        if blk is not None:
+                            evt = block_ready_event(blk, evidence_store=store)
+                            if evt is not None:
+                                emit(ports, evt)
+                                if emitted_blocks is not None:
+                                    emitted_blocks.add(json.dumps(evt.payload['block'], ensure_ascii=False, sort_keys=True))
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,
                                   withheld=withheld is not None, content=result.content, sent=result.sent))

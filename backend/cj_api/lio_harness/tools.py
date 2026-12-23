@@ -11,7 +11,7 @@ from datetime import date
 from types import MappingProxyType
 import json
 
-from .data import ToolResult
+from .data import DualFormResult, ToolResult
 
 
 def _function(name, description, properties, required=None):
@@ -355,3 +355,53 @@ def parse(call):
         return ToolResult(bad_arguments(call.name, problem), ok=False)
     required = _SCHEMA[call.name]['required']
     return {field: item for field, item in value.items() if item is not None or field in required}
+
+
+# Internal / verbose metadata keys stripped from `model_summary` in DualFormResult (#3588 Milestone B).
+# Note: `provider_id` is intentionally retained because `place_detail` / `place_route` require copying the RUN-local label.
+_INTERNAL_SUMMARY_KEYS = frozenset((
+    'place_id', 'pl_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
+    'raw_response_sha256', 'source_sha256', 'image_key', 'media_key', 'thumb_key',
+    'internal_id', 'owner_account_id', 'account_id', 'trace_id', 'request_id',
+    'run_id', 'message_id', 'raw_headers', 'debug', 'meta_blob',
+))
+
+
+def _strip_for_summary(node):
+    if isinstance(node, list):
+        return [_strip_for_summary(item) for item in node]
+    if isinstance(node, dict):
+        cleaned = {}
+        for key, value in node.items():
+            if key in _INTERNAL_SUMMARY_KEYS or value is None or value == '' or value == [] or value == {}:
+                continue
+            if key == 'id' and isinstance(value, str) and (value.startswith('pl_') or value.startswith('op-')):
+                continue
+            sub = _strip_for_summary(value)
+            if sub is None or sub == '' or sub == [] or sub == {}:
+                continue
+            cleaned[key] = sub
+        return cleaned
+    return node
+
+
+def compact_summary(tool_name, evidence):
+    """Build a compact model-facing summary from structured tool evidence (strips internal IDs & verbose metadata)."""
+    del tool_name  # Reserved for per-tool summary tuning.
+    if isinstance(evidence, str):
+        try:
+            parsed = json.loads(evidence)
+        except (ValueError, TypeError):
+            return evidence
+    else:
+        parsed = evidence
+    if isinstance(parsed, (dict, list)):
+        stripped = _strip_for_summary(parsed)
+        return json.dumps(stripped, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    return str(parsed)
+
+
+def dual_form(tool_name, raw_evidence, *, model_summary=None, ok=True, sources=(), show=(), sent=True):
+    """Construct a `DualFormResult`: full structured `evidence` for code + compact `model_summary` for model context."""
+    summary = compact_summary(tool_name, raw_evidence) if model_summary is None else model_summary
+    return DualFormResult(evidence=raw_evidence, model_summary=summary, ok=ok, sources=sources, show=show, sent=sent)

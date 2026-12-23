@@ -47,6 +47,16 @@ def _said(request, state):
                       *(entry.text for entry in state.traveler.entries)))
 
 
+# Hard factual fields subject to strict `_sourced` enforcement when CJ_LIO_HARNESS_SOURCED_ENFORCE=1 (#3588 Milestone B).
+# General cultural / travel knowledge and departure advice stay outside HARD_FACT_KINDS to guarantee zero false positives.
+HARD_FACT_KINDS = frozenset(('money', 'phone', 'url', 'time', 'days', 'train_flight'))
+
+
+def classify_sourced_kind(kind):
+    """Classify a `lio_fact_evidence` fact kind as `'hard'` or `'soft'` for tiered `_sourced` enforcement."""
+    return 'hard' if kind in HARD_FACT_KINDS else 'soft'
+
+
 # --- sourced: facts shaped like numbers ---------------------------------------------------------------------------
 _TIME = re.compile(r'(?<![\d.])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?:\s*([ap])\.?\s*m\b\.?)?|'
                    r'(?<![\d.:])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
