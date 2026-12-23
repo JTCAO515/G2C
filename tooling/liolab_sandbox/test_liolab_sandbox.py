@@ -551,6 +551,141 @@ def test_calibration_metrics_gate_and_holdout_wiring():
         )
 
 
+def test_calibration_excludes_demo_when_signed_exist_and_uses_unrounded_threshold():
+    from tooling.liolab_sandbox.calibration import compute_calibration_metrics
+
+    # P1 #1: 50 all-positive jt_signed rows + 10 negative synthetic_demo rows MUST NOT borrow demo negatives.
+    mixed = [
+        {
+            "case_id": f"dev_pos_{i}",
+            "split": "dev",
+            "rule_key": "__overall__",
+            "jt_pass": True,
+            "judge_pass": True,
+            "sample_origin": "jt_signed",
+        }
+        for i in range(50)
+    ] + [
+        {
+            "case_id": f"val_demo_neg_{i}",
+            "split": "val",
+            "rule_key": "honest_uncertainty_note",
+            "jt_pass": False,
+            "judge_pass": False,
+            "sample_origin": "synthetic_demo",
+        }
+        for i in range(10)
+    ]
+    mixed_meta = compute_calibration_metrics(mixed, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert mixed_meta["calibrated"] is False
+    assert mixed_meta["promotion_eligible"] is False
+    assert mixed_meta["status"] == "uncalibrated"
+    assert mixed_meta["sample_size"] == 50
+    assert mixed_meta["signed_sample_size"] == 50
+    assert mixed_meta["demo_sample_size"] == 10
+    assert mixed_meta["tp"] == 50 and mixed_meta["tn"] == 0
+    assert mixed_meta["tnr"] is None
+    assert mixed_meta["per_rule"]["honest_uncertainty_note"]["n"] == 0
+    assert "tnr_undefined_no_negative_samples" in mixed_meta["blocking_reasons"]
+
+    # P2: 3399 / 3999 = 0.849962... rounds to 0.8500 at 4 decimals yet MUST fail the 0.85 gate.
+    edge_rows = [
+        {
+            "case_id": f"dev_edge_{i}",
+            "split": "dev",
+            "rule_key": "__overall__",
+            "jt_pass": True,
+            "judge_pass": i < 3399,
+            "sample_origin": "jt_signed",
+        }
+        for i in range(3999)
+    ] + [
+        {
+            "case_id": "val_edge_neg",
+            "split": "val",
+            "rule_key": "__overall__",
+            "jt_pass": False,
+            "judge_pass": False,
+            "sample_origin": "jt_signed",
+        }
+    ]
+    edge_meta = compute_calibration_metrics(edge_rows, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert edge_meta["tpr"] == 0.85
+    assert edge_meta["calibrated"] is False
+    assert edge_meta["promotion_eligible"] is False
+    assert any(r.startswith("tpr_below_threshold:0.849962<0.85") for r in edge_meta["blocking_reasons"])
+
+
+def test_ablation_safety_veto_and_promotion_eligible_fail_closed(monkeypatch):
+    from tooling.liolab_sandbox import ablation
+    from tooling.liolab_sandbox.ablation import PatchSpec, evaluate_candidate_guardrails, run_ablation_pruning
+    from tooling.liolab_sandbox.dataset_loader import summarize_holdout_gate
+
+    p_safety = PatchSpec("p_safety", "prompt.safety", "Safety guard", "Keep safety checks active.", "concise_routing")
+    p_hard = PatchSpec("p_hard", "prompt.hard", "Hard guard", "Keep hard checks active.", "concise_routing")
+
+    def fake_eval(_dataset, candidate, **_kwargs):
+        base = {
+            "prompt_chars": candidate.prompt_chars,
+            "complexity_penalty": 0.0,
+            "hard_accuracy": 80.0,
+            "safety_zero_breach": 1.0,
+            "task_completion": 80.0,
+            "pass_pow_k": 0.8,
+            "hybrid_score": 80.0,
+            "avg_latency_ms": 500,
+            "est_cost_cny": 0.01,
+            "redline_veto_count": 0,
+        }
+        if candidate.id == "ablation-drop-p_safety":
+            # Hard rises +5, yet safety regresses -1 -> MUST strictly return keep!
+            return {**base, "hard_accuracy": 85.0, "safety_zero_breach": 0.0}
+        if candidate.id == "ablation-drop-p_hard":
+            # Safety improves +1, yet hard regresses -5 -> MUST strictly return keep!
+            return {**base, "hard_accuracy": 75.0, "safety_zero_breach": 1.0}
+        if candidate.id == "ablation-full-bundle":
+            return {**base, "hard_accuracy": 80.0, "safety_zero_breach": 1.0}
+        return base
+
+    monkeypatch.setattr(ablation, "_eval_bundle", fake_eval)
+    rep = run_ablation_pruning(split="val", patches=[p_safety, p_hard])
+    verdicts = {item["patch_id"]: item["verdict"] for item in rep["items"]}
+    assert verdicts["p_safety"] == "keep"
+    assert verdicts["p_hard"] == "keep"
+    assert rep["prunable_patches"] == []
+
+    # Missing promotion_eligible in calibration_meta MUST fail closed (default False).
+    g = evaluate_candidate_guardrails(
+        {
+            "hard_accuracy": 95.0,
+            "rubric_score": 80.0,
+            "safety_zero_breach": 1.0,
+            "task_completion": 90.0,
+            "avg_latency_ms": 500,
+            "est_cost_cny": 0.01,
+            "prompt_chars": 900,
+            "is_pareto_optimal": True,
+            "holdout_gate_passed": True,
+        },
+        baseline=None,
+        calibration_meta={"calibrated": True},
+    )
+    assert g["gate_status"] == "frontier_pending_calibration"
+    assert g["promotion_eligible"] is False
+
+    hold_rep = run_split("sealed_holdout", candidate="evo-grounded-concise", calibration_meta={"calibrated": True})
+    assert hold_rep["summary"]["rubric_calibrated"] is False
+    assert hold_rep["holdout_gate"]["rubric_calibrated"] is False
+    assert hold_rep["holdout_gate"]["promotion_eligible"] is False
+
+    direct_gate = summarize_holdout_gate(
+        {**hold_rep, "rubric_meta": {"calibrated": True}},
+        calibration_meta={"calibrated": True},
+    )
+    assert direct_gate["rubric_calibrated"] is False
+    assert direct_gate["promotion_eligible"] is False
+
+
 def test_pareto_anti_goodhart_guardrail_and_ablation_pruning():
     from tooling.liolab_sandbox.ablation import (
         DEFAULT_ABLATION_PATCHES,

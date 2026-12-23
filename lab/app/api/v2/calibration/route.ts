@@ -6,17 +6,24 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   if (!(await isSignedIn())) return Response.json({ error: 'unauthorized' }, { status: 401 });
-  const data = await loadV2Calibration();
-  return Response.json(
-    {
-      data_source: data.source,
-      db_schema: data.dbSchema,
-      meta: data.meta,
-      labels: data.labels,
-      snapshots: data.snapshots,
-    },
-    { headers: { 'cache-control': 'no-store' } },
-  );
+  try {
+    const data = await loadV2Calibration();
+    return Response.json(
+      {
+        data_source: data.source,
+        db_schema: data.dbSchema,
+        meta: data.meta,
+        labels: data.labels,
+        snapshots: data.snapshots,
+      },
+      { headers: { 'cache-control': 'no-store' } },
+    );
+  } catch (error) {
+    return Response.json(
+      { error: String((error as Error).message ?? error) },
+      { status: 503, headers: { 'cache-control': 'no-store' } },
+    );
+  }
 }
 
 export async function POST(request: Request) {

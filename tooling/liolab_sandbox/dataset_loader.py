@@ -176,7 +176,7 @@ def summarize_holdout_gate(
 
     effective_cal = calibration_meta if calibration_meta is not None else report.get("rubric_meta")
     is_calibrated = bool(
-        effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", True)
+        effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", False)
         if isinstance(effective_cal, dict)
         else summary.get("rubric_calibrated", False)
     )

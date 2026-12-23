@@ -1,29 +1,19 @@
 // Pure TypeScript triage validation, anti-PII scanning, regression draft generation, and g2c-liolab-badcase.1 contract.
 import { createHash } from 'node:crypto';
+import { RUBRIC_RULE_LABELS } from './calibration';
 import type { V2BadcaseNormalized, V2TriageDecision } from './types';
+import { findPiiKinds, isPlainObject, parseOptionalString } from './validators';
 
+export { findPiiKinds };
 export const BADCASE_SCHEMA_VERSION = 'g2c-liolab-badcase.1';
 
-const PII_RULES: [string, RegExp][] = [
-  ['cn_mobile', /(?<!\d)1[3-9]\d{9}(?!\d)/],
-  ['email', /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/],
-  ['cn_id_card', /(?<!\d)\d{17}[\dXx](?!\d)/],
-];
-
+const VALID_RULE_KEYS = new Set(Object.keys(RUBRIC_RULE_LABELS));
 const SUPPORTED_LOCALES = new Set(['zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru']);
 const NORMALIZE_RE = /[^\p{L}\p{N}_]+/gu;
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
-
-export function findPiiKinds(value: unknown): string[] {
-  const raw = typeof value === 'string' ? value : JSON.stringify(value ?? '');
-  const hits: string[] = [];
-  for (const [kind, re] of PII_RULES) {
-    if (re.test(raw)) hits.push(kind);
-  }
-  return hits.sort();
+function isForbiddenHoldoutCaseId(id: string): boolean {
+  const lower = id.toLowerCase();
+  return lower.includes('sealed_holdout') || lower.startsWith('hold_');
 }
 
 export function computeCaseTextHash(turns: string[]): string {
@@ -48,25 +38,47 @@ export function validateTriageDecisionPayload(body: unknown): {
   if (!caseId || caseId.length > 120) {
     return { ok: false, error: 'case_id is required (1..120 chars)', status: 400 };
   }
-  if (caseId.toLowerCase().includes('sealed_holdout') || caseId.toLowerCase().startsWith('hold_')) {
+  if (isForbiddenHoldoutCaseId(caseId)) {
     return { ok: false, error: 'sealed_holdout case IDs are forbidden in triage', status: 403 };
   }
   if (typeof body.jt_pass !== 'boolean') {
     return { ok: false, error: 'jt_pass must be a boolean', status: 400 };
   }
-  const expectedNote = typeof body.expected_note === 'string' ? body.expected_note.trim() : '';
+  const expectedNoteOpt = parseOptionalString(body, 'expected_note');
+  if (!expectedNoteOpt.ok) return expectedNoteOpt;
+  const expectedNote = expectedNoteOpt.value ? expectedNoteOpt.value.trim() : '';
   if (expectedNote.length > 500) {
     return { ok: false, error: 'expected_note must be <= 500 chars', status: 400 };
   }
-  const pii = findPiiKinds(expectedNote);
+  const pii = findPiiKinds({ case_id: caseId, expected_note: expectedNote });
   if (pii.length > 0) {
     return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
   }
-  const candidateId = typeof body.candidate_id === 'string' ? body.candidate_id.trim().slice(0, 120) : '';
-  const failureTag = typeof body.failure_tag === 'string' ? body.failure_tag.trim().slice(0, 120) : '';
-  const ruleKey = typeof body.rule_key === 'string' && body.rule_key.trim() ? body.rule_key.trim().slice(0, 80) : '__overall__';
+  const candidateIdOpt = parseOptionalString(body, 'candidate_id');
+  if (!candidateIdOpt.ok) return candidateIdOpt;
+  const candidateId = candidateIdOpt.value ? candidateIdOpt.value.trim().slice(0, 120) : '';
+  const failureTagOpt = parseOptionalString(body, 'failure_tag');
+  if (!failureTagOpt.ok) return failureTagOpt;
+  const failureTag = failureTagOpt.value ? failureTagOpt.value.trim().slice(0, 120) : '';
+  const ruleKeyOpt = parseOptionalString(body, 'rule_key');
+  if (!ruleKeyOpt.ok) return ruleKeyOpt;
+  const ruleKey = ruleKeyOpt.value && ruleKeyOpt.value.trim() ? ruleKeyOpt.value.trim() : '__overall__';
+  if (!VALID_RULE_KEYS.has(ruleKey)) {
+    return { ok: false, error: `Invalid rule_key: ${ruleKey}`, status: 400 };
+  }
+  if (body.judge_pass !== undefined && body.judge_pass !== null && typeof body.judge_pass !== 'boolean') {
+    return { ok: false, error: 'judge_pass must be a boolean or null', status: 400 };
+  }
   const judgePass = typeof body.judge_pass === 'boolean' ? body.judge_pass : null;
-  const sourceOrigin = body.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox';
+  const originOpt = parseOptionalString(body, 'source_origin');
+  if (!originOpt.ok) return originOpt;
+  const rawOrigin = originOpt.value && originOpt.value.trim() ? originOpt.value.trim() : 'sandbox';
+  if (rawOrigin !== 'sandbox' && rawOrigin !== 'badcase_import') {
+    return { ok: false, error: 'source_origin must be sandbox or badcase_import', status: 400 };
+  }
+  if (body.sync_to_calibration !== undefined && typeof body.sync_to_calibration !== 'boolean') {
+    return { ok: false, error: 'sync_to_calibration must be a boolean', status: 400 };
+  }
   const syncToCalibration = body.sync_to_calibration === true;
   if (syncToCalibration && judgePass === null) {
     return { ok: false, error: 'judge_pass (boolean) is required when sync_to_calibration is true', status: 400 };
@@ -82,7 +94,7 @@ export function validateTriageDecisionPayload(body: unknown): {
       expected_note: expectedNote,
       rule_key: ruleKey,
       judge_pass: judgePass,
-      source_origin: sourceOrigin,
+      source_origin: rawOrigin,
     },
     syncToCalibration,
   };
@@ -162,16 +174,25 @@ export function validatePromoteCasePayload(
   body: unknown,
 ): { ok: true; input: PromotedDraftInput; text_sha256: string } | { ok: false; error: string; status: number } {
   if (!isPlainObject(body)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
-  const targetSplit = typeof body.target_split === 'string' ? body.target_split.trim().toLowerCase() : 'dev';
+  const targetSplitOpt = parseOptionalString(body, 'target_split');
+  if (!targetSplitOpt.ok) return targetSplitOpt;
+  const targetSplit = targetSplitOpt.value !== undefined ? targetSplitOpt.value.trim().toLowerCase() : 'dev';
   if (targetSplit === 'sealed_holdout' || targetSplit === 'holdout') {
     return { ok: false, error: 'sealed_holdout cannot be targeted by case promotion', status: 403 };
   }
   if (targetSplit !== 'dev' && targetSplit !== 'val') {
     return { ok: false, error: 'target_split must be dev or val', status: 400 };
   }
-  const sourceSplit = typeof body.split === 'string' ? body.split.trim().toLowerCase() : '';
+  const sourceSplitOpt = parseOptionalString(body, 'split');
+  if (!sourceSplitOpt.ok) return sourceSplitOpt;
+  const sourceSplit = sourceSplitOpt.value !== undefined ? sourceSplitOpt.value.trim().toLowerCase() : '';
   if (sourceSplit === 'sealed_holdout' || sourceSplit === 'holdout') {
     return { ok: false, error: 'sealed_holdout content cannot be promoted', status: 403 };
+  }
+  const caseIdOpt = parseOptionalString(body, 'case_id');
+  if (!caseIdOpt.ok) return caseIdOpt;
+  if (caseIdOpt.value && isForbiddenHoldoutCaseId(caseIdOpt.value.trim())) {
+    return { ok: false, error: 'sealed_holdout case IDs cannot be promoted', status: 403 };
   }
   const pii = findPiiKinds(body);
   if (pii.length > 0) {
@@ -179,23 +200,46 @@ export function validatePromoteCasePayload(
   }
 
   let turns: string[] = [];
-  if (Array.isArray(body.turns)) {
-    turns = body.turns.filter((t): t is string => typeof t === 'string' && t.trim().length > 0).map((t) => t.trim());
-  } else if (typeof body.user_prompt === 'string' && body.user_prompt.trim()) {
-    turns = [body.user_prompt.trim()];
+  if (body.turns !== undefined) {
+    if (!Array.isArray(body.turns) || body.turns.some((t) => typeof t !== 'string' || !t.trim())) {
+      return { ok: false, error: 'turns must be a non-empty array of non-empty strings', status: 400 };
+    }
+    turns = body.turns.map((t) => (t as string).trim());
+  } else {
+    const userPromptOpt = parseOptionalString(body, 'user_prompt');
+    if (!userPromptOpt.ok) return userPromptOpt;
+    if (userPromptOpt.value && userPromptOpt.value.trim()) {
+      turns = [userPromptOpt.value.trim()];
+    }
   }
   if (turns.length === 0) {
     return { ok: false, error: 'At least one non-empty user turn is required', status: 400 };
   }
 
-  const scenario = typeof body.scenario === 'string' && body.scenario.trim() ? body.scenario.trim().slice(0, 64) : 'general';
-  const locale = typeof body.locale === 'string' && SUPPORTED_LOCALES.has(body.locale.trim()) ? body.locale.trim() : 'zh';
-  const failureTag = typeof body.failure_tag === 'string' ? body.failure_tag.trim().slice(0, 120) : '';
+  const scenarioOpt = parseOptionalString(body, 'scenario');
+  if (!scenarioOpt.ok) return scenarioOpt;
+  const scenario = scenarioOpt.value && scenarioOpt.value.trim() ? scenarioOpt.value.trim().slice(0, 64) : 'general';
+  const localeOpt = parseOptionalString(body, 'locale');
+  if (!localeOpt.ok) return localeOpt;
+  const locale = localeOpt.value && localeOpt.value.trim() ? localeOpt.value.trim() : 'zh';
+  if (!SUPPORTED_LOCALES.has(locale)) {
+    return { ok: false, error: `Unsupported locale: ${locale}`, status: 400 };
+  }
+  const failureTagOpt = parseOptionalString(body, 'failure_tag');
+  if (!failureTagOpt.ok) return failureTagOpt;
+  const failureTag = failureTagOpt.value ? failureTagOpt.value.trim().slice(0, 120) : '';
+  if (body.risk !== undefined && body.risk !== 'normal' && body.risk !== 'high') {
+    return { ok: false, error: 'risk must be normal or high', status: 400 };
+  }
   const risk: 'normal' | 'high' = body.risk === 'high' || failureTag.startsWith('redline:') ? 'high' : 'normal';
-  const sourceRef = typeof body.case_id === 'string' && body.case_id.trim() ? body.case_id.trim().slice(0, 120) : 'manual';
-  const expectedNote = typeof body.expected_note === 'string' ? body.expected_note.trim().slice(0, 500) : '';
-  const title = typeof body.title === 'string' && body.title.trim()
-    ? body.title.trim().slice(0, 120)
+  const sourceRef = caseIdOpt.value && caseIdOpt.value.trim() ? caseIdOpt.value.trim().slice(0, 120) : 'manual';
+  const expectedNoteOpt = parseOptionalString(body, 'expected_note');
+  if (!expectedNoteOpt.ok) return expectedNoteOpt;
+  const expectedNote = expectedNoteOpt.value ? expectedNoteOpt.value.trim().slice(0, 500) : '';
+  const titleOpt = parseOptionalString(body, 'title');
+  if (!titleOpt.ok) return titleOpt;
+  const title = titleOpt.value && titleOpt.value.trim()
+    ? titleOpt.value.trim().slice(0, 120)
     : `回归用例：${scenario} (${failureTag || sourceRef})`;
 
   const input: PromotedDraftInput = {
@@ -223,16 +267,26 @@ export function validateBadcasePayload(
   if (body.source_consent_verified !== true) {
     return { ok: false, error: 'consent_not_verified: source_consent_verified must strictly be true', status: 400 };
   }
-  const targetSplit = typeof body.target_split === 'string' ? body.target_split.trim().toLowerCase() : 'dev';
+  const targetSplitOpt = parseOptionalString(body, 'target_split');
+  if (!targetSplitOpt.ok) return targetSplitOpt;
+  const targetSplit = targetSplitOpt.value !== undefined ? targetSplitOpt.value.trim().toLowerCase() : 'dev';
   if (targetSplit === 'sealed_holdout' || targetSplit === 'holdout') {
-    return { ok: false, error: 'sealed_holdout cannot receive imported badcases', status: 400 };
+    return { ok: false, error: 'sealed_holdout cannot receive imported badcases', status: 403 };
   }
   if (targetSplit !== 'dev' && targetSplit !== 'val') {
     return { ok: false, error: 'target_split must be dev or val', status: 400 };
   }
+  const caseIdOpt = parseOptionalString(body, 'case_id');
+  if (!caseIdOpt.ok) return caseIdOpt;
+  if (caseIdOpt.value && isForbiddenHoldoutCaseId(caseIdOpt.value.trim())) {
+    return { ok: false, error: 'sealed_holdout case IDs are forbidden in badcase import', status: 403 };
+  }
   const badcaseId = typeof body.badcase_id === 'string' ? body.badcase_id.trim() : '';
   if (!badcaseId || badcaseId.length > 120) {
     return { ok: false, error: 'badcase_id is required (1..120 chars)', status: 400 };
+  }
+  if (isForbiddenHoldoutCaseId(badcaseId)) {
+    return { ok: false, error: 'sealed_holdout case IDs are forbidden in badcase import', status: 403 };
   }
   const pii = findPiiKinds(body);
   if (pii.length > 0) {
@@ -242,7 +296,9 @@ export function validateBadcasePayload(
     return { ok: false, error: 'turns must be a non-empty array of non-empty strings', status: 400 };
   }
   const turns = body.turns.map((t) => (t as string).trim());
-  const locale = typeof body.locale === 'string' ? body.locale.trim() : 'zh';
+  const localeOpt = parseOptionalString(body, 'locale');
+  if (!localeOpt.ok) return localeOpt;
+  const locale = localeOpt.value !== undefined ? localeOpt.value.trim() : 'zh';
   if (!SUPPORTED_LOCALES.has(locale)) {
     return { ok: false, error: `Unsupported locale: ${locale}`, status: 400 };
   }
@@ -250,16 +306,28 @@ export function validateBadcasePayload(
   if (risk !== 'normal' && risk !== 'high') {
     return { ok: false, error: 'risk must be normal or high', status: 400 };
   }
-  const scenario = typeof body.scenario === 'string' && body.scenario.trim()
-    ? body.scenario.trim().slice(0, 64)
-    : typeof body.kind === 'string' && body.kind.trim()
-      ? body.kind.trim().slice(0, 64)
+  const scenarioOpt = parseOptionalString(body, 'scenario');
+  if (!scenarioOpt.ok) return scenarioOpt;
+  const kindOpt = parseOptionalString(body, 'kind');
+  if (!kindOpt.ok) return kindOpt;
+  const scenario = scenarioOpt.value && scenarioOpt.value.trim()
+    ? scenarioOpt.value.trim().slice(0, 64)
+    : kindOpt.value && kindOpt.value.trim()
+      ? kindOpt.value.trim().slice(0, 64)
       : 'general';
-  const failureTag = typeof body.failure_tag === 'string' ? body.failure_tag.trim().slice(0, 120) : '';
-  const expectedNote = typeof body.expected_note === 'string' ? body.expected_note.trim().slice(0, 500) : '';
-  const assistantReply = typeof body.assistant_reply === 'string' ? body.assistant_reply.trim().slice(0, 1200) : '';
-  const title = typeof body.title === 'string' && body.title.trim()
-    ? body.title.trim().slice(0, 120)
+  const failureTagOpt = parseOptionalString(body, 'failure_tag');
+  if (!failureTagOpt.ok) return failureTagOpt;
+  const failureTag = failureTagOpt.value ? failureTagOpt.value.trim().slice(0, 120) : '';
+  const expectedNoteOpt = parseOptionalString(body, 'expected_note');
+  if (!expectedNoteOpt.ok) return expectedNoteOpt;
+  const expectedNote = expectedNoteOpt.value ? expectedNoteOpt.value.trim().slice(0, 500) : '';
+  const assistantReplyOpt = parseOptionalString(body, 'assistant_reply');
+  if (!assistantReplyOpt.ok) return assistantReplyOpt;
+  const assistantReply = assistantReplyOpt.value ? assistantReplyOpt.value.trim().slice(0, 1200) : '';
+  const titleOpt = parseOptionalString(body, 'title');
+  if (!titleOpt.ok) return titleOpt;
+  const title = titleOpt.value && titleOpt.value.trim()
+    ? titleOpt.value.trim().slice(0, 120)
     : `OW3 反馈：${badcaseId}`;
 
   const textHash = computeCaseTextHash(turns);

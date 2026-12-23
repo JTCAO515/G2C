@@ -35,7 +35,7 @@ export default async function V2ParetoPage() {
   const scaleY = (acc: number) => height - pad.b - (acc / 100) * (height - pad.t - pad.b);
 
   const frontierPts = pareto
-    .filter((p) => p.is_pareto_optimal)
+    .filter((p) => p.is_pareto_optimal && p.gate_status !== 'blocked_goodhart' && p.gate_status !== 'vetoed')
     .sort((a, b) => a.avg_latency_ms - b.avg_latency_ms);
   const poly = frontierPts.map((p) => `${scaleX(p.avg_latency_ms)},${scaleY(p.hard_accuracy)}`).join(' ');
 

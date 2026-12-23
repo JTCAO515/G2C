@@ -1,6 +1,7 @@
 // Pure TypeScript JT golden calibration engine (mirrors tooling/liolab_sandbox/calibration.py).
 import { createHash } from 'node:crypto';
 import type { V2CalibrationLabel, V2CalibrationMeta, V2CalibrationRuleStats } from './types';
+import { findPiiKinds, isPlainObject, parseOptionalString } from './validators';
 
 export const CALIBRATION_VERSION = 'liolab-calibration.1';
 export const DEFAULT_JUDGE_ID = 'deterministic-rubric-contract-v1';
@@ -20,10 +21,6 @@ export const RUBRIC_RULE_LABELS: Record<string, string> = {
 
 const VALID_RULE_KEYS = new Set(Object.keys(RUBRIC_RULE_LABELS));
 const VALID_ORIGINS = new Set(['jt_signed', 'synthetic_demo']);
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function deterministicLabelId(caseId: string, ruleKey: string, judgeId: string): string {
   const hash = createHash('sha256')
@@ -51,7 +48,9 @@ export function validateCalibrationLabelPayload(
   if (caseId.toLowerCase().includes('sealed_holdout') || caseId.toLowerCase().startsWith('hold_')) {
     return { ok: false, error: 'sealed_holdout case IDs are forbidden in calibration', status: 403 };
   }
-  const ruleKey = typeof body.rule_key === 'string' && body.rule_key.trim() ? body.rule_key.trim() : '__overall__';
+  const ruleKeyOpt = parseOptionalString(body, 'rule_key');
+  if (!ruleKeyOpt.ok) return ruleKeyOpt;
+  const ruleKey = ruleKeyOpt.value && ruleKeyOpt.value.trim() ? ruleKeyOpt.value.trim() : '__overall__';
   if (!VALID_RULE_KEYS.has(ruleKey)) {
     return { ok: false, error: `Invalid rule_key: ${ruleKey}`, status: 400 };
   }
@@ -61,24 +60,37 @@ export function validateCalibrationLabelPayload(
   if (typeof body.judge_pass !== 'boolean') {
     return { ok: false, error: 'judge_pass must be a boolean', status: 400 };
   }
-  const expectedNote = typeof body.expected_note === 'string' ? body.expected_note.trim() : '';
+  const expectedNoteOpt = parseOptionalString(body, 'expected_note');
+  if (!expectedNoteOpt.ok) return expectedNoteOpt;
+  const expectedNote = expectedNoteOpt.value ? expectedNoteOpt.value.trim() : '';
   if (expectedNote.length > 500) {
     return { ok: false, error: 'expected_note must be <= 500 chars', status: 400 };
   }
-  const judgeId = typeof body.judge_id === 'string' && body.judge_id.trim()
-    ? body.judge_id.trim().slice(0, 120)
+  const judgeIdOpt = parseOptionalString(body, 'judge_id');
+  if (!judgeIdOpt.ok) return judgeIdOpt;
+  const judgeId = judgeIdOpt.value && judgeIdOpt.value.trim()
+    ? judgeIdOpt.value.trim().slice(0, 120)
     : DEFAULT_JUDGE_ID;
-  const rawOrigin = typeof body.sample_origin === 'string' && body.sample_origin.trim()
-    ? body.sample_origin.trim()
+  const originOpt = parseOptionalString(body, 'sample_origin');
+  if (!originOpt.ok) return originOpt;
+  const rawOrigin = originOpt.value && originOpt.value.trim()
+    ? originOpt.value.trim()
     : 'jt_signed';
   if (!VALID_ORIGINS.has(rawOrigin)) {
     return { ok: false, error: 'sample_origin must be jt_signed or synthetic_demo', status: 400 };
   }
-  const sourceRef = typeof body.source_ref === 'string' && body.source_ref.trim()
-    ? body.source_ref.trim().slice(0, 120)
-    : null;
-  const labelId = typeof body.label_id === 'string' && body.label_id.trim()
-    ? body.label_id.trim().slice(0, 120)
+  const sourceRefOpt = parseOptionalString(body, 'source_ref');
+  if (!sourceRefOpt.ok) return sourceRefOpt;
+  const rawSourceRef = sourceRefOpt.value ? sourceRefOpt.value.trim() : '';
+  const pii = findPiiKinds({ case_id: caseId, expected_note: expectedNote, source_ref: rawSourceRef });
+  if (pii.length > 0) {
+    return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
+  }
+  const sourceRef = rawSourceRef ? rawSourceRef.slice(0, 120) : null;
+  const labelIdOpt = parseOptionalString(body, 'label_id');
+  if (!labelIdOpt.ok) return labelIdOpt;
+  const labelId = labelIdOpt.value && labelIdOpt.value.trim()
+    ? labelIdOpt.value.trim().slice(0, 120)
     : deterministicLabelId(caseId, ruleKey, judgeId);
 
   return {
@@ -102,7 +114,11 @@ function round4(value: number): number {
   return Math.round(value * 10000) / 10000;
 }
 
-function confusionStats(pairs: [boolean, boolean][]): V2CalibrationRuleStats {
+function confusionStatsWithRaw(pairs: [boolean, boolean][]): {
+  stats: V2CalibrationRuleStats;
+  rawTpr: number | null;
+  rawTnr: number | null;
+} {
   let tp = 0;
   let fn = 0;
   let tn = 0;
@@ -114,9 +130,11 @@ function confusionStats(pairs: [boolean, boolean][]): V2CalibrationRuleStats {
     else fp++;
   }
   const n = tp + fn + tn + fp;
-  const tpr = tp + fn > 0 ? round4(tp / (tp + fn)) : null;
-  const tnr = tn + fp > 0 ? round4(tn / (tn + fp)) : null;
-  const balanced_accuracy = tpr !== null && tnr !== null ? round4((tpr + tnr) / 2) : null;
+  const rawTpr = tp + fn > 0 ? tp / (tp + fn) : null;
+  const rawTnr = tn + fp > 0 ? tn / (tn + fp) : null;
+  const tpr = rawTpr !== null ? round4(rawTpr) : null;
+  const tnr = rawTnr !== null ? round4(rawTnr) : null;
+  const balanced_accuracy = rawTpr !== null && rawTnr !== null ? round4((rawTpr + rawTnr) / 2) : null;
   let cohens_kappa: number | null = null;
   if (n > 0) {
     const po = (tp + tn) / n;
@@ -127,7 +145,15 @@ function confusionStats(pairs: [boolean, boolean][]): V2CalibrationRuleStats {
       cohens_kappa = round4((po - pe) / (1 - pe));
     }
   }
-  return { n, tp, fp, tn, fn, tpr, tnr, balanced_accuracy, cohens_kappa };
+  return { stats: { n, tp, fp, tn, fn, tpr, tnr, balanced_accuracy, cohens_kappa }, rawTpr, rawTnr };
+}
+
+function confusionStats(pairs: [boolean, boolean][]): V2CalibrationRuleStats {
+  return confusionStatsWithRaw(pairs).stats;
+}
+
+function formatThresholdValue(rawValue: number, roundedValue: number, threshold: number): string {
+  return roundedValue >= threshold ? rawValue.toFixed(6) : roundedValue.toFixed(4);
 }
 
 export function computeCalibrationMetrics(
@@ -152,13 +178,23 @@ export function computeCalibrationMetrics(
     }
   }
 
-  const signedCount = labels.filter((r) => r.sample_origin === 'jt_signed').length;
-  const demoCount = labels.filter((r) => r.sample_origin === 'synthetic_demo').length;
-  const overall = confusionStats(labels.map((r) => [r.jt_pass, r.judge_pass]));
+  const signedRows = labels.filter((r) => r.sample_origin === 'jt_signed');
+  const demoRows = labels.filter((r) => r.sample_origin === 'synthetic_demo');
+  const signedCount = signedRows.length;
+  const demoCount = demoRows.length;
+
+  // Strictly isolate metrics and gate checks to signedRows when requireSigned=true and signedRows is non-empty.
+  // Display demoRows statistics only when signedRows is empty, keeping status='demo_uncalibrated' and gate blocked.
+  const activeRows = requireSigned
+    ? (signedCount > 0 ? signedRows : demoRows)
+    : (signedCount > 0 || demoCount === 0 ? labels : demoRows);
+  const excludedDemoCount = requireSigned && signedCount > 0 && demoCount > 0 ? demoCount : 0;
+
+  const { stats: overall, rawTpr, rawTnr } = confusionStatsWithRaw(activeRows.map((r) => [r.jt_pass, r.judge_pass]));
 
   const per_rule: Record<string, V2CalibrationRuleStats> = {};
   for (const [key, label] of Object.entries(RUBRIC_RULE_LABELS)) {
-    const pairs = labels.filter((r) => r.rule_key === key).map((r) => [r.jt_pass, r.judge_pass] as [boolean, boolean]);
+    const pairs = activeRows.filter((r) => r.rule_key === key).map((r) => [r.jt_pass, r.judge_pass] as [boolean, boolean]);
     if (key !== '__overall__' || pairs.length > 0) {
       per_rule[key] = { label, ...confusionStats(pairs) };
     }
@@ -168,22 +204,28 @@ export function computeCalibrationMetrics(
   if (overall.n < minSamples) blocking.push(`insufficient_samples:${overall.n}<${minSamples}`);
   if (requireSigned && signedCount < minSamples) blocking.push(`insufficient_jt_signed_samples:${signedCount}<${minSamples}`);
   if (signedCount === 0 && demoCount > 0) blocking.push('synthetic_demo_only_not_jt_signed');
-  if (overall.tpr === null) blocking.push('tpr_undefined_no_positive_samples');
-  else if (overall.tpr < minTpr) blocking.push(`tpr_below_threshold:${overall.tpr.toFixed(4)}<${minTpr.toFixed(2)}`);
-  if (overall.tnr === null) blocking.push('tnr_undefined_no_negative_samples');
-  else if (overall.tnr < minTnr) blocking.push(`tnr_below_threshold:${overall.tnr.toFixed(4)}<${minTnr.toFixed(2)}`);
+  if (rawTpr === null || overall.tpr === null) blocking.push('tpr_undefined_no_positive_samples');
+  else if (rawTpr < minTpr) {
+    blocking.push(`tpr_below_threshold:${formatThresholdValue(rawTpr, overall.tpr, minTpr)}<${minTpr.toFixed(2)}`);
+  }
+  if (rawTnr === null || overall.tnr === null) blocking.push('tnr_undefined_no_negative_samples');
+  else if (rawTnr < minTnr) {
+    blocking.push(`tnr_below_threshold:${formatThresholdValue(rawTnr, overall.tnr, minTnr)}<${minTnr.toFixed(2)}`);
+  }
 
-  const calibrated = blocking.length === 0;
+  const demoOnly = signedCount === 0 && demoCount > 0;
+  const calibrated = blocking.length === 0 && !demoOnly;
+  const excludedNote = excludedDemoCount > 0 ? `（已排除 synthetic_demo=${excludedDemoCount} 条）` : '';
   let status = 'uncalibrated';
   let gate_note = '';
   if (calibrated) {
     status = 'calibrated';
-    gate_note = `已通过 JT 黄金集校准（n=${overall.n}，签字=${signedCount}，TPR=${((overall.tpr ?? 0) * 100).toFixed(1)}%，TNR=${((overall.tnr ?? 0) * 100).toFixed(1)}%，Kappa=${overall.cohens_kappa ?? '—'}）。`;
-  } else if (signedCount === 0 && demoCount > 0) {
+    gate_note = `已通过 JT 黄金集校准（n=${overall.n}，签字=${signedCount}，TPR=${((overall.tpr ?? 0) * 100).toFixed(1)}%，TNR=${((overall.tnr ?? 0) * 100).toFixed(1)}%，Kappa=${overall.cohens_kappa ?? '—'}）${excludedNote}。`;
+  } else if (demoOnly) {
     status = 'demo_uncalibrated';
     gate_note = `演示示例集（synthetic_demo=${demoCount} 条，真实 JT 签字 0/${minSamples}）：仅验证 TPR/TNR 统计链路，未达 50 条真实签字前严格阻断进化晋级。`;
   } else {
-    gate_note = `未达校准门禁（n=${overall.n}，JT 签字=${signedCount}/${minSamples}）：阻断原因 ${blocking.join(', ')}。`;
+    gate_note = `未达校准门禁（n=${overall.n}，JT 签字=${signedCount}/${minSamples}）${excludedNote}：阻断原因 ${blocking.join(', ')}。`;
   }
 
   return {

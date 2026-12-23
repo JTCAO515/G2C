@@ -81,7 +81,7 @@ def run_split(
     dataset = load_split(split, datasets_dir=datasets_dir)
     isolation = verify_split_isolation(datasets_dir=datasets_dir)
     effective_cal = calibration_meta if calibration_meta is not None else default_calibration_meta()
-    is_calibrated = bool(effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", True))
+    is_calibrated = bool(effective_cal.get("calibrated") and effective_cal.get("promotion_eligible", False))
 
     scored_cases: list[dict[str, Any]] = []
     for case in dataset["cases"]:

@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import rawSnapshot from '../../data/liolab-v2-snapshot.json';
 import { json, q, resolveDbSchema, withTransaction } from '../db';
-import { computeCalibrationMetrics } from './calibration';
+import { computeCalibrationMetrics, DEFAULT_JUDGE_ID } from './calibration';
 import { computeParetoFrontier, sanitizeRunForStorage, stripHoldoutGate } from './scoring';
 import { buildPromotedCaseDraft, computeCaseTextHash, type PromotedDraftInput } from './triage';
 import type {
@@ -113,60 +113,56 @@ async function readDbHoldoutGates(): Promise<V2HoldoutGate[] | null> {
   }
 }
 
-async function readDbCalibrationLabels(): Promise<V2CalibrationLabel[] | null> {
+async function readDbCalibrationLabels(judgeId: string = DEFAULT_JUDGE_ID): Promise<V2CalibrationLabel[] | null> {
   if (process.env.LAB_CRON_PAUSED === '1') return null;
-  try {
-    const rows = await q<Record<string, any>>(
-      `select * from lab_v2_calibration_labels where split in ('dev', 'val') order by updated_at desc limit 300`,
-    );
-    if (!rows.length) return null;
-    return rows.map((r) => ({
-      label_id: String(r.label_id),
-      case_id: String(r.case_id),
-      split: r.split as 'dev' | 'val',
-      rule_key: String(r.rule_key),
-      judge_id: String(r.judge_id),
-      jt_pass: Boolean(r.jt_pass),
-      judge_pass: Boolean(r.judge_pass),
-      expected_note: String(r.expected_note ?? ''),
-      sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
-      source_ref: r.source_ref ? String(r.source_ref) : null,
-      created_at: r.created_at ? String(r.created_at) : undefined,
-      updated_at: r.updated_at ? String(r.updated_at) : undefined,
-    }));
-  } catch {
-    return null;
-  }
+  const rows = await q<Record<string, any>>(
+    `select * from lab_v2_calibration_labels
+     where split in ('dev', 'val') and judge_id = $1
+     order by updated_at desc`,
+    [judgeId],
+  );
+  if (!rows.length) return null;
+  return rows.map((r) => ({
+    label_id: String(r.label_id),
+    case_id: String(r.case_id),
+    split: r.split as 'dev' | 'val',
+    rule_key: String(r.rule_key),
+    judge_id: String(r.judge_id),
+    jt_pass: Boolean(r.jt_pass),
+    judge_pass: Boolean(r.judge_pass),
+    expected_note: String(r.expected_note ?? ''),
+    sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
+    source_ref: r.source_ref ? String(r.source_ref) : null,
+    created_at: r.created_at ? String(r.created_at) : undefined,
+    updated_at: r.updated_at ? String(r.updated_at) : undefined,
+  }));
 }
 
-async function readDbCalibrationSnapshots(): Promise<V2CalibrationSnapshot[]> {
+async function readDbCalibrationSnapshots(judgeId: string = DEFAULT_JUDGE_ID): Promise<V2CalibrationSnapshot[]> {
   if (process.env.LAB_CRON_PAUSED === '1') return [];
-  try {
-    const rows = await q<Record<string, any>>(
-      `select * from lab_v2_calibration_snapshots order by created_at desc limit 20`,
-    );
-    return rows.map((r) => ({
-      snapshot_id: String(r.snapshot_id),
-      judge_id: String(r.judge_id),
-      sample_size: Number(r.sample_size ?? 0),
-      signed_sample_size: Number(r.signed_sample_size ?? 0),
-      demo_sample_size: Number(r.demo_sample_size ?? 0),
-      tpr: r.tpr === null || r.tpr === undefined ? null : Number(r.tpr),
-      tnr: r.tnr === null || r.tnr === undefined ? null : Number(r.tnr),
-      balanced_accuracy: r.balanced_accuracy === null || r.balanced_accuracy === undefined ? null : Number(r.balanced_accuracy),
-      cohens_kappa: r.cohens_kappa === null || r.cohens_kappa === undefined ? null : Number(r.cohens_kappa),
-      calibrated: Boolean(r.calibrated),
-      promotion_eligible: Boolean(r.promotion_eligible),
-      blocking_reasons: Array.isArray(r.blocking_reasons) ? r.blocking_reasons : [],
-      per_rule: r.per_rule ?? {},
-      created_at: r.created_at ? String(r.created_at) : undefined,
-    }));
-  } catch {
-    return [];
-  }
+  const rows = await q<Record<string, any>>(
+    `select * from lab_v2_calibration_snapshots where judge_id = $1 order by created_at desc limit 20`,
+    [judgeId],
+  );
+  return rows.map((r) => ({
+    snapshot_id: String(r.snapshot_id),
+    judge_id: String(r.judge_id),
+    sample_size: Number(r.sample_size ?? 0),
+    signed_sample_size: Number(r.signed_sample_size ?? 0),
+    demo_sample_size: Number(r.demo_sample_size ?? 0),
+    tpr: r.tpr === null || r.tpr === undefined ? null : Number(r.tpr),
+    tnr: r.tnr === null || r.tnr === undefined ? null : Number(r.tnr),
+    balanced_accuracy: r.balanced_accuracy === null || r.balanced_accuracy === undefined ? null : Number(r.balanced_accuracy),
+    cohens_kappa: r.cohens_kappa === null || r.cohens_kappa === undefined ? null : Number(r.cohens_kappa),
+    calibrated: Boolean(r.calibrated),
+    promotion_eligible: Boolean(r.promotion_eligible),
+    blocking_reasons: Array.isArray(r.blocking_reasons) ? r.blocking_reasons : [],
+    per_rule: r.per_rule ?? {},
+    created_at: r.created_at ? String(r.created_at) : undefined,
+  }));
 }
 
-export async function loadV2Overview(): Promise<{
+export async function loadV2Overview(judgeId: string = DEFAULT_JUDGE_ID): Promise<{
   dataSource: V2DataSource;
   runsSource: V2ModuleSource;
   paretoSource: V2ModuleSource;
@@ -186,7 +182,7 @@ export async function loadV2Overview(): Promise<{
     readDbRuns(),
     readDbPareto(),
     readDbHoldoutGates(),
-    readDbCalibrationLabels(),
+    readDbCalibrationLabels(judgeId),
   ]);
 
   const runsSource: V2ModuleSource = dbRuns && dbRuns.length > 0 ? 'db' : 'snapshot';
@@ -207,7 +203,7 @@ export async function loadV2Overview(): Promise<{
     ? dbHoldout!
     : BUNDLED_SNAPSHOT.holdout_gates.map((g) => stripHoldoutGate(g as unknown as Record<string, unknown>));
   const calibrationMeta = calibrationSource === 'db'
-    ? computeCalibrationMetrics(dbCalLabels!)
+    ? computeCalibrationMetrics(dbCalLabels!, { judgeId })
     : (BUNDLED_SNAPSHOT.calibration?.summary ?? BUNDLED_SNAPSHOT.rubric_meta);
 
   const primaryRun = runs.find((r) => r.split === 'val' && r.candidate_id === BUNDLED_SNAPSHOT.primary_candidate_id)
@@ -416,7 +412,7 @@ export async function importV2Run(input: V2RunReport): Promise<{ ok: true; run_i
 
 // ---------- W2 (#3585): Golden Calibration Set ----------
 
-export async function loadV2Calibration(): Promise<{
+export async function loadV2Calibration(judgeId: string = DEFAULT_JUDGE_ID): Promise<{
   source: V2ModuleSource;
   dbSchema: string | null;
   meta: V2CalibrationMeta;
@@ -425,21 +421,21 @@ export async function loadV2Calibration(): Promise<{
 }> {
   const dbSchema = resolveDbSchema();
   const [dbLabels, dbSnapshots] = await Promise.all([
-    readDbCalibrationLabels(),
-    readDbCalibrationSnapshots(),
+    readDbCalibrationLabels(judgeId),
+    readDbCalibrationSnapshots(judgeId),
   ]);
   if (dbLabels && dbLabels.length > 0) {
     return {
       source: 'db',
       dbSchema,
-      meta: computeCalibrationMetrics(dbLabels),
+      meta: computeCalibrationMetrics(dbLabels, { judgeId }),
       labels: dbLabels,
       snapshots: dbSnapshots,
     };
   }
   const demoLabels = (BUNDLED_SNAPSHOT.calibration?.demo_labels ?? []) as V2CalibrationLabel[];
   const demoMeta = demoLabels.length > 0
-    ? computeCalibrationMetrics(demoLabels)
+    ? computeCalibrationMetrics(demoLabels, { judgeId })
     : BUNDLED_SNAPSHOT.rubric_meta;
   return {
     source: 'snapshot',
@@ -455,7 +451,10 @@ async function persistCalibrationSnapshotTx(
   judgeId: string,
 ): Promise<{ meta: V2CalibrationMeta; snapshotId: string }> {
   const rows = await tx<Record<string, any>>(
-    `select * from lab_v2_calibration_labels where split in ('dev', 'val') order by updated_at desc`,
+    `select * from lab_v2_calibration_labels
+     where split in ('dev', 'val') and judge_id = $1
+     order by updated_at desc`,
+    [judgeId],
   );
   const labels: V2CalibrationLabel[] = rows.map((r) => ({
     label_id: String(r.label_id),
@@ -501,7 +500,7 @@ export async function saveCalibrationLabel(
   label: V2CalibrationLabel,
 ): Promise<{ ok: true; label: V2CalibrationLabel; meta: V2CalibrationMeta; snapshot_id: string }> {
   return withTransaction(async (tx) => {
-    await tx(
+    const upserted = await tx<{ label_id: string }>(
       `insert into lab_v2_calibration_labels (
         label_id, case_id, split, rule_key, judge_id, jt_pass, judge_pass,
         expected_note, sample_origin, source_ref, updated_at
@@ -513,7 +512,8 @@ export async function saveCalibrationLabel(
         expected_note = excluded.expected_note,
         sample_origin = excluded.sample_origin,
         source_ref = excluded.source_ref,
-        updated_at = now()`,
+        updated_at = now()
+      returning label_id`,
       [
         label.label_id,
         label.case_id,
@@ -528,7 +528,11 @@ export async function saveCalibrationLabel(
       ],
     );
     const { meta, snapshotId } = await persistCalibrationSnapshotTx(tx, label.judge_id);
-    return { ok: true, label, meta, snapshot_id: snapshotId };
+    const savedLabel: V2CalibrationLabel = {
+      ...label,
+      label_id: upserted[0]?.label_id ?? label.label_id,
+    };
+    return { ok: true, label: savedLabel, meta, snapshot_id: snapshotId };
   });
 }
 
@@ -572,56 +576,48 @@ export async function loadV2Triage(): Promise<{
   let promotedSource: V2ModuleSource = 'snapshot';
 
   if (process.env.LAB_CRON_PAUSED !== '1') {
-    try {
-      const dRows = await q<Record<string, any>>(
-        `select * from lab_v2_triage_decisions where split in ('dev', 'val') order by updated_at desc limit 200`,
-      );
-      if (dRows.length > 0) {
-        decisionsSource = 'db';
-        decisions = dRows.map((r) => ({
-          decision_id: String(r.decision_id),
-          case_id: String(r.case_id),
-          split: r.split as 'dev' | 'val',
-          candidate_id: String(r.candidate_id ?? ''),
-          failure_tag: String(r.failure_tag ?? ''),
-          jt_pass: Boolean(r.jt_pass),
-          expected_note: String(r.expected_note ?? ''),
-          rule_key: String(r.rule_key ?? '__overall__'),
-          judge_pass: r.judge_pass === null || r.judge_pass === undefined ? null : Boolean(r.judge_pass),
-          source_origin: r.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox',
-          synced_calibration_label_id: r.synced_calibration_label_id ? String(r.synced_calibration_label_id) : null,
-          created_at: r.created_at ? String(r.created_at) : undefined,
-          updated_at: r.updated_at ? String(r.updated_at) : undefined,
-        }));
-      }
-    } catch {
-      decisions = [];
+    const dRows = await q<Record<string, any>>(
+      `select * from lab_v2_triage_decisions where split in ('dev', 'val') order by updated_at desc limit 200`,
+    );
+    if (dRows.length > 0) {
+      decisionsSource = 'db';
+      decisions = dRows.map((r) => ({
+        decision_id: String(r.decision_id),
+        case_id: String(r.case_id),
+        split: r.split as 'dev' | 'val',
+        candidate_id: String(r.candidate_id ?? ''),
+        failure_tag: String(r.failure_tag ?? ''),
+        jt_pass: Boolean(r.jt_pass),
+        expected_note: String(r.expected_note ?? ''),
+        rule_key: String(r.rule_key ?? '__overall__'),
+        judge_pass: r.judge_pass === null || r.judge_pass === undefined ? null : Boolean(r.judge_pass),
+        source_origin: r.source_origin === 'badcase_import' ? 'badcase_import' : 'sandbox',
+        synced_calibration_label_id: r.synced_calibration_label_id ? String(r.synced_calibration_label_id) : null,
+        created_at: r.created_at ? String(r.created_at) : undefined,
+        updated_at: r.updated_at ? String(r.updated_at) : undefined,
+      }));
     }
-    try {
-      const pRows = await q<Record<string, any>>(
-        `select * from lab_v2_promoted_cases where target_split in ('dev', 'val') order by created_at desc limit 200`,
-      );
-      if (pRows.length > 0) {
-        promotedSource = 'db';
-        promotedCases = pRows.map((r) => ({
-          case_id: String(r.case_id),
-          target_split: r.target_split as 'dev' | 'val',
-          source_kind: r.source_kind === 'badcase_import' ? 'badcase_import' : 'triage_promoted',
-          source_ref: String(r.source_ref ?? ''),
-          failure_tag: String(r.failure_tag ?? ''),
-          scenario: String(r.scenario ?? 'general'),
-          locale: String(r.locale ?? 'zh'),
-          risk: r.risk === 'high' ? 'high' : 'normal',
-          title: String(r.title ?? ''),
-          text_sha256: String(r.text_sha256 ?? ''),
-          draft_json: (r.draft_json ?? {}) as Record<string, unknown>,
-          expected_note: String(r.expected_note ?? ''),
-          source_consent_verified: Boolean(r.source_consent_verified),
-          created_at: r.created_at ? String(r.created_at) : undefined,
-        }));
-      }
-    } catch {
-      promotedCases = [];
+    const pRows = await q<Record<string, any>>(
+      `select * from lab_v2_promoted_cases where target_split in ('dev', 'val') order by created_at desc limit 200`,
+    );
+    if (pRows.length > 0) {
+      promotedSource = 'db';
+      promotedCases = pRows.map((r) => ({
+        case_id: String(r.case_id),
+        target_split: r.target_split as 'dev' | 'val',
+        source_kind: r.source_kind === 'badcase_import' ? 'badcase_import' : 'triage_promoted',
+        source_ref: String(r.source_ref ?? ''),
+        failure_tag: String(r.failure_tag ?? ''),
+        scenario: String(r.scenario ?? 'general'),
+        locale: String(r.locale ?? 'zh'),
+        risk: r.risk === 'high' ? 'high' : 'normal',
+        title: String(r.title ?? ''),
+        text_sha256: String(r.text_sha256 ?? ''),
+        draft_json: (r.draft_json ?? {}) as Record<string, unknown>,
+        expected_note: String(r.expected_note ?? ''),
+        source_consent_verified: Boolean(r.source_consent_verified),
+        created_at: r.created_at ? String(r.created_at) : undefined,
+      }));
     }
   }
 
@@ -771,10 +767,6 @@ export async function promoteTriageCase(
 export async function importBadcaseToTriage(
   badcase: V2BadcaseNormalized,
 ): Promise<{ ok: true; promoted: V2PromotedCase; decision_id: string } | { ok: false; error: string; status: number }> {
-  const bundledHashes = collectBundledCaseHashes();
-  if (bundledHashes.has(badcase.text_sha256)) {
-    return { ok: false, error: `duplicate_case_contamination:${badcase.text_sha256.slice(0, 12)}`, status: 409 };
-  }
   const draft = buildPromotedCaseDraft({
     target_split: badcase.target_split,
     source_kind: 'badcase_import',
@@ -787,6 +779,10 @@ export async function importBadcaseToTriage(
     turns: badcase.turns,
     expected_note: badcase.expected_note,
   });
+  const bundledHashes = collectBundledCaseHashes();
+  if (bundledHashes.has(draft.text_sha256)) {
+    return { ok: false, error: `duplicate_case_contamination:${draft.text_sha256.slice(0, 12)}`, status: 409 };
+  }
   return withTransaction(async (tx) => {
     const existing = await tx<{ case_id: string }>(
       `select case_id from lab_v2_promoted_cases where text_sha256 = $1 or case_id = $2 limit 1`,

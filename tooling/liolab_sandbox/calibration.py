@@ -67,16 +67,20 @@ def validate_calibration_label(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _confusion_metrics(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
+def _confusion_metrics_with_raw(pairs: list[tuple[bool, bool]]) -> tuple[dict[str, Any], float | None, float | None]:
     tp = sum(1 for jt, judge in pairs if jt and judge)
     fn = sum(1 for jt, judge in pairs if jt and not judge)
     tn = sum(1 for jt, judge in pairs if not jt and not judge)
     fp = sum(1 for jt, judge in pairs if not jt and judge)
     n = tp + fn + tn + fp
 
-    tpr = round(tp / (tp + fn), 4) if (tp + fn) > 0 else None
-    tnr = round(tn / (tn + fp), 4) if (tn + fp) > 0 else None
-    balanced_accuracy = round((tpr + tnr) / 2.0, 4) if (tpr is not None and tnr is not None) else None
+    raw_tpr = tp / (tp + fn) if (tp + fn) > 0 else None
+    raw_tnr = tn / (tn + fp) if (tn + fp) > 0 else None
+    tpr = round(raw_tpr, 4) if raw_tpr is not None else None
+    tnr = round(raw_tnr, 4) if raw_tnr is not None else None
+    balanced_accuracy = (
+        round((raw_tpr + raw_tnr) / 2.0, 4) if (raw_tpr is not None and raw_tnr is not None) else None
+    )
 
     if n == 0:
         kappa: float | None = None
@@ -90,17 +94,30 @@ def _confusion_metrics(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
         else:
             kappa = round((po - pe) / (1.0 - pe), 4)
 
-    return {
-        "n": n,
-        "tp": tp,
-        "fp": fp,
-        "tn": tn,
-        "fn": fn,
-        "tpr": tpr,
-        "tnr": tnr,
-        "balanced_accuracy": balanced_accuracy,
-        "cohens_kappa": kappa,
-    }
+    return (
+        {
+            "n": n,
+            "tp": tp,
+            "fp": fp,
+            "tn": tn,
+            "fn": fn,
+            "tpr": tpr,
+            "tnr": tnr,
+            "balanced_accuracy": balanced_accuracy,
+            "cohens_kappa": kappa,
+        },
+        raw_tpr,
+        raw_tnr,
+    )
+
+
+def _confusion_metrics(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
+    metrics, _, _ = _confusion_metrics_with_raw(pairs)
+    return metrics
+
+
+def _format_threshold_value(raw_value: float, rounded_value: float, threshold: float) -> str:
+    return f"{raw_value:.6f}" if rounded_value >= threshold else f"{rounded_value:.4f}"
 
 
 def compute_calibration_metrics(
@@ -122,19 +139,26 @@ def compute_calibration_metrics(
     signed_rows = [r for r in normalized if r["sample_origin"] == "jt_signed"]
     demo_rows = [r for r in normalized if r["sample_origin"] == "synthetic_demo"]
 
-    # Always compute overall statistics over the active set; gate checks require signed JT count when require_signed=True.
-    overall_pairs = [(r["jt_pass"], r["judge_pass"]) for r in normalized]
-    metrics = _confusion_metrics(overall_pairs)
+    # When require_signed=True and signed rows exist, strictly isolate metrics and gate checks to signed_rows.
+    # Show synthetic_demo statistics only when zero signed rows exist, keeping demo_uncalibrated and gate blocked.
+    if require_signed:
+        active_rows = signed_rows if signed_rows else demo_rows
+    else:
+        active_rows = normalized if signed_rows or not demo_rows else demo_rows
+    excluded_demo_count = len(demo_rows) if (require_signed and signed_rows and demo_rows) else 0
+
+    overall_pairs = [(r["jt_pass"], r["judge_pass"]) for r in active_rows]
+    metrics, raw_tpr, raw_tnr = _confusion_metrics_with_raw(overall_pairs)
 
     per_rule: dict[str, dict[str, Any]] = {}
     for spec in RUBRIC_CHECKS:
         rk = spec["key"]
-        r_pairs = [(r["jt_pass"], r["judge_pass"]) for r in normalized if r["rule_key"] == rk]
+        r_pairs = [(r["jt_pass"], r["judge_pass"]) for r in active_rows if r["rule_key"] == rk]
         per_rule[rk] = {
             "label": spec["label"],
             **_confusion_metrics(r_pairs),
         }
-    overall_only_pairs = [(r["jt_pass"], r["judge_pass"]) for r in normalized if r["rule_key"] == "__overall__"]
+    overall_only_pairs = [(r["jt_pass"], r["judge_pass"]) for r in active_rows if r["rule_key"] == "__overall__"]
     if overall_only_pairs:
         per_rule["__overall__"] = {
             "label": "整条综合判定",
@@ -148,23 +172,29 @@ def compute_calibration_metrics(
         blocking_reasons.append(f"insufficient_jt_signed_samples:{len(signed_rows)}<{min_samples}")
     if len(signed_rows) == 0 and len(demo_rows) > 0:
         blocking_reasons.append("synthetic_demo_only_not_jt_signed")
-    if metrics["tpr"] is None:
+    if raw_tpr is None or metrics["tpr"] is None:
         blocking_reasons.append("tpr_undefined_no_positive_samples")
-    elif metrics["tpr"] < min_tpr:
-        blocking_reasons.append(f"tpr_below_threshold:{metrics['tpr']:.4f}<{min_tpr:.2f}")
-    if metrics["tnr"] is None:
+    elif raw_tpr < min_tpr:
+        blocking_reasons.append(
+            f"tpr_below_threshold:{_format_threshold_value(raw_tpr, metrics['tpr'], min_tpr)}<{min_tpr:.2f}"
+        )
+    if raw_tnr is None or metrics["tnr"] is None:
         blocking_reasons.append("tnr_undefined_no_negative_samples")
-    elif metrics["tnr"] < min_tnr:
-        blocking_reasons.append(f"tnr_below_threshold:{metrics['tnr']:.4f}<{min_tnr:.2f}")
+    elif raw_tnr < min_tnr:
+        blocking_reasons.append(
+            f"tnr_below_threshold:{_format_threshold_value(raw_tnr, metrics['tnr'], min_tnr)}<{min_tnr:.2f}"
+        )
 
-    calibrated = len(blocking_reasons) == 0
+    demo_only = len(signed_rows) == 0 and len(demo_rows) > 0
+    calibrated = (len(blocking_reasons) == 0) and not demo_only
+    excluded_note = f"（已排除 synthetic_demo={excluded_demo_count} 条）" if excluded_demo_count > 0 else ""
     if calibrated:
         status = "calibrated"
         gate_note = (
             f"已通过 JT 黄金集校准（n={metrics['n']}，签字={len(signed_rows)}，"
-            f"TPR={metrics['tpr']:.2%}，TNR={metrics['tnr']:.2%}，Kappa={metrics['cohens_kappa']}）。"
+            f"TPR={metrics['tpr']:.2%}，TNR={metrics['tnr']:.2%}，Kappa={metrics['cohens_kappa']}）{excluded_note}。"
         )
-    elif len(signed_rows) == 0 and len(demo_rows) > 0:
+    elif demo_only:
         status = "demo_uncalibrated"
         gate_note = (
             f"演示示例集（synthetic_demo={len(demo_rows)} 条，真实 JT 签字 0/{min_samples}）："
@@ -173,7 +203,7 @@ def compute_calibration_metrics(
     else:
         status = "uncalibrated"
         gate_note = (
-            f"未达校准门禁（n={metrics['n']}，JT 签字={len(signed_rows)}/{min_samples}）："
+            f"未达校准门禁（n={metrics['n']}，JT 签字={len(signed_rows)}/{min_samples}）{excluded_note}："
             f"阻断原因 {', '.join(blocking_reasons)}。"
         )
 

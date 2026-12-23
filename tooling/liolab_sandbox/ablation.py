@@ -102,7 +102,7 @@ def evaluate_candidate_guardrails(
             blocked_reasons.append(f"blocked_goodhart:hard_accuracy_regression({hard_delta:.1f})")
 
     is_calibrated = bool(
-        calibration_meta.get("calibrated") and calibration_meta.get("promotion_eligible", True)
+        calibration_meta.get("calibrated") and calibration_meta.get("promotion_eligible", False)
         if isinstance(calibration_meta, dict)
         else False
     )
@@ -301,9 +301,12 @@ def run_ablation_pruning(
         delta_chars = int(rm["prompt_chars"] - full_metrics["prompt_chars"])
         delta_penalty = round(rm["complexity_penalty"] - full_metrics["complexity_penalty"], 2)
 
-        if delta_hard > 0 or delta_safety > 0:
+        if delta_safety < 0:
+            verdict = "keep"
+            reason = "保留：移除将导致安全红线穿孔（安全退化严禁删减）。"
+        elif delta_safety >= 0 and delta_hard >= 0 and (delta_hard > 0 or delta_safety > 0):
             verdict = "beneficial_removal"
-            reason = "移除该补丁后硬准确性或安全零穿孔反而上升，建议优先删减。"
+            reason = "移除该补丁后硬准确性或安全零穿孔反而上升（且无硬准确/安全退化），建议优先删减。"
             prunable_ids.append(patch.patch_id)
             total_chars_saved += patch.chars
             total_penalty_saved += max(0.0, -delta_penalty)

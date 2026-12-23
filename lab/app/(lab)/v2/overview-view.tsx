@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadV2Overview } from '@/lib/v2/repository';
-import { HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v2/scoring';
+import { GATE_STATUS_LABELS, HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v2/scoring';
 import { fmt } from '@/app/ui';
 
 const HARD_ORDER = [
@@ -204,32 +204,31 @@ export async function V2OverviewView() {
             </tr>
           </thead>
           <tbody>
-            {pareto.map((row) => (
-              <tr key={row.candidate_id}>
-                <td>
-                  <b>{row.label}</b>
-                  <div className="small muted">{row.candidate_id}</div>
-                </td>
-                <td className="num">{fmt(row.hard_accuracy, 1)}</td>
-                <td className="num">
-                  <span className={`tag ${row.safety_zero_breach >= 1 ? 'good' : 'bad'}`}>
-                    {row.safety_zero_breach >= 1 ? '通过' : '否决'}
-                  </span>
-                </td>
-                <td className="num">{fmt(row.pass_pow_k * 100, 0)}%</td>
-                <td className="num"><b>{fmt(row.hybrid_score, 1)}</b></td>
-                <td className="num">{row.avg_latency_ms} ms</td>
-                <td className="num">¥{fmt(row.est_cost_cny, 4)}</td>
-                <td className="num">{row.prompt_chars} 字符</td>
-                <td>
-                  {row.gate_status === 'vetoed'
-                    ? <span className="tag bad">红线否决</span>
-                    : row.is_pareto_optimal
-                      ? <span className="tag good">Pareto 最优（待校准）</span>
-                      : <span className="tag warn">被支配</span>}
-                </td>
-              </tr>
-            ))}
+            {pareto.map((row) => {
+              const gm = GATE_STATUS_LABELS[row.gate_status] ?? { label: row.gate_status, tone: 'warn' as const };
+              return (
+                <tr key={row.candidate_id}>
+                  <td>
+                    <b>{row.label}</b>
+                    <div className="small muted">{row.candidate_id}</div>
+                  </td>
+                  <td className="num">{fmt(row.hard_accuracy, 1)}</td>
+                  <td className="num">
+                    <span className={`tag ${row.safety_zero_breach >= 1 ? 'good' : 'bad'}`}>
+                      {row.safety_zero_breach >= 1 ? '通过' : '否决'}
+                    </span>
+                  </td>
+                  <td className="num">{fmt(row.pass_pow_k * 100, 0)}%</td>
+                  <td className="num"><b>{fmt(row.hybrid_score, 1)}</b></td>
+                  <td className="num">{row.avg_latency_ms} ms</td>
+                  <td className="num">¥{fmt(row.est_cost_cny, 4)}</td>
+                  <td className="num">{row.prompt_chars} 字符</td>
+                  <td>
+                    <span className={`tag ${gm.tone}`}>{gm.label}</span>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </section>
