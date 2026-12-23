@@ -1,0 +1,47 @@
+package cn.go2china.android.shell
+
+import androidx.compose.runtime.*
+
+internal enum class AppDestination {
+    Trips, Toolkit, Me, Lio, Settings, Account, Help, Translate, Scan, Ride, Transport, Nearby, Roadbook,
+}
+
+/** Created once per authenticated session. Only the composer may consume a cross-page draft. */
+@Stable
+internal class AppNavigation(private val navigate: (AppDestination) -> Unit) {
+    var lioDraft by mutableStateOf<String?>(null)
+        private set
+    var tool by mutableStateOf<AppDestination?>(null)
+        private set
+    internal var fullScreenCount by mutableIntStateOf(0)
+
+    fun open(destination: AppDestination) {
+        when (destination) {
+            AppDestination.Translate, AppDestination.Scan, AppDestination.Ride, AppDestination.Transport,
+            AppDestination.Nearby, AppDestination.Roadbook -> {
+                tool = destination
+                navigate(AppDestination.Toolkit)
+            }
+            else -> navigate(destination)
+        }
+    }
+
+    fun ask(text: String) {
+        lioDraft = text
+        open(AppDestination.Lio)
+    }
+
+    fun consumeDraft() { lioDraft = null }
+    fun consumeTool() { tool = null }
+}
+
+internal val LocalAppNavigation = staticCompositionLocalOf<AppNavigation> { error("Missing app navigation") }
+
+@Composable
+internal fun ImmersivePage() {
+    val nav = LocalAppNavigation.current
+    DisposableEffect(nav) {
+        nav.fullScreenCount++
+        onDispose { nav.fullScreenCount-- }
+    }
+}
