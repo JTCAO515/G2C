@@ -51,6 +51,13 @@ internal enum class Page(val zh: String, val en: String, val hint: String = "", 
     fun title(zh: Boolean) = if (zh) this.zh else en
 }
 
+// Routability describes installed screens. Opening one does not grant permission to call a service.
+internal val todayRoutes = mapOf(
+    TodayTool.Ride to Page.Ride, TodayTool.Metro to Page.Metro, TodayTool.Cards to Page.Cards,
+    TodayTool.Face to Page.Face, TodayTool.Translate to Page.Translate, TodayTool.Nearby to Page.Nearby,
+    TodayTool.Scan to Page.Scan, TodayTool.Roadbook to Page.Roadbook,
+)
+
 internal class Route(
     val page: Page,
     val tool: Tool? = null,
@@ -70,6 +77,11 @@ internal class Toolkit(val client: HkClient, val language: String, val nav: AppN
     val path = mutableStateListOf<Route>()
     fun t(zh: String, en: String) = if (this.zh) zh else en
     fun back() { if (path.isNotEmpty()) path.removeAt(path.lastIndex) }
+    fun consumeTodayTool() {
+        val target = nav.takeTodayTool() ?: return
+        if (path.isEmpty()) open(todayRoutes.getValue(target))
+    }
+
     fun open(page: Page) {
         if (client.isCurrent()) path.add(Route(page))
     }
@@ -114,44 +126,49 @@ internal fun HkToolsScreen(client: HkClient, language: String, arrival: ToolkitA
         if (route == null) kit.Home(checklist) else {
             ImmersivePage()
             BackHandler(onBack = kit::back)
-            Column(Modifier.fillMaxSize()) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = kit::back) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, kit.t("返回", "Back"))
-                    }
-                    val title = route.tool?.let { kit.t(it.zh, it.en) } ?: route.page.title(kit.zh)
-                    Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                }
-                Column(Modifier.fillMaxSize().verticalScroll(route.scroll).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    with(kit) {
-                        when (route.page) {
-                            Page.Arrival -> if (checklist != null && route.arrivalKey == checklist.key) ArrivalSteps(checklist, route)
-                            Page.Metro -> MetroGuide()
-                            Page.Face -> FaceToFace()
-                            Page.Shop -> ShopNote()
-                            Page.Request -> ToolPage(route.tool!!, route.initial)
-                            Page.Currency -> ToolPage(Tool.Currency)
-                            Page.Menu -> ToolPage(Tool.Menu)
-                            Page.Essentials -> {
-                                Entry(t("按地名选择搜索中心", "Choose a centre by place name"),
-                                    t("使用打车地点搜索，无需定位", "Use taxi place search without device location")) {
-                                    request(Tool.TaxiSearch)
-                                }
-                                ToolPage(Tool.Nearby, mapOf(Field.Category to "atm") + route.initial)
-                            }
-                            Page.Scan, Page.Translate, Page.Nearby, Page.Transport, Page.Ride,
-                            Page.Roadbook, Page.Lookup -> Hub(route.page)
-                            else -> Guide(route.page)
+            ToolContent(kit, route, checklist)
+        }
+    }
+}
+
+@Composable
+internal fun ToolContent(kit: Toolkit, route: Route, checklist: Checklist? = null) {
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = kit::back) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, kit.t("返回", "Back"))
+            }
+            val title = route.tool?.let { kit.t(it.zh, it.en) } ?: route.page.title(kit.zh)
+            Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
+        Column(Modifier.fillMaxSize().verticalScroll(route.scroll).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            with(kit) {
+                when (route.page) {
+                    Page.Arrival -> if (checklist != null && route.arrivalKey == checklist.key) ArrivalSteps(checklist, route)
+                    Page.Metro -> MetroGuide()
+                    Page.Face -> FaceToFace()
+                    Page.Shop -> ShopNote()
+                    Page.Request -> ToolPage(route.tool!!, route.initial)
+                    Page.Currency -> ToolPage(Tool.Currency)
+                    Page.Menu -> ToolPage(Tool.Menu)
+                    Page.Essentials -> {
+                        Entry(t("按地名选择搜索中心", "Choose a centre by place name"),
+                            t("使用打车地点搜索，无需定位", "Use taxi place search without device location")) {
+                            request(Tool.TaxiSearch)
                         }
+                        ToolPage(Tool.Nearby, mapOf(Field.Category to "atm") + route.initial)
                     }
+                    Page.Scan, Page.Translate, Page.Nearby, Page.Transport, Page.Ride,
+                    Page.Roadbook, Page.Lookup -> Hub(route.page)
+                    else -> Guide(route.page)
                 }
             }
         }
     }
 }
 
-private val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport, Page.Roadbook, Page.Nearby)
+internal val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport, Page.Roadbook, Page.Nearby)
 
 @Composable
 private fun Toolkit.Home(checklist: Checklist?) {

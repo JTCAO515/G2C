@@ -14,6 +14,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.luminance
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.lio.HkLioScreen
 import cn.go2china.android.hk.lio.LioWire
@@ -22,6 +24,8 @@ import cn.go2china.android.hk.me.walletKey
 import cn.go2china.android.hk.tools.picks.PickWishes
 import cn.go2china.android.hk.tools.HkToolsScreen
 import cn.go2china.android.hk.tools.ToolkitArrival
+import cn.go2china.android.hk.tools.Toolkit
+import cn.go2china.android.hk.tools.ToolContent
 import cn.go2china.android.hk.trips.HkTripsScreen
 import cn.go2china.android.hk.trips.TripFailure
 import cn.go2china.android.hk.trips.TripTimeline
@@ -118,7 +122,10 @@ internal fun HkShell(
                         when (route) {
                             AppDestination.Account -> account { if (client != null) back() }
                             AppDestination.Help -> SupportScreen(zh, nav.isProbe)
-                            AppDestination.Trips -> HkTripsScreen(checkNotNull(journey), language) { tripTimeline(journey, it) }
+                            AppDestination.Trips -> {
+                                HkTripsScreen(checkNotNull(journey), language) { tripTimeline(journey, it) }
+                                TodayToolHost(checkNotNull(client), language, probeLabel)
+                            }
                             AppDestination.Settings, AppDestination.Toolkit -> {
                                 PickWishes(checkNotNull(client), checkNotNull(journey).target, ::walletKey) {
                                     if (route == AppDestination.Toolkit) {
@@ -153,4 +160,24 @@ internal fun tripTimeline(client: HkClient, version: Int): TripTimeline {
     val page = LioWire.decodeTimeline(reply.body, version = version, session = client)
     val completed = page.messages.filter { it.status == "completed" }.map { it.messageId to it.text }
     return TripTimeline(client, version, page.conversationId, completed)
+}
+
+// Keep the loaded itinerary and scroll position alive while a Today shortcut is open.
+// Popping its last page closes the dialog without navigating through Toolkit home.
+@Composable
+private fun TodayToolHost(client: HkClient, language: String, probeLabel: String?) {
+    val nav = LocalAppNavigation.current
+    val kit = remember(client, language, nav) { Toolkit(client, language, nav) }
+    LaunchedEffect(kit, nav.todayTool) { kit.consumeTodayTool() }
+    DisposableEffect(nav) { onDispose { nav.takeTodayTool() } }
+    val route = kit.path.lastOrNull() ?: return
+    Dialog(onDismissRequest = kit::back,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding().imePadding()) {
+                if (probeLabel != null) DemoLabel(probeLabel, Modifier.align(Alignment.CenterHorizontally))
+                key(route) { ToolContent(kit, route) }
+            }
+        }
+    }
 }

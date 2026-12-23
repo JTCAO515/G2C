@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cn.go2china.android.R
 import cn.go2china.android.hk.trips.map.*
+import cn.go2china.android.hk.tools.todayRoutes
 import cn.go2china.android.shell.*
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -62,6 +64,11 @@ internal fun Today(
                 }
             }
             PlumButton(if (zh) "出发" else "Let’s go") { onStop(day, next) }
+            if (next.zh.containsHan()) {
+                TextButton({ show(next) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(if (zh) "出示下一站中文卡" else "Show next stop in Chinese")
+                }
+            }
         }
     } else {
         Paper {
@@ -89,17 +96,18 @@ internal fun Today(
             } else PlumButton(if (zh) "查看行程" else "See itinerary", click = itinerary)
         }
     }
-    QuickTools(zh) { if (next != null && next.zh.containsHan()) show(next) else onHotel(city) }
+    QuickTools(zh)
     if (day != null) {
         SectionTitle(if (arrival) (if (zh) "抵达日安排" else "Arrival plans") else if (zh) "今天稍后" else "Later today")
         val later = if (arrival) day.stops else remaining.drop(1)
         if (later.isEmpty()) Hint(if (zh) "今天稍后没有其他安排" else "Nothing else planned for later today")
         later.forEach { stop -> StopRow(stop, zh, false) { onStop(day, stop) } }
-        OutlinedButton({ onHotel(city) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Icon(Icons.Default.Home, null)
-            Spacer(Modifier.width(8.dp))
-            Text(if (zh) "回酒店 · 中文出示卡" else "Back to hotel · Chinese card")
-        }
+    }
+    // Keep the original hotel-card path available even when there is no stop today.
+    OutlinedButton({ onHotel(city) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Icon(Icons.Default.Home, null)
+        Spacer(Modifier.width(8.dp))
+        Text(if (zh) "回酒店 · 中文出示卡" else "Back to hotel · Chinese card")
     }
     Row(Modifier.fillMaxWidth()) {
         TextButton(alerts, Modifier.weight(1f)) { Text(if (zh) "行程提醒" else "Reminders") }
@@ -107,31 +115,45 @@ internal fun Today(
     }
 }
 
+// LioTripsQuickToolItem.resolve, build 105: Talk has one slot, preferring Face to Face.
+internal fun todayShortcuts(available: Set<TodayTool>): List<TodayTool> = listOf(
+    TodayTool.Ride, TodayTool.Metro, TodayTool.Cards,
+    if (TodayTool.Face in available) TodayTool.Face else TodayTool.Translate,
+    TodayTool.Nearby, TodayTool.Scan, TodayTool.Roadbook,
+).filter { it in available }.take(4)
+
 @Composable
-internal fun QuickTools(zh: Boolean, showCard: (() -> Unit)? = null) {
+internal fun QuickTools(zh: Boolean) {
     val nav = LocalAppNavigation.current
     val colors = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { SectionTitle(if (zh) "此刻用得上" else "Useful right now") }
         TextButton({ nav.open(AppDestination.Toolkit) }) { Text(if (zh) "全部工具 ›" else "All tools ›") }
     }
-    val tools = listOf(
-        Triple(R.drawable.tf105f_ride, if (zh) "打车" else "Ride", AppDestination.Ride),
-        Triple(R.drawable.tf105f_rail, if (zh) "交通" else "Transit", AppDestination.Transport),
-        Triple(R.drawable.tf105f_card, if (zh) "出示卡" else "Show card", AppDestination.Toolkit),
-        Triple(R.drawable.tf105f_talk, if (zh) "翻译" else "Translate", AppDestination.Translate),
-    )
+    val tools = todayShortcuts(todayRoutes.keys)
     val columns = if (LocalDensity.current.fontScale > 1.15f) 2 else 4
     tools.chunked(columns).forEach { row ->
         Row(Modifier.fillMaxWidth()) {
-            for ((icon, label, destination) in row) {
-                Column(Modifier.weight(1f).clickable(role = Role.Button) {
-                    if (destination == AppDestination.Toolkit && showCard != null) showCard()
-                    else nav.open(destination)
+            for (tool in row) {
+                Column(Modifier.weight(1f).heightIn(min = 56.dp).clickable(role = Role.Button) {
+                    nav.openToday(tool)
                 }.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(painterResource(icon), null, Modifier.size(26.dp), tint = colors.onSurface)
-                    Text(label, fontSize = 12.sp, color = colors.primary, textAlign = TextAlign.Center)
+                    val icon = when (tool) {
+                        TodayTool.Ride -> R.drawable.tf105f_ride
+                        TodayTool.Metro -> R.drawable.tf105f_rail
+                        TodayTool.Cards -> R.drawable.tf105f_card
+                        TodayTool.Face, TodayTool.Translate -> R.drawable.tf105f_talk
+                        else -> null
+                    }
+                    val size = Modifier.size(26.dp)
+                    if (icon != null) Icon(painterResource(icon), null, size, tint = colors.onSurface)
+                    else Icon(when (tool) {
+                        TodayTool.Nearby -> Icons.Default.Place
+                        TodayTool.Scan -> Icons.Default.Search
+                        else -> Icons.AutoMirrored.Filled.List
+                    }, null, size, tint = colors.onSurface)
+                    Text(tool.title(zh), fontSize = 12.sp, color = colors.primary, textAlign = TextAlign.Center)
                 }
             }
         }

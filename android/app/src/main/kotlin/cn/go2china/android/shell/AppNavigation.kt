@@ -6,9 +6,27 @@ internal enum class AppDestination {
     Trips, Toolkit, Me, Lio, Settings, Account, Help, Translate, Scan, Ride, Transport, Nearby, Roadbook,
 }
 
+/** Today opens an existing page over Trips, independent of Toolkit's six home shortcuts. */
+internal enum class TodayTool(val zh: String, val en: String) {
+    Ride("打车", "Ride"), Metro("地铁", "Metro"), Cards("出示卡", "Show card"),
+    Face("翻译", "Translate"), Translate("翻译", "Translate"),
+    Nearby("附近", "Nearby"), Scan("扫一扫", "Scan"), Roadbook("路书", "Roadbook");
+
+    fun title(chinese: Boolean) = if (chinese) zh else en
+}
+
 /** Created once per authenticated session. Only the composer may consume a cross-page draft. */
 @Stable
 internal class AppNavigation(val isProbe: Boolean = false, private val navigate: (AppDestination) -> Unit) {
+    var todayTool by mutableStateOf<TodayTool?>(null)
+        private set
+
+    fun openToday(tool: TodayTool) {
+        if (todayTool == null) todayTool = tool
+    }
+
+    fun takeTodayTool(): TodayTool? = todayTool.also { todayTool = null }
+
     var lioDraft by mutableStateOf<String?>(null)
         private set
     var tool by mutableStateOf<AppDestination?>(null)
@@ -24,6 +42,7 @@ internal class AppNavigation(val isProbe: Boolean = false, private val navigate:
     internal var fullScreenCount by mutableIntStateOf(0)
 
     fun open(destination: AppDestination) {
+        todayTool = null
         when (destination) {
             AppDestination.Translate, AppDestination.Scan, AppDestination.Ride, AppDestination.Transport,
             AppDestination.Nearby, AppDestination.Roadbook -> {
