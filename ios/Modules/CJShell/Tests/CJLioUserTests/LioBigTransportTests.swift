@@ -232,3 +232,71 @@ struct LioHubPackTests {
         #expect(hub.terminalNote(terminal, .english) == terminal.noteZh)
     }
 }
+
+struct LioBigTransportThreeTabTests {
+    @Test func tabsAreExactlyMetroFlightTrainWithoutCompareOrHubs() {
+        #expect(LioBigTransportTab.allCases == [.metro, .flight, .train])
+        #expect(LioBigTransportTab.allCases.map(\.rawValue) == ["metro", "flight", "train"])
+        #expect(LioBigTransportTab(rawValue: "compare") == nil)
+        #expect(LioBigTransportTab(rawValue: "hubs") == nil)
+        #expect(LioBigTransportTab(rawValue: "lookup") == nil)
+    }
+
+    @Test func resolvesDeepLinksAndLegacyTabsSafely() {
+        #expect(LioBigTransportTab.resolveInitial(tab: nil, flight: nil, train: nil, from: "", to: "") == (.metro, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: nil, flight: nil, train: nil, from: "上海", to: "") == (.metro, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: nil, flight: nil, train: nil, from: "上海", to: "北京") == (.train, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "metro", flight: nil, train: nil, from: "", to: "") == (.metro, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "flight", flight: nil, train: nil, from: "", to: "") == (.flight, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "train", flight: nil, train: nil, from: "", to: "") == (.train, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "rail", flight: nil, train: nil, from: "", to: "") == (.train, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "lookup", flight: "MU5102", train: nil, from: "", to: "") == (.flight, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "lookup", flight: nil, train: "G1", from: "", to: "") == (.train, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "compare", flight: nil, train: nil, from: "", to: "") == (.train, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: "hubs", flight: nil, train: nil, from: "", to: "") == (.flight, true))
+        #expect(LioBigTransportTab.resolveInitial(tab: "hubs", flight: nil, train: "G1", from: "", to: "") == (.train, true))
+        #expect(LioBigTransportTab.resolveInitial(tab: nil, flight: "MU5102", train: nil, from: "", to: "") == (.flight, false))
+        #expect(LioBigTransportTab.resolveInitial(tab: nil, flight: nil, train: "D312", from: "", to: "") == (.train, false))
+    }
+
+    @Test func resolvesDefaultMetroAndHubCities() throws {
+        #expect(LioBigTransportCityResolver.resolveMetroCity(from: "上海").id == "shanghai")
+        #expect(LioBigTransportCityResolver.resolveMetroCity(from: "Xi'an").id == "xian")
+        #expect(LioBigTransportCityResolver.resolveMetroCity(from: "北京", preferred: "chengdu").id == "chengdu")
+        #expect(LioBigTransportCityResolver.resolveMetroCity(from: "").id == "beijing")
+
+        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/LioTransportHubsDraft.v1.json")
+        let pack = try #require(LioHubPack.decode(Data(contentsOf: fixture)))
+        #expect(LioBigTransportCityResolver.resolveHubCityID(from: "上海", to: "北京", in: pack) == "shanghai")
+        #expect(LioBigTransportCityResolver.resolveHubCityID(from: "", to: "成都", in: pack) == "chengdu")
+        #expect(LioBigTransportCityResolver.resolveHubCityID(from: "西安", to: "昆明", preferred: "shenzhen", in: pack) == "shenzhen")
+        #expect(LioBigTransportCityResolver.resolveHubCityID(from: "西安", to: "昆明", in: pack) == "beijing")
+    }
+
+    @Test func transportThreeTabCopyCoversAllSevenLanguages() {
+        for language in LioLanguage.allCases {
+            let names = LioBigTransportTab.allCases.map { $0.name(language) }
+            #expect(names.allSatisfy { !$0.isEmpty }, "\(language.bcp47)")
+            #expect(Set(names).count == 3, "\(language.bcp47): \(names)")
+            #expect(!LioBigTransportCopy.pageTitle(language).isEmpty)
+            #expect(!LioBigTransportCopy.routeHeading(.flight, language).isEmpty)
+            #expect(!LioBigTransportCopy.routeHeading(.rail, language).isEmpty)
+            #expect(!LioBigTransportCopy.searchCTA(.flight, language).isEmpty)
+            #expect(!LioBigTransportCopy.searchCTA(.rail, language).isEmpty)
+            #expect(!LioBigTransportCopy.flightStatusHeading(language).isEmpty)
+            #expect(!LioBigTransportCopy.trainLookupHeading(language).isEmpty)
+            #expect(!LioBigTransportCopy.metroSwitchCity(language).isEmpty)
+            #expect(!LioBigTransportCopy.metroFindStation(language).isEmpty)
+            #expect(!LioBigTransportCopy.metroFullScreen(language).isEmpty)
+            #expect(!LioBigTransportCopy.metroInterchanges(language).isEmpty)
+            #expect(LioBigTransportCopy.metroGuideItems(language).count == 3)
+            #expect(!LioBigTransportCopy.hubCardTitle(kind: .airport, language).isEmpty)
+            #expect(!LioBigTransportCopy.hubCardTitle(kind: .rail, language).isEmpty)
+            #expect(!LioBigTransportCopy.hubCardTitle(kind: nil, language).isEmpty)
+        }
+        // English and Chinese exact tab names.
+        #expect(LioBigTransportTab.allCases.map { $0.name(.english) } == ["Metro", "Flight", "Train"])
+        #expect(LioBigTransportTab.allCases.map { $0.name(.chinese) } == ["地铁", "航班", "火车"])
+    }
+}

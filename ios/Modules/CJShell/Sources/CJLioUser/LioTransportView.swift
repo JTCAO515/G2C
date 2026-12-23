@@ -1,60 +1,57 @@
 #if os(iOS)
 import SwiftUI
 
-/// Intercity transport search (#1519): enter two cities and a date, compare trains, flights and buses,
-/// then book outside the app. Behind `G2CTransportEnabled`, hidden by default.
-struct LioTransportView: View {
-    private enum Field: Hashable { case from, to }
+/// Structured booking hand-off descriptor for intercity routes, keeping the booking slot decoupled so future
+/// direct airline/rail ticketing providers can plug in without restructuring the route view.
+struct LioTransportBookingIntent: Equatable, Sendable {
+    let mode: LioTransportMode
+    let query: LioTransportQuery
+    let links: [LioTransportBookingLink]
+    let showsDisclosure: Bool
 
+    static func make(mode: LioTransportMode, query: LioTransportQuery, language: LioLanguage) -> Self {
+        let links = LioTransportLinks.booking(mode, query: query, language: language)
+        return Self(
+            mode: mode,
+            query: query,
+            links: links,
+            showsDisclosure: LioTransportCopy.showsDisclosure(links)
+        )
+    }
+}
+
+/// Standalone route search page kept for direct reuse. Inside `LioBigTransportView`, `Flight` and `Train`
+/// embed `LioTransportRouteSection` directly so each tab has one scroll surface without a legacy Compare view.
+struct LioTransportView: View {
     let language: LioLanguage
     let service: LioTransportService
-    @Environment(\.lioTaxiEntry) private var taxiEntry
-    @Environment(\.lioTransportRelay) private var relay
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var fromText = ""
-    @State private var toText = ""
-    @State private var date = Date()
-    @State private var problem: LioTransportQuery.Problem?
-    @State private var pending: LioTransportQuery?
-    @State private var result: LioTransportResult?
-    @State private var failure: LioTransportRelayFailure?
-    @State private var mode = LioTransportMode.rail
-    @State private var driverHub: LioTransportHub?
-    @FocusState private var focus: Field?
+    let fixedMode: LioTransportMode
+    @State private var fromText: String
+    @State private var toText: String
+    @State private var date: Date
 
-    /// `from` and `to` fill the two city fields when a route opens the page (#1724); nothing is searched until
-    /// the traveller taps search.
     init(language: LioLanguage, service: LioTransportService, from: String = "", to: String = "",
-         date: LioTripDay? = nil) {
+         date: LioTripDay? = nil, fixedMode: LioTransportMode = .rail) {
         self.language = language
         self.service = service
+        self.fixedMode = fixedMode
         _fromText = State(initialValue: from)
         _toText = State(initialValue: to)
-        // #1739: the next trip day from the travel profile, else today.
-        if let date { _date = State(initialValue: date.start()) }
+        _date = State(initialValue: date?.start() ?? Date())
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                form
-                if let problem {
-                    Text(problem.message(language))
-                        .foregroundStyle(LioTheme.danger)
-                        .accessibilityIdentifier("lio.transport.problem")
-                }
-                if pending != nil {
-                    ProgressView(language.text("Comparing…", "正在比较…"))
-                        .frame(maxWidth: .infinity)
-                }
-                if let failure {
-                    Text(failure.message(language))
-                        .accessibilityIdentifier("lio.transport.failed")
-                }
-                if let result, pending == nil {
-                    results(result)
-                }
-                Text(LioTransportCopy.footer(result != nil && pending == nil ? mode : nil, language))
+                LioTransportRouteSection(
+                    language: language,
+                    service: service,
+                    mode: fixedMode,
+                    fromText: $fromText,
+                    toText: $toText,
+                    date: $date
+                )
+                Text(LioTransportCopy.footer(fixedMode, language))
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.transport.footer")
@@ -64,13 +61,75 @@ struct LioTransportView: View {
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
-        .navigationTitle(language.text("Transport", "大交通"))
+        .lioPageCanvas()
+        .navigationTitle(LioBigTransportCopy.pageTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .environment(\.calendar, LioTransportQuery.calendar)
         .environment(\.timeZone, LioTransportQuery.calendar.timeZone)
+    }
+}
+
+/// Mode-scoped route search + booking + tips + linked airports/stations (no cross-mode Compare switcher).
+struct LioTransportRouteSection: View {
+    let language: LioLanguage
+    let service: LioTransportService
+    let mode: LioTransportMode
+    @Binding var fromText: String
+    @Binding var toText: String
+    @Binding var date: Date
+    var hubPack: LioHubPack? = nil
+    var onOpenHub: ((LioTransportHub) -> Void)? = nil
+
+    @Environment(\.lioTransportRelay) private var relay
+    @State private var problem: LioTransportQuery.Problem?
+    @State private var pending: LioTransportQuery?
+    @State private var result: LioTransportResult?
+    @State private var failure: LioTransportRelayFailure?
+    @State private var driverHub: LioTransportHub?
+
+    private var previewQuery: LioTransportQuery? {
+        try? LioTransportQuery.make(from: fromText, to: toText, date: date).get()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            sectionHeader
+            LioTransportSearchForm(
+                language: language,
+                mode: mode,
+                fromText: $fromText,
+                toText: $toText,
+                date: $date,
+                isSearching: pending != nil,
+                onSubmit: search
+            )
+            if result == nil, pending == nil, let previewQuery {
+                LioTransportBookingCard(
+                    language: language,
+                    intent: LioTransportBookingIntent.make(mode: mode, query: previewQuery, language: language),
+                    compact: true
+                )
+            }
+            searchFeedback
+            if let result, pending == nil {
+                LioTransportRouteResults(
+                    language: language,
+                    mode: mode,
+                    result: result,
+                    hubPack: hubPack,
+                    driverHub: $driverHub,
+                    onOpenHub: onOpenHub
+                )
+            }
+        }
         .sheet(item: $driverHub) { hub in
-            LioDriverSign(language: language, nameZH: hub.nameZH, nameEN: hub.driverNameEN,
-                          requestZH: hub.driverRequestZH, identifierPrefix: "lio.transport.driver")
+            LioDriverSign(
+                language: language,
+                nameZH: hub.nameZH,
+                nameEN: hub.driverNameEN,
+                requestZH: hub.driverRequestZH,
+                identifierPrefix: "lio.transport.driver"
+            )
         }
         .task(id: pending) {
             guard let pending else { return }
@@ -78,103 +137,184 @@ struct LioTransportView: View {
                 let found = try await service.upgraded(with: relay).search(pending)
                 guard !Task.isCancelled, self.pending == pending else { return }
                 result = found
-                mode = Self.preferredMode(found)
             } catch {
                 guard !Task.isCancelled, self.pending == pending else { return }
                 failure = (error as? LioTransportRelayFailure) ?? .unavailable
-                // Keep the booking links, tips and stations on screen even when the search fails.
                 result = .guideOnly(for: pending)
-                mode = .rail
             }
             self.pending = nil
         }
     }
 
-    // MARK: Form
+    private var sectionHeader: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            Text(LioBigTransportCopy.routeHeading(mode, language))
+                .font(.headline)
+                .foregroundStyle(LioTheme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text(LioBigTransportCopy.routeSubtitle(mode, language))
+                .font(.subheadline)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
 
-    private var form: some View {
+    @ViewBuilder private var searchFeedback: some View {
+        if let problem {
+            let message = problem.message(language)
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(LioTheme.danger)
+                .accessibilityIdentifier("lio.transport.problem")
+                .lioStateNotice(.error, title: message, identifier: "lio.transport.problem")
+        }
+        if pending != nil {
+            ProgressView(LioBigTransportCopy.searching(mode, language))
+                .frame(maxWidth: .infinity)
+        }
+        if let failure {
+            let message = failure.message(language)
+            Text(message)
+                .font(.subheadline)
+                .accessibilityIdentifier("lio.transport.failed")
+                .lioStateNotice(failure == .offline ? .offline : .error, title: message, identifier: "lio.transport.failed")
+        }
+    }
+
+    private func search() {
+        failure = nil
+        switch LioTransportQuery.make(from: fromText, to: toText, date: date) {
+        case .success(let routeQuery):
+            problem = nil
+            result = nil
+            pending = routeQuery
+        case .failure(let reason):
+            problem = reason
+        }
+    }
+}
+
+// MARK: - Search Form
+
+private struct LioTransportSearchForm: View {
+    private enum Field: Hashable { case from, to }
+
+    let language: LioLanguage
+    let mode: LioTransportMode
+    @Binding var fromText: String
+    @Binding var toText: String
+    @Binding var date: Date
+    let isSearching: Bool
+    let onSubmit: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @FocusState private var focus: Field?
+
+    var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
-                VStack(spacing: LioTheme.Spacing.xs) {
-                    cityField(language.text("From", "出发"), text: $fromText, field: .from,
-                              id: "lio.transport.from")
-                    Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth)
-                    cityField(language.text("To", "到达"), text: $toText, field: .to, id: "lio.transport.to")
-                }
-                Button {
-                    swap(&fromText, &toText)
-                } label: {
-                    Image(systemName: "arrow.up.arrow.down")
-                        .font(.body.weight(.semibold))
-                        .frame(width: 44, height: 44)
-                        .background(LioTheme.surfaceSunken, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(language.text("Swap cities", "交换出发和到达"))
-                .accessibilityIdentifier("lio.transport.swap")
+            cityInputs
+            dateRow
+            cityChips
+            Button(LioBigTransportCopy.searchCTA(mode, language)) {
+                focus = nil
+                onSubmit()
             }
-            // At accessibility sizes the label sits above the date (#2680); beside it, it broke one letter per line.
-            let dateLayout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
-                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
-            dateLayout {
-                Text(language.text("Date", "日期"))
-                    .accessibilityHidden(true)
-                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                DatePicker(language.text("Date", "日期"), selection: $date,
-                           in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
-                           displayedComponents: [.date])
-                    .labelsHidden()
-                    .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
-                    .accessibilityIdentifier("lio.transport.date")
-            }
-            .frame(minHeight: 44)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    ForEach(LioTransportCity.all) { city in
-                        Button(city.name(in: language)) { pick(city) }
-                            .buttonStyle(.plain)
-                            .font(.subheadline)
-                            .padding(.horizontal, LioTheme.Spacing.sm)
-                            .frame(minHeight: 44)
-                            .background(LioTheme.surfaceSunken, in: Capsule())
-                            .accessibilityIdentifier("lio.transport.city.\(city.id)")
-                    }
-                }
-                .padding(.trailing, LioTheme.Spacing.lg)
-            }
-            // R1 (#2680): the row fades at its trailing edge, so a cut-off chip reads as "more to scroll".
-            .mask {
-                HStack(spacing: 0) {
-                    Rectangle()
-                    LinearGradient(colors: [LioTheme.ink, LioTheme.ink.opacity(0)], startPoint: .leading, endPoint: .trailing)
-                        .frame(width: LioTheme.Spacing.lg)
-                }
-            }
-            // The page's one main action, in the shared primary style like the other tools (G7).
-            Button(language.text("Compare trains, flights and buses", "比较火车、飞机和大巴"), action: compare)
             .buttonStyle(LioPrimaryButtonStyle())
-            .disabled(pending != nil)
-            .accessibilityIdentifier("lio.transport.compare")
+            .disabled(isSearching)
+            .accessibilityIdentifier("lio.transport.search")
         }
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private var cityInputs: some View {
+        HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+            VStack(spacing: LioTheme.Spacing.xs) {
+                cityField(LioBigTransportCopy.fromLabel(language), text: $fromText, field: .from, id: "lio.transport.from")
+                Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth)
+                cityField(LioBigTransportCopy.toLabel(language), text: $toText, field: .to, id: "lio.transport.to")
+            }
+            Button {
+                swap(&fromText, &toText)
+            } label: {
+                Image(systemName: "arrow.up.arrow.down")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 44, height: 44)
+                    .background(LioTheme.surfaceSunken, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(LioBigTransportCopy.swapCitiesLabel(language))
+            .accessibilityIdentifier("lio.transport.swap")
+        }
+    }
+
+    private var dateRow: some View {
+        let dateLayout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+        return dateLayout {
+            Text(LioBigTransportCopy.dateLabel(language))
+                .accessibilityHidden(true)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+            DatePicker(
+                LioBigTransportCopy.dateLabel(language),
+                selection: $date,
+                in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
+                displayedComponents: [.date]
+            )
+            .labelsHidden()
+            .environment(\.locale, language.locale)
+            .accessibilityIdentifier("lio.transport.date")
+        }
+        .frame(minHeight: 44)
+    }
+
+    private var cityChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                ForEach(LioTransportCity.all) { city in
+                    Button(city.name(in: language)) { pick(city) }
+                        .buttonStyle(.plain)
+                        .font(.subheadline)
+                        .padding(.horizontal, LioTheme.Spacing.sm)
+                        .frame(minHeight: 44)
+                        .background(LioTheme.surfaceSunken, in: Capsule())
+                        .accessibilityIdentifier("lio.transport.city.\(city.id)")
+                }
+            }
+            .padding(.trailing, LioTheme.Spacing.lg)
+        }
+        .mask {
+            HStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(colors: [LioTheme.ink, LioTheme.ink.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: LioTheme.Spacing.lg)
+            }
+        }
     }
 
     private func cityField(_ label: String, text: Binding<String>, field: Field, id: String) -> some View {
-        let prompt = field == .from ? language.text("City, e.g. Shanghai", "城市，例如上海")
-            : language.text("City, e.g. Beijing", "城市，例如北京")
+        let prompt = field == .from
+            ? LioBigTransportCopy.fromPlaceholder(language)
+            : LioBigTransportCopy.toPlaceholder(language)
         return HStack(spacing: LioTheme.Spacing.sm) {
             Text(label)
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
-                .frame(minWidth: 40, alignment: .leading)
+                .frame(minWidth: 46, alignment: .leading)
             TextField(prompt, text: text)
                 .focused($focus, equals: field)
                 .textInputAutocapitalization(.words)
                 .autocorrectionDisabled()
                 .submitLabel(field == .from ? .next : .search)
-                .onSubmit { field == .from ? (focus = .to) : compare() }
+                .onSubmit {
+                    if field == .from {
+                        focus = .to
+                    } else {
+                        focus = nil
+                        onSubmit()
+                    }
+                }
                 .frame(minHeight: 44)
                 .accessibilityIdentifier(id)
         }
@@ -189,146 +329,135 @@ struct LioTransportView: View {
             if toText.isEmpty { focus = .to }
         }
     }
+}
 
-    private func compare() {
-        focus = nil
-        failure = nil
-        switch LioTransportQuery.make(from: fromText, to: toText, date: date) {
-        case .success(let query):
-            problem = nil
-            result = nil
-            pending = query
-        case .failure(let reason):
-            problem = reason
-        }
-    }
+// MARK: - Results & Booking Slot
 
-    private static func preferredMode(_ result: LioTransportResult) -> LioTransportMode {
-        LioTransportMode.allCases.first { !result.result(for: $0).options.isEmpty } ?? .rail
-    }
+private struct LioTransportRouteResults: View {
+    let language: LioLanguage
+    let mode: LioTransportMode
+    let result: LioTransportResult
+    let hubPack: LioHubPack?
+    @Binding var driverHub: LioTransportHub?
+    let onOpenHub: ((LioTransportHub) -> Void)?
 
-    // MARK: Results
+    var body: some View {
+        let modeResult = result.result(for: mode)
+        let bookingIntent = LioTransportBookingIntent.make(mode: mode, query: result.query, language: language)
+        let (from, to, day) = (result.query.from, result.query.to, result.query.day)
+        let routeTitle = language == .chinese
+            ? "\(from.nameZH) → \(to.nameZH) · \(day)"
+            : "\(from.nameEN) → \(to.nameEN) · \(day)"
 
-    @ViewBuilder private func results(_ result: LioTransportResult) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            let (from, to, day) = (result.query.from, result.query.to, result.query.day)
-            Text(language.text("\(from.nameEN) → \(to.nameEN) · \(day)", "\(from.nameZH) → \(to.nameZH) · \(day)"))
+            Text(routeTitle)
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             if result.isSample {
-                Label(language.text("Sample data for preview", "预览示例数据"), systemImage: "testtube.2")
+                Label(LioBigTransportCopy.sampleDataLabel(language), systemImage: "testtube.2")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.transport.sample")
             }
-            let tabs = LioTransportModeTabs.stacks(at: dynamicTypeSize)
-                ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xs))
-                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
-            tabs {
-                ForEach(LioTransportMode.allCases) { item in
-                    modeTab(item, result.result(for: item))
-                }
-            }
-            modeSection(mode, result: result)
-        }
-    }
-
-    private func modeTab(_ item: LioTransportMode, _ modeResult: LioTransportModeResult) -> some View {
-        let selected = item == mode
-        return Button { mode = item } label: {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                Label(item.name(language), systemImage: item.symbol)
-                    .font(.subheadline.weight(.semibold))
-                Text(summary(modeResult))
-                    .font(.caption)
-                    .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.inkSecondary)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.ink)
-            .frame(maxWidth: .infinity, minHeight: 56, alignment: .topLeading)
-            .padding(LioTheme.Spacing.xs)
-            .background(selected ? LioTheme.vermilion : LioTheme.surface,
-                        in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityIdentifier(item.identifier)
-    }
-
-    private func summary(_ modeResult: LioTransportModeResult) -> String {
-        switch modeResult {
-        case .options(let options) where options.isEmpty:
-            return language.text("None found", "没有班次")
-        case .options:
-            var parts: [String] = []
-            if let fastest = modeResult.fastestMinutes { parts.append(LioTransportFormat.duration(fastest, language)) }
-            if let lowest = modeResult.lowestPriceMinor { parts.append(LioTransportFormat.from(lowest, language)) }
-            return parts.joined(separator: " · ")
-        case .guideOnly:
-            return language.text("How to book", "购票指引")
-        case .unavailable:
-            return language.text("Unavailable now", "暂时查不到")
-        }
-    }
-
-    @ViewBuilder private func modeSection(_ mode: LioTransportMode, result: LioTransportResult) -> some View {
-        let modeResult = result.result(for: mode)
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            switch modeResult {
-            case .options(let options):
-                if options.isEmpty {
-                    Text(language.text("No direct services found for this day.", "这一天没有找到直达班次。"))
-                }
-                ForEach(options) { option in
-                    NavigationLink {
-                        LioTransportOptionDetail(language: language, option: option, query: result.query,
-                                                 driverHub: $driverHub)
-                    } label: {
-                        LioTransportOptionCard(language: language, option: option)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("lio.transport.option.\(option.number)")
-                }
-            case .guideOnly:
-                Text(guideOnlyText(mode))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("lio.transport.guide-only")
-            case .unavailable:
-                Text(language.text("This can't be checked right now. You can still look it up and book below.",
-                                   "暂时查不到，可以直接用下方链接查看和订票。"))
-            }
+            optionsSection(modeResult)
             Text(mode.availabilityNote(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
-            LioTransportBookingButtons(language: language, mode: mode, query: result.query)
-            if LioTransportCopy.showsDisclosure(LioTransportLinks.booking(mode, query: result.query, language: language)) {
-                Text(LioTransportCopy.disclosure(language))
-                    .font(.footnote)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .accessibilityIdentifier("lio.transport.disclosure")
-            }
+            LioTransportBookingCard(language: language, intent: bookingIntent, compact: false)
             LioTransportTips(language: language, mode: mode)
-            LioTransportHubList(language: language, mode: mode, query: result.query, driverHub: $driverHub)
+            LioTransportHubList(
+                language: language,
+                mode: mode,
+                route: result.query,
+                hubPack: hubPack,
+                driverHub: $driverHub,
+                onOpenHub: onOpenHub
+            )
         }
     }
 
-    private func guideOnlyText(_ mode: LioTransportMode) -> String {
-        switch mode {
-        case .rail:
-            language.text("Check train times, seats and prices on 12306 or Trip.com, then book there with your passport.",
-                          "在 12306 或 Trip.com 查车次、余票和票价，再用护照订票。")
-        case .flight:
-            language.text("Compare flights and prices on Trip.com, then book there with your passport.",
-                          "在 Trip.com 比较航班和票价，再用护照订票。")
-        case .bus:
-            language.text("Bus times aren't online in English. Buy at the intercity bus station with your passport.",
-                          "大巴班次没有英文线上渠道，请凭护照到城际客运站购票。")
+    @ViewBuilder private func optionsSection(_ modeResult: LioTransportModeResult) -> some View {
+        switch modeResult {
+        case .options(let options):
+            if options.isEmpty {
+                Text(LioBigTransportCopy.noDirectServices(language))
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            ForEach(options) { option in
+                NavigationLink {
+                    LioTransportOptionDetail(
+                        language: language,
+                        option: option,
+                        route: result.query,
+                        driverHub: $driverHub
+                    )
+                } label: {
+                    LioTransportOptionCard(language: language, option: option)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.transport.option.\(option.number)")
+            }
+        case .guideOnly:
+            Text(LioBigTransportCopy.guideOnlyText(mode, language))
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("lio.transport.guide-only")
+        case .unavailable:
+            Text(LioBigTransportCopy.modeUnavailableText(language))
+                .font(.subheadline)
+                .foregroundStyle(LioTheme.inkSecondary)
         }
     }
 }
 
-// MARK: - Pieces
+/// Booking hand-off container ready for future airline/rail ticketing APIs to slot directly into this surface.
+private struct LioTransportBookingCard: View {
+    let language: LioLanguage
+    let intent: LioTransportBookingIntent
+    let compact: Bool
+
+    var body: some View {
+        if !intent.links.isEmpty {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                    Text(compact
+                         ? LioBigTransportCopy.quickBookingHeading(intent.mode, language)
+                         : LioBigTransportCopy.bookingHeading(intent.mode, language))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.ink)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Text(routeSummary)
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                }
+                LioTransportBookingButtons(
+                    language: language,
+                    mode: intent.mode,
+                    links: intent.links,
+                    prominentPrimary: !compact
+                )
+                if intent.showsDisclosure {
+                    Text(LioTransportCopy.disclosure(language))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.transport.disclosure")
+                }
+            }
+            .padding(compact ? LioTheme.Spacing.sm : LioTheme.Spacing.md)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        }
+    }
+
+    private var routeSummary: String {
+        let from = intent.query.from.name(in: language)
+        let to = intent.query.to.name(in: language)
+        let day = intent.query.day
+        return "\(from) → \(to) · \(day)"
+    }
+}
+
+// MARK: - Option Cards & Detail
 
 private struct LioTransportOptionCard: View {
     let language: LioLanguage
@@ -360,63 +489,34 @@ private struct LioTransportOptionCard: View {
             Text(option.departure.name(in: language) + " → " + option.arrival.name(in: language))
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
-            if language == .english {
+            if language != .chinese {
                 Text(option.departure.nameZH + " → " + option.arrival.nameZH)
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 }
 
 private struct LioTransportOptionDetail: View {
     let language: LioLanguage
     let option: LioTransportOption
-    let query: LioTransportQuery
+    let route: LioTransportQuery
     @Binding var driverHub: LioTransportHub?
-    @Environment(\.lioTaxiEntry) private var taxiEntry
 
     var body: some View {
+        let links = LioTransportLinks.booking(option.mode, query: route, language: language)
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text([option.number, option.carrier(language)].compactMap { $0 }.joined(separator: " · "))
-                        .font(LioTheme.display(.title2).weight(.bold))
-                        .accessibilityAddTraits(.isHeader)
-                    stop(option.departTime, option.departure)
-                    Label(LioTransportFormat.duration(option.durationMinutes, language), systemImage: "clock")
-                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                    stop(LioTransportFormat.arrival(option, language),
-                         option.arrival)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel(LioTransportFormat.arrivalSpoken(option, language)
-                                            + language.text(", ", "，") + option.arrival.name(in: language))
-                }
-                .padding(LioTheme.Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                if !option.fares.isEmpty {
-                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                        ForEach(option.fares, id: \.self) { fare in
-                            HStack {
-                                Text(fare.className(language))
-                                Spacer()
-                                Text(LioTransportFormat.price(fare.priceMinor)).font(.headline)
-                            }
-                            .frame(minHeight: 32)
-                        }
-                    }
-                    .padding(LioTheme.Spacing.md)
-                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                }
+                summaryCard
+                if !option.fares.isEmpty { faresCard }
                 Text(option.mode.availabilityNote(language))
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                LioTransportBookingButtons(language: language, mode: option.mode, query: query)
-                if LioTransportCopy.showsDisclosure(LioTransportLinks.booking(option.mode, query: query,
-                                                                               language: language)) {
+                LioTransportBookingButtons(language: language, mode: option.mode, links: links, prominentPrimary: true)
+                if LioTransportCopy.showsDisclosure(links) {
                     Text(LioTransportCopy.disclosure(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -437,6 +537,41 @@ private struct LioTransportOptionDetail: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    private var summaryCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text([option.number, option.carrier(language)].compactMap { $0 }.joined(separator: " · "))
+                .font(LioTheme.display(.title2).weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+            stop(option.departTime, option.departure)
+            Label(LioTransportFormat.duration(option.durationMinutes, language), systemImage: "clock")
+                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            stop(LioTransportFormat.arrival(option, language), option.arrival)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(
+                    LioTransportFormat.arrivalSpoken(option, language)
+                    + language.text(", ", "，") + option.arrival.name(in: language)
+                )
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private var faresCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            ForEach(option.fares, id: \.self) { fare in
+                HStack {
+                    Text(fare.className(language))
+                    Spacer()
+                    Text(LioTransportFormat.price(fare.priceMinor)).font(.headline)
+                }
+                .frame(minHeight: 32)
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
     private func stop(_ time: String, _ hub: LioTransportHub) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
             Text(time).font(LioTheme.display(.title3).weight(.semibold)).frame(minWidth: 64, alignment: .leading)
@@ -453,27 +588,29 @@ private struct LioTransportOptionDetail: View {
 private struct LioTransportBookingButtons: View {
     let language: LioLanguage
     let mode: LioTransportMode
-    let query: LioTransportQuery
+    let links: [LioTransportBookingLink]
+    var prominentPrimary: Bool = true
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        let links = LioTransportLinks.booking(mode, query: query, language: language)
         if !links.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 ForEach(Array(links.enumerated()), id: \.offset) { index, link in
+                    let isPrimary = prominentPrimary && index == 0
                     Button { openURL(link.url) } label: {
                         HStack {
-                            Text(language.text("Book on \(link.provider.label(language))",
-                                               "去 \(link.provider.label(language)) 订票"))
-                                .font(.headline)
+                            Text(LioBigTransportCopy.bookOnProvider(link.provider.label(language), language))
+                                .font(prominentPrimary ? .headline : .subheadline.weight(.semibold))
                             Spacer()
                             Image(systemName: "arrow.up.right.square").accessibilityHidden(true)
                         }
-                        .foregroundStyle(index == 0 ? LioTheme.onVermilion : LioTheme.ink)
+                        .foregroundStyle(isPrimary ? LioTheme.onVermilion : LioTheme.ink)
                         .padding(.horizontal, LioTheme.Spacing.md)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(index == 0 ? LioTheme.vermilion : LioTheme.surface,
-                                    in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                        .frame(maxWidth: .infinity, minHeight: prominentPrimary ? 48 : 44)
+                        .background(
+                            isPrimary ? LioTheme.vermilion : LioTheme.surfaceSunken,
+                            in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                        )
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.transport.book.\(mode.rawValue).\(index)")
@@ -483,49 +620,68 @@ private struct LioTransportBookingButtons: View {
     }
 }
 
-/// Stations (trains, buses) or airports (flights) in both cities, each with "show the driver" and, when the
-/// hub has a coordinate and the taxi tool is enabled, "taxi there".
+// MARK: - Airports & Stations
+
 private struct LioTransportHubList: View {
     let language: LioLanguage
     let mode: LioTransportMode
-    let query: LioTransportQuery
+    let route: LioTransportQuery
+    let hubPack: LioHubPack?
     @Binding var driverHub: LioTransportHub?
+    let onOpenHub: ((LioTransportHub) -> Void)?
 
     var body: some View {
         if mode != .bus {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(mode == .flight ? language.text("Airports", "机场") : language.text("Main stations", "主要火车站"))
+                Text(mode == .flight ? LioBigTransportCopy.airportsHeading(language) : LioBigTransportCopy.stationsHeading(language))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                Text(language.text("Show a driver the Chinese name, or take a taxi there.", "可以把中文站名给司机看，或直接打车过去。"))
+                Text(LioBigTransportCopy.hubsHelper(language))
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
-                ForEach([query.from, query.to]) { city in
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(city.name(in: language))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .padding(.bottom, LioTheme.Spacing.xxs)
-                        let hubs = mode == .flight ? city.airports : city.stations
-                        ForEach(Array(hubs.enumerated()), id: \.element) { index, hub in
-                            if index > 0 { Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth) }
-                            LioTransportHubRow(language: language, hub: hub, driverHub: $driverHub)
-                        }
-                    }
-                    .padding(LioTheme.Spacing.md)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                ForEach([route.from, route.to]) { city in
+                    cityCard(city)
                 }
             }
         }
     }
+
+    private func cityCard(_ city: LioTransportCity) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(city.name(in: language))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioTheme.inkSecondary)
+                .padding(.bottom, LioTheme.Spacing.xxs)
+            let hubs = mode == .flight ? city.airports : city.stations
+            ForEach(Array(hubs.enumerated()), id: \.element) { index, hub in
+                if index > 0 { Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth) }
+                LioTransportHubRow(
+                    language: language,
+                    hub: hub,
+                    canOpenInfo: canOpenInfo(for: hub),
+                    driverHub: $driverHub,
+                    onOpenHub: onOpenHub
+                )
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private func canOpenInfo(for hub: LioTransportHub) -> Bool {
+        guard onOpenHub != nil, let hubPack else { return false }
+        if let code = hub.code, hubPack.airport(code: code) != nil { return true }
+        return hubPack.places.contains { $0.nameZh == hub.nameZH }
+    }
 }
 
-/// One station or airport: names on the left, "show the driver" and (with a coordinate) "taxi there" on the right.
 private struct LioTransportHubRow: View {
     let language: LioLanguage
     let hub: LioTransportHub
+    let canOpenInfo: Bool
     @Binding var driverHub: LioTransportHub?
+    let onOpenHub: ((LioTransportHub) -> Void)?
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     var body: some View {
@@ -541,17 +697,33 @@ private struct LioTransportHubRow: View {
                 }
             }
             Spacer(minLength: LioTheme.Spacing.xs)
+            if canOpenInfo, let onOpenHub {
+                Button { onOpenHub(hub) } label: { icon("info.circle") }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(hub.kind == .airport
+                        ? LioBigTransportCopy.airportInfoButton(language)
+                        : LioBigTransportCopy.stationInfoButton(language))
+                    .accessibilityIdentifier("lio.transport.hubinfo.\(hub.id)")
+            }
             Button { driverHub = hub } label: { icon("text.bubble") }
                 .buttonStyle(.plain)
                 .accessibilityLabel(language.text("Show the driver: \(hub.nameEN)", "给司机看：\(hub.nameZH)"))
                 .accessibilityIdentifier("lio.transport.driver.\(hub.id)")
             if let taxiEntry, let place = hub.taxiPlace {
                 NavigationLink {
-                    LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
-                                recentStore: taxiEntry.recentStore, destination: place)
+                    LioTaxiView(
+                        language: language,
+                        service: taxiEntry.service,
+                        tripPlaces: taxiEntry.tripPlaces,
+                        recentStore: taxiEntry.recentStore,
+                        destination: place
+                    )
                 } label: { icon("car.fill") }
                 .buttonStyle(.plain)
-                .accessibilityLabel(language.text(LioRideFeature.enabledInBuild ? "Ride to \(hub.nameEN)" : "Taxi to \(hub.nameEN)", "打车去\(hub.nameZH)"))
+                .accessibilityLabel(language.text(
+                    LioRideFeature.enabledInBuild ? "Ride to \(hub.nameEN)" : "Taxi to \(hub.nameEN)",
+                    "打车去\(hub.nameZH)"
+                ))
                 .accessibilityIdentifier("lio.transport.taxi.\(hub.id)")
             }
         }
@@ -567,7 +739,6 @@ private struct LioTransportHubRow: View {
     }
 }
 
-/// The departure stop of one service, with labelled actions (used on the detail page).
 private struct LioTransportHubActions: View {
     let language: LioLanguage
     let hub: LioTransportHub
@@ -586,8 +757,13 @@ private struct LioTransportHubActions: View {
                 .accessibilityIdentifier("lio.transport.detail.driver")
                 if let taxiEntry, let place = hub.taxiPlace {
                     NavigationLink {
-                        LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
-                                    recentStore: taxiEntry.recentStore, destination: place)
+                        LioTaxiView(
+                            language: language,
+                            service: taxiEntry.service,
+                            tripPlaces: taxiEntry.tripPlaces,
+                            recentStore: taxiEntry.recentStore,
+                            destination: place
+                        )
                     } label: {
                         action(language.ride("Ride there", "打车去"), symbol: "car.fill")
                     }
@@ -598,7 +774,7 @@ private struct LioTransportHubActions: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 
     private func action(_ title: String, symbol: String) -> some View {
@@ -625,9 +801,11 @@ private struct LioTransportTips: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    Text(language.text("Sources (checked \(LioTransportGuide.checkedOn))",
-                                       "来源（核对于 \(LioTransportGuide.checkedOn)）"))
-                        .font(.footnote.weight(.semibold))
+                    Text(language.text(
+                        "Sources (checked \(LioTransportGuide.checkedOn))",
+                        "来源（核对于 \(LioTransportGuide.checkedOn)）"
+                    ))
+                    .font(.footnote.weight(.semibold))
                     ForEach(LioTransportGuide.sources(for: mode), id: \.url) { source in
                         Link(source.name, destination: source.url).font(.footnote).lioExternalLink()
                     }
@@ -636,12 +814,12 @@ private struct LioTransportTips: View {
             }
             .padding(.top, LioTheme.Spacing.xs)
         } label: {
-            Text(language.text("Tips for foreign visitors", "外国人购票要点"))
+            Text(LioBigTransportCopy.tipsHeading(language))
                 .font(.headline)
                 .foregroundStyle(LioTheme.ink)
         }
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         .accessibilityIdentifier("lio.transport.tips")
     }
 }
