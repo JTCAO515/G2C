@@ -2,9 +2,11 @@
 import SwiftUI
 
 /// Lio's Picks (`For you / Hotels / Food / Sights`):
-/// - Upgraded light-glass capsule segmented control + serif city dropdown + scenario filters.
-/// - Hotels retain all 4 filter drawers (`City`, `Price & stars`, `Sort`, `Filters`) defaulting to Smart sort.
-/// - Renders a Hero recommendation card + differentiated alternative rows with dual-state image / editorial no-image cards.
+/// - Single top light-glass city pill + light-glass capsule segmented control.
+/// - Unified single-row light-glass filter capsules across Hotels (`Sort` / `Price` / `Lio Recommended` / `Search`),
+///   Food (`Cuisine` / `Sort` / `Lio Recommended`), and Sights (`Type` / `Duration` / `Sort` / `Lio Recommended`).
+/// - No duplicate City drawer and no empty star-rating placeholder.
+/// - Renders a Hero recommendation card + differentiated alternative rows with dual-state image / editorial covers.
 /// - Strictly isolates `Lio Recommended`, `Verified by Lio`, and `Best match for you`, never fabricating stars or verification.
 struct LioPicksView: View {
     let language: LioLanguage
@@ -27,8 +29,11 @@ struct LioPicksView: View {
     @State private var sort: LioPicksSort = .smart
     @State private var selectedKind: String?
     @State private var durationFilter: LioPicksNavigation.DurationFilter = .any
+    @State private var recommendedOnly = false
+    @State private var searchExpanded = false
     @State private var hotelSelection: LioStaySelection
     @State private var opened: LioPlaceCatalog.Entry?
+    @FocusState private var searchFocused: Bool
 
     init(
         language: LioLanguage,
@@ -115,6 +120,11 @@ struct LioPicksView: View {
         .onChange(of: category) { _, _ in
             selectedKind = nil
             durationFilter = .any
+            searchExpanded = false
+            searchFocused = false
+        }
+        .onChange(of: searchExpanded) { _, expanded in
+            searchFocused = expanded
         }
         .sheet(item: $opened) { entry in
             NavigationStack {
@@ -135,40 +145,14 @@ struct LioPicksView: View {
     }
 
     private func cityHeader(for resolvedCatalog: LioPicksCatalog) -> some View {
-        let cities = resolvedCatalog.cities(for: category)
-        return Menu {
-            Button {
-                selectedCity = nil
-            } label: {
-                HStack {
-                    Text(LioPicksCopy.allCities(language))
-                    if selectedCity == nil { Image(systemName: "checkmark") }
-                }
-            }
-            ForEach(cities) { city in
-                Button {
-                    selectedCity = city.id
-                } label: {
-                    HStack {
-                        Text(LioPicksCopy.cityLabel(id: city.id, language))
-                        if selectedCity == city.id { Image(systemName: "checkmark") }
-                    }
-                }
-            }
-        } label: {
-            HStack(spacing: 6) {
-                Text(LioPicksNavigation.cityLabel(id: selectedCity, language))
-                    .font(LioTheme.display(.title2).bold())
-                    .foregroundStyle(LioTheme.ink)
-                Image(systemName: "chevron.down")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .accessibilityHidden(true)
-            }
-            .frame(minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .accessibilityIdentifier("lio.picks.filters.city")
+        LioPicksGlassCityPill(
+            language: language,
+            activeCity: selectedCity,
+            availableCities: resolvedCatalog.cities(for: category),
+            identifier: "lio.picks.filters.city",
+            prominent: true,
+            onSelect: { selectedCity = $0 }
+        )
     }
 
     private var categoryBar: some View {
@@ -196,7 +180,7 @@ struct LioPicksView: View {
         }
     }
 
-    // MARK: - Hotels (4 Drawers + Hero + Alternatives)
+    // MARK: - Hotels (Unified 1-Row Light-Glass Capsules + Hero + Alternatives)
 
     @ViewBuilder private func hotelsContent(
         resolvedCatalog: LioPicksCatalog,
@@ -209,9 +193,30 @@ struct LioPicksView: View {
                 identifier: "lio.stay.library-empty"
             )
         } else {
-            hotelDrawers(resolvedCatalog: resolvedCatalog)
+            LioPicksHotelFilterBar(
+                language: language,
+                sort: $sort,
+                priceBand: $hotelSelection.filter.band,
+                recommendedOnly: $recommendedOnly,
+                searchTerm: hotelSelection.searchTerm,
+                searchExpanded: $searchExpanded
+            )
+            if searchExpanded || !hotelSelection.searchTerm.isEmpty {
+                LioPicksInlineSearchBar(
+                    language: language,
+                    keyword: $hotelSelection.keyword,
+                    focused: $searchFocused,
+                    onDone: {
+                        searchFocused = false
+                        if hotelSelection.searchTerm.isEmpty {
+                            searchExpanded = false
+                        }
+                    }
+                )
+            }
+            let effectiveSelection = syncedHotelSelection
             let shown = resolvedCatalog.hotelItems(
-                selection: hotelSelection,
+                selection: effectiveSelection,
                 language: language,
                 asOf: checkDate,
                 content: appContent,
@@ -228,115 +233,12 @@ struct LioPicksView: View {
         }
     }
 
-    private func hotelDrawers(resolvedCatalog: LioPicksCatalog) -> some View {
-        let cities = resolvedCatalog.cities(for: .hotels)
-        let city = cities.first { $0.id == hotelSelection.filter.city }
-        let all = LioPicksCopy.allFilter(language)
-        let budget = [hotelSelection.filter.band.map { LioPicksCopy.priceBand($0, language) }, hotelSelection.filter.minimumStar.map(starTitle)]
-            .compactMap { $0 }.joined(separator: " · ")
-        let smart = LioPicksSort.smart.title(language)
-        let name = LioPicksSort.name.title(language)
-        let picksLabel = LioPicksCopy.lioRecommended(language)
-        let extra = [hotelSelection.recommendedOnly ? picksLabel : "", hotelSelection.searchTerm]
-            .filter { !$0.isEmpty }.joined(separator: " · ")
-
-        return LioPlaceDrawers(prefix: "lio.stay.filters", options: [
-            (.city, "city", LioPicksCopy.city(language), city.map { LioPicksCopy.cityLabel(id: $0.id, language) } ?? all),
-            (.budget, "budget", LioPicksCopy.priceAndStars(language), budget.isEmpty ? all : budget),
-            (.sort, "sort", LioPicksCopy.sortLabel(language), hotelSelection.byName ? name : smart),
-            (.filters, "more", LioPicksCopy.filtersLabel(language), extra.isEmpty ? all : extra),
-        ], open: $hotelSelection.panel) { choice in
-            switch choice {
-            case .city:
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: LioTheme.Spacing.xs) {
-                        LioFilterChip(
-                            title: LioPicksCopy.allCities(language),
-                            selected: hotelSelection.filter.city == nil,
-                            identifier: "lio.stay.city.all"
-                        ) {
-                            hotelSelection.selectCity(nil)
-                            selectedCity = nil
-                        }
-                        ForEach(cities) { item in
-                            LioFilterChip(
-                                title: LioPicksCopy.cityLabel(id: item.id, language),
-                                selected: hotelSelection.filter.city == item.id,
-                                identifier: "lio.stay.city." + item.id
-                            ) {
-                                hotelSelection.selectCity(item.id)
-                                selectedCity = item.id
-                            }
-                        }
-                    }
-                }
-                .accessibilityIdentifier("lio.stay.city.options")
-            case .budget:
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(LioPicksCopy.guideRangesOnly(language))
-                        .font(.footnote)
-                        .foregroundStyle(LioTheme.inkSecondary)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: LioTheme.Spacing.xs) {
-                            LioFilterChip(
-                                title: LioPicksCopy.anyPrice(language),
-                                selected: hotelSelection.filter.band == nil,
-                                identifier: "lio.stay.band.any"
-                            ) { hotelSelection.filter.band = nil }
-                            ForEach(LioPlaceCatalog.PriceBand.allCases, id: \.rawValue) { band in
-                                LioFilterChip(
-                                    title: LioPicksCopy.priceBand(band, language),
-                                    selected: hotelSelection.filter.band == band,
-                                    identifier: "lio.stay.band." + band.rawValue
-                                ) { hotelSelection.filter.band = band }
-                            }
-                        }
-                    }
-                    if LioStayFilter.offersStars(in: resolvedCatalog.base) {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: LioTheme.Spacing.xs) {
-                                LioFilterChip(
-                                    title: LioPicksCopy.anyRating(language),
-                                    selected: hotelSelection.filter.minimumStar == nil,
-                                    identifier: "lio.stay.star.any"
-                                ) { hotelSelection.filter.minimumStar = nil }
-                                ForEach([3, 4, 5], id: \.self) { star in
-                                    LioFilterChip(
-                                        title: starTitle(star),
-                                        selected: hotelSelection.filter.minimumStar == star,
-                                        identifier: "lio.stay.star.\(star)"
-                                    ) { hotelSelection.filter.minimumStar = star }
-                                }
-                            }
-                        }
-                    } else {
-                        Text(LioPicksCopy.noStarInformation(language))
-                            .font(.footnote)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                    }
-                }
-            case .sort:
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    LioFilterChip(title: smart, selected: !hotelSelection.byName, identifier: "lio.stay.sort.smart") {
-                        hotelSelection.byName = false
-                        hotelSelection.panel = nil
-                    }
-                    LioFilterChip(title: name, selected: hotelSelection.byName, identifier: "lio.stay.sort.name") {
-                        hotelSelection.byName = true
-                        hotelSelection.panel = nil
-                    }
-                }
-            case .filters:
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    TextField(LioPicksCopy.hotelNamePlaceholder(language), text: $hotelSelection.keyword)
-                        .textFieldStyle(.roundedBorder)
-                        .accessibilityIdentifier("lio.stay.name")
-                    Toggle(picksLabel, isOn: $hotelSelection.recommendedOnly)
-                        .accessibilityIdentifier("lio.stay.picks")
-                    resetButton
-                }
-            }
-        }
+    private var syncedHotelSelection: LioStaySelection {
+        var copy = hotelSelection
+        copy.filter.city = selectedCity
+        copy.byName = (sort == .name)
+        copy.recommendedOnly = recommendedOnly
+        return copy
     }
 
     // MARK: - For You / Food / Sights
@@ -352,7 +254,16 @@ struct LioPicksView: View {
                 .foregroundStyle(LioTheme.ink)
                 .accessibilityAddTraits(.isHeader)
         } else {
-            sceneFilterStrip(for: resolvedCatalog)
+            LioPicksGeneralFilterBar(
+                language: language,
+                category: category,
+                kinds: resolvedCatalog.kindOptions(for: category, city: selectedCity),
+                showDuration: category == .sights && resolvedCatalog.offersVisitDuration(for: .sights, city: selectedCity),
+                selectedKind: $selectedKind,
+                durationFilter: $durationFilter,
+                sort: $sort,
+                recommendedOnly: $recommendedOnly
+            )
         }
 
         let baseItems = resolvedCatalog.items(
@@ -363,15 +274,13 @@ struct LioPicksView: View {
             asOf: checkDate,
             personalMatches: personalMatches
         )
-        let shown = baseItems.filter { item in
-            if let selectedKind, item.place.kind?.lowercased() != selectedKind.lowercased() {
-                return false
-            }
-            if category == .sights && !durationFilter.matches(visitMinutes: item.place.visitMinutes) {
-                return false
-            }
-            return true
-        }
+        let shown = LioPicksNavigation.filterGeneralItems(
+            baseItems,
+            category: category,
+            kind: selectedKind,
+            duration: durationFilter,
+            recommendedOnly: recommendedOnly
+        )
         if shown.isEmpty {
             emptyState(
                 title: LioPicksCopy.emptyPicksFiltered(language),
@@ -388,80 +297,6 @@ struct LioPicksView: View {
             return LioPicksCopy.topPicksIn(city: label, language)
         }
         return LioPicksCopy.curatedForYou(language)
-    }
-
-    private func sceneFilterStrip(for resolvedCatalog: LioPicksCatalog) -> some View {
-        let kinds = resolvedCatalog.kindOptions(for: category, city: selectedCity)
-        let showDuration = category == .sights && resolvedCatalog.offersVisitDuration(for: .sights, city: selectedCity)
-
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: LioTheme.Spacing.xs) {
-                if kinds.count > 1 {
-                    Menu {
-                        Button(LioPicksCopy.allTypes(language)) { selectedKind = nil }
-                        ForEach(kinds, id: \.self) { kind in
-                            Button(LioPicksCopy.kindLabel(kind, language)) { selectedKind = kind }
-                        }
-                    } label: {
-                        filterPillLabel(
-                            title: selectedKind.map { LioPicksCopy.kindLabel($0, language) }
-                                ?? (category == .food ? LioPicksCopy.cuisineLabel(language) : LioPicksCopy.typeLabel(language)),
-                            active: selectedKind != nil
-                        )
-                    }
-                    .accessibilityIdentifier("lio.picks.filters.kind")
-                }
-
-                if showDuration {
-                    Menu {
-                        ForEach(LioPicksNavigation.DurationFilter.allCases) { option in
-                            Button(option.title(language)) { durationFilter = option }
-                        }
-                    } label: {
-                        filterPillLabel(
-                            title: durationFilter == .any
-                                ? LioPicksCopy.durationLabel(language)
-                                : durationFilter.title(language),
-                            active: durationFilter != .any
-                        )
-                    }
-                    .accessibilityIdentifier("lio.picks.filters.duration")
-                }
-
-                Menu {
-                    ForEach(LioPicksSort.allCases, id: \.rawValue) { option in
-                        Button(option.title(language)) { sort = option }
-                    }
-                } label: {
-                    filterPillLabel(title: sort.title(language), active: sort != .smart)
-                }
-                .accessibilityIdentifier("lio.picks.filters.sort")
-            }
-        }
-    }
-
-    private func filterPillLabel(title: String, active: Bool) -> some View {
-        HStack(spacing: 4) {
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(active ? LioGlassPalette.selected : LioTheme.ink)
-            Image(systemName: "chevron.down")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(LioTheme.inkSecondary)
-                .accessibilityHidden(true)
-        }
-        .padding(.horizontal, 12)
-        .frame(minHeight: 36)
-        .background(
-            active ? LioGlassPalette.tint : LioTheme.surface,
-            in: Capsule()
-        )
-        .overlay {
-            Capsule()
-                .stroke(active ? LioGlassPalette.ink.opacity(0.45) : LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
-        }
-        .frame(minHeight: 44)
-        .contentShape(Capsule())
     }
 
     // MARK: - Hero + Alternatives
@@ -563,20 +398,244 @@ struct LioPicksView: View {
         }
     }
 
-    private func starTitle(_ star: Int) -> String {
-        LioPicksCopy.starAndUp(star, language)
-    }
-
     private var resetButton: some View {
         Button(LioPicksCopy.changeFilters(language)) {
             selectedCity = nil
             selectedKind = nil
             durationFilter = .any
             sort = .smart
+            recommendedOnly = false
+            searchExpanded = false
+            searchFocused = false
             hotelSelection = LioStaySelection()
         }
         .buttonStyle(LioSecondaryButtonStyle())
         .accessibilityIdentifier("lio.picks.reset")
+    }
+}
+
+/// Single-row light-glass filter capsules for Hotels: Sort / Price / Lio Recommended / Search (no star placeholder).
+private struct LioPicksHotelFilterBar: View {
+    let language: LioLanguage
+    @Binding var sort: LioPicksSort
+    @Binding var priceBand: LioPlaceCatalog.PriceBand?
+    @Binding var recommendedOnly: Bool
+    let searchTerm: String
+    @Binding var searchExpanded: Bool
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                Menu {
+                    ForEach(LioPicksSort.allCases, id: \.rawValue) { option in
+                        Button { sort = option } label: {
+                            HStack {
+                                Text(option.title(language))
+                                if sort == option { Image(systemName: "checkmark") }
+                            }
+                        }
+                    }
+                } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: sort.title(language),
+                        showsChevron: true,
+                        active: sort != .smart
+                    )
+                }
+                .accessibilityIdentifier("lio.stay.filters.sort")
+
+                Menu {
+                    Section {
+                        Button { priceBand = nil } label: {
+                            HStack {
+                                Text(LioPicksCopy.anyPrice(language))
+                                if priceBand == nil { Image(systemName: "checkmark") }
+                            }
+                        }
+                        ForEach(LioPlaceCatalog.PriceBand.allCases, id: \.rawValue) { band in
+                            Button { priceBand = band } label: {
+                                HStack {
+                                    Text(LioPicksCopy.priceBand(band, language))
+                                    if priceBand == band { Image(systemName: "checkmark") }
+                                }
+                            }
+                        }
+                    } footer: {
+                        Text(LioPicksCopy.guideRangesOnly(language))
+                    }
+                } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: priceBand.map { LioPicksCopy.priceBand($0, language) }
+                            ?? LioPicksCopy.priceLabel(language),
+                        showsChevron: true,
+                        active: priceBand != nil
+                    )
+                }
+                .accessibilityIdentifier("lio.stay.filters.budget")
+
+                Button { recommendedOnly.toggle() } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: LioPicksCopy.recommendedOnlyFilter(language),
+                        symbol: recommendedOnly ? "star.fill" : "star",
+                        active: recommendedOnly
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(recommendedOnly ? .isSelected : [])
+                .accessibilityIdentifier("lio.stay.picks")
+
+                Button { searchExpanded.toggle() } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: searchTerm.isEmpty ? LioPicksCopy.searchLabel(language) : searchTerm,
+                        symbol: "magnifyingglass",
+                        active: searchExpanded || !searchTerm.isEmpty
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(searchExpanded ? .isSelected : [])
+                .accessibilityIdentifier("lio.stay.filters.search")
+            }
+            .padding(.vertical, 1)
+        }
+        .accessibilityIdentifier("lio.picks.filters.bar")
+    }
+}
+
+/// Compact inline light-glass search field shown beneath the 1-row Hotels capsule bar when `Search` is tapped.
+private struct LioPicksInlineSearchBar: View {
+    let language: LioLanguage
+    @Binding var keyword: String
+    var focused: FocusState<Bool>.Binding
+    let onDone: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.subheadline)
+                .foregroundStyle(LioGlassPalette.muted)
+                .accessibilityHidden(true)
+            TextField(LioPicksCopy.hotelNamePlaceholder(language), text: $keyword)
+                .focused(focused)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .onSubmit(onDone)
+                .accessibilityIdentifier("lio.stay.name")
+            if !keyword.isEmpty {
+                Button { keyword = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(LioGlassPalette.muted)
+                        .frame(minWidth: 32, minHeight: 32)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(LioPicksCopy.clearSearchLabel(language))
+                .accessibilityIdentifier("lio.stay.search.clear")
+            }
+            Button(LioPicksCopy.doneLabel(language), action: onDone)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioGlassPalette.ink)
+                .frame(minHeight: 36)
+        }
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .lioPicksGlassCapsule(active: !keyword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+    }
+}
+
+/// Single-row light-glass filter capsules for Food (`Cuisine / Sort / Lio Recommended`) and Sights (`Type / Duration / Sort / Lio Recommended`).
+private struct LioPicksGeneralFilterBar: View {
+    let language: LioLanguage
+    let category: LioPicksCategory
+    let kinds: [String]
+    let showDuration: Bool
+    @Binding var selectedKind: String?
+    @Binding var durationFilter: LioPicksNavigation.DurationFilter
+    @Binding var sort: LioPicksSort
+    @Binding var recommendedOnly: Bool
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                if kinds.count > 1 {
+                    Menu {
+                        Button { selectedKind = nil } label: {
+                            HStack {
+                                Text(LioPicksCopy.allTypes(language))
+                                if selectedKind == nil { Image(systemName: "checkmark") }
+                            }
+                        }
+                        ForEach(kinds, id: \.self) { kind in
+                            Button { selectedKind = kind } label: {
+                                HStack {
+                                    Text(LioPicksCopy.kindLabel(kind, language))
+                                    if selectedKind == kind { Image(systemName: "checkmark") }
+                                }
+                            }
+                        }
+                    } label: {
+                        LioPicksGlassFilterPillLabel(
+                            title: selectedKind.map { LioPicksCopy.kindLabel($0, language) }
+                                ?? (category == .food ? LioPicksCopy.cuisineLabel(language) : LioPicksCopy.typeLabel(language)),
+                            showsChevron: true,
+                            active: selectedKind != nil
+                        )
+                    }
+                    .accessibilityIdentifier("lio.picks.filters.kind")
+                }
+
+                if showDuration {
+                    Menu {
+                        ForEach(LioPicksNavigation.DurationFilter.allCases) { option in
+                            Button { durationFilter = option } label: {
+                                HStack {
+                                    Text(option.title(language))
+                                    if durationFilter == option { Image(systemName: "checkmark") }
+                                }
+                            }
+                        }
+                    } label: {
+                        LioPicksGlassFilterPillLabel(
+                            title: durationFilter == .any
+                                ? LioPicksCopy.durationLabel(language)
+                                : durationFilter.title(language),
+                            showsChevron: true,
+                            active: durationFilter != .any
+                        )
+                    }
+                    .accessibilityIdentifier("lio.picks.filters.duration")
+                }
+
+                Menu {
+                    ForEach(LioPicksSort.allCases, id: \.rawValue) { option in
+                        Button { sort = option } label: {
+                            HStack {
+                                Text(option.title(language))
+                                if sort == option { Image(systemName: "checkmark") }
+                            }
+                        }
+                    }
+                } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: sort.title(language),
+                        showsChevron: true,
+                        active: sort != .smart
+                    )
+                }
+                .accessibilityIdentifier("lio.picks.filters.sort")
+
+                Button { recommendedOnly.toggle() } label: {
+                    LioPicksGlassFilterPillLabel(
+                        title: LioPicksCopy.recommendedOnlyFilter(language),
+                        symbol: recommendedOnly ? "star.fill" : "star",
+                        active: recommendedOnly
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(recommendedOnly ? .isSelected : [])
+                .accessibilityIdentifier("lio.picks.filters.recommended")
+            }
+            .padding(.vertical, 1)
+        }
+        .accessibilityIdentifier("lio.picks.filters.bar")
     }
 }
 

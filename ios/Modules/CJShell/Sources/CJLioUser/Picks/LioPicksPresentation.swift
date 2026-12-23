@@ -105,6 +105,37 @@ struct LioPlaceThumbnailResolver: Sendable {
     }
 }
 
+/// Responsive double-card sizing helpers for Toolkit's inline `Lio's Picks` carousel.
+enum LioPicksCarouselLayout {
+    static let interCardSpacing: Double = 10
+    static let horizontalPadding: Double = 16
+    static let mediaHeight: Double = 92
+    static let accessibilityCardWidth: Double = 280
+    static let minStandardCardWidth: Double = 148
+    static let defaultScreenWidth: Double = 390
+
+    /// Computes equal card width so standard iPhone widths show 2 complete cards side by side without clipping.
+    static func cardWidth(containerWidth: Double, isAccessibilitySize: Bool = false) -> Double {
+        if isAccessibilitySize {
+            let fallback = containerWidth > 0 ? containerWidth : accessibilityCardWidth
+            return max(minStandardCardWidth, min(accessibilityCardWidth, fallback))
+        }
+        let usable = containerWidth > 0 ? containerWidth : max(0, defaultScreenWidth - horizontalPadding * 2)
+        let computed = ((usable - interCardSpacing) / 2.0).rounded(.down)
+        return max(minStandardCardWidth, computed)
+    }
+
+    /// Screen-width formula: `(availableWidth - horizontalPadding * 2 - interCardSpacing) / 2`.
+    static func cardWidth(
+        screenWidth: Double,
+        horizontalPadding: Double = horizontalPadding,
+        isAccessibilitySize: Bool = false
+    ) -> Double {
+        let container = max(0, screenWidth - horizontalPadding * 2)
+        return cardWidth(containerWidth: container, isAccessibilitySize: isAccessibilitySize)
+    }
+}
+
 /// Pure routing, city-defaulting, and scene-filter helpers shared by Toolkit inline showcase and `LioPicksView`.
 enum LioPicksNavigation {
     /// Distinguishes stops scheduled strictly today from stops on other days of the active trip.
@@ -212,6 +243,28 @@ enum LioPicksNavigation {
         }
     }
 
+    /// Filters `For you` / `Food` / `Sights` items strictly from real catalog and overlay fields.
+    static func filterGeneralItems(
+        _ items: [LioPickItem],
+        category: LioPicksCategory,
+        kind: String?,
+        duration: DurationFilter,
+        recommendedOnly: Bool
+    ) -> [LioPickItem] {
+        items.filter { item in
+            if recommendedOnly && (item.entry.isDevelopment || !item.editorialRecommended) {
+                return false
+            }
+            if let kind, item.place.kind?.lowercased() != kind.lowercased() {
+                return false
+            }
+            if category == .sights && !duration.matches(visitMinutes: item.place.visitMinutes) {
+                return false
+            }
+            return true
+        }
+    }
+
     /// Determines whether `place` is scheduled strictly today, on another day of the trip, or not in the trip.
     /// Blank/whitespace `nameEN` values are ignored so they can never cause false matches.
     static func tripPresence(
@@ -284,6 +337,58 @@ struct LioPicksCardModel: Equatable, Sendable {
 
     /// Star rating is strictly forwarded from the catalog; `nil` is never fabricated.
     var starRating: Int? { item.star }
+
+    /// Concise secondary tag shown inside the top editorial cover when no real photo is bundled.
+    var previewCoverTag: String? {
+        if let band = item.entry.extras.priceBand {
+            return LioPicksCopy.guidePrice(band, language)
+        }
+        if let minutes = item.place.visitMinutes, minutes > 0 {
+            return LioPicksCopy.durationText(minutes: minutes, language)
+        }
+        if language == .chinese, let district = item.place.districtZH {
+            return district
+        }
+        if let city = item.place.city {
+            return LioPicksCopy.cityLabel(id: city, language)
+        }
+        return nil
+    }
+
+    /// Key-info line for Toolkit preview cards: category/kind + district/city + guide price or duration.
+    var previewKeyInfo: String? {
+        let place = item.place
+        var parts: [String] = []
+        if let kind = place.kind {
+            parts.append(LioPicksCopy.kindLabel(kind, language))
+        } else {
+            let presentation = LioPlacePresentation(place, language: language, developmentData: item.entry.isDevelopment)
+            parts.append(presentation.kindLabel)
+        }
+        if language == .chinese, let district = place.districtZH {
+            parts.append(district)
+        } else if let city = place.city {
+            parts.append(LioPicksCopy.cityLabel(id: city, language))
+        }
+        if let band = item.entry.extras.priceBand {
+            parts.append(LioPicksCopy.priceBand(band, language))
+        } else if let minutes = place.visitMinutes, minutes > 0 {
+            parts.append(LioPicksCopy.durationText(minutes: minutes, language))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// Concise 2-line intro copy for Toolkit preview cards (never invents claims).
+    var previewIntro: String? {
+        if let summaryText, !summaryText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return summaryText
+        }
+        if let other = item.place.secondaryName(language),
+           !other.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return other
+        }
+        return nil
+    }
 
     /// ISO calendar day caption (`YYYY-MM-DD`) of the latest currently valid verification record.
     var verifiedCaption: String? {

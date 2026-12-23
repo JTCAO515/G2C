@@ -124,6 +124,8 @@ struct LioToolEntry: Sendable {
 @MainActor struct LioToolContext {
     var language: LioLanguage
     var services = LioToolServices()
+    /// Toolkit top-bar selected city propagated to Picks, Nearby, Metro, and Transport when routes omit `city`.
+    var defaultCity: String? = nil
     /// Info.plist values, read through here so tests can supply their own.
     var info: @MainActor (String) -> Any? = { Bundle.main.object(forInfoDictionaryKey: $0) }
     var arguments: [String] = ProcessInfo.processInfo.arguments
@@ -260,7 +262,7 @@ enum LioToolRegistry {
         LioToolEntry(.metro, symbol: "tram.fill",
                      name: ("Metro", "地铁"), summary: ("Interactive line maps by city", "各城市可交互线路图")) { context, _ in
             #if os(iOS)
-            LioMetroGuideView(language: context.language)
+            LioMetroGuideView(language: context.language, defaultCity: context.defaultCity)
             #endif
         },
         LioToolEntry(.transport, symbol: "train.side.front.car",
@@ -272,8 +274,10 @@ enum LioToolRegistry {
             if let service = LioTransportService.fromBuild() {
                 let (profile, today) = context.travelProfile()
                 let trip = profile.transport(routeFrom: route["from"], routeTo: route["to"], today: today)
+                let preferredCity = route["from"] == nil ? context.defaultCity : nil
                 LioBigTransportView(language: context.language, service: service, from: trip.from, to: trip.to,
-                                    date: trip.date, tab: route["tab"], flight: route["flight"], train: route["train"])
+                                    date: trip.date, tab: route["tab"], flight: route["flight"], train: route["train"],
+                                    defaultCity: preferredCity)
             }
             #endif
         },
@@ -572,7 +576,7 @@ extension LioToolContext {
             LioPicksView(
                 language: language,
                 initialCategory: .hotels,
-                initialCity: route["city"],
+                initialCity: route["city"] ?? defaultCity,
                 catalog: .current
             )
         } else if let finder = hotelSearch {
@@ -592,7 +596,7 @@ extension LioToolContext {
     @ViewBuilder fileprivate func nearbyCatalogPage() -> some View {
         if let nearbyService, LioPlaceToolsFeature.nearbyCatalogEnabled {
             // #2005: nearby places that are also in our place library; booking and menus open from there.
-            LioExploreView(language: language, service: nearbyService)
+            LioExploreView(language: language, service: nearbyService, defaultCity: defaultCity)
         } else if let nearbyService {
             // Essentials have their own card (#1980); this one is food, sights and shops.
             LioNearbyView(language: language, service: nearbyService,
@@ -626,7 +630,7 @@ extension LioToolContext {
             LioPicksView(
                 language: language,
                 initialCategory: destination.category,
-                initialCity: destination.city,
+                initialCity: destination.city ?? defaultCity,
                 catalog: .current
             )
         }
