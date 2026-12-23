@@ -27,6 +27,13 @@ internal class Prompt(
     val updateJourney: Boolean = true, val apply: () -> String,
 )
 
+// Only collapse two identical bilingual pairs in the label. The reviewed Location stays untouched.
+internal fun Location.reviewName(): String {
+    val parts = name.split(" / ")
+    return if (parts.size == 4 && parts[0].isNotBlank() && parts[1].isNotBlank() &&
+        parts[0] == parts[2] && parts[1] == parts[3]) "${parts[0]} / ${parts[1]}" else name
+}
+
 @Composable
 internal fun HkTripsScreen(
     client: HkClient, language: String, timeline: ((Int) -> TripTimeline)? = null,
@@ -67,8 +74,7 @@ internal fun HkTripsScreen(
     var unresolved by remember { mutableStateOf(api.scope in api.journal.pending.keys || api.scope in api.journal.journeys.keys) }
 
     fun status(outcome: Outcome): String = when (outcome) {
-        Outcome.Loaded -> ""
-        Outcome.ReviewReady -> t("请核对重新计算的改动", "Review the recalculated change")
+        Outcome.Loaded, Outcome.ReviewReady -> ""
         Outcome.ReadCurrent -> t("已收到回执，请核对最新版本。", "Receipt received. Check the latest version.")
         Outcome.Verified -> t("已核对保存后的行程", "Saved itinerary verified")
         Outcome.Superseded -> t("当前行程已有更新", "The itinerary has changed since this action.")
@@ -151,7 +157,7 @@ internal fun HkTripsScreen(
         OutlinedButton(click, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !busy) { Text(label) }
     }
     fun location(value: Location) = t("第 ${value.day} 天", "Day ${value.day}") + " · " +
-        (value.time ?: t("时间待定", "Time TBD")) + "\n" + value.name
+        (value.time ?: t("时间待定", "Time TBD")) + "\n" + value.reviewName()
 
     fun refresh() = runTask(true) { status(journey.refresh()) }
     fun open(destination: TripPage) {
@@ -235,7 +241,8 @@ internal fun HkTripsScreen(
                 else { segment = it; focus = null; message = "" }
             }
         }
-        if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = colors.primary)
+        val banner = if (review != null) t("请核对重新计算的改动", "Review the recalculated change") else message
+        if (banner.isNotEmpty()) Text(banner, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = colors.primary)
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         key(page, segment, focus, review, unresolved) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

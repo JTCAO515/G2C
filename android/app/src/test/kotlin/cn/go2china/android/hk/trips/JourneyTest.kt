@@ -44,6 +44,18 @@ class JourneyTest {
         return page.review!!.also { assertEquals("14:30", it.change.before.time) }
     }
 
+    @Test fun reviewLabelsCollapseOnlyWholeIdenticalPairsWithoutChangingTheDiff() {
+        val card = review()
+        val before = card.change.before
+        assertEquals("北海公园 / Beihai Park", before.reviewName())
+        assertEquals("首都博物馆 / Capital Museum", card.change.after.reviewName())
+        assertEquals("北海公园 / Beihai Park / 北海公园 / Beihai Park", before.name)
+        for (name in listOf("A / B", "A / B / A", "A / B / A / b", "A / B / C / B", "A / B / A / B ")) {
+            assertEquals(name, before.copy(name = name).reviewName())
+        }
+        assertSame(card, page.review)
+    }
+
     @Test fun reconcileOnlyOriginalAcrossReentryAndIdentitySwitch() {
         val shown = review()
         fake.handler = { throw IOException() }
