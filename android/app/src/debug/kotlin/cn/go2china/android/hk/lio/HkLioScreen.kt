@@ -17,7 +17,13 @@ import kotlinx.coroutines.*
 import java.io.IOException
 
 @Composable
-internal fun HkLioScreen(client: HkClient, language: String) = key(client) {
+internal fun HkLioScreen(client: HkClient, language: String) {
+    key(client) { LioConversation(client, language) }
+}
+
+@Composable
+private fun LioConversation(client: HkClient, language: String) {
+    if (!client.isCurrent()) return
     val dir = LocalContext.current.noBackupFilesDir
     val service = remember { LioChat(client, dir) }
     val jobs = rememberCoroutineScope()
@@ -73,7 +79,6 @@ internal fun HkLioScreen(client: HkClient, language: String) = key(client) {
         }
     }
 
-    if (!client.isCurrent()) return@key
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Lio", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
