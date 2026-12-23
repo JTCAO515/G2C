@@ -108,6 +108,42 @@ struct LioPicksCatalog: Sendable {
         return Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
     }()
 
+    /// Looks up a known bilingual city label by normalized id (`beijing`, `shanghai`, etc.).
+    static func city(id: String?) -> LioStayFilter.City? {
+        guard let normalized = id?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+              !normalized.isEmpty else { return nil }
+        return cityDirectory[normalized]
+    }
+
+    static func hasKnownCity(_ id: String?) -> Bool {
+        city(id: id) != nil
+    }
+
+    /// Distinct `place.kind` values actually present in `category` (and optional `city`), sorted deterministically.
+    func kindOptions(for category: LioPicksCategory, city: String? = nil) -> [String] {
+        let normalizedCity = city?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let kinds = base.entries.compactMap { entry -> String? in
+            guard category.matches(entry.place.category) else { return nil }
+            if entry.place.category == .hotel && entry.extras.acceptsForeigners == false { return nil }
+            if let normalizedCity, !normalizedCity.isEmpty,
+               entry.place.city?.lowercased() != normalizedCity { return nil }
+            return entry.place.kind
+        }
+        return Set(kinds).sorted()
+    }
+
+    /// True only when at least one matching entry actually carries a positive `visitMinutes` value.
+    func offersVisitDuration(for category: LioPicksCategory, city: String? = nil) -> Bool {
+        let normalizedCity = city?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return base.entries.contains { entry in
+            guard category.matches(entry.place.category) else { return false }
+            if entry.place.category == .hotel && entry.extras.acceptsForeigners == false { return false }
+            if let normalizedCity, !normalizedCity.isEmpty,
+               entry.place.city?.lowercased() != normalizedCity { return false }
+            return (entry.place.visitMinutes ?? 0) > 0
+        }
+    }
+
     /// Cities that actually have matching entries for `category`, core 6 first.
     func cities(for category: LioPicksCategory) -> [LioStayFilter.City] {
         let present = Set(base.entries.compactMap { entry -> String? in

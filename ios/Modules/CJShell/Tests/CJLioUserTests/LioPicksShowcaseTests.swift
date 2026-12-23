@@ -1,0 +1,269 @@
+import Foundation
+import Testing
+@testable import CJLioUser
+
+struct LioPicksShowcaseTests {
+    private func dayDate(_ year: Int, _ month: Int, _ day: Int, hour: Int = 12) -> Date {
+        let components = DateComponents(
+            calendar: LioHotelSearch.calendar,
+            timeZone: LioHotelSearch.calendar.timeZone,
+            year: year,
+            month: month,
+            day: day,
+            hour: hour
+        )
+        return LioHotelSearch.calendar.date(from: components)!
+    }
+
+    private func sampleCatalog() -> LioPlaceCatalog {
+        let library = Data(#"""
+        {
+          "version": "g2c-places-app.1",
+          "places": [
+            {"id":"h1","city":"shanghai","category":"hotel","kind":"hotel","tier":"main","rank":1,"name_zh":"上海甲酒店","name_en":"Alpha Hotel","star":null,"accepts_foreigners":true,"price_band":"500-1000","intro_short_zh":"安静院落","intro_short_en":"Quiet courtyard stay"},
+            {"id":"h2","city":"shanghai","category":"hotel","kind":"hotel","tier":"main","rank":2,"name_zh":"上海乙酒店","name_en":"Beta Hotel","star":4,"accepts_foreigners":true,"price_band":"1000-2000"},
+            {"id":"f1","city":"shanghai","category":"food","kind":"restaurant","tier":"main","rank":1,"name_zh":"老街小笼","name_en":"Old Lane Dumplings","intro_short_zh":"现包小笼包","intro_short_en":"Fresh steamed dumplings"},
+            {"id":"s1","city":"beijing","category":"attraction","kind":"history","tier":"main","rank":1,"name_zh":"八达岭长城","name_en":"Badaling Great Wall","thumb":"pl_bj_badaling_thumb.png","visit_minutes":150,"ticket":{"booking":"required"}},
+            {"id":"s2","city":"beijing","category":"attraction","kind":"park","tier":"main","rank":2,"name_zh":"地坛公园","name_en":"Ditan Park","visit_minutes":60}
+          ]
+        }
+        """#.utf8)
+        return LioPlaceCatalog(library: library, developmentPack: nil)
+    }
+
+    // MARK: - City & Category Route Linking
+
+    @Test func showcaseRoutesPreserveCityAndCategoryAndRoundTripThroughRegistry() throws {
+        #expect(LioPicksNavigation.showcaseCategories == [.hotels, .food, .sights])
+
+        let seeAllWithCity = try #require(LioPicksNavigation.seeAllRoute(city: "  Shanghai  "))
+        let resolvedSeeAll = LioToolRegistry.picksDestination(for: seeAllWithCity)
+        #expect(resolvedSeeAll.category == .forYou)
+        #expect(resolvedSeeAll.city == "shanghai")
+
+        let seeAllNil = try #require(LioPicksNavigation.seeAllRoute(city: "   "))
+        let resolvedSeeAllNil = LioToolRegistry.picksDestination(for: seeAllNil)
+        #expect(resolvedSeeAllNil.category == .forYou)
+        #expect(resolvedSeeAllNil.city == nil)
+
+        for category in LioPicksNavigation.showcaseCategories {
+            let more = try #require(LioPicksNavigation.seeMoreRoute(category: category, city: "Beijing"))
+            let destination = LioToolRegistry.picksDestination(for: more)
+            #expect(destination.category == category)
+            #expect(destination.city == "beijing")
+
+            let moreAll = try #require(LioPicksNavigation.seeMoreRoute(category: category, city: nil))
+            let destinationAll = LioToolRegistry.picksDestination(for: moreAll)
+            #expect(destinationAll.category == category)
+            #expect(destinationAll.city == nil)
+        }
+    }
+
+    @Test func defaultShowcaseCityFollowsTripCityAndRespectsManualOverride() {
+        // Follows known trip city when user has not manually chosen one.
+        #expect(LioPicksNavigation.defaultShowcaseCity(
+            manualCity: nil,
+            hasManualSelection: false,
+            tripCityID: "Shanghai"
+        ) == "shanghai")
+
+        // Unknown trip city falls back cleanly to All cities (`nil`).
+        #expect(LioPicksNavigation.defaultShowcaseCity(
+            manualCity: nil,
+            hasManualSelection: false,
+            tripCityID: "unknown-city"
+        ) == nil)
+
+        // Manual choice overrides trip city, including choosing "All cities" (`nil`).
+        #expect(LioPicksNavigation.defaultShowcaseCity(
+            manualCity: "beijing",
+            hasManualSelection: true,
+            tripCityID: "shanghai"
+        ) == "beijing")
+        #expect(LioPicksNavigation.defaultShowcaseCity(
+            manualCity: nil,
+            hasManualSelection: true,
+            tripCityID: "shanghai"
+        ) == nil)
+    }
+
+    // MARK: - 199 Attraction Thumb Parsing & Safe Fallback
+
+    @Test func all199BundledAttractionThumbsPassValidationAndFallbackSafelyWhenUnbundled() {
+        let catalog = LioPicksCatalog(base: .current, overlay: nil)
+        let withThumb = catalog.base.entries.filter { $0.place.thumb != nil }
+        #expect(withThumb.count == 199)
+        #expect(withThumb.allSatisfy { $0.place.category == .attraction })
+        #expect(withThumb.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
+
+        // In the current repo, PNG binaries live outside git; resolver must honestly return nil (no fake image).
+        for entry in withThumb {
+            #expect(LioPlaceThumbnailResolver.bundled.url(for: entry.place) == nil)
+        }
+        // Non-attractions have no thumbs.
+        #expect(catalog.base.hotels.allSatisfy { $0.place.thumb == nil })
+        #expect(catalog.items(category: .food).allSatisfy { $0.place.thumb == nil })
+    }
+
+    @Test func thumbnailResolverLoadsValidFileAndRejectsTraversalOrInvalidAssets() throws {
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("g2c-picks-thumb-tests-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+        // Minimal 1x1 PNG header bytes (non-empty regular file)
+        let pngBytes = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D])
+        let validURL = tempRoot.appendingPathComponent("pl_bj_badaling_thumb.png")
+        try pngBytes.write(to: validURL)
+
+        let emptyURL = tempRoot.appendingPathComponent("pl_bj_empty_thumb.png")
+        try Data().write(to: emptyURL)
+
+        let resolver = LioPlaceThumbnailResolver(bundles: [], directory: tempRoot)
+        let hit = try #require(resolver.url(forFilename: "pl_bj_badaling_thumb.png"))
+        #expect(hit.lastPathComponent == "pl_bj_badaling_thumb.png")
+        #expect(resolver.url(forFilename: "pl_bj_empty_thumb.png") == nil)
+        #expect(resolver.url(forFilename: "pl_bj_missing_thumb.png") == nil)
+
+        // Rejects path traversal, absolute paths, uppercase/spaces, hidden files, and non-PNG extensions.
+        for bad in [
+            "",
+            "   ",
+            "../pl_bj_badaling_thumb.png",
+            "/etc/passwd.png",
+            "subdir/pl_bj_badaling_thumb.png",
+            "a\\b.png",
+            ".hidden.png",
+            "pl_bj_badaling_thumb.jpg",
+            "PL_BJ_BADALING_THUMB.PNG",
+            "pl bj badaling.png",
+        ] {
+            #expect(!LioPlaceThumbnailResolver.isValidFilename(bad), "expected invalid: \(bad)")
+            #expect(resolver.url(forFilename: bad) == nil, "expected nil URL: \(bad)")
+        }
+    }
+
+    // MARK: - Three-Badge Isolation, Expired Verification & Honest Card Model
+
+    @Test func cardModelIsolatesThreeBadgesAndHidesExpiredVerification() throws {
+        let overlay = try LioPicksOverlay.decode(from: Data(#"""
+        {
+          "schema": "g2c-picks-overlay.1",
+          "generated_on": "2026-12-22",
+          "entries": {
+            "h1": {
+              "editorial_recommended": true,
+              "editorial_reason": "Quiet courtyard near Old Town",
+              "facts": {
+                "english_front_desk": {
+                  "status": "satisfied",
+                  "hours": "07:00-22:00",
+                  "verified_on": "2026-12-01",
+                  "review_due_on": "2026-12-22",
+                  "source_url": "https://example.com/h1"
+                },
+                "noise_level": {
+                  "status": "unsatisfied",
+                  "reason": "Street-facing rooms hear morning traffic",
+                  "verified_on": "2026-12-01",
+                  "review_due_on": "2026-12-22",
+                  "source_url": null
+                }
+              }
+            }
+          }
+        }
+        """#.utf8))
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: overlay)
+        let match = LioPersonalMatch(
+            summaryEN: "Matches your quiet preference",
+            summaryZH: "符合你的安静偏好",
+            score: 0.9,
+            reasons: ["Quiet"]
+        )
+        let h1 = try #require(catalog.item(id: "h1", personalMatch: match))
+        let h2 = try #require(catalog.item(id: "h2", personalMatch: match))
+
+        // On review_due_on: all three badges coexist independently; trade-off cites verified unsatisfied fact.
+        let dueModel = LioPicksCardModel.make(item: h1, category: .hotels, language: .english, asOf: dayDate(2026, 12, 22))
+        #expect(dueModel.hasEditorialBadge)
+        #expect(dueModel.hasVerifiedBadge)
+        #expect(dueModel.verifiedBadgeDay == LioCalendarDay(isoDate: "2026-12-01"))
+        #expect(dueModel.personalMatch == match)
+        #expect(dueModel.starRating == nil)
+        #expect(dueModel.summaryText == "Quiet courtyard near Old Town")
+        #expect(dueModel.tradeOffLine == "Trade-off: Street-facing rooms hear morning traffic")
+        #expect(dueModel.cta == .viewHotel)
+
+        // One day later: Verified by Lio disappears, trade-off tied to expired fact disappears, editorial & match remain.
+        let expiredModel = LioPicksCardModel.make(item: h1, category: .hotels, language: .english, asOf: dayDate(2026, 12, 23))
+        #expect(expiredModel.hasEditorialBadge)
+        #expect(!expiredModel.hasVerifiedBadge)
+        #expect(expiredModel.verifiedBadgeDay == nil)
+        #expect(expiredModel.hasExpiredVerification)
+        #expect(expiredModel.verifiedFacts.isEmpty)
+        #expect(expiredModel.tradeOffLine == nil)
+        #expect(expiredModel.personalMatch == match)
+
+        // Personal match alone never creates Lio Recommended or Verified by Lio.
+        let matchOnly = LioPicksCardModel.make(item: h2, category: .hotels, language: .english, asOf: dayDate(2026, 12, 22))
+        #expect(!matchOnly.hasEditorialBadge)
+        #expect(!matchOnly.hasVerifiedBadge)
+        #expect(matchOnly.personalMatch == match)
+        #expect(matchOnly.starRating == 4)
+        #expect(matchOnly.tradeOffLine == nil)
+    }
+
+    @Test func bundledHotelsNeverFabricateStarsBadgesOrTradeOffs() {
+        let catalog = LioPicksCatalog(base: .current, overlay: nil)
+        let today = dayDate(2026, 12, 23)
+        let hotels = catalog.items(category: .hotels, asOf: today)
+        #expect(hotels.count == 39)
+        for item in hotels {
+            let model = LioPicksCardModel.make(item: item, category: .hotels, language: .english, asOf: today)
+            #expect(model.starRating == nil)
+            #expect(!model.hasEditorialBadge)
+            #expect(!model.hasVerifiedBadge)
+            #expect(model.verifiedFacts.isEmpty)
+            #expect(model.personalMatch == nil)
+            #expect(model.tradeOffLine == nil)
+            #expect(model.thumbnailURL == nil)
+        }
+    }
+
+    @Test func sceneCTAsDurationFilterPreviewCapAndAlternativeTagsAreHonest() throws {
+        let catalog = LioPicksCatalog(base: sampleCatalog(), overlay: nil)
+        let today = dayDate(2026, 12, 23)
+
+        let food = try #require(catalog.item(id: "f1"))
+        #expect(LioPicksCardModel.make(item: food, category: .food, language: .english, asOf: today).cta == .helpMeOrder)
+
+        let sight = try #require(catalog.item(id: "s1"))
+        let notInTrip = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, inCurrentTrip: false)
+        #expect(notInTrip.cta == .viewSight)
+        #expect(notInTrip.tradeOffLine == "Trade-off: Advance booking required")
+
+        let inTrip = LioPicksCardModel.make(item: sight, category: .sights, language: .english, asOf: today, inCurrentTrip: true)
+        #expect(inTrip.cta == .viewInToday)
+
+        let altSight = try #require(catalog.item(id: "s2"))
+        #expect(LioPicksCardModel.alternativeTag(for: altSight, comparedTo: sight, language: .english) == "A quicker stop")
+
+        let h1 = try #require(catalog.item(id: "h1"))
+        let h2 = try #require(catalog.item(id: "h2"))
+        #expect(LioPicksCardModel.alternativeTag(for: h2, comparedTo: h1, language: .english) == "Higher guide tier")
+        #expect(LioPicksCardModel.alternativeTag(for: h1, comparedTo: h2, language: .chinese) == "参考价位更低")
+
+        #expect(catalog.offersVisitDuration(for: .sights, city: "beijing"))
+        #expect(!catalog.offersVisitDuration(for: .food, city: "shanghai"))
+        #expect(LioPicksNavigation.DurationFilter.underHour.matches(visitMinutes: 60))
+        #expect(!LioPicksNavigation.DurationFilter.underHour.matches(visitMinutes: 150))
+        #expect(LioPicksNavigation.DurationFilter.overTwoHours.matches(visitMinutes: 150))
+
+        // Preview cap clamps to at most 5 items.
+        let realSights = LioPicksCatalog(base: .current, overlay: nil).items(category: .sights, asOf: today)
+        #expect(LioPicksNavigation.previewItems(from: realSights).count == 5)
+        #expect(LioPicksNavigation.previewItems(from: realSights, limit: 10).count == 5)
+        #expect(LioPicksNavigation.previewItems(from: realSights, limit: 3).count == 3)
+    }
+}
