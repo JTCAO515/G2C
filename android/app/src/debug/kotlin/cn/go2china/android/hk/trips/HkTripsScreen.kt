@@ -51,7 +51,7 @@ internal fun HkTripsScreen(
     var selectedTrip by remember { mutableStateOf<String?>(null) }
     var mapDay by remember { mutableStateOf<Int?>(null) }
     var mapShown by remember { mutableStateOf(false) }
-    var focus by remember { mutableStateOf<Int?>(null) }
+    var focus by remember { mutableStateOf<ReminderTarget?>(null) }
     var guide by remember { mutableStateOf<TripGuide?>(null) }
     var copy by remember { mutableStateOf<OfflineCopy?>(null) }
     var savedHotels by remember { mutableStateOf<List<HotelCard>>(emptyList()) }
@@ -64,7 +64,6 @@ internal fun HkTripsScreen(
     var bookFailure by remember { mutableStateOf(false) }
     var hotel by remember { mutableStateOf<HotelTarget?>(null) }
     var driver by remember { mutableStateOf<DriverPlace?>(null) }
-    var reminders by remember { mutableStateOf<List<Reminder>?>(null) }
     fun t(zh: String, en: String) = if (language == "zh") zh else en
     val unknown = t("结果未知，请查原动作。不要重新提交。", "Result unknown. Check the original action before doing anything else.")
     val updated = t("已收到保存回执，请重新读取出行。", "Saved. Read the journey again for the latest details.")
@@ -84,7 +83,11 @@ internal fun HkTripsScreen(
         Outcome.Verified -> t("已核对保存后的行程", "Saved itinerary verified")
         Outcome.Superseded -> t("当前行程已有更新", "The itinerary has changed since this action.")
         Outcome.CheckOriginal -> unknown
-        is Outcome.Rejected -> t("未保存，请重新读取。", "Not saved. Read the journey again.")
+        is Outcome.Rejected -> when (outcome.reason) {
+            "stale", "version" -> t("行程已变更，本次修改未保存。请重新读取并核对。", "The trip changed. Nothing was saved. Read the latest version and review again.")
+            "expired" -> t("提议已过期，未保存。请重新读取。", "This proposal expired. Nothing was saved. Read again.")
+            else -> t("未保存，请重新读取。", "Not saved. Read the journey again.")
+        }
         Outcome.Invalid, Outcome.Ignored, Outcome.Denied -> invalid
         Outcome.Busy -> t("服务繁忙，未保存。请稍后重新读取。", "Busy. Nothing saved. Read again later.")
     }
@@ -101,7 +104,6 @@ internal fun HkTripsScreen(
             stampKeys = emptySet()
             review = null
             title = ""
-            reminders = null
             focus = null
             mapShown = false
         }
@@ -206,10 +208,11 @@ internal fun HkTripsScreen(
     fun selectStop(day: GuideDay, stop: GuideStop) {
         if (stop.point != null) fullMap(day.number) else showStop(stop)
     }
-    fun goToDay(number: Int) {
+    fun goToStop(target: ReminderTarget) {
+        api.active()
+        focus = target
         segment = Segment.Itinerary
-        focus = number
-        open(TripPage.Home)
+        page = TripPage.Home
     }
 
     LaunchedEffect(client) {
@@ -291,8 +294,18 @@ internal fun HkTripsScreen(
                             if ("tombstone" in change.marks) appendLine(t("会加回你删过的地点", "Restores a removed stop"))
                         }
                         Card { Text(summary, Modifier.padding(16.dp)) }
-                        action(t("确认这次替换", "Confirm replacement")) { runTask(true) { status(journey.accept(card)) } }
-                        selected?.let { offer ->
+                        val expired = remember(card) { mutableStateOf(card.expires <= api.clock()) }
+                        LaunchedEffect(card) {
+                            while (!expired.value) {
+                                delay(java.time.Duration.between(api.clock(), card.expires).toMillis().coerceIn(1L, 30_000L))
+                                expired.value = card.expires <= api.clock()
+                            }
+                        }
+                        if (expired.value) {
+                            Hint(t("此确认已过期。请重新读取并核对。", "Confirmation expired. Read again to review the latest changes."))
+                            action(t("读取当前出行", "Read current journey"), ::refresh)
+                        } else action(t("确认这次替换", "Confirm replacement")) { runTask(true) { status(journey.accept(card)) } }
+                        if (!expired.value) selected?.let { offer ->
                             action(t("拒绝提议", "Decline suggestion")) {
                                 prompt = Prompt(t("拒绝提议", "Decline suggestion"), summary) {
                                     journey.decline(offer).confirm()
@@ -302,7 +315,7 @@ internal fun HkTripsScreen(
                         }
                         action(t("取消", "Cancel")) { review = null; selected = null }
                     }
-                    page == TripPage.Library -> AllTrips(api, language, busy, timeline, ::read) { prompt = it }
+                    page == TripPage.Library -> AllTrips(api, vault, language, busy, timeline, ::read) { prompt = it }
                     page == TripPage.Book -> {
                         if (savedHotels.isNotEmpty()) {
                             SectionTitle(t("本人确认的酒店司机卡 · 不含预订状态", "Hotel driver cards · No booking status"))
@@ -333,41 +346,8 @@ internal fun HkTripsScreen(
                         },
                         retry = { open(TripPage.Book) }, hotel = ::showHotel, select = ::showStop)
                     }
-                    page == TripPage.Alerts -> {
-                        if (plan == null) {
-                            Hint(t("请先读取当前出行。", "Read your current journey to check reminders."))
-                            action(t("读取当前出行", "Read current journey"), ::refresh)
-                        } else {
-                            SectionTitle(plan.title)
-                            Hint(t("只核对当前版本的闭馆和放票信息，不安排系统通知。",
-                                "Check closures and ticket releases for this revision. No notifications are scheduled."))
-                            action(t("查看闭馆和放票提醒", "Check closures and ticket releases")) {
-                                reminders = null
-                                read {
-                                    val rows = api.tripReminders(plan, language)
-                                    if (client.isCurrent()) reminders = rows
-                                    ""
-                                }
-                            }
-                            reminders?.filter { it.expires.isAfter(api.clock()) }?.let { rows ->
-                                if (rows.isEmpty()) Hint(t("暂无相关提醒", "No matching reminders"))
-                                rows.forEach { record ->
-                                    val day = requireNotNull(plan.reminderDay(record))
-                                    Paper {
-                                        SectionTitle(record.title ?: if (record.kind == Kind.closed_day)
-                                            t("闭馆提醒", "Closure") else t("放票提醒", "Ticket release"))
-                                        Hint(record.body ?: record.day.toString())
-                                        TextButton({
-                                            if (record.expires.isAfter(api.clock())) goToDay(day.number)
-                                            else reminders = null
-                                        }) {
-                                            Text(t("查看第 ${day.number} 天", "View day ${day.number}"))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    page == TripPage.Alerts -> TripReminderPanel(api, journey, vault, plan, language,
+                        busy, ::read, ::refresh, { prompt = it }, ::goToStop)
                     page == TripPage.Manage && plan?.format == "structured.3" -> {
                         Hint(t("这是旧版日历行程，仅可阅读和离线保存。", "This older itinerary is available for reading and offline use."))
                         action(t("离线路书", "Offline roadbook")) { open(TripPage.Book) }

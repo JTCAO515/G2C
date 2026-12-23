@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 /** Separate lookups never replace the active Journey. */
 @Composable
 internal fun AllTrips(
-    api: Trips, language: String, busy: Boolean, timeline: ((Int) -> TripTimeline)?,
+    api: Trips, vault: Roadbook, language: String, busy: Boolean, timeline: ((Int) -> TripTimeline)?,
     runTask: (() -> String) -> Unit, confirm: (Prompt) -> Unit,
 ) {
     val client = api.client
@@ -24,12 +24,15 @@ internal fun AllTrips(
     SectionTitle(t("已保存的计划", "Saved plans"))
     Hint(t("查看其他计划不会切换当前出行。", "Viewing these plans keeps your current journey unchanged."))
     fun load(after: String?) {
-        page = null
+        val shown = page
+        if (after == null) page = null
         detail = null
         reminders = null
         runTask {
             val result = api.listSaved(Edition.Rich, after)
-            if (client.isCurrent()) page = result
+            api.active()
+            if (after == null) page = result
+            else if (page === shown && shown?.next == after) page = Page(shown.rows + result.rows, result.next)
             if (result.rows.isEmpty()) t("本页没有已保存的行程", "No saved trips on this page") else ""
         }
     }
@@ -55,12 +58,17 @@ internal fun AllTrips(
         action(t("查看闭馆和放票提醒", "Check closures and ticket releases")) {
             reminders = null
             runTask {
-                val records = api.reminders(saved, setOf(Kind.closed_day, Kind.booking_release), language)
-                if (client.isCurrent()) reminders = records
-                ""
+                val enabled = vault.alertChoices().enabled
+                val records = api.reminders(saved, enabled, language)
+                val choices = vault.alertChoices()
+                if (client.isCurrent()) reminders = records.filter {
+                    it.itemId in saved.labels && choices.includes(it, api.clock())
+                }
+                if (enabled.isEmpty()) t("已静音所有类别", "All categories muted") else ""
             }
         }
-        reminders?.let { records ->
+        reminders?.let { batch ->
+            val records = visibleReminders(api, batch)
             if (records.isEmpty()) Text(t("暂无相关提醒", "No matching reminders"))
             records.forEach {
                 Text(it.title ?: if (it.kind == Kind.closed_day) t("闭馆提醒", "Closure") else t("放票提醒", "Ticket release"))
@@ -82,6 +90,13 @@ internal fun AllTrips(
             Text(it.title, style = MaterialTheme.typography.titleMedium)
             it.days.forEach { day -> Text(day.joinToString(" · ")) }
         }
+        if (result.before != null) action(t("加载更早版本", "Load earlier versions")) {
+            runTask {
+                val next = result.earlier(api)
+                if (history === result) history = next
+                ""
+            }
+        } else if (result.prior.isNotEmpty()) Hint(t("已到最早版本", "First version reached"))
     }
     HorizontalDivider()
     SectionTitle(t("会话与需求", "Conversations and requirements"))

@@ -9,8 +9,23 @@ private fun conversation(value: String) = value.also { require(it.matches(Regex(
 
 internal class HistoryCard(val tripId: String, val title: String, val revision: Revision?, val content: String?,
                            val days: List<List<String>>, val labels: Map<String, String>)
-internal class History(val current: HistoryCard?, val prior: List<HistoryCard>, val before: Long?,
-                       val undo: Decision<Boolean>?)
+internal class History(
+    val current: HistoryCard?, val prior: List<HistoryCard>, val before: Long?, val undo: Decision<Boolean>?,
+    private val owner: Trips, private val version: Int, private val conversationId: String?,
+) {
+    // A cursor belongs to this exact account, conversation and reader version. Never splice in
+    // another selected trip, replace the head, or transfer a new undo target from a history page.
+    fun earlier(api: Trips): History {
+        require(owner === api)
+        val head = requireNotNull(current)
+        val cursor = requireNotNull(before)
+        val page = api.history(version, conversationId, cursor)
+        require(page.prior.isNotEmpty() && page.prior.all { it.tripId == head.tripId })
+        require(cursor - page.prior.size == (page.before ?: 1L))
+        api.active()
+        return History(head, prior + page.prior, page.before, undo, api, version, conversationId)
+    }
+}
 
 private fun JsonObject.card(version: Int): HistoryCard {
     val trip = id(text("trip_id"))
@@ -45,7 +60,10 @@ internal fun Trips.history(version: Int, cid: String? = null, before: Long? = nu
     if (before != null) require(current == null && target == null)
     if (before == null && current == null) require(prior.isEmpty())
     require((listOfNotNull(current) + prior).map { it.tripId }.distinct().size <= 1)
-    val next = reply.optional("next_before")?.let { reply.text("next_before").toLong() }
+    val next = reply.optional("next_before")?.let {
+        val value = reply.text("next_before")
+        value.toLong().also { require(it.toString() == value) }
+    }
     if (next != null) require(prior.isNotEmpty() && next > 1 && (before == null || next < before))
     if (version >= 3) {
         val start = before ?: current?.revision?.version
@@ -74,7 +92,7 @@ internal fun Trips.history(version: Int, cid: String? = null, before: Long? = nu
             null
         } else undoDecision(version, cid, target.asString)
     }
-    return History(current, prior, next, undo)
+    return History(current, prior, next, undo, this, version, cid)
 }
 
 private fun Trips.undoDecision(version: Int, cid: String?, target: String): Decision<Boolean> {

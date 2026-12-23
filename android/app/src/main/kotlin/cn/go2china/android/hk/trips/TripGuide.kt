@@ -63,8 +63,14 @@ internal class TripGuide(
         }
     }
 
-    fun reminderDay(record: Reminder): GuideDay? =
-        days.singleOrNull { day -> day.date == record.day && day.stops.any { it.id == record.itemId } }
+    fun reminderDay(record: Reminder): GuideDay? = reminderTarget(record)?.day
+
+    fun reminderTarget(record: Reminder): ReminderTarget? {
+        if (record.owner !== owner || record.revision != revision || record.expires <= owner.clock()) return null
+        val day = days.singleOrNull { it.date == record.day } ?: return null
+        val stop = day.stops.singleOrNull { it.id == record.itemId } ?: return null
+        return ReminderTarget(day, stop)
+    }
 }
 
 private fun JsonObject.maybeText(key: String) = optional(key)?.let { text(key) }

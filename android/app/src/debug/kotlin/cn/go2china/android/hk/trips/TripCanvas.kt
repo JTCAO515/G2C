@@ -186,13 +186,13 @@ private fun GuideCity.image() = when (city) {
 
 @Composable
 internal fun ItineraryCanvas(
-    guide: TripGuide, zh: Boolean, focus: Int?, today: LocalDate, offline: Boolean,
+    guide: TripGuide, zh: Boolean, focus: ReminderTarget?, today: LocalDate, offline: Boolean,
     hotel: (GuideCity) -> Unit, select: (GuideDay, GuideStop) -> Unit,
     bookedAtSave: Map<Int, String> = emptyMap(),
     marked: Set<String> = emptySet(),
     stamp: ((GuideCity, GuideStop) -> Unit)? = null,
 ) {
-    val highlighted = focus ?: guide.today(today)?.number ?: 1
+    val highlighted = focus?.day?.number ?: guide.today(today)?.number ?: 1
     val colors = MaterialTheme.colorScheme
     val nav = LocalAppNavigation.current
     guide.sections.forEach { section ->
@@ -227,14 +227,9 @@ internal fun ItineraryCanvas(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, if (zh) "中文酒店卡" else "Hotel card")
                     }
                     section.days.forEach { day ->
-                        var open by remember(day) { mutableStateOf(day.number == focus || offline) }
+                        var open by remember(day) { mutableStateOf(day === focus?.day || offline) }
                         HorizontalDivider(color = colors.outlineVariant)
-                        val anchor = remember { BringIntoViewRequester() }
-                        if (focus == day.number) LaunchedEffect(focus) {
-                            withFrameNanos { }
-                            anchor.bringIntoView()
-                        }
-                        Row(Modifier.fillMaxWidth().bringIntoViewRequester(anchor)
+                        Row(Modifier.fillMaxWidth()
                             .clickable(role = Role.Button) { open = !open }.heightIn(min = 52.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Column(Modifier.weight(1f)) {
@@ -251,7 +246,19 @@ internal fun ItineraryCanvas(
                         if (open) {
                             if (day.stops.isEmpty()) Hint(if (zh) "当天暂无安排" else "No stops planned")
                             day.stops.forEach { stop ->
-                                StopRow(stop, zh, true) { select(day, stop) }
+                                if (focus?.stop === stop && focus.day === day) {
+                                    val anchor = remember { BringIntoViewRequester() }
+                                    LaunchedEffect(focus) {
+                                        withFrameNanos { }
+                                        anchor.bringIntoView()
+                                    }
+                                    Column(Modifier.fillMaxWidth().bringIntoViewRequester(anchor)
+                                        .background(colors.primaryContainer, RoundedCornerShape(14.dp)).padding(10.dp)) {
+                                        Text(if (zh) "提醒 · 第 ${day.number} 天" else "Reminder · Day ${day.number}",
+                                            color = colors.primary, fontWeight = FontWeight.SemiBold)
+                                        StopRow(stop, zh, true) { select(day, stop) }
+                                    }
+                                } else StopRow(stop, zh, true) { select(day, stop) }
                                 val stampKey = section.stampKey(stop)
                                 if (stamp != null && stampKey != null && day.date != null &&
                                     guide.end != null && today in day.date..guide.end) {

@@ -126,6 +126,37 @@ internal class Roadbook(
             }
     }
 
+    private val alerts = "reminders-$owner"
+
+    fun alertChoices(): AlertChoices {
+        val stored = read(alerts) ?: return AlertChoices()
+        return AlertChoices.decode(stored).also { api.active() }
+    }
+
+    private fun changeAlerts(record: Reminder?, update: (AlertChoices) -> AlertChoices): AlertChoices {
+        val choices = alertChoices()
+        val now = api.clock()
+        if (record != null) require(record.owner === api && choices.includes(record, now))
+        val next = update(choices.copy(dismissed = choices.dismissed.filterValues { it > now }))
+        write(alerts, next.bytes())
+        return alertChoices().also { require(it == next) }
+    }
+
+    fun setMuted(kind: Kind, muted: Boolean, record: Reminder? = null): AlertChoices {
+        require(kind in tripKinds)
+        if (record != null) require(record.canMute && record.kind == kind && muted)
+        return changeAlerts(record) { old ->
+            old.copy(muted = if (muted) old.muted + kind else old.muted - kind)
+        }
+    }
+
+    fun dismiss(record: Reminder): AlertChoices {
+        require(record.canDismiss)
+        return changeAlerts(record) { old ->
+            old.copy(dismissed = old.dismissed + (record.dismissKey to record.expires))
+        }
+    }
+
     private fun stamps(guide: TripGuide) = "arrivals-$owner-" + guide.revision.tripId.encodeToByteArray().sha()
 
     private fun readVisits(guide: TripGuide): Map<String, Instant> {

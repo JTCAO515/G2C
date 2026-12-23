@@ -404,4 +404,82 @@ class TripGuideTest {
         file.writeBytes(file.readBytes().apply { this[lastIndex] = (last().toInt() xor 1).toByte() })
         assertThrows(AEADBadTagException::class.java) { store.visitPage(journey, changed, zone, publicCatalog) }
     }
+
+    private fun alertReply(guide: TripGuide, action: String = """["dismiss","mute_kind"]"""): String {
+        val item = guide.days[1].stops[1]
+        return """{"version":"TRIP-REMINDERS.1","trip_id":"${guide.revision.tripId}","trip_version":${guide.revision.version},"triggers":[{"version":"REMINDER-TRIGGER.1","kind":"booking_release","subject":{"trip_id":"${guide.revision.tripId}","item_id":"${item.id}","key":"tickets"},"day":"$today","dedupe_key":"booking_release:tickets:$today","level":"notify","fire_at":null,"expires_at":"${today}T23:59:59+08:00","proposal":$action}]}"""
+    }
+
+    @Test fun remindersReachTheExactStopAndMuteOnlyOnThisAccount() {
+        val plan = load()
+        val storage = vault()
+        val board = TripAlerts(journey, storage)
+        fake.reply(alertReply(plan))
+        val row = board.load(plan, "zh").single()
+        val target = board.target(row)
+        assertSame(plan.days[1], target.day)
+        assertSame(plan.days[1].stops[1], target.stop)
+        assertEquals(setOf(Kind.closed_day), board.setMuted(row.kind, true, row).enabled)
+        assertThrows(IllegalArgumentException::class.java) { board.target(row) }
+        assertEquals(setOf(Kind.booking_release), vault(Fake().trips()).alertChoices().muted)
+        assertTrue(vault(Fake("other").trips()).alertChoices().muted.isEmpty())
+        board.setMuted(row.kind, false)
+        assertThrows(IllegalArgumentException::class.java) { board.target(row) }
+        board.setMuted(row.kind, true)
+        fake.reply("""{"version":"TRIP-REMINDERS.1","trip_id":"${plan.revision.tripId}","trip_version":2,"triggers":[]}""")
+        assertTrue(board.load(plan, "zh").isEmpty())
+        assertTrue(fake.requests.last().path.contains("&kinds=closed_day&version="))
+        storage.setMuted(Kind.closed_day, true)
+        val calls = fake.requests.size
+        assertTrue(board.load(plan, "zh").isEmpty())
+        assertEquals(calls, fake.requests.size)
+        storage.setMuted(Kind.booking_release, false)
+        fake.reply(alertReply(plan))
+        val restored = board.load(plan, "zh").single()
+        assertTrue(fake.requests.last().path.contains("&kinds=booking_release&version="))
+        assertThrows(IllegalArgumentException::class.java) { board.setMuted(row.kind, true, row) }
+        board.dismiss(restored)
+        assertTrue(TripAlerts(journey, vault()).load(plan, "zh").isEmpty())
+        assertTrue(fake.requests.all { it.method == "GET" })
+    }
+
+    @Test fun expiredUnadvertisedOrSupersededCardsCannotMuteOrOpen() {
+        val plan = load()
+        val storage = vault()
+        val board = TripAlerts(journey, storage)
+        fake.reply(alertReply(plan, "[]"))
+        val readOnly = board.load(plan, "en").single()
+        assertThrows(IllegalArgumentException::class.java) { board.setMuted(readOnly.kind, true, readOnly) }
+        assertThrows(IllegalArgumentException::class.java) { board.dismiss(readOnly) }
+        fake.reply(alertReply(plan))
+        val card = board.load(plan, "en").single()
+        time = card.expires
+        assertThrows(IllegalArgumentException::class.java) { board.target(card) }
+        assertThrows(IllegalArgumentException::class.java) { board.setMuted(card.kind, true, card) }
+        assertTrue(board.load(plan, "en").isEmpty())
+        time = time.minusSeconds(60)
+        val before = board.load(plan, "en").single()
+        val newer = load(snapshot().apply { field("trip").obj().addProperty("version", 3) })
+        assertNull(newer.reminderDay(before))
+        assertThrows(IllegalArgumentException::class.java) { board.target(before) }
+        assertThrows(IllegalArgumentException::class.java) { board.dismiss(before) }
+        assertEquals(AlertChoices(), storage.alertChoices())
+    }
+
+    @Test fun reminderErrorsInvalidateOldCardsAndNeverResetDamagedChoices() {
+        val plan = load()
+        val storage = vault()
+        val board = TripAlerts(journey, storage)
+        fake.reply(alertReply(plan))
+        val before = board.load(plan, "en").single()
+        fake.reply("{}", 503)
+        assertEquals(503, assertThrows(TripFailure::class.java) { board.load(plan, "en") }.status)
+        assertThrows(IllegalArgumentException::class.java) { board.target(before) }
+        storage.setMuted(Kind.closed_day, true)
+        val file = disk.root.listFiles()!!.single()
+        file.writeBytes(file.readBytes().apply { this[lastIndex] = (last().toInt() xor 1).toByte() })
+        val calls = fake.requests.size
+        assertThrows(AEADBadTagException::class.java) { board.load(plan, "zh") }
+        assertEquals(calls, fake.requests.size)
+    }
 }

@@ -64,7 +64,7 @@ internal class Journey(private val api: Trips) {
     private fun send(request: Request): Outcome {
         review = null
         view = null
-        if (request.path == ROOT) {
+        if (request.path == ROOT || request.path == "$ROOT/proposals/accept") {
             guide = null
             facts = null
             canImport = false
@@ -79,6 +79,9 @@ internal class Journey(private val api: Trips) {
         }
         api.active()
         val result = latest.receive(api.scope, request, reply.status, reply.body)
+        // A newer read may already have supplied the current version. Even a late refusal
+        // of the superseded request must not reset its protocol or clear its journal.
+        if (result == Outcome.Ignored) return result
         if (reply.status != 200) {
             // A rejected POST and a failed GET for a lost POST have different recovery rules.
             if (request.method == "POST" && reply.status in setOf(400, 401, 403, 404, 413, 415)) {
@@ -116,7 +119,10 @@ internal class Journey(private val api: Trips) {
                 return Outcome.Loaded
             }
             Outcome.ReviewReady -> { view = latest.current; review = latest.review }
-            is Outcome.Rejected -> api.journal.journeys.remove(api.scope, latest)
+            is Outcome.Rejected -> {
+                guide = null
+                api.journal.journeys.remove(api.scope, latest)
+            }
             else -> Unit
         }
         return result

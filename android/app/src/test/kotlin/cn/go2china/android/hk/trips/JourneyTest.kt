@@ -186,4 +186,57 @@ class JourneyTest {
         assertThrows(IllegalStateException::class.java) { edit.confirm() }
         assertNull(page.view)
     }
+
+    @Test fun staleOriginalIsRejectedAndCannotOverwriteAnUpdatedTrip() {
+        val card = review()
+        fake.handler = { request ->
+            val id = request.jsonBody().text("client_action_id")
+            ok("""{"action_id":"$id","state":"not_saved","reason":"stale","trip":null,"needs_version":null,"diff":[],"summary":""}""")
+        }
+        assertEquals(Outcome.Rejected("stale"), page.accept(card))
+        assertNull(page.review)
+        assertNull(page.view)
+        assertNull(page.guide)
+        assertTrue(api.journal.journeys.isEmpty())
+        load("saved")
+        assertEquals(3, page.view!!.trip!!.revision.version)
+        assertEquals(sample("current").field("trip").obj().field("content").obj().list("items")[4].text("id"),
+            page.view!!.trip!!.stops[4].id)
+        assertThrows(IllegalArgumentException::class.java) { page.accept(card) }
+        assertEquals(1, fake.requests.count { it.path.endsWith("/accept") })
+    }
+
+    @Test fun lateReviewOrRefusalCannotReplaceNewerVersion() {
+        for (status in listOf(200, 403)) {
+            val client = Fake()
+            val screen = Journey(client.trips())
+            client.reply(sample("current").toString())
+            screen.refresh()
+            val offer = screen.view!!.offers.single()
+            client.handler = {
+                client.reply(sample("saved").toString())
+                assertEquals(Outcome.Loaded, screen.refresh())
+                HkResponse(status, sample("issued").bytes())
+            }
+            assertEquals(Outcome.Ignored, screen.preview(offer))
+            assertNull(screen.review)
+            assertEquals(3, screen.guide!!.revision.version)
+            client.reply(sample("current").toString())
+            assertEquals(Outcome.Invalid, screen.refresh())
+            assertTrue(client.requests.none { it.path.endsWith("/accept") })
+        }
+    }
+
+    @Test fun deadlineAtTheConfirmationBoundaryBlocksWrite() {
+        var now = api.clock()
+        val screen = Journey(Trips(fake, TripJournal()) { now })
+        fake.reply(sample("current").toString())
+        screen.refresh()
+        fake.reply(sample("issued").toString())
+        screen.preview(screen.view!!.offers.single())
+        val card = screen.review!!
+        now = card.expires
+        assertThrows(IllegalArgumentException::class.java) { screen.accept(card) }
+        assertFalse(fake.requests.any { it.path.endsWith("/accept") })
+    }
 }

@@ -174,6 +174,7 @@ internal fun ConversationPanel(
         reset()
         read {
             val found = trips.current()
+            api.active()
             history = found
             if (found != null) "" else if (zh) "当前没有可核对的会话。" else "No current conversation."
         }
@@ -181,10 +182,20 @@ internal fun ConversationPanel(
     history?.let { result ->
         if (result.current == null) Text(if (zh) "当前会话暂无行程" else "No trip in this conversation")
         for (card in listOfNotNull(result.current) + result.prior) {
-            Text("${card.title} · v${card.revision!!.version}", style = MaterialTheme.typography.titleMedium)
+            val label = if (card === result.current) {
+                if (zh) "当前版本" else "Current"
+            } else if (zh) "历史版本" else "Earlier"
+            Text("$label · v${card.revision!!.version} · ${card.title}", style = MaterialTheme.typography.titleMedium)
             card.days.forEach { day -> Text(day.joinToString(" · ")) }
             if (card === result.current) PlacePanel(card, zh, busy, read) { trips.places(card) }
         }
+        if (result.before != null) PanelAction(if (zh) "加载更早版本" else "Load earlier versions", !busy) {
+            read {
+                val next = trips.earlier(result)
+                if (history === result) history = next
+                ""
+            }
+        } else if (result.prior.isNotEmpty()) Hint(if (zh) "已到最早版本" else "First version reached")
     }
     PanelAction(if (zh) "旧版消息的行程预览" else "Itinerary previews from older chats", !busy) {
         reset()

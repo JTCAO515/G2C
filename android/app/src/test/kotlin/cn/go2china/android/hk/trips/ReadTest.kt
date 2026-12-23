@@ -116,4 +116,51 @@ class ReadTest {
         assertThrows(IllegalArgumentException::class.java) { api.history(1, cid) }
         assertTrue(fake.requests.all { it.method == "GET" })
     }
+
+    private fun historyPage(first: Boolean, version: Int, trip: String = "trip"): String {
+        fun card(n: Int): String {
+            val meta = if (version == 1) "" else ""","version":"LIO-trip-card.2","content_version":"structured.2","trip_version":$n,"content_sha256":"$hash""""
+            return """{"title":"Trip $n","trip_id":"$trip","days":[]$meta}"""
+        }
+        val owner = if (version == 1) "" else ""","conversation_id":"$cid""""
+        return """{"version":"LIO-trip-history.$version"$owner,"current":${if (first) card(3) else "null"},"history":[${if (first) card(2) else card(1)}],"undo_target":null,"next_before":${if (first) "\"2\"" else "null"}}"""
+    }
+
+    @Test fun earlierPagesAppendUsingTheOriginalCursorAndReader() {
+        for (v in listOf(1, 4)) {
+            fake.reply(historyPage(true, v))
+            val first = api.history(v, cid.takeIf { v == 4 })
+            fake.reply(historyPage(false, v))
+            val result = first.earlier(api)
+            val path = if (v == 1) "/v1/lio/trip?before=2" else "/v4/lio/trip?conversation_id=$cid&before=2"
+            assertEquals(path, fake.requests.last().path)
+            assertSame(first.current, result.current)
+            assertEquals(listOf("Trip 2", "Trip 1"), result.prior.map { it.title })
+            assertNull(result.before)
+            assertThrows(IllegalArgumentException::class.java) { result.earlier(api) }
+        }
+        assertTrue(fake.requests.all { it.method == "GET" })
+    }
+
+    @Test fun historyKeepsHeadWhenLookupFailsOrChangesTripOrConversation() {
+        val reader = ConversationTrips(api) { TripTimeline(fake, 4, cid, emptyList()) }
+        fake.reply(historyPage(true, 4))
+        val first = reader.current()!!
+        fake.reply("{}", 503)
+        assertThrows(TripFailure::class.java) { reader.earlier(first) }
+        fake.reply(historyPage(false, 4, "another"))
+        assertThrows(IllegalArgumentException::class.java) { reader.earlier(first) }
+        fake.reply(historyPage(false, 4).replace(cid, "wrong"))
+        assertThrows(IllegalArgumentException::class.java) { reader.earlier(first) }
+        fake.reply(historyPage(false, 4).replace("trip_version\":1", "trip_version\":2"))
+        assertThrows(IllegalArgumentException::class.java) { reader.earlier(first) }
+        assertEquals("Trip 3", first.current!!.title)
+        assertEquals("Trip 2", first.prior.single().title)
+        assertThrows(IllegalArgumentException::class.java) { first.earlier(Fake("other").trips()) }
+        fake.reply(historyPage(false, 4))
+        assertEquals(2, reader.earlier(first).prior.size)
+        fake.reply("""{"version":"LIO-trip-history.4","conversation_id":"$cid","current":null,"history":[],"undo_target":null,"next_before":null}""")
+        assertNull(reader.current()!!.current)
+        assertThrows(IllegalArgumentException::class.java) { reader.earlier(first) }
+    }
 }

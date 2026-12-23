@@ -29,6 +29,13 @@ internal class ConversationTrips(private val api: Trips, private val timeline: (
         return api.history(4, cid).also { currentCard = it.current }
     }
 
+    fun earlier(shown: History): History {
+        require(shown.current === currentCard)
+        val earlier = shown.earlier(api)
+        require(currentCard === shown.current)
+        return earlier
+    }
+
     fun places(card: HistoryCard): List<Pair<String, String?>> {
         require(currentCard === card)
         return api.checkedPlaces(requireNotNull(card.revision)).forItems(card.labels)

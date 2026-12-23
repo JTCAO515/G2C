@@ -60,16 +60,24 @@ internal fun JsonObject.itemLabels(): List<String> {
 internal enum class Kind {
     visa_stay, closed_day, last_service, booking_release, train_check, leave, weather_alert, flight_change
 }
-internal class Reminder(val kind: Kind, val day: LocalDate, val title: String?, val body: String?, val itemId: String, val expires: java.time.Instant)
+internal class Reminder(
+    val kind: Kind, val day: LocalDate, val title: String?, val body: String?, val itemId: String,
+    val expires: java.time.Instant, val owner: Trips, val revision: Revision, key: String,
+    val canMute: Boolean, val canDismiss: Boolean,
+) {
+    val dismissKey = "${revision.tripId}/${revision.version}/${revision.sha256}/$itemId/$key".encodeToByteArray().sha()
+}
 
 internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: String? = null): List<Reminder> {
     require(row.owner === this && (language == null || language in setOf("en", "zh")))
     return reminderRecords(row.revision, enabled, language)
 }
 
-internal fun Trips.tripReminders(guide: TripGuide, language: String): List<Reminder> {
+internal fun Trips.tripReminders(
+    guide: TripGuide, language: String, enabled: Set<Kind> = tripKinds,
+): List<Reminder> {
     require(guide.owner === this && language in setOf("en", "zh"))
-    return reminderRecords(guide.revision, linkedSetOf(Kind.closed_day, Kind.booking_release), language)
+    return reminderRecords(guide.revision, enabled, language)
         .filter { guide.reminderDay(it) != null }
 }
 
@@ -114,7 +122,16 @@ private fun Trips.reminderRecords(ref: Revision, enabled: Set<Kind>, language: S
             wordsForCard.expect("language", requireNotNull(language))
             require(wordsForCard.text("by") in setOf("template", "model"))
         }
-        Reminder(kind, day, wordsForCard?.text("title"), wordsForCard?.text("body"), itemId, end.toInstant())
+        // Without an explicit proposal a trigger may be read, but it grants no card actions.
+        val actions = record.get("proposal")?.let { raw ->
+            require(raw.isJsonArray)
+            raw.asJsonArray.map { value ->
+                require(value.isJsonPrimitive && value.asJsonPrimitive.isString)
+                value.asString
+            }
+        }.orEmpty()
+        Reminder(kind, day, wordsForCard?.text("title"), wordsForCard?.text("body"), itemId,
+            end.toInstant(), this, ref, key, "mute_kind" in actions, "dismiss" in actions)
     }
 }
 
