@@ -66,10 +66,10 @@ def _render_audit_table(entries: tuple[ConciergeAuditEntry, ...]) -> str:
     return f'''
       <section class="panel table-panel cg-audit">
         <div class="fc-count"><strong>最近礼宾履约审计</strong>（只追加不可篡改，双边留痕）</div>
-        <table><thead><tr>
+        <div class="wb-table-scroll"><table><thead><tr>
           <th scope="col">时间戳</th><th scope="col">操作人</th><th scope="col">动作</th>
           <th scope="col">工单引用</th><th scope="col">目标状态</th><th scope="col">结果</th><th scope="col">摘要备注</th>
-        </tr></thead><tbody>{rows}</tbody></table>
+        </tr></thead><tbody>{rows}</tbody></table></div>
       </section>'''
 
 
@@ -143,10 +143,10 @@ def _list_page(
           {alerts_html}
           <section class="panel table-panel">
             <div class="fc-count">共 <strong>{len(items)}</strong> 条真实工单（<code>SERVICE-REQUEST@1</code>）</div>
-            <table><thead><tr>
+            <div class="wb-table-scroll"><table><thead><tr>
               <th scope="col">工单 ID</th><th scope="col">状态</th><th scope="col">SLA / 对账</th>
               <th scope="col">服务日期与时段</th><th scope="col">提交时间（UTC）</th><th scope="col">操作</th>
-            </tr></thead><tbody>{tbody}</tbody></table>
+            </tr></thead><tbody>{tbody}</tbody></table></div>
           </section>'''
 
     audit_html = _render_audit_table(audits) if audits is not None else ""
@@ -289,10 +289,10 @@ def _detail_page(
         {clear_note_html}
         <section class="panel table-panel cg-history">
           <div class="fc-count"><strong>状态变更历史</strong>（共 {len(item.history)} 条）</div>
-          <table><thead><tr>
+          <div class="wb-table-scroll"><table><thead><tr>
             <th scope="col">序号</th><th scope="col">迁移</th><th scope="col">时间（UTC）</th>
             <th scope="col">操作方</th><th scope="col">凭证摘要</th>
-          </tr></thead><tbody>{history_rows}</tbody></table>
+          </tr></thead><tbody>{history_rows}</tbody></table></div>
         </section>
         ''',
         session=session,

@@ -1,15 +1,15 @@
 /* Read-only cj_fact freshness dashboard. Reuses workbench tokens. */
 .fc { max-width: 1240px; margin-inline: auto; }
-.fc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 18px; }
-.fc-kpi { padding: 16px 18px; border-top: 4px solid var(--accent); }
+.fc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 0 0 18px; }
+.fc-kpi { padding: 16px 18px; border-top: 4px solid var(--accent); min-width: 0; }
 .fc-kpi-danger { border-top-color: #8d251d; }
 .fc-kpi-warn { border-top-color: #a96314; }
 .fc-kpi-ok { border-top-color: #145447; }
 .fc-kpi dt { font-size: 13px; color: var(--muted); }
-.fc-kpi dd { margin: 4px 0 0; font: 700 26px/1.25 ui-monospace, monospace; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
+.fc-kpi dd { margin: 4px 0 0; font: 700 26px/1.25 ui-monospace, monospace; color: var(--ink); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .fc-kpi small { font: 600 12px/1.2 sans-serif; color: #8d251d; }
 .fc-filters {
-  display: grid; grid-template-columns: minmax(190px, 1.5fr) repeat(4, minmax(0, 1fr)) auto auto;
+  display: grid; grid-template-columns: minmax(min(100%, 190px), 1.5fr) repeat(4, minmax(0, 1fr)) auto auto;
   gap: 12px; align-items: end; padding: 16px 20px; margin-bottom: 18px;
 }
 .fc-filters label { margin: 0; min-width: 0; }
@@ -22,5 +22,14 @@
   .fc-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .fc-filters { grid-template-columns: minmax(0, 1fr); }
+  .fc-kpi { padding: 12px 14px; }
+  .fc-kpi dd { font-size: 22px; }
+  .fc-filters { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .fc-filters button, .fc-filters a {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
