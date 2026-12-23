@@ -5,7 +5,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -110,8 +113,17 @@ internal fun AnswerDetails(
         val directory = LocalContext.current.noBackupFilesDir
         val api = remember(session) { MeApi(session) }
         val store = remember(session) { WalletStore(session, directory, ::walletKey) }
-        PicksPage(t("我的卡包", "My cards"), zh, { wallet = false }) {
-            WalletPage(api, language, store, {}, { wallet = false })
+        // WalletPage owns its header, editor and back stack. Keep only the modal boundary here.
+        Dialog(onDismissRequest = { wallet = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            Surface(Modifier.fillMaxSize()) {
+                Column(Modifier.safeDrawingPadding().imePadding()) {
+                    if (nav.isProbe) Text(t("离线演示", "Offline demo"),
+                        Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    WalletPage(api, language, store, {}, { wallet = false })
+                }
+            }
         }
         return
     }

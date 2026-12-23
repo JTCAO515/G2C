@@ -22,6 +22,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -104,20 +106,28 @@ private fun LioConversation(client: HkClient, language: String) {
     // The shell restores both bars when IME visibility changes. Its next measure can
     // shrink the list again, even after the keyboard inset has already reached zero.
     val keyboardVisible = WindowInsets.isImeVisible
-    LaunchedEffect(page, followId, keyboardVisible) {
+    val latestId = page?.messages?.lastOrNull()?.messageId
+    var questionHeight by remember(latestId) { mutableIntStateOf(0) }
+    val spacing = 8.dp
+    val gap = with(LocalDensity.current) { spacing.roundToPx() }
+    LaunchedEffect(page, followId, keyboardVisible, gap) {
         val messages = page?.messages.orEmpty()
         val target = followId ?: return@LaunchedEffect
         if (keyboardVisible || messages.lastOrNull()?.messageId != target) return@LaunchedEffect
         snapshotFlow {
             val layout = list.layoutInfo
-            layout.viewportSize.takeIf { layout.totalItemsCount == messages.size && it.height > 0 }
-        }.collect { viewport ->
-            if (viewport == null || followId != target || snapshot !== page) return@collect
+            if (layout.totalItemsCount == messages.size && layout.viewportSize.height > 0) {
+                layout.viewportSize to questionHeight
+            } else null
+        }.collect { measurement ->
+            if (measurement == null || followId != target || snapshot !== page) return@collect
             list.scrollToItem(messages.lastIndex)
             val layout = list.layoutInfo
             val latest = layout.visibleItemsInfo.lastOrNull { it.key == target } ?: return@collect
-            val overflow = latest.offset + latest.size - layout.viewportEndOffset
-            if (overflow > 0) list.scrollBy(overflow.toFloat())
+            // A previously off-screen question gets its first measurement after scrollToItem.
+            if (measurement.second == 0 || followId != target || snapshot !== page) return@collect
+            val delta = replyScrollDelta(latest.offset, latest.size, layout.viewportEndOffset, measurement.second + gap)
+            if (delta > 0) list.scrollBy(delta.toFloat())
         }
     }
 
@@ -362,8 +372,11 @@ private fun LioConversation(client: HkClient, language: String) {
                 }
             }
             items(page?.messages.orEmpty(), key = { it.messageId }) { message ->
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Surface(Modifier.align(Alignment.End).widthIn(max = 300.dp),
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
+                    val measureQuestion = if (message.messageId == latestId) {
+                        Modifier.onSizeChanged { questionHeight = it.height }
+                    } else Modifier
+                    Surface(Modifier.align(Alignment.End).widthIn(max = 300.dp).then(measureQuestion),
                         shape = RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                         Text(message.text, Modifier.padding(12.dp))
                     }

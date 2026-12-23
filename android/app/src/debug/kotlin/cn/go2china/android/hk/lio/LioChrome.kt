@@ -69,7 +69,7 @@ internal fun HistoryList(
                     itemsIndexed(results, key = { _, entry -> entry.value.messageId }) { _, entry ->
                         Column(Modifier.fillMaxWidth().clickable { jump(entry.index) }.padding(vertical = 12.dp)) {
                             Text(entry.value.text, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Medium)
-                            if (entry.value.status == "completed") Text(entry.value.answer, maxLines = 1,
+                            if (entry.value.status == "completed") Text(replyText(entry.value.answer), maxLines = 1,
                                 overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
