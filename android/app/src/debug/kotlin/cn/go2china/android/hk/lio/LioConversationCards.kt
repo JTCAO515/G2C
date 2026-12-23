@@ -27,12 +27,14 @@ internal fun ChatWelcome(language: String, compact: Boolean, knownEmpty: Boolean
     val palette = MaterialTheme.colorScheme
     var skipped by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 10.dp)) {
         Surface(shape = RoundedCornerShape(24.dp), color = palette.surface, shadowElevation = 2.dp) {
             Text(language.t("你好，我是 Lio。这次想去哪儿？", "Hi, I'm Lio. Where are you headed?"),
-                Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                Modifier.padding(horizontal = 16.dp, vertical = if (compact) 4.dp else 10.dp),
+                style = MaterialTheme.typography.bodyMedium)
         }
-        Image(painterResource(R.drawable.tf105g_hello), null, Modifier.size(if (compact) 114.dp else 190.dp))
+        // On short screens the header portrait leaves room for the opening choices.
+        if (!compact) Image(painterResource(R.drawable.tf105g_hello), null, Modifier.size(190.dp))
         if (knownEmpty && !skipped) {
             Surface(shape = RoundedCornerShape(24.dp), color = palette.surfaceContainerLow) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
