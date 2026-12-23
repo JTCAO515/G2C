@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -31,7 +32,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, busy: Boolean,
-         edit: Edit, navigate: (Page) -> Unit) {
+         typing: Boolean, edit: Edit, navigate: (Page) -> Unit) {
     val j = account.journey
     val focus = LocalFocusManager.current
     fun send(question: String) {
@@ -41,15 +42,22 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
         edit { it.ask(question, l, System.currentTimeMillis()) }
     }
     val list = rememberLazyListState()
-    LaunchedEffect(account.turns, j?.proposal, j?.unknown) { list.scrollToItem(0) }
+    val compact = LocalConfiguration.current.screenHeightDp < 640
+    val hasAction = j?.proposal != null || j?.unknown != null
+    val latestFirst = account.turns.isNotEmpty() || hasAction || typing
+    var scenario by remember(j?.proposal?.ref) { mutableStateOf(Scenario.Normal) }
+    // An action card sits below the latest answer. Keep that answer above the IME.
+    LaunchedEffect(account.turns, j?.proposal, j?.unknown, typing) {
+        list.scrollToItem(if (typing && hasAction) 1 else 0)
+    }
     Column {
         LazyColumn(
-            state = list, reverseLayout = true, modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            state = list, reverseLayout = latestFirst, modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = if (compact) 6.dp else 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
         ) {
             if (j?.unknown != null) item { Unknown(j.unknown, l, edit) }
-            if (j?.proposal != null) item { Change(j.proposal, l, busy, edit) }
+            if (j?.proposal != null) item { Change(j.proposal, l, busy, edit, scenario) { scenario = it } }
             items(account.turns.asReversed()) { turn ->
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (turn.question.isNotEmpty()) Text(turn.question, Modifier.align(Alignment.End)
@@ -62,13 +70,13 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
                 }
             }
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
-                        Lion(62)
+                        Lion(if (compact) 40 else 62)
                         Column {
                             Text(l("你好，我是 Lio", "Hi, I’m Lio"), fontSize = 25.sp,
                                 lineHeight = 32.sp, fontWeight = FontWeight.Bold)
-                            Text(l("你的中国旅行向导", "Your guide to China"), color = Muted, fontSize = 15.sp)
+                            if (!compact) Text(l("你的中国旅行向导", "Your guide to China"), color = Muted, fontSize = 15.sp)
                         }
                     }
                     if (j != null) {
@@ -80,7 +88,7 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
                 }
             }
         }
-        if (j != null && j.unknown == null) {
+        if (!typing && j != null && j.unknown == null) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (j.proposal == null) {
@@ -94,7 +102,7 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (typing) 4.dp else 8.dp)
             .border(1.dp, Color(0xFFD9CCDD), RoundedCornerShape(27.dp))
             .padding(start = 17.dp, end = 3.dp, top = 3.dp, bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -102,7 +110,7 @@ fun Chat(account: Account, l: Language, draft: String, type: (String) -> Unit, b
                 value = draft, onValueChange = { if (it.length <= MAX_QUESTION) type(it) },
                 modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = Ink),
-                cursorBrush = SolidColor(Plum), maxLines = 3,
+                cursorBrush = SolidColor(Plum), maxLines = if (typing && compact) 2 else 3,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { send(draft) }),
                 decorationBox = { field ->
@@ -131,8 +139,8 @@ private fun Example(question: String, enabled: Boolean, click: () -> Unit) {
 }
 
 @Composable
-private fun Change(p: Proposal, l: Language, busy: Boolean, edit: Edit) {
-    var scenario by remember(p.ref) { mutableStateOf(Scenario.Normal) }
+private fun Change(p: Proposal, l: Language, busy: Boolean, edit: Edit,
+                   scenario: Scenario, select: (Scenario) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     fun decide(accept: Boolean) = edit { it.decide(p, accept, scenario, l, System.currentTimeMillis()) }
     val t = p.base
@@ -151,7 +159,7 @@ private fun Change(p: Proposal, l: Language, busy: Boolean, edit: Edit) {
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 Scenario.entries.forEach { choice ->
                     DropdownMenuItem(text = { Text(choice.label(l)) }, onClick = {
-                        scenario = choice
+                        select(choice)
                         expanded = false
                     })
                 }

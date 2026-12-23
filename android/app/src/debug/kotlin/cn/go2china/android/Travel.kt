@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -143,15 +144,18 @@ fun Toolkit(j: Journey?, l: Language, edit: Edit, navigate: (Page) -> Unit) {
     var show by remember { mutableStateOf(false) }
     BackHandler(show) { show = false }
     if (show && j?.savedAt != null) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(26.dp)) {
+        val compact = LocalConfiguration.current.screenHeightDp < 640
+        val gap = if (compact) 9.dp else 22.dp
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = gap),
+            verticalArrangement = Arrangement.spacedBy(gap)) {
             TextButton(onClick = { show = false }) { Text(l("← 收起司机卡", "← Close driver card")) }
             Text("师傅您好，请送我到", fontSize = 21.sp, color = Muted)
             Text(Beijing.hotel, fontSize = 34.sp, lineHeight = 43.sp, fontWeight = FontWeight.Bold)
             Text(Beijing.address, fontSize = 29.sp, lineHeight = 39.sp)
-            Text("谢谢！", fontSize = 24.sp)
+            Text("谢谢！", fontSize = 24.sp, lineHeight = 30.sp)
             HorizontalDivider()
-            Text(l("中文司机卡 · 离线样例", "Chinese driver card · Offline demo"), color = Muted)
+            Text(l("中文司机卡 · 离线样例", "Chinese driver card · Offline demo"), color = Muted,
+                style = MaterialTheme.typography.bodySmall)
         }
         return
     }

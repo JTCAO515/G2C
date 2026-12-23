@@ -110,6 +110,7 @@ enum class Page(val zh: String, val en: String) {
 
 typealias Edit = ((Account) -> Account) -> Unit
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Home(session: Session, client: Client) {
     val account = session.account
@@ -122,10 +123,11 @@ private fun Home(session: Session, client: Client) {
         focus.clearFocus()
         page = it
     }
+    val typing = page == Page.Lio && WindowInsets.isImeVisible
     val edit: Edit = { client.edit(owner, it) }
     BackHandler(page != Page.Lio) { navigate(Page.Lio) }
     Column(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!typing) Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { navigate(Page.Me) }) {
                 Icon(Icons.Default.Settings, l("账号与设置", "Account settings"), tint = Plum)
             }
@@ -136,7 +138,7 @@ private fun Home(session: Session, client: Client) {
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (page) {
-                Page.Lio -> Chat(account, l, draft, { draft = it }, client.busy, edit, navigate)
+                Page.Lio -> Chat(account, l, draft, { draft = it }, client.busy, typing, edit, navigate)
                 Page.Trips -> Itinerary(account.journey, l, edit, navigate)
                 Page.Toolkit -> Toolkit(account.journey, l, edit, navigate)
                 Page.Me -> Settings(owner, l, !client.busy) {
@@ -145,6 +147,7 @@ private fun Home(session: Session, client: Client) {
                 }
             }
         }
+        if (typing) return@Column
         HorizontalDivider(color = Hairline)
         Row(Modifier.fillMaxWidth().padding(vertical = 5.dp, horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
