@@ -1184,10 +1184,25 @@ class UnderTheMemoryMask(unittest.TestCase):
                 return state
 
         run_obj = host._Run(FlakyWorker(), bound(1), object())
-        host.HarnessDispatch._record_given(None, run_obj)
+        with self.assertLogs('cj_usage.audit', 'WARNING') as logs:
+            host.HarnessDispatch._record_given(None, run_obj)
         self.assertEqual(len(emitted), 2)
         self.assertIsNotNone(self.given.parse_context(emitted[0][1]))
         self.assertIsNone(self.given.parse_context(emitted[1][1]))
+        self.assertEqual(logs.output, ['WARNING:cj_usage.audit:LIO_CONTEXT_GIVEN_PARTIAL run_id=run-1 chunk=1 error=RuntimeError'])
+        # A custom program overriding `about_lio` may read state, so prior turn notes are preserved.
+        self.masks({'c1': self.mask()})
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        rows = [Row('m-0', T0, 'hello', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), '你是谁', reply=None, status='running', sequence=2)]
+        from cj_api.lio_harness.data import Reply
+        worker = Worker([])
+        run('你是谁', worker, database=FakeDatabase(rows),
+            programs={'about_lio': lambda request, state: Reply(state.history[0].text)})
+        given_events = [v for k, v in worker.events if k == 'effect_committed' and v.startswith(self.given.CONTEXT_EFFECT)]
+        self.assertEqual(len(given_events), 1)
+        self.assertEqual(self.given.parse_context(given_events[0]).originals, {self.given.message_digest('m-0')})
         # When even the incomplete fallback fails after chunk 0 committed, raise instead of completing truncated.
         self.given.begin('run-1')
         self.given.note('run-1', originals=[f'm-{i}' for i in range(60)])

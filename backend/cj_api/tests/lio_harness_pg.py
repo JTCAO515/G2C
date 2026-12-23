@@ -533,7 +533,7 @@ def large_context_effect(api, headers, worker, database, scope, audit, process, 
             memory_given.item_digest(f'item-{i}') for i in range(50)]
         db.execute('ROLLBACK TO SAVEPOINT sp_mem_chunks')
 
-    # Normal model turn with 27 earlier turns completes, chunks lio_context_given losslessly, and keeps uniqueness.
+    # Normal model turn with 49 earlier turns completes, chunks lio_context_given losslessly, and keeps uniqueness.
     big = ask(f'{mid}-big', 'Any other ideas?', SECOND_ANSWER)
     big_records = given_records(database, scope, big.run_id)
     big_ctx = [value for value in big_records if value.startswith(CONTEXT_EFFECT)]

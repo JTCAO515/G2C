@@ -162,10 +162,12 @@ def _records(worker, binding, state, *, listed):
                         state = worker._event(binding, state, 'effect_committed', chunk)
                     except _NEVER_SWALLOWED:
                         raise
-                    except Exception:
+                    except Exception as error:
                         if index:
                             partial = True
                             state = worker._event(binding, state, 'effect_committed', INCOMPLETE_EFFECT)
+                            _AUDIT.warning('LIO_MEMORY_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                           binding.run_id, index, type(error).__name__)
                             break
                         raise
         except _NEVER_SWALLOWED:
@@ -186,10 +188,12 @@ def _records(worker, binding, state, *, listed):
                     state = worker._event(binding, state, 'effect_committed', chunk)
                 except _NEVER_SWALLOWED:
                     raise
-                except Exception:
+                except Exception as error:
                     if index:
                         partial = True
                         state = worker._event(binding, state, 'effect_committed', incomplete_effect(record))
+                        _AUDIT.warning('LIO_CONTEXT_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                       binding.run_id, index, type(error).__name__)
                         break
                     raise
     except _NEVER_SWALLOWED:

@@ -1020,10 +1020,13 @@ class RunWorker:
                                 state = self._event(binding, state, 'effect_committed', chunk)
                             except _NEVER_SWALLOWED:
                                 raise
-                            except Exception:
+                            except Exception as error:
                                 if index:
                                     partial = True
                                     state = self._event(binding, state, 'effect_committed', INCOMPLETE_EFFECT)
+                                    logging.getLogger('cj_usage.audit').warning(
+                                        'LIO_MEMORY_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                        binding.run_id, index, type(error).__name__)
                                     break
                                 raise
                 except _NEVER_SWALLOWED:
@@ -1046,10 +1049,13 @@ class RunWorker:
                                 state = self._event(binding, state, 'effect_committed', chunk)
                             except _NEVER_SWALLOWED:
                                 raise
-                            except Exception:
+                            except Exception as error:
                                 if index:
                                     partial = True
                                     state = self._event(binding, state, 'effect_committed', incomplete_effect(record))
+                                    logging.getLogger('cj_usage.audit').warning(
+                                        'LIO_CONTEXT_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                        binding.run_id, index, type(error).__name__)
                                     break
                                 raise
                 except _NEVER_SWALLOWED:

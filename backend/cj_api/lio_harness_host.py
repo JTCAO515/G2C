@@ -897,7 +897,7 @@ class HarnessDispatch:
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request, high_risk=high_risk))
         if run.model_calls:
             self._record_save_proof(run, locale)
-        if channel == 'program' and route.intent.key in BUILT_IN_PROGRAMS:
+        if channel == 'program' and route.intent.key in BUILT_IN_PROGRAMS and route.intent.key not in self._programs:
             # Built-in program replies (`about_lio`) read no prior turn or version; drop notes taken during pre-route load.
             from cj_message.lio_context_given import clear_notes
             clear_notes(run.binding.run_id)
@@ -966,10 +966,12 @@ class HarnessDispatch:
                         run.event('effect_committed', chunk)
                     except _NEVER_SWALLOWED:
                         raise
-                    except Exception:
+                    except Exception as error:
                         if index:
                             partial = True
                             run.event('effect_committed', INCOMPLETE_EFFECT)
+                            _audit.warning('LIO_MEMORY_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                           run.binding.run_id, index, type(error).__name__)
                             break
                         raise
         except _NEVER_SWALLOWED:
@@ -1024,10 +1026,12 @@ class HarnessDispatch:
                         run.event('effect_committed', chunk)
                     except _NEVER_SWALLOWED:
                         raise
-                    except Exception:
+                    except Exception as error:
                         if index:
                             partial = True
                             run.event('effect_committed', incomplete_effect(record))
+                            _audit.warning('LIO_CONTEXT_GIVEN_PARTIAL run_id=%s chunk=%d error=%s',
+                                           run.binding.run_id, index, type(error).__name__)
                             break
                         raise
         except _NEVER_SWALLOWED:
