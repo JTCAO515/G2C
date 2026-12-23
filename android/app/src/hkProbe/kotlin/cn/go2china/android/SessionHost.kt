@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.auth.HkFirstUse
 import cn.go2china.android.hk.auth.HkWelcome
+import cn.go2china.android.hk.me.LocalProfilePractice
 import com.google.gson.JsonObject
 
 internal fun protectSession(@Suppress("UNUSED_PARAMETER") window: Window) = Unit
@@ -52,15 +53,11 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         ProbeMode.PreArrival -> "I"
         ProbeMode.History -> "J"
         ProbeMode.Recap -> "K"
+        ProbeMode.FirstUse -> "L"
         null -> ""
     }
     val label = zh.copy("离线演示", "Offline demo") + if (account.isEmpty()) "" else " · $account"
-    HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
-        arrivalForTrip = { id -> client?.arrival(id) },
-        extraHeader = {
-            client?.recovery?.let { ReceiptHeader(it, zh) }
-            if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
-        }) { done ->
+    val accountContent: @Composable (() -> Unit) -> Unit = { done ->
         var preview by remember { mutableStateOf(Preview.Scenes) }
         var notice by remember { mutableStateOf(false) }
         BackHandler(preview != Preview.Scenes) { preview = Preview.Scenes }
@@ -73,6 +70,12 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Text(zh.copy("旅行情境", "Travel scenarios"), style = MaterialTheme.typography.titleLarge)
                 Text(zh.copy("仅使用本机示例。请勿输入个人信息。", "Local samples only. Please keep personal details out."),
                     style = MaterialTheme.typography.bodyMedium)
+                if (client?.practice != null) {
+                    Text(zh.copy("L 只用虚构选项，换账号或重启后清空。模拟时间为 2026 年 12 月，2007-01 用于演练暂不可用。",
+                        "L uses fictional choices and resets on account change or restart. The sample month is Dec 2026. Pick 2007-01 for a temporary error."),
+                        style = MaterialTheme.typography.bodySmall)
+                    Group { Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup } }
+                }
                 if (client?.mode == ProbeMode.History) Group {
                     Option(zh.copy("J · 仅下次加载更早消息失败", "J · Fail the next earlier page once"),
                         if (client.failEarlier) "✓" else null) { client.toggleEarlierFailure() }
@@ -91,7 +94,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 Group {
                     Option(zh.copy("查看登录页", "Preview sign-in")) { preview = Preview.Intro }
                     if (client != null) {
-                        Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup }
+                        if (client.practice == null) Option(zh.copy("初次设置", "First-time setup")) { preview = Preview.Setup }
                         Option(zh.copy("退出当前演示", "Leave this demo")) { select(null) }
                     }
                 }
@@ -106,6 +109,14 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 "Offline preview. Sign-in and code delivery are unavailable.")) },
             confirmButton = { TextButton(onClick = { notice = false }) { Text(zh.copy("知道了", "OK")) } },
         )
+    }
+    CompositionLocalProvider(LocalProfilePractice provides client?.practice) {
+        HkShell(client, label, language, changeLanguage, { select(null) }, ::probeCatalogId,
+            arrivalForTrip = { id -> client?.arrival(id) },
+            extraHeader = {
+                client?.recovery?.let { ReceiptHeader(it, zh) }
+                if (client?.mode == ProbeMode.Recap) RecapSampleHeader(client, zh)
+            }, account = accountContent)
     }
 }
 

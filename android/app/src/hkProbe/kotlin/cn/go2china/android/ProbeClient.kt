@@ -30,6 +30,7 @@ internal enum class ProbeMode(val zh: String, val en: String) {
     PreArrival("北京 · 明日抵达", "Beijing · Arriving tomorrow"),
     History("历史消息 · 45 条", "Chat history · 45 messages"),
     Recap("北京回顾 · 到访示例", "Beijing recap · sample visit"),
+    FirstUse("初次资料 · 仅虚构选项", "Profile setup · fictional choices"),
 }
 
 /** No transport fallback. Only the dedicated receipt scenario keeps a synthetic lookup across restarts. */
@@ -39,6 +40,7 @@ internal class ProbeClient(
     privateDir: File? = null,
     history: HistorySample? = null,
 ) : HkClient {
+    val practice = if (mode == ProbeMode.FirstUse) SampleProfile(this) else null
     val recovery = if (mode == ProbeMode.Receipt) ReceiptScenario(requireNotNull(privateDir), scope) else null
     fun arrival(tripId: String) = if (isCurrent() && mode == ProbeMode.Arrived) {
         trips.arrival?.takeIf { it.tripId == tripId }?.let {
@@ -56,9 +58,11 @@ internal class ProbeClient(
         if (isCurrent() && mode == ProbeMode.History) failEarlier = !failEarlier
     }
 
+    private val emptyAccount = mode == ProbeMode.Empty || mode == ProbeMode.FirstUse
     private val trips by lazy { ProbeTrips(mode) }
     private val messages by lazy {
-        if (mode == ProbeMode.History && history != null) history.forOwner(scope) else ProbeMessages(mode, scope)
+        if (mode == ProbeMode.History && history != null) history.forOwner(scope)
+        else ProbeMessages(if (emptyAccount) ProbeMode.Empty else mode, scope)
     }
     private val profile = probeJson("""{"version":"ME-PROFILE.1","preferred_name":"River","birth_year_month":null,"help_with":[],"needs":[],"needs_other":null,"updated_at":"2026-12-10T10:00:00.000+00:00","min_age":18}""").apply {
         if (mode == ProbeMode.Empty && scope.startsWith("tf105-")) addProperty("preferred_name", "Sky")
@@ -74,7 +78,7 @@ internal class ProbeClient(
             val answer = when {
                 recovery != null && request.path.startsWith("/v4/lio/") -> recovery.exchange(request)
                 kind != null -> consent(kind, request)
-                mode != ProbeMode.Empty && mode != ProbeMode.Legacy -> trips.reply(request) ?: messages.reply(request)
+                !emptyAccount && mode != ProbeMode.Legacy -> trips.reply(request) ?: messages.reply(request)
                 else -> messages.reply(request)
             }
             if (failEarlier && answer?.status == 200 && request.method == "GET" &&
@@ -91,7 +95,7 @@ internal class ProbeClient(
     }
 
     private fun consent(kind: ConsentKind, request: HkRequest): HkResponse? {
-        if (request.method == "PUT" && mode != ProbeMode.Legacy && mode != ProbeMode.Empty) {
+        if (request.method == "PUT" && mode != ProbeMode.Legacy && !emptyAccount) {
             val body = response(requireNotNull(request.body))
             require(body.text("version") == kind.version && body.text("consent_text_version") == kind.copy)
             require(body.text("state") in setOf("granted", "withdrawn"))
@@ -115,11 +119,12 @@ internal class ProbeClient(
                 require(response(requireNotNull(request.body)).text("version") == "CURRENCY.1")
                 """{"version":"CURRENCY.1","source":"ECB","base":"EUR","date":"2026-12-22","rates":{"EUR":"1","USD":"1.25","CNY":"8.00"}}"""
             }
-            "GET /v4/me/profile" -> return probeReply(profile)
+            "GET /v4/me/profile" -> return practice?.read() ?: probeReply(profile)
             "GET /v4/me/avatar" -> return probeReply(avatar)
             "PUT /v4/me/profile", "PUT /v4/me/avatar" -> {
                 val body = response(requireNotNull(request.body))
                 val target = if (request.path.endsWith("/avatar")) avatar else profile
+                if (target === profile && practice != null) return probeError(400, "invalid")
                 require(body.field("version") == target.field("version"))
                 val key = body.keySet().minus("version").singleOrNull()
                 require(key in if (target === avatar) setOf("avatar_id") else setOf("preferred_name", "help_with"))

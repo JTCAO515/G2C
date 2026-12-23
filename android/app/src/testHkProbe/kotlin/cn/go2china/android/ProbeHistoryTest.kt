@@ -132,6 +132,32 @@ class ProbeHistoryTest {
         assertFalse(other.failEarlier)
     }
 
+    @Test fun earlierReaderKeepsTheSamePageOnFailureAndAnchorsBothNewPages() {
+        val client = login()
+        val service = chat(client)
+        val initial = service.page()
+        val read = EarlierMessages(client, initial)
+        client.toggleEarlierFailure()
+        val failed = read.read(service)
+        assertTrue(failed.retry)
+        assertSame(initial, failed.page)
+        assertTrue(read.appliesTo(failed.page))
+        val retry = read.read(service)
+        assertFalse(retry.retry)
+        val middle = retry.page!!
+        assertEquals(40, middle.messages.size)
+        assertEquals(middle.messages.first().messageId, retry.firstInserted)
+        assertEquals("J06", middle.messages.first().text.take(3))
+        assertFalse(read.appliesTo(middle))
+        val first = EarlierMessages(client, middle).read(service)
+        val all = first.page!!
+        assertEquals(45, all.messages.size)
+        assertEquals(all.messages.first().messageId, first.firstInserted)
+        assertEquals("J01", all.messages.first().text.take(3))
+        assertNull(all.nextBefore)
+        assertEquals(initial.conversationId, all.conversationId)
+    }
+
     @Test fun rejectForeignAndInvalidCursorsInsteadOfSilentlyStartingOver() {
         val client = login()
         val p = chat(client).page()
