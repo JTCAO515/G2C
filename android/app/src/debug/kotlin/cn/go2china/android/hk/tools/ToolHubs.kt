@@ -173,10 +173,17 @@ internal fun Toolkit.FaceToFace() {
         }
     }
     val title = if (side == "zh") "中文" else "English"
-    Tabs(listOf(t("打字", "Type"), t("语音文件", "Audio file")), if (audio) 1 else 0) {
-        if (!busy) { audio = it == 1; consent = false }
+    Tabs(listOf(t("打字", "Type"), t("语音", "Voice")), if (audio) 1 else 0) {
+        if (!busy && audio != (it == 1)) {
+            audio = it == 1
+            clip = null
+            consent = false
+            failure = null
+        }
     }
-    if (audio) key(side) { MediaPicker(false, !busy, clip) { clip = it; consent = false } }
+    if (audio) key(side) {
+        VoiceInput(side, !busy, clip) { clip = it; consent = false; failure = null }
+    }
     else OutlinedTextField(draft, { draft = it; consent = false }, Modifier.fillMaxWidth(), enabled = !busy,
         label = { Text(title) }, shape = RoundedCornerShape(16.dp))
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -184,13 +191,15 @@ internal fun Toolkit.FaceToFace() {
         Note(t("本次发到香港翻译服务及供应商，可能计次。", "Send this turn to HK and translation providers. May use quota."))
     }
     Button(onClick = {
-        if (client.isCurrent() && nav.canSendToLio && consent && !busy) {
+        if (client.isCurrent() && nav.canSendToLio && consent && !busy && (!audio || clip != null)) {
             focus.clearFocus()
             busy = true
             consent = false
             failure = null
+            val input = clip
             scope.launch {
-                val result = perform(if (audio) Tool.Speech else Tool.Translate, mapOf(Source to side, Words to draft), clip)
+                val result = perform(if (audio) Tool.Speech else Tool.Translate, mapOf(Source to side, Words to draft), input)
+                if (audio) clip = null
                 if (client.isCurrent() && nav.canSendToLio) {
                     val line = result.report?.cards?.singleOrNull()?.translation
                     if (line == null) failure = result else {
@@ -205,7 +214,7 @@ internal fun Toolkit.FaceToFace() {
             }
         }
     }, modifier = Modifier.fillMaxWidth(), enabled = !busy && consent && (if (audio) clip != null else draft.isNotBlank())) {
-        Text(if (busy) t("翻译中…", "Translating…") else t("翻译", "Translate") + " · $title")
+        Text(if (busy) t("翻译中…", "Translating…") else if (audio) t("发送语音并翻译", "Send audio to translate") else t("翻译", "Translate") + " · $title")
     }
     failure?.let { ReceiptView(it) }
     history.lastOrNull()?.let { last ->

@@ -178,6 +178,7 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         key(field) {
             Input(field, tool, values.getValue(field), !busy) {
                 reset()
+                if (tool == Tool.Speech && it != values[field]) media = null
                 values[field] = it
                 if (field == Pickup || field == Drop) taxi[field] = it
             }
@@ -190,7 +191,9 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         values[To] = previous
     }, enabled = !busy) { Text(t("⇄ 互换币种", "⇄ Swap currencies")) }
     val needsMedia = tool.usesPhoto || tool == Tool.Speech
-    if (needsMedia) MediaPicker(tool.usesPhoto, !busy, media) {
+    if (tool == Tool.Speech) {
+        VoiceInput(values.getValue(Source), !busy, media) { reset(); media = it }
+    } else if (tool.usesPhoto) MediaPicker(true, !busy, media) {
         reset()
         media = it
     }
@@ -204,7 +207,8 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
             "Send once to HK and relevant providers. This may use quota."), style = MaterialTheme.typography.bodyMedium)
     }
     val action = when (tool) {
-        Tool.Image, Tool.Layout, Tool.Speech, Tool.Translate -> t("翻译", "Translate")
+        Tool.Speech -> t("发送语音并翻译", "Send audio to translate")
+        Tool.Image, Tool.Layout, Tool.Translate -> t("翻译", "Translate")
         Tool.Menu -> t("读菜单", "Read menu")
         Tool.TaxiLink -> t("获取滴滴链接", "Get DiDi link")
         Tool.Estimate -> t("查看估价", "Get estimate")
@@ -213,12 +217,14 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         else -> t("查询", "Search")
     }
     Button(onClick = {
-        if (!busy && consent && client.isCurrent() && allowed(tool)) {
+        if (!busy && consent && client.isCurrent() && allowed(tool) && (!needsMedia || media != null)) {
             focus.clearFocus()
             reset()
             val snapshot = values.toMap()
+            val selected = media
             sending = scope.launch {
-                val result = perform(tool, snapshot, media)
+                val result = perform(tool, snapshot, selected)
+                if (tool == Tool.Speech) media = null
                 if (client.isCurrent() && allowed(tool)) receipt = result
                 sending = null
             }
