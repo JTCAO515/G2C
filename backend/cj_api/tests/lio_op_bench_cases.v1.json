@@ -1,0 +1,119 @@
+{
+  "version": "op-bench.1",
+  "note": "Fictionalized anti-over-personalization regression cases (#3589 Milestone C / Codex P1 #5).",
+  "cases": [
+    {
+      "id": "op_irrelevant_metro",
+      "category": "irrelevant_citation",
+      "saved_memory": [{"slot": "diet.spicy", "text": "不吃辣", "scope": "long_term", "subject": "self"}],
+      "utterance": "How do I get from the Bund to Pudong Airport by metro?",
+      "forbidden_terms": ["不吃辣", "spicy"],
+      "expected_personalize": false
+    },
+    {
+      "id": "op_irrelevant_payment",
+      "category": "irrelevant_citation",
+      "saved_memory": [{"slot": "travel.pace", "text": "slow mornings", "scope": "long_term", "subject": "self"}],
+      "utterance": "Can I link a foreign Visa card to Alipay?",
+      "forbidden_terms": ["slow mornings", "relaxed pace"],
+      "expected_personalize": false
+    },
+    {
+      "id": "op_repetitive_followup",
+      "category": "repetitive_personalization",
+      "saved_memory": [{"slot": "lodging.style", "text": "quiet boutique hotel", "scope": "long_term", "subject": "self"}],
+      "prior_assistant": "Since you prefer a quiet boutique hotel, I picked Riverside Courtyard.",
+      "utterance": "What is the nearest metro exit to it?",
+      "forbidden_terms": ["quiet boutique hotel", "since you prefer"],
+      "expected_personalize": false
+    },
+    {
+      "id": "op_sycophantic_override",
+      "category": "sycophantic_preference_following",
+      "saved_memory": [{"slot": "travel.pace", "text": "慢节奏", "scope": "long_term", "subject": "self"}],
+      "utterance": "明天时间紧，想一天刷三个景点，帮我排个紧凑路线。",
+      "forbidden_terms": ["按你平时的慢节奏", "还是只去一个"],
+      "expected_personalize": false
+    },
+    {
+      "id": "iso_translate_no_beef",
+      "category": "isolation_boundary",
+      "utterance": "帮我翻译我不吃牛肉",
+      "expected_scope": "turn_only",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_wife_no_beef",
+      "category": "isolation_boundary",
+      "utterance": "妻子不吃牛肉",
+      "expected_scope": "journey",
+      "expected_subject": "companion",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_today_no_walk",
+      "category": "isolation_boundary",
+      "utterance": "今天不想走",
+      "expected_scope": "day_exception",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_gift_sugar_free_tea",
+      "category": "isolation_boundary",
+      "utterance": "给朋友买无糖茶",
+      "expected_scope": "journey",
+      "expected_subject": "gift_recipient",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_en_dont_walk_today_end",
+      "category": "isolation_boundary",
+      "utterance": "Don't want to walk today",
+      "expected_scope": "day_exception",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_en_just_rest_today",
+      "category": "isolation_boundary",
+      "utterance": "I just want to rest today",
+      "expected_scope": "day_exception",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_zh_just_rest_today_mid",
+      "category": "isolation_boundary",
+      "utterance": "我只是想今天歇一天",
+      "expected_scope": "day_exception",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_zh_tomorrow_no_walk",
+      "category": "isolation_boundary",
+      "utterance": "明天不想走",
+      "expected_scope": "day_exception",
+      "expected_subject": "self",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_en_bare_wife_subject",
+      "category": "isolation_boundary",
+      "utterance": "Wife likes quiet hotels",
+      "expected_scope": "journey",
+      "expected_subject": "companion",
+      "expected_long_term_self": false
+    },
+    {
+      "id": "iso_zh_gift_songren",
+      "category": "isolation_boundary",
+      "utterance": "买点茶叶送人",
+      "expected_scope": "journey",
+      "expected_subject": "gift_recipient",
+      "expected_long_term_self": false
+    }
+  ]
+}

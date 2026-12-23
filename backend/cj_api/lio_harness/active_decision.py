@@ -1,0 +1,334 @@
+"""Codex P1 #4: lightweight ephemeral `ActiveDecisionState` + structured recommendation expression.
+
+Sits between Journey and single-turn conversation context (section ⑥ / ⑦ only, never `prefix_key()`):
+- Keeps unfinished decision context across menu/directions side-chats ("那家凌晨能进吗？") without creating a new Tab
+  and without polluting long-term preference memory.
+- Automatically invalidates on replan, abandon, target date change, or linked itinerary version drift.
+- Enforces the structured recommendation shape:
+  one `top_pick` + `key_rationale` + `tradeoff` + `switch_condition`, strictly separating
+  `Lio's Picks` (recommendation rationale), `Lio Verified` (fresh venue-level facts), and execution status
+  (a jump/handoff link is NEVER a completed booking).
+
+Pure and regex-free (respects the `lio_harness` single-table rule).
+"""
+from dataclasses import dataclass, replace
+from datetime import date
+
+ACTIVE_STATUSES = ('active', 'invalidated')
+INVALIDATION_TRIGGERS = ('replan', 'abandon', 'date_change', 'itinerary_version_change')
+EXECUTION_STATUSES = ('not_attempted', 'link_only', 'proposed', 'confirmed_external')
+
+
+def _clean_text(value, field_name, max_chars=160):
+    if value is None:
+        return None
+    if type(value) is not str:
+        raise ValueError(f'{field_name} must be a string or None')
+    cleaned = ' '.join(value.split()).strip()
+    if not cleaned:
+        return None
+    return cleaned[:max_chars]
+
+
+def _clean_tuple(values, field_name, max_items=8, max_chars=120):
+    if not isinstance(values, (list, tuple)):
+        raise ValueError(f'{field_name} must be a tuple or list')
+    out = []
+    for item in values:
+        text = _clean_text(item, field_name, max_chars)
+        if text and text not in out:
+            out.append(text)
+        if len(out) >= max_items:
+            break
+    return tuple(out)
+
+
+@dataclass(frozen=True)
+class ActiveDecisionState:
+    """Ephemeral unfinished-decision state; NEVER persisted to long-term preference memory."""
+    goal: str
+    candidate_entities: tuple = ()
+    top_pick: str | None = None
+    key_rationale: tuple = ()
+    tradeoff: str | None = None
+    switch_condition: str | None = None
+    pending_verification_slots: tuple = ()
+    linked_itinerary_version: str | None = None
+    invalidation_triggers: tuple = INVALIDATION_TRIGGERS
+    trip_date: date | None = None
+    alt_pick: str | None = None
+    baseline_trip_saves: int | None = None
+    status: str = 'active'
+    invalidated_reason: str | None = None
+
+    def __post_init__(self):
+        goal = _clean_text(self.goal, 'goal', 160)
+        if not goal:
+            raise ValueError('goal must be a non-empty string')
+        object.__setattr__(self, 'goal', goal)
+        object.__setattr__(self, 'candidate_entities', _clean_tuple(self.candidate_entities, 'candidate_entities', 12, 80))
+        object.__setattr__(self, 'top_pick', _clean_text(self.top_pick, 'top_pick', 80))
+        object.__setattr__(self, 'key_rationale', _clean_tuple(self.key_rationale, 'key_rationale', 2, 120))
+        object.__setattr__(self, 'tradeoff', _clean_text(self.tradeoff, 'tradeoff', 120))
+        object.__setattr__(self, 'switch_condition', _clean_text(self.switch_condition, 'switch_condition', 120))
+        object.__setattr__(
+            self,
+            'pending_verification_slots',
+            _clean_tuple(self.pending_verification_slots, 'pending_verification_slots', 8, 64),
+        )
+        object.__setattr__(
+            self,
+            'linked_itinerary_version',
+            _clean_text(self.linked_itinerary_version, 'linked_itinerary_version', 64),
+        )
+        triggers = tuple(dict.fromkeys(t for t in self.invalidation_triggers if t in INVALIDATION_TRIGGERS))
+        object.__setattr__(self, 'invalidation_triggers', triggers or INVALIDATION_TRIGGERS)
+        if self.trip_date is not None and type(self.trip_date) is not date:
+            if type(self.trip_date) is str:
+                object.__setattr__(self, 'trip_date', date.fromisoformat(self.trip_date))
+            else:
+                raise ValueError('trip_date must be a date, ISO date string, or None')
+        object.__setattr__(self, 'alt_pick', _clean_text(self.alt_pick, 'alt_pick', 80))
+        if self.baseline_trip_saves is not None and (
+            type(self.baseline_trip_saves) is not int or self.baseline_trip_saves < 0
+        ):
+            raise ValueError('baseline_trip_saves must be a non-negative int or None')
+        if self.status not in ACTIVE_STATUSES:
+            raise ValueError(f'invalid status: {self.status!r}')
+        object.__setattr__(self, 'invalidated_reason', _clean_text(self.invalidated_reason, 'invalidated_reason', 64))
+
+    def is_long_term_memory_eligible(self) -> bool:
+        """Ephemeral session decision state is strictly ineligible for long-term memory persistence."""
+        return False
+
+    def invalidate(self, reason: str) -> 'ActiveDecisionState':
+        return replace(self, status='invalidated', invalidated_reason=_clean_text(reason, 'reason', 64) or 'invalidated')
+
+    def to_trace(self) -> dict:
+        return {
+            'goal': self.goal,
+            'candidate_entities': list(self.candidate_entities),
+            'top_pick': self.top_pick,
+            'key_rationale': list(self.key_rationale),
+            'tradeoff': self.tradeoff,
+            'switch_condition': self.switch_condition,
+            'pending_verification_slots': list(self.pending_verification_slots),
+            'linked_itinerary_version': self.linked_itinerary_version,
+            'baseline_trip_saves': self.baseline_trip_saves,
+            'invalidation_triggers': list(self.invalidation_triggers),
+            'status': self.status,
+            'invalidated_reason': self.invalidated_reason,
+            'persisted_to_memory': False,
+        }
+
+
+def done_trip_save_count(state) -> int:
+    """Count completed `trip_save` writes on `state.writes` (used as an explicit baseline, never a global kill switch)."""
+    return sum(
+        1 for write in (getattr(state, 'writes', ()) or ())
+        if getattr(write, 'kind', None) == 'trip_save' and getattr(write, 'state', None) == 'done'
+    )
+
+
+def resolve_active_decision(state, request, *, event: str | None = None, target_date: date | None = None):
+    """Resolve whether `state.active_decision` remains active or automatically invalidates.
+
+    Returns `(active_decision_or_None, invalidated_reason_or_None)`.
+    """
+    decision = getattr(state, 'active_decision', None)
+    if decision is None:
+        return None, None
+    if not isinstance(decision, ActiveDecisionState):
+        raise TypeError('active_decision must be an ActiveDecisionState or None')
+    if decision.status == 'invalidated':
+        return None, decision.invalidated_reason or 'invalidated'
+    if event in ('replan', 'abandon', 'date_change') and event in decision.invalidation_triggers:
+        return None, event
+    if event == 'trip_save' and 'replan' in decision.invalidation_triggers:
+        return None, 'replan'
+    trip = getattr(state, 'trip', None)
+    current_version = getattr(trip, 'version', None)
+    if (
+        'itinerary_version_change' in decision.invalidation_triggers
+        and decision.linked_itinerary_version is not None
+        and current_version is not None
+        and current_version != decision.linked_itinerary_version
+    ):
+        return None, 'itinerary_version_change'
+    effective_date = target_date if target_date is not None else getattr(request, 'today', None)
+    if (
+        'date_change' in decision.invalidation_triggers
+        and decision.trip_date is not None
+        and effective_date is not None
+        and effective_date != decision.trip_date
+    ):
+        return None, 'date_change'
+    # Only invalidate on trip_save writes that landed AFTER the decision's recorded baseline count.
+    if (
+        decision.baseline_trip_saves is not None
+        and 'replan' in decision.invalidation_triggers
+        and done_trip_save_count(state) > decision.baseline_trip_saves
+    ):
+        return None, 'replan'
+    return decision, None
+
+
+def context_line(decision: ActiveDecisionState) -> str:
+    """Render concise single-block context text for section ⑥ (never section ①–⑤a or `prefix_key()`)."""
+    parts = [f'goal={decision.goal}']
+    if decision.candidate_entities:
+        parts.append('candidates=' + ', '.join(decision.candidate_entities))
+    if decision.top_pick:
+        parts.append(f'top_pick={decision.top_pick}')
+    if decision.key_rationale:
+        parts.append('rationale=' + '; '.join(decision.key_rationale))
+    if decision.tradeoff:
+        parts.append(f'tradeoff={decision.tradeoff}')
+    if decision.switch_condition:
+        parts.append(f'switch_when={decision.switch_condition}')
+    if decision.pending_verification_slots:
+        parts.append('pending_verify=' + ', '.join(decision.pending_verification_slots))
+    if decision.linked_itinerary_version:
+        parts.append(f'itinerary_version={decision.linked_itinerary_version}')
+    return (
+        'Active decision state (ephemeral, not saved to memory; anchor follow-ups on top_pick/candidates): '
+        + '; '.join(parts) + '.'
+    )
+
+
+def epistemic_separation_rule() -> str:
+    """Section ⑦ rule enforcing unique top pick + switch condition and 3-way epistemic separation."""
+    return (
+        'Recommendation contract: lead with one top pick, 1–2 concrete reasons, 1 main tradeoff, and the exact '
+        'condition to switch to an alternative. Clearly separate: '
+        "(1) Lio's Picks (recommendation rationale), "
+        '(2) Lio Verified (verified venue-specific fields and their validity window only — never invent unverified status), '
+        'and (3) execution status (opening an external link or preview is NOT a booking; Lio cannot book or reserve).'
+    )
+
+
+def from_decision_outcome(
+    goal: str,
+    outcome,
+    *,
+    candidate_entities=(),
+    linked_itinerary_version=None,
+    trip_date=None,
+    baseline_trip_saves: int | None = None,
+):
+    """Build an ephemeral `ActiveDecisionState` from a `decision.DecisionOutcome`."""
+    pending = []
+    if getattr(outcome, 'discriminating_question', None):
+        pending.append(outcome.discriminating_question)
+    for key in getattr(outcome, 'stale_keys', ()) or ():
+        if key not in pending:
+            pending.append(key)
+    for row in (getattr(outcome, 'matrix', None) or {}).values():
+        for k, status in row.items():
+            if status == 'unknown' and k not in pending:
+                pending.append(k)
+    candidates = tuple(candidate_entities) or tuple((getattr(outcome, 'matrix', None) or {}).keys())
+    return ActiveDecisionState(
+        goal=goal,
+        candidate_entities=candidates,
+        top_pick=getattr(outcome, 'primary_id', None),
+        key_rationale=getattr(outcome, 'primary_reason_keys', ()) or (),
+        tradeoff=getattr(outcome, 'tradeoff', None),
+        switch_condition=getattr(outcome, 'alt_when', None),
+        pending_verification_slots=tuple(pending),
+        linked_itinerary_version=linked_itinerary_version,
+        trip_date=trip_date,
+        alt_pick=getattr(outcome, 'alt_id', None),
+        baseline_trip_saves=baseline_trip_saves,
+    )
+
+
+@dataclass(frozen=True)
+class RecommendationSummary:
+    """Structured recommendation separating `Lio's Picks`, `Lio Verified`, and execution status."""
+    top_pick: str
+    key_rationale: tuple
+    tradeoff: str
+    switch_condition: str | None
+    alt_pick: str | None
+    lio_picks_label: str
+    lio_verified_status: str  # 'verified' | 'stale' | 'unknown'
+    verified_fields: tuple
+    execution_status: str  # 'not_attempted' | 'link_only' | 'proposed' | 'confirmed_external'
+    booking_completed: bool = False
+
+    def __post_init__(self):
+        if self.execution_status not in EXECUTION_STATUSES:
+            raise ValueError(f'invalid execution_status: {self.execution_status!r}')
+        # Hard invariant: a jump link or proposal is NEVER a completed booking.
+        if self.execution_status in ('not_attempted', 'link_only', 'proposed') and self.booking_completed:
+            raise ValueError('booking_completed cannot be True when execution_status is not confirmed_external')
+
+    def render_text(self, *, locale: str = 'en') -> str:
+        zh = str(locale or '').casefold().startswith('zh')
+        reasons = '；'.join(self.key_rationale) if zh else '; '.join(self.key_rationale)
+        verified_note = (
+            f'已核实字段：{", ".join(self.verified_fields)}' if zh and self.verified_fields
+            else ('暂未核实具体字段，出发前请以官方/门店为准' if zh and self.lio_verified_status != 'verified'
+                  else ('已核实当前记录有效' if zh
+                        else (f'Verified fields: {", ".join(self.verified_fields)}' if self.verified_fields
+                              else ('Not yet verified — confirm live details directly' if self.lio_verified_status != 'verified'
+                                    else 'Verified on current record'))))
+        )
+        exec_note = {
+            'not_attempted': '尚未执行预订' if zh else 'No booking attempted',
+            'link_only': '仅提供参考链接，不代表已预订成功' if zh else 'Link only — not a completed booking',
+            'proposed': '仅生成草案，确认前未生效且未预订' if zh else 'Draft proposal only — not saved or booked',
+            'confirmed_external': '已在外部平台确认' if zh else 'Confirmed externally',
+        }[self.execution_status]
+        switch_line = (
+            f'换选条件：{self.switch_condition}' + (f'（可改选 {self.alt_pick}）' if self.alt_pick else '')
+            if zh and self.switch_condition
+            else (f'Switch when: {self.switch_condition}' + (f' (alt: {self.alt_pick})' if self.alt_pick else '')
+                  if self.switch_condition
+                  else ('暂无备选换选条件' if zh else 'No alternative switch condition specified'))
+        )
+        if zh:
+            return (
+                f"[{self.lio_picks_label}] 首选：{self.top_pick}\n"
+                f"理由：{reasons}\n"
+                f"代价：{self.tradeoff}\n"
+                f"{switch_line}\n"
+                f"[Lio Verified] {verified_note}\n"
+                f"执行状态：{exec_note}"
+            )
+        return (
+            f"[{self.lio_picks_label}] Top pick: {self.top_pick}\n"
+            f"Why: {reasons}\n"
+            f"Tradeoff: {self.tradeoff}\n"
+            f"{switch_line}\n"
+            f"[Lio Verified] {verified_note}\n"
+            f"Execution status: {exec_note}"
+        )
+
+
+def format_recommendation(
+    outcome,
+    *,
+    verified_fields=(),
+    execution_status: str = 'link_only',
+    lio_picks_label: str = "Lio's Picks",
+) -> RecommendationSummary | None:
+    """Build a `RecommendationSummary` from a decided `DecisionOutcome` (returns `None` when not decided)."""
+    if outcome is None or getattr(outcome, 'status', None) != 'decided' or not getattr(outcome, 'primary_id', None):
+        return None
+    status = getattr(outcome, 'verified_status', 'unknown')
+    if status not in ('verified', 'stale', 'unknown'):
+        status = 'unknown'
+    return RecommendationSummary(
+        top_pick=outcome.primary_id,
+        key_rationale=tuple(outcome.primary_reason_keys or ('matched_candidate',)),
+        tradeoff=outcome.tradeoff or 'Confirm live details before heading out.',
+        switch_condition=outcome.alt_when,
+        alt_pick=outcome.alt_id,
+        lio_picks_label=lio_picks_label,
+        lio_verified_status=status,
+        verified_fields=tuple(verified_fields),
+        execution_status=execution_status,
+        booking_completed=False,
+    )

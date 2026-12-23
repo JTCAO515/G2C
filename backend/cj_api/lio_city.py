@@ -173,6 +173,78 @@ async def catalog_response(key,guard,*,send_under_fence=None):
         if writer is not None:writer.transport.abort()
 
 
+def _similarity_score(a, b):
+    """Return 0-100 similarity using RapidFuzz when installed, else stdlib SequenceMatcher."""
+    try:
+        from rapidfuzz import fuzz
+        return float(fuzz.ratio(a, b))
+    except ModuleNotFoundError:
+        from difflib import SequenceMatcher
+        return SequenceMatcher(None, a, b).ratio() * 100.0
+
+
+def fuzzy_backend():
+    """Return active typo-matching backend name ('rapidfuzz' or 'difflib')."""
+    try:
+        import rapidfuzz  # noqa: F401
+        return 'rapidfuzz'
+    except ModuleNotFoundError:
+        return 'difflib'
+
+
+def fuzzy_match_candidates(candidates, name, *, threshold=82.0, min_margin=8.0):
+    """Conservative Latin foreign-spelling typo matcher (never runs on CJK or short tokens).
+
+    Returns a single-item tuple `(candidate,)` only when the top candidate scores >= `threshold` and leads the
+    runner-up by >= `min_margin`; otherwise returns `()` to avoid silent wrong-city picks.
+    """
+    if type(name) is not str:
+        return ()
+    query = _normalize(name)
+    if len(query) < 4 or not query.isascii():
+        return ()
+    scored = []
+    for candidate in candidates:
+        best = max((_similarity_score(query, form) for form in forms(candidate.name, candidate.level) if form.isascii()),
+                   default=0.0)
+        if best >= threshold:
+            scored.append((best, candidate))
+    if not scored:
+        return ()
+    scored.sort(key=lambda item: (item[0], item[1].level == 'city'), reverse=True)
+    top_score, top_candidate = scored[0]
+    if len(scored) > 1 and (top_score - scored[1][0]) < min_margin:
+        return ()
+    return (top_candidate,)
+
+
+def resolve_fuzzy(raw, name, province=None, normalized_name=None, *, threshold=82.0, min_margin=8.0):
+    """Run strict `resolve()` first; only for unmatched ASCII Latin queries >= 4 chars apply conservative typo fallback.
+
+    Fuzzy matches always return `status='confirmation_required'` with `fuzzy_backend` metadata so the caller never
+    silently commits a misspelled city without traveler confirmation.
+    """
+    strict = resolve(raw, name, province=province, normalized_name=normalized_name)
+    if strict['status'] != 'not_found':
+        return strict
+    candidates = catalog(raw)
+    if province is not None:
+        hint = _normalize(province)
+        narrowed = tuple(c for c in candidates if hint in forms(c.province, 'province'))
+        if narrowed:
+            candidates = narrowed
+    fuzzy = fuzzy_match_candidates(candidates, name, threshold=threshold, min_margin=min_margin)
+    if not fuzzy:
+        return strict
+    return {
+        **strict,
+        'status': 'confirmation_required',
+        'candidates': [asdict(fuzzy[0])],
+        'match_kind': 'fuzzy',
+        'fuzzy_backend': fuzzy_backend(),
+    }
+
+
 def fetch_catalog(key,guard):
     # Exactly one HTTP exchange after the original registered INTENT.
     if guard() is not True:raise BudgetUnknown('original city lookup authority unavailable')

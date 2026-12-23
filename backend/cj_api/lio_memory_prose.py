@@ -172,6 +172,10 @@ class MemoryItem:
     kind: str = 'preference'
     subject: str = 'self'
     version: int = 1
+    provenance: str | None = None
+    valid_from: date | None = None
+    superseded_by: str | None = None
+    user_locked: bool = False
 
     def __post_init__(self):
         object.__setattr__(self, 'source_id', _validate_source_id(self.source_id))
@@ -187,10 +191,20 @@ class MemoryItem:
             raise ValueError(f'unsupported extent: {self.extent!r}')
         if type(self.origin) is not str or self.origin not in ALLOWED_ORIGINS:
             raise ValueError(f'unsupported origin: {self.origin!r}')
-        for flag in ('confirmed', 'active', 'recent'):
+        for flag in ('confirmed', 'active', 'recent', 'user_locked'):
             if type(getattr(self, flag)) is not bool:
                 raise ValueError(f'{flag} must be a bool')
         object.__setattr__(self, 'expires_at', _coerce_date(self.expires_at, 'expires_at'))
+        object.__setattr__(self, 'valid_from', _coerce_date(self.valid_from, 'valid_from'))
+        if self.valid_from is not None and self.expires_at is not None and self.expires_at < self.valid_from:
+            raise ValueError('expires_at must not precede valid_from')
+        if self.superseded_by is not None:
+            _validate_utf8(self.superseded_by, 'superseded_by')
+            if not self.superseded_by.strip():
+                raise ValueError('superseded_by must not be blank')
+            object.__setattr__(self, 'superseded_by', self.superseded_by.strip())
+        if self.provenance is not None and self.provenance not in ('user_confirmed', 'user_stated', 'inferred_pending'):
+            raise ValueError(f'unsupported provenance: {self.provenance!r}')
         if type(self.kind) is not str or not self.kind.strip():
             raise ValueError('kind must be a non-empty string')
         if type(self.subject) is not str or not self.subject.strip():
@@ -226,6 +240,10 @@ def _coerce_item(raw):
         kind=raw.get('kind', 'preference'),
         subject=raw.get('subject', 'self'),
         version=raw.get('version', 1),
+        provenance=raw.get('provenance'),
+        valid_from=raw.get('valid_from'),
+        superseded_by=raw.get('superseded_by'),
+        user_locked=raw.get('user_locked', False),
     )
 
 
@@ -307,9 +325,15 @@ def _partition_items(items, *, today, filter_sensitive):
     ref_day = _coerce_date(today, 'today')
     for raw in items:
         item = _coerce_item(raw)
-        if not item.active:
+        if not item.active or item.user_locked or item.superseded_by is not None:
+            continue
+        if item.provenance == 'inferred_pending':
             continue
         if not item.confirmed or item.origin not in _PREFIX_ORIGINS:
+            continue
+        if item.extent == 'long_term' and item.subject != 'self':
+            continue
+        if item.valid_from is not None and ref_day is not None and item.valid_from > ref_day:
             continue
         clean_slot = _sanitize_line(item.slot, 'slot')
         clean_text = _sanitize_line(item.text, 'text')

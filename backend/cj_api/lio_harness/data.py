@@ -19,6 +19,7 @@ ORIGINS = ('stated', 'inferred', 'system')
 EFFORTS = ('low', 'high', 'max')
 ATTACHED_ENTITY_KINDS = ('place', 'hotel', 'tripStop', 'scanAsset', 'city', 'trip')
 SCAN_MODES = ('ask', 'menu', 'shop')
+SCAN_INPUT_KINDS = ('image_crop', 'barcode', 'manual_quote')
 MAX_ENTITY_ID_CHARS = 128
 MAX_ENTITY_LABEL_CHARS = 80
 MAX_SCAN_BARCODE_CHARS = 32
@@ -125,10 +126,13 @@ class VisualInput:
     quoted_price_cny: str | None = None
     crop_label: str | None = None
     ocr_excerpt: str | None = None
+    input_kind: str | None = None  # 'image_crop' | 'barcode' | 'manual_quote' | None
 
     def __post_init__(self):
         if type(self.scan_mode) is not str or self.scan_mode not in SCAN_MODES:
             raise ValueError('visual_input scan_mode')
+        if self.input_kind is not None and (type(self.input_kind) is not str or self.input_kind not in SCAN_INPUT_KINDS):
+            raise ValueError('visual_input input_kind')
         barcode = _clean_optional_text(self.barcode, 'visual_input.barcode', MAX_SCAN_BARCODE_CHARS)
         if barcode is not None and not all(('a' <= c <= 'z') or ('A' <= c <= 'Z') or ('0' <= c <= '9') for c in barcode):
             raise ValueError('visual_input barcode must be ASCII alphanumeric')
@@ -287,6 +291,12 @@ class TurnState:
     # Optional decision overlay (g2c-picks-overlay.1 dict or candidate sequence) and HardConstraint tuple.
     decision_overlay: object = None
     decision_constraints: tuple = ()
+    # Codex P1 #4: optional ephemeral ActiveDecisionState (section ⑥/⑦ only; never persisted to memory).
+    active_decision: object = None
+    # Milestone C (#3589): optional pending MemoryToastBlock/dict items for light in-chat Undo/Dismiss notice.
+    memory_toasts: tuple = ()
+    # Codex P1 #5: optional draft schedule spec dict for `OR-Tools 9.15` hard-feasibility check in `trip_draft_plan`.
+    draft_schedule: object = None
 
 
 @dataclass(frozen=True)

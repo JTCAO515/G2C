@@ -133,6 +133,15 @@ Strictly forbidden fields: `url`, `is_fake`, `is_scam`, `authenticity`, `deep_li
 |---|---|---|
 | `card` | Yes | Full `cards.1` object for `source`, `steps`, `local_help`, `allergy_offer`, `ask`, or `save_phrase_hint`; re-checked with `cards.check()` |
 
+### 3.8 `memory_toast` (non-primary, #3589 Milestone C)
+| Field | Required | Rules |
+|---|---|---|
+| `toast_id` | Yes | Safe ASCII key (`<= 64`, `[a-z0-9_-]`) |
+| `summary` | Yes | Single-line `<= 120` |
+| `scope` | Yes | `"journey" \| "long_term"` (never `"turn_only"`) |
+| `subject` | Yes | `"self" \| "companion" \| "gift_recipient"`; `"long_term"` strictly requires `"self"` |
+| `actions` | No | Unique subset of `["undo", "dismiss"]` |
+
 ## 4. Legacy Mapping (`cards.1` -> `blocks.1`)
 
 | Legacy source | `blocks.1` block |
