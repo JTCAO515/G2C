@@ -1,19 +1,6 @@
 #if os(iOS)
 import SwiftUI
 
-struct LioMeCanvas: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        LinearGradient(colors: scheme == .dark
-                       ? [Color(red: 0.10, green: 0.18, blue: 0.27), LioGlassPalette.canvasBase, LioTheme.paper]
-                       : [Color(red: 0.78, green: 0.89, blue: 1), Color(red: 0.92, green: 0.94, blue: 0.99),
-                          Color(red: 1, green: 0.92, blue: 0.86)],
-                       startPoint: .top, endPoint: .bottom)
-            .ignoresSafeArea()
-    }
-}
-
 extension View {
     func meGlassCard() -> some View {
         let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.hero, style: .continuous)

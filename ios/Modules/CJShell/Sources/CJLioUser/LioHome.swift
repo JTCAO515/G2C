@@ -537,6 +537,7 @@ public struct LioHome<MenuContent: View>: View {
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             NavigationStack {
                 chat
+                    .lioPageCanvas()
                     .toolbar(.hidden, for: .navigationBar)
                     .navigationDestination(isPresented: $settingsOpen) {
                         settings(rebuiltPages: rebuiltPages)
@@ -1161,25 +1162,25 @@ public struct LioHome<MenuContent: View>: View {
     private var chat: some View {
         let pending = conversation.pending
         let latest = conversation.turns.last
+        let headerTopMargin = LioGlassMetrics.portrait + LioTheme.Spacing.xs
         return ScrollViewReader { scroll in
             VStack(spacing: 0) {
-                floatingControls.lioRedesignLaunchBlock(0, enabled: redesignLaunch)
-                GeometryReader { viewport in
+                ZStack(alignment: .top) {
                     ScrollView {
                         // Eager stack: a lazy stack kept re-laying out without end when the text size changed once
                         // the chat was taller than the screen (#1501). It also keeps a tall card's bottom reachable
                         // at accessibility sizes, and reply views keep their state across text sizes.
                         VStack(alignment: .leading, spacing: 22) { chatMessages(scroll) }
-                        .frame(maxWidth: 680)
-                        .padding(.horizontal, 18)
-                        .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
-                        .padding(.bottom, 12)
-                        .frame(maxWidth: .infinity)
+                            .frame(maxWidth: 680)
+                            .padding(.horizontal, 18)
+                            .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
+                            .padding(.bottom, 12)
+                            .frame(maxWidth: .infinity)
                     }
-                    .frame(width: viewport.size.width, height: viewport.size.height)
-                    .clipped()
+                    .contentMargins(.top, headerTopMargin, for: .scrollContent)
+                    .contentMargins(.top, headerTopMargin, for: .scrollIndicators)
+                    .scrollContentBackground(.hidden)
                     .contentShape(Rectangle())
-                    .scrollClipDisabled(false)
                     .scrollDismissesKeyboard(.interactively)
                     .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
                         followsAnswer = false
@@ -1202,8 +1203,10 @@ public struct LioHome<MenuContent: View>: View {
                             scroll.scrollTo("lio.bottom", anchor: .bottom)
                         }
                     }
+                    .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
+                    floatingControls
+                        .lioRedesignLaunchBlock(0, enabled: redesignLaunch)
                 }
-                .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
                     positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
@@ -1389,7 +1392,7 @@ public struct LioHome<MenuContent: View>: View {
     private var chatMasked: Bool { restoringChat && !warmRestoration }
     private var floatingControls: some View {
         ZStack(alignment: .top) {
-            VStack(spacing: 0) {
+            ZStack {
                 if motionPortraitEnabled {
                     LioMotionPortraitView(
                         state: motionPortraitState,
@@ -1401,20 +1404,17 @@ public struct LioHome<MenuContent: View>: View {
                         isChatTabVisible: tab == .chat,
                         enabled: motionPortraitEnabled
                     )
-                    // SPEC §10: where the sign-in avatar lands after signing in.
-                    .lioHandoffTarget()
                 } else {
                     lioLaunchPortrait(redesigned: redesignLaunch)
-                        // SPEC §10: where the sign-in avatar lands after signing in.
-                        .lioHandoffTarget()
                 }
-                // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
-                Text("Lio")
-                    .lioScaledFont(18.5, weight: .semibold, relativeTo: .headline)
-                    .foregroundStyle(LioGlassPalette.ink)
-                    .accessibilityIdentifier("lio.name")
-                    .lioHandoffEntrance(.title)
             }
+            // SPEC §10: where the sign-in avatar lands after signing in.
+            .lioHandoffTarget()
+            // Option A (#3608): omit the visual "Lio" label so scrolling text never collides with it;
+            // keep "lio.name" on the avatar container for VoiceOver, UI tests, and smoke viewport checks.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Lio")
+            .accessibilityIdentifier("lio.name")
             HStack(spacing: 0) {
                 Button {
                     typing = false

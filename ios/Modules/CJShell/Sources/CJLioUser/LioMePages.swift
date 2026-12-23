@@ -1279,7 +1279,7 @@ struct LioMeHomePage: View {
                 .padding(.horizontal, 11).padding(.vertical, 10)
                 .frame(maxWidth: .infinity)
             }
-            .background { LioMeCanvas() }
+            .lioPageCanvas()
             .toolbar(.hidden, for: .navigationBar)
         }
         .tint(LioTheme.vermilion)
@@ -1556,7 +1556,7 @@ struct LioMeHomePage: View {
                 }
             }
         }
-        .background { LioMeCanvas() }
+        .lioPageCanvas()
         .toolbar(.hidden, for: .navigationBar)
         .lioHidesTabBar()
     }
