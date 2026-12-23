@@ -30,6 +30,7 @@ import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
 import cn.go2china.android.hk.lio.LioChat.Notice
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 import java.io.IOException
 
 @Composable
@@ -51,11 +52,14 @@ private fun LioConversation(client: HkClient, language: String) {
     var snapshot by remember { mutableStateOf<LioPage?>(null) }
     var notice by remember { mutableStateOf(Notice.Ready) }
     val nav = LocalAppNavigation.current
-    val active = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value == Lifecycle.State.RESUMED
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val active = lifecycle.currentStateAsState().value == Lifecycle.State.RESUMED
     val compact = LocalConfiguration.current.screenHeightDp < 640
     val draft = rememberChatDraft(client)
     val input = remember { FocusRequester() }
     var history by remember { mutableStateOf(false) }
+    var earlierFailed by remember { mutableStateOf(false) }
+    var earlierTarget by remember { mutableStateOf<String?>(null) }
     var offer by remember { mutableStateOf<String?>(null) }
     var submitting by remember { mutableStateOf(false) }
     var watching by remember { mutableStateOf<String?>(null) }
@@ -66,6 +70,7 @@ private fun LioConversation(client: HkClient, language: String) {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (source == NestedScrollSource.UserInput && available.y != 0f) {
                     readingHistory = true
+                    earlierTarget = null
                     followId = null
                 }
                 return Offset.Zero
@@ -115,13 +120,52 @@ private fun LioConversation(client: HkClient, language: String) {
         }
     }
 
-    fun fetch(older: Boolean = false, sending: Boolean = false, probe: Boolean = false) {
+    // Stable lazy-list keys keep the old first row visible on a prepend. Wait for the new rows
+    // to be measured before jumping once, without competing with follow-latest or an IME close.
+    LaunchedEffect(page, earlierTarget, keyboardVisible, active) {
+        val target = earlierTarget ?: return@LaunchedEffect
+        if (!active || keyboardVisible || page?.messages?.firstOrNull()?.messageId != target) return@LaunchedEffect
+        snapshotFlow { list.layoutInfo }.first { it.totalItemsCount == page.messages.size && it.viewportSize.height > 0 }
+        if (snapshot === page && earlierTarget == target && client.isCurrent()) {
+            list.scrollToItem(0)
+            earlierTarget = null
+        }
+    }
+
+    fun loadEarlier() {
+        if (busy || !client.isCurrent() || !active || pending || notice != Notice.Ready ||
+            page?.nextBefore == null || snapshot !== page) return
+        val request = EarlierMessages(client, page)
+        history = false
+        readingHistory = true
+        followId = null
+        earlierTarget = null
+        earlierFailed = false
+        watching = null
+        busy = true
+        jobs.launch {
+            val result = try {
+                withContext(Dispatchers.IO) { request.read(service) }
+            } finally {
+                busy = false
+            }
+            if (!request.appliesTo(snapshot)) return@launch
+            if (lifecycle.currentState != Lifecycle.State.RESUMED && result.page != null) return@launch
+            notice = result.notice
+            snapshot = result.page
+            earlierFailed = result.retry
+            earlierTarget = result.firstInserted
+        }
+    }
+
+    fun fetch(sending: Boolean = false, probe: Boolean = false) {
         if (busy || !client.isCurrent() || !active) return
-        if (older && (pending || notice != Notice.Ready || page?.nextBefore == null)) return
         val text = draft.text
         if (sending && (!canSend || !nav.canSendToLio || !draft.takeForSend())) return
         busy = true
         watching = null
+        earlierFailed = false
+        earlierTarget = null
         val previousTarget = followId
         followId = null
         if (sending) {
@@ -136,12 +180,6 @@ private fun LioConversation(client: HkClient, language: String) {
                     when {
                         sending && !nav.canSendToLio -> LioChat.View(Notice.Refused)
                         sending -> service.send(text, language, requireNotNull(page))
-                        older && page != null -> {
-                            val previous = service.page(page.conversationId, page.nextBefore)
-                            val rows = previous.messages + page.messages
-                            require(rows.distinctBy { it.messageId }.size == rows.size)
-                            LioChat.View(Notice.Ready, LioPage(page.conversationId, rows, previous.nextBefore, client))
-                        }
                         probe && page != null -> service.progress(page)
                         else -> service.refresh()
                     }
@@ -168,7 +206,7 @@ private fun LioConversation(client: HkClient, language: String) {
             // Keep following an asynchronous answer only while the traveler has not scrolled away.
             val rows = result.page?.messages.orEmpty()
             val latest = rows.lastOrNull()?.messageId
-            if (!older && !readingHistory && (sending || latest == previousTarget || (page == null && rows.size > 1))) {
+            if (!readingHistory && (sending || latest == previousTarget || (page == null && rows.size > 1))) {
                 followId = latest
             }
             submitting = false
@@ -224,11 +262,10 @@ private fun LioConversation(client: HkClient, language: String) {
     }
 
     if (history && page != null) {
-        HistoryList(page, language, !pending && notice == Notice.Ready, dismiss = { history = false }, earlier = {
+        HistoryList(page, language, !pending && notice == Notice.Ready, dismiss = { history = false },
+            earlier = ::loadEarlier) { index ->
             history = false
-            fetch(older = true)
-        }) { index ->
-            history = false
+            earlierTarget = null
             readingHistory = true
             followId = null
             jobs.launch { list.scrollToItem(index) }
@@ -330,11 +367,19 @@ private fun LioConversation(client: HkClient, language: String) {
                 TextButton({ fetch() }, enabled = !busy) { Text(tr("核对", "Check")) }
             }
         }
+        if (earlierFailed && page != null && !keyboardVisible) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr("暂时看不到更早的消息，请再试一次。", "Couldn’t show earlier messages. Try again."),
+                    Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                TextButton(::loadEarlier, enabled = !busy) { Text(tr("重试", "Retry")) }
+            }
+        }
         if (readingHistory && page != null && !keyboardVisible) {
             TextButton({
+                earlierTarget = null
                 readingHistory = false
                 followId = page.messages.lastOrNull()?.messageId
-            }, Modifier.align(Alignment.End)) {
+            }, Modifier.align(Alignment.End), enabled = !busy) {
                 Icon(Icons.Default.KeyboardArrowDown, null)
                 Text(tr("回到最新", "Latest"))
             }
