@@ -193,13 +193,7 @@ struct LioToolsView: View {
                         arrivalBannerSection(context, visible: visible)
                         toolkitQuickGrid(visible: visibleSet)
                         picksSection(context)
-                        ForEach(LioToolkitLayout.sections(visible: visible)) { section in
-                            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                                heading(section.id.title(language))
-                                    .accessibilityIdentifier("lio.tools.group." + section.id.rawValue)
-                                grid(section.tools, grouped: true)
-                            }
-                        }
+                        compactToolsGrid(visible: visible)
                     } else {
                         grid(cards, grouped: false)
                     }
@@ -288,7 +282,7 @@ struct LioToolsView: View {
                 ? subtitle
                 : language.text("Not available in this version", "当前版本暂未开启")
             routeLink(route,
-                      identifier: tool.identifier,
+                      identifier: slot.identifier(visible: visible),
                       accessibilityLabel: "\(label), \(hint)") {
                 VStack(spacing: 6) {
                     Image(systemName: slot.symbol)
@@ -309,6 +303,41 @@ struct LioToolsView: View {
                 .opacity(isAvailable ? 1 : 0.65)
                 .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
                 .contentShape(Rectangle())
+            }
+        }
+    }
+
+    @ViewBuilder private func compactToolsGrid(visible: [LioTool]) -> some View {
+        let tools = LioToolkitLayout.compactTools(visible: visible)
+        if !tools.isEmpty {
+            let columns = typeSize.isAccessibilitySize ? 2 : (typeSize >= .xxxLarge ? 3 : 4)
+            let toolRows = rows(tools, columns: columns)
+            Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.sm) {
+                ForEach(toolRows, id: \.self) { row in
+                    GridRow(alignment: .top) {
+                        ForEach(row, id: \.self) { tool in
+                            compactToolLink(tool)
+                        }
+                        if row.count < columns {
+                            ForEach(0..<(columns - row.count), id: \.self) { _ in
+                                Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, LioTheme.Spacing.xs)
+            .padding(.vertical, LioTheme.Spacing.sm)
+            .frame(maxWidth: .infinity)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .accessibilityIdentifier("lio.tools.compact.grid")
+        }
+    }
+
+    @ViewBuilder private func compactToolLink(_ tool: LioTool) -> some View {
+        if let route = LioRoute(tool: tool) {
+            routeLink(route, identifier: tool.identifier, accessibilityLabel: tool.accessibilityLabel(language)) {
+                LioCompactToolTile(tool: tool, language: language)
             }
         }
     }
@@ -618,6 +647,37 @@ struct LioToolCard: View {
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+}
+
+private struct LioCompactToolTile: View {
+    let tool: LioTool
+    let language: LioLanguage
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Image(systemName: LioToolkitLayout.compactSymbol(tool))
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(LioGlassPalette.ink)
+                .frame(width: 40, height: 40)
+                .background(LioGlassPalette.tint.opacity(0.95), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                        .stroke(LioTheme.hairline, lineWidth: 0.75)
+                }
+                .accessibilityHidden(true)
+            Text(LioToolkitLayout.compactTitle(tool, language: language))
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(LioTheme.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, minHeight: 68, alignment: .top)
+        .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 }
 

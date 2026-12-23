@@ -79,14 +79,14 @@ enum LioToolkitLayout {
     }
 
     enum QuickSlot: String, CaseIterable, Identifiable, Sendable {
-        case scan, translate, ride, transport, roadbook, nearby
+        case translate, shop, ride, transport, roadbook, nearby
 
         var id: String { rawValue }
 
         var symbol: String {
             switch self {
-            case .scan: "viewfinder"
             case .translate: "character.bubble"
+            case .shop: "bag.fill"
             case .ride: "car.fill"
             case .transport: "tram.fill"
             case .roadbook: "book.closed"
@@ -96,8 +96,8 @@ enum LioToolkitLayout {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .scan: language.text("Scan", "扫一扫")
             case .translate: language.text("Translate", "翻译")
+            case .shop: language.text("Shop", "购物")
             case .ride: language.text("Ride", "打车")
             case .transport: language.text("Transport", "交通")
             case .roadbook: language.text("Roadbook", "路书")
@@ -107,8 +107,8 @@ enum LioToolkitLayout {
 
         func subtitle(_ language: LioLanguage) -> String {
             switch self {
-            case .scan: language.text("Photo or library", "拍照或选图")
-            case .translate: language.text("Translate & face-to-face", "翻译与双向沟通")
+            case .translate: language.text("Text, voice & photo scan", "文字、语音与拍照扫描")
+            case .shop: language.text("Barcode, compare & gifts", "条码、比价与挑礼物")
             case .ride: language.text("Instant ride & address", "即时打车")
             case .transport: language.text("Metro, rail, flights & hubs", "地铁、列车、航班与枢纽")
             case .roadbook: language.text("Your travel handbook", "旅行手册")
@@ -116,11 +116,18 @@ enum LioToolkitLayout {
             }
         }
 
+        func identifier(visible: Set<LioTool>) -> String {
+            switch self {
+            case .shop: "lio.tools.shop"
+            default: tool(visible: visible).identifier
+            }
+        }
+
         /// Resolves the target tool for this slot. Transport falls back to Metro when full Transport isn't enabled.
         func tool(visible: Set<LioTool>) -> LioTool {
             switch self {
-            case .scan: .scan
             case .translate: .translation
+            case .shop: .scan
             case .ride: .taxi
             case .transport: visible.contains(.transport) ? .transport : .metro
             case .roadbook: .roadbook
@@ -129,7 +136,12 @@ enum LioToolkitLayout {
         }
 
         func route(visible: Set<LioTool>) -> LioRoute? {
-            LioRoute(tool: tool(visible: visible))
+            switch self {
+            case .shop:
+                LioRoute(tool: .scan, parameters: ["mode": "shop"])
+            default:
+                LioRoute(tool: tool(visible: visible))
+            }
         }
     }
 
@@ -199,16 +211,63 @@ enum LioToolkitLayout {
         language.text("Lio’s Picks", "Lio 精选")
     }
 
-    /// Categorised sections below Quick Access and Lio's Picks:
-    /// - Keeps Payment Guide + Currency directly inside Money & Payments.
-    /// - Keeps Nearby Essentials (`.convenience`) independently reachable inside Help & essentials.
-    /// - Never shows standalone Back to Hotel (`.returnHotel`) or standalone Stay (`.hotels`).
+    /// Flat 4-column compact secondary tools shown below Lio's Picks:
+    /// - Omits `.metro` (already merged into `Transport`).
+    /// - Omits standalone `.returnHotel` and `.hotels`.
+    static func compactTools(visible: [LioTool]) -> [LioTool] {
+        let available = Set(visible)
+        let candidates: [LioTool] = [
+            .payment, .currency,
+            .menuOrder, .attractionBooking,
+            .showCards, .faceToFace,
+            .reminders, .convenience, .localSupport,
+        ]
+        let tools = candidates.filter(available.contains)
+        if !available.contains(.payment), !available.contains(.currency), available.contains(.money) {
+            return [.money] + tools
+        }
+        return tools
+    }
+
+    static func compactTitle(_ tool: LioTool, language: LioLanguage) -> String {
+        switch tool {
+        case .payment: language.text("Pay", "支付")
+        case .currency: language.text("FX", "汇率")
+        case .money: language.text("Money", "支付换汇")
+        case .menuOrder: language.text("Menu", "点餐")
+        case .attractionBooking: language.text("Tickets", "预约")
+        case .showCards: language.text("Cards", "出示卡")
+        case .faceToFace: language.text("Face-to-Face", "面对面")
+        case .reminders: language.text("Reminders", "提醒")
+        case .convenience: language.text("Essentials", "便利")
+        case .localSupport: language.text("SOS", "求助")
+        default: tool.name(language)
+        }
+    }
+
+    static func compactSymbol(_ tool: LioTool) -> String {
+        switch tool {
+        case .payment: "wallet.pass"
+        case .currency: "yensign.circle"
+        case .money: "yensign.circle"
+        case .menuOrder: "fork.knife"
+        case .attractionBooking: "ticket"
+        case .showCards: "person.text.rectangle"
+        case .faceToFace: "person.2.wave.2"
+        case .reminders: "bell.badge"
+        case .convenience: "cross.case"
+        case .localSupport: "lifepreserver"
+        default: tool.symbol
+        }
+    }
+
+    /// Categorised sections retained for compatibility; omits `.metro` (merged into `Transport`),
+    /// standalone `.returnHotel`, and standalone `.hotels`.
     static func sections(visible: [LioTool]) -> [Section] {
         let available = Set(visible)
         let moneyCandidates: [LioTool] = [.payment, .currency]
         let moneyTools = moneyCandidates.filter(available.contains)
-        let transitTools = (available.contains(.transport) ? [LioTool.metro, .reminders] : [.reminders])
-            .filter(available.contains)
+        let transitTools = [LioTool.reminders].filter(available.contains)
         let diningTools = [LioTool.menuOrder, .attractionBooking].filter(available.contains)
         let talkTools = [LioTool.showCards, .faceToFace].filter(available.contains)
         let helpTools = [LioTool.convenience, .localSupport].filter(available.contains)

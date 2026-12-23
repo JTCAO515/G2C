@@ -418,8 +418,8 @@ struct LioCatalogCardsTests {
         #expect(LioCatalogCardCopy.phraseTitle(.inquiry, .chinese) == "询问短句")
         #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.english).contains("not be added to Lio’s memory"))
         #expect(LioCatalogCardCopy.savePhraseConfirmMessage(.chinese).contains("不会写入 Lio 的长期记忆"))
-        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.english) == "Not saved to My Cards. Please try again.")
-        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.chinese) == "未能存到「我的卡片」，请重试。")
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.english) == "Not saved to Chinese Cards. Please try again.")
+        #expect(LioCatalogCardCopy.savePhraseFailedNotice(.chinese) == "未能存到「中文出示卡」，请重试。")
         #expect(LioCatalogCard.renderableCards([card]).count == 1)
         #expect(LioCatalogCard.renderableCards([]).isEmpty)
     }

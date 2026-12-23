@@ -33,13 +33,14 @@ import XCTest
         app.terminate()
 
         let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment", "3", "12"]
-        let quickIDs = ["scan", "translation", "taxi", "metro-guide", "roadbook", "nearby"]
+        let quickIDs = ["translation", "shop", "taxi", "metro-guide", "roadbook", "nearby"]
         let picksIDs = ["hotels", "food", "sights", "all"]
         let sectionIDs = ["payment-guide", "show-cards", "convenience", "local-support"]
         for language in ["en", "zh-Hans"] {
             for appearance in ["light", "dark"] {
                 launch(enabled + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance])
-                // Wave 1 Toolkit: fixed 6 quick slots, Lio's Picks, and categorized sections without standalone hotels/returnHotel.
+                // B105-1 Toolkit: 6 quick slots (Translate w/ Scan, Shop, Ride, Transport, Roadbook, Nearby),
+                // Lio's Picks, and flat 4-column compact icon grid without section headings.
                 XCTAssertTrue(app.staticTexts["lio.tools.quick.title"].exists)
                 XCTAssertTrue(app.staticTexts["lio.tools.picks.title"].exists)
                 XCTAssertFalse(app.staticTexts["lio.tools.suggestions.title"].exists)
@@ -49,8 +50,8 @@ import XCTest
                 for id in picksIDs {
                     XCTAssertTrue(app.buttons["lio.tools.picks." + id].exists, id)
                 }
-                for group in ["money", "talk", "help"] {
-                    XCTAssertTrue(app.staticTexts["lio.tools.group." + group].exists, group)
+                for group in ["money", "transit", "dining", "talk", "help"] {
+                    XCTAssertFalse(app.staticTexts["lio.tools.group." + group].exists, group)
                 }
                 for id in sectionIDs {
                     XCTAssertTrue(app.buttons["lio.tools." + id].exists, id)
@@ -114,7 +115,7 @@ import XCTest
         let quickHeading = app.staticTexts["lio.tools.quick.title"]
         let picksHeading = app.staticTexts["lio.tools.picks.title"]
         let suggested = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.suggestion.'"))
-        let quickIDs = ["scan", "translation", "taxi", "metro-guide", "roadbook", "nearby"]
+        let quickIDs = ["translation", "shop", "taxi", "metro-guide", "roadbook", "nearby"]
         let picksIDs = ["hotels", "food", "sights", "all"]
         func launch(_ arguments: [String], language: String = "en", appearance: String = "light") {
             app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance] + arguments
@@ -189,7 +190,7 @@ import XCTest
         }
 
         launch(enabled + ["0", "12", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
-        for id in ["lio.tools.scan", "lio.tools.picks.hotels", "lio.tools.picks.all"] {
+        for id in ["lio.tools.translation", "lio.tools.shop", "lio.tools.picks.hotels", "lio.tools.picks.all"] {
             let control = app.buttons[id]
             XCTAssertTrue(control.exists && control.frame.height >= 44, id)
         }

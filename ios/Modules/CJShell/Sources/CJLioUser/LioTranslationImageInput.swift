@@ -4,6 +4,11 @@ import PhotosUI
 import SwiftUI
 import UIKit
 
+enum LioTranslationImageAction: Equatable, Sendable {
+    case camera
+    case library
+}
+
 struct LioTranslationImageInput: View {
     let language: LioLanguage
     let source: LioTranslationLanguage
@@ -30,6 +35,26 @@ struct LioTranslationImageInput: View {
     @State private var cameraPermission: LioScanPermissionState?
     /// Shown above the input bar; `opensSettings` adds an "Open Settings" action.
     @Binding var notice: LioTranslationInputNotice?
+    /// Optional external trigger from the unified Translate quick-scan pills.
+    @Binding var requestedAction: LioTranslationImageAction?
+
+    init(
+        language: LioLanguage,
+        source: LioTranslationLanguage,
+        enabled: Bool,
+        isCurrent: @escaping @MainActor () -> Bool,
+        onImage: @escaping (Data) -> Void,
+        notice: Binding<LioTranslationInputNotice?>,
+        requestedAction: Binding<LioTranslationImageAction?> = .constant(nil)
+    ) {
+        self.language = language
+        self.source = source
+        self.enabled = enabled
+        self.isCurrent = isCurrent
+        self.onImage = onImage
+        _notice = notice
+        _requestedAction = requestedAction
+    }
 
     var body: some View {
         Menu {
@@ -54,6 +79,18 @@ struct LioTranslationImageInput: View {
         .accessibilityIdentifier("lio.translation.camera-menu")
         .onChange(of: failure) { _, _ in syncNotice() }
         .onChange(of: cameraPermission) { _, _ in syncNotice() }
+        .onChange(of: requestedAction) { _, action in
+            guard let action else { return }
+            requestedAction = nil
+            guard enabled, isCurrent() else { return }
+            switch action {
+            case .camera:
+                requestCamera()
+            case .library:
+                photoRequest = UUID()
+                photoPickerPresented = true
+            }
+        }
         .photosPicker(isPresented: $photoPickerPresented, selection: selection(for: photoRequest), matching: .images)
         .sheet(item: $camera) { presented in
             LioTranslationCamera(isCurrent: { camera?.id == presented.id && isCurrent() }) { data in

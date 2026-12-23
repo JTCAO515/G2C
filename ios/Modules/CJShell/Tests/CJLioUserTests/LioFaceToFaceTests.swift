@@ -106,6 +106,20 @@ struct LioFaceToFaceTests {
         #expect(LioTranslationSurfaceGate.showsFaceToFace(flagEnabled: true, hasRelay: true, onPhoneOnly: false))
         #expect(LioTranslationSurfaceGate.effectiveMode(.faceToFace, flagEnabled: true, hasRelay: true, onPhoneOnly: false) == .faceToFace)
         #expect(LioTranslationSurfaceGate.effectiveMode(.translate, flagEnabled: true, hasRelay: true, onPhoneOnly: false) == .translate)
+
+        // Unified Translate merges Scan while respecting Face-to-Face and offline gates.
+        #expect(LioUnifiedTranslationPaneGate.availablePanes(faceToFaceEnabled: false, hasRelay: true, onPhoneOnly: false, hasScan: true) == [.translate, .scan])
+        #expect(LioUnifiedTranslationPaneGate.availablePanes(faceToFaceEnabled: true, hasRelay: true, onPhoneOnly: false, hasScan: true) == [.translate, .faceToFace, .scan])
+        #expect(LioUnifiedTranslationPaneGate.availablePanes(faceToFaceEnabled: true, hasRelay: true, onPhoneOnly: true, hasScan: true) == [.translate])
+        #expect(LioUnifiedTranslationPaneGate.effectivePane(.scan, faceToFaceEnabled: true, hasRelay: true, onPhoneOnly: true, hasScan: true) == .translate)
+        #expect(LioUnifiedTranslationPaneGate.effectivePane(.scan, faceToFaceEnabled: false, hasRelay: false, onPhoneOnly: false, hasScan: true) == .scan)
+        for appLang in LioLanguage.allCases {
+            #expect(!LioTranslationCopy.scanTab(appLang).isEmpty)
+            #expect(!LioTranslationCopy.quickPhotoScan(appLang).isEmpty)
+            #expect(!LioTranslationCopy.quickLibraryScan(appLang).isEmpty)
+            #expect(!LioTranslationCopy.quickMenuScan(appLang).isEmpty)
+            #expect(!LioTranslationCopy.quickScanHint(appLang).isEmpty)
+        }
     }
 
     @Test func typedInputValidationAndSourceEchoChecksMatchContract() {

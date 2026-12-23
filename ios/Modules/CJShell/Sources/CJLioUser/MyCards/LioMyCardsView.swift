@@ -1,8 +1,8 @@
 #if os(iOS)
 import SwiftUI
 
-/// Lightweight entry row on Me Home (`What Lio knows about you` → `My Cards` → `Invitation`).
-/// Displays only the title and card count; never exposes card contents on the home screen.
+/// Lightweight entry row on Me Home (`What Lio knows about you` → `Chinese Cards` → `Invitation`).
+/// Displays only the title, short purpose subtitle, and card count; never exposes card contents on the home screen.
 struct LioMyCardsEntryTile: View {
     let language: LioLanguage
     let badgeText: String?
@@ -15,9 +15,20 @@ struct LioMyCardsEntryTile: View {
 
     var body: some View {
         if isEnabled {
+            let title = LioMyCardsCopy.title(language)
+            let subtitle = LioMyCardsCopy.subtitle(language)
             HStack(spacing: LioTheme.Spacing.sm) {
                 LioMeRowIcon("person.text.rectangle")
-                LioMeBilingual(language, "My Cards", "我的卡片", font: .headline)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: title)
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.ink)
+                    Text(verbatim: subtitle)
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: LioTheme.Spacing.xs)
                 if let badgeText {
                     Text(verbatim: badgeText)
@@ -37,7 +48,7 @@ struct LioMyCardsEntryTile: View {
             .meGlassCard()
             .contentShape(Rectangle())
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(language.text("My Cards", "我的卡片"))
+            .accessibilityLabel("\(title), \(subtitle)")
             .accessibilityValue(badgeText ?? "")
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("lio.me.my-cards")
@@ -318,7 +329,7 @@ struct LioMyCardsView: View {
         HStack(spacing: LioTheme.Spacing.xs) {
             LioMeBackButton(language: language)
             VStack(alignment: .leading, spacing: 1) {
-                Text(language.text("My Cards", "我的卡片"))
+                Text(verbatim: LioMyCardsCopy.title(language))
                     .font(.title2.weight(.heavy))
                     .foregroundStyle(LioGlassPalette.selected)
                     .accessibilityAddTraits(.isHeader)
