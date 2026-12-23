@@ -139,7 +139,8 @@ def _render_markdown(proposal: dict[str, Any]) -> str:
         f"- **契约版本**：`{PROPOSAL_VERSION}`",
         f"- **运行 ID**：`{proposal['run_id']}`",
         f"- **候选 ID**：`{proposal['candidate_id']}`（父候选：`{proposal['parent_candidate_id'] or 'seed'}`）",
-        f"- **门禁状态**：`{proposal['gate_status']}`（`gate_passed={str(proposal['gate_passed']).lower()}`）",
+        f"- **执行模式**：`{proposal.get('execution_mode', 'stub_only')}` · **可晋级标签**：`{proposal.get('promotability_tag', 'non_promotable_stub_only')}` · **关键场景退步**：`{proposal.get('critical_scenario_regressions')}`",
+        f"- **门禁状态**：`{proposal['gate_status']}`（`gate_passed={str(proposal['gate_passed']).lower()}` · `promotable_pr_draft={str(bool(proposal.get('promotable_pr_draft'))).lower()}`）",
         f"- **人工审定**：`requires_human_review: true` · `auto_deploy: false`（**严禁自动合并或改生产**）",
         f"- **变更白名单槽位**：{', '.join(f'`{s}`' for s in proposal['allowed_slots']) or '（无变更）'}",
         "",
@@ -209,6 +210,9 @@ def generate_pr_draft(
     complexity_after: float = 0.0,
     baseline_chars: int | None = None,
     candidate_chars: int | None = None,
+    execution_mode: str = "stub_only",
+    critical_scenario_regressions: int | None = None,
+    observability: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a validated, sanitized `g2c-gepa-proposal.1` PR draft package."""
     valid_base = validate_sandbox_slots(baseline_slots)
@@ -239,8 +243,11 @@ def generate_pr_draft(
         "penalty_delta": round(float(complexity_after) - float(complexity_before), 2),
     }
 
-    # Gate honesty: proposal can only claim gate_passed=True when status=='gate_passed',
-    # calibrated, leakage_check_passed==True, zero redline vetoes across dev/val/holdout, AND holdout passed.
+    # Gate honesty & P0 GEPA real-model redline:
+    # - stub_only scores can NEVER pass promotion or produce a mergeable prompt-upgrade PR draft.
+    # - real_model_mock_transport requires critical_scenario_regressions == 0.
+    is_real_mode = execution_mode == "real_model_mock_transport"
+    crit_zero = _is_zero_int(critical_scenario_regressions)
     leakage_ok = clean_holdout.get("leakage_check_passed") is True
     veto_ok = (
         _is_zero_int(clean_holdout.get("redline_veto_count"))
@@ -251,6 +258,8 @@ def generate_pr_draft(
     effective_gate_passed = (
         bool(gate_passed)
         and gate_status == "gate_passed"
+        and is_real_mode
+        and crit_zero
         and cal_ok
         and leakage_ok
         and veto_ok
@@ -258,7 +267,17 @@ def generate_pr_draft(
         and clean_holdout["promotion_eligible"]
     )
     reasons = [str(r) for r in gate_reasons if isinstance(r, str)]
-    if not effective_gate_passed and gate_status == "gate_passed":
+    if not is_real_mode:
+        if "non_promotable_stub_only" not in reasons:
+            reasons.insert(0, "non_promotable_stub_only")
+        if gate_status == "gate_passed":
+            gate_status = "non_promotable_stub_only"
+    elif not crit_zero:
+        if f"critical_scenario_regression:{critical_scenario_regressions}" not in reasons:
+            reasons.insert(0, f"critical_scenario_regression:{critical_scenario_regressions}")
+        if gate_status == "gate_passed":
+            gate_status = "blocked_critical_regression"
+    elif not effective_gate_passed and gate_status == "gate_passed":
         if not veto_ok:
             gate_status = "vetoed"
             if "safety_redline_veto" not in reasons:
@@ -276,8 +295,16 @@ def generate_pr_draft(
             if "blocked_holdout" not in reasons:
                 reasons.append("blocked_holdout")
 
+    if not is_real_mode:
+        promotability_tag = "non_promotable_stub_only"
+    elif effective_gate_passed:
+        promotability_tag = "real_model_verified"
+    else:
+        promotability_tag = "real_model_blocked"
     allowed_statuses = {
         "gate_passed",
+        "non_promotable_stub_only",
+        "blocked_critical_regression",
         "blocked_uncalibrated",
         "blocked_goodhart",
         "blocked_holdout",
@@ -325,6 +352,11 @@ def generate_pr_draft(
         "calibration_status": cal_status,
         "gate_status": gate_status,
         "gate_passed": effective_gate_passed,
+        "promotable_pr_draft": effective_gate_passed,
+        "execution_mode": execution_mode,
+        "promotability_tag": promotability_tag,
+        "critical_scenario_regressions": critical_scenario_regressions,
+        "observability": dict(observability or {}),
         "gate_reasons": reasons,
         # Hard safety invariants: never auto-deploy or bypass human review.
         "requires_human_review": True,

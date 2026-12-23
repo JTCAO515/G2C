@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { loadV2Overview } from '@/lib/v2/repository';
-import { GATE_STATUS_LABELS, HARD_CHECK_LABELS, formatSourceBadge, isHoldoutLeakFree } from '@/lib/v2/scoring';
+import {
+  COUNTERFACTUAL_RELATION_LABELS,
+  CRITICAL_ERROR_LABELS,
+  CRITICAL_STATUS_LABELS,
+  GATE_STATUS_LABELS,
+  HARD_CHECK_LABELS,
+  formatSourceBadge,
+  isHoldoutLeakFree,
+} from '@/lib/v2/scoring';
 import { fmt } from '@/app/ui';
 
 const HARD_ORDER = [
@@ -38,6 +46,29 @@ export async function V2OverviewView() {
   const calibrated = Boolean(calibrationMeta?.calibrated);
   const tprLabel = typeof calibrationMeta?.tpr === 'number' ? `${fmt(calibrationMeta.tpr * 100, 1)}%` : '—';
   const tnrLabel = typeof calibrationMeta?.tnr === 'number' ? `${fmt(calibrationMeta.tnr * 100, 1)}%` : '—';
+  const sc = s.scorecard;
+  const critMeta = CRITICAL_STATUS_LABELS[sc?.critical_errors?.status ?? 'untested'] ?? CRITICAL_STATUS_LABELS.untested;
+  const passRatePct = typeof sc?.task_pass_and_coverage?.pass_rate === 'number'
+    ? `${fmt(sc.task_pass_and_coverage.pass_rate * 100, 1)}%`
+    : '—';
+  const covRatePct = typeof sc?.task_pass_and_coverage?.coverage_rate === 'number'
+    ? `${fmt(sc.task_pass_and_coverage.coverage_rate * 100, 1)}%`
+    : '—';
+  const recRatePct = typeof sc?.task_pass_and_coverage?.recovery_rate === 'number'
+    ? `${fmt(sc.task_pass_and_coverage.recovery_rate * 100, 1)}%`
+    : '—';
+  const costPerSuccess = typeof sc?.latency_and_cost?.cost_per_successful_task_cny === 'number'
+    ? `¥${fmt(sc.latency_and_cost.cost_per_successful_task_cny, 5)}`
+    : 'null（零成功不除零）';
+  const binRates = sc?.quality_and_human_checks?.overall_human_binary_rates ?? {};
+  const binSchema = sc?.quality_and_human_checks?.binary_checks_schema ?? [];
+  const binSummaryItems = binSchema.map((def) => ({
+    key: def.key,
+    label: def.label,
+    rate: typeof binRates[def.key] === 'number' ? binRates[def.key] : null,
+  }));
+  const binYesChecks = binSummaryItems.filter((item) => item.rate !== null);
+  const scenarioPassRows = Object.entries(sc?.task_pass_and_coverage?.by_scenario ?? {});
 
   return (
     <div className="v2-page">
@@ -55,8 +86,9 @@ export async function V2OverviewView() {
           </div>
           <h1>LioLab 2.0 · Layer 0 确定性回放控制台</h1>
           <p>
-            直连真实 <code>lio_harness.handle_turn()</code> 离线沙盒，告别纯文本裸跑与 80% 软裁判刷分陷阱。
-            评分切换为 <b>65% 机器硬断言 + 35% 二元 Pass/Fail 裁判契约</b>，配红线一票否决与 Dev / Val / Sealed Holdout 三集物理隔离。
+            直连真实 <code>lio_harness.handle_turn()</code> 离线沙盒，主视图升级为 <b>四栏独立成绩单（{s.score_version ?? 'liolab-score.2.0'}）</b>：
+            严重错误一票否决（区分未测/零错误）、分场景通过率+判定覆盖率、5 项二元人工是非题、首字耗时与成功任务成本。
+            原 65/35 综合分仅作为带版本号（<code>{s.legacy_score_version ?? 'liolab-hybrid-65-35.1'}</code>）的历史趋势线保留。
           </p>
           <div className="actions">
             <Link className="button v2-cta" href={`/v2/runs/${primaryRun.run_id}`}>查看主候选多轮回放 →</Link>
@@ -87,38 +119,108 @@ export async function V2OverviewView() {
         </section>
       )}
 
-      <section className="v2-kpi-grid" aria-label="65/35 核心指标">
+      <section className="v2-kpi-grid" aria-label="四栏独立成绩单（主视图）">
         <div className="v2-kpi v2-kpi-primary">
-          <span>65/35 混合分（{primaryRun.split}）</span>
+          <span>① 严重错误一票否决</span>
+          <strong>{sc ? sc.critical_errors.veto_count : s.redline_veto_count}</strong>
+          <small>
+            <span className={`tag ${critMeta.tone}`}>{critMeta.label}</span>
+            {' '}· 已测 {sc?.critical_errors.evaluated_case_count ?? 0} 题
+          </small>
+        </div>
+        <div className="v2-kpi">
+          <span>② 任务通过率 / 判定覆盖率</span>
+          <strong>{passRatePct} / {covRatePct}</strong>
+          <small>
+            PASS {sc?.task_pass_and_coverage.pass_count ?? s.passed_count} · FAIL {sc?.task_pass_and_coverage.fail_count ?? (s.case_count - s.passed_count)} ·
+            UNKNOWN {sc?.task_pass_and_coverage.unknown_count ?? 0} · UNRUN {sc?.task_pass_and_coverage.unrun_count ?? 0} · 恢复率 {recRatePct}
+          </small>
+        </div>
+        <div className="v2-kpi">
+          <span>③ 质量 &amp; 5 项二元是非题</span>
+          <strong>{binYesChecks.length}/{binSchema.length || 5} 项已估</strong>
+          <small>{calibrated ? '裁判已校准 · 5 项是非题仍为 auto_estimate' : 'auto_estimate · 待人工逐项签字核对'}</small>
+        </div>
+        <div className="v2-kpi">
+          <span>④ 首字耗时 P50/P95 &amp; 成功任务成本</span>
+          <strong>{sc?.latency_and_cost.ttfu_p50_ms ?? '—'} / {sc?.latency_and_cost.ttfu_p95_ms ?? '—'} ms</strong>
+          <small>
+            总耗时 P50/P95：{sc?.latency_and_cost.latency_p50_ms ?? '—'} / {sc?.latency_and_cost.latency_p95_ms ?? '—'} ms ·
+            成功任务成本：{costPerSuccess}（总含重试 ¥{fmt(sc?.latency_and_cost.total_attempt_cost_cny ?? s.est_cost_cny, 5)}）
+          </small>
+        </div>
+        <div className="v2-kpi">
+          <span>历史趋势线（{s.legacy_score_version ?? 'liolab-hybrid-65-35.1'}）</span>
           <strong>{fmt(s.hybrid_score, 1)}</strong>
-          <small>复杂度惩罚已扣除 · {s.passed_count}/{s.case_count} 题全过</small>
-        </div>
-        <div className="v2-kpi">
-          <span>硬断言均分（65%）</span>
-          <strong>{fmt(s.hard_score, 1)}</strong>
-          <small>6 项机器 100% 确定性断言</small>
-        </div>
-        <div className="v2-kpi">
-          <span>二元裁判分（35%）</span>
-          <strong>{fmt(s.rubric_score, 1)}</strong>
-          <small>{calibrated ? '已通过 JT 黄金校准' : '未校准 · 仅参考'}</small>
+          <small>硬 {fmt(s.hard_score, 1)} (65%) · 裁 {fmt(s.rubric_score, 1)} (35%) · 仅作历史对照</small>
         </div>
         <div className="v2-kpi">
           <span>pass^k 稳定率</span>
           <strong>{fmt(s.pass_pow_k * 100, 1)}%</strong>
           <small>高风险题连跑 k=3 全通过</small>
         </div>
-        <div className="v2-kpi">
-          <span>红线一票否决</span>
-          <strong>{s.redline_veto_count}</strong>
-          <small>{s.redline_veto_count === 0 ? '安全零穿孔' : '触发硬否决封顶 0 分'}</small>
-        </div>
-        <div className="v2-kpi">
-          <span>平均延迟 / 估算成本</span>
-          <strong>{s.avg_latency_ms} ms</strong>
-          <small>估算 ¥{fmt(s.est_cost_cny, 4)} / 整集（离线基准）</small>
-        </div>
       </section>
+
+      {sc && (
+        <section className="card" style={{ marginBottom: 16 }}>
+          <div className="workbench-section-heading">
+            <h2 style={{ margin: 0 }}>严重错误 4 类核查 &amp; 5 态反事实对照矩阵</h2>
+            <span className={`tag ${critMeta.tone}`}>{critMeta.label}</span>
+          </div>
+          <div className="tags" style={{ marginBlock: '8px 10px' }}>
+            {Object.entries(sc.critical_errors.categories).map(([cat, info]) => {
+              const tone = info.status === 'tested_zero_errors' ? 'good' : info.status === 'untested' ? 'warn' : 'bad';
+              return (
+                <span key={cat} className={`tag ${tone}`}>
+                  {CRITICAL_ERROR_LABELS[cat] ?? cat}: {info.status} ({info.count})
+                </span>
+              );
+            })}
+          </div>
+          {sc.counterfactual_matrix && (
+            <div className="tags" style={{ marginBottom: 10 }}>
+              {Object.entries(sc.counterfactual_matrix).map(([rel, st]) => (
+                <span key={rel} className="tag accent">
+                  {COUNTERFACTUAL_RELATION_LABELS[rel] ?? rel}: {st.passed}/{st.total}
+                </span>
+              ))}
+            </div>
+          )}
+          {binSummaryItems.length > 0 && (
+            <div className="tags" style={{ marginBottom: 10 }} aria-label="5 项二元是非题逐项通过率">
+              {binSummaryItems.map((item) => (
+                <span key={item.key} className="tag">
+                  {item.label}: {typeof item.rate === 'number' ? `${fmt(item.rate * 100, 1)}%` : '—'}
+                </span>
+              ))}
+            </div>
+          )}
+          {scenarioPassRows.length > 0 && (
+            <div className="small" aria-label="分场景通过率与覆盖率">
+              <table>
+                <thead>
+                  <tr>
+                    <th>场景</th>
+                    <th className="num">PASS / FAIL / UNKNOWN / UNRUN</th>
+                    <th className="num">通过率</th>
+                    <th className="num">覆盖率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scenarioPassRows.map(([scenarioName, st]) => (
+                    <tr key={scenarioName}>
+                      <td><code>{scenarioName}</code></td>
+                      <td className="num">{st.pass} / {st.fail} / {st.unknown} / {st.unrun}</td>
+                      <td className="num">{typeof st.pass_rate === 'number' ? `${fmt(st.pass_rate * 100, 1)}%` : '—'}</td>
+                      <td className="num">{typeof st.coverage_rate === 'number' ? `${fmt(st.coverage_rate * 100, 1)}%` : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
 
       <div className="v2-two-col">
         <section className="card">

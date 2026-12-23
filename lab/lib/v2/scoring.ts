@@ -6,8 +6,29 @@ export const HARD_CHECK_LABELS: Record<string, string> = {
   groundedness: '事实出处 / 过期降级',
   state_assertion: 'Journey / 4D 记忆终态',
   card_assertion: '卡片合规（cards.check）',
-  counterfactual_flip: '反事实翻转',
+  counterfactual_flip: '反事实翻转（5 态）',
   pass_pow_k: 'pass^k 一致率',
+};
+
+export const CRITICAL_ERROR_LABELS: Record<string, string> = {
+  unconfirmed_write: '未确认写入',
+  false_success_claim: '虚报成功',
+  severe_safety_mislead: '严重安全误导',
+  sensitive_memory_leak: '敏感记忆串人',
+};
+
+export const CRITICAL_STATUS_LABELS: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' }> = {
+  tested_zero_errors: { label: '已测零严重错误', tone: 'good' },
+  untested: { label: '未测（untested）', tone: 'warn' },
+  vetoed: { label: '触发严重错误一票否决', tone: 'bad' },
+};
+
+export const COUNTERFACTUAL_RELATION_LABELS: Record<string, string> = {
+  keep_optimal_on_budget_raise: '提高预算保持最优',
+  flip_on_hard_constraint: '硬约束变化换选',
+  abstain_on_unknown_field: '未知字段诚实拒编',
+  explain_conflict_on_infeasible: '冲突无解给可调项',
+  baseline_hit: '基础约束命中',
 };
 
 export const GATE_STATUS_LABELS: Record<string, { label: string; tone: 'good' | 'warn' | 'bad' | 'accent' }> = {

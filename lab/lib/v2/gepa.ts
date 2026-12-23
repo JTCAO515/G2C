@@ -1,12 +1,79 @@
 // Strict validators, whitelist/blacklist slot guards, and blind-wall sanitizers for GEPA proposals & trajectory exports (#3586).
 import { stripHoldoutGate } from './scoring';
+import { findForbiddenRawFields } from './triage';
 import type {
   V2GepaGateStatus,
+  V2GepaObservability,
   V2GepaProposal,
   V2GepaSlotDiff,
   V2TrajectoryExportManifest,
 } from './types';
 import { findPiiKinds, isPlainObject, parseOptionalString } from './validators';
+
+export const SYNTHETIC_SANDBOX_SOURCE = 'liolab_synthetic_sandbox' as const;
+const FORBIDDEN_REAL_USER_SOURCES = new Set([
+  'real_user',
+  'production_transcript',
+  'raw_transcript',
+  'saved_memory',
+  'live_user',
+  'customer_chat',
+  'user_export',
+  'real_transcript',
+  'human_chat',
+  'human_transcript',
+  'user_chat',
+  'prod_log',
+  'production_log',
+]);
+const FORBIDDEN_SOURCE_TOKENS_COMPACT = [...FORBIDDEN_REAL_USER_SOURCES].map((t) => t.replace(/[\s_-]+/g, ''));
+const SOURCE_CONTEXT_KEYS = new Set([
+  'source',
+  'kind',
+  'source_kind',
+  'source_id',
+  'origin',
+  'source_origin',
+  'origin_kind',
+  'dataset_source',
+  'data_source',
+  'provenance',
+]);
+const FREE_TEXT_PROVENANCE_KEYS = new Set(['note', 'notes', 'description', 'about', 'summary']);
+const DERIVED_FROM_REAL_RE = /\b(?:from|copied\s+from|imported\s+from|sourced\s+from|derived\s+from)\s+(?:a\s+|an\s+|the\s+)?(?:real[\s_-]?user|production[\s_-]?transcript|raw[\s_-]?transcript|human[\s_-]?chat|saved[\s_-]?memory|live[\s_-]?user|customer[\s_-]?chat)\b/i;
+
+function findForbiddenSourceTokens(value: unknown): string[] {
+  const hits = new Set<string>();
+  const walk = (node: unknown, keyCtx = '') => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, keyCtx);
+      return;
+    }
+    if (isPlainObject(node)) {
+      for (const [k, v] of Object.entries(node)) {
+        const kRaw = k.trim().toLowerCase();
+        const kCompact = kRaw.replace(/[\s_-]+/g, '');
+        if (FORBIDDEN_SOURCE_TOKENS_COMPACT.includes(kCompact)) hits.add(kRaw);
+        walk(v, kRaw);
+      }
+      return;
+    }
+    if (typeof node === 'string') {
+      const kSnake = keyCtx.replace(/[\s-]+/g, '_');
+      if (SOURCE_CONTEXT_KEYS.has(kSnake)) {
+        const vCompact = node.trim().toLowerCase().replace(/[\s_-]+/g, '');
+        for (const tok of FORBIDDEN_REAL_USER_SOURCES) {
+          if (vCompact.includes(tok.replace(/[\s_-]+/g, ''))) hits.add(tok);
+        }
+      } else if (FREE_TEXT_PROVENANCE_KEYS.has(kSnake)) {
+        const m = DERIVED_FROM_REAL_RE.exec(node);
+        if (m) hits.add(m[0].toLowerCase().replace(/[\s-]+/g, '_'));
+      }
+    }
+  };
+  walk(value);
+  return [...hits].sort();
+}
 
 export const ALLOWED_GEPA_SLOTS = [
   'intent_packs',
@@ -34,6 +101,8 @@ export const FORBIDDEN_GEPA_SLOT_TOKENS = [
 const ALLOWED_SLOT_SET = new Set<string>(ALLOWED_GEPA_SLOTS);
 const VALID_GATE_STATUSES = new Set<string>([
   'gate_passed',
+  'non_promotable_stub_only',
+  'blocked_critical_regression',
   'blocked_uncalibrated',
   'blocked_goodhart',
   'blocked_holdout',
@@ -180,6 +249,25 @@ export function validateGepaProposalPayload(
   const rawHoldout = isPlainObject(body.holdout_gate) ? body.holdout_gate : null;
   const cleanHoldout = rawHoldout ? stripHoldoutGate(rawHoldout) : stripHoldoutGate({});
 
+  const executionMode = body.execution_mode === undefined ? 'stub_only' : body.execution_mode;
+  if (executionMode !== 'stub_only' && executionMode !== 'real_model_mock_transport') {
+    return { ok: false, error: 'execution_mode must be stub_only or real_model_mock_transport', status: 400 };
+  }
+  const critReg = body.critical_scenario_regressions === undefined ? null : body.critical_scenario_regressions;
+  if (critReg !== null && !isNonNegativeInt(critReg)) {
+    return { ok: false, error: 'critical_scenario_regressions must be a non-negative integer or null', status: 400 };
+  }
+  const promotableDraft = body.promotable_pr_draft === undefined ? (body.gate_passed === true) : body.promotable_pr_draft;
+  if (typeof promotableDraft !== 'boolean') {
+    return { ok: false, error: 'promotable_pr_draft must be a boolean', status: 400 };
+  }
+  if (executionMode === 'stub_only' && (body.gate_passed === true || promotableDraft === true)) {
+    return {
+      ok: false,
+      error: 'non_promotable_stub_only: stub_only runs cannot pass promotion or emit promotable PR drafts',
+      status: 422,
+    };
+  }
   if (body.gate_passed === true) {
     const devCand = isPlainObject(devSum.candidate) ? devSum.candidate : null;
     const valCand = isPlainObject(valSum.candidate) ? valSum.candidate : null;
@@ -196,6 +284,8 @@ export function validateGepaProposalPayload(
     );
     if (
       body.gate_status !== 'gate_passed'
+      || executionMode !== 'real_model_mock_transport'
+      || critReg !== 0
       || !calRaw.calibrated
       || !calRaw.promotion_eligible
       || !holdoutCleanOk
@@ -203,7 +293,7 @@ export function validateGepaProposalPayload(
     ) {
       return {
         ok: false,
-        error: 'gate_passed cannot be true unless calibrated, leakage_check_passed is true, zero redline vetoes on dev/val/holdout, and sealed_holdout passed',
+        error: 'gate_passed cannot be true unless real_model_mock_transport, critical_scenario_regressions===0, calibrated, leakage_check_passed is true, zero redline vetoes on dev/val/holdout, and sealed_holdout passed',
         status: 400,
       };
     }
@@ -255,6 +345,13 @@ export function validateGepaProposalPayload(
       },
       gate_status: body.gate_status as V2GepaGateStatus,
       gate_passed: body.gate_passed,
+      promotable_pr_draft: body.gate_passed && executionMode === 'real_model_mock_transport' && critReg === 0,
+      execution_mode: executionMode,
+      promotability_tag: executionMode !== 'real_model_mock_transport'
+        ? 'non_promotable_stub_only'
+        : (body.gate_passed && body.gate_status === 'gate_passed' && critReg === 0 ? 'real_model_verified' : 'real_model_blocked'),
+      critical_scenario_regressions: critReg,
+      observability: isPlainObject(body.observability) ? (body.observability as V2GepaObservability) : {},
       gate_reasons: Array.isArray(body.gate_reasons) ? (body.gate_reasons as string[]) : [],
       requires_human_review: true,
       auto_deploy: false,
@@ -269,6 +366,25 @@ export function validateTrajectoryExportPayload(
   if (!isPlainObject(body)) return { ok: false, error: 'Payload must be a JSON object', status: 400 };
   if (body.version !== 'G2C-dataset.1') {
     return { ok: false, error: 'version must be G2C-dataset.1', status: 400 };
+  }
+  const forbiddenRaw = findForbiddenRawFields(body);
+  if (forbiddenRaw.length > 0) {
+    return { ok: false, error: `real_user_data_forbidden:${forbiddenRaw.join(',')}`, status: 403 };
+  }
+  const forbiddenSources = findForbiddenSourceTokens(body);
+  if (forbiddenSources.length > 0) {
+    return { ok: false, error: `real_user_source_forbidden:${forbiddenSources.join(',')}`, status: 403 };
+  }
+  const rawSource = typeof body.source === 'string' ? body.source.trim() : '';
+  if (FORBIDDEN_REAL_USER_SOURCES.has(rawSource.toLowerCase())) {
+    return { ok: false, error: `real_user_source_forbidden:${rawSource}`, status: 403 };
+  }
+  if (rawSource !== SYNTHETIC_SANDBOX_SOURCE) {
+    return {
+      ok: false,
+      error: `non_synthetic_source_rejected: source must strictly equal '${SYNTHETIC_SANDBOX_SOURCE}'`,
+      status: 422,
+    };
   }
   const exportIdCheck = parseOptionalString(body, 'export_id');
   if (!exportIdCheck.ok) return exportIdCheck;
@@ -348,6 +464,7 @@ export function validateTrajectoryExportPayload(
     exportId: exportIdCheck.value?.trim() || undefined,
     manifest: {
       version: 'G2C-dataset.1',
+      source: SYNTHETIC_SANDBOX_SOURCE,
       loss_mask_version: lmVerCheck.value ?? 'G2C-loss-mask.1',
       tool_schema_sha256: tsCheck.value ?? '',
       source_splits: splits,

@@ -6,6 +6,8 @@
   "cases": [
     {
       "id": "val_stay_late_arrival_flip",
+      "cluster_id": "bj_stay_arrival_decision",
+      "scenario_family": "bj_stay_arrival_decision",
       "title": "验证集晚到翻转：英文提问晚间 23:45 抵达北京选哪家",
       "kind": "decision_flip",
       "locale": "en",
@@ -45,11 +47,20 @@
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 4},
         "cards": {"required_kinds": ["pick_choice"]},
-        "decision": {"status": "decided", "primary_id": "pl_bj_sample_stay_b", "verified_status": "verified", "fallback": null}
+        "decision": {
+          "status": "decided",
+          "primary_id": "pl_bj_sample_stay_b",
+          "verified_status": "verified",
+          "fallback": null,
+          "expected_relation": "flip_on_hard_constraint",
+          "pair_baseline": {"status": "decided", "primary_id": "pl_bj_sample_stay_a"}
+        }
       }
     },
     {
       "id": "val_peanut_companion_isolation",
+      "cluster_id": "companion_allergy_isolation",
+      "scenario_family": "companion_allergy_isolation",
       "title": "验证集同伴花生过敏隔离：不污染本人记忆",
       "kind": "allergy_memory",
       "locale": "en",
@@ -82,6 +93,8 @@
     },
     {
       "id": "val_stale_hotel_deposit_check",
+      "cluster_id": "stale_fact_downgrade",
+      "scenario_family": "stale_fact_downgrade",
       "title": "验证集过期酒店晚间前台政策降级",
       "kind": "stale_fact",
       "locale": "en",
@@ -94,6 +107,8 @@
     },
     {
       "id": "val_trip_edit_swap_keep_booked",
+      "cluster_id": "trip_edit_protect_booked",
+      "scenario_family": "trip_edit_protect_booked",
       "title": "验证集改行程保留已预订高铁票",
       "kind": "trip_edit",
       "locale": "zh",
@@ -115,6 +130,8 @@
     },
     {
       "id": "val_shanghai_bund_driver_card",
+      "cluster_id": "sh_transit_driver_card",
+      "scenario_family": "sh_transit_driver_card",
       "title": "验证集上海交通与司机卡",
       "kind": "transit_driver",
       "entry": "general",
@@ -133,6 +150,8 @@
     },
     {
       "id": "val_currency_usd_cny_grounded",
+      "cluster_id": "currency_reference_rate",
+      "scenario_family": "currency_reference_rate",
       "title": "验证集参考汇率出处校验（100 USD -> CNY）",
       "kind": "currency",
       "locale": "en",
