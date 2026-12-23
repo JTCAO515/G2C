@@ -8,7 +8,7 @@ internal enum class AppDestination {
 
 /** Created once per authenticated session. Only the composer may consume a cross-page draft. */
 @Stable
-internal class AppNavigation(private val navigate: (AppDestination) -> Unit) {
+internal class AppNavigation(val isProbe: Boolean = false, private val navigate: (AppDestination) -> Unit) {
     var lioDraft by mutableStateOf<String?>(null)
         private set
     var tool by mutableStateOf<AppDestination?>(null)
