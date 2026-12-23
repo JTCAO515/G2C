@@ -1,0 +1,1016 @@
+{
+  "schema": "g2c-picks-pilot-candidates.1",
+  "generated_on": "2026-12-23",
+  "refs_issue": "#2392",
+  "base_places_version": "g2c-places-app.1",
+  "base_places_sha256": "fa2156717e3da37b63a5967efd3d7dbb3ace44a747c604e6e520d275ffa8eabe",
+  "base_places_total": 474,
+  "image_manifest_total": 199,
+  "cities": {
+    "shanghai": {
+      "accepted_counts": {
+        "hotel": 2,
+        "food": 1,
+        "attraction": 29
+      },
+      "priority_hotels": [
+        {
+          "id": "pl_sh_aidixun",
+          "name_zh": "上海艾迪逊酒店",
+          "name_en": "The Shanghai EDITION",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "上海市南京东路199号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_waitanhuaerdaofu",
+          "name_zh": "上海外滩华尔道夫酒店",
+          "name_en": "Waldorf Astoria Shanghai on the Bund",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "上海市黄浦区四川中路88号（新翼）；中山东一路2号（总会大楼）",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_pudonglisi",
+          "name_zh": "上海浦东丽思卡尔顿酒店",
+          "name_en": "The Ritz-Carlton Shanghai, Pudong",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "上海市浦东新区陆家嘴世纪大道8号上海国际金融中心",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 5,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_waitanweisiting",
+          "name_zh": "上海外滩中心威斯汀大饭店",
+          "name_en": "The Westin Bund Center, Shanghai",
+          "tier": "main",
+          "price_band": "1000-2000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市河南中路88号外滩中心",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_mingtianwanhao",
+          "name_zh": "上海明天广场JW万豪酒店",
+          "name_en": "JW Marriott Hotel Shanghai at Tomorrow Square",
+          "tier": "main",
+          "price_band": "1000-2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "上海市黄浦区南京西路399号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_yuyuanwanli",
+          "name_zh": "上海豫园万丽酒店",
+          "name_en": "Renaissance Shanghai Yu Garden Hotel",
+          "tier": "main",
+          "price_band": "1000-2000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市黄浦区河南南路159号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_zhongshangongyuanwanli",
+          "name_zh": "上海龙之梦万丽酒店",
+          "name_en": "Renaissance Shanghai Zhongshan Park Hotel",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市长宁区长宁路1018号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_hongqiaojichangxierdun",
+          "name_zh": "上海虹桥国际机场希尔顿酒店",
+          "name_en": "Hilton Shanghai Hongqiao International Airport",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市长宁区云纱路188号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 7,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_xuhuiwanfeng",
+          "name_zh": "上海徐家汇万豪万枫酒店",
+          "name_en": "Fairfield by Marriott Shanghai Xuhui Center",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "midscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市徐汇区枫林路街道肇嘉浜路831号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_jinganwanfeng",
+          "name_zh": "上海静安万枫酒店",
+          "name_en": "Fairfield by Marriott Shanghai Jingan",
+          "tier": "main",
+          "price_band": "<500",
+          "hotel_class": "midscale",
+          "accepts_foreigners": true,
+          "address_zh": "上海市静安区共和新路1500号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        }
+      ],
+      "priority_food": [
+        {
+          "id": "pl_sh_sh_classical_fuyou_extra",
+          "name_zh": "上海老饭店（福佑路）",
+          "name_en": "Shanghai Classical Restaurant",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "黄浦区福佑路242号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_lvbolang_yuyuan_extra",
+          "name_zh": "绿波廊（豫园店）",
+          "name_en": "Lu Bo Lang (Yu Garden)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": null,
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_dahuchun_shanxi",
+          "name_zh": "大壶春（山西南路店）",
+          "name_en": "Da Hu Chun (South Shanxi Road)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "山西南路",
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_hongchangxing_shanxi",
+          "name_zh": "洪长兴（山西南路店）",
+          "name_en": "Hong Chang Xing (South Shanxi Road)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "山西南路",
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_longhua_susu",
+          "name_zh": "龙华素斋馆（龙华路）",
+          "name_en": "Longhua Vegetarian Restaurant",
+          "tier": "backup",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "龙华路2787号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_yufosi_sushi",
+          "name_zh": "玉佛禅寺素食点",
+          "name_en": "Jade Buddha Temple Vegetarian Food",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "安远路170号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_tapatapa_xian",
+          "name_zh": "Tapa Tapa（西岸梦中心店）",
+          "name_en": "Tapa Tapa (West Bund)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "龙腾大道2266号6号楼一层107室",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_yixinzhai_yangpu",
+          "name_zh": "一心斋清真饭店",
+          "name_en": "Yi Xin Zhai Halal Restaurant",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "上海市杨浦区平凉路1625号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_yelixiali_zhengda",
+          "name_zh": "耶里夏丽（正大广场店）",
+          "name_en": "Yershari (Super Brand Mall)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "陆家嘴正大广场七层",
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_sh_richard_guangyuan_extra",
+          "name_zh": "新利查西菜馆（广元路店）",
+          "name_en": "Richard Restaurant (Guangyuan Road)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": null,
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        }
+      ],
+      "images": {
+        "manifest_registered_ids": [
+          "pl_sh_legaoleyuan",
+          "pl_sh_shangbo_dongguan",
+          "pl_sh_shangbo_renmin",
+          "pl_sh_yuyuan"
+        ],
+        "manifest_registered_count": 4,
+        "missing_count": 28,
+        "missing_by_category": {
+          "hotel": [
+            "pl_sh_putuomoxy",
+            "pl_sh_puxiwanyi"
+          ],
+          "food": [
+            "pl_sh_lanxin_jinxian"
+          ],
+          "attraction": [
+            "pl_sh_boli_bowuguan",
+            "pl_sh_changfeng_gongyuan",
+            "pl_sh_chengshi_guihua",
+            "pl_sh_chenshan",
+            "pl_sh_dangdai_yishu",
+            "pl_sh_dianying_bowuguan",
+            "pl_sh_dongfang_mingzhu",
+            "pl_sh_dongwuyuan",
+            "pl_sh_fengjing",
+            "pl_sh_gongqing_senlin",
+            "pl_sh_haiyang_shuizuguan",
+            "pl_sh_hanghai_bowuguan",
+            "pl_sh_long_meishuguan",
+            "pl_sh_luxun_gongyuan",
+            "pl_sh_moganshan_chuangyi",
+            "pl_sh_pudong_meishuguan",
+            "pl_sh_qibao",
+            "pl_sh_shanghai_guanfu",
+            "pl_sh_shanghai_keji",
+            "pl_sh_shanghai_lishi",
+            "pl_sh_shanghai_qiche",
+            "pl_sh_sheshan_tianwen",
+            "pl_sh_tianzifang",
+            "pl_sh_waitan",
+            "pl_sh_youzheng_bowuguan"
+          ]
+        },
+        "git_bundled_thumb_png_count": 0
+      }
+    },
+    "beijing": {
+      "accepted_counts": {
+        "hotel": 3,
+        "food": 8,
+        "attraction": 38
+      },
+      "priority_hotels": [
+        {
+          "id": "pl_bj_wangfujingwenhuadongfang",
+          "name_zh": "北京王府井文华东方酒店",
+          "name_en": "Mandarin Oriental Wangfujing, Beijing",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "北京市东城区王府井大街269号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 5,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_qianmenwenhuadongfang",
+          "name_zh": "北京前门文华东方酒店",
+          "name_en": "Mandarin Oriental Qianmen, Beijing",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "北京市东城区草厂十条1号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_sanlitunzhouji",
+          "name_zh": "北京三里屯通盈中心洲际酒店",
+          "name_en": "InterContinental Beijing Sanlitun",
+          "tier": "main",
+          "price_band": ">2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "北京市朝阳区南三里屯路1号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_ruiji",
+          "name_zh": "北京瑞吉酒店",
+          "name_en": "The St. Regis Beijing",
+          "tier": "main",
+          "price_band": "1000-2000",
+          "hotel_class": "luxury",
+          "accepts_foreigners": true,
+          "address_zh": "北京市建国门外大街21号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_wangfujingwanli",
+          "name_zh": "北京金茂万丽酒店",
+          "name_en": "Renaissance Beijing Wangfujing Hotel",
+          "tier": "main",
+          "price_band": "1000-2000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市东城区王府井大街57号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_fuliwanli",
+          "name_zh": "北京富力万丽酒店",
+          "name_en": "Renaissance Beijing Capital Hotel",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市朝阳区东三环中路61号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 5,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_sanlitunfupeng",
+          "name_zh": "北京三里屯工体福朋喜来登酒店",
+          "name_en": "Four Points by Sheraton Beijing Sanlitun Workers Stadium",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "midscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市朝阳区工体东路20号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_shoudujichangxierdun",
+          "name_zh": "北京首都机场希尔顿酒店",
+          "name_en": "Hilton Beijing Capital Airport",
+          "tier": "main",
+          "price_band": "500-1000",
+          "hotel_class": "upscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市首都机场三号航站楼三经路1号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 5,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_tiantandongmenxierdun",
+          "name_zh": "北京天坛东门站希尔顿花园酒店",
+          "name_en": "Hilton Garden Inn Beijing Temple of Heaven East Gate Station",
+          "tier": "main",
+          "price_band": "<500",
+          "hotel_class": "midscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市东城区左安门内大街3号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_aotiwanfeng",
+          "name_zh": "北京奥体中心万枫酒店",
+          "name_en": "Fairfield by Marriott Beijing Olympic Sports Center",
+          "tier": "main",
+          "price_band": "<500",
+          "hotel_class": "midscale",
+          "accepts_foreigners": true,
+          "address_zh": "北京市朝阳区安翔路2号1幢",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 4,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        }
+      ],
+      "priority_food": [
+        {
+          "id": "pl_bj_sijiminfu_gugong",
+          "name_zh": "四季民福烤鸭店（故宫店）",
+          "name_en": "Siji Minfu (Forbidden City Branch)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "南池子大街11号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_donglaishun_apm",
+          "name_zh": "东来顺饭庄（北京APM总店）",
+          "name_en": "Donglaishun Restaurant (Beijing APM)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "王府井大街138号北京APM五层542至547号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_manhengji_pinganli",
+          "name_zh": "满恒记（平安里西大街店）",
+          "name_en": "Man Heng Ji (Ping'anli)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "平安里西大街14号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_tianxingju_xianyukou",
+          "name_zh": "天兴居（鲜鱼口街店）",
+          "name_en": "Tianxingju (Xianyukou)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "鲜鱼口街81至83号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_lanzhai_gongti",
+          "name_zh": "兰斋",
+          "name_en": "Lamdre",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "北京市朝阳区工体北路4号院14幢1-04（机电院内）",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 3,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_huajiayiyuan_siheyuan",
+          "name_zh": "花家怡园（四合院旗舰店）",
+          "name_en": "Hua's Restaurant (Siheyuan Flagship Store)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "东直门内大街",
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_jubaoyuan_niujie_extra",
+          "name_zh": "聚宝源（牛街店）",
+          "name_en": "Jubaoyuan (Niujie)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "西城区牛街5-2号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_kaorouji_houhai_extra",
+          "name_zh": "烤肉季饭庄（后海店）",
+          "name_en": "Kaorouji (Houhai)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": "西城区前海东沿14号",
+          "has_door_number": true,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_address_source",
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_gongdelin_qianmen_extra",
+          "name_zh": "功德林素菜饭庄（前门店）",
+          "name_en": "Gongdelin Vegetarian Restaurant (Qianmen)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": null,
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        },
+        {
+          "id": "pl_bj_jing_peninsula_extra",
+          "name_zh": "王府半岛 JING 餐厅",
+          "name_en": "JING (The Peninsula Beijing)",
+          "tier": "main",
+          "price_band": null,
+          "hotel_class": null,
+          "accepts_foreigners": null,
+          "address_zh": null,
+          "has_door_number": false,
+          "address_source": null,
+          "amap_status": "not-run",
+          "source_count": 2,
+          "has_image": false,
+          "blockers": [
+            "missing_amap_location",
+            "missing_images",
+            "missing_independent_review",
+            "missing_live_fact_verification"
+          ]
+        }
+      ],
+      "images": {
+        "manifest_registered_ids": [
+          "pl_bj_badaling",
+          "pl_bj_cstm",
+          "pl_bj_ditan",
+          "pl_bj_dongwuyuan",
+          "pl_bj_gongwangfu",
+          "pl_bj_gugong",
+          "pl_bj_guojia_bowuguan",
+          "pl_bj_jingshan",
+          "pl_bj_laoshe_chaguan",
+          "pl_bj_mutianyu",
+          "pl_bj_shoudu_bowuguan",
+          "pl_bj_tianwenguan",
+          "pl_bj_xiangshan"
+        ],
+        "manifest_registered_count": 13,
+        "missing_count": 36,
+        "missing_by_category": {
+          "hotel": [
+            "pl_bj_haidianyalexuan",
+            "pl_bj_huaerdaofu",
+            "pl_bj_shoudujichangwanfeng"
+          ],
+          "food": [
+            "pl_bj_baikuilaohao_jiaodaokou",
+            "pl_bj_bianyifang_xianyukou",
+            "pl_bj_duyichu_qianmen",
+            "pl_bj_honglupisa_citywalk",
+            "pl_bj_huguosi_huguosijie",
+            "pl_bj_jingzhaoyin_yonghegong",
+            "pl_bj_kuqiao_citywalk",
+            "pl_bj_quanjude_qianmen"
+          ],
+          "attraction": [
+            "pl_bj_aolinpike",
+            "pl_bj_badachu",
+            "pl_bj_beihai",
+            "pl_bj_beijing_qiche",
+            "pl_bj_chaoyang_gongyuan",
+            "pl_bj_dajuesi",
+            "pl_bj_haiyangguan",
+            "pl_bj_huanghuacheng",
+            "pl_bj_kongmiao_guozijian",
+            "pl_bj_longtan",
+            "pl_bj_mingchengqiang",
+            "pl_bj_nanhai_elu",
+            "pl_bj_qianmen",
+            "pl_bj_simatai",
+            "pl_bj_taoranting",
+            "pl_bj_tiantan",
+            "pl_bj_yiheyuan",
+            "pl_bj_yuanboyuan",
+            "pl_bj_yuanlin_bowuguan",
+            "pl_bj_yuanmingyuan",
+            "pl_bj_yuyuantan",
+            "pl_bj_zhongshan_gongyuan",
+            "pl_bj_zhongyang_dianshita",
+            "pl_bj_zhoukoudian",
+            "pl_bj_zizhuyuan"
+          ]
+        },
+        "git_bundled_thumb_png_count": 0
+      }
+    }
+  }
+}
