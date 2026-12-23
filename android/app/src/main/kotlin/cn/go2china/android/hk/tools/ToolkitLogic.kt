@@ -2,6 +2,8 @@ package cn.go2china.android.hk.tools
 
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 
 /** Owned by the composition on the UI thread. Old picker and service completions cannot replace newer ones. */
 internal class Selection {
@@ -21,7 +23,7 @@ internal class Dish(val name: String, val printed: String?) {
     // Weight, per-person and unclear units cannot be added as a single portion.
     val unitPrice: BigDecimal? = printed?.let {
         Regex("""¥?\s*([0-9]{1,4}(?:\.[0-9]{1,2})?)\s*元?\s*(?:/\s*份)?""")
-            .matchEntire(it.trim())?.groupValues?.get(1)?.toBigDecimal()
+            .matchEntire(it.trim())?.groupValues?.get(1)?.toBigDecimal()?.takeIf { price -> price.signum() > 0 }
     }
 }
 
@@ -37,3 +39,52 @@ internal val cityNames = linkedMapOf(
 
 internal fun String.cityLabel(zh: Boolean) = if (zh) cityNames.getValue(this)
     else if (this == "xian") "Xi’an" else replaceFirstChar { it.uppercase() }
+
+// Keep the Chinese address attached to this exact selection. Manually edited coordinates have no verified label.
+internal class RidePoint(val coordinates: String, val address: String? = null) {
+    val label get() = address?.substringBefore('\n') ?: coordinates
+}
+
+/** The order is a local display only. Keys are the individual rows in this reading, even if names coincide. */
+internal class MenuOrder(private val lines: Map<Dish, Int> = emptyMap()) {
+    fun quantity(dish: Dish) = lines[dish] ?: 0
+    fun adjust(dish: Dish, delta: Int): MenuOrder {
+        val number = quantity(dish) + delta
+        if (number !in 0..20) return this
+        return MenuOrder(if (number == 0) lines - dish else lines + (dish to number))
+    }
+    val empty get() = lines.isEmpty()
+    val unpriced get() = lines.entries.sumOf { (dish, count) -> if (dish.unitPrice == null) count else 0 }
+    val subtotal get() = lines.mapNotNull { (dish, count) -> dish.unitPrice?.times(count.toBigDecimal()) }
+        .reduceOrNull { sum, price -> sum + price }
+    val chinese get() = lines.entries.joinToString("\n") { (dish, count) -> "${dish.name} × $count" }
+}
+
+/** Local release preview in China time. Never schedule or claim inventory. */
+internal class ReleasePreview(val day: LocalDate, val time: LocalTime?, val checkAt: LocalDateTime)
+
+internal fun releasePreview(checked: LocalDate, visit: LocalDate, window: Long, time: LocalTime?, now: LocalDateTime): ReleasePreview? {
+    if (visit < now.toLocalDate() || !freshRule(checked, now.toLocalDate())) return null
+    val day = visit.minusDays(window)
+    val check = time?.let { day.atTime(it).minusMinutes(10) } ?: day.atTime(9, 0)
+    if (!freshRule(checked, check.toLocalDate()) && check > now) return null
+    return ReleasePreview(day, time, check)
+}
+
+private val labels = mapOf(
+    "food" to "美食", "coffee" to "咖啡", "sights" to "景点", "shopping" to "购物",
+    "atm" to "取款机", "pharmacy" to "药房", "toilet" to "洗手间", "luggage" to "寄存",
+    "community" to "社区服务", "rail" to "火车", "flight" to "飞机", "both" to "火车与飞机",
+    "morning" to "早上", "midday" to "中午", "evening" to "晚上",
+    "current" to "实况", "hourly" to "逐小时", "daily" to "逐日", "alerts" to "预警",
+)
+
+internal fun toolLabel(code: String, zh: Boolean): String = when (code) {
+    "zh" -> if (zh) "中文" else "Chinese"
+    "en" -> if (zh) "英语" else "English"
+    "both" -> if (zh) "火车与飞机" else "Rail and flights"
+    "atm" -> if (zh) "取款机" else "ATM"
+    in cityNames -> code.cityLabel(zh)
+    in labels -> if (zh) labels.getValue(code) else code.replaceFirstChar { it.uppercase() }
+    else -> code
+}

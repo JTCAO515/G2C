@@ -66,7 +66,7 @@ internal fun Form.nearby(): Spec {
         val note = when (category) {
             "atm" -> say("请在机身确认外卡支持", "Check foreign card support at the ATM")
             "community", "luggage" -> say("按名称搜索，可能不全", "Name search, results may be incomplete")
-            else -> category
+            else -> toolLabel(category, language == "zh")
         }
         results(body, items, "Gaode · $note")
     }

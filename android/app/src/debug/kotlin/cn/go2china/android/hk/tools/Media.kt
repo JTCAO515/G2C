@@ -28,15 +28,17 @@ import kotlinx.coroutines.sync.withLock
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 
-internal class Media(val bytes: ByteArray, val dimensions: Pair<Int, Int>? = null, val preview: Bitmap? = null)
+internal class Media(val bytes: ByteArray, val dimensions: Pair<Int, Int>? = null, val preview: Bitmap? = null, val example: Boolean = false)
 private sealed interface Source {
     class File(val uri: Uri) : Source
     class Camera(val bitmap: Bitmap) : Source
+    class Example(val load: () -> Media) : Source
 }
 
 private suspend fun readMedia(resolver: ContentResolver, source: Source, photo: Boolean): Media {
     val job = currentCoroutineContext()
     val bitmap = when (source) {
+        is Source.Example -> return source.load()
         is Source.Camera -> source.bitmap
         is Source.File -> {
             require(source.uri.scheme == ContentResolver.SCHEME_CONTENT)
@@ -98,7 +100,9 @@ private suspend fun readMedia(resolver: ContentResolver, source: Source, photo: 
 }
 
 @Composable
-internal fun Toolkit.MediaPicker(photo: Boolean, enabled: Boolean, picked: Media?, onChange: (Media?) -> Unit) {
+internal fun Toolkit.MediaPicker(
+    photo: Boolean, enabled: Boolean, picked: Media?, example: (() -> Media)? = null, onChange: (Media?) -> Unit,
+) {
     val resolver = LocalContext.current.contentResolver
     val scope = rememberCoroutineScope()
     val generation = remember { Selection() }
@@ -146,6 +150,12 @@ internal fun Toolkit.MediaPicker(photo: Boolean, enabled: Boolean, picked: Media
             failure = true
         }
     }
+    if (nav.isProbe && example != null) {
+        OutlinedButton({ replace(Source.Example(example)) }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+            Text(t("使用示例图片", "Use sample image"))
+        }
+        Note(t("示例回包仅适用于示例图。自选图片只在本机处理。", "Sample replies only match the sample image. Personal photos stay on device."))
+    }
     picked?.preview?.let {
         Image(it.asImageBitmap(), t("待处理照片", "Selected photo"),
             Modifier.fillMaxWidth().heightIn(max = 240.dp).clip(RoundedCornerShape(20.dp)))
@@ -153,7 +163,7 @@ internal fun Toolkit.MediaPicker(photo: Boolean, enabled: Boolean, picked: Media
     if (!photo && picked != null) Text(t("已选语音", "Audio ready") + " · " + (picked.bytes.size - 44 + 31999) / 32000 + " s")
     if (pending != null) LinearProgressIndicator(Modifier.fillMaxWidth())
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (photo) OutlinedButton({ launch { camera.launch(null) } }, Modifier.weight(1f), enabled = enabled) {
+        if (photo && !nav.isProbe) OutlinedButton({ launch { camera.launch(null) } }, Modifier.weight(1f), enabled = enabled) {
             Text(t("拍照", "Camera"))
         }
         Button({ launch { picker.launch(if (photo) "image/*" else "audio/*") } }, Modifier.weight(1f), enabled = enabled) {
@@ -166,7 +176,8 @@ internal fun Toolkit.MediaPicker(photo: Boolean, enabled: Boolean, picked: Media
     }
     if (failure) Text(t("无法读取，请检查格式、大小或更换文件。", "Couldn’t load it. Check the size and format or choose another file."),
         color = MaterialTheme.colorScheme.error)
-    Note(if (photo) t("相机使用缩略图。小字请从相册选 JPEG 或 PNG，最多 12 MiB。", "Camera uses a thumbnail. For small print choose a JPEG or PNG up to 12 MiB.")
+    Note(if (photo && nav.isProbe) t("相册支持 JPEG 或 PNG，最多 12 MiB。", "Choose a JPEG or PNG up to 12 MiB.")
+        else if (photo) t("相机使用缩略图。小字请从相册选 JPEG 或 PNG，最多 12 MiB。", "Camera uses a thumbnail. For small print choose a JPEG or PNG up to 12 MiB.")
         else t("16 kHz 单声道 PCM16 WAV，最多 60 秒。", "16 kHz mono PCM16 WAV, up to 60 seconds."))
 }
 

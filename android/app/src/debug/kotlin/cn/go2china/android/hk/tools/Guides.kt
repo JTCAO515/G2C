@@ -15,6 +15,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 /** Read only bundled 105 resources. No fallback to a remote catalogue. */
 @Composable
@@ -156,7 +159,10 @@ private fun Toolkit.Directory(hubs: Boolean) {
                         row.field("${part}_$language").asJsonArray.forEach { Text(it.asString) }
                     }
                     Note(t("核对日期 ", "Checked ") + row.text("checked_on"))
-                } else Sight(row)
+                } else {
+                    Sight(row)
+                    TextButton(onClick = { expanded = null }) { Text(t("关闭预约指引", "Close booking guide")) }
+                }
             }
         }
     }
@@ -164,6 +170,7 @@ private fun Toolkit.Directory(hubs: Boolean) {
 
 @Composable
 private fun Toolkit.Sight(row: JsonObject) {
+    Note(t("仅供核对规则，未预约或付款。", "Guide only. No reservation or payment has been made."))
     val checked = LocalDate.parse(row.text("checked_on"))
     if (freshRule(checked, today())) {
         Text(when (row.text("requirement")) {
@@ -175,6 +182,10 @@ private fun Toolkit.Sight(row: JsonObject) {
             Text(t("预约窗口约 $it 天", "Booking window · $it days"))
         }
         row.optional("release_time")?.let { Text(t("放票时间 ", "Ticket release ") + it + t("（北京时间）", " (China time)")) }
+        val window = row.field("window_days").takeUnless { it.isJsonNull }?.asLong
+        if (window != null && row.text("requirement") != "not_required") {
+            key(row.text("id")) { ReleaseGuide(row, checked, window) }
+        }
         for (key in listOf("limits", "notes")) row.block(key).field(language).asJsonArray.forEach { Note(it.asString) }
     } else {
         Note(t("资料待复核，放票时间请查官方渠道。", "This guide is due for review. Check the official ticket page for release times."))
@@ -182,4 +193,30 @@ private fun Toolkit.Sight(row: JsonObject) {
     Note(t("核对日期 $checked，出发前请再核实。", "Checked $checked. Confirm before visiting."))
     val official = row.block("official_channel")
     LinkButton(Link(official.block("name").text(language), official.text("url")))
+}
+
+@Composable
+private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long) {
+    var visit by remember { mutableStateOf<LocalDate?>(null) }
+    val now = LocalDateTime.now(ZoneId.of("Asia/Shanghai"))
+    DateField(t("参观日", "Visit day"), (visit ?: now.toLocalDate()).toString()) { visit = LocalDate.parse(it) }
+    visit?.let { date ->
+        val closed = row.field("closed_weekdays").takeUnless { it.isJsonNull }?.asJsonArray
+        if (closed?.any { it.asString == date.dayOfWeek.name.lowercase() } == true) {
+            Note(t("通常为闭馆日，请向官方确认节假日安排。", "Usually closed that day. Check the official holiday schedule."))
+        }
+        val release = releasePreview(checked, date, window, row.optional("release_time")?.let(LocalTime::parse), now)
+        val message = when {
+            date < now.toLocalDate() -> t("参观日已过，请重新选日期。", "This visit date has passed. Pick a new date.")
+            release == null -> t("该日期的规则待复核，请查看官方渠道。", "Check the official channel for the rule on this date.")
+            release.time == null -> t("预计首日 ${release.day}，未公布具体时间。", "First booking day · ${release.day}. Exact time unpublished.")
+            else -> t("预计放票 ", "Expected release · ") + "${release.day} ${release.time}"
+        }
+        Note(message)
+        if (release != null && release.checkAt > now) {
+            Text(t("建议查看时间 ", "Suggested time to check · ") +
+                "${release.checkAt.toLocalDate()} ${release.checkAt.toLocalTime()}" + t("（北京时间）", " (China time)"))
+        }
+        Note(t("仅预览，没有设置通知、预约或付款。", "Preview only. No alert, booking or payment was made."))
+    }
 }

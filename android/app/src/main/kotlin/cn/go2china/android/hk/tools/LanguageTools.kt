@@ -83,8 +83,12 @@ internal fun Form.languageTool(): Spec {
     }
 }
 
-private val ingredients = setOf("pork", "beef", "lamb", "poultry", "fish", "shellfish", "peanut", "tree_nut",
-    "egg", "dairy", "gluten", "soy", "sesame", "alcohol", "coriander", "animal_broth")
+private val ingredients = mapOf(
+    "pork" to "猪肉", "beef" to "牛肉", "lamb" to "羊肉", "poultry" to "禽肉", "fish" to "鱼",
+    "shellfish" to "虾蟹贝类", "peanut" to "花生", "tree_nut" to "坚果", "egg" to "蛋", "dairy" to "奶制品",
+    "gluten" to "麸质", "soy" to "大豆", "sesame" to "芝麻", "alcohol" to "酒",
+    "coriander" to "香菜", "animal_broth" to "肉汤",
+)
 private val assurance = Regex(
     """安全|不含|素食|全素|纯素|清真|无(?:花生|坚果|海鲜|虾|蟹|鱼|蛋|奶|麸质|麦|大豆|芝麻|酒|猪|牛|羊|肉|过敏)|""" +
         """\b(?:safe|free of|vegetarians?|vegans?|halal|[a-z]+[- ]free|does not contain|doesn't contain|contains no|""" +
@@ -109,7 +113,7 @@ private fun Form.menu(body: JsonObject): Report {
                 row.field("spice").takeUnless { it.isJsonNull }?.integer(0..3)
                 val tags = row.block("contains").entrySet().map { (name, certainty) ->
                     require(name in ingredients && certainty.str() in setOf("likely", "possible"))
-                    name
+                    say(ingredients.getValue(name), name.replace('_', ' '))
                 }
                 val summary = row.field("summary_$language").str(if (language == "zh") 60 else 160, allowEmpty = true)
                 val names = listOf(row.text("name_zh", 60), row.text("name_en", 160))

@@ -40,17 +40,17 @@ internal fun Tabs(labels: List<String>, index: Int, change: (Int) -> Unit) {
 }
 
 @Composable
-internal fun Toolkit.RideActions() {
+internal fun Toolkit.RideActions(choices: List<RidePoint> = emptyList()) {
     for (field in listOf(Pickup, Drop)) {
-        taxi[field]?.takeIf { it.isNotBlank() }?.let { point ->
-            Note((if (field == Pickup) t("起点", "Pickup") else t("终点", "Destination")) + " · $point")
+        taxi[field]?.takeIf { it.coordinates.isNotBlank() }?.let { point ->
+            Note((if (field == Pickup) t("起点", "Pickup") else t("终点", "Destination")) + " · " + point.label)
         }
     }
     Entry(t("查看估价", "Fare estimate"), t("核对起终点后再询价", "Review both stops before requesting a quote")) {
-        request(Tool.Estimate)
+        farePage(Tool.Estimate, choices)
     }
     Entry(t("用滴滴打车", "Open DiDi"), t("获取路线链接，去滴滴确认", "Get a route link and confirm in DiDi")) {
-        request(Tool.TaxiLink)
+        farePage(Tool.TaxiLink, choices)
     }
 }
 
@@ -148,6 +148,7 @@ internal fun Toolkit.FaceToFace() {
     var audio by remember { mutableStateOf(false) }
     var clip by remember { mutableStateOf<Media?>(null) }
     var consent by remember { mutableStateOf(false) }
+    DemoNotice()
     for (lang in listOf(other, language)) {
         val last = history.lastOrNull()
         val text = last?.let { if (it.first == lang) it.second.original else it.second.translated }
@@ -184,11 +185,20 @@ internal fun Toolkit.FaceToFace() {
     if (audio) key(side) {
         VoiceInput(side, !busy, clip) { clip = it; consent = false; failure = null }
     }
-    else OutlinedTextField(draft, { draft = it; consent = false }, Modifier.fillMaxWidth(), enabled = !busy,
-        label = { Text(title) }, shape = RoundedCornerShape(16.dp))
+    else {
+        Examples(Tool.Translate, side, !busy) {
+            draft = it.fields.getValue(Words)
+            failure = null
+            consent = false
+            focus.clearFocus()
+        }
+        OutlinedTextField(draft, { draft = it; consent = false; failure = null }, Modifier.fillMaxWidth(), enabled = !busy,
+            label = { Text(title) }, shape = RoundedCornerShape(16.dp))
+    }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(consent, { consent = it }, enabled = !busy)
-        Note(t("本次发到香港翻译服务及供应商，可能计次。", "Send this turn to HK and translation providers. May use quota."))
+        Note(if (nav.isProbe) t("仅在本机演示本轮翻译", "Translate this example on device only")
+            else t("本次发到香港翻译服务及供应商，可能计次。", "Send this turn to HK and translation providers. May use quota."))
     }
     Button(onClick = {
         if (client.isCurrent() && nav.canSendToLio && consent && !busy && (!audio || clip != null)) {
@@ -213,7 +223,7 @@ internal fun Toolkit.FaceToFace() {
                 busy = false
             }
         }
-    }, modifier = Modifier.fillMaxWidth(), enabled = !busy && consent && (if (audio) clip != null else draft.isNotBlank())) {
+    }, modifier = Modifier.fillMaxWidth(), enabled = !busy && consent && (if (audio) !nav.isProbe && clip != null else draft.isNotBlank())) {
         Text(if (busy) t("翻译中…", "Translating…") else if (audio) t("发送语音并翻译", "Send audio to translate") else t("翻译", "Translate") + " · $title")
     }
     failure?.let { ReceiptView(it) }
@@ -235,7 +245,8 @@ internal fun Toolkit.ShopNote() {
     var note by remember { mutableStateOf("") }
     Note(t("照片、报价和备注仅在本页使用。没有实时比价，离开即清空。",
         "Photo, quote and notes stay on this page. No live price lookup. Cleared when you leave."))
-    MediaPicker(true, true, photo) {
+    val samples = if (nav.isProbe) LocalToolSamples.current else null
+    MediaPicker(true, true, photo, example = samples?.let { it::shopLabel }) {
         photo = it
         quoted = ""
         note = ""

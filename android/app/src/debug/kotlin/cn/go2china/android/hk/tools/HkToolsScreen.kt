@@ -64,6 +64,7 @@ internal class Route(
     val initial: Map<Field, String> = emptyMap(),
     val arrivalKey: String? = null,
     val stationName: String? = null,
+    val rideChoices: List<RidePoint> = emptyList(),
 ) {
     val scroll = ScrollState(0)
     var expandedStep by mutableStateOf<ArrivalStep?>(null)
@@ -72,7 +73,15 @@ internal class Route(
 
 internal class Toolkit(val client: HkClient, val language: String, val nav: AppNavigation) {
     val zh = language == "zh"
-    val taxi = mutableStateMapOf<Field, String>()
+    val taxi = mutableStateMapOf<Field, RidePoint>()
+
+    fun selectStop(field: Field, point: RidePoint) {
+        if (client.isCurrent()) taxi[field] = point
+    }
+
+    fun farePage(tool: Tool, choices: List<RidePoint>) {
+        if (client.isCurrent()) path.add(Route(Page.Request, tool, rideChoices = choices))
+    }
     val rootScroll = ScrollState(0)
     val path = mutableStateListOf<Route>()
     fun t(zh: String, en: String) = if (this.zh) zh else en

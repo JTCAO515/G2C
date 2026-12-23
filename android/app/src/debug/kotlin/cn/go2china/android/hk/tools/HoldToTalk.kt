@@ -76,9 +76,9 @@ private class Microphone(private val owner: ComponentActivity, private val allow
 internal fun Toolkit.VoiceInput(source: String, enabled: Boolean, clip: Media?, change: (Media?) -> Unit) {
     // The probe does not even register a permission launcher or inspect microphone permissions.
     if (nav.isProbe) {
-        Note(t("离线演示不使用麦克风。可以打字或选择语音文件。",
-            "The microphone is off in this preview. Type or choose an audio file."))
-        MediaPicker(false, enabled, clip, change)
+        Note(t("离线演示不使用麦克风。语音文件只能在本机导入，翻译请使用文字。",
+            "The microphone is off. Audio files stay local. Use text for sample translations."))
+        MediaPicker(false, enabled, clip, onChange = change)
         return
     }
     var file by remember { mutableStateOf(false) }
@@ -88,7 +88,7 @@ internal fun Toolkit.VoiceInput(source: String, enabled: Boolean, clip: Media?, 
             file = it == 1
         }
     }
-    if (file) MediaPicker(false, enabled, clip, change)
+    if (file) MediaPicker(false, enabled, clip, onChange = change)
     else if (nav.canSendToLio) key(source) { HoldButton(source, enabled, clip, change) }
     else LaunchedEffect(clip) { if (clip != null) change(null) }
 }

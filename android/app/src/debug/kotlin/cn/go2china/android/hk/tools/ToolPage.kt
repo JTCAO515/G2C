@@ -50,23 +50,7 @@ internal fun Choice(label: String, value: String, choices: List<String>, enabled
     }
 }
 
-private val labels = mapOf(
-    "food" to "美食", "coffee" to "咖啡", "sights" to "景点", "shopping" to "购物",
-    "atm" to "取款机", "pharmacy" to "药房", "toilet" to "洗手间", "luggage" to "寄存",
-    "community" to "社区服务", "rail" to "火车", "flight" to "飞机", "both" to "火车与飞机",
-    "morning" to "早上", "midday" to "中午", "evening" to "晚上",
-    "current" to "实况", "hourly" to "逐小时", "daily" to "逐日", "alerts" to "预警",
-)
-
-private fun Toolkit.option(code: String): String = when (code) {
-    "zh" -> t("中文", "Chinese")
-    "en" -> t("英语", "English")
-    "both" -> t("火车与飞机", "Rail and flights")
-    "atm" -> t("取款机", "ATM")
-    in cityNames -> code.cityLabel(zh)
-    in labels -> t(labels.getValue(code), code.replaceFirstChar { it.uppercase() })
-    else -> code
-}
+private fun Toolkit.option(code: String) = toolLabel(code, zh)
 
 @Composable
 private fun Toolkit.Input(field: Field, tool: Tool, value: String, enabled: Boolean, change: (String) -> Unit) {
@@ -85,20 +69,7 @@ private fun Toolkit.Input(field: Field, tool: Tool, value: String, enabled: Bool
         else -> field.options.toList()
     }
     when {
-        field == Day || field == Checkout -> {
-            val context = LocalContext.current
-            var selecting by remember { mutableStateOf(false) }
-            if (selecting) DisposableEffect(Unit) {
-                val date = LocalDate.parse(value)
-                val dialog = DatePickerDialog(context, { _, y, m, d ->
-                    change(LocalDate.of(y, m + 1, d).toString())
-                }, date.year, date.monthValue - 1, date.dayOfMonth)
-                dialog.setOnDismissListener { selecting = false }
-                dialog.show()
-                onDispose { dialog.dismiss() }
-            }
-            OutlinedButton({ selecting = true }, Modifier.fillMaxWidth(), enabled = enabled) { Text("$label   ·   $value") }
-        }
+        field == Day || field == Checkout -> DateField(label, value, enabled, change)
         field == Source && tool != Tool.Speak -> OutlinedButton(
             onClick = { change(if (value == "zh") "en" else "zh") }, enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
@@ -142,6 +113,9 @@ internal fun Toolkit.AiNotice() {
 }
 
 internal suspend fun Toolkit.perform(tool: Tool, values: Map<Field, String>, media: Media?): Receipt = withContext(Dispatchers.IO) {
+    if (media != null && media.example != nav.isProbe) {
+        return@withContext Receipt(null, null, error = "unsupported_media")
+    }
     val call = try {
         ToolCall.prepare(client, Form(tool, language, values, media?.bytes, media?.dimensions))
     } catch (_: IllegalArgumentException) {
@@ -161,7 +135,7 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     val focus = LocalFocusManager.current
     val route = path.last()
     val values = remember {
-        tool.fields.map { it to (route.nearbyFilters[it] ?: initial[it] ?: taxi[it] ?: it.default()) }.toMutableStateMap()
+        tool.fields.map { it to (route.nearbyFilters[it] ?: initial[it] ?: taxi[it]?.coordinates ?: it.default()) }.toMutableStateMap()
     }
     var media by remember { mutableStateOf<Media?>(null) }
     var receipt by remember { mutableStateOf<Receipt?>(null) }
@@ -172,6 +146,12 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         receipt = null
         consent = false
     }
+    Examples(tool, values[Source], !busy) { option ->
+        reset()
+        values.putAll(option.fields)
+        if (tool == Tool.Nearby) route.nearbyFilters = mapOf(Category to values.getValue(Category), Radius to values.getValue(Radius))
+        focus.clearFocus()
+    }
     for (field in tool.fields) {
         if (field == Period && values[Modes] == "flight") continue
         if (tool == Tool.Metro && field in initial) {
@@ -179,11 +159,23 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
             continue
         }
         key(field) {
+            if ((field == Pickup || field == Drop) && route.rideChoices.isNotEmpty()) {
+                val points = route.rideChoices
+                val current = taxi[field]
+                val label = if (field == Pickup) t("更换起点", "Change pickup") else t("更换终点", "Change destination")
+                Choice(label, points.indexOf(current).toString(), points.indices.map { it.toString() }, !busy,
+                    title = { index -> points.getOrNull(index.toInt())?.label ?: t("手动输入", "Manual entry") }) {
+                    val point = points[it.toInt()]
+                    reset()
+                    selectStop(field, point)
+                    values[field] = point.coordinates
+                }
+            }
             Input(field, tool, values.getValue(field), !busy) {
                 reset()
-                if (tool == Tool.Speech && it != values[field]) media = null
+                if (field == Source && it != values[field] && (tool == Tool.Speech || media?.example == true)) media = null
                 values[field] = it
-                if (field == Pickup || field == Drop) taxi[field] = it
+                if (field == Pickup || field == Drop) selectStop(field, RidePoint(it))
                 if (tool == Tool.Nearby && (field == Category || field == Radius)) {
                     route.nearbyFilters = mapOf(Category to values.getValue(Category), Radius to values.getValue(Radius))
                 }
@@ -199,18 +191,25 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
     val needsMedia = tool.usesPhoto || tool == Tool.Speech
     if (tool == Tool.Speech) {
         VoiceInput(values.getValue(Source), !busy, media) { reset(); media = it }
-    } else if (tool.usesPhoto) MediaPicker(true, !busy, media) {
-        reset()
-        media = it
+    } else if (tool.usesPhoto) {
+        val samples = if (nav.isProbe) LocalToolSamples.current else null
+        val source = values[Source]
+        key(source) {
+            MediaPicker(true, !busy, media, example = samples?.let { { it.photo(tool, source) } }) {
+                reset()
+                media = it
+            }
+        }
     }
     if (askPhoto) Note(t("先翻译图片文字。可以再把译文带到 Lio 提问，不会自动发送。",
         "Translate visible text first. You can take the result to Lio as a draft."))
-    Note(tool.notice(zh))
+    if (nav.isProbe) DemoNotice() else Note(tool.notice(zh))
     if (!allowed(tool)) AiNotice()
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(consent, enabled = !busy, onCheckedChange = { consent = it })
-        Text(t("同意本次发送至香港服务及相关供应商，可能占用额度。",
-            "Send once to HK and relevant providers. This may use quota."), style = MaterialTheme.typography.bodyMedium)
+        Text(if (nav.isProbe) t("仅在本机运行本次演示", "Run this example on device only")
+            else t("同意本次发送至香港服务及相关供应商，可能占用额度。",
+                "Send once to HK and relevant providers. This may use quota."), style = MaterialTheme.typography.bodyMedium)
     }
     val action = when (tool) {
         Tool.Speech -> t("发送语音并翻译", "Send audio to translate")
@@ -222,8 +221,11 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
         Tool.Speak -> t("生成语音", "Create audio")
         else -> t("查询", "Search")
     }
+    val ready = !busy && consent && allowed(tool) && (!needsMedia || media != null) &&
+        (tool != Tool.Translate && tool != Tool.Speak || values.getValue(Words).isNotBlank()) &&
+        (!nav.isProbe || !needsMedia || media?.example == true)
     Button(onClick = {
-        if (!busy && consent && client.isCurrent() && allowed(tool) && (!needsMedia || media != null)) {
+        if (ready && sending == null && consent && client.isCurrent() && allowed(tool)) {
             focus.clearFocus()
             reset()
             val snapshot = values.toMap()
@@ -236,12 +238,15 @@ internal fun Toolkit.ToolPage(tool: Tool, initial: Map<Field, String> = emptyMap
             }
         }
     }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-        enabled = !busy && consent && allowed(tool) && (!needsMedia || media != null)) {
+        enabled = ready) {
         Text(if (busy) t("处理中…", "Working…") else action)
     }
     if (busy) {
         LinearProgressIndicator(Modifier.fillMaxWidth())
-        Note(t("离开不会撤销已发送的请求。", "Leaving will not undo a sent request."))
+        if (!nav.isProbe) Note(t("离开不会撤销已发送的请求。", "Leaving will not undo a sent request."))
+    }
+    if (tool == Tool.Estimate || tool == Tool.TaxiLink) {
+        taxi[Drop]?.takeIf { it.coordinates == values[Drop] }?.address?.let { DriverCard(it) }
     }
     receipt?.let { result ->
         if (client.isCurrent() && allowed(tool)) key(result) {
@@ -298,13 +303,17 @@ internal fun Toolkit.LinkButton(link: Link) {
 @Composable
 internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) {
     receipt.error?.let { code ->
-        val message = when (code) {
+        val message = if (nav.isProbe && (receipt.status == 404 || code == "not_enabled" || code == "unsupported_media"))
+            t("没有匹配的离线示例，请选用本页样例。", "No matching offline example. Choose a sample on this page.")
+        else when (code) {
             "invalid_input", "invalid_request" -> if (laterTrain && receipt.status == 400)
                 t("暂时只能查早上的火车。", "Only morning train searches are available right now.")
                 else t("请检查输入格式、日期和文件。", "Check fields, dates and file format.")
             "out_of_service_area", "coordinate_unverified" -> t("位置无法核实或超出范围。", "Location unverified or outside service area.")
             "content_too_complex", "request_too_large" -> t("内容过多或文件过大。", "Too much content or file too large.")
             "file_unavailable" -> t("无法读取文件。", "Cannot read file.")
+            "supplier_unavailable", "provider_unavailable", "unavailable", "supplier_timeout" ->
+                t("暂时无法取得结果，未自动重试。", "Results unavailable. No automatic retry.")
             "not_enabled" -> t("当前账号暂时不能使用这项服务。", "This service is unavailable for this account.")
             "quota_exceeded", "rate_limited" -> t("已达额度或触发限流。", "Quota or rate limit reached.")
             "request_already_used", "already_sent" -> t("此请求已使用，未重发。", "Request already used. No replay.")
@@ -315,9 +324,13 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
         Text(message, color = MaterialTheme.colorScheme.error)
     }
     receipt.report?.let { report ->
+        DemoNotice()
         report.pcm?.let { PlaySpeech(client, it, zh) }
         if (report.cards.isEmpty() && report.pcm == null) Text(t("没有结果", "No results"))
-        val selected = remember(report) { mutableStateListOf<Dish>() }
+        var order by remember(report) { mutableStateOf(MenuOrder()) }
+        val rideOptions = remember(report) {
+            report.cards.mapNotNull { card -> card.taxiPoint?.let { RidePoint(it, card.driverAddress) } }
+        }
         for (card in report.cards) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -337,19 +350,16 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                         }
                     }
                     card.dish?.let { dish ->
-                        TextButton(onClick = { if (!selected.remove(dish)) selected.add(dish) }) {
-                            Text(if (dish in selected) t("✓ 已选，移除", "✓ Selected · Remove") else t("加入点单卡", "Add to order card"))
+                        val count = order.quantity(dish)
+                        if (count == 0) TextButton({ order = order.adjust(dish, 1) }) {
+                            Text(t("加入点单卡", "Add to order card"))
+                        } else Row(verticalAlignment = Alignment.CenterVertically) {
+                            TextButton({ order = order.adjust(dish, -1) }) { Text("−") }
+                            Text("× $count")
+                            TextButton({ order = order.adjust(dish, 1) }, enabled = count < 20) { Text("+") }
                         }
                     }
-                    card.driverAddress?.let { address ->
-                        var showing by remember { mutableStateOf(false) }
-                        TextButton({ showing = true }) { Text(t("向司机出示", "Show driver")) }
-                        if (showing) AlertDialog(onDismissRequest = { showing = false },
-                            title = { Text("请送我到这里，谢谢。") },
-                            text = { Text(address, Modifier.verticalScroll(rememberScrollState()),
-                                style = MaterialTheme.typography.headlineSmall) },
-                            confirmButton = { TextButton({ showing = false }) { Text(t("完成", "Done")) } })
-                    }
+                    card.driverAddress?.let { DriverCard(it) }
                     card.taxiPoint?.let { point ->
                         val search = path.last()
                         val parent = path.getOrNull(path.size - 2)?.page
@@ -360,8 +370,9 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                         } else Row {
                             for (field in listOf(Pickup, Drop)) {
                                 val label = if (field == Pickup) t("设为起点", "Pickup") else t("设为终点", "Drop-off")
-                                TextButton(onClick = { if (client.isCurrent()) taxi[field] = point }) {
-                                    Text(if (taxi[field] == point) "✓ $label" else label)
+                                val stop = rideOptions.first { it.coordinates == point && it.address == card.driverAddress }
+                                TextButton(onClick = { selectStop(field, stop) }) {
+                                    Text(if (taxi[field] === stop) "✓ $label" else label)
                                 }
                             }
                         }
@@ -370,19 +381,20 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
                 }
             }
         }
-        if (report.cards.any { it.taxiPoint != null } &&
-            path.getOrNull(path.size - 2)?.page !in listOf(Page.Nearby, Page.Essentials)) RideActions()
-        if (selected.isNotEmpty()) {
-            val amounts = selected.mapNotNull { it.unitPrice }
+        if (rideOptions.isNotEmpty() &&
+            path.getOrNull(path.size - 2)?.page !in listOf(Page.Nearby, Page.Essentials)) RideActions(rideOptions)
+        if (!order.empty) {
             Section(t("点单卡", "Order card"))
-            Text("请帮我确认这些菜和价格，谢谢。\n" + selected.joinToString("\n") { it.name },
-                style = MaterialTheme.typography.headlineSmall)
-            if (amounts.isNotEmpty()) Text(t("可核对小计", "Subtotal for priced dishes") + " ¥" + amounts.sumOf { it }.toPlainString())
-            if (amounts.size < selected.size) Note(t("未计入价格或计价单位不明的菜。", "Unclear prices and units are excluded."))
+            Text(order.chinese, style = MaterialTheme.typography.headlineSmall)
+            order.subtotal?.let { Text(t("可核对小计", "Subtotal for priced dishes") + " ¥" + it.toPlainString()) }
+            val count = order.unpriced
+            if (count > 0) Note(t("另有 ${count} 项价格待确认，未计入小计。", "Prices still to confirm · $count excluded from subtotal."))
             Note(t("请与店员确认过敏原和总价，尚未下单。", "Confirm allergens and the total with staff. Nothing has been ordered."))
+            ShowChinese(t("向店员出示", "Show staff"), "请帮我确认这些菜和价格，谢谢。", order.chinese,
+                "请确认配料和做法。此卡不保证食品安全，也没有下单或付款。")
         }
     }
-    if (receipt.requestId != null || receipt.trace != null) {
+    if (!nav.isProbe && (receipt.requestId != null || receipt.trace != null)) {
         var expanded by remember(receipt) { mutableStateOf(false) }
         TextButton(onClick = { expanded = !expanded }) { Text(t("查询凭据", "Request details")) }
         if (expanded) {
@@ -390,4 +402,44 @@ internal fun Toolkit.ReceiptView(receipt: Receipt, laterTrain: Boolean = false) 
             receipt.trace?.let { Note("HK · $it") }
         }
     }
+}
+
+@Composable
+private fun Toolkit.DriverCard(address: String) {
+    ShowChinese(t("向司机出示", "Show driver"), "请送我到这里，谢谢。", address,
+        "请先核对终点。没有自动叫车。")
+}
+
+@Composable
+private fun Toolkit.ShowChinese(action: String, title: String, detail: String, note: String) {
+    var open by remember(detail) { mutableStateOf(false) }
+    OutlinedButton(onClick = { if (client.isCurrent()) open = true }) { Text(action) }
+    if (open && client.isCurrent()) AlertDialog(
+        onDismissRequest = { open = false },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (nav.isProbe) Text("离线演示 · SAMPLE", color = MaterialTheme.colorScheme.error)
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(detail, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Note(note)
+            }
+        },
+        confirmButton = { TextButton({ open = false }) { Text(t("完成", "Done")) } },
+    )
+}
+
+@Composable
+internal fun DateField(label: String, value: String, enabled: Boolean = true, change: (String) -> Unit) {
+    val context = LocalContext.current
+    var selecting by remember { mutableStateOf(false) }
+    if (selecting) DisposableEffect(Unit) {
+        val date = LocalDate.parse(value)
+        val dialog = DatePickerDialog(context, { _, y, m, d ->
+            change(LocalDate.of(y, m + 1, d).toString())
+        }, date.year, date.monthValue - 1, date.dayOfMonth)
+        dialog.setOnDismissListener { selecting = false }
+        dialog.show()
+        onDispose { dialog.dismiss() }
+    }
+    OutlinedButton({ selecting = true }, Modifier.fillMaxWidth(), enabled = enabled) { Text("$label   ·   $value") }
 }
