@@ -144,7 +144,7 @@ def test_sign_in_token_update_requires_consumed_at_null_and_rowcount_one():
         if 'UPDATE cj_signin_identity SET last_signin_at' in sql:
             return ('rowcount', 1)
         if 'UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at' in sql:
-            assert 'AND consumed_at IS NULL' in sql
+            assert 'AND consumed_at IS NULL AND expires_at>clock_timestamp()' in sql
             return ('rowcount', 0)  # simulated concurrent consumption
         raise AssertionError(f'unexpected SQL: {sql}')
 
@@ -153,7 +153,8 @@ def test_sign_in_token_update_requires_consumed_at_null_and_rowcount_one():
     with pytest.raises(core.Denied):
         svc.sign_in_token('apple', NONCE_ID, NONCE, 'fake.jwt.token')
     assert events == ['tx_begin', 'tx_rollback']
-    assert any('AND consumed_at IS NULL' in sql for sql, _ in statements if sql.startswith('UPDATE cj_signin_challenge'))
+    assert any('AND consumed_at IS NULL AND expires_at>clock_timestamp()' in sql
+               for sql, _ in statements if sql.startswith('UPDATE cj_signin_challenge'))
 
 
 def test_sign_in_token_sends_link_mail_after_commit_without_holding_signer_lock():

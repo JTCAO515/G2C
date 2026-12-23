@@ -253,7 +253,7 @@ S27_1_SOURCES = {
 S27_2_SOURCES = {
     **S27_1_SOURCES,
     'deploy/hk/checkpoint.py': '8184d3db4f76d4338afb913a9c13349ee57782cbef218bcfd83e3fa6d0c8cd7c',
-    'backend/trace/cj_trace/redact.py': 'b691b8f34138b8297faebf5700622a946d0c39a86667f34242caa802fa62438d',
+    'backend/trace/cj_trace/redact.py': 'd270b73d4174dbe0641d9b457638d3770e0dcfe3cc55be5af42e8071194e8a30',
 }
 PINNED_SOURCES = S27_2_SOURCES
 

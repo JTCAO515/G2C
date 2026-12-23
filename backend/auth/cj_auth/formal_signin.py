@@ -399,7 +399,8 @@ class FormalSignin:
                     outcome = self._resolve(cur, method, identity, email_digest)
                     # Identity rows (if any) are written; only now touch the challenge.
                     if cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
-                                   'WHERE challenge_id=%s AND consumed_at IS NULL', (nonce_id,)).rowcount != 1:
+                                   'WHERE challenge_id=%s AND consumed_at IS NULL AND expires_at>clock_timestamp()',
+                                   (nonce_id,)).rowcount != 1:
                         raise Denied('nonce spent')
                 if type(outcome) is tuple:  # committed link code: send off-thread after commit, then 409
                     link, code = outcome

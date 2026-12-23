@@ -114,7 +114,7 @@ _I18N_HEALTH = {
             r"|hyperglycemie|tension\s{1,2}arterielle|maladie\s{1,2}cardiaque|problemes?\s{1,2}cardiaques?|cardiaque"
             r"|insuffisance\s{1,2}cardiaque|arythmie|pacemaker|infarctus|avc|cancereu\w*|tumeur|chimiotherapie"
             r"|radiotherapie|leucemie|epilepsie|epileptiques?|convulsions?|dialyse|insuffisance\s{1,2}renale"
-            r"|sclerose\s{1,2}en\s{1,2}plaques|vih|seropositi(?:f|ve|fs|ves)|sida|depressi(?:f|ve|fs|ves)"
+            r"|sclerose\s{1,2}en\s{1,2}plaques|vih|seropositi(?:f|ve|fs|ves)|sida|depressi(?:on|f|ve|fs|ves)"
             r"|trouble\s{1,2}anxieux|anxiete\s{1,2}severe|crise\s{1,2}d'angoisse|attaque\s{1,2}de\s{1,2}panique"
             r"|bipolaire|schizophrenie|tspt|ptsd|anorexie|boulimie|autisme|autiste|tdah|demence|alzheimer"
             r"|maladie\s{1,2}mentale|sante\s{1,2}mentale|enceinte|grossesse|allaite|allaitement"
@@ -151,7 +151,7 @@ _I18N_HEALTH = {
             r'|инсулин\w*|гипертони\w*|артериальн\w+\s{1,2}давлени\w*|высок\w+\s{1,2}давлени\w*'
             r'|сердечн\w+|болезн\w*\s{1,2}сердца|аритми\w*|кардиостимулятор\w*|инфаркт\w*|инсульт\w*'
             r'|онколог\w*|рак(?:ом|а|у|е)?|опухол\w*|химиотерапи\w*|лейкеми\w*|эпилепси\w*|эпилептик\w*'
-            r'|судорог\w*|припадок|диализ\w*|почечн\w+\s{1,2}недостаточност\w*|депресси\w*'
+            r'|судорог\w*|припадок|диализ\w*|почечн\w+\s{1,2}недостаточност\w*|депресси\w*|вич|спид\w*'
             r'|тревожн\w+\s{1,2}расстройств\w*|паническ\w+\s{1,2}атак\w*|биполярн\w+|шизофрени\w*|птср'
             r'|анорекси\w*|булими\w*|аутиз\w*|аутист\w*|сдвг|деменци\w*|альцгеймер\w*|беремен\w*'
             r'|кормлю\s{1,2}грудью|грудное\s{1,2}вскармливание|инвалид(?:ом|а|ы|ность|ный|ная|ное|ных)?'
@@ -183,7 +183,7 @@ _I18N_HEALTH = {
             r'|歩けない|足腰が悪|持病|病気|疾患|病歴|診断|手術|術後|リハビリ|入院|通院|処方薬?|服薬|投薬'
             r'|お薬|薬を飲|薬が(?:必要|要り|要る|ない|切れ)|常備薬|飲み薬|グルテン|セリアック|乳糖不耐|乳糖'
             r'|食物過敏|花粉症|偏頭痛|片頭痛|高山病|不眠症|胃潰瘍|胃炎|腸炎|クローン病|逆流性食道炎|痛風'
-            r'|関節炎|骨粗しょう症|貧血|免疫不全|閉所恐怖症|肝炎|捻挫|骨折|怪我|けが|腰痛|膝痛'
+            r'|関節炎|骨粗しょう症|貧血|免疫不全|閉所恐怖症|肝炎|捻挫|骨折|怪我|けが|腰痛|膝痛|エイズ'
             r'|(?:ピーナッツ|ぴーなっつ|落花生|ナッツ|くるみ|クルミ|アーモンド|あーもんど|カシューナッツ'
             r'|エビ|えび|海老|カニ|かに|蟹|甲殻類|貝類?|牡蠣|ホタテ|イカ|タコ|魚介類|シーフード|魚|卵|乳製品'
             r'|牛乳|ミルク|小麦|そば|蕎麦|大豆|ごま|ゴマ|マンゴー|キウイ)(?:類)?(?:が|は|も|を)?'
@@ -209,10 +209,11 @@ _I18N_HEALTH = {
             r'(?<![a-z])(?:alergias?|alergic[oa]s?|alergenos?|anafilaxia|anafilactic[oa]s?|urticaria|sarpullido'
             r'|erupcion\s{1,2}cutanea|epi[-\s]?pen|epinefrina|adrenalina|autoinyector\w*|auvi[-\s]?q'
             r'|intolerancia|intolerante|sensibilidad\s{1,2}alimentaria|reaccion\s{1,2}alergica|celiac[oa]s?'
-            r'|asmatic[oa]s?|inhalador|diabetes|diabetic[oa]s?|insulina|glucemia|hipoglucemia|hiperglucemia'
+            r'|asmatic[oa]s?|asma|inhalador|diabetes|diabetic[oa]s?|insulina|glucemia|hipoglucemia|hiperglucemia'
             r'|presion\s{1,2}arterial|cardiopatia|enfermedad\s{1,2}del\s{1,2}corazon|cardiac[oa]s?|arritmia'
             r'|marcapasos|infarto|derrame\s{1,2}cerebral|quimioterapia|radioterapia|leucemia|epilepsia'
-            r'|epileptic[oa]s?|convulsions?|convulsiones?|insuficiencia\s{1,2}renal|depresiv[oa]s?'
+            r'|epileptic[oa]s?|convulsions?|convulsiones?|insuficiencia\s{1,2}renal|vih|sida|seropositiv[oa]s?'
+            r'|depresiv[oa]s?'
             r'|trastorno\s{1,2}de\s{1,2}ansiedad|ansiedad\s{1,2}severa|ataque\s{1,2}de\s{1,2}panico|bipolar'
             r'|esquizofrenia|tept|anorexia|bulimia|autismo|autista|tdah|demencia|alzheimer|enfermedad\s{1,2}mental'
             r'|salud\s{1,2}mental|embarazada|embarazo|lactancia|amamantando|dando\s{1,2}el\s{1,2}pecho'
@@ -247,7 +248,7 @@ _I18N_HEALTH = {
             r'|맹인|실명|난청|보청기|거동이?\s{0,2}불편|무장애|걷기\s{0,2}힘들|지병|질병|병력|진단|수술|재활|입원'
             r'|통원|처방\s{0,2}약?|복용|(?<![가-힣])약(?:을|를)?\s{0,2}먹|(?<![가-힣])약(?:이|은|을|도)?\s{0,2}필요'
             r'|상비약|글루텐|셀리악|유당\s{0,2}불내|유당|불내증|편두통|어지러|어지럼|멀미|고산병|불면증|수면\s{0,2}무호흡'
-            r'|위궤양|위염|장염|크론병|통풍|관절염|골다공증|빈혈|면역\s{0,2}저하|간염|염좌|골절|부상|다쳤'
+            r'|위궤양|위염|장염|크론병|통풍|관절염|골다공증|빈혈|면역\s{0,2}저하|간염|염좌|골절|부상|다쳤|에이즈'
             r'|(?:땅콩|견과류?|호두|아몬드|캐슈넛|갑각류|해산물|새우|꽃게|대게|랍스터|조개|홍합|전복|오징어|문어'
             r'|생선|달걀|계란|우유|유제품|유당|밀가루|메밀|글루텐|대두|참깨|들깨|망고|키위)\s{0,2}'
             r'(?:이|가|은|는|을|를|에)?\s{0,2}(?:알레르기|알러지|불내증|못\s{0,2}먹|안\s{0,2}먹|먹으면\s{0,2}안'
@@ -274,8 +275,10 @@ _I18N_RELIGION = {
             r"|bouddhiste\w*|hindou\w*|sikh\w*|taoiste\w*|jainiste\w*|vegetarien\w*|vegetalien\w*|vegan\w*"
             r"|pescetarien\w*)|je\s{1,2}(?:respecte|observe|suis)\s{1,2}(?:le\s{1,2}|la\s{1,2}|l')?"
             r"(?:ramadan|shabbat|sabbat)|(?:je|nous)\s{1,2}(?:ne\s{1,2})?(?:mange|mangeons)(?:\s{1,2}"
-            r"(?:pas|jamais|plus|que|seulement))?\s{1,2}(?:de\s{1,2}|du\s{1,2})?(?:halal|casher|kasher|kosher"
-            r"|porc|boeuf|viande|lard|jambon|gelatine)|sans\s{1,2}(?:porc|boeuf|lard|jambon)|regime\s{1,2}"
+            r"(?:que|seulement|uniquement))?\s{1,2}(?:du\s{1,2})?(?:halal|casher|kasher|kosher)"
+            r"|(?:je|nous)\s{1,2}ne\s{1,2}(?:mange|mangeons)\s{1,2}(?:pas|jamais|plus)\s{1,2}"
+            r"(?:de\s{1,2}|d'|du\s{1,2}|des\s{1,2})?(?:porc|boeuf|viande|lard|jambon|gelatine)"
+            r"|sans\s{1,2}(?:porc|boeuf|lard|jambon)|regime\s{1,2}"
             r"(?:halal|casher|kasher|kosher|religieux|vegetarien|vegan)|je\s{1,2}vais\s{1,2}a\s{1,2}"
             r"(?:la\s{1,2}|l')(?:messe|mosquee|synagogue|eglise)\s{1,2}(?:chaque|tous\s{1,2}les))(?![a-z])",
             re.IGNORECASE,
@@ -312,7 +315,7 @@ _I18N_RELIGION = {
             r'(?<![a-z])(?:(?:soy|somos|(?:mi|mis|nuestr[oa]s?)\s{1,2}[a-z]{2,14}\s{1,2}(?:es|son))\s{1,2}'
             r'(?:(?:un|una|practicante|devot[oa])\s{1,2}){0,2}(?:musulman\w*|cristian[oa]s?|catolic[oa]s?'
             r'|evangelic[oa]s?|protestante|judi[oa]s?|budista|hindu\w*|sij\w*|taoista|jainista|vegetarian[oa]s?'
-            r'|vegan[oa]s?|pescetarian[oa]s?)|hago\s{1,2}ayuno|ayuno\s{1,2}de(?:l)?\s{1,2}ramadan'
+            r'|vegan[oa]s?|pescetarian[oa]s?)|hago\s{1,2}ayuno|ayuno\s{1,2}(?:de(?:l)?|durante\s{1,2}el)\s{1,2}ramadan'
             r'|guardo\s{1,2}(?:shabat|sabat)|(?:solo\s{1,2})?(?:como|comemos)\s{1,2}(?:comida\s{1,2})?'
             r'(?:halal|kosher|kasher)|dieta\s{1,2}(?:halal|kosher|religiosa|vegetariana|vegana)'
             r'|no\s{1,2}(?:como|comemos)\s{1,2}(?:cerdo|res|carne|jamon|tocino)|sin\s{1,2}(?:cerdo|jamon|tocino)'
