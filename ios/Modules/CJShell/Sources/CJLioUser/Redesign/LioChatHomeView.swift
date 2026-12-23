@@ -16,6 +16,7 @@ extension EnvironmentValues {
 struct LioChatHomeView: View {
     let language: LioLanguage
     let tripStore: LioTripHomeStore?
+    var sharedTripModel: LioTripHomeModel? = nil
     let plans: [LioPlanSummary]
     let messageDirectory: URL?
     let sessionIsCurrent: @MainActor () -> Bool
@@ -35,6 +36,7 @@ struct LioChatHomeView: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @Environment(\.lioHotelFinder) private var hotelFinder
     @Environment(\.lioReminderScope) private var reminderScope
+    @Environment(\.lioReturnHotelModel) private var returnHotelModel
     @Environment(LioRouter.self) private var router: LioRouter?
     @LioNationalityBinding private var nationality
     @State private var trip: TripRead?
@@ -146,11 +148,23 @@ struct LioChatHomeView: View {
                 dismissedBannerKeys = []
             }
             welcomeDismissed = LioStageBannerDismissals.isWelcomeDismissed(scope: dismissScope)
-            let model = LioTripHomeModel(store: tripStore)
+            let model: LioTripHomeModel
+            if let sharedTripModel, sharedTripModel.storeID == tripStore?.id {
+                model = sharedTripModel
+                model.reload()
+            } else {
+                model = LioTripHomeModel(store: tripStore)
+            }
             let tools = LioTripHomeTools.fromBuild(messageDirectory: messageDirectory, isCurrent: sessionIsCurrent,
                 arrival: LioTripHomeArrival.fromBuild(language: language),
                 reminderScope: reminderScope ?? LioAttractionReminderScope(account: nil))
-            trip = TripRead(model: model, tools: tools, hasHotel: tools.hotelStore.map { _ in tools.savedHotel() != nil })
+            let hasHotel: Bool?
+            if let returnHotelModel, returnHotelModel.store != nil {
+                hasHotel = returnHotelModel.hotel != nil
+            } else {
+                hasHotel = tools.hotelStore.map { _ in tools.savedHotel() != nil }
+            }
+            trip = TripRead(model: model, tools: tools, hasHotel: hasHotel)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.chat-home")

@@ -49,6 +49,8 @@ struct LioTripCanvasPointPresentation: View {
                 thumbnail.resizable().scaledToFill()
                     .frame(width: thumbnailSize, height: thumbnailSize)
                     .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
         }

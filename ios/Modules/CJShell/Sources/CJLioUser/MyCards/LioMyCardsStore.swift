@@ -803,6 +803,7 @@ extension EnvironmentValues {
     private(set) var cityMismatch = false
     private(set) var loaded = false
     private(set) var readFailed = false
+    private(set) var hotelReadFailed = false
     private(set) var saveFailed = false
     private(set) var store: LioMyCardsStore?
     private(set) var hotelStore: LioReturnHotelStore?
@@ -854,13 +855,15 @@ extension EnvironmentValues {
             readFailed = true
         }
         do {
-            if let hotelStore, let savedHotel = try hotelStore.load() {
+            if let hotelStore, let savedHotel = try hotelStore.load(requiresReadableArchive: true) {
                 guard ownerKey == activeOwner else { return }
                 let projection = LioMyCardHotelProjection(hotel: savedHotel)
                 hotel = projection
+                hotelReadFailed = false
                 cityMismatch = projection.map { !$0.matches(currentCity: currentCity) } ?? false
             } else {
                 hotel = nil
+                hotelReadFailed = false
                 cityMismatch = false
             }
         } catch is CancellationError {
@@ -868,6 +871,7 @@ extension EnvironmentValues {
             return
         } catch {
             hotel = nil
+            hotelReadFailed = true
             cityMismatch = false
         }
         loaded = true
@@ -988,6 +992,7 @@ extension EnvironmentValues {
         cityMismatch = false
         loaded = false
         readFailed = false
+        hotelReadFailed = false
         saveFailed = false
     }
 }

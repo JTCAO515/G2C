@@ -44,6 +44,7 @@ struct LioHotelOffersView: View {
     @State private var bookingNotice: String?
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
+    @Environment(\.lioReturnHotelModel) private var returnHotelModel
     @State private var stayMark = LioStayHotelMark()
     @FocusState private var typing: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -386,15 +387,20 @@ struct LioHotelOffersView: View {
     }
 
     /// Starts from the hotel saved now, which may have changed on Back to Hotel since this page last looked.
+    /// Leaves existing marks untouched on transient read failures instead of treating unreadable storage as empty.
     private func refreshStayMark() {
         guard let returnHotelStore else { return }
-        stayMark.refresh(savedHotel: (try? returnHotelStore.load()) ?? nil)
+        guard let current = try? returnHotelStore.load(requiresReadableArchive: true) else { return }
+        stayMark.refresh(savedHotel: current)
     }
 
     private func setStayHotel(_ offer: LioHotelOffer, in store: LioReturnHotelStore) {
         do {
-            let current = (try? store.load()) ?? nil
-            try store.save(LioStayHotel(hotelSearchOffer: offer, replacing: current))
+            // Audit P1-09: never swallow load errors as nil, which would wipe roomNumber/phone on overwrite.
+            let current = try store.load(requiresReadableArchive: true)
+            let updated = LioStayHotel(hotelSearchOffer: offer, replacing: current)
+            try store.save(updated)
+            returnHotelModel?.reload()
             stayMark.didSave(offer.taxiPlace.id)
             AccessibilityNotification.Announcement(language.text("Saved as my hotel", "已设为我的酒店")).post()
         } catch is CancellationError {
