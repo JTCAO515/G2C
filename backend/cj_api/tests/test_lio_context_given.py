@@ -241,5 +241,71 @@ class Readers(unittest.TestCase):
         self.assertIsNone(pattern.search('worker.messages.query(binding.message_id)'))
 
 
+class Chunking(unittest.TestCase):
+    def tearDown(self):
+        c.forget('r-chunk')
+
+    def test_split_effects_keeps_short_and_non_matching_values_unchanged(self):
+        c.begin('r-chunk')
+        c.note('r-chunk', originals=['m1'], replies=['m1'])
+        short = c.take('r-chunk', memory=True)
+        self.assertEqual(c.split_effects(short), (short,))
+        for raw in (None, 'other-record', c.CONTEXT_EFFECT + '{bad', 'lio_memory_given:{}'):
+            self.assertEqual(c.split_effects(raw), (raw,))
+
+    def test_split_effects_bounds_large_complete_records_losslessly(self):
+        from cj_api.lio_memory_mask import _merged
+        c.begin('r-chunk')
+        origs = [f'o-{i}' for i in range(60)]
+        reps = [f'r-{i}' for i in range(60)]
+        c.note('r-chunk', originals=origs, replies=reps)
+        c.note_derived('r-chunk', trip=('trip-1', 3), draft=('draft-1', 2))
+        raw = c.take('r-chunk', memory=True)
+        self.assertGreater(len(raw.encode('utf-8')), 2704)
+        chunks = c.split_effects(raw)
+        self.assertGreater(len(chunks), 4)
+        self.assertEqual(len(set(chunks)), len(chunks))
+        parsed = []
+        for chunk in chunks:
+            self.assertLessEqual(len(chunk.encode('utf-8')), c.MAX_EFFECT_BYTES)
+            item = c.parse_context(chunk)
+            self.assertIsNotNone(item)
+            self.assertEqual((item.memory, item.derived), (True, True))
+            parsed.append(item)
+        merged = _merged(parsed)
+        self.assertEqual(merged.originals, {c.message_digest(m) for m in origs})
+        self.assertEqual(merged.replies, {c.message_digest(m) for m in reps})
+        self.assertEqual(merged.trips, {(c._digest('trip', 'trip-1'), 3)})
+        self.assertEqual(merged.drafts, {(c._digest('draft', 'draft-1'), 2)})
+
+    def test_split_effects_collapses_oversized_incomplete_and_single_entry_overflow(self):
+        c.begin('r-chunk')
+        c.note('r-chunk', originals=[f'm-{i}' for i in range(c.MAX_IDS + 1)])
+        raw = c.take('r-chunk', memory=True)
+        self.assertGreater(len(raw.encode('utf-8')), 2704)
+        compact_one, = c.split_effects(raw)
+        self.assertLessEqual(len(compact_one.encode('utf-8')), c.MAX_EFFECT_BYTES)
+        self.assertIsNone(c.parse_context(compact_one))
+        payload = json.loads(compact_one.removeprefix(c.CONTEXT_EFFECT))
+        self.assertEqual(payload, dict(memory=True, derived=False, originals=[], replies=[], trips=[], drafts=[], complete=False))
+        # Pathological max_bytes smaller than one entry also fails closed compactly.
+        tiny, = c.split_effects(c._dump(False, True, [c.message_digest('a')], [], [], [], True), max_bytes=120)
+        self.assertIsNone(c.parse_context(tiny))
+
+    def test_clear_notes_drops_context_lists_but_keeps_begun_failed_and_derived(self):
+        c.begin('r-chunk')
+        c.note('r-chunk', originals=['m1'], replies=['m1'])
+        c.note_derived('r-chunk', trip=('t1', 1))
+        c.fail('r-chunk')
+        c.clear_notes('r-chunk')
+        payload = json.loads(c.take('r-chunk', memory=False).removeprefix(c.CONTEXT_EFFECT))
+        self.assertEqual(payload, dict(memory=False, derived=True, originals=[], replies=[], trips=[], drafts=[], complete=False))
+        c.begin('r-chunk')
+        c.note('r-chunk', originals=['m1'], replies=['m1'])
+        c.clear_notes('r-chunk')
+        parsed = c.parse_context(c.take('r-chunk', memory=False))
+        self.assertEqual((parsed.originals, parsed.replies, parsed.trips, parsed.drafts), (frozenset(), frozenset(), frozenset(), frozenset()))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -897,6 +897,10 @@ class HarnessDispatch:
         run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request, high_risk=high_risk))
         if run.model_calls:
             self._record_save_proof(run, locale)
+        if channel == 'program' and route.intent.key in BUILT_IN_PROGRAMS:
+            # Built-in program replies (`about_lio`) read no prior turn or version; drop notes taken during pre-route load.
+            from cj_message.lio_context_given import clear_notes
+            clear_notes(run.binding.run_id)
         self._record_given(run)
         self._record_memory(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
@@ -948,18 +952,31 @@ class HarnessDispatch:
             raise
         except Exception as error:
             _audit.info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
+        partial = False
         try:
-            from cj_memory.given import given_effect
+            from cj_memory.given import INCOMPLETE_EFFECT, given_effect, split_effects
             from cj_message.lio_plan_memory import kept_item
             if not handed:
                 record = given_effect(captured, given=False)
             else:
                 record = given_effect(captured) if guard is None else given_effect(captured, keep=kept_item)
             if record is not None:
-                run.event('effect_committed', record)
+                for index, chunk in enumerate(split_effects(record)):
+                    try:
+                        run.event('effect_committed', chunk)
+                    except _NEVER_SWALLOWED:
+                        raise
+                    except Exception:
+                        if index:
+                            partial = True
+                            run.event('effect_committed', INCOMPLETE_EFFECT)
+                            break
+                        raise
         except _NEVER_SWALLOWED:
             raise
         except Exception as error:
+            if partial:
+                raise
             _audit.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
     def _record_save_proof(self, run, locale):
@@ -997,14 +1014,27 @@ class HarnessDispatch:
         from cj_memory.given import mask_enabled
         if not mask_enabled():
             return
+        partial = False
         try:
-            from cj_message.lio_context_given import take
+            from cj_message.lio_context_given import incomplete_effect, split_effects, take
             record = take(run.binding.run_id, memory=getattr(run.worker, 'memory_run', None) is not None)
             if record is not None:
-                run.event('effect_committed', record)
+                for index, chunk in enumerate(split_effects(record)):
+                    try:
+                        run.event('effect_committed', chunk)
+                    except _NEVER_SWALLOWED:
+                        raise
+                    except Exception:
+                        if index:
+                            partial = True
+                            run.event('effect_committed', incomplete_effect(record))
+                            break
+                        raise
         except _NEVER_SWALLOWED:
             raise
         except Exception as error:
+            if partial:
+                raise
             _audit.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
     def _city(self, run, term):

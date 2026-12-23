@@ -1006,31 +1006,57 @@ class RunWorker:
                 # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
                 # later answer context withholds only replies that may repeat a stopped item. Off unless
                 # CJ_LIO_MEMORY_MASK=on; a failure never touches the answer (the context then keeps the old rule).
+                partial = False
                 try:
-                    from cj_memory.given import given_effect
+                    from cj_memory.given import INCOMPLETE_EFFECT, given_effect, split_effects
                     if self.memory_given is None:
                         record = given_effect(self.memory_run)
                     else:
                         from cj_message.lio_plan_memory import kept_item
                         record = given_effect(self.memory_run, keep=kept_item, given=bool(self.memory_given))
                     if record is not None:
-                        state = self._event(binding, state, 'effect_committed', record)
+                        for index, chunk in enumerate(split_effects(record)):
+                            try:
+                                state = self._event(binding, state, 'effect_committed', chunk)
+                            except _NEVER_SWALLOWED:
+                                raise
+                            except Exception:
+                                if index:
+                                    partial = True
+                                    state = self._event(binding, state, 'effect_committed', INCOMPLETE_EFFECT)
+                                    break
+                                raise
                 except _NEVER_SWALLOWED:
                     raise
                 except Exception as error:
+                    if partial:
+                        raise
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if state.text.strip():
                 # P-3 follow-up (#2643): which earlier originals and replies this answer's models were given as text, and
                 # whether it had a Memory run at all. Written with or without Memory; nothing unless noting began (mask
                 # on). A failure never touches the answer: that reply then keeps the old rule.
+                partial = False
                 try:
-                    from cj_message.lio_context_given import take
+                    from cj_message.lio_context_given import incomplete_effect, split_effects, take
                     record = take(binding.run_id, memory=self.memory_run is not None)
                     if record is not None:
-                        state = self._event(binding, state, 'effect_committed', record)
+                        for index, chunk in enumerate(split_effects(record)):
+                            try:
+                                state = self._event(binding, state, 'effect_committed', chunk)
+                            except _NEVER_SWALLOWED:
+                                raise
+                            except Exception:
+                                if index:
+                                    partial = True
+                                    state = self._event(binding, state, 'effect_committed', incomplete_effect(record))
+                                    break
+                                raise
                 except _NEVER_SWALLOWED:
                     raise
                 except Exception as error:
+                    if partial:
+                        raise
                     logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if (split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt')
                     and not safety_kinds and not notice_kinds):  # #3076, #3089 step 1: no "may Lio remember" marker under a lead
