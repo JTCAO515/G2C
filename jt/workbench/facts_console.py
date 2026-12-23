@@ -25,6 +25,8 @@ from .store import AuditAction, AuditEvent
 
 PATH = "/admin/facts"
 EXPIRING_DAYS = 7
+CONTAINER_VISITOR_DIR = Path("/workbench/knowledge/visitor/entries")
+REPO_VISITOR_DIR = Path(__file__).resolve().parents[2] / "knowledge" / "visitor" / "entries"
 
 STATE_LABELS = {
     "expired": "已过期",
@@ -103,13 +105,25 @@ def _load_review_meta(review_path: Path) -> tuple[str, int]:
     return version.strip(), len(doc["reviews"])
 
 
-def load_facts_snapshot(today: date) -> FactsSnapshot:
+def resolve_visitor_dir(explicit: Path | None = None) -> Path | None:
+    """Prefer bundled container/repo visitor entries so a stale base-image share dir cannot mask them."""
+    if explicit is not None:
+        return Path(explicit)
+    if CONTAINER_VISITOR_DIR.is_dir():
+        return CONTAINER_VISITOR_DIR
+    if REPO_VISITOR_DIR.is_dir():
+        return REPO_VISITOR_DIR
+    return None
+
+
+def load_facts_snapshot(today: date, *, visitor_dir: Path | None = None) -> FactsSnapshot:
     """Read-only loader over `cj_fact` rulesets and `card_reviews.v1.json`."""
     from cj_fact import card_adapters, card_keys
 
     review_path = Path(card_adapters.REVIEWS)
     review_version, review_count = _load_review_meta(review_path)
-    cards = card_adapters.all_cards(review_path=review_path)
+    chosen_visitor = resolve_visitor_dir(visitor_dir)
+    cards = card_adapters.all_cards(visitor_dir=chosen_visitor, review_path=review_path)
     soon_cutoff = today + timedelta(days=EXPIRING_DAYS)
     rows: list[FactFreshnessRow] = []
     counts = {

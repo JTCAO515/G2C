@@ -15,10 +15,12 @@ import psycopg
 import uvicorn
 
 from .__main__ import bootstrap_admin
+from .early_access import EarlyAccessStore, load_env_config as load_early_access_env
 from .hk_desk import STATUS
 from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
 from .beta_users import FRONTEND_ORIGIN, SNAPSHOT_FILE
+from .ops_metrics import SOCKET_VARIABLE as OPS_METRICS_SOCKET, OpsMetricsClient
 from .picks_store import PicksStore
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
 from .signin_admin import SOCKET_VARIABLE as SIGNIN_ADMIN_SOCKET, SigninAdminClient
@@ -84,6 +86,11 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     # #1883 P2: the live pool over the CJ staff admin socket (compose.signin-admin.yaml); absent = off.
     admin_socket = os.environ.get(SIGNIN_ADMIN_SOCKET)
     signin_admin = SigninAdminClient(Path(admin_socket)) if admin_socket else None
+    # OW2 (#3566): optional read-only HK ops metrics socket (default off) + Early Access queue.
+    metrics_socket = os.environ.get(OPS_METRICS_SOCKET)
+    ops_metrics = OpsMetricsClient(Path(metrics_socket)) if metrics_socket else None
+    ea_hmac_key, ea_webhook_secret, ea_dispatcher = load_early_access_env()
+    early_access_store = EarlyAccessStore(pg=store)
     # OW1 (#3565): production hides synthetic demo routes (/queue, /cases, /operations),
     # mounts PostgreSQL-persisted Lio's Picks CMS (/admin/picks) and read-only /admin/facts.
     picks = PicksStore(pg=store)
@@ -97,6 +104,11 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
         picks=picks,
         demo_routes=False,
         facts_desk=True,
+        ops_metrics=ops_metrics,
+        early_access_store=early_access_store,
+        early_access_hmac_key=ea_hmac_key,
+        early_access_webhook_secret=ea_webhook_secret,
+        early_access_dispatcher=ea_dispatcher,
     )
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:

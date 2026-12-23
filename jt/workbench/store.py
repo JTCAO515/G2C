@@ -56,6 +56,12 @@ class AuditAction(StrEnum):
     PICKS_TICKET_CREATE = "picks_ticket_create"
     PICKS_TICKET_DISMISS = "picks_ticket_dismiss"
     PICKS_EXPORT = "picks_export"
+    # Early Access approval queue (OW2 #3566, migration 008): never contains plaintext email.
+    EARLY_ACCESS_ENQUEUE = "early_access_enqueue"
+    EARLY_ACCESS_IMPORT = "early_access_import"
+    EARLY_ACCESS_APPROVE = "early_access_approve"
+    EARLY_ACCESS_REJECT = "early_access_reject"
+    EARLY_ACCESS_LOOKUP = "early_access_lookup"
 
 
 class AuditResult(StrEnum):
@@ -109,6 +115,8 @@ class AuditEvent:
     signin_reason: str | None = None
     picks_ref: str | None = None
     picks_reason: str | None = None
+    early_access_ref: str | None = None
+    early_access_reason: str | None = None
 
 
 @dataclass(frozen=True)

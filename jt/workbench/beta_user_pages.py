@@ -14,6 +14,7 @@ from .store import Session
 if TYPE_CHECKING:
     from cj_auth.beta_roster import BetaSnapshot
 
+    from .ops_metrics import UserUsageSummary
     from .signin_admin import Account
 
 
@@ -72,12 +73,12 @@ def live_roster(accounts: tuple[Account, ...] | None, *, state: str, filter_acti
         if state and account.state != state:
             continue
         if account.state == 'retired':
-            rows.append(f'<tr><td><code>{escape(account.account)}</code></td><td><span class="operation-status">'
+            rows.append(f'<tr><td><a href="/admin/beta-users/{escape(account.account, quote=True)}"><code>{escape(account.account)}</code></a></td><td><span class="operation-status">'
                         f'{STATES["retired"]}</span></td><td>—</td><td>退役于 {_maybe(account.retired_at)}</td>'
                         '<td>—</td><td>—</td></tr>')
             continue
         suspended = '—' if account.suspended_at is None else f'已停用 {_maybe(account.suspended_at)}'
-        rows.append(f'<tr><td><code>{escape(account.account)}</code></td>'
+        rows.append(f'<tr><td><a href="/admin/beta-users/{escape(account.account, quote=True)}"><code>{escape(account.account)}</code></a></td>'
                     f'<td><span class="operation-status">{STATES[account.state]}</span></td>'
                     f'<td>{_methods(account)}</td><td>{_maybe(account.bound_at)}</td><td>{suspended}</td>'
                     f'<td>{_maybe(account.sessions_since)}</td></tr>')
@@ -246,3 +247,109 @@ def user_management_content(
         </section>
       </div>
     '''
+
+
+def user_360_page(
+    session: Session,
+    account_id: str,
+    account: Account | None,
+    *,
+    live: bool,
+    metrics_configured: bool,
+    usage: UserUsageSummary | None,
+    can_manage: bool,
+    source_channel: str | None = None,
+) -> pages.HTMLResponse:
+    """De-identified User 360° view (`/admin/beta-users/{account}`) with RBAC-gated controls."""
+    if not live:
+        pool_html = f'<div class="panel"><p class="muted">{LIVE_UNAVAILABLE}</p></div>'
+    elif account is None:
+        pool_html = '<div class="panel"><p class="error" role="alert">账号池中未找到该账号 ID。</p></div>'
+    else:
+        suspended = '正常' if account.suspended_at is None else f'已停用（{_time(account.suspended_at)}）'
+        channel_text = escape(source_channel) if source_channel else '未关联（账号池不存明文邮箱）'
+        pool_html = f'''
+          <section class="panel u360-card" aria-label="账号池状态">
+            <h2>账号池与身份状态</h2>
+            <dl class="u360-dl">
+              <dt>账号 ID</dt><dd><code>{escape(account.account)}</code></dd>
+              <dt>绑定状态</dt><dd><span class="operation-status">{escape(STATES[account.state])}</span></dd>
+              <dt>登录方式与最后登录</dt><dd>{_methods(account)}</dd>
+              <dt>绑定时间（UTC+8）</dt><dd>{_maybe(account.bound_at)}</dd>
+              <dt>退役时间（UTC+8）</dt><dd>{_maybe(account.retired_at)}</dd>
+              <dt>停用状态</dt><dd>{suspended}</dd>
+              <dt>最近强制下线</dt><dd>{_maybe(account.sessions_since)}</dd>
+              <dt>来源渠道归因</dt><dd>{channel_text}</dd>
+            </dl>
+          </section>'''
+
+    if not metrics_configured:
+        usage_html = (
+            '<section class="panel u360-card"><h2>用量与额度概览（只读聚合）</h2>'
+            '<p class="muted">香港只读指标通道未接入（<code>JT_WORKBENCH_OPS_METRICS_SOCKET</code> 未配置），不显示假数据。</p></section>'
+        )
+    elif usage is None:
+        usage_html = (
+            '<section class="panel u360-card"><h2>用量与额度概览（只读聚合）</h2>'
+            '<p class="muted">该账号暂无只读聚合用量数据或指标通道暂不可用。</p></section>'
+        )
+    else:
+        quota_text = (
+            f'{usage.quota_used_today} / {usage.quota_limit_daily}'
+            if (usage.quota_used_today is not None and usage.quota_limit_daily is not None)
+            else '暂不可用'
+        )
+        consent_text = (
+            '已授权（0070）' if usage.trace_consent_enabled is True
+            else '未授权' if usage.trace_consent_enabled is False
+            else '暂不可用'
+        )
+        def _uval(val: int | None) -> str:
+            return '暂不可用' if val is None else f'{val:,}'
+
+        usage_html = f'''
+          <section class="panel u360-card" aria-label="用量与额度概览">
+            <h2>用量与额度概览（只读聚合，零对话明文）</h2>
+            <dl class="u360-dl">
+              <dt>今日对话 / 配额</dt><dd>{escape(quota_text)}</dd>
+              <dt>近 7 天对话轮数</dt><dd>{_uval(usage.dialogue_turns_7d)}</dd>
+              <dt>累计对话轮数</dt><dd>{_uval(usage.dialogue_turns_total)}</dd>
+              <dt>最近活跃日（BJ）</dt><dd>{escape(usage.last_active_day or '—')}</dd>
+              <dt>24h Token 消耗</dt><dd>{_uval(usage.tokens_24h)}</dd>
+              <dt>7d Token 消耗</dt><dd>{_uval(usage.tokens_7d)}</dd>
+              <dt>对话审阅授权状态</dt><dd>{escape(consent_text)}</dd>
+            </dl>
+          </section>'''
+
+    actions_html = ''
+    if live and account is not None and account.state == 'bound' and can_manage:
+        actions_html = f'''
+          <section class="panel beta-actions" aria-labelledby="u360-actions">
+            <h2 id="u360-actions">受控账号操作</h2>
+            <form method="post" action="/admin/beta-users/account" autocomplete="off">
+              {pages.csrf_field(session.csrf)}
+              <label>操作<select name="action" required>{pages.select_options(ACTIONS, '')}</select></label>
+              <label>账号 ID<input name="account" pattern="[a-z0-9]{{12}}" maxlength="12" value="{escape(account.account, quote=True)}" spellcheck="false" required></label>
+              <label>再输一次账号 ID<input name="confirm" pattern="[a-z0-9]{{12}}" maxlength="12" spellcheck="false" required></label>
+              <label>原因<textarea name="reason" rows="2" maxlength="200" required></textarea>
+                <small>请仅填操作原因，勿填邮箱或姓名。原因将长期写入双边审计。</small></label>
+              <button type="submit">执行</button>
+            </form>
+          </section>'''
+    elif not can_manage:
+        actions_html = (
+            '<section class="panel u360-card"><p class="muted">'
+            '当前角色为只读视图，不可执行强退会话、停用或恢复操作。'
+            '</p></section>'
+        )
+
+    content = f'''
+      <section class="beta-heading">
+        <a class="case-back" href="/admin/beta-users">← 返回外测与账号池</a>
+        <h1>用户 360° 脱敏视图 · <code>{escape(account_id)}</code></h1>
+        <p class="muted">严守隐私边界：不展示邮箱明文、身份摘要或原始对话内容。</p>
+      </section>
+      <div class="u360-grid">{pool_html}{usage_html}</div>
+      {actions_html}
+    '''
+    return pages.page(f'用户 360° · {account_id}', content, session=session, status=404 if (live and account is None) else 200)

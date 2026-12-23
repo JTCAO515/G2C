@@ -22,11 +22,13 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, case_pages, facts_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
+from . import beta_user_pages, beta_users, case_pages, dashboard, early_access, facts_console, hk_desk_pages, operations_pages, pages, queue_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
+from .early_access import EarlyAccessDispatcher, EarlyAccessStore
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
+from .ops_metrics import OpsMetricsClient, OpsMetricsUnavailable
 from .picks_store import PicksStore
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .rbac import (
@@ -190,6 +192,11 @@ def create_app(
     review_rehearsal: bool = False, review_materials: Path | None = None,
     hk_release: bool = False, picks: PicksStore | None = None,
     demo_routes: bool | None = None, facts_desk: bool = True,
+    ops_metrics: OpsMetricsClient | None = None,
+    early_access_store: EarlyAccessStore | None = None,
+    early_access_hmac_key: bytes | None = None,
+    early_access_webhook_secret: bytes | None = None,
+    early_access_dispatcher: EarlyAccessDispatcher | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -228,6 +235,14 @@ def create_app(
         register_picks_console(app, auth, origin, picks)
     if facts_desk:
         facts_console.register_facts_console(app, auth)
+    if early_access_store is not None:
+        app.state.early_access = early_access_store
+        early_access.register_early_access_routes(
+            app, auth, origin, early_access_store,
+            hmac_key=early_access_hmac_key,
+            webhook_secret=early_access_webhook_secret,
+            dispatcher=early_access_dispatcher,
+        )
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -252,6 +267,7 @@ def create_app(
             demo_routes=enable_demo,
             picks_desk=picks is not None,
             facts_desk=facts_desk,
+            early_access_desk=early_access_store is not None,
             hk_release=hk_release,
             content_actors=content_actors,
             review_visible=review_visible,
@@ -329,15 +345,37 @@ def create_app(
 
     @app.get("/")
     def home(request: Request) -> Response:
-        session = auth.require_session(session_token(request))
-        return pages.home_page(
+        with auth.store.locked():
+            session = auth.require_session(session_token(request))
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            picks_pending = picks.dashboard_pending_counts() if picks is not None else None
+            ea_pending = early_access_store.counts()["pending"] if early_access_store is not None else None
+        facts_counts = None
+        if facts_desk:
+            try:
+                from .picks_protocol import china_today
+                today = date.fromisoformat(china_today(now))
+                facts_counts = facts_console.load_facts_snapshot(today).counts
+            except Exception:
+                facts_counts = None
+        snapshot = None
+        if ops_metrics is not None and session.role in (Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR):
+            try:
+                snapshot = ops_metrics.overview(session.username)
+            except OpsMetricsUnavailable:
+                snapshot = None
+        return dashboard.render_dashboard_page(
             session,
-            content_desk=content_actors is not None and session.username in content_actors,
-            review_desk=review_visible is not None and review_visible(session),
-            hk_release=hk_release,
+            metrics_configured=ops_metrics is not None,
+            snapshot=snapshot,
+            facts_counts=facts_counts,
+            picks_pending=picks_pending,
+            early_access_pending=ea_pending,
+            demo_routes=enable_demo,
             picks_desk=picks is not None,
             facts_desk=facts_desk,
-            demo_routes=enable_demo,
+            early_access_desk=early_access_store is not None,
         )
 
     @app.post("/logout")
@@ -647,6 +685,35 @@ def create_app(
             return beta_page(session, datetime.fromtimestamp(now, UTC), invalid_batch=True)
 
         return await to_thread(intake)
+
+    @app.get("/admin/beta-users/{account_id}")
+    def beta_user_360(account_id: str, request: Request) -> Response:
+        if not SIGNIN_ACCOUNT.fullmatch(account_id):
+            raise HTTPException(400, "账号 ID 无效。")
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), roles=BETA_READ_ROLES)
+            auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.VIEW, session.username))
+        live = signin_admin is not None
+        matched = None
+        if live:
+            all_accounts = live_accounts(session)
+            if all_accounts is None:
+                live = False
+            else:
+                matched = next((item for item in all_accounts if item.account == account_id), None)
+        usage = None
+        if ops_metrics is not None and (matched is None or matched.state == "bound"):
+            try:
+                usage = ops_metrics.user_summary(session.username, account_id)
+            except OpsMetricsUnavailable:
+                usage = None
+        return beta_user_pages.user_360_page(
+            session, account_id, matched,
+            live=live,
+            metrics_configured=ops_metrics is not None,
+            usage=usage,
+            can_manage=session.role in BETA_MANAGE_ROLES,
+        )
 
     async def change_account(
         request: Request, names: tuple[str, ...], action: Callable[[dict[str, str]], AccountAction],

@@ -122,7 +122,9 @@ def test_login_bootstrap_hash_and_cookie_policy(local):
     assert ADMIN_PASSWORD not in repr(account)
     with pytest.raises(AccessDenied):
         auth.bootstrap_admin(STAFF, STAFF_PASSWORD)
-    assert [event.action for event in store.audit_events()] == [AuditAction.ACCOUNT_CREATED, AuditAction.LOGIN]
+    assert [event.action for event in store.audit_events()] == [
+        AuditAction.ACCOUNT_CREATED, AuditAction.LOGIN, AuditAction.VIEW,
+    ]
 
 
 def test_password_policy_and_salted_hashes(local):
@@ -227,7 +229,11 @@ def test_idle_and_absolute_expiry(local):
             assert browser.get("/").status_code == 200
         clock.now = started + SESSION_LIFETIME
         assert browser.get("/").status_code == 401
-    assert not any(event.action is AuditAction.VIEW for event in store.audit_events())
+    # OW2: the `/` dashboard appends VIEW on authorized 200 loads, never on expired 401 requests.
+    assert not any(
+        event.action is AuditAction.VIEW and event.timestamp == started + SESSION_LIFETIME
+        for event in store.audit_events()
+    )
 
 
 def test_account_lockout_and_global_rate_limit(local, monkeypatch):

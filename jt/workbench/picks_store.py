@@ -1778,3 +1778,19 @@ class PicksStore:
             if city not in self._city_names:
                 raise PicksNotFound("unknown_city")
             return self._all_snapshots_desc(city)
+
+    def dashboard_pending_counts(self) -> tuple[int, int]:
+        """Read-only `(pending_requests, open_tickets)` count for `/` dashboard (caller holds locked())."""
+        with self._lock:
+            if self._pg is None:
+                pending = sum(1 for r in self._requests.values() if r.state == "pending")
+                open_tickets = sum(1 for t in self._tickets.values() if t.state in ("open", "pending_review"))
+                return pending, open_tickets
+            db = self._pg_db()
+            pending, = db.execute(
+                "SELECT count(*) FROM jt_workbench.picks_change_requests WHERE state = 'pending'"
+            ).fetchone()
+            open_tickets, = db.execute(
+                "SELECT count(*) FROM jt_workbench.picks_correction_tickets WHERE state IN ('open', 'pending_review')"
+            ).fetchone()
+            return int(pending), int(open_tickets)

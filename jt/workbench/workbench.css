@@ -306,3 +306,37 @@ code, time { font-family: ui-monospace, monospace; }
   .wb-main { padding: 20px 16px 36px; }
   .wb-topbar-meta { margin-left: 0; width: 100%; justify-content: space-between; }
 }
+
+/* OW2 Dashboard, Early Access & User 360° */
+.dash-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.dash-head h2 { margin: 0; }
+.dash-unavailable { border-left: 4px solid #a96314; }
+.dash-unavailable p { margin: 6px 0 0; }
+.dash-unavailable-err { border-left-color: #8d251d; background: #fff8f6; }
+.dash-todo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.dash-todo { display: grid; gap: 6px; padding: 18px 20px; text-decoration: none; color: inherit; border-top: 3px solid var(--accent); }
+.dash-todo-warn { border-top-color: #a96314; }
+.dash-todo:hover { background: #f7fbfa; }
+.dash-todo-title { font-size: 13px; color: var(--muted); }
+.dash-todo strong { font-size: 18px; color: var(--ink); }
+.dash-funnel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 14px 18px; margin-bottom: 14px; font-size: 14px; }
+.dash-model-table { margin-top: 12px; }
+.wb-warn-banner { background: #fae9cc; color: #74401e; }
+.ea-channels { padding: 12px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.ea-channel-chip { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #edf3f4; color: var(--ink); font-size: 12px; font-weight: 600; }
+.ea-actions { display: grid; gap: 8px; min-width: 190px; }
+.ea-actions form { display: grid; gap: 6px; }
+.ea-actions input { margin-top: 0; min-height: 34px; padding: 6px 8px; font-size: 13px; }
+.ea-actions button { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+.ea-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 18px; }
+.ea-tool h2 { margin-top: 0; font-size: 18px; }
+.ea-audit { margin-top: 18px; }
+.u360-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.u360-card h2 { margin-top: 0; font-size: 18px; }
+.u360-dl { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); row-gap: 10px; column-gap: 12px; margin: 0; font-size: 14px; }
+.u360-dl dt { color: var(--muted); }
+.u360-dl dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .u360-dl { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
+  .u360-dl dd { margin-bottom: 8px; }
+}

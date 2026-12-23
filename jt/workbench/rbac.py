@@ -44,6 +44,13 @@ PICKS_EXPORT_ROLES = frozenset({Role.ADMIN, Role.CONTENT, Role.AUDITOR})
 
 FACTS_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.AUDITOR})
 
+DASHBOARD_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR})
+
+EARLY_ACCESS_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT, Role.AUDITOR})
+EARLY_ACCESS_LOOKUP_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT})
+EARLY_ACCESS_MANAGE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+EARLY_ACCESS_IMPORT_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
 # Local synthetic rehearsal routes only (hidden in production mode).
 QUEUE_READ_ROLES = frozenset({Role.OPERATOR, Role.REVIEWER, Role.OPS, Role.SUPPORT})
 QUEUE_REVIEW_ROLES = frozenset({Role.REVIEWER})
