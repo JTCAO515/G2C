@@ -89,6 +89,18 @@ _HAS_LATIN_RE = re.compile(r'[A-Za-z\u00c0-\u024f\u1e00-\u1effœæ]')
 _HAS_CYRILLIC_RE = re.compile(r'[\u0400-\u04ff]')
 _HAS_HANGUL_RE = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
 _HAS_CJK_OR_KANA_RE = re.compile(r'[\u3040-\u30ff\u3400-\u9fff]')
+_HAS_DIGIT_RE = re.compile(r'\d')
+_LATIN_WORD_RE = re.compile(r'[a-z]+')
+_CYRILLIC_WORD_RE = re.compile(r'[а-я]+')
+# Characters whose case-insensitive match differs from casefold/lower under Python re.IGNORECASE.
+_SPECIAL_CI_RE = re.compile(r'[\u0130\u0131\u017f\u212a]')
+_RELIGION_LOWER = re.compile(_RELIGION.pattern.removeprefix('(?i)'))
+_RELIGION_EN_WORDS = frozenset({
+    'muslim', 'muslims', 'jewish', 'jew', 'jews', 'buddhist', 'buddhists',
+    'christian', 'christians', 'catholic', 'catholics', 'hindu', 'hindus',
+    'sikh', 'sikhs', 'orthodox',
+})
+_RELIGION_EN_SUBSTRINGS = ('halal', 'kosher', 'fasting')
 
 _I18N_HEALTH = {
     'fr': (
@@ -455,6 +467,9 @@ def _fold_latin_accents(text):
 
 
 def _normalize_sensitive_text(text):
+    if text.isascii():
+        folded = text.lower()
+        return folded, folded
     stripped = _strip_format_chars(text)
     if '\u2026' in stripped:
         stripped = stripped.replace('\u2026', '')
@@ -462,25 +477,575 @@ def _normalize_sensitive_text(text):
     return raw_view, _fold_latin_accents(raw_view)
 
 
+def _split_top_branches(pattern):
+    parts, buf = [], []
+    depth, in_class, escaped = 0, False, False
+    for ch in pattern:
+        if escaped:
+            buf.append(ch)
+            escaped = False
+            continue
+        if ch == '\\':
+            buf.append(ch)
+            escaped = True
+            continue
+        if in_class:
+            buf.append(ch)
+            if ch == ']':
+                in_class = False
+            continue
+        if ch == '[':
+            in_class = True
+            buf.append(ch)
+            continue
+        if ch == '(':
+            depth += 1
+            buf.append(ch)
+            continue
+        if ch == ')':
+            depth -= 1
+            buf.append(ch)
+            continue
+        if ch == '|' and depth == 0:
+            parts.append(''.join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+    parts.append(''.join(buf))
+    return parts
+
+
+def _parse_quantifier(pattern, pos):
+    n = len(pattern)
+    if pos >= n:
+        return 1, 1, pos
+    ch = pattern[pos]
+    if ch == '?':
+        return 0, 1, pos + 1
+    if ch == '*':
+        return 0, None, pos + 1
+    if ch == '+':
+        return 1, None, pos + 1
+    if ch == '{':
+        match = re.match(r'\{(\d+)(?:,(\d*))?\}', pattern[pos:])
+        if match is not None:
+            lo = int(match.group(1))
+            hi = lo if match.group(2) is None else (None if match.group(2) == '' else int(match.group(2)))
+            return lo, hi, pos + match.end()
+    return 1, 1, pos
+
+
+def _parse_char_class(pattern, pos):
+    n = len(pattern)
+    pos += 1  # skip '['
+    if pos < n and pattern[pos] == '^':
+        while pos < n:
+            if pattern[pos] == '\\':
+                pos += 2
+                continue
+            if pattern[pos] == ']':
+                return None, pos + 1
+            pos += 1
+        return None, pos
+    chars = []
+    while pos < n:
+        ch = pattern[pos]
+        if ch == ']':
+            return (frozenset(chars) if chars else None), pos + 1
+        if ch == '\\':
+            pos += 2
+            return None, pos
+        if pos + 2 < n and pattern[pos + 1] == '-' and pattern[pos + 2] != ']':
+            lo, hi = ord(ch), ord(pattern[pos + 2])
+            pos += 3
+            if hi - lo > 8:
+                return None, pos
+            chars.extend(chr(code) for code in range(lo, hi + 1))
+        else:
+            chars.append(ch)
+            pos += 1
+    return None, pos
+
+
+def _expand_simple_word(pattern, is_alpha):
+    """Expand a separator-free single-word regex into <=32 exact alpha strings, or return None."""
+    pos, n = 0, len(pattern)
+
+    def parse_alt():
+        nonlocal pos
+        out = set()
+        while True:
+            part = parse_seq()
+            if part is None:
+                return None
+            out.update(part)
+            if len(out) > 32:
+                return None
+            if pos < n and pattern[pos] == '|':
+                pos += 1
+                continue
+            return out
+
+    def parse_seq():
+        nonlocal pos
+        cur = {''}
+        while pos < n and pattern[pos] not in '|)':
+            ch = pattern[pos]
+            if ch == '(':
+                if pattern[pos:pos + 3] != '(?:':
+                    return None
+                pos += 3
+                sub = parse_alt()
+                if sub is None or pos >= n or pattern[pos] != ')':
+                    return None
+                pos += 1
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                if hi is None or hi > 2 or lo > hi:
+                    return None
+                opts = sub
+            elif ch == '[':
+                cls, pos = _parse_char_class(pattern, pos)
+                if cls is None or not all(is_alpha(c) for c in cls):
+                    return None
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                if hi is None or hi > 2 or lo > hi:
+                    return None
+                opts = cls
+            elif ch in '\\.*+?{}^$':
+                return None
+            else:
+                if not is_alpha(ch):
+                    return None
+                pos += 1
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                if hi is None or hi > 2 or lo > hi:
+                    return None
+                opts = {ch}
+            nxt = set()
+            for base in cur:
+                for count in range(lo, hi + 1):
+                    if count == 0:
+                        nxt.add(base)
+                    elif count == 1:
+                        for item in opts:
+                            nxt.add(base + item)
+                    else:
+                        for a in opts:
+                            for b in opts:
+                                nxt.add(base + a + b)
+                    if len(nxt) > 32:
+                        return None
+            cur = nxt
+        return cur
+
+    expanded = parse_alt()
+    if expanded is None or pos != n or '' in expanded:
+        return None
+    return expanded
+
+
+def _extract_branch_gates(pattern, is_alpha):
+    """Extract provably necessary (token_gates, substring_gates) for a boundary-wrapped branch."""
+    pos, n = 0, len(pattern)
+    is_sep_char = lambda c: c in ("'", '-')
+
+    def merge_token_gates(branch_results):
+        # Each item is (tok_gates, sub_gates, end_boundary).
+        if any(not tg for tg, _, _ in branch_results):
+            return ()
+        exact, prefix = set(), set()
+        for tg, _, _ in branch_results:
+            best_ex, best_pf = max(
+                tg,
+                key=lambda pair: (
+                    min((len(x) for x in pair[0] | pair[1]), default=0),
+                    -(len(pair[0]) + len(pair[1])),
+                ),
+            )
+            exact.update(best_ex)
+            prefix.update(best_pf)
+        return ((frozenset(exact), frozenset(prefix)),)
+
+    def merge_sub_gates(branch_results):
+        if any(not sg for _, sg, _ in branch_results):
+            return ()
+        merged = set()
+        for _, sg, _ in branch_results:
+            best = max(sg, key=lambda s: (min(len(x) for x in s), -len(s)))
+            merged.update(best)
+        return (frozenset(merged),)
+
+    def parse_alt(start_boundary):
+        nonlocal pos
+        branches = [parse_seq(start_boundary)]
+        while pos < n and pattern[pos] == '|':
+            pos += 1
+            branches.append(parse_seq(start_boundary))
+        tok_gates = merge_token_gates(branches)
+        sub_gates = merge_sub_gates(branches)
+        end_boundary = all(eb for _, _, eb in branches)
+        return tok_gates, sub_gates, end_boundary
+
+    def parse_seq(start_boundary):
+        nonlocal pos
+        tok_gates = []
+        sub_gates = []
+        at_boundary = start_boundary
+        run = {''}
+        run_boundary = start_boundary
+        run_alpha = True
+
+        def flush(end_is_sep):
+            nonlocal run, run_alpha
+            if '' not in run:
+                terms = frozenset(run)
+                sub_gates.append(terms)
+                if run_boundary and run_alpha:
+                    if end_is_sep:
+                        tok_gates.append((terms, frozenset()))
+                    else:
+                        tok_gates.append((frozenset(), terms))
+            run = {''}
+            run_alpha = True
+
+        while pos < n and pattern[pos] not in '|)':
+            ch = pattern[pos]
+            if ch == '(':
+                flush(False)
+                pos += 1
+                if pattern[pos:pos + 2] == '?:':
+                    pos += 2
+                elif pattern[pos:pos + 1] == '?':
+                    return (), (), False
+                sub_tok, sub_sub, sub_eb = parse_alt(at_boundary)
+                if pos < n and pattern[pos] == ')':
+                    pos += 1
+                lo, _, pos = _parse_quantifier(pattern, pos)
+                if lo >= 1:
+                    tok_gates.extend(sub_tok)
+                    sub_gates.extend(sub_sub)
+                    at_boundary = sub_eb
+                else:
+                    at_boundary = at_boundary and sub_eb
+                run_boundary = at_boundary
+            elif ch == '[':
+                cls, pos = _parse_char_class(pattern, pos)
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                if lo >= 1 and cls is not None and hi == lo and len(run) * len(cls) <= 16:
+                    if '' in run:
+                        run_boundary = at_boundary
+                    run = {a + b for a in run for b in cls}
+                    run_alpha = run_alpha and all(is_alpha(c) for c in cls)
+                    at_boundary = all(is_sep_char(c) for c in cls)
+                else:
+                    flush(cls is not None and lo >= 1 and all(is_sep_char(c) for c in cls))
+                    if lo >= 1 and cls is not None:
+                        sub_gates.append(cls)
+                    at_boundary = cls is not None and (lo >= 1 and all(is_sep_char(c) for c in cls)
+                                                       or (at_boundary and all(is_sep_char(c) for c in cls)))
+                    run_boundary = at_boundary
+            elif ch == '\\':
+                if pos + 1 >= n:
+                    return (), (), False
+                esc = pattern[pos + 1]
+                pos += 2
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                if esc == 's':
+                    is_sep = lo >= 1
+                    flush(is_sep)
+                    at_boundary = is_sep or at_boundary
+                    run_boundary = at_boundary
+                elif esc in ('w', 'd', 'S', 'W', 'D', 'b', 'B') or esc.isdigit():
+                    flush(False)
+                    if esc.isdigit():
+                        return (), (), False
+                    at_boundary = False
+                    run_boundary = False
+                elif esc in ('n', 't', 'r', 'f', 'v', 'a', 'x', 'u', 'U', 'A', 'Z'):
+                    flush(False)
+                    at_boundary = False
+                    run_boundary = False
+                else:
+                    sep = is_sep_char(esc)
+                    if lo >= 1 and len(run) <= 16:
+                        if '' in run:
+                            run_boundary = at_boundary
+                        run = {a + esc * lo for a in run}
+                        run_alpha = run_alpha and is_alpha(esc)
+                        if hi != lo:
+                            flush(sep)
+                    else:
+                        flush(lo >= 1 and sep)
+                        if lo >= 1:
+                            sub_gates.append(frozenset({esc * lo}))
+                    at_boundary = sep and (lo >= 1 or at_boundary)
+                    if '' in run:
+                        run_boundary = at_boundary
+            elif ch == '.':
+                pos += 1
+                _, _, pos = _parse_quantifier(pattern, pos)
+                flush(False)
+                at_boundary = False
+                run_boundary = False
+            else:
+                pos += 1
+                lo, hi, pos = _parse_quantifier(pattern, pos)
+                sep = is_sep_char(ch)
+                if lo >= 1 and len(run) <= 16:
+                    if '' in run:
+                        run_boundary = at_boundary
+                    run = {a + ch * lo for a in run}
+                    run_alpha = run_alpha and is_alpha(ch)
+                    if hi != lo:
+                        flush(sep)
+                else:
+                    flush(lo >= 1 and sep)
+                    if lo >= 1:
+                        sub_gates.append(frozenset({ch * lo}))
+                at_boundary = sep and (lo >= 1 or at_boundary)
+                if '' in run:
+                    run_boundary = at_boundary
+        flush(pos == n)
+        return tuple(tok_gates), tuple(sub_gates), at_boundary
+
+    tok_gates, sub_gates, _ = parse_alt(True)
+    if pos != n:
+        return (), ()
+    return tok_gates, sub_gates
+
+
+def _prefixes_by_first(prefixes):
+    by_first = {}
+    for pref in sorted(prefixes):
+        by_first.setdefault(pref[0], []).append(pref)
+    return {ch: tuple(items) for ch, items in by_first.items()}
+
+
+def _has_prefix(tokens, prefix_by_first):
+    for tok in tokens:
+        prefs = prefix_by_first.get(tok[0])
+        if prefs is not None and tok.startswith(prefs):
+            return True
+    return False
+
+
+class _WordRule:
+    """Fast equivalent matcher compiled directly from a boundary-wrapped i18n regex."""
+
+    def __init__(self, pattern, alpha_cls):
+        self.ci_re = pattern
+        is_alpha = (lambda c: 'а' <= c <= 'я') if alpha_cls == r'[а-я]' else (lambda c: 'a' <= c <= 'z')
+        prefix_wrap = f'(?<!{alpha_cls})(?:'
+        suffix_wrap = f')(?!{alpha_cls})'
+        raw_pat = pattern.pattern
+        if not (raw_pat.startswith(prefix_wrap) and raw_pat.endswith(suffix_wrap)):
+            self.exact = frozenset()
+            self.prefix_by_first = {}
+            self.tok_exact = frozenset()
+            self.tok_prefix_by_first = {}
+            self.tok_branches = ()
+            self.sub_gate_re = None
+            self.sub_branches = ()
+            self.unguarded_re = re.compile(raw_pat)
+            return
+
+        inner = raw_pat[len(prefix_wrap):-len(suffix_wrap)]
+        word_re = re.compile(alpha_cls + '+')
+        pref_re = re.compile(alpha_cls + r'+\\w\*')
+        exact, prefs = set(), set()
+        tok_exact_all, tok_pref_all = set(), set()
+        tok_branches = []
+        sub_terms_all = set()
+        sub_branches = []
+        unguarded = []
+
+        for branch in _split_top_branches(inner):
+            if word_re.fullmatch(branch):
+                exact.add(branch)
+                continue
+            if pref_re.fullmatch(branch):
+                prefs.add(branch[:-3])
+                continue
+            expanded = _expand_simple_word(branch, is_alpha)
+            if expanded is not None:
+                exact.update(expanded)
+                continue
+            tok_gates, sub_gates = _extract_branch_gates(branch, is_alpha)
+            tok_candidates = [g for g in tok_gates if min((len(x) for x in g[0] | g[1]), default=0) >= 2]
+            sub_candidates = [g for g in sub_gates if min(len(x) for x in g) >= 2]
+            if not sub_candidates:
+                sub_candidates = [g for g in sub_gates if g]
+            branch_re = re.compile(prefix_wrap + branch + suffix_wrap)
+            if tok_candidates:
+                primary_ex, primary_pf = max(
+                    tok_candidates,
+                    key=lambda pair: (
+                        min((len(x) for x in pair[0] | pair[1]), default=0),
+                        -(len(pair[0]) + len(pair[1])),
+                    ),
+                )
+                tok_exact_all.update(primary_ex)
+                tok_pref_all.update(primary_pf)
+                extra_sub = [
+                    re.compile('|'.join(re.escape(t) for t in sorted(g, key=len, reverse=True)))
+                    for g in sorted(set(sub_candidates), key=lambda s: (-min(len(x) for x in s), len(s)))[:2]
+                ]
+                tok_branches.append((primary_ex, _prefixes_by_first(primary_pf), tuple(extra_sub), branch_re))
+            elif sub_candidates:
+                ranked = sorted(set(sub_candidates), key=lambda s: (-min(len(x) for x in s), len(s)))
+                sub_terms_all.update(ranked[0])
+                extra_sub = [
+                    re.compile('|'.join(re.escape(t) for t in sorted(g, key=len, reverse=True)))
+                    for g in ranked[:2]
+                ]
+                sub_branches.append((tuple(extra_sub), branch_re))
+            else:
+                unguarded.append(branch)
+
+        self.exact = frozenset(exact)
+        self.prefix_by_first = _prefixes_by_first(prefs)
+        self.tok_exact = frozenset(tok_exact_all)
+        self.tok_prefix_by_first = _prefixes_by_first(tok_pref_all)
+        self.tok_branches = tuple(tok_branches)
+        self.sub_gate_re = (
+            re.compile('|'.join(re.escape(t) for t in sorted(sub_terms_all, key=len, reverse=True)))
+            if sub_terms_all else None
+        )
+        self.sub_branches = tuple(sub_branches)
+        self.unguarded_re = re.compile(prefix_wrap + '|'.join(unguarded) + suffix_wrap) if unguarded else None
+
+    def matches(self, text, tokens):
+        if self.exact and not self.exact.isdisjoint(tokens):
+            return True
+        if self.prefix_by_first and _has_prefix(tokens, self.prefix_by_first):
+            return True
+        if (self.tok_exact and not self.tok_exact.isdisjoint(tokens)) or (
+            self.tok_prefix_by_first and _has_prefix(tokens, self.tok_prefix_by_first)
+        ):
+            for p_ex, p_pf, extra_sub, branch_re in self.tok_branches:
+                if (p_ex and not p_ex.isdisjoint(tokens)) or (p_pf and _has_prefix(tokens, p_pf)):
+                    if all(g.search(text) is not None for g in extra_sub) and branch_re.search(text) is not None:
+                        return True
+        if self.sub_gate_re is not None and self.sub_gate_re.search(text) is not None:
+            for extra_sub, branch_re in self.sub_branches:
+                if all(g.search(text) is not None for g in extra_sub) and branch_re.search(text) is not None:
+                    return True
+        return self.unguarded_re is not None and self.unguarded_re.search(text) is not None
+
+
+def _compile_i18n_rules(table):
+    compiled = {}
+    for locale, (raw_pat, folded_pat) in table.items():
+        if locale in ('ja', 'ko'):
+            compiled[locale] = (raw_pat, folded_pat)
+        else:
+            alpha_cls = r'[а-я]' if locale == 'ru' else r'[a-z]'
+            compiled[locale] = (
+                _WordRule(raw_pat, alpha_cls) if raw_pat is not None else None,
+                _WordRule(folded_pat, alpha_cls) if folded_pat is not None else None,
+            )
+    return compiled
+
+
+_I18N_HEALTH_RULES = _compile_i18n_rules(_I18N_HEALTH)
+_I18N_RELIGION_RULES = _compile_i18n_rules(_I18N_RELIGION)
+
+
 def _locale_script_present(locale, text):
     if locale == 'ru':
         return _HAS_CYRILLIC_RE.search(text) is not None
+    # Every branch in the ja/ko rules requires CJK/Kana or Hangul after NFKC normalization.
     if locale == 'ko':
-        return _HAS_HANGUL_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+        return _HAS_HANGUL_RE.search(text) is not None
     if locale == 'ja':
-        return _HAS_CJK_OR_KANA_RE.search(text) is not None or _HAS_LATIN_RE.search(text) is not None
+        return _HAS_CJK_OR_KANA_RE.search(text) is not None
     return _HAS_LATIN_RE.search(text) is not None
 
 
-def _matches_i18n(table, views):
+def _script_flags(text):
+    if text.isascii():
+        return _HAS_LATIN_RE.search(text) is not None, False, False, False
+    return (
+        _HAS_LATIN_RE.search(text) is not None,
+        _HAS_CYRILLIC_RE.search(text) is not None,
+        _HAS_HANGUL_RE.search(text) is not None,
+        _HAS_CJK_OR_KANA_RE.search(text) is not None,
+    )
+
+
+def _matches_rule(rule, text, tokens, has_dotless_i):
+    if rule is None:
+        return False
+    if isinstance(rule, _WordRule):
+        if has_dotless_i:
+            return rule.ci_re.search(text) is not None
+        return rule.matches(text, tokens)
+    return rule.search(text) is not None
+
+
+def _matches_i18n(table, views, flags=None, token_cache=None):
     raw_view, folded_view = views
-    for locale, (raw_pat, folded_pat) in table.items():
-        if not _locale_script_present(locale, raw_view):
-            continue
-        if raw_pat is not None and raw_pat.search(raw_view) is not None:
+    if flags is None:
+        has_latin, has_cyrillic, has_hangul, has_cjk_kana = _script_flags(raw_view)
+    else:
+        has_latin, has_cyrillic, has_hangul, has_cjk_kana = flags
+    has_dotless_i = '\u0131' in raw_view
+    if token_cache is None:
+        token_cache = {}
+
+    def get_tokens(key, word_re, text):
+        toks = token_cache.get(key)
+        if toks is None:
+            toks = set(word_re.findall(text))
+            token_cache[key] = toks
+        return toks
+
+    for locale, (raw_rule, folded_rule) in table.items():
+        if locale == 'ru':
+            if not has_cyrillic:
+                continue
+            tokens = None if has_dotless_i else get_tokens('ru_fold', _CYRILLIC_WORD_RE, folded_view)
+            raw_tokens = None
+        elif locale == 'ko':
+            if not has_hangul:
+                continue
+            tokens = raw_tokens = None
+        elif locale == 'ja':
+            if not has_cjk_kana:
+                continue
+            tokens = raw_tokens = None
+        else:
+            if not has_latin:
+                continue
+            if has_dotless_i:
+                tokens = raw_tokens = None
+            else:
+                tokens = get_tokens('lat_fold', _LATIN_WORD_RE, folded_view)
+                raw_tokens = (
+                    tokens if raw_view is folded_view or raw_view == folded_view
+                    else get_tokens('lat_raw', _LATIN_WORD_RE, raw_view)
+                )
+        if _matches_rule(raw_rule, raw_view, raw_tokens, has_dotless_i):
             return True
-        if folded_pat is not None and folded_pat.search(folded_view) is not None:
+        if _matches_rule(folded_rule, folded_view, tokens, has_dotless_i):
             return True
+    return False
+
+
+def _matches_religion(clause, folded, is_ascii, has_latin, has_cjk_kana, token_cache):
+    if not is_ascii and _SPECIAL_CI_RE.search(clause) is not None:
+        return _RELIGION.search(clause) is not None
+    if has_latin:
+        tokens = token_cache.get('lat_fold') if is_ascii else None
+        if tokens is None:
+            tokens = set(_LATIN_WORD_RE.findall(folded))
+            if is_ascii:
+                token_cache['lat_fold'] = tokens
+        if not _RELIGION_EN_WORDS.isdisjoint(tokens) or any(term in folded for term in _RELIGION_EN_SUBSTRINGS):
+            if _RELIGION_LOWER.search(folded) is not None:
+                return True
+    if has_cjk_kana:
+        return _RELIGION_LOWER.search(folded) is not None
     return False
 
 
@@ -489,16 +1054,22 @@ def _clauses(text, counts):
         clause = match.group(0)
         folded = clause.lower()
         lead = clause[:len(clause) - len(clause.lstrip())]
-        views = _normalize_sensitive_text(clause)
-        spaced_views = _normalize_sensitive_text(clause.replace('\u2026', ' ')) if '\u2026' in clause else None
+        is_ascii = clause.isascii()
+        views = (folded, folded) if is_ascii else _normalize_sensitive_text(clause)
+        spaced_views = _normalize_sensitive_text(clause.replace('\u2026', ' ')) if (not is_ascii and '\u2026' in clause) else None
+        flags = _script_flags(views[0])
+        spaced_flags = _script_flags(spaced_views[0]) if spaced_views is not None else None
+        token_cache = {}
+        spaced_cache = {} if spaced_views is not None else None
         if (any(term in folded for term in HEALTH_TERMS)
-                or _matches_i18n(_I18N_HEALTH, views)
-                or (spaced_views is not None and _matches_i18n(_I18N_HEALTH, spaced_views))):
+                or _matches_i18n(_I18N_HEALTH_RULES, views, flags, token_cache)
+                or (spaced_views is not None and _matches_i18n(_I18N_HEALTH_RULES, spaced_views, spaced_flags, spaced_cache))):
             counts.add('health')
             return lead + '[health]'
-        if (_RELIGION.search(clause)
-                or _matches_i18n(_I18N_RELIGION, views)
-                or (spaced_views is not None and _matches_i18n(_I18N_RELIGION, spaced_views))):
+        has_cjk_kana = False if is_ascii else _HAS_CJK_OR_KANA_RE.search(clause) is not None
+        if (_matches_religion(clause, folded, is_ascii, flags[0], has_cjk_kana, token_cache)
+                or _matches_i18n(_I18N_RELIGION_RULES, views, flags, token_cache)
+                or (spaced_views is not None and _matches_i18n(_I18N_RELIGION_RULES, spaced_views, spaced_flags, spaced_cache))):
             counts.add('religion')
             return lead + '[religion]'
         return clause
@@ -514,16 +1085,20 @@ def redact_text(text, counts=None):
             counts.add(label)
             return f'[{label}]'
         return pattern.sub(replace, value)
-    text = sub(_SECRET, 'secret', text)
-    text = sub(_EMAIL, 'email', text)
+    if 'sk-' in text or 'Bearer' in text or 'eyJ' in text:
+        text = sub(_SECRET, 'secret', text)
+    if '@' in text:
+        text = sub(_EMAIL, 'email', text)
     def labelled(match):
         counts.add('id')
         return match.group(1) + match.group(2) + '[id]'
     text = _LABELLED_ID.sub(labelled, text)
-    text = sub(_RESIDENT_ID, 'id', text)
-    text = sub(_PASSPORT, 'id', text)
-    text = _COORDINATE_PAIR.sub(lambda m: _pair(m, counts), text)
-    text = _DIGITS.sub(lambda m: _digits(m, counts), text)
+    if _HAS_DIGIT_RE.search(text) is not None:
+        text = sub(_RESIDENT_ID, 'id', text)
+        text = sub(_PASSPORT, 'id', text)
+        if '.' in text and ',' in text:
+            text = _COORDINATE_PAIR.sub(lambda m: _pair(m, counts), text)
+        text = _DIGITS.sub(lambda m: _digits(m, counts), text)
     return _clauses(text, counts)
 
 
