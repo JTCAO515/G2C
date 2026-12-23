@@ -132,6 +132,7 @@ struct LioMetroMapCanvas: View {
     let map: LioMetroMap
     let language: LioLanguage
     let selected: LioMetroMap.Station?
+    var highPriorityGestures: Bool = false
     let onSelect: (LioMetroMap.Station) -> Void
 
     @State private var viewport = LioMetroViewport()
@@ -164,7 +165,10 @@ struct LioMetroMapCanvas: View {
                 Canvas { context, _ in draw(in: &context, layout: layout) }
             }
                 .contentShape(Rectangle())
-                .gesture(magnify(size: size).simultaneously(with: drag(size: size)))
+                .modifier(LioMetroMapGestureModifier(
+                    gesture: magnify(size: size).simultaneously(with: drag(size: size)),
+                    highPriority: highPriorityGestures
+                ))
                 .onTapGesture { location in
                     let point = layout.mapPoint(location)
                     if let station = map.station(nearX: point.x, y: point.y, radius: Self.tapReach / layout.scale) {
@@ -416,6 +420,21 @@ struct LioMetroMapCanvas: View {
     private static func color(_ line: LioMetroMap.Line) -> Color {
         let rgb = line.rgb
         return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
+    }
+}
+
+extension LioMetroMapCanvas {
+    private struct LioMetroMapGestureModifier<G: Gesture>: ViewModifier {
+        let gesture: G
+        let highPriority: Bool
+
+        func body(content: Content) -> some View {
+            if highPriority {
+                content.highPriorityGesture(gesture)
+            } else {
+                content.gesture(gesture)
+            }
+        }
     }
 }
 
